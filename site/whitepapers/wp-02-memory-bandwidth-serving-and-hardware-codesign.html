@@ -22,7 +22,7 @@
   <a class="pill" href="../whitepapers.html">&larr; All Whitepapers</a>
   <a class="pill" href="../decks.html">Conference Decks &rarr;</a>
 </div></div></section>
-  <main class="wrap"><div class="banner"><strong>Review Gate:</strong> <code>review_status: draft_awaiting_meaning_review</code> · <code>claims_allowed: false</code> · Platform North Star: <strong>FabricOS — Fast Memory-Wire Serving &amp; One-Time Server State</strong></div>
+  <main class="wrap"><div class="banner"><strong>Plain-Language Guide (Zero Background Needed):</strong> <code>review_status: draft_awaiting_meaning_review</code> · <code>claims_allowed: false</code> · Platform North Star: <strong>FabricOS — Fast Memory-Wire Serving &amp; One-Time Server State</strong></div>
 <h2>1. Plain-Language Executive Brief (Everyday Words First)</h2>
 <div class="panel">
   <p style="margin-top:0;"><strong>Everyday words:</strong> <span class="chip">wires</span> <span class="chip">memory</span> <span class="chip">trip</span> <span class="chip">batch</span> <span class="chip">wait</span> </p>
@@ -30,20 +30,20 @@
   <p style="margin-bottom:0;">Doing math inside a chip is fast, while hauling stored numbers over wires from main memory is slow. When a chip writes one word at a time, it spends almost every beat waiting on that memory trip instead of doing math. Splitting reading from writing and grouping work into a batch cuts wasted waiting.</p>
 </div>
 
-<h2>2. Custom 2.5D Isometric Plates &amp; Visual Mechanics</h2>
+<h2>2. Custom 2.5D Diagrams &amp; Direct Mechanics</h2>
 <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(320px,1fr));gap:1rem;margin:1rem 0;">
-  <div><svg viewBox="0 0 560 330" role="img" aria-label="Disaggregated Prefill / Decode + INT4 Weight Highway" class="iso25d-svg" xmlns="http://www.w3.org/2000/svg" style="width:100%;height:auto;display:block;border-radius:10px;background:linear-gradient(155deg,#fffdf9 0%,#faf6f0 55%,#f2e8da 100%);border:1px solid #d5c7b4;">
+  <div><svg viewBox="0 0 560 330" role="img" aria-label="Split Prompt Reader / Word Writer + 4-Bit Memory Highway" class="iso25d-svg" xmlns="http://www.w3.org/2000/svg" style="width:100%;height:auto;display:block;border-radius:10px;background:linear-gradient(155deg,#fffdf9 0%,#faf6f0 55%,#f2e8da 100%);border:1px solid #d5c7b4;">
   <defs>
-    <radialGradient id="isoGlow-26182" cx="50%" cy="52%" r="54%">
+    <radialGradient id="isoGlow-89618" cx="50%" cy="52%" r="54%">
       <stop offset="0%" stop-color="#1f5f5b" stop-opacity="0.10" />
       <stop offset="100%" stop-color="#1f5f5b" stop-opacity="0" />
     </radialGradient>
   </defs>
-  <rect x="0" y="0" width="560" height="330" fill="url(#isoGlow-26182)" />
+  <rect x="0" y="0" width="560" height="330" fill="url(#isoGlow-89618)" />
   <rect x="16" y="12" width="218" height="21" rx="10.5" fill="#efe7dc" stroke="#1f5f5b" stroke-opacity="0.65" stroke-width="0.9" />
   <text x="125.0" y="25.8" text-anchor="middle" font-size="8.8" font-weight="700" letter-spacing="0.05em" fill="#1f5f5b" font-family="-apple-system,BlinkMacSystemFont,Segoe UI,sans-serif">PILLAR · WAITING &amp; MOVEMENT WALL</text>
   <text x="544" y="25.5" text-anchor="end" font-size="8.8" fill="#66584f" font-family="ui-monospace,SFMono-Regular,monospace">2.5D DIAGRAM</text>
-  <text x="18" y="51" font-size="13" font-weight="700" fill="#2c221e" font-family="Georgia,serif">Disaggregated Prefill / Decode + INT4 Weight Highway</text>
+  <text x="18" y="51" font-size="13" font-weight="700" fill="#2c221e" font-family="Georgia,serif">Split Prompt Reader / Word Writer + 4-Bit Memory Highway</text>
   <line x1="16" y1="60" x2="544" y2="60" stroke="#e4d8c8" stroke-width="0.8" />
   <polygon points="265.7,168.0 394.3,242.2 294.3,300.0 165.7,225.8" fill="#f3eadc" stroke="#cbbba6" stroke-width="1" />
   <line x1="280.0" y1="176.2" x2="180.0" y2="234.0" stroke="rgba(44,34,30,0.10)" stroke-width="0.75" />
@@ -99,20 +99,20 @@
   <line x1="264.3" y1="183.7" x2="318.6" y2="215.0" stroke="#8a5a00" stroke-width="2.3" stroke-linecap="round" /><circle cx="318.6" cy="215.0" r="3.4" fill="#8a5a00" />
   <line x1="245.7" y1="194.4" x2="300.0" y2="225.8" stroke="#8a5a00" stroke-width="2.3" stroke-linecap="round" /><circle cx="300.0" cy="225.8" r="3.4" fill="#8a5a00" />
   <line x1="227.1" y1="205.1" x2="288.6" y2="232.3" stroke="#1f5f5b" stroke-width="2.3" stroke-linecap="round" /><circle cx="288.6" cy="232.3" r="3.4" fill="#1f5f5b" />
-  <text x="128" y="102" text-anchor="middle" font-size="11" font-weight="700" fill="#2b4d6e" font-family="-apple-system,BlinkMacSystemFont,Segoe UI,sans-serif">Prefill Compute Deck</text><text x="128" y="115" text-anchor="middle" font-size="9.5" fill="#66584f" font-family="-apple-system,BlinkMacSystemFont,Segoe UI,sans-serif">Parallel prompt pass</text>
-  <text x="284" y="84" text-anchor="middle" font-size="11" font-weight="700" fill="#1f5f5b" font-family="-apple-system,BlinkMacSystemFont,Segoe UI,sans-serif">INT4 / KV Highway</text><text x="284" y="97" text-anchor="middle" font-size="9.5" fill="#66584f" font-family="-apple-system,BlinkMacSystemFont,Segoe UI,sans-serif">4x fewer bytes moved</text>
-  <text x="436" y="104" text-anchor="middle" font-size="11" font-weight="700" fill="#1f5f5b" font-family="-apple-system,BlinkMacSystemFont,Segoe UI,sans-serif">Batched Decode Cores</text><text x="436" y="117" text-anchor="middle" font-size="9.5" fill="#66584f" font-family="-apple-system,BlinkMacSystemFont,Segoe UI,sans-serif">High-reuse token stream</text>
+  <text x="128" y="102" text-anchor="middle" font-size="11" font-weight="700" fill="#2b4d6e" font-family="-apple-system,BlinkMacSystemFont,Segoe UI,sans-serif">Prompt Reader Deck</text><text x="128" y="115" text-anchor="middle" font-size="9.5" fill="#66584f" font-family="-apple-system,BlinkMacSystemFont,Segoe UI,sans-serif">Reads full question once</text>
+  <text x="284" y="84" text-anchor="middle" font-size="11" font-weight="700" fill="#1f5f5b" font-family="-apple-system,BlinkMacSystemFont,Segoe UI,sans-serif">4-Bit Memory Highway</text><text x="284" y="97" text-anchor="middle" font-size="9.5" fill="#66584f" font-family="-apple-system,BlinkMacSystemFont,Segoe UI,sans-serif">4x fewer bytes moved</text>
+  <text x="436" y="104" text-anchor="middle" font-size="11" font-weight="700" fill="#1f5f5b" font-family="-apple-system,BlinkMacSystemFont,Segoe UI,sans-serif">Batched Word Writers</text><text x="436" y="117" text-anchor="middle" font-size="9.5" fill="#66584f" font-family="-apple-system,BlinkMacSystemFont,Segoe UI,sans-serif">Groups users together</text>
   <line x1="16" y1="300" x2="544" y2="300" stroke="#d5c7b4" stroke-width="0.9" />
-  <text x="18" y="317" font-size="10" fill="#4f433b" font-family="-apple-system,BlinkMacSystemFont,Segoe UI,sans-serif">2.5D architecture: Quantized weights &amp; paged KV shrink bytes moved per output token.</text>
+  <text x="18" y="317" font-size="10" fill="#4f433b" font-family="-apple-system,BlinkMacSystemFont,Segoe UI,sans-serif">Compact 4-bit numbers and shared prompt memory cut bytes moved per word.</text>
 </svg></div>
   <div><svg viewBox="0 0 560 330" role="img" aria-label="Waiting &amp; Movement Wall — Memory Bandwidth Dominates Math" class="iso25d-svg" xmlns="http://www.w3.org/2000/svg" style="width:100%;height:auto;display:block;border-radius:10px;background:linear-gradient(155deg,#fffdf9 0%,#faf6f0 55%,#f2e8da 100%);border:1px solid #d5c7b4;">
   <defs>
-    <radialGradient id="isoGlow-32393" cx="50%" cy="52%" r="54%">
+    <radialGradient id="isoGlow-93863" cx="50%" cy="52%" r="54%">
       <stop offset="0%" stop-color="#1f5f5b" stop-opacity="0.10" />
       <stop offset="100%" stop-color="#1f5f5b" stop-opacity="0" />
     </radialGradient>
   </defs>
-  <rect x="0" y="0" width="560" height="330" fill="url(#isoGlow-32393)" />
+  <rect x="0" y="0" width="560" height="330" fill="url(#isoGlow-93863)" />
   <rect x="16" y="12" width="140" height="21" rx="10.5" fill="#efe7dc" stroke="#1f5f5b" stroke-opacity="0.65" stroke-width="0.9" />
   <text x="86.0" y="25.8" text-anchor="middle" font-size="8.8" font-weight="700" letter-spacing="0.05em" fill="#1f5f5b" font-family="-apple-system,BlinkMacSystemFont,Segoe UI,sans-serif">FUNDAMENTAL LIMIT 2</text>
   <text x="544" y="25.5" text-anchor="end" font-size="8.8" fill="#66584f" font-family="ui-monospace,SFMono-Regular,monospace">2.5D DIAGRAM</text>
@@ -169,10 +169,10 @@
 <div class="grid">
   <div class="card"><div class="eyebrow">Why It Is a Problem</div><p>Modern computer chips can multiply billions of numbers in a split second, yet answering one person still feels slow and expensive. Most of the chip&#x27;s math circuits sit idle while waiting for numbers to arrive.</p></div>
   <div class="card"><div class="eyebrow">Why It Is Challenging</div><p>Writing each new word forces the chip to pull billions of stored numbers and past conversation notes across narrow wires from main memory. Adding faster math circuits does not speed up a chip that spends its time waiting for data to travel over wires.</p></div>
-  <div class="card"><div class="eyebrow">Why SOTA Works</div><p>Storing numbers with fewer digits, packing saved conversation notes tightly, separating reading a question from writing one word at a time, and grouping many users together cuts the bytes moved per word. Once fewer bytes cross the wire per math step, the chip&#x27;s math circuits stay busy.</p></div>
+  <div class="card"><div class="eyebrow">Why the Modern Fix Works</div><p>Storing numbers with fewer digits, packing saved conversation notes tightly, separating reading a question from writing one word at a time, and grouping many users together cuts the bytes moved per word. Once fewer bytes cross the wire per math step, the chip&#x27;s math circuits stay busy.</p></div>
 </div>
 
-<h2>4. Deep 5-Whys Chain (Down to the Binding Wall)</h2>
+<h2>4. Deep 5-Whys Chain (Down to the Hard Limit)</h2>
 <div class="panel" style="margin:0.55rem 0;border-left:4px solid var(--accent);">
   <div class="eyebrow">Rung 1 of 5</div>
   <strong>Why 1: Why does writing one word at a time leave fast chips mostly idle?</strong>
@@ -197,13 +197,13 @@
 
 <div class="grid" style="margin-top:1.2rem;">
   <div class="card">
-    <div class="eyebrow">Analogy &amp; Honest Boundary</div>
-    <p><strong>Familiar Picture:</strong> Bringing a full tray of ingredients to the counter once instead of walking back to the pantry for every single spoonful.</p>
-    <p><strong>What the Analogy Does NOT Preserve:</strong> Chip memory has strict byte capacities, so overflowing on-chip scratchpad forces extra trips that a kitchen counter rarely punishes as sharply.</p>
+    <div class="eyebrow">Exact Scope &amp; Where This Rule Stops (No Analogies)</div>
+    <p><strong>Direct Physical Reality:</strong> Hauling billions of stored numbers across wires from main chip memory takes far longer than multiplying them inside the processor, leaving fast math circuits idle on single-word replies.</p>
+    <p><strong>Where This Rule Stops:</strong> At very large batch sizes or long dense prefills, arithmetic units saturate first and memory compression stops speeding up execution.</p>
   </div>
   <div class="card">
-    <div class="eyebrow">Falsification &amp; Disproof Test</div>
-    <p><strong>Simple Physical Picture:</strong> Hauling billions of stored numbers across wires from main chip memory takes far longer than multiplying them inside the processor, leaving fast math circuits idle on single-word replies.</p>
+    <div class="eyebrow">What Would Prove This Wrong (Disproof Test)</div>
+    <p><strong>Direct Cause:</strong> Fusing operations keeps intermediate values in fast on-chip memory, and sharing prefix caches eliminates repeated reads of the same long prompt across parallel workers.</p>
     <p><strong>Disproof Test:</strong> If doubling arithmetic speed while holding memory bandwidth fixed cuts single-user token latency by nearly half, memory movement is not the bottleneck.</p>
   </div>
 </div>
@@ -213,9 +213,9 @@
   <p><strong>Lab:</strong> <code>lab02_memory_bandwidth_roofline</code> · <strong>Takeaway:</strong> Single-user decode is strictly memory-bound: INT4 compression cuts latency ~4x and batching 32 users multiplies throughput ~32x before hitting compute saturation.</p>
   <div class="table-wrap"><table><thead><tr><th>Measured Metric</th><th>Verified Value</th></tr></thead><tbody><tr><td><code>batch1_fp16_ms</code></td><td><strong>41.79</strong></td></tr><tr><td><code>batch1_int4_ms</code></td><td><strong>10.45</strong></td></tr><tr><td><code>batch32_fp16_ms</code></td><td><strong>41.79</strong></td></tr><tr><td><code>int4_decode_speedup</code></td><td><strong>4.0</strong></td></tr><tr><td><code>batch32_throughput_gain</code></td><td><strong>32.0</strong></td></tr></tbody></table></div>
 </div>
-<h2>6. 3-Lens SOTA Matrix (16 Evidence-Pinned Trends)</h2>
+<h2>6. Three-Angle Reality Check (16 Source-Pinned Trends)</h2>
 <div class="table-wrap"><table>
-  <thead><tr><th>Trend &amp; Limit</th><th>Academia</th><th>Industrial Lab</th><th>Industry Reality</th><th>Gap Diagnosis</th></tr></thead>
+  <thead><tr><th>Trend &amp; Limit</th><th>Academia</th><th>Industrial Lab</th><th>Industry Reality</th><th>Gap Between Research &amp; Real Systems</th></tr></thead>
   <tbody><tr>
   <td><strong><a href="../trends/outlier-aware-low-bit-quantization.html">Outlier-Aware Low-Bit Quantization (AWQ, SmoothQuant &amp; SVDQuant)</a></strong><br/><span class="chip limit">information</span> <span class="chip maturity">deploying</span></td>
   <td>Quantization theory and MIT 6.5940 analyses show that large language and diffusion models concentrate 50x to 100x magnitude outliers in a tiny fixed subset of activation channels, causing uniform low-bit scales to waste nearly all integer levels.</td>
@@ -315,7 +315,7 @@
 </tr></tbody>
 </table></div>
 
-<h2>Evidence &amp; SHA-256 Provenance Ledger</h2>
+<h2>Pinned Source Files (SHA-256 Fingerprints)</h2>
 <div class="table-wrap"><table>
   <thead><tr><th>Pinned Source</th><th>SHA-256</th><th>Inspection Scope</th></tr></thead>
   <tbody><tr><td><code>mml/memory-bandwidth-serving-and-hardware-codesign.json</code></td><td><code>5f54a4edd6044601...</code></td><td><code>complete_source_read</code></td></tr><tr><td><code>research/deep-surveys/memory-bandwidth-serving-and-hardware-codesign.md</code></td><td><code>d0c3ef5d9b9350be...</code></td><td><code>complete_source_read</code></td></tr></tbody>

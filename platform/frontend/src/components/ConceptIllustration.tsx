@@ -27,7 +27,7 @@ const LIMIT_META: Record<string, { label: string; subtitle: string }> = {
   },
   boundary_constraint: {
     label: "Boundary Constraint",
-    subtitle: "A hard physical ceiling (SRAM, flash, latency, or power) rejects anything over budget.",
+    subtitle: "A hard physical ceiling (chip memory, storage, time, or power) rejects anything over budget.",
   },
   incentive_or_proxy_gap: {
     label: "Incentive or Proxy Gap",

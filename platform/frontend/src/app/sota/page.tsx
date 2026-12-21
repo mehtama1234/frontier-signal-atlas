@@ -153,7 +153,7 @@ export default function SotaLandscapePage() {
       <header className="panel" style={{ padding: "1.35rem 1.5rem", display: "grid", gap: "0.75rem" }}>
         <div style={{ display: "flex", alignItems: "center", gap: "0.5rem", fontSize: "0.76rem", textTransform: "uppercase", letterSpacing: "0.08em", opacity: 0.78 }}>
           <Layers3 size={15} />
-          <span>SOTA Frontier Taxonomy · Topics → Subtopics → Research Problems → Solution Approaches</span>
+          <span>Frontier AI Map · Topics → Subtopics → Core Problems → Direct Fixes</span>
         </div>
         <h1 style={{ margin: 0, fontSize: "1.65rem", fontFamily: "'Fraunces', Georgia, serif" }}>
           {loadingData

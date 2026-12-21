@@ -175,7 +175,7 @@ window.FSA = {
    "what": "Code that sets claims_allowed to true after an accept",
    "ev": "unknown",
    "src": "policy: data/review-ledger.json:9",
-   "note": "The policy says only an accept sets claims_allowed=true. The recorder (scripts/review_ledger.py:50-71) only appends a ledger entry. No script in scripts/ or engine/ writes claims_allowed = True. The site's option labelled “Accept (promote claims_allowed)” (scripts/build_site.py:351) promotes nothing."
+   "note": "The policy says only an accept sets claims_allowed=true. The recorder (scripts/review_ledger.py:50-71) only appends a ledger entry. No script in scripts/ or engine/ writes claims_allowed = True. The site's option labelled “Accept (promote claims_allowed)” (scripts/build_site.py:381) promotes nothing."
   },
   {
    "id": "N-26",

@@ -167,8 +167,8 @@ export default function DecisionOutcomes({
                 <label>Context tokens<input required type="number" min="1" name="seq_len" defaultValue="2048" /></label>
                 <label>Batch size<input required type="number" min="1" name="batch_size" defaultValue="8" /></label>
                 <label>Output tokens<input required type="number" min="1" name="output_tokens" defaultValue="128" /></label>
-                <label>TTFT SLA (ms)<input required type="number" min="1" step="any" name="ttft_sla_ms" defaultValue="3000" /></label>
-                <label>TPOT SLA (ms)<input required type="number" min="1" step="any" name="tpot_sla_ms" defaultValue="50" /></label>
+                <label>First-Word Wait Limit (ms)<input required type="number" min="1" step="any" name="ttft_sla_ms" defaultValue="3000" /></label>
+                <label>Per-Word Speed Limit (ms)<input required type="number" min="1" step="any" name="tpot_sla_ms" defaultValue="50" /></label>
                 <button className="primary">Create AgentOS plan review</button>
               </fieldset></form>}
               {fabricRuns[pin.id] && <p>AgentOS plan review created · <a href={`/agents?run=${encodeURIComponent(fabricRuns[pin.id])}`}>Open AgentOS run</a></p>}

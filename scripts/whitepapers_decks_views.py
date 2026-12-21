@@ -68,7 +68,7 @@ def build_whitepapers_index(
     shell_fn: Callable[..., str],
 ) -> str:
     hero = f"""<p class="eyebrow">First-Principles Publication Series · Zero Clichés · Zero Unanchored Jargon</p>
-<h1>SOTA First-Principles Whitepapers ({len(whitepapers)} Publications)</h1>
+<h1>Plain-Language First-Principles Whitepapers ({len(whitepapers)} Guides)</h1>
 <p class="lede">Every whitepaper starts in plain everyday words, explains why the problem is hard, climbs 5 explicit Whys down to one of the 6 fundamental limits, triangulates Academia vs. Industrial Lab vs. Industry, and pairs custom 2.5D isometric plates with deterministic Zero-GPU lab evidence.</p>
 <div class="stats">
   <div class="stat"><strong>{len(whitepapers)}</strong><span>Complete whitepapers</span></div>
@@ -172,9 +172,9 @@ def build_whitepaper_detail(
 </tr>"""
             for t in wp["trends"]
         )
-        trends_html = f"""<h2>6. 3-Lens SOTA Matrix ({len(wp['trends'])} Evidence-Pinned Trends)</h2>
+        trends_html = f"""<h2>6. Three-Angle Reality Check ({len(wp['trends'])} Source-Pinned Trends)</h2>
 <div class="table-wrap"><table>
-  <thead><tr><th>Trend &amp; Limit</th><th>Academia</th><th>Industrial Lab</th><th>Industry Reality</th><th>Gap Diagnosis</th></tr></thead>
+  <thead><tr><th>Trend &amp; Limit</th><th>Academia</th><th>Industrial Lab</th><th>Industry Reality</th><th>Gap Between Research &amp; Real Systems</th></tr></thead>
   <tbody>{t_rows}</tbody>
 </table></div>"""
     elif wp.get("pillar_summaries"):
@@ -188,7 +188,7 @@ def build_whitepaper_detail(
 </tr>"""
             for p in wp["pillar_summaries"]
         )
-        trends_html = f"""<h2>5. All 8 Pillar Whitepapers Covered in This Atlas</h2>
+        trends_html = f"""<h2>5. All 8 Pillar Whitepapers Covered in This Guide</h2>
 <div class="table-wrap"><table>
   <thead><tr><th>Code</th><th>Pillar Whitepaper</th><th>Binding Wall</th><th>Trends</th><th>Platform North Star</th></tr></thead>
   <tbody>{p_rows}</tbody>
@@ -200,7 +200,7 @@ def build_whitepaper_detail(
     )
 
     wl = wp["why_ladder"]
-    body = f"""<div class="banner"><strong>Review Gate:</strong> <code>review_status: {esc(wp['review_status'])}</code> · <code>claims_allowed: false</code> · Platform North Star: <strong>{esc(wp['north_star_name'])}</strong></div>
+    body = f"""<div class="banner"><strong>Plain-Language Guide (Zero Background Needed):</strong> <code>review_status: {esc(wp['review_status'])}</code> · <code>claims_allowed: false</code> · Platform North Star: <strong>{esc(wp['north_star_name'])}</strong></div>
 <h2>1. Plain-Language Executive Brief (Everyday Words First)</h2>
 <div class="panel">
   <p style="margin-top:0;"><strong>Everyday words:</strong> {everyday}</p>
@@ -208,28 +208,28 @@ def build_whitepaper_detail(
   <p style="margin-bottom:0;">{esc(wp['plain_language_brief'])}</p>
 </div>
 
-<h2>2. Custom 2.5D Isometric Plates &amp; Visual Mechanics</h2>
+<h2>2. Custom 2.5D Diagrams &amp; Direct Mechanics</h2>
 {plates}
 
 <h2>3. First-Principles Diagnosis: Problem, Challenge &amp; Mechanism</h2>
 <div class="grid">
   <div class="card"><div class="eyebrow">Why It Is a Problem</div><p>{esc(wp['why_it_is_a_problem'])}</p></div>
   <div class="card"><div class="eyebrow">Why It Is Challenging</div><p>{esc(wp['why_it_is_challenging'])}</p></div>
-  <div class="card"><div class="eyebrow">Why SOTA Works</div><p>{esc(wp['why_sota_works'])}</p></div>
+  <div class="card"><div class="eyebrow">Why the Modern Fix Works</div><p>{esc(wp['why_sota_works'])}</p></div>
 </div>
 
-<h2>4. Deep 5-Whys Chain (Down to the Binding Wall)</h2>
+<h2>4. Deep 5-Whys Chain (Down to the Hard Limit)</h2>
 {five_whys_html}
 
 <div class="grid" style="margin-top:1.2rem;">
   <div class="card">
-    <div class="eyebrow">Analogy &amp; Honest Boundary</div>
-    <p><strong>Familiar Picture:</strong> {esc(wp['familiar_situation'])}</p>
-    <p><strong>What the Analogy Does NOT Preserve:</strong> {esc(wp['what_analogy_does_not_preserve'])}</p>
+    <div class="eyebrow">Exact Scope &amp; Where This Rule Stops (No Analogies)</div>
+    <p><strong>Direct Physical Reality:</strong> {esc(wl['simple_picture'])}</p>
+    <p><strong>Where This Rule Stops:</strong> {esc(wp.get('answer_changing_condition') or wl['disproof_test'])}</p>
   </div>
   <div class="card">
-    <div class="eyebrow">Falsification &amp; Disproof Test</div>
-    <p><strong>Simple Physical Picture:</strong> {esc(wl['simple_picture'])}</p>
+    <div class="eyebrow">What Would Prove This Wrong (Disproof Test)</div>
+    <p><strong>Direct Cause:</strong> {esc(wl['why_it_helps'])}</p>
     <p><strong>Disproof Test:</strong> {esc(wl['disproof_test'])}</p>
   </div>
 </div>
@@ -237,7 +237,7 @@ def build_whitepaper_detail(
 {lab_html}
 {trends_html}
 
-<h2>Evidence &amp; SHA-256 Provenance Ledger</h2>
+<h2>Pinned Source Files (SHA-256 Fingerprints)</h2>
 <div class="table-wrap"><table>
   <thead><tr><th>Pinned Source</th><th>SHA-256</th><th>Inspection Scope</th></tr></thead>
   <tbody>{prov_rows}</tbody>

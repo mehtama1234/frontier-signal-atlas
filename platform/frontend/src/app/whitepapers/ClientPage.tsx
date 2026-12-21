@@ -42,6 +42,7 @@ export interface WhitepaperRecord {
   };
   familiar_situation: string;
   what_analogy_does_not_preserve: string;
+  answer_changing_condition?: string;
   limit_counts?: Record<string, number>;
   lab_verification?: {
     lab_id: string;
@@ -199,15 +200,15 @@ export default function WhitepapersClientPage({
 
         <section style={{ display: "grid", gridTemplateColumns: "repeat(auto-fit, minmax(280px, 1fr))", gap: "12px" }}>
           <div className="panel" style={{ padding: "14px" }}>
-            <div className="eyebrow">Analogy &amp; Honest Boundary</div>
-            <p style={{ margin: "6px 0" }}><strong>Familiar Picture:</strong> {active.familiar_situation}</p>
-            <p style={{ margin: 0 }}><strong>What It Does NOT Preserve:</strong> {active.what_analogy_does_not_preserve}</p>
+            <div className="eyebrow">Exact Scope &amp; Where This Rule Stops (No Analogies)</div>
+            <p style={{ margin: "6px 0" }}><strong>Direct Physical Reality:</strong> {active.why_ladder.simple_picture}</p>
+            <p style={{ margin: 0 }}><strong>Where This Rule Stops:</strong> {active.answer_changing_condition || active.why_ladder.disproof_test}</p>
           </div>
           <div className="panel" style={{ padding: "14px" }}>
             <div className="eyebrow" style={{ display: "flex", alignItems: "center", gap: "6px" }}>
-              <ShieldAlert size={13} /> Disproof Test &amp; Physical Picture
+              <ShieldAlert size={13} /> What Would Prove This Wrong (Disproof Test)
             </div>
-            <p style={{ margin: "6px 0" }}><strong>Simple Picture:</strong> {active.why_ladder.simple_picture}</p>
+            <p style={{ margin: "6px 0" }}><strong>Direct Cause:</strong> {active.why_ladder.why_it_helps}</p>
             <p style={{ margin: 0 }}><strong>Disproof Test:</strong> {active.why_ladder.disproof_test}</p>
           </div>
         </section>
