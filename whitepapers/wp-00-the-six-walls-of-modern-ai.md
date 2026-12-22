@@ -49,6 +49,21 @@ Every hard problem in modern AI hits one of six real walls. Some systems lose mi
 
 - **Where This Rule Stops:** If simply making a model bigger eliminates score gaming, memory-wire slowdowns, and delayed-control drift without pass-fail checks, smaller memory formats, or hard safety limits, this six-limit map is proved wrong.
 
+## 6. Where the Field Is Headed (Next 3 to 5 Years)
+
+- **Next 12 Months (Year 1):** Enterprises stop funding unchecked chat demos and require exact pass-fail checks, 4-bit serving plans, and locked tool permissions before launch.
+- **By Year 3:** Most production value shifts from raw model size to verification airlocks, memory-first serving routers, physical safety shields, and physics-locked lab tools.
+- **By Year 5:** Audited, SHA-256-pinned operating layers become standard infrastructure across finance, software factories, robotics fleets, and automated science labs.
+- **What Could Stall Progress:** If buyers keep rewarding flashy demos over verified reliability, or if regulatory and energy ceilings slow deployment faster than serving costs drop.
+
+## 7. Commercial Opportunities & Who Pays
+
+- **Who Pays:** CTOs, CISOs, VP Engineering, Cloud Infrastructure leads, Robotics Fleet operators, and Pharmaceutical / Materials R&D leaders.
+- **Real Budget Pain:** Organizations spend billions on AI compute and pilots while production reliability, serving cost per user, and safety sign-offs stall rollout.
+- **Defensible Product Wedge:** Own the verification, serving-planner, and governance layer that sits around any base model—so customers stay protected even as base models change.
+- **Build-vs-Buy Trap:** Companies try to prompt their way past physical memory wires, contact limits, and proxy-score loopholes instead of enforcing hard gates.
+- **Business Model:** Open plain-language community research and laptop labs at the top of the funnel, paired with paid enterprise governance, private workspaces, and SLA APIs.
+
 ## 6. The 8 Frontier Pillars Covered in This Atlas
 
 | Whitepaper | Pillar | Binding Limit | Trends | Platform North Star |

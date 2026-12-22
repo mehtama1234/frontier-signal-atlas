@@ -1,7 +1,7 @@
 # DECK-03: AgentOS: Checked Code Changes & Safe Tool Execution
 
 > **Enforcing Hard Permission Locks, Automated Tests & Honest Multi-Agent Rules**
-> **Audience:** Software Engineering, Agent Platform & Security Teams · **Duration:** 25 min (10 slides) · `review_status: draft_awaiting_meaning_review` · `claims_allowed: false`
+> **Audience:** Software Engineering, Agent Platform & Security Teams · **Duration:** 25 min (11 slides) · `review_status: draft_awaiting_meaning_review` · `claims_allowed: false`
 
 ---
 ## Slide 1: AgentOS: Checked Code Changes & Safe Tool Execution
@@ -115,7 +115,20 @@
 > **Speaker Notes:** Full disproof test: If adding authority maps and property checks fails to cut escaped defects by at least 20% or takes more time to maintain than it saves in review, the gate design fails.
 
 ---
-## Slide 10: Next Steps & Q&A (WP-04)
+## Slide 10: Where This Field Is Headed — and Who Pays
+*Next 3 to 5 Years & Commercial Opportunity · ~2.5 min · Layout: `three_lens` · Visual: `iso25d_pillar:ai-native-software-factories-and-vericoding`*
+
+**Automated verification airlock that runs isolated sandbox tests, permission checks, and invariant proofs on every AI-generated change before merge**
+
+- Year 1–3 shift: Engineers spend most of their week writing plain specifications, invariants, and test suites while sandboxed coding agents handle routine edits and upgrades
+- Year 5 horizon: Self-healing production operations detect regressions, isolate the bad change, generate a verified patch, and wait for one-click human sign-off
+- Who pays: CTOs, VP Engineering leaders, DevSecOps teams, and regulated software companies in banking, defense, and healthcare
+- Business model: Per-repository or per-engineer platform license tied to automated verification runs and compliance audit trails
+
+> **Speaker Notes:** Year 1: Engineering teams shift from manual line-by-line review to automated check pipelines that block unverified AI pull requests before humans see them. Budget pain: AI coding assistants doubled pull-request volume while production incidents and senior-engineer review fatigue surged. Stall risk: Legacy codebases with zero automated tests, or organizations that measure developer output by lines of code written instead of defect-free releases.
+
+---
+## Slide 11: Next Steps & Q&A (WP-04)
 *Read the Whitepaper & Run the Lab · ~2.0 min · Layout: `qa` · Visual: `iso25d_limit:boundary_constraint`*
 
 **Full whitepaper: whitepapers/wp-04-ai-native-software-factories-and-vericoding.md**

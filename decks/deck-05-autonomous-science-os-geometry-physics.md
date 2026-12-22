@@ -1,7 +1,7 @@
 # DECK-05: Autonomous Science OS: Built-In Physical Laws & Direct Lab Testing
 
 > **Beating Small Lab Datasets with Rotation Rules, Energy Conservation & Failed-Run Logs**
-> **Audience:** Science, Bio, Materials & Physics Teams · **Duration:** 25 min (10 slides) · `review_status: draft_awaiting_meaning_review` · `claims_allowed: false`
+> **Audience:** Science, Bio, Materials & Physics Teams · **Duration:** 25 min (11 slides) · `review_status: draft_awaiting_meaning_review` · `claims_allowed: false`
 
 ---
 ## Slide 1: Autonomous Science OS: Built-In Physical Laws & Direct Lab Testing
@@ -114,7 +114,20 @@
 > **Speaker Notes:** Full disproof test: If unconstrained models trained only on positive hits match symmetry-guided, failure-aware filters across rotated multi-step simulations and real lab hit rates at small sample sizes, this limit does not bind.
 
 ---
-## Slide 10: Next Steps & Q&A (WP-06)
+## Slide 10: Where This Field Is Headed — and Who Pays
+*Next 3 to 5 Years & Commercial Opportunity · ~2.5 min · Layout: `three_lens` · Visual: `iso25d_pillar:geometry-invariants-and-scientific-discovery`*
+
+**Symmetry-locked discovery platform that combines positive and negative lab logs to double or triple physical lab hit rates**
+
+- Year 1–3 shift: Physics-locked simulators predict molecular folding, catalysis, and weather extremes 1,000x faster than classical solvers while obeying conservation laws
+- Year 5 horizon: Closed-loop automated wet labs design, synthesize, test, and update sparse physical equations continuously with human scientists setting goals
+- Who pays: Pharmaceutical R&D teams, battery and semiconductor materials firms, chemical manufacturers, and energy grid operators
+- Business model: Annual R&D platform license plus milestone or royalty sharing on verified new materials and drug candidates
+
+> **Speaker Notes:** Year 1: Materials, battery, and drug teams log both failed and successful lab runs so active-learning selectors stop wasting furnace and bench time. Budget pain: Lab teams spend millions synthesizing candidates that look good in unconstrained simulations but fail immediately in physical ovens or assays. Stall risk: Proprietary labs hiding negative failed-run data, or physical synthesis bottlenecks where robots still cannot make newly proposed compounds.
+
+---
+## Slide 11: Next Steps & Q&A (WP-06)
 *Read the Whitepaper & Run the Lab · ~2.0 min · Layout: `qa` · Visual: `iso25d_limit:sample_support`*
 
 **Full whitepaper: whitepapers/wp-06-geometry-invariants-and-scientific-discovery.md**

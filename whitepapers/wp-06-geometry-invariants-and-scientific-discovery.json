@@ -237,6 +237,19 @@
       "source_sha256": "f16ae7a8c4d860ee"
     }
   ],
+  "future_3_to_5_years": {
+    "year_1": "Materials, battery, and drug teams log both failed and successful lab runs so active-learning selectors stop wasting furnace and bench time.",
+    "year_3": "Physics-locked simulators predict molecular folding, catalysis, and weather extremes 1,000x faster than classical solvers while obeying conservation laws.",
+    "year_5": "Closed-loop automated wet labs design, synthesize, test, and update sparse physical equations continuously with human scientists setting goals.",
+    "what_could_stall_it": "Proprietary labs hiding negative failed-run data, or physical synthesis bottlenecks where robots still cannot make newly proposed compounds."
+  },
+  "commercial_opportunities": {
+    "who_pays": "Pharmaceutical R&D teams, battery and semiconductor materials firms, chemical manufacturers, and energy grid operators.",
+    "budget_pain": "Lab teams spend millions synthesizing candidates that look good in unconstrained simulations but fail immediately in physical ovens or assays.",
+    "defensible_wedge": "Symmetry-locked discovery platform that combines positive and negative lab logs to double or triple physical lab hit rates.",
+    "build_vs_buy_trap": "Teams train generic deep models on positive-only published papers and waste months chasing compounds that cannot survive synthesis.",
+    "business_model": "Annual R&D platform license plus milestone or royalty sharing on verified new materials and drug candidates."
+  },
   "lab_verification": {
     "lab_id": "lab06_equivariant_wetlab_funnel",
     "topic": "geometry-invariants-and-scientific-discovery",

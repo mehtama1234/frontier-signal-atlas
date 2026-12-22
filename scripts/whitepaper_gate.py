@@ -89,6 +89,18 @@ def validate_whitepapers() -> list[str]:
             check_text(f"{code}.{fld}", val, errors, check_circular=True)
         for item in wp.get("five_whys", []):
             check_text(f"{code}.five_whys[{item.get('step')}]", f"{item.get('question','')} {item.get('answer','')}", errors, check_circular=True)
+        fut = wp.get("future_3_to_5_years") or {}
+        for k in ("year_1", "year_3", "year_5", "what_could_stall_it"):
+            if not str(fut.get(k, "")).strip():
+                errors.append(f"{code}: missing future_3_to_5_years.{k}")
+            else:
+                check_text(f"{code}.future_3_to_5_years.{k}", str(fut[k]), errors, check_circular=True)
+        comm = wp.get("commercial_opportunities") or {}
+        for k in ("who_pays", "budget_pain", "defensible_wedge", "build_vs_buy_trap", "business_model"):
+            if not str(comm.get(k, "")).strip():
+                errors.append(f"{code}: missing commercial_opportunities.{k}")
+            else:
+                check_text(f"{code}.commercial_opportunities.{k}", str(comm[k]), errors, check_circular=True)
     return errors
 
 
@@ -99,8 +111,8 @@ def validate_decks() -> list[str]:
         return ["data/decks.json missing"]
     data = json.loads(deck_path.read_text(encoding="utf-8"))
     decks = data.get("decks", [])
-    if len(decks) != 6:
-        errors.append(f"expected 6 conference decks (1 keynote + 5 tracks), found {len(decks)}")
+    if len(decks) != 7:
+        errors.append(f"expected 7 conference & investor decks (1 keynote + 5 tracks + 1 investor pitch), found {len(decks)}")
 
     for d in decks:
         code = d.get("code", "UNKNOWN")

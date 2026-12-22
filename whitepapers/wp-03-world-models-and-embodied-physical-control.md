@@ -49,7 +49,22 @@ A stiff arm turns a tiny position mismatch into a huge crash force, while a soft
 
 - **Where This Rule Stops:** Overly soft impedance cannot hold precision against heavy external loads, and overly short horizons can miss traps that require multi-step detour planning.
 
-## 6. Deterministic Zero-GPU Verification Evidence
+## 6. Where the Field Is Headed (Next 3 to 5 Years)
+
+- **Next 12 Months (Year 1):** Warehouse and factory pilots pair fast local force-limit shields with short-step planners that re-check live cameras every fraction of a second.
+- **By Year 3:** Persistent 3D spatial memory lets mobile robots and autonomous vehicles handle occluded objects, cluttered shelves, and deformable goods reliably.
+- **By Year 5:** General-purpose physical work cells run closed-loop simulation before every move, cutting robot setup time from months of custom coding to days.
+- **What Could Stall Progress:** Hardware maintenance costs, liability rules after physical accidents, or video-first labs ignoring hard contact physics and force sensing.
+
+## 7. Commercial Opportunities & Who Pays
+
+- **Who Pays:** Logistics warehouses, food and electronics manufacturers, autonomous fleet operators, and surgical or inspection robotics teams.
+- **Real Budget Pain:** One unexpected jam or collision halts an entire factory line and costs tens of thousands of dollars per hour in downtime.
+- **Defensible Product Wedge:** A hardware-agnostic safety shield and 3D contact-verification layer that certifies robot motions before they execute on live motors.
+- **Build-vs-Buy Trap:** Teams spend years recording demonstration videos without force limits, then discover their robot jams on slightly shifted boxes.
+- **Business Model:** Per-robot annual safety and control software subscription plus simulation-certification fees for fleet insurers.
+
+## 8. Deterministic Zero-GPU Verification Evidence
 
 - **Lab ID:** `lab04_compliant_flow_mpc`
 - **Measured Metrics:** `{"adaptive_h6_crashes_out_of_200": 0, "compliant_jams_out_of_200": 0, "fixed_h25_crashes_out_of_200": 106, "rigid_jams_out_of_200": 170}`

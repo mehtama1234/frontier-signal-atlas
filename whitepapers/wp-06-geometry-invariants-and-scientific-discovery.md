@@ -49,7 +49,22 @@ A physical law does not change just because you turn a camera sideways or relabe
 
 - **Where This Rule Stops:** Hard symmetry constraints hurt performance if the real environment contains hidden symmetry-breaking fields that the model was forbidden to represent.
 
-## 6. Deterministic Zero-GPU Verification Evidence
+## 6. Where the Field Is Headed (Next 3 to 5 Years)
+
+- **Next 12 Months (Year 1):** Materials, battery, and drug teams log both failed and successful lab runs so active-learning selectors stop wasting furnace and bench time.
+- **By Year 3:** Physics-locked simulators predict molecular folding, catalysis, and weather extremes 1,000x faster than classical solvers while obeying conservation laws.
+- **By Year 5:** Closed-loop automated wet labs design, synthesize, test, and update sparse physical equations continuously with human scientists setting goals.
+- **What Could Stall Progress:** Proprietary labs hiding negative failed-run data, or physical synthesis bottlenecks where robots still cannot make newly proposed compounds.
+
+## 7. Commercial Opportunities & Who Pays
+
+- **Who Pays:** Pharmaceutical R&D teams, battery and semiconductor materials firms, chemical manufacturers, and energy grid operators.
+- **Real Budget Pain:** Lab teams spend millions synthesizing candidates that look good in unconstrained simulations but fail immediately in physical ovens or assays.
+- **Defensible Product Wedge:** Symmetry-locked discovery platform that combines positive and negative lab logs to double or triple physical lab hit rates.
+- **Build-vs-Buy Trap:** Teams train generic deep models on positive-only published papers and waste months chasing compounds that cannot survive synthesis.
+- **Business Model:** Annual R&D platform license plus milestone or royalty sharing on verified new materials and drug candidates.
+
+## 8. Deterministic Zero-GPU Verification Evidence
 
 - **Lab ID:** `lab06_equivariant_wetlab_funnel`
 - **Measured Metrics:** `{"pass_fail_active_hits_per_100": 33.4, "physical_hit_lift": 2.2, "stability_only_hits_per_100": 15.2}`

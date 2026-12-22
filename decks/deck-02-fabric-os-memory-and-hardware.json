@@ -8,7 +8,7 @@
   "subtitle": "Why Moving Stored Numbers Costs More Time Than Math — and How Smaller Numbers & Batching Fix It",
   "audience": "Systems, Hardware & Infrastructure Teams",
   "duration_min": 25,
-  "slide_count": 10,
+  "slide_count": 11,
   "fundamental_limit": "waiting_or_movement",
   "review_status": "draft_awaiting_meaning_review",
   "claims_allowed": false,
@@ -180,6 +180,25 @@
     },
     {
       "number": 10,
+      "layout": "three_lens",
+      "kicker": "Next 3 to 5 Years & Commercial Opportunity",
+      "title": "Where This Field Is Headed — and Who Pays",
+      "subtitle": "Drop-in serving planner and router that automatically picks the right number packing, user grouping, and machine split to cut serving bills 3x",
+      "bullets": [
+        "Year 1–3 shift: Custom memory-first chips, optical interconnects, and shared conversation-memory pools cut the cost per million words by 5x to 10x",
+        "Year 5 horizon: Fast local AI runs directly on laptops, phones, and factory floor boxes using compact stored numbers while cloud clusters handle heavy multi-user batches",
+        "Who pays: Cloud providers, high-volume SaaS apps, voice-agent companies, and enterprises with six-figure monthly AI serving bills",
+        "Business model: Percentage of verified compute savings or per-cluster enterprise license for automated serving orchestration"
+      ],
+      "visual": {
+        "kind": "iso25d_pillar",
+        "key": "memory-bandwidth-serving-and-hardware-codesign"
+      },
+      "timing_min": 2.5,
+      "speaker_notes": "Year 1: Serving stacks split prompt reading and word writing onto separate machines and standardize 4-bit stored numbers across live production traffic. Budget pain: Live AI features lose money per user because expensive chips sit mostly idle waiting on memory wires during single-user replies. Stall risk: Rising memory-chip prices, power grid limits on data centers, or long-context apps that grow saved conversation memory faster than packing shrinks it."
+    },
+    {
+      "number": 11,
       "layout": "qa",
       "kicker": "Read the Whitepaper & Run the Lab",
       "title": "Next Steps & Q&A (WP-02)",

@@ -59,6 +59,19 @@ export interface WhitepaperRecord {
     industry_signal: string;
     gap_diagnosis: string;
   }[];
+  future_3_to_5_years?: {
+    year_1: string;
+    year_3: string;
+    year_5: string;
+    what_could_stall_it: string;
+  };
+  commercial_opportunities?: {
+    who_pays: string;
+    budget_pain: string;
+    defensible_wedge: string;
+    build_vs_buy_trap: string;
+    business_model: string;
+  };
   sources: { path: string; sha256: string; inspection_scope: string }[];
 }
 
@@ -213,6 +226,55 @@ export default function WhitepapersClientPage({
             <p style={{ margin: 0 }}><strong>Disproof Test:</strong> {active.why_ladder.disproof_test}</p>
           </div>
         </section>
+
+        {active.future_3_to_5_years ? (
+          <section className="panel" style={{ padding: "16px 18px" }}>
+            <div className="eyebrow">Where the Field Is Headed (Next 3 to 5 Years)</div>
+            <div style={{ display: "grid", gridTemplateColumns: "repeat(auto-fit, minmax(220px, 1fr))", gap: "10px", marginTop: "10px" }}>
+              <div style={{ padding: "10px 12px", borderRadius: "8px", background: "rgba(255,255,255,0.03)", border: "1px solid var(--border)" }}>
+                <strong>Next 12 Months (Year 1)</strong>
+                <p className="muted" style={{ margin: "6px 0 0", fontSize: "13px", lineHeight: 1.5 }}>{active.future_3_to_5_years.year_1}</p>
+              </div>
+              <div style={{ padding: "10px 12px", borderRadius: "8px", background: "rgba(255,255,255,0.03)", border: "1px solid var(--border)" }}>
+                <strong>By Year 3</strong>
+                <p className="muted" style={{ margin: "6px 0 0", fontSize: "13px", lineHeight: 1.5 }}>{active.future_3_to_5_years.year_3}</p>
+              </div>
+              <div style={{ padding: "10px 12px", borderRadius: "8px", background: "rgba(255,255,255,0.03)", border: "1px solid var(--border)" }}>
+                <strong>By Year 5</strong>
+                <p className="muted" style={{ margin: "6px 0 0", fontSize: "13px", lineHeight: 1.5 }}>{active.future_3_to_5_years.year_5}</p>
+              </div>
+              <div style={{ padding: "10px 12px", borderRadius: "8px", background: "rgba(255,255,255,0.03)", border: "1px solid var(--border)", borderLeft: "3px solid var(--accent, #a64b2a)" }}>
+                <strong>What Could Stall Progress</strong>
+                <p className="muted" style={{ margin: "6px 0 0", fontSize: "13px", lineHeight: 1.5 }}>{active.future_3_to_5_years.what_could_stall_it}</p>
+              </div>
+            </div>
+          </section>
+        ) : null}
+
+        {active.commercial_opportunities ? (
+          <section className="panel" style={{ padding: "16px 18px" }}>
+            <div className="eyebrow">Commercial Opportunities &amp; Who Pays</div>
+            <div style={{ display: "grid", gridTemplateColumns: "repeat(auto-fit, minmax(220px, 1fr))", gap: "10px", marginTop: "10px" }}>
+              <div style={{ padding: "10px 12px", borderRadius: "8px", background: "rgba(255,255,255,0.03)", border: "1px solid var(--border)" }}>
+                <strong>Who Pays</strong>
+                <p className="muted" style={{ margin: "6px 0 0", fontSize: "13px", lineHeight: 1.5 }}>{active.commercial_opportunities.who_pays}</p>
+              </div>
+              <div style={{ padding: "10px 12px", borderRadius: "8px", background: "rgba(255,255,255,0.03)", border: "1px solid var(--border)" }}>
+                <strong>Real Budget Pain</strong>
+                <p className="muted" style={{ margin: "6px 0 0", fontSize: "13px", lineHeight: 1.5 }}>{active.commercial_opportunities.budget_pain}</p>
+              </div>
+              <div style={{ padding: "10px 12px", borderRadius: "8px", background: "rgba(255,255,255,0.03)", border: "1px solid var(--border)", borderLeft: "3px solid var(--teal, #1f5f5b)" }}>
+                <strong>Defensible Product Wedge</strong>
+                <p className="muted" style={{ margin: "6px 0 0", fontSize: "13px", lineHeight: 1.5 }}>{active.commercial_opportunities.defensible_wedge}</p>
+              </div>
+              <div style={{ padding: "10px 12px", borderRadius: "8px", background: "rgba(255,255,255,0.03)", border: "1px solid var(--border)" }}>
+                <strong>Trap &amp; Business Model</strong>
+                <p className="muted" style={{ margin: "6px 0 4px", fontSize: "13px", lineHeight: 1.45 }}><strong>Trap:</strong> {active.commercial_opportunities.build_vs_buy_trap}</p>
+                <p className="muted" style={{ margin: 0, fontSize: "13px", lineHeight: 1.45 }}><strong>Model:</strong> {active.commercial_opportunities.business_model}</p>
+              </div>
+            </div>
+          </section>
+        ) : null}
 
         {active.lab_verification ? (
           <section className="panel" style={{ padding: "14px 16px" }}>

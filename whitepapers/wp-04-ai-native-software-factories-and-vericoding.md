@@ -49,7 +49,22 @@ Writing a fast draft is cheap, while proving that the draft does not break hidde
 
 - **Where This Rule Stops:** Automated gates only catch rules that have been specified; unstated product intent still requires human design review.
 
-## 6. Deterministic Zero-GPU Verification Evidence
+## 6. Where the Field Is Headed (Next 3 to 5 Years)
+
+- **Next 12 Months (Year 1):** Engineering teams shift from manual line-by-line review to automated check pipelines that block unverified AI pull requests before humans see them.
+- **By Year 3:** Engineers spend most of their week writing plain specifications, invariants, and test suites while sandboxed coding agents handle routine edits and upgrades.
+- **By Year 5:** Self-healing production operations detect regressions, isolate the bad change, generate a verified patch, and wait for one-click human sign-off.
+- **What Could Stall Progress:** Legacy codebases with zero automated tests, or organizations that measure developer output by lines of code written instead of defect-free releases.
+
+## 7. Commercial Opportunities & Who Pays
+
+- **Who Pays:** CTOs, VP Engineering leaders, DevSecOps teams, and regulated software companies in banking, defense, and healthcare.
+- **Real Budget Pain:** AI coding assistants doubled pull-request volume while production incidents and senior-engineer review fatigue surged.
+- **Defensible Product Wedge:** Automated verification airlock that runs isolated sandbox tests, permission checks, and invariant proofs on every AI-generated change before merge.
+- **Build-vs-Buy Trap:** Teams buy code-generation seats without verification gates and drown in technical debt within two quarters.
+- **Business Model:** Per-repository or per-engineer platform license tied to automated verification runs and compliance audit trails.
+
+## 8. Deterministic Zero-GPU Verification Evidence
 
 - **Lab ID:** `lab03_vericoding_authority_gates`
 - **Measured Metrics:** `{"escape_reduction_pct": 50.0, "gate_plus_human_escaped": 5, "human_only_escaped": 10, "injected_defects": 25}`

@@ -1,7 +1,7 @@
 # DECK-04: World-Action OS: Steady 3D Maps & Contact-Safe Physical Control
 
 > **Why Realistic Video Pixels Are Not Physics — and How Camera Checks & Hard Force Limits Stop Crashes**
-> **Audience:** Robotics, Autonomous Driving & Physical Control Teams · **Duration:** 25 min (10 slides) · `review_status: draft_awaiting_meaning_review` · `claims_allowed: false`
+> **Audience:** Robotics, Autonomous Driving & Physical Control Teams · **Duration:** 25 min (11 slides) · `review_status: draft_awaiting_meaning_review` · `claims_allowed: false`
 
 ---
 ## Slide 1: World-Action OS: Steady 3D Maps & Contact-Safe Physical Control
@@ -115,7 +115,20 @@
 > **Speaker Notes:** Full disproof test: If rigid high-gain control with 50-step diffusion and fixed 25-step lookahead matches compliant 4-step flow and adaptive lookahead on millimeter-jitter insertions, this limit does not bind.
 
 ---
-## Slide 10: Next Steps & Q&A (WP-03)
+## Slide 10: Where This Field Is Headed — and Who Pays
+*Next 3 to 5 Years & Commercial Opportunity · ~2.5 min · Layout: `three_lens` · Visual: `iso25d_pillar:world-models-and-embodied-physical-control`*
+
+**A hardware-agnostic safety shield and 3D contact-verification layer that certifies robot motions before they execute on live motors**
+
+- Year 1–3 shift: Persistent 3D spatial memory lets mobile robots and autonomous vehicles handle occluded objects, cluttered shelves, and deformable goods reliably
+- Year 5 horizon: General-purpose physical work cells run closed-loop simulation before every move, cutting robot setup time from months of custom coding to days
+- Who pays: Logistics warehouses, food and electronics manufacturers, autonomous fleet operators, and surgical or inspection robotics teams
+- Business model: Per-robot annual safety and control software subscription plus simulation-certification fees for fleet insurers
+
+> **Speaker Notes:** Year 1: Warehouse and factory pilots pair fast local force-limit shields with short-step planners that re-check live cameras every fraction of a second. Budget pain: One unexpected jam or collision halts an entire factory line and costs tens of thousands of dollars per hour in downtime. Stall risk: Hardware maintenance costs, liability rules after physical accidents, or video-first labs ignoring hard contact physics and force sensing.
+
+---
+## Slide 11: Next Steps & Q&A (WP-03)
 *Read the Whitepaper & Run the Lab · ~2.0 min · Layout: `qa` · Visual: `iso25d_limit:feedback_or_delay`*
 
 **Full whitepaper: whitepapers/wp-03-world-models-and-embodied-physical-control.md**

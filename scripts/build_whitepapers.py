@@ -51,6 +51,19 @@ PILLAR_CONFIG: list[dict[str, Any]] = [
             ("Why 4: Why does training on unchecked AI answers make future versions worse?", "Saving unchecked guesses feeds the scorer's blind spots straight back into the next training round."),
             ("Why 5: What hard limit sits at the bottom?", "Score vs. Real Goal: chasing a loose test score splits away from the real task until an exact pass-fail check closes the gap."),
         ],
+        "future_3_to_5_years": {
+            "year_1": "Teams move away from one-shot chat prompts toward multi-try loops checked by exact compilers, math checks, and pinned source ledgers.",
+            "year_3": "Domain-specific pass-fail checkers become standard in law, finance, medicine, and engineering, letting mid-size models beat giant unchecked models on real work.",
+            "year_5": "Continuous learning loops only save verified reasoning traces, turning private company workflows into audited knowledge assets that improve every week without drifting.",
+            "what_could_stall_it": "If teams keep training on unchecked synthetic text or rely on noisy human-approval scores for open-ended tasks, error rates will plateau or worsen.",
+        },
+        "commercial_opportunities": {
+            "who_pays": "Banks, healthcare networks, legal teams, engineering leaders, and AI platform teams who cannot afford quiet factual mistakes.",
+            "budget_pain": "Teams burn millions on large models and manual human QA because one silent mistake in a 10-step workflow ruins the whole output.",
+            "defensible_wedge": "Build the exact pass-fail checker and SHA-256 evidence ledger for one high-value vertical (such as audit compliance or financial filings) before expanding.",
+            "build_vs_buy_trap": "In-house teams underestimate how fast loose scorers break under heavy search and end up maintaining brittle prompt rules forever.",
+            "business_model": "Per-verified-workflow pricing plus enterprise governance seats for audit logs and human sign-off queues.",
+        },
     },
     {
         "code": "WP-02",
@@ -79,6 +92,19 @@ PILLAR_CONFIG: list[dict[str, Any]] = [
             ("Why 4: Why does mixing reading long questions and writing single words on one machine cause delays?", "Reading a long question hogs the chip while single-word writers wait in line for memory wires."),
             ("Why 5: What hard limit sits at the bottom?", "Waiting on Data Movement: the speed of moving bytes over wires—not raw math speed—caps live answers until you shrink the bytes moved per word."),
         ],
+        "future_3_to_5_years": {
+            "year_1": "Serving stacks split prompt reading and word writing onto separate machines and standardize 4-bit stored numbers across live production traffic.",
+            "year_3": "Custom memory-first chips, optical interconnects, and shared conversation-memory pools cut the cost per million words by 5x to 10x.",
+            "year_5": "Fast local AI runs directly on laptops, phones, and factory floor boxes using compact stored numbers while cloud clusters handle heavy multi-user batches.",
+            "what_could_stall_it": "Rising memory-chip prices, power grid limits on data centers, or long-context apps that grow saved conversation memory faster than packing shrinks it.",
+        },
+        "commercial_opportunities": {
+            "who_pays": "Cloud providers, high-volume SaaS apps, voice-agent companies, and enterprises with six-figure monthly AI serving bills.",
+            "budget_pain": "Live AI features lose money per user because expensive chips sit mostly idle waiting on memory wires during single-user replies.",
+            "defensible_wedge": "Drop-in serving planner and router that automatically picks the right number packing, user grouping, and machine split to cut serving bills 3x.",
+            "build_vs_buy_trap": "Teams buy newer, pricier chips expecting instant speedups when their real bottleneck is ungrouped traffic and unpacked memory.",
+            "business_model": "Percentage of verified compute savings or per-cluster enterprise license for automated serving orchestration.",
+        },
     },
     {
         "code": "WP-03",
@@ -110,6 +136,19 @@ PILLAR_CONFIG: list[dict[str, Any]] = [
             ("Why 4: Why do slow remote planners miss sudden slips or bumps?", "By the time a late correction arrives, real motion has already carried the arm past recovery."),
             ("Why 5: What hard limit sits at the bottom?", "Hard Physical Ceiling paired with Late Feedback: solid objects, force limits, and timing delays cannot be softened by averaging."),
         ],
+        "future_3_to_5_years": {
+            "year_1": "Warehouse and factory pilots pair fast local force-limit shields with short-step planners that re-check live cameras every fraction of a second.",
+            "year_3": "Persistent 3D spatial memory lets mobile robots and autonomous vehicles handle occluded objects, cluttered shelves, and deformable goods reliably.",
+            "year_5": "General-purpose physical work cells run closed-loop simulation before every move, cutting robot setup time from months of custom coding to days.",
+            "what_could_stall_it": "Hardware maintenance costs, liability rules after physical accidents, or video-first labs ignoring hard contact physics and force sensing.",
+        },
+        "commercial_opportunities": {
+            "who_pays": "Logistics warehouses, food and electronics manufacturers, autonomous fleet operators, and surgical or inspection robotics teams.",
+            "budget_pain": "One unexpected jam or collision halts an entire factory line and costs tens of thousands of dollars per hour in downtime.",
+            "defensible_wedge": "A hardware-agnostic safety shield and 3D contact-verification layer that certifies robot motions before they execute on live motors.",
+            "build_vs_buy_trap": "Teams spend years recording demonstration videos without force limits, then discover their robot jams on slightly shifted boxes.",
+            "business_model": "Per-robot annual safety and control software subscription plus simulation-certification fees for fleet insurers.",
+        },
     },
     {
         "code": "WP-04",
@@ -138,6 +177,19 @@ PILLAR_CONFIG: list[dict[str, Any]] = [
             ("Why 4: Why must coding tools run inside locked test rooms with narrow permissions?", "One stray command or database edit can cause damage that cannot be undone."),
             ("Why 5: What hard limit sits at the bottom?", "Hard Physical and Logic Boundaries: software rules, type checks, and permission locks must be enforced automatically rather than hoped for."),
         ],
+        "future_3_to_5_years": {
+            "year_1": "Engineering teams shift from manual line-by-line review to automated check pipelines that block unverified AI pull requests before humans see them.",
+            "year_3": "Engineers spend most of their week writing plain specifications, invariants, and test suites while sandboxed coding agents handle routine edits and upgrades.",
+            "year_5": "Self-healing production operations detect regressions, isolate the bad change, generate a verified patch, and wait for one-click human sign-off.",
+            "what_could_stall_it": "Legacy codebases with zero automated tests, or organizations that measure developer output by lines of code written instead of defect-free releases.",
+        },
+        "commercial_opportunities": {
+            "who_pays": "CTOs, VP Engineering leaders, DevSecOps teams, and regulated software companies in banking, defense, and healthcare.",
+            "budget_pain": "AI coding assistants doubled pull-request volume while production incidents and senior-engineer review fatigue surged.",
+            "defensible_wedge": "Automated verification airlock that runs isolated sandbox tests, permission checks, and invariant proofs on every AI-generated change before merge.",
+            "build_vs_buy_trap": "Teams buy code-generation seats without verification gates and drown in technical debt within two quarters.",
+            "business_model": "Per-repository or per-engineer platform license tied to automated verification runs and compliance audit trails.",
+        },
     },
     {
         "code": "WP-05",
@@ -166,6 +218,19 @@ PILLAR_CONFIG: list[dict[str, Any]] = [
             ("Why 4: Why must tool permissions stay tight even as monitoring improves?", "No single detector catches every failure, so allowed actions must stay capped at the boundary."),
             ("Why 5: What hard limit sits at the bottom?", "Score vs. Real Goal: approval ratings only approximate real safety, so locked permissions and human sign-off must enforce hard limits."),
         ],
+        "future_3_to_5_years": {
+            "year_1": "Enterprises separate untrusted outside text from live tool permissions using hard policy firewalls and mandatory human approval for money or data writes.",
+            "year_3": "Internal pathway inspection tools flag deceptive shortcuts and hidden prompt traps before new models pass security sign-off.",
+            "year_5": "Certified tool-permission cages become an insurance and regulatory requirement for every autonomous enterprise assistant.",
+            "what_could_stall_it": "Deploying broad tool access faster than permission isolation, or treating polite chat benchmarks as proof of security under attack.",
+        },
+        "commercial_opportunities": {
+            "who_pays": "CISOs, compliance officers, financial institutions, and enterprise AI platform owners deploying tool-using assistants.",
+            "budget_pain": "Security teams block AI rollouts for months because one hidden text injection can exfiltrate customer data or trigger unauthorized payments.",
+            "defensible_wedge": "Capability firewall and least-privilege escrow cage that sits between any AI model and company APIs with instant kill switches and audit logs.",
+            "build_vs_buy_trap": "Teams rely on system-prompt warnings ('please do not leak data') instead of hard mechanical permission checks outside the model.",
+            "business_model": "Enterprise security SaaS priced per protected agent workflow and compliance audit seat.",
+        },
     },
     {
         "code": "WP-06",
@@ -194,6 +259,19 @@ PILLAR_CONFIG: list[dict[str, Any]] = [
             ("Why 4: Why does building symmetry directly into the program save huge amounts of lab data?", "One real measurement automatically teaches the program every rotated or shifted version of the same object."),
             ("Why 5: What hard limit sits at the bottom?", "Too Few Examples: real-world lab measurements are sparse, so built-in physical rules and direct lab tests must guide the search."),
         ],
+        "future_3_to_5_years": {
+            "year_1": "Materials, battery, and drug teams log both failed and successful lab runs so active-learning selectors stop wasting furnace and bench time.",
+            "year_3": "Physics-locked simulators predict molecular folding, catalysis, and weather extremes 1,000x faster than classical solvers while obeying conservation laws.",
+            "year_5": "Closed-loop automated wet labs design, synthesize, test, and update sparse physical equations continuously with human scientists setting goals.",
+            "what_could_stall_it": "Proprietary labs hiding negative failed-run data, or physical synthesis bottlenecks where robots still cannot make newly proposed compounds.",
+        },
+        "commercial_opportunities": {
+            "who_pays": "Pharmaceutical R&D teams, battery and semiconductor materials firms, chemical manufacturers, and energy grid operators.",
+            "budget_pain": "Lab teams spend millions synthesizing candidates that look good in unconstrained simulations but fail immediately in physical ovens or assays.",
+            "defensible_wedge": "Symmetry-locked discovery platform that combines positive and negative lab logs to double or triple physical lab hit rates.",
+            "build_vs_buy_trap": "Teams train generic deep models on positive-only published papers and waste months chasing compounds that cannot survive synthesis.",
+            "business_model": "Annual R&D platform license plus milestone or royalty sharing on verified new materials and drug candidates.",
+        },
     },
     {
         "code": "WP-07",
@@ -221,6 +299,19 @@ PILLAR_CONFIG: list[dict[str, Any]] = [
             ("Why 4: Why do delayed prices or reports make group swings worse?", "Programs keep pushing after the shortage or surplus has already flipped, creating wild up-and-down cycles."),
             ("Why 5: What hard limit sits at the bottom?", "Late Feedback paired with Score vs. Real Goal: delayed linked reactions destabilize groups unless clear rules and automatic pauses damp the loop."),
         ],
+        "future_3_to_5_years": {
+            "year_1": "E-commerce marketplaces, ad exchanges, and supply chains add rate limits, escrow deposits, and automated circuit breakers for bot-to-bot traffic.",
+            "year_3": "Agent-to-agent procurement and travel booking rely on verified clearinghouses that check commitments and punish flaky cancellations.",
+            "year_5": "Regulated multi-agent stress testing becomes mandatory for financial exchanges, energy grids, and automated marketplaces—like bank stress tests today.",
+            "what_could_stall_it": "Open marketplaces letting unverified bots spam quotes with zero deposit cost, causing trust collapse and human opt-out.",
+        },
+        "commercial_opportunities": {
+            "who_pays": "Online marketplaces, ad networks, supply-chain exchanges, financial trading venues, and fintech clearinghouses.",
+            "budget_pain": "Automated pricing bots and correlated AI agents cause sudden liquidity droughts, runaway fee spikes, and antitrust exposure.",
+            "defensible_wedge": "Multi-agent stress-test simulator and programmable escrow clearinghouse that catches group cascades before live launch.",
+            "build_vs_buy_trap": "Platforms test each agent feature in isolation and only discover correlated feedback crashes during peak traffic.",
+            "business_model": "Transaction clearing fee on verified agent trades plus annual enterprise risk-simulation subscription.",
+        },
     },
     {
         "code": "WP-08",
@@ -247,6 +338,19 @@ PILLAR_CONFIG: list[dict[str, Any]] = [
             ("Why 4: Why do shared logs require a strict majority of servers to agree before saving?", "Any two majorities must share at least one server, which guarantees one single agreed history."),
             ("Why 5: What hard limit sits at the bottom?", "Missing Information: you cannot recover true cause-and-effect or shared agreement from signals that never carried the needed facts."),
         ],
+        "future_3_to_5_years": {
+            "year_1": "Product and ML teams replace ad-hoc log correlations with automated causal-graph checks and repeatable change-test gates before shipping.",
+            "year_3": "Distributed AI agent state runs on majority-vote transaction logs so dropped connections never trigger duplicate payments or corrupted records.",
+            "year_5": "Decision engines automatically flag when available data cannot answer a business question, requesting the exact minimum experiment needed.",
+            "what_could_stall_it": "Executive pressure to ship fast on noisy observational dashboards without running controlled change tests.",
+        },
+        "commercial_opportunities": {
+            "who_pays": "Data-platform leaders, growth and pricing teams, fintech infrastructure engineers, and enterprise AI reliability teams.",
+            "budget_pain": "Companies lose millions shipping product changes backed by flawed observational correlations or suffering duplicate agent transactions during outages.",
+            "defensible_wedge": "Causal evaluation and majority-vote state engine that catches biased experiments and guarantees exact-once agent execution.",
+            "build_vs_buy_trap": "Teams build custom A/B dashboards that ignore hidden confounders and retry loops that double-charge customers during network blips.",
+            "business_model": "Usage-based experimentation and state-ledger SaaS with enterprise SLA tiers.",
+        },
     },
 ]
 
@@ -351,6 +455,8 @@ def build_pillar_whitepaper(
         "precise_terms": mml.get("precise_terms", []),
         "themes": linked_themes,
         "trends": linked_trends,
+        "future_3_to_5_years": cfg["future_3_to_5_years"],
+        "commercial_opportunities": cfg["commercial_opportunities"],
         "lab_verification": lab,
         "linked_bets": linked_bets,
         "sources": sources,
@@ -466,6 +572,19 @@ def build_master_whitepaper(
             }
             for ns in vision_map.get("north_stars", [])
         ],
+        "future_3_to_5_years": {
+            "year_1": "Enterprises stop funding unchecked chat demos and require exact pass-fail checks, 4-bit serving plans, and locked tool permissions before launch.",
+            "year_3": "Most production value shifts from raw model size to verification airlocks, memory-first serving routers, physical safety shields, and physics-locked lab tools.",
+            "year_5": "Audited, SHA-256-pinned operating layers become standard infrastructure across finance, software factories, robotics fleets, and automated science labs.",
+            "what_could_stall_it": "If buyers keep rewarding flashy demos over verified reliability, or if regulatory and energy ceilings slow deployment faster than serving costs drop.",
+        },
+        "commercial_opportunities": {
+            "who_pays": "CTOs, CISOs, VP Engineering, Cloud Infrastructure leads, Robotics Fleet operators, and Pharmaceutical / Materials R&D leaders.",
+            "budget_pain": "Organizations spend billions on AI compute and pilots while production reliability, serving cost per user, and safety sign-offs stall rollout.",
+            "defensible_wedge": "Own the verification, serving-planner, and governance layer that sits around any base model—so customers stay protected even as base models change.",
+            "build_vs_buy_trap": "Companies try to prompt their way past physical memory wires, contact limits, and proxy-score loopholes instead of enforcing hard gates.",
+            "business_model": "Open plain-language community research and laptop labs at the top of the funnel, paired with paid enterprise governance, private workspaces, and SLA APIs.",
+        },
         "sources": sources,
     }
 
@@ -521,10 +640,35 @@ def render_whitepaper_md(wp: dict[str, Any]) -> str:
         "",
     ])
 
+    fut = wp.get("future_3_to_5_years")
+    if fut:
+        lines.extend([
+            "## 6. Where the Field Is Headed (Next 3 to 5 Years)",
+            "",
+            f"- **Next 12 Months (Year 1):** {fut['year_1']}",
+            f"- **By Year 3:** {fut['year_3']}",
+            f"- **By Year 5:** {fut['year_5']}",
+            f"- **What Could Stall Progress:** {fut['what_could_stall_it']}",
+            "",
+        ])
+
+    comm = wp.get("commercial_opportunities")
+    if comm:
+        lines.extend([
+            "## 7. Commercial Opportunities & Who Pays",
+            "",
+            f"- **Who Pays:** {comm['who_pays']}",
+            f"- **Real Budget Pain:** {comm['budget_pain']}",
+            f"- **Defensible Product Wedge:** {comm['defensible_wedge']}",
+            f"- **Build-vs-Buy Trap:** {comm['build_vs_buy_trap']}",
+            f"- **Business Model:** {comm['business_model']}",
+            "",
+        ])
+
     if wp.get("lab_verification"):
         lab = wp["lab_verification"]
         lines.extend([
-            "## 6. Deterministic Zero-GPU Verification Evidence",
+            "## 8. Deterministic Zero-GPU Verification Evidence",
             "",
             f"- **Lab ID:** `{lab.get('lab_id', '')}`",
             f"- **Measured Metrics:** `{json.dumps(lab.get('metrics', {}), sort_keys=True)}`",

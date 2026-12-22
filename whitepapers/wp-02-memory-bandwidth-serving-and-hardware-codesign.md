@@ -49,7 +49,22 @@ Doing math inside a chip is fast, while hauling stored numbers over wires from m
 
 - **Where This Rule Stops:** At very large batch sizes or long dense prefills, arithmetic units saturate first and memory compression stops speeding up execution.
 
-## 6. Deterministic Zero-GPU Verification Evidence
+## 6. Where the Field Is Headed (Next 3 to 5 Years)
+
+- **Next 12 Months (Year 1):** Serving stacks split prompt reading and word writing onto separate machines and standardize 4-bit stored numbers across live production traffic.
+- **By Year 3:** Custom memory-first chips, optical interconnects, and shared conversation-memory pools cut the cost per million words by 5x to 10x.
+- **By Year 5:** Fast local AI runs directly on laptops, phones, and factory floor boxes using compact stored numbers while cloud clusters handle heavy multi-user batches.
+- **What Could Stall Progress:** Rising memory-chip prices, power grid limits on data centers, or long-context apps that grow saved conversation memory faster than packing shrinks it.
+
+## 7. Commercial Opportunities & Who Pays
+
+- **Who Pays:** Cloud providers, high-volume SaaS apps, voice-agent companies, and enterprises with six-figure monthly AI serving bills.
+- **Real Budget Pain:** Live AI features lose money per user because expensive chips sit mostly idle waiting on memory wires during single-user replies.
+- **Defensible Product Wedge:** Drop-in serving planner and router that automatically picks the right number packing, user grouping, and machine split to cut serving bills 3x.
+- **Build-vs-Buy Trap:** Teams buy newer, pricier chips expecting instant speedups when their real bottleneck is ungrouped traffic and unpacked memory.
+- **Business Model:** Percentage of verified compute savings or per-cluster enterprise license for automated serving orchestration.
+
+## 8. Deterministic Zero-GPU Verification Evidence
 
 - **Lab ID:** `lab02_memory_bandwidth_roofline`
 - **Measured Metrics:** `{"batch1_fp16_ms": 41.79, "batch1_int4_ms": 10.45, "batch32_fp16_ms": 41.79, "batch32_throughput_gain": 32.0, "int4_decode_speedup": 4.0}`

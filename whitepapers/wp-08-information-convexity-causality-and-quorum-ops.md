@@ -49,7 +49,22 @@ A tiny test slice swings wildly from pure chance, so reacting to every dip cause
 
 - **Where This Rule Stops:** Excessive pooling across truly unrelated populations can mask a sharp localized outage if group variance is forced too small.
 
-## 6. Deterministic Zero-GPU Verification Evidence
+## 6. Where the Field Is Headed (Next 3 to 5 Years)
+
+- **Next 12 Months (Year 1):** Product and ML teams replace ad-hoc log correlations with automated causal-graph checks and repeatable change-test gates before shipping.
+- **By Year 3:** Distributed AI agent state runs on majority-vote transaction logs so dropped connections never trigger duplicate payments or corrupted records.
+- **By Year 5:** Decision engines automatically flag when available data cannot answer a business question, requesting the exact minimum experiment needed.
+- **What Could Stall Progress:** Executive pressure to ship fast on noisy observational dashboards without running controlled change tests.
+
+## 7. Commercial Opportunities & Who Pays
+
+- **Who Pays:** Data-platform leaders, growth and pricing teams, fintech infrastructure engineers, and enterprise AI reliability teams.
+- **Real Budget Pain:** Companies lose millions shipping product changes backed by flawed observational correlations or suffering duplicate agent transactions during outages.
+- **Defensible Product Wedge:** Causal evaluation and majority-vote state engine that catches biased experiments and guarantees exact-once agent execution.
+- **Build-vs-Buy Trap:** Teams build custom A/B dashboards that ignore hidden confounders and retry loops that double-charge customers during network blips.
+- **Business Model:** Usage-based experimentation and state-ledger SaaS with enterprise SLA tiers.
+
+## 8. Deterministic Zero-GPU Verification Evidence
 
 - **Lab ID:** `lab08_partial_pooling_quorum`
 - **Measured Metrics:** `{"idempotent_quorum_duplicate_writes": 0, "naive_retry_duplicate_writes": 17, "pooled_false_rollbacks_of_20": 0, "raw_slice_false_rollbacks_of_20": 3}`

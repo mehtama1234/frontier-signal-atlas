@@ -176,6 +176,19 @@
       "source_sha256": "62b25d127535469e"
     }
   ],
+  "future_3_to_5_years": {
+    "year_1": "E-commerce marketplaces, ad exchanges, and supply chains add rate limits, escrow deposits, and automated circuit breakers for bot-to-bot traffic.",
+    "year_3": "Agent-to-agent procurement and travel booking rely on verified clearinghouses that check commitments and punish flaky cancellations.",
+    "year_5": "Regulated multi-agent stress testing becomes mandatory for financial exchanges, energy grids, and automated marketplaces—like bank stress tests today.",
+    "what_could_stall_it": "Open marketplaces letting unverified bots spam quotes with zero deposit cost, causing trust collapse and human opt-out."
+  },
+  "commercial_opportunities": {
+    "who_pays": "Online marketplaces, ad networks, supply-chain exchanges, financial trading venues, and fintech clearinghouses.",
+    "budget_pain": "Automated pricing bots and correlated AI agents cause sudden liquidity droughts, runaway fee spikes, and antitrust exposure.",
+    "defensible_wedge": "Multi-agent stress-test simulator and programmable escrow clearinghouse that catches group cascades before live launch.",
+    "build_vs_buy_trap": "Platforms test each agent feature in isolation and only discover correlated feedback crashes during peak traffic.",
+    "business_model": "Transaction clearing fee on verified agent trades plus annual enterprise risk-simulation subscription."
+  },
   "lab_verification": {
     "lab_id": "lab05_coupled_agent_cascades",
     "topic": "strategic-agents-markets-and-collective-cascades",

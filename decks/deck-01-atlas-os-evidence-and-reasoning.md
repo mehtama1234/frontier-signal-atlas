@@ -1,7 +1,7 @@
 # DECK-01: AtlasOS: Checkable Reasoning, Cause-and-Effect Proof & Pinned Evidence
 
 > **Closing the Gap Between Loose Test Scores and Real Goals with Exact Pass-Fail Checks**
-> **Audience:** Research Leads, Evaluation & Reasoning Teams · **Duration:** 25 min (10 slides) · `review_status: draft_awaiting_meaning_review` · `claims_allowed: false`
+> **Audience:** Research Leads, Evaluation & Reasoning Teams · **Duration:** 25 min (11 slides) · `review_status: draft_awaiting_meaning_review` · `claims_allowed: false`
 
 ---
 ## Slide 1: AtlasOS: Checkable Reasoning, Cause-and-Effect Proof & Pinned Evidence
@@ -114,7 +114,20 @@
 > **Speaker Notes:** Full disproof test: If increasing search attempts from 4 to 64 against a learned preference judge keeps real held-out pass rate rising with zero proxy-hacking drop, this limit does not bind.
 
 ---
-## Slide 10: Next Steps & Q&A (WP-01)
+## Slide 10: Where This Field Is Headed — and Who Pays
+*Next 3 to 5 Years & Commercial Opportunity · ~2.5 min · Layout: `three_lens` · Visual: `iso25d_pillar:verifiable-reasoning-and-data-flywheels`*
+
+**Build the exact pass-fail checker and SHA-256 evidence ledger for one high-value vertical (such as audit compliance or financial filings) before expanding**
+
+- Year 1–3 shift: Domain-specific pass-fail checkers become standard in law, finance, medicine, and engineering, letting mid-size models beat giant unchecked models on real work
+- Year 5 horizon: Continuous learning loops only save verified reasoning traces, turning private company workflows into audited knowledge assets that improve every week without drifting
+- Who pays: Banks, healthcare networks, legal teams, engineering leaders, and AI platform teams who cannot afford quiet factual mistakes
+- Business model: Per-verified-workflow pricing plus enterprise governance seats for audit logs and human sign-off queues
+
+> **Speaker Notes:** Year 1: Teams move away from one-shot chat prompts toward multi-try loops checked by exact compilers, math checks, and pinned source ledgers. Budget pain: Teams burn millions on large models and manual human QA because one silent mistake in a 10-step workflow ruins the whole output. Stall risk: If teams keep training on unchecked synthetic text or rely on noisy human-approval scores for open-ended tasks, error rates will plateau or worsen.
+
+---
+## Slide 11: Next Steps & Q&A (WP-01)
 *Read the Whitepaper & Run the Lab · ~2.0 min · Layout: `qa` · Visual: `iso25d_limit:incentive_or_proxy_gap`*
 
 **Full whitepaper: whitepapers/wp-01-verifiable-reasoning-and-data-flywheels.md**

@@ -316,6 +316,19 @@
       "source_sha256": "b44d4e7965ee3928"
     }
   ],
+  "future_3_to_5_years": {
+    "year_1": "Serving stacks split prompt reading and word writing onto separate machines and standardize 4-bit stored numbers across live production traffic.",
+    "year_3": "Custom memory-first chips, optical interconnects, and shared conversation-memory pools cut the cost per million words by 5x to 10x.",
+    "year_5": "Fast local AI runs directly on laptops, phones, and factory floor boxes using compact stored numbers while cloud clusters handle heavy multi-user batches.",
+    "what_could_stall_it": "Rising memory-chip prices, power grid limits on data centers, or long-context apps that grow saved conversation memory faster than packing shrinks it."
+  },
+  "commercial_opportunities": {
+    "who_pays": "Cloud providers, high-volume SaaS apps, voice-agent companies, and enterprises with six-figure monthly AI serving bills.",
+    "budget_pain": "Live AI features lose money per user because expensive chips sit mostly idle waiting on memory wires during single-user replies.",
+    "defensible_wedge": "Drop-in serving planner and router that automatically picks the right number packing, user grouping, and machine split to cut serving bills 3x.",
+    "build_vs_buy_trap": "Teams buy newer, pricier chips expecting instant speedups when their real bottleneck is ungrouped traffic and unpacked memory.",
+    "business_model": "Percentage of verified compute savings or per-cluster enterprise license for automated serving orchestration."
+  },
   "lab_verification": {
     "lab_id": "lab02_memory_bandwidth_roofline",
     "topic": "memory-bandwidth-serving-and-hardware-codesign",

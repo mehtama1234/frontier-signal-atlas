@@ -457,6 +457,19 @@
       "source_sha256": "564ae90a291bd186"
     }
   ],
+  "future_3_to_5_years": {
+    "year_1": "Warehouse and factory pilots pair fast local force-limit shields with short-step planners that re-check live cameras every fraction of a second.",
+    "year_3": "Persistent 3D spatial memory lets mobile robots and autonomous vehicles handle occluded objects, cluttered shelves, and deformable goods reliably.",
+    "year_5": "General-purpose physical work cells run closed-loop simulation before every move, cutting robot setup time from months of custom coding to days.",
+    "what_could_stall_it": "Hardware maintenance costs, liability rules after physical accidents, or video-first labs ignoring hard contact physics and force sensing."
+  },
+  "commercial_opportunities": {
+    "who_pays": "Logistics warehouses, food and electronics manufacturers, autonomous fleet operators, and surgical or inspection robotics teams.",
+    "budget_pain": "One unexpected jam or collision halts an entire factory line and costs tens of thousands of dollars per hour in downtime.",
+    "defensible_wedge": "A hardware-agnostic safety shield and 3D contact-verification layer that certifies robot motions before they execute on live motors.",
+    "build_vs_buy_trap": "Teams spend years recording demonstration videos without force limits, then discover their robot jams on slightly shifted boxes.",
+    "business_model": "Per-robot annual safety and control software subscription plus simulation-certification fees for fleet insurers."
+  },
   "lab_verification": {
     "lab_id": "lab04_compliant_flow_mpc",
     "topic": "world-models-and-embodied-physical-control",

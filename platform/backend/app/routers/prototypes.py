@@ -13,16 +13,39 @@ from typing import Any
 
 from fastapi import APIRouter, Query
 
-REPO_ROOT = Path(__file__).resolve().parents[4]
+import os
+
+def _find_repo_root() -> Path:
+    here = Path(__file__).resolve()
+    for parent in here.parents:
+        if (parent / "prototypes" / "causal_dag_eval_engine.py").exists():
+            return parent
+    repos_root = Path(os.environ.get("REPOS_ROOT", "/repos"))
+    candidate = repos_root / "frontier-signal-atlas"
+    if (candidate / "prototypes" / "causal_dag_eval_engine.py").exists():
+        return candidate
+    return here.parents[-1]
+
+
+REPO_ROOT = _find_repo_root()
 PROTOTYPES_DIR = REPO_ROOT / "prototypes"
-if str(PROTOTYPES_DIR) not in sys.path:
+if PROTOTYPES_DIR.exists() and str(PROTOTYPES_DIR) not in sys.path:
     sys.path.insert(0, str(PROTOTYPES_DIR))
 
-import causal_dag_eval_engine
-import horizon_adaptive_mpc_shield
-import invariant_equation_discoverer
-import roofline_kv_serving_planner
-import verifiable_agent_escrow_cage
+try:
+    import causal_dag_eval_engine
+    import horizon_adaptive_mpc_shield
+    import invariant_equation_discoverer
+    import roofline_kv_serving_planner
+    import verifiable_agent_escrow_cage
+    _PROTOTYPES_AVAILABLE = True
+except ImportError:
+    causal_dag_eval_engine = None  # type: ignore[assignment]
+    horizon_adaptive_mpc_shield = None  # type: ignore[assignment]
+    invariant_equation_discoverer = None  # type: ignore[assignment]
+    roofline_kv_serving_planner = None  # type: ignore[assignment]
+    verifiable_agent_escrow_cage = None  # type: ignore[assignment]
+    _PROTOTYPES_AVAILABLE = False
 
 router = APIRouter(prefix="/prototypes", tags=["prototypes"])
 

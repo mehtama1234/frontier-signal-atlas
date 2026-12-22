@@ -204,6 +204,19 @@
       "source_sha256": "a5030de55604d54d"
     }
   ],
+  "future_3_to_5_years": {
+    "year_1": "Product and ML teams replace ad-hoc log correlations with automated causal-graph checks and repeatable change-test gates before shipping.",
+    "year_3": "Distributed AI agent state runs on majority-vote transaction logs so dropped connections never trigger duplicate payments or corrupted records.",
+    "year_5": "Decision engines automatically flag when available data cannot answer a business question, requesting the exact minimum experiment needed.",
+    "what_could_stall_it": "Executive pressure to ship fast on noisy observational dashboards without running controlled change tests."
+  },
+  "commercial_opportunities": {
+    "who_pays": "Data-platform leaders, growth and pricing teams, fintech infrastructure engineers, and enterprise AI reliability teams.",
+    "budget_pain": "Companies lose millions shipping product changes backed by flawed observational correlations or suffering duplicate agent transactions during outages.",
+    "defensible_wedge": "Causal evaluation and majority-vote state engine that catches biased experiments and guarantees exact-once agent execution.",
+    "build_vs_buy_trap": "Teams build custom A/B dashboards that ignore hidden confounders and retry loops that double-charge customers during network blips.",
+    "business_model": "Usage-based experimentation and state-ledger SaaS with enterprise SLA tiers."
+  },
   "lab_verification": {
     "lab_id": "lab08_partial_pooling_quorum",
     "topic": "information-convexity-causality-and-quorum-ops",

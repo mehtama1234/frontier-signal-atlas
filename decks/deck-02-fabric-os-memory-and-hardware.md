@@ -1,7 +1,7 @@
 # DECK-02: FabricOS: Breaking the Memory-Wire Slowdown in Live AI
 
 > **Why Moving Stored Numbers Costs More Time Than Math — and How Smaller Numbers & Batching Fix It**
-> **Audience:** Systems, Hardware & Infrastructure Teams · **Duration:** 25 min (10 slides) · `review_status: draft_awaiting_meaning_review` · `claims_allowed: false`
+> **Audience:** Systems, Hardware & Infrastructure Teams · **Duration:** 25 min (11 slides) · `review_status: draft_awaiting_meaning_review` · `claims_allowed: false`
 
 ---
 ## Slide 1: FabricOS: Breaking the Memory-Wire Slowdown in Live AI
@@ -115,7 +115,20 @@
 > **Speaker Notes:** Full disproof test: If doubling arithmetic speed while holding memory bandwidth fixed cuts single-user token latency by nearly half, memory movement is not the bottleneck.
 
 ---
-## Slide 10: Next Steps & Q&A (WP-02)
+## Slide 10: Where This Field Is Headed — and Who Pays
+*Next 3 to 5 Years & Commercial Opportunity · ~2.5 min · Layout: `three_lens` · Visual: `iso25d_pillar:memory-bandwidth-serving-and-hardware-codesign`*
+
+**Drop-in serving planner and router that automatically picks the right number packing, user grouping, and machine split to cut serving bills 3x**
+
+- Year 1–3 shift: Custom memory-first chips, optical interconnects, and shared conversation-memory pools cut the cost per million words by 5x to 10x
+- Year 5 horizon: Fast local AI runs directly on laptops, phones, and factory floor boxes using compact stored numbers while cloud clusters handle heavy multi-user batches
+- Who pays: Cloud providers, high-volume SaaS apps, voice-agent companies, and enterprises with six-figure monthly AI serving bills
+- Business model: Percentage of verified compute savings or per-cluster enterprise license for automated serving orchestration
+
+> **Speaker Notes:** Year 1: Serving stacks split prompt reading and word writing onto separate machines and standardize 4-bit stored numbers across live production traffic. Budget pain: Live AI features lose money per user because expensive chips sit mostly idle waiting on memory wires during single-user replies. Stall risk: Rising memory-chip prices, power grid limits on data centers, or long-context apps that grow saved conversation memory faster than packing shrinks it.
+
+---
+## Slide 11: Next Steps & Q&A (WP-02)
 *Read the Whitepaper & Run the Lab · ~2.0 min · Layout: `qa` · Visual: `iso25d_limit:waiting_or_movement`*
 
 **Full whitepaper: whitepapers/wp-02-memory-bandwidth-serving-and-hardware-codesign.md**

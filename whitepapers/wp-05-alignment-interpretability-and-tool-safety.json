@@ -246,6 +246,19 @@
       "source_sha256": "b2f259918b01633e"
     }
   ],
+  "future_3_to_5_years": {
+    "year_1": "Enterprises separate untrusted outside text from live tool permissions using hard policy firewalls and mandatory human approval for money or data writes.",
+    "year_3": "Internal pathway inspection tools flag deceptive shortcuts and hidden prompt traps before new models pass security sign-off.",
+    "year_5": "Certified tool-permission cages become an insurance and regulatory requirement for every autonomous enterprise assistant.",
+    "what_could_stall_it": "Deploying broad tool access faster than permission isolation, or treating polite chat benchmarks as proof of security under attack."
+  },
+  "commercial_opportunities": {
+    "who_pays": "CISOs, compliance officers, financial institutions, and enterprise AI platform owners deploying tool-using assistants.",
+    "budget_pain": "Security teams block AI rollouts for months because one hidden text injection can exfiltrate customer data or trigger unauthorized payments.",
+    "defensible_wedge": "Capability firewall and least-privilege escrow cage that sits between any AI model and company APIs with instant kill switches and audit logs.",
+    "build_vs_buy_trap": "Teams rely on system-prompt warnings ('please do not leak data') instead of hard mechanical permission checks outside the model.",
+    "business_model": "Enterprise security SaaS priced per protected agent workflow and compliance audit seat."
+  },
   "lab_verification": {
     "lab_id": "lab07_tool_locks_vs_probes",
     "topic": "alignment-interpretability-and-tool-safety",

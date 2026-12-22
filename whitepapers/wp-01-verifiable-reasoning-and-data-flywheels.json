@@ -204,6 +204,19 @@
       "source_sha256": "f16ae7a8c4d860ee"
     }
   ],
+  "future_3_to_5_years": {
+    "year_1": "Teams move away from one-shot chat prompts toward multi-try loops checked by exact compilers, math checks, and pinned source ledgers.",
+    "year_3": "Domain-specific pass-fail checkers become standard in law, finance, medicine, and engineering, letting mid-size models beat giant unchecked models on real work.",
+    "year_5": "Continuous learning loops only save verified reasoning traces, turning private company workflows into audited knowledge assets that improve every week without drifting.",
+    "what_could_stall_it": "If teams keep training on unchecked synthetic text or rely on noisy human-approval scores for open-ended tasks, error rates will plateau or worsen."
+  },
+  "commercial_opportunities": {
+    "who_pays": "Banks, healthcare networks, legal teams, engineering leaders, and AI platform teams who cannot afford quiet factual mistakes.",
+    "budget_pain": "Teams burn millions on large models and manual human QA because one silent mistake in a 10-step workflow ruins the whole output.",
+    "defensible_wedge": "Build the exact pass-fail checker and SHA-256 evidence ledger for one high-value vertical (such as audit compliance or financial filings) before expanding.",
+    "build_vs_buy_trap": "In-house teams underestimate how fast loose scorers break under heavy search and end up maintaining brittle prompt rules forever.",
+    "business_model": "Per-verified-workflow pricing plus enterprise governance seats for audit logs and human sign-off queues."
+  },
   "lab_verification": {
     "lab_id": "lab01_verifiable_reasoning_flywheels",
     "topic": "verifiable-reasoning-and-data-flywheels",

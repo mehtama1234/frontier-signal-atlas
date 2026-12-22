@@ -49,7 +49,22 @@ Reading hidden patterns inside a model can spot strange behavior early, yet it s
 
 - **Where This Rule Stops:** Least-privilege locks prevent unauthorized actions, but cannot decide which of two conflicting human preferences an allowed answer should favor.
 
-## 6. Deterministic Zero-GPU Verification Evidence
+## 6. Where the Field Is Headed (Next 3 to 5 Years)
+
+- **Next 12 Months (Year 1):** Enterprises separate untrusted outside text from live tool permissions using hard policy firewalls and mandatory human approval for money or data writes.
+- **By Year 3:** Internal pathway inspection tools flag deceptive shortcuts and hidden prompt traps before new models pass security sign-off.
+- **By Year 5:** Certified tool-permission cages become an insurance and regulatory requirement for every autonomous enterprise assistant.
+- **What Could Stall Progress:** Deploying broad tool access faster than permission isolation, or treating polite chat benchmarks as proof of security under attack.
+
+## 7. Commercial Opportunities & Who Pays
+
+- **Who Pays:** CISOs, compliance officers, financial institutions, and enterprise AI platform owners deploying tool-using assistants.
+- **Real Budget Pain:** Security teams block AI rollouts for months because one hidden text injection can exfiltrate customer data or trigger unauthorized payments.
+- **Defensible Product Wedge:** Capability firewall and least-privilege escrow cage that sits between any AI model and company APIs with instant kill switches and audit logs.
+- **Build-vs-Buy Trap:** Teams rely on system-prompt warnings ('please do not leak data') instead of hard mechanical permission checks outside the model.
+- **Business Model:** Enterprise security SaaS priced per protected agent workflow and compliance audit seat.
+
+## 8. Deterministic Zero-GPU Verification Evidence
 
 - **Lab ID:** `lab07_tool_locks_vs_probes`
 - **Measured Metrics:** `{"causal_monitor_false_refusal_pct": 4, "hard_tool_lock_bypass_pct": 0, "prompt_only_bypass_pct": 20, "prompt_only_false_refusal_pct": 16}`

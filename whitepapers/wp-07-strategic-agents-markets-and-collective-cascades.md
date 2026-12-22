@@ -49,7 +49,22 @@ When every agent adjusts its price or choice by watching its neighbors, small ra
 
 - **Where This Rule Stops:** Early-warning indicators can misfire during sudden external demand shocks that did not build up through internal coupling.
 
-## 6. Deterministic Zero-GPU Verification Evidence
+## 6. Where the Field Is Headed (Next 3 to 5 Years)
+
+- **Next 12 Months (Year 1):** E-commerce marketplaces, ad exchanges, and supply chains add rate limits, escrow deposits, and automated circuit breakers for bot-to-bot traffic.
+- **By Year 3:** Agent-to-agent procurement and travel booking rely on verified clearinghouses that check commitments and punish flaky cancellations.
+- **By Year 5:** Regulated multi-agent stress testing becomes mandatory for financial exchanges, energy grids, and automated marketplaces—like bank stress tests today.
+- **What Could Stall Progress:** Open marketplaces letting unverified bots spam quotes with zero deposit cost, causing trust collapse and human opt-out.
+
+## 7. Commercial Opportunities & Who Pays
+
+- **Who Pays:** Online marketplaces, ad networks, supply-chain exchanges, financial trading venues, and fintech clearinghouses.
+- **Real Budget Pain:** Automated pricing bots and correlated AI agents cause sudden liquidity droughts, runaway fee spikes, and antitrust exposure.
+- **Defensible Product Wedge:** Multi-agent stress-test simulator and programmable escrow clearinghouse that catches group cascades before live launch.
+- **Build-vs-Buy Trap:** Platforms test each agent feature in isolation and only discover correlated feedback crashes during peak traffic.
+- **Business Model:** Transaction clearing fee on verified agent trades plus annual enterprise risk-simulation subscription.
+
+## 8. Deterministic Zero-GPU Verification Evidence
 
 - **Lab ID:** `lab05_coupled_agent_cascades`
 - **Measured Metrics:** `{"autocorrelation_rise": 0.719, "low_coupling_lag1_ac": 0.186, "near_critical_lag1_ac": 0.905}`

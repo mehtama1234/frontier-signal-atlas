@@ -232,6 +232,19 @@
       "source_sha256": "6655f055d1b0236c"
     }
   ],
+  "future_3_to_5_years": {
+    "year_1": "Engineering teams shift from manual line-by-line review to automated check pipelines that block unverified AI pull requests before humans see them.",
+    "year_3": "Engineers spend most of their week writing plain specifications, invariants, and test suites while sandboxed coding agents handle routine edits and upgrades.",
+    "year_5": "Self-healing production operations detect regressions, isolate the bad change, generate a verified patch, and wait for one-click human sign-off.",
+    "what_could_stall_it": "Legacy codebases with zero automated tests, or organizations that measure developer output by lines of code written instead of defect-free releases."
+  },
+  "commercial_opportunities": {
+    "who_pays": "CTOs, VP Engineering leaders, DevSecOps teams, and regulated software companies in banking, defense, and healthcare.",
+    "budget_pain": "AI coding assistants doubled pull-request volume while production incidents and senior-engineer review fatigue surged.",
+    "defensible_wedge": "Automated verification airlock that runs isolated sandbox tests, permission checks, and invariant proofs on every AI-generated change before merge.",
+    "build_vs_buy_trap": "Teams buy code-generation seats without verification gates and drown in technical debt within two quarters.",
+    "business_model": "Per-repository or per-engineer platform license tied to automated verification runs and compliance audit trails."
+  },
   "lab_verification": {
     "lab_id": "lab03_vericoding_authority_gates",
     "topic": "ai-native-software-factories-and-vericoding",

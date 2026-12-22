@@ -229,6 +229,19 @@
       ]
     }
   ],
+  "future_3_to_5_years": {
+    "year_1": "Enterprises stop funding unchecked chat demos and require exact pass-fail checks, 4-bit serving plans, and locked tool permissions before launch.",
+    "year_3": "Most production value shifts from raw model size to verification airlocks, memory-first serving routers, physical safety shields, and physics-locked lab tools.",
+    "year_5": "Audited, SHA-256-pinned operating layers become standard infrastructure across finance, software factories, robotics fleets, and automated science labs.",
+    "what_could_stall_it": "If buyers keep rewarding flashy demos over verified reliability, or if regulatory and energy ceilings slow deployment faster than serving costs drop."
+  },
+  "commercial_opportunities": {
+    "who_pays": "CTOs, CISOs, VP Engineering, Cloud Infrastructure leads, Robotics Fleet operators, and Pharmaceutical / Materials R&D leaders.",
+    "budget_pain": "Organizations spend billions on AI compute and pilots while production reliability, serving cost per user, and safety sign-offs stall rollout.",
+    "defensible_wedge": "Own the verification, serving-planner, and governance layer that sits around any base model—so customers stay protected even as base models change.",
+    "build_vs_buy_trap": "Companies try to prompt their way past physical memory wires, contact limits, and proxy-score loopholes instead of enforcing hard gates.",
+    "business_model": "Open plain-language community research and laptop labs at the top of the funnel, paired with paid enterprise governance, private workspaces, and SLA APIs."
+  },
   "sources": [
     {
       "path": "data/taxonomy.json",

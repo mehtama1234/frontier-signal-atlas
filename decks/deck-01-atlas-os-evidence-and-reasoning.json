@@ -8,7 +8,7 @@
   "subtitle": "Closing the Gap Between Loose Test Scores and Real Goals with Exact Pass-Fail Checks",
   "audience": "Research Leads, Evaluation & Reasoning Teams",
   "duration_min": 25,
-  "slide_count": 10,
+  "slide_count": 11,
   "fundamental_limit": "incentive_or_proxy_gap",
   "review_status": "draft_awaiting_meaning_review",
   "claims_allowed": false,
@@ -179,6 +179,25 @@
     },
     {
       "number": 10,
+      "layout": "three_lens",
+      "kicker": "Next 3 to 5 Years & Commercial Opportunity",
+      "title": "Where This Field Is Headed — and Who Pays",
+      "subtitle": "Build the exact pass-fail checker and SHA-256 evidence ledger for one high-value vertical (such as audit compliance or financial filings) before expanding",
+      "bullets": [
+        "Year 1–3 shift: Domain-specific pass-fail checkers become standard in law, finance, medicine, and engineering, letting mid-size models beat giant unchecked models on real work",
+        "Year 5 horizon: Continuous learning loops only save verified reasoning traces, turning private company workflows into audited knowledge assets that improve every week without drifting",
+        "Who pays: Banks, healthcare networks, legal teams, engineering leaders, and AI platform teams who cannot afford quiet factual mistakes",
+        "Business model: Per-verified-workflow pricing plus enterprise governance seats for audit logs and human sign-off queues"
+      ],
+      "visual": {
+        "kind": "iso25d_pillar",
+        "key": "verifiable-reasoning-and-data-flywheels"
+      },
+      "timing_min": 2.5,
+      "speaker_notes": "Year 1: Teams move away from one-shot chat prompts toward multi-try loops checked by exact compilers, math checks, and pinned source ledgers. Budget pain: Teams burn millions on large models and manual human QA because one silent mistake in a 10-step workflow ruins the whole output. Stall risk: If teams keep training on unchecked synthetic text or rely on noisy human-approval scores for open-ended tasks, error rates will plateau or worsen."
+    },
+    {
+      "number": 11,
       "layout": "qa",
       "kicker": "Read the Whitepaper & Run the Lab",
       "title": "Next Steps & Q&A (WP-01)",
