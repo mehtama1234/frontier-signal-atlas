@@ -60,31 +60,29 @@ export interface WhitepaperRecord {
     gap_diagnosis: string;
   }[];
   future_3_to_5_years?: {
-    year_1: string;
-    year_3: string;
-    year_5: string;
-    what_could_stall_it: string;
+    year_1?: string;
+    year_3?: string;
+    year_5?: string;
+    what_could_stall_it?: string;
+  };
+  outlook_3_to_5_years?: {
+    what_changes_2027_2028?: string;
+    next_bottleneck_2028_2030?: string;
+    what_stays_hard_through_2031?: string;
+    horizon_2031_picture?: string;
   };
   commercial_opportunities?: {
-    who_pays: string;
-    budget_pain: string;
-    defensible_wedge: string;
-    build_vs_buy_trap: string;
-    business_model: string;
+    who_pays?: string;
+    budget_pain?: string;
+    defensible_wedge?: string;
+    build_vs_buy_trap?: string;
+    business_model?: string;
+    who_buys?: string;
+    winning_products?: string;
+    moat_vs_commodity?: string;
+    value_driver?: string;
   };
   sources: { path: string; sha256: string; inspection_scope: string }[];
-  outlook_3_to_5_years?: {
-    what_changes_2027_2028: string;
-    next_bottleneck_2028_2030: string;
-    what_stays_hard_through_2031: string;
-    horizon_2031_picture: string;
-  };
-  commercial_opportunities?: {
-    who_buys: string;
-    winning_products: string;
-    moat_vs_commodity: string;
-    value_driver: string;
-  };
 }
 
 export default function WhitepapersClientPage({
