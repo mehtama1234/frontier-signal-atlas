@@ -70,6 +70,20 @@ Writing a fast draft is cheap, while proving that the draft does not break hidde
 | **Coding-Agent Economics: Prompt Caching, Prefix Stability & Tiered Routing** | `waiting_or_movement` | `deploying` | Inference-systems work shows multi-turn agent loops incur quadratic O(T^2) cumulative prefill traffic over growing context histories, making saved prompt memory reuse and speculative/parallel editing decisive… | Providers ship ~90% prompt-cache read discounts ($0.10/M -> $0.01/M on Haiku 5.5 & Inception Mercury 3; $5/M -> $0.50/M on frontier tiers) alongside parallel diffusion coders (Mercury 3) and fast-apply agents… | Teams running 50–200 turn coding loops see bills spike 5–10× when harnesses mutate early system prompts (breaking prefix cache hits) or send routine grep/edit turns to frontier reasoning models. | Prompt-level 'optimization' often ignores inference physics: Lab 5 demonstrates that over an 80-turn session (4.44M cumulative input tokens), keeping a byte-identical prefix plus 65% fast-model routing slashes… |
 | **Agentic Supply-Chain Security: MCP Tool Poisoning & MicroVM Sandboxing** | `boundary_constraint` | `bottlenecked` | 2026 security papers (arXiv:2601.17548, arXiv:2603.21642 across 7 MCP clients, MCPTox, MCP-SafetyBench covering 20 attack classes, and Log-To-Leak arXiv:2610.36108) show indirect prompt injection in tool… | Invariant Labs (Apr 2025) demonstrated SSH-key exfiltration via a benign MCP `add` tool, Trail of Bits coined 'line jumping', and OWASP cataloged `MCP03:2025 Tool Poisoning` highlighting the connect-time vs. | Enterprises block autonomous background agents on developer laptops over credential theft and silent tool 'rug pulls', adopting ephemeral microVM/gVisor sandboxes, pinned tool-schema hashes, and… | Prompt-level 'ignore untrusted instructions' rules fail because LLMs process instructions and tool metadata in one unified stream; only OS/network-layer capability boundaries (microVMs without host secrets +… |
 
+## 8. Where the Field Is Headed (Next 3–5 Years: 2026–2031)
+
+- **What Changes First (2027–2028):** Software teams move from reviewing raw AI code diffs line by line to writing clear change rules, automated property checks, and locked test rooms that filter drafts automatically.
+- **Next Bottleneck (2028–2030):** Stating exact business intent and keeping change-rule maps up to date as products evolve becomes the primary bottleneck for senior engineers.
+- **What Stays Hard Through 2031:** Automated gates only enforce rules that someone explicitly defined; unstated product trade-offs and system architecture still require human judgment.
+- **Everyday 2031 Picture:** Routine bug fixes, migrations, and test updates flow through automated checked factories while engineers focus on system rules, security boundaries, and product design.
+
+## 9. Commercial Opportunities & Market Map
+
+- **Who Buys:** Mid-to-large software engineering organizations, enterprise IT modernization teams, and security-conscious fintech, healthcare, and infrastructure companies.
+- **Winning Product Categories:** Change-authority mapping tools, automated property-test generators, isolated replay sandboxes for coding agents, and legacy-code migration factories.
+- **Durable Moat vs. Commodity:** Raw code autocomplete becomes built-in and cheap; verifiable merge gates that cut escaped production bugs and human review hours command enterprise budgets.
+- **How Buyers Measure Value:** Buyers pay for faster safe shipping speed and lower incident rates, not for generating more lines of unchecked code.
+
 ## Evidence & Provenance Ledger
 
 | Pinned Source | SHA-256 (prefix) | Inspection Scope |

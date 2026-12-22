@@ -1,7 +1,7 @@
 # DECK-01: AtlasOS: Checkable Reasoning, Cause-and-Effect Proof & Pinned Evidence
 
 > **Closing the Gap Between Loose Test Scores and Real Goals with Exact Pass-Fail Checks**
-> **Audience:** Research Leads, Evaluation & Reasoning Teams · **Duration:** 25 min (10 slides) · `review_status: draft_awaiting_meaning_review` · `claims_allowed: false`
+> **Audience:** Research Leads, Evaluation & Reasoning Teams · **Duration:** 25 min (11 slides) · `review_status: draft_awaiting_meaning_review` · `claims_allowed: false`
 
 ---
 ## Slide 1: AtlasOS: Checkable Reasoning, Cause-and-Effect Proof & Pinned Evidence
@@ -114,14 +114,27 @@
 > **Speaker Notes:** Full disproof test: If increasing search attempts from 4 to 64 against a learned preference judge keeps real held-out pass rate rising with zero proxy-hacking drop, this limit does not bind.
 
 ---
-## Slide 10: Next Steps & Q&A (WP-01)
+## Slide 10: Where This Field Is Headed & Where Durable Value Accrues
+*Next 3–5 Years & Commercial Opportunity (2026–2031) · ~2.5 min · Layout: `north_stars` · Visual: `iso25d_pillar:verifiable-reasoning-and-data-flywheels`*
+
+**Every serious reasoning system ships with a paired verification engine and a living archive of verified solutions mixed with fresh real-world cases**
+
+- 2027–2028 shift: Training pipelines shift from scraping public web text to generating large batches of practice attempts filtered by exact math, code, and simulation checkers
+- Next bottleneck (2028–2030): Writing trustworthy, tamper-proof test suites for messy real-world tasks
+- Who buys: Software teams, financial modeling desks, chip-design verification groups, and regulated enterprises that cannot accept plausible-sounding wrong answers
+- Moat vs. commodity: Generic chat models commoditize quickly; curated domain checkers and high-signal failure datasets compound in value every quarter
+
+> **Speaker Notes:** 2031 picture: Every serious reasoning system ships with a paired verification engine and a living archive of verified solutions mixed with fresh real-world cases. | Winning products: Domain-specific verification harnesses, clean synthetic-practice data engines, and continuous hidden-test monitoring suites that catch score gaming early.
+
+---
+## Slide 11: Next Steps & Q&A (WP-01)
 *Read the Whitepaper & Run the Lab · ~2.0 min · Layout: `qa` · Visual: `iso25d_limit:incentive_or_proxy_gap`*
 
 **Full whitepaper: whitepapers/wp-01-verifiable-reasoning-and-data-flywheels.md**
 
 - Read WP-01: Why Spending More Thinking Time Fails When the Scoreboard Can Be Gamed
 - Inspect all 8 trend packets and 6 pinned papers
-- Run Zero-GPU lab `lab01_verifiable_reasoning_flywheels` locally in Python
+- Run laptop Python lab `lab01_verifiable_reasoning_flywheels` locally without a GPU
 - Complete Human Meaning Review in the Workbench before publishing claims
 
 > **Speaker Notes:** Invite audience questions focused on real production bottlenecks matching this wall.

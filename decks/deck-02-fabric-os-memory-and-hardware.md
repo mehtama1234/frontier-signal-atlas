@@ -1,7 +1,7 @@
 # DECK-02: FabricOS: Breaking the Memory-Wire Slowdown in Live AI
 
 > **Why Moving Stored Numbers Costs More Time Than Math — and How Smaller Numbers & Batching Fix It**
-> **Audience:** Systems, Hardware & Infrastructure Teams · **Duration:** 25 min (10 slides) · `review_status: draft_awaiting_meaning_review` · `claims_allowed: false`
+> **Audience:** Systems, Hardware & Infrastructure Teams · **Duration:** 25 min (11 slides) · `review_status: draft_awaiting_meaning_review` · `claims_allowed: false`
 
 ---
 ## Slide 1: FabricOS: Breaking the Memory-Wire Slowdown in Live AI
@@ -115,14 +115,27 @@
 > **Speaker Notes:** Full disproof test: If doubling arithmetic speed while holding memory bandwidth fixed cuts single-user token latency by nearly half, memory movement is not the bottleneck.
 
 ---
-## Slide 10: Next Steps & Q&A (WP-02)
+## Slide 10: Where This Field Is Headed & Where Durable Value Accrues
+*Next 3–5 Years & Commercial Opportunity (2026–2031) · ~2.5 min · Layout: `north_stars` · Visual: `iso25d_pillar:memory-bandwidth-serving-and-hardware-codesign`*
+
+**AI serving behaves like a smart power grid that routes each request to the smallest, fastest chip pool and reuses shared context across thousands of concurrent users**
+
+- 2027–2028 shift: Serving clusters standardize on splitting prompt reading from word-by-word writing, sharing saved prompt memory across users, and running compact 4-bit number formats by default
+- Next bottleneck (2028–2030): As chip math gets even faster, electrical wire limits between chips, rack cooling, and grid power supply become the main ceiling on total serving capacity
+- Who buys: Cloud providers, AI application companies with heavy daily traffic, edge-device makers, and enterprise platform teams trying to cut monthly GPU bills
+- Moat vs. commodity: Renting raw unoptimized GPU hours becomes a low-margin commodity
+
+> **Speaker Notes:** 2031 picture: AI serving behaves like a smart power grid that routes each request to the smallest, fastest chip pool and reuses shared context across thousands of concurrent users. | Winning products: Memory-aware inference routers, shared prompt-memory fabrics, automated kernel compilers for new chips, and compact on-device runtimes for phones, cars, and laptops.
+
+---
+## Slide 11: Next Steps & Q&A (WP-02)
 *Read the Whitepaper & Run the Lab · ~2.0 min · Layout: `qa` · Visual: `iso25d_limit:waiting_or_movement`*
 
 **Full whitepaper: whitepapers/wp-02-memory-bandwidth-serving-and-hardware-codesign.md**
 
 - Read WP-02: Why Moving Data Costs More Time Than Doing the Math on Modern Chips
 - Inspect all 16 trend packets and 6 pinned papers
-- Run Zero-GPU lab `lab02_memory_bandwidth_roofline` locally in Python
+- Run laptop Python lab `lab02_memory_bandwidth_roofline` locally without a GPU
 - Complete Human Meaning Review in the Workbench before publishing claims
 
 > **Speaker Notes:** Invite audience questions focused on real production bottlenecks matching this wall.

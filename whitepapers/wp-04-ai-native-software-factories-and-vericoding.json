@@ -270,6 +270,18 @@
       "headline": ""
     }
   ],
+  "outlook_3_to_5_years": {
+    "what_changes_2027_2028": "Software teams move from reviewing raw AI code diffs line by line to writing clear change rules, automated property checks, and locked test rooms that filter drafts automatically.",
+    "next_bottleneck_2028_2030": "Stating exact business intent and keeping change-rule maps up to date as products evolve becomes the primary bottleneck for senior engineers.",
+    "what_stays_hard_through_2031": "Automated gates only enforce rules that someone explicitly defined; unstated product trade-offs and system architecture still require human judgment.",
+    "horizon_2031_picture": "Routine bug fixes, migrations, and test updates flow through automated checked factories while engineers focus on system rules, security boundaries, and product design."
+  },
+  "commercial_opportunities": {
+    "who_buys": "Mid-to-large software engineering organizations, enterprise IT modernization teams, and security-conscious fintech, healthcare, and infrastructure companies.",
+    "winning_products": "Change-authority mapping tools, automated property-test generators, isolated replay sandboxes for coding agents, and legacy-code migration factories.",
+    "moat_vs_commodity": "Raw code autocomplete becomes built-in and cheap; verifiable merge gates that cut escaped production bugs and human review hours command enterprise budgets.",
+    "value_driver": "Buyers pay for faster safe shipping speed and lower incident rates, not for generating more lines of unchecked code."
+  },
   "sources": [
     {
       "path": "mml/ai-native-software-factories-and-vericoding.json",

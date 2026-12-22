@@ -213,6 +213,18 @@
       "headline": ""
     }
   ],
+  "outlook_3_to_5_years": {
+    "what_changes_2027_2028": "Automated pricing, procurement, ad-bidding, and compute-scheduling agents become widespread, forcing platforms to add early-warning herding monitors and automatic pause switches.",
+    "next_bottleneck_2028_2030": "Designing marketplace rules that stop independent agents from accidentally synchronizing into price spikes, liquidity freezes, or tacit collusion becomes a core platform challenge.",
+    "what_stays_hard_through_2031": "Whenever many fast agents react to the same shared signals, small feedback delays can still trigger sudden collective swings unless explicit dampers and commitment rules sit in the loop.",
+    "horizon_2031_picture": "Digital marketplaces and cloud compute exchanges run with built-in stability meters, sealed-bid clearing rules, and automatic circuit breakers designed specifically for machine participants."
+  },
+  "commercial_opportunities": {
+    "who_buys": "Cloud compute marketplaces, e-commerce and travel pricing platforms, financial exchanges, supply-chain procurement networks, and multi-agent platform operators.",
+    "winning_products": "Multi-agent market-stability monitors, truthful compute-auction engines, escrow and penalty-bond clearing layers, and automated cascade circuit breakers.",
+    "moat_vs_commodity": "Simple bidding bots commoditize; trusted clearinghouses and stability-monitoring layers that keep entire agent ecosystems from crashing capture network-effect value.",
+    "value_driver": "Buyers pay to prevent costly flash swings, bot-driven margin erosion, and failed automated trades."
+  },
   "sources": [
     {
       "path": "mml/strategic-agents-markets-and-collective-cascades.json",

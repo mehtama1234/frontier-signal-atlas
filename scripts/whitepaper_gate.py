@@ -89,6 +89,13 @@ def validate_whitepapers() -> list[str]:
             check_text(f"{code}.{fld}", val, errors, check_circular=True)
         for item in wp.get("five_whys", []):
             check_text(f"{code}.five_whys[{item.get('step')}]", f"{item.get('question','')} {item.get('answer','')}", errors, check_circular=True)
+        for sec in ("outlook_3_to_5_years", "commercial_opportunities"):
+            sec_val = wp.get(sec)
+            if not isinstance(sec_val, dict) or len(sec_val) < 4:
+                errors.append(f"{code}: missing complete {sec}")
+            else:
+                for sk, sv in sec_val.items():
+                    check_text(f"{code}.{sec}.{sk}", str(sv), errors, check_circular=True)
     return errors
 
 
@@ -99,8 +106,8 @@ def validate_decks() -> list[str]:
         return ["data/decks.json missing"]
     data = json.loads(deck_path.read_text(encoding="utf-8"))
     decks = data.get("decks", [])
-    if len(decks) != 6:
-        errors.append(f"expected 6 conference decks (1 keynote + 5 tracks), found {len(decks)}")
+    if len(decks) != 7:
+        errors.append(f"expected 7 decks (1 keynote + 5 tracks + 1 investor strategy), found {len(decks)}")
 
     for d in decks:
         code = d.get("code", "UNKNOWN")

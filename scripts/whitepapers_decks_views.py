@@ -243,6 +243,20 @@ def build_whitepaper_detail(
 
 {lab_html}
 {trends_html}
+{f'''<h2>7. Where the Field Is Headed (Next 3–5 Years: 2026–2031)</h2>
+<div class="grid">
+  <div class="card"><div class="eyebrow">What Changes First (2027–2028)</div><p>{esc(wp["outlook_3_to_5_years"]["what_changes_2027_2028"])}</p></div>
+  <div class="card"><div class="eyebrow">Next Bottleneck (2028–2030)</div><p>{esc(wp["outlook_3_to_5_years"]["next_bottleneck_2028_2030"])}</p></div>
+  <div class="card"><div class="eyebrow">What Stays Hard Through 2031</div><p>{esc(wp["outlook_3_to_5_years"]["what_stays_hard_through_2031"])}</p></div>
+  <div class="card"><div class="eyebrow">Everyday 2031 Picture</div><p>{esc(wp["outlook_3_to_5_years"]["horizon_2031_picture"])}</p></div>
+</div>''' if wp.get("outlook_3_to_5_years") else ''}
+{f'''<h2>8. Commercial Opportunities &amp; Market Map</h2>
+<div class="grid">
+  <div class="card"><div class="eyebrow">Who Buys</div><p>{esc(wp["commercial_opportunities"]["who_buys"])}</p></div>
+  <div class="card"><div class="eyebrow">Winning Product Categories</div><p>{esc(wp["commercial_opportunities"]["winning_products"])}</p></div>
+  <div class="card"><div class="eyebrow">Durable Moat vs. Commodity</div><p>{esc(wp["commercial_opportunities"]["moat_vs_commodity"])}</p></div>
+  <div class="card"><div class="eyebrow">How Buyers Measure Value</div><p>{esc(wp["commercial_opportunities"]["value_driver"])}</p></div>
+</div>''' if wp.get("commercial_opportunities") else ''}
 
 <h2>Pinned Source Files (SHA-256 Fingerprints)</h2>
 <div class="table-wrap"><table>
@@ -284,7 +298,7 @@ def build_decks_index(
   <p style="margin:0;font-size:0.86rem;color:var(--muted);">{esc(d['subtitle'])}</p>
   <div>{preview}</div>
   <div style="margin-top:auto;display:flex;justify-content:space-between;align-items:center;font-size:0.8rem;padding-top:0.5rem;border-top:1px solid var(--border);font-family:-apple-system,BlinkMacSystemFont,Segoe UI,sans-serif;">
-    <span><a href="pdf/decks/{esc(d['slug'])}.pdf" target="_blank" rel="noopener"><strong>Download 16:9 PDF</strong></a></span>
+    <span><a href="pdf/decks/{esc(d['slug'])}.pdf" target="_blank" rel="noopener"><strong>Download 16:9 PDF</strong></a> · <a href="pptx/decks/{esc(d['slug'])}.pptx" download><strong>PowerPoint (.pptx)</strong></a></span>
     <a href="decks/{esc(d['slug'])}.html"><strong>Launch Deck &rarr;</strong></a>
   </div>
 </article>""")

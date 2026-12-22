@@ -8,7 +8,7 @@
   "subtitle": "Why Realistic Video Pixels Are Not Physics — and How Camera Checks & Hard Force Limits Stop Crashes",
   "audience": "Robotics, Autonomous Driving & Physical Control Teams",
   "duration_min": 25,
-  "slide_count": 10,
+  "slide_count": 11,
   "fundamental_limit": "feedback_or_delay",
   "review_status": "draft_awaiting_meaning_review",
   "claims_allowed": false,
@@ -180,6 +180,25 @@
     },
     {
       "number": 10,
+      "layout": "north_stars",
+      "kicker": "Next 3–5 Years & Commercial Opportunity (2026–2031)",
+      "title": "Where This Field Is Headed & Where Durable Value Accrues",
+      "subtitle": "Factory, warehouse, and field robots run short, camera-checked control loops inside hard force limits while simulators test thousands of rare failure scenes before deployment",
+      "bullets": [
+        "2027–2028 shift: Robots and driving simulators adopt fast 4-step action generators paired with soft spring-like contact laws and live 3D camera anchors so small bumps stop causing jams",
+        "Next bottleneck (2028–2030): Collecting rare edge-case physical contact data—slippery parts, deformable cables, sudden human movements—replaces raw video generation speed as the main hurdle",
+        "Who buys: Factory automation teams, warehouse logistics operators, autonomous vehicle fleets, surgical and lab robotics builders, and industrial simulation vendors",
+        "Moat vs. commodity: Pretty video demos with no physical grounding commoditize"
+      ],
+      "visual": {
+        "kind": "iso25d_pillar",
+        "key": "world-models-and-embodied-physical-control"
+      },
+      "timing_min": 2.5,
+      "speaker_notes": "2031 picture: Factory, warehouse, and field robots run short, camera-checked control loops inside hard force limits while simulators test thousands of rare failure scenes before deployment. | Winning products: Contact-safe robot control stacks, physics-verified 3D world simulators for rare-event stress testing, and low-delay camera-anchored navigation kits."
+    },
+    {
+      "number": 11,
       "layout": "qa",
       "kicker": "Read the Whitepaper & Run the Lab",
       "title": "Next Steps & Q&A (WP-03)",
@@ -187,7 +206,7 @@
       "bullets": [
         "Read WP-03: Why Soft Grips and Short Lookahead Beat Rigid Planning in the Real World",
         "Inspect all 25 trend packets and 3 pinned papers",
-        "Run Zero-GPU lab `lab04_compliant_flow_mpc` locally in Python",
+        "Run laptop Python lab `lab04_compliant_flow_mpc` locally without a GPU",
         "Complete Human Meaning Review in the Workbench before publishing claims"
       ],
       "visual": {

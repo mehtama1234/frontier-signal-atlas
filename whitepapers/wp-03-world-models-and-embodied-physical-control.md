@@ -85,6 +85,20 @@ A stiff arm turns a tiny position mismatch into a huge crash force, while a soft
 | **Constant-Memory GUI/Embodied Agents & New-Sense Grounding** | `feedback_or_delay` | `emerging` | Interactive multimodal research exposes why HTML-only web agents fail (14% vs. | Labs are training generalist GUI action models (OS-Atlas), Vision-Language-Action robot policies (OpenVLA, RT-X), and agent-native environments (MCP tool reshaping) paired with tree search and end-to-end… | Production computer-use, transit, and factory deployments face severe long-horizon action loops, shifting UI layouts, sensor baseline drift, and human-operator compliance drops (as in CTA bus dispatching where… | Demo agents look impressive on short scripted clips, yet real multi-turn environments suffer linear context bloat, compositional unseen-mixture collapse (SmellNet drops from 63.3% base to 16.0% unseen… |
 | **Prescriptive Decision-Focused AI & Grounded Cyber-Physical Control** | `incentive_or_proxy_gap` | `deploying` | Operations research and multimodal AI converge on Prescriptive Neural Networks (PNN) with doubly-steady counterfactual rewards + Mirrored Optimal Classification Trees, multistage Decision-Focused Learning… | Applied labs build multimodal digital threads for LPBF metal manufacturing (IR + optical + acoustic emission per voxel), stepwise 3-stage ControlNet urban planning (He et al. | Hospitals (TAVR, REBOA trauma), transit agencies (Chicago Transit Authority Route 81 RL bus dispatching), and power-grid/supply-chain operators report large operational gains when training directly on decision… | Standard ML teams still tune forecast MSE and ship opaque commands, even though REBOA trauma benchmarks (-19.69% Regress & Compare vs. |
 
+## 8. Where the Field Is Headed (Next 3–5 Years: 2026–2031)
+
+- **What Changes First (2027–2028):** Robots and driving simulators adopt fast 4-step action generators paired with soft spring-like contact laws and live 3D camera anchors so small bumps stop causing jams.
+- **Next Bottleneck (2028–2030):** Collecting rare edge-case physical contact data—slippery parts, deformable cables, sudden human movements—replaces raw video generation speed as the main hurdle.
+- **What Stays Hard Through 2031:** Long unchecked forecasts still drift when real friction, weight, and contact forces shift by even one millimeter, so fast local re-checking stays mandatory.
+- **Everyday 2031 Picture:** Factory, warehouse, and field robots run short, camera-checked control loops inside hard force limits while simulators test thousands of rare failure scenes before deployment.
+
+## 9. Commercial Opportunities & Market Map
+
+- **Who Buys:** Factory automation teams, warehouse logistics operators, autonomous vehicle fleets, surgical and lab robotics builders, and industrial simulation vendors.
+- **Winning Product Categories:** Contact-safe robot control stacks, physics-verified 3D world simulators for rare-event stress testing, and low-delay camera-anchored navigation kits.
+- **Durable Moat vs. Commodity:** Pretty video demos with no physical grounding commoditize; closed-loop control libraries with proven low jam and crash rates win long-term industrial contracts.
+- **How Buyers Measure Value:** Buyers pay for higher uptime, fewer damaged parts, and safe operation alongside human workers without constant remote rescue.
+
 ## Evidence & Provenance Ledger
 
 | Pinned Source | SHA-256 (prefix) | Inspection Scope |

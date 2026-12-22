@@ -1,7 +1,7 @@
 # DECK-03: AgentOS: Checked Code Changes & Safe Tool Execution
 
 > **Enforcing Hard Permission Locks, Automated Tests & Honest Multi-Agent Rules**
-> **Audience:** Software Engineering, Agent Platform & Security Teams · **Duration:** 25 min (10 slides) · `review_status: draft_awaiting_meaning_review` · `claims_allowed: false`
+> **Audience:** Software Engineering, Agent Platform & Security Teams · **Duration:** 25 min (11 slides) · `review_status: draft_awaiting_meaning_review` · `claims_allowed: false`
 
 ---
 ## Slide 1: AgentOS: Checked Code Changes & Safe Tool Execution
@@ -115,14 +115,27 @@
 > **Speaker Notes:** Full disproof test: If adding authority maps and property checks fails to cut escaped defects by at least 20% or takes more time to maintain than it saves in review, the gate design fails.
 
 ---
-## Slide 10: Next Steps & Q&A (WP-04)
+## Slide 10: Where This Field Is Headed & Where Durable Value Accrues
+*Next 3–5 Years & Commercial Opportunity (2026–2031) · ~2.5 min · Layout: `north_stars` · Visual: `iso25d_pillar:ai-native-software-factories-and-vericoding`*
+
+**Routine bug fixes, migrations, and test updates flow through automated checked factories while engineers focus on system rules, security boundaries, and product design**
+
+- 2027–2028 shift: Software teams move from reviewing raw AI code diffs line by line to writing clear change rules, automated property checks, and locked test rooms that filter drafts automatically
+- Next bottleneck (2028–2030): Stating exact business intent and keeping change-rule maps up to date as products evolve becomes the primary bottleneck for senior engineers
+- Who buys: Mid-to-large software engineering organizations, enterprise IT modernization teams, and security-conscious fintech, healthcare, and infrastructure companies
+- Moat vs. commodity: Raw code autocomplete becomes built-in and cheap
+
+> **Speaker Notes:** 2031 picture: Routine bug fixes, migrations, and test updates flow through automated checked factories while engineers focus on system rules, security boundaries, and product design. | Winning products: Change-authority mapping tools, automated property-test generators, isolated replay sandboxes for coding agents, and legacy-code migration factories.
+
+---
+## Slide 11: Next Steps & Q&A (WP-04)
 *Read the Whitepaper & Run the Lab · ~2.0 min · Layout: `qa` · Visual: `iso25d_limit:boundary_constraint`*
 
 **Full whitepaper: whitepapers/wp-04-ai-native-software-factories-and-vericoding.md**
 
 - Read WP-04: Why Faster Code Generation Stalls Without Hard Checks and Authority Maps
 - Inspect all 10 trend packets and 8 pinned papers
-- Run Zero-GPU lab `lab03_vericoding_authority_gates` locally in Python
+- Run laptop Python lab `lab03_vericoding_authority_gates` locally without a GPU
 - Complete Human Meaning Review in the Workbench before publishing claims
 
 > **Speaker Notes:** Invite audience questions focused on real production bottlenecks matching this wall.

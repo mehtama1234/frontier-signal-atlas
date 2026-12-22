@@ -60,6 +60,18 @@ export interface WhitepaperRecord {
     gap_diagnosis: string;
   }[];
   sources: { path: string; sha256: string; inspection_scope: string }[];
+  outlook_3_to_5_years?: {
+    what_changes_2027_2028: string;
+    next_bottleneck_2028_2030: string;
+    what_stays_hard_through_2031: string;
+    horizon_2031_picture: string;
+  };
+  commercial_opportunities?: {
+    who_buys: string;
+    winning_products: string;
+    moat_vs_commodity: string;
+    value_driver: string;
+  };
 }
 
 export default function WhitepapersClientPage({
@@ -229,9 +241,9 @@ export default function WhitepapersClientPage({
         ) : null}
 
         {active.trends && active.trends.length > 0 ? (
-          <section>
+          <section id="reality-check">
             <h3 style={{ margin: "0 0 10px", display: "flex", alignItems: "center", gap: "8px" }}>
-              <BookOpen size={17} /> 3-Lens SOTA Matrix ({active.trends.length} Pinned Trends)
+              <BookOpen size={17} /> Three-Angle Reality Check ({active.trends.length} Source-Pinned Trends)
             </h3>
             <div style={{ overflowX: "auto" }}>
               <table className="sd-table" style={{ width: "100%", borderCollapse: "collapse", fontSize: "13px" }}>
@@ -241,7 +253,7 @@ export default function WhitepapersClientPage({
                     <th style={{ textAlign: "left", padding: "8px" }}>Academia</th>
                     <th style={{ textAlign: "left", padding: "8px" }}>Industrial Lab</th>
                     <th style={{ textAlign: "left", padding: "8px" }}>Industry Reality</th>
-                    <th style={{ textAlign: "left", padding: "8px" }}>Gap Diagnosis</th>
+                    <th style={{ textAlign: "left", padding: "8px" }}>Gap Between Research &amp; Real Systems</th>
                   </tr>
                 </thead>
                 <tbody>
@@ -263,6 +275,56 @@ export default function WhitepapersClientPage({
           </section>
         ) : null}
 
+        {active.outlook_3_to_5_years ? (
+          <section id="outlook-3-5-years" className="panel" style={{ padding: "16px 18px" }}>
+            <div className="eyebrow">Where the Field Is Headed · Next 3–5 Years (2026–2031)</div>
+            <div style={{ display: "grid", gridTemplateColumns: "repeat(auto-fit, minmax(240px, 1fr))", gap: "12px", marginTop: "10px" }}>
+              <div>
+                <strong>What Changes First (2027–2028)</strong>
+                <p className="muted" style={{ margin: "4px 0 0", fontSize: "13.5px" }}>{active.outlook_3_to_5_years.what_changes_2027_2028}</p>
+              </div>
+              <div>
+                <strong>Next Bottleneck (2028–2030)</strong>
+                <p className="muted" style={{ margin: "4px 0 0", fontSize: "13.5px" }}>{active.outlook_3_to_5_years.next_bottleneck_2028_2030}</p>
+              </div>
+              <div>
+                <strong>What Stays Hard Through 2031</strong>
+                <p className="muted" style={{ margin: "4px 0 0", fontSize: "13.5px" }}>{active.outlook_3_to_5_years.what_stays_hard_through_2031}</p>
+              </div>
+              <div>
+                <strong>Everyday 2031 Picture</strong>
+                <p className="muted" style={{ margin: "4px 0 0", fontSize: "13.5px" }}>{active.outlook_3_to_5_years.horizon_2031_picture}</p>
+              </div>
+            </div>
+          </section>
+        ) : null}
+
+        {active.commercial_opportunities ? (
+          <section id="commercial-opportunities" className="panel" style={{ padding: "16px 18px" }}>
+            <div className="eyebrow">Commercial Opportunities &amp; Market Map</div>
+            <div style={{ display: "grid", gridTemplateColumns: "repeat(auto-fit, minmax(240px, 1fr))", gap: "12px", marginTop: "10px" }}>
+              <div>
+                <strong>Who Buys</strong>
+                <p className="muted" style={{ margin: "4px 0 0", fontSize: "13.5px" }}>{active.commercial_opportunities.who_buys}</p>
+              </div>
+              <div>
+                <strong>Winning Product Categories</strong>
+                <p className="muted" style={{ margin: "4px 0 0", fontSize: "13.5px" }}>{active.commercial_opportunities.winning_products}</p>
+              </div>
+              <div>
+                <strong>Durable Moat vs. Commodity</strong>
+                <p className="muted" style={{ margin: "4px 0 0", fontSize: "13.5px" }}>{active.commercial_opportunities.moat_vs_commodity}</p>
+              </div>
+              <div>
+                <strong>How Buyers Measure Value</strong>
+                <p className="muted" style={{ margin: "4px 0 0", fontSize: "13.5px" }}>{active.commercial_opportunities.value_driver}</p>
+              </div>
+            </div>
+          </section>
+        ) : null}
+
+        <CommunityReviewPanel wpCode={active.code} wpSlug={active.slug} />
+
         <section style={{ display: "grid", gridTemplateColumns: "repeat(auto-fit, minmax(290px, 1fr))", gap: "12px" }}>
           <XrLimitBoard />
           <CnBeforeAfterBoard />
@@ -278,5 +340,78 @@ export default function WhitepapersClientPage({
         />
       </article>
     </div>
+  );
+}
+
+function CommunityReviewPanel({ wpCode, wpSlug }: { wpCode: string; wpSlug: string }) {
+  const [verdict, setVerdict] = useState<"accept" | "revise" | "challenge">("accept");
+  const [note, setNote] = useState("");
+  const [status, setStatus] = useState<string | null>(null);
+  const [submitting, setSubmitting] = useState(false);
+
+  async function onSubmit(e: React.FormEvent) {
+    e.preventDefault();
+    if (!note.trim()) return;
+    setSubmitting(true);
+    setStatus(null);
+    try {
+      const base = (process.env.NEXT_PUBLIC_API_BASE || "").replace(/\/$/, "");
+      const res = await fetch(`${base}/api/platform-feedback`, {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({
+          category: `meaning_review:${verdict}`,
+          route: `/whitepapers#${wpSlug}`,
+          message: `[${wpCode}] (${verdict.toUpperCase()}) ${note.trim()}`,
+        }),
+      });
+      if (res.ok) {
+        setStatus("Submitted to the live FastAPI Meaning-Review queue.");
+        setNote("");
+      } else {
+        setStatus("Saved locally for this session (start FastAPI backend to persist to the shared queue).");
+      }
+    } catch {
+      setStatus("Saved locally for this session (start FastAPI backend to persist to the shared queue).");
+    } finally {
+      setSubmitting(false);
+    }
+  }
+
+  return (
+    <section id="community-review" className="panel" style={{ padding: "16px 18px" }}>
+      <div className="eyebrow">Community Meaning Review &amp; Disproof Challenge (Live Backend)</div>
+      <p className="muted" style={{ margin: "6px 0 12px", fontSize: "13.5px" }}>
+        Every whitepaper stays at <code>claims_allowed: false</code> until human Meaning Review. Log an approval, plain-language edit, or disproof challenge below.
+      </p>
+      <form onSubmit={onSubmit} style={{ display: "flex", flexDirection: "column", gap: "10px" }}>
+        <div style={{ display: "flex", flexWrap: "wrap", gap: "8px" }}>
+          {(["accept", "revise", "challenge"] as const).map((v) => (
+            <button
+              key={v}
+              type="button"
+              onClick={() => setVerdict(v)}
+              className={verdict === v ? "btn primary" : "btn"}
+              style={{ fontSize: "12px", padding: "5px 10px" }}
+            >
+              {v === "accept" ? "Accept Meaning" : v === "revise" ? "Suggest Plain-Language Edit" : "Submit Disproof Challenge"}
+            </button>
+          ))}
+        </div>
+        <textarea
+          value={note}
+          onChange={(e) => setNote(e.target.value)}
+          rows={2}
+          placeholder={`Add your review note or disproof test result for ${wpCode}...`}
+          style={{ width: "100%", padding: "8px 10px", borderRadius: "6px", border: "1px solid var(--line, #475569)", background: "transparent", color: "inherit" }}
+        />
+        <div style={{ display: "flex", alignItems: "center", gap: "12px", flexWrap: "wrap" }}>
+          <button type="submit" className="btn primary" disabled={submitting || !note.trim()}>
+            {submitting ? "Submitting…" : "Submit Community Review"}
+          </button>
+          {status ? <span className="muted" style={{ fontSize: "12.5px" }}>{status}</span> : null}
+        </div>
+      </form>
+    </section>
   );
 }

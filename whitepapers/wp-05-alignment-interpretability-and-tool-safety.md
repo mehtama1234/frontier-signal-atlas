@@ -71,6 +71,20 @@ Reading hidden patterns inside a model can spot strange behavior early, yet it s
 | **Superposition, Sparse Autoencoders & Causal Activation Patching** | `information` | `emerging` | Harvard CS 2881 (Fall 2026) and Stanford CS221M establish why single-neuron inspection fails under sparse superposition and why observational linear probes must be validated by counterfactual activation… | Interpretability teams scale overcomplete Sparse Autoencoders (SAEs) and transcoders across frontier models to unmix polysemantic activations and steer refusal, deception, and domain features. | Applied safety teams still struggle to deploy SAE monitors in production because reconstruction residuals drop subtle signals and causal circuit tracing remains expensive at serving scale. | Labs showcase dramatic human-readable SAE feature dashboards, while causal patching theory warns that high probe correlation proves presence rather than causal use—and backup circuits can hide true drivers. |
 | **Defense-in-Depth Capability Locks & Adversarial Elicitation Evals** | `boundary_constraint` | `bottlenecked` | Harvard CS 2881 (Fall 2026) shows that single-stream instruction/data mixing makes prompt injection structurally impossible to solve by refusal fine-tuning alone, requiring deterministic capability boundaries… | Safety labs pair refusal training with independent input/output classifiers, private held-out risk suites, and fine-tuned/tool-assisted capability elicitation before weight release. | Enterprises connecting agents to email, Slack, and billing APIs keep suffering indirect prompt-injection leaks whenever they rely on system prompts instead of least-privilege sandboxes. | Teams treat zero-shot public refusal benchmarks as safety certificates, ignoring both benchmark contamination and the fact that an adaptive attacker or light fine-tuning bypasses soft text guards unless hard… |
 
+## 8. Where the Field Is Headed (Next 3–5 Years: 2026–2031)
+
+- **What Changes First (2027–2028):** Enterprises stop relying on polite prompt instructions for safety and enforce hard least-privilege tool locks, scoped credentials, and signed audit logs on every agent.
+- **Next Bottleneck (2028–2030):** Detecting subtle multi-step misuse inside allowed read/write permissions—especially when several autonomous agents hand tasks to each other—becomes the key security frontier.
+- **What Stays Hard Through 2031:** No single filter or internal model scan catches 100% of bad behavior, so layered mechanical boundaries and human approval gates remain essential for high-stakes actions.
+- **Everyday 2031 Picture:** Every production AI agent operates with an explicit permission badge, a live spending and action cap, and a tamper-evident log reviewed like financial controls.
+
+## 9. Commercial Opportunities & Market Map
+
+- **Who Buys:** Chief Information Security Officers, enterprise AI governance teams, banks, healthcare systems, and SaaS platforms exposing live customer tools to agents.
+- **Winning Product Categories:** Least-privilege agent permission gateways, signed action-audit ledgers, automated adversarial stress-testing suites, and human approval workflow layers.
+- **Durable Moat vs. Commodity:** Basic text-moderation wrappers commoditize; deterministic access-control planes integrated with enterprise identity and compliance logs become sticky core infrastructure.
+- **How Buyers Measure Value:** Buyers pay to pass security audits, prevent unauthorized data leaks or money movement, and safely deploy agents in regulated workflows.
+
 ## Evidence & Provenance Ledger
 
 | Pinned Source | SHA-256 (prefix) | Inspection Scope |

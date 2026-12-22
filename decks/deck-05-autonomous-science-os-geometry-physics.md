@@ -1,7 +1,7 @@
 # DECK-05: Autonomous Science OS: Built-In Physical Laws & Direct Lab Testing
 
 > **Beating Small Lab Datasets with Rotation Rules, Energy Conservation & Failed-Run Logs**
-> **Audience:** Science, Bio, Materials & Physics Teams · **Duration:** 25 min (10 slides) · `review_status: draft_awaiting_meaning_review` · `claims_allowed: false`
+> **Audience:** Science, Bio, Materials & Physics Teams · **Duration:** 25 min (11 slides) · `review_status: draft_awaiting_meaning_review` · `claims_allowed: false`
 
 ---
 ## Slide 1: Autonomous Science OS: Built-In Physical Laws & Direct Lab Testing
@@ -114,14 +114,27 @@
 > **Speaker Notes:** Full disproof test: If unconstrained models trained only on positive hits match symmetry-guided, failure-aware filters across rotated multi-step simulations and real lab hit rates at small sample sizes, this limit does not bind.
 
 ---
-## Slide 10: Next Steps & Q&A (WP-06)
+## Slide 10: Where This Field Is Headed & Where Durable Value Accrues
+*Next 3–5 Years & Commercial Opportunity (2026–2031) · ~2.5 min · Layout: `north_stars` · Visual: `iso25d_pillar:geometry-invariants-and-scientific-discovery`*
+
+**Closed-loop discovery labs pair physics-constrained predictors with automated experimental benches that treat every failed synthesis run as high-value training data**
+
+- 2027–2028 shift: Drug, battery, and materials labs combine symmetry-preserving models with automated logging of failed bench and furnace experiments to double real-world hit rates
+- Next bottleneck (2028–2030): Physical lab throughput—synthesizing, measuring, and characterizing real compounds—replaces digital candidate generation as the slowest step in discovery
+- Who buys: Pharmaceutical R&D groups, specialty chemicals and battery-materials companies, climate and weather forecasters, and aerospace/engineering simulation teams
+- Moat vs. commodity: Models trained only on public papers commoditize
+
+> **Speaker Notes:** 2031 picture: Closed-loop discovery labs pair physics-constrained predictors with automated experimental benches that treat every failed synthesis run as high-value training data. | Winning products: Physics-constrained discovery engines, negative-result lab data platforms, fast weather and fluid surrogates, and closed-loop synthesis planners.
+
+---
+## Slide 11: Next Steps & Q&A (WP-06)
 *Read the Whitepaper & Run the Lab · ~2.0 min · Layout: `qa` · Visual: `iso25d_limit:sample_support`*
 
 **Full whitepaper: whitepapers/wp-06-geometry-invariants-and-scientific-discovery.md**
 
 - Read WP-06: Why Baking Physical Laws Into Models Beats Blindly Scraping More Data
 - Inspect all 10 trend packets and 2 pinned papers
-- Run Zero-GPU lab `lab06_equivariant_wetlab_funnel` locally in Python
+- Run laptop Python lab `lab06_equivariant_wetlab_funnel` locally without a GPU
 - Complete Human Meaning Review in the Workbench before publishing claims
 
 > **Speaker Notes:** Invite audience questions focused on real production bottlenecks matching this wall.

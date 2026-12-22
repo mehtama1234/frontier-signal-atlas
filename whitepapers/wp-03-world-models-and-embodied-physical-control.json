@@ -495,6 +495,18 @@
       "headline": ""
     }
   ],
+  "outlook_3_to_5_years": {
+    "what_changes_2027_2028": "Robots and driving simulators adopt fast 4-step action generators paired with soft spring-like contact laws and live 3D camera anchors so small bumps stop causing jams.",
+    "next_bottleneck_2028_2030": "Collecting rare edge-case physical contact data—slippery parts, deformable cables, sudden human movements—replaces raw video generation speed as the main hurdle.",
+    "what_stays_hard_through_2031": "Long unchecked forecasts still drift when real friction, weight, and contact forces shift by even one millimeter, so fast local re-checking stays mandatory.",
+    "horizon_2031_picture": "Factory, warehouse, and field robots run short, camera-checked control loops inside hard force limits while simulators test thousands of rare failure scenes before deployment."
+  },
+  "commercial_opportunities": {
+    "who_buys": "Factory automation teams, warehouse logistics operators, autonomous vehicle fleets, surgical and lab robotics builders, and industrial simulation vendors.",
+    "winning_products": "Contact-safe robot control stacks, physics-verified 3D world simulators for rare-event stress testing, and low-delay camera-anchored navigation kits.",
+    "moat_vs_commodity": "Pretty video demos with no physical grounding commoditize; closed-loop control libraries with proven low jam and crash rates win long-term industrial contracts.",
+    "value_driver": "Buyers pay for higher uptime, fewer damaged parts, and safe operation alongside human workers without constant remote rescue."
+  },
   "sources": [
     {
       "path": "mml/world-models-and-embodied-physical-control.json",

@@ -76,6 +76,20 @@ Doing math inside a chip is fast, while hauling stored numbers over wires from m
 | **Datacenter Power, Cooling, fast chip memory & Interconnect Walls** | `boundary_constraint` | `bottlenecked` | Computer-architecture and systems studies show chip math operations scaled far faster than off-chip electrical signaling, fast chip memory packaging yield, and grid-interconnection power capacity. | Labs design architectures explicitly around interconnect domains (keeping MoE expert parallelism inside NVLink domains, compressing KV caches via MLA to cut fast chip memory footprint, and co-locating clusters… | Hyperscalers face multi-year electrical transformer/grid queues, liquid-cooling retrofits for 100kW+ racks, and networking cost walls when scaling disaggregated inference and 100K-GPU training fabrics. | Algorithmic benchmarks assume elastic, free compute, whereas real 2026 deployment is physically gated by megawatts per rack, liquid cooling, fast chip memory capacity, and inter-node optical bandwidth. |
 | **Async Host Dispatch, XLA Fusion & Explicit Shard-Map Collective Overlap** | `feedback_or_delay` | `deploying` | JAX ML Scaling Book principles quantify how synchronous Python scalar reads drain accelerator command queues and how whole-graph XLA fusion collapses memory-bound elementwise chains into single SRAM passes. | Frontier TPU/GPU training stacks combine `jax.jit` async dispatch, explicit `shard_map` collective overlap, and Python-embedded kernel DSLs (Pallas / CuTe-DSL, 20-30x faster compile than C++ templates… | Teams debugging low MFU on multi-node clusters repeatedly discover that per-step loss printing, metric logging, or silent GSPMD resharding copies stall thousands of chips between steps. | Engineers profile individual kernel math operations while missing host-to-device feedback barriers and compiler-inserted resharding collectives that leave accelerators idle between steps. |
 
+## 8. Where the Field Is Headed (Next 3–5 Years: 2026–2031)
+
+- **What Changes First (2027–2028):** Serving clusters standardize on splitting prompt reading from word-by-word writing, sharing saved prompt memory across users, and running compact 4-bit number formats by default.
+- **Next Bottleneck (2028–2030):** As chip math gets even faster, electrical wire limits between chips, rack cooling, and grid power supply become the main ceiling on total serving capacity.
+- **What Stays Hard Through 2031:** Fetching billions of numbers over physical wires for one user at a time will always cost far more time and energy than multiplying numbers already inside the chip.
+- **Everyday 2031 Picture:** AI serving behaves like a smart power grid that routes each request to the smallest, fastest chip pool and reuses shared context across thousands of concurrent users.
+
+## 9. Commercial Opportunities & Market Map
+
+- **Who Buys:** Cloud providers, AI application companies with heavy daily traffic, edge-device makers, and enterprise platform teams trying to cut monthly GPU bills.
+- **Winning Product Categories:** Memory-aware inference routers, shared prompt-memory fabrics, automated kernel compilers for new chips, and compact on-device runtimes for phones, cars, and laptops.
+- **Durable Moat vs. Commodity:** Renting raw unoptimized GPU hours becomes a low-margin commodity; software that cuts memory traffic per finished answer captures immediate cost savings.
+- **How Buyers Measure Value:** Customers measure value directly in lower dollar cost per task and faster response times under peak user load.
+
 ## Evidence & Provenance Ledger
 
 | Pinned Source | SHA-256 (prefix) | Inspection Scope |

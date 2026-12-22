@@ -68,6 +68,20 @@ A tiny test slice swings wildly from pure chance, so reacting to every dip cause
 | **Majority-Vote Consensus, Idempotency Keys & Linearizable Agent State** | `information` | `inflecting` | MIT 6.5840 (6.824) proves that unreliable networks make dropped requests indistinguishable from dropped replies—requiring majority quorums for split-brain safety, idempotency keys for safe retries, and… | Agent-runtime teams (durable execution engines, MCP tool gateways) adopt idempotent tool-call keys and replicated state logs so long-running multi-step agents survive crashes without double-charging or… | Production AI agents retrying timed-out billing, email, or ticket APIs without idempotency keys routinely execute duplicate side effects—repeating classic 1990s distributed-systems failures inside modern LLM… | Agent frameworks treat tool calls like reliable local Python functions and add naive retry loops, violating MIT 6.5840 at-most-once semantics and triggering duplicate external actions under network timeouts. |
 | **Production AI Assurance: Feature Parity, Sliced Evals & Exploration Loops** | `feedback_or_delay` | `deploying` | CMU MLiP (Spring 2026) demonstrates that silent training-serving skew, majority-masked subgroup failures, and closed feedback loops break deployed models with zero software crashes—requiring system-level… | AI-engineering and eval-ops teams pair unified feature pipelines with sliced canary gates, shadow replay parity checks, and cascaded model routing (fast cheap model + heavy fallback). | Organizations launching ML and LLM features still over-invest in offline leaderboard tuning while under-investing in logged-feature parity, p99 latency budgets, and post-launch drift telemetry. | Offline test sets are frozen snapshots with zero software-pipeline skew and zero closed-loop censoring; production systems fail silently whenever feature code diverges or the model stops exploring rejected… |
 
+## 8. Where the Field Is Headed (Next 3–5 Years: 2026–2031)
+
+- **What Changes First (2027–2028):** Production AI operations adopt group-level slice pooling to stop false rollback alarms and require one-time majority-vote receipts on every external agent action.
+- **Next Bottleneck (2028–2030):** Keeping causal release metrics honest as hundreds of autonomous agents change code, prompts, and customer state simultaneously becomes the core reliability challenge.
+- **What Stays Hard Through 2031:** Small sample slices will always carry random noise, and unreliable networks will always drop or delay messages, making statistical pooling and one-time logs permanent necessities.
+- **Everyday 2031 Picture:** Autonomous production systems run on mathematically clean release gates and tamper-proof majority-vote state logs that survive network splits without double-charging or false alarms.
+
+## 9. Commercial Opportunities & Market Map
+
+- **Who Buys:** Site reliability engineering teams, payment and order-processing platforms, enterprise SaaS release-engineering groups, and multi-region AI infrastructure operators.
+- **Winning Product Categories:** Statistically sound release-gate platforms, one-time idempotent action ledgers for AI agents, and causal incident-diagnosis tools that separate real bugs from noise.
+- **Durable Moat vs. Commodity:** Basic threshold-alert dashboards commoditize; reliability engines that eliminate both false rollbacks and duplicate external mutations earn mission-critical budgets.
+- **How Buyers Measure Value:** Buyers pay for fewer 3 a.m. false alarms, zero duplicate customer charges or webhooks, and faster safe release cadence.
+
 ## Evidence & Provenance Ledger
 
 | Pinned Source | SHA-256 (prefix) | Inspection Scope |

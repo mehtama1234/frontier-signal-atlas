@@ -1,7 +1,7 @@
 # DECK-04: World-Action OS: Steady 3D Maps & Contact-Safe Physical Control
 
 > **Why Realistic Video Pixels Are Not Physics — and How Camera Checks & Hard Force Limits Stop Crashes**
-> **Audience:** Robotics, Autonomous Driving & Physical Control Teams · **Duration:** 25 min (10 slides) · `review_status: draft_awaiting_meaning_review` · `claims_allowed: false`
+> **Audience:** Robotics, Autonomous Driving & Physical Control Teams · **Duration:** 25 min (11 slides) · `review_status: draft_awaiting_meaning_review` · `claims_allowed: false`
 
 ---
 ## Slide 1: World-Action OS: Steady 3D Maps & Contact-Safe Physical Control
@@ -115,14 +115,27 @@
 > **Speaker Notes:** Full disproof test: If rigid high-gain control with 50-step diffusion and fixed 25-step lookahead matches compliant 4-step flow and adaptive lookahead on millimeter-jitter insertions, this limit does not bind.
 
 ---
-## Slide 10: Next Steps & Q&A (WP-03)
+## Slide 10: Where This Field Is Headed & Where Durable Value Accrues
+*Next 3–5 Years & Commercial Opportunity (2026–2031) · ~2.5 min · Layout: `north_stars` · Visual: `iso25d_pillar:world-models-and-embodied-physical-control`*
+
+**Factory, warehouse, and field robots run short, camera-checked control loops inside hard force limits while simulators test thousands of rare failure scenes before deployment**
+
+- 2027–2028 shift: Robots and driving simulators adopt fast 4-step action generators paired with soft spring-like contact laws and live 3D camera anchors so small bumps stop causing jams
+- Next bottleneck (2028–2030): Collecting rare edge-case physical contact data—slippery parts, deformable cables, sudden human movements—replaces raw video generation speed as the main hurdle
+- Who buys: Factory automation teams, warehouse logistics operators, autonomous vehicle fleets, surgical and lab robotics builders, and industrial simulation vendors
+- Moat vs. commodity: Pretty video demos with no physical grounding commoditize
+
+> **Speaker Notes:** 2031 picture: Factory, warehouse, and field robots run short, camera-checked control loops inside hard force limits while simulators test thousands of rare failure scenes before deployment. | Winning products: Contact-safe robot control stacks, physics-verified 3D world simulators for rare-event stress testing, and low-delay camera-anchored navigation kits.
+
+---
+## Slide 11: Next Steps & Q&A (WP-03)
 *Read the Whitepaper & Run the Lab · ~2.0 min · Layout: `qa` · Visual: `iso25d_limit:feedback_or_delay`*
 
 **Full whitepaper: whitepapers/wp-03-world-models-and-embodied-physical-control.md**
 
 - Read WP-03: Why Soft Grips and Short Lookahead Beat Rigid Planning in the Real World
 - Inspect all 25 trend packets and 3 pinned papers
-- Run Zero-GPU lab `lab04_compliant_flow_mpc` locally in Python
+- Run laptop Python lab `lab04_compliant_flow_mpc` locally without a GPU
 - Complete Human Meaning Review in the Workbench before publishing claims
 
 > **Speaker Notes:** Invite audience questions focused on real production bottlenecks matching this wall.

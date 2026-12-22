@@ -55,7 +55,8 @@ export default function DecksClientPage({
   const [slideIdx, setSlideIdx] = useState(0);
   const [showNotes, setShowNotes] = useState(true);
   const [showGrid, setShowGrid] = useState(false);
-  const [exportAlt, setExportAlt] = useState("Conference slide deck with 2.5D isometric architectural plates");
+  const [isFullscreen, setIsFullscreen] = useState(false);
+  const [exportAlt, setExportAlt] = useState("Conference and investor slide deck with 2.5D plain-language diagrams");
   const [exportHand, setExportHand] = useState<[boolean, boolean, boolean]>([true, true, false]);
 
   const deck = useMemo(() => decks.find((d) => d.slug === selectedSlug) ?? decks[0], [decks, selectedSlug]);
@@ -74,6 +75,8 @@ export default function DecksClientPage({
       else if (e.key === "ArrowLeft") setSlideIdx((i) => Math.max(0, i - 1));
       else if (e.key.toLowerCase() === "n") setShowNotes((v) => !v);
       else if (e.key.toLowerCase() === "g") setShowGrid((v) => !v);
+      else if (e.key.toLowerCase() === "f") setIsFullscreen((v) => !v);
+      else if (e.key === "Escape") setIsFullscreen(false);
       else if (e.key.toLowerCase() === "p") window.print();
     };
     window.addEventListener("keydown", onKey);
@@ -87,16 +90,16 @@ export default function DecksClientPage({
   return (
     <div style={{ display: "flex", flexDirection: "column", gap: "18px" }}>
       <OpeningBand
-        kicker={`Conference Presentation Studio · ${decks.length} Decks · ${totalSlides} Slides`}
-        title="Big-Picture Conference Slide Decks (Keynote + 5 Platform Tracks)"
-        dek="Present directly from Signal-Desk Studio or export to 16:9 PDF. Every deck pairs plain-language 5-Whys analysis, custom 2.5D isometric architectural plates, verified Zero-GPU charts, speaker notes, and signal-desk-ui presentation boards."
+        kicker={`Conference & Investor Presentation Studio · ${decks.length} Decks · ${totalSlides} Slides`}
+        title="Plain-Language Conference & Investor Slide Decks (Keynote + 5 Tracks + Investor Strategy)"
+        dek="Present directly in full-screen 16:9 mode or distribute editable PowerPoint (.pptx) and 16:9 Vector PDF decks. Every slide pairs zero-jargon 5-Whys analysis, 3–5 year outlooks, commercial moats, 2.5D diagrams, and speaker notes."
       />
 
       <BoundaryNote>
-        <strong>New Here? Zero Background Needed:</strong> Start with <strong>DECK-00 (Big-Picture Keynote)</strong> for
-        the full 6-wall overview in plain English, then pick any platform track. Shortcuts: <code>←</code> /{" "}
-        <code>→</code> navigate slides, <code>N</code> toggles speaker notes, <code>G</code> opens slide grid,{" "}
-        <code>P</code> prints 16:9 PDF. All decks stay at <code>claims_allowed: false</code> until Human Meaning Review.
+        <strong>New Here? Zero Background Needed:</strong> Start with <strong>DECK-00 (Big-Picture Keynote)</strong> or{" "}
+        <strong>DECK-06 (Investor &amp; Enterprise Commercial Strategy)</strong>. Shortcuts: <code>←</code> /{" "}
+        <code>→</code> navigate slides, <code>F</code> full-screen presenter mode, <code>N</code> speaker notes,{" "}
+        <code>G</code> slide grid, <code>P</code> print 16:9 PDF. All decks remain <code>claims_allowed: false</code> until Human Meaning Review.
       </BoundaryNote>
 
       <section className="panel" style={{ padding: "12px 16px" }}>
@@ -124,14 +127,17 @@ export default function DecksClientPage({
       <section
         className="panel"
         style={{
-          padding: "22px 24px",
+          padding: isFullscreen ? "32px 44px" : "22px 24px",
           background: "linear-gradient(155deg, #fffdf9 0%, #faf6f0 60%, #f3eadc 100%)",
           color: "#261e1a",
-          border: "1px solid #d5c7b4",
+          border: isFullscreen ? "none" : "1px solid #d5c7b4",
           display: "flex",
           flexDirection: "column",
           gap: "16px",
-          minHeight: "520px",
+          minHeight: isFullscreen ? "100vh" : "520px",
+          ...(isFullscreen
+            ? { position: "fixed", inset: 0, zIndex: 1000, borderRadius: 0, overflowY: "auto" }
+            : {}),
         }}
       >
         <div style={{ display: "flex", flexWrap: "wrap", justifyContent: "space-between", alignItems: "center", gap: "10px" }}>
@@ -156,6 +162,9 @@ export default function DecksClientPage({
             </button>
             <button type="button" className="btn" onClick={() => setShowGrid((v) => !v)}>
               <Grid size={14} /> Grid
+            </button>
+            <button type="button" className={isFullscreen ? "btn primary" : "btn"} onClick={() => setIsFullscreen((v) => !v)}>
+              {isFullscreen ? "Exit Present" : "Present (F)"}
             </button>
             <button type="button" className="btn" onClick={() => window.print()}>
               <Printer size={14} /> PDF

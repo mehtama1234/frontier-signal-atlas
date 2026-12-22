@@ -15,11 +15,16 @@ from __future__ import annotations
 
 import hashlib
 import json
+import sys
 from collections import Counter
 from pathlib import Path
 from typing import Any
 
 ROOT = Path(__file__).resolve().parents[1]
+if str(ROOT / "scripts") not in sys.path:
+    sys.path.insert(0, str(ROOT / "scripts"))
+from whitepaper_future_commercial import FUTURE_AND_COMMERCIAL  # noqa: E402
+
 WP_DIR = ROOT / "whitepapers"
 DATA_DIR = ROOT / "data"
 
@@ -353,6 +358,8 @@ def build_pillar_whitepaper(
         "trends": linked_trends,
         "lab_verification": lab,
         "linked_bets": linked_bets,
+        "outlook_3_to_5_years": FUTURE_AND_COMMERCIAL[slug]["outlook_3_to_5_years"],
+        "commercial_opportunities": FUTURE_AND_COMMERCIAL[slug]["commercial_opportunities"],
         "sources": sources,
     }
 
@@ -466,6 +473,8 @@ def build_master_whitepaper(
             }
             for ns in vision_map.get("north_stars", [])
         ],
+        "outlook_3_to_5_years": FUTURE_AND_COMMERCIAL["master-six-walls"]["outlook_3_to_5_years"],
+        "commercial_opportunities": FUTURE_AND_COMMERCIAL["master-six-walls"]["commercial_opportunities"],
         "sources": sources,
     }
 
@@ -569,6 +578,30 @@ def render_whitepaper_md(wp: dict[str, Any]) -> str:
                 f"| `{p['code']}` | [{p['title']}]({p['slug']}.md) | `{p['fundamental_limit']}` | {p['trend_count']} | {p['north_star_name']} |"
             )
         lines.append("")
+
+    outlook = wp.get("outlook_3_to_5_years")
+    if outlook:
+        lines.extend([
+            "## 8. Where the Field Is Headed (Next 3–5 Years: 2026–2031)",
+            "",
+            f"- **What Changes First (2027–2028):** {outlook['what_changes_2027_2028']}",
+            f"- **Next Bottleneck (2028–2030):** {outlook['next_bottleneck_2028_2030']}",
+            f"- **What Stays Hard Through 2031:** {outlook['what_stays_hard_through_2031']}",
+            f"- **Everyday 2031 Picture:** {outlook['horizon_2031_picture']}",
+            "",
+        ])
+
+    commercial = wp.get("commercial_opportunities")
+    if commercial:
+        lines.extend([
+            "## 9. Commercial Opportunities & Market Map",
+            "",
+            f"- **Who Buys:** {commercial['who_buys']}",
+            f"- **Winning Product Categories:** {commercial['winning_products']}",
+            f"- **Durable Moat vs. Commodity:** {commercial['moat_vs_commodity']}",
+            f"- **How Buyers Measure Value:** {commercial['value_driver']}",
+            "",
+        ])
 
     lines.extend([
         "## Evidence & Provenance Ledger",

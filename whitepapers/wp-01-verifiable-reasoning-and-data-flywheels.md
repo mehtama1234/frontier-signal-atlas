@@ -68,6 +68,20 @@ Extra guesses help only when a strict check separates right answers from clever 
 | **Continual Learning, Test-Time Training & Episodic Agent Memory** | `feedback_or_delay` | `emerging` | KAUST's Oct 2026 study (arXiv:2610.05076) proved that retaining self-generated weight updates during Test-Time Training (TTT-E2E at 125M–3B and Adam on Qwen3-4B over 128K streams) worsens real-text prediction… | Agent platforms split memory into external structured stores (episodic/procedural memory, skills, AGENTS.md) versus experimental fast-weight Test-Time Training (TTT/TTRL) that updates parameters on the fly. | Production teams find unconstrained 'auto-learning agent memory' quickly fills with stale assumptions and user-specific quirks that poison future sessions, pushing them toward explicit write-gates, TTL decay… | Both fast-weight TTT and external agent memory hit the exact same Ouroboros feedback trap: writing unverified self-generated states back into persistent memory degrades future generalization unless gated by an… |
 | **Preference-Data Drift, Sycophancy & Enterprise Data Provenance** | `incentive_or_proxy_gap` | `bottlenecked` | Alignment and preference-learning studies show human raters systematically reward confident, agreeable, verbose responses over concise corrections—driving sycophancy and reward-model drift when preference data… | Labs supplement crowd-sourced preference pairs with verifiable-reward RL (RLVR), rubric-anchored expert annotations, and explicit provenance tracking to separate high-trust domain data from noisy web or… | Enterprises hesitate to feed live customer, code, or agent trajectories into fine-tuning pipelines because of PII leakage, third-party IP/licensing provenance gaps, and regulatory audit requirements. | Raw user thumbs-up/down clicks tune for user flattery rather than factual accuracy, while un-tracked data lineage creates legal and security liabilities that block enterprise data flywheels. |
 
+## 8. Where the Field Is Headed (Next 3–5 Years: 2026–2031)
+
+- **What Changes First (2027–2028):** Training pipelines shift from scraping public web text to generating large batches of practice attempts filtered by exact math, code, and simulation checkers.
+- **Next Bottleneck (2028–2030):** Writing trustworthy, tamper-proof test suites for messy real-world tasks—like legal review, product design, and multi-system debugging—becomes harder than training the model itself.
+- **What Stays Hard Through 2031:** Open-ended tasks without an exact pass-fail test remain vulnerable to confident-sounding filler whenever search pushes hard against a learned judge.
+- **Everyday 2031 Picture:** Every serious reasoning system ships with a paired verification engine and a living archive of verified solutions mixed with fresh real-world cases.
+
+## 9. Commercial Opportunities & Market Map
+
+- **Who Buys:** Software teams, financial modeling desks, chip-design verification groups, and regulated enterprises that cannot accept plausible-sounding wrong answers.
+- **Winning Product Categories:** Domain-specific verification harnesses, clean synthetic-practice data engines, and continuous hidden-test monitoring suites that catch score gaming early.
+- **Durable Moat vs. Commodity:** Generic chat models commoditize quickly; curated domain checkers and high-signal failure datasets compound in value every quarter.
+- **How Buyers Measure Value:** Buyers pay for higher first-try pass rates on hard tasks without spending weeks manually auditing noisy drafts.
+
 ## Evidence & Provenance Ledger
 
 | Pinned Source | SHA-256 (prefix) | Inspection Scope |

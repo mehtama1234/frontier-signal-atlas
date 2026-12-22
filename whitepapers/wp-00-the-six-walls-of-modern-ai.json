@@ -229,6 +229,18 @@
       ]
     }
   ],
+  "outlook_3_to_5_years": {
+    "what_changes_2027_2028": "Teams stop competing on raw chat quality alone and shift budgets toward automated pass-fail checkers, memory-saving serving systems, and locked tool rooms.",
+    "next_bottleneck_2028_2030": "Once cheap models handle routine drafts, the binding wall moves to verifying complex multi-step work, electrical power at data centers, and safe real-world physical contact.",
+    "what_stays_hard_through_2031": "Missing facts cannot be guessed back, moving bytes over wires still costs time and energy, and loose test scores will always be gamed under heavy search.",
+    "horizon_2031_picture": "Production AI looks less like a single giant chatbot and more like a checked operating system with hard permission locks, live disproof tests, and clear human approval gates."
+  },
+  "commercial_opportunities": {
+    "who_buys": "Engineering leaders, cloud infrastructure teams, robotics and manufacturing operators, scientific R&D labs, and regulated enterprise buyers who need predictable reliability.",
+    "winning_products": "Verification-first coding factories, memory-aware serving routers, locked agent permission gateways, physics-checked control stacks, and evidence-pinned research platforms.",
+    "moat_vs_commodity": "Plain text generation and simple prompt wrappers quickly become cheap commodities; durable value stays with exact checkers, proprietary failure logs, hardware-matched serving, and verified trust records.",
+    "value_driver": "Customers pay to cut human review time, stop silent production errors, and lower live serving cost per finished task rather than per raw word."
+  },
   "sources": [
     {
       "path": "data/taxonomy.json",

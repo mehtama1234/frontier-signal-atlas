@@ -8,7 +8,7 @@
   "subtitle": "Closing the Gap Between Loose Test Scores and Real Goals with Exact Pass-Fail Checks",
   "audience": "Research Leads, Evaluation & Reasoning Teams",
   "duration_min": 25,
-  "slide_count": 10,
+  "slide_count": 11,
   "fundamental_limit": "incentive_or_proxy_gap",
   "review_status": "draft_awaiting_meaning_review",
   "claims_allowed": false,
@@ -179,6 +179,25 @@
     },
     {
       "number": 10,
+      "layout": "north_stars",
+      "kicker": "Next 3–5 Years & Commercial Opportunity (2026–2031)",
+      "title": "Where This Field Is Headed & Where Durable Value Accrues",
+      "subtitle": "Every serious reasoning system ships with a paired verification engine and a living archive of verified solutions mixed with fresh real-world cases",
+      "bullets": [
+        "2027–2028 shift: Training pipelines shift from scraping public web text to generating large batches of practice attempts filtered by exact math, code, and simulation checkers",
+        "Next bottleneck (2028–2030): Writing trustworthy, tamper-proof test suites for messy real-world tasks",
+        "Who buys: Software teams, financial modeling desks, chip-design verification groups, and regulated enterprises that cannot accept plausible-sounding wrong answers",
+        "Moat vs. commodity: Generic chat models commoditize quickly; curated domain checkers and high-signal failure datasets compound in value every quarter"
+      ],
+      "visual": {
+        "kind": "iso25d_pillar",
+        "key": "verifiable-reasoning-and-data-flywheels"
+      },
+      "timing_min": 2.5,
+      "speaker_notes": "2031 picture: Every serious reasoning system ships with a paired verification engine and a living archive of verified solutions mixed with fresh real-world cases. | Winning products: Domain-specific verification harnesses, clean synthetic-practice data engines, and continuous hidden-test monitoring suites that catch score gaming early."
+    },
+    {
+      "number": 11,
       "layout": "qa",
       "kicker": "Read the Whitepaper & Run the Lab",
       "title": "Next Steps & Q&A (WP-01)",
@@ -186,7 +205,7 @@
       "bullets": [
         "Read WP-01: Why Spending More Thinking Time Fails When the Scoreboard Can Be Gamed",
         "Inspect all 8 trend packets and 6 pinned papers",
-        "Run Zero-GPU lab `lab01_verifiable_reasoning_flywheels` locally in Python",
+        "Run laptop Python lab `lab01_verifiable_reasoning_flywheels` locally without a GPU",
         "Complete Human Meaning Review in the Workbench before publishing claims"
       ],
       "visual": {

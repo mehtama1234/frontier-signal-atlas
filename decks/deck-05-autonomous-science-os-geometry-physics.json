@@ -8,7 +8,7 @@
   "subtitle": "Beating Small Lab Datasets with Rotation Rules, Energy Conservation & Failed-Run Logs",
   "audience": "Science, Bio, Materials & Physics Teams",
   "duration_min": 25,
-  "slide_count": 10,
+  "slide_count": 11,
   "fundamental_limit": "sample_support",
   "review_status": "draft_awaiting_meaning_review",
   "claims_allowed": false,
@@ -179,6 +179,25 @@
     },
     {
       "number": 10,
+      "layout": "north_stars",
+      "kicker": "Next 3–5 Years & Commercial Opportunity (2026–2031)",
+      "title": "Where This Field Is Headed & Where Durable Value Accrues",
+      "subtitle": "Closed-loop discovery labs pair physics-constrained predictors with automated experimental benches that treat every failed synthesis run as high-value training data",
+      "bullets": [
+        "2027–2028 shift: Drug, battery, and materials labs combine symmetry-preserving models with automated logging of failed bench and furnace experiments to double real-world hit rates",
+        "Next bottleneck (2028–2030): Physical lab throughput—synthesizing, measuring, and characterizing real compounds—replaces digital candidate generation as the slowest step in discovery",
+        "Who buys: Pharmaceutical R&D groups, specialty chemicals and battery-materials companies, climate and weather forecasters, and aerospace/engineering simulation teams",
+        "Moat vs. commodity: Models trained only on public papers commoditize"
+      ],
+      "visual": {
+        "kind": "iso25d_pillar",
+        "key": "geometry-invariants-and-scientific-discovery"
+      },
+      "timing_min": 2.5,
+      "speaker_notes": "2031 picture: Closed-loop discovery labs pair physics-constrained predictors with automated experimental benches that treat every failed synthesis run as high-value training data. | Winning products: Physics-constrained discovery engines, negative-result lab data platforms, fast weather and fluid surrogates, and closed-loop synthesis planners."
+    },
+    {
+      "number": 11,
       "layout": "qa",
       "kicker": "Read the Whitepaper & Run the Lab",
       "title": "Next Steps & Q&A (WP-06)",
@@ -186,7 +205,7 @@
       "bullets": [
         "Read WP-06: Why Baking Physical Laws Into Models Beats Blindly Scraping More Data",
         "Inspect all 10 trend packets and 2 pinned papers",
-        "Run Zero-GPU lab `lab06_equivariant_wetlab_funnel` locally in Python",
+        "Run laptop Python lab `lab06_equivariant_wetlab_funnel` locally without a GPU",
         "Complete Human Meaning Review in the Workbench before publishing claims"
       ],
       "visual": {

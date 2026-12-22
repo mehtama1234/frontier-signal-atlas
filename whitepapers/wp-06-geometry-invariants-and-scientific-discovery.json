@@ -274,6 +274,18 @@
       "headline": ""
     }
   ],
+  "outlook_3_to_5_years": {
+    "what_changes_2027_2028": "Drug, battery, and materials labs combine symmetry-preserving models with automated logging of failed bench and furnace experiments to double real-world hit rates.",
+    "next_bottleneck_2028_2030": "Physical lab throughput—synthesizing, measuring, and characterizing real compounds—replaces digital candidate generation as the slowest step in discovery.",
+    "what_stays_hard_through_2031": "Real chemistry and biology contain hidden environmental effects (solvents, impurities, heat gradients) that still require direct physical testing to confirm.",
+    "horizon_2031_picture": "Closed-loop discovery labs pair physics-constrained predictors with automated experimental benches that treat every failed synthesis run as high-value training data."
+  },
+  "commercial_opportunities": {
+    "who_buys": "Pharmaceutical R&D groups, specialty chemicals and battery-materials companies, climate and weather forecasters, and aerospace/engineering simulation teams.",
+    "winning_products": "Physics-constrained discovery engines, negative-result lab data platforms, fast weather and fluid surrogates, and closed-loop synthesis planners.",
+    "moat_vs_commodity": "Models trained only on public papers commoditize; proprietary archives of both successful and failed physical experiments paired with symmetry-safe solvers form a lasting moat.",
+    "value_driver": "Buyers pay to cut expensive wet-lab and furnace trial cycles by 2x or more while shrinking time from candidate idea to verified material."
+  },
   "sources": [
     {
       "path": "mml/geometry-invariants-and-scientific-discovery.json",

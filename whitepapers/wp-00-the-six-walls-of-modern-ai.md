@@ -62,6 +62,20 @@ Every hard problem in modern AI hits one of six real walls. Some systems lose mi
 | `WP-07` | [Why Smart Agents Copying Each Other Can Trigger Sudden Market Cascades](wp-07-strategic-agents-markets-and-collective-cascades.md) | `incentive_or_proxy_gap` | 6 | AgentOS — Verifier-Caged Software Factories & Bounded Execution |
 | `WP-08` | [Why Pooling Noisy Slices and Locking Shared State Stop False Alarms](wp-08-information-convexity-causality-and-quorum-ops.md) | `information` | 8 | AtlasOS — Evidence-Pinned Research & Claim Governance |
 
+## 8. Where the Field Is Headed (Next 3–5 Years: 2026–2031)
+
+- **What Changes First (2027–2028):** Teams stop competing on raw chat quality alone and shift budgets toward automated pass-fail checkers, memory-saving serving systems, and locked tool rooms.
+- **Next Bottleneck (2028–2030):** Once cheap models handle routine drafts, the binding wall moves to verifying complex multi-step work, electrical power at data centers, and safe real-world physical contact.
+- **What Stays Hard Through 2031:** Missing facts cannot be guessed back, moving bytes over wires still costs time and energy, and loose test scores will always be gamed under heavy search.
+- **Everyday 2031 Picture:** Production AI looks less like a single giant chatbot and more like a checked operating system with hard permission locks, live disproof tests, and clear human approval gates.
+
+## 9. Commercial Opportunities & Market Map
+
+- **Who Buys:** Engineering leaders, cloud infrastructure teams, robotics and manufacturing operators, scientific R&D labs, and regulated enterprise buyers who need predictable reliability.
+- **Winning Product Categories:** Verification-first coding factories, memory-aware serving routers, locked agent permission gateways, physics-checked control stacks, and evidence-pinned research platforms.
+- **Durable Moat vs. Commodity:** Plain text generation and simple prompt wrappers quickly become cheap commodities; durable value stays with exact checkers, proprietary failure logs, hardware-matched serving, and verified trust records.
+- **How Buyers Measure Value:** Customers pay to cut human review time, stop silent production errors, and lower live serving cost per finished task rather than per raw word.
+
 ## Evidence & Provenance Ledger
 
 | Pinned Source | SHA-256 (prefix) | Inspection Scope |

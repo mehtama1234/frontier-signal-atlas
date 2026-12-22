@@ -241,6 +241,18 @@
       "headline": ""
     }
   ],
+  "outlook_3_to_5_years": {
+    "what_changes_2027_2028": "Training pipelines shift from scraping public web text to generating large batches of practice attempts filtered by exact math, code, and simulation checkers.",
+    "next_bottleneck_2028_2030": "Writing trustworthy, tamper-proof test suites for messy real-world tasks—like legal review, product design, and multi-system debugging—becomes harder than training the model itself.",
+    "what_stays_hard_through_2031": "Open-ended tasks without an exact pass-fail test remain vulnerable to confident-sounding filler whenever search pushes hard against a learned judge.",
+    "horizon_2031_picture": "Every serious reasoning system ships with a paired verification engine and a living archive of verified solutions mixed with fresh real-world cases."
+  },
+  "commercial_opportunities": {
+    "who_buys": "Software teams, financial modeling desks, chip-design verification groups, and regulated enterprises that cannot accept plausible-sounding wrong answers.",
+    "winning_products": "Domain-specific verification harnesses, clean synthetic-practice data engines, and continuous hidden-test monitoring suites that catch score gaming early.",
+    "moat_vs_commodity": "Generic chat models commoditize quickly; curated domain checkers and high-signal failure datasets compound in value every quarter.",
+    "value_driver": "Buyers pay for higher first-try pass rates on hard tasks without spending weeks manually auditing noisy drafts."
+  },
   "sources": [
     {
       "path": "mml/verifiable-reasoning-and-data-flywheels.json",

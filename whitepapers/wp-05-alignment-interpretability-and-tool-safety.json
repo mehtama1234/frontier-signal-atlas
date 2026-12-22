@@ -284,6 +284,18 @@
       "headline": ""
     }
   ],
+  "outlook_3_to_5_years": {
+    "what_changes_2027_2028": "Enterprises stop relying on polite prompt instructions for safety and enforce hard least-privilege tool locks, scoped credentials, and signed audit logs on every agent.",
+    "next_bottleneck_2028_2030": "Detecting subtle multi-step misuse inside allowed read/write permissions—especially when several autonomous agents hand tasks to each other—becomes the key security frontier.",
+    "what_stays_hard_through_2031": "No single filter or internal model scan catches 100% of bad behavior, so layered mechanical boundaries and human approval gates remain essential for high-stakes actions.",
+    "horizon_2031_picture": "Every production AI agent operates with an explicit permission badge, a live spending and action cap, and a tamper-evident log reviewed like financial controls."
+  },
+  "commercial_opportunities": {
+    "who_buys": "Chief Information Security Officers, enterprise AI governance teams, banks, healthcare systems, and SaaS platforms exposing live customer tools to agents.",
+    "winning_products": "Least-privilege agent permission gateways, signed action-audit ledgers, automated adversarial stress-testing suites, and human approval workflow layers.",
+    "moat_vs_commodity": "Basic text-moderation wrappers commoditize; deterministic access-control planes integrated with enterprise identity and compliance logs become sticky core infrastructure.",
+    "value_driver": "Buyers pay to pass security audits, prevent unauthorized data leaks or money movement, and safely deploy agents in regulated workflows."
+  },
   "sources": [
     {
       "path": "mml/alignment-interpretability-and-tool-safety.json",

@@ -29,6 +29,16 @@ describe("First-Principles Whitepapers & Conference Slide Decks Contract", () =>
         expect(txt).not.toMatch(BANNED);
         expect(txt).not.toMatch(CIRCULAR);
       }
+      expect(wp.outlook_3_to_5_years).toBeTruthy();
+      expect(wp.commercial_opportunities).toBeTruthy();
+      for (const txt of [
+        ...Object.values(wp.outlook_3_to_5_years as Record<string, string>),
+        ...Object.values(wp.commercial_opportunities as Record<string, string>),
+      ]) {
+        expect(txt.length).toBeGreaterThan(20);
+        expect(txt).not.toMatch(BANNED);
+        expect(txt).not.toMatch(CIRCULAR);
+      }
       if (wp.code !== "WP-00") {
         coveredTrends += (wp.trends ?? []).length;
       }
@@ -36,11 +46,11 @@ describe("First-Principles Whitepapers & Conference Slide Decks Contract", () =>
     expect(coveredTrends).toBe(94);
   });
 
-  it("ships 6 conference slide decks (16-slide keynote + 5 x 10-slide tracks = 66 slides) with speaker notes", () => {
+  it("ships 7 conference & investor slide decks (83 slides total) with speaker notes", () => {
     const raw = JSON.parse(fs.readFileSync(path.join(DATA_DIR, "decks.json"), "utf-8"));
-    expect(raw.decks).toHaveLength(6);
+    expect(raw.decks).toHaveLength(7);
     const totalSlides = raw.decks.reduce((acc: number, d: { slide_count: number }) => acc + d.slide_count, 0);
-    expect(totalSlides).toBe(66);
+    expect(totalSlides).toBe(83);
 
     for (const d of raw.decks) {
       expect(d.review_status).toBe("draft_awaiting_meaning_review");

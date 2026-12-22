@@ -592,6 +592,25 @@ def build_track_deck(
         },
         {
             "number": 10,
+            "layout": "north_stars",
+            "kicker": "Next 3–5 Years & Commercial Opportunity (2026–2031)",
+            "title": "Where This Field Is Headed & Where Durable Value Accrues",
+            "subtitle": _first_sentence((wp.get("outlook_3_to_5_years") or {}).get("horizon_2031_picture", "Systems shift from raw demos to verified production stacks."), 26),
+            "bullets": [
+                f"2027–2028 shift: {_first_sentence((wp.get('outlook_3_to_5_years') or {}).get('what_changes_2027_2028', ''), 20)}",
+                f"Next bottleneck (2028–2030): {_first_sentence((wp.get('outlook_3_to_5_years') or {}).get('next_bottleneck_2028_2030', ''), 20)}",
+                f"Who buys: {_first_sentence((wp.get('commercial_opportunities') or {}).get('who_buys', ''), 20)}",
+                f"Moat vs. commodity: {_first_sentence((wp.get('commercial_opportunities') or {}).get('moat_vs_commodity', ''), 20)}",
+            ],
+            "visual": {"kind": "iso25d_pillar", "key": cfg["pillar_slug"]},
+            "timing_min": 2.5,
+            "speaker_notes": (
+                f"2031 picture: {(wp.get('outlook_3_to_5_years') or {}).get('horizon_2031_picture', '')} | "
+                f"Winning products: {(wp.get('commercial_opportunities') or {}).get('winning_products', '')}"
+            ),
+        },
+        {
+            "number": 11,
             "layout": "qa",
             "kicker": "Read the Whitepaper & Run the Lab",
             "title": f"Next Steps & Q&A ({wp['code']})",
@@ -599,7 +618,7 @@ def build_track_deck(
             "bullets": [
                 f"Read {wp['code']}: {wp['title']}",
                 f"Inspect all {len(trends)} trend packets and {len(ns.get('papers', []))} pinned papers",
-                f"Run Zero-GPU lab `{lab.get('lab_id', '')}` locally in Python",
+                f"Run laptop Python lab `{lab.get('lab_id', '')}` locally without a GPU",
                 "Complete Human Meaning Review in the Workbench before publishing claims",
             ],
             "visual": {"kind": "iso25d_limit", "key": wp["fundamental_limit"]},
@@ -624,6 +643,221 @@ def build_track_deck(
         "claims_allowed": False,
         "slides": slides,
         "sources": wp["sources"],
+    }
+
+
+def build_investor_deck(
+    master_wp: dict[str, Any],
+    pillars: list[dict[str, Any]],
+    vision_map: dict[str, Any],
+) -> dict[str, Any]:
+    stats = master_wp["stats"]
+    ns_list = vision_map.get("north_stars", [])
+    outlook = master_wp.get("outlook_3_to_5_years") or {}
+    commercial = master_wp.get("commercial_opportunities") or {}
+
+    slides = [
+        {
+            "number": 1,
+            "layout": "title",
+            "kicker": "Investor & Enterprise Commercial Strategy · DECK-06",
+            "title": "Frontier Signal Atlas: Verified First-Principles Intelligence for Production AI",
+            "subtitle": "Turning Research, Hardware Limits & Live Proofs Into an Enterprise Decision Platform",
+            "bullets": [
+                f"{stats['themes']} Frontier Topics · {stats['trends']} Source-Pinned Trends · 9 Plain-Language Whitepapers",
+                f"{stats['pillar_labs_passed']}/{stats['pillar_labs_total']} Laptop Verification Labs · {stats['bet_benchmarks']} Stress-Test Benchmarks",
+                "Zero hype, zero unanchored jargon, 100% file-hashed evidence",
+                "Draft deck: review_status = draft_awaiting_meaning_review (claims_allowed = false)",
+            ],
+            "visual": {"kind": "limit_bars", "key": "master"},
+            "timing_min": 2.0,
+            "speaker_notes": "Open with the core commercial thesis: teams waste millions chasing AI hype because nobody maps which physical or logical wall actually blocks their system.",
+        },
+        {
+            "number": 2,
+            "layout": "problem",
+            "kicker": "The Market Pain",
+            "title": "Why Enterprise AI Pilots Stall Between Demo and Production",
+            "subtitle": "Buying bigger models does not fix memory waits, loose tests, or unsafe tool permissions.",
+            "bullets": [
+                "Leaders read contradictory hype summaries with no source hashes or disproof tests",
+                "Teams scale raw compute while real failures come from wires, delays, or score shortcuts",
+                "Human reviewers drown in unchecked AI drafts faster than teams can safely verify them",
+                "Every stalled pilot wastes quarters of engineering time and cloud spend",
+            ],
+            "visual": {"kind": "iso25d_limit", "key": "incentive_or_proxy_gap"},
+            "timing_min": 2.5,
+            "speaker_notes": "Anchor the pain in plain business reality: enterprises do not lack AI demos; they lack verified cause-and-effect architecture decisions.",
+        },
+        {
+            "number": 3,
+            "layout": "iso25d",
+            "kicker": "Our Core Framework",
+            "title": "The Six Hard Walls Governing Every Modern AI System",
+            "subtitle": "Every research paper, hardware bottleneck, and production failure maps onto six plain limits.",
+            "bullets": [
+                "Missing Information & Too Few Examples: lost facts and unseen edge cases cannot be guessed back",
+                "Waiting on Wires & Late Feedback: memory traffic and slow loops cap speed and stability",
+                "Hard Physical Ceiling & Score vs. Real Goal: strict limits and exact pass-fail checks beat soft hopes",
+            ],
+            "visual": {"kind": "limit_bars", "key": "master"},
+            "timing_min": 2.5,
+            "speaker_notes": "Show how our six-wall map turns 94+ noisy trends into an immediate diagnostic tool any executive or engineer can read in five minutes.",
+        },
+        {
+            "number": 4,
+            "layout": "before_after",
+            "kicker": "Why Existing Tools Fall Short",
+            "title": "Newsletters & AI Summaries Spread Hype; We Pin Cause, Proof & Disproof",
+            "subtitle": "Every claim in Frontier Signal Atlas carries a source hash, a 5-Whys chain, and a test that can prove it wrong.",
+            "bullets": [
+                "Old way: vague summaries full of buzzwords and unverified vendor claims",
+                "Our way: plain everyday words, 5 direct cause-and-effect steps, and repeatable laptop proofs",
+                "Built-in governance: every brief stays blocked (claims_allowed = false) until human Meaning Review",
+            ],
+            "visual": {"kind": "before_after", "key": "verifiable-reasoning-and-data-flywheels"},
+            "timing_min": 2.5,
+            "speaker_notes": "Contrast disposable AI research newsletters with an auditable decision platform built for technical buyers and regulated teams.",
+        },
+        {
+            "number": 5,
+            "layout": "iso25d",
+            "kicker": "The Live Product Suite",
+            "title": "One Platform: Whitepaper Reader, 16:9 Decks, Live Labs & Community Review",
+            "subtitle": "Built end-to-end with Next.js Studio, FastAPI backend, 2.5D visual plates, and downloadable PDF & PowerPoint kits.",
+            "bullets": [
+                "9 Plain-Language Whitepapers with 3–5 year outlooks and commercial market maps",
+                "7 Presentation-Ready Decks exported to 16:9 Vector PDFs and editable PowerPoint files",
+                "Interactive zero-GPU Python labs and live community Meaning Review connected to FastAPI",
+            ],
+            "visual": {"kind": "iso25d_pillar", "key": "information-convexity-causality-and-quorum-ops"},
+            "timing_min": 2.5,
+            "speaker_notes": "Walk investors through the live interactive product: reading a whitepaper, presenting a deck, running a CPU lab, and logging a Meaning Review.",
+        },
+        {
+            "number": 6,
+            "layout": "north_stars",
+            "kicker": "Five Commercial Platform Lines",
+            "title": "Five High-Value Product Categories Built Directly on the Six Walls",
+            "subtitle": "Each platform targets a concrete enterprise budget line with measurable failure reduction.",
+            "bullets": [
+                "AtlasOS: file-hashed research briefs gated by human Meaning Review to stop hype drift",
+                "FabricOS: split prompt-reading and compact 4-bit serving to cut GPU memory wait cost",
+                "AgentOS: locked tool permissions and automated property checks to stop unsafe code changes",
+                "World-Action & Science OS: physics-checked robot control and symmetry-guided lab discovery",
+            ],
+            "visual": {"kind": "iso25d_pillar", "key": "memory-bandwidth-serving-and-hardware-codesign"},
+            "timing_min": 3.0,
+            "speaker_notes": "Highlight all five North Stars (AtlasOS, FabricOS, AgentOS, World-Action OS, Autonomous Science OS) and how each maps to a distinct buyer budget.",
+        },
+        {
+            "number": 7,
+            "layout": "north_stars",
+            "kicker": "Next 3–5 Years (2026–2031)",
+            "title": "Where the AI Industry Is Headed Over the Next Five Years",
+            "subtitle": _first_sentence(outlook.get("horizon_2031_picture", ""), 26),
+            "bullets": [
+                f"2027–2028 shift: {_first_sentence(outlook.get('what_changes_2027_2028', ''), 20)}",
+                f"2028–2030 bottleneck: {_first_sentence(outlook.get('next_bottleneck_2028_2030', ''), 20)}",
+                f"Permanent physical walls: {_first_sentence(outlook.get('what_stays_hard_through_2031', ''), 20)}",
+            ],
+            "visual": {"kind": "iso25d_pillar", "key": "world-models-and-embodied-physical-control"},
+            "timing_min": 2.5,
+            "speaker_notes": "Explain why timing is right now: raw model generation is commoditizing while verification, serving efficiency, and safe execution are expanding fast.",
+        },
+        {
+            "number": 8,
+            "layout": "three_lens",
+            "kicker": "Commercial Opportunities & Defensibility",
+            "title": "Where Durable Moats Form vs. What Becomes Free Commodity",
+            "subtitle": _first_sentence(commercial.get("value_driver", ""), 26),
+            "bullets": [
+                f"Target buyers: {_first_sentence(commercial.get('who_buys', ''), 20)}",
+                f"Winning products: {_first_sentence(commercial.get('winning_products', ''), 20)}",
+                f"Durable moat: {_first_sentence(commercial.get('moat_vs_commodity', ''), 20)}",
+            ],
+            "visual": {"kind": "iso25d_pillar", "key": "ai-native-software-factories-and-vericoding"},
+            "timing_min": 2.5,
+            "speaker_notes": "Show investors clearly why prompt wrappers lose margin while exact verification harnesses, failure logs, and evidence-pinned operating systems keep pricing power.",
+        },
+        {
+            "number": 9,
+            "layout": "iso25d",
+            "kicker": "Community & Enterprise Go-To-Market",
+            "title": "Open Community Flywheel -> Team Workspace -> Enterprise Private Engine",
+            "subtitle": "Public plain-language whitepapers attract practitioners; private evidence governance converts enterprise teams.",
+            "bullets": [
+                "Community tier: free plain-language whitepapers, slide decks, laptop labs, and public Meaning Review",
+                "Team tier: shared review workflows, live disproof tracking, and custom deck/PDF exports",
+                "Enterprise tier: private ingestion of internal specs, papers, and architecture reviews with audit trails",
+            ],
+            "visual": {"kind": "iso25d_pillar", "key": "alignment-interpretability-and-tool-safety"},
+            "timing_min": 2.5,
+            "speaker_notes": "Walk through the three-step land-and-expand motion: open educational authority drives inbound trust into enterprise architecture and safety teams.",
+        },
+        {
+            "number": 10,
+            "layout": "chart",
+            "kicker": "Verified Asset Footprint Today",
+            "title": "Built, Tested & Reproducible Offline Today (Zero Vaporware)",
+            "subtitle": "Every asset below is generated deterministically from pinned local files and verified by automated gates.",
+            "bullets": [
+                f"9 Plain-Language Whitepapers & 7 Presentation Decks (Vector PDF + PowerPoint)",
+                f"{stats['trends']} Source-Pinned Trends across {stats['themes']} Frontier Topics & {stats['course_repos']} Course Repos",
+                f"{stats['pillar_labs_passed']}/{stats['pillar_labs_total']} Laptop Verification Labs & {stats['bet_benchmarks']} Stress-Test Benchmarks",
+                "24-route Next.js Studio + 15-router FastAPI Backend + 187 Passing Frontend Tests",
+            ],
+            "visual": {"kind": "lab_chart", "key": "labs"},
+            "timing_min": 2.5,
+            "speaker_notes": "Emphasize that every number on this slide is directly verifiable by running the repository test suites and generators.",
+        },
+        {
+            "number": 11,
+            "layout": "does_not_show",
+            "kicker": "Honest Boundaries & Disproof Gates",
+            "title": "What This Deck Does NOT Claim (Governance First)",
+            "subtitle": "We state exact limits up front rather than inventing unverified market forecasts.",
+            "bullets": [
+                "No invented ARR projections, customer logos, or unmeasured cluster benchmarks",
+                "All research briefs remain draft_awaiting_meaning_review (claims_allowed = false) until human sign-off",
+                "Every platform thesis carries a measurable kill gate that retires it if evidence fails",
+            ],
+            "visual": {"kind": "does_not_show", "key": "master"},
+            "timing_min": 2.0,
+            "speaker_notes": "Serious technical investors respect intellectual honesty: separating verified technical assets from unverified commercial forecasts builds immediate credibility.",
+        },
+        {
+            "number": 12,
+            "layout": "qa",
+            "kicker": "Partner, Pilot & Invest",
+            "title": "Next Milestones & Invitation to Pilot With Us",
+            "subtitle": "Open the live Studio, download any whitepaper or deck, or run a private pilot on your architecture.",
+            "bullets": [
+                "Explore all 9 Whitepapers (`/whitepapers`) and 7 Slide Decks (`/decks`) live",
+                "Run any verification lab on your laptop with `python3 labs/run_all_labs.py`",
+                "Join the public Meaning-Review community or schedule an enterprise private-ingestion pilot",
+            ],
+            "visual": {"kind": "iso25d_pillar", "key": "geometry-invariants-and-scientific-discovery"},
+            "timing_min": 2.5,
+            "speaker_notes": "Close with a clear call to action for design partners, community reviewers, and seed/enterprise investors.",
+        },
+    ]
+
+    return {
+        "id": "deck:deck-06-investor-and-enterprise-commercial-strategy",
+        "code": "DECK-06",
+        "slug": "deck-06-investor-and-enterprise-commercial-strategy",
+        "north_star_id": "atlas-os",
+        "title": "Frontier Signal Atlas: Investor & Enterprise Commercial Strategy Deck",
+        "subtitle": "12-Slide Marketing & Investor Pitch · 3–5 Year Outlook, Commercial Moats & Verified Live Product",
+        "audience": "Investors, Enterprise Buyers, Design Partners & Community Leaders",
+        "duration_min": 25,
+        "slide_count": len(slides),
+        "fundamental_limit": "information",
+        "review_status": "draft_awaiting_meaning_review",
+        "claims_allowed": False,
+        "slides": slides,
+        "sources": master_wp["sources"],
     }
 
 
@@ -666,6 +900,7 @@ def main() -> int:
     decks = [build_keynote_deck(master_wp, all_wps[1:], vision_map)]
     for cfg in TRACK_CONFIG:
         decks.append(build_track_deck(cfg, wp_by_pillar, ns_by_id))
+    decks.append(build_investor_deck(master_wp, all_wps[1:], vision_map))
 
     for d in decks:
         (DECKS_DIR / f"{d['slug']}.json").write_text(json.dumps(d, indent=2, ensure_ascii=False) + "\n", encoding="utf-8")

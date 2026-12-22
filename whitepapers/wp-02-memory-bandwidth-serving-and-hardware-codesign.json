@@ -355,6 +355,18 @@
       "headline": ""
     }
   ],
+  "outlook_3_to_5_years": {
+    "what_changes_2027_2028": "Serving clusters standardize on splitting prompt reading from word-by-word writing, sharing saved prompt memory across users, and running compact 4-bit number formats by default.",
+    "next_bottleneck_2028_2030": "As chip math gets even faster, electrical wire limits between chips, rack cooling, and grid power supply become the main ceiling on total serving capacity.",
+    "what_stays_hard_through_2031": "Fetching billions of numbers over physical wires for one user at a time will always cost far more time and energy than multiplying numbers already inside the chip.",
+    "horizon_2031_picture": "AI serving behaves like a smart power grid that routes each request to the smallest, fastest chip pool and reuses shared context across thousands of concurrent users."
+  },
+  "commercial_opportunities": {
+    "who_buys": "Cloud providers, AI application companies with heavy daily traffic, edge-device makers, and enterprise platform teams trying to cut monthly GPU bills.",
+    "winning_products": "Memory-aware inference routers, shared prompt-memory fabrics, automated kernel compilers for new chips, and compact on-device runtimes for phones, cars, and laptops.",
+    "moat_vs_commodity": "Renting raw unoptimized GPU hours becomes a low-margin commodity; software that cuts memory traffic per finished answer captures immediate cost savings.",
+    "value_driver": "Customers measure value directly in lower dollar cost per task and faster response times under peak user load."
+  },
   "sources": [
     {
       "path": "mml/memory-bandwidth-serving-and-hardware-codesign.json",

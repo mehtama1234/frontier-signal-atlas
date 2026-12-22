@@ -8,7 +8,7 @@
   "subtitle": "Why Moving Stored Numbers Costs More Time Than Math — and How Smaller Numbers & Batching Fix It",
   "audience": "Systems, Hardware & Infrastructure Teams",
   "duration_min": 25,
-  "slide_count": 10,
+  "slide_count": 11,
   "fundamental_limit": "waiting_or_movement",
   "review_status": "draft_awaiting_meaning_review",
   "claims_allowed": false,
@@ -180,6 +180,25 @@
     },
     {
       "number": 10,
+      "layout": "north_stars",
+      "kicker": "Next 3–5 Years & Commercial Opportunity (2026–2031)",
+      "title": "Where This Field Is Headed & Where Durable Value Accrues",
+      "subtitle": "AI serving behaves like a smart power grid that routes each request to the smallest, fastest chip pool and reuses shared context across thousands of concurrent users",
+      "bullets": [
+        "2027–2028 shift: Serving clusters standardize on splitting prompt reading from word-by-word writing, sharing saved prompt memory across users, and running compact 4-bit number formats by default",
+        "Next bottleneck (2028–2030): As chip math gets even faster, electrical wire limits between chips, rack cooling, and grid power supply become the main ceiling on total serving capacity",
+        "Who buys: Cloud providers, AI application companies with heavy daily traffic, edge-device makers, and enterprise platform teams trying to cut monthly GPU bills",
+        "Moat vs. commodity: Renting raw unoptimized GPU hours becomes a low-margin commodity"
+      ],
+      "visual": {
+        "kind": "iso25d_pillar",
+        "key": "memory-bandwidth-serving-and-hardware-codesign"
+      },
+      "timing_min": 2.5,
+      "speaker_notes": "2031 picture: AI serving behaves like a smart power grid that routes each request to the smallest, fastest chip pool and reuses shared context across thousands of concurrent users. | Winning products: Memory-aware inference routers, shared prompt-memory fabrics, automated kernel compilers for new chips, and compact on-device runtimes for phones, cars, and laptops."
+    },
+    {
+      "number": 11,
       "layout": "qa",
       "kicker": "Read the Whitepaper & Run the Lab",
       "title": "Next Steps & Q&A (WP-02)",
@@ -187,7 +206,7 @@
       "bullets": [
         "Read WP-02: Why Moving Data Costs More Time Than Doing the Math on Modern Chips",
         "Inspect all 16 trend packets and 6 pinned papers",
-        "Run Zero-GPU lab `lab02_memory_bandwidth_roofline` locally in Python",
+        "Run laptop Python lab `lab02_memory_bandwidth_roofline` locally without a GPU",
         "Complete Human Meaning Review in the Workbench before publishing claims"
       ],
       "visual": {

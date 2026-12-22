@@ -242,6 +242,18 @@
       "headline": ""
     }
   ],
+  "outlook_3_to_5_years": {
+    "what_changes_2027_2028": "Production AI operations adopt group-level slice pooling to stop false rollback alarms and require one-time majority-vote receipts on every external agent action.",
+    "next_bottleneck_2028_2030": "Keeping causal release metrics honest as hundreds of autonomous agents change code, prompts, and customer state simultaneously becomes the core reliability challenge.",
+    "what_stays_hard_through_2031": "Small sample slices will always carry random noise, and unreliable networks will always drop or delay messages, making statistical pooling and one-time logs permanent necessities.",
+    "horizon_2031_picture": "Autonomous production systems run on mathematically clean release gates and tamper-proof majority-vote state logs that survive network splits without double-charging or false alarms."
+  },
+  "commercial_opportunities": {
+    "who_buys": "Site reliability engineering teams, payment and order-processing platforms, enterprise SaaS release-engineering groups, and multi-region AI infrastructure operators.",
+    "winning_products": "Statistically sound release-gate platforms, one-time idempotent action ledgers for AI agents, and causal incident-diagnosis tools that separate real bugs from noise.",
+    "moat_vs_commodity": "Basic threshold-alert dashboards commoditize; reliability engines that eliminate both false rollbacks and duplicate external mutations earn mission-critical budgets.",
+    "value_driver": "Buyers pay for fewer 3 a.m. false alarms, zero duplicate customer charges or webhooks, and faster safe release cadence."
+  },
   "sources": [
     {
       "path": "mml/information-convexity-causality-and-quorum-ops.json",
