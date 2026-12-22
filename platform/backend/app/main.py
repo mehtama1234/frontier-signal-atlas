@@ -1,12 +1,14 @@
 import asyncio
 import json
 import logging
+import os
 import re
 import time
 from contextlib import asynccontextmanager
 from uuid import uuid4
 
 from fastapi import FastAPI, HTTPException, Request
+from fastapi.middleware.cors import CORSMiddleware
 from fastapi.responses import JSONResponse
 from sqlalchemy import select
 
@@ -14,7 +16,7 @@ from .db.models import RepoSource
 from .db.migrations import upgrade_database
 from .db.seed_from_repos import seed_all
 from .db.session import ROOT, Session, engine
-from .routers import agents, atlas, blind_review, decisions, fabric, hardware_evidence, health, labs, local_kpis, operations, outcomes, platform_feedback, reviewer
+from .routers import agents, atlas, blind_review, community, decisions, fabric, hardware_evidence, health, labs, local_kpis, operations, outcomes, platform_feedback, reviewer
 from .services.agent_jobs import (
     ensure_agent_job_coordinator_slots,
     quarantine_untracked_running_runs,
@@ -165,5 +167,21 @@ async def authenticate_api_mutations(request: Request, call_next):
     return response
 
 
-for module in (health, atlas, labs, agents, operations, local_kpis, fabric, decisions, outcomes, blind_review, reviewer, hardware_evidence, platform_feedback):
+_cors_origins = [
+    origin.strip()
+    for origin in os.environ.get(
+        "SIGNAL_DESK_CORS_ORIGINS",
+        "http://localhost:4173,http://127.0.0.1:4173,http://localhost:5173,https://sd-index.onrender.com,https://mehtama1234.github.io",
+    ).split(",")
+    if origin.strip()
+]
+app.add_middleware(
+    CORSMiddleware,
+    allow_origins=_cors_origins,
+    allow_credentials=False,
+    allow_methods=["GET", "POST", "PUT", "PATCH", "DELETE", "OPTIONS"],
+    allow_headers=["Authorization", "Content-Type", "X-Tenant-ID"],
+)
+
+for module in (health, atlas, labs, agents, operations, local_kpis, fabric, decisions, outcomes, blind_review, reviewer, hardware_evidence, platform_feedback, community):
     app.include_router(module.router, prefix="/api/v1")

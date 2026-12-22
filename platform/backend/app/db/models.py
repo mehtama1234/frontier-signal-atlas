@@ -908,3 +908,61 @@ for _tenant_owned_model in (
 ):
     event.listen(_tenant_owned_model, "before_update", _reject_tenant_binding_change)
 
+
+class CommunityWorkspaceItem(Base):
+    """Cloud-synced reading list item, highlight, or note scoped by principal and tenant."""
+    __tablename__ = "community_workspace_items"
+    __table_args__ = (
+        UniqueConstraint("principal_id", "tenant_id", "item_kind", "target_id", name="uq_workspace_principal_target"),
+    )
+    id: Mapped[str] = mapped_column(primary_key=True, default=lambda: str(uuid.uuid4()))
+    principal_id: Mapped[str] = mapped_column(String(200), index=True)
+    tenant_id: Mapped[str] = mapped_column(String(200), index=True)
+    item_kind: Mapped[str] = mapped_column(String(32))
+    target_id: Mapped[str] = mapped_column(String(240))
+    note: Mapped[str] = mapped_column(Text, default="")
+    role_lens: Mapped[str] = mapped_column(String(32), default="reader")
+    updated_at: Mapped[datetime] = mapped_column(default=lambda: datetime.now(timezone.utc))
+
+
+class CommunityClarityFlag(Base):
+    """Community jargon / clarity flag protecting zero-background plain-English standards."""
+    __tablename__ = "community_clarity_flags"
+    id: Mapped[str] = mapped_column(primary_key=True, default=lambda: str(uuid.uuid4()))
+    field_id: Mapped[str] = mapped_column(String(160), index=True)
+    section_key: Mapped[str] = mapped_column(String(80))
+    flagged_phrase: Mapped[str] = mapped_column(String(240))
+    suggested_plain_wording: Mapped[str] = mapped_column(Text, default="")
+    reporter_id: Mapped[str] = mapped_column(String(200))
+    tenant_id: Mapped[str] = mapped_column(String(200))
+    status: Mapped[str] = mapped_column(String(32), default="open")
+    created_at: Mapped[datetime] = mapped_column(default=lambda: datetime.now(timezone.utc))
+
+
+class CommunityAnnotation(Base):
+    """Claim-anchored reader commentary or disproof challenge on a field dossier."""
+    __tablename__ = "community_annotations"
+    id: Mapped[str] = mapped_column(primary_key=True, default=lambda: str(uuid.uuid4()))
+    field_id: Mapped[str] = mapped_column(String(160), index=True)
+    anchor_key: Mapped[str] = mapped_column(String(120))
+    kind: Mapped[str] = mapped_column(String(32))
+    body: Mapped[str] = mapped_column(Text)
+    source_url: Mapped[str | None] = mapped_column(String(500), nullable=True)
+    author_id: Mapped[str] = mapped_column(String(200))
+    tenant_id: Mapped[str] = mapped_column(String(200))
+    created_at: Mapped[datetime] = mapped_column(default=lambda: datetime.now(timezone.utc))
+
+
+class ExportKitAudit(Base):
+    """Audit trail for distributable whitepaper, slide deck, and executive kit exports."""
+    __tablename__ = "export_kit_audits"
+    id: Mapped[str] = mapped_column(primary_key=True, default=lambda: str(uuid.uuid4()))
+    kit_kind: Mapped[str] = mapped_column(String(64))
+    target_id: Mapped[str] = mapped_column(String(160))
+    format: Mapped[str] = mapped_column(String(32))
+    branding_org: Mapped[str | None] = mapped_column(String(200), nullable=True)
+    actor_id: Mapped[str] = mapped_column(String(200))
+    tenant_id: Mapped[str] = mapped_column(String(200), index=True)
+    created_at: Mapped[datetime] = mapped_column(default=lambda: datetime.now(timezone.utc))
+
+
