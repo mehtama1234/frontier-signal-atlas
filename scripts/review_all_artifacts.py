@@ -84,9 +84,10 @@ def main() -> int:
             f"| **{wp['code']}** | {wp['title'][:46]} | {pages} | {avg_w:.1f} / {max_w} | {whys}/5 | {cliches} / {circ} | {tcnt} | `claims_allowed=false` | **{'PASS' if ok else 'FAIL'}** |"
         )
 
+    total_slides = sum(d["slide_count"] for d in dks)
     lines.extend([
         "",
-        "## 2. Conference Slide Decks — 16:9 Coffee & Cream PDFs (6/6 Audited · 66 Slides)",
+        f"## 2. Conference & Investor Slide Decks — 16:9 Coffee & Cream PDFs ({len(dks)}/{len(dks)} Audited · {total_slides} Slides)",
         "",
         "| Code | Deck Title | Slides | PDF Pages | Max Bullet Words | Truncations | Speaker Notes | Clichés | Verdict |",
         "|---|---|---:|---:|---:|---:|---:|---:|---|",

@@ -239,8 +239,38 @@ def build_whitepaper_detail(
     <p><strong>Direct Cause:</strong> {esc(wl['why_it_helps'])}</p>
     <p><strong>Disproof Test:</strong> {esc(wl['disproof_test'])}</p>
   </div>
-</div>
+</div>"""
 
+    fut = wp.get("future_3_to_5_years") or {}
+    future_html = (
+        f"""<h2>5. Where the Field Is Headed (Next 3 to 5 Years)</h2>
+<div class="grid">
+  <div class="card"><div class="eyebrow">Next 12 Months (Year 1)</div><p>{esc(fut.get('year_1', ''))}</p></div>
+  <div class="card"><div class="eyebrow">By Year 3</div><p>{esc(fut.get('year_3', ''))}</p></div>
+  <div class="card"><div class="eyebrow">By Year 5</div><p>{esc(fut.get('year_5', ''))}</p></div>
+  <div class="card" style="border-left:4px solid var(--accent);"><div class="eyebrow">What Could Stall Progress</div><p>{esc(fut.get('what_could_stall_it', ''))}</p></div>
+</div>"""
+        if fut
+        else ""
+    )
+
+    comm = wp.get("commercial_opportunities") or {}
+    commercial_html = (
+        f"""<h2>6. Commercial Opportunities &amp; Who Pays</h2>
+<div class="grid">
+  <div class="card"><div class="eyebrow">Who Pays</div><p>{esc(comm.get('who_pays', ''))}</p></div>
+  <div class="card"><div class="eyebrow">Real Budget Pain</div><p>{esc(comm.get('budget_pain', ''))}</p></div>
+  <div class="card" style="border-left:4px solid var(--teal);"><div class="eyebrow">Defensible Product Wedge</div><p>{esc(comm.get('defensible_wedge', ''))}</p></div>
+  <div class="card"><div class="eyebrow">Build-vs-Buy Trap &amp; Business Model</div><p><strong>Trap:</strong> {esc(comm.get('build_vs_buy_trap', ''))}</p><p style="margin-bottom:0;"><strong>Model:</strong> {esc(comm.get('business_model', ''))}</p></div>
+</div>"""
+        if comm
+        else ""
+    )
+
+    body = body + f"""
+
+{future_html}
+{commercial_html}
 {lab_html}
 {trends_html}
 {f'''<h2>7. Where the Field Is Headed (Next 3–5 Years: 2026–2031)</h2>
@@ -272,14 +302,14 @@ def build_decks_index(
     shell_fn: Callable[..., str],
 ) -> str:
     total_slides = sum(d["slide_count"] for d in decks)
-    hero = f"""<p class="eyebrow">Conference Presentation Studio · 16:9 Interactive Decks · Print-to-PDF Ready</p>
-<h1>Big-Picture Conference Slide Decks ({len(decks)} Decks · {total_slides} Slides)</h1>
-<p class="lede">Ready-to-present conference keynote and track decks built directly from verified Atlas evidence, custom 2.5D isometric plates, quantitative Zero-GPU charts, speaker notes, and honest scope boundaries. Navigate with keyboard arrows, toggle speaker notes (N), slide grid (G), fullscreen (F), or print to 16:9 PDF (P).</p>
+    hero = f"""<p class="eyebrow">Conference &amp; Investor Presentation Studio · 16:9 Interactive Decks · Print-to-PDF Ready</p>
+<h1>Big-Picture Conference &amp; Investor Slide Decks ({len(decks)} Decks · {total_slides} Slides)</h1>
+<p class="lede">Ready-to-present conference keynote, 5 platform track talks, and our 12-slide Investor &amp; Enterprise Pitch Deck (DECK-06) built directly from verified Atlas evidence, custom 2.5D isometric plates, quantitative Zero-GPU charts, speaker notes, and honest scope boundaries. Navigate with keyboard arrows, toggle speaker notes (N), slide grid (G), fullscreen (F), or print to 16:9 PDF (P).</p>
 <div class="stats">
   <div class="stat"><strong>1 Keynote</strong><span>16 slides · 45 min big picture</span></div>
-  <div class="stat"><strong>5 Track Decks</strong><span>10 slides each · 25 min per OS</span></div>
-  <div class="stat"><strong>{total_slides} Slides</strong><span>All with speaker notes &amp; timing</span></div>
-  <div class="stat"><strong>0 Clichés</strong><span>Plain words + SHA-256 evidence</span></div>
+  <div class="stat"><strong>5 Track Decks</strong><span>11 slides each · 3–5 yr + commercial</span></div>
+  <div class="stat"><strong>1 Investor Pitch</strong><span>DECK-06 · 12 slides · 16:9 PDF</span></div>
+  <div class="stat"><strong>{total_slides} Slides</strong><span>0 clichés · 0 unexplained acronyms</span></div>
 </div>"""
 
     cards = []
