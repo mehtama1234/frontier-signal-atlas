@@ -280,14 +280,15 @@ export function TitleSlide({
       style={{
         padding: "20px",
         borderRadius: "10px",
-        border: "1px solid var(--line, #2a3441)",
-        background: "linear-gradient(135deg, rgba(17,25,38,0.95), rgba(15,32,42,0.92))",
+        border: "1px solid var(--line, #d9cdba)",
+        background: "var(--sand, #ece4d5)",
+        color: "var(--ink, #2b2622)",
       }}
     >
-      {area ? <div style={{ fontSize: "11px", color: "var(--teal, #78e4c1)", fontWeight: 700, marginBottom: "6px" }}>{area}</div> : null}
-      <h3 style={{ margin: "0 0 8px", fontSize: "20px" }}>{title}</h3>
-      {subtitle ? <p style={{ margin: "0 0 12px", fontSize: "13.5px", lineHeight: 1.55, color: "#cbd5e1" }}>{subtitle}</p> : null}
-      {footer ? <div style={{ fontSize: "11.5px", color: "var(--muted)" }}>{footer}</div> : null}
+      {area ? <div style={{ fontSize: "11px", color: "var(--rust, #9a4a22)", fontWeight: 700, marginBottom: "6px", textTransform: "uppercase", letterSpacing: "0.06em" }}>{area}</div> : null}
+      <h3 style={{ margin: "0 0 8px", fontSize: "20px", color: "var(--espresso, #3a2e26)" }}>{title}</h3>
+      {subtitle ? <p style={{ margin: "0 0 12px", fontSize: "13.5px", lineHeight: 1.55, color: "var(--muted, #5a5047)" }}>{subtitle}</p> : null}
+      {footer ? <div style={{ fontSize: "11.5px", color: "var(--muted, #5a5047)" }}>{footer}</div> : null}
     </section>
   );
 }

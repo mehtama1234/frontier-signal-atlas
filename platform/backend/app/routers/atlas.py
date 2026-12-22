@@ -32,6 +32,8 @@ from ..db.models import (
 )
 from ..db.session import ROOT, session
 from ..schemas.atlas import (
+    CourseCatalogResponse,
+    CourseDeliverableSummary,
     ExportLedgerRequest,
     LedgerProposalRequest,
     MeaningReviewInput,
@@ -39,6 +41,11 @@ from ..schemas.atlas import (
     Update,
     WatchlistEvaluate,
     WatchlistProposalRequest,
+)
+from ..services.course_catalog_service import (
+    get_course_deliverable,
+    is_valid_repo_id,
+    list_course_deliverables,
 )
 from ..services.atlas_service import (
     GITHUB_WEBHOOK_LEASE_SECONDS,
@@ -919,3 +926,22 @@ def get_watchlist_observation_proposal(proposal_id: str, reviewer: str = Depends
     if not proposal:
         raise HTTPException(404, "Unknown watchlist publication proposal")
     return _serialize_watchlist_proposal(proposal)
+
+
+@router.get("/courses", response_model=CourseCatalogResponse)
+def list_courses():
+    """Return the public read-only catalog of sibling course repositories and their deliverables."""
+    courses = list_course_deliverables(ROOT)
+    return CourseCatalogResponse(total_courses=len(courses), courses=courses)
+
+
+@router.get("/courses/{repo_id}", response_model=CourseDeliverableSummary)
+def get_course(repo_id: str):
+    """Return deliverable metadata for a single sibling course repository."""
+    if not is_valid_repo_id(repo_id):
+        raise HTTPException(422, "Invalid course repository identifier")
+    course = get_course_deliverable(repo_id, ROOT)
+    if course is None:
+        raise HTTPException(404, "Unknown course repository")
+    return course
+

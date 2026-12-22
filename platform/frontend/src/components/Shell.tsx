@@ -114,7 +114,7 @@ export default function Shell({ children }: { children: React.ReactNode }) {
   } | null>(null);
   const [authError, setAuthError] = useState("");
   const [authBusy, setAuthBusy] = useState(false);
-  const [studioTheme, setStudioTheme] = useState<StudioTheme>("research-dark");
+  const [studioTheme, setStudioTheme] = useState<StudioTheme>("research-light");
 
   useEffect(() => {
     try {

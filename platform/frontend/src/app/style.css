@@ -2925,4 +2925,41 @@ html[data-theme="coffee-cream"] aside a.active {
   margin: 8px 0;
 }
 
+@media print {
+  @page {
+    margin: 12mm;
+  }
+  aside,
+  .journey-bar,
+  .workspace-header,
+  .no-print,
+  .sd-export-checklist,
+  .sd-theme-bar {
+    display: none !important;
+  }
+  .shell {
+    display: block !important;
+  }
+  main,
+  article#workspace-content {
+    width: 100% !important;
+    max-width: none !important;
+    padding: 0 !important;
+    margin: 0 !important;
+  }
+  body {
+    background: #ffffff !important;
+    color: #2b2622 !important;
+  }
+  .sd-deck-stage,
+  .sd-whitepaper-article,
+  .panel {
+    background: #fbf7f0 !important;
+    color: #2b2622 !important;
+    border-color: #d9cdba !important;
+    box-shadow: none !important;
+    break-inside: avoid;
+  }
+}
+
 

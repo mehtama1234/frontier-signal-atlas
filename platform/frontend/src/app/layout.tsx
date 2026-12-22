@@ -34,7 +34,7 @@ export const metadata = {
 
 export default function Layout({ children }: { children: React.ReactNode }) {
   return (
-    <html lang="en" data-theme="research-dark">
+    <html lang="en" data-theme="research-light">
       <body>
         <Shell>{children}</Shell>
       </body>
