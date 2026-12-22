@@ -1,0 +1,212 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>AI-Native Coding, Specs, Harnesses &amp; Verification — Frontier Signal Atlas Whitepaper</title>
+  <meta name="description" content="A Zero-Background, First-Principles Executive Whitepaper (Stage Edition)" />
+  <meta property="og:type" content="article" />
+  <meta property="og:title" content="AI-Native Coding, Specs, Harnesses &amp; Verification" />
+  <meta property="og:description" content="A Zero-Background, First-Principles Executive Whitepaper (Stage Edition)" />
+  <meta property="og:site_name" content="Frontier Signal Atlas" />
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:title" content="AI-Native Coding, Specs, Harnesses &amp; Verification" />
+  <meta name="twitter:description" content="A Zero-Background, First-Principles Executive Whitepaper (Stage Edition)" />
+  <style>
+    :root {
+      --canvas: #0B1020;
+      --surface: #11182C;
+      --ink: #F8FAFC;
+      --body-ink: #E2E8F0;
+      --muted: #94A3B8;
+      --cyan: #0EA5E9;
+      --emerald: #10B981;
+      --amber: #F59E0B;
+      --border: rgba(148,163,184,0.22);
+    }
+    * { box-sizing: border-box; }
+    html { scroll-behavior: smooth; }
+    body {
+      margin: 0;
+      background: var(--canvas);
+      color: var(--body-ink);
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Inter, Roboto, Helvetica, Arial, sans-serif;
+      line-height: 1.68;
+    }
+    .read-progress {
+      position: fixed; top: 0; left: 0; right: 0; height: 3px;
+      background: rgba(148,163,184,0.16); z-index: 40;
+    }
+    .read-progress-bar {
+      height: 100%; width: 0%;
+      background: linear-gradient(90deg, var(--cyan), var(--emerald));
+    }
+    .hero {
+      border-bottom: 1px solid var(--border);
+      background: radial-gradient(circle at 86% 18%, rgba(14,165,233,0.18), transparent 45%), var(--surface);
+      padding: 40px 24px 32px;
+    }
+    .hero-inner { max-width: 1120px; margin: 0 auto; }
+    .brand-row {
+      display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: 12px;
+      margin-bottom: 18px;
+    }
+    .brand {
+      display: flex; align-items: center; gap: 10px;
+      font-size: 11px; font-weight: 700; letter-spacing: 0.12em; color: var(--cyan); text-transform: uppercase;
+    }
+    .hero-actions { display: flex; gap: 8px; flex-wrap: wrap; align-items: center; }
+    .gate-badge {
+      font-family: ui-monospace, monospace; font-size: 11px; padding: 4px 10px; border-radius: 999px;
+      background: rgba(245,158,11,0.14); border: 1px solid rgba(245,158,11,0.45); color: #FCD34D;
+    }
+    .print-btn {
+      background: var(--cyan); color: #04131E; border: none; border-radius: 8px;
+      padding: 6px 13px; font-size: 12px; font-weight: 700; cursor: pointer;
+    }
+    .hero h1 {
+      margin: 0 0 8px; font-size: clamp(28px, 3.6vw, 44px); line-height: 1.12; color: var(--ink);
+      letter-spacing: -0.02em;
+    }
+    .hero-sub { margin: 0 0 14px; font-size: 17px; color: #BAE6FD; }
+    .hero-meta {
+      display: flex; flex-wrap: wrap; gap: 16px;
+      font-family: ui-monospace, monospace; font-size: 12px; color: var(--muted);
+    }
+    .layout {
+      max-width: 1120px; margin: 0 auto; padding: 32px 24px 72px;
+      display: grid; grid-template-columns: 240px minmax(0, 1fr); gap: 36px; align-items: start;
+    }
+    .toc {
+      position: sticky; top: 24px;
+      background: var(--surface); border: 1px solid var(--border); border-radius: 12px; padding: 16px;
+    }
+    .toc-title {
+      font-size: 11px; text-transform: uppercase; letter-spacing: 0.1em; color: var(--cyan);
+      font-weight: 700; margin: 0 0 10px;
+    }
+    .toc ul { list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; gap: 8px; }
+    .toc a { color: var(--muted); text-decoration: none; font-size: 13px; line-height: 1.35; display: block; }
+    .toc a:hover { color: var(--ink); }
+    .content { min-width: 0; display: flex; flex-direction: column; gap: 28px; }
+    .wp-section {
+      background: var(--surface); border: 1px solid var(--border); border-radius: 12px; padding: 24px 28px;
+    }
+    .sec-head-row {
+      display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 10px;
+      border-bottom: 1px solid var(--border); padding-bottom: 10px; margin-bottom: 14px;
+    }
+    .wp-section h2 { margin: 0; font-size: 22px; color: var(--ink); }
+    .wp-sub { margin-top: 18px; padding-top: 14px; border-top: 1px dashed var(--border); }
+    .wp-sub h3 { margin: 0 0 10px; font-size: 17px; color: #7DD3FC; }
+    .sec-pills { display: flex; gap: 6px; }
+    .pill {
+      font-size: 11px; font-weight: 700; padding: 2px 8px; border-radius: 999px;
+      font-family: ui-monospace, monospace;
+    }
+    .pill-cyan { background: rgba(14,165,233,0.16); color: #7DD3FC; border: 1px solid rgba(14,165,233,0.4); }
+    .pill-emerald { background: rgba(16,185,129,0.16); color: #6EE7B7; border: 1px solid rgba(16,185,129,0.4); }
+    .sd-list, .sd-olist { padding-left: 22px; margin: 10px 0; }
+    .sd-list li, .sd-olist li { margin-bottom: 8px; }
+    .sd-quote {
+      margin: 12px 0; padding: 12px 16px; border-left: 3px solid var(--cyan);
+      background: rgba(14,165,233,0.08); border-radius: 0 8px 8px 0;
+    }
+    .sd-table-wrap { overflow-x: auto; margin: 14px 0; }
+    .sd-table { width: 100%; border-collapse: collapse; font-size: 14px; }
+    .sd-table th, .sd-table td { padding: 8px 10px; border-bottom: 1px solid var(--border); text-align: left; }
+    .sd-table th { color: var(--cyan); font-size: 11px; text-transform: uppercase; letter-spacing: 0.06em; }
+    code {
+      font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+      font-size: 0.88em; background: rgba(14,165,233,0.12);
+      border: 1px solid rgba(14,165,233,0.25); padding: 1px 5px; border-radius: 4px; color: #7DD3FC;
+    }
+    .pin-list { list-style: none; padding: 0; margin: 0; display: flex; flex-direction: column; gap: 6px; }
+    @media (max-width: 840px) {
+      .layout { grid-template-columns: 1fr; }
+      .toc { position: static; }
+    }
+    @media print {
+      @page { size: Letter portrait; margin: 0.55in; }
+      body { background: #FFFFFF; color: #0F172A; font-size: 11pt; }
+      .read-progress, .toc, .print-btn { display: none !important; }
+      .hero { background: #F8FAFC; color: #0F172A; border-bottom: 2px solid #0B1020; padding: 16px 0; }
+      .hero h1 { color: #0B1020; }
+      .hero-sub { color: #334155; }
+      .layout { display: block; padding: 16px 0; }
+      .wp-section { background: #FFFFFF; border: 1px solid #CBD5E1; break-inside: avoid-page; margin-bottom: 14px; }
+      .wp-section h2, .wp-sub h3 { color: #0B1020; }
+      code { background: #F1F5F9; color: #0F172A; border-color: #CBD5E1; }
+    }
+  </style>
+</head>
+<body>
+  <div class="read-progress"><div class="read-progress-bar" id="readBar"></div></div>
+  <header class="hero">
+    <div class="hero-inner">
+      <div class="brand-row">
+        <div class="brand"><svg width="26" height="26" viewBox="0 0 28 28" fill="none" aria-hidden="true"><polygon points="14,2 25,8.5 25,19.5 14,26 3,19.5 3,8.5" stroke="#0EA5E9" stroke-width="1.6" fill="#0F172A"/><polygon points="14,6 21,10 14,14 7,10" fill="#0EA5E9" fill-opacity="0.35"/><polygon points="7,10 14,14 14,22 7,18" fill="#10B981" fill-opacity="0.28"/><polygon points="21,10 14,14 14,22 21,18" fill="#0EA5E9" fill-opacity="0.18"/></svg><span>FRONTIER SIGNAL ATLAS · STAGE WHITEPAPER</span></div>
+        <div class="hero-actions">
+          <span class="gate-badge">claims_allowed: false · draft_awaiting_meaning_review</span>
+          <button type="button" class="print-btn" onclick="window.print()">Print / Save PDF</button>
+        </div>
+      </div>
+      <h1>AI-Native Coding, Specs, Harnesses &amp; Verification</h1>
+      <p class="hero-sub">A Zero-Background, First-Principles Executive Whitepaper (Stage Edition)</p>
+      <div class="hero-meta">
+        <span>Source: docs/stage/whitepaper-07-ai_native_software_engineering.md</span>
+        <span>Words: 1856</span>
+        <span>Primary Limit: incentive_or_proxy_gap</span>
+        <span>SHA-256 Pins: 5</span>
+      </div>
+    </div>
+  </header>
+  <div class="layout">
+    <aside class="toc" aria-label="Table of contents">
+      <div class="toc-title">Chapters</div>
+      <ul><li><a href="#1-start-from-zero">1. Start From Zero</a></li><li><a href="#2-deep-first-principles-analysis">2. Deep First-Principles Analysis</a></li><li><a href="#3-next-3-5-year-horizon">3. Next 3–5 Year Horizon</a></li><li><a href="#4-commercial-product-opportunities">4. Commercial &amp; Product Opportunities</a></li><li><a href="#5-what-this-whitepaper-does-not-show">5. What This Whitepaper Does Not Show</a></li><li><a href="#evidence-pins">SHA-256 Evidence Pins</a></li></ul>
+    </aside>
+    <main class="content">
+      <section class="wp-section" id="1-start-from-zero">  <div class="sec-head-row"><h2>1. Start From Zero</h2><div class="sec-pills"></div></div>  <p>An AI coding assistant is a program that reads software files, runs terminal commands, and writes code edits. Typing code lines is now cheap and fast. Shipping reliable software has not sped up at the same rate.</p>
+<p>When an assistant edits a real project, five concrete walls replace typing speed. Loading 120 tool manuals upfront crowds every prompt. Conflicting project files push the assistant toward stale rules. Noisy security alerts bury human reviewers. Public scoreboards leak past answers, and sampled unit tests still miss rare inputs.</p>
+<p>AI-native software engineering focuses on the checks around the model rather than raw typing speed. Teams load tools only on demand, rank authoritative documents, cut review noise, test on private repositories, and verify critical rules with mathematical proof checkers.</p>  </section><section class="wp-section" id="2-deep-first-principles-analysis">  <div class="sec-head-row"><h2>2. Deep First-Principles Analysis</h2><div class="sec-pills"></div></div>    <div class="wp-sub" id="2-1-agent-harnesses-tool-ergonomics-progressive-disclosure-skills">  <h3>2.1 Agent Harnesses, Tool Ergonomics &amp; Progressive-Disclosure Skills</h3>  <p><strong>Why It Is a Problem:</strong> Many coding wrappers load every tool manual and full checklist into every prompt upfront. In the pinned CS146S lab, 120 always-loaded manuals average 190 word units each, burning <code>120 * 190 = 22,800</code> word units on every single turn. Reading thousands of unused instructions slows replies, raises cost, and causes wrong tool picks.</p>
+<p><strong>What Physically Changes &amp; Why It Works:</strong> Wrappers pair compact tool definitions with on-demand skill files (<code>SKILL.md</code>) that stay hidden until needed. The default prompt holds only short 1-line triggers. When a matching task arrives, the wrapper loads only that checklist, cutting overhead from 22,800 down to 3,780 word units per turn (6x less, saving 380,400 units over 20 turns).</p>
+<p><strong>Hard Limit (<code>waiting_or_movement</code>):</strong> Every always-loaded manual pays a repeated reading and wait tax on every turn inside a fixed prompt budget. Poorly written trigger lines flip this gain by missing the right skill or firing on the wrong task.</p>
+<p><strong>What Proves It Wrong:</strong> Load 100 or more raw tool manuals and full checklists on every turn. If wait time, compute cost, and wrong-tool picks do not rise compared with on-demand loading, lazy loading does not pay for its trigger checks.</p>
+<ul class="sd-list"><li><strong>Anchor Repo:</strong> <code>stanford-cs146s-modern-software-dev-concepts-research</code> (<code>analysis/why-ladder/agent-skills-vs-mcp-progressive-disclosure.json</code>)</li><li><strong>Pinned SHA-256:</strong> <code>0f343391a961fc7ad6289a89d27aae60a579fd497cb60edba785f76c4395edf5</code></li></ul></div><div class="wp-sub" id="2-2-context-engineering-spec-driven-dev-authority-maps">  <h3>2.2 Context Engineering, Spec-Driven Dev &amp; Authority Maps</h3>  <p><strong>Why It Is a Problem:</strong> Real codebases collect old guides, outdated notes, and newer architecture decisions that contradict one another. In one case study, 1 stale root file (<code>AGENTS.md</code>) disagreed with 2 newer accepted decisions on delivery guarantees and ID rules. Without a clear tie-breaker, the coding assistant guesses 50/50 and writes code against stale rules.</p>
+<p><strong>What Physically Changes &amp; Why It Works:</strong> Teams replace open-ended chat instructions with 1-page specifications and a 3-tier Authority Map. The map ranks (1) passing runtime tests, (2) dated accepted decisions, and (3) general prose guides in strict order. Locking non-goals and winning rules before multi-file edits stops stale files from poisoning new code.</p>
+<p><strong>Hard Limit (<code>information</code>):</strong> Contradictory instructions destroy certainty about which rule is true. No ranking map can fix a clash if the human engineering team has not agreed which rule is current and deleted the stale one.</p>
+<p><strong>What Proves It Wrong:</strong> Give coding assistants a repository containing 1 stale root guide and 2 newer decision records. If assistants reliably follow the newer records without an Authority Map, explicit ranking rules are redundant.</p>
+<ul class="sd-list"><li><strong>Anchor Repo:</strong> <code>stanford-cs146s-modern-software-dev-concepts-research</code> (<code>analysis/why-ladder/authority-maps-and-stale-doc-conflicts.json</code>)</li><li><strong>Pinned SHA-256:</strong> <code>59a95f9eb00f81f79d72fceb0db185f8c8760e90654e419bdaa6fca95e621820</code></li></ul></div><div class="wp-sub" id="2-3-agentic-code-review-security-noise-the-understanding-bottleneck">  <h3>2.3 Agentic Code Review, Security Noise &amp; The Understanding Bottleneck</h3>  <p><strong>Why It Is a Problem:</strong> AI assistants can double weekly code changes from 10 to 20, yet human review queues grow slower and still miss bugs. Blocking merges with an uncalibrated AI security scanner raises roughly 85 false alarms out of every 100 alerts (85% noise), causing alert fatigue and blind approvals.</p>
+<p><strong>What Physically Changes &amp; Why It Works:</strong> Review pipelines put low-noise exact checks (static rule scans, dependency checks, and locked tests) in the blocking gate. Smaller code diffs shorten review wait times. Active walkthrough checks (<code>explain-diff</code>) require reviewers to verify real side effects before merging instead of skimming neat syntax.</p>
+<p><strong>Hard Limit (<code>incentive_or_proxy_gap</code>):</strong> Clean code formatting and noisy scanners create a false appearance of safety. Only when automated checks prove every real behavior can humans safely skip line-by-line review.</p>
+<p><strong>What Proves It Wrong:</strong> Run uncalibrated AI security scanners on doubled code-change volume. If false alarms stay below 5% and neither review wait times nor production defects rise, verification noise is not the bottleneck.</p>
+<ul class="sd-list"><li><strong>Anchor Repo:</strong> <code>stanford-cs146s-modern-software-dev-concepts-research</code> (<code>analysis/why-ladder/ai-security-scanning-false-positive-trap.json</code>)</li><li><strong>Pinned SHA-256:</strong> <code>47f2d39a4ff38f17bc8fb959a9b5b3b2e32cd71fccb50d5b2acb95f3d1098440</code></li></ul></div><div class="wp-sub" id="2-4-coding-evals-benchmark-contamination-private-repo-regression-suites">  <h3>2.4 Coding Evals, Benchmark Contamination &amp; Private Repo Regression Suites</h3>  <p><strong>Why It Is a Problem:</strong> A coding assistant can top a public scoreboard and still fail most real changes inside a private company codebase. In the pinned CS146S Lab 6 test, a contaminated specialist beat a generalist 77.9% to 64.2% publicly. On private merges, that same specialist dropped 55.5 points to 22.4%, losing to the generalist&#x27;s 38.2%.</p>
+<p><strong>What Physically Changes &amp; Why It Works:</strong> Evaluation moves from static public issue sets to freshly pulled tasks, history-cleaned offline containers, and private internal change suites. Stripping leaked git commits and auditing test scripts ensures scores measure real engineering work instead of recalled public patches.</p>
+<p><strong>Hard Limit (<code>incentive_or_proxy_gap</code>):</strong> Optimizing models for a leaked or loose public test selects assistants that pass narrow checks while breaking real repositories. Public tests stay trustworthy only when they pull fresh issues, scrub future git history, and audit graders.</p>
+<p><strong>What Proves It Wrong:</strong> Compare static public scoreboard ranks against private internal merge rates. If static public ranks reliably predict private merge rates without history cleaning or grader audits, private regression suites are unnecessary.</p>
+<ul class="sd-list"><li><strong>Anchor Repo:</strong> <code>stanford-cs146s-modern-software-dev-concepts-research</code> (<code>analysis/why-ladder/coding-evals-contamination-private-benchmarks.json</code>)</li><li><strong>Pinned SHA-256:</strong> <code>77d1f394b6bfc37a9390b8b2905293ef9877b9648fee4ed62d89be9207fa38a4</code></li></ul></div><div class="wp-sub" id="2-5-formal-verification-strong-types-neuro-symbolic-synthesis-vericoding">  <h3>2.5 Formal Verification, Strong Types &amp; Neuro-Symbolic Synthesis (Vericoding)</h3>  <p><strong>Why It Is a Problem:</strong> When assistants write code 10 times faster, humans and sampled unit tests (checking say 50 cases out of billions) cannot catch every rare bug. Meanwhile, AI code reviewers produce 82% to 86% false alarms on critical logic.</p>
+<p><strong>What Physically Changes &amp; Why It Works:</strong> Vericoding pairs AI code writers with mathematical proof checkers such as Dafny, Verus for Rust, and Lean 4. The checker rejects every invalid proof with 0% false alarms. Even if the AI needs 10 cheap retries to pass, the accepted proof holds across 100% of valid inputs.</p>
+<p><strong>Hard Limit (<code>boundary_constraint</code>):</strong> The formal checker enforces an exact mathematical boundary and never tires. However, if a human writes an incomplete rule or misses a real requirement, a valid proof still certifies the wrong program behavior.</p>
+<p><strong>What Proves It Wrong:</strong> Run AI-generated proofs through Dafny, Verus, or Lean on critical modules. If invalid code routinely passes while breaking its stated rule, or writing specs always costs more than outage risk, vericoding does not pay off.</p>
+<ul class="sd-list"><li><strong>Anchor Repo:</strong> <code>stanford-cs146s-modern-software-dev-concepts-research</code> (<code>analysis/why-ladder/formal-verification-types-neuro-symbolic-code.json</code>)</li><li><strong>Pinned SHA-256:</strong> <code>7fd1eb790c998125192ac2835db9f36578bcae556fd52b1b17b956d63401d7a6</code></li></ul></div></section><section class="wp-section" id="3-next-3-5-year-horizon">  <div class="sec-head-row"><h2>3. Next 3–5 Year Horizon</h2><div class="sec-pills"><span class="pill pill-cyan">3–5 Yr Horizon</span></div></div>  <p><strong>Concrete Engineering Milestones:</strong> Over the next 3 to 5 years, coding harnesses will standardize compact on-demand tool loading so routine sessions stay near 3,780 word units instead of 22,800. Repositories will run automated checks that flag stale guides whenever a new decision record or passing test contradicts old prose. High-stakes code modules—such as billing, permissions, and file parsers—will increasingly pair AI writers with Dafny, Verus, or Lean proof checkers inside standard build pipelines.</p>
+<p><strong>Which Walls Move Next:</strong> On-demand tool loading and automatic authority checks ease the <code>waiting_or_movement</code> and <code>information</code> walls inside daily coding loops. Once typing and tool loading get cheap, the dominant bottleneck moves to the <code>incentive_or_proxy_gap</code> in private testing and the <code>boundary_constraint</code> of human specification writing. Checking whether a written rule matches true business intent remains a human responsibility.</p>
+<p><strong>Measurable Test That Settles the Debate:</strong> Measure an engineering organization&#x27;s private merge rate, senior review hours per merged change, and production incident count over 12 months on freshly pulled internal tickets. If AI-assisted teams double merged changes without raising review hours or outage rates, the verification stack has crossed the production threshold.</p>
+<p><strong>What Stalls:</strong> Static public coding scoreboards will keep losing trust as training sets absorb public git histories. Uncalibrated AI security scanners with 82% to 86% false-alarm rates will be stripped out of blocking merge gates because tired reviewers stop reading them.</p>  </section><section class="wp-section" id="4-commercial-product-opportunities">  <div class="sec-head-row"><h2>4. Commercial &amp; Product Opportunities</h2><div class="sec-pills"><span class="pill pill-emerald">Commercial</span></div></div>  <p><strong>Who Pays:</strong> Software engineering leaders, security officers, and regulated enterprises (finance, healthcare, cloud infrastructure) pay for safe merge velocity. They do not pay just for more lines of code; they pay to shrink review queues and prevent costly outages.</p>
+<p><strong>Unit Economics in Plain Numbers:</strong> Suppose a company has 50 software engineers whose loaded time costs $100 per hour. Suppose low-noise checks and proof-backed diffs save each engineer 4 hours of manual code review per week across 50 working weeks. That saves <code>50 <em> 4 </em> 50 * $100 = $1,000,000</code> per year. Buying a verification and private-eval platform for $150,000 per year delivers a 6.7x return without counting avoided outages.</p>
+<p><strong>Where Durable Value Sits (Build vs. Buy &amp; Proprietary Edge):</strong> Basic chat-to-code wrappers and prompt templates face rapid commoditization as open and commercial models improve. Durable commercial advantage sits in private company regression suites, deep repository authority trackers, and zero-false-alarm proof-checking pipelines. Companies should buy standardized harness, scanner, and proof-checking tools while building their own private specs and acceptance tests in-house.</p>
+<p><strong>Concrete Product Wedges:</strong></p>
+<ol class="sd-olist"><li><strong>Private Repo Eval &amp; Regression Suite:</strong> Automated offline containers that score coding assistants on a company&#x27;s own past commits instead of leaked public scoreboards.</li><li><strong>Low-Noise Merge Gate &amp; Diff Explainer:</strong> A blocking merge tool that pairs exact rule checks with short behavioral walkthroughs so reviewers verify side effects in minutes.</li><li><strong>Proof-Checked Critical Module Studio:</strong> A focused tool that uses retry loops against Verus, Dafny, or Lean to produce mathematically verified billing, access-control, and parser libraries.</li></ol>  </section><section class="wp-section" id="5-what-this-whitepaper-does-not-show">  <div class="sec-head-row"><h2>5. What This Whitepaper Does Not Show</h2><div class="sec-pills"></div></div>  <ol class="sd-olist"><li><strong>No Human-Approved Claims Yet (<code>claims_allowed: false</code>):</strong> All 5 subtopics remain in <code>draft_awaiting_meaning_review</code> status until an independent human reviewer completes review.</li><li><strong>No Universal Harness Formula:</strong> Every safeguard depends on clean human specifications, active deletion of stale rules, and audited pass-fail tests.</li><li><strong>Pinned Course Anchor:</strong> All 5 subtopics above are anchored to <code>stanford-cs146s-modern-software-dev-concepts-research</code>.</li></ol>  </section>
+      <section class="wp-section" id="evidence-pins">  <h2>SHA-256 Evidence Pin Ledger (5)</h2>  <ul class="pin-list"><li><code>0f343391a961fc7ad6289a89d27aae60a579fd497cb60edba785f76c4395edf5</code></li><li><code>47f2d39a4ff38f17bc8fb959a9b5b3b2e32cd71fccb50d5b2acb95f3d1098440</code></li><li><code>59a95f9eb00f81f79d72fceb0db185f8c8760e90654e419bdaa6fca95e621820</code></li><li><code>77d1f394b6bfc37a9390b8b2905293ef9877b9648fee4ed62d89be9207fa38a4</code></li><li><code>7fd1eb790c998125192ac2835db9f36578bcae556fd52b1b17b956d63401d7a6</code></li></ul></section>
+    </main>
+  </div>
+  <script>
+    window.addEventListener('scroll', () => {
+      const doc = document.documentElement;
+      const max = Math.max(1, doc.scrollHeight - doc.clientHeight);
+      const pct = Math.min(100, (doc.scrollTop / max) * 100);
+      document.getElementById('readBar').style.width = pct + '%';
+    }, { passive: true });
+  </script>
+</body>
+</html>

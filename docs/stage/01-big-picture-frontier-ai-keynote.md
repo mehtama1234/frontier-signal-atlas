@@ -159,6 +159,30 @@ Every one of our **95** frontier subtopics separates three distinct viewpoints:
 
 ---
 
+# Next 3–5 Year Horizon: Where the Field Is Headed
+
+- **Memory Wires & 4-Bit Math:** Chip wire speed climbs from `3.35 TB/s` to `8.00 TB/s`, while 4-bit stored numbers cut data trips by `4x`.
+- **Checker-Backed Loops:** Strict pass-fail test suites expand from math and code into chip layout, formal proofs, and supply rules.
+- **Physical Control:** World-Action Models split slow video training from `190 ms` direct motor commands, yet hidden-object memory still stalls.
+- **What Stalls:** Open-ended business writing, unverified autonomous research (`3.4%` pass@1), and rare edge cases with `0` training examples.
+- **Settling Test:** Measure hidden-test pass rates and live single-user wait time per dollar; flat hidden scores prove proxy gaming.
+
+<!-- Speaker Notes: Over the next three to five years, progress follows the six walls directly. Wire speed and four-bit rounding lift single-user speed, strict checkers expand into structured engineering domains, and tasks lacking exact pass-fail checks stall. -->
+
+---
+
+# Commercial & Product Opportunities
+
+- **Who Pays:** Cloud chip fleets, software engineering teams, industrial robotics cells, and regulated firms needing auditable proof.
+- **Plain Unit Economics:** Suppose a team runs `10` million requests monthly at `$0.02` each (`$200,000` per month); cutting wire data `4x` saves up to `$150,000` monthly.
+- **Build vs. Buy:** Commodity text models become cheap utilities; durable value sits in strict domain checkers, failure logs, and permission locks.
+- **Open vs. Proprietary Moats:** Open stored numbers spread quickly; proprietary moats hold in private edge-case recovery data and verified test harnesses.
+- **Concrete Product Wedges:** Automated test-suite builders, chip placement compilers, force-capped workcell controllers, and SHA-256 audit ledgers.
+
+<!-- Speaker Notes: Durable commercial value does not sit in wrapping generic chat models. It sits wherever a buyer pays to cross one of the six walls: cutting serving wire cost, building strict domain checkers, or logging rare recovery data. -->
+
+---
+
 # What This Keynote Does Not Show
 
 - **No Human-Approved Production Claims Yet (`claims_allowed: false`):** All 95 subtopics and 582 course briefs remain gated until independent human review in `/blind`.

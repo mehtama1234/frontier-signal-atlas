@@ -98,6 +98,34 @@ review_status: draft_awaiting_meaning_review
 
 ---
 
+# Next 3–5 Year Horizon: Where the Field Is Headed
+
+- **Milestones:** Straight 4-step generators run live inside factory and media tools, while multi-step action planners pair directly with wrist force sensors and soft joint limits.
+- **Walls That Move Next:** Generation wait time (`waiting_or_movement`) drops sharply on standard chips, while solid-surface friction, payload drift, and motor torque caps (`boundary_constraint`) remain physical walls.
+- **Concrete Math:** Suppose cutting robot planning from 40 steps to 4 steps drops cycle delay from 400 ms to 40 ms, enabling 25 live force checks per second.
+- **What Settles the Debate:** Measure continuous jam-free hours and contact-force spikes across 1,000 messy real-world grasps with 2 mm camera error and shifting part weights.
+- **What Stalls:** Purely visual robot arms without force limits, single-average move predictors on branching tasks, and uncalibrated recovery proofs under unknown friction.
+
+*Visual Cue: 2.5D Isometric Cutaway — Four-Step 40 ms Action Planner Paired With Soft Force-Limited Gripper Completing 1,000 Jam-Free Grasps.*
+
+<!-- Speaker Notes: Over the next three to five years, four-step straight paths make live planning fast enough for real-time control at twenty-five checks per second. The real filter for factories is not demo videos, but one thousand jam-free hours under real camera noise and shifting part friction. -->
+
+---
+
+# Commercial & Product Opportunities
+
+- **Who Pays:** Warehouses, electronics assembly plants, food-packaging lines, media studios, and industrial equipment makers needing fast, jam-free handling.
+- **Plain Unit Economics:** Suppose 1 assembly jam halts a line for 15 minutes at $400 per minute ($6,000 lost). Soft force control that avoids 10 jams pays back $60,000.
+- **Where Durable Value Sits:** Open flow-matching checkpoints commoditize raw image and motion generation. Durable value sits in force-calibrated gripper stacks, real-world contact datasets, and certified recovery controllers.
+- **Build vs. Buy:** Most factories should buy integrated force-limited workcells and standard flow models, while keeping proprietary task data and calibration recipes in-house.
+- **Concrete Product Wedges:** Plug-and-play force-limited peg-insertion modules, real-time 4-step media renderers, and certified safe-recovery firmware for warehouse mobile arms.
+
+*Visual Cue: 2.5D Isometric Cutaway — Factory Workcell Preventing $6,000 Line Jams Through Force-Limited Grippers and Certified Recovery Firmware.*
+
+<!-- Speaker Notes: Raw generation models are rapidly becoming open commodities. Commercial winners own the physical contact layer: calibrated force-limited grippers, real factory failure logs, and recovery firmware that prevents six-thousand-dollar line stoppages. -->
+
+---
+
 # What This Keynote Does Not Show
 
 - **No Human-Approved Production Claims (`claims_allowed: false`):** All four subtopics remain `draft_awaiting_meaning_review` until human review completes.

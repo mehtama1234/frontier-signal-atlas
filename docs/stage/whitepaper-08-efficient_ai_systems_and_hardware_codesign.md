@@ -63,7 +63,7 @@ Hardware co-design attacks these physical limits directly. Engineers shrink numb
 
 **Why It Is a Problem:** Two programs doing the exact same arithmetic can finish at very different speeds on the same chip. Suppose 4 math steps take 1 nanosecond each, while writing temporary tables to main memory and reading them back takes 50 nanoseconds per step. Unfused code burns `4 * 50 = 200` nanoseconds on wires for 4 nanoseconds of math, plus repeated CPU launch pauses.
 
-**What Physically Changes & Why It Works:** Fused programs such as FlashAttention and Triton keep working blocks inside fast local chip memory. That cuts 4 main-wire trips down to 1 (200 ns down to 50 ns). Static CUDA Graphs record 100 small chip steps once and replay them directly without 100 separate CPU start pauses.
+**What Physically Changes & Why It Works:** Fused programs such as `FlashAttention` and `Triton` keep working blocks inside fast local chip memory. That cuts 4 main-wire trips down to 1 (200 ns down to 50 ns). Static `CUDA Graphs` record 100 small chip steps once and replay them directly without 100 separate CPU start pauses.
 
 **Hard Limit (`waiting_or_movement`):** Main memory wire speed grows far slower than chip arithmetic speed, leaving math units idle whenever temporary tables spill off-chip. When single math steps are already huge and fit locally, extra fusing adds little speed.
 
@@ -152,7 +152,34 @@ Hardware co-design attacks these physical limits directly. Engineers shrink numb
 
 ---
 
-## 3. What This Whitepaper Does Not Show
+## 3. Next 3–5 Year Horizon
+
+**Concrete Engineering Milestones:** Over the next 3 to 5 years, AI hardware and software will co-design around native 4-digit block-scaled arithmetic (16-number blocks) for both training and live serving. Split prompt-reading and reply-writing chip pools will become standard for interactive apps, paired with automated compilers that fuse local chip steps without hand tuning. On edge microcontrollers, patch-sliced memory planners will run vision and audio models reliably inside fixed 256 KB budgets.
+
+**Which Walls Move Next:** Four-digit rounding, 4 MB memory blocks, and fused local chip steps significantly relax single-chip wire pressure (`waiting_or_movement`). As single-chip math gets faster, the primary wall moves outward to cross-machine cable links (where 50 GB/s lags 900 GB/s by 18x), rack power limits, and cooling (`boundary_constraint`). In serving, measuring true user smoothness rather than average speed fixes the `incentive_or_proxy_gap`.
+
+**Measurable Test That Settles the Debate:** Benchmark full serving clusters on cost per million live words while enforcing strict caps on first-word wait time and 20-word-per-second steady delivery. If a hardware-software stack cuts dollar cost by 3x without violating smoothness caps at peak traffic, the co-design gain is real.
+
+**What Stalls:** Random unstructured pruning will continue to stall on standard GPUs because scattered zeros break clean memory reads. Fixed 4-word drafting will continue to lose speed at 32 or more concurrent users, and 64x image shrinking will keep blurring small 8-pixel text unless paired with high-detail side paths.
+
+---
+
+## 4. Commercial & Product Opportunities
+
+**Who Pays:** Cloud serving operators, high-volume AI software companies, chip vendors, and embedded electronics makers (cameras, drones, factory sensors, vehicles) pay directly for memory and wire savings. Every avoided chip reduces monthly cloud bills or lets a $5 microcontroller run locally without network fees.
+
+**Unit Economics in Plain Numbers:** Suppose an AI software company spends $2,000,000 per year renting serving GPUs. Moving from 16-digit weights and reserved 100 MB user slots to 4-digit spike-safe weights, 4 MB memory blocks, and split pools cuts required chips by 2.5x. That lowers annual GPU spend to $800,000, saving $1,200,000 every year.
+
+**Where Durable Value Sits (Build vs. Buy & Proprietary Edge):** Open-source serving engines already give away baseline 4 MB block paging and common 4-digit formats. Durable commercial advantage sits in hardware-portable compilers that target new chips fast, cluster-wide goodput schedulers that avoid 2-second freezes, and certified edge compilers for 256 KB chips. Application companies should buy managed serving engines rather than build custom chip code, while chipmakers and large cloud fleets must own their compiler and scheduling layers.
+
+**Concrete Product Wedges:**
+1. **Goodput-First Serving Router:** Software that splits prompt-reading and reply-writing pools dynamically and turns 4-word drafting off automatically above 32 concurrent users.
+2. **Automated 4-Digit Rounding Auditor:** A drop-in pipeline that applies spike-safe 4-digit rounding and verifies answer quality before deployment.
+3. **256 KB Edge Patch Compiler:** An ahead-of-time code generator for factory and camera makers that guarantees zero memory-overflow crashes on fixed-RAM microcontrollers.
+
+---
+
+## 5. What This Whitepaper Does Not Show
 
 1. **No Human-Approved Claims Yet (`claims_allowed: false`):** All 10 subtopics remain in `draft_awaiting_meaning_review` status until an independent human reviewer completes review.
 2. **No Live Cluster Benchmarks:** Speedup mechanics come from pinned first-principles analysis and hardware limits, not live multi-node GPU runs.

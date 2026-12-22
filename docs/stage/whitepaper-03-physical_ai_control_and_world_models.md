@@ -55,7 +55,7 @@ Five hard walls govern every physical AI system:
 ### 2.4 Compact-State Joint-Embedding Predictors (JEPA) vs. Pixel-Space World Models
 
 - **Why It Is a Problem:** Suppose a `100 x 100` camera image has `10,000` dots: `9,900` are shifting background shadows and `100` are the cup the robot must grab. Standard pixel error spends `99%` of its training penalty on the `9,900` irrelevant dots and only `1%` on the cup.
-- **What Physically Changes & Why It Works:** Joint-Embedding Predictive Architectures (JEPA) compress each frame into a short `64`-number summary and predict the next `64` numbers directly without rebuilding raw pixels. A slow-moving target encoder or spread penalty stops the encoder from outputting a constant `0`. Dropping unpredictable shadows focuses math on controllable object motion and contacts.
+- **What Physically Changes & Why It Works:** Compact-summary predictors (`JEPA`) compress each frame into a short `64`-number summary and predict the next `64` numbers directly without rebuilding raw pixels. A slow-moving target encoder or spread penalty stops the encoder from outputting a constant `0`. Dropping unpredictable shadows focuses math on controllable object motion and contacts.
 - **Hard Limit:** **Incentive or Proxy Gap (`incentive_or_proxy_gap`).** Raw pixel error is a mismatched score for physical control. Yet compact summaries carry a reverse risk: dropping a thin wire or slight cup tilt hides a vital contact.
 - **What Proves It Wrong:** Suppose random background textures drop a compact-summary planner's success just as sharply as an equal raw-pixel planner. Then the compact score is not filtering background noise.
 - **Evidence Pin:** `upenn-cis6280-world-models-concepts-research` — `analysis/why-ladder/l06-jepa-masked-latent-prediction.json` | SHA-256: `c16a72202c9bc232ac457d7bfc5e426d105efa48c755531a19263a779e8125c0`
@@ -94,7 +94,35 @@ Five hard walls govern every physical AI system:
 
 ---
 
-## 3. What This Whitepaper Does Not Show
+## 3. Next 3–5 Year Horizon: Where the Field Is Headed
+
+Over the next three to five years, physical AI will split cleanly between slow offline training and fast millisecond live control. Real deployments will advance first inside bounded industrial cells.
+
+- **Sub-200 ms Direct Motor Policies:** World-Action Models will train on broad 3D and video physics, then drop live rendering so motor commands hit `190 ms` or faster reaction budgets.
+- **Self-Forcing Interactive Simulators:** Step compression will keep `4`-step simulators near `80 ms` per frame while Self Forcing trains drift repair on flawed generated frames.
+- **Compressed Online 3D Memory:** Render-and-compare scene updates will keep memory under `12 GiB` across `600` views, limiting camera pose drift during long mobile runs.
+- **Train-Only 3D Experts:** Adding `0 ms` live-cost 3D experts during training will spread across driving and warehouse fleets to extract geometry from unlabeled video.
+- **What Stalls:** General-purpose home robots lacking off-path recovery examples (`10 cm` drifted states) and unverified open-road safety where objects leave camera view for long stretches.
+- **Measurable Test That Settles the Debate:** Measure drop, slip, and crash rates across `100`-step live runs under real physical disturbances; `3`-second clean demos do not settle production readiness.
+
+---
+
+## 4. Commercial & Product Opportunities
+
+Industrial and vehicle buyers pay for uptime, cycle speed, and hard safety caps rather than photorealistic video previews.
+
+- **Who Pays:** Warehouse fulfillment centers, automotive assembly lines, semiconductor handling fabs, and autonomous vehicle validation teams.
+- **Unit Economics in Plain Numbers:** Suppose `1` automated factory workcell stops `2` hours per week from dropped or misaligned parts at `$2,500` per downtime hour (`$260,000` per year). Cutting reaction delay from `810 ms` to `190 ms` and adding off-path recovery training that cuts downtime in half saves `$130,000` per year per cell. Across `20` cells, that equals `$2,600,000` per year.
+- **Where Durable Value Sits (Build vs. Buy, Open vs. Proprietary):** Open video generators and base control code spread rapidly. Durable moats sit in real contact-force logs, off-track recovery teleoperation datasets, and certified force-capped safety envelopes.
+- **Concrete Product Wedges:**
+  1. **Fast Direct Workcell Controllers:** Sub-`200 ms` motor controllers trained on shared video physics with hard joint-force caps.
+  2. **Off-Path Recovery Capture Rigs:** Hardware and software that systematically record human steering-back moves `10 cm` off center.
+  3. **Online 3D Pose-Drift Monitors:** Live render-and-compare modules that alert mobile robots before pose drift crosses safety walls.
+  4. **Zero-Delay Train-Only Vision Kits:** Offline 3D supervision pipelines that lift vehicle planning scores without adding `1 ms` on the car.
+
+---
+
+## 5. What This Whitepaper Does Not Show
 
 1. **No Human-Approved Claims (`claims_allowed: false`):** All eight subtopics remain in `draft_awaiting_meaning_review` status until an independent human reviewer verifies meaning and evidence boundaries.
 2. **No Physical Safety Certification:** Learned world models and train-only visual experts do not provide formal closed-loop safety certificates for autonomous vehicles or industrial robots.

@@ -61,7 +61,34 @@ Each challenge bottoms out in a hard limit: misleading score proxies, missing un
 
 ---
 
-## 3. What This Whitepaper Does Not Show
+## 3. Next 3–5 Year Horizon
+
+**Concrete Engineering Milestones:** Over the next 3 to 5 years, standardized command-matched physics probes will replace visual-sharpness scores as the buying gate for robotics simulators. Reversible-layer probability scorers will scale from 2D push tasks to 3D articulated robot arms so planners get exact 0.01% crash warnings in one forward pass. Meanwhile, 3.5x smaller task-transfer models will run reliably inside live 10-frame-per-second control loops on single workstation chips.
+
+**Which Walls Move Next:** Shared 200-million-clip open bases and smaller transfer models ease the `waiting_or_movement` cost of video curation and live serving. As raw video pretraining gets cheaper, the primary wall moves to `information` gaps—specifically exact touch forces, joint torques, and slip friction absent from passive camera video. Keeping private unseen test scenes fresh also addresses the `incentive_or_proxy_gap` of memorized public clips.
+
+**Measurable Test That Settles the Debate:** Rank candidate world models on unseen physical contact tasks using exact crash-detection scores and live robot transfer rates. If models with exact probability scoring and command-matched physics grades reliably predict real hardware success without expensive physical trials, the evaluation stack has succeeded.
+
+**What Stalls:** Pure visual-sharpness leaderboards will stall as engineering procurement gates because 95/100 frame polish still permits shrinking cups and 4-frame command lag. Scaling passive web video alone will also stall on delicate assembly tasks that require contact-force readings rather than pixels.
+
+---
+
+## 4. Commercial & Product Opportunities
+
+**Who Pays:** Warehouse robotics operators, factory automation suppliers, autonomous vehicle teams, and industrial simulation vendors pay for trustworthy virtual testing and affordable model adaptation. They need simulators that catch crashes before expensive robot arms collide in production.
+
+**Unit Economics in Plain Numbers:** Suppose filtering 200 million video clips and pretraining a 14-billion-weight base predictor from scratch costs $5,000,000 in compute and engineering time. Suppose a robotics team instead starts from an open base and adapts a 3.5x smaller transfer model on local robot logs for $250,000. That cuts upfront spend by $4,750,000 (20x less) while moving 3.5x fewer weights per frame during live testing.
+
+**Where Durable Value Sits (Build vs. Buy & Proprietary Edge):** Open-weight video base models are rapidly becoming shared public utilities. Durable commercial advantage sits in proprietary action-and-force robot logs, independent third-party physics certification suites, and fast crash-scoring modules. Most robotics firms should buy or adopt open base predictors and external physics grading tools while building proprietary contact-force datasets on their own machines.
+
+**Concrete Product Wedges:**
+1. **Independent Physics Certification Service:** A neutral test suite that grades vendor world models on unseen object-size conservation, command lag, and off-camera room memory.
+2. **Exact Crash-Score Safety Wrapper:** A reversible-layer plausibility checker that flags 0.01% impossible states and halts unsafe robot plans before execution.
+3. **Force-Paired Video Adaptation Kit:** A data-recording and transfer pipeline that pairs open video bases with local wrist-force and joint-torque logs for factory tasks.
+
+---
+
+## 5. What This Whitepaper Does Not Show
 
 1. **No Human-Approved Claims Yet (`claims_allowed: false`):** All 3 subtopics remain in `draft_awaiting_meaning_review` status until an independent human reviewer completes review.
 2. **No Universal Deployment Cost Curve:** Total compute savings depend on whether passive video training transfers to contact-rich tasks without heavy real-world tuning.

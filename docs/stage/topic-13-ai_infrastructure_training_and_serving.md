@@ -82,10 +82,10 @@ review_status: draft_awaiting_meaning_review
 
 - **Problem:** Two programs running the exact same math equations can differ hugely in real speed on the exact same chip.
 - **What Changes:** Frameworks merge separate step-by-step operations into fused, tile-scheduled kernels that keep temporary numbers inside tiny fast on-chip memory.
-- **Concrete Math:** Suppose 3 math steps each read and write a 100-megabyte table to main chip memory. Unfused code moves 600 megabytes across slow wires. One fused on-chip kernel moves only 200 megabytes, cutting memory traffic by 3 times.
+- **Concrete Math:** Suppose 3 math steps each read and write a 100-megabyte table to main chip memory. Unfused code moves 600 megabytes across slow wires. One fused on-chip program moves only 200 megabytes, cutting memory traffic by 3 times.
 - **Why It Works:** Fusing steps removes repeated round-trips to slower main chip memory, keeping fast matrix calculators fed nonstop.
 - **Hard Limit:** `waiting_or_movement` — main chip memory speed grows far slower than calculator speed, so skipping off-chip reads drives real speedups.
-- **Disproof Test:** If unfused standard operations matched fused on-chip kernels in words per second on long prompts, custom kernel fusion would not matter.
+- **Disproof Test:** If unfused standard operations matched fused on-chip programs in words per second on long prompts, custom step fusion would not matter.
 - **Evidence Pin:** `frontier-signal-atlas` | `inflecting` | `sha256:f16ae7a8c4d860eec49369705070b4253561046912f3c245ea0d72eb8c74a471`
 
 *Visual Cue: 2.5D Isometric Cutaway — Slow Main Chip Memory Bypassed → Fast On-Chip Tile Loop → Saturated Matrix Calculator.*
@@ -123,6 +123,34 @@ review_status: draft_awaiting_meaning_review
 *Visual Cue: 2.5D Isometric Cutaway — Async Host CPU Queue → Compiled Graph Execution Stream → Overlapped `shard_map` Network Transfer.*
 
 <!-- Speaker Notes: A single synchronous print statement forces the entire chip cluster to drain its queue and talk back to the host CPU. Compiling the graph and queuing steps asynchronously keeps the silicon working nonstop. -->
+
+---
+
+# Next 3–5 Year Horizon: Where the Field Is Headed
+
+- **Milestones:** Split prompt-reading and word-writing pools become default, while 4-bit block-scaled math and optical chip links enter main racks.
+- **Walls That Move Next:** Memory wire limits (`waiting_or_movement`) shrink inside each rack, while electrical substations and cooling pipes (`boundary_constraint`) stay hard ceilings.
+- **Concrete Math:** Suppose a rack holds 100 kilowatts. Cutting energy per reply from 10 joules to 2 joules multiplies replies per rack by 5x.
+- **What Settles the Debate:** Measure steady live words per watt across 72-chip racks under mixed 30,000-word prompts and short chats.
+- **What Stalls:** Brute-force giant clusters without local rack fit or overlap scheduling stall behind slow cross-hall cables and long utility waitlists.
+
+*Visual Cue: 2.5D Isometric Cutaway — 100-Kilowatt Liquid-Cooled Rack Shifting From 10-Joule Replies to 2-Joule Optical-Linked Replies.*
+
+<!-- Speaker Notes: Over the next three to five years, split serving pools and 4-bit block scaling move from rare custom code into standard cluster defaults. Raw chip math keeps growing, so electrical power per rack and optical link speed decide which architectures survive. -->
+
+---
+
+# Commercial & Product Opportunities
+
+- **Who Pays:** Cloud providers, large software platforms, and enterprise teams running high-volume live chat, search, and code generation services.
+- **Plain Unit Economics:** Suppose serving 1,000,000 replies costs $200 in chip rent at 25% utilization. Reaching 75% utilization cuts that bill to $67.
+- **Where Durable Value Sits:** Open serving engines handle basic routing, while durable value sits in automated workload schedulers, power-aware compilers, and fast memory fabrics.
+- **Build vs. Buy:** Most application teams should buy managed split-pool serving. Only multi-million-dollar cluster buyers gain from writing custom chip math loops.
+- **Concrete Product Wedges:** Automated rack-power workload routers, zero-stall host profilers, and drop-in saved-prompt memory caches for long-document enterprise chat.
+
+*Visual Cue: 2.5D Isometric Cutaway — Cloud Billing Meter Dropping From $200 to $67 Per Million Replies via Automated Workload Routing.*
+
+<!-- Speaker Notes: Commercial value shifts away from hand-tuned one-off scripts toward automated scheduling and memory-fabric software. Raising cluster utilization from twenty-five percent to seventy-five percent cuts live serving bills by two-thirds without buying a single extra chip. -->
 
 ---
 

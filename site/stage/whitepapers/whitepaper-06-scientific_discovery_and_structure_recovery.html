@@ -1,0 +1,204 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Scientific Discovery, Equations &amp; Structure Recovery — Frontier Signal Atlas Whitepaper</title>
+  <meta name="description" content="A Zero-Background, First-Principles Executive Whitepaper (Stage Edition)" />
+  <meta property="og:type" content="article" />
+  <meta property="og:title" content="Scientific Discovery, Equations &amp; Structure Recovery" />
+  <meta property="og:description" content="A Zero-Background, First-Principles Executive Whitepaper (Stage Edition)" />
+  <meta property="og:site_name" content="Frontier Signal Atlas" />
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:title" content="Scientific Discovery, Equations &amp; Structure Recovery" />
+  <meta name="twitter:description" content="A Zero-Background, First-Principles Executive Whitepaper (Stage Edition)" />
+  <style>
+    :root {
+      --canvas: #0B1020;
+      --surface: #11182C;
+      --ink: #F8FAFC;
+      --body-ink: #E2E8F0;
+      --muted: #94A3B8;
+      --cyan: #0EA5E9;
+      --emerald: #10B981;
+      --amber: #F59E0B;
+      --border: rgba(148,163,184,0.22);
+    }
+    * { box-sizing: border-box; }
+    html { scroll-behavior: smooth; }
+    body {
+      margin: 0;
+      background: var(--canvas);
+      color: var(--body-ink);
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Inter, Roboto, Helvetica, Arial, sans-serif;
+      line-height: 1.68;
+    }
+    .read-progress {
+      position: fixed; top: 0; left: 0; right: 0; height: 3px;
+      background: rgba(148,163,184,0.16); z-index: 40;
+    }
+    .read-progress-bar {
+      height: 100%; width: 0%;
+      background: linear-gradient(90deg, var(--cyan), var(--emerald));
+    }
+    .hero {
+      border-bottom: 1px solid var(--border);
+      background: radial-gradient(circle at 86% 18%, rgba(14,165,233,0.18), transparent 45%), var(--surface);
+      padding: 40px 24px 32px;
+    }
+    .hero-inner { max-width: 1120px; margin: 0 auto; }
+    .brand-row {
+      display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: 12px;
+      margin-bottom: 18px;
+    }
+    .brand {
+      display: flex; align-items: center; gap: 10px;
+      font-size: 11px; font-weight: 700; letter-spacing: 0.12em; color: var(--cyan); text-transform: uppercase;
+    }
+    .hero-actions { display: flex; gap: 8px; flex-wrap: wrap; align-items: center; }
+    .gate-badge {
+      font-family: ui-monospace, monospace; font-size: 11px; padding: 4px 10px; border-radius: 999px;
+      background: rgba(245,158,11,0.14); border: 1px solid rgba(245,158,11,0.45); color: #FCD34D;
+    }
+    .print-btn {
+      background: var(--cyan); color: #04131E; border: none; border-radius: 8px;
+      padding: 6px 13px; font-size: 12px; font-weight: 700; cursor: pointer;
+    }
+    .hero h1 {
+      margin: 0 0 8px; font-size: clamp(28px, 3.6vw, 44px); line-height: 1.12; color: var(--ink);
+      letter-spacing: -0.02em;
+    }
+    .hero-sub { margin: 0 0 14px; font-size: 17px; color: #BAE6FD; }
+    .hero-meta {
+      display: flex; flex-wrap: wrap; gap: 16px;
+      font-family: ui-monospace, monospace; font-size: 12px; color: var(--muted);
+    }
+    .layout {
+      max-width: 1120px; margin: 0 auto; padding: 32px 24px 72px;
+      display: grid; grid-template-columns: 240px minmax(0, 1fr); gap: 36px; align-items: start;
+    }
+    .toc {
+      position: sticky; top: 24px;
+      background: var(--surface); border: 1px solid var(--border); border-radius: 12px; padding: 16px;
+    }
+    .toc-title {
+      font-size: 11px; text-transform: uppercase; letter-spacing: 0.1em; color: var(--cyan);
+      font-weight: 700; margin: 0 0 10px;
+    }
+    .toc ul { list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; gap: 8px; }
+    .toc a { color: var(--muted); text-decoration: none; font-size: 13px; line-height: 1.35; display: block; }
+    .toc a:hover { color: var(--ink); }
+    .content { min-width: 0; display: flex; flex-direction: column; gap: 28px; }
+    .wp-section {
+      background: var(--surface); border: 1px solid var(--border); border-radius: 12px; padding: 24px 28px;
+    }
+    .sec-head-row {
+      display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 10px;
+      border-bottom: 1px solid var(--border); padding-bottom: 10px; margin-bottom: 14px;
+    }
+    .wp-section h2 { margin: 0; font-size: 22px; color: var(--ink); }
+    .wp-sub { margin-top: 18px; padding-top: 14px; border-top: 1px dashed var(--border); }
+    .wp-sub h3 { margin: 0 0 10px; font-size: 17px; color: #7DD3FC; }
+    .sec-pills { display: flex; gap: 6px; }
+    .pill {
+      font-size: 11px; font-weight: 700; padding: 2px 8px; border-radius: 999px;
+      font-family: ui-monospace, monospace;
+    }
+    .pill-cyan { background: rgba(14,165,233,0.16); color: #7DD3FC; border: 1px solid rgba(14,165,233,0.4); }
+    .pill-emerald { background: rgba(16,185,129,0.16); color: #6EE7B7; border: 1px solid rgba(16,185,129,0.4); }
+    .sd-list, .sd-olist { padding-left: 22px; margin: 10px 0; }
+    .sd-list li, .sd-olist li { margin-bottom: 8px; }
+    .sd-quote {
+      margin: 12px 0; padding: 12px 16px; border-left: 3px solid var(--cyan);
+      background: rgba(14,165,233,0.08); border-radius: 0 8px 8px 0;
+    }
+    .sd-table-wrap { overflow-x: auto; margin: 14px 0; }
+    .sd-table { width: 100%; border-collapse: collapse; font-size: 14px; }
+    .sd-table th, .sd-table td { padding: 8px 10px; border-bottom: 1px solid var(--border); text-align: left; }
+    .sd-table th { color: var(--cyan); font-size: 11px; text-transform: uppercase; letter-spacing: 0.06em; }
+    code {
+      font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+      font-size: 0.88em; background: rgba(14,165,233,0.12);
+      border: 1px solid rgba(14,165,233,0.25); padding: 1px 5px; border-radius: 4px; color: #7DD3FC;
+    }
+    .pin-list { list-style: none; padding: 0; margin: 0; display: flex; flex-direction: column; gap: 6px; }
+    @media (max-width: 840px) {
+      .layout { grid-template-columns: 1fr; }
+      .toc { position: static; }
+    }
+    @media print {
+      @page { size: Letter portrait; margin: 0.55in; }
+      body { background: #FFFFFF; color: #0F172A; font-size: 11pt; }
+      .read-progress, .toc, .print-btn { display: none !important; }
+      .hero { background: #F8FAFC; color: #0F172A; border-bottom: 2px solid #0B1020; padding: 16px 0; }
+      .hero h1 { color: #0B1020; }
+      .hero-sub { color: #334155; }
+      .layout { display: block; padding: 16px 0; }
+      .wp-section { background: #FFFFFF; border: 1px solid #CBD5E1; break-inside: avoid-page; margin-bottom: 14px; }
+      .wp-section h2, .wp-sub h3 { color: #0B1020; }
+      code { background: #F1F5F9; color: #0F172A; border-color: #CBD5E1; }
+    }
+  </style>
+</head>
+<body>
+  <div class="read-progress"><div class="read-progress-bar" id="readBar"></div></div>
+  <header class="hero">
+    <div class="hero-inner">
+      <div class="brand-row">
+        <div class="brand"><svg width="26" height="26" viewBox="0 0 28 28" fill="none" aria-hidden="true"><polygon points="14,2 25,8.5 25,19.5 14,26 3,19.5 3,8.5" stroke="#0EA5E9" stroke-width="1.6" fill="#0F172A"/><polygon points="14,6 21,10 14,14 7,10" fill="#0EA5E9" fill-opacity="0.35"/><polygon points="7,10 14,14 14,22 7,18" fill="#10B981" fill-opacity="0.28"/><polygon points="21,10 14,14 14,22 21,18" fill="#0EA5E9" fill-opacity="0.18"/></svg><span>FRONTIER SIGNAL ATLAS · STAGE WHITEPAPER</span></div>
+        <div class="hero-actions">
+          <span class="gate-badge">claims_allowed: false · draft_awaiting_meaning_review</span>
+          <button type="button" class="print-btn" onclick="window.print()">Print / Save PDF</button>
+        </div>
+      </div>
+      <h1>Scientific Discovery, Equations &amp; Structure Recovery</h1>
+      <p class="hero-sub">A Zero-Background, First-Principles Executive Whitepaper (Stage Edition)</p>
+      <div class="hero-meta">
+        <span>Source: docs/stage/whitepaper-06-scientific_discovery_and_structure_recovery.md</span>
+        <span>Words: 1511</span>
+        <span>Primary Limit: information</span>
+        <span>SHA-256 Pins: 3</span>
+      </div>
+    </div>
+  </header>
+  <div class="layout">
+    <aside class="toc" aria-label="Table of contents">
+      <div class="toc-title">Chapters</div>
+      <ul><li><a href="#1-start-from-zero">1. Start From Zero</a></li><li><a href="#2-deep-first-principles-analysis">2. Deep First-Principles Analysis</a></li><li><a href="#3-next-3-5-year-horizon">3. Next 3–5 Year Horizon</a></li><li><a href="#4-commercial-product-opportunities">4. Commercial &amp; Product Opportunities</a></li><li><a href="#5-what-this-whitepaper-does-not-show">5. What This Whitepaper Does Not Show</a></li><li><a href="#evidence-pins">SHA-256 Evidence Pins</a></li></ul>
+    </aside>
+    <main class="content">
+      <section class="wp-section" id="1-start-from-zero">  <div class="sec-head-row"><h2>1. Start From Zero</h2><div class="sec-pills"></div></div>  <p>Most modern AI programs predict the next measurement by multiplying inputs through millions of stored numbers. Those numbers can forecast a reading inside familiar ranges. However, no human can read millions of weights to see the physical law behind the data.</p>
+<p>Scientific discovery asks a stricter question. Instead of fitting a hidden grid of numbers, can a computer recover a 3-term formula that still holds under new conditions? Can it tell real surface bending apart from an accelerating measuring room? Can it prove a global pattern is impossible before wasting time searching for it?</p>
+<p>Every method in this topic replaces blind curve fitting with explicit arithmetic structure. Each approach still hits a hard physical or logical wall. No formula can recover a fact that sensor noise erased, and no local tweak can break a closed surface&#x27;s locked integer count.</p>  </section><section class="wp-section" id="2-deep-first-principles-analysis">  <div class="sec-head-row"><h2>2. Deep First-Principles Analysis</h2><div class="sec-pills"></div></div>    <div class="wp-sub" id="2-1-sparse-symbolic-equation-discovery-from-noisy-measurements">  <h3>2.1 Sparse Symbolic &amp; Equation Discovery from Noisy Measurements</h3>  <p><strong>Why It Is a Problem:</strong> Standard prediction programs fit sensor streams using millions of unreadable weights. Suppose you test a menu of 20 simple math terms (<code>x</code>, <code>x<em>x</code>, <code>x</em>y</code>, <code>sin(x)</code>). Plain fitting assigns tiny fake numbers like <code>0.004 <em> x</em>x*x</code> to all 20 terms just to memorize random jitter.</p>
+<p><strong>What Physically Changes &amp; Why It Works:</strong> Sparse equation discovery builds a finite menu of candidate terms and charges a penalty for every term kept. Any coefficient below a cutoff (such as 0.05) is forced to 0. Dropping weak terms stops random sensor jitter from turning into fake coefficients, leaving only the 2 or 3 active physical terms.</p>
+<p><strong>Hard Limit (<code>information</code>):</strong> Computing speed from noisy readings amplifies jitter rapidly. Suppose a sensor records position every 0.01 seconds with +/- 0.01 jitter. Dividing a 0.01 error by a 0.01-second step multiplies the error by 100x into a 1.0 slope error. If the true term (such as <code>x*y</code>) is missing from the 20-term menu, no fit can recover it.</p>
+<p><strong>What Proves It Wrong:</strong> Add realistic sensor jitter or omit 1 true term from the candidate menu. If sparse discovery still recovers the exact law without cleaner rates or a complete menu, this information limit fails.</p>
+<ul class="sd-list"><li><strong>Anchor Repo:</strong> <code>eigensteve-concepts-research</code> (<code>analysis/deep/sindy.json</code>)</li><li><strong>Pinned SHA-256:</strong> <code>ab9814673dc6f37f3bf0e6095499b1409b149fc6fca0945e8f50fb4d20d69e91</code></li></ul></div><div class="wp-sub" id="2-2-coordinate-free-geometric-invariants-in-physics-scientific-ml">  <h3>2.2 Coordinate-Free Geometric Invariants in Physics &amp; Scientific ML</h3>  <p><strong>Why It Is a Problem:</strong> Watching 1 moving sensor can fake curvature easily. Inside a room accelerating upward at 10 meters per second squared, a single floating ball appears to curve downward even in flat empty space. A program trained on raw grid numbers mistakes frame acceleration for real physical bending.</p>
+<p><strong>What Physically Changes &amp; Why It Works:</strong> Coordinate-free methods track the changing gap between 2 neighboring straight paths in free fall. Start 2 straight paths side by side at the Earth&#x27;s equator, 100 km apart, both heading due north. After 5,000 km (45 degrees north), their gap shrinks from 100 km to 70.7 km; at the North Pole (10,000 km), it hits 0 km. A uniform push shifts both paths equally so their 100 km gap stays fixed. Only true curvature changes the gap.</p>
+<p><strong>Hard Limit (<code>information</code>):</strong> Over a tiny patch, every curved space looks flat. Over 1 meter on a 6,371 km Earth, the gap between 2 straight paths shifts by less than 0.000000001 meters. Detecting true bending requires nonzero spacing and travel distance for gap drift to grow.</p>
+<p><strong>What Proves It Wrong:</strong> Track 2 neighboring straight northbound paths on a sphere across changing latitudes. If their 100 km gap stays constant—or if a uniform upward push makes side-by-side falling balls move closer—then gap drift does not measure curvature.</p>
+<ul class="sd-list"><li><strong>Anchor Repo:</strong> <code>gravity-light-course-concepts-research</code> (<code>analysis/deep/curvature-geodesic-deviation.json</code>)</li><li><strong>Pinned SHA-256:</strong> <code>21034f6b72b0935fec5d5319653bdd41da60093b737aa150ca965c88b812f4ed</code></li></ul></div><div class="wp-sub" id="2-3-topological-bookkeeping-formal-invariant-verification">  <h3>2.3 Topological Bookkeeping &amp; Formal Invariant Verification</h3>  <p><strong>Why It Is a Problem:</strong> Searching by trial and error for a smooth wind pattern on a round globe with 0 calm spots wastes compute when geometry forbids it. You can push a calm spot or swirl from one place to another, but you can never erase the last one.</p>
+<p><strong>What Physically Changes &amp; Why It Works:</strong> Instead of testing formulas, count full arrow turns around each isolated calm spot (+1 for a swirl or source, -1 for a saddle). Every smooth local change leaves the total signed sum fixed across the closed surface. On a sphere, you can have two +1 poles (<code>1 + 1 = 2</code>), or three +1 swirls and one -1 saddle (<code>1 + 1 + 1 - 1 = 2</code>), never 0.</p>
+<p><strong>Hard Limit (<code>boundary_constraint</code>):</strong> The closed global shape locks the signed sum of all calm spots to a fixed integer. That integer is 2 on a sphere and 0 on a donut ring. Because 2 is not 0, no local edit can remove the last calm spot on a sphere.</p>
+<p><strong>What Proves It Wrong:</strong> Draw a smooth arrow field across a closed sphere with 0 calm spots everywhere. If such a field exists, or if the signed counts around all calm spots sum to any integer other than 2, the bookkeeping rule is refuted.</p>
+<ul class="sd-list"><li><strong>Anchor Repo:</strong> <code>topology-geometry-course-concepts-research</code> (<code>analysis/deep/poincare-hopf.json</code>)</li><li><strong>Pinned SHA-256:</strong> <code>e7cdb820926e3bcd4aed4390abdd0b99aaad040990dc8b99b0070d5fdbcb526a</code></li></ul></div></section><section class="wp-section" id="3-next-3-5-year-horizon">  <div class="sec-head-row"><h2>3. Next 3–5 Year Horizon</h2><div class="sec-pills"><span class="pill pill-cyan">3–5 Yr Horizon</span></div></div>  <p><strong>Concrete Engineering Milestones:</strong> Over the next 3 to 5 years, equation discovery tools will replace raw time-step slopes with summed time windows. Instead of dividing a 0.01 jitter error by a 0.01-second step, summed windows average out random sensor noise before fitting candidate terms. At the same time, scientific simulation software will embed two-path gap checks and integer surface-count checks directly into pre-run verification gates.</p>
+<p><strong>Which Walls Move Next:</strong> Summed time windows reduce the 100x slope-noise blowup, which moves the main <code>information</code> limit from sensor jitter to candidate-menu coverage. When noise shrinks, missing 1 true physical term from a 20-term menu becomes the primary cause of failed recovery. In contrast, the <code>boundary_constraint</code> on closed surfaces does not move, because integer totals such as 2 on a sphere are fixed by geometry.</p>
+<p><strong>Measurable Test That Settles the Debate:</strong> Run an equation finder on unfiltered factory sensor streams where 1 true physical term is omitted from the starting 20-term menu. If the system expands its menu and recovers the exact 3-term formula under real noise without hand cleaning, automated discovery is ready for field deployment.</p>
+<p><strong>What Stalls:</strong> Unconstrained black-box curve fitters will continue to stall outside their recorded operating range. Global shape counts will also remain limited to proving impossibility rather than locating exact defect coordinates on messy physical parts.</p>  </section><section class="wp-section" id="4-commercial-product-opportunities">  <div class="sec-head-row"><h2>4. Commercial &amp; Product Opportunities</h2><div class="sec-pills"><span class="pill pill-emerald">Commercial</span></div></div>  <p><strong>Who Pays:</strong> Aerospace test groups, chemical process plants, power-grid operators, and regulated medical-device makers pay for transparent physical rules. These buyers cannot certify an unreadable grid of millions of stored numbers when safety regulators demand an inspectable cause for every alarm.</p>
+<p><strong>Unit Economics in Plain Numbers:</strong> Suppose 1 unplanned turbine or reactor shutdown costs $200,000 per day in lost output. Suppose a plant buys a rule-recovery and sensor-audit package for $50,000 per year. Catching 1 drifting physical relationship and preventing 1 single-day shutdown returns 4x the annual software fee in year one.</p>
+<p><strong>Where Durable Value Sits (Build vs. Buy &amp; Proprietary Edge):</strong> Open-source sparse fitting scripts and geometry libraries are free and easy to copy. Durable commercial value sits in clean connectors for noisy industrial sensors, domain-verified candidate term menus, and audit logs accepted by safety inspectors. Most industrial teams should buy the rule-checking software layer and build only their proprietary plant-specific physical constraints.</p>
+<p><strong>Concrete Product Wedges:</strong></p>
+<ol class="sd-olist"><li><strong>Plant Rule Auditor:</strong> A read-only tool that reads existing factory sensor historians and outputs 3-term operating formulas with explicit error bounds.</li><li><strong>Coordinate-Free Navigation Checker:</strong> A verification module for inertial and satellite sensor teams that flags frame-acceleration artifacts using paired-path gap checks.</li><li><strong>Pre-Simulation Shape Gate:</strong> A fast pre-check inside engineering design suites that rejects impossible surface flow targets before burning hours of cluster compute.</li></ol>  </section><section class="wp-section" id="5-what-this-whitepaper-does-not-show">  <div class="sec-head-row"><h2>5. What This Whitepaper Does Not Show</h2><div class="sec-pills"></div></div>  <ol class="sd-olist"><li><strong>No Human-Approved Claims Yet (<code>claims_allowed: false</code>):</strong> All 3 subtopics remain in <code>draft_awaiting_meaning_review</code> status until an independent human reviewer completes review.</li><li><strong>No Universal Discovery Guarantee:</strong> Sparse regression cannot invent terms outside its menu, and global counts prove defects exist without giving their exact coordinates.</li><li><strong>Pinned Course Anchors:</strong> Every subtopic above is anchored to <code>eigensteve-concepts-research</code>, <code>gravity-light-course-concepts-research</code>, and <code>topology-geometry-course-concepts-research</code>.</li></ol>  </section>
+      <section class="wp-section" id="evidence-pins">  <h2>SHA-256 Evidence Pin Ledger (3)</h2>  <ul class="pin-list"><li><code>21034f6b72b0935fec5d5319653bdd41da60093b737aa150ca965c88b812f4ed</code></li><li><code>ab9814673dc6f37f3bf0e6095499b1409b149fc6fca0945e8f50fb4d20d69e91</code></li><li><code>e7cdb820926e3bcd4aed4390abdd0b99aaad040990dc8b99b0070d5fdbcb526a</code></li></ul></section>
+    </main>
+  </div>
+  <script>
+    window.addEventListener('scroll', () => {
+      const doc = document.documentElement;
+      const max = Math.max(1, doc.scrollHeight - doc.clientHeight);
+      const pct = Math.min(100, (doc.scrollTop / max) * 100);
+      document.getElementById('readBar').style.width = pct + '%';
+    }, { passive: true });
+  </script>
+</body>
+</html>

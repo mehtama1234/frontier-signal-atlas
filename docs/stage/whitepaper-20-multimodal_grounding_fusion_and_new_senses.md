@@ -126,7 +126,30 @@ Modern multimodal systems address these seven walls with early comparison, priva
 
 ---
 
-## 3. What This Whitepaper Does Not Show
+## 3. Next 3–5 Year Horizon
+
+Over the next 3 to 5 years, multimodal AI shifts from stitched photo-caption adapters to unified early-fusion systems, flat-memory screen agents, and cost-aligned operational controllers.
+
+1. **Concrete Engineering Milestones:** Native early-fusion models with shared and stream-private detail slots will replace bolted-on vision adapters. Long-horizon screen and sensor agents will adopt constant-size status rewriting and step-to-step drift subtraction, while regulated deployments standardize on region-cited explanations and 3-step readable rule trees.
+2. **Walls That Move vs. Walls That Hold:** Sparse specialist routing and 4-step compact-grid generation ease chip memory waits (`waiting_or_movement`). Text-guessing shortcuts and asymmetric real-world stakes (`incentive_or_proxy_gap`), plus physical sensor drift (`feedback_or_delay`), remain hard limits.
+3. **Measurable Test That Settles the Debate:** Evaluate multimodal stacks on three concrete bars: swapped-order binding accuracy, 20-step screen-agent completion without loops, and live operational dollar cost under 100-to-1 shortage penalties. Suppose overwriting one 300-word note cuts 15-turn reads from 120,000 words to 4,500 words (26x lower compute cost). A system proves readiness only when it passes all three bars under blinded human audits.
+4. **What Stalls:** Answer-only multimodal training that rewards text guessing, raw page-log appending past 10 turns, and opaque equal-weight forecasts that hospital or factory operators override.
+
+---
+
+## 4. Commercial & Product Opportunities
+
+1. **Who Pays:** Hospital networks, industrial plants, transit and logistics operators, clinical diagnostics providers, and enterprise IT teams automating multi-step screen workflows.
+2. **Unit Economics in Plain Numbers:** Suppose 1 missed hospital bed or factory line shortage costs $10,000 while holding 1 spare buffer unit costs $100. Preventing 50 shortages per month saves $500,000 in losses for just $5,000 in extra buffer cost.
+3. **Where Durable Value Sits (Build vs. Buy, Open vs. Proprietary):** Open multimodal models make generic image captioning and basic chat widely available. Durable commercial value sits in cost-aligned prescriptive controllers, calibrated tactile and chemical sensor datasets, and loop-free enterprise screen agents. Most enterprises should buy base multimodal models while owning their operational cost tables, sensor calibration logs, and readable operator rules.
+4. **Concrete Product Wedges:**
+   - **Flat-Memory Enterprise Screen Agents:** Workflow automation tools using numbered visual markers and constant 300-word status notes to complete 20-step legacy software tasks without looping.
+   - **Source-Cited Clinical & Inspection Reviewers:** Visual diagnostic tools that require spatial box overlap and pass blinded human error-detection audits.
+   - **Prescriptive Operational Dispatchers:** Hospital, transit, and factory planners trained directly on real dollar shortage costs and exported as 3-step readable operator rules.
+
+---
+
+## 5. What This Whitepaper Does Not Show
 
 1. **No Human-Approved Claims Yet (`claims_allowed: false`):** All seven subtopics remain in `draft_awaiting_meaning_review` status until an independent human reviewer completes Meaning Review.
 2. **No Universal Fusion Recipe:** Early comparison, representation splitting, sparse routing, and flat-memory updates each carry explicit break conditions where simpler baselines win.

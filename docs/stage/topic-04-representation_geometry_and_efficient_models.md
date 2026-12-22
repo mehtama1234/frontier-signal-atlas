@@ -76,10 +76,34 @@ review_status: draft_awaiting_meaning_review
 
 ---
 
+# Next 3–5 Year Horizon: Where Representations & Geometry Are Headed
+
+- **Compressed Long-Text Memory:** Shared lookup tables and selective history dropping cut per-word wire trips well below `100 KB` per word on `100,000`-word files.
+- **Hardware-Friendly 3D Symmetry:** Molecular and materials networks align rotation-locked math with standard matrix units so symmetry no longer runs slower on real chips.
+- **Hybrid Lifted Controllers:** Finite lifted tables (`[x, x^2, x^3]`) pair with live error monitors that reset the table before missing `x^4` terms cause drift.
+- **What Stalls:** Full all-to-all raw history over million-word streams on current wires, and pure linear lifting when physical mass or friction shifts abruptly.
+- **Settling Test:** Measure per-word wait time at `100,000` words and 3D molecular error on `100` labeled shapes across unseen rotations.
+
+<!-- Speaker Notes: Over the next three to five years, number layouts adapt directly to chip wires and physical symmetry. Shared history tables shrink long-document wire traffic, while hardware-aligned 3D layers cut molecular training data needs. -->
+
+---
+
+# Commercial & Product Opportunities
+
+- **Who Pays:** Enterprise legal and code-search platforms running `100,000`-word files, pharma and battery labs modeling 3D molecules, and aerospace or grid control teams.
+- **Plain Unit Economics:** Suppose a pharma lab pays `$5,000` per wet-lab molecule test across `1,000` tests (`$5,000,000`). Symmetry-locked 3D models that reach target accuracy with `5x` fewer tests save `$4,000,000` in lab costs.
+- **Build vs. Buy:** Standard text lookup layers are open; durable value sits in domain-specific 3D symmetry layers, compressed history servers, and verified physics tables.
+- **Open vs. Proprietary Moats:** Open math formulas are public; proprietary moats hold in curated 3D molecular datasets, fast chip implementations, and validated rollout bounds.
+- **Concrete Product Wedges:** Long-document serving engines with shared lookup memory, low-data 3D molecular screening tools, and fast lifted-state industrial controllers.
+
+<!-- Speaker Notes: Number layout directly moves the customer's biggest bill. In long-document search, it cuts chip wire costs; in chemistry and materials, it cuts multi-million-dollar wet-lab testing bills. -->
+
+---
+
 # What This Keynote Does Not Show
 
 - **No Human-Approved Production Claims (`claims_allowed: false`):** All three subtopics stay in `draft_awaiting_meaning_review` until human sign-off.
-- **No Live Hardware Kernel Benchmarks:** Memory-movement and lookup trade-offs come from pinned lecture analyses, not custom GPU profiling runs.
+- **No Live Hardware Chip Program Benchmarks:** Memory-movement and lookup trade-offs come from pinned lecture analyses, not custom GPU profiling runs.
 - **No Universal Symmetry or Closure Guarantee:** Rotation blindness fails on angle-sensitive tasks (`b` vs. `q`), and finite lifted lists fail when physics shifts.
 - **Pinned Anchor Repositories:** `stanford-course-concepts-research`, `ammi-geometric-deep-learning-2022`, and `eigensteve-concepts-research`.
 

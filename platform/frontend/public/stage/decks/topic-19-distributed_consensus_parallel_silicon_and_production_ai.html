@@ -1,0 +1,337 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Distributed Consensus, Parallel Silicon &amp; Production AI Assurance — Frontier Signal Atlas</title>
+  <meta name="description" content="Topic 19 — A Zero-Background, First-Principles Keynote" />
+  <meta property="og:type" content="article" />
+  <meta property="og:title" content="Distributed Consensus, Parallel Silicon &amp; Production AI Assurance" />
+  <meta property="og:description" content="Topic 19 — A Zero-Background, First-Principles Keynote" />
+  <meta property="og:site_name" content="Frontier Signal Atlas" />
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:title" content="Distributed Consensus, Parallel Silicon &amp; Production AI Assurance" />
+  <meta name="twitter:description" content="Topic 19 — A Zero-Background, First-Principles Keynote" />
+  <style>
+    :root {
+      --canvas: #0B1020;
+      --surface: #11182C;
+      --surface-alt: #162038;
+      --ink: #F8FAFC;
+      --muted: #94A3B8;
+      --cyan: #0EA5E9;
+      --emerald: #10B981;
+      --amber: #F59E0B;
+      --border: rgba(148, 163, 184, 0.22);
+    }
+    * { box-sizing: border-box; }
+    html, body {
+      margin: 0; padding: 0;
+      background: #060914;
+      color: var(--ink);
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Inter, Roboto, Helvetica, Arial, sans-serif;
+      height: 100%;
+    }
+    .deck-shell {
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      padding: 20px 24px 72px;
+      gap: 14px;
+    }
+    .stage-wrap {
+      width: min(1240px, 96vw);
+      aspect-ratio: 16 / 9;
+      position: relative;
+      border-radius: 14px;
+      overflow: hidden;
+      border: 1px solid var(--border);
+      box-shadow: 0 28px 64px rgba(0,0,0,0.55);
+      background: var(--canvas);
+    }
+    .slide {
+      display: none;
+      width: 100%;
+      height: 100%;
+      padding: 28px 44px 22px;
+      background: radial-gradient(circle at 88% 12%, rgba(14,165,233,0.14), transparent 45%), var(--canvas);
+      flex-direction: column;
+      justify-content: space-between;
+    }
+    .slide.active { display: flex; }
+    .slide.slide-cover {
+      background: radial-gradient(circle at 85% 20%, rgba(14,165,233,0.22), transparent 48%),
+                  radial-gradient(circle at 15% 85%, rgba(16,185,129,0.12), transparent 44%),
+                  var(--canvas);
+    }
+    .slide-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 12px;
+      padding-bottom: 12px;
+      border-bottom: 1px solid var(--border);
+    }
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      font-size: 11px;
+      font-weight: 700;
+      letter-spacing: 0.12em;
+      color: var(--cyan);
+      text-transform: uppercase;
+    }
+    .header-meta { display: flex; align-items: center; gap: 10px; }
+    .gate-badge {
+      font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+      font-size: 11px;
+      padding: 3px 9px;
+      border-radius: 999px;
+      background: rgba(245,158,11,0.14);
+      border: 1px solid rgba(245,158,11,0.45);
+      color: #FCD34D;
+    }
+    .slide-num {
+      font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+      font-size: 12px;
+      color: var(--muted);
+    }
+    .slide-body {
+      flex: 1;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      gap: 14px;
+      padding: 12px 0;
+      overflow: hidden;
+    }
+    .slide-title {
+      margin: 0;
+      font-size: clamp(24px, 2.8vw, 38px);
+      line-height: 1.15;
+      letter-spacing: -0.02em;
+      color: var(--ink);
+    }
+    .slide-cover .slide-title {
+      font-size: clamp(30px, 3.6vw, 48px);
+    }
+    .slide-subtitle {
+      margin: 0;
+      font-size: clamp(15px, 1.5vw, 20px);
+      color: var(--cyan);
+      font-weight: 500;
+    }
+    .slide-bullets {
+      margin: 4px 0 0;
+      padding-left: 22px;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+      font-size: clamp(14px, 1.35vw, 18px);
+      line-height: 1.48;
+      color: #E2E8F0;
+    }
+    .slide-bullets li strong { color: var(--ink); }
+    .slide-bullets code, table code {
+      font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+      font-size: 0.88em;
+      background: rgba(14,165,233,0.12);
+      border: 1px solid rgba(14,165,233,0.28);
+      padding: 1px 5px;
+      border-radius: 4px;
+      color: #7DD3FC;
+    }
+    .table-wrap { overflow-x: auto; }
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 13px;
+    }
+    th, td {
+      padding: 7px 10px;
+      border-bottom: 1px solid var(--border);
+      text-align: left;
+    }
+    th {
+      color: var(--cyan);
+      font-size: 11px;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      background: rgba(14,165,233,0.08);
+    }
+    .visual-cue {
+      margin-top: 6px;
+      padding: 10px 14px;
+      border-radius: 8px;
+      background: rgba(16,185,129,0.10);
+      border: 1px solid rgba(16,185,129,0.35);
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      font-size: 13px;
+      color: #D1FAE5;
+    }
+    .cue-tag {
+      font-family: ui-monospace, monospace;
+      font-size: 10px;
+      font-weight: 700;
+      letter-spacing: 0.08em;
+      padding: 2px 7px;
+      border-radius: 4px;
+      background: rgba(16,185,129,0.22);
+      color: #34D399;
+      white-space: nowrap;
+    }
+    .slide-footer {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+      font-size: 11px;
+      color: var(--muted);
+      padding-top: 10px;
+      border-top: 1px solid var(--border);
+    }
+    .pin-badge { color: var(--emerald); }
+    .progress-track {
+      position: fixed;
+      top: 0; left: 0; right: 0;
+      height: 3px;
+      background: rgba(148,163,184,0.16);
+      z-index: 30;
+    }
+    .progress-fill {
+      height: 100%;
+      background: linear-gradient(90deg, var(--cyan), var(--emerald));
+      width: 0%;
+      transition: width 0.2s ease;
+    }
+    .controls {
+      position: fixed;
+      bottom: 14px;
+      left: 50%;
+      transform: translateX(-50%);
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      background: rgba(11,16,32,0.92);
+      border: 1px solid var(--border);
+      padding: 8px 14px;
+      border-radius: 999px;
+      backdrop-filter: blur(8px);
+      z-index: 30;
+    }
+    .controls button {
+      background: var(--surface-alt);
+      color: var(--ink);
+      border: 1px solid var(--border);
+      border-radius: 999px;
+      padding: 6px 13px;
+      font-size: 12px;
+      font-weight: 600;
+      cursor: pointer;
+    }
+    .controls button:hover { border-color: var(--cyan); color: #7DD3FC; }
+    .notes-drawer {
+      width: min(1240px, 96vw);
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 14px 18px;
+      font-size: 13.5px;
+      line-height: 1.55;
+      color: #CBD5E1;
+      display: none;
+    }
+    .notes-drawer.open { display: block; }
+    .notes-label {
+      font-family: ui-monospace, monospace;
+      font-size: 10px;
+      text-transform: uppercase;
+      letter-spacing: 0.1em;
+      color: var(--cyan);
+      margin-bottom: 4px;
+      font-weight: 700;
+    }
+    @media print {
+      @page { size: 13.333in 7.5in; margin: 0; }
+      html, body { background: var(--canvas) !important; -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+      .progress-track, .controls, .notes-drawer { display: none !important; }
+      .deck-shell { padding: 0; display: block; }
+      .stage-wrap { width: 13.333in; height: auto; aspect-ratio: auto; border: none; border-radius: 0; box-shadow: none; overflow: visible; }
+      .slide {
+        display: flex !important;
+        width: 13.333in;
+        height: 7.5in;
+        page-break-after: always;
+        break-after: page;
+      }
+      .slide:last-child { page-break-after: auto; break-after: auto; }
+    }
+  </style>
+</head>
+<body>
+  <div class="progress-track"><div class="progress-fill" id="progressFill"></div></div>
+  <main class="deck-shell">
+    <div class="stage-wrap" id="stage" data-slug="topic-19-distributed_consensus_parallel_silicon_and_production_ai">
+      <section class="slide slide-cover active" data-index="0" data-notes="Welcome to Topic 19. Today we trace what happens when AI programs leave a single laptop and run across fast chips, multi-server clusters, real networks, and live customer traffic. Every slide starts from zero background.">  <header class="slide-header">    <div class="brand"><svg width="26" height="26" viewBox="0 0 28 28" fill="none" aria-hidden="true"><polygon points="14,2 25,8.5 25,19.5 14,26 3,19.5 3,8.5" stroke="#0EA5E9" stroke-width="1.6" fill="#0F172A"/><polygon points="14,6 21,10 14,14 7,10" fill="#0EA5E9" fill-opacity="0.35"/><polygon points="7,10 14,14 14,22 7,18" fill="#10B981" fill-opacity="0.28"/><polygon points="21,10 14,14 14,22 21,18" fill="#0EA5E9" fill-opacity="0.18"/></svg><span>FRONTIER SIGNAL ATLAS · STAGE EDITION</span></div>    <div class="header-meta">      <span class="gate-badge">claims_allowed: false · draft_awaiting_meaning_review</span>      <span class="slide-num">1 / 9</span>    </div>  </header>  <div class="slide-body">    <h1 class="slide-title">Distributed Consensus, Parallel Silicon &amp; Production AI Assurance</h1>    <p class="slide-subtitle">Topic 19 — A Zero-Background, First-Principles Keynote</p>    <ul class="slide-bullets"><li><strong>4</strong> source-pinned frontier subtopics | <strong>3</strong> hard hardware, network, and feedback walls</li><li>Anchored in <code>stanford-cs336</code>, <code>stanford-cs149</code>, <code>mit-65840</code>, and <code>cmu-mlip</code></li><li><strong>No analogies. No buzzwords. No unverified claims.</strong></li><li><strong>Review Gate:</strong> <code>claims_allowed: false</code> (<code>review_status: draft_awaiting_meaning_review</code>)</li></ul>          </div>  <footer class="slide-footer">    <span>Source: docs/stage/topic-19-distributed_consensus_parallel_silicon_and_production_ai.md</span>    <span class="pin-badge">4 SHA-256 evidence pins</span>  </footer></section><section class="slide" data-index="1" data-notes="Four systems walls turn working lab notebooks into broken production services: slow memory wires, serial cluster barriers, network ambiguity, and silent data skew. Let us walk through each mechanism with concrete numbers.">  <header class="slide-header">    <div class="brand"><svg width="26" height="26" viewBox="0 0 28 28" fill="none" aria-hidden="true"><polygon points="14,2 25,8.5 25,19.5 14,26 3,19.5 3,8.5" stroke="#0EA5E9" stroke-width="1.6" fill="#0F172A"/><polygon points="14,6 21,10 14,14 7,10" fill="#0EA5E9" fill-opacity="0.35"/><polygon points="7,10 14,14 14,22 7,18" fill="#10B981" fill-opacity="0.28"/><polygon points="21,10 14,14 14,22 21,18" fill="#0EA5E9" fill-opacity="0.18"/></svg><span>FRONTIER SIGNAL ATLAS · STAGE EDITION</span></div>    <div class="header-meta">      <span class="gate-badge">claims_allowed: false · draft_awaiting_meaning_review</span>      <span class="slide-num">2 / 9</span>    </div>  </header>  <div class="slide-body">    <h1 class="slide-title">Start From Zero: Why Real Systems Stall or Fail Silently</h1>        <ul class="slide-bullets"><li>Modern AI chips multiply 1,000 numbers per nanosecond, while main memory wires deliver only 10 numbers per nanosecond.</li><li>Adding 1,000 chips stalls whenever even 10% of the job runs serially on one machine.</li><li>Over real networks, a lost reply looks identical to a lost request, so simple retries charge $50 twice.</li><li>Live models never throw crash errors when input units shift or rare subgroup scores drop to 50%.</li><li>Reliable production AI uses tiled on-chip blocks, overlapped cable traffic, majority-vote logs, and shared live checks.</li></ul>          </div>  <footer class="slide-footer">    <span>Source: docs/stage/topic-19-distributed_consensus_parallel_silicon_and_production_ai.md</span>    <span class="pin-badge">4 SHA-256 evidence pins</span>  </footer></section><section class="slide" data-index="2" data-notes="Tiling and step fusion do not change the mathematical answer. They stop shipping giant temporary tables back and forth across slow wires by keeping small working tiles inside fast on-chip memory.">  <header class="slide-header">    <div class="brand"><svg width="26" height="26" viewBox="0 0 28 28" fill="none" aria-hidden="true"><polygon points="14,2 25,8.5 25,19.5 14,26 3,19.5 3,8.5" stroke="#0EA5E9" stroke-width="1.6" fill="#0F172A"/><polygon points="14,6 21,10 14,14 7,10" fill="#0EA5E9" fill-opacity="0.35"/><polygon points="7,10 14,14 14,22 7,18" fill="#10B981" fill-opacity="0.28"/><polygon points="21,10 14,14 14,22 21,18" fill="#0EA5E9" fill-opacity="0.18"/></svg><span>FRONTIER SIGNAL ATLAS · STAGE EDITION</span></div>    <div class="header-meta">      <span class="gate-badge">claims_allowed: false · draft_awaiting_meaning_review</span>      <span class="slide-num">3 / 9</span>    </div>  </header>  <div class="slide-body">    <h1 class="slide-title">1. Reusing Fast On-Chip Memory Without Rewriting Math</h1>    <p class="slide-subtitle">IO-Aware Kernels, Cache Tiling &amp; Operator Fusion at the Roofline</p>    <ul class="slide-bullets"><li><strong>Problem:</strong> Writing huge intermediate score tables back to slow main chip memory leaves fast math units sitting idle.</li><li><strong>What Changes:</strong> Combine chained math steps and slice matrix and attention work into small tiles held inside fast on-chip memory.</li><li><strong>Concrete Math:</strong> A chip doing 1,000 math ops per nanosecond stalls on 10-number-per-nanosecond wires; 64 × 64 tiles reuse loaded blocks 16 to 32 times.</li><li><strong>Why It Works:</strong> Reusing each loaded block inside fast on-chip memory cuts slow wire traffic 16x to 32x with identical numbers.</li><li><strong>Hard Limit:</strong> <code>waiting_or_movement</code> (<code>deploying</code>) — chip calculator speed has far outpaced main memory wire speed.</li><li><strong>Disproof Test:</strong> If a combined tile exceeds on-chip memory capacity, values spill back to slow main memory and erase the speedup.</li><li><strong>Evidence Pin:</strong> <code>stanford-cs336-lm-from-scratch-concepts-research</code> · <code>sha256: d1dae4cc4f0a1a77a310b8c1bd6711b400a49365427e2768ad252658fbe6a290</code></li></ul>        <div class="visual-cue"><span class="cue-tag">2.5D VISUAL CUE</span><span>2.5D Isometric Cutaway — Slow Main Memory Bank Feeding Compact 64x64 Tiled Blocks Directly Inside Fast On-Chip Memory.</span></div>  </div>  <footer class="slide-footer">    <span>Source: docs/stage/topic-19-distributed_consensus_parallel_silicon_and_production_ai.md</span>    <span class="pin-badge">4 SHA-256 evidence pins</span>  </footer></section><section class="slide" data-index="3" data-notes="Scaling a cluster is a geometry and waiting problem. Keep serial setup tiny, split duplicate state across chips, and overlap cable traffic with math so expensive chips do not wait idly on switches.">  <header class="slide-header">    <div class="brand"><svg width="26" height="26" viewBox="0 0 28 28" fill="none" aria-hidden="true"><polygon points="14,2 25,8.5 25,19.5 14,26 3,19.5 3,8.5" stroke="#0EA5E9" stroke-width="1.6" fill="#0F172A"/><polygon points="14,6 21,10 14,14 7,10" fill="#0EA5E9" fill-opacity="0.35"/><polygon points="7,10 14,14 14,22 7,18" fill="#10B981" fill-opacity="0.28"/><polygon points="21,10 14,14 14,22 21,18" fill="#0EA5E9" fill-opacity="0.18"/></svg><span>FRONTIER SIGNAL ATLAS · STAGE EDITION</span></div>    <div class="header-meta">      <span class="gate-badge">claims_allowed: false · draft_awaiting_meaning_review</span>      <span class="slide-num">4 / 9</span>    </div>  </header>  <div class="slide-body">    <h1 class="slide-title">2. Why Adding 1,000 Chips Hits a Hard Ceiling</h1>    <p class="slide-subtitle">Sharded State Parallelism, Amdahl Ceilings &amp; Surface-to-Volume Locality</p>    <ul class="slide-bullets"><li><strong>Problem:</strong> Duplicating training state fills each chip&#x27;s memory, while serial setup steps and slow cross-server cables stall large clusters.</li><li><strong>What Changes:</strong> Split stored training tables across chips, overlap cable transfers with local math, and shrink cross-server boundary traffic.</li><li><strong>Concrete Math:</strong> With 10% serial work, 1,000 chips cut time from 1.00 to 0.10 + 0.90/1000 = 0.1009 (under 10x speedup). Overlapping 4 ms transfer with 5 ms math hides network wait.</li><li><strong>Why It Works:</strong> Splitting tables across 8 chips cuts duplicate memory 8x, and overlapping transfers keeps calculators busy during exchanges.</li><li><strong>Hard Limit:</strong> <code>waiting_or_movement</code> (<code>deploying</code>) — any serial fraction or slow sync barrier caps cluster speed at every scale.</li><li><strong>Disproof Test:</strong> If cross-server wire speed falls below the transfer-to-math ratio, overlapping fails and every chip stalls waiting on packets.</li><li><strong>Evidence Pin:</strong> <code>stanford-cs149-parallel-computing-concepts-research</code> · <code>sha256: a0ef5e5f89b62b99efd8c82937057e2e17ba85d5639355729a5501f5bfec4d17</code></li></ul>        <div class="visual-cue"><span class="cue-tag">2.5D VISUAL CUE</span><span>2.5D Isometric Cutaway — Multi-Server Chip Grid Overlapping 5 ms Local Math Blocks With 4 ms Cross-Server Packets.</span></div>  </div>  <footer class="slide-footer">    <span>Source: docs/stage/topic-19-distributed_consensus_parallel_silicon_and_production_ai.md</span>    <span class="pin-badge">4 SHA-256 evidence pins</span>  </footer></section><section class="slide" data-index="4" data-notes="Network ambiguity is an information limit. Without durable request IDs and majority-vote replication, automated agents double-book orders or split state across disconnected servers whenever a packet drops.">  <header class="slide-header">    <div class="brand"><svg width="26" height="26" viewBox="0 0 28 28" fill="none" aria-hidden="true"><polygon points="14,2 25,8.5 25,19.5 14,26 3,19.5 3,8.5" stroke="#0EA5E9" stroke-width="1.6" fill="#0F172A"/><polygon points="14,6 21,10 14,14 7,10" fill="#0EA5E9" fill-opacity="0.35"/><polygon points="7,10 14,14 14,22 7,18" fill="#10B981" fill-opacity="0.28"/><polygon points="21,10 14,14 14,22 21,18" fill="#0EA5E9" fill-opacity="0.18"/></svg><span>FRONTIER SIGNAL ATLAS · STAGE EDITION</span></div>    <div class="header-meta">      <span class="gate-badge">claims_allowed: false · draft_awaiting_meaning_review</span>      <span class="slide-num">5 / 9</span>    </div>  </header>  <div class="slide-body">    <h1 class="slide-title">3. Stopping Double Charges &amp; Split-Brain Servers</h1>    <p class="slide-subtitle">Quorum Consensus, Idempotency Keys &amp; Linearizable Agent State</p>    <ul class="slide-bullets"><li><strong>Problem:</strong> Because a dropped reply looks identical to a dropped request, simple retry loops run payments and tool calls twice.</li><li><strong>What Changes:</strong> Attach a unique request ID to every action and commit shared state through a strict majority-vote server log.</li><li><strong>Concrete Math:</strong> In a 5-server cluster, two 3-server majorities share at least 3 + 3 - 5 = 1 server, blocking rival leaders. Tag <code>pay-9041</code> returns the saved $50 receipt instead of charging $100.</li><li><strong>Why It Works:</strong> Stored request IDs return cached receipts on retries, and overlapping majorities make conflicting leaders mathematically impossible.</li><li><strong>Hard Limit:</strong> <code>information</code> (<code>inflecting</code>) — over real networks, a cut cable looks identical to a dead server.</li><li><strong>Disproof Test:</strong> If a server erases its saved request-ID table after a reboot before clients stop retrying, duplicate charges still execute.</li><li><strong>Evidence Pin:</strong> <code>mit-65840-distributed-systems-concepts-research</code> · <code>sha256: 311e8eda33b8d503a6f8b1353175e097ce853729184398e6a421452d1544ff1b</code></li></ul>        <div class="visual-cue"><span class="cue-tag">2.5D VISUAL CUE</span><span>2.5D Isometric Cutaway — Retried Tool Call Matched by Request-ID Table Inside a Three-of-Five Majority-Vote Log.</span></div>  </div>  <footer class="slide-footer">    <span>Source: docs/stage/topic-19-distributed_consensus_parallel_silicon_and_production_ai.md</span>    <span class="pin-badge">4 SHA-256 evidence pins</span>  </footer></section><section class="slide" data-index="5" data-notes="Overall averages hide broken subgroups, and live serving pipelines drift quietly away from training scripts. Shared transforms, sliced release gates, and 5% randomized holdouts catch silent failures before they compound.">  <header class="slide-header">    <div class="brand"><svg width="26" height="26" viewBox="0 0 28 28" fill="none" aria-hidden="true"><polygon points="14,2 25,8.5 25,19.5 14,26 3,19.5 3,8.5" stroke="#0EA5E9" stroke-width="1.6" fill="#0F172A"/><polygon points="14,6 21,10 14,14 7,10" fill="#0EA5E9" fill-opacity="0.35"/><polygon points="7,10 14,14 14,22 7,18" fill="#10B981" fill-opacity="0.28"/><polygon points="21,10 14,14 14,22 21,18" fill="#0EA5E9" fill-opacity="0.18"/></svg><span>FRONTIER SIGNAL ATLAS · STAGE EDITION</span></div>    <div class="header-meta">      <span class="gate-badge">claims_allowed: false · draft_awaiting_meaning_review</span>      <span class="slide-num">6 / 9</span>    </div>  </header>  <div class="slide-body">    <h1 class="slide-title">4. Catching Silent Production Failures Before Users Do</h1>    <p class="slide-subtitle">Production AI Assurance: Feature Parity, Sliced Evals &amp; Exploration Loops</p>    <ul class="slide-bullets"><li><strong>Problem:</strong> Models scoring high in offline tests fail silently in live traffic when input units shift or rare subgroups collapse.</li><li><strong>What Changes:</strong> Share one transform codebase for training and live serving, gate releases on subgroup slices, add hard output checks, and keep 5% randomized holdouts.</li><li><strong>Concrete Math:</strong> Scoring 96% on 950 common cases and 50% on 50 rare cases averages (912 + 25) / 1,000 = 93.7%, hiding a 50% subgroup failure.</li><li><strong>Why It Works:</strong> Shared code stops unit skew, sliced gates expose minority drops, and 5% holdouts measure outcomes on rejected choices.</li><li><strong>Hard Limit:</strong> <code>feedback_or_delay</code> (<code>deploying</code>) — statistical programs never throw crash errors; they emit confident wrong outputs until audited.</li><li><strong>Disproof Test:</strong> Replaying live logged inputs through the offline training pipeline immediately exposes skew whenever any transformed column disagrees.</li><li><strong>Evidence Pin:</strong> <code>cmu-mlip-ai-engineering-concepts-research</code> · <code>sha256: a5030de55604d54dbd5846c6649f75e26578ad81d2ef87a35bd31b6646217de5</code></li></ul>        <div class="visual-cue"><span class="cue-tag">2.5D VISUAL CUE</span><span>2.5D Isometric Cutaway — Shared Transform Pipeline Feeding Subgroup Gate Checks and a 5% Exploration Audit Lane.</span></div>  </div>  <footer class="slide-footer">    <span>Source: docs/stage/topic-19-distributed_consensus_parallel_silicon_and_production_ai.md</span>    <span class="pin-badge">4 SHA-256 evidence pins</span>  </footer></section><section class="slide" data-index="6" data-notes="Over the next three to five years, compilers automate tiled on-chip math, shifting the main reliability burden onto distributed agent state and live monitoring. Any production agent handling money or inventory must survive dropped packets and silent input unit shifts.">  <header class="slide-header">    <div class="brand"><svg width="26" height="26" viewBox="0 0 28 28" fill="none" aria-hidden="true"><polygon points="14,2 25,8.5 25,19.5 14,26 3,19.5 3,8.5" stroke="#0EA5E9" stroke-width="1.6" fill="#0F172A"/><polygon points="14,6 21,10 14,14 7,10" fill="#0EA5E9" fill-opacity="0.35"/><polygon points="7,10 14,14 14,22 7,18" fill="#10B981" fill-opacity="0.28"/><polygon points="21,10 14,14 14,22 21,18" fill="#0EA5E9" fill-opacity="0.18"/></svg><span>FRONTIER SIGNAL ATLAS · STAGE EDITION</span></div>    <div class="header-meta">      <span class="gate-badge">claims_allowed: false · draft_awaiting_meaning_review</span>      <span class="slide-num">7 / 9</span>    </div>  </header>  <div class="slide-body">    <h1 class="slide-title">Next 3–5 Year Horizon: Where the Field Is Headed</h1>        <ul class="slide-bullets"><li><strong>Milestones:</strong> Compilers auto-generate tiled on-chip math loops, while durable request IDs and majority-vote state logs become standard inside production agent platforms.</li><li><strong>Walls That Move Next:</strong> Automated tiling eases memory-wire stalls (<code>waiting_or_movement</code>), while network ambiguity (<code>information</code>) and silent production skew (<code>feedback_or_delay</code>) remain permanent engineering walls.</li><li><strong>Concrete Math:</strong> Suppose 1% of 100,000 daily agent payments retry over flaky links. Durable request IDs block 1,000 duplicate $50 charges ($50,000 daily error).</li><li><strong>What Settles the Debate:</strong> Run live fault-injection drills that drop packets, kill 2 of 5 servers, and shift input units while measuring zero double-charges and flat subgroup scores.</li><li><strong>What Stalls:</strong> Multi-agent tools built on stateless retry loops without request IDs, and teams monitoring only single overall averages instead of rare-group slices.</li></ul>        <div class="visual-cue"><span class="cue-tag">2.5D VISUAL CUE</span><span>2.5D Isometric Cutaway — Five-Server Majority-Vote Log Blocking 1,000 Duplicate $50 Retries During a Simulated Network Cut.</span></div>  </div>  <footer class="slide-footer">    <span>Source: docs/stage/topic-19-distributed_consensus_parallel_silicon_and_production_ai.md</span>    <span class="pin-badge">4 SHA-256 evidence pins</span>  </footer></section><section class="slide" data-index="7" data-notes="Buyers do not pay extra for raw retry scripts. They pay for durable action ledgers that prevent double charges and shared transform pipelines with sliced release gates that catch silent unit skew before revenue disappears.">  <header class="slide-header">    <div class="brand"><svg width="26" height="26" viewBox="0 0 28 28" fill="none" aria-hidden="true"><polygon points="14,2 25,8.5 25,19.5 14,26 3,19.5 3,8.5" stroke="#0EA5E9" stroke-width="1.6" fill="#0F172A"/><polygon points="14,6 21,10 14,14 7,10" fill="#0EA5E9" fill-opacity="0.35"/><polygon points="7,10 14,14 14,22 7,18" fill="#10B981" fill-opacity="0.28"/><polygon points="21,10 14,14 14,22 21,18" fill="#0EA5E9" fill-opacity="0.18"/></svg><span>FRONTIER SIGNAL ATLAS · STAGE EDITION</span></div>    <div class="header-meta">      <span class="gate-badge">claims_allowed: false · draft_awaiting_meaning_review</span>      <span class="slide-num">8 / 9</span>    </div>  </header>  <div class="slide-body">    <h1 class="slide-title">Commercial &amp; Product Opportunities</h1>        <ul class="slide-bullets"><li><strong>Who Pays:</strong> Payment processors, cloud infrastructure teams, e-commerce platforms, banks, and software companies running high-volume live AI services.</li><li><strong>Plain Unit Economics:</strong> Suppose silent unit skew breaks 5% of orders on a $20,000,000 monthly checkout pipeline ($1,000,000 lost). A $60,000 shared-transform and slice-gate stack pays back in 2 days.</li><li><strong>Where Durable Value Sits:</strong> Basic retry wrappers and simple dashboards are free and open. Durable value sits in durable-execution agent runtimes, shared train-serve pipelines, and automated subgroup release gates.</li><li><strong>Build vs. Buy:</strong> Most product teams should buy durable request-ID ledgers and sliced release-gate tools, while owning their own business-critical subgroup definitions internally.</li><li><strong>Concrete Product Wedges:</strong> Durable majority-vote agent action ledgers, automated training-versus-serving parity checkers, and 5% live randomized holdout monitors.</li></ul>        <div class="visual-cue"><span class="cue-tag">2.5D VISUAL CUE</span><span>2.5D Isometric Cutaway — Shared Train-Serve Pipeline Catching Silent Unit Skew Before a $1,000,000 Monthly Checkout Failure.</span></div>  </div>  <footer class="slide-footer">    <span>Source: docs/stage/topic-19-distributed_consensus_parallel_silicon_and_production_ai.md</span>    <span class="pin-badge">4 SHA-256 evidence pins</span>  </footer></section><section class="slide" data-index="8" data-notes="These four mechanisms define the systems foundation for reliable AI. Live hardware measurements, fault-injection drills, and human meaning review remain mandatory before production sign-off. Thank you.">  <header class="slide-header">    <div class="brand"><svg width="26" height="26" viewBox="0 0 28 28" fill="none" aria-hidden="true"><polygon points="14,2 25,8.5 25,19.5 14,26 3,19.5 3,8.5" stroke="#0EA5E9" stroke-width="1.6" fill="#0F172A"/><polygon points="14,6 21,10 14,14 7,10" fill="#0EA5E9" fill-opacity="0.35"/><polygon points="7,10 14,14 14,22 7,18" fill="#10B981" fill-opacity="0.28"/><polygon points="21,10 14,14 14,22 21,18" fill="#0EA5E9" fill-opacity="0.18"/></svg><span>FRONTIER SIGNAL ATLAS · STAGE EDITION</span></div>    <div class="header-meta">      <span class="gate-badge">claims_allowed: false · draft_awaiting_meaning_review</span>      <span class="slide-num">9 / 9</span>    </div>  </header>  <div class="slide-body">    <h1 class="slide-title">What This Keynote Does Not Show</h1>        <ul class="slide-bullets"><li><strong>No Human-Approved Production Claims (<code>claims_allowed: false</code>):</strong> All four subtopics remain <code>draft_awaiting_meaning_review</code> until human review completes.</li><li><strong>No Live Cluster Telemetry:</strong> Chip speedups, cluster overlap ratios, and majority failover times depend on real hardware wiring and network load.</li><li><strong>No Unpinned Numbers:</strong> Every claim traces to real anchor repositories in Frontier Signal Atlas:</li><li><code>stanford-cs336-lm-from-scratch-concepts-research</code></li><li><code>stanford-cs149-parallel-computing-concepts-research</code></li><li><code>mit-65840-distributed-systems-concepts-research</code></li><li><code>cmu-mlip-ai-engineering-concepts-research</code></li></ul>          </div>  <footer class="slide-footer">    <span>Source: docs/stage/topic-19-distributed_consensus_parallel_silicon_and_production_ai.md</span>    <span class="pin-badge">4 SHA-256 evidence pins</span>  </footer></section>
+    </div>
+    <aside class="notes-drawer" id="notesDrawer" aria-live="polite">
+      <div class="notes-label">Speaker Notes</div>
+      <div id="notesText"></div>
+    </aside>
+  </main>
+  <nav class="controls" aria-label="Slide navigation">
+    <button type="button" id="prevBtn">← Prev</button>
+    <span id="counter" style="font-family:ui-monospace,monospace;font-size:12px;color:#94A3B8;padding:0 6px;">1 / 9</span>
+    <button type="button" id="nextBtn">Next →</button>
+    <button type="button" id="notesBtn">Notes (N)</button>
+    <button type="button" onclick="window.print()">Print 16:9 PDF</button>
+  </nav>
+  <script>
+    (function() {
+      const slides = Array.from(document.querySelectorAll('.slide'));
+      const counter = document.getElementById('counter');
+      const fill = document.getElementById('progressFill');
+      const notesDrawer = document.getElementById('notesDrawer');
+      const notesText = document.getElementById('notesText');
+      let idx = 0;
+      let touchStartX = null;
+
+      function show(nextIdx) {
+        idx = Math.max(0, Math.min(slides.length - 1, nextIdx));
+        slides.forEach((s, i) => s.classList.toggle('active', i === idx));
+        counter.textContent = (idx + 1) + ' / ' + slides.length;
+        fill.style.width = (((idx + 1) / Math.max(1, slides.length)) * 100) + '%';
+        notesText.textContent = slides[idx]?.getAttribute('data-notes') || '';
+      }
+
+      document.getElementById('prevBtn').addEventListener('click', () => show(idx - 1));
+      document.getElementById('nextBtn').addEventListener('click', () => show(idx + 1));
+      document.getElementById('notesBtn').addEventListener('click', () => notesDrawer.classList.toggle('open'));
+
+      document.addEventListener('keydown', (e) => {
+        if (e.key === 'ArrowRight' || e.key === ' ') { e.preventDefault(); show(idx + 1); }
+        else if (e.key === 'ArrowLeft') { e.preventDefault(); show(idx - 1); }
+        else if (e.key === 'Home') { e.preventDefault(); show(0); }
+        else if (e.key === 'End') { e.preventDefault(); show(slides.length - 1); }
+        else if (e.key.toLowerCase() === 'n') { notesDrawer.classList.toggle('open'); }
+      });
+
+      const stage = document.getElementById('stage');
+      stage.addEventListener('touchstart', (e) => { touchStartX = e.changedTouches[0].clientX; }, { passive: true });
+      stage.addEventListener('touchend', (e) => {
+        if (touchStartX === null) return;
+        const dx = e.changedTouches[0].clientX - touchStartX;
+        if (Math.abs(dx) > 40) show(dx < 0 ? idx + 1 : idx - 1);
+        touchStartX = null;
+      }, { passive: true });
+
+      show(0);
+    })();
+  </script>
+</body>
+</html>

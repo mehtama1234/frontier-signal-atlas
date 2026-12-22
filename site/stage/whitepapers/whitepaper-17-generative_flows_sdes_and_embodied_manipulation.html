@@ -1,0 +1,204 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Flow Matching, SDEs &amp; Contact-Rich Embodied Robotics — Frontier Signal Atlas Whitepaper</title>
+  <meta name="description" content="A Zero-Background, First-Principles Executive Whitepaper (Stage Edition)" />
+  <meta property="og:type" content="article" />
+  <meta property="og:title" content="Flow Matching, SDEs &amp; Contact-Rich Embodied Robotics" />
+  <meta property="og:description" content="A Zero-Background, First-Principles Executive Whitepaper (Stage Edition)" />
+  <meta property="og:site_name" content="Frontier Signal Atlas" />
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:title" content="Flow Matching, SDEs &amp; Contact-Rich Embodied Robotics" />
+  <meta name="twitter:description" content="A Zero-Background, First-Principles Executive Whitepaper (Stage Edition)" />
+  <style>
+    :root {
+      --canvas: #0B1020;
+      --surface: #11182C;
+      --ink: #F8FAFC;
+      --body-ink: #E2E8F0;
+      --muted: #94A3B8;
+      --cyan: #0EA5E9;
+      --emerald: #10B981;
+      --amber: #F59E0B;
+      --border: rgba(148,163,184,0.22);
+    }
+    * { box-sizing: border-box; }
+    html { scroll-behavior: smooth; }
+    body {
+      margin: 0;
+      background: var(--canvas);
+      color: var(--body-ink);
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Inter, Roboto, Helvetica, Arial, sans-serif;
+      line-height: 1.68;
+    }
+    .read-progress {
+      position: fixed; top: 0; left: 0; right: 0; height: 3px;
+      background: rgba(148,163,184,0.16); z-index: 40;
+    }
+    .read-progress-bar {
+      height: 100%; width: 0%;
+      background: linear-gradient(90deg, var(--cyan), var(--emerald));
+    }
+    .hero {
+      border-bottom: 1px solid var(--border);
+      background: radial-gradient(circle at 86% 18%, rgba(14,165,233,0.18), transparent 45%), var(--surface);
+      padding: 40px 24px 32px;
+    }
+    .hero-inner { max-width: 1120px; margin: 0 auto; }
+    .brand-row {
+      display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: 12px;
+      margin-bottom: 18px;
+    }
+    .brand {
+      display: flex; align-items: center; gap: 10px;
+      font-size: 11px; font-weight: 700; letter-spacing: 0.12em; color: var(--cyan); text-transform: uppercase;
+    }
+    .hero-actions { display: flex; gap: 8px; flex-wrap: wrap; align-items: center; }
+    .gate-badge {
+      font-family: ui-monospace, monospace; font-size: 11px; padding: 4px 10px; border-radius: 999px;
+      background: rgba(245,158,11,0.14); border: 1px solid rgba(245,158,11,0.45); color: #FCD34D;
+    }
+    .print-btn {
+      background: var(--cyan); color: #04131E; border: none; border-radius: 8px;
+      padding: 6px 13px; font-size: 12px; font-weight: 700; cursor: pointer;
+    }
+    .hero h1 {
+      margin: 0 0 8px; font-size: clamp(28px, 3.6vw, 44px); line-height: 1.12; color: var(--ink);
+      letter-spacing: -0.02em;
+    }
+    .hero-sub { margin: 0 0 14px; font-size: 17px; color: #BAE6FD; }
+    .hero-meta {
+      display: flex; flex-wrap: wrap; gap: 16px;
+      font-family: ui-monospace, monospace; font-size: 12px; color: var(--muted);
+    }
+    .layout {
+      max-width: 1120px; margin: 0 auto; padding: 32px 24px 72px;
+      display: grid; grid-template-columns: 240px minmax(0, 1fr); gap: 36px; align-items: start;
+    }
+    .toc {
+      position: sticky; top: 24px;
+      background: var(--surface); border: 1px solid var(--border); border-radius: 12px; padding: 16px;
+    }
+    .toc-title {
+      font-size: 11px; text-transform: uppercase; letter-spacing: 0.1em; color: var(--cyan);
+      font-weight: 700; margin: 0 0 10px;
+    }
+    .toc ul { list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; gap: 8px; }
+    .toc a { color: var(--muted); text-decoration: none; font-size: 13px; line-height: 1.35; display: block; }
+    .toc a:hover { color: var(--ink); }
+    .content { min-width: 0; display: flex; flex-direction: column; gap: 28px; }
+    .wp-section {
+      background: var(--surface); border: 1px solid var(--border); border-radius: 12px; padding: 24px 28px;
+    }
+    .sec-head-row {
+      display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 10px;
+      border-bottom: 1px solid var(--border); padding-bottom: 10px; margin-bottom: 14px;
+    }
+    .wp-section h2 { margin: 0; font-size: 22px; color: var(--ink); }
+    .wp-sub { margin-top: 18px; padding-top: 14px; border-top: 1px dashed var(--border); }
+    .wp-sub h3 { margin: 0 0 10px; font-size: 17px; color: #7DD3FC; }
+    .sec-pills { display: flex; gap: 6px; }
+    .pill {
+      font-size: 11px; font-weight: 700; padding: 2px 8px; border-radius: 999px;
+      font-family: ui-monospace, monospace;
+    }
+    .pill-cyan { background: rgba(14,165,233,0.16); color: #7DD3FC; border: 1px solid rgba(14,165,233,0.4); }
+    .pill-emerald { background: rgba(16,185,129,0.16); color: #6EE7B7; border: 1px solid rgba(16,185,129,0.4); }
+    .sd-list, .sd-olist { padding-left: 22px; margin: 10px 0; }
+    .sd-list li, .sd-olist li { margin-bottom: 8px; }
+    .sd-quote {
+      margin: 12px 0; padding: 12px 16px; border-left: 3px solid var(--cyan);
+      background: rgba(14,165,233,0.08); border-radius: 0 8px 8px 0;
+    }
+    .sd-table-wrap { overflow-x: auto; margin: 14px 0; }
+    .sd-table { width: 100%; border-collapse: collapse; font-size: 14px; }
+    .sd-table th, .sd-table td { padding: 8px 10px; border-bottom: 1px solid var(--border); text-align: left; }
+    .sd-table th { color: var(--cyan); font-size: 11px; text-transform: uppercase; letter-spacing: 0.06em; }
+    code {
+      font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+      font-size: 0.88em; background: rgba(14,165,233,0.12);
+      border: 1px solid rgba(14,165,233,0.25); padding: 1px 5px; border-radius: 4px; color: #7DD3FC;
+    }
+    .pin-list { list-style: none; padding: 0; margin: 0; display: flex; flex-direction: column; gap: 6px; }
+    @media (max-width: 840px) {
+      .layout { grid-template-columns: 1fr; }
+      .toc { position: static; }
+    }
+    @media print {
+      @page { size: Letter portrait; margin: 0.55in; }
+      body { background: #FFFFFF; color: #0F172A; font-size: 11pt; }
+      .read-progress, .toc, .print-btn { display: none !important; }
+      .hero { background: #F8FAFC; color: #0F172A; border-bottom: 2px solid #0B1020; padding: 16px 0; }
+      .hero h1 { color: #0B1020; }
+      .hero-sub { color: #334155; }
+      .layout { display: block; padding: 16px 0; }
+      .wp-section { background: #FFFFFF; border: 1px solid #CBD5E1; break-inside: avoid-page; margin-bottom: 14px; }
+      .wp-section h2, .wp-sub h3 { color: #0B1020; }
+      code { background: #F1F5F9; color: #0F172A; border-color: #CBD5E1; }
+    }
+  </style>
+</head>
+<body>
+  <div class="read-progress"><div class="read-progress-bar" id="readBar"></div></div>
+  <header class="hero">
+    <div class="hero-inner">
+      <div class="brand-row">
+        <div class="brand"><svg width="26" height="26" viewBox="0 0 28 28" fill="none" aria-hidden="true"><polygon points="14,2 25,8.5 25,19.5 14,26 3,19.5 3,8.5" stroke="#0EA5E9" stroke-width="1.6" fill="#0F172A"/><polygon points="14,6 21,10 14,14 7,10" fill="#0EA5E9" fill-opacity="0.35"/><polygon points="7,10 14,14 14,22 7,18" fill="#10B981" fill-opacity="0.28"/><polygon points="21,10 14,14 14,22 21,18" fill="#0EA5E9" fill-opacity="0.18"/></svg><span>FRONTIER SIGNAL ATLAS · STAGE WHITEPAPER</span></div>
+        <div class="hero-actions">
+          <span class="gate-badge">claims_allowed: false · draft_awaiting_meaning_review</span>
+          <button type="button" class="print-btn" onclick="window.print()">Print / Save PDF</button>
+        </div>
+      </div>
+      <h1>Flow Matching, SDEs &amp; Contact-Rich Embodied Robotics</h1>
+      <p class="hero-sub">A Zero-Background, First-Principles Executive Whitepaper (Stage Edition)</p>
+      <div class="hero-meta">
+        <span>Source: docs/stage/whitepaper-17-generative_flows_sdes_and_embodied_manipulation.md</span>
+        <span>Words: 1660</span>
+        <span>Primary Limit: boundary_constraint</span>
+        <span>SHA-256 Pins: 4</span>
+      </div>
+    </div>
+  </header>
+  <div class="layout">
+    <aside class="toc" aria-label="Table of contents">
+      <div class="toc-title">Chapters</div>
+      <ul><li><a href="#1-start-from-zero">1. Start From Zero</a></li><li><a href="#2-deep-first-principles-analysis">2. Deep First-Principles Analysis</a></li><li><a href="#3-next-3-5-year-horizon">3. Next 3–5 Year Horizon</a></li><li><a href="#4-commercial-product-opportunities">4. Commercial &amp; Product Opportunities</a></li><li><a href="#5-what-this-whitepaper-does-not-show">5. What This Whitepaper Does Not Show</a></li><li><a href="#evidence-pins">SHA-256 Evidence Pins</a></li></ul>
+    </aside>
+    <main class="content">
+      <section class="wp-section" id="1-start-from-zero">  <div class="sec-head-row"><h2>1. Start From Zero</h2><div class="sec-pills"></div></div>  <p>A generative program builds a new image, video, or robot plan by starting from random numbers and nudging them step by step. Each step runs the full network on a computer chip. When a program needs 100 steps to produce one result, it runs slowly and burns heavy chip time.</p>
+<p>When those same programs control physical robots, two harder physical realities appear immediately:</p>
+<ol class="sd-olist"><li><strong>Multiple Valid Paths:</strong> A robot arm moving around a post can go left (-10 cm) or go right (+10 cm). Averaging those two valid choices gives 0 cm, aiming straight into the post.</li><li><strong>Hard Contact and Weak Motors:</strong> Cameras always carry millimeter measurement errors, and robot motors have strict torque limits. Stiff position commands turn tiny camera errors into jammed parts, while static brute-force control stalls weak motors.</li></ol>
+<p>Modern generative robotics addresses these walls by straightening generation paths, sampling full movement plans, capping contact forces, and cooperating with natural momentum.</p>  </section><section class="wp-section" id="2-deep-first-principles-analysis">  <div class="sec-head-row"><h2>2. Deep First-Principles Analysis</h2><div class="sec-pills"></div></div>    <div class="wp-sub" id="2-1-straight-optimal-transport-flows-few-step-generative-sampling">  <h3>2.1 Straight Optimal-Transport Flows &amp; Few-Step Generative Sampling</h3>  <p><strong>Why It Is a Problem:</strong> Early generators moved random noise toward a final image along sharply curved, jagged paths. Because the direction kept bending at every point, the solver had to take 50 to 100 tiny steps to stay on track. Every extra step multiplied waiting time and chip cost per frame.</p>
+<p><strong>What Physically Changes &amp; Why It Works:</strong> Training replaces curved noisy schedules with straight velocity lines run inside compact number grids. Consider moving from point 0 to point 100. Along a straight line, 4 steady steps of +25 land cleanly on 100 (0, 25, 50, 75, 100). Along a curving path that turns constantly, a solver must take 50 tiny steps of size 2 to avoid missing the mark. Because velocity stays nearly constant on straight paths, coarse steps introduce very little drift and cut required chip passes from 50 to 100 down to 4 to 15.</p>
+<p><strong>Hard Limit:</strong> <code>waiting_or_movement</code>. Each sequential solver step forces a full pass of stored numbers across chip memory wires before the next step can begin.</p>
+<p><strong>What Proves It Wrong:</strong> This explanation fails if a 4-step straight-path solver produces higher endpoint error than a 50-step curved schedule on non-crossing paths. Where many training paths still cross each other, the averaged direction bends, so dropping to a single step still drifts without extra straightening.</p>
+<p><strong>Pinned Source:</strong> <code>mit-6s184-flow-matching-diffusion-concepts-research</code> (<code>analysis/why-ladder/straight-paths-vs-curved-trajectories.json</code>) | SHA-256: <code>195b38f24488405dff439f37277e067dd61f64993118aa76a3165a0f8a2375aa</code></p></div><div class="wp-sub" id="2-2-multimodal-action-chunk-policies-for-dexterous-manipulation">  <h3>2.2 Multimodal Action-Chunk Policies for Dexterous Manipulation</h3>  <p><strong>Why It Is a Problem:</strong> Human operators solve physical tasks in multiple valid ways, such as steering left or right around a barrier. A standard predictor trained to output one average move per frame blends those distinct choices into a single middle action. In physical space, the average of going left (-10 cm) and going right (+10 cm) is 0 cm, colliding directly with the barrier.</p>
+<p><strong>What Physically Changes &amp; Why It Works:</strong> Modern robot controllers generate multi-step movement plans from a learned distribution instead of outputting one mean command per frame. On each cycle, the program draws one complete 8-step sequence from the learned choices. The robot commits cleanly to either the -10 cm left route or the +10 cm right route without blending incompatible demonstrations.</p>
+<p><strong>Hard Limit:</strong> <code>information</code>. Collapsing a multi-peak choice distribution into one arithmetic average destroys the separation between valid physical routes.</p>
+<p><strong>What Proves It Wrong:</strong> This mechanism fails if plain squared-error averaging matches multi-choice plan sampling on a branching two-way obstacle task. Conversely, if a task only ever has one single rail path, predicting the plain average reacts faster with no loss of quality.</p>
+<p><strong>Pinned Source:</strong> <code>mit-64210-robotic-manipulation-concepts-research</code> (<code>analysis/why-ladder/diffusion-policy-multimodal-actions.json</code>) | SHA-256: <code>fee30753503fab686f4fbe82b9e0e6f365fbfebe5236aeeb893a258a3e3b653e</code></p></div><div class="wp-sub" id="2-3-impedance-compliance-friction-cone-force-closure-under-contact">  <h3>2.3 Impedance Compliance &amp; Friction-Cone Force Closure Under Contact</h3>  <p><strong>Why It Is a Problem:</strong> Robot cameras and joint sensors always carry small millimeter errors. When a stiff controller tries to force a metal hand into an exact coordinate sitting 2 mm (0.002 m) inside a solid table, motor torque spikes immediately. At a stiff setting of 50,000 N/m, that 0.002 m error generates 50,000 × 0.002 = 100 N of jamming force, snapping parts or ejecting tapered objects.</p>
+<p><strong>What Physically Changes &amp; Why It Works:</strong> Low-level manipulation controllers command a programmable soft spring-damper force law paired with opposing grip friction checks. Lowering stiffness to 500 N/m caps peak contact force under the same 0.002 m error to 500 × 0.002 = 1 N, a 100x drop. Checking opposing surface friction angles ensures inward squeeze forces point inside the friction limit so parts do not pop out.</p>
+<p><strong>Hard Limit:</strong> <code>boundary_constraint</code>. Solid surfaces impose hard physical walls where tiny position errors cannot be absorbed by stiff tracking.</p>
+<p><strong>What Proves It Wrong:</strong> This explanation fails if raising stiff position gain lowers jamming force under 2 mm alignment error, or if squeezing an oiled tapered object outside its friction angle stops slipping. In open air far from solid surfaces, stiff position tracking moves faster without contact spikes.</p>
+<p><strong>Pinned Source:</strong> <code>mit-64210-robotic-manipulation-concepts-research</code> (<code>analysis/why-ladder/impedance-control-vs-stiff-position.json</code>) | SHA-256: <code>4fa9bb3d84857f682f90c0d29b0158e38cacc0413f60a8ca7d2196d82b4b1c59</code></p></div><div class="wp-sub" id="2-4-underactuated-energy-shaping-lyapunov-roas-direct-collocation">  <h3>2.4 Underactuated Energy Shaping, Lyapunov ROAs &amp; Direct Collocation</h3>  <p><strong>Why It Is a Problem:</strong> Agile robots have strict motor torque and battery limits, so they cannot overpower gravity statically. If gravity pulls a pendulum down with 10 N·m of torque and the motor only delivers 4 N·m, a direct lift stalls immediately. Planning long motions by forward guessing amplifies tiny early errors exponentially, and random test runs can never prove safety across every push.</p>
+<p><strong>What Physically Changes &amp; Why It Works:</strong> Control engineers pump energy into the robot&#x27;s natural swing instead of fighting gravity statically. Applying 4 N·m in rhythm over 3 swings adds 4 + 4 + 4 = 12 N·m of swing energy to reach the top. Engineers optimize all 100 path points simultaneously to stop step-by-step drift, and compute smooth energy-bowl bounds to prove recovery across infinitely many disturbed starting states at once.</p>
+<p><strong>Hard Limit:</strong> <code>boundary_constraint</code>. Motor torque ceilings and physical stability rims define strict regions beyond which recovery becomes physically impossible.</p>
+<p><strong>What Proves It Wrong:</strong> If real hardware friction or payload mass differs sharply from the equations, the certified safe basin shrinks and real trajectories escape. When a strong gust or heavy load pushes the robot outside the rim where motors max out, the recovery proof no longer holds.</p>
+<p><strong>Pinned Source:</strong> <code>mit-68210-underactuated-robotics-concepts-research</code> (<code>analysis/why-ladder/energy-shaping-pendulum-swingup.json</code>) | SHA-256: <code>f237a3f1559fc0cfac8c6cdbd2d58a0debb975a8222cfbe519ab5e2eae1be6b8</code></p></div></section><section class="wp-section" id="3-next-3-5-year-horizon">  <div class="sec-head-row"><h2>3. Next 3–5 Year Horizon</h2><div class="sec-pills"><span class="pill pill-cyan">3–5 Yr Horizon</span></div></div>  <p>Over the next 3 to 5 years, generative motion planning and physical robotics merge into fast, force-limited workcells that handle messy contact without jamming.</p>
+<ol class="sd-olist"><li><strong>Concrete Engineering Milestones:</strong> Straight 4-step generators will become standard inside real-time media renderers and robot motion planners. Industrial arms will pair multi-step action sampling directly with soft spring-damper force limits and online friction estimation.</li><li><strong>Walls That Move vs. Walls That Hold:</strong> Sequential compute delay (<code>waiting_or_movement</code>) drops sharply as straight paths cut steps from 40 down to 4. Solid-surface contact stiffness, unknown oil or dust friction, and motor torque ceilings (<code>boundary_constraint</code>) stay hard physical walls.</li><li><strong>Measurable Test That Settles the Debate:</strong> Suppose shrinking a robot planner from 40 steps to 4 steps cuts planning delay from 400 milliseconds to 40 milliseconds, supporting 25 live updates per second. A stack proves field readiness only by completing 1,000 continuous real-world insertions under 2 mm camera noise without a single jamming fault.</li><li><strong>What Stalls:</strong> Vision-only robot arms lacking force caps, plain-average action predictors on two-way branching obstacles, and rigid recovery proofs that fail when payload mass shifts.</li></ol>  </section><section class="wp-section" id="4-commercial-product-opportunities">  <div class="sec-head-row"><h2>4. Commercial &amp; Product Opportunities</h2><div class="sec-pills"><span class="pill pill-emerald">Commercial</span></div></div>  <ol class="sd-olist"><li><strong>Who Pays:</strong> Electronics assembly plants, warehouse fulfillment centers, food and medical packaging lines, and interactive design studios needing fast, reliable physical or visual generation.</li><li><strong>Unit Economics in Plain Numbers:</strong> Suppose 1 jammed part halts a factory line for 15 minutes at $400 per minute, costing $6,000 per incident. A soft force-limited gripper module that prevents 10 jams per quarter saves $60,000 against a typical $25,000 hardware upgrade.</li><li><strong>Where Durable Value Sits (Build vs. Buy, Open vs. Proprietary):</strong> Open straight-path model weights are making raw generation cheap. Durable commercial value sits in force-calibrated gripper hardware, private contact-failure datasets, and certified recovery firmware. Manufacturers should buy turnkey compliant workcells and open flow models while retaining private part-handling calibration logs.</li><li><strong>Concrete Product Wedges:</strong></li></ol>
+<ul class="sd-list"><li><strong>Compliant Insertion Workcells:</strong> Turnkey robot wrists combining 4-step action sampling with programmable soft force caps for cable, connector, and peg assembly.</li><li><strong>Certified Recovery Controllers:</strong> Embedded motor firmware that monitors live payload mass and enforces verified energy-bowl stability bounds on legged and wheeled arms.</li><li><strong>Low-Step Media Render Engines:</strong> Real-time 4-step visual and audio generators for interactive product design and industrial simulation.</li></ul>  </section><section class="wp-section" id="5-what-this-whitepaper-does-not-show">  <div class="sec-head-row"><h2>5. What This Whitepaper Does Not Show</h2><div class="sec-pills"></div></div>  <ol class="sd-olist"><li><strong>No Human-Approved Claims Yet (<code>claims_allowed: false</code>):</strong> All four subtopics remain in <code>draft_awaiting_meaning_review</code> status until an independent human reviewer completes Meaning Review.</li><li><strong>No Live Hardware Telemetry:</strong> Force ratios, step reductions, and stability boundaries come from pinned course analyses rather than newly measured laboratory robot runs.</li><li><strong>Pinned Anchor Repositories:</strong> All four sections trace directly to <code>mit-6s184-flow-matching-diffusion-concepts-research</code>, <code>mit-64210-robotic-manipulation-concepts-research</code>, and <code>mit-68210-underactuated-robotics-concepts-research</code>.</li></ol>  </section>
+      <section class="wp-section" id="evidence-pins">  <h2>SHA-256 Evidence Pin Ledger (4)</h2>  <ul class="pin-list"><li><code>195b38f24488405dff439f37277e067dd61f64993118aa76a3165a0f8a2375aa</code></li><li><code>4fa9bb3d84857f682f90c0d29b0158e38cacc0413f60a8ca7d2196d82b4b1c59</code></li><li><code>f237a3f1559fc0cfac8c6cdbd2d58a0debb975a8222cfbe519ab5e2eae1be6b8</code></li><li><code>fee30753503fab686f4fbe82b9e0e6f365fbfebe5236aeeb893a258a3e3b653e</code></li></ul></section>
+    </main>
+  </div>
+  <script>
+    window.addEventListener('scroll', () => {
+      const doc = document.documentElement;
+      const max = Math.max(1, doc.scrollHeight - doc.clientHeight);
+      const pct = Math.min(100, (doc.scrollTop / max) * 100);
+      document.getElementById('readBar').style.width = pct + '%';
+    }, { passive: true });
+  </script>
+</body>
+</html>

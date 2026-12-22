@@ -1,0 +1,337 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>AI Infrastructure, Distributed Training &amp; Inference Serving — Frontier Signal Atlas</title>
+  <meta name="description" content="A Zero-Background, First-Principles Keynote (Topic 13)" />
+  <meta property="og:type" content="article" />
+  <meta property="og:title" content="AI Infrastructure, Distributed Training &amp; Inference Serving" />
+  <meta property="og:description" content="A Zero-Background, First-Principles Keynote (Topic 13)" />
+  <meta property="og:site_name" content="Frontier Signal Atlas" />
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:title" content="AI Infrastructure, Distributed Training &amp; Inference Serving" />
+  <meta name="twitter:description" content="A Zero-Background, First-Principles Keynote (Topic 13)" />
+  <style>
+    :root {
+      --canvas: #0B1020;
+      --surface: #11182C;
+      --surface-alt: #162038;
+      --ink: #F8FAFC;
+      --muted: #94A3B8;
+      --cyan: #0EA5E9;
+      --emerald: #10B981;
+      --amber: #F59E0B;
+      --border: rgba(148, 163, 184, 0.22);
+    }
+    * { box-sizing: border-box; }
+    html, body {
+      margin: 0; padding: 0;
+      background: #060914;
+      color: var(--ink);
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Inter, Roboto, Helvetica, Arial, sans-serif;
+      height: 100%;
+    }
+    .deck-shell {
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      padding: 20px 24px 72px;
+      gap: 14px;
+    }
+    .stage-wrap {
+      width: min(1240px, 96vw);
+      aspect-ratio: 16 / 9;
+      position: relative;
+      border-radius: 14px;
+      overflow: hidden;
+      border: 1px solid var(--border);
+      box-shadow: 0 28px 64px rgba(0,0,0,0.55);
+      background: var(--canvas);
+    }
+    .slide {
+      display: none;
+      width: 100%;
+      height: 100%;
+      padding: 28px 44px 22px;
+      background: radial-gradient(circle at 88% 12%, rgba(14,165,233,0.14), transparent 45%), var(--canvas);
+      flex-direction: column;
+      justify-content: space-between;
+    }
+    .slide.active { display: flex; }
+    .slide.slide-cover {
+      background: radial-gradient(circle at 85% 20%, rgba(14,165,233,0.22), transparent 48%),
+                  radial-gradient(circle at 15% 85%, rgba(16,185,129,0.12), transparent 44%),
+                  var(--canvas);
+    }
+    .slide-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 12px;
+      padding-bottom: 12px;
+      border-bottom: 1px solid var(--border);
+    }
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      font-size: 11px;
+      font-weight: 700;
+      letter-spacing: 0.12em;
+      color: var(--cyan);
+      text-transform: uppercase;
+    }
+    .header-meta { display: flex; align-items: center; gap: 10px; }
+    .gate-badge {
+      font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+      font-size: 11px;
+      padding: 3px 9px;
+      border-radius: 999px;
+      background: rgba(245,158,11,0.14);
+      border: 1px solid rgba(245,158,11,0.45);
+      color: #FCD34D;
+    }
+    .slide-num {
+      font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+      font-size: 12px;
+      color: var(--muted);
+    }
+    .slide-body {
+      flex: 1;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      gap: 14px;
+      padding: 12px 0;
+      overflow: hidden;
+    }
+    .slide-title {
+      margin: 0;
+      font-size: clamp(24px, 2.8vw, 38px);
+      line-height: 1.15;
+      letter-spacing: -0.02em;
+      color: var(--ink);
+    }
+    .slide-cover .slide-title {
+      font-size: clamp(30px, 3.6vw, 48px);
+    }
+    .slide-subtitle {
+      margin: 0;
+      font-size: clamp(15px, 1.5vw, 20px);
+      color: var(--cyan);
+      font-weight: 500;
+    }
+    .slide-bullets {
+      margin: 4px 0 0;
+      padding-left: 22px;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+      font-size: clamp(14px, 1.35vw, 18px);
+      line-height: 1.48;
+      color: #E2E8F0;
+    }
+    .slide-bullets li strong { color: var(--ink); }
+    .slide-bullets code, table code {
+      font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+      font-size: 0.88em;
+      background: rgba(14,165,233,0.12);
+      border: 1px solid rgba(14,165,233,0.28);
+      padding: 1px 5px;
+      border-radius: 4px;
+      color: #7DD3FC;
+    }
+    .table-wrap { overflow-x: auto; }
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 13px;
+    }
+    th, td {
+      padding: 7px 10px;
+      border-bottom: 1px solid var(--border);
+      text-align: left;
+    }
+    th {
+      color: var(--cyan);
+      font-size: 11px;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      background: rgba(14,165,233,0.08);
+    }
+    .visual-cue {
+      margin-top: 6px;
+      padding: 10px 14px;
+      border-radius: 8px;
+      background: rgba(16,185,129,0.10);
+      border: 1px solid rgba(16,185,129,0.35);
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      font-size: 13px;
+      color: #D1FAE5;
+    }
+    .cue-tag {
+      font-family: ui-monospace, monospace;
+      font-size: 10px;
+      font-weight: 700;
+      letter-spacing: 0.08em;
+      padding: 2px 7px;
+      border-radius: 4px;
+      background: rgba(16,185,129,0.22);
+      color: #34D399;
+      white-space: nowrap;
+    }
+    .slide-footer {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+      font-size: 11px;
+      color: var(--muted);
+      padding-top: 10px;
+      border-top: 1px solid var(--border);
+    }
+    .pin-badge { color: var(--emerald); }
+    .progress-track {
+      position: fixed;
+      top: 0; left: 0; right: 0;
+      height: 3px;
+      background: rgba(148,163,184,0.16);
+      z-index: 30;
+    }
+    .progress-fill {
+      height: 100%;
+      background: linear-gradient(90deg, var(--cyan), var(--emerald));
+      width: 0%;
+      transition: width 0.2s ease;
+    }
+    .controls {
+      position: fixed;
+      bottom: 14px;
+      left: 50%;
+      transform: translateX(-50%);
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      background: rgba(11,16,32,0.92);
+      border: 1px solid var(--border);
+      padding: 8px 14px;
+      border-radius: 999px;
+      backdrop-filter: blur(8px);
+      z-index: 30;
+    }
+    .controls button {
+      background: var(--surface-alt);
+      color: var(--ink);
+      border: 1px solid var(--border);
+      border-radius: 999px;
+      padding: 6px 13px;
+      font-size: 12px;
+      font-weight: 600;
+      cursor: pointer;
+    }
+    .controls button:hover { border-color: var(--cyan); color: #7DD3FC; }
+    .notes-drawer {
+      width: min(1240px, 96vw);
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 14px 18px;
+      font-size: 13.5px;
+      line-height: 1.55;
+      color: #CBD5E1;
+      display: none;
+    }
+    .notes-drawer.open { display: block; }
+    .notes-label {
+      font-family: ui-monospace, monospace;
+      font-size: 10px;
+      text-transform: uppercase;
+      letter-spacing: 0.1em;
+      color: var(--cyan);
+      margin-bottom: 4px;
+      font-weight: 700;
+    }
+    @media print {
+      @page { size: 13.333in 7.5in; margin: 0; }
+      html, body { background: var(--canvas) !important; -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+      .progress-track, .controls, .notes-drawer { display: none !important; }
+      .deck-shell { padding: 0; display: block; }
+      .stage-wrap { width: 13.333in; height: auto; aspect-ratio: auto; border: none; border-radius: 0; box-shadow: none; overflow: visible; }
+      .slide {
+        display: flex !important;
+        width: 13.333in;
+        height: 7.5in;
+        page-break-after: always;
+        break-after: page;
+      }
+      .slide:last-child { page-break-after: auto; break-after: auto; }
+    }
+  </style>
+</head>
+<body>
+  <div class="progress-track"><div class="progress-fill" id="progressFill"></div></div>
+  <main class="deck-shell">
+    <div class="stage-wrap" id="stage" data-slug="topic-13-ai_infrastructure_training_and_serving">
+      <section class="slide slide-cover active" data-index="0" data-notes="Welcome to Topic 13 on AI infrastructure, distributed training, and live serving. Today we trace the physical limits inside chips, memory cables, and power racks that govern real AI speed.">  <header class="slide-header">    <div class="brand"><svg width="26" height="26" viewBox="0 0 28 28" fill="none" aria-hidden="true"><polygon points="14,2 25,8.5 25,19.5 14,26 3,19.5 3,8.5" stroke="#0EA5E9" stroke-width="1.6" fill="#0F172A"/><polygon points="14,6 21,10 14,14 7,10" fill="#0EA5E9" fill-opacity="0.35"/><polygon points="7,10 14,14 14,22 7,18" fill="#10B981" fill-opacity="0.28"/><polygon points="21,10 14,14 14,22 21,18" fill="#0EA5E9" fill-opacity="0.18"/></svg><span>FRONTIER SIGNAL ATLAS · STAGE EDITION</span></div>    <div class="header-meta">      <span class="gate-badge">claims_allowed: false · draft_awaiting_meaning_review</span>      <span class="slide-num">1 / 11</span>    </div>  </header>  <div class="slide-body">    <h1 class="slide-title">AI Infrastructure, Distributed Training &amp; Inference Serving</h1>    <p class="slide-subtitle">A Zero-Background, First-Principles Keynote (Topic 13)</p>    <ul class="slide-bullets"><li><strong>6</strong> source-pinned frontier subtopics across serving pools, async training, low-precision math, chip kernels, datacenter walls, and host dispatch</li><li><strong>Anchor Repos:</strong> <code>frontier-signal-atlas</code>, <code>jax-ml-scaling-book-concepts-research</code></li><li><strong>No analogies. No buzzwords. No unverified claims.</strong></li><li><strong>Review Gate:</strong> <code>claims_allowed: false</code> (human review required before final approval)</li></ul>          </div>  <footer class="slide-footer">    <span>Source: docs/stage/topic-13-ai_infrastructure_training_and_serving.md</span>    <span class="pin-badge">2 SHA-256 evidence pins</span>  </footer></section><section class="slide" data-index="1" data-notes="Let us start from zero background. Most people think AI clusters wait on raw multiplication speed. In practice, clusters lose most of their time waiting on memory wires, network barriers, and rack power ceilings.">  <header class="slide-header">    <div class="brand"><svg width="26" height="26" viewBox="0 0 28 28" fill="none" aria-hidden="true"><polygon points="14,2 25,8.5 25,19.5 14,26 3,19.5 3,8.5" stroke="#0EA5E9" stroke-width="1.6" fill="#0F172A"/><polygon points="14,6 21,10 14,14 7,10" fill="#0EA5E9" fill-opacity="0.35"/><polygon points="7,10 14,14 14,22 7,18" fill="#10B981" fill-opacity="0.28"/><polygon points="21,10 14,14 14,22 21,18" fill="#0EA5E9" fill-opacity="0.18"/></svg><span>FRONTIER SIGNAL ATLAS · STAGE EDITION</span></div>    <div class="header-meta">      <span class="gate-badge">claims_allowed: false · draft_awaiting_meaning_review</span>      <span class="slide-num">2 / 11</span>    </div>  </header>  <div class="slide-body">    <h1 class="slide-title">Start From Zero: Where Time Actually Goes Inside an AI Cluster</h1>        <ul class="slide-bullets"><li>Running or training a large model splits arithmetic across thousands of math chips linked by cables.</li><li>Suppose a chip multiplies 1,000 numbers in 1 nanosecond, but fetching those numbers from main chip memory takes 20 nanoseconds.</li><li><strong>Reading a long prompt</strong> uses heavy math all at once. <strong>Writing one word</strong> waits on memory wires.</li><li>If 1 slow chip or 1 screen-print command pauses a 1,000-chip group, 999 chips sit idle.</li><li>Real speed comes from matching number sizes, memory trips, network overlaps, and rack power budgets.</li></ul>          </div>  <footer class="slide-footer">    <span>Source: docs/stage/topic-13-ai_infrastructure_training_and_serving.md</span>    <span class="pin-badge">2 SHA-256 evidence pins</span>  </footer></section><section class="slide" data-index="2" data-notes="Reading a thirty-thousand-word prompt and writing one word at a time place opposite loads on hardware. Putting them on separate chip pools stops one heavy document upload from freezing twenty live chat sessions.">  <header class="slide-header">    <div class="brand"><svg width="26" height="26" viewBox="0 0 28 28" fill="none" aria-hidden="true"><polygon points="14,2 25,8.5 25,19.5 14,26 3,19.5 3,8.5" stroke="#0EA5E9" stroke-width="1.6" fill="#0F172A"/><polygon points="14,6 21,10 14,14 7,10" fill="#0EA5E9" fill-opacity="0.35"/><polygon points="7,10 14,14 14,22 7,18" fill="#10B981" fill-opacity="0.28"/><polygon points="21,10 14,14 14,22 21,18" fill="#0EA5E9" fill-opacity="0.18"/></svg><span>FRONTIER SIGNAL ATLAS · STAGE EDITION</span></div>    <div class="header-meta">      <span class="gate-badge">claims_allowed: false · draft_awaiting_meaning_review</span>      <span class="slide-num">3 / 11</span>    </div>  </header>  <div class="slide-body">    <h1 class="slide-title">1. Disaggregated Prefill/Decode Serving &amp; KV-Cache Fabrics</h1>        <ul class="slide-bullets"><li><strong>Problem:</strong> One long user prompt can freeze word-by-word replies for every other user on the same server.</li><li><strong>What Changes:</strong> Serving systems split prompt reading and word writing onto separate chip pools linked by fast memory cables.</li><li><strong>Concrete Math:</strong> Suppose reading a 30,000-word prompt takes 400 milliseconds, while 20 active chats each need 1 word every 20 milliseconds. Putting both on 1 chip delays all 20 chats by 400 milliseconds. Splitting pools keeps chats at 20 milliseconds.</li><li><strong>Why It Works:</strong> Prompt reading fills math units, while word writing waits on memory wires. Separating them stops heavy reads from stalling live chats.</li><li><strong>Hard Limit:</strong> <code>waiting_or_movement</code> — mixing heavy math jobs with wire-bound word loops causes severe wait-time stalls on shared chips.</li><li><strong>Disproof Test:</strong> If shared chips match split pools in tail word delay under mixed 30,000-word prompts, splitting pools adds pure overhead.</li><li><strong>Evidence Pin:</strong> <code>frontier-signal-atlas</code> | <code>deploying</code> | <code>sha256:f16ae7a8c4d860eec49369705070b4253561046912f3c245ea0d72eb8c74a471</code></li></ul>        <div class="visual-cue"><span class="cue-tag">2.5D VISUAL CUE</span><span>2.5D Isometric Cutaway — Dedicated Prompt-Reading Compute Pool → High-Speed Saved-Prompt Wire Fabric → Dedicated Word-Writing Memory Pool.</span></div>  </div>  <footer class="slide-footer">    <span>Source: docs/stage/topic-13-ai_infrastructure_training_and_serving.md</span>    <span class="pin-badge">2 SHA-256 evidence pins</span>  </footer></section><section class="slide" data-index="3" data-notes="When training models with verifiable tests, sixty-three runs may finish in two seconds while one run takes forty seconds. Decoupling generation from weight updates keeps training silicon busy while bounding version lag.">  <header class="slide-header">    <div class="brand"><svg width="26" height="26" viewBox="0 0 28 28" fill="none" aria-hidden="true"><polygon points="14,2 25,8.5 25,19.5 14,26 3,19.5 3,8.5" stroke="#0EA5E9" stroke-width="1.6" fill="#0F172A"/><polygon points="14,6 21,10 14,14 7,10" fill="#0EA5E9" fill-opacity="0.35"/><polygon points="7,10 14,14 14,22 7,18" fill="#10B981" fill-opacity="0.28"/><polygon points="21,10 14,14 14,22 21,18" fill="#0EA5E9" fill-opacity="0.18"/></svg><span>FRONTIER SIGNAL ATLAS · STAGE EDITION</span></div>    <div class="header-meta">      <span class="gate-badge">claims_allowed: false · draft_awaiting_meaning_review</span>      <span class="slide-num">4 / 11</span>    </div>  </header>  <div class="slide-body">    <h1 class="slide-title">2. Asynchronous &amp; Disaggregated RLVR Post-Training Infrastructure</h1>        <ul class="slide-bullets"><li><strong>Problem:</strong> Training chips sit mostly idle during test-checked practice while waiting for slow verification checks to finish.</li><li><strong>What Changes:</strong> Stacks split answer generation and code checks onto serving chips. Finished examples stream asynchronously to training chips with bounded version lag.</li><li><strong>Concrete Math:</strong> Suppose 63 practice runs finish in 2 seconds, while 1 coding run takes 40 seconds. In lockstep mode, 63 workers sit idle for 38 seconds each, wasting 2,394 worker-seconds per round. Async queues keep trainers busy continuously.</li><li><strong>Why It Works:</strong> Training chips update weights nonstop instead of pausing while one long coding run finishes its unit tests.</li><li><strong>Hard Limit:</strong> <code>feedback_or_delay</code> — slow outlier runs starve lockstep barriers, yet letting model versions drift too far destabilizes updates.</li><li><strong>Disproof Test:</strong> If all practice runs took an equal 2 seconds with zero checker delay, or 1-step lag broke updates, async training would not win.</li><li><strong>Evidence Pin:</strong> <code>frontier-signal-atlas</code> | <code>inflecting</code> | <code>sha256:f16ae7a8c4d860eec49369705070b4253561046912f3c245ea0d72eb8c74a471</code></li></ul>        <div class="visual-cue"><span class="cue-tag">2.5D VISUAL CUE</span><span>2.5D Isometric Cutaway — Serving Practice Pool + Test Sandbox → Async Queue → Continuous Weight Update Pool.</span></div>  </div>  <footer class="slide-footer">    <span>Source: docs/stage/topic-13-ai_infrastructure_training_and_serving.md</span>    <span class="pin-badge">2 SHA-256 evidence pins</span>  </footer></section><section class="slide" data-index="4" data-notes="One giant outlier value fifty times larger than its neighbors ruins whole-table scaling. Scaling small blocks separately preserves small values while overlapping cable transfers with active math hides network waits.">  <header class="slide-header">    <div class="brand"><svg width="26" height="26" viewBox="0 0 28 28" fill="none" aria-hidden="true"><polygon points="14,2 25,8.5 25,19.5 14,26 3,19.5 3,8.5" stroke="#0EA5E9" stroke-width="1.6" fill="#0F172A"/><polygon points="14,6 21,10 14,14 7,10" fill="#0EA5E9" fill-opacity="0.35"/><polygon points="7,10 14,14 14,22 7,18" fill="#10B981" fill-opacity="0.28"/><polygon points="21,10 14,14 14,22 21,18" fill="#0EA5E9" fill-opacity="0.18"/></svg><span>FRONTIER SIGNAL ATLAS · STAGE EDITION</span></div>    <div class="header-meta">      <span class="gate-badge">claims_allowed: false · draft_awaiting_meaning_review</span>      <span class="slide-num">5 / 11</span>    </div>  </header>  <div class="slide-body">    <h1 class="slide-title">3. FP8/FP4 Mixed-Precision &amp; 3D/4D MoE Parallel Training</h1>        <ul class="slide-bullets"><li><strong>Problem:</strong> Shrinking stored numbers to 8 bits or 4 bits cuts memory traffic, yet naive rounding causes training spikes and network stalls.</li><li><strong>What Changes:</strong> Training scales small blocks separately (<code>128x128</code> weight tiles and <code>1x128</code> live-value tiles) and overlaps cable transfers with active math.</li><li><strong>Concrete Math:</strong> Suppose 127 numbers sit between 0.1 and 2.0, while 1 rare spike is 100.0. One shared scale crushes 0.1 down to 0. Splitting into small blocks keeps 0.1 accurate and halves memory bytes from 16 bits to 8 bits.</li><li><strong>Why It Works:</strong> Small block scales isolate rare spikes so math stays accurate. Overlapped scheduling hides cable wait time behind active multiplication.</li><li><strong>Hard Limit:</strong> <code>waiting_or_movement</code> — multi-thousand-chip training stalls on both off-chip memory traffic and cross-node expert routing cables.</li><li><strong>Disproof Test:</strong> If whole-table 8-bit scaling matched blockwise stability at 600-billion-weight scale and cross-node routing never stalled steps, co-design would be unnecessary.</li><li><strong>Evidence Pin:</strong> <code>frontier-signal-atlas</code> | <code>deploying</code> | <code>sha256:f16ae7a8c4d860eec49369705070b4253561046912f3c245ea0d72eb8c74a471</code></li></ul>        <div class="visual-cue"><span class="cue-tag">2.5D VISUAL CUE</span><span>2.5D Isometric Cutaway — 128x128 Block-Scaled 8-Bit Tiles + Bidirectional Compute/Network Overlap Pipeline.</span></div>  </div>  <footer class="slide-footer">    <span>Source: docs/stage/topic-13-ai_infrastructure_training_and_serving.md</span>    <span class="pin-badge">2 SHA-256 evidence pins</span>  </footer></section><section class="slide" data-index="5" data-notes="Writing temporary results out to main chip memory and reading them right back wastes precious wire bandwidth. Fused kernels keep temporary tiles inside tiny fast on-chip memory until all three steps finish.">  <header class="slide-header">    <div class="brand"><svg width="26" height="26" viewBox="0 0 28 28" fill="none" aria-hidden="true"><polygon points="14,2 25,8.5 25,19.5 14,26 3,19.5 3,8.5" stroke="#0EA5E9" stroke-width="1.6" fill="#0F172A"/><polygon points="14,6 21,10 14,14 7,10" fill="#0EA5E9" fill-opacity="0.35"/><polygon points="7,10 14,14 14,22 7,18" fill="#10B981" fill-opacity="0.28"/><polygon points="21,10 14,14 14,22 21,18" fill="#0EA5E9" fill-opacity="0.18"/></svg><span>FRONTIER SIGNAL ATLAS · STAGE EDITION</span></div>    <div class="header-meta">      <span class="gate-badge">claims_allowed: false · draft_awaiting_meaning_review</span>      <span class="slide-num">6 / 11</span>    </div>  </header>  <div class="slide-body">    <h1 class="slide-title">4. Hardware-Aware GPU Kernels &amp; ML Compiler Stacks</h1>        <ul class="slide-bullets"><li><strong>Problem:</strong> Two programs running the exact same math equations can differ hugely in real speed on the exact same chip.</li><li><strong>What Changes:</strong> Frameworks merge separate step-by-step operations into fused, tile-scheduled kernels that keep temporary numbers inside tiny fast on-chip memory.</li><li><strong>Concrete Math:</strong> Suppose 3 math steps each read and write a 100-megabyte table to main chip memory. Unfused code moves 600 megabytes across slow wires. One fused on-chip program moves only 200 megabytes, cutting memory traffic by 3 times.</li><li><strong>Why It Works:</strong> Fusing steps removes repeated round-trips to slower main chip memory, keeping fast matrix calculators fed nonstop.</li><li><strong>Hard Limit:</strong> <code>waiting_or_movement</code> — main chip memory speed grows far slower than calculator speed, so skipping off-chip reads drives real speedups.</li><li><strong>Disproof Test:</strong> If unfused standard operations matched fused on-chip programs in words per second on long prompts, custom step fusion would not matter.</li><li><strong>Evidence Pin:</strong> <code>frontier-signal-atlas</code> | <code>inflecting</code> | <code>sha256:f16ae7a8c4d860eec49369705070b4253561046912f3c245ea0d72eb8c74a471</code></li></ul>        <div class="visual-cue"><span class="cue-tag">2.5D VISUAL CUE</span><span>2.5D Isometric Cutaway — Slow Main Chip Memory Bypassed → Fast On-Chip Tile Loop → Saturated Matrix Calculator.</span></div>  </div>  <footer class="slide-footer">    <span>Source: docs/stage/topic-13-ai_infrastructure_training_and_serving.md</span>    <span class="pin-badge">2 SHA-256 evidence pins</span>  </footer></section><section class="slide" data-index="6" data-notes="At massive scale, AI infrastructure is a physical power and heat problem. Rack electricity, liquid cooling capacity, and high-speed cable domains determine which model designs can actually run.">  <header class="slide-header">    <div class="brand"><svg width="26" height="26" viewBox="0 0 28 28" fill="none" aria-hidden="true"><polygon points="14,2 25,8.5 25,19.5 14,26 3,19.5 3,8.5" stroke="#0EA5E9" stroke-width="1.6" fill="#0F172A"/><polygon points="14,6 21,10 14,14 7,10" fill="#0EA5E9" fill-opacity="0.35"/><polygon points="7,10 14,14 14,22 7,18" fill="#10B981" fill-opacity="0.28"/><polygon points="21,10 14,14 14,22 21,18" fill="#0EA5E9" fill-opacity="0.18"/></svg><span>FRONTIER SIGNAL ATLAS · STAGE EDITION</span></div>    <div class="header-meta">      <span class="gate-badge">claims_allowed: false · draft_awaiting_meaning_review</span>      <span class="slide-num">7 / 11</span>    </div>  </header>  <div class="slide-body">    <h1 class="slide-title">5. Datacenter Power, Cooling, HBM &amp; Interconnect Walls</h1>        <ul class="slide-bullets"><li><strong>Problem:</strong> Even as individual chips compute faster each year, giant clusters hit hard physical walls in electricity, heat, memory size, and cables.</li><li><strong>What Changes:</strong> Teams co-design sparse models and compact memory formats directly around rack power limits, liquid cooling loops, and high-speed chip links.</li><li><strong>Concrete Math:</strong> Suppose 1 rack draws 100 kilowatts and holds 72 chips linked by fast local copper. Adding a second rack forces traffic over optical links that are 4 times slower, capping group speed unless model traffic fits inside 1 rack.</li><li><strong>Why It Works:</strong> Matching model traffic to physical rack power and fast local links raises words per watt and avoids slow cross-hall cable cliffs.</li><li><strong>Hard Limit:</strong> <code>boundary_constraint</code> — no software patch can bypass a missing electrical substation, an overheated rack, or a saturated copper link.</li><li><strong>Disproof Test:</strong> If expanding a cluster 10 times scaled speed linearly with zero power, cooling, or cable redesigns, datacenter walls would not bind.</li><li><strong>Evidence Pin:</strong> <code>frontier-signal-atlas</code> | <code>bottlenecked</code> | <code>sha256:f16ae7a8c4d860eec49369705070b4253561046912f3c245ea0d72eb8c74a471</code></li></ul>        <div class="visual-cue"><span class="cue-tag">2.5D VISUAL CUE</span><span>2.5D Isometric Cutaway — Electrical Power Feed + Liquid Cooling Pipes → Dense Rack Links → Cross-Hall Optical Cliff.</span></div>  </div>  <footer class="slide-footer">    <span>Source: docs/stage/topic-13-ai_infrastructure_training_and_serving.md</span>    <span class="pin-badge">2 SHA-256 evidence pins</span>  </footer></section><section class="slide" data-index="7" data-notes="A single synchronous print statement forces the entire chip cluster to drain its queue and talk back to the host CPU. Compiling the graph and queuing steps asynchronously keeps the silicon working nonstop.">  <header class="slide-header">    <div class="brand"><svg width="26" height="26" viewBox="0 0 28 28" fill="none" aria-hidden="true"><polygon points="14,2 25,8.5 25,19.5 14,26 3,19.5 3,8.5" stroke="#0EA5E9" stroke-width="1.6" fill="#0F172A"/><polygon points="14,6 21,10 14,14 7,10" fill="#0EA5E9" fill-opacity="0.35"/><polygon points="7,10 14,14 14,22 7,18" fill="#10B981" fill-opacity="0.28"/><polygon points="21,10 14,14 14,22 21,18" fill="#0EA5E9" fill-opacity="0.18"/></svg><span>FRONTIER SIGNAL ATLAS · STAGE EDITION</span></div>    <div class="header-meta">      <span class="gate-badge">claims_allowed: false · draft_awaiting_meaning_review</span>      <span class="slide-num">8 / 11</span>    </div>  </header>  <div class="slide-body">    <h1 class="slide-title">6. Async Host Dispatch, XLA Fusion &amp; Explicit Shard-Map Collective Overlap</h1>        <ul class="slide-bullets"><li><strong>Problem:</strong> Printing one single number to the host screen inside a training loop can stall 1,000 AI chips at once.</li><li><strong>What Changes:</strong> Systems compile whole math graphs, queue future steps asynchronously from the host CPU, and schedule cross-chip transfers explicitly with <code>shard_map</code>.</li><li><strong>Concrete Math:</strong> Suppose each training step takes 5 milliseconds, while pausing to print 1 number to the host CPU adds a 2-millisecond stall. Printing every step wastes 200 milliseconds over 100 steps. Logging once every 50 steps wastes only 4 milliseconds.</li><li><strong>Why It Works:</strong> Queuing work ahead keeps chip pipelines full. Explicit transfer placement overlaps network sync with math instead of triggering silent stalls.</li><li><strong>Hard Limit:</strong> <code>feedback_or_delay</code> — forcing chips to pause and wait for host CPU feedback drains the execution queue and wastes cluster time.</li><li><strong>Disproof Test:</strong> If step-by-step host printing matched compiled async dispatch with overlapped transfers in a 100-step test, dispatch delay is not the cause.</li><li><strong>Evidence Pin:</strong> <code>jax-ml-scaling-book-concepts-research</code> | <code>deploying</code> | <code>sha256:b44d4e7965ee3928713d1c6d4d353dcc01054d399e829748699bd0ad443bc08a</code></li></ul>        <div class="visual-cue"><span class="cue-tag">2.5D VISUAL CUE</span><span>2.5D Isometric Cutaway — Async Host CPU Queue → Compiled Graph Execution Stream → Overlapped shard_map Network Transfer.</span></div>  </div>  <footer class="slide-footer">    <span>Source: docs/stage/topic-13-ai_infrastructure_training_and_serving.md</span>    <span class="pin-badge">2 SHA-256 evidence pins</span>  </footer></section><section class="slide" data-index="8" data-notes="Over the next three to five years, split serving pools and 4-bit block scaling move from rare custom code into standard cluster defaults. Raw chip math keeps growing, so electrical power per rack and optical link speed decide which architectures survive.">  <header class="slide-header">    <div class="brand"><svg width="26" height="26" viewBox="0 0 28 28" fill="none" aria-hidden="true"><polygon points="14,2 25,8.5 25,19.5 14,26 3,19.5 3,8.5" stroke="#0EA5E9" stroke-width="1.6" fill="#0F172A"/><polygon points="14,6 21,10 14,14 7,10" fill="#0EA5E9" fill-opacity="0.35"/><polygon points="7,10 14,14 14,22 7,18" fill="#10B981" fill-opacity="0.28"/><polygon points="21,10 14,14 14,22 21,18" fill="#0EA5E9" fill-opacity="0.18"/></svg><span>FRONTIER SIGNAL ATLAS · STAGE EDITION</span></div>    <div class="header-meta">      <span class="gate-badge">claims_allowed: false · draft_awaiting_meaning_review</span>      <span class="slide-num">9 / 11</span>    </div>  </header>  <div class="slide-body">    <h1 class="slide-title">Next 3–5 Year Horizon: Where the Field Is Headed</h1>        <ul class="slide-bullets"><li><strong>Milestones:</strong> Split prompt-reading and word-writing pools become default, while 4-bit block-scaled math and optical chip links enter main racks.</li><li><strong>Walls That Move Next:</strong> Memory wire limits (<code>waiting_or_movement</code>) shrink inside each rack, while electrical substations and cooling pipes (<code>boundary_constraint</code>) stay hard ceilings.</li><li><strong>Concrete Math:</strong> Suppose a rack holds 100 kilowatts. Cutting energy per reply from 10 joules to 2 joules multiplies replies per rack by 5x.</li><li><strong>What Settles the Debate:</strong> Measure steady live words per watt across 72-chip racks under mixed 30,000-word prompts and short chats.</li><li><strong>What Stalls:</strong> Brute-force giant clusters without local rack fit or overlap scheduling stall behind slow cross-hall cables and long utility waitlists.</li></ul>        <div class="visual-cue"><span class="cue-tag">2.5D VISUAL CUE</span><span>2.5D Isometric Cutaway — 100-Kilowatt Liquid-Cooled Rack Shifting From 10-Joule Replies to 2-Joule Optical-Linked Replies.</span></div>  </div>  <footer class="slide-footer">    <span>Source: docs/stage/topic-13-ai_infrastructure_training_and_serving.md</span>    <span class="pin-badge">2 SHA-256 evidence pins</span>  </footer></section><section class="slide" data-index="9" data-notes="Commercial value shifts away from hand-tuned one-off scripts toward automated scheduling and memory-fabric software. Raising cluster utilization from twenty-five percent to seventy-five percent cuts live serving bills by two-thirds without buying a single extra chip.">  <header class="slide-header">    <div class="brand"><svg width="26" height="26" viewBox="0 0 28 28" fill="none" aria-hidden="true"><polygon points="14,2 25,8.5 25,19.5 14,26 3,19.5 3,8.5" stroke="#0EA5E9" stroke-width="1.6" fill="#0F172A"/><polygon points="14,6 21,10 14,14 7,10" fill="#0EA5E9" fill-opacity="0.35"/><polygon points="7,10 14,14 14,22 7,18" fill="#10B981" fill-opacity="0.28"/><polygon points="21,10 14,14 14,22 21,18" fill="#0EA5E9" fill-opacity="0.18"/></svg><span>FRONTIER SIGNAL ATLAS · STAGE EDITION</span></div>    <div class="header-meta">      <span class="gate-badge">claims_allowed: false · draft_awaiting_meaning_review</span>      <span class="slide-num">10 / 11</span>    </div>  </header>  <div class="slide-body">    <h1 class="slide-title">Commercial &amp; Product Opportunities</h1>        <ul class="slide-bullets"><li><strong>Who Pays:</strong> Cloud providers, large software platforms, and enterprise teams running high-volume live chat, search, and code generation services.</li><li><strong>Plain Unit Economics:</strong> Suppose serving 1,000,000 replies costs $200 in chip rent at 25% utilization. Reaching 75% utilization cuts that bill to $67.</li><li><strong>Where Durable Value Sits:</strong> Open serving engines handle basic routing, while durable value sits in automated workload schedulers, power-aware compilers, and fast memory fabrics.</li><li><strong>Build vs. Buy:</strong> Most application teams should buy managed split-pool serving. Only multi-million-dollar cluster buyers gain from writing custom chip math loops.</li><li><strong>Concrete Product Wedges:</strong> Automated rack-power workload routers, zero-stall host profilers, and drop-in saved-prompt memory caches for long-document enterprise chat.</li></ul>        <div class="visual-cue"><span class="cue-tag">2.5D VISUAL CUE</span><span>2.5D Isometric Cutaway — Cloud Billing Meter Dropping From $200 to $67 Per Million Replies via Automated Workload Routing.</span></div>  </div>  <footer class="slide-footer">    <span>Source: docs/stage/topic-13-ai_infrastructure_training_and_serving.md</span>    <span class="pin-badge">2 SHA-256 evidence pins</span>  </footer></section><section class="slide" data-index="10" data-notes="Every infrastructure mechanism on these slides is pinned to its repository source hash and stays at claims_allowed: false until independent human review. Thank you.">  <header class="slide-header">    <div class="brand"><svg width="26" height="26" viewBox="0 0 28 28" fill="none" aria-hidden="true"><polygon points="14,2 25,8.5 25,19.5 14,26 3,19.5 3,8.5" stroke="#0EA5E9" stroke-width="1.6" fill="#0F172A"/><polygon points="14,6 21,10 14,14 7,10" fill="#0EA5E9" fill-opacity="0.35"/><polygon points="7,10 14,14 14,22 7,18" fill="#10B981" fill-opacity="0.28"/><polygon points="21,10 14,14 14,22 21,18" fill="#0EA5E9" fill-opacity="0.18"/></svg><span>FRONTIER SIGNAL ATLAS · STAGE EDITION</span></div>    <div class="header-meta">      <span class="gate-badge">claims_allowed: false · draft_awaiting_meaning_review</span>      <span class="slide-num">11 / 11</span>    </div>  </header>  <div class="slide-body">    <h1 class="slide-title">What This Keynote Does Not Show</h1>        <ul class="slide-bullets"><li><strong>No Human-Approved Production Claims Yet (<code>claims_allowed: false</code>):</strong> All 6 subtopics remain in <code>draft_awaiting_meaning_review</code> until independent human sign-off.</li><li><strong>No Attached Live GPU Cluster Measurements:</strong> All infrastructure trade-offs derive from pinned source briefs and deterministic scaling analysis, not live cluster telemetry.</li><li><strong>Pinned Anchor Repositories:</strong> <code>frontier-signal-atlas</code> and <code>jax-ml-scaling-book-concepts-research</code>.</li><li><strong>Full Provenance:</strong> Every subtopic maps directly to <code>platform/frontend/src/data/frontier-landscape.json</code> and its recorded SHA-256 hash.</li></ul>          </div>  <footer class="slide-footer">    <span>Source: docs/stage/topic-13-ai_infrastructure_training_and_serving.md</span>    <span class="pin-badge">2 SHA-256 evidence pins</span>  </footer></section>
+    </div>
+    <aside class="notes-drawer" id="notesDrawer" aria-live="polite">
+      <div class="notes-label">Speaker Notes</div>
+      <div id="notesText"></div>
+    </aside>
+  </main>
+  <nav class="controls" aria-label="Slide navigation">
+    <button type="button" id="prevBtn">← Prev</button>
+    <span id="counter" style="font-family:ui-monospace,monospace;font-size:12px;color:#94A3B8;padding:0 6px;">1 / 11</span>
+    <button type="button" id="nextBtn">Next →</button>
+    <button type="button" id="notesBtn">Notes (N)</button>
+    <button type="button" onclick="window.print()">Print 16:9 PDF</button>
+  </nav>
+  <script>
+    (function() {
+      const slides = Array.from(document.querySelectorAll('.slide'));
+      const counter = document.getElementById('counter');
+      const fill = document.getElementById('progressFill');
+      const notesDrawer = document.getElementById('notesDrawer');
+      const notesText = document.getElementById('notesText');
+      let idx = 0;
+      let touchStartX = null;
+
+      function show(nextIdx) {
+        idx = Math.max(0, Math.min(slides.length - 1, nextIdx));
+        slides.forEach((s, i) => s.classList.toggle('active', i === idx));
+        counter.textContent = (idx + 1) + ' / ' + slides.length;
+        fill.style.width = (((idx + 1) / Math.max(1, slides.length)) * 100) + '%';
+        notesText.textContent = slides[idx]?.getAttribute('data-notes') || '';
+      }
+
+      document.getElementById('prevBtn').addEventListener('click', () => show(idx - 1));
+      document.getElementById('nextBtn').addEventListener('click', () => show(idx + 1));
+      document.getElementById('notesBtn').addEventListener('click', () => notesDrawer.classList.toggle('open'));
+
+      document.addEventListener('keydown', (e) => {
+        if (e.key === 'ArrowRight' || e.key === ' ') { e.preventDefault(); show(idx + 1); }
+        else if (e.key === 'ArrowLeft') { e.preventDefault(); show(idx - 1); }
+        else if (e.key === 'Home') { e.preventDefault(); show(0); }
+        else if (e.key === 'End') { e.preventDefault(); show(slides.length - 1); }
+        else if (e.key.toLowerCase() === 'n') { notesDrawer.classList.toggle('open'); }
+      });
+
+      const stage = document.getElementById('stage');
+      stage.addEventListener('touchstart', (e) => { touchStartX = e.changedTouches[0].clientX; }, { passive: true });
+      stage.addEventListener('touchend', (e) => {
+        if (touchStartX === null) return;
+        const dx = e.changedTouches[0].clientX - touchStartX;
+        if (Math.abs(dx) > 40) show(dx < 0 ? idx + 1 : idx - 1);
+        touchStartX = null;
+      }, { passive: true });
+
+      show(0);
+    })();
+  </script>
+</body>
+</html>

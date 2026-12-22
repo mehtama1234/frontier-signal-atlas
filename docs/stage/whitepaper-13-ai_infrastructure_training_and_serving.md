@@ -66,11 +66,11 @@ Every subtopic below isolates one physical wall, shows the arithmetic, and names
 
 **Why It Is a Problem:** Two programs computing the exact same matrix math can run at very different speeds on identical chips. Standard step-by-step code writes temporary tables out to main chip memory (`HBM`) and reads them right back. Suppose 3 math steps each read and write a 100-megabyte table. Unfused code moves 600 megabytes across slow wires.
 
-**What Physically Changes & Why It Works:** Hardware-aware kernels (`FlashMLA`, `DeepGEMM`, `Triton`, `ThunderKittens`) fuse consecutive math steps into one tiled kernel. Temporary values stay inside tiny, ultra-fast on-chip `SRAM` until all 3 steps finish. Moving only the input and final output drops wire traffic from 600 megabytes to 200 megabytes, cutting memory waits by 3 times.
+**What Physically Changes & Why It Works:** Hardware-aware chip programs (`FlashMLA`, `DeepGEMM`, `Triton`, `ThunderKittens`) fuse consecutive math steps into one tiled routine. Temporary values stay inside tiny, ultra-fast on-chip `SRAM` until all 3 steps finish. Moving only the input and final output drops wire traffic from 600 megabytes to 200 megabytes, cutting memory waits by 3 times.
 
 **Hard Limit:** Waiting or Movement (`waiting_or_movement`). Off-chip memory speed grows far slower than calculator speed, so skipping off-chip reads drives real speedups.
 
-**What Proves It Wrong:** If unfused step-by-step PyTorch operations matched fused `SRAM`-tiled kernels (`FlashMLA` or `Triton`) in words per second on long prompts, custom kernel fusion would not matter.
+**What Proves It Wrong:** If unfused step-by-step PyTorch operations matched fused `SRAM`-tiled chip programs (`FlashMLA` or `Triton`) in words per second on long prompts, custom step fusion would not matter.
 
 **Pinned Source:** `frontier-signal-atlas` (`data/frontier-sources-2026.md`, SHA-256 `f16ae7a8c4d860eec49369705070b4253561046912f3c245ea0d72eb8c74a471`).
 
@@ -100,7 +100,30 @@ Every subtopic below isolates one physical wall, shows the arithmetic, and names
 
 ---
 
-## 3. What This Whitepaper Does Not Show
+## 3. Next 3–5 Year Horizon
+
+Over the next 3 to 5 years, AI infrastructure shifts from chasing raw chip multiplication speed to removing memory wire waits and rack power ceilings.
+
+1. **Concrete Engineering Milestones:** Split prompt-reading and word-writing pools will become standard across major serving stacks. Block-scaled 4-bit math will expand from live serving into main training loops, while optical chip links replace copper across adjacent racks.
+2. **Walls That Move vs. Walls That Hold:** Memory wire traffic (`waiting_or_movement`) and straggler waits (`feedback_or_delay`) will drop sharply through fused on-chip loops and async queues. Electrical grid capacity, substation build times, and liquid cooling limits (`boundary_constraint`) will remain hard ceilings.
+3. **Measurable Test That Settles the Debate:** Measure sustained words per watt across a 100-kilowatt rack running mixed 30,000-word prompts and short live chats. Suppose cutting energy per reply from 10 joules to 2 joules raises hourly replies per rack by 5 times under identical delay limits. Any new chip or compiler must beat that watts-per-reply bar.
+4. **What Stalls:** Monolithic training runs that ignore rack boundaries or rely on lockstep test checks will stall behind slow cross-hall cables and multi-year utility delays.
+
+---
+
+## 4. Commercial & Product Opportunities
+
+1. **Who Pays:** Cloud hosts, large consumer platforms, and enterprise software firms running millions of daily document reads, chat turns, and coding checks.
+2. **Unit Economics in Plain Numbers:** Suppose renting chips for 1,000,000 live replies costs $200 when chips sit busy 25% of the time. Raising busy time to 75% through split pools and async scheduling cuts that exact bill to $67, saving $133 per million replies.
+3. **Where Durable Value Sits (Build vs. Buy, Open vs. Proprietary):** Open serving software is turning basic model hosting into a low-margin utility. Durable value sits in automated multi-rack workload routers, power-capped compilers, and shared prompt-memory fabrics. Application teams spending under $500,000 per year should buy managed serving; only multi-million-dollar cluster operators earn back custom low-level code.
+4. **Concrete Product Wedges:**
+   - **Drop-In Prompt-Memory Fabrics:** Caching services that reuse saved long-document notes across repeat enterprise queries.
+   - **Zero-Stall Cluster Profilers:** Automated monitors that flag silent host-CPU pauses and un-overlapped cable waits in live training jobs.
+   - **Power-Aware Serving Routers:** Schedulers that steer heavy document reads and short replies onto separate chip pools to maximize replies per kilowatt.
+
+---
+
+## 5. What This Whitepaper Does Not Show
 
 1. **No Human-Approved Claims Yet (`claims_allowed: false`):** All 6 subtopics remain in `draft_awaiting_meaning_review` status until independent human review completes.
 2. **No Live Hardware Telemetry:** No live GPU or TPU cluster was benchmarked during this write-up; every claim maps back to pinned source documents.

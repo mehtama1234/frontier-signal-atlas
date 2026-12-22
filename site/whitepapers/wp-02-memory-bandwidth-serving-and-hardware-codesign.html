@@ -38,12 +38,12 @@
 <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(320px,1fr));gap:1rem;margin:1rem 0;">
   <div><svg viewBox="0 0 560 330" role="img" aria-label="Split Prompt Reader / Word Writer + 4-Bit Memory Highway" class="iso25d-svg" xmlns="http://www.w3.org/2000/svg" style="width:100%;height:auto;display:block;border-radius:10px;background:linear-gradient(155deg,#fffdf9 0%,#faf6f0 55%,#f2e8da 100%);border:1px solid #d5c7b4;">
   <defs>
-    <radialGradient id="isoGlow-69320" cx="50%" cy="52%" r="54%">
+    <radialGradient id="isoGlow-22846" cx="50%" cy="52%" r="54%">
       <stop offset="0%" stop-color="#1f5f5b" stop-opacity="0.10" />
       <stop offset="100%" stop-color="#1f5f5b" stop-opacity="0" />
     </radialGradient>
   </defs>
-  <rect x="0" y="0" width="560" height="330" fill="url(#isoGlow-69320)" />
+  <rect x="0" y="0" width="560" height="330" fill="url(#isoGlow-22846)" />
   <rect x="16" y="12" width="218" height="21" rx="10.5" fill="#efe7dc" stroke="#1f5f5b" stroke-opacity="0.65" stroke-width="0.9" />
   <text x="125.0" y="25.8" text-anchor="middle" font-size="8.8" font-weight="700" letter-spacing="0.05em" fill="#1f5f5b" font-family="-apple-system,BlinkMacSystemFont,Segoe UI,sans-serif">PILLAR · WAITING &amp; MOVEMENT WALL</text>
   <text x="544" y="25.5" text-anchor="end" font-size="8.8" fill="#66584f" font-family="ui-monospace,SFMono-Regular,monospace">2.5D DIAGRAM</text>
@@ -111,12 +111,12 @@
 </svg></div>
   <div><svg viewBox="0 0 560 330" role="img" aria-label="Waiting &amp; Movement Wall — Memory Bandwidth Dominates Math" class="iso25d-svg" xmlns="http://www.w3.org/2000/svg" style="width:100%;height:auto;display:block;border-radius:10px;background:linear-gradient(155deg,#fffdf9 0%,#faf6f0 55%,#f2e8da 100%);border:1px solid #d5c7b4;">
   <defs>
-    <radialGradient id="isoGlow-30189" cx="50%" cy="52%" r="54%">
+    <radialGradient id="isoGlow-18392" cx="50%" cy="52%" r="54%">
       <stop offset="0%" stop-color="#1f5f5b" stop-opacity="0.10" />
       <stop offset="100%" stop-color="#1f5f5b" stop-opacity="0" />
     </radialGradient>
   </defs>
-  <rect x="0" y="0" width="560" height="330" fill="url(#isoGlow-30189)" />
+  <rect x="0" y="0" width="560" height="330" fill="url(#isoGlow-18392)" />
   <rect x="16" y="12" width="140" height="21" rx="10.5" fill="#efe7dc" stroke="#1f5f5b" stroke-opacity="0.65" stroke-width="0.9" />
   <text x="86.0" y="25.8" text-anchor="middle" font-size="8.8" font-weight="700" letter-spacing="0.05em" fill="#1f5f5b" font-family="-apple-system,BlinkMacSystemFont,Segoe UI,sans-serif">FUNDAMENTAL LIMIT 2</text>
   <text x="544" y="25.5" text-anchor="end" font-size="8.8" fill="#66584f" font-family="ui-monospace,SFMono-Regular,monospace">2.5D DIAGRAM</text>
@@ -212,14 +212,6 @@
   </div>
 </div>
 
-
-<h2>6. Commercial Opportunities &amp; Who Pays</h2>
-<div class="grid">
-  <div class="card"><div class="eyebrow">Who Pays</div><p></p></div>
-  <div class="card"><div class="eyebrow">Real Budget Pain</div><p></p></div>
-  <div class="card" style="border-left:4px solid var(--teal);"><div class="eyebrow">Defensible Product Wedge</div><p></p></div>
-  <div class="card"><div class="eyebrow">Build-vs-Buy Trap &amp; Business Model</div><p><strong>Trap:</strong> </p><p style="margin-bottom:0;"><strong>Model:</strong> </p></div>
-</div>
 <h2>5. Deterministic Zero-GPU Verification Evidence</h2>
 <div class="panel">
   <p><strong>Lab:</strong> <code>lab02_memory_bandwidth_roofline</code> · <strong>Takeaway:</strong> Single-user decode is strictly memory-bound: INT4 compression cuts latency ~4x and batching 32 users multiplies throughput ~32x before hitting compute saturation.</p>
@@ -326,20 +318,6 @@
   <td>Engineers profile individual kernel math operations while missing host-to-device feedback barriers and compiler-inserted resharding collectives that leave accelerators idle between steps.</td>
 </tr></tbody>
 </table></div>
-<h2>7. Where the Field Is Headed (Next 3–5 Years: 2026–2031)</h2>
-<div class="grid">
-  <div class="card"><div class="eyebrow">What Changes First (2027–2028)</div><p>Serving clusters standardize on splitting prompt reading from word-by-word writing, sharing saved prompt memory across users, and running compact 4-bit number formats by default.</p></div>
-  <div class="card"><div class="eyebrow">Next Bottleneck (2028–2030)</div><p>As chip math gets even faster, electrical wire limits between chips, rack cooling, and grid power supply become the main ceiling on total serving capacity.</p></div>
-  <div class="card"><div class="eyebrow">What Stays Hard Through 2031</div><p>Fetching billions of numbers over physical wires for one user at a time will always cost far more time and energy than multiplying numbers already inside the chip.</p></div>
-  <div class="card"><div class="eyebrow">Everyday 2031 Picture</div><p>AI serving behaves like a smart power grid that routes each request to the smallest, fastest chip pool and reuses shared context across thousands of concurrent users.</p></div>
-</div>
-<h2>8. Commercial Opportunities &amp; Market Map</h2>
-<div class="grid">
-  <div class="card"><div class="eyebrow">Who Buys</div><p>Cloud providers, AI application companies with heavy daily traffic, edge-device makers, and enterprise platform teams trying to cut monthly GPU bills.</p></div>
-  <div class="card"><div class="eyebrow">Winning Product Categories</div><p>Memory-aware inference routers, shared prompt-memory fabrics, automated kernel compilers for new chips, and compact on-device runtimes for phones, cars, and laptops.</p></div>
-  <div class="card"><div class="eyebrow">Durable Moat vs. Commodity</div><p>Renting raw unoptimized GPU hours becomes a low-margin commodity; software that cuts memory traffic per finished answer captures immediate cost savings.</p></div>
-  <div class="card"><div class="eyebrow">How Buyers Measure Value</div><p>Customers measure value directly in lower dollar cost per task and faster response times under peak user load.</p></div>
-</div>
 
 <h2>Pinned Source Files (SHA-256 Fingerprints)</h2>
 <div class="table-wrap"><table>

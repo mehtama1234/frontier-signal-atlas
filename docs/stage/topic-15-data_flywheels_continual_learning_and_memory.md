@@ -78,6 +78,34 @@ review_status: draft_awaiting_meaning_review
 
 ---
 
+# Next 3–5 Year Horizon: Where the Field Is Headed
+
+- **Milestones:** Automated pass-fail checkers expand beyond code into accounting, hardware design, and database queries, while write-gated memory becomes default in long-running agents.
+- **Walls That Move Next:** Verified synthetic training eases text scarcity (`sample_support`), while unverified open-ended domains and click flattery (`incentive_or_proxy_gap`) remain hard walls.
+- **Concrete Math:** Suppose a checker passes 20 of 100 synthetic tasks at $0.10 per task. Each verified training example costs $0.50 versus $25 for manual expert writing.
+- **What Settles the Debate:** Measure held-out rare-case accuracy after 10 consecutive self-training rounds and 100,000-word live memory streams.
+- **What Stalls:** Unfiltered self-training loops, ungated permanent agent memories, and enterprise datasets missing file-by-file legal lineage records.
+
+*Visual Cue: 2.5D Isometric Cutaway — Automated Pass-Fail Checkers Producing $0.50 Verified Examples Into a Lineage-Tracked Training Store.*
+
+<!-- Speaker Notes: Over the next three to five years, checked synthetic data cuts verified example costs from twenty-five dollars to fifty cents wherever an exact pass-fail checker exists. Open-ended domains without exact checkers still hit flattery and rare-fact loss. -->
+
+---
+
+# Commercial & Product Opportunities
+
+- **Who Pays:** Regulated enterprises, legal and finance teams, software engineering organizations, and foundation-model builders needing clean retraining records.
+- **Plain Unit Economics:** Suppose 1 bad unlicensed file forces a $2,000,000 retraining rerun. Spending $50,000 per year on file-lineage manifests avoids a 40-to-1 wipeout risk.
+- **Where Durable Value Sits:** Raw text generation is cheap and open. Durable value sits in domain-specific pass-fail checkers, audited expert rubrics, and cryptographic data lineage ledgers.
+- **Build vs. Buy:** Most firms should buy lineage tracking and write-gated memory stores, while building private domain checkers tied to their own operational rules.
+- **Concrete Product Wedges:** Automated test-checker suites for finance and compliance, write-gated enterprise agent memory, and auditable dataset licensing ledgers.
+
+*Visual Cue: 2.5D Isometric Cutaway — Enterprise Data Lineage Ledger Blocking Unlicensed Records Before a $2,000,000 Retraining Cycle.*
+
+<!-- Speaker Notes: Raw synthetic text has almost zero defensible value because anyone can generate it. Durable businesses own the exact pass-fail checkers, audited expert rubrics, and cryptographic lineage records that keep enterprise retraining legal and accurate. -->
+
+---
+
 # What This Keynote Does Not Show
 
 - **No Human-Approved Production Claims Yet (`claims_allowed: false`):** All 3 subtopics remain in `draft_awaiting_meaning_review` until independent human sign-off.

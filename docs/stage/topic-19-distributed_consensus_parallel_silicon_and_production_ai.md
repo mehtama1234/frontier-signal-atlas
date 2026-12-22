@@ -98,6 +98,34 @@ review_status: draft_awaiting_meaning_review
 
 ---
 
+# Next 3–5 Year Horizon: Where the Field Is Headed
+
+- **Milestones:** Compilers auto-generate tiled on-chip math loops, while durable request IDs and majority-vote state logs become standard inside production agent platforms.
+- **Walls That Move Next:** Automated tiling eases memory-wire stalls (`waiting_or_movement`), while network ambiguity (`information`) and silent production skew (`feedback_or_delay`) remain permanent engineering walls.
+- **Concrete Math:** Suppose 1% of 100,000 daily agent payments retry over flaky links. Durable request IDs block 1,000 duplicate $50 charges ($50,000 daily error).
+- **What Settles the Debate:** Run live fault-injection drills that drop packets, kill 2 of 5 servers, and shift input units while measuring zero double-charges and flat subgroup scores.
+- **What Stalls:** Multi-agent tools built on stateless retry loops without request IDs, and teams monitoring only single overall averages instead of rare-group slices.
+
+*Visual Cue: 2.5D Isometric Cutaway — Five-Server Majority-Vote Log Blocking 1,000 Duplicate $50 Retries During a Simulated Network Cut.*
+
+<!-- Speaker Notes: Over the next three to five years, compilers automate tiled on-chip math, shifting the main reliability burden onto distributed agent state and live monitoring. Any production agent handling money or inventory must survive dropped packets and silent input unit shifts. -->
+
+---
+
+# Commercial & Product Opportunities
+
+- **Who Pays:** Payment processors, cloud infrastructure teams, e-commerce platforms, banks, and software companies running high-volume live AI services.
+- **Plain Unit Economics:** Suppose silent unit skew breaks 5% of orders on a $20,000,000 monthly checkout pipeline ($1,000,000 lost). A $60,000 shared-transform and slice-gate stack pays back in 2 days.
+- **Where Durable Value Sits:** Basic retry wrappers and simple dashboards are free and open. Durable value sits in durable-execution agent runtimes, shared train-serve pipelines, and automated subgroup release gates.
+- **Build vs. Buy:** Most product teams should buy durable request-ID ledgers and sliced release-gate tools, while owning their own business-critical subgroup definitions internally.
+- **Concrete Product Wedges:** Durable majority-vote agent action ledgers, automated training-versus-serving parity checkers, and 5% live randomized holdout monitors.
+
+*Visual Cue: 2.5D Isometric Cutaway — Shared Train-Serve Pipeline Catching Silent Unit Skew Before a $1,000,000 Monthly Checkout Failure.*
+
+<!-- Speaker Notes: Buyers do not pay extra for raw retry scripts. They pay for durable action ledgers that prevent double charges and shared transform pipelines with sliced release gates that catch silent unit skew before revenue disappears. -->
+
+---
+
 # What This Keynote Does Not Show
 
 - **No Human-Approved Production Claims (`claims_allowed: false`):** All four subtopics remain `draft_awaiting_meaning_review` until human review completes.

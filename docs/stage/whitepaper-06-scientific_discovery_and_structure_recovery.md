@@ -61,7 +61,34 @@ Every method in this topic replaces blind curve fitting with explicit arithmetic
 
 ---
 
-## 3. What This Whitepaper Does Not Show
+## 3. Next 3–5 Year Horizon
+
+**Concrete Engineering Milestones:** Over the next 3 to 5 years, equation discovery tools will replace raw time-step slopes with summed time windows. Instead of dividing a 0.01 jitter error by a 0.01-second step, summed windows average out random sensor noise before fitting candidate terms. At the same time, scientific simulation software will embed two-path gap checks and integer surface-count checks directly into pre-run verification gates.
+
+**Which Walls Move Next:** Summed time windows reduce the 100x slope-noise blowup, which moves the main `information` limit from sensor jitter to candidate-menu coverage. When noise shrinks, missing 1 true physical term from a 20-term menu becomes the primary cause of failed recovery. In contrast, the `boundary_constraint` on closed surfaces does not move, because integer totals such as 2 on a sphere are fixed by geometry.
+
+**Measurable Test That Settles the Debate:** Run an equation finder on unfiltered factory sensor streams where 1 true physical term is omitted from the starting 20-term menu. If the system expands its menu and recovers the exact 3-term formula under real noise without hand cleaning, automated discovery is ready for field deployment.
+
+**What Stalls:** Unconstrained black-box curve fitters will continue to stall outside their recorded operating range. Global shape counts will also remain limited to proving impossibility rather than locating exact defect coordinates on messy physical parts.
+
+---
+
+## 4. Commercial & Product Opportunities
+
+**Who Pays:** Aerospace test groups, chemical process plants, power-grid operators, and regulated medical-device makers pay for transparent physical rules. These buyers cannot certify an unreadable grid of millions of stored numbers when safety regulators demand an inspectable cause for every alarm.
+
+**Unit Economics in Plain Numbers:** Suppose 1 unplanned turbine or reactor shutdown costs $200,000 per day in lost output. Suppose a plant buys a rule-recovery and sensor-audit package for $50,000 per year. Catching 1 drifting physical relationship and preventing 1 single-day shutdown returns 4x the annual software fee in year one.
+
+**Where Durable Value Sits (Build vs. Buy & Proprietary Edge):** Open-source sparse fitting scripts and geometry libraries are free and easy to copy. Durable commercial value sits in clean connectors for noisy industrial sensors, domain-verified candidate term menus, and audit logs accepted by safety inspectors. Most industrial teams should buy the rule-checking software layer and build only their proprietary plant-specific physical constraints.
+
+**Concrete Product Wedges:**
+1. **Plant Rule Auditor:** A read-only tool that reads existing factory sensor historians and outputs 3-term operating formulas with explicit error bounds.
+2. **Coordinate-Free Navigation Checker:** A verification module for inertial and satellite sensor teams that flags frame-acceleration artifacts using paired-path gap checks.
+3. **Pre-Simulation Shape Gate:** A fast pre-check inside engineering design suites that rejects impossible surface flow targets before burning hours of cluster compute.
+
+---
+
+## 5. What This Whitepaper Does Not Show
 
 1. **No Human-Approved Claims Yet (`claims_allowed: false`):** All 3 subtopics remain in `draft_awaiting_meaning_review` status until an independent human reviewer completes review.
 2. **No Universal Discovery Guarantee:** Sparse regression cannot invent terms outside its menu, and global counts prove defects exist without giving their exact coordinates.

@@ -78,6 +78,32 @@ review_status: draft_awaiting_meaning_review
 
 ---
 
+# Next 3–5 Year Horizon: Where the Field Is Headed
+
+- **Engineering Milestones:** Driving simulators will link matched camera and 3D laser views to real brake physics, weather tools will add hard energy-balance layers, and software agents will auto-build runnable rule testers.
+- **Walls That Move Next:** Steering-controlled video eases rare-event `sample_support` gaps, shifting the wall to 3D contact accuracy and conservation checks (`boundary_constraint`).
+- **Measurable Debate Test:** Grade synthetic-trained driving planners on staged closed-track hazards and check multi-week weather runs for energy drift; beating replay-only baselines settles the debate.
+- **What Stalls:** Pure visual predictors without 3D laser checks stall on close-range crashes, and pure text planners without runnable code keep dropping basic counts over 10+ steps.
+
+*Visual Cue: 2.5D Isometric Cutaway — Hybrid Learned Predictor + Hard Physics / Code Checker → Certified Vertical Rollout.*
+
+<!-- Speaker Notes: Over the next three to five years, winning vertical world models stop being pure learned predictors and become hybrids. Driving pairs visual predictors with 3D laser geometry, weather adds conservation checks, and software agents pair prose with runnable code rules. Pure visual or text-only shortcuts stall whenever real physical or logical rules bite. -->
+
+---
+
+# Commercial & Product Opportunities
+
+- **Who Pays:** Self-driving fleets, maritime and energy weather desks, logistics insurers, and enterprise software-testing teams pay to cut real-world trial costs and avoid rare disasters.
+- **Plain Unit Economics:** Suppose 10,000,000 test miles at $1 per mile cost $10,000,000. Replacing 80% of rare-hazard discovery with a $500,000 simulator saves $7,500,000 while keeping 2,000,000 track miles.
+- **Where Durable Value Sits:** Base video models commoditize; durable advantage sits in proprietary multi-sensor logs, verified physical rule engines, and regulator-accepted safety reports.
+- **Concrete Product Wedges:** Teams buy weather ensemble feeds and automated code-rule test harnesses, while top autonomous fleets build closed-loop driving simulators tied to their own vehicle logs.
+
+*Visual Cue: 2.5D Isometric Cutaway — $10M Road-Mile Cost vs. $500k Counterfactual Simulator + Focused Track Verification.*
+
+<!-- Speaker Notes: Vertical buyers pay for avoided physical risk and faster test cycles, not pretty videos. A ten-million-mile road campaign is far slower and costlier than targeted virtual hazards paired with closed-track checks. Durable companies own the rare-event logs, multi-sensor calibration, and hard rule verifiers. -->
+
+---
+
 # What This Keynote Does Not Show
 
 - **No Human-Approved Production Claims (`claims_allowed: false`):** All three vertical subtopics remain in `draft_awaiting_meaning_review` pending independent human review.

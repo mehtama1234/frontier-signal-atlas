@@ -106,6 +106,30 @@ review_status: draft_awaiting_meaning_review
 
 ---
 
+# Next 3–5 Year Horizon: Where Test-Time Compute Is Headed
+
+- **Compact Overtrained Checkers:** Smaller `7`-billion-number programs trained on `10,000` words per number replace giant `1`-pass programs for high-volume checking.
+- **Stricter Domain Checkers:** Exact pass-fail suites expand from math and code into SQL queries, circuit proofs, and tax rules.
+- **Faster Research Feedback:** Automated lab loops add cheap early-stop rules to cut the `5x` rerun-to-pivot trap before multi-hour runs finish.
+- **What Stalls:** Open-ended advice, creative strategy, and unverified autonomous discovery (`3.4%` pass@1) stall wherever pass-fail checkers cannot be written.
+- **Settling Test:** Track pass rate on hidden, unseen test suites as extra tries grow from `1` to `16`; flat hidden scores prove checker gaming.
+
+<!-- Speaker Notes: Over the next three to five years, test-time compute scales wherever strict checkers exist. Compact overtrained models free up serving budget for extra tries, while domains without exact pass-fail rules stall. -->
+
+---
+
+# Commercial & Product Opportunities
+
+- **Who Pays:** Software teams automating code merges, chip verification groups, financial compliance teams, and enterprises cutting high-cost human review.
+- **Plain Unit Economics:** Suppose a `7`-billion-number program costs `$0.001` per try versus `$0.010` for a `70`-billion-number program. Running `8` checked tries costs `$0.008`, beating `1` large pass (`$0.010`) while catching mistakes early.
+- **Build vs. Buy:** Base text writers commoditize rapidly; durable value sits in strict domain test harnesses and anti-gaming audit sets.
+- **Open vs. Proprietary Moats:** Open stored numbers and basic voting scripts spread fast; proprietary moats hold in private edge-case test suites and verified failure logs.
+- **Concrete Product Wedges:** Automated test-suite generators, multi-try routing budgets (stopping early once a try passes), and hidden-test checker auditors.
+
+<!-- Speaker Notes: Buyers do not pay for extra computer time by itself. They pay for fewer shipped bugs per dollar, which makes strict domain test harnesses and adaptive try budgets the real commercial wedges. -->
+
+---
+
 # What This Keynote Does Not Show
 
 - **No Human-Approved Production Claims (`claims_allowed: false`):** All five subtopics stay in `draft_awaiting_meaning_review` until human sign-off.

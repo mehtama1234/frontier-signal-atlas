@@ -76,6 +76,30 @@ review_status: draft_awaiting_meaning_review
 
 ---
 
+# Next 3–5 Year Horizon: Where Collective Dynamics Is Headed
+
+- **Early-Warning Fleet Monitors:** Cloud operators track live group alignment score `r` above the `1 / sqrt(N)` random floor to catch retry storms before `100` servers lock onto `1` second.
+- **Threshold-Aware Scaling Tests:** Training labs replace straight-line pilot forecasts with multi-size grid checks to separate real sudden jumps from grading-cutoff artifacts.
+- **Shape-Checked Protocol Design:** Multi-agent clearinghouses test whether their rule space has holes or fixed points before deploying automated pricing updates.
+- **What Stalls:** Predicting exact jump dates in open real-world markets where neighbor links shift daily, and finding fixed points fast in high-dimensional games.
+- **Settling Test:** Inject random timing jitter or widen speed spread in a `100`-server fleet; if alignment score `r` drops back near `0.10`, mutual coupling was the cause.
+
+<!-- Speaker Notes: Over the next three to five years, collective physics moves from academic chalkboards into live fleet telemetry. Measuring group alignment scores and testing multi-size thresholds prevents sudden lockstep outages. -->
+
+---
+
+# Commercial & Product Opportunities
+
+- **Who Pays:** Large cloud infrastructure teams, power-grid operators, automated trading risk desks, and multi-agent platform operators.
+- **Plain Unit Economics:** Suppose `1` synchronized retry storm knocks a payment cluster offline for `30` minutes at `$10,000` per minute (`$300,000` per incident). Automated jitter and alignment alarms costing `$50,000` per year prevent a single outage and pay back `6x`.
+- **Build vs. Buy:** Basic random-delay timers are simple to build; durable value sits in real-time coupling detectors, multi-fleet cascade simulators, and boundary-checked controllers.
+- **Open vs. Proprietary Moats:** Open physics equations are public; proprietary moats hold in cross-service incident telemetry, network-graph topology logs, and verified kill-switches.
+- **Concrete Product Wedges:** Real-time fleet synchronization alarms, automated retry-storm circuit breakers, and pre-launch multi-agent stability stress testers.
+
+<!-- Speaker Notes: Operators do not buy phase-transition theory for its own sake. They buy protection against sudden six-figure outages caused by hundred-server lockstep cascades and unstable automated feedback loops. -->
+
+---
+
 # What This Keynote Does Not Show
 
 - **No Human-Approved Production Claims (`claims_allowed: false`):** All 3 subtopics stay in `draft_awaiting_meaning_review` until human sign-off.

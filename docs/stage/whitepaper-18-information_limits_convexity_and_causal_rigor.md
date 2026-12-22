@@ -81,7 +81,30 @@ Understanding these four foundations tells engineers when more data helps, when 
 
 ---
 
-## 3. What This Whitepaper Does Not Show
+## 3. Next 3–5 Year Horizon
+
+Over the next 3 to 5 years, mathematical rigor moves out of academic textbooks directly into automated production schedulers, causal audit tools, and sensor-calibrated analytics.
+
+1. **Concrete Engineering Milestones:** Millisecond single-bowl convex solvers will embed inside live power-grid, cloud-routing, and robot-safety loops with automatic lower-bound cost receipts. Enterprise analytics suites will add built-in causal arrow checks, multilevel small-group pooling, and input sensor-blur correction.
+2. **Walls That Move vs. Walls That Hold:** Faster solver code shrinks compute time for provably optimal plans. Lossless coding floors (`information`), discrete jump gaps (`boundary_constraint`), and unmeasured observational causes (`sample_support`) remain permanent mathematical laws.
+3. **Measurable Test That Settles the Debate:** Run randomized live holdout trials comparing blur-corrected causal estimates and certified single-bowl plans against black-box predictors. Suppose a certified schedule lowers daily fleet fuel cost from $100,000 to $97,000 with a $100 lower-bound receipt, saving $1,095,000 per year. Any competing tool must match or beat that verified live outcome.
+4. **What Stalls:** Automated dashboards promising cause-and-effect discovery from raw tables without domain arrows or experiments, and compression claims promising to shrink uniform random bytes.
+
+---
+
+## 4. Commercial & Product Opportunities
+
+1. **Who Pays:** Electric utilities, freight fleets, hospital systems, ad-spend buyers, and financial risk teams making recurring multi-million-dollar allocation decisions.
+2. **Unit Economics in Plain Numbers:** Suppose filtering on a shared-effect column distorts a $10,000,000 budget decision by 10%, wasting $1,000,000. Paying $100,000 for causal arrow auditing and randomized holdout design delivers a 10-to-1 return on a single avoided error.
+3. **Where Durable Value Sits (Build vs. Buy, Open vs. Proprietary):** Open convex solvers and statistical packages are free. Durable commercial value sits in domain-verified causal arrow libraries, automated sensor-blur calibration pipelines, and certified real-time dispatch engines. Most enterprises should buy standard solver and statistical engines while building private domain arrows and holdout tests internally.
+4. **Concrete Product Wedges:**
+   - **Certified Dispatch Solvers:** Real-time fleet, warehouse, and grid schedulers that output both an action plan and a mathematical lower-bound cost receipt.
+   - **Causal Dataset Linters:** Pre-modeling audit tools that require explicit cause-and-effect arrows and warn teams before filtering on shared-effect columns.
+   - **Sensor-Blur Telemetry Correctors:** Industrial and clinical measurement pipelines that track input noise variance and restore true slopes automatically.
+
+---
+
+## 5. What This Whitepaper Does Not Show
 
 1. **No Human-Approved Claims Yet (`claims_allowed: false`):** All four subtopics remain in `draft_awaiting_meaning_review` status until an independent human reviewer completes Meaning Review.
 2. **No Automatic Causal Discovery:** Causal arrow maps require domain knowledge or controlled experiments; statistical software cannot discover causal arrows from observational spreadsheets alone.

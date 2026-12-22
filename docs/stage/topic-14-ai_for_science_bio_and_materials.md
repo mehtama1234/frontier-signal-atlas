@@ -94,6 +94,34 @@ review_status: draft_awaiting_meaning_review
 
 ---
 
+# Next 3–5 Year Horizon: Where the Field Is Headed
+
+- **Milestones:** All-atom drug models add live cell-response data, while robotic furnaces log failed recipes alongside successes in shared lab loops.
+- **Walls That Move Next:** Virtual screening wait time drops near zero, while real cell toxicity (`sample_support`) and furnace synthesis (`feedback_or_delay`) remain primary walls.
+- **Concrete Math:** Suppose robotic labs cut test cycle time from 14 days to 2 days. Teams run 26 learning rounds per year instead of 3.
+- **What Settles the Debate:** Track first-try physical synthesis yield and real human-safety pass rates rather than screen-only shape scores.
+- **What Stalls:** Purely virtual crystal lists without real furnace recipes, and data-only storm models that break mass balance during extreme weather.
+
+*Visual Cue: 2.5D Isometric Cutaway — Fast 2-Day Robotic Assay Loop Feeding Verified Pass-Fail Yields Back Into an All-Atom Planner.*
+
+<!-- Speaker Notes: In the next three to five years, virtual screening speed is no longer the scarce resource. Winning teams will shrink physical test cycles from fourteen days to two days and log every failed batch so planners learn real chemistry. -->
+
+---
+
+# Commercial & Product Opportunities
+
+- **Who Pays:** Drug makers, battery and semiconductor manufacturers, energy grids, insurers, and agricultural firms exposed to extreme weather.
+- **Plain Unit Economics:** Suppose 1 failed late-stage drug trial costs $200,000,000. Catching 1 bad candidate early via cell assays saves $200,000,000 against a $2,000,000 screen.
+- **Where Durable Value Sits:** Open shape predictors commoditize virtual screening. Durable value sits in proprietary failed-batch datasets, calibrated robotic wet labs, and certified physics-checked forecasts.
+- **Build vs. Buy:** Mid-size labs should buy cloud weather and shape tools, while building private wet-lab assay data tied to their own target molecules.
+- **Concrete Product Wedges:** Automated furnace recipe planners, physics-guarded extreme storm risk feeds for insurers, and closed-loop contract wet-lab testing services.
+
+*Visual Cue: 2.5D Isometric Cutaway — Proprietary Pass-Fail Wet-Lab Database Powering Early Drug Toxicity Filtering and Certified Storm Risk Feeds.*
+
+<!-- Speaker Notes: Open shape models make screen-only predictions cheap for everyone. Durable commercial value moves to teams that own physical pass-fail lab records, reliable robotic test benches, and physics-checked forecasts that regulated buyers can trust. -->
+
+---
+
 # What This Keynote Does Not Show
 
 - **No Human-Approved Production Claims Yet (`claims_allowed: false`):** All 4 subtopics remain in `draft_awaiting_meaning_review` until independent human sign-off.

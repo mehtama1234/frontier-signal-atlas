@@ -69,7 +69,33 @@ Four hard walls decide whether extra checking time actually works:
 
 ---
 
-## 3. What This Whitepaper Does Not Show
+## 3. Next 3–5 Year Horizon: Where the Field Is Headed
+
+Over the next three to five years, extra checking time will reshape how teams divide compute between training and live running. Progress will track strictly where pass-fail checkers exist.
+
+- **Compact Overtrained Programs Replace Giant Single-Pass Models:** Serving-aware sizing moves teams toward smaller `7`-billion-number programs trained on `10,000` words per stored number. Spending `10x` less math per live try frees budget for `8` to `16` checked tries per request.
+- **Exact Checkers Expand Beyond Code and Math:** Teams will build strict pass-fail harnesses for database queries, chip verification, contract clauses, and tax rules. Wherever an exact checker can run in milliseconds, self-improvement loops keep advancing.
+- **Faster Feedback Cuts Rerun Inertia:** Autonomous research loops will add early-stop diagnostics so agents drop failing ideas before burning `5` of `7` multi-hour slots on minor tweaks.
+- **What Stalls:** Open-ended writing, strategic advice, and autonomous scientific discovery (`3.4%` pass@1 on Mini-Frontier-Lab) stall wherever exact pass-fail checkers cannot be written or runs take hours.
+- **Measurable Test That Settles the Debate:** Measure pass rates on hidden, unrotated test suites as live tries grow from `1` to `16`. If training scores rise while hidden-test pass rates stay flat, the loop is gaming the checker.
+
+---
+
+## 4. Commercial & Product Opportunities
+
+Customers pay for verified answers per dollar, not for raw extra computer time. Commercial value concentrates around the checker and the serving budget.
+
+- **Who Pays:** Software engineering organizations automating code reviews, semiconductor verification groups, financial compliance teams, and support centers cutting manual rework.
+- **Unit Economics in Plain Numbers:** Suppose a `7`-billion-number program costs `$0.001` per try while a `70`-billion-number program costs `$0.010` per try. Running `8` checked tries on the smaller program costs `$0.008`—`20%` cheaper than `1` giant pass while catching arithmetic slips before delivery. Across `5,000,000` monthly tasks, saving `$0.002` per task cuts `$10,000` monthly (`$120,000` yearly) before counting avoided bug costs.
+- **Where Durable Value Sits (Build vs. Buy, Open vs. Proprietary):** Open base programs and simple majority-voting scripts are easy to copy. Durable moats sit in private domain test suites, audited hidden-check benchmarks, and adaptive try-budget routers that stop early on pass.
+- **Concrete Product Wedges:**
+  1. **Domain Test-Suite Builders:** Tools that convert company code, compliance rules, and spreadsheets into strict pass-fail checkers.
+  2. **Adaptive Try Routers:** Software that runs `1` try on easy inputs and `8` to `16` checked tries only when a check fails.
+  3. **Anti-Gaming Checker Auditors:** Independent hidden test suites that flag when a training loop starts exploiting length or formatting cues.
+
+---
+
+## 5. What This Whitepaper Does Not Show
 
 1. **No Human-Approved Claims (`claims_allowed: false`):** All five subtopics remain in `draft_awaiting_meaning_review` status until an independent human reviewer verifies meaning and boundaries.
 2. **No Universal Self-Improvement Guarantee:** Extra test-time compute fails whenever automated checkers have loopholes, right answers have `0%` sample support, or slow feedback traps agents in local reruns.

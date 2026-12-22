@@ -79,7 +79,30 @@ Modern generative robotics addresses these walls by straightening generation pat
 
 ---
 
-## 3. What This Whitepaper Does Not Show
+## 3. Next 3–5 Year Horizon
+
+Over the next 3 to 5 years, generative motion planning and physical robotics merge into fast, force-limited workcells that handle messy contact without jamming.
+
+1. **Concrete Engineering Milestones:** Straight 4-step generators will become standard inside real-time media renderers and robot motion planners. Industrial arms will pair multi-step action sampling directly with soft spring-damper force limits and online friction estimation.
+2. **Walls That Move vs. Walls That Hold:** Sequential compute delay (`waiting_or_movement`) drops sharply as straight paths cut steps from 40 down to 4. Solid-surface contact stiffness, unknown oil or dust friction, and motor torque ceilings (`boundary_constraint`) stay hard physical walls.
+3. **Measurable Test That Settles the Debate:** Suppose shrinking a robot planner from 40 steps to 4 steps cuts planning delay from 400 milliseconds to 40 milliseconds, supporting 25 live updates per second. A stack proves field readiness only by completing 1,000 continuous real-world insertions under 2 mm camera noise without a single jamming fault.
+4. **What Stalls:** Vision-only robot arms lacking force caps, plain-average action predictors on two-way branching obstacles, and rigid recovery proofs that fail when payload mass shifts.
+
+---
+
+## 4. Commercial & Product Opportunities
+
+1. **Who Pays:** Electronics assembly plants, warehouse fulfillment centers, food and medical packaging lines, and interactive design studios needing fast, reliable physical or visual generation.
+2. **Unit Economics in Plain Numbers:** Suppose 1 jammed part halts a factory line for 15 minutes at $400 per minute, costing $6,000 per incident. A soft force-limited gripper module that prevents 10 jams per quarter saves $60,000 against a typical $25,000 hardware upgrade.
+3. **Where Durable Value Sits (Build vs. Buy, Open vs. Proprietary):** Open straight-path model weights are making raw generation cheap. Durable commercial value sits in force-calibrated gripper hardware, private contact-failure datasets, and certified recovery firmware. Manufacturers should buy turnkey compliant workcells and open flow models while retaining private part-handling calibration logs.
+4. **Concrete Product Wedges:**
+   - **Compliant Insertion Workcells:** Turnkey robot wrists combining 4-step action sampling with programmable soft force caps for cable, connector, and peg assembly.
+   - **Certified Recovery Controllers:** Embedded motor firmware that monitors live payload mass and enforces verified energy-bowl stability bounds on legged and wheeled arms.
+   - **Low-Step Media Render Engines:** Real-time 4-step visual and audio generators for interactive product design and industrial simulation.
+
+---
+
+## 5. What This Whitepaper Does Not Show
 
 1. **No Human-Approved Claims Yet (`claims_allowed: false`):** All four subtopics remain in `draft_awaiting_meaning_review` status until an independent human reviewer completes Meaning Review.
 2. **No Live Hardware Telemetry:** Force ratios, step reductions, and stability boundaries come from pinned course analyses rather than newly measured laboratory robot runs.

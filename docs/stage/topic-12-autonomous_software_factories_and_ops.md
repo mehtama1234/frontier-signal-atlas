@@ -105,6 +105,32 @@ review_status: draft_awaiting_meaning_review
 
 ---
 
+# Next 3–5 Year Horizon: Where the Field Is Headed
+
+- **Engineering Milestones:** Background coding queues will ship with locked 5-second test cages, frozen prefix caching (`89.7%` cost drop), call-graph migration runners, and hash-pinned disposable virtual boxes.
+- **Walls That Move Next:** Frozen opening caches and fast local tests ease `waiting_or_movement` and `feedback_or_delay`, leaving `boundary_constraint` supply-chain security and live-write risk as the main limits.
+- **Measurable Debate Test:** Run 1,000 background tickets and 100 live outages under frozen caches and microVMs; cutting session cost 8x and diagnosis time from 35 to 2 minutes with 0 secret leaks settles it.
+- **What Stalls:** Pure long-context rewrites without call-graph scanners miss callers in 500M-line repos, and unchecked self-healing live server writes stall behind outage liability.
+
+*Visual Cue: 2.5D Isometric Cutaway — Frozen Prefix Cache + Call-Graph Scanner + Hash-Pinned MicroVM → Verified Production Ship.*
+
+<!-- Speaker Notes: Over the next three to five years, background software factories become routine wherever tests are fast, isolated, and locked. Prompt caching and tiered routing solve the ten-times cost blowup, leaving supply-chain isolation and safe live-server write gates as the decisive operational limits. -->
+
+---
+
+# Commercial & Product Opportunities
+
+- **Who Pays:** Large enterprises with aging codebases (banks, insurers, telecoms), cloud ops teams, and engineering-platform groups pay to cut migration years and 2:00 AM outage minutes.
+- **Plain Unit Economics:** Suppose a team runs 10,000 80-turn background jobs per month. Cutting cost from `$22.88` to `$2.36` per run saves `$205,200` per month (`$2,462,400` per year).
+- **Where Durable Value Sits:** Raw coding models commoditize; durable advantage sits in exact multi-language call-graph indexers, locked test-cage orchestration, prefix-stable routers, and hash-pinned microVM security gateways.
+- **Concrete Product Wedges:** Enterprises should buy microVM security gateways, read-only AI SRE triage tools, and hybrid migration runners while building internal test suites and rollback rules in-house.
+
+*Visual Cue: 2.5D Isometric Cutaway — 10,000 Monthly Jobs ($22.88 vs. $2.36) → $2.46M Annual Savings + Zero-Key MicroVM Gate.*
+
+<!-- Speaker Notes: At ten thousand background runs per month, fixing prefix cache breaks alone saves over two million dollars a year. Buyers pay steep enterprise budgets for hybrid legacy migration runners, two-minute read-only incident triage, and hash-pinned microVM security gateways that protect production keys. -->
+
+---
+
 # What This Keynote Does Not Show
 
 - **No Human-Approved Production Claims Yet (`claims_allowed: false`):** All 5 subtopics remain in `draft_awaiting_meaning_review` until independent human sign-off.

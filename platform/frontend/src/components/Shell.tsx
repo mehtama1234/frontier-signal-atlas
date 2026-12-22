@@ -22,6 +22,8 @@ import {
   Sparkles,
   FileText,
   Presentation,
+  ShieldCheck,
+  Users,
 } from "lucide-react";
 import type { LucideIcon } from "lucide-react";
 import { clearReviewerToken, request, setReviewerToken, useData } from "../lib/api";
@@ -72,7 +74,14 @@ const navGroups: { label: string; items: NavItem[] }[] = [
       ["/labs", "Phase labs", FlaskConical],
     ],
   },
-  { label: "OPERATE", items: [["/operations", "Operations", Gauge]] },
+  {
+    label: "OPERATE",
+    items: [
+      ["/operations", "Operations", Gauge],
+      ["/enterprise", "Enterprise Control", ShieldCheck],
+      ["/community", "Community Review", Users],
+    ],
+  },
 ];
 const navItems = navGroups.flatMap((group) => group.items);
 
@@ -89,8 +98,8 @@ function activeJourneyStep(path: string): number {
   if (path === "/" || path.startsWith("/overview") || path.startsWith("/vision")) return 1;
   if (path.startsWith("/sota") || path.startsWith("/studio") || path.startsWith("/conference") || path.startsWith("/atlas") || path.startsWith("/courses") || path.startsWith("/curriculum") || path.startsWith("/visionary") || path.startsWith("/papers") || path.startsWith("/constellation") || path.startsWith("/evidence")) return 2;
   if (path.startsWith("/agents") || path.startsWith("/fabric") || path.startsWith("/playground") || path.startsWith("/labs")) return 3;
-  if (path.startsWith("/blind")) return 5;
-  if (path.startsWith("/operations")) return 6;
+  if (path.startsWith("/blind") || path.startsWith("/community")) return 5;
+  if (path.startsWith("/operations") || path.startsWith("/enterprise")) return 6;
   return 1;
 }
 

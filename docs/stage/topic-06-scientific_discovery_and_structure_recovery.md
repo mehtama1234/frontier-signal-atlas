@@ -77,6 +77,32 @@ review_status: draft_awaiting_meaning_review
 
 ---
 
+# Next 3–5 Year Horizon: Where the Field Is Headed
+
+- **Engineering Milestones:** Equation finders will pair noisy sensor filtering with automatic term expansion, while geometry checks run inside live physics simulators.
+- **Walls That Move Next:** Summed time-window equations cut the 100x slope-noise blowup, shifting the main `information` limit from raw jitter to missing candidate terms.
+- **Measurable Debate Test:** Feed raw factory sensor streams into an equation finder with 1 hidden term; exact recovery without manual cleaning settles the debate.
+- **What Stalls:** Pure black-box curve fitters stall on out-of-range physics, and global shape counts still cannot point to the exact coordinates of a defect.
+
+*Visual Cue: 2.5D Isometric Cutaway — Summed-Window Noise Filter → Expanding Term Menu → Verified 3-Term Physical Law.*
+
+<!-- Speaker Notes: Over the next three to five years, equation discovery moves from clean simulations to noisy factory sensors by switching from raw slopes to summed time windows. The test that settles progress is recovering a short law from unfiltered industrial logs without manual tuning. Global shape counts remain fast impossibility checks rather than coordinate finders. -->
+
+---
+
+# Commercial & Product Opportunities
+
+- **Who Pays:** Chemical plants, aerospace test labs, grid operators, and medical-device makers pay to replace opaque models with auditable 3-term rules.
+- **Plain Unit Economics:** Suppose 1 plant outage costs $200,000 per day and a sensor-rule audit software license costs $50,000 per year. Preventing 1 outage pays back 4x in year one.
+- **Where Durable Value Sits:** Open math solvers are free; durable advantage sits in curated industrial sensor libraries, verified physical term menus, and safety sign-off workflows.
+- **Concrete Product Wedges:** Build-versus-buy favors buying an add-on rule checker for existing plant logs, plus geometry-safe sensor calibration tools for navigation teams.
+
+*Visual Cue: 2.5D Isometric Cutaway — Plant Sensor Logs → Paid Rule-Audit Layer → $200,000 Outage Prevention Gate.*
+
+<!-- Speaker Notes: Regulated industries cannot certify a black-box table of millions of numbers. Buyers pay for short, auditable formulas that engineers can inspect by hand. Open math code is easy to copy, so durable business value sits in clean domain term menus, noisy sensor connectors, and compliance audit trails. -->
+
+---
+
 # What This Keynote Does Not Show
 
 - **No Human-Approved Production Claims (`claims_allowed: false`):** All 3 subtopics remain in `draft_awaiting_meaning_review` pending independent human verification.

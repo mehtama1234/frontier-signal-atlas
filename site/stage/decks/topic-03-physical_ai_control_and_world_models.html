@@ -1,0 +1,337 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Physical AI, Control &amp; World Models — Frontier Signal Atlas</title>
+  <meta name="description" content="A Zero-Background, First-Principles Stage Keynote" />
+  <meta property="og:type" content="article" />
+  <meta property="og:title" content="Physical AI, Control &amp; World Models" />
+  <meta property="og:description" content="A Zero-Background, First-Principles Stage Keynote" />
+  <meta property="og:site_name" content="Frontier Signal Atlas" />
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:title" content="Physical AI, Control &amp; World Models" />
+  <meta name="twitter:description" content="A Zero-Background, First-Principles Stage Keynote" />
+  <style>
+    :root {
+      --canvas: #0B1020;
+      --surface: #11182C;
+      --surface-alt: #162038;
+      --ink: #F8FAFC;
+      --muted: #94A3B8;
+      --cyan: #0EA5E9;
+      --emerald: #10B981;
+      --amber: #F59E0B;
+      --border: rgba(148, 163, 184, 0.22);
+    }
+    * { box-sizing: border-box; }
+    html, body {
+      margin: 0; padding: 0;
+      background: #060914;
+      color: var(--ink);
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Inter, Roboto, Helvetica, Arial, sans-serif;
+      height: 100%;
+    }
+    .deck-shell {
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      padding: 20px 24px 72px;
+      gap: 14px;
+    }
+    .stage-wrap {
+      width: min(1240px, 96vw);
+      aspect-ratio: 16 / 9;
+      position: relative;
+      border-radius: 14px;
+      overflow: hidden;
+      border: 1px solid var(--border);
+      box-shadow: 0 28px 64px rgba(0,0,0,0.55);
+      background: var(--canvas);
+    }
+    .slide {
+      display: none;
+      width: 100%;
+      height: 100%;
+      padding: 28px 44px 22px;
+      background: radial-gradient(circle at 88% 12%, rgba(14,165,233,0.14), transparent 45%), var(--canvas);
+      flex-direction: column;
+      justify-content: space-between;
+    }
+    .slide.active { display: flex; }
+    .slide.slide-cover {
+      background: radial-gradient(circle at 85% 20%, rgba(14,165,233,0.22), transparent 48%),
+                  radial-gradient(circle at 15% 85%, rgba(16,185,129,0.12), transparent 44%),
+                  var(--canvas);
+    }
+    .slide-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 12px;
+      padding-bottom: 12px;
+      border-bottom: 1px solid var(--border);
+    }
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      font-size: 11px;
+      font-weight: 700;
+      letter-spacing: 0.12em;
+      color: var(--cyan);
+      text-transform: uppercase;
+    }
+    .header-meta { display: flex; align-items: center; gap: 10px; }
+    .gate-badge {
+      font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+      font-size: 11px;
+      padding: 3px 9px;
+      border-radius: 999px;
+      background: rgba(245,158,11,0.14);
+      border: 1px solid rgba(245,158,11,0.45);
+      color: #FCD34D;
+    }
+    .slide-num {
+      font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+      font-size: 12px;
+      color: var(--muted);
+    }
+    .slide-body {
+      flex: 1;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      gap: 14px;
+      padding: 12px 0;
+      overflow: hidden;
+    }
+    .slide-title {
+      margin: 0;
+      font-size: clamp(24px, 2.8vw, 38px);
+      line-height: 1.15;
+      letter-spacing: -0.02em;
+      color: var(--ink);
+    }
+    .slide-cover .slide-title {
+      font-size: clamp(30px, 3.6vw, 48px);
+    }
+    .slide-subtitle {
+      margin: 0;
+      font-size: clamp(15px, 1.5vw, 20px);
+      color: var(--cyan);
+      font-weight: 500;
+    }
+    .slide-bullets {
+      margin: 4px 0 0;
+      padding-left: 22px;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+      font-size: clamp(14px, 1.35vw, 18px);
+      line-height: 1.48;
+      color: #E2E8F0;
+    }
+    .slide-bullets li strong { color: var(--ink); }
+    .slide-bullets code, table code {
+      font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+      font-size: 0.88em;
+      background: rgba(14,165,233,0.12);
+      border: 1px solid rgba(14,165,233,0.28);
+      padding: 1px 5px;
+      border-radius: 4px;
+      color: #7DD3FC;
+    }
+    .table-wrap { overflow-x: auto; }
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 13px;
+    }
+    th, td {
+      padding: 7px 10px;
+      border-bottom: 1px solid var(--border);
+      text-align: left;
+    }
+    th {
+      color: var(--cyan);
+      font-size: 11px;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      background: rgba(14,165,233,0.08);
+    }
+    .visual-cue {
+      margin-top: 6px;
+      padding: 10px 14px;
+      border-radius: 8px;
+      background: rgba(16,185,129,0.10);
+      border: 1px solid rgba(16,185,129,0.35);
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      font-size: 13px;
+      color: #D1FAE5;
+    }
+    .cue-tag {
+      font-family: ui-monospace, monospace;
+      font-size: 10px;
+      font-weight: 700;
+      letter-spacing: 0.08em;
+      padding: 2px 7px;
+      border-radius: 4px;
+      background: rgba(16,185,129,0.22);
+      color: #34D399;
+      white-space: nowrap;
+    }
+    .slide-footer {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+      font-size: 11px;
+      color: var(--muted);
+      padding-top: 10px;
+      border-top: 1px solid var(--border);
+    }
+    .pin-badge { color: var(--emerald); }
+    .progress-track {
+      position: fixed;
+      top: 0; left: 0; right: 0;
+      height: 3px;
+      background: rgba(148,163,184,0.16);
+      z-index: 30;
+    }
+    .progress-fill {
+      height: 100%;
+      background: linear-gradient(90deg, var(--cyan), var(--emerald));
+      width: 0%;
+      transition: width 0.2s ease;
+    }
+    .controls {
+      position: fixed;
+      bottom: 14px;
+      left: 50%;
+      transform: translateX(-50%);
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      background: rgba(11,16,32,0.92);
+      border: 1px solid var(--border);
+      padding: 8px 14px;
+      border-radius: 999px;
+      backdrop-filter: blur(8px);
+      z-index: 30;
+    }
+    .controls button {
+      background: var(--surface-alt);
+      color: var(--ink);
+      border: 1px solid var(--border);
+      border-radius: 999px;
+      padding: 6px 13px;
+      font-size: 12px;
+      font-weight: 600;
+      cursor: pointer;
+    }
+    .controls button:hover { border-color: var(--cyan); color: #7DD3FC; }
+    .notes-drawer {
+      width: min(1240px, 96vw);
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 14px 18px;
+      font-size: 13.5px;
+      line-height: 1.55;
+      color: #CBD5E1;
+      display: none;
+    }
+    .notes-drawer.open { display: block; }
+    .notes-label {
+      font-family: ui-monospace, monospace;
+      font-size: 10px;
+      text-transform: uppercase;
+      letter-spacing: 0.1em;
+      color: var(--cyan);
+      margin-bottom: 4px;
+      font-weight: 700;
+    }
+    @media print {
+      @page { size: 13.333in 7.5in; margin: 0; }
+      html, body { background: var(--canvas) !important; -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+      .progress-track, .controls, .notes-drawer { display: none !important; }
+      .deck-shell { padding: 0; display: block; }
+      .stage-wrap { width: 13.333in; height: auto; aspect-ratio: auto; border: none; border-radius: 0; box-shadow: none; overflow: visible; }
+      .slide {
+        display: flex !important;
+        width: 13.333in;
+        height: 7.5in;
+        page-break-after: always;
+        break-after: page;
+      }
+      .slide:last-child { page-break-after: auto; break-after: auto; }
+    }
+  </style>
+</head>
+<body>
+  <div class="progress-track"><div class="progress-fill" id="progressFill"></div></div>
+  <main class="deck-shell">
+    <div class="stage-wrap" id="stage" data-slug="topic-03-physical_ai_control_and_world_models">
+      <section class="slide slide-cover active" data-index="0" data-notes="Welcome to Topic 3: Physical AI, Control, and World Models. Here we use concrete arithmetic to trace what changes when an AI program controls real motors, vehicles, or interactive 3D worlds. Every slide preserves real SHA-256 pins and clear disproof tests.">  <header class="slide-header">    <div class="brand"><svg width="26" height="26" viewBox="0 0 28 28" fill="none" aria-hidden="true"><polygon points="14,2 25,8.5 25,19.5 14,26 3,19.5 3,8.5" stroke="#0EA5E9" stroke-width="1.6" fill="#0F172A"/><polygon points="14,6 21,10 14,14 7,10" fill="#0EA5E9" fill-opacity="0.35"/><polygon points="7,10 14,14 14,22 7,18" fill="#10B981" fill-opacity="0.28"/><polygon points="21,10 14,14 14,22 21,18" fill="#0EA5E9" fill-opacity="0.18"/></svg><span>FRONTIER SIGNAL ATLAS · STAGE EDITION</span></div>    <div class="header-meta">      <span class="gate-badge">claims_allowed: false · draft_awaiting_meaning_review</span>      <span class="slide-num">1 / 11</span>    </div>  </header>  <div class="slide-body">    <h1 class="slide-title">Physical AI, Control &amp; World Models</h1>    <p class="slide-subtitle">A Zero-Background, First-Principles Stage Keynote</p>    <ul class="slide-bullets"><li><strong>Topic 03</strong> | <strong>6</strong> source-pinned frontier subtopics</li><li><strong>Hard Limits Hit:</strong> Feedback/Delay (2) · Information (1) · Sample Support (1) · Incentive/Proxy Gap (1) · Waiting/Movement (1)</li><li><strong>No analogies. No buzzwords. No unverified claims.</strong></li><li><strong>Review Gate:</strong> <code>claims_allowed: false</code> (<code>draft_awaiting_meaning_review</code>)</li></ul>          </div>  <footer class="slide-footer">    <span>Source: docs/stage/topic-03-physical_ai_control_and_world_models.md</span>    <span class="pin-badge">6 SHA-256 evidence pins</span>  </footer></section><section class="slide" data-index="1" data-notes="In physical environments, errors do not stay inside one sentence. They compound through mass, friction, and strict millisecond clocks, hitting five distinct hard limits.">  <header class="slide-header">    <div class="brand"><svg width="26" height="26" viewBox="0 0 28 28" fill="none" aria-hidden="true"><polygon points="14,2 25,8.5 25,19.5 14,26 3,19.5 3,8.5" stroke="#0EA5E9" stroke-width="1.6" fill="#0F172A"/><polygon points="14,6 21,10 14,14 7,10" fill="#0EA5E9" fill-opacity="0.35"/><polygon points="7,10 14,14 14,22 7,18" fill="#10B981" fill-opacity="0.28"/><polygon points="21,10 14,14 14,22 21,18" fill="#0EA5E9" fill-opacity="0.18"/></svg><span>FRONTIER SIGNAL ATLAS · STAGE EDITION</span></div>    <div class="header-meta">      <span class="gate-badge">claims_allowed: false · draft_awaiting_meaning_review</span>      <span class="slide-num">2 / 11</span>    </div>  </header>  <div class="slide-body">    <h1 class="slide-title">Start From Zero: Acting Inside a Moving Physical World</h1>        <ul class="slide-bullets"><li>A robot arm or vehicle must predict what happens next before moving a motor.</li><li>Every physical move permanently changes the position the system faces on the next tick.</li><li>A <code>2 cm</code> slip on step <code>1</code> puts the hardware in an unpracticed state on step <code>2</code>.</li><li>Waiting <code>810 ms</code> to render a preview lets a slipping cup drop before the hand reacts.</li><li>Safe control measures real state often, keeps distinct action choices separate, and drops background clutter.</li><li>Fast execution separates slow video-physics training from millisecond live motor commands.</li></ul>          </div>  <footer class="slide-footer">    <span>Source: docs/stage/topic-03-physical_ai_control_and_world_models.md</span>    <span class="pin-badge">6 SHA-256 evidence pins</span>  </footer></section><section class="slide" data-index="2" data-notes="Receding-horizon control trades global precomputation for fast local replanning. It breaks immediately if solving one short plan takes longer than the time before the hardware drifts outside its safe zone.">  <header class="slide-header">    <div class="brand"><svg width="26" height="26" viewBox="0 0 28 28" fill="none" aria-hidden="true"><polygon points="14,2 25,8.5 25,19.5 14,26 3,19.5 3,8.5" stroke="#0EA5E9" stroke-width="1.6" fill="#0F172A"/><polygon points="14,6 21,10 14,14 7,10" fill="#0EA5E9" fill-opacity="0.35"/><polygon points="7,10 14,14 14,22 7,18" fill="#10B981" fill-opacity="0.28"/><polygon points="21,10 14,14 14,22 21,18" fill="#0EA5E9" fill-opacity="0.18"/></svg><span>FRONTIER SIGNAL ATLAS · STAGE EDITION</span></div>    <div class="header-meta">      <span class="gate-badge">claims_allowed: false · draft_awaiting_meaning_review</span>      <span class="slide-num">3 / 11</span>    </div>  </header>  <div class="slide-body">    <h1 class="slide-title">1. Receding-Horizon Control with Learned World Models</h1>        <ul class="slide-bullets"><li><strong>Problem:</strong> How can a robot react to live disturbances without precomputing every possible state in advance?</li><li><strong>What Changes:</strong> Instead of precomputing <code>100^6 = 1</code> trillion table entries, the controller measures state every <code>0.1</code> seconds, plans <code>10</code> steps, and runs only step <code>1</code>.</li><li><strong>Why It Works:</strong> If wind nudges a drone <code>5 cm</code> sideways, the next <code>0.1</code>-second tick measures that offset and replans immediately inside safe limits.</li><li><strong>Hard Limit:</strong> <code>feedback_or_delay</code> — Frequent replanning caps drift between ticks before disturbances push hardware past safety walls.</li><li><strong>Disproof Test:</strong> Doubling replanning rate and tightening safe end zones still hits illegal states, proving physics mismatch rather than delay.</li><li><strong>Evidence Pin:</strong> <code>stanford-aa203-optimal-learning-control-concepts-research :: analysis/lectures/11.md</code> · SHA-256 <code>2dfd4cf2bd1406959d3a32f26db6e3c6acd49d35afb56f492ee2abe6acf00bfd</code> · Maturity: <code>deploying</code></li></ul>        <div class="visual-cue"><span class="cue-tag">2.5D VISUAL CUE</span><span>2.5D Isometric Cutaway — Live Sensor Reading → Short N-Step Plan Window → Single Executed Motor Step → Next Measurement Loop.</span></div>  </div>  <footer class="slide-footer">    <span>Source: docs/stage/topic-03-physical_ai_control_and_world_models.md</span>    <span class="pin-badge">6 SHA-256 evidence pins</span>  </footer></section><section class="slide" data-index="3" data-notes="When a robot can pass left at minus one meter or right at plus one meter, plain averaging drives straight into zero. Step-by-step noise removal picks one crisp valid branch at a time.">  <header class="slide-header">    <div class="brand"><svg width="26" height="26" viewBox="0 0 28 28" fill="none" aria-hidden="true"><polygon points="14,2 25,8.5 25,19.5 14,26 3,19.5 3,8.5" stroke="#0EA5E9" stroke-width="1.6" fill="#0F172A"/><polygon points="14,6 21,10 14,14 7,10" fill="#0EA5E9" fill-opacity="0.35"/><polygon points="7,10 14,14 14,22 7,18" fill="#10B981" fill-opacity="0.28"/><polygon points="21,10 14,14 14,22 21,18" fill="#0EA5E9" fill-opacity="0.18"/></svg><span>FRONTIER SIGNAL ATLAS · STAGE EDITION</span></div>    <div class="header-meta">      <span class="gate-badge">claims_allowed: false · draft_awaiting_meaning_review</span>      <span class="slide-num">4 / 11</span>    </div>  </header>  <div class="slide-body">    <h1 class="slide-title">2. Generative Diffusion for Multimodal Robot &amp; Media Control</h1>        <ul class="slide-bullets"><li><strong>Problem:</strong> How can a program pick a crisp move without averaging two valid choices into one crash?</li><li><strong>What Changes:</strong> Training adds known noise levels and learns to peel noise away step by step, starting from random static.</li><li><strong>Why It Works:</strong> Passing a pillar at <code>-1 m</code> (left) or <code>+1 m</code> (right) averages to <code>(-1 + 1) / 2 = 0</code> (crash); step-by-step noise removal commits cleanly to <code>-1</code> or <code>+1</code>.</li><li><strong>Hard Limit:</strong> <code>information</code> — Gradual noise removal preserves separate valid peaks instead of collapsing them into one bad average.</li><li><strong>Disproof Test:</strong> A deterministic sampler still blurs valid choices into averages even with more steps, showing missing input signal.</li><li><strong>Evidence Pin:</strong> <code>stanford-course-concepts-research :: analysis/lectures/cme296-01.md</code> · SHA-256 <code>7cf681d006e9026c001419d800df765869b7587717ee7c32f8fffa0789bcf084</code> · Maturity: <code>inflecting</code></li></ul>        <div class="visual-cue"><span class="cue-tag">2.5D VISUAL CUE</span><span>2.5D Isometric Cutaway — Pure Static Block → Sequential Noise-Removal Gates → Distinct Sharp Action Branches.</span></div>  </div>  <footer class="slide-footer">    <span>Source: docs/stage/topic-03-physical_ai_control_and_world_models.md</span>    <span class="pin-badge">6 SHA-256 evidence pins</span>  </footer></section><section class="slide" data-index="4" data-notes="Perfect runs never show how to recover from a mistake. Once a cloned controller slips ten centimeters off track, errors multiply rapidly unless off-track recovery states are recorded.">  <header class="slide-header">    <div class="brand"><svg width="26" height="26" viewBox="0 0 28 28" fill="none" aria-hidden="true"><polygon points="14,2 25,8.5 25,19.5 14,26 3,19.5 3,8.5" stroke="#0EA5E9" stroke-width="1.6" fill="#0F172A"/><polygon points="14,6 21,10 14,14 7,10" fill="#0EA5E9" fill-opacity="0.35"/><polygon points="7,10 14,14 14,22 7,18" fill="#10B981" fill-opacity="0.28"/><polygon points="21,10 14,14 14,22 21,18" fill="#0EA5E9" fill-opacity="0.18"/></svg><span>FRONTIER SIGNAL ATLAS · STAGE EDITION</span></div>    <div class="header-meta">      <span class="gate-badge">claims_allowed: false · draft_awaiting_meaning_review</span>      <span class="slide-num">5 / 11</span>    </div>  </header>  <div class="slide-body">    <h1 class="slide-title">3. Compounding Error &amp; Distribution Shift in Imitation Learning</h1>        <ul class="slide-bullets"><li><strong>Problem:</strong> Why does a robot copying flawless human runs still drift off track and crash when left alone?</li><li><strong>What Changes:</strong> Engineers record human recovery moves on drifted states (<code>10 cm</code> off-center) instead of flawless center-line runs alone.</li><li><strong>Why It Works:</strong> If center-line error is <code>1%</code> per step but off-track error jumps to <code>20%</code>, mistakes grow as <code>steps * steps</code> until recovery examples teach steering back.</li><li><strong>Hard Limit:</strong> <code>sample_support</code> — Without training examples around drifted edges, tiny slips multiply quadratically with run length.</li><li><strong>Disproof Test:</strong> Adding more flawless center-line runs cuts drift crashes as fast as adding recovery labels on drifted states.</li><li><strong>Evidence Pin:</strong> <code>stanford-aa203-optimal-learning-control-concepts-research :: analysis/lectures/15.md</code> · SHA-256 <code>2674bf29e29aadcb71f74b0615c181920980fb3d1470f68a5504fe1c1a91603b</code> · Maturity: <code>bottlenecked</code></li></ul>        <div class="visual-cue"><span class="cue-tag">2.5D VISUAL CUE</span><span>2.5D Isometric Cutaway — Narrow Expert Track → Drifted Learner Path → Corrective Recovery Arrows Back to Support.</span></div>  </div>  <footer class="slide-footer">    <span>Source: docs/stage/topic-03-physical_ai_control_and_world_models.md</span>    <span class="pin-badge">6 SHA-256 evidence pins</span>  </footer></section><section class="slide" data-index="5" data-notes="Raw pixel error is a poor score for physical control because shifting background shadows dominate the dot count. Predicting compact scene summaries fixes that gap unless the summary drops a tiny vital object such as a thin wire.">  <header class="slide-header">    <div class="brand"><svg width="26" height="26" viewBox="0 0 28 28" fill="none" aria-hidden="true"><polygon points="14,2 25,8.5 25,19.5 14,26 3,19.5 3,8.5" stroke="#0EA5E9" stroke-width="1.6" fill="#0F172A"/><polygon points="14,6 21,10 14,14 7,10" fill="#0EA5E9" fill-opacity="0.35"/><polygon points="7,10 14,14 14,22 7,18" fill="#10B981" fill-opacity="0.28"/><polygon points="21,10 14,14 14,22 21,18" fill="#0EA5E9" fill-opacity="0.18"/></svg><span>FRONTIER SIGNAL ATLAS · STAGE EDITION</span></div>    <div class="header-meta">      <span class="gate-badge">claims_allowed: false · draft_awaiting_meaning_review</span>      <span class="slide-num">6 / 11</span>    </div>  </header>  <div class="slide-body">    <h1 class="slide-title">4. Latent Joint-Embedding Predictors (JEPA) vs. Pixel-Space World Models</h1>        <ul class="slide-bullets"><li><strong>Problem:</strong> Why does predicting every raw camera dot often make a robot worse at planning its next move?</li><li><strong>What Changes:</strong> The program compresses each camera frame into a <code>64</code>-number summary and predicts the next <code>64</code> numbers instead of raw image dots.</li><li><strong>Why It Works:</strong> In a <code>10,000</code>-dot frame with <code>9,900</code> background shadow dots and <code>100</code> cup dots, pixel error wastes <code>99%</code> of its weight on irrelevant shadows.</li><li><strong>Hard Limit:</strong> <code>incentive_or_proxy_gap</code> — Raw pixel error rewards predicting background clutter instead of small physical contact points.</li><li><strong>Disproof Test:</strong> Adding random background textures drops a compact-summary planner&#x27;s success rate as sharply as a raw-pixel planner.</li><li><strong>Evidence Pin:</strong> <code>upenn-cis6280-world-models-concepts-research :: analysis/why-ladder/l06-jepa-masked-latent-prediction.json</code> · SHA-256 <code>c16a72202c9bc232ac457d7bfc5e426d105efa48c755531a19263a779e8125c0</code> · Maturity: <code>inflecting</code></li></ul>        <div class="visual-cue"><span class="cue-tag">2.5D VISUAL CUE</span><span>2.5D Isometric Cutaway — Cluttered Camera Frame → Compact Feature Encoder → Direct Summary Transition Predictor.</span></div>  </div>  <footer class="slide-footer">    <span>Source: docs/stage/topic-03-physical_ai_control_and_world_models.md</span>    <span class="pin-badge">6 SHA-256 evidence pins</span>  </footer></section><section class="slide" data-index="6" data-notes="Training only on spotless recorded frames leaves a video simulator helpless when its own live frames contain slight flaws. Self Forcing plus four-step jumps attack both error pile-up and frame wait time at once.">  <header class="slide-header">    <div class="brand"><svg width="26" height="26" viewBox="0 0 28 28" fill="none" aria-hidden="true"><polygon points="14,2 25,8.5 25,19.5 14,26 3,19.5 3,8.5" stroke="#0EA5E9" stroke-width="1.6" fill="#0F172A"/><polygon points="14,6 21,10 14,14 7,10" fill="#0EA5E9" fill-opacity="0.35"/><polygon points="7,10 14,14 14,22 7,18" fill="#10B981" fill-opacity="0.28"/><polygon points="21,10 14,14 14,22 21,18" fill="#0EA5E9" fill-opacity="0.18"/></svg><span>FRONTIER SIGNAL ATLAS · STAGE EDITION</span></div>    <div class="header-meta">      <span class="gate-badge">claims_allowed: false · draft_awaiting_meaning_review</span>      <span class="slide-num">7 / 11</span>    </div>  </header>  <div class="slide-body">    <h1 class="slide-title">5. Autoregressive Video World Models: Self Forcing &amp; Fast Flow Sampling</h1>        <ul class="slide-bullets"><li><strong>Problem:</strong> Why do video simulators that look sharp for <code>1</code> second dissolve into blurry chaos under live steering?</li><li><strong>What Changes:</strong> Training feeds the program its own flawed past frames (Self Forcing) and shrinks <code>50</code> slow noise-removal passes into <code>4</code> fast jumps.</li><li><strong>Why It Works:</strong> Cutting <code>50</code> passes at <code>20 ms</code> (<code>1,000 ms</code>) down to <code>4</code> jumps (<code>80 ms</code>) enables live steering, while practicing on flawed frames stops drift pile-up.</li><li><strong>Hard Limit:</strong> <code>feedback_or_delay</code> — Uncorrected frame errors compound across steps, while <code>1</code>-second rendering stalls interactive steering.</li><li><strong>Disproof Test:</strong> A Self-Forcing <code>4</code>-step model collapses at the exact same rollout frame as a clean-history baseline of equal size.</li><li><strong>Evidence Pin:</strong> <code>upenn-cis6280-world-models-concepts-research :: analysis/why-ladder/l14-fast-sampling-self-forcing-interactive.json</code> · SHA-256 <code>3ef669d21f11f8c5d773778cf512f34b43c0f207ffb15e507e884c5b06c7ee36</code> · Maturity: <code>inflecting</code></li></ul>        <div class="visual-cue"><span class="cue-tag">2.5D VISUAL CUE</span><span>2.5D Isometric Cutaway — Generated Frame Loop → Self-Forcing Error Correction → Few-Step Fast Flow Output.</span></div>  </div>  <footer class="slide-footer">    <span>Source: docs/stage/topic-03-physical_ai_control_and_world_models.md</span>    <span class="pin-badge">6 SHA-256 evidence pins</span>  </footer></section><section class="slide" data-index="7" data-notes="World-Action Models separate training time from live reaction time. They learn contact physics from broad video during training, then bypass heavy frame rendering at runtime so motor commands hit strict millisecond budgets.">  <header class="slide-header">    <div class="brand"><svg width="26" height="26" viewBox="0 0 28 28" fill="none" aria-hidden="true"><polygon points="14,2 25,8.5 25,19.5 14,26 3,19.5 3,8.5" stroke="#0EA5E9" stroke-width="1.6" fill="#0F172A"/><polygon points="14,6 21,10 14,14 7,10" fill="#0EA5E9" fill-opacity="0.35"/><polygon points="7,10 14,14 14,22 7,18" fill="#10B981" fill-opacity="0.28"/><polygon points="21,10 14,14 14,22 21,18" fill="#0EA5E9" fill-opacity="0.18"/></svg><span>FRONTIER SIGNAL ATLAS · STAGE EDITION</span></div>    <div class="header-meta">      <span class="gate-badge">claims_allowed: false · draft_awaiting_meaning_review</span>      <span class="slide-num">8 / 11</span>    </div>  </header>  <div class="slide-body">    <h1 class="slide-title">6. 3D/4D Spatial Worlds &amp; Real-Time World-Action Models (WAMs)</h1>        <ul class="slide-bullets"><li><strong>Problem:</strong> How can a robot learn physics from abundant video without becoming too slow to catch slipping objects?</li><li><strong>What Changes:</strong> World-Action Models train future 3D/video prediction together with motor outputs, then skip video rendering during live runs.</li><li><strong>Why It Works:</strong> Shared video training teaches object motion, while skipping live rendering cuts reaction time from <code>810 ms</code> down to <code>190 ms</code> before a slipping object falls.</li><li><strong>Hard Limit:</strong> <code>waiting_or_movement</code> — Robots run on strict millisecond clocks, so waiting <code>810 ms</code> for rendered frames turns slips into drops.</li><li><strong>Disproof Test:</strong> Skipping live visual rollout drops success to an action-only baseline, or <code>810 ms</code> render-then-act beats <code>190 ms</code> direct control.</li><li><strong>Evidence Pin:</strong> <code>upenn-cis6280-world-models-concepts-research :: analysis/why-ladder/l18-robotics-vla-world-action-models.json</code> · SHA-256 <code>1e317a6eae024332808b7164b64729a3b1e9be9b8a24c0fdea7aab609cc12e3f</code> · Maturity: <code>emerging</code></li></ul>        <div class="visual-cue"><span class="cue-tag">2.5D VISUAL CUE</span><span>2.5D Isometric Cutaway — Shared Video-Physics Training Backbone → Fast 190 ms Direct Motor Output Path.</span></div>  </div>  <footer class="slide-footer">    <span>Source: docs/stage/topic-03-physical_ai_control_and_world_models.md</span>    <span class="pin-badge">6 SHA-256 evidence pins</span>  </footer></section><section class="slide" data-index="8" data-notes="Over the next three to five years, physical AI advances fastest in structured cells where short replanning, fast direct motor outputs, and persistent 3D maps hold. Open-ended home tasks stall wherever recovery data is missing.">  <header class="slide-header">    <div class="brand"><svg width="26" height="26" viewBox="0 0 28 28" fill="none" aria-hidden="true"><polygon points="14,2 25,8.5 25,19.5 14,26 3,19.5 3,8.5" stroke="#0EA5E9" stroke-width="1.6" fill="#0F172A"/><polygon points="14,6 21,10 14,14 7,10" fill="#0EA5E9" fill-opacity="0.35"/><polygon points="7,10 14,14 14,22 7,18" fill="#10B981" fill-opacity="0.28"/><polygon points="21,10 14,14 14,22 21,18" fill="#0EA5E9" fill-opacity="0.18"/></svg><span>FRONTIER SIGNAL ATLAS · STAGE EDITION</span></div>    <div class="header-meta">      <span class="gate-badge">claims_allowed: false · draft_awaiting_meaning_review</span>      <span class="slide-num">9 / 11</span>    </div>  </header>  <div class="slide-body">    <h1 class="slide-title">Next 3–5 Year Horizon: Where Physical AI Is Headed</h1>        <ul class="slide-bullets"><li><strong>Sub-200 ms Direct Control:</strong> World-Action Models train on broad video physics, then drop live rendering to hit <code>190 ms</code> or faster motor reaction loops.</li><li><strong>Self-Forcing Simulators:</strong> Interactive simulators compress <code>50</code> slow passes (<code>1,000 ms</code>) into <code>4</code> fast jumps (<code>80 ms</code>) while practicing drift repair on their own flawed frames.</li><li><strong>Persistent 3D Memory:</strong> Online render-and-compare maps cut memory by <code>90%</code> (<code>&lt; 12 GiB</code> at <code>600</code> views), keeping pose drift bounded across longer warehouse runs.</li><li><strong>What Stalls:</strong> General household robots without off-path recovery data (<code>10 cm</code> drifted states) and unverified closed-loop safety in unstructured spaces.</li><li><strong>Settling Test:</strong> Measure drop and crash rates over <code>100</code>-step live runs under wind or slip; clean <code>3</code>-second demos do not settle real reliability.</li></ul>          </div>  <footer class="slide-footer">    <span>Source: docs/stage/topic-03-physical_ai_control_and_world_models.md</span>    <span class="pin-badge">6 SHA-256 evidence pins</span>  </footer></section><section class="slide" data-index="9" data-notes="Factory and fleet buyers pay for uptime and safety, not pretty rendered videos. The durable commercial wedges sit in fast direct controllers, off-path recovery data capture, and strict safety envelopes.">  <header class="slide-header">    <div class="brand"><svg width="26" height="26" viewBox="0 0 28 28" fill="none" aria-hidden="true"><polygon points="14,2 25,8.5 25,19.5 14,26 3,19.5 3,8.5" stroke="#0EA5E9" stroke-width="1.6" fill="#0F172A"/><polygon points="14,6 21,10 14,14 7,10" fill="#0EA5E9" fill-opacity="0.35"/><polygon points="7,10 14,14 14,22 7,18" fill="#10B981" fill-opacity="0.28"/><polygon points="21,10 14,14 14,22 21,18" fill="#0EA5E9" fill-opacity="0.18"/></svg><span>FRONTIER SIGNAL ATLAS · STAGE EDITION</span></div>    <div class="header-meta">      <span class="gate-badge">claims_allowed: false · draft_awaiting_meaning_review</span>      <span class="slide-num">10 / 11</span>    </div>  </header>  <div class="slide-body">    <h1 class="slide-title">Commercial &amp; Product Opportunities</h1>        <ul class="slide-bullets"><li><strong>Who Pays:</strong> Warehouse logistics operators, automotive assembly plants, semiconductor fab handlers, and autonomous vehicle validation teams.</li><li><strong>Plain Unit Economics:</strong> Suppose <code>1</code> factory workcell stops <code>2</code> hours per week from dropped parts at <code>$2,500</code> per downtime hour (<code>$260,000</code> per year). Cutting reaction delay from <code>810 ms</code> to <code>190 ms</code> and logging off-path recoveries pays back hardware cost in months.</li><li><strong>Build vs. Buy:</strong> Generic video models commoditize; durable value sits in force-capped controllers, off-track recovery datasets, and <code>0 ms</code> train-only 3D experts.</li><li><strong>Open vs. Proprietary Moats:</strong> Open video models are widely shared; proprietary moats hold in real contact-force logs, recovery teleoperation runs, and certified safety envelopes.</li><li><strong>Concrete Product Wedges:</strong> Fast-reaction workcell controllers, off-path recovery recording rigs, <code>80 ms</code> interactive operator simulators, and online 3D pose-drift monitors.</li></ul>          </div>  <footer class="slide-footer">    <span>Source: docs/stage/topic-03-physical_ai_control_and_world_models.md</span>    <span class="pin-badge">6 SHA-256 evidence pins</span>  </footer></section><section class="slide" data-index="10" data-notes="Always close by naming what the slides do not prove. Physical control still demands real hardware testing, persistent 3D memory for hidden objects, and human review before any claim leaves claims_allowed: false. Thank you.">  <header class="slide-header">    <div class="brand"><svg width="26" height="26" viewBox="0 0 28 28" fill="none" aria-hidden="true"><polygon points="14,2 25,8.5 25,19.5 14,26 3,19.5 3,8.5" stroke="#0EA5E9" stroke-width="1.6" fill="#0F172A"/><polygon points="14,6 21,10 14,14 7,10" fill="#0EA5E9" fill-opacity="0.35"/><polygon points="7,10 14,14 14,22 7,18" fill="#10B981" fill-opacity="0.28"/><polygon points="21,10 14,14 14,22 21,18" fill="#0EA5E9" fill-opacity="0.18"/></svg><span>FRONTIER SIGNAL ATLAS · STAGE EDITION</span></div>    <div class="header-meta">      <span class="gate-badge">claims_allowed: false · draft_awaiting_meaning_review</span>      <span class="slide-num">11 / 11</span>    </div>  </header>  <div class="slide-body">    <h1 class="slide-title">What This Keynote Does Not Show</h1>        <ul class="slide-bullets"><li><strong>No Human-Approved Production Claims (<code>claims_allowed: false</code>):</strong> All six subtopics stay in <code>draft_awaiting_meaning_review</code> until human sign-off.</li><li><strong>No Live Robot Fleet Safety Certification:</strong> Timing figures such as <code>190 ms</code> vs. <code>810 ms</code> come from pinned literature summaries, not attached hardware.</li><li><strong>No Long-Horizon Memory Guarantee:</strong> Fast frame models still fail when key objects leave the camera view for extended periods.</li><li><strong>Pinned Anchor Repositories:</strong> <code>stanford-aa203-optimal-learning-control-concepts-research</code>, <code>stanford-course-concepts-research</code>, and <code>upenn-cis6280-world-models-concepts-research</code>.</li></ul>          </div>  <footer class="slide-footer">    <span>Source: docs/stage/topic-03-physical_ai_control_and_world_models.md</span>    <span class="pin-badge">6 SHA-256 evidence pins</span>  </footer></section>
+    </div>
+    <aside class="notes-drawer" id="notesDrawer" aria-live="polite">
+      <div class="notes-label">Speaker Notes</div>
+      <div id="notesText"></div>
+    </aside>
+  </main>
+  <nav class="controls" aria-label="Slide navigation">
+    <button type="button" id="prevBtn">← Prev</button>
+    <span id="counter" style="font-family:ui-monospace,monospace;font-size:12px;color:#94A3B8;padding:0 6px;">1 / 11</span>
+    <button type="button" id="nextBtn">Next →</button>
+    <button type="button" id="notesBtn">Notes (N)</button>
+    <button type="button" onclick="window.print()">Print 16:9 PDF</button>
+  </nav>
+  <script>
+    (function() {
+      const slides = Array.from(document.querySelectorAll('.slide'));
+      const counter = document.getElementById('counter');
+      const fill = document.getElementById('progressFill');
+      const notesDrawer = document.getElementById('notesDrawer');
+      const notesText = document.getElementById('notesText');
+      let idx = 0;
+      let touchStartX = null;
+
+      function show(nextIdx) {
+        idx = Math.max(0, Math.min(slides.length - 1, nextIdx));
+        slides.forEach((s, i) => s.classList.toggle('active', i === idx));
+        counter.textContent = (idx + 1) + ' / ' + slides.length;
+        fill.style.width = (((idx + 1) / Math.max(1, slides.length)) * 100) + '%';
+        notesText.textContent = slides[idx]?.getAttribute('data-notes') || '';
+      }
+
+      document.getElementById('prevBtn').addEventListener('click', () => show(idx - 1));
+      document.getElementById('nextBtn').addEventListener('click', () => show(idx + 1));
+      document.getElementById('notesBtn').addEventListener('click', () => notesDrawer.classList.toggle('open'));
+
+      document.addEventListener('keydown', (e) => {
+        if (e.key === 'ArrowRight' || e.key === ' ') { e.preventDefault(); show(idx + 1); }
+        else if (e.key === 'ArrowLeft') { e.preventDefault(); show(idx - 1); }
+        else if (e.key === 'Home') { e.preventDefault(); show(0); }
+        else if (e.key === 'End') { e.preventDefault(); show(slides.length - 1); }
+        else if (e.key.toLowerCase() === 'n') { notesDrawer.classList.toggle('open'); }
+      });
+
+      const stage = document.getElementById('stage');
+      stage.addEventListener('touchstart', (e) => { touchStartX = e.changedTouches[0].clientX; }, { passive: true });
+      stage.addEventListener('touchend', (e) => {
+        if (touchStartX === null) return;
+        const dx = e.changedTouches[0].clientX - touchStartX;
+        if (Math.abs(dx) > 40) show(dx < 0 ? idx + 1 : idx - 1);
+        touchStartX = null;
+      }, { passive: true });
+
+      show(0);
+    })();
+  </script>
+</body>
+</html>

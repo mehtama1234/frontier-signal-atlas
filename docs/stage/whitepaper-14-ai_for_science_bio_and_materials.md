@@ -76,7 +76,30 @@ Every subtopic below connects one scientific wall to its concrete arithmetic and
 
 ---
 
-## 3. What This Whitepaper Does Not Show
+## 3. Next 3–5 Year Horizon
+
+Over the next 3 to 5 years, scientific AI shifts from generating millions of unverified screen candidates to closing the physical feedback loop in wet labs and weather centers.
+
+1. **Concrete Engineering Milestones:** All-atom biomolecular models will expand from static crystal shapes into moving cell-assay records. Robotic synthesis benches will log every failed powder mix and furnace run automatically, and weather centers will pair fast learned forecasts with hard mass-and-energy conservation checks.
+2. **Walls That Move vs. Walls That Hold:** Virtual search time shrinks to minutes, while physical synthesis delay (`feedback_or_delay`) and sparse human-cell data (`sample_support`) stay binding. Extreme-weather physics conservation (`boundary_constraint`) will remain a strict safety wall.
+3. **Measurable Test That Settles the Debate:** Track physical first-try synthesis yield and real lab binding rates rather than virtual screen scores. Suppose a robotic bench cuts one experiment cycle from 14 days to 2 days, raising learning rounds from 3 per year to 26 per year. Progress is real only when real lab hit rates rise across those rounds.
+4. **What Stalls:** Purely virtual crystal catalogs lacking physical furnace recipes, and unchecked data-only weather shortcuts that drift outside historical storm records.
+
+---
+
+## 4. Commercial & Product Opportunities
+
+1. **Who Pays:** Pharmaceutical companies, battery and chip material suppliers, electric utilities, crop firms, and property insurers pricing extreme storm risk.
+2. **Unit Economics in Plain Numbers:** Suppose 1 failed late-stage drug trial costs $200,000,000, while an automated early cell-and-binding screen costs $2,000,000. Eliminating just 1 doomed candidate before human trials yields a 100-to-1 cost avoidance.
+3. **Where Durable Value Sits (Build vs. Buy, Open vs. Proprietary):** Open protein and crystal models make virtual candidate generation widely available. Durable commercial value sits in private pass-fail wet-lab datasets, jam-resistant robotic benches, and physics-verified forecast engines. Most R&D groups should buy open or hosted prediction tools and invest internal budgets in clean experimental data capture.
+4. **Concrete Product Wedges:**
+   - **Closed-Loop Contract Wet Labs:** Pay-per-assay robotic benches that return both raw failed measurements and passing yields directly to client planners.
+   - **Furnace Recipe Planners:** Software that pairs crystal stability checks with tested temperature, pressure, and precursor-powder paths.
+   - **Physics-Guarded Storm Feeds:** Fast 100-scenario weather ensembles with strict energy-balance checks sold to power grids and insurers.
+
+---
+
+## 5. What This Whitepaper Does Not Show
 
 1. **No Human-Approved Claims Yet (`claims_allowed: false`):** All 4 subtopics remain in `draft_awaiting_meaning_review` status until independent human review completes.
 2. **No Clinical or Lab Safety Certification:** Computational shortlists and fast neural weather models do not replace wet-lab assays, clinical trials, or certified engineering solvers.

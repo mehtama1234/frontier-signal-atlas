@@ -16,7 +16,7 @@ from .db.models import RepoSource
 from .db.migrations import upgrade_database
 from .db.seed_from_repos import seed_all
 from .db.session import ROOT, Session, engine
-from .routers import agents, atlas, blind_review, decisions, fabric, hardware_evidence, health, labs, local_kpis, operations, outcomes, platform_feedback, prototypes, reviewer
+from .routers import agents, atlas, blind_review, community, decisions, enterprise, fabric, hardware_evidence, health, labs, local_kpis, operations, outcomes, platform_feedback, prototypes, reviewer
 from .services.agent_jobs import (
     ensure_agent_job_coordinator_slots,
     quarantine_untracked_running_runs,
@@ -212,5 +212,5 @@ def ready():
     return {"status": "ready", "database": "ok"}
 
 
-for module in (health, atlas, labs, agents, operations, local_kpis, fabric, decisions, outcomes, blind_review, reviewer, hardware_evidence, platform_feedback, prototypes):
+for module in (health, atlas, labs, agents, operations, local_kpis, fabric, decisions, outcomes, blind_review, reviewer, hardware_evidence, platform_feedback, prototypes, enterprise, community):
     app.include_router(module.router, prefix="/api/v1")

@@ -1,0 +1,204 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>World-Model Evaluation, Physics Verification &amp; Deployment Economics — Frontier Signal Atlas Whitepaper</title>
+  <meta name="description" content="A Zero-Background, First-Principles Executive Whitepaper (Stage Edition)" />
+  <meta property="og:type" content="article" />
+  <meta property="og:title" content="World-Model Evaluation, Physics Verification &amp; Deployment Economics" />
+  <meta property="og:description" content="A Zero-Background, First-Principles Executive Whitepaper (Stage Edition)" />
+  <meta property="og:site_name" content="Frontier Signal Atlas" />
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:title" content="World-Model Evaluation, Physics Verification &amp; Deployment Economics" />
+  <meta name="twitter:description" content="A Zero-Background, First-Principles Executive Whitepaper (Stage Edition)" />
+  <style>
+    :root {
+      --canvas: #0B1020;
+      --surface: #11182C;
+      --ink: #F8FAFC;
+      --body-ink: #E2E8F0;
+      --muted: #94A3B8;
+      --cyan: #0EA5E9;
+      --emerald: #10B981;
+      --amber: #F59E0B;
+      --border: rgba(148,163,184,0.22);
+    }
+    * { box-sizing: border-box; }
+    html { scroll-behavior: smooth; }
+    body {
+      margin: 0;
+      background: var(--canvas);
+      color: var(--body-ink);
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Inter, Roboto, Helvetica, Arial, sans-serif;
+      line-height: 1.68;
+    }
+    .read-progress {
+      position: fixed; top: 0; left: 0; right: 0; height: 3px;
+      background: rgba(148,163,184,0.16); z-index: 40;
+    }
+    .read-progress-bar {
+      height: 100%; width: 0%;
+      background: linear-gradient(90deg, var(--cyan), var(--emerald));
+    }
+    .hero {
+      border-bottom: 1px solid var(--border);
+      background: radial-gradient(circle at 86% 18%, rgba(14,165,233,0.18), transparent 45%), var(--surface);
+      padding: 40px 24px 32px;
+    }
+    .hero-inner { max-width: 1120px; margin: 0 auto; }
+    .brand-row {
+      display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: 12px;
+      margin-bottom: 18px;
+    }
+    .brand {
+      display: flex; align-items: center; gap: 10px;
+      font-size: 11px; font-weight: 700; letter-spacing: 0.12em; color: var(--cyan); text-transform: uppercase;
+    }
+    .hero-actions { display: flex; gap: 8px; flex-wrap: wrap; align-items: center; }
+    .gate-badge {
+      font-family: ui-monospace, monospace; font-size: 11px; padding: 4px 10px; border-radius: 999px;
+      background: rgba(245,158,11,0.14); border: 1px solid rgba(245,158,11,0.45); color: #FCD34D;
+    }
+    .print-btn {
+      background: var(--cyan); color: #04131E; border: none; border-radius: 8px;
+      padding: 6px 13px; font-size: 12px; font-weight: 700; cursor: pointer;
+    }
+    .hero h1 {
+      margin: 0 0 8px; font-size: clamp(28px, 3.6vw, 44px); line-height: 1.12; color: var(--ink);
+      letter-spacing: -0.02em;
+    }
+    .hero-sub { margin: 0 0 14px; font-size: 17px; color: #BAE6FD; }
+    .hero-meta {
+      display: flex; flex-wrap: wrap; gap: 16px;
+      font-family: ui-monospace, monospace; font-size: 12px; color: var(--muted);
+    }
+    .layout {
+      max-width: 1120px; margin: 0 auto; padding: 32px 24px 72px;
+      display: grid; grid-template-columns: 240px minmax(0, 1fr); gap: 36px; align-items: start;
+    }
+    .toc {
+      position: sticky; top: 24px;
+      background: var(--surface); border: 1px solid var(--border); border-radius: 12px; padding: 16px;
+    }
+    .toc-title {
+      font-size: 11px; text-transform: uppercase; letter-spacing: 0.1em; color: var(--cyan);
+      font-weight: 700; margin: 0 0 10px;
+    }
+    .toc ul { list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; gap: 8px; }
+    .toc a { color: var(--muted); text-decoration: none; font-size: 13px; line-height: 1.35; display: block; }
+    .toc a:hover { color: var(--ink); }
+    .content { min-width: 0; display: flex; flex-direction: column; gap: 28px; }
+    .wp-section {
+      background: var(--surface); border: 1px solid var(--border); border-radius: 12px; padding: 24px 28px;
+    }
+    .sec-head-row {
+      display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 10px;
+      border-bottom: 1px solid var(--border); padding-bottom: 10px; margin-bottom: 14px;
+    }
+    .wp-section h2 { margin: 0; font-size: 22px; color: var(--ink); }
+    .wp-sub { margin-top: 18px; padding-top: 14px; border-top: 1px dashed var(--border); }
+    .wp-sub h3 { margin: 0 0 10px; font-size: 17px; color: #7DD3FC; }
+    .sec-pills { display: flex; gap: 6px; }
+    .pill {
+      font-size: 11px; font-weight: 700; padding: 2px 8px; border-radius: 999px;
+      font-family: ui-monospace, monospace;
+    }
+    .pill-cyan { background: rgba(14,165,233,0.16); color: #7DD3FC; border: 1px solid rgba(14,165,233,0.4); }
+    .pill-emerald { background: rgba(16,185,129,0.16); color: #6EE7B7; border: 1px solid rgba(16,185,129,0.4); }
+    .sd-list, .sd-olist { padding-left: 22px; margin: 10px 0; }
+    .sd-list li, .sd-olist li { margin-bottom: 8px; }
+    .sd-quote {
+      margin: 12px 0; padding: 12px 16px; border-left: 3px solid var(--cyan);
+      background: rgba(14,165,233,0.08); border-radius: 0 8px 8px 0;
+    }
+    .sd-table-wrap { overflow-x: auto; margin: 14px 0; }
+    .sd-table { width: 100%; border-collapse: collapse; font-size: 14px; }
+    .sd-table th, .sd-table td { padding: 8px 10px; border-bottom: 1px solid var(--border); text-align: left; }
+    .sd-table th { color: var(--cyan); font-size: 11px; text-transform: uppercase; letter-spacing: 0.06em; }
+    code {
+      font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+      font-size: 0.88em; background: rgba(14,165,233,0.12);
+      border: 1px solid rgba(14,165,233,0.25); padding: 1px 5px; border-radius: 4px; color: #7DD3FC;
+    }
+    .pin-list { list-style: none; padding: 0; margin: 0; display: flex; flex-direction: column; gap: 6px; }
+    @media (max-width: 840px) {
+      .layout { grid-template-columns: 1fr; }
+      .toc { position: static; }
+    }
+    @media print {
+      @page { size: Letter portrait; margin: 0.55in; }
+      body { background: #FFFFFF; color: #0F172A; font-size: 11pt; }
+      .read-progress, .toc, .print-btn { display: none !important; }
+      .hero { background: #F8FAFC; color: #0F172A; border-bottom: 2px solid #0B1020; padding: 16px 0; }
+      .hero h1 { color: #0B1020; }
+      .hero-sub { color: #334155; }
+      .layout { display: block; padding: 16px 0; }
+      .wp-section { background: #FFFFFF; border: 1px solid #CBD5E1; break-inside: avoid-page; margin-bottom: 14px; }
+      .wp-section h2, .wp-sub h3 { color: #0B1020; }
+      code { background: #F1F5F9; color: #0F172A; border-color: #CBD5E1; }
+    }
+  </style>
+</head>
+<body>
+  <div class="read-progress"><div class="read-progress-bar" id="readBar"></div></div>
+  <header class="hero">
+    <div class="hero-inner">
+      <div class="brand-row">
+        <div class="brand"><svg width="26" height="26" viewBox="0 0 28 28" fill="none" aria-hidden="true"><polygon points="14,2 25,8.5 25,19.5 14,26 3,19.5 3,8.5" stroke="#0EA5E9" stroke-width="1.6" fill="#0F172A"/><polygon points="14,6 21,10 14,14 7,10" fill="#0EA5E9" fill-opacity="0.35"/><polygon points="7,10 14,14 14,22 7,18" fill="#10B981" fill-opacity="0.28"/><polygon points="21,10 14,14 14,22 21,18" fill="#0EA5E9" fill-opacity="0.18"/></svg><span>FRONTIER SIGNAL ATLAS · STAGE WHITEPAPER</span></div>
+        <div class="hero-actions">
+          <span class="gate-badge">claims_allowed: false · draft_awaiting_meaning_review</span>
+          <button type="button" class="print-btn" onclick="window.print()">Print / Save PDF</button>
+        </div>
+      </div>
+      <h1>World-Model Evaluation, Physics Verification &amp; Deployment Economics</h1>
+      <p class="hero-sub">A Zero-Background, First-Principles Executive Whitepaper (Stage Edition)</p>
+      <div class="hero-meta">
+        <span>Source: docs/stage/whitepaper-10-world_model_evaluation_and_economics.md</span>
+        <span>Words: 1455</span>
+        <span>Primary Limit: information</span>
+        <span>SHA-256 Pins: 3</span>
+      </div>
+    </div>
+  </header>
+  <div class="layout">
+    <aside class="toc" aria-label="Table of contents">
+      <div class="toc-title">Chapters</div>
+      <ul><li><a href="#1-start-from-zero">1. Start From Zero</a></li><li><a href="#2-deep-first-principles-analysis">2. Deep First-Principles Analysis</a></li><li><a href="#3-next-3-5-year-horizon">3. Next 3–5 Year Horizon</a></li><li><a href="#4-commercial-product-opportunities">4. Commercial &amp; Product Opportunities</a></li><li><a href="#5-what-this-whitepaper-does-not-show">5. What This Whitepaper Does Not Show</a></li><li><a href="#evidence-pins">SHA-256 Evidence Pins</a></li></ul>
+    </aside>
+    <main class="content">
+      <section class="wp-section" id="1-start-from-zero">  <div class="sec-head-row"><h2>1. Start From Zero</h2><div class="sec-pills"></div></div>  <p>Suppose a video predictor draws a 10 cm steel block sliding across a table. The lighting looks real, yet the block shrinks to 7 cm and passes through a wall. Judging simulators by picture polish alone leads teams to ship broken planners.</p>
+<p>Turning world models into dependable engineering tools requires solving three linked problems. First, teams must measure object size, command delay, and room memory directly instead of grading visual polish. Second, safe planners need an exact plausibility score for each predicted step instead of just one sharp picture. Third, teams must split the huge bill of filtering 200 million video clips while keeping live models small enough to run fast.</p>
+<p>Each challenge bottoms out in a hard limit: misleading score proxies, missing uncertainty information, and heavy data-movement walls.</p>  </section><section class="wp-section" id="2-deep-first-principles-analysis">  <div class="sec-head-row"><h2>2. Deep First-Principles Analysis</h2><div class="sec-pills"></div></div>    <div class="wp-sub" id="2-1-physics-adherence-control-systems-probing-counterfactual-evaluation">  <h3>2.1 Physics Adherence, Control-Systems Probing &amp; Counterfactual Evaluation</h3>  <p><strong>Why It Is a Problem:</strong> Suppose a robot orders &quot;move right 10 cm,&quot; yet a video predictor shrinks the cup from 10 cm to 7 cm or lags 4 frames. A visual sharpness chart can still grade that clip 95 out of 100. Ranking simulators by clean frames hides broken motion, command lag, and rooms vanishing behind the camera.</p>
+<p><strong>What Physically Changes &amp; Why It Works:</strong> Modern test suites map different predictors into one shared command vocabulary (<code>WorldMark</code>). They measure object-size conservation, command delay, direction accuracy, and off-camera room memory against real clips (<code>Physics-IQ Verified</code>, <code>WorldModelBench</code>, <code>WorldScore</code>). Separating motion rules from picture polish isolates exact control failures.</p>
+<p><strong>Hard Limit (<code>incentive_or_proxy_gap</code>):</strong> Tuning models for visual polish rewards crisp pixels that break basic motion laws. Even strict physics suites fail if models memorize fixed public test clips instead of facing fresh unseen setups.</p>
+<p><strong>What Proves It Wrong:</strong> Compare top-ranked models on visual-polish charts against real physics tests, command accuracy probes, and live robot tasks. If visual winners also win physics and robot tests, the visual-proxy gap is overstated.</p>
+<ul class="sd-list"><li><strong>Anchor Repo:</strong> <code>frontier-signal-atlas</code> (<code>data/sources/world-models/worldmark-2604.21686.txt</code>)</li><li><strong>Pinned SHA-256:</strong> <code>7e12f9cb3e2ff54c89c610a42d4875c00246b7727d904579c9baac324bca8803</code></li></ul></div><div class="wp-sub" id="2-2-exact-likelihood-normalizing-flows-as-probabilistic-world-models">  <h3>2.2 Exact-Likelihood Normalizing Flows as Probabilistic World Models</h3>  <p><strong>Why It Is a Problem:</strong> Suppose a rolling ball can bounce left (50% chance) or right (50% chance), while passing through a solid wall has 0.01% chance. Noise-cleaning video predictors draw crisp clips, yet cannot cheaply compute that exact 0.01% score. Without a clear plausibility number, a planner cannot tell real branches apart from invented events.</p>
+<p><strong>What Physically Changes &amp; Why It Works:</strong> Reversible-layer world models stack two-way math blocks shaped by the real actions connecting two frames. Every physical state maps cleanly to simple random numbers and back without losing information. In one forward pass, the model draws separate left or right branches and outputs an exact plausibility score without averaging them together.</p>
+<p><strong>Hard Limit (<code>information</code>):</strong> Safe planning under uncertainty requires knowing how much past data supports a predicted branch. Exact scoring stops helping if reversible layers are too stiff for sharp contact collisions or too slow for live robot loops.</p>
+<p><strong>What Proves It Wrong:</strong> Test a reversible-layer world model against an equal-size noise-cleaning predictor on unseen crash detection and multi-branch scoring. If exact scores do not improve failure detection, exact scoring adds no planning gain.</p>
+<ul class="sd-list"><li><strong>Anchor Repo:</strong> <code>upenn-cis6280-world-models-concepts-research</code> (<code>analysis/why-ladder/st-normalizing-flows-world-models.json</code>)</li><li><strong>Pinned SHA-256:</strong> <code>717427433a29a52c9f9d3fee139045672a1dcf1dc00bbe980cf4ffd3d196f145</code></li></ul></div><div class="wp-sub" id="2-3-world-foundation-model-data-flywheels-video-curation-compute-walls">  <h3>2.3 World Foundation Model Data Flywheels, Video Curation &amp; Compute Walls</h3>  <p><strong>Why It Is a Problem:</strong> Training a visual simulator on small local robot logs fails the moment lighting or objects change. Yet training a 14-billion-weight predictor on 200 million filtered clips exceeds most budgets. Raw web video jumps scenes every 3 seconds, teaching broken motion, while giant unpruned models stall live 10-frame-per-second loops.</p>
+<p><strong>What Physically Changes &amp; Why It Works:</strong> Shared platforms filter 200 million clips into one open-weight base predictor (2B–14B weights) paired with 3.5x smaller task-transfer models tuned with trial-and-error feedback. One shared filtering run splits the giant training bill across many teams. A 3.5x smaller transfer model moves 3.5x fewer weights per frame during live testing.</p>
+<p><strong>Hard Limit (<code>waiting_or_movement</code>):</strong> Video predictors hit twin walls of clip-filtering compute and live memory movement. A shared video base hits a ceiling when tasks need exact touch forces, machine quirks, or action logs absent from passive camera video.</p>
+<p><strong>What Proves It Wrong:</strong> Train small local simulators solely on in-house robot or driving logs. If they match 200M-clip pretrained base models on unseen physical scenes at lower total compute cost, broad pretraining is not paying off.</p>
+<ul class="sd-list"><li><strong>Anchor Repo:</strong> <code>frontier-signal-atlas</code> (<code>data/sources/world-models/nvidia-cosmos-predict25-2511.00062.txt</code>)</li><li><strong>Pinned SHA-256:</strong> <code>a4be98c9b07a80f09ae2ff11d9677755d6321a4613292b9b798ab96609eeabfe</code></li></ul></div></section><section class="wp-section" id="3-next-3-5-year-horizon">  <div class="sec-head-row"><h2>3. Next 3–5 Year Horizon</h2><div class="sec-pills"><span class="pill pill-cyan">3–5 Yr Horizon</span></div></div>  <p><strong>Concrete Engineering Milestones:</strong> Over the next 3 to 5 years, standardized command-matched physics probes will replace visual-sharpness scores as the buying gate for robotics simulators. Reversible-layer probability scorers will scale from 2D push tasks to 3D articulated robot arms so planners get exact 0.01% crash warnings in one forward pass. Meanwhile, 3.5x smaller task-transfer models will run reliably inside live 10-frame-per-second control loops on single workstation chips.</p>
+<p><strong>Which Walls Move Next:</strong> Shared 200-million-clip open bases and smaller transfer models ease the <code>waiting_or_movement</code> cost of video curation and live serving. As raw video pretraining gets cheaper, the primary wall moves to <code>information</code> gaps—specifically exact touch forces, joint torques, and slip friction absent from passive camera video. Keeping private unseen test scenes fresh also addresses the <code>incentive_or_proxy_gap</code> of memorized public clips.</p>
+<p><strong>Measurable Test That Settles the Debate:</strong> Rank candidate world models on unseen physical contact tasks using exact crash-detection scores and live robot transfer rates. If models with exact probability scoring and command-matched physics grades reliably predict real hardware success without expensive physical trials, the evaluation stack has succeeded.</p>
+<p><strong>What Stalls:</strong> Pure visual-sharpness leaderboards will stall as engineering procurement gates because 95/100 frame polish still permits shrinking cups and 4-frame command lag. Scaling passive web video alone will also stall on delicate assembly tasks that require contact-force readings rather than pixels.</p>  </section><section class="wp-section" id="4-commercial-product-opportunities">  <div class="sec-head-row"><h2>4. Commercial &amp; Product Opportunities</h2><div class="sec-pills"><span class="pill pill-emerald">Commercial</span></div></div>  <p><strong>Who Pays:</strong> Warehouse robotics operators, factory automation suppliers, autonomous vehicle teams, and industrial simulation vendors pay for trustworthy virtual testing and affordable model adaptation. They need simulators that catch crashes before expensive robot arms collide in production.</p>
+<p><strong>Unit Economics in Plain Numbers:</strong> Suppose filtering 200 million video clips and pretraining a 14-billion-weight base predictor from scratch costs $5,000,000 in compute and engineering time. Suppose a robotics team instead starts from an open base and adapts a 3.5x smaller transfer model on local robot logs for $250,000. That cuts upfront spend by $4,750,000 (20x less) while moving 3.5x fewer weights per frame during live testing.</p>
+<p><strong>Where Durable Value Sits (Build vs. Buy &amp; Proprietary Edge):</strong> Open-weight video base models are rapidly becoming shared public utilities. Durable commercial advantage sits in proprietary action-and-force robot logs, independent third-party physics certification suites, and fast crash-scoring modules. Most robotics firms should buy or adopt open base predictors and external physics grading tools while building proprietary contact-force datasets on their own machines.</p>
+<p><strong>Concrete Product Wedges:</strong></p>
+<ol class="sd-olist"><li><strong>Independent Physics Certification Service:</strong> A neutral test suite that grades vendor world models on unseen object-size conservation, command lag, and off-camera room memory.</li><li><strong>Exact Crash-Score Safety Wrapper:</strong> A reversible-layer plausibility checker that flags 0.01% impossible states and halts unsafe robot plans before execution.</li><li><strong>Force-Paired Video Adaptation Kit:</strong> A data-recording and transfer pipeline that pairs open video bases with local wrist-force and joint-torque logs for factory tasks.</li></ol>  </section><section class="wp-section" id="5-what-this-whitepaper-does-not-show">  <div class="sec-head-row"><h2>5. What This Whitepaper Does Not Show</h2><div class="sec-pills"></div></div>  <ol class="sd-olist"><li><strong>No Human-Approved Claims Yet (<code>claims_allowed: false</code>):</strong> All 3 subtopics remain in <code>draft_awaiting_meaning_review</code> status until an independent human reviewer completes review.</li><li><strong>No Universal Deployment Cost Curve:</strong> Total compute savings depend on whether passive video training transfers to contact-rich tasks without heavy real-world tuning.</li><li><strong>Pinned Course Anchors:</strong> All 3 subtopics above are anchored to <code>frontier-signal-atlas</code> and <code>upenn-cis6280-world-models-concepts-research</code>.</li></ol>  </section>
+      <section class="wp-section" id="evidence-pins">  <h2>SHA-256 Evidence Pin Ledger (3)</h2>  <ul class="pin-list"><li><code>717427433a29a52c9f9d3fee139045672a1dcf1dc00bbe980cf4ffd3d196f145</code></li><li><code>7e12f9cb3e2ff54c89c610a42d4875c00246b7727d904579c9baac324bca8803</code></li><li><code>a4be98c9b07a80f09ae2ff11d9677755d6321a4613292b9b798ab96609eeabfe</code></li></ul></section>
+    </main>
+  </div>
+  <script>
+    window.addEventListener('scroll', () => {
+      const doc = document.documentElement;
+      const max = Math.max(1, doc.scrollHeight - doc.clientHeight);
+      const pct = Math.min(100, (doc.scrollTop / max) * 100);
+      document.getElementById('readBar').style.width = pct + '%';
+    }, { passive: true });
+  </script>
+</body>
+</html>

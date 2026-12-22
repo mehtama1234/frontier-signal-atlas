@@ -119,6 +119,30 @@ review_status: draft_awaiting_meaning_review
 
 ---
 
+# Next 3–5 Year Horizon: Where Silicon & Serving Are Headed
+
+- **Wire Speed & 4-Bit Native Chips:** Memory wires jump from `3.35 TB/s` (`h100_sxm_80gb`) to `8.00 TB/s` (`b200_192gb`), pairing with native 4-bit scaling per `16` numbers.
+- **Inter-Server Links:** Fast intra-server buses (`1,800 GB/s`) outpace cross-server cables (`50 GB/s`), forcing multi-chip placement compilers to become mandatory.
+- **Edge & Sensor Silicon:** Fixed-memory compilers push `256 KB` microcontrollers into `4 x 4` tiled vision and audio on battery power.
+- **What Stalls:** Pure calculator speedups without matching wire width leave single-user word speed stuck near `0.34%` to `0.36%` chip use.
+- **Settling Test:** Measure single-user words per second and 99th-percentile wait time at `24+` live users; flat speed under faster math proves wire saturation.
+
+<!-- Speaker Notes: Over the next three to five years, silicon gains come from wider memory wires, per-block four-bit number formats, and smarter placement across fast and slow cables. Faster raw math alone cannot lift single-user speed. -->
+
+---
+
+# Commercial & Product Opportunities
+
+- **Who Pays:** Cloud serving fleets, private enterprise clusters, consumer GPU developers, and battery-powered industrial sensor makers.
+- **Plain Unit Economics:** Suppose a `100`-chip cluster rents at `$3` per chip-hour (`$300` per hour, or `$216,000` per month). Cutting wire data `4x` and separating prompt pools can serve `3x` more users per chip, saving `$144,000` monthly.
+- **Build vs. Buy:** Buying raw chips is table stakes; durable value sits in placement compilers, safe canary rollbacks, and outlier-protected 4-bit pipelines.
+- **Open vs. Proprietary Moats:** Open chip specs are public; proprietary moats hold in cross-chip telemetry, verified preflight gates, and automated rollback logs.
+- **Concrete Product Wedges:** Hardware-aware serving routers (`ElasticServe`), 4-bit conversion kits (`BitSmith`), `256 KB` edge compilers (`TinyForge`), and multi-server cluster planners (`ClusterCoPilot`).
+
+<!-- Speaker Notes: Hardware teams pay directly for measurable chip savings. Any tool that turns a 100-chip serving bill into a 35-chip serving bill with automated wait-time rollback pays for itself in weeks. -->
+
+---
+
 # What This Hardware Keynote Does Not Show
 
 - **No Live GPU Cluster Acceptance Yet (`claims_allowed: false`):** All catalog math and canary rollouts are verified in local Zero-GPU rehearsal; live NVIDIA hardware calibration remains on `HOLD`.

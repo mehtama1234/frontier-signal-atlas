@@ -17,6 +17,19 @@ import "./style.css";
 export const metadata = {
   title: "Signal-Desk Studio",
   description: "Frontier research and systems workbench",
+  openGraph: {
+    title: "Signal-Desk Studio · Frontier Signal Atlas",
+    description:
+      "Zero-background, evidence-pinned first-principles whitepapers, 16:9 stage keynotes, editable PPTX decks, and verifiable CPU labs.",
+    type: "website",
+    siteName: "Frontier Signal Atlas",
+  },
+  twitter: {
+    card: "summary_large_image",
+    title: "Signal-Desk Studio · Frontier Signal Atlas",
+    description:
+      "Zero-background, evidence-pinned first-principles whitepapers, 16:9 stage keynotes, editable PPTX decks, and verifiable CPU labs.",
+  },
 };
 
 export default function Layout({ children }: { children: React.ReactNode }) {

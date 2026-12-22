@@ -98,6 +98,34 @@ review_status: draft_awaiting_meaning_review
 
 ---
 
+# Next 3–5 Year Horizon: Where the Field Is Headed
+
+- **Milestones:** Exact task checkers replace learned score models in coding and math, while deterministic external permission gates become mandatory for enterprise agents.
+- **Walls That Move Next:** Automated swap audits speed up internal circuit inspection (`information`), while soft prompt bypasses (`boundary_constraint`) stay unfixable inside the model alone.
+- **Concrete Math:** Suppose a prompt filter blocks 99.5% of attacks, still leaking 50 breaches per 10,000 web pages. Hard external permission locks hold unauthorized writes at 0.
+- **What Settles the Debate:** Measure zero-breach rates under private red-team attacks and test whether disabling audited internal features flips live outputs reliably.
+- **What Stalls:** Single-score alignment across conflicting user groups, passive internal probes without swap tests, and prompt-only safety wrappers around live tools.
+
+*Visual Cue: 2.5D Isometric Cutaway — External Deterministic Permission Gate Holding Unauthorized Tool Writes at Zero Across 10,000 Untrusted Pages.*
+
+<!-- Speaker Notes: Over the next three to five years, teams stop trusting polite prompt rules to guard live databases. Deterministic external permission gates and exact task checkers become standard infrastructure, while swap-based internal audits replace passive probes. -->
+
+---
+
+# Commercial & Product Opportunities
+
+- **Who Pays:** Banks, healthcare networks, defense contractors, and enterprise security teams deploying AI agents with database, email, and payment access.
+- **Plain Unit Economics:** Suppose 1 unauthorized data leak or wire transfer costs $500,000. Paying $40,000 per year for hard external permission gates gives a 12.5-to-1 risk reduction.
+- **Where Durable Value Sits:** Generic prompt-filtering wrappers are easy to copy and easy to bypass. Durable value sits in deterministic tool-boundary gateways, private red-team suites, and policy-scoped governance controls.
+- **Build vs. Buy:** Enterprises should buy hardened external permission gateways and independent red-team audits, while defining their own group-specific approval policies internally.
+- **Concrete Product Wedges:** Least-privilege agent tool gateways, continuous private red-team testing platforms, and policy-switch alignment layers for regulated multi-group workflows.
+
+*Visual Cue: 2.5D Isometric Cutaway — Enterprise Agent Tool Gateway Enforcing Least-Privilege Locks and Private Red-Team Audit Receipts.*
+
+<!-- Speaker Notes: Security buyers will not pay long-term premiums for prompt filters that still leak fifty times per ten thousand pages. Durable commercial value sits in deterministic permission gateways, independent red-team suites, and policy-scoped governance tools. -->
+
+---
+
 # What This Keynote Does Not Show
 
 - **No Human-Approved Production Claims (`claims_allowed: false`):** All 4 subtopics remain `draft_awaiting_meaning_review` until human review completes.

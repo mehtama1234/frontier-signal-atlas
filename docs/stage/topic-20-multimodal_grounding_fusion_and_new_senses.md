@@ -149,6 +149,34 @@ review_status: draft_awaiting_meaning_review
 
 ---
 
+# Next 3–5 Year Horizon: Where the Field Is Headed
+
+- **Milestones:** Native early-comparison models with shared and private detail slots replace stitched adapters, while constant-size memory rewriting becomes default in screen and sensor agents.
+- **Walls That Move Next:** Sparse specialist routing and 4-step compact-grid generation ease wire waits (`waiting_or_movement`), while uneven operational stakes (`incentive_or_proxy_gap`) and sensor drift (`feedback_or_delay`) stay binding.
+- **Concrete Math:** Suppose flat 300-word note rewriting cuts 15-turn screen-agent reads from 120,000 words to 4,500 words, shrinking per-task compute cost by 26x.
+- **What Settles the Debate:** Measure swapped-order binding accuracy, 20-step screen-agent completion without loops, and live dollar cost under 100-to-1 shortage penalties.
+- **What Stalls:** Text-only shortcuts trained on answer-only scores, raw screen-log appending past 10 turns, and opaque equal-weight forecasts overridden by live operators.
+
+*Visual Cue: 2.5D Isometric Cutaway — Constant 300-Word Screen Agent Running 20 Loop-Free Steps With Cost-Aligned 3-Step Operator Rules.*
+
+<!-- Speaker Notes: Over the next three to five years, multimodal systems move past stitched adapters and short scripted demos. The real winners keep memory flat across twenty live steps, prove visual grounding through region overlap checks, and optimize real dollar costs that operators trust. -->
+
+---
+
+# Commercial & Product Opportunities
+
+- **Who Pays:** Hospitals, factory operators, transit agencies, enterprise IT automation buyers, and retail or industrial inspection teams combining text, vision, and live sensors.
+- **Plain Unit Economics:** Suppose 1 missed hospital bed or factory outage costs $10,000 while 1 spare buffer costs $100. Cutting 50 monthly misses saves $500,000 for $5,000 in buffers.
+- **Where Durable Value Sits:** Open multimodal models make basic image-and-text chat cheap. Durable value sits in cost-aligned prescriptive control, calibrated new-sense hardware datasets, and flat-memory screen automation.
+- **Build vs. Buy:** Most teams should buy base multimodal and sparse-routed models, while building private operational cost functions, sensor calibration logs, and readable operator rules.
+- **Concrete Product Wedges:** Flat-memory enterprise screen agents, source-cited clinical imaging reviewers, and cost-aligned hospital and factory dispatch tools with 3-step readable rules.
+
+*Visual Cue: 2.5D Isometric Cutaway — Hospital and Factory Dispatch Console Saving $500,000 Monthly via Cost-Aligned 3-Step Readable Rules.*
+
+<!-- Speaker Notes: General multimodal chat is rapidly becoming an open commodity. Durable commercial value sits where uneven real-world costs live: source-cited clinical tools, calibrated sensor pipelines, flat-memory workflow agents, and readable prescriptive dispatch rules. -->
+
+---
+
 # What This Keynote Does Not Show
 
 - **No Human-Approved Production Claims (`claims_allowed: false`):** All seven subtopics remain `draft_awaiting_meaning_review` until human review completes.

@@ -46,7 +46,7 @@ Every subtopic below maps one operational wall to its exact mechanism and test.
 
 **Hard Limit:** Information (`information`). Guessing with text search cannot reliably surface hidden cross-file dependencies across 500-million-line codebases.
 
-**What Proves It Wrong:** If a pure long-context model without exact code-tree and call-graph scanners matched hybrid pipelines in recall, build-pass rate, and speed on a 100-million-line repo, exact discovery would be unnecessary.
+**What Proves It Wrong:** Suppose a pure long-context model runs without exact code-tree or call-graph scanners. If it matched hybrid pipelines in recall, build-pass rate, and speed on a 100-million-line repo, exact discovery would be unnecessary.
 
 **Pinned Source:** `stanford-cs146s-modern-software-dev-concepts-research` (`analysis/why-ladder/large-scale-legacy-migration-codebase-indexing.json`, SHA-256 `3281281f500e9b0fe3297a029e3c609284066a19f5b94186a044ffaae8156f45`).
 
@@ -88,7 +88,34 @@ Every subtopic below maps one operational wall to its exact mechanism and test.
 
 ---
 
-## 3. What This Whitepaper Does Not Show
+## 3. Next 3–5 Year Horizon
+
+**Concrete Engineering Milestones:** Over the next 3 to 5 years, background software factories will standardize four operational building blocks. Cloud runners will launch every ticket inside a disposable microVM holding 0 host keys and a locked 5-second test cage. Migration engines will pair exact code-tree (`AST`) and call-graph scanners with local file rewriters across 500-million-line repositories. Post-alert SRE agents will complete 2-minute read-only triage across logs, metrics, traces, and deploys automatically, while prefix-stable routers keep opening bytes frozen for 90% cache reuse.
+
+**Which Walls Move Next:** Frozen opening prefixes and tiered routing sharply reduce the `waiting_or_movement` cost blowup, while locked 5-second tests tame `feedback_or_delay` in routine coding loops. As compute bills and coding cycles shrink, the main limit shifts to `boundary_constraint` enforcement. Blocking poisoned tool schemas, guarding live server writes, and covering `information` gaps in untested legacy code become the top challenges.
+
+**Measurable Test That Settles the Debate:** Run 1,000 real background coding tickets, 1 full 1,200-file legacy migration, and 100 live production alerts through the factory stack. Require cached routing to cut session cost by 8x and read-only triage to cut diagnosis from 35 minutes to 2 minutes. If hash-pinned microVMs also allow 0 secret leaks or secondary outages, the autonomous factory model is proven.
+
+**What Stalls:** Pure long-context prompts without exact call-graph scanners will keep missing cross-file callers in 100M+ line repositories. Unchecked "self-healing" agents that edit live production servers without human-approved rollback gates will stall behind outage liability and compliance rules.
+
+---
+
+## 4. Commercial & Product Opportunities
+
+**Who Pays:** Large enterprises carrying decades of legacy code (banks, insurers, telecoms, retailers), cloud platform teams, and site-reliability organizations pay directly for faster migrations, shorter 2:00 AM outages, and controlled compute bills.
+
+**Unit Economics in Plain Numbers:** Suppose an engineering organization runs 10,000 80-turn background coding jobs per month. Using the pinned Lab 5 cache-and-routing math, average session cost drops from `$22.88` to `$2.36`. Monthly spend falls from `$228,800` to `$23,600`, saving `$205,200` per month or `$2,462,400` per year. Separately, suppose a 1,200-file legacy migration takes 4 engineers 6 months manually at $150,000 loaded cost (`$300,000`). Completing the rewrite in 3 weeks with a $75,000 hybrid migration tool saves $225,000 and months of calendar delay.
+
+**Where Durable Value Sits (Build vs. Buy & Proprietary Edge):** General coding models are increasingly interchangeable across providers. Durable commercial advantage sits in multi-language call-graph indexers, locked cloud test-cage runners, prefix-stable model routers, read-only observability connectors, and hash-pinned microVM gateways. Most enterprises should buy these factory orchestration, triage, and security products while building only their private acceptance tests and deployment rollback policies in-house.
+
+**Concrete Product Wedges:**
+1. **Prefix-Stable Agent Cost Router:** A drop-in proxy that freezes opening prompt bytes for 90% cache reuse and routes simple search turns to small fast models automatically.
+2. **Hybrid Legacy Migration Factory:** An exact call-graph scanner paired with isolated local file rewriters and strict compiler gates for 100M+ line codebases.
+3. **Read-Only AI SRE & Hash-Pinned MicroVM Gateway:** A combined ops-and-security layer that cuts 35-minute incident triage to 2 minutes while enforcing 0 host keys, pinned tool hashes, and reversible rollback gates.
+
+---
+
+## 5. What This Whitepaper Does Not Show
 
 1. **No Human-Approved Claims Yet (`claims_allowed: false`):** All 5 subtopics remain in `draft_awaiting_meaning_review` status until independent human review completes.
 2. **No Universal Cost Forecast:** Prompt-cache discounts and routing savings depend on turn count, prefix stability, and provider pricing rules.

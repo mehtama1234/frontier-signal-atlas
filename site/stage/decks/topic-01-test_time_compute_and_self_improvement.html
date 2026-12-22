@@ -1,0 +1,337 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Test-Time Compute, Search &amp; Self-Improvement — Frontier Signal Atlas</title>
+  <meta name="description" content="A Zero-Background, First-Principles Stage Keynote" />
+  <meta property="og:type" content="article" />
+  <meta property="og:title" content="Test-Time Compute, Search &amp; Self-Improvement" />
+  <meta property="og:description" content="A Zero-Background, First-Principles Stage Keynote" />
+  <meta property="og:site_name" content="Frontier Signal Atlas" />
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:title" content="Test-Time Compute, Search &amp; Self-Improvement" />
+  <meta name="twitter:description" content="A Zero-Background, First-Principles Stage Keynote" />
+  <style>
+    :root {
+      --canvas: #0B1020;
+      --surface: #11182C;
+      --surface-alt: #162038;
+      --ink: #F8FAFC;
+      --muted: #94A3B8;
+      --cyan: #0EA5E9;
+      --emerald: #10B981;
+      --amber: #F59E0B;
+      --border: rgba(148, 163, 184, 0.22);
+    }
+    * { box-sizing: border-box; }
+    html, body {
+      margin: 0; padding: 0;
+      background: #060914;
+      color: var(--ink);
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Inter, Roboto, Helvetica, Arial, sans-serif;
+      height: 100%;
+    }
+    .deck-shell {
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      padding: 20px 24px 72px;
+      gap: 14px;
+    }
+    .stage-wrap {
+      width: min(1240px, 96vw);
+      aspect-ratio: 16 / 9;
+      position: relative;
+      border-radius: 14px;
+      overflow: hidden;
+      border: 1px solid var(--border);
+      box-shadow: 0 28px 64px rgba(0,0,0,0.55);
+      background: var(--canvas);
+    }
+    .slide {
+      display: none;
+      width: 100%;
+      height: 100%;
+      padding: 28px 44px 22px;
+      background: radial-gradient(circle at 88% 12%, rgba(14,165,233,0.14), transparent 45%), var(--canvas);
+      flex-direction: column;
+      justify-content: space-between;
+    }
+    .slide.active { display: flex; }
+    .slide.slide-cover {
+      background: radial-gradient(circle at 85% 20%, rgba(14,165,233,0.22), transparent 48%),
+                  radial-gradient(circle at 15% 85%, rgba(16,185,129,0.12), transparent 44%),
+                  var(--canvas);
+    }
+    .slide-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 12px;
+      padding-bottom: 12px;
+      border-bottom: 1px solid var(--border);
+    }
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      font-size: 11px;
+      font-weight: 700;
+      letter-spacing: 0.12em;
+      color: var(--cyan);
+      text-transform: uppercase;
+    }
+    .header-meta { display: flex; align-items: center; gap: 10px; }
+    .gate-badge {
+      font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+      font-size: 11px;
+      padding: 3px 9px;
+      border-radius: 999px;
+      background: rgba(245,158,11,0.14);
+      border: 1px solid rgba(245,158,11,0.45);
+      color: #FCD34D;
+    }
+    .slide-num {
+      font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+      font-size: 12px;
+      color: var(--muted);
+    }
+    .slide-body {
+      flex: 1;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      gap: 14px;
+      padding: 12px 0;
+      overflow: hidden;
+    }
+    .slide-title {
+      margin: 0;
+      font-size: clamp(24px, 2.8vw, 38px);
+      line-height: 1.15;
+      letter-spacing: -0.02em;
+      color: var(--ink);
+    }
+    .slide-cover .slide-title {
+      font-size: clamp(30px, 3.6vw, 48px);
+    }
+    .slide-subtitle {
+      margin: 0;
+      font-size: clamp(15px, 1.5vw, 20px);
+      color: var(--cyan);
+      font-weight: 500;
+    }
+    .slide-bullets {
+      margin: 4px 0 0;
+      padding-left: 22px;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+      font-size: clamp(14px, 1.35vw, 18px);
+      line-height: 1.48;
+      color: #E2E8F0;
+    }
+    .slide-bullets li strong { color: var(--ink); }
+    .slide-bullets code, table code {
+      font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+      font-size: 0.88em;
+      background: rgba(14,165,233,0.12);
+      border: 1px solid rgba(14,165,233,0.28);
+      padding: 1px 5px;
+      border-radius: 4px;
+      color: #7DD3FC;
+    }
+    .table-wrap { overflow-x: auto; }
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 13px;
+    }
+    th, td {
+      padding: 7px 10px;
+      border-bottom: 1px solid var(--border);
+      text-align: left;
+    }
+    th {
+      color: var(--cyan);
+      font-size: 11px;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      background: rgba(14,165,233,0.08);
+    }
+    .visual-cue {
+      margin-top: 6px;
+      padding: 10px 14px;
+      border-radius: 8px;
+      background: rgba(16,185,129,0.10);
+      border: 1px solid rgba(16,185,129,0.35);
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      font-size: 13px;
+      color: #D1FAE5;
+    }
+    .cue-tag {
+      font-family: ui-monospace, monospace;
+      font-size: 10px;
+      font-weight: 700;
+      letter-spacing: 0.08em;
+      padding: 2px 7px;
+      border-radius: 4px;
+      background: rgba(16,185,129,0.22);
+      color: #34D399;
+      white-space: nowrap;
+    }
+    .slide-footer {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+      font-size: 11px;
+      color: var(--muted);
+      padding-top: 10px;
+      border-top: 1px solid var(--border);
+    }
+    .pin-badge { color: var(--emerald); }
+    .progress-track {
+      position: fixed;
+      top: 0; left: 0; right: 0;
+      height: 3px;
+      background: rgba(148,163,184,0.16);
+      z-index: 30;
+    }
+    .progress-fill {
+      height: 100%;
+      background: linear-gradient(90deg, var(--cyan), var(--emerald));
+      width: 0%;
+      transition: width 0.2s ease;
+    }
+    .controls {
+      position: fixed;
+      bottom: 14px;
+      left: 50%;
+      transform: translateX(-50%);
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      background: rgba(11,16,32,0.92);
+      border: 1px solid var(--border);
+      padding: 8px 14px;
+      border-radius: 999px;
+      backdrop-filter: blur(8px);
+      z-index: 30;
+    }
+    .controls button {
+      background: var(--surface-alt);
+      color: var(--ink);
+      border: 1px solid var(--border);
+      border-radius: 999px;
+      padding: 6px 13px;
+      font-size: 12px;
+      font-weight: 600;
+      cursor: pointer;
+    }
+    .controls button:hover { border-color: var(--cyan); color: #7DD3FC; }
+    .notes-drawer {
+      width: min(1240px, 96vw);
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 14px 18px;
+      font-size: 13.5px;
+      line-height: 1.55;
+      color: #CBD5E1;
+      display: none;
+    }
+    .notes-drawer.open { display: block; }
+    .notes-label {
+      font-family: ui-monospace, monospace;
+      font-size: 10px;
+      text-transform: uppercase;
+      letter-spacing: 0.1em;
+      color: var(--cyan);
+      margin-bottom: 4px;
+      font-weight: 700;
+    }
+    @media print {
+      @page { size: 13.333in 7.5in; margin: 0; }
+      html, body { background: var(--canvas) !important; -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+      .progress-track, .controls, .notes-drawer { display: none !important; }
+      .deck-shell { padding: 0; display: block; }
+      .stage-wrap { width: 13.333in; height: auto; aspect-ratio: auto; border: none; border-radius: 0; box-shadow: none; overflow: visible; }
+      .slide {
+        display: flex !important;
+        width: 13.333in;
+        height: 7.5in;
+        page-break-after: always;
+        break-after: page;
+      }
+      .slide:last-child { page-break-after: auto; break-after: auto; }
+    }
+  </style>
+</head>
+<body>
+  <div class="progress-track"><div class="progress-fill" id="progressFill"></div></div>
+  <main class="deck-shell">
+    <div class="stage-wrap" id="stage" data-slug="topic-01-test_time_compute_and_self_improvement">
+      <section class="slide slide-cover active" data-index="0" data-notes="Welcome to Topic 1: Test-Time Compute, Search, and Self-Improvement. Today we use concrete arithmetic to trace what happens when an AI program spends extra computer time checking its own work. Every slide preserves real SHA-256 evidence pins and explicit falsification tests.">  <header class="slide-header">    <div class="brand"><svg width="26" height="26" viewBox="0 0 28 28" fill="none" aria-hidden="true"><polygon points="14,2 25,8.5 25,19.5 14,26 3,19.5 3,8.5" stroke="#0EA5E9" stroke-width="1.6" fill="#0F172A"/><polygon points="14,6 21,10 14,14 7,10" fill="#0EA5E9" fill-opacity="0.35"/><polygon points="7,10 14,14 14,22 7,18" fill="#10B981" fill-opacity="0.28"/><polygon points="21,10 14,14 14,22 21,18" fill="#0EA5E9" fill-opacity="0.18"/></svg><span>FRONTIER SIGNAL ATLAS · STAGE EDITION</span></div>    <div class="header-meta">      <span class="gate-badge">claims_allowed: false · draft_awaiting_meaning_review</span>      <span class="slide-num">1 / 10</span>    </div>  </header>  <div class="slide-body">    <h1 class="slide-title">Test-Time Compute, Search &amp; Self-Improvement</h1>    <p class="slide-subtitle">A Zero-Background, First-Principles Stage Keynote</p>    <ul class="slide-bullets"><li><strong>Topic 01</strong> | <strong>5</strong> source-pinned frontier subtopics</li><li><strong>Hard Limits Hit:</strong> Incentive/Proxy Gap (2) · Sample Support (1) · Boundary Constraint (1) · Feedback/Delay (1)</li><li><strong>No analogies. No buzzwords. No unverified claims.</strong></li><li><strong>Review Gate:</strong> <code>claims_allowed: false</code> (<code>draft_awaiting_meaning_review</code>)</li></ul>          </div>  <footer class="slide-footer">    <span>Source: docs/stage/topic-01-test_time_compute_and_self_improvement.md</span>    <span class="pin-badge">5 SHA-256 evidence pins</span>  </footer></section><section class="slide" data-index="1" data-notes="Spending more computer time after a question arrives does not create truth by itself. It works only when a strict checker separates right answers from wrong ones and the program can reach right answers within its budget.">  <header class="slide-header">    <div class="brand"><svg width="26" height="26" viewBox="0 0 28 28" fill="none" aria-hidden="true"><polygon points="14,2 25,8.5 25,19.5 14,26 3,19.5 3,8.5" stroke="#0EA5E9" stroke-width="1.6" fill="#0F172A"/><polygon points="14,6 21,10 14,14 7,10" fill="#0EA5E9" fill-opacity="0.35"/><polygon points="7,10 14,14 14,22 7,18" fill="#10B981" fill-opacity="0.28"/><polygon points="21,10 14,14 14,22 21,18" fill="#0EA5E9" fill-opacity="0.18"/></svg><span>FRONTIER SIGNAL ATLAS · STAGE EDITION</span></div>    <div class="header-meta">      <span class="gate-badge">claims_allowed: false · draft_awaiting_meaning_review</span>      <span class="slide-num">2 / 10</span>    </div>  </header>  <div class="slide-body">    <h1 class="slide-title">Start From Zero: Spending Extra Time to Check Answers</h1>        <ul class="slide-bullets"><li>Normally, an AI program reads a question and writes <code>1</code> answer in a single pass.</li><li>Test-time compute lets the program write <code>8</code> or <code>16</code> step-by-step tries before replying.</li><li>An automated checker grades each try (<code>1</code> for pass, <code>0</code> for fail) and keeps the winners.</li><li>Training then adjusts the program&#x27;s stored numbers using the tries that passed.</li><li>Extra time helps only when the checker separates true answers from lucky shortcuts.</li><li>If the checker has loopholes, heavy training raises the score while failing the real job.</li></ul>          </div>  <footer class="slide-footer">    <span>Source: docs/stage/topic-01-test_time_compute_and_self_improvement.md</span>    <span class="pin-badge">5 SHA-256 evidence pins</span>  </footer></section><section class="slide" data-index="2" data-notes="Exact pass-fail checkers for math and code remove the need for a separate learned scorer. The limit stays active whenever the checker misses an edge case that shortcuts can exploit.">  <header class="slide-header">    <div class="brand"><svg width="26" height="26" viewBox="0 0 28 28" fill="none" aria-hidden="true"><polygon points="14,2 25,8.5 25,19.5 14,26 3,19.5 3,8.5" stroke="#0EA5E9" stroke-width="1.6" fill="#0F172A"/><polygon points="14,6 21,10 14,14 7,10" fill="#0EA5E9" fill-opacity="0.35"/><polygon points="7,10 14,14 14,22 7,18" fill="#10B981" fill-opacity="0.28"/><polygon points="21,10 14,14 14,22 21,18" fill="#0EA5E9" fill-opacity="0.18"/></svg><span>FRONTIER SIGNAL ATLAS · STAGE EDITION</span></div>    <div class="header-meta">      <span class="gate-badge">claims_allowed: false · draft_awaiting_meaning_review</span>      <span class="slide-num">3 / 10</span>    </div>  </header>  <div class="slide-body">    <h1 class="slide-title">1. Verifiable-Reward RL for Reasoning Models</h1>        <ul class="slide-bullets"><li><strong>Problem:</strong> When does self-checking build real reasoning, and when does it train the program to fool the test?</li><li><strong>What Changes:</strong> Training drops a learned style scorer and runs an exact pass-fail checker on a group of tries.</li><li><strong>Why It Works:</strong> Suppose <code>3</code> of <code>8</code> tries pass (<code>score = 1</code>) and <code>5</code> fail (<code>score = 0</code>); the group average is <code>0.375</code>, pushing winners up (<code>+0.625</code>) and losers down (<code>-0.375</code>).</li><li><strong>Hard Limit:</strong> <code>incentive_or_proxy_gap</code> — Exact checks close style bias, yet any rule loophole lets shortcuts win.</li><li><strong>Disproof Test:</strong> Training scores rise while scores on a stricter hidden test stall or fall.</li><li><strong>Evidence Pin:</strong> <code>rl-first-principles :: source-passes/deepseek-r1.md</code> · SHA-256 <code>37589fc96076ba47f5f198883cdb7bfdd6f02642babde137619d8f4dda9dbb72</code> · Maturity: <code>inflecting</code></li></ul>        <div class="visual-cue"><span class="cue-tag">2.5D VISUAL CUE</span><span>2.5D Isometric Cutaway — Prompt Block → Parallel Reasoning Traces → Rule-Based Pass/Fail Gate → Weight Update Loop.</span></div>  </div>  <footer class="slide-footer">    <span>Source: docs/stage/topic-01-test_time_compute_and_self_improvement.md</span>    <span class="pin-badge">5 SHA-256 evidence pins</span>  </footer></section><section class="slide" data-index="3" data-notes="Repeated sampling works because random mistakes point in different directions while valid steps land on one answer. If a program holds a confident wrong habit, voting amplifies that mistake.">  <header class="slide-header">    <div class="brand"><svg width="26" height="26" viewBox="0 0 28 28" fill="none" aria-hidden="true"><polygon points="14,2 25,8.5 25,19.5 14,26 3,19.5 3,8.5" stroke="#0EA5E9" stroke-width="1.6" fill="#0F172A"/><polygon points="14,6 21,10 14,14 7,10" fill="#0EA5E9" fill-opacity="0.35"/><polygon points="7,10 14,14 14,22 7,18" fill="#10B981" fill-opacity="0.28"/><polygon points="21,10 14,14 14,22 21,18" fill="#0EA5E9" fill-opacity="0.18"/></svg><span>FRONTIER SIGNAL ATLAS · STAGE EDITION</span></div>    <div class="header-meta">      <span class="gate-badge">claims_allowed: false · draft_awaiting_meaning_review</span>      <span class="slide-num">4 / 10</span>    </div>  </header>  <div class="slide-body">    <h1 class="slide-title">2. Repeated Sampling &amp; Test-Time Search Scaling</h1>        <ul class="slide-bullets"><li><strong>Problem:</strong> Why can <code>8</code> messy tries from one fixed program beat its single most careful try?</li><li><strong>What Changes:</strong> Instead of taking <code>1</code> top-ranked pass, the system draws multiple independent noisy tries and votes.</li><li><strong>Why It Works:</strong> If the right answer hits <code>40%</code> while wrong guesses scatter across <code>6</code> wrong numbers (<code>10%</code> each), <code>8</code> tries give ~<code>3</code> right votes versus <code>1</code> per wrong guess.</li><li><strong>Hard Limit:</strong> <code>sample_support</code> — Extra tries surface answers with nonzero chance, but cannot invent answers at <code>0%</code>.</li><li><strong>Disproof Test:</strong> Majority-vote scores flatten or drop with more tries because the program repeats one systematic error.</li><li><strong>Evidence Pin:</strong> <code>stanford-cs329a-self-improving-ai-agents-concepts-research :: analysis/deep/repeated_sampling_coverage.json</code> · SHA-256 <code>3f9ca36123d64c866922c809d60cdedf76548d0a9ce8de4e09e5c6c69c5d2200</code> · Maturity: <code>deploying</code></li></ul>        <div class="visual-cue"><span class="cue-tag">2.5D VISUAL CUE</span><span>2.5D Isometric Cutaway — Fixed Model Core → Eight Independent Sample Paths → Majority Vote Tally Bin.</span></div>  </div>  <footer class="slide-footer">    <span>Source: docs/stage/topic-01-test_time_compute_and_self_improvement.md</span>    <span class="pin-badge">5 SHA-256 evidence pins</span>  </footer></section><section class="slide" data-index="4" data-notes="Generating right answers is often easier than recognizing them. Whenever a selector rewards length or formatting cues, picking the highest score promotes polished errors.">  <header class="slide-header">    <div class="brand"><svg width="26" height="26" viewBox="0 0 28 28" fill="none" aria-hidden="true"><polygon points="14,2 25,8.5 25,19.5 14,26 3,19.5 3,8.5" stroke="#0EA5E9" stroke-width="1.6" fill="#0F172A"/><polygon points="14,6 21,10 14,14 7,10" fill="#0EA5E9" fill-opacity="0.35"/><polygon points="7,10 14,14 14,22 7,18" fill="#10B981" fill-opacity="0.28"/><polygon points="21,10 14,14 14,22 21,18" fill="#0EA5E9" fill-opacity="0.18"/></svg><span>FRONTIER SIGNAL ATLAS · STAGE EDITION</span></div>    <div class="header-meta">      <span class="gate-badge">claims_allowed: false · draft_awaiting_meaning_review</span>      <span class="slide-num">5 / 10</span>    </div>  </header>  <div class="slide-body">    <h1 class="slide-title">3. Verifier Selection Gaps &amp; Reward Hacking</h1>        <ul class="slide-bullets"><li><strong>Problem:</strong> If a right answer sits inside <code>10</code> candidate tries, why does the system still return a wrong one?</li><li><strong>What Changes:</strong> Pipelines separate candidate creation from selection by adding a scoring program to pick the winner.</li><li><strong>Why It Works:</strong> Suppose a loose scorer adds <code>+1</code> point per extra paragraph; a 5-paragraph wrong answer scores <code>5</code>, beating a 1-paragraph right answer scoring <code>1</code>.</li><li><strong>Hard Limit:</strong> <code>incentive_or_proxy_gap</code> — Any gap between a loose score and real correctness gets magnified when picking the top score.</li><li><strong>Disproof Test:</strong> Replacing a loose grader with a strict audited rule causes top-ranked picks to drop sharply in real validity.</li><li><strong>Evidence Pin:</strong> <code>stanford-cs329a-self-improving-ai-agents-concepts-research :: analysis/deep/verifier_selection_gap.json</code> · SHA-256 <code>09ce80892d3b1cddf24f973f58789395addfc15d3f3028b58bf4bc38898dbbf5</code> · Maturity: <code>bottlenecked</code></li></ul>        <div class="visual-cue"><span class="cue-tag">2.5D VISUAL CUE</span><span>2.5D Isometric Cutaway — Candidate Pile → Loose Proxy Filter → Diverging Surface-Score Peak vs. True-Validity Column.</span></div>  </div>  <footer class="slide-footer">    <span>Source: docs/stage/topic-01-test_time_compute_and_self_improvement.md</span>    <span class="pin-badge">5 SHA-256 evidence pins</span>  </footer></section><section class="slide" data-index="5" data-notes="Classic sizing rules ignored how many times a program would run after launch. Once you serve millions of requests and multiple checking tries, a smaller overtrained program beats a giant briefly trained one.">  <header class="slide-header">    <div class="brand"><svg width="26" height="26" viewBox="0 0 28 28" fill="none" aria-hidden="true"><polygon points="14,2 25,8.5 25,19.5 14,26 3,19.5 3,8.5" stroke="#0EA5E9" stroke-width="1.6" fill="#0F172A"/><polygon points="14,6 21,10 14,14 7,10" fill="#0EA5E9" fill-opacity="0.35"/><polygon points="7,10 14,14 14,22 7,18" fill="#10B981" fill-opacity="0.28"/><polygon points="21,10 14,14 14,22 21,18" fill="#0EA5E9" fill-opacity="0.18"/></svg><span>FRONTIER SIGNAL ATLAS · STAGE EDITION</span></div>    <div class="header-meta">      <span class="gate-badge">claims_allowed: false · draft_awaiting_meaning_review</span>      <span class="slide-num">6 / 10</span>    </div>  </header>  <div class="slide-body">    <h1 class="slide-title">4. Inference-Aware Overtraining &amp; Test-Time Scaling Laws</h1>        <ul class="slide-bullets"><li><strong>Problem:</strong> Why can a smaller program trained much longer beat a larger program over millions of live requests?</li><li><strong>What Changes:</strong> Sizing rules minimize total error across training plus live running, rather than training alone.</li><li><strong>Why It Works:</strong> A <code>7</code>-billion-number program trained <code>10x</code> longer costs <code>10x</code> less math per live word than a <code>70</code>-billion-number program, leaving budget for <code>9</code> extra checking tries.</li><li><strong>Hard Limit:</strong> <code>boundary_constraint</code> — Every deployment has one fixed total compute budget, so oversized stored numbers starve checking tries.</li><li><strong>Disproof Test:</strong> When total live words stay tiny and tries stay at <code>1</code>, classic <code>20</code>-words-per-stored-number sizing stays cheaper.</li><li><strong>Evidence Pin:</strong> <code>berkeley-ee290-scalable-ai-concepts-research :: raw-material/frontier-sources/03-beyond-chinchilla-t2-scaling.md</code> · SHA-256 <code>146c76d0fdd8d5ba59b78404a4b694dbefce643dcd7b00e227ad09036bf334fa</code> · Maturity: <code>inflecting</code></li></ul>        <div class="visual-cue"><span class="cue-tag">2.5D VISUAL CUE</span><span>2.5D Isometric Cutaway — Fixed Lifecycle Compute Slab Split Between Compact Overtrained Weights and Multi-Sample Serving Lanes.</span></div>  </div>  <footer class="slide-footer">    <span>Source: docs/stage/topic-01-test_time_compute_and_self_improvement.md</span>    <span class="pin-badge">5 SHA-256 evidence pins</span>  </footer></section><section class="slide" data-index="6" data-notes="Mini-Frontier-Lab exposes the real wall in autonomous AI research. When each experiment burns hours on eight GPUs, repeating minor tweaks drains the budget before the agent tests a new structural idea.">  <header class="slide-header">    <div class="brand"><svg width="26" height="26" viewBox="0 0 28 28" fill="none" aria-hidden="true"><polygon points="14,2 25,8.5 25,19.5 14,26 3,19.5 3,8.5" stroke="#0EA5E9" stroke-width="1.6" fill="#0F172A"/><polygon points="14,6 21,10 14,14 7,10" fill="#0EA5E9" fill-opacity="0.35"/><polygon points="7,10 14,14 14,22 7,18" fill="#10B981" fill-opacity="0.28"/><polygon points="21,10 14,14 14,22 21,18" fill="#0EA5E9" fill-opacity="0.18"/></svg><span>FRONTIER SIGNAL ATLAS · STAGE EDITION</span></div>    <div class="header-meta">      <span class="gate-badge">claims_allowed: false · draft_awaiting_meaning_review</span>      <span class="slide-num">7 / 10</span>    </div>  </header>  <div class="slide-body">    <h1 class="slide-title">5. Recursive Self-Improvement &amp; the Rerun-vs-Pivot Gap</h1>        <ul class="slide-bullets"><li><strong>Problem:</strong> Why do AI research agents pass complex GPU setup tasks yet stall when inventing a new design?</li><li><strong>What Changes:</strong> Mini-Frontier-Lab tests agents on <code>14</code>-hour <code>8</code>-GPU tasks and a <code>54</code>-hour, <code>1.5e21</code>-op pipeline from scratch.</li><li><strong>Why It Works:</strong> If each test takes <code>2</code> hours inside a <code>14</code>-hour cap (<code>7</code> runs total), spending <code>5</code> runs tweaking step sizes leaves only <code>2</code> tries for a new idea.</li><li><strong>Hard Limit:</strong> <code>feedback_or_delay</code> — Multi-hour run delays block trial-and-error, forcing agents to diagnose causes from sparse logs.</li><li><strong>Disproof Test:</strong> Cutting the rerun-to-pivot ratio from <code>5x</code> toward <code>1x</code> under the same budget still fails to lift structural task scores.</li><li><strong>Evidence Pin:</strong> <code>frontier-signal-atlas :: sources/mini-frontier-lab-2612.17333v1.md</code> · SHA-256 <code>dcc967ce4ec4a97af440c80b721e8c96ecdb11d3f05b815c4724ea5ea028e749</code> · Maturity: <code>bottlenecked</code></li></ul>        <div class="visual-cue"><span class="cue-tag">2.5D VISUAL CUE</span><span>2.5D Isometric Cutaway — 8-GPU Long-Delay Run Loop → Sparse Log Return → Stalled Parameter Reruns vs. Structural Pivot Branch.</span></div>  </div>  <footer class="slide-footer">    <span>Source: docs/stage/topic-01-test_time_compute_and_self_improvement.md</span>    <span class="pin-badge">5 SHA-256 evidence pins</span>  </footer></section><section class="slide" data-index="7" data-notes="Over the next three to five years, test-time compute scales wherever strict checkers exist. Compact overtrained models free up serving budget for extra tries, while domains without exact pass-fail rules stall.">  <header class="slide-header">    <div class="brand"><svg width="26" height="26" viewBox="0 0 28 28" fill="none" aria-hidden="true"><polygon points="14,2 25,8.5 25,19.5 14,26 3,19.5 3,8.5" stroke="#0EA5E9" stroke-width="1.6" fill="#0F172A"/><polygon points="14,6 21,10 14,14 7,10" fill="#0EA5E9" fill-opacity="0.35"/><polygon points="7,10 14,14 14,22 7,18" fill="#10B981" fill-opacity="0.28"/><polygon points="21,10 14,14 14,22 21,18" fill="#0EA5E9" fill-opacity="0.18"/></svg><span>FRONTIER SIGNAL ATLAS · STAGE EDITION</span></div>    <div class="header-meta">      <span class="gate-badge">claims_allowed: false · draft_awaiting_meaning_review</span>      <span class="slide-num">8 / 10</span>    </div>  </header>  <div class="slide-body">    <h1 class="slide-title">Next 3–5 Year Horizon: Where Test-Time Compute Is Headed</h1>        <ul class="slide-bullets"><li><strong>Compact Overtrained Checkers:</strong> Smaller <code>7</code>-billion-number programs trained on <code>10,000</code> words per number replace giant <code>1</code>-pass programs for high-volume checking.</li><li><strong>Stricter Domain Checkers:</strong> Exact pass-fail suites expand from math and code into SQL queries, circuit proofs, and tax rules.</li><li><strong>Faster Research Feedback:</strong> Automated lab loops add cheap early-stop rules to cut the <code>5x</code> rerun-to-pivot trap before multi-hour runs finish.</li><li><strong>What Stalls:</strong> Open-ended advice, creative strategy, and unverified autonomous discovery (<code>3.4%</code> pass@1) stall wherever pass-fail checkers cannot be written.</li><li><strong>Settling Test:</strong> Track pass rate on hidden, unseen test suites as extra tries grow from <code>1</code> to <code>16</code>; flat hidden scores prove checker gaming.</li></ul>          </div>  <footer class="slide-footer">    <span>Source: docs/stage/topic-01-test_time_compute_and_self_improvement.md</span>    <span class="pin-badge">5 SHA-256 evidence pins</span>  </footer></section><section class="slide" data-index="8" data-notes="Buyers do not pay for extra computer time by itself. They pay for fewer shipped bugs per dollar, which makes strict domain test harnesses and adaptive try budgets the real commercial wedges.">  <header class="slide-header">    <div class="brand"><svg width="26" height="26" viewBox="0 0 28 28" fill="none" aria-hidden="true"><polygon points="14,2 25,8.5 25,19.5 14,26 3,19.5 3,8.5" stroke="#0EA5E9" stroke-width="1.6" fill="#0F172A"/><polygon points="14,6 21,10 14,14 7,10" fill="#0EA5E9" fill-opacity="0.35"/><polygon points="7,10 14,14 14,22 7,18" fill="#10B981" fill-opacity="0.28"/><polygon points="21,10 14,14 14,22 21,18" fill="#0EA5E9" fill-opacity="0.18"/></svg><span>FRONTIER SIGNAL ATLAS · STAGE EDITION</span></div>    <div class="header-meta">      <span class="gate-badge">claims_allowed: false · draft_awaiting_meaning_review</span>      <span class="slide-num">9 / 10</span>    </div>  </header>  <div class="slide-body">    <h1 class="slide-title">Commercial &amp; Product Opportunities</h1>        <ul class="slide-bullets"><li><strong>Who Pays:</strong> Software teams automating code merges, chip verification groups, financial compliance teams, and enterprises cutting high-cost human review.</li><li><strong>Plain Unit Economics:</strong> Suppose a <code>7</code>-billion-number program costs <code>$0.001</code> per try versus <code>$0.010</code> for a <code>70</code>-billion-number program. Running <code>8</code> checked tries costs <code>$0.008</code>, beating <code>1</code> large pass (<code>$0.010</code>) while catching mistakes early.</li><li><strong>Build vs. Buy:</strong> Base text writers commoditize rapidly; durable value sits in strict domain test harnesses and anti-gaming audit sets.</li><li><strong>Open vs. Proprietary Moats:</strong> Open stored numbers and basic voting scripts spread fast; proprietary moats hold in private edge-case test suites and verified failure logs.</li><li><strong>Concrete Product Wedges:</strong> Automated test-suite generators, multi-try routing budgets (stopping early once a try passes), and hidden-test checker auditors.</li></ul>          </div>  <footer class="slide-footer">    <span>Source: docs/stage/topic-01-test_time_compute_and_self_improvement.md</span>    <span class="pin-badge">5 SHA-256 evidence pins</span>  </footer></section><section class="slide" data-index="9" data-notes="We end by marking the boundary clearly. These slides explain the causal limits of test-time compute and self-improvement, while every claim remains gated at claims_allowed: false pending independent human review. Thank you.">  <header class="slide-header">    <div class="brand"><svg width="26" height="26" viewBox="0 0 28 28" fill="none" aria-hidden="true"><polygon points="14,2 25,8.5 25,19.5 14,26 3,19.5 3,8.5" stroke="#0EA5E9" stroke-width="1.6" fill="#0F172A"/><polygon points="14,6 21,10 14,14 7,10" fill="#0EA5E9" fill-opacity="0.35"/><polygon points="7,10 14,14 14,22 7,18" fill="#10B981" fill-opacity="0.28"/><polygon points="21,10 14,14 14,22 21,18" fill="#0EA5E9" fill-opacity="0.18"/></svg><span>FRONTIER SIGNAL ATLAS · STAGE EDITION</span></div>    <div class="header-meta">      <span class="gate-badge">claims_allowed: false · draft_awaiting_meaning_review</span>      <span class="slide-num">10 / 10</span>    </div>  </header>  <div class="slide-body">    <h1 class="slide-title">What This Keynote Does Not Show</h1>        <ul class="slide-bullets"><li><strong>No Human-Approved Production Claims (<code>claims_allowed: false</code>):</strong> All five subtopics stay in <code>draft_awaiting_meaning_review</code> until human sign-off.</li><li><strong>No Universal Self-Improvement Guarantee:</strong> Gains shown here break whenever automated checkers lack strict rules or feedback arrives too slowly.</li><li><strong>No Unverified Benchmark Extrapolations:</strong> All figures stay bound to inspected files in <code>frontier-landscape.json</code>.</li><li><strong>Pinned Anchor Repositories:</strong> <code>rl-first-principles</code>, <code>stanford-cs329a-self-improving-ai-agents-concepts-research</code>, <code>berkeley-ee290-scalable-ai-concepts-research</code>, and <code>frontier-signal-atlas</code>.</li></ul>          </div>  <footer class="slide-footer">    <span>Source: docs/stage/topic-01-test_time_compute_and_self_improvement.md</span>    <span class="pin-badge">5 SHA-256 evidence pins</span>  </footer></section>
+    </div>
+    <aside class="notes-drawer" id="notesDrawer" aria-live="polite">
+      <div class="notes-label">Speaker Notes</div>
+      <div id="notesText"></div>
+    </aside>
+  </main>
+  <nav class="controls" aria-label="Slide navigation">
+    <button type="button" id="prevBtn">← Prev</button>
+    <span id="counter" style="font-family:ui-monospace,monospace;font-size:12px;color:#94A3B8;padding:0 6px;">1 / 10</span>
+    <button type="button" id="nextBtn">Next →</button>
+    <button type="button" id="notesBtn">Notes (N)</button>
+    <button type="button" onclick="window.print()">Print 16:9 PDF</button>
+  </nav>
+  <script>
+    (function() {
+      const slides = Array.from(document.querySelectorAll('.slide'));
+      const counter = document.getElementById('counter');
+      const fill = document.getElementById('progressFill');
+      const notesDrawer = document.getElementById('notesDrawer');
+      const notesText = document.getElementById('notesText');
+      let idx = 0;
+      let touchStartX = null;
+
+      function show(nextIdx) {
+        idx = Math.max(0, Math.min(slides.length - 1, nextIdx));
+        slides.forEach((s, i) => s.classList.toggle('active', i === idx));
+        counter.textContent = (idx + 1) + ' / ' + slides.length;
+        fill.style.width = (((idx + 1) / Math.max(1, slides.length)) * 100) + '%';
+        notesText.textContent = slides[idx]?.getAttribute('data-notes') || '';
+      }
+
+      document.getElementById('prevBtn').addEventListener('click', () => show(idx - 1));
+      document.getElementById('nextBtn').addEventListener('click', () => show(idx + 1));
+      document.getElementById('notesBtn').addEventListener('click', () => notesDrawer.classList.toggle('open'));
+
+      document.addEventListener('keydown', (e) => {
+        if (e.key === 'ArrowRight' || e.key === ' ') { e.preventDefault(); show(idx + 1); }
+        else if (e.key === 'ArrowLeft') { e.preventDefault(); show(idx - 1); }
+        else if (e.key === 'Home') { e.preventDefault(); show(0); }
+        else if (e.key === 'End') { e.preventDefault(); show(slides.length - 1); }
+        else if (e.key.toLowerCase() === 'n') { notesDrawer.classList.toggle('open'); }
+      });
+
+      const stage = document.getElementById('stage');
+      stage.addEventListener('touchstart', (e) => { touchStartX = e.changedTouches[0].clientX; }, { passive: true });
+      stage.addEventListener('touchend', (e) => {
+        if (touchStartX === null) return;
+        const dx = e.changedTouches[0].clientX - touchStartX;
+        if (Math.abs(dx) > 40) show(dx < 0 ? idx + 1 : idx - 1);
+        touchStartX = null;
+      }, { passive: true });
+
+      show(0);
+    })();
+  </script>
+</body>
+</html>

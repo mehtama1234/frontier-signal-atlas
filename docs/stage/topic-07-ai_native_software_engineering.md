@@ -109,6 +109,32 @@ review_status: draft_awaiting_meaning_review
 
 ---
 
+# Next 3–5 Year Horizon: Where the Field Is Headed
+
+- **Engineering Milestones:** Coding wrappers will standardize on-demand skill loading, automatic stale-doc detectors, private rolling test suites, and proof-checked core libraries.
+- **Walls That Move Next:** On-demand tool loading eases the `waiting_or_movement` prompt tax, shifting the main bottleneck to human specification clarity (`boundary_constraint`) and private review truth (`incentive_or_proxy_gap`).
+- **Measurable Debate Test:** Track private company merge rates and post-merge bug rates over 12 months; tools that cut review hours without adding outages settle the debate.
+- **What Stalls:** Static public coding scoreboards lose value due to leaked git history, and noisy 85% false-alarm AI scanners get removed from blocking merge paths.
+
+*Visual Cue: 2.5D Isometric Cutaway — Rolling Private Test Suite + Spec Check Gate → Proof-Checked Core Modules.*
+
+<!-- Speaker Notes: Over the next three to five years, raw code typing stops being the differentiator. Progress moves to private rolling regression suites, automatic document-conflict alerts, and machine-checked proofs on high-risk modules. Static public leaderboards and noisy security scanners stall out because teams measure real merge rates and incident counts instead. -->
+
+---
+
+# Commercial & Product Opportunities
+
+- **Who Pays:** Mid-size and large software teams pay for verified merge speed, security compliance, and lower senior-engineer review load.
+- **Plain Unit Economics:** Suppose 50 engineers each save 4 review hours per week at $100 per hour (`50 * 4 * 50 * $100 = $1,000,000` per year). Paying $150,000 per year for low-noise verification returns 6.7x.
+- **Where Durable Value Sits:** Generic code-typing wrappers face fast price drops; durable advantage sits in private company test harnesses, rule-authority systems, and proof-checked compliance layers.
+- **Concrete Product Wedges:** Teams buy private regression runners, low-noise blocking gates, and proof-checked payment or auth module generators while building internal business specs in-house.
+
+*Visual Cue: 2.5D Isometric Cutaway — 50 Engineers' Review Queue → Low-Noise Verification Product ($150k/yr) → $1M Saved Review Time.*
+
+<!-- Speaker Notes: Code generation models are rapidly becoming interchangeable commodities. Buyers pay real budgets to remove the human review bottleneck and prove that changes are safe. Durable products own the private test harness, authority ranking, and proof-checking pipeline rather than the chat box alone. -->
+
+---
+
 # What This Keynote Does Not Show
 
 - **No Human-Approved Production Claims (`claims_allowed: false`):** All 5 subtopics stay in `draft_awaiting_meaning_review` until human sign-off.

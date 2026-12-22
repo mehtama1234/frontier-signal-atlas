@@ -1,0 +1,337 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Information Theory, Convex Duality &amp; Causal-Bayesian Rigor — Frontier Signal Atlas</title>
+  <meta name="description" content="Topic 18 — A Zero-Background, First-Principles Keynote" />
+  <meta property="og:type" content="article" />
+  <meta property="og:title" content="Information Theory, Convex Duality &amp; Causal-Bayesian Rigor" />
+  <meta property="og:description" content="Topic 18 — A Zero-Background, First-Principles Keynote" />
+  <meta property="og:site_name" content="Frontier Signal Atlas" />
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:title" content="Information Theory, Convex Duality &amp; Causal-Bayesian Rigor" />
+  <meta name="twitter:description" content="Topic 18 — A Zero-Background, First-Principles Keynote" />
+  <style>
+    :root {
+      --canvas: #0B1020;
+      --surface: #11182C;
+      --surface-alt: #162038;
+      --ink: #F8FAFC;
+      --muted: #94A3B8;
+      --cyan: #0EA5E9;
+      --emerald: #10B981;
+      --amber: #F59E0B;
+      --border: rgba(148, 163, 184, 0.22);
+    }
+    * { box-sizing: border-box; }
+    html, body {
+      margin: 0; padding: 0;
+      background: #060914;
+      color: var(--ink);
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Inter, Roboto, Helvetica, Arial, sans-serif;
+      height: 100%;
+    }
+    .deck-shell {
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      padding: 20px 24px 72px;
+      gap: 14px;
+    }
+    .stage-wrap {
+      width: min(1240px, 96vw);
+      aspect-ratio: 16 / 9;
+      position: relative;
+      border-radius: 14px;
+      overflow: hidden;
+      border: 1px solid var(--border);
+      box-shadow: 0 28px 64px rgba(0,0,0,0.55);
+      background: var(--canvas);
+    }
+    .slide {
+      display: none;
+      width: 100%;
+      height: 100%;
+      padding: 28px 44px 22px;
+      background: radial-gradient(circle at 88% 12%, rgba(14,165,233,0.14), transparent 45%), var(--canvas);
+      flex-direction: column;
+      justify-content: space-between;
+    }
+    .slide.active { display: flex; }
+    .slide.slide-cover {
+      background: radial-gradient(circle at 85% 20%, rgba(14,165,233,0.22), transparent 48%),
+                  radial-gradient(circle at 15% 85%, rgba(16,185,129,0.12), transparent 44%),
+                  var(--canvas);
+    }
+    .slide-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 12px;
+      padding-bottom: 12px;
+      border-bottom: 1px solid var(--border);
+    }
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      font-size: 11px;
+      font-weight: 700;
+      letter-spacing: 0.12em;
+      color: var(--cyan);
+      text-transform: uppercase;
+    }
+    .header-meta { display: flex; align-items: center; gap: 10px; }
+    .gate-badge {
+      font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+      font-size: 11px;
+      padding: 3px 9px;
+      border-radius: 999px;
+      background: rgba(245,158,11,0.14);
+      border: 1px solid rgba(245,158,11,0.45);
+      color: #FCD34D;
+    }
+    .slide-num {
+      font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+      font-size: 12px;
+      color: var(--muted);
+    }
+    .slide-body {
+      flex: 1;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      gap: 14px;
+      padding: 12px 0;
+      overflow: hidden;
+    }
+    .slide-title {
+      margin: 0;
+      font-size: clamp(24px, 2.8vw, 38px);
+      line-height: 1.15;
+      letter-spacing: -0.02em;
+      color: var(--ink);
+    }
+    .slide-cover .slide-title {
+      font-size: clamp(30px, 3.6vw, 48px);
+    }
+    .slide-subtitle {
+      margin: 0;
+      font-size: clamp(15px, 1.5vw, 20px);
+      color: var(--cyan);
+      font-weight: 500;
+    }
+    .slide-bullets {
+      margin: 4px 0 0;
+      padding-left: 22px;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+      font-size: clamp(14px, 1.35vw, 18px);
+      line-height: 1.48;
+      color: #E2E8F0;
+    }
+    .slide-bullets li strong { color: var(--ink); }
+    .slide-bullets code, table code {
+      font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+      font-size: 0.88em;
+      background: rgba(14,165,233,0.12);
+      border: 1px solid rgba(14,165,233,0.28);
+      padding: 1px 5px;
+      border-radius: 4px;
+      color: #7DD3FC;
+    }
+    .table-wrap { overflow-x: auto; }
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 13px;
+    }
+    th, td {
+      padding: 7px 10px;
+      border-bottom: 1px solid var(--border);
+      text-align: left;
+    }
+    th {
+      color: var(--cyan);
+      font-size: 11px;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      background: rgba(14,165,233,0.08);
+    }
+    .visual-cue {
+      margin-top: 6px;
+      padding: 10px 14px;
+      border-radius: 8px;
+      background: rgba(16,185,129,0.10);
+      border: 1px solid rgba(16,185,129,0.35);
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      font-size: 13px;
+      color: #D1FAE5;
+    }
+    .cue-tag {
+      font-family: ui-monospace, monospace;
+      font-size: 10px;
+      font-weight: 700;
+      letter-spacing: 0.08em;
+      padding: 2px 7px;
+      border-radius: 4px;
+      background: rgba(16,185,129,0.22);
+      color: #34D399;
+      white-space: nowrap;
+    }
+    .slide-footer {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+      font-size: 11px;
+      color: var(--muted);
+      padding-top: 10px;
+      border-top: 1px solid var(--border);
+    }
+    .pin-badge { color: var(--emerald); }
+    .progress-track {
+      position: fixed;
+      top: 0; left: 0; right: 0;
+      height: 3px;
+      background: rgba(148,163,184,0.16);
+      z-index: 30;
+    }
+    .progress-fill {
+      height: 100%;
+      background: linear-gradient(90deg, var(--cyan), var(--emerald));
+      width: 0%;
+      transition: width 0.2s ease;
+    }
+    .controls {
+      position: fixed;
+      bottom: 14px;
+      left: 50%;
+      transform: translateX(-50%);
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      background: rgba(11,16,32,0.92);
+      border: 1px solid var(--border);
+      padding: 8px 14px;
+      border-radius: 999px;
+      backdrop-filter: blur(8px);
+      z-index: 30;
+    }
+    .controls button {
+      background: var(--surface-alt);
+      color: var(--ink);
+      border: 1px solid var(--border);
+      border-radius: 999px;
+      padding: 6px 13px;
+      font-size: 12px;
+      font-weight: 600;
+      cursor: pointer;
+    }
+    .controls button:hover { border-color: var(--cyan); color: #7DD3FC; }
+    .notes-drawer {
+      width: min(1240px, 96vw);
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 14px 18px;
+      font-size: 13.5px;
+      line-height: 1.55;
+      color: #CBD5E1;
+      display: none;
+    }
+    .notes-drawer.open { display: block; }
+    .notes-label {
+      font-family: ui-monospace, monospace;
+      font-size: 10px;
+      text-transform: uppercase;
+      letter-spacing: 0.1em;
+      color: var(--cyan);
+      margin-bottom: 4px;
+      font-weight: 700;
+    }
+    @media print {
+      @page { size: 13.333in 7.5in; margin: 0; }
+      html, body { background: var(--canvas) !important; -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+      .progress-track, .controls, .notes-drawer { display: none !important; }
+      .deck-shell { padding: 0; display: block; }
+      .stage-wrap { width: 13.333in; height: auto; aspect-ratio: auto; border: none; border-radius: 0; box-shadow: none; overflow: visible; }
+      .slide {
+        display: flex !important;
+        width: 13.333in;
+        height: 7.5in;
+        page-break-after: always;
+        break-after: page;
+      }
+      .slide:last-child { page-break-after: auto; break-after: auto; }
+    }
+  </style>
+</head>
+<body>
+  <div class="progress-track"><div class="progress-fill" id="progressFill"></div></div>
+  <main class="deck-shell">
+    <div class="stage-wrap" id="stage" data-slug="topic-18-information_limits_convexity_and_causal_rigor">
+      <section class="slide slide-cover active" data-index="0" data-notes="Welcome to Topic 18. Today we examine four mathematical laws that govern every AI program: lossless compression floors, provable best-answer bounds, cause-and-effect traps, and noisy measurement correction. Every slide starts from zero background.">  <header class="slide-header">    <div class="brand"><svg width="26" height="26" viewBox="0 0 28 28" fill="none" aria-hidden="true"><polygon points="14,2 25,8.5 25,19.5 14,26 3,19.5 3,8.5" stroke="#0EA5E9" stroke-width="1.6" fill="#0F172A"/><polygon points="14,6 21,10 14,14 7,10" fill="#0EA5E9" fill-opacity="0.35"/><polygon points="7,10 14,14 14,22 7,18" fill="#10B981" fill-opacity="0.28"/><polygon points="21,10 14,14 14,22 21,18" fill="#0EA5E9" fill-opacity="0.18"/></svg><span>FRONTIER SIGNAL ATLAS · STAGE EDITION</span></div>    <div class="header-meta">      <span class="gate-badge">claims_allowed: false · draft_awaiting_meaning_review</span>      <span class="slide-num">1 / 9</span>    </div>  </header>  <div class="slide-body">    <h1 class="slide-title">Information Theory, Convex Duality &amp; Causal-Bayesian Rigor</h1>    <p class="slide-subtitle">Topic 18 — A Zero-Background, First-Principles Keynote</p>    <ul class="slide-bullets"><li><strong>4</strong> source-pinned frontier subtopics | <strong>3</strong> hard mathematical and data walls</li><li>Anchored in <code>david-mackay-information-theory</code>, <code>stanford-ee364a</code>, and <code>statistical-rethinking-2026</code></li><li><strong>No analogies. No buzzwords. No unverified claims.</strong></li><li><strong>Review Gate:</strong> <code>claims_allowed: false</code> (<code>review_status: draft_awaiting_meaning_review</code>)</li></ul>          </div>  <footer class="slide-footer">    <span>Source: docs/stage/topic-18-information_limits_convexity_and_causal_rigor.md</span>    <span class="pin-badge">4 SHA-256 evidence pins</span>  </footer></section><section class="slide" data-index="1" data-notes="Engineering teams often try to bypass math walls with bigger datasets or larger models. These four laws show where more rows alone cannot help, and what exact structural fix actually clears the wall.">  <header class="slide-header">    <div class="brand"><svg width="26" height="26" viewBox="0 0 28 28" fill="none" aria-hidden="true"><polygon points="14,2 25,8.5 25,19.5 14,26 3,19.5 3,8.5" stroke="#0EA5E9" stroke-width="1.6" fill="#0F172A"/><polygon points="14,6 21,10 14,14 7,10" fill="#0EA5E9" fill-opacity="0.35"/><polygon points="7,10 14,14 14,22 7,18" fill="#10B981" fill-opacity="0.28"/><polygon points="21,10 14,14 14,22 21,18" fill="#0EA5E9" fill-opacity="0.18"/></svg><span>FRONTIER SIGNAL ATLAS · STAGE EDITION</span></div>    <div class="header-meta">      <span class="gate-badge">claims_allowed: false · draft_awaiting_meaning_review</span>      <span class="slide-num">2 / 9</span>    </div>  </header>  <div class="slide-body">    <h1 class="slide-title">Start From Zero: Four Mathematical Laws That Never Bend</h1>        <ul class="slide-bullets"><li>Before any program runs, basic arithmetic sets strict floors on compression, optimization, and statistical conclusions.</li><li>No lossless code shrinks random data below its true unpredictability, and wrong probability guesses waste extra bits.</li><li>Without a single smooth bowl shape, a search can stop in a poor local valley with no proof of closeness.</li><li>Filtering on a shared outcome column can manufacture fake negative links out of unrelated numbers.</li><li>Even 1,000,000 rows cut a real slope in half whenever input sensor blur equals true signal spread.</li></ul>          </div>  <footer class="slide-footer">    <span>Source: docs/stage/topic-18-information_limits_convexity_and_causal_rigor.md</span>    <span class="pin-badge">4 SHA-256 evidence pins</span>  </footer></section><section class="slide" data-index="2" data-notes="Training a language model on prediction error is mathematically identical to building the shortest lossless code. On pure uniform random bytes with all 256 values equally likely, no splitter or model can shrink the stream below 8 bits per byte.">  <header class="slide-header">    <div class="brand"><svg width="26" height="26" viewBox="0 0 28 28" fill="none" aria-hidden="true"><polygon points="14,2 25,8.5 25,19.5 14,26 3,19.5 3,8.5" stroke="#0EA5E9" stroke-width="1.6" fill="#0F172A"/><polygon points="14,6 21,10 14,14 7,10" fill="#0EA5E9" fill-opacity="0.35"/><polygon points="7,10 14,14 14,22 7,18" fill="#10B981" fill-opacity="0.28"/><polygon points="21,10 14,14 14,22 21,18" fill="#0EA5E9" fill-opacity="0.18"/></svg><span>FRONTIER SIGNAL ATLAS · STAGE EDITION</span></div>    <div class="header-meta">      <span class="gate-badge">claims_allowed: false · draft_awaiting_meaning_review</span>      <span class="slide-num">3 / 9</span>    </div>  </header>  <div class="slide-body">    <h1 class="slide-title">1. Language Modeling Is Lossless Compression</h1>    <p class="slide-subtitle">Shannon Coding Floors, KL Mismatch &amp; Subword Token Compression</p>    <ul class="slide-bullets"><li><strong>Problem:</strong> Fixed-width text codes waste sequence length, and poor probability guesses waste extra bits on every predicted symbol.</li><li><strong>What Changes:</strong> Unify common word-piece splitting and prediction-loss training as shortest-length lossless coding targeting true stream unpredictability.</li><li><strong>Concrete Math:</strong> If &quot;A&quot; appears 75% and &quot;B&quot; 25%, giving &quot;A&quot; 1 bit and &quot;B&quot; 2 bits averages 0.75 × 1 + 0.25 × 2 = 1.25 bits, versus 2 fixed bits.</li><li><strong>Why It Works:</strong> Shorter codes for frequent pieces cut sequence length, and matching true frequencies removes wasted mismatch bits.</li><li><strong>Hard Limit:</strong> <code>information</code> (<code>deploying</code>) — no lossless code shrinks below true unpredictability, and wrong guesses always pay a bit penalty.</li><li><strong>Disproof Test:</strong> Falsified if any lossless text splitter or language model shrinks uniform random bytes below 8 bits per byte without collisions.</li><li><strong>Evidence Pin:</strong> <code>david-mackay-information-theory-concepts-research</code> · <code>sha256: 8e304f73bfaea6006f0d2b5e4482a2ef8ffed38fc1fae3c9815632fa529fa2a4</code></li></ul>        <div class="visual-cue"><span class="cue-tag">2.5D VISUAL CUE</span><span>2.5D Isometric Cutaway — Raw Byte Stream Entering Variable-Length Word-Piece Encoder Against a Hard Shannon Unpredictability Floor.</span></div>  </div>  <footer class="slide-footer">    <span>Source: docs/stage/topic-18-information_limits_convexity_and_causal_rigor.md</span>    <span class="pin-badge">4 SHA-256 evidence pins</span>  </footer></section><section class="slide" data-index="3" data-notes="A mathematical lower floor gives you a receipt. When the upper candidate cost of 100 dollars meets the lower bound of 100 dollars, you proved no cheaper feasible answer exists anywhere. Discrete yes-or-no jumps break that receipt.">  <header class="slide-header">    <div class="brand"><svg width="26" height="26" viewBox="0 0 28 28" fill="none" aria-hidden="true"><polygon points="14,2 25,8.5 25,19.5 14,26 3,19.5 3,8.5" stroke="#0EA5E9" stroke-width="1.6" fill="#0F172A"/><polygon points="14,6 21,10 14,14 7,10" fill="#0EA5E9" fill-opacity="0.35"/><polygon points="7,10 14,14 14,22 7,18" fill="#10B981" fill-opacity="0.28"/><polygon points="21,10 14,14 14,22 21,18" fill="#0EA5E9" fill-opacity="0.18"/></svg><span>FRONTIER SIGNAL ATLAS · STAGE EDITION</span></div>    <div class="header-meta">      <span class="gate-badge">claims_allowed: false · draft_awaiting_meaning_review</span>      <span class="slide-num">4 / 9</span>    </div>  </header>  <div class="slide-body">    <h1 class="slide-title">2. Proving You Found the Exact Global Best</h1>    <p class="slide-subtitle">Convex Duality Certificates, KKT Slackness &amp; Log-Barrier Paths</p>    <ul class="slide-bullets"><li><strong>Problem:</strong> Non-convex searches can halt in a poor local valley without ever revealing how much cost they missed.</li><li><strong>What Changes:</strong> Write resource, control, and safety subproblems as single-bowl convex programs solved with smooth barrier paths and lower-bound receipts.</li><li><strong>Concrete Math:</strong> If a valid plan costs 102 dollars and a mathematical floor proves no plan costs under 100 dollars, the gap is 102 - 100 = 2 dollars.</li><li><strong>Why It Works:</strong> Every local low point is the global best, active limits stand out cleanly, and driving the gap to 0 certifies optimality.</li><li><strong>Hard Limit:</strong> <code>boundary_constraint</code> (<code>deploying</code>) — discrete yes-or-no jumps break the single-bowl guarantee and leave a permanent gap.</li><li><strong>Disproof Test:</strong> Adding discrete integer switches or extra non-convex hills opens a non-zero gap between the lower floor and the true best answer.</li><li><strong>Evidence Pin:</strong> <code>stanford-ee364a-convex-optimization-concepts-research</code> · <code>sha256: b54fe9279b31423cd8b3c65098defc8cbfbed20672db2c7f2d17ca0122f28776</code></li></ul>        <div class="visual-cue"><span class="cue-tag">2.5D VISUAL CUE</span><span>2.5D Isometric Cutaway — Single Convex Bowl With Upper Candidate Cost and Lower Mathematical Floor Converging to Zero Gap.</span></div>  </div>  <footer class="slide-footer">    <span>Source: docs/stage/topic-18-information_limits_convexity_and_causal_rigor.md</span>    <span class="pin-badge">4 SHA-256 evidence pins</span>  </footer></section><section class="slide" data-index="4" data-notes="Never throw every available column into a regression. Adjusting for a shared cause removes bias, while adjusting for a shared effect invents fake correlation. Multilevel pooling stabilizes tiny groups while leaving large groups untouched.">  <header class="slide-header">    <div class="brand"><svg width="26" height="26" viewBox="0 0 28 28" fill="none" aria-hidden="true"><polygon points="14,2 25,8.5 25,19.5 14,26 3,19.5 3,8.5" stroke="#0EA5E9" stroke-width="1.6" fill="#0F172A"/><polygon points="14,6 21,10 14,14 7,10" fill="#0EA5E9" fill-opacity="0.35"/><polygon points="7,10 14,14 14,22 7,18" fill="#10B981" fill-opacity="0.28"/><polygon points="21,10 14,14 14,22 21,18" fill="#0EA5E9" fill-opacity="0.18"/></svg><span>FRONTIER SIGNAL ATLAS · STAGE EDITION</span></div>    <div class="header-meta">      <span class="gate-badge">claims_allowed: false · draft_awaiting_meaning_review</span>      <span class="slide-num">5 / 9</span>    </div>  </header>  <div class="slide-body">    <h1 class="slide-title">3. Avoiding Fake Controls &amp; Tiny-Group Extremes</h1>    <p class="slide-subtitle">Causal DAGs, Collider Bias Traps &amp; Hierarchical Partial Pooling</p>    <ul class="slide-bullets"><li><strong>Problem:</strong> Filtering on extra columns can manufacture fake links, while tiny noisy groups top raw rankings purely by chance.</li><li><strong>What Changes:</strong> Draw the cause-and-effect arrow map before picking controls, and pull tiny groups toward the overall average via multilevel pooling.</li><li><strong>Concrete Math:</strong> Admitting players with height + speed &gt;= 10 forces height 3 to have speed &gt;= 7, creating a fake negative link. A 2-patient clinic at 100% pulls toward the 50% baseline.</li><li><strong>Why It Works:</strong> Leaving shared-effect columns unconditioned blocks manufactured bias, while partial pooling calms tiny groups without distorting 2,000-row groups.</li><li><strong>Hard Limit:</strong> <code>sample_support</code> (<code>deploying</code>) — raw data tables look identical for shared causes and shared effects, and tiny groups are dominated by chance.</li><li><strong>Disproof Test:</strong> Randomizing treatment breaks observational confounding, and giving every group 2,000 samples makes raw averages match partial pooling.</li><li><strong>Evidence Pin:</strong> <code>statistical-rethinking-2026-concepts-research</code> · <code>sha256: a074cbcf5f037cef34f396b4071eee259cddccb397c7487545319e77dc810ae7</code></li></ul>        <div class="visual-cue"><span class="cue-tag">2.5D VISUAL CUE</span><span>2.5D Isometric Cutaway — Shared-Cause vs. Shared-Effect Arrow Map Next to Small Noisy Group Bars Pulling Toward the Overall Average.</span></div>  </div>  <footer class="slide-footer">    <span>Source: docs/stage/topic-18-information_limits_convexity_and_causal_rigor.md</span>    <span class="pin-badge">4 SHA-256 evidence pins</span>  </footer></section><section class="slide" data-index="5" data-notes="More rows do not fix noisy input measurements; they only lock in the halved slope with tighter bars. Explicitly modeling the sensor blur restores the true slope, and total probability scoring guards against overly flexible models automatically.">  <header class="slide-header">    <div class="brand"><svg width="26" height="26" viewBox="0 0 28 28" fill="none" aria-hidden="true"><polygon points="14,2 25,8.5 25,19.5 14,26 3,19.5 3,8.5" stroke="#0EA5E9" stroke-width="1.6" fill="#0F172A"/><polygon points="14,6 21,10 14,14 7,10" fill="#0EA5E9" fill-opacity="0.35"/><polygon points="7,10 14,14 14,22 7,18" fill="#10B981" fill-opacity="0.28"/><polygon points="21,10 14,14 14,22 21,18" fill="#0EA5E9" fill-opacity="0.18"/></svg><span>FRONTIER SIGNAL ATLAS · STAGE EDITION</span></div>    <div class="header-meta">      <span class="gate-badge">claims_allowed: false · draft_awaiting_meaning_review</span>      <span class="slide-num">6 / 9</span>    </div>  </header>  <div class="slide-body">    <h1 class="slide-title">4. Automatic Complexity Penalties &amp; Noisy Sensors</h1>    <p class="slide-subtitle">Marginal-Evidence Occam&#x27;s Razor &amp; Sensor Attenuation Correction</p>    <ul class="slide-bullets"><li><strong>Problem:</strong> Peak-fit scoring memorizes random noise, and noisy input sensors flatten real slopes toward zero even with 1,000,000 rows.</li><li><strong>What Changes:</strong> Score models by summing probability across all plausible settings, and model noisy readings as blurred copies of true hidden values.</li><li><strong>Concrete Math:</strong> Spreading 100% probability over 10 outcomes gives 10% each versus 0.1% over 1,000 outcomes (a 100x edge). Equal signal and blur variance (100 each) halves the measured slope (100 / 200 = 0.5).</li><li><strong>Why It Works:</strong> Total probability conservation penalizes overly flexible rules automatically, while modeling sensor blur restores the true steeper slope.</li><li><strong>Hard Limit:</strong> <code>sample_support</code> (<code>emerging</code>) — finite data rewards memorizing noise, and unmodeled input blur causes permanent slope flattening.</li><li><strong>Disproof Test:</strong> If sensor blur variance is tiny (1 versus 100 signal variance), plain line fitting and blur-corrected fitting give nearly identical slopes.</li><li><strong>Evidence Pin:</strong> <code>david-mackay-information-theory-concepts-research</code> · <code>sha256: 3d23388eea9064c86b6b0d0a3793c5a98ae5c92068997e9c934da53598c21dce</code></li></ul>        <div class="visual-cue"><span class="cue-tag">2.5D VISUAL CUE</span><span>2.5D Isometric Cutaway — True Steep Signal Flattened by Sensor Blur vs. Restored Hidden-Value Slope and Total Evidence Volume.</span></div>  </div>  <footer class="slide-footer">    <span>Source: docs/stage/topic-18-information_limits_convexity_and_causal_rigor.md</span>    <span class="pin-badge">4 SHA-256 evidence pins</span>  </footer></section><section class="slide" data-index="6" data-notes="Over the next three to five years, these four mathematical laws move directly into automated production tools. Fast single-bowl solvers deliver millisecond cost receipts, while blur-corrected causal estimators stop teams from acting on fake correlations.">  <header class="slide-header">    <div class="brand"><svg width="26" height="26" viewBox="0 0 28 28" fill="none" aria-hidden="true"><polygon points="14,2 25,8.5 25,19.5 14,26 3,19.5 3,8.5" stroke="#0EA5E9" stroke-width="1.6" fill="#0F172A"/><polygon points="14,6 21,10 14,14 7,10" fill="#0EA5E9" fill-opacity="0.35"/><polygon points="7,10 14,14 14,22 7,18" fill="#10B981" fill-opacity="0.28"/><polygon points="21,10 14,14 14,22 21,18" fill="#0EA5E9" fill-opacity="0.18"/></svg><span>FRONTIER SIGNAL ATLAS · STAGE EDITION</span></div>    <div class="header-meta">      <span class="gate-badge">claims_allowed: false · draft_awaiting_meaning_review</span>      <span class="slide-num">7 / 9</span>    </div>  </header>  <div class="slide-body">    <h1 class="slide-title">Next 3–5 Year Horizon: Where the Field Is Headed</h1>        <ul class="slide-bullets"><li><strong>Milestones:</strong> Automated single-bowl solvers embed inside live cloud and grid schedulers, while causal arrow checks and sensor-blur corrections enter standard analytics suites.</li><li><strong>Walls That Move Next:</strong> Fast convex solvers run in milliseconds on standard chips, while lossless coding floors (<code>information</code>) and observational arrow limits (<code>sample_support</code>) never bend.</li><li><strong>Concrete Math:</strong> Suppose a single-bowl solver cuts daily fleet fuel cost from $100,000 to $97,000 with a $100 provable gap, saving $1,095,000 per year.</li><li><strong>What Settles the Debate:</strong> Compare blur-corrected causal estimates and certified lower-bound schedules against black-box predictors in randomized live holdout trials.</li><li><strong>What Stalls:</strong> Purely observational dashboards promising automatic cause discovery from raw tables, and lossless compressors claiming to shrink random encrypted bytes.</li></ul>        <div class="visual-cue"><span class="cue-tag">2.5D VISUAL CUE</span><span>2.5D Isometric Cutaway — Automated Single-Bowl Solver Returning a $97,000 Certified Plan With a $100 Lower-Bound Receipt.</span></div>  </div>  <footer class="slide-footer">    <span>Source: docs/stage/topic-18-information_limits_convexity_and_causal_rigor.md</span>    <span class="pin-badge">4 SHA-256 evidence pins</span>  </footer></section><section class="slide" data-index="7" data-notes="Open solver libraries make basic optimization free, so commercial value sits in domain-grounded decision engines. Organizations pay heavily for tools that certify exact cost savings, catch fake control traps, and correct noisy sensor bias before budgets move.">  <header class="slide-header">    <div class="brand"><svg width="26" height="26" viewBox="0 0 28 28" fill="none" aria-hidden="true"><polygon points="14,2 25,8.5 25,19.5 14,26 3,19.5 3,8.5" stroke="#0EA5E9" stroke-width="1.6" fill="#0F172A"/><polygon points="14,6 21,10 14,14 7,10" fill="#0EA5E9" fill-opacity="0.35"/><polygon points="7,10 14,14 14,22 7,18" fill="#10B981" fill-opacity="0.28"/><polygon points="21,10 14,14 14,22 21,18" fill="#0EA5E9" fill-opacity="0.18"/></svg><span>FRONTIER SIGNAL ATLAS · STAGE EDITION</span></div>    <div class="header-meta">      <span class="gate-badge">claims_allowed: false · draft_awaiting_meaning_review</span>      <span class="slide-num">8 / 9</span>    </div>  </header>  <div class="slide-body">    <h1 class="slide-title">Commercial &amp; Product Opportunities</h1>        <ul class="slide-bullets"><li><strong>Who Pays:</strong> Logistics fleets, power grids, hospital networks, ad platforms, and finance teams making high-stakes pricing, routing, and clinical allocation decisions.</li><li><strong>Plain Unit Economics:</strong> Suppose a bad observational control misallocates a $10,000,000 marketing or drug budget by 10% ($1,000,000 wasted). A $100,000 causal audit pays back 10-to-1.</li><li><strong>Where Durable Value Sits:</strong> Basic curve fitting and open solvers are widely available. Durable value sits in domain-verified causal arrow libraries, sensor-blur calibration pipelines, and certified decision engines.</li><li><strong>Build vs. Buy:</strong> Teams should buy standard convex solver libraries and multilevel modeling tools, while building private causal arrow diagrams and randomized holdout experiments internally.</li><li><strong>Concrete Product Wedges:</strong> Certified single-bowl grid and fleet schedulers, automated collider-trap dataset linters, and sensor-blur-corrected clinical and industrial telemetry analyzers.</li></ul>        <div class="visual-cue"><span class="cue-tag">2.5D VISUAL CUE</span><span>2.5D Isometric Cutaway — Automated Causal Linter Flagging Shared-Effect Traps Before a $10,000,000 Budget Allocation.</span></div>  </div>  <footer class="slide-footer">    <span>Source: docs/stage/topic-18-information_limits_convexity_and_causal_rigor.md</span>    <span class="pin-badge">4 SHA-256 evidence pins</span>  </footer></section><section class="slide" data-index="8" data-notes="Mathematical guarantees hold only when their assumptions hold. Non-convex jumps, unmodeled shared causes, and unverified human reviews remain outside these proofs. Thank you.">  <header class="slide-header">    <div class="brand"><svg width="26" height="26" viewBox="0 0 28 28" fill="none" aria-hidden="true"><polygon points="14,2 25,8.5 25,19.5 14,26 3,19.5 3,8.5" stroke="#0EA5E9" stroke-width="1.6" fill="#0F172A"/><polygon points="14,6 21,10 14,14 7,10" fill="#0EA5E9" fill-opacity="0.35"/><polygon points="7,10 14,14 14,22 7,18" fill="#10B981" fill-opacity="0.28"/><polygon points="21,10 14,14 14,22 21,18" fill="#0EA5E9" fill-opacity="0.18"/></svg><span>FRONTIER SIGNAL ATLAS · STAGE EDITION</span></div>    <div class="header-meta">      <span class="gate-badge">claims_allowed: false · draft_awaiting_meaning_review</span>      <span class="slide-num">9 / 9</span>    </div>  </header>  <div class="slide-body">    <h1 class="slide-title">What This Keynote Does Not Show</h1>        <ul class="slide-bullets"><li><strong>No Human-Approved Production Claims (<code>claims_allowed: false</code>):</strong> All four subtopics remain <code>draft_awaiting_meaning_review</code> until human review completes.</li><li><strong>No Domain-Specific Causal Discovery Guarantees:</strong> Causal arrow maps must be defended from domain physics or randomized experiments, not guessed from tables alone.</li><li><strong>No Unpinned Numbers:</strong> Every claim traces to real anchor repositories in Frontier Signal Atlas:</li><li><code>david-mackay-information-theory-concepts-research</code></li><li><code>stanford-ee364a-convex-optimization-concepts-research</code></li><li><code>statistical-rethinking-2026-concepts-research</code></li></ul>          </div>  <footer class="slide-footer">    <span>Source: docs/stage/topic-18-information_limits_convexity_and_causal_rigor.md</span>    <span class="pin-badge">4 SHA-256 evidence pins</span>  </footer></section>
+    </div>
+    <aside class="notes-drawer" id="notesDrawer" aria-live="polite">
+      <div class="notes-label">Speaker Notes</div>
+      <div id="notesText"></div>
+    </aside>
+  </main>
+  <nav class="controls" aria-label="Slide navigation">
+    <button type="button" id="prevBtn">← Prev</button>
+    <span id="counter" style="font-family:ui-monospace,monospace;font-size:12px;color:#94A3B8;padding:0 6px;">1 / 9</span>
+    <button type="button" id="nextBtn">Next →</button>
+    <button type="button" id="notesBtn">Notes (N)</button>
+    <button type="button" onclick="window.print()">Print 16:9 PDF</button>
+  </nav>
+  <script>
+    (function() {
+      const slides = Array.from(document.querySelectorAll('.slide'));
+      const counter = document.getElementById('counter');
+      const fill = document.getElementById('progressFill');
+      const notesDrawer = document.getElementById('notesDrawer');
+      const notesText = document.getElementById('notesText');
+      let idx = 0;
+      let touchStartX = null;
+
+      function show(nextIdx) {
+        idx = Math.max(0, Math.min(slides.length - 1, nextIdx));
+        slides.forEach((s, i) => s.classList.toggle('active', i === idx));
+        counter.textContent = (idx + 1) + ' / ' + slides.length;
+        fill.style.width = (((idx + 1) / Math.max(1, slides.length)) * 100) + '%';
+        notesText.textContent = slides[idx]?.getAttribute('data-notes') || '';
+      }
+
+      document.getElementById('prevBtn').addEventListener('click', () => show(idx - 1));
+      document.getElementById('nextBtn').addEventListener('click', () => show(idx + 1));
+      document.getElementById('notesBtn').addEventListener('click', () => notesDrawer.classList.toggle('open'));
+
+      document.addEventListener('keydown', (e) => {
+        if (e.key === 'ArrowRight' || e.key === ' ') { e.preventDefault(); show(idx + 1); }
+        else if (e.key === 'ArrowLeft') { e.preventDefault(); show(idx - 1); }
+        else if (e.key === 'Home') { e.preventDefault(); show(0); }
+        else if (e.key === 'End') { e.preventDefault(); show(slides.length - 1); }
+        else if (e.key.toLowerCase() === 'n') { notesDrawer.classList.toggle('open'); }
+      });
+
+      const stage = document.getElementById('stage');
+      stage.addEventListener('touchstart', (e) => { touchStartX = e.changedTouches[0].clientX; }, { passive: true });
+      stage.addEventListener('touchend', (e) => {
+        if (touchStartX === null) return;
+        const dx = e.changedTouches[0].clientX - touchStartX;
+        if (Math.abs(dx) > 40) show(dx < 0 ? idx + 1 : idx - 1);
+        touchStartX = null;
+      }, { passive: true });
+
+      show(0);
+    })();
+  </script>
+</body>
+</html>

@@ -79,7 +79,30 @@ Reliable production AI combines memory-aware chip tiling, overlapped cluster tra
 
 ---
 
-## 3. What This Whitepaper Does Not Show
+## 3. Next 3–5 Year Horizon
+
+Over the next 3 to 5 years, production AI systems shift from fragile notebook prototypes to hardware-tiled, majority-replicated, and continuously audited services.
+
+1. **Concrete Engineering Milestones:** Compilers will auto-generate tiled on-chip math loops and cross-server transfer overlap for most common model shapes. Enterprise agent platforms will embed durable request-ID tables and majority-vote state logs directly into every external tool call.
+2. **Walls That Move vs. Walls That Hold:** Automated on-chip tiling eases memory-wire waits (`waiting_or_movement`) for standard workloads. Network message ambiguity (`information`) and silent closed-loop data drift (`feedback_or_delay`) remain permanent engineering walls.
+3. **Measurable Test That Settles the Debate:** Run live fault-injection drills that drop network packets, reboot 2 of 5 servers, and shift 1 input unit. Suppose 1% of 100,000 daily $50 agent actions retry over flaky links, risking $50,000 per day in double charges. A production stack passes only when duplicate actions stay at 0 and subgroup release gates catch every unit shift.
+4. **What Stalls:** Multi-agent workflows built on simple retry loops without durable request IDs, and deployment pipelines that track only 1 global average score while rare groups collapse.
+
+---
+
+## 4. Commercial & Product Opportunities
+
+1. **Who Pays:** Payment networks, online retailers, banks, cloud operators, and enterprise software teams running live AI decisions across thousands of concurrent users.
+2. **Unit Economics in Plain Numbers:** Suppose silent input skew breaks 5% of orders on a $20,000,000 monthly transaction stream, costing $1,000,000 per month. Deploying a $60,000 shared-transform and subgroup-gate platform pays for itself in 2 days of avoided losses.
+3. **Where Durable Value Sits (Build vs. Buy, Open vs. Proprietary):** Basic retry scripts and simple average-score charts are free. Durable commercial value sits in durable-execution agent ledgers, unified training-and-serving transform engines, and automated 5% holdout audit platforms. Most product teams should buy durable state runtimes and parity monitors while defining domain-specific subgroup slices in-house.
+4. **Concrete Product Wedges:**
+   - **Durable Agent Action Ledgers:** Majority-replicated request-ID services that guarantee exactly-once payments, bookings, and database writes across retries and server crashes.
+   - **Train-Serve Parity Checkers:** Automated replay tools that run live inputs through offline training code and block releases whenever any transformed value differs.
+   - **Sliced Release & Holdout Gates:** Deployment monitors that enforce minimum subgroup floors and reserve 5% randomized traffic to measure true live outcomes.
+
+---
+
+## 5. What This Whitepaper Does Not Show
 
 1. **No Human-Approved Claims Yet (`claims_allowed: false`):** All four subtopics remain in `draft_awaiting_meaning_review` status until an independent human reviewer completes Meaning Review.
 2. **No Live Cluster Benchmarks:** Speedup ranges and wire-speed ratios reflect pinned course analyses rather than newly executed cluster runs.

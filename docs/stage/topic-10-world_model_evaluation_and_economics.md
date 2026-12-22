@@ -76,6 +76,32 @@ review_status: draft_awaiting_meaning_review
 
 ---
 
+# Next 3–5 Year Horizon: Where the Field Is Headed
+
+- **Engineering Milestones:** Shared command-matched physics suites will replace visual-polish charts, reversible-layer scorers will reach 3D robot arms, and 3.5x smaller transfer models will hit live 10-frame-per-second loops.
+- **Walls That Move Next:** Shared open bases ease the 200-million-clip `waiting_or_movement` bill, shifting the main limit to missing touch-force logs (`information`) and private non-leaked physics probes (`incentive_or_proxy_gap`).
+- **Measurable Debate Test:** Grade simulators on unseen physical push-and-grasp tasks with 0.01% crash scoring; matching real robot failure ranks settles the debate.
+- **What Stalls:** Visual-sharpness leaderboards lose buyer trust, and passive web-video scaling alone stalls on tight contact tasks that require exact force and torque readings.
+
+*Visual Cue: 2.5D Isometric Cutaway — Shared 200M-Clip Base + Touch-Force Add-On → Live 10-fps Verified Robot Loop.*
+
+<!-- Speaker Notes: Over the next three to five years, world-model buyers stop grading picture polish and demand command-matched physics probes plus exact crash probabilities. Shared open bases cut raw video pretraining costs, which pushes the true wall onto touch forces, contact physics, and live 10-frame-per-second speed. -->
+
+---
+
+# Commercial & Product Opportunities
+
+- **Who Pays:** Warehouse robotics firms, factory automation builders, self-driving teams, and defense simulation buyers pay for safe simulator screening before hardware runs.
+- **Plain Unit Economics:** Suppose pretraining a 14B predictor from scratch costs $5,000,000 in chips and curation. Adapting an open base with a 3.5x smaller transfer model for $250,000 saves $4,750,000 (20x less).
+- **Where Durable Value Sits:** Raw open video bases are free; durable advantage sits in force-and-action robot logs, private physics grading suites, and exact crash-scoring plugins.
+- **Concrete Product Wedges:** Robotics startups should buy open base weights and managed physics grading suites while building proprietary contact-force datasets on their own hardware.
+
+*Visual Cue: 2.5D Isometric Cutaway — $5M Scratch Pretraining vs. $250k Transfer Adaptation + Private Physics Audit Suite.*
+
+<!-- Speaker Notes: Most robotics companies cannot justify a five-million-dollar video pretraining run. The winning business model is adapting an open base for a fraction of the cost and investing capital in proprietary touch-force logs and independent physics test suites. -->
+
+---
+
 # What This Keynote Does Not Show
 
 - **No Human-Approved Production Claims (`claims_allowed: false`):** All three subtopics remain in `draft_awaiting_meaning_review` pending independent human verification.

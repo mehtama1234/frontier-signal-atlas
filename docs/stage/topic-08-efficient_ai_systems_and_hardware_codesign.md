@@ -78,7 +78,7 @@ review_status: draft_awaiting_meaning_review
 # 4. Kernel Compilers, CUDA Graphs & IO-Aware Hardware Execution
 
 - **Problem:** If 4 math steps take 1 nanosecond each but each writes back to main memory for 50 nanoseconds, wires burn 200 nanoseconds for 4 nanoseconds of math.
-- **What Changes:** Fuse consecutive steps into small blocks inside fast local chip memory (FlashAttention, Triton) and replay 100 captured steps together via static CUDA Graphs.
+- **What Changes:** Fuse consecutive steps into small blocks inside fast local chip memory (`FlashAttention`, `Triton`) and replay 100 captured steps together via static `CUDA Graphs`.
 - **Why It Works:** Keeping temporary blocks in fast local memory cuts 4 main-wire trips down to 1 (4x less wait), and CUDA Graphs remove 100 repeated CPU start pauses.
 - **Hard Limit (`waiting_or_movement`):** Main memory wire speed grows far slower than chip math speed, leaving fast math units idle during off-chip round-trips.
 - **Disproof Test:** Fuse steps into local chip blocks and capture static CUDA Graphs; if main-memory bytes moved and idle gaps stay unchanged, wire traffic was not the wall.
@@ -177,6 +177,32 @@ review_status: draft_awaiting_meaning_review
 *Visual Cue: 2.5D Isometric Cutaway — 1,000x Steep-vs-Flat 2D Table Balanced to Equal Step Strength.*
 
 <!-- Speaker Notes: Muon balances the entire 2D update table at once instead of scaling each cell alone. You spend extra local matrix multiplications per step, and in return you cut total training steps roughly in half on large 2D layers while keeping AdamW for 1D lists. -->
+
+---
+
+# Next 3–5 Year Horizon: Where the Field Is Headed
+
+- **Engineering Milestones:** Native 4-digit block-scaled training, split prompt-and-reply serving pools, fused chip compilers, and 2D matrix balancing will become standard defaults across AI clusters.
+- **Walls That Move Next:** Four-digit math and fused local blocks ease raw wire transfers (`waiting_or_movement`), shifting the main limit to cross-machine cable speed, power, and cooling (`boundary_constraint`).
+- **Measurable Debate Test:** Track cost per million verified live words under strict 20-word-per-second user smoothness; real hardware-software wins cut cost 3x without rising wait spikes.
+- **What Stalls:** Random unstructured pruning without custom chips, naive 4-word drafting above 32 concurrent users, and 64x image shrinking on tiny 8-pixel text all hit hard ceilings.
+
+*Visual Cue: 2.5D Isometric Cutaway — Native 4-Digit Block Silicon + Split Serving Pools → Power & Cross-Rack Cable Wall.*
+
+<!-- Speaker Notes: Over the next three to five years, four-digit block scaling, split serving pools, and fused chip compilers move from research papers into default serving stacks. As raw single-chip math gets faster, the real ceiling shifts to cross-rack cables, power density, and user-facing smoothness under heavy load. -->
+
+---
+
+# Commercial & Product Opportunities
+
+- **Who Pays:** Cloud providers, large AI application operators, and edge device makers (cameras, cars, industrial sensors) pay directly for lower chip bills and sub-256 KB fit.
+- **Plain Unit Economics:** Suppose an operator spends $2,000,000 per year renting serving GPUs. Cutting wire traffic 2.5x via 4-digit rounding and 4 MB memory blocks saves $1,200,000 per year.
+- **Where Durable Value Sits:** Open serving engines handle standard models for free; durable advantage sits in chip-specific compilers, fleet-wide load splitters, and certified sub-256 KB edge toolchains.
+- **Concrete Product Wedges:** Most app teams should buy managed serving engines, while high-volume operators buy automated compiler tuning, goodput routers, and edge patch-memory compilers.
+
+*Visual Cue: 2.5D Isometric Cutaway — $2M Annual GPU Fleet → 4-Digit + Split-Pool Optimizer → $1.2M Yearly Savings.*
+
+<!-- Speaker Notes: Every two-to-four-times reduction in wire traffic translates straight into fewer rented chips or battery-powered edge devices that previously could not run at all. Open serving stacks commoditize basic setups, so durable value sits in automated hardware compilers, multi-node goodput schedulers, and tight edge memory toolchains. -->
 
 ---
 

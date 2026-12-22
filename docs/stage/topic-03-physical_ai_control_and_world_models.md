@@ -121,6 +121,30 @@ review_status: draft_awaiting_meaning_review
 
 ---
 
+# Next 3–5 Year Horizon: Where Physical AI Is Headed
+
+- **Sub-200 ms Direct Control:** World-Action Models train on broad video physics, then drop live rendering to hit `190 ms` or faster motor reaction loops.
+- **Self-Forcing Simulators:** Interactive simulators compress `50` slow passes (`1,000 ms`) into `4` fast jumps (`80 ms`) while practicing drift repair on their own flawed frames.
+- **Persistent 3D Memory:** Online render-and-compare maps cut memory by `90%` (`< 12 GiB` at `600` views), keeping pose drift bounded across longer warehouse runs.
+- **What Stalls:** General household robots without off-path recovery data (`10 cm` drifted states) and unverified closed-loop safety in unstructured spaces.
+- **Settling Test:** Measure drop and crash rates over `100`-step live runs under wind or slip; clean `3`-second demos do not settle real reliability.
+
+<!-- Speaker Notes: Over the next three to five years, physical AI advances fastest in structured cells where short replanning, fast direct motor outputs, and persistent 3D maps hold. Open-ended home tasks stall wherever recovery data is missing. -->
+
+---
+
+# Commercial & Product Opportunities
+
+- **Who Pays:** Warehouse logistics operators, automotive assembly plants, semiconductor fab handlers, and autonomous vehicle validation teams.
+- **Plain Unit Economics:** Suppose `1` factory workcell stops `2` hours per week from dropped parts at `$2,500` per downtime hour (`$260,000` per year). Cutting reaction delay from `810 ms` to `190 ms` and logging off-path recoveries pays back hardware cost in months.
+- **Build vs. Buy:** Generic video models commoditize; durable value sits in force-capped controllers, off-track recovery datasets, and `0 ms` train-only 3D experts.
+- **Open vs. Proprietary Moats:** Open video models are widely shared; proprietary moats hold in real contact-force logs, recovery teleoperation runs, and certified safety envelopes.
+- **Concrete Product Wedges:** Fast-reaction workcell controllers, off-path recovery recording rigs, `80 ms` interactive operator simulators, and online 3D pose-drift monitors.
+
+<!-- Speaker Notes: Factory and fleet buyers pay for uptime and safety, not pretty rendered videos. The durable commercial wedges sit in fast direct controllers, off-path recovery data capture, and strict safety envelopes. -->
+
+---
+
 # What This Keynote Does Not Show
 
 - **No Human-Approved Production Claims (`claims_allowed: false`):** All six subtopics stay in `draft_awaiting_meaning_review` until human sign-off.

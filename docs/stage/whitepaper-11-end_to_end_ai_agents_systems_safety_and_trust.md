@@ -71,7 +71,7 @@ Every subtopic below maps one real failure in this loop to its exact physical or
 
 **Hard Limit:** Incentive or Proxy Gap (`incentive_or_proxy_gap`). Any training loop or search budget is only as reliable as the score judging its outputs.
 
-**What Proves It Wrong:** If raw accuracy separated rubber-stamp judges from real bug detectors under 80/20 class skew, or if extra tries overcame a 15% false-accept rate, `macro-MCC` and calibration would be unnecessary.
+**What Proves It Wrong:** Suppose raw accuracy separated rubber-stamp judges from real bug detectors under 80/20 class skew. If extra tries also overcame a 15% false-accept rate, `macro-MCC` and calibration would be unnecessary.
 
 **Pinned Source:** `cmu-11768-ai-agents-concepts-research` (`analysis/why-ladder/terminal_exclusion_macro_mcc_eval.json`, SHA-256 `6456b7d7d55889fe594e4c6b71b407ac5cf831cf60ea051450e9e963878d98c0`).
 
@@ -149,7 +149,34 @@ Every subtopic below maps one real failure in this loop to its exact physical or
 
 ---
 
-## 3. What This Whitepaper Does Not Show
+## 3. Next 3–5 Year Horizon
+
+**Concrete Engineering Milestones:** Over the next 3 to 5 years, production agent stacks will converge on four engineering defaults. Training pipelines will run parallel exact-ID queues to keep chip use above 90% instead of 29%. Runtime platforms will isolate every agent inside disposable OS boxes holding 0 host keys behind strict key proxies. Multi-agent workflows will standardize parallel read-only scouts feeding 1 single writer and 1 clean reviewer, while procurement gates will require 4-tuple benchmarks reporting every-time `pass^k` consistency.
+
+**Which Walls Move Next:** Parallel queues and trace-guided prompt editing (`GEPA`) ease `waiting_or_movement` and 100-run `sample_support` walls. Thin outer harnesses that fold recurring 15-minute fixes into 3-week weight cycles manage `feedback_or_delay`. Once execution and tuning get cheaper, the binding walls shift squarely to `boundary_constraint` runtime security and human review time (`information`), because checking 1,000 generated lines still takes 45 minutes without proof-backed diffs.
+
+**Measurable Test That Settles the Debate:** Run an enterprise agent across 100 multi-step workflows containing shifted UI banners and hostile hidden web text. Require `pass^5` every-time consistency above 90%, `macro-MCC` judge calibration verified against humans, and 0 unauthorized tool or secret calls. Passing all three settles whether an agent is production-ready.
+
+**What Stalls:** Text-only safety rules will keep failing whenever hostile text enters the same input stream. Uncoordinated parallel file writers will keep creating silent collisions, and vendors pitching lucky `pass@5` demo peaks will stall in enterprise security reviews.
+
+---
+
+## 4. Commercial & Product Opportunities
+
+**Who Pays:** Enterprise IT leaders, chief information security officers, finance operations, and customer-operations teams pay for dependable, auditable automation. They buy strict runtime control and reduced human checking time, not unconstrained chat autonomy.
+
+**Unit Economics in Plain Numbers:** Suppose an operations team handles 1,000 multi-step cases per month. Each case takes 30 minutes of staff time at $60 per hour ($30 per case, or $30,000 per month). Suppose a sealed agent runtime with proof-backed review cuts human sign-off to 2 minutes per case ($2,000 per month). Adding $5,000 per month in compute and platform fees lowers total spend from $30,000 to $7,000—a net saving of $23,000 per month ($276,000 per year).
+
+**Where Durable Value Sits (Build vs. Buy & Proprietary Edge):** Standalone chat interfaces and hand-coded prompt chains face rapid price erosion. Durable commercial advantage sits in hard runtime infrastructure: disposable zero-key OS sandboxes, minimal-permission key proxies, live tool monitors, 3-tier evaluation pyramids, and trace-guided rule optimizers. Most enterprises should buy these runtime, security, and evaluation layers off the shelf while building only their private business rules and approval thresholds in-house.
+
+**Concrete Product Wedges:**
+1. **Zero-Key Agent Sandbox & Proxy:** A drop-in execution container with 0 host keys, network allowlists, and live tool-call blocking that enterprise security teams can certify once.
+2. **Pass^k & Macro-MCC Eval Harness:** A 3-tier testing platform that runs 100 fast code assertions in 2 seconds and blocks flaky `3.1%` `pass^5` workflows before customer launch.
+3. **Proof-Backed Human Sign-Off Desk:** A review workspace that replaces 1,000-line dumps with upfront plan checks, 40-line diffs, and attached test proof so humans approve safely in 2 minutes.
+
+---
+
+## 5. What This Whitepaper Does Not Show
 
 1. **No Human-Approved Claims Yet (`claims_allowed: false`):** All 10 subtopics remain in `draft_awaiting_meaning_review` status until independent human review completes.
 2. **No Live Production SLA Guarantees:** Cited utilization and compression figures come from pinned course labs and source documents, not your specific production cluster.

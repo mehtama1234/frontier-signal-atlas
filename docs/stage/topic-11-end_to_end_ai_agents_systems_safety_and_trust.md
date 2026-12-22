@@ -180,6 +180,32 @@ review_status: draft_awaiting_meaning_review
 
 ---
 
+# Next 3–5 Year Horizon: Where the Field Is Headed
+
+- **Engineering Milestones:** Parallel exact-ID training (`92.4%` chip use), zero-key OS sandboxes, single-writer orchestration, and every-time `pass^k` gates will become mandatory baselines for production agents.
+- **Walls That Move Next:** Parallel queues and trace-guided prompt edits ease `waiting_or_movement` and `sample_support` limits, pushing the main ceiling onto `boundary_constraint` security and human review time (`information`).
+- **Measurable Debate Test:** Require live enterprise agents to pass `pass^5` above 90% under hostile web-page inputs with 0 unauthorized tool calls; passing this settles deployment readiness.
+- **What Stalls:** Text-only safety rules fail under hostile inputs, uncoordinated parallel file writers keep colliding, and lucky `pass@5` demos stall in enterprise procurement.
+
+*Visual Cue: 2.5D Isometric Cutaway — Zero-Key OS Sandbox + Single-Writer Lock + Pass^5 Gate → Enterprise Production Floor.*
+
+<!-- Speaker Notes: Over the next three to five years, enterprise buyers stop paying for ninety-seven percent once-in-five demos and require ninety-percent every-time consistency inside zero-key OS sandboxes. As agent training gets faster, human review time and hard runtime permission boundaries become the decisive engineering limits. -->
+
+---
+
+# Commercial & Product Opportunities
+
+- **Who Pays:** Enterprise IT, security teams, finance ops, and customer-operations leaders pay for audited agent runtimes that finish multi-step jobs without leaking secrets or stalling humans.
+- **Plain Unit Economics:** Suppose 1,000 support or ops tickets per month take 30 minutes each at $60 per hour ($30,000/month). Verified 2-minute human sign-off saves 93% of labor, freeing $28,000/month against $5,000/month in runtime costs.
+- **Where Durable Value Sits:** Base chat models and simple prompt wrappers commoditize; durable advantage sits in zero-key sandbox runtimes, key proxies, 4-tuple `pass^k` test suites, and trace-guided tuning loops.
+- **Concrete Product Wedges:** Most companies should buy sealed agent sandboxes, key proxies, and 3-tier evaluation suites while building proprietary domain workflows and approval policies in-house.
+
+*Visual Cue: 2.5D Isometric Cutaway — $30k/mo Manual Queue → $5k/mo Sealed Agent Runtime + 2-Min Review → $23k/mo Net Gain.*
+
+<!-- Speaker Notes: Buyers will not pay high margins for thin wrappers around public models. Durable commercial value sits in the hard runtime infrastructure: disposable zero-key sandboxes, credential proxies, calibrated evaluation pyramids, and proof-backed human review screens that cut forty-five-minute checks down to two minutes. -->
+
+---
+
 # What This Keynote Does Not Show
 
 - **No Human-Approved Production Claims Yet (`claims_allowed: false`):** All 10 subtopics remain in `draft_awaiting_meaning_review` until independent human sign-off.

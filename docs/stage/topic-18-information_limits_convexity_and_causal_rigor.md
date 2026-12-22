@@ -88,13 +88,41 @@ review_status: draft_awaiting_meaning_review
 - **What Changes:** Score models by summing probability across all plausible settings, and model noisy readings as blurred copies of true hidden values.
 - **Concrete Math:** Spreading 100% probability over 10 outcomes gives 10% each versus 0.1% over 1,000 outcomes (a 100x edge). Equal signal and blur variance (100 each) halves the measured slope (100 / 200 = 0.5).
 - **Why It Works:** Total probability conservation penalizes overly flexible rules automatically, while modeling sensor blur restores the true steeper slope.
-- **Hard Limit:** `sample_support` (`emerging`) — finite data rewards overfitting, and unmodeled input blur causes permanent slope flattening.
+- **Hard Limit:** `sample_support` (`emerging`) — finite data rewards memorizing noise, and unmodeled input blur causes permanent slope flattening.
 - **Disproof Test:** If sensor blur variance is tiny (1 versus 100 signal variance), plain line fitting and blur-corrected fitting give nearly identical slopes.
 - **Evidence Pin:** `david-mackay-information-theory-concepts-research` · `sha256: 3d23388eea9064c86b6b0d0a3793c5a98ae5c92068997e9c934da53598c21dce`
 
 *Visual Cue: 2.5D Isometric Cutaway — True Steep Signal Flattened by Sensor Blur vs. Restored Hidden-Value Slope and Total Evidence Volume.*
 
 <!-- Speaker Notes: More rows do not fix noisy input measurements; they only lock in the halved slope with tighter bars. Explicitly modeling the sensor blur restores the true slope, and total probability scoring guards against overly flexible models automatically. -->
+
+---
+
+# Next 3–5 Year Horizon: Where the Field Is Headed
+
+- **Milestones:** Automated single-bowl solvers embed inside live cloud and grid schedulers, while causal arrow checks and sensor-blur corrections enter standard analytics suites.
+- **Walls That Move Next:** Fast convex solvers run in milliseconds on standard chips, while lossless coding floors (`information`) and observational arrow limits (`sample_support`) never bend.
+- **Concrete Math:** Suppose a single-bowl solver cuts daily fleet fuel cost from $100,000 to $97,000 with a $100 provable gap, saving $1,095,000 per year.
+- **What Settles the Debate:** Compare blur-corrected causal estimates and certified lower-bound schedules against black-box predictors in randomized live holdout trials.
+- **What Stalls:** Purely observational dashboards promising automatic cause discovery from raw tables, and lossless compressors claiming to shrink random encrypted bytes.
+
+*Visual Cue: 2.5D Isometric Cutaway — Automated Single-Bowl Solver Returning a $97,000 Certified Plan With a $100 Lower-Bound Receipt.*
+
+<!-- Speaker Notes: Over the next three to five years, these four mathematical laws move directly into automated production tools. Fast single-bowl solvers deliver millisecond cost receipts, while blur-corrected causal estimators stop teams from acting on fake correlations. -->
+
+---
+
+# Commercial & Product Opportunities
+
+- **Who Pays:** Logistics fleets, power grids, hospital networks, ad platforms, and finance teams making high-stakes pricing, routing, and clinical allocation decisions.
+- **Plain Unit Economics:** Suppose a bad observational control misallocates a $10,000,000 marketing or drug budget by 10% ($1,000,000 wasted). A $100,000 causal audit pays back 10-to-1.
+- **Where Durable Value Sits:** Basic curve fitting and open solvers are widely available. Durable value sits in domain-verified causal arrow libraries, sensor-blur calibration pipelines, and certified decision engines.
+- **Build vs. Buy:** Teams should buy standard convex solver libraries and multilevel modeling tools, while building private causal arrow diagrams and randomized holdout experiments internally.
+- **Concrete Product Wedges:** Certified single-bowl grid and fleet schedulers, automated collider-trap dataset linters, and sensor-blur-corrected clinical and industrial telemetry analyzers.
+
+*Visual Cue: 2.5D Isometric Cutaway — Automated Causal Linter Flagging Shared-Effect Traps Before a $10,000,000 Budget Allocation.*
+
+<!-- Speaker Notes: Open solver libraries make basic optimization free, so commercial value sits in domain-grounded decision engines. Organizations pay heavily for tools that certify exact cost savings, catch fake control traps, and correct noisy sensor bias before budgets move. -->
 
 ---
 

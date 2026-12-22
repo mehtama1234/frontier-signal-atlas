@@ -63,7 +63,34 @@ Each arena hits a different hard limit. Rare road events lack real recordings. R
 
 ---
 
-## 3. What This Whitepaper Does Not Show
+## 3. Next 3–5 Year Horizon
+
+**Concrete Engineering Milestones:** Over the next 3 to 5 years, production world models will merge fast learned predictors with hard physics and code checkers. Autonomous driving stacks will pair camera and 3D laser generation with rigid vehicle-dynamics modules so hard braking and swerving match tire friction. Weather and climate teams will embed mass-conservation and energy-conservation layers into 12-hour step predictors, while software agents will generate and update runnable rule suites automatically during every task.
+
+**Which Walls Move Next:** Counterfactual driving generation shrinks the `sample_support` wall for rare street hazards that occur once in 100,000 miles. As rare scenes become cheap to stage, the primary wall moves to `boundary_constraint` fidelity—ensuring exact 3D distances and conserved energy under unseen conditions. In digital tasks, runnable code directly closes the `incentive_or_proxy_gap` of unchecked text plans.
+
+**Measurable Test That Settles the Debate:** Compare a driving planner trained on synthetic rare hazards against a log-replay planner on staged closed-track tests. Also check multi-week weather ensembles for mass and energy drift under unseen temperature spikes. If hybrid predictors cut real track failures and keep conservation error near zero, learned simulators earn production sign-off.
+
+**What Stalls:** Pure camera-only driving predictors without 3D laser geometry will stall on close-range occlusions behind large trucks. Pure text planners without runnable rule code will keep losing track of counts and permissions across 10-step workflows.
+
+---
+
+## 4. Commercial & Product Opportunities
+
+**Who Pays:** Autonomous vehicle operators, commercial shipping and power-grid weather desks, property insurers, and enterprise software engineering teams pay for faster, safer testing. Each group faces high physical or financial losses when rare events go untested.
+
+**Unit Economics in Plain Numbers:** Suppose driving 10,000,000 real test miles to collect 100 rare hazards costs $1 per mile, or $10,000,000 total. Suppose a steering-controlled simulator costs $500,000 per year and handles 80% of rare-hazard screening before 2,000,000 targeted track miles ($2,000,000). Total spend drops from $10,000,000 to $2,500,000—a $7,500,000 net saving.
+
+**Where Durable Value Sits (Build vs. Buy & Proprietary Edge):** Generic open-weight video predictors are becoming widely available. Durable commercial advantage sits in proprietary multi-sensor fleet recordings, calibrated 3D geometry checkers, decade-long weather reanalysis pipelines, and regulator-accepted safety audit trails. Weather desks and software teams should buy specialized forecast feeds and runnable test suites, while large autonomous fleets must build or tightly own their closed-loop driving simulators.
+
+**Concrete Product Wedges:**
+1. **Counterfactual Hazard Pack:** A service that turns 100 real fleet near-misses into 10,000 steering-reactive camera-and-laser test scenarios.
+2. **Sharp-Peak Storm Ensemble Feed:** A 20-step, minute-scale weather forecast API for grid operators and insurers that outputs separate 120 mph storm branches instead of blurred averages.
+3. **Auto-Code Rule Verifier:** A plugin for enterprise agents that turns written business workflows into runnable 5-line state checkers before live actions execute.
+
+---
+
+## 5. What This Whitepaper Does Not Show
 
 1. **No Human-Approved Claims Yet (`claims_allowed: false`):** All 3 subtopics remain in `draft_awaiting_meaning_review` status until an independent human reviewer completes review.
 2. **No Blanket Replacement for Real Testing:** Driving predictors, weather grids, and code simulators still require closed-track physical tests, conservation checks, and real environment feedback.

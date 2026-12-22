@@ -87,7 +87,34 @@ AI-native software engineering focuses on the checks around the model rather tha
 
 ---
 
-## 3. What This Whitepaper Does Not Show
+## 3. Next 3–5 Year Horizon
+
+**Concrete Engineering Milestones:** Over the next 3 to 5 years, coding harnesses will standardize compact on-demand tool loading so routine sessions stay near 3,780 word units instead of 22,800. Repositories will run automated checks that flag stale guides whenever a new decision record or passing test contradicts old prose. High-stakes code modules—such as billing, permissions, and file parsers—will increasingly pair AI writers with Dafny, Verus, or Lean proof checkers inside standard build pipelines.
+
+**Which Walls Move Next:** On-demand tool loading and automatic authority checks ease the `waiting_or_movement` and `information` walls inside daily coding loops. Once typing and tool loading get cheap, the dominant bottleneck moves to the `incentive_or_proxy_gap` in private testing and the `boundary_constraint` of human specification writing. Checking whether a written rule matches true business intent remains a human responsibility.
+
+**Measurable Test That Settles the Debate:** Measure an engineering organization's private merge rate, senior review hours per merged change, and production incident count over 12 months on freshly pulled internal tickets. If AI-assisted teams double merged changes without raising review hours or outage rates, the verification stack has crossed the production threshold.
+
+**What Stalls:** Static public coding scoreboards will keep losing trust as training sets absorb public git histories. Uncalibrated AI security scanners with 82% to 86% false-alarm rates will be stripped out of blocking merge gates because tired reviewers stop reading them.
+
+---
+
+## 4. Commercial & Product Opportunities
+
+**Who Pays:** Software engineering leaders, security officers, and regulated enterprises (finance, healthcare, cloud infrastructure) pay for safe merge velocity. They do not pay just for more lines of code; they pay to shrink review queues and prevent costly outages.
+
+**Unit Economics in Plain Numbers:** Suppose a company has 50 software engineers whose loaded time costs $100 per hour. Suppose low-noise checks and proof-backed diffs save each engineer 4 hours of manual code review per week across 50 working weeks. That saves `50 * 4 * 50 * $100 = $1,000,000` per year. Buying a verification and private-eval platform for $150,000 per year delivers a 6.7x return without counting avoided outages.
+
+**Where Durable Value Sits (Build vs. Buy & Proprietary Edge):** Basic chat-to-code wrappers and prompt templates face rapid commoditization as open and commercial models improve. Durable commercial advantage sits in private company regression suites, deep repository authority trackers, and zero-false-alarm proof-checking pipelines. Companies should buy standardized harness, scanner, and proof-checking tools while building their own private specs and acceptance tests in-house.
+
+**Concrete Product Wedges:**
+1. **Private Repo Eval & Regression Suite:** Automated offline containers that score coding assistants on a company's own past commits instead of leaked public scoreboards.
+2. **Low-Noise Merge Gate & Diff Explainer:** A blocking merge tool that pairs exact rule checks with short behavioral walkthroughs so reviewers verify side effects in minutes.
+3. **Proof-Checked Critical Module Studio:** A focused tool that uses retry loops against Verus, Dafny, or Lean to produce mathematically verified billing, access-control, and parser libraries.
+
+---
+
+## 5. What This Whitepaper Does Not Show
 
 1. **No Human-Approved Claims Yet (`claims_allowed: false`):** All 5 subtopics remain in `draft_awaiting_meaning_review` status until an independent human reviewer completes review.
 2. **No Universal Harness Formula:** Every safeguard depends on clean human specifications, active deletion of stale rules, and audited pass-fail tests.

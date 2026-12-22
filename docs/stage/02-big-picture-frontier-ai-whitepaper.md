@@ -79,7 +79,7 @@ Code test suites and math proof checkers give exact pass-fail checks that block 
 
 A statistical program predicts reliably only where it has seen enough past examples. Suppose a driving dataset holds `10,000` sunny highway runs and `0` icy bridge skids. Doubling the dataset to `20,000` sunny runs still leaves `0` icy examples.
 
-Rare road crashes, untested molecules, and novel security bugs sit in empty corners of the data. Closing that gap requires embedding known physical laws into the math, logging failed tests alongside successes, and refusing to guess when uncertainty spikes.
+Rare road crashes, untested molecules, and novel security bugs sit in empty corners of the data. Closing that gap requires building known physical laws into the math, logging failed tests alongside successes, and refusing to guess when uncertainty spikes.
 
 **What proves this explanation wrong:** If adding 10x more routine examples fixes rare edge-case failures without targeted data or physical rules, missing sample support was not the cause.
 
@@ -97,7 +97,33 @@ Rare road crashes, untested molecules, and novel security bugs sit in empty corn
 
 ---
 
-## 4. What This Whitepaper Does Not Show
+## 4. Next 3–5 Year Horizon: Where the Field Is Headed
+
+Over the next three to five years, engineering progress will move fastest where teams directly widen one of the six walls. Where a wall stays closed, headline demos will stall in production.
+
+- **Waiting and Movement:** New memory stacks push chip wire speed from `3.35 TB/s` (`h100_sxm_80gb`) to `8.00 TB/s` (`b200_192gb`). Combined with outlier-safe 4-bit stored numbers (`4x` less data), single-user word speed rises sharply without waiting for faster calculators.
+- **Score Gaps and Checkers:** Exact pass-fail checkers will expand from code and math into circuit layout, database queries, and compliance checks. Workflows judged only by loose style ratings will keep stalling under score gaming.
+- **Feedback, Delay, and Sample Support:** Robots will separate slow video training from sub-`200 ms` motor commands. Autonomous research agents will stall until multi-hour feedback loops stop burning `5` of `7` runs on repeated minor tweaks.
+- **Measurable Test That Settles the Debate:** Track live cost per verified task and pass rates on hidden, unrotated test suites. If training scores climb while hidden-test pass rates stay flat, the method is gaming the checker rather than crossing the wall.
+
+---
+
+## 5. Commercial & Product Opportunities
+
+Buying decisions in AI follow plain arithmetic rather than hype. Durable businesses form where a product removes a measurable wall for a paying operator.
+
+- **Who Pays:** Cloud serving operators paying for idle chips, software teams paying for bug fixes, factory operators running robot cells, and regulated enterprises needing signed audit trails.
+- **Unit Economics in Plain Numbers:** Suppose an enterprise serves `10,000,000` live requests per month at `$0.02` each (`$200,000` per month). Shrinking stored numbers `4x` and batching `64` users on shared memory trips can cut hardware bills by `50%` to `75%` (`$100,000` to `$150,000` saved monthly). Suppose a team spends `20` engineer-hours per week fixing agent errors at `$100` per hour (`$104,000` per year); strict permission locks and pass-fail checks pay for themselves immediately.
+- **Where Durable Value Sits (Build vs. Buy, Open vs. Proprietary):** Raw base models are rapidly commoditizing across open releases. Durable moats sit in four places: private pass-fail verification suites, logged rare failure and recovery datasets, hardware-aware serving compilers, and tamper-evident audit ledgers.
+- **Concrete Product Wedges:**
+  1. **Serving Cost Compilers:** Software that pairs 4-bit rounding, prompt-memory splitting, and safe traffic cutoffs to cut chip bills.
+  2. **Domain Checker Suites:** Automated pass-fail test harnesses for finance rules, legal clauses, chip verification, and code merges.
+  3. **Recovery Data Systems:** Tools that capture off-track robot errors and failed lab runs instead of discarding negative results.
+  4. **Governed Audit Planes:** Systems that pin every claim and serving change to SHA-256 hashes with human sign-off before release.
+
+---
+
+## 6. What This Whitepaper Does Not Show
 
 1. **No Human-Approved Claims Yet (`claims_allowed: false`):** All **95** frontier subtopics and **582** course briefs remain in `draft_awaiting_meaning_review` status until an independent human reviewer completes review in `/blind`.
 2. **No Measured Live GPU Benchmarks:** All chip figures come from pinned catalog specs and deterministic math, not an attached live GPU cluster.

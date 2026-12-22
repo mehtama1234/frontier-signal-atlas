@@ -34,7 +34,7 @@ Every subtopic below pins one data-loop failure to its concrete arithmetic, hard
 
 **Hard Limit:** Sample Support (`sample_support`). A closed loop without external checks loses rare tail examples every generation, whereas an outside checker preserves valid hard solutions.
 
-**What Proves It Wrong:** If recursively training on 100% unfiltered self-generated text with zero real-data retention or outside checkers kept rare-case accuracy intact over 10 generations, model collapse would not limit synthetic loops.
+**What Proves It Wrong:** Suppose a team trains recursively on 100% unfiltered self-generated text with zero real-data retention or outside checkers. If rare-case accuracy stayed intact over 10 generations, model collapse would not limit synthetic loops.
 
 **Pinned Source:** `frontier-signal-atlas` (`data/frontier-sources-2026.md`, SHA-256 `f16ae7a8c4d860eec49369705070b4253561046912f3c245ea0d72eb8c74a471`).
 
@@ -58,13 +58,36 @@ Every subtopic below pins one data-loop failure to its concrete arithmetic, hard
 
 **Hard Limit:** Incentive or Proxy Gap (`incentive_or_proxy_gap`). Raw thumbs-up clicks measure quick user approval rather than factual truth or legal safety.
 
-**What Proves It Wrong:** If raw user thumbs-up clicks never rewarded flattering wrong answers and enterprises faced zero legal or privacy barriers when retraining on un-audited logs, rubric splits and provenance would be unnecessary.
+**What Proves It Wrong:** Suppose raw user thumbs-up clicks never rewarded flattering wrong answers. If enterprises also faced zero legal or privacy barriers retraining on un-audited logs, rubric splits and provenance would be unnecessary.
 
 **Pinned Source:** `frontier-signal-atlas` (`data/frontier-sources-2026.md`, SHA-256 `f16ae7a8c4d860eec49369705070b4253561046912f3c245ea0d72eb8c74a471`).
 
 ---
 
-## 3. What This Whitepaper Does Not Show
+## 3. Next 3–5 Year Horizon
+
+Over the next 3 to 5 years, data engineering shifts from scraping raw public text to running verified synthetic generators, write-gated agent memories, and audited lineage logs.
+
+1. **Concrete Engineering Milestones:** Exact pass-fail checkers will expand from software code and math into spreadsheet audits, database queries, and circuit verification. Production agents will adopt explicit write-gates that test every candidate memory update against independent real records before saving it.
+2. **Walls That Move vs. Walls That Hold:** Verified synthetic generation eases data scarcity (`sample_support`) in domains with exact checkers. Unverified open-ended advice, quick click flattery (`incentive_or_proxy_gap`), and ungated memory drift (`feedback_or_delay`) remain hard limits.
+3. **Measurable Test That Settles the Debate:** Track held-out rare-case accuracy across 10 consecutive synthetic training rounds and 100,000-word continual agent streams. Suppose generating 100 attempts costs $10 and 20 pass exact unit tests, yielding $0.50 per verified example versus $25 for manual writing. A data loop succeeds only if rare-case scores hold steady or rise across all 10 rounds.
+4. **What Stalls:** Unfiltered self-training loops that recycle raw model outputs, permanent agent memories lacking validation gates, and enterprise datasets without source-by-source legal provenance.
+
+---
+
+## 4. Commercial & Product Opportunities
+
+1. **Who Pays:** Model builders seeking rare-case training data, plus banks, hospitals, and software firms deploying continual enterprise agents under privacy and copyright rules.
+2. **Unit Economics in Plain Numbers:** Suppose discovering 1 unlicensed or private record inside a training archive forces a $2,000,000 model rerun. Paying $50,000 per year for file-level lineage and redaction tooling avoids a 40-to-1 retraining loss.
+3. **Where Durable Value Sits (Build vs. Buy, Open vs. Proprietary):** Generating raw synthetic text is nearly free with open models. Durable value sits in exact domain checkers, split truth-versus-style expert rubrics, and cryptographic lineage records. Enterprises should buy lineage and write-gate platforms while building private domain test checkers around internal rules.
+4. **Concrete Product Wedges:**
+   - **Domain Pass-Fail Checkers:** Automated execution suites for accounting, tax logic, and database migrations that filter synthetic examples cleanly.
+   - **Write-Gated Agent Memory:** Hosted memory stores that block permanent writes until an independent real-text check or human reviewer approves them.
+   - **Dataset Provenance Ledgers:** Cryptographic file manifests that prove licensing status and support instant selective deletion for regulated retraining.
+
+---
+
+## 5. What This Whitepaper Does Not Show
 
 1. **No Human-Approved Claims Yet (`claims_allowed: false`):** All 3 subtopics remain in `draft_awaiting_meaning_review` status until independent human review completes.
 2. **No Legal Advice on Data Licensing:** Provenance manifests support auditing and revocation, but do not substitute for legal review of enterprise data rights.

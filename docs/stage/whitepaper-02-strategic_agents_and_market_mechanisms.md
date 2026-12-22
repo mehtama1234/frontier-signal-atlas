@@ -52,7 +52,33 @@ Three hard walls govern every multi-agent market:
 
 ---
 
-## 3. What This Whitepaper Does Not Show
+## 3. Next 3–5 Year Horizon: Where the Field Is Headed
+
+Over the next three to five years, software agents will transact directly across cloud compute, ads, and supplier marketplaces. Polite text instructions will fail wherever rival programs compete for dollars.
+
+- **Budget-Paced Auction Rules:** Compute and ad exchanges will adopt multi-round pacing rules so automated buyers with fixed daily caps (`$12` across `3` slots) stop draining cash on early rounds.
+- **Escrow-Backed Agent Commitments:** Cross-company agent protocols will replace free confidence messages with refundable defect bonds. A `$100` defect refund costs a `2%`-defect seller `$2` per unit versus `$40` for a `40%`-defect seller, separating quality cleanly.
+- **Automated Collusion Monitoring:** Marketplaces and regulators will run continuous move-history audits to detect pricing bots locking into tacit high-price bands across repeated rounds.
+- **What Stalls:** Free-text trust labels, unbonded vendor claims, and flat `$10` compliance fees fail to separate strong sellers from weak ones whenever goals conflict.
+- **Measurable Test That Settles the Debate:** Raise defect-refund bonds and compare defect rates across participating sellers, and hide rival move histories to test whether price spreads widen.
+
+---
+
+## 4. Commercial & Product Opportunities
+
+In multi-agent markets, durable value sits in the clearinghouse rules, escrow enforcement, and settlement records rather than in isolated bidding scripts.
+
+- **Who Pays:** Cloud compute brokers, programmatic ad exchanges, automated procurement teams, B2B marketplaces, and enterprise risk officers.
+- **Unit Economics in Plain Numbers:** Suppose an automated procurement desk spends `$500,000` per month across compute and ad auctions. Cutting `4%` overpayment and bid-shading waste saves `$20,000` per month (`$240,000` per year). Suppose a marketplace handles `10,000` automated vendor jobs monthly where defect bonds cut `300` failed jobs costing `$50` each; that saves `$15,000` per month (`$180,000` per year).
+- **Where Durable Value Sits (Build vs. Buy, Open vs. Proprietary):** Textbook auction math is open and easy to implement. Durable moats sit in multi-party escrow ledgers, verified defect-rate histories across rounds, and cross-vendor settlement rules.
+- **Concrete Product Wedges:**
+  1. **Escrow-Backed Agent Clearinghouses:** Payment rails that hold type-dependent defect bonds and release bonuses only after pass-fail delivery checks.
+  2. **Budget-Paced Auction Routers:** Bidding software built for hard daily cash caps across multiple cloud and ad venues.
+  3. **Pricing-Bot Collusion Monitors:** Audit tools that measure repeated-round price correlation and flag tacit lock-in early.
+
+---
+
+## 5. What This Whitepaper Does Not Show
 
 1. **No Human-Approved Claims (`claims_allowed: false`):** All three subtopics remain in `draft_awaiting_meaning_review` status until an independent human reviewer completes review.
 2. **No Live Marketplace Audits:** This brief analyzes structural incentive mechanisms from pinned game-theory sources rather than live commercial ad-exchange or pricing-bot telemetry.

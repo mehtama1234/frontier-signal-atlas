@@ -1,0 +1,337 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>AI-Native Coding, Specs, Harnesses &amp; Verification — Frontier Signal Atlas</title>
+  <meta name="description" content="Why Fast Code Generation Breaks Without Strict Checkers" />
+  <meta property="og:type" content="article" />
+  <meta property="og:title" content="AI-Native Coding, Specs, Harnesses &amp; Verification" />
+  <meta property="og:description" content="Why Fast Code Generation Breaks Without Strict Checkers" />
+  <meta property="og:site_name" content="Frontier Signal Atlas" />
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:title" content="AI-Native Coding, Specs, Harnesses &amp; Verification" />
+  <meta name="twitter:description" content="Why Fast Code Generation Breaks Without Strict Checkers" />
+  <style>
+    :root {
+      --canvas: #0B1020;
+      --surface: #11182C;
+      --surface-alt: #162038;
+      --ink: #F8FAFC;
+      --muted: #94A3B8;
+      --cyan: #0EA5E9;
+      --emerald: #10B981;
+      --amber: #F59E0B;
+      --border: rgba(148, 163, 184, 0.22);
+    }
+    * { box-sizing: border-box; }
+    html, body {
+      margin: 0; padding: 0;
+      background: #060914;
+      color: var(--ink);
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Inter, Roboto, Helvetica, Arial, sans-serif;
+      height: 100%;
+    }
+    .deck-shell {
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      padding: 20px 24px 72px;
+      gap: 14px;
+    }
+    .stage-wrap {
+      width: min(1240px, 96vw);
+      aspect-ratio: 16 / 9;
+      position: relative;
+      border-radius: 14px;
+      overflow: hidden;
+      border: 1px solid var(--border);
+      box-shadow: 0 28px 64px rgba(0,0,0,0.55);
+      background: var(--canvas);
+    }
+    .slide {
+      display: none;
+      width: 100%;
+      height: 100%;
+      padding: 28px 44px 22px;
+      background: radial-gradient(circle at 88% 12%, rgba(14,165,233,0.14), transparent 45%), var(--canvas);
+      flex-direction: column;
+      justify-content: space-between;
+    }
+    .slide.active { display: flex; }
+    .slide.slide-cover {
+      background: radial-gradient(circle at 85% 20%, rgba(14,165,233,0.22), transparent 48%),
+                  radial-gradient(circle at 15% 85%, rgba(16,185,129,0.12), transparent 44%),
+                  var(--canvas);
+    }
+    .slide-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 12px;
+      padding-bottom: 12px;
+      border-bottom: 1px solid var(--border);
+    }
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      font-size: 11px;
+      font-weight: 700;
+      letter-spacing: 0.12em;
+      color: var(--cyan);
+      text-transform: uppercase;
+    }
+    .header-meta { display: flex; align-items: center; gap: 10px; }
+    .gate-badge {
+      font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+      font-size: 11px;
+      padding: 3px 9px;
+      border-radius: 999px;
+      background: rgba(245,158,11,0.14);
+      border: 1px solid rgba(245,158,11,0.45);
+      color: #FCD34D;
+    }
+    .slide-num {
+      font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+      font-size: 12px;
+      color: var(--muted);
+    }
+    .slide-body {
+      flex: 1;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      gap: 14px;
+      padding: 12px 0;
+      overflow: hidden;
+    }
+    .slide-title {
+      margin: 0;
+      font-size: clamp(24px, 2.8vw, 38px);
+      line-height: 1.15;
+      letter-spacing: -0.02em;
+      color: var(--ink);
+    }
+    .slide-cover .slide-title {
+      font-size: clamp(30px, 3.6vw, 48px);
+    }
+    .slide-subtitle {
+      margin: 0;
+      font-size: clamp(15px, 1.5vw, 20px);
+      color: var(--cyan);
+      font-weight: 500;
+    }
+    .slide-bullets {
+      margin: 4px 0 0;
+      padding-left: 22px;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+      font-size: clamp(14px, 1.35vw, 18px);
+      line-height: 1.48;
+      color: #E2E8F0;
+    }
+    .slide-bullets li strong { color: var(--ink); }
+    .slide-bullets code, table code {
+      font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+      font-size: 0.88em;
+      background: rgba(14,165,233,0.12);
+      border: 1px solid rgba(14,165,233,0.28);
+      padding: 1px 5px;
+      border-radius: 4px;
+      color: #7DD3FC;
+    }
+    .table-wrap { overflow-x: auto; }
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 13px;
+    }
+    th, td {
+      padding: 7px 10px;
+      border-bottom: 1px solid var(--border);
+      text-align: left;
+    }
+    th {
+      color: var(--cyan);
+      font-size: 11px;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      background: rgba(14,165,233,0.08);
+    }
+    .visual-cue {
+      margin-top: 6px;
+      padding: 10px 14px;
+      border-radius: 8px;
+      background: rgba(16,185,129,0.10);
+      border: 1px solid rgba(16,185,129,0.35);
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      font-size: 13px;
+      color: #D1FAE5;
+    }
+    .cue-tag {
+      font-family: ui-monospace, monospace;
+      font-size: 10px;
+      font-weight: 700;
+      letter-spacing: 0.08em;
+      padding: 2px 7px;
+      border-radius: 4px;
+      background: rgba(16,185,129,0.22);
+      color: #34D399;
+      white-space: nowrap;
+    }
+    .slide-footer {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+      font-size: 11px;
+      color: var(--muted);
+      padding-top: 10px;
+      border-top: 1px solid var(--border);
+    }
+    .pin-badge { color: var(--emerald); }
+    .progress-track {
+      position: fixed;
+      top: 0; left: 0; right: 0;
+      height: 3px;
+      background: rgba(148,163,184,0.16);
+      z-index: 30;
+    }
+    .progress-fill {
+      height: 100%;
+      background: linear-gradient(90deg, var(--cyan), var(--emerald));
+      width: 0%;
+      transition: width 0.2s ease;
+    }
+    .controls {
+      position: fixed;
+      bottom: 14px;
+      left: 50%;
+      transform: translateX(-50%);
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      background: rgba(11,16,32,0.92);
+      border: 1px solid var(--border);
+      padding: 8px 14px;
+      border-radius: 999px;
+      backdrop-filter: blur(8px);
+      z-index: 30;
+    }
+    .controls button {
+      background: var(--surface-alt);
+      color: var(--ink);
+      border: 1px solid var(--border);
+      border-radius: 999px;
+      padding: 6px 13px;
+      font-size: 12px;
+      font-weight: 600;
+      cursor: pointer;
+    }
+    .controls button:hover { border-color: var(--cyan); color: #7DD3FC; }
+    .notes-drawer {
+      width: min(1240px, 96vw);
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 14px 18px;
+      font-size: 13.5px;
+      line-height: 1.55;
+      color: #CBD5E1;
+      display: none;
+    }
+    .notes-drawer.open { display: block; }
+    .notes-label {
+      font-family: ui-monospace, monospace;
+      font-size: 10px;
+      text-transform: uppercase;
+      letter-spacing: 0.1em;
+      color: var(--cyan);
+      margin-bottom: 4px;
+      font-weight: 700;
+    }
+    @media print {
+      @page { size: 13.333in 7.5in; margin: 0; }
+      html, body { background: var(--canvas) !important; -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+      .progress-track, .controls, .notes-drawer { display: none !important; }
+      .deck-shell { padding: 0; display: block; }
+      .stage-wrap { width: 13.333in; height: auto; aspect-ratio: auto; border: none; border-radius: 0; box-shadow: none; overflow: visible; }
+      .slide {
+        display: flex !important;
+        width: 13.333in;
+        height: 7.5in;
+        page-break-after: always;
+        break-after: page;
+      }
+      .slide:last-child { page-break-after: auto; break-after: auto; }
+    }
+  </style>
+</head>
+<body>
+  <div class="progress-track"><div class="progress-fill" id="progressFill"></div></div>
+  <main class="deck-shell">
+    <div class="stage-wrap" id="stage" data-slug="topic-07-ai_native_software_engineering">
+      <section class="slide slide-cover active" data-index="0" data-notes="Welcome to Topic 7 on AI-native software engineering. Writing code is now cheap and fast, which exposes five real bottlenecks: bloated tool menus, conflicting documents, noisy reviewers, leaky public tests, and the shift toward machine-checked proofs. Every claim stays gated at claims_allowed: false until human review.">  <header class="slide-header">    <div class="brand"><svg width="26" height="26" viewBox="0 0 28 28" fill="none" aria-hidden="true"><polygon points="14,2 25,8.5 25,19.5 14,26 3,19.5 3,8.5" stroke="#0EA5E9" stroke-width="1.6" fill="#0F172A"/><polygon points="14,6 21,10 14,14 7,10" fill="#0EA5E9" fill-opacity="0.35"/><polygon points="7,10 14,14 14,22 7,18" fill="#10B981" fill-opacity="0.28"/><polygon points="21,10 14,14 14,22 21,18" fill="#0EA5E9" fill-opacity="0.18"/></svg><span>FRONTIER SIGNAL ATLAS · STAGE EDITION</span></div>    <div class="header-meta">      <span class="gate-badge">claims_allowed: false · draft_awaiting_meaning_review</span>      <span class="slide-num">1 / 10</span>    </div>  </header>  <div class="slide-body">    <h1 class="slide-title">AI-Native Coding, Specs, Harnesses &amp; Verification</h1>    <p class="slide-subtitle">Why Fast Code Generation Breaks Without Strict Checkers</p>    <ul class="slide-bullets"><li><strong>Topic 07</strong> | <strong>5</strong> source-pinned frontier subtopics</li><li><strong>Hard Limits Covered:</strong> <code>incentive_or_proxy_gap</code> (2) · <code>waiting_or_movement</code> (1) · <code>information</code> (1) · <code>boundary_constraint</code> (1)</li><li><strong>Anchor Repository:</strong> <code>stanford-cs146s-modern-software-dev-concepts-research</code></li><li><strong>Review Gate:</strong> <code>claims_allowed: false</code> (human verification required before final approval)</li></ul>          </div>  <footer class="slide-footer">    <span>Source: docs/stage/topic-07-ai_native_software_engineering.md</span>    <span class="pin-badge">5 SHA-256 evidence pins</span>  </footer></section><section class="slide" data-index="1" data-notes="Start from zero. A coding assistant loops through reading files, calling tools, writing edits, and running checks. When code writing speeds up, every flaw in prompt loading, documentation, and verification becomes the main wall.">  <header class="slide-header">    <div class="brand"><svg width="26" height="26" viewBox="0 0 28 28" fill="none" aria-hidden="true"><polygon points="14,2 25,8.5 25,19.5 14,26 3,19.5 3,8.5" stroke="#0EA5E9" stroke-width="1.6" fill="#0F172A"/><polygon points="14,6 21,10 14,14 7,10" fill="#0EA5E9" fill-opacity="0.35"/><polygon points="7,10 14,14 14,22 7,18" fill="#10B981" fill-opacity="0.28"/><polygon points="21,10 14,14 14,22 21,18" fill="#0EA5E9" fill-opacity="0.18"/></svg><span>FRONTIER SIGNAL ATLAS · STAGE EDITION</span></div>    <div class="header-meta">      <span class="gate-badge">claims_allowed: false · draft_awaiting_meaning_review</span>      <span class="slide-num">2 / 10</span>    </div>  </header>  <div class="slide-body">    <h1 class="slide-title">Start From Zero: What Happens When Code Gets Cheap</h1>        <ul class="slide-bullets"><li>An AI coding assistant reads project files, runs commands, and edits software.</li><li>Every tool manual loaded upfront fills limited working prompt space on every single turn.</li><li>Writing 20 code changes instead of 10 does not double shipping speed if humans must check every line.</li><li>Five concrete questions govern reliable coding assistants:</li><li>How do you cut prompt bloat from 22,800 word units down to 3,780 per turn?</li><li>Which file wins when 1 stale guide disagrees with 2 newer decisions?</li><li>Why do 85% false-alarm AI security scanners slow human reviewers down?</li><li>Why did a 77.9% public leaderboard winner drop to 22.4% on private code?</li><li>How do proof checkers verify 100% of valid inputs with 0% false alarms?</li></ul>          </div>  <footer class="slide-footer">    <span>Source: docs/stage/topic-07-ai_native_software_engineering.md</span>    <span class="pin-badge">5 SHA-256 evidence pins</span>  </footer></section><section class="slide" data-index="2" data-notes="Early wrappers dumped every tool manual into the prompt upfront. The pinned CS146S lab shows 120 always-on manuals burn 22,800 word units per turn versus 3,780 with on-demand loading. Separate compact tool interfaces from triggered checklists.">  <header class="slide-header">    <div class="brand"><svg width="26" height="26" viewBox="0 0 28 28" fill="none" aria-hidden="true"><polygon points="14,2 25,8.5 25,19.5 14,26 3,19.5 3,8.5" stroke="#0EA5E9" stroke-width="1.6" fill="#0F172A"/><polygon points="14,6 21,10 14,14 7,10" fill="#0EA5E9" fill-opacity="0.35"/><polygon points="7,10 14,14 14,22 7,18" fill="#10B981" fill-opacity="0.28"/><polygon points="21,10 14,14 14,22 21,18" fill="#0EA5E9" fill-opacity="0.18"/></svg><span>FRONTIER SIGNAL ATLAS · STAGE EDITION</span></div>    <div class="header-meta">      <span class="gate-badge">claims_allowed: false · draft_awaiting_meaning_review</span>      <span class="slide-num">3 / 10</span>    </div>  </header>  <div class="slide-body">    <h1 class="slide-title">1. Agent Harnesses, Tool Ergonomics &amp; Progressive-Disclosure Skills</h1>        <ul class="slide-bullets"><li><strong>Problem:</strong> Loading 120 tool manuals upfront burns 22,800 word units on every single turn (<code>120 * 190 = 22,800</code>), slowing replies.</li><li><strong>What Changes:</strong> Keep short 1-line triggers in default context and load full skill checklists (<code>SKILL.md</code>) only when a task matches.</li><li><strong>Why It Works:</strong> Lazy loading cuts overhead from 22,800 to 3,780 word units per turn (6x less), saving 380,400 units over 20 turns.</li><li><strong>Hard Limit (<code>waiting_or_movement</code>):</strong> Every always-loaded manual pays a repeated reading and wait tax on every turn inside a fixed prompt budget.</li><li><strong>Disproof Test:</strong> Load 100+ raw tool manuals every turn; if wait time, cost, and wrong-tool picks stay flat, lazy loading adds no value.</li><li><strong>Source Pin:</strong> <code>stanford-cs146s-modern-software-dev-concepts-research</code> · <code>analysis/why-ladder/agent-skills-vs-mcp-progressive-disclosure.json</code> · SHA-256 <code>0f343391a961fc7ad6289a89d27aae60a579fd497cb60edba785f76c4395edf5</code></li></ul>        <div class="visual-cue"><span class="cue-tag">2.5D VISUAL CUE</span><span>2.5D Isometric Cutaway — 120 Loaded Manuals (22,800 Units) vs. Compact Triggered Loader (3,780 Units).</span></div>  </div>  <footer class="slide-footer">    <span>Source: docs/stage/topic-07-ai_native_software_engineering.md</span>    <span class="pin-badge">5 SHA-256 evidence pins</span>  </footer></section><section class="slide" data-index="3" data-notes="Adding a root instruction file does not guarantee clean guidance. In the CS146S Switchyard codebase, a stale root file contradicted two accepted decisions on delivery rules and ID assignment. An Authority Map stops stale prose from breaking new code.">  <header class="slide-header">    <div class="brand"><svg width="26" height="26" viewBox="0 0 28 28" fill="none" aria-hidden="true"><polygon points="14,2 25,8.5 25,19.5 14,26 3,19.5 3,8.5" stroke="#0EA5E9" stroke-width="1.6" fill="#0F172A"/><polygon points="14,6 21,10 14,14 7,10" fill="#0EA5E9" fill-opacity="0.35"/><polygon points="7,10 14,14 14,22 7,18" fill="#10B981" fill-opacity="0.28"/><polygon points="21,10 14,14 14,22 21,18" fill="#0EA5E9" fill-opacity="0.18"/></svg><span>FRONTIER SIGNAL ATLAS · STAGE EDITION</span></div>    <div class="header-meta">      <span class="gate-badge">claims_allowed: false · draft_awaiting_meaning_review</span>      <span class="slide-num">4 / 10</span>    </div>  </header>  <div class="slide-body">    <h1 class="slide-title">2. Context Engineering, Spec-Driven Dev &amp; Authority Maps</h1>        <ul class="slide-bullets"><li><strong>Problem:</strong> When 1 stale root guide (<code>AGENTS.md</code>) contradicts 2 newer architecture decisions, a coding assistant often obeys the stale rule.</li><li><strong>What Changes:</strong> Add a 3-tier Authority Map ranking passing tests (1) and dated accepted decisions (2) above prose guides (3), plus 1-page specs.</li><li><strong>Why It Works:</strong> Explicit rank resolves 50/50 document clashes automatically, while 1-page specs lock non-goals before multi-file edits start.</li><li><strong>Hard Limit (<code>information</code>):</strong> Without a clear ranking rule, contradictory text leaves the assistant guessing which rule matches real system behavior.</li><li><strong>Disproof Test:</strong> If assistants ignore stale <code>AGENTS.md</code> files and follow newer decisions without an Authority Map, ranking rules are unnecessary.</li><li><strong>Source Pin:</strong> <code>stanford-cs146s-modern-software-dev-concepts-research</code> · <code>analysis/why-ladder/authority-maps-and-stale-doc-conflicts.json</code> · SHA-256 <code>59a95f9eb00f81f79d72fceb0db185f8c8760e90654e419bdaa6fca95e621820</code></li></ul>        <div class="visual-cue"><span class="cue-tag">2.5D VISUAL CUE</span><span>2.5D Isometric Cutaway — Conflicting Stale Guide vs. 3-Tier Authority Stack (Tests → Decisions → Docs).</span></div>  </div>  <footer class="slide-footer">    <span>Source: docs/stage/topic-07-ai_native_software_engineering.md</span>    <span class="pin-badge">5 SHA-256 evidence pins</span>  </footer></section><section class="slide" data-index="4" data-notes="Many teams buy coding assistants expecting instant shipping speed, then flood senior engineers. Putting an 85% false-alarm scanner in the blocking path trains reviewers to click approve blindly. Keep exact rule checks blocking and verify real human understanding.">  <header class="slide-header">    <div class="brand"><svg width="26" height="26" viewBox="0 0 28 28" fill="none" aria-hidden="true"><polygon points="14,2 25,8.5 25,19.5 14,26 3,19.5 3,8.5" stroke="#0EA5E9" stroke-width="1.6" fill="#0F172A"/><polygon points="14,6 21,10 14,14 7,10" fill="#0EA5E9" fill-opacity="0.35"/><polygon points="7,10 14,14 14,22 7,18" fill="#10B981" fill-opacity="0.28"/><polygon points="21,10 14,14 14,22 21,18" fill="#0EA5E9" fill-opacity="0.18"/></svg><span>FRONTIER SIGNAL ATLAS · STAGE EDITION</span></div>    <div class="header-meta">      <span class="gate-badge">claims_allowed: false · draft_awaiting_meaning_review</span>      <span class="slide-num">5 / 10</span>    </div>  </header>  <div class="slide-body">    <h1 class="slide-title">3. Agentic Code Review, Security Noise &amp; The Understanding Bottleneck</h1>        <ul class="slide-bullets"><li><strong>Problem:</strong> Doubling weekly code changes from 10 to 20 while running a scanner with 85 false alarms per 100 alerts clogs human review.</li><li><strong>What Changes:</strong> Put low-noise rule checks and locked tests in the blocking gate, and require a short behavioral walkthrough (<code>explain-diff</code>) before merge.</li><li><strong>Why It Works:</strong> Cutting 85% false-alarm noise stops alert fatigue, smaller diffs shorten queues, and walkthroughs catch uncomprehended side effects.</li><li><strong>Hard Limit (<code>incentive_or_proxy_gap</code>):</strong> Neat syntax and noisy scanners look safe on dashboards while real defects slip past tired reviewers.</li><li><strong>Disproof Test:</strong> If uncalibrated AI scanners drop below 5% false alarms and doubled change volume adds zero review delay, noise is not the wall.</li><li><strong>Source Pin:</strong> <code>stanford-cs146s-modern-software-dev-concepts-research</code> · <code>analysis/why-ladder/ai-security-scanning-false-positive-trap.json</code> · SHA-256 <code>47f2d39a4ff38f17bc8fb959a9b5b3b2e32cd71fccb50d5b2acb95f3d1098440</code></li></ul>        <div class="visual-cue"><span class="cue-tag">2.5D VISUAL CUE</span><span>2.5D Isometric Cutaway — Flooded Review Queue (85/100 False Alarms) vs. Locked Deterministic Gate.</span></div>  </div>  <footer class="slide-footer">    <span>Source: docs/stage/topic-07-ai_native_software_engineering.md</span>    <span class="pin-badge">5 SHA-256 evidence pins</span>  </footer></section><section class="slide" data-index="5" data-notes="Public coding scoreboards broke once models absorbed public git histories. In Lab 6, a contaminated specialist beat a generalist 77.9% to 64.2% publicly, then lost 22.4% to 38.2% on private merges. Measure on your own private change history.">  <header class="slide-header">    <div class="brand"><svg width="26" height="26" viewBox="0 0 28 28" fill="none" aria-hidden="true"><polygon points="14,2 25,8.5 25,19.5 14,26 3,19.5 3,8.5" stroke="#0EA5E9" stroke-width="1.6" fill="#0F172A"/><polygon points="14,6 21,10 14,14 7,10" fill="#0EA5E9" fill-opacity="0.35"/><polygon points="7,10 14,14 14,22 7,18" fill="#10B981" fill-opacity="0.28"/><polygon points="21,10 14,14 14,22 21,18" fill="#0EA5E9" fill-opacity="0.18"/></svg><span>FRONTIER SIGNAL ATLAS · STAGE EDITION</span></div>    <div class="header-meta">      <span class="gate-badge">claims_allowed: false · draft_awaiting_meaning_review</span>      <span class="slide-num">6 / 10</span>    </div>  </header>  <div class="slide-body">    <h1 class="slide-title">4. Coding Evals, Benchmark Contamination &amp; Private Repo Regression Suites</h1>        <ul class="slide-bullets"><li><strong>Problem:</strong> In CS146S Lab 6, a leaky specialist scored 77.9% on a public test yet merged only 22.4% of private company changes.</li><li><strong>What Changes:</strong> Replace static public tests with freshly pulled issues, history-cleaned offline containers, and private internal change suites.</li><li><strong>Why It Works:</strong> Stripping leaked git history and auditing test scripts stops memorized fixes from beating stronger generalists (38.2% private merge).</li><li><strong>Hard Limit (<code>incentive_or_proxy_gap</code>):</strong> Static public scores reward recall of leaked history, creating a 55.5-point gap between public score and private merges.</li><li><strong>Disproof Test:</strong> If static public ranks reliably predict private merge rates without history cleaning, private regression suites are redundant.</li><li><strong>Source Pin:</strong> <code>stanford-cs146s-modern-software-dev-concepts-research</code> · <code>analysis/why-ladder/coding-evals-contamination-private-benchmarks.json</code> · SHA-256 <code>77d1f394b6bfc37a9390b8b2905293ef9877b9648fee4ed62d89be9207fa38a4</code></li></ul>        <div class="visual-cue"><span class="cue-tag">2.5D VISUAL CUE</span><span>2.5D Isometric Cutaway — Public Score (77.9%) vs. Private Merge Gate (22.4%).</span></div>  </div>  <footer class="slide-footer">    <span>Source: docs/stage/topic-07-ai_native_software_engineering.md</span>    <span class="pin-badge">5 SHA-256 evidence pins</span>  </footer></section><section class="slide" data-index="6" data-notes="Vericoding flips the cost of formal proofs. Instead of humans writing long proofs by hand, assistants retry against an exact mathematical checker until the proof compiles. The human job shifts from hunting syntax bugs to writing clear specifications.">  <header class="slide-header">    <div class="brand"><svg width="26" height="26" viewBox="0 0 28 28" fill="none" aria-hidden="true"><polygon points="14,2 25,8.5 25,19.5 14,26 3,19.5 3,8.5" stroke="#0EA5E9" stroke-width="1.6" fill="#0F172A"/><polygon points="14,6 21,10 14,14 7,10" fill="#0EA5E9" fill-opacity="0.35"/><polygon points="7,10 14,14 14,22 7,18" fill="#10B981" fill-opacity="0.28"/><polygon points="21,10 14,14 14,22 21,18" fill="#0EA5E9" fill-opacity="0.18"/></svg><span>FRONTIER SIGNAL ATLAS · STAGE EDITION</span></div>    <div class="header-meta">      <span class="gate-badge">claims_allowed: false · draft_awaiting_meaning_review</span>      <span class="slide-num">7 / 10</span>    </div>  </header>  <div class="slide-body">    <h1 class="slide-title">5. Formal Verification, Strong Types &amp; Neuro-Symbolic Synthesis (Vericoding)</h1>        <ul class="slide-bullets"><li><strong>Problem:</strong> Unit tests check only sampled cases (say 50 inputs out of billions), and AI reviewers produce 82% to 86% false alarms.</li><li><strong>What Changes:</strong> Pair AI code writers with mathematical proof checkers (Dafny, Verus for Rust, Lean 4) inside automated retry loops.</li><li><strong>Why It Works:</strong> A formal checker rejects every invalid proof with 0% false alarms, turning 10 cheap retries into guarantees over 100% of valid inputs.</li><li><strong>Hard Limit (<code>boundary_constraint</code>):</strong> The machine checker never tires, though humans must still write specifications that match real business intent.</li><li><strong>Disproof Test:</strong> If invalid code passes Dafny, Verus, or Lean while breaking its stated rule, or writing specs always beats outage cost, vericoding fails.</li><li><strong>Source Pin:</strong> <code>stanford-cs146s-modern-software-dev-concepts-research</code> · <code>analysis/why-ladder/formal-verification-types-neuro-symbolic-code.json</code> · SHA-256 <code>7fd1eb790c998125192ac2835db9f36578bcae556fd52b1b17b956d63401d7a6</code></li></ul>        <div class="visual-cue"><span class="cue-tag">2.5D VISUAL CUE</span><span>2.5D Isometric Cutaway — AI Code Writer → Formal Proof Gate (0% False Alarms) → Verified Module.</span></div>  </div>  <footer class="slide-footer">    <span>Source: docs/stage/topic-07-ai_native_software_engineering.md</span>    <span class="pin-badge">5 SHA-256 evidence pins</span>  </footer></section><section class="slide" data-index="7" data-notes="Over the next three to five years, raw code typing stops being the differentiator. Progress moves to private rolling regression suites, automatic document-conflict alerts, and machine-checked proofs on high-risk modules. Static public leaderboards and noisy security scanners stall out because teams measure real merge rates and incident counts instead.">  <header class="slide-header">    <div class="brand"><svg width="26" height="26" viewBox="0 0 28 28" fill="none" aria-hidden="true"><polygon points="14,2 25,8.5 25,19.5 14,26 3,19.5 3,8.5" stroke="#0EA5E9" stroke-width="1.6" fill="#0F172A"/><polygon points="14,6 21,10 14,14 7,10" fill="#0EA5E9" fill-opacity="0.35"/><polygon points="7,10 14,14 14,22 7,18" fill="#10B981" fill-opacity="0.28"/><polygon points="21,10 14,14 14,22 21,18" fill="#0EA5E9" fill-opacity="0.18"/></svg><span>FRONTIER SIGNAL ATLAS · STAGE EDITION</span></div>    <div class="header-meta">      <span class="gate-badge">claims_allowed: false · draft_awaiting_meaning_review</span>      <span class="slide-num">8 / 10</span>    </div>  </header>  <div class="slide-body">    <h1 class="slide-title">Next 3–5 Year Horizon: Where the Field Is Headed</h1>        <ul class="slide-bullets"><li><strong>Engineering Milestones:</strong> Coding wrappers will standardize on-demand skill loading, automatic stale-doc detectors, private rolling test suites, and proof-checked core libraries.</li><li><strong>Walls That Move Next:</strong> On-demand tool loading eases the <code>waiting_or_movement</code> prompt tax, shifting the main bottleneck to human specification clarity (<code>boundary_constraint</code>) and private review truth (<code>incentive_or_proxy_gap</code>).</li><li><strong>Measurable Debate Test:</strong> Track private company merge rates and post-merge bug rates over 12 months; tools that cut review hours without adding outages settle the debate.</li><li><strong>What Stalls:</strong> Static public coding scoreboards lose value due to leaked git history, and noisy 85% false-alarm AI scanners get removed from blocking merge paths.</li></ul>        <div class="visual-cue"><span class="cue-tag">2.5D VISUAL CUE</span><span>2.5D Isometric Cutaway — Rolling Private Test Suite + Spec Check Gate → Proof-Checked Core Modules.</span></div>  </div>  <footer class="slide-footer">    <span>Source: docs/stage/topic-07-ai_native_software_engineering.md</span>    <span class="pin-badge">5 SHA-256 evidence pins</span>  </footer></section><section class="slide" data-index="8" data-notes="Code generation models are rapidly becoming interchangeable commodities. Buyers pay real budgets to remove the human review bottleneck and prove that changes are safe. Durable products own the private test harness, authority ranking, and proof-checking pipeline rather than the chat box alone.">  <header class="slide-header">    <div class="brand"><svg width="26" height="26" viewBox="0 0 28 28" fill="none" aria-hidden="true"><polygon points="14,2 25,8.5 25,19.5 14,26 3,19.5 3,8.5" stroke="#0EA5E9" stroke-width="1.6" fill="#0F172A"/><polygon points="14,6 21,10 14,14 7,10" fill="#0EA5E9" fill-opacity="0.35"/><polygon points="7,10 14,14 14,22 7,18" fill="#10B981" fill-opacity="0.28"/><polygon points="21,10 14,14 14,22 21,18" fill="#0EA5E9" fill-opacity="0.18"/></svg><span>FRONTIER SIGNAL ATLAS · STAGE EDITION</span></div>    <div class="header-meta">      <span class="gate-badge">claims_allowed: false · draft_awaiting_meaning_review</span>      <span class="slide-num">9 / 10</span>    </div>  </header>  <div class="slide-body">    <h1 class="slide-title">Commercial &amp; Product Opportunities</h1>        <ul class="slide-bullets"><li><strong>Who Pays:</strong> Mid-size and large software teams pay for verified merge speed, security compliance, and lower senior-engineer review load.</li><li><strong>Plain Unit Economics:</strong> Suppose 50 engineers each save 4 review hours per week at $100 per hour (<code>50 <em> 4 </em> 50 * $100 = $1,000,000</code> per year). Paying $150,000 per year for low-noise verification returns 6.7x.</li><li><strong>Where Durable Value Sits:</strong> Generic code-typing wrappers face fast price drops; durable advantage sits in private company test harnesses, rule-authority systems, and proof-checked compliance layers.</li><li><strong>Concrete Product Wedges:</strong> Teams buy private regression runners, low-noise blocking gates, and proof-checked payment or auth module generators while building internal business specs in-house.</li></ul>        <div class="visual-cue"><span class="cue-tag">2.5D VISUAL CUE</span><span>2.5D Isometric Cutaway — 50 Engineers&#x27; Review Queue → Low-Noise Verification Product ($150k/yr) → $1M Saved Review Time.</span></div>  </div>  <footer class="slide-footer">    <span>Source: docs/stage/topic-07-ai_native_software_engineering.md</span>    <span class="pin-badge">5 SHA-256 evidence pins</span>  </footer></section><section class="slide" data-index="9" data-notes="To close honestly: these numbers come from pinned course labs and case studies, not an unverified vendor survey. Every subtopic remains at claims_allowed: false until a human reviewer verifies the claims and boundaries. Thank you.">  <header class="slide-header">    <div class="brand"><svg width="26" height="26" viewBox="0 0 28 28" fill="none" aria-hidden="true"><polygon points="14,2 25,8.5 25,19.5 14,26 3,19.5 3,8.5" stroke="#0EA5E9" stroke-width="1.6" fill="#0F172A"/><polygon points="14,6 21,10 14,14 7,10" fill="#0EA5E9" fill-opacity="0.35"/><polygon points="7,10 14,14 14,22 7,18" fill="#10B981" fill-opacity="0.28"/><polygon points="21,10 14,14 14,22 21,18" fill="#0EA5E9" fill-opacity="0.18"/></svg><span>FRONTIER SIGNAL ATLAS · STAGE EDITION</span></div>    <div class="header-meta">      <span class="gate-badge">claims_allowed: false · draft_awaiting_meaning_review</span>      <span class="slide-num">10 / 10</span>    </div>  </header>  <div class="slide-body">    <h1 class="slide-title">What This Keynote Does Not Show</h1>        <ul class="slide-bullets"><li><strong>No Human-Approved Production Claims (<code>claims_allowed: false</code>):</strong> All 5 subtopics stay in <code>draft_awaiting_meaning_review</code> until human sign-off.</li><li><strong>No Live Company Rollout Telemetry:</strong> Word-unit counts (22,800 vs. 3,780) and test splits (77.9% vs. 22.4%) come from pinned CS146S deterministic labs.</li><li><strong>No Automated Spec Truthfulness:</strong> Proof checkers confirm code matches a written rule, not that the human wrote the right rule.</li><li><strong>Pinned Anchor Repository:</strong></li><li><code>stanford-cs146s-modern-software-dev-concepts-research</code> (5 pinned Why-Ladder briefs)</li></ul>          </div>  <footer class="slide-footer">    <span>Source: docs/stage/topic-07-ai_native_software_engineering.md</span>    <span class="pin-badge">5 SHA-256 evidence pins</span>  </footer></section>
+    </div>
+    <aside class="notes-drawer" id="notesDrawer" aria-live="polite">
+      <div class="notes-label">Speaker Notes</div>
+      <div id="notesText"></div>
+    </aside>
+  </main>
+  <nav class="controls" aria-label="Slide navigation">
+    <button type="button" id="prevBtn">← Prev</button>
+    <span id="counter" style="font-family:ui-monospace,monospace;font-size:12px;color:#94A3B8;padding:0 6px;">1 / 10</span>
+    <button type="button" id="nextBtn">Next →</button>
+    <button type="button" id="notesBtn">Notes (N)</button>
+    <button type="button" onclick="window.print()">Print 16:9 PDF</button>
+  </nav>
+  <script>
+    (function() {
+      const slides = Array.from(document.querySelectorAll('.slide'));
+      const counter = document.getElementById('counter');
+      const fill = document.getElementById('progressFill');
+      const notesDrawer = document.getElementById('notesDrawer');
+      const notesText = document.getElementById('notesText');
+      let idx = 0;
+      let touchStartX = null;
+
+      function show(nextIdx) {
+        idx = Math.max(0, Math.min(slides.length - 1, nextIdx));
+        slides.forEach((s, i) => s.classList.toggle('active', i === idx));
+        counter.textContent = (idx + 1) + ' / ' + slides.length;
+        fill.style.width = (((idx + 1) / Math.max(1, slides.length)) * 100) + '%';
+        notesText.textContent = slides[idx]?.getAttribute('data-notes') || '';
+      }
+
+      document.getElementById('prevBtn').addEventListener('click', () => show(idx - 1));
+      document.getElementById('nextBtn').addEventListener('click', () => show(idx + 1));
+      document.getElementById('notesBtn').addEventListener('click', () => notesDrawer.classList.toggle('open'));
+
+      document.addEventListener('keydown', (e) => {
+        if (e.key === 'ArrowRight' || e.key === ' ') { e.preventDefault(); show(idx + 1); }
+        else if (e.key === 'ArrowLeft') { e.preventDefault(); show(idx - 1); }
+        else if (e.key === 'Home') { e.preventDefault(); show(0); }
+        else if (e.key === 'End') { e.preventDefault(); show(slides.length - 1); }
+        else if (e.key.toLowerCase() === 'n') { notesDrawer.classList.toggle('open'); }
+      });
+
+      const stage = document.getElementById('stage');
+      stage.addEventListener('touchstart', (e) => { touchStartX = e.changedTouches[0].clientX; }, { passive: true });
+      stage.addEventListener('touchend', (e) => {
+        if (touchStartX === null) return;
+        const dx = e.changedTouches[0].clientX - touchStartX;
+        if (Math.abs(dx) > 40) show(dx < 0 ? idx + 1 : idx - 1);
+        touchStartX = null;
+      }, { passive: true });
+
+      show(0);
+    })();
+  </script>
+</body>
+</html>

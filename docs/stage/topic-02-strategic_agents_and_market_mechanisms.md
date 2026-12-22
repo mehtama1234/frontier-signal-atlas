@@ -76,6 +76,30 @@ review_status: draft_awaiting_meaning_review
 
 ---
 
+# Next 3–5 Year Horizon: Where Strategic Agent Markets Are Headed
+
+- **Budget-Aware Compute Auctions:** Cloud and ad exchanges adopt pacing-aware auction rules so automated bidders with tight daily caps (`$12` across `3` slots) stop over-bidding early.
+- **Bonded Agent Claims:** Cross-vendor software agents replace free confidence text with refundable escrow bonds that cost weak sellers `20x` more than strong ones.
+- **Collusion Monitors:** Marketplaces deploy automated move-history audits to spot pricing bots locking into tacit high-price bands across repeated rounds.
+- **What Stalls:** Free-text trust badges and flat `$10` compliance fees fail to separate reliable agents from defective ones whenever goals conflict.
+- **Settling Test:** Measure defect rates after raising escrow bonds and test whether price spreads widen when rivals' move history is hidden.
+
+<!-- Speaker Notes: Over the next three to five years, multi-agent commerce shifts from polite text prompts to enforceable economic rules. Escrow bonds, budget-aware auctions, and automated collusion monitors replace cheap talk. -->
+
+---
+
+# Commercial & Product Opportunities
+
+- **Who Pays:** Cloud compute brokers, ad exchanges, automated procurement desks, B2B marketplaces, and enterprise risk teams.
+- **Plain Unit Economics:** Suppose a procurement desk spends `$500,000` monthly on automated cloud and ad bids. Cutting `4%` bid shading and overpayment waste saves `$20,000` per month (`$240,000` per year).
+- **Build vs. Buy:** Simple bidding scripts are easy to copy; durable value sits in clearinghouse rules, verifiable escrow ledgers, and cross-round reputation logs.
+- **Open vs. Proprietary Moats:** Open auction math is public; proprietary moats hold in multi-party settlement history and verified defect-rate telemetry.
+- **Concrete Product Wedges:** Escrow-backed agent clearinghouses, budget-paced compute auction routers, and automated pricing-bot collusion detectors.
+
+<!-- Speaker Notes: In automated markets, the clearinghouse and audit layer capture durable value. Any platform that cuts overpayment waste or blocks weak sellers through type-dependent refund rules creates measurable dollar savings. -->
+
+---
+
 # What This Keynote Does Not Show
 
 - **No Human-Approved Production Claims (`claims_allowed: false`):** All three subtopics stay in `draft_awaiting_meaning_review` until human sign-off.
