@@ -21,7 +21,7 @@
 2. **Why it helps**: Joint future-prediction training forces the shared backbone to learn object motion and contact geometry from broad video data, while direct or overlapped action decoding removes the hundreds of milliseconds of waiting time that would otherwise stall closed-loop physical control.
 3. **Why that matters** (`waiting_or_movement`): Physical robots operate under strict millisecond control clocks; waiting for a heavy world simulator to render future frames before every joint command turns small contact slips into dropped objects or collisions.
 4. **Simple picture**: Picture a tennis player who watches hours of match film during practice to read spin and bounce, then reacts on court in a split second without pausing mid-swing to replay a full slow-motion video in their head.
-5. **Disproof test**: If a World-Action Model that skips visual rollout at test time drops to the exact same success rate as a pure action-only VLA on novel objects, or if imagine-then-act at 810 ms beats direct 190 ms control on fast dynamic catches, then decoupling test-time imagination is not preserving the physical gain.
+5. **Disproof test**: If a World-Action Model that skips visual step-by-step trial at test time drops to the exact same success rate as a pure action-only VLA on novel objects, or if imagine-then-act at 810 ms beats direct 190 ms control on fast dynamic catches, then decoupling test-time imagination is not preserving the physical gain.
 
 ## MML 3-Layer Plain-Language Brief
 
@@ -31,7 +31,7 @@
 
 **Question & purpose**: How can a robot learn physics from watching videos without becoming too slow to catch a slipping object in real time?
 
-**Plain answer**: Robot action logs are scarce, while videos of how objects move are abundant. A robot can practice predicting how a scene changes next while learning how to move at the same time. That shared practice builds a strong feel for weight, shape, and push. But if the robot stops to imagine a full future movie before every tiny hand move, the delay makes it react too late. Keeping the shared practice during training while letting the hand react directly during live work avoids that delay.
+**Plain answer**: Robot action logs are scarce, while videos of how objects move are abundant. A robot can practice predicting how a scene changes next while learning how to move at the same time. That shared practice builds a strong feel for weight, shape, and push. But if the robot stops to simulate a full future video before every tiny hand move, the delay makes it react too late. Keeping the shared practice during training while letting the hand react directly during live work avoids that delay.
 
 **What flips the answer**: Direct fast reaction stops being enough when a task needs multi-step lookahead around obstacles, where slow planning or a lightweight 3D map must step back in.
 
@@ -39,7 +39,7 @@
 
 **Familiar situation**: A carpenter who builds spatial intuition over years of measuring and cutting wood, then adjusts a saw cut in milliseconds by feel without stopping to draft a new blueprint mid-stroke.
 
-**What the analogy does not preserve**: A human carpenter seamlessly switches between fast reflex and deliberate mental simulation, whereas current WAM architectures must explicitly choose or overlap separate action and future-prediction compute paths at inference time.
+**What the analogy does not preserve**: A human carpenter smoothly switches between fast reflex and deliberate mental simulation, whereas current WAM architectures must explicitly choose or overlap separate action and future-prediction compute paths at inference time.
 
 **Transfer puzzle**: A robotics team upgrades their grasping controller from a fast reactive policy to a joint video-and-action model. In offline benchmarks, accuracy rises sharply, yet on the real conveyor belt the gripper repeatedly misses moving packages because control latency jumped from 190 ms to 810 ms. Explain how to keep the physical understanding gained from future-prediction training without paying the live latency penalty.
 

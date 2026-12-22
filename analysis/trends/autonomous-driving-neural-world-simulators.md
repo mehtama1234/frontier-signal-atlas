@@ -17,11 +17,11 @@
 
 ## 5-Rung Why-Ladder
 
-1. **What changed**: Instead of replaying fixed recorded road logs or training a driving simulator strictly from fleet-only road data, AV teams post-train a broad general-purpose world model to synthesize synchronized multi-sensor (camera and LiDAR) rollouts controlled by driving actions, road layouts, and language prompts.
+1. **What changed**: Instead of replaying fixed recorded road logs or training a driving simulator strictly from fleet-only road data, AV teams post-train a broad general-purpose world model to synthesize synchronized multi-sensor (camera and LiDAR) step-by-step trials controlled by driving actions, road layouts, and language prompts.
 2. **Why it helps**: Broad pretraining supplies visual and physical priors for rare hazards never captured by the fleet, while action and layout conditioning lets the simulator react dynamically when the planner takes a different steering or braking path than the original recording.
 3. **Why that matters** (`sample_support`): Rare road hazards occur too infrequently in physical fleet logs to test every safety-critical reaction on public streets, creating a severe sample-support gap in the tail of real-world driving.
 4. **Simple picture**: Picture a flight simulator for pilots: you cannot wait for real engine fires or rare crosswinds to happen on passenger flights, so you build a responsive virtual cockpit that lets pilots rehearse rare emergencies thousands of times safely.
-5. **Disproof test**: If a planner validated on synthetic rare-event rollouts fails at the same rate on real closed-track staged hazards as a planner tested only on historical log replay—or if generated LiDAR returns contradict physical occlusion geometry—then the neural simulator is not closing the long-tail validation gap.
+5. **Disproof test**: If a planner validated on synthetic rare-event step-by-step trials fails at the same rate on real closed-track staged hazards as a planner tested only on historical log replay—or if generated LiDAR returns contradict physical occlusion geometry—then the neural simulator is not closing the long-tail validation gap.
 
 ## MML 3-Layer Plain-Language Brief
 

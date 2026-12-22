@@ -48,3 +48,34 @@ class MeaningReviewInput(BaseModel):
     rationale: str
     disproof_verified: bool = False
 
+
+class ExportLedgerRequest(BaseModel):
+    output_path: str | None = None
+    write_disk: bool = False
+
+
+class LedgerProposalRequest(BaseModel):
+    idempotency_key: str | None = Field(default=None, min_length=1, max_length=200)
+
+
+class CourseDeliverableSummary(BaseModel):
+    repo_id: str
+    title: str
+    deep_surveys_count: int = Field(ge=0)
+    mml_count: int = Field(ge=0)
+    labs_count: int = Field(ge=0)
+    has_index: bool
+    has_whitepaper: bool
+    has_deck: bool
+    has_learn: bool
+    has_studio: bool
+    has_3_to_5_year_outlook: bool
+    has_commercial_opportunities: bool
+    deliverable_urls: dict[str, str]
+    source: Literal["filesystem", "studio_knowledge_fallback"]
+
+
+class CourseCatalogResponse(BaseModel):
+    total_courses: int = Field(ge=0)
+    courses: list[CourseDeliverableSummary]
+

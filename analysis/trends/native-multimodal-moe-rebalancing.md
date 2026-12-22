@@ -21,7 +21,7 @@
 2. **Why it helps**: Activating only k shared experts per token keeps per-token compute and weight movement sub-linear in total parameters, modality-agnostic routing prevents stranded expert capacity across shifting data mixtures, and adaptive masking prevents fast modalities from starving slower ones.
 3. **Why that matters** (`waiting_or_movement`): Removes the waiting_or_movement compute/memory wall of dense multimodal scaling while preventing modality-starvation collapse during joint training.
 4. **Simple picture**: Instead of hiring two separate teams who wait at the door to swap memos, you cross-train one flexible team of specialists and call only two specialists per ticket while pausing the fastest talker so quieter specialists get practice.
-5. **Disproof test**: If modality-aware fixed-silo MoE consistently beat modality-agnostic unified MoE at matched active FLOPs, or if dense full-precision models matched sparse quantized serving throughput at long multimodal context lengths, this architecture shift would fail.
+5. **Disproof test**: If modality-aware fixed-silo MoE consistently beat modality-agnostic unified MoE at matched active math operations, or if dense full-precision models matched sparse quantized serving throughput at long multimodal context lengths, this architecture shift would fail.
 
 ## MML 3-Layer Plain-Language Brief
 

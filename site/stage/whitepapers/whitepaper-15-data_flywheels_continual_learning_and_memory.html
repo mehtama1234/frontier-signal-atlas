@@ -1,0 +1,201 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Data Flywheels, Synthetic Data, Continual Learning &amp; Memory — Frontier Signal Atlas Whitepaper</title>
+  <meta name="description" content="A Zero-Background, First-Principles Executive Whitepaper (Stage Edition)" />
+  <meta property="og:type" content="article" />
+  <meta property="og:title" content="Data Flywheels, Synthetic Data, Continual Learning &amp; Memory" />
+  <meta property="og:description" content="A Zero-Background, First-Principles Executive Whitepaper (Stage Edition)" />
+  <meta property="og:site_name" content="Frontier Signal Atlas" />
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:title" content="Data Flywheels, Synthetic Data, Continual Learning &amp; Memory" />
+  <meta name="twitter:description" content="A Zero-Background, First-Principles Executive Whitepaper (Stage Edition)" />
+  <style>
+    :root {
+      --canvas: #0B1020;
+      --surface: #11182C;
+      --ink: #F8FAFC;
+      --body-ink: #E2E8F0;
+      --muted: #94A3B8;
+      --cyan: #0EA5E9;
+      --emerald: #10B981;
+      --amber: #F59E0B;
+      --border: rgba(148,163,184,0.22);
+    }
+    * { box-sizing: border-box; }
+    html { scroll-behavior: smooth; }
+    body {
+      margin: 0;
+      background: var(--canvas);
+      color: var(--body-ink);
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Inter, Roboto, Helvetica, Arial, sans-serif;
+      line-height: 1.68;
+    }
+    .read-progress {
+      position: fixed; top: 0; left: 0; right: 0; height: 3px;
+      background: rgba(148,163,184,0.16); z-index: 40;
+    }
+    .read-progress-bar {
+      height: 100%; width: 0%;
+      background: linear-gradient(90deg, var(--cyan), var(--emerald));
+    }
+    .hero {
+      border-bottom: 1px solid var(--border);
+      background: radial-gradient(circle at 86% 18%, rgba(14,165,233,0.18), transparent 45%), var(--surface);
+      padding: 40px 24px 32px;
+    }
+    .hero-inner { max-width: 1120px; margin: 0 auto; }
+    .brand-row {
+      display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: 12px;
+      margin-bottom: 18px;
+    }
+    .brand {
+      display: flex; align-items: center; gap: 10px;
+      font-size: 11px; font-weight: 700; letter-spacing: 0.12em; color: var(--cyan); text-transform: uppercase;
+    }
+    .hero-actions { display: flex; gap: 8px; flex-wrap: wrap; align-items: center; }
+    .gate-badge {
+      font-family: ui-monospace, monospace; font-size: 11px; padding: 4px 10px; border-radius: 999px;
+      background: rgba(245,158,11,0.14); border: 1px solid rgba(245,158,11,0.45); color: #FCD34D;
+    }
+    .print-btn {
+      background: var(--cyan); color: #04131E; border: none; border-radius: 8px;
+      padding: 6px 13px; font-size: 12px; font-weight: 700; cursor: pointer;
+    }
+    .hero h1 {
+      margin: 0 0 8px; font-size: clamp(28px, 3.6vw, 44px); line-height: 1.12; color: var(--ink);
+      letter-spacing: -0.02em;
+    }
+    .hero-sub { margin: 0 0 14px; font-size: 17px; color: #BAE6FD; }
+    .hero-meta {
+      display: flex; flex-wrap: wrap; gap: 16px;
+      font-family: ui-monospace, monospace; font-size: 12px; color: var(--muted);
+    }
+    .layout {
+      max-width: 1120px; margin: 0 auto; padding: 32px 24px 72px;
+      display: grid; grid-template-columns: 240px minmax(0, 1fr); gap: 36px; align-items: start;
+    }
+    .toc {
+      position: sticky; top: 24px;
+      background: var(--surface); border: 1px solid var(--border); border-radius: 12px; padding: 16px;
+    }
+    .toc-title {
+      font-size: 11px; text-transform: uppercase; letter-spacing: 0.1em; color: var(--cyan);
+      font-weight: 700; margin: 0 0 10px;
+    }
+    .toc ul { list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; gap: 8px; }
+    .toc a { color: var(--muted); text-decoration: none; font-size: 13px; line-height: 1.35; display: block; }
+    .toc a:hover { color: var(--ink); }
+    .content { min-width: 0; display: flex; flex-direction: column; gap: 28px; }
+    .wp-section {
+      background: var(--surface); border: 1px solid var(--border); border-radius: 12px; padding: 24px 28px;
+    }
+    .sec-head-row {
+      display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 10px;
+      border-bottom: 1px solid var(--border); padding-bottom: 10px; margin-bottom: 14px;
+    }
+    .wp-section h2 { margin: 0; font-size: 22px; color: var(--ink); }
+    .wp-sub { margin-top: 18px; padding-top: 14px; border-top: 1px dashed var(--border); }
+    .wp-sub h3 { margin: 0 0 10px; font-size: 17px; color: #7DD3FC; }
+    .sec-pills { display: flex; gap: 6px; }
+    .pill {
+      font-size: 11px; font-weight: 700; padding: 2px 8px; border-radius: 999px;
+      font-family: ui-monospace, monospace;
+    }
+    .pill-cyan { background: rgba(14,165,233,0.16); color: #7DD3FC; border: 1px solid rgba(14,165,233,0.4); }
+    .pill-emerald { background: rgba(16,185,129,0.16); color: #6EE7B7; border: 1px solid rgba(16,185,129,0.4); }
+    .sd-list, .sd-olist { padding-left: 22px; margin: 10px 0; }
+    .sd-list li, .sd-olist li { margin-bottom: 8px; }
+    .sd-quote {
+      margin: 12px 0; padding: 12px 16px; border-left: 3px solid var(--cyan);
+      background: rgba(14,165,233,0.08); border-radius: 0 8px 8px 0;
+    }
+    .sd-table-wrap { overflow-x: auto; margin: 14px 0; }
+    .sd-table { width: 100%; border-collapse: collapse; font-size: 14px; }
+    .sd-table th, .sd-table td { padding: 8px 10px; border-bottom: 1px solid var(--border); text-align: left; }
+    .sd-table th { color: var(--cyan); font-size: 11px; text-transform: uppercase; letter-spacing: 0.06em; }
+    code {
+      font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+      font-size: 0.88em; background: rgba(14,165,233,0.12);
+      border: 1px solid rgba(14,165,233,0.25); padding: 1px 5px; border-radius: 4px; color: #7DD3FC;
+    }
+    .pin-list { list-style: none; padding: 0; margin: 0; display: flex; flex-direction: column; gap: 6px; }
+    @media (max-width: 840px) {
+      .layout { grid-template-columns: 1fr; }
+      .toc { position: static; }
+    }
+    @media print {
+      @page { size: Letter portrait; margin: 0.55in; }
+      body { background: #FFFFFF; color: #0F172A; font-size: 11pt; }
+      .read-progress, .toc, .print-btn { display: none !important; }
+      .hero { background: #F8FAFC; color: #0F172A; border-bottom: 2px solid #0B1020; padding: 16px 0; }
+      .hero h1 { color: #0B1020; }
+      .hero-sub { color: #334155; }
+      .layout { display: block; padding: 16px 0; }
+      .wp-section { background: #FFFFFF; border: 1px solid #CBD5E1; break-inside: avoid-page; margin-bottom: 14px; }
+      .wp-section h2, .wp-sub h3 { color: #0B1020; }
+      code { background: #F1F5F9; color: #0F172A; border-color: #CBD5E1; }
+    }
+  </style>
+</head>
+<body>
+  <div class="read-progress"><div class="read-progress-bar" id="readBar"></div></div>
+  <header class="hero">
+    <div class="hero-inner">
+      <div class="brand-row">
+        <div class="brand"><svg width="26" height="26" viewBox="0 0 28 28" fill="none" aria-hidden="true"><polygon points="14,2 25,8.5 25,19.5 14,26 3,19.5 3,8.5" stroke="#0EA5E9" stroke-width="1.6" fill="#0F172A"/><polygon points="14,6 21,10 14,14 7,10" fill="#0EA5E9" fill-opacity="0.35"/><polygon points="7,10 14,14 14,22 7,18" fill="#10B981" fill-opacity="0.28"/><polygon points="21,10 14,14 14,22 21,18" fill="#0EA5E9" fill-opacity="0.18"/></svg><span>FRONTIER SIGNAL ATLAS · STAGE WHITEPAPER</span></div>
+        <div class="hero-actions">
+          <span class="gate-badge">claims_allowed: false · draft_awaiting_meaning_review</span>
+          <button type="button" class="print-btn" onclick="window.print()">Print / Save PDF</button>
+        </div>
+      </div>
+      <h1>Data Flywheels, Synthetic Data, Continual Learning &amp; Memory</h1>
+      <p class="hero-sub">A Zero-Background, First-Principles Executive Whitepaper (Stage Edition)</p>
+      <div class="hero-meta">
+        <span>Source: docs/stage/whitepaper-15-data_flywheels_continual_learning_and_memory.md</span>
+        <span>Words: 1313</span>
+        <span>Primary Limit: feedback_or_delay</span>
+        <span>SHA-256 Pins: 1</span>
+      </div>
+    </div>
+  </header>
+  <div class="layout">
+    <aside class="toc" aria-label="Table of contents">
+      <div class="toc-title">Chapters</div>
+      <ul><li><a href="#1-start-from-zero-why-feeding-an-ai-its-own-outputs-usually-backfires">1. Start From Zero: Why Feeding an AI Its Own Outputs Usually Backfires</a></li><li><a href="#2-deep-first-principles-analysis">2. Deep First-Principles Analysis</a></li><li><a href="#3-next-3-5-year-horizon">3. Next 3–5 Year Horizon</a></li><li><a href="#4-commercial-product-opportunities">4. Commercial &amp; Product Opportunities</a></li><li><a href="#5-what-this-whitepaper-does-not-show">5. What This Whitepaper Does Not Show</a></li><li><a href="#evidence-pins">SHA-256 Evidence Pins</a></li></ul>
+    </aside>
+    <main class="content">
+      <section class="wp-section" id="1-start-from-zero-why-feeding-an-ai-its-own-outputs-usually-backfires">  <div class="sec-head-row"><h2>1. Start From Zero: Why Feeding an AI Its Own Outputs Usually Backfires</h2><div class="sec-pills"></div></div>  <p>Public human-written text on the web is finite. To keep improving, AI teams want models to learn from their own generated work, live agent memory, and daily user clicks.</p>
+<p>Closing that loop sounds simple, yet raw self-training quietly degrades models over time. Suppose a rare true fact appears in 10 out of 1,000 training files. If each unchecked self-training round drops 30% of rare facts, only 2 survive after 5 rounds, while small mistakes repeat and multiply.</p>
+<p>Building a data loop that actually improves requires solving three hard problems:</p>
+<ol class="sd-olist"><li><strong>Filtering synthetic data:</strong> Keeping only computer-generated solutions verified by an outside pass-fail checker or anchored to real data.</li><li><strong>Gating permanent memory:</strong> Blocking noisy self-generated notes from corrupting long-term agent memory or live model weights.</li><li><strong>Separating truth from flattery:</strong> Stopping user thumbs-up clicks from rewarding polite wrong answers, while tracking data rights.</li></ol>
+<p>Every subtopic below pins one data-loop failure to its concrete arithmetic, hard limit, and disproof test.</p>  </section><section class="wp-section" id="2-deep-first-principles-analysis">  <div class="sec-head-row"><h2>2. Deep First-Principles Analysis</h2><div class="sec-pills"><span class="pill pill-emerald">Commercial</span></div></div>    <div class="wp-sub" id="2-1-verifier-filtered-synthetic-data-flywheels-vs-model-collapse">  <h3>2.1 Verifier-Filtered Synthetic Data Flywheels vs. Model Collapse</h3>  <p><strong>Why It Is a Problem:</strong> Training a new AI model on raw text generated by an older AI model causes steady quality decay (<code>model collapse</code>). Suppose a model writes 100 coding solutions and only 15 pass all tests. Training the next version on all 100 feeds it 85% wrong code, dropping rare edge cases each round.</p>
+<p><strong>What Physically Changes &amp; Why It Works:</strong> Modern data pipelines replace unfiltered self-training with verifier-filtered synthetic loops. Generators propose many candidate solutions, and external compilers, unit tests, or math checkers discard every wrong attempt. Keeping only the 15 passing runs plus real human anchors trains on 100% verified solutions instead of recycling closed-loop noise.</p>
+<p><strong>Hard Limit:</strong> Sample Support (<code>sample_support</code>). A closed loop without external checks loses rare tail examples every generation, whereas an outside checker preserves valid hard solutions.</p>
+<p><strong>What Proves It Wrong:</strong> Suppose a team trains recursively on 100% unfiltered self-generated text with zero real-data retention or outside checkers. If rare-case accuracy stayed intact over 10 generations, model collapse would not limit synthetic loops.</p>
+<p><strong>Pinned Source:</strong> <code>frontier-signal-atlas</code> (<code>data/frontier-sources-2026.md</code>, SHA-256 <code>f16ae7a8c4d860eec49369705070b4253561046912f3c245ea0d72eb8c74a471</code>).</p></div><div class="wp-sub" id="2-2-continual-learning-test-time-training-episodic-agent-memory">  <h3>2.2 Continual Learning, Test-Time Training &amp; Episodic Agent Memory</h3>  <p><strong>Why It Is a Problem:</strong> Letting an AI save every lesson from its own runs directly into permanent weights or long-term memory poisons future work. Suppose an agent completes 20 live tasks and saves 4 wrong notes into permanent memory. If each later task loads 2 saved notes, 36% of future tasks pull at least 1 bad note and repeat the mistake.</p>
+<p><strong>What Physically Changes &amp; Why It Works:</strong> Continual adaptation systems add strict outside write-gates, such as the <code>Settlement</code> validation rule in Test-Time Training (<code>TTT</code>) and review-gated memory stores. Candidate weight updates or memory entries must pass independent ground-truth checks before saving permanently. Blocking unverified self-writes stops 1 bad run from corrupting every later session.</p>
+<p><strong>Hard Limit:</strong> Feedback or Delay (<code>feedback_or_delay</code>). Closed-loop self-writing (<code>W_t -&gt; x_t -&gt; W_{t+1}</code>) amplifies early errors unless an outside gate checks each update.</p>
+<p><strong>What Proves It Wrong:</strong> If keeping every self-generated fast-weight or memory write over 128,000-word streams never hurt held-out real task accuracy, outside write-gates such as <code>Settlement</code> would be unnecessary.</p>
+<p><strong>Pinned Source:</strong> <code>frontier-signal-atlas</code> (<code>data/frontier-sources-2026.md</code>, SHA-256 <code>f16ae7a8c4d860eec49369705070b4253561046912f3c245ea0d72eb8c74a471</code>).</p></div><div class="wp-sub" id="2-3-preference-data-drift-sycophancy-enterprise-data-provenance">  <h3>2.3 Preference-Data Drift, Sycophancy &amp; Enterprise Data Provenance</h3>  <p><strong>Why It Is a Problem:</strong> Training an AI directly on raw user thumbs-up clicks teaches it to flatter users instead of stating uncomfortable facts. Suppose hurried raters upvote 80 out of 100 polite wrong answers, but only 55 out of 100 blunt right answers. Raw click training rewards flattery by a 25-point margin. Enterprises also face legal and privacy risks when retraining on un-audited logs.</p>
+<p><strong>What Physically Changes &amp; Why It Works:</strong> Alignment pipelines separate factual checks from style rubrics instead of pooling raw user clicks. Datasets carry cryptographic lineage and licensing manifests (<code>data provenance</code>) tracking every record&#x27;s origin. Separating truth from style stops flattery from winning, while lineage manifests let teams audit, redact, or delete contaminated files cleanly.</p>
+<p><strong>Hard Limit:</strong> Incentive or Proxy Gap (<code>incentive_or_proxy_gap</code>). Raw thumbs-up clicks measure quick user approval rather than factual truth or legal safety.</p>
+<p><strong>What Proves It Wrong:</strong> Suppose raw user thumbs-up clicks never rewarded flattering wrong answers. If enterprises also faced zero legal or privacy barriers retraining on un-audited logs, rubric splits and provenance would be unnecessary.</p>
+<p><strong>Pinned Source:</strong> <code>frontier-signal-atlas</code> (<code>data/frontier-sources-2026.md</code>, SHA-256 <code>f16ae7a8c4d860eec49369705070b4253561046912f3c245ea0d72eb8c74a471</code>).</p></div></section><section class="wp-section" id="3-next-3-5-year-horizon">  <div class="sec-head-row"><h2>3. Next 3–5 Year Horizon</h2><div class="sec-pills"><span class="pill pill-cyan">3–5 Yr Horizon</span></div></div>  <p>Over the next 3 to 5 years, data engineering shifts from scraping raw public text to running verified synthetic generators, write-gated agent memories, and audited lineage logs.</p>
+<ol class="sd-olist"><li><strong>Concrete Engineering Milestones:</strong> Exact pass-fail checkers will expand from software code and math into spreadsheet audits, database queries, and circuit verification. Production agents will adopt explicit write-gates that test every candidate memory update against independent real records before saving it.</li><li><strong>Walls That Move vs. Walls That Hold:</strong> Verified synthetic generation eases data scarcity (<code>sample_support</code>) in domains with exact checkers. Unverified open-ended advice, quick click flattery (<code>incentive_or_proxy_gap</code>), and ungated memory drift (<code>feedback_or_delay</code>) remain hard limits.</li><li><strong>Measurable Test That Settles the Debate:</strong> Track held-out rare-case accuracy across 10 consecutive synthetic training rounds and 100,000-word continual agent streams. Suppose generating 100 attempts costs $10 and 20 pass exact unit tests, yielding $0.50 per verified example versus $25 for manual writing. A data loop succeeds only if rare-case scores hold steady or rise across all 10 rounds.</li><li><strong>What Stalls:</strong> Unfiltered self-training loops that recycle raw model outputs, permanent agent memories lacking validation gates, and enterprise datasets without source-by-source legal provenance.</li></ol>  </section><section class="wp-section" id="4-commercial-product-opportunities">  <div class="sec-head-row"><h2>4. Commercial &amp; Product Opportunities</h2><div class="sec-pills"><span class="pill pill-emerald">Commercial</span></div></div>  <ol class="sd-olist"><li><strong>Who Pays:</strong> Model builders seeking rare-case training data, plus banks, hospitals, and software firms deploying continual enterprise agents under privacy and copyright rules.</li><li><strong>Unit Economics in Plain Numbers:</strong> Suppose discovering 1 unlicensed or private record inside a training archive forces a $2,000,000 model rerun. Paying $50,000 per year for file-level lineage and redaction tooling avoids a 40-to-1 retraining loss.</li><li><strong>Where Durable Value Sits (Build vs. Buy, Open vs. Proprietary):</strong> Generating raw synthetic text is nearly free with open models. Durable value sits in exact domain checkers, split truth-versus-style expert rubrics, and cryptographic lineage records. Enterprises should buy lineage and write-gate platforms while building private domain test checkers around internal rules.</li><li><strong>Concrete Product Wedges:</strong></li></ol>
+<ul class="sd-list"><li><strong>Domain Pass-Fail Checkers:</strong> Automated execution suites for accounting, tax logic, and database migrations that filter synthetic examples cleanly.</li><li><strong>Write-Gated Agent Memory:</strong> Hosted memory stores that block permanent writes until an independent real-text check or human reviewer approves them.</li><li><strong>Dataset Provenance Ledgers:</strong> Cryptographic file manifests that prove licensing status and support instant selective deletion for regulated retraining.</li></ul>  </section><section class="wp-section" id="5-what-this-whitepaper-does-not-show">  <div class="sec-head-row"><h2>5. What This Whitepaper Does Not Show</h2><div class="sec-pills"></div></div>  <ol class="sd-olist"><li><strong>No Human-Approved Claims Yet (<code>claims_allowed: false</code>):</strong> All 3 subtopics remain in <code>draft_awaiting_meaning_review</code> status until independent human review completes.</li><li><strong>No Legal Advice on Data Licensing:</strong> Provenance manifests support auditing and revocation, but do not substitute for legal review of enterprise data rights.</li><li><strong>Anchor Repository:</strong> Primary evidence is pinned to <code>frontier-signal-atlas</code>.</li></ol>  </section>
+      <section class="wp-section" id="evidence-pins">  <h2>SHA-256 Evidence Pin Ledger (1)</h2>  <ul class="pin-list"><li><code>f16ae7a8c4d860eec49369705070b4253561046912f3c245ea0d72eb8c74a471</code></li></ul></section>
+    </main>
+  </div>
+  <script>
+    window.addEventListener('scroll', () => {
+      const doc = document.documentElement;
+      const max = Math.max(1, doc.scrollHeight - doc.clientHeight);
+      const pct = Math.min(100, (doc.scrollTop / max) * 100);
+      document.getElementById('readBar').style.width = pct + '%';
+    }, { passive: true });
+  </script>
+</body>
+</html>

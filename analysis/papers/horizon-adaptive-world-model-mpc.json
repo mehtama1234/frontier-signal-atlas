@@ -1,0 +1,38 @@
+{
+  "slug": "horizon-adaptive-world-model-mpc",
+  "title": "Uncertainty-Gated Horizon-Adaptive MPC & 3D Persistent Point Scaffolds",
+  "venue_or_source": "UPenn CIS 6280 World Models & Stanford AA203 Control Literature",
+  "year": 2026,
+  "lens": "academia",
+  "source_ref": "stanford-aa203-optimal-learning-control-concepts-research/analysis/lectures/11.md",
+  "source_sha256": "2dfd4cf2bd1406959d3a32f26db6e3c6acd49d35afb56f492ee2abe6acf00bfd",
+  "inspection_scope": "complete_source_read",
+  "review_status": "draft_awaiting_meaning_review",
+  "claims_allowed": false,
+  "fundamental_limit": "feedback_or_delay",
+  "core_claim": "Shrinking planning lookahead dynamically when world-model uncertainty rises and anchoring 3D point geometry prevents compounding rollout crashes.",
+  "mechanism_delta": "Couples uncertainty-gated short MPC horizons with asynchronous 2 Hz conservation probes and 3D persistent scene scaffolds.",
+  "verified_vs_unverified": {
+    "establishes": "Establishes sharp reductions in boundary crashes and 30-second loop-closure drift compared to fixed long-horizon 2D video rollouts.",
+    "does_not_establish": "Does not guarantee globally optimal detours in mazes that require long-horizon foresight under high uncertainty."
+  },
+  "product_implication": "Drives World-Action OS safety probes and 3D viewport evaluation in Labs.",
+  "theme_ids": [
+    "physical_ai_control_and_world_models",
+    "world_model_evaluation_and_economics",
+    "world_models_industrial_verticals"
+  ],
+  "trend_slugs": [
+    "mpc-learned-dynamics-safety",
+    "autonomous-driving-neural-world-simulators",
+    "physics-and-counterfactual-wm-evaluation"
+  ],
+  "bet_slugs": [
+    "horizon-adaptive-world-model-mpc",
+    "bet-07-counterfactual-physics-eval-vs-latency",
+    "bet-08-long-tail-driving-sim-vs-3d-permanence"
+  ],
+  "north_star_ids": [
+    "world-action-os"
+  ]
+}

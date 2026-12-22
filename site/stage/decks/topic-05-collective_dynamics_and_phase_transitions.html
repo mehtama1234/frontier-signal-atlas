@@ -1,0 +1,337 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Collective Dynamics, Emergence &amp; Phase Transitions — Frontier Signal Atlas</title>
+  <meta name="description" content="A Zero-Background, First-Principles Stage Keynote" />
+  <meta property="og:type" content="article" />
+  <meta property="og:title" content="Collective Dynamics, Emergence &amp; Phase Transitions" />
+  <meta property="og:description" content="A Zero-Background, First-Principles Stage Keynote" />
+  <meta property="og:site_name" content="Frontier Signal Atlas" />
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:title" content="Collective Dynamics, Emergence &amp; Phase Transitions" />
+  <meta name="twitter:description" content="A Zero-Background, First-Principles Stage Keynote" />
+  <style>
+    :root {
+      --canvas: #0B1020;
+      --surface: #11182C;
+      --surface-alt: #162038;
+      --ink: #F8FAFC;
+      --muted: #94A3B8;
+      --cyan: #0EA5E9;
+      --emerald: #10B981;
+      --amber: #F59E0B;
+      --border: rgba(148, 163, 184, 0.22);
+    }
+    * { box-sizing: border-box; }
+    html, body {
+      margin: 0; padding: 0;
+      background: #060914;
+      color: var(--ink);
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Inter, Roboto, Helvetica, Arial, sans-serif;
+      height: 100%;
+    }
+    .deck-shell {
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      padding: 20px 24px 72px;
+      gap: 14px;
+    }
+    .stage-wrap {
+      width: min(1240px, 96vw);
+      aspect-ratio: 16 / 9;
+      position: relative;
+      border-radius: 14px;
+      overflow: hidden;
+      border: 1px solid var(--border);
+      box-shadow: 0 28px 64px rgba(0,0,0,0.55);
+      background: var(--canvas);
+    }
+    .slide {
+      display: none;
+      width: 100%;
+      height: 100%;
+      padding: 28px 44px 22px;
+      background: radial-gradient(circle at 88% 12%, rgba(14,165,233,0.14), transparent 45%), var(--canvas);
+      flex-direction: column;
+      justify-content: space-between;
+    }
+    .slide.active { display: flex; }
+    .slide.slide-cover {
+      background: radial-gradient(circle at 85% 20%, rgba(14,165,233,0.22), transparent 48%),
+                  radial-gradient(circle at 15% 85%, rgba(16,185,129,0.12), transparent 44%),
+                  var(--canvas);
+    }
+    .slide-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 12px;
+      padding-bottom: 12px;
+      border-bottom: 1px solid var(--border);
+    }
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      font-size: 11px;
+      font-weight: 700;
+      letter-spacing: 0.12em;
+      color: var(--cyan);
+      text-transform: uppercase;
+    }
+    .header-meta { display: flex; align-items: center; gap: 10px; }
+    .gate-badge {
+      font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+      font-size: 11px;
+      padding: 3px 9px;
+      border-radius: 999px;
+      background: rgba(245,158,11,0.14);
+      border: 1px solid rgba(245,158,11,0.45);
+      color: #FCD34D;
+    }
+    .slide-num {
+      font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+      font-size: 12px;
+      color: var(--muted);
+    }
+    .slide-body {
+      flex: 1;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      gap: 14px;
+      padding: 12px 0;
+      overflow: hidden;
+    }
+    .slide-title {
+      margin: 0;
+      font-size: clamp(24px, 2.8vw, 38px);
+      line-height: 1.15;
+      letter-spacing: -0.02em;
+      color: var(--ink);
+    }
+    .slide-cover .slide-title {
+      font-size: clamp(30px, 3.6vw, 48px);
+    }
+    .slide-subtitle {
+      margin: 0;
+      font-size: clamp(15px, 1.5vw, 20px);
+      color: var(--cyan);
+      font-weight: 500;
+    }
+    .slide-bullets {
+      margin: 4px 0 0;
+      padding-left: 22px;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+      font-size: clamp(14px, 1.35vw, 18px);
+      line-height: 1.48;
+      color: #E2E8F0;
+    }
+    .slide-bullets li strong { color: var(--ink); }
+    .slide-bullets code, table code {
+      font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+      font-size: 0.88em;
+      background: rgba(14,165,233,0.12);
+      border: 1px solid rgba(14,165,233,0.28);
+      padding: 1px 5px;
+      border-radius: 4px;
+      color: #7DD3FC;
+    }
+    .table-wrap { overflow-x: auto; }
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 13px;
+    }
+    th, td {
+      padding: 7px 10px;
+      border-bottom: 1px solid var(--border);
+      text-align: left;
+    }
+    th {
+      color: var(--cyan);
+      font-size: 11px;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      background: rgba(14,165,233,0.08);
+    }
+    .visual-cue {
+      margin-top: 6px;
+      padding: 10px 14px;
+      border-radius: 8px;
+      background: rgba(16,185,129,0.10);
+      border: 1px solid rgba(16,185,129,0.35);
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      font-size: 13px;
+      color: #D1FAE5;
+    }
+    .cue-tag {
+      font-family: ui-monospace, monospace;
+      font-size: 10px;
+      font-weight: 700;
+      letter-spacing: 0.08em;
+      padding: 2px 7px;
+      border-radius: 4px;
+      background: rgba(16,185,129,0.22);
+      color: #34D399;
+      white-space: nowrap;
+    }
+    .slide-footer {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+      font-size: 11px;
+      color: var(--muted);
+      padding-top: 10px;
+      border-top: 1px solid var(--border);
+    }
+    .pin-badge { color: var(--emerald); }
+    .progress-track {
+      position: fixed;
+      top: 0; left: 0; right: 0;
+      height: 3px;
+      background: rgba(148,163,184,0.16);
+      z-index: 30;
+    }
+    .progress-fill {
+      height: 100%;
+      background: linear-gradient(90deg, var(--cyan), var(--emerald));
+      width: 0%;
+      transition: width 0.2s ease;
+    }
+    .controls {
+      position: fixed;
+      bottom: 14px;
+      left: 50%;
+      transform: translateX(-50%);
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      background: rgba(11,16,32,0.92);
+      border: 1px solid var(--border);
+      padding: 8px 14px;
+      border-radius: 999px;
+      backdrop-filter: blur(8px);
+      z-index: 30;
+    }
+    .controls button {
+      background: var(--surface-alt);
+      color: var(--ink);
+      border: 1px solid var(--border);
+      border-radius: 999px;
+      padding: 6px 13px;
+      font-size: 12px;
+      font-weight: 600;
+      cursor: pointer;
+    }
+    .controls button:hover { border-color: var(--cyan); color: #7DD3FC; }
+    .notes-drawer {
+      width: min(1240px, 96vw);
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 14px 18px;
+      font-size: 13.5px;
+      line-height: 1.55;
+      color: #CBD5E1;
+      display: none;
+    }
+    .notes-drawer.open { display: block; }
+    .notes-label {
+      font-family: ui-monospace, monospace;
+      font-size: 10px;
+      text-transform: uppercase;
+      letter-spacing: 0.1em;
+      color: var(--cyan);
+      margin-bottom: 4px;
+      font-weight: 700;
+    }
+    @media print {
+      @page { size: 13.333in 7.5in; margin: 0; }
+      html, body { background: var(--canvas) !important; -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+      .progress-track, .controls, .notes-drawer { display: none !important; }
+      .deck-shell { padding: 0; display: block; }
+      .stage-wrap { width: 13.333in; height: auto; aspect-ratio: auto; border: none; border-radius: 0; box-shadow: none; overflow: visible; }
+      .slide {
+        display: flex !important;
+        width: 13.333in;
+        height: 7.5in;
+        page-break-after: always;
+        break-after: page;
+      }
+      .slide:last-child { page-break-after: auto; break-after: auto; }
+    }
+  </style>
+</head>
+<body>
+  <div class="progress-track"><div class="progress-fill" id="progressFill"></div></div>
+  <main class="deck-shell">
+    <div class="stage-wrap" id="stage" data-slug="topic-05-collective_dynamics_and_phase_transitions">
+      <section class="slide slide-cover active" data-index="0" data-notes="Welcome to Topic 5: Collective Dynamics, Emergence, and Phase Transitions. Here we study how large groups of interacting units suddenly snap into global alignment, lock into shared timing, or hit strict shape rules without any central leader.">  <header class="slide-header">    <div class="brand"><svg width="26" height="26" viewBox="0 0 28 28" fill="none" aria-hidden="true"><polygon points="14,2 25,8.5 25,19.5 14,26 3,19.5 3,8.5" stroke="#0EA5E9" stroke-width="1.6" fill="#0F172A"/><polygon points="14,6 21,10 14,14 7,10" fill="#0EA5E9" fill-opacity="0.35"/><polygon points="7,10 14,14 14,22 7,18" fill="#10B981" fill-opacity="0.28"/><polygon points="21,10 14,14 14,22 21,18" fill="#0EA5E9" fill-opacity="0.18"/></svg><span>FRONTIER SIGNAL ATLAS · STAGE EDITION</span></div>    <div class="header-meta">      <span class="gate-badge">claims_allowed: false · draft_awaiting_meaning_review</span>      <span class="slide-num">1 / 8</span>    </div>  </header>  <div class="slide-body">    <h1 class="slide-title">Collective Dynamics, Emergence &amp; Phase Transitions</h1>    <p class="slide-subtitle">A Zero-Background, First-Principles Stage Keynote</p>    <ul class="slide-bullets"><li><strong>Topic 05</strong> | <strong>3</strong> source-pinned frontier subtopics</li><li><strong>Hard Limits Hit:</strong> Boundary Constraint (2) · Feedback/Delay (1)</li><li><strong>No analogies. No buzzwords. No unverified claims.</strong></li><li><strong>Review Gate:</strong> <code>claims_allowed: false</code> (<code>draft_awaiting_meaning_review</code>)</li></ul>          </div>  <footer class="slide-footer">    <span>Source: docs/stage/topic-05-collective_dynamics_and_phase_transitions.md</span>    <span class="pin-badge">3 SHA-256 evidence pins</span>  </footer></section><section class="slide" data-index="1" data-notes="Start from zero background. Collective jumps are not magic. They happen when neighbor pull beats noise, when group feedback amplifies shared timing, or when a closed shape traps at least one unmoved point.">  <header class="slide-header">    <div class="brand"><svg width="26" height="26" viewBox="0 0 28 28" fill="none" aria-hidden="true"><polygon points="14,2 25,8.5 25,19.5 14,26 3,19.5 3,8.5" stroke="#0EA5E9" stroke-width="1.6" fill="#0F172A"/><polygon points="14,6 21,10 14,14 7,10" fill="#0EA5E9" fill-opacity="0.35"/><polygon points="7,10 14,14 14,22 7,18" fill="#10B981" fill-opacity="0.28"/><polygon points="21,10 14,14 14,22 21,18" fill="#0EA5E9" fill-opacity="0.18"/></svg><span>FRONTIER SIGNAL ATLAS · STAGE EDITION</span></div>    <div class="header-meta">      <span class="gate-badge">claims_allowed: false · draft_awaiting_meaning_review</span>      <span class="slide-num">2 / 8</span>    </div>  </header>  <div class="slide-body">    <h1 class="slide-title">Start From Zero: Why Large Groups Snap Suddenly</h1>        <ul class="slide-bullets"><li>Studying 1 isolated unit cannot predict what 1,600 connected units will do together.</li><li>Each unit adjusts slightly toward its neighbors while random noise pushes it away.</li><li>Below a sharp threshold, random noise wins and the group average stays near 0.</li><li>Crossing that threshold flips the group into sudden alignment or a shared timing lock.</li><li>The layout and shape of the system decide which steady states can exist.</li><li>Straight-line averages miss both where the jump happens and whether it can happen at all.</li></ul>          </div>  <footer class="slide-footer">    <span>Source: docs/stage/topic-05-collective_dynamics_and_phase_transitions.md</span>    <span class="pin-badge">3 SHA-256 evidence pins</span>  </footer></section><section class="slide" data-index="2" data-notes="Dimension decides whether sudden order is even possible. On a 1D line, one broken link splits the chain, so lasting order never survives positive noise. On a 2D grid of 40 by 40 switches, alignment snaps sharply around 2.269 as grid size grows.">  <header class="slide-header">    <div class="brand"><svg width="26" height="26" viewBox="0 0 28 28" fill="none" aria-hidden="true"><polygon points="14,2 25,8.5 25,19.5 14,26 3,19.5 3,8.5" stroke="#0EA5E9" stroke-width="1.6" fill="#0F172A"/><polygon points="14,6 21,10 14,14 7,10" fill="#0EA5E9" fill-opacity="0.35"/><polygon points="7,10 14,14 14,22 7,18" fill="#10B981" fill-opacity="0.28"/><polygon points="21,10 14,14 14,22 21,18" fill="#0EA5E9" fill-opacity="0.18"/></svg><span>FRONTIER SIGNAL ATLAS · STAGE EDITION</span></div>    <div class="header-meta">      <span class="gate-badge">claims_allowed: false · draft_awaiting_meaning_review</span>      <span class="slide-num">3 / 8</span>    </div>  </header>  <div class="slide-body">    <h1 class="slide-title">1. Critical Thresholds, Grokking &amp; Emergent Order in Large Systems</h1>        <ul class="slide-bullets"><li><strong>Problem:</strong> A group of 1,600 switches stays random at noise 3.0, then snaps into global alignment near noise 2.269.</li><li><strong>What Changes:</strong> Track how neighbors align on real 2D grids (40 by 40 and up) instead of guessing with single-unit averages.</li><li><strong>Why It Works:</strong> Each 2D switch has 4 neighbors, so alignment snaps at noise <code>T_c = 2.269</code>, whereas simple averages wrongly predict 4.0.</li><li><strong>Hard Limit:</strong> <code>boundary_constraint</code> — On a 1D line, each switch has 2 neighbors; 1 random flip splits the chain, blocking order above noise 0.</li><li><strong>Disproof Test:</strong> Growing the grid past 40 by 40 fails to sharpen the drop near <code>T_c = 2.269</code>, or a 1D line stays aligned above noise 0.</li><li><strong>Evidence Pin:</strong> <code>lmu-physics-course-concepts-research :: analysis/deep/ising-phase-transition.json</code> · SHA-256 <code>ce913bbc587856c0c75c8664f8c01ed6dbc3f3d731326541c6c4d2d6a683088a</code> · Maturity: <code>emerging</code></li></ul>        <div class="visual-cue"><span class="cue-tag">2.5D VISUAL CUE</span><span>2.5D Isometric Cutaway — 40x40 Neighbor Switch Grid → Critical Noise Threshold Plane (2.269) → Sudden Global Alignment Slab.</span></div>  </div>  <footer class="slide-footer">    <span>Source: docs/stage/topic-05-collective_dynamics_and_phase_transitions.md</span>    <span class="pin-badge">3 SHA-256 evidence pins</span>  </footer></section><section class="slide" data-index="3" data-notes="Watching the same group signal creates a feedback loop once pull beats natural speed spread. With 100 servers, random timing leaves an alignment floor of 0.10. Crossing the threshold turns that 0.10 floor into a synchronized storm.">  <header class="slide-header">    <div class="brand"><svg width="26" height="26" viewBox="0 0 28 28" fill="none" aria-hidden="true"><polygon points="14,2 25,8.5 25,19.5 14,26 3,19.5 3,8.5" stroke="#0EA5E9" stroke-width="1.6" fill="#0F172A"/><polygon points="14,6 21,10 14,14 7,10" fill="#0EA5E9" fill-opacity="0.35"/><polygon points="7,10 14,14 14,22 7,18" fill="#10B981" fill-opacity="0.28"/><polygon points="21,10 14,14 14,22 21,18" fill="#0EA5E9" fill-opacity="0.18"/></svg><span>FRONTIER SIGNAL ATLAS · STAGE EDITION</span></div>    <div class="header-meta">      <span class="gate-badge">claims_allowed: false · draft_awaiting_meaning_review</span>      <span class="slide-num">4 / 8</span>    </div>  </header>  <div class="slide-body">    <h1 class="slide-title">2. Coupled Synchronization &amp; Systemic Cascades in Networks</h1>        <ul class="slide-bullets"><li><strong>Problem:</strong> 100 servers running checks between 58 and 62 times per minute can suddenly lock onto the exact same second.</li><li><strong>What Changes:</strong> Model each unit as a repeating clock pulled toward the group alignment score <code>r</code> with strength <code>K * r</code>.</li><li><strong>Why It Works:</strong> Once <code>K</code> passes <code>2 / (pi * g(0))</code>, 15 locked units lift <code>r</code> from 0.10 to 0.25, pulling more units into lockstep.</li><li><strong>Hard Limit:</strong> <code>feedback_or_delay</code> — Mutual feedback amplifies tiny alignments above the <code>1 / sqrt(100) = 0.10</code> random floor into a full cascade.</li><li><strong>Disproof Test:</strong> Raising <code>K</code> past <code>2 / (pi * g(0))</code> fails to lift <code>r</code> above <code>1 / sqrt(N)</code>, or <code>r</code> grows in a straight line from 0.</li><li><strong>Evidence Pin:</strong> <code>lmu-physics-course-concepts-research :: analysis/deep/kuramoto-synchronization.json</code> · SHA-256 <code>f6de47f1544241f68c2c22982406ed095cc94ca2b8be476515c2a4f41b791607</code> · Maturity: <code>inflecting</code></li></ul>        <div class="visual-cue"><span class="cue-tag">2.5D VISUAL CUE</span><span>2.5D Isometric Cutaway — 100 Independent Clocks → Coupling Threshold Gate → Self-Reinforcing Shared-Beat Loop.</span></div>  </div>  <footer class="slide-footer">    <span>Source: docs/stage/topic-05-collective_dynamics_and_phase_transitions.md</span>    <span class="pin-badge">3 SHA-256 evidence pins</span>  </footer></section><section class="slide" data-index="4" data-notes="Global shape sets hard existence rules independent of formula details. For example, moving (x, y) to (0.5*x + 0.2, 0.5*y) leaves (0.4, 0) fixed. Note the limit: proving a fixed point exists does not give a fast way to find it.">  <header class="slide-header">    <div class="brand"><svg width="26" height="26" viewBox="0 0 28 28" fill="none" aria-hidden="true"><polygon points="14,2 25,8.5 25,19.5 14,26 3,19.5 3,8.5" stroke="#0EA5E9" stroke-width="1.6" fill="#0F172A"/><polygon points="14,6 21,10 14,14 7,10" fill="#0EA5E9" fill-opacity="0.35"/><polygon points="7,10 14,14 14,22 7,18" fill="#10B981" fill-opacity="0.28"/><polygon points="21,10 14,14 14,22 21,18" fill="#0EA5E9" fill-opacity="0.18"/></svg><span>FRONTIER SIGNAL ATLAS · STAGE EDITION</span></div>    <div class="header-meta">      <span class="gate-badge">claims_allowed: false · draft_awaiting_meaning_review</span>      <span class="slide-num">5 / 8</span>    </div>  </header>  <div class="slide-body">    <h1 class="slide-title">3. Global Topological Obstructions &amp; Fixed-Point Guarantees</h1>        <ul class="slide-bullets"><li><strong>Problem:</strong> Can a smooth rule move every point inside a solid circle of radius 1 so zero points stay where they began?</li><li><strong>What Changes:</strong> Check the global shape of the region and whether the rule tears it, rather than tracing single update steps.</li><li><strong>Why It Works:</strong> Moving every point in <code>x<em>x + y</em>y &lt;= 1</code> without tearing forces an impossible collapse onto the rim, trapping at least 1 fixed point.</li><li><strong>Hard Limit:</strong> <code>boundary_constraint</code> — A solid circle traps 1 fixed point; punching a center hole (<code>0.2 &lt;= radius &lt;= 1</code>) lets a 10-degree turn move 100% of points.</li><li><strong>Disproof Test:</strong> A tear-free rule moves every point on a solid circle, or a 10-degree turn on a punched ring leaves a point fixed.</li><li><strong>Evidence Pin:</strong> <code>topology-geometry-course-concepts-research :: analysis/deep/brouwer-fixed-point.json</code> · SHA-256 <code>62b25d127535469ece9fbdfe91138938f857a454574ac541f697fb7fbaa4875c</code> · Maturity: <code>emerging</code></li></ul>        <div class="visual-cue"><span class="cue-tag">2.5D VISUAL CUE</span><span>2.5D Isometric Cutaway — Solid Hole-Free Circle With Trapped Fixed Point vs. Punched Ring Turning 10 Degrees.</span></div>  </div>  <footer class="slide-footer">    <span>Source: docs/stage/topic-05-collective_dynamics_and_phase_transitions.md</span>    <span class="pin-badge">3 SHA-256 evidence pins</span>  </footer></section><section class="slide" data-index="5" data-notes="Over the next three to five years, collective physics moves from academic chalkboards into live fleet telemetry. Measuring group alignment scores and testing multi-size thresholds prevents sudden lockstep outages.">  <header class="slide-header">    <div class="brand"><svg width="26" height="26" viewBox="0 0 28 28" fill="none" aria-hidden="true"><polygon points="14,2 25,8.5 25,19.5 14,26 3,19.5 3,8.5" stroke="#0EA5E9" stroke-width="1.6" fill="#0F172A"/><polygon points="14,6 21,10 14,14 7,10" fill="#0EA5E9" fill-opacity="0.35"/><polygon points="7,10 14,14 14,22 7,18" fill="#10B981" fill-opacity="0.28"/><polygon points="21,10 14,14 14,22 21,18" fill="#0EA5E9" fill-opacity="0.18"/></svg><span>FRONTIER SIGNAL ATLAS · STAGE EDITION</span></div>    <div class="header-meta">      <span class="gate-badge">claims_allowed: false · draft_awaiting_meaning_review</span>      <span class="slide-num">6 / 8</span>    </div>  </header>  <div class="slide-body">    <h1 class="slide-title">Next 3–5 Year Horizon: Where Collective Dynamics Is Headed</h1>        <ul class="slide-bullets"><li><strong>Early-Warning Fleet Monitors:</strong> Cloud operators track live group alignment score <code>r</code> above the <code>1 / sqrt(N)</code> random floor to catch retry storms before <code>100</code> servers lock onto <code>1</code> second.</li><li><strong>Threshold-Aware Scaling Tests:</strong> Training labs replace straight-line pilot forecasts with multi-size grid checks to separate real sudden jumps from grading-cutoff artifacts.</li><li><strong>Shape-Checked Protocol Design:</strong> Multi-agent clearinghouses test whether their rule space has holes or fixed points before deploying automated pricing updates.</li><li><strong>What Stalls:</strong> Predicting exact jump dates in open real-world markets where neighbor links shift daily, and finding fixed points fast in high-dimensional games.</li><li><strong>Settling Test:</strong> Inject random timing jitter or widen speed spread in a <code>100</code>-server fleet; if alignment score <code>r</code> drops back near <code>0.10</code>, mutual coupling was the cause.</li></ul>          </div>  <footer class="slide-footer">    <span>Source: docs/stage/topic-05-collective_dynamics_and_phase_transitions.md</span>    <span class="pin-badge">3 SHA-256 evidence pins</span>  </footer></section><section class="slide" data-index="6" data-notes="Operators do not buy phase-transition theory for its own sake. They buy protection against sudden six-figure outages caused by hundred-server lockstep cascades and unstable automated feedback loops.">  <header class="slide-header">    <div class="brand"><svg width="26" height="26" viewBox="0 0 28 28" fill="none" aria-hidden="true"><polygon points="14,2 25,8.5 25,19.5 14,26 3,19.5 3,8.5" stroke="#0EA5E9" stroke-width="1.6" fill="#0F172A"/><polygon points="14,6 21,10 14,14 7,10" fill="#0EA5E9" fill-opacity="0.35"/><polygon points="7,10 14,14 14,22 7,18" fill="#10B981" fill-opacity="0.28"/><polygon points="21,10 14,14 14,22 21,18" fill="#0EA5E9" fill-opacity="0.18"/></svg><span>FRONTIER SIGNAL ATLAS · STAGE EDITION</span></div>    <div class="header-meta">      <span class="gate-badge">claims_allowed: false · draft_awaiting_meaning_review</span>      <span class="slide-num">7 / 8</span>    </div>  </header>  <div class="slide-body">    <h1 class="slide-title">Commercial &amp; Product Opportunities</h1>        <ul class="slide-bullets"><li><strong>Who Pays:</strong> Large cloud infrastructure teams, power-grid operators, automated trading risk desks, and multi-agent platform operators.</li><li><strong>Plain Unit Economics:</strong> Suppose <code>1</code> synchronized retry storm knocks a payment cluster offline for <code>30</code> minutes at <code>$10,000</code> per minute (<code>$300,000</code> per incident). Automated jitter and alignment alarms costing <code>$50,000</code> per year prevent a single outage and pay back <code>6x</code>.</li><li><strong>Build vs. Buy:</strong> Basic random-delay timers are simple to build; durable value sits in real-time coupling detectors, multi-fleet cascade simulators, and boundary-checked controllers.</li><li><strong>Open vs. Proprietary Moats:</strong> Open physics equations are public; proprietary moats hold in cross-service incident telemetry, network-graph topology logs, and verified kill-switches.</li><li><strong>Concrete Product Wedges:</strong> Real-time fleet synchronization alarms, automated retry-storm circuit breakers, and pre-launch multi-agent stability stress testers.</li></ul>          </div>  <footer class="slide-footer">    <span>Source: docs/stage/topic-05-collective_dynamics_and_phase_transitions.md</span>    <span class="pin-badge">3 SHA-256 evidence pins</span>  </footer></section><section class="slide" data-index="7" data-notes="We close with the exact boundary of what the pinned math proves. Critical thresholds, coupled cascades, and shape rules set hard limits, while every claim remains gated at claims_allowed: false until human review. Thank you.">  <header class="slide-header">    <div class="brand"><svg width="26" height="26" viewBox="0 0 28 28" fill="none" aria-hidden="true"><polygon points="14,2 25,8.5 25,19.5 14,26 3,19.5 3,8.5" stroke="#0EA5E9" stroke-width="1.6" fill="#0F172A"/><polygon points="14,6 21,10 14,14 7,10" fill="#0EA5E9" fill-opacity="0.35"/><polygon points="7,10 14,14 14,22 7,18" fill="#10B981" fill-opacity="0.28"/><polygon points="21,10 14,14 14,22 21,18" fill="#0EA5E9" fill-opacity="0.18"/></svg><span>FRONTIER SIGNAL ATLAS · STAGE EDITION</span></div>    <div class="header-meta">      <span class="gate-badge">claims_allowed: false · draft_awaiting_meaning_review</span>      <span class="slide-num">8 / 8</span>    </div>  </header>  <div class="slide-body">    <h1 class="slide-title">What This Keynote Does Not Show</h1>        <ul class="slide-bullets"><li><strong>No Human-Approved Production Claims (<code>claims_allowed: false</code>):</strong> All 3 subtopics stay in <code>draft_awaiting_meaning_review</code> until human sign-off.</li><li><strong>No Proof That Every AI Jump Is a Phase Transition:</strong> Sharp jumps on test scores can also come from pass-fail grading cutoffs.</li><li><strong>No Fast Search Rule for Fixed Points:</strong> Shape theorems prove a fixed point exists without giving a fast way to compute it.</li><li><strong>Pinned Anchor Repositories:</strong> <code>lmu-physics-course-concepts-research</code> and <code>topology-geometry-course-concepts-research</code>.</li></ul>          </div>  <footer class="slide-footer">    <span>Source: docs/stage/topic-05-collective_dynamics_and_phase_transitions.md</span>    <span class="pin-badge">3 SHA-256 evidence pins</span>  </footer></section>
+    </div>
+    <aside class="notes-drawer" id="notesDrawer" aria-live="polite">
+      <div class="notes-label">Speaker Notes</div>
+      <div id="notesText"></div>
+    </aside>
+  </main>
+  <nav class="controls" aria-label="Slide navigation">
+    <button type="button" id="prevBtn">← Prev</button>
+    <span id="counter" style="font-family:ui-monospace,monospace;font-size:12px;color:#94A3B8;padding:0 6px;">1 / 8</span>
+    <button type="button" id="nextBtn">Next →</button>
+    <button type="button" id="notesBtn">Notes (N)</button>
+    <button type="button" onclick="window.print()">Print 16:9 PDF</button>
+  </nav>
+  <script>
+    (function() {
+      const slides = Array.from(document.querySelectorAll('.slide'));
+      const counter = document.getElementById('counter');
+      const fill = document.getElementById('progressFill');
+      const notesDrawer = document.getElementById('notesDrawer');
+      const notesText = document.getElementById('notesText');
+      let idx = 0;
+      let touchStartX = null;
+
+      function show(nextIdx) {
+        idx = Math.max(0, Math.min(slides.length - 1, nextIdx));
+        slides.forEach((s, i) => s.classList.toggle('active', i === idx));
+        counter.textContent = (idx + 1) + ' / ' + slides.length;
+        fill.style.width = (((idx + 1) / Math.max(1, slides.length)) * 100) + '%';
+        notesText.textContent = slides[idx]?.getAttribute('data-notes') || '';
+      }
+
+      document.getElementById('prevBtn').addEventListener('click', () => show(idx - 1));
+      document.getElementById('nextBtn').addEventListener('click', () => show(idx + 1));
+      document.getElementById('notesBtn').addEventListener('click', () => notesDrawer.classList.toggle('open'));
+
+      document.addEventListener('keydown', (e) => {
+        if (e.key === 'ArrowRight' || e.key === ' ') { e.preventDefault(); show(idx + 1); }
+        else if (e.key === 'ArrowLeft') { e.preventDefault(); show(idx - 1); }
+        else if (e.key === 'Home') { e.preventDefault(); show(0); }
+        else if (e.key === 'End') { e.preventDefault(); show(slides.length - 1); }
+        else if (e.key.toLowerCase() === 'n') { notesDrawer.classList.toggle('open'); }
+      });
+
+      const stage = document.getElementById('stage');
+      stage.addEventListener('touchstart', (e) => { touchStartX = e.changedTouches[0].clientX; }, { passive: true });
+      stage.addEventListener('touchend', (e) => {
+        if (touchStartX === null) return;
+        const dx = e.changedTouches[0].clientX - touchStartX;
+        if (Math.abs(dx) > 40) show(dx < 0 ? idx + 1 : idx - 1);
+        touchStartX = null;
+      }, { passive: true });
+
+      show(0);
+    })();
+  </script>
+</body>
+</html>

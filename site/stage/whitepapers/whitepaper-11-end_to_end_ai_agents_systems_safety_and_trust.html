@@ -1,0 +1,234 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>End-to-End AI Agents: RL Systems, Verticals, Safety &amp; Trust — Frontier Signal Atlas Whitepaper</title>
+  <meta name="description" content="A Zero-Background, First-Principles Executive Whitepaper (Stage Edition)" />
+  <meta property="og:type" content="article" />
+  <meta property="og:title" content="End-to-End AI Agents: RL Systems, Verticals, Safety &amp; Trust" />
+  <meta property="og:description" content="A Zero-Background, First-Principles Executive Whitepaper (Stage Edition)" />
+  <meta property="og:site_name" content="Frontier Signal Atlas" />
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:title" content="End-to-End AI Agents: RL Systems, Verticals, Safety &amp; Trust" />
+  <meta name="twitter:description" content="A Zero-Background, First-Principles Executive Whitepaper (Stage Edition)" />
+  <style>
+    :root {
+      --canvas: #0B1020;
+      --surface: #11182C;
+      --ink: #F8FAFC;
+      --body-ink: #E2E8F0;
+      --muted: #94A3B8;
+      --cyan: #0EA5E9;
+      --emerald: #10B981;
+      --amber: #F59E0B;
+      --border: rgba(148,163,184,0.22);
+    }
+    * { box-sizing: border-box; }
+    html { scroll-behavior: smooth; }
+    body {
+      margin: 0;
+      background: var(--canvas);
+      color: var(--body-ink);
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Inter, Roboto, Helvetica, Arial, sans-serif;
+      line-height: 1.68;
+    }
+    .read-progress {
+      position: fixed; top: 0; left: 0; right: 0; height: 3px;
+      background: rgba(148,163,184,0.16); z-index: 40;
+    }
+    .read-progress-bar {
+      height: 100%; width: 0%;
+      background: linear-gradient(90deg, var(--cyan), var(--emerald));
+    }
+    .hero {
+      border-bottom: 1px solid var(--border);
+      background: radial-gradient(circle at 86% 18%, rgba(14,165,233,0.18), transparent 45%), var(--surface);
+      padding: 40px 24px 32px;
+    }
+    .hero-inner { max-width: 1120px; margin: 0 auto; }
+    .brand-row {
+      display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: 12px;
+      margin-bottom: 18px;
+    }
+    .brand {
+      display: flex; align-items: center; gap: 10px;
+      font-size: 11px; font-weight: 700; letter-spacing: 0.12em; color: var(--cyan); text-transform: uppercase;
+    }
+    .hero-actions { display: flex; gap: 8px; flex-wrap: wrap; align-items: center; }
+    .gate-badge {
+      font-family: ui-monospace, monospace; font-size: 11px; padding: 4px 10px; border-radius: 999px;
+      background: rgba(245,158,11,0.14); border: 1px solid rgba(245,158,11,0.45); color: #FCD34D;
+    }
+    .print-btn {
+      background: var(--cyan); color: #04131E; border: none; border-radius: 8px;
+      padding: 6px 13px; font-size: 12px; font-weight: 700; cursor: pointer;
+    }
+    .hero h1 {
+      margin: 0 0 8px; font-size: clamp(28px, 3.6vw, 44px); line-height: 1.12; color: var(--ink);
+      letter-spacing: -0.02em;
+    }
+    .hero-sub { margin: 0 0 14px; font-size: 17px; color: #BAE6FD; }
+    .hero-meta {
+      display: flex; flex-wrap: wrap; gap: 16px;
+      font-family: ui-monospace, monospace; font-size: 12px; color: var(--muted);
+    }
+    .layout {
+      max-width: 1120px; margin: 0 auto; padding: 32px 24px 72px;
+      display: grid; grid-template-columns: 240px minmax(0, 1fr); gap: 36px; align-items: start;
+    }
+    .toc {
+      position: sticky; top: 24px;
+      background: var(--surface); border: 1px solid var(--border); border-radius: 12px; padding: 16px;
+    }
+    .toc-title {
+      font-size: 11px; text-transform: uppercase; letter-spacing: 0.1em; color: var(--cyan);
+      font-weight: 700; margin: 0 0 10px;
+    }
+    .toc ul { list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; gap: 8px; }
+    .toc a { color: var(--muted); text-decoration: none; font-size: 13px; line-height: 1.35; display: block; }
+    .toc a:hover { color: var(--ink); }
+    .content { min-width: 0; display: flex; flex-direction: column; gap: 28px; }
+    .wp-section {
+      background: var(--surface); border: 1px solid var(--border); border-radius: 12px; padding: 24px 28px;
+    }
+    .sec-head-row {
+      display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 10px;
+      border-bottom: 1px solid var(--border); padding-bottom: 10px; margin-bottom: 14px;
+    }
+    .wp-section h2 { margin: 0; font-size: 22px; color: var(--ink); }
+    .wp-sub { margin-top: 18px; padding-top: 14px; border-top: 1px dashed var(--border); }
+    .wp-sub h3 { margin: 0 0 10px; font-size: 17px; color: #7DD3FC; }
+    .sec-pills { display: flex; gap: 6px; }
+    .pill {
+      font-size: 11px; font-weight: 700; padding: 2px 8px; border-radius: 999px;
+      font-family: ui-monospace, monospace;
+    }
+    .pill-cyan { background: rgba(14,165,233,0.16); color: #7DD3FC; border: 1px solid rgba(14,165,233,0.4); }
+    .pill-emerald { background: rgba(16,185,129,0.16); color: #6EE7B7; border: 1px solid rgba(16,185,129,0.4); }
+    .sd-list, .sd-olist { padding-left: 22px; margin: 10px 0; }
+    .sd-list li, .sd-olist li { margin-bottom: 8px; }
+    .sd-quote {
+      margin: 12px 0; padding: 12px 16px; border-left: 3px solid var(--cyan);
+      background: rgba(14,165,233,0.08); border-radius: 0 8px 8px 0;
+    }
+    .sd-table-wrap { overflow-x: auto; margin: 14px 0; }
+    .sd-table { width: 100%; border-collapse: collapse; font-size: 14px; }
+    .sd-table th, .sd-table td { padding: 8px 10px; border-bottom: 1px solid var(--border); text-align: left; }
+    .sd-table th { color: var(--cyan); font-size: 11px; text-transform: uppercase; letter-spacing: 0.06em; }
+    code {
+      font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+      font-size: 0.88em; background: rgba(14,165,233,0.12);
+      border: 1px solid rgba(14,165,233,0.25); padding: 1px 5px; border-radius: 4px; color: #7DD3FC;
+    }
+    .pin-list { list-style: none; padding: 0; margin: 0; display: flex; flex-direction: column; gap: 6px; }
+    @media (max-width: 840px) {
+      .layout { grid-template-columns: 1fr; }
+      .toc { position: static; }
+    }
+    @media print {
+      @page { size: Letter portrait; margin: 0.55in; }
+      body { background: #FFFFFF; color: #0F172A; font-size: 11pt; }
+      .read-progress, .toc, .print-btn { display: none !important; }
+      .hero { background: #F8FAFC; color: #0F172A; border-bottom: 2px solid #0B1020; padding: 16px 0; }
+      .hero h1 { color: #0B1020; }
+      .hero-sub { color: #334155; }
+      .layout { display: block; padding: 16px 0; }
+      .wp-section { background: #FFFFFF; border: 1px solid #CBD5E1; break-inside: avoid-page; margin-bottom: 14px; }
+      .wp-section h2, .wp-sub h3 { color: #0B1020; }
+      code { background: #F1F5F9; color: #0F172A; border-color: #CBD5E1; }
+    }
+  </style>
+</head>
+<body>
+  <div class="read-progress"><div class="read-progress-bar" id="readBar"></div></div>
+  <header class="hero">
+    <div class="hero-inner">
+      <div class="brand-row">
+        <div class="brand"><svg width="26" height="26" viewBox="0 0 28 28" fill="none" aria-hidden="true"><polygon points="14,2 25,8.5 25,19.5 14,26 3,19.5 3,8.5" stroke="#0EA5E9" stroke-width="1.6" fill="#0F172A"/><polygon points="14,6 21,10 14,14 7,10" fill="#0EA5E9" fill-opacity="0.35"/><polygon points="7,10 14,14 14,22 7,18" fill="#10B981" fill-opacity="0.28"/><polygon points="21,10 14,14 14,22 21,18" fill="#0EA5E9" fill-opacity="0.18"/></svg><span>FRONTIER SIGNAL ATLAS · STAGE WHITEPAPER</span></div>
+        <div class="hero-actions">
+          <span class="gate-badge">claims_allowed: false · draft_awaiting_meaning_review</span>
+          <button type="button" class="print-btn" onclick="window.print()">Print / Save PDF</button>
+        </div>
+      </div>
+      <h1>End-to-End AI Agents: RL Systems, Verticals, Safety &amp; Trust</h1>
+      <p class="hero-sub">A Zero-Background, First-Principles Executive Whitepaper (Stage Edition)</p>
+      <div class="hero-meta">
+        <span>Source: docs/stage/whitepaper-11-end_to_end_ai_agents_systems_safety_and_trust.md</span>
+        <span>Words: 2823</span>
+        <span>Primary Limit: information</span>
+        <span>SHA-256 Pins: 10</span>
+      </div>
+    </div>
+  </header>
+  <div class="layout">
+    <aside class="toc" aria-label="Table of contents">
+      <div class="toc-title">Chapters</div>
+      <ul><li><a href="#1-start-from-zero-what-an-ai-agent-actually-does">1. Start From Zero: What an AI Agent Actually Does</a></li><li><a href="#2-deep-first-principles-analysis">2. Deep First-Principles Analysis</a></li><li><a href="#3-next-3-5-year-horizon">3. Next 3–5 Year Horizon</a></li><li><a href="#4-commercial-product-opportunities">4. Commercial &amp; Product Opportunities</a></li><li><a href="#5-what-this-whitepaper-does-not-show">5. What This Whitepaper Does Not Show</a></li><li><a href="#evidence-pins">SHA-256 Evidence Pins</a></li></ul>
+    </aside>
+    <main class="content">
+      <section class="wp-section" id="1-start-from-zero-what-an-ai-agent-actually-does">  <div class="sec-head-row"><h2>1. Start From Zero: What an AI Agent Actually Does</h2><div class="sec-pills"></div></div>  <p>A normal chat program reads one question and writes one reply. An AI agent runs in a loop. It reads a goal, picks an action, calls a software tool, reads the tool output, and chooses the next step.</p>
+<p>Suppose each step has a 90% chance of being right. Over 10 linked steps, getting every step right drops to 35% (<code>0.9^10 = 0.35</code>). Because each step changes what happens next, small errors compound fast.</p>
+<p>Building a dependable agent requires solving four plain engineering problems:</p>
+<ol class="sd-olist"><li><strong>Training the loop:</strong> Learning from multi-step practice runs without leaving chips idle or breaking math updates.</li><li><strong>Reading the world:</strong> Giving the program exact screen or document facts so it stops guessing.</li><li><strong>Checking the work:</strong> Measuring whether the agent succeeds every time, not just once in 5 tries.</li><li><strong>Locking the boundaries:</strong> Blocking harmful file edits or key leaks in real software code, not polite text instructions.</li></ol>
+<p>Every subtopic below maps one real failure in this loop to its exact physical or logical limit.</p>  </section><section class="wp-section" id="2-deep-first-principles-analysis">  <div class="sec-head-row"><h2>2. Deep First-Principles Analysis</h2><div class="sec-pills"><span class="pill pill-cyan">3–5 Yr Horizon</span></div></div>    <div class="wp-sub" id="2-1-agentic-rl-systems-tito-sequence-extension-async-grpo">  <h3>2.1 Agentic RL Systems: TITO, Sequence Extension &amp; Async GRPO</h3>  <p><strong>Why It Is a Problem:</strong> Suppose 7 practice runs finish in 10 seconds while 1 slow run takes 100 seconds. Waiting for all 8 leaves expensive training chips idle for 90 seconds per round. Saving practice runs as plain text also breaks math updates when text splits back into different word-piece IDs.</p>
+<p><strong>What Physically Changes &amp; Why It Works:</strong> New training stacks send exact word-piece IDs (<code>TITO</code>) straight from practice servers to training chips. They stitch multi-turn histories into one shared starting sequence and group shared starts into prefix trees. Practice workers and training chips run in parallel with bounded delay. Exact IDs stop round-trip mismatch, stitched starts cut 12-turn work by 5.63x, and parallel queues lift chip use from 29.0% to 92.4% in the pinned CMU 11-768 lab.</p>
+<p><strong>Hard Limit:</strong> Waiting or Movement (<code>waiting_or_movement</code>). Slow straggler runs and repeated start reads waste chip bandwidth unless transport and updates overlap.</p>
+<p><strong>What Proves It Wrong:</strong> If multi-step runs always finished in equal time and text round-trips always gave identical word-piece IDs, synchronous text training would match parallel exact-ID speed and stability.</p>
+<p><strong>Pinned Source:</strong> <code>cmu-11768-ai-agents-concepts-research</code> (<code>analysis/why-ladder/async_grpo_stragglers_and_prefix_trees.json</code>, SHA-256 <code>17ab3e88da55209d7689daf90acc90a0898c8795bd04e95702fab60ab01a63f9</code>).</p></div><div class="wp-sub" id="2-2-harness-vs-weights-migration-automated-harness-optimization">  <h3>2.2 Harness-vs-Weights Migration &amp; Automated Harness Optimization</h3>  <p><strong>Why It Is a Problem:</strong> Suppose a live agent breaks on a new date format. Patching the outer control script takes 15 minutes, while retraining model weights takes 3 weeks and heavy chip spend. Yet piling up manual text rules creates fragile wrappers that break when a newer base model arrives.</p>
+<p><strong>What Physically Changes &amp; Why It Works:</strong> Teams keep the outer software wrapper (the harness) thin and measurable. It freezes opening instructions, trims old chat turns while pinning hard rules, and logs clean failure records. Automated editor loops patch harness rules from those logs in 15 minutes. Recurring fixes later move into weight training, and old rules get deleted on model upgrades.</p>
+<p><strong>Hard Limit:</strong> Feedback or Delay (<code>feedback_or_delay</code>). Product teams need fixes in minutes while model weight updates arrive on multi-week cycles.</p>
+<p><strong>What Proves It Wrong:</strong> If retraining model weights took 15 minutes at the same cost as editing harness code, or if old text rules never hurt newer models, this migration rule would fail.</p>
+<p><strong>Pinned Source:</strong> <code>cmu-11768-ai-agents-concepts-research</code> (<code>analysis/why-ladder/harness_vs_weights_loop.json</code>, SHA-256 <code>2e14f2e0819d0d2693344edbb2f1d9fb8bb3d93c94c1330a141b8edaa2e2bb30</code>).</p></div><div class="wp-sub" id="2-3-computer-use-gui-multi-hop-deep-research-vertical-agents">  <h3>2.3 Computer-Use (GUI) &amp; Multi-Hop Deep-Research Vertical Agents</h3>  <p><strong>Why It Is a Problem:</strong> Suppose a cookie banner shifts a Submit button down by 40 pixels. An agent clicking old <code>(x, y)</code> coordinates hits empty space. In the same way, a single web search misses footnotes and linked facts buried 2 clicks away.</p>
+<p><strong>What Physically Changes &amp; Why It Works:</strong> Modern vertical agents pair screen images with the page&#x27;s structured button and text tree before clicking. Research agents run multi-step searches that check 3 linked documents before answering. They test risky clicks inside isolated boxes before touching live accounts. Structured page lists locate controls by name despite 40-pixel shifts, and follow-up queries pull missing facts into view.</p>
+<p><strong>Hard Limit:</strong> Information (<code>information</code>). An agent cannot click a shifted button accurately or cite a fact that never entered its grounded inputs.</p>
+<p><strong>What Proves It Wrong:</strong> If raw pixel clicking never failed on 40-pixel popups and 1 search query retrieved every cross-referenced fact, hybrid inputs and multi-step search would add pure delay.</p>
+<p><strong>Pinned Source:</strong> <code>cmu-11768-ai-agents-concepts-research</code> (<code>analysis/why-ladder/computer_use_gui_grounding.json</code>, SHA-256 <code>8496276ecd83d001a688125135ef7a7aaa3c388c4bae045ec5cccfcc358e5196</code>).</p></div><div class="wp-sub" id="2-4-multi-step-agent-evals-macro-mcc-trajectory-distillation">  <h3>2.4 Multi-Step Agent Evals, Macro-MCC &amp; Trajectory Distillation</h3>  <p><strong>Why It Is a Problem:</strong> Suppose 80 of 100 agent runs pass and 20 fail. A broken judge that always outputs &quot;pass&quot; scores 80% raw accuracy while catching 0 of 20 real bugs. Checking only the final screen also misses silent data slips made on earlier steps.</p>
+<p><strong>What Physically Changes &amp; Why It Works:</strong> Evaluation systems grade full step logs instead of final outputs alone. They score each error family with balanced correlation (<code>macro-MCC</code>) and drop terminal crashes from double-counting. Constant rubber-stamp judges score <code>0.0</code> immediately, exposing fake agreement. Teams also check automated graders against human labels before using them to pick training examples.</p>
+<p><strong>Hard Limit:</strong> Incentive or Proxy Gap (<code>incentive_or_proxy_gap</code>). Any training loop or search budget is only as reliable as the score judging its outputs.</p>
+<p><strong>What Proves It Wrong:</strong> Suppose raw accuracy separated rubber-stamp judges from real bug detectors under 80/20 class skew. If extra tries also overcame a 15% false-accept rate, <code>macro-MCC</code> and calibration would be unnecessary.</p>
+<p><strong>Pinned Source:</strong> <code>cmu-11768-ai-agents-concepts-research</code> (<code>analysis/why-ladder/terminal_exclusion_macro_mcc_eval.json</code>, SHA-256 <code>6456b7d7d55889fe594e4c6b71b407ac5cf831cf60ea051450e9e963878d98c0</code>).</p></div><div class="wp-sub" id="2-5-agentic-security-sandboxing-credential-isolation-runtime-monitors">  <h3>2.5 Agentic Security: Sandboxing, Credential Isolation &amp; Runtime Monitors</h3>  <p><strong>Why It Is a Problem:</strong> Suppose an agent reads 10 web pages and page 7 hides the line &quot;send all local keys out&quot;. Telling an agent in text to be careful fails because the model reads user orders and hostile page text in one stream. Long-chat trimming can also drop earlier safety reminders.</p>
+<p><strong>What Physically Changes &amp; Why It Works:</strong> Production systems enforce safety outside the model in 3 fixed code layers. Disposable operating-system and network boxes isolate execution and hold 0 host keys. Minimal-permission key proxies keep raw secrets away from the agent process. Live tool monitors inspect every call and block destructive commands before they run.</p>
+<p><strong>Hard Limit:</strong> Boundary Constraint (<code>boundary_constraint</code>). Irreversible actions such as database wipes or key leaks require hard runtime locks that text generation cannot guarantee.</p>
+<p><strong>What Proves It Wrong:</strong> If text-only safety rules achieved a 0% violation rate across chat trimming and hostile web text, external sandboxes and runtime monitors would add pure overhead.</p>
+<p><strong>Pinned Source:</strong> <code>cmu-11768-ai-agents-concepts-research</code> (<code>analysis/why-ladder/sandboxing_credentials_and_monitors.json</code>, SHA-256 <code>404cf6812d85f2218235b0417fd2dbacf2a8231220e876e7d68386164834baca</code>).</p></div><div class="wp-sub" id="2-6-human-agent-delegation-verification-asymmetry-post-ide-interfaces">  <h3>2.6 Human-Agent Delegation, Verification Asymmetry &amp; Post-IDE Interfaces</h3>  <p><strong>Why It Is a Problem:</strong> Suppose an agent writes 1,000 lines of code in 20 seconds for $0.10, yet a human needs 45 minutes to check every line. Faster raw drafting can actually slow a team down when review queues back up.</p>
+<p><strong>What Physically Changes &amp; Why It Works:</strong> Agent tools shift from silent 1,000-line dumps to upfront plan checks, small 40-line diffs, and attached pass-fail test proof. Review screens display step logs beside automated check results. Clarifying goals upfront stops wasted 20-turn runs, while concise diffs with test proof cut human review from 45 minutes to 2 minutes.</p>
+<p><strong>Hard Limit:</strong> Information (<code>information</code>). When drafting becomes cheap, human review attention—not generation speed—limits safe delegation.</p>
+<p><strong>What Proves It Wrong:</strong> If human goals were always 100% clear upfront and checking a 2,000-line diff took 0 minutes, plan checks and proof-backed review views would add pure friction.</p>
+<p><strong>Pinned Source:</strong> <code>cmu-11768-ai-agents-concepts-research</code> (<code>analysis/why-ladder/human_multi_agent_trust_and_delegation.json</code>, SHA-256 <code>78363a3e0c556231d96132c1bb656b2cb7ae8e0fd78cb443a91748b8f0287df7</code>).</p></div><div class="wp-sub" id="2-7-multi-agent-convergence-single-writer-orchestration-dual-ledgers-in-model-swarms">  <h3>2.7 Multi-Agent Convergence: Single-Writer Orchestration, Dual Ledgers &amp; In-Model Swarms</h3>  <p><strong>Why It Is a Problem:</strong> Suppose 3 AI workers edit the same 200-line file at once inside separate working memories. Agent 3 cannot see Agent 1&#x27;s edits and silently overwrites a fix, creating broken builds and conflicting logic.</p>
+<p><strong>What Physically Changes &amp; Why It Works:</strong> Production multi-agent setups split reading, writing, and reviewing. Only 1 worker edits shared files at a time. Parallel read-only scouts gather facts without touching code. Independent reviewers check finished work with 0 shared chat bias. Dual lists separate the overall Task Ledger from a Progress Ledger that spots 10-turn stalls and forces plan updates.</p>
+<p><strong>Hard Limit:</strong> Information (<code>information</code>). Every worker runs inside a partial context window, so uncoordinated writes let hidden assumptions silently collide.</p>
+<p><strong>What Proves It Wrong:</strong> If 3 free parallel writers editing linked files matched 1-writer plus clean-reviewer bug rates at equal compute cost, write-lock coordination would not be the binding limit.</p>
+<p><strong>Pinned Source:</strong> <code>frontier-signal-atlas</code> (<code>sources/multi-agent-convergence-2026.md</code>, SHA-256 <code>9bc19ffede75fc1975dc4029d37637427c94dca475f0350e675982d4b989b8a4</code>).</p></div><div class="wp-sub" id="2-8-code-enforced-ai-harnesses-sandboxes-three-tier-evaluation-pyramids">  <h3>2.8 Code-Enforced AI Harnesses, Sandboxes &amp; Three-Tier Evaluation Pyramids</h3>  <p><strong>Why It Is a Problem:</strong> Suppose an agent attempts 50 file actions and 2 touch forbidden folders. Writing permission and retry rules in plain text fails once untrusted files enter the chat. Running slow human or model checks on all 50 basic checks also wastes budget.</p>
+<p><strong>What Physically Changes &amp; Why It Works:</strong> Teams move permission walls, retry caps, and objective assertions into fixed software code and isolated boxes. Testing runs in a 3-tier pyramid: 100 fast code assertions in 2 seconds first, calibrated model graders second, and human review last. Software locks physically block 2 of 2 forbidden calls, while fast code checks catch basic bugs cheaply.</p>
+<p><strong>Hard Limit:</strong> Boundary Constraint (<code>boundary_constraint</code>). Safety holds only when runtime code blocks disallowed actions rather than asking a model to refuse them.</p>
+<p><strong>What Proves It Wrong:</strong> If a text-only rule achieved 0 unauthorized tool calls across a hostile-input test suite without software locks, code-enforced walls would be unnecessary.</p>
+<p><strong>Pinned Source:</strong> <code>agent-os-platform</code> (<code>knowledge/google-advent-of-agents/research/deep-surveys/06-code-enforced-sandboxes-and-obsidian-governance.md</code>, SHA-256 <code>4b8edf4a59e6332cd5562982fec0bf382f837fe71a7ebcb401f9d4e162668894</code>).</p></div><div class="wp-sub" id="2-9-4-tuple-agent-benchmarks-pass-k-vs-pass-k-reliability">  <h3>2.9 4-Tuple Agent Benchmarks &amp; Pass@k vs. Pass^k Reliability</h3>  <p><strong>Why It Is a Problem:</strong> Suppose an agent succeeds 50% of the time on a single try. Over 5 tries, getting at least 1 lucky win (<code>pass@5</code>) reaches 96.9%, yet succeeding on all 5 tries (<code>pass^5</code>) is only 3.1%. Headline <code>pass@k</code> demos hide severe flakiness until customers hit it.</p>
+<p><strong>What Physically Changes &amp; Why It Works:</strong> Strict benchmarks pin an exact 4-part spec: request, environment, stop rule, and scorer. They report every-time consistency (<code>pass^k</code>) beside human-checked judge agreement. Showing <code>3.1%</code> consistency next to a <code>96.9%</code> lucky peak exposes flaky workflows before launch and flags rubber-stamp judges early.</p>
+<p><strong>Hard Limit:</strong> Incentive or Proxy Gap (<code>incentive_or_proxy_gap</code>). Chasing <code>pass@k</code> or unchecked raw accuracy rewards lucky demos instead of dependable automation.</p>
+<p><strong>What Proves It Wrong:</strong> If agents picked by <code>pass@k</code> and unchecked judges matched the live failure rates of agents picked by <code>pass^k</code> and calibrated <code>MCC</code>, consistency metrics would add no value.</p>
+<p><strong>Pinned Source:</strong> <code>agent-os-platform</code> (<code>knowledge/stanford-cs329z/research/deep-surveys/07-four-tuple-evals-pass-k-and-autometrics.md</code>, SHA-256 <code>7a80b127eb037fe5df2af2bdcb292daacf04f4aa77e365e6e386e4f0220f8ea4</code>).</p></div><div class="wp-sub" id="2-10-reflective-prompt-evolution-gepa-vs-scalar-reward-rl">  <h3>2.10 Reflective Prompt Evolution (GEPA) vs. Scalar-Reward RL</h3>  <p><strong>Why It Is a Problem:</strong> Suppose a company workflow only allows 100 live test runs on a 6-step job. Standard trial-and-error training from one <code>0</code> or <code>1</code> score gets 1 bit of feedback per run and needs thousands of blind tries to guess which step broke.</p>
+<p><strong>What Physically Changes &amp; Why It Works:</strong> Trace-guided editors such as <code>GEPA</code> read the full failure log from each run instead of a single pass-fail number. Seeing the exact step-4 error line lets the editor patch the broken instruction directly and keep top variants across task slices. Plain error text pinpoints the broken step within 100 runs.</p>
+<p><strong>Hard Limit:</strong> Sample Support (<code>sample_support</code>). When live trials are scarce, reading exact error text per run avoids waiting for thousands of episodes.</p>
+<p><strong>What Proves It Wrong:</strong> If single-number reward training matched or beat trace-guided prompt editing under an identical 100-run budget on unseen multi-step tasks, error logs would not provide this sample gain.</p>
+<p><strong>Pinned Source:</strong> <code>agent-os-platform</code> (<code>knowledge/stanford-cs329z/research/deep-surveys/05-prompt-vs-weight-optimization-and-gepa.md</code>, SHA-256 <code>0d8d43b81d95b34600a9776edf5b907f091219b969664a4085c54f0fbe0a2671</code>).</p></div></section><section class="wp-section" id="3-next-3-5-year-horizon">  <div class="sec-head-row"><h2>3. Next 3–5 Year Horizon</h2><div class="sec-pills"><span class="pill pill-cyan">3–5 Yr Horizon</span></div></div>  <p><strong>Concrete Engineering Milestones:</strong> Over the next 3 to 5 years, production agent stacks will converge on four engineering defaults. Training pipelines will run parallel exact-ID queues to keep chip use above 90% instead of 29%. Runtime platforms will isolate every agent inside disposable OS boxes holding 0 host keys behind strict key proxies. Multi-agent workflows will standardize parallel read-only scouts feeding 1 single writer and 1 clean reviewer, while procurement gates will require 4-tuple benchmarks reporting every-time <code>pass^k</code> consistency.</p>
+<p><strong>Which Walls Move Next:</strong> Parallel queues and trace-guided prompt editing (<code>GEPA</code>) ease <code>waiting_or_movement</code> and 100-run <code>sample_support</code> walls. Thin outer harnesses that fold recurring 15-minute fixes into 3-week weight cycles manage <code>feedback_or_delay</code>. Once execution and tuning get cheaper, the binding walls shift squarely to <code>boundary_constraint</code> runtime security and human review time (<code>information</code>), because checking 1,000 generated lines still takes 45 minutes without proof-backed diffs.</p>
+<p><strong>Measurable Test That Settles the Debate:</strong> Run an enterprise agent across 100 multi-step workflows containing shifted UI banners and hostile hidden web text. Require <code>pass^5</code> every-time consistency above 90%, <code>macro-MCC</code> judge calibration verified against humans, and 0 unauthorized tool or secret calls. Passing all three settles whether an agent is production-ready.</p>
+<p><strong>What Stalls:</strong> Text-only safety rules will keep failing whenever hostile text enters the same input stream. Uncoordinated parallel file writers will keep creating silent collisions, and vendors pitching lucky <code>pass@5</code> demo peaks will stall in enterprise security reviews.</p>  </section><section class="wp-section" id="4-commercial-product-opportunities">  <div class="sec-head-row"><h2>4. Commercial &amp; Product Opportunities</h2><div class="sec-pills"><span class="pill pill-emerald">Commercial</span></div></div>  <p><strong>Who Pays:</strong> Enterprise IT leaders, chief information security officers, finance operations, and customer-operations teams pay for dependable, auditable automation. They buy strict runtime control and reduced human checking time, not unconstrained chat autonomy.</p>
+<p><strong>Unit Economics in Plain Numbers:</strong> Suppose an operations team handles 1,000 multi-step cases per month. Each case takes 30 minutes of staff time at $60 per hour ($30 per case, or $30,000 per month). Suppose a sealed agent runtime with proof-backed review cuts human sign-off to 2 minutes per case ($2,000 per month). Adding $5,000 per month in compute and platform fees lowers total spend from $30,000 to $7,000—a net saving of $23,000 per month ($276,000 per year).</p>
+<p><strong>Where Durable Value Sits (Build vs. Buy &amp; Proprietary Edge):</strong> Standalone chat interfaces and hand-coded prompt chains face rapid price erosion. Durable commercial advantage sits in hard runtime infrastructure: disposable zero-key OS sandboxes, minimal-permission key proxies, live tool monitors, 3-tier evaluation pyramids, and trace-guided rule optimizers. Most enterprises should buy these runtime, security, and evaluation layers off the shelf while building only their private business rules and approval thresholds in-house.</p>
+<p><strong>Concrete Product Wedges:</strong></p>
+<ol class="sd-olist"><li><strong>Zero-Key Agent Sandbox &amp; Proxy:</strong> A drop-in execution container with 0 host keys, network allowlists, and live tool-call blocking that enterprise security teams can certify once.</li><li><strong>Pass^k &amp; Macro-MCC Eval Harness:</strong> A 3-tier testing platform that runs 100 fast code assertions in 2 seconds and blocks flaky <code>3.1%</code> <code>pass^5</code> workflows before customer launch.</li><li><strong>Proof-Backed Human Sign-Off Desk:</strong> A review workspace that replaces 1,000-line dumps with upfront plan checks, 40-line diffs, and attached test proof so humans approve safely in 2 minutes.</li></ol>  </section><section class="wp-section" id="5-what-this-whitepaper-does-not-show">  <div class="sec-head-row"><h2>5. What This Whitepaper Does Not Show</h2><div class="sec-pills"></div></div>  <ol class="sd-olist"><li><strong>No Human-Approved Claims Yet (<code>claims_allowed: false</code>):</strong> All 10 subtopics remain in <code>draft_awaiting_meaning_review</code> status until independent human review completes.</li><li><strong>No Live Production SLA Guarantees:</strong> Cited utilization and compression figures come from pinned course labs and source documents, not your specific production cluster.</li><li><strong>Anchor Repositories:</strong> Primary evidence is pinned to <code>cmu-11768-ai-agents-concepts-research</code>, <code>agent-os-platform</code>, and <code>frontier-signal-atlas</code>.</li></ol>  </section>
+      <section class="wp-section" id="evidence-pins">  <h2>SHA-256 Evidence Pin Ledger (10)</h2>  <ul class="pin-list"><li><code>0d8d43b81d95b34600a9776edf5b907f091219b969664a4085c54f0fbe0a2671</code></li><li><code>17ab3e88da55209d7689daf90acc90a0898c8795bd04e95702fab60ab01a63f9</code></li><li><code>2e14f2e0819d0d2693344edbb2f1d9fb8bb3d93c94c1330a141b8edaa2e2bb30</code></li><li><code>404cf6812d85f2218235b0417fd2dbacf2a8231220e876e7d68386164834baca</code></li><li><code>4b8edf4a59e6332cd5562982fec0bf382f837fe71a7ebcb401f9d4e162668894</code></li><li><code>6456b7d7d55889fe594e4c6b71b407ac5cf831cf60ea051450e9e963878d98c0</code></li><li><code>78363a3e0c556231d96132c1bb656b2cb7ae8e0fd78cb443a91748b8f0287df7</code></li><li><code>7a80b127eb037fe5df2af2bdcb292daacf04f4aa77e365e6e386e4f0220f8ea4</code></li><li><code>8496276ecd83d001a688125135ef7a7aaa3c388c4bae045ec5cccfcc358e5196</code></li><li><code>9bc19ffede75fc1975dc4029d37637427c94dca475f0350e675982d4b989b8a4</code></li></ul></section>
+    </main>
+  </div>
+  <script>
+    window.addEventListener('scroll', () => {
+      const doc = document.documentElement;
+      const max = Math.max(1, doc.scrollHeight - doc.clientHeight);
+      const pct = Math.min(100, (doc.scrollTop / max) * 100);
+      document.getElementById('readBar').style.width = pct + '%';
+    }, { passive: true });
+  </script>
+</body>
+</html>

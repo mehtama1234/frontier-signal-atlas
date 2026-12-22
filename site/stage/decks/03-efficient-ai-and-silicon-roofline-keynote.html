@@ -1,0 +1,337 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Why Fast AI Chips Sit Empty — Frontier Signal Atlas</title>
+  <meta name="description" content="Hardware First Principles &amp; The Five Real Fixes" />
+  <meta property="og:type" content="article" />
+  <meta property="og:title" content="Why Fast AI Chips Sit Empty" />
+  <meta property="og:description" content="Hardware First Principles &amp; The Five Real Fixes" />
+  <meta property="og:site_name" content="Frontier Signal Atlas" />
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:title" content="Why Fast AI Chips Sit Empty" />
+  <meta name="twitter:description" content="Hardware First Principles &amp; The Five Real Fixes" />
+  <style>
+    :root {
+      --canvas: #0B1020;
+      --surface: #11182C;
+      --surface-alt: #162038;
+      --ink: #F8FAFC;
+      --muted: #94A3B8;
+      --cyan: #0EA5E9;
+      --emerald: #10B981;
+      --amber: #F59E0B;
+      --border: rgba(148, 163, 184, 0.22);
+    }
+    * { box-sizing: border-box; }
+    html, body {
+      margin: 0; padding: 0;
+      background: #060914;
+      color: var(--ink);
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Inter, Roboto, Helvetica, Arial, sans-serif;
+      height: 100%;
+    }
+    .deck-shell {
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      padding: 20px 24px 72px;
+      gap: 14px;
+    }
+    .stage-wrap {
+      width: min(1240px, 96vw);
+      aspect-ratio: 16 / 9;
+      position: relative;
+      border-radius: 14px;
+      overflow: hidden;
+      border: 1px solid var(--border);
+      box-shadow: 0 28px 64px rgba(0,0,0,0.55);
+      background: var(--canvas);
+    }
+    .slide {
+      display: none;
+      width: 100%;
+      height: 100%;
+      padding: 28px 44px 22px;
+      background: radial-gradient(circle at 88% 12%, rgba(14,165,233,0.14), transparent 45%), var(--canvas);
+      flex-direction: column;
+      justify-content: space-between;
+    }
+    .slide.active { display: flex; }
+    .slide.slide-cover {
+      background: radial-gradient(circle at 85% 20%, rgba(14,165,233,0.22), transparent 48%),
+                  radial-gradient(circle at 15% 85%, rgba(16,185,129,0.12), transparent 44%),
+                  var(--canvas);
+    }
+    .slide-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 12px;
+      padding-bottom: 12px;
+      border-bottom: 1px solid var(--border);
+    }
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      font-size: 11px;
+      font-weight: 700;
+      letter-spacing: 0.12em;
+      color: var(--cyan);
+      text-transform: uppercase;
+    }
+    .header-meta { display: flex; align-items: center; gap: 10px; }
+    .gate-badge {
+      font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+      font-size: 11px;
+      padding: 3px 9px;
+      border-radius: 999px;
+      background: rgba(245,158,11,0.14);
+      border: 1px solid rgba(245,158,11,0.45);
+      color: #FCD34D;
+    }
+    .slide-num {
+      font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+      font-size: 12px;
+      color: var(--muted);
+    }
+    .slide-body {
+      flex: 1;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      gap: 14px;
+      padding: 12px 0;
+      overflow: hidden;
+    }
+    .slide-title {
+      margin: 0;
+      font-size: clamp(24px, 2.8vw, 38px);
+      line-height: 1.15;
+      letter-spacing: -0.02em;
+      color: var(--ink);
+    }
+    .slide-cover .slide-title {
+      font-size: clamp(30px, 3.6vw, 48px);
+    }
+    .slide-subtitle {
+      margin: 0;
+      font-size: clamp(15px, 1.5vw, 20px);
+      color: var(--cyan);
+      font-weight: 500;
+    }
+    .slide-bullets {
+      margin: 4px 0 0;
+      padding-left: 22px;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+      font-size: clamp(14px, 1.35vw, 18px);
+      line-height: 1.48;
+      color: #E2E8F0;
+    }
+    .slide-bullets li strong { color: var(--ink); }
+    .slide-bullets code, table code {
+      font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+      font-size: 0.88em;
+      background: rgba(14,165,233,0.12);
+      border: 1px solid rgba(14,165,233,0.28);
+      padding: 1px 5px;
+      border-radius: 4px;
+      color: #7DD3FC;
+    }
+    .table-wrap { overflow-x: auto; }
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 13px;
+    }
+    th, td {
+      padding: 7px 10px;
+      border-bottom: 1px solid var(--border);
+      text-align: left;
+    }
+    th {
+      color: var(--cyan);
+      font-size: 11px;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      background: rgba(14,165,233,0.08);
+    }
+    .visual-cue {
+      margin-top: 6px;
+      padding: 10px 14px;
+      border-radius: 8px;
+      background: rgba(16,185,129,0.10);
+      border: 1px solid rgba(16,185,129,0.35);
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      font-size: 13px;
+      color: #D1FAE5;
+    }
+    .cue-tag {
+      font-family: ui-monospace, monospace;
+      font-size: 10px;
+      font-weight: 700;
+      letter-spacing: 0.08em;
+      padding: 2px 7px;
+      border-radius: 4px;
+      background: rgba(16,185,129,0.22);
+      color: #34D399;
+      white-space: nowrap;
+    }
+    .slide-footer {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+      font-size: 11px;
+      color: var(--muted);
+      padding-top: 10px;
+      border-top: 1px solid var(--border);
+    }
+    .pin-badge { color: var(--emerald); }
+    .progress-track {
+      position: fixed;
+      top: 0; left: 0; right: 0;
+      height: 3px;
+      background: rgba(148,163,184,0.16);
+      z-index: 30;
+    }
+    .progress-fill {
+      height: 100%;
+      background: linear-gradient(90deg, var(--cyan), var(--emerald));
+      width: 0%;
+      transition: width 0.2s ease;
+    }
+    .controls {
+      position: fixed;
+      bottom: 14px;
+      left: 50%;
+      transform: translateX(-50%);
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      background: rgba(11,16,32,0.92);
+      border: 1px solid var(--border);
+      padding: 8px 14px;
+      border-radius: 999px;
+      backdrop-filter: blur(8px);
+      z-index: 30;
+    }
+    .controls button {
+      background: var(--surface-alt);
+      color: var(--ink);
+      border: 1px solid var(--border);
+      border-radius: 999px;
+      padding: 6px 13px;
+      font-size: 12px;
+      font-weight: 600;
+      cursor: pointer;
+    }
+    .controls button:hover { border-color: var(--cyan); color: #7DD3FC; }
+    .notes-drawer {
+      width: min(1240px, 96vw);
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 14px 18px;
+      font-size: 13.5px;
+      line-height: 1.55;
+      color: #CBD5E1;
+      display: none;
+    }
+    .notes-drawer.open { display: block; }
+    .notes-label {
+      font-family: ui-monospace, monospace;
+      font-size: 10px;
+      text-transform: uppercase;
+      letter-spacing: 0.1em;
+      color: var(--cyan);
+      margin-bottom: 4px;
+      font-weight: 700;
+    }
+    @media print {
+      @page { size: 13.333in 7.5in; margin: 0; }
+      html, body { background: var(--canvas) !important; -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+      .progress-track, .controls, .notes-drawer { display: none !important; }
+      .deck-shell { padding: 0; display: block; }
+      .stage-wrap { width: 13.333in; height: auto; aspect-ratio: auto; border: none; border-radius: 0; box-shadow: none; overflow: visible; }
+      .slide {
+        display: flex !important;
+        width: 13.333in;
+        height: 7.5in;
+        page-break-after: always;
+        break-after: page;
+      }
+      .slide:last-child { page-break-after: auto; break-after: auto; }
+    }
+  </style>
+</head>
+<body>
+  <div class="progress-track"><div class="progress-fill" id="progressFill"></div></div>
+  <main class="deck-shell">
+    <div class="stage-wrap" id="stage" data-slug="03-efficient-ai-and-silicon-roofline-keynote">
+      <section class="slide slide-cover active" data-index="0" data-notes="Welcome to the hardware systems track. Most people assume AI is slow because multiplying billions of numbers is hard. In reality, multiplying is the fast part. Today we trace what physically happens inside real silicon using basic arithmetic.">  <header class="slide-header">    <div class="brand"><svg width="26" height="26" viewBox="0 0 28 28" fill="none" aria-hidden="true"><polygon points="14,2 25,8.5 25,19.5 14,26 3,19.5 3,8.5" stroke="#0EA5E9" stroke-width="1.6" fill="#0F172A"/><polygon points="14,6 21,10 14,14 7,10" fill="#0EA5E9" fill-opacity="0.35"/><polygon points="7,10 14,14 14,22 7,18" fill="#10B981" fill-opacity="0.28"/><polygon points="21,10 14,14 14,22 21,18" fill="#0EA5E9" fill-opacity="0.18"/></svg><span>FRONTIER SIGNAL ATLAS · STAGE EDITION</span></div>    <div class="header-meta">      <span class="gate-badge">claims_allowed: false · draft_awaiting_meaning_review</span>      <span class="slide-num">1 / 12</span>    </div>  </header>  <div class="slide-body">    <h1 class="slide-title">Why Fast AI Chips Sit Empty</h1>    <p class="slide-subtitle">Hardware First Principles &amp; The Five Real Fixes</p>    <ul class="slide-bullets"><li>Grounded in MIT 6.5940 &amp; RooflineOS (<code>mit-65940-efficient-ai-concepts-research</code>)</li><li>Covers <strong>6</strong> pinned chips and <strong>5</strong> hardware families</li><li><strong>No analogies. No unexplained acronyms. No invented benchmarks.</strong></li><li><strong>Review Gate:</strong> <code>claims_allowed: false</code> | <code>execution_authorized: false</code></li></ul>          </div>  <footer class="slide-footer">    <span>Source: docs/stage/03-efficient-ai-and-silicon-roofline-keynote.md</span>    <span class="pin-badge">0 SHA-256 evidence pins</span>  </footer></section><section class="slide" data-index="1" data-notes="Keep this physical layout in mind for the entire talk. Memory bank, wires, fast calculator. Every single generated word forces a full 140 GB trip across the wires.">  <header class="slide-header">    <div class="brand"><svg width="26" height="26" viewBox="0 0 28 28" fill="none" aria-hidden="true"><polygon points="14,2 25,8.5 25,19.5 14,26 3,19.5 3,8.5" stroke="#0EA5E9" stroke-width="1.6" fill="#0F172A"/><polygon points="14,6 21,10 14,14 7,10" fill="#0EA5E9" fill-opacity="0.35"/><polygon points="7,10 14,14 14,22 7,18" fill="#10B981" fill-opacity="0.28"/><polygon points="21,10 14,14 14,22 21,18" fill="#0EA5E9" fill-opacity="0.18"/></svg><span>FRONTIER SIGNAL ATLAS · STAGE EDITION</span></div>    <div class="header-meta">      <span class="gate-badge">claims_allowed: false · draft_awaiting_meaning_review</span>      <span class="slide-num">2 / 12</span>    </div>  </header>  <div class="slide-body">    <h1 class="slide-title">What Physically Happens When AI Writes One Word</h1>        <ul class="slide-bullets"><li>An AI text program stores billions of fixed numbers.</li><li>A 70-billion-number program at 2 bytes per number holds <strong>140 GB</strong> in a large memory bank.</li><li>A fast calculator sits next to that memory bank, connected by wires.</li><li>Writing <strong>1</strong> word moves all <strong>140 GB</strong> across the wires, multiplies each number once, and picks one word.</li><li>Writing the next word repeats the entire <strong>140 GB</strong> wire trip from scratch.</li></ul>          </div>  <footer class="slide-footer">    <span>Source: docs/stage/03-efficient-ai-and-silicon-roofline-keynote.md</span>    <span class="pin-badge">0 SHA-256 evidence pins</span>  </footer></section><section class="slide" data-index="2" data-notes="These are deterministic catalog calculations from RooflineOS, not fabricated benchmarks. On H100, single-word writing uses 0.34 percent of peak math speed. On tiny Cortex-M7, math is tiny and the 256 KB working memory cap is the real wall.">  <header class="slide-header">    <div class="brand"><svg width="26" height="26" viewBox="0 0 28 28" fill="none" aria-hidden="true"><polygon points="14,2 25,8.5 25,19.5 14,26 3,19.5 3,8.5" stroke="#0EA5E9" stroke-width="1.6" fill="#0F172A"/><polygon points="14,6 21,10 14,14 7,10" fill="#0EA5E9" fill-opacity="0.35"/><polygon points="7,10 14,14 14,22 7,18" fill="#10B981" fill-opacity="0.28"/><polygon points="21,10 14,14 14,22 21,18" fill="#0EA5E9" fill-opacity="0.18"/></svg><span>FRONTIER SIGNAL ATLAS · STAGE EDITION</span></div>    <div class="header-meta">      <span class="gate-badge">claims_allowed: false · draft_awaiting_meaning_review</span>      <span class="slide-num">3 / 12</span>    </div>  </header>  <div class="slide-body">    <h1 class="slide-title">Real Catalog Numbers: Why the Calculator Sits Idle</h1>        <ul class="slide-bullets"><li>On <code>h100_sxm_80gb</code>, wires deliver <code>3.35</code> trillion bytes per second while math needs <code>295</code> operations per byte to stay full.</li><li>For 1 user, the calculator sits empty <strong>99.66%</strong> of the time; serving <strong>64</strong> users together reuses each wire trip <code>64x</code>.</li></ul>    <div class="table-wrap"><table><thead><tr><th>Chip</th><th>Peak Math (TFLOP/s)</th><th>Wire Speed (TB/s)</th><th>Balance Point (Ops/Byte)</th><th>Single-Word Use</th></tr></thead><tbody><tr><td>h100_sxm_80gb</td><td>989.0</td><td>3.35</td><td>295.22</td><td>0.34%</td></tr><tr><td>b200_192gb</td><td>2250.0</td><td>8.00</td><td>281.25</td><td>0.36%</td></tr><tr><td>rtx_5090_32gb</td><td>419.0</td><td>1.79</td><td>234.08</td><td>0.43%</td></tr><tr><td>apple_m4_max_128gb</td><td>54.0</td><td>0.546</td><td>98.90</td><td>1.01%</td></tr><tr><td>jetson_thor_128gb</td><td>250.0</td><td>0.273</td><td>915.75</td><td>0.11%</td></tr><tr><td>cortex_m7_256kb</td><td>0.0005</td><td>0.002</td><td>0.25</td><td>100.0%</td></tr></tbody></table></div>      </div>  <footer class="slide-footer">    <span>Source: docs/stage/03-efficient-ai-and-silicon-roofline-keynote.md</span>    <span class="pin-badge">0 SHA-256 evidence pins</span>  </footer></section><section class="slide" data-index="3" data-notes="Notice the cutoff rule. Guessing extra words speeds up low traffic because the calculator is idle. Once 24 users fill the H100 calculator, extra guesses only create a line and slow everyone down.">  <header class="slide-header">    <div class="brand"><svg width="26" height="26" viewBox="0 0 28 28" fill="none" aria-hidden="true"><polygon points="14,2 25,8.5 25,19.5 14,26 3,19.5 3,8.5" stroke="#0EA5E9" stroke-width="1.6" fill="#0F172A"/><polygon points="14,6 21,10 14,14 7,10" fill="#0EA5E9" fill-opacity="0.35"/><polygon points="7,10 14,14 14,22 7,18" fill="#10B981" fill-opacity="0.28"/><polygon points="21,10 14,14 14,22 21,18" fill="#0EA5E9" fill-opacity="0.18"/></svg><span>FRONTIER SIGNAL ATLAS · STAGE EDITION</span></div>    <div class="header-meta">      <span class="gate-badge">claims_allowed: false · draft_awaiting_meaning_review</span>      <span class="slide-num">4 / 12</span>    </div>  </header>  <div class="slide-body">    <h1 class="slide-title">Fix 1: Serving Live Users (ElasticServe)</h1>        <ul class="slide-bullets"><li><strong>Problem:</strong> Reserving <code>2,048</code> word slots for a <code>50</code>-word chat wastes <code>1,998</code> slots (<strong>97%</strong>); long prompts stall other users.</li><li><strong>Physical Fix 1:</strong> Split saved chat notes into small <code>16</code>-word blocks; a <code>50</code>-word chat uses <code>4</code> blocks (<code>64</code> slots), cutting waste to <code>14</code> slots.</li><li><strong>Physical Fix 2:</strong> Put long prompt reading and one-word writing on separate chip pools.</li><li><strong>Physical Fix 3:</strong> Guess extra words ahead only during low traffic; turn guessing off at <code>24</code> users on H100 (<code>28</code> on B200) before queues build.</li><li><strong>Hard Limit:</strong> <code>waiting_or_movement</code> and <code>feedback_or_delay</code>.</li></ul>          </div>  <footer class="slide-footer">    <span>Source: docs/stage/03-efficient-ai-and-silicon-roofline-keynote.md</span>    <span class="pin-badge">0 SHA-256 evidence pins</span>  </footer></section><section class="slide" data-index="4" data-notes="Cutting 16 binary digits to 4 cuts wire traffic by four. The entire game is protecting the rare giant numbers so they do not ruin the 16-step rounding grid for normal stored numbers.">  <header class="slide-header">    <div class="brand"><svg width="26" height="26" viewBox="0 0 28 28" fill="none" aria-hidden="true"><polygon points="14,2 25,8.5 25,19.5 14,26 3,19.5 3,8.5" stroke="#0EA5E9" stroke-width="1.6" fill="#0F172A"/><polygon points="14,6 21,10 14,14 7,10" fill="#0EA5E9" fill-opacity="0.35"/><polygon points="7,10 14,14 14,22 7,18" fill="#10B981" fill-opacity="0.28"/><polygon points="21,10 14,14 14,22 21,18" fill="#0EA5E9" fill-opacity="0.18"/></svg><span>FRONTIER SIGNAL ATLAS · STAGE EDITION</span></div>    <div class="header-meta">      <span class="gate-badge">claims_allowed: false · draft_awaiting_meaning_review</span>      <span class="slide-num">5 / 12</span>    </div>  </header>  <div class="slide-body">    <h1 class="slide-title">Fix 2: Shrinking Stored Numbers (BitSmith)</h1>        <ul class="slide-bullets"><li><strong>Problem:</strong> Normally each stored number uses 16 binary digits (<code>65,536</code> values); shrinking to 4 binary digits (<code>16</code> values, <code>0</code> to <code>15</code>) cuts wire data by <strong>4x</strong>.</li><li><strong>Why It Is Hard:</strong> Suppose 99 numbers sit in <code>0.01..0.50</code> and 1 spike hits <code>50.0</code>. Stretching <code>16</code> values across <code>0..50</code> makes steps <code>3.1</code> wide, rounding all 99 to <code>0</code>.</li><li><strong>Physical Fix 1:</strong> Use <code>(x / 10) <em> (w </em> 10) = x * w</code> to shrink <code>50.0</code> down to <code>5.0</code> before rounding (<code>SmoothQuant</code> / <code>AWQ</code>).</li><li><strong>Physical Fix 2:</strong> Move the worst spikes into a tiny 16-bit side list (<code>SVDQuant</code>) or scale every <code>16</code> numbers separately (<code>NVFP4</code>).</li><li><strong>Hard Limit:</strong> <code>information</code> and <code>waiting_or_movement</code>.</li></ul>          </div>  <footer class="slide-footer">    <span>Source: docs/stage/03-efficient-ai-and-silicon-roofline-keynote.md</span>    <span class="pin-badge">0 SHA-256 evidence pins</span>  </footer></section><section class="slide" data-index="5" data-notes="On a bare-metal microcontroller there is no swap disk. One byte over 256 KB is an instant crash. Slicing early image layers into 4x4 squares cuts peak working memory enough to fit.">  <header class="slide-header">    <div class="brand"><svg width="26" height="26" viewBox="0 0 28 28" fill="none" aria-hidden="true"><polygon points="14,2 25,8.5 25,19.5 14,26 3,19.5 3,8.5" stroke="#0EA5E9" stroke-width="1.6" fill="#0F172A"/><polygon points="14,6 21,10 14,14 7,10" fill="#0EA5E9" fill-opacity="0.35"/><polygon points="7,10 14,14 14,22 7,18" fill="#10B981" fill-opacity="0.28"/><polygon points="21,10 14,14 14,22 21,18" fill="#0EA5E9" fill-opacity="0.18"/></svg><span>FRONTIER SIGNAL ATLAS · STAGE EDITION</span></div>    <div class="header-meta">      <span class="gate-badge">claims_allowed: false · draft_awaiting_meaning_review</span>      <span class="slide-num">6 / 12</span>    </div>  </header>  <div class="slide-body">    <h1 class="slide-title">Fix 3: Tiny Edge &amp; Sensor Chips (TinyForge)</h1>        <ul class="slide-bullets"><li><strong>Problem:</strong> A sensor chip (<code>cortex_m7_256kb</code>) has <strong>1 MB</strong> storage, only <strong>256 KB</strong> working memory, and no backup disk.</li><li><strong>Why It Is Hard:</strong> One early <code>128 x 128</code> image layer with <code>16</code> channels needs <code>128 <em> 128 </em> 16 = 262,144</code> bytes and crashes at byte <code>256,001</code>.</li><li><strong>Physical Fix 1:</strong> Process early image layers in <code>4 x 4</code> pixel squares (<code>4 <em> 4 </em> 16 = 256</code> bytes at a time) instead of the whole image.</li><li><strong>Physical Fix 2:</strong> Compile fixed machine code that reuses the same small scratch memory in place.</li><li><strong>Hard Limit:</strong> <code>boundary_constraint</code>.</li></ul>          </div>  <footer class="slide-footer">    <span>Source: docs/stage/03-efficient-ai-and-silicon-roofline-keynote.md</span>    <span class="pin-badge">0 SHA-256 evidence pins</span>  </footer></section><section class="slide" data-index="6" data-notes="Placement follows wire speed. If you put frequent per-layer sums over 50 GB per second cross-server cables, every chip in the cluster sits idle waiting for network packets.">  <header class="slide-header">    <div class="brand"><svg width="26" height="26" viewBox="0 0 28 28" fill="none" aria-hidden="true"><polygon points="14,2 25,8.5 25,19.5 14,26 3,19.5 3,8.5" stroke="#0EA5E9" stroke-width="1.6" fill="#0F172A"/><polygon points="14,6 21,10 14,14 7,10" fill="#0EA5E9" fill-opacity="0.35"/><polygon points="7,10 14,14 14,22 7,18" fill="#10B981" fill-opacity="0.28"/><polygon points="21,10 14,14 14,22 21,18" fill="#0EA5E9" fill-opacity="0.18"/></svg><span>FRONTIER SIGNAL ATLAS · STAGE EDITION</span></div>    <div class="header-meta">      <span class="gate-badge">claims_allowed: false · draft_awaiting_meaning_review</span>      <span class="slide-num">7 / 12</span>    </div>  </header>  <div class="slide-body">    <h1 class="slide-title">Fix 4: Multi-Chip Training Clusters (ClusterCoPilot)</h1>        <ul class="slide-bullets"><li><strong>Problem:</strong> Training stores each fixed number, its step correction, and update history (~<code>16</code> bytes per number, or <code>16 GB</code> per billion numbers), overflowing one chip.</li><li><strong>Why It Is Hard:</strong> Wires inside one server (<code>900 GB/s</code> on H100, <code>1800 GB/s</code> on B200) run <strong>18x–36x faster</strong> than cables between servers (<code>50 GB/s</code>).</li><li><strong>Physical Fix 1:</strong> Keep frequent layer-by-layer sums strictly inside one server&#x27;s fast <code>900 GB/s</code> wires.</li><li><strong>Physical Fix 2:</strong> Send only slower stage handoffs and split update tables across <code>50 GB/s</code> inter-server cables.</li><li><strong>Hard Limit:</strong> <code>waiting_or_movement</code> and <code>boundary_constraint</code>.</li></ul>          </div>  <footer class="slide-footer">    <span>Source: docs/stage/03-efficient-ai-and-silicon-roofline-keynote.md</span>    <span class="pin-badge">0 SHA-256 evidence pins</span>  </footer></section><section class="slide" data-index="7" data-notes="Cutting piece count by 16x cuts quadratic pair checks by 256x because 16 times 16 equals 256. That is what lets high-resolution generation fit inside a 32 GB consumer GPU like the RTX 5090.">  <header class="slide-header">    <div class="brand"><svg width="26" height="26" viewBox="0 0 28 28" fill="none" aria-hidden="true"><polygon points="14,2 25,8.5 25,19.5 14,26 3,19.5 3,8.5" stroke="#0EA5E9" stroke-width="1.6" fill="#0F172A"/><polygon points="14,6 21,10 14,14 7,10" fill="#0EA5E9" fill-opacity="0.35"/><polygon points="7,10 14,14 14,22 7,18" fill="#10B981" fill-opacity="0.28"/><polygon points="21,10 14,14 14,22 21,18" fill="#0EA5E9" fill-opacity="0.18"/></svg><span>FRONTIER SIGNAL ATLAS · STAGE EDITION</span></div>    <div class="header-meta">      <span class="gate-badge">claims_allowed: false · draft_awaiting_meaning_review</span>      <span class="slide-num">8 / 12</span>    </div>  </header>  <div class="slide-body">    <h1 class="slide-title">Fix 5: Fast Image &amp; Video Generation (FastGen)</h1>        <ul class="slide-bullets"><li><strong>Problem:</strong> Comparing every piece of an image to every other piece grows as <code>N * N</code>; <code>4,096</code> pieces require <code>16,777,216</code> pair checks.</li><li><strong>Why It Is Hard:</strong> Simply shrinking resolution or dropping frames blurs sharp edges and creates video flicker.</li><li><strong>Physical Fix 1:</strong> Compress each frame <code>32x</code> instead of <code>8x</code> before running the generator, cutting <code>4,096</code> pieces down to <code>256</code> and pairs to <code>65,536</code> (<strong>256x</strong> fewer).</li><li><strong>Physical Fix 2:</strong> Replace all-pairs checks with linear-time or distance-decaying sparse checks.</li><li><strong>Hard Limit:</strong> <code>waiting_or_movement</code>.</li></ul>          </div>  <footer class="slide-footer">    <span>Source: docs/stage/03-efficient-ai-and-silicon-roofline-keynote.md</span>    <span class="pin-badge">0 SHA-256 evidence pins</span>  </footer></section><section class="slide" data-index="8" data-notes="Planning math is never allowed to silently modify production traffic. Every policy change snapshots first, probes wait time, rolls back automatically on breach, and routes drift to a human reviewer.">  <header class="slide-header">    <div class="brand"><svg width="26" height="26" viewBox="0 0 28 28" fill="none" aria-hidden="true"><polygon points="14,2 25,8.5 25,19.5 14,26 3,19.5 3,8.5" stroke="#0EA5E9" stroke-width="1.6" fill="#0F172A"/><polygon points="14,6 21,10 14,14 7,10" fill="#0EA5E9" fill-opacity="0.35"/><polygon points="7,10 14,14 14,22 7,18" fill="#10B981" fill-opacity="0.28"/><polygon points="21,10 14,14 14,22 21,18" fill="#0EA5E9" fill-opacity="0.18"/></svg><span>FRONTIER SIGNAL ATLAS · STAGE EDITION</span></div>    <div class="header-meta">      <span class="gate-badge">claims_allowed: false · draft_awaiting_meaning_review</span>      <span class="slide-num">9 / 12</span>    </div>  </header>  <div class="slide-body">    <h1 class="slide-title">Safety Before Actuation: Fail-Closed Preflight &amp; Rollback</h1>        <ul class="slide-bullets"><li><strong>Fail-Closed Preflight:</strong> Checks 7 governance gates before authorizing production execution; any missing gate returns <code>BLOCKED_FOR_PRODUCTION_ACCEPTANCE</code>.</li><li><strong>Governed Canary Rollout:</strong> Snapshots live serving state, applies candidate thresholds, and probes real wait time.</li><li><strong>Automatic Rollback:</strong> If wait time breaches the cap, RooflineOS immediately restores the prior policy and logs a SHA-256 receipt.</li><li><strong>Cross-Plane Loop:</strong> Atlas sends <code>?handoff_b64=</code> plans to RooflineOS; RooflineOS sends <code>?drift_b64=</code> breach proposals back to Atlas <code>/blind</code>.</li></ul>          </div>  <footer class="slide-footer">    <span>Source: docs/stage/03-efficient-ai-and-silicon-roofline-keynote.md</span>    <span class="pin-badge">0 SHA-256 evidence pins</span>  </footer></section><section class="slide" data-index="9" data-notes="Over the next three to five years, silicon gains come from wider memory wires, per-block four-bit number formats, and smarter placement across fast and slow cables. Faster raw math alone cannot lift single-user speed.">  <header class="slide-header">    <div class="brand"><svg width="26" height="26" viewBox="0 0 28 28" fill="none" aria-hidden="true"><polygon points="14,2 25,8.5 25,19.5 14,26 3,19.5 3,8.5" stroke="#0EA5E9" stroke-width="1.6" fill="#0F172A"/><polygon points="14,6 21,10 14,14 7,10" fill="#0EA5E9" fill-opacity="0.35"/><polygon points="7,10 14,14 14,22 7,18" fill="#10B981" fill-opacity="0.28"/><polygon points="21,10 14,14 14,22 21,18" fill="#0EA5E9" fill-opacity="0.18"/></svg><span>FRONTIER SIGNAL ATLAS · STAGE EDITION</span></div>    <div class="header-meta">      <span class="gate-badge">claims_allowed: false · draft_awaiting_meaning_review</span>      <span class="slide-num">10 / 12</span>    </div>  </header>  <div class="slide-body">    <h1 class="slide-title">Next 3–5 Year Horizon: Where Silicon &amp; Serving Are Headed</h1>        <ul class="slide-bullets"><li><strong>Wire Speed &amp; 4-Bit Native Chips:</strong> Memory wires jump from <code>3.35 TB/s</code> (<code>h100_sxm_80gb</code>) to <code>8.00 TB/s</code> (<code>b200_192gb</code>), pairing with native 4-bit scaling per <code>16</code> numbers.</li><li><strong>Inter-Server Links:</strong> Fast intra-server buses (<code>1,800 GB/s</code>) outpace cross-server cables (<code>50 GB/s</code>), forcing multi-chip placement compilers to become mandatory.</li><li><strong>Edge &amp; Sensor Silicon:</strong> Fixed-memory compilers push <code>256 KB</code> microcontrollers into <code>4 x 4</code> tiled vision and audio on battery power.</li><li><strong>What Stalls:</strong> Pure calculator speedups without matching wire width leave single-user word speed stuck near <code>0.34%</code> to <code>0.36%</code> chip use.</li><li><strong>Settling Test:</strong> Measure single-user words per second and 99th-percentile wait time at <code>24+</code> live users; flat speed under faster math proves wire saturation.</li></ul>          </div>  <footer class="slide-footer">    <span>Source: docs/stage/03-efficient-ai-and-silicon-roofline-keynote.md</span>    <span class="pin-badge">0 SHA-256 evidence pins</span>  </footer></section><section class="slide" data-index="10" data-notes="Hardware teams pay directly for measurable chip savings. Any tool that turns a 100-chip serving bill into a 35-chip serving bill with automated wait-time rollback pays for itself in weeks.">  <header class="slide-header">    <div class="brand"><svg width="26" height="26" viewBox="0 0 28 28" fill="none" aria-hidden="true"><polygon points="14,2 25,8.5 25,19.5 14,26 3,19.5 3,8.5" stroke="#0EA5E9" stroke-width="1.6" fill="#0F172A"/><polygon points="14,6 21,10 14,14 7,10" fill="#0EA5E9" fill-opacity="0.35"/><polygon points="7,10 14,14 14,22 7,18" fill="#10B981" fill-opacity="0.28"/><polygon points="21,10 14,14 14,22 21,18" fill="#0EA5E9" fill-opacity="0.18"/></svg><span>FRONTIER SIGNAL ATLAS · STAGE EDITION</span></div>    <div class="header-meta">      <span class="gate-badge">claims_allowed: false · draft_awaiting_meaning_review</span>      <span class="slide-num">11 / 12</span>    </div>  </header>  <div class="slide-body">    <h1 class="slide-title">Commercial &amp; Product Opportunities</h1>        <ul class="slide-bullets"><li><strong>Who Pays:</strong> Cloud serving fleets, private enterprise clusters, consumer GPU developers, and battery-powered industrial sensor makers.</li><li><strong>Plain Unit Economics:</strong> Suppose a <code>100</code>-chip cluster rents at <code>$3</code> per chip-hour (<code>$300</code> per hour, or <code>$216,000</code> per month). Cutting wire data <code>4x</code> and separating prompt pools can serve <code>3x</code> more users per chip, saving <code>$144,000</code> monthly.</li><li><strong>Build vs. Buy:</strong> Buying raw chips is table stakes; durable value sits in placement compilers, safe canary rollbacks, and outlier-protected 4-bit pipelines.</li><li><strong>Open vs. Proprietary Moats:</strong> Open chip specs are public; proprietary moats hold in cross-chip telemetry, verified preflight gates, and automated rollback logs.</li><li><strong>Concrete Product Wedges:</strong> Hardware-aware serving routers (<code>ElasticServe</code>), 4-bit conversion kits (<code>BitSmith</code>), <code>256 KB</code> edge compilers (<code>TinyForge</code>), and multi-server cluster planners (<code>ClusterCoPilot</code>).</li></ul>          </div>  <footer class="slide-footer">    <span>Source: docs/stage/03-efficient-ai-and-silicon-roofline-keynote.md</span>    <span class="pin-badge">0 SHA-256 evidence pins</span>  </footer></section><section class="slide" data-index="11" data-notes="Everything in software—the physics models, SQLite WAL ledger, security headers, Prometheus metrics, and live Chromium E2E—is verified. Live external silicon, identity, and human sign-off stay honestly marked HOLD until attached. Thank you.">  <header class="slide-header">    <div class="brand"><svg width="26" height="26" viewBox="0 0 28 28" fill="none" aria-hidden="true"><polygon points="14,2 25,8.5 25,19.5 14,26 3,19.5 3,8.5" stroke="#0EA5E9" stroke-width="1.6" fill="#0F172A"/><polygon points="14,6 21,10 14,14 7,10" fill="#0EA5E9" fill-opacity="0.35"/><polygon points="7,10 14,14 14,22 7,18" fill="#10B981" fill-opacity="0.28"/><polygon points="21,10 14,14 14,22 21,18" fill="#0EA5E9" fill-opacity="0.18"/></svg><span>FRONTIER SIGNAL ATLAS · STAGE EDITION</span></div>    <div class="header-meta">      <span class="gate-badge">claims_allowed: false · draft_awaiting_meaning_review</span>      <span class="slide-num">12 / 12</span>    </div>  </header>  <div class="slide-body">    <h1 class="slide-title">What This Hardware Keynote Does Not Show</h1>        <ul class="slide-bullets"><li><strong>No Live GPU Cluster Acceptance Yet (<code>claims_allowed: false</code>):</strong> All catalog math and canary rollouts are verified in local Zero-GPU rehearsal; live NVIDIA hardware calibration remains on <code>HOLD</code>.</li><li><strong>No Production OIDC Identity Provider Connected:</strong> External operator/reviewer sign-in remains on <code>HOLD</code> (ready via <code>verify_oidc_readiness.py</code>).</li><li><strong>No Auto-Promoted Claims:</strong> Only independent human review in <code>/blind</code> may flip <code>claims_allowed</code> to <code>true</code>.</li></ul>          </div>  <footer class="slide-footer">    <span>Source: docs/stage/03-efficient-ai-and-silicon-roofline-keynote.md</span>    <span class="pin-badge">0 SHA-256 evidence pins</span>  </footer></section>
+    </div>
+    <aside class="notes-drawer" id="notesDrawer" aria-live="polite">
+      <div class="notes-label">Speaker Notes</div>
+      <div id="notesText"></div>
+    </aside>
+  </main>
+  <nav class="controls" aria-label="Slide navigation">
+    <button type="button" id="prevBtn">← Prev</button>
+    <span id="counter" style="font-family:ui-monospace,monospace;font-size:12px;color:#94A3B8;padding:0 6px;">1 / 12</span>
+    <button type="button" id="nextBtn">Next →</button>
+    <button type="button" id="notesBtn">Notes (N)</button>
+    <button type="button" onclick="window.print()">Print 16:9 PDF</button>
+  </nav>
+  <script>
+    (function() {
+      const slides = Array.from(document.querySelectorAll('.slide'));
+      const counter = document.getElementById('counter');
+      const fill = document.getElementById('progressFill');
+      const notesDrawer = document.getElementById('notesDrawer');
+      const notesText = document.getElementById('notesText');
+      let idx = 0;
+      let touchStartX = null;
+
+      function show(nextIdx) {
+        idx = Math.max(0, Math.min(slides.length - 1, nextIdx));
+        slides.forEach((s, i) => s.classList.toggle('active', i === idx));
+        counter.textContent = (idx + 1) + ' / ' + slides.length;
+        fill.style.width = (((idx + 1) / Math.max(1, slides.length)) * 100) + '%';
+        notesText.textContent = slides[idx]?.getAttribute('data-notes') || '';
+      }
+
+      document.getElementById('prevBtn').addEventListener('click', () => show(idx - 1));
+      document.getElementById('nextBtn').addEventListener('click', () => show(idx + 1));
+      document.getElementById('notesBtn').addEventListener('click', () => notesDrawer.classList.toggle('open'));
+
+      document.addEventListener('keydown', (e) => {
+        if (e.key === 'ArrowRight' || e.key === ' ') { e.preventDefault(); show(idx + 1); }
+        else if (e.key === 'ArrowLeft') { e.preventDefault(); show(idx - 1); }
+        else if (e.key === 'Home') { e.preventDefault(); show(0); }
+        else if (e.key === 'End') { e.preventDefault(); show(slides.length - 1); }
+        else if (e.key.toLowerCase() === 'n') { notesDrawer.classList.toggle('open'); }
+      });
+
+      const stage = document.getElementById('stage');
+      stage.addEventListener('touchstart', (e) => { touchStartX = e.changedTouches[0].clientX; }, { passive: true });
+      stage.addEventListener('touchend', (e) => {
+        if (touchStartX === null) return;
+        const dx = e.changedTouches[0].clientX - touchStartX;
+        if (Math.abs(dx) > 40) show(dx < 0 ? idx + 1 : idx - 1);
+        touchStartX = null;
+      }, { passive: true });
+
+      show(0);
+    })();
+  </script>
+</body>
+</html>

@@ -10,10 +10,10 @@
 
 ## Three-Lens Triangulation (Academia · Industrial Lab · Industry)
 
-- **Academia Signal**: Formal analysis of autoregressive video generation isolates two coupled bottlenecks: exposure bias under teacher forcing (where feeding clean ground-truth prefixes during training leaves the model uncalibrated to its own noisy rollout errors) and multi-step ODE/SDE sampling latency, driving Diffusion Forcing, Self Forcing, Causal Forcing, MeanFlow, and distribution-matching distillation (DMD/Drifting).
-- **Industrial Lab Signal**: Interactive video world models such as Genie, GAIA-4, and Self-Forcing++ combine causal KV-cached chunk generation with few-step flow maps and rolling self-rollout supervision so generated worlds respond to user or robot actions in real time over long horizons.
-- **Industry Deployment Signal**: Simulation and gaming studios want sub-100 ms interactive frame generation that remains visually coherent for minutes, yet production rollouts still degrade in fine physics, memory persistence, and rare corner cases once the rollout exceeds the training horizon.
-- **Gap Diagnosis**: Self Forcing and few-step flow distillation narrow the training-test rollout gap and cut sampling latency by an order of magnitude, but distribution-matching teachers still bound physical accuracy to whatever short-horizon dynamics the teacher captured.
+- **Academia Signal**: Formal analysis of autoregressive video generation isolates two coupled bottlenecks: exposure bias under teacher forcing (where feeding clean ground-truth prefixes during training leaves the model uncalibrated to its own noisy step-by-step trial errors) and multi-step ODE/SDE sampling latency, driving Diffusion Forcing, Self Forcing, Causal Forcing, MeanFlow, and distribution-matching distillation (DMD/Drifting).
+- **Industrial Lab Signal**: Interactive video world models such as Genie, GAIA-4, and Self-Forcing++ combine causal KV-cached chunk generation with few-step flow maps and rolling self-step-by-step trial supervision so generated worlds respond to user or robot actions in real time over long horizons.
+- **Industry Deployment Signal**: Simulation and gaming studios want sub-100 ms interactive frame generation that remains visually coherent for minutes, yet production step-by-step trials still degrade in fine physics, memory persistence, and rare corner cases once the step-by-step trial exceeds the training horizon.
+- **Gap Diagnosis**: Self Forcing and few-step flow distillation narrow the training-test step-by-step trial gap and cut sampling latency by an order of magnitude, but distribution-matching teachers still bound physical accuracy to whatever short-horizon dynamics the teacher captured.
 
 ## 5-Rung Why-Ladder
 
@@ -21,7 +21,7 @@
 2. **Why it helps**: Exposing the model to its own imperfect past frames during training teaches it to correct small drift before errors compound, while collapsing dozens of iterative refinement steps into a handful of direct jumps cuts per-frame latency enough for live action feedback.
 3. **Why that matters** (`feedback_or_delay`): Interactive control cannot wait seconds per frame, and any tiny error left uncorrected compounds over consecutive generated frames until the imagined world dissolves into artifacts.
 4. **Simple picture**: Picture learning to balance a broomstick on your palm: studying still photos of a perfectly upright broom will not save you once it tilts, so you must practice catching your own wobbles in real time before the tilt runs away.
-5. **Disproof test**: If a video world model trained with Self Forcing and few-step flow distillation still drifts into unrecognizable frames at the exact same rollout step as a teacher-forced baseline of equal size, then exposure bias was not the main cause of rollout collapse.
+5. **Disproof test**: If a video world model trained with Self Forcing and few-step flow distillation still drifts into unrecognizable frames at the exact same step-by-step trial step as a teacher-forced baseline of equal size, then exposure bias was not the main cause of step-by-step trial collapse.
 
 ## MML 3-Layer Plain-Language Brief
 
@@ -31,7 +31,7 @@
 
 **Question & purpose**: Why do video simulators that look sharp for one second often melt into blurry chaos when you steer them live?
 
-**Plain answer**: Most video models practice by guessing the next frame from a spotless real past frame. When you steer them live, each new frame has to rely on the model's own slightly flawed last frame. Tiny mistakes stack up into runaway drift because the model never practiced recovering from its own flaws. Making the model practice on its own live rollouts teaches it to catch drift early. Cutting fifty slow polish steps down to a few fast jumps also removes the long wait between actions.
+**Plain answer**: Most video models practice by guessing the next frame from a spotless real past frame. When you steer them live, each new frame has to rely on the model's own slightly flawed last frame. Tiny mistakes stack up into runaway drift because the model never practiced recovering from its own flaws. Making the model practice on its own live step-by-step trials teaches it to catch drift early. Cutting fifty slow polish steps down to a few fast jumps also removes the long wait between actions.
 
 **What flips the answer**: Even a fast model that catches its own visual drift still fails if it has no memory of objects that left the screen ten seconds earlier.
 

@@ -12,12 +12,12 @@
   "claims_allowed": false,
   "three_lenses": {
     "academia_signal": "Statistical Rethinking (2026 Edition) demonstrates that throwing all available covariates into a model invents fake associations whenever a shared effect (collider) is conditioned on, and that hierarchical partial pooling cuts small-group MSE dramatically.",
-    "industrial_lab_signal": "Experimentation, evaluation, and clinical-AI labs adopt explicit causal DAGs before model fitting and multilevel shrinkage for multi-site / multi-benchmark evaluation slices.",
+    "industrial_lab_signal": "Experimentation, evaluation, and clinical-AI labs adopt explicit cause-and-effect maps before model fitting and multilevel shrinkage for multi-site / multi-benchmark evaluation slices.",
     "industry_signal": "Data-science and product-analytics teams repeatedly ship broken rankings and flawed A/B post-mortems by filtering on post-treatment outcomes (colliders) and overreacting to small-sample extreme stores or user cohorts.",
     "gap_diagnosis": "Standard ML pipelines treat feature selection purely as 'add every column that boosts correlation,' directly violating causal graph rules and causing severe bias on interventional decisions."
   },
   "why_ladder": {
-    "what_changed": "Causal-Bayesian modeling declares the arrow structure (DAG) before choosing control variables and fits hierarchical multilevel models to pool noisy small groups toward the learned population distribution.",
+    "what_changed": "Causal-Bayesian modeling declares the arrow structure (cause-and-effect map) before choosing control variables and fits hierarchical multilevel models to pool noisy small groups toward the learned population distribution.",
     "why_it_helps": "Keeping colliders out prevents manufactured selection bias, while partial pooling shrinks noisy small-group extremes without distorting large well-measured groups.",
     "why_that_matters": "Observational tables look identical for forks and colliders, and isolated small-group averages are dominated by random luck.",
     "fundamental_limit": "sample_support",

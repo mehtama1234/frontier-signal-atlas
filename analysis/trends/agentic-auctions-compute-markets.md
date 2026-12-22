@@ -20,7 +20,7 @@
 1. **What changed**: Auction designers decouple what a winner pays from the winner's own submitted bid—charging the runner-up's bid in a Vickrey rule rather than the winner's bid—or add quality scores and thresholds to govern allocation.
 2. **Why it helps**: In the single-item private-value setting, charging the runner-up's price means a bidder's own number decides only whether they win, not what they pay conditional on winning, removing the incentive to guess rivals' bids and shade below true value.
 3. **Why that matters** (`incentive_or_proxy_gap`): It directly addresses the incentive_or_proxy_gap between a bidder's private valuation and their reported bid, while proving that any change to the payment rule, value structure, or budget constraint reopens strategic shading.
-4. **Simple picture**: Imagine a sealed-bid bake sale where the highest bidder wins the cake but pays only what the second-highest bidder wrote down; lying low risks losing a cake you wanted at a bargain, and lying high risks paying more than the cake is worth to you.
+4. **Simple picture**: In a sealed-bid compute auction where the top bidder wins GPU time and pays the second-highest bid, bidding below true value risks losing needed capacity, while bidding above true value risks overpaying for the slot.
 5. **Disproof test**: If bidders share a common uncertain value (like an oil lease) or face tight multi-round budgets and quality multipliers, truthful bidding will fail by losing money to the winner's curse or exhausting budgets early, disproving the claim that second-price wording alone enforces honesty.
 
 ## MML 3-Layer Plain-Language Brief

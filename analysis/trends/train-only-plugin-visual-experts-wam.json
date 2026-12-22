@@ -1,0 +1,92 @@
+{
+  "id": "trend:train-only-plugin-visual-experts-wam",
+  "slug": "train-only-plugin-visual-experts-wam",
+  "theme_id": "physical_ai_control_and_world_models",
+  "title": "Train-Only Plug-in Visual Experts for Driving World-Action Models (DriveMoT)",
+  "maturity": "emerging",
+  "source_repo": "frontier-signal-atlas",
+  "source_path": "sources/drivemot-arXiv-2612.12541.md",
+  "source_sha256": "d2d2b278c03c4cbeed21575e42f2ddc61412e1179249f043b6c7a53dfd4a46bb",
+  "inspection_scope": "selected_sections_read",
+  "review_status": "draft_awaiting_meaning_review",
+  "claims_allowed": false,
+  "three_lenses": {
+    "academia_signal": "DriveMoT (arXiv:2612.12541, Dec 2026) pairs a Mixture-of-Transformers (MoT) driving World Action Model that jointly denoises future video latents and ego trajectories with a train-only plug-in visual expert supervised by a frozen teacher (DINOv3 features or metric depth), shaping future planning representations without the backbone ever reading the expert.",
+    "industrial_lab_signal": "On NAVSIM navhard, DriveMoT-DINO reaches 41.0 EPDMS (+7.6% above the strongest compared driving WAM), and scaling to 1,000 additional hours of driving videos without human annotations or trajectory supervision raises navhard EPDMS by +7.1% to 43.9 while omitting the visual expert at inference for zero added planning latency; the work also evaluates zero-shot planning on nuScenes, closed-loop HUGSIM driving, and steady reliability under visual corruptions.",
+    "industry_signal": "Autonomous driving teams face scarce labeled trajectory logs alongside strict onboard planning latency budgets, creating a sharp design split between train-only representation supervision (DriveMoT, which drops the visual expert at inference) and live inference-time geometric checks (such as ReCoSplat in online-render-and-compare-3d-kv-compression, which pays continuous closed-loop render-and-compare compute to correct unposed drift).",
+    "gap_diagnosis": "Train-only visual experts absorb semantic and depth priors into weights at zero test-time cost and scale with unlabeled driving video, but unlike inference-time geometric loops such as ReCoSplat (online-render-and-compare-3d-kv-compression), dropping the expert at inference leaves no live external geometric verifier when closed-loop driving encounters severe distribution shift or novel visual corruptions."
+  },
+  "why_ladder": {
+    "what_changed": "DriveMoT adds a plug-in visual expert alongside a Mixture-of-Transformers (MoT) driving World Action Model that jointly denoises future video latents and ego trajectories; the expert aligns future planning representations with a frozen DINOv3 or metric-depth teacher during training and is removed at inference because the backbone never reads it.",
+    "why_it_helps": "Supervising future planning tokens against frozen DINOv3 semantics or metric depth injects dense geometric and object structure directly into the MoT backbone weights, letting 1,000 additional hours of unlabeled driving video without trajectory labels lift NAVSIM navhard EPDMS from 41.0 to 43.9 (+7.1%) while keeping test-time planning latency unchanged because the visual expert is omitted at deployment.",
+    "why_that_matters": "It loosens the sample_support limit in driving World Action Models: labeled ego-trajectory demonstrations are costly to collect and cover only a narrow slice of road scenes, whereas train-only frozen-teacher supervision converts raw unlabeled driving video into structured future planning representations without paying an inference-time compute penalty.",
+    "fundamental_limit": "sample_support",
+    "simple_picture": "Extra visual prediction heads guide the robot network during training so it learns 3D object structure, then get removed at deployment so the robot reacts directly with zero extra delay.",
+    "disproof_test": "If removing the train-only plug-in visual expert while keeping the same MoT backbone and 1,000 additional hours of unlabeled driving video still raises NAVSIM navhard EPDMS from 41.0 to 43.9, or if zero-shot nuScenes and closed-loop HUGSIM planning fail to hold up under visual corruptions without keeping an inference-time geometric checker like ReCoSplat active, then train-only visual supervision is not the active mechanism."
+  },
+  "mml": {
+    "layer_1": {
+      "question_and_purpose": "How can a driving planner learn sharper road sense from raw video without adding extra delay on the road?",
+      "everyday_words": [
+        "coach",
+        "path",
+        "video",
+        "delay",
+        "habit"
+      ],
+      "layer_1_plain_answer": "A planner trained only on human driving logs runs out of labeled examples quickly. Watching raw road video gives far more scenes, yet predicting bare pixels does not teach which shapes and distances matter for a safe path. Adding a teacher network at test time slows the car down. Instead, a side coach checks the planner's future road picture during practice and shapes its internal habit. Because the planner never asks the coach for advice while driving, the coach stays home at test time with zero added delay.",
+      "answer_changing_condition": "This shortcut fails if the offline coach misses rare road hazards or if test scenes drift far from training video."
+    },
+    "layer_2": {
+      "familiar_situation": "A soccer goalkeeper trains with a video coach who freezes film to mark angles and spacing until the keeper reads plays by habit, then plays Sunday matches alone without pausing to consult the coach.",
+      "what_analogy_does_not_preserve": "A human player can still pause and reason explicitly during an unusual play, whereas omitting the plug-in visual expert at inference means the deployed MoT backbone relies strictly on baked-in weights and has no live geometric render-and-compare check like ReCoSplat to catch novel drift on the fly.",
+      "transfer": {
+        "prompt": "A warehouse robot planner has limited teleoperated trajectory logs, thousands of hours of unlabeled floor video, and a strict onboard latency cap that blocks running a heavy depth or vision foundation model during control. Compare using a train-only plug-in visual expert against an inference-time render-and-compare 3D loop (like ReCoSplat), and state when each design is needed.",
+        "rubric": {
+          "strong": "Uses a train-only plug-in visual expert supervised by a frozen visual or depth teacher so the control backbone absorbs geometric and semantic priors from unlabeled video with zero added inference latency (matching DriveMoT), and reserves inference-time render-and-compare geometric checks (like ReCoSplat) for regimes where live pose or map drift cannot be solved by baked-in weights alone.",
+          "partial": "Recommends distilling a frozen vision teacher into the planner to avoid test-time latency, but overlooks how unlabeled video scales sample support or when live inference-time geometric verification becomes necessary.",
+          "misconception": "Assumes the robot must either run the frozen vision teacher inside the live control loop or abandon unlabeled video because it lacks human trajectory labels."
+        }
+      }
+    },
+    "layer_3": {
+      "precise_terms": [
+        {
+          "term": "Mixture-of-Transformers (MoT) Driving WAM",
+          "plain_anchor": "A shared planner that imagines the next road scene and its own path together",
+          "role": "Jointly denoises future video latents and ego trajectories within a single driving World Action Model backbone."
+        },
+        {
+          "term": "Train-Only Plug-in Visual Expert",
+          "plain_anchor": "A side coach that shapes the planner's internal habit during practice and stays home at test time",
+          "role": "Explicitly supervises future planning representations using a frozen visual teacher (DINOv3 features or metric depth) during training while remaining unread by the backbone so it is omitted at inference with zero added planning latency."
+        },
+        {
+          "term": "Unlabeled Video Scaling",
+          "plain_anchor": "Learning sharper road habits from raw road video without human path labels",
+          "role": "Expands training with 1,000 additional hours of driving videos without human annotations or trajectory supervision, lifting NAVSIM navhard EPDMS by +7.1% from 41.0 to 43.9."
+        }
+      ],
+      "course_anchors": [
+        {
+          "repo": "upenn-cis6280-world-models-concepts-research",
+          "path": "analysis/why-ladder/l18-robotics-vla-world-action-models.json",
+          "why": "Covers World-Action Models (WAMs) that decouple or amortize visual world prediction against real-time control latency."
+        },
+        {
+          "repo": "stanford-aa203-optimal-learning-control-concepts-research",
+          "path": "analysis/lectures/15.md",
+          "why": "Grounds sample-support limits and covariate shift when imitation policies lack broad labeled state-action coverage."
+        },
+        {
+          "repo": "frontier-signal-atlas",
+          "path": "analysis/trends/online-render-and-compare-3d-kv-compression.json",
+          "why": "Contrasts DriveMoT's zero-latency train-only visual supervision with ReCoSplat's live inference-time render-and-compare geometric feedback loop."
+        }
+      ],
+      "evidence": {
+        "scope_limits": "All empirical numbers come strictly from DriveMoT (arXiv:2612.12541, Dec 2026): DriveMoT-DINO reaches 41.0 EPDMS on NAVSIM navhard (+7.6% above the strongest compared driving WAM), scaling to 1,000 additional hours of driving videos without human annotations or trajectory supervision raises navhard EPDMS by +7.1% to 43.9, and the visual expert is omitted at inference with zero added planning latency; the paper also evaluates zero-shot planning on nuScenes, closed-loop HUGSIM driving, and robustness under visual corruptions. Absolute hardware millisecond timings, exact nuScenes/HUGSIM numerical scores, and behavior beyond driving are not claimed here."
+      }
+    }
+  }
+}

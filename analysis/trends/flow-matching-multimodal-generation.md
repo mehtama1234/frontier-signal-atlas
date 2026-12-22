@@ -11,17 +11,17 @@
 ## Three-Lens Triangulation (Academia · Industrial Lab · Industry)
 
 - **Academia Signal**: Generative modeling theory unifies stochastic diffusion and continuous-time Flow Matching under Generator Matching, proving that straighter conditional velocity fields minimize ODE discretization error at low solver step counts while discrete diffusion extends iterative refinement to text tokens.
-- **Industrial Lab Signal**: Industrial media labs (Rectified Flow Transformers, Movie Gen, FlowMotion, MusFlow, MMaDA, Large Language Diffusion Models) are standardizing on latent-space rectified flow transformers and unified audio-video-text diffusion to cut inference steps and enable bidirectional editing.
-- **Industry Deployment Signal**: Creative studios, game pipelines, and robotics teams deploy latent flow models for fast image, audio, and motion synthesis, yet hit persistent production failures in long-horizon video physics, viewpoint consistency, and synchronized audio-visual causality.
-- **Gap Diagnosis**: Labs report sharp 4-to-8-step image and short-clip synthesis, while real-world production still stalls whenever latent autoencoder compression drops fine text/edges or multi-second physical and cross-modal temporal coherence drifts.
+- **Industrial Lab Signal**: Industrial media labs (Rectified Flow Transformers, Movie Gen, FlowMotion, MusFlow, MMaDA, Large Language Diffusion Models) are standardizing on compact internal-space rectified flow transformers and unified audio-video-text diffusion to cut inference steps and enable bidirectional editing.
+- **Industry Deployment Signal**: Creative studios, game pipelines, and robotics teams deploy compact internal flow models for fast image, audio, and motion synthesis, yet hit persistent production failures in long-horizon video physics, viewpoint consistency, and synchronized audio-visual causality.
+- **Gap Diagnosis**: Labs report sharp 4-to-8-step image and short-clip synthesis, while real-world production still stalls whenever compact internal autoencoder compression drops fine text/edges or multi-second physical and cross-modal temporal coherence drifts.
 
 ## 5-Rung Why-Ladder
 
-1. **What changed**: Replace curved multi-step stochastic pixel diffusion with latent-space Conditional Flow Matching / Rectified Flow velocity fields and iterative global refinement across continuous and discrete modalities.
-2. **Why it helps**: Working in a perceptually compressed latent space removes wasted capacity on invisible pixel noise, while straighter ODE velocity trajectories keep Euler step drift near zero so sharp samples emerge in far fewer sequential forward passes.
+1. **What changed**: Replace curved multi-step stochastic pixel diffusion with compact internal-space Conditional Flow Matching / Rectified Flow velocity fields and iterative global refinement across continuous and discrete modalities.
+2. **Why it helps**: Working in a perceptually compressed compact state space removes wasted capacity on invisible pixel noise, while straighter ODE velocity trajectories keep Euler step drift near zero so sharp samples emerge in far fewer sequential forward passes.
 3. **Why that matters** (`waiting_or_movement`): Removes the waiting_or_movement sequential-step latency wall that made early diffusion models too slow for interactive media, real-time motion, and multimodal generation.
 4. **Simple picture**: Steering down a straight highway lets you check the wheel every few miles, while winding down a tight mountain switchback forces tiny slow adjustments every few feet.
-5. **Disproof test**: If curved diffusion paths matched straight rectified flow endpoint fidelity at 4 Euler steps, or if raw pixel-space models matched latent flow speed and quality at equal compute, trajectory straightness and latent compression would not be the drivers.
+5. **Disproof test**: If curved diffusion paths matched straight rectified flow endpoint fidelity at 4 Euler steps, or if raw pixel-space models matched compact internal flow speed and quality at equal compute, trajectory straightness and compact internal compression would not be the drivers.
 
 ## MML 3-Layer Plain-Language Brief
 

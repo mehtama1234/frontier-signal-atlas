@@ -4,7 +4,13 @@ import math
 from datetime import datetime, timezone
 from uuid import uuid4
 
-from ..schemas.fabric import KL, ClusterPlanRequest, SpeculativeWorkload, Workload
+from ..schemas.fabric import (
+    KL,
+    ClusterPlanRequest,
+    PlanReviewContractRequest,
+    SpeculativeWorkload,
+    Workload,
+)
 from .fabric_budget_signing import sign_budget_digest
 from ..services.provenance import producer_revision
 
@@ -397,4 +403,195 @@ def plan_cluster(req: ClusterPlanRequest, include_candidate_scenarios: bool = Fa
             "signature": sign_budget_digest(budget_sha256),
         }
     return result
+
+
+def _json_num(value: float | int) -> int | float:
+    f = float(value)
+    return int(f) if f.is_integer() else f
+
+
+def _canonical_digest(value: dict) -> str:
+    raw = json.dumps(value, sort_keys=True, separators=(",", ":"), ensure_ascii=False)
+    return hashlib.sha256(raw.encode("utf-8")).hexdigest()
+
+
+def build_plan_review_contract(req: PlanReviewContractRequest, db) -> dict:
+    from ..routers.atlas import evidence_bundle
+
+    bundle = evidence_bundle(req.theme_id, db)
+    now = datetime.now(timezone.utc).isoformat()
+    rev = producer_revision()
+    roof = roofline(
+        Workload(
+            batch_size=req.batch_size,
+            seq_len=req.seq_len,
+            kv_compression=req.kv_compression,
+            precision=req.precision,
+            disaggregate=req.disaggregate,
+            eagle3_enabled=req.eagle3_enabled,
+        )
+    )
+    cluster = plan_cluster(
+        ClusterPlanRequest(
+            seq_len=req.seq_len,
+            batch_size=req.batch_size,
+            output_tokens=req.output_tokens,
+            ttft_sla_ms=req.ttft_sla_ms,
+            tpot_sla_ms=req.tpot_sla_ms,
+            rl_rollout_fraction=req.rl_rollout_fraction,
+            reward_noise=req.reward_noise,
+        )
+    )
+    mission = {
+        "contract_type": "MissionSpec",
+        "contract_version": "1.0.0",
+        "id": f"fabric:mission:{uuid4()}",
+        "created_at": now,
+        "producer": {
+            "system": "signal_desk",
+            "version": "1.0.0",
+            "repository": "https://github.com/mehtama1234/frontier-signal-atlas",
+            "revision": rev,
+        },
+        "title": f"Fabric serving plan review for {req.theme_id}",
+        "outcome": "Review simulated FabricOS serving policy and Pareto candidates before any human-authorized local simulation or benchmark.",
+        "decision_owner": "independent-plan-reviewer",
+        "workload": {
+            "family": "serving",
+            "profile": {
+                "profile_version": "rooflineos.serving.v1",
+                "modality": "llm",
+                "batch_size": req.batch_size,
+                "seq_len": req.seq_len,
+                "kv_compression": req.kv_compression,
+                "precision": req.precision,
+                "disaggregate": req.disaggregate,
+                "eagle3_enabled": req.eagle3_enabled,
+                "output_tokens": req.output_tokens,
+            },
+            "task_evaluation_ref": "eval-suite:agent-task-v1",
+        },
+        "constraints": [
+            {
+                "name": "ttft_ms",
+                "operator": "lte",
+                "value": _json_num(req.ttft_sla_ms),
+                "unit": "ms",
+                "hard_limit": True,
+            },
+            {
+                "name": "tpot_ms",
+                "operator": "lte",
+                "value": _json_num(req.tpot_sla_ms),
+                "unit": "ms",
+                "hard_limit": True,
+            },
+        ],
+        "evidence_bundle_refs": [bundle["id"]],
+        "risk_class": "analysis",
+    }
+
+    candidates = []
+    seen_ids: set[str] = set()
+    raw_candidates = [
+        {
+            "candidate_id": f"fabric-policy-{req.precision}-{req.kv_compression}-{'disagg' if req.disaggregate else 'colocated'}",
+            "precision": req.precision,
+            "kv_compression": req.kv_compression,
+            "disaggregate": req.disaggregate,
+            "eagle3_enabled": req.eagle3_enabled,
+            "ttft_ms": round(roof["ttft_ms"], 4),
+            "tpot_ms": round(roof["tpot_ms"], 4),
+            "tokens_per_sec": round(roof["tokens_per_sec"], 4),
+            "sla_met": roof["ttft_ms"] <= req.ttft_sla_ms and roof["tpot_ms"] <= req.tpot_sla_ms,
+        }
+    ]
+    for p in cluster["pareto_frontier"][:4]:
+        cid = f"pareto-{p['precision']}-{p['kv_compression']}-{'disagg' if p['disaggregate'] else 'colocated'}-{p['draft_model']}"
+        raw_candidates.append(
+            {
+                "candidate_id": cid,
+                "precision": p["precision"],
+                "kv_compression": p["kv_compression"],
+                "disaggregate": p["disaggregate"],
+                "eagle3_enabled": p["draft_model"] != "none",
+                "ttft_ms": p["ttft_ms"],
+                "tpot_ms": p["tpot_ms"],
+                "tokens_per_sec": p["tokens_per_sec"],
+                "sla_met": p["sla_met"],
+            }
+        )
+
+    for c in raw_candidates:
+        if c["candidate_id"] in seen_ids or len(candidates) >= 5:
+            continue
+        seen_ids.add(c["candidate_id"])
+        candidates.append(
+            {
+                "candidate_id": c["candidate_id"],
+                "components": [
+                    {
+                        "kind": "simulated_serving_plan",
+                        "precision": c["precision"],
+                        "kv_compression": c["kv_compression"],
+                        "disaggregate": c["disaggregate"],
+                        "eagle3_enabled": c["eagle3_enabled"],
+                        "simulated_feasible": bool(c["ttft_ms"] > 0 and c["tpot_ms"] > 0),
+                    }
+                ],
+                "assumptions": ["Simulated FabricOS physics kernel; no hardware was run."],
+                "metrics": [
+                    {
+                        "metric": "ttft_ms",
+                        "unit": "ms",
+                        "availability": "available",
+                        "value": c["ttft_ms"],
+                        "evidence_class": "simulated",
+                        "unavailable_reason": None,
+                    },
+                    {
+                        "metric": "tpot_ms",
+                        "unit": "ms",
+                        "availability": "available",
+                        "value": c["tpot_ms"],
+                        "evidence_class": "simulated",
+                        "unavailable_reason": None,
+                    },
+                ],
+                "verification_plan": [
+                    "Run independent Meaning Review and bounded local planner simulation before any measurement."
+                ],
+                "deployment_ref": None,
+            }
+        )
+
+    plan = {
+        "contract_type": "PlanBundle",
+        "contract_version": "1.0.0",
+        "id": f"fabric:plan:{uuid4()}",
+        "created_at": now,
+        "producer": {
+            "system": "rooflineos",
+            "version": "1.0.0",
+            "repository": "https://github.com/mehtama1234/frontier-signal-atlas",
+            "revision": rev,
+        },
+        "mission_ref": mission["id"],
+        "mission_sha256": _canonical_digest(mission),
+        "candidates": candidates,
+        "selected_candidate_id": None,
+        "approval_required": True,
+        "extensions": {
+            "rooflineos": {
+                "telemetry_mode": "simulated_physics_kernel",
+                "claims_allowed": False,
+                "evidence_bundle_sha256": {bundle["id"]: _canonical_digest(bundle)},
+            }
+        },
+    }
+    return {
+        "mission_spec": mission,
+        "evidence_bundles": [bundle],
+        "plan_bundle": plan,
+    }
 

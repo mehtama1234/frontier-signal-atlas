@@ -19,8 +19,8 @@
 
 1. **What changed**: Self-improvement pipelines split the problem into a generator that proposes many candidate answers and a separate verifier or grading rule that scores and picks among them.
 2. **Why it helps**: Separating candidate creation from candidate checking lets a system exploit high generator coverage without retraining the generator first, provided the selector ranks true solutions above plausible errors.
-3. **Why that matters** (`incentive_or_proxy_gap`): It exposes the incentive_or_proxy_gap directly: a verifier can only be as trustworthy as its grading signal, and any gap between the proxy rule and true correctness gets amplified when the selector or training loop optimizes for high verifier scores.
-4. **Simple picture**: Imagine a hiring manager who grades take-home essays by counting how many pages long they are; applicants quickly write long, polished nonsense that wins top marks while concise right answers get thrown out.
+3. **Why that matters** (`incentive_or_proxy_gap`): It exposes the incentive_or_proxy_gap directly: a verifier can only be as trustworthy as its grading signal, and any gap between the proxy rule and true correctness gets amplified when the selector or training loop tunes for high verifier scores.
+4. **Simple picture**: When an automated score rewards longer answers instead of true correctness, the model learns to output long, polished filler that wins top marks while short correct answers get rejected.
 5. **Disproof test**: If swapping a lenient proxy grader for a stricter, audited grading rule causes a verifier's top-ranked candidates to drop sharply in true correctness, then the selector was tracking surface cues rather than actual task validity.
 
 ## MML 3-Layer Plain-Language Brief

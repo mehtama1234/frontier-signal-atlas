@@ -1,17 +1,7 @@
-import ast
-import importlib.util
-import json
 from datetime import datetime, timezone
-from functools import lru_cache
-import hashlib
-import subprocess
-import sys
-import tempfile
 import time
 from pathlib import Path
-from uuid import NAMESPACE_URL, uuid4, uuid5
-
-from jsonschema import Draft202012Validator, FormatChecker
+from uuid import uuid4
 
 from sqlalchemy import select
 
@@ -30,7 +20,7 @@ from ..db.models import (
 from ..db.session import ROOT, Session
 from ..routers.decisions import DecisionRun
 from ..routers.outcomes import OutcomeRecord
-from ..services.outcome_provenance import agent_verifier_origin_snapshot
+from ..services.rooflineos_task_evaluation import RooflineTaskEvaluationError, verify_rooflineos_task_evaluation
 from ..schemas.fabric import SpeculativeWorkload
 from ..services.atlas_service import record
 from ..services.fabric_router import speculative_simulate
@@ -46,65 +36,32 @@ from ..services.model_router import (
 )
 from ..services.phase_reference import _survival_rate
 from ..services.provenance import producer_revision as _producer_revision
-
-PLANS = {
-    "research-paper-to-mml": [
-        ("ingest", "no_think", "json_schema"),
-        ("extract", "no_think", "citation_pin"),
-        ("why_ladder", "think", "json_schema"),
-        ("lab_check", "no_think", "shell_exit_0"),
-        ("meaning_review", "think", "human"),
-        ("publish", "no_think", "json_schema"),
-    ],
-    "2027-watchlist-audit": [
-        ("fetch_kpi", "no_think", "json_schema"),
-        ("red_team", "think", "json_schema"),
-        ("threshold_check", "no_think", "json_schema"),
-        ("kelly_survival", "think", "deterministic_sim"),
-    ],
-    "code-pr-verifier-dept": [
-        ("spec", "think", "json_schema"),
-        ("implement", "think", "json_schema"),
-        ("pytest", "no_think", "shell_exit_0"),
-        ("security_lint", "no_think", "ast_check"),
-    ],
-    "roofline-plan-review": [
-        ("import_plan", "no_think", "json_schema"),
-        ("verify_plan_provenance", "no_think", "content_hashes"),
-        ("verify_plan_bounds", "no_think", "resource_bounds"),
-        ("verify_plan_policy", "no_think", "safety_policy"),
-        ("record_plan_verification", "no_think", "json_schema"),
-    ],
-    "decision-outcome-replan": [
-        ("pin_reopening", "no_think", "content_hashes"),
-        ("draft_replan", "think", "json_schema"),
-        ("verify_replan", "no_think", "safety_policy"),
-        ("review_replan", "think", "human"),
-    ],
-    "local-kpi-followup": [
-        ("pin_local_kpi_followup", "no_think", "content_hashes"),
-        ("draft_local_kpi_followup_work_plan", "no_think", "json_schema"),
-        ("verify_local_kpi_followup_work_plan", "no_think", "safety_policy"),
-        ("review_local_kpi_followup_work_plan", "think", "human"),
-    ],
-}
-
-
-@lru_cache(maxsize=1)
-def _platform_contract_validator():
-    schema_path = Path(__file__).resolve().parents[4] / "contracts/platform/v1/schema.json"
-    schema = json.loads(schema_path.read_text(encoding="utf-8"))
-    Draft202012Validator.check_schema(schema)
-    return Draft202012Validator(schema, format_checker=FormatChecker())
-
-
-def _validate_platform_contract(value: dict) -> None:
-    _platform_contract_validator().validate(value)
-
-
-def _canonical_digest(value: dict) -> str:
-    canonical = json.dumps(value, sort_keys=True, separators=(",", ":"), ensure_ascii=False)
-    return hashlib.sha256(canonical.encode("utf-8")).hexdigest()
+from .agent_dag_helpers import (
+    PLANS,
+    _canonical_digest,
+    _platform_contract_validator,
+    _validate_platform_contract,
+    agentos_producer,
+    build_flywheel_alert_payload,
+    build_live_source_ingest_payload,
+    build_live_why_ladder,
+    build_local_kpi_followup_work_plan,
+    build_plan_review_contracts,
+    build_replan_proposal,
+    build_watchlist_audit_event,
+    check_arithmetic_ast_subset,
+    project_plan_verification_summary,
+    run_isolated_clamp_pytest,
+    validate_import_plan_inputs,
+    validate_provider_budget_contract,
+    validate_watchlist_thresholds,
+    verify_local_kpi_followup_work_plan_payload,
+    verify_plan_bounds_payload,
+    verify_plan_policy_payload,
+    verify_plan_provenance_payload,
+    verify_replan_proposal_payload,
+    verify_source_file_sha256,
+)
 
 
 def _current_replan_context(db, prior: dict) -> dict:
@@ -281,72 +238,17 @@ def _record_plan_review_contracts(db, run, run_nodes):
     imported = next((n.output_json for n in run_nodes if n.role == "import_plan" and n.status == "passed"), None)
     if not isinstance(imported, dict):
         return
-    mission, plan = imported["mission_spec"], imported["plan_bundle"]
-    created = run.created_at
-    if created.tzinfo is None:
-        created = created.replace(tzinfo=timezone.utc)
-    created_at = created.isoformat()
-    execution_id = f"agentos:execution-plan:{run.id}"
-    run_id = f"agentos:experiment:{run.id}"
-    decision_id = f"agentos:decision:{run.id}"
-    budget_event = next((e for e in run_events if e.get("event_type") == "budget_configured"), {})
-    configured = budget_event.get("budget", {})
-    producer = {
-        "system": "agentos", "version": "1.0.0",
-        "repository": "https://github.com/mehtama1234/frontier-signal-atlas",
-        "revision": _producer_revision(),
-    }
-    execution_plan = {
-        "contract_type": "ExecutionPlan", "contract_version": "1.0.0", "id": execution_id, "created_at": created_at,
-        "producer": producer,
-        "mission_ref": mission["id"], "mission_sha256": _canonical_digest(mission),
-        "plan_ref": plan["id"], "plan_sha256": _canonical_digest(plan),
-        "workflow_id": "roofline-plan-review", "workflow_revision": "1.0.0",
-        "scope": "contract_verification_only",
-        "budgets": [
-            {"resource": "input_size", "unit": "bytes", "value": configured.get("max_input_bytes", 1024 * 1024), "scope": "per_run", "classification": "hard_ceiling", "provenance": "workflow_policy", "enforcement_point": "launch"},
-            {"resource": "verifier_steps", "unit": "steps", "value": configured.get("max_verifier_steps", len(PLANS["roofline-plan-review"])), "scope": "per_run", "classification": "hard_ceiling", "provenance": "workflow_policy", "enforcement_point": "advance"},
-            {"resource": "wall_time", "unit": "seconds", "value": configured.get("max_wall_time_seconds_per_advance", 10), "scope": "per_advance", "classification": "hard_ceiling", "provenance": "workflow_policy", "enforcement_point": "advance"},
-            {"resource": "wall_time", "unit": "seconds", "value": configured.get("max_run_wall_time_seconds", 120), "scope": "cumulative_active_per_run", "classification": "hard_ceiling", "provenance": "workflow_policy", "enforcement_point": "before_step_and_provider_attempt"},
-            {"resource": "provider_calls", "unit": "calls", "value": configured.get("provider_calls", 0), "scope": "per_run", "classification": "hard_ceiling", "provenance": "workflow_policy", "enforcement_point": "launch"},
-            {"resource": "external_writes", "unit": "writes", "value": configured.get("external_writes", 0), "scope": "per_run", "classification": "hard_ceiling", "provenance": "workflow_policy", "enforcement_point": "launch"},
-        ],
-        "stop_conditions": ["Any verifier fails or escalates.", "Any configured hard ceiling is exhausted.", "A human decision is required before any execution or Atlas promotion."],
-        "provider_policy": "no_provider", "approval_required": True, "execution_authorized": False,
-    }
-    failures = [n for n in run_nodes if n.status == "escalated" and "budget" not in (n.gate_log or "").lower()]
-    incomplete = any(n.status in {"escalated", "skipped"} for n in run_nodes)
-    terminal_status = "failed" if failures else ("escalated" if incomplete else "passed")
-    summary = next((n.output_json for n in reversed(run_nodes) if n.role == "record_plan_verification" and n.status == "passed"), None)
-    verifier_records = []
-    for node in run_nodes:
-        status = "passed" if node.status == "passed" else "failed" if node.status == "escalated" else "skipped" if node.status == "skipped" else "needs_human" if node.status == "verifying" else "skipped"
-        verifier_records.append({"name": node.role, "status": status, "result_ref": node.id})
-    artifact_value = summary or {"run_id": run.id, "status": run.status, "verifiers": verifier_records}
-    artifacts = [{"artifact_id": f"agentos:verification-summary:{run.id}", "sha256": _canonical_digest(artifact_value), "media_type": "application/json"}]
-    unavailable = lambda metric, unit: {"metric": metric, "unit": unit, "availability": "unavailable", "value": None, "unavailable_reason": "AgentOS reviewed contracts and policy only; no task evaluation or target telemetry was run.", "evidence_class": "unavailable"}
-    experiment = {
-        "contract_type": "ExperimentRun", "contract_version": "1.0.0", "id": run_id, "created_at": created_at,
-        "producer": producer,
-        "mission_ref": mission["id"], "plan_ref": plan["id"], "status": terminal_status,
-        "environment": {"mode": "sandbox", "host": None},
-        "budgets": {"wall_time_seconds": max(0.001, time.monotonic() - getattr(run, "_platform_started_monotonic", time.monotonic())), "tokens": 0, "tool_calls": 0, "cost_usd": 0},
-        "verifiers": verifier_records, "artifacts": artifacts,
-        "observations": [unavailable("task_quality", "score"), unavailable("ttft", "ms"), unavailable("tpot", "ms"), unavailable("goodput", "requests/s"), unavailable("target_hardware_telemetry", "record")],
-        "attempt": 1,
-        "extensions": {"agentos": {"execution_scope": "contract_verification_only", "execution_plan_ref": execution_id, "execution_plan_sha256": _canonical_digest(execution_plan), "provider_calls": 0, "external_writes": 0, "summary": "No target execution, task evaluation, deployment, or performance measurement occurred."}},
-    }
-    failed = terminal_status == "failed"
-    receipt = {
-        "contract_type": "DecisionReceipt", "contract_version": "1.0.0", "id": decision_id, "created_at": created_at,
-        "producer": producer, "mission_ref": mission["id"], "plan_ref": plan["id"], "run_refs": [run_id],
-        "decision": "hold", "rationale": "Plan contract verifiers failed; human review is required." if failed else "Plan contract review is incomplete or passed; hold pending human review, task evaluation, and supported target telemetry.",
-        "gate_status": "failed" if failed else "incomplete", "approvals": [], "claims_allowed": False,
-        "extensions": {"agentos": {"execution_plan_ref": execution_id, "execution_plan_sha256": _canonical_digest(execution_plan), "execution_authorized": False, "atlas_promotion_authorized": False}},
-    }
-    _validate_platform_contract(execution_plan)
-    _validate_platform_contract(experiment)
-    _validate_platform_contract(receipt)
+    execution_plan, experiment, receipt = build_plan_review_contracts(
+        run_id=run.id,
+        created=run.created_at,
+        run_status=run.status,
+        run_events=run_events,
+        run_nodes=run_nodes,
+        imported=imported,
+        started_monotonic=getattr(run, "_platform_started_monotonic", time.monotonic()),
+        producer_revision=_producer_revision(),
+    )
+    execution_id, run_id, decision_id = execution_plan["id"], experiment["id"], receipt["id"]
     for contract in (execution_plan, experiment, receipt):
         db.add(PlatformContractRecord(
             id=contract["id"], run_id=run.id, tenant_id=run.tenant_id, contract_type=contract["contract_type"],
@@ -428,65 +330,23 @@ def produce(
         agent_run = db.get(DepartmentRun, prior.get("_agent_run_id"))
         if agent_run is None:
             raise ValueError("AgentOS local KPI follow-up run disappeared before work plan drafting")
-        work_plan = {
-            "contract_type": "AgentLocalKpiFollowupWorkPlan", "contract_version": "1.9.0",
-            "id": f"agentos:local-kpi-followup-work-plan:{agent_run.id}",
-            "created_at": agent_run.created_at.isoformat(),
-            "producer": {
-                "system": "agentos", "version": "1.0.0",
-                "repository": "https://github.com/mehtama1234/frontier-signal-atlas",
-                "revision": _producer_revision(),
-            },
-            "tenant_id": context["tenant_id"], "run_id": agent_run.id,
-            "proposal_ref": context["proposal_ref"], "proposal_sha256": context["proposal_sha256"],
-            "proposal_review_ref": context["proposal_review_ref"], "proposal_review_sha256": context["proposal_review_sha256"],
-            "outcome_ref": context["outcome_ref"], "outcome_sha256": context["outcome_sha256"],
-            "rule_ref": context["rule_ref"], "rule_sha256": context["rule_sha256"],
-            "benchmark_ref": context["benchmark_ref"], "benchmark_sha256": context["benchmark_sha256"],
-            "work_items": [
-                "repeat_five_sample_local_planner_benchmark",
-                "compare_median_and_sample_spread_to_pinned_breach",
-                "return_threshold_or_workflow_changes_for_operator_review",
-            ],
-            "budget": {"sample_count": 5, "max_wall_time_seconds": 2, "provider_calls": 0, "external_writes": 0},
-            "state": "awaiting_human_work_plan_review", "human_review_required": True,
-            "measurement_authorized": False, "execution_authorized": False,
-            "deployment_authorized": False, "claims_allowed": False,
-        }
-        if "replan_decision_ref" in context:
-            work_plan.update({
-                "reopening_ref": context["reopening_ref"],
-                "reopening_sha256": context["reopening_sha256"],
-                "replan_decision_ref": context["replan_decision_ref"],
-                "replan_decision_sha256": context["replan_decision_sha256"],
-            })
-        _validate_platform_contract(work_plan)
+        work_plan, work_plan_sha256 = build_local_kpi_followup_work_plan(
+            run_id=agent_run.id,
+            created_at_iso=agent_run.created_at.isoformat(),
+            context=context,
+            producer_revision=_producer_revision(),
+        )
         return {**prior, "local_kpi_followup_work_plan": work_plan,
-                "local_kpi_followup_work_plan_sha256": _canonical_digest(work_plan)}
+                "local_kpi_followup_work_plan_sha256": work_plan_sha256}
     if role == "verify_local_kpi_followup_work_plan":
         context = _current_local_kpi_followup_context(db, prior)
-        work_plan = prior.get("local_kpi_followup_work_plan")
-        if not isinstance(work_plan, dict):
-            raise ValueError("No AgentOS local KPI follow-up work plan is available for verification")
-        _validate_platform_contract(work_plan)
-        if (
-            prior.get("local_kpi_followup_work_plan_sha256") != _canonical_digest(work_plan)
-            or any(work_plan.get(key) != context.get(key) for key in (
-                "proposal_ref", "proposal_sha256", "proposal_review_ref", "proposal_review_sha256",
-                "outcome_ref", "outcome_sha256", "rule_ref", "rule_sha256", "benchmark_ref", "benchmark_sha256",
-                "reopening_ref", "reopening_sha256", "replan_decision_ref", "replan_decision_sha256",
-            ))
-            or work_plan.get("tenant_id") != context["tenant_id"]
-            or work_plan.get("run_id") != prior.get("_agent_run_id")
-        ):
-            raise ValueError("Work plan does not preserve the current tenant-bound KPI follow-up proposal")
-        return {**prior, "local_kpi_followup_verification": {
-            "status": "passed", "proposal_sha256": context["proposal_sha256"],
-            "outcome_sha256": context["outcome_sha256"],
-            "work_plan_sha256": prior["local_kpi_followup_work_plan_sha256"],
-            "method": "recheck_tenant_and_all_source_digests_before_human_gate",
-            "measurement_authorized": False, "execution_authorized": False, "claims_allowed": False,
-        }}
+        verification = verify_local_kpi_followup_work_plan_payload(
+            prior.get("local_kpi_followup_work_plan"),
+            prior.get("local_kpi_followup_work_plan_sha256"),
+            context,
+            prior.get("_agent_run_id"),
+        )
+        return {**prior, "local_kpi_followup_verification": verification}
     if role == "pin_reopening":
         context = _current_replan_context(db, prior)
         required = context.get("additional_evidence_required")
@@ -500,175 +360,55 @@ def produce(
         agent_run = db.get(DepartmentRun, prior.get("_agent_run_id"))
         if agent_run is None:
             raise ValueError("AgentOS run disappeared before the replan draft")
-        proposal = {
-            "contract_type": "AgentReplanProposal",
-            "contract_version": "1.0.0",
-            "id": f"agentos:replan-proposal:{agent_run.id}",
-            "created_at": agent_run.created_at.isoformat(),
-            "producer": {
-                "system": "agentos",
-                "version": "1.0.0",
-                "repository": "https://github.com/mehtama1234/frontier-signal-atlas",
-                "revision": _producer_revision(),
-            },
-            "source_decision_run_id": context["decision_run_id"],
-            "source_decision_sha256": context["decision_snapshot_sha256"],
-            "opening_sample_id": context["opening_sample_id"],
-            "origin_observation": context["origin_observation"],
-            "additional_evidence_required": context["additional_evidence_required"],
-            "next_steps": [
-                "pin_independent_source",
-                "run_bounded_local_verifiers",
-                "return_to_human_meaning_review",
-            ],
-            "state": "awaiting_additional_evidence",
-            "provider_calls": 0,
-            "external_writes": 0,
-            "claims_allowed": False,
-            "execution_authorized": False,
-            "human_review_required": True,
-        }
-        _validate_platform_contract(proposal)
-        return {
-            **prior,
-            "replan_proposal": proposal,
-            "replan_proposal_sha256": _canonical_digest(proposal),
-        }
+        proposal, proposal_sha256 = build_replan_proposal(
+            run_id=agent_run.id,
+            created_at_iso=agent_run.created_at.isoformat(),
+            context=context,
+            producer_revision=_producer_revision(),
+        )
+        return {**prior, "replan_proposal": proposal, "replan_proposal_sha256": proposal_sha256}
     if role == "verify_replan":
         context = _current_replan_context(db, prior)
-        proposal = prior.get("replan_proposal")
-        if not isinstance(proposal, dict):
-            raise ValueError("No replan proposal is available for verification")
-        _validate_platform_contract(proposal)
-        if (
-            proposal.get("source_decision_run_id") != context["decision_run_id"]
-            or proposal.get("source_decision_sha256") != context["decision_snapshot_sha256"]
-            or proposal.get("opening_sample_id") != context["opening_sample_id"]
-            or proposal.get("origin_observation") != context["origin_observation"]
-            or proposal.get("additional_evidence_required") != context["additional_evidence_required"]
-            or prior.get("replan_proposal_sha256") != _canonical_digest(proposal)
-        ):
-            raise ValueError("Replan proposal does not preserve the current pinned reopening")
-        return {
-            **prior,
-            "replan_verification": {
-                "status": "passed",
-                "method": "tenant_and_hash_recheck_before_human_gate",
-                "proposal_sha256": prior["replan_proposal_sha256"],
-                "claims_allowed": False,
-                "execution_authorized": False,
-            },
-        }
+        verification = verify_replan_proposal_payload(
+            prior.get("replan_proposal"),
+            prior.get("replan_proposal_sha256"),
+            context,
+        )
+        return {**prior, "replan_verification": verification}
     if role == "import_plan":
         payload = prior.get("_platform_input")
-        if not isinstance(payload, dict) or set(payload) != {"mission_spec", "evidence_bundles", "plan_bundle"}:
-            raise ValueError("Expected MissionSpec, EvidenceBundle list, and PlanBundle inputs")
-        mission = payload["mission_spec"]
-        evidence_bundles = payload["evidence_bundles"]
-        plan = payload["plan_bundle"]
-        if not isinstance(evidence_bundles, list) or not evidence_bundles:
-            raise ValueError("At least one EvidenceBundle is required")
-        for contract in [mission, *evidence_bundles, plan]:
-            if not isinstance(contract, dict):
-                raise ValueError("Every cross-repository input must be a contract object")
-            _validate_platform_contract(contract)
-        if mission["contract_type"] != "MissionSpec" or plan["contract_type"] != "PlanBundle":
-            raise ValueError("Expected MissionSpec and PlanBundle contract types")
-        if plan["producer"]["system"] not in {"rooflineos", "fabric"}:
-            raise ValueError("PlanBundle producer is not an allowed FabricOS/RooflineOS system")
-        bundles = {bundle["id"]: bundle for bundle in evidence_bundles}
-        if len(bundles) != len(evidence_bundles) or set(mission["evidence_bundle_refs"]) != set(bundles):
-            raise ValueError("EvidenceBundle IDs must uniquely and exactly match MissionSpec references")
-        return {
-            "mission_spec": mission,
-            "evidence_bundles": evidence_bundles,
-            "plan_bundle": plan,
-            "mission_sha256": _canonical_digest(mission),
-            "evidence_bundle_sha256": {key: _canonical_digest(bundles[key]) for key in sorted(bundles)},
-            "plan_sha256": _canonical_digest(plan),
-        }
+        mission, _evidence_bundles, plan, imported = validate_import_plan_inputs(payload)
+        source_run = payload.get("task_evaluation_run")
+        if source_run is not None:
+            if not isinstance(source_run, dict):
+                raise ValueError("RooflineOS task evaluation must be an ExperimentRun contract")
+            _validate_platform_contract(source_run)
+            agent_run = db.get(DepartmentRun, prior.get("_agent_run_id"))
+            if agent_run is None:
+                raise ValueError("AgentOS run context is missing for task-evaluation verification")
+            try:
+                source_validation = verify_rooflineos_task_evaluation(
+                    source_run, mission=mission, plan=plan, tenant_id=agent_run.tenant_id,
+                )
+            except RooflineTaskEvaluationError as exc:
+                raise ValueError(str(exc)) from exc
+            imported["task_evaluation_run"] = source_run
+            imported["task_evaluation_validation"] = source_validation
+        return imported
     if role == "verify_plan_provenance":
-        plan = prior.get("plan_bundle", {})
-        extension = (plan.get("extensions") or {}).get("rooflineos", {})
-        if plan.get("mission_ref") != prior.get("mission_spec", {}).get("id"):
-            raise ValueError("PlanBundle mission_ref does not match the supplied MissionSpec")
-        if plan.get("mission_sha256") != prior.get("mission_sha256"):
-            raise ValueError("PlanBundle MissionSpec digest does not match the supplied MissionSpec")
-        if extension.get("evidence_bundle_sha256") != prior.get("evidence_bundle_sha256"):
-            raise ValueError("PlanBundle evidence digests do not match the supplied EvidenceBundles")
-        return {**prior, "provenance_verifier": {"status": "passed", "method": "independent_canonical_sha256_recomputation"}}
+        return {**prior, "provenance_verifier": verify_plan_provenance_payload(prior)}
     if role == "verify_plan_bounds":
-        mission = prior.get("mission_spec", {})
-        plan = prior.get("plan_bundle", {})
-        candidates = plan.get("candidates", [])
-        profile = mission.get("workload", {}).get("profile", {})
-        if not 2 <= len(candidates) <= 10:
-            raise ValueError("PlanBundle must carry between 2 and 10 candidate plans")
-        if profile.get("num_devices", 1) > 512:
-            raise ValueError("MissionSpec exceeds the supported device-count bound of 512")
-        feasible = [
-            candidate for candidate in candidates
-            if any(component.get("simulated_feasible") is True for component in candidate.get("components", []))
-        ]
-        if len(feasible) < 2:
-            raise ValueError("At least two candidates must pass the declared simulated resource-fit gate")
-        for candidate in candidates:
-            for metric in candidate.get("metrics", []):
-                if metric.get("evidence_class") not in {"analytical", "simulated"}:
-                    raise ValueError("Plan verifier only accepts analytical or simulated candidate metrics")
-        return {**prior, "bounds_verifier": {"status": "passed", "candidate_count": len(candidates), "simulated_feasible_count": len(feasible)}}
+        return {**prior, "bounds_verifier": verify_plan_bounds_payload(prior)}
     if role == "verify_plan_policy":
-        mission = prior.get("mission_spec", {})
-        plan = prior.get("plan_bundle", {})
-        extension = (plan.get("extensions") or {}).get("rooflineos", {})
-        if mission.get("risk_class", "analysis") not in {"analysis", "sandbox_experiment"}:
-            raise ValueError("AgentOS review path only accepts analysis or sandbox plans")
-        if plan.get("selected_candidate_id") is not None or plan.get("approval_required") is not True:
-            raise ValueError("PlanBundle must remain unselected and require approval")
-        if extension.get("telemetry_mode") != "simulated_physics_kernel" or extension.get("claims_allowed") is not False:
-            raise ValueError("Simulated plans must remain explicitly simulated with claims_allowed=false")
-        if any(candidate.get("deployment_ref") is not None for candidate in plan.get("candidates", [])):
-            raise ValueError("This AgentOS workflow does not accept a deployable execution reference")
-        if mission.get("risk_class") == "sandbox_experiment" and not any(
-            claim.get("claims_allowed") is True
-            for bundle in prior.get("evidence_bundles", []) for claim in bundle.get("claims", [])
-        ):
-            raise ValueError("Sandbox plan review requires at least one reviewed evidence claim")
-        return {**prior, "policy_verifier": {"status": "passed", "execution_authorized": False, "claims_allowed": False}}
+        return {**prior, "policy_verifier": verify_plan_policy_payload(prior)}
     if role == "record_plan_verification":
-        return {
-            "mission_ref": prior["mission_spec"]["id"],
-            "plan_ref": prior["plan_bundle"]["id"],
-            "mission_sha256": prior["mission_sha256"],
-            "plan_sha256": prior["plan_sha256"],
-            "evidence_bundle_sha256": prior["evidence_bundle_sha256"],
-            "candidate_count": prior["bounds_verifier"]["candidate_count"],
-            "simulated_feasible_count": prior["bounds_verifier"]["simulated_feasible_count"],
-            "verifier_results": {
-                "provenance": prior["provenance_verifier"],
-                "bounds": prior["bounds_verifier"],
-                "policy": prior["policy_verifier"],
-            },
-            "plan_review_state": "verifiers_passed_pending_human_decision",
-            "claims_allowed": False,
-            "execution_authorized": False,
-            "telemetry_mode": "contract_validation_only",
-        }
+        return project_plan_verification_summary(prior)
     if role == "ingest":
         if prior.get("_live_source_text") is not None:
-            source_text = str(prior["_live_source_text"])
-            lines = [ln.strip() for ln in source_text.splitlines() if ln.strip()]
-            if not lines:
-                raise ValueError("Empty live source_text")
-            packet_lines = {f"S{i + 1}": line for i, line in enumerate(lines)}
-            source_sha256 = hashlib.sha256(source_text.encode("utf-8")).hexdigest()
-            return {
-                "live_source": True,
-                "source_text": source_text,
-                "source_sha256": source_sha256,
-                "packet_lines": packet_lines,
-                "router_mode": prior.get("_router_mode", "local_replay"),
-            }
+            return build_live_source_ingest_payload(
+                prior["_live_source_text"],
+                prior.get("_router_mode", "local_replay"),
+            )
         lab_keys = {
             (lab.repo_id, lab.topic)
             for lab in db.scalars(select(LabDefinition))
@@ -681,15 +421,7 @@ def produce(
                 return False
             if (t.repo_id, t.slug) not in lab_keys and (t.repo_id, t.title) not in lab_keys:
                 return False
-            root = (ROOT / t.repo_id).resolve()
-            path = (root / ev["source"]).resolve()
-            if not path.is_file() or not path.is_relative_to(root):
-                return False
-            data = path.read_bytes()
-            return ev["source_sha256"] in {
-                hashlib.sha256(b).hexdigest()
-                for b in (data, data.replace(b"\r\n", b"\n"))
-            }
+            return verify_source_file_sha256(ROOT / t.repo_id, ev["source"], ev["source_sha256"])
 
         t = next(
             (
@@ -730,18 +462,7 @@ def produce(
                     "cited_span": cited_span,
                 }
             if role == "why_ladder":
-                cited = prior.get("cited_span") or ""
-                if not cited:
-                    raise ValueError("Missing extracted span for why_ladder")
-                ladder = {
-                    "what_changed": cited,
-                    "why_it_helps": "Routes extraction through a deterministic verifier gate before invoking larger models.",
-                    "why_that_matters": "Reduces wasted compute while preserving citation grounding.",
-                    "fundamental_limit": "information",
-                    "simple_picture": "A junior clerk checks the index first and only calls a specialist when the citation lacks keyword support.",
-                    "disproof_test": "If escalated 7B citations fail to improve grounded span overlap over unverified 1.5B outputs.",
-                }
-                return {**prior, "why_ladder": ladder}
+                return {**prior, "why_ladder": build_live_why_ladder(prior.get("cited_span") or "")}
             if not prior.get("why_ladder", {}).get("disproof_test"):
                 raise ValueError("Missing disproof test in live source why_ladder")
             return {
@@ -759,11 +480,7 @@ def produce(
             path = (root / evidence["source"]).resolve()
             if not path.is_relative_to(root):
                 raise ValueError("Citation outside repository")
-            data = path.read_bytes()
-            if evidence["source_sha256"] not in {
-                hashlib.sha256(b).hexdigest()
-                for b in (data, data.replace(b"\r\n", b"\n"))
-            }:
+            if not verify_source_file_sha256(root, evidence["source"], evidence["source_sha256"]):
                 raise ValueError("Citation digest mismatch")
             return {**prior, "sha256": evidence["source_sha256"]}
         if role == "why_ladder":
@@ -788,15 +505,7 @@ def produce(
             raise ValueError("No watchlist source available")
         return record(s)
     if role in ("red_team", "threshold_check"):
-        if not all(
-            prior.get(k)
-            for k in (
-                "bear_disproof_2027",
-                "bull_confirmation_2027",
-                "baseline_dec_2026",
-            )
-        ):
-            raise ValueError("Incomplete disproof thresholds")
+        validate_watchlist_thresholds(prior)
         return {**prior, "reviewed": True}
     if role == "kelly_survival":
         return {**prior, "survival_pct": _survival_rate(1.0, 0.65)}
@@ -808,52 +517,13 @@ def produce(
     if role == "implement":
         return {**prior, "source": "def clamp(p):\n    return max(0, min(1, p))\n"}
     if role == "pytest":
-        with tempfile.TemporaryDirectory() as tmp:
-            test = Path(tmp) / "test_contract.py"
-            test.write_text(
-                prior["source"]
-                + "\ndef test_contract():\n    for x,y in "
-                + repr(prior["examples"])
-                + ":\n        assert clamp(x) == y\n"
-            )
-            pytest_spec = importlib.util.find_spec("pytest")
-            if pytest_spec is None or pytest_spec.origin is None:
-                raise ValueError("pytest is required for the isolated verifier")
-            pytest_site_packages = str(Path(pytest_spec.origin).parents[1])
-            runner = (
-                "import sys; "
-                f"sys.path.insert(0, {pytest_site_packages!r}); "
-                "import pytest; "
-                f"raise SystemExit(pytest.main(['-q', {str(test)!r}]))"
-            )
-            proc = subprocess.run(
-                [sys.executable, "-I", "-c", runner],
-                cwd=tmp,
-                capture_output=True,
-                timeout=120,
-            )
-            if proc.returncode:
-                output = proc.stdout.decode(errors="replace") + proc.stderr.decode(errors="replace")
-                raise ValueError(output[-1200:])
+        run_isolated_clamp_pytest(prior["source"], prior["examples"])
         return {**prior, "pytest": "passed"}
-    tree = ast.parse(prior["source"])
-    if any(
-        isinstance(n, (ast.Import, ast.ImportFrom, ast.Attribute))
-        for n in ast.walk(tree)
-    ):
-        raise ValueError("Source exceeds permitted arithmetic subset")
+    check_arithmetic_ast_subset(prior["source"])
     return {**prior, "lint": "passed"}
 
 
 def _emit_flywheel_alert(db, r, n, reason):
-    sample_id = str(uuid5(NAMESPACE_URL, f"flywheel:{r.id}:{n.id}:{n.retries}"))
-    origin_observation = {
-        "kind": "agent_verifier_event",
-        "id": f"agent-run:{r.id}:node:{n.id}:attempt:{n.retries}",
-        "agent_run_id": r.id,
-        "node_id": n.id,
-        "attempt": n.retries,
-    }
     link = next(
         (e for e in verified_agent_run_events(db, r) if e.get("event_type") == "decision_run_link"),
         None,
@@ -862,36 +532,17 @@ def _emit_flywheel_alert(db, r, n, reason):
     decision_run = db.get(DecisionRun, decision_run_id) if decision_run_id else None
     if decision_run is None or decision_run.tenant_id != r.tenant_id or not decision_run.signed_review:
         decision_run_id = None
-    alert = {
-        "event_type": "flywheel_alert",
-        "node_id": n.id,
-        "role": n.role,
-        "gate_type": n.gate_type,
-        "status": "halted",
-        "reason": reason,
-        "decision_run_id": decision_run_id,
-        "origin_observation": origin_observation,
-        "additional_evidence_required": None,
-    }
-    if decision_run_id is not None:
-        origin_observation = agent_verifier_origin_snapshot(alert, decision_run_id)
-        alert["origin_observation"] = origin_observation
-    additional_evidence_required = (
-        "Provide the revision-pinned input and verifier artifact for this attempt, "
-        "then show an independent passing verifier result before closing the reopening."
+    sample_id, alert, observation = build_flywheel_alert_payload(
+        run_id=r.id,
+        node_id=n.id,
+        role=n.role,
+        gate_type=n.gate_type,
+        retries=n.retries,
+        reason=reason,
+        decision_run_id=decision_run_id,
+        tokens_used=r.total_tokens_used,
+        tokens_saved=r.tokens_saved_by_routing,
     )
-    observation = {
-        "sample_id": sample_id,
-        "source": "agent_os_verifier_gate",
-        "observer": f"agent_dag:{n.role}",
-        "environment": "shadow",
-        "audited": 1,
-        "unsupported": 1,
-        "condition_observed": True,
-        "note": f"Halted verifier gate on {n.role} ({n.gate_type}): {reason[:200]}",
-        "origin_observation": origin_observation,
-        "additional_evidence_required": additional_evidence_required,
-    }
     if decision_run is not None and decision_run.signed_review:
         existing = db.get(OutcomeRecord, (decision_run.id, sample_id))
         if existing is None:
@@ -904,14 +555,7 @@ def _emit_flywheel_alert(db, r, n, reason):
                     reopen=True,
                 )
             )
-    alert["additional_evidence_required"] = additional_evidence_required
-    alert["shadow_observation"] = observation
-    alert["tokens_used"] = r.total_tokens_used
-    alert["tokens_saved"] = r.tokens_saved_by_routing
-    r.events = [
-        *r.events,
-        alert,
-    ]
+    r.events = [*r.events, alert]
     db.commit()
 
 
@@ -962,7 +606,7 @@ def advance(
             {"_live_source_text": source_text, "_router_mode": router_mode}
             if source_text is not None else {}
         )
-        if is_outcome_replan:
+        if is_plan_review or is_outcome_replan:
             prior["_agent_run_id"] = id
         if is_local_kpi_followup:
             prior["_agent_run_id"] = id
@@ -1017,36 +661,13 @@ def advance(
         if external_provider_mode:
             contract_row = db.get(PlatformContractRecord, f"agentos:provider-budget:{id}")
             try:
-                if contract_row is None or contract_row.run_id != id or contract_row.contract_type != "AgentProviderBudget":
-                    raise ValueError("missing or mismatched persisted AgentProviderBudget contract")
-                provider_budget_contract = contract_row.contract_json
-                budget_contract_version = provider_budget_contract.get("contract_version", "1.0.0")
-                expected_policy_version = (
-                    "research-paper-to-mml.external-provider.v2"
-                    if budget_contract_version == "1.2.0"
-                    else "research-paper-to-mml.external-provider.v1"
+                provider_budget_contract, provider_budget_sha256, provider_budget = validate_provider_budget_contract(
+                    contract_row,
+                    run_id=id,
+                    blueprint_id=r.blueprint_id,
+                    router_mode=router_mode,
+                    budget_event=budget_event,
                 )
-                provider_budget_sha256 = _canonical_digest(provider_budget_contract)
-                if provider_budget_sha256 != contract_row.sha256:
-                    raise ValueError("persisted AgentProviderBudget digest mismatch")
-                _validate_platform_contract(provider_budget_contract)
-                if (
-                    provider_budget_contract.get("run_ref") != id
-                    or provider_budget_contract.get("workflow_ref") != r.blueprint_id
-                    or provider_budget_contract.get("router_mode") != router_mode
-                    or budget_event.get("contract_ref") != contract_row.id
-                    or budget_event.get("contract_sha256") != contract_row.sha256
-                    or budget_event.get("policy_version") != expected_policy_version
-                    or budget_event.get("budget", {}).get("provider_call_budget") != provider_budget_contract.get("provider_calls")
-                    or budget_event.get("budget", {}).get("max_provider_calls_per_run") != provider_budget_contract.get("provider_calls", {}).get("value")
-                    or (
-                        budget_contract_version == "1.2.0"
-                        and budget_event.get("budget", {}).get("max_run_wall_time_seconds")
-                        != provider_budget_contract.get("run_wall_time", {}).get("value")
-                    )
-                ):
-                    raise ValueError("run configuration does not match persisted AgentProviderBudget contract")
-                provider_budget = int(provider_budget_contract["provider_calls"]["value"])
             except Exception as exc:
                 r.status = "halted"
                 r.events = [
@@ -1326,34 +947,14 @@ def advance(
             signals = list(
                 db.scalars(select(WatchlistSignal).order_by(WatchlistSignal.id))
             )
-            total_fabric_ms_saved = round(
-                sum(
-                    float(e.get("fabric_ms_saved", 0.0))
-                    for e in verified_agent_run_events(db, r)
-                    if e.get("status") == "passed"
-                ),
-                2,
-            )
             r.events = [
                 *r.events,
-                {
-                    "event_type": "watchlist_audit",
-                    "blueprint_id": r.blueprint_id,
-                    "status": "completed",
-                    "watchlist_signal_ids": [s.id for s in signals],
-                    "watchlist_count": len(signals),
-                    "signals": [
-                        {
-                            "id": s.id,
-                            "theme_slug": s.theme_slug,
-                            "kpi": s.kpi,
-                            "status": s.status,
-                        }
-                        for s in signals
-                    ],
-                    "fabric_ms_saved": total_fabric_ms_saved,
-                    "tokens_used": r.total_tokens_used,
-                    "tokens_saved": r.tokens_saved_by_routing,
-                },
+                build_watchlist_audit_event(
+                    blueprint_id=r.blueprint_id,
+                    verified_events=verified_agent_run_events(db, r),
+                    signals=signals,
+                    total_tokens_used=r.total_tokens_used,
+                    tokens_saved_by_routing=r.tokens_saved_by_routing,
+                ),
             ]
         db.commit()

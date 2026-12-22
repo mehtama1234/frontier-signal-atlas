@@ -204,3 +204,78 @@ def test_fabric_budget_offer_fails_closed_without_signing_secret(client, monkeyp
         },
     })
     assert response.status_code == 503
+
+
+def test_plan_review_contract_and_agentos_handoff(client):
+    missing = client.post(
+        "/api/v1/fabric/plan-review-contract",
+        json={"theme_id": "missing:theme"},
+    )
+    assert missing.status_code == 404
+
+    themes = client.get("/api/v1/atlas/themes").json()
+    valid_theme_id = None
+    for theme in themes:
+        bundle_resp = client.get(f"/api/v1/atlas/contracts/evidence-bundles/{theme['id']}")
+        if bundle_resp.status_code == 200:
+            valid_theme_id = theme["id"]
+            break
+    assert valid_theme_id is not None
+
+    contract_resp = client.post(
+        "/api/v1/fabric/plan-review-contract",
+        json={
+            "theme_id": valid_theme_id,
+            "batch_size": 16,
+            "seq_len": 4096,
+            "kv_compression": "mla",
+            "precision": "fp8",
+            "disaggregate": True,
+            "eagle3_enabled": True,
+            "output_tokens": 128,
+            "ttft_sla_ms": 3000.0,
+            "tpot_sla_ms": 50.0,
+        },
+    )
+    assert contract_resp.status_code == 200, contract_resp.text
+    contract = contract_resp.json()
+    assert contract["mission_spec"]["workload"]["profile"]["kv_compression"] == "mla"
+    assert contract["plan_bundle"]["selected_candidate_id"] is None
+    assert contract["plan_bundle"]["approval_required"] is True
+    assert contract["plan_bundle"]["extensions"]["rooflineos"]["claims_allowed"] is False
+    assert contract["plan_bundle"]["extensions"]["rooflineos"]["telemetry_mode"] == "simulated_physics_kernel"
+
+    launch_resp = client.post(
+        "/api/v1/departments/runs",
+        json={
+            "blueprint_id": "roofline-plan-review",
+            "input_contract": contract,
+        },
+    )
+    assert launch_resp.status_code == 201, launch_resp.text
+    run = client.get(f"/api/v1/departments/runs/{launch_resp.json()['id']}").json()
+    assert run["status"] == "completed", [n for n in run["nodes"] if n["status"] != "passed"]
+    assert run["nodes"][0]["output_json"]["plan_bundle"]["id"] == contract["plan_bundle"]["id"]
+
+    tight_contract = client.post(
+        "/api/v1/fabric/plan-review-contract",
+        json={
+            "theme_id": valid_theme_id,
+            "batch_size": 8,
+            "seq_len": 2048,
+            "kv_compression": "gqa",
+            "precision": "bf16",
+            "disaggregate": True,
+            "eagle3_enabled": True,
+            "output_tokens": 128,
+            "ttft_sla_ms": 50.0,
+            "tpot_sla_ms": 50.0,
+        },
+    ).json()
+    tight_launch = client.post(
+        "/api/v1/departments/runs",
+        json={"blueprint_id": "roofline-plan-review", "input_contract": tight_contract},
+    )
+    assert tight_launch.status_code == 201, tight_launch.text
+    tight_run = client.get(f"/api/v1/departments/runs/{tight_launch.json()['id']}").json()
+    assert tight_run["status"] == "completed", [n for n in tight_run["nodes"] if n["status"] != "passed"]

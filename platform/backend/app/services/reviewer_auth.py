@@ -194,7 +194,7 @@ def require_atlas_capability(capability: str) -> Callable:
         )
         if entry is None or (capability not in entry["capabilities"] and not compatible_v1_agent_access):
             request.state.authorization = {"decision": "deny", "capability": capability}
-            raise HTTPException(403, "The authenticated principal lacks the required Atlas capability")
+            raise HTTPException(403, f"The authenticated principal lacks the required Atlas capability: {capability}")
         request.state.authorization = {"decision": "allow", "capability": capability}
         request.state.tenant_id = entry.get("tenant_id", "legacy") if version == 2 else "legacy"
         return actor

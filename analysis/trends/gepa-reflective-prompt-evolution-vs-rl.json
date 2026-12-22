@@ -11,18 +11,18 @@
   "review_status": "draft_awaiting_meaning_review",
   "claims_allowed": false,
   "three_lenses": {
-    "academia_signal": "Stanford CS329Z Lecture 9 and Agrawal et al. (ICLR 2026, GEPA) analyze why scalar-reward policy gradients throw away rich textual diagnostic traces, whereas Pareto-frontier reflective prompt evolution reads full execution errors and proposes targeted instruction edits in orders of magnitude fewer rollouts.",
+    "academia_signal": "Stanford CS329Z Lecture 9 and Agrawal et al. (ICLR 2026, GEPA) analyze why scalar-reward policy gradients throw away rich textual diagnostic traces, whereas Pareto-frontier reflective prompt evolution reads full execution errors and proposes targeted instruction edits in orders of magnitude fewer step-by-step trials.",
     "industrial_lab_signal": "Frontier labs run both fast outer-loop prompt/harness optimizers (MIPROv2, GEPA, DSPy) for low-data domain adaptation and slow inner-loop weight training (SFT, GRPO, on-policy distillation) once thousands of verified traces accumulate and inference latency budgets demand baked-in behavior.",
-    "industry_signal": "Production agent teams rarely have 10,000+ clean rollouts per workflow and frequently change policies or APIs, so jumping straight to RL fine-tuning burns GPU budget on stale tasks while disciplined trace-guided prompt evolution captures most early reliability gains.",
-    "gap_diagnosis": "Teams treat prompt optimization and RL weight training as rivals instead of sample-support regimes: in the CS329Z Zero-GPU verification lab, trace-guided reflective evolution reached 0.927 in 120 rollouts versus 0.533 for scalar-reward RL at the same budget while preserving a 15-candidate Pareto frontier."
+    "industry_signal": "Production agent teams rarely have 10,000+ clean step-by-step trials per workflow and frequently change policies or APIs, so jumping straight to RL fine-tuning burns GPU budget on stale tasks while disciplined trace-guided prompt evolution captures most early reliability gains.",
+    "gap_diagnosis": "Teams treat prompt optimization and RL weight training as rivals instead of sample-support regimes: in the CS329Z Zero-GPU verification lab, trace-guided reflective evolution reached 0.927 in 120 step-by-step trials versus 0.533 for scalar-reward RL at the same budget while preserving a 15-candidate Pareto frontier."
   },
   "why_ladder": {
     "what_changed": "Optimizers like GEPA replace scalar-only reward updates with reflective mutation over execution traces, maintaining a Pareto frontier of prompt candidates across task slices.",
     "why_it_helps": "Reading the actual error log tells the proposer exactly which step failed and why, rather than forcing the learner to guess from a single pass-or-fail number across thousands of blind trials.",
-    "why_that_matters": "It directly attacks the sample_support limit: when a team only has dozens or hundreds of real agent runs, extracting rich textual credit assignment per rollout avoids waiting for tens of thousands of episodes before improving.",
+    "why_that_matters": "It directly attacks the sample_support limit: when a team only has dozens or hundreds of real agent runs, extracting rich textual credit assignment per step-by-step trial avoids waiting for tens of thousands of episodes before improving.",
     "fundamental_limit": "sample_support",
     "simple_picture": "A coach who reads game film and points out the exact footwork slip fixes a mistake in five practices, while a coach who only shouts win or lose from the stands needs a whole season.",
-    "disproof_test": "If scalar-reward RL matches or beats trace-guided reflective prompt evolution under an identical 100-rollout budget on unseen multi-step agent tasks, then textual diagnostic traces do not confer the claimed sample-support advantage."
+    "disproof_test": "If scalar-reward RL matches or beats trace-guided reflective prompt evolution under an identical 100-step-by-step trial budget on unseen multi-step agent tasks, then textual diagnostic traces do not confer the claimed sample-support advantage."
   },
   "mml": {
     "layer_1": {

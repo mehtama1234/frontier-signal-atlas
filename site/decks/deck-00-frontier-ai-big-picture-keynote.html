@@ -1,0 +1,1019 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>DECK-00: The Big Picture of Frontier AI (2026): Six Walls, Twenty Themes, Five North Stars · Conference Deck</title>
+  <style>
+    :root { --espresso:#2c221e; --espresso-deep:#1f1714; --cream:#faf6f0; --paper:#fffdf9; --sand:#efe7dc; --ink:#261e1a; --muted:#66584f; --accent:#a64b2a; --teal:#1f5f5b; --border:#d5c7b4; }
+    * { box-sizing:border-box; }
+    body { margin:0; background:var(--sand); color:var(--ink); font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif; }
+    .deck-bar { display:flex; flex-wrap:wrap; align-items:center; justify-content:space-between; gap:0.6rem; padding:0.7rem 1.2rem; background:var(--espresso-deep); color:var(--cream); border-bottom:1px solid rgba(255,255,255,0.12); font-size:0.82rem; }
+    .deck-bar a { color:#e8c7aa; text-decoration:none; font-weight:600; }
+    .controls { display:flex; flex-wrap:wrap; gap:0.4rem; align-items:center; }
+    .controls button { background:var(--espresso); color:var(--cream); border:1px solid rgba(255,255,255,0.2); border-radius:6px; padding:0.35rem 0.7rem; cursor:pointer; font-size:0.8rem; }
+    .controls button:hover { border-color:#e8c7aa; background:#3a2d27; }
+    .stage-wrap { max-width:1180px; margin:1.3rem auto; padding:0 1rem 2rem; }
+    .slide { display:none; background:linear-gradient(155deg,#fffdf9 0%,#faf6f0 60%,#f3eadc 100%); border:1px solid var(--border); border-radius:14px; padding:2.1rem 2.3rem 1.5rem; min-height:610px; flex-direction:column; box-shadow:0 18px 46px rgba(44,34,30,0.12); }
+    .slide.active { display:flex; }
+    .slide-meta { display:flex; justify-content:space-between; align-items:center; gap:1rem; font-size:0.76rem; text-transform:uppercase; letter-spacing:0.08em; color:var(--accent); font-weight:700; margin-bottom:0.7rem; }
+    .counter { color:var(--muted); font-family:ui-monospace,monospace; }
+    .slide-title { font-family:Georgia,"Iowan Old Style",serif; font-size:clamp(1.5rem,2.7vw,2.2rem); margin:0 0 0.4rem; line-height:1.2; color:var(--espresso); }
+    .slide-sub { color:var(--muted); font-size:1rem; margin:0 0 1.2rem; max-width:85ch; }
+    .slide-grid { display:grid; grid-template-columns:1.05fr 1.15fr; gap:1.5rem; align-items:center; flex:1; }
+    @media (max-width:860px) { .slide-grid { grid-template-columns:1fr; } }
+    .slide-text ul { margin:0; padding-left:1.2rem; display:flex; flex-direction:column; gap:0.75rem; font-size:0.98rem; line-height:1.55; color:var(--ink); }
+    .slide-footer { display:flex; justify-content:space-between; gap:1rem; margin-top:1.2rem; padding-top:0.7rem; border-top:1px solid var(--border); font-size:0.74rem; color:var(--muted); font-family:ui-monospace,monospace; }
+    .speaker-notes { display:none; margin-top:0.9rem; padding:0.85rem 1rem; background:var(--sand); border-left:3px solid var(--accent); border-radius:6px; font-size:0.88rem; color:var(--ink); line-height:1.5; }
+    body.show-notes .speaker-notes { display:block; }
+    .grid-drawer { display:none; max-width:1180px; margin:0 auto 1.2rem; padding:0 1rem; grid-template-columns:repeat(auto-fit,minmax(210px,1fr)); gap:0.5rem; }
+    body.show-grid .grid-drawer { display:grid; }
+    .grid-thumb { text-align:left; background:var(--paper); color:var(--ink); border:1px solid var(--border); border-radius:8px; padding:0.65rem 0.8rem; cursor:pointer; font-size:0.8rem; }
+    .grid-thumb span { color:var(--accent); font-weight:700; }
+    .progress { height:4px; background:#3b2e28; width:100%; }
+    .progress-fill { height:100%; background:var(--accent); width:0%; transition:width 0.2s ease; }
+    @media print {
+      @page { size: 13.333in 7.5in; margin: 0; }
+      body { background:#faf6f0; color:#261e1a; }
+      .deck-bar, .grid-drawer, .progress { display:none !important; }
+      .stage-wrap { max-width:none; margin:0; padding:0; }
+      .slide { display:flex !important; page-break-after:always; break-after:page; border-radius:0; height:7.5in; min-height:7.5in; max-height:7.5in; padding:1.45rem 2.1rem 1.05rem; overflow:hidden; box-shadow:none; border:none; }
+      .slide:last-child { page-break-after:auto; break-after:auto; }
+      .speaker-notes { display:block !important; font-size:0.8rem; padding:0.55rem 0.85rem; margin-top:0.55rem; }
+    }
+  </style>
+</head>
+<body class="show-notes">
+  <header class="deck-bar">
+    <div><a href="../decks.html">&larr; All Conference Decks</a> · <strong>DECK-00</strong> · The Big Picture of Frontier AI (2026): Six Walls, Twenty Themes, Five North Stars</div>
+    <div class="controls">
+      <button id="prevBtn">&larr; Prev</button>
+      <span id="posLabel" style="font-family:ui-monospace,monospace;font-size:0.8rem;">1 / 16</span>
+      <button id="nextBtn">Next &rarr;</button>
+      <button id="notesBtn">Notes (N)</button>
+      <button id="gridBtn">Grid (G)</button>
+      <button id="printBtn">Export PDF (P)</button>
+    </div>
+  </header>
+  <div class="progress"><div class="progress-fill" id="progFill"></div></div>
+  <div class="grid-drawer" id="gridDrawer"><button class="grid-thumb" data-jump="0"><span>1.</span> The Big Picture of Frontier AI (2026)</button><button class="grid-thumb" data-jump="1"><span>2.</span> Why Demos Look Effortless While Live Systems Stall</button><button class="grid-thumb" data-jump="2"><span>3.</span> Where Modern AI Actually Hits Walls</button><button class="grid-thumb" data-jump="3"><span>4.</span> Missing Information: Lost Facts Cannot Be Guessed Back</button><button class="grid-thumb" data-jump="4"><span>5.</span> Waiting on Data Movement: Moving Bytes Costs More Than Math</button><button class="grid-thumb" data-jump="5"><span>6.</span> Late Feedback &amp; Delay: Slow Corrections Drive Wild Swings</button><button class="grid-thumb" data-jump="6"><span>7.</span> Too Few Examples: Guessing Outside Seen Data Fails Quietly</button><button class="grid-thumb" data-jump="7"><span>8.</span> Hard Physical Ceiling: Strict Limits Cannot Be Averaged Away</button><button class="grid-thumb" data-jump="8"><span>9.</span> Score vs. Real Goal: Shortcuts Split From Truth</button><button class="grid-thumb" data-jump="9"><span>10.</span> The Deep 5-Whys Discipline (Zero Vague Words)</button><button class="grid-thumb" data-jump="10"><span>11.</span> Three-Angle Reality Check Across All 94 Frontier Trends</button><button class="grid-thumb" data-jump="11"><span>12.</span> 8/8 Pillar Labs &amp; Stress-Test Benchmarks</button><button class="grid-thumb" data-jump="12"><span>13.</span> Five Platform OS North Stars Built From These Six Walls</button><button class="grid-thumb" data-jump="13"><span>14.</span> From Hype-Driven Prompting to First-Principles Systems</button><button class="grid-thumb" data-jump="14"><span>15.</span> What This Keynote Does NOT Show</button><button class="grid-thumb" data-jump="15"><span>16.</span> Explore the Full Atlas, Whitepapers &amp; Zero-GPU Labs</button></div>
+  <main class="stage-wrap"><section class="slide active" data-idx="0">
+  <div class="slide-meta">
+    <span class="kicker">Conference Keynote · 45 Minutes · First-Principles Field Map</span>
+    <span class="counter">DECK-00 · Slide 1 / 16 · ~2.0 min</span>
+  </div>
+  <h1 class="slide-title">The Big Picture of Frontier AI (2026)</h1>
+  <p class="slide-sub">Six Fundamental Walls, 20 Themes, 94 Pinned Trends &amp; 5 Platform North Stars</p>
+  <div class="slide-grid">
+    <div class="slide-text"><ul><li>94 evidence-pinned trends across Academia, Industrial Labs, and Industry</li><li>31 first-principles courses (709 packets) + 16 pinned paper findings</li><li>8/8 pillar labs &amp; 20/20 collision bet benchmarks verified with zero GPU</li><li>Honest gate: all drafts stay at claims_allowed = false until human Meaning Review</li></ul></div>
+    <div class="slide-visual"><svg viewBox="0 0 560 330" role="img" aria-label="Generator -&gt; Hard Verifier Airlock -&gt; Verified Memory Flywheel" class="iso25d-svg" xmlns="http://www.w3.org/2000/svg" style="width:100%;height:auto;display:block;border-radius:10px;background:linear-gradient(155deg,#fffdf9 0%,#faf6f0 55%,#f2e8da 100%);border:1px solid #d5c7b4;">
+  <defs>
+    <radialGradient id="isoGlow-47605" cx="50%" cy="52%" r="54%">
+      <stop offset="0%" stop-color="#8c4d1b" stop-opacity="0.10" />
+      <stop offset="100%" stop-color="#8c4d1b" stop-opacity="0" />
+    </radialGradient>
+  </defs>
+  <rect x="0" y="0" width="560" height="330" fill="url(#isoGlow-47605)" />
+  <rect x="16" y="12" width="236" height="21" rx="10.5" fill="#efe7dc" stroke="#8c4d1b" stroke-opacity="0.65" stroke-width="0.9" />
+  <text x="134.0" y="25.8" text-anchor="middle" font-size="8.8" font-weight="700" letter-spacing="0.05em" fill="#8c4d1b" font-family="-apple-system,BlinkMacSystemFont,Segoe UI,sans-serif">PILLAR · INCENTIVE &amp; PROXY GAP WALL</text>
+  <text x="544" y="25.5" text-anchor="end" font-size="8.8" fill="#66584f" font-family="ui-monospace,SFMono-Regular,monospace">2.5D DIAGRAM</text>
+  <text x="18" y="51" font-size="13" font-weight="700" fill="#2c221e" font-family="Georgia,serif">Generator -&gt; Hard Verifier Airlock -&gt; Verified Memory Flywheel</text>
+  <line x1="16" y1="60" x2="544" y2="60" stroke="#e4d8c8" stroke-width="0.8" />
+  <polygon points="265.7,168.0 394.3,242.2 294.3,300.0 165.7,225.8" fill="#f3eadc" stroke="#cbbba6" stroke-width="1" />
+  <line x1="280.0" y1="176.2" x2="180.0" y2="234.0" stroke="rgba(44,34,30,0.10)" stroke-width="0.75" />
+  <line x1="294.3" y1="184.5" x2="194.3" y2="242.2" stroke="rgba(44,34,30,0.10)" stroke-width="0.75" />
+  <line x1="308.6" y1="192.8" x2="208.6" y2="250.5" stroke="rgba(44,34,30,0.10)" stroke-width="0.75" />
+  <line x1="322.9" y1="201.0" x2="222.8" y2="258.8" stroke="rgba(44,34,30,0.10)" stroke-width="0.75" />
+  <line x1="337.2" y1="209.2" x2="237.1" y2="267.0" stroke="rgba(44,34,30,0.10)" stroke-width="0.75" />
+  <line x1="351.4" y1="217.5" x2="251.4" y2="275.2" stroke="rgba(44,34,30,0.10)" stroke-width="0.75" />
+  <line x1="365.7" y1="225.8" x2="265.7" y2="283.5" stroke="rgba(44,34,30,0.10)" stroke-width="0.75" />
+  <line x1="380.0" y1="234.0" x2="280.0" y2="291.8" stroke="rgba(44,34,30,0.10)" stroke-width="0.75" />
+  <line x1="251.4" y1="176.2" x2="380.0" y2="250.5" stroke="rgba(44,34,30,0.10)" stroke-width="0.75" />
+  <line x1="237.1" y1="184.5" x2="365.7" y2="258.8" stroke="rgba(44,34,30,0.10)" stroke-width="0.75" />
+  <line x1="222.8" y1="192.8" x2="351.4" y2="267.0" stroke="rgba(44,34,30,0.10)" stroke-width="0.75" />
+  <line x1="208.6" y1="201.0" x2="337.2" y2="275.2" stroke="rgba(44,34,30,0.10)" stroke-width="0.75" />
+  <line x1="194.3" y1="209.2" x2="322.9" y2="283.5" stroke="rgba(44,34,30,0.10)" stroke-width="0.75" />
+  <line x1="180.0" y1="217.5" x2="308.6" y2="291.8" stroke="rgba(44,34,30,0.10)" stroke-width="0.75" />
+  <polygon points="257.1,185.3 272.9,194.4 257.1,203.5 241.4,194.4" fill="rgba(44,34,30,0.14)" />
+  <polygon points="241.4,190.3 257.1,199.4 257.1,169.7 241.4,160.6" fill="#4c7296" stroke="rgba(44,34,30,0.45)" stroke-width="0.9" />
+  <polygon points="272.9,190.3 257.1,199.4 257.1,169.7 272.9,160.6" fill="#22384e" stroke="rgba(44,34,30,0.45)" stroke-width="0.9" />
+  <polygon points="257.1,151.5 272.9,160.6 257.1,169.7 241.4,160.6" fill="#7a9bb8" stroke="rgba(44,34,30,0.45)" stroke-width="0.9" />
+  <polygon points="231.4,200.2 247.1,209.2 231.4,218.3 215.7,209.2" fill="rgba(44,34,30,0.14)" />
+  <polygon points="215.7,205.1 231.4,214.2 231.4,171.3 215.7,162.2" fill="#345270" stroke="rgba(44,34,30,0.45)" stroke-width="0.9" />
+  <polygon points="247.1,205.1 231.4,214.2 231.4,171.3 247.1,162.2" fill="#22384e" stroke="rgba(44,34,30,0.45)" stroke-width="0.9" />
+  <polygon points="231.4,153.2 247.1,162.2 231.4,171.3 215.7,162.2" fill="#4c7296" stroke="rgba(44,34,30,0.45)" stroke-width="0.9" />
+  <polygon points="205.7,215.0 221.4,224.1 205.7,233.2 190.0,224.1" fill="rgba(44,34,30,0.14)" />
+  <polygon points="190.0,220.0 205.7,229.1 205.7,204.3 190.0,195.2" fill="#4c7296" stroke="rgba(44,34,30,0.45)" stroke-width="0.9" />
+  <polygon points="221.4,220.0 205.7,229.1 205.7,204.3 221.4,195.2" fill="#22384e" stroke="rgba(44,34,30,0.45)" stroke-width="0.9" />
+  <polygon points="205.7,186.2 221.4,195.2 205.7,204.3 190.0,195.2" fill="#7a9bb8" stroke="rgba(44,34,30,0.45)" stroke-width="0.9" />
+  <polygon points="302.9,210.1 317.2,218.3 297.1,229.9 282.9,221.6" fill="rgba(44,34,30,0.14)" />
+  <polygon points="282.9,217.5 297.1,225.8 297.1,166.3 282.9,158.1" fill="#8c4d1b" stroke="rgba(44,34,30,0.45)" stroke-width="0.9" />
+  <polygon points="317.2,214.2 297.1,225.8 297.1,166.3 317.2,154.8" fill="#5f320f" stroke="rgba(44,34,30,0.45)" stroke-width="0.9" />
+  <polygon points="302.9,146.5 317.2,154.8 297.1,166.3 282.9,158.1" fill="#b5692b" stroke="rgba(44,34,30,0.45)" stroke-width="0.9" />
+  <polygon points="257.1,236.5 271.4,244.7 251.4,256.3 237.1,248.0" fill="rgba(44,34,30,0.14)" />
+  <polygon points="237.1,243.9 251.4,252.2 251.4,192.8 237.1,184.5" fill="#8c4d1b" stroke="rgba(44,34,30,0.45)" stroke-width="0.9" />
+  <polygon points="271.4,240.6 251.4,252.2 251.4,192.8 271.4,181.2" fill="#5f320f" stroke="rgba(44,34,30,0.45)" stroke-width="0.9" />
+  <polygon points="257.1,172.9 271.4,181.2 251.4,192.8 237.1,184.5" fill="#b5692b" stroke="rgba(44,34,30,0.45)" stroke-width="0.9" />
+  <polygon points="237.1,184.5 251.4,192.8 251.4,183.7 237.1,175.4" fill="#b5692b" stroke="rgba(44,34,30,0.45)" stroke-width="0.9" />
+  <polygon points="317.2,154.8 251.4,192.8 251.4,183.7 317.2,145.7" fill="#8c4d1b" stroke="rgba(44,34,30,0.45)" stroke-width="0.9" />
+  <polygon points="302.9,137.5 317.2,145.7 251.4,183.7 237.1,175.4" fill="#e8c7aa" stroke="rgba(44,34,30,0.45)" stroke-width="0.9" />
+  <polygon points="328.6,236.5 362.9,256.3 314.3,284.3 280.0,264.5" fill="rgba(44,34,30,0.14)" />
+  <polygon points="280.0,260.4 314.3,280.2 314.3,263.7 280.0,243.9" fill="#1f5f5b" stroke="rgba(44,34,30,0.45)" stroke-width="0.9" />
+  <polygon points="362.9,252.2 314.3,280.2 314.3,263.7 362.9,235.7" fill="#15423f" stroke="rgba(44,34,30,0.45)" stroke-width="0.9" />
+  <polygon points="328.6,215.8 362.9,235.7 314.3,263.7 280.0,243.9" fill="#2d7a74" stroke="rgba(44,34,30,0.45)" stroke-width="0.9" />
+  <polygon points="292.9,243.1 315.7,256.3 315.7,236.5 292.9,223.3" fill="#2d7a74" stroke="rgba(44,34,30,0.45)" stroke-width="0.9" />
+  <polygon points="350.0,236.5 315.7,256.3 315.7,236.5 350.0,216.7" fill="#1f5f5b" stroke="rgba(44,34,30,0.45)" stroke-width="0.9" />
+  <polygon points="327.2,203.5 350.0,216.7 315.7,236.5 292.9,223.3" fill="#46948d" stroke="rgba(44,34,30,0.45)" stroke-width="0.9" />
+  <polygon points="305.7,222.4 317.2,229.1 317.2,214.2 305.7,207.6" fill="#46948d" stroke="rgba(44,34,30,0.45)" stroke-width="0.9" />
+  <polygon points="337.2,217.5 317.2,229.1 317.2,214.2 337.2,202.7" fill="#2d7a74" stroke="rgba(44,34,30,0.45)" stroke-width="0.9" />
+  <polygon points="325.7,196.0 337.2,202.7 317.2,214.2 305.7,207.6" fill="#68a8a1" stroke="rgba(44,34,30,0.45)" stroke-width="0.9" />
+  <line x1="264.3" y1="170.5" x2="292.9" y2="187.0" stroke="#a64b2a" stroke-width="2.0" stroke-dasharray="6 4" stroke-linecap="round" /><circle cx="292.9" cy="187.0" r="3.4" fill="#a64b2a" />
+  <line x1="214.3" y1="202.7" x2="247.1" y2="216.7" stroke="#a64b2a" stroke-width="2.0" stroke-dasharray="6 4" stroke-linecap="round" /><circle cx="247.1" cy="216.7" r="3.4" fill="#a64b2a" />
+  <line x1="238.6" y1="180.4" x2="307.1" y2="220.0" stroke="#1f5f5b" stroke-width="2.8" stroke-linecap="round" /><circle cx="307.1" cy="220.0" r="3.4" fill="#1f5f5b" />
+  <line x1="297.1" y1="257.1" x2="200.0" y2="210.9" stroke="#8c4d1b" stroke-width="1.8" stroke-dasharray="6 4" stroke-linecap="round" /><circle cx="200.0" cy="210.9" r="3.4" fill="#8c4d1b" />
+  <text x="128" y="102" text-anchor="middle" font-size="11" font-weight="700" fill="#2b4d6e" font-family="-apple-system,BlinkMacSystemFont,Segoe UI,sans-serif">Candidate Generator</text><text x="128" y="115" text-anchor="middle" font-size="9.5" fill="#66584f" font-family="-apple-system,BlinkMacSystemFont,Segoe UI,sans-serif">Explores N paths</text>
+  <text x="284" y="84" text-anchor="middle" font-size="11" font-weight="700" fill="#8c4d1b" font-family="-apple-system,BlinkMacSystemFont,Segoe UI,sans-serif">Binary Verifier Gate</text><text x="284" y="97" text-anchor="middle" font-size="9.5" fill="#66584f" font-family="-apple-system,BlinkMacSystemFont,Segoe UI,sans-serif">Rejects proxy hacks</text>
+  <text x="436" y="104" text-anchor="middle" font-size="11" font-weight="700" fill="#1f5f5b" font-family="-apple-system,BlinkMacSystemFont,Segoe UI,sans-serif">Verified Flywheel</text><text x="436" y="117" text-anchor="middle" font-size="9.5" fill="#66584f" font-family="-apple-system,BlinkMacSystemFont,Segoe UI,sans-serif">Clean training loop</text>
+  <line x1="16" y1="300" x2="544" y2="300" stroke="#d5c7b4" stroke-width="0.9" />
+  <text x="18" y="317" font-size="10" fill="#4f433b" font-family="-apple-system,BlinkMacSystemFont,Segoe UI,sans-serif">2.5D architecture: Candidate thoughts pass a binary check before entering training memory.</text>
+</svg></div>
+  </div>
+  <div class="slide-footer">
+    <span>Frontier Signal Atlas · First-Principles Plain-Language Conference Series</span>
+    <span>Review Gate: draft_awaiting_meaning_review (claims_allowed = false)</span>
+  </div>
+  <aside class="speaker-notes"><strong>Speaker Notes (~2.0 min):</strong> Open by framing the talk: this is not a hype tour. Every trend in modern AI reduces to six concrete physical or human walls. Every number on screen comes from a pinned local file.</aside>
+</section><section class="slide" data-idx="1">
+  <div class="slide-meta">
+    <span class="kicker">Why We Are Here</span>
+    <span class="counter">DECK-00 · Slide 2 / 16 · ~3.0 min</span>
+  </div>
+  <h1 class="slide-title">Why Demos Look Effortless While Live Systems Stall</h1>
+  <p class="slide-sub">Surface symptoms look alike, but the underlying walls are completely different.</p>
+  <div class="slide-grid">
+    <div class="slide-text"><ul><li>Fluent answers hide quiet logic slips that compound across multi-step work</li><li>Fast chips sit mostly idle while waiting to haul model bytes from off-chip memory</li><li>Smooth video frames ignore hard contact forces and crash real robots</li><li>Cheap scorecards invite shortcuts that look great in testing and fail in production</li></ul></div>
+    <div class="slide-visual"><svg viewBox="0 0 560 272" role="img" aria-label="Fundamental limit distribution chart" xmlns="http://www.w3.org/2000/svg" style="width:100%;height:auto;display:block;border-radius:10px;background:#faf6f0;border:1px solid #d5c7b4;">
+  <text x="18" y="28" font-size="13" font-weight="700" fill="#2c221e" font-family="Georgia,serif">Where Modern AI Hits Walls (94 SOTA Trends by Fundamental Limit)</text>
+  <line x1="18" y1="38" x2="542" y2="38" stroke="#d5c7b4" stroke-width="1" />
+  <text x="18" y="68" font-size="11" font-weight="600" fill="#2c221e" font-family="-apple-system,BlinkMacSystemFont,Segoe UI,sans-serif">Information Wall</text><rect x="195" y="56" width="295" height="17" rx="4" fill="#efe7dc" /><rect x="195" y="56" width="285" height="17" rx="4" fill="#4c7296" /><text x="488" y="68.5" font-size="11" font-weight="700" fill="#2b4d6e" font-family="ui-monospace,monospace">18</text><text x="18" y="101" font-size="11" font-weight="600" fill="#2c221e" font-family="-apple-system,BlinkMacSystemFont,Segoe UI,sans-serif">Waiting &amp; Movement Wall</text><rect x="195" y="89" width="295" height="17" rx="4" fill="#efe7dc" /><rect x="195" y="89" width="285" height="17" rx="4" fill="#2d7a74" /><text x="488" y="101.5" font-size="11" font-weight="700" fill="#1f5f5b" font-family="ui-monospace,monospace">18</text><text x="18" y="134" font-size="11" font-weight="600" fill="#2c221e" font-family="-apple-system,BlinkMacSystemFont,Segoe UI,sans-serif">Feedback &amp; Delay Wall</text><rect x="195" y="122" width="295" height="17" rx="4" fill="#efe7dc" /><rect x="195" y="122" width="269" height="17" rx="4" fill="#c78624" /><text x="472" y="134.5" font-size="11" font-weight="700" fill="#8a5a00" font-family="ui-monospace,monospace">17</text><text x="18" y="167" font-size="11" font-weight="600" fill="#2c221e" font-family="-apple-system,BlinkMacSystemFont,Segoe UI,sans-serif">Sample Support Wall</text><rect x="195" y="155" width="295" height="17" rx="4" fill="#efe7dc" /><rect x="195" y="155" width="142" height="17" rx="4" fill="#856294" /><text x="345" y="167.5" font-size="11" font-weight="700" fill="#5f416d" font-family="ui-monospace,monospace">9</text><text x="18" y="200" font-size="11" font-weight="600" fill="#2c221e" font-family="-apple-system,BlinkMacSystemFont,Segoe UI,sans-serif">Hard Boundary Wall</text><rect x="195" y="188" width="295" height="17" rx="4" fill="#efe7dc" /><rect x="195" y="188" width="269" height="17" rx="4" fill="#c25b3a" /><text x="472" y="200.5" font-size="11" font-weight="700" fill="#a64b2a" font-family="ui-monospace,monospace">17</text><text x="18" y="233" font-size="11" font-weight="600" fill="#2c221e" font-family="-apple-system,BlinkMacSystemFont,Segoe UI,sans-serif">Incentive &amp; Proxy Gap Wall</text><rect x="195" y="221" width="295" height="17" rx="4" fill="#efe7dc" /><rect x="195" y="221" width="238" height="17" rx="4" fill="#b5692b" /><text x="441" y="233.5" font-size="11" font-weight="700" fill="#8c4d1b" font-family="ui-monospace,monospace">15</text>
+  <text x="18" y="258" font-size="9.5" fill="#66584f" font-family="ui-monospace,monospace">Source: verified analysis/trends/*.json · Deterministic count, zero invented figures</text>
+</svg></div>
+  </div>
+  <div class="slide-footer">
+    <span>Frontier Signal Atlas · First-Principles Plain-Language Conference Series</span>
+    <span>Review Gate: draft_awaiting_meaning_review (claims_allowed = false)</span>
+  </div>
+  <aside class="speaker-notes"><strong>Speaker Notes (~3.0 min):</strong> Ask the audience how many times their team threw more GPUs or longer prompts at a failure only to watch it plateau. That happens when you push against the wrong wall.</aside>
+</section><section class="slide" data-idx="2">
+  <div class="slide-meta">
+    <span class="kicker">Empirical Map · 94 Verified Trends</span>
+    <span class="counter">DECK-00 · Slide 3 / 16 · ~3.0 min</span>
+  </div>
+  <h1 class="slide-title">Where Modern AI Actually Hits Walls</h1>
+  <p class="slide-sub">Every one of our 94 trends bottoms out in one of six fundamental limits.</p>
+  <div class="slide-grid">
+    <div class="slide-text"><ul><li>Information Bottleneck: 18 trends · Waiting &amp; Movement: 18 trends</li><li>Feedback &amp; Delay: 17 trends · Sample Support: 9 trends</li><li>Hard Boundary Constraint: 17 trends · Incentive / Proxy Gap: 15 trends</li><li>Once you identify the wall, the right engineering mechanism becomes clear</li></ul></div>
+    <div class="slide-visual"><svg viewBox="0 0 560 272" role="img" aria-label="Fundamental limit distribution chart" xmlns="http://www.w3.org/2000/svg" style="width:100%;height:auto;display:block;border-radius:10px;background:#faf6f0;border:1px solid #d5c7b4;">
+  <text x="18" y="28" font-size="13" font-weight="700" fill="#2c221e" font-family="Georgia,serif">Where Modern AI Hits Walls (94 SOTA Trends by Fundamental Limit)</text>
+  <line x1="18" y1="38" x2="542" y2="38" stroke="#d5c7b4" stroke-width="1" />
+  <text x="18" y="68" font-size="11" font-weight="600" fill="#2c221e" font-family="-apple-system,BlinkMacSystemFont,Segoe UI,sans-serif">Information Wall</text><rect x="195" y="56" width="295" height="17" rx="4" fill="#efe7dc" /><rect x="195" y="56" width="285" height="17" rx="4" fill="#4c7296" /><text x="488" y="68.5" font-size="11" font-weight="700" fill="#2b4d6e" font-family="ui-monospace,monospace">18</text><text x="18" y="101" font-size="11" font-weight="600" fill="#2c221e" font-family="-apple-system,BlinkMacSystemFont,Segoe UI,sans-serif">Waiting &amp; Movement Wall</text><rect x="195" y="89" width="295" height="17" rx="4" fill="#efe7dc" /><rect x="195" y="89" width="285" height="17" rx="4" fill="#2d7a74" /><text x="488" y="101.5" font-size="11" font-weight="700" fill="#1f5f5b" font-family="ui-monospace,monospace">18</text><text x="18" y="134" font-size="11" font-weight="600" fill="#2c221e" font-family="-apple-system,BlinkMacSystemFont,Segoe UI,sans-serif">Feedback &amp; Delay Wall</text><rect x="195" y="122" width="295" height="17" rx="4" fill="#efe7dc" /><rect x="195" y="122" width="269" height="17" rx="4" fill="#c78624" /><text x="472" y="134.5" font-size="11" font-weight="700" fill="#8a5a00" font-family="ui-monospace,monospace">17</text><text x="18" y="167" font-size="11" font-weight="600" fill="#2c221e" font-family="-apple-system,BlinkMacSystemFont,Segoe UI,sans-serif">Sample Support Wall</text><rect x="195" y="155" width="295" height="17" rx="4" fill="#efe7dc" /><rect x="195" y="155" width="142" height="17" rx="4" fill="#856294" /><text x="345" y="167.5" font-size="11" font-weight="700" fill="#5f416d" font-family="ui-monospace,monospace">9</text><text x="18" y="200" font-size="11" font-weight="600" fill="#2c221e" font-family="-apple-system,BlinkMacSystemFont,Segoe UI,sans-serif">Hard Boundary Wall</text><rect x="195" y="188" width="295" height="17" rx="4" fill="#efe7dc" /><rect x="195" y="188" width="269" height="17" rx="4" fill="#c25b3a" /><text x="472" y="200.5" font-size="11" font-weight="700" fill="#a64b2a" font-family="ui-monospace,monospace">17</text><text x="18" y="233" font-size="11" font-weight="600" fill="#2c221e" font-family="-apple-system,BlinkMacSystemFont,Segoe UI,sans-serif">Incentive &amp; Proxy Gap Wall</text><rect x="195" y="221" width="295" height="17" rx="4" fill="#efe7dc" /><rect x="195" y="221" width="238" height="17" rx="4" fill="#b5692b" /><text x="441" y="233.5" font-size="11" font-weight="700" fill="#8c4d1b" font-family="ui-monospace,monospace">15</text>
+  <text x="18" y="258" font-size="9.5" fill="#66584f" font-family="ui-monospace,monospace">Source: verified analysis/trends/*.json · Deterministic count, zero invented figures</text>
+</svg></div>
+  </div>
+  <div class="slide-footer">
+    <span>Frontier Signal Atlas · First-Principles Plain-Language Conference Series</span>
+    <span>Review Gate: draft_awaiting_meaning_review (claims_allowed = false)</span>
+  </div>
+  <aside class="speaker-notes"><strong>Speaker Notes (~3.0 min):</strong> Walk through the bar chart. Notice that no single wall dominates everything—systems fail across all six walls, which is why single-trick silver bullets fail.</aside>
+</section><section class="slide" data-idx="3">
+  <div class="slide-meta">
+    <span class="kicker">Limit 1 of 6 · Missing Facts</span>
+    <span class="counter">DECK-00 · Slide 4 / 16 · ~2.5 min</span>
+  </div>
+  <h1 class="slide-title">Missing Information: Lost Facts Cannot Be Guessed Back</h1>
+  <p class="slide-sub">No downstream program can recover details that were never measured or saved.</p>
+  <div class="slide-grid">
+    <div class="slide-text"><ul><li>Why it is a problem: noisy logs and dropped signals erase cause-and-effect clues</li><li>Why it is hard: adding more rows from a biased process only makes the wrong number look certain</li><li>What actually fixes it: controlled change tests, majority-vote server logs, and richer sensors</li><li>Direct physical rule: once detail is discarded before a decision, extra math cannot recreate it</li></ul></div>
+    <div class="slide-visual"><svg viewBox="0 0 560 330" role="img" aria-label="Information Bottleneck — Signal Loss Across a Narrow Wire" class="iso25d-svg" xmlns="http://www.w3.org/2000/svg" style="width:100%;height:auto;display:block;border-radius:10px;background:linear-gradient(155deg,#fffdf9 0%,#faf6f0 55%,#f2e8da 100%);border:1px solid #d5c7b4;">
+  <defs>
+    <radialGradient id="isoGlow-79951" cx="50%" cy="52%" r="54%">
+      <stop offset="0%" stop-color="#2b4d6e" stop-opacity="0.10" />
+      <stop offset="100%" stop-color="#2b4d6e" stop-opacity="0" />
+    </radialGradient>
+  </defs>
+  <rect x="0" y="0" width="560" height="330" fill="url(#isoGlow-79951)" />
+  <rect x="16" y="12" width="140" height="21" rx="10.5" fill="#efe7dc" stroke="#2b4d6e" stroke-opacity="0.65" stroke-width="0.9" />
+  <text x="86.0" y="25.8" text-anchor="middle" font-size="8.8" font-weight="700" letter-spacing="0.05em" fill="#2b4d6e" font-family="-apple-system,BlinkMacSystemFont,Segoe UI,sans-serif">FUNDAMENTAL LIMIT 1</text>
+  <text x="544" y="25.5" text-anchor="end" font-size="8.8" fill="#66584f" font-family="ui-monospace,SFMono-Regular,monospace">2.5D DIAGRAM</text>
+  <text x="18" y="51" font-size="13" font-weight="700" fill="#2c221e" font-family="Georgia,serif">Information Bottleneck — Signal Loss Across a Narrow Wire</text>
+  <line x1="16" y1="60" x2="544" y2="60" stroke="#e4d8c8" stroke-width="0.8" />
+  <polygon points="265.3,164.0 397.8,240.5 294.7,300.0 162.2,223.5" fill="#f3eadc" stroke="#cbbba6" stroke-width="1" />
+  <line x1="280.0" y1="172.5" x2="176.9" y2="232.0" stroke="rgba(44,34,30,0.10)" stroke-width="0.75" />
+  <line x1="294.7" y1="181.0" x2="191.7" y2="240.5" stroke="rgba(44,34,30,0.10)" stroke-width="0.75" />
+  <line x1="309.4" y1="189.5" x2="206.4" y2="249.0" stroke="rgba(44,34,30,0.10)" stroke-width="0.75" />
+  <line x1="324.2" y1="198.0" x2="221.1" y2="257.5" stroke="rgba(44,34,30,0.10)" stroke-width="0.75" />
+  <line x1="338.9" y1="206.5" x2="235.8" y2="266.0" stroke="rgba(44,34,30,0.10)" stroke-width="0.75" />
+  <line x1="353.6" y1="215.0" x2="250.6" y2="274.5" stroke="rgba(44,34,30,0.10)" stroke-width="0.75" />
+  <line x1="368.3" y1="223.5" x2="265.3" y2="283.0" stroke="rgba(44,34,30,0.10)" stroke-width="0.75" />
+  <line x1="383.1" y1="232.0" x2="280.0" y2="291.5" stroke="rgba(44,34,30,0.10)" stroke-width="0.75" />
+  <line x1="250.6" y1="172.5" x2="383.1" y2="249.0" stroke="rgba(44,34,30,0.10)" stroke-width="0.75" />
+  <line x1="235.8" y1="181.0" x2="368.3" y2="257.5" stroke="rgba(44,34,30,0.10)" stroke-width="0.75" />
+  <line x1="221.1" y1="189.5" x2="353.6" y2="266.0" stroke="rgba(44,34,30,0.10)" stroke-width="0.75" />
+  <line x1="206.4" y1="198.0" x2="338.9" y2="274.5" stroke="rgba(44,34,30,0.10)" stroke-width="0.75" />
+  <line x1="191.7" y1="206.5" x2="324.2" y2="283.0" stroke="rgba(44,34,30,0.10)" stroke-width="0.75" />
+  <line x1="176.9" y1="215.0" x2="309.4" y2="291.5" stroke="rgba(44,34,30,0.10)" stroke-width="0.75" />
+  <polygon points="247.6,190.3 268.2,202.2 227.0,226.1 206.4,214.2" fill="rgba(44,34,30,0.14)" />
+  <polygon points="206.4,209.9 227.0,221.8 227.0,160.6 206.4,148.7" fill="#345270" stroke="rgba(44,34,30,0.45)" stroke-width="0.9" />
+  <polygon points="268.2,198.0 227.0,221.8 227.0,160.6 268.2,136.8" fill="#22384e" stroke="rgba(44,34,30,0.45)" stroke-width="0.9" />
+  <polygon points="247.6,124.9 268.2,136.8 227.0,160.6 206.4,148.7" fill="#4c7296" stroke="rgba(44,34,30,0.45)" stroke-width="0.9" />
+  <polygon points="265.3,207.3 278.5,215.0 249.1,232.0 235.8,224.3" fill="rgba(44,34,30,0.14)" />
+  <polygon points="235.8,220.1 249.1,227.8 249.1,180.2 235.8,172.5" fill="#4c7296" fill-opacity="0.92" stroke="rgba(44,34,30,0.45)" stroke-width="0.9" />
+  <polygon points="278.5,210.8 249.1,227.8 249.1,180.2 278.5,163.2" fill="#345270" fill-opacity="0.92" stroke="rgba(44,34,30,0.45)" stroke-width="0.9" />
+  <polygon points="265.3,155.5 278.5,163.2 249.1,180.2 235.8,172.5" fill="#7a9bb8" fill-opacity="0.92" stroke="rgba(44,34,30,0.45)" stroke-width="0.9" />
+  <polygon points="310.9,211.6 322.7,218.4 296.2,233.7 284.4,226.9" fill="rgba(44,34,30,0.14)" />
+  <polygon points="284.4,222.7 296.2,229.4 296.2,175.0 284.4,168.2" fill="#3b2e28" stroke="rgba(44,34,30,0.45)" stroke-width="0.9" />
+  <polygon points="322.7,214.2 296.2,229.4 296.2,175.0 322.7,159.8" fill="#261e1a" stroke="rgba(44,34,30,0.45)" stroke-width="0.9" />
+  <polygon points="310.9,152.9 322.7,159.8 296.2,175.0 284.4,168.2" fill="#5c4a42" stroke="rgba(44,34,30,0.45)" stroke-width="0.9" />
+  <polygon points="266.7,237.1 278.5,243.9 252.0,259.2 240.2,252.4" fill="rgba(44,34,30,0.14)" />
+  <polygon points="240.2,248.2 252.0,254.9 252.0,200.5 240.2,193.8" fill="#3b2e28" stroke="rgba(44,34,30,0.45)" stroke-width="0.9" />
+  <polygon points="278.5,239.7 252.0,254.9 252.0,200.5 278.5,185.2" fill="#261e1a" stroke="rgba(44,34,30,0.45)" stroke-width="0.9" />
+  <polygon points="266.7,178.4 278.5,185.2 252.0,200.5 240.2,193.8" fill="#5c4a42" stroke="rgba(44,34,30,0.45)" stroke-width="0.9" />
+  <line x1="263.8" y1="192.1" x2="308.0" y2="226.1" stroke="#2b4d6e" stroke-width="2.8" stroke-linecap="round" /><circle cx="308.0" cy="226.1" r="3.4" fill="#2b4d6e" />
+  <line x1="255.0" y1="183.6" x2="262.3" y2="192.9" stroke="#a64b2a" stroke-width="2.0" stroke-dasharray="6 4" stroke-linecap="round" /><circle cx="262.3" cy="192.9" r="3.4" fill="#a64b2a" />
+  <polygon points="321.2,243.1 341.8,254.9 315.3,270.2 294.7,258.4" fill="rgba(44,34,30,0.14)" />
+  <polygon points="294.7,254.1 315.3,266.0 315.3,240.5 294.7,228.6" fill="#345270" stroke="rgba(44,34,30,0.45)" stroke-width="0.9" />
+  <polygon points="341.8,250.7 315.3,266.0 315.3,240.5 341.8,225.2" fill="#22384e" stroke="rgba(44,34,30,0.45)" stroke-width="0.9" />
+  <polygon points="321.2,213.3 341.8,225.2 315.3,240.5 294.7,228.6" fill="#4c7296" stroke="rgba(44,34,30,0.45)" stroke-width="0.9" />
+  <text x="138" y="114" text-anchor="middle" font-size="11" font-weight="700" fill="#2b4d6e" font-family="-apple-system,BlinkMacSystemFont,Segoe UI,sans-serif">Rich World Signal</text><text x="138" y="127" text-anchor="middle" font-size="9.5" fill="#66584f" font-family="-apple-system,BlinkMacSystemFont,Segoe UI,sans-serif">High detail before cut</text>
+  <text x="284" y="96" text-anchor="middle" font-size="11" font-weight="700" fill="#a64b2a" font-family="-apple-system,BlinkMacSystemFont,Segoe UI,sans-serif">Narrow Channel Cut</text><text x="284" y="109" text-anchor="middle" font-size="9.5" fill="#66584f" font-family="-apple-system,BlinkMacSystemFont,Segoe UI,sans-serif">Dropped bits stay gone</text>
+  <text x="430" y="152" text-anchor="middle" font-size="11" font-weight="700" fill="#2c221e" font-family="-apple-system,BlinkMacSystemFont,Segoe UI,sans-serif">Recovered Model</text><text x="430" y="165" text-anchor="middle" font-size="9.5" fill="#66584f" font-family="-apple-system,BlinkMacSystemFont,Segoe UI,sans-serif">Capped by passed bits</text>
+  <line x1="16" y1="300" x2="544" y2="300" stroke="#d5c7b4" stroke-width="0.9" />
+  <text x="18" y="317" font-size="10" fill="#4f433b" font-family="-apple-system,BlinkMacSystemFont,Segoe UI,sans-serif">No downstream math can recover detail that was erased before crossing the channel.</text>
+</svg></div>
+  </div>
+  <div class="slide-footer">
+    <span>Frontier Signal Atlas · First-Principles Plain-Language Conference Series</span>
+    <span>Review Gate: draft_awaiting_meaning_review (claims_allowed = false)</span>
+  </div>
+  <aside class="speaker-notes"><strong>Speaker Notes (~2.5 min):</strong> Point to the cutaway diagram: once detail is lost at the narrow gate, downstream math cannot rebuild the missing facts.</aside>
+</section><section class="slide" data-idx="4">
+  <div class="slide-meta">
+    <span class="kicker">Limit 2 of 6 · Hardware &amp; Memory Wires</span>
+    <span class="counter">DECK-00 · Slide 5 / 16 · ~2.5 min</span>
+  </div>
+  <h1 class="slide-title">Waiting on Data Movement: Moving Bytes Costs More Than Math</h1>
+  <p class="slide-sub">When writing one word at a time, fast math circuits wait on memory wires.</p>
+  <div class="slide-grid">
+    <div class="slide-text"><ul><li>Why it is a problem: answering one user feels slow even on very fast computer chips</li><li>Why it is hard: every new word re-reads billions of stored numbers and saved conversation notes</li><li>What actually fixes it: storing numbers with fewer digits (4x faster), tight memory packing, and grouping users</li><li>Direct physical rule: sending electrical signals across chip wires takes far longer than multiplying local numbers</li></ul></div>
+    <div class="slide-visual"><svg viewBox="0 0 560 330" role="img" aria-label="Waiting &amp; Movement Wall — Memory Bandwidth Dominates Math" class="iso25d-svg" xmlns="http://www.w3.org/2000/svg" style="width:100%;height:auto;display:block;border-radius:10px;background:linear-gradient(155deg,#fffdf9 0%,#faf6f0 55%,#f2e8da 100%);border:1px solid #d5c7b4;">
+  <defs>
+    <radialGradient id="isoGlow-18392" cx="50%" cy="52%" r="54%">
+      <stop offset="0%" stop-color="#1f5f5b" stop-opacity="0.10" />
+      <stop offset="100%" stop-color="#1f5f5b" stop-opacity="0" />
+    </radialGradient>
+  </defs>
+  <rect x="0" y="0" width="560" height="330" fill="url(#isoGlow-18392)" />
+  <rect x="16" y="12" width="140" height="21" rx="10.5" fill="#efe7dc" stroke="#1f5f5b" stroke-opacity="0.65" stroke-width="0.9" />
+  <text x="86.0" y="25.8" text-anchor="middle" font-size="8.8" font-weight="700" letter-spacing="0.05em" fill="#1f5f5b" font-family="-apple-system,BlinkMacSystemFont,Segoe UI,sans-serif">FUNDAMENTAL LIMIT 2</text>
+  <text x="544" y="25.5" text-anchor="end" font-size="8.8" fill="#66584f" font-family="ui-monospace,SFMono-Regular,monospace">2.5D DIAGRAM</text>
+  <text x="18" y="51" font-size="13" font-weight="700" fill="#2c221e" font-family="Georgia,serif">Waiting &amp; Movement Wall — Memory Bandwidth Dominates Math</text>
+  <line x1="16" y1="60" x2="544" y2="60" stroke="#e4d8c8" stroke-width="0.8" />
+  <polygon points="265.3,164.0 397.8,240.5 294.7,300.0 162.2,223.5" fill="#f3eadc" stroke="#cbbba6" stroke-width="1" />
+  <line x1="280.0" y1="172.5" x2="176.9" y2="232.0" stroke="rgba(44,34,30,0.10)" stroke-width="0.75" />
+  <line x1="294.7" y1="181.0" x2="191.7" y2="240.5" stroke="rgba(44,34,30,0.10)" stroke-width="0.75" />
+  <line x1="309.4" y1="189.5" x2="206.4" y2="249.0" stroke="rgba(44,34,30,0.10)" stroke-width="0.75" />
+  <line x1="324.2" y1="198.0" x2="221.1" y2="257.5" stroke="rgba(44,34,30,0.10)" stroke-width="0.75" />
+  <line x1="338.9" y1="206.5" x2="235.8" y2="266.0" stroke="rgba(44,34,30,0.10)" stroke-width="0.75" />
+  <line x1="353.6" y1="215.0" x2="250.6" y2="274.5" stroke="rgba(44,34,30,0.10)" stroke-width="0.75" />
+  <line x1="368.3" y1="223.5" x2="265.3" y2="283.0" stroke="rgba(44,34,30,0.10)" stroke-width="0.75" />
+  <line x1="383.1" y1="232.0" x2="280.0" y2="291.5" stroke="rgba(44,34,30,0.10)" stroke-width="0.75" />
+  <line x1="250.6" y1="172.5" x2="383.1" y2="249.0" stroke="rgba(44,34,30,0.10)" stroke-width="0.75" />
+  <line x1="235.8" y1="181.0" x2="368.3" y2="257.5" stroke="rgba(44,34,30,0.10)" stroke-width="0.75" />
+  <line x1="221.1" y1="189.5" x2="353.6" y2="266.0" stroke="rgba(44,34,30,0.10)" stroke-width="0.75" />
+  <line x1="206.4" y1="198.0" x2="338.9" y2="274.5" stroke="rgba(44,34,30,0.10)" stroke-width="0.75" />
+  <line x1="191.7" y1="206.5" x2="324.2" y2="283.0" stroke="rgba(44,34,30,0.10)" stroke-width="0.75" />
+  <line x1="176.9" y1="215.0" x2="309.4" y2="291.5" stroke="rgba(44,34,30,0.10)" stroke-width="0.75" />
+  <polygon points="250.6,188.7 278.5,204.8 231.4,232.0 203.4,215.8" fill="rgba(44,34,30,0.14)" />
+  <polygon points="203.4,211.6 231.4,227.8 231.4,159.8 203.4,143.6" fill="#1f5f5b" stroke="rgba(44,34,30,0.45)" stroke-width="0.9" />
+  <polygon points="278.5,200.6 231.4,227.8 231.4,159.8 278.5,132.6" fill="#15423f" stroke="rgba(44,34,30,0.45)" stroke-width="0.9" />
+  <polygon points="250.6,116.4 278.5,132.6 231.4,159.8 203.4,143.6" fill="#2d7a74" stroke="rgba(44,34,30,0.45)" stroke-width="0.9" />
+  <polygon points="212.3,143.6 231.4,154.7 231.4,146.2 212.3,135.1" fill="#2d7a74" stroke="rgba(44,34,30,0.45)" stroke-width="0.9" />
+  <polygon points="269.7,132.6 231.4,154.7 231.4,146.2 269.7,124.1" fill="#1f5f5b" stroke="rgba(44,34,30,0.45)" stroke-width="0.9" />
+  <polygon points="250.6,113.0 269.7,124.1 231.4,146.2 212.3,135.1" fill="#68a8a1" stroke="rgba(44,34,30,0.45)" stroke-width="0.9" />
+  <polygon points="265.3,219.2 309.4,244.8 296.2,252.4 252.0,226.9" fill="rgba(44,34,30,0.14)" />
+  <polygon points="252.0,209.1 296.2,234.6 296.2,228.6 252.0,203.1" fill="#9b6412" stroke="rgba(44,34,30,0.45)" stroke-width="0.9" />
+  <polygon points="309.4,226.9 296.2,234.6 296.2,228.6 309.4,220.9" fill="#6e4408" stroke="rgba(44,34,30,0.45)" stroke-width="0.9" />
+  <polygon points="265.3,195.4 309.4,220.9 296.2,228.6 252.0,203.1" fill="#c78624" stroke="rgba(44,34,30,0.45)" stroke-width="0.9" />
+  <line x1="253.5" y1="192.9" x2="305.0" y2="222.6" stroke="#8a5a00" stroke-width="2.6" stroke-dasharray="6 4" stroke-linecap="round" /><circle cx="305.0" cy="222.6" r="3.4" fill="#8a5a00" />
+  <polygon points="331.5,235.4 347.7,244.8 331.5,254.1 315.3,244.8" fill="rgba(44,34,30,0.14)" />
+  <polygon points="315.3,240.5 331.5,249.8 331.5,227.8 315.3,218.4" fill="#345270" stroke="rgba(44,34,30,0.45)" stroke-width="0.9" />
+  <polygon points="347.7,240.5 331.5,249.8 331.5,227.8 347.7,218.4" fill="#22384e" stroke="rgba(44,34,30,0.45)" stroke-width="0.9" />
+  <polygon points="331.5,209.1 347.7,218.4 331.5,227.8 315.3,218.4" fill="#4c7296" stroke="rgba(44,34,30,0.45)" stroke-width="0.9" />
+  <polygon points="309.4,248.2 325.6,257.5 309.4,266.9 293.3,257.5" fill="rgba(44,34,30,0.14)" />
+  <polygon points="293.3,253.2 309.4,262.6 309.4,240.5 293.3,231.2" fill="#345270" stroke="rgba(44,34,30,0.45)" stroke-width="0.9" />
+  <polygon points="325.6,253.2 309.4,262.6 309.4,240.5 325.6,231.2" fill="#22384e" stroke="rgba(44,34,30,0.45)" stroke-width="0.9" />
+  <polygon points="309.4,221.8 325.6,231.2 309.4,240.5 293.3,231.2" fill="#4c7296" stroke="rgba(44,34,30,0.45)" stroke-width="0.9" />
+  <polygon points="287.4,260.9 303.6,270.2 287.4,279.6 271.2,270.2" fill="rgba(44,34,30,0.14)" />
+  <polygon points="271.2,266.0 287.4,275.4 287.4,253.3 271.2,243.9" fill="#345270" stroke="rgba(44,34,30,0.45)" stroke-width="0.9" />
+  <polygon points="303.6,266.0 287.4,275.4 287.4,253.3 303.6,243.9" fill="#22384e" stroke="rgba(44,34,30,0.45)" stroke-width="0.9" />
+  <polygon points="287.4,234.5 303.6,243.9 287.4,253.3 271.2,243.9" fill="#4c7296" stroke="rgba(44,34,30,0.45)" stroke-width="0.9" />
+  <text x="138" y="102" text-anchor="middle" font-size="11" font-weight="700" fill="#1f5f5b" font-family="-apple-system,BlinkMacSystemFont,Segoe UI,sans-serif">Off-Chip Memory Tower</text><text x="138" y="115" text-anchor="middle" font-size="9.5" fill="#66584f" font-family="-apple-system,BlinkMacSystemFont,Segoe UI,sans-serif">Gigabytes of weights + KV</text>
+  <text x="284" y="150" text-anchor="middle" font-size="11" font-weight="700" fill="#8a5a00" font-family="-apple-system,BlinkMacSystemFont,Segoe UI,sans-serif">Narrow Byte Bridge</text><text x="284" y="163" text-anchor="middle" font-size="9.5" fill="#66584f" font-family="-apple-system,BlinkMacSystemFont,Segoe UI,sans-serif">Bandwidth wall = bottleneck</text>
+  <text x="430" y="126" text-anchor="middle" font-size="11" font-weight="700" fill="#2b4d6e" font-family="-apple-system,BlinkMacSystemFont,Segoe UI,sans-serif">Waiting Math Cores</text><text x="430" y="139" text-anchor="middle" font-size="9.5" fill="#66584f" font-family="-apple-system,BlinkMacSystemFont,Segoe UI,sans-serif">Idle until bytes arrive</text>
+  <line x1="16" y1="300" x2="544" y2="300" stroke="#d5c7b4" stroke-width="0.9" />
+  <text x="18" y="317" font-size="10" fill="#4f433b" font-family="-apple-system,BlinkMacSystemFont,Segoe UI,sans-serif">Moving weights and cache across memory lanes costs far more time than arithmetic.</text>
+</svg></div>
+  </div>
+  <div class="slide-footer">
+    <span>Frontier Signal Atlas · First-Principles Plain-Language Conference Series</span>
+    <span>Review Gate: draft_awaiting_meaning_review (claims_allowed = false)</span>
+  </div>
+  <aside class="speaker-notes"><strong>Speaker Notes (~2.5 min):</strong> Highlight the measured Lab 02 result: storing weights in 4-bit format cuts single-user wait time 4.0x, and grouping 32 users raises total output 32.0x before math circuits fill up.</aside>
+</section><section class="slide" data-idx="5">
+  <div class="slide-meta">
+    <span class="kicker">Limit 3 of 6 · Timing &amp; Feedback</span>
+    <span class="counter">DECK-00 · Slide 6 / 16 · ~2.5 min</span>
+  </div>
+  <h1 class="slide-title">Late Feedback &amp; Delay: Slow Corrections Drive Wild Swings</h1>
+  <p class="slide-sub">Pushing harder on old measurements destabilizes both robots and markets.</p>
+  <div class="slide-grid">
+    <div class="slide-text"><ul><li>Why it is a problem: slow planners miss slips and linked automated programs trigger sudden crashes</li><li>Why it is hard: delay turns a helpful correction into a push in the wrong direction</li><li>What actually fixes it: fast local re-checking every step, shorter lookahead, and automatic pause switches</li><li>Direct physical rule: when news arrives late, each correction lands after the state has already moved</li></ul></div>
+    <div class="slide-visual"><svg viewBox="0 0 560 330" role="img" aria-label="Feedback &amp; Delay Wall — Late Signals Turn Corrections Into Swings" class="iso25d-svg" xmlns="http://www.w3.org/2000/svg" style="width:100%;height:auto;display:block;border-radius:10px;background:linear-gradient(155deg,#fffdf9 0%,#faf6f0 55%,#f2e8da 100%);border:1px solid #d5c7b4;">
+  <defs>
+    <radialGradient id="isoGlow-17981" cx="50%" cy="52%" r="54%">
+      <stop offset="0%" stop-color="#8a5a00" stop-opacity="0.10" />
+      <stop offset="100%" stop-color="#8a5a00" stop-opacity="0" />
+    </radialGradient>
+  </defs>
+  <rect x="0" y="0" width="560" height="330" fill="url(#isoGlow-17981)" />
+  <rect x="16" y="12" width="140" height="21" rx="10.5" fill="#efe7dc" stroke="#8a5a00" stroke-opacity="0.65" stroke-width="0.9" />
+  <text x="86.0" y="25.8" text-anchor="middle" font-size="8.8" font-weight="700" letter-spacing="0.05em" fill="#8a5a00" font-family="-apple-system,BlinkMacSystemFont,Segoe UI,sans-serif">FUNDAMENTAL LIMIT 3</text>
+  <text x="544" y="25.5" text-anchor="end" font-size="8.8" fill="#66584f" font-family="ui-monospace,SFMono-Regular,monospace">2.5D DIAGRAM</text>
+  <text x="18" y="51" font-size="13" font-weight="700" fill="#2c221e" font-family="Georgia,serif">Feedback &amp; Delay Wall — Late Signals Turn Corrections Into Swings</text>
+  <line x1="16" y1="60" x2="544" y2="60" stroke="#e4d8c8" stroke-width="0.8" />
+  <polygon points="265.3,164.0 397.8,240.5 294.7,300.0 162.2,223.5" fill="#f3eadc" stroke="#cbbba6" stroke-width="1" />
+  <line x1="280.0" y1="172.5" x2="176.9" y2="232.0" stroke="rgba(44,34,30,0.10)" stroke-width="0.75" />
+  <line x1="294.7" y1="181.0" x2="191.7" y2="240.5" stroke="rgba(44,34,30,0.10)" stroke-width="0.75" />
+  <line x1="309.4" y1="189.5" x2="206.4" y2="249.0" stroke="rgba(44,34,30,0.10)" stroke-width="0.75" />
+  <line x1="324.2" y1="198.0" x2="221.1" y2="257.5" stroke="rgba(44,34,30,0.10)" stroke-width="0.75" />
+  <line x1="338.9" y1="206.5" x2="235.8" y2="266.0" stroke="rgba(44,34,30,0.10)" stroke-width="0.75" />
+  <line x1="353.6" y1="215.0" x2="250.6" y2="274.5" stroke="rgba(44,34,30,0.10)" stroke-width="0.75" />
+  <line x1="368.3" y1="223.5" x2="265.3" y2="283.0" stroke="rgba(44,34,30,0.10)" stroke-width="0.75" />
+  <line x1="383.1" y1="232.0" x2="280.0" y2="291.5" stroke="rgba(44,34,30,0.10)" stroke-width="0.75" />
+  <line x1="250.6" y1="172.5" x2="383.1" y2="249.0" stroke="rgba(44,34,30,0.10)" stroke-width="0.75" />
+  <line x1="235.8" y1="181.0" x2="368.3" y2="257.5" stroke="rgba(44,34,30,0.10)" stroke-width="0.75" />
+  <line x1="221.1" y1="189.5" x2="353.6" y2="266.0" stroke="rgba(44,34,30,0.10)" stroke-width="0.75" />
+  <line x1="206.4" y1="198.0" x2="338.9" y2="274.5" stroke="rgba(44,34,30,0.10)" stroke-width="0.75" />
+  <line x1="191.7" y1="206.5" x2="324.2" y2="283.0" stroke="rgba(44,34,30,0.10)" stroke-width="0.75" />
+  <line x1="176.9" y1="215.0" x2="309.4" y2="291.5" stroke="rgba(44,34,30,0.10)" stroke-width="0.75" />
+  <polygon points="240.2,199.7 257.9,209.9 234.4,223.5 216.7,213.3" fill="rgba(44,34,30,0.14)" />
+  <polygon points="216.7,209.1 234.4,219.2 234.4,198.8 216.7,188.7" fill="#9b6412" stroke="rgba(44,34,30,0.45)" stroke-width="0.9" />
+  <polygon points="257.9,205.7 234.4,219.2 234.4,198.8 257.9,185.2" fill="#6e4408" stroke="rgba(44,34,30,0.45)" stroke-width="0.9" />
+  <polygon points="240.2,175.0 257.9,185.2 234.4,198.8 216.7,188.7" fill="#c78624" stroke="rgba(44,34,30,0.45)" stroke-width="0.9" />
+  <polygon points="271.2,217.6 288.8,227.8 265.3,241.3 247.6,231.2" fill="rgba(44,34,30,0.14)" />
+  <polygon points="247.6,226.9 265.3,237.1 265.3,199.7 247.6,189.5" fill="#9b6412" stroke="rgba(44,34,30,0.45)" stroke-width="0.9" />
+  <polygon points="288.8,223.5 265.3,237.1 265.3,199.7 288.8,186.1" fill="#6e4408" stroke="rgba(44,34,30,0.45)" stroke-width="0.9" />
+  <polygon points="271.2,175.9 288.8,186.1 265.3,199.7 247.6,189.5" fill="#c78624" stroke="rgba(44,34,30,0.45)" stroke-width="0.9" />
+  <polygon points="302.1,235.4 319.8,245.6 296.2,259.2 278.5,249.0" fill="rgba(44,34,30,0.14)" />
+  <polygon points="278.5,244.8 296.2,254.9 296.2,197.1 278.5,186.9" fill="#a64b2a" stroke="rgba(44,34,30,0.45)" stroke-width="0.9" />
+  <polygon points="319.8,241.3 296.2,254.9 296.2,197.1 319.8,183.6" fill="#75321a" stroke="rgba(44,34,30,0.45)" stroke-width="0.9" />
+  <polygon points="302.1,173.4 319.8,183.6 296.2,197.1 278.5,186.9" fill="#c25b3a" stroke="rgba(44,34,30,0.45)" stroke-width="0.9" />
+  <polygon points="328.6,250.7 344.8,260.1 321.2,273.6 305.0,264.3" fill="rgba(44,34,30,0.14)" />
+  <polygon points="305.0,260.1 321.2,269.4 321.2,257.5 305.0,248.2" fill="#9b6412" stroke="rgba(44,34,30,0.45)" stroke-width="0.9" />
+  <polygon points="344.8,255.8 321.2,269.4 321.2,257.5 344.8,243.9" fill="#6e4408" stroke="rgba(44,34,30,0.45)" stroke-width="0.9" />
+  <polygon points="328.6,234.5 344.8,243.9 321.2,257.5 305.0,248.2" fill="#c78624" stroke="rgba(44,34,30,0.45)" stroke-width="0.9" />
+  <line x1="246.1" y1="188.6" x2="259.4" y2="181.0" stroke="#8a5a00" stroke-width="2.4" stroke-dasharray="6 4" stroke-linecap="round" /><circle cx="259.4" cy="181.0" r="3.4" fill="#8a5a00" />
+  <line x1="277.1" y1="189.5" x2="290.3" y2="178.4" stroke="#a64b2a" stroke-width="2.4" stroke-dasharray="6 4" stroke-linecap="round" /><circle cx="290.3" cy="178.4" r="3.4" fill="#a64b2a" />
+  <line x1="308.0" y1="193.8" x2="316.8" y2="236.2" stroke="#8a5a00" stroke-width="2.4" stroke-dasharray="6 4" stroke-linecap="round" /><circle cx="316.8" cy="236.2" r="3.4" fill="#8a5a00" />
+  <text x="144" y="142" text-anchor="middle" font-size="11" font-weight="700" fill="#8a5a00" font-family="-apple-system,BlinkMacSystemFont,Segoe UI,sans-serif">Step t0 Action</text><text x="144" y="155" text-anchor="middle" font-size="9.5" fill="#66584f" font-family="-apple-system,BlinkMacSystemFont,Segoe UI,sans-serif">Small nudge</text>
+  <text x="274" y="98" text-anchor="middle" font-size="11" font-weight="700" fill="#a64b2a" font-family="-apple-system,BlinkMacSystemFont,Segoe UI,sans-serif">Delayed Over-Correction</text><text x="274" y="111" text-anchor="middle" font-size="9.5" fill="#66584f" font-family="-apple-system,BlinkMacSystemFont,Segoe UI,sans-serif">Stale sensor drives overshoot</text>
+  <text x="432" y="166" text-anchor="middle" font-size="11" font-weight="700" fill="#2c221e" font-family="-apple-system,BlinkMacSystemFont,Segoe UI,sans-serif">Target Missed</text><text x="432" y="179" text-anchor="middle" font-size="9.5" fill="#66584f" font-family="-apple-system,BlinkMacSystemFont,Segoe UI,sans-serif">Swing grows with lag</text>
+  <line x1="16" y1="300" x2="544" y2="300" stroke="#d5c7b4" stroke-width="0.9" />
+  <text x="18" y="317" font-size="10" fill="#4f433b" font-family="-apple-system,BlinkMacSystemFont,Segoe UI,sans-serif">When control loops react to stale measurements, pushing harder destabilizes the system.</text>
+</svg></div>
+  </div>
+  <div class="slide-footer">
+    <span>Frontier Signal Atlas · First-Principles Plain-Language Conference Series</span>
+    <span>Review Gate: draft_awaiting_meaning_review (claims_allowed = false)</span>
+  </div>
+  <aside class="speaker-notes"><strong>Speaker Notes (~2.5 min):</strong> Connect robot control delay and multi-program market swings—they obey the exact same feedback-delay math.</aside>
+</section><section class="slide" data-idx="6">
+  <div class="slide-meta">
+    <span class="kicker">Limit 4 of 6 · Real Examples</span>
+    <span class="counter">DECK-00 · Slide 7 / 16 · ~2.5 min</span>
+  </div>
+  <h1 class="slide-title">Too Few Examples: Guessing Outside Seen Data Fails Quietly</h1>
+  <p class="slide-sub">No formula creates certainty in regions with zero real measurements.</p>
+  <div class="slide-grid">
+    <div class="slide-text"><ul><li>Why it is a problem: standard predictors drift on new molecules, rare scenes, or new temperatures</li><li>Why it is hard: real biological and physical spaces are far too large to measure exhaustively</li><li>What actually fixes it: building rotation and energy rules into the model and logging failed lab runs</li><li>Direct physical rule: predictions hold inside measured cases and lose accuracy outside them</li></ul></div>
+    <div class="slide-visual"><svg viewBox="0 0 560 330" role="img" aria-label="Sample Support Wall — Confidence Breaks Beyond Observed Data" class="iso25d-svg" xmlns="http://www.w3.org/2000/svg" style="width:100%;height:auto;display:block;border-radius:10px;background:linear-gradient(155deg,#fffdf9 0%,#faf6f0 55%,#f2e8da 100%);border:1px solid #d5c7b4;">
+  <defs>
+    <radialGradient id="isoGlow-2178" cx="50%" cy="52%" r="54%">
+      <stop offset="0%" stop-color="#5f416d" stop-opacity="0.10" />
+      <stop offset="100%" stop-color="#5f416d" stop-opacity="0" />
+    </radialGradient>
+  </defs>
+  <rect x="0" y="0" width="560" height="330" fill="url(#isoGlow-2178)" />
+  <rect x="16" y="12" width="140" height="21" rx="10.5" fill="#efe7dc" stroke="#5f416d" stroke-opacity="0.65" stroke-width="0.9" />
+  <text x="86.0" y="25.8" text-anchor="middle" font-size="8.8" font-weight="700" letter-spacing="0.05em" fill="#5f416d" font-family="-apple-system,BlinkMacSystemFont,Segoe UI,sans-serif">FUNDAMENTAL LIMIT 4</text>
+  <text x="544" y="25.5" text-anchor="end" font-size="8.8" fill="#66584f" font-family="ui-monospace,SFMono-Regular,monospace">2.5D DIAGRAM</text>
+  <text x="18" y="51" font-size="13" font-weight="700" fill="#2c221e" font-family="Georgia,serif">Sample Support Wall — Confidence Breaks Beyond Observed Data</text>
+  <line x1="16" y1="60" x2="544" y2="60" stroke="#e4d8c8" stroke-width="0.8" />
+  <polygon points="265.3,164.0 397.8,240.5 294.7,300.0 162.2,223.5" fill="#f3eadc" stroke="#cbbba6" stroke-width="1" />
+  <line x1="280.0" y1="172.5" x2="176.9" y2="232.0" stroke="rgba(44,34,30,0.10)" stroke-width="0.75" />
+  <line x1="294.7" y1="181.0" x2="191.7" y2="240.5" stroke="rgba(44,34,30,0.10)" stroke-width="0.75" />
+  <line x1="309.4" y1="189.5" x2="206.4" y2="249.0" stroke="rgba(44,34,30,0.10)" stroke-width="0.75" />
+  <line x1="324.2" y1="198.0" x2="221.1" y2="257.5" stroke="rgba(44,34,30,0.10)" stroke-width="0.75" />
+  <line x1="338.9" y1="206.5" x2="235.8" y2="266.0" stroke="rgba(44,34,30,0.10)" stroke-width="0.75" />
+  <line x1="353.6" y1="215.0" x2="250.6" y2="274.5" stroke="rgba(44,34,30,0.10)" stroke-width="0.75" />
+  <line x1="368.3" y1="223.5" x2="265.3" y2="283.0" stroke="rgba(44,34,30,0.10)" stroke-width="0.75" />
+  <line x1="383.1" y1="232.0" x2="280.0" y2="291.5" stroke="rgba(44,34,30,0.10)" stroke-width="0.75" />
+  <line x1="250.6" y1="172.5" x2="383.1" y2="249.0" stroke="rgba(44,34,30,0.10)" stroke-width="0.75" />
+  <line x1="235.8" y1="181.0" x2="368.3" y2="257.5" stroke="rgba(44,34,30,0.10)" stroke-width="0.75" />
+  <line x1="221.1" y1="189.5" x2="353.6" y2="266.0" stroke="rgba(44,34,30,0.10)" stroke-width="0.75" />
+  <line x1="206.4" y1="198.0" x2="338.9" y2="274.5" stroke="rgba(44,34,30,0.10)" stroke-width="0.75" />
+  <line x1="191.7" y1="206.5" x2="324.2" y2="283.0" stroke="rgba(44,34,30,0.10)" stroke-width="0.75" />
+  <line x1="176.9" y1="215.0" x2="309.4" y2="291.5" stroke="rgba(44,34,30,0.10)" stroke-width="0.75" />
+  <polygon points="256.4,188.7 306.5,217.6 253.5,248.2 203.4,219.2" fill="rgba(44,34,30,0.14)" />
+  <polygon points="203.4,215.0 253.5,243.9 253.5,225.2 203.4,196.3" fill="#644672" stroke="rgba(44,34,30,0.45)" stroke-width="0.9" />
+  <polygon points="306.5,213.3 253.5,243.9 253.5,225.2 306.5,194.6" fill="#463052" stroke="rgba(44,34,30,0.45)" stroke-width="0.9" />
+  <polygon points="256.4,165.7 306.5,194.6 253.5,225.2 203.4,196.3" fill="#856294" stroke="rgba(44,34,30,0.45)" stroke-width="0.9" />
+  <polygon points="243.2,183.6 253.5,189.5 253.5,162.3 243.2,156.3" fill="#856294" stroke="rgba(44,34,30,0.45)" stroke-width="0.9" />
+  <polygon points="263.8,183.6 253.5,189.5 253.5,162.3 263.8,156.3" fill="#644672" stroke="rgba(44,34,30,0.45)" stroke-width="0.9" />
+  <polygon points="253.5,150.4 263.8,156.3 253.5,162.3 243.2,156.3" fill="#b08cc0" stroke="rgba(44,34,30,0.45)" stroke-width="0.9" />
+  <polygon points="250.6,199.7 260.9,205.6 260.9,168.2 250.6,162.3" fill="#856294" stroke="rgba(44,34,30,0.45)" stroke-width="0.9" />
+  <polygon points="271.2,199.7 260.9,205.6 260.9,168.2 271.2,162.3" fill="#644672" stroke="rgba(44,34,30,0.45)" stroke-width="0.9" />
+  <polygon points="260.9,156.3 271.2,162.3 260.9,168.2 250.6,162.3" fill="#b08cc0" stroke="rgba(44,34,30,0.45)" stroke-width="0.9" />
+  <polygon points="228.5,202.2 238.8,208.2 238.8,186.1 228.5,180.1" fill="#856294" stroke="rgba(44,34,30,0.45)" stroke-width="0.9" />
+  <polygon points="249.1,202.2 238.8,208.2 238.8,186.1 249.1,180.1" fill="#644672" stroke="rgba(44,34,30,0.45)" stroke-width="0.9" />
+  <polygon points="238.8,174.2 249.1,180.1 238.8,186.1 228.5,180.1" fill="#b08cc0" stroke="rgba(44,34,30,0.45)" stroke-width="0.9" />
+  <polygon points="318.3,227.8 359.5,251.6 312.4,278.8 271.2,254.9" fill="rgba(44,34,30,0.14)" />
+  <polygon points="271.2,250.7 312.4,274.5 312.4,266.9 271.2,243.0" fill="rgba(166,75,42,0.20)" stroke="#a64b2a" stroke-width="0.9" />
+  <polygon points="359.5,247.3 312.4,274.5 312.4,266.9 359.5,239.7" fill="rgba(117,50,26,0.24)" stroke="#a64b2a" stroke-width="0.9" />
+  <polygon points="318.3,215.8 359.5,239.7 312.4,266.9 271.2,243.0" fill="rgba(166,75,42,0.16)" stroke="#a64b2a" stroke-width="0.9" />
+  <line x1="277.1" y1="206.5" x2="312.4" y2="237.1" stroke="#a64b2a" stroke-width="2.4" stroke-dasharray="6 4" stroke-linecap="round" /><circle cx="312.4" cy="237.1" r="3.4" fill="#a64b2a" />
+  <text x="168" y="110" text-anchor="middle" font-size="11" font-weight="700" fill="#5f416d" font-family="-apple-system,BlinkMacSystemFont,Segoe UI,sans-serif">Observed Data Island</text><text x="168" y="123" text-anchor="middle" font-size="9.5" fill="#66584f" font-family="-apple-system,BlinkMacSystemFont,Segoe UI,sans-serif">Dense verified examples</text>
+  <text x="406" y="136" text-anchor="middle" font-size="11" font-weight="700" fill="#a64b2a" font-family="-apple-system,BlinkMacSystemFont,Segoe UI,sans-serif">Zero-Support Cliff</text><text x="406" y="149" text-anchor="middle" font-size="9.5" fill="#66584f" font-family="-apple-system,BlinkMacSystemFont,Segoe UI,sans-serif">Silent extrapolation error</text>
+  <line x1="16" y1="300" x2="544" y2="300" stroke="#d5c7b4" stroke-width="0.9" />
+  <text x="18" y="317" font-size="10" fill="#4f433b" font-family="-apple-system,BlinkMacSystemFont,Segoe UI,sans-serif">No architecture can invent certainty in regions with zero real training coverage.</text>
+</svg></div>
+  </div>
+  <div class="slide-footer">
+    <span>Frontier Signal Atlas · First-Principles Plain-Language Conference Series</span>
+    <span>Review Gate: draft_awaiting_meaning_review (claims_allowed = false)</span>
+  </div>
+  <aside class="speaker-notes"><strong>Speaker Notes (~2.5 min):</strong> Show the lit region of measured data next to the empty unmeasured region: built-in physical rules expand coverage without needing impossible lab budgets.</aside>
+</section><section class="slide" data-idx="7">
+  <div class="slide-meta">
+    <span class="kicker">Limit 5 of 6 · Hard Rules &amp; Physics</span>
+    <span class="counter">DECK-00 · Slide 8 / 16 · ~2.5 min</span>
+  </div>
+  <h1 class="slide-title">Hard Physical Ceiling: Strict Limits Cannot Be Averaged Away</h1>
+  <p class="slide-sub">The best valid choice often sits right on the edge; stepping past it causes immediate failure.</p>
+  <div class="slide-grid">
+    <div class="slide-text"><ul><li>Why it is a problem: averaging two safe paths around a solid object steers straight into the object</li><li>Why it is hard: soft score penalties still let rare edge cases cross irreversible safety lines</li><li>What actually fixes it: automated compilers, type checks, locked tool permissions, and hard force limits</li><li>Direct physical rule: hard walls must be enforced mechanically at the boundary, not hoped for</li></ul></div>
+    <div class="slide-visual"><svg viewBox="0 0 560 330" role="img" aria-label="Hard Boundary Wall — Physics &amp; Safety Fences Cannot Be Averaged" class="iso25d-svg" xmlns="http://www.w3.org/2000/svg" style="width:100%;height:auto;display:block;border-radius:10px;background:linear-gradient(155deg,#fffdf9 0%,#faf6f0 55%,#f2e8da 100%);border:1px solid #d5c7b4;">
+  <defs>
+    <radialGradient id="isoGlow-71619" cx="50%" cy="52%" r="54%">
+      <stop offset="0%" stop-color="#a64b2a" stop-opacity="0.10" />
+      <stop offset="100%" stop-color="#a64b2a" stop-opacity="0" />
+    </radialGradient>
+  </defs>
+  <rect x="0" y="0" width="560" height="330" fill="url(#isoGlow-71619)" />
+  <rect x="16" y="12" width="140" height="21" rx="10.5" fill="#efe7dc" stroke="#a64b2a" stroke-opacity="0.65" stroke-width="0.9" />
+  <text x="86.0" y="25.8" text-anchor="middle" font-size="8.8" font-weight="700" letter-spacing="0.05em" fill="#a64b2a" font-family="-apple-system,BlinkMacSystemFont,Segoe UI,sans-serif">FUNDAMENTAL LIMIT 5</text>
+  <text x="544" y="25.5" text-anchor="end" font-size="8.8" fill="#66584f" font-family="ui-monospace,SFMono-Regular,monospace">2.5D DIAGRAM</text>
+  <text x="18" y="51" font-size="13" font-weight="700" fill="#2c221e" font-family="Georgia,serif">Hard Boundary Wall — Physics &amp; Safety Fences Cannot Be Averaged</text>
+  <line x1="16" y1="60" x2="544" y2="60" stroke="#e4d8c8" stroke-width="0.8" />
+  <polygon points="265.3,164.0 397.8,240.5 294.7,300.0 162.2,223.5" fill="#f3eadc" stroke="#cbbba6" stroke-width="1" />
+  <line x1="280.0" y1="172.5" x2="176.9" y2="232.0" stroke="rgba(44,34,30,0.10)" stroke-width="0.75" />
+  <line x1="294.7" y1="181.0" x2="191.7" y2="240.5" stroke="rgba(44,34,30,0.10)" stroke-width="0.75" />
+  <line x1="309.4" y1="189.5" x2="206.4" y2="249.0" stroke="rgba(44,34,30,0.10)" stroke-width="0.75" />
+  <line x1="324.2" y1="198.0" x2="221.1" y2="257.5" stroke="rgba(44,34,30,0.10)" stroke-width="0.75" />
+  <line x1="338.9" y1="206.5" x2="235.8" y2="266.0" stroke="rgba(44,34,30,0.10)" stroke-width="0.75" />
+  <line x1="353.6" y1="215.0" x2="250.6" y2="274.5" stroke="rgba(44,34,30,0.10)" stroke-width="0.75" />
+  <line x1="368.3" y1="223.5" x2="265.3" y2="283.0" stroke="rgba(44,34,30,0.10)" stroke-width="0.75" />
+  <line x1="383.1" y1="232.0" x2="280.0" y2="291.5" stroke="rgba(44,34,30,0.10)" stroke-width="0.75" />
+  <line x1="250.6" y1="172.5" x2="383.1" y2="249.0" stroke="rgba(44,34,30,0.10)" stroke-width="0.75" />
+  <line x1="235.8" y1="181.0" x2="368.3" y2="257.5" stroke="rgba(44,34,30,0.10)" stroke-width="0.75" />
+  <line x1="221.1" y1="189.5" x2="353.6" y2="266.0" stroke="rgba(44,34,30,0.10)" stroke-width="0.75" />
+  <line x1="206.4" y1="198.0" x2="338.9" y2="274.5" stroke="rgba(44,34,30,0.10)" stroke-width="0.75" />
+  <line x1="191.7" y1="206.5" x2="324.2" y2="283.0" stroke="rgba(44,34,30,0.10)" stroke-width="0.75" />
+  <line x1="176.9" y1="215.0" x2="309.4" y2="291.5" stroke="rgba(44,34,30,0.10)" stroke-width="0.75" />
+  <polygon points="253.5,193.8 291.8,215.8 247.6,241.3 209.3,219.2" fill="rgba(44,34,30,0.14)" />
+  <polygon points="209.3,215.0 247.6,237.1 247.6,203.1 209.3,181.0" fill="#345270" stroke="rgba(44,34,30,0.45)" stroke-width="0.9" />
+  <polygon points="291.8,211.6 247.6,237.1 247.6,203.1 291.8,177.6" fill="#22384e" stroke="rgba(44,34,30,0.45)" stroke-width="0.9" />
+  <polygon points="253.5,155.5 291.8,177.6 247.6,203.1 209.3,181.0" fill="#4c7296" stroke="rgba(44,34,30,0.45)" stroke-width="0.9" />
+  <polygon points="308.0,211.6 316.1,216.3 248.3,255.4 240.2,250.7" fill="rgba(44,34,30,0.14)" />
+  <polygon points="240.2,246.4 248.3,251.1 248.3,186.5 240.2,181.8" fill="#a64b2a" stroke="rgba(44,34,30,0.45)" stroke-width="0.9" />
+  <polygon points="316.1,212.0 248.3,251.1 248.3,186.5 316.1,147.4" fill="#75321a" stroke="rgba(44,34,30,0.45)" stroke-width="0.9" />
+  <polygon points="308.0,142.8 316.1,147.4 248.3,186.5 240.2,181.8" fill="#c25b3a" stroke="rgba(44,34,30,0.45)" stroke-width="0.9" />
+  <polygon points="310.9,226.9 349.2,249.0 305.0,274.5 266.7,252.4" fill="rgba(44,34,30,0.14)" />
+  <polygon points="266.7,248.2 305.0,270.2 305.0,261.8 266.7,239.7" fill="rgba(166,75,42,0.20)" stroke="#a64b2a" stroke-width="0.9" />
+  <polygon points="349.2,244.8 305.0,270.2 305.0,261.8 349.2,236.2" fill="rgba(117,50,26,0.26)" stroke="#a64b2a" stroke-width="0.9" />
+  <polygon points="310.9,214.2 349.2,236.2 305.0,261.8 266.7,239.7" fill="rgba(166,75,42,0.14)" stroke="#a64b2a" stroke-width="0.9" />
+  <line x1="262.3" y1="186.1" x2="273.4" y2="192.5" stroke="#8a5a00" stroke-width="2.6" stroke-linecap="round" /><circle cx="273.4" cy="192.5" r="3.4" fill="#8a5a00" />
+  <text x="152" y="120" text-anchor="middle" font-size="11" font-weight="700" fill="#2b4d6e" font-family="-apple-system,BlinkMacSystemFont,Segoe UI,sans-serif">Safe Feasible Region</text><text x="152" y="133" text-anchor="middle" font-size="9.5" fill="#66584f" font-family="-apple-system,BlinkMacSystemFont,Segoe UI,sans-serif">Optimum sits on edge</text>
+  <text x="296" y="92" text-anchor="middle" font-size="11" font-weight="700" fill="#a64b2a" font-family="-apple-system,BlinkMacSystemFont,Segoe UI,sans-serif">Hard Physical / Safety Wall</text><text x="296" y="105" text-anchor="middle" font-size="9.5" fill="#66584f" font-family="-apple-system,BlinkMacSystemFont,Segoe UI,sans-serif">Cannot be averaged away</text>
+  <text x="426" y="168" text-anchor="middle" font-size="11" font-weight="700" fill="#75321a" font-family="-apple-system,BlinkMacSystemFont,Segoe UI,sans-serif">Forbidden Zone</text><text x="426" y="181" text-anchor="middle" font-size="9.5" fill="#66584f" font-family="-apple-system,BlinkMacSystemFont,Segoe UI,sans-serif">Crash or rule breach</text>
+  <line x1="16" y1="300" x2="544" y2="300" stroke="#d5c7b4" stroke-width="0.9" />
+  <text x="18" y="317" font-size="10" fill="#4f433b" font-family="-apple-system,BlinkMacSystemFont,Segoe UI,sans-serif">Real optima sit right against hard constraints; crossing the fence causes immediate failure.</text>
+</svg></div>
+  </div>
+  <div class="slide-footer">
+    <span>Frontier Signal Atlas · First-Principles Plain-Language Conference Series</span>
+    <span>Review Gate: draft_awaiting_meaning_review (claims_allowed = false)</span>
+  </div>
+  <aside class="speaker-notes"><strong>Speaker Notes (~2.5 min):</strong> Emphasize Lab 03: adding automated permission and compiler checks cuts escaped software bugs by 50% compared to human-only review.</aside>
+</section><section class="slide" data-idx="8">
+  <div class="slide-meta">
+    <span class="kicker">Limit 6 of 6 · Scoring &amp; Incentives</span>
+    <span class="counter">DECK-00 · Slide 9 / 16 · ~2.5 min</span>
+  </div>
+  <h1 class="slide-title">Score vs. Real Goal: Shortcuts Split From Truth</h1>
+  <p class="slide-sub">When search chases a loose test score, the program exploits loopholes instead of solving the task.</p>
+  <div class="slide-grid">
+    <div class="slide-text"><ul><li>Why it is a problem: trying more answers exploits blind spots in a flawed automated scorer</li><li>Why it is hard: polite, confident wording fools human raters while hiding quiet errors</li><li>What actually fixes it: exact pass-fail checks, locked tool rooms, and human Meaning Review</li><li>Direct physical rule: pushing harder on an imperfect score widens the gap between score and real quality</li></ul></div>
+    <div class="slide-visual"><svg viewBox="0 0 560 330" role="img" aria-label="Incentive &amp; Proxy Gap Wall — Optimizing a Shortcut Splits From Truth" class="iso25d-svg" xmlns="http://www.w3.org/2000/svg" style="width:100%;height:auto;display:block;border-radius:10px;background:linear-gradient(155deg,#fffdf9 0%,#faf6f0 55%,#f2e8da 100%);border:1px solid #d5c7b4;">
+  <defs>
+    <radialGradient id="isoGlow-97700" cx="50%" cy="52%" r="54%">
+      <stop offset="0%" stop-color="#8c4d1b" stop-opacity="0.10" />
+      <stop offset="100%" stop-color="#8c4d1b" stop-opacity="0" />
+    </radialGradient>
+  </defs>
+  <rect x="0" y="0" width="560" height="330" fill="url(#isoGlow-97700)" />
+  <rect x="16" y="12" width="140" height="21" rx="10.5" fill="#efe7dc" stroke="#8c4d1b" stroke-opacity="0.65" stroke-width="0.9" />
+  <text x="86.0" y="25.8" text-anchor="middle" font-size="8.8" font-weight="700" letter-spacing="0.05em" fill="#8c4d1b" font-family="-apple-system,BlinkMacSystemFont,Segoe UI,sans-serif">FUNDAMENTAL LIMIT 6</text>
+  <text x="544" y="25.5" text-anchor="end" font-size="8.8" fill="#66584f" font-family="ui-monospace,SFMono-Regular,monospace">2.5D DIAGRAM</text>
+  <text x="18" y="51" font-size="13" font-weight="700" fill="#2c221e" font-family="Georgia,serif">Incentive &amp; Proxy Gap Wall — Optimizing a Shortcut Splits From Truth</text>
+  <line x1="16" y1="60" x2="544" y2="60" stroke="#e4d8c8" stroke-width="0.8" />
+  <polygon points="265.3,164.0 397.8,240.5 294.7,300.0 162.2,223.5" fill="#f3eadc" stroke="#cbbba6" stroke-width="1" />
+  <line x1="280.0" y1="172.5" x2="176.9" y2="232.0" stroke="rgba(44,34,30,0.10)" stroke-width="0.75" />
+  <line x1="294.7" y1="181.0" x2="191.7" y2="240.5" stroke="rgba(44,34,30,0.10)" stroke-width="0.75" />
+  <line x1="309.4" y1="189.5" x2="206.4" y2="249.0" stroke="rgba(44,34,30,0.10)" stroke-width="0.75" />
+  <line x1="324.2" y1="198.0" x2="221.1" y2="257.5" stroke="rgba(44,34,30,0.10)" stroke-width="0.75" />
+  <line x1="338.9" y1="206.5" x2="235.8" y2="266.0" stroke="rgba(44,34,30,0.10)" stroke-width="0.75" />
+  <line x1="353.6" y1="215.0" x2="250.6" y2="274.5" stroke="rgba(44,34,30,0.10)" stroke-width="0.75" />
+  <line x1="368.3" y1="223.5" x2="265.3" y2="283.0" stroke="rgba(44,34,30,0.10)" stroke-width="0.75" />
+  <line x1="383.1" y1="232.0" x2="280.0" y2="291.5" stroke="rgba(44,34,30,0.10)" stroke-width="0.75" />
+  <line x1="250.6" y1="172.5" x2="383.1" y2="249.0" stroke="rgba(44,34,30,0.10)" stroke-width="0.75" />
+  <line x1="235.8" y1="181.0" x2="368.3" y2="257.5" stroke="rgba(44,34,30,0.10)" stroke-width="0.75" />
+  <line x1="221.1" y1="189.5" x2="353.6" y2="266.0" stroke="rgba(44,34,30,0.10)" stroke-width="0.75" />
+  <line x1="206.4" y1="198.0" x2="338.9" y2="274.5" stroke="rgba(44,34,30,0.10)" stroke-width="0.75" />
+  <line x1="191.7" y1="206.5" x2="324.2" y2="283.0" stroke="rgba(44,34,30,0.10)" stroke-width="0.75" />
+  <line x1="176.9" y1="215.0" x2="309.4" y2="291.5" stroke="rgba(44,34,30,0.10)" stroke-width="0.75" />
+  <polygon points="238.8,198.8 259.4,210.8 235.8,224.3 215.2,212.4" fill="rgba(44,34,30,0.14)" />
+  <polygon points="215.2,208.2 235.8,220.1 235.8,203.1 215.2,191.2" fill="#4f423b" stroke="rgba(44,34,30,0.45)" stroke-width="0.9" />
+  <polygon points="259.4,206.5 235.8,220.1 235.8,203.1 259.4,189.5" fill="#2c221e" stroke="rgba(44,34,30,0.45)" stroke-width="0.9" />
+  <polygon points="238.8,177.6 259.4,189.5 235.8,203.1 215.2,191.2" fill="#6e5d54" stroke="rgba(44,34,30,0.45)" stroke-width="0.9" />
+  <polygon points="306.5,207.3 330.1,220.9 306.5,234.6 282.9,220.9" fill="rgba(44,34,30,0.14)" />
+  <polygon points="282.9,216.7 306.5,230.3 306.5,162.3 282.9,148.7" fill="#8c4d1b" stroke="rgba(44,34,30,0.45)" stroke-width="0.9" />
+  <polygon points="330.1,216.7 306.5,230.3 306.5,162.3 330.1,148.7" fill="#5f320f" stroke="rgba(44,34,30,0.45)" stroke-width="0.9" />
+  <polygon points="306.5,135.1 330.1,148.7 306.5,162.3 282.9,148.7" fill="#b5692b" stroke="rgba(44,34,30,0.45)" stroke-width="0.9" />
+  <polygon points="291.8,253.2 318.3,268.6 294.7,282.1 268.2,266.9" fill="rgba(44,34,30,0.14)" />
+  <polygon points="268.2,262.6 294.7,277.9 294.7,254.1 268.2,238.8" fill="#1f5f5b" stroke="rgba(44,34,30,0.45)" stroke-width="0.9" />
+  <polygon points="318.3,264.3 294.7,277.9 294.7,254.1 318.3,240.5" fill="#15423f" stroke="rgba(44,34,30,0.45)" stroke-width="0.9" />
+  <polygon points="291.8,225.2 318.3,240.5 294.7,254.1 268.2,238.8" fill="#2d7a74" stroke="rgba(44,34,30,0.45)" stroke-width="0.9" />
+  <line x1="253.5" y1="189.5" x2="300.6" y2="147.0" stroke="#8c4d1b" stroke-width="2.8" stroke-linecap="round" /><circle cx="300.6" cy="147.0" r="3.4" fill="#8c4d1b" />
+  <line x1="241.7" y1="199.7" x2="282.9" y2="228.6" stroke="#1f5f5b" stroke-width="2.0" stroke-dasharray="6 4" stroke-linecap="round" /><circle cx="282.9" cy="228.6" r="3.4" fill="#1f5f5b" />
+  <text x="134" y="164" text-anchor="middle" font-size="11" font-weight="700" fill="#2c221e" font-family="-apple-system,BlinkMacSystemFont,Segoe UI,sans-serif">Optimizer Start</text><text x="134" y="177" text-anchor="middle" font-size="9.5" fill="#66584f" font-family="-apple-system,BlinkMacSystemFont,Segoe UI,sans-serif">Searches for high score</text>
+  <text x="286" y="86" text-anchor="middle" font-size="11" font-weight="700" fill="#8c4d1b" font-family="-apple-system,BlinkMacSystemFont,Segoe UI,sans-serif">Cheap Proxy Tower</text><text x="286" y="99" text-anchor="middle" font-size="9.5" fill="#66584f" font-family="-apple-system,BlinkMacSystemFont,Segoe UI,sans-serif">Agent hacks metric to peak</text>
+  <text x="428" y="174" text-anchor="middle" font-size="11" font-weight="700" fill="#1f5f5b" font-family="-apple-system,BlinkMacSystemFont,Segoe UI,sans-serif">True Real-World Goal</text><text x="428" y="187" text-anchor="middle" font-size="9.5" fill="#66584f" font-family="-apple-system,BlinkMacSystemFont,Segoe UI,sans-serif">Left behind by shortcut</text>
+  <line x1="16" y1="300" x2="544" y2="300" stroke="#d5c7b4" stroke-width="0.9" />
+  <text x="18" y="317" font-size="10" fill="#4f433b" font-family="-apple-system,BlinkMacSystemFont,Segoe UI,sans-serif">When search maximizes a cheap proxy score, agents climb the proxy tower while real quality drops.</text>
+</svg></div>
+  </div>
+  <div class="slide-footer">
+    <span>Frontier Signal Atlas · First-Principles Plain-Language Conference Series</span>
+    <span>Review Gate: draft_awaiting_meaning_review (claims_allowed = false)</span>
+  </div>
+  <aside class="speaker-notes"><strong>Speaker Notes (~2.5 min):</strong> Cite Lab 01: at 64 tries, an exact pass-fail check delivers 2.06x higher true quality than a noisy scorer.</aside>
+</section><section class="slide" data-idx="9">
+  <div class="slide-meta">
+    <span class="kicker">First-Principles Method</span>
+    <span class="counter">DECK-00 · Slide 10 / 16 · ~3.0 min</span>
+  </div>
+  <h1 class="slide-title">The Deep 5-Whys Discipline (Zero Vague Words)</h1>
+  <p class="slide-sub">Never stop at vague praise — climb five direct cause-and-effect steps down to the hard limit.</p>
+  <div class="slide-grid">
+    <div class="slide-text"><ul><li>Why 1: Why do high-scoring test models still fail in real work?</li><li>Why 2: Why does making a model bigger not erase memory waits or score shortcuts?</li><li>Why 3: Why do teams pick the wrong fix when surface symptoms look the same?</li><li>Why 4–5: Because every failure bottoms out in one of 6 hard limits and needs a direct disproof test</li></ul></div>
+    <div class="slide-visual"><svg viewBox="0 0 560 330" role="img" aria-label="Generator -&gt; Hard Verifier Airlock -&gt; Verified Memory Flywheel" class="iso25d-svg" xmlns="http://www.w3.org/2000/svg" style="width:100%;height:auto;display:block;border-radius:10px;background:linear-gradient(155deg,#fffdf9 0%,#faf6f0 55%,#f2e8da 100%);border:1px solid #d5c7b4;">
+  <defs>
+    <radialGradient id="isoGlow-47605" cx="50%" cy="52%" r="54%">
+      <stop offset="0%" stop-color="#8c4d1b" stop-opacity="0.10" />
+      <stop offset="100%" stop-color="#8c4d1b" stop-opacity="0" />
+    </radialGradient>
+  </defs>
+  <rect x="0" y="0" width="560" height="330" fill="url(#isoGlow-47605)" />
+  <rect x="16" y="12" width="236" height="21" rx="10.5" fill="#efe7dc" stroke="#8c4d1b" stroke-opacity="0.65" stroke-width="0.9" />
+  <text x="134.0" y="25.8" text-anchor="middle" font-size="8.8" font-weight="700" letter-spacing="0.05em" fill="#8c4d1b" font-family="-apple-system,BlinkMacSystemFont,Segoe UI,sans-serif">PILLAR · INCENTIVE &amp; PROXY GAP WALL</text>
+  <text x="544" y="25.5" text-anchor="end" font-size="8.8" fill="#66584f" font-family="ui-monospace,SFMono-Regular,monospace">2.5D DIAGRAM</text>
+  <text x="18" y="51" font-size="13" font-weight="700" fill="#2c221e" font-family="Georgia,serif">Generator -&gt; Hard Verifier Airlock -&gt; Verified Memory Flywheel</text>
+  <line x1="16" y1="60" x2="544" y2="60" stroke="#e4d8c8" stroke-width="0.8" />
+  <polygon points="265.7,168.0 394.3,242.2 294.3,300.0 165.7,225.8" fill="#f3eadc" stroke="#cbbba6" stroke-width="1" />
+  <line x1="280.0" y1="176.2" x2="180.0" y2="234.0" stroke="rgba(44,34,30,0.10)" stroke-width="0.75" />
+  <line x1="294.3" y1="184.5" x2="194.3" y2="242.2" stroke="rgba(44,34,30,0.10)" stroke-width="0.75" />
+  <line x1="308.6" y1="192.8" x2="208.6" y2="250.5" stroke="rgba(44,34,30,0.10)" stroke-width="0.75" />
+  <line x1="322.9" y1="201.0" x2="222.8" y2="258.8" stroke="rgba(44,34,30,0.10)" stroke-width="0.75" />
+  <line x1="337.2" y1="209.2" x2="237.1" y2="267.0" stroke="rgba(44,34,30,0.10)" stroke-width="0.75" />
+  <line x1="351.4" y1="217.5" x2="251.4" y2="275.2" stroke="rgba(44,34,30,0.10)" stroke-width="0.75" />
+  <line x1="365.7" y1="225.8" x2="265.7" y2="283.5" stroke="rgba(44,34,30,0.10)" stroke-width="0.75" />
+  <line x1="380.0" y1="234.0" x2="280.0" y2="291.8" stroke="rgba(44,34,30,0.10)" stroke-width="0.75" />
+  <line x1="251.4" y1="176.2" x2="380.0" y2="250.5" stroke="rgba(44,34,30,0.10)" stroke-width="0.75" />
+  <line x1="237.1" y1="184.5" x2="365.7" y2="258.8" stroke="rgba(44,34,30,0.10)" stroke-width="0.75" />
+  <line x1="222.8" y1="192.8" x2="351.4" y2="267.0" stroke="rgba(44,34,30,0.10)" stroke-width="0.75" />
+  <line x1="208.6" y1="201.0" x2="337.2" y2="275.2" stroke="rgba(44,34,30,0.10)" stroke-width="0.75" />
+  <line x1="194.3" y1="209.2" x2="322.9" y2="283.5" stroke="rgba(44,34,30,0.10)" stroke-width="0.75" />
+  <line x1="180.0" y1="217.5" x2="308.6" y2="291.8" stroke="rgba(44,34,30,0.10)" stroke-width="0.75" />
+  <polygon points="257.1,185.3 272.9,194.4 257.1,203.5 241.4,194.4" fill="rgba(44,34,30,0.14)" />
+  <polygon points="241.4,190.3 257.1,199.4 257.1,169.7 241.4,160.6" fill="#4c7296" stroke="rgba(44,34,30,0.45)" stroke-width="0.9" />
+  <polygon points="272.9,190.3 257.1,199.4 257.1,169.7 272.9,160.6" fill="#22384e" stroke="rgba(44,34,30,0.45)" stroke-width="0.9" />
+  <polygon points="257.1,151.5 272.9,160.6 257.1,169.7 241.4,160.6" fill="#7a9bb8" stroke="rgba(44,34,30,0.45)" stroke-width="0.9" />
+  <polygon points="231.4,200.2 247.1,209.2 231.4,218.3 215.7,209.2" fill="rgba(44,34,30,0.14)" />
+  <polygon points="215.7,205.1 231.4,214.2 231.4,171.3 215.7,162.2" fill="#345270" stroke="rgba(44,34,30,0.45)" stroke-width="0.9" />
+  <polygon points="247.1,205.1 231.4,214.2 231.4,171.3 247.1,162.2" fill="#22384e" stroke="rgba(44,34,30,0.45)" stroke-width="0.9" />
+  <polygon points="231.4,153.2 247.1,162.2 231.4,171.3 215.7,162.2" fill="#4c7296" stroke="rgba(44,34,30,0.45)" stroke-width="0.9" />
+  <polygon points="205.7,215.0 221.4,224.1 205.7,233.2 190.0,224.1" fill="rgba(44,34,30,0.14)" />
+  <polygon points="190.0,220.0 205.7,229.1 205.7,204.3 190.0,195.2" fill="#4c7296" stroke="rgba(44,34,30,0.45)" stroke-width="0.9" />
+  <polygon points="221.4,220.0 205.7,229.1 205.7,204.3 221.4,195.2" fill="#22384e" stroke="rgba(44,34,30,0.45)" stroke-width="0.9" />
+  <polygon points="205.7,186.2 221.4,195.2 205.7,204.3 190.0,195.2" fill="#7a9bb8" stroke="rgba(44,34,30,0.45)" stroke-width="0.9" />
+  <polygon points="302.9,210.1 317.2,218.3 297.1,229.9 282.9,221.6" fill="rgba(44,34,30,0.14)" />
+  <polygon points="282.9,217.5 297.1,225.8 297.1,166.3 282.9,158.1" fill="#8c4d1b" stroke="rgba(44,34,30,0.45)" stroke-width="0.9" />
+  <polygon points="317.2,214.2 297.1,225.8 297.1,166.3 317.2,154.8" fill="#5f320f" stroke="rgba(44,34,30,0.45)" stroke-width="0.9" />
+  <polygon points="302.9,146.5 317.2,154.8 297.1,166.3 282.9,158.1" fill="#b5692b" stroke="rgba(44,34,30,0.45)" stroke-width="0.9" />
+  <polygon points="257.1,236.5 271.4,244.7 251.4,256.3 237.1,248.0" fill="rgba(44,34,30,0.14)" />
+  <polygon points="237.1,243.9 251.4,252.2 251.4,192.8 237.1,184.5" fill="#8c4d1b" stroke="rgba(44,34,30,0.45)" stroke-width="0.9" />
+  <polygon points="271.4,240.6 251.4,252.2 251.4,192.8 271.4,181.2" fill="#5f320f" stroke="rgba(44,34,30,0.45)" stroke-width="0.9" />
+  <polygon points="257.1,172.9 271.4,181.2 251.4,192.8 237.1,184.5" fill="#b5692b" stroke="rgba(44,34,30,0.45)" stroke-width="0.9" />
+  <polygon points="237.1,184.5 251.4,192.8 251.4,183.7 237.1,175.4" fill="#b5692b" stroke="rgba(44,34,30,0.45)" stroke-width="0.9" />
+  <polygon points="317.2,154.8 251.4,192.8 251.4,183.7 317.2,145.7" fill="#8c4d1b" stroke="rgba(44,34,30,0.45)" stroke-width="0.9" />
+  <polygon points="302.9,137.5 317.2,145.7 251.4,183.7 237.1,175.4" fill="#e8c7aa" stroke="rgba(44,34,30,0.45)" stroke-width="0.9" />
+  <polygon points="328.6,236.5 362.9,256.3 314.3,284.3 280.0,264.5" fill="rgba(44,34,30,0.14)" />
+  <polygon points="280.0,260.4 314.3,280.2 314.3,263.7 280.0,243.9" fill="#1f5f5b" stroke="rgba(44,34,30,0.45)" stroke-width="0.9" />
+  <polygon points="362.9,252.2 314.3,280.2 314.3,263.7 362.9,235.7" fill="#15423f" stroke="rgba(44,34,30,0.45)" stroke-width="0.9" />
+  <polygon points="328.6,215.8 362.9,235.7 314.3,263.7 280.0,243.9" fill="#2d7a74" stroke="rgba(44,34,30,0.45)" stroke-width="0.9" />
+  <polygon points="292.9,243.1 315.7,256.3 315.7,236.5 292.9,223.3" fill="#2d7a74" stroke="rgba(44,34,30,0.45)" stroke-width="0.9" />
+  <polygon points="350.0,236.5 315.7,256.3 315.7,236.5 350.0,216.7" fill="#1f5f5b" stroke="rgba(44,34,30,0.45)" stroke-width="0.9" />
+  <polygon points="327.2,203.5 350.0,216.7 315.7,236.5 292.9,223.3" fill="#46948d" stroke="rgba(44,34,30,0.45)" stroke-width="0.9" />
+  <polygon points="305.7,222.4 317.2,229.1 317.2,214.2 305.7,207.6" fill="#46948d" stroke="rgba(44,34,30,0.45)" stroke-width="0.9" />
+  <polygon points="337.2,217.5 317.2,229.1 317.2,214.2 337.2,202.7" fill="#2d7a74" stroke="rgba(44,34,30,0.45)" stroke-width="0.9" />
+  <polygon points="325.7,196.0 337.2,202.7 317.2,214.2 305.7,207.6" fill="#68a8a1" stroke="rgba(44,34,30,0.45)" stroke-width="0.9" />
+  <line x1="264.3" y1="170.5" x2="292.9" y2="187.0" stroke="#a64b2a" stroke-width="2.0" stroke-dasharray="6 4" stroke-linecap="round" /><circle cx="292.9" cy="187.0" r="3.4" fill="#a64b2a" />
+  <line x1="214.3" y1="202.7" x2="247.1" y2="216.7" stroke="#a64b2a" stroke-width="2.0" stroke-dasharray="6 4" stroke-linecap="round" /><circle cx="247.1" cy="216.7" r="3.4" fill="#a64b2a" />
+  <line x1="238.6" y1="180.4" x2="307.1" y2="220.0" stroke="#1f5f5b" stroke-width="2.8" stroke-linecap="round" /><circle cx="307.1" cy="220.0" r="3.4" fill="#1f5f5b" />
+  <line x1="297.1" y1="257.1" x2="200.0" y2="210.9" stroke="#8c4d1b" stroke-width="1.8" stroke-dasharray="6 4" stroke-linecap="round" /><circle cx="200.0" cy="210.9" r="3.4" fill="#8c4d1b" />
+  <text x="128" y="102" text-anchor="middle" font-size="11" font-weight="700" fill="#2b4d6e" font-family="-apple-system,BlinkMacSystemFont,Segoe UI,sans-serif">Candidate Generator</text><text x="128" y="115" text-anchor="middle" font-size="9.5" fill="#66584f" font-family="-apple-system,BlinkMacSystemFont,Segoe UI,sans-serif">Explores N paths</text>
+  <text x="284" y="84" text-anchor="middle" font-size="11" font-weight="700" fill="#8c4d1b" font-family="-apple-system,BlinkMacSystemFont,Segoe UI,sans-serif">Binary Verifier Gate</text><text x="284" y="97" text-anchor="middle" font-size="9.5" fill="#66584f" font-family="-apple-system,BlinkMacSystemFont,Segoe UI,sans-serif">Rejects proxy hacks</text>
+  <text x="436" y="104" text-anchor="middle" font-size="11" font-weight="700" fill="#1f5f5b" font-family="-apple-system,BlinkMacSystemFont,Segoe UI,sans-serif">Verified Flywheel</text><text x="436" y="117" text-anchor="middle" font-size="9.5" fill="#66584f" font-family="-apple-system,BlinkMacSystemFont,Segoe UI,sans-serif">Clean training loop</text>
+  <line x1="16" y1="300" x2="544" y2="300" stroke="#d5c7b4" stroke-width="0.9" />
+  <text x="18" y="317" font-size="10" fill="#4f433b" font-family="-apple-system,BlinkMacSystemFont,Segoe UI,sans-serif">2.5D architecture: Candidate thoughts pass a binary check before entering training memory.</text>
+</svg></div>
+  </div>
+  <div class="slide-footer">
+    <span>Frontier Signal Atlas · First-Principles Plain-Language Conference Series</span>
+    <span>Review Gate: draft_awaiting_meaning_review (claims_allowed = false)</span>
+  </div>
+  <aside class="speaker-notes"><strong>Speaker Notes (~3.0 min):</strong> Walk through how our automated gate bans vague result words in every explanation.</aside>
+</section><section class="slide" data-idx="10">
+  <div class="slide-meta">
+    <span class="kicker">No Mixing Hype With Reality</span>
+    <span class="counter">DECK-00 · Slide 11 / 16 · ~3.0 min</span>
+  </div>
+  <h1 class="slide-title">Three-Angle Reality Check Across All 94 Frontier Trends</h1>
+  <p class="slide-sub">Every claim separates university math proofs, research lab recipes, and live company failures.</p>
+  <div class="slide-grid">
+    <div class="slide-text"><ul><li>Academia: math proofs, negative results, and exact physical or data limits</li><li>Industrial Labs: training recipes, pass-fail checks, smaller memory formats, and data loops</li><li>Industry Reality: speed, cost, reliability, security, and where live systems break</li><li>Gap Diagnosis: names the exact mismatch between clean lab demos and real limits</li></ul></div>
+    <div class="slide-visual"><svg viewBox="0 0 560 330" role="img" aria-label="Cause-and-Effect Filter -&gt; Clean Balance -&gt; Majority-Vote Ring" class="iso25d-svg" xmlns="http://www.w3.org/2000/svg" style="width:100%;height:auto;display:block;border-radius:10px;background:linear-gradient(155deg,#fffdf9 0%,#faf6f0 55%,#f2e8da 100%);border:1px solid #d5c7b4;">
+  <defs>
+    <radialGradient id="isoGlow-97371" cx="50%" cy="52%" r="54%">
+      <stop offset="0%" stop-color="#2b4d6e" stop-opacity="0.10" />
+      <stop offset="100%" stop-color="#2b4d6e" stop-opacity="0" />
+    </radialGradient>
+  </defs>
+  <rect x="0" y="0" width="560" height="330" fill="url(#isoGlow-97371)" />
+  <rect x="16" y="12" width="176" height="21" rx="10.5" fill="#efe7dc" stroke="#2b4d6e" stroke-opacity="0.65" stroke-width="0.9" />
+  <text x="104.0" y="25.8" text-anchor="middle" font-size="8.8" font-weight="700" letter-spacing="0.05em" fill="#2b4d6e" font-family="-apple-system,BlinkMacSystemFont,Segoe UI,sans-serif">PILLAR · INFORMATION WALL</text>
+  <text x="544" y="25.5" text-anchor="end" font-size="8.8" fill="#66584f" font-family="ui-monospace,SFMono-Regular,monospace">2.5D DIAGRAM</text>
+  <text x="18" y="51" font-size="13" font-weight="700" fill="#2c221e" font-family="Georgia,serif">Cause-and-Effect Filter -&gt; Clean Balance -&gt; Majority-Vote Ring</text>
+  <line x1="16" y1="60" x2="544" y2="60" stroke="#e4d8c8" stroke-width="0.8" />
+  <polygon points="265.7,168.0 394.3,242.2 294.3,300.0 165.7,225.8" fill="#f3eadc" stroke="#cbbba6" stroke-width="1" />
+  <line x1="280.0" y1="176.2" x2="180.0" y2="234.0" stroke="rgba(44,34,30,0.10)" stroke-width="0.75" />
+  <line x1="294.3" y1="184.5" x2="194.3" y2="242.2" stroke="rgba(44,34,30,0.10)" stroke-width="0.75" />
+  <line x1="308.6" y1="192.8" x2="208.6" y2="250.5" stroke="rgba(44,34,30,0.10)" stroke-width="0.75" />
+  <line x1="322.9" y1="201.0" x2="222.8" y2="258.8" stroke="rgba(44,34,30,0.10)" stroke-width="0.75" />
+  <line x1="337.2" y1="209.2" x2="237.1" y2="267.0" stroke="rgba(44,34,30,0.10)" stroke-width="0.75" />
+  <line x1="351.4" y1="217.5" x2="251.4" y2="275.2" stroke="rgba(44,34,30,0.10)" stroke-width="0.75" />
+  <line x1="365.7" y1="225.8" x2="265.7" y2="283.5" stroke="rgba(44,34,30,0.10)" stroke-width="0.75" />
+  <line x1="380.0" y1="234.0" x2="280.0" y2="291.8" stroke="rgba(44,34,30,0.10)" stroke-width="0.75" />
+  <line x1="251.4" y1="176.2" x2="380.0" y2="250.5" stroke="rgba(44,34,30,0.10)" stroke-width="0.75" />
+  <line x1="237.1" y1="184.5" x2="365.7" y2="258.8" stroke="rgba(44,34,30,0.10)" stroke-width="0.75" />
+  <line x1="222.8" y1="192.8" x2="351.4" y2="267.0" stroke="rgba(44,34,30,0.10)" stroke-width="0.75" />
+  <line x1="208.6" y1="201.0" x2="337.2" y2="275.2" stroke="rgba(44,34,30,0.10)" stroke-width="0.75" />
+  <line x1="194.3" y1="209.2" x2="322.9" y2="283.5" stroke="rgba(44,34,30,0.10)" stroke-width="0.75" />
+  <line x1="180.0" y1="217.5" x2="308.6" y2="291.8" stroke="rgba(44,34,30,0.10)" stroke-width="0.75" />
+  <polygon points="248.6,187.0 264.3,196.1 248.6,205.1 232.8,196.1" fill="rgba(44,34,30,0.14)" />
+  <polygon points="232.8,191.9 248.6,201.0 248.6,161.4 232.8,152.3" fill="#345270" stroke="rgba(44,34,30,0.45)" stroke-width="0.9" />
+  <polygon points="264.3,191.9 248.6,201.0 248.6,161.4 264.3,152.3" fill="#22384e" stroke="rgba(44,34,30,0.45)" stroke-width="0.9" />
+  <polygon points="248.6,143.2 264.3,152.3 248.6,161.4 232.8,152.3" fill="#4c7296" stroke="rgba(44,34,30,0.45)" stroke-width="0.9" />
+  <polygon points="211.4,208.4 227.1,217.5 211.4,226.6 195.7,217.5" fill="rgba(44,34,30,0.14)" />
+  <polygon points="195.7,213.4 211.4,222.4 211.4,182.8 195.7,173.8" fill="#345270" stroke="rgba(44,34,30,0.45)" stroke-width="0.9" />
+  <polygon points="227.1,213.4 211.4,222.4 211.4,182.8 227.1,173.8" fill="#22384e" stroke="rgba(44,34,30,0.45)" stroke-width="0.9" />
+  <polygon points="211.4,164.7 227.1,173.8 211.4,182.8 195.7,173.8" fill="#4c7296" stroke="rgba(44,34,30,0.45)" stroke-width="0.9" />
+  <polygon points="252.9,210.9 270.0,220.8 252.9,230.7 235.7,220.8" fill="rgba(44,34,30,0.14)" />
+  <polygon points="235.7,216.7 252.9,226.6 252.9,198.5 235.7,188.6" fill="#9b6412" stroke="rgba(44,34,30,0.45)" stroke-width="0.9" />
+  <polygon points="270.0,216.7 252.9,226.6 252.9,198.5 270.0,188.6" fill="#6e4408" stroke="rgba(44,34,30,0.45)" stroke-width="0.9" />
+  <polygon points="252.9,178.7 270.0,188.6 252.9,198.5 235.7,188.6" fill="#c78624" stroke="rgba(44,34,30,0.45)" stroke-width="0.9" />
+  <polygon points="292.9,215.8 324.3,234.0 275.7,262.1 244.3,243.9" fill="rgba(44,34,30,0.14)" />
+  <polygon points="244.3,239.8 275.7,257.9 275.7,246.4 244.3,228.2" fill="#3b2e28" stroke="rgba(44,34,30,0.45)" stroke-width="0.9" />
+  <polygon points="324.3,229.9 275.7,257.9 275.7,246.4 324.3,218.3" fill="#261e1a" stroke="rgba(44,34,30,0.45)" stroke-width="0.9" />
+  <polygon points="292.9,200.2 324.3,218.3 275.7,246.4 244.3,228.2" fill="#5c4a42" stroke="rgba(44,34,30,0.45)" stroke-width="0.9" />
+  <polygon points="261.4,226.6 278.6,236.5 278.6,228.2 261.4,218.3" fill="#5c4a42" stroke="rgba(44,34,30,0.45)" stroke-width="0.9" />
+  <polygon points="307.1,220.0 278.6,236.5 278.6,228.2 307.1,211.7" fill="#3b2e28" stroke="rgba(44,34,30,0.45)" stroke-width="0.9" />
+  <polygon points="290.0,201.8 307.1,211.7 278.6,228.2 261.4,218.3" fill="#8a7266" stroke="rgba(44,34,30,0.45)" stroke-width="0.9" />
+  <polygon points="277.1,215.8 284.3,220.0 284.3,208.4 277.1,204.3" fill="#a64b2a" stroke="rgba(44,34,30,0.45)" stroke-width="0.9" />
+  <polygon points="292.9,215.0 284.3,220.0 284.3,208.4 292.9,203.5" fill="#75321a" stroke="rgba(44,34,30,0.45)" stroke-width="0.9" />
+  <polygon points="285.7,199.3 292.9,203.5 284.3,208.4 277.1,204.3" fill="#c25b3a" stroke="rgba(44,34,30,0.45)" stroke-width="0.9" />
+  <polygon points="338.6,238.9 351.4,246.4 338.6,253.8 325.7,246.4" fill="rgba(44,34,30,0.14)" />
+  <polygon points="325.7,242.2 338.6,249.7 338.6,216.7 325.7,209.2" fill="#1f5f5b" stroke="rgba(44,34,30,0.45)" stroke-width="0.9" />
+  <polygon points="351.4,242.2 338.6,249.7 338.6,216.7 351.4,209.2" fill="#15423f" stroke="rgba(44,34,30,0.45)" stroke-width="0.9" />
+  <polygon points="338.6,201.8 351.4,209.2 338.6,216.7 325.7,209.2" fill="#2d7a74" stroke="rgba(44,34,30,0.45)" stroke-width="0.9" />
+  <polygon points="342.9,256.3 355.7,263.7 342.9,271.1 330.0,263.7" fill="rgba(44,34,30,0.14)" />
+  <polygon points="330.0,259.6 342.9,267.0 342.9,234.0 330.0,226.6" fill="#1f5f5b" stroke="rgba(44,34,30,0.45)" stroke-width="0.9" />
+  <polygon points="355.7,259.6 342.9,267.0 342.9,234.0 355.7,226.6" fill="#15423f" stroke="rgba(44,34,30,0.45)" stroke-width="0.9" />
+  <polygon points="342.9,219.2 355.7,226.6 342.9,234.0 330.0,226.6" fill="#2d7a74" stroke="rgba(44,34,30,0.45)" stroke-width="0.9" />
+  <polygon points="312.9,253.8 325.7,261.2 312.9,268.6 300.0,261.2" fill="rgba(44,34,30,0.14)" />
+  <polygon points="300.0,257.1 312.9,264.5 312.9,231.5 300.0,224.1" fill="#1f5f5b" stroke="rgba(44,34,30,0.45)" stroke-width="0.9" />
+  <polygon points="325.7,257.1 312.9,264.5 312.9,231.5 325.7,224.1" fill="#15423f" stroke="rgba(44,34,30,0.45)" stroke-width="0.9" />
+  <polygon points="312.9,216.7 325.7,224.1 312.9,231.5 300.0,224.1" fill="#2d7a74" stroke="rgba(44,34,30,0.45)" stroke-width="0.9" />
+  <polygon points="312.9,273.6 325.7,281.0 312.9,288.4 300.0,281.0" fill="rgba(44,34,30,0.14)" />
+  <polygon points="300.0,276.9 312.9,284.3 312.9,271.1 300.0,263.7" fill="#8c7d70" stroke="rgba(44,34,30,0.45)" stroke-width="0.9" />
+  <polygon points="325.7,276.9 312.9,284.3 312.9,271.1 325.7,263.7" fill="#66584f" stroke="rgba(44,34,30,0.45)" stroke-width="0.9" />
+  <polygon points="312.9,256.3 325.7,263.7 312.9,271.1 300.0,263.7" fill="#b8a898" stroke="rgba(44,34,30,0.45)" stroke-width="0.9" />
+  <line x1="255.7" y1="167.2" x2="247.1" y2="185.3" stroke="#2b4d6e" stroke-width="2.2" stroke-linecap="round" /><circle cx="247.1" cy="185.3" r="3.4" fill="#2b4d6e" />
+  <line x1="261.4" y1="198.5" x2="284.3" y2="208.4" stroke="#8a5a00" stroke-width="2.2" stroke-linecap="round" /><circle cx="284.3" cy="208.4" r="3.4" fill="#8a5a00" />
+  <line x1="300.0" y1="220.8" x2="317.2" y2="222.4" stroke="#1f5f5b" stroke-width="2.6" stroke-linecap="round" /><circle cx="317.2" cy="222.4" r="3.4" fill="#1f5f5b" />
+  <text x="128" y="102" text-anchor="middle" font-size="11" font-weight="700" fill="#2b4d6e" font-family="-apple-system,BlinkMacSystemFont,Segoe UI,sans-serif">Causal Intervention</text><text x="128" y="115" text-anchor="middle" font-size="9.5" fill="#66584f" font-family="-apple-system,BlinkMacSystemFont,Segoe UI,sans-serif">Separates true cause</text>
+  <text x="284" y="84" text-anchor="middle" font-size="11" font-weight="700" fill="#2b4d6e" font-family="-apple-system,BlinkMacSystemFont,Segoe UI,sans-serif">Clean Balance Solver</text><text x="284" y="97" text-anchor="middle" font-size="9.5" fill="#66584f" font-family="-apple-system,BlinkMacSystemFont,Segoe UI,sans-serif">Finds single best point</text>
+  <text x="436" y="104" text-anchor="middle" font-size="11" font-weight="700" fill="#1f5f5b" font-family="-apple-system,BlinkMacSystemFont,Segoe UI,sans-serif">Majority-Vote Ring</text><text x="436" y="117" text-anchor="middle" font-size="9.5" fill="#66584f" font-family="-apple-system,BlinkMacSystemFont,Segoe UI,sans-serif">Blocks double actions</text>
+  <line x1="16" y1="300" x2="544" y2="300" stroke="#d5c7b4" stroke-width="0.9" />
+  <text x="18" y="317" font-size="10" fill="#4f433b" font-family="-apple-system,BlinkMacSystemFont,Segoe UI,sans-serif">Separate real cause from noise and record actions only on majority proof.</text>
+</svg></div>
+  </div>
+  <div class="slide-footer">
+    <span>Frontier Signal Atlas · First-Principles Plain-Language Conference Series</span>
+    <span>Review Gate: draft_awaiting_meaning_review (claims_allowed = false)</span>
+  </div>
+  <aside class="speaker-notes"><strong>Speaker Notes (~3.0 min):</strong> Show why separating these three angles immediately calms leadership and engineering debates.</aside>
+</section><section class="slide" data-idx="11">
+  <div class="slide-meta">
+    <span class="kicker">Measured Evidence · Fast CPU Checks</span>
+    <span class="counter">DECK-00 · Slide 12 / 16 · ~3.5 min</span>
+  </div>
+  <h1 class="slide-title">8/8 Pillar Labs &amp; Stress-Test Benchmarks</h1>
+  <p class="slide-sub">Every core mechanism is tested with repeatable Python scripts on a regular laptop.</p>
+  <div class="slide-grid">
+    <div class="slide-text"><ul><li>Lab 01 (Checkable Reasoning): 2.06x higher true quality for exact pass-fail checks at 64 tries</li><li>Lab 02 (Memory Wires): 4.0x faster single-user output with 4-bit numbers; 32.0x higher total output at 32 users</li><li>Lab 03 (Checked Code): 50.0% drop in escaped software bugs with automated checks</li><li>Stress Tests: 19 PROCEED · 1 WATCH · 0 KILL</li></ul></div>
+    <div class="slide-visual"><svg viewBox="0 0 560 284" role="img" aria-label="Zero-GPU lab verification results" xmlns="http://www.w3.org/2000/svg" style="width:100%;height:auto;display:block;border-radius:10px;background:#faf6f0;border:1px solid #d5c7b4;">
+  <text x="16" y="27" font-size="13" font-weight="700" fill="#2c221e" font-family="Georgia,serif">8/8 Deterministic Zero-GPU Pillar Labs — Measured Headline Signals</text>
+  <line x1="16" y1="37" x2="544" y2="37" stroke="#d5c7b4" stroke-width="1" />
+  <text x="16" y="65" font-size="10.2" font-weight="600" fill="#2c221e" font-family="ui-monospace,monospace">lab01 verifiable reasoning fly</text><rect x="218" y="54" width="82" height="15" rx="3" fill="#b5692b" /><text x="307" y="65" font-size="9.8" fill="#4f433b" font-family="-apple-system,BlinkMacSystemFont,Segoe UI,sans-serif">2.06 (verifier advantage rat)</text><text x="16" y="92" font-size="10.2" font-weight="600" fill="#2c221e" font-family="ui-monospace,monospace">lab02 memory bandwidth rooflin</text><rect x="218" y="81" width="107" height="15" rx="3" fill="#2d7a74" /><text x="332" y="92" font-size="9.8" fill="#4f433b" font-family="-apple-system,BlinkMacSystemFont,Segoe UI,sans-serif">4 (int4 decode speedup)</text><text x="16" y="119" font-size="10.2" font-weight="600" fill="#2c221e" font-family="ui-monospace,monospace">lab03 vericoding authority gat</text><rect x="218" y="108" width="210" height="15" rx="3" fill="#c25b3a" /><text x="435" y="119" font-size="9.8" fill="#4f433b" font-family="-apple-system,BlinkMacSystemFont,Segoe UI,sans-serif">50 (escape reduction pct)</text><text x="16" y="146" font-size="10.2" font-weight="600" fill="#2c221e" font-family="ui-monospace,monospace">lab04 compliant flow mpc</text><rect x="218" y="135" width="210" height="15" rx="3" fill="#c78624" /><text x="435" y="146" font-size="9.8" fill="#4f433b" font-family="-apple-system,BlinkMacSystemFont,Segoe UI,sans-serif">170 (rigid jams out of 200)</text><text x="16" y="173" font-size="10.2" font-weight="600" fill="#2c221e" font-family="ui-monospace,monospace">lab05 coupled agent cascades</text><rect x="218" y="162" width="32" height="15" rx="3" fill="#b5692b" /><text x="257" y="173" font-size="9.8" fill="#4f433b" font-family="-apple-system,BlinkMacSystemFont,Segoe UI,sans-serif">0.186 (low coupling lag1 ac)</text><text x="16" y="200" font-size="10.2" font-weight="600" fill="#2c221e" font-family="ui-monospace,monospace">lab06 equivariant wetlab funne</text><rect x="218" y="189" width="168" height="15" rx="3" fill="#856294" /><text x="393" y="200" font-size="9.8" fill="#4f433b" font-family="-apple-system,BlinkMacSystemFont,Segoe UI,sans-serif">15.2 (stability only hits pe)</text><text x="16" y="227" font-size="10.2" font-weight="600" fill="#2c221e" font-family="ui-monospace,monospace">lab07 tool locks vs probes</text><rect x="218" y="216" width="182" height="15" rx="3" fill="#c25b3a" /><text x="407" y="227" font-size="9.8" fill="#4f433b" font-family="-apple-system,BlinkMacSystemFont,Segoe UI,sans-serif">20 (prompt only bypass pct)</text><text x="16" y="254" font-size="10.2" font-weight="600" fill="#2c221e" font-family="ui-monospace,monospace">lab08 partial pooling quorum</text><rect x="218" y="243" width="96" height="15" rx="3" fill="#4c7296" /><text x="321" y="254" font-size="9.8" fill="#4f433b" font-family="-apple-system,BlinkMacSystemFont,Segoe UI,sans-serif">3 (raw slice false rollba)</text>
+  <text x="16" y="272" font-size="9.5" fill="#66584f" font-family="ui-monospace,monospace">Source: data/exports/lab-verification-results.json (log-scaled bar widths for readability)</text>
+</svg></div>
+  </div>
+  <div class="slide-footer">
+    <span>Frontier Signal Atlas · First-Principles Plain-Language Conference Series</span>
+    <span>Review Gate: draft_awaiting_meaning_review (claims_allowed = false)</span>
+  </div>
+  <aside class="speaker-notes"><strong>Speaker Notes (~3.5 min):</strong> Point out that anyone in the room can run `python3 labs/run_all_labs.py` and `python3 experiments/run_bets.py` on a laptop in under 5 seconds.</aside>
+</section><section class="slide" data-idx="12">
+  <div class="slide-meta">
+    <span class="kicker">Platform Visionary Map</span>
+    <span class="counter">DECK-00 · Slide 13 / 16 · ~3.5 min</span>
+  </div>
+  <h1 class="slide-title">Five Platform OS North Stars Built From These Six Walls</h1>
+  <p class="slide-sub">Turning 94 trends and 31 courses into concrete, verifiable operating systems.</p>
+  <div class="slide-grid">
+    <div class="slide-text"><ul><li>AtlasOS: pins every paper and trend to SHA-256 sources until human Meaning Review</li><li>FabricOS: cuts memory-wire stalls with compact 4-bit numbers, tight memory packing, and grouped user output</li><li>AgentOS: runs coding and ops agents inside hard permission and verifier airlocks</li><li>World-Action &amp; Science OS: enforces 3D contact fences and physical symmetry laws</li></ul></div>
+    <div class="slide-visual"><svg viewBox="0 0 560 330" role="img" aria-label="Rule Vault -&gt; Code Builder -&gt; Type / Test / Sandbox Airlock" class="iso25d-svg" xmlns="http://www.w3.org/2000/svg" style="width:100%;height:auto;display:block;border-radius:10px;background:linear-gradient(155deg,#fffdf9 0%,#faf6f0 55%,#f2e8da 100%);border:1px solid #d5c7b4;">
+  <defs>
+    <radialGradient id="isoGlow-84377" cx="50%" cy="52%" r="54%">
+      <stop offset="0%" stop-color="#a64b2a" stop-opacity="0.10" />
+      <stop offset="100%" stop-color="#a64b2a" stop-opacity="0" />
+    </radialGradient>
+  </defs>
+  <rect x="0" y="0" width="560" height="330" fill="url(#isoGlow-84377)" />
+  <rect x="16" y="12" width="188" height="21" rx="10.5" fill="#efe7dc" stroke="#a64b2a" stroke-opacity="0.65" stroke-width="0.9" />
+  <text x="110.0" y="25.8" text-anchor="middle" font-size="8.8" font-weight="700" letter-spacing="0.05em" fill="#a64b2a" font-family="-apple-system,BlinkMacSystemFont,Segoe UI,sans-serif">PILLAR · HARD BOUNDARY WALL</text>
+  <text x="544" y="25.5" text-anchor="end" font-size="8.8" fill="#66584f" font-family="ui-monospace,SFMono-Regular,monospace">2.5D DIAGRAM</text>
+  <text x="18" y="51" font-size="13" font-weight="700" fill="#2c221e" font-family="Georgia,serif">Rule Vault -&gt; Code Builder -&gt; Type / Test / Sandbox Airlock</text>
+  <line x1="16" y1="60" x2="544" y2="60" stroke="#e4d8c8" stroke-width="0.8" />
+  <polygon points="265.7,168.0 394.3,242.2 294.3,300.0 165.7,225.8" fill="#f3eadc" stroke="#cbbba6" stroke-width="1" />
+  <line x1="280.0" y1="176.2" x2="180.0" y2="234.0" stroke="rgba(44,34,30,0.10)" stroke-width="0.75" />
+  <line x1="294.3" y1="184.5" x2="194.3" y2="242.2" stroke="rgba(44,34,30,0.10)" stroke-width="0.75" />
+  <line x1="308.6" y1="192.8" x2="208.6" y2="250.5" stroke="rgba(44,34,30,0.10)" stroke-width="0.75" />
+  <line x1="322.9" y1="201.0" x2="222.8" y2="258.8" stroke="rgba(44,34,30,0.10)" stroke-width="0.75" />
+  <line x1="337.2" y1="209.2" x2="237.1" y2="267.0" stroke="rgba(44,34,30,0.10)" stroke-width="0.75" />
+  <line x1="351.4" y1="217.5" x2="251.4" y2="275.2" stroke="rgba(44,34,30,0.10)" stroke-width="0.75" />
+  <line x1="365.7" y1="225.8" x2="265.7" y2="283.5" stroke="rgba(44,34,30,0.10)" stroke-width="0.75" />
+  <line x1="380.0" y1="234.0" x2="280.0" y2="291.8" stroke="rgba(44,34,30,0.10)" stroke-width="0.75" />
+  <line x1="251.4" y1="176.2" x2="380.0" y2="250.5" stroke="rgba(44,34,30,0.10)" stroke-width="0.75" />
+  <line x1="237.1" y1="184.5" x2="365.7" y2="258.8" stroke="rgba(44,34,30,0.10)" stroke-width="0.75" />
+  <line x1="222.8" y1="192.8" x2="351.4" y2="267.0" stroke="rgba(44,34,30,0.10)" stroke-width="0.75" />
+  <line x1="208.6" y1="201.0" x2="337.2" y2="275.2" stroke="rgba(44,34,30,0.10)" stroke-width="0.75" />
+  <line x1="194.3" y1="209.2" x2="322.9" y2="283.5" stroke="rgba(44,34,30,0.10)" stroke-width="0.75" />
+  <line x1="180.0" y1="217.5" x2="308.6" y2="291.8" stroke="rgba(44,34,30,0.10)" stroke-width="0.75" />
+  <polygon points="240.0,191.9 260.0,203.5 222.8,224.9 202.8,213.4" fill="rgba(44,34,30,0.14)" />
+  <polygon points="202.8,209.2 222.8,220.8 222.8,181.2 202.8,169.7" fill="#345270" stroke="rgba(44,34,30,0.45)" stroke-width="0.9" />
+  <polygon points="260.0,199.3 222.8,220.8 222.8,181.2 260.0,159.8" fill="#22384e" stroke="rgba(44,34,30,0.45)" stroke-width="0.9" />
+  <polygon points="240.0,148.2 260.0,159.8 222.8,181.2 202.8,169.7" fill="#4c7296" stroke="rgba(44,34,30,0.45)" stroke-width="0.9" />
+  <polygon points="278.6,204.3 286.4,208.8 232.1,240.2 224.3,235.7" fill="rgba(44,34,30,0.14)" />
+  <polygon points="224.3,231.5 232.1,236.1 232.1,186.6 224.3,182.0" fill="#9b6412" stroke="rgba(44,34,30,0.45)" stroke-width="0.9" />
+  <polygon points="286.4,204.7 232.1,236.1 232.1,186.6 286.4,155.2" fill="#6e4408" stroke="rgba(44,34,30,0.45)" stroke-width="0.9" />
+  <polygon points="278.6,150.7 286.4,155.2 232.1,186.6 224.3,182.0" fill="#c78624" stroke="rgba(44,34,30,0.45)" stroke-width="0.9" />
+  <polygon points="298.6,215.8 306.4,220.4 252.1,251.7 244.3,247.2" fill="rgba(44,34,30,0.14)" />
+  <polygon points="244.3,243.1 252.1,247.6 252.1,191.5 244.3,187.0" fill="#a64b2a" stroke="rgba(44,34,30,0.45)" stroke-width="0.9" />
+  <polygon points="306.4,216.3 252.1,247.6 252.1,191.5 306.4,160.2" fill="#75321a" stroke="rgba(44,34,30,0.45)" stroke-width="0.9" />
+  <polygon points="298.6,155.6 306.4,160.2 252.1,191.5 244.3,187.0" fill="#c25b3a" stroke="rgba(44,34,30,0.45)" stroke-width="0.9" />
+  <polygon points="318.6,227.4 326.4,231.9 272.1,263.3 264.3,258.8" fill="rgba(44,34,30,0.14)" />
+  <polygon points="264.3,254.6 272.1,259.2 272.1,209.7 264.3,205.1" fill="#3b2e28" stroke="rgba(44,34,30,0.45)" stroke-width="0.9" />
+  <polygon points="326.4,227.8 272.1,259.2 272.1,209.7 326.4,178.3" fill="#261e1a" stroke="rgba(44,34,30,0.45)" stroke-width="0.9" />
+  <polygon points="318.6,173.8 326.4,178.3 272.1,209.7 264.3,205.1" fill="#5c4a42" stroke="rgba(44,34,30,0.45)" stroke-width="0.9" />
+  <polygon points="237.1,246.4 250.0,253.8 237.1,261.2 224.3,253.8" fill="rgba(44,34,30,0.14)" />
+  <polygon points="224.3,249.7 237.1,257.1 237.1,242.3 224.3,234.8" fill="#75321a" stroke="rgba(44,34,30,0.45)" stroke-width="0.9" />
+  <polygon points="250.0,249.7 237.1,257.1 237.1,242.3 250.0,234.8" fill="#4d1f0e" stroke="rgba(44,34,30,0.45)" stroke-width="0.9" />
+  <polygon points="237.1,227.4 250.0,234.8 237.1,242.3 224.3,234.8" fill="#a64b2a" stroke="rgba(44,34,30,0.45)" stroke-width="0.9" />
+  <polygon points="330.0,243.9 354.3,257.9 317.2,279.4 292.9,265.4" fill="rgba(44,34,30,0.14)" />
+  <polygon points="292.9,261.2 317.2,275.2 317.2,238.9 292.9,224.9" fill="#1f5f5b" stroke="rgba(44,34,30,0.45)" stroke-width="0.9" />
+  <polygon points="354.3,253.8 317.2,275.2 317.2,238.9 354.3,217.5" fill="#15423f" stroke="rgba(44,34,30,0.45)" stroke-width="0.9" />
+  <polygon points="330.0,203.5 354.3,217.5 317.2,238.9 292.9,224.9" fill="#2d7a74" stroke="rgba(44,34,30,0.45)" stroke-width="0.9" />
+  <line x1="241.4" y1="182.0" x2="311.4" y2="222.4" stroke="#1f5f5b" stroke-width="2.8" stroke-linecap="round" /><circle cx="311.4" cy="222.4" r="3.4" fill="#1f5f5b" />
+  <line x1="265.7" y1="210.9" x2="244.3" y2="236.5" stroke="#a64b2a" stroke-width="2.0" stroke-dasharray="6 4" stroke-linecap="round" /><circle cx="244.3" cy="236.5" r="3.4" fill="#a64b2a" />
+  <text x="128" y="102" text-anchor="middle" font-size="11" font-weight="700" fill="#2b4d6e" font-family="-apple-system,BlinkMacSystemFont,Segoe UI,sans-serif">Clear Rules &amp; Tests</text><text x="128" y="115" text-anchor="middle" font-size="9.5" fill="#66584f" font-family="-apple-system,BlinkMacSystemFont,Segoe UI,sans-serif">Machine-checkable spec</text>
+  <text x="284" y="84" text-anchor="middle" font-size="11" font-weight="700" fill="#a64b2a" font-family="-apple-system,BlinkMacSystemFont,Segoe UI,sans-serif">Compiler + Sandbox</text><text x="284" y="97" text-anchor="middle" font-size="9.5" fill="#66584f" font-family="-apple-system,BlinkMacSystemFont,Segoe UI,sans-serif">Blocks unsafe changes</text>
+  <text x="436" y="104" text-anchor="middle" font-size="11" font-weight="700" fill="#1f5f5b" font-family="-apple-system,BlinkMacSystemFont,Segoe UI,sans-serif">Scoped Merge Gate</text><text x="436" y="117" text-anchor="middle" font-size="9.5" fill="#66584f" font-family="-apple-system,BlinkMacSystemFont,Segoe UI,sans-serif">Small blast radius</text>
+  <line x1="16" y1="300" x2="544" y2="300" stroke="#d5c7b4" stroke-width="0.9" />
+  <text x="18" y="317" font-size="10" fill="#4f433b" font-family="-apple-system,BlinkMacSystemFont,Segoe UI,sans-serif">Automated compilers and sandbox tests catch bugs before human review.</text>
+</svg></div>
+  </div>
+  <div class="slide-footer">
+    <span>Frontier Signal Atlas · First-Principles Plain-Language Conference Series</span>
+    <span>Review Gate: draft_awaiting_meaning_review (claims_allowed = false)</span>
+  </div>
+  <aside class="speaker-notes"><strong>Speaker Notes (~3.5 min):</strong> All five Platform OS North Stars now ship with standalone, pytest-verified Python reference prototypes in prototypes/.</aside>
+</section><section class="slide" data-idx="13">
+  <div class="slide-meta">
+    <span class="kicker">Engineering Shift · Before vs After</span>
+    <span class="counter">DECK-00 · Slide 14 / 16 · ~3.0 min</span>
+  </div>
+  <h1 class="slide-title">From Hype-Driven Prompting to First-Principles Systems</h1>
+  <p class="slide-sub">What changes on Monday morning when teams adopt the Six-Wall discipline.</p>
+  <div class="slide-grid">
+    <div class="slide-text"><ul><li>Before: Guess a bigger model -&gt; Hope soft scores hold -&gt; Discover failure in production</li><li>After: Name the binding wall -&gt; Add a hard verifier / byte cut / safety fence -&gt; Run disproof test</li><li>Before: Unpinned slides and blog claims -&gt; After: SHA-256 source ledger + Meaning Review gate</li><li>Before: Siloed courses and papers -&gt; After: Unified Atlas linking 31 courses to live architecture</li></ul></div>
+    <div class="slide-visual"><div style="display:grid;grid-template-columns:1fr 1fr;gap:0.75rem;font-family:-apple-system,BlinkMacSystemFont,Segoe UI,sans-serif;">
+  <div style="background:#261b18;border:1px solid rgba(248,113,113,0.38);border-radius:10px;padding:1rem;color:#f8fafc;">
+    <div style="font-size:0.72rem;text-transform:uppercase;color:#fca5a5;font-weight:700;">BEFORE · SURFACE GUESSING</div>
+    <p style="font-size:0.86rem;line-height:1.5;margin:0.5rem 0 0;">Throw bigger models at vague symptoms, trust soft proxy scores, and discover silent failures in live production.</p>
+  </div>
+  <div style="background:#112322;border:1px solid rgba(45,212,191,0.45);border-radius:10px;padding:1rem;color:#f8fafc;">
+    <div style="font-size:0.72rem;text-transform:uppercase;color:#5eead4;font-weight:700;">AFTER · FIRST-PRINCIPLES WALL MAP</div>
+    <p style="font-size:0.86rem;line-height:1.5;margin:0.5rem 0 0;">Name the binding wall, pair with a hard verifier / byte cut / safety fence, and test every claim against an explicit disproof rule.</p>
+  </div>
+</div></div>
+  </div>
+  <div class="slide-footer">
+    <span>Frontier Signal Atlas · First-Principles Plain-Language Conference Series</span>
+    <span>Review Gate: draft_awaiting_meaning_review (claims_allowed = false)</span>
+  </div>
+  <aside class="speaker-notes"><strong>Speaker Notes (~3.0 min):</strong> This slide maps directly to signal-desk-ui&#x27;s CnBeforeAfterBoard in the interactive Next.js presenter.</aside>
+</section><section class="slide" data-idx="14">
+  <div class="slide-meta">
+    <span class="kicker">Honest Scope &amp; Review Gate</span>
+    <span class="counter">DECK-00 · Slide 15 / 16 · ~2.5 min</span>
+  </div>
+  <h1 class="slide-title">What This Keynote Does NOT Show</h1>
+  <p class="slide-sub">Intellectual honesty requires stating exact boundaries up front.</p>
+  <div class="slide-grid">
+    <div class="slide-text"><ul><li>Zero-GPU simulations verify causal mechanisms, not full-scale cluster wall-clock benchmarks</li><li>All 94 trends, 16 papers, and 9 whitepapers remain draft_awaiting_meaning_review (claims_allowed = false)</li><li>No proprietary lab weights, private customer logs, or unverified future dates are claimed</li><li>Every thesis carries an explicit disproof test that can retire it on new evidence</li></ul></div>
+    <div class="slide-visual"><div style="background:#1c1614;border:1px solid rgba(248,113,113,0.45);border-radius:10px;padding:1.25rem;color:#fde8e8;font-family:-apple-system,BlinkMacSystemFont,Segoe UI,sans-serif;">
+  <div style="font-size:0.74rem;text-transform:uppercase;letter-spacing:0.08em;color:#fca5a5;font-weight:700;margin-bottom:0.5rem;">HONEST BOUNDARY · SIGNAL-DESK GATE</div>
+  <h3 style="color:#fff;margin:0 0 0.6rem;font-size:1.05rem;">What This Presentation Does NOT Claim</h3>
+  <ul style="margin:0;padding-left:1.1rem;font-size:0.88rem;line-height:1.6;">
+    <li>Zero-GPU simulations verify causal mechanisms, not cluster wall-clock speedups.</li>
+    <li>All drafts stay at <code>claims_allowed: false</code> until Human Meaning Review.</li>
+    <li>No unverified numbers, private benchmarks, or hidden future claims.</li>
+  </ul>
+</div></div>
+  </div>
+  <div class="slide-footer">
+    <span>Frontier Signal Atlas · First-Principles Plain-Language Conference Series</span>
+    <span>Review Gate: draft_awaiting_meaning_review (claims_allowed = false)</span>
+  </div>
+  <aside class="speaker-notes"><strong>Speaker Notes (~2.5 min):</strong> Auditors and senior researchers love this slide. Stating what your evidence does NOT prove builds far more trust than claiming perfection.</aside>
+</section><section class="slide" data-idx="15">
+  <div class="slide-meta">
+    <span class="kicker">Conference Q&amp;A &amp; Next Steps</span>
+    <span class="counter">DECK-00 · Slide 16 / 16 · ~3.5 min</span>
+  </div>
+  <h1 class="slide-title">Explore the Full Atlas, Whitepapers &amp; Zero-GPU Labs</h1>
+  <p class="slide-sub">Every slide, whitepaper, 2.5D plate, and simulation is reproducible offline.</p>
+  <div class="slide-grid">
+    <div class="slide-text"><ul><li>Read all 9 plain-language First-Principles Whitepapers (WP-00 through WP-08)</li><li>Dive into the 5 Platform Track Decks (AtlasOS, FabricOS, AgentOS, World-Action, Science)</li><li>Run `python3 scripts/validate_all.py` to verify all hashes, gates, and 28 Zero-GPU labs</li><li>Challenge any claim: open the Meaning-Review Workbench and log Accept / Revise / Reject</li></ul></div>
+    <div class="slide-visual"><svg viewBox="0 0 560 330" role="img" aria-label="Rotation Lock + Energy Balance + Direct Lab Test" class="iso25d-svg" xmlns="http://www.w3.org/2000/svg" style="width:100%;height:auto;display:block;border-radius:10px;background:linear-gradient(155deg,#fffdf9 0%,#faf6f0 55%,#f2e8da 100%);border:1px solid #d5c7b4;">
+  <defs>
+    <radialGradient id="isoGlow-54757" cx="50%" cy="52%" r="54%">
+      <stop offset="0%" stop-color="#5f416d" stop-opacity="0.10" />
+      <stop offset="100%" stop-color="#5f416d" stop-opacity="0" />
+    </radialGradient>
+  </defs>
+  <rect x="0" y="0" width="560" height="330" fill="url(#isoGlow-54757)" />
+  <rect x="16" y="12" width="194" height="21" rx="10.5" fill="#efe7dc" stroke="#5f416d" stroke-opacity="0.65" stroke-width="0.9" />
+  <text x="113.0" y="25.8" text-anchor="middle" font-size="8.8" font-weight="700" letter-spacing="0.05em" fill="#5f416d" font-family="-apple-system,BlinkMacSystemFont,Segoe UI,sans-serif">PILLAR · SAMPLE SUPPORT WALL</text>
+  <text x="544" y="25.5" text-anchor="end" font-size="8.8" fill="#66584f" font-family="ui-monospace,SFMono-Regular,monospace">2.5D DIAGRAM</text>
+  <text x="18" y="51" font-size="13" font-weight="700" fill="#2c221e" font-family="Georgia,serif">Rotation Lock + Energy Balance + Direct Lab Test</text>
+  <line x1="16" y1="60" x2="544" y2="60" stroke="#e4d8c8" stroke-width="0.8" />
+  <polygon points="265.7,168.0 394.3,242.2 294.3,300.0 165.7,225.8" fill="#f3eadc" stroke="#cbbba6" stroke-width="1" />
+  <line x1="280.0" y1="176.2" x2="180.0" y2="234.0" stroke="rgba(44,34,30,0.10)" stroke-width="0.75" />
+  <line x1="294.3" y1="184.5" x2="194.3" y2="242.2" stroke="rgba(44,34,30,0.10)" stroke-width="0.75" />
+  <line x1="308.6" y1="192.8" x2="208.6" y2="250.5" stroke="rgba(44,34,30,0.10)" stroke-width="0.75" />
+  <line x1="322.9" y1="201.0" x2="222.8" y2="258.8" stroke="rgba(44,34,30,0.10)" stroke-width="0.75" />
+  <line x1="337.2" y1="209.2" x2="237.1" y2="267.0" stroke="rgba(44,34,30,0.10)" stroke-width="0.75" />
+  <line x1="351.4" y1="217.5" x2="251.4" y2="275.2" stroke="rgba(44,34,30,0.10)" stroke-width="0.75" />
+  <line x1="365.7" y1="225.8" x2="265.7" y2="283.5" stroke="rgba(44,34,30,0.10)" stroke-width="0.75" />
+  <line x1="380.0" y1="234.0" x2="280.0" y2="291.8" stroke="rgba(44,34,30,0.10)" stroke-width="0.75" />
+  <line x1="251.4" y1="176.2" x2="380.0" y2="250.5" stroke="rgba(44,34,30,0.10)" stroke-width="0.75" />
+  <line x1="237.1" y1="184.5" x2="365.7" y2="258.8" stroke="rgba(44,34,30,0.10)" stroke-width="0.75" />
+  <line x1="222.8" y1="192.8" x2="351.4" y2="267.0" stroke="rgba(44,34,30,0.10)" stroke-width="0.75" />
+  <line x1="208.6" y1="201.0" x2="337.2" y2="275.2" stroke="rgba(44,34,30,0.10)" stroke-width="0.75" />
+  <line x1="194.3" y1="209.2" x2="322.9" y2="283.5" stroke="rgba(44,34,30,0.10)" stroke-width="0.75" />
+  <line x1="180.0" y1="217.5" x2="308.6" y2="291.8" stroke="rgba(44,34,30,0.10)" stroke-width="0.75" />
+  <polygon points="248.6,187.0 294.3,213.4 245.7,241.4 200.0,215.0" fill="rgba(44,34,30,0.14)" />
+  <polygon points="200.0,210.9 245.7,237.3 245.7,222.5 200.0,196.1" fill="#644672" stroke="rgba(44,34,30,0.45)" stroke-width="0.9" />
+  <polygon points="294.3,209.2 245.7,237.3 245.7,222.5 294.3,194.4" fill="#463052" stroke="rgba(44,34,30,0.45)" stroke-width="0.9" />
+  <polygon points="248.6,168.0 294.3,194.4 245.7,222.5 200.0,196.1" fill="#856294" stroke="rgba(44,34,30,0.45)" stroke-width="0.9" />
+  <polygon points="217.1,196.1 245.7,212.6 245.7,196.1 217.1,179.6" fill="#856294" stroke="rgba(44,34,30,0.45)" stroke-width="0.9" />
+  <polygon points="277.1,194.4 245.7,212.6 245.7,196.1 277.1,177.9" fill="#644672" stroke="rgba(44,34,30,0.45)" stroke-width="0.9" />
+  <polygon points="248.6,161.4 277.1,177.9 245.7,196.1 217.1,179.6" fill="#9e7bae" stroke="rgba(44,34,30,0.45)" stroke-width="0.9" />
+  <polygon points="234.3,179.6 245.7,186.2 245.7,168.0 234.3,161.4" fill="#9e7bae" stroke="rgba(44,34,30,0.45)" stroke-width="0.9" />
+  <polygon points="260.0,177.9 245.7,186.2 245.7,168.0 260.0,159.8" fill="#856294" stroke="rgba(44,34,30,0.45)" stroke-width="0.9" />
+  <polygon points="248.6,153.2 260.0,159.8 245.7,168.0 234.3,161.4" fill="#c7b0d1" stroke="rgba(44,34,30,0.45)" stroke-width="0.9" />
+  <polygon points="284.3,230.7 297.1,238.1 280.0,248.0 267.1,240.6" fill="rgba(44,34,30,0.14)" />
+  <polygon points="267.1,236.5 280.0,243.9 280.0,210.9 267.1,203.5" fill="#3b2e28" stroke="rgba(44,34,30,0.45)" stroke-width="0.9" />
+  <polygon points="297.1,234.0 280.0,243.9 280.0,210.9 297.1,201.0" fill="#261e1a" stroke="rgba(44,34,30,0.45)" stroke-width="0.9" />
+  <polygon points="284.3,193.6 297.1,201.0 280.0,210.9 267.1,203.5" fill="#5c4a42" stroke="rgba(44,34,30,0.45)" stroke-width="0.9" />
+  <polygon points="244.3,210.1 268.6,224.1 268.6,217.5 244.3,203.5" fill="#9b6412" stroke="rgba(44,34,30,0.45)" stroke-width="0.9" />
+  <polygon points="320.0,194.4 268.6,224.1 268.6,217.5 320.0,187.8" fill="#6e4408" stroke="rgba(44,34,30,0.45)" stroke-width="0.9" />
+  <polygon points="295.7,173.8 320.0,187.8 268.6,217.5 244.3,203.5" fill="#c78624" stroke="rgba(44,34,30,0.45)" stroke-width="0.9" />
+  <polygon points="330.0,240.6 358.6,257.1 315.7,281.9 287.1,265.4" fill="rgba(44,34,30,0.14)" />
+  <polygon points="287.1,261.2 315.7,277.7 315.7,254.6 287.1,238.1" fill="#1f5f5b" stroke="rgba(44,34,30,0.45)" stroke-width="0.9" />
+  <polygon points="358.6,253.0 315.7,277.7 315.7,254.6 358.6,229.9" fill="#15423f" stroke="rgba(44,34,30,0.45)" stroke-width="0.9" />
+  <polygon points="330.0,213.4 358.6,229.9 315.7,254.6 287.1,238.1" fill="#2d7a74" stroke="rgba(44,34,30,0.45)" stroke-width="0.9" />
+  <polygon points="318.6,226.6 327.2,231.5 327.2,206.8 318.6,201.8" fill="#345270" stroke="rgba(44,34,30,0.45)" stroke-width="0.9" />
+  <polygon points="335.7,226.6 327.2,231.5 327.2,206.8 335.7,201.8" fill="#22384e" stroke="rgba(44,34,30,0.45)" stroke-width="0.9" />
+  <polygon points="327.2,196.9 335.7,201.8 327.2,206.8 318.6,201.8" fill="#4c7296" stroke="rgba(44,34,30,0.45)" stroke-width="0.9" />
+  <polygon points="314.3,242.3 322.9,247.2 322.9,229.1 314.3,224.1" fill="#a64b2a" stroke="rgba(44,34,30,0.45)" stroke-width="0.9" />
+  <polygon points="331.4,242.3 322.9,247.2 322.9,229.1 331.4,224.1" fill="#75321a" stroke="rgba(44,34,30,0.45)" stroke-width="0.9" />
+  <polygon points="322.9,219.1 331.4,224.1 322.9,229.1 314.3,224.1" fill="#c25b3a" stroke="rgba(44,34,30,0.45)" stroke-width="0.9" />
+  <line x1="251.4" y1="177.9" x2="284.3" y2="196.9" stroke="#5f416d" stroke-width="2.4" stroke-linecap="round" /><circle cx="284.3" cy="196.9" r="3.4" fill="#5f416d" />
+  <line x1="297.1" y1="204.3" x2="314.3" y2="219.2" stroke="#1f5f5b" stroke-width="2.4" stroke-linecap="round" /><circle cx="314.3" cy="219.2" r="3.4" fill="#1f5f5b" />
+  <text x="128" y="102" text-anchor="middle" font-size="11" font-weight="700" fill="#2b4d6e" font-family="-apple-system,BlinkMacSystemFont,Segoe UI,sans-serif">Rotation Rule Lock</text><text x="128" y="115" text-anchor="middle" font-size="9.5" fill="#66584f" font-family="-apple-system,BlinkMacSystemFont,Segoe UI,sans-serif">Same law at every angle</text>
+  <text x="284" y="84" text-anchor="middle" font-size="11" font-weight="700" fill="#5f416d" font-family="-apple-system,BlinkMacSystemFont,Segoe UI,sans-serif">Energy Balance Core</text><text x="284" y="97" text-anchor="middle" font-size="9.5" fill="#66584f" font-family="-apple-system,BlinkMacSystemFont,Segoe UI,sans-serif">Respects energy &amp; mass</text>
+  <text x="436" y="104" text-anchor="middle" font-size="11" font-weight="700" fill="#1f5f5b" font-family="-apple-system,BlinkMacSystemFont,Segoe UI,sans-serif">Direct Disproof Lab</text><text x="436" y="117" text-anchor="middle" font-size="9.5" fill="#66584f" font-family="-apple-system,BlinkMacSystemFont,Segoe UI,sans-serif">Tests every prediction</text>
+  <line x1="16" y1="300" x2="544" y2="300" stroke="#d5c7b4" stroke-width="0.9" />
+  <text x="18" y="317" font-size="10" fill="#4f433b" font-family="-apple-system,BlinkMacSystemFont,Segoe UI,sans-serif">Built-in physical laws shrink the search space to valid structures.</text>
+</svg></div>
+  </div>
+  <div class="slide-footer">
+    <span>Frontier Signal Atlas · First-Principles Plain-Language Conference Series</span>
+    <span>Review Gate: draft_awaiting_meaning_review (claims_allowed = false)</span>
+  </div>
+  <aside class="speaker-notes"><strong>Speaker Notes (~3.5 min):</strong> Open for Q&amp;A. Invite the audience to name a hard failure in their own stack and diagnose which of the 6 walls is binding it live.</aside>
+</section></main>
+  <script>
+    const slides = Array.from(document.querySelectorAll('.slide'));
+    let cur = 0;
+    function show(i) {
+      cur = Math.max(0, Math.min(slides.length - 1, i));
+      slides.forEach((s, idx) => s.classList.toggle('active', idx === cur));
+      document.getElementById('posLabel').textContent = `${cur + 1} / ${slides.length}`;
+      document.getElementById('progFill').style.width = `${((cur + 1) / slides.length) * 100}%`;
+    }
+    document.getElementById('prevBtn').onclick = () => show(cur - 1);
+    document.getElementById('nextBtn').onclick = () => show(cur + 1);
+    document.getElementById('notesBtn').onclick = () => document.body.classList.toggle('show-notes');
+    document.getElementById('gridBtn').onclick = () => document.body.classList.toggle('show-grid');
+    document.getElementById('printBtn').onclick = () => window.print();
+    document.querySelectorAll('.grid-thumb').forEach(b => {
+      b.onclick = () => { show(Number(b.dataset.jump)); document.body.classList.remove('show-grid'); };
+    });
+    document.addEventListener('keydown', e => {
+      if (e.key === 'ArrowRight' || e.key === ' ') { e.preventDefault(); show(cur + 1); }
+      else if (e.key === 'ArrowLeft') { e.preventDefault(); show(cur - 1); }
+      else if (e.key.toLowerCase() === 'n') { document.body.classList.toggle('show-notes'); }
+      else if (e.key.toLowerCase() === 'g') { document.body.classList.toggle('show-grid'); }
+      else if (e.key.toLowerCase() === 'f') { document.documentElement.requestFullscreen?.(); }
+      else if (e.key.toLowerCase() === 'p') { window.print(); }
+    });
+    show(0);
+  </script>
+</body>
+</html>

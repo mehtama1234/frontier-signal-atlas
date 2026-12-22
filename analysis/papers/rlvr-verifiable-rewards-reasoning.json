@@ -1,0 +1,36 @@
+{
+  "slug": "rlvr-verifiable-rewards-reasoning",
+  "title": "Verifiable-Reward RL vs. Learned Preference Hacking in Multi-Step Reasoning",
+  "venue_or_source": "rl-first-principles & CS329A Verifiable Reasoning Literature",
+  "year": 2026,
+  "lens": "industrial_lab",
+  "source_ref": "rl-first-principles/source-passes/deepseek-r1.md",
+  "source_sha256": "37589fc96076ba47f5f198883cdb7bfdd6f02642babde137619d8f4dda9dbb72",
+  "inspection_scope": "complete_source_read",
+  "review_status": "draft_awaiting_meaning_review",
+  "claims_allowed": false,
+  "fundamental_limit": "incentive_or_proxy_gap",
+  "core_claim": "Replacing soft learned preference judges with executable binary checks prevents best-of-N search from exploiting grader loopholes.",
+  "mechanism_delta": "Moves reward supervision from a learned proxy scorer to deterministic unit-test and proof-checker execution.",
+  "verified_vs_unverified": {
+    "establishes": "Establishes that verifier-gated rollouts keep true pass rate rising as search budget scales where noisy proxy judges peak and fall.",
+    "does_not_establish": "Does not establish how to build zero-false-positive binary checks for open-ended creative or subjective policy tasks."
+  },
+  "product_implication": "Powers AtlasOS Meaning-Review gating and AgentOS verifier-caged execution loops.",
+  "theme_ids": [
+    "test_time_compute_and_self_improvement"
+  ],
+  "trend_slugs": [
+    "rlvr-verifiable-reasoning",
+    "verifier-proxy-hacking",
+    "test-time-search-coverage"
+  ],
+  "bet_slugs": [
+    "memory-bounded-test-time-search",
+    "verifier-gated-continual-memory-flywheels"
+  ],
+  "north_star_ids": [
+    "atlas-os",
+    "agent-os"
+  ]
+}

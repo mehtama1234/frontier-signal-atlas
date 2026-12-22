@@ -8,11 +8,11 @@
 A physical law does not change just because you turn a camera sideways or relabel coordinates. Models that ignore that shape must waste huge amounts of data relearning the same rule from every angle. Recording failed lab runs alongside symmetries focuses sparse experiments on real physical hits.
 
 ## 5-Rung Why-Ladder (Fundamental Limit: `sample_support`)
-1. **What changed:** Scientific AI pipelines build rotational equivariance, topological invariants, and negative wet-lab outcomes directly into model structure and active-learning filters.
-2. **Why it helps:** Symmetry constraints collapse all rotated copies of a problem into one shared family, and logging failed synthesis attempts prunes dead regions of candidate space.
-3. **Why that matters:** It overcomes the sample_support limit where real physical experiments and rare out-of-angle states are too costly to cover by brute-force sampling.
-4. **Simple picture:** If you know a balanced coin behaves the same upside down, you do not need to flip it in every room orientation to trust its odds.
-5. **What would disprove it:** If unconstrained black-box models trained only on positive hits match equivariant, failure-aware filters in rotated rollouts and physical furnace hit rate at small sample sizes, this limit does not bind.
+1. **What changed:** Scientific AI pipelines build rotation rules, shape-conservation rules, and failed lab outcomes directly into model structure and experiment filters.
+2. **Why it helps:** Built-in symmetry rules collapse all rotated copies of a problem into one shared family, and logging failed lab attempts prunes dead regions of candidate space.
+3. **Why that matters:** It overcomes the sample_support limit where real physical experiments and rare unseen angles are too costly to cover by brute-force sampling.
+4. **Simple picture:** Because physical laws stay the same when a molecule rotates, building that rotation rule directly into the program teaches every angle from a single real lab measurement.
+5. **What would disprove it:** If unconstrained models trained only on positive hits match symmetry-guided, failure-aware filters across rotated multi-step simulations and real lab hit rates at small sample sizes, this limit does not bind.
 
 ## Layer 2 — Familiar Example, Break Point & Transfer Check
 - **Familiar situation:** A mapmaker who knows distances stay the same when you rotate a map, so one compass measurement works in every direction.

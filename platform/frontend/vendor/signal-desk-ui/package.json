@@ -1,0 +1,63 @@
+{
+  "name": "@mehtama1234/signal-desk-ui",
+  "version": "0.4.0",
+  "type": "module",
+  "main": "./dist/signal-desk-ui.js",
+  "module": "./dist/signal-desk-ui.js",
+  "types": "./types.d.ts",
+  "exports": {
+    ".": {
+      "types": "./types.d.ts",
+      "import": "./dist/signal-desk-ui.js"
+    },
+    "./admin": {
+      "types": "./types.d.ts",
+      "import": "./dist/admin.js"
+    },
+    "./agent": {
+      "types": "./types.d.ts",
+      "import": "./dist/agent.js"
+    },
+    "./charts": {
+      "types": "./types.d.ts",
+      "import": "./dist/charts.js"
+    },
+    "./story": {
+      "types": "./types.d.ts",
+      "import": "./dist/story.js"
+    },
+    "./editor": {
+      "types": "./types.d.ts",
+      "import": "./dist/editor.js"
+    },
+    "./finance": {
+      "types": "./types.d.ts",
+      "import": "./dist/finance.js"
+    },
+    "./exports": {
+      "types": "./types.d.ts",
+      "import": "./dist/exports.js"
+    },
+    "./flow/Architecture": {
+      "types": "./types.d.ts",
+      "import": "./dist/flow/Architecture.js"
+    },
+    "./boards/EvSealed": {
+      "types": "./types.d.ts",
+      "import": "./dist/boards/EvSealed.js"
+    },
+    "./boards/XrLimit": {
+      "types": "./types.d.ts",
+      "import": "./dist/boards/XrLimit.js"
+    },
+    "./boards/CnBeforeAfter": {
+      "types": "./types.d.ts",
+      "import": "./dist/boards/CnBeforeAfter.js"
+    },
+    "./css/*": "./dist/css/*"
+  },
+  "peerDependencies": {
+    "react": ">=18",
+    "react-dom": ">=18"
+  }
+}

@@ -22,7 +22,7 @@
     "why_that_matters": "Removes the waiting_or_movement compute/memory wall of dense multimodal scaling while preventing modality-starvation collapse during joint training.",
     "fundamental_limit": "waiting_or_movement",
     "simple_picture": "Instead of hiring two separate teams who wait at the door to swap memos, you cross-train one flexible team of specialists and call only two specialists per ticket while pausing the fastest talker so quieter specialists get practice.",
-    "disproof_test": "If modality-aware fixed-silo MoE consistently beat modality-agnostic unified MoE at matched active FLOPs, or if dense full-precision models matched sparse quantized serving throughput at long multimodal context lengths, this architecture shift would fail."
+    "disproof_test": "If modality-aware fixed-silo MoE consistently beat modality-agnostic unified MoE at matched active math operations, or if dense full-precision models matched sparse quantized serving throughput at long multimodal context lengths, this architecture shift would fail."
   },
   "mml": {
     "layer_1": {

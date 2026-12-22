@@ -10,18 +10,18 @@
 
 ## Three-Lens Triangulation (Academia · Industrial Lab · Industry)
 
-- **Academia Signal**: Systems research on RLHF/RLVR post-training shows synchronous on-policy rollouts leave learner GPUs idle waiting for the single longest multi-turn coding or math trajectory (straggler tail).
-- **Industrial Lab Signal**: 2025–2026 frontier reports (DeepSeek-R1/V3, GigaChat 4 Nov 2026) adopt asynchronous post-training separating inference rollout fleets, sandboxed code/math verifiers, and gradient-update workers with periodic weight sync.
-- **Industry Deployment Signal**: Teams running GRPO/RLVR over tool-using coding agents hit a dual bottleneck: long-tail sandbox execution latency stalls GPU utilization, while excessive staleness between rollout weights and learner weights destabilizes RL updates.
-- **Gap Diagnosis**: Synchronous RL wastes 40–70% of cluster hours on straggler rollouts, yet naive asynchronous pipelines introduce off-policy policy-lag drift unless importance-ratio clipping and bounded staleness are tightly enforced.
+- **Academia Signal**: Systems research on RLHF/RLVR post-training shows synchronous on-policy step-by-step trials leave learner GPUs idle waiting for the single longest multi-turn coding or math trajectory (straggler tail).
+- **Industrial Lab Signal**: 2025–2026 frontier reports (DeepSeek-R1/V3, GigaChat 4 Nov 2026) adopt asynchronous post-training separating inference step-by-step trial fleets, sandboxed code/math verifiers, and gradient-update workers with periodic weight sync.
+- **Industry Deployment Signal**: Teams running GRPO/RLVR over tool-using coding agents hit a dual bottleneck: long-tail sandbox execution latency stalls GPU utilization, while excessive staleness between step-by-step trial weights and learner weights destabilizes RL updates.
+- **Gap Diagnosis**: Synchronous RL wastes 40–70% of cluster hours on straggler step-by-step trials, yet naive asynchronous pipelines introduce off-policy policy-lag drift unless importance-ratio clipping and bounded staleness are tightly enforced.
 
 ## 5-Rung Why-Ladder
 
-1. **What changed**: RLVR training stacks decoupled rollout generation (running on serving-optimized engines + external verifiers) from policy gradient updates (running on training GPUs) via asynchronous queues and fast weight-broadcast channels.
-2. **Why it helps**: Learner GPUs consume verified trajectories continuously instead of sitting idle while one slow 32K-token coding rollout finishes running unit tests in a sandbox.
+1. **What changed**: RLVR training stacks decoupled step-by-step trial generation (running on serving-tuned engines + external verifiers) from policy gradient updates (running on training GPUs) via asynchronous queues and fast weight-broadcast channels.
+2. **Why it helps**: Learner GPUs consume verified trajectories continuously instead of sitting idle while one slow 32K-token coding step-by-step trial finishes running unit tests in a sandbox.
 3. **Why that matters** (`feedback_or_delay`): It breaks the feedback_or_delay straggler bottleneck of synchronous multi-turn RL without sacrificing cluster utilization, provided weight staleness stays bounded.
 4. **Simple picture**: A relay coach stops forcing 20 runners to wait for the slowest sprinter before starting the next drill, letting runners feed times into a rolling scoreboard while updating technique every few minutes.
-5. **Disproof test**: If all RLVR rollouts had identical short lengths with zero external verifier latency, or if bounded-staleness async updates diverged on GRPO even at 1-step lag, asynchronous RL infra would fail to beat synchronous loops.
+5. **Disproof test**: If all RLVR step-by-step trials had identical short lengths with zero external verifier latency, or if bounded-staleness async updates diverged on GRPO even at 1-step lag, asynchronous RL infra would fail to beat synchronous loops.
 
 ## MML 3-Layer Plain-Language Brief
 
@@ -33,7 +33,7 @@
 
 **Plain answer**: In lockstep practice, every chip sits idle waiting for the single slowest coding test to finish. Splitting practice workers from learning workers with a rolling queue removes that idle wait. Yet if the queue gets too stale, the learner trains on outdated habits and starts to drift.
 
-**What flips the answer**: If every practice rollout finishes in nearly the same short time, lockstep training stays simple and avoids stale-update drift.
+**What flips the answer**: If every practice step-by-step trial finishes in nearly the same short time, lockstep training stays simple and avoids stale-update drift.
 
 ### Layer 2 — Familiar Analogy & Transfer
 

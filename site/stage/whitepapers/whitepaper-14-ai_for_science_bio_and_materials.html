@@ -1,0 +1,205 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>AI for Science, Bio/Drug Discovery &amp; Materials Automation — Frontier Signal Atlas Whitepaper</title>
+  <meta name="description" content="A Zero-Background, First-Principles Executive Whitepaper (Stage Edition)" />
+  <meta property="og:type" content="article" />
+  <meta property="og:title" content="AI for Science, Bio/Drug Discovery &amp; Materials Automation" />
+  <meta property="og:description" content="A Zero-Background, First-Principles Executive Whitepaper (Stage Edition)" />
+  <meta property="og:site_name" content="Frontier Signal Atlas" />
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:title" content="AI for Science, Bio/Drug Discovery &amp; Materials Automation" />
+  <meta name="twitter:description" content="A Zero-Background, First-Principles Executive Whitepaper (Stage Edition)" />
+  <style>
+    :root {
+      --canvas: #0B1020;
+      --surface: #11182C;
+      --ink: #F8FAFC;
+      --body-ink: #E2E8F0;
+      --muted: #94A3B8;
+      --cyan: #0EA5E9;
+      --emerald: #10B981;
+      --amber: #F59E0B;
+      --border: rgba(148,163,184,0.22);
+    }
+    * { box-sizing: border-box; }
+    html { scroll-behavior: smooth; }
+    body {
+      margin: 0;
+      background: var(--canvas);
+      color: var(--body-ink);
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Inter, Roboto, Helvetica, Arial, sans-serif;
+      line-height: 1.68;
+    }
+    .read-progress {
+      position: fixed; top: 0; left: 0; right: 0; height: 3px;
+      background: rgba(148,163,184,0.16); z-index: 40;
+    }
+    .read-progress-bar {
+      height: 100%; width: 0%;
+      background: linear-gradient(90deg, var(--cyan), var(--emerald));
+    }
+    .hero {
+      border-bottom: 1px solid var(--border);
+      background: radial-gradient(circle at 86% 18%, rgba(14,165,233,0.18), transparent 45%), var(--surface);
+      padding: 40px 24px 32px;
+    }
+    .hero-inner { max-width: 1120px; margin: 0 auto; }
+    .brand-row {
+      display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: 12px;
+      margin-bottom: 18px;
+    }
+    .brand {
+      display: flex; align-items: center; gap: 10px;
+      font-size: 11px; font-weight: 700; letter-spacing: 0.12em; color: var(--cyan); text-transform: uppercase;
+    }
+    .hero-actions { display: flex; gap: 8px; flex-wrap: wrap; align-items: center; }
+    .gate-badge {
+      font-family: ui-monospace, monospace; font-size: 11px; padding: 4px 10px; border-radius: 999px;
+      background: rgba(245,158,11,0.14); border: 1px solid rgba(245,158,11,0.45); color: #FCD34D;
+    }
+    .print-btn {
+      background: var(--cyan); color: #04131E; border: none; border-radius: 8px;
+      padding: 6px 13px; font-size: 12px; font-weight: 700; cursor: pointer;
+    }
+    .hero h1 {
+      margin: 0 0 8px; font-size: clamp(28px, 3.6vw, 44px); line-height: 1.12; color: var(--ink);
+      letter-spacing: -0.02em;
+    }
+    .hero-sub { margin: 0 0 14px; font-size: 17px; color: #BAE6FD; }
+    .hero-meta {
+      display: flex; flex-wrap: wrap; gap: 16px;
+      font-family: ui-monospace, monospace; font-size: 12px; color: var(--muted);
+    }
+    .layout {
+      max-width: 1120px; margin: 0 auto; padding: 32px 24px 72px;
+      display: grid; grid-template-columns: 240px minmax(0, 1fr); gap: 36px; align-items: start;
+    }
+    .toc {
+      position: sticky; top: 24px;
+      background: var(--surface); border: 1px solid var(--border); border-radius: 12px; padding: 16px;
+    }
+    .toc-title {
+      font-size: 11px; text-transform: uppercase; letter-spacing: 0.1em; color: var(--cyan);
+      font-weight: 700; margin: 0 0 10px;
+    }
+    .toc ul { list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; gap: 8px; }
+    .toc a { color: var(--muted); text-decoration: none; font-size: 13px; line-height: 1.35; display: block; }
+    .toc a:hover { color: var(--ink); }
+    .content { min-width: 0; display: flex; flex-direction: column; gap: 28px; }
+    .wp-section {
+      background: var(--surface); border: 1px solid var(--border); border-radius: 12px; padding: 24px 28px;
+    }
+    .sec-head-row {
+      display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 10px;
+      border-bottom: 1px solid var(--border); padding-bottom: 10px; margin-bottom: 14px;
+    }
+    .wp-section h2 { margin: 0; font-size: 22px; color: var(--ink); }
+    .wp-sub { margin-top: 18px; padding-top: 14px; border-top: 1px dashed var(--border); }
+    .wp-sub h3 { margin: 0 0 10px; font-size: 17px; color: #7DD3FC; }
+    .sec-pills { display: flex; gap: 6px; }
+    .pill {
+      font-size: 11px; font-weight: 700; padding: 2px 8px; border-radius: 999px;
+      font-family: ui-monospace, monospace;
+    }
+    .pill-cyan { background: rgba(14,165,233,0.16); color: #7DD3FC; border: 1px solid rgba(14,165,233,0.4); }
+    .pill-emerald { background: rgba(16,185,129,0.16); color: #6EE7B7; border: 1px solid rgba(16,185,129,0.4); }
+    .sd-list, .sd-olist { padding-left: 22px; margin: 10px 0; }
+    .sd-list li, .sd-olist li { margin-bottom: 8px; }
+    .sd-quote {
+      margin: 12px 0; padding: 12px 16px; border-left: 3px solid var(--cyan);
+      background: rgba(14,165,233,0.08); border-radius: 0 8px 8px 0;
+    }
+    .sd-table-wrap { overflow-x: auto; margin: 14px 0; }
+    .sd-table { width: 100%; border-collapse: collapse; font-size: 14px; }
+    .sd-table th, .sd-table td { padding: 8px 10px; border-bottom: 1px solid var(--border); text-align: left; }
+    .sd-table th { color: var(--cyan); font-size: 11px; text-transform: uppercase; letter-spacing: 0.06em; }
+    code {
+      font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+      font-size: 0.88em; background: rgba(14,165,233,0.12);
+      border: 1px solid rgba(14,165,233,0.25); padding: 1px 5px; border-radius: 4px; color: #7DD3FC;
+    }
+    .pin-list { list-style: none; padding: 0; margin: 0; display: flex; flex-direction: column; gap: 6px; }
+    @media (max-width: 840px) {
+      .layout { grid-template-columns: 1fr; }
+      .toc { position: static; }
+    }
+    @media print {
+      @page { size: Letter portrait; margin: 0.55in; }
+      body { background: #FFFFFF; color: #0F172A; font-size: 11pt; }
+      .read-progress, .toc, .print-btn { display: none !important; }
+      .hero { background: #F8FAFC; color: #0F172A; border-bottom: 2px solid #0B1020; padding: 16px 0; }
+      .hero h1 { color: #0B1020; }
+      .hero-sub { color: #334155; }
+      .layout { display: block; padding: 16px 0; }
+      .wp-section { background: #FFFFFF; border: 1px solid #CBD5E1; break-inside: avoid-page; margin-bottom: 14px; }
+      .wp-section h2, .wp-sub h3 { color: #0B1020; }
+      code { background: #F1F5F9; color: #0F172A; border-color: #CBD5E1; }
+    }
+  </style>
+</head>
+<body>
+  <div class="read-progress"><div class="read-progress-bar" id="readBar"></div></div>
+  <header class="hero">
+    <div class="hero-inner">
+      <div class="brand-row">
+        <div class="brand"><svg width="26" height="26" viewBox="0 0 28 28" fill="none" aria-hidden="true"><polygon points="14,2 25,8.5 25,19.5 14,26 3,19.5 3,8.5" stroke="#0EA5E9" stroke-width="1.6" fill="#0F172A"/><polygon points="14,6 21,10 14,14 7,10" fill="#0EA5E9" fill-opacity="0.35"/><polygon points="7,10 14,14 14,22 7,18" fill="#10B981" fill-opacity="0.28"/><polygon points="21,10 14,14 14,22 21,18" fill="#0EA5E9" fill-opacity="0.18"/></svg><span>FRONTIER SIGNAL ATLAS · STAGE WHITEPAPER</span></div>
+        <div class="hero-actions">
+          <span class="gate-badge">claims_allowed: false · draft_awaiting_meaning_review</span>
+          <button type="button" class="print-btn" onclick="window.print()">Print / Save PDF</button>
+        </div>
+      </div>
+      <h1>AI for Science, Bio/Drug Discovery &amp; Materials Automation</h1>
+      <p class="hero-sub">A Zero-Background, First-Principles Executive Whitepaper (Stage Edition)</p>
+      <div class="hero-meta">
+        <span>Source: docs/stage/whitepaper-14-ai_for_science_bio_and_materials.md</span>
+        <span>Words: 1489</span>
+        <span>Primary Limit: feedback_or_delay</span>
+        <span>SHA-256 Pins: 1</span>
+      </div>
+    </div>
+  </header>
+  <div class="layout">
+    <aside class="toc" aria-label="Table of contents">
+      <div class="toc-title">Chapters</div>
+      <ul><li><a href="#1-start-from-zero-why-fast-computer-predictions-still-meet-slow-physical-labs">1. Start From Zero: Why Fast Computer Predictions Still Meet Slow Physical Labs</a></li><li><a href="#2-deep-first-principles-analysis">2. Deep First-Principles Analysis</a></li><li><a href="#3-next-3-5-year-horizon">3. Next 3–5 Year Horizon</a></li><li><a href="#4-commercial-product-opportunities">4. Commercial &amp; Product Opportunities</a></li><li><a href="#5-what-this-whitepaper-does-not-show">5. What This Whitepaper Does Not Show</a></li><li><a href="#evidence-pins">SHA-256 Evidence Pins</a></li></ul>
+    </aside>
+    <main class="content">
+      <section class="wp-section" id="1-start-from-zero-why-fast-computer-predictions-still-meet-slow-physical-labs">  <div class="sec-head-row"><h2>1. Start From Zero: Why Fast Computer Predictions Still Meet Slow Physical Labs</h2><div class="sec-pills"></div></div>  <p>Scientists search for new medicines, battery crystals, and weather forecasts across enormous sets of options. Testing 1,000,000 candidate molecules by hand at 1 day each would take 2,740 years.</p>
+<p>AI models now propose new proteins, rank crystal layouts, and forecast global weather in seconds on 1 chip. Yet new drugs and batteries still take years to reach patients and factories.</p>
+<p>The bottleneck is no longer generating ideas on a screen. Three physical realities govern scientific AI:</p>
+<ol class="sd-olist"><li><strong>Missing living-world data:</strong> Training datasets mostly hold clean static lab crystals rather than messy living cells or rare extreme storms.</li><li><strong>Slow physical proof:</strong> Generating a virtual candidate takes 1 millisecond, quantum energy checks take hours, and baking real matter in a furnace takes weeks.</li><li><strong>Strict conservation laws:</strong> Pure statistical predictors can drift outside past records and break mass or energy conservation.</li></ol>
+<p>Every subtopic below connects one scientific wall to its concrete arithmetic and falsification test.</p>  </section><section class="wp-section" id="2-deep-first-principles-analysis">  <div class="sec-head-row"><h2>2. Deep First-Principles Analysis</h2><div class="sec-pills"></div></div>    <div class="wp-sub" id="2-1-biomolecular-structure-prediction-de-novo-protein-design">  <h3>2.1 Biomolecular Structure Prediction &amp; De Novo Protein Design</h3>  <p><strong>Why It Is a Problem:</strong> Even when an AI predicts the 3D shape of a protein and drug pair in minutes, real drug discovery still takes years. Suppose an AI screens 1,000,000 compounds in 2 hours and shortlists 100 top binders. If 10 bind in a dish and 1 passes human safety trials, wet-lab and clinical work still dominate the timeline.</p>
+<p><strong>What Physically Changes &amp; Why It Works:</strong> Biology teams moved from rigid single-protein folding to unified all-atom models (<code>AlphaFold 3</code>, <code>Boltz-1/2</code>) that predict proteins, nucleic acids, and drugs together. Joint all-atom modeling cuts early virtual screening from years down to hours by removing poor shapes before lab work begins. Physical wet-lab assays still verify living-cell behavior and human safety.</p>
+<p><strong>Hard Limit:</strong> Sample Support (<code>sample_support</code>). Public structural datasets over-represent crystallized static proteins and under-represent moving living biology and human toxicity.</p>
+<p><strong>What Proves It Wrong:</strong> If computer shape confidence predicted real wet-lab binding, expression, and human toxicity above 95% without physical assays, wet-lab bottlenecks would disappear.</p>
+<p><strong>Pinned Source:</strong> <code>frontier-signal-atlas</code> (<code>data/frontier-sources-2026.md</code>, SHA-256 <code>f16ae7a8c4d860eec49369705070b4253561046912f3c245ea0d72eb8c74a471</code>).</p></div><div class="wp-sub" id="2-2-generative-materials-discovery-dft-synthesizability-bottlenecks">  <h3>2.2 Generative Materials Discovery &amp; DFT/Synthesizability Bottlenecks</h3>  <p><strong>Why It Is a Problem:</strong> AI models have proposed millions of candidate battery and chip crystals, yet almost none sit inside commercial products. Suppose a generator proposes 10,000 crystals in 10 seconds (1 millisecond each). Running 4-hour quantum energy checks on all 10,000 takes 40,000 compute-hours, and baking 100 finalists in a furnace at 1 week each takes 100 furnace-weeks.</p>
+<p><strong>What Physically Changes &amp; Why It Works:</strong> Materials teams use graph networks and crystal generators (<code>GNoME</code>, <code>MatterGen</code>) to filter huge chemical search spaces cheaply. Only top-ranked layouts advance to slow quantum energy checks and furnace-recipe prediction. Cheap pre-filtering saves expensive quantum compute and physical furnace runs for plausible crystals.</p>
+<p><strong>Hard Limit:</strong> Feedback or Delay (<code>feedback_or_delay</code>). Virtual generation takes milliseconds, quantum energy checks take hours, and physical furnace validation takes weeks.</p>
+<p><strong>What Proves It Wrong:</strong> If over 80% of AI-proposed inorganic crystals baked cleanly on the first furnace try without quantum filtering or recipe tuning, synthesis would not be the bottleneck.</p>
+<p><strong>Pinned Source:</strong> <code>frontier-signal-atlas</code> (<code>data/frontier-sources-2026.md</code>, SHA-256 <code>f16ae7a8c4d860eec49369705070b4253561046912f3c245ea0d72eb8c74a471</code>).</p></div><div class="wp-sub" id="2-3-neural-weather-climate-physics-pde-surrogates">  <h3>2.3 Neural Weather, Climate &amp; Physics PDE Surrogates</h3>  <p><strong>Why It Is a Problem:</strong> Classic weather supercomputers step through fine fluid equations slowly, limiting how many storm scenarios a center can afford. Suppose 1 physics forecast takes 1,000 seconds (16.7 minutes), so 100 scenarios take 28 hours. Purely data-driven weather models run in 1 second, yet can break mass or energy conservation during unprecedented storms.</p>
+<p><strong>What Physically Changes &amp; Why It Works:</strong> Forecasting teams deploy learned multi-scale weather models (<code>GraphCast</code>, <code>GenCast</code>, <code>Aurora</code>) trained on decades of past weather records and physics runs. One forward pass on 1 chip runs 100 storm scenarios in 100 seconds instead of 28 hours. Teams pair fast neural screening with physics rules or exact equation solvers on extreme tail storms.</p>
+<p><strong>Hard Limit:</strong> Boundary Constraint (<code>boundary_constraint</code>). Pure statistical predictors drift when storms move outside historical weather records or violate physical conservation laws.</p>
+<p><strong>What Proves It Wrong:</strong> If purely data-driven models kept exact mass and energy balance and beat physics solvers on unprecedented storm intensities without physics rules, conservation walls would not limit them.</p>
+<p><strong>Pinned Source:</strong> <code>frontier-signal-atlas</code> (<code>data/frontier-sources-2026.md</code>, SHA-256 <code>f16ae7a8c4d860eec49369705070b4253561046912f3c245ea0d72eb8c74a471</code>).</p></div><div class="wp-sub" id="2-4-self-driving-wet-labs-closed-loop-robotic-synthesis">  <h3>2.4 Self-Driving Wet Labs &amp; Closed-Loop Robotic Synthesis</h3>  <p><strong>Why It Is a Problem:</strong> Having an AI print a list of 1,000 experiments for humans to run months later breaks the learning loop. Without prompt physical measurements, the planner keeps chasing virtual scores that disagree with real lab yields.</p>
+<p><strong>What Physically Changes &amp; Why It Works:</strong> Self-driving labs connect AI planners directly to robotic mixers, furnaces, and sensors in one closed loop: propose, build, measure, and update. Suppose a manual bench runs 10 batches a month and logs only 2 winners, while a robotic loop runs 20 batches a week and logs all 80 pass-fail yields per month. Logging every real success and failure gives the planner 40 times more real feedback, though hardware jams and noisy sensors can still mislead it.</p>
+<p><strong>Hard Limit:</strong> Feedback or Delay (<code>feedback_or_delay</code>). Without rapid real-world measurements returning to the planner, scientific models stay trapped chasing imperfect virtual scores.</p>
+<p><strong>What Proves It Wrong:</strong> If robotic lab setups spent more hours clearing jammed hardware and misreading noisy spectra than running valid assays versus human chemists, closed-loop labs would not speed discovery.</p>
+<p><strong>Pinned Source:</strong> <code>frontier-signal-atlas</code> (<code>data/frontier-sources-2026.md</code>, SHA-256 <code>f16ae7a8c4d860eec49369705070b4253561046912f3c245ea0d72eb8c74a471</code>).</p></div></section><section class="wp-section" id="3-next-3-5-year-horizon">  <div class="sec-head-row"><h2>3. Next 3–5 Year Horizon</h2><div class="sec-pills"><span class="pill pill-cyan">3–5 Yr Horizon</span></div></div>  <p>Over the next 3 to 5 years, scientific AI shifts from generating millions of unverified screen candidates to closing the physical feedback loop in wet labs and weather centers.</p>
+<ol class="sd-olist"><li><strong>Concrete Engineering Milestones:</strong> All-atom biomolecular models will expand from static crystal shapes into moving cell-assay records. Robotic synthesis benches will log every failed powder mix and furnace run automatically, and weather centers will pair fast learned forecasts with hard mass-and-energy conservation checks.</li><li><strong>Walls That Move vs. Walls That Hold:</strong> Virtual search time shrinks to minutes, while physical synthesis delay (<code>feedback_or_delay</code>) and sparse human-cell data (<code>sample_support</code>) stay binding. Extreme-weather physics conservation (<code>boundary_constraint</code>) will remain a strict safety wall.</li><li><strong>Measurable Test That Settles the Debate:</strong> Track physical first-try synthesis yield and real lab binding rates rather than virtual screen scores. Suppose a robotic bench cuts one experiment cycle from 14 days to 2 days, raising learning rounds from 3 per year to 26 per year. Progress is real only when real lab hit rates rise across those rounds.</li><li><strong>What Stalls:</strong> Purely virtual crystal catalogs lacking physical furnace recipes, and unchecked data-only weather shortcuts that drift outside historical storm records.</li></ol>  </section><section class="wp-section" id="4-commercial-product-opportunities">  <div class="sec-head-row"><h2>4. Commercial &amp; Product Opportunities</h2><div class="sec-pills"><span class="pill pill-emerald">Commercial</span></div></div>  <ol class="sd-olist"><li><strong>Who Pays:</strong> Pharmaceutical companies, battery and chip material suppliers, electric utilities, crop firms, and property insurers pricing extreme storm risk.</li><li><strong>Unit Economics in Plain Numbers:</strong> Suppose 1 failed late-stage drug trial costs $200,000,000, while an automated early cell-and-binding screen costs $2,000,000. Eliminating just 1 doomed candidate before human trials yields a 100-to-1 cost avoidance.</li><li><strong>Where Durable Value Sits (Build vs. Buy, Open vs. Proprietary):</strong> Open protein and crystal models make virtual candidate generation widely available. Durable commercial value sits in private pass-fail wet-lab datasets, jam-resistant robotic benches, and physics-verified forecast engines. Most R&amp;D groups should buy open or hosted prediction tools and invest internal budgets in clean experimental data capture.</li><li><strong>Concrete Product Wedges:</strong></li></ol>
+<ul class="sd-list"><li><strong>Closed-Loop Contract Wet Labs:</strong> Pay-per-assay robotic benches that return both raw failed measurements and passing yields directly to client planners.</li><li><strong>Furnace Recipe Planners:</strong> Software that pairs crystal stability checks with tested temperature, pressure, and precursor-powder paths.</li><li><strong>Physics-Guarded Storm Feeds:</strong> Fast 100-scenario weather ensembles with strict energy-balance checks sold to power grids and insurers.</li></ul>  </section><section class="wp-section" id="5-what-this-whitepaper-does-not-show">  <div class="sec-head-row"><h2>5. What This Whitepaper Does Not Show</h2><div class="sec-pills"></div></div>  <ol class="sd-olist"><li><strong>No Human-Approved Claims Yet (<code>claims_allowed: false</code>):</strong> All 4 subtopics remain in <code>draft_awaiting_meaning_review</code> status until independent human review completes.</li><li><strong>No Clinical or Lab Safety Certification:</strong> Computational shortlists and fast neural weather models do not replace wet-lab assays, clinical trials, or certified engineering solvers.</li><li><strong>Anchor Repository:</strong> Primary evidence is pinned to <code>frontier-signal-atlas</code>.</li></ol>  </section>
+      <section class="wp-section" id="evidence-pins">  <h2>SHA-256 Evidence Pin Ledger (1)</h2>  <ul class="pin-list"><li><code>f16ae7a8c4d860eec49369705070b4253561046912f3c245ea0d72eb8c74a471</code></li></ul></section>
+    </main>
+  </div>
+  <script>
+    window.addEventListener('scroll', () => {
+      const doc = document.documentElement;
+      const max = Math.max(1, doc.scrollHeight - doc.clientHeight);
+      const pct = Math.min(100, (doc.scrollTop / max) * 100);
+      document.getElementById('readBar').style.width = pct + '%';
+    }, { passive: true });
+  </script>
+</body>
+</html>

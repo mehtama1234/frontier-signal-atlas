@@ -12,7 +12,7 @@
   "claims_allowed": false,
   "three_lenses": {
     "academia_signal": "David MacKay (Ch. 28) and Statistical Rethinking 2026 (Lecture 17) prove that marginal likelihood automatically penalizes over-flexible models by probability conservation, while ignoring noisy predictor sensors systematically flattens real slopes toward zero.",
-    "industrial_lab_signal": "Scientific-ML and probabilistic-programming labs combine marginal-evidence model selection with latent measurement-error submodels so noisy instruments neither overfit nor understate physical laws.",
+    "industrial_lab_signal": "Scientific-ML and probabilistic-programming labs combine marginal-evidence model selection with compact internal measurement-error submodels so noisy instruments neither overfit nor understate physical laws.",
     "industry_signal": "Applied teams relying on raw self-reported surveys or uncalibrated IoT sensors routinely underestimate true business and clinical effects even on millions of rows, because input noise bias does not average out with N.",
     "gap_diagnosis": "Teams assume 'more rows fix noisy sensors' and 'cross-validation alone picks complexity,' missing that predictor measurement error attenuates slopes permanently at infinite N unless modeled explicitly."
   },
@@ -22,7 +22,7 @@
     "why_that_matters": "With finite data, peak-fit scoring overfits; and with noisy sensors, even infinite rows yield a systematically shrunk slope unless measurement error is modeled.",
     "fundamental_limit": "sample_support",
     "simple_picture": "Reading a blurry ruler makes tall and short bars look closer together than they are, flattening the real trend no matter how many bars you measure.",
-    "disproof_test": "If predictor measurement noise is tiny compared to true population variation, naive regression and latent error modeling give virtually identical slopes."
+    "disproof_test": "If predictor measurement noise is tiny compared to true population variation, naive regression and compact internal error modeling give virtually identical slopes."
   },
   "mml": {
     "layer_1": {

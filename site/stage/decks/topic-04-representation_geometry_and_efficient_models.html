@@ -1,0 +1,337 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Representation, Geometry &amp; Efficient Sequence/Field Models — Frontier Signal Atlas</title>
+  <meta name="description" content="A Zero-Background, First-Principles Stage Keynote" />
+  <meta property="og:type" content="article" />
+  <meta property="og:title" content="Representation, Geometry &amp; Efficient Sequence/Field Models" />
+  <meta property="og:description" content="A Zero-Background, First-Principles Stage Keynote" />
+  <meta property="og:site_name" content="Frontier Signal Atlas" />
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:title" content="Representation, Geometry &amp; Efficient Sequence/Field Models" />
+  <meta name="twitter:description" content="A Zero-Background, First-Principles Stage Keynote" />
+  <style>
+    :root {
+      --canvas: #0B1020;
+      --surface: #11182C;
+      --surface-alt: #162038;
+      --ink: #F8FAFC;
+      --muted: #94A3B8;
+      --cyan: #0EA5E9;
+      --emerald: #10B981;
+      --amber: #F59E0B;
+      --border: rgba(148, 163, 184, 0.22);
+    }
+    * { box-sizing: border-box; }
+    html, body {
+      margin: 0; padding: 0;
+      background: #060914;
+      color: var(--ink);
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Inter, Roboto, Helvetica, Arial, sans-serif;
+      height: 100%;
+    }
+    .deck-shell {
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      padding: 20px 24px 72px;
+      gap: 14px;
+    }
+    .stage-wrap {
+      width: min(1240px, 96vw);
+      aspect-ratio: 16 / 9;
+      position: relative;
+      border-radius: 14px;
+      overflow: hidden;
+      border: 1px solid var(--border);
+      box-shadow: 0 28px 64px rgba(0,0,0,0.55);
+      background: var(--canvas);
+    }
+    .slide {
+      display: none;
+      width: 100%;
+      height: 100%;
+      padding: 28px 44px 22px;
+      background: radial-gradient(circle at 88% 12%, rgba(14,165,233,0.14), transparent 45%), var(--canvas);
+      flex-direction: column;
+      justify-content: space-between;
+    }
+    .slide.active { display: flex; }
+    .slide.slide-cover {
+      background: radial-gradient(circle at 85% 20%, rgba(14,165,233,0.22), transparent 48%),
+                  radial-gradient(circle at 15% 85%, rgba(16,185,129,0.12), transparent 44%),
+                  var(--canvas);
+    }
+    .slide-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 12px;
+      padding-bottom: 12px;
+      border-bottom: 1px solid var(--border);
+    }
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      font-size: 11px;
+      font-weight: 700;
+      letter-spacing: 0.12em;
+      color: var(--cyan);
+      text-transform: uppercase;
+    }
+    .header-meta { display: flex; align-items: center; gap: 10px; }
+    .gate-badge {
+      font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+      font-size: 11px;
+      padding: 3px 9px;
+      border-radius: 999px;
+      background: rgba(245,158,11,0.14);
+      border: 1px solid rgba(245,158,11,0.45);
+      color: #FCD34D;
+    }
+    .slide-num {
+      font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+      font-size: 12px;
+      color: var(--muted);
+    }
+    .slide-body {
+      flex: 1;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      gap: 14px;
+      padding: 12px 0;
+      overflow: hidden;
+    }
+    .slide-title {
+      margin: 0;
+      font-size: clamp(24px, 2.8vw, 38px);
+      line-height: 1.15;
+      letter-spacing: -0.02em;
+      color: var(--ink);
+    }
+    .slide-cover .slide-title {
+      font-size: clamp(30px, 3.6vw, 48px);
+    }
+    .slide-subtitle {
+      margin: 0;
+      font-size: clamp(15px, 1.5vw, 20px);
+      color: var(--cyan);
+      font-weight: 500;
+    }
+    .slide-bullets {
+      margin: 4px 0 0;
+      padding-left: 22px;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+      font-size: clamp(14px, 1.35vw, 18px);
+      line-height: 1.48;
+      color: #E2E8F0;
+    }
+    .slide-bullets li strong { color: var(--ink); }
+    .slide-bullets code, table code {
+      font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+      font-size: 0.88em;
+      background: rgba(14,165,233,0.12);
+      border: 1px solid rgba(14,165,233,0.28);
+      padding: 1px 5px;
+      border-radius: 4px;
+      color: #7DD3FC;
+    }
+    .table-wrap { overflow-x: auto; }
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 13px;
+    }
+    th, td {
+      padding: 7px 10px;
+      border-bottom: 1px solid var(--border);
+      text-align: left;
+    }
+    th {
+      color: var(--cyan);
+      font-size: 11px;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      background: rgba(14,165,233,0.08);
+    }
+    .visual-cue {
+      margin-top: 6px;
+      padding: 10px 14px;
+      border-radius: 8px;
+      background: rgba(16,185,129,0.10);
+      border: 1px solid rgba(16,185,129,0.35);
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      font-size: 13px;
+      color: #D1FAE5;
+    }
+    .cue-tag {
+      font-family: ui-monospace, monospace;
+      font-size: 10px;
+      font-weight: 700;
+      letter-spacing: 0.08em;
+      padding: 2px 7px;
+      border-radius: 4px;
+      background: rgba(16,185,129,0.22);
+      color: #34D399;
+      white-space: nowrap;
+    }
+    .slide-footer {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+      font-size: 11px;
+      color: var(--muted);
+      padding-top: 10px;
+      border-top: 1px solid var(--border);
+    }
+    .pin-badge { color: var(--emerald); }
+    .progress-track {
+      position: fixed;
+      top: 0; left: 0; right: 0;
+      height: 3px;
+      background: rgba(148,163,184,0.16);
+      z-index: 30;
+    }
+    .progress-fill {
+      height: 100%;
+      background: linear-gradient(90deg, var(--cyan), var(--emerald));
+      width: 0%;
+      transition: width 0.2s ease;
+    }
+    .controls {
+      position: fixed;
+      bottom: 14px;
+      left: 50%;
+      transform: translateX(-50%);
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      background: rgba(11,16,32,0.92);
+      border: 1px solid var(--border);
+      padding: 8px 14px;
+      border-radius: 999px;
+      backdrop-filter: blur(8px);
+      z-index: 30;
+    }
+    .controls button {
+      background: var(--surface-alt);
+      color: var(--ink);
+      border: 1px solid var(--border);
+      border-radius: 999px;
+      padding: 6px 13px;
+      font-size: 12px;
+      font-weight: 600;
+      cursor: pointer;
+    }
+    .controls button:hover { border-color: var(--cyan); color: #7DD3FC; }
+    .notes-drawer {
+      width: min(1240px, 96vw);
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 14px 18px;
+      font-size: 13.5px;
+      line-height: 1.55;
+      color: #CBD5E1;
+      display: none;
+    }
+    .notes-drawer.open { display: block; }
+    .notes-label {
+      font-family: ui-monospace, monospace;
+      font-size: 10px;
+      text-transform: uppercase;
+      letter-spacing: 0.1em;
+      color: var(--cyan);
+      margin-bottom: 4px;
+      font-weight: 700;
+    }
+    @media print {
+      @page { size: 13.333in 7.5in; margin: 0; }
+      html, body { background: var(--canvas) !important; -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+      .progress-track, .controls, .notes-drawer { display: none !important; }
+      .deck-shell { padding: 0; display: block; }
+      .stage-wrap { width: 13.333in; height: auto; aspect-ratio: auto; border: none; border-radius: 0; box-shadow: none; overflow: visible; }
+      .slide {
+        display: flex !important;
+        width: 13.333in;
+        height: 7.5in;
+        page-break-after: always;
+        break-after: page;
+      }
+      .slide:last-child { page-break-after: auto; break-after: auto; }
+    }
+  </style>
+</head>
+<body>
+  <div class="progress-track"><div class="progress-fill" id="progressFill"></div></div>
+  <main class="deck-shell">
+    <div class="stage-wrap" id="stage" data-slug="topic-04-representation_geometry_and_efficient_models">
+      <section class="slide slide-cover active" data-index="0" data-notes="Welcome to Topic 4: Representation, Geometry, and Efficient Sequence and Field Models. Before an AI program multiplies anything, it converts words, 3D molecules, or curved motion into lists of numbers. Today we use concrete arithmetic to show how that number layout decides which hard wall stops the system first.">  <header class="slide-header">    <div class="brand"><svg width="26" height="26" viewBox="0 0 28 28" fill="none" aria-hidden="true"><polygon points="14,2 25,8.5 25,19.5 14,26 3,19.5 3,8.5" stroke="#0EA5E9" stroke-width="1.6" fill="#0F172A"/><polygon points="14,6 21,10 14,14 7,10" fill="#0EA5E9" fill-opacity="0.35"/><polygon points="7,10 14,14 14,22 7,18" fill="#10B981" fill-opacity="0.28"/><polygon points="21,10 14,14 14,22 21,18" fill="#0EA5E9" fill-opacity="0.18"/></svg><span>FRONTIER SIGNAL ATLAS · STAGE EDITION</span></div>    <div class="header-meta">      <span class="gate-badge">claims_allowed: false · draft_awaiting_meaning_review</span>      <span class="slide-num">1 / 8</span>    </div>  </header>  <div class="slide-body">    <h1 class="slide-title">Representation, Geometry &amp; Efficient Sequence/Field Models</h1>    <p class="slide-subtitle">A Zero-Background, First-Principles Stage Keynote</p>    <ul class="slide-bullets"><li><strong>Topic 04</strong> | <strong>3</strong> source-pinned frontier subtopics</li><li><strong>Hard Limits Hit:</strong> Waiting/Movement (1) · Sample Support (1) · Boundary Constraint (1)</li><li><strong>No analogies. No buzzwords. No unverified claims.</strong></li><li><strong>Review Gate:</strong> <code>claims_allowed: false</code> (<code>draft_awaiting_meaning_review</code>)</li></ul>          </div>  <footer class="slide-footer">    <span>Source: docs/stage/topic-04-representation_geometry_and_efficient_models.md</span>    <span class="pin-badge">3 SHA-256 evidence pins</span>  </footer></section><section class="slide" data-index="1" data-notes="Representation is not a cosmetic choice. The number layout you choose directly determines whether memory wires, missing samples, or finite truncation boundaries stop your system first.">  <header class="slide-header">    <div class="brand"><svg width="26" height="26" viewBox="0 0 28 28" fill="none" aria-hidden="true"><polygon points="14,2 25,8.5 25,19.5 14,26 3,19.5 3,8.5" stroke="#0EA5E9" stroke-width="1.6" fill="#0F172A"/><polygon points="14,6 21,10 14,14 7,10" fill="#0EA5E9" fill-opacity="0.35"/><polygon points="7,10 14,14 14,22 7,18" fill="#10B981" fill-opacity="0.28"/><polygon points="21,10 14,14 14,22 21,18" fill="#0EA5E9" fill-opacity="0.18"/></svg><span>FRONTIER SIGNAL ATLAS · STAGE EDITION</span></div>    <div class="header-meta">      <span class="gate-badge">claims_allowed: false · draft_awaiting_meaning_review</span>      <span class="slide-num">2 / 8</span>    </div>  </header>  <div class="slide-body">    <h1 class="slide-title">Start From Zero: Turning the World Into Lists of Numbers</h1>        <ul class="slide-bullets"><li>Every AI program converts text, 3D shapes, or moving systems into stored lists of numbers.</li><li>Choosing the wrong number layout wastes wire speed, training examples, or prediction steps.</li><li>Saving <code>100 KB</code> per word means <code>100,000</code> words haul <code>10 GB</code> across wires for every new word.</li><li>Ignoring 3D rotation rules forces a program to re-learn <code>1</code> molecule across <code>1,000</code> separate angles.</li><li>Tracking <code>[x, x^2, x^3]</code> can turn a curving rule into flat multiplication, until missing higher terms leak error.</li><li>Every layout trades off wire traffic, sample count, and finite cutoff limits.</li></ul>          </div>  <footer class="slide-footer">    <span>Source: docs/stage/topic-04-representation_geometry_and_efficient_models.md</span>    <span class="pin-badge">3 SHA-256 evidence pins</span>  </footer></section><section class="slide" data-index="2" data-notes="Direct lookup stopped fading memory by connecting every word to every earlier word. The physical price shows up on long documents: hauling ten gigabytes across slow wires for one new word stalls the calculator unless tiling or sharing cuts that traffic.">  <header class="slide-header">    <div class="brand"><svg width="26" height="26" viewBox="0 0 28 28" fill="none" aria-hidden="true"><polygon points="14,2 25,8.5 25,19.5 14,26 3,19.5 3,8.5" stroke="#0EA5E9" stroke-width="1.6" fill="#0F172A"/><polygon points="14,6 21,10 14,14 7,10" fill="#0EA5E9" fill-opacity="0.35"/><polygon points="7,10 14,14 14,22 7,18" fill="#10B981" fill-opacity="0.28"/><polygon points="21,10 14,14 14,22 21,18" fill="#0EA5E9" fill-opacity="0.18"/></svg><span>FRONTIER SIGNAL ATLAS · STAGE EDITION</span></div>    <div class="header-meta">      <span class="gate-badge">claims_allowed: false · draft_awaiting_meaning_review</span>      <span class="slide-num">3 / 8</span>    </div>  </header>  <div class="slide-body">    <h1 class="slide-title">1. Long-Context Attention &amp; Hardware Memory-Movement Walls</h1>        <ul class="slide-bullets"><li><strong>Problem:</strong> Why did letting every word read every earlier word fix fading memory yet slow down long documents?</li><li><strong>What Changes:</strong> Programs save lookup numbers for every past word, then tile math in fast on-chip memory and share lookup tables across groups.</li><li><strong>Why It Works:</strong> At <code>100 KB</code> per word, <code>1,000</code> words haul <code>100 MB</code> per new word, while <code>100,000</code> words haul <code>10 GB</code> (<code>100x</code> more). Tiling and sharing cut those trips.</li><li><strong>Hard Limit:</strong> <code>waiting_or_movement</code> — Longer text expands stored history hauled per written word, leaving calculators idle waiting on wires.</li><li><strong>Disproof Test:</strong> Doubling document length leaves per-word writing time flat while chip math use stays near peak.</li><li><strong>Evidence Pin:</strong> <code>stanford-course-concepts-research :: analysis/lectures/cme295-01.md</code> · SHA-256 <code>715a9984f5decbb8c64dc4384d484aad26edb825f5707fa9be5b11fe9c9e3b5c</code> · Maturity: <code>deploying</code></li></ul>        <div class="visual-cue"><span class="cue-tag">2.5D VISUAL CUE</span><span>2.5D Isometric Cutaway — Expanding History Bank → Narrow Memory Bus → Tiled Fast On-Chip Scratchpad.</span></div>  </div>  <footer class="slide-footer">    <span>Source: docs/stage/topic-04-representation_geometry_and_efficient_models.md</span>    <span class="pin-badge">3 SHA-256 evidence pins</span>  </footer></section><section class="slide" data-index="3" data-notes="Built-in symmetry stops a network from wasting data re-learning rotated versions of the same molecule. Notice the flip condition: when angle changes the true label, such as telling the letter b from q, full rotation blindness breaks the task.">  <header class="slide-header">    <div class="brand"><svg width="26" height="26" viewBox="0 0 28 28" fill="none" aria-hidden="true"><polygon points="14,2 25,8.5 25,19.5 14,26 3,19.5 3,8.5" stroke="#0EA5E9" stroke-width="1.6" fill="#0F172A"/><polygon points="14,6 21,10 14,14 7,10" fill="#0EA5E9" fill-opacity="0.35"/><polygon points="7,10 14,14 14,22 7,18" fill="#10B981" fill-opacity="0.28"/><polygon points="21,10 14,14 14,22 21,18" fill="#0EA5E9" fill-opacity="0.18"/></svg><span>FRONTIER SIGNAL ATLAS · STAGE EDITION</span></div>    <div class="header-meta">      <span class="gate-badge">claims_allowed: false · draft_awaiting_meaning_review</span>      <span class="slide-num">4 / 8</span>    </div>  </header>  <div class="slide-body">    <h1 class="slide-title">2. Equivariant &amp; Geometric Priors for Molecules, Graphs &amp; 3D Fields</h1>        <ul class="slide-bullets"><li><strong>Problem:</strong> How can a program recognize a 3D molecule from any angle without training on <code>1,000</code> rotated copies?</li><li><strong>What Changes:</strong> Designers restrict every inner layer so rotating the input shape by <code>90</code> degrees rotates the inner numbers by <code>90</code> degrees automatically.</li><li><strong>Why It Works:</strong> Blocking rules that break 3D rotation or atom-renumbering symmetry lets <code>1</code> labeled molecule teach all <code>1,000</code> angles at once.</li><li><strong>Hard Limit:</strong> <code>sample_support</code> — Orientations and atom orderings grow exponentially, leaving most 3D poses unsupported without built-in symmetry sharing.</li><li><strong>Disproof Test:</strong> An unconstrained network trained with random pose copies matches a symmetry-locked network on the same small labeled set.</li><li><strong>Evidence Pin:</strong> <code>ammi-geometric-deep-learning-2022 :: analysis/lectures/session-03.md</code> · SHA-256 <code>805b40547d5a278c831c169e71ab01c0819fce90e381c107b240b1f86d5f121e</code> · Maturity: <code>inflecting</code></li></ul>        <div class="visual-cue"><span class="cue-tag">2.5D VISUAL CUE</span><span>2.5D Isometric Cutaway — Rotated 3D Molecular Graph → Symmetry-Preserving Layer Stack → Consistent Physical Output.</span></div>  </div>  <footer class="slide-footer">    <span>Source: docs/stage/topic-04-representation_geometry_and_efficient_models.md</span>    <span class="pin-badge">3 SHA-256 evidence pins</span>  </footer></section><section class="slide" data-index="4" data-notes="Operator lifting replaces tiny local straight-line guesses with global flat updates on a richer list of numbers. Real computers must always pick a finite cutoff, and missing higher terms leak error whenever motion leaves that finite list.">  <header class="slide-header">    <div class="brand"><svg width="26" height="26" viewBox="0 0 28 28" fill="none" aria-hidden="true"><polygon points="14,2 25,8.5 25,19.5 14,26 3,19.5 3,8.5" stroke="#0EA5E9" stroke-width="1.6" fill="#0F172A"/><polygon points="14,6 21,10 14,14 7,10" fill="#0EA5E9" fill-opacity="0.35"/><polygon points="7,10 14,14 14,22 7,18" fill="#10B981" fill-opacity="0.28"/><polygon points="21,10 14,14 14,22 21,18" fill="#0EA5E9" fill-opacity="0.18"/></svg><span>FRONTIER SIGNAL ATLAS · STAGE EDITION</span></div>    <div class="header-meta">      <span class="gate-badge">claims_allowed: false · draft_awaiting_meaning_review</span>      <span class="slide-num">5 / 8</span>    </div>  </header>  <div class="slide-body">    <h1 class="slide-title">3. Operator Lifting &amp; State-Space Linearization of Nonlinear Systems</h1>        <ul class="slide-bullets"><li><strong>Problem:</strong> Can a curving, hard-to-predict system follow a straight-line rule simply by tracking extra derived numbers?</li><li><strong>What Changes:</strong> Models expand a raw number <code>x</code> into a richer list <code>[x, x^2, x^3]</code> and multiply by <code>1</code> fixed step table.</li><li><strong>Why It Works:</strong> In <code>x_next = 0.5 * x + x^2</code>, tracking <code>x^2</code> turns the curving square term into flat addition and multiplication across a wide range.</li><li><strong>Hard Limit:</strong> <code>boundary_constraint</code> — Exact closure needs an infinite list, so stopping at <code>x^3</code> omits <code>x^4</code> and leaks cutoff error into long rollouts.</li><li><strong>Disproof Test:</strong> Expanding the lifted list fails to cut multi-step rollout error or causes flat updates to blow up.</li><li><strong>Evidence Pin:</strong> <code>eigensteve-concepts-research :: analysis/deep/koopman-operator.json</code> · SHA-256 <code>cc62eb7ebcab8ab18919d8955397e2e8d3848fcbdb8879c2a590ce486e889936</code> · Maturity: <code>emerging</code></li></ul>        <div class="visual-cue"><span class="cue-tag">2.5D VISUAL CUE</span><span>2.5D Isometric Cutaway — Curved Raw State Trajectory → Lifted Measurement Vector → Fixed Linear Matrix Step.</span></div>  </div>  <footer class="slide-footer">    <span>Source: docs/stage/topic-04-representation_geometry_and_efficient_models.md</span>    <span class="pin-badge">3 SHA-256 evidence pins</span>  </footer></section><section class="slide" data-index="5" data-notes="Over the next three to five years, number layouts adapt directly to chip wires and physical symmetry. Shared history tables shrink long-document wire traffic, while hardware-aligned 3D layers cut molecular training data needs.">  <header class="slide-header">    <div class="brand"><svg width="26" height="26" viewBox="0 0 28 28" fill="none" aria-hidden="true"><polygon points="14,2 25,8.5 25,19.5 14,26 3,19.5 3,8.5" stroke="#0EA5E9" stroke-width="1.6" fill="#0F172A"/><polygon points="14,6 21,10 14,14 7,10" fill="#0EA5E9" fill-opacity="0.35"/><polygon points="7,10 14,14 14,22 7,18" fill="#10B981" fill-opacity="0.28"/><polygon points="21,10 14,14 14,22 21,18" fill="#0EA5E9" fill-opacity="0.18"/></svg><span>FRONTIER SIGNAL ATLAS · STAGE EDITION</span></div>    <div class="header-meta">      <span class="gate-badge">claims_allowed: false · draft_awaiting_meaning_review</span>      <span class="slide-num">6 / 8</span>    </div>  </header>  <div class="slide-body">    <h1 class="slide-title">Next 3–5 Year Horizon: Where Representations &amp; Geometry Are Headed</h1>        <ul class="slide-bullets"><li><strong>Compressed Long-Text Memory:</strong> Shared lookup tables and selective history dropping cut per-word wire trips well below <code>100 KB</code> per word on <code>100,000</code>-word files.</li><li><strong>Hardware-Friendly 3D Symmetry:</strong> Molecular and materials networks align rotation-locked math with standard matrix units so symmetry no longer runs slower on real chips.</li><li><strong>Hybrid Lifted Controllers:</strong> Finite lifted tables (<code>[x, x^2, x^3]</code>) pair with live error monitors that reset the table before missing <code>x^4</code> terms cause drift.</li><li><strong>What Stalls:</strong> Full all-to-all raw history over million-word streams on current wires, and pure linear lifting when physical mass or friction shifts abruptly.</li><li><strong>Settling Test:</strong> Measure per-word wait time at <code>100,000</code> words and 3D molecular error on <code>100</code> labeled shapes across unseen rotations.</li></ul>          </div>  <footer class="slide-footer">    <span>Source: docs/stage/topic-04-representation_geometry_and_efficient_models.md</span>    <span class="pin-badge">3 SHA-256 evidence pins</span>  </footer></section><section class="slide" data-index="6" data-notes="Number layout directly moves the customer&#x27;s biggest bill. In long-document search, it cuts chip wire costs; in chemistry and materials, it cuts multi-million-dollar wet-lab testing bills.">  <header class="slide-header">    <div class="brand"><svg width="26" height="26" viewBox="0 0 28 28" fill="none" aria-hidden="true"><polygon points="14,2 25,8.5 25,19.5 14,26 3,19.5 3,8.5" stroke="#0EA5E9" stroke-width="1.6" fill="#0F172A"/><polygon points="14,6 21,10 14,14 7,10" fill="#0EA5E9" fill-opacity="0.35"/><polygon points="7,10 14,14 14,22 7,18" fill="#10B981" fill-opacity="0.28"/><polygon points="21,10 14,14 14,22 21,18" fill="#0EA5E9" fill-opacity="0.18"/></svg><span>FRONTIER SIGNAL ATLAS · STAGE EDITION</span></div>    <div class="header-meta">      <span class="gate-badge">claims_allowed: false · draft_awaiting_meaning_review</span>      <span class="slide-num">7 / 8</span>    </div>  </header>  <div class="slide-body">    <h1 class="slide-title">Commercial &amp; Product Opportunities</h1>        <ul class="slide-bullets"><li><strong>Who Pays:</strong> Enterprise legal and code-search platforms running <code>100,000</code>-word files, pharma and battery labs modeling 3D molecules, and aerospace or grid control teams.</li><li><strong>Plain Unit Economics:</strong> Suppose a pharma lab pays <code>$5,000</code> per wet-lab molecule test across <code>1,000</code> tests (<code>$5,000,000</code>). Symmetry-locked 3D models that reach target accuracy with <code>5x</code> fewer tests save <code>$4,000,000</code> in lab costs.</li><li><strong>Build vs. Buy:</strong> Standard text lookup layers are open; durable value sits in domain-specific 3D symmetry layers, compressed history servers, and verified physics tables.</li><li><strong>Open vs. Proprietary Moats:</strong> Open math formulas are public; proprietary moats hold in curated 3D molecular datasets, fast chip implementations, and validated rollout bounds.</li><li><strong>Concrete Product Wedges:</strong> Long-document serving engines with shared lookup memory, low-data 3D molecular screening tools, and fast lifted-state industrial controllers.</li></ul>          </div>  <footer class="slide-footer">    <span>Source: docs/stage/topic-04-representation_geometry_and_efficient_models.md</span>    <span class="pin-badge">3 SHA-256 evidence pins</span>  </footer></section><section class="slide" data-index="7" data-notes="We end with the honest boundary of the evidence. Number layout can cut wire traffic, shrink sample needs, and straighten curving rules, yet every claim stays gated at claims_allowed: false until independent human review. Thank you.">  <header class="slide-header">    <div class="brand"><svg width="26" height="26" viewBox="0 0 28 28" fill="none" aria-hidden="true"><polygon points="14,2 25,8.5 25,19.5 14,26 3,19.5 3,8.5" stroke="#0EA5E9" stroke-width="1.6" fill="#0F172A"/><polygon points="14,6 21,10 14,14 7,10" fill="#0EA5E9" fill-opacity="0.35"/><polygon points="7,10 14,14 14,22 7,18" fill="#10B981" fill-opacity="0.28"/><polygon points="21,10 14,14 14,22 21,18" fill="#0EA5E9" fill-opacity="0.18"/></svg><span>FRONTIER SIGNAL ATLAS · STAGE EDITION</span></div>    <div class="header-meta">      <span class="gate-badge">claims_allowed: false · draft_awaiting_meaning_review</span>      <span class="slide-num">8 / 8</span>    </div>  </header>  <div class="slide-body">    <h1 class="slide-title">What This Keynote Does Not Show</h1>        <ul class="slide-bullets"><li><strong>No Human-Approved Production Claims (<code>claims_allowed: false</code>):</strong> All three subtopics stay in <code>draft_awaiting_meaning_review</code> until human sign-off.</li><li><strong>No Live Hardware Chip Program Benchmarks:</strong> Memory-movement and lookup trade-offs come from pinned lecture analyses, not custom GPU profiling runs.</li><li><strong>No Universal Symmetry or Closure Guarantee:</strong> Rotation blindness fails on angle-sensitive tasks (<code>b</code> vs. <code>q</code>), and finite lifted lists fail when physics shifts.</li><li><strong>Pinned Anchor Repositories:</strong> <code>stanford-course-concepts-research</code>, <code>ammi-geometric-deep-learning-2022</code>, and <code>eigensteve-concepts-research</code>.</li></ul>          </div>  <footer class="slide-footer">    <span>Source: docs/stage/topic-04-representation_geometry_and_efficient_models.md</span>    <span class="pin-badge">3 SHA-256 evidence pins</span>  </footer></section>
+    </div>
+    <aside class="notes-drawer" id="notesDrawer" aria-live="polite">
+      <div class="notes-label">Speaker Notes</div>
+      <div id="notesText"></div>
+    </aside>
+  </main>
+  <nav class="controls" aria-label="Slide navigation">
+    <button type="button" id="prevBtn">← Prev</button>
+    <span id="counter" style="font-family:ui-monospace,monospace;font-size:12px;color:#94A3B8;padding:0 6px;">1 / 8</span>
+    <button type="button" id="nextBtn">Next →</button>
+    <button type="button" id="notesBtn">Notes (N)</button>
+    <button type="button" onclick="window.print()">Print 16:9 PDF</button>
+  </nav>
+  <script>
+    (function() {
+      const slides = Array.from(document.querySelectorAll('.slide'));
+      const counter = document.getElementById('counter');
+      const fill = document.getElementById('progressFill');
+      const notesDrawer = document.getElementById('notesDrawer');
+      const notesText = document.getElementById('notesText');
+      let idx = 0;
+      let touchStartX = null;
+
+      function show(nextIdx) {
+        idx = Math.max(0, Math.min(slides.length - 1, nextIdx));
+        slides.forEach((s, i) => s.classList.toggle('active', i === idx));
+        counter.textContent = (idx + 1) + ' / ' + slides.length;
+        fill.style.width = (((idx + 1) / Math.max(1, slides.length)) * 100) + '%';
+        notesText.textContent = slides[idx]?.getAttribute('data-notes') || '';
+      }
+
+      document.getElementById('prevBtn').addEventListener('click', () => show(idx - 1));
+      document.getElementById('nextBtn').addEventListener('click', () => show(idx + 1));
+      document.getElementById('notesBtn').addEventListener('click', () => notesDrawer.classList.toggle('open'));
+
+      document.addEventListener('keydown', (e) => {
+        if (e.key === 'ArrowRight' || e.key === ' ') { e.preventDefault(); show(idx + 1); }
+        else if (e.key === 'ArrowLeft') { e.preventDefault(); show(idx - 1); }
+        else if (e.key === 'Home') { e.preventDefault(); show(0); }
+        else if (e.key === 'End') { e.preventDefault(); show(slides.length - 1); }
+        else if (e.key.toLowerCase() === 'n') { notesDrawer.classList.toggle('open'); }
+      });
+
+      const stage = document.getElementById('stage');
+      stage.addEventListener('touchstart', (e) => { touchStartX = e.changedTouches[0].clientX; }, { passive: true });
+      stage.addEventListener('touchend', (e) => {
+        if (touchStartX === null) return;
+        const dx = e.changedTouches[0].clientX - touchStartX;
+        if (Math.abs(dx) > 40) show(dx < 0 ? idx + 1 : idx - 1);
+        touchStartX = null;
+      }, { passive: true });
+
+      show(0);
+    })();
+  </script>
+</body>
+</html>

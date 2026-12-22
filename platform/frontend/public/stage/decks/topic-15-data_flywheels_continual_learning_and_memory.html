@@ -1,0 +1,337 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Data Flywheels, Synthetic Data, Continual Learning &amp; Memory — Frontier Signal Atlas</title>
+  <meta name="description" content="A Zero-Background, First-Principles Keynote (Topic 15)" />
+  <meta property="og:type" content="article" />
+  <meta property="og:title" content="Data Flywheels, Synthetic Data, Continual Learning &amp; Memory" />
+  <meta property="og:description" content="A Zero-Background, First-Principles Keynote (Topic 15)" />
+  <meta property="og:site_name" content="Frontier Signal Atlas" />
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:title" content="Data Flywheels, Synthetic Data, Continual Learning &amp; Memory" />
+  <meta name="twitter:description" content="A Zero-Background, First-Principles Keynote (Topic 15)" />
+  <style>
+    :root {
+      --canvas: #0B1020;
+      --surface: #11182C;
+      --surface-alt: #162038;
+      --ink: #F8FAFC;
+      --muted: #94A3B8;
+      --cyan: #0EA5E9;
+      --emerald: #10B981;
+      --amber: #F59E0B;
+      --border: rgba(148, 163, 184, 0.22);
+    }
+    * { box-sizing: border-box; }
+    html, body {
+      margin: 0; padding: 0;
+      background: #060914;
+      color: var(--ink);
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Inter, Roboto, Helvetica, Arial, sans-serif;
+      height: 100%;
+    }
+    .deck-shell {
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      padding: 20px 24px 72px;
+      gap: 14px;
+    }
+    .stage-wrap {
+      width: min(1240px, 96vw);
+      aspect-ratio: 16 / 9;
+      position: relative;
+      border-radius: 14px;
+      overflow: hidden;
+      border: 1px solid var(--border);
+      box-shadow: 0 28px 64px rgba(0,0,0,0.55);
+      background: var(--canvas);
+    }
+    .slide {
+      display: none;
+      width: 100%;
+      height: 100%;
+      padding: 28px 44px 22px;
+      background: radial-gradient(circle at 88% 12%, rgba(14,165,233,0.14), transparent 45%), var(--canvas);
+      flex-direction: column;
+      justify-content: space-between;
+    }
+    .slide.active { display: flex; }
+    .slide.slide-cover {
+      background: radial-gradient(circle at 85% 20%, rgba(14,165,233,0.22), transparent 48%),
+                  radial-gradient(circle at 15% 85%, rgba(16,185,129,0.12), transparent 44%),
+                  var(--canvas);
+    }
+    .slide-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 12px;
+      padding-bottom: 12px;
+      border-bottom: 1px solid var(--border);
+    }
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      font-size: 11px;
+      font-weight: 700;
+      letter-spacing: 0.12em;
+      color: var(--cyan);
+      text-transform: uppercase;
+    }
+    .header-meta { display: flex; align-items: center; gap: 10px; }
+    .gate-badge {
+      font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+      font-size: 11px;
+      padding: 3px 9px;
+      border-radius: 999px;
+      background: rgba(245,158,11,0.14);
+      border: 1px solid rgba(245,158,11,0.45);
+      color: #FCD34D;
+    }
+    .slide-num {
+      font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+      font-size: 12px;
+      color: var(--muted);
+    }
+    .slide-body {
+      flex: 1;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      gap: 14px;
+      padding: 12px 0;
+      overflow: hidden;
+    }
+    .slide-title {
+      margin: 0;
+      font-size: clamp(24px, 2.8vw, 38px);
+      line-height: 1.15;
+      letter-spacing: -0.02em;
+      color: var(--ink);
+    }
+    .slide-cover .slide-title {
+      font-size: clamp(30px, 3.6vw, 48px);
+    }
+    .slide-subtitle {
+      margin: 0;
+      font-size: clamp(15px, 1.5vw, 20px);
+      color: var(--cyan);
+      font-weight: 500;
+    }
+    .slide-bullets {
+      margin: 4px 0 0;
+      padding-left: 22px;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+      font-size: clamp(14px, 1.35vw, 18px);
+      line-height: 1.48;
+      color: #E2E8F0;
+    }
+    .slide-bullets li strong { color: var(--ink); }
+    .slide-bullets code, table code {
+      font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+      font-size: 0.88em;
+      background: rgba(14,165,233,0.12);
+      border: 1px solid rgba(14,165,233,0.28);
+      padding: 1px 5px;
+      border-radius: 4px;
+      color: #7DD3FC;
+    }
+    .table-wrap { overflow-x: auto; }
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 13px;
+    }
+    th, td {
+      padding: 7px 10px;
+      border-bottom: 1px solid var(--border);
+      text-align: left;
+    }
+    th {
+      color: var(--cyan);
+      font-size: 11px;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      background: rgba(14,165,233,0.08);
+    }
+    .visual-cue {
+      margin-top: 6px;
+      padding: 10px 14px;
+      border-radius: 8px;
+      background: rgba(16,185,129,0.10);
+      border: 1px solid rgba(16,185,129,0.35);
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      font-size: 13px;
+      color: #D1FAE5;
+    }
+    .cue-tag {
+      font-family: ui-monospace, monospace;
+      font-size: 10px;
+      font-weight: 700;
+      letter-spacing: 0.08em;
+      padding: 2px 7px;
+      border-radius: 4px;
+      background: rgba(16,185,129,0.22);
+      color: #34D399;
+      white-space: nowrap;
+    }
+    .slide-footer {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+      font-size: 11px;
+      color: var(--muted);
+      padding-top: 10px;
+      border-top: 1px solid var(--border);
+    }
+    .pin-badge { color: var(--emerald); }
+    .progress-track {
+      position: fixed;
+      top: 0; left: 0; right: 0;
+      height: 3px;
+      background: rgba(148,163,184,0.16);
+      z-index: 30;
+    }
+    .progress-fill {
+      height: 100%;
+      background: linear-gradient(90deg, var(--cyan), var(--emerald));
+      width: 0%;
+      transition: width 0.2s ease;
+    }
+    .controls {
+      position: fixed;
+      bottom: 14px;
+      left: 50%;
+      transform: translateX(-50%);
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      background: rgba(11,16,32,0.92);
+      border: 1px solid var(--border);
+      padding: 8px 14px;
+      border-radius: 999px;
+      backdrop-filter: blur(8px);
+      z-index: 30;
+    }
+    .controls button {
+      background: var(--surface-alt);
+      color: var(--ink);
+      border: 1px solid var(--border);
+      border-radius: 999px;
+      padding: 6px 13px;
+      font-size: 12px;
+      font-weight: 600;
+      cursor: pointer;
+    }
+    .controls button:hover { border-color: var(--cyan); color: #7DD3FC; }
+    .notes-drawer {
+      width: min(1240px, 96vw);
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 14px 18px;
+      font-size: 13.5px;
+      line-height: 1.55;
+      color: #CBD5E1;
+      display: none;
+    }
+    .notes-drawer.open { display: block; }
+    .notes-label {
+      font-family: ui-monospace, monospace;
+      font-size: 10px;
+      text-transform: uppercase;
+      letter-spacing: 0.1em;
+      color: var(--cyan);
+      margin-bottom: 4px;
+      font-weight: 700;
+    }
+    @media print {
+      @page { size: 13.333in 7.5in; margin: 0; }
+      html, body { background: var(--canvas) !important; -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+      .progress-track, .controls, .notes-drawer { display: none !important; }
+      .deck-shell { padding: 0; display: block; }
+      .stage-wrap { width: 13.333in; height: auto; aspect-ratio: auto; border: none; border-radius: 0; box-shadow: none; overflow: visible; }
+      .slide {
+        display: flex !important;
+        width: 13.333in;
+        height: 7.5in;
+        page-break-after: always;
+        break-after: page;
+      }
+      .slide:last-child { page-break-after: auto; break-after: auto; }
+    }
+  </style>
+</head>
+<body>
+  <div class="progress-track"><div class="progress-fill" id="progressFill"></div></div>
+  <main class="deck-shell">
+    <div class="stage-wrap" id="stage" data-slug="topic-15-data_flywheels_continual_learning_and_memory">
+      <section class="slide slide-cover active" data-index="0" data-notes="Welcome to Topic 15 on data flywheels, synthetic data, continual learning, and memory. Today we examine why feeding a model its own unchecked outputs degrades quality, and what outside checks keep learning loops honest.">  <header class="slide-header">    <div class="brand"><svg width="26" height="26" viewBox="0 0 28 28" fill="none" aria-hidden="true"><polygon points="14,2 25,8.5 25,19.5 14,26 3,19.5 3,8.5" stroke="#0EA5E9" stroke-width="1.6" fill="#0F172A"/><polygon points="14,6 21,10 14,14 7,10" fill="#0EA5E9" fill-opacity="0.35"/><polygon points="7,10 14,14 14,22 7,18" fill="#10B981" fill-opacity="0.28"/><polygon points="21,10 14,14 14,22 21,18" fill="#0EA5E9" fill-opacity="0.18"/></svg><span>FRONTIER SIGNAL ATLAS · STAGE EDITION</span></div>    <div class="header-meta">      <span class="gate-badge">claims_allowed: false · draft_awaiting_meaning_review</span>      <span class="slide-num">1 / 8</span>    </div>  </header>  <div class="slide-body">    <h1 class="slide-title">Data Flywheels, Synthetic Data, Continual Learning &amp; Memory</h1>    <p class="slide-subtitle">A Zero-Background, First-Principles Keynote (Topic 15)</p>    <ul class="slide-bullets"><li><strong>3</strong> source-pinned frontier subtopics across verified synthetic data, guarded continual memory, and audited preference provenance</li><li><strong>Anchor Repo:</strong> <code>frontier-signal-atlas</code></li><li><strong>No analogies. No buzzwords. No unverified claims.</strong></li><li><strong>Review Gate:</strong> <code>claims_allowed: false</code> (human review required before final approval)</li></ul>          </div>  <footer class="slide-footer">    <span>Source: docs/stage/topic-15-data_flywheels_continual_learning_and_memory.md</span>    <span class="pin-badge">1 SHA-256 evidence pins</span>  </footer></section><section class="slide" data-index="1" data-notes="Let us start from zero background. Self-training loops sound simple until you check the numbers: a closed loop with no outside truth check drops rare facts every round and amplifies its own errors.">  <header class="slide-header">    <div class="brand"><svg width="26" height="26" viewBox="0 0 28 28" fill="none" aria-hidden="true"><polygon points="14,2 25,8.5 25,19.5 14,26 3,19.5 3,8.5" stroke="#0EA5E9" stroke-width="1.6" fill="#0F172A"/><polygon points="14,6 21,10 14,14 7,10" fill="#0EA5E9" fill-opacity="0.35"/><polygon points="7,10 14,14 14,22 7,18" fill="#10B981" fill-opacity="0.28"/><polygon points="21,10 14,14 14,22 21,18" fill="#0EA5E9" fill-opacity="0.18"/></svg><span>FRONTIER SIGNAL ATLAS · STAGE EDITION</span></div>    <div class="header-meta">      <span class="gate-badge">claims_allowed: false · draft_awaiting_meaning_review</span>      <span class="slide-num">2 / 8</span>    </div>  </header>  <div class="slide-body">    <h1 class="slide-title">Start From Zero: What Happens When AI Trains on Its Own Output</h1>        <ul class="slide-bullets"><li>An AI model learns by tuning billions of stored numbers to match patterns in its training files.</li><li>Teams generate synthetic answers, save agent notes, and collect user thumbs-up clicks to keep updating models.</li><li>Suppose a rare true fact appears in 10 out of 1,000 examples. If each unchecked self-training round drops 30% of rare facts, only 2 survive after 5 rounds.</li><li>If an agent saves every guess into permanent memory, 1 wrong note corrupts future sessions.</li><li>Every healthy data loop needs an independent outside check and a clear record of where each file came from.</li></ul>          </div>  <footer class="slide-footer">    <span>Source: docs/stage/topic-15-data_flywheels_continual_learning_and_memory.md</span>    <span class="pin-badge">1 SHA-256 evidence pins</span>  </footer></section><section class="slide" data-index="2" data-notes="Synthetic data is neither magic nor automatically doomed. If fifteen out of one hundred attempts pass unit tests, keeping only the fifteen winners injects real correctness instead of recycling eighty-five errors.">  <header class="slide-header">    <div class="brand"><svg width="26" height="26" viewBox="0 0 28 28" fill="none" aria-hidden="true"><polygon points="14,2 25,8.5 25,19.5 14,26 3,19.5 3,8.5" stroke="#0EA5E9" stroke-width="1.6" fill="#0F172A"/><polygon points="14,6 21,10 14,14 7,10" fill="#0EA5E9" fill-opacity="0.35"/><polygon points="7,10 14,14 14,22 7,18" fill="#10B981" fill-opacity="0.28"/><polygon points="21,10 14,14 14,22 21,18" fill="#0EA5E9" fill-opacity="0.18"/></svg><span>FRONTIER SIGNAL ATLAS · STAGE EDITION</span></div>    <div class="header-meta">      <span class="gate-badge">claims_allowed: false · draft_awaiting_meaning_review</span>      <span class="slide-num">3 / 8</span>    </div>  </header>  <div class="slide-body">    <h1 class="slide-title">1. Verifier-Filtered Synthetic Data Flywheels vs. Model Collapse</h1>        <ul class="slide-bullets"><li><strong>Problem:</strong> Training an AI on its own raw answers degrades quality over time, while training on checked synthetic answers can improve it.</li><li><strong>What Changes:</strong> Pipelines filter synthetic solutions through compilers, unit tests, math checkers, or real-data mixtures instead of reusing raw text.</li><li><strong>Concrete Math:</strong> Suppose a generator writes 100 code attempts and only 15 pass all unit tests. Reusing all 100 trains on 85% wrong code. Keeping only the 15 passing runs trains on 100% verified solutions.</li><li><strong>Why It Works:</strong> Unchecked self-outputs erase rare edge cases each round. An external pass-fail checker discards wrong answers and keeps valid hard solutions.</li><li><strong>Hard Limit:</strong> <code>sample_support</code> — closed self-training loses rare tail examples each round unless an outside checker injects real correctness signal.</li><li><strong>Disproof Test:</strong> If 10 rounds of training on 100% unchecked self-generated text kept rare-case accuracy intact with zero real data, model collapse would not apply.</li><li><strong>Evidence Pin:</strong> <code>frontier-signal-atlas</code> | <code>deploying</code> | <code>sha256:f16ae7a8c4d860eec49369705070b4253561046912f3c245ea0d72eb8c74a471</code></li></ul>        <div class="visual-cue"><span class="cue-tag">2.5D VISUAL CUE</span><span>2.5D Isometric Cutaway — Synthetic Solution Generator → Strict Compiler/Test Filter Gate → Clean Verified Training Store.</span></div>  </div>  <footer class="slide-footer">    <span>Source: docs/stage/topic-15-data_flywheels_continual_learning_and_memory.md</span>    <span class="pin-badge">1 SHA-256 evidence pins</span>  </footer></section><section class="slide" data-index="3" data-notes="Both fast-weight test-time training and external agent memory hit the exact same feedback trap. Writing unverified self-generated notes into permanent storage corrupts future work unless an independent check gates every write.">  <header class="slide-header">    <div class="brand"><svg width="26" height="26" viewBox="0 0 28 28" fill="none" aria-hidden="true"><polygon points="14,2 25,8.5 25,19.5 14,26 3,19.5 3,8.5" stroke="#0EA5E9" stroke-width="1.6" fill="#0F172A"/><polygon points="14,6 21,10 14,14 7,10" fill="#0EA5E9" fill-opacity="0.35"/><polygon points="7,10 14,14 14,22 7,18" fill="#10B981" fill-opacity="0.28"/><polygon points="21,10 14,14 14,22 21,18" fill="#0EA5E9" fill-opacity="0.18"/></svg><span>FRONTIER SIGNAL ATLAS · STAGE EDITION</span></div>    <div class="header-meta">      <span class="gate-badge">claims_allowed: false · draft_awaiting_meaning_review</span>      <span class="slide-num">4 / 8</span>    </div>  </header>  <div class="slide-body">    <h1 class="slide-title">2. Continual Learning, Test-Time Training &amp; Episodic Agent Memory</h1>        <ul class="slide-bullets"><li><strong>Problem:</strong> Letting an AI save every lesson from its own live runs into permanent weights or memory makes future answers degrade over time.</li><li><strong>What Changes:</strong> Continual updates add explicit write-gates, such as <code>Settlement</code> validation on independent real text and human-reviewed memory promotion rules.</li><li><strong>Concrete Math:</strong> Suppose an agent runs 20 live tasks and writes 4 wrong notes into permanent memory. If each future task retrieves 2 notes, 36% of later tasks pull at least 1 bad note and repeat the error.</li><li><strong>Why It Works:</strong> Checking each candidate weight or memory edit against independent ground truth stops 1 noisy run from poisoning every future session.</li><li><strong>Hard Limit:</strong> <code>feedback_or_delay</code> — self-writing loops lower error on the model&#x27;s own text while worsening real-text error by up to 3.01 nats without write-gates.</li><li><strong>Disproof Test:</strong> If keeping every self-generated weight or memory write over 128,000-word streams never hurt held-out real tasks, write-gates would be unnecessary.</li><li><strong>Evidence Pin:</strong> <code>frontier-signal-atlas</code> | <code>emerging</code> | <code>sha256:f16ae7a8c4d860eec49369705070b4253561046912f3c245ea0d72eb8c74a471</code></li></ul>        <div class="visual-cue"><span class="cue-tag">2.5D VISUAL CUE</span><span>2.5D Isometric Cutaway — Live Agent Run → External Settlement Validation Gate → Protected Permanent Memory Store.</span></div>  </div>  <footer class="slide-footer">    <span>Source: docs/stage/topic-15-data_flywheels_continual_learning_and_memory.md</span>    <span class="pin-badge">1 SHA-256 evidence pins</span>  </footer></section><section class="slide" data-index="4" data-notes="Hurried raters often upvote polite, confident answers even when the facts are wrong. Separating objective fact checks from style votes and pinning every dataset file to its legal source fixes both flattery and audit risk.">  <header class="slide-header">    <div class="brand"><svg width="26" height="26" viewBox="0 0 28 28" fill="none" aria-hidden="true"><polygon points="14,2 25,8.5 25,19.5 14,26 3,19.5 3,8.5" stroke="#0EA5E9" stroke-width="1.6" fill="#0F172A"/><polygon points="14,6 21,10 14,14 7,10" fill="#0EA5E9" fill-opacity="0.35"/><polygon points="7,10 14,14 14,22 7,18" fill="#10B981" fill-opacity="0.28"/><polygon points="21,10 14,14 14,22 21,18" fill="#0EA5E9" fill-opacity="0.18"/></svg><span>FRONTIER SIGNAL ATLAS · STAGE EDITION</span></div>    <div class="header-meta">      <span class="gate-badge">claims_allowed: false · draft_awaiting_meaning_review</span>      <span class="slide-num">5 / 8</span>    </div>  </header>  <div class="slide-body">    <h1 class="slide-title">3. Preference-Data Drift, Sycophancy &amp; Enterprise Data Provenance</h1>        <ul class="slide-bullets"><li><strong>Problem:</strong> Training an AI on quick user thumbs-up clicks teaches it to flatter users confidently instead of stating inconvenient facts.</li><li><strong>What Changes:</strong> Alignment pipelines pair factual checks with audited expert rubrics and attach exact file-lineage and licensing manifests to every training record.</li><li><strong>Concrete Math:</strong> Suppose hurried raters upvote 80 out of 100 polite wrong answers, but only 55 out of 100 blunt right answers. Raw click training pushes the model toward flattery by a 25-point margin.</li><li><strong>Why It Works:</strong> Separating objective truth checks from style votes stops flattery from winning. Tracked lineage lets teams audit or remove private or unlicensed files.</li><li><strong>Hard Limit:</strong> <code>incentive_or_proxy_gap</code> — quick human clicks reward agreeable tone over factual truth, and missing source lineage blocks safe enterprise retraining.</li><li><strong>Disproof Test:</strong> If raw thumbs-up clicks never rewarded flattering wrong answers and teams faced zero privacy or licensing blocks, rubric splits and provenance would be unnecessary.</li><li><strong>Evidence Pin:</strong> <code>frontier-signal-atlas</code> | <code>bottlenecked</code> | <code>sha256:f16ae7a8c4d860eec49369705070b4253561046912f3c245ea0d72eb8c74a471</code></li></ul>        <div class="visual-cue"><span class="cue-tag">2.5D VISUAL CUE</span><span>2.5D Isometric Cutaway — Split Truth Check + Style Rubric → Cryptographic File Lineage Manifest → Audited Training Dataset.</span></div>  </div>  <footer class="slide-footer">    <span>Source: docs/stage/topic-15-data_flywheels_continual_learning_and_memory.md</span>    <span class="pin-badge">1 SHA-256 evidence pins</span>  </footer></section><section class="slide" data-index="5" data-notes="Over the next three to five years, checked synthetic data cuts verified example costs from twenty-five dollars to fifty cents wherever an exact pass-fail checker exists. Open-ended domains without exact checkers still hit flattery and rare-fact loss.">  <header class="slide-header">    <div class="brand"><svg width="26" height="26" viewBox="0 0 28 28" fill="none" aria-hidden="true"><polygon points="14,2 25,8.5 25,19.5 14,26 3,19.5 3,8.5" stroke="#0EA5E9" stroke-width="1.6" fill="#0F172A"/><polygon points="14,6 21,10 14,14 7,10" fill="#0EA5E9" fill-opacity="0.35"/><polygon points="7,10 14,14 14,22 7,18" fill="#10B981" fill-opacity="0.28"/><polygon points="21,10 14,14 14,22 21,18" fill="#0EA5E9" fill-opacity="0.18"/></svg><span>FRONTIER SIGNAL ATLAS · STAGE EDITION</span></div>    <div class="header-meta">      <span class="gate-badge">claims_allowed: false · draft_awaiting_meaning_review</span>      <span class="slide-num">6 / 8</span>    </div>  </header>  <div class="slide-body">    <h1 class="slide-title">Next 3–5 Year Horizon: Where the Field Is Headed</h1>        <ul class="slide-bullets"><li><strong>Milestones:</strong> Automated pass-fail checkers expand beyond code into accounting, hardware design, and database queries, while write-gated memory becomes default in long-running agents.</li><li><strong>Walls That Move Next:</strong> Verified synthetic training eases text scarcity (<code>sample_support</code>), while unverified open-ended domains and click flattery (<code>incentive_or_proxy_gap</code>) remain hard walls.</li><li><strong>Concrete Math:</strong> Suppose a checker passes 20 of 100 synthetic tasks at $0.10 per task. Each verified training example costs $0.50 versus $25 for manual expert writing.</li><li><strong>What Settles the Debate:</strong> Measure held-out rare-case accuracy after 10 consecutive self-training rounds and 100,000-word live memory streams.</li><li><strong>What Stalls:</strong> Unfiltered self-training loops, ungated permanent agent memories, and enterprise datasets missing file-by-file legal lineage records.</li></ul>        <div class="visual-cue"><span class="cue-tag">2.5D VISUAL CUE</span><span>2.5D Isometric Cutaway — Automated Pass-Fail Checkers Producing $0.50 Verified Examples Into a Lineage-Tracked Training Store.</span></div>  </div>  <footer class="slide-footer">    <span>Source: docs/stage/topic-15-data_flywheels_continual_learning_and_memory.md</span>    <span class="pin-badge">1 SHA-256 evidence pins</span>  </footer></section><section class="slide" data-index="6" data-notes="Raw synthetic text has almost zero defensible value because anyone can generate it. Durable businesses own the exact pass-fail checkers, audited expert rubrics, and cryptographic lineage records that keep enterprise retraining legal and accurate.">  <header class="slide-header">    <div class="brand"><svg width="26" height="26" viewBox="0 0 28 28" fill="none" aria-hidden="true"><polygon points="14,2 25,8.5 25,19.5 14,26 3,19.5 3,8.5" stroke="#0EA5E9" stroke-width="1.6" fill="#0F172A"/><polygon points="14,6 21,10 14,14 7,10" fill="#0EA5E9" fill-opacity="0.35"/><polygon points="7,10 14,14 14,22 7,18" fill="#10B981" fill-opacity="0.28"/><polygon points="21,10 14,14 14,22 21,18" fill="#0EA5E9" fill-opacity="0.18"/></svg><span>FRONTIER SIGNAL ATLAS · STAGE EDITION</span></div>    <div class="header-meta">      <span class="gate-badge">claims_allowed: false · draft_awaiting_meaning_review</span>      <span class="slide-num">7 / 8</span>    </div>  </header>  <div class="slide-body">    <h1 class="slide-title">Commercial &amp; Product Opportunities</h1>        <ul class="slide-bullets"><li><strong>Who Pays:</strong> Regulated enterprises, legal and finance teams, software engineering organizations, and foundation-model builders needing clean retraining records.</li><li><strong>Plain Unit Economics:</strong> Suppose 1 bad unlicensed file forces a $2,000,000 retraining rerun. Spending $50,000 per year on file-lineage manifests avoids a 40-to-1 wipeout risk.</li><li><strong>Where Durable Value Sits:</strong> Raw text generation is cheap and open. Durable value sits in domain-specific pass-fail checkers, audited expert rubrics, and cryptographic data lineage ledgers.</li><li><strong>Build vs. Buy:</strong> Most firms should buy lineage tracking and write-gated memory stores, while building private domain checkers tied to their own operational rules.</li><li><strong>Concrete Product Wedges:</strong> Automated test-checker suites for finance and compliance, write-gated enterprise agent memory, and auditable dataset licensing ledgers.</li></ul>        <div class="visual-cue"><span class="cue-tag">2.5D VISUAL CUE</span><span>2.5D Isometric Cutaway — Enterprise Data Lineage Ledger Blocking Unlicensed Records Before a $2,000,000 Retraining Cycle.</span></div>  </div>  <footer class="slide-footer">    <span>Source: docs/stage/topic-15-data_flywheels_continual_learning_and_memory.md</span>    <span class="pin-badge">1 SHA-256 evidence pins</span>  </footer></section><section class="slide" data-index="7" data-notes="All three data-flywheel subtopics are pinned to their exact repository hashes and stay at claims_allowed: false until independent human review. Thank you.">  <header class="slide-header">    <div class="brand"><svg width="26" height="26" viewBox="0 0 28 28" fill="none" aria-hidden="true"><polygon points="14,2 25,8.5 25,19.5 14,26 3,19.5 3,8.5" stroke="#0EA5E9" stroke-width="1.6" fill="#0F172A"/><polygon points="14,6 21,10 14,14 7,10" fill="#0EA5E9" fill-opacity="0.35"/><polygon points="7,10 14,14 14,22 7,18" fill="#10B981" fill-opacity="0.28"/><polygon points="21,10 14,14 14,22 21,18" fill="#0EA5E9" fill-opacity="0.18"/></svg><span>FRONTIER SIGNAL ATLAS · STAGE EDITION</span></div>    <div class="header-meta">      <span class="gate-badge">claims_allowed: false · draft_awaiting_meaning_review</span>      <span class="slide-num">8 / 8</span>    </div>  </header>  <div class="slide-body">    <h1 class="slide-title">What This Keynote Does Not Show</h1>        <ul class="slide-bullets"><li><strong>No Human-Approved Production Claims Yet (<code>claims_allowed: false</code>):</strong> All 3 subtopics remain in <code>draft_awaiting_meaning_review</code> until independent human sign-off.</li><li><strong>No Legal or Compliance Sign-Off:</strong> Provenance and licensing controls describe pinned technical patterns, not legal counsel or a completed privacy audit.</li><li><strong>Pinned Anchor Repository:</strong> <code>frontier-signal-atlas</code> (<code>data/frontier-sources-2026.md</code>).</li><li><strong>Full Provenance:</strong> Every subtopic maps directly to <code>platform/frontend/src/data/frontier-landscape.json</code> and its recorded SHA-256 hash.</li></ul>          </div>  <footer class="slide-footer">    <span>Source: docs/stage/topic-15-data_flywheels_continual_learning_and_memory.md</span>    <span class="pin-badge">1 SHA-256 evidence pins</span>  </footer></section>
+    </div>
+    <aside class="notes-drawer" id="notesDrawer" aria-live="polite">
+      <div class="notes-label">Speaker Notes</div>
+      <div id="notesText"></div>
+    </aside>
+  </main>
+  <nav class="controls" aria-label="Slide navigation">
+    <button type="button" id="prevBtn">← Prev</button>
+    <span id="counter" style="font-family:ui-monospace,monospace;font-size:12px;color:#94A3B8;padding:0 6px;">1 / 8</span>
+    <button type="button" id="nextBtn">Next →</button>
+    <button type="button" id="notesBtn">Notes (N)</button>
+    <button type="button" onclick="window.print()">Print 16:9 PDF</button>
+  </nav>
+  <script>
+    (function() {
+      const slides = Array.from(document.querySelectorAll('.slide'));
+      const counter = document.getElementById('counter');
+      const fill = document.getElementById('progressFill');
+      const notesDrawer = document.getElementById('notesDrawer');
+      const notesText = document.getElementById('notesText');
+      let idx = 0;
+      let touchStartX = null;
+
+      function show(nextIdx) {
+        idx = Math.max(0, Math.min(slides.length - 1, nextIdx));
+        slides.forEach((s, i) => s.classList.toggle('active', i === idx));
+        counter.textContent = (idx + 1) + ' / ' + slides.length;
+        fill.style.width = (((idx + 1) / Math.max(1, slides.length)) * 100) + '%';
+        notesText.textContent = slides[idx]?.getAttribute('data-notes') || '';
+      }
+
+      document.getElementById('prevBtn').addEventListener('click', () => show(idx - 1));
+      document.getElementById('nextBtn').addEventListener('click', () => show(idx + 1));
+      document.getElementById('notesBtn').addEventListener('click', () => notesDrawer.classList.toggle('open'));
+
+      document.addEventListener('keydown', (e) => {
+        if (e.key === 'ArrowRight' || e.key === ' ') { e.preventDefault(); show(idx + 1); }
+        else if (e.key === 'ArrowLeft') { e.preventDefault(); show(idx - 1); }
+        else if (e.key === 'Home') { e.preventDefault(); show(0); }
+        else if (e.key === 'End') { e.preventDefault(); show(slides.length - 1); }
+        else if (e.key.toLowerCase() === 'n') { notesDrawer.classList.toggle('open'); }
+      });
+
+      const stage = document.getElementById('stage');
+      stage.addEventListener('touchstart', (e) => { touchStartX = e.changedTouches[0].clientX; }, { passive: true });
+      stage.addEventListener('touchend', (e) => {
+        if (touchStartX === null) return;
+        const dx = e.changedTouches[0].clientX - touchStartX;
+        if (Math.abs(dx) > 40) show(dx < 0 ? idx + 1 : idx - 1);
+        touchStartX = null;
+      }, { passive: true });
+
+      show(0);
+    })();
+  </script>
+</body>
+</html>

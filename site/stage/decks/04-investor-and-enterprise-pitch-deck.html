@@ -1,0 +1,337 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Frontier Signal Atlas &amp; RooflineOS — Frontier Signal Atlas</title>
+  <meta name="description" content="Investor &amp; Enterprise Product Pitch Deck (Stage Edition)" />
+  <meta property="og:type" content="article" />
+  <meta property="og:title" content="Frontier Signal Atlas &amp; RooflineOS" />
+  <meta property="og:description" content="Investor &amp; Enterprise Product Pitch Deck (Stage Edition)" />
+  <meta property="og:site_name" content="Frontier Signal Atlas" />
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:title" content="Frontier Signal Atlas &amp; RooflineOS" />
+  <meta name="twitter:description" content="Investor &amp; Enterprise Product Pitch Deck (Stage Edition)" />
+  <style>
+    :root {
+      --canvas: #0B1020;
+      --surface: #11182C;
+      --surface-alt: #162038;
+      --ink: #F8FAFC;
+      --muted: #94A3B8;
+      --cyan: #0EA5E9;
+      --emerald: #10B981;
+      --amber: #F59E0B;
+      --border: rgba(148, 163, 184, 0.22);
+    }
+    * { box-sizing: border-box; }
+    html, body {
+      margin: 0; padding: 0;
+      background: #060914;
+      color: var(--ink);
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Inter, Roboto, Helvetica, Arial, sans-serif;
+      height: 100%;
+    }
+    .deck-shell {
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      padding: 20px 24px 72px;
+      gap: 14px;
+    }
+    .stage-wrap {
+      width: min(1240px, 96vw);
+      aspect-ratio: 16 / 9;
+      position: relative;
+      border-radius: 14px;
+      overflow: hidden;
+      border: 1px solid var(--border);
+      box-shadow: 0 28px 64px rgba(0,0,0,0.55);
+      background: var(--canvas);
+    }
+    .slide {
+      display: none;
+      width: 100%;
+      height: 100%;
+      padding: 28px 44px 22px;
+      background: radial-gradient(circle at 88% 12%, rgba(14,165,233,0.14), transparent 45%), var(--canvas);
+      flex-direction: column;
+      justify-content: space-between;
+    }
+    .slide.active { display: flex; }
+    .slide.slide-cover {
+      background: radial-gradient(circle at 85% 20%, rgba(14,165,233,0.22), transparent 48%),
+                  radial-gradient(circle at 15% 85%, rgba(16,185,129,0.12), transparent 44%),
+                  var(--canvas);
+    }
+    .slide-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 12px;
+      padding-bottom: 12px;
+      border-bottom: 1px solid var(--border);
+    }
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      font-size: 11px;
+      font-weight: 700;
+      letter-spacing: 0.12em;
+      color: var(--cyan);
+      text-transform: uppercase;
+    }
+    .header-meta { display: flex; align-items: center; gap: 10px; }
+    .gate-badge {
+      font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+      font-size: 11px;
+      padding: 3px 9px;
+      border-radius: 999px;
+      background: rgba(245,158,11,0.14);
+      border: 1px solid rgba(245,158,11,0.45);
+      color: #FCD34D;
+    }
+    .slide-num {
+      font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+      font-size: 12px;
+      color: var(--muted);
+    }
+    .slide-body {
+      flex: 1;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      gap: 14px;
+      padding: 12px 0;
+      overflow: hidden;
+    }
+    .slide-title {
+      margin: 0;
+      font-size: clamp(24px, 2.8vw, 38px);
+      line-height: 1.15;
+      letter-spacing: -0.02em;
+      color: var(--ink);
+    }
+    .slide-cover .slide-title {
+      font-size: clamp(30px, 3.6vw, 48px);
+    }
+    .slide-subtitle {
+      margin: 0;
+      font-size: clamp(15px, 1.5vw, 20px);
+      color: var(--cyan);
+      font-weight: 500;
+    }
+    .slide-bullets {
+      margin: 4px 0 0;
+      padding-left: 22px;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+      font-size: clamp(14px, 1.35vw, 18px);
+      line-height: 1.48;
+      color: #E2E8F0;
+    }
+    .slide-bullets li strong { color: var(--ink); }
+    .slide-bullets code, table code {
+      font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+      font-size: 0.88em;
+      background: rgba(14,165,233,0.12);
+      border: 1px solid rgba(14,165,233,0.28);
+      padding: 1px 5px;
+      border-radius: 4px;
+      color: #7DD3FC;
+    }
+    .table-wrap { overflow-x: auto; }
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 13px;
+    }
+    th, td {
+      padding: 7px 10px;
+      border-bottom: 1px solid var(--border);
+      text-align: left;
+    }
+    th {
+      color: var(--cyan);
+      font-size: 11px;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      background: rgba(14,165,233,0.08);
+    }
+    .visual-cue {
+      margin-top: 6px;
+      padding: 10px 14px;
+      border-radius: 8px;
+      background: rgba(16,185,129,0.10);
+      border: 1px solid rgba(16,185,129,0.35);
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      font-size: 13px;
+      color: #D1FAE5;
+    }
+    .cue-tag {
+      font-family: ui-monospace, monospace;
+      font-size: 10px;
+      font-weight: 700;
+      letter-spacing: 0.08em;
+      padding: 2px 7px;
+      border-radius: 4px;
+      background: rgba(16,185,129,0.22);
+      color: #34D399;
+      white-space: nowrap;
+    }
+    .slide-footer {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+      font-size: 11px;
+      color: var(--muted);
+      padding-top: 10px;
+      border-top: 1px solid var(--border);
+    }
+    .pin-badge { color: var(--emerald); }
+    .progress-track {
+      position: fixed;
+      top: 0; left: 0; right: 0;
+      height: 3px;
+      background: rgba(148,163,184,0.16);
+      z-index: 30;
+    }
+    .progress-fill {
+      height: 100%;
+      background: linear-gradient(90deg, var(--cyan), var(--emerald));
+      width: 0%;
+      transition: width 0.2s ease;
+    }
+    .controls {
+      position: fixed;
+      bottom: 14px;
+      left: 50%;
+      transform: translateX(-50%);
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      background: rgba(11,16,32,0.92);
+      border: 1px solid var(--border);
+      padding: 8px 14px;
+      border-radius: 999px;
+      backdrop-filter: blur(8px);
+      z-index: 30;
+    }
+    .controls button {
+      background: var(--surface-alt);
+      color: var(--ink);
+      border: 1px solid var(--border);
+      border-radius: 999px;
+      padding: 6px 13px;
+      font-size: 12px;
+      font-weight: 600;
+      cursor: pointer;
+    }
+    .controls button:hover { border-color: var(--cyan); color: #7DD3FC; }
+    .notes-drawer {
+      width: min(1240px, 96vw);
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 14px 18px;
+      font-size: 13.5px;
+      line-height: 1.55;
+      color: #CBD5E1;
+      display: none;
+    }
+    .notes-drawer.open { display: block; }
+    .notes-label {
+      font-family: ui-monospace, monospace;
+      font-size: 10px;
+      text-transform: uppercase;
+      letter-spacing: 0.1em;
+      color: var(--cyan);
+      margin-bottom: 4px;
+      font-weight: 700;
+    }
+    @media print {
+      @page { size: 13.333in 7.5in; margin: 0; }
+      html, body { background: var(--canvas) !important; -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+      .progress-track, .controls, .notes-drawer { display: none !important; }
+      .deck-shell { padding: 0; display: block; }
+      .stage-wrap { width: 13.333in; height: auto; aspect-ratio: auto; border: none; border-radius: 0; box-shadow: none; overflow: visible; }
+      .slide {
+        display: flex !important;
+        width: 13.333in;
+        height: 7.5in;
+        page-break-after: always;
+        break-after: page;
+      }
+      .slide:last-child { page-break-after: auto; break-after: auto; }
+    }
+  </style>
+</head>
+<body>
+  <div class="progress-track"><div class="progress-fill" id="progressFill"></div></div>
+  <main class="deck-shell">
+    <div class="stage-wrap" id="stage" data-slug="04-investor-and-enterprise-pitch-deck">
+      <section class="slide slide-cover active" data-index="0" data-notes="Welcome. This twelve-slide deck presents Frontier Signal Atlas and RooflineOS using plain arithmetic, pinned repository counts, and honest external gates. Every draft claim stays at claims_allowed: false until independent human review completes.">  <header class="slide-header">    <div class="brand"><svg width="26" height="26" viewBox="0 0 28 28" fill="none" aria-hidden="true"><polygon points="14,2 25,8.5 25,19.5 14,26 3,19.5 3,8.5" stroke="#0EA5E9" stroke-width="1.6" fill="#0F172A"/><polygon points="14,6 21,10 14,14 7,10" fill="#0EA5E9" fill-opacity="0.35"/><polygon points="7,10 14,14 14,22 7,18" fill="#10B981" fill-opacity="0.28"/><polygon points="21,10 14,14 14,22 21,18" fill="#0EA5E9" fill-opacity="0.18"/></svg><span>FRONTIER SIGNAL ATLAS · STAGE EDITION</span></div>    <div class="header-meta">      <span class="gate-badge">claims_allowed: false · draft_awaiting_meaning_review</span>      <span class="slide-num">1 / 12</span>    </div>  </header>  <div class="slide-body">    <h1 class="slide-title">Frontier Signal Atlas &amp; RooflineOS</h1>    <p class="slide-subtitle">Investor &amp; Enterprise Product Pitch Deck (Stage Edition)</p>    <ul class="slide-bullets"><li><strong>Two Governed Planes:</strong> Research provenance (<code>Frontier Signal Atlas</code>) plus hardware planning (<code>RooflineOS</code>)</li><li><strong>Pinned Corpus:</strong> <strong>44</strong> course repositories | <strong>582</strong> plain-language briefs | <strong>378</strong> CPU labs | <strong>20</strong> fields | <strong>95</strong> subtopics</li><li><strong>No analogies. No buzzwords. No invented customer revenue or benchmark claims.</strong></li><li><strong>Review Gate:</strong> <code>claims_allowed: false</code> | <code>review_status: draft_awaiting_meaning_review</code></li></ul>          </div>  <footer class="slide-footer">    <span>Source: docs/stage/04-investor-and-enterprise-pitch-deck.md</span>    <span class="pin-badge">0 SHA-256 evidence pins</span>  </footer></section><section class="slide" data-index="1" data-notes="Most AI spending waste comes from two blind spots: ignoring physical chip wire limits and trusting unverified claims. Teams buy faster calculators when memory wires are full, or deploy agents whose graders have open loopholes.">  <header class="slide-header">    <div class="brand"><svg width="26" height="26" viewBox="0 0 28 28" fill="none" aria-hidden="true"><polygon points="14,2 25,8.5 25,19.5 14,26 3,19.5 3,8.5" stroke="#0EA5E9" stroke-width="1.6" fill="#0F172A"/><polygon points="14,6 21,10 14,14 7,10" fill="#0EA5E9" fill-opacity="0.35"/><polygon points="7,10 14,14 14,22 7,18" fill="#10B981" fill-opacity="0.28"/><polygon points="21,10 14,14 14,22 21,18" fill="#0EA5E9" fill-opacity="0.18"/></svg><span>FRONTIER SIGNAL ATLAS · STAGE EDITION</span></div>    <div class="header-meta">      <span class="gate-badge">claims_allowed: false · draft_awaiting_meaning_review</span>      <span class="slide-num">2 / 12</span>    </div>  </header>  <div class="slide-body">    <h1 class="slide-title">2. The Problem: AI Teams Burn Cash on Unverified Hype</h1>        <ul class="slide-bullets"><li>Engineering and executive teams buy AI hardware and software based on short demos and loose scores.</li><li>Inside real silicon, a <code>70</code>-billion-number program holds <code>140 GB</code> of stored numbers at <code>2</code> bytes each.</li><li>Writing <code>1</code> word hauls all <code>140 GB</code> across chip wires, leaving an NVIDIA H100 calculator empty <strong>99.66%</strong> of the time.</li><li>Software teams also ship unverified claims, loose graders that programs game, and agents without strict permission locks.</li><li>Without hard limits and audit trails, projects overrun budgets and fail compliance reviews.</li></ul>          </div>  <footer class="slide-footer">    <span>Source: docs/stage/04-investor-and-enterprise-pitch-deck.md</span>    <span class="pin-badge">0 SHA-256 evidence pins</span>  </footer></section><section class="slide" data-index="2" data-notes="These are plain arithmetic examples showing why enterprise buyers have urgent budgets for hardware-aware planning and governed verification. Cutting idle chip spend or preventing one outage pays back software fees quickly.">  <header class="slide-header">    <div class="brand"><svg width="26" height="26" viewBox="0 0 28 28" fill="none" aria-hidden="true"><polygon points="14,2 25,8.5 25,19.5 14,26 3,19.5 3,8.5" stroke="#0EA5E9" stroke-width="1.6" fill="#0F172A"/><polygon points="14,6 21,10 14,14 7,10" fill="#0EA5E9" fill-opacity="0.35"/><polygon points="7,10 14,14 14,22 7,18" fill="#10B981" fill-opacity="0.28"/><polygon points="21,10 14,14 14,22 21,18" fill="#0EA5E9" fill-opacity="0.18"/></svg><span>FRONTIER SIGNAL ATLAS · STAGE EDITION</span></div>    <div class="header-meta">      <span class="gate-badge">claims_allowed: false · draft_awaiting_meaning_review</span>      <span class="slide-num">3 / 12</span>    </div>  </header>  <div class="slide-body">    <h1 class="slide-title">3. Market &amp; Buyer Pain: Plain Unit Economics</h1>        <ul class="slide-bullets"><li><strong>Cloud Chip Waste:</strong> Suppose a <code>100</code>-chip serving cluster rents at <code>$3</code> per chip-hour (<code>$300</code> per hour, or <code>$216,000</code> per month).</li><li><strong>Wire &amp; Memory Cost:</strong> Cutting stored numbers <code>4x</code> and splitting prompt pools can serve <code>3x</code> more users per chip, saving <code>$144,000</code> monthly.</li><li><strong>Rework &amp; Incident Cost:</strong> Suppose <code>5</code> engineers spend <code>10</code> hours per week fixing unverified agent bugs at <code>$100</code> per hour (<code>$260,000</code> per year).</li><li><strong>Outage &amp; Audit Cost:</strong> One <code>30</code>-minute synchronized retry outage at <code>$10,000</code> per minute costs <code>$300,000</code> in a single afternoon.</li><li><strong>Buyer Reality:</strong> CFOs, CTOs, and risk officers pay directly to cut chip bills, stop outages, and pass audits.</li></ul>          </div>  <footer class="slide-footer">    <span>Source: docs/stage/04-investor-and-enterprise-pitch-deck.md</span>    <span class="pin-badge">0 SHA-256 evidence pins</span>  </footer></section><section class="slide" data-index="3" data-notes="Every workflow follows one strict five-step chain. Nothing jumps from a raw paper or prompt straight into production traffic without evidence pinning, deterministic checks, and recorded human review.">  <header class="slide-header">    <div class="brand"><svg width="26" height="26" viewBox="0 0 28 28" fill="none" aria-hidden="true"><polygon points="14,2 25,8.5 25,19.5 14,26 3,19.5 3,8.5" stroke="#0EA5E9" stroke-width="1.6" fill="#0F172A"/><polygon points="14,6 21,10 14,14 7,10" fill="#0EA5E9" fill-opacity="0.35"/><polygon points="7,10 14,14 14,22 7,18" fill="#10B981" fill-opacity="0.28"/><polygon points="21,10 14,14 14,22 21,18" fill="#0EA5E9" fill-opacity="0.18"/></svg><span>FRONTIER SIGNAL ATLAS · STAGE EDITION</span></div>    <div class="header-meta">      <span class="gate-badge">claims_allowed: false · draft_awaiting_meaning_review</span>      <span class="slide-num">4 / 12</span>    </div>  </header>  <div class="slide-body">    <h1 class="slide-title">4. The Platform End-to-End: Five Auditable Steps</h1>        <ul class="slide-bullets"><li><strong>Question:</strong> Start with one concrete engineering or buying question stated in plain everyday words.</li><li><strong>Evidence Pin:</strong> Lock every source document and chip spec to its exact <code>64</code>-character SHA-256 hash.</li><li><strong>Run:</strong> Execute deterministic CPU math labs and RooflineOS preflight checks before touching live traffic.</li><li><strong>Blind Review:</strong> Route every draft claim and live drift alert to an independent human reviewer in <code>/blind</code>.</li><li><strong>Audit Trail:</strong> Write signed SHA-256 receipts for every plan, canary rollback, and human sign-off decision.</li></ul>          </div>  <footer class="slide-footer">    <span>Source: docs/stage/04-investor-and-enterprise-pitch-deck.md</span>    <span class="pin-badge">0 SHA-256 evidence pins</span>  </footer></section><section class="slide" data-index="4" data-notes="Separating research verification from hardware execution keeps both planes inspectable. Atlas holds evidence and human sign-off; RooflineOS enforces physical chip limits, preflight checks, and automatic canary rollbacks.">  <header class="slide-header">    <div class="brand"><svg width="26" height="26" viewBox="0 0 28 28" fill="none" aria-hidden="true"><polygon points="14,2 25,8.5 25,19.5 14,26 3,19.5 3,8.5" stroke="#0EA5E9" stroke-width="1.6" fill="#0F172A"/><polygon points="14,6 21,10 14,14 7,10" fill="#0EA5E9" fill-opacity="0.35"/><polygon points="7,10 14,14 14,22 7,18" fill="#10B981" fill-opacity="0.28"/><polygon points="21,10 14,14 14,22 21,18" fill="#0EA5E9" fill-opacity="0.18"/></svg><span>FRONTIER SIGNAL ATLAS · STAGE EDITION</span></div>    <div class="header-meta">      <span class="gate-badge">claims_allowed: false · draft_awaiting_meaning_review</span>      <span class="slide-num">5 / 12</span>    </div>  </header>  <div class="slide-body">    <h1 class="slide-title">5. Two-Plane Architecture: Atlas + RooflineOS</h1>        <ul class="slide-bullets"><li><strong>Closed Governance Loop:</strong> Atlas plans hardware changes; RooflineOS tests wait time and rolls back automatically on any cap breach.</li><li><strong>Zero Silent Drift:</strong> Any live canary breach routes a <code>?drift_b64=</code> record straight back to the Atlas <code>/blind</code> human queue.</li></ul>    <div class="table-wrap"><table><thead><tr><th>Plane</th><th>Primary Job</th><th>Signed Contract</th></tr></thead><tbody><tr><td>Frontier Signal Atlas</td><td>Pins research claims, 3-lens splits, plain-language briefs, and human review</td><td>Sends ?handoff_b64= plans out; receives ?drift_b64= alerts</td></tr><tr><td>RooflineOS</td><td>Compiles serving, 4-bit rounding, edge, and cluster plans against 6 pinned chips</td><td>Enforces 7 fail-closed preflight gates and canary rollback</td></tr></tbody></table></div>      </div>  <footer class="slide-footer">    <span>Source: docs/stage/04-investor-and-enterprise-pitch-deck.md</span>    <span class="pin-badge">0 SHA-256 evidence pins</span>  </footer></section><section class="slide" data-index="5" data-notes="Technical teams and executives often fail to align because they speak different languages. Our editorial system forces every topic into plain arithmetic and one of six hard limits, backed by 378 fast CPU labs.">  <header class="slide-header">    <div class="brand"><svg width="26" height="26" viewBox="0 0 28 28" fill="none" aria-hidden="true"><polygon points="14,2 25,8.5 25,19.5 14,26 3,19.5 3,8.5" stroke="#0EA5E9" stroke-width="1.6" fill="#0F172A"/><polygon points="14,6 21,10 14,14 7,10" fill="#0EA5E9" fill-opacity="0.35"/><polygon points="7,10 14,14 14,22 7,18" fill="#10B981" fill-opacity="0.28"/><polygon points="21,10 14,14 14,22 21,18" fill="#0EA5E9" fill-opacity="0.18"/></svg><span>FRONTIER SIGNAL ATLAS · STAGE EDITION</span></div>    <div class="header-meta">      <span class="gate-badge">claims_allowed: false · draft_awaiting_meaning_review</span>      <span class="slide-num">6 / 12</span>    </div>  </header>  <div class="slide-body">    <h1 class="slide-title">6. Zero-Background Editorial &amp; Course System</h1>        <ul class="slide-bullets"><li><strong>Structured Coverage:</strong> <strong>20</strong> frontier fields, <strong>95</strong> source-pinned subtopics, <strong>44</strong> course repositories, and <strong>582</strong> plain-language briefs.</li><li><strong>Six Hard Limits:</strong> Every brief bottoms out in <code>information</code>, <code>waiting_or_movement</code>, <code>feedback_or_delay</code>, <code>sample_support</code>, <code>boundary_constraint</code>, or <code>incentive_or_proxy_gap</code>.</li><li><strong>Three Independent Lenses:</strong> Separates Academia proofs, Industrial Lab recipes, and Industry deployment breaks on every subtopic.</li><li><strong>Plain-Language Standard:</strong> Zero analogies, zero buzzwords, concrete arithmetic, and short sentences so non-specialists and engineers share one vocabulary.</li><li><strong>Executable Proof:</strong> <strong>378</strong> fast CPU labs let teams verify core math mechanisms without renting a GPU cluster.</li></ul>          </div>  <footer class="slide-footer">    <span>Source: docs/stage/04-investor-and-enterprise-pitch-deck.md</span>    <span class="pin-badge">0 SHA-256 evidence pins</span>  </footer></section><section class="slide" data-index="6" data-notes="We do not ask buyers or investors to trust marketing claims. Automated scripts verify provenance hashes, plain-language rules, and fail-closed hardware gates on every single build.">  <header class="slide-header">    <div class="brand"><svg width="26" height="26" viewBox="0 0 28 28" fill="none" aria-hidden="true"><polygon points="14,2 25,8.5 25,19.5 14,26 3,19.5 3,8.5" stroke="#0EA5E9" stroke-width="1.6" fill="#0F172A"/><polygon points="14,6 21,10 14,14 7,10" fill="#0EA5E9" fill-opacity="0.35"/><polygon points="7,10 14,14 14,22 7,18" fill="#10B981" fill-opacity="0.28"/><polygon points="21,10 14,14 14,22 21,18" fill="#0EA5E9" fill-opacity="0.18"/></svg><span>FRONTIER SIGNAL ATLAS · STAGE EDITION</span></div>    <div class="header-meta">      <span class="gate-badge">claims_allowed: false · draft_awaiting_meaning_review</span>      <span class="slide-num">7 / 12</span>    </div>  </header>  <div class="slide-body">    <h1 class="slide-title">7. Live Proof &amp; Verification Gates (Zero Fabricated Numbers)</h1>        <ul class="slide-bullets"><li><strong>100% SHA-256 Provenance:</strong> Automated gates reject any whitepaper, deck, or subtopic missing a valid <code>64</code>-character source hash.</li><li><strong>Automated Editorial Lint:</strong> Deterministic scripts block banned buzzwords, circular result-word claims, and truncated bullets before build.</li><li><strong>Fail-Closed Hardware Preflight:</strong> RooflineOS checks <code>7</code> governance gates; any missing gate returns <code>BLOCKED_FOR_PRODUCTION_ACCEPTANCE</code>.</li><li><strong>Rehearsed Canary Rollback:</strong> Local rehearsal verifies live state snapshots, wait-time probes, automatic policy restoration, and SQLite WAL receipts.</li><li><strong>Explicit Claim Lock:</strong> Every unreviewed file stays locked at <code>claims_allowed: false</code> until human sign-off.</li></ul>          </div>  <footer class="slide-footer">    <span>Source: docs/stage/04-investor-and-enterprise-pitch-deck.md</span>    <span class="pin-badge">0 SHA-256 evidence pins</span>  </footer></section><section class="slide" data-index="7" data-notes="Packaging maps cleanly to buyer maturity. Community builds open adoption, Team sells hardware savings and CI verification gates, and Enterprise adds identity integration, dedicated audit ledgers, and fleet governance.">  <header class="slide-header">    <div class="brand"><svg width="26" height="26" viewBox="0 0 28 28" fill="none" aria-hidden="true"><polygon points="14,2 25,8.5 25,19.5 14,26 3,19.5 3,8.5" stroke="#0EA5E9" stroke-width="1.6" fill="#0F172A"/><polygon points="14,6 21,10 14,14 7,10" fill="#0EA5E9" fill-opacity="0.35"/><polygon points="7,10 14,14 14,22 7,18" fill="#10B981" fill-opacity="0.28"/><polygon points="21,10 14,14 14,22 21,18" fill="#0EA5E9" fill-opacity="0.18"/></svg><span>FRONTIER SIGNAL ATLAS · STAGE EDITION</span></div>    <div class="header-meta">      <span class="gate-badge">claims_allowed: false · draft_awaiting_meaning_review</span>      <span class="slide-num">8 / 12</span>    </div>  </header>  <div class="slide-body">    <h1 class="slide-title">8. Commercial Model &amp; Enterprise Packaging</h1>        <ul class="slide-bullets"><li><strong>Clear Wedge:</strong> Start with serving-cost and preflight audits that pay back from saved chip hours, then expand into full governance.</li></ul>    <div class="table-wrap"><table><thead><tr><th>Tier</th><th>Target Buyer</th><th>Included Capabilities</th><th>Packaging Basis</th></tr></thead><tbody><tr><td>Community</td><td>Individual engineers, educators, researchers</td><td>Public Atlas briefs, 378 CPU labs, catalog roofline calculator</td><td>Open access</td></tr><tr><td>Team</td><td>AI engineering &amp; serving teams (5–50 seats)</td><td>Private repo pinning, RooflineOS compilers (ElasticServe, BitSmith), CI gates</td><td>Per-seat + active cluster tier</td></tr><tr><td>Enterprise</td><td>Regulated firms &amp; large GPU fleets</td><td>Dedicated OIDC/JWKS sign-in, /blind audit queues, canary rollback, SLA support</td><td>Annual platform license + fleet scale</td></tr></tbody></table></div>      </div>  <footer class="slide-footer">    <span>Source: docs/stage/04-investor-and-enterprise-pitch-deck.md</span>    <span class="pin-badge">0 SHA-256 evidence pins</span>  </footer></section><section class="slide" data-index="8" data-notes="Base chat wrappers have zero moat because base models keep getting cheaper. Our moat compounds across verified source hashes, explicit disproof tests, cross-plane drift logs, and hardware-aware compilers.">  <header class="slide-header">    <div class="brand"><svg width="26" height="26" viewBox="0 0 28 28" fill="none" aria-hidden="true"><polygon points="14,2 25,8.5 25,19.5 14,26 3,19.5 3,8.5" stroke="#0EA5E9" stroke-width="1.6" fill="#0F172A"/><polygon points="14,6 21,10 14,14 7,10" fill="#0EA5E9" fill-opacity="0.35"/><polygon points="7,10 14,14 14,22 7,18" fill="#10B981" fill-opacity="0.28"/><polygon points="21,10 14,14 14,22 21,18" fill="#0EA5E9" fill-opacity="0.18"/></svg><span>FRONTIER SIGNAL ATLAS · STAGE EDITION</span></div>    <div class="header-meta">      <span class="gate-badge">claims_allowed: false · draft_awaiting_meaning_review</span>      <span class="slide-num">9 / 12</span>    </div>  </header>  <div class="slide-body">    <h1 class="slide-title">9. Competitive Moat: Why This Compounding System Holds</h1>        <ul class="slide-bullets"><li><strong>Evidence-Pinned Corpus:</strong> <strong>582</strong> course briefs and <strong>95</strong> frontier subtopics anchored to SHA-256 hashes cannot be faked by generic chat wrappers.</li><li><strong>Falsifiable Disproof Tests:</strong> Every brief declares the exact observable test that would prove the explanation wrong, building durable buyer trust.</li><li><strong>Cross-Plane Telemetry Loop:</strong> Linking research assumptions (<code>?handoff_b64=</code>) to live canary drift (<code>?drift_b64=</code>) creates an auditable operational record.</li><li><strong>Hardware-First Compilers:</strong> Encoding physical wire speed (<code>3.35</code> to <code>8.00 TB/s</code>) and hard memory walls (<code>256 KB</code>) protects margins as base models commoditize.</li><li><strong>Human-in-the-Loop Audit Moat:</strong> Signed <code>/blind</code> meaning reviews satisfy enterprise compliance teams that block unverified AI tools.</li></ul>          </div>  <footer class="slide-footer">    <span>Source: docs/stage/04-investor-and-enterprise-pitch-deck.md</span>    <span class="pin-badge">0 SHA-256 evidence pins</span>  </footer></section><section class="slide" data-index="9" data-notes="Our three-to-five-year plan advances in strict measurable stages. Year one closes the three external gates, year two expands vertical checkers, and years three through five scale multi-cluster governance and enterprise audit standards.">  <header class="slide-header">    <div class="brand"><svg width="26" height="26" viewBox="0 0 28 28" fill="none" aria-hidden="true"><polygon points="14,2 25,8.5 25,19.5 14,26 3,19.5 3,8.5" stroke="#0EA5E9" stroke-width="1.6" fill="#0F172A"/><polygon points="14,6 21,10 14,14 7,10" fill="#0EA5E9" fill-opacity="0.35"/><polygon points="7,10 14,14 14,22 7,18" fill="#10B981" fill-opacity="0.28"/><polygon points="21,10 14,14 14,22 21,18" fill="#0EA5E9" fill-opacity="0.18"/></svg><span>FRONTIER SIGNAL ATLAS · STAGE EDITION</span></div>    <div class="header-meta">      <span class="gate-badge">claims_allowed: false · draft_awaiting_meaning_review</span>      <span class="slide-num">10 / 12</span>    </div>  </header>  <div class="slide-body">    <h1 class="slide-title">10. Next 3–5 Year Plan: Milestones &amp; Settling Tests</h1>        <ul class="slide-bullets"><li><strong>Year 1 (Live Gates):</strong> Attach live NVIDIA GPU telemetry (<code>h100_sxm_80gb</code>, <code>b200_192gb</code>), enable production OIDC sign-in, and complete initial human <code>/blind</code> reviews.</li><li><strong>Year 2 (Vertical Checkers):</strong> Ship domain pass-fail checker packs for code merges, chip verification, financial rules, and warehouse robot cells.</li><li><strong>Year 3 (Multi-Cluster Control):</strong> Expand <code>ClusterCoPilot</code> and fleet synchronization alarms across multi-server <code>50 GB/s</code> links and <code>100+</code> node fleets.</li><li><strong>Years 4–5 (Closed Audit Standard):</strong> Standardize signed <code>?handoff_b64=</code> and <code>?drift_b64=</code> contracts across enterprise AI procurement and compliance workflows.</li><li><strong>Settling Test:</strong> Track verified chip-hour savings per customer and zero unreviewed claims reaching production; missed targets trigger plan cuts.</li></ul>          </div>  <footer class="slide-footer">    <span>Source: docs/stage/04-investor-and-enterprise-pitch-deck.md</span>    <span class="pin-badge">0 SHA-256 evidence pins</span>  </footer></section><section class="slide" data-index="10" data-notes="Investors and enterprise buyers deserve complete honesty about what is finished in software versus what awaits external attachment. All three external gates stay transparently marked HOLD until verified against live systems.">  <header class="slide-header">    <div class="brand"><svg width="26" height="26" viewBox="0 0 28 28" fill="none" aria-hidden="true"><polygon points="14,2 25,8.5 25,19.5 14,26 3,19.5 3,8.5" stroke="#0EA5E9" stroke-width="1.6" fill="#0F172A"/><polygon points="14,6 21,10 14,14 7,10" fill="#0EA5E9" fill-opacity="0.35"/><polygon points="7,10 14,14 14,22 7,18" fill="#10B981" fill-opacity="0.28"/><polygon points="21,10 14,14 14,22 21,18" fill="#0EA5E9" fill-opacity="0.18"/></svg><span>FRONTIER SIGNAL ATLAS · STAGE EDITION</span></div>    <div class="header-meta">      <span class="gate-badge">claims_allowed: false · draft_awaiting_meaning_review</span>      <span class="slide-num">11 / 12</span>    </div>  </header>  <div class="slide-body">    <h1 class="slide-title">11. Honest External Gates (Current Status)</h1>        <ul class="slide-bullets"><li><strong>Gate 1 — Live GPU Cluster Acceptance (<code>HOLD</code>):</strong> All catalog math and canary rollouts are verified in Zero-GPU rehearsal; live NVIDIA hardware calibration awaits an attached GPU cluster.</li><li><strong>Gate 2 — Live OIDC / JWKS Identity Provider (<code>HOLD</code>):</strong> Role checks and <code>verify_oidc_readiness.py</code> are complete; production enterprise SSO awaits a live identity tenant.</li><li><strong>Gate 3 — Independent Human Meaning Review (<code>HOLD</code>):</strong> The <code>/blind</code> review workflow is live in software; promoting any brief from <code>claims_allowed: false</code> to <code>true</code> requires independent human sign-off.</li></ul>          </div>  <footer class="slide-footer">    <span>Source: docs/stage/04-investor-and-enterprise-pitch-deck.md</span>    <span class="pin-badge">0 SHA-256 evidence pins</span>  </footer></section><section class="slide" data-index="11" data-notes="We close by stating exactly what this deck does not claim. Software architecture, deterministic verification, and pinned briefs are built; live GPU clusters, enterprise SSO, customer revenue, and human claim sign-off remain honestly excluded until proven. Thank you.">  <header class="slide-header">    <div class="brand"><svg width="26" height="26" viewBox="0 0 28 28" fill="none" aria-hidden="true"><polygon points="14,2 25,8.5 25,19.5 14,26 3,19.5 3,8.5" stroke="#0EA5E9" stroke-width="1.6" fill="#0F172A"/><polygon points="14,6 21,10 14,14 7,10" fill="#0EA5E9" fill-opacity="0.35"/><polygon points="7,10 14,14 14,22 7,18" fill="#10B981" fill-opacity="0.28"/><polygon points="21,10 14,14 14,22 21,18" fill="#0EA5E9" fill-opacity="0.18"/></svg><span>FRONTIER SIGNAL ATLAS · STAGE EDITION</span></div>    <div class="header-meta">      <span class="gate-badge">claims_allowed: false · draft_awaiting_meaning_review</span>      <span class="slide-num">12 / 12</span>    </div>  </header>  <div class="slide-body">    <h1 class="slide-title">12. What This Deck Does Not Show</h1>        <ul class="slide-bullets"><li><strong>No Human-Approved Production Claims (<code>claims_allowed: false</code>):</strong> All <strong>95</strong> subtopics, <strong>582</strong> course briefs, and pitch summaries remain in <code>draft_awaiting_meaning_review</code> status.</li><li><strong>No Claimed Customer Revenue or Live Enterprise Contracts:</strong> Dollar figures in Slides 3 and 8 are illustrative plain-arithmetic examples, not reported sales.</li><li><strong>No Measured Live GPU Benchmarks:</strong> All chip utilization figures (<code>0.34%</code>, <code>99.66%</code>, <code>3.35 TB/s</code>, <code>8.00 TB/s</code>) come from pinned catalog specs and deterministic math.</li><li><strong>Auditable Sources:</strong> Every count traces to <code>frontier-landscape.json</code>, <code>course-constellation.json</code>, <code>vision-map.json</code>, and RooflineOS catalog files.</li></ul>          </div>  <footer class="slide-footer">    <span>Source: docs/stage/04-investor-and-enterprise-pitch-deck.md</span>    <span class="pin-badge">0 SHA-256 evidence pins</span>  </footer></section>
+    </div>
+    <aside class="notes-drawer" id="notesDrawer" aria-live="polite">
+      <div class="notes-label">Speaker Notes</div>
+      <div id="notesText"></div>
+    </aside>
+  </main>
+  <nav class="controls" aria-label="Slide navigation">
+    <button type="button" id="prevBtn">← Prev</button>
+    <span id="counter" style="font-family:ui-monospace,monospace;font-size:12px;color:#94A3B8;padding:0 6px;">1 / 12</span>
+    <button type="button" id="nextBtn">Next →</button>
+    <button type="button" id="notesBtn">Notes (N)</button>
+    <button type="button" onclick="window.print()">Print 16:9 PDF</button>
+  </nav>
+  <script>
+    (function() {
+      const slides = Array.from(document.querySelectorAll('.slide'));
+      const counter = document.getElementById('counter');
+      const fill = document.getElementById('progressFill');
+      const notesDrawer = document.getElementById('notesDrawer');
+      const notesText = document.getElementById('notesText');
+      let idx = 0;
+      let touchStartX = null;
+
+      function show(nextIdx) {
+        idx = Math.max(0, Math.min(slides.length - 1, nextIdx));
+        slides.forEach((s, i) => s.classList.toggle('active', i === idx));
+        counter.textContent = (idx + 1) + ' / ' + slides.length;
+        fill.style.width = (((idx + 1) / Math.max(1, slides.length)) * 100) + '%';
+        notesText.textContent = slides[idx]?.getAttribute('data-notes') || '';
+      }
+
+      document.getElementById('prevBtn').addEventListener('click', () => show(idx - 1));
+      document.getElementById('nextBtn').addEventListener('click', () => show(idx + 1));
+      document.getElementById('notesBtn').addEventListener('click', () => notesDrawer.classList.toggle('open'));
+
+      document.addEventListener('keydown', (e) => {
+        if (e.key === 'ArrowRight' || e.key === ' ') { e.preventDefault(); show(idx + 1); }
+        else if (e.key === 'ArrowLeft') { e.preventDefault(); show(idx - 1); }
+        else if (e.key === 'Home') { e.preventDefault(); show(0); }
+        else if (e.key === 'End') { e.preventDefault(); show(slides.length - 1); }
+        else if (e.key.toLowerCase() === 'n') { notesDrawer.classList.toggle('open'); }
+      });
+
+      const stage = document.getElementById('stage');
+      stage.addEventListener('touchstart', (e) => { touchStartX = e.changedTouches[0].clientX; }, { passive: true });
+      stage.addEventListener('touchend', (e) => {
+        if (touchStartX === null) return;
+        const dx = e.changedTouches[0].clientX - touchStartX;
+        if (Math.abs(dx) > 40) show(dx < 0 ? idx + 1 : idx - 1);
+        touchStartX = null;
+      }, { passive: true });
+
+      show(0);
+    })();
+  </script>
+</body>
+</html>

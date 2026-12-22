@@ -2,7 +2,7 @@
   "id": "trend:disaggregated-prefill-decode-kv-fabrics",
   "slug": "disaggregated-prefill-decode-kv-fabrics",
   "theme_id": "ai_infrastructure_training_and_serving",
-  "title": "Disaggregated Prefill/Decode Serving & KV-Cache Fabrics",
+  "title": "Disaggregated Prefill/Decode Serving & Saved Prompt Memory Fabrics",
   "maturity": "deploying",
   "source_repo": "frontier-signal-atlas",
   "source_path": "data/frontier-sources-2026.md",
@@ -12,13 +12,13 @@
   "claims_allowed": false,
   "three_lenses": {
     "academia_signal": "DistServe (Zhong et al., 2024) proved that separating compute-bound prefill from memory-bandwidth-bound decode serves up to 7.4× more requests or meets 12.6× tighter SLOs while keeping >90% of requests inside latency targets.",
-    "industrial_lab_signal": "Mooncake (FAST 2025 Best Paper, arXiv:2407.00079) turned KV-cache pooling into a first-class fabric for Kimi, and DeepSeek deployed large-scale PD disaggregation across SGLang and custom transfer engines.",
+    "industrial_lab_signal": "Mooncake (FAST 2025 Best Paper, arXiv:2407.00079) turned saved prompt memory pooling into a first-class fabric for Kimi, and DeepSeek deployed large-scale PD disaggregation across SGLang and custom transfer engines.",
     "industry_signal": "By 2026 NVIDIA Dynamo, vLLM, SGLang, llm-d, and Ray Serve ship disaggregated prefill/decode with Mooncake/LMCache stores—yet small clusters find KV-transfer networking overhead outweighs gains below high-concurrency long-prompt thresholds.",
     "gap_diagnosis": "Colocating prefill and decode causes long prompts to stall every concurrent user's token stream; disaggregation eliminates interference but trades GPU contention for high-speed RDMA/NVLink KV-transfer bandwidth."
   },
   "why_ladder": {
-    "what_changed": "LLM serving engines split prompt reading (prefill) and token generation (decode) onto dedicated GPU pools connected by a distributed KV-cache transfer fabric (Mooncake, LMCache, NVIDIA Dynamo).",
-    "why_it_helps": "Prefill saturates matrix-multiply compute while decode waits on HBM memory bandwidth; putting them on separate GPUs stops one heavy prompt from freezing the token-generation pace of every active user on the same chip.",
+    "what_changed": "LLM serving engines split prompt reading (prefill) and token generation (decode) onto dedicated GPU pools connected by a distributed saved prompt memory transfer fabric (Mooncake, LMCache, NVIDIA Dynamo).",
+    "why_it_helps": "Prefill saturates matrix-multiply compute while decode waits on fast chip memory memory bandwidth; putting them on separate GPUs stops one heavy prompt from freezing the token-generation pace of every active user on the same chip.",
     "why_that_matters": "It resolves the waiting_or_movement interference wall between two mismatched workloads, lifting tail-latency goodput dramatically once traffic and prompt lengths are large enough to amortize KV transfer.",
     "fundamental_limit": "waiting_or_movement",
     "simple_picture": "A busy coffee shop stops making the same barista both roast big bean batches and pour single espressos, putting roasting in the back room and passing warm beans to the front counter.",

@@ -10,7 +10,7 @@
 
 ## Three-Lens Triangulation (Academia · Industrial Lab · Industry)
 
-- **Academia Signal**: Scientific-ML work contrasts learned neural operators and graph/diffusion weather models against classical numerical PDE solvers, focusing on spectral bias, long-rollout drift, and conservation-law violations.
+- **Academia Signal**: Scientific-ML work contrasts learned neural operators and graph/diffusion weather models against classical numerical PDE solvers, focusing on spectral bias, long-step-by-step trial drift, and conservation-law violations.
 - **Industrial Lab Signal**: DeepMind (GraphCast, GenCast) and Microsoft (Aurora) run 10–15 day global weather ensembles orders of magnitude faster and cheaper than supercomputer numerical weather prediction (NWP) models.
 - **Industry Deployment Signal**: Meteorological agencies, energy grid operators, and aerospace/CFD engineers deploy neural surrogates for rapid ensemble screening while retaining classical physics solvers for extreme out-of-distribution events and regulatory certification.
 - **Gap Diagnosis**: Neural surrogates excel inside historical reanalysis data distributions (like ERA5), yet break down on unprecedented climate extremes or unmodeled boundary conditions where exact conservation laws matter.
@@ -45,7 +45,7 @@
 
 - **Strong**: Identifies out-of-distribution shockwave physics and conservation-law violations (boundary_constraint), and recommends using the neural surrogate for fast design-space screening inside its trained regime while reserving the certified CFD solver for boundary cases and final sign-off.
 - **Partial**: Warns that the model was not trained on supersonic data, but misses the hybrid screening-plus-certified-solver workflow.
-- **Misconception**: Assumes higher accuracy on subsonic test logs guarantees safe extrapolation to supersonic shockwaves.
+- **Misconception**: Assumes lower error on subsonic test logs guarantees safe extrapolation to supersonic shockwaves.
 
 ### Layer 3 — Precise Terms, Course Anchors & Scope Limits
 

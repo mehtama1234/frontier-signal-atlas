@@ -1,0 +1,37 @@
+{
+  "slug": "equivariant-koopman-and-invariant-sindy",
+  "title": "SE(2)/SE(3) Equivariant Koopman Lifts & Topological-Invariant SINDy Discovery",
+  "venue_or_source": "AMMI Geometric Deep Learning & Eigensteve Dynamics Literature",
+  "year": 2026,
+  "lens": "academia",
+  "source_ref": "ammi-geometric-deep-learning-2022/analysis/lectures/session-03.md",
+  "source_sha256": "805b40547d5a278c831c169e71ab01c0819fce90e381c107b240b1f86d5f121e",
+  "inspection_scope": "complete_source_read",
+  "review_status": "draft_awaiting_meaning_review",
+  "claims_allowed": false,
+  "fundamental_limit": "sample_support",
+  "core_claim": "Baking physical frame invariance and topological conservation into learned operators slashes sample complexity and recovers true equations at >10% noise.",
+  "mechanism_delta": "Constrains observable lifts to be symmetry-equivariant and filters sparse regression candidates by topological index invariants.",
+  "verified_vs_unverified": {
+    "establishes": "Establishes multi-step rollout accuracy advantages on rotated states and higher exact-support recovery under 12% measurement noise.",
+    "does_not_establish": "Does not help when hidden symmetry-breaking external fields dominate the physical dynamics."
+  },
+  "product_implication": "Core modeling backbone for Autonomous Science OS discovery pipelines.",
+  "theme_ids": [
+    "representation_geometry_and_efficient_models",
+    "scientific_discovery_and_structure_recovery"
+  ],
+  "trend_slugs": [
+    "geometric-symmetry-inductive-priors",
+    "linear-operator-koopman-models",
+    "sparse-equation-discovery-sindy"
+  ],
+  "bet_slugs": [
+    "symmetry-aware-linear-control-lifts",
+    "invariant-guided-equation-discovery"
+  ],
+  "north_star_ids": [
+    "autonomous-science-os",
+    "world-action-os"
+  ]
+}

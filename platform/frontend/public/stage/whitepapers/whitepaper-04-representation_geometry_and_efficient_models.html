@@ -1,0 +1,190 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Representation, Geometry, and Efficient Sequence/Field Models — Frontier Signal Atlas Whitepaper</title>
+  <meta name="description" content="A Zero-Background, First-Principles Executive Whitepaper (Stage Edition)" />
+  <meta property="og:type" content="article" />
+  <meta property="og:title" content="Representation, Geometry, and Efficient Sequence/Field Models" />
+  <meta property="og:description" content="A Zero-Background, First-Principles Executive Whitepaper (Stage Edition)" />
+  <meta property="og:site_name" content="Frontier Signal Atlas" />
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:title" content="Representation, Geometry, and Efficient Sequence/Field Models" />
+  <meta name="twitter:description" content="A Zero-Background, First-Principles Executive Whitepaper (Stage Edition)" />
+  <style>
+    :root {
+      --canvas: #0B1020;
+      --surface: #11182C;
+      --ink: #F8FAFC;
+      --body-ink: #E2E8F0;
+      --muted: #94A3B8;
+      --cyan: #0EA5E9;
+      --emerald: #10B981;
+      --amber: #F59E0B;
+      --border: rgba(148,163,184,0.22);
+    }
+    * { box-sizing: border-box; }
+    html { scroll-behavior: smooth; }
+    body {
+      margin: 0;
+      background: var(--canvas);
+      color: var(--body-ink);
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Inter, Roboto, Helvetica, Arial, sans-serif;
+      line-height: 1.68;
+    }
+    .read-progress {
+      position: fixed; top: 0; left: 0; right: 0; height: 3px;
+      background: rgba(148,163,184,0.16); z-index: 40;
+    }
+    .read-progress-bar {
+      height: 100%; width: 0%;
+      background: linear-gradient(90deg, var(--cyan), var(--emerald));
+    }
+    .hero {
+      border-bottom: 1px solid var(--border);
+      background: radial-gradient(circle at 86% 18%, rgba(14,165,233,0.18), transparent 45%), var(--surface);
+      padding: 40px 24px 32px;
+    }
+    .hero-inner { max-width: 1120px; margin: 0 auto; }
+    .brand-row {
+      display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: 12px;
+      margin-bottom: 18px;
+    }
+    .brand {
+      display: flex; align-items: center; gap: 10px;
+      font-size: 11px; font-weight: 700; letter-spacing: 0.12em; color: var(--cyan); text-transform: uppercase;
+    }
+    .hero-actions { display: flex; gap: 8px; flex-wrap: wrap; align-items: center; }
+    .gate-badge {
+      font-family: ui-monospace, monospace; font-size: 11px; padding: 4px 10px; border-radius: 999px;
+      background: rgba(245,158,11,0.14); border: 1px solid rgba(245,158,11,0.45); color: #FCD34D;
+    }
+    .print-btn {
+      background: var(--cyan); color: #04131E; border: none; border-radius: 8px;
+      padding: 6px 13px; font-size: 12px; font-weight: 700; cursor: pointer;
+    }
+    .hero h1 {
+      margin: 0 0 8px; font-size: clamp(28px, 3.6vw, 44px); line-height: 1.12; color: var(--ink);
+      letter-spacing: -0.02em;
+    }
+    .hero-sub { margin: 0 0 14px; font-size: 17px; color: #BAE6FD; }
+    .hero-meta {
+      display: flex; flex-wrap: wrap; gap: 16px;
+      font-family: ui-monospace, monospace; font-size: 12px; color: var(--muted);
+    }
+    .layout {
+      max-width: 1120px; margin: 0 auto; padding: 32px 24px 72px;
+      display: grid; grid-template-columns: 240px minmax(0, 1fr); gap: 36px; align-items: start;
+    }
+    .toc {
+      position: sticky; top: 24px;
+      background: var(--surface); border: 1px solid var(--border); border-radius: 12px; padding: 16px;
+    }
+    .toc-title {
+      font-size: 11px; text-transform: uppercase; letter-spacing: 0.1em; color: var(--cyan);
+      font-weight: 700; margin: 0 0 10px;
+    }
+    .toc ul { list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; gap: 8px; }
+    .toc a { color: var(--muted); text-decoration: none; font-size: 13px; line-height: 1.35; display: block; }
+    .toc a:hover { color: var(--ink); }
+    .content { min-width: 0; display: flex; flex-direction: column; gap: 28px; }
+    .wp-section {
+      background: var(--surface); border: 1px solid var(--border); border-radius: 12px; padding: 24px 28px;
+    }
+    .sec-head-row {
+      display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 10px;
+      border-bottom: 1px solid var(--border); padding-bottom: 10px; margin-bottom: 14px;
+    }
+    .wp-section h2 { margin: 0; font-size: 22px; color: var(--ink); }
+    .wp-sub { margin-top: 18px; padding-top: 14px; border-top: 1px dashed var(--border); }
+    .wp-sub h3 { margin: 0 0 10px; font-size: 17px; color: #7DD3FC; }
+    .sec-pills { display: flex; gap: 6px; }
+    .pill {
+      font-size: 11px; font-weight: 700; padding: 2px 8px; border-radius: 999px;
+      font-family: ui-monospace, monospace;
+    }
+    .pill-cyan { background: rgba(14,165,233,0.16); color: #7DD3FC; border: 1px solid rgba(14,165,233,0.4); }
+    .pill-emerald { background: rgba(16,185,129,0.16); color: #6EE7B7; border: 1px solid rgba(16,185,129,0.4); }
+    .sd-list, .sd-olist { padding-left: 22px; margin: 10px 0; }
+    .sd-list li, .sd-olist li { margin-bottom: 8px; }
+    .sd-quote {
+      margin: 12px 0; padding: 12px 16px; border-left: 3px solid var(--cyan);
+      background: rgba(14,165,233,0.08); border-radius: 0 8px 8px 0;
+    }
+    .sd-table-wrap { overflow-x: auto; margin: 14px 0; }
+    .sd-table { width: 100%; border-collapse: collapse; font-size: 14px; }
+    .sd-table th, .sd-table td { padding: 8px 10px; border-bottom: 1px solid var(--border); text-align: left; }
+    .sd-table th { color: var(--cyan); font-size: 11px; text-transform: uppercase; letter-spacing: 0.06em; }
+    code {
+      font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+      font-size: 0.88em; background: rgba(14,165,233,0.12);
+      border: 1px solid rgba(14,165,233,0.25); padding: 1px 5px; border-radius: 4px; color: #7DD3FC;
+    }
+    .pin-list { list-style: none; padding: 0; margin: 0; display: flex; flex-direction: column; gap: 6px; }
+    @media (max-width: 840px) {
+      .layout { grid-template-columns: 1fr; }
+      .toc { position: static; }
+    }
+    @media print {
+      @page { size: Letter portrait; margin: 0.55in; }
+      body { background: #FFFFFF; color: #0F172A; font-size: 11pt; }
+      .read-progress, .toc, .print-btn { display: none !important; }
+      .hero { background: #F8FAFC; color: #0F172A; border-bottom: 2px solid #0B1020; padding: 16px 0; }
+      .hero h1 { color: #0B1020; }
+      .hero-sub { color: #334155; }
+      .layout { display: block; padding: 16px 0; }
+      .wp-section { background: #FFFFFF; border: 1px solid #CBD5E1; break-inside: avoid-page; margin-bottom: 14px; }
+      .wp-section h2, .wp-sub h3 { color: #0B1020; }
+      code { background: #F1F5F9; color: #0F172A; border-color: #CBD5E1; }
+    }
+  </style>
+</head>
+<body>
+  <div class="read-progress"><div class="read-progress-bar" id="readBar"></div></div>
+  <header class="hero">
+    <div class="hero-inner">
+      <div class="brand-row">
+        <div class="brand"><svg width="26" height="26" viewBox="0 0 28 28" fill="none" aria-hidden="true"><polygon points="14,2 25,8.5 25,19.5 14,26 3,19.5 3,8.5" stroke="#0EA5E9" stroke-width="1.6" fill="#0F172A"/><polygon points="14,6 21,10 14,14 7,10" fill="#0EA5E9" fill-opacity="0.35"/><polygon points="7,10 14,14 14,22 7,18" fill="#10B981" fill-opacity="0.28"/><polygon points="21,10 14,14 14,22 21,18" fill="#0EA5E9" fill-opacity="0.18"/></svg><span>FRONTIER SIGNAL ATLAS · STAGE WHITEPAPER</span></div>
+        <div class="hero-actions">
+          <span class="gate-badge">claims_allowed: false · draft_awaiting_meaning_review</span>
+          <button type="button" class="print-btn" onclick="window.print()">Print / Save PDF</button>
+        </div>
+      </div>
+      <h1>Representation, Geometry, and Efficient Sequence/Field Models</h1>
+      <p class="hero-sub">A Zero-Background, First-Principles Executive Whitepaper (Stage Edition)</p>
+      <div class="hero-meta">
+        <span>Source: docs/stage/whitepaper-04-representation_geometry_and_efficient_models.md</span>
+        <span>Words: 1362</span>
+        <span>Primary Limit: waiting_or_movement</span>
+        <span>SHA-256 Pins: 3</span>
+      </div>
+    </div>
+  </header>
+  <div class="layout">
+    <aside class="toc" aria-label="Table of contents">
+      <div class="toc-title">Chapters</div>
+      <ul><li><a href="#1-start-from-zero">1. Start From Zero</a></li><li><a href="#2-deep-first-principles-analysis">2. Deep First-Principles Analysis</a></li><li><a href="#3-next-3-5-year-horizon-where-the-field-is-headed">3. Next 3–5 Year Horizon: Where the Field Is Headed</a></li><li><a href="#4-commercial-product-opportunities">4. Commercial &amp; Product Opportunities</a></li><li><a href="#5-what-this-whitepaper-does-not-show">5. What This Whitepaper Does Not Show</a></li><li><a href="#evidence-pins">SHA-256 Evidence Pins</a></li></ul>
+    </aside>
+    <main class="content">
+      <section class="wp-section" id="1-start-from-zero">  <div class="sec-head-row"><h2>1. Start From Zero</h2><div class="sec-pills"></div></div>  <p>Before an AI program computes any answer, it turns sentences, 3D molecules, graphs, or sensor streams into organized lists of numbers. That numerical layout is called a <strong>representation</strong>.</p>
+<p>How engineers arrange those numbers controls two outcomes. It sets how many bytes cross chip wires per answer and how many examples the program needs to learn.</p>
+<p>Bad layouts cause two opposite failures. Saving <code>100 KB</code> per past word forces a chip to haul <code>10 GB</code> across slow wires for every new word in a <code>100,000</code>-word file. Ignoring 3D rotation forces a program to re-learn <code>1</code> molecule across <code>1,000</code> separate angles.</p>
+<p>Three hard walls govern number layouts across modern AI:</p>
+<ol class="sd-olist"><li><strong>Memory movement:</strong> Letting every word inspect every earlier word multiplies the saved tables crossing slow chip wires.</li><li><strong>Orientation sparsity:</strong> 3D shapes and graphs have too many angles and atom orderings to learn from raw copies alone.</li><li><strong>Finite truncation:</strong> Straightening a curving physical rule into a flat table requires a finite cutoff that leaks error over time.</li></ol>  </section><section class="wp-section" id="2-deep-first-principles-analysis">  <div class="sec-head-row"><h2>2. Deep First-Principles Analysis</h2><div class="sec-pills"></div></div>    <div class="wp-sub" id="2-1-long-context-attention-hardware-memory-movement-walls">  <h3>2.1 Long-Context Attention &amp; Hardware Memory-Movement Walls</h3>  <ul class="sd-list"><li><strong>Why It Is a Problem:</strong> Older text programs read one word at a time into a fixed summary and forgot early facts. Transformers fix fading memory by letting every word read every earlier word directly, yet long documents slow down serving sharply.</li><li><strong>What Physically Changes &amp; Why It Works:</strong> Each past word saves a lookup entry in memory—say <code>100 KB</code> per word. At <code>1,000</code> words, writing <code>1</code> new word reads <code>100 MB</code> across chip wires. At <code>100,000</code> words, writing <code>1</code> new word reads <code>10 GB</code>—<code>100x</code> more wire traffic. Modern systems tile calculations inside small fast on-chip memory and share lookup entries across groups, cutting slow memory trips so calculators stay busy.</li><li><strong>Hard Limit:</strong> <strong>Waiting or Movement (<code>waiting_or_movement</code>).</strong> Once saved history outgrows fast local chip memory, every new word hauls the full history across slow wires. Calculators sit idle waiting for bytes to arrive.</li><li><strong>What Proves It Wrong:</strong> Suppose doubling document length leaves per-word writing time flat while chip math use stays near peak. Then history wire movement is no longer the binding wall.</li><li><strong>Evidence Pin:</strong> <code>stanford-course-concepts-research</code> — <code>analysis/lectures/cme295-01.md</code> | SHA-256: <code>715a9984f5decbb8c64dc4384d484aad26edb825f5707fa9be5b11fe9c9e3b5c</code></li></ul></div><div class="wp-sub" id="2-2-symmetry-preserving-geometric-priors-for-molecules-graphs-3d-fields">  <h3>2.2 Symmetry-Preserving &amp; Geometric Priors for Molecules, Graphs &amp; 3D Fields</h3>  <ul class="sd-list"><li><strong>Why It Is a Problem:</strong> A 3D molecule&#x27;s coordinate numbers change every time you rotate it or renumber its atoms. Teaching an unconstrained program <code>1,000</code> rotated poses and millions of atom orderings demands far more labeled data than exists.</li><li><strong>What Physically Changes &amp; Why It Works:</strong> Geometric networks constrain every inner layer so rotating the input shape by <code>90</code> degrees rotates the inner numbers by <code>90</code> degrees automatically. The final layer then outputs one angle-independent answer, such as molecule energy. Blocking rules that break 3D symmetry lets <code>1</code> labeled molecule teach all <code>1,000</code> angles at once while preserving relative atom positions.</li><li><strong>Hard Limit:</strong> <strong>Sample Support (<code>sample_support</code>).</strong> Without built-in symmetry sharing, even large 3D datasets leave most angles unsupported. Yet custom symmetry math often runs slower on standard matrix chips than plain networks. Full angle-blindness also breaks tasks where orientation matters, such as telling <code>b</code> from <code>q</code>.</li><li><strong>What Proves It Wrong:</strong> Suppose an unconstrained network trained with random pose copies matches a symmetry-locked network on the same small labeled set. Then hard symmetry rules are not easing the sample-support wall.</li><li><strong>Evidence Pin:</strong> <code>ammi-geometric-deep-learning-2022</code> — <code>analysis/lectures/session-03.md</code> | SHA-256: <code>805b40547d5a278c831c169e71ab01c0819fce90e381c107b240b1f86d5f121e</code></li></ul></div><div class="wp-sub" id="2-3-operator-lifting-state-space-linearization-of-nonlinear-systems">  <h3>2.3 Operator Lifting &amp; State-Space Linearization of Nonlinear Systems</h3>  <ul class="sd-list"><li><strong>Why It Is a Problem:</strong> Fluid flows, robots, and chemical reactions follow curving rules, such as <code>x_next = 0.5 * x + x^2</code>. Straight-line guesses work only near <code>1</code> starting point and break once the state moves away.</li><li><strong>What Physically Changes &amp; Why It Works:</strong> Koopman lifting expands raw state <code>x</code> into a richer list such as <code>[x, x^2, x^3]</code>. It then fits <code>1</code> fixed multiplication table on that lifted list. Because <code>x^2</code> now sits explicitly in the list, the next-step rule becomes flat addition and multiplication across a wide operating region.</li><li><strong>Hard Limit:</strong> <strong>Boundary Constraint (<code>boundary_constraint</code>).</strong> Exact flat closure requires an infinite list of derived numbers. Real computers must stop at a finite cutoff (like <code>x^3</code>), omitting <code>x^4</code> and higher terms. Missing terms leak error or blow-ups into multi-step rollouts, especially when mass or friction shifts.</li><li><strong>What Proves It Wrong:</strong> Suppose expanding the lifted list fails to cut multi-step rollout error or blows up outside the training path. Then the finite list does not close under the physics.</li><li><strong>Evidence Pin:</strong> <code>eigensteve-concepts-research</code> — <code>analysis/deep/koopman-operator.json</code> | SHA-256: <code>cc62eb7ebcab8ab18919d8955397e2e8d3848fcbdb8879c2a590ce486e889936</code></li></ul></div></section><section class="wp-section" id="3-next-3-5-year-horizon-where-the-field-is-headed">  <div class="sec-head-row"><h2>3. Next 3–5 Year Horizon: Where the Field Is Headed</h2><div class="sec-pills"><span class="pill pill-cyan">3–5 Yr Horizon</span></div></div>  <p>Over the next three to five years, number layouts will be co-designed with both chip memory wires and domain physics. Teams will stop treating representation as an afterthought.</p>
+<ul class="sd-list"><li><strong>Compressed Long-Document Memory:</strong> Shared lookup tables, on-chip tiling, and selective history dropping will shrink per-word wire trips far below <code>100 KB</code> per word on <code>100,000</code>-word files.</li><li><strong>Chip-Aligned 3D Symmetry Layers:</strong> Molecular and materials programs will map rotation-locked math onto standard matrix units so symmetry no longer runs slower than plain networks.</li><li><strong>Error-Bounded Lifted Controllers:</strong> Finite lifted tables (<code>[x, x^2, x^3]</code>) will pair with live drift monitors that reset or switch tables before omitted <code>x^4</code> terms cause rollout blow-ups.</li><li><strong>What Stalls:</strong> Exact all-to-all raw lookup over million-word streams on current memory wires, and fixed lifted tables when physical mass, friction, or load shifts abruptly.</li><li><strong>Measurable Test That Settles the Debate:</strong> Measure live per-word wait time at <code>100,000</code> words and molecular prediction error on <code>100</code> labeled 3D shapes across unseen rotations.</li></ul>  </section><section class="wp-section" id="4-commercial-product-opportunities">  <div class="sec-head-row"><h2>4. Commercial &amp; Product Opportunities</h2><div class="sec-pills"><span class="pill pill-emerald">Commercial</span></div></div>  <p>Better number layouts attack two of the largest real-world bills in AI: long-document chip wire costs and physical wet-lab testing costs.</p>
+<ul class="sd-list"><li><strong>Who Pays:</strong> Legal, code-search, and medical-record platforms scanning <code>100,000</code>-word files, pharma and battery labs modeling 3D molecules, and aerospace or power-grid control teams.</li><li><strong>Unit Economics in Plain Numbers:</strong> Suppose a biotech lab pays <code>$5,000</code> per wet-lab molecule assay across <code>1,000</code> candidate tests (<code>$5,000,000</code>). If a rotation-locked 3D model reaches the same screen rate in <code>200</code> tests (<code>5x</code> fewer), the lab saves <code>$4,000,000</code>. In text search, cutting lookup wire traffic <code>4x</code> on <code>100,000</code>-word documents lets <code>1</code> server handle <code>4x</code> as many concurrent readers.</li><li><strong>Where Durable Value Sits (Build vs. Buy, Open vs. Proprietary):</strong> Basic lookup formulas and math theorems are public. Durable moats sit in curated 3D experimental datasets, fast chip-specific implementations, and validated physical error bounds.</li><li><strong>Concrete Product Wedges:</strong></li></ul>
+<ol class="sd-olist"><li><strong>Compressed Long-Context Servers:</strong> Serving software that shares lookup tables and tiles on-chip memory for <code>100,000</code>-word enterprise documents.</li><li><strong>Low-Data 3D Molecular Screeners:</strong> Symmetry-locked chemistry models built for labs with hundreds—not millions—of wet-lab labels.</li><li><strong>Monitored Lifted Controllers:</strong> Fast flat-table controllers for turbines, grids, and fluid systems with live cutoff-error alarms.</li></ol>  </section><section class="wp-section" id="5-what-this-whitepaper-does-not-show">  <div class="sec-head-row"><h2>5. What This Whitepaper Does Not Show</h2><div class="sec-pills"></div></div>  <ol class="sd-olist"><li><strong>No Human-Approved Claims (<code>claims_allowed: false</code>):</strong> All three subtopics remain in <code>draft_awaiting_meaning_review</code> status until an independent human reviewer verifies meaning and boundaries.</li><li><strong>No Hardware-Specific Throughput Guarantees:</strong> Exact speedups from lookup compression or symmetry layers depend on specific chip memory layouts and code not benchmarked live here.</li><li><strong>Pinned Anchor Repositories Only:</strong> All evidence traces strictly to <code>stanford-course-concepts-research</code>, <code>ammi-geometric-deep-learning-2022</code>, and <code>eigensteve-concepts-research</code>.</li></ol>  </section>
+      <section class="wp-section" id="evidence-pins">  <h2>SHA-256 Evidence Pin Ledger (3)</h2>  <ul class="pin-list"><li><code>715a9984f5decbb8c64dc4384d484aad26edb825f5707fa9be5b11fe9c9e3b5c</code></li><li><code>805b40547d5a278c831c169e71ab01c0819fce90e381c107b240b1f86d5f121e</code></li><li><code>cc62eb7ebcab8ab18919d8955397e2e8d3848fcbdb8879c2a590ce486e889936</code></li></ul></section>
+    </main>
+  </div>
+  <script>
+    window.addEventListener('scroll', () => {
+      const doc = document.documentElement;
+      const max = Math.max(1, doc.scrollHeight - doc.clientHeight);
+      const pct = Math.min(100, (doc.scrollTop / max) * 100);
+      document.getElementById('readBar').style.width = pct + '%';
+    }, { passive: true });
+  </script>
+</body>
+</html>

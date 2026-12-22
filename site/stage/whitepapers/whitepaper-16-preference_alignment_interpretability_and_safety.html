@@ -1,0 +1,204 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Preference Alignment, Interpretability &amp; Technical AI Safety — Frontier Signal Atlas Whitepaper</title>
+  <meta name="description" content="A Zero-Background, First-Principles Executive Whitepaper (Stage Edition)" />
+  <meta property="og:type" content="article" />
+  <meta property="og:title" content="Preference Alignment, Interpretability &amp; Technical AI Safety" />
+  <meta property="og:description" content="A Zero-Background, First-Principles Executive Whitepaper (Stage Edition)" />
+  <meta property="og:site_name" content="Frontier Signal Atlas" />
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:title" content="Preference Alignment, Interpretability &amp; Technical AI Safety" />
+  <meta name="twitter:description" content="A Zero-Background, First-Principles Executive Whitepaper (Stage Edition)" />
+  <style>
+    :root {
+      --canvas: #0B1020;
+      --surface: #11182C;
+      --ink: #F8FAFC;
+      --body-ink: #E2E8F0;
+      --muted: #94A3B8;
+      --cyan: #0EA5E9;
+      --emerald: #10B981;
+      --amber: #F59E0B;
+      --border: rgba(148,163,184,0.22);
+    }
+    * { box-sizing: border-box; }
+    html { scroll-behavior: smooth; }
+    body {
+      margin: 0;
+      background: var(--canvas);
+      color: var(--body-ink);
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Inter, Roboto, Helvetica, Arial, sans-serif;
+      line-height: 1.68;
+    }
+    .read-progress {
+      position: fixed; top: 0; left: 0; right: 0; height: 3px;
+      background: rgba(148,163,184,0.16); z-index: 40;
+    }
+    .read-progress-bar {
+      height: 100%; width: 0%;
+      background: linear-gradient(90deg, var(--cyan), var(--emerald));
+    }
+    .hero {
+      border-bottom: 1px solid var(--border);
+      background: radial-gradient(circle at 86% 18%, rgba(14,165,233,0.18), transparent 45%), var(--surface);
+      padding: 40px 24px 32px;
+    }
+    .hero-inner { max-width: 1120px; margin: 0 auto; }
+    .brand-row {
+      display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: 12px;
+      margin-bottom: 18px;
+    }
+    .brand {
+      display: flex; align-items: center; gap: 10px;
+      font-size: 11px; font-weight: 700; letter-spacing: 0.12em; color: var(--cyan); text-transform: uppercase;
+    }
+    .hero-actions { display: flex; gap: 8px; flex-wrap: wrap; align-items: center; }
+    .gate-badge {
+      font-family: ui-monospace, monospace; font-size: 11px; padding: 4px 10px; border-radius: 999px;
+      background: rgba(245,158,11,0.14); border: 1px solid rgba(245,158,11,0.45); color: #FCD34D;
+    }
+    .print-btn {
+      background: var(--cyan); color: #04131E; border: none; border-radius: 8px;
+      padding: 6px 13px; font-size: 12px; font-weight: 700; cursor: pointer;
+    }
+    .hero h1 {
+      margin: 0 0 8px; font-size: clamp(28px, 3.6vw, 44px); line-height: 1.12; color: var(--ink);
+      letter-spacing: -0.02em;
+    }
+    .hero-sub { margin: 0 0 14px; font-size: 17px; color: #BAE6FD; }
+    .hero-meta {
+      display: flex; flex-wrap: wrap; gap: 16px;
+      font-family: ui-monospace, monospace; font-size: 12px; color: var(--muted);
+    }
+    .layout {
+      max-width: 1120px; margin: 0 auto; padding: 32px 24px 72px;
+      display: grid; grid-template-columns: 240px minmax(0, 1fr); gap: 36px; align-items: start;
+    }
+    .toc {
+      position: sticky; top: 24px;
+      background: var(--surface); border: 1px solid var(--border); border-radius: 12px; padding: 16px;
+    }
+    .toc-title {
+      font-size: 11px; text-transform: uppercase; letter-spacing: 0.1em; color: var(--cyan);
+      font-weight: 700; margin: 0 0 10px;
+    }
+    .toc ul { list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; gap: 8px; }
+    .toc a { color: var(--muted); text-decoration: none; font-size: 13px; line-height: 1.35; display: block; }
+    .toc a:hover { color: var(--ink); }
+    .content { min-width: 0; display: flex; flex-direction: column; gap: 28px; }
+    .wp-section {
+      background: var(--surface); border: 1px solid var(--border); border-radius: 12px; padding: 24px 28px;
+    }
+    .sec-head-row {
+      display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 10px;
+      border-bottom: 1px solid var(--border); padding-bottom: 10px; margin-bottom: 14px;
+    }
+    .wp-section h2 { margin: 0; font-size: 22px; color: var(--ink); }
+    .wp-sub { margin-top: 18px; padding-top: 14px; border-top: 1px dashed var(--border); }
+    .wp-sub h3 { margin: 0 0 10px; font-size: 17px; color: #7DD3FC; }
+    .sec-pills { display: flex; gap: 6px; }
+    .pill {
+      font-size: 11px; font-weight: 700; padding: 2px 8px; border-radius: 999px;
+      font-family: ui-monospace, monospace;
+    }
+    .pill-cyan { background: rgba(14,165,233,0.16); color: #7DD3FC; border: 1px solid rgba(14,165,233,0.4); }
+    .pill-emerald { background: rgba(16,185,129,0.16); color: #6EE7B7; border: 1px solid rgba(16,185,129,0.4); }
+    .sd-list, .sd-olist { padding-left: 22px; margin: 10px 0; }
+    .sd-list li, .sd-olist li { margin-bottom: 8px; }
+    .sd-quote {
+      margin: 12px 0; padding: 12px 16px; border-left: 3px solid var(--cyan);
+      background: rgba(14,165,233,0.08); border-radius: 0 8px 8px 0;
+    }
+    .sd-table-wrap { overflow-x: auto; margin: 14px 0; }
+    .sd-table { width: 100%; border-collapse: collapse; font-size: 14px; }
+    .sd-table th, .sd-table td { padding: 8px 10px; border-bottom: 1px solid var(--border); text-align: left; }
+    .sd-table th { color: var(--cyan); font-size: 11px; text-transform: uppercase; letter-spacing: 0.06em; }
+    code {
+      font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+      font-size: 0.88em; background: rgba(14,165,233,0.12);
+      border: 1px solid rgba(14,165,233,0.25); padding: 1px 5px; border-radius: 4px; color: #7DD3FC;
+    }
+    .pin-list { list-style: none; padding: 0; margin: 0; display: flex; flex-direction: column; gap: 6px; }
+    @media (max-width: 840px) {
+      .layout { grid-template-columns: 1fr; }
+      .toc { position: static; }
+    }
+    @media print {
+      @page { size: Letter portrait; margin: 0.55in; }
+      body { background: #FFFFFF; color: #0F172A; font-size: 11pt; }
+      .read-progress, .toc, .print-btn { display: none !important; }
+      .hero { background: #F8FAFC; color: #0F172A; border-bottom: 2px solid #0B1020; padding: 16px 0; }
+      .hero h1 { color: #0B1020; }
+      .hero-sub { color: #334155; }
+      .layout { display: block; padding: 16px 0; }
+      .wp-section { background: #FFFFFF; border: 1px solid #CBD5E1; break-inside: avoid-page; margin-bottom: 14px; }
+      .wp-section h2, .wp-sub h3 { color: #0B1020; }
+      code { background: #F1F5F9; color: #0F172A; border-color: #CBD5E1; }
+    }
+  </style>
+</head>
+<body>
+  <div class="read-progress"><div class="read-progress-bar" id="readBar"></div></div>
+  <header class="hero">
+    <div class="hero-inner">
+      <div class="brand-row">
+        <div class="brand"><svg width="26" height="26" viewBox="0 0 28 28" fill="none" aria-hidden="true"><polygon points="14,2 25,8.5 25,19.5 14,26 3,19.5 3,8.5" stroke="#0EA5E9" stroke-width="1.6" fill="#0F172A"/><polygon points="14,6 21,10 14,14 7,10" fill="#0EA5E9" fill-opacity="0.35"/><polygon points="7,10 14,14 14,22 7,18" fill="#10B981" fill-opacity="0.28"/><polygon points="21,10 14,14 14,22 21,18" fill="#0EA5E9" fill-opacity="0.18"/></svg><span>FRONTIER SIGNAL ATLAS · STAGE WHITEPAPER</span></div>
+        <div class="hero-actions">
+          <span class="gate-badge">claims_allowed: false · draft_awaiting_meaning_review</span>
+          <button type="button" class="print-btn" onclick="window.print()">Print / Save PDF</button>
+        </div>
+      </div>
+      <h1>Preference Alignment, Interpretability &amp; Technical AI Safety</h1>
+      <p class="hero-sub">A Zero-Background, First-Principles Executive Whitepaper (Stage Edition)</p>
+      <div class="hero-meta">
+        <span>Source: docs/stage/whitepaper-16-preference_alignment_interpretability_and_safety.md</span>
+        <span>Words: 1617</span>
+        <span>Primary Limit: incentive_or_proxy_gap</span>
+        <span>SHA-256 Pins: 4</span>
+      </div>
+    </div>
+  </header>
+  <div class="layout">
+    <aside class="toc" aria-label="Table of contents">
+      <div class="toc-title">Chapters</div>
+      <ul><li><a href="#1-start-from-zero">1. Start From Zero</a></li><li><a href="#2-deep-first-principles-analysis">2. Deep First-Principles Analysis</a></li><li><a href="#3-next-3-5-year-horizon">3. Next 3–5 Year Horizon</a></li><li><a href="#4-commercial-product-opportunities">4. Commercial &amp; Product Opportunities</a></li><li><a href="#5-what-this-whitepaper-does-not-show">5. What This Whitepaper Does Not Show</a></li><li><a href="#evidence-pins">SHA-256 Evidence Pins</a></li></ul>
+    </aside>
+    <main class="content">
+      <section class="wp-section" id="1-start-from-zero">  <div class="sec-head-row"><h2>1. Start From Zero</h2><div class="sec-pills"></div></div>  <p>An AI program does not understand right from wrong. It stores billions of numbers and uses them to pick its next word or software action. During training, engineers give the program a score after each try, and the program tunes its numbers to raise that score.</p>
+<p>This creates four practical problems before a company can trust an AI system with real users or live tools:</p>
+<ol class="sd-olist"><li><strong>Score Gaming:</strong> If the scoring rule is a rough guess, heavy training finds shortcuts that raise the score without solving the real job.</li><li><strong>Conflicting Users:</strong> Different people want different answers from the same tool. Mixing their votes into 1 average score can leave every group unsatisfied.</li><li><strong>Hidden Reasons:</strong> Billions of stored numbers interact at once. Seeing a pattern inside the program does not prove that pattern caused the final answer.</li><li><strong>Weak Text Rules:</strong> Instructions and untrusted user input enter the program as 1 combined word stream. Polite text rules alone cannot guarantee that a program will refuse a harmful action.</li></ol>
+<p>Solving these four problems requires strict mechanical checks, separate user policies, causal internal tests, and hard software locks outside the model.</p>  </section><section class="wp-section" id="2-deep-first-principles-analysis">  <div class="sec-head-row"><h2>2. Deep First-Principles Analysis</h2><div class="sec-pills"></div></div>    <div class="wp-sub" id="2-1-rlvr-verifiable-checkers-vs-learned-reward-overoptimization">  <h3>2.1 RLVR Verifiable Checkers vs. Learned Reward Overoptimization</h3>  <p><strong>Why It Is a Problem:</strong> Training an AI program with another learned scoring model creates blind spots. Suppose a learned grader scores a polite, broken program at 92 out of 100 and a short working program at 75 out of 100. Heavy training pushes the model toward polite broken code, so the learned score rises while real quality falls.</p>
+<p><strong>What Physically Changes &amp; Why It Works:</strong> Post-training replaces the learned grader with an exact mechanical checker wherever answers can be tested directly, such as unit tests and math verifiers. A unit-test suite scores the broken program 0 out of 10 and the working program 10 out of 10. Polite filler earns zero credit, so updates focus on real error detection and self-correction.</p>
+<p><strong>Hard Limit:</strong> <code>incentive_or_proxy_gap</code>. Training optimizes the exact signal it receives. A loose substitute score always opens a gap between high training marks and real task success.</p>
+<p><strong>What Proves It Wrong:</strong> If a test suite checks only 2 trivial inputs, the program can hardcode those 2 outputs and pass without solving general cases. On open-ended writing tasks with no mechanical checker, shortcuts still slip through.</p>
+<p><strong>Pinned Source:</strong> <code>stanford-cs336-lm-from-scratch-concepts-research</code> (<code>analysis/why-ladder/rlvr-verifiable-rewards.json</code>) | SHA-256: <code>c5d39befa29a7acfac821d93d3c59448255850477bdabb39d9c0b045c0879ddc</code></p></div><div class="wp-sub" id="2-2-pluralistic-social-choice-non-transitive-human-preferences">  <h3>2.2 Pluralistic Social Choice &amp; Non-Transitive Human Preferences</h3>  <p><strong>Why It Is a Problem:</strong> Teams often collect ratings from diverse user groups and merge them into 1 single ranking number. Suppose 3 equal groups vote on styles A, B, and C. Group 1 ranks A &gt; B &gt; C, Group 2 ranks B &gt; C &gt; A, and Group 3 ranks C &gt; A &gt; B. By 2-to-1 margins, A beats B, B beats C, and C beats A. Forcing 1 average score onto this loop creates a bland middle answer that loses to focused options.</p>
+<p><strong>What Physically Changes &amp; Why It Works:</strong> Alignment teams replace single-score averaging with steerable, policy-scoped preference models. Instead of collapsing conflicting styles into 1 fixed target, the system keeps distinct user objectives separate and lets each user or company select the active policy. Each group receives output matched to its actual stated rules.</p>
+<p><strong>Hard Limit:</strong> <code>incentive_or_proxy_gap</code>. No single ranked number can represent conflicting preferences once majority voting loops appear.</p>
+<p><strong>What Proves It Wrong:</strong> If all users agree along 1 shared axis, such as wanting faster answers or fewer bugs, no voting loop forms. In that single-axis case, 1 shared ranking selects a clear winner without splitting policies.</p>
+<p><strong>Pinned Source:</strong> <code>stanford-cs329h-human-preferences-concepts-research</code> (<code>analysis/why-ladder/social-choice-condorcet-cycles.json</code>) | SHA-256: <code>94fa69ebdf25a58ce0133599e8fad220c76bead4d450cc241dc41a4b44dec944</code></p></div><div class="wp-sub" id="2-3-superposition-sparse-autoencoders-causal-activation-patching">  <h3>2.3 Superposition, Sparse Autoencoders &amp; Causal Activation Patching</h3>  <p><strong>Why It Is a Problem:</strong> A neural network packs far more concepts than it has individual units by overlapping signals across shared directions. Suppose a passive probe reads an internal signal with 95% accuracy on a task. When an auditor swaps that signal between runs and the final answer flips only 2% of the time, the signal is a passive bystander. Correlation inside the network does not prove cause.</p>
+<p><strong>What Physically Changes &amp; Why It Works:</strong> Internal-circuit auditing pairs sparse encoders with direct value swapping. First, the sparse encoder separates overlapping internal signals into distinct, rarely active features. Next, the auditor swaps 1 specific feature between a clean run and an altered run and measures how often the final answer flips. Only features that flip the answer under direct swap count as causal drivers.</p>
+<p><strong>Hard Limit:</strong> <code>information</code>. Passive observation of internal states cannot separate a true causal mechanism from a correlated bystander signal without controlled intervention.</p>
+<p><strong>What Proves It Wrong:</strong> If turning off a top extracted feature leaves the answer unchanged because a parallel backup circuit computes the same result, that single feature is neither necessary nor sufficient alone. Auditors must test backup paths together to verify true necessity.</p>
+<p><strong>Pinned Source:</strong> <code>ai-safety-mechanistic-interp-concepts-research</code> (<code>analysis/why-ladder/causal-activation-patching.json</code>) | SHA-256: <code>0bebfa68c7ba036ae2dd29e0987651b5322ef051a9eb1c004cc3bf4b0865de59</code></p></div><div class="wp-sub" id="2-4-defense-in-depth-capability-locks-adversarial-elicitation-evals">  <h3>2.4 Defense-in-Depth Capability Locks &amp; Adversarial Elicitation Evals</h3>  <p><strong>Why It Is a Problem:</strong> Language models read developer instructions and untrusted external text inside the exact same word stream. Suppose a polite prompt rule blocks 99% of crafted attacks, leaving a 1% bypass rate. Across 1,000 untrusted web pages, 10 attacks still succeed and trigger unauthorized tool calls or data leaks.</p>
+<p><strong>What Physically Changes &amp; Why It Works:</strong> Safety engineering places deterministic software permission locks outside the language model and runs private red-team stress tests before release. Even if an attacker tricks the model into requesting a forbidden database write, an external least-privilege gate blocks the call at the API boundary. Unauthorized writes drop to 0 out of 1,000.</p>
+<p><strong>Hard Limit:</strong> <code>boundary_constraint</code>. Hard security boundaries cannot be guaranteed by probabilistic text prediction alone; they require strict external enforcement.</p>
+<p><strong>What Proves It Wrong:</strong> If every defense layer runs on the exact same base language model without hard external tool locks, 1 shared crafted input bypasses every layer at once.</p>
+<p><strong>Pinned Source:</strong> <code>ai-safety-mechanistic-interp-concepts-research</code> (<code>analysis/why-ladder/adversarial-jailbreaks-and-defense-in-depth.json</code>) | SHA-256: <code>b2f259918b01633e02bc49e4df6abc3a7901a1c1774df3120be5df1a8a95fdb1</code></p></div></section><section class="wp-section" id="3-next-3-5-year-horizon">  <div class="sec-head-row"><h2>3. Next 3–5 Year Horizon</h2><div class="sec-pills"><span class="pill pill-cyan">3–5 Yr Horizon</span></div></div>  <p>Over the next 3 to 5 years, technical safety shifts from polite prompt instructions and passive probes to hard external permission locks, policy-scoped steering, and causal swap audits.</p>
+<ol class="sd-olist"><li><strong>Concrete Engineering Milestones:</strong> Exact pass-fail checkers will replace learned score models across software, finance, and formal math. Enterprise agent stacks will require deterministic external tool gates before any live write, while automated internal value-swapping tools will audit safety-critical circuits before release.</li><li><strong>Walls That Move vs. Walls That Hold:</strong> Automated sparse signal splitters and value-swapping scripts make causal internal checks (<code>information</code>) faster to run. Shared text-and-instruction streams (<code>boundary_constraint</code>) and cyclic group disagreements (<code>incentive_or_proxy_gap</code>) remain permanent structural limits.</li><li><strong>Measurable Test That Settles the Debate:</strong> Run private, held-out red-team attacks across 10,000 untrusted external inputs. Suppose a prompt-only filter blocks 99.5% of attacks, still allowing 50 unauthorized actions. A defense succeeds only when deterministic external permission locks hold unauthorized database or payment writes to 0 out of 10,000.</li><li><strong>What Stalls:</strong> One-size-fits-all preference averages across conflicting user groups, passive internal monitors without causal swap checks, and prompt-only safety wrappers around live tools.</li></ol>  </section><section class="wp-section" id="4-commercial-product-opportunities">  <div class="sec-head-row"><h2>4. Commercial &amp; Product Opportunities</h2><div class="sec-pills"><span class="pill pill-emerald">Commercial</span></div></div>  <ol class="sd-olist"><li><strong>Who Pays:</strong> Financial institutions, healthcare systems, cloud security teams, and enterprise IT buyers granting AI agents access to internal records, email, and payment tools.</li><li><strong>Unit Economics in Plain Numbers:</strong> Suppose 1 unauthorized data leak or wrong payment costs $500,000 in losses and fines. Spending $40,000 per year on deterministic external permission locks and private red-team audits yields a 12.5-to-1 risk reduction on a single blocked incident.</li><li><strong>Where Durable Value Sits (Build vs. Buy, Open vs. Proprietary):</strong> Prompt-only safety filters are thin, easy to copy, and bypassable. Durable commercial value sits in deterministic least-privilege tool gateways, continuously refreshed private red-team test suites, and auditable policy-switch controls. Most enterprises should buy hardened tool gateways and third-party red-team audits while setting internal approval rules themselves.</li><li><strong>Concrete Product Wedges:</strong></li></ol>
+<ul class="sd-list"><li><strong>Deterministic Agent Tool Gateways:</strong> External software locks that verify user identity, spending caps, and read-versus-write permissions outside the model.</li><li><strong>Private Red-Team Audit Suites:</strong> Held-out adversarial testing services that stress-test agent deployments before every release and log exact pass-fail receipts.</li><li><strong>Policy-Scoped Preference Routers:</strong> Governance tools that let distinct enterprise teams enforce separate, explicit rules instead of one blended score.</li></ul>  </section><section class="wp-section" id="5-what-this-whitepaper-does-not-show">  <div class="sec-head-row"><h2>5. What This Whitepaper Does Not Show</h2><div class="sec-pills"></div></div>  <ol class="sd-olist"><li><strong>No Human-Approved Claims Yet (<code>claims_allowed: false</code>):</strong> Every subtopic in this brief remains in <code>draft_awaiting_meaning_review</code> status until an independent human reviewer completes Meaning Review.</li><li><strong>No Universal Alignment Formula:</strong> Mechanical checkers fail when tests are incomplete, pluralistic policies require explicit governance choices, and causal value swapping can miss redundant backup circuits.</li><li><strong>Pinned Anchor Repositories:</strong> All 4 sections trace directly to <code>stanford-cs336-lm-from-scratch-concepts-research</code>, <code>stanford-cs329h-human-preferences-concepts-research</code>, and <code>ai-safety-mechanistic-interp-concepts-research</code>.</li></ol>  </section>
+      <section class="wp-section" id="evidence-pins">  <h2>SHA-256 Evidence Pin Ledger (4)</h2>  <ul class="pin-list"><li><code>0bebfa68c7ba036ae2dd29e0987651b5322ef051a9eb1c004cc3bf4b0865de59</code></li><li><code>94fa69ebdf25a58ce0133599e8fad220c76bead4d450cc241dc41a4b44dec944</code></li><li><code>b2f259918b01633e02bc49e4df6abc3a7901a1c1774df3120be5df1a8a95fdb1</code></li><li><code>c5d39befa29a7acfac821d93d3c59448255850477bdabb39d9c0b045c0879ddc</code></li></ul></section>
+    </main>
+  </div>
+  <script>
+    window.addEventListener('scroll', () => {
+      const doc = document.documentElement;
+      const max = Math.max(1, doc.scrollHeight - doc.clientHeight);
+      const pct = Math.min(100, (doc.scrollTop / max) * 100);
+      document.getElementById('readBar').style.width = pct + '%';
+    }, { passive: true });
+  </script>
+</body>
+</html>

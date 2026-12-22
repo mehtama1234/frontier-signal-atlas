@@ -1,427 +1,236 @@
-"""Zero-Background 20-Field Dossiers, Cloud Workspace Sync, Community Clarity Flags & Enterprise Export API."""
+"""Community Review Portal API router (/api/v1/community)."""
 from __future__ import annotations
 
-from datetime import datetime, timezone
-from functools import lru_cache
-import json
-from pathlib import Path
-from typing import Literal
+import sqlite3
+from typing import Any, Literal
 from uuid import uuid4
 
-from fastapi import APIRouter, Depends, Header, HTTPException, Query, Request
-from pydantic import BaseModel, Field
-from sqlalchemy import select
-from sqlalchemy.orm import Session
+from fastapi import APIRouter, HTTPException, Query
+from pydantic import BaseModel, Field, field_validator
 
-from ..db.models import (
-    CommunityAnnotation,
-    CommunityClarityFlag,
-    CommunityWorkspaceItem,
-    ExportKitAudit,
+from ..db.enterprise_community_store import (
+    QUORUM_REQUIRED,
+    get_connection,
+    load_seeded_review_items,
+    utc_now_iso,
 )
-from ..db.session import ROOT, session
 
-router = APIRouter()
-
-ENTERPRISE_TIERS = [
-    {
-        "id": "community",
-        "name": "Community",
-        "priceMonthlyUsd": 0,
-        "summary": "All 20 plain-English field dossiers, 93 subtopic briefs, 7 interactive labs, and community clarity flags.",
-        "features": [
-            "All 20 zero-background field dossiers (problem, 5-Why, SOTA, 3-5 yr horizon, commercial map)",
-            "7 interactive zero-GPU browser calculators & 9,497 source-checked numbers",
-            "Public Clarity Flagging & claim-anchored community discussion",
-        ],
-    },
-    {
-        "id": "pro",
-        "name": "Researcher & Founder Pro",
-        "priceMonthlyUsd": 49,
-        "summary": "Unlimited print-ready PDF whitepapers, 16:9 presentation decks, cloud-synced study desk, and JSON API access.",
-        "features": [
-            "Print-ready PDF whitepapers & 16:9 speaker-scripted slide decks for all 20 fields",
-            "Cloud-synced workspace highlights, custom notes & multi-device role switcher",
-            "Weekly frontier change alerts when a 3-5 year milestone or verified number shifts",
-        ],
-    },
-    {
-        "id": "enterprise",
-        "name": "Enterprise & Investor Team",
-        "priceMonthlyUsd": 399,
-        "summary": "Shared multi-tenant workspaces, SSO/SAML, custom-branded client decks, audit logs, and dedicated sandboxed labs.",
-        "features": [
-            "Multi-tenant team workspaces with RBAC, OIDC/SAML SSO & immutable export audit logs",
-            "Custom-branded executive whitepapers, board packets & shareable client brief links",
-            "Private company/market data overlays & dedicated API rate-limit SLA",
-        ],
-    },
-]
+router = APIRouter(prefix="/community", tags=["community"])
 
 
-@lru_cache(maxsize=1)
-def _load_dossiers_payload() -> dict:
-    candidates = [
-        ROOT / "data" / "field-dossiers.json",
-        Path(__file__).resolve().parents[4] / "data" / "field-dossiers.json",
+class SubmitDisproofRequest(BaseModel):
+    topic_slug: str = Field(..., min_length=2, max_length=120)
+    title: str = Field(..., min_length=3, max_length=200)
+    claim_challenged: str = Field(..., min_length=5, max_length=1000)
+    disproof_observation: str = Field(..., min_length=5, max_length=2000)
+    source_url: str = Field(..., min_length=4, max_length=500)
+    source_sha256: str = Field(..., min_length=8, max_length=128)
+    submitted_by: str = Field(..., min_length=2, max_length=120)
+
+    @field_validator(
+        "topic_slug",
+        "title",
+        "claim_challenged",
+        "disproof_observation",
+        "source_url",
+        "source_sha256",
+        "submitted_by",
+    )
+    @classmethod
+    def _strip_non_empty(cls, value: str) -> str:
+        cleaned = value.strip()
+        if not cleaned:
+            raise ValueError("Field must not be empty")
+        return cleaned
+
+
+class ReviewVoteRequest(BaseModel):
+    reviewer_id: str = Field(..., min_length=2, max_length=120)
+    decision: Literal["accept", "revise", "reject"]
+    rationale: str = Field(..., min_length=3, max_length=1500)
+
+    @field_validator("reviewer_id", "rationale")
+    @classmethod
+    def _strip_non_empty(cls, value: str) -> str:
+        cleaned = value.strip()
+        if not cleaned:
+            raise ValueError("Field must not be empty")
+        return cleaned
+
+
+def _row_to_disproof(row: Any) -> dict[str, Any]:
+    return {
+        "disproof_id": row["disproof_id"],
+        "topic_slug": row["topic_slug"],
+        "title": row["title"],
+        "claim_challenged": row["claim_challenged"],
+        "disproof_observation": row["disproof_observation"],
+        "source_url": row["source_url"],
+        "source_sha256": row["source_sha256"],
+        "submitted_by": row["submitted_by"],
+        "status": row["status"],
+        "created_at": row["created_at"],
+    }
+
+
+def _collect_queue_items(conn: sqlite3.Connection) -> list[dict[str, Any]]:
+    seeded = load_seeded_review_items(limit=12)
+    disproof_rows = conn.execute(
+        "SELECT * FROM community_disproofs ORDER BY created_at DESC, disproof_id ASC"
+    ).fetchall()
+    disproof_items = [
+        {
+            "item_id": r["disproof_id"],
+            "item_type": "community_disproof",
+            "topic_slug": r["topic_slug"],
+            "title": r["title"],
+            "fundamental_limit": "community_evidence_pin",
+            "disproof_test": r["disproof_observation"],
+            "claim_challenged": r["claim_challenged"],
+            "source_repo": "community",
+            "source_path": r["source_url"],
+            "source_sha256": r["source_sha256"],
+            "submitted_by": r["submitted_by"],
+        }
+        for r in disproof_rows
     ]
-    for path in candidates:
-        if path.exists():
-            return json.loads(path.read_text(encoding="utf-8"))
-    return {"schemaVersion": 1, "totalFields": 0, "totalSubtopicsLinked": 0, "pillars": [], "fields": []}
+    all_items = disproof_items + seeded
 
+    vote_rows = conn.execute(
+        """
+        SELECT item_id, decision, rationale, created_at
+        FROM community_review_votes
+        ORDER BY created_at DESC
+        """
+    ).fetchall()
 
-def _actor_and_tenant(request: Request, x_tenant_id: str | None) -> tuple[str, str]:
-    actor = getattr(request.state, "reviewer_id", None) or "anonymous"
-    tenant = (x_tenant_id or "tenant:default").strip() or "tenant:default"
-    return actor, tenant
-
-
-class WorkspaceUpsertIn(BaseModel):
-    item_kind: Literal["field", "concept", "subtopic", "kit"] = "field"
-    target_id: str = Field(min_length=1, max_length=240)
-    note: str = Field(default="", max_length=4000)
-    role_lens: Literal["reader", "investor", "engineer"] = "reader"
-
-
-class ClarityFlagIn(BaseModel):
-    field_id: str = Field(min_length=1, max_length=160)
-    section_key: str = Field(min_length=1, max_length=80)
-    flagged_phrase: str = Field(min_length=1, max_length=240)
-    suggested_plain_wording: str = Field(default="", max_length=2000)
-
-
-class AnnotationIn(BaseModel):
-    field_id: str = Field(min_length=1, max_length=160)
-    anchor_key: str = Field(default="general", min_length=1, max_length=120)
-    kind: Literal["question", "evidence", "disproof", "commercial_note"] = "evidence"
-    body: str = Field(min_length=3, max_length=4000)
-    source_url: str | None = Field(default=None, max_length=500)
-
-
-class ExportAuditIn(BaseModel):
-    kit_kind: Literal["field_whitepaper", "field_deck", "master_whitepaper", "investor_deck", "keynote_deck"]
-    target_id: str = Field(min_length=1, max_length=160)
-    format: Literal["pdf", "html", "markdown", "json"] = "pdf"
-    branding_org: str | None = Field(default=None, max_length=200)
-
-
-@router.get("/dossiers")
-def list_field_dossiers(
-    pillar: str | None = Query(default=None),
-    wall: str | None = Query(default=None),
-    q: str | None = Query(default=None),
-) -> dict:
-    payload = _load_dossiers_payload()
-    fields = list(payload.get("fields") or [])
-    if pillar:
-        fields = [f for f in fields if f.get("pillar", "").lower() == pillar.strip().lower()]
-    if wall:
-        fields = [f for f in fields if f.get("primaryWall", "").lower() == wall.strip().lower()]
-    if q:
-        needle = q.strip().lower()
-        fields = [
-            f for f in fields
-            if needle in f.get("plainTitle", "").lower()
-            or needle in f.get("oneLinePromise", "").lower()
-            or needle in f.get("problemSolved", "").lower()
-            or needle in f.get("id", "").lower()
-        ]
-    return {
-        "schemaVersion": payload.get("schemaVersion", 1),
-        "totalFields": len(fields),
-        "totalCatalogFields": payload.get("totalFields", len(fields)),
-        "pillars": payload.get("pillars", []),
-        "fields": fields,
-    }
-
-
-@router.get("/dossiers/{field_key}")
-def get_field_dossier(field_key: str) -> dict:
-    payload = _load_dossiers_payload()
-    norm = field_key.strip().lower()
-    for field in payload.get("fields") or []:
-        if field.get("id", "").lower() == norm or field.get("slug", "").lower() == norm:
-            return field
-    raise HTTPException(status_code=404, detail=f"Field dossier not found: {field_key}")
-
-
-@router.get("/community/tiers")
-def list_enterprise_tiers() -> dict:
-    return {"tiers": ENTERPRISE_TIERS}
-
-
-@router.get("/community/workspace")
-def list_workspace_items(
-    request: Request,
-    x_tenant_id: str | None = Header(default=None, alias="X-Tenant-ID"),
-    db: Session = Depends(session),
-) -> dict:
-    actor, tenant = _actor_and_tenant(request, x_tenant_id)
-    rows = db.scalars(
-        select(CommunityWorkspaceItem)
-        .where(CommunityWorkspaceItem.tenant_id == tenant)
-        .order_by(CommunityWorkspaceItem.updated_at.desc())
-    ).all()
-    return {
-        "actor": actor,
-        "tenantId": tenant,
-        "items": [
+    tallies: dict[str, dict[str, int]] = {}
+    rationales: dict[str, list[dict[str, str]]] = {}
+    for v in vote_rows:
+        iid = v["item_id"]
+        if iid not in tallies:
+            tallies[iid] = {"accept": 0, "revise": 0, "reject": 0}
+            rationales[iid] = []
+        tallies[iid][v["decision"]] += 1
+        rationales[iid].append(
             {
-                "id": r.id,
-                "item_kind": r.item_kind,
-                "target_id": r.target_id,
-                "note": r.note,
-                "role_lens": r.role_lens,
-                "principal_id": r.principal_id,
-                "updated_at": r.updated_at.isoformat(),
+                "decision": v["decision"],
+                "rationale": v["rationale"],
+                "created_at": v["created_at"],
             }
-            for r in rows
-        ],
-    }
-
-
-@router.post("/community/workspace", status_code=201)
-def upsert_workspace_item(
-    body: WorkspaceUpsertIn,
-    request: Request,
-    x_tenant_id: str | None = Header(default=None, alias="X-Tenant-ID"),
-    db: Session = Depends(session),
-) -> dict:
-    actor, tenant = _actor_and_tenant(request, x_tenant_id)
-    now = datetime.now(timezone.utc)
-    existing = db.scalar(
-        select(CommunityWorkspaceItem).where(
-            CommunityWorkspaceItem.principal_id == actor,
-            CommunityWorkspaceItem.tenant_id == tenant,
-            CommunityWorkspaceItem.item_kind == body.item_kind,
-            CommunityWorkspaceItem.target_id == body.target_id,
         )
-    )
-    if existing:
-        existing.note = body.note
-        existing.role_lens = body.role_lens
-        existing.updated_at = now
-        row = existing
-    else:
-        row = CommunityWorkspaceItem(
-            id=str(uuid4()),
-            principal_id=actor,
-            tenant_id=tenant,
-            item_kind=body.item_kind,
-            target_id=body.target_id,
-            note=body.note,
-            role_lens=body.role_lens,
-            updated_at=now,
+
+    enriched: list[dict[str, Any]] = []
+    for item in all_items:
+        iid = item["item_id"]
+        votes = tallies.get(iid, {"accept": 0, "revise": 0, "reject": 0})
+        claims_allowed = bool(votes["accept"] >= QUORUM_REQUIRED and votes["reject"] == 0)
+        if claims_allowed:
+            review_status = "accepted"
+        elif votes["reject"] > 0:
+            review_status = "rejected"
+        else:
+            review_status = "draft_awaiting_meaning_review"
+        enriched.append(
+            {
+                **item,
+                "votes": votes,
+                "total_votes": votes["accept"] + votes["revise"] + votes["reject"],
+                "quorum_required": QUORUM_REQUIRED,
+                "claims_allowed": claims_allowed,
+                "review_status": review_status,
+                "recent_rationales": rationales.get(iid, [])[:5],
+            }
         )
-        db.add(row)
-    db.commit()
-    return {
-        "id": row.id,
-        "item_kind": row.item_kind,
-        "target_id": row.target_id,
-        "note": row.note,
-        "role_lens": row.role_lens,
-        "tenantId": tenant,
-        "updated_at": row.updated_at.isoformat(),
-    }
+    return enriched
 
 
-@router.delete("/community/workspace/{item_id}")
-def delete_workspace_item(
-    item_id: str,
-    request: Request,
-    x_tenant_id: str | None = Header(default=None, alias="X-Tenant-ID"),
-    db: Session = Depends(session),
-) -> dict:
-    _, tenant = _actor_and_tenant(request, x_tenant_id)
-    row = db.scalar(
-        select(CommunityWorkspaceItem).where(
-            CommunityWorkspaceItem.id == item_id,
-            CommunityWorkspaceItem.tenant_id == tenant,
+@router.post("/disproofs", status_code=201)
+def submit_disproof(body: SubmitDisproofRequest) -> dict[str, Any]:
+    disproof_id = f"disp_{uuid4().hex[:12]}"
+    created_at = utc_now_iso()
+    with get_connection() as conn:
+        conn.execute(
+            """
+            INSERT INTO community_disproofs
+                (disproof_id, topic_slug, title, claim_challenged, disproof_observation,
+                 source_url, source_sha256, submitted_by, status, created_at)
+            VALUES (?, ?, ?, ?, ?, ?, ?, ?, 'queued_for_review', ?)
+            """,
+            (
+                disproof_id,
+                body.topic_slug,
+                body.title,
+                body.claim_challenged,
+                body.disproof_observation,
+                body.source_url,
+                body.source_sha256,
+                body.submitted_by,
+                created_at,
+            ),
         )
-    )
-    if not row:
-        raise HTTPException(status_code=404, detail="Workspace item not found")
-    db.delete(row)
-    db.commit()
-    return {"deleted": item_id}
+        row = conn.execute(
+            "SELECT * FROM community_disproofs WHERE disproof_id = ?", (disproof_id,)
+        ).fetchone()
+        return _row_to_disproof(row)
 
 
-@router.get("/community/clarity-flags")
-def list_clarity_flags(
-    field_id: str | None = Query(default=None),
-    x_tenant_id: str | None = Header(default=None, alias="X-Tenant-ID"),
-    db: Session = Depends(session),
-) -> dict:
-    tenant = (x_tenant_id or "tenant:default").strip() or "tenant:default"
-    stmt = select(CommunityClarityFlag).where(CommunityClarityFlag.tenant_id == tenant)
-    if field_id:
-        stmt = stmt.where(CommunityClarityFlag.field_id == field_id)
-    rows = db.scalars(stmt.order_by(CommunityClarityFlag.created_at.desc())).all()
+@router.get("/disproofs")
+def list_disproofs(topic_slug: str | None = Query(default=None)) -> dict[str, Any]:
+    with get_connection() as conn:
+        if topic_slug and topic_slug.strip():
+            rows = conn.execute(
+                """
+                SELECT * FROM community_disproofs
+                WHERE topic_slug = ?
+                ORDER BY created_at DESC, disproof_id ASC
+                """,
+                (topic_slug.strip(),),
+            ).fetchall()
+        else:
+            rows = conn.execute(
+                "SELECT * FROM community_disproofs ORDER BY created_at DESC, disproof_id ASC"
+            ).fetchall()
+        items = [_row_to_disproof(r) for r in rows]
+    return {"disproofs": items, "count": len(items), "topic_slug": topic_slug}
+
+
+@router.get("/review-queue")
+def get_review_queue() -> dict[str, Any]:
+    with get_connection() as conn:
+        items = _collect_queue_items(conn)
     return {
-        "flags": [
-            {
-                "id": r.id,
-                "field_id": r.field_id,
-                "section_key": r.section_key,
-                "flagged_phrase": r.flagged_phrase,
-                "suggested_plain_wording": r.suggested_plain_wording,
-                "reporter_id": r.reporter_id,
-                "status": r.status,
-                "created_at": r.created_at.isoformat(),
-            }
-            for r in rows
-        ]
+        "items": items,
+        "count": len(items),
+        "quorum_required": QUORUM_REQUIRED,
     }
 
 
-@router.post("/community/clarity-flags", status_code=201)
-def create_clarity_flag(
-    body: ClarityFlagIn,
-    request: Request,
-    x_tenant_id: str | None = Header(default=None, alias="X-Tenant-ID"),
-    db: Session = Depends(session),
-) -> dict:
-    actor, tenant = _actor_and_tenant(request, x_tenant_id)
-    row = CommunityClarityFlag(
-        id=str(uuid4()),
-        field_id=body.field_id,
-        section_key=body.section_key,
-        flagged_phrase=body.flagged_phrase,
-        suggested_plain_wording=body.suggested_plain_wording,
-        reporter_id=actor,
-        tenant_id=tenant,
-        status="open",
-        created_at=datetime.now(timezone.utc),
-    )
-    db.add(row)
-    db.commit()
-    return {
-        "id": row.id,
-        "field_id": row.field_id,
-        "section_key": row.section_key,
-        "flagged_phrase": row.flagged_phrase,
-        "suggested_plain_wording": row.suggested_plain_wording,
-        "status": row.status,
-        "created_at": row.created_at.isoformat(),
-    }
+@router.post("/review-queue/{item_id}/vote")
+def vote_review_item(item_id: str, body: ReviewVoteRequest) -> dict[str, Any]:
+    vote_id = f"vote_{uuid4().hex[:12]}"
+    created_at = utc_now_iso()
 
+    with get_connection() as conn:
+        queue_items = _collect_queue_items(conn)
+        if not any(i["item_id"] == item_id for i in queue_items):
+            raise HTTPException(status_code=404, detail=f"Review queue item '{item_id}' not found")
 
-@router.get("/community/annotations")
-def list_annotations(
-    field_id: str | None = Query(default=None),
-    x_tenant_id: str | None = Header(default=None, alias="X-Tenant-ID"),
-    db: Session = Depends(session),
-) -> dict:
-    tenant = (x_tenant_id or "tenant:default").strip() or "tenant:default"
-    stmt = select(CommunityAnnotation).where(CommunityAnnotation.tenant_id == tenant)
-    if field_id:
-        stmt = stmt.where(CommunityAnnotation.field_id == field_id)
-    rows = db.scalars(stmt.order_by(CommunityAnnotation.created_at.desc())).all()
-    return {
-        "annotations": [
-            {
-                "id": r.id,
-                "field_id": r.field_id,
-                "anchor_key": r.anchor_key,
-                "kind": r.kind,
-                "body": r.body,
-                "source_url": r.source_url,
-                "author_id": r.author_id,
-                "created_at": r.created_at.isoformat(),
-            }
-            for r in rows
-        ]
-    }
+        try:
+            conn.execute(
+                """
+                INSERT INTO community_review_votes
+                    (vote_id, item_id, reviewer_id, decision, rationale, created_at)
+                VALUES (?, ?, ?, ?, ?, ?)
+                """,
+                (vote_id, item_id, body.reviewer_id, body.decision, body.rationale, created_at),
+            )
+        except sqlite3.IntegrityError as exc:
+            raise HTTPException(
+                status_code=409,
+                detail=f"Duplicate vote: reviewer '{body.reviewer_id}' has already voted on '{item_id}'",
+            ) from exc
 
-
-@router.post("/community/annotations", status_code=201)
-def create_annotation(
-    body: AnnotationIn,
-    request: Request,
-    x_tenant_id: str | None = Header(default=None, alias="X-Tenant-ID"),
-    db: Session = Depends(session),
-) -> dict:
-    actor, tenant = _actor_and_tenant(request, x_tenant_id)
-    row = CommunityAnnotation(
-        id=str(uuid4()),
-        field_id=body.field_id,
-        anchor_key=body.anchor_key,
-        kind=body.kind,
-        body=body.body,
-        source_url=body.source_url,
-        author_id=actor,
-        tenant_id=tenant,
-        created_at=datetime.now(timezone.utc),
-    )
-    db.add(row)
-    db.commit()
-    return {
-        "id": row.id,
-        "field_id": row.field_id,
-        "anchor_key": row.anchor_key,
-        "kind": row.kind,
-        "body": row.body,
-        "source_url": row.source_url,
-        "author_id": row.author_id,
-        "created_at": row.created_at.isoformat(),
-    }
-
-
-@router.get("/community/exports")
-def list_export_audits(
-    x_tenant_id: str | None = Header(default=None, alias="X-Tenant-ID"),
-    db: Session = Depends(session),
-) -> dict:
-    tenant = (x_tenant_id or "tenant:default").strip() or "tenant:default"
-    rows = db.scalars(
-        select(ExportKitAudit)
-        .where(ExportKitAudit.tenant_id == tenant)
-        .order_by(ExportKitAudit.created_at.desc())
-    ).all()
-    return {
-        "exports": [
-            {
-                "id": r.id,
-                "kit_kind": r.kit_kind,
-                "target_id": r.target_id,
-                "format": r.format,
-                "branding_org": r.branding_org,
-                "actor_id": r.actor_id,
-                "created_at": r.created_at.isoformat(),
-            }
-            for r in rows
-        ]
-    }
-
-
-@router.post("/community/exports", status_code=201)
-def log_export_audit(
-    body: ExportAuditIn,
-    request: Request,
-    x_tenant_id: str | None = Header(default=None, alias="X-Tenant-ID"),
-    db: Session = Depends(session),
-) -> dict:
-    actor, tenant = _actor_and_tenant(request, x_tenant_id)
-    row = ExportKitAudit(
-        id=str(uuid4()),
-        kit_kind=body.kit_kind,
-        target_id=body.target_id,
-        format=body.format,
-        branding_org=body.branding_org,
-        actor_id=actor,
-        tenant_id=tenant,
-        created_at=datetime.now(timezone.utc),
-    )
-    db.add(row)
-    db.commit()
-    return {
-        "id": row.id,
-        "kit_kind": row.kit_kind,
-        "target_id": row.target_id,
-        "format": row.format,
-        "branding_org": row.branding_org,
-        "created_at": row.created_at.isoformat(),
-    }
+        updated_items = _collect_queue_items(conn)
+        updated = next(i for i in updated_items if i["item_id"] == item_id)
+        return updated

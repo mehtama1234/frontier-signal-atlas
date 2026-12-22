@@ -27,6 +27,9 @@ def main() -> int:
         SITE / "digest.html",
         SITE / "course-bridge.html",
         SITE / "studio.html",
+        SITE / "os" / "index.html",
+        SITE / "os" / "fleet-catalog.json",
+        *[SITE / "s2s" / f for f in ("index.html", "how.html", "evidence.html", "app.html", "deck.html", "test.html", "404.html", "kit/data.js", "kit/trends.js")],
         *[SITE / "trends" / f"{s}.html" for s in expected_slugs],
     ]
     errors: list[str] = []
@@ -43,7 +46,7 @@ def main() -> int:
             for ref in re.findall(rf'{attr}="([^"]+)"', text):
                 if ref.startswith(("http://", "https://", "#", "mailto:")) or "${" in ref:
                     continue
-                target = (hf.parent / ref.split("#")[0]).resolve()
+                target = (hf.parent / ref.split("#")[0].split("?")[0]).resolve()
                 if not target.exists():
                     errors.append(f"broken internal {attr}='{ref}' in {hf.relative_to(SITE)}")
 

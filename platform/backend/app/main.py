@@ -9,14 +9,16 @@ from uuid import uuid4
 
 from fastapi import FastAPI, HTTPException, Request
 from fastapi.middleware.cors import CORSMiddleware
+from fastapi.middleware.gzip import GZipMiddleware
 from fastapi.responses import JSONResponse
 from sqlalchemy import select
 
+from .core.observability import record_request
 from .db.models import RepoSource
 from .db.migrations import upgrade_database
 from .db.seed_from_repos import seed_all
 from .db.session import ROOT, Session, engine
-from .routers import agents, atlas, blind_review, community, decisions, fabric, hardware_evidence, health, labs, local_kpis, operations, outcomes, platform_feedback, reviewer
+from .routers import agents, atlas, blind_review, community, decisions, dossiers_community, enterprise, fabric, hardware_evidence, health, labs, local_kpis, operations, outcomes, platform_feedback, prototypes, reviewer
 from .services.agent_jobs import (
     ensure_agent_job_coordinator_slots,
     quarantine_untracked_running_runs,
@@ -55,6 +57,7 @@ async def lifespan(app):
 
 
 app = FastAPI(title="Signal-Desk Studio", lifespan=lifespan)
+app.add_middleware(GZipMiddleware, minimum_size=1024)
 api_logger = logging.getLogger("signal_desk.api")
 api_logger.setLevel(logging.INFO)
 
@@ -86,6 +89,15 @@ def _is_scoped_atlas_write(path: str, method: str) -> bool:
     )
 
 
+SECURITY_HEADERS = {
+    "X-Content-Type-Options": "nosniff",
+    "X-Frame-Options": "DENY",
+    "Referrer-Policy": "no-referrer",
+    "Permissions-Policy": "camera=(), microphone=(), geolocation=()",
+}
+_REQUEST_ID_RE = re.compile(r"^[A-Za-z0-9._:-]{1,128}$")
+
+
 @app.middleware("http")
 async def authenticate_api_mutations(request: Request, call_next):
     """Require a provisioned reviewer credential for API writes by default.
@@ -94,7 +106,8 @@ async def authenticate_api_mutations(request: Request, call_next):
     AgentOS cancellation validates its separate operator credential.
     """
     is_api = request.url.path.startswith("/api/v1/")
-    request_id = str(uuid4())
+    incoming_request_id = request.headers.get("x-request-id", "").strip()
+    request_id = incoming_request_id if _REQUEST_ID_RE.fullmatch(incoming_request_id) else str(uuid4())
     request.state.request_id = request_id
     actor = "anonymous"
     started = time.perf_counter()
@@ -103,10 +116,18 @@ async def authenticate_api_mutations(request: Request, call_next):
         path = request.url.path
         is_github_webhook = path == "/api/v1/atlas/webhooks/github/workflow-run"
         is_operator_cancel = bool(re.fullmatch(r"/api/v1/departments/runs/[^/]+/cancel", path))
+        is_agent_feedback_write = bool(
+            re.fullmatch(r"/api/v1/platform/feedback/runs/[^/]+/proposals", path)
+            or re.fullmatch(r"/api/v1/platform/feedback/proposals/[^/]+/reviews", path)
+        )
         if is_github_webhook:
             actor = "github_workflow"
         elif is_operator_cancel:
             actor = "agentos_operator"
+        elif is_agent_feedback_write:
+            # Feedback writes authenticate signed service or curator identities
+            # and enforce tenant ownership in their route handlers.
+            actor = "feedback_identity"
         else:
             try:
                 actor = authenticated_reviewer(request.headers.get("authorization"))
@@ -145,26 +166,52 @@ async def authenticate_api_mutations(request: Request, call_next):
                                     content={"detail": "The authenticated principal lacks the required Atlas capability"},
                                 )
     if response is None:
-        response = await call_next(request)
+        try:
+            response = await call_next(request)
+        except Exception:
+            if is_api:
+                duration_ms = round((time.perf_counter() - started) * 1000, 3)
+                route = request.scope.get("route")
+                route_path = getattr(route, "path", request.url.path)
+                record_request(request.method, route_path, 500, duration_ms)
+            raise
+    for header_name, header_value in SECURITY_HEADERS.items():
+        response.headers[header_name] = header_value
     if is_api:
+        duration_ms = round((time.perf_counter() - started) * 1000, 3)
+        route = request.scope.get("route")
+        route_path = getattr(route, "path", request.url.path)
+        record_request(request.method, route_path, response.status_code, duration_ms)
         response.headers["X-Request-ID"] = request_id
+        response.headers["Cache-Control"] = "no-store"
         authorization = getattr(request.state, "authorization", None)
         if request.method in {"POST", "PUT", "PATCH", "DELETE"} or response.status_code >= 500 or authorization:
-            route = request.scope.get("route")
-            route_path = getattr(route, "path", request.url.path)
             entry = {
                 "event": "api_request",
                 "request_id": request_id,
                 "method": request.method,
                 "route": route_path,
                 "status": response.status_code,
-                "duration_ms": round((time.perf_counter() - started) * 1000, 3),
+                "duration_ms": duration_ms,
                 "actor": getattr(request.state, "authorization_actor", actor),
             }
             if authorization:
                 entry["authorization"] = authorization
             api_logger.info(json.dumps(entry, separators=(",", ":"), sort_keys=True))
     return response
+
+
+@app.get("/api/v1/ready")
+def ready():
+    try:
+        with Session() as db:
+            db.execute(select(1))
+    except Exception:
+        return JSONResponse(
+            status_code=503,
+            content={"status": "not_ready", "database": "error"},
+        )
+    return {"status": "ready", "database": "ok"}
 
 
 _cors_origins = [
@@ -183,5 +230,5 @@ app.add_middleware(
     allow_headers=["Authorization", "Content-Type", "X-Tenant-ID"],
 )
 
-for module in (health, atlas, labs, agents, operations, local_kpis, fabric, decisions, outcomes, blind_review, reviewer, hardware_evidence, platform_feedback, community):
+for module in (health, atlas, labs, agents, operations, local_kpis, fabric, decisions, outcomes, blind_review, reviewer, hardware_evidence, platform_feedback, prototypes, enterprise, community, dossiers_community):
     app.include_router(module.router, prefix="/api/v1")

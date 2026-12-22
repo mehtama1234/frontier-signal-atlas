@@ -14,12 +14,12 @@
     "academia_signal": "Stanford CS329Z Lectures 10, 13, 15, and 16 (Terminal-Bench, SWE-bench, AutoMetrics, AutoLibra) formalize agent evaluation as a 4-tuple (request, environment, stopping criteria, scorer) and separate exploratory capability (pass@k) from deployment consistency (pass^k).",
     "industrial_lab_signal": "Labs increasingly combine deterministic execution environments (Terminal-Bench containers, SWE-bench locked tests) with calibrated LLM-as-Judge pipelines and rubric induction to catch judge bias, position effects, and silent benchmark contamination.",
     "industry_signal": "Production buyers discover that an agent boasting high single-try or pass@5 demo numbers still fails customers repeatedly because a 0.70 per-trial success rate yields pass@5 = 99.8% but pass^5 = 16.8% consistency across five consecutive runs.",
-    "gap_diagnosis": "Public leaderboards optimize for best-of-k capability while enterprise SLAs pay for all-k consistency: in the CS329Z verification lab, an uncalibrated judge showed 82.8% raw accuracy while scoring only 0.291 MCC versus 0.884 MCC after rubric and verifier calibration."
+    "gap_diagnosis": "Public leaderboards tune for best-of-k capability while enterprise SLAs pay for all-k consistency: in the CS329Z verification lab, an uncalibrated judge showed 82.8% raw accuracy while scoring only 0.291 MCC versus 0.884 MCC after rubric and verifier calibration."
   },
   "why_ladder": {
     "what_changed": "Evaluation harnesses explicitly specify the 4-tuple (request, environment, stopping rule, scorer) and report pass^k consistency alongside calibrated judge agreement instead of relying on headline pass@k or raw judge accuracy.",
     "why_it_helps": "Separating at-least-once success from every-time consistency exposes flaky runs before launch, and auditing scorers against human labels catches rubber-stamp judges that inflate headline percentages.",
-    "why_that_matters": "It directly tightens the incentive_or_proxy_gap: when a team optimizes for pass@k or uncalibrated raw accuracy, shipping teams mistake occasional luck for dependable automation.",
+    "why_that_matters": "It directly tightens the incentive_or_proxy_gap: when a team tunes for pass@k or uncalibrated raw accuracy, shipping teams mistake occasional luck for dependable automation.",
     "fundamental_limit": "incentive_or_proxy_gap",
     "simple_picture": "A basketball player who makes one shot out of five looks great on a highlight reel, but a bridge that holds only seven times out of ten collapses the first week traffic crosses it.",
     "disproof_test": "If agents ranked highest by pass@k and raw uncalibrated judge accuracy consistently achieve identical production incident rates to agents selected by pass^k and calibrated MCC, then consistency metrics add no decision value."

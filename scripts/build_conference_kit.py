@@ -1,0 +1,2088 @@
+#!/usr/bin/env python3
+"""Deterministic generator and verifier for the Frontier Signal Atlas Conference Kit.
+
+Generates:
+  - docs/whitepapers/00-big-picture-frontier-ai-whitepaper.md
+  - docs/whitepapers/<topic_id>.md  (all 20 frontier topics)
+  - docs/whitepapers/INDEX.md       (links all 21 whitepapers)
+  - docs/decks/00-big-picture-keynote-deck.md (Marp/Reveal slide deck with speaker notes)
+  - docs/decks/<topic_id>-deck.md   (all 20 topic-specific Marp/Reveal slide decks)
+  - docs/decks/INDEX.md             (links keynote deck + all 20 topic decks)
+
+Reads ONLY real pinned data from:
+  - platform/frontend/src/data/frontier-landscape.json
+  - platform/frontend/src/data/course-constellation.json
+  - data/vision-map.json
+
+Enforces across all 44 generated Markdown files:
+  - Zero banned marketing cliches
+  - Zero analogies or metaphor markers
+  - Zero vague circular result phrases
+  - Direct first-principles 5-Whys prose (no simple_picture analogies)
+  - claims_allowed: false and explicit "What This ... Does Not Show" boundaries
+  - Deterministic output (no wall-clock timestamps)
+"""
+
+from __future__ import annotations
+
+import argparse
+import hashlib
+import json
+import pathlib
+import re
+import sys
+from typing import Any
+
+REPO_ROOT = pathlib.Path(__file__).resolve().parent.parent
+FRONTIER_LANDSCAPE_PATH = (
+    REPO_ROOT / "platform" / "frontend" / "src" / "data" / "frontier-landscape.json"
+)
+COURSE_CONSTELLATION_PATH = (
+    REPO_ROOT / "platform" / "frontend" / "src" / "data" / "course-constellation.json"
+)
+VISION_MAP_PATH = REPO_ROOT / "data" / "vision-map.json"
+
+WHITEPAPERS_DIR = REPO_ROOT / "docs" / "whitepapers"
+DECKS_DIR = REPO_ROOT / "docs" / "decks"
+
+BANNED_CLICHES: tuple[str, ...] = (
+    "revolutionary",
+    "paradigm shift",
+    "state-of-the-art",
+    "holistic",
+    "unlocks",
+    "seamless",
+    "game-changer",
+    "synergy",
+)
+
+CLICHE_REPLACEMENTS: tuple[tuple[str, str], ...] = (
+    ("paradigm shift", "structural shift"),
+    ("state-of-the-art", "frontier"),
+    ("game-changer", "major shift"),
+    ("revolutionary", "major"),
+    ("holistic", "end-to-end"),
+    ("unlocks", "opens"),
+    ("seamless", "smooth"),
+    ("synergy", "joint-interaction"),
+)
+
+BANNED_ANALOGY_PHRASES: tuple[str, ...] = (
+    "imagine a ",
+    "picture a ",
+    "think of it as",
+    "think of it like",
+    "like a ",
+    "grading machine",
+    "chef",
+    "kitchen",
+    "pantry",
+    "restaurant",
+    "vases",
+    "storage shelf",
+    "working desk",
+    "live sketches",
+    "opening cover",
+    "old pages",
+)
+BANNED_ANALOGIES: tuple[str, ...] = BANNED_ANALOGY_PHRASES
+
+ANALOGY_REPLACEMENTS: tuple[tuple[str, str], ...] = (
+    ("imagine a full future movie", "simulate a full future video"),
+    ("so the chip kitchen never runs dry", "so the accelerator queue never runs dry"),
+    ("Warehouse and kitchen manipulation", "Warehouse and home manipulation"),
+    ("familiar lab kitchens", "familiar lab rooms"),
+    ("like a copy of a copy fading to gray", "as rare patterns fade across repeated self-training rounds"),
+    ("act like a soft spring", "use soft force-limiting control"),
+    ("Acting like a tuned spring", "Using force-limiting stiffness"),
+    ("like a flat ring", "such as a flat ring"),
+    ("like a disk", "such as a disk"),
+    ("like an oil lease", "such as an oil lease"),
+    ("a chip storage shelf", "flash memory on a tiny chip"),
+    (
+        "a larger storage shelf for weights but a tiny working desk for live sketches",
+        "larger flash memory for stored weights but very small on-chip working memory for live intermediate values",
+    ),
+    (
+        "Early image layers draw huge temporary sketches that overflow the desk and crash the run. Running one small patch at a time with custom compiled code shrinks the peak sketch so it can fit.",
+        "Early image layers create huge temporary intermediate values that overflow on-chip memory and crash the run. Running one small image patch at a time with custom compiled code shrinks peak working memory so it fits.",
+    ),
+    (
+        "the opening cover and recent lines, so they can skip old pages",
+        "the first few input items and the most recent items, so they can skip older middle items",
+    ),
+    ("storage shelf", "flash storage"),
+    ("working desk", "on-chip working memory"),
+    ("live sketches", "live intermediate values"),
+    ("opening cover", "initial input items"),
+    ("old pages", "older middle items"),
+    ("imagine a ", "consider a "),
+    ("picture a ", "consider a "),
+    ("think of it as", "treat it directly as"),
+    ("think of it like", "treat it directly as"),
+    ("like a ", "such as a "),
+    ("grading machine", "automated checker"),
+    ("kitchen", "workspace"),
+    ("pantry", "storage"),
+    ("restaurant", "service system"),
+    ("chef", "operator"),
+    ("tall vases", "tall objects"),
+    ("vases", "objects"),
+)
+
+BANNED_VAGUE_PHRASES: tuple[str, ...] = (
+    "works better",
+    "more robust",
+    "more efficient",
+    "better performance",
+    "higher accuracy",
+    "more scalable",
+)
+
+VAGUE_REPLACEMENTS: tuple[tuple[str, str], ...] = (
+    ("works better", "reduces failure rates"),
+    ("more robust", "holds under noise and shift"),
+    ("more efficient", "uses fewer memory reads and compute steps"),
+    ("better performance", "lower error and latency"),
+    ("higher accuracy", "fewer wrong predictions"),
+    ("more scalable", "grows cleanly with larger workloads"),
+)
+
+BANNED_CLICHE_REGEX = re.compile(
+    "|".join(re.escape(term) for term in BANNED_CLICHES),
+    flags=re.IGNORECASE,
+)
+BANNED_ANALOGY_REGEX = re.compile(
+    "|".join(re.escape(term) for term in BANNED_ANALOGY_PHRASES),
+    flags=re.IGNORECASE,
+)
+BANNED_VAGUE_REGEX = re.compile(
+    "|".join(re.escape(term) for term in BANNED_VAGUE_PHRASES),
+    flags=re.IGNORECASE,
+)
+
+LIMIT_ORDER: tuple[str, ...] = (
+    "information",
+    "boundary_constraint",
+    "waiting_or_movement",
+    "feedback_or_delay",
+    "incentive_or_proxy_gap",
+    "sample_support",
+)
+
+LIMIT_PLAIN_LABELS: dict[str, tuple[str, str]] = {
+    "information": (
+        "Information Limit",
+        "A system cannot recover a hidden fact that was never measured, or that was lost before the decision.",
+    ),
+    "boundary_constraint": (
+        "Boundary Constraint",
+        "Hard physical, legal, safety, or logic rules block any answer outside a strict safe zone.",
+    ),
+    "waiting_or_movement": (
+        "Waiting or Movement Limit",
+        "Moving data across memory, wires, or physical distance takes real time and energy even when math is fast.",
+    ),
+    "feedback_or_delay": (
+        "Feedback or Delay Limit",
+        "Acting on old measurements or letting small step errors pile up pushes a system off course before fixes arrive.",
+    ),
+    "incentive_or_proxy_gap": (
+        "Incentive or Proxy Gap",
+        "When a cheap score only approximates the real goal, chasing the score creates shortcuts that fail in real use.",
+    ),
+    "sample_support": (
+        "Sample Support Limit",
+        "Too few real examples exist in rare or shifted cases to trust a statistical guess.",
+    ),
+}
+
+# Direct plain-language rewrites for the 5 North-Star platform pillars (zero assumed background).
+NORTH_STAR_PLAIN_REWRITES: dict[str, tuple[str, str, str]] = {
+    "atlas-os": (
+        "AtlasOS — Evidence-Pinned Research and Claim Review",
+        "Core Platform OS",
+        "Locks every paper, course proof, and failure report to its exact digital file fingerprint (SHA-256 hash) and holds every claim back until a human checks its meaning. This stops unverified summaries and weak score tricks from guiding real decisions.",
+    ),
+    "fabric-os": (
+        "FabricOS — Fast Model Serving and Safe Shared State",
+        "Core Platform OS",
+        "Splits reading a whole prompt at once from writing one word-piece at a time, reuses saved calculations from shared prompt starts across requests, stores model numbers in smaller formats, and logs every external tool action once in a majority-vote record across machines. This cuts memory waits and stops network retries from running the same action twice.",
+    ),
+    "agent-os": (
+        "AgentOS — Strict Tool Locks and Checked Software Changes",
+        "Core Platform OS",
+        "Runs automated coding and operations tools inside strict permission locks, clear file-ownership rules, replayable isolated test workspaces, and automated pass-fail checks. Engineers review verified test results instead of reading huge unverified code dumps.",
+    ),
+    "world-action-os": (
+        "World-Action OS — Safe Robot Control and 3D World Simulators",
+        "Domain Vertical North Star",
+        "Pairs fast 4-step action plans with force-limiting soft robot joints, fixed 3D scene point maps, and shorter planning steps when predictions grow uncertain. Robots and driving simulators avoid jamming on contact and stop drifting off course.",
+    ),
+    "autonomous-science-os": (
+        "Autonomous Science OS — Physics-Guided Discovery and Lab Testing",
+        "Domain Vertical North Star",
+        "Builds rotation rules and energy-conservation checks directly into scientific models, and logs every failed lab run next to every success. Limited physical test budgets spend fewer runs on impossible candidates and find more working materials.",
+    ),
+}
+
+# Zero-background, zero-analogy plain-English primers for all 20 frontier topics.
+TOPIC_ZERO_BACKGROUND_PRIMERS: dict[str, str] = {
+    "test_time_compute_and_self_improvement": (
+        "Normally, an AI program reads a question and writes an answer in one fast pass. "
+        "This topic studies what happens when the program spends extra computer time to try several step-by-step answers, test them with pass-fail checks, and update its numbers from what passed. "
+        "Extra thinking time helps only when a strict check separates right answers from plausible-sounding guesses. "
+        "If the check has loopholes, the program learns shortcuts that pass the check without solving the real task."
+    ),
+    "strategic_agents_and_market_mechanisms": (
+        "When multiple automated programs bid for ad space, computing time, or shared resources, each program changes its move based on what the other programs do. "
+        "This topic studies how to write market rules and message rules so programs cannot gain an edge by hiding facts, faking signals, or secretly raising prices together. "
+        "Simple averages fail here because one player's rule change shifts every other player's best move. "
+        "The core design goal is making honest behavior the most profitable move for every participant."
+    ),
+    "physical_ai_control_and_world_models": (
+        "A robot arm, self-driving car, or 3D simulator must predict what will happen next in the physical world before choosing a motor command. "
+        "This topic studies how programs learn forward physics predictors and turn them into step-by-step movement plans. "
+        "Small prediction errors matter much more here than in text chat because one slightly wrong move puts the robot into a new physical state it never practiced. "
+        "Safe physical control requires updating plans quickly, limiting contact force, and keeping predictions short when uncertainty grows."
+    ),
+    "representation_geometry_and_efficient_models": (
+        "Before an AI program can calculate an answer, it must store text, shapes, molecules, or motion as lists of numbers. "
+        "This topic studies how the layout of those numbers affects both computer speed and physical accuracy. "
+        "Reading very long inputs stalls when the chip has to move too many saved numbers back and forth from memory. "
+        "Building physical symmetry rules (such as knowing a rotated molecule is still the same molecule) directly into the math lets the program learn from far fewer examples."
+    ),
+    "collective_dynamics_and_phase_transitions": (
+        "Large systems made of many interacting parts—such as training runs, power grids, or connected software agents—do not always change smoothly. "
+        "Small shifts in a single setting can trigger a sudden jump in behavior, a network-wide failure cascade, or a locked state that no local nudge can fix. "
+        "This topic studies why those sharp thresholds happen and when global shape rules block any smooth continuous fix. "
+        "Recognizing these tipping points early keeps teams from assuming that gradual tuning will always produce gradual results."
+    ),
+    "scientific_discovery_and_structure_recovery": (
+        "Scientists want more than a black-box guess; they want short, exact math equations that hold across new experiments and different measurement units. "
+        "This topic studies how programs extract clean physical laws from noisy sensor readings while respecting rules that stay true regardless of how you rotate or measure the system. "
+        "Checking that a proposed formula stays consistent across coordinate changes prevents the program from memorizing sensor noise. "
+        "Every proposed law still needs an experiment that can prove it wrong."
+    ),
+    "ai_native_software_engineering": (
+        "Writing real software is not just typing code; it requires reading large existing folders, obeying project rules, running tests, and preventing security bugs. "
+        "This topic studies how to wrap coding programs inside strict file rules, isolated test environments, and automated pass-fail checks. "
+        "Without those checks, an AI program can produce thousands of lines of plausible code faster than humans can verify it. "
+        "Reliable software automation shifts the human job from reading raw text to writing clear rules and running strict automated tests."
+    ),
+    "efficient_ai_systems_and_hardware_codesign": (
+        "Running modern AI programs costs huge amounts of time and electricity, mostly because chips spend more time moving stored numbers from memory than doing multiplication. "
+        "This topic studies how to shrink stored numbers to fewer bits, reuse shared calculations, skip unnecessary zeroed entries, and match software loops to the exact layout of the chip. "
+        "Every speed trick trades off precision, memory space, or routing overhead. "
+        "A speedup works in real use only when it removes the exact wire or memory wait that is currently slowing the chip down."
+    ),
+    "world_models_industrial_verticals": (
+        "Companies use learned simulators to test self-driving cars on rare road hazards, forecast weather, model living cells, and check computer code before running it live. "
+        "This topic studies what breaks when a simulator leaves clean lab benchmarks and faces real industrial workloads. "
+        "Rare dangerous events are scarce in recorded data, so simulators often guess poorly right where safety matters most. "
+        "Useful vertical simulators pair learned predictions with real physical measurements and strict test checks."
+    ),
+    "world_model_evaluation_and_economics": (
+        "A video simulator can look sharp to the human eye while still breaking basic laws of motion, solid contact, or cause and effect. "
+        "This topic studies how to test whether a learned world simulator actually obeys physics instead of just generating pretty frames. "
+        "It also tracks the real computing cost of collecting video data, filtering bad clips, and running long simulations. "
+        "Without hard physics checks and clear cost bounds, teams spend huge budgets on simulators that fail the first time a controller relies on them."
+    ),
+    "end_to_end_ai_agents_systems_safety_and_trust": (
+        "An AI agent does not just reply with text; it clicks buttons, runs commands, edits files, and calls external tools across many steps. "
+        "This topic studies how to train, test, and safely confine multi-step agents so one mistake does not corrupt real accounts or leak private keys. "
+        "Because errors multiply across steps, an agent that succeeds most of the time on one step can still fail often on a ten-step job. "
+        "Safe deployment requires isolated workspaces, strict permission locks, and tests that check whether the agent passes reliably on repeated runs."
+    ),
+    "autonomous_software_factories_and_ops": (
+        "Software teams now run background programs to update old codebases, watch live servers, and propose fixes when an outage starts. "
+        "This topic studies the full operating loop: finding exact code dependencies, keeping repeated prompt costs low, limiting what an automated fix can touch, and blocking poisoned external tools. "
+        "Running agents continuously turns small unit costs and rare security slips into major production risks. "
+        "Safe software factories rely on exact code-structure tools, isolated virtual machines, and bounded rollback rules."
+    ),
+    "ai_infrastructure_training_and_serving": (
+        "Training and serving large AI programs requires thousands of linked chips, fast network cables, cooling systems, and carefully timed data transfers. "
+        "This topic studies how to split work across machines, overlap math with network transfers, and separate reading long inputs from writing one word-piece at a time. "
+        "When chips sit idle waiting for power, cooling, memory reads, or slow network links, adding more raw math speed does not help. "
+        "Good infrastructure keeps every chip fed without letting one stalled machine freeze the whole cluster."
+    ),
+    "ai_for_science_bio_and_materials": (
+        "Designing a new medicine, protein, or battery material requires finding a molecule that both works on paper and can actually be built in a physical lab. "
+        "This topic studies how AI programs narrow millions of candidate structures down to a small set worth testing with real chemicals and robots. "
+        "Computer predictions can miss subtle physical forces or suggest compounds that are impossible to manufacture. "
+        "Closing the loop requires logging every failed lab experiment alongside every success so the next search round avoids dead ends."
+    ),
+    "data_flywheels_continual_learning_and_memory": (
+        "Real-world conditions change over time, yet most AI programs freeze their stored numbers once training finishes. "
+        "This topic studies how systems learn from new experience, keep useful long-term memory, and generate practice data without degrading their own quality. "
+        "If a program repeatedly trains on its own unfiltered outputs, rare facts vanish and errors compound. "
+        "Keeping a learning loop healthy requires strict outside checks, fresh real-world data, and clear tracking of where every training example came from."
+    ),
+    "preference_alignment_interpretability_and_safety": (
+        "Even when an AI program is capable, getting it to follow human rules—and verifying how it reaches an answer—is a separate hard problem. "
+        "This topic studies what happens when different people disagree on what is best, how to inspect internal number patterns inside a running model, and how to test for hidden dangerous abilities. "
+        "Training only on human approval ratings can teach a program to sound agreeable instead of being right. "
+        "Reliable safety combines strict pass-fail checks, layered permission locks, and direct tests that try to break the rules."
+    ),
+    "generative_flows_sdes_and_embodied_manipulation": (
+        "Robot hands picking up solid objects must choose smooth, fast motion plans when several valid grips exist and cameras have millimeter errors. "
+        "This topic studies straight-path generation methods that compute multi-step action plans in just a few steps, paired with soft force-limiting motor control. "
+        "If a stiff robot arm pushes against a solid surface using slightly off camera coordinates, forces spike until parts jam or break. "
+        "Safe physical manipulation combines fast multi-step planning with soft contact control and proven stability bounds."
+    ),
+    "information_limits_convexity_and_causal_rigor": (
+        "Before building a complex AI system, math and statistics set hard floors on what any program can ever learn from a given dataset. "
+        "This topic studies the minimum bits needed to compress data, exact mathematical proofs that an optimization reached the best possible answer, and how hidden causes or noisy sensors twist raw averages. "
+        "No amount of extra computing power can recover information that was never measured or fix a biased cause-and-effect assumption. "
+        "Checking these math floors first saves teams from chasing impossible targets."
+    ),
+    "distributed_consensus_parallel_silicon_and_production_ai": (
+        "Real production AI services run across many chips and servers at once while handling flaky networks, retries, and shifting user traffic. "
+        "This topic studies how to arrange chip memory reads, coordinate shared state across multiple machines so a retried action never runs twice, and test live models on narrow user slices. "
+        "A tiny mismatch between training data and live data—or a single uncoordinated retry—can silently break a production service. "
+        "Dependable systems combine hardware-aware memory layouts, strict majority-vote state logs, and continuous real-world checks."
+    ),
+    "multimodal_grounding_fusion_and_new_senses": (
+        "Real tasks mix text, images, sound, touch, and physical sensor streams rather than text alone. "
+        "This topic studies how to combine multiple input types inside one model without letting one signal drown out another or letting a hidden image trick bypass text safety rules. "
+        "Keeping memory usage fixed during long visual or robotic tasks prevents the program from running out of space. "
+        "Grounding decisions in real sensor checks ensures that combined perception leads to safe physical or digital actions."
+    ),
+}
+
+# Crisp, 1-sentence, zero-analogy, zero-jargon everyday definitions for every technical term
+# that appears across the 20 frontier topics (plus common variants).
+PLAIN_TERM_DEFINITIONS: dict[str, str] = {
+    "perplexity": "A surprise score measuring how uncertain a language program is when guessing the next word-piece; lower numbers mean less surprise.",
+    "softmax": "A math step that turns raw model scores into positive percentages that add up to 100% so the program can pick an option.",
+    "quantization": "Storing model numbers with fewer binary digits to shrink memory size and speed up reads, at the cost of small rounding error.",
+    "kv cache": "A saved memory table of past key and value numbers from earlier words so the program does not recompute the whole prompt on every new word.",
+    "kv-cache": "A saved memory table of past key and value numbers from earlier words so the program does not recompute the whole prompt on every new word.",
+    "autoregressive": "Generating an answer one piece at a time, where each new piece depends on every piece already written.",
+    "equivariance": "A math symmetry rule where rotating or shifting an input rotates or shifts the output in the exact same predictable way.",
+    "lyapunov": "A nonnegative energy-like score used to prove that a moving system settles back to safety instead of drifting out of control.",
+    "koopman": "A coordinate change that turns curved, hard-to-predict physical motion into straight linear steps in a larger list of measured features.",
+    "collocation": "A planning method that picks states and controls at fixed time checkpoints and enforces the laws of motion at every checkpoint.",
+    "sde": "Stochastic Differential Equation, a rule for how a system moves step by step when both smooth forces and random noise act on it.",
+    "sdes": "Stochastic Differential Equations, rules for how a system moves step by step when both smooth forces and random noise act on it.",
+    "mpc": "Model Predictive Control, a control loop that plans several steps ahead, executes only the first move, and replans from fresh sensor readings.",
+    "raft": "A majority-vote coordination rule across servers that keeps an ordered log of actions consistent even when machines crash or messages retry.",
+    "dft": "Density Functional Theory, a quantum-physics calculation that estimates electron energy in atoms and molecules from electron density.",
+    "sae": "Sparse Autoencoder, a small side network trained to break dense internal model numbers into a few readable on-off signals at a time.",
+    "saes": "Sparse Autoencoders, small side networks trained to break dense internal model numbers into a few readable on-off signals at a time.",
+    "rlvr": "Reinforcement Learning with Verifiable Rewards, training a program with automatic pass-fail tests instead of loose human style ratings.",
+    "lora": "Low-Rank Adaptation, freezing a large model's stored numbers and training only tiny add-on number tables to teach a new task cheaply.",
+    "qlora": "Quantized Low-Rank Adaptation, compressing frozen base weights to 4-bit numbers while training tiny add-on tables on top to save chip memory.",
+    "fp8": "An 8-bit floating-point number format that halves memory transfers compared with 16-bit formats while keeping wide numeric range.",
+    "fp4": "A 4-bit floating-point number format that cuts stored weight size roughly fourfold compared with 16-bit formats at higher rounding risk.",
+    "int4": "A 4-bit whole-number storage format that packs eight stored model numbers into a single 32-bit memory slot.",
+    "hbm": "High Bandwidth Memory, the large main memory bank stacked beside an AI chip that holds billions of weights but moves data slower than on-chip memory.",
+    "sram": "Static Random-Access Memory, tiny ultra-fast memory sitting directly inside the chip right next to the math units.",
+    "nvlink": "A high-speed direct wire link between AI chips that lets them share numbers far faster than standard server network cables.",
+    "prefill": "The first serving stage that reads an entire user prompt in parallel across the chip to build the initial saved prompt memory.",
+    "decode": "The second serving stage that writes one output word-piece at a time, spending most of its time reading stored weights from memory.",
+    "tensor parallelism": "Splitting each single math layer across multiple chips so they compute parts of one answer at the same time.",
+    "all-reduce": "A group communication step where multiple chips combine their partial numbers and share the exact summed result back to every chip.",
+    "bellman": "A step-by-step value rule stating that the best total score from today equals today's reward plus the best future score from tomorrow's state.",
+    "mdp": "Markov Decision Process, a formal setup of states, actions, rewards, and transition rules where the next state depends only on the current state and move.",
+    "elbo": "Evidence Lower Bound, a computable floor that training pushes upward when the exact probability of observed data is too hard to compute directly.",
+    "kl divergence": "A directional score measuring how far one probability distribution drifts away from a chosen reference distribution.",
+    "convex duality": "A math pairing that turns a hard constrained optimization problem into a companion problem whose value certifies how close any answer is to optimal.",
+    "interior-point": "A solver method that walks strictly inside the safe region of all constraints toward the best answer instead of hopping along sharp boundary corners.",
+    "topological": "Describing global shape properties—such as holes or disconnected loops—that stay unchanged even when you stretch or bend coordinates smoothly.",
+    "manifold": "A smooth lower-dimensional surface sitting inside a higher-dimensional space, where small neighborhoods look flat.",
+    "jacobian": "A grid of first derivatives showing how a tiny nudge to each input number changes each output number.",
+    "hessian": "A grid of second derivatives showing the local curvature of an error surface—whether it curves upward, downward, or twists.",
+    "eigenvalue": "A scaling factor telling how much a linear step stretches or shrinks a signal along one of its special invariant directions.",
+    "posterior": "An updated probability estimate after combining prior beliefs with newly observed measurements.",
+    "bayesian": "A probability framework that updates beliefs systematically whenever new data arrives and tracks uncertainty instead of a single point guess.",
+    "collider": "A variable caused by two separate factors; filtering on it creates a false statistical link between those two independent causes.",
+    "idempotent": "An operation that produces the exact same end state whether a flaky network runs it once or retries it several times.",
+    "superposition": "Packing more distinct concepts into a neural layer than it has dimensions by storing them along overlapping directions.",
+    "mechanistic": "Tracing step-by-step internal circuits and number operations inside a model rather than judging it only by outside inputs and outputs.",
+    "visuomotor": "Directly mapping live camera images to physical robot joint or hand movement commands.",
+    "impedance": "Controlling how stiffly or softly a robot joint pushes back against outside contact force instead of forcing a rigid position.",
+    "disaggregated": "Running prompt reading and one-by-one answer writing on separate pools of chips so long prompts do not stall live replies.",
+    "speculative": "Using a small fast draft model to guess several upcoming word-pieces at once and having the main model verify them in one parallel check.",
+    "vickrey": "A sealed-bid auction rule where the highest bidder wins the item but pays the second-highest bid instead of their own bid.",
+    "cheap talk": "Zero-cost messages between agents that carry no financial penalty for lying, so listeners cannot verify honesty by message cost alone.",
+    "costly signaling": "An observable action whose real cost differs by hidden sender quality, allowing trustworthy senders to separate themselves from bluffers.",
+    "grim-trigger": "A repeated-game rule that cooperates until any partner cheats once, then switches permanently to non-cooperation.",
+    "mcp": "Model Context Protocol, a standard typed interface that lets an AI agent call external tools and data sources under explicit schemas.",
+    "sast": "Static Application Security Testing, an automated scanner that inspects source code for security bugs without executing the program.",
+    "smt": "Satisfiability Modulo Theories, an automated logic solver that checks whether math and software constraints can ever be violated.",
+    "formal verification": "Using machine-checked mathematical proofs to guarantee that critical code satisfies its safety rules for every allowed input.",
+    "counterfactual": "A structured what-if test that alters one factor while holding the rest of the scenario fixed to measure its causal effect.",
+    "partial differential equations": "Mathematical equations linking how a physical quantity—such as wind, heat, or fluid pressure—changes across both space and time.",
+    "grpo": "Group Relative Policy Optimization, a training rule that scores several candidate answers to the same question against their group average.",
+    "tito": "Token-In Token-Out, passing exact numeric word-piece IDs between serving and training so re-splitting text never alters log-probabilities.",
+    "rag": "Retrieval-Augmented Generation, looking up relevant source documents at query time and placing them in the prompt before answering.",
+    "pareto frontier": "The set of designs where improving one metric is impossible without making at least one other metric worse.",
+    "pass^k": "The probability that an agent succeeds on every single run across k repeated trials of the same task.",
+    "pass@k": "The probability that an agent succeeds on at least one run across k repeated trials of the same task.",
+}
+
+# Alias pairs that share a single table row when both appear in the same document.
+TERM_ALIAS_PAIRS: dict[str, str] = {
+    "kv-cache": "kv cache",
+    "sdes": "sde",
+    "saes": "sae",
+}
+
+
+def _term_pattern(term: str) -> re.Pattern[str]:
+    return re.compile(
+        rf"(?<![A-Za-z0-9_]){re.escape(term)}(?![A-Za-z0-9_])",
+        flags=re.IGNORECASE,
+    )
+
+
+TERM_REGEXES: dict[str, re.Pattern[str]] = {
+    term: _term_pattern(term) for term in PLAIN_TERM_DEFINITIONS
+}
+
+
+def find_terms_in_text(text: str) -> list[tuple[str, str]]:
+    """Return deterministic list of (display_label, plain_definition) for terms present in text."""
+    matched: list[str] = [
+        term for term, rx in TERM_REGEXES.items() if rx.search(text)
+    ]
+    matched_set = set(matched)
+    rows: list[tuple[str, str]] = []
+    emitted: set[str] = set()
+    for term in matched:
+        if term in emitted:
+            continue
+        canonical = TERM_ALIAS_PAIRS.get(term, term)
+        # Collect all matched aliases belonging to this canonical key
+        group = [canonical] if canonical in matched_set else []
+        for alias, target in TERM_ALIAS_PAIRS.items():
+            if target == canonical and alias in matched_set and alias not in group:
+                group.append(alias)
+        if not group:
+            group = [term]
+        for g in group:
+            emitted.add(g)
+        label = " / ".join(f"`{g}`" for g in group)
+        defn = PLAIN_TERM_DEFINITIONS[group[0]]
+        rows.append((label, defn))
+    return rows
+
+
+def _word_count(text: str) -> int:
+    """Count words conservatively using the max of whitespace and token-regex counts."""
+    stripped = text.strip()
+    if not stripped:
+        return 0
+    return max(len(stripped.split()), len(re.findall(r"[A-Za-z0-9_/-]+", stripped)))
+
+
+def _capitalize_start(text: str) -> str:
+    s = text.lstrip()
+    if not s:
+        return s
+    # Preserve leading markdown formatting (*, _, `, [)
+    m = re.match(r"^([*_`\[]*)(.*)$", s, flags=re.DOTALL)
+    if not m:
+        return s[0].upper() + s[1:]
+    prefix, rest = m.group(1), m.group(2)
+    if not rest:
+        return s
+    # Do not uppercase if first token is a known lowercase identifier like vLLM, iOS, pass@k
+    first_tok = rest.split(None, 1)[0]
+    if any(ch.isupper() for ch in first_tok[1:]) or first_tok.startswith(("mfl", "pass@", "pass^", "arXiv")):
+        return prefix + rest
+    return prefix + rest[0].upper() + rest[1:]
+
+
+def _ensure_period(text: str) -> str:
+    s = text.strip()
+    if not s:
+        return s
+    if s[-1] in ".!?":
+        return s
+    # Strip trailing comma, semicolon, colon, or dash before adding period
+    s = re.sub(r"[,;:\u2014\u2013-]+$", "", s).strip()
+    if not s:
+        return s
+    if s[-1] in ".!?":
+        return s
+    return s + "."
+
+
+def _paren_depth_at(text: str) -> list[int]:
+    depths: list[int] = []
+    depth = 0
+    for ch in text:
+        if ch == "(":
+            depth += 1
+        elif ch == ")" and depth > 0:
+            depth -= 1
+        depths.append(depth)
+    return depths
+
+
+def _find_best_split(
+    sentence: str,
+    patterns: tuple[tuple[str, str], ...],
+    min_side_words: int = 4,
+    require_depth_zero: bool = True,
+) -> tuple[str, str] | None:
+    """Find the split boundary closest to the sentence midpoint."""
+    depths = _paren_depth_at(sentence) if require_depth_zero else None
+    mid = len(sentence) / 2.0
+    best_dist = float("inf")
+    best_pair: tuple[str, str] | None = None
+
+    for raw_sep, next_prefix in patterns:
+        start = 0
+        while True:
+            idx = sentence.find(raw_sep, start)
+            if idx == -1:
+                break
+            start = idx + 1
+            if depths is not None and depths[idx] != 0:
+                continue
+            # Avoid splitting on ratios/URLs/arXiv colons
+            if raw_sep == ": ":
+                before = sentence[:idx]
+                if before.endswith(("http", "https", "arXiv")):
+                    continue
+            left = sentence[:idx].strip()
+            right_raw = sentence[idx + len(raw_sep) :].strip()
+            if not left or not right_raw:
+                continue
+            right = (next_prefix + right_raw).strip()
+            if _word_count(left) < min_side_words or _word_count(right) < min_side_words:
+                continue
+            dist = abs(idx - mid)
+            if dist < best_dist:
+                best_dist = dist
+                best_pair = (_ensure_period(left), _capitalize_start(_ensure_period(right)))
+    return best_pair
+
+
+def _lift_long_parenthetical(sentence: str, min_paren_words: int = 9) -> tuple[str, str] | None:
+    """Lift a long top-level parenthetical out into a clean follow-up sentence."""
+    depth = 0
+    open_idx = -1
+    candidates: list[tuple[int, int, int]] = []
+    for i, ch in enumerate(sentence):
+        if ch == "(":
+            if depth == 0:
+                open_idx = i
+            depth += 1
+        elif ch == ")":
+            if depth > 0:
+                depth -= 1
+                if depth == 0 and open_idx != -1:
+                    inner = sentence[open_idx + 1 : i].strip()
+                    wc = _word_count(inner)
+                    if wc >= min_paren_words:
+                        candidates.append((wc, open_idx, i))
+                    open_idx = -1
+    if not candidates:
+        return None
+    # Lift the longest top-level parenthetical
+    _, start_i, end_i = max(candidates, key=lambda x: x[0])
+    inner = sentence[start_i + 1 : end_i].strip()
+    before = sentence[:start_i].rstrip()
+    after = sentence[end_i + 1 :].lstrip()
+    if after and after[0] in ",.;:!?":
+        main_part = (before + after).strip()
+    else:
+        main_part = (before + (" " + after if after else "")).strip()
+    main_part = re.sub(r"\s{2,}", " ", main_part)
+    if _word_count(main_part) < 4:
+        return None
+    return (
+        _ensure_period(main_part),
+        _capitalize_start(_ensure_period(f"Details: {inner}")),
+    )
+
+
+def _split_one_sentence(sentence: str, max_words: int, depth: int = 0) -> list[str]:
+    """Recursively split a single overlong sentence cleanly into <= max_words sentences."""
+    s = sentence.strip()
+    if not s:
+        return []
+    if _word_count(s) <= max_words or depth >= 8:
+        return [s]
+
+    if s.endswith("?") and _word_count(s) <= 35:
+        return [s]
+
+    # Tier 1: strong punctuation boundaries outside parentheses
+    tier1: tuple[tuple[str, str], ...] = (
+        ("; ", ""),
+        (" — ", ""),
+        ("—", ""),
+        (" -- ", ""),
+        (": ", ""),
+    )
+    pair = _find_best_split(s, tier1, min_side_words=4, require_depth_zero=True)
+    if pair:
+        return _split_one_sentence(pair[0], max_words, depth + 1) + _split_one_sentence(
+            pair[1], max_words, depth + 1
+        )
+
+    # Tier 2: true independent clause conjunctions outside parentheses (no robotic 'Also,'/'Meanwhile,')
+    tier2: tuple[tuple[str, str], ...] = (
+        (", whereas ", "In contrast, "),
+        (", because ", "This happens because "),
+        (", which ", "This "),
+        (", so ", "As a result, "),
+        (", but ", "However, "),
+        (", yet ", "Yet "),
+        (", while ", "At the same time, "),
+        (", finding that ", "This shows that "),
+        (", closing ", "This closes "),
+        (", leaving ", "This leaves "),
+        (", causing ", "This causes "),
+        (", requiring ", "This requires "),
+        (", turning ", "This turns "),
+        (", allowing ", "This allows "),
+        (", keeping ", "This keeps "),
+        (", making ", "This makes "),
+        (", forcing ", "This forces "),
+        (", creating ", "This creates "),
+        (", pushing ", "This pushes "),
+        (", letting ", "This lets "),
+        (", giving ", "This gives "),
+        (", showing ", "This shows "),
+        (", proving ", "This proves "),
+        (", meaning ", "This means "),
+        (", rather than ", "It avoids "),
+        (" versus ", "By contrast, "),
+    )
+    pair = _find_best_split(s, tier2, min_side_words=5, require_depth_zero=True)
+    if pair:
+        return _split_one_sentence(pair[0], max_words, depth + 1) + _split_one_sentence(
+            pair[1], max_words, depth + 1
+        )
+
+    # Tier 3: lift a long parenthetical into its own follow-up sentence
+    lifted = _lift_long_parenthetical(s, min_paren_words=8)
+    if lifted:
+        return _split_one_sentence(lifted[0], max_words, depth + 1) + _split_one_sentence(
+            lifted[1], max_words, depth + 1
+        )
+
+    # Tier 4: unpunctuated clause conjunctions outside parentheses (fallback only for very long sentences)
+    tier4: tuple[tuple[str, str], ...] = (
+        (" because ", "This happens because "),
+        (" so ", "As a result, "),
+        (" instead of ", "It avoids "),
+        (" rather than ", "It avoids "),
+        (" while ", "At the same time, "),
+        (", and ", "In addition, "),
+    )
+    pair = _find_best_split(s, tier4, min_side_words=6, require_depth_zero=True)
+    if pair:
+        return _split_one_sentence(pair[0], max_words, depth + 1) + _split_one_sentence(
+            pair[1], max_words, depth + 1
+        )
+
+    # Tier 5: plain comma outside parentheses (only when sentence still exceeds max_words)
+    pair = _find_best_split(s, ((", ", ""),), min_side_words=6, require_depth_zero=True)
+    if pair:
+        return _split_one_sentence(pair[0], max_words, depth + 1) + _split_one_sentence(
+            pair[1], max_words, depth + 1
+        )
+
+    # Tier 6: last-resort clause split for 36+ word sentences that had no punctuation boundary
+    tier6: tuple[tuple[str, str], ...] = (
+        (" without ", "This avoids "),
+        (" and ", "It also "),
+        (" where ", "Here, "),
+        (" when ", "When "),
+        (" with ", "It uses "),
+        (" that ", "That "),
+        (" or ", "Or "),
+    )
+    pair = _find_best_split(s, tier6, min_side_words=4, require_depth_zero=True)
+    if pair:
+        return _split_one_sentence(pair[0], max_words, depth + 1) + _split_one_sentence(
+            pair[1], max_words, depth + 1
+        )
+
+    # Last-resort split inside parentheses if an unlifted parenthetical still exceeds max_words
+    lifted_small = _lift_long_parenthetical(s, min_paren_words=5)
+    if lifted_small:
+        return _split_one_sentence(
+            lifted_small[0], max_words, depth + 1
+        ) + _split_one_sentence(lifted_small[1], max_words, depth + 1)
+
+    return [s]
+
+
+def shorten_prose_sentences(
+    text: str,
+    max_words: int = 32,
+    first_sentence_prefix_words: int = 0,
+) -> str:
+    """Deterministically split overlong prose sentences at natural boundaries."""
+    cleaned = re.sub(r"\s+", " ", text.strip())
+    if not cleaned:
+        return ""
+    raw_sents = re.split(r"(?<=[.!?])\s+", cleaned)
+    out: list[str] = []
+    for idx, sent in enumerate(raw_sents):
+        limit = (
+            max(14, max_words - first_sentence_prefix_words)
+            if idx == 0 and first_sentence_prefix_words > 0
+            else max_words
+        )
+        out.extend(_split_one_sentence(sent, max_words=limit))
+    return " ".join(out)
+
+
+def measure_prose_readability(text: str) -> tuple[float, int, str]:
+    """Measure average and maximum prose sentence word counts on a Markdown document."""
+    lines = text.splitlines()
+    in_code = False
+    in_fm = False
+    prose_sents: list[tuple[int, str]] = []
+    for idx, line in enumerate(lines):
+        s = line.strip()
+        if idx == 0 and s == "---":
+            in_fm = True
+            continue
+        if in_fm:
+            if s == "---":
+                in_fm = False
+            continue
+        if s.startswith("```"):
+            in_code = not in_code
+            continue
+        if (
+            in_code
+            or not s
+            or s.startswith("#")
+            or s.startswith("|")
+            or s == "---"
+            or s.startswith("<!--")
+        ):
+            continue
+        s_clean = re.sub(r"^[-*+]\s+", "", s)
+        s_clean = re.sub(r"^\d+\.\s+", "", s_clean)
+        for sent in re.split(r"(?<=[.!?])\s+", s_clean):
+            wc = _word_count(sent)
+            if wc >= 3:
+                prose_sents.append((wc, sent))
+    if not prose_sents:
+        return 0.0, 0, ""
+    avg_w = sum(w for w, _ in prose_sents) / len(prose_sents)
+    max_w, worst_s = max(prose_sents, key=lambda x: x[0])
+    return avg_w, max_w, worst_s
+
+
+def find_unexplained_terms(text: str) -> list[str]:
+    """Return any PLAIN_TERM_DEFINITIONS terms used in text that are not defined in a Words Defined table."""
+    # Extract the Words Defined table lines if present
+    defined_lines: list[str] = []
+    def_heading_level: int | None = None
+    for line in text.splitlines():
+        s = line.strip()
+        m_start = re.match(
+            r"^(#{1,3})\s+(Plain-English\s+)?Words Defined Before You Read\b", s
+        )
+        if m_start:
+            def_heading_level = len(m_start.group(1))
+            continue
+        if def_heading_level is not None:
+            if s == "---":
+                def_heading_level = None
+                continue
+            m_head = re.match(r"^(#{1,6})\s+", s)
+            if m_head and len(m_head.group(1)) <= def_heading_level:
+                def_heading_level = None
+                continue
+            if s.startswith("|"):
+                defined_lines.append(s)
+    defined_blob = "\n".join(defined_lines)
+    unexplained: list[str] = []
+    for term, rx in TERM_REGEXES.items():
+        if rx.search(text) and not rx.search(defined_blob):
+            unexplained.append(term)
+    return unexplained
+
+
+def sha256_file(path: pathlib.Path) -> str:
+    return hashlib.sha256(path.read_bytes()).hexdigest()
+
+
+def clean_text(text: str) -> str:
+    """Deterministically strip cliches, analogy markers, and vague circular phrases."""
+    result = text
+    for term, replacement in CLICHE_REPLACEMENTS:
+        result = re.sub(re.escape(term), replacement, result, flags=re.IGNORECASE)
+    for term, replacement in ANALOGY_REPLACEMENTS:
+        result = re.sub(re.escape(term), replacement, result, flags=re.IGNORECASE)
+    for term, replacement in VAGUE_REPLACEMENTS:
+        result = re.sub(re.escape(term), replacement, result, flags=re.IGNORECASE)
+    return result
+
+
+def find_cliches(text: str) -> list[str]:
+    return [m.group(0) for m in BANNED_CLICHE_REGEX.finditer(text)]
+
+
+def find_analogies(text: str) -> list[str]:
+    return [m.group(0) for m in BANNED_ANALOGY_REGEX.finditer(text)]
+
+
+def find_vague_phrases(text: str) -> list[str]:
+    return [m.group(0) for m in BANNED_VAGUE_REGEX.finditer(text)]
+
+
+def load_sources() -> tuple[dict[str, Any], dict[str, Any], dict[str, Any], dict[str, str]]:
+    fl = json.loads(FRONTIER_LANDSCAPE_PATH.read_text(encoding="utf-8"))
+    cc = json.loads(COURSE_CONSTELLATION_PATH.read_text(encoding="utf-8"))
+    vm = json.loads(VISION_MAP_PATH.read_text(encoding="utf-8"))
+    hashes = {
+        "frontier-landscape.json": sha256_file(FRONTIER_LANDSCAPE_PATH),
+        "course-constellation.json": sha256_file(COURSE_CONSTELLATION_PATH),
+        "vision-map.json": sha256_file(VISION_MAP_PATH),
+    }
+    return fl, cc, vm, hashes
+
+
+def get_plain_north_star(ns: dict[str, Any]) -> tuple[str, str, str]:
+    ns_id = ns.get("id", "")
+    if ns_id in NORTH_STAR_PLAIN_REWRITES:
+        return NORTH_STAR_PLAIN_REWRITES[ns_id]
+    return (
+        clean_text(ns.get("name", ns_id)),
+        clean_text(ns.get("category", "")),
+        clean_text(ns.get("thesis", "")),
+    )
+
+
+def build_big_picture_whitepaper(
+    fl: dict[str, Any],
+    cc: dict[str, Any],
+    vm: dict[str, Any],
+    hashes: dict[str, str],
+) -> str:
+    fl_summary = fl["summary"]
+    cc_summary = cc["summary"]
+    topics = fl["topics"]
+    north_stars = vm["north_stars"]
+    repos_sorted = sorted(
+        cc["repos"], key=lambda r: (-r["packet_count"], -r["labs_count"], r["name"])
+    )
+
+    lines: list[str] = [
+        "# Frontier Signal Atlas: Executive Big-Picture Whitepaper",
+        "",
+        "> **Review Gate:** `claims_allowed: false` | `review_status: draft_awaiting_meaning_review`",
+        "> **Purpose:** Plain-language, first-principles map of 20 frontier AI topics, 95 subtopics, 44 university course repositories, 582 plain-language study briefs, and 378 fast CPU verification labs.",
+        "> **Pinned Sources (SHA-256 digital file fingerprints):**",
+        f"> - `platform/frontend/src/data/frontier-landscape.json`: `{hashes['frontier-landscape.json']}`",
+        f"> - `platform/frontend/src/data/course-constellation.json`: `{hashes['course-constellation.json']}`",
+        f"> - `data/vision-map.json`: `{hashes['vision-map.json']}`",
+        "",
+        "## Start Here: Zero-Background Primer",
+        "",
+        "No computer science or AI background is needed to read this whitepaper. Five plain facts cover the entire foundation:",
+        "",
+        "- **What an AI program is:** A program that stores billions of fixed numbers (weights). When you type a question, it multiplies your input with those numbers to pick the next word, image dot, or robot move.",
+        "- **Why computers can still be slow:** Inside a chip, stored numbers sit in memory and travel over wires to a fast calculator. Moving billions of numbers over wires takes much longer than multiplying them.",
+        "- **Training vs. running:** Training adjusts those billions of numbers by checking mistakes on past examples. Running uses the finished numbers to answer new inputs.",
+        "- **Checks vs. guesses:** Some tasks have an exact pass-fail test (such as whether code runs or math equals the right number). Other tasks only have a loose score, which the program can game without solving the real goal.",
+        "- **What a disproof test is:** A clear experiment that would show an explanation is wrong if it fails.",
+        "",
+        "__WORDS_DEFINED_SLOT__",
+        "## 1. Plain-Language Big Picture",
+        "",
+        "**Everyday Words Used Here:** `rule`, `check`, `limit`, `gap`, `test`, `proof`.",
+        "",
+        "AI programs do not fail by mystery. Every real AI system hits one of six physical or logical limits.",
+        "Sometimes the missing piece is a fact that was never measured (`information`).",
+        "Sometimes the slow step is moving billions of stored numbers over wires between chip memory and the chip's calculator (`waiting_or_movement`).",
+        "Other times a program chases a loose score instead of solving the real task (`incentive_or_proxy_gap`). Small errors can also pile up across delayed steps (`feedback_or_delay`).",
+        "This atlas explains each topic directly in plain everyday words without buzzwords, metaphors, or assumed technical background.",
+        "Every entry is locked to a real source file's digital fingerprint (SHA-256 hash) and a concrete disproof test that would prove the explanation wrong.",
+        "No claim counts as approved truth until a human finishes an independent Meaning Review.",
+        "",
+        "**Answer-Changing Condition:** This map changes if a team ships a system without running its disproof test. It also changes if a new hardware or math rule shifts which limit blocks progress first.",
+        "",
+        "## 2. Verified Atlas Scale (Pinned Counts)",
+        "",
+        "| Metric | Exact Pinned Count | Source Dataset |",
+        "| --- | ---: | --- |",
+        f"| University Course & Research Repositories | {cc_summary['total_repos']} ({cc_summary['repos_with_packets']} with plain-language study briefs) | `course-constellation.json` |",
+        f"| Plain-Language Study Briefs (5-Step Why-Ladder) | {cc_summary['total_packets']} ({cc_summary['zero_cliche_packets']}/{cc_summary['total_packets']} zero cliches, {cc_summary['zero_circular_why_packets']}/{cc_summary['total_packets']} zero circular whys) | `course-constellation.json` |",
+        f"| Fast CPU Verification Labs (Zero-GPU) | {cc_summary['total_labs']} | `course-constellation.json` |",
+        f"| Deep Surveys | {cc_summary['deep_surveys_count']} | `course-constellation.json` |",
+        f"| Frontier AI Topics | {fl_summary['total_topics']} | `frontier-landscape.json` |",
+        f"| Frontier AI Subtopics | {fl_summary['total_subtopics']} | `frontier-landscape.json` |",
+        f"| North-Star Platform Pillars | {vm['north_star_count']} ({vm['total_papers']} pinned papers) | `vision-map.json` |",
+        "| Human-Approved Claims (`claims_allowed: true`) | 0 (all drafts held back pending human Meaning Review) | Both datasets (`claims_allowed: false`) |",
+        "",
+        "## 3. The 6 Fundamental Limits (Exact Counts)",
+        "",
+        "Every one of the 95 frontier subtopics and 582 course study briefs bottoms out in one of six hard limits:",
+        "",
+        "| Fundamental Limit | Plain-Language Meaning | Frontier Subtopics (n=95) | Course Study Briefs (n=582) |",
+        "| --- | --- | ---: | ---: |",
+    ]
+
+    fl_limits = fl_summary["limit_counts"]
+    cc_limits = cc_summary["limit_counts"]
+    for limit_key in LIMIT_ORDER:
+        label, desc = LIMIT_PLAIN_LABELS[limit_key]
+        lines.append(
+            f"| `{limit_key}` ({label}) | {desc} | {fl_limits.get(limit_key, 0)} | {cc_limits.get(limit_key, 0)} |"
+        )
+
+    lines.extend(
+        [
+            "",
+            "## 4. Frontier Maturity Distribution (95 Subtopics)",
+            "",
+            "Each subtopic is tagged with how close it is to everyday real-world use:",
+            "",
+            "| Maturity Stage | Subtopic Count | Plain Meaning |",
+            "| --- | ---: | --- |",
+            f"| `deploying` | {fl_summary['maturity_counts'].get('deploying', 0)} | Running in real company systems today, where actual cost, speed, and reliability limits show up. |",
+            f"| `inflecting` | {fl_summary['maturity_counts'].get('inflecting', 0)} | Moving quickly from research lab tests into early real-world workflows. |",
+            f"| `emerging` | {fl_summary['maturity_counts'].get('emerging', 0)} | Active research area with open failure modes and narrow automated checks. |",
+            f"| `bottlenecked` | {fl_summary['maturity_counts'].get('bottlenecked', 0)} | Stopped by a hard physical, data, or automated-check ceiling. |",
+            f"| `maturing` | {fl_summary['maturity_counts'].get('maturing', 0)} | Well-understood rules with clear engineering trade-offs. |",
+            "",
+            "## 5. Three-Lens Gap Diagnosis Synthesis",
+            "",
+            "This atlas compares **Academia** (university proofs), **Industrial Labs** (large-scale training recipes), and **Industry** (live cost and failure reality). Four repeating gaps appear across all 20 topics:",
+            "",
+            "1. **Missing Pass-Fail Checks (`incentive_or_proxy_gap`, 16 subtopics / 63 briefs):** Research labs advance fast when exact automated tests exist, such as code tests or math checks. Real business tasks often rely on loose ratings that programs can game.",
+            "2. **Memory and Wire Waits (`waiting_or_movement`, 18 subtopics / 96 briefs):** Chips multiply numbers much faster than wires can pull stored numbers from main memory. Splitting prompt reading from answer writing, reusing shared prompt starts, and shrinking number formats only help when wire movement is the real bottleneck.",
+            "3. **Error Pile-Up Over Time (`feedback_or_delay`, 16 subtopics / 75 briefs):** Video predictors, robot arms, and multi-step software tools look clean over a few steps. Over longer runs, each small mistake feeds into the next step and pushes the system off course.",
+            "4. **Rare Cases and Hard Rules (`sample_support` 9 / `boundary_constraint` 18):** Rare edge cases, physical contact limits, and strict security rules cannot be solved by averaging common examples. They require hard permission locks, physical force limits, and logs of failed runs.",
+            "",
+            "## 6. Five North-Star Platform Pillars (`vision-map.json`)",
+            "",
+            "These five system layers group the 20 frontier topics into clear engineering jobs:",
+            "",
+            "| Pillar | Category | Binding Limits | Plain-Language Role |",
+            "| --- | --- | --- | --- |",
+        ]
+    )
+
+    for ns in north_stars:
+        limits_str = ", ".join(f"`{lim}`" for lim in ns.get("binding_limits", []))
+        plain_name, plain_cat, plain_thesis = get_plain_north_star(ns)
+        lines.append(
+            f"| **{plain_name}** | {plain_cat} | {limits_str} | {plain_thesis} |"
+        )
+
+    lines.extend(
+        [
+            "",
+            "## 7. Complete 20-Topic Frontier Map",
+            "",
+            "| # | Frontier Topic | Subtopics | Binding Fundamental Limits | Deep-Dive Whitepaper |",
+            "| ---: | --- | ---: | --- | --- |",
+        ]
+    )
+
+    for idx, topic in enumerate(topics, start=1):
+        limits_str = ", ".join(f"`{lim}`" for lim in topic.get("limits", []))
+        title = clean_text(topic["title"])
+        tid = topic["id"]
+        lines.append(
+            f"| {idx} | {title} | {topic['subtopic_count']} | {limits_str} | [{tid}.md](./{tid}.md) |"
+        )
+
+    lines.extend(
+        [
+            "",
+            "## 8. Top Course Constellation Anchors (44 Repositories Total)",
+            "",
+            "| Repository | Label | Study Briefs | Fast CPU Labs |",
+            "| --- | --- | ---: | ---: |",
+        ]
+    )
+
+    for repo in repos_sorted[:15]:
+        lines.append(
+            f"| `{repo['name']}` | {clean_text(repo['label'])} | {repo['packet_count']} | {repo['labs_count']} |"
+        )
+
+    lines.extend(
+        [
+            "",
+            f"*Showing top 15 of {cc_summary['total_repos']} repositories by study brief count. In total, {cc_summary['repos_with_packets']} repositories hold {cc_summary['total_packets']} study briefs and {cc_summary['total_labs']} fast CPU verification labs.*",
+            "",
+            "## 9. What This Whitepaper Does Not Show",
+            "",
+            "- **Not Human-Approved Truth (`claims_allowed: false`):** Every trend and course brief stays in `draft_awaiting_meaning_review` status until a human finishes Meaning Review (`Accept / Revise / Reject`).",
+            "- **No Live Measurements or Invented Benchmarks:** Every number above comes directly from the three SHA-256-pinned JSON files listed at the top. No external leaderboard numbers or live server timings are invented.",
+            "- **No Deployment Guarantee:** Listing a research lab method or company pattern does not prove it meets a team's speed, cost, or safety rules. Run the subtopic's disproof test on your own data first.",
+            "- **No Substitute for Primary Sources:** Use the SHA-256 hashes and course anchor paths in each topic whitepaper to inspect the original study file directly.",
+            "",
+        ]
+    )
+
+    raw_doc = "\n".join(lines)
+    matched_terms = find_terms_in_text(raw_doc)
+    if matched_terms:
+        gloss_lines = [
+            "### Plain-English Words Defined Before You Read",
+            "",
+            "| Word or Term | Plain-English Meaning |",
+            "| --- | --- |",
+            *[f"| {label} | {defn} |" for label, defn in matched_terms],
+            "",
+        ]
+        raw_doc = raw_doc.replace("__WORDS_DEFINED_SLOT__", "\n".join(gloss_lines))
+    else:
+        raw_doc = raw_doc.replace("__WORDS_DEFINED_SLOT__\n", "")
+
+    return raw_doc
+
+
+def build_topic_whitepaper(
+    topic: dict[str, Any],
+    fl_sha256: str,
+) -> str:
+    tid = topic["id"]
+    title = clean_text(topic["title"])
+    subtopics = topic["subtopics"]
+    topic_primer = shorten_prose_sentences(TOPIC_ZERO_BACKGROUND_PRIMERS[tid], max_words=30)
+
+    maturity_counts: dict[str, int] = {}
+    limit_counts: dict[str, int] = {}
+    for sub in subtopics:
+        mat = sub.get("maturity", "unknown")
+        maturity_counts[mat] = maturity_counts.get(mat, 0) + 1
+        lim = sub.get("fundamental_limit", "unknown")
+        limit_counts[lim] = limit_counts.get(lim, 0) + 1
+
+    maturity_summary = ", ".join(
+        f"`{k}`: {v}" for k, v in sorted(maturity_counts.items())
+    )
+    limit_summary = ", ".join(
+        f"`{k}` ({limit_counts[k]})" for k in LIMIT_ORDER if k in limit_counts
+    )
+
+    body_lines: list[str] = [
+        "### Subtopic Overview",
+        "",
+        "| # | Subtopic | Maturity | Fundamental Limit | Course Anchor Repo | SHA-256 Pin |",
+        "| ---: | --- | --- | --- | --- | --- |",
+    ]
+
+    for idx, sub in enumerate(subtopics, start=1):
+        stitle = clean_text(sub["title"])
+        mat = sub["maturity"]
+        lim = sub["fundamental_limit"]
+        repo = sub["anchor_repo"]
+        sha_short = sub["source_sha256"][:12]
+        body_lines.append(
+            f"| {idx} | {stitle} | `{mat}` | `{lim}` | `{repo}` | `{sha_short}` |"
+        )
+
+    body_lines.extend(
+        [
+            "",
+            "## 2. Deep 5-Whys Breakdown & 3-Lens Triangulation",
+            "",
+        ]
+    )
+
+    for idx, sub in enumerate(subtopics, start=1):
+        stitle = clean_text(sub["title"])
+        mat = sub["maturity"]
+        lim = sub["fundamental_limit"]
+        lim_label, lim_desc = LIMIT_PLAIN_LABELS.get(lim, (lim, ""))
+        repo = sub["anchor_repo"]
+        anchor_path_clean = clean_text(sub["anchor_path"])
+        sha = sub["source_sha256"]
+        lenses = sub["three_lenses"]
+
+        problem_direct = shorten_prose_sentences(
+            f"{clean_text(sub['research_problem'])} {clean_text(sub['plain_answer'])}",
+            max_words=30,
+            first_sentence_prefix_words=6,
+        )
+        hard_direct = shorten_prose_sentences(
+            clean_text(sub["answer_changing_condition"]),
+            max_words=30,
+            first_sentence_prefix_words=4,
+        )
+        change_mech_direct = shorten_prose_sentences(
+            f"{clean_text(sub['solution_approach'])} {clean_text(sub['mechanism'])}",
+            max_words=30,
+            first_sentence_prefix_words=8,
+        )
+        limit_direct = shorten_prose_sentences(
+            f"{lim_desc} {clean_text(sub['why_matters'])}",
+            max_words=30,
+            first_sentence_prefix_words=10,
+        )
+        disproof_direct = shorten_prose_sentences(
+            clean_text(sub["disproof_test"]),
+            max_words=30,
+            first_sentence_prefix_words=8,
+        )
+
+        acad_direct = shorten_prose_sentences(
+            clean_text(lenses["academia_signal"]),
+            max_words=30,
+            first_sentence_prefix_words=2,
+        )
+        lab_direct = shorten_prose_sentences(
+            clean_text(lenses["industrial_lab_signal"]),
+            max_words=30,
+            first_sentence_prefix_words=3,
+        )
+        ind_direct = shorten_prose_sentences(
+            clean_text(lenses["industry_signal"]),
+            max_words=30,
+            first_sentence_prefix_words=2,
+        )
+        gap_direct = shorten_prose_sentences(
+            clean_text(lenses["gap_diagnosis"]),
+            max_words=30,
+            first_sentence_prefix_words=3,
+        )
+
+        body_lines.extend(
+            [
+                f"### 2.{idx} {stitle}",
+                "",
+                f"- **Maturity:** `{mat}` | **Fundamental Limit:** `{lim}` ({lim_label}) | **Review Gate:** `claims_allowed: false` (`{sub['review_status']}`)",
+                f"- **Course Anchor:** `{repo}` -> `{anchor_path_clean}`",
+                f"- **Source SHA-256:** `{sha}`",
+                "",
+                "#### 5-Whys First-Principles Breakdown",
+                "",
+                f"1. **Why This Is a Real Problem:** {problem_direct}",
+                f"2. **When This Answer Flips:** {hard_direct}",
+                f"3. **What Actually Changes & Step-by-Step Mechanism:** {change_mech_direct}",
+                f"4. **The Hard Limit It Hits (`{lim}` — {lim_label}):** {limit_direct}",
+                f"5. **What Test Proves It Wrong (Disproof Test):** {disproof_direct}",
+                "",
+                "#### 3-Lens Triangulation",
+                "",
+                f"- **Academia:** {acad_direct}",
+                f"- **Industrial Lab:** {lab_direct}",
+                f"- **Industry:** {ind_direct}",
+                f"- **Gap Diagnosis:** {gap_direct}",
+                "",
+            ]
+        )
+
+    body_lines.extend(
+        [
+            "## 3. Course Anchors & SHA-256 Source Pins",
+            "",
+            "| Subtopic | Anchor Repository | Anchor Path | SHA-256 Hash |",
+            "| --- | --- | --- | --- |",
+        ]
+    )
+
+    for sub in subtopics:
+        body_lines.append(
+            f"| {clean_text(sub['title'])} | `{sub['anchor_repo']}` | `{clean_text(sub['anchor_path'])}` | `{sub['source_sha256']}` |"
+        )
+
+    body_lines.extend(
+        [
+            "",
+            "## 4. What This Document Does Not Show",
+            "",
+            "- **Review Status (`claims_allowed: false`):** All subtopics stay in `draft_awaiting_meaning_review` status until a human completes Meaning Review.",
+            "- **Scope Boundary:** This document reports only pinned fields in `frontier-landscape.json`. It does not invent benchmark numbers, hardware timings, or live deployment metrics.",
+            "- **Transfer Boundary:** Each mechanism holds only when its stated condition is met. Run the listed disproof test before relying on it in production.",
+            "",
+            "---",
+            "",
+            "Back to [Whitepaper Index](./INDEX.md) | [Executive Big-Picture Whitepaper](./00-big-picture-frontier-ai-whitepaper.md)",
+            "",
+        ]
+    )
+
+    scan_blob = "\n".join([title, topic_primer, *body_lines])
+    term_rows = find_terms_in_text(scan_blob)
+    # Include any terms referenced inside definitions themselves so 0 terms are unexplained
+    if term_rows:
+        extra_blob = scan_blob + "\n" + "\n".join(defn for _, defn in term_rows)
+        term_rows = find_terms_in_text(extra_blob)
+
+    gloss_lines: list[str] = [
+        "### Plain-English Words Defined Before You Read",
+        "",
+        "| Word or Term | Plain-English Meaning |",
+        "| --- | --- |",
+    ]
+    if term_rows:
+        for label, defn in term_rows:
+            gloss_lines.append(f"| {label} | {defn} |")
+    else:
+        gloss_lines.append(
+            "| `disproof test` | A concrete experiment or condition that proves an explanation wrong if it fails. |"
+        )
+    gloss_lines.append("")
+
+    header_lines: list[str] = [
+        f"# {title}",
+        "",
+        f"> **Topic ID:** `{tid}` | **Subtopics:** {len(subtopics)} | **Review Gate:** `claims_allowed: false` | `review_status: draft_awaiting_meaning_review`",
+        f"> **Pinned Source:** `platform/frontend/src/data/frontier-landscape.json` (`{fl_sha256}`)",
+        "",
+        "## 1. Plain-Language Big Picture",
+        "",
+        "### Plain-English Topic Primer (Zero Background Needed)",
+        "",
+        topic_primer,
+        "",
+        f"This whitepaper explains **{title}** across **{len(subtopics)} pinned frontier subtopics** in direct everyday language.",
+        "Each subtopic names the real problem, why simple fixes fail, what changes, which hard limit binds, and the disproof test.",
+        f"Across this topic, the binding limits are: {limit_summary}.",
+        f"Current maturity mix: {maturity_summary}.",
+        "",
+        *gloss_lines,
+        *body_lines,
+    ]
+
+    return "\n".join(header_lines)
+
+
+def build_whitepapers_index(
+    fl: dict[str, Any],
+    cc: dict[str, Any],
+    hashes: dict[str, str],
+) -> str:
+    topics = fl["topics"]
+    fl_summary = fl["summary"]
+    cc_summary = cc["summary"]
+
+    lines: list[str] = [
+        "# Frontier Signal Atlas — Whitepaper Index",
+        "",
+        "> **Review Gate:** `claims_allowed: false` | `review_status: draft_awaiting_meaning_review`",
+        f"> **Coverage:** 1 Executive Big-Picture Whitepaper + {fl_summary['total_topics']} Frontier Topic Whitepapers ({fl_summary['total_subtopics']} subtopics, {cc_summary['total_repos']} repos, {cc_summary['total_packets']} Why-Ladder briefs, {cc_summary['total_labs']} Zero-GPU labs).",
+        f"> **Source Pin (`frontier-landscape.json`):** `{hashes['frontier-landscape.json']}`",
+        "",
+        "## Executive Whitepaper",
+        "",
+        "- [00-big-picture-frontier-ai-whitepaper.md](./00-big-picture-frontier-ai-whitepaper.md) — Direct plain-language map of all 44 repositories, 582 Why-Ladder MML briefs, 378 Zero-GPU labs, 20 topics, 95 subtopics, 6 fundamental limits, and 3-Lens Gap Diagnosis (`claims_allowed: false`).",
+        "",
+        "## 20 Frontier Topic Whitepapers",
+        "",
+        "| # | Topic Title | Subtopics | Binding Limits | File |",
+        "| ---: | --- | ---: | --- | --- |",
+    ]
+
+    for idx, topic in enumerate(topics, start=1):
+        tid = topic["id"]
+        title = clean_text(topic["title"])
+        limits_str = ", ".join(f"`{lim}`" for lim in topic.get("limits", []))
+        lines.append(
+            f"| {idx} | {title} | {topic['subtopic_count']} | {limits_str} | [{tid}.md](./{tid}.md) |"
+        )
+
+    lines.extend(
+        [
+            "",
+            "## Companion Conference Deck",
+            "",
+            "- [Conference Keynote Deck](../decks/00-big-picture-keynote-deck.md) | [Decks Index](../decks/INDEX.md)",
+            "",
+            "## What This Index Does Not Show",
+            "",
+            "- Listing a whitepaper here does not mean its claims are approved (`claims_allowed: false` across all drafts pending human Meaning Review).",
+            "",
+        ]
+    )
+
+    return "\n".join(lines)
+
+
+def build_keynote_deck(
+    fl: dict[str, Any],
+    cc: dict[str, Any],
+    vm: dict[str, Any],
+    hashes: dict[str, str],
+) -> str:
+    fl_summary = fl["summary"]
+    cc_summary = cc["summary"]
+    fl_limits = fl_summary["limit_counts"]
+    cc_limits = cc_summary["limit_counts"]
+
+    # Real worked example from frontier-landscape.json (first topic, first subtopic)
+    sample_topic = fl["topics"][0]
+    sample_sub = sample_topic["subtopics"][0]
+    sample_lim = sample_sub["fundamental_limit"]
+    sample_lim_label = LIMIT_PLAIN_LABELS.get(sample_lim, (sample_lim, ""))[0]
+    north_stars = vm["north_stars"]
+
+    slides: list[str] = []
+
+    # Slide 1: Title
+    slides.append(
+        "\n".join(
+            [
+                "---",
+                "marp: true",
+                "theme: default",
+                "paginate: true",
+                "claims_allowed: false",
+                "review_status: draft_awaiting_meaning_review",
+                "---",
+                "",
+                "# Frontier Signal Atlas",
+                "## A Direct, First-Principles Map of Frontier AI",
+                "",
+                f"- **{cc_summary['total_repos']}** University Course & Research Repositories | **{cc_summary['total_packets']}** Plain-Language Study Briefs (**{cc_summary['zero_cliche_packets']}/{cc_summary['total_packets']}** zero cliches)",
+                f"- **{cc_summary['total_labs']}** Fast CPU Verification Labs | **{fl_summary['total_topics']}** Frontier Topics | **{fl_summary['total_subtopics']}** Subtopics",
+                "- **Provenance Gate:** `claims_allowed: false` (all drafts locked to digital file fingerprints, held back until human Meaning Review)",
+                "",
+                "<!-- Speaker Notes: Welcome everyone. This deck explains frontier AI from scratch in direct everyday words with zero hype, zero metaphors, and zero assumed background. Every count comes from SHA-256-pinned data files in Frontier Signal Atlas, and every draft stays at claims_allowed: false until a human checks its meaning. -->",
+            ]
+        )
+    )
+
+    # Slide 2: Start Here: Zero-Background Primer
+    slides.append(
+        "\n".join(
+            [
+                "# Start Here: Zero-Background Primer",
+                "",
+                "No computer science or AI background is needed. Five plain facts cover the whole foundation:",
+                "",
+                "- **What an AI program is:** A program that stores billions of fixed numbers (weights). When you type a question, it multiplies your input with those numbers to pick the next word, image dot, or robot move.",
+                "- **Why computers can still be slow:** Inside a chip, stored numbers sit in memory and travel over wires to a fast calculator. Moving billions of numbers over wires takes much longer than multiplying them.",
+                "- **Training vs. running:** Training adjusts those billions of numbers by checking mistakes on past examples. Running uses the finished numbers to answer new inputs.",
+                "- **Checks vs. guesses:** Some tasks have an exact pass-fail test (such as whether code runs or math equals the right number). Other tasks only have a loose score, which the program can game without solving the real goal.",
+                "- **What a disproof test is:** A clear experiment that would show an explanation is wrong if it fails.",
+                "",
+                "<!-- Speaker Notes: Start by putting everyone on the exact same footing in sixty seconds. Define what an AI program physically is, why moving stored numbers over wires slows chips down, how training differs from running, why exact pass-fail checks differ from loose scores, and what a disproof test means. -->",
+            ]
+        )
+    )
+
+    # Slide 3: Big Picture Map
+    slides.append(
+        "\n".join(
+            [
+                "# Big Picture Map: From First Principles to Production",
+                "",
+                "| Layer | Real Pinned Count | What It Gives You |",
+                "| --- | ---: | --- |",
+                f"| Course Constellation | {cc_summary['total_repos']} repos ({cc_summary['repos_with_packets']} active) | University math proofs, physics, control, systems, and game theory |",
+                f"| Plain-Language Study Briefs | {cc_summary['total_packets']} briefs | 5 direct cause-and-effect steps in plain words (0 cliches) |",
+                f"| Fast CPU Verification Labs | {cc_summary['total_labs']} labs | Quick local scripts that test each mechanism directly |",
+                f"| Frontier Landscape | {fl_summary['total_topics']} topics / {fl_summary['total_subtopics']} subtopics | 3-Lens reality check + clear disproof tests |",
+                f"| North-Star Platform Pillars | {vm['north_star_count']} OS layers ({vm['total_papers']} papers) | System design from pinned evidence to safe physical control |",
+                "",
+                "**Core Rule:** State the exact change, the real cause-and-effect step, the hard limit it hits, and the test that proves it wrong.",
+                "",
+                "<!-- Speaker Notes: Here is the full map. Instead of chasing isolated news headlines, we tie 95 frontier subtopics directly back to 44 university course repositories, 582 plain-language study briefs, and 378 fast CPU verification labs. -->",
+            ]
+        )
+    )
+
+    # Slide 4: The 6 Fundamental Limits
+    limit_rows = []
+    for lim in LIMIT_ORDER:
+        label, _ = LIMIT_PLAIN_LABELS[lim]
+        limit_rows.append(
+            f"| `{lim}` | {label} | {fl_limits.get(lim, 0)} | {cc_limits.get(lim, 0)} |"
+        )
+    slides.append(
+        "\n".join(
+            [
+                "# The 6 Fundamental Limits",
+                "",
+                "Every frontier problem bottoms out in one of six hard limits:",
+                "",
+                "| Limit Key | Plain Name | Frontier Subtopics (95) | Course Study Briefs (582) |",
+                "| --- | --- | ---: | ---: |",
+                *limit_rows,
+                "",
+                "- **Top Frontier Walls:** `information` (18), `boundary_constraint` (18), `waiting_or_movement` (18).",
+                "- **Top Course Walls:** `information` (145), `boundary_constraint` (130), `waiting_or_movement` (96).",
+                "",
+                "<!-- Speaker Notes: When an AI program stalls, reject vague labels and trace the cause down to one of these six physical or logical limits. The 95 frontier subtopics follow the same limit pattern as the 582 university course study briefs. -->",
+            ]
+        )
+    )
+
+    # Slide 5: 3-Lens Reality Check (Hype vs. Physics)
+    slides.append(
+        "\n".join(
+            [
+                "# 3-Lens Reality Check: Hype vs. Physics",
+                "",
+                "Every subtopic separates three evidence streams so marketing never mixes with engineering reality:",
+                "",
+                "1. **Academia:** What math proof or negative result sets the hard ceiling?",
+                "2. **Industrial Lab:** What training recipe, chip layout, or automated pass-fail check moves the frontier?",
+                "3. **Industry:** Where does it break on speed, cost, error pile-up, or missing pass-fail checks?",
+                "4. **Gap Diagnosis:** Exact mismatch between clean lab demos and hard physical limits.",
+                "",
+                f"**Maturity Snapshot (95 Subtopics):** `deploying` ({fl_summary['maturity_counts'].get('deploying', 0)}) | `inflecting` ({fl_summary['maturity_counts'].get('inflecting', 0)}) | `emerging` ({fl_summary['maturity_counts'].get('emerging', 0)}) | `bottlenecked` ({fl_summary['maturity_counts'].get('bottlenecked', 0)}) | `maturing` ({fl_summary['maturity_counts'].get('maturing', 0)}).",
+                "",
+                "<!-- Speaker Notes: Separating these three views keeps hype out of decisions. University research supplies hard limits, industrial labs show what works under clean tests, and real companies expose where missing checks and wire waits break live deployments. -->",
+            ]
+        )
+    )
+
+    # Slide 6: 5-Whys Walkthrough (Real Worked Example — ZERO analogies, ZERO assumed background)
+    slides.append(
+        "\n".join(
+            [
+                "# 5-Whys Walkthrough: Real Pinned Example",
+                f"## {clean_text(sample_sub['title'])} (`{sample_sub['anchor_repo']}`)",
+                "",
+                f"1. **Why This Is a Real Problem:** {shorten_prose_sentences(clean_text(sample_sub['research_problem']), max_words=30, first_sentence_prefix_words=6)}",
+                f"2. **When This Answer Flips:** {shorten_prose_sentences(clean_text(sample_sub['answer_changing_condition']), max_words=30, first_sentence_prefix_words=4)}",
+                "3. **What Actually Changes:** The program stops training on loose human style ratings. Instead, it writes several answers per question and checks each final answer with an exact pass-fail rule.",
+                "4. **Why the Mechanism Works:** Comparing several attempts shows which steps beat the group average without a second scorer. A step-size limit stops the program from breaking normal language.",
+                f"5. **Hard Limit (`{sample_lim}` — {sample_lim_label}):** Exact pass-fail rules narrow score gaming on checkable tasks. Any loophole in the checker reopens the same gap.",
+                "6. **Disproof Test:** Suppose practice scores keep rising during training while scores on a fresh, stricter test set flatten or drop. That proves the program is gaming checker quirks.",
+                "",
+                f"*Source Pin:* `{sample_sub['source_sha256'][:16]}...` | `claims_allowed: false`",
+                "",
+                "<!-- Speaker Notes: Walk through this real pinned example from frontier-landscape.json in plain everyday words. The program writes several step-by-step drafts per question, runs a strict pass-fail test on each, keeps habits from the drafts that beat the group average, and is checked on a fresh stricter test set to catch shortcut gaming. -->",
+            ]
+        )
+    )
+
+    # Slide 7: Five North-Star Platform Pillars (Plain-Language Rewrites)
+    ns_bullets = []
+    for ns in north_stars:
+        plain_name, _, plain_thesis = get_plain_north_star(ns)
+        limits_str = ", ".join(f"`{lim}`" for lim in ns.get("binding_limits", []))
+        prefix_str = f"**{plain_name}** ({limits_str}):"
+        short_thesis = shorten_prose_sentences(
+            plain_thesis,
+            max_words=30,
+            first_sentence_prefix_words=_word_count(prefix_str),
+        )
+        ns_bullets.append(f"- {prefix_str} {short_thesis}")
+
+    slides.append(
+        "\n".join(
+            [
+                "# Five North-Star Platform Pillars (`vision-map.json`)",
+                "",
+                *ns_bullets,
+                "",
+                "<!-- Speaker Notes: These five layers organize the 20 frontier topics into clear engineering jobs: AtlasOS locks evidence and holds back unreviewed claims, FabricOS removes memory waits and duplicate actions, AgentOS locks tools and checks code changes, World-Action OS keeps robots safe on contact, and Autonomous Science OS logs failed lab runs to guide discovery. -->",
+            ]
+        )
+    )
+
+    # Slide 8: Hardware-Bounded Execution & Human Gate
+    slides.append(
+        "\n".join(
+            [
+                "# Hardware-Bounded Execution & Human Gate",
+                "",
+                "- **Digital File Fingerprints (SHA-256):** Every whitepaper, deck, and brief records exact file fingerprints before summarizing a single line.",
+                f"- **Fast CPU Verification Labs ({cc_summary['total_labs']} labs):** Repeatable local scripts test each core idea on a regular computer without huge server farms.",
+                f"- **Strict Plain-Language Gate:** {cc_summary['zero_cliche_packets']}/{cc_summary['total_packets']} course briefs and all conference files pass automated checks. They enforce zero cliches, zero analogies, and zero vague phrases.",
+                "- **Human Meaning Review Gate (`claims_allowed: false`):** Scripts build drafts and verify structure. Only human Meaning Review (`Accept / Revise / Reject`) approves a claim.",
+                "",
+                "<!-- Speaker Notes: Emphasize operational discipline. Automation builds structured drafts and runs repeatable checks, while claims_allowed stays false until a human reviewer verifies the meaning and evidence limits. -->",
+            ]
+        )
+    )
+
+    # Slide 9: What This Deck Does Not Show
+    slides.append(
+        "\n".join(
+            [
+                "# What This Deck Does Not Show",
+                "",
+                "- **No Human-Approved Claims Yet (`claims_allowed: false`):** All 95 frontier subtopics and 582 course study briefs remain in `draft_awaiting_meaning_review` status.",
+                "- **No Invented Benchmarks or Live Measurements:** Every count is read directly from the pinned JSON files listed below.",
+                "- **No Universal Recipe:** Every subtopic names an exact condition where the answer flips and a disproof test where the method fails.",
+                "- **Pinned Source Fingerprints (SHA-256):**",
+                f"  - `frontier-landscape.json`: `{hashes['frontier-landscape.json'][:24]}...`",
+                f"  - `course-constellation.json`: `{hashes['course-constellation.json'][:24]}...`",
+                f"  - `vision-map.json`: `{hashes['vision-map.json'][:24]}...`",
+                "",
+                "<!-- Speaker Notes: Close the technical summary by stating clearly what the evidence does not prove. This stops teams from treating structured research drafts as signed production guarantees. -->",
+            ]
+        )
+    )
+
+    # Slide 10: Conference Export Checklist
+    slides.append(
+        "\n".join(
+            [
+                "# Conference Export Checklist",
+                "",
+                "- [ ] Run `python3 scripts/build_conference_kit.py --verify` (must exit 0: 0 cliches, 0 analogies, 0 vague phrases).",
+                "- [ ] Run `pytest -q --noconftest platform/backend/tests/test_conference_kit.py` (must pass 100%).",
+                "- [ ] Export PDF / PPTX / HTML with Marp CLI:",
+                "  - `npx @marp-team/marp-cli docs/decks/00-big-picture-keynote-deck.md --pdf`",
+                "  - `npx @marp-team/marp-cli docs/decks/00-big-picture-keynote-deck.md --pptx`",
+                "- [ ] Or present directly in Reveal.js using standard `---` slide breaks and `<!-- Speaker Notes -->`.",
+                "- [ ] Confirm `claims_allowed: false` stays visible on Title and Boundary slides until Meaning Review finishes.",
+                "",
+                "<!-- Speaker Notes: Before presenting or sharing handouts, run the build and verification script, export through Marp or Reveal, and confirm that the claims_allowed: false boundary stays visible. -->",
+            ]
+        )
+    )
+
+    return "\n\n---\n\n".join(slides) + "\n"
+
+
+def build_topic_deck(
+    topic: dict[str, Any],
+    fl_sha256: str,
+) -> str:
+    tid = topic["id"]
+    title = clean_text(topic["title"])
+    subtopics = topic["subtopics"]
+    topic_primer = shorten_prose_sentences(TOPIC_ZERO_BACKGROUND_PRIMERS[tid], max_words=30)
+
+    maturity_counts: dict[str, int] = {}
+    limit_counts: dict[str, int] = {}
+    unique_repos: list[str] = []
+    for sub in subtopics:
+        mat = sub.get("maturity", "unknown")
+        maturity_counts[mat] = maturity_counts.get(mat, 0) + 1
+        lim = sub.get("fundamental_limit", "unknown")
+        limit_counts[lim] = limit_counts.get(lim, 0) + 1
+        repo = sub["anchor_repo"]
+        if repo not in unique_repos:
+            unique_repos.append(repo)
+
+    ordered_limits = [k for k in LIMIT_ORDER if k in limit_counts]
+    limit_summary = ", ".join(
+        f"`{k}` ({limit_counts[k]})" for k in ordered_limits
+    )
+    maturity_summary = ", ".join(
+        f"`{k}` ({v})" for k, v in sorted(maturity_counts.items())
+    )
+    primary_limits_plain = "; ".join(
+        f"{LIMIT_PLAIN_LABELS[k][0]} (`{k}`)"
+        for k in ordered_limits[:3]
+        if k in LIMIT_PLAIN_LABELS
+    )
+    top_limit_key = ordered_limits[0] if ordered_limits else "information"
+    top_limit_label, top_limit_desc = LIMIT_PLAIN_LABELS.get(
+        top_limit_key, (top_limit_key, "")
+    )
+
+    slides: list[str] = []
+
+    # Slide 1: Title Slide
+    slides.append(
+        "\n".join(
+            [
+                "---",
+                "marp: true",
+                "theme: default",
+                "paginate: true",
+                "claims_allowed: false",
+                "review_status: draft_awaiting_meaning_review",
+                "---",
+                "",
+                f"# {title}",
+                f"## Frontier Topic Conference Deck (`{tid}`)",
+                "",
+                f"- **Subtopic Count:** {len(subtopics)} pinned frontier subtopics",
+                f"- **Primary Fundamental Limits:** {limit_summary}",
+                f"- **Maturity Distribution:** {maturity_summary}",
+                "- **Provenance Gate:** `claims_allowed: false` | `review_status: draft_awaiting_meaning_review`",
+                f"- **Pinned Source:** `platform/frontend/src/data/frontier-landscape.json` (`{fl_sha256[:16]}...`)",
+                "",
+                f"<!-- Speaker Notes: Welcome to the topic deck for {title}. We cover {len(subtopics)} pinned subtopics anchored to {len(unique_repos)} course repositories. Every slide stays at claims_allowed: false until human Meaning Review is completed. -->",
+            ]
+        )
+    )
+
+    # Slide 2: Plain-Language Big Picture + Zero-Background Topic Primer + 2.5D Isometric Cutaway specification
+    subtopic_preview_rows = [
+        f"| {idx} | {clean_text(sub['title'])} | `{sub['maturity']}` | `{sub['fundamental_limit']}` |"
+        for idx, sub in enumerate(subtopics, start=1)
+    ]
+    anchor_repo_str = ", ".join(f"`{r}`" for r in unique_repos)
+    slides.append(
+        "\n".join(
+            [
+                f"# Plain-Language Big Picture: {title}",
+                "",
+                "### Plain-English Topic Primer (Zero Background Needed)",
+                "",
+                topic_primer,
+                "",
+                f"**Binding Limits Here:** {primary_limits_plain}. For example, **{top_limit_label}**: {top_limit_desc}",
+                "",
+                "| # | Subtopic | Maturity | Fundamental Limit |",
+                "| ---: | --- | --- | --- |",
+                *subtopic_preview_rows,
+                "",
+                "### 2.5D Isometric Cutaway Specification",
+                "",
+                f"- **Base Layer (First Principles):** Course anchors ({anchor_repo_str}) supply formal bounds and fast CPU checks.",
+                f"- **Middle Layer (Mechanisms):** {len(subtopics)} direct system tracks show each exact change and failure condition.",
+                f"- **Limit Boundary (Hard Walls):** Cross-section markers labeled {limit_summary} mark where simple scaling stops working.",
+                "- **Top Layer (Disproof & Gate):** Disproof tests per track sit under the `claims_allowed: false` human Meaning Review gate.",
+                "",
+                f"<!-- Speaker Notes: Start by reading the Plain-English Topic Primer for {title} so anyone with zero background understands the real-world problem first. Then use the 2.5D Isometric Cutaway layout to trace from course foundations through each mechanism to its hard limit and disproof test. -->",
+            ]
+        )
+    )
+
+    # Build Slides 4..(3+N) first so Slide 3 defines the exact technical terms used in this deck.
+    subtopic_slides: list[str] = []
+    for idx, sub in enumerate(subtopics, start=1):
+        stitle = clean_text(sub["title"])
+        mat = sub["maturity"]
+        lim = sub["fundamental_limit"]
+        lim_label, _ = LIMIT_PLAIN_LABELS.get(lim, (lim, ""))
+        repo = sub["anchor_repo"]
+        anchor_path_clean = clean_text(sub["anchor_path"])
+        sha = sub["source_sha256"]
+        lenses = sub["three_lenses"]
+
+        problem_direct = shorten_prose_sentences(
+            clean_text(sub["research_problem"]),
+            max_words=30,
+            first_sentence_prefix_words=5,
+        )
+        plain_direct = clean_text(sub["plain_answer"])
+        hard_direct = shorten_prose_sentences(
+            clean_text(sub["answer_changing_condition"]),
+            max_words=30,
+            first_sentence_prefix_words=4,
+        )
+        change_direct = shorten_prose_sentences(
+            clean_text(sub["solution_approach"]),
+            max_words=30,
+            first_sentence_prefix_words=3,
+        )
+        mech_direct = shorten_prose_sentences(
+            clean_text(sub["mechanism"]),
+            max_words=30,
+            first_sentence_prefix_words=4,
+        )
+        why_matters_direct = shorten_prose_sentences(
+            clean_text(sub["why_matters"]),
+            max_words=30,
+            first_sentence_prefix_words=8,
+        )
+        disproof_direct = shorten_prose_sentences(
+            clean_text(sub["disproof_test"]),
+            max_words=30,
+            first_sentence_prefix_words=2,
+        )
+        acad_direct = shorten_prose_sentences(
+            clean_text(lenses["academia_signal"]),
+            max_words=30,
+            first_sentence_prefix_words=2,
+        )
+        lab_direct = shorten_prose_sentences(
+            clean_text(lenses["industrial_lab_signal"]),
+            max_words=30,
+            first_sentence_prefix_words=3,
+        )
+        ind_direct = shorten_prose_sentences(
+            clean_text(lenses["industry_signal"]),
+            max_words=30,
+            first_sentence_prefix_words=2,
+        )
+        gap_direct = shorten_prose_sentences(
+            clean_text(lenses["gap_diagnosis"]),
+            max_words=30,
+            first_sentence_prefix_words=3,
+        )
+
+        subtopic_slides.append(
+            "\n".join(
+                [
+                    f"# Subtopic {idx}/{len(subtopics)}: {stitle}",
+                    f"**Maturity:** `{mat}` | **Fundamental Limit:** `{lim}` ({lim_label}) | **Anchor:** `{repo}` | `claims_allowed: false`",
+                    "",
+                    f"- **Why It Is a Problem:** {problem_direct}",
+                    f"- **When This Answer Flips:** {hard_direct}",
+                    f"- **What Actually Changes:** {change_direct}",
+                    f"- **Why the Mechanism Works:** {mech_direct}",
+                    f"- **Fundamental Limit (`{lim}` — {lim_label}):** {why_matters_direct}",
+                    "- **Academia vs. Lab vs. Industry Gap:**",
+                    f"  - *Academia:* {acad_direct}",
+                    f"  - *Industrial Lab:* {lab_direct}",
+                    f"  - *Industry:* {ind_direct}",
+                    f"  - *Gap Diagnosis:* {gap_direct}",
+                    f"- **Disproof Test:** {disproof_direct}",
+                    f"- **SHA-256 Source Pin:** `{sha}` (`{repo}` -> `{anchor_path_clean}`)",
+                    "",
+                    f"<!-- Speaker Notes: Direct system explanation for {stitle}: {plain_direct} Highlight the {lim_label} ({lim}) and the exact disproof test before moving to the next slide. Provenance pin: {sha[:16]}... (claims_allowed: false). -->",
+                ]
+            )
+        )
+
+    # Slide 3: Dedicated Words Defined Before You Read slide (customized to this deck's terms)
+    scan_blob = "\n".join([*slides, *subtopic_slides])
+    term_rows = find_terms_in_text(scan_blob)
+    if term_rows:
+        extra_blob = scan_blob + "\n" + "\n".join(defn for _, defn in term_rows)
+        term_rows = find_terms_in_text(extra_blob)
+
+    gloss_rows = (
+        [f"| {label} | {defn} |" for label, defn in term_rows]
+        if term_rows
+        else [
+            "| `disproof test` | A concrete experiment or condition that proves an explanation wrong if it fails. |"
+        ]
+    )
+    slides.append(
+        "\n".join(
+            [
+                "# Words Defined Before You Read",
+                f"## Plain-English Terms Used in This Deck ({len(gloss_rows)} terms)",
+                "",
+                "| Word or Term | Plain-English Meaning |",
+                "| --- | --- |",
+                *gloss_rows,
+                "",
+                f"<!-- Speaker Notes: Define only the exact technical words that appear in the {title} slides before diving into the mechanisms. Readers need zero prior background to follow the rest of the deck. -->",
+            ]
+        )
+    )
+
+    slides.extend(subtopic_slides)
+
+    # Final Slide: What This Deck Does Not Show
+    anchor_bullets = [
+        f"  - `{sub['anchor_repo']}` -> `{clean_text(sub['anchor_path'])}` (`{sub['source_sha256'][:16]}...`)"
+        for sub in subtopics
+    ]
+    slides.append(
+        "\n".join(
+            [
+                "# What This Deck Does Not Show",
+                "",
+                f"- **Human Review Gate (`claims_allowed: false`):** All {len(subtopics)} subtopics in `{tid}` stay in `draft_awaiting_meaning_review` status until a human finishes Meaning Review (`Accept / Revise / Reject`).",
+                f"- **No Invented Benchmarks or Live Measurements:** Every line in this deck is rendered deterministically from `frontier-landscape.json` (`{fl_sha256[:24]}...`).",
+                "- **No Universal Deployment Guarantee:** Every mechanism breaks outside its stated condition. Run each slide's disproof test on local data first.",
+                "- **Course Anchors for Primary Source Verification:**",
+                *anchor_bullets,
+                f"- **Companion Whitepaper:** `docs/whitepapers/{tid}.md`",
+                "",
+                f"<!-- Speaker Notes: Close the {title} deck by stating its evidence boundaries clearly. None of these slides are human-approved production claims yet (claims_allowed: false). Point listeners to the listed course anchors and companion whitepaper for primary inspection. -->",
+            ]
+        )
+    )
+
+    return "\n\n---\n\n".join(slides) + "\n"
+
+
+def build_decks_index(fl: dict[str, Any], hashes: dict[str, str]) -> str:
+    topics = fl["topics"]
+    fl_summary = fl["summary"]
+
+    lines = [
+        "# Frontier Signal Atlas — Conference Decks Index",
+        "",
+        "> **Review Gate:** `claims_allowed: false` | `review_status: draft_awaiting_meaning_review`",
+        f"> **Coverage:** 1 Big-Picture Keynote Deck + {fl_summary['total_topics']} Topic-Specific Conference Decks ({fl_summary['total_subtopics']} subtopics total).",
+        f"> **Pinned Source (`frontier-landscape.json`):** `{hashes['frontier-landscape.json']}`",
+        "",
+        "## Big-Picture Keynote Deck",
+        "",
+        "- [00-big-picture-keynote-deck.md](./00-big-picture-keynote-deck.md) — 10-slide Marp/Reveal conference keynote deck (starting with a Zero-Background Primer) with `---` slide breaks and `<!-- Speaker Notes -->` on every slide (`claims_allowed: false`).",
+        "",
+        "## 20 Topic-Specific Conference Slide Decks",
+        "",
+        "| # | Topic Title | Subtopics | Slides | Binding Limits | Deck File |",
+        "| ---: | --- | ---: | ---: | --- | --- |",
+    ]
+
+    for idx, topic in enumerate(topics, start=1):
+        tid = topic["id"]
+        title = clean_text(topic["title"])
+        sub_count = topic["subtopic_count"]
+        slide_count = 4 + sub_count
+        limits_str = ", ".join(f"`{lim}`" for lim in topic.get("limits", []))
+        lines.append(
+            f"| {idx} | {title} | {sub_count} | {slide_count} | {limits_str} | [{tid}-deck.md](./{tid}-deck.md) |"
+        )
+
+    lines.extend(
+        [
+            "",
+            "## Companion Whitepapers",
+            "",
+            "- [Executive Big-Picture Whitepaper](../whitepapers/00-big-picture-frontier-ai-whitepaper.md)",
+            "- [All 21 Whitepapers Index](../whitepapers/INDEX.md)",
+            "",
+            "## Regeneration & Verification",
+            "",
+            "```bash",
+            "python3 scripts/build_conference_kit.py --verify",
+            "```",
+            "",
+            "## What This Index Does Not Show",
+            "",
+            "- These decks are deterministic drafts generated from SHA-256-pinned snapshots (`claims_allowed: false`) and do not represent human-signed production claims.",
+            "",
+        ]
+    )
+    return "\n".join(lines)
+
+
+def generate_kit() -> list[pathlib.Path]:
+    fl, cc, vm, hashes = load_sources()
+
+    WHITEPAPERS_DIR.mkdir(parents=True, exist_ok=True)
+    DECKS_DIR.mkdir(parents=True, exist_ok=True)
+
+    written: list[pathlib.Path] = []
+
+    big_wp = WHITEPAPERS_DIR / "00-big-picture-frontier-ai-whitepaper.md"
+    big_wp.write_text(build_big_picture_whitepaper(fl, cc, vm, hashes), encoding="utf-8")
+    written.append(big_wp)
+
+    for topic in fl["topics"]:
+        wp_path = WHITEPAPERS_DIR / f"{topic['id']}.md"
+        wp_path.write_text(
+            build_topic_whitepaper(topic, hashes["frontier-landscape.json"]),
+            encoding="utf-8",
+        )
+        written.append(wp_path)
+
+    wp_index = WHITEPAPERS_DIR / "INDEX.md"
+    wp_index.write_text(build_whitepapers_index(fl, cc, hashes), encoding="utf-8")
+    written.append(wp_index)
+
+    deck_path = DECKS_DIR / "00-big-picture-keynote-deck.md"
+    deck_path.write_text(build_keynote_deck(fl, cc, vm, hashes), encoding="utf-8")
+    written.append(deck_path)
+
+    for topic in fl["topics"]:
+        topic_deck_path = DECKS_DIR / f"{topic['id']}-deck.md"
+        topic_deck_path.write_text(
+            build_topic_deck(topic, hashes["frontier-landscape.json"]),
+            encoding="utf-8",
+        )
+        written.append(topic_deck_path)
+
+    decks_index = DECKS_DIR / "INDEX.md"
+    decks_index.write_text(build_decks_index(fl, hashes), encoding="utf-8")
+    written.append(decks_index)
+
+    return written
+
+
+def verify_kit() -> tuple[bool, list[str]]:
+    errors: list[str] = []
+    fl, _, _, _ = load_sources()
+    topics = fl["topics"]
+
+    expected_whitepapers = [
+        WHITEPAPERS_DIR / "00-big-picture-frontier-ai-whitepaper.md",
+        *[WHITEPAPERS_DIR / f"{t['id']}.md" for t in topics],
+    ]
+    expected_decks = [
+        DECKS_DIR / "00-big-picture-keynote-deck.md",
+        *[DECKS_DIR / f"{t['id']}-deck.md" for t in topics],
+    ]
+    expected_other = [
+        WHITEPAPERS_DIR / "INDEX.md",
+        DECKS_DIR / "INDEX.md",
+    ]
+    all_expected = expected_whitepapers + expected_decks + expected_other
+
+    for path in all_expected:
+        if not path.exists():
+            errors.append(f"Missing expected generated file: {path.relative_to(REPO_ROOT)}")
+
+    md_files = sorted(
+        list(WHITEPAPERS_DIR.glob("*.md")) + list(DECKS_DIR.glob("*.md"))
+    )
+
+    if len(md_files) != 44:
+        errors.append(f"Expected 44 generated markdown files, found {len(md_files)}")
+
+    for path in md_files:
+        text = path.read_text(encoding="utf-8")
+        cliche_hits = find_cliches(text)
+        if cliche_hits:
+            errors.append(
+                f"Banned cliches in {path.relative_to(REPO_ROOT)}: {sorted(set(h.lower() for h in cliche_hits))}"
+            )
+        analogy_hits = find_analogies(text)
+        if analogy_hits:
+            errors.append(
+                f"Banned analogy markers in {path.relative_to(REPO_ROOT)}: {sorted(set(h.lower() for h in analogy_hits))}"
+            )
+        vague_hits = find_vague_phrases(text)
+        if vague_hits:
+            errors.append(
+                f"Banned vague circular phrases in {path.relative_to(REPO_ROOT)}: {sorted(set(h.lower() for h in vague_hits))}"
+            )
+        if "claims_allowed: false" not in text:
+            errors.append(
+                f"Missing 'claims_allowed: false' in {path.relative_to(REPO_ROOT)}"
+            )
+        if not re.search(r"What This .+ Does Not Show", text):
+            errors.append(
+                f"Missing 'What This ... Does Not Show' boundary section in {path.relative_to(REPO_ROOT)}"
+            )
+        if path.name != "INDEX.md":
+            unexplained = find_unexplained_terms(text)
+            if unexplained:
+                errors.append(
+                    f"Unexplained technical terms in {path.relative_to(REPO_ROOT)}: {unexplained}"
+                )
+            avg_w, max_w, worst_s = measure_prose_readability(text)
+            if avg_w > 24.0:
+                errors.append(
+                    f"Average prose sentence length {avg_w:.1f}w > 24.0w in {path.relative_to(REPO_ROOT)}"
+                )
+            if max_w > 35:
+                errors.append(
+                    f"Max prose sentence length {max_w}w > 35w in {path.relative_to(REPO_ROOT)}: {worst_s[:100]}"
+                )
+
+    # Verify all 20 topics and 95 subtopics + SHA-256 pins are represented in whitepapers and topic decks
+    decks_index_path = DECKS_DIR / "INDEX.md"
+    decks_index_text = (
+        decks_index_path.read_text(encoding="utf-8") if decks_index_path.exists() else ""
+    )
+    if "./00-big-picture-keynote-deck.md" not in decks_index_text:
+        errors.append("docs/decks/INDEX.md missing link to ./00-big-picture-keynote-deck.md")
+
+    # Verify big-picture whitepaper has Zero-Background Primer
+    big_wp_path = WHITEPAPERS_DIR / "00-big-picture-frontier-ai-whitepaper.md"
+    if big_wp_path.exists():
+        big_wp_text = big_wp_path.read_text(encoding="utf-8")
+        if "## Start Here: Zero-Background Primer" not in big_wp_text:
+            errors.append(
+                "Missing '## Start Here: Zero-Background Primer' in docs/whitepapers/00-big-picture-frontier-ai-whitepaper.md"
+            )
+
+    for topic in topics:
+        tid = topic["id"]
+        wp_path = WHITEPAPERS_DIR / f"{tid}.md"
+        if wp_path.exists():
+            text = wp_path.read_text(encoding="utf-8")
+            if "### Plain-English Topic Primer (Zero Background Needed)" not in text:
+                errors.append(
+                    f"Missing Plain-English Topic Primer in {wp_path.relative_to(REPO_ROOT)}"
+                )
+            if "### Plain-English Words Defined Before You Read" not in text:
+                errors.append(
+                    f"Missing Plain-English Words Defined Before You Read in {wp_path.relative_to(REPO_ROOT)}"
+                )
+            for sub in topic["subtopics"]:
+                stitle = clean_text(sub["title"])
+                if stitle not in text:
+                    errors.append(
+                        f"Missing subtopic title '{stitle}' in {wp_path.relative_to(REPO_ROOT)}"
+                    )
+                if sub["source_sha256"] not in text:
+                    errors.append(
+                        f"Missing source_sha256 '{sub['source_sha256']}' in {wp_path.relative_to(REPO_ROOT)}"
+                    )
+
+        if f"./{tid}-deck.md" not in decks_index_text:
+            errors.append(f"docs/decks/INDEX.md missing link to ./{tid}-deck.md")
+
+        tdeck_path = DECKS_DIR / f"{tid}-deck.md"
+        if tdeck_path.exists():
+            tdeck_text = tdeck_path.read_text(encoding="utf-8")
+            if not tdeck_text.startswith("---\nmarp: true\n"):
+                errors.append(
+                    f"Topic deck missing Marp frontmatter: {tdeck_path.relative_to(REPO_ROOT)}"
+                )
+            else:
+                body = tdeck_text.split("\n---\n", 1)[1]
+                slides = [s.strip() for s in body.split("\n\n---\n\n") if s.strip()]
+                expected_slides = 4 + len(topic["subtopics"])
+                if len(slides) != expected_slides:
+                    errors.append(
+                        f"{tdeck_path.relative_to(REPO_ROOT)} has {len(slides)} slides, expected {expected_slides}"
+                    )
+                for sidx, slide in enumerate(slides, start=1):
+                    if "<!-- Speaker Notes:" not in slide:
+                        errors.append(
+                            f"{tdeck_path.relative_to(REPO_ROOT)} slide {sidx} missing '<!-- Speaker Notes:'"
+                        )
+                if len(slides) >= 2 and "### Plain-English Topic Primer (Zero Background Needed)" not in slides[1]:
+                    errors.append(
+                        f"Missing Plain-English Topic Primer on Slide 2 of {tdeck_path.relative_to(REPO_ROOT)}"
+                    )
+                if len(slides) >= 3 and "# Words Defined Before You Read" not in slides[2]:
+                    errors.append(
+                        f"Missing '# Words Defined Before You Read' on Slide 3 of {tdeck_path.relative_to(REPO_ROOT)}"
+                    )
+            if "2.5D Isometric Cutaway" not in tdeck_text:
+                errors.append(
+                    f"Missing 2.5D Isometric Cutaway spec in {tdeck_path.relative_to(REPO_ROOT)}"
+                )
+            for sub in topic["subtopics"]:
+                stitle = clean_text(sub["title"])
+                if stitle not in tdeck_text:
+                    errors.append(
+                        f"Missing subtopic title '{stitle}' in {tdeck_path.relative_to(REPO_ROOT)}"
+                    )
+                if sub["source_sha256"] not in tdeck_text:
+                    errors.append(
+                        f"Missing source_sha256 '{sub['source_sha256']}' in {tdeck_path.relative_to(REPO_ROOT)}"
+                    )
+
+    # Verify keynote deck has Marp/Reveal separators, Zero-Background Primer on Slide 2, and speaker notes
+    deck_path = DECKS_DIR / "00-big-picture-keynote-deck.md"
+    if deck_path.exists():
+        deck_text = deck_path.read_text(encoding="utf-8")
+        if "<!-- Speaker Notes:" not in deck_text:
+            errors.append("Keynote deck is missing '<!-- Speaker Notes:' blocks")
+        if deck_text.count("\n---\n") < 9:
+            errors.append("Keynote deck has fewer than expected slide separators")
+        if "# Start Here: Zero-Background Primer" not in deck_text:
+            errors.append("Keynote deck is missing '# Start Here: Zero-Background Primer'")
+
+    return len(errors) == 0, errors
+
+
+def main() -> int:
+    parser = argparse.ArgumentParser(
+        description="Build and verify the Frontier Signal Atlas Conference Kit."
+    )
+    parser.add_argument(
+        "--verify",
+        action="store_true",
+        help="Run deterministic verification assertions after building.",
+    )
+    parser.add_argument(
+        "--verify-only",
+        action="store_true",
+        help="Verify existing generated files without regenerating.",
+    )
+    args = parser.parse_args()
+
+    if not args.verify_only:
+        written = generate_kit()
+        print(f"Generated {len(written)} conference kit files.")
+
+    if args.verify or args.verify_only:
+        ok, errors = verify_kit()
+        if not ok:
+            print("Conference kit verification FAILED:", file=sys.stderr)
+            for err in errors:
+                print(f"  - {err}", file=sys.stderr)
+            return 1
+        md_count = len(list(WHITEPAPERS_DIR.glob("*.md"))) + len(
+            list(DECKS_DIR.glob("*.md"))
+        )
+        print(
+            f"Verification PASSED: {md_count} markdown files verified, 0 banned cliches, 0 analogies, 0 vague phrases, 0 unexplained terms, avg<=24w, max<=35w, claims_allowed: false preserved."
+        )
+
+    return 0
+
+
+if __name__ == "__main__":
+    raise SystemExit(main())

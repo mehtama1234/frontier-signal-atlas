@@ -1,0 +1,337 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Flow Matching, SDEs &amp; Contact-Rich Embodied Robotics — Frontier Signal Atlas</title>
+  <meta name="description" content="Topic 17 — A Zero-Background, First-Principles Keynote" />
+  <meta property="og:type" content="article" />
+  <meta property="og:title" content="Flow Matching, SDEs &amp; Contact-Rich Embodied Robotics" />
+  <meta property="og:description" content="Topic 17 — A Zero-Background, First-Principles Keynote" />
+  <meta property="og:site_name" content="Frontier Signal Atlas" />
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:title" content="Flow Matching, SDEs &amp; Contact-Rich Embodied Robotics" />
+  <meta name="twitter:description" content="Topic 17 — A Zero-Background, First-Principles Keynote" />
+  <style>
+    :root {
+      --canvas: #0B1020;
+      --surface: #11182C;
+      --surface-alt: #162038;
+      --ink: #F8FAFC;
+      --muted: #94A3B8;
+      --cyan: #0EA5E9;
+      --emerald: #10B981;
+      --amber: #F59E0B;
+      --border: rgba(148, 163, 184, 0.22);
+    }
+    * { box-sizing: border-box; }
+    html, body {
+      margin: 0; padding: 0;
+      background: #060914;
+      color: var(--ink);
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Inter, Roboto, Helvetica, Arial, sans-serif;
+      height: 100%;
+    }
+    .deck-shell {
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      padding: 20px 24px 72px;
+      gap: 14px;
+    }
+    .stage-wrap {
+      width: min(1240px, 96vw);
+      aspect-ratio: 16 / 9;
+      position: relative;
+      border-radius: 14px;
+      overflow: hidden;
+      border: 1px solid var(--border);
+      box-shadow: 0 28px 64px rgba(0,0,0,0.55);
+      background: var(--canvas);
+    }
+    .slide {
+      display: none;
+      width: 100%;
+      height: 100%;
+      padding: 28px 44px 22px;
+      background: radial-gradient(circle at 88% 12%, rgba(14,165,233,0.14), transparent 45%), var(--canvas);
+      flex-direction: column;
+      justify-content: space-between;
+    }
+    .slide.active { display: flex; }
+    .slide.slide-cover {
+      background: radial-gradient(circle at 85% 20%, rgba(14,165,233,0.22), transparent 48%),
+                  radial-gradient(circle at 15% 85%, rgba(16,185,129,0.12), transparent 44%),
+                  var(--canvas);
+    }
+    .slide-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 12px;
+      padding-bottom: 12px;
+      border-bottom: 1px solid var(--border);
+    }
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      font-size: 11px;
+      font-weight: 700;
+      letter-spacing: 0.12em;
+      color: var(--cyan);
+      text-transform: uppercase;
+    }
+    .header-meta { display: flex; align-items: center; gap: 10px; }
+    .gate-badge {
+      font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+      font-size: 11px;
+      padding: 3px 9px;
+      border-radius: 999px;
+      background: rgba(245,158,11,0.14);
+      border: 1px solid rgba(245,158,11,0.45);
+      color: #FCD34D;
+    }
+    .slide-num {
+      font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+      font-size: 12px;
+      color: var(--muted);
+    }
+    .slide-body {
+      flex: 1;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      gap: 14px;
+      padding: 12px 0;
+      overflow: hidden;
+    }
+    .slide-title {
+      margin: 0;
+      font-size: clamp(24px, 2.8vw, 38px);
+      line-height: 1.15;
+      letter-spacing: -0.02em;
+      color: var(--ink);
+    }
+    .slide-cover .slide-title {
+      font-size: clamp(30px, 3.6vw, 48px);
+    }
+    .slide-subtitle {
+      margin: 0;
+      font-size: clamp(15px, 1.5vw, 20px);
+      color: var(--cyan);
+      font-weight: 500;
+    }
+    .slide-bullets {
+      margin: 4px 0 0;
+      padding-left: 22px;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+      font-size: clamp(14px, 1.35vw, 18px);
+      line-height: 1.48;
+      color: #E2E8F0;
+    }
+    .slide-bullets li strong { color: var(--ink); }
+    .slide-bullets code, table code {
+      font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+      font-size: 0.88em;
+      background: rgba(14,165,233,0.12);
+      border: 1px solid rgba(14,165,233,0.28);
+      padding: 1px 5px;
+      border-radius: 4px;
+      color: #7DD3FC;
+    }
+    .table-wrap { overflow-x: auto; }
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 13px;
+    }
+    th, td {
+      padding: 7px 10px;
+      border-bottom: 1px solid var(--border);
+      text-align: left;
+    }
+    th {
+      color: var(--cyan);
+      font-size: 11px;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      background: rgba(14,165,233,0.08);
+    }
+    .visual-cue {
+      margin-top: 6px;
+      padding: 10px 14px;
+      border-radius: 8px;
+      background: rgba(16,185,129,0.10);
+      border: 1px solid rgba(16,185,129,0.35);
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      font-size: 13px;
+      color: #D1FAE5;
+    }
+    .cue-tag {
+      font-family: ui-monospace, monospace;
+      font-size: 10px;
+      font-weight: 700;
+      letter-spacing: 0.08em;
+      padding: 2px 7px;
+      border-radius: 4px;
+      background: rgba(16,185,129,0.22);
+      color: #34D399;
+      white-space: nowrap;
+    }
+    .slide-footer {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+      font-size: 11px;
+      color: var(--muted);
+      padding-top: 10px;
+      border-top: 1px solid var(--border);
+    }
+    .pin-badge { color: var(--emerald); }
+    .progress-track {
+      position: fixed;
+      top: 0; left: 0; right: 0;
+      height: 3px;
+      background: rgba(148,163,184,0.16);
+      z-index: 30;
+    }
+    .progress-fill {
+      height: 100%;
+      background: linear-gradient(90deg, var(--cyan), var(--emerald));
+      width: 0%;
+      transition: width 0.2s ease;
+    }
+    .controls {
+      position: fixed;
+      bottom: 14px;
+      left: 50%;
+      transform: translateX(-50%);
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      background: rgba(11,16,32,0.92);
+      border: 1px solid var(--border);
+      padding: 8px 14px;
+      border-radius: 999px;
+      backdrop-filter: blur(8px);
+      z-index: 30;
+    }
+    .controls button {
+      background: var(--surface-alt);
+      color: var(--ink);
+      border: 1px solid var(--border);
+      border-radius: 999px;
+      padding: 6px 13px;
+      font-size: 12px;
+      font-weight: 600;
+      cursor: pointer;
+    }
+    .controls button:hover { border-color: var(--cyan); color: #7DD3FC; }
+    .notes-drawer {
+      width: min(1240px, 96vw);
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 14px 18px;
+      font-size: 13.5px;
+      line-height: 1.55;
+      color: #CBD5E1;
+      display: none;
+    }
+    .notes-drawer.open { display: block; }
+    .notes-label {
+      font-family: ui-monospace, monospace;
+      font-size: 10px;
+      text-transform: uppercase;
+      letter-spacing: 0.1em;
+      color: var(--cyan);
+      margin-bottom: 4px;
+      font-weight: 700;
+    }
+    @media print {
+      @page { size: 13.333in 7.5in; margin: 0; }
+      html, body { background: var(--canvas) !important; -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+      .progress-track, .controls, .notes-drawer { display: none !important; }
+      .deck-shell { padding: 0; display: block; }
+      .stage-wrap { width: 13.333in; height: auto; aspect-ratio: auto; border: none; border-radius: 0; box-shadow: none; overflow: visible; }
+      .slide {
+        display: flex !important;
+        width: 13.333in;
+        height: 7.5in;
+        page-break-after: always;
+        break-after: page;
+      }
+      .slide:last-child { page-break-after: auto; break-after: auto; }
+    }
+  </style>
+</head>
+<body>
+  <div class="progress-track"><div class="progress-fill" id="progressFill"></div></div>
+  <main class="deck-shell">
+    <div class="stage-wrap" id="stage" data-slug="topic-17-generative_flows_sdes_and_embodied_manipulation">
+      <section class="slide slide-cover active" data-index="0" data-notes="Welcome to Topic 17. Today we trace how modern generators build sharp media in few steps and how real robots grab, push, and balance without jamming or falling. Every explanation starts from zero background.">  <header class="slide-header">    <div class="brand"><svg width="26" height="26" viewBox="0 0 28 28" fill="none" aria-hidden="true"><polygon points="14,2 25,8.5 25,19.5 14,26 3,19.5 3,8.5" stroke="#0EA5E9" stroke-width="1.6" fill="#0F172A"/><polygon points="14,6 21,10 14,14 7,10" fill="#0EA5E9" fill-opacity="0.35"/><polygon points="7,10 14,14 14,22 7,18" fill="#10B981" fill-opacity="0.28"/><polygon points="21,10 14,14 14,22 21,18" fill="#0EA5E9" fill-opacity="0.18"/></svg><span>FRONTIER SIGNAL ATLAS · STAGE EDITION</span></div>    <div class="header-meta">      <span class="gate-badge">claims_allowed: false · draft_awaiting_meaning_review</span>      <span class="slide-num">1 / 9</span>    </div>  </header>  <div class="slide-body">    <h1 class="slide-title">Flow Matching, SDEs &amp; Contact-Rich Embodied Robotics</h1>    <p class="slide-subtitle">Topic 17 — A Zero-Background, First-Principles Keynote</p>    <ul class="slide-bullets"><li><strong>4</strong> source-pinned frontier subtopics | <strong>3</strong> hard physical and information walls</li><li>Anchored in <code>mit-6s184</code>, <code>mit-64210</code>, and <code>mit-68210</code></li><li><strong>No analogies. No buzzwords. No unverified claims.</strong></li><li><strong>Review Gate:</strong> <code>claims_allowed: false</code> (<code>review_status: draft_awaiting_meaning_review</code>)</li></ul>          </div>  <footer class="slide-footer">    <span>Source: docs/stage/topic-17-generative_flows_sdes_and_embodied_manipulation.md</span>    <span class="pin-badge">4 SHA-256 evidence pins</span>  </footer></section><section class="slide" data-index="1" data-notes="Both media generators and physical robots trace paths through space. Straight paths cut waiting time on chips. Choosing one clean path and capping contact force stops crashes and broken parts.">  <header class="slide-header">    <div class="brand"><svg width="26" height="26" viewBox="0 0 28 28" fill="none" aria-hidden="true"><polygon points="14,2 25,8.5 25,19.5 14,26 3,19.5 3,8.5" stroke="#0EA5E9" stroke-width="1.6" fill="#0F172A"/><polygon points="14,6 21,10 14,14 7,10" fill="#0EA5E9" fill-opacity="0.35"/><polygon points="7,10 14,14 14,22 7,18" fill="#10B981" fill-opacity="0.28"/><polygon points="21,10 14,14 14,22 21,18" fill="#0EA5E9" fill-opacity="0.18"/></svg><span>FRONTIER SIGNAL ATLAS · STAGE EDITION</span></div>    <div class="header-meta">      <span class="gate-badge">claims_allowed: false · draft_awaiting_meaning_review</span>      <span class="slide-num">2 / 9</span>    </div>  </header>  <div class="slide-body">    <h1 class="slide-title">Start From Zero: Moving From Noise to Physical Action</h1>        <ul class="slide-bullets"><li>Generative programs turn random numbers into a sharp image or robot movement plan across repeated small steps.</li><li>Curved paths force 50 to 100 slow steps; straight paths reach the target in 4 to 15 steps.</li><li>Real robots face a second wall: cameras always carry 2 mm errors, and solid objects never yield.</li><li>Averaging two valid paths (-10 cm and +10 cm) sends a robot straight into an obstacle at 0 cm.</li><li>Safe physical systems pair straight paths, full action plans, soft force caps, and momentum-aware recovery proofs.</li></ul>          </div>  <footer class="slide-footer">    <span>Source: docs/stage/topic-17-generative_flows_sdes_and_embodied_manipulation.md</span>    <span class="pin-badge">4 SHA-256 evidence pins</span>  </footer></section><section class="slide" data-index="2" data-notes="Every step runs the full network again. When direction curves sharply, big jumps miss the target. Straight paths hold direction steady so 4 to 15 large steps land cleanly, unless crossing training paths still force a bend.">  <header class="slide-header">    <div class="brand"><svg width="26" height="26" viewBox="0 0 28 28" fill="none" aria-hidden="true"><polygon points="14,2 25,8.5 25,19.5 14,26 3,19.5 3,8.5" stroke="#0EA5E9" stroke-width="1.6" fill="#0F172A"/><polygon points="14,6 21,10 14,14 7,10" fill="#0EA5E9" fill-opacity="0.35"/><polygon points="7,10 14,14 14,22 7,18" fill="#10B981" fill-opacity="0.28"/><polygon points="21,10 14,14 14,22 21,18" fill="#0EA5E9" fill-opacity="0.18"/></svg><span>FRONTIER SIGNAL ATLAS · STAGE EDITION</span></div>    <div class="header-meta">      <span class="gate-badge">claims_allowed: false · draft_awaiting_meaning_review</span>      <span class="slide-num">3 / 9</span>    </div>  </header>  <div class="slide-body">    <h1 class="slide-title">1. Straight Paths Cut Generation Steps</h1>    <p class="slide-subtitle">Straight Optimal-Transport Flows &amp; Few-Step Generative Sampling</p>    <ul class="slide-bullets"><li><strong>Problem:</strong> Curved paths bend at every step, forcing 50 to 100 full chip passes per sharp image.</li><li><strong>What Changes:</strong> Train straight velocity lines inside compact number grids instead of curved random-walk schedules.</li><li><strong>Concrete Math:</strong> Moving from 0 to 100 takes 4 straight steps of +25, versus 50 curved steps of size 2.</li><li><strong>Why It Works:</strong> Steady speed along straight lines keeps big steps accurate, cutting passes from 80 down to 8.</li><li><strong>Hard Limit:</strong> <code>waiting_or_movement</code> (<code>deploying</code>) — every extra step multiplies chip memory reads, waiting time, and energy cost.</li><li><strong>Disproof Test:</strong> Falsified if a 4-step straight solver shows higher error than a 50-step curved schedule on non-crossing paths.</li><li><strong>Evidence Pin:</strong> <code>mit-6s184-flow-matching-diffusion-concepts-research</code> · <code>sha256: 195b38f24488405dff439f37277e067dd61f64993118aa76a3165a0f8a2375aa</code></li></ul>        <div class="visual-cue"><span class="cue-tag">2.5D VISUAL CUE</span><span>2.5D Isometric Cutaway — Long Curved 80-Step Track vs. Direct 8-Step Straight Velocity Track Between Noise and Target Grid.</span></div>  </div>  <footer class="slide-footer">    <span>Source: docs/stage/topic-17-generative_flows_sdes_and_embodied_manipulation.md</span>    <span class="pin-badge">4 SHA-256 evidence pins</span>  </footer></section><section class="slide" data-index="3" data-notes="Real physical tasks often have multiple valid paths. Plain averaging fails whenever two safe paths sit on opposite sides of an obstacle. If a task only has one rail path, plain averaging still reacts faster.">  <header class="slide-header">    <div class="brand"><svg width="26" height="26" viewBox="0 0 28 28" fill="none" aria-hidden="true"><polygon points="14,2 25,8.5 25,19.5 14,26 3,19.5 3,8.5" stroke="#0EA5E9" stroke-width="1.6" fill="#0F172A"/><polygon points="14,6 21,10 14,14 7,10" fill="#0EA5E9" fill-opacity="0.35"/><polygon points="7,10 14,14 14,22 7,18" fill="#10B981" fill-opacity="0.28"/><polygon points="21,10 14,14 14,22 21,18" fill="#0EA5E9" fill-opacity="0.18"/></svg><span>FRONTIER SIGNAL ATLAS · STAGE EDITION</span></div>    <div class="header-meta">      <span class="gate-badge">claims_allowed: false · draft_awaiting_meaning_review</span>      <span class="slide-num">4 / 9</span>    </div>  </header>  <div class="slide-body">    <h1 class="slide-title">2. Sample One Clean Plan Instead of Averaging</h1>    <p class="slide-subtitle">Multimodal Action-Chunk Policies for Dexterous Manipulation</p>    <ul class="slide-bullets"><li><strong>Problem:</strong> When human demonstrations go both left and right around a post, predicting the average move crashes straight ahead.</li><li><strong>What Changes:</strong> Draw a full multi-step movement plan from a learned distribution instead of predicting one average move per frame.</li><li><strong>Concrete Math:</strong> Averaging -10 cm (left) and +10 cm (right) yields 0 cm, driving straight into the center post.</li><li><strong>Why It Works:</strong> Sampling one 8-step sequence commits cleanly to the -10 cm path or the +10 cm path without blending.</li><li><strong>Hard Limit:</strong> <code>information</code> (<code>inflecting</code>) — collapsing two valid branches into one average destroys the separation between safe choices.</li><li><strong>Disproof Test:</strong> Falsified if plain squared-error averaging matches multi-choice plan sampling on a two-way branching obstacle task.</li><li><strong>Evidence Pin:</strong> <code>mit-64210-robotic-manipulation-concepts-research</code> · <code>sha256: fee30753503fab686f4fbe82b9e0e6f365fbfebe5236aeeb893a258a3e3b653e</code></li></ul>        <div class="visual-cue"><span class="cue-tag">2.5D VISUAL CUE</span><span>2.5D Isometric Cutaway — Robot Arm Choosing One Clean Left or Right Action Plan Around a Central Block Instead of Averaging Into It.</span></div>  </div>  <footer class="slide-footer">    <span>Source: docs/stage/topic-17-generative_flows_sdes_and_embodied_manipulation.md</span>    <span class="pin-badge">4 SHA-256 evidence pins</span>  </footer></section><section class="slide" data-index="4" data-notes="In open empty air, stiff position tracking moves fast and accurately. The moment a gripper touches a rigid surface, a 2 mm error creates 100 N spikes. Soft spring limits and verified friction angles prevent jammed pegs and dropped parts.">  <header class="slide-header">    <div class="brand"><svg width="26" height="26" viewBox="0 0 28 28" fill="none" aria-hidden="true"><polygon points="14,2 25,8.5 25,19.5 14,26 3,19.5 3,8.5" stroke="#0EA5E9" stroke-width="1.6" fill="#0F172A"/><polygon points="14,6 21,10 14,14 7,10" fill="#0EA5E9" fill-opacity="0.35"/><polygon points="7,10 14,14 14,22 7,18" fill="#10B981" fill-opacity="0.28"/><polygon points="21,10 14,14 14,22 21,18" fill="#0EA5E9" fill-opacity="0.18"/></svg><span>FRONTIER SIGNAL ATLAS · STAGE EDITION</span></div>    <div class="header-meta">      <span class="gate-badge">claims_allowed: false · draft_awaiting_meaning_review</span>      <span class="slide-num">5 / 9</span>    </div>  </header>  <div class="slide-body">    <h1 class="slide-title">3. Soft Force-Limiting Control Under Contact</h1>    <p class="slide-subtitle">Impedance Compliance &amp; Friction-Cone Force Closure Under Contact</p>    <ul class="slide-bullets"><li><strong>Problem:</strong> Rigid millimeter position commands turn tiny 2 mm camera errors into massive jamming forces against solid surfaces.</li><li><strong>What Changes:</strong> Command programmable soft spring-damper force limits and check opposing grip friction angles instead of stiff coordinates.</li><li><strong>Concrete Math:</strong> A 2 mm error at 50,000 N/m creates 100 N of jamming force; lowering stiffness to 500 N/m caps force at 1 N.</li><li><strong>Why It Works:</strong> Capping push force to stiffness times error cuts impact 100x, while verified friction angles stop slip ejection.</li><li><strong>Hard Limit:</strong> <code>boundary_constraint</code> (<code>deploying</code>) — solid walls never yield, so tiny camera noise becomes destructive under stiff commands.</li><li><strong>Disproof Test:</strong> Falsified if raising stiff position gain lowers jamming force under 2 mm error, or if gripping outside friction angles stops slip.</li><li><strong>Evidence Pin:</strong> <code>mit-64210-robotic-manipulation-concepts-research</code> · <code>sha256: 4fa9bb3d84857f682f90c0d29b0158e38cacc0413f60a8ca7d2196d82b4b1c59</code></li></ul>        <div class="visual-cue"><span class="cue-tag">2.5D VISUAL CUE</span><span>2.5D Isometric Cutaway — Robot Gripper Contacting a Solid Peg With Soft Force-Limiting Joints and Opposing Friction Angles.</span></div>  </div>  <footer class="slide-footer">    <span>Source: docs/stage/topic-17-generative_flows_sdes_and_embodied_manipulation.md</span>    <span class="pin-badge">4 SHA-256 evidence pins</span>  </footer></section><section class="slide" data-index="5" data-notes="Brute-force motors waste battery and still hit torque walls. Pumping natural swings lets lighter hardware move dynamically. Energy-bowl checks certify infinitely many disturbed starting states inside one safe rim, until a gust pushes past motor limits.">  <header class="slide-header">    <div class="brand"><svg width="26" height="26" viewBox="0 0 28 28" fill="none" aria-hidden="true"><polygon points="14,2 25,8.5 25,19.5 14,26 3,19.5 3,8.5" stroke="#0EA5E9" stroke-width="1.6" fill="#0F172A"/><polygon points="14,6 21,10 14,14 7,10" fill="#0EA5E9" fill-opacity="0.35"/><polygon points="7,10 14,14 14,22 7,18" fill="#10B981" fill-opacity="0.28"/><polygon points="21,10 14,14 14,22 21,18" fill="#0EA5E9" fill-opacity="0.18"/></svg><span>FRONTIER SIGNAL ATLAS · STAGE EDITION</span></div>    <div class="header-meta">      <span class="gate-badge">claims_allowed: false · draft_awaiting_meaning_review</span>      <span class="slide-num">6 / 9</span>    </div>  </header>  <div class="slide-body">    <h1 class="slide-title">4. Cooperating With Momentum &amp; Proving Recovery</h1>    <p class="slide-subtitle">Underactuated Energy Shaping, Lyapunov ROAs &amp; Direct Collocation</p>    <ul class="slide-bullets"><li><strong>Problem:</strong> Weak motors cannot overpower gravity directly, and random test runs can never prove safety across every possible push.</li><li><strong>What Changes:</strong> Pump natural swing energy, solve all path points together, and certify a continuous safe recovery rim.</li><li><strong>Concrete Math:</strong> A 4 N·m motor stalls against 10 N·m gravity statically, yet 3 timed swings add 4 + 4 + 4 = 12 N·m to reach the top.</li><li><strong>Why It Works:</strong> Pumping momentum bypasses torque caps, joint path solving stops step-by-step drift, and energy-bowl bounds prove recovery across continuous states.</li><li><strong>Hard Limit:</strong> <code>boundary_constraint</code> (<code>deploying</code>) — motor torque ceilings and battery limits block brute-force static control.</li><li><strong>Disproof Test:</strong> If real friction or payload mass differs sharply from the equations, the certified safe rim shrinks and trajectories escape.</li><li><strong>Evidence Pin:</strong> <code>mit-68210-underactuated-robotics-concepts-research</code> · <code>sha256: f237a3f1559fc0cfac8c6cdbd2d58a0debb975a8222cfbe519ab5e2eae1be6b8</code></li></ul>        <div class="visual-cue"><span class="cue-tag">2.5D VISUAL CUE</span><span>2.5D Isometric Cutaway — Underactuated Swing-Up Trajectory Inside a Certified Safe Recovery Energy Rim.</span></div>  </div>  <footer class="slide-footer">    <span>Source: docs/stage/topic-17-generative_flows_sdes_and_embodied_manipulation.md</span>    <span class="pin-badge">4 SHA-256 evidence pins</span>  </footer></section><section class="slide" data-index="6" data-notes="Over the next three to five years, four-step straight paths make live planning fast enough for real-time control at twenty-five checks per second. The real filter for factories is not demo videos, but one thousand jam-free hours under real camera noise and shifting part friction.">  <header class="slide-header">    <div class="brand"><svg width="26" height="26" viewBox="0 0 28 28" fill="none" aria-hidden="true"><polygon points="14,2 25,8.5 25,19.5 14,26 3,19.5 3,8.5" stroke="#0EA5E9" stroke-width="1.6" fill="#0F172A"/><polygon points="14,6 21,10 14,14 7,10" fill="#0EA5E9" fill-opacity="0.35"/><polygon points="7,10 14,14 14,22 7,18" fill="#10B981" fill-opacity="0.28"/><polygon points="21,10 14,14 14,22 21,18" fill="#0EA5E9" fill-opacity="0.18"/></svg><span>FRONTIER SIGNAL ATLAS · STAGE EDITION</span></div>    <div class="header-meta">      <span class="gate-badge">claims_allowed: false · draft_awaiting_meaning_review</span>      <span class="slide-num">7 / 9</span>    </div>  </header>  <div class="slide-body">    <h1 class="slide-title">Next 3–5 Year Horizon: Where the Field Is Headed</h1>        <ul class="slide-bullets"><li><strong>Milestones:</strong> Straight 4-step generators run live inside factory and media tools, while multi-step action planners pair directly with wrist force sensors and soft joint limits.</li><li><strong>Walls That Move Next:</strong> Generation wait time (<code>waiting_or_movement</code>) drops sharply on standard chips, while solid-surface friction, payload drift, and motor torque caps (<code>boundary_constraint</code>) remain physical walls.</li><li><strong>Concrete Math:</strong> Suppose cutting robot planning from 40 steps to 4 steps drops cycle delay from 400 ms to 40 ms, enabling 25 live force checks per second.</li><li><strong>What Settles the Debate:</strong> Measure continuous jam-free hours and contact-force spikes across 1,000 messy real-world grasps with 2 mm camera error and shifting part weights.</li><li><strong>What Stalls:</strong> Purely visual robot arms without force limits, single-average move predictors on branching tasks, and uncalibrated recovery proofs under unknown friction.</li></ul>        <div class="visual-cue"><span class="cue-tag">2.5D VISUAL CUE</span><span>2.5D Isometric Cutaway — Four-Step 40 ms Action Planner Paired With Soft Force-Limited Gripper Completing 1,000 Jam-Free Grasps.</span></div>  </div>  <footer class="slide-footer">    <span>Source: docs/stage/topic-17-generative_flows_sdes_and_embodied_manipulation.md</span>    <span class="pin-badge">4 SHA-256 evidence pins</span>  </footer></section><section class="slide" data-index="7" data-notes="Raw generation models are rapidly becoming open commodities. Commercial winners own the physical contact layer: calibrated force-limited grippers, real factory failure logs, and recovery firmware that prevents six-thousand-dollar line stoppages.">  <header class="slide-header">    <div class="brand"><svg width="26" height="26" viewBox="0 0 28 28" fill="none" aria-hidden="true"><polygon points="14,2 25,8.5 25,19.5 14,26 3,19.5 3,8.5" stroke="#0EA5E9" stroke-width="1.6" fill="#0F172A"/><polygon points="14,6 21,10 14,14 7,10" fill="#0EA5E9" fill-opacity="0.35"/><polygon points="7,10 14,14 14,22 7,18" fill="#10B981" fill-opacity="0.28"/><polygon points="21,10 14,14 14,22 21,18" fill="#0EA5E9" fill-opacity="0.18"/></svg><span>FRONTIER SIGNAL ATLAS · STAGE EDITION</span></div>    <div class="header-meta">      <span class="gate-badge">claims_allowed: false · draft_awaiting_meaning_review</span>      <span class="slide-num">8 / 9</span>    </div>  </header>  <div class="slide-body">    <h1 class="slide-title">Commercial &amp; Product Opportunities</h1>        <ul class="slide-bullets"><li><strong>Who Pays:</strong> Warehouses, electronics assembly plants, food-packaging lines, media studios, and industrial equipment makers needing fast, jam-free handling.</li><li><strong>Plain Unit Economics:</strong> Suppose 1 assembly jam halts a line for 15 minutes at $400 per minute ($6,000 lost). Soft force control that avoids 10 jams pays back $60,000.</li><li><strong>Where Durable Value Sits:</strong> Open flow-matching checkpoints commoditize raw image and motion generation. Durable value sits in force-calibrated gripper stacks, real-world contact datasets, and certified recovery controllers.</li><li><strong>Build vs. Buy:</strong> Most factories should buy integrated force-limited workcells and standard flow models, while keeping proprietary task data and calibration recipes in-house.</li><li><strong>Concrete Product Wedges:</strong> Plug-and-play force-limited peg-insertion modules, real-time 4-step media renderers, and certified safe-recovery firmware for warehouse mobile arms.</li></ul>        <div class="visual-cue"><span class="cue-tag">2.5D VISUAL CUE</span><span>2.5D Isometric Cutaway — Factory Workcell Preventing $6,000 Line Jams Through Force-Limited Grippers and Certified Recovery Firmware.</span></div>  </div>  <footer class="slide-footer">    <span>Source: docs/stage/topic-17-generative_flows_sdes_and_embodied_manipulation.md</span>    <span class="pin-badge">4 SHA-256 evidence pins</span>  </footer></section><section class="slide" data-index="8" data-notes="Keep the evidence boundary clear. These mechanisms capture straight paths, full action plans, soft contact, and energy-rim recovery. Live physical calibration and human meaning review remain mandatory before production sign-off. Thank you.">  <header class="slide-header">    <div class="brand"><svg width="26" height="26" viewBox="0 0 28 28" fill="none" aria-hidden="true"><polygon points="14,2 25,8.5 25,19.5 14,26 3,19.5 3,8.5" stroke="#0EA5E9" stroke-width="1.6" fill="#0F172A"/><polygon points="14,6 21,10 14,14 7,10" fill="#0EA5E9" fill-opacity="0.35"/><polygon points="7,10 14,14 14,22 7,18" fill="#10B981" fill-opacity="0.28"/><polygon points="21,10 14,14 14,22 21,18" fill="#0EA5E9" fill-opacity="0.18"/></svg><span>FRONTIER SIGNAL ATLAS · STAGE EDITION</span></div>    <div class="header-meta">      <span class="gate-badge">claims_allowed: false · draft_awaiting_meaning_review</span>      <span class="slide-num">9 / 9</span>    </div>  </header>  <div class="slide-body">    <h1 class="slide-title">What This Keynote Does Not Show</h1>        <ul class="slide-bullets"><li><strong>No Human-Approved Production Claims (<code>claims_allowed: false</code>):</strong> All four subtopics remain <code>draft_awaiting_meaning_review</code> until human review completes.</li><li><strong>No Uncalibrated Hardware Guarantees:</strong> Certified recovery basins and contact force bounds depend on accurate physical friction and mass parameters.</li><li><strong>No Unpinned Numbers:</strong> Every claim traces to real anchor repositories in Frontier Signal Atlas:</li><li><code>mit-6s184-flow-matching-diffusion-concepts-research</code></li><li><code>mit-64210-robotic-manipulation-concepts-research</code></li><li><code>mit-68210-underactuated-robotics-concepts-research</code></li></ul>          </div>  <footer class="slide-footer">    <span>Source: docs/stage/topic-17-generative_flows_sdes_and_embodied_manipulation.md</span>    <span class="pin-badge">4 SHA-256 evidence pins</span>  </footer></section>
+    </div>
+    <aside class="notes-drawer" id="notesDrawer" aria-live="polite">
+      <div class="notes-label">Speaker Notes</div>
+      <div id="notesText"></div>
+    </aside>
+  </main>
+  <nav class="controls" aria-label="Slide navigation">
+    <button type="button" id="prevBtn">← Prev</button>
+    <span id="counter" style="font-family:ui-monospace,monospace;font-size:12px;color:#94A3B8;padding:0 6px;">1 / 9</span>
+    <button type="button" id="nextBtn">Next →</button>
+    <button type="button" id="notesBtn">Notes (N)</button>
+    <button type="button" onclick="window.print()">Print 16:9 PDF</button>
+  </nav>
+  <script>
+    (function() {
+      const slides = Array.from(document.querySelectorAll('.slide'));
+      const counter = document.getElementById('counter');
+      const fill = document.getElementById('progressFill');
+      const notesDrawer = document.getElementById('notesDrawer');
+      const notesText = document.getElementById('notesText');
+      let idx = 0;
+      let touchStartX = null;
+
+      function show(nextIdx) {
+        idx = Math.max(0, Math.min(slides.length - 1, nextIdx));
+        slides.forEach((s, i) => s.classList.toggle('active', i === idx));
+        counter.textContent = (idx + 1) + ' / ' + slides.length;
+        fill.style.width = (((idx + 1) / Math.max(1, slides.length)) * 100) + '%';
+        notesText.textContent = slides[idx]?.getAttribute('data-notes') || '';
+      }
+
+      document.getElementById('prevBtn').addEventListener('click', () => show(idx - 1));
+      document.getElementById('nextBtn').addEventListener('click', () => show(idx + 1));
+      document.getElementById('notesBtn').addEventListener('click', () => notesDrawer.classList.toggle('open'));
+
+      document.addEventListener('keydown', (e) => {
+        if (e.key === 'ArrowRight' || e.key === ' ') { e.preventDefault(); show(idx + 1); }
+        else if (e.key === 'ArrowLeft') { e.preventDefault(); show(idx - 1); }
+        else if (e.key === 'Home') { e.preventDefault(); show(0); }
+        else if (e.key === 'End') { e.preventDefault(); show(slides.length - 1); }
+        else if (e.key.toLowerCase() === 'n') { notesDrawer.classList.toggle('open'); }
+      });
+
+      const stage = document.getElementById('stage');
+      stage.addEventListener('touchstart', (e) => { touchStartX = e.changedTouches[0].clientX; }, { passive: true });
+      stage.addEventListener('touchend', (e) => {
+        if (touchStartX === null) return;
+        const dx = e.changedTouches[0].clientX - touchStartX;
+        if (Math.abs(dx) > 40) show(dx < 0 ? idx + 1 : idx - 1);
+        touchStartX = null;
+      }, { passive: true });
+
+      show(0);
+    })();
+  </script>
+</body>
+</html>

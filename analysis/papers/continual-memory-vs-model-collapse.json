@@ -1,0 +1,35 @@
+{
+  "slug": "continual-memory-vs-model-collapse",
+  "title": "Verifier-Filtered Synthetic Data & Episodic Memory Against Model Collapse",
+  "venue_or_source": "Stanford CS329A / CS329H Data Provenance & Continual Learning Literature",
+  "year": 2026,
+  "lens": "industrial_lab",
+  "source_ref": "frontier-signal-atlas/data/frontier-sources-2026.md",
+  "source_sha256": "f16ae7a8c4d860eec49369705070b4253561046912f3c245ea0d72eb8c74a471",
+  "inspection_scope": "selected_sections_read",
+  "review_status": "draft_awaiting_meaning_review",
+  "claims_allowed": false,
+  "fundamental_limit": "sample_support",
+  "core_claim": "Recursively training on unfiltered synthetic outputs erases tail facts, while verifier-gated episodic memory preserves fresh grounding with clear provenance.",
+  "mechanism_delta": "Gates every synthetic trace and episodic memory write on executable verification and SHA-256 provenance tracking.",
+  "verified_vs_unverified": {
+    "establishes": "Establishes that filtering synthetic data through hard checks prevents tail-distribution collapse across generations.",
+    "does_not_establish": "Does not eliminate provenance drift when upstream human preference distributions shift silently."
+  },
+  "product_implication": "Governs the AtlasOS-to-AgentOS closed-loop data flywheel.",
+  "theme_ids": [
+    "data_flywheels_continual_learning_and_memory"
+  ],
+  "trend_slugs": [
+    "verifier-filtered-synthetic-data-vs-collapse",
+    "continual-learning-and-episodic-agent-memory",
+    "preference-data-drift-and-data-provenance"
+  ],
+  "bet_slugs": [
+    "verifier-gated-continual-memory-flywheels"
+  ],
+  "north_star_ids": [
+    "atlas-os",
+    "agent-os"
+  ]
+}

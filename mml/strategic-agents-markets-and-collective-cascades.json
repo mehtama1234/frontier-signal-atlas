@@ -19,7 +19,7 @@
     "why_it_helps": "Truthful pricing rules make honest reporting the highest-payoff move, while tracking rising autocorrelation and variance spots herd lock-in steps before a crash.",
     "why_that_matters": "It addresses the incentive_or_proxy_gap where individually rational agents trigger collective failure or silent collusion.",
     "fundamental_limit": "incentive_or_proxy_gap",
-    "simple_picture": "If every driver checks the same traffic app and swerves onto the same side street at once, the shortcut turns into a gridlock worse than the highway.",
+    "simple_picture": "When hundreds of automated programs react to the exact same price signal at once, their combined moves amplify small changes into a sudden market swing.",
     "disproof_test": "If unverified cheap-talk markets with coupled imitation agents sustain truthful clearing and zero cascade spikes without clearing rules or early-warning brakes, this limit does not bind."
   },
   "familiar_situation": {

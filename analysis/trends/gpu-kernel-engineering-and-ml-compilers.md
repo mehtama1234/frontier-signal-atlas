@@ -10,18 +10,18 @@
 
 ## Three-Lens Triangulation (Academia · Industrial Lab · Industry)
 
-- **Academia Signal**: Compiler and kernel research (Triton, ThunderKittens, FlashAttention, MLIR) shows naive PyTorch graphs spend most time shuttling intermediate tensors to and from HBM rather than executing tensor-core math.
+- **Academia Signal**: Compiler and kernel research (Triton, ThunderKittens, FlashAttention, MLIR) shows naive PyTorch graphs spend most time shuttling intermediate tensors to and from fast chip memory rather than executing tensor-core math.
 - **Industrial Lab Signal**: Frontier labs open-source bespoke architecture-tuned kernels (DeepSeek FlashMLA, DeepGEMM, DeepEP) that fuse attention, quantization, and all-to-all communication directly into SRAM/register tiles, even dropping older GPU generations for new FP8/FP4 paths.
 - **Industry Deployment Signal**: Most enterprises rely on TorchInductor/Triton compilers for portability while paying a 1.3–2× gap on new attention/MoE ops until vendor or open-source custom kernels catch up on each new chip generation.
 - **Gap Diagnosis**: Every new GPU generation (Hopper → Blackwell → next-gen) changes tensor-core shapes, async copy engines, and FP4/FP8 units faster than general compilers adapt, creating a recurring tension between portable compiler code and hand-tuned kernels.
 
 ## 5-Rung Why-Ladder
 
-1. **What changed**: Core Transformer and MoE operators moved from unfused high-level tensor ops to fused, tile-scheduled kernels (FlashMLA, DeepGEMM, Triton, ThunderKittens) that keep intermediate values inside fast on-chip SRAM instead of writing back to HBM.
-2. **Why it helps**: Fusing operations eliminates redundant HBM round-trips and saturates asynchronous tensor-core pipelines, turning memory-bound steps into compute-bound throughput.
-3. **Why that matters** (`waiting_or_movement`): It directly attacks the waiting_or_movement limit inside a single chip: HBM memory bandwidth grows far slower than tensor-core FLOPs, so avoiding off-chip reads is the primary lever for real speedup.
+1. **What changed**: Core Transformer and MoE operators moved from unfused high-level tensor ops to fused, tile-scheduled kernels (FlashMLA, DeepGEMM, Triton, ThunderKittens) that keep intermediate values inside fast on-chip SRAM instead of writing back to fast chip memory.
+2. **Why it helps**: Fusing operations eliminates redundant fast chip memory round-trips and saturates asynchronous tensor-core pipelines, turning memory-bound steps into compute-bound throughput.
+3. **Why that matters** (`waiting_or_movement`): It directly attacks the waiting_or_movement limit inside a single chip: fast chip memory memory bandwidth grows far slower than tensor-core math operations, so avoiding off-chip reads is the primary lever for real speedup.
 4. **Simple picture**: A carpenter keeps nails, saw, and measuring tape on the workbench right beside the board instead of walking back to the garage shelf after every single cut.
-5. **Disproof test**: If unfused eager PyTorch ops achieved the same tokens/sec and HBM utilization as fused SRAM-tiled kernels (FlashMLA/Triton) on long-context inference, custom kernel fusion would not matter.
+5. **Disproof test**: If unfused eager PyTorch ops achieved the same tokens/sec and fast chip memory utilization as fused SRAM-tiled kernels (FlashMLA/Triton) on long-context inference, custom kernel fusion would not matter.
 
 ## MML 3-Layer Plain-Language Brief
 

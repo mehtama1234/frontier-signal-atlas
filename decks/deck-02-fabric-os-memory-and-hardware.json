@@ -1,0 +1,232 @@
+{
+  "id": "deck:deck-02-fabric-os-memory-and-hardware",
+  "code": "DECK-02",
+  "slug": "deck-02-fabric-os-memory-and-hardware",
+  "north_star_id": "fabric-os",
+  "pillar_slug": "memory-bandwidth-serving-and-hardware-codesign",
+  "title": "FabricOS: Breaking the Memory-Wire Slowdown in Live AI",
+  "subtitle": "Why Moving Stored Numbers Costs More Time Than Math — and How Smaller Numbers & Batching Fix It",
+  "audience": "Systems, Hardware & Infrastructure Teams",
+  "duration_min": 25,
+  "slide_count": 11,
+  "fundamental_limit": "waiting_or_movement",
+  "review_status": "draft_awaiting_meaning_review",
+  "claims_allowed": false,
+  "slides": [
+    {
+      "number": 1,
+      "layout": "title",
+      "kicker": "Conference Track Talk · 25 Minutes · DECK-02",
+      "title": "FabricOS: Breaking the Memory-Wire Slowdown in Live AI",
+      "subtitle": "Why Moving Stored Numbers Costs More Time Than Math — and How Smaller Numbers & Batching Fix It",
+      "bullets": [
+        "Hard Limit: Waiting Or Movement",
+        "Covers 2 frontier topics & 16 evidence-pinned trends",
+        "Verified by CPU lab `lab02_memory_bandwidth_roofline` & 6 pinned papers",
+        "All claims remain draft_awaiting_meaning_review (claims_allowed = false)"
+      ],
+      "visual": {
+        "kind": "iso25d_pillar",
+        "key": "memory-bandwidth-serving-and-hardware-codesign"
+      },
+      "timing_min": 2.0,
+      "speaker_notes": "Introduce FabricOS: Breaking the Memory-Wire Slowdown in Live AI for Systems, Hardware & Infrastructure Teams. State the plain question immediately without assuming background."
+    },
+    {
+      "number": 2,
+      "layout": "problem",
+      "kicker": "Plain-Language Puzzle",
+      "title": "Why This Is a Real Problem Today",
+      "subtitle": "Why do fast computer chips spend most of their time waiting when writing one word at a time?",
+      "bullets": [
+        "Problem: Most of the chip's math circuits sit idle while waiting for numbers to arrive",
+        "Why it is hard: Adding faster math circuits does not speed up a chip that spends its time waiting for data to travel over wires",
+        "Everyday words: wires, memory, trip, batch, wait"
+      ],
+      "visual": {
+        "kind": "iso25d_limit",
+        "key": "waiting_or_movement"
+      },
+      "timing_min": 2.5,
+      "speaker_notes": "Full context: Modern computer chips can multiply billions of numbers in a split second, yet answering one person still feels slow and expensive. Most of the chip's math circuits sit idle while waiting for numbers to arrive. Writing each new word forces the chip to pull billions of stored numbers and past conversation notes across narrow wires from main memory. Adding faster math circuits does not speed up a chip that spends its time waiting for data to travel over wires."
+    },
+    {
+      "number": 3,
+      "layout": "five_whys",
+      "kicker": "First-Principles Root Cause",
+      "title": "Deep 5-Whys: Tracing the Failure to the Hard Limit",
+      "subtitle": "Five direct cause-and-effect steps with zero vague words.",
+      "bullets": [
+        "Why 1: The chip must haul the entire set of stored numbers from main memory just to pick one single word",
+        "Why 2: Sending electrical signals across wires between memory and the processor takes far more time and power than multiplying numbers already inside the processor",
+        "Why 3: Every earlier word leaves behind saved notes in memory that must also be fetched on every new word",
+        "Why 4: Reading a long question hogs the chip while single-word writers wait in line for memory wires"
+      ],
+      "visual": {
+        "kind": "five_whys",
+        "key": "memory-bandwidth-serving-and-hardware-codesign"
+      },
+      "timing_min": 3.0,
+      "speaker_notes": "Full 5-Whys landing on Why 5: Why 5: What hard limit sits at the bottom? Waiting on Data Movement: the speed of moving bytes over wires—not raw math speed—caps live answers until you shrink the bytes moved per word."
+    },
+    {
+      "number": 4,
+      "layout": "iso25d",
+      "kicker": "2.5D System Architecture",
+      "title": "Why the Modern Fix Works (Direct Cause)",
+      "subtitle": "Once fewer bytes cross the wire per math step, the chip's math circuits stay busy",
+      "bullets": [
+        "What changed: Modern serving stacks fuse memory-bound kernels, compress weights to low bit-widths, separate prompt reading from word-by-word writing, and reuse shared prefix caches",
+        "Direct cause: Fusing operations keeps intermediate values in fast on-chip memory, and sharing prefix caches eliminates repeated reads of the same long prompt across parallel workers",
+        "Physical rule: Hauling billions of stored numbers across wires from main chip memory takes far longer than multiplying them inside the processor, leaving fast math circuits idle on single-word replies"
+      ],
+      "visual": {
+        "kind": "iso25d_pillar",
+        "key": "memory-bandwidth-serving-and-hardware-codesign"
+      },
+      "timing_min": 3.0,
+      "speaker_notes": "Walk left-to-right across the 2.5D plate. Full mechanism: Storing numbers with fewer digits, packing saved conversation notes tightly, separating reading a question from writing one word at a time, and grouping many users together cuts the bytes moved per word. Once fewer bytes cross the wire per math step, the chip's math circuits stay busy."
+    },
+    {
+      "number": 5,
+      "layout": "three_lens",
+      "kicker": "Three-Angle Reality Check",
+      "title": "Academia vs. Industrial Lab vs. Industry Reality",
+      "subtitle": "Key gaps across 16 pinned trends in this pillar.",
+      "bullets": [
+        "Outlier-Aware Low-Bit Quantization (AWQ, SmoothQuant & SVDQuant) — deploying (information)",
+        "Paged Saved Prompt Memory, Attention Sinks & Unified Long-Context Serving — inflecting (waiting or movement)",
+        "Hardware-Co-Designed Edge Search, Patch SRAM & Ahead-of-Time Codegen — deploying (boundary constraint)",
+        "Kernel Compilers, CUDA Graphs & IO-Aware Hardware Execution — deploying (waiting or movement)"
+      ],
+      "visual": {
+        "kind": "three_lens",
+        "key": "memory-bandwidth-serving-and-hardware-codesign"
+      },
+      "timing_min": 3.0,
+      "speaker_notes": "Gap diagnoses (SHA-256 pinned): Outlier-Aware Low-Bit Quantization (AWQ, SmoothQuant & SVDQuant) [sha256:54ab8998]: Low-bit weights slash memory traffic, but uncalibrated rounding or naive activation clipping silently degrades reasoning and long-tail code fidelity unless outlier channels are smoothed or absorbed. | Paged Saved Prompt Memory, Attention Sinks & Unified Long-Context Serving [sha256:c05ddee7]: Paging eliminates wasted empty slots, but truly million-token agent traces still outgrow single-GPU fast chip memory unless retrieval and streaming heads are separated without hurting needle-in-a-haystack recall."
+    },
+    {
+      "number": 6,
+      "layout": "chart",
+      "kicker": "Repeatable CPU Proof",
+      "title": "Measured Verification: lab02_memory_bandwidth_roofline",
+      "subtitle": "Single-user decode is strictly memory-bound: 4-bit number packing cuts latency ~4x and batching 32 users multiplies throughput ~32x before hitting math-unit capacity.",
+      "bullets": [
+        "1 user, standard 16-bit numbers: 41.79 ms/word",
+        "1 user, compact 4-bit numbers: 10.45 ms/word",
+        "32 users batched together (16-bit): 41.79 ms/word",
+        "4-bit single-user speedup: 4.0x"
+      ],
+      "visual": {
+        "kind": "lab_chart",
+        "key": "labs"
+      },
+      "timing_min": 2.5,
+      "speaker_notes": "Explain that every number on this slide is reproduced deterministically by `python3 labs/run_all_labs.py`."
+    },
+    {
+      "number": 7,
+      "layout": "north_stars",
+      "kicker": "Platform Architecture Blueprint",
+      "title": "FabricOS — Memory-First Serving, Shared Memory Lanes & Majority-Vote State",
+      "subtitle": "Co-designs memory-bandwidth-aware serving (disaggregated prefill/decode, shared prompt memory, low-bit quantization, regime-aware routing) with idempotent Raft state so agent fleets scale without stalling or duplicating side effects",
+      "bullets": [
+        "Live workspaces: /fabric, /labs, /operations",
+        "Failure avoided: Buying faster math speed while single-user decode remains limited by memory-wire speed on off-chip chip memory",
+        "Next 2-week target: Benchmark regime-aware routing + shared prompt memory + safe majority-vote handoffs in Fabric planner"
+      ],
+      "visual": {
+        "kind": "iso25d_pillar",
+        "key": "memory-bandwidth-serving-and-hardware-codesign"
+      },
+      "timing_min": 2.5,
+      "speaker_notes": "Full North Star thesis: Co-designs memory-bandwidth-aware serving (disaggregated prefill/decode, shared prefix KV fabric, low-bit quantization, regime-aware routing) with idempotent Raft state so agent fleets scale without stalling or duplicating side effects."
+    },
+    {
+      "number": 8,
+      "layout": "before_after",
+      "kicker": "Exact Boundary · No Analogies",
+      "title": "Where This Rule Holds — and Where It Stops",
+      "subtitle": "Direct cause-and-effect scope without metaphors or shortcuts.",
+      "bullets": [
+        "Where this rule stops: At very large batch sizes or long dense prefills, arithmetic units saturate first and memory compression stops speeding up execution",
+        "Hard limit that governs this boundary: Waiting Or Movement",
+        "Linked Stress Tests: 4 measured benchmarks"
+      ],
+      "visual": {
+        "kind": "before_after",
+        "key": "memory-bandwidth-serving-and-hardware-codesign"
+      },
+      "timing_min": 2.0,
+      "speaker_notes": "Full boundary: At very large batch sizes or long dense prefills, arithmetic units saturate first and memory compression stops speeding up execution."
+    },
+    {
+      "number": 9,
+      "layout": "does_not_show",
+      "kicker": "Disproof Test & Kill Gates",
+      "title": "What Would Prove This Wrong (And What We Do Not Claim)",
+      "subtitle": "If doubling arithmetic speed while holding memory bandwidth fixed cuts single-user token latency by nearly half, memory movement is not the bottleneck",
+      "bullets": [
+        "Kill gate: Kill regime switching if saved-memory handoff adds >15 ms overhead or fails to beat the best static serving profile by >=20% goodput",
+        "Review gate: draft_awaiting_meaning_review (claims_allowed = false)"
+      ],
+      "visual": {
+        "kind": "does_not_show",
+        "key": "memory-bandwidth-serving-and-hardware-codesign"
+      },
+      "timing_min": 2.5,
+      "speaker_notes": "Full disproof test: If doubling arithmetic speed while holding memory bandwidth fixed cuts single-user token latency by nearly half, memory movement is not the bottleneck."
+    },
+    {
+      "number": 10,
+      "layout": "north_stars",
+      "kicker": "Next 3–5 Years & Commercial Opportunity (2026–2031)",
+      "title": "Where This Field Is Headed & Where Durable Value Accrues",
+      "subtitle": "AI serving behaves like a smart power grid that routes each request to the smallest, fastest chip pool and reuses shared context across thousands of concurrent users",
+      "bullets": [
+        "2027–2028 shift: Serving clusters standardize on splitting prompt reading from word-by-word writing, sharing saved prompt memory across users, and running compact 4-bit number formats by default",
+        "Next bottleneck (2028–2030): As chip math gets even faster, electrical wire limits between chips, rack cooling, and grid power supply become the main ceiling on total serving capacity",
+        "Who buys: Cloud providers, AI application companies with heavy daily traffic, edge-device makers, and enterprise platform teams trying to cut monthly GPU bills",
+        "Moat vs. commodity: Renting raw unoptimized GPU hours becomes a low-margin commodity"
+      ],
+      "visual": {
+        "kind": "iso25d_pillar",
+        "key": "memory-bandwidth-serving-and-hardware-codesign"
+      },
+      "timing_min": 2.5,
+      "speaker_notes": "2031 picture: AI serving behaves like a smart power grid that routes each request to the smallest, fastest chip pool and reuses shared context across thousands of concurrent users. | Winning products: Memory-aware inference routers, shared prompt-memory fabrics, automated kernel compilers for new chips, and compact on-device runtimes for phones, cars, and laptops."
+    },
+    {
+      "number": 11,
+      "layout": "qa",
+      "kicker": "Read the Whitepaper & Run the Lab",
+      "title": "Next Steps & Q&A (WP-02)",
+      "subtitle": "Full whitepaper: whitepapers/wp-02-memory-bandwidth-serving-and-hardware-codesign.md",
+      "bullets": [
+        "Read WP-02: Why Moving Data Costs More Time Than Doing the Math on Modern Chips",
+        "Inspect all 16 trend packets and 6 pinned papers",
+        "Run laptop Python lab `lab02_memory_bandwidth_roofline` locally without a GPU",
+        "Complete Human Meaning Review in the Workbench before publishing claims"
+      ],
+      "visual": {
+        "kind": "iso25d_limit",
+        "key": "waiting_or_movement"
+      },
+      "timing_min": 2.0,
+      "speaker_notes": "Invite audience questions focused on real production bottlenecks matching this wall."
+    }
+  ],
+  "sources": [
+    {
+      "path": "mml/memory-bandwidth-serving-and-hardware-codesign.json",
+      "sha256": "5f54a4edd6044601197817369cacc6afb2d3477520777aa6c4fa5272ff0cfdfb",
+      "inspection_scope": "complete_source_read"
+    },
+    {
+      "path": "research/deep-surveys/memory-bandwidth-serving-and-hardware-codesign.md",
+      "sha256": "d0c3ef5d9b9350be4615c14366c2af54bd0c3fc12a7433337c29fbc4dfd25eeb",
+      "inspection_scope": "complete_source_read"
+    }
+  ]
+}

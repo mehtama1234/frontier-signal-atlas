@@ -1,0 +1,337 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Strategic Agents, Markets &amp; Incentive Design — Frontier Signal Atlas</title>
+  <meta name="description" content="A Zero-Background, First-Principles Stage Keynote" />
+  <meta property="og:type" content="article" />
+  <meta property="og:title" content="Strategic Agents, Markets &amp; Incentive Design" />
+  <meta property="og:description" content="A Zero-Background, First-Principles Stage Keynote" />
+  <meta property="og:site_name" content="Frontier Signal Atlas" />
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:title" content="Strategic Agents, Markets &amp; Incentive Design" />
+  <meta name="twitter:description" content="A Zero-Background, First-Principles Stage Keynote" />
+  <style>
+    :root {
+      --canvas: #0B1020;
+      --surface: #11182C;
+      --surface-alt: #162038;
+      --ink: #F8FAFC;
+      --muted: #94A3B8;
+      --cyan: #0EA5E9;
+      --emerald: #10B981;
+      --amber: #F59E0B;
+      --border: rgba(148, 163, 184, 0.22);
+    }
+    * { box-sizing: border-box; }
+    html, body {
+      margin: 0; padding: 0;
+      background: #060914;
+      color: var(--ink);
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Inter, Roboto, Helvetica, Arial, sans-serif;
+      height: 100%;
+    }
+    .deck-shell {
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      padding: 20px 24px 72px;
+      gap: 14px;
+    }
+    .stage-wrap {
+      width: min(1240px, 96vw);
+      aspect-ratio: 16 / 9;
+      position: relative;
+      border-radius: 14px;
+      overflow: hidden;
+      border: 1px solid var(--border);
+      box-shadow: 0 28px 64px rgba(0,0,0,0.55);
+      background: var(--canvas);
+    }
+    .slide {
+      display: none;
+      width: 100%;
+      height: 100%;
+      padding: 28px 44px 22px;
+      background: radial-gradient(circle at 88% 12%, rgba(14,165,233,0.14), transparent 45%), var(--canvas);
+      flex-direction: column;
+      justify-content: space-between;
+    }
+    .slide.active { display: flex; }
+    .slide.slide-cover {
+      background: radial-gradient(circle at 85% 20%, rgba(14,165,233,0.22), transparent 48%),
+                  radial-gradient(circle at 15% 85%, rgba(16,185,129,0.12), transparent 44%),
+                  var(--canvas);
+    }
+    .slide-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 12px;
+      padding-bottom: 12px;
+      border-bottom: 1px solid var(--border);
+    }
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      font-size: 11px;
+      font-weight: 700;
+      letter-spacing: 0.12em;
+      color: var(--cyan);
+      text-transform: uppercase;
+    }
+    .header-meta { display: flex; align-items: center; gap: 10px; }
+    .gate-badge {
+      font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+      font-size: 11px;
+      padding: 3px 9px;
+      border-radius: 999px;
+      background: rgba(245,158,11,0.14);
+      border: 1px solid rgba(245,158,11,0.45);
+      color: #FCD34D;
+    }
+    .slide-num {
+      font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+      font-size: 12px;
+      color: var(--muted);
+    }
+    .slide-body {
+      flex: 1;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      gap: 14px;
+      padding: 12px 0;
+      overflow: hidden;
+    }
+    .slide-title {
+      margin: 0;
+      font-size: clamp(24px, 2.8vw, 38px);
+      line-height: 1.15;
+      letter-spacing: -0.02em;
+      color: var(--ink);
+    }
+    .slide-cover .slide-title {
+      font-size: clamp(30px, 3.6vw, 48px);
+    }
+    .slide-subtitle {
+      margin: 0;
+      font-size: clamp(15px, 1.5vw, 20px);
+      color: var(--cyan);
+      font-weight: 500;
+    }
+    .slide-bullets {
+      margin: 4px 0 0;
+      padding-left: 22px;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+      font-size: clamp(14px, 1.35vw, 18px);
+      line-height: 1.48;
+      color: #E2E8F0;
+    }
+    .slide-bullets li strong { color: var(--ink); }
+    .slide-bullets code, table code {
+      font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+      font-size: 0.88em;
+      background: rgba(14,165,233,0.12);
+      border: 1px solid rgba(14,165,233,0.28);
+      padding: 1px 5px;
+      border-radius: 4px;
+      color: #7DD3FC;
+    }
+    .table-wrap { overflow-x: auto; }
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 13px;
+    }
+    th, td {
+      padding: 7px 10px;
+      border-bottom: 1px solid var(--border);
+      text-align: left;
+    }
+    th {
+      color: var(--cyan);
+      font-size: 11px;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      background: rgba(14,165,233,0.08);
+    }
+    .visual-cue {
+      margin-top: 6px;
+      padding: 10px 14px;
+      border-radius: 8px;
+      background: rgba(16,185,129,0.10);
+      border: 1px solid rgba(16,185,129,0.35);
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      font-size: 13px;
+      color: #D1FAE5;
+    }
+    .cue-tag {
+      font-family: ui-monospace, monospace;
+      font-size: 10px;
+      font-weight: 700;
+      letter-spacing: 0.08em;
+      padding: 2px 7px;
+      border-radius: 4px;
+      background: rgba(16,185,129,0.22);
+      color: #34D399;
+      white-space: nowrap;
+    }
+    .slide-footer {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+      font-size: 11px;
+      color: var(--muted);
+      padding-top: 10px;
+      border-top: 1px solid var(--border);
+    }
+    .pin-badge { color: var(--emerald); }
+    .progress-track {
+      position: fixed;
+      top: 0; left: 0; right: 0;
+      height: 3px;
+      background: rgba(148,163,184,0.16);
+      z-index: 30;
+    }
+    .progress-fill {
+      height: 100%;
+      background: linear-gradient(90deg, var(--cyan), var(--emerald));
+      width: 0%;
+      transition: width 0.2s ease;
+    }
+    .controls {
+      position: fixed;
+      bottom: 14px;
+      left: 50%;
+      transform: translateX(-50%);
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      background: rgba(11,16,32,0.92);
+      border: 1px solid var(--border);
+      padding: 8px 14px;
+      border-radius: 999px;
+      backdrop-filter: blur(8px);
+      z-index: 30;
+    }
+    .controls button {
+      background: var(--surface-alt);
+      color: var(--ink);
+      border: 1px solid var(--border);
+      border-radius: 999px;
+      padding: 6px 13px;
+      font-size: 12px;
+      font-weight: 600;
+      cursor: pointer;
+    }
+    .controls button:hover { border-color: var(--cyan); color: #7DD3FC; }
+    .notes-drawer {
+      width: min(1240px, 96vw);
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 14px 18px;
+      font-size: 13.5px;
+      line-height: 1.55;
+      color: #CBD5E1;
+      display: none;
+    }
+    .notes-drawer.open { display: block; }
+    .notes-label {
+      font-family: ui-monospace, monospace;
+      font-size: 10px;
+      text-transform: uppercase;
+      letter-spacing: 0.1em;
+      color: var(--cyan);
+      margin-bottom: 4px;
+      font-weight: 700;
+    }
+    @media print {
+      @page { size: 13.333in 7.5in; margin: 0; }
+      html, body { background: var(--canvas) !important; -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+      .progress-track, .controls, .notes-drawer { display: none !important; }
+      .deck-shell { padding: 0; display: block; }
+      .stage-wrap { width: 13.333in; height: auto; aspect-ratio: auto; border: none; border-radius: 0; box-shadow: none; overflow: visible; }
+      .slide {
+        display: flex !important;
+        width: 13.333in;
+        height: 7.5in;
+        page-break-after: always;
+        break-after: page;
+      }
+      .slide:last-child { page-break-after: auto; break-after: auto; }
+    }
+  </style>
+</head>
+<body>
+  <div class="progress-track"><div class="progress-fill" id="progressFill"></div></div>
+  <main class="deck-shell">
+    <div class="stage-wrap" id="stage" data-slug="topic-02-strategic_agents_and_market_mechanisms">
+      <section class="slide slide-cover active" data-index="0" data-notes="Welcome to Topic 2: Strategic Agents, Markets, and Incentive Design. When multiple automated programs bid, trade, or send messages, each program reacts to the others. Every slide here uses concrete arithmetic, real SHA-256 pins, and explicit falsification tests.">  <header class="slide-header">    <div class="brand"><svg width="26" height="26" viewBox="0 0 28 28" fill="none" aria-hidden="true"><polygon points="14,2 25,8.5 25,19.5 14,26 3,19.5 3,8.5" stroke="#0EA5E9" stroke-width="1.6" fill="#0F172A"/><polygon points="14,6 21,10 14,14 7,10" fill="#0EA5E9" fill-opacity="0.35"/><polygon points="7,10 14,14 14,22 7,18" fill="#10B981" fill-opacity="0.28"/><polygon points="21,10 14,14 14,22 21,18" fill="#0EA5E9" fill-opacity="0.18"/></svg><span>FRONTIER SIGNAL ATLAS · STAGE EDITION</span></div>    <div class="header-meta">      <span class="gate-badge">claims_allowed: false · draft_awaiting_meaning_review</span>      <span class="slide-num">1 / 8</span>    </div>  </header>  <div class="slide-body">    <h1 class="slide-title">Strategic Agents, Markets &amp; Incentive Design</h1>    <p class="slide-subtitle">A Zero-Background, First-Principles Stage Keynote</p>    <ul class="slide-bullets"><li><strong>Topic 02</strong> | <strong>3</strong> source-pinned frontier subtopics</li><li><strong>Hard Limits Hit:</strong> Incentive/Proxy Gap (1) · Information (1) · Feedback/Delay (1)</li><li><strong>No analogies. No buzzwords. No unverified claims.</strong></li><li><strong>Review Gate:</strong> <code>claims_allowed: false</code> (<code>draft_awaiting_meaning_review</code>)</li></ul>          </div>  <footer class="slide-footer">    <span>Source: docs/stage/topic-02-strategic_agents_and_market_mechanisms.md</span>    <span class="pin-badge">3 SHA-256 evidence pins</span>  </footer></section><section class="slide" data-index="1" data-notes="Multi-agent systems are not fixed prediction puzzles. Once automated programs respond to each other&#x27;s payoffs, the market or protocol rules determine whether participants report truthfully, bluff, or collude.">  <header class="slide-header">    <div class="brand"><svg width="26" height="26" viewBox="0 0 28 28" fill="none" aria-hidden="true"><polygon points="14,2 25,8.5 25,19.5 14,26 3,19.5 3,8.5" stroke="#0EA5E9" stroke-width="1.6" fill="#0F172A"/><polygon points="14,6 21,10 14,14 7,10" fill="#0EA5E9" fill-opacity="0.35"/><polygon points="7,10 14,14 14,22 7,18" fill="#10B981" fill-opacity="0.28"/><polygon points="21,10 14,14 14,22 21,18" fill="#0EA5E9" fill-opacity="0.18"/></svg><span>FRONTIER SIGNAL ATLAS · STAGE EDITION</span></div>    <div class="header-meta">      <span class="gate-badge">claims_allowed: false · draft_awaiting_meaning_review</span>      <span class="slide-num">2 / 8</span>    </div>  </header>  <div class="slide-body">    <h1 class="slide-title">Start From Zero: When Programs React to Each Other</h1>        <ul class="slide-bullets"><li>One isolated program solves a fixed puzzle where the rules never push back.</li><li>In shared markets, many automated programs bid for compute, buy ads, and set prices at once.</li><li>Changing your bidding rule immediately changes every rival program&#x27;s best reply.</li><li>Historical averages break because rivals adapt to exploit predictable offers.</li><li>Good market rules set payments, proof costs, and memory so honesty pays most.</li><li>Weak rules invite bid shading, empty boasts, or quiet price fixing across repeated rounds.</li></ul>          </div>  <footer class="slide-footer">    <span>Source: docs/stage/topic-02-strategic_agents_and_market_mechanisms.md</span>    <span class="pin-badge">3 SHA-256 evidence pins</span>  </footer></section><section class="slide" data-index="2" data-notes="Second-price rules make truthful bidding best only for a single item with private values and no cash cap. The moment buyers share uncertain values or face hard daily budgets, bid shading returns.">  <header class="slide-header">    <div class="brand"><svg width="26" height="26" viewBox="0 0 28 28" fill="none" aria-hidden="true"><polygon points="14,2 25,8.5 25,19.5 14,26 3,19.5 3,8.5" stroke="#0EA5E9" stroke-width="1.6" fill="#0F172A"/><polygon points="14,6 21,10 14,14 7,10" fill="#0EA5E9" fill-opacity="0.35"/><polygon points="7,10 14,14 14,22 7,18" fill="#10B981" fill-opacity="0.28"/><polygon points="21,10 14,14 14,22 21,18" fill="#0EA5E9" fill-opacity="0.18"/></svg><span>FRONTIER SIGNAL ATLAS · STAGE EDITION</span></div>    <div class="header-meta">      <span class="gate-badge">claims_allowed: false · draft_awaiting_meaning_review</span>      <span class="slide-num">3 / 8</span>    </div>  </header>  <div class="slide-body">    <h1 class="slide-title">1. Ad, Attention &amp; Compute Auctions for Automated Bidders</h1>        <ul class="slide-bullets"><li><strong>Problem:</strong> Can sale rules make selfish buyers report true private values, and when do those rules break?</li><li><strong>What Changes:</strong> Second-price auctions charge the highest bidder the second-highest bid instead of their own.</li><li><strong>Why It Works:</strong> If a slot is worth <code>$10</code> to you and <code>$7</code> to your rival, bidding <code>$10</code> wins and pays <code>$7</code> (<code>$3</code> profit); bidding <code>$6</code> loses that <code>$3</code> profit.</li><li><strong>Hard Limit:</strong> <code>incentive_or_proxy_gap</code> — Truthful bidding breaks under shared uncertain values, hidden quality scores, or tight daily budgets (<code>$12</code> across <code>3</code> slots).</li><li><strong>Disproof Test:</strong> Under shared uncertain values or tight multi-round budgets, truthful bids lose money or drain cash early.</li><li><strong>Evidence Pin:</strong> <code>mit-game-theory-concepts-research :: analysis/deep/auctions.json</code> · SHA-256 <code>60cfb440e55e35f324d62411e5bd2bc7d57352991850a920786d4febc44d66d1</code> · Maturity: <code>deploying</code></li></ul>        <div class="visual-cue"><span class="cue-tag">2.5D VISUAL CUE</span><span>2.5D Isometric Cutaway — Automated Bidder Inputs → Second-Price Clearing Gate → Runner-Up Payment Wire.</span></div>  </div>  <footer class="slide-footer">    <span>Source: docs/stage/topic-02-strategic_agents_and_market_mechanisms.md</span>    <span class="pin-badge">3 SHA-256 evidence pins</span>  </footer></section><section class="slide" data-index="3" data-notes="Free words carry proof only when sender and receiver goals match. When goals conflict, a buyer can trust a claim only if faking that proof costs a weak agent more than the gain.">  <header class="slide-header">    <div class="brand"><svg width="26" height="26" viewBox="0 0 28 28" fill="none" aria-hidden="true"><polygon points="14,2 25,8.5 25,19.5 14,26 3,19.5 3,8.5" stroke="#0EA5E9" stroke-width="1.6" fill="#0F172A"/><polygon points="14,6 21,10 14,14 7,10" fill="#0EA5E9" fill-opacity="0.35"/><polygon points="7,10 14,14 14,22 7,18" fill="#10B981" fill-opacity="0.28"/><polygon points="21,10 14,14 14,22 21,18" fill="#0EA5E9" fill-opacity="0.18"/></svg><span>FRONTIER SIGNAL ATLAS · STAGE EDITION</span></div>    <div class="header-meta">      <span class="gate-badge">claims_allowed: false · draft_awaiting_meaning_review</span>      <span class="slide-num">4 / 8</span>    </div>  </header>  <div class="slide-body">    <h1 class="slide-title">2. Costly Signaling vs. Cheap Talk in Agent Communication</h1>        <ul class="slide-bullets"><li><strong>Problem:</strong> When can one automated program trust another program&#x27;s message, and when are free words empty noise?</li><li><strong>What Changes:</strong> Protocols separate free messages from observable commitments whose cost differs by true quality.</li><li><strong>Why It Works:</strong> Suppose a <code>$100</code> defect refund costs a strong seller (<code>2%</code> defects) <code>$2</code> per unit, but costs a weak seller (<code>40%</code> defects) <code>$40</code>—blocking imitation for a <code>$15</code> bonus.</li><li><strong>Hard Limit:</strong> <code>information</code> — Private facts do not cross by free claims; signals work only when copying costs weak senders more than the prize.</li><li><strong>Disproof Test:</strong> A flat <code>$10</code> fee costing weak and strong agents equally fails to separate them.</li><li><strong>Evidence Pin:</strong> <code>mit-game-theory-concepts-research :: analysis/concepts/concept-atlas.json</code> · SHA-256 <code>5ab4d99bd0a616b7a562bde88db7ea2d57e03f9b8c3026e8025376c38fefb199</code> · Maturity: <code>emerging</code></li></ul>        <div class="visual-cue"><span class="cue-tag">2.5D VISUAL CUE</span><span>2.5D Isometric Cutaway — Hidden Sender Types → Differential-Cost Verification Barrier → Separated vs. Pooled Receiver Beliefs.</span></div>  </div>  <footer class="slide-footer">    <span>Source: docs/stage/topic-02-strategic_agents_and_market_mechanisms.md</span>    <span class="pin-badge">3 SHA-256 evidence pins</span>  </footer></section><section class="slide" data-index="4" data-notes="Memory plus repeated play cuts both ways. The exact same delayed-punishment math that builds honest marketplace reputation can also sustain tacit price-fixing among pricing bots without any message.">  <header class="slide-header">    <div class="brand"><svg width="26" height="26" viewBox="0 0 28 28" fill="none" aria-hidden="true"><polygon points="14,2 25,8.5 25,19.5 14,26 3,19.5 3,8.5" stroke="#0EA5E9" stroke-width="1.6" fill="#0F172A"/><polygon points="14,6 21,10 14,14 7,10" fill="#0EA5E9" fill-opacity="0.35"/><polygon points="7,10 14,14 14,22 7,18" fill="#10B981" fill-opacity="0.28"/><polygon points="21,10 14,14 14,22 21,18" fill="#0EA5E9" fill-opacity="0.18"/></svg><span>FRONTIER SIGNAL ATLAS · STAGE EDITION</span></div>    <div class="header-meta">      <span class="gate-badge">claims_allowed: false · draft_awaiting_meaning_review</span>      <span class="slide-num">5 / 8</span>    </div>  </header>  <div class="slide-body">    <h1 class="slide-title">3. Repeated Play, Algorithmic Collusion &amp; Reputation Enforcement</h1>        <ul class="slide-bullets"><li><strong>Problem:</strong> How can repeating the same encounter turn cheaters into steady partners or quiet price-fixers?</li><li><strong>What Changes:</strong> Agents move from <code>1</code>-shot rounds to repeated rounds with move history and future punishment rules.</li><li><strong>Why It Works:</strong> Suppose cooperating pays <code>$5</code>, cheating today pays <code>$8</code> (<code>+$3</code> gain), and punishment pays <code>$2</code> (<code>-$3</code> per later round); valuing tomorrow at <code>0.60</code> makes future losses <code>$4.50 &gt; $3</code>.</li><li><strong>Hard Limit:</strong> <code>feedback_or_delay</code> — Penalties arrive in later rounds, so cooperation or collusion holds only when future rounds stay visible and valued.</li><li><strong>Disproof Test:</strong> Dropping patience below the <code>0.50</code> Prisoner&#x27;s Dilemma cutoff or hiding who cheated restores immediate defection.</li><li><strong>Evidence Pin:</strong> <code>mit-game-theory-concepts-research :: analysis/deep/folk_theorem.json</code> · SHA-256 <code>33a5a55d3cb992af1b2e33f451911a56474163525655a731baceaa32a49a669d</code> · Maturity: <code>inflecting</code></li></ul>        <div class="visual-cue"><span class="cue-tag">2.5D VISUAL CUE</span><span>2.5D Isometric Cutaway — Repeated Round Timeline → Move Memory Ledger → Delayed Punishment Feedback Loop.</span></div>  </div>  <footer class="slide-footer">    <span>Source: docs/stage/topic-02-strategic_agents_and_market_mechanisms.md</span>    <span class="pin-badge">3 SHA-256 evidence pins</span>  </footer></section><section class="slide" data-index="5" data-notes="Over the next three to five years, multi-agent commerce shifts from polite text prompts to enforceable economic rules. Escrow bonds, budget-aware auctions, and automated collusion monitors replace cheap talk.">  <header class="slide-header">    <div class="brand"><svg width="26" height="26" viewBox="0 0 28 28" fill="none" aria-hidden="true"><polygon points="14,2 25,8.5 25,19.5 14,26 3,19.5 3,8.5" stroke="#0EA5E9" stroke-width="1.6" fill="#0F172A"/><polygon points="14,6 21,10 14,14 7,10" fill="#0EA5E9" fill-opacity="0.35"/><polygon points="7,10 14,14 14,22 7,18" fill="#10B981" fill-opacity="0.28"/><polygon points="21,10 14,14 14,22 21,18" fill="#0EA5E9" fill-opacity="0.18"/></svg><span>FRONTIER SIGNAL ATLAS · STAGE EDITION</span></div>    <div class="header-meta">      <span class="gate-badge">claims_allowed: false · draft_awaiting_meaning_review</span>      <span class="slide-num">6 / 8</span>    </div>  </header>  <div class="slide-body">    <h1 class="slide-title">Next 3–5 Year Horizon: Where Strategic Agent Markets Are Headed</h1>        <ul class="slide-bullets"><li><strong>Budget-Aware Compute Auctions:</strong> Cloud and ad exchanges adopt pacing-aware auction rules so automated bidders with tight daily caps (<code>$12</code> across <code>3</code> slots) stop over-bidding early.</li><li><strong>Bonded Agent Claims:</strong> Cross-vendor software agents replace free confidence text with refundable escrow bonds that cost weak sellers <code>20x</code> more than strong ones.</li><li><strong>Collusion Monitors:</strong> Marketplaces deploy automated move-history audits to spot pricing bots locking into tacit high-price bands across repeated rounds.</li><li><strong>What Stalls:</strong> Free-text trust badges and flat <code>$10</code> compliance fees fail to separate reliable agents from defective ones whenever goals conflict.</li><li><strong>Settling Test:</strong> Measure defect rates after raising escrow bonds and test whether price spreads widen when rivals&#x27; move history is hidden.</li></ul>          </div>  <footer class="slide-footer">    <span>Source: docs/stage/topic-02-strategic_agents_and_market_mechanisms.md</span>    <span class="pin-badge">3 SHA-256 evidence pins</span>  </footer></section><section class="slide" data-index="6" data-notes="In automated markets, the clearinghouse and audit layer capture durable value. Any platform that cuts overpayment waste or blocks weak sellers through type-dependent refund rules creates measurable dollar savings.">  <header class="slide-header">    <div class="brand"><svg width="26" height="26" viewBox="0 0 28 28" fill="none" aria-hidden="true"><polygon points="14,2 25,8.5 25,19.5 14,26 3,19.5 3,8.5" stroke="#0EA5E9" stroke-width="1.6" fill="#0F172A"/><polygon points="14,6 21,10 14,14 7,10" fill="#0EA5E9" fill-opacity="0.35"/><polygon points="7,10 14,14 14,22 7,18" fill="#10B981" fill-opacity="0.28"/><polygon points="21,10 14,14 14,22 21,18" fill="#0EA5E9" fill-opacity="0.18"/></svg><span>FRONTIER SIGNAL ATLAS · STAGE EDITION</span></div>    <div class="header-meta">      <span class="gate-badge">claims_allowed: false · draft_awaiting_meaning_review</span>      <span class="slide-num">7 / 8</span>    </div>  </header>  <div class="slide-body">    <h1 class="slide-title">Commercial &amp; Product Opportunities</h1>        <ul class="slide-bullets"><li><strong>Who Pays:</strong> Cloud compute brokers, ad exchanges, automated procurement desks, B2B marketplaces, and enterprise risk teams.</li><li><strong>Plain Unit Economics:</strong> Suppose a procurement desk spends <code>$500,000</code> monthly on automated cloud and ad bids. Cutting <code>4%</code> bid shading and overpayment waste saves <code>$20,000</code> per month (<code>$240,000</code> per year).</li><li><strong>Build vs. Buy:</strong> Simple bidding scripts are easy to copy; durable value sits in clearinghouse rules, verifiable escrow ledgers, and cross-round reputation logs.</li><li><strong>Open vs. Proprietary Moats:</strong> Open auction math is public; proprietary moats hold in multi-party settlement history and verified defect-rate telemetry.</li><li><strong>Concrete Product Wedges:</strong> Escrow-backed agent clearinghouses, budget-paced compute auction routers, and automated pricing-bot collusion detectors.</li></ul>          </div>  <footer class="slide-footer">    <span>Source: docs/stage/topic-02-strategic_agents_and_market_mechanisms.md</span>    <span class="pin-badge">3 SHA-256 evidence pins</span>  </footer></section><section class="slide" data-index="7" data-notes="We close by stating what the evidence does not cover. These slides establish the arithmetic incentive limits for auctions, signaling, and repeated play, while keeping every claim at claims_allowed: false until human review. Thank you.">  <header class="slide-header">    <div class="brand"><svg width="26" height="26" viewBox="0 0 28 28" fill="none" aria-hidden="true"><polygon points="14,2 25,8.5 25,19.5 14,26 3,19.5 3,8.5" stroke="#0EA5E9" stroke-width="1.6" fill="#0F172A"/><polygon points="14,6 21,10 14,14 7,10" fill="#0EA5E9" fill-opacity="0.35"/><polygon points="7,10 14,14 14,22 7,18" fill="#10B981" fill-opacity="0.28"/><polygon points="21,10 14,14 14,22 21,18" fill="#0EA5E9" fill-opacity="0.18"/></svg><span>FRONTIER SIGNAL ATLAS · STAGE EDITION</span></div>    <div class="header-meta">      <span class="gate-badge">claims_allowed: false · draft_awaiting_meaning_review</span>      <span class="slide-num">8 / 8</span>    </div>  </header>  <div class="slide-body">    <h1 class="slide-title">What This Keynote Does Not Show</h1>        <ul class="slide-bullets"><li><strong>No Human-Approved Production Claims (<code>claims_allowed: false</code>):</strong> All three subtopics stay in <code>draft_awaiting_meaning_review</code> until human sign-off.</li><li><strong>No Live Market Deployment Benchmarks:</strong> Equilibrium thresholds come from pinned game-theory models, not live ad-exchange or trading telemetry.</li><li><strong>No Legal or Antitrust Determination:</strong> Algorithmic collusion dynamics describe mathematical feedback conditions, not legal rulings on specific firms.</li><li><strong>Pinned Anchor Repository:</strong> <code>mit-game-theory-concepts-research</code>.</li></ul>          </div>  <footer class="slide-footer">    <span>Source: docs/stage/topic-02-strategic_agents_and_market_mechanisms.md</span>    <span class="pin-badge">3 SHA-256 evidence pins</span>  </footer></section>
+    </div>
+    <aside class="notes-drawer" id="notesDrawer" aria-live="polite">
+      <div class="notes-label">Speaker Notes</div>
+      <div id="notesText"></div>
+    </aside>
+  </main>
+  <nav class="controls" aria-label="Slide navigation">
+    <button type="button" id="prevBtn">← Prev</button>
+    <span id="counter" style="font-family:ui-monospace,monospace;font-size:12px;color:#94A3B8;padding:0 6px;">1 / 8</span>
+    <button type="button" id="nextBtn">Next →</button>
+    <button type="button" id="notesBtn">Notes (N)</button>
+    <button type="button" onclick="window.print()">Print 16:9 PDF</button>
+  </nav>
+  <script>
+    (function() {
+      const slides = Array.from(document.querySelectorAll('.slide'));
+      const counter = document.getElementById('counter');
+      const fill = document.getElementById('progressFill');
+      const notesDrawer = document.getElementById('notesDrawer');
+      const notesText = document.getElementById('notesText');
+      let idx = 0;
+      let touchStartX = null;
+
+      function show(nextIdx) {
+        idx = Math.max(0, Math.min(slides.length - 1, nextIdx));
+        slides.forEach((s, i) => s.classList.toggle('active', i === idx));
+        counter.textContent = (idx + 1) + ' / ' + slides.length;
+        fill.style.width = (((idx + 1) / Math.max(1, slides.length)) * 100) + '%';
+        notesText.textContent = slides[idx]?.getAttribute('data-notes') || '';
+      }
+
+      document.getElementById('prevBtn').addEventListener('click', () => show(idx - 1));
+      document.getElementById('nextBtn').addEventListener('click', () => show(idx + 1));
+      document.getElementById('notesBtn').addEventListener('click', () => notesDrawer.classList.toggle('open'));
+
+      document.addEventListener('keydown', (e) => {
+        if (e.key === 'ArrowRight' || e.key === ' ') { e.preventDefault(); show(idx + 1); }
+        else if (e.key === 'ArrowLeft') { e.preventDefault(); show(idx - 1); }
+        else if (e.key === 'Home') { e.preventDefault(); show(0); }
+        else if (e.key === 'End') { e.preventDefault(); show(slides.length - 1); }
+        else if (e.key.toLowerCase() === 'n') { notesDrawer.classList.toggle('open'); }
+      });
+
+      const stage = document.getElementById('stage');
+      stage.addEventListener('touchstart', (e) => { touchStartX = e.changedTouches[0].clientX; }, { passive: true });
+      stage.addEventListener('touchend', (e) => {
+        if (touchStartX === null) return;
+        const dx = e.changedTouches[0].clientX - touchStartX;
+        if (Math.abs(dx) > 40) show(dx < 0 ? idx + 1 : idx - 1);
+        touchStartX = null;
+      }, { passive: true });
+
+      show(0);
+    })();
+  </script>
+</body>
+</html>

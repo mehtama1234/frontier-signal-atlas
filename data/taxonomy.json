@@ -49,6 +49,14 @@
           "fundamental_limit": "boundary_constraint",
           "anchor_repo": "berkeley-ee290-scalable-ai-concepts-research",
           "anchor_path": "raw-material/frontier-sources/03-beyond-chinchilla-t2-scaling.md"
+        },
+        {
+          "slug": "recursive-self-improvement-mfl-pivot-gap",
+          "title": "Recursive Self-Improvement & the Rerun-vs-Pivot Gap (Mini-Frontier-Lab)",
+          "maturity": "bottlenecked",
+          "fundamental_limit": "feedback_or_delay",
+          "anchor_repo": "frontier-signal-atlas",
+          "anchor_path": "sources/mini-frontier-lab-2612.17333v1.md"
         }
       ]
     },
@@ -155,6 +163,22 @@
           "fundamental_limit": "waiting_or_movement",
           "anchor_repo": "upenn-cis6280-world-models-concepts-research",
           "anchor_path": "analysis/why-ladder/l18-robotics-vla-world-action-models.json"
+        },
+        {
+          "slug": "online-render-and-compare-3d-kv-compression",
+          "title": "Online Feed-Forward 3D Reconstruction via Render-and-Compare & KV Compression (ReCoSplat)",
+          "maturity": "emerging",
+          "fundamental_limit": "feedback_or_delay",
+          "anchor_repo": "frontier-signal-atlas",
+          "anchor_path": "sources/recosplat-arXiv-2603.09968.md"
+        },
+        {
+          "slug": "train-only-plugin-visual-experts-wam",
+          "title": "Train-Only Plug-in Visual Experts for Driving World-Action Models (DriveMoT)",
+          "maturity": "emerging",
+          "fundamental_limit": "sample_support",
+          "anchor_repo": "frontier-signal-atlas",
+          "anchor_path": "sources/drivemot-arXiv-2612.12541.md"
         }
       ]
     },
@@ -583,6 +607,14 @@
           "fundamental_limit": "information",
           "anchor_repo": "cmu-11768-ai-agents-concepts-research",
           "anchor_path": "analysis/why-ladder/human_multi_agent_trust_and_delegation.json"
+        },
+        {
+          "slug": "multi-agent-single-writer-dual-ledger-and-in-model-swarms",
+          "title": "Multi-Agent Convergence: Single-Writer Orchestration, Dual Ledgers & In-Model Swarms",
+          "maturity": "inflecting",
+          "fundamental_limit": "information",
+          "anchor_repo": "frontier-signal-atlas",
+          "anchor_path": "sources/multi-agent-convergence-2026.md"
         }
       ]
     },

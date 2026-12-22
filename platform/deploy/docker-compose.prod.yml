@@ -1,0 +1,121 @@
+name: frontier-signal-atlas-prod
+
+services:
+  postgres:
+    image: postgres:16-alpine
+    restart: unless-stopped
+    environment:
+      POSTGRES_USER: ${POSTGRES_USER:-studio}
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD:?POSTGRES_PASSWORD must be set}
+      POSTGRES_DB: ${POSTGRES_DB:-signal_desk}
+    volumes:
+      - pgdata_prod:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U ${POSTGRES_USER:-studio} -d ${POSTGRES_DB:-signal_desk}"]
+      interval: 5s
+      timeout: 3s
+      retries: 20
+      start_period: 10s
+    networks:
+      - internal
+
+  redis:
+    image: redis:7-alpine
+    restart: unless-stopped
+    command: ["redis-server", "--appendonly", "yes", "--maxmemory", "256mb", "--maxmemory-policy", "allkeys-lru"]
+    volumes:
+      - redisdata_prod:/data
+    healthcheck:
+      test: ["CMD", "redis-cli", "ping"]
+      interval: 5s
+      timeout: 3s
+      retries: 15
+    networks:
+      - internal
+
+  backend:
+    build:
+      context: ../backend
+    restart: unless-stopped
+    environment:
+      DATABASE_URL: ${DATABASE_URL:-postgresql+psycopg://studio:${POSTGRES_PASSWORD}@postgres:5432/signal_desk}
+      REDIS_URL: ${REDIS_URL:-redis://redis:6379/0}
+      OIDC_ISSUER: ${OIDC_ISSUER:-}
+      OIDC_JWKS_URL: ${OIDC_JWKS_URL:-}
+      PLATFORM_AUTH_ISSUER: ${OIDC_ISSUER:-}
+      PLATFORM_AUTH_JWKS_URL: ${OIDC_JWKS_URL:-}
+      PLATFORM_AUTH_AUDIENCE: ${PLATFORM_AUTH_AUDIENCE:-frontier-signal-atlas}
+      PLATFORM_AUTH_PUBLIC_ORIGIN: ${PUBLIC_ORIGIN:-https://atlas.example.com}
+      ALLOW_UNAUTHENTICATED_REVIEWER_ACTIONS: "false"
+      ENTERPRISE_COMMUNITY_DB_PATH: /var/lib/signal-desk/enterprise_community.db
+      REPOS_ROOT: /repos
+      EXPERIMENTS_ROOT: /experiments
+    volumes:
+      - ${REPOS_ROOT:-../../..}:/repos:ro
+      - ../experiments:/experiments:ro
+      - enterprise_state:/var/lib/signal-desk
+    healthcheck:
+      test:
+        [
+          "CMD",
+          "python",
+          "-c",
+          "import urllib.request; urllib.request.urlopen('http://127.0.0.1:8000/api/v1/health/ready')",
+        ]
+      interval: 10s
+      timeout: 5s
+      retries: 12
+      start_period: 15s
+    depends_on:
+      postgres:
+        condition: service_healthy
+      redis:
+        condition: service_healthy
+    networks:
+      - internal
+
+  frontend:
+    build:
+      context: ../frontend
+      args:
+        API_ORIGIN: http://backend:8000
+    restart: unless-stopped
+    environment:
+      NODE_ENV: production
+      API_ORIGIN: http://backend:8000
+    depends_on:
+      backend:
+        condition: service_healthy
+    networks:
+      - internal
+
+  caddy:
+    image: caddy:2-alpine
+    restart: unless-stopped
+    environment:
+      ATLAS_DOMAIN: ${ATLAS_DOMAIN:-localhost}
+    ports:
+      - "80:80"
+      - "443:443"
+    volumes:
+      - ./Caddyfile:/etc/caddy/Caddyfile:ro
+      - caddy_data:/data
+      - caddy_config:/config
+    depends_on:
+      backend:
+        condition: service_healthy
+      frontend:
+        condition: service_started
+    networks:
+      - internal
+
+volumes:
+  pgdata_prod:
+  redisdata_prod:
+  enterprise_state:
+  caddy_data:
+  caddy_config:
+
+networks:
+  internal:
+    driver: bridge

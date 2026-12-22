@@ -1,0 +1,213 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>AI Infrastructure, Distributed Training &amp; Inference Serving — Frontier Signal Atlas Whitepaper</title>
+  <meta name="description" content="A Zero-Background, First-Principles Executive Whitepaper (Stage Edition)" />
+  <meta property="og:type" content="article" />
+  <meta property="og:title" content="AI Infrastructure, Distributed Training &amp; Inference Serving" />
+  <meta property="og:description" content="A Zero-Background, First-Principles Executive Whitepaper (Stage Edition)" />
+  <meta property="og:site_name" content="Frontier Signal Atlas" />
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:title" content="AI Infrastructure, Distributed Training &amp; Inference Serving" />
+  <meta name="twitter:description" content="A Zero-Background, First-Principles Executive Whitepaper (Stage Edition)" />
+  <style>
+    :root {
+      --canvas: #0B1020;
+      --surface: #11182C;
+      --ink: #F8FAFC;
+      --body-ink: #E2E8F0;
+      --muted: #94A3B8;
+      --cyan: #0EA5E9;
+      --emerald: #10B981;
+      --amber: #F59E0B;
+      --border: rgba(148,163,184,0.22);
+    }
+    * { box-sizing: border-box; }
+    html { scroll-behavior: smooth; }
+    body {
+      margin: 0;
+      background: var(--canvas);
+      color: var(--body-ink);
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Inter, Roboto, Helvetica, Arial, sans-serif;
+      line-height: 1.68;
+    }
+    .read-progress {
+      position: fixed; top: 0; left: 0; right: 0; height: 3px;
+      background: rgba(148,163,184,0.16); z-index: 40;
+    }
+    .read-progress-bar {
+      height: 100%; width: 0%;
+      background: linear-gradient(90deg, var(--cyan), var(--emerald));
+    }
+    .hero {
+      border-bottom: 1px solid var(--border);
+      background: radial-gradient(circle at 86% 18%, rgba(14,165,233,0.18), transparent 45%), var(--surface);
+      padding: 40px 24px 32px;
+    }
+    .hero-inner { max-width: 1120px; margin: 0 auto; }
+    .brand-row {
+      display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: 12px;
+      margin-bottom: 18px;
+    }
+    .brand {
+      display: flex; align-items: center; gap: 10px;
+      font-size: 11px; font-weight: 700; letter-spacing: 0.12em; color: var(--cyan); text-transform: uppercase;
+    }
+    .hero-actions { display: flex; gap: 8px; flex-wrap: wrap; align-items: center; }
+    .gate-badge {
+      font-family: ui-monospace, monospace; font-size: 11px; padding: 4px 10px; border-radius: 999px;
+      background: rgba(245,158,11,0.14); border: 1px solid rgba(245,158,11,0.45); color: #FCD34D;
+    }
+    .print-btn {
+      background: var(--cyan); color: #04131E; border: none; border-radius: 8px;
+      padding: 6px 13px; font-size: 12px; font-weight: 700; cursor: pointer;
+    }
+    .hero h1 {
+      margin: 0 0 8px; font-size: clamp(28px, 3.6vw, 44px); line-height: 1.12; color: var(--ink);
+      letter-spacing: -0.02em;
+    }
+    .hero-sub { margin: 0 0 14px; font-size: 17px; color: #BAE6FD; }
+    .hero-meta {
+      display: flex; flex-wrap: wrap; gap: 16px;
+      font-family: ui-monospace, monospace; font-size: 12px; color: var(--muted);
+    }
+    .layout {
+      max-width: 1120px; margin: 0 auto; padding: 32px 24px 72px;
+      display: grid; grid-template-columns: 240px minmax(0, 1fr); gap: 36px; align-items: start;
+    }
+    .toc {
+      position: sticky; top: 24px;
+      background: var(--surface); border: 1px solid var(--border); border-radius: 12px; padding: 16px;
+    }
+    .toc-title {
+      font-size: 11px; text-transform: uppercase; letter-spacing: 0.1em; color: var(--cyan);
+      font-weight: 700; margin: 0 0 10px;
+    }
+    .toc ul { list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; gap: 8px; }
+    .toc a { color: var(--muted); text-decoration: none; font-size: 13px; line-height: 1.35; display: block; }
+    .toc a:hover { color: var(--ink); }
+    .content { min-width: 0; display: flex; flex-direction: column; gap: 28px; }
+    .wp-section {
+      background: var(--surface); border: 1px solid var(--border); border-radius: 12px; padding: 24px 28px;
+    }
+    .sec-head-row {
+      display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 10px;
+      border-bottom: 1px solid var(--border); padding-bottom: 10px; margin-bottom: 14px;
+    }
+    .wp-section h2 { margin: 0; font-size: 22px; color: var(--ink); }
+    .wp-sub { margin-top: 18px; padding-top: 14px; border-top: 1px dashed var(--border); }
+    .wp-sub h3 { margin: 0 0 10px; font-size: 17px; color: #7DD3FC; }
+    .sec-pills { display: flex; gap: 6px; }
+    .pill {
+      font-size: 11px; font-weight: 700; padding: 2px 8px; border-radius: 999px;
+      font-family: ui-monospace, monospace;
+    }
+    .pill-cyan { background: rgba(14,165,233,0.16); color: #7DD3FC; border: 1px solid rgba(14,165,233,0.4); }
+    .pill-emerald { background: rgba(16,185,129,0.16); color: #6EE7B7; border: 1px solid rgba(16,185,129,0.4); }
+    .sd-list, .sd-olist { padding-left: 22px; margin: 10px 0; }
+    .sd-list li, .sd-olist li { margin-bottom: 8px; }
+    .sd-quote {
+      margin: 12px 0; padding: 12px 16px; border-left: 3px solid var(--cyan);
+      background: rgba(14,165,233,0.08); border-radius: 0 8px 8px 0;
+    }
+    .sd-table-wrap { overflow-x: auto; margin: 14px 0; }
+    .sd-table { width: 100%; border-collapse: collapse; font-size: 14px; }
+    .sd-table th, .sd-table td { padding: 8px 10px; border-bottom: 1px solid var(--border); text-align: left; }
+    .sd-table th { color: var(--cyan); font-size: 11px; text-transform: uppercase; letter-spacing: 0.06em; }
+    code {
+      font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+      font-size: 0.88em; background: rgba(14,165,233,0.12);
+      border: 1px solid rgba(14,165,233,0.25); padding: 1px 5px; border-radius: 4px; color: #7DD3FC;
+    }
+    .pin-list { list-style: none; padding: 0; margin: 0; display: flex; flex-direction: column; gap: 6px; }
+    @media (max-width: 840px) {
+      .layout { grid-template-columns: 1fr; }
+      .toc { position: static; }
+    }
+    @media print {
+      @page { size: Letter portrait; margin: 0.55in; }
+      body { background: #FFFFFF; color: #0F172A; font-size: 11pt; }
+      .read-progress, .toc, .print-btn { display: none !important; }
+      .hero { background: #F8FAFC; color: #0F172A; border-bottom: 2px solid #0B1020; padding: 16px 0; }
+      .hero h1 { color: #0B1020; }
+      .hero-sub { color: #334155; }
+      .layout { display: block; padding: 16px 0; }
+      .wp-section { background: #FFFFFF; border: 1px solid #CBD5E1; break-inside: avoid-page; margin-bottom: 14px; }
+      .wp-section h2, .wp-sub h3 { color: #0B1020; }
+      code { background: #F1F5F9; color: #0F172A; border-color: #CBD5E1; }
+    }
+  </style>
+</head>
+<body>
+  <div class="read-progress"><div class="read-progress-bar" id="readBar"></div></div>
+  <header class="hero">
+    <div class="hero-inner">
+      <div class="brand-row">
+        <div class="brand"><svg width="26" height="26" viewBox="0 0 28 28" fill="none" aria-hidden="true"><polygon points="14,2 25,8.5 25,19.5 14,26 3,19.5 3,8.5" stroke="#0EA5E9" stroke-width="1.6" fill="#0F172A"/><polygon points="14,6 21,10 14,14 7,10" fill="#0EA5E9" fill-opacity="0.35"/><polygon points="7,10 14,14 14,22 7,18" fill="#10B981" fill-opacity="0.28"/><polygon points="21,10 14,14 14,22 21,18" fill="#0EA5E9" fill-opacity="0.18"/></svg><span>FRONTIER SIGNAL ATLAS · STAGE WHITEPAPER</span></div>
+        <div class="hero-actions">
+          <span class="gate-badge">claims_allowed: false · draft_awaiting_meaning_review</span>
+          <button type="button" class="print-btn" onclick="window.print()">Print / Save PDF</button>
+        </div>
+      </div>
+      <h1>AI Infrastructure, Distributed Training &amp; Inference Serving</h1>
+      <p class="hero-sub">A Zero-Background, First-Principles Executive Whitepaper (Stage Edition)</p>
+      <div class="hero-meta">
+        <span>Source: docs/stage/whitepaper-13-ai_infrastructure_training_and_serving.md</span>
+        <span>Words: 1926</span>
+        <span>Primary Limit: waiting_or_movement</span>
+        <span>SHA-256 Pins: 2</span>
+      </div>
+    </div>
+  </header>
+  <div class="layout">
+    <aside class="toc" aria-label="Table of contents">
+      <div class="toc-title">Chapters</div>
+      <ul><li><a href="#1-start-from-zero-why-moving-numbers-costs-more-than-doing-math">1. Start From Zero: Why Moving Numbers Costs More Than Doing Math</a></li><li><a href="#2-deep-first-principles-analysis">2. Deep First-Principles Analysis</a></li><li><a href="#3-next-3-5-year-horizon">3. Next 3–5 Year Horizon</a></li><li><a href="#4-commercial-product-opportunities">4. Commercial &amp; Product Opportunities</a></li><li><a href="#5-what-this-whitepaper-does-not-show">5. What This Whitepaper Does Not Show</a></li><li><a href="#evidence-pins">SHA-256 Evidence Pins</a></li></ul>
+    </aside>
+    <main class="content">
+      <section class="wp-section" id="1-start-from-zero-why-moving-numbers-costs-more-than-doing-math">  <div class="sec-head-row"><h2>1. Start From Zero: Why Moving Numbers Costs More Than Doing Math</h2><div class="sec-pills"></div></div>  <p>An AI server cluster holds thousands of math chips wired together inside racks. Each chip has two main parts: a fast calculator and a large memory bank.</p>
+<p>Most people think AI runs slowly because the calculator is too slow. In reality, modern calculators multiply numbers far faster than wires can move them. Suppose a chip multiplies 1,000 numbers in 1 nanosecond, while reading those numbers from main chip memory takes 20 nanoseconds. The calculator sits idle 95% of the time unless engineers shrink memory trips.</p>
+<p>Running or training large models therefore hits three physical walls:</p>
+<ol class="sd-olist"><li><strong>Chip-to-memory traffic:</strong> Reading stored weights and temporary values across chip memory wires repeatedly.</li><li><strong>Chip-to-chip waiting:</strong> Pausing fast calculators while waiting for slow cables, host printouts, or straggler workers.</li><li><strong>Physical facility walls:</strong> Hitting hard limits on electrical power, rack cooling, and cable speed.</li></ol>
+<p>Every subtopic below isolates one physical wall, shows the arithmetic, and names the test that disproves it.</p>  </section><section class="wp-section" id="2-deep-first-principles-analysis">  <div class="sec-head-row"><h2>2. Deep First-Principles Analysis</h2><div class="sec-pills"></div></div>    <div class="wp-sub" id="2-1-disaggregated-prefill-decode-serving-saved-prompt-memory-fabrics">  <h3>2.1 Disaggregated Prefill/Decode Serving &amp; Saved Prompt Memory Fabrics</h3>  <p><strong>Why It Is a Problem:</strong> Reading a long prompt and writing new words place opposite loads on one chip. Reading a 30,000-word prompt fills math calculators. Writing 1 word at a time waits on memory wires. Suppose reading 1 huge prompt takes 400 milliseconds, while 20 live chats each need 1 word every 20 milliseconds. Putting both jobs on 1 chip stalls all 20 chats by 400 milliseconds.</p>
+<p><strong>What Physically Changes &amp; Why It Works:</strong> Serving engines (<code>Mooncake</code>, <code>LMCache</code>, <code>NVIDIA Dynamo</code>) put prompt reading and word writing on separate chip pools. A fast network fabric copies the saved prompt notes from the reading pool to the writing pool. Splitting the two pools keeps live chat replies steady at 20 milliseconds even when huge prompts arrive.</p>
+<p><strong>Hard Limit:</strong> Waiting or Movement (<code>waiting_or_movement</code>). Sharing 1 chip between heavy math reads and wire-bound word writes causes severe tail-latency stalls.</p>
+<p><strong>What Proves It Wrong:</strong> If shared chips matched split pools in worst-case word delay under mixed 30,000-word prompts and short chats, splitting pools would add pure network overhead.</p>
+<p><strong>Pinned Source:</strong> <code>frontier-signal-atlas</code> (<code>data/frontier-sources-2026.md</code>, SHA-256 <code>f16ae7a8c4d860eec49369705070b4253561046912f3c245ea0d72eb8c74a471</code>).</p></div><div class="wp-sub" id="2-2-asynchronous-disaggregated-rlvr-post-training-infrastructure">  <h3>2.2 Asynchronous &amp; Disaggregated RLVR Post-Training Infrastructure</h3>  <p><strong>Why It Is a Problem:</strong> During test-checked reasoning practice, one coding run may write 30,000 words and run slow unit tests while other runs finish fast. Suppose 63 runs finish in 2 seconds and 1 slow run takes 40 seconds. In lockstep mode, 63 workers sit idle for 38 seconds each, wasting 2,394 worker-seconds per round.</p>
+<p><strong>What Physically Changes &amp; Why It Works:</strong> Post-training stacks move answer generation and test sandboxes onto serving worker pools while trainer chips update weights nonstop. Async queues stream verified runs to trainers, and fast weight broadcasts refresh workers within a tight step lag. Trainer chips stay busy instead of waiting behind the single slowest sandbox run.</p>
+<p><strong>Hard Limit:</strong> Feedback or Delay (<code>feedback_or_delay</code>). Lockstep barriers tie the whole cluster&#x27;s speed to the single slowest straggler unless generation and training run asynchronously.</p>
+<p><strong>What Proves It Wrong:</strong> If every practice run finished in an equal 2 seconds with zero test delay, or if <code>GRPO</code> broke at 1-step lag, async training would not beat lockstep loops.</p>
+<p><strong>Pinned Source:</strong> <code>frontier-signal-atlas</code> (<code>data/frontier-sources-2026.md</code>, SHA-256 <code>f16ae7a8c4d860eec49369705070b4253561046912f3c245ea0d72eb8c74a471</code>).</p></div><div class="wp-sub" id="2-3-fp8-fp4-mixed-precision-3d-4d-moe-parallel-training">  <h3>2.3 FP8/FP4 Mixed-Precision &amp; 3D/4D MoE Parallel Training</h3>  <p><strong>Why It Is a Problem:</strong> Training giant sparse Mixture-of-Experts (<code>MoE</code>) models in 16-bit numbers burns heavy memory traffic and stalls on cross-node cables. Shrinking whole tables blindly into 8-bit (<code>FP8</code>) or 4-bit (<code>FP4</code>) formats breaks math. Suppose 127 numbers lie between 0.1 and 2.0 while 1 spike equals 100.0. One shared scale crushes 0.1 down to 0 and causes training blowups.</p>
+<p><strong>What Physically Changes &amp; Why It Works:</strong> Modern pre-training scales small blocks separately (<code>128x128</code> weight tiles and <code>1x128</code> live-value tiles) while keeping master weights in high precision. Bidirectional schedules (<code>DualPipe</code> and <code>DeepEP</code>) overlap cross-node <code>MoE</code> transfers with active math. Small block scales cut memory traffic in half from 16 bits to 8 bits without crushing small numbers, and overlap hides cable wait bubbles.</p>
+<p><strong>Hard Limit:</strong> Waiting or Movement (<code>waiting_or_movement</code>). Giant training runs stall on both chip memory traffic and cross-node cables unless number sizes shrink safely and transfers overlap math.</p>
+<p><strong>What Proves It Wrong:</strong> If whole-table <code>FP8</code> matched blockwise <code>FP8</code> stability at 600-billion-weight scale, or if cross-node <code>MoE</code> transfers never stalled step time, fine-grained co-design would be unnecessary.</p>
+<p><strong>Pinned Source:</strong> <code>frontier-signal-atlas</code> (<code>data/frontier-sources-2026.md</code>, SHA-256 <code>f16ae7a8c4d860eec49369705070b4253561046912f3c245ea0d72eb8c74a471</code>).</p></div><div class="wp-sub" id="2-4-hardware-aware-gpu-kernels-ml-compiler-stacks">  <h3>2.4 Hardware-Aware GPU Kernels &amp; ML Compiler Stacks</h3>  <p><strong>Why It Is a Problem:</strong> Two programs computing the exact same matrix math can run at very different speeds on identical chips. Standard step-by-step code writes temporary tables out to main chip memory (<code>HBM</code>) and reads them right back. Suppose 3 math steps each read and write a 100-megabyte table. Unfused code moves 600 megabytes across slow wires.</p>
+<p><strong>What Physically Changes &amp; Why It Works:</strong> Hardware-aware chip programs (<code>FlashMLA</code>, <code>DeepGEMM</code>, <code>Triton</code>, <code>ThunderKittens</code>) fuse consecutive math steps into one tiled routine. Temporary values stay inside tiny, ultra-fast on-chip <code>SRAM</code> until all 3 steps finish. Moving only the input and final output drops wire traffic from 600 megabytes to 200 megabytes, cutting memory waits by 3 times.</p>
+<p><strong>Hard Limit:</strong> Waiting or Movement (<code>waiting_or_movement</code>). Off-chip memory speed grows far slower than calculator speed, so skipping off-chip reads drives real speedups.</p>
+<p><strong>What Proves It Wrong:</strong> If unfused step-by-step PyTorch operations matched fused <code>SRAM</code>-tiled chip programs (<code>FlashMLA</code> or <code>Triton</code>) in words per second on long prompts, custom step fusion would not matter.</p>
+<p><strong>Pinned Source:</strong> <code>frontier-signal-atlas</code> (<code>data/frontier-sources-2026.md</code>, SHA-256 <code>f16ae7a8c4d860eec49369705070b4253561046912f3c245ea0d72eb8c74a471</code>).</p></div><div class="wp-sub" id="2-5-datacenter-power-cooling-hbm-interconnect-walls">  <h3>2.5 Datacenter Power, Cooling, HBM &amp; Interconnect Walls</h3>  <p><strong>Why It Is a Problem:</strong> Even as individual chips compute faster each year, giant clusters hit hard physical ceilings. Electrical substations, rack liquid cooling, chip memory size, and copper cable distances cap group speed. Suppose 1 rack draws 100 kilowatts and links 72 chips over fast local copper. Crossing into a second rack shifts data onto optical links 4 times slower.</p>
+<p><strong>What Physically Changes &amp; Why It Works:</strong> Cluster teams co-design sparse <code>MoE</code> routing, compressed prompt memory (<code>MLA</code>), and compact <code>FP8</code>/<code>FP4</code> formats directly around physical rack boundaries. Pairing compact math with liquid-cooled racks and dense <code>NVLink</code> domains raises words per watt and keeps heavy traffic off slow cross-hall cables.</p>
+<p><strong>Hard Limit:</strong> Boundary Constraint (<code>boundary_constraint</code>). Software patches cannot bypass a missing electrical substation, an overheated rack, or a saturated copper cable.</p>
+<p><strong>What Proves It Wrong:</strong> If expanding a cluster 10 times scaled training and serving speed linearly with zero rack-power limits, cooling redesigns, or cross-node stalls, physical facility walls would not bind.</p>
+<p><strong>Pinned Source:</strong> <code>frontier-signal-atlas</code> (<code>data/frontier-sources-2026.md</code>, SHA-256 <code>f16ae7a8c4d860eec49369705070b4253561046912f3c245ea0d72eb8c74a471</code>).</p></div><div class="wp-sub" id="2-6-async-host-dispatch-xla-fusion-explicit-shard-map-collective-overlap">  <h3>2.6 Async Host Dispatch, XLA Fusion &amp; Explicit Shard-Map Collective Overlap</h3>  <p><strong>Why It Is a Problem:</strong> Printing 1 single error number on the host CPU inside a training loop can stall 1,000 chips. Suppose each step takes 5 milliseconds, while pausing to print adds a 2-millisecond stall. Over 100 steps, printing every step wastes 200 milliseconds of pure idle time.</p>
+<p><strong>What Physically Changes &amp; Why It Works:</strong> Training stacks use whole-graph compilation (<code>jax.jit</code>), async host dispatch, <code>XLA</code> step fusion, and explicit <code>shard_map</code> transfer placement. Queuing compiled steps ahead keeps chips busy, and logging once every 50 steps drops wait time from 200 milliseconds to 4 milliseconds. Explicit placement overlaps network sync with active matrix math.</p>
+<p><strong>Hard Limit:</strong> Feedback or Delay (<code>feedback_or_delay</code>). Pausing chips for host CPU printouts and un-overlapped network sync drains the execution queue and wastes cluster capacity.</p>
+<p><strong>What Proves It Wrong:</strong> Compare a 100-step eager loop with per-step host printing against <code>JIT</code>-fused async dispatch with 80% transfer overlap. If stall time does not drop sharply, this explanation fails.</p>
+<p><strong>Pinned Source:</strong> <code>jax-ml-scaling-book-concepts-research</code> (<code>mml/jax-sharding-jit-and-compiler-overlap.json</code>, SHA-256 <code>b44d4e7965ee3928713d1c6d4d353dcc01054d399e829748699bd0ad443bc08a</code>).</p></div></section><section class="wp-section" id="3-next-3-5-year-horizon">  <div class="sec-head-row"><h2>3. Next 3–5 Year Horizon</h2><div class="sec-pills"><span class="pill pill-cyan">3–5 Yr Horizon</span></div></div>  <p>Over the next 3 to 5 years, AI infrastructure shifts from chasing raw chip multiplication speed to removing memory wire waits and rack power ceilings.</p>
+<ol class="sd-olist"><li><strong>Concrete Engineering Milestones:</strong> Split prompt-reading and word-writing pools will become standard across major serving stacks. Block-scaled 4-bit math will expand from live serving into main training loops, while optical chip links replace copper across adjacent racks.</li><li><strong>Walls That Move vs. Walls That Hold:</strong> Memory wire traffic (<code>waiting_or_movement</code>) and straggler waits (<code>feedback_or_delay</code>) will drop sharply through fused on-chip loops and async queues. Electrical grid capacity, substation build times, and liquid cooling limits (<code>boundary_constraint</code>) will remain hard ceilings.</li><li><strong>Measurable Test That Settles the Debate:</strong> Measure sustained words per watt across a 100-kilowatt rack running mixed 30,000-word prompts and short live chats. Suppose cutting energy per reply from 10 joules to 2 joules raises hourly replies per rack by 5 times under identical delay limits. Any new chip or compiler must beat that watts-per-reply bar.</li><li><strong>What Stalls:</strong> Monolithic training runs that ignore rack boundaries or rely on lockstep test checks will stall behind slow cross-hall cables and multi-year utility delays.</li></ol>  </section><section class="wp-section" id="4-commercial-product-opportunities">  <div class="sec-head-row"><h2>4. Commercial &amp; Product Opportunities</h2><div class="sec-pills"><span class="pill pill-emerald">Commercial</span></div></div>  <ol class="sd-olist"><li><strong>Who Pays:</strong> Cloud hosts, large consumer platforms, and enterprise software firms running millions of daily document reads, chat turns, and coding checks.</li><li><strong>Unit Economics in Plain Numbers:</strong> Suppose renting chips for 1,000,000 live replies costs $200 when chips sit busy 25% of the time. Raising busy time to 75% through split pools and async scheduling cuts that exact bill to $67, saving $133 per million replies.</li><li><strong>Where Durable Value Sits (Build vs. Buy, Open vs. Proprietary):</strong> Open serving software is turning basic model hosting into a low-margin utility. Durable value sits in automated multi-rack workload routers, power-capped compilers, and shared prompt-memory fabrics. Application teams spending under $500,000 per year should buy managed serving; only multi-million-dollar cluster operators earn back custom low-level code.</li><li><strong>Concrete Product Wedges:</strong></li></ol>
+<ul class="sd-list"><li><strong>Drop-In Prompt-Memory Fabrics:</strong> Caching services that reuse saved long-document notes across repeat enterprise queries.</li><li><strong>Zero-Stall Cluster Profilers:</strong> Automated monitors that flag silent host-CPU pauses and un-overlapped cable waits in live training jobs.</li><li><strong>Power-Aware Serving Routers:</strong> Schedulers that steer heavy document reads and short replies onto separate chip pools to maximize replies per kilowatt.</li></ul>  </section><section class="wp-section" id="5-what-this-whitepaper-does-not-show">  <div class="sec-head-row"><h2>5. What This Whitepaper Does Not Show</h2><div class="sec-pills"></div></div>  <ol class="sd-olist"><li><strong>No Human-Approved Claims Yet (<code>claims_allowed: false</code>):</strong> All 6 subtopics remain in <code>draft_awaiting_meaning_review</code> status until independent human review completes.</li><li><strong>No Live Hardware Telemetry:</strong> No live GPU or TPU cluster was benchmarked during this write-up; every claim maps back to pinned source documents.</li><li><strong>Anchor Repositories:</strong> Primary evidence is pinned to <code>frontier-signal-atlas</code> and <code>jax-ml-scaling-book-concepts-research</code>.</li></ol>  </section>
+      <section class="wp-section" id="evidence-pins">  <h2>SHA-256 Evidence Pin Ledger (2)</h2>  <ul class="pin-list"><li><code>b44d4e7965ee3928713d1c6d4d353dcc01054d399e829748699bd0ad443bc08a</code></li><li><code>f16ae7a8c4d860eec49369705070b4253561046912f3c245ea0d72eb8c74a471</code></li></ul></section>
+    </main>
+  </div>
+  <script>
+    window.addEventListener('scroll', () => {
+      const doc = document.documentElement;
+      const max = Math.max(1, doc.scrollHeight - doc.clientHeight);
+      const pct = Math.min(100, (doc.scrollTop / max) * 100);
+      document.getElementById('readBar').style.width = pct + '%';
+    }, { passive: true });
+  </script>
+</body>
+</html>

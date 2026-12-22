@@ -48,6 +48,9 @@
 | **Cluster Training & Quantization** (`5D Parallelism`, `Zig-Zag CP`, `FP8`, `Muon`) | `boundary_constraint` & `waiting_or_movement` | Zig-Zag Ring Attention (`scaling-book lab10`), FP8 block scaling (`lab11`), NCCL bucketing (`lab12`), `Muon` (`2502.16982`), `WSD` (`cs336 lab03`) | **North Star 2: FabricOS** |
 | **Post-Training Alignment & Evals** (`GRPO/RLVR`, `DPO`, `Goodhart`) | `incentive_or_proxy_gap` & `sample_support` | Critic-free `GRPO/RLOO` (`cs329h lab02`), KL-peak early stopping (`lab04`), continuous ablation sensors (`cs336 lab01`), `LiveCodeBench` (`2403.07974`) | **North Star 2: FabricOS** |
 | **AI R&D Automation, Macro & Survival** (`RSI`, `Spot $/kWh`, `Kelly`) | `boundary_constraint` & `incentive_or_proxy_gap` | Claim-by-claim Red-Team audits, 2D phase-transition flip matrices (`salp lab09`), live 2027 KPIs, non-ergodic fractional-Kelly sizing (`arXiv:0902.2965`) | **North Star 3: AtlasOS** |
+| **Strategic Agents, Mechanisms & Market Design** (`VCG/GSP`, `Signaling`, `Cheap Talk`, `Folk Theorem`) | `incentive_or_proxy_gap` & `information` | Second-price/VCG routing & revenue equivalence (`mit-game-theory lab07`), repeated-game patience thresholds (`lab05`), costly signaling vs. cheap-talk bias bounds (`lab08`), adversarial minimax floors (`lab03`) | **North Star 1 & 3 (AgentOS & AtlasOS)** |
+
+> **Canonical Paper Findings Registry:** See [`data/paper-findings.json`](../data/paper-findings.json), [`research/paper-findings/INDEX.md`](../research/paper-findings/INDEX.md), and the `/papers` Studio workspace for the unified paper-to-North-Star index.
 
 ---
 

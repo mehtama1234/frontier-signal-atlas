@@ -473,3 +473,191 @@ const TREND_PATHS = {_safe_json(trend_paths)};
 </script>"""
 
     return shell_fn("Concept Graph & Learning Paths", "graph", hero, main, depth=0)
+
+
+def build_papers_page(
+    papers: list[dict],
+    trends: dict[str, dict],
+    bets: list[dict],
+    vision_map: dict,
+    shell_fn: Callable[..., str],
+) -> str:
+    bets_by_slug = {b["slug"]: b for b in bets}
+    ns_names = {ns["id"]: ns["name"].split(" — ")[0] for ns in vision_map.get("north_stars", [])}
+
+    hero = f"""<p class="eyebrow">Evidence-Pinned Research Vault</p>
+<h1>Paper Findings Vault ({len(papers)} Pinned Cards)</h1>
+<p class="lede">Every landmark paper and primary source distilled into a 5-part Finding Kernel (claim, mechanism delta, verified boundary, product implication) linked directly to Themes, Trends, Collision Bets, and Product North Stars. All drafts remain <code>claims_allowed: false</code> until human Meaning Review.</p>"""
+
+    lens_pills = ['<button class="pill active" data-plens="all">All lenses</button>'] + [
+        f'<button class="pill" data-plens="{l}">{_esc(l)}</button>' for l in ("academia", "industrial_lab", "industry")
+    ]
+    ns_pills = ['<button class="pill active" data-pns="all">All North Stars</button>'] + [
+        f'<button class="pill" data-pns="{ns["id"]}">{_esc(ns["name"].split(" — ")[0])}</button>'
+        for ns in vision_map.get("north_stars", [])
+    ]
+
+    cards = []
+    for p in papers:
+        lim = p["fundamental_limit"]
+        vvu = p["verified_vs_unverified"]
+        ns_attr = " ".join(p.get("north_star_ids", []))
+        tlinks = "".join(
+            f'<a class="chip" href="trends/{_esc(ts)}.html">{_esc(trends[ts]["title"])}</a>'
+            for ts in p.get("trend_slugs", [])
+            if ts in trends
+        )
+        blinks = "".join(
+            f'<a class="chip maturity" href="opportunities.html#{_esc(bs)}">Bet: {_esc(bets_by_slug[bs]["slug"])}</a>'
+            for bs in p.get("bet_slugs", [])
+            if bs in bets_by_slug
+        )
+        ns_chips = "".join(
+            f'<a class="chip limit" href="vision.html#{_esc(nid)}">{_esc(ns_names.get(nid, nid))}</a>'
+            for nid in p.get("north_star_ids", [])
+        )
+        cards.append(f"""<article class="panel paper-card" data-plens="{_esc(p['lens'])}" data-pns="{_esc(ns_attr)}">
+  <p class="eyebrow">{_esc(p['lens'])} · {_esc(p.get('year', ''))} · {_esc(p['venue_or_source'])} · <code>sha256:{_esc(p['source_sha256'][:10])}</code> · <code>{_esc(p['review_status'])}</code></p>
+  <h3>{_esc(p['title'])}</h3>
+  <p><strong>Core claim:</strong> {_esc(p['core_claim'])}</p>
+  <p><strong>Mechanism delta:</strong> {_esc(p['mechanism_delta'])}</p>
+  <div class="grid" style="margin:0.6rem 0">
+    <div class="card"><p class="eyebrow">What It Establishes</p><p>{_esc(vvu['establishes'])}</p></div>
+    <div class="card"><p class="eyebrow">What It Does Not Establish</p><p>{_esc(vvu['does_not_establish'])}</p></div>
+  </div>
+  <p><strong>Product implication:</strong> {_esc(p['product_implication'])}</p>
+  <div class="chips"><span class="chip limit">{_esc(LIMIT_LABELS.get(lim, lim))}</span>{ns_chips}{tlinks}{blinks}</div>
+</article>""")
+
+    script = """<script>
+(function() {
+  let activeLens = 'all';
+  let activeNs = 'all';
+  function apply() {
+    let shown = 0;
+    document.querySelectorAll('.paper-card').forEach(c => {
+      const okLens = activeLens === 'all' || c.dataset.plens === activeLens;
+      const okNs = activeNs === 'all' || (c.dataset.pns || '').split(' ').includes(activeNs);
+      const vis = okLens && okNs;
+      c.classList.toggle('hidden', !vis);
+      if (vis) shown++;
+    });
+    const el = document.getElementById('paperFilterCount');
+    if (el) el.textContent = shown + ' papers shown';
+  }
+  document.querySelectorAll('#paper-lens-filters .pill').forEach(btn => {
+    btn.addEventListener('click', () => {
+      document.querySelectorAll('#paper-lens-filters .pill').forEach(b => b.classList.remove('active'));
+      btn.classList.add('active');
+      activeLens = btn.dataset.plens;
+      apply();
+    });
+  });
+  document.querySelectorAll('#paper-ns-filters .pill').forEach(btn => {
+    btn.addEventListener('click', () => {
+      document.querySelectorAll('#paper-ns-filters .pill').forEach(b => b.classList.remove('active'));
+      btn.classList.add('active');
+      activeNs = btn.dataset.pns;
+      apply();
+    });
+  });
+})();
+</script>"""
+
+    main = (
+        f'<div class="filters" id="paper-lens-filters">{"".join(lens_pills)}<span id="paperFilterCount" class="chip">{len(papers)} papers shown</span></div>'
+        f'<div class="filters" id="paper-ns-filters">{"".join(ns_pills)}</div>'
+        f'{"".join(cards)}{script}'
+    )
+    return shell_fn("Paper Findings Vault", "papers", hero, main, depth=0)
+
+
+def build_vision_page(vision_map: dict, trends: dict[str, dict], shell_fn: Callable[..., str]) -> str:
+    nstars = vision_map.get("north_stars", [])
+    ui_pkg = vision_map.get("signal_desk_ui_package", "@mehtama1234/signal-desk-ui")
+
+    hero = f"""<p class="eyebrow">Platform Visionary &amp; Product North-Star Hub</p>
+<h1>{len(nstars)} Composable Product North Stars</h1>
+<p class="lede">Synthesizing 27 course repositories, {vision_map.get('total_papers', 0)} Paper Findings, 80 3-lens trends, and 20 benchmarked Collision Bets into coherent Platform OSes—mapped directly to <code>vision/*.md</code> charters, live Studio routes, and <code>{_esc(ui_pkg)}</code> components.</p>"""
+
+    pills = "".join(
+        f'<button class="pill" data-vns="{_esc(ns["id"])}">{_esc(ns["name"].split(" — ")[0])}</button>'
+        for ns in nstars
+    )
+
+    sections = []
+    for ns in nstars:
+        cnt = ns["counts"]
+        limits = "".join(f'<span class="chip limit">{_esc(LIMIT_LABELS.get(l, l))}</span>' for l in ns["binding_limits"])
+        charters = "".join(f'<li><code>{_esc(c)}</code></li>' for c in ns["charter_docs"])
+        routes = "".join(f'<span class="chip"><code>{_esc(r)}</code></span>' for r in ns["studio_routes"])
+        ui_mods = "".join(f'<li><code>{_esc(m)}</code></li>' for m in ns["signal_desk_ui_modules"])
+        antis = "".join(f'<li>{_esc(a)}</li>' for a in ns["anti_patterns"])
+        paper_lis = "".join(
+            f'<li><a href="papers.html"><strong>{_esc(p["title"])}</strong></a> ({_esc(p["lens"])}) — {_esc(p["core_claim"])}</li>'
+            for p in ns["papers"]
+        )
+        bet_lis = "".join(
+            f'<li><a href="opportunities.html#{_esc(b["slug"])}"><strong>{_esc(b["title"])}</strong></a> '
+            f'<span class="verdict-badge verdict-{_esc(b["verdict"])}">{_esc(b["verdict"])}</span> — {_esc(b["summary"])}</li>'
+            for b in ns["bets"]
+        )
+        trend_chips = "".join(
+            f'<a class="chip" href="trends/{_esc(ts)}.html">{_esc(trends[ts]["title"])}</a>'
+            for ts in ns["trend_slugs"][:10]
+            if ts in trends
+        )
+        rm = ns["roadmap"]
+        sections.append(f"""<section class="panel vision-card" id="{_esc(ns['id'])}" data-vns="{_esc(ns['id'])}">
+  <p class="eyebrow">{_esc(ns['category'])} · {cnt['themes']} themes · {cnt['trends']} trends · {cnt['papers']} papers · {cnt['proceed_bets']} PROCEED / {cnt['watch_bets']} WATCH bets</p>
+  <h2>{_esc(ns['name'])}</h2>
+  <div class="chips" style="margin-bottom:0.75rem">{limits}{routes}</div>
+  <p><strong>North-Star Thesis:</strong> {_esc(ns['thesis'])}</p>
+  <div class="grid" style="margin:0.85rem 0">
+    <div class="card">
+      <h3>Composable UI &amp; Charters</h3>
+      <p class="eyebrow">Mapped <code>{_esc(ui_pkg)}</code> Modules</p>
+      <ul>{ui_mods}</ul>
+      <p class="eyebrow" style="margin-top:0.6rem">Repository Charters</p>
+      <ul>{charters}</ul>
+    </div>
+    <div class="card">
+      <h3>Staged Roadmap &amp; Kill Gates</h3>
+      <ul>
+        <li><strong>Now (2 Weeks):</strong> {_esc(rm['now_2w'])}</li>
+        <li><strong>Next (90 Days):</strong> {_esc(rm['next_90d'])}</li>
+        <li><strong>North Star (12 Months):</strong> {_esc(rm['north_star_12m'])}</li>
+      </ul>
+      <p><strong>Kill Gate:</strong> {_esc(ns['kill_gates'])}</p>
+    </div>
+    <div class="card">
+      <h3>Anti-Patterns (What Breaks Naive Competitors)</h3>
+      <ul>{antis}</ul>
+    </div>
+  </div>
+  <h3>Pinned Paper Findings ({len(ns['papers'])})</h3>
+  <ul>{paper_lis}</ul>
+  <h3>Benchmarked Collision Bets ({len(ns['bets'])})</h3>
+  <ul>{bet_lis}</ul>
+  <div class="chips" style="margin-top:0.75rem">{trend_chips}</div>
+</section>""")
+
+    script = """<script>
+document.querySelectorAll('#vision-filters .pill').forEach(btn => {
+  btn.addEventListener('click', () => {
+    document.querySelectorAll('#vision-filters .pill').forEach(b => b.classList.remove('active'));
+    btn.classList.add('active');
+    const id = btn.dataset.vns;
+    document.querySelectorAll('.vision-card').forEach(c => {
+      c.classList.toggle('hidden', id !== 'all' && c.dataset.vns !== id);
+    });
+  });
+});
+</script>"""
+
+    main = (
+        f'<div class="filters" id="vision-filters"><button class="pill active" data-vns="all">All 5 North Stars</button>{pills}</div>'
+        f'{"".join(sections)}{script}'
+    )
+    return shell_fn("Platform Visionary & Product North Stars", "vision", hero, main, depth=0)
+

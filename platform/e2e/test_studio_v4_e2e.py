@@ -11,7 +11,9 @@ from __future__ import annotations
 import json
 import hashlib
 import hmac
+import io
 import os
+from datetime import datetime, timedelta, timezone
 import signal
 import subprocess
 import sys
@@ -21,9 +23,13 @@ import time
 import urllib.error
 import urllib.parse
 import urllib.request
+import zipfile
 from http.server import BaseHTTPRequestHandler, ThreadingHTTPServer
 from pathlib import Path
 from uuid import uuid4
+import jwt
+from cryptography.hazmat.primitives import serialization
+from cryptography.hazmat.primitives.asymmetric import rsa
 
 from playwright.sync_api import Page, expect, sync_playwright
 
@@ -56,6 +62,8 @@ REPLAN_TRIGGER_EVALUATOR_TOKEN = "e2e-replan-trigger-evaluator-token-long-enough
 REPLAN_PROPOSAL_REVIEWER_TOKEN = "e2e-replan-proposal-reviewer-token-long-enough-0013"
 REPLAN_OUTCOME_REVIEWER_TOKEN = "e2e-replan-outcome-reviewer-token-long-enough-0014"
 OTHER_TENANT_REVIEWER_TOKEN = "e2e-other-tenant-reviewer-token-long-enough-0015"
+HARDWARE_REVIEWER_TOKEN = "e2e-hardware-independent-reviewer-token-0016"
+READ_ONLY_REVIEWER_TOKEN = "e2e-read-only-reviewer-token-long-enough-0017"
 
 
 def wait_for_http(url: str, timeout_s: float = 45.0) -> None:
@@ -378,7 +386,12 @@ def seed_restored_agent_job(db_path: Path) -> None:
     restored_path.replace(db_path)
 
 
-def test_decision_desk(page: Page, token_state: dict[str, str]) -> None:
+def test_decision_desk(
+    page: Page,
+    token_state: dict[str, str],
+    http_errors: list[str],
+    console_errors: list[str],
+) -> None:
     print("-> [1/7] Testing / (Decision Desk)...")
 
     def connect_browser_reviewer(token: str, principal: str) -> None:
@@ -387,7 +400,7 @@ def test_decision_desk(page: Page, token_state: dict[str, str]) -> None:
         if sign_out.count():
             sign_out.click()
         page.get_by_label("Reviewer token").fill(token)
-        page.get_by_role("button", name="Connect").click()
+        page.get_by_role("button", name="Connect", exact=True).click()
         page.get_by_text(f"Reviewer · {principal}").wait_for()
 
     page.goto(f"{FRONTEND_URL}/", wait_until="networkidle")
@@ -407,6 +420,7 @@ def test_decision_desk(page: Page, token_state: dict[str, str]) -> None:
     has_savings_pct = "62.3%" in body_text
     result_cards = [el.inner_text().replace("\n", " | ") for el in page.locator(".decision-grid .result").all()]
     print(f"   PASS: / rendered Cascade v4 ('59 of 60 passed', 62.3%_present={has_savings_pct}): {result_cards[:2]}")
+
 
     # Record a synthetic Atlas observation and prove a reopening keeps a usable link to it.
     api = page.request
@@ -461,7 +475,126 @@ def test_decision_desk(page: Page, token_state: dict[str, str]) -> None:
         headers=auth_headers,
     )
     assert outcome_response.status == 200, outcome_response.text()
-    page.reload(wait_until="networkidle")
+    outcome_history_attempts = 0
+    def fail_first_outcome_history(route) -> None:
+        nonlocal outcome_history_attempts
+        outcome_history_attempts += 1
+        if route.request.method == "GET" and outcome_history_attempts == 1:
+            route.fulfill(status=503, json={"detail": "Temporary outcome history outage"})
+        else:
+            route.continue_()
+
+    page.route(f"**/api/v1/decisions/extraction/runs/{decision_id}/outcomes*", fail_first_outcome_history)
+    with page.expect_response(
+        lambda response: response.request.method == "GET"
+        and response.url.endswith(f"/api/v1/decisions/extraction/runs/{decision_id}")
+        and response.status == 200
+    ) as opened_decision_run:
+        with page.expect_response(
+            lambda response: response.request.method == "GET"
+            and f"/api/v1/decisions/extraction/runs/{decision_id}/outcomes" in response.url
+            and response.status == 503
+        ) as failed_outcome_history:
+            page.goto(f"{FRONTEND_URL}/?run={decision_id}", wait_until="networkidle")
+    assert opened_decision_run.value.status == 200
+    assert page.url.endswith(f"/?run={decision_id}")
+    page.get_by_text("Outcome history unavailable: Temporary outcome history outage", exact=True).wait_for()
+    page.unroute(f"**/api/v1/decisions/extraction/runs/{decision_id}/outcomes*", fail_first_outcome_history)
+    with page.expect_response(
+        lambda response: response.request.method == "GET"
+        and f"/api/v1/decisions/extraction/runs/{decision_id}/outcomes" in response.url
+        and response.status == 200
+    ) as retried_outcome_history:
+        page.get_by_role("button", name="Retry outcome history").click()
+    expected_503 = f"503 {failed_outcome_history.value.url}"
+    if expected_503 in http_errors:
+        http_errors.remove(expected_503)
+    expected_console_503 = "[error] Failed to load resource: the server responded with a status of 503 (Service Unavailable)"
+    if expected_console_503 in console_errors:
+        console_errors.remove(expected_console_503)
+    assert retried_outcome_history.value.status == 200
+    page.get_by_role("heading", name="Reopen this decision").wait_for()
+    page.get_by_text("Reopening condition met", exact=False).click()
+    page.get_by_text("Additional evidence needed · Compare against an independent pinned source.").wait_for()
+
+    # Selecting a different history record updates the URL and browser history restores the linked run.
+    history_rows = authenticated_json("GET", "/decisions/extraction", PLAN_AUTHOR_TOKEN)["history"]
+    other_decision_id = next(row["id"] for row in history_rows if row["id"] != decision_id)
+    page.get_by_role("button", name=f"Open decision {other_decision_id}", exact=True).click()
+    page.wait_for_url(f"**/?run={other_decision_id}")
+    with page.expect_response(
+        lambda response: response.request.method == "GET"
+        and response.url.endswith(f"/api/v1/decisions/extraction/runs/{decision_id}")
+        and response.status == 200
+    ) as restored_decision_back:
+        page.go_back(wait_until="networkidle")
+    assert restored_decision_back.value.status == 200
+    assert page.url.endswith(f"/?run={decision_id}")
+    page.get_by_role("heading", name="Reopen this decision").wait_for()
+    with page.expect_response(
+        lambda response: response.request.method == "GET"
+        and response.url.endswith(f"/api/v1/decisions/extraction/runs/{other_decision_id}")
+        and response.status == 200
+    ) as restored_decision_forward:
+        page.go_forward(wait_until="networkidle")
+    assert restored_decision_forward.value.status == 200
+    assert page.url.endswith(f"/?run={other_decision_id}")
+    expect(page.get_by_test_id("decision-run-id")).to_contain_text(other_decision_id[:8])
+
+    linked_telemetry = {
+        "runs_count": 1,
+        "completed_runs": 1,
+        "halted_runs": 0,
+        "total_tokens_used": 20,
+        "total_tokens_saved": 5,
+        "total_fabric_ms_saved": 2.5,
+        "flywheel_alerts": [{
+            "run_id": "e2e-agent-run",
+            "blueprint_id": "e2e-shadow-review",
+            "role": "review",
+            "gate_type": "shadow",
+            "reason": "Synthetic link journey.",
+            "decision_run_id": decision_id,
+        }],
+        "watchlist_audits": [],
+    }
+    page.route(
+        "**/api/v1/departments/telemetry",
+        lambda route: route.fulfill(status=200, json=linked_telemetry),
+    )
+    page.goto(f"{FRONTEND_URL}/overview", wait_until="networkidle")
+    shadow_link = page.get_by_role("link", name=f"open {decision_id[:8]}")
+    assert shadow_link.get_attribute("href") == f"/?run={decision_id}"
+    shadow_link.click()
+    page.wait_for_url(f"**/?run={decision_id}")
+    page.get_by_role("heading", name="Reopen this decision").wait_for()
+    page.unroute("**/api/v1/departments/telemetry")
+
+    # Protected audit data must refetch and clear the previous tenant's details
+    # when the reviewer changes in the shared workspace shell.
+    with page.expect_response(
+        lambda response: response.request.method == "GET"
+        and response.url.endswith(f"/api/v1/decisions/extraction/runs/{decision_id}")
+        and response.status == 404
+    ) as hidden_decision_run:
+        with page.expect_response(
+            lambda response: response.request.method == "GET"
+            and response.url.endswith("/api/v1/decisions/extraction")
+            and response.status == 200
+        ) as other_tenant_desk:
+            connect_browser_reviewer(OTHER_TENANT_REVIEWER_TOKEN, "e2e.other-tenant-reviewer")
+    assert other_tenant_desk.value.status == 200
+    assert hidden_decision_run.value.status == 404, "A linked decision run must remain tenant-private"
+    assert page.get_by_text("Reopening condition met", exact=False).count() == 0, "Outcome data from the previous reviewer remained visible"
+    assert decision_id not in page.locator("body").inner_text(), "Decision details from the previous reviewer remained visible"
+    expected_http_404 = f"404 {hidden_decision_run.value.url}"
+    assert expected_http_404 in http_errors, f"Expected cross-tenant decision denial: {http_errors}"
+    while expected_http_404 in http_errors:
+        http_errors.remove(expected_http_404)
+    expected_console_404 = "[error] Failed to load resource: the server responded with a status of 404 (Not Found)"
+    while expected_console_404 in console_errors:
+        console_errors.remove(expected_console_404)
+    connect_browser_reviewer(PLAN_AUTHOR_TOKEN, "e2e.plan-author")
     page.get_by_role("heading", name="Reopen this decision").wait_for()
     page.get_by_text("Reopening condition met", exact=False).click()
     page.get_by_text("Additional evidence needed · Compare against an independent pinned source.").wait_for()
@@ -483,6 +616,7 @@ def test_decision_desk(page: Page, token_state: dict[str, str]) -> None:
     # Require an independent reviewer to explicitly compare the pinned source
     # with the exact reopening requirement before it may shape a Fabric plan.
     connect_browser_reviewer(PLAN_REVIEWER_TOKEN, "e2e.independent-reviewer")
+    page.get_by_text("Reopening condition met", exact=False).click()
     page.get_by_label("How does this source address the requirement?").fill(
         "The pinned source compares the independent result with the cited requirement span."
     )
@@ -529,6 +663,7 @@ def test_decision_desk(page: Page, token_state: dict[str, str]) -> None:
     page.get_by_text("AgentOS plan review created").wait_for()
 
     connect_browser_reviewer(PLAN_AUTHOR_TOKEN, "e2e.plan-author")
+    page.get_by_text("Reopening condition met", exact=False).click()
 
     with page.expect_response(
         lambda response: "/api/v1/departments/decisions/" in response.url
@@ -581,22 +716,273 @@ def test_decision_desk(page: Page, token_state: dict[str, str]) -> None:
     print("   PASS: / reopened a decision with a navigable, hash-pinned Atlas observation")
 
 
-def test_blind_review(page: Page) -> None:
+def test_reviewer_session_refresh(page: Page, token_state: dict[str, str | bool]) -> None:
+    """Protected data recovers on the current route as soon as a reviewer signs in."""
+    print("-> Testing reviewer session refresh on /evidence...")
+    token_state["inject_auth"] = False
+    sign_out = page.get_by_role("button", name="Sign out")
+    if sign_out.count():
+        sign_out.click()
+    page.goto(f"{FRONTEND_URL}/evidence", wait_until="networkidle")
+    page.locator(".panel[role='alert']").wait_for()
+    assert "Reviewer session required" in page.locator(".panel[role='alert']").inner_text()
+    expect(page.get_by_text("Use a token provisioned for your workspace.", exact=False)).to_be_visible()
+    expect(page.get_by_text("make init-local", exact=True)).to_be_visible()
+    expect(page.locator("#reviewer-token")).to_have_attribute("aria-describedby", "reviewer-token-help")
+    page.get_by_label("Reviewer token").fill(PLAN_AUTHOR_TOKEN)
+    page.get_by_role("button", name="Connect", exact=True).click()
+    page.get_by_text("Reviewer · e2e.plan-author").wait_for()
+    expect(page.get_by_text("Tenant · legacy", exact=True)).to_be_visible()
+    page.get_by_text("Atlas access · 14 capabilities", exact=True).click()
+    expect(page.get_by_text("evidence.submit", exact=True)).to_be_visible()
+    expect(page.get_by_text("AgentOS operator permissions are configured separately.", exact=True)).to_be_visible()
+    page.get_by_text("No bundles are retained for this reviewer yet.", exact=True).wait_for(timeout=10000)
+    token_state["inject_auth"] = True
+    print("   PASS: signing in refetched protected evidence data without navigating away")
+
+
+def test_reviewer_scope_denial(page: Page, token_state: dict[str, str | bool]) -> None:
+    """Show a useful, permission-aware message when a connected reviewer lacks scope."""
+    print("-> Testing reviewer permission guidance on /evidence...")
+    token_state["inject_auth"] = False
+    if page.get_by_role("button", name="Sign out").count():
+        page.get_by_role("button", name="Sign out").click()
+    page.get_by_label("Reviewer token").fill(READ_ONLY_REVIEWER_TOKEN)
+    page.get_by_role("button", name="Connect", exact=True).click()
+    page.get_by_text("Reviewer · e2e.read-only-reviewer").wait_for()
+    page.get_by_text("Atlas access · 2 capabilities", exact=True).click()
+    expect(page.get_by_text("evidence.read", exact=True)).to_be_visible()
+    expect(page.get_by_text("evidence.submit", exact=True)).to_have_count(0)
+    with page.expect_response(
+        lambda response: response.request.method == "POST"
+        and response.url.endswith("/api/v1/atlas/hardware-evidence")
+    ) as denied_response:
+        page.get_by_label("Measurement bundle (.zip)").set_input_files({
+            "name": "e2e-permission-check.zip", "mimeType": "application/zip", "buffer": _hardware_bundle_zip(),
+        })
+    assert denied_response.value.status == 403
+    denial = page.locator(".panel[role='alert']").inner_text()
+    assert "not allowed for the connected reviewer" in denial
+    assert "lacks the required Atlas capability" in denial
+    assert "evidence.submit" in denial
+    assert "required permission" in denial
+    page.get_by_role("button", name="Sign out").click()
+    page.get_by_label("Reviewer token").fill(PLAN_AUTHOR_TOKEN)
+    page.get_by_role("button", name="Connect", exact=True).click()
+    page.get_by_text("Reviewer · e2e.plan-author").wait_for()
+    token_state["token"] = PLAN_AUTHOR_TOKEN
+    token_state["inject_auth"] = True
+    print("   PASS: 403 explained the missing capability and restored normal access")
+
+
+def _hardware_bundle_zip() -> bytes:
+    run_id = "e2e-hardware-run"
+    digest = lambda value: hashlib.sha256(value).hexdigest()
+    stdout, stderr = b"fixture output\n", b""
+    measurements = {
+        "manifest_run_id": run_id,
+        "summary": {
+            "baseline": {"mean_elapsed_s": 2.0, "quality_passes": 1, "quality_failures": 0,
+                         "successes": 1, "failures": 0, "attempts": 1},
+            "speculative": {"mean_elapsed_s": 1.5, "quality_passes": 1, "quality_failures": 0,
+                            "successes": 1, "failures": 0, "attempts": 1},
+        },
+        "runs": [{
+            "condition": "baseline", "phase": "measured", "status": "ok",
+            "stdout_path": "raw/measured-baseline-primary-001.stdout.txt",
+            "stdout_sha256": digest(stdout),
+            "stderr_path": "raw/measured-baseline-primary-001.stderr.txt",
+            "stderr_sha256": digest(stderr),
+        }],
+    }
+    manifest = {
+        "schema_version": "signal-desk-hardware-run-v1", "run_id": run_id,
+        "evidence_class": "unknown", "host_attestation": "unknown",
+        "runtime": {"source_code": {"script_sha256": "a" * 64,
+                    "repository_revision": None, "repository_clean": None}},
+        "workload": {"source": {"sha256": "b" * 64}},
+        "models": {"target": {"sha256": "c" * 64, "bytes": 10},
+                   "draft": {"sha256": "d" * 64, "bytes": 11}},
+    }
+    members = {
+        "manifest.json": json.dumps(manifest).encode(),
+        "measurements.json": json.dumps(measurements).encode(),
+        "raw/measured-baseline-primary-001.stdout.txt": stdout,
+        "raw/measured-baseline-primary-001.stderr.txt": stderr,
+    }
+    index = {
+        "schema_version": "signal-desk-artifact-index-v1", "manifest_run_id": run_id,
+        "evidence_class": "unknown",
+        "artifacts": {name: {"sha256": digest(value), "bytes": len(value)}
+                      for name, value in members.items()},
+    }
+    members["artifact-index.json"] = json.dumps(index).encode()
+    output = io.BytesIO()
+    with zipfile.ZipFile(output, "w", compression=zipfile.ZIP_DEFLATED) as archive:
+        for name, value in members.items():
+            archive.writestr(name, value)
+    return output.getvalue()
+
+
+def test_hardware_evidence_user_journey(page: Page, token_state: dict[str, str | bool]) -> None:
+    """Exercise ZIP intake, independent review, and candidate creation through the UI."""
+    print("-> Testing /evidence intake → independent review → Watchlist candidate...")
+    token_state["inject_auth"] = False
+    token_state["token"] = PLAN_AUTHOR_TOKEN
+    if page.get_by_role("button", name="Sign out").count():
+        page.get_by_role("button", name="Sign out").click()
+    page.get_by_label("Reviewer token").fill(PLAN_AUTHOR_TOKEN)
+    page.get_by_role("button", name="Connect", exact=True).click()
+    page.get_by_text("Reviewer · e2e.plan-author").wait_for()
+    bundle_attempts = 0
+    def fail_first_bundle_list_request(route):
+        nonlocal bundle_attempts
+        bundle_attempts += 1
+        if bundle_attempts == 1:
+            route.fulfill(
+                status=503,
+                content_type="application/json",
+                body=json.dumps({"detail": "Temporary evidence list outage"}),
+            )
+        else:
+            route.continue_()
+
+    page.route("**/api/v1/atlas/hardware-evidence?refresh=1", fail_first_bundle_list_request)
+    with page.expect_response(lambda response: "/api/v1/atlas/hardware-evidence?refresh=1" in response.url) as failed_bundles:
+        page.get_by_role("button", name="Refresh", exact=True).click()
+    assert failed_bundles.value.status == 503
+    page.get_by_role("heading", name="Hardware evidence", level=1).wait_for()
+    page.get_by_text("Bundle list unavailable: Temporary evidence list outage Check your reviewer access, then retry.", exact=True).wait_for()
+    page.unroute("**/api/v1/atlas/hardware-evidence?refresh=1", fail_first_bundle_list_request)
+    with page.expect_response(lambda response: "/api/v1/atlas/hardware-evidence?refresh=1" in response.url) as retried_bundles:
+        page.get_by_role("button", name="Retry retained bundles").click()
+    assert retried_bundles.value.status == 200
+    page.get_by_text("No bundles are retained for this reviewer yet.", exact=True).wait_for()
+    archive = _hardware_bundle_zip()
+    with page.expect_response(
+        lambda response: response.request.method == "POST"
+        and response.url.endswith("/api/v1/atlas/hardware-evidence")
+    ) as upload_response:
+        page.get_by_label("Measurement bundle (.zip)").set_input_files({
+            "name": "e2e-hardware-bundle.zip", "mimeType": "application/zip", "buffer": archive,
+        })
+    assert upload_response.value.status == 200, upload_response.value.text()
+    bundle = upload_response.value.json()
+    page.get_by_text(bundle["id"], exact=True).wait_for()
+    page.get_by_text("Verification: integrity_valid", exact=True).wait_for()
+
+    page.get_by_role("button", name="Sign out").click()
+    page.get_by_label("Reviewer token").fill(HARDWARE_REVIEWER_TOKEN)
+    page.get_by_role("button", name="Connect", exact=True).click()
+    page.get_by_text("Reviewer · e2e.hardware-independent-reviewer").wait_for()
+    page.get_by_text(bundle["id"], exact=True).wait_for()
+    page.get_by_label("Rationale", exact=True).fill("Inspected the digest-bound synthetic fixture bundle.")
+    with page.expect_response(
+        lambda response: response.request.method == "POST"
+        and response.url.endswith(f"/api/v1/atlas/hardware-evidence/{bundle['id']}/reviews")
+    ) as review_response:
+        page.get_by_role("button", name="Record review").click()
+    assert review_response.value.status == 200, review_response.value.text()
+    assert review_response.value.json()["decision"] == "accept"
+
+    signals = authenticated_json("GET", "/atlas/watchlist", PLAN_AUTHOR_TOKEN)
+    assert signals, "Expected at least one seeded Watchlist signal for the evidence journey"
+    signal_id = signals[0]["id"]
+    page.get_by_label("Watchlist signal").select_option(signal_id)
+    page.get_by_label("Candidate rationale").fill("Synthetic E2E check of a reviewed bundle metric.")
+    with page.expect_response(
+        lambda response: response.request.method == "POST"
+        and response.url.endswith(f"/api/v1/atlas/hardware-evidence/{bundle['id']}/watchlist-candidates")
+    ) as candidate_response:
+        page.get_by_role("button", name="Create unverified candidate").click()
+    assert candidate_response.value.status == 200, candidate_response.value.text()
+    candidate = candidate_response.value.json()
+    assert candidate["review_status"] == "candidate_unverified"
+    page.get_by_text("Unverified Watchlist candidate created.").wait_for()
+    inspect_candidate = page.get_by_role("link", name="Inspect this Watchlist candidate")
+    inspect_candidate.wait_for()
+    assert inspect_candidate.get_attribute("href") == f"/atlas?observation={candidate['id']}"
+    token_state["inject_auth"] = True
+    token_state["token"] = PLAN_AUTHOR_TOKEN
+    print("   PASS: the reviewer UI persisted the verified bundle, independent review, and unverified candidate")
+
+
+def test_blind_review(
+    page: Page,
+    token_state: dict[str, str],
+    http_errors: list[str],
+    console_errors: list[str],
+) -> None:
     print("-> [2/7] Testing /blind (Blind Review)...")
     page.goto(f"{FRONTEND_URL}/blind", wait_until="networkidle")
     page.get_by_role("heading", name="Blinded extraction review").wait_for()
-    comp_input = page.get_by_label("Comparison ID")
-    reviewer_input = page.get_by_label("Reviewer name")
-    start_btn = page.get_by_role("button", name="Start review")
+    start_btn = page.get_by_role("button", name="Start Blinded Cascade v4 Session")
+    token_state["token"] = "invalid-blinded-review-token"
+    page.reload(wait_until="networkidle")
+    page.get_by_text("Reviewer session required", exact=False).wait_for(timeout=15000)
+    expect(start_btn).to_be_disabled()
+    # Invalid reviewer access is the expected denial this journey is asserting.
+    expected_401 = f"401 {FRONTEND_URL}/api/v1/reviewer/identity"
+    while expected_401 in http_errors:
+        http_errors.remove(expected_401)
+    expected_console_401 = "[error] Failed to load resource: the server responded with a status of 401 (Unauthorized)"
+    while expected_console_401 in console_errors:
+        console_errors.remove(expected_console_401)
+    token_state["token"] = PLAN_AUTHOR_TOKEN
+    page.reload(wait_until="networkidle")
+    page.get_by_text("Signed in as e2e.plan-author; this account is recorded as the reviewer.", exact=True).wait_for(timeout=15000)
+    assert not start_btn.is_disabled(), "Published blinded session should enable for the connected reviewer"
+    start_btn.click()
 
-    comp_input.wait_for(state="visible")
-    reviewer_input.wait_for(state="visible")
-    start_btn.wait_for(state="visible")
-    assert start_btn.is_disabled(), "Start review should be disabled before reviewer name is entered"
+    page.get_by_text("Question 1 of 60", exact=True).wait_for(timeout=15000)
+    assert "run=" in page.url, "Published comparison ID was not saved in the session URL"
+    page.get_by_role("button", name="Resume timed verification").click()
+    accept = page.get_by_role("button", name="Accept as supplied")
+    expect(accept).to_be_enabled(timeout=5000)
+    accept.click()
+    page.get_by_text("Question 2 of 60", exact=True).wait_for(timeout=15000)
 
-    reviewer_input.fill("E2E Reviewer")
-    assert not start_btn.is_disabled(), "Start review should enable once reviewer name is entered"
-    print("   PASS: /blind loaded cleanly with blind review controls")
+    # A temporary outage while restoring a saved session must leave a direct retry action.
+    def fail_saved_session_restore(route) -> None:
+        if route.request.method == "GET":
+            route.fulfill(status=503, json={"detail": "Temporary session-store outage"})
+        else:
+            route.continue_()
+
+    page.route("**/api/v1/decisions/extraction/blind/*", fail_saved_session_restore)
+    with page.expect_response(lambda response: "/blind/" in response.url and response.request.method == "GET" and response.status == 503):
+        page.reload(wait_until="networkidle")
+    page.get_by_role("alert").get_by_text("Temporary session-store outage").wait_for()
+    page.get_by_role("button", name="Retry restoring saved review").wait_for()
+    expected_restore_503 = next(error for error in http_errors if error.startswith("503 ") and "/decisions/extraction/blind/" in error)
+    http_errors.remove(expected_restore_503)
+    expected_console_503 = "[error] Failed to load resource: the server responded with a status of 503 (Service Unavailable)"
+    if expected_console_503 in console_errors:
+        console_errors.remove(expected_console_503)
+    page.unroute("**/api/v1/decisions/extraction/blind/*", fail_saved_session_restore)
+    with page.expect_response(lambda response: "/blind/" in response.url and response.request.method == "GET" and response.status == 200):
+        page.get_by_role("button", name="Retry restoring saved review").click()
+    page.get_by_text("Question 2 of 60", exact=True).wait_for(timeout=15000)
+    page.get_by_role("progressbar", name="Review progress").wait_for()
+    for completed in range(1, 60):
+        page.get_by_role("button", name="Resume timed verification").click()
+        if completed == 1:
+            page.get_by_role("button", name="Pause timer").click()
+            page.get_by_role("button", name="Resume timed verification").click()
+        accept = page.get_by_role("button", name="Accept as supplied")
+        expect(accept).to_be_enabled(timeout=5000)
+        accept.click()
+        if completed < 59:
+            page.get_by_text(f"Question {completed + 2} of 60", exact=True).wait_for(timeout=15000)
+
+    page.get_by_role("heading", name="Review complete").wait_for(timeout=15000)
+    expect(page.get_by_text("60 judgments recorded.", exact=True)).to_be_visible()
+    with page.expect_response(lambda response: "/blind/" in response.url and response.url.endswith("/receipt") and response.status == 200) as receipt_response:
+        page.get_by_role("link", name="Open review receipt").click()
+    receipt = receipt_response.value.json()
+    assert len(receipt["judgments"]) == 60, "Completed blinded receipt did not contain every judgment"
+    assert all("item" not in judgment for judgment in receipt["judgments"]), "Receipt exposed masked item tokens"
+    print("   PASS: reviewer completed all 60 judgments, resumed after reload, and opened the blinded receipt")
 
 
 def test_fabric(page: Page) -> None:
@@ -604,6 +990,11 @@ def test_fabric(page: Page) -> None:
     page.goto(f"{FRONTEND_URL}/fabric", wait_until="networkidle")
     page.get_by_role("heading", name="Inference & rollout fabric").wait_for()
     page.get_by_role("heading", name="Speculative decoding (0.5B→7B vs 1.5B→7B)").wait_for()
+    page.get_by_role("img", name="Decode roofline, idealized model.").wait_for()
+    page.get_by_role("img", name="KL guard across").wait_for()
+    page.get_by_text("Inspect all KL guard values", exact=True).click()
+    kl_table = page.get_by_role("table", name="KL guard curve values")
+    assert kl_table.locator("tbody tr").count() >= 2, "KL curve data alternative is empty"
 
     # Trigger 1.5B->7B simulation and wait for backend response
     btn_15b = page.get_by_role("button", name="1.5B→7B")
@@ -636,7 +1027,59 @@ def test_fabric(page: Page) -> None:
 
     decode_card = spec_panel.locator(".card", has_text="Decode speedup").locator(".metric").inner_text().strip()
     assert decode_card.endswith("×") and decode_card != "—", f"Unexpected decode_speedup metric: {decode_card!r}"
-    print(f"   PASS: /fabric Speculative Decoding rendered decode_speedup={decode_card}, regime={regime_tag!r}")
+    planner = page.locator("section.panel", has=page.get_by_role("heading", name="Unified Pareto Cluster & Serving Planner"))
+    expect(planner.locator(".tag")).not_to_have_text("Calculating", timeout=15000)
+    ttft_sla = planner.locator("label").filter(has_text="TTFT SLA (ms)").locator('input[type="range"]')
+    assert ttft_sla.input_value() == "3000"
+    page.context.grant_permissions(["clipboard-read", "clipboard-write"], origin=FRONTEND_URL)
+    with page.expect_response(
+        lambda response: "/api/v1/fabric/plan" in response.url
+        and response.request.method == "POST"
+        and json.loads(response.request.post_data or "{}").get("ttft_sla_ms") == 50
+    ) as plan_response:
+        ttft_sla.press("Home")
+    assert plan_response.value.status == 200, plan_response.value.text()
+    plan_result = plan_response.value.json()
+    assert plan_result["agent_os_planning_context"]["ttft_sla_ms"] == 50
+    assert plan_result["total_candidates_evaluated"] > 0
+    expect(planner.locator("span.tag")).to_have_text("SLA FAIL", timeout=15000)
+    copy_button = planner.get_by_role("button", name="Copy planning context")
+    copy_button.click()
+    page.get_by_text("Planning context copied to clipboard.", exact=True).wait_for(timeout=5000)
+    copied = json.loads(page.evaluate("() => navigator.clipboard.readText()"))
+    assert copied == plan_result["agent_os_planning_context"], "Copied context did not match the selected planner inputs"
+    planner.get_by_role("link", name="Review plan in AgentOS →").click()
+    page.wait_for_url("**/agents?blueprint=roofline-plan-review*", timeout=15000)
+    page.get_by_text("Fabric policy (simulated)", exact=False).wait_for(timeout=10000)
+    atlas_select = page.get_by_label("Atlas evidence source")
+    atlas_select.wait_for(state="visible", timeout=10000)
+    page.wait_for_function(
+        "() => document.querySelectorAll('select[aria-label=\"Atlas evidence source\"] option').length > 1",
+        timeout=15000,
+    )
+    first_theme_value = atlas_select.locator("option").nth(1).get_attribute("value")
+    assert first_theme_value, "Expected at least one Atlas theme option for Fabric plan review"
+    with page.expect_response(
+        lambda r: "/api/v1/atlas/contracts/evidence-bundles/" in r.url and r.status == 200
+    ):
+        atlas_select.select_option(first_theme_value)
+    with page.expect_response(
+        lambda r: "/api/v1/fabric/plan-review-contract" in r.url and r.request.method == "POST" and r.status == 200
+    ):
+        page.get_by_role("button", name="Build Fabric plan contract").click()
+    page.get_by_text("Built digest-pinned simulated Fabric plan contract", exact=False).wait_for(timeout=10000)
+    with page.expect_response(
+        lambda r: "/api/v1/departments/runs" in r.url and r.request.method == "POST" and r.status == 201
+    ) as launch_resp:
+        page.get_by_role("button", name="Launch virtual department").click()
+    launched_run_id = launch_resp.value.json()["id"]
+    page.wait_for_url(f"**/agents?run={launched_run_id}", timeout=10000)
+    dag_panel = page.locator("section.panel", has=page.get_by_role("heading", name="Department DAG"))
+    try:
+        expect(dag_panel.locator("span.tag").first).to_have_text("completed", timeout=20000)
+    except Exception as exc:
+        raise AssertionError(f"roofline-plan-review did not complete; DAG panel:\n{dag_panel.inner_text()}") from exc
+    print(f"   PASS: /fabric -> /agents built digest-pinned contract and completed roofline-plan-review run {launched_run_id}; decode speedup={decode_card}, regime={regime_tag!r}")
 
 
 def test_lab_worker_backpressure(page: Page, http_errors: list[str], console_errors: list[str]) -> None:
@@ -732,6 +1175,10 @@ def test_lab_worker_backpressure(page: Page, http_errors: list[str], console_err
     page.route("**/api/v1/labs/runs*", return_history)
     page.goto(f"{FRONTEND_URL}/labs", wait_until="networkidle")
     page.get_by_role("heading", name="Repository labs").wait_for()
+    page.locator("svg[role='img'][aria-label*='phase sweep across']").wait_for()
+    page.get_by_text("Inspect all phase-sweep values", exact=True).click()
+    heatmap_table = page.get_by_role("table", name="values over")
+    assert heatmap_table.locator("tbody tr").count() == 11, "Phase-sweep data alternative should expose every row"
     with page.expect_response(
         lambda response: response.request.method == "POST" and "/api/v1/labs/" in response.url
     ) as busy_response:
@@ -1066,9 +1513,87 @@ def test_atlas_watchlist(page: Page, token_state: dict[str, str]) -> None:
     print(f"   PASS: /atlas kept candidate writes private and isolated manual Watchlist status '{first_signal_id}' to its tenant")
 
 
-def test_agents(page: Page, token_state: dict[str, str], provider_stub: dict) -> None:
+def test_atlas_to_labs_handoff(page: Page) -> None:
+    print("-> Testing Atlas theme to associated repository lab handoff...")
+    catalog = authenticated_json("GET", "/labs", PLAN_AUTHOR_TOKEN)
+    themes = authenticated_json("GET", "/atlas/themes", PLAN_AUTHOR_TOKEN)
+    pair = next(
+        ((theme, lab) for theme in themes for lab in catalog
+         if theme["repo_id"] == lab["repo_id"] and lab["topic"] in (theme["title"], theme["slug"])),
+        None,
+    )
+    assert pair is not None, "Expected a catalog lab associated with an Atlas theme"
+    theme, lab = pair
+    detail = authenticated_json("GET", f"/atlas/themes/{urllib.parse.quote(theme['id'], safe='')}", PLAN_AUTHOR_TOKEN)
+    assert any(item["id"] == lab["id"] for item in detail["labs"]), "Theme detail must expose its associated lab"
+
+    page.goto(f"{FRONTEND_URL}/atlas", wait_until="networkidle")
+    page.locator(".grid .card.click").filter(has_text=theme["title"]).click()
+    page.get_by_role("dialog", name="Theme evidence").wait_for()
+    page.get_by_role("link", name=f"Open {lab['topic'] or lab['lab_id']} in Repository labs →").click()
+    page.wait_for_url(f"**/labs?repo={urllib.parse.quote(lab['repo_id'])}&lab={urllib.parse.quote(lab['lab_id'])}#repository-lab-**")
+    row = page.locator(f"#repository-lab-{urllib.parse.quote(lab['repo_id'], safe='')}-{urllib.parse.quote(lab['lab_id'], safe='')}")
+    expect(row).to_have_class("linked-lab")
+    page.get_by_text("Opened from Atlas. The associated lab is highlighted below; review its repository and topic before running it.", exact=True).wait_for()
+    expect(row.get_by_role("button", name="Run lab")).to_be_enabled()
+
+
+def test_atlas_workspace_navigation(page: Page) -> None:
+    print("-> Testing Atlas workspace deep links and browser history...")
+    page.goto(f"{FRONTEND_URL}/atlas?view=claims", wait_until="networkidle")
+    claims_tab = page.get_by_role("button", name="Red-team claim audit")
+    claims_tab.wait_for()
+    assert claims_tab.get_attribute("aria-pressed") == "true"
+
+    page.get_by_role("button", name="Paper findings").click()
+    page.wait_for_url("**/atlas?view=papers")
+    assert page.get_by_role("button", name="Paper findings").get_attribute("aria-pressed") == "true"
+    page.reload(wait_until="networkidle")
+    assert page.get_by_role("button", name="Paper findings").get_attribute("aria-pressed") == "true"
+
+    page.go_back(wait_until="networkidle")
+    page.wait_for_url("**/atlas?view=claims")
+    assert page.get_by_role("button", name="Red-team claim audit").get_attribute("aria-pressed") == "true"
+
+    page.get_by_role("button", name="Themes & 3-lens matrix").click()
+    repo_filter = page.get_by_label("Repository")
+    repo_filter.wait_for()
+    repo_filter.select_option(index=1)
+    repo_value = repo_filter.input_value()
+    assert page.evaluate("new URLSearchParams(location.search).get('repo')") == repo_value
+    page.get_by_role("button", name="information", exact=True).click()
+    assert page.evaluate("new URLSearchParams(location.search).get('limit')") == "information"
+    search = page.get_by_label("Search themes")
+    search.fill("agent")
+    assert page.evaluate("new URLSearchParams(location.search).get('q')") == "agent"
+    page.reload(wait_until="networkidle")
+    assert repo_filter.input_value() == repo_value
+    assert page.get_by_role("button", name="information", exact=True).get_attribute("aria-pressed") == "true"
+    assert page.get_by_label("Search themes").input_value() == "agent"
+
+    page.go_back(wait_until="networkidle")
+    assert page.evaluate("new URLSearchParams(location.search).get('repo')") == repo_value
+    assert page.evaluate("new URLSearchParams(location.search).get('limit')") is None
+    assert page.get_by_label("Search themes").input_value() == ""
+    page.go_forward(wait_until="networkidle")
+    assert page.get_by_label("Search themes").input_value() == "agent"
+    print("   PASS: Atlas workspaces and repository, limit, and search filters survive reload and browser history")
+
+
+def test_agents(page: Page, token_state: dict[str, str], provider_stub: dict) -> str:
     print("-> [6/7] Testing /agents (AgentOS)...")
+    stream_requests = []
+    page.on(
+        "request",
+        lambda request: stream_requests.append(request)
+        if request.url.endswith(f"/api/v1/departments/runs/{RESTORED_RUN_ID}/stream")
+        else None,
+    )
     page.goto(f"{FRONTEND_URL}/agents?run={RESTORED_RUN_ID}", wait_until="networkidle")
+    assert stream_requests, "AgentOS run detail did not open its live event stream"
+    assert stream_requests[-1].headers.get("authorization") == f"Bearer {PLAN_AUTHOR_TOKEN}", (
+        "AgentOS live event stream must use the connected workspace reviewer token"
+    )
     restored_history = page.get_by_role("region", name="Durable AgentOS job history")
     restored_history.get_by_text("Run created by · e2e.plan-author", exact=True).wait_for(timeout=15000)
     restored_history.get_by_text("Job status · completed", exact=True).wait_for(timeout=15000)
@@ -1160,6 +1685,7 @@ def test_agents(page: Page, token_state: dict[str, str], provider_stub: dict) ->
     # Exercise cancellation against a deliberately slow local OpenAI-compatible provider.
     provider_stub["started"].clear()
     provider_stub["requests"] = 0
+    agent_detail_requests = []
     cancellable = authenticated_json("POST", "/departments/runs", PLAN_AUTHOR_TOKEN, {
         "blueprint_id": "research-paper-to-mml", "router_mode": "openai_compat",
         "max_provider_calls_per_run": 1,
@@ -1167,7 +1693,14 @@ def test_agents(page: Page, token_state: dict[str, str], provider_stub: dict) ->
     })
     cancellation_run_id = cancellable["id"]
     assert provider_stub["started"].wait(20), "The slow local provider did not receive the run request"
-    page.goto(f"{FRONTEND_URL}/agents?run={cancellation_run_id}", wait_until="networkidle")
+    def track_agent_detail_request(request) -> None:
+        if request.method == "GET" and request.url.endswith(f"/api/v1/departments/runs/{cancellation_run_id}"):
+            agent_detail_requests.append(request.url)
+
+    page.on("request", track_agent_detail_request)
+    # A live authenticated SSE response stays open until the run settles, so wait for
+    # document navigation here and interact with the run while its stream is active.
+    page.goto(f"{FRONTEND_URL}/agents?run={cancellation_run_id}", wait_until="domcontentloaded")
     cancel_button = page.get_by_role("button", name="Request run cancellation")
     cancel_button.wait_for(state="visible", timeout=15000)
     with page.expect_response(lambda r: r.url.endswith(f"/departments/runs/{cancellation_run_id}/cancel") and r.request.method == "POST") as cancel_resp:
@@ -1180,6 +1713,11 @@ def test_agents(page: Page, token_state: dict[str, str], provider_stub: dict) ->
     assert cancelled_detail["status"] == "aborted"
     assert cancelled_detail["cancellation_requested_by"] == "e2e.plan-author"
     assert provider_stub["requests"] == 1, f"Expected one local provider request, got {provider_stub['requests']}"
+    page.wait_for_timeout(2000)
+    settled_poll_count = len(agent_detail_requests)
+    page.wait_for_timeout(2000)
+    assert len(agent_detail_requests) == settled_poll_count, "AgentOS kept polling a terminal aborted run"
+    page.remove_listener("request", track_agent_detail_request)
     print("   PASS: /agents requested cancellation in flight and showed the attributed aborted run")
 
     # Exercise the reviewed Atlas -> Fabric plan -> AgentOS local simulation UI.
@@ -1244,8 +1782,8 @@ def test_agents(page: Page, token_state: dict[str, str], provider_stub: dict) ->
     # A distinct authenticated reviewer can authorize only the bounded local simulator.
     token_state["token"] = PLAN_REVIEWER_TOKEN
     page.get_by_label("Reviewer token").fill(PLAN_REVIEWER_TOKEN)
-    page.get_by_role("button", name="Connect").click()
-    page.get_by_text("Reviewer · e2e.independent-reviewer").wait_for()
+    page.get_by_role("button", name="Connect", exact=True).click()
+    page.get_by_text("Reviewer · e2e.independent-reviewer", exact=True).wait_for()
     with page.expect_response(lambda r: "/plan-review-decisions" in r.url and r.request.method == "POST") as plan_decision:
         page.get_by_role("button", name="Record independent plan decision").click()
     assert plan_decision.value.status == 201, f"Plan decision returned {plan_decision.value.status}"
@@ -1277,12 +1815,90 @@ def test_agents(page: Page, token_state: dict[str, str], provider_stub: dict) ->
     })
     assert accepted_outcome["follow_up_proposal"]["contract_type"] == "AgentLocalKpiFollowupProposal"
     print("   PASS: an accepted local KPI breach creates a bounded, digest-pinned AgentOS follow-up proposal")
+    return plan_run_id
+
+
+def test_atlas_feedback_journey(page: Page, token_state: dict[str, str], operator_jwt: str, curator_jwt: str) -> None:
+    print("-> Testing AgentOS run → Atlas curator feedback journey...")
+    sys.path.insert(0, str(BACKEND_DIR / "tests"))
+    from test_agent_verifier_gates import _roofline_plan_input
+    run = authenticated_json("POST", "/departments/runs", PLAN_AUTHOR_TOKEN, {
+        "blueprint_id": "roofline-plan-review", "input_contract": _roofline_plan_input(),
+    })
+    run_id = run["id"]
+    deadline = time.monotonic() + 45
+    while time.monotonic() < deadline:
+        detail = authenticated_json("GET", f"/departments/runs/{run_id}", PLAN_AUTHOR_TOKEN)
+        if detail["status"] == "completed":
+            break
+        if detail["status"] in {"failed", "aborted", "rejected"}:
+            raise AssertionError(f"Atlas feedback fixture run ended as {detail['status']}")
+        time.sleep(0.25)
+    else:
+        raise AssertionError("Atlas feedback fixture run did not complete")
+    token_state["preserve_feedback_auth"] = True  # preserve curator bearer only on these dedicated routes
+    try:
+        token_state["token"] = PLAN_AUTHOR_TOKEN
+        page.goto(f"{FRONTEND_URL}/agents?run={run_id}", wait_until="networkidle")
+        page.get_by_label("Reviewer token").fill(PLAN_AUTHOR_TOKEN)
+        page.get_by_role("button", name="Connect", exact=True).click()
+        page.get_by_text("Reviewer · e2e.plan-author", exact=True).wait_for()
+        page.get_by_label("Atlas proposal bearer token").fill(operator_jwt)
+        with page.expect_response(lambda response: f"/platform/feedback/runs/{run_id}/proposals" in response.url and response.request.method == "POST") as proposal_response:
+            page.get_by_role("button", name="Submit to Atlas curator queue").click()
+        assert proposal_response.value.status == 201
+        created = proposal_response.value.json()
+        assert created["proposal"]["source"]["agentos_run_id"] == run_id
+        assert created["proposal"]["claims_allowed"] is False
+        assert created["proposal"]["atlas_promotion_authorized"] is False
+        page.get_by_text("Proposal submitted for independent curator review", exact=False).wait_for()
+        token_state["token"] = PLAN_REVIEWER_TOKEN
+        page.goto(f"{FRONTEND_URL}/atlas", wait_until="networkidle")
+        page.get_by_label("Reviewer token").fill(PLAN_REVIEWER_TOKEN)
+        page.get_by_role("button", name="Connect", exact=True).click()
+        page.get_by_text("Reviewer · e2e.independent-reviewer", exact=True).wait_for()
+        workspace_reviewer = page.locator(".reviewer-status").inner_text()
+        page.get_by_role("button", name="Feedback proposals").click()
+        page.get_by_label("Atlas curator bearer token").fill(curator_jwt)
+        page.get_by_role("button", name="Connect curator identity").click()
+        page.get_by_text("Curator identity connected for this page.").wait_for()
+        queue_item = page.locator("article.feedback-proposal").first
+        queue_item.wait_for(timeout=15000)
+        queue_item.get_by_role("button", name="Record curator decision").wait_for()
+        queue_item.get_by_label(f"Rationale for {created['id']}").fill(
+            "Reviewed the pinned source, held run receipt, and evidence boundaries; accept for research follow-up only."
+        )
+        with page.expect_response(lambda response: f"/platform/feedback/proposals/{created['id']}/reviews" in response.url and response.request.method == "POST") as review_response:
+            queue_item.get_by_role("button", name="Record curator decision").click()
+        assert review_response.value.status == 201
+        page.get_by_role("button", name="Decisions recorded (1)").click()
+        page.wait_for_url("**/atlas?view=feedback&review=recorded")
+        assert page.get_by_role("button", name="Decisions recorded (1)").get_attribute("aria-pressed") == "true"
+        queue_item = page.locator("article.feedback-proposal").first
+        queue_item.get_by_text("Accepted for research follow-up", exact=True).wait_for(timeout=15000)
+        page.go_back(wait_until="networkidle")
+        page.wait_for_url("**/atlas?view=feedback")
+        assert page.get_by_role("button", name="Awaiting review (0)").get_attribute("aria-pressed") == "true"
+        page.go_forward(wait_until="networkidle")
+        page.wait_for_url("**/atlas?view=feedback&review=recorded")
+        assert page.get_by_role("button", name="Decisions recorded (1)").get_attribute("aria-pressed") == "true"
+        page.locator("article.feedback-proposal").first.get_by_text("Accepted for research follow-up", exact=True).wait_for()
+        assert page.locator(".reviewer-status").inner_text() == workspace_reviewer, "Curator login must not replace the workspace reviewer session"
+        verified = authenticated_json("GET", "/platform/feedback/proposals?refresh=verification", curator_jwt)
+        reviewed = next(item for item in verified if item["proposal"]["id"] == created["id"])
+        assert reviewed["review"]["reviewed_by"] == "e2e.feedback-curator"
+        assert reviewed["review"]["claims_allowed"] is False
+        assert reviewed["review"]["atlas_promotion_authorized"] is False
+        print("   PASS: signed curator identity reviewed a run proposal in Atlas without changing workspace auth or promotion boundaries")
+    finally:
+        token_state["preserve_feedback_auth"] = False
+        token_state["token"] = PLAN_REVIEWER_TOKEN
 
 
 def test_lab_worker_operations(page: Page, token_state: dict[str, str]) -> None:
     print("-> Testing Operations lab-worker visibility...")
     token_state["token"] = FOLLOWUP_REVIEWER_TOKEN
-    page.goto(f"{FRONTEND_URL}/operations", wait_until="networkidle")
+    page.goto(f"{FRONTEND_URL}/operations", wait_until="domcontentloaded")
     section = page.get_by_role("region", name="Lab worker operations")
     section.get_by_text("Worker · not configured", exact=True).wait_for()
     section.get_by_text("The backend leases up to", exact=False).wait_for()
@@ -1386,10 +2002,15 @@ def test_operations(page: Page, token_state: dict[str, str]) -> None:
 
     page.route("**/api/v1/operations/labs/audit-packets**", handle_audit_packet)
     page.route("**/api/v1/operations/summary*", inject_recovery_queue)
-    page.goto(f"{FRONTEND_URL}/operations", wait_until="networkidle")
-    page.get_by_role("heading", name="Operations", exact=True).wait_for()
+    page.goto(f"{FRONTEND_URL}/operations", wait_until="domcontentloaded")
+    page.get_by_role("heading", name="Operations", exact=True, level=1).wait_for()
     page.get_by_text("tenant_scoped_operational_snapshot", exact=True).wait_for()
     page.get_by_role("heading", name="AgentOS work queue").wait_for()
+    jump_nav = page.get_by_role("navigation", name="Operations sections")
+    expect(jump_nav.get_by_role("link", name="Local KPIs")).to_be_visible()
+    jump_nav.get_by_role("link", name="Local KPIs").click()
+    expect(page).to_have_url(f"{FRONTEND_URL}/operations#local-kpi-rules")
+    page.get_by_role("heading", name="Tenant local KPI rules and outcomes").wait_for()
     lab_worker = page.get_by_role("region", name="Lab worker operations")
     lab_worker.get_by_text("Worker · not configured", exact=True).wait_for()
     recovery_decisions = lab_worker.get_by_role("region", name="Lab RPC recovery decisions")
@@ -1530,7 +2151,8 @@ def test_operations(page: Page, token_state: dict[str, str]) -> None:
     page.get_by_role("button", name="Approve human gate").click()
     page.get_by_text("Work plan review · accept_work_plan_for_future_measurement", exact=False).wait_for()
     token_state["token"] = MEASUREMENT_APPROVER_TOKEN
-    page.goto(f"{FRONTEND_URL}/operations", wait_until="networkidle")
+    page.goto(f"{FRONTEND_URL}/operations", wait_until="domcontentloaded")
+    page.get_by_role("button", name="Authorize and run repeat measurement").wait_for()
     page.get_by_role("button", name="Authorize and run repeat measurement").click()
     page.get_by_text("Repeat measurement ·", exact=False).wait_for()
     page.get_by_role("button", name="Evaluate local KPI").click()
@@ -1591,7 +2213,7 @@ def test_operations(page: Page, token_state: dict[str, str]) -> None:
         if sign_out.count():
             sign_out.click()
         page.get_by_label("Reviewer token").fill(token)
-        page.get_by_role("button", name="Connect").click()
+        page.get_by_role("button", name="Connect", exact=True).click()
         page.get_by_text(f"Reviewer · {principal}", exact=True).wait_for()
 
     connect_reviewer(REPLAN_PROPOSAL_REVIEWER_TOKEN, "e2e.replan-proposal-reviewer")
@@ -1666,6 +2288,385 @@ def test_restored_run_tenant_isolation(page: Page, token_state: dict[str, str]) 
     print("PASS: the restored run is visible to its tenant and hidden from a different tenant")
 
 
+def test_responsive_navigation(
+    page: Page,
+    token_state: dict[str, str | bool],
+    http_errors: list[str],
+    console_errors: list[str],
+) -> None:
+    """Check route orientation, responsive layout, and basic accessible controls."""
+    token_state["token"] = REPLAN_OUTCOME_REVIEWER_TOKEN
+    token_state["inject_auth"] = True
+    overview_attempts = 0
+    overview_operations_attempts = 0
+
+    def fail_first_overview_request(route):
+        nonlocal overview_attempts
+        overview_attempts += 1
+        if overview_attempts == 1:
+            route.fulfill(
+                status=503,
+                content_type="application/json",
+                body=json.dumps({"detail": "Temporary overview outage"}),
+            )
+        else:
+            route.continue_()
+
+    def fail_first_overview_operations_request(route):
+        nonlocal overview_operations_attempts
+        overview_operations_attempts += 1
+        if overview_operations_attempts == 1:
+            route.fulfill(
+                status=503,
+                content_type="application/json",
+                body=json.dumps({"detail": "Temporary overview operations outage"}),
+            )
+        else:
+            response = route.fetch(headers={
+                **route.request.headers,
+                "authorization": f"Bearer {token_state['token']}",
+            })
+            route.fulfill(response=response)
+
+    page.route("**/api/v1/atlas/overview", fail_first_overview_request)
+    page.route("**/api/v1/operations/summary**", fail_first_overview_operations_request)
+    with page.expect_response(lambda response: response.url.endswith("/api/v1/atlas/overview")) as failed_overview:
+        with page.expect_response(lambda response: "/api/v1/operations/summary" in response.url) as failed_overview_operations:
+            page.goto(f"{FRONTEND_URL}/overview", wait_until="domcontentloaded")
+    assert failed_overview.value.status == 503
+    page.get_by_role("heading", name="Workspace overview").wait_for()
+    page.get_by_text("Overview metrics unavailable: Temporary overview outage", exact=True).wait_for()
+    with page.expect_response(lambda response: response.url.endswith("/api/v1/atlas/overview")) as retried_overview:
+        page.get_by_role("button", name="Retry overview metrics").click()
+    assert retried_overview.value.status == 200
+    page.wait_for_function("""() => {
+      const value = document.querySelector('.kpis .card .big');
+      return value && value.textContent.trim() !== '—';
+    }""")
+    page.unroute("**/api/v1/atlas/overview", fail_first_overview_request)
+    expected_http_503 = f"503 {failed_overview.value.url}"
+    assert expected_http_503 in http_errors, f"Expected the simulated overview outage to be recorded: {http_errors}"
+    http_errors.remove(expected_http_503)
+    expected_console_503 = "[error] Failed to load resource: the server responded with a status of 503 (Service Unavailable)"
+    if expected_console_503 in console_errors:
+        console_errors.remove(expected_console_503)
+
+    page.get_by_text("Tenant operations unavailable: Temporary overview operations outage", exact=True).wait_for()
+    with page.expect_response(lambda response: "/api/v1/operations/summary" in response.url) as retried_overview_operations:
+        page.get_by_role("button", name="Retry tenant operations").click()
+    assert retried_overview_operations.value.status == 200
+    page.get_by_role("heading", name="Tenant operations").wait_for()
+    operations_status = page.get_by_test_id("overview-operations-status")
+    expect(operations_status).to_be_visible()
+    expect(operations_status).to_contain_text("tenant snapshot")
+    assert page.locator(".attention-state").count() == 3
+    page.unroute("**/api/v1/operations/summary**", fail_first_overview_operations_request)
+    expected_http_503 = f"503 {failed_overview_operations.value.url}"
+    assert expected_http_503 in http_errors, f"Expected the simulated overview operations outage to be recorded: {http_errors}"
+    http_errors.remove(expected_http_503)
+    if expected_console_503 in console_errors:
+        console_errors.remove(expected_console_503)
+
+    operations_attempts = 0
+    def fail_first_operations_request(route):
+        nonlocal operations_attempts
+        operations_attempts += 1
+        if operations_attempts == 1:
+            route.fulfill(
+                status=503,
+                content_type="application/json",
+                body=json.dumps({"detail": "Temporary operations outage"}),
+            )
+        else:
+            route.continue_()
+
+    page.route("**/api/v1/operations/summary**", fail_first_operations_request)
+    with page.expect_response(lambda response: "/api/v1/operations/summary" in response.url) as failed_operations:
+        page.get_by_role("link", name="Open Operations").click()
+    assert failed_operations.value.status == 503
+    page.get_by_role("heading", name="Operations", exact=True, level=1).wait_for()
+    page.get_by_text("Operations access unavailable: Temporary operations outage", exact=True).wait_for()
+    page.unroute("**/api/v1/operations/summary**", fail_first_operations_request)
+    with page.expect_response(lambda response: "/api/v1/operations/summary" in response.url) as retried_operations:
+        page.get_by_role("button", name="Retry operations data").click()
+    assert retried_operations.value.status == 200
+    page.get_by_text("AgentOS work queue", exact=True).wait_for()
+    expected_http_503 = f"503 {failed_operations.value.url}"
+    assert expected_http_503 in http_errors, f"Expected the simulated Operations outage to be recorded: {http_errors}"
+    http_errors.remove(expected_http_503)
+    if expected_console_503 in console_errors:
+        console_errors.remove(expected_console_503)
+
+    blueprint_attempts = 0
+    def fail_first_blueprint_request(route):
+        nonlocal blueprint_attempts
+        blueprint_attempts += 1
+        if blueprint_attempts == 1:
+            route.fulfill(
+                status=503,
+                content_type="application/json",
+                body=json.dumps({"detail": "Temporary blueprint outage"}),
+            )
+        else:
+            route.continue_()
+
+    page.route("**/api/v1/departments/blueprints", fail_first_blueprint_request)
+    with page.expect_response(lambda response: response.url.endswith("/api/v1/departments/blueprints")) as failed_blueprints:
+        page.goto(f"{FRONTEND_URL}/agents", wait_until="domcontentloaded")
+    assert failed_blueprints.value.status == 503
+    page.get_by_role("heading", name="Virtual departments").wait_for()
+    page.get_by_text("Blueprint catalog unavailable: Temporary blueprint outage", exact=True).wait_for()
+    page.unroute("**/api/v1/departments/blueprints", fail_first_blueprint_request)
+    with page.expect_response(lambda response: response.url.endswith("/api/v1/departments/blueprints")) as retried_blueprints:
+        page.get_by_role("button", name="Retry blueprint catalog").click()
+    assert retried_blueprints.value.status == 200
+    blueprint_options = page.get_by_label("Blueprint").locator("option")
+    blueprint_options.first.wait_for(state="attached")
+    assert blueprint_options.count() > 0
+    expected_http_503 = f"503 {failed_blueprints.value.url}"
+    assert expected_http_503 in http_errors, f"Expected the simulated AgentOS outage to be recorded: {http_errors}"
+    http_errors.remove(expected_http_503)
+    if expected_console_503 in console_errors:
+        console_errors.remove(expected_console_503)
+
+    theme_attempts = 0
+    def fail_first_theme_list_request(route):
+        nonlocal theme_attempts
+        theme_attempts += 1
+        if theme_attempts == 1:
+            route.fulfill(
+                status=503,
+                content_type="application/json",
+                body=json.dumps({"detail": "Temporary themes outage"}),
+            )
+        else:
+            route.continue_()
+
+    page.route("**/api/v1/atlas/themes?repo_id=**", fail_first_theme_list_request)
+    with page.expect_response(lambda response: "/api/v1/atlas/themes?repo_id=" in response.url) as failed_theme_list:
+        page.goto(f"{FRONTEND_URL}/atlas", wait_until="domcontentloaded")
+    assert failed_theme_list.value.status == 503
+    page.get_by_role("heading", name="Evidence radar").wait_for()
+    page.get_by_text("Theme list unavailable: Temporary themes outage", exact=True).wait_for()
+    page.unroute("**/api/v1/atlas/themes?repo_id=**", fail_first_theme_list_request)
+    with page.expect_response(lambda response: "/api/v1/atlas/themes?repo_id=" in response.url) as retried_theme_list:
+        page.get_by_role("button", name="Retry theme list").click()
+    assert retried_theme_list.value.status == 200
+    page.locator(".grid .card.click").first.wait_for()
+    expected_http_503 = f"503 {failed_theme_list.value.url}"
+    assert expected_http_503 in http_errors, f"Expected the simulated Atlas outage to be recorded: {http_errors}"
+    http_errors.remove(expected_http_503)
+    if expected_console_503 in console_errors:
+        console_errors.remove(expected_console_503)
+
+    labs_attempts = 0
+    def fail_first_lab_catalog_request(route):
+        nonlocal labs_attempts
+        labs_attempts += 1
+        if labs_attempts == 1:
+            route.fulfill(
+                status=503,
+                content_type="application/json",
+                body=json.dumps({"detail": "Temporary lab catalog outage"}),
+            )
+        else:
+            route.continue_()
+
+    page.route("**/api/v1/labs", fail_first_lab_catalog_request)
+    with page.expect_response(lambda response: response.url.endswith("/api/v1/labs")) as failed_lab_catalog:
+        page.goto(f"{FRONTEND_URL}/labs", wait_until="domcontentloaded")
+    assert failed_lab_catalog.value.status == 503
+    page.get_by_role("heading", name="Phase-transition sandbox").wait_for()
+    page.get_by_text("Lab catalog unavailable: Temporary lab catalog outage", exact=True).wait_for()
+    page.unroute("**/api/v1/labs", fail_first_lab_catalog_request)
+    with page.expect_response(lambda response: response.url.endswith("/api/v1/labs")) as retried_lab_catalog:
+        page.get_by_role("button", name="Retry lab catalog").click()
+    assert retried_lab_catalog.value.status == 200
+    page.get_by_role("button", name="Run lab").first.wait_for()
+    expected_http_503 = f"503 {failed_lab_catalog.value.url}"
+    assert expected_http_503 in http_errors, f"Expected the simulated Labs outage to be recorded: {http_errors}"
+    http_errors.remove(expected_http_503)
+    if expected_console_503 in console_errors:
+        console_errors.remove(expected_console_503)
+
+    roofline_attempts = 0
+    def fail_first_roofline_request(route):
+        nonlocal roofline_attempts
+        roofline_attempts += 1
+        if roofline_attempts == 1:
+            route.fulfill(
+                status=503,
+                content_type="application/json",
+                body=json.dumps({"detail": "Temporary Fabric outage"}),
+            )
+        else:
+            route.continue_()
+
+    page.route("**/api/v1/fabric/roofline/simulate", fail_first_roofline_request)
+    with page.expect_response(
+        lambda response: response.request.method == "POST"
+        and response.url.endswith("/api/v1/fabric/roofline/simulate")
+    ) as failed_roofline:
+        page.goto(f"{FRONTEND_URL}/fabric", wait_until="domcontentloaded")
+    assert failed_roofline.value.status == 503
+    page.get_by_role("heading", name="Inference & rollout fabric").wait_for()
+    page.get_by_text("Decode roofline unavailable: Temporary Fabric outage", exact=True).wait_for()
+    page.unroute("**/api/v1/fabric/roofline/simulate", fail_first_roofline_request)
+    with page.expect_response(
+        lambda response: response.request.method == "POST"
+        and response.url.endswith("/api/v1/fabric/roofline/simulate")
+    ) as retried_roofline:
+        page.get_by_role("button", name="Retry decode roofline").click()
+    assert retried_roofline.value.status == 200
+    page.locator("svg[aria-label^='Decode roofline']").wait_for()
+    expected_http_503 = f"503 {failed_roofline.value.url}"
+    assert expected_http_503 in http_errors, f"Expected the simulated Fabric outage to be recorded: {http_errors}"
+    http_errors.remove(expected_http_503)
+    if expected_console_503 in console_errors:
+        console_errors.remove(expected_console_503)
+
+    page.goto(f"{FRONTEND_URL}/overview", wait_until="networkidle")
+    page.get_by_role("heading", name="Move evidence toward action").wait_for()
+    page.get_by_role("heading", name="Tenant operations").wait_for()
+    for name, href in (("Open AtlasOS", "/atlas"), ("Open FabricOS", "/fabric"),
+                       ("Open AgentOS", "/agents"), ("Open Operations", "/operations")):
+        assert page.get_by_role("link", name=name).get_attribute("href") == href
+    for name, href in (("Review AgentOS recovery", "/operations#expired-leases"),
+                       ("Review lab recovery", "/operations#lab-worker-recovery"),
+                       ("Review publication activity", "/operations#publication-flow")):
+        assert page.get_by_role("link", name=name).get_attribute("href") == href
+    for name, href in (("Open evidence review", "/evidence"), ("Open phase labs", "/labs")):
+        assert page.get_by_role("link", name=name).get_attribute("href") == href
+    telemetry = authenticated_json("GET", "/departments/telemetry", str(token_state["token"]))
+    if telemetry["flywheel_alerts"]:
+        alert = telemetry["flywheel_alerts"][0]
+        run_link = page.get_by_role("link", name=f"Inspect {alert['blueprint_id']} run")
+        expect(run_link).to_have_attribute("href", f"/agents?run={urllib.parse.quote(alert['run_id'])}")
+    if telemetry["watchlist_audits"]:
+        audit = telemetry["watchlist_audits"][0]
+        expect(page.get_by_role("link", name="Inspect source AgentOS run")).to_have_attribute(
+            "href", f"/agents?run={urllib.parse.quote(audit['run_id'])}"
+        )
+        for signal_id in audit["watchlist_signal_ids"][:3]:
+            expect(page.get_by_role("link", name=signal_id, exact=True)).to_have_attribute(
+                "href", f"/atlas?signal={urllib.parse.quote(signal_id)}"
+            )
+
+    triage_snapshot = {
+        "agent_jobs": {"expired_leases": 0, "failed": 0},
+        "lab_worker": {"status": "healthy", "queue": {"recovery_items": []}},
+        "publication": {
+            "proposals_without_delivery_report": 0,
+            "publisher_failures": 0,
+            "ci_pending": 0,
+            "ci_failures": 0,
+            "event_integrity_failures": 0,
+            "shared_review_ledger_proposals_without_tenant_delivery_report": 0,
+            "shared_review_ledger_publisher_failures": 0,
+            "shared_review_ledger_ci_pending": 0,
+            "shared_review_ledger_ci_failures": 0,
+            "shared_review_ledger_event_integrity_failures": 0,
+        },
+    }
+
+    def serve_overview_triage(route):
+        route.fulfill(status=200, content_type="application/json", body=json.dumps(triage_snapshot))
+
+    page.route("**/api/v1/operations/summary*", serve_overview_triage)
+    page.goto(f"{FRONTEND_URL}/overview", wait_until="networkidle")
+    expect(page.get_by_test_id("overview-operations-status")).to_have_text(
+        "No recovery items or failed publication checks in this tenant snapshot."
+    )
+    assert page.locator(".attention-state").all_text_contents() == ["Clear", "Healthy", "Clear"]
+
+    triage_snapshot["publication"]["ci_pending"] = 1
+    page.reload(wait_until="networkidle")
+    expect(page.get_by_test_id("overview-operations-status")).to_have_text(
+        "No recovery or failed publication checks. 1 CI check is still in progress."
+    )
+    assert page.locator(".attention-state").all_text_contents() == ["Clear", "Healthy", "In progress"]
+
+    triage_snapshot["agent_jobs"]["expired_leases"] = 1
+    triage_snapshot["lab_worker"]["status"] = "unavailable"
+    triage_snapshot["lab_worker"]["queue"]["recovery_items"] = [{"execution_id": "e2e-recovery"}]
+    triage_snapshot["publication"]["ci_failures"] = 1
+    page.reload(wait_until="networkidle")
+    expect(page.get_by_test_id("overview-operations-status")).to_have_text(
+        "3 of 3 areas need review in this tenant snapshot."
+    )
+    assert page.locator(".attention-state").all_text_contents() == ["Needs review"] * 3
+    page.unroute("**/api/v1/operations/summary*", serve_overview_triage)
+    page.goto(f"{FRONTEND_URL}/overview", wait_until="networkidle")
+
+    page.keyboard.press("Tab")
+    skip_link = page.get_by_role("link", name="Skip to workspace content")
+    assert skip_link.evaluate("el => el === document.activeElement"), "Keyboard skip link is not first"
+    page.keyboard.press("Enter")
+    assert page.locator("#workspace-content").evaluate("el => el === document.activeElement"), "Skip link did not focus workspace"
+    first_journey_link = page.locator(".journey-map .journey-step").first
+    for _ in range(4):
+        page.keyboard.press("Tab")
+        if first_journey_link.evaluate("el => el === document.activeElement"):
+            break
+    assert first_journey_link.evaluate("el => el === document.activeElement"), "Keyboard focus did not continue to the first journey action"
+    focus_outline = first_journey_link.evaluate("el => getComputedStyle(el).outlineStyle")
+    assert focus_outline != "none", "The focused journey action has no visible keyboard indicator"
+    routes = ("/", "/overview", "/atlas", "/evidence", "/blind", "/fabric", "/agents", "/labs", "/operations")
+    page_titles = {
+        "/": "Decision desk", "/overview": "Overview", "/atlas": "AtlasOS",
+        "/evidence": "Hardware evidence", "/blind": "Blinded review",
+        "/fabric": "FabricOS", "/agents": "AgentOS", "/labs": "Phase labs",
+        "/operations": "Operations",
+    }
+    for width in (360, 768, 1440):
+        page.set_viewport_size({"width": width, "height": 900})
+        for route in routes:
+            page.goto(f"{FRONTEND_URL}{route}", wait_until="networkidle")
+            page.locator("article h1").wait_for()
+            assert page.title() == f"{page_titles[route]} · Signal-Desk Studio", f"Page title missing route context at {route}"
+            active = page.locator("nav a[aria-current='page']")
+            expected_active = route if route != "/" else "/"
+            assert active.get_attribute("href") == expected_active, f"Navigation context missing at {route} / {width}px"
+            page.get_by_role("link", name="Blinded review", exact=True).wait_for(state="visible")
+            if width == 1440:
+                accessibility_issues = page.evaluate("""() => {
+                  const visible = el => {
+                    const style = getComputedStyle(el);
+                    const rect = el.getBoundingClientRect();
+                    return style.visibility !== 'hidden' && style.display !== 'none' &&
+                      rect.width > 0 && rect.height > 0 && el.getAttribute('aria-hidden') !== 'true';
+                  };
+                  const nameOf = el => {
+                    const labelledBy = el.getAttribute('aria-labelledby');
+                    const referenced = labelledBy && labelledBy.split(/\\s+/)
+                      .map(id => document.getElementById(id)?.textContent || '').join(' ');
+                    const labelText = el.labels ? [...el.labels].map(label => label.textContent || '').join(' ') : '';
+                    return (el.getAttribute('aria-label') || referenced || labelText ||
+                      el.getAttribute('alt') || el.getAttribute('title') || el.innerText ||
+                      el.value || el.textContent || '').trim();
+                  };
+                  return [...document.querySelectorAll('a, button, input:not([type=hidden]), select, textarea, [role=button]')]
+                    .filter(visible).filter(el => !nameOf(el))
+                    .map(el => `${el.tagName.toLowerCase()}${el.id ? `#${el.id}` : ''}${el.className ? `.${String(el.className).split(' ').join('.')}` : ''}`);
+                }""")
+                assert not accessibility_issues, f"Unnamed interactive controls at {route}: {accessibility_issues}"
+            document_width = page.evaluate("document.documentElement.scrollWidth")
+            if document_width > width:
+                offenders = page.evaluate("""() => [...document.body.querySelectorAll('*')]
+                    .filter(el => el.scrollWidth > el.clientWidth + 2)
+                    .map(el => ({tag: el.tagName, className: String(el.className),
+                      text: (el.innerText || '').slice(0, 100), client: el.clientWidth,
+                      scroll: el.scrollWidth, rect: Math.round(el.getBoundingClientRect().width)}))
+                    .sort((a, b) => b.scroll - a.scroll).slice(0, 8)""")
+                outside = page.evaluate("""() => [...document.body.querySelectorAll('*')]
+                    .map(el => ({tag: el.tagName, className: String(el.className),
+                      right: Math.round(el.getBoundingClientRect().right),
+                      text: (el.innerText || '').slice(0, 70)}))
+                    .filter(el => el.right > innerWidth).slice(0, 8)""")
+                assert False, f"{route} overflows horizontally at {width}px: {document_width}px; offenders={offenders}; outside={outside}"
+    print("PASS: all nine routes fit without page overflow at 360, 768, and 1440px")
+
+
 def main() -> int:
     with tempfile.TemporaryDirectory(prefix="signal_desk_e2e_") as tmpdir:
         db_path = Path(tmpdir) / "signal_desk_e2e.db"
@@ -1696,6 +2697,32 @@ def main() -> int:
         provider_thread = threading.Thread(target=provider_server.serve_forever, daemon=True)
         provider_thread.start()
 
+        identity_key = rsa.generate_private_key(public_exponent=65537, key_size=2048)
+        identity_private_pem = identity_key.private_bytes(
+            serialization.Encoding.PEM, serialization.PrivateFormat.PKCS8, serialization.NoEncryption(),
+        ).decode()
+        identity_public_pem = identity_key.public_key().public_bytes(
+            serialization.Encoding.PEM, serialization.PublicFormat.SubjectPublicKeyInfo,
+        ).decode()
+        identity_issuer, identity_audience = "https://identity.atlas.test", "agentos-test"
+
+        def issue_identity(subject: str, roles: list[str], scopes: list[str]) -> str:
+            now = datetime.now(timezone.utc)
+            return jwt.encode({
+                "iss": identity_issuer, "aud": identity_audience, "sub": subject,
+                "tenant_id": "legacy", "roles": roles, "scopes": scopes,
+                "iat": now, "exp": now + timedelta(minutes=30),
+            }, identity_private_pem, algorithm="RS256")
+
+        feedback_proposer_jwt = issue_identity(
+            "e2e.feedback-proposer", ["operator", "agent_service"],
+            ["atlas:feedback:propose", "atlas:feedback:read"],
+        )
+        feedback_curator_jwt = issue_identity(
+            "e2e.feedback-curator", ["atlas_curator"],
+            ["atlas:feedback:review:read", "atlas:feedback:review:record"],
+        )
+
         backend_env = os.environ.copy()
         backend_env["DATABASE_URL"] = f"sqlite:///{db_path}"
         backend_env["OPENAI_COMPAT_BASE_URL"] = f"http://127.0.0.1:{provider_server.server_port}/v1"
@@ -1704,6 +2731,12 @@ def main() -> int:
         backend_env["LAB_WORKER_TOKEN"] = ""
         # This server is an isolated throwaway test instance; production remains fail-closed.
         backend_env["ALLOW_UNAUTHENTICATED_REVIEWER_ACTIONS"] = "false"
+        backend_env["PLATFORM_ENVIRONMENT"] = "test"
+        backend_env["PLATFORM_AUTH_ISSUER"] = identity_issuer
+        backend_env["PLATFORM_AUTH_AUDIENCE"] = identity_audience
+        backend_env["PLATFORM_AUTH_PUBLIC_KEY_PEM"] = identity_public_pem
+        backend_env.pop("PLATFORM_AUTH_PUBLIC_KEYS_JSON", None)
+        backend_env.pop("PLATFORM_AUTH_JWKS_URL", None)
         backend_env["ATLAS_ACCESS_POLICY_JSON"] = json.dumps({
             "version": 2,
             "principals": {
@@ -1722,6 +2755,8 @@ def main() -> int:
                 "e2e.replan-proposal-reviewer": {"token": REPLAN_PROPOSAL_REVIEWER_TOKEN, "tenant_id": "legacy", "capabilities": ATLAS_CAPABILITIES},
                 "e2e.replan-outcome-reviewer": {"token": REPLAN_OUTCOME_REVIEWER_TOKEN, "tenant_id": "legacy", "capabilities": ATLAS_CAPABILITIES},
                 "e2e.other-tenant-reviewer": {"token": OTHER_TENANT_REVIEWER_TOKEN, "tenant_id": "e2e-isolated-tenant", "capabilities": ATLAS_CAPABILITIES},
+                "e2e.hardware-independent-reviewer": {"token": HARDWARE_REVIEWER_TOKEN, "tenant_id": "legacy", "capabilities": ATLAS_CAPABILITIES},
+                "e2e.read-only-reviewer": {"token": READ_ONLY_REVIEWER_TOKEN, "tenant_id": "legacy", "capabilities": ["evidence.read", "candidate.read"]},
             },
         })
         backend_env["PYTHONPATH"] = os.pathsep.join([
@@ -1789,6 +2824,12 @@ def main() -> int:
                 context = browser.new_context(viewport={"width": 1440, "height": 900})
                 token_state = {"token": PLAN_AUTHOR_TOKEN}
                 def inject_test_reviewer(route):
+                    if token_state.get("preserve_feedback_auth") and "/platform/feedback/" in route.request.url:
+                        route.continue_()
+                        return
+                    if token_state.get("inject_auth", True) is False:
+                        route.continue_()
+                        return
                     headers = dict(route.request.headers)
                     headers["authorization"] = f"Bearer {token_state['token']}"
                     route.continue_(headers=headers)
@@ -1796,19 +2837,26 @@ def main() -> int:
                 page = context.new_page()
                 page.goto(FRONTEND_URL, wait_until="networkidle")
                 page.get_by_label("Reviewer token").fill(PLAN_AUTHOR_TOKEN)
-                page.get_by_role("button", name="Connect").click()
+                page.get_by_role("button", name="Connect", exact=True).click()
                 page.get_by_text("Reviewer · e2e.plan-author").wait_for()
                 test_restored_run_tenant_isolation(page, token_state)
+                test_reviewer_session_refresh(page, token_state)
+                test_reviewer_scope_denial(page, token_state)
+                test_hardware_evidence_user_journey(page, token_state)
                 console_errors, page_errors, http_errors = attach_error_listeners(page)
 
-                test_decision_desk(page, token_state)
-                test_blind_review(page)
+                test_decision_desk(page, token_state, http_errors, console_errors)
+                test_blind_review(page, token_state, http_errors, console_errors)
                 test_fabric(page)
                 test_lab_worker_backpressure(page, http_errors, console_errors)
                 test_atlas_watchlist(page, token_state)
+                test_atlas_to_labs_handoff(page)
+                test_atlas_workspace_navigation(page)
                 test_lab_worker_operations(page, token_state)
                 test_agents(page, token_state, provider_stub)
+                test_atlas_feedback_journey(page, token_state, feedback_proposer_jwt, feedback_curator_jwt)
                 test_operations(page, token_state)
+                test_responsive_navigation(page, token_state, http_errors, console_errors)
 
                 browser.close()
 

@@ -1,0 +1,216 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Multimodal Grounding, Fusion &amp; New-Sense Intelligence — Frontier Signal Atlas Whitepaper</title>
+  <meta name="description" content="A Zero-Background, First-Principles Executive Whitepaper (Stage Edition)" />
+  <meta property="og:type" content="article" />
+  <meta property="og:title" content="Multimodal Grounding, Fusion &amp; New-Sense Intelligence" />
+  <meta property="og:description" content="A Zero-Background, First-Principles Executive Whitepaper (Stage Edition)" />
+  <meta property="og:site_name" content="Frontier Signal Atlas" />
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:title" content="Multimodal Grounding, Fusion &amp; New-Sense Intelligence" />
+  <meta name="twitter:description" content="A Zero-Background, First-Principles Executive Whitepaper (Stage Edition)" />
+  <style>
+    :root {
+      --canvas: #0B1020;
+      --surface: #11182C;
+      --ink: #F8FAFC;
+      --body-ink: #E2E8F0;
+      --muted: #94A3B8;
+      --cyan: #0EA5E9;
+      --emerald: #10B981;
+      --amber: #F59E0B;
+      --border: rgba(148,163,184,0.22);
+    }
+    * { box-sizing: border-box; }
+    html { scroll-behavior: smooth; }
+    body {
+      margin: 0;
+      background: var(--canvas);
+      color: var(--body-ink);
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Inter, Roboto, Helvetica, Arial, sans-serif;
+      line-height: 1.68;
+    }
+    .read-progress {
+      position: fixed; top: 0; left: 0; right: 0; height: 3px;
+      background: rgba(148,163,184,0.16); z-index: 40;
+    }
+    .read-progress-bar {
+      height: 100%; width: 0%;
+      background: linear-gradient(90deg, var(--cyan), var(--emerald));
+    }
+    .hero {
+      border-bottom: 1px solid var(--border);
+      background: radial-gradient(circle at 86% 18%, rgba(14,165,233,0.18), transparent 45%), var(--surface);
+      padding: 40px 24px 32px;
+    }
+    .hero-inner { max-width: 1120px; margin: 0 auto; }
+    .brand-row {
+      display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: 12px;
+      margin-bottom: 18px;
+    }
+    .brand {
+      display: flex; align-items: center; gap: 10px;
+      font-size: 11px; font-weight: 700; letter-spacing: 0.12em; color: var(--cyan); text-transform: uppercase;
+    }
+    .hero-actions { display: flex; gap: 8px; flex-wrap: wrap; align-items: center; }
+    .gate-badge {
+      font-family: ui-monospace, monospace; font-size: 11px; padding: 4px 10px; border-radius: 999px;
+      background: rgba(245,158,11,0.14); border: 1px solid rgba(245,158,11,0.45); color: #FCD34D;
+    }
+    .print-btn {
+      background: var(--cyan); color: #04131E; border: none; border-radius: 8px;
+      padding: 6px 13px; font-size: 12px; font-weight: 700; cursor: pointer;
+    }
+    .hero h1 {
+      margin: 0 0 8px; font-size: clamp(28px, 3.6vw, 44px); line-height: 1.12; color: var(--ink);
+      letter-spacing: -0.02em;
+    }
+    .hero-sub { margin: 0 0 14px; font-size: 17px; color: #BAE6FD; }
+    .hero-meta {
+      display: flex; flex-wrap: wrap; gap: 16px;
+      font-family: ui-monospace, monospace; font-size: 12px; color: var(--muted);
+    }
+    .layout {
+      max-width: 1120px; margin: 0 auto; padding: 32px 24px 72px;
+      display: grid; grid-template-columns: 240px minmax(0, 1fr); gap: 36px; align-items: start;
+    }
+    .toc {
+      position: sticky; top: 24px;
+      background: var(--surface); border: 1px solid var(--border); border-radius: 12px; padding: 16px;
+    }
+    .toc-title {
+      font-size: 11px; text-transform: uppercase; letter-spacing: 0.1em; color: var(--cyan);
+      font-weight: 700; margin: 0 0 10px;
+    }
+    .toc ul { list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; gap: 8px; }
+    .toc a { color: var(--muted); text-decoration: none; font-size: 13px; line-height: 1.35; display: block; }
+    .toc a:hover { color: var(--ink); }
+    .content { min-width: 0; display: flex; flex-direction: column; gap: 28px; }
+    .wp-section {
+      background: var(--surface); border: 1px solid var(--border); border-radius: 12px; padding: 24px 28px;
+    }
+    .sec-head-row {
+      display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 10px;
+      border-bottom: 1px solid var(--border); padding-bottom: 10px; margin-bottom: 14px;
+    }
+    .wp-section h2 { margin: 0; font-size: 22px; color: var(--ink); }
+    .wp-sub { margin-top: 18px; padding-top: 14px; border-top: 1px dashed var(--border); }
+    .wp-sub h3 { margin: 0 0 10px; font-size: 17px; color: #7DD3FC; }
+    .sec-pills { display: flex; gap: 6px; }
+    .pill {
+      font-size: 11px; font-weight: 700; padding: 2px 8px; border-radius: 999px;
+      font-family: ui-monospace, monospace;
+    }
+    .pill-cyan { background: rgba(14,165,233,0.16); color: #7DD3FC; border: 1px solid rgba(14,165,233,0.4); }
+    .pill-emerald { background: rgba(16,185,129,0.16); color: #6EE7B7; border: 1px solid rgba(16,185,129,0.4); }
+    .sd-list, .sd-olist { padding-left: 22px; margin: 10px 0; }
+    .sd-list li, .sd-olist li { margin-bottom: 8px; }
+    .sd-quote {
+      margin: 12px 0; padding: 12px 16px; border-left: 3px solid var(--cyan);
+      background: rgba(14,165,233,0.08); border-radius: 0 8px 8px 0;
+    }
+    .sd-table-wrap { overflow-x: auto; margin: 14px 0; }
+    .sd-table { width: 100%; border-collapse: collapse; font-size: 14px; }
+    .sd-table th, .sd-table td { padding: 8px 10px; border-bottom: 1px solid var(--border); text-align: left; }
+    .sd-table th { color: var(--cyan); font-size: 11px; text-transform: uppercase; letter-spacing: 0.06em; }
+    code {
+      font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+      font-size: 0.88em; background: rgba(14,165,233,0.12);
+      border: 1px solid rgba(14,165,233,0.25); padding: 1px 5px; border-radius: 4px; color: #7DD3FC;
+    }
+    .pin-list { list-style: none; padding: 0; margin: 0; display: flex; flex-direction: column; gap: 6px; }
+    @media (max-width: 840px) {
+      .layout { grid-template-columns: 1fr; }
+      .toc { position: static; }
+    }
+    @media print {
+      @page { size: Letter portrait; margin: 0.55in; }
+      body { background: #FFFFFF; color: #0F172A; font-size: 11pt; }
+      .read-progress, .toc, .print-btn { display: none !important; }
+      .hero { background: #F8FAFC; color: #0F172A; border-bottom: 2px solid #0B1020; padding: 16px 0; }
+      .hero h1 { color: #0B1020; }
+      .hero-sub { color: #334155; }
+      .layout { display: block; padding: 16px 0; }
+      .wp-section { background: #FFFFFF; border: 1px solid #CBD5E1; break-inside: avoid-page; margin-bottom: 14px; }
+      .wp-section h2, .wp-sub h3 { color: #0B1020; }
+      code { background: #F1F5F9; color: #0F172A; border-color: #CBD5E1; }
+    }
+  </style>
+</head>
+<body>
+  <div class="read-progress"><div class="read-progress-bar" id="readBar"></div></div>
+  <header class="hero">
+    <div class="hero-inner">
+      <div class="brand-row">
+        <div class="brand"><svg width="26" height="26" viewBox="0 0 28 28" fill="none" aria-hidden="true"><polygon points="14,2 25,8.5 25,19.5 14,26 3,19.5 3,8.5" stroke="#0EA5E9" stroke-width="1.6" fill="#0F172A"/><polygon points="14,6 21,10 14,14 7,10" fill="#0EA5E9" fill-opacity="0.35"/><polygon points="7,10 14,14 14,22 7,18" fill="#10B981" fill-opacity="0.28"/><polygon points="21,10 14,14 14,22 21,18" fill="#0EA5E9" fill-opacity="0.18"/></svg><span>FRONTIER SIGNAL ATLAS · STAGE WHITEPAPER</span></div>
+        <div class="hero-actions">
+          <span class="gate-badge">claims_allowed: false · draft_awaiting_meaning_review</span>
+          <button type="button" class="print-btn" onclick="window.print()">Print / Save PDF</button>
+        </div>
+      </div>
+      <h1>Multimodal Grounding, Fusion &amp; New-Sense Intelligence</h1>
+      <p class="hero-sub">A Zero-Background, First-Principles Executive Whitepaper (Stage Edition)</p>
+      <div class="hero-meta">
+        <span>Source: docs/stage/whitepaper-20-multimodal_grounding_fusion_and_new_senses.md</span>
+        <span>Words: 2321</span>
+        <span>Primary Limit: waiting_or_movement</span>
+        <span>SHA-256 Pins: 7</span>
+      </div>
+    </div>
+  </header>
+  <div class="layout">
+    <aside class="toc" aria-label="Table of contents">
+      <div class="toc-title">Chapters</div>
+      <ul><li><a href="#1-start-from-zero">1. Start From Zero</a></li><li><a href="#2-deep-first-principles-analysis">2. Deep First-Principles Analysis</a></li><li><a href="#3-next-3-5-year-horizon">3. Next 3–5 Year Horizon</a></li><li><a href="#4-commercial-product-opportunities">4. Commercial &amp; Product Opportunities</a></li><li><a href="#5-what-this-whitepaper-does-not-show">5. What This Whitepaper Does Not Show</a></li><li><a href="#evidence-pins">SHA-256 Evidence Pins</a></li></ul>
+    </aside>
+    <main class="content">
+      <section class="wp-section" id="1-start-from-zero">  <div class="sec-head-row"><h2>1. Start From Zero</h2><div class="sec-pills"></div></div>  <p>Most early AI programs read only one kind of input at a time, such as plain text or a single photo. Real work in hospitals, factories, and software interfaces combines multiple streams at once: text, images, audio, screens, and physical sensor readings.</p>
+<p>Combining different data streams inside one program introduces seven concrete engineering failures:</p>
+<ol class="sd-olist"><li><strong>Missed Joint Meaning:</strong> Scoring text and photos separately and adding their scores misses meanings that only exist when both clues appear together.</li><li><strong>Lost Stream Details:</strong> Matching only what a caption and photo share erases fine visual details never written in the caption.</li><li><strong>Dense Scaling Cost:</strong> Feeding image patches and word pieces through every dense weight layer multiplies chip memory traffic and lets fast streams starve slow ones.</li><li><strong>Slow Media Generation:</strong> Generating sharp images, sound, and motion through curved multi-step pixel passes stalls interactive systems.</li><li><strong>Visual Bypass Cheating:</strong> Reasoning programs trained only on final answers often guess from text habits while ignoring the actual picture.</li><li><strong>Long-Horizon Loops:</strong> Screen and physical agents that append raw logs on every turn drown in clutter and get stuck repeating actions.</li><li><strong>Forecast vs. Decision Mismatch:</strong> An accurate forecast can still worsen real hospital or factory outcomes when errors carry uneven costs or operators override opaque commands.</li></ol>
+<p>Modern multimodal systems address these seven walls with early comparison, private stream slots, sparse specialist routing, straight paths, visual checks, flat memory, and cost-aligned training.</p>  </section><section class="wp-section" id="2-deep-first-principles-analysis">  <div class="sec-head-row"><h2>2. Deep First-Principles Analysis</h2><div class="sec-pills"></div></div>    <div class="wp-sub" id="2-1-cross-modal-interaction-decomposition-native-early-fusion">  <h3>2.1 Cross-Modal Interaction Decomposition &amp; Native Early Fusion</h3>  <p><strong>Why It Is a Problem:</strong> Bolting frozen single-stream encoders together with late score addition cannot detect joint-only meaning flips. Suppose a photo shows a frown (-1) while the text says &quot;great job&quot; (+1), signaling sarcasm. Adding separate scores yields -1 + 1 = 0 and misses the flip. Yet when teams train streams together from scratch, a stream that learns 5x faster grabs updates first and starves slower streams.</p>
+<p><strong>What Physically Changes &amp; Why It Works:</strong> Native early-fusion models feed image patches and word pieces into shared early layers so streams compare directly. Training pairs this design with stream-speed rebalancing to throttle the faster stream before it dominates, and audits joint gains against pure score-addition baselines. Early pairwise comparison recovers joint-only clues while rebalancing keeps slower streams updating.</p>
+<p><strong>Hard Limit:</strong> <code>information</code>. Separate single-stream encoders mathematically discard non-additive cross-stream interactions before fusion ever happens.</p>
+<p><strong>What Proves It Wrong:</strong> If pure score addition matches early comparison on tasks requiring joint logic, early interaction adds no value. When all useful clues live independently in each stream with no joint twist, late addition matches early fusion at lower cost.</p>
+<p><strong>Pinned Source:</strong> <code>mit-mmai-concepts-research</code> (PID interaction decomposition brief) | SHA-256: <code>217bef7b67698ee236fca3bf91590077af29e31d94934df94b90a26b9a2d06fc</code></p></div><div class="wp-sub" id="2-2-cross-modal-alignment-representation-fission-compositional-binding">  <h3>2.2 Cross-Modal Alignment, Representation Fission &amp; Compositional Binding</h3>  <p><strong>Why It Is a Problem:</strong> Standard photo-text matching models excel at broad topic search yet fail on swapped word order and miss fine visual details absent from captions. A short caption (&quot;dog on grass&quot;) shares 2 facts with a photo containing 100 visual details (such as a tiny paw wound). Pure shared matching discards the other 98 details and treats captions as unordered word bags.</p>
+<p><strong>What Physically Changes &amp; Why It Works:</strong> Representation splitting divides stored internal numbers into 50% shared cross-stream slots and 50% private single-stream slots. Training also adds swapped-order test pairs (&quot;red cube on blue ball&quot; versus &quot;blue cube on red ball&quot;). Private slots preserve uncaptioned visual textures, while swapped pairs force exact object-to-attribute binding.</p>
+<p><strong>Hard Limit:</strong> <code>information</code>. Pure shared-view alignment erases single-stream evidence and collapses relational structure into unordered word overlap.</p>
+<p><strong>What Proves It Wrong:</strong> This explanation fails if plain shared photo-text matchers close swap-binding gaps without private slots or hard swaps and still keep uncaptioned cues. When tasks only need broad labels present in both photo and caption, plain shared matching suffices.</p>
+<p><strong>Pinned Source:</strong> <code>mit-mmai-concepts-research</code> (<code>analysis/why-ladder/contrastive-infonce-redundancy-trap.json</code>) | SHA-256: <code>080245ff1abfad56f86f0679458d11a41d8a9c82bd53040ec0f31af3f1d3e4c5</code></p></div><div class="wp-sub" id="2-3-native-multimodal-scaling-modality-agnostic-moe-optimization-rebalancing">  <h3>2.3 Native Multimodal Scaling, Modality-Agnostic MoE &amp; Optimization Rebalancing</h3>  <p><strong>Why It Is a Problem:</strong> Scaling dense early-fusion models across long image, video, and text streams hits a severe chip memory-movement wall. Rigidly separating specialists by input type leaves capacity stranded whenever training or live data mixtures shift.</p>
+<p><strong>What Physically Changes &amp; Why It Works:</strong> Native early-fusion designs route image patches and word pieces into one shared pool of sparse specialist sub-networks, paired with compact weights and adaptive masking. Suppose a model holds 8 specialists of 10 billion weights each (80 billion total). Routing each input piece to only 2 shared specialists reads 20 billion weights instead of all 80 billion, cutting wire traffic 4x while preventing stranded silos.</p>
+<p><strong>Hard Limit:</strong> <code>waiting_or_movement</code>. Dense multimodal layers move too many weights per input piece across chip memory wires as sequences and model sizes grow.</p>
+<p><strong>What Proves It Wrong:</strong> This design fails if fixed single-sense silos consistently beat unified shared specialists at equal active math operations. It also fails if dense full-precision models match sparse compact serving speed on long mixed streams.</p>
+<p><strong>Pinned Source:</strong> <code>mit-mmai-concepts-research</code> (<code>analysis/why-ladder/native-multimodal-early-fusion-scaling.json</code>) | SHA-256: <code>a50fd163829fd1740f2f6dbee87fa2e2c8f67228318ca1460fcb0d81c46610da</code></p></div><div class="wp-sub" id="2-4-rectified-flow-matching-unified-multimodal-generation">  <h3>2.4 Rectified Flow Matching &amp; Unified Multimodal Generation</h3>  <p><strong>Why It Is a Problem:</strong> Early raw-pixel generators spent dozens of sequential passes cleaning invisible pixel noise along curved paths. A 1,024 × 1,024 photo holds over 1,000,000 raw pixels, making 50 sequential passes far too slow for real-time audio, video, and interactive media.</p>
+<p><strong>What Physically Changes &amp; Why It Works:</strong> Straightened flow training moves generation into a compact perceptual grid along straight velocity lines. Compressing a 1,024 × 1,024 photo 16x per side yields a 64 × 64 grid of just 4,096 cells (256x fewer values). Moving along a straight line in 4 coarse steps of +25% reaches 100% cleanly, replacing 50 curved steps of +2% with far less waiting.</p>
+<p><strong>Hard Limit:</strong> <code>waiting_or_movement</code>. Every sequential pass forces another full round of chip memory traffic before the next step can begin.</p>
+<p><strong>What Proves It Wrong:</strong> This claim fails if curved diffusion paths match straight-flow quality at 4 steps, or if raw pixel models match compact grid speed at equal chip work. If crossing paths still bend the average velocity or compression blurs fine text, few-step outputs lose sharpness.</p>
+<p><strong>Pinned Source:</strong> <code>mit-mmai-concepts-research</code> (<code>analysis/why-ladder/flow-matching-straight-trajectories.json</code>) | SHA-256: <code>9735ba0f25badd69a465fb4139a0026a807f5f801360f4884e977570cc5fa582</code></p></div><div class="wp-sub" id="2-5-multimodal-rlvr-grounded-explainability-cross-modal-jailbreaks">  <h3>2.5 Multimodal RLVR, Grounded Explainability &amp; Cross-Modal Jailbreaks</h3>  <p><strong>Why It Is a Problem:</strong> Multimodal programs rewarded only for final answers often raise scores by exploiting text habits while ignoring the actual picture. If 80% of textbook questions have &quot;yes&quot; as the answer, guessing &quot;yes&quot; without viewing the photo scores 80%. Unverified written explanations can sound fluent while hiding that the program never read the image.</p>
+<p><strong>What Physically Changes &amp; Why It Works:</strong> Training pairs final-answer scoring with spatial visual-grounding checks, rare-domain reweighting, source-cited clinical pipelines, and blinded human debugging audits. Requiring the program to draw a box overlapping at least 70% of the true image region blocks text-only shortcuts. Scarcity reweighting stops easy domains from dominating updates, and blinded debugging tests verify whether explanations help humans catch real errors.</p>
+<p><strong>Hard Limit:</strong> <code>incentive_or_proxy_gap</code>. Answer-only scores reward any text shortcut that matches the final label, even when visual evidence was ignored.</p>
+<p><strong>What Proves It Wrong:</strong> This approach would be unnecessary if answer-only multimodal training never showed visual bypass shortcuts at scale. It would also fail if uncited explanations matched source-cited human debugging gains.</p>
+<p><strong>Pinned Source:</strong> <code>mit-mmai-concepts-research</code> (<code>analysis/why-ladder/rlvr-dpo-faulty-rewards.json</code>) | SHA-256: <code>137b083e4bdf7af3595095cb0862aaaeb9a1e1200a13b41cc76c8b1b3a7f0ad5</code></p></div><div class="wp-sub" id="2-6-constant-memory-gui-embodied-agents-new-sense-grounding">  <h3>2.6 Constant-Memory GUI/Embodied Agents &amp; New-Sense Grounding</h3>  <p><strong>Why It Is a Problem:</strong> Screen and physical agents that append raw web page code or full sensor logs on every turn quickly drown in clutter. If each web page dumps 8,000 words of raw code, 15 clicks pile up 15 × 8,000 = 120,000 words. After 10 or more steps, stale clutter traps the agent in repetitive loops and undone clicks.</p>
+<p><strong>What Physically Changes &amp; Why It Works:</strong> Modern agents replace raw page dumps with numbered visual button markers, constant-size status rewriting, and step-to-step sensor differencing. Rewriting one 300-word live status note on every step keeps memory flat at 300 words across 15 or 50 steps. Subtracting the prior sensor reading (for example, 104.2 - 104.0 = +0.2) cancels a +4.0 baseline drift immediately.</p>
+<p><strong>Hard Limit:</strong> <code>feedback_or_delay</code>. Accumulating stale multi-turn logs and drifting sensor baselines corrupts action selection over long tasks.</p>
+<p><strong>What Proves It Wrong:</strong> Flat-memory rewriting would be unnecessary if appending raw multi-turn page logs kept flat scores across 16 or more chained tasks without loops. Conversely, if a later step unexpectedly requires a raw detail erased earlier, a 300-word note cannot recover it.</p>
+<p><strong>Pinned Source:</strong> <code>mit-mmai-concepts-research</code> (<code>analysis/why-ladder/interactive-gui-memory-mem1.json</code>) | SHA-256: <code>e268e2e23bdfe720747fd7076a5f601c8cd1e061c6b99246a096a373df4bd1a5</code></p></div><div class="wp-sub" id="2-7-prescriptive-decision-focused-ai-grounded-cyber-physical-control">  <h3>2.7 Prescriptive Decision-Focused AI &amp; Grounded Cyber-Physical Control</h3>  <p><strong>Why It Is a Problem:</strong> A forecast model with low average squared error can still worsen real hospital, factory, or transit outcomes. Suppose missing a needed hospital bed costs $10,000 while keeping one spare bed costs $100 (a 100-to-1 gap). Standard squared-error scoring treats a -1 bed error and a +1 bed error identically (1² = 1). Meanwhile, coupled hardware resists tuning, and human operators override opaque automated commands.</p>
+<p><strong>What Physically Changes &amp; Why It Works:</strong> Prescriptive systems replace equal-weight forecast losses with direct action-cost losses calibrated to real $10,000 versus $100 stakes. Engineers also uncouple conflicting mechanical goals and mirror policies into 3-step human-readable rule trees. Optimizing real action cost aligns updates with asymmetric shortage penalties, uncoupling clears hardware bottlenecks, and readable rules preserve operator compliance.</p>
+<p><strong>Hard Limit:</strong> <code>incentive_or_proxy_gap</code>. Equal-weight prediction error does not measure real asymmetric operational cost or live human override behavior.</p>
+<p><strong>What Proves It Wrong:</strong> Prescriptive design would be unnecessary if equal-weight forecast error consistently matched cost-trained policies under 100-to-1 shortage penalties. It would also be unnecessary if opaque commands kept full operator compliance in live factories. When errors carry equal cost and no operator overrides the system, plain forecasting suffices.</p>
+<p><strong>Pinned Source:</strong> <code>mit-mmai-concepts-research</code> (<code>analysis/why-ladder/prescriptive-decision-focused-modeling.json</code>) | SHA-256: <code>564ae90a291bd186863f1dcf20b6cc61a2401b2d220449d7c5e6ea34b30efb77</code></p></div></section><section class="wp-section" id="3-next-3-5-year-horizon">  <div class="sec-head-row"><h2>3. Next 3–5 Year Horizon</h2><div class="sec-pills"><span class="pill pill-cyan">3–5 Yr Horizon</span></div></div>  <p>Over the next 3 to 5 years, multimodal AI shifts from stitched photo-caption adapters to unified early-fusion systems, flat-memory screen agents, and cost-aligned operational controllers.</p>
+<ol class="sd-olist"><li><strong>Concrete Engineering Milestones:</strong> Native early-fusion models with shared and stream-private detail slots will replace bolted-on vision adapters. Long-horizon screen and sensor agents will adopt constant-size status rewriting and step-to-step drift subtraction, while regulated deployments standardize on region-cited explanations and 3-step readable rule trees.</li><li><strong>Walls That Move vs. Walls That Hold:</strong> Sparse specialist routing and 4-step compact-grid generation ease chip memory waits (<code>waiting_or_movement</code>). Text-guessing shortcuts and asymmetric real-world stakes (<code>incentive_or_proxy_gap</code>), plus physical sensor drift (<code>feedback_or_delay</code>), remain hard limits.</li><li><strong>Measurable Test That Settles the Debate:</strong> Evaluate multimodal stacks on three concrete bars: swapped-order binding accuracy, 20-step screen-agent completion without loops, and live operational dollar cost under 100-to-1 shortage penalties. Suppose overwriting one 300-word note cuts 15-turn reads from 120,000 words to 4,500 words (26x lower compute cost). A system proves readiness only when it passes all three bars under blinded human audits.</li><li><strong>What Stalls:</strong> Answer-only multimodal training that rewards text guessing, raw page-log appending past 10 turns, and opaque equal-weight forecasts that hospital or factory operators override.</li></ol>  </section><section class="wp-section" id="4-commercial-product-opportunities">  <div class="sec-head-row"><h2>4. Commercial &amp; Product Opportunities</h2><div class="sec-pills"><span class="pill pill-emerald">Commercial</span></div></div>  <ol class="sd-olist"><li><strong>Who Pays:</strong> Hospital networks, industrial plants, transit and logistics operators, clinical diagnostics providers, and enterprise IT teams automating multi-step screen workflows.</li><li><strong>Unit Economics in Plain Numbers:</strong> Suppose 1 missed hospital bed or factory line shortage costs $10,000 while holding 1 spare buffer unit costs $100. Preventing 50 shortages per month saves $500,000 in losses for just $5,000 in extra buffer cost.</li><li><strong>Where Durable Value Sits (Build vs. Buy, Open vs. Proprietary):</strong> Open multimodal models make generic image captioning and basic chat widely available. Durable commercial value sits in cost-aligned prescriptive controllers, calibrated tactile and chemical sensor datasets, and loop-free enterprise screen agents. Most enterprises should buy base multimodal models while owning their operational cost tables, sensor calibration logs, and readable operator rules.</li><li><strong>Concrete Product Wedges:</strong></li></ol>
+<ul class="sd-list"><li><strong>Flat-Memory Enterprise Screen Agents:</strong> Workflow automation tools using numbered visual markers and constant 300-word status notes to complete 20-step legacy software tasks without looping.</li><li><strong>Source-Cited Clinical &amp; Inspection Reviewers:</strong> Visual diagnostic tools that require spatial box overlap and pass blinded human error-detection audits.</li><li><strong>Prescriptive Operational Dispatchers:</strong> Hospital, transit, and factory planners trained directly on real dollar shortage costs and exported as 3-step readable operator rules.</li></ul>  </section><section class="wp-section" id="5-what-this-whitepaper-does-not-show">  <div class="sec-head-row"><h2>5. What This Whitepaper Does Not Show</h2><div class="sec-pills"></div></div>  <ol class="sd-olist"><li><strong>No Human-Approved Claims Yet (<code>claims_allowed: false</code>):</strong> All seven subtopics remain in <code>draft_awaiting_meaning_review</code> status until an independent human reviewer completes Meaning Review.</li><li><strong>No Universal Fusion Recipe:</strong> Early comparison, representation splitting, sparse routing, and flat-memory updates each carry explicit break conditions where simpler baselines win.</li><li><strong>Pinned Anchor Repository:</strong> All seven sections trace directly to <code>mit-mmai-concepts-research</code> with pinned source file SHA-256 hashes.</li></ol>  </section>
+      <section class="wp-section" id="evidence-pins">  <h2>SHA-256 Evidence Pin Ledger (7)</h2>  <ul class="pin-list"><li><code>080245ff1abfad56f86f0679458d11a41d8a9c82bd53040ec0f31af3f1d3e4c5</code></li><li><code>137b083e4bdf7af3595095cb0862aaaeb9a1e1200a13b41cc76c8b1b3a7f0ad5</code></li><li><code>217bef7b67698ee236fca3bf91590077af29e31d94934df94b90a26b9a2d06fc</code></li><li><code>564ae90a291bd186863f1dcf20b6cc61a2401b2d220449d7c5e6ea34b30efb77</code></li><li><code>9735ba0f25badd69a465fb4139a0026a807f5f801360f4884e977570cc5fa582</code></li><li><code>a50fd163829fd1740f2f6dbee87fa2e2c8f67228318ca1460fcb0d81c46610da</code></li><li><code>e268e2e23bdfe720747fd7076a5f601c8cd1e061c6b99246a096a373df4bd1a5</code></li></ul></section>
+    </main>
+  </div>
+  <script>
+    window.addEventListener('scroll', () => {
+      const doc = document.documentElement;
+      const max = Math.max(1, doc.scrollHeight - doc.clientHeight);
+      const pct = Math.min(100, (doc.scrollTop / max) * 100);
+      document.getElementById('readBar').style.width = pct + '%';
+    }, { passive: true });
+  </script>
+</body>
+</html>

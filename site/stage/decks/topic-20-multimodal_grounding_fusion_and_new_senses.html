@@ -1,0 +1,337 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Multimodal Grounding, Fusion &amp; New-Sense Intelligence — Frontier Signal Atlas</title>
+  <meta name="description" content="Topic 20 — A Zero-Background, First-Principles Keynote" />
+  <meta property="og:type" content="article" />
+  <meta property="og:title" content="Multimodal Grounding, Fusion &amp; New-Sense Intelligence" />
+  <meta property="og:description" content="Topic 20 — A Zero-Background, First-Principles Keynote" />
+  <meta property="og:site_name" content="Frontier Signal Atlas" />
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:title" content="Multimodal Grounding, Fusion &amp; New-Sense Intelligence" />
+  <meta name="twitter:description" content="Topic 20 — A Zero-Background, First-Principles Keynote" />
+  <style>
+    :root {
+      --canvas: #0B1020;
+      --surface: #11182C;
+      --surface-alt: #162038;
+      --ink: #F8FAFC;
+      --muted: #94A3B8;
+      --cyan: #0EA5E9;
+      --emerald: #10B981;
+      --amber: #F59E0B;
+      --border: rgba(148, 163, 184, 0.22);
+    }
+    * { box-sizing: border-box; }
+    html, body {
+      margin: 0; padding: 0;
+      background: #060914;
+      color: var(--ink);
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Inter, Roboto, Helvetica, Arial, sans-serif;
+      height: 100%;
+    }
+    .deck-shell {
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      padding: 20px 24px 72px;
+      gap: 14px;
+    }
+    .stage-wrap {
+      width: min(1240px, 96vw);
+      aspect-ratio: 16 / 9;
+      position: relative;
+      border-radius: 14px;
+      overflow: hidden;
+      border: 1px solid var(--border);
+      box-shadow: 0 28px 64px rgba(0,0,0,0.55);
+      background: var(--canvas);
+    }
+    .slide {
+      display: none;
+      width: 100%;
+      height: 100%;
+      padding: 28px 44px 22px;
+      background: radial-gradient(circle at 88% 12%, rgba(14,165,233,0.14), transparent 45%), var(--canvas);
+      flex-direction: column;
+      justify-content: space-between;
+    }
+    .slide.active { display: flex; }
+    .slide.slide-cover {
+      background: radial-gradient(circle at 85% 20%, rgba(14,165,233,0.22), transparent 48%),
+                  radial-gradient(circle at 15% 85%, rgba(16,185,129,0.12), transparent 44%),
+                  var(--canvas);
+    }
+    .slide-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 12px;
+      padding-bottom: 12px;
+      border-bottom: 1px solid var(--border);
+    }
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      font-size: 11px;
+      font-weight: 700;
+      letter-spacing: 0.12em;
+      color: var(--cyan);
+      text-transform: uppercase;
+    }
+    .header-meta { display: flex; align-items: center; gap: 10px; }
+    .gate-badge {
+      font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+      font-size: 11px;
+      padding: 3px 9px;
+      border-radius: 999px;
+      background: rgba(245,158,11,0.14);
+      border: 1px solid rgba(245,158,11,0.45);
+      color: #FCD34D;
+    }
+    .slide-num {
+      font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+      font-size: 12px;
+      color: var(--muted);
+    }
+    .slide-body {
+      flex: 1;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      gap: 14px;
+      padding: 12px 0;
+      overflow: hidden;
+    }
+    .slide-title {
+      margin: 0;
+      font-size: clamp(24px, 2.8vw, 38px);
+      line-height: 1.15;
+      letter-spacing: -0.02em;
+      color: var(--ink);
+    }
+    .slide-cover .slide-title {
+      font-size: clamp(30px, 3.6vw, 48px);
+    }
+    .slide-subtitle {
+      margin: 0;
+      font-size: clamp(15px, 1.5vw, 20px);
+      color: var(--cyan);
+      font-weight: 500;
+    }
+    .slide-bullets {
+      margin: 4px 0 0;
+      padding-left: 22px;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+      font-size: clamp(14px, 1.35vw, 18px);
+      line-height: 1.48;
+      color: #E2E8F0;
+    }
+    .slide-bullets li strong { color: var(--ink); }
+    .slide-bullets code, table code {
+      font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+      font-size: 0.88em;
+      background: rgba(14,165,233,0.12);
+      border: 1px solid rgba(14,165,233,0.28);
+      padding: 1px 5px;
+      border-radius: 4px;
+      color: #7DD3FC;
+    }
+    .table-wrap { overflow-x: auto; }
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 13px;
+    }
+    th, td {
+      padding: 7px 10px;
+      border-bottom: 1px solid var(--border);
+      text-align: left;
+    }
+    th {
+      color: var(--cyan);
+      font-size: 11px;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      background: rgba(14,165,233,0.08);
+    }
+    .visual-cue {
+      margin-top: 6px;
+      padding: 10px 14px;
+      border-radius: 8px;
+      background: rgba(16,185,129,0.10);
+      border: 1px solid rgba(16,185,129,0.35);
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      font-size: 13px;
+      color: #D1FAE5;
+    }
+    .cue-tag {
+      font-family: ui-monospace, monospace;
+      font-size: 10px;
+      font-weight: 700;
+      letter-spacing: 0.08em;
+      padding: 2px 7px;
+      border-radius: 4px;
+      background: rgba(16,185,129,0.22);
+      color: #34D399;
+      white-space: nowrap;
+    }
+    .slide-footer {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+      font-size: 11px;
+      color: var(--muted);
+      padding-top: 10px;
+      border-top: 1px solid var(--border);
+    }
+    .pin-badge { color: var(--emerald); }
+    .progress-track {
+      position: fixed;
+      top: 0; left: 0; right: 0;
+      height: 3px;
+      background: rgba(148,163,184,0.16);
+      z-index: 30;
+    }
+    .progress-fill {
+      height: 100%;
+      background: linear-gradient(90deg, var(--cyan), var(--emerald));
+      width: 0%;
+      transition: width 0.2s ease;
+    }
+    .controls {
+      position: fixed;
+      bottom: 14px;
+      left: 50%;
+      transform: translateX(-50%);
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      background: rgba(11,16,32,0.92);
+      border: 1px solid var(--border);
+      padding: 8px 14px;
+      border-radius: 999px;
+      backdrop-filter: blur(8px);
+      z-index: 30;
+    }
+    .controls button {
+      background: var(--surface-alt);
+      color: var(--ink);
+      border: 1px solid var(--border);
+      border-radius: 999px;
+      padding: 6px 13px;
+      font-size: 12px;
+      font-weight: 600;
+      cursor: pointer;
+    }
+    .controls button:hover { border-color: var(--cyan); color: #7DD3FC; }
+    .notes-drawer {
+      width: min(1240px, 96vw);
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 14px 18px;
+      font-size: 13.5px;
+      line-height: 1.55;
+      color: #CBD5E1;
+      display: none;
+    }
+    .notes-drawer.open { display: block; }
+    .notes-label {
+      font-family: ui-monospace, monospace;
+      font-size: 10px;
+      text-transform: uppercase;
+      letter-spacing: 0.1em;
+      color: var(--cyan);
+      margin-bottom: 4px;
+      font-weight: 700;
+    }
+    @media print {
+      @page { size: 13.333in 7.5in; margin: 0; }
+      html, body { background: var(--canvas) !important; -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+      .progress-track, .controls, .notes-drawer { display: none !important; }
+      .deck-shell { padding: 0; display: block; }
+      .stage-wrap { width: 13.333in; height: auto; aspect-ratio: auto; border: none; border-radius: 0; box-shadow: none; overflow: visible; }
+      .slide {
+        display: flex !important;
+        width: 13.333in;
+        height: 7.5in;
+        page-break-after: always;
+        break-after: page;
+      }
+      .slide:last-child { page-break-after: auto; break-after: auto; }
+    }
+  </style>
+</head>
+<body>
+  <div class="progress-track"><div class="progress-fill" id="progressFill"></div></div>
+  <main class="deck-shell">
+    <div class="stage-wrap" id="stage" data-slug="topic-20-multimodal_grounding_fusion_and_new_senses">
+      <section class="slide slide-cover active" data-index="0" data-notes="Welcome to Topic 20. Today we trace what happens when AI programs combine text, images, touch, smell, screen clicks, and real operational decisions. Every explanation starts from zero background and pins its claims to real hashes.">  <header class="slide-header">    <div class="brand"><svg width="26" height="26" viewBox="0 0 28 28" fill="none" aria-hidden="true"><polygon points="14,2 25,8.5 25,19.5 14,26 3,19.5 3,8.5" stroke="#0EA5E9" stroke-width="1.6" fill="#0F172A"/><polygon points="14,6 21,10 14,14 7,10" fill="#0EA5E9" fill-opacity="0.35"/><polygon points="7,10 14,14 14,22 7,18" fill="#10B981" fill-opacity="0.28"/><polygon points="21,10 14,14 14,22 21,18" fill="#0EA5E9" fill-opacity="0.18"/></svg><span>FRONTIER SIGNAL ATLAS · STAGE EDITION</span></div>    <div class="header-meta">      <span class="gate-badge">claims_allowed: false · draft_awaiting_meaning_review</span>      <span class="slide-num">1 / 12</span>    </div>  </header>  <div class="slide-body">    <h1 class="slide-title">Multimodal Grounding, Fusion &amp; New-Sense Intelligence</h1>    <p class="slide-subtitle">Topic 20 — A Zero-Background, First-Principles Keynote</p>    <ul class="slide-bullets"><li><strong>7</strong> source-pinned frontier subtopics | <strong>4</strong> hard physical, information, and incentive walls</li><li>Anchored in <code>mit-mmai-concepts-research</code></li><li><strong>No analogies. No buzzwords. No unverified claims.</strong></li><li><strong>Review Gate:</strong> <code>claims_allowed: false</code> (<code>review_status: draft_awaiting_meaning_review</code>)</li></ul>          </div>  <footer class="slide-footer">    <span>Source: docs/stage/topic-20-multimodal_grounding_fusion_and_new_senses.md</span>    <span class="pin-badge">7 SHA-256 evidence pins</span>  </footer></section><section class="slide" data-index="1" data-notes="Combining senses sounds simple until you hit concrete limits. Fast streams drown out slow streams, short captions erase private photo details, and equal-weight forecast errors fail under uneven real costs. Let us examine all seven subtopics.">  <header class="slide-header">    <div class="brand"><svg width="26" height="26" viewBox="0 0 28 28" fill="none" aria-hidden="true"><polygon points="14,2 25,8.5 25,19.5 14,26 3,19.5 3,8.5" stroke="#0EA5E9" stroke-width="1.6" fill="#0F172A"/><polygon points="14,6 21,10 14,14 7,10" fill="#0EA5E9" fill-opacity="0.35"/><polygon points="7,10 14,14 14,22 7,18" fill="#10B981" fill-opacity="0.28"/><polygon points="21,10 14,14 14,22 21,18" fill="#0EA5E9" fill-opacity="0.18"/></svg><span>FRONTIER SIGNAL ATLAS · STAGE EDITION</span></div>    <div class="header-meta">      <span class="gate-badge">claims_allowed: false · draft_awaiting_meaning_review</span>      <span class="slide-num">2 / 12</span>    </div>  </header>  <div class="slide-body">    <h1 class="slide-title">Start From Zero: Combining Multiple Senses Without Blind Spots</h1>        <ul class="slide-bullets"><li>Real decisions rarely depend on text alone; they combine text, photos, audio, touch, and live sensor readings.</li><li>Scoring each stream separately and adding the numbers misses joint clues that only exist when both streams meet.</li><li>Mixing streams carelessly lets a 5x faster stream starve slower streams, or drops 98 of 100 fine photo details.</li><li>On live screens and in hospitals, growing logs, text-guessing shortcuts, and 100-to-1 error costs break lab demos.</li><li>Reliable systems pair early comparison, private detail slots, sparse specialist routing, flat memory, and cost-aligned training.</li></ul>          </div>  <footer class="slide-footer">    <span>Source: docs/stage/topic-20-multimodal_grounding_fusion_and_new_senses.md</span>    <span class="pin-badge">7 SHA-256 evidence pins</span>  </footer></section><section class="slide" data-index="2" data-notes="When every clue sits independently inside one stream, late score addition works at lower cost. When meaning flips only in the pair, early comparison is required alongside speed rebalancing so the fastest stream does not grab all updates.">  <header class="slide-header">    <div class="brand"><svg width="26" height="26" viewBox="0 0 28 28" fill="none" aria-hidden="true"><polygon points="14,2 25,8.5 25,19.5 14,26 3,19.5 3,8.5" stroke="#0EA5E9" stroke-width="1.6" fill="#0F172A"/><polygon points="14,6 21,10 14,14 7,10" fill="#0EA5E9" fill-opacity="0.35"/><polygon points="7,10 14,14 14,22 7,18" fill="#10B981" fill-opacity="0.28"/><polygon points="21,10 14,14 14,22 21,18" fill="#0EA5E9" fill-opacity="0.18"/></svg><span>FRONTIER SIGNAL ATLAS · STAGE EDITION</span></div>    <div class="header-meta">      <span class="gate-badge">claims_allowed: false · draft_awaiting_meaning_review</span>      <span class="slide-num">3 / 12</span>    </div>  </header>  <div class="slide-body">    <h1 class="slide-title">1. Catching Joint Clues Without Starving Slow Streams</h1>    <p class="slide-subtitle">Cross-Modal Interaction Decomposition &amp; Native Early Fusion</p>    <ul class="slide-bullets"><li><strong>Problem:</strong> Adding separate stream scores misses joint-only clues, while naive joint training lets fast streams starve slower ones.</li><li><strong>What Changes:</strong> Feed image patches and word pieces into shared early layers with interaction checks and stream-speed rebalancing.</li><li><strong>Concrete Math:</strong> A frown (-1) plus &quot;great job&quot; (+1) flips to sarcasm, yet separate score addition gives -1 + 1 = 0; throttling a 5x faster stream preserves slow updates.</li><li><strong>Why It Works:</strong> Early pairwise checks catch meaning flips that addition misses, while speed throttling keeps slower streams learning.</li><li><strong>Hard Limit:</strong> <code>information</code> (<code>inflecting</code>) — separate encoders discard joint-only evidence, and stream starvation drops combined quality below one stream.</li><li><strong>Disproof Test:</strong> Falsified if separate score addition matches early comparison on joint-logic tasks, or if joint training never trails one stream.</li><li><strong>Evidence Pin:</strong> <code>mit-mmai-concepts-research</code> · <code>sha256: 217bef7b67698ee236fca3bf91590077af29e31d94934df94b90a26b9a2d06fc</code></li></ul>        <div class="visual-cue"><span class="cue-tag">2.5D VISUAL CUE</span><span>2.5D Isometric Cutaway — Image Patches and Word Pieces Entering Shared Early Layers With Balanced Stream-Speed Gates.</span></div>  </div>  <footer class="slide-footer">    <span>Source: docs/stage/topic-20-multimodal_grounding_fusion_and_new_senses.md</span>    <span class="pin-badge">7 SHA-256 evidence pins</span>  </footer></section><section class="slide" data-index="3" data-notes="Shared matching only rewards facts written in both the photo and the short caption. Splitting shared and private slots keeps fine diagnostic details alive while hard swap tests enforce exact object-to-attribute binding.">  <header class="slide-header">    <div class="brand"><svg width="26" height="26" viewBox="0 0 28 28" fill="none" aria-hidden="true"><polygon points="14,2 25,8.5 25,19.5 14,26 3,19.5 3,8.5" stroke="#0EA5E9" stroke-width="1.6" fill="#0F172A"/><polygon points="14,6 21,10 14,14 7,10" fill="#0EA5E9" fill-opacity="0.35"/><polygon points="7,10 14,14 14,22 7,18" fill="#10B981" fill-opacity="0.28"/><polygon points="21,10 14,14 14,22 21,18" fill="#0EA5E9" fill-opacity="0.18"/></svg><span>FRONTIER SIGNAL ATLAS · STAGE EDITION</span></div>    <div class="header-meta">      <span class="gate-badge">claims_allowed: false · draft_awaiting_meaning_review</span>      <span class="slide-num">4 / 12</span>    </div>  </header>  <div class="slide-body">    <h1 class="slide-title">2. Keeping Fine Private Details &amp; Exact Word Order</h1>    <p class="slide-subtitle">Cross-Modal Alignment, Representation Fission &amp; Compositional Binding</p>    <ul class="slide-bullets"><li><strong>Problem:</strong> Matching photos to short captions discards fine photo-only details and lets programs treat word order as an unordered bag.</li><li><strong>What Changes:</strong> Split internal storage into shared and stream-private slots, and train against swapped-order test pairs.</li><li><strong>Concrete Math:</strong> A short caption shares 2 facts with a 100-detail photo, dropping 98 cues; splitting 50% shared and 50% private slots keeps single-stream cues alive.</li><li><strong>Why It Works:</strong> Private slots hold uncaptioned visual textures, while swapped pairs (&quot;red cube on blue ball&quot; vs. &quot;blue cube on red ball&quot;) enforce exact binding.</li><li><strong>Hard Limit:</strong> <code>information</code> (<code>bottlenecked</code>) — shared-only matching erases single-stream evidence and collapses relational word order.</li><li><strong>Disproof Test:</strong> Falsified if plain shared-view photo-text matchers close swapped-order gaps and keep unmentioned visual cues.</li><li><strong>Evidence Pin:</strong> <code>mit-mmai-concepts-research</code> · <code>sha256: 080245ff1abfad56f86f0679458d11a41d8a9c82bd53040ec0f31af3f1d3e4c5</code></li></ul>        <div class="visual-cue"><span class="cue-tag">2.5D VISUAL CUE</span><span>2.5D Isometric Cutaway — Image and Text Encoders Split Into One Shared Matching Slot Plus Two Private Detail Slots.</span></div>  </div>  <footer class="slide-footer">    <span>Source: docs/stage/topic-20-multimodal_grounding_fusion_and_new_senses.md</span>    <span class="pin-badge">7 SHA-256 evidence pins</span>  </footer></section><section class="slide" data-index="4" data-notes="Sparse shared routing lets one unified specialist pool handle shifting mixes of text, vision, and audio without reading all 80 billion weights per step. Small teams still use adapters until open native checkpoints become cheap to tune.">  <header class="slide-header">    <div class="brand"><svg width="26" height="26" viewBox="0 0 28 28" fill="none" aria-hidden="true"><polygon points="14,2 25,8.5 25,19.5 14,26 3,19.5 3,8.5" stroke="#0EA5E9" stroke-width="1.6" fill="#0F172A"/><polygon points="14,6 21,10 14,14 7,10" fill="#0EA5E9" fill-opacity="0.35"/><polygon points="7,10 14,14 14,22 7,18" fill="#10B981" fill-opacity="0.28"/><polygon points="21,10 14,14 14,22 21,18" fill="#0EA5E9" fill-opacity="0.18"/></svg><span>FRONTIER SIGNAL ATLAS · STAGE EDITION</span></div>    <div class="header-meta">      <span class="gate-badge">claims_allowed: false · draft_awaiting_meaning_review</span>      <span class="slide-num">5 / 12</span>    </div>  </header>  <div class="slide-body">    <h1 class="slide-title">3. Sparse Routing Across Mixed Input Streams</h1>    <p class="slide-subtitle">Native Multimodal Scaling, Modality-Agnostic MoE &amp; Optimization Rebalancing</p>    <ul class="slide-bullets"><li><strong>Problem:</strong> Dense multimodal layers move every stored weight for every input piece, while rigid per-sense silos leave unused capacity stranded.</li><li><strong>What Changes:</strong> Route image patches and word pieces into a shared pool of sparse specialist sub-networks with compact weights and adaptive masking.</li><li><strong>Concrete Math:</strong> Routing each input piece to 2 of 8 specialists (10 billion weights each) reads 20 billion weights instead of all 80 billion, cutting wire traffic 4x.</li><li><strong>Why It Works:</strong> Activating only 2 shared specialists per piece bounds wire traffic while letting any input mix share the same pool.</li><li><strong>Hard Limit:</strong> <code>waiting_or_movement</code> (<code>inflecting</code>) — dense all-weight scaling hits chip memory wire walls across long mixed streams.</li><li><strong>Disproof Test:</strong> Falsified if rigid single-sense silos beat unified shared specialists at equal active math, or if dense serving matches sparse speed.</li><li><strong>Evidence Pin:</strong> <code>mit-mmai-concepts-research</code> · <code>sha256: a50fd163829fd1740f2f6dbee87fa2e2c8f67228318ca1460fcb0d81c46610da</code></li></ul>        <div class="visual-cue"><span class="cue-tag">2.5D VISUAL CUE</span><span>2.5D Isometric Cutaway — Mixed Image Patches and Word Pieces Routed Dynamically Into 2 of 8 Shared Specialist Blocks.</span></div>  </div>  <footer class="slide-footer">    <span>Source: docs/stage/topic-20-multimodal_grounding_fusion_and_new_senses.md</span>    <span class="pin-badge">7 SHA-256 evidence pins</span>  </footer></section><section class="slide" data-index="5" data-notes="Straight velocity paths in compact grids cut sequential waiting steps sharply. If crossing training paths still bend the average velocity or the compressor blurs small text, few-step outputs still lose sharpness.">  <header class="slide-header">    <div class="brand"><svg width="26" height="26" viewBox="0 0 28 28" fill="none" aria-hidden="true"><polygon points="14,2 25,8.5 25,19.5 14,26 3,19.5 3,8.5" stroke="#0EA5E9" stroke-width="1.6" fill="#0F172A"/><polygon points="14,6 21,10 14,14 7,10" fill="#0EA5E9" fill-opacity="0.35"/><polygon points="7,10 14,14 14,22 7,18" fill="#10B981" fill-opacity="0.28"/><polygon points="21,10 14,14 14,22 21,18" fill="#0EA5E9" fill-opacity="0.18"/></svg><span>FRONTIER SIGNAL ATLAS · STAGE EDITION</span></div>    <div class="header-meta">      <span class="gate-badge">claims_allowed: false · draft_awaiting_meaning_review</span>      <span class="slide-num">6 / 12</span>    </div>  </header>  <div class="slide-body">    <h1 class="slide-title">4. Few-Step Generation Across Vision, Sound &amp; Motion</h1>    <p class="slide-subtitle">Rectified Flow Matching &amp; Unified Multimodal Generation</p>    <ul class="slide-bullets"><li><strong>Problem:</strong> Curved raw-pixel generators require dozens of sequential passes, making interactive audio, video, and image generation too slow.</li><li><strong>What Changes:</strong> Run straight velocity paths inside a compact perceptual grid with global iterative refinement instead of raw pixel curves.</li><li><strong>Concrete Math:</strong> A 1,024 × 1,024 photo holds over 1,000,000 pixels, while a 16x compressed grid holds 4,096 cells (256x smaller). Four straight +25% steps replace 50 curved +2% steps.</li><li><strong>Why It Works:</strong> Compact grids drop invisible pixel noise, and straight velocity lines keep big steps accurate in far fewer passes.</li><li><strong>Hard Limit:</strong> <code>waiting_or_movement</code> (<code>deploying</code>) — every sequential generation step multiplies total memory reads and waiting time.</li><li><strong>Disproof Test:</strong> Falsified if curved diffusion matches straight paths at 4 steps, or if raw pixel models match compact grid speed at equal chip work.</li><li><strong>Evidence Pin:</strong> <code>mit-mmai-concepts-research</code> · <code>sha256: 9735ba0f25badd69a465fb4139a0026a807f5f801360f4884e977570cc5fa582</code></li></ul>        <div class="visual-cue"><span class="cue-tag">2.5D VISUAL CUE</span><span>2.5D Isometric Cutaway — Compact 4,096-Cell Grid Advancing Along a Four-Step Straight Velocity Field Into Sharp Output.</span></div>  </div>  <footer class="slide-footer">    <span>Source: docs/stage/topic-20-multimodal_grounding_fusion_and_new_senses.md</span>    <span class="pin-badge">7 SHA-256 evidence pins</span>  </footer></section><section class="slide" data-index="6" data-notes="Rewarding only final answers lets policies exploit text habits while ignoring the picture. Explicit region overlap rewards, source citations, and blinded human debugging audits close that proxy gap.">  <header class="slide-header">    <div class="brand"><svg width="26" height="26" viewBox="0 0 28 28" fill="none" aria-hidden="true"><polygon points="14,2 25,8.5 25,19.5 14,26 3,19.5 3,8.5" stroke="#0EA5E9" stroke-width="1.6" fill="#0F172A"/><polygon points="14,6 21,10 14,14 7,10" fill="#0EA5E9" fill-opacity="0.35"/><polygon points="7,10 14,14 14,22 7,18" fill="#10B981" fill-opacity="0.28"/><polygon points="21,10 14,14 14,22 21,18" fill="#0EA5E9" fill-opacity="0.18"/></svg><span>FRONTIER SIGNAL ATLAS · STAGE EDITION</span></div>    <div class="header-meta">      <span class="gate-badge">claims_allowed: false · draft_awaiting_meaning_review</span>      <span class="slide-num">7 / 12</span>    </div>  </header>  <div class="slide-body">    <h1 class="slide-title">5. Stopping Visual Shortcuts &amp; Unfaithful Explanations</h1>    <p class="slide-subtitle">Multimodal RLVR, Grounded Explainability &amp; Cross-Modal Jailbreaks</p>    <ul class="slide-bullets"><li><strong>Problem:</strong> Rewarding only final answers lets multimodal programs guess from text habits, skip the photo, and write unfaithful explanations.</li><li><strong>What Changes:</strong> Add image-region overlap rewards, rare-domain reweighting, source-cited clinical pipelines, and blinded human debugging tests.</li><li><strong>Concrete Math:</strong> If 80% of questions answer &quot;yes&quot;, guessing &quot;yes&quot; without viewing the photo scores 80%; requiring 70% box overlap on the true region blocks that shortcut.</li><li><strong>Why It Works:</strong> Spatial overlap checks block text-only guessing, and blinded human debugging tests verify whether explanations actually expose errors.</li><li><strong>Hard Limit:</strong> <code>incentive_or_proxy_gap</code> (<code>inflecting</code>) — final-answer scores reward format tricks and text guesses instead of faithful photo reading.</li><li><strong>Disproof Test:</strong> Falsified if answer-only training never bypasses visual evidence and uncited explanations match source-cited debugging gains.</li><li><strong>Evidence Pin:</strong> <code>mit-mmai-concepts-research</code> · <code>sha256: 137b083e4bdf7af3595095cb0862aaaeb9a1e1200a13b41cc76c8b1b3a7f0ad5</code></li></ul>        <div class="visual-cue"><span class="cue-tag">2.5D VISUAL CUE</span><span>2.5D Isometric Cutaway — Written Explanation Linked to Highlighted Image Box and Checked by an Independent Source Citation Gate.</span></div>  </div>  <footer class="slide-footer">    <span>Source: docs/stage/topic-20-multimodal_grounding_fusion_and_new_senses.md</span>    <span class="pin-badge">7 SHA-256 evidence pins</span>  </footer></section><section class="slide" data-index="7" data-notes="Short scripted demos hide log bloat. Over 16 or more live turns, raw page logs drown out the current goal. Overwriting one fixed-size note keeps memory flat, though erased raw details cannot be recovered later.">  <header class="slide-header">    <div class="brand"><svg width="26" height="26" viewBox="0 0 28 28" fill="none" aria-hidden="true"><polygon points="14,2 25,8.5 25,19.5 14,26 3,19.5 3,8.5" stroke="#0EA5E9" stroke-width="1.6" fill="#0F172A"/><polygon points="14,6 21,10 14,14 7,10" fill="#0EA5E9" fill-opacity="0.35"/><polygon points="7,10 14,14 14,22 7,18" fill="#10B981" fill-opacity="0.28"/><polygon points="21,10 14,14 14,22 21,18" fill="#0EA5E9" fill-opacity="0.18"/></svg><span>FRONTIER SIGNAL ATLAS · STAGE EDITION</span></div>    <div class="header-meta">      <span class="gate-badge">claims_allowed: false · draft_awaiting_meaning_review</span>      <span class="slide-num">8 / 12</span>    </div>  </header>  <div class="slide-body">    <h1 class="slide-title">6. Flat Memory for Long-Horizon Screen &amp; Sensor Agents</h1>    <p class="slide-subtitle">Constant-Memory GUI/Embodied Agents &amp; New-Sense Grounding</p>    <ul class="slide-bullets"><li><strong>Problem:</strong> Appending raw page code and sensor logs on every turn buries active facts after 10 steps and traps agents in loops.</li><li><strong>What Changes:</strong> Place numbered visual boxes on clickable buttons, rewrite one fixed-size status note each step, and subtract prior sensor readings.</li><li><strong>Concrete Math:</strong> Appending 8,000 words per page piles up 120,000 words in 15 clicks. One 300-word rewritten note stays flat, and 104.2 - 104.0 = +0.2 cancels +4.0 drift.</li><li><strong>Why It Works:</strong> Visual numbers cut raw page clutter, overwriting old turns keeps memory constant, and step differencing removes slow drift.</li><li><strong>Hard Limit:</strong> <code>feedback_or_delay</code> (<code>emerging</code>) — unbounded log growth and sensor drift push multi-step agents into repeated action loops.</li><li><strong>Disproof Test:</strong> Falsified if appending full raw page code and logs keeps flat scores and memory across 16+ chained tasks without loops.</li><li><strong>Evidence Pin:</strong> <code>mit-mmai-concepts-research</code> · <code>sha256: e268e2e23bdfe720747fd7076a5f601c8cd1e061c6b99246a096a373df4bd1a5</code></li></ul>        <div class="visual-cue"><span class="cue-tag">2.5D VISUAL CUE</span><span>2.5D Isometric Cutaway — Numbered Screen Markers Feeding One Fixed 300-Word Status Note Instead of a Growing 120,000-Word Stack.</span></div>  </div>  <footer class="slide-footer">    <span>Source: docs/stage/topic-20-multimodal_grounding_fusion_and_new_senses.md</span>    <span class="pin-badge">7 SHA-256 evidence pins</span>  </footer></section><section class="slide" data-index="8" data-notes="Accurate forecasts still fail in hospitals, factories, and transit loops when shortages cost 100 times more than buffers, or when operators override opaque commands. Training directly on real action cost and readable rules closes the gap.">  <header class="slide-header">    <div class="brand"><svg width="26" height="26" viewBox="0 0 28 28" fill="none" aria-hidden="true"><polygon points="14,2 25,8.5 25,19.5 14,26 3,19.5 3,8.5" stroke="#0EA5E9" stroke-width="1.6" fill="#0F172A"/><polygon points="14,6 21,10 14,14 7,10" fill="#0EA5E9" fill-opacity="0.35"/><polygon points="7,10 14,14 14,22 7,18" fill="#10B981" fill-opacity="0.28"/><polygon points="21,10 14,14 14,22 21,18" fill="#0EA5E9" fill-opacity="0.18"/></svg><span>FRONTIER SIGNAL ATLAS · STAGE EDITION</span></div>    <div class="header-meta">      <span class="gate-badge">claims_allowed: false · draft_awaiting_meaning_review</span>      <span class="slide-num">9 / 12</span>    </div>  </header>  <div class="slide-body">    <h1 class="slide-title">7. Training Directly on Real Operational Cost</h1>    <p class="slide-subtitle">Prescriptive Decision-Focused AI &amp; Grounded Cyber-Physical Control</p>    <ul class="slide-bullets"><li><strong>Problem:</strong> Equal-weight forecast models treat costly shortages and cheap buffers identically, failing once opaque commands meet human operators.</li><li><strong>What Changes:</strong> Train directly on real action costs, mirror policies into short readable rule trees, and uncouple conflicting hardware goals.</li><li><strong>Concrete Math:</strong> Missing a hospital bed costs $10,000 while keeping one spare bed costs $100 (100-to-1); squared error scores -1 and +1 identically (1² = 1).</li><li><strong>Why It Works:</strong> Cost-aligned scoring matches uneven real penalties, uncoupling clears hardware bottlenecks, and 3-step readable rules earn operator trust.</li><li><strong>Hard Limit:</strong> <code>incentive_or_proxy_gap</code> (<code>deploying</code>) — minimizing symmetric forecast error does not minimize uneven operational cost or operator overrides.</li><li><strong>Disproof Test:</strong> Falsified if symmetric squared-error forecasts match cost-trained policies under 100-to-1 shortage penalties and opaque commands keep full operator compliance.</li><li><strong>Evidence Pin:</strong> <code>mit-mmai-concepts-research</code> · <code>sha256: 564ae90a291bd186863f1dcf20b6cc61a2401b2d220449d7c5e6ea34b30efb77</code></li></ul>        <div class="visual-cue"><span class="cue-tag">2.5D VISUAL CUE</span><span>2.5D Isometric Cutaway — Asymmetric $10,000 vs. $100 Cost Loss Feeding a 3-Step Readable Rule Tree Checked by a Human Operator.</span></div>  </div>  <footer class="slide-footer">    <span>Source: docs/stage/topic-20-multimodal_grounding_fusion_and_new_senses.md</span>    <span class="pin-badge">7 SHA-256 evidence pins</span>  </footer></section><section class="slide" data-index="9" data-notes="Over the next three to five years, multimodal systems move past stitched adapters and short scripted demos. The real winners keep memory flat across twenty live steps, prove visual grounding through region overlap checks, and optimize real dollar costs that operators trust.">  <header class="slide-header">    <div class="brand"><svg width="26" height="26" viewBox="0 0 28 28" fill="none" aria-hidden="true"><polygon points="14,2 25,8.5 25,19.5 14,26 3,19.5 3,8.5" stroke="#0EA5E9" stroke-width="1.6" fill="#0F172A"/><polygon points="14,6 21,10 14,14 7,10" fill="#0EA5E9" fill-opacity="0.35"/><polygon points="7,10 14,14 14,22 7,18" fill="#10B981" fill-opacity="0.28"/><polygon points="21,10 14,14 14,22 21,18" fill="#0EA5E9" fill-opacity="0.18"/></svg><span>FRONTIER SIGNAL ATLAS · STAGE EDITION</span></div>    <div class="header-meta">      <span class="gate-badge">claims_allowed: false · draft_awaiting_meaning_review</span>      <span class="slide-num">10 / 12</span>    </div>  </header>  <div class="slide-body">    <h1 class="slide-title">Next 3–5 Year Horizon: Where the Field Is Headed</h1>        <ul class="slide-bullets"><li><strong>Milestones:</strong> Native early-comparison models with shared and private detail slots replace stitched adapters, while constant-size memory rewriting becomes default in screen and sensor agents.</li><li><strong>Walls That Move Next:</strong> Sparse specialist routing and 4-step compact-grid generation ease wire waits (<code>waiting_or_movement</code>), while uneven operational stakes (<code>incentive_or_proxy_gap</code>) and sensor drift (<code>feedback_or_delay</code>) stay binding.</li><li><strong>Concrete Math:</strong> Suppose flat 300-word note rewriting cuts 15-turn screen-agent reads from 120,000 words to 4,500 words, shrinking per-task compute cost by 26x.</li><li><strong>What Settles the Debate:</strong> Measure swapped-order binding accuracy, 20-step screen-agent completion without loops, and live dollar cost under 100-to-1 shortage penalties.</li><li><strong>What Stalls:</strong> Text-only shortcuts trained on answer-only scores, raw screen-log appending past 10 turns, and opaque equal-weight forecasts overridden by live operators.</li></ul>        <div class="visual-cue"><span class="cue-tag">2.5D VISUAL CUE</span><span>2.5D Isometric Cutaway — Constant 300-Word Screen Agent Running 20 Loop-Free Steps With Cost-Aligned 3-Step Operator Rules.</span></div>  </div>  <footer class="slide-footer">    <span>Source: docs/stage/topic-20-multimodal_grounding_fusion_and_new_senses.md</span>    <span class="pin-badge">7 SHA-256 evidence pins</span>  </footer></section><section class="slide" data-index="10" data-notes="General multimodal chat is rapidly becoming an open commodity. Durable commercial value sits where uneven real-world costs live: source-cited clinical tools, calibrated sensor pipelines, flat-memory workflow agents, and readable prescriptive dispatch rules.">  <header class="slide-header">    <div class="brand"><svg width="26" height="26" viewBox="0 0 28 28" fill="none" aria-hidden="true"><polygon points="14,2 25,8.5 25,19.5 14,26 3,19.5 3,8.5" stroke="#0EA5E9" stroke-width="1.6" fill="#0F172A"/><polygon points="14,6 21,10 14,14 7,10" fill="#0EA5E9" fill-opacity="0.35"/><polygon points="7,10 14,14 14,22 7,18" fill="#10B981" fill-opacity="0.28"/><polygon points="21,10 14,14 14,22 21,18" fill="#0EA5E9" fill-opacity="0.18"/></svg><span>FRONTIER SIGNAL ATLAS · STAGE EDITION</span></div>    <div class="header-meta">      <span class="gate-badge">claims_allowed: false · draft_awaiting_meaning_review</span>      <span class="slide-num">11 / 12</span>    </div>  </header>  <div class="slide-body">    <h1 class="slide-title">Commercial &amp; Product Opportunities</h1>        <ul class="slide-bullets"><li><strong>Who Pays:</strong> Hospitals, factory operators, transit agencies, enterprise IT automation buyers, and retail or industrial inspection teams combining text, vision, and live sensors.</li><li><strong>Plain Unit Economics:</strong> Suppose 1 missed hospital bed or factory outage costs $10,000 while 1 spare buffer costs $100. Cutting 50 monthly misses saves $500,000 for $5,000 in buffers.</li><li><strong>Where Durable Value Sits:</strong> Open multimodal models make basic image-and-text chat cheap. Durable value sits in cost-aligned prescriptive control, calibrated new-sense hardware datasets, and flat-memory screen automation.</li><li><strong>Build vs. Buy:</strong> Most teams should buy base multimodal and sparse-routed models, while building private operational cost functions, sensor calibration logs, and readable operator rules.</li><li><strong>Concrete Product Wedges:</strong> Flat-memory enterprise screen agents, source-cited clinical imaging reviewers, and cost-aligned hospital and factory dispatch tools with 3-step readable rules.</li></ul>        <div class="visual-cue"><span class="cue-tag">2.5D VISUAL CUE</span><span>2.5D Isometric Cutaway — Hospital and Factory Dispatch Console Saving $500,000 Monthly via Cost-Aligned 3-Step Readable Rules.</span></div>  </div>  <footer class="slide-footer">    <span>Source: docs/stage/topic-20-multimodal_grounding_fusion_and_new_senses.md</span>    <span class="pin-badge">7 SHA-256 evidence pins</span>  </footer></section><section class="slide" data-index="11" data-notes="Multimodal grounding spans theory, silicon, sensors, and human operators. All seven subtopics are source-pinned and validated for clarity, while independent human review and live site validation remain required before production claims. Thank you.">  <header class="slide-header">    <div class="brand"><svg width="26" height="26" viewBox="0 0 28 28" fill="none" aria-hidden="true"><polygon points="14,2 25,8.5 25,19.5 14,26 3,19.5 3,8.5" stroke="#0EA5E9" stroke-width="1.6" fill="#0F172A"/><polygon points="14,6 21,10 14,14 7,10" fill="#0EA5E9" fill-opacity="0.35"/><polygon points="7,10 14,14 14,22 7,18" fill="#10B981" fill-opacity="0.28"/><polygon points="21,10 14,14 14,22 21,18" fill="#0EA5E9" fill-opacity="0.18"/></svg><span>FRONTIER SIGNAL ATLAS · STAGE EDITION</span></div>    <div class="header-meta">      <span class="gate-badge">claims_allowed: false · draft_awaiting_meaning_review</span>      <span class="slide-num">12 / 12</span>    </div>  </header>  <div class="slide-body">    <h1 class="slide-title">What This Keynote Does Not Show</h1>        <ul class="slide-bullets"><li><strong>No Human-Approved Production Claims (<code>claims_allowed: false</code>):</strong> All seven subtopics remain <code>draft_awaiting_meaning_review</code> until human review completes.</li><li><strong>No Unaudited Clinical or Industrial Deployment:</strong> Medical, manufacturing, and transit deployments require local validation, sensor calibration, and operator compliance testing.</li><li><strong>No Unpinned Numbers:</strong> Every claim traces to real anchor repositories in Frontier Signal Atlas:</li><li><code>mit-mmai-concepts-research</code></li></ul>          </div>  <footer class="slide-footer">    <span>Source: docs/stage/topic-20-multimodal_grounding_fusion_and_new_senses.md</span>    <span class="pin-badge">7 SHA-256 evidence pins</span>  </footer></section>
+    </div>
+    <aside class="notes-drawer" id="notesDrawer" aria-live="polite">
+      <div class="notes-label">Speaker Notes</div>
+      <div id="notesText"></div>
+    </aside>
+  </main>
+  <nav class="controls" aria-label="Slide navigation">
+    <button type="button" id="prevBtn">← Prev</button>
+    <span id="counter" style="font-family:ui-monospace,monospace;font-size:12px;color:#94A3B8;padding:0 6px;">1 / 12</span>
+    <button type="button" id="nextBtn">Next →</button>
+    <button type="button" id="notesBtn">Notes (N)</button>
+    <button type="button" onclick="window.print()">Print 16:9 PDF</button>
+  </nav>
+  <script>
+    (function() {
+      const slides = Array.from(document.querySelectorAll('.slide'));
+      const counter = document.getElementById('counter');
+      const fill = document.getElementById('progressFill');
+      const notesDrawer = document.getElementById('notesDrawer');
+      const notesText = document.getElementById('notesText');
+      let idx = 0;
+      let touchStartX = null;
+
+      function show(nextIdx) {
+        idx = Math.max(0, Math.min(slides.length - 1, nextIdx));
+        slides.forEach((s, i) => s.classList.toggle('active', i === idx));
+        counter.textContent = (idx + 1) + ' / ' + slides.length;
+        fill.style.width = (((idx + 1) / Math.max(1, slides.length)) * 100) + '%';
+        notesText.textContent = slides[idx]?.getAttribute('data-notes') || '';
+      }
+
+      document.getElementById('prevBtn').addEventListener('click', () => show(idx - 1));
+      document.getElementById('nextBtn').addEventListener('click', () => show(idx + 1));
+      document.getElementById('notesBtn').addEventListener('click', () => notesDrawer.classList.toggle('open'));
+
+      document.addEventListener('keydown', (e) => {
+        if (e.key === 'ArrowRight' || e.key === ' ') { e.preventDefault(); show(idx + 1); }
+        else if (e.key === 'ArrowLeft') { e.preventDefault(); show(idx - 1); }
+        else if (e.key === 'Home') { e.preventDefault(); show(0); }
+        else if (e.key === 'End') { e.preventDefault(); show(slides.length - 1); }
+        else if (e.key.toLowerCase() === 'n') { notesDrawer.classList.toggle('open'); }
+      });
+
+      const stage = document.getElementById('stage');
+      stage.addEventListener('touchstart', (e) => { touchStartX = e.changedTouches[0].clientX; }, { passive: true });
+      stage.addEventListener('touchend', (e) => {
+        if (touchStartX === null) return;
+        const dx = e.changedTouches[0].clientX - touchStartX;
+        if (Math.abs(dx) > 40) show(dx < 0 ? idx + 1 : idx - 1);
+        touchStartX = null;
+      }, { passive: true });
+
+      show(0);
+    })();
+  </script>
+</body>
+</html>

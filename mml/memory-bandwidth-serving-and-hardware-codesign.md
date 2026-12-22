@@ -1,17 +1,17 @@
 # Why Moving Data Costs More Time Than Doing the Math on Modern Chips
 
-> **Status:** `draft_awaiting_meaning_review` · `claims_allowed: false` · **Everyday words:** kitchen, shelf, trip, batch, wait
+> **Status:** `draft_awaiting_meaning_review` · `claims_allowed: false` · **Everyday words:** wires, memory, trip, batch, wait
 
 ## Layer 1 — Everyday Puzzle & Plain Answer
 **Puzzle:** Why do fast computer chips spend most of their time waiting when writing one word at a time?
 
-Doing math inside a chip is fast, while hauling stored numbers off a distant shelf is slow. When a chip writes one word at a time, it spends almost every beat waiting on the shelf trip instead of doing math. Splitting reading from writing and grouping work into a batch cuts wasted waiting.
+Doing math inside a chip is fast, while hauling stored numbers over wires from main memory is slow. When a chip writes one word at a time, it spends almost every beat waiting on that memory trip instead of doing math. Splitting reading from writing and grouping work into a batch cuts wasted waiting.
 
 ## 5-Rung Why-Ladder (Fundamental Limit: `waiting_or_movement`)
 1. **What changed:** Modern serving stacks fuse memory-bound kernels, compress weights to low bit-widths, separate prompt reading from word-by-word writing, and reuse shared prefix caches.
 2. **Why it helps:** Fusing operations keeps intermediate values in fast on-chip memory, and sharing prefix caches eliminates repeated reads of the same long prompt across parallel workers.
 3. **Why that matters:** It relieves the waiting_or_movement wall where off-chip memory traffic dictates wall-clock latency long before compute units saturate.
-4. **Simple picture:** A chef who walks to a basement freezer for one pea at a time wastes the whole shift walking, even if chopping takes a fraction of a second.
+4. **Simple picture:** Hauling billions of stored numbers across wires from main chip memory takes far longer than multiplying them inside the processor, leaving fast math circuits idle on single-word replies.
 5. **What would disprove it:** If doubling arithmetic speed while holding memory bandwidth fixed cuts single-user token latency by nearly half, memory movement is not the bottleneck.
 
 ## Layer 2 — Familiar Example, Break Point & Transfer Check

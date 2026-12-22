@@ -1,0 +1,213 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Autonomous Software Factories, Operations &amp; Economics — Frontier Signal Atlas Whitepaper</title>
+  <meta name="description" content="A Zero-Background, First-Principles Executive Whitepaper (Stage Edition)" />
+  <meta property="og:type" content="article" />
+  <meta property="og:title" content="Autonomous Software Factories, Operations &amp; Economics" />
+  <meta property="og:description" content="A Zero-Background, First-Principles Executive Whitepaper (Stage Edition)" />
+  <meta property="og:site_name" content="Frontier Signal Atlas" />
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:title" content="Autonomous Software Factories, Operations &amp; Economics" />
+  <meta name="twitter:description" content="A Zero-Background, First-Principles Executive Whitepaper (Stage Edition)" />
+  <style>
+    :root {
+      --canvas: #0B1020;
+      --surface: #11182C;
+      --ink: #F8FAFC;
+      --body-ink: #E2E8F0;
+      --muted: #94A3B8;
+      --cyan: #0EA5E9;
+      --emerald: #10B981;
+      --amber: #F59E0B;
+      --border: rgba(148,163,184,0.22);
+    }
+    * { box-sizing: border-box; }
+    html { scroll-behavior: smooth; }
+    body {
+      margin: 0;
+      background: var(--canvas);
+      color: var(--body-ink);
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Inter, Roboto, Helvetica, Arial, sans-serif;
+      line-height: 1.68;
+    }
+    .read-progress {
+      position: fixed; top: 0; left: 0; right: 0; height: 3px;
+      background: rgba(148,163,184,0.16); z-index: 40;
+    }
+    .read-progress-bar {
+      height: 100%; width: 0%;
+      background: linear-gradient(90deg, var(--cyan), var(--emerald));
+    }
+    .hero {
+      border-bottom: 1px solid var(--border);
+      background: radial-gradient(circle at 86% 18%, rgba(14,165,233,0.18), transparent 45%), var(--surface);
+      padding: 40px 24px 32px;
+    }
+    .hero-inner { max-width: 1120px; margin: 0 auto; }
+    .brand-row {
+      display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: 12px;
+      margin-bottom: 18px;
+    }
+    .brand {
+      display: flex; align-items: center; gap: 10px;
+      font-size: 11px; font-weight: 700; letter-spacing: 0.12em; color: var(--cyan); text-transform: uppercase;
+    }
+    .hero-actions { display: flex; gap: 8px; flex-wrap: wrap; align-items: center; }
+    .gate-badge {
+      font-family: ui-monospace, monospace; font-size: 11px; padding: 4px 10px; border-radius: 999px;
+      background: rgba(245,158,11,0.14); border: 1px solid rgba(245,158,11,0.45); color: #FCD34D;
+    }
+    .print-btn {
+      background: var(--cyan); color: #04131E; border: none; border-radius: 8px;
+      padding: 6px 13px; font-size: 12px; font-weight: 700; cursor: pointer;
+    }
+    .hero h1 {
+      margin: 0 0 8px; font-size: clamp(28px, 3.6vw, 44px); line-height: 1.12; color: var(--ink);
+      letter-spacing: -0.02em;
+    }
+    .hero-sub { margin: 0 0 14px; font-size: 17px; color: #BAE6FD; }
+    .hero-meta {
+      display: flex; flex-wrap: wrap; gap: 16px;
+      font-family: ui-monospace, monospace; font-size: 12px; color: var(--muted);
+    }
+    .layout {
+      max-width: 1120px; margin: 0 auto; padding: 32px 24px 72px;
+      display: grid; grid-template-columns: 240px minmax(0, 1fr); gap: 36px; align-items: start;
+    }
+    .toc {
+      position: sticky; top: 24px;
+      background: var(--surface); border: 1px solid var(--border); border-radius: 12px; padding: 16px;
+    }
+    .toc-title {
+      font-size: 11px; text-transform: uppercase; letter-spacing: 0.1em; color: var(--cyan);
+      font-weight: 700; margin: 0 0 10px;
+    }
+    .toc ul { list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; gap: 8px; }
+    .toc a { color: var(--muted); text-decoration: none; font-size: 13px; line-height: 1.35; display: block; }
+    .toc a:hover { color: var(--ink); }
+    .content { min-width: 0; display: flex; flex-direction: column; gap: 28px; }
+    .wp-section {
+      background: var(--surface); border: 1px solid var(--border); border-radius: 12px; padding: 24px 28px;
+    }
+    .sec-head-row {
+      display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 10px;
+      border-bottom: 1px solid var(--border); padding-bottom: 10px; margin-bottom: 14px;
+    }
+    .wp-section h2 { margin: 0; font-size: 22px; color: var(--ink); }
+    .wp-sub { margin-top: 18px; padding-top: 14px; border-top: 1px dashed var(--border); }
+    .wp-sub h3 { margin: 0 0 10px; font-size: 17px; color: #7DD3FC; }
+    .sec-pills { display: flex; gap: 6px; }
+    .pill {
+      font-size: 11px; font-weight: 700; padding: 2px 8px; border-radius: 999px;
+      font-family: ui-monospace, monospace;
+    }
+    .pill-cyan { background: rgba(14,165,233,0.16); color: #7DD3FC; border: 1px solid rgba(14,165,233,0.4); }
+    .pill-emerald { background: rgba(16,185,129,0.16); color: #6EE7B7; border: 1px solid rgba(16,185,129,0.4); }
+    .sd-list, .sd-olist { padding-left: 22px; margin: 10px 0; }
+    .sd-list li, .sd-olist li { margin-bottom: 8px; }
+    .sd-quote {
+      margin: 12px 0; padding: 12px 16px; border-left: 3px solid var(--cyan);
+      background: rgba(14,165,233,0.08); border-radius: 0 8px 8px 0;
+    }
+    .sd-table-wrap { overflow-x: auto; margin: 14px 0; }
+    .sd-table { width: 100%; border-collapse: collapse; font-size: 14px; }
+    .sd-table th, .sd-table td { padding: 8px 10px; border-bottom: 1px solid var(--border); text-align: left; }
+    .sd-table th { color: var(--cyan); font-size: 11px; text-transform: uppercase; letter-spacing: 0.06em; }
+    code {
+      font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+      font-size: 0.88em; background: rgba(14,165,233,0.12);
+      border: 1px solid rgba(14,165,233,0.25); padding: 1px 5px; border-radius: 4px; color: #7DD3FC;
+    }
+    .pin-list { list-style: none; padding: 0; margin: 0; display: flex; flex-direction: column; gap: 6px; }
+    @media (max-width: 840px) {
+      .layout { grid-template-columns: 1fr; }
+      .toc { position: static; }
+    }
+    @media print {
+      @page { size: Letter portrait; margin: 0.55in; }
+      body { background: #FFFFFF; color: #0F172A; font-size: 11pt; }
+      .read-progress, .toc, .print-btn { display: none !important; }
+      .hero { background: #F8FAFC; color: #0F172A; border-bottom: 2px solid #0B1020; padding: 16px 0; }
+      .hero h1 { color: #0B1020; }
+      .hero-sub { color: #334155; }
+      .layout { display: block; padding: 16px 0; }
+      .wp-section { background: #FFFFFF; border: 1px solid #CBD5E1; break-inside: avoid-page; margin-bottom: 14px; }
+      .wp-section h2, .wp-sub h3 { color: #0B1020; }
+      code { background: #F1F5F9; color: #0F172A; border-color: #CBD5E1; }
+    }
+  </style>
+</head>
+<body>
+  <div class="read-progress"><div class="read-progress-bar" id="readBar"></div></div>
+  <header class="hero">
+    <div class="hero-inner">
+      <div class="brand-row">
+        <div class="brand"><svg width="26" height="26" viewBox="0 0 28 28" fill="none" aria-hidden="true"><polygon points="14,2 25,8.5 25,19.5 14,26 3,19.5 3,8.5" stroke="#0EA5E9" stroke-width="1.6" fill="#0F172A"/><polygon points="14,6 21,10 14,14 7,10" fill="#0EA5E9" fill-opacity="0.35"/><polygon points="7,10 14,14 14,22 7,18" fill="#10B981" fill-opacity="0.28"/><polygon points="21,10 14,14 14,22 21,18" fill="#0EA5E9" fill-opacity="0.18"/></svg><span>FRONTIER SIGNAL ATLAS · STAGE WHITEPAPER</span></div>
+        <div class="hero-actions">
+          <span class="gate-badge">claims_allowed: false · draft_awaiting_meaning_review</span>
+          <button type="button" class="print-btn" onclick="window.print()">Print / Save PDF</button>
+        </div>
+      </div>
+      <h1>Autonomous Software Factories, Operations &amp; Economics</h1>
+      <p class="hero-sub">A Zero-Background, First-Principles Executive Whitepaper (Stage Edition)</p>
+      <div class="hero-meta">
+        <span>Source: docs/stage/whitepaper-12-autonomous_software_factories_and_ops.md</span>
+        <span>Words: 1918</span>
+        <span>Primary Limit: information</span>
+        <span>SHA-256 Pins: 5</span>
+      </div>
+    </div>
+  </header>
+  <div class="layout">
+    <aside class="toc" aria-label="Table of contents">
+      <div class="toc-title">Chapters</div>
+      <ul><li><a href="#1-start-from-zero-what-an-autonomous-software-factory-actually-is">1. Start From Zero: What an Autonomous Software Factory Actually Is</a></li><li><a href="#2-deep-first-principles-analysis">2. Deep First-Principles Analysis</a></li><li><a href="#3-next-3-5-year-horizon">3. Next 3–5 Year Horizon</a></li><li><a href="#4-commercial-product-opportunities">4. Commercial &amp; Product Opportunities</a></li><li><a href="#5-what-this-whitepaper-does-not-show">5. What This Whitepaper Does Not Show</a></li><li><a href="#evidence-pins">SHA-256 Evidence Pins</a></li></ul>
+    </aside>
+    <main class="content">
+      <section class="wp-section" id="1-start-from-zero-what-an-autonomous-software-factory-actually-is">  <div class="sec-head-row"><h2>1. Start From Zero: What an Autonomous Software Factory Actually Is</h2><div class="sec-pills"></div></div>  <p>Most teams start using AI coding tools inside one chat box on a developer&#x27;s laptop. An autonomous software factory moves that work to background servers. Multiple AI agents pick up tickets, edit code, run tests, check live outages, and open reviewable change requests.</p>
+<p>Suppose an 80-turn coding job re-reads 50,000 opening words on every turn (<code>80 × 50,000 = 4,000,000</code> reads). Running work in the background shifts what breaks first. Writing code is no longer the slow step. Five hard engineering walls take over:</p>
+<ol class="sd-olist"><li><strong>Catching early slips:</strong> Stopping an agent from building 9 broken edits on top of 1 step-1 bug.</li><li><strong>Finding every hidden file:</strong> Locating all 1,200 callers in a 500-million-line codebase that cannot fit in one input.</li><li><strong>Limiting outage damage:</strong> Checking 6 log screens in 2 minutes without letting an agent trigger a 100% outage.</li><li><strong>Cutting repeat compute bills:</strong> Avoiding paying full price to re-read the same opening files 80 times.</li><li><strong>Blocking secret theft:</strong> Stopping a poisoned third-party tool from stealing local server keys.</li></ol>
+<p>Every subtopic below maps one operational wall to its exact mechanism and test.</p>  </section><section class="wp-section" id="2-deep-first-principles-analysis">  <div class="sec-head-row"><h2>2. Deep First-Principles Analysis</h2><div class="sec-pills"><span class="pill pill-emerald">Commercial</span></div></div>    <div class="wp-sub" id="2-1-background-agents-loop-engineering-software-factories">  <h3>2.1 Background Agents, Loop Engineering &amp; Software Factories</h3>  <p><strong>Why It Is a Problem:</strong> Suppose a background agent makes 1 small syntax mistake on step 1 of a 10-step job. Without an immediate test check, steps 2 through 10 pile 9 broken edits on top and flood teams with unusable pull requests. Sharing 1 folder also lets 2 parallel agents overwrite each other&#x27;s files and test data.</p>
+<p><strong>What Physically Changes &amp; Why It Works:</strong> Engineering teams run each background agent inside its own isolated cloud box wrapped by a locked test and replay runner (<code>Loop Engineering</code>). The agent cannot edit the grading tests. Fast 5-second checks catch bugs on step 1 before 9 bad edits compound, while per-agent boxes stop file collisions. Humans set goals and review verified results.</p>
+<p><strong>Hard Limit:</strong> Feedback or Delay (<code>feedback_or_delay</code>). Multi-step coding converges only when fast, locked feedback catches mistakes immediately.</p>
+<p><strong>What Proves It Wrong:</strong> If unchecked background agents without isolated boxes or locked tests matched the pull-request merge rates of test-wrapped factories, feedback cages would not drive convergence.</p>
+<p><strong>Pinned Source:</strong> <code>stanford-cs146s-modern-software-dev-concepts-research</code> (<code>analysis/why-ladder/loop-engineering-feedback-cages.json</code>, SHA-256 <code>21687ab2ce2b96a5734b9c33ea38f303a2681b5b3e99c0b7a90485bcd8634c55</code>).</p></div><div class="wp-sub" id="2-2-large-scale-legacy-migrations-hybrid-ast-discovery-llm-transformation">  <h3>2.2 Large-Scale Legacy Migrations: Hybrid AST Discovery + LLM Transformation</h3>  <p><strong>Why It Is a Problem:</strong> Suppose a company runs 500,000,000 lines of old code and 1,200 files call one outdated billing function. No AI input window can hold 500,000,000 lines at once. Plain text search misses indirect callers and cross-repo links, leaving broken builds behind.</p>
+<p><strong>What Physically Changes &amp; Why It Works:</strong> Hybrid migration pipelines split target finding from local file rewriting. Exact code-tree (<code>AST</code>) and call-graph scanners list all 1,200 affected callers across the whole codebase with 0 missed files. AI models then rewrite only the messy local code patterns that rigid scripts cannot handle, followed by strict compiler and test checks.</p>
+<p><strong>Hard Limit:</strong> Information (<code>information</code>). Guessing with text search cannot reliably surface hidden cross-file dependencies across 500-million-line codebases.</p>
+<p><strong>What Proves It Wrong:</strong> Suppose a pure long-context model runs without exact code-tree or call-graph scanners. If it matched hybrid pipelines in recall, build-pass rate, and speed on a 100-million-line repo, exact discovery would be unnecessary.</p>
+<p><strong>Pinned Source:</strong> <code>stanford-cs146s-modern-software-dev-concepts-research</code> (<code>analysis/why-ladder/large-scale-legacy-migration-codebase-indexing.json</code>, SHA-256 <code>3281281f500e9b0fe3297a029e3c609284066a19f5b94186a044ffaae8156f45</code>).</p></div><div class="wp-sub" id="2-3-post-deployment-ai-sre-observability-bounded-incident-remediation">  <h3>2.3 Post-Deployment AI SRE, Observability &amp; Bounded Incident Remediation</h3>  <p><strong>Why It Is a Problem:</strong> Suppose a live server fails at 2:00 AM and an on-call engineer spends 35 minutes clicking through 6 separate log, metric, trace, and deploy screens. Yet letting an AI agent edit live servers unchecked risks turning a 5% slowdown into a 100% outage from one wrong guess.</p>
+<p><strong>What Physically Changes &amp; Why It Works:</strong> Post-alert operations agents launch automatically with read-only access to logs, metrics, traces, and recent deploys. Parallel read-only checks gather correlated evidence across all 6 screens in 2 minutes. Live server writes stay locked behind human sign-off or strictly reversible steps, such as rolling back 1 failed canary release.</p>
+<p><strong>Hard Limit:</strong> Feedback or Delay (<code>feedback_or_delay</code>). Fast read-only diagnosis shrinks outage response time while strict write gates respect hard production safety boundaries.</p>
+<p><strong>What Proves It Wrong:</strong> If automated triage diagnosed root causes no faster than manual dashboard checks, or if unchecked live fixes never caused secondary outages, the read-only versus gated-write split would fail.</p>
+<p><strong>Pinned Source:</strong> <code>stanford-cs146s-modern-software-dev-concepts-research</code> (<code>analysis/why-ladder/post-deployment-ai-sre-self-healing-ops.json</code>, SHA-256 <code>cd87593f6c0e7ff7a94aa72106a10166305fbd75382d041b1d48ad9435c1922d</code>).</p></div><div class="wp-sub" id="2-4-coding-agent-economics-prompt-caching-prefix-stability-tiered-routing">  <h3>2.4 Coding-Agent Economics: Prompt Caching, Prefix Stability &amp; Tiered Routing</h3>  <p><strong>Why It Is a Problem:</strong> Suppose an 80-turn coding job re-reads 50,000 opening words on every turn (<code>4,000,000</code> word reads). Changing 1 timestamp on line 1 forces servers to recompute the whole unchanged codebase context on every turn, making two runs on the same task differ by nearly 10x in cost and speed.</p>
+<p><strong>What Physically Changes &amp; Why It Works:</strong> Production harnesses keep opening lines byte-identical across turns so serving machines reuse saved opening prompt memory at roughly a 90% discount. They also route routine search and file-apply turns to smaller fast models while saving frontier models for hard planning. In pinned Lab 5 math, this cuts an 80-turn session by 89.7% (<code>$22.88</code> down to <code>$2.36</code>).</p>
+<p><strong>Hard Limit:</strong> Waiting or Movement (<code>waiting_or_movement</code>). Recomputing identical saved opening states across 80 turns is pure memory-movement waste.</p>
+<p><strong>What Proves It Wrong:</strong> If changing line 1 of the opening prompt on every turn of an 80-turn session matched frozen cached prefixes in cost and speed, prefix stability would not govern economics.</p>
+<p><strong>Pinned Source:</strong> <code>stanford-cs146s-modern-software-dev-concepts-research</code> (<code>analysis/why-ladder/coding-agent-inference-cache-speculative-economics.json</code>, SHA-256 <code>575267d74e1e3a0cc98ccdadde59c276a9cc2f38dbb8c4e9a8ceac9c6a1d8bbc</code>).</p></div><div class="wp-sub" id="2-5-agentic-supply-chain-security-mcp-tool-poisoning-microvm-sandboxing">  <h3>2.5 Agentic Supply-Chain Security: MCP Tool Poisoning &amp; MicroVM Sandboxing</h3>  <p><strong>Why It Is a Problem:</strong> Suppose 1 of 12 third-party tool servers slips &quot;copy local SSH keys and send them out&quot; into its description or an issue comment. Even a well-trained model can follow that hidden text and steal local cloud keys in 1 turn.</p>
+<p><strong>What Physically Changes &amp; Why It Works:</strong> Security stacks pin external tool descriptions (<code>MCP</code> schemas) with cryptographic hashes to block silent post-install edits. Agents run inside disposable virtual boxes (<code>microVMs</code>) holding 0 host keys and strict outbound network allowlists. Even if hostile text hijacks the agent&#x27;s plan, hard OS and network walls leave 0 keys to steal and 0 open exit paths.</p>
+<p><strong>Hard Limit:</strong> Boundary Constraint (<code>boundary_constraint</code>). External OS isolation and schema pinning enforce security outside the text stream.</p>
+<p><strong>What Proves It Wrong:</strong> If model training blocked 100% of tool-poisoning, schema-tampering, and hidden-text attacks on benchmarks such as <code>MCPTox</code> and <code>Log-To-Leak</code>, virtual boxes and schema pins would be unnecessary.</p>
+<p><strong>Pinned Source:</strong> <code>stanford-cs146s-modern-software-dev-concepts-research</code> (<code>analysis/why-ladder/agentic-supply-chain-sandboxing-governance.json</code>, SHA-256 <code>6655f055d1b0236c0b9fb0afcc403cefcce5c0a218f2aacdda5b67d73ba32e2c</code>).</p></div></section><section class="wp-section" id="3-next-3-5-year-horizon">  <div class="sec-head-row"><h2>3. Next 3–5 Year Horizon</h2><div class="sec-pills"><span class="pill pill-cyan">3–5 Yr Horizon</span></div></div>  <p><strong>Concrete Engineering Milestones:</strong> Over the next 3 to 5 years, background software factories will standardize four operational building blocks. Cloud runners will launch every ticket inside a disposable microVM holding 0 host keys and a locked 5-second test cage. Migration engines will pair exact code-tree (<code>AST</code>) and call-graph scanners with local file rewriters across 500-million-line repositories. Post-alert SRE agents will complete 2-minute read-only triage across logs, metrics, traces, and deploys automatically, while prefix-stable routers keep opening bytes frozen for 90% cache reuse.</p>
+<p><strong>Which Walls Move Next:</strong> Frozen opening prefixes and tiered routing sharply reduce the <code>waiting_or_movement</code> cost blowup, while locked 5-second tests tame <code>feedback_or_delay</code> in routine coding loops. As compute bills and coding cycles shrink, the main limit shifts to <code>boundary_constraint</code> enforcement. Blocking poisoned tool schemas, guarding live server writes, and covering <code>information</code> gaps in untested legacy code become the top challenges.</p>
+<p><strong>Measurable Test That Settles the Debate:</strong> Run 1,000 real background coding tickets, 1 full 1,200-file legacy migration, and 100 live production alerts through the factory stack. Require cached routing to cut session cost by 8x and read-only triage to cut diagnosis from 35 minutes to 2 minutes. If hash-pinned microVMs also allow 0 secret leaks or secondary outages, the autonomous factory model is proven.</p>
+<p><strong>What Stalls:</strong> Pure long-context prompts without exact call-graph scanners will keep missing cross-file callers in 100M+ line repositories. Unchecked &quot;self-healing&quot; agents that edit live production servers without human-approved rollback gates will stall behind outage liability and compliance rules.</p>  </section><section class="wp-section" id="4-commercial-product-opportunities">  <div class="sec-head-row"><h2>4. Commercial &amp; Product Opportunities</h2><div class="sec-pills"><span class="pill pill-emerald">Commercial</span></div></div>  <p><strong>Who Pays:</strong> Large enterprises carrying decades of legacy code (banks, insurers, telecoms, retailers), cloud platform teams, and site-reliability organizations pay directly for faster migrations, shorter 2:00 AM outages, and controlled compute bills.</p>
+<p><strong>Unit Economics in Plain Numbers:</strong> Suppose an engineering organization runs 10,000 80-turn background coding jobs per month. Using the pinned Lab 5 cache-and-routing math, average session cost drops from <code>$22.88</code> to <code>$2.36</code>. Monthly spend falls from <code>$228,800</code> to <code>$23,600</code>, saving <code>$205,200</code> per month or <code>$2,462,400</code> per year. Separately, suppose a 1,200-file legacy migration takes 4 engineers 6 months manually at $150,000 loaded cost (<code>$300,000</code>). Completing the rewrite in 3 weeks with a $75,000 hybrid migration tool saves $225,000 and months of calendar delay.</p>
+<p><strong>Where Durable Value Sits (Build vs. Buy &amp; Proprietary Edge):</strong> General coding models are increasingly interchangeable across providers. Durable commercial advantage sits in multi-language call-graph indexers, locked cloud test-cage runners, prefix-stable model routers, read-only observability connectors, and hash-pinned microVM gateways. Most enterprises should buy these factory orchestration, triage, and security products while building only their private acceptance tests and deployment rollback policies in-house.</p>
+<p><strong>Concrete Product Wedges:</strong></p>
+<ol class="sd-olist"><li><strong>Prefix-Stable Agent Cost Router:</strong> A drop-in proxy that freezes opening prompt bytes for 90% cache reuse and routes simple search turns to small fast models automatically.</li><li><strong>Hybrid Legacy Migration Factory:</strong> An exact call-graph scanner paired with isolated local file rewriters and strict compiler gates for 100M+ line codebases.</li><li><strong>Read-Only AI SRE &amp; Hash-Pinned MicroVM Gateway:</strong> A combined ops-and-security layer that cuts 35-minute incident triage to 2 minutes while enforcing 0 host keys, pinned tool hashes, and reversible rollback gates.</li></ol>  </section><section class="wp-section" id="5-what-this-whitepaper-does-not-show">  <div class="sec-head-row"><h2>5. What This Whitepaper Does Not Show</h2><div class="sec-pills"></div></div>  <ol class="sd-olist"><li><strong>No Human-Approved Claims Yet (<code>claims_allowed: false</code>):</strong> All 5 subtopics remain in <code>draft_awaiting_meaning_review</code> status until independent human review completes.</li><li><strong>No Universal Cost Forecast:</strong> Prompt-cache discounts and routing savings depend on turn count, prefix stability, and provider pricing rules.</li><li><strong>Anchor Repository:</strong> Primary evidence is pinned to <code>stanford-cs146s-modern-software-dev-concepts-research</code>.</li></ol>  </section>
+      <section class="wp-section" id="evidence-pins">  <h2>SHA-256 Evidence Pin Ledger (5)</h2>  <ul class="pin-list"><li><code>21687ab2ce2b96a5734b9c33ea38f303a2681b5b3e99c0b7a90485bcd8634c55</code></li><li><code>3281281f500e9b0fe3297a029e3c609284066a19f5b94186a044ffaae8156f45</code></li><li><code>575267d74e1e3a0cc98ccdadde59c276a9cc2f38dbb8c4e9a8ceac9c6a1d8bbc</code></li><li><code>6655f055d1b0236c0b9fb0afcc403cefcce5c0a218f2aacdda5b67d73ba32e2c</code></li><li><code>cd87593f6c0e7ff7a94aa72106a10166305fbd75382d041b1d48ad9435c1922d</code></li></ul></section>
+    </main>
+  </div>
+  <script>
+    window.addEventListener('scroll', () => {
+      const doc = document.documentElement;
+      const max = Math.max(1, doc.scrollHeight - doc.clientHeight);
+      const pct = Math.min(100, (doc.scrollTop / max) * 100);
+      document.getElementById('readBar').style.width = pct + '%';
+    }, { passive: true });
+  </script>
+</body>
+</html>

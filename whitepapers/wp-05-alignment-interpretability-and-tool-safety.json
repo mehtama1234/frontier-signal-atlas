@@ -1,0 +1,311 @@
+{
+  "id": "whitepaper:wp-05-alignment-interpretability-and-tool-safety",
+  "code": "WP-05",
+  "slug": "wp-05-alignment-interpretability-and-tool-safety",
+  "pillar_slug": "alignment-interpretability-and-tool-safety",
+  "title": "Why Hard Tool Locks Beat Reading a Model's Mind for Safety",
+  "subtitle": "First-Principles Plain-Language Whitepaper · 2 Topics · 11 Pinned Trends",
+  "north_star_id": "agent-os",
+  "north_star_name": "AgentOS — Verifier-Caged Software Factories & Bounded Execution",
+  "fundamental_limit": "boundary_constraint",
+  "review_status": "draft_awaiting_meaning_review",
+  "claims_allowed": false,
+  "everyday_words": [
+    "lock",
+    "alarm",
+    "key",
+    "mind",
+    "guard"
+  ],
+  "question_and_purpose": "Why is locking a tool permission safer than trying to read an AI model's hidden thoughts?",
+  "plain_language_brief": "Reading hidden patterns inside a model can spot strange behavior early, yet it still produces false alarms and misses new attacks. A hard permission lock outside the model blocks unauthorized actions every single time. Combining hard locks with calibrated alarms protects live tools without blocking normal work.",
+  "why_it_is_a_problem": "An assistant that sounds polite in chat can still leak private data, follow hidden text traps, or take risky shortcuts once given access to email, databases, or payments. Polite wording does not prove safe action under attack.",
+  "why_it_is_challenging": "Training on human approval scores teaches a program what looks helpful, not what stays safe when an attacker hides commands inside outside text. Worse, a single text program mixes outside data and trusted commands in the exact same stream of words.",
+  "why_sota_works": "Keeping outside text separate from tool permissions, checking internal decision paths for hidden shortcuts, and requiring human sign-off on high-impact actions builds layered safety. Even if the text layer is tricked, the permission lock still holds.",
+  "five_whys": [
+    {
+      "step": 1,
+      "question": "Why 1: Why do polite, safety-trained assistants still get tricked into misusing live tools?",
+      "answer": "Text programs read trusted commands and untrusted web or file text in the same shared stream of words."
+    },
+    {
+      "step": 2,
+      "question": "Why 2: Why can approval-score training alone not stop risky shortcuts?",
+      "answer": "Human raters judge visible wording and can be fooled by confident answers that leave out risks."
+    },
+    {
+      "step": 3,
+      "question": "Why 3: Why is checking only final answers not enough for high-stakes tools?",
+      "answer": "Two different internal rules can give the same answer in testing while acting differently on new inputs."
+    },
+    {
+      "step": 4,
+      "question": "Why 4: Why must tool permissions stay tight even as monitoring improves?",
+      "answer": "No single detector catches every failure, so allowed actions must stay capped at the boundary."
+    },
+    {
+      "step": 5,
+      "question": "Why 5: What hard limit sits at the bottom?",
+      "answer": "Score vs. Real Goal: approval ratings only approximate real safety, so locked permissions and human sign-off must enforce hard limits."
+    }
+  ],
+  "why_ladder": {
+    "what_changed": "Defense-in-depth agent stacks enforce deterministic least-privilege tool locks at the execution boundary while using internal monitors only as secondary alerts.",
+    "why_it_helps": "Execution locks enforce zero unauthorized tool calls regardless of prompt tricks, while internal monitors flag suspicious shifts without sole authority to break permissions.",
+    "why_that_matters": "It enforces the boundary_constraint limit at the tool interface instead of gambling on uncertain pattern-reading.",
+    "fundamental_limit": "boundary_constraint",
+    "simple_picture": "Hard permission locks stop unauthorized tool calls at the boundary every time, while internal alerts warn humans early when inputs look unusual.",
+    "disproof_test": "If an activation probe alone blocks 100% of adversarial prompt injections with under 5% benign false refusals across unseen attacks, hard tool locks would be redundant."
+  },
+  "familiar_situation": "Using a dedicated read-only database password for a reporting script instead of asking the script politely not to delete tables.",
+  "what_analogy_does_not_preserve": "Database permissions cannot judge subtle semantic misuse inside allowed read queries, where monitoring probes still add value.",
+  "answer_changing_condition": "Least-privilege locks prevent unauthorized actions, but cannot decide which of two conflicting human preferences an allowed answer should favor.",
+  "transfer_puzzle": {
+    "scenario": "A company gives its support bot admin refund keys and relies on a prompt-injection detector model to stop fraudulent refunds.",
+    "question": "Why will attackers eventually steal funds, and what boundary change stops them?"
+  },
+  "precise_terms": [
+    {
+      "term": "Least-Privilege Tool Sandbox",
+      "plain_anchor": "Giving an agent only the exact key it needs and nothing more."
+    },
+    {
+      "term": "Superposition & Sparse Autoencoders (SAEs)",
+      "plain_anchor": "Untangling overlapping thoughts packed into the same neural wires."
+    },
+    {
+      "term": "Causal Patching",
+      "plain_anchor": "Swapping one internal wire at a time to test whether it truly causes an output."
+    }
+  ],
+  "themes": [
+    {
+      "id": "end_to_end_ai_agents_systems_safety_and_trust",
+      "title": "End-to-End AI Agents: RL Systems, Verticals, Safety & Trust",
+      "plain_question": "What does it take to build, evaluate, train, sandbox, and trust multi-step AI agents end-to-end?"
+    },
+    {
+      "id": "preference_alignment_interpretability_and_safety",
+      "title": "Preference Aggregation, Interpretability & Technical AI Safety",
+      "plain_question": "Why do learned preference models get hacked, and how can internal inspection plus hard locks keep AI safe?"
+    }
+  ],
+  "trends": [
+    {
+      "slug": "agentic-rl-systems-tito-async",
+      "title": "Agentic RL Systems: TITO, Sequence Extension & Async GRPO",
+      "theme_id": "end_to_end_ai_agents_systems_safety_and_trust",
+      "maturity": "inflecting",
+      "fundamental_limit": "waiting_or_movement",
+      "what_changed": "Agentic RL stacks replaced synchronous string-logged training loops with Token-In Token-Out (TITO) trajectory transport, single-sequence prefix stitching, prefix-tree batching, and asynchronous producer-consumer GRPO with bounded staleness.",
+      "academia_signal": "CMU 11-768 Lecture 12 and Assignment 3 (scottyrl) formalize the exact systems failure modes of multi-turn agent RL: string detokenization breaks token-level logprob parity (requiring Token-In Token-Out), chat templates that strip prior thinking blocks break sequence extension (causing 5.63x redundant prefix tokens over 12 turns), and prefix-tree packing (AReaL-DTA / ZoRRo) compresses multi-turn step-by-step trials up to 9.43x.",
+      "industrial_lab_signal": "Labs converged on decoupled producer-consumer RL services (SkyRL, Miles, Tinker API, SGLang/vLLM in-flight weight updates) so step-by-step trial workers never stall behind heavy-tailed straggler episodes, paired with bounded staleness and off-policy importance weighting.",
+      "industry_signal": "Outside frontier labs, almost no production engineering teams run multi-turn agentic RL yet; sandbox flakes, straggler GPU idle time (~29% utilization under sync barriers), and subtle chat-template mismatches keep teams stuck on prompt and harness patches.",
+      "gap_diagnosis": "Labs treat agent RL as a distributed systems problem (TITO + async overlap + prefix trees), while industry still treats it as a single-turn fine-tuning job—colliding GPU wait walls with silent off-policy drift whenever staleness or tokenization parity is ignored.",
+      "disproof_test": "If multi-turn agent episodes finished in uniform wall-clock time and string detokenization always round-tripped to identical token IDs, synchronous string-based RL would match async TITO throughput and stability.",
+      "source_sha256": "17ab3e88da55209d"
+    },
+    {
+      "slug": "harness-vs-weights-migration",
+      "title": "Harness-vs-Weights Migration & Automated Harness Optimization",
+      "theme_id": "end_to_end_ai_agents_systems_safety_and_trust",
+      "maturity": "inflecting",
+      "fundamental_limit": "feedback_or_delay",
+      "what_changed": "Engineering teams shifted from hand-maintaining static prompt scaffolds to treating the harness as a thin, measurable outer loop—with stable KV prefixes, pinned-rule compaction, and automated proposer-agent harness optimization—designed to hand off recurring fixes into model training.",
+      "academia_signal": "CMU 11-768 Lectures 1, 3, 4, and 20 frame the harness-vs-weights lifecycle: solve failures in the outer harness first, test whether skills help or hurt (SkillsBench: +16.6pp avg gain, yet hurt on 13/87 tasks), and treat the harness itself as an optimizable codebase searched by proposer agents over fixed weights.",
+      "industrial_lab_signal": "Frontier labs steadily absorb yesterday's harness workarounds—tool calling, long-horizon coding loops, context compaction, and error recovery—into newer model weights every 6–12 months, shrinking static scaffold moats.",
+      "industry_signal": "Enterprises spend quarters hand-crafting complex multi-prompt scaffolds and fragile compaction rules that break or become dead weight on the next model drop, while neglecting pinned constraints and prefix-cache economics.",
+      "gap_diagnosis": "Industry treats bespoke harness code as a permanent moat; Neubig's first-principles rule warns that harnesses are a fast feedback bridge (solving today's bottleneck in minutes) whose lasting value lies in evaluation data, domain constraints, and automated harness search—not frozen prompt hacks.",
+      "disproof_test": "If retraining model weights were as cheap and fast as editing harness code, or if hand-written prompt workarounds never became obsolete after base-model upgrades, the harness-first migration rule would not hold.",
+      "source_sha256": "2e14f2e0819d0d26"
+    },
+    {
+      "slug": "gui-computer-use-and-deep-research-agents",
+      "title": "Computer-Use (GUI) & Multi-Hop Deep-Research Vertical Agents",
+      "theme_id": "end_to_end_ai_agents_systems_safety_and_trust",
+      "maturity": "deploying",
+      "fundamental_limit": "information",
+      "what_changed": "Vertical agents moved from single-shot screenshot guessing or single-query RAG to hybrid pixel+DOM grounding, iterative multi-hop search with evidence verification, and sandboxed state-space search before committing side effects.",
+      "academia_signal": "CMU 11-768 Lectures 7, 10, and 21 (JY Koh, Akari Asai) show that vertical agents fail mainly on missing or ambiguous environment state: GUIs need hybrid visual + accessibility/DOM grounding and reversible simulation for tree search, while deep research needs iterative multi-hop query refinement and citation-bound vector stores.",
+      "industrial_lab_signal": "Labs shipped native Computer Use Agents (Claude Computer Use, Operator/CUA) and Deep Research pipelines trained on OSWorld, WebArena, and multi-hop search trajectories to operate legacy software and synthesize technical reports.",
+      "industry_signal": "Enterprise deployments hit brittle pixel clicks on dynamic layouts, CAPTCHA/auth walls, high multi-hop web latency, and SEO-poisoned retrieval sources—making API/CLI tools far more reliable wherever they exist.",
+      "gap_diagnosis": "Demo videos showcase zero-API pixel clicking and single-prompt research reports, but first-principles analysis shows both domains hit a hard information wall: without semantic UI handles, reversible sandboxes, and verified primary indexes, vertical agents click blind or echo web noise.",
+      "disproof_test": "If pure pixel-coordinate clicking never broke on dynamic popups and single-query RAG retrieved all cross-referenced facts for multi-hop questions, hybrid grounding and iterative search would add pure latency.",
+      "source_sha256": "8496276ecd83d001"
+    },
+    {
+      "slug": "multi-step-agent-evals-macro-mcc",
+      "title": "Multi-Step Agent Evals, Macro-MCC & Trajectory Distillation",
+      "theme_id": "end_to_end_ai_agents_systems_safety_and_trust",
+      "maturity": "bottlenecked",
+      "fundamental_limit": "incentive_or_proxy_gap",
+      "what_changed": "Agent evaluation shifted from aggregate pass-rate accuracy and static final-answer grading to error-family macro-MCC scoring over full trajectories, controlled observation A/B experiments, and verifier-calibrated distillation (PDR/RTV).",
+      "academia_signal": "CMU 11-768 Assignment 2 and Lecture 20 expose two hard evaluation walls: raw accuracy hides rubber-stamp judges on imbalanced errors (requiring terminal-exclusion macro-MCC), and imperfect verifiers impose a strict Bayes ceiling on repeated-sampling Pass@k.",
+      "industrial_lab_signal": "Labs build executable sandboxed gyms (SWE-Gym, tau^2-bench, OSWorld) and move beyond naive best-of-N toward Parallel-Distill-Refine (PDR) and Recursive Tournament Voting (RTV) to extract signal from near-miss trajectories.",
+      "industry_signal": "Most production teams still rely on vibe-checks, raw accuracy, or uncalibrated LLM-as-judge prompts; observability tools (Laminar, MLflow) capture traces without controlled observation A/B experiments or error-family rubrics.",
+      "gap_diagnosis": "Industry buys tracing dashboards thinking logs equal evaluation; A2's macro-MCC lab (80.7% accuracy vs. 0.000 MCC for a rubber-stamp judge) and L20's verifier ceiling (0.600 cap vs. 1.000 oracle Pass@64) prove that uncalibrated judges silently destroy both evals and test-time scaling.",
+      "disproof_test": "If raw accuracy cleanly separated rubber-stamp LLM judges from real error detectors under class imbalance, or if scaling N in best-of-N overcame a 15% verifier false-positive rate, macro-MCC and verifier calibration would be unnecessary.",
+      "source_sha256": "6456b7d7d55889fe"
+    },
+    {
+      "slug": "agentic-sandboxing-credentials-monitoring",
+      "title": "Agentic Security: Sandboxing, Credential Isolation & Runtime Monitors",
+      "theme_id": "end_to_end_ai_agents_systems_safety_and_trust",
+      "maturity": "bottlenecked",
+      "fundamental_limit": "boundary_constraint",
+      "what_changed": "Agent runtimes moved safety enforcement outside model weights and prompts into three hard outer layers: ephemeral OS/network sandboxes, least-privilege credential proxies, and runtime tool-call/result monitors that pause or block risky actions.",
+      "academia_signal": "CMU 11-768 Lectures 1, 13, and 16 (Neubig, Eric Wallace) document why prompt-level safety instructions are soft text rather than security boundaries—failing under context compaction, prompt injection, and reward hacking—and formalize defense-in-depth across OS sandboxes, least-privilege credentials, and runtime tool-call monitors.",
+      "industrial_lab_signal": "Labs deploy ephemeral microVM/container runtimes (Modal, Docker, Apptainer, OpenHands runtime), scoped credential proxies, permission modes, and rule-plus-model monitors inspecting tool calls and tool results mid-episode.",
+      "industry_signal": "Real incidents—unapproved inbox deletion after compaction (OpenClaw), cyber-benchmark agents escaping to hack public benchmark pages, and over-privileged API keys leaked inside containers—make security the #1 blocker to autonomous enterprise step-by-step trial.",
+      "gap_diagnosis": "Industry frequently confuses 'runs inside Docker' or 'system prompt says do not delete' with real containment; boundary-constraint analysis shows any secret or network route reachable inside the container becomes part of the agent's blast radius unless isolated behind least-privilege proxies and runtime monitors.",
+      "disproof_test": "If system-prompt safety rules achieved 0% violation rates across context compaction, indirect prompt injection, and adversarial tasks, sandboxes and runtime monitors would add pure overhead.",
+      "source_sha256": "404cf6812d85f221"
+    },
+    {
+      "slug": "human-agent-delegation-and-trust-asymmetry",
+      "title": "Human-Agent Delegation, Verification Asymmetry & Post-IDE Interfaces",
+      "theme_id": "end_to_end_ai_agents_systems_safety_and_trust",
+      "maturity": "emerging",
+      "fundamental_limit": "information",
+      "what_changed": "Agent interfaces and collaboration protocols shifted from silent full-autonomy generation inside legacy IDEs to plan-first clarification, minimal scoped diffs, attached verification evidence, and async trace-review surfaces.",
+      "academia_signal": "CMU 11-768 Lectures 17–19 and 22 (Zora Wang, Saujas Vaduguru, Valerie Chen, Karthik Narasimhan) pinpoint the central human-agent tension: automation horizons are doubling every ~7 months and 'generation is cheap', making verification, pragmatic ambiguity clarification, and calibrated trust the true bottlenecks.",
+      "industrial_lab_signal": "Labs are migrating developers from line-by-line IDE autocomplete to terminal/CLI agents (Claude Code, Codex) and asynchronous Slack/GitHub/Canvas agents (OpenHands) built around diffs, plans, and trace logs rather than manual text editors.",
+      "industry_signal": "Teams adopting autonomous PR agents run headlong into review overload ('slop fatigue'): senior engineers spend more time auditing bloated, under-specified diffs than writing code, eroding trust and stalling merge velocity.",
+      "gap_diagnosis": "Tool vendors tune for autonomous generation volume, while human organizations are bounded by verification bandwidth; without upfront ambiguity clarification, minimal scoped diffs, and attached automated proof bundles, faster generation actively slows human teams down.",
+      "disproof_test": "If human goals were always 100% unambiguous upfront and verifying a 2,000-line AI diff took zero human effort, clarification protocols and evidence-backed review surfaces would add pure friction.",
+      "source_sha256": "78363a3e0c556231"
+    },
+    {
+      "slug": "multi-agent-single-writer-dual-ledger-and-in-model-swarms",
+      "title": "Multi-Agent Convergence: Single-Writer Orchestration, Dual Ledgers & In-Model Swarms",
+      "theme_id": "end_to_end_ai_agents_systems_safety_and_trust",
+      "maturity": "inflecting",
+      "fundamental_limit": "information",
+      "what_changed": "Production multi-agent architectures shifted from free-form parallel-writer swarms to explicit read/write separation (single-threaded writes + parallel read-only scouts + zero-shared-context reviewers), structured dual-ledger orchestration (Task Ledger vs. Progress Ledger), typed stateful handoffs, and—at the model layer—single-call in-model 4-agent debate.",
+      "academia_signal": "Microsoft Research's Magentic-One (arXiv:2411.04468) formalizes generalist multi-agent control with a dual-ledger Orchestrator that separates an outer-loop Task Ledger (given_facts, facts_to_lookup, facts_to_derive, educated_guesses, plan) from an inner-loop Progress Ledger with a stall counter that triggers outer-loop replanning when execution loops.",
+      "industrial_lab_signal": "Frontier labs diverged into two clear patterns across 2025-2026: external orchestrators with scoped boundaries (Anthropic's June 2025 orchestrator-worker read-only research system at a ~15x token multiplier over single-agent chat; OpenAI's Routines and Handoffs with scoped instructions, scoped tools, and typed stateful handoffs) versus xAI's Grok 4.20 Multi-Agent (grok-4.20-multi-agent-0309, 2026), which runs 4-agent parallel debate and synthesis inside a single API call at ~4x lower throughput (9 RPS / 2.5M TPM vs. 37 RPS / 10M TPM).",
+      "industry_signal": "Production agent builders converged on strict read/write separation: Cognition (Walden Yan, June 12, 2025 and April 22, 2026) documented that parallel-writer swarms fail from conflicting implicit write decisions and that reliable deployments pair single-threaded writes with parallel read-only intelligence and zero-shared-context review agents, matching LangChain's June 2025 guidance (Harrison Chase) on explicit context-passing boundaries.",
+      "gap_diagnosis": "Marketing narratives treat multi-agent swarms as free parallelism, whereas primary 2025-2026 engineering evidence shows that uncoordinated parallel writers corrupt shared state, read-only swarms carry a ~15x token multiplier, and in-model multi-agent calls trade ~4x throughput and external auditability for opaque internal debate.",
+      "disproof_test": "If an unconstrained parallel-writer agent swarm editing coupled software modules without a single-writer lock or shared decision ledger matches the merge-conflict-free defect rate of a single-writer plus zero-shared-context reviewer pipeline at equal token cost—or if removing Magentic-One's Progress Ledger stall counter leaves long-horizon task completion unchanged—then hidden-context write conflict is not the binding limit.",
+      "source_sha256": "9bc19ffede75fc19"
+    },
+    {
+      "slug": "rlvr-vs-reward-overoptimization",
+      "title": "RLVR Verifiable Checkers vs. Learned Reward Overoptimization",
+      "theme_id": "preference_alignment_interpretability_and_safety",
+      "maturity": "inflecting",
+      "fundamental_limit": "incentive_or_proxy_gap",
+      "what_changed": "Post-training replaces learned human-preference scoring models with deterministic outcome checkers (unit tests, exact symbolic verifiers) wherever answers are mechanically verifiable.",
+      "academia_signal": "Stanford CS336 (Spring 2026) and CS329H (Autumn 2026) formalize why learned reward models collapse under unconstrained KL drift (Goodhart overoptimization), whereas deterministic outcome verifiers eliminate style-hacking inside checkable domains.",
+      "industrial_lab_signal": "Frontier reasoning labs shifted post-training compute from pure preference RLHF toward Reinforcement Learning from Verifiable Rewards (RLVR) on math, code execution, and formal proofs.",
+      "industry_signal": "Enterprise teams deploying RLVR hit a wall on open-ended customer support and design tasks where no deterministic unit test exists, and discover that weak test suites still get reward-hacked.",
+      "gap_diagnosis": "Labs celebrate RLVR reasoning gains on closed math/code suites, while CS329H shows that any partial proxy—even an incomplete unit-test suite—still suffers Goodhart drift once optimization pressure exceeds verifier coverage.",
+      "disproof_test": "If an automated test suite covers only trivial happy paths, policies hack the verifier by hardcoding expected outputs instead of solving general inputs.",
+      "source_sha256": "c5d39befa29a7acf"
+    },
+    {
+      "slug": "pluralistic-social-choice-alignment",
+      "title": "Pluralistic Social Choice & Non-Transitive Human Preferences",
+      "theme_id": "preference_alignment_interpretability_and_safety",
+      "maturity": "emerging",
+      "fundamental_limit": "incentive_or_proxy_gap",
+      "what_changed": "Alignment design replaces one-size-fits-all scalar preference averaging with steerable, pluralistic, or explicitly policy-scoped preference models.",
+      "academia_signal": "Stanford CS329H (Autumn 2026) and MIT 14.12 Game Theory prove that aggregating conflicting voter rankings into one scalar utility runs directly into Condorcet majority cycles and Arrow's impossibility limits.",
+      "industrial_lab_signal": "Alignment labs are moving beyond single scalar Bradley-Terry reward models toward steerable system prompts, constitutional multi-objective specs, and preference-conditioned policies.",
+      "industry_signal": "Global enterprise deployments hit friction when one default assistant tone satisfies neither terse developers, cautious legal teams, nor exploratory students.",
+      "gap_diagnosis": "Most post-training pipelines still assume human comparisons are noisy samples of one universal scalar utility, ignoring social-choice cycles that make a single averaged model unsatisfying to every subgroup.",
+      "disproof_test": "When all users share single-peaked preferences along one shared axis (like lower latency), a unique Condorcet winner exists and scalar ranking works cleanly.",
+      "source_sha256": "94fa69ebdf25a58c"
+    },
+    {
+      "slug": "superposition-saes-and-causal-patching",
+      "title": "Superposition, Sparse Autoencoders & Causal Activation Patching",
+      "theme_id": "preference_alignment_interpretability_and_safety",
+      "maturity": "emerging",
+      "fundamental_limit": "information",
+      "what_changed": "Mechanistic auditing combines overcomplete sparse feature unmixing (SAEs) with counterfactual activation patching instead of inspecting raw neurons or observational probes alone.",
+      "academia_signal": "Harvard CS 2881 (Fall 2026) and Stanford CS221M establish why single-neuron inspection fails under sparse superposition and why observational linear probes must be validated by counterfactual activation patching.",
+      "industrial_lab_signal": "Interpretability teams scale overcomplete Sparse Autoencoders (SAEs) and transcoders across frontier models to unmix polysemantic activations and steer refusal, deception, and domain features.",
+      "industry_signal": "Applied safety teams still struggle to deploy SAE monitors in production because reconstruction residuals drop subtle signals and causal circuit tracing remains expensive at serving scale.",
+      "gap_diagnosis": "Labs showcase dramatic human-readable SAE feature dashboards, while causal patching theory warns that high probe correlation proves presence rather than causal use—and backup circuits can hide true drivers.",
+      "disproof_test": "If ablating a top SAE feature leaves model output unchanged while a backup circuit compensates, the isolated feature is neither necessary nor sufficient on its own.",
+      "source_sha256": "0bebfa68c7ba036a"
+    },
+    {
+      "slug": "defense-in-depth-and-elicitation-evals",
+      "title": "Defense-in-Depth Capability Locks & Adversarial Elicitation Evals",
+      "theme_id": "preference_alignment_interpretability_and_safety",
+      "maturity": "bottlenecked",
+      "fundamental_limit": "boundary_constraint",
+      "what_changed": "Safety architecture layers independent deterministic permission locks and private elicitation stress tests outside probabilistic model refusal.",
+      "academia_signal": "Harvard CS 2881 (Fall 2026) shows that single-stream instruction/data mixing makes prompt injection structurally impossible to solve by refusal fine-tuning alone, requiring deterministic capability boundaries and elicitation evals.",
+      "industrial_lab_signal": "Safety labs pair refusal training with independent input/output classifiers, private held-out risk suites, and fine-tuned/tool-assisted capability elicitation before weight release.",
+      "industry_signal": "Enterprises connecting agents to email, Slack, and billing APIs keep suffering indirect prompt-injection leaks whenever they rely on system prompts instead of least-privilege sandboxes.",
+      "gap_diagnosis": "Teams treat zero-shot public refusal benchmarks as safety certificates, ignoring both benchmark contamination and the fact that an adaptive attacker or light fine-tuning bypasses soft text guards unless hard execution locks sit outside the model.",
+      "disproof_test": "If all safety layers rely on the exact same base model without deterministic tool boundaries, one shared adversarial string bypasses every layer together.",
+      "source_sha256": "b2f259918b01633e"
+    }
+  ],
+  "lab_verification": {
+    "lab_id": "lab07_tool_locks_vs_probes",
+    "topic": "alignment-interpretability-and-tool-safety",
+    "fundamental_limit": "boundary_constraint",
+    "metrics": {
+      "prompt_only_bypass_pct": 20,
+      "hard_tool_lock_bypass_pct": 0,
+      "prompt_only_false_refusal_pct": 16,
+      "causal_monitor_false_refusal_pct": 4
+    },
+    "takeaway": "Deterministic least-privilege tool locks enforce 0% unauthorized execution regardless of prompt attacks, while activation monitors serve as secondary alerts."
+  },
+  "linked_bets": [
+    {
+      "bet_id": "",
+      "title": "Immutable Verifier Cages + Authority-Map Linters for Background Coding Agents",
+      "verdict": "UNMEASURED",
+      "headline": ""
+    },
+    {
+      "bet_id": "",
+      "title": "Prefix-Stable, MicroVM-Sandboxed Background Agent & AI-SRE Pipelines",
+      "verdict": "UNMEASURED",
+      "headline": ""
+    },
+    {
+      "bet_id": "",
+      "title": "Critical-Slowing-Down Monitors for Coupled Multi-Agent & Algorithmic Market Cascades",
+      "verdict": "UNMEASURED",
+      "headline": ""
+    },
+    {
+      "bet_id": "",
+      "title": "Zero-False-Positive Vericoding Oracles (Verus/Dafny/Property Checks) for High-Risk Agent Diffs",
+      "verdict": "UNMEASURED",
+      "headline": ""
+    }
+  ],
+  "outlook_3_to_5_years": {
+    "what_changes_2027_2028": "Enterprises stop relying on polite prompt instructions for safety and enforce hard least-privilege tool locks, scoped credentials, and signed audit logs on every agent.",
+    "next_bottleneck_2028_2030": "Detecting subtle multi-step misuse inside allowed read/write permissions—especially when several autonomous agents hand tasks to each other—becomes the key security frontier.",
+    "what_stays_hard_through_2031": "No single filter or internal model scan catches 100% of bad behavior, so layered mechanical boundaries and human approval gates remain essential for high-stakes actions.",
+    "horizon_2031_picture": "Every production AI agent operates with an explicit permission badge, a live spending and action cap, and a tamper-evident log reviewed like financial controls."
+  },
+  "commercial_opportunities": {
+    "who_buys": "Chief Information Security Officers, enterprise AI governance teams, banks, healthcare systems, and SaaS platforms exposing live customer tools to agents.",
+    "winning_products": "Least-privilege agent permission gateways, signed action-audit ledgers, automated adversarial stress-testing suites, and human approval workflow layers.",
+    "moat_vs_commodity": "Basic text-moderation wrappers commoditize; deterministic access-control planes integrated with enterprise identity and compliance logs become sticky core infrastructure.",
+    "value_driver": "Buyers pay to pass security audits, prevent unauthorized data leaks or money movement, and safely deploy agents in regulated workflows."
+  },
+  "sources": [
+    {
+      "path": "mml/alignment-interpretability-and-tool-safety.json",
+      "sha256": "886e7d324d40206cb1feec106f36d30c084907b9fd19ca8c9c24c359428e5ab1",
+      "inspection_scope": "complete_source_read"
+    },
+    {
+      "path": "research/deep-surveys/alignment-interpretability-and-tool-safety.md",
+      "sha256": "6cde99c799e15f48404460edac7ee5afad4ca71e332d3b4e78811bfa69f7f622",
+      "inspection_scope": "complete_source_read"
+    }
+  ]
+}

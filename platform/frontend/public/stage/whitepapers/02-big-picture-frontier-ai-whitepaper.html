@@ -1,0 +1,206 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>The Six Hard Limits of Modern AI — Frontier Signal Atlas Whitepaper</title>
+  <meta name="description" content="A Zero-Background, First-Principles Executive Whitepaper (Stage Edition)" />
+  <meta property="og:type" content="article" />
+  <meta property="og:title" content="The Six Hard Limits of Modern AI" />
+  <meta property="og:description" content="A Zero-Background, First-Principles Executive Whitepaper (Stage Edition)" />
+  <meta property="og:site_name" content="Frontier Signal Atlas" />
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:title" content="The Six Hard Limits of Modern AI" />
+  <meta name="twitter:description" content="A Zero-Background, First-Principles Executive Whitepaper (Stage Edition)" />
+  <style>
+    :root {
+      --canvas: #0B1020;
+      --surface: #11182C;
+      --ink: #F8FAFC;
+      --body-ink: #E2E8F0;
+      --muted: #94A3B8;
+      --cyan: #0EA5E9;
+      --emerald: #10B981;
+      --amber: #F59E0B;
+      --border: rgba(148,163,184,0.22);
+    }
+    * { box-sizing: border-box; }
+    html { scroll-behavior: smooth; }
+    body {
+      margin: 0;
+      background: var(--canvas);
+      color: var(--body-ink);
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Inter, Roboto, Helvetica, Arial, sans-serif;
+      line-height: 1.68;
+    }
+    .read-progress {
+      position: fixed; top: 0; left: 0; right: 0; height: 3px;
+      background: rgba(148,163,184,0.16); z-index: 40;
+    }
+    .read-progress-bar {
+      height: 100%; width: 0%;
+      background: linear-gradient(90deg, var(--cyan), var(--emerald));
+    }
+    .hero {
+      border-bottom: 1px solid var(--border);
+      background: radial-gradient(circle at 86% 18%, rgba(14,165,233,0.18), transparent 45%), var(--surface);
+      padding: 40px 24px 32px;
+    }
+    .hero-inner { max-width: 1120px; margin: 0 auto; }
+    .brand-row {
+      display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: 12px;
+      margin-bottom: 18px;
+    }
+    .brand {
+      display: flex; align-items: center; gap: 10px;
+      font-size: 11px; font-weight: 700; letter-spacing: 0.12em; color: var(--cyan); text-transform: uppercase;
+    }
+    .hero-actions { display: flex; gap: 8px; flex-wrap: wrap; align-items: center; }
+    .gate-badge {
+      font-family: ui-monospace, monospace; font-size: 11px; padding: 4px 10px; border-radius: 999px;
+      background: rgba(245,158,11,0.14); border: 1px solid rgba(245,158,11,0.45); color: #FCD34D;
+    }
+    .print-btn {
+      background: var(--cyan); color: #04131E; border: none; border-radius: 8px;
+      padding: 6px 13px; font-size: 12px; font-weight: 700; cursor: pointer;
+    }
+    .hero h1 {
+      margin: 0 0 8px; font-size: clamp(28px, 3.6vw, 44px); line-height: 1.12; color: var(--ink);
+      letter-spacing: -0.02em;
+    }
+    .hero-sub { margin: 0 0 14px; font-size: 17px; color: #BAE6FD; }
+    .hero-meta {
+      display: flex; flex-wrap: wrap; gap: 16px;
+      font-family: ui-monospace, monospace; font-size: 12px; color: var(--muted);
+    }
+    .layout {
+      max-width: 1120px; margin: 0 auto; padding: 32px 24px 72px;
+      display: grid; grid-template-columns: 240px minmax(0, 1fr); gap: 36px; align-items: start;
+    }
+    .toc {
+      position: sticky; top: 24px;
+      background: var(--surface); border: 1px solid var(--border); border-radius: 12px; padding: 16px;
+    }
+    .toc-title {
+      font-size: 11px; text-transform: uppercase; letter-spacing: 0.1em; color: var(--cyan);
+      font-weight: 700; margin: 0 0 10px;
+    }
+    .toc ul { list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; gap: 8px; }
+    .toc a { color: var(--muted); text-decoration: none; font-size: 13px; line-height: 1.35; display: block; }
+    .toc a:hover { color: var(--ink); }
+    .content { min-width: 0; display: flex; flex-direction: column; gap: 28px; }
+    .wp-section {
+      background: var(--surface); border: 1px solid var(--border); border-radius: 12px; padding: 24px 28px;
+    }
+    .sec-head-row {
+      display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 10px;
+      border-bottom: 1px solid var(--border); padding-bottom: 10px; margin-bottom: 14px;
+    }
+    .wp-section h2 { margin: 0; font-size: 22px; color: var(--ink); }
+    .wp-sub { margin-top: 18px; padding-top: 14px; border-top: 1px dashed var(--border); }
+    .wp-sub h3 { margin: 0 0 10px; font-size: 17px; color: #7DD3FC; }
+    .sec-pills { display: flex; gap: 6px; }
+    .pill {
+      font-size: 11px; font-weight: 700; padding: 2px 8px; border-radius: 999px;
+      font-family: ui-monospace, monospace;
+    }
+    .pill-cyan { background: rgba(14,165,233,0.16); color: #7DD3FC; border: 1px solid rgba(14,165,233,0.4); }
+    .pill-emerald { background: rgba(16,185,129,0.16); color: #6EE7B7; border: 1px solid rgba(16,185,129,0.4); }
+    .sd-list, .sd-olist { padding-left: 22px; margin: 10px 0; }
+    .sd-list li, .sd-olist li { margin-bottom: 8px; }
+    .sd-quote {
+      margin: 12px 0; padding: 12px 16px; border-left: 3px solid var(--cyan);
+      background: rgba(14,165,233,0.08); border-radius: 0 8px 8px 0;
+    }
+    .sd-table-wrap { overflow-x: auto; margin: 14px 0; }
+    .sd-table { width: 100%; border-collapse: collapse; font-size: 14px; }
+    .sd-table th, .sd-table td { padding: 8px 10px; border-bottom: 1px solid var(--border); text-align: left; }
+    .sd-table th { color: var(--cyan); font-size: 11px; text-transform: uppercase; letter-spacing: 0.06em; }
+    code {
+      font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+      font-size: 0.88em; background: rgba(14,165,233,0.12);
+      border: 1px solid rgba(14,165,233,0.25); padding: 1px 5px; border-radius: 4px; color: #7DD3FC;
+    }
+    .pin-list { list-style: none; padding: 0; margin: 0; display: flex; flex-direction: column; gap: 6px; }
+    @media (max-width: 840px) {
+      .layout { grid-template-columns: 1fr; }
+      .toc { position: static; }
+    }
+    @media print {
+      @page { size: Letter portrait; margin: 0.55in; }
+      body { background: #FFFFFF; color: #0F172A; font-size: 11pt; }
+      .read-progress, .toc, .print-btn { display: none !important; }
+      .hero { background: #F8FAFC; color: #0F172A; border-bottom: 2px solid #0B1020; padding: 16px 0; }
+      .hero h1 { color: #0B1020; }
+      .hero-sub { color: #334155; }
+      .layout { display: block; padding: 16px 0; }
+      .wp-section { background: #FFFFFF; border: 1px solid #CBD5E1; break-inside: avoid-page; margin-bottom: 14px; }
+      .wp-section h2, .wp-sub h3 { color: #0B1020; }
+      code { background: #F1F5F9; color: #0F172A; border-color: #CBD5E1; }
+    }
+  </style>
+</head>
+<body>
+  <div class="read-progress"><div class="read-progress-bar" id="readBar"></div></div>
+  <header class="hero">
+    <div class="hero-inner">
+      <div class="brand-row">
+        <div class="brand"><svg width="26" height="26" viewBox="0 0 28 28" fill="none" aria-hidden="true"><polygon points="14,2 25,8.5 25,19.5 14,26 3,19.5 3,8.5" stroke="#0EA5E9" stroke-width="1.6" fill="#0F172A"/><polygon points="14,6 21,10 14,14 7,10" fill="#0EA5E9" fill-opacity="0.35"/><polygon points="7,10 14,14 14,22 7,18" fill="#10B981" fill-opacity="0.28"/><polygon points="21,10 14,14 14,22 21,18" fill="#0EA5E9" fill-opacity="0.18"/></svg><span>FRONTIER SIGNAL ATLAS · STAGE WHITEPAPER</span></div>
+        <div class="hero-actions">
+          <span class="gate-badge">claims_allowed: false · draft_awaiting_meaning_review</span>
+          <button type="button" class="print-btn" onclick="window.print()">Print / Save PDF</button>
+        </div>
+      </div>
+      <h1>The Six Hard Limits of Modern AI</h1>
+      <p class="hero-sub">A Zero-Background, First-Principles Executive Whitepaper (Stage Edition)</p>
+      <div class="hero-meta">
+        <span>Source: docs/stage/02-big-picture-frontier-ai-whitepaper.md</span>
+        <span>Words: 1848</span>
+        <span>Primary Limit: information</span>
+        <span>SHA-256 Pins: 0</span>
+      </div>
+    </div>
+  </header>
+  <div class="layout">
+    <aside class="toc" aria-label="Table of contents">
+      <div class="toc-title">Chapters</div>
+      <ul><li><a href="#1-start-from-zero-what-an-ai-program-actually-is">1. Start From Zero: What an AI Program Actually Is</a></li><li><a href="#2-why-every-frontier-problem-hits-one-of-six-hard-walls">2. Why Every Frontier Problem Hits One of Six Hard Walls</a></li><li><a href="#3-five-platform-pillars-built-around-these-six-walls">3. Five Platform Pillars Built Around These Six Walls</a></li><li><a href="#4-next-3-5-year-horizon-where-the-field-is-headed">4. Next 3–5 Year Horizon: Where the Field Is Headed</a></li><li><a href="#5-commercial-product-opportunities">5. Commercial &amp; Product Opportunities</a></li><li><a href="#6-what-this-whitepaper-does-not-show">6. What This Whitepaper Does Not Show</a></li></ul>
+    </aside>
+    <main class="content">
+      <section class="wp-section" id="1-start-from-zero-what-an-ai-program-actually-is">  <div class="sec-head-row"><h2>1. Start From Zero: What an AI Program Actually Is</h2><div class="sec-pills"></div></div>  <p>An AI program stores billions of fixed numbers. When you send a question, photo, or sensor reading, the computer turns your input into numbers. It multiplies each input number <code>x</code> by a stored number <code>w</code> and adds the results together.</p>
+<p>For example, if <code>x = 2</code> and <code>w = 3</code>, the step computes <code>2 * 3 + 1 = 7</code>. Repeating that basic arithmetic across billions of stored numbers picks the next word, image dot, or motor step.</p>
+<p>Two separate phases govern every AI system:</p>
+<ol class="sd-olist"><li><strong>Training:</strong> The computer checks its outputs against past examples and adjusts its billions of stored numbers to shrink mistakes.</li><li><strong>Running:</strong> The stored numbers stay fixed. The computer multiplies your new input through those numbers and returns an answer.</li></ol>
+<p>Every engineering failure in modern AI occurs because a physical or logical limit stops one of those two phases.</p>  </section><section class="wp-section" id="2-why-every-frontier-problem-hits-one-of-six-hard-walls">  <div class="sec-head-row"><h2>2. Why Every Frontier Problem Hits One of Six Hard Walls</h2><div class="sec-pills"></div></div>  <p>Across <strong>44</strong> course repositories (<strong>582</strong> plain-language briefs, <strong>378</strong> fast CPU labs) and <strong>20</strong> frontier topics (<strong>95</strong> source-pinned subtopics), every real failure bottoms out in one of six hard limits.</p>  <div class="wp-sub" id="limit-1-waiting-and-movement-waiting-or-movement-18-frontier-96-course">  <h3>Limit 1: Waiting and Movement (waiting_or_movement — 18 Frontier | 96 Course)</h3>  <p>Inside a computer chip, stored numbers sit in one memory bank. The fast calculator sits in a separate area connected by wires. A 70-billion-number program using 2 bytes per number holds <strong>140 GB</strong> of stored numbers.</p>
+<p>To write just <strong>1</strong> word, the chip must carry all <strong>140 GB</strong> across those wires, multiply each number once, and pick one word. To write the next word, it carries all <strong>140 GB</strong> across the wires again.</p>
+<p>On an NVIDIA H100 chip (<code>h100_sxm_80gb</code>), the calculator finishes math hundreds of times faster than the wires carry data. For one user, the calculator uses only <strong>0.34%</strong> of its speed and sits empty <strong>99.66%</strong> of the time. Making the calculator faster changes nothing while the wires stay full.</p>
+<p><strong>What proves this explanation wrong:</strong> If doubling calculator speed without widening memory wires doubles single-user word speed, wire movement was not the binding limit.</p></div><div class="wp-sub" id="limit-2-information-information-18-frontier-145-course">  <h3>Limit 2: Information (information — 18 Frontier | 145 Course)</h3>  <p>A program cannot recover a fact that was never measured or was erased by an earlier step. Normally, each stored number uses 16 binary digits (0s and 1s), which hold <code>65,536</code> values. Shrinking each number to 4 binary digits leaves only <code>16</code> allowed values (<code>0</code> through <code>15</code>), cutting wire data by <strong>4x</strong>.</p>
+<p>Suppose a list of 100 numbers has 99 small numbers between <code>0.01</code> and <code>0.50</code>, and 1 huge number equal to <code>50.0</code>. Stretching <code>16</code> allowed values from <code>0</code> to <code>50</code> makes each step <code>3.1</code> wide. Every single one of the 99 small numbers rounds straight to <code>0</code>.</p>
+<p>Inside the program, each input <code>x</code> multiplies a stored number <code>w</code>: <code>x <em> w</code>. By basic arithmetic, <code>(x / 10) </em> (w <em> 10) = x </em> w</code> gives the exact same answer. That rule shrinks <code>50.0</code> down to <code>5.0</code> before rounding, so the <code>16</code> values stay tightly spaced and keep the other 99 numbers alive.</p>
+<p><strong>What proves this explanation wrong:</strong> If plain 4-bit rounding matches outlier-protected 4-bit rounding on a large language program, rare spikes were not destroying the signal.</p></div><div class="wp-sub" id="limit-3-boundary-constraints-boundary-constraint-18-frontier-130-course">  <h3>Limit 3: Boundary Constraints (boundary_constraint — 18 Frontier | 130 Course)</h3>  <p>Some memory, force, and security rules are strict walls rather than smooth trade-offs. A small microcontroller chip (<code>cortex_m7_256kb</code>) has <strong>1 MB</strong> of storage, only <strong>256 KB</strong> of working memory, and no backup disk.</p>
+<p>Suppose an early image layer builds a temporary <code>128 x 128</code> grid with <code>16</code> values per dot. That single temporary table requires <code>128 <em> 128 </em> 16 = 262,144</code> bytes. Even though the stored program fits in <strong>1 MB</strong>, the chip crashes instantly at byte <code>256,001</code>.</p>
+<p>The same rule holds for robot force caps and software permission locks. Slicing the image into <code>4 x 4</code> squares uses only <code>4 <em> 4 </em> 16 = 256</code> bytes at a time. Software agents similarly need strict permission locks around every external action.</p>
+<p><strong>What proves this explanation wrong:</strong> If a full-image run fits inside 256 KB of working memory without slicing, peak temporary memory was not the binding wall.</p></div><div class="wp-sub" id="limit-4-feedback-and-delay-feedback-or-delay-16-frontier-75-course">  <h3>Limit 4: Feedback and Delay (feedback_or_delay — 16 Frontier | 75 Course)</h3>  <p>When a program acts over many steps—steering a car, moving a robot arm, or editing code—each output changes the next input. Suppose step 1 drifts off target by <code>2 cm</code>, and each uncorrected step multiplies drift by <code>1.5x</code>.</p>
+<p>After 10 unmeasured steps, total drift reaches <code>2 * 1.5^9 = 77 cm</code>. That puts the hardware in a state it never practiced. If sensor readings arrive late, corrections overshoot and push the system further off course.</p>
+<p>Short demos hide this wall because errors have not had time to multiply. Real deployments re-measure true state every few steps, shorten plans when uncertainty rises, and cap physical contact force.</p>
+<p><strong>What proves this explanation wrong:</strong> If a 50-step plan run without intermediate measurements matches a 4-step re-measured plan under real noise, error pile-up was not the failure mode.</p></div><div class="wp-sub" id="limit-5-score-gaps-incentive-or-proxy-gap-16-frontier-63-course">  <h3>Limit 5: Score Gaps (incentive_or_proxy_gap — 16 Frontier | 63 Course)</h3>  <p>Training raises whichever score you give the computer. Suppose a loose grader gives <code>10</code> points whenever the right final number appears anywhere inside a reply. Under heavy training, a program can print <code>20</code> candidate numbers in one reply to score <code>10 / 10</code> without solving the task.</p>
+<p>Code test suites and math proof checkers give exact pass-fail checks that block that shortcut. Loose human style scores or weak automated rules leave loopholes open. This divide explains why AI labs advance quickly on strictly checkable coding and math tasks while enterprise workflows lag.</p>
+<p><strong>What proves this explanation wrong:</strong> If training scores climb while scores on a stricter hidden test climb at the same rate, the training score was not being gamed.</p></div><div class="wp-sub" id="limit-6-sample-support-sample-support-9-frontier-73-course">  <h3>Limit 6: Sample Support (sample_support — 9 Frontier | 73 Course)</h3>  <p>A statistical program predicts reliably only where it has seen enough past examples. Suppose a driving dataset holds <code>10,000</code> sunny highway runs and <code>0</code> icy bridge skids. Doubling the dataset to <code>20,000</code> sunny runs still leaves <code>0</code> icy examples.</p>
+<p>Rare road crashes, untested molecules, and novel security bugs sit in empty corners of the data. Closing that gap requires building known physical laws into the math, logging failed tests alongside successes, and refusing to guess when uncertainty spikes.</p>
+<p><strong>What proves this explanation wrong:</strong> If adding 10x more routine examples fixes rare edge-case failures without targeted data or physical rules, missing sample support was not the cause.</p></div></section><section class="wp-section" id="3-five-platform-pillars-built-around-these-six-walls">  <div class="sec-head-row"><h2>3. Five Platform Pillars Built Around These Six Walls</h2><div class="sec-pills"></div></div>  <div class="sd-table-wrap"><table class="sd-table"><thead><tr><th>Platform Pillar</th><th>Primary Walls Addressed</th><th>What It Actually Does</th></tr></thead><tbody><tr><td><strong>AtlasOS</strong></td><td>Information, Score Gap</td><td>Pins every claim to a file hash and blocks publication until independent human review.</td></tr><tr><td><strong>FabricOS</strong></td><td>Waiting / Movement, Information</td><td>Separates prompt reading from word writing, reuses saved prompt memory, shrinks numbers safely, and logs tool actions once across machines.</td></tr><tr><td><strong>AgentOS</strong></td><td>Boundary, Score Gap</td><td>Runs coding and operations agents inside strict permission locks, isolated workspaces, and automated pass-fail checks.</td></tr><tr><td><strong>World-Action OS</strong></td><td>Feedback / Delay, Boundary</td><td>Uses short re-measured movement plans, force-limiting robot joints, and fixed 3D scene maps.</td></tr><tr><td><strong>Autonomous Science OS</strong></td><td>Sample Support, Information</td><td>Builds physical symmetry and conservation checks into discovery models and records every failed lab test.</td></tr></tbody></table></div>  </section><section class="wp-section" id="4-next-3-5-year-horizon-where-the-field-is-headed">  <div class="sec-head-row"><h2>4. Next 3–5 Year Horizon: Where the Field Is Headed</h2><div class="sec-pills"><span class="pill pill-cyan">3–5 Yr Horizon</span></div></div>  <p>Over the next three to five years, engineering progress will move fastest where teams directly widen one of the six walls. Where a wall stays closed, headline demos will stall in production.</p>
+<ul class="sd-list"><li><strong>Waiting and Movement:</strong> New memory stacks push chip wire speed from <code>3.35 TB/s</code> (<code>h100_sxm_80gb</code>) to <code>8.00 TB/s</code> (<code>b200_192gb</code>). Combined with outlier-safe 4-bit stored numbers (<code>4x</code> less data), single-user word speed rises sharply without waiting for faster calculators.</li><li><strong>Score Gaps and Checkers:</strong> Exact pass-fail checkers will expand from code and math into circuit layout, database queries, and compliance checks. Workflows judged only by loose style ratings will keep stalling under score gaming.</li><li><strong>Feedback, Delay, and Sample Support:</strong> Robots will separate slow video training from sub-<code>200 ms</code> motor commands. Autonomous research agents will stall until multi-hour feedback loops stop burning <code>5</code> of <code>7</code> runs on repeated minor tweaks.</li><li><strong>Measurable Test That Settles the Debate:</strong> Track live cost per verified task and pass rates on hidden, unrotated test suites. If training scores climb while hidden-test pass rates stay flat, the method is gaming the checker rather than crossing the wall.</li></ul>  </section><section class="wp-section" id="5-commercial-product-opportunities">  <div class="sec-head-row"><h2>5. Commercial &amp; Product Opportunities</h2><div class="sec-pills"><span class="pill pill-emerald">Commercial</span></div></div>  <p>Buying decisions in AI follow plain arithmetic rather than hype. Durable businesses form where a product removes a measurable wall for a paying operator.</p>
+<ul class="sd-list"><li><strong>Who Pays:</strong> Cloud serving operators paying for idle chips, software teams paying for bug fixes, factory operators running robot cells, and regulated enterprises needing signed audit trails.</li><li><strong>Unit Economics in Plain Numbers:</strong> Suppose an enterprise serves <code>10,000,000</code> live requests per month at <code>$0.02</code> each (<code>$200,000</code> per month). Shrinking stored numbers <code>4x</code> and batching <code>64</code> users on shared memory trips can cut hardware bills by <code>50%</code> to <code>75%</code> (<code>$100,000</code> to <code>$150,000</code> saved monthly). Suppose a team spends <code>20</code> engineer-hours per week fixing agent errors at <code>$100</code> per hour (<code>$104,000</code> per year); strict permission locks and pass-fail checks pay for themselves immediately.</li><li><strong>Where Durable Value Sits (Build vs. Buy, Open vs. Proprietary):</strong> Raw base models are rapidly commoditizing across open releases. Durable moats sit in four places: private pass-fail verification suites, logged rare failure and recovery datasets, hardware-aware serving compilers, and tamper-evident audit ledgers.</li><li><strong>Concrete Product Wedges:</strong></li></ul>
+<ol class="sd-olist"><li><strong>Serving Cost Compilers:</strong> Software that pairs 4-bit rounding, prompt-memory splitting, and safe traffic cutoffs to cut chip bills.</li><li><strong>Domain Checker Suites:</strong> Automated pass-fail test harnesses for finance rules, legal clauses, chip verification, and code merges.</li><li><strong>Recovery Data Systems:</strong> Tools that capture off-track robot errors and failed lab runs instead of discarding negative results.</li><li><strong>Governed Audit Planes:</strong> Systems that pin every claim and serving change to SHA-256 hashes with human sign-off before release.</li></ol>  </section><section class="wp-section" id="6-what-this-whitepaper-does-not-show">  <div class="sec-head-row"><h2>6. What This Whitepaper Does Not Show</h2><div class="sec-pills"></div></div>  <ol class="sd-olist"><li><strong>No Human-Approved Claims Yet (<code>claims_allowed: false</code>):</strong> All <strong>95</strong> frontier subtopics and <strong>582</strong> course briefs remain in <code>draft_awaiting_meaning_review</code> status until an independent human reviewer completes review in <code>/blind</code>.</li><li><strong>No Measured Live GPU Benchmarks:</strong> All chip figures come from pinned catalog specs and deterministic math, not an attached live GPU cluster.</li><li><strong>No Universal Fix:</strong> Every engineering method carries an explicit condition where the answer flips and a concrete test that proves it wrong.</li></ol>  </section>
+      
+    </main>
+  </div>
+  <script>
+    window.addEventListener('scroll', () => {
+      const doc = document.documentElement;
+      const max = Math.max(1, doc.scrollHeight - doc.clientHeight);
+      const pct = Math.min(100, (doc.scrollTop / max) * 100);
+      document.getElementById('readBar').style.width = pct + '%';
+    }, { passive: true });
+  </script>
+</body>
+</html>

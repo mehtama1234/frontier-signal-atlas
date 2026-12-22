@@ -1,0 +1,36 @@
+{
+  "slug": "tito-async-rl-harness-flywheel",
+  "title": "Token-In-Token-Out (TITO) Verified Trace Logging Into Bounded-Staleness Async RL",
+  "venue_or_source": "CMU 11-768 AI Agents & Agentic RL Infrastructure Literature",
+  "year": 2026,
+  "lens": "industrial_lab",
+  "source_ref": "cmu-11768-ai-agents-concepts-research/analysis/why-ladder/async_grpo_stragglers_and_prefix_trees.json",
+  "source_sha256": "17ab3e88da55209d7689daf90acc90a0898c8795bd04e95702fab60ab01a63f9",
+  "inspection_scope": "complete_source_read",
+  "review_status": "draft_awaiting_meaning_review",
+  "claims_allowed": false,
+  "fundamental_limit": "waiting_or_movement",
+  "core_claim": "Logging exact token-level tool traces from executable FAIL_TO_PASS tasks lets bounded-staleness async RL distill harness skills directly into weights.",
+  "mechanism_delta": "Preserves exact token trajectories and importance weights across asynchronous rollout workers with staleness caps.",
+  "verified_vs_unverified": {
+    "establishes": "Establishes solve-rate gains and per-task token reductions over static prompt-patched harnesses.",
+    "does_not_establish": "Does not establish stability when policy staleness exceeds bounded importance-sampling caps."
+  },
+  "product_implication": "Connects AgentOS verified run logs to FabricOS post-training compute plans.",
+  "theme_ids": [
+    "ai_infrastructure_training_and_serving",
+    "end_to_end_ai_agents_systems_safety_and_trust"
+  ],
+  "trend_slugs": [
+    "agentic-rl-systems-tito-async",
+    "harness-vs-weights-migration",
+    "async-rlvr-post-training-infra"
+  ],
+  "bet_slugs": [
+    "harness-to-weights-async-rl-flywheel"
+  ],
+  "north_star_ids": [
+    "agent-os",
+    "fabric-os"
+  ]
+}

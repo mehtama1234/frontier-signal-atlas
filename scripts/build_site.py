@@ -9,13 +9,48 @@ from pathlib import Path
 
 from labs_bundle import LAB_META, LABS_JS, THEME_TO_LAB, lab_container_html
 from studio_builder import build_studio_page
-from atlas_views import build_graph_page, build_search_page
+from atlas_views import build_graph_page, build_papers_page, build_search_page, build_vision_page
+from whitepapers_decks_views import (
+    build_deck_presenter,
+    build_decks_index,
+    build_prototypes_page,
+    build_whitepaper_detail,
+    build_whitepapers_index,
+)
+from iso25d_illustrations import (
+    render_limit_25d,
+    render_pillar_25d,
+    svg_limit_distribution_chart,
+)
 from signal_cli import compute_trend_status
 
 ROOT = Path(__file__).resolve().parents[1]
 SITE = ROOT / "site"
 TRENDS_DIR = ROOT / "analysis" / "trends"
 BETS_DIR = ROOT / "analysis" / "bets"
+
+THEME_TO_PILLAR = {
+    "test_time_compute_and_self_improvement": "verifiable-reasoning-and-data-flywheels",
+    "data_flywheels_continual_learning_and_memory": "verifiable-reasoning-and-data-flywheels",
+    "efficient_ai_systems_and_hardware_codesign": "memory-bandwidth-serving-and-hardware-codesign",
+    "ai_infrastructure_training_and_serving": "memory-bandwidth-serving-and-hardware-codesign",
+    "physical_ai_control_and_world_models": "world-models-and-embodied-physical-control",
+    "world_models_industrial_verticals": "world-models-and-embodied-physical-control",
+    "world_model_evaluation_and_economics": "world-models-and-embodied-physical-control",
+    "generative_flows_sdes_and_embodied_manipulation": "world-models-and-embodied-physical-control",
+    "multimodal_grounding_fusion_and_new_senses": "world-models-and-embodied-physical-control",
+    "ai_native_software_engineering": "ai-native-software-factories-and-vericoding",
+    "autonomous_software_factories_and_ops": "ai-native-software-factories-and-vericoding",
+    "end_to_end_ai_agents_systems_safety_and_trust": "alignment-interpretability-and-tool-safety",
+    "preference_alignment_interpretability_and_safety": "alignment-interpretability-and-tool-safety",
+    "representation_geometry_and_efficient_models": "geometry-invariants-and-scientific-discovery",
+    "scientific_discovery_and_structure_recovery": "geometry-invariants-and-scientific-discovery",
+    "ai_for_science_bio_and_materials": "geometry-invariants-and-scientific-discovery",
+    "strategic_agents_and_market_mechanisms": "strategic-agents-markets-and-collective-cascades",
+    "collective_dynamics_and_phase_transitions": "strategic-agents-markets-and-collective-cascades",
+    "information_limits_convexity_and_causal_rigor": "information-convexity-causality-and-quorum-ops",
+    "distributed_consensus_parallel_silicon_and_production_ai": "information-convexity-causality-and-quorum-ops",
+}
 
 LIMIT_LABELS = {
     "information": "Information",
@@ -173,11 +208,17 @@ def shell(title: str, active: str, hero_html: str, main_html: str, depth: int = 
         ("workbench", f"{prefix}workbench.html", "Review Workbench"),
         ("watchlist", f"{prefix}watchlist.html", "Watchlist"),
         ("opportunities", f"{prefix}opportunities.html", "Collision Bets"),
+        ("papers", f"{prefix}papers.html", "Papers"),
+        ("whitepapers", f"{prefix}whitepapers.html", "Whitepapers"),
+        ("decks", f"{prefix}decks.html", "Conference Decks"),
+        ("prototypes", f"{prefix}prototypes.html", "Prototypes"),
+        ("vision", f"{prefix}vision.html", "Vision"),
         ("digest", f"{prefix}digest.html", "Digest"),
         ("bridge", f"{prefix}course-bridge.html", "27-Repo Portal"),
         ("graph", f"{prefix}graph.html", "Concept Graph"),
         ("search", f"{prefix}search.html", "Search"),
         ("studio", f"{prefix}studio.html", "Studio"),
+        ("os_studio", f"{prefix}os/index.html", "OS Studio (39 Courses)"),
     ]
     nav_html = "".join(
         f'<a href="{href}" class="{"active" if key == active else ""}">{label}</a>'
@@ -191,6 +232,8 @@ def shell(title: str, active: str, hero_html: str, main_html: str, depth: int = 
   <meta name="viewport" content="width=device-width, initial-scale=1" />
   <title>{esc(title)} · Frontier Signal Desk v2</title>
   <link rel="stylesheet" href="{prefix}style.css" />
+  <link rel="stylesheet" href="{prefix}signal-desk-theme.css" />
+  <script defer src="{prefix}cmd-palette.js"></script>
 </head>
 <body>
   <header class="topbar">
@@ -220,8 +263,10 @@ def build_index(taxonomy: dict, trends: dict[str, dict], graph: dict, bets: list
     filter_pills = ['<button class="pill active" data-limit="all">All limits</button>'] + [
         f'<button class="pill" data-limit="{k}">{esc(v)}</button>' for k, v in LIMIT_LABELS.items()
     ]
+    limit_counts = dict(Counter(t["why_ladder"]["fundamental_limit"] for t in trends.values()))
     sections = [
-        f'<div class="banner"><strong>Review Gate:</strong> All {len(trends)} trend briefs and {len(bets)} bet memos remain at <code>review_status: draft_awaiting_meaning_review</code> (<code>claims_allowed: false</code>) until you review them in the <a href="workbench.html">Meaning-Review Workbench</a>.</div>',
+        f'<div class="panel" style="margin-bottom:1.2rem;border-left:4px solid var(--teal);"><p class="eyebrow">New Here? 30-Second Plain-English Guide (Zero Background Needed)</p><h2 style="margin:0.2rem 0 0.5rem;">What This Site Does in Four Plain Steps</h2><ol style="margin:0;padding-left:1.2rem;line-height:1.6;"><li><strong>Start with the 6 real limits:</strong> Every AI failure comes down to missing facts, slow memory wires, late feedback, unseen examples, hard safety fences, or loose scorecards.</li><li><strong>Compare 3 real angles:</strong> For each of the {len(trends)} trends, we separate what university math proves, what labs build, and where real companies hit failures.</li><li><strong>See where the field is headed &amp; who pays:</strong> Every field includes a plain-language <strong>Next 3–5 Years</strong> outlook and <strong>Commercial Opportunities</strong> guide.</li><li><strong>Test on a laptop &amp; wait for human review:</strong> Every core idea has a repeatable Python check and stays locked at <code>claims_allowed: false</code> until a human checks it in the <a href="workbench.html">Review Workbench</a>.</li></ol></div>',
+        f'<div class="panel" style="display:grid;grid-template-columns:repeat(auto-fit,minmax(310px,1fr));gap:1rem;align-items:center;margin-bottom:1.4rem;"><div><p class="eyebrow">Executive, Investor &amp; Community Distribution Suite</p><h2 style="margin-top:0;">Whitepapers, Conference Decks, Investor Pitch &amp; Live Tools</h2><p>Read any field from scratch in everyday words: 9 plain-language whitepapers (with Next 3–5 Years &amp; Commercial Opportunities), 7 presentation-ready 16:9 decks (including our 12-slide Investor &amp; Enterprise Pitch Deck), 16 Coffee &amp; Cream PDFs, and 7 runnable Python prototypes.</p><div style="display:flex;flex-wrap:wrap;gap:0.5rem;"><a class="pill active" href="whitepapers.html">9 Whitepapers (PDF)</a><a class="pill" style="background:#a64b2a;color:#fffdf9;border-color:#a64b2a;font-weight:700;" href="decks/deck-06-investor-and-enterprise-pitch.html">Investor Pitch Deck (DECK-06)</a><a class="pill" href="decks.html">All 7 Slide Decks (16:9 PDF)</a><a class="pill" href="prototypes.html">7 Live Demos</a></div></div><div>{svg_limit_distribution_chart(limit_counts, f"{len(trends)} Tracked Trends")}</div></div>',
         f'<div class="filters" id="limit-filters">{"".join(filter_pills)}</div>',
     ]
 
@@ -786,7 +831,19 @@ def build_trend_page(theme: dict, t: dict, trend_signals: list[dict]) -> str:
         for s in trend_signals
     )
 
+    pillar_slug = THEME_TO_PILLAR.get(theme["id"], "verifiable-reasoning-and-data-flywheels")
+    plates_html = f"""<section class="panel">
+  <p class="eyebrow">Bespoke 2.5D Coffee &amp; Cream Architectural Plates</p>
+  <h2>System Architecture &amp; Binding Fundamental Limit</h2>
+  <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(310px,1fr));gap:1rem;">
+    <div>{render_pillar_25d(pillar_slug)}</div>
+    <div>{render_limit_25d(lim)}</div>
+  </div>
+</section>"""
+
     main = f"""<div class="banner"><strong>Review Gate:</strong> <code>{esc(t['review_status'])}</code> · <code>claims_allowed: {str(t['claims_allowed']).lower()}</code> · Pinned source: <code>{esc(t['source_repo'])}/{esc(t['source_path'])}</code> (<code>sha256: {esc(t['source_sha256'][:12])}…</code>, {esc(t['inspection_scope'])}) · <a href="../workbench.html">Review in Workbench →</a></div>
+
+{plates_html}
 
 <section class="panel">
   <p class="eyebrow">Three-Lens Triangulation</p>
@@ -971,19 +1028,56 @@ def main() -> int:
         build_watchlist(taxonomy, trends, signal_data, drift_report, observation_candidates),
         encoding="utf-8",
     )
+    papers_dir = ROOT / "analysis" / "papers"
+    papers = [json.loads(p.read_text(encoding="utf-8")) for p in sorted(papers_dir.glob("*.json"))] if papers_dir.exists() else []
+    vision_map_path = ROOT / "data" / "vision-map.json"
+    vision_map = json.loads(vision_map_path.read_text(encoding="utf-8")) if vision_map_path.exists() else {}
+
     (SITE / "opportunities.html").write_text(build_opportunities(bets, trends, bet_results), encoding="utf-8")
+    (SITE / "papers.html").write_text(build_papers_page(papers, trends, bets, vision_map, shell), encoding="utf-8")
+    (SITE / "vision.html").write_text(build_vision_page(vision_map, trends, shell), encoding="utf-8")
     (SITE / "digest.html").write_text(build_digest(taxonomy, trends, signal_data, review_ledger, bets, bet_results), encoding="utf-8")
     (SITE / "course-bridge.html").write_text(build_course_bridge(graph), encoding="utf-8")
     (SITE / "graph.html").write_text(build_graph_page(taxonomy, trends, graph, bets, bet_results, shell), encoding="utf-8")
     (SITE / "search.html").write_text(build_search_page(taxonomy, trends, graph, bets, bet_results, signal_data, shell), encoding="utf-8")
     (SITE / "studio.html").write_text(build_studio_page(taxonomy, trends, graph, shell), encoding="utf-8")
+
+    wp_path = ROOT / "data" / "whitepapers.json"
+    dk_path = ROOT / "data" / "decks.json"
+    lab_res_path = ROOT / "data" / "exports" / "lab-verification-results.json"
+    limit_counts = dict(Counter(t["why_ladder"]["fundamental_limit"] for t in trends.values()))
+    lab_list = json.loads(lab_res_path.read_text(encoding="utf-8")).get("labs", []) if lab_res_path.exists() else []
+    if wp_path.exists():
+        wps = json.loads(wp_path.read_text(encoding="utf-8")).get("whitepapers", [])
+        (SITE / "whitepapers").mkdir(parents=True, exist_ok=True)
+        (SITE / "whitepapers.html").write_text(build_whitepapers_index(wps, limit_counts, lab_list, shell), encoding="utf-8")
+        for wp in wps:
+            (SITE / "whitepapers" / f"{wp['slug']}.html").write_text(
+                build_whitepaper_detail(wp, limit_counts, lab_list, shell), encoding="utf-8"
+            )
+    if dk_path.exists():
+        dks = json.loads(dk_path.read_text(encoding="utf-8")).get("decks", [])
+        (SITE / "decks").mkdir(parents=True, exist_ok=True)
+        (SITE / "decks.html").write_text(build_decks_index(dks, limit_counts, shell), encoding="utf-8")
+        for dk in dks:
+            (SITE / "decks" / f"{dk['slug']}.html").write_text(
+                build_deck_presenter(dk, limit_counts, lab_list), encoding="utf-8"
+            )
+    proto_path = ROOT / "data" / "prototype-results.json"
+    if proto_path.exists():
+        proto_data = json.loads(proto_path.read_text(encoding="utf-8"))
+        (SITE / "prototypes.html").write_text(build_prototypes_page(proto_data, shell), encoding="utf-8")
     for theme in taxonomy["themes"]:
         for sub in theme["subthemes"]:
             slug = sub["slug"]
             (SITE / "trends" / f"{slug}.html").write_text(
                 build_trend_page(theme, trends[slug], by_slug_sigs[slug]), encoding="utf-8"
             )
-    print(f"built Signal Desk v2 site -> {SITE} (12 hub pages + {len(trends)} trend pages + {len(LAB_META)} Zero-GPU labs)")
+    from s2s_site import build as build_s2s  # S2S drawing-set pages under site/s2s/
+
+    s2s_pages = build_s2s()
+    print(f"built S2S drawing-set pages -> {SITE / 's2s'} ({s2s_pages} pages)")
+    print(f"built Signal Desk v2 site -> {SITE} (14 hub pages + {len(trends)} trend pages + {len(LAB_META)} Zero-GPU labs)")
     return 0
 
 

@@ -1,0 +1,205 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>World Models in Production: Driving, Scientific &amp; Digital Simulators — Frontier Signal Atlas Whitepaper</title>
+  <meta name="description" content="A Zero-Background, First-Principles Executive Whitepaper (Stage Edition)" />
+  <meta property="og:type" content="article" />
+  <meta property="og:title" content="World Models in Production: Driving, Scientific &amp; Digital Simulators" />
+  <meta property="og:description" content="A Zero-Background, First-Principles Executive Whitepaper (Stage Edition)" />
+  <meta property="og:site_name" content="Frontier Signal Atlas" />
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:title" content="World Models in Production: Driving, Scientific &amp; Digital Simulators" />
+  <meta name="twitter:description" content="A Zero-Background, First-Principles Executive Whitepaper (Stage Edition)" />
+  <style>
+    :root {
+      --canvas: #0B1020;
+      --surface: #11182C;
+      --ink: #F8FAFC;
+      --body-ink: #E2E8F0;
+      --muted: #94A3B8;
+      --cyan: #0EA5E9;
+      --emerald: #10B981;
+      --amber: #F59E0B;
+      --border: rgba(148,163,184,0.22);
+    }
+    * { box-sizing: border-box; }
+    html { scroll-behavior: smooth; }
+    body {
+      margin: 0;
+      background: var(--canvas);
+      color: var(--body-ink);
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Inter, Roboto, Helvetica, Arial, sans-serif;
+      line-height: 1.68;
+    }
+    .read-progress {
+      position: fixed; top: 0; left: 0; right: 0; height: 3px;
+      background: rgba(148,163,184,0.16); z-index: 40;
+    }
+    .read-progress-bar {
+      height: 100%; width: 0%;
+      background: linear-gradient(90deg, var(--cyan), var(--emerald));
+    }
+    .hero {
+      border-bottom: 1px solid var(--border);
+      background: radial-gradient(circle at 86% 18%, rgba(14,165,233,0.18), transparent 45%), var(--surface);
+      padding: 40px 24px 32px;
+    }
+    .hero-inner { max-width: 1120px; margin: 0 auto; }
+    .brand-row {
+      display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: 12px;
+      margin-bottom: 18px;
+    }
+    .brand {
+      display: flex; align-items: center; gap: 10px;
+      font-size: 11px; font-weight: 700; letter-spacing: 0.12em; color: var(--cyan); text-transform: uppercase;
+    }
+    .hero-actions { display: flex; gap: 8px; flex-wrap: wrap; align-items: center; }
+    .gate-badge {
+      font-family: ui-monospace, monospace; font-size: 11px; padding: 4px 10px; border-radius: 999px;
+      background: rgba(245,158,11,0.14); border: 1px solid rgba(245,158,11,0.45); color: #FCD34D;
+    }
+    .print-btn {
+      background: var(--cyan); color: #04131E; border: none; border-radius: 8px;
+      padding: 6px 13px; font-size: 12px; font-weight: 700; cursor: pointer;
+    }
+    .hero h1 {
+      margin: 0 0 8px; font-size: clamp(28px, 3.6vw, 44px); line-height: 1.12; color: var(--ink);
+      letter-spacing: -0.02em;
+    }
+    .hero-sub { margin: 0 0 14px; font-size: 17px; color: #BAE6FD; }
+    .hero-meta {
+      display: flex; flex-wrap: wrap; gap: 16px;
+      font-family: ui-monospace, monospace; font-size: 12px; color: var(--muted);
+    }
+    .layout {
+      max-width: 1120px; margin: 0 auto; padding: 32px 24px 72px;
+      display: grid; grid-template-columns: 240px minmax(0, 1fr); gap: 36px; align-items: start;
+    }
+    .toc {
+      position: sticky; top: 24px;
+      background: var(--surface); border: 1px solid var(--border); border-radius: 12px; padding: 16px;
+    }
+    .toc-title {
+      font-size: 11px; text-transform: uppercase; letter-spacing: 0.1em; color: var(--cyan);
+      font-weight: 700; margin: 0 0 10px;
+    }
+    .toc ul { list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; gap: 8px; }
+    .toc a { color: var(--muted); text-decoration: none; font-size: 13px; line-height: 1.35; display: block; }
+    .toc a:hover { color: var(--ink); }
+    .content { min-width: 0; display: flex; flex-direction: column; gap: 28px; }
+    .wp-section {
+      background: var(--surface); border: 1px solid var(--border); border-radius: 12px; padding: 24px 28px;
+    }
+    .sec-head-row {
+      display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 10px;
+      border-bottom: 1px solid var(--border); padding-bottom: 10px; margin-bottom: 14px;
+    }
+    .wp-section h2 { margin: 0; font-size: 22px; color: var(--ink); }
+    .wp-sub { margin-top: 18px; padding-top: 14px; border-top: 1px dashed var(--border); }
+    .wp-sub h3 { margin: 0 0 10px; font-size: 17px; color: #7DD3FC; }
+    .sec-pills { display: flex; gap: 6px; }
+    .pill {
+      font-size: 11px; font-weight: 700; padding: 2px 8px; border-radius: 999px;
+      font-family: ui-monospace, monospace;
+    }
+    .pill-cyan { background: rgba(14,165,233,0.16); color: #7DD3FC; border: 1px solid rgba(14,165,233,0.4); }
+    .pill-emerald { background: rgba(16,185,129,0.16); color: #6EE7B7; border: 1px solid rgba(16,185,129,0.4); }
+    .sd-list, .sd-olist { padding-left: 22px; margin: 10px 0; }
+    .sd-list li, .sd-olist li { margin-bottom: 8px; }
+    .sd-quote {
+      margin: 12px 0; padding: 12px 16px; border-left: 3px solid var(--cyan);
+      background: rgba(14,165,233,0.08); border-radius: 0 8px 8px 0;
+    }
+    .sd-table-wrap { overflow-x: auto; margin: 14px 0; }
+    .sd-table { width: 100%; border-collapse: collapse; font-size: 14px; }
+    .sd-table th, .sd-table td { padding: 8px 10px; border-bottom: 1px solid var(--border); text-align: left; }
+    .sd-table th { color: var(--cyan); font-size: 11px; text-transform: uppercase; letter-spacing: 0.06em; }
+    code {
+      font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+      font-size: 0.88em; background: rgba(14,165,233,0.12);
+      border: 1px solid rgba(14,165,233,0.25); padding: 1px 5px; border-radius: 4px; color: #7DD3FC;
+    }
+    .pin-list { list-style: none; padding: 0; margin: 0; display: flex; flex-direction: column; gap: 6px; }
+    @media (max-width: 840px) {
+      .layout { grid-template-columns: 1fr; }
+      .toc { position: static; }
+    }
+    @media print {
+      @page { size: Letter portrait; margin: 0.55in; }
+      body { background: #FFFFFF; color: #0F172A; font-size: 11pt; }
+      .read-progress, .toc, .print-btn { display: none !important; }
+      .hero { background: #F8FAFC; color: #0F172A; border-bottom: 2px solid #0B1020; padding: 16px 0; }
+      .hero h1 { color: #0B1020; }
+      .hero-sub { color: #334155; }
+      .layout { display: block; padding: 16px 0; }
+      .wp-section { background: #FFFFFF; border: 1px solid #CBD5E1; break-inside: avoid-page; margin-bottom: 14px; }
+      .wp-section h2, .wp-sub h3 { color: #0B1020; }
+      code { background: #F1F5F9; color: #0F172A; border-color: #CBD5E1; }
+    }
+  </style>
+</head>
+<body>
+  <div class="read-progress"><div class="read-progress-bar" id="readBar"></div></div>
+  <header class="hero">
+    <div class="hero-inner">
+      <div class="brand-row">
+        <div class="brand"><svg width="26" height="26" viewBox="0 0 28 28" fill="none" aria-hidden="true"><polygon points="14,2 25,8.5 25,19.5 14,26 3,19.5 3,8.5" stroke="#0EA5E9" stroke-width="1.6" fill="#0F172A"/><polygon points="14,6 21,10 14,14 7,10" fill="#0EA5E9" fill-opacity="0.35"/><polygon points="7,10 14,14 14,22 7,18" fill="#10B981" fill-opacity="0.28"/><polygon points="21,10 14,14 14,22 21,18" fill="#0EA5E9" fill-opacity="0.18"/></svg><span>FRONTIER SIGNAL ATLAS · STAGE WHITEPAPER</span></div>
+        <div class="hero-actions">
+          <span class="gate-badge">claims_allowed: false · draft_awaiting_meaning_review</span>
+          <button type="button" class="print-btn" onclick="window.print()">Print / Save PDF</button>
+        </div>
+      </div>
+      <h1>World Models in Production: Driving, Scientific &amp; Digital Simulators</h1>
+      <p class="hero-sub">A Zero-Background, First-Principles Executive Whitepaper (Stage Edition)</p>
+      <div class="hero-meta">
+        <span>Source: docs/stage/whitepaper-09-world_models_industrial_verticals.md</span>
+        <span>Words: 1516</span>
+        <span>Primary Limit: sample_support</span>
+        <span>SHA-256 Pins: 3</span>
+      </div>
+    </div>
+  </header>
+  <div class="layout">
+    <aside class="toc" aria-label="Table of contents">
+      <div class="toc-title">Chapters</div>
+      <ul><li><a href="#1-start-from-zero">1. Start From Zero</a></li><li><a href="#2-deep-first-principles-analysis">2. Deep First-Principles Analysis</a></li><li><a href="#3-next-3-5-year-horizon">3. Next 3–5 Year Horizon</a></li><li><a href="#4-commercial-product-opportunities">4. Commercial &amp; Product Opportunities</a></li><li><a href="#5-what-this-whitepaper-does-not-show">5. What This Whitepaper Does Not Show</a></li><li><a href="#evidence-pins">SHA-256 Evidence Pins</a></li></ul>
+    </aside>
+    <main class="content">
+      <section class="wp-section" id="1-start-from-zero">  <div class="sec-head-row"><h2>1. Start From Zero</h2><div class="sec-pills"></div></div>  <p>A world model is a computer program that predicts what happens next when a car steers, a storm moves, or a software tool runs a command. Instead of testing every risky choice in the real world, teams run thousands of virtual trials inside the predictor first.</p>
+<p>Suppose a rare road hazard happens 1 time in 100,000 miles. Recording 100 real cases takes 10,000,000 miles of driving. Virtual trials let teams stage those rare events on demand before putting riders at risk.</p>
+<p>Production work splits into three arenas. Self-driving teams need rare road hazards that real fleets seldom see. Weather teams need fast 10-day forecasts that keep sharp storms instead of blurry averages. Software agents need runnable code rules so they cannot fool themselves with smooth text.</p>
+<p>Each arena hits a different hard limit. Rare road events lack real recordings. Real weather obeys strict energy and mass laws. Free-form text hides counting and logic bugs behind clear sentences.</p>  </section><section class="wp-section" id="2-deep-first-principles-analysis">  <div class="sec-head-row"><h2>2. Deep First-Principles Analysis</h2><div class="sec-pills"></div></div>    <div class="wp-sub" id="2-1-autonomous-driving-neural-simulators-counterfactual-long-tail-testing">  <h3>2.1 Autonomous Driving Neural Simulators &amp; Counterfactual Long-Tail Testing</h3>  <p><strong>Why It Is a Problem:</strong> Suppose a mattress falls off a truck 1 time in 100,000 miles. Collecting 100 real examples requires 10,000,000 miles of fleet driving. Replaying old road video also fails when a new car controller steers 3 meters left, because the recorded camera stays stuck on the old lane.</p>
+<p><strong>What Physically Changes &amp; Why It Works:</strong> Driving teams adapt a broad visual predictor to draw matched camera frames and 3D laser distance maps. Steering commands, road layouts, and short text descriptions steer the virtual scene. Broad training supplies shapes for rare objects, and steering inputs shift nearby traffic to match the car&#x27;s new path.</p>
+<p><strong>Hard Limit (<code>sample_support</code>):</strong> Real road miles leave huge empty gaps for rare emergencies. Virtual testing stops protecting real riders if the predictor reacts wrongly to hard braking or draws impossible 3D distances behind blocked trucks.</p>
+<p><strong>What Proves It Wrong:</strong> Test a controller trained on synthetic rare-event trials against one tested only on log replay using staged closed-track hazards. If both fail at the same rate, or if generated 3D laser distances break real line-of-sight geometry, synthetic coverage is not closing the gap.</p>
+<ul class="sd-list"><li><strong>Anchor Repo:</strong> <code>frontier-signal-atlas</code> (<code>data/sources/world-models/waymo-world-model-2026.txt</code>)</li><li><strong>Pinned SHA-256:</strong> <code>5a7a4954b1a595a5dc700f960bcc7b5bc8eb895d04f35833d7e34c87c7f8b8b5</code></li></ul></div><div class="wp-sub" id="2-2-scientific-multi-scale-world-models-weather-climate-cellular-simulators">  <h3>2.2 Scientific &amp; Multi-Scale World Models (Weather, Climate &amp; Cellular Simulators)</h3>  <p><strong>Why It Is a Problem:</strong> A fine-grid weather solver stepping every 1 minute needs 14,400 steps to simulate 10 days, burning hours on a supercomputer. Fast simple predictors skip that wait, yet they average uncertain futures together. If a storm can hit north at 120 mph or south at 120 mph, averaging both paths draws a harmless 60 mph breeze down the middle.</p>
+<p><strong>What Physically Changes &amp; Why It Works:</strong> Scientific world models learn step-by-step updates across coarse and fine globe grids from decades of past weather records. Jumping 12 hours at a time cuts a 10-day forecast to 20 steps, finishing in minutes. Sampling dozens of separate possible paths keeps sharp 120 mph storm peaks intact instead of collapsing them into one blurry average.</p>
+<p><strong>Hard Limit (<code>boundary_constraint</code>):</strong> Air, water, and heat obey strict mass and energy conservation laws. Tiny starting errors grow fast over days. Speed turns into false confidence when weather moves outside past records and learned shortcuts create or destroy energy.</p>
+<p><strong>What Proves It Wrong:</strong> Run multi-week forecasts on a learned weather or cell program and test climate conditions never seen in historical records. If the program drifts into mass or energy violations or trails physics solvers on new regimes, learned jumps alone cannot replace conservation equations.</p>
+<ul class="sd-list"><li><strong>Anchor Repo:</strong> <code>frontier-signal-atlas</code> (<code>data/sources/world-models/deepmind-gencast-2312.15796.txt</code>)</li><li><strong>Pinned SHA-256:</strong> <code>3ed64ec9cdd29f83bec182ed9ac207f1ad30d050e761e2dd33447c29e82d9531</code></li></ul></div><div class="wp-sub" id="2-3-digital-code-executable-world-models-for-reasoning-agents">  <h3>2.3 Digital, Code &amp; Executable World Models for Reasoning Agents</h3>  <p><strong>Why It Is a Problem:</strong> Suppose a 10-step puzzle starts with 4 boxes in room A and moves 3 boxes out. A text-only agent can slip and write &quot;2 boxes remain&quot; in smooth, convincing prose. Because nothing checks the math, it builds 9 broken steps on top of that single slip.</p>
+<p><strong>What Physically Changes &amp; Why It Works:</strong> Executable world-model systems write explicit runnable code for how the environment updates and test candidate plans inside a strict code runner. Whenever the real environment returns a different result, the agent fixes its rule code. Running a 5-line rule computes <code>4 - 3 = 1</code> directly and catches illegal actions on step 1.</p>
+<p><strong>Hard Limit (<code>incentive_or_proxy_gap</code>):</strong> Free-form text grading rewards smooth wording over true rule tracking. Code rules stop helping when a setting has no clean written rules, such as messy human offices or soft folding cloth.</p>
+<p><strong>What Proves It Wrong:</strong> Compare an agent that writes and revises runnable rule code against a text-only planner on multi-step software or puzzle tasks. If runnable code catches no more state bugs than prose, code grounding is not closing the self-checking gap.</p>
+<ul class="sd-list"><li><strong>Anchor Repo:</strong> <code>upenn-cis6280-world-models-concepts-research</code> (<code>analysis/why-ladder/l19-llms-code-executable-world-models.json</code>)</li><li><strong>Pinned SHA-256:</strong> <code>81a2757840a207f88993d85d819e0a6c9b33f7a11b7913cbd805291498c4dbc3</code></li></ul></div></section><section class="wp-section" id="3-next-3-5-year-horizon">  <div class="sec-head-row"><h2>3. Next 3–5 Year Horizon</h2><div class="sec-pills"><span class="pill pill-cyan">3–5 Yr Horizon</span></div></div>  <p><strong>Concrete Engineering Milestones:</strong> Over the next 3 to 5 years, production world models will merge fast learned predictors with hard physics and code checkers. Autonomous driving stacks will pair camera and 3D laser generation with rigid vehicle-dynamics modules so hard braking and swerving match tire friction. Weather and climate teams will embed mass-conservation and energy-conservation layers into 12-hour step predictors, while software agents will generate and update runnable rule suites automatically during every task.</p>
+<p><strong>Which Walls Move Next:</strong> Counterfactual driving generation shrinks the <code>sample_support</code> wall for rare street hazards that occur once in 100,000 miles. As rare scenes become cheap to stage, the primary wall moves to <code>boundary_constraint</code> fidelity—ensuring exact 3D distances and conserved energy under unseen conditions. In digital tasks, runnable code directly closes the <code>incentive_or_proxy_gap</code> of unchecked text plans.</p>
+<p><strong>Measurable Test That Settles the Debate:</strong> Compare a driving planner trained on synthetic rare hazards against a log-replay planner on staged closed-track tests. Also check multi-week weather ensembles for mass and energy drift under unseen temperature spikes. If hybrid predictors cut real track failures and keep conservation error near zero, learned simulators earn production sign-off.</p>
+<p><strong>What Stalls:</strong> Pure camera-only driving predictors without 3D laser geometry will stall on close-range occlusions behind large trucks. Pure text planners without runnable rule code will keep losing track of counts and permissions across 10-step workflows.</p>  </section><section class="wp-section" id="4-commercial-product-opportunities">  <div class="sec-head-row"><h2>4. Commercial &amp; Product Opportunities</h2><div class="sec-pills"><span class="pill pill-emerald">Commercial</span></div></div>  <p><strong>Who Pays:</strong> Autonomous vehicle operators, commercial shipping and power-grid weather desks, property insurers, and enterprise software engineering teams pay for faster, safer testing. Each group faces high physical or financial losses when rare events go untested.</p>
+<p><strong>Unit Economics in Plain Numbers:</strong> Suppose driving 10,000,000 real test miles to collect 100 rare hazards costs $1 per mile, or $10,000,000 total. Suppose a steering-controlled simulator costs $500,000 per year and handles 80% of rare-hazard screening before 2,000,000 targeted track miles ($2,000,000). Total spend drops from $10,000,000 to $2,500,000—a $7,500,000 net saving.</p>
+<p><strong>Where Durable Value Sits (Build vs. Buy &amp; Proprietary Edge):</strong> Generic open-weight video predictors are becoming widely available. Durable commercial advantage sits in proprietary multi-sensor fleet recordings, calibrated 3D geometry checkers, decade-long weather reanalysis pipelines, and regulator-accepted safety audit trails. Weather desks and software teams should buy specialized forecast feeds and runnable test suites, while large autonomous fleets must build or tightly own their closed-loop driving simulators.</p>
+<p><strong>Concrete Product Wedges:</strong></p>
+<ol class="sd-olist"><li><strong>Counterfactual Hazard Pack:</strong> A service that turns 100 real fleet near-misses into 10,000 steering-reactive camera-and-laser test scenarios.</li><li><strong>Sharp-Peak Storm Ensemble Feed:</strong> A 20-step, minute-scale weather forecast API for grid operators and insurers that outputs separate 120 mph storm branches instead of blurred averages.</li><li><strong>Auto-Code Rule Verifier:</strong> A plugin for enterprise agents that turns written business workflows into runnable 5-line state checkers before live actions execute.</li></ol>  </section><section class="wp-section" id="5-what-this-whitepaper-does-not-show">  <div class="sec-head-row"><h2>5. What This Whitepaper Does Not Show</h2><div class="sec-pills"></div></div>  <ol class="sd-olist"><li><strong>No Human-Approved Claims Yet (<code>claims_allowed: false</code>):</strong> All 3 subtopics remain in <code>draft_awaiting_meaning_review</code> status until an independent human reviewer completes review.</li><li><strong>No Blanket Replacement for Real Testing:</strong> Driving predictors, weather grids, and code simulators still require closed-track physical tests, conservation checks, and real environment feedback.</li><li><strong>Pinned Course Anchors:</strong> All 3 subtopics above are anchored to <code>frontier-signal-atlas</code> and <code>upenn-cis6280-world-models-concepts-research</code>.</li></ol>  </section>
+      <section class="wp-section" id="evidence-pins">  <h2>SHA-256 Evidence Pin Ledger (3)</h2>  <ul class="pin-list"><li><code>3ed64ec9cdd29f83bec182ed9ac207f1ad30d050e761e2dd33447c29e82d9531</code></li><li><code>5a7a4954b1a595a5dc700f960bcc7b5bc8eb895d04f35833d7e34c87c7f8b8b5</code></li><li><code>81a2757840a207f88993d85d819e0a6c9b33f7a11b7913cbd805291498c4dbc3</code></li></ul></section>
+    </main>
+  </div>
+  <script>
+    window.addEventListener('scroll', () => {
+      const doc = document.documentElement;
+      const max = Math.max(1, doc.scrollHeight - doc.clientHeight);
+      const pct = Math.min(100, (doc.scrollTop / max) * 100);
+      document.getElementById('readBar').style.width = pct + '%';
+    }, { passive: true });
+  </script>
+</body>
+</html>
