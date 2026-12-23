@@ -1,0 +1,91 @@
+{
+  "schema_version": "1.1",
+  "description": "Curated high-signal LinkedIn technical authors & series for Signal-Desk OS Course Factory.",
+  "authors": [
+    {
+      "id": "partha-ranganathan-ai4systems",
+      "author_name": "Partha Ranganathan",
+      "author_handle": "partharanganathan",
+      "profile_url": "https://www.linkedin.com/in/partharanganathan",
+      "domain": "AI for Systems (Software to Silicon)",
+      "target_repo": "ai-for-systems-unified-concepts-research",
+      "queries": [
+        "Partha Ranganathan AI4Systems",
+        "Partha Ranganathan Day AI for Systems"
+      ],
+      "enabled": true
+    },
+    {
+      "id": "sebastian-raschka-llm-architecture",
+      "author_name": "Sebastian Raschka",
+      "author_handle": "sebastianraschka",
+      "profile_url": "https://www.linkedin.com/in/sebastianraschka",
+      "domain": "LLM Architecture, Post-Training & Reasoning",
+      "target_repo": "llm-training-inference",
+      "queries": [
+        "Sebastian Raschka LLM architecture reasoning"
+      ],
+      "enabled": false
+    },
+    {
+      "id": "chip-huyen-ai-engineering",
+      "author_name": "Chip Huyen",
+      "author_handle": "chiphuyen",
+      "profile_url": "https://www.linkedin.com/in/chiphuyen",
+      "domain": "Production AI Systems & Evaluation",
+      "target_repo": "cmu-11768-ai-agents-concepts-research",
+      "queries": [
+        "Chip Huyen AI engineering evaluation"
+      ],
+      "enabled": false
+    },
+    {
+      "id": "nathan-lambert-rlhf-posttraining",
+      "author_name": "Nathan Lambert",
+      "author_handle": "natolambert",
+      "profile_url": "https://www.linkedin.com/in/natolambert",
+      "domain": "RLHF, Post-Training & Open Models",
+      "target_repo": "stanford-cs329a-self-improving-ai-agents-concepts-research",
+      "queries": [
+        "Nathan Lambert RLHF post-training"
+      ],
+      "enabled": false
+    },
+    {
+      "id": "vijay-janapa-reddi-mlsys",
+      "author_name": "Vijay Janapa Reddi",
+      "author_handle": "vijay-janapa-reddi",
+      "profile_url": "https://www.linkedin.com/in/vijay-janapa-reddi",
+      "domain": "MLSys, Edge AI & Architecture 2.0",
+      "target_repo": "ai-for-systems-unified-concepts-research",
+      "queries": [
+        "Vijay Janapa Reddi CS249r Architecture"
+      ],
+      "enabled": false
+    },
+    {
+      "id": "ion-stoica-systems-ai",
+      "author_name": "Ion Stoica",
+      "author_handle": "ion-stoica",
+      "profile_url": "https://www.linkedin.com/in/ion-stoica",
+      "domain": "Distributed Systems, ADRS & Inference Serving",
+      "target_repo": "ai-for-systems-unified-concepts-research",
+      "queries": [
+        "Ion Stoica ADRS systems AI"
+      ],
+      "enabled": false
+    },
+    {
+      "id": "song-han-efficient-ai",
+      "author_name": "Song Han",
+      "author_handle": "song-han-mit",
+      "profile_url": "https://www.linkedin.com/in/song-han-mit",
+      "domain": "Efficient AI, Quantization & Edge Accelerators",
+      "target_repo": "mit-65940-efficient-ai-concepts-research",
+      "queries": [
+        "Song Han MIT efficient AI quantization"
+      ],
+      "enabled": false
+    }
+  ]
+}
