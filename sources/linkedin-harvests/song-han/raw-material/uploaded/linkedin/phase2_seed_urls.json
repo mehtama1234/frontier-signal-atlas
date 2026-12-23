@@ -1,0 +1,288 @@
+{
+  "generated_utc": "2026-12-23T23:24:26Z",
+  "total_urls": 40,
+  "primary_anchor_urls": 7,
+  "urls": [
+    {
+      "url": "https://arxiv.org/pdf/2611.13457",
+      "category": "arxiv",
+      "cited_in": [
+        "2026-11-16-song-bian-385899552768.md"
+      ]
+    },
+    {
+      "url": "https://github.com/NVlabs/deep-personalization",
+      "category": "github",
+      "cited_in": [
+        "2026-11-16-song-bian-385899552768.md"
+      ]
+    },
+    {
+      "url": "https://github.com/alphaXiv/OpenResearch",
+      "category": "github",
+      "cited_in": [
+        "2026-11-20-markus-j-buehler-372081356800.md"
+      ]
+    },
+    {
+      "url": "https://github.com/cyber-arena-ai/challenge-warehouse",
+      "category": "github",
+      "cited_in": [
+        "2026-10-21-bangya-liu-377316278272.md"
+      ]
+    },
+    {
+      "url": "https://github.com/cyber-arena-ai/octagon",
+      "category": "github",
+      "cited_in": [
+        "2026-10-21-bangya-liu-377316278272.md"
+      ]
+    },
+    {
+      "url": "https://huggingface.co/datasets/alphaXiv/AgentAlphaXiv",
+      "category": "industrial_lab",
+      "cited_in": [
+        "2026-11-20-markus-j-buehler-372081356800.md"
+      ]
+    },
+    {
+      "url": "https://openai.com/index/hugging-face-incident-and-the-road-ahead/",
+      "category": "industrial_lab",
+      "cited_in": [
+        "2026-10-21-bangya-liu-377316278272.md"
+      ]
+    },
+    {
+      "url": "https://www.linkedin.com/posts/montyalger_federal-budget-case-draft-ugcPost-7535456864239566850-wREf/?utm_source=share&utm_medium=member_ios&rcm=ACoAAAC4HlgBsOFAmXNft_IQsZX5EdjxhxPxYtI",
+      "category": "linkedin_or_shortlink",
+      "cited_in": [
+        "2026-11-20-markus-j-buehler-372081356800.md"
+      ]
+    },
+    {
+      "url": "https://cilabs.kaist.ac.kr/",
+      "category": "web",
+      "cited_in": [
+        "2026-06-23-kaist-school-of-electrical-e-499856703488.md"
+      ]
+    },
+    {
+      "url": "https://cyber-arena.ai",
+      "category": "web",
+      "cited_in": [
+        "2026-10-21-bangya-liu-377316278272.md"
+      ]
+    },
+    {
+      "url": "https://cyber-arena.ai/pages/trajectory.html?run=63a226777452",
+      "category": "web",
+      "cited_in": [
+        "2026-10-21-bangya-liu-377316278272.md"
+      ]
+    },
+    {
+      "url": "https://cyber-arena.ai/pages/trajectory.html?run=864473292ff4",
+      "category": "web",
+      "cited_in": [
+        "2026-10-21-bangya-liu-377316278272.md"
+      ]
+    },
+    {
+      "url": "https://cyber-arena.ai/pages/trajectory.html?run=dea23a986d06",
+      "category": "web",
+      "cited_in": [
+        "2026-10-21-bangya-liu-377316278272.md"
+      ]
+    },
+    {
+      "url": "https://cyber-arena.ai/pages/trajectory.html?run=e072ff837c4d",
+      "category": "web",
+      "cited_in": [
+        "2026-10-21-bangya-liu-377316278272.md"
+      ]
+    },
+    {
+      "url": "https://dailyaibrief.com/news/nebius-acquires-eigen-ai-inference-platform-f5QT55DJ?utm_source=linkedin&amp;utm_medium=social&amp;utm_campaign=ai-brief",
+      "category": "web",
+      "cited_in": [
+        "2026-05-05-ai-brief-566990016512.md"
+      ]
+    },
+    {
+      "url": "https://dailyaibrief.com/newsletters?utm_source=linkedin&amp;utm_medium=social&amp;utm_campaign=ai-brief",
+      "category": "web",
+      "cited_in": [
+        "2026-05-05-ai-brief-566990016512.md"
+      ]
+    },
+    {
+      "url": "https://forms.gle/K8M7ZH9SwqdhBA7bA",
+      "category": "web",
+      "cited_in": [
+        "2026-06-02-udit-gupta-664988901376.md"
+      ]
+    },
+    {
+      "url": "https://itsalltruffles.com/",
+      "category": "web",
+      "cited_in": [
+        "2025-04-24-sudarshan-kamath-766376980480.md"
+      ]
+    },
+    {
+      "url": "https://luma.com/eigenfireside",
+      "category": "web",
+      "cited_in": [
+        "2026-09-23-habib-haddad-390280298497.md"
+      ]
+    },
+    {
+      "url": "https://mlsys.org/virtual/2026/oral/3816",
+      "category": "web",
+      "cited_in": [
+        "2026-05-16-juncheng-yang-529017978880.md"
+      ]
+    },
+    {
+      "url": "https://molab.marimo.io/notebooks/nb_aErVM5Au66szGmvh5u4gpu",
+      "category": "web",
+      "cited_in": [
+        "2026-11-20-markus-j-buehler-372081356800.md"
+      ]
+    },
+    {
+      "url": "https://nebius.com/newsroom/nebius-agrees-to-acquire-eigen-ai-strengthening-nebius-token-factory-as-a-frontier-inference-platform",
+      "category": "web",
+      "cited_in": [
+        "2026-05-01-nebius-group-004235841536.md",
+        "2026-05-01-larbi-belkhit-586824040449.md"
+      ]
+    },
+    {
+      "url": "https://nebius.com/phd-fellowship-program",
+      "category": "web",
+      "cited_in": [
+        "2026-11-25-nebius-430238056448.md"
+      ]
+    },
+    {
+      "url": "https://nvlabs.github.io/deep-personalization/",
+      "category": "web",
+      "cited_in": [
+        "2026-11-16-song-bian-385899552768.md"
+      ]
+    },
+    {
+      "url": "https://s4ai-cornelltech.github.io/ACT-ISCA/2026/",
+      "category": "web",
+      "cited_in": [
+        "2026-06-02-udit-gupta-664988901376.md"
+      ]
+    },
+    {
+      "url": "https://subconscious.dev",
+      "category": "web",
+      "cited_in": [
+        "2026-09-22-jack-o-brien-497060311040.md"
+      ]
+    },
+    {
+      "url": "https://theaiworld.org/news/nebius-acquires-eigen-ai-for-643m-to-lead-ai-inference",
+      "category": "web",
+      "cited_in": [
+        "2026-05-04-the-ai-world-organisation-588139188224.md"
+      ]
+    },
+    {
+      "url": "https://www.alphaxiv.org/abs/2610.19005",
+      "category": "web",
+      "cited_in": [
+        "2026-10-21-bangya-liu-377316278272.md"
+      ]
+    },
+    {
+      "url": "https://www.alphaxiv.org/abs/2611.society-ai-scientists",
+      "category": "web",
+      "cited_in": [
+        "2026-11-20-markus-j-buehler-372081356800.md"
+      ]
+    },
+    {
+      "url": "https://www.eigenai.com/blog/eigen-ai-joining-nebius",
+      "category": "web",
+      "cited_in": [
+        "2026-05-01-eigen-ai-now-part-of-nebius-794325897217.md"
+      ]
+    },
+    {
+      "url": "https://www.semafor.com/article/11/30/2026/ai-browser-startup-kernel-raises-60m",
+      "category": "web",
+      "cited_in": [
+        "2026-12-01-y-combinator-093427453952.md"
+      ]
+    },
+    {
+      "url": "https://www.subconscious.dev/blog/subconscious-raises-5-1-million-to-build-the-inference-platform-for-long-running-agents",
+      "category": "web",
+      "cited_in": [
+        "2026-09-22-jack-o-brien-497060311040.md"
+      ]
+    },
+    {
+      "url": "https://www.youtube.com/watch?v=RQi7x-navxU&amp;list=PLcfpQ4tk2k0Wp3x8nk48FTMhxa1s8AcbM",
+      "category": "web",
+      "cited_in": [
+        "2026-09-23-ai-engineer-456436342784.md"
+      ]
+    },
+    {
+      "url": "https://www.yuggupta.com/blog/current-rl-paradigm",
+      "category": "web",
+      "cited_in": [
+        "2026-12-12-yug-gupta-747130572800.md"
+      ]
+    },
+    {
+      "url": "https://xilinx.github.io/fpl26_optimization_contest/results.html",
+      "category": "web",
+      "cited_in": [
+        "2026-09-10-sookwan-han-191222763520.md"
+      ]
+    },
+    {
+      "url": "https://youtu.be/6dWrBoPBfbc",
+      "category": "web",
+      "cited_in": [
+        "2026-11-25-jia-bin-huang-049205772288.md"
+      ]
+    },
+    {
+      "url": "https://youtu.be/Di5jcllgS8s",
+      "category": "web",
+      "cited_in": [
+        "2026-11-25-jia-bin-huang-049205772288.md"
+      ]
+    },
+    {
+      "url": "https://youtu.be/VZfuShX693Q",
+      "category": "web",
+      "cited_in": [
+        "2026-11-25-jia-bin-huang-049205772288.md"
+      ]
+    },
+    {
+      "url": "https://youtu.be/g-TzDApaE88",
+      "category": "web",
+      "cited_in": [
+        "2023-09-27-song-han-232635105281.md"
+      ]
+    },
+    {
+      "url": "https://youtu.be/n5rIM-Zn9sU",
+      "category": "web",
+      "cited_in": [
+        "2026-08-24-dave-b-blundin-466594959360.md"
+      ]
+    }
+  ]
+}

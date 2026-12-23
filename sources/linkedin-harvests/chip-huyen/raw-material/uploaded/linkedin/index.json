@@ -1,0 +1,67 @@
+{
+  "schema_version": "1.1",
+  "generated_utc": "2026-12-23T23:22:39Z",
+  "review_status": "draft_awaiting_meaning_review",
+  "claims_allowed": false,
+  "post_count": 2,
+  "days_detected": [],
+  "signal_triage": {
+    "unique_posts": 2,
+    "primary_anchor_urls": 0,
+    "total_seed_urls": 4,
+    "shortlinks_resolved": 2,
+    "ready_for_course_factory": false
+  },
+  "posts": [
+    {
+      "path": "raw-material/uploaded/linkedin/2024-04-23-chip-huyen-075230236672.md",
+      "filename": "2024-04-23-chip-huyen-075230236672.md",
+      "activity_urn": "urn:li:activity:7188642075230236672",
+      "post_url": "https://www.linkedin.com/posts/chiphuyen_aiengineering-aiapplications-mlengineering-activity-7188642075230236672-zQ1u",
+      "date_published": "2024-04-23T20:57:09.207Z",
+      "author_name": "Chip Huyen",
+      "author_url": "https://www.linkedin.com/in/chiphuyen",
+      "series_day": null,
+      "hashtags": [
+        "#aiapplications",
+        "#aiengineering",
+        "#mlengineering"
+      ],
+      "extracted_urls": [
+        "https://lnkd.in/geh2x4Tw",
+        "https://www.techtotherescue.org/ai-for-changemakers/"
+      ],
+      "resolved_urls": [
+        "https://oreillymedia.pxf.io/GmaeBn",
+        "https://www.techtotherescue.org/ai-for-changemakers/"
+      ],
+      "bytes": 5624,
+      "sha256": "4683cb901c290a3180e4ca48ce9557572c5f9e1d52383fadf172b0aebe7c4137"
+    },
+    {
+      "path": "raw-material/uploaded/linkedin/2025-01-23-chip-huyen-633339797505.md",
+      "filename": "2025-01-23-chip-huyen-633339797505.md",
+      "activity_urn": "urn:li:activity:7288309633339797505",
+      "post_url": "https://www.linkedin.com/posts/chiphuyen_what-you-must-know-about-ai-engineering-activity-7288309633339797505-ELG-",
+      "date_published": "2025-01-23T21:40:26.807Z",
+      "author_name": "Chip Huyen",
+      "author_url": "https://www.linkedin.com/in/chiphuyen",
+      "series_day": null,
+      "hashtags": [
+        "#AIApplications",
+        "#AIEngineering",
+        "#MLEngineering"
+      ],
+      "extracted_urls": [
+        "https://lnkd.in/gY7tFqAN",
+        "https://www.linkedin.com/posts/ahmed-abdulwahid_ab-testing-activity-7303702436618117120-htuS?utm_source=share&utm_medium=member_desktop&rcm=ACoAAFRiYpoBwNE2LMuY-UcVwUZVpdF5vrs3I_4"
+      ],
+      "resolved_urls": [
+        "https://www.youtube.com/watch?v=p7F4f42iZ-c",
+        "https://www.linkedin.com/posts/ahmed-abdulwahid_ab-testing-activity-7303702436618117120-htuS?utm_source=share&utm_medium=member_desktop&rcm=ACoAAFRiYpoBwNE2LMuY-UcVwUZVpdF5vrs3I_4"
+      ],
+      "bytes": 5820,
+      "sha256": "73368e8a263b89838239da87cc80a32fbfda43328ac3fdfd2f1505832ead6e01"
+    }
+  ]
+}

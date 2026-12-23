@@ -1,0 +1,696 @@
+{
+  "schema_version": "1.1",
+  "generated_utc": "2026-12-23T23:24:26Z",
+  "review_status": "draft_awaiting_meaning_review",
+  "claims_allowed": false,
+  "post_count": 31,
+  "days_detected": [],
+  "signal_triage": {
+    "unique_posts": 31,
+    "primary_anchor_urls": 7,
+    "total_seed_urls": 40,
+    "shortlinks_resolved": 34,
+    "ready_for_course_factory": true
+  },
+  "posts": [
+    {
+      "path": "raw-material/uploaded/linkedin/2023-09-27-song-han-232635105281.md",
+      "filename": "2023-09-27-song-han-232635105281.md",
+      "activity_urn": "urn:li:activity:7112629232635105281",
+      "post_url": "https://www.linkedin.com/posts/songhanmit_efficientmlai-lecture-6-quantization-activity-7112629232635105281-4s0x",
+      "date_published": "2023-09-27T02:49:15.290Z",
+      "author_name": "Song Han",
+      "author_url": "https://www.linkedin.com/in/songhanmit",
+      "series_day": null,
+      "hashtags": [],
+      "extracted_urls": [
+        "https://lnkd.in/ejEDJ9fe"
+      ],
+      "resolved_urls": [
+        "https://youtu.be/g-TzDApaE88"
+      ],
+      "bytes": 1235,
+      "sha256": "b5be9c6674e2bbba99f1c688f4be6db39a2b5b39b138d4feca860da9c38c512a"
+    },
+    {
+      "path": "raw-material/uploaded/linkedin/2025-03-25-mohamed-abdelfattah-582998188033.md",
+      "filename": "2025-03-25-mohamed-abdelfattah-582998188033.md",
+      "activity_urn": "urn:li:activity:7310311582998188033",
+      "post_url": "https://www.linkedin.com/posts/mabdelfattah_cornell-ece-5545-guest-lecture-mitnvidia-activity-7310311582998188033-K0ts",
+      "date_published": "2025-03-25T14:48:20.390Z",
+      "author_name": "Mohamed Abdelfattah",
+      "author_url": "https://www.linkedin.com/in/mabdelfattah",
+      "series_day": null,
+      "hashtags": [],
+      "extracted_urls": [],
+      "resolved_urls": [],
+      "bytes": 1131,
+      "sha256": "55accb149922ab7aa2630e2945bb8959d7537910d6218a61713a227fdd8db86c"
+    },
+    {
+      "path": "raw-material/uploaded/linkedin/2025-04-24-sudarshan-kamath-766376980480.md",
+      "filename": "2025-04-24-sudarshan-kamath-766376980480.md",
+      "activity_urn": "urn:li:activity:7321026766376980480",
+      "post_url": "https://www.linkedin.com/posts/sudarshankamath_if-you-are-technical-and-trying-to-start-activity-7321026766376980480--uin",
+      "date_published": "2025-04-24T04:26:39.179Z",
+      "author_name": "Sudarshan Kamath",
+      "author_url": "https://www.linkedin.com/in/sudarshankamath",
+      "series_day": null,
+      "hashtags": [],
+      "extracted_urls": [
+        "https://itsalltruffles.com/"
+      ],
+      "resolved_urls": [
+        "https://itsalltruffles.com/"
+      ],
+      "bytes": 3314,
+      "sha256": "c286892b5625c4660b0fd99d91b3762d8d51dfe25e141a74ba32b1ae2187e5ea"
+    },
+    {
+      "path": "raw-material/uploaded/linkedin/2026-05-01-nebius-group-004235841536.md",
+      "filename": "2026-05-01-nebius-group-004235841536.md",
+      "activity_urn": "urn:li:activity:7455943004235841536",
+      "post_url": "https://www.linkedin.com/posts/nebius-group_today-nebius-has-announced-an-agreement-activity-7455943004235841536--b4B",
+      "date_published": "2026-05-01T11:35:36.915Z",
+      "author_name": "Nebius Group",
+      "author_url": "https://nl.linkedin.com/company/nebius-group",
+      "series_day": null,
+      "hashtags": [],
+      "extracted_urls": [
+        "https://lnkd.in/eFUp5rxn"
+      ],
+      "resolved_urls": [
+        "https://nebius.com/newsroom/nebius-agrees-to-acquire-eigen-ai-strengthening-nebius-token-factory-as-a-frontier-inference-platform"
+      ],
+      "bytes": 4731,
+      "sha256": "c755369e4cc90574f35226b4a77d6f5728e3cf30f3f0e2d66ee674315b71a7d3"
+    },
+    {
+      "path": "raw-material/uploaded/linkedin/2026-05-01-larbi-belkhit-586824040449.md",
+      "filename": "2026-05-01-larbi-belkhit-586824040449.md",
+      "activity_urn": "urn:li:activity:7455957586824040449",
+      "post_url": "https://www.linkedin.com/posts/larbibelkhit_nebius-agrees-to-acquire-eigen-ai-strengthening-activity-7455957586824040449-JVtM",
+      "date_published": "2026-05-01T12:33:33.664Z",
+      "author_name": "Larbi Belkhit",
+      "author_url": "https://uk.linkedin.com/in/larbibelkhit",
+      "series_day": null,
+      "hashtags": [
+        "#AIInfrastructure",
+        "#Inference",
+        "#OpenSourceAI"
+      ],
+      "extracted_urls": [
+        "https://lnkd.in/eJKUxtMY"
+      ],
+      "resolved_urls": [
+        "https://nebius.com/newsroom/nebius-agrees-to-acquire-eigen-ai-strengthening-nebius-token-factory-as-a-frontier-inference-platform"
+      ],
+      "bytes": 2660,
+      "sha256": "eb94ebb5d830b82ee619a9b2c2fbfe78781c61b1b7b670b73070092446b45b2d"
+    },
+    {
+      "path": "raw-material/uploaded/linkedin/2026-05-01-eigen-ai-now-part-of-nebius-794325897217.md",
+      "filename": "2026-05-01-eigen-ai-now-part-of-nebius-794325897217.md",
+      "activity_urn": "urn:li:activity:7456067794325897217",
+      "post_url": "https://www.linkedin.com/posts/eigen-ai-labs_today-were-announcing-that-eigen-ai-is-activity-7456067794325897217-Wem8",
+      "date_published": "2026-05-01T19:51:29.191Z",
+      "author_name": "Eigen AI (Now part of Nebius)",
+      "author_url": "https://www.linkedin.com/company/eigen-ai-labs",
+      "series_day": null,
+      "hashtags": [],
+      "extracted_urls": [
+        "https://lnkd.in/gqpJKBvH"
+      ],
+      "resolved_urls": [
+        "https://www.eigenai.com/blog/eigen-ai-joining-nebius"
+      ],
+      "bytes": 2934,
+      "sha256": "65e08b9fc4251c6178955e26d03b95f5a43666a195261d0ac5bde0203bc96d35"
+    },
+    {
+      "path": "raw-material/uploaded/linkedin/2026-05-04-the-ai-world-organisation-588139188224.md",
+      "filename": "2026-05-04-the-ai-world-organisation-588139188224.md",
+      "activity_urn": "urn:li:activity:7456949588139188224",
+      "post_url": "https://www.linkedin.com/posts/ai-world-organisation_aifunding-aifundingnews-nebius-activity-7456949588139188224-OSUz",
+      "date_published": "2026-05-04T06:15:25.195Z",
+      "author_name": "The AI World Organisation",
+      "author_url": "https://www.linkedin.com/company/ai-world-organisation",
+      "series_day": null,
+      "hashtags": [
+        "#AICloud",
+        "#AIFunding",
+        "#AIFundingNews",
+        "#AIInfrastructure",
+        "#AIInvestment",
+        "#AILeadership",
+        "#AIStartups",
+        "#AIWorld",
+        "#AIWorldOrganisation",
+        "#ChatGPT",
+        "#DigitalTransformation",
+        "#EigenAI",
+        "#FutureOfAI",
+        "#GenerativeAI",
+        "#InferenceOptimisation",
+        "#LargeLanguageModels",
+        "#MITResearch",
+        "#MetaAI",
+        "#Microsoft",
+        "#Nebius",
+        "#Nvidia",
+        "#OpenAI",
+        "#TechAcquisition",
+        "#TokenFactory"
+      ],
+      "extracted_urls": [
+        "https://lnkd.in/gW_uWQRP"
+      ],
+      "resolved_urls": [
+        "https://theaiworld.org/news/nebius-acquires-eigen-ai-for-643m-to-lead-ai-inference"
+      ],
+      "bytes": 3094,
+      "sha256": "c758418af98b2af8b9e953fedcac1859873911ea2b163f69f084480717981915"
+    },
+    {
+      "path": "raw-material/uploaded/linkedin/2026-05-05-ai-brief-566990016512.md",
+      "filename": "2026-05-05-ai-brief-566990016512.md",
+      "activity_urn": "urn:li:activity:7457383566990016512",
+      "post_url": "https://www.linkedin.com/posts/ai-brief_ai-artificialintelligence-ainews-activity-7457383566990016512-BQ-7",
+      "date_published": "2026-05-05T10:59:53.826Z",
+      "author_name": "AI Brief",
+      "author_url": "https://nl.linkedin.com/company/ai-brief",
+      "series_day": null,
+      "hashtags": [
+        "#ai",
+        "#aifunding",
+        "#ainews",
+        "#aistartup",
+        "#artificialintelligence"
+      ],
+      "extracted_urls": [
+        "https://lnkd.in/gY8iHd24",
+        "https://lnkd.in/epHYTU3i"
+      ],
+      "resolved_urls": [
+        "https://dailyaibrief.com/news/nebius-acquires-eigen-ai-inference-platform-f5QT55DJ?utm_source=linkedin&amp;utm_medium=social&amp;utm_campaign=ai-brief",
+        "https://dailyaibrief.com/newsletters?utm_source=linkedin&amp;utm_medium=social&amp;utm_campaign=ai-brief"
+      ],
+      "bytes": 1819,
+      "sha256": "fe126b9d8e4dd185234effe3e72667b6e1d141a6459fb3ae2a3737b8677cb1ac"
+    },
+    {
+      "path": "raw-material/uploaded/linkedin/2026-05-13-alan-hsia-175571861506.md",
+      "filename": "2026-05-13-alan-hsia-175571861506.md",
+      "activity_urn": "urn:li:activity:7460131175571861506",
+      "post_url": "https://www.linkedin.com/posts/alanhsia_the-model-layer-and-the-system-layer-are-activity-7460131175571861506-k0C9",
+      "date_published": "2026-05-13T00:57:54.776Z",
+      "author_name": "Alan Hsia",
+      "author_url": "https://www.linkedin.com/in/alanhsia",
+      "series_day": null,
+      "hashtags": [],
+      "extracted_urls": [],
+      "resolved_urls": [],
+      "bytes": 1886,
+      "sha256": "2083a0779e52d8835681f59d96c92a6d2bb2d58216681ec37631627587669eda"
+    },
+    {
+      "path": "raw-material/uploaded/linkedin/2026-05-16-juncheng-yang-529017978880.md",
+      "filename": "2026-05-16-juncheng-yang-529017978880.md",
+      "activity_urn": "urn:li:activity:7461400529017978880",
+      "post_url": "https://www.linkedin.com/posts/junchengyang_morphserve-efficient-and-workload-aware-activity-7461400529017978880-ZLrg",
+      "date_published": "2026-05-16T13:01:52.220Z",
+      "author_name": "Juncheng Yang",
+      "author_url": "https://www.linkedin.com/in/junchengyang",
+      "series_day": null,
+      "hashtags": [
+        "#mlsys"
+      ],
+      "extracted_urls": [
+        "https://lnkd.in/expuQHBC"
+      ],
+      "resolved_urls": [
+        "https://mlsys.org/virtual/2026/oral/3816"
+      ],
+      "bytes": 1870,
+      "sha256": "61ea17bd14ae7c7d3fe47afed2dc3e2006adaab517eaa6833638ea90f29a3ee8"
+    },
+    {
+      "path": "raw-material/uploaded/linkedin/2026-06-02-udit-gupta-664988901376.md",
+      "filename": "2026-06-02-udit-gupta-664988901376.md",
+      "activity_urn": "urn:li:activity:7467620664988901376",
+      "post_url": "https://www.linkedin.com/posts/guptau_full-stack-carbon-accounting-and-life-cycle-activity-7467620664988901376-HN9p",
+      "date_published": "2026-06-02T16:58:28.199Z",
+      "author_name": "Udit Gupta",
+      "author_url": "https://www.linkedin.com/in/guptau",
+      "series_day": null,
+      "hashtags": [
+        "#CarbonAccounting",
+        "#ComputerArchitecture",
+        "#GreenAI",
+        "#ISCA2026",
+        "#SustainableComputing"
+      ],
+      "extracted_urls": [
+        "https://lnkd.in/eHbGT34X",
+        "https://lnkd.in/eXhtndtJ"
+      ],
+      "resolved_urls": [
+        "https://s4ai-cornelltech.github.io/ACT-ISCA/2026/",
+        "https://forms.gle/K8M7ZH9SwqdhBA7bA"
+      ],
+      "bytes": 2818,
+      "sha256": "913702b4cfbbde3ad893ae4d07a407994c3322791cafa59767910f2d7e671385"
+    },
+    {
+      "path": "raw-material/uploaded/linkedin/2026-06-02-sifei-liu-027887431680.md",
+      "filename": "2026-06-02-sifei-liu-027887431680.md",
+      "activity_urn": "urn:li:activity:7467656027887431680",
+      "post_url": "https://www.linkedin.com/posts/sifei-liu-0617b1a8_cvpr2026-4dvision-videounderstanding-activity-7467656027887431680-fCxN",
+      "date_published": "2026-06-02T19:18:59.371Z",
+      "author_name": "Sifei Liu",
+      "author_url": "https://www.linkedin.com/in/sifei-liu-0617b1a8",
+      "series_day": null,
+      "hashtags": [
+        "#4DVision",
+        "#CVPR2026",
+        "#PhysicalAI",
+        "#VideoUnderstanding"
+      ],
+      "extracted_urls": [],
+      "resolved_urls": [],
+      "bytes": 1413,
+      "sha256": "a4b202a7c4355642b9050f037271ea804c71ebbc67b8635a1f2e1df36008c787"
+    },
+    {
+      "path": "raw-material/uploaded/linkedin/2026-06-23-kaist-school-of-electrical-e-499856703488.md",
+      "filename": "2026-06-23-kaist-school-of-electrical-e-499856703488.md",
+      "activity_urn": "urn:li:activity:7475048499856703488",
+      "post_url": "https://www.linkedin.com/posts/kaistee_kaist-ee-cvpr2026-activity-7475048499856703488-UHAD",
+      "date_published": "2026-06-23T04:54:02.029Z",
+      "author_name": "KAIST School of  Electrical Engineering",
+      "author_url": "https://kr.linkedin.com/school/kaistee/",
+      "series_day": null,
+      "hashtags": [
+        "#ArtificialIntelligence",
+        "#CVPR2026",
+        "#ComputerVision",
+        "#DeepLearning",
+        "#EE",
+        "#HumanoidRobots",
+        "#KAIST",
+        "#MIT",
+        "#Microsoft",
+        "#OnDeviceAI",
+        "#TechInnovation",
+        "#UpsampleAnything"
+      ],
+      "extracted_urls": [
+        "https://lnkd.in/g-_NKXJ9"
+      ],
+      "resolved_urls": [
+        "https://cilabs.kaist.ac.kr/"
+      ],
+      "bytes": 3613,
+      "sha256": "6be21e62c400ca3a25d1d52a21581a61fc7a4affe7dc86b3d5d18da82e03c8ff"
+    },
+    {
+      "path": "raw-material/uploaded/linkedin/2026-07-29-ryan-hanrui-wang-528974569472.md",
+      "filename": "2026-07-29-ryan-hanrui-wang-528974569472.md",
+      "activity_urn": "urn:li:activity:7488263528974569472",
+      "post_url": "https://www.linkedin.com/posts/ryan-hanrui-wang-34458217a_airesearch-openscience-opensource-activity-7488263528974569472-N9hg",
+      "date_published": "2026-07-29T16:05:50.499Z",
+      "author_name": "Ryan Hanrui Wang",
+      "author_url": "https://www.linkedin.com/in/ryan-hanrui-wang-34458217a",
+      "series_day": null,
+      "hashtags": [
+        "#AIResearch",
+        "#ArtificialIntelligence",
+        "#OpenScience",
+        "#OpenSource",
+        "#ResearchGrants"
+      ],
+      "extracted_urls": [],
+      "resolved_urls": [],
+      "bytes": 1493,
+      "sha256": "cb98da35ee9ddc739cbef67f280a387a7b86ffa139b03a7b8e801783fcc8daab"
+    },
+    {
+      "path": "raw-material/uploaded/linkedin/2026-08-24-dave-b-blundin-466594959360.md",
+      "filename": "2026-08-24-dave-b-blundin-466594959360.md",
+      "activity_urn": "urn:li:activity:7497775466594959360",
+      "post_url": "https://www.linkedin.com/posts/dave-blundin_how-do-you-get-into-the-coolest-ai-lab-at-activity-7497775466594959360-JLhF",
+      "date_published": "2026-08-24T22:02:53.089Z",
+      "author_name": "Dave B. Blundin",
+      "author_url": "https://www.linkedin.com/in/dave-blundin",
+      "series_day": null,
+      "hashtags": [],
+      "extracted_urls": [
+        "https://lnkd.in/gAhDTP8i"
+      ],
+      "resolved_urls": [
+        "https://youtu.be/n5rIM-Zn9sU"
+      ],
+      "bytes": 3560,
+      "sha256": "8484a08e1e66db80ca896436081604090e20f62d6134a51bff24de5372897ca5"
+    },
+    {
+      "path": "raw-material/uploaded/linkedin/2026-09-10-sookwan-han-191222763520.md",
+      "filename": "2026-09-10-sookwan-han-191222763520.md",
+      "activity_urn": "urn:li:activity:7503860191222763520",
+      "post_url": "https://www.linkedin.com/posts/sookh_congrats-to-team-aer-for-winning-1st-place-activity-7503860191222763520-tSH4",
+      "date_published": "2026-09-10T17:01:24.567Z",
+      "author_name": "Sookwan Han",
+      "author_url": "https://kr.linkedin.com/in/sookh",
+      "series_day": null,
+      "hashtags": [],
+      "extracted_urls": [
+        "https://lnkd.in/gGTGhjAV"
+      ],
+      "resolved_urls": [
+        "https://xilinx.github.io/fpl26_optimization_contest/results.html"
+      ],
+      "bytes": 2229,
+      "sha256": "8d0a035f1ca24837ea8fe552d14b52af65b31c0cd348dbeedc5e2862556f85fb"
+    },
+    {
+      "path": "raw-material/uploaded/linkedin/2026-09-22-jack-o-brien-497060311040.md",
+      "filename": "2026-09-22-jack-o-brien-497060311040.md",
+      "activity_urn": "urn:li:activity:7508173497060311040",
+      "post_url": "https://www.linkedin.com/posts/thejackobrien_hongyin-luo-and-i-are-excited-to-announce-activity-7508173497060311040-IR5h",
+      "date_published": "2026-09-22T14:40:56.815Z",
+      "author_name": "Jack O'Brien",
+      "author_url": "https://www.linkedin.com/in/thejackobrien",
+      "series_day": null,
+      "hashtags": [],
+      "extracted_urls": [
+        "https://subconscious.dev",
+        "https://lnkd.in/g_GKeip7"
+      ],
+      "resolved_urls": [
+        "https://subconscious.dev",
+        "https://www.subconscious.dev/blog/subconscious-raises-5-1-million-to-build-the-inference-platform-for-long-running-agents"
+      ],
+      "bytes": 4830,
+      "sha256": "a690395637c02edf86f1a5758e7b4130320755e889ca52a9b07d6122ae92d4b1"
+    },
+    {
+      "path": "raw-material/uploaded/linkedin/2026-09-23-habib-haddad-390280298497.md",
+      "filename": "2026-09-23-habib-haddad-390280298497.md",
+      "activity_urn": "urn:li:activity:7508519390280298497",
+      "post_url": "https://www.linkedin.com/posts/hhaddad_from-mit-lab-to-a-643m-exit-in-under-a-activity-7508519390280298497-eLg1",
+      "date_published": "2026-09-23T13:35:24.186Z",
+      "author_name": "Habib Haddad",
+      "author_url": "https://www.linkedin.com/in/hhaddad",
+      "series_day": null,
+      "hashtags": [],
+      "extracted_urls": [
+        "https://lnkd.in/gvvqNv22"
+      ],
+      "resolved_urls": [
+        "https://luma.com/eigenfireside"
+      ],
+      "bytes": 1723,
+      "sha256": "6e3ccabe985b7b0ae4aaa50ddb41d91c6ef54af6b7b854945df5ecb3f32f23d6"
+    },
+    {
+      "path": "raw-material/uploaded/linkedin/2026-09-23-ai-engineer-456436342784.md",
+      "filename": "2026-09-23-ai-engineer-456436342784.md",
+      "activity_urn": "urn:li:activity:7508590456436342784",
+      "post_url": "https://www.linkedin.com/posts/ask-claude-chatgpt-or-gemini-how-many-white-activity-7508590456436342784-dkba",
+      "date_published": "2026-09-23T18:17:47.656Z",
+      "author_name": "AI Engineer",
+      "author_url": "https://www.linkedin.com/company/aidotengineer",
+      "series_day": null,
+      "hashtags": [],
+      "extracted_urls": [
+        "https://lnkd.in/eCmKSq4q"
+      ],
+      "resolved_urls": [
+        "https://www.youtube.com/watch?v=RQi7x-navxU&amp;list=PLcfpQ4tk2k0Wp3x8nk48FTMhxa1s8AcbM"
+      ],
+      "bytes": 3869,
+      "sha256": "9fa50860d39ba6a1f883b80639cea9241855465043a301547a3bbda54996a7a7"
+    },
+    {
+      "path": "raw-material/uploaded/linkedin/2026-09-25-grishin-robotics-963077586945.md",
+      "filename": "2026-09-25-grishin-robotics-963077586945.md",
+      "activity_urn": "urn:li:activity:7509264963077586945",
+      "post_url": "https://www.linkedin.com/posts/grishinrobotics_subconscious-has-raised-51-million-across-activity-7509264963077586945-x8XV",
+      "date_published": "2026-09-25T14:58:02.592Z",
+      "author_name": "Grishin Robotics",
+      "author_url": "https://www.linkedin.com/company/grishinrobotics",
+      "series_day": null,
+      "hashtags": [],
+      "extracted_urls": [],
+      "resolved_urls": [],
+      "bytes": 2990,
+      "sha256": "edf4704ea8f220a2ce13a9c8bb35a5a1e9e43d69b4028f6bfeaf02eb932eef76"
+    },
+    {
+      "path": "raw-material/uploaded/linkedin/2026-10-04-gidi-etzion-530089504769.md",
+      "filename": "2026-10-04-gidi-etzion-530089504769.md",
+      "activity_urn": "urn:li:activity:7512487530089504769",
+      "post_url": "https://www.linkedin.com/posts/gidi-etzion_hpc-researchcomputing-researchinfrastructure-activity-7512487530089504769-faaF",
+      "date_published": "2026-10-04T12:23:22.440Z",
+      "author_name": "Gidi Etzion",
+      "author_url": "https://il.linkedin.com/in/gidi-etzion",
+      "series_day": null,
+      "hashtags": [
+        "#AcademicResearch",
+        "#HPC",
+        "#Inference",
+        "#ReinforcementLearning",
+        "#ResearchComputing",
+        "#ResearchInfrastructure"
+      ],
+      "extracted_urls": [],
+      "resolved_urls": [],
+      "bytes": 2000,
+      "sha256": "de55a651009eb6553ae87454b04c63d09483ce38d47f8415981e4fb4b5b7715f"
+    },
+    {
+      "path": "raw-material/uploaded/linkedin/2026-10-13-anastasiia-s-966959501312.md",
+      "filename": "2026-10-13-anastasiia-s-966959501312.md",
+      "activity_urn": "urn:li:activity:7515775966959501312",
+      "post_url": "https://www.linkedin.com/posts/anastasiiasha_ai-hackathons-genaiworks-activity-7515775966959501312-3lfJ",
+      "date_published": "2026-10-13T14:10:26.886Z",
+      "author_name": "Anastasiia S.",
+      "author_url": "https://pl.linkedin.com/in/anastasiiasha/en",
+      "series_day": null,
+      "hashtags": [
+        "#AI",
+        "#GenAIWorks",
+        "#Hackathons"
+      ],
+      "extracted_urls": [],
+      "resolved_urls": [],
+      "bytes": 4161,
+      "sha256": "015d1c7e0c1d3a4651890c475037f4bc654ecdfe8873a31d0dbdfecaf2d558f0"
+    },
+    {
+      "path": "raw-material/uploaded/linkedin/2026-10-21-bangya-liu-377316278272.md",
+      "filename": "2026-10-21-bangya-liu-377316278272.md",
+      "activity_urn": "urn:li:activity:7518643377316278272",
+      "post_url": "https://www.linkedin.com/posts/neutrinoliu_ai-artificialintelligence-machinelearning-activity-7518643377316278272-sSuD",
+      "date_published": "2026-10-21T12:04:30.790Z",
+      "author_name": "Bangya Liu",
+      "author_url": "https://www.linkedin.com/in/neutrinoliu",
+      "series_day": null,
+      "hashtags": [
+        "#2077AI",
+        "#AI",
+        "#AIAgents",
+        "#AISafety",
+        "#ArtificialIntelligence",
+        "#Benchmarking",
+        "#CTF",
+        "#Cybersecurity",
+        "#MachineLearning"
+      ],
+      "extracted_urls": [
+        "https://lnkd.in/gKDfydt5",
+        "https://lnkd.in/gQz8-_9P",
+        "https://lnkd.in/gbMN_6p9",
+        "https://lnkd.in/g_nDq2hp",
+        "https://lnkd.in/g75basbY",
+        "https://lnkd.in/g67nr8Qk",
+        "https://cyber-arena.ai",
+        "https://lnkd.in/gXRiVMi5",
+        "https://lnkd.in/gWa92Ars"
+      ],
+      "resolved_urls": [
+        "https://openai.com/index/hugging-face-incident-and-the-road-ahead/",
+        "https://cyber-arena.ai/pages/trajectory.html?run=864473292ff4",
+        "https://cyber-arena.ai/pages/trajectory.html?run=dea23a986d06",
+        "https://cyber-arena.ai/pages/trajectory.html?run=e072ff837c4d",
+        "https://cyber-arena.ai/pages/trajectory.html?run=63a226777452",
+        "https://www.alphaxiv.org/abs/2610.19005",
+        "https://cyber-arena.ai",
+        "https://github.com/cyber-arena-ai/octagon",
+        "https://github.com/cyber-arena-ai/challenge-warehouse"
+      ],
+      "bytes": 4097,
+      "sha256": "3151a2603c58258df4f0e069b7da2e84ff4bb7a6e557eac1a296e266426a9b54"
+    },
+    {
+      "path": "raw-material/uploaded/linkedin/2026-11-16-song-bian-385899552768.md",
+      "filename": "2026-11-16-song-bian-385899552768.md",
+      "activity_urn": "urn:li:activity:7528176385899552768",
+      "post_url": "https://www.linkedin.com/posts/song-bian-583a8a160_how-can-proactive-ai-learn-when-you-actually-activity-7528176385899552768-m1RZ",
+      "date_published": "2026-11-16T19:25:17.150Z",
+      "author_name": "Song Bian",
+      "author_url": "https://www.linkedin.com/in/song-bian-583a8a160",
+      "series_day": null,
+      "hashtags": [],
+      "extracted_urls": [
+        "https://lnkd.in/gDtA3Bjz",
+        "https://lnkd.in/gmeUX4rA",
+        "https://lnkd.in/ghsYHNQU"
+      ],
+      "resolved_urls": [
+        "https://nvlabs.github.io/deep-personalization/",
+        "https://arxiv.org/pdf/2611.13457",
+        "https://github.com/NVlabs/deep-personalization"
+      ],
+      "bytes": 2253,
+      "sha256": "1c25091469a49042858dc4efeed95c8b05f7a897edff96db987a446b04dc6a81"
+    },
+    {
+      "path": "raw-material/uploaded/linkedin/2026-11-20-markus-j-buehler-372081356800.md",
+      "filename": "2026-11-20-markus-j-buehler-372081356800.md",
+      "activity_urn": "urn:li:activity:7529529372081356800",
+      "post_url": "https://www.linkedin.com/posts/markus-j-buehler-2245682_hundreds-of-ais-working-at-the-frontier-of-activity-7529529372081356800-vOlw",
+      "date_published": "2026-11-20T13:01:34.194Z",
+      "author_name": "Markus J. Buehler",
+      "author_url": "https://www.linkedin.com/in/markus-j-buehler-2245682",
+      "series_day": null,
+      "hashtags": [],
+      "extracted_urls": [
+        "https://www.alphaxiv.org/abs/2611.society-ai-scientists",
+        "https://github.com/alphaXiv/OpenResearch",
+        "https://huggingface.co/datasets/alphaXiv/AgentAlphaXiv",
+        "https://molab.marimo.io/notebooks/nb_aErVM5Au66szGmvh5u4gpu",
+        "https://lnkd.in/p/eZ4_GZ_7"
+      ],
+      "resolved_urls": [
+        "https://www.alphaxiv.org/abs/2611.society-ai-scientists",
+        "https://github.com/alphaXiv/OpenResearch",
+        "https://huggingface.co/datasets/alphaXiv/AgentAlphaXiv",
+        "https://molab.marimo.io/notebooks/nb_aErVM5Au66szGmvh5u4gpu",
+        "https://www.linkedin.com/posts/montyalger_federal-budget-case-draft-ugcPost-7535456864239566850-wREf/?utm_source=share&utm_medium=member_ios&rcm=ACoAAAC4HlgBsOFAmXNft_IQsZX5EdjxhxPxYtI"
+      ],
+      "bytes": 8515,
+      "sha256": "2cccb9a0b29edad58692229ed0803c3dcb6de5dcb47ba5310f08dcdd6312ac18"
+    },
+    {
+      "path": "raw-material/uploaded/linkedin/2026-11-25-nebius-430238056448.md",
+      "filename": "2026-11-25-nebius-430238056448.md",
+      "activity_urn": "urn:li:activity:7531291430238056448",
+      "post_url": "https://www.linkedin.com/posts/nebius_weve-launched-the-first-nebius-phd-fellowship-activity-7531291430238056448-n8A4",
+      "date_published": "2026-11-25T09:43:21.595Z",
+      "author_name": "Nebius",
+      "author_url": "https://nl.linkedin.com/company/nebius",
+      "series_day": null,
+      "hashtags": [],
+      "extracted_urls": [
+        "https://lnkd.in/dg4SyVBm"
+      ],
+      "resolved_urls": [
+        "https://nebius.com/phd-fellowship-program"
+      ],
+      "bytes": 2518,
+      "sha256": "58f2ac4d17d41c713fbcd52317d4a1435d28a197ad111b1a38f9b7e30c44a462"
+    },
+    {
+      "path": "raw-material/uploaded/linkedin/2026-11-25-jia-bin-huang-049205772288.md",
+      "filename": "2026-11-25-jia-bin-huang-049205772288.md",
+      "activity_urn": "urn:li:activity:7531464049205772288",
+      "post_url": "https://www.linkedin.com/posts/jia-bin-huang-070a7418_llm-quantization-trilogy-how-do-we-make-activity-7531464049205772288-_Lyw",
+      "date_published": "2026-11-25T21:09:17.165Z",
+      "author_name": "Jia-Bin Huang",
+      "author_url": "https://www.linkedin.com/in/jia-bin-huang-070a7418",
+      "series_day": null,
+      "hashtags": [],
+      "extracted_urls": [
+        "https://lnkd.in/e9RjcMHc",
+        "https://lnkd.in/eD_bcySG",
+        "https://lnkd.in/eQuCYDDd"
+      ],
+      "resolved_urls": [
+        "https://youtu.be/VZfuShX693Q",
+        "https://youtu.be/6dWrBoPBfbc",
+        "https://youtu.be/Di5jcllgS8s"
+      ],
+      "bytes": 2548,
+      "sha256": "98fff8c517554f25a5e22320802eb09969d5eabaacfa73a59fdf7721ad8ceaf8"
+    },
+    {
+      "path": "raw-material/uploaded/linkedin/2026-11-26-jun-yan-zhu-105931075584.md",
+      "filename": "2026-11-26-jun-yan-zhu-105931075584.md",
+      "activity_urn": "urn:li:activity:7531529105931075584",
+      "post_url": "https://www.linkedin.com/posts/jun-yan-zhu-99b18814_welcome-to-the-team-super-excited-to-work-activity-7531529105931075584-ZcFx",
+      "date_published": "2026-11-26T01:27:47.897Z",
+      "author_name": "Jun-Yan Zhu",
+      "author_url": "https://www.linkedin.com/in/jun-yan-zhu-99b18814",
+      "series_day": null,
+      "hashtags": [],
+      "extracted_urls": [],
+      "resolved_urls": [],
+      "bytes": 1456,
+      "sha256": "7bdcb6087b26af8f1e25c313f7d60438c83e5da9f18291833213eef0c7ce6f7b"
+    },
+    {
+      "path": "raw-material/uploaded/linkedin/2026-12-01-y-combinator-093427453952.md",
+      "filename": "2026-12-01-y-combinator-093427453952.md",
+      "activity_urn": "urn:li:activity:7533679093427453952",
+      "post_url": "https://www.linkedin.com/posts/y-combinator_kernel-yc-s25-has-raised-60-million-in-activity-7533679093427453952-ulk6",
+      "date_published": "2026-12-01T23:51:04.861Z",
+      "author_name": "Y Combinator",
+      "author_url": "https://www.linkedin.com/school/y-combinator/",
+      "series_day": null,
+      "hashtags": [],
+      "extracted_urls": [
+        "https://lnkd.in/gYps_z4m"
+      ],
+      "resolved_urls": [
+        "https://www.semafor.com/article/11/30/2026/ai-browser-startup-kernel-raises-60m"
+      ],
+      "bytes": 4519,
+      "sha256": "0985c4d53b2c3bc35d3b9a365a84a577510bdde6b37834a5ee98d2ba185ccf20"
+    },
+    {
+      "path": "raw-material/uploaded/linkedin/2026-12-12-yug-gupta-747130572800.md",
+      "filename": "2026-12-12-yug-gupta-747130572800.md",
+      "activity_urn": "urn:li:activity:7537523747130572800",
+      "post_url": "https://www.linkedin.com/posts/yug-gupta_rl-post-training-has-evolved-quite-a-bit-activity-7537523747130572800-5rOC",
+      "date_published": "2026-12-12T14:28:21.734Z",
+      "author_name": "Yug Gupta",
+      "author_url": "https://in.linkedin.com/in/yug-gupta",
+      "series_day": null,
+      "hashtags": [],
+      "extracted_urls": [
+        "https://lnkd.in/gF-BU6Ka"
+      ],
+      "resolved_urls": [
+        "https://www.yuggupta.com/blog/current-rl-paradigm"
+      ],
+      "bytes": 3963,
+      "sha256": "00a7cda9c0d17ac67762185cbd97f29584c55524de2b819e11c028f24254a3cf"
+    },
+    {
+      "path": "raw-material/uploaded/linkedin/2026-12-17-kieran-didi-311191474176.md",
+      "filename": "2026-12-17-kieran-didi-311191474176.md",
+      "activity_urn": "urn:li:activity:7539431311191474176",
+      "post_url": "https://www.linkedin.com/posts/kieran-didi_some-great-new-genair-work-from-julius-berner-activity-7539431311191474176-1eeX",
+      "date_published": "2026-12-17T20:48:20.448Z",
+      "author_name": "Kieran Didi",
+      "author_url": "https://uk.linkedin.com/in/kieran-didi/en",
+      "series_day": null,
+      "hashtags": [],
+      "extracted_urls": [],
+      "resolved_urls": [],
+      "bytes": 1049,
+      "sha256": "57c299f51823ff45b00eb580196c277644970d976331d0096c174f83aa5159c2"
+    }
+  ]
+}

@@ -1,0 +1,35 @@
+{
+  "generated_utc": "2026-12-23T23:22:39Z",
+  "total_urls": 4,
+  "primary_anchor_urls": 0,
+  "urls": [
+    {
+      "url": "https://www.linkedin.com/posts/ahmed-abdulwahid_ab-testing-activity-7303702436618117120-htuS?utm_source=share&utm_medium=member_desktop&rcm=ACoAAFRiYpoBwNE2LMuY-UcVwUZVpdF5vrs3I_4",
+      "category": "linkedin_or_shortlink",
+      "cited_in": [
+        "2025-01-23-chip-huyen-633339797505.md"
+      ]
+    },
+    {
+      "url": "https://oreillymedia.pxf.io/GmaeBn",
+      "category": "web",
+      "cited_in": [
+        "2024-04-23-chip-huyen-075230236672.md"
+      ]
+    },
+    {
+      "url": "https://www.techtotherescue.org/ai-for-changemakers/",
+      "category": "web",
+      "cited_in": [
+        "2024-04-23-chip-huyen-075230236672.md"
+      ]
+    },
+    {
+      "url": "https://www.youtube.com/watch?v=p7F4f42iZ-c",
+      "category": "web",
+      "cited_in": [
+        "2025-01-23-chip-huyen-633339797505.md"
+      ]
+    }
+  ]
+}

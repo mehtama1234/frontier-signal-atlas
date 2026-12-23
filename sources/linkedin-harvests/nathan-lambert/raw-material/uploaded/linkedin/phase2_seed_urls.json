@@ -1,0 +1,217 @@
+{
+  "generated_utc": "2026-12-23T23:24:27Z",
+  "total_urls": 30,
+  "primary_anchor_urls": 11,
+  "urls": [
+    {
+      "url": "https://arxiv.org/abs/2106.09685",
+      "category": "arxiv",
+      "cited_in": [
+        "2026-04-20-max-buckley-316655677440.md"
+      ]
+    },
+    {
+      "url": "https://arxiv.org/abs/2311.08526",
+      "category": "arxiv",
+      "cited_in": [
+        "2026-03-19-max-buckley-391304192000.md"
+      ]
+    },
+    {
+      "url": "https://arxiv.org/abs/2402.09353",
+      "category": "arxiv",
+      "cited_in": [
+        "2026-04-20-max-buckley-316655677440.md"
+      ]
+    },
+    {
+      "url": "https://arxiv.org/abs/2601.22708",
+      "category": "arxiv",
+      "cited_in": [
+        "2026-04-20-max-buckley-316655677440.md"
+      ]
+    },
+    {
+      "url": "https://arxiv.org/pdf/2301.10226",
+      "category": "arxiv",
+      "cited_in": [
+        "2026-08-13-nathaniel-driggs-736826163200.md"
+      ]
+    },
+    {
+      "url": "https://arxiv.org/pdf/2312.03732",
+      "category": "arxiv",
+      "cited_in": [
+        "2026-04-20-max-buckley-316655677440.md"
+      ]
+    },
+    {
+      "url": "https://github.com/NVIDIA/AutoFA",
+      "category": "github",
+      "cited_in": [
+        "2026-11-30-seph-mard-334986104833.md"
+      ]
+    },
+    {
+      "url": "https://github.com/amazon-agi-labs/turnstile",
+      "category": "github",
+      "cited_in": [
+        "2026-07-10-frederick-robinson-778543333376.md"
+      ]
+    },
+    {
+      "url": "https://github.com/dibalokechanda/PFMs",
+      "category": "github",
+      "cited_in": [
+        "2026-11-30-dibaloke-chanda-558125387776.md"
+      ]
+    },
+    {
+      "url": "https://github.com/emilerichard/learn-locally-recurse-globally",
+      "category": "github",
+      "cited_in": [
+        "2026-11-29-emile-richard-941935837184.md"
+      ]
+    },
+    {
+      "url": "https://huggingface.co/blog/nvidia/autofa",
+      "category": "industrial_lab",
+      "cited_in": [
+        "2026-11-30-seph-mard-334986104833.md"
+      ]
+    },
+    {
+      "url": "https://www.linkedin.com/pulse/learningdispatch-30-insights-14-days-what-resonated-reached-rogowski-dqq0f/?trackingId=%2Bx33Al2xSQGwGA4zjE3O1g%3D%3D",
+      "category": "linkedin_or_shortlink",
+      "cited_in": [
+        "2025-09-21-robert-rogowski-188374757376.md"
+      ]
+    },
+    {
+      "url": "https://www.linkedin.com/pulse/learningdispatch-smartest-conversations-ai-leadership-robert-rogowski-ohk6f/",
+      "category": "linkedin_or_shortlink",
+      "cited_in": [
+        "2025-09-21-robert-rogowski-188374757376.md"
+      ]
+    },
+    {
+      "url": "https://www.linkedin.com/pulse/peach-vs-coconut-cultures-why-switzerland-ultimate-podcast-robert-57gic/?trackingId=CyPi1Rc7jB0aRBxFimInbA%3D%3D",
+      "category": "linkedin_or_shortlink",
+      "cited_in": [
+        "2025-09-21-robert-rogowski-188374757376.md"
+      ]
+    },
+    {
+      "url": "https://cortexa.sh/research/5EMKnFVpGvXBBhxN5uklMw",
+      "category": "web",
+      "cited_in": [
+        "2026-11-30-dibaloke-chanda-558125387776.md"
+      ]
+    },
+    {
+      "url": "https://hubs.la/Q04h5D8B0",
+      "category": "web",
+      "cited_in": [
+        "2026-08-16-giuliano-bertoti-197289648129.md"
+      ]
+    },
+    {
+      "url": "https://neurips.cc/virtual/2026/loc/atlanta/poster/155721",
+      "category": "web",
+      "cited_in": [
+        "2026-11-29-emile-richard-941935837184.md"
+      ]
+    },
+    {
+      "url": "https://pathbench.stanford.edu/",
+      "category": "web",
+      "cited_in": [
+        "2026-11-30-dibaloke-chanda-558125387776.md"
+      ]
+    },
+    {
+      "url": "https://pathologyfms.github.io/",
+      "category": "web",
+      "cited_in": [
+        "2026-11-30-dibaloke-chanda-558125387776.md"
+      ]
+    },
+    {
+      "url": "https://pypi.org/project/autofa/",
+      "category": "web",
+      "cited_in": [
+        "2026-11-30-seph-mard-334986104833.md"
+      ]
+    },
+    {
+      "url": "https://pypi.org/project/gliner/",
+      "category": "web",
+      "cited_in": [
+        "2026-03-19-max-buckley-391304192000.md"
+      ]
+    },
+    {
+      "url": "https://rlvrbook.com/",
+      "category": "web",
+      "cited_in": [
+        "2026-12-05-kirill-pokidov-769826271232.md"
+      ]
+    },
+    {
+      "url": "https://wearewaiv.github.io/histoboard/",
+      "category": "web",
+      "cited_in": [
+        "2026-11-30-dibaloke-chanda-558125387776.md"
+      ]
+    },
+    {
+      "url": "https://www.sid.ai/research/sid-1-technical-report",
+      "category": "web",
+      "cited_in": [
+        "2026-04-01-max-buckley-917736767490.md"
+      ]
+    },
+    {
+      "url": "https://www.theverge.com/tech/1050757/chamberlain-garage-door-smart-home-camera-tos-terms-service-train-ai-license",
+      "category": "web",
+      "cited_in": [
+        "2026-12-05-kirill-pokidov-769826271232.md"
+      ]
+    },
+    {
+      "url": "https://www.transformernews.ai/p/yoshua-bengio-if-you-prioritize-safety-leave-frontier-ai-companies?utm_campaign=post&amp;utm_medium=email&amp;triedRedirect=true",
+      "category": "web",
+      "cited_in": [
+        "2026-10-09-matthias-seeger-611023093760.md"
+      ]
+    },
+    {
+      "url": "https://www.youtube.com/watch?v=EV7WhVT270Q",
+      "category": "web",
+      "cited_in": [
+        "2026-01-31-lex-fridman-772847083521.md"
+      ]
+    },
+    {
+      "url": "https://x.com/srchvrs/status/2020371603041972483",
+      "category": "web",
+      "cited_in": [
+        "2026-04-20-max-buckley-316655677440.md"
+      ]
+    },
+    {
+      "url": "https://youtu.be/UTuuTTnjxMQ?si=DlKNb_q3XEQ0iaMR",
+      "category": "web",
+      "cited_in": [
+        "2025-09-21-robert-rogowski-188374757376.md"
+      ]
+    },
+    {
+      "url": "https://youtu.be/iCjXAZuK9Zk?si=aFfvCWm3VkQT6ZwQ",
+      "category": "web",
+      "cited_in": [
+        "2026-12-17-matt-turck-193655169024.md"
+      ]
+    }
+  ]
+}

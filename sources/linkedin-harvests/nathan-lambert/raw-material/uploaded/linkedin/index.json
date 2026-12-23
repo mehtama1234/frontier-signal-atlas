@@ -1,0 +1,415 @@
+{
+  "schema_version": "1.1",
+  "generated_utc": "2026-12-23T23:24:27Z",
+  "review_status": "draft_awaiting_meaning_review",
+  "claims_allowed": false,
+  "post_count": 19,
+  "days_detected": [],
+  "signal_triage": {
+    "unique_posts": 19,
+    "primary_anchor_urls": 11,
+    "total_seed_urls": 30,
+    "shortlinks_resolved": 25,
+    "ready_for_course_factory": true
+  },
+  "posts": [
+    {
+      "path": "raw-material/uploaded/linkedin/2025-09-21-robert-rogowski-188374757376.md",
+      "filename": "2025-09-21-robert-rogowski-188374757376.md",
+      "activity_urn": "urn:li:activity:7375342188374757376",
+      "post_url": "https://www.linkedin.com/posts/robrogowski_sholto-douglas-trenton-bricken-how-llms-activity-7375342188374757376-XxUh",
+      "date_published": "2025-09-21T01:36:44.907Z",
+      "author_name": "Robert Rogowski",
+      "author_url": "https://www.linkedin.com/in/robrogowski",
+      "series_day": null,
+      "hashtags": [
+        "#AILeadership",
+        "#AIResearch",
+        "#ExecutiveStrategy",
+        "#FutureOfWork",
+        "#Interpretability",
+        "#LLM",
+        "#ResponsibleAI",
+        "#RiskManagement"
+      ],
+      "extracted_urls": [
+        "https://lnkd.in/gYnUgqZu",
+        "https://lnkd.in/gGWvn6S3",
+        "https://lnkd.in/g_qjZ8rp",
+        "https://lnkd.in/ghHaCqMs"
+      ],
+      "resolved_urls": [
+        "https://youtu.be/UTuuTTnjxMQ?si=DlKNb_q3XEQ0iaMR",
+        "https://www.linkedin.com/pulse/peach-vs-coconut-cultures-why-switzerland-ultimate-podcast-robert-57gic/?trackingId=CyPi1Rc7jB0aRBxFimInbA%3D%3D",
+        "https://www.linkedin.com/pulse/learningdispatch-30-insights-14-days-what-resonated-reached-rogowski-dqq0f/?trackingId=%2Bx33Al2xSQGwGA4zjE3O1g%3D%3D",
+        "https://www.linkedin.com/pulse/learningdispatch-smartest-conversations-ai-leadership-robert-rogowski-ohk6f/"
+      ],
+      "bytes": 5108,
+      "sha256": "d2edcc5d9033979baf23f95ccb4fd95ab414a5a435202201adb306020693c8be"
+    },
+    {
+      "path": "raw-material/uploaded/linkedin/2026-01-06-imry-kissos-779778310144.md",
+      "filename": "2026-01-06-imry-kissos-779778310144.md",
+      "activity_urn": "urn:li:activity:7414348779778310144",
+      "post_url": "https://www.linkedin.com/posts/imrykissos_the-metr-time-horizon-defines-ai-capability-activity-7414348779778310144-ma1V",
+      "date_published": "2026-01-06T16:55:01.019Z",
+      "author_name": "Imry Kissos",
+      "author_url": "https://www.linkedin.com/in/imrykissos",
+      "series_day": null,
+      "hashtags": [],
+      "extracted_urls": [],
+      "resolved_urls": [],
+      "bytes": 1289,
+      "sha256": "c617c6b885e0520babf95c5f602529044d7e037471a1e941c32394f1c1554b75"
+    },
+    {
+      "path": "raw-material/uploaded/linkedin/2026-01-31-lex-fridman-772847083521.md",
+      "filename": "2026-01-31-lex-fridman-772847083521.md",
+      "activity_urn": "urn:li:activity:7423501772847083521",
+      "post_url": "https://www.linkedin.com/posts/lexfridman_state-of-ai-in-2026-llms-coding-scaling-activity-7423501772847083521-rzBA",
+      "date_published": "2026-01-31T23:05:44.619Z",
+      "author_name": "Lex Fridman",
+      "author_url": "https://www.linkedin.com/in/lexfridman",
+      "series_day": null,
+      "hashtags": [],
+      "extracted_urls": [
+        "https://lnkd.in/gViznQAt"
+      ],
+      "resolved_urls": [
+        "https://www.youtube.com/watch?v=EV7WhVT270Q"
+      ],
+      "bytes": 5840,
+      "sha256": "1e5e59f9dba018445bc6349af6f9b12302b118cbb0304f4ca5feceb60674edae"
+    },
+    {
+      "path": "raw-material/uploaded/linkedin/2026-02-06-louis-fran-ois-bouchard-441333547008.md",
+      "filename": "2026-02-06-louis-fran-ois-bouchard-441333547008.md",
+      "activity_urn": "urn:li:activity:7425599441333547008",
+      "post_url": "https://www.linkedin.com/posts/whats-ai_if-youre-working-on-aiml-in-2026-here-activity-7425599441333547008--FBC",
+      "date_published": "2026-02-06T18:01:07.761Z",
+      "author_name": "Louis-Fran\u00e7ois Bouchard",
+      "author_url": "https://ca.linkedin.com/in/whats-ai",
+      "series_day": null,
+      "hashtags": [],
+      "extracted_urls": [],
+      "resolved_urls": [],
+      "bytes": 2758,
+      "sha256": "acbc4a24d230107987a8c148d30119a3feab525390b8e408300d07ff3ba3996d"
+    },
+    {
+      "path": "raw-material/uploaded/linkedin/2026-03-19-max-buckley-391304192000.md",
+      "filename": "2026-03-19-max-buckley-391304192000.md",
+      "activity_urn": "urn:li:activity:7440522391304192000",
+      "post_url": "https://www.linkedin.com/posts/maxbuckley_gliner-v0226-shipped-today-i-contributed-activity-7440522391304192000-44UE",
+      "date_published": "2026-03-19T22:19:36.264Z",
+      "author_name": "Max Buckley",
+      "author_url": "https://ch.linkedin.com/in/maxbuckley",
+      "series_day": null,
+      "hashtags": [
+        "#333",
+        "#334",
+        "#335"
+      ],
+      "extracted_urls": [
+        "https://lnkd.in/eBec6tYM",
+        "https://lnkd.in/er5q-pCK"
+      ],
+      "resolved_urls": [
+        "https://pypi.org/project/gliner/",
+        "https://arxiv.org/abs/2311.08526"
+      ],
+      "bytes": 3227,
+      "sha256": "abdb5957f8ca16253455cb6297ddf914769a5ea2a1a40e6a0ffbbf0a7f0691b1"
+    },
+    {
+      "path": "raw-material/uploaded/linkedin/2026-04-01-max-buckley-917736767490.md",
+      "filename": "2026-04-01-max-buckley-917736767490.md",
+      "activity_urn": "urn:li:activity:7445215917736767490",
+      "post_url": "https://www.linkedin.com/posts/maxbuckley_sid-1-scaling-search-with-reinforcement-activity-7445215917736767490-pX3T",
+      "date_published": "2026-04-01T21:10:00.188Z",
+      "author_name": "Max Buckley",
+      "author_url": "https://ch.linkedin.com/in/maxbuckley",
+      "series_day": null,
+      "hashtags": [],
+      "extracted_urls": [
+        "https://lnkd.in/edQNJVKK"
+      ],
+      "resolved_urls": [
+        "https://www.sid.ai/research/sid-1-technical-report"
+      ],
+      "bytes": 4175,
+      "sha256": "396af755580bba3efabc756bd7c8e5da9ebccd81b5678d31c78faf5a6256930f"
+    },
+    {
+      "path": "raw-material/uploaded/linkedin/2026-04-20-max-buckley-316655677440.md",
+      "filename": "2026-04-20-max-buckley-316655677440.md",
+      "activity_urn": "urn:li:activity:7452053316655677440",
+      "post_url": "https://www.linkedin.com/posts/maxbuckley_dora-the-lora-explorer-i-have-recently-found-activity-7452053316655677440-qnp-",
+      "date_published": "2026-04-20T17:59:23.123Z",
+      "author_name": "Max Buckley",
+      "author_url": "https://ch.linkedin.com/in/maxbuckley",
+      "series_day": null,
+      "hashtags": [],
+      "extracted_urls": [
+        "https://lnkd.in/eJMbNa9g",
+        "https://lnkd.in/eNqvYJfr",
+        "https://lnkd.in/exZqgr37",
+        "https://x.com/srchvrs/status/2020371603041972483",
+        "https://arxiv.org/abs/2601.22708"
+      ],
+      "resolved_urls": [
+        "https://arxiv.org/abs/2106.09685",
+        "https://arxiv.org/pdf/2312.03732",
+        "https://arxiv.org/abs/2402.09353",
+        "https://x.com/srchvrs/status/2020371603041972483",
+        "https://arxiv.org/abs/2601.22708"
+      ],
+      "bytes": 3389,
+      "sha256": "23983f4fa4b6046b0e200bfb35c74abee7a2de3c5374e2d0b43d1ea038ec8e9b"
+    },
+    {
+      "path": "raw-material/uploaded/linkedin/2026-07-10-frederick-robinson-778543333376.md",
+      "filename": "2026-07-10-frederick-robinson-778543333376.md",
+      "activity_urn": "urn:li:activity:7481166778543333376",
+      "post_url": "https://www.linkedin.com/posts/frrad_im-excited-to-share-something-ive-been-activity-7481166778543333376-Khzs",
+      "date_published": "2026-07-10T02:05:53.340Z",
+      "author_name": "Frederick Robinson",
+      "author_url": "https://www.linkedin.com/in/frrad",
+      "series_day": null,
+      "hashtags": [],
+      "extracted_urls": [
+        "https://lnkd.in/g3a3Aq5u"
+      ],
+      "resolved_urls": [
+        "https://github.com/amazon-agi-labs/turnstile"
+      ],
+      "bytes": 2507,
+      "sha256": "a3dfe5cc19938b08c331e20849b01fcf47bcb480e5e5e9d20a19aa022b79ccbd"
+    },
+    {
+      "path": "raw-material/uploaded/linkedin/2026-08-13-nathaniel-driggs-736826163200.md",
+      "filename": "2026-08-13-nathaniel-driggs-736826163200.md",
+      "activity_urn": "urn:li:activity:7493696736826163200",
+      "post_url": "https://www.linkedin.com/posts/ndriggs_anthropic-announced-this-week-that-theyre-activity-7493696736826163200-nShk",
+      "date_published": "2026-08-13T15:55:28.189Z",
+      "author_name": "Nathaniel Driggs",
+      "author_url": "https://www.linkedin.com/in/ndriggs",
+      "series_day": null,
+      "hashtags": [],
+      "extracted_urls": [
+        "https://lnkd.in/gfpZsPzj"
+      ],
+      "resolved_urls": [
+        "https://arxiv.org/pdf/2301.10226"
+      ],
+      "bytes": 4149,
+      "sha256": "e192a230e0be845da7450fe5ab4813f2c072f7cd21d10241f0858ec4cd6a4bf7"
+    },
+    {
+      "path": "raw-material/uploaded/linkedin/2026-08-16-giuliano-bertoti-197289648129.md",
+      "filename": "2026-08-16-giuliano-bertoti-197289648129.md",
+      "activity_urn": "urn:li:activity:7494790197289648129",
+      "post_url": "https://www.linkedin.com/posts/giuliano-bertoti-b280bb47_i-received-the-book-building-llm-applications-activity-7494790197289648129-AIOm",
+      "date_published": "2026-08-16T16:20:29.475Z",
+      "author_name": "Giuliano Bertoti",
+      "author_url": "https://br.linkedin.com/in/giuliano-bertoti-b280bb47",
+      "series_day": null,
+      "hashtags": [],
+      "extracted_urls": [
+        "https://hubs.la/Q04h5D8B0"
+      ],
+      "resolved_urls": [
+        "https://hubs.la/Q04h5D8B0"
+      ],
+      "bytes": 1799,
+      "sha256": "dfb87ee5353ee5839ef91ee0d30fd3f46eb83a48626e4e6bec02f496058ccf72"
+    },
+    {
+      "path": "raw-material/uploaded/linkedin/2026-09-10-suyash-649936723968.md",
+      "filename": "2026-09-10-suyash-649936723968.md",
+      "activity_urn": "urn:li:activity:7503943649936723968",
+      "post_url": "https://www.linkedin.com/posts/justsuyash_i-built-a-platform-now-running-in-2-clinics-activity-7503943649936723968-U2nM",
+      "date_published": "2026-09-10T22:33:02.658Z",
+      "author_name": "Suyash .",
+      "author_url": "https://www.linkedin.com/in/justsuyash",
+      "series_day": null,
+      "hashtags": [
+        "#1"
+      ],
+      "extracted_urls": [],
+      "resolved_urls": [],
+      "bytes": 3991,
+      "sha256": "760819d6d81f7bec26a479023dda778345a56a4f337ea8d5aab322de381dfc83"
+    },
+    {
+      "path": "raw-material/uploaded/linkedin/2026-10-09-matthias-seeger-611023093760.md",
+      "filename": "2026-10-09-matthias-seeger-611023093760.md",
+      "activity_urn": "urn:li:activity:7514212611023093760",
+      "post_url": "https://www.linkedin.com/posts/matthias-seeger-3010b765_bengio-if-you-prioritize-safety-leave-activity-7514212611023093760-yy5N",
+      "date_published": "2026-10-09T06:38:13.786Z",
+      "author_name": "Matthias Seeger",
+      "author_url": "https://de.linkedin.com/in/matthias-seeger-3010b765",
+      "series_day": null,
+      "hashtags": [],
+      "extracted_urls": [
+        "https://lnkd.in/d4tp88z8"
+      ],
+      "resolved_urls": [
+        "https://www.transformernews.ai/p/yoshua-bengio-if-you-prioritize-safety-leave-frontier-ai-companies?utm_campaign=post&amp;utm_medium=email&amp;triedRedirect=true"
+      ],
+      "bytes": 1648,
+      "sha256": "dbb9a258d77aef1350e2bfe9435d1265dcfde516e6e5ca7aec6e72fcab7ceb9d"
+    },
+    {
+      "path": "raw-material/uploaded/linkedin/2026-11-09-giuliano-bertoti-448145543168.md",
+      "filename": "2026-11-09-giuliano-bertoti-448145543168.md",
+      "activity_urn": "urn:li:activity:7525362448145543168",
+      "post_url": "https://www.linkedin.com/posts/giuliano-bertoti-b280bb47_the-author-micheal-lanham-manning-publications-activity-7525362448145543168-_Wj7",
+      "date_published": "2026-11-09T01:03:42.109Z",
+      "author_name": "Giuliano Bertoti",
+      "author_url": "https://br.linkedin.com/in/giuliano-bertoti-b280bb47",
+      "series_day": null,
+      "hashtags": [],
+      "extracted_urls": [],
+      "resolved_urls": [],
+      "bytes": 1633,
+      "sha256": "70b67bb8e402fbda08bf2c77ac7e4a49a0e6c065d0fd4d4a0a02623c5e859682"
+    },
+    {
+      "path": "raw-material/uploaded/linkedin/2026-11-29-emile-richard-941935837184.md",
+      "filename": "2026-11-29-emile-richard-941935837184.md",
+      "activity_urn": "urn:li:activity:7532881941935837184",
+      "post_url": "https://www.linkedin.com/posts/remilerichard_ive-been-wondering-how-neural-models-that-activity-7532881941935837184-gJXh",
+      "date_published": "2026-11-29T19:03:29.135Z",
+      "author_name": "Emile Richard",
+      "author_url": "https://www.linkedin.com/in/remilerichard",
+      "series_day": null,
+      "hashtags": [],
+      "extracted_urls": [
+        "https://lnkd.in/gWaEEwPe",
+        "https://lnkd.in/ggQJbvqg"
+      ],
+      "resolved_urls": [
+        "https://neurips.cc/virtual/2026/loc/atlanta/poster/155721",
+        "https://github.com/emilerichard/learn-locally-recurse-globally"
+      ],
+      "bytes": 1960,
+      "sha256": "b1dfb08af7e6245d5c5145f9fcbe3d5432e80168ab8f9e0958d5441e79d4e195"
+    },
+    {
+      "path": "raw-material/uploaded/linkedin/2026-11-30-seph-mard-334986104833.md",
+      "filename": "2026-11-30-seph-mard-334986104833.md",
+      "activity_urn": "urn:li:activity:7533211334986104833",
+      "post_url": "https://www.linkedin.com/posts/sephmard_autofa-towards-targeted-ai-improvement-activity-7533211334986104833-YN1p",
+      "date_published": "2026-11-30T16:52:22.558Z",
+      "author_name": "Seph Mard",
+      "author_url": "https://www.linkedin.com/in/sephmard",
+      "series_day": null,
+      "hashtags": [],
+      "extracted_urls": [
+        "https://lnkd.in/e6mk4qBx",
+        "https://lnkd.in/esKPHkPb",
+        "https://lnkd.in/ePijn2tn"
+      ],
+      "resolved_urls": [
+        "https://huggingface.co/blog/nvidia/autofa",
+        "https://github.com/NVIDIA/AutoFA",
+        "https://pypi.org/project/autofa/"
+      ],
+      "bytes": 2546,
+      "sha256": "aee9c987c6a34c46e01e4f52a7ed1e502cb8832d47fce1c4dad2fd62a21f0617"
+    },
+    {
+      "path": "raw-material/uploaded/linkedin/2026-11-30-dibaloke-chanda-558125387776.md",
+      "filename": "2026-11-30-dibaloke-chanda-558125387776.md",
+      "activity_urn": "urn:li:activity:7533260558125387776",
+      "post_url": "https://www.linkedin.com/posts/dibaloke-chanda_pathology-foundation-models-curated-catalog-activity-7533260558125387776-N_yV",
+      "date_published": "2026-11-30T20:07:58.269Z",
+      "author_name": "Dibaloke Chanda",
+      "author_url": "https://www.linkedin.com/in/dibaloke-chanda",
+      "series_day": null,
+      "hashtags": [
+        "#ComputationalPathology",
+        "#ComputerVision",
+        "#DeepLearning",
+        "#DigitalPathology",
+        "#FoundationModels",
+        "#MedicalAI",
+        "#MultimodalAI"
+      ],
+      "extracted_urls": [
+        "https://lnkd.in/g2Fd97pY",
+        "https://lnkd.in/ghJRA2y4",
+        "https://lnkd.in/gc6jsS4N",
+        "https://lnkd.in/gEev6iqs",
+        "https://cortexa.sh/research/5EMKnFVpGvXBBhxN5uklMw"
+      ],
+      "resolved_urls": [
+        "https://pathologyfms.github.io/",
+        "https://github.com/dibalokechanda/PFMs",
+        "https://wearewaiv.github.io/histoboard/",
+        "https://pathbench.stanford.edu/",
+        "https://cortexa.sh/research/5EMKnFVpGvXBBhxN5uklMw"
+      ],
+      "bytes": 4160,
+      "sha256": "15d613e2326291c5fc824be2cb7cf5b9e3bc2acab1b11eaddfa7db1d126c3267"
+    },
+    {
+      "path": "raw-material/uploaded/linkedin/2026-12-01-john-kaufhold-461097787393.md",
+      "filename": "2026-12-01-john-kaufhold-461097787393.md",
+      "activity_urn": "urn:li:activity:7533554461097787393",
+      "post_url": "https://www.linkedin.com/posts/john-kaufhold-b7a189_the-state-of-open-source-ai-is-a-fair-approximation-activity-7533554461097787393-aBuD",
+      "date_published": "2026-12-01T15:35:50.198Z",
+      "author_name": "John Kaufhold",
+      "author_url": "https://www.linkedin.com/in/john-kaufhold-b7a189",
+      "series_day": null,
+      "hashtags": [],
+      "extracted_urls": [],
+      "resolved_urls": [],
+      "bytes": 1150,
+      "sha256": "268d174cc1df8f82c1d5273449efc19d8ddc5c9bae5c4f6a27e8fb8ca6bb7aa0"
+    },
+    {
+      "path": "raw-material/uploaded/linkedin/2026-12-05-kirill-pokidov-769826271232.md",
+      "filename": "2026-12-05-kirill-pokidov-769826271232.md",
+      "activity_urn": "urn:li:activity:7535000769826271232",
+      "post_url": "https://www.linkedin.com/posts/kirill-pokidov-9a7a224b_ai-activity-7535000769826271232-ew2W",
+      "date_published": "2026-12-05T15:22:57.070Z",
+      "author_name": "Kirill Pokidov",
+      "author_url": "https://me.linkedin.com/in/kirill-pokidov-9a7a224b/en",
+      "series_day": null,
+      "hashtags": [
+        "#AI"
+      ],
+      "extracted_urls": [
+        "https://rlvrbook.com/",
+        "https://lnkd.in/eA_aFwUK"
+      ],
+      "resolved_urls": [
+        "https://rlvrbook.com/",
+        "https://www.theverge.com/tech/1050757/chamberlain-garage-door-smart-home-camera-tos-terms-service-train-ai-license"
+      ],
+      "bytes": 3237,
+      "sha256": "2b9aff17ff38994739d3b6d5e3b9c8993b8b05301e6bfb072d8a9f0f053fa4b1"
+    },
+    {
+      "path": "raw-material/uploaded/linkedin/2026-12-17-matt-turck-193655169024.md",
+      "filename": "2026-12-17-matt-turck-193655169024.md",
+      "activity_urn": "urn:li:activity:7539436193655169024",
+      "post_url": "https://www.linkedin.com/posts/turck_ai-cracked-riemann-but-can-it-really-invent-activity-7539436193655169024-XKHm",
+      "date_published": "2026-12-17T21:07:44.517Z",
+      "author_name": "Matt Turck",
+      "author_url": "https://www.linkedin.com/in/turck",
+      "series_day": null,
+      "hashtags": [],
+      "extracted_urls": [
+        "https://lnkd.in/gnFrcuQ9"
+      ],
+      "resolved_urls": [
+        "https://youtu.be/iCjXAZuK9Zk?si=aFfvCWm3VkQT6ZwQ"
+      ],
+      "bytes": 3770,
+      "sha256": "17a6fb1190c3492025d0286cadd85a8c14374d592efbfc9d91706470fbc727fe"
+    }
+  ]
+}
