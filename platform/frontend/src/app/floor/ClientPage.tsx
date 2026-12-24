@@ -60,7 +60,7 @@ export default function FloorClientPage({ data }: FloorClientPageProps) {
   };
 
   return (
-    <div className="s2s-platform-floor" data-testid="s2s-platform-floor-page">
+    <div className="guide-platform-floor" data-testid="guide-platform-floor-page">
       <PlatformFloorSheet data={data} onExportSpecJson={exportDrawingSetJson} />
       <CoverageMatrixSheet data={data} />
       <HardwareBudgetSimulator state={simState} onChange={setSimState} />

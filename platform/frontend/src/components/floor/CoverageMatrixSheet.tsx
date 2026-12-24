@@ -37,8 +37,8 @@ export function CoverageMatrixSheet({ data }: CoverageMatrixSheetProps) {
   );
 
   return (
-    <section className="s2s-sheet panel" data-testid="s2s-sheet-01" style={{ marginTop: "18px" }}>
-      <div className="s2s-sheet-head">
+    <section className="guide-sheet panel" data-testid="guide-sheet-01" style={{ marginTop: "18px" }}>
+      <div className="guide-sheet-head">
         <div>
           <div className="eyebrow" style={{ color: "var(--teal)" }}>
             Sheet 01 · Breadth × Depth Coverage Matrix (Click any topic to drill down)
@@ -52,7 +52,7 @@ export function CoverageMatrixSheet({ data }: CoverageMatrixSheetProps) {
           <button
             type="button"
             className={`journey-step ${familyFilter === "all" ? "active" : ""}`}
-            data-testid="s2s-family-all"
+            data-testid="guide-family-all"
             onClick={() => setFamilyFilter("all")}
           >
             All Families (20)
@@ -62,7 +62,7 @@ export function CoverageMatrixSheet({ data }: CoverageMatrixSheetProps) {
               key={fam}
               type="button"
               className={`journey-step ${familyFilter === fam ? "active" : ""}`}
-              data-testid={`s2s-family-${fam}`}
+              data-testid={`guide-family-${fam}`}
               onClick={() => setFamilyFilter(fam)}
             >
               {FAMILY_LABELS[fam].label}
@@ -71,8 +71,8 @@ export function CoverageMatrixSheet({ data }: CoverageMatrixSheetProps) {
         </div>
       </div>
 
-      <div className="s2s-table-scroll">
-        <table className="s2s-matrix-table" data-testid="s2s-coverage-table">
+      <div className="guide-table-scroll">
+        <table className="guide-matrix-table" data-testid="guide-coverage-table">
           <thead>
             <tr>
               <th>Frontier Topic (Breadth)</th>
@@ -92,7 +92,7 @@ export function CoverageMatrixSheet({ data }: CoverageMatrixSheetProps) {
                   <td>
                     <button
                       type="button"
-                      data-testid={`s2s-topic-row-${row.id}`}
+                      data-testid={`guide-topic-row-${row.id}`}
                       onClick={() => setExpandedTopicId(row.id)}
                       style={{
                         background: "transparent",
@@ -126,7 +126,7 @@ export function CoverageMatrixSheet({ data }: CoverageMatrixSheetProps) {
                     {row.pinnedCount}/{row.subtopic_count}
                   </td>
                   <td>
-                    <span className="s2s-ghost-cell">
+                    <span className="guide-ghost-cell">
                       {row.reviewedCount}/{row.subtopic_count} · hold
                     </span>
                   </td>
@@ -138,7 +138,7 @@ export function CoverageMatrixSheet({ data }: CoverageMatrixSheetProps) {
       </div>
 
       {expandedTopic && (
-        <div className="s2s-station-detail" data-testid="s2s-topic-depth-drawer">
+        <div className="guide-station-detail" data-testid="guide-topic-depth-drawer">
           <div style={{ display: "flex", flexWrap: "wrap", justifyContent: "space-between", alignItems: "center", gap: "8px", marginBottom: "10px" }}>
             <div>
               <div className="eyebrow" style={{ color: "var(--teal)" }}>
@@ -171,7 +171,7 @@ export function CoverageMatrixSheet({ data }: CoverageMatrixSheetProps) {
         </div>
       )}
 
-      <div className="s2s-title-block">
+      <div className="guide-title-block">
         <span>FIG. 2 — Breadth × Depth coverage across all 20 frontier topics with live subtopic drilldown.</span>
         <span className="mono">FSA-001 COVERAGE MATRIX · DRAFT · REV B</span>
       </div>

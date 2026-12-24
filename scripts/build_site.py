@@ -1073,10 +1073,10 @@ def main() -> int:
             (SITE / "trends" / f"{slug}.html").write_text(
                 build_trend_page(theme, trends[slug], by_slug_sigs[slug]), encoding="utf-8"
             )
-    from drawing_set_site import build as build_drawing_set  # drawing-set pages under site/s2s/
+    from drawing_set_site import build as build_drawing_set  # drawing-set pages under site/guide/
 
     drawing_set_pages = build_drawing_set()
-    print(f"built drawing-set pages -> {SITE / 's2s'} ({drawing_set_pages} pages)")
+    print(f"built drawing-set pages -> {SITE / 'guide'} ({drawing_set_pages} pages)")
     print(f"built Signal Desk v2 site -> {SITE} (14 hub pages + {len(trends)} trend pages + {len(LAB_META)} Zero-GPU labs)")
     return 0
 

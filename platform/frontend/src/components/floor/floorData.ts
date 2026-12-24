@@ -168,7 +168,7 @@ export function buildMissionSpecHandoffUrl(
     mission_spec: {
       contract_type: "MissionSpec",
       contract_version: "1.0.0",
-      id: `mission:s2s-floor:${paramsB}b-int${bits}-${hw}`,
+      id: `mission:guide-floor:${paramsB}b-int${bits}-${hw}`,
       title: `Floor Budget: ${paramsB}B INT${bits} on ${calc.minDevices}x ${spec.label}`,
       outcome: `Simulated ${calc.totalGb} GB footprint (${calc.regime}); verify against hardware SLOs.`,
       workload: {
@@ -191,7 +191,7 @@ export function buildMissionSpecHandoffUrl(
       {
         contract_type: "EvidenceBundle",
         contract_version: "1.0.0",
-        id: `evidence:s2s-floor:${hw}`,
+        id: `evidence:guide-floor:${hw}`,
         source: "frontier-signal-atlas/platform/frontend/src/components/floor/HardwareBudgetSimulator.tsx",
         claims_allowed: false,
       },

@@ -82,7 +82,7 @@ describe("Cross-repo wire contracts: Atlas -> RooflineOS (?handoff_b64=)", () =>
 
     expect(missionSpec.contract_type).toBe("MissionSpec");
     expect(missionSpec.contract_version).toBe("1.0.0");
-    expect(missionSpec.id).toBe("mission:s2s-floor:70b-int4-h100_sxm_80gb");
+    expect(missionSpec.id).toBe("mission:guide-floor:70b-int4-h100_sxm_80gb");
     expect(workload.family).toBe("serving");
     expect(profile.profile_version).toBe("rooflineos.serving.v1");
     expect(profile.hardware_id).toBe("h100_sxm_80gb");

@@ -2611,12 +2611,12 @@ html[data-theme="coffee-cream"] aside a.active {
 }
 
 /* === Platform Floor Drawing Set (/floor), house style === */
-.s2s-sheet {
+.guide-sheet {
   border-top: 3px solid var(--teal);
   min-width: 0;
   max-width: 100%;
 }
-.s2s-sheet-head {
+.guide-sheet-head {
   display: flex;
   flex-wrap: wrap;
   justify-content: space-between;
@@ -2624,19 +2624,19 @@ html[data-theme="coffee-cream"] aside a.active {
   gap: 12px;
   margin-bottom: 14px;
 }
-.s2s-controls {
+.guide-controls {
   display: flex;
   flex-wrap: wrap;
   gap: 8px;
   align-items: center;
 }
-.s2s-seg {
+.guide-seg {
   display: inline-flex;
   border: 1px solid var(--line);
   border-radius: 6px;
   overflow: hidden;
 }
-.s2s-seg button {
+.guide-seg button {
   padding: 6px 10px;
   font-size: 12px;
   font-weight: 600;
@@ -2645,11 +2645,11 @@ html[data-theme="coffee-cream"] aside a.active {
   color: var(--muted);
   cursor: pointer;
 }
-.s2s-seg button.active {
+.guide-seg button.active {
   background: var(--teal);
   color: #08120f;
 }
-.s2s-floor-desk {
+.guide-floor-desk {
   width: 100%;
   overflow-x: auto;
   border: 1px solid var(--line);
@@ -2657,88 +2657,88 @@ html[data-theme="coffee-cream"] aside a.active {
   background: rgba(128, 145, 168, 0.05);
   padding: 10px;
 }
-.s2s-floor-svg {
+.guide-floor-svg {
   width: 100%;
   min-width: 680px;
   height: auto;
   display: block;
   color: var(--teal);
 }
-.s2s-grid-line {
+.guide-grid-line {
   stroke: var(--line);
   stroke-width: 1;
 }
-.s2s-station {
+.guide-station {
   cursor: pointer;
 }
-.s2s-face-top {
+.guide-face-top {
   fill: rgba(128, 145, 168, 0.16);
   stroke: var(--line);
   stroke-width: 1.4;
 }
-.s2s-face-right {
+.guide-face-right {
   fill: rgba(128, 145, 168, 0.24);
   stroke: var(--line);
   stroke-width: 1.4;
 }
-.s2s-face-front {
+.guide-face-front {
   fill: rgba(16, 22, 32, 0.88);
   stroke: var(--line);
   stroke-width: 1.5;
 }
-.s2s-station.selected .s2s-face-front,
-.s2s-station:hover .s2s-face-front {
+.guide-station.selected .guide-face-front,
+.guide-station:hover .guide-face-front {
   stroke: var(--teal);
   stroke-width: 2.2;
 }
-.s2s-station.gate .s2s-face-top {
+.guide-station.gate .guide-face-top {
   fill: rgba(217, 119, 69, 0.28);
   stroke: #d97745;
 }
-.s2s-station.gate .s2s-face-right {
+.guide-station.gate .guide-face-right {
   fill: rgba(155, 64, 25, 0.42);
   stroke: #d97745;
 }
-.s2s-station.gate .s2s-face-front {
+.guide-station.gate .guide-face-front {
   fill: rgba(155, 64, 25, 0.24);
   stroke: #ef8a57;
   stroke-width: 2;
 }
-.s2s-station.ghost .s2s-face-top,
-.s2s-station.ghost .s2s-face-right,
-.s2s-station.ghost .s2s-face-front {
+.guide-station.ghost .guide-face-top,
+.guide-station.ghost .guide-face-right,
+.guide-station.ghost .guide-face-front {
   fill: transparent;
   stroke: var(--muted);
   stroke-dasharray: 5 4;
 }
-.s2s-num-txt {
+.guide-num-txt {
   fill: var(--teal);
   font: 700 11px/1 ui-monospace, Consolas, monospace;
 }
-.s2s-station.gate .s2s-num-txt {
+.guide-station.gate .guide-num-txt {
   fill: #f5b995;
 }
-.s2s-name-txt {
+.guide-name-txt {
   fill: #e6edf5;
   font: 700 13px/1.2 "Inter", sans-serif;
 }
-.s2s-sub-txt {
+.guide-sub-txt {
   fill: var(--muted);
   font: 500 10.5px/1.2 ui-monospace, Consolas, monospace;
 }
-.s2s-flow-arrow {
+.guide-flow-arrow {
   stroke: var(--teal);
   stroke-width: 1.8;
 }
-.s2s-return-arc {
+.guide-return-arc {
   stroke: #ef8a57;
   stroke-width: 1.6;
   stroke-dasharray: 5 4;
 }
-.s2s-floor-mobile {
+.guide-floor-mobile {
   display: none;
 }
-.s2s-crop-key {
+.guide-crop-key {
   list-style: none;
   padding: 0;
   margin: 0;
@@ -2746,7 +2746,7 @@ html[data-theme="coffee-cream"] aside a.active {
   flex-direction: column;
   gap: 6px;
 }
-.s2s-mobile-station {
+.guide-mobile-station {
   display: flex;
   align-items: center;
   gap: 8px;
@@ -2760,24 +2760,24 @@ html[data-theme="coffee-cream"] aside a.active {
   font-size: 12.5px;
   cursor: pointer;
 }
-.s2s-mobile-station.active {
+.guide-mobile-station.active {
   border-color: var(--teal);
   background: rgba(120, 228, 193, 0.1);
 }
-.s2s-mobile-station.gate {
+.guide-mobile-station.gate {
   border-color: #ef8a57;
 }
-.s2s-mobile-station.ghost {
+.guide-mobile-station.ghost {
   border-style: dashed;
 }
-.s2s-station-detail {
+.guide-station-detail {
   margin-top: 12px;
   padding: 12px 14px;
   border-radius: 8px;
   border: 1px solid var(--line);
   background: rgba(128, 145, 168, 0.06);
 }
-.s2s-title-block {
+.guide-title-block {
   margin-top: 14px;
   padding-top: 10px;
   border-top: 1px solid var(--line);
@@ -2788,23 +2788,23 @@ html[data-theme="coffee-cream"] aside a.active {
   font-size: 12px;
   color: var(--muted);
 }
-.s2s-table-scroll {
+.guide-table-scroll {
   width: 100%;
   max-width: 100%;
   overflow-x: auto;
 }
-.s2s-matrix-table {
+.guide-matrix-table {
   width: 100%;
   border-collapse: collapse;
   font-size: 12.5px;
 }
-.s2s-matrix-table th,
-.s2s-matrix-table td {
+.guide-matrix-table th,
+.guide-matrix-table td {
   text-align: left;
   padding: 8px 10px;
   border-bottom: 1px solid var(--line);
 }
-.s2s-ghost-cell {
+.guide-ghost-cell {
   display: inline-block;
   padding: 2px 7px;
   border-radius: 4px;
@@ -2813,10 +2813,10 @@ html[data-theme="coffee-cream"] aside a.active {
   font: 600 11px/1.3 ui-monospace, Consolas, monospace;
 }
 @media (max-width: 767px) {
-  .s2s-floor-desk {
+  .guide-floor-desk {
     display: none;
   }
-  .s2s-floor-mobile {
+  .guide-floor-mobile {
     display: block;
   }
 }
