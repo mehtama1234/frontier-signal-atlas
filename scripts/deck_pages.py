@@ -320,11 +320,12 @@ def _shell():
     return shell
 
 
-def _opening(kicker: list[str], title: str, lede: str, fig: str, acts: str = "") -> str:
+def _opening(kicker: list[str], title: str, lede: str, fig: str, acts: str = "", icon: str = "") -> str:
     k = "".join(f"<span>{esc(x)}</span>" for x in kicker)
+    ic = f'<span class="dv-card__icon">{icon}</span>' if icon else ""
     return f"""<section class="hs-open" aria-labelledby="page-h">
   <div class="hs-open__text">
-    <p class="hk-kicker">{k}</p>
+    {ic}<p class="hk-kicker">{k}</p>
     <h1 id="page-h">{esc(title)}</h1>
     <p class="hs-lede">{esc(lede)}</p>{acts}
   </div>
@@ -351,7 +352,9 @@ def _front_matter_note(meta: dict[str, str]) -> str:
             f'<dl class="dv-kv">{rows}</dl></details>')
 
 
-HEAD = '<link rel="stylesheet" href="../../house-kit/components.css" />\n  <link rel="stylesheet" href="../../house-kit/premium.css" />\n  <link rel="stylesheet" href="../../house-site/decks.css" />'
+HEAD = ('<link rel="stylesheet" href="../../house-kit/components.css" />\n  <link rel="stylesheet" href="../../house-kit/premium.css" />\n'
+        '  <link rel="stylesheet" href="../../house-kit/drawkit/drawkit.css" />\n'
+        '  <link rel="stylesheet" href="../../house-site/decks.css" />\n  <script src="../../house-kit/premium.js" defer></script>')
 
 
 def _page(title: str, opening: str, main: str) -> str:
@@ -367,7 +370,9 @@ def _next(links: list[tuple[str, str]], words: str) -> str:
 
 
 def topic_page(path: Path, topic: dict[str, Any] | None, plain: dict[str, Any]) -> str:
+    from deck_art import art_defs
     from deck_views import limit_figure
+    from topic_art import topic_icon_for, topic_illustration
 
     text = path.read_text(encoding="utf-8")
     meta, body = split_front_matter(text)
@@ -376,8 +381,9 @@ def topic_page(path: Path, topic: dict[str, Any] | None, plain: dict[str, Any]) 
     if topic:
         counts = Counter(s["fundamental_limit"] for s in topic["subtopics"])
         focus = counts.most_common(1)[0][0]
-        fig = limit_figure(dict(counts), 1, focus, what="subtopics",
-                           source=f"platform/frontend/src/data/frontier-landscape.json (topic {topic['id']})")
+        tid = topic["id"]
+        chart = limit_figure(dict(counts), 2, focus, what="subtopics",
+                             source=f"platform/frontend/src/data/frontier-landscape.json (topic {topic['id']})")
         lede = plain.get("opening") or (
             f"This deck covers {len(topic['subtopics'])} subtopics of one frontier topic, one slide each. "
             "It is for anyone who presents or judges this area. You will learn what each method does, "
@@ -389,8 +395,9 @@ def topic_page(path: Path, topic: dict[str, Any] | None, plain: dict[str, Any]) 
         for t in fl["topics"]:
             for s in t["subtopics"]:
                 counts[s["fundamental_limit"]] += 1
-        fig = limit_figure(dict(counts), 1, counts.most_common(1)[0][0], what="subtopics",
-                           source="platform/frontend/src/data/frontier-landscape.json (all topics)")
+        tid = "keynote"
+        chart = limit_figure(dict(counts), 2, counts.most_common(1)[0][0], what="subtopics",
+                             source="platform/frontend/src/data/frontier-landscape.json (all topics)")
         lede = ("This is the opening talk for the topic decks: a map of frontier AI in plain words. "
                 "It is for anyone new to the field who needs the whole picture first. "
                 "You will learn the six fundamental limits and how each topic deck uses them.")
@@ -398,11 +405,14 @@ def topic_page(path: Path, topic: dict[str, Any] | None, plain: dict[str, Any]) 
     main = (
         f'<p class="dv-crumbs"><a href="../../decks.html">All slide decks</a> · <a href="index.html">Topic deck list</a> · '
         f'<a href="{REPO_URL}docs/decks/{esc(path.name)}">Markdown source</a></p>'
+        f'<section class="dv-sec dv-chart-ink" aria-labelledby="limits-h"><h2 id="limits-h">Which limits the subtopics hit</h2>'
+        f'<div class="dv-chartwrap">{chart}</div></section>'
         f'{_front_matter_note(meta)}<div class="dv-md">{_slides_html(body, path)}</div>'
         + _next([("index.html", "Choose another topic deck"), ("../../decks.html", "All slide decks")],
                 "Pick one subtopic and run its disproof test on your own data, or open the next topic.")
     )
-    return _page(title, _opening(kicker, title, lede, fig), main)
+    fig = topic_illustration(tid, 1)
+    return _page(title, _opening(kicker, title, lede, fig, icon=topic_icon_for(tid)), art_defs() + main)
 
 
 def text_page(path: Path, deck: dict[str, Any] | None, limit_counts: dict[str, int], labs: list[dict[str, Any]]) -> str:
