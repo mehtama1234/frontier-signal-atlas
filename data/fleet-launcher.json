@@ -1,0 +1,97 @@
+{
+  "generated_utc": "2026-12-24 06:04 UTC",
+  "repo_count": 5,
+  "total_linkedin_posts": 442,
+  "total_labs": 44,
+  "total_packets": 44,
+  "repos": [
+    {
+      "slug": "mit-65940-efficient-ai-concepts-research",
+      "title": "MIT 65940 Efficient Ai",
+      "github_url": "https://github.com/mehtama1234/mit-65940-efficient-ai-concepts-research",
+      "packet_count": 12,
+      "lab_count": 12,
+      "linkedin_posts": 76,
+      "frontier_briefs": 3,
+      "notebooklm_files": 38,
+      "plate_count": 0,
+      "surfaces": {
+        "portal": "../../mit-65940-efficient-ai-concepts-research/site/index.html",
+        "workbench": "../../mit-65940-efficient-ai-concepts-research/site/learn.html"
+      },
+      "has_sota_atlas": true
+    },
+    {
+      "slug": "ai-for-systems-unified-concepts-research",
+      "title": "AI For Systems Unified",
+      "github_url": "https://github.com/mehtama1234/ai-for-systems-unified-concepts-research",
+      "packet_count": 8,
+      "lab_count": 8,
+      "linkedin_posts": 124,
+      "frontier_briefs": 12,
+      "notebooklm_files": 25,
+      "plate_count": 3,
+      "surfaces": {
+        "portal": "../../ai-for-systems-unified-concepts-research/site/index.html",
+        "whitepaper": "../../ai-for-systems-unified-concepts-research/site/whitepaper.html",
+        "deck": "../../ai-for-systems-unified-concepts-research/site/deck.html",
+        "workbench": "../../ai-for-systems-unified-concepts-research/site/learn.html"
+      },
+      "has_sota_atlas": true
+    },
+    {
+      "slug": "ai-for-biology-virtual-cells-and-drug-discovery-concepts-research",
+      "title": "AI For Biology Virtual Cells And Drug Discovery",
+      "github_url": "https://github.com/mehtama1234/ai-for-biology-virtual-cells-and-drug-discovery-concepts-research",
+      "packet_count": 8,
+      "lab_count": 8,
+      "linkedin_posts": 94,
+      "frontier_briefs": 8,
+      "notebooklm_files": 25,
+      "plate_count": 3,
+      "surfaces": {
+        "portal": "../../ai-for-biology-virtual-cells-and-drug-discovery-concepts-research/site/index.html",
+        "whitepaper": "../../ai-for-biology-virtual-cells-and-drug-discovery-concepts-research/site/whitepaper.html",
+        "deck": "../../ai-for-biology-virtual-cells-and-drug-discovery-concepts-research/site/deck.html",
+        "workbench": "../../ai-for-biology-virtual-cells-and-drug-discovery-concepts-research/site/learn.html"
+      },
+      "has_sota_atlas": false
+    },
+    {
+      "slug": "agentic-engineering-and-harness-verification-concepts-research",
+      "title": "Agentic Engineering And Harness Verification",
+      "github_url": "https://github.com/mehtama1234/agentic-engineering-and-harness-verification-concepts-research",
+      "packet_count": 8,
+      "lab_count": 8,
+      "linkedin_posts": 90,
+      "frontier_briefs": 8,
+      "notebooklm_files": 25,
+      "plate_count": 3,
+      "surfaces": {
+        "portal": "../../agentic-engineering-and-harness-verification-concepts-research/site/index.html",
+        "whitepaper": "../../agentic-engineering-and-harness-verification-concepts-research/site/whitepaper.html",
+        "deck": "../../agentic-engineering-and-harness-verification-concepts-research/site/deck.html",
+        "workbench": "../../agentic-engineering-and-harness-verification-concepts-research/site/learn.html"
+      },
+      "has_sota_atlas": false
+    },
+    {
+      "slug": "llm-architecture-and-reasoning-concepts-research",
+      "title": "LLM Architecture And Reasoning",
+      "github_url": "https://github.com/mehtama1234/llm-architecture-and-reasoning-concepts-research",
+      "packet_count": 8,
+      "lab_count": 8,
+      "linkedin_posts": 58,
+      "frontier_briefs": 8,
+      "notebooklm_files": 25,
+      "plate_count": 3,
+      "surfaces": {
+        "portal": "../../llm-architecture-and-reasoning-concepts-research/site/index.html",
+        "whitepaper": "../../llm-architecture-and-reasoning-concepts-research/site/whitepaper.html",
+        "deck": "../../llm-architecture-and-reasoning-concepts-research/site/deck.html",
+        "workbench": "../../llm-architecture-and-reasoning-concepts-research/site/learn.html"
+      },
+      "has_sota_atlas": false
+    }
+  ]
+}

@@ -46,7 +46,27 @@ COURSE_REPOS = [
     "berkeley-ee290-scalable-ai-concepts-research",
     "d2l-dive-into-deep-learning-concepts-research",
     "jax-ml-scaling-book-concepts-research",
+    # Wave 6 (Late 2026 Signal-Desk OS Course Factory)
+    "ai-for-systems-unified-concepts-research",
+    "llm-architecture-and-reasoning-concepts-research",
+    "agentic-engineering-and-harness-verification-concepts-research",
+    "ai-for-biology-virtual-cells-and-drug-discovery-concepts-research",
 ]
+
+
+def discover_course_repos() -> list[str]:
+    """Combine known COURSE_REPOS with any mounted sibling *-concepts-research or signal-desk.json repo."""
+    ordered = list(COURSE_REPOS)
+    seen = set(ordered)
+    if ORG_ROOT.is_dir():
+        for child in sorted(ORG_ROOT.iterdir()):
+            if not child.is_dir() or child.name == ROOT.name or child.name.startswith("."):
+                continue
+            if child.name.endswith("-concepts-research") or (child / "signal-desk.json").is_file():
+                if child.name not in seen:
+                    seen.add(child.name)
+                    ordered.append(child.name)
+    return ordered
 
 
 def extract_limit(data: dict) -> str:
@@ -75,7 +95,7 @@ def main() -> int:
     entries = []
     limit_counts: Counter[str] = Counter()
 
-    for repo_name in COURSE_REPOS:
+    for repo_name in discover_course_repos():
         repo_dir = ORG_ROOT / repo_name
         if not repo_dir.exists():
             continue
@@ -102,7 +122,7 @@ def main() -> int:
             if pid in seen_ids:
                 continue
             seen_ids.add(pid)
-            rel_path = str(p.relative_to(repo_dir))
+            rel_path = str(p.relative_to(repo_dir)).replace("\\", "/")
             entries.append({
                 "repo": repo_name,
                 "repo_url": f"https://github.com/mehtama1234/{repo_name}",

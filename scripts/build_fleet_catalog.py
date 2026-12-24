@@ -56,8 +56,12 @@ def infer_category(repo_slug: str) -> str:
         return "Physics & Optimization"
     if any(k in s for k in ("mackay", "information", "statistical", "rethinking", "rl-")):
         return "Inference & RL"
-    if any(k in s for k in ("distributed", "parallel", "cs149", "efficient", "jax", "scaling", "10714", "cs146s", "mlip", "ee290")):
+    if any(k in s for k in ("bio", "cell", "drug", "genome", "protein")):
+        return "Biology & Drug Discovery"
+    if any(k in s for k in ("distributed", "parallel", "cs149", "efficient", "jax", "scaling", "10714", "cs146s", "mlip", "ee290", "ai-for-systems", "harness")):
         return "Systems & Scaling"
+    if any(k in s for k in ("llm", "reasoning", "architecture")):
+        return "LLM Architecture & Reasoning"
     return "AI & World Models"
 
 

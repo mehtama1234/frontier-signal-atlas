@@ -1,0 +1,144 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Signal-Desk OS · Unified Course Fleet Launcher</title>
+  <style>
+    :root { --cream:#f4ede1; --sheet:#fbf8f2; --espresso:#3a2e26; --ink:#241c17; --muted:#5e5045; --rust:#9b4019; --crema:#e3b98f; --forest:#266541; --border:#dccfba; }
+    * { box-sizing:border-box; }
+    html, body { margin:0; padding:0; background:var(--cream); color:var(--ink); font-family:"Segoe UI",system-ui,-apple-system,sans-serif; line-height:1.55; overflow-x:hidden; }
+    .topbar { background:var(--espresso); color:var(--cream); padding:14px 24px; display:flex; flex-wrap:wrap; align-items:center; justify-content:space-between; gap:12px; }
+    .topbar .brand { font-weight:700; font-size:1.08rem; }
+    .topbar nav { display:flex; flex-wrap:wrap; gap:14px; font-size:0.9rem; }
+    .topbar nav a { color:var(--crema); text-decoration:none; font-weight:600; }
+    .topbar nav a.active { color:#fff; text-decoration:underline; }
+    .wrap { max-width:1160px; margin:0 auto; padding:28px 20px 64px; }
+    .hero { background:var(--sheet); border:1px solid var(--border); border-top:5px solid var(--rust); border-radius:10px; padding:26px; margin-bottom:24px; }
+    .eyebrow { text-transform:uppercase; letter-spacing:0.08em; font-size:0.78rem; font-weight:700; color:var(--rust); margin:0 0 6px; }
+    h1 { margin:0 0 10px; font-size:clamp(1.6rem,3vw,2.3rem); color:var(--espresso); }
+    .stats { display:grid; grid-template-columns:repeat(auto-fit,minmax(170px,1fr)); gap:12px; margin-top:18px; }
+    .stat { background:var(--cream); border:1px solid var(--border); border-radius:8px; padding:12px 14px; }
+    .stat .val { font-size:1.55rem; font-weight:700; color:var(--espresso); }
+    .stat .lbl { font-size:0.8rem; color:var(--muted); text-transform:uppercase; letter-spacing:0.04em; }
+    .controls { display:flex; flex-wrap:wrap; gap:10px; align-items:center; margin:18px 0; }
+    .controls input { flex:1; min-width:220px; padding:10px 14px; border:1px solid var(--border); border-radius:8px; background:var(--sheet); color:var(--ink); font-size:0.95rem; }
+    .pill { background:var(--sheet); border:1px solid var(--border); color:var(--espresso); padding:8px 14px; border-radius:999px; cursor:pointer; font-weight:600; font-size:0.86rem; }
+    .pill[aria-pressed="true"] { background:var(--espresso); color:var(--cream); border-color:var(--espresso); }
+    .grid { display:grid; grid-template-columns:repeat(auto-fit,minmax(320px,1fr)); gap:16px; }
+    .card { background:var(--sheet); border:1px solid var(--border); border-radius:10px; padding:18px; display:flex; flex-direction:column; justify-content:space-between; gap:12px; }
+    .card.hidden { display:none; }
+    .card h3 { margin:0 0 4px; font-size:1.12rem; color:var(--espresso); }
+    .card code { font-size:0.8rem; color:var(--muted); background:#efe6d7; padding:2px 6px; border-radius:4px; word-break:break-all; }
+    .badge-row { display:flex; flex-wrap:wrap; gap:6px; }
+    .badge { font-size:0.76rem; font-weight:700; padding:3px 9px; border-radius:999px; background:#efe6d7; color:var(--espresso); }
+    .badge.green { background:#e6f2ea; color:var(--forest); }
+    .badge.rust { background:#f5e4db; color:var(--rust); }
+    .btn-row { display:flex; flex-wrap:wrap; gap:8px; }
+    .btn { display:inline-block; padding:6px 12px; border-radius:6px; font-size:0.84rem; font-weight:600; text-decoration:none; border:1px solid var(--border); color:var(--espresso); background:var(--cream); }
+    .btn.primary { background:var(--espresso); color:var(--cream); border-color:var(--espresso); }
+    .btn.ghost { background:transparent; }
+    .site-footer { background:var(--espresso); color:var(--crema); padding:18px 24px; font-size:0.84rem; display:flex; flex-wrap:wrap; justify-content:space-between; gap:10px; }
+  </style>
+</head>
+<body>
+  <header class="topbar">
+    <div class="brand">Signal-Desk OS · Unified Course Fleet Launcher</div>
+    <nav>
+      <a href="index.html">Atlas Home</a>
+      <a href="fleet.html" class="active">Fleet Launcher</a>
+    </nav>
+  </header>
+  <main class="wrap">
+    <section class="hero">
+      <p class="eyebrow">Cross-Domain First-Principles Hub · Auto-Discovered Fleet</p>
+      <h1>One Entry Point Across Every Course Portal, Whitepaper, Deck, and Lab</h1>
+      <p>Every course repository below shares the same SHA-256 provenance contract, 5-Rung Why-Ladder MML validator, deterministic Zero-GPU lab runner, and ScrapeCreators LinkedIn signal miner. Updated 2026-12-24 06:04 UTC.</p>
+      <div class="stats">
+        <div class="stat"><div class="val">5</div><div class="lbl">Mounted Course Repos</div></div>
+        <div class="stat"><div class="val">442</div><div class="lbl">Pinned LinkedIn Posts</div></div>
+        <div class="stat"><div class="val">44</div><div class="lbl">Verified Zero-GPU Labs</div></div>
+        <div class="stat"><div class="val">44</div><div class="lbl">Validated MML Packets</div></div>
+        <div class="stat"><div class="val">39</div><div class="lbl">Frontier Paper Briefs</div></div>
+      </div>
+    </section>
+
+    <div class="controls">
+      <input id="searchBox" type="search" placeholder="Search courses by domain or repo slug..." aria-label="Search courses">
+      <button class="pill" type="button" data-mode="all" aria-pressed="true">All Repos (5)</button>
+      <button class="pill" type="button" data-mode="li" aria-pressed="false">With 2026 LinkedIn Harvest</button>
+    </div>
+
+    <div class="grid" id="fleetGrid">
+      <article class="card" data-search="mit 65940 efficient ai mit-65940-efficient-ai-concepts-research" data-has-li="1">
+        <div class="card-head">
+          <h3>MIT 65940 Efficient Ai</h3>
+          <code>mit-65940-efficient-ai-concepts-research</code>
+        </div>
+        <div class="badge-row"><span class="badge green">12 Labs</span> <span class="badge">12 MMLs</span> <span class="badge rust">76 LinkedIn Posts</span> <span class="badge">3 Briefs</span></div>
+        <div class="btn-row"><a class="btn primary" href="../../mit-65940-efficient-ai-concepts-research/site/index.html">Portal</a> <a class="btn" href="../../mit-65940-efficient-ai-concepts-research/site/learn.html">Workbench</a> <a class="btn ghost" href="https://github.com/mehtama1234/mit-65940-efficient-ai-concepts-research" target="_blank" rel="noopener">GitHub</a></div>
+      </article>
+      <article class="card" data-search="ai for systems unified ai-for-systems-unified-concepts-research" data-has-li="1">
+        <div class="card-head">
+          <h3>AI For Systems Unified</h3>
+          <code>ai-for-systems-unified-concepts-research</code>
+        </div>
+        <div class="badge-row"><span class="badge green">8 Labs</span> <span class="badge">8 MMLs</span> <span class="badge rust">124 LinkedIn Posts</span> <span class="badge">12 Briefs</span> <span class="badge">3 2.5D Plates</span></div>
+        <div class="btn-row"><a class="btn primary" href="../../ai-for-systems-unified-concepts-research/site/index.html">Portal</a> <a class="btn" href="../../ai-for-systems-unified-concepts-research/site/whitepaper.html">Whitepaper</a> <a class="btn" href="../../ai-for-systems-unified-concepts-research/site/deck.html">Deck</a> <a class="btn" href="../../ai-for-systems-unified-concepts-research/site/learn.html">Workbench</a> <a class="btn ghost" href="https://github.com/mehtama1234/ai-for-systems-unified-concepts-research" target="_blank" rel="noopener">GitHub</a></div>
+      </article>
+      <article class="card" data-search="ai for biology virtual cells and drug discovery ai-for-biology-virtual-cells-and-drug-discovery-concepts-research" data-has-li="1">
+        <div class="card-head">
+          <h3>AI For Biology Virtual Cells And Drug Discovery</h3>
+          <code>ai-for-biology-virtual-cells-and-drug-discovery-concepts-research</code>
+        </div>
+        <div class="badge-row"><span class="badge green">8 Labs</span> <span class="badge">8 MMLs</span> <span class="badge rust">94 LinkedIn Posts</span> <span class="badge">8 Briefs</span> <span class="badge">3 2.5D Plates</span></div>
+        <div class="btn-row"><a class="btn primary" href="../../ai-for-biology-virtual-cells-and-drug-discovery-concepts-research/site/index.html">Portal</a> <a class="btn" href="../../ai-for-biology-virtual-cells-and-drug-discovery-concepts-research/site/whitepaper.html">Whitepaper</a> <a class="btn" href="../../ai-for-biology-virtual-cells-and-drug-discovery-concepts-research/site/deck.html">Deck</a> <a class="btn" href="../../ai-for-biology-virtual-cells-and-drug-discovery-concepts-research/site/learn.html">Workbench</a> <a class="btn ghost" href="https://github.com/mehtama1234/ai-for-biology-virtual-cells-and-drug-discovery-concepts-research" target="_blank" rel="noopener">GitHub</a></div>
+      </article>
+      <article class="card" data-search="agentic engineering and harness verification agentic-engineering-and-harness-verification-concepts-research" data-has-li="1">
+        <div class="card-head">
+          <h3>Agentic Engineering And Harness Verification</h3>
+          <code>agentic-engineering-and-harness-verification-concepts-research</code>
+        </div>
+        <div class="badge-row"><span class="badge green">8 Labs</span> <span class="badge">8 MMLs</span> <span class="badge rust">90 LinkedIn Posts</span> <span class="badge">8 Briefs</span> <span class="badge">3 2.5D Plates</span></div>
+        <div class="btn-row"><a class="btn primary" href="../../agentic-engineering-and-harness-verification-concepts-research/site/index.html">Portal</a> <a class="btn" href="../../agentic-engineering-and-harness-verification-concepts-research/site/whitepaper.html">Whitepaper</a> <a class="btn" href="../../agentic-engineering-and-harness-verification-concepts-research/site/deck.html">Deck</a> <a class="btn" href="../../agentic-engineering-and-harness-verification-concepts-research/site/learn.html">Workbench</a> <a class="btn ghost" href="https://github.com/mehtama1234/agentic-engineering-and-harness-verification-concepts-research" target="_blank" rel="noopener">GitHub</a></div>
+      </article>
+      <article class="card" data-search="llm architecture and reasoning llm-architecture-and-reasoning-concepts-research" data-has-li="1">
+        <div class="card-head">
+          <h3>LLM Architecture And Reasoning</h3>
+          <code>llm-architecture-and-reasoning-concepts-research</code>
+        </div>
+        <div class="badge-row"><span class="badge green">8 Labs</span> <span class="badge">8 MMLs</span> <span class="badge rust">58 LinkedIn Posts</span> <span class="badge">8 Briefs</span> <span class="badge">3 2.5D Plates</span></div>
+        <div class="btn-row"><a class="btn primary" href="../../llm-architecture-and-reasoning-concepts-research/site/index.html">Portal</a> <a class="btn" href="../../llm-architecture-and-reasoning-concepts-research/site/whitepaper.html">Whitepaper</a> <a class="btn" href="../../llm-architecture-and-reasoning-concepts-research/site/deck.html">Deck</a> <a class="btn" href="../../llm-architecture-and-reasoning-concepts-research/site/learn.html">Workbench</a> <a class="btn ghost" href="https://github.com/mehtama1234/llm-architecture-and-reasoning-concepts-research" target="_blank" rel="noopener">GitHub</a></div>
+      </article>
+    </div>
+  </main>
+  <footer class="site-footer">
+    <span>frontier-signal-atlas · review_status: "draft_awaiting_meaning_review" · claims_allowed: false</span>
+    <span>Run <code>python scripts/refresh_signal_desk_fleet.py</code> to refresh all hubs</span>
+  </footer>
+  <script>
+    (function () {
+      const box = document.getElementById('searchBox');
+      const pills = document.querySelectorAll('.controls .pill');
+      const cards = document.querySelectorAll('#fleetGrid .card');
+      let mode = 'all';
+      function apply() {
+        const q = (box.value || '').trim().toLowerCase();
+        cards.forEach(function (c) {
+          const matchQ = !q || c.getAttribute('data-search').indexOf(q) !== -1;
+          const matchM = mode === 'all' || c.getAttribute('data-has-li') === '1';
+          c.classList.toggle('hidden', !(matchQ && matchM));
+        });
+      }
+      box.addEventListener('input', apply);
+      pills.forEach(function (p) {
+        p.addEventListener('click', function () {
+          mode = p.getAttribute('data-mode');
+          pills.forEach(function (o) { o.setAttribute('aria-pressed', o === p ? 'true' : 'false'); });
+          apply();
+        });
+      });
+    })();
+  </script>
+</body>
+</html>
