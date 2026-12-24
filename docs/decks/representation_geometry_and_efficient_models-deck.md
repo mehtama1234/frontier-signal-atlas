@@ -7,15 +7,23 @@ review_status: draft_awaiting_meaning_review
 ---
 
 # Representation, Geometry & Efficient Sequence/Field Models
-## Frontier Topic Conference Deck (`representation_geometry_and_efficient_models`)
+## A plain-words slide deck on one frontier topic (`representation_geometry_and_efficient_models`)
 
-- **Subtopic Count:** 3 pinned frontier subtopics
-- **Primary Fundamental Limits:** `boundary_constraint` (1), `waiting_or_movement` (1), `sample_support` (1)
-- **Maturity Distribution:** `deploying` (1), `emerging` (1), `inflecting` (1)
-- **Provenance Gate:** `claims_allowed: false` | `review_status: draft_awaiting_meaning_review`
-- **Pinned Source:** `platform/frontend/src/data/frontier-landscape.json` (`22bdcbe6939f3132...`)
+This deck explains how the way an AI program stores data as numbers shapes its speed and its accuracy. It is for anyone who wants to follow these choices without a technical background. You will learn what each method does, where it stops working, and which test would show that it stops working.
 
-<!-- Speaker Notes: Welcome to the topic deck for Representation, Geometry & Efficient Sequence/Field Models. We cover 3 pinned subtopics anchored to 3 course repositories. Every slide stays at claims_allowed: false until human Meaning Review is completed. -->
+- **Subtopics in this deck:** 3 (Measured: counted in the source file).
+- **The fundamental limit under each subtopic (Measured):**
+  - Boundary Constraint (`boundary_constraint`): 1
+  - Waiting or Movement Limit (`waiting_or_movement`): 1
+  - Sample Support Limit (`sample_support`): 1
+- **How far each subtopic has come (Measured):**
+  - `deploying`, in use in real company systems: 1
+  - `emerging`, an active research area with open failures: 1
+  - `inflecting`, moving from lab tests into early real use: 1
+- **Review status:** Draft. `claims_allowed: false` means no claim here is approved yet. A person must finish the Meaning Review first (`review_status: draft_awaiting_meaning_review`).
+- **Source file:** `platform/frontend/src/data/frontier-landscape.json`. Its SHA-256 fingerprint starts `22bdcbe6939f3132`.
+
+<!-- Speaker Notes: This deck covers Representation, Geometry & Efficient Sequence/Field Models. It holds 3 subtopics (Measured). They draw on 3 course repositories (Measured). No claim is approved yet: claims_allowed: false stays on until a person finishes the Meaning Review. -->
 
 ---
 
@@ -23,108 +31,115 @@ review_status: draft_awaiting_meaning_review
 
 ### Plain-English Topic Primer (Zero Background Needed)
 
-Before an AI program can calculate an answer, it must store text, shapes, molecules, or motion as lists of numbers. This topic studies how the layout of those numbers affects both computer speed and physical accuracy. Reading very long inputs stalls when the chip has to move too many saved numbers back and forth from memory. Building physical symmetry rules (such as knowing a rotated molecule is still the same molecule) directly into the math lets the program learn from far fewer examples.
+Before an AI program can calculate anything, it stores text, shapes, molecules or motion as lists of numbers. This topic studies how the layout of those numbers affects both computer speed and physical accuracy. Long inputs are slow to read for one main reason. The chip must move many saved numbers back and forth from memory. A symmetry rule says, for example, that a turned molecule is still the same molecule. Building such rules into the maths lets a program learn from far fewer examples.
 
-**Binding Limits Here:** Boundary Constraint (`boundary_constraint`); Waiting or Movement Limit (`waiting_or_movement`); Sample Support Limit (`sample_support`). For example, **Boundary Constraint**: Hard physical, legal, safety, or logic rules block any answer outside a strict safe zone.
+**The most common limit here is the Boundary Constraint.** Hard physical, legal, safety, or logic rules block any answer outside a strict safe zone.
 
-| # | Subtopic | Maturity | Fundamental Limit |
+| # | Subtopic | How far it has come | Fundamental limit |
 | ---: | --- | --- | --- |
-| 1 | Long-Context Attention & Hardware Memory-Movement Walls | `deploying` | `waiting_or_movement` |
-| 2 | Symmetry-Preserving & Geometric Priors for Molecules, Graphs & 3D Fields | `inflecting` | `sample_support` |
-| 3 | Operator Lifting & State-Space Linearization of Nonlinear Systems | `emerging` | `boundary_constraint` |
+| 1 | Long-Context Attention & Hardware Memory-Movement Walls | `deploying` | Waiting or Movement Limit (`waiting_or_movement`) |
+| 2 | Symmetry-Preserving & Geometric Priors for Molecules, Graphs & 3D Fields | `inflecting` | Sample Support Limit (`sample_support`) |
+| 3 | Operator Lifting & State-Space Linearization of Nonlinear Systems | `emerging` | Boundary Constraint (`boundary_constraint`) |
 
 ### 2.5D Isometric Cutaway Specification
 
-- **Base Layer (First Principles):** Course anchors (`stanford-course-concepts-research`, `ammi-geometric-deep-learning-2022`, `eigensteve-concepts-research`) supply formal bounds and fast CPU checks.
-- **Middle Layer (Mechanisms):** 3 direct system tracks show each exact change and failure condition.
-- **Limit Boundary (Hard Walls):** Cross-section markers labeled `boundary_constraint` (1), `waiting_or_movement` (1), `sample_support` (1) mark where simple scaling stops working.
-- **Top Layer (Disproof & Gate):** Disproof tests per track sit under the `claims_allowed: false` human Meaning Review gate.
+This is the plan for the topic's drawing. It is drawn as a cut-away block in four layers, from the bottom up.
 
-<!-- Speaker Notes: Start by reading the Plain-English Topic Primer for Representation, Geometry & Efficient Sequence/Field Models so anyone with zero background understands the real-world problem first. Then use the 2.5D Isometric Cutaway layout to trace from course foundations through each mechanism to its hard limit and disproof test. -->
+- **Bottom layer, the course material:** the course repositories (`stanford-course-concepts-research`, `ammi-geometric-deep-learning-2022`, `eigensteve-concepts-research`). They hold the formal limits and the small checks that run on an ordinary computer.
+- **Middle layer, the methods:** one track for each of the 3 subtopics. Each track shows what teams change and when that change stops helping.
+- **The limit markers:** a cut line for each fundamental limit in this topic. Past this line, a bigger system alone stops helping.
+- **Top layer, the tests:** each track's disproof test, under the human Meaning Review check (`claims_allowed: false`).
+
+<!-- Speaker Notes: Read the primer first, so a listener with no background knows the real problem. Then walk the drawing from the bottom up. Start at the course material, follow each method, and stop at the limit it meets. End on the test that could prove it wrong. -->
 
 ---
 
 # Words Defined Before You Read
-## Plain-English Terms Used in This Deck (2 terms)
+## The technical words this deck uses, in plain English (2 terms)
 
-| Word or Term | Plain-English Meaning |
+| Word or term | What it means |
 | --- | --- |
+| `equivariance` | A math symmetry rule where rotating or shifting an input rotates or shifts the output in the exact same predictable way. |
 | `koopman` | A coordinate change that turns curved, hard-to-predict physical motion into straight linear steps in a larger list of measured features. |
-| `decode` | The second serving stage that writes one output word-piece at a time, spending most of its time reading stored weights from memory. |
 
-<!-- Speaker Notes: Define only the exact technical words that appear in the Representation, Geometry & Efficient Sequence/Field Models slides before diving into the mechanisms. Readers need zero prior background to follow the rest of the deck. -->
-
----
-
-# Subtopic 1/3: Long-Context Attention & Hardware Memory-Movement Walls
-**Maturity:** `deploying` | **Fundamental Limit:** `waiting_or_movement` (Waiting or Movement Limit) | **Anchor:** `stanford-course-concepts-research` | `claims_allowed: false`
-
-- **Why It Is a Problem:** Why did letting every word look directly at every other word fix fading memory, yet make very long documents slow to serve?
-- **When This Answer Flips:** If a document is short enough for all its notes to fit inside the chip's fast local scratchpad. The waiting disappears and direct lookup runs at full speed.
-- **What Actually Changes:** Transformers replaced sequential one-summary-at-a-time recurrent reading with direct all-pairs self-attention using query, key. In addition, value tables, and modern long-context stacks now tile, compress, or share those key-value tables to keep them inside fast on-chip memory.
-- **Why the Mechanism Works:** Direct links let any token pull information from any earlier token in a single hop without fading through dozens of sequential hand-offs. At the same time, tiling and key-value sharing cut the number of bytes shuttled between slow main memory and fast compute units.
-- **Fundamental Limit (`waiting_or_movement` — Waiting or Movement Limit):** Every extra token multiplies the pairwise lookup table and expands the stored history that must be fetched at every generated word. As a result, compute units sit idle waiting on data movement once context grows long.
-- **Academia vs. Lab vs. Industry Gap:**
-  - *Academia:* Sequence-modeling foundations show that self-attention removes the vanishing-gradient chain of recurrent summaries by letting every token compare its query directly against every key in one hop. Yet that all-pairs score table grows quadratically with token count.
-  - *Industrial Lab:* Systems and architecture labs attack the quadratic score table and growing key-value cache with IO-aware tiled attention kernels, grouped-query sharing. In addition, hybrid recurrent-attention blocks so accelerators spend cycles computing rather than hauling data from main memory.
-  - *Industry:* Cloud inference providers deploy paged key-value caches, prefix caching. In addition, quantized context windows to serve long-document coding and agent workloads, where time-to-first-token and per-token decode latency are dominated by memory bandwidth rather than raw arithmetic throughput.
-  - *Gap Diagnosis:* Direct all-to-all links solved sequential fading and enabled parallel training. However, as context windows stretch across whole codebases and multi-turn agent logs, moving stored keys and values across chip memory tiers becomes the primary bottleneck.
-- **Disproof Test:** If doubling the context length of a decoder model leaves per-token decode latency flat. At the same time, arithmetic utilization stays near hardware peak, then memory movement of the stored history is no longer the limiting wall.
-- **SHA-256 Source Pin:** `715a9984f5decbb8c64dc4384d484aad26edb825f5707fa9be5b11fe9c9e3b5c` (`stanford-course-concepts-research` -> `analysis/lectures/cme295-01.md`)
-
-<!-- Speaker Notes: Direct system explanation for Long-Context Attention & Hardware Memory-Movement Walls: Older readers passed a sentence down a single chain, one word at a time, so early details faded before the end. Direct lookup lets every word check every earlier word in one hop, keeping meaning sharp. The catch is that each new word must check the whole growing pile of earlier words. For long pages, the chip spends most of its time carrying old notes from storage and waiting rather than thinking. Highlight the Waiting or Movement Limit (waiting_or_movement) and the exact disproof test before moving to the next slide. Provenance pin: 715a9984f5decbb8... (claims_allowed: false). -->
+<!-- Speaker Notes: Define each word in this table before the subtopic slides. A listener then needs no background to follow the rest of the deck. -->
 
 ---
 
-# Subtopic 2/3: Symmetry-Preserving & Geometric Priors for Molecules, Graphs & 3D Fields
-**Maturity:** `inflecting` | **Fundamental Limit:** `sample_support` (Sample Support Limit) | **Anchor:** `ammi-geometric-deep-learning-2022` | `claims_allowed: false`
+# Subtopic 1 of 3: Long-Context Attention & Hardware Memory-Movement Walls
+**How far it has come:** `deploying` (in use in real company systems) | **Fundamental limit:** Waiting or Movement Limit (`waiting_or_movement`) | **Course source:** `stanford-course-concepts-research` | `claims_allowed: false`
 
-- **Why It Is a Problem:** How can a learner recognize a 3D shape or molecule from any angle without seeing thousands of rotated examples of every single one?
-- **When This Answer Flips:** If the true task actually depends on orientation—like telling the letter b from the letter q—baking in full turn-blindness throws away the right answer.
-- **What Actually Changes:** Instead of letting a neural network search over arbitrary functions and hope data augmentation teaches every rotation or node reordering. Designers restrict every hidden layer to commute with the domain's symmetry group before producing an invariant final answer.
-- **Why the Mechanism Works:** Removing candidate functions that violate known domain symmetries shrinks the search space so far fewer labeled examples are needed to pin down the right rule. At the same time, keeping intermediate layers equivariant preserves how object parts sit relative to one another.
-- **Fundamental Limit (`sample_support` — Sample Support Limit):** In high-dimensional domains like 3D molecules and graphs, the number of samples needed to cover every pose and node ordering grows exponentially. Without symmetry sharing, even huge datasets leave most orientations unsupported.
-- **Academia vs. Lab vs. Industry Gap:**
-  - *Academia:* Geometric deep learning formalizes domain symmetries as group representations and proves that restricting layers to be equivariant. So transforming input before a layer matches transforming output after it—shrinks the hypothesis space without discarding the true function while preserving relative part pose.
-  - *Industrial Lab:* Scientific AI labs debate hard-wired rotational and permutation symmetry-preserving rules against scale-heavy data augmentation and canonicalized transformers. This shows that exact geometric priors shine when labeled 3D data is scarce while unconstrained architectures catch up when massive simulation corpora exist.
-  - *Industry:* Drug-discovery, materials-screening, and molecular-dynamics teams deploy equivariant graph and 3D-field networks because lab assays and quantum-chemistry labels are too costly to cover every 3D orientation by brute-force sampling.
-  - *Gap Diagnosis:* Enforcing exact symmetry slashes sample requirements in high-dimensional 3D domains. Yet custom equivariant tensor operations often run slower on standard matrix-multiply hardware than plain transformers, creating an ongoing trade-off between data scarcity and hardware throughput.
-- **Disproof Test:** If an unconstrained network trained with random pose augmentation matches the out-of-orientation generalization of an equivariant network using the exact same small labeled dataset. Then hard symmetry constraints are not reducing the sample-support bottleneck.
-- **SHA-256 Source Pin:** `805b40547d5a278c831c169e71ab01c0819fce90e381c107b240b1f86d5f121e` (`ammi-geometric-deep-learning-2022` -> `analysis/lectures/session-03.md`)
+- **What this is:** Attention is the step in a modern language model where each word looks back at earlier words to decide what it means. This subtopic is about why that step makes long documents slow. The slowness comes from moving stored data inside the chip, not from the arithmetic.
+- **Why It Is a Problem:** Older language models read one word at a time and passed a single running summary along. Early details faded before the end of a long sentence. Letting every word look directly at every earlier word fixed the fading. But it made long documents slow to serve.
+- **When This Answer Flips:** The waiting goes away when a document is short. Then all its stored notes fit inside the chip's small, fast local memory. The direct lookup then runs at full speed.
+- **What teams change:** The old way was a recurrent model: it read words in order and kept one summary at a time. The transformer replaced it. A transformer lets every word compare itself with every other word at once, which is called self-attention. Each word gets three lists of numbers, called its query, key and value. Long-document systems now split, compress or share the stored keys and values. The goal is to keep them inside the chip's fast memory.
+- **Why the Mechanism Works:** A token is a word or a piece of a word. A direct link lets any token pull information from any earlier token in one step. So nothing fades through dozens of hand-offs. Tiling means working on small blocks that fit in fast memory. Key-value sharing means several parts of the model reuse one stored copy. Both cut the number of bytes moved between slow main memory and the fast calculating units.
+- **The limit underneath (Waiting or Movement Limit):** Every extra token adds a row and a column to the table of token-to-token scores. It also adds to the stored history that must be fetched for every new word the model writes. Once the input is long, the calculating units sit idle. They wait for data to arrive from memory.
+- **Academia vs. Lab vs. Industry Gap:** what three groups report.
+  - *Universities:* Course material on sequence models shows two facts. First, self-attention removes the long chain of hand-offs that made the training signal fade in older models. Each token compares its query directly with every key in one step. Second, the table of all token pairs grows with the square of the number of tokens.
+  - *Research labs:* Systems research labs attack the score table and the growing store of keys and values, called the key-value cache. They write attention code that works on small tiles and keeps data movement low. They share one set of keys across groups of queries. They also mix attention layers with recurrent layers. The aim is for the chip to spend its time calculating, not fetching data.
+  - *Companies:* Cloud companies that run models for customers store the key-value cache in fixed-size pages. They reuse the cache when many requests start with the same text. They also store context in fewer bits. This serves long coding documents and agent tasks, where a program acts over many steps and keeps a long log. There, the wait for the first word and the time per later word depend mostly on memory speed.
+  - *The gap between them:* Direct links between all tokens fixed the fading and let training run in parallel. Now inputs stretch across whole codebases and long agent logs. Moving the stored keys and values between the chip's memory levels has become the main thing the chip waits on.
+- **Disproof Test:** how to prove it wrong. Take a model that writes text one token at a time and double its input length. Then measure the time per new token. If that time stays flat, and the arithmetic units stay near full use, memory movement is no longer the limit.
+- **Source file and its SHA-256 fingerprint:** `715a9984f5decbb8c64dc4384d484aad26edb825f5707fa9be5b11fe9c9e3b5c` (`stanford-course-concepts-research` -> `analysis/lectures/cme295-01.md`)
 
-<!-- Speaker Notes: Direct system explanation for Symmetry-Preserving & Geometric Priors for Molecules, Graphs & 3D Fields: Build the learner so every inner rule respects a known turn or shift of the world. Turning the input first and then running the rule must give the same answer as running the rule first and then turning the output. That choice shrinks the set of allowed rules without throwing away the true one, so much less data is needed. Keeping each part's pose intact inside the middle layers stops a scrambled pile of parts from looking like the real whole. Highlight the Sample Support Limit (sample_support) and the exact disproof test before moving to the next slide. Provenance pin: 805b40547d5a278c... (claims_allowed: false). -->
+<!-- Speaker Notes: Long-Context Attention & Hardware Memory-Movement Walls. Older models passed a sentence along a chain, one word at a time, so early details faded. Direct lookup lets every word check every earlier word in one step. The cost is that each new word must check the whole growing history. For long pages, the chip spends most of its time fetching stored data and waiting. Name the Waiting or Movement Limit (waiting_or_movement) and read the test that could prove it wrong before the next slide. Source fingerprint: 715a9984f5decbb8 (claims_allowed: false). -->
 
 ---
 
-# Subtopic 3/3: Operator Lifting & State-Space Linearization of Nonlinear Systems
-**Maturity:** `emerging` | **Fundamental Limit:** `boundary_constraint` (Boundary Constraint) | **Anchor:** `eigensteve-concepts-research` | `claims_allowed: false`
+# Subtopic 2 of 3: Symmetry-Preserving & Geometric Priors for Molecules, Graphs & 3D Fields
+**How far it has come:** `inflecting` (moving from lab tests into early real use) | **Fundamental limit:** Sample Support Limit (`sample_support`) | **Course source:** `ammi-geometric-deep-learning-2022` | `claims_allowed: false`
 
-- **Why It Is a Problem:** Can you turn a bending, hard-to-predict system into a simple straight-line rule just by tracking a smarter list of measurements?
-- **When This Answer Flips:** A real computer must pick a finite cutoff for the list. If the bending rule never closes inside that cutoff, or if the system's mass or friction changes, the straight-line fit drifts.
-- **What Actually Changes:** Instead of linearizing a bending nonlinear system only near one operating point, the model lifts the raw state into a richer list of derived measurements. Such as squares, products, or learned features—and fits a fixed linear step-ahead rule on that lifted list.
-- **Why the Mechanism Works:** Tracking derived combinations alongside raw variables absorbs the bending interaction terms into the lifted coordinates. This allows global linear prediction, filtering, and control tools to operate across a wide region. It avoids failing the moment the state moves away from one point.
-- **Fundamental Limit (`boundary_constraint` — Boundary Constraint):** Exact closure of the linear operator requires an infinite function space. As a result, any finite computer model faces a hard truncation boundary. Here, missing observables leak approximation error or instability back into long-horizon step-by-step trials.
-- **Academia vs. Lab vs. Industry Gap:**
-  - *Academia:* Koopman operator theory proves that nonlinear state dynamics act linearly on an infinite-dimensional space of measured observable functions, motivating dynamic mode decomposition and learned lifting dictionaries. As a result, global linear control tools can replace brittle local tangent approximations.
-  - *Industrial Lab:* Control and scientific-ML labs train neural autoencoders and structured state-space lifts to discover compact finite-dimensional coordinates where nonlinear fluid flows, soft robots. In addition, physical simulators advance by fixed linear updates.
-  - *Industry:* Real-world adoption remains exploratory in robotics and fluid-control pilots. This happens because engineers must verify that a finite dictionary stays closed and stable across operating regimes rather than blowing up when payloads or friction shift.
-  - *Gap Diagnosis:* The exact linear operator lives in an infinite-dimensional function space, whereas computers must truncate to a finite list of observables. Finding a small finite dictionary that closes accurately across the whole operating region remains the central unsolved boundary.
-- **Disproof Test:** If expanding the lifted coordinate dictionary fails to reduce multi-step step-by-step trial error or causes fitted linear updates to diverge outside the narrow training trajectory. Then the chosen finite subspace does not approximately close under the dynamics.
-- **SHA-256 Source Pin:** `cc62eb7ebcab8ab18919d8955397e2e8d3848fcbdb8879c2a590ce486e889936` (`eigensteve-concepts-research` -> `analysis/deep/koopman-operator.json`)
+- **What this is:** A symmetry rule says that turning or reordering the input must change the answer only in a known way. A turned molecule is still the same molecule. This subtopic is about building such rules into the model itself, so it needs fewer training examples.
+- **Why It Is a Problem:** A model should recognise a 3D shape or a molecule from any angle. Without built-in rules, it needs thousands of turned copies of every example. Lab measurements of molecules are costly, so those copies often do not exist.
+- **When This Answer Flips:** The rule hurts when the right answer depends on direction. The letters b and q differ only by a turn. A model that cannot see turns cannot tell them apart.
+- **What teams change:** The old way let a neural network search over any rule it liked. Teams added turned or reordered copies of the data, called data augmentation, and hoped it learned every case. The new way limits every hidden layer to rules that respect the known symmetry. A layer respects it when turning the input first gives the same result as turning the output after. This property is called equivariance. The last layer then gives an answer that does not change with the turn.
+- **Why the Mechanism Works:** Removing every rule that breaks a known symmetry leaves fewer rules to choose between. A labelled example is an input with its correct answer attached. With fewer rules to choose from, far fewer labelled examples pin down the right one. Equivariant middle layers also keep track of where each part sits next to the others. That stops a scrambled pile of parts from matching the real whole.
+- **The limit underneath (Sample Support Limit):** A graph is a set of points joined by links, such as atoms joined by bonds. 3D molecules and graphs can sit in a huge number of poses and orderings. The number of examples needed to cover every pose multiplies with each added part. Without shared symmetry rules, even huge datasets leave most poses with no examples.
+- **Academia vs. Lab vs. Industry Gap:** what three groups report.
+  - *Universities:* Geometric deep learning is a field that writes a task's symmetries in exact mathematics. It proves that equivariant layers shrink the set of possible rules. They do this without throwing away the true rule. They also keep the relative position of parts.
+  - *Research labs:* Scientific AI labs debate two options. One hard-wires turn and reorder rules into the model. The other trains a general model, such as a transformer, on many extra turned copies of the data. Labs find that exact symmetry rules help most when labelled 3D data is scarce. General models catch up when huge sets of simulated data exist.
+  - *Companies:* Teams in drug discovery, materials screening and molecular simulation use equivariant networks on graphs and 3D fields. Lab tests and quantum-chemistry calculations cost too much to cover every 3D orientation one by one. So these teams rely on the built-in rules instead.
+  - *The gap between them:* Exact symmetry rules cut the number of examples needed in 3D tasks. But the special maths these models use often runs slower on standard chips. Standard chips are built for plain matrix multiplication, which transformers use. So teams must trade scarce data against chip speed.
+- **Disproof Test:** how to prove it wrong. Train a plain network on random turned copies of a small labelled dataset. Train an equivariant network on the same data. Test both on new orientations. If the plain network does as well, hard symmetry rules are not reducing the need for examples.
+- **Source file and its SHA-256 fingerprint:** `805b40547d5a278c831c169e71ab01c0819fce90e381c107b240b1f86d5f121e` (`ammi-geometric-deep-learning-2022` -> `analysis/lectures/session-03.md`)
 
-<!-- Speaker Notes: Direct system explanation for Operator Lifting & State-Space Linearization of Nonlinear Systems: Most real systems bend, so doubling a push does not double the result. Straight-line rules are much easier because every next value is a fixed weighted sum of current ones. By lifting the problem—tracking extra derived quantities like squares and products alongside raw readings—the bend can get absorbed into the longer list. If every item in that list advances by fixed weights of the others, the list closes and straight-line tools work globally. Highlight the Boundary Constraint (boundary_constraint) and the exact disproof test before moving to the next slide. Provenance pin: cc62eb7ebcab8ab1... (claims_allowed: false). -->
+<!-- Speaker Notes: Symmetry-Preserving & Geometric Priors for Molecules, Graphs & 3D Fields. Build the model so every inner rule respects a known turn or shift. Turning the input and then running the rule must give the same answer as running the rule and then turning the output. This leaves fewer allowed rules but keeps the true one. So much less data is needed. Name the Sample Support Limit (sample_support) and read the test that could prove it wrong before the next slide. Source fingerprint: 805b40547d5a278c (claims_allowed: false). -->
+
+---
+
+# Subtopic 3 of 3: Operator Lifting & State-Space Linearization of Nonlinear Systems
+**How far it has come:** `emerging` (an active research area with open failures) | **Fundamental limit:** Boundary Constraint (`boundary_constraint`) | **Course source:** `eigensteve-concepts-research` | `claims_allowed: false`
+
+- **What this is:** Many real systems are nonlinear: doubling a push does not double the result. This subtopic asks whether tracking a longer list of measurements can turn such a system into a straight-line rule. Koopman operator theory is the mathematics behind this idea.
+- **Why It Is a Problem:** Straight-line rules, called linear rules, are easy to predict and control. Each next value is a fixed weighted sum of the current values. Real systems, such as fluid flows and soft robots, bend away from such rules. The question is whether a smarter list of measurements can remove the bend.
+- **When This Answer Flips:** A real computer must stop the list at some finite length. If the bending rule never closes inside that length, the straight-line fit drifts. It also drifts if the system itself changes, for example its mass or friction.
+- **What teams change:** The old way made a straight-line copy of the system around one working point. That copy fails once the system moves away from that point. The new way lifts the raw readings into a longer list. The list adds derived values, such as squares, products or features a model learns. Then one fixed linear rule steps that whole list forward.
+- **Why the Mechanism Works:** The derived values hold the terms where variables interact. Once those terms are on the list, one fixed linear rule can step the list forward. Standard linear tools for prediction, filtering and control then work over a wide region. Filtering means estimating the true state from noisy readings. The tools no longer fail as soon as the system leaves one working point.
+- **The limit underneath (Boundary Constraint):** An exact linear rule needs an infinitely long list of measurements. Any computer model must cut the list short. The missing items add error, or make long step-by-step runs unstable.
+- **Academia vs. Lab vs. Industry Gap:** what three groups report.
+  - *Universities:* Koopman operator theory proves that a nonlinear system acts linearly on an infinitely long list of measurement functions. This motivates dynamic mode decomposition, a method that finds the main repeating patterns in measured data. It also motivates learned lists of measurements. With them, global linear control tools can replace fragile copies that hold only near one point.
+  - *Research labs:* Control and scientific machine-learning labs train neural autoencoders. These are networks that squeeze data into a short code and rebuild it. Labs also train structured state-space lifts. Both search for a short list of coordinates where the system steps forward by a fixed linear rule. Targets include fluid flows, soft robots and physics simulators.
+  - *Companies:* Use in real products is still at the trial stage, in robotics and fluid-control pilots. Engineers must check that a finite list stays closed and stable across all working conditions. A fit can blow up when a robot's load or friction changes.
+  - *The gap between them:* The exact linear rule lives in an infinitely large space of functions. Computers must cut that down to a finite list of measurements. Finding a short list that stays accurate across the whole working range is still unsolved.
+- **Disproof Test:** how to prove it wrong. Add more items to the lifted list and test long multi-step predictions. If the error does not fall, the idea fails. It also fails if the fitted rule blows up outside the narrow training path. Either result means the chosen list does not close under the system's motion.
+- **Source file and its SHA-256 fingerprint:** `cc62eb7ebcab8ab18919d8955397e2e8d3848fcbdb8879c2a590ce486e889936` (`eigensteve-concepts-research` -> `analysis/deep/koopman-operator.json`)
+
+<!-- Speaker Notes: Operator Lifting & State-Space Linearization of Nonlinear Systems. Most real systems bend, so doubling a push does not double the result. Linear rules are easier because each next value is a fixed weighted sum of current ones. Tracking extra values, such as squares and products, can absorb the bend into a longer list. If every item on that list steps forward by fixed weights, linear tools work everywhere. Name the Boundary Constraint (boundary_constraint) and read the test that could prove it wrong before the next slide. Source fingerprint: cc62eb7ebcab8ab1 (claims_allowed: false). -->
 
 ---
 
 # What This Deck Does Not Show
 
-- **Human Review Gate (`claims_allowed: false`):** All 3 subtopics in `representation_geometry_and_efficient_models` stay in `draft_awaiting_meaning_review` status until a human finishes Meaning Review (`Accept / Revise / Reject`).
-- **No Invented Benchmarks or Live Measurements:** Every line in this deck is rendered deterministically from `frontier-landscape.json` (`22bdcbe6939f3132248f463f...`).
-- **No Universal Deployment Guarantee:** Every mechanism breaks outside its stated condition. Run each slide's disproof test on local data first.
-- **Course Anchors for Primary Source Verification:**
-  - `stanford-course-concepts-research` -> `analysis/lectures/cme295-01.md` (`715a9984f5decbb8...`)
-  - `ammi-geometric-deep-learning-2022` -> `analysis/lectures/session-03.md` (`805b40547d5a278c...`)
-  - `eigensteve-concepts-research` -> `analysis/deep/koopman-operator.json` (`cc62eb7ebcab8ab1...`)
-- **Companion Whitepaper:** `docs/whitepapers/representation_geometry_and_efficient_models.md`
+- **No approved claims (`claims_allowed: false`):** all 3 subtopics in `representation_geometry_and_efficient_models` are drafts (`draft_awaiting_meaning_review`). A person must finish the Meaning Review (`Accept / Revise / Reject`) before any claim counts.
+- **No new measurements:** every line here is built from one file, `frontier-landscape.json`. Its fingerprint starts `22bdcbe6939f3132248f463f`.
+- **No promise that a method works everywhere:** each method stops working outside its stated condition. Run each slide's disproof test on your own data first.
+- **Where to check each subtopic at its source:**
+  - `stanford-course-concepts-research` -> `analysis/lectures/cme295-01.md` (fingerprint starts `715a9984f5decbb8`)
+  - `ammi-geometric-deep-learning-2022` -> `analysis/lectures/session-03.md` (fingerprint starts `805b40547d5a278c`)
+  - `eigensteve-concepts-research` -> `analysis/deep/koopman-operator.json` (fingerprint starts `cc62eb7ebcab8ab1`)
+- **The longer write-up of this topic:** `docs/whitepapers/representation_geometry_and_efficient_models.md`
 
-<!-- Speaker Notes: Close the Representation, Geometry & Efficient Sequence/Field Models deck by stating its evidence boundaries clearly. None of these slides are human-approved production claims yet (claims_allowed: false). Point listeners to the listed course anchors and companion whitepaper for primary inspection. -->
+**Next step:** pick one subtopic and run its disproof test on your own data.
+
+<!-- Speaker Notes: Close by saying what this deck does not prove. No slide here is an approved claim yet (claims_allowed: false). Point listeners to the course sources and the longer write-up to check each point themselves. -->

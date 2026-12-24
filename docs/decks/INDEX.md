@@ -1,16 +1,17 @@
-# Frontier Signal Atlas — Conference Decks Index
+# Frontier Signal Atlas: Topic Slide Decks
 
-> **Review Gate:** `claims_allowed: false` | `review_status: draft_awaiting_meaning_review`
-> **Coverage:** 1 Big-Picture Keynote Deck + 20 Topic-Specific Conference Decks (97 subtopics total).
-> **Pinned Source (`frontier-landscape.json`):** `22bdcbe6939f3132248f463fafdaa3b7fbdff744eba01b2487d701e0d823cf90`
+This folder holds one keynote deck and 20 topic decks (Measured). Each topic deck gives one slide to each subtopic, 97 subtopics in all (Measured). The decks are written for the Marp slide tool, and each one ends with what it does not show.
 
-## Big-Picture Keynote Deck
+> **Review status:** `claims_allowed: false` | `review_status: draft_awaiting_meaning_review`. No claim here is approved until a person finishes the Meaning Review.
+> **Source file (`frontier-landscape.json`) fingerprint:** `22bdcbe6939f3132248f463fafdaa3b7fbdff744eba01b2487d701e0d823cf90`
 
-- [00-big-picture-keynote-deck.md](./00-big-picture-keynote-deck.md) — 10-slide Marp/Reveal conference keynote deck (starting with a Zero-Background Primer) with `---` slide breaks and `<!-- Speaker Notes -->` on every slide (`claims_allowed: false`).
+## Keynote Deck
 
-## 20 Topic-Specific Conference Slide Decks
+- [00-big-picture-keynote-deck.md](./00-big-picture-keynote-deck.md): the opening talk in 10 slides (Measured). It starts with five facts a reader needs first, and every slide has speaker notes (`claims_allowed: false`).
 
-| # | Topic Title | Subtopics | Slides | Binding Limits | Deck File |
+## 20 Topic Decks
+
+| # | Topic | Subtopics | Slides | Fundamental limits | Deck file |
 | ---: | --- | ---: | ---: | --- | --- |
 | 1 | Test-Time Compute, Search & Self-Improvement | 5 | 9 | `boundary_constraint`, `feedback_or_delay`, `incentive_or_proxy_gap`, `sample_support` | [test_time_compute_and_self_improvement-deck.md](./test_time_compute_and_self_improvement-deck.md) |
 | 2 | Strategic Agents, Markets & Incentive Design | 3 | 7 | `feedback_or_delay`, `incentive_or_proxy_gap`, `information` | [strategic_agents_and_market_mechanisms-deck.md](./strategic_agents_and_market_mechanisms-deck.md) |
@@ -33,17 +34,19 @@
 | 19 | Distributed Consensus, Parallel Silicon & Production AI Assurance | 4 | 8 | `feedback_or_delay`, `information`, `waiting_or_movement` | [distributed_consensus_parallel_silicon_and_production_ai-deck.md](./distributed_consensus_parallel_silicon_and_production_ai-deck.md) |
 | 20 | Multimodal Grounding, Fusion & New-Sense Intelligence | 7 | 11 | `feedback_or_delay`, `incentive_or_proxy_gap`, `information`, `waiting_or_movement` | [multimodal_grounding_fusion_and_new_senses-deck.md](./multimodal_grounding_fusion_and_new_senses-deck.md) |
 
-## Companion Whitepapers
+All counts in this table are Measured: taken from the source file.
 
-- [Executive Big-Picture Whitepaper](../whitepapers/00-big-picture-frontier-ai-whitepaper.md)
-- [All 21 Whitepapers Index](../whitepapers/INDEX.md)
+## The Longer Write-Ups
 
-## Regeneration & Verification
+- [The big-picture write-up](../whitepapers/00-big-picture-frontier-ai-whitepaper.md)
+- [The list of all 21 write-ups](../whitepapers/INDEX.md)
+
+## How to Rebuild and Check These Files
 
 ```bash
-python3 scripts/build_conference_kit.py --verify
+python3 scripts/build_conference_kit.py --decks-only --verify
 ```
 
 ## What This Index Does Not Show
 
-- These decks are deterministic drafts generated from SHA-256-pinned snapshots (`claims_allowed: false`) and do not represent human-signed production claims.
+- These decks are drafts built by a script from source files with recorded fingerprints (`claims_allowed: false`). They are not claims a person has signed off.

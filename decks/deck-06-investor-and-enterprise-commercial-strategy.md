@@ -1,152 +1,158 @@
-# DECK-06: Frontier Signal Atlas: Investor & Enterprise Commercial Strategy Deck
+# DECK-06: Frontier Signal Atlas: Plan for Investors and Company Buyers
 
-> **12-Slide Marketing & Investor Pitch · 3–5 Year Outlook, Commercial Moats & Verified Live Product**
-> **Audience:** Investors, Enterprise Buyers, Design Partners & Community Leaders · **Duration:** 25 min (12 slides) · `review_status: draft_awaiting_meaning_review` · `claims_allowed: false`
-
----
-## Slide 1: Frontier Signal Atlas: Verified First-Principles Intelligence for Production AI
-*Investor & Enterprise Commercial Strategy · DECK-06 · ~2.0 min · Layout: `title` · Visual: `limit_bars:master`*
-
-**Turning Research, Hardware Limits & Live Proofs Into an Enterprise Decision Platform**
-
-- 20 Frontier Topics · 94 Source-Pinned Trends · 9 Plain-Language Whitepapers
-- 8/8 Laptop Verification Labs · 20 Stress-Test Benchmarks
-- Zero hype, zero unanchored jargon, 100% file-hashed evidence
-- Draft deck: review_status = draft_awaiting_meaning_review (claims_allowed = false)
-
-> **Speaker Notes:** Open with the core commercial thesis: teams waste millions chasing AI hype because nobody maps which physical or logical wall actually blocks their system.
+> **A three-to-five-year outlook, where lasting value may form, and the product that exists today.**
+>
+> This deck explains what Frontier Signal Atlas is and how it could become a business. It is for investors, company buyers and community members. You will see what exists today, what is only planned, and what the deck does not claim.
+>
+> **For:** Investors, Enterprise Buyers, Design Partners & Community Leaders · **Length:** about 25 minutes, 12 slides · `review_status: draft_awaiting_meaning_review` · `claims_allowed: false` (no claim is approved until a person finishes the Meaning Review)
 
 ---
-## Slide 2: Why Enterprise AI Pilots Stall Between Demo and Production
-*The Market Pain · ~2.5 min · Layout: `problem` · Visual: `iso25d_limit:incentive_or_proxy_gap`*
+## Slide 1: Frontier Signal Atlas: Checked Research for AI in Production
+*Investor and company strategy · DECK-06 · about 2.0 minutes*
 
-**Buying bigger models does not fix memory waits, loose tests, or unsafe tool permissions.**
+**Research and working tests turned into a decision tool.**
 
-- Leaders read contradictory hype summaries with no source hashes or disproof tests
-- Teams scale raw compute while real failures come from wires, delays, or score shortcuts
-- Human reviewers drown in unchecked AI drafts faster than teams can safely verify them
-- Every stalled pilot wastes quarters of engineering time and cloud spend
+- 20 topics (Measured), 94 trends with pinned sources (Measured) and 9 plain-language whitepapers (Measured).
+- 8 laptop labs (Measured), all passing (Simulated), and 20 stress tests (Simulated).
+- Plain words, with each technical term explained. Each piece of evidence points to a source file and its SHA-256 hash, a code that changes whenever the file changes.
+- This deck is a draft: `review_status = draft_awaiting_meaning_review` and `claims_allowed = false`.
 
-> **Speaker Notes:** Anchor the pain in plain business reality: enterprises do not lack AI demos; they lack verified cause-and-effect architecture decisions.
-
----
-## Slide 3: The Six Hard Walls Governing Every Modern AI System
-*Our Core Framework · ~2.5 min · Layout: `iso25d` · Visual: `limit_bars:master`*
-
-**Every research paper, hardware bottleneck, and production failure maps onto six plain limits.**
-
-- Missing Information & Too Few Examples: lost facts and unseen edge cases cannot be guessed back
-- Waiting on Wires & Late Feedback: memory traffic and slow loops cap speed and stability
-- Hard Physical Ceiling & Score vs. Real Goal: strict limits and exact pass-fail checks beat soft hopes
-
-> **Speaker Notes:** Show how our six-wall map turns 94+ noisy trends into an immediate diagnostic tool any executive or engineer can read in five minutes.
+> **Speaker Notes:** Open with the main idea. Many teams spend money on AI changes that do not act on what actually limits their system. The Atlas maps each failure to the physical or logical limit behind it.
 
 ---
-## Slide 4: Newsletters & AI Summaries Spread Hype; We Pin Cause, Proof & Disproof
-*Why Existing Tools Fall Short · ~2.5 min · Layout: `before_after` · Visual: `before_after:verifiable-reasoning-and-data-flywheels`*
+## Slide 2: Why AI Pilots Stall Before Production
+*The problem for buyers · about 2.5 minutes*
 
-**Every claim in Frontier Signal Atlas carries a source hash, a 5-Whys chain, and a test that can prove it wrong.**
+**A bigger model does not fix memory waits, loose tests or unsafe tool permissions.**
 
-- Old way: vague summaries full of buzzwords and unverified vendor claims
-- Our way: plain everyday words, 5 direct cause-and-effect steps, and repeatable laptop proofs
-- Built-in governance: every brief stays blocked (claims_allowed = false) until human Meaning Review
+- Leaders read summaries that disagree with each other. The summaries name no source files and no test that could prove them wrong.
+- Teams buy more computing power, but many real failures come from data movement, delays or score shortcuts.
+- AI produces drafts faster than people can check them safely. Unchecked drafts pile up for the reviewers.
+- Each stalled pilot costs engineering time and cloud spending.
 
-> **Speaker Notes:** Contrast disposable AI research newsletters with an auditable decision platform built for technical buyers and regulated teams.
-
----
-## Slide 5: One Platform: Whitepaper Reader, 16:9 Decks, Live Labs & Community Review
-*The Live Product Suite · ~2.5 min · Layout: `iso25d` · Visual: `iso25d_pillar:information-convexity-causality-and-quorum-ops`*
-
-**Built end-to-end with Next.js Studio, FastAPI backend, 2.5D visual plates, and downloadable PDF & PowerPoint kits.**
-
-- 9 Plain-Language Whitepapers with 3–5 year outlooks and commercial market maps
-- 7 Presentation-Ready Decks exported to 16:9 Vector PDFs and editable PowerPoint files
-- Interactive zero-GPU Python labs and live community Meaning Review connected to FastAPI
-
-> **Speaker Notes:** Walk investors through the live interactive product: reading a whitepaper, presenting a deck, running a CPU lab, and logging a Meaning Review.
+> **Speaker Notes:** Keep the problem in plain business terms. Companies have plenty of AI demos. What they lack is architecture decisions backed by checked cause and effect.
 
 ---
-## Slide 6: Five High-Value Product Categories Built Directly on the Six Walls
-*Five Commercial Platform Lines · ~3.0 min · Layout: `north_stars` · Visual: `iso25d_pillar:memory-bandwidth-serving-and-hardware-codesign`*
+## Slide 3: Six Basic Limits Behind Every Modern AI System
+*Our core framework · about 2.5 minutes*
 
-**Each platform targets a concrete enterprise budget line with measurable failure reduction.**
+**Papers, hardware delays and production failures each map to one of six limits.**
 
-- AtlasOS: file-hashed research briefs gated by human Meaning Review to stop hype drift
-- FabricOS: split prompt-reading and compact 4-bit serving to cut GPU memory wait cost
-- AgentOS: locked tool permissions and automated property checks to stop unsafe code changes
-- World-Action & Science OS: physics-checked robot control and symmetry-guided lab discovery
+- Missing information and too few examples: lost facts and unseen rare cases cannot be guessed back.
+- Waiting on data movement and late feedback: memory traffic and slow correction loops cap speed and stability.
+- Hard physical limits and the gap between score and real goal: strict limits need enforcement by a mechanism. Exact pass-fail checks replace soft scores that can be gamed.
 
-> **Speaker Notes:** Highlight all five North Stars (AtlasOS, FabricOS, AgentOS, World-Action OS, Autonomous Science OS) and how each maps to a distinct buyer budget.
-
----
-## Slide 7: Where the AI Industry Is Headed Over the Next Five Years
-*Next 3–5 Years (2026–2031) · ~2.5 min · Layout: `north_stars` · Visual: `iso25d_pillar:world-models-and-embodied-physical-control`*
-
-**Production AI looks less like a single giant chatbot and more like a checked operating system with hard permission locks, live disproof tests, and clear human approval gates**
-
-- 2027–2028 shift: Teams stop competing on raw chat quality alone and shift budgets toward automated pass-fail checkers, memory-saving serving systems, and locked tool rooms
-- 2028–2030 bottleneck: Once cheap models handle routine drafts, the binding wall moves to verifying complex multi-step work, electrical power at data centers, and safe real-world physical contact
-- Permanent physical walls: Missing facts cannot be guessed back, moving bytes over wires still costs time and energy, and loose test scores will always be gamed under heavy search
-
-> **Speaker Notes:** Explain why timing is right now: raw model generation is commoditizing while verification, serving efficiency, and safe execution are expanding fast.
+> **Speaker Notes:** Show how the six-limit map sorts the 94 trends (Measured) into a quick diagnosis. An executive or an engineer can read the map without a technical background.
 
 ---
-## Slide 8: Where Durable Moats Form vs. What Becomes Free Commodity
-*Commercial Opportunities & Defensibility · ~2.5 min · Layout: `three_lens` · Visual: `iso25d_pillar:ai-native-software-factories-and-vericoding`*
+## Slide 4: The Atlas Records Cause, Proof and Disproof
+*Why current tools fall short · about 2.5 minutes*
 
-**Customers pay to cut human review time, stop silent production errors, and lower live serving cost per finished task rather than per raw word**
+**Each claim has a source hash, five cause steps and a disproof test.**
 
-- Target buyers: Engineering leaders, cloud infrastructure teams, robotics and manufacturing operators, scientific R&D labs, and regulated enterprise buyers who need predictable reliability
-- Winning products: Verification-first coding factories, memory-aware serving routers, locked agent permission gateways, physics-checked control stacks, and evidence-pinned research platforms
-- Durable moat: Plain text generation and simple prompt wrappers quickly become cheap commodities
+- Old way: vague summaries full of buzzwords and vendor claims that nobody checked.
+- Our way: everyday words, five direct cause-and-effect steps, and lab checks anyone can repeat on a laptop.
+- Built-in review: every brief stays blocked with `claims_allowed = false` until a person completes Meaning Review. In Meaning Review a person marks the brief Accept, Revise or Reject.
 
-> **Speaker Notes:** Show investors clearly why prompt wrappers lose margin while exact verification harnesses, failure logs, and evidence-pinned operating systems keep pricing power.
-
----
-## Slide 9: Open Community Flywheel -> Team Workspace -> Enterprise Private Engine
-*Community & Enterprise Go-To-Market · ~2.5 min · Layout: `iso25d` · Visual: `iso25d_pillar:alignment-interpretability-and-tool-safety`*
-
-**Public plain-language whitepapers attract practitioners; private evidence governance converts enterprise teams.**
-
-- Community tier: free plain-language whitepapers, slide decks, laptop labs, and public Meaning Review
-- Team tier: shared review workflows, live disproof tracking, and custom deck/PDF exports
-- Enterprise tier: private ingestion of internal specs, papers, and architecture reviews with audit trails
-
-> **Speaker Notes:** Walk through the three-step land-and-expand motion: open educational authority drives inbound trust into enterprise architecture and safety teams.
+> **Speaker Notes:** Set research newsletters that are read once against a decision tool that keeps an audit trail. The tool is built for technical buyers and for teams in regulated fields.
 
 ---
-## Slide 10: Built, Tested & Reproducible Offline Today (Zero Vaporware)
-*Verified Asset Footprint Today · ~2.5 min · Layout: `chart` · Visual: `lab_chart:labs`*
+## Slide 5: One Platform for Reading, Presenting, Testing and Review
+*The product today · about 2.5 minutes*
 
-**Every asset below is generated deterministically from pinned local files and verified by automated gates.**
+**Built with Next.js, FastAPI, drawings, and PDF and PowerPoint files.**
 
-- 9 Plain-Language Whitepapers & 7 Presentation Decks (Vector PDF + PowerPoint)
-- 94 Source-Pinned Trends across 20 Frontier Topics & 5 Course Repos (Measured; latest harvest: 5 of about 35 course repos)
-- 8/8 Laptop Verification Labs & 20 Stress-Test Benchmarks
-- 24-route Next.js Studio + 15-router FastAPI Backend + 187 Passing Frontend Tests
+- 9 plain-language whitepapers (Measured), each with a three-to-five-year outlook and a market map.
+- 7 presentation decks (Measured), exported as widescreen PDF files and editable PowerPoint files.
+- Interactive Python labs that need no graphics chip, and live community Meaning Review linked to the FastAPI server.
 
-> **Speaker Notes:** Emphasize that every number on this slide is directly verifiable by running the repository test suites and generators.
-
----
-## Slide 11: What This Deck Does NOT Claim (Governance First)
-*Honest Boundaries & Disproof Gates · ~2.0 min · Layout: `does_not_show` · Visual: `does_not_show:master`*
-
-**We state exact limits up front rather than inventing unverified market forecasts.**
-
-- No invented ARR projections, customer logos, or unmeasured cluster benchmarks
-- All research briefs remain draft_awaiting_meaning_review (claims_allowed = false) until human sign-off
-- Every platform thesis carries a measurable kill gate that retires it if evidence fails
-
-> **Speaker Notes:** Serious technical investors respect intellectual honesty: separating verified technical assets from unverified commercial forecasts builds immediate credibility.
+> **Speaker Notes:** Walk investors through the working product. Read a whitepaper, present a deck, run a lab on the laptop and record a Meaning Review. Next.js is a toolkit for building websites. FastAPI is a toolkit for building the server that answers the website's requests.
 
 ---
-## Slide 12: Next Milestones & Invitation to Pilot With Us
-*Partner, Pilot & Invest · ~2.5 min · Layout: `qa` · Visual: `iso25d_pillar:geometry-invariants-and-scientific-discovery`*
+## Slide 6: Five Product Lines Built on the Six Limits
+*Five product lines · about 3.0 minutes*
 
-**Open the live Studio, download any whitepaper or deck, or run a private pilot on your architecture.**
+**Each line targets a specific company budget and a failure it aims to reduce.**
 
-- Explore all 9 Whitepapers (`/whitepapers`) and 7 Slide Decks (`/decks`) live
-- Run any verification lab on your laptop with `python3 labs/run_all_labs.py`
-- Join the public Meaning-Review community or schedule an enterprise private-ingestion pilot
+- AtlasOS: research briefs tied to hashed source files and held for human Meaning Review. This stops claims from drifting away from their evidence.
+- FabricOS: separates reading the prompt from writing the answer, and stores numbers in a compact form with fewer digits. Both aim to cut the cost of chips waiting on memory.
+- AgentOS: locked tool permissions and automatic property checks to block unsafe code changes. A property check tests that code always keeps a stated rule.
+- World-Action OS and Autonomous Science OS: robot control checked against physics, and lab discovery guided by symmetry rules.
 
-> **Speaker Notes:** Close with a clear call to action for design partners, community reviewers, and seed/enterprise investors.
+> **Speaker Notes:** Name all five platform plans: AtlasOS, FabricOS, AgentOS, World-Action OS and Autonomous Science OS. Show how each one maps to a different buyer's budget.
+
+---
+## Slide 7: Where the AI Industry May Head Over Five Years
+*Next three to five years (2026–2031) · about 2.5 minutes*
+
+**A planning view, not a measured result.**
+
+- The main idea: production AI may shift from one large chat program to a checked system (Planning estimate). That system has permission locks, disproof tests and human approval steps.
+- 2027–2028 (Planning estimate): teams may stop competing on chat quality alone. Budgets may move to automatic pass-fail checkers, memory-saving serving systems and tools with locked permissions.
+- 2028–2030 (Planning estimate): once cheap models handle routine drafts, the main limit may move. It may become checking complex multi-step work, data-centre electric power and safe physical contact.
+- Limits that do not go away: missing facts cannot be guessed back, and moving data costs time and energy. Loose test scores tend to get gamed under heavy search.
+
+> **Speaker Notes:** Explain why the timing matters now. Basic text generation is getting cheaper. Checking, efficient serving and safe execution appear to be growing (Planning estimate).
+
+---
+## Slide 8: Where Lasting Advantage May Form
+*Opportunities and defensibility · about 2.5 minutes*
+
+**Customers pay to save review time, stop silent errors and lower cost per finished task.**
+
+- Target buyers: engineering leaders, cloud infrastructure teams, and robotics and factory operators. Also science research labs and regulated companies that need steady reliability.
+- Products that may win: coding systems built around checks, serving routers that track memory, and gateways that lock agent permissions. Also physics-checked control systems and evidence-linked research tools.
+- What becomes cheap: plain text generation and thin prompt wrappers quickly lose their price. A prompt wrapper is a product that only adds a prompt around another company's model.
+
+> **Speaker Notes:** Explain why prompt wrappers may lose margin. Exact checking tools, failure records and evidence-linked systems are harder to copy. So they may keep their pricing (Planning estimate).
+
+---
+## Slide 9: Free Community, Team Workspace, Private Company Engine
+*Community and company sales path · about 2.5 minutes*
+
+**Free whitepapers attract practitioners; private evidence review brings in company teams.**
+
+- Community tier: free plain-language whitepapers, slide decks, laptop labs and public Meaning Review.
+- Team tier: shared review steps, live tracking of disproof tests, and custom deck and PDF exports.
+- Company tier: private loading of internal specifications, papers and architecture reviews, with audit trails.
+
+> **Speaker Notes:** Walk through the three steps. Free teaching material builds trust. That trust can lead company architecture and safety teams to ask for the paid tiers.
+
+---
+## Slide 10: Built, Tested and Reproducible Offline Today
+*What exists today · about 2.5 minutes*
+
+**Each item is built repeatably from pinned local files and checked automatically.**
+
+- 9 plain-language whitepapers (Measured) and 7 presentation decks (Measured), as PDF and PowerPoint files.
+- 94 trends with pinned sources across 20 topics (Measured). Also 5 course repos (Assumed: an older count in the records; the current course file differs).
+- 8 laptop labs (Measured), all passing (Simulated), and 20 stress tests (Simulated).
+- The Next.js studio has 24 routes, or page addresses (Assumed: a count here did not match).
+- The FastAPI backend has 15 routers, or groups of server endpoints (Assumed: a count here did not match).
+- The deck reports 187 passing frontend tests (Assumed: the source reports it, not checked here).
+
+> **Speaker Notes:** Each number on this slide carries a label. Measured numbers were counted from the repo's own files. Assumed numbers are reported by the deck and still need a fresh count.
+
+---
+## Slide 11: What This Deck Does Not Claim
+*Honest limits and stop tests · about 2.0 minutes*
+
+**We state the limits up front and invent no market forecasts.**
+
+- No made-up projections of yearly recurring revenue, no customer logos and no cluster benchmarks that were never measured.
+- All research briefs stay `draft_awaiting_meaning_review` with `claims_allowed = false` until a person signs off.
+- Every platform plan carries a stop test that can be measured. If the evidence fails that test, the plan is retired.
+
+> **Speaker Notes:** Technical investors look for honesty about limits. Keeping checked technical assets apart from unchecked business forecasts helps them judge both.
+
+---
+## Slide 12: Next Steps and Pilot Invitation
+*Partner, pilot or invest · about 2.5 minutes*
+
+**Open the studio, download a whitepaper or deck, or ask for a private pilot.**
+
+- Open the 9 whitepapers at `/whitepapers` and the 7 slide decks at `/decks` (Measured).
+- Run every lab on your own laptop with `python3 labs/run_all_labs.py`.
+- Join public Meaning Review, or book a private pilot. In a private pilot, your own documents are loaded into a private workspace.
+
+> **Speaker Notes:** Close with one clear next step for each group. Design partners can book a private pilot. Community reviewers can start a Meaning Review in the studio. Investors can ask for a follow-up conversation.

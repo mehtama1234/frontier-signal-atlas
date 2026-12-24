@@ -301,44 +301,11 @@ def build_decks_index(
     limit_counts: dict[str, int],
     shell_fn: Callable[..., str],
 ) -> str:
-    total_slides = sum(d["slide_count"] for d in decks)
-    hero = f"""<p class="eyebrow">Conference &amp; Investor Presentation Studio · 16:9 Interactive Decks · Print-to-PDF Ready</p>
-<h1>Big-Picture Conference &amp; Investor Slide Decks ({len(decks)} Decks · {total_slides} Slides)</h1>
-<p class="lede">Ready-to-present conference keynote, 5 platform track talks, and our 12-slide Investor &amp; Enterprise Pitch Deck (DECK-06) built directly from verified Atlas evidence, custom 2.5D isometric plates, quantitative Zero-GPU charts, speaker notes, and honest scope boundaries. Navigate with keyboard arrows, toggle speaker notes (N), slide grid (G), fullscreen (F), or print to 16:9 PDF (P).</p>
-<div class="stats">
-  <div class="stat"><strong>1 Keynote</strong><span>16 slides · 45 min big picture</span></div>
-  <div class="stat"><strong>5 Track Decks</strong><span>11 slides each · 3–5 yr + commercial</span></div>
-  <div class="stat"><strong>1 Investor Pitch</strong><span>DECK-06 · 12 slides · 16:9 PDF</span></div>
-  <div class="stat"><strong>{total_slides} Slides</strong><span>0 clichés · 0 unexplained acronyms</span></div>
-</div>"""
+    """site/decks.html, drawn in the house style by scripts/deck_views.py."""
+    from deck_pages import earlier_decks, topic_deck_list
+    from deck_views import build_index
 
-    cards = []
-    for d in decks:
-        preview = (
-            svg_limit_distribution_chart(limit_counts)
-            if d["code"] == "DECK-00"
-            else render_pillar_25d(d.get("pillar_slug", "verifiable-reasoning-and-data-flywheels"))
-        )
-        cards.append(f"""<article class="card" style="display:flex;flex-direction:column;gap:0.65rem;">
-  <div style="display:flex;justify-content:space-between;align-items:center;">
-    <span class="chip maturity">{esc(d['code'])} · {d['slide_count']} slides · {d['duration_min']} min</span>
-    <span class="chip limit">{esc(d['fundamental_limit'].replace('_', ' '))}</span>
-  </div>
-  <h3 style="margin:0;"><a href="decks/{esc(d['slug'])}.html">{esc(d['title'])}</a></h3>
-  <p style="margin:0;font-size:0.86rem;color:var(--muted);">{esc(d['subtitle'])}</p>
-  <div>{preview}</div>
-  <div style="margin-top:auto;display:flex;justify-content:space-between;align-items:center;font-size:0.8rem;padding-top:0.5rem;border-top:1px solid var(--border);font-family:-apple-system,BlinkMacSystemFont,Segoe UI,sans-serif;">
-    <span><a href="pdf/decks/{esc(d['slug'])}.pdf" target="_blank" rel="noopener"><strong>Download 16:9 PDF</strong></a> · <a href="pptx/decks/{esc(d['slug'])}.pptx" download><strong>PowerPoint (.pptx)</strong></a></span>
-    <a href="decks/{esc(d['slug'])}.html"><strong>Launch Deck &rarr;</strong></a>
-  </div>
-</article>""")
-
-    body = f"""<div class="panel" style="margin-bottom:1.2rem;border-left:4px solid var(--teal);">
-  <p class="eyebrow">How to Read or Present These Decks (Zero Background Assumed)</p>
-  <p style="margin:0.2rem 0 0;">Every deck explains the big picture in plain everyday words before introducing any technical term. Open any deck to present in your browser (<code>&larr;</code>/<code>&rarr;</code> to move slides, <code>N</code> for speaker notes, <code>G</code> for slide overview) or click <strong>Download 16:9 PDF</strong> for a ready-to-share conference slide file.</p>
-</div>
-<div class="grid">{"".join(cards)}</div>"""
-    return shell_fn("Conference Slide Decks", "decks", hero, body, depth=0)
+    return build_index(decks, earlier_decks(), topic_deck_list(prefix="decks/topics/"), shell_fn)
 
 
 def build_deck_presenter(
@@ -346,124 +313,10 @@ def build_deck_presenter(
     limit_counts: dict[str, int],
     labs: list[dict[str, Any]],
 ) -> str:
-    """Build a standalone, zero-dependency 16:9 interactive Conference Presentation HTML page."""
-    slide_blocks = []
-    grid_cards = []
-    for idx, s in enumerate(deck["slides"]):
-        bullets = "".join(f"<li>{esc(b)}</li>" for b in s.get("bullets", []))
-        vis = _visual_svg(s.get("visual", {}), limit_counts, labs)
-        active_cls = " active" if idx == 0 else ""
-        slide_blocks.append(f"""<section class="slide{active_cls}" data-idx="{idx}">
-  <div class="slide-meta">
-    <span class="kicker">{esc(s['kicker'])}</span>
-    <span class="counter">{esc(deck['code'])} · Slide {s['number']} / {deck['slide_count']} · ~{s['timing_min']} min</span>
-  </div>
-  <h1 class="slide-title">{esc(s['title'])}</h1>
-  <p class="slide-sub">{esc(s['subtitle'])}</p>
-  <div class="slide-grid">
-    <div class="slide-text"><ul>{bullets}</ul></div>
-    <div class="slide-visual">{vis}</div>
-  </div>
-  <div class="slide-footer">
-    <span>Frontier Signal Atlas · First-Principles Plain-Language Conference Series</span>
-    <span>Review Gate: draft_awaiting_meaning_review (claims_allowed = false)</span>
-  </div>
-  <aside class="speaker-notes"><strong>Speaker Notes (~{s['timing_min']} min):</strong> {esc(s['speaker_notes'])}</aside>
-</section>""")
-        grid_cards.append(
-            f'<button class="grid-thumb" data-jump="{idx}"><span>{s["number"]}.</span> {esc(s["title"])}</button>'
-        )
+    """One presenter deck page (site/decks/<slug>.html), drawn in the house style by scripts/deck_views.py."""
+    from deck_views import build_presenter
 
-    return f"""<!doctype html>
-<html lang="en">
-<head>
-  <meta charset="utf-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1" />
-  <title>{esc(deck['code'])}: {esc(deck['title'])} · Conference Deck</title>
-  <style>
-    :root {{ --espresso:#2c221e; --espresso-deep:#1f1714; --cream:#faf6f0; --paper:#fffdf9; --sand:#efe7dc; --ink:#261e1a; --muted:#66584f; --accent:#a64b2a; --teal:#1f5f5b; --border:#d5c7b4; }}
-    * {{ box-sizing:border-box; }}
-    body {{ margin:0; background:var(--sand); color:var(--ink); font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif; }}
-    .deck-bar {{ display:flex; flex-wrap:wrap; align-items:center; justify-content:space-between; gap:0.6rem; padding:0.7rem 1.2rem; background:var(--espresso-deep); color:var(--cream); border-bottom:1px solid rgba(255,255,255,0.12); font-size:0.82rem; }}
-    .deck-bar a {{ color:#e8c7aa; text-decoration:none; font-weight:600; }}
-    .controls {{ display:flex; flex-wrap:wrap; gap:0.4rem; align-items:center; }}
-    .controls button {{ background:var(--espresso); color:var(--cream); border:1px solid rgba(255,255,255,0.2); border-radius:6px; padding:0.35rem 0.7rem; cursor:pointer; font-size:0.8rem; }}
-    .controls button:hover {{ border-color:#e8c7aa; background:#3a2d27; }}
-    .stage-wrap {{ max-width:1180px; margin:1.3rem auto; padding:0 1rem 2rem; }}
-    .slide {{ display:none; background:linear-gradient(155deg,#fffdf9 0%,#faf6f0 60%,#f3eadc 100%); border:1px solid var(--border); border-radius:14px; padding:2.1rem 2.3rem 1.5rem; min-height:610px; flex-direction:column; box-shadow:0 18px 46px rgba(44,34,30,0.12); }}
-    .slide.active {{ display:flex; }}
-    .slide-meta {{ display:flex; justify-content:space-between; align-items:center; gap:1rem; font-size:0.76rem; text-transform:uppercase; letter-spacing:0.08em; color:var(--accent); font-weight:700; margin-bottom:0.7rem; }}
-    .counter {{ color:var(--muted); font-family:ui-monospace,monospace; }}
-    .slide-title {{ font-family:Georgia,"Iowan Old Style",serif; font-size:clamp(1.5rem,2.7vw,2.2rem); margin:0 0 0.4rem; line-height:1.2; color:var(--espresso); }}
-    .slide-sub {{ color:var(--muted); font-size:1rem; margin:0 0 1.2rem; max-width:85ch; }}
-    .slide-grid {{ display:grid; grid-template-columns:1.05fr 1.15fr; gap:1.5rem; align-items:center; flex:1; }}
-    @media (max-width:860px) {{ .slide-grid {{ grid-template-columns:1fr; }} }}
-    .slide-text ul {{ margin:0; padding-left:1.2rem; display:flex; flex-direction:column; gap:0.75rem; font-size:0.98rem; line-height:1.55; color:var(--ink); }}
-    .slide-footer {{ display:flex; justify-content:space-between; gap:1rem; margin-top:1.2rem; padding-top:0.7rem; border-top:1px solid var(--border); font-size:0.74rem; color:var(--muted); font-family:ui-monospace,monospace; }}
-    .speaker-notes {{ display:none; margin-top:0.9rem; padding:0.85rem 1rem; background:var(--sand); border-left:3px solid var(--accent); border-radius:6px; font-size:0.88rem; color:var(--ink); line-height:1.5; }}
-    body.show-notes .speaker-notes {{ display:block; }}
-    .grid-drawer {{ display:none; max-width:1180px; margin:0 auto 1.2rem; padding:0 1rem; grid-template-columns:repeat(auto-fit,minmax(210px,1fr)); gap:0.5rem; }}
-    body.show-grid .grid-drawer {{ display:grid; }}
-    .grid-thumb {{ text-align:left; background:var(--paper); color:var(--ink); border:1px solid var(--border); border-radius:8px; padding:0.65rem 0.8rem; cursor:pointer; font-size:0.8rem; }}
-    .grid-thumb span {{ color:var(--accent); font-weight:700; }}
-    .progress {{ height:4px; background:#3b2e28; width:100%; }}
-    .progress-fill {{ height:100%; background:var(--accent); width:0%; transition:width 0.2s ease; }}
-    @media print {{
-      @page {{ size: 13.333in 7.5in; margin: 0; }}
-      body {{ background:#faf6f0; color:#261e1a; }}
-      .deck-bar, .grid-drawer, .progress {{ display:none !important; }}
-      .stage-wrap {{ max-width:none; margin:0; padding:0; }}
-      .slide {{ display:flex !important; page-break-after:always; break-after:page; border-radius:0; height:7.5in; min-height:7.5in; max-height:7.5in; padding:1.45rem 2.1rem 1.05rem; overflow:hidden; box-shadow:none; border:none; }}
-      .slide:last-child {{ page-break-after:auto; break-after:auto; }}
-      .speaker-notes {{ display:block !important; font-size:0.8rem; padding:0.55rem 0.85rem; margin-top:0.55rem; }}
-    }}
-  </style>
-</head>
-<body class="show-notes">
-  <header class="deck-bar">
-    <div><a href="../decks.html">&larr; All Conference Decks</a> · <strong>{esc(deck['code'])}</strong> · {esc(deck['title'])}</div>
-    <div class="controls">
-      <button id="prevBtn">&larr; Prev</button>
-      <span id="posLabel" style="font-family:ui-monospace,monospace;font-size:0.8rem;">1 / {deck['slide_count']}</span>
-      <button id="nextBtn">Next &rarr;</button>
-      <button id="notesBtn">Notes (N)</button>
-      <button id="gridBtn">Grid (G)</button>
-      <button id="printBtn">Export PDF (P)</button>
-    </div>
-  </header>
-  <div class="progress"><div class="progress-fill" id="progFill"></div></div>
-  <div class="grid-drawer" id="gridDrawer">{"".join(grid_cards)}</div>
-  <main class="stage-wrap">{"".join(slide_blocks)}</main>
-  <script>
-    const slides = Array.from(document.querySelectorAll('.slide'));
-    let cur = 0;
-    function show(i) {{
-      cur = Math.max(0, Math.min(slides.length - 1, i));
-      slides.forEach((s, idx) => s.classList.toggle('active', idx === cur));
-      document.getElementById('posLabel').textContent = `${{cur + 1}} / ${{slides.length}}`;
-      document.getElementById('progFill').style.width = `${{((cur + 1) / slides.length) * 100}}%`;
-    }}
-    document.getElementById('prevBtn').onclick = () => show(cur - 1);
-    document.getElementById('nextBtn').onclick = () => show(cur + 1);
-    document.getElementById('notesBtn').onclick = () => document.body.classList.toggle('show-notes');
-    document.getElementById('gridBtn').onclick = () => document.body.classList.toggle('show-grid');
-    document.getElementById('printBtn').onclick = () => window.print();
-    document.querySelectorAll('.grid-thumb').forEach(b => {{
-      b.onclick = () => {{ show(Number(b.dataset.jump)); document.body.classList.remove('show-grid'); }};
-    }});
-    document.addEventListener('keydown', e => {{
-      if (e.key === 'ArrowRight' || e.key === ' ') {{ e.preventDefault(); show(cur + 1); }}
-      else if (e.key === 'ArrowLeft') {{ e.preventDefault(); show(cur - 1); }}
-      else if (e.key.toLowerCase() === 'n') {{ document.body.classList.toggle('show-notes'); }}
-      else if (e.key.toLowerCase() === 'g') {{ document.body.classList.toggle('show-grid'); }}
-      else if (e.key.toLowerCase() === 'f') {{ document.documentElement.requestFullscreen?.(); }}
-      else if (e.key.toLowerCase() === 'p') {{ window.print(); }}
-    }});
-    show(0);
-  </script>
-</body>
-</html>
-"""
+    return build_presenter(deck, limit_counts, labs)
 
 
 def build_prototypes_page(
