@@ -134,7 +134,7 @@ def main() -> int:
         for e in errors:
             print(f"E2E ERROR: {e}", file=sys.stderr)
         return 1
-    print(f"e2e_studio_knowledge: {len(ROUTES)} Studio workspaces verified at desktop+mobile + 6 SVG simulators, URL presets, Bezier Constellation ({svg_paths} paths), Editorial/Deep Survey/709-packet search (0 errors)")
+    print(f"e2e_studio_knowledge: {len(ROUTES)} Studio workspaces verified at desktop+mobile + 6 SVG simulators, URL presets, Bezier Constellation ({svg_paths} paths), Editorial/Deep Survey/course-packet search (0 errors)")
     return 0
 
 

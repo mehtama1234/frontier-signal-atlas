@@ -25,6 +25,7 @@ from iso25d_illustrations import (
     svg_limit_distribution_chart,
 )
 from signal_cli import compute_trend_status
+from course_counts import harvest_note_html
 
 ROOT = Path(__file__).resolve().parents[1]
 # The chart's own row names ("Information Wall", ...), as the earlier chart printed them.
@@ -249,12 +250,13 @@ def build_index(taxonomy: dict, trends: dict[str, dict], graph: dict, bets: list
 <div class="hs-counts">
   <dl class="hk-counts" aria-label="The atlas in counts">
     <div><dt>Themes &amp; 3-lens trends</dt><dd><b class="hk-fig">{len(taxonomy['themes'])} / {len(trends)}</b></dd></div>
-    <div><dt>Course repos &amp; packets</dt><dd><b class="hk-fig">{graph['repo_count']} / {graph['total_packets']}</b> <span class="hk-pill">Measured</span></dd></div>
+    <div><dt>Course repos &amp; packets</dt><dd><b class="hk-fig">{graph['repo_count']} / {graph['total_packets']}</b></dd></div>
     <div><dt>Zero-GPU interactive labs</dt><dd><b class="hk-fig">{len(LAB_META)}</b></dd></div>
     <div><dt>Collision bet memos</dt><dd><b class="hk-fig">{len(bets)}</b></dd></div>
     <div><dt>Pinned ledger signals</dt><dd><b class="hk-fig">{len(signals)}</b></dd></div>
   </dl>
   <p class="hs-note"><span class="hk-pill">Measured</span> Counted from this repo's files when the page was built.</p>
+  <p class="hs-note">{harvest_note_html(graph)}</p>
 </div>"""
 
     filter_pills = ['<button class="pill active" data-limit="all">All limits</button>'] + [
@@ -777,7 +779,8 @@ def build_digest(
 def build_course_bridge(graph: dict) -> str:
     hero = f"""<p class="eyebrow">Cross-Repo Knowledge Graph</p>
 <h1>{graph['repo_count']}-Repository First-Principles Portal</h1>
-<p class="lede">{graph['total_packets']} validated Why-Ladder &amp; MML packets harvested across {graph['repo_count']} course repositories, unified by the 6 fundamental limits.</p>"""
+<p class="lede">{graph['total_packets']} validated Why-Ladder &amp; MML packets harvested across {graph['repo_count']} course repositories, unified by the 6 fundamental limits.</p>
+<p class="hs-note">{harvest_note_html(graph)}</p>"""
     repo_cards = "".join(
         f'<div class="card"><h3><a href="{esc(r["repo_url"])}" target="_blank" rel="noopener">{esc(r["repo"])}</a></h3><p><strong>{r["packets_harvested"]}</strong> first-principles packets indexed · <a href="https://mehtama1234.github.io/{esc(r["repo"])}/" target="_blank" rel="noopener">Live Signal Desk &rarr;</a></p></div>'
         for r in graph["repos"]

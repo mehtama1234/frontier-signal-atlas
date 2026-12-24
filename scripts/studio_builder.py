@@ -4,6 +4,8 @@ from __future__ import annotations
 
 import json
 
+from course_counts import harvest_note_html
+
 
 def build_studio_page(taxonomy: dict, trends: dict[str, dict], graph: dict, shell_fn) -> str:
     theme_titles = {t["id"]: t["title"] for t in taxonomy["themes"]}
@@ -49,7 +51,8 @@ def build_studio_page(taxonomy: dict, trends: dict[str, dict], graph: dict, shel
 
     hero = f"""<p class="eyebrow">Active Learning · Zero-CDN Local-First Studio</p>
 <h1>Transfer-Puzzle Dojo &amp; Meaning-Review Studio</h1>
-<p class="lede">Practice blind transfer puzzles across all <strong>{len(trend_items)} frontier trends</strong>, record human Meaning Review decisions (<code>Accept / Revise / Reject</code>), track recall-first revisits, and search all <strong>{len(course_items)} course packets</strong> across <strong>{graph['repo_count']} repositories</strong>.</p>"""
+<p class="lede">Practice blind transfer puzzles across all <strong>{len(trend_items)} frontier trends</strong>, record human Meaning Review decisions (<code>Accept / Revise / Reject</code>), track recall-first revisits, and search all <strong>{len(course_items)} course packets</strong> across <strong>{graph['repo_count']} repositories</strong>.</p>
+<p class="hs-note">{harvest_note_html(graph)}</p>"""
 
     main = f"""<style>
 .st-tabs {{ display:flex; gap:0.5rem; flex-wrap:wrap; margin-bottom:1.1rem; }}
@@ -78,7 +81,7 @@ def build_studio_page(taxonomy: dict, trends: dict[str, dict], graph: dict, shel
   <button class="st-tab active" data-tab="dojo" type="button">1. Transfer-Puzzle Dojo ({len(trend_items)})</button>
   <button class="st-tab" data-tab="review" type="button">2. Meaning-Review Workbench</button>
   <button class="st-tab" data-tab="revisit" type="button">3. Recall-First Revisit Queue</button>
-  <button class="st-tab" data-tab="explorer" type="button">4. 27-Course Explorer ({len(course_items)})</button>
+  <button class="st-tab" data-tab="explorer" type="button">4. Course Explorer ({len(course_items)})</button>
 </div>
 
 <section id="pane-dojo">
@@ -306,7 +309,7 @@ def build_studio_page(taxonomy: dict, trends: dict[str, dict], graph: dict, shel
     ul.innerHTML = due.map(t => `<li><strong>${{esc(t.title)}}</strong> (<code>${{esc(t.limit)}}</code> · ${{esc(state.grades[t.slug])}}) — <a href="trends/${{esc(t.slug)}}.html">Open Brief</a></li>`).join('');
   }}
 
-  // 4. 27-Course Explorer
+  // 4. Course Explorer
   function renderExplorer() {{
     const q = document.getElementById('expQuery').value.trim().toLowerCase();
     const lim = document.getElementById('expLimit').value;

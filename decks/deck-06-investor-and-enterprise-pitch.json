@@ -18,10 +18,10 @@
       "layout": "title",
       "kicker": "Investor & Enterprise Product Pitch · DECK-06 · 12 Slides",
       "title": "Frontier Signal Atlas: The First-Principles Operating Layer for Reliable AI",
-      "subtitle": "Turning 94 Frontier Trends, 31 Courses & 5 Runnable Verification Engines Into an Enterprise Governance Platform",
+      "subtitle": "Turning 94 Frontier Trends, 5 Courses (Measured; latest harvest: 5 of about 35 course repos) & 5 Runnable Verification Engines Into an Enterprise Governance Platform",
       "bullets": [
         "Plain-English intelligence + live verification software for teams deploying AI in production",
-        "94 evidence-pinned trends, 31 courses, 9 whitepapers & 7/7 passing Python prototypes",
+        "94 evidence-pinned trends, 5 courses (Measured; latest harvest: 5 of about 35 course repos), 9 whitepapers & 7/7 passing Python prototypes",
         "Every claim pinned to SHA-256 local sources and gated by human Meaning Review",
         "Open community edition at the top of the funnel; enterprise workspaces and APIs for monetization"
       ],
@@ -175,7 +175,7 @@
         "SHA-256 Provenance Graph: Every claim links back to inspected primary files and repeatable Python checks",
         "Human Meaning-Review Ledger: Public Accept / Revise / Reject history builds institutional credibility",
         "Zero-Jargon Editorial Brand: Plain-language Coffee & Cream briefs accessible to boards and engineers alike",
-        "Cross-Field Synthesis: Connects 31 university courses to 94 live trends and runnable verification engines"
+        "Cross-Field Synthesis: Connects 5 university courses (Measured; latest harvest: 5 of about 35 course repos) to 94 live trends and runnable verification engines"
       ],
       "visual": {
         "kind": "iso25d_limit",
