@@ -14,4 +14,5 @@ All posts below were mined via `engine/mine_linkedin_scrapecreators.py`, normali
 | **Partha Ranganathan & AI for Systems** | `ai-for-systems-unified-concepts-research` | 124 (30 in Nov–Dec 2026) | 168 | 213 | 81 | **Built & Live** (8 labs, 18-slide deck, 32-subtheme atlas) |
 | **Sebastian Raschka & RLVR/AutoFA** | `llm-architecture-and-reasoning-concepts-research` | 58 (39 Raschka + 19 RLVR/AutoFA) | 49 | 58 | 19 | **Built & Live** (8 labs, 16-slide deck, 24 kits, 3 plates) |
 | **Song Han / MIT HAN Lab (Efficient AI)** | `mit-65940-efficient-ai-concepts-research` | 76 (49 in Jun–Dec 2026) | 69 | 85 | 44 | **Live & Upgraded** (12/12 labs + 20-subtheme 2026 SOTA atlas) |
+| **Agentic Engineering & Harness Verification** | `agentic-engineering-and-harness-verification-concepts-research` | 90 (29 in Sep–Dec 2026) | 66 | 109 | 39 | **Built & Live** (8 labs, 16-slide deck, 24 kits, 3 plates) |
 | **Chip Huyen (AI Engineering & Eval)** | `sources/linkedin-harvests/chip-huyen/` | 2 | 2 | 4 | 0 | Pending broader query |
