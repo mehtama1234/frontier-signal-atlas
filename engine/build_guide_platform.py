@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """Canonical 6-Page Platform Drawing-Set Builder (house style).
 
-Generates `site/s2s/` (Sheet 00 Model, Sheet 01 How it works, Sheet 02 Evidence Register,
+Generates `site/guide/` (Sheet 00 Model, Sheet 01 How it works, Sheet 02 Evidence Register,
 Sheet 03 Review Queue, Sheet 04 Executive Deck, Sheet 05 Test & Falsifiers, plus 404.html)
 for ANY Signal-Desk OS course platform repository.
 
@@ -10,7 +10,7 @@ into the target's `site/house-kit/` (and the Inter Tight / JetBrains Mono OFL fo
 `site/house-site/fonts/`) by `house_pages.copy_house_assets`: warm archival paper, espresso, rust
 focus, zero external CDN requests, 2.5D isometric architectural scale model SVG. The drawing set
 never copies other sites' token or word files into the target repository, and removes the files
-older engine versions left in `site/s2s/kit/` and `site/s2s/fonts/`.
+older engine versions left in `site/guide/kit/` and `site/guide/fonts/`.
 
 Honesty discipline:
 - Every count, SHA-256 hash, paper finding, lab metric, and kill criterion is read directly
@@ -51,8 +51,8 @@ LIMITS = [
     ("incentive_or_proxy_gap", PLAIN_LIMIT_LABELS["incentive_or_proxy_gap"]),
 ]
 
-# Files that older engine versions wrote into site/s2s/; removed on every run so they do not linger.
-LEGACY_KIT_FILES = ["s2s-tokens.css", "s2s-tokens.json", "s2s-platform.css", "s2s-platform.js"]
+# Files that older engine versions wrote into site/guide/; removed on every run so they do not linger.
+LEGACY_KIT_FILES = ["guide-tokens.css", "guide-tokens.json", "guide-platform.css", "guide-platform.js"]
 LEGACY_FONT_FILES = [
     "OFL-Fraunces.txt", "OFL-InterTight.txt", "OFL-JetBrainsMono.txt",
     "fraunces-latin-400-italic.woff2", "fraunces-latin-400-normal.woff2",
@@ -1434,7 +1434,7 @@ def render_whitepaper(data: dict) -> str:
 
 
 def render_topics(data: dict) -> str:
-    """Zero-assumed-knowledge Topic Guides page (`site/s2s/topics.html`) with embedded real-data SVG charts."""
+    """Zero-assumed-knowledge Topic Guides page (`site/guide/topics.html`) with embedded real-data SVG charts."""
     bp = _bespoke_for(data)
     guides = BESPOKE_TOPIC_GUIDES.get(data["repo"]) or []
 
@@ -2061,11 +2061,11 @@ def build_signed_mission_handoff(target: Path, data: dict) -> dict:
     }
 
 
-def build_s2s_platform(target: Path) -> dict:
+def build_guide_platform(target: Path) -> dict:
     data = load_repo_data(target)
     mission = build_signed_mission_handoff(target, data)
     data["mission_handoff"] = mission
-    out_dir = target / "site" / "s2s"
+    out_dir = target / "site" / "guide"
     fonts_out = out_dir / "fonts"
     kit_out = out_dir / "kit"
     kit_out.mkdir(parents=True, exist_ok=True)
@@ -2140,10 +2140,8 @@ def build_s2s_platform(target: Path) -> dict:
 def main() -> int:
     ap = argparse.ArgumentParser(description="Build the 6-page drawing set for a Signal-Desk course platform repo.")
     ap.add_argument("--target", required=True, help="Target repository directory")
-    # Older caller workflows still pass the former assets flag; accept it and ignore it (the house kit is used).
-    ap.add_argument("--" + "s2s-assets", dest="legacy_assets", default=None, help=argparse.SUPPRESS)
     args = ap.parse_args()
-    res = build_s2s_platform(Path(args.target).resolve())
+    res = build_guide_platform(Path(args.target).resolve())
     print(json.dumps(res, indent=2))
     return 0
 

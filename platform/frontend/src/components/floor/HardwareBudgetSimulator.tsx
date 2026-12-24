@@ -36,8 +36,8 @@ export function HardwareBudgetSimulator({ state, onChange }: HardwareBudgetSimul
   );
 
   return (
-    <section className="s2s-sheet panel" data-testid="s2s-sheet-03" style={{ marginTop: "18px" }}>
-      <div className="s2s-sheet-head">
+    <section className="guide-sheet panel" data-testid="guide-sheet-03" style={{ marginTop: "18px" }}>
+      <div className="guide-sheet-head">
         <div>
           <div className="eyebrow" style={{ color: "var(--teal)" }}>
             Sheet 02 · Interactive Roofline &amp; Hardware Budget Simulator (Zero-GPU Physics Kernel)
@@ -113,7 +113,7 @@ export function HardwareBudgetSimulator({ state, onChange }: HardwareBudgetSimul
       </div>
 
       <div
-        data-testid="s2s-sim-readout"
+        data-testid="guide-sim-readout"
         style={{ display: "grid", gridTemplateColumns: "repeat(auto-fit, minmax(170px, 1fr))", gap: "10px" }}
       >
         <div className="why-rung-card" style={{ cursor: "default" }}>
@@ -140,7 +140,7 @@ export function HardwareBudgetSimulator({ state, onChange }: HardwareBudgetSimul
         </div>
       </div>
 
-      <div className="s2s-title-block">
+      <div className="guide-title-block">
         <span>FIG. 3 — Zero-GPU roofline budget calculator wired directly to RooflineOS Mission Control via ?handoff_b64=.</span>
         <span className="mono">FSA-002 HARDWARE SIMULATOR · DRAFT · REV A</span>
       </div>

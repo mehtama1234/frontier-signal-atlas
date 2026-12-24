@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """Drawing-set pages for the Signal Desk site.
 
-Builds site/s2s/ from the repo's own data: a 2.5D scale model of the review pipeline, how it works,
+Builds site/guide/ from the repo's own data: a 2.5D scale model of the review pipeline, how it works,
 an evidence register (every number with its file and line), the meaning-review queue, a five-slide deck,
 five test tasks and a 404. Static parts (drawing kit, styles, behaviour, fonts) live in design/drawing-set/ and
 are copied as they are. Every number on the pages is computed here at build time; where the repo holds
@@ -20,7 +20,7 @@ from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[1]
 SRC = ROOT / "design" / "drawing-set"
-OUT = ROOT / "site" / "s2s"
+OUT = ROOT / "site" / "guide"
 TAG = "prototype · v2"
 NAV = [("index.html", "Model"), ("how.html", "How it works"), ("evidence.html", "Evidence"),
        ("app.html", "Review queue"), ("deck.html", "Deck"), ("test.html", "Test")]

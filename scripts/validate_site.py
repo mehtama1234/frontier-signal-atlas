@@ -29,7 +29,7 @@ def main() -> int:
         SITE / "studio.html",
         SITE / "os" / "index.html",
         SITE / "os" / "fleet-catalog.json",
-        *[SITE / "s2s" / f for f in ("index.html", "how.html", "evidence.html", "app.html", "deck.html", "test.html", "404.html", "kit/data.js", "kit/trends.js")],
+        *[SITE / "guide" / f for f in ("index.html", "how.html", "evidence.html", "app.html", "deck.html", "test.html", "404.html", "kit/data.js", "kit/trends.js")],
         *[SITE / "trends" / f"{s}.html" for s in expected_slugs],
     ]
     errors: list[str] = []

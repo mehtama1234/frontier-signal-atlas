@@ -206,7 +206,7 @@ export function App() {
             </button>
           </div>
 
-          <a href="../s2s/index.html" className="sd-os-pill" style={{ textDecoration: "none" }}>
+          <a href="../guide/index.html" className="sd-os-pill" style={{ textDecoration: "none" }}>
             Drawing Set
           </a>
           <a href="../index.html" className="sd-os-pill" style={{ textDecoration: "none" }}>

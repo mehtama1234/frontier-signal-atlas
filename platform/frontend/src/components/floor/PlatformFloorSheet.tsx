@@ -25,8 +25,8 @@ export function PlatformFloorSheet({ data, onExportSpecJson }: PlatformFloorShee
   const activeStation = stations.find((s) => s.id === selectedStationId) || stations[5];
 
   return (
-    <section className="s2s-sheet panel" data-testid="s2s-sheet-00">
-      <div className="s2s-sheet-head">
+    <section className="guide-sheet panel" data-testid="guide-sheet-00">
+      <div className="guide-sheet-head">
         <div>
           <div className="eyebrow" style={{ color: "var(--teal)" }}>
             Sheet 00 · Full Platform Map (From Research Files to Computer Chips)
@@ -39,11 +39,11 @@ export function PlatformFloorSheet({ data, onExportSpecJson }: PlatformFloorShee
             Track 44 course repositories across 4 workspaces and 20 research areas. Inspect 5 computer chip families, 145 laptop-ready labs (Zero-GPU), chip memory-wire speed limits (Roofline), and file fingerprint (SHA-256) disproof tests.
           </p>
         </div>
-        <div className="s2s-controls">
-          <div role="group" aria-label="Show counts as" className="s2s-seg">
+        <div className="guide-controls">
+          <div role="group" aria-label="Show counts as" className="guide-seg">
             <button
               type="button"
-              data-testid="s2s-count-mode-repo"
+              data-testid="guide-count-mode-repo"
               aria-pressed={countMode === "data"}
               className={countMode === "data" ? "active" : ""}
               onClick={() => setCountMode("data")}
@@ -52,7 +52,7 @@ export function PlatformFloorSheet({ data, onExportSpecJson }: PlatformFloorShee
             </button>
             <button
               type="button"
-              data-testid="s2s-count-mode-docs"
+              data-testid="guide-count-mode-docs"
               aria-pressed={countMode === "docs"}
               className={countMode === "docs" ? "active" : ""}
               onClick={() => setCountMode("docs")}
@@ -62,7 +62,7 @@ export function PlatformFloorSheet({ data, onExportSpecJson }: PlatformFloorShee
           </div>
           <select
             aria-label="Inspect platform state"
-            data-testid="s2s-state-select"
+            data-testid="guide-state-select"
             className="palette-input"
             style={{ width: "auto", minWidth: "150px", padding: "6px 10px", fontSize: "12px" }}
             value={floorState}
@@ -81,7 +81,7 @@ export function PlatformFloorSheet({ data, onExportSpecJson }: PlatformFloorShee
 
       {/* 4-Plane Platform Breadth Strip */}
       <div
-        data-testid="s2s-four-planes"
+        data-testid="guide-four-planes"
         style={{ display: "grid", gridTemplateColumns: "repeat(auto-fit, minmax(210px, 1fr))", gap: "10px", marginBottom: "14px" }}
       >
         {platformPlanes.map((plane) => (
@@ -106,30 +106,30 @@ export function PlatformFloorSheet({ data, onExportSpecJson }: PlatformFloorShee
       </div>
 
       {/* Desktop 2.5D Isometric Architectural Floor SVG */}
-      <div className="s2s-floor-desk" data-testid="s2s-floor-svg-wrap">
+      <div className="guide-floor-desk" data-testid="guide-floor-svg-wrap">
         <svg
           viewBox="0 0 1030 270"
           role="img"
           aria-label="Visual map of the Signal-Desk Studio and chip speed limit (RooflineOS) platform"
-          className="s2s-floor-svg"
+          className="guide-floor-svg"
         >
           <title>FSA-000 Platform Map — 6 Active Stations and 1 Optional Graphics Chip Station</title>
           <defs>
-            <marker id="s2s-arr" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto">
+            <marker id="guide-arr" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto">
               <path d="M 0 1 L 10 5 L 0 9 z" fill="currentColor" />
             </marker>
           </defs>
 
-          <line x1="20" y1="226" x2="1010" y2="226" className="s2s-grid-line" />
-          <line x1="20" y1="54" x2="1010" y2="54" className="s2s-grid-line" strokeDasharray="4 6" />
+          <line x1="20" y1="226" x2="1010" y2="226" className="guide-grid-line" />
+          <line x1="20" y1="54" x2="1010" y2="54" className="guide-grid-line" strokeDasharray="4 6" />
 
           <path
             d="M 654 205 C 654 246, 794 246, 794 205"
             fill="none"
-            className="s2s-return-arc"
-            markerEnd="url(#s2s-arr)"
+            className="guide-return-arc"
+            markerEnd="url(#guide-arr)"
           />
-          <text x="724" y="254" textAnchor="middle" className="s2s-sub-txt">
+          <text x="724" y="254" textAnchor="middle" className="guide-sub-txt">
             Tamper-proof draft link (?drift_b64=)
           </text>
 
@@ -138,10 +138,10 @@ export function PlatformFloorSheet({ data, onExportSpecJson }: PlatformFloorShee
             const topPts = `${st.x + 14},${st.y - 24} ${st.x + 126},${st.y - 24} ${st.x + 112},${st.y} ${st.x},${st.y}`;
             const rightPts = `${st.x + 112},${st.y} ${st.x + 126},${st.y - 24} ${st.x + 126},${st.y + 52} ${st.x + 112},${st.y + 76}`;
             const cls = st.isGhost
-              ? "s2s-station ghost"
+              ? "guide-station ghost"
               : st.isGate || (floorState === "blocked" && st.id === "roofline") || (floorState === "rollback" && st.id === "fleet")
-                ? "s2s-station gate"
-                : "s2s-station";
+                ? "guide-station gate"
+                : "guide-station";
             return (
               <g
                 key={st.id}
@@ -149,7 +149,7 @@ export function PlatformFloorSheet({ data, onExportSpecJson }: PlatformFloorShee
                 tabIndex={0}
                 role="button"
                 aria-label={`Station ${st.num}: ${st.name}`}
-                data-testid={`s2s-station-${st.id}`}
+                data-testid={`guide-station-${st.id}`}
                 onClick={() => setSelectedStationId(st.id)}
                 onKeyDown={(e) => {
                   if (e.key === "Enter" || e.key === " ") {
@@ -158,16 +158,16 @@ export function PlatformFloorSheet({ data, onExportSpecJson }: PlatformFloorShee
                   }
                 }}
               >
-                <polygon points={topPts} className="s2s-face-top" />
-                <polygon points={rightPts} className="s2s-face-right" />
-                <rect x={st.x} y={st.y} width="112" height="76" rx="2" className="s2s-face-front" />
-                <text x={st.x + 10} y={st.y + 19} className="s2s-num-txt">
+                <polygon points={topPts} className="guide-face-top" />
+                <polygon points={rightPts} className="guide-face-right" />
+                <rect x={st.x} y={st.y} width="112" height="76" rx="2" className="guide-face-front" />
+                <text x={st.x + 10} y={st.y + 19} className="guide-num-txt">
                   {st.num}
                 </text>
-                <text x={st.x + 10} y={st.y + 39} className="s2s-name-txt">
+                <text x={st.x + 10} y={st.y + 39} className="guide-name-txt">
                   {st.short}
                 </text>
-                <text x={st.x + 10} y={st.y + 58} className="s2s-sub-txt">
+                <text x={st.x + 10} y={st.y + 58} className="guide-sub-txt">
                   {floorState === "empty"
                     ? "0 queued"
                     : (countMode === "data" ? st.dataCount : st.docsCount).slice(0, 17)}
@@ -178,8 +178,8 @@ export function PlatformFloorSheet({ data, onExportSpecJson }: PlatformFloorShee
                     y1={st.y + 26}
                     x2={st.x + 140}
                     y2={st.y + 26}
-                    className="s2s-flow-arrow"
-                    markerEnd="url(#s2s-arr)"
+                    className="guide-flow-arrow"
+                    markerEnd="url(#guide-arr)"
                   />
                 )}
               </g>
@@ -189,16 +189,16 @@ export function PlatformFloorSheet({ data, onExportSpecJson }: PlatformFloorShee
       </div>
 
       {/* Mobile DETAIL A 2:1 Cropped Callout List */}
-      <div className="s2s-floor-mobile" data-testid="s2s-floor-mobile">
+      <div className="guide-floor-mobile" data-testid="guide-floor-mobile">
         <p className="eyebrow" style={{ color: "var(--teal)", margin: "0 0 8px" }}>
           DETAIL A · Platform Stations &amp; Human Approval Gate
         </p>
-        <ol className="s2s-crop-key">
+        <ol className="guide-crop-key">
           {stations.map((st) => (
             <li key={st.id}>
               <button
                 type="button"
-                className={`s2s-mobile-station ${st.id === activeStation.id ? "active" : ""} ${st.isGate ? "gate" : ""} ${st.isGhost ? "ghost" : ""}`}
+                className={`guide-mobile-station ${st.id === activeStation.id ? "active" : ""} ${st.isGate ? "gate" : ""} ${st.isGhost ? "ghost" : ""}`}
                 onClick={() => setSelectedStationId(st.id)}
               >
                 <span className="journey-num">{st.num}</span>
@@ -212,7 +212,7 @@ export function PlatformFloorSheet({ data, onExportSpecJson }: PlatformFloorShee
       </div>
 
       {/* Active Station Deep Inspector */}
-      <div className="s2s-station-detail" data-testid="s2s-station-detail">
+      <div className="guide-station-detail" data-testid="guide-station-detail">
         <div style={{ display: "flex", flexWrap: "wrap", justifyContent: "space-between", alignItems: "flex-start", gap: "10px" }}>
           <div>
             <div className="eyebrow" style={{ color: activeStation.isGate ? "#ef8a57" : "var(--teal)" }}>
@@ -241,7 +241,7 @@ export function PlatformFloorSheet({ data, onExportSpecJson }: PlatformFloorShee
         </div>
       </div>
 
-      <div className="s2s-title-block">
+      <div className="guide-title-block">
         <span>FIG. 1 — Full Signal-Desk Studio and chip speed limit (RooflineOS) pipeline. Rust: Human Approval Gate. Dashed: Optional external graphics chip step.</span>
         <span className="mono">FSA-000 PLATFORM MAP · DRAFT WAITING FOR HUMAN APPROVAL</span>
       </div>
