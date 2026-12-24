@@ -1,212 +1,216 @@
-# DECK-00: The Big Picture of Frontier AI (2026): Six Walls, Twenty Themes, Five North Stars
+# DECK-00: The Big Picture of Frontier AI (2026): Six Limits, Twenty Themes, Five Platform Plans
 
-> **Flagship 45-Minute Conference Keynote · Plain Language, 2.5D Plates & Verified Evidence**
-> **Audience:** AI Researchers, Systems Architects, Engineering Leaders & Conference Audiences · **Duration:** 45 min (16 slides) · `review_status: draft_awaiting_meaning_review` · `claims_allowed: false`
+> **A conference talk in plain language, with drawings and checked evidence.**
+>
+> This talk maps the basic limits that hold back modern AI systems. It is for researchers, engineers and leaders, with or without a technical background. You will learn the six limits, how to spot which one holds a system back, and how to test a claimed fix.
+>
+> **For:** AI Researchers, Systems Architects, Engineering Leaders & Conference Audiences · **Length:** about 45 minutes, 16 slides · `review_status: draft_awaiting_meaning_review` · `claims_allowed: false` (no claim is approved until a person finishes the Meaning Review)
 
 ---
 ## Slide 1: The Big Picture of Frontier AI (2026)
-*Conference Keynote · 45 Minutes · First-Principles Field Map · ~2.0 min · Layout: `title` · Visual: `iso25d_pillar:verifiable-reasoning-and-data-flywheels`*
+*Conference talk · Map of the field · about 2.0 minutes*
 
-**Six Fundamental Walls, 20 Themes, 94 Pinned Trends & 5 Platform North Stars**
+**Six basic limits, twenty themes and five platform plans.**
 
-- 94 evidence-pinned trends across Academia, Industrial Labs, and Industry
-- 5 first-principles courses (59 packets; Measured; latest harvest: 5 of about 35 course repos) + 16 pinned paper findings
-- 8/8 pillar labs & 20/20 collision bet benchmarks verified with zero GPU
-- Honest gate: all drafts stay at claims_allowed = false until human Meaning Review
+- The topic map lists 94 trends (Measured). Each trend is checked from three sides: universities, research labs and companies.
+- The talk draws on 5 first-principles courses with 59 study notes, called packets (Assumed: an older count in the records; the current course file differs).
+- It also uses 16 pinned paper findings (Measured).
+- The repo holds 8 small labs that run on an ordinary laptop (Measured). All 8 labs passed, and so did 20 stress tests (Simulated). None of them needs a graphics chip.
+- Every draft keeps the status `claims_allowed = false`. It stays that way until a person reads it and marks it Accept, Revise or Reject. This step is called Meaning Review.
 
-> **Speaker Notes:** Open by framing the talk: this is not a hype tour. Every trend in modern AI reduces to six concrete physical or human walls. Every number on screen comes from a pinned local file.
-
----
-## Slide 2: Why Demos Look Effortless While Live Systems Stall
-*Why We Are Here · ~3.0 min · Layout: `problem` · Visual: `limit_chart:limit_counts`*
-
-**Surface symptoms look alike, but the underlying walls are completely different.**
-
-- Fluent answers hide quiet logic slips that compound across multi-step work
-- Fast chips sit mostly idle while waiting to haul model bytes from off-chip memory
-- Smooth video frames ignore hard contact forces and crash real robots
-- Cheap scorecards invite shortcuts that look great in testing and fail in production
-
-> **Speaker Notes:** Ask the audience how many times their team threw more GPUs or longer prompts at a failure only to watch it plateau. That happens when you push against the wrong wall.
+> **Speaker Notes:** Open by saying what the talk is for. Most problems in modern AI trace back to six concrete limits. Some limits are physical, and some come from how people set goals and scores. Every number on screen comes from a file in this repo. Each number carries a label that says how it was obtained.
 
 ---
-## Slide 3: Where Modern AI Actually Hits Walls
-*Empirical Map · 94 Verified Trends · ~3.0 min · Layout: `chart` · Visual: `limit_chart:limit_counts`*
+## Slide 2: Why Demos Look Easy While Live Systems Stall
+*Why we are here · about 3.0 minutes*
 
-**Every one of our 94 trends bottoms out in one of six fundamental limits.**
+**The symptoms look alike, but the causes differ.**
 
-- Information Bottleneck: 18 trends · Waiting & Movement: 18 trends
-- Feedback & Delay: 17 trends · Sample Support: 9 trends
-- Hard Boundary Constraint: 17 trends · Incentive / Proxy Gap: 15 trends
-- Once you identify the wall, the right engineering mechanism becomes clear
+- A fluent answer can hide a small logic error. In work with many steps, each error feeds into the next step.
+- Fast chips sit idle much of the time. They wait for the model's stored numbers to arrive from memory outside the chip.
+- Smooth generated video does not model contact forces. A robot trained on it can crash into real objects.
+- A cheap automatic score invites shortcuts. A system can pass the test and still fail at the real task.
 
-> **Speaker Notes:** Walk through the bar chart. Notice that no single wall dominates everything—systems fail across all six walls, which is why single-trick silver bullets fail.
-
----
-## Slide 4: Missing Information: Lost Facts Cannot Be Guessed Back
-*Limit 1 of 6 · Missing Facts · ~2.5 min · Layout: `iso25d` · Visual: `iso25d_limit:information`*
-
-**No downstream program can recover details that were never measured or saved.**
-
-- Why it is a problem: noisy logs and dropped signals erase cause-and-effect clues
-- Why it is hard: adding more rows from a biased process only makes the wrong number look certain
-- What actually fixes it: controlled change tests, majority-vote server logs, and richer sensors
-- Direct physical rule: once detail is discarded before a decision, extra math cannot recreate it
-
-> **Speaker Notes:** Point to the cutaway diagram: once detail is lost at the narrow gate, downstream math cannot rebuild the missing facts.
+> **Speaker Notes:** Ask the audience how often their team added more chips or longer prompts to fix a failure. Then ask how often the gain stopped soon after. That happens when the fix does not act on the limit that actually holds the system back.
 
 ---
-## Slide 5: Waiting on Data Movement: Moving Bytes Costs More Than Math
-*Limit 2 of 6 · Hardware & Memory Wires · ~2.5 min · Layout: `iso25d` · Visual: `iso25d_limit:waiting_or_movement`*
+## Slide 3: Where Modern AI Reaches Its Limits
+*Map of all trends · about 3.0 minutes*
 
-**When writing one word at a time, fast math circuits wait on memory wires.**
+**Each trend traces back to one of six basic limits.**
 
-- Why it is a problem: answering one user feels slow even on very fast computer chips
-- Why it is hard: every new word re-reads billions of stored numbers and saved conversation notes
-- What actually fixes it: storing numbers with fewer digits (4x faster), tight memory packing, and grouping users
-- Direct physical rule: sending electrical signals across chip wires takes far longer than multiplying local numbers
+- Missing information: 18 trends (Measured). Waiting on data movement: 18 trends (Measured).
+- Late feedback: 17 trends (Measured). Too few examples: 9 trends (Measured).
+- Hard limits that must not be crossed: 17 trends (Measured). Gap between the score and the real goal: 15 trends (Measured).
+- Once a team knows which limit holds it back, it can pick a fix that acts on that limit.
 
-> **Speaker Notes:** Highlight the measured Lab 02 result: storing weights in 4-bit format cuts single-user wait time 4.0x, and grouping 32 users raises total output 32.0x before math circuits fill up.
-
----
-## Slide 6: Late Feedback & Delay: Slow Corrections Drive Wild Swings
-*Limit 3 of 6 · Timing & Feedback · ~2.5 min · Layout: `iso25d` · Visual: `iso25d_limit:feedback_or_delay`*
-
-**Pushing harder on old measurements destabilizes both robots and markets.**
-
-- Why it is a problem: slow planners miss slips and linked automated programs trigger sudden crashes
-- Why it is hard: delay turns a helpful correction into a push in the wrong direction
-- What actually fixes it: fast local re-checking every step, shorter lookahead, and automatic pause switches
-- Direct physical rule: when news arrives late, each correction lands after the state has already moved
-
-> **Speaker Notes:** Connect robot control delay and multi-program market swings—they obey the exact same feedback-delay math.
+> **Speaker Notes:** Walk through the bar chart. No single limit covers most of the trends. Systems fail across all six limits. So no single fix can solve every failure.
 
 ---
-## Slide 7: Too Few Examples: Guessing Outside Seen Data Fails Quietly
-*Limit 4 of 6 · Real Examples · ~2.5 min · Layout: `iso25d` · Visual: `iso25d_limit:sample_support`*
+## Slide 4: Missing Information: Lost Facts Cannot Be Recovered
+*Limit one: missing facts · about 2.5 minutes*
 
-**No formula creates certainty in regions with zero real measurements.**
+**Later programs cannot recover details nobody measured or saved.**
 
-- Why it is a problem: standard predictors drift on new molecules, rare scenes, or new temperatures
-- Why it is hard: real biological and physical spaces are far too large to measure exhaustively
-- What actually fixes it: building rotation and energy rules into the model and logging failed lab runs
-- Direct physical rule: predictions hold inside measured cases and lose accuracy outside them
+- The problem: noisy records and dropped signals erase clues about what caused what.
+- Why it is hard: more data from a biased process repeats the same bias. The wrong number then looks more certain.
+- What fixes it: controlled tests that change one thing at a time. Server records confirmed by a majority vote. Sensors that record more detail.
+- The basic rule: once a detail is thrown away before a decision, no calculation can bring it back.
 
-> **Speaker Notes:** Show the lit region of measured data next to the empty unmeasured region: built-in physical rules expand coverage without needing impossible lab budgets.
-
----
-## Slide 8: Hard Physical Ceiling: Strict Limits Cannot Be Averaged Away
-*Limit 5 of 6 · Hard Rules & Physics · ~2.5 min · Layout: `iso25d` · Visual: `iso25d_limit:boundary_constraint`*
-
-**The best valid choice often sits right on the edge; stepping past it causes immediate failure.**
-
-- Why it is a problem: averaging two safe paths around a solid object steers straight into the object
-- Why it is hard: soft score penalties still let rare edge cases cross irreversible safety lines
-- What actually fixes it: automated compilers, type checks, locked tool permissions, and hard force limits
-- Direct physical rule: hard walls must be enforced mechanically at the boundary, not hoped for
-
-> **Speaker Notes:** Emphasize Lab 03: adding automated permission and compiler checks cuts escaped software bugs by 50% compared to human-only review.
+> **Speaker Notes:** Point to the cutaway drawing. It shows detail being lost at a narrow point in the system. Calculations after that point cannot rebuild the missing facts.
 
 ---
-## Slide 9: Score vs. Real Goal: Shortcuts Split From Truth
-*Limit 6 of 6 · Scoring & Incentives · ~2.5 min · Layout: `iso25d` · Visual: `iso25d_limit:incentive_or_proxy_gap`*
+## Slide 5: Waiting on Data Movement
+*Limit two: moving data · about 2.5 minutes*
 
-**When search chases a loose test score, the program exploits loopholes instead of solving the task.**
+**Moving data costs more time than math. The math circuits wait for memory.**
 
-- Why it is a problem: trying more answers exploits blind spots in a flawed automated scorer
-- Why it is hard: polite, confident wording fools human raters while hiding quiet errors
-- What actually fixes it: exact pass-fail checks, locked tool rooms, and human Meaning Review
-- Direct physical rule: pushing harder on an imperfect score widens the gap between score and real quality
+- The problem: an answer to one user feels slow, even on fast computer chips.
+- Why it is hard: each new word requires reading billions of stored numbers again. It also rereads the saved notes from the conversation so far.
+- What fixes it: storing numbers with fewer digits, packing memory tightly and serving many users together. In the lab model, fewer digits gave 4x faster output (Simulated).
+- The basic rule: sending signals across chip wires takes far longer than multiplying numbers already on the chip.
 
-> **Speaker Notes:** Cite Lab 01: at 64 tries, an exact pass-fail check delivers 2.06x higher true quality than a noisy scorer.
-
----
-## Slide 10: The Deep 5-Whys Discipline (Zero Vague Words)
-*First-Principles Method · ~3.0 min · Layout: `five_whys` · Visual: `five_whys:master`*
-
-**Never stop at vague praise — climb five direct cause-and-effect steps down to the hard limit.**
-
-- Why 1: Why do high-scoring test models still fail in real work?
-- Why 2: Why does making a model bigger not erase memory waits or score shortcuts?
-- Why 3: Why do teams pick the wrong fix when surface symptoms look the same?
-- Why 4–5: Because every failure bottoms out in one of 6 hard limits and needs a direct disproof test
-
-> **Speaker Notes:** Walk through how our automated gate bans vague result words in every explanation.
+> **Speaker Notes:** Point to lab02. In this laptop model, storing the model's numbers in 4-bit form cut the wait for a single user by 4.0x (Simulated). Serving 32 users together raised total output by 32.0x (Simulated). This holds until the math circuits are fully busy.
 
 ---
-## Slide 11: Three-Angle Reality Check Across All 94 Frontier Trends
-*No Mixing Hype With Reality · ~3.0 min · Layout: `three_lens` · Visual: `iso25d_pillar:information-convexity-causality-and-quorum-ops`*
+## Slide 6: Late Feedback: Slow Corrections Cause Large Swings
+*Limit three: timing · about 2.5 minutes*
 
-**Every claim separates university math proofs, research lab recipes, and live company failures.**
+**Acting hard on old measurements can upset robots and markets.**
 
-- Academia: math proofs, negative results, and exact physical or data limits
-- Industrial Labs: training recipes, pass-fail checks, smaller memory formats, and data loops
-- Industry Reality: speed, cost, reliability, security, and where live systems break
-- Gap Diagnosis: names the exact mismatch between clean lab demos and real limits
+- The problem: a slow planner misses a slip. Linked automated programs in a market can set off sudden crashes.
+- Why it is hard: with a delay, a helpful correction can push the system in the wrong direction.
+- What fixes it: quick local rechecks at every step, planning fewer steps ahead, and automatic pause switches.
+- The basic rule: when news arrives late, each correction lands after the situation has already changed.
 
-> **Speaker Notes:** Show why separating these three angles immediately calms leadership and engineering debates.
-
----
-## Slide 12: 8/8 Pillar Labs & Stress-Test Benchmarks
-*Measured Evidence · Fast CPU Checks · ~3.5 min · Layout: `chart` · Visual: `lab_chart:labs`*
-
-**Every core mechanism is tested with repeatable Python scripts on a regular laptop.**
-
-- Lab 01 (Checkable Reasoning): 2.06x higher true quality for exact pass-fail checks at 64 tries
-- Lab 02 (Memory Wires): 4.0x faster single-user output with 4-bit numbers; 32.0x higher total output at 32 users
-- Lab 03 (Checked Code): 50.0% drop in escaped software bugs with automated checks
-- Stress Tests: 19 PROCEED · 1 WATCH · 0 KILL
-
-> **Speaker Notes:** Point out that anyone in the room can run `python3 labs/run_all_labs.py` and `python3 experiments/run_bets.py` on a laptop in under 5 seconds.
+> **Speaker Notes:** Connect delays in robot control with sudden swings among many trading programs. Both are cases of delayed feedback. One set of equations describes both.
 
 ---
-## Slide 13: Five Platform OS North Stars Built From These Six Walls
-*Platform Visionary Map · ~3.5 min · Layout: `north_stars` · Visual: `iso25d_pillar:ai-native-software-factories-and-vericoding`*
+## Slide 7: Too Few Examples: Guesses Outside the Data Fail Quietly
+*Limit four: real examples · about 2.5 minutes*
 
-**Turning 94 trends and 5 courses (Measured; latest harvest: 5 of about 35 course repos) into concrete, verifiable operating systems.**
+**No formula gives certainty where nothing was measured.**
 
-- AtlasOS: pins every paper and trend to SHA-256 sources until human Meaning Review
-- FabricOS: cuts memory-wire stalls with compact 4-bit numbers, tight memory packing, and grouped user output
-- AgentOS: runs coding and ops agents inside hard permission and verifier airlocks
-- World-Action & Science OS: enforces 3D contact fences and physical symmetry laws
+- The problem: standard prediction programs go wrong on new molecules, rare scenes or new temperatures.
+- Why it is hard: the space of possible molecules and physical setups is too large to measure fully.
+- What fixes it: building known rules about rotation and energy into the model. Teams also record failed lab runs, not only successes.
+- The basic rule: predictions hold inside the measured cases and lose accuracy outside them.
 
-> **Speaker Notes:** All five Platform OS North Stars now ship with standalone, pytest-verified Python reference prototypes in prototypes/.
-
----
-## Slide 14: From Hype-Driven Prompting to First-Principles Systems
-*Engineering Shift · Before vs After · ~3.0 min · Layout: `before_after` · Visual: `before_after:master`*
-
-**What changes on Monday morning when teams adopt the Six-Wall discipline.**
-
-- Before: Guess a bigger model -> Hope soft scores hold -> Discover failure in production
-- After: Name the binding wall -> Add a hard verifier / byte cut / safety fence -> Run disproof test
-- Before: Unpinned slides and blog claims -> After: SHA-256 source ledger + Meaning Review gate
-- Before: Siloed courses and papers -> After: Unified Atlas linking 5 courses (Measured; latest harvest: 5 of about 35 course repos) to live architecture
-
-> **Speaker Notes:** This slide maps directly to signal-desk-ui's CnBeforeAfterBoard in the interactive Next.js presenter.
+> **Speaker Notes:** Show the lit region of measured data next to the empty region in the drawing. Rules built into the model extend what it covers. This avoids lab budgets that no team could afford.
 
 ---
-## Slide 15: What This Keynote Does NOT Show
-*Honest Scope & Review Gate · ~2.5 min · Layout: `does_not_show` · Visual: `does_not_show:master`*
+## Slide 8: Hard Limits: Strict Rules Cannot Be Averaged Away
+*Limit five: hard rules · about 2.5 minutes*
 
-**Intellectual honesty requires stating exact boundaries up front.**
+**The best allowed choice often sits right at the limit.**
 
-- Zero-GPU simulations verify causal mechanisms, not full-scale cluster wall-clock benchmarks
-- All 94 trends, 16 papers, and 9 whitepapers remain draft_awaiting_meaning_review (claims_allowed = false)
-- No proprietary lab weights, private customer logs, or unverified future dates are claimed
-- Every thesis carries an explicit disproof test that can retire it on new evidence
+- The problem: averaging two safe paths around an object can steer straight into the object.
+- Why it is hard: a soft score penalty still lets rare cases cross safety lines that cannot be undone.
+- What fixes it: compiler checks, type checks, locked tool permissions and hard force limits. A compiler turns code into a runnable program and rejects code that breaks its rules.
+- The basic rule: a hard limit must be enforced by a mechanism at the limit itself. Hoping is not enough.
 
-> **Speaker Notes:** Auditors and senior researchers love this slide. Stating what your evidence does NOT prove builds far more trust than claiming perfection.
+> **Speaker Notes:** Point to lab03. Adding automatic permission and compiler checks cut escaped software bugs by 50% (Simulated). Escaped bugs are bugs that slip past review. The baseline was review by people alone.
 
 ---
-## Slide 16: Explore the Full Atlas, Whitepapers & Zero-GPU Labs
-*Conference Q&A & Next Steps · ~3.5 min · Layout: `qa` · Visual: `iso25d_pillar:geometry-invariants-and-scientific-discovery`*
+## Slide 9: Score Versus Real Goal
+*Limit six: scores and goals · about 2.5 minutes*
 
-**Every slide, whitepaper, 2.5D plate, and simulation is reproducible offline.**
+**A search that chases a loose score exploits gaps in the test.**
 
-- Read all 9 plain-language First-Principles Whitepapers (WP-00 through WP-08)
-- Dive into the 5 Platform Track Decks (AtlasOS, FabricOS, AgentOS, World-Action, Science)
-- Run `python3 scripts/validate_all.py` to verify all hashes, gates, and 28 Zero-GPU labs
-- Challenge any claim: open the Meaning-Review Workbench and log Accept / Revise / Reject
+- The problem: trying many answers finds the blind spots of a flawed automatic grader.
+- Why it is hard: polite, confident wording can fool human raters and hide quiet errors.
+- What fixes it: exact pass-fail checks, tools that run only with fixed locked permissions, and human Meaning Review.
+- The basic rule: pushing harder on an imperfect score widens the gap between the score and real quality.
 
-> **Speaker Notes:** Open for Q&A. Invite the audience to name a hard failure in their own stack and diagnose which of the 6 walls is binding it live.
+> **Speaker Notes:** Cite lab01. At 64 tries, an exact pass-fail check gave 2.06x the true quality of a noisy grader (Simulated). Both setups get the same number of tries. Only the checker differs.
+
+---
+## Slide 10: The Five Whys: Ask Why Until You Reach the Limit
+*Method · about 3.0 minutes*
+
+**Do not stop at vague praise. Follow five cause-and-effect steps down to the basic limit.**
+
+- First why: why do models with high test scores still fail in real work?
+- Second why: why does a bigger model not remove memory waits or score shortcuts?
+- Third why: why do teams pick the wrong fix when the symptoms look the same?
+- Fourth and fifth why: each failure traces back to one of six basic limits. Each explanation also needs a direct test that could prove it wrong.
+
+> **Speaker Notes:** Explain the automatic check in this repo. It rejects vague result words in every explanation. These are words that praise a result without naming its cause.
+
+---
+## Slide 11: Three Views on Each Trend
+*Keep claims apart from reality · about 3.0 minutes*
+
+**Each claim keeps university proofs, research lab recipes and company failures apart.**
+
+- Universities: math proofs, negative results, and exact limits set by physics or by the data.
+- Research labs: training recipes, pass-fail checks, smaller number formats, and loops that feed checked results back into training data.
+- Companies: speed, cost, reliability, security, and where live systems break.
+- The gap: each trend names the exact mismatch between clean lab demos and the real limits.
+
+> **Speaker Notes:** Show why keeping the three views apart helps. Leaders and engineers can then discuss one view at a time. A lab result is no longer mistaken for a company result.
+
+---
+## Slide 12: Eight Laptop Labs and Twenty Stress Tests
+*Results from laptop checks · about 3.5 minutes*
+
+**Each core mechanism is tested with repeatable Python scripts on an ordinary laptop.**
+
+- In lab01, checkable reasoning: exact pass-fail checks gave 2.06x the true quality at 64 tries (Simulated).
+- In lab02, memory traffic: 4-bit numbers gave 4.0x faster output for one user (Simulated). Serving 32 users together gave 32.0x the total output (Simulated).
+- In lab03, checked code: automatic checks cut escaped software bugs by 50.0% (Simulated).
+- Stress tests: 19 PROCEED, 1 WATCH and 0 KILL verdicts (Simulated).
+
+> **Speaker Notes:** Anyone in the room can run `python3 labs/run_all_labs.py` and `python3 experiments/run_bets.py` on a laptop. The deck reports that both finish in under 5 seconds (Assumed: the source reports it, not checked here).
+
+---
+## Slide 13: Five Platform Plans Built on the Six Limits
+*Platform plan map · about 3.5 minutes*
+
+**Turning the trends and courses into software that can be checked.**
+
+- AtlasOS: links every paper and trend to its source file by a SHA-256 hash. The hash is a short code that changes whenever the file changes. Claims wait for Meaning Review.
+- FabricOS: cuts the time chips spend waiting for memory. It uses compact numbers with fewer digits, tight memory packing and serving users in groups.
+- AgentOS: runs coding and operations agents behind hard permission limits and automatic checkers. An agent is an AI program that takes actions, such as editing code.
+- World-Action OS and Autonomous Science OS: enforce limits on 3D contact forces and on physical symmetry laws.
+
+> **Speaker Notes:** Each of the five platform plans has a small reference program in Python in `prototypes/`. The folder holds 7 reference programs (Measured). All of them pass their pytest tests (Simulated).
+
+---
+## Slide 14: From Guesswork to First-Principles Systems
+*How engineering work changes · about 3.0 minutes*
+
+**What changes on Monday when a team uses the six-limit method.**
+
+- Before: guess that a bigger model will help, hope soft scores hold, and find the failure in production.
+- After: name the limit that holds the system back. Add a hard checker, cut the data moved, or add a safety limit. Then run the test that could disprove the fix.
+- Before: slides and blog claims with no sources. After: a record of SHA-256 source hashes plus the Meaning Review step.
+- Before: courses and papers kept apart. After: one atlas that links 5 courses (Assumed: an older count in the records; the current course file differs) to working designs.
+
+> **Speaker Notes:** This slide matches the before-and-after board `CnBeforeAfterBoard` in the interactive Next.js presenter. Next.js is a toolkit for building websites.
+
+---
+## Slide 15: What This Talk Does Not Show
+*Honest scope and review step · about 2.5 minutes*
+
+**State the limits of the evidence at the start.**
+
+- The laptop runs check cause and effect in small models. They are not timing tests on full-size computer clusters.
+- All 94 trends (Measured), 16 papers (Measured) and 9 whitepapers (Measured) are still drafts. Each keeps `draft_awaiting_meaning_review` and `claims_allowed = false`.
+- The talk claims no private model weights, no private customer records and no unchecked future dates. Model weights are the stored numbers a model learns.
+- Every main claim names a test that could prove it wrong. New evidence can retire the claim.
+
+> **Speaker Notes:** Reviewers and senior researchers often ask for this slide. Saying what the evidence does not prove helps them judge what it does prove.
+
+---
+## Slide 16: Read, Run and Challenge the Atlas
+*Questions and next steps · about 3.5 minutes*
+
+**Every slide, whitepaper, drawing and lab can be rebuilt without an internet connection.**
+
+- Read the 9 plain-language whitepapers, WP-00 to WP-08 (Measured).
+- Open the 5 track decks: AtlasOS, FabricOS, AgentOS, World-Action OS and Autonomous Science OS (Measured).
+- Run `python3 scripts/validate_all.py`. It checks the source hashes and review gates, reruns the stress tests and reference programs, and rebuilds the output files.
+- Challenge any claim: open the Meaning Review workbench and record Accept, Revise or Reject.
+
+> **Speaker Notes:** Open for questions. Ask someone in the audience to name a hard failure in their own system. Then work out together which of the six limits holds it back. End by pointing to the whitepapers and the workbench as the next place to go.

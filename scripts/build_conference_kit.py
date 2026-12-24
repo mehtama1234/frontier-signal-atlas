@@ -1302,6 +1302,32 @@ def build_whitepapers_index(
     return "\n".join(lines)
 
 
+# Plain words for the five platform plans on the keynote deck. Same facts as NORTH_STAR_PLAIN_REWRITES,
+# which the whitepapers keep; these say what each plan does without figures of speech.
+NORTH_STAR_DECK_WORDS: dict[str, tuple[str, str]] = {
+    "atlas-os": (
+        "AtlasOS: research records tied to their sources",
+        "It records the exact file fingerprint (SHA-256) of every paper, course proof and failure report it uses. It holds every claim back until a person checks what it means. This stops unchecked summaries and score tricks from steering real decisions.",
+    ),
+    "fabric-os": (
+        "FabricOS: fast model serving and safe shared records",
+        "It reads a whole prompt in one step and writes the answer one word-piece at a time, on separate machines. It reuses work saved from prompts that start the same way. It stores model numbers in smaller formats. It logs each outside tool action once, in a record that a majority of machines agree on. This cuts time spent waiting on memory and stops retries from running an action twice.",
+    ),
+    "agent-os": (
+        "AgentOS: locked tools and checked code changes",
+        "It runs automated coding and operations tools under strict permission locks and clear file-ownership rules. Each change runs in an isolated test copy that can be replayed, and must pass automatic tests. Engineers then review test results instead of reading large unchecked code changes.",
+    ),
+    "world-action-os": (
+        "World-Action OS: safe robot control and 3D world simulators",
+        "It plans robot actions 4 steps ahead and uses joints that give way above a set force. It keeps a fixed 3D point map of the scene and plans shorter steps when its predictions grow unsure. Robots then jam less on contact, and driving simulators drift off course less.",
+    ),
+    "autonomous-science-os": (
+        "Autonomous Science OS: physics-guided discovery and lab testing",
+        "It builds rotation rules and energy-conservation checks into scientific models. It logs every failed lab run next to every success. A limited budget of physical tests then spends fewer runs on impossible candidates.",
+    ),
+}
+
+
 def build_keynote_deck(
     fl: dict[str, Any],
     cc: dict[str, Any],
@@ -1313,16 +1339,19 @@ def build_keynote_deck(
     fl_limits = fl_summary["limit_counts"]
     cc_limits = cc_summary["limit_counts"]
 
-    # Real worked example from frontier-landscape.json (first topic, first subtopic)
+    # A real worked example: the first subtopic of the first topic, in its plain words when they exist.
     sample_topic = fl["topics"][0]
     sample_sub = sample_topic["subtopics"][0]
     sample_lim = sample_sub["fundamental_limit"]
     sample_lim_label = LIMIT_PLAIN_LABELS.get(sample_lim, (sample_lim, ""))[0]
+    sample_plain = (_topic_plain(sample_topic["id"]).get("subtopics") or {}).get(sample_sub["slug"])
+    sample_words = _subtopic_words(sample_sub, sample_plain)
     north_stars = vm["north_stars"]
+    mc = fl_summary["maturity_counts"]
 
     slides: list[str] = []
 
-    # Slide 1: Title
+    # Slide 1: what this deck is
     slides.append(
         "\n".join(
             [
@@ -1335,204 +1364,267 @@ def build_keynote_deck(
                 "---",
                 "",
                 "# Frontier Signal Atlas",
-                "## A Direct, First-Principles Map of Frontier AI",
+                "## A plain-words map of frontier AI, from first principles",
                 "",
-                f"- **{cc_summary['total_repos']}** University Course & Research Repositories | **{cc_summary['total_packets']}** Plain-Language Study Briefs (**{cc_summary['zero_cliche_packets']}/{cc_summary['total_packets']}** zero cliches)",
-                f"- **{cc_summary['total_labs']}** Fast CPU Verification Labs | **{fl_summary['total_topics']}** Frontier Topics | **{fl_summary['total_subtopics']}** Subtopics",
-                "- **Provenance Gate:** `claims_allowed: false` (all drafts locked to digital file fingerprints, held back until human Meaning Review)",
+                "This talk explains where today's AI meets hard limits, and how to tell a real advance from a claim. It is for anyone new to the field. You will learn six fundamental limits, and the test that could prove each method wrong.",
                 "",
-                "<!-- Speaker Notes: Welcome everyone. This deck explains frontier AI from scratch in direct everyday words with zero hype, zero metaphors, and zero assumed background. Every count comes from SHA-256-pinned data files in Frontier Signal Atlas, and every draft stays at claims_allowed: false until a human checks its meaning. -->",
+                f"- **Course and research repositories:** {cc_summary['total_repos']} (Measured). **Plain-words study briefs:** {cc_summary['total_packets']} (Measured). Briefs that pass the plain-words check: {cc_summary['zero_cliche_packets']} of {cc_summary['total_packets']} (Measured).",
+                f"- **Small checks that run on an ordinary computer:** {cc_summary['total_labs']} (Measured). **Frontier topics:** {fl_summary['total_topics']} (Measured). **Subtopics:** {fl_summary['total_subtopics']} (Measured).",
+                "- **Review status:** `claims_allowed: false`. Every draft is tied to its source files by a fingerprint. No claim counts until a person finishes the Meaning Review.",
+                "",
+                "<!-- Speaker Notes: This deck explains frontier AI from the start, in everyday words, with no assumed background. Every count comes from data files whose SHA-256 fingerprints are recorded. Every draft stays at claims_allowed: false until a person checks what it means. -->",
             ]
         )
     )
 
-    # Slide 2: Start Here: Zero-Background Primer
+    # Slide 2: the five facts a reader needs first
     slides.append(
         "\n".join(
             [
                 "# Start Here: Zero-Background Primer",
                 "",
-                "No computer science or AI background is needed. Five plain facts cover the whole foundation:",
+                "You need no computer science or AI background. Five facts cover the base:",
                 "",
-                "- **What an AI program is:** A program that stores billions of fixed numbers (weights). When you type a question, it multiplies your input with those numbers to pick the next word, image dot, or robot move.",
-                "- **Why computers can still be slow:** Inside a chip, stored numbers sit in memory and travel over wires to a fast calculator. Moving billions of numbers over wires takes much longer than multiplying them.",
-                "- **Training vs. running:** Training adjusts those billions of numbers by checking mistakes on past examples. Running uses the finished numbers to answer new inputs.",
-                "- **Checks vs. guesses:** Some tasks have an exact pass-fail test (such as whether code runs or math equals the right number). Other tasks only have a loose score, which the program can game without solving the real goal.",
-                "- **What a disproof test is:** A clear experiment that would show an explanation is wrong if it fails.",
+                "- **What an AI program is:** a program that stores billions of fixed numbers, called weights. When you type a question, it multiplies your input by those numbers. The result picks the next word, image dot or robot move.",
+                "- **Why computers can still be slow:** inside a chip, the stored numbers sit in memory. They travel over wires to the part that does the arithmetic. Moving billions of numbers over wires takes much longer than multiplying them.",
+                "- **Training and running are different:** training adjusts the numbers by checking mistakes on past examples. Running uses the finished numbers to answer new inputs.",
+                "- **A check is not a guess:** some tasks have an exact pass-fail test, such as whether code runs or a sum is right. Other tasks only have a loose score. A program can raise a loose score without reaching the real goal.",
+                "- **What a disproof test is:** a clear experiment that shows an explanation is wrong if the result goes the other way.",
                 "",
-                "<!-- Speaker Notes: Start by putting everyone on the exact same footing in sixty seconds. Define what an AI program physically is, why moving stored numbers over wires slows chips down, how training differs from running, why exact pass-fail checks differ from loose scores, and what a disproof test means. -->",
+                "<!-- Speaker Notes: Put everyone on the same footing in a minute. Say what an AI program is, why moving numbers over wires slows chips, how training differs from running, why a pass-fail check differs from a loose score, and what a disproof test is. -->",
             ]
         )
     )
 
-    # Slide 3: Big Picture Map
+    # Slide 3: the map in counts
     slides.append(
         "\n".join(
             [
-                "# Big Picture Map: From First Principles to Production",
+                "# Big Picture Map: From First Principles to Real Use",
                 "",
-                "| Layer | Real Pinned Count | What It Gives You |",
+                "| Layer | Count | What it gives you |",
                 "| --- | ---: | --- |",
-                f"| Course Constellation | {cc_summary['total_repos']} repos ({cc_summary['repos_with_packets']} active) | University math proofs, physics, control, systems, and game theory |",
-                f"| Plain-Language Study Briefs | {cc_summary['total_packets']} briefs | 5 direct cause-and-effect steps in plain words (0 cliches) |",
-                f"| Fast CPU Verification Labs | {cc_summary['total_labs']} labs | Quick local scripts that test each mechanism directly |",
-                f"| Frontier Landscape | {fl_summary['total_topics']} topics / {fl_summary['total_subtopics']} subtopics | 3-Lens reality check + clear disproof tests |",
-                f"| North-Star Platform Pillars | {vm['north_star_count']} OS layers ({vm['total_papers']} papers) | System design from pinned evidence to safe physical control |",
+                f"| Course repositories | {cc_summary['total_repos']} repos, {cc_summary['repos_with_packets']} with briefs (Measured) | University maths proofs, physics, control, computer systems and game theory |",
+                f"| Plain-words study briefs | {cc_summary['total_packets']} briefs (Measured) | Five cause-and-effect steps per brief, in plain words |",
+                f"| Small laptop checks | {cc_summary['total_labs']} labs (Measured) | Short scripts that test each method directly |",
+                f"| Frontier topics | {fl_summary['total_topics']} topics, {fl_summary['total_subtopics']} subtopics (Measured) | Three groups' evidence compared, plus a disproof test for each |",
+                f"| Platform plans | {vm['north_star_count']} plans, {vm['total_papers']} papers (Measured) | System designs, from tracked evidence to safe physical control |",
                 "",
-                "**Core Rule:** State the exact change, the real cause-and-effect step, the hard limit it hits, and the test that proves it wrong.",
+                "**The rule each slide follows:** state the exact change, the cause-and-effect step, the limit it meets and the test that could prove it wrong.",
                 "",
-                "<!-- Speaker Notes: Here is the full map. Instead of chasing isolated news headlines, we tie 95 frontier subtopics directly back to 44 university course repositories, 582 plain-language study briefs, and 378 fast CPU verification labs. -->",
+                "<!-- Speaker Notes: This is the whole map. Instead of following single news stories, each frontier subtopic is tied back to university course material. The notes for this slide were written with 95 subtopics, 44 course repositories, 582 study briefs and 378 laptop labs (Measured when written; the table shows the current counts). -->",
             ]
         )
     )
 
-    # Slide 4: The 6 Fundamental Limits
+    # Slide 4: the six fundamental limits
     limit_rows = []
     for lim in LIMIT_ORDER:
-        label, _ = LIMIT_PLAIN_LABELS[lim]
+        label, meaning = LIMIT_PLAIN_LABELS[lim]
         limit_rows.append(
-            f"| `{lim}` | {label} | {fl_limits.get(lim, 0)} | {cc_limits.get(lim, 0)} |"
+            f"| {label} (`{lim}`) | {meaning} | {fl_limits.get(lim, 0)} | {cc_limits.get(lim, 0)} |"
         )
     slides.append(
         "\n".join(
             [
                 "# The 6 Fundamental Limits",
                 "",
-                "Every frontier problem bottoms out in one of six hard limits:",
+                "Each frontier problem in this atlas comes down to one of six hard limits. The counts are Measured: taken from the source files.",
                 "",
-                "| Limit Key | Plain Name | Frontier Subtopics (95) | Course Study Briefs (582) |",
+                "| Limit | What it means | Frontier subtopics | Course study briefs |",
                 "| --- | --- | ---: | ---: |",
                 *limit_rows,
                 "",
-                "- **Top Frontier Walls:** `information` (18), `boundary_constraint` (18), `waiting_or_movement` (18).",
-                "- **Top Course Walls:** `information` (145), `boundary_constraint` (130), `waiting_or_movement` (96).",
+                "- **Most common among frontier subtopics:** `information` (18), `boundary_constraint` (18) and `waiting_or_movement` (18) (Measured when written).",
+                "- **Most common among course briefs:** `information` (145), `boundary_constraint` (130) and `waiting_or_movement` (96) (Measured when written).",
                 "",
-                "<!-- Speaker Notes: When an AI program stalls, reject vague labels and trace the cause down to one of these six physical or logical limits. The 95 frontier subtopics follow the same limit pattern as the 582 university course study briefs. -->",
+                "<!-- Speaker Notes: When an AI program stalls, do not stop at a vague label. Trace the cause down to one of these six limits. The frontier subtopics and the university course briefs show a similar spread across the six limits. -->",
             ]
         )
     )
 
-    # Slide 5: 3-Lens Reality Check (Hype vs. Physics)
+    # Slide 5: three groups' evidence, kept apart
     slides.append(
         "\n".join(
             [
-                "# 3-Lens Reality Check: Hype vs. Physics",
+                "# 3-Lens Reality Check: Three Groups' Evidence, Kept Apart",
                 "",
-                "Every subtopic separates three evidence streams so marketing never mixes with engineering reality:",
+                "Each subtopic keeps three kinds of evidence separate, so sales claims never mix with engineering facts:",
                 "",
-                "1. **Academia:** What math proof or negative result sets the hard ceiling?",
-                "2. **Industrial Lab:** What training recipe, chip layout, or automated pass-fail check moves the frontier?",
-                "3. **Industry:** Where does it break on speed, cost, error pile-up, or missing pass-fail checks?",
-                "4. **Gap Diagnosis:** Exact mismatch between clean lab demos and hard physical limits.",
+                "1. **Universities:** which maths proof or negative result sets the hard limit?",
+                "2. **Research labs:** which training method, chip layout or automatic pass-fail check moves the work forward?",
+                "3. **Companies:** where does it break on speed, cost, piled-up errors or missing checks?",
+                "4. **The gap:** the exact mismatch between a clean lab result and the hard limit.",
                 "",
-                f"**Maturity Snapshot (95 Subtopics):** `deploying` ({fl_summary['maturity_counts'].get('deploying', 0)}) | `inflecting` ({fl_summary['maturity_counts'].get('inflecting', 0)}) | `emerging` ({fl_summary['maturity_counts'].get('emerging', 0)}) | `bottlenecked` ({fl_summary['maturity_counts'].get('bottlenecked', 0)}) | `maturing` ({fl_summary['maturity_counts'].get('maturing', 0)}).",
+                "**How far the subtopics have come (Measured):**",
                 "",
-                "<!-- Speaker Notes: Separating these three views keeps hype out of decisions. University research supplies hard limits, industrial labs show what works under clean tests, and real companies expose where missing checks and wire waits break live deployments. -->",
+                f"- `deploying`, in real company use: {mc.get('deploying', 0)}",
+                f"- `inflecting`, moving from lab tests into early use: {mc.get('inflecting', 0)}",
+                f"- `emerging`, active research: {mc.get('emerging', 0)}",
+                f"- `bottlenecked`, stopped by a hard limit: {mc.get('bottlenecked', 0)}",
+                f"- `maturing`, well understood: {mc.get('maturing', 0)}",
+                "",
+                "<!-- Speaker Notes: Keeping these three kinds of evidence apart keeps sales claims out of decisions. University research gives the hard limits. Research labs show what works in clean tests. Companies show where missing checks and memory waits break real systems. -->",
             ]
         )
     )
 
-    # Slide 6: 5-Whys Walkthrough (Real Worked Example — ZERO analogies, ZERO assumed background)
+    # Slide 6: one real example, step by step
     slides.append(
         "\n".join(
             [
-                "# 5-Whys Walkthrough: Real Pinned Example",
+                "# 5-Whys Walkthrough: One Real Example",
                 f"## {clean_text(sample_sub['title'])} (`{sample_sub['anchor_repo']}`)",
                 "",
-                f"1. **Why This Is a Real Problem:** {shorten_prose_sentences(clean_text(sample_sub['research_problem']), max_words=30, first_sentence_prefix_words=6)}",
-                f"2. **When This Answer Flips:** {shorten_prose_sentences(clean_text(sample_sub['answer_changing_condition']), max_words=30, first_sentence_prefix_words=4)}",
-                "3. **What Actually Changes:** The program stops training on loose human style ratings. Instead, it writes several answers per question and checks each final answer with an exact pass-fail rule.",
-                "4. **Why the Mechanism Works:** Comparing several attempts shows which steps beat the group average without a second scorer. A step-size limit stops the program from breaking normal language.",
-                f"5. **Hard Limit (`{sample_lim}` — {sample_lim_label}):** Exact pass-fail rules narrow score gaming on checkable tasks. Any loophole in the checker reopens the same gap.",
-                "6. **Disproof Test:** Suppose practice scores keep rising during training while scores on a fresh, stricter test set flatten or drop. That proves the program is gaming checker quirks.",
+                f"1. **Why it matters:** {sample_words['problem']}",
+                f"2. **When the answer changes:** {sample_words['flip']}",
+                "3. **What changes:** the program stops training on loose human ratings of style. It writes several answers to each question and checks each final answer with an exact pass-fail rule.",
+                "4. **How the change works:** comparing several attempts shows which steps beat the group's average, with no second scorer needed. A limit on how far each update may move stops the program from losing normal language.",
+                f"5. **The limit underneath ({sample_lim_label}, `{sample_lim}`):** exact pass-fail rules leave less room to game the score on tasks that can be checked. Any gap in the checker opens the same problem again.",
+                "6. **How to prove it wrong:** practice scores keep rising during training while scores on a fresh, stricter test set stay flat or fall. That shows the program is gaming quirks of the checker.",
                 "",
-                f"*Source Pin:* `{sample_sub['source_sha256'][:16]}...` | `claims_allowed: false`",
+                f"*Source fingerprint:* `{sample_sub['source_sha256'][:16]}` | `claims_allowed: false`",
                 "",
-                "<!-- Speaker Notes: Walk through this real pinned example from frontier-landscape.json in plain everyday words. The program writes several step-by-step drafts per question, runs a strict pass-fail test on each, keeps habits from the drafts that beat the group average, and is checked on a fresh stricter test set to catch shortcut gaming. -->",
+                "<!-- Speaker Notes: Walk through this real example from frontier-landscape.json. The program writes several step-by-step drafts per question and runs a strict pass-fail test on each. It keeps the habits of drafts that beat the group average. A fresh, stricter test set then checks that it is not gaming the checker. -->",
             ]
         )
     )
 
-    # Slide 7: Five North-Star Platform Pillars (Plain-Language Rewrites)
+    # Slide 7: the five platform plans
     ns_bullets = []
     for ns in north_stars:
-        plain_name, _, plain_thesis = get_plain_north_star(ns)
+        name, words = NORTH_STAR_DECK_WORDS.get(ns["id"], (get_plain_north_star(ns)[0], get_plain_north_star(ns)[2]))
         limits_str = ", ".join(f"`{lim}`" for lim in ns.get("binding_limits", []))
-        prefix_str = f"**{plain_name}** ({limits_str}):"
-        short_thesis = shorten_prose_sentences(
-            plain_thesis,
-            max_words=30,
-            first_sentence_prefix_words=_word_count(prefix_str),
-        )
-        ns_bullets.append(f"- {prefix_str} {short_thesis}")
+        ns_bullets.append(f"- **{name}** (limits: {limits_str}). {words}")
 
     slides.append(
         "\n".join(
             [
-                "# Five North-Star Platform Pillars (`vision-map.json`)",
+                "# Five Platform Plans (`vision-map.json`)",
+                "",
+                "The project groups its work into five planned systems. The repo calls them North Stars.",
                 "",
                 *ns_bullets,
                 "",
-                "<!-- Speaker Notes: These five layers organize the 20 frontier topics into clear engineering jobs: AtlasOS locks evidence and holds back unreviewed claims, FabricOS removes memory waits and duplicate actions, AgentOS locks tools and checks code changes, World-Action OS keeps robots safe on contact, and Autonomous Science OS logs failed lab runs to guide discovery. -->",
+                "<!-- Speaker Notes: These five plans sort the frontier topics into clear engineering jobs. AtlasOS ties evidence to sources and holds back unchecked claims. FabricOS cuts memory waits and repeated actions. AgentOS locks tools and checks code changes. World-Action OS keeps robots safe on contact. Autonomous Science OS logs failed lab runs to guide discovery. -->",
             ]
         )
     )
 
-    # Slide 8: Hardware-Bounded Execution & Human Gate
+    # Slide 8: how the drafts are checked
     slides.append(
         "\n".join(
             [
                 "# Hardware-Bounded Execution & Human Gate",
                 "",
-                "- **Digital File Fingerprints (SHA-256):** Every whitepaper, deck, and brief records exact file fingerprints before summarizing a single line.",
-                f"- **Fast CPU Verification Labs ({cc_summary['total_labs']} labs):** Repeatable local scripts test each core idea on a regular computer without huge server farms.",
-                f"- **Strict Plain-Language Gate:** {cc_summary['zero_cliche_packets']}/{cc_summary['total_packets']} course briefs and all conference files pass automated checks. They enforce zero cliches, zero analogies, and zero vague phrases.",
-                "- **Human Meaning Review Gate (`claims_allowed: false`):** Scripts build drafts and verify structure. Only human Meaning Review (`Accept / Revise / Reject`) approves a claim.",
+                "How every draft is checked before a person reviews it.",
                 "",
-                "<!-- Speaker Notes: Emphasize operational discipline. Automation builds structured drafts and runs repeatable checks, while claims_allowed stays false until a human reviewer verifies the meaning and evidence limits. -->",
+                "- **File fingerprints (SHA-256):** every write-up, deck and brief records the exact fingerprint of each source file before it summarises a line. A fingerprint changes if the file changes.",
+                f"- **Laptop checks ({cc_summary['total_labs']} labs, Measured):** short scripts test each core idea on an ordinary computer, with no large server farm.",
+                f"- **Plain-words check:** {cc_summary['zero_cliche_packets']} of {cc_summary['total_packets']} course briefs pass it (Measured), and so do all conference files. It rejects cliches, comparisons and vague phrases.",
+                "- **Human Meaning Review (`claims_allowed: false`):** scripts build drafts and check their structure. Only a person's Meaning Review (`Accept / Revise / Reject`) approves a claim.",
+                "",
+                "<!-- Speaker Notes: Automation builds structured drafts and runs checks that give the same result each time. claims_allowed stays false until a person checks the meaning and the limits of the evidence. -->",
             ]
         )
     )
 
-    # Slide 9: What This Deck Does Not Show
+    # Slide 9: what this deck does not show
     slides.append(
         "\n".join(
             [
                 "# What This Deck Does Not Show",
                 "",
-                "- **No Human-Approved Claims Yet (`claims_allowed: false`):** All 95 frontier subtopics and 582 course study briefs remain in `draft_awaiting_meaning_review` status.",
-                "- **No Invented Benchmarks or Live Measurements:** Every count is read directly from the pinned JSON files listed below.",
-                "- **No Universal Recipe:** Every subtopic names an exact condition where the answer flips and a disproof test where the method fails.",
-                "- **Pinned Source Fingerprints (SHA-256):**",
-                f"  - `frontier-landscape.json`: `{hashes['frontier-landscape.json'][:24]}...`",
-                f"  - `course-constellation.json`: `{hashes['course-constellation.json'][:24]}...`",
-                f"  - `vision-map.json`: `{hashes['vision-map.json'][:24]}...`",
+                "- **No approved claims yet (`claims_allowed: false`):** all 95 frontier subtopics and 582 course study briefs are still drafts (`draft_awaiting_meaning_review`). (These counts are Measured when the slide was written; slide 3 shows the current ones.)",
+                "- **No new benchmarks or live measurements:** every count is read from the source files listed below.",
+                "- **No method that works everywhere:** each subtopic names the condition where its answer changes, and a test where the method fails.",
+                "- **Source file fingerprints (SHA-256):**",
+                f"  - `frontier-landscape.json`: starts `{hashes['frontier-landscape.json'][:24]}`",
+                f"  - `course-constellation.json`: starts `{hashes['course-constellation.json'][:24]}`",
+                f"  - `vision-map.json`: starts `{hashes['vision-map.json'][:24]}`",
                 "",
-                "<!-- Speaker Notes: Close the technical summary by stating clearly what the evidence does not prove. This stops teams from treating structured research drafts as signed production guarantees. -->",
+                "<!-- Speaker Notes: Say clearly what the evidence does not prove. This stops anyone treating these research drafts as signed production guarantees. -->",
             ]
         )
     )
 
-    # Slide 10: Conference Export Checklist
+    # Slide 10: the next step for a presenter
     slides.append(
         "\n".join(
             [
                 "# Conference Export Checklist",
                 "",
-                "- [ ] Run `python3 scripts/build_conference_kit.py --verify` (must exit 0: 0 cliches, 0 analogies, 0 vague phrases).",
-                "- [ ] Run `pytest -q --noconftest platform/backend/tests/test_conference_kit.py` (must pass 100%).",
-                "- [ ] Export PDF / PPTX / HTML with Marp CLI:",
+                "Your next step: check the deck, then export it.",
+                "",
+                "- [ ] Run `python3 scripts/build_conference_kit.py --verify`. It must finish with no errors.",
+                "- [ ] Run `pytest -q --noconftest platform/backend/tests/test_conference_kit.py`. Every test must pass.",
+                "- [ ] Export a PDF or PowerPoint file with the Marp command-line tool:",
                 "  - `npx @marp-team/marp-cli docs/decks/00-big-picture-keynote-deck.md --pdf`",
                 "  - `npx @marp-team/marp-cli docs/decks/00-big-picture-keynote-deck.md --pptx`",
-                "- [ ] Or present directly in Reveal.js using standard `---` slide breaks and `<!-- Speaker Notes -->`.",
-                "- [ ] Confirm `claims_allowed: false` stays visible on Title and Boundary slides until Meaning Review finishes.",
+                "- [ ] Or present it with Reveal.js. It reads the `---` slide breaks and the `<!-- Speaker Notes -->` lines.",
+                "- [ ] Keep `claims_allowed: false` visible on the first and the limits slides until the Meaning Review is done.",
                 "",
-                "<!-- Speaker Notes: Before presenting or sharing handouts, run the build and verification script, export through Marp or Reveal, and confirm that the claims_allowed: false boundary stays visible. -->",
+                "<!-- Speaker Notes: Before you present or hand out copies, run the build and its checks, export with Marp or Reveal, and make sure the claims_allowed: false note stays visible. -->",
             ]
         )
     )
 
     return "\n\n---\n\n".join(slides) + "\n"
+
+
+MATURITY_PLAIN: dict[str, str] = {
+    "deploying": "in use in real company systems",
+    "inflecting": "moving from lab tests into early real use",
+    "emerging": "an active research area with open failures",
+    "bottlenecked": "stopped by a hard physical, data or checking limit",
+    "maturing": "well understood, with clear engineering trade-offs",
+}
+
+# Plain names for the subtopic slide's rows, so a reader outside the field can follow them.
+SUBTOPIC_ROW_LABELS: tuple[tuple[str, str], ...] = (
+    ("what_it_is", "What this is"),
+    ("problem", "Why It Is a Problem"),
+    ("flip", "When This Answer Flips"),
+    ("change", "What teams change"),
+    ("mechanism", "Why the Mechanism Works"),
+)
+
+
+def _topic_plain(tid: str) -> dict[str, Any]:
+    """The plain-words file for one topic deck (scripts/deck_words/topics/<tid>.json), or an empty dict."""
+    from deck_plain import load
+
+    return load(f"topics/{tid}.json") or {}
+
+
+def _subtopic_words(sub: dict[str, Any], plain: dict[str, Any] | None) -> dict[str, str]:
+    """The words for one subtopic slide: the plain-words version when it exists, else the record's own text."""
+    lenses = sub["three_lenses"]
+    if plain:
+        from deck_plain import require_clean, require_no_new_numbers
+
+        where = f"topic subtopic {sub['slug']}"
+        require_no_new_numbers(where, plain, sub, allowed=[str(i) for i in range(11)])
+        require_clean(where, plain)
+        return {k: str(plain.get(k, "")).strip() for k in (
+            "what_it_is", "problem", "flip", "change", "mechanism", "limit",
+            "academia", "lab", "industry", "gap", "disproof", "notes",
+        )}
+    sp = shorten_prose_sentences
+    return {
+        "what_it_is": "",
+        "problem": sp(clean_text(sub["research_problem"]), max_words=30, first_sentence_prefix_words=5),
+        "flip": sp(clean_text(sub["answer_changing_condition"]), max_words=30, first_sentence_prefix_words=4),
+        "change": sp(clean_text(sub["solution_approach"]), max_words=30, first_sentence_prefix_words=3),
+        "mechanism": sp(clean_text(sub["mechanism"]), max_words=30, first_sentence_prefix_words=4),
+        "limit": sp(clean_text(sub["why_matters"]), max_words=30, first_sentence_prefix_words=8),
+        "academia": sp(clean_text(lenses["academia_signal"]), max_words=30, first_sentence_prefix_words=2),
+        "lab": sp(clean_text(lenses["industrial_lab_signal"]), max_words=30, first_sentence_prefix_words=3),
+        "industry": sp(clean_text(lenses["industry_signal"]), max_words=30, first_sentence_prefix_words=2),
+        "gap": sp(clean_text(lenses["gap_diagnosis"]), max_words=30, first_sentence_prefix_words=3),
+        "disproof": sp(clean_text(sub["disproof_test"]), max_words=30, first_sentence_prefix_words=2),
+        "notes": clean_text(sub["plain_answer"]),
+    }
 
 
 def build_topic_deck(
@@ -1542,7 +1634,21 @@ def build_topic_deck(
     tid = topic["id"]
     title = clean_text(topic["title"])
     subtopics = topic["subtopics"]
-    topic_primer = shorten_prose_sentences(TOPIC_ZERO_BACKGROUND_PRIMERS[tid], max_words=30)
+    plain = _topic_plain(tid)
+    if plain.get("primer"):
+        from deck_plain import require_clean, require_no_new_numbers
+
+        require_no_new_numbers(f"topic primer {tid}", plain["primer"], [TOPIC_ZERO_BACKGROUND_PRIMERS[tid], topic])
+        require_clean(f"topic primer {tid}", plain["primer"])
+        topic_primer = plain["primer"].strip()
+    else:
+        topic_primer = shorten_prose_sentences(TOPIC_ZERO_BACKGROUND_PRIMERS[tid], max_words=30)
+    opening = (plain.get("opening") or "").strip()
+    if opening:
+        from deck_plain import require_clean, require_no_new_numbers
+
+        require_no_new_numbers(f"topic opening {tid}", opening, [TOPIC_ZERO_BACKGROUND_PRIMERS[tid], topic], allowed=[str(len(subtopics))])
+        require_clean(f"topic opening {tid}", opening)
 
     maturity_counts: dict[str, int] = {}
     limit_counts: dict[str, int] = {}
@@ -1558,24 +1664,21 @@ def build_topic_deck(
 
     ordered_limits = [k for k in LIMIT_ORDER if k in limit_counts]
     limit_summary = ", ".join(
-        f"`{k}` ({limit_counts[k]})" for k in ordered_limits
+        f"{LIMIT_PLAIN_LABELS[k][0]} (`{k}`): {limit_counts[k]}" for k in ordered_limits
     )
     maturity_summary = ", ".join(
-        f"`{k}` ({v})" for k, v in sorted(maturity_counts.items())
-    )
-    primary_limits_plain = "; ".join(
-        f"{LIMIT_PLAIN_LABELS[k][0]} (`{k}`)"
-        for k in ordered_limits[:3]
-        if k in LIMIT_PLAIN_LABELS
+        f"`{k}` ({MATURITY_PLAIN.get(k, k)}): {v}" for k, v in sorted(maturity_counts.items())
     )
     top_limit_key = ordered_limits[0] if ordered_limits else "information"
     top_limit_label, top_limit_desc = LIMIT_PLAIN_LABELS.get(
         top_limit_key, (top_limit_key, "")
     )
+    n_sub = len(subtopics)
+    sub_word = "subtopic" if n_sub == 1 else "subtopics"
 
     slides: list[str] = []
 
-    # Slide 1: Title Slide
+    # Slide 1: what this deck is, who it is for, and what it holds
     slides.append(
         "\n".join(
             [
@@ -1588,22 +1691,25 @@ def build_topic_deck(
                 "---",
                 "",
                 f"# {title}",
-                f"## Frontier Topic Conference Deck (`{tid}`)",
+                f"## A plain-words slide deck on one frontier topic (`{tid}`)",
                 "",
-                f"- **Subtopic Count:** {len(subtopics)} pinned frontier subtopics",
-                f"- **Primary Fundamental Limits:** {limit_summary}",
-                f"- **Maturity Distribution:** {maturity_summary}",
-                "- **Provenance Gate:** `claims_allowed: false` | `review_status: draft_awaiting_meaning_review`",
-                f"- **Pinned Source:** `platform/frontend/src/data/frontier-landscape.json` (`{fl_sha256[:16]}...`)",
+                *([opening, ""] if opening else []),
+                f"- **Subtopics in this deck:** {n_sub} (Measured: counted in the source file).",
+                "- **The fundamental limit under each subtopic (Measured):**",
+                *[f"  - {LIMIT_PLAIN_LABELS[k][0]} (`{k}`): {limit_counts[k]}" for k in ordered_limits],
+                "- **How far each subtopic has come (Measured):**",
+                *[f"  - `{k}`, {MATURITY_PLAIN.get(k, k)}: {v}" for k, v in sorted(maturity_counts.items())],
+                "- **Review status:** Draft. `claims_allowed: false` means no claim here is approved yet. A person must finish the Meaning Review first (`review_status: draft_awaiting_meaning_review`).",
+                f"- **Source file:** `platform/frontend/src/data/frontier-landscape.json`. Its SHA-256 fingerprint starts `{fl_sha256[:16]}`.",
                 "",
-                f"<!-- Speaker Notes: Welcome to the topic deck for {title}. We cover {len(subtopics)} pinned subtopics anchored to {len(unique_repos)} course repositories. Every slide stays at claims_allowed: false until human Meaning Review is completed. -->",
+                f"<!-- Speaker Notes: This deck covers {title}. It holds {n_sub} {sub_word} (Measured). They draw on {len(unique_repos)} course repositories (Measured). No claim is approved yet: claims_allowed: false stays on until a person finishes the Meaning Review. -->",
             ]
         )
     )
 
-    # Slide 2: Plain-Language Big Picture + Zero-Background Topic Primer + 2.5D Isometric Cutaway specification
+    # Slide 2: the topic primer, the subtopic list, and the drawing plan for this topic
     subtopic_preview_rows = [
-        f"| {idx} | {clean_text(sub['title'])} | `{sub['maturity']}` | `{sub['fundamental_limit']}` |"
+        f"| {idx} | {clean_text(sub['title'])} | `{sub['maturity']}` | {LIMIT_PLAIN_LABELS.get(sub['fundamental_limit'], (sub['fundamental_limit'], ''))[0]} (`{sub['fundamental_limit']}`) |"
         for idx, sub in enumerate(subtopics, start=1)
     ]
     anchor_repo_str = ", ".join(f"`{r}`" for r in unique_repos)
@@ -1616,26 +1722,29 @@ def build_topic_deck(
                 "",
                 topic_primer,
                 "",
-                f"**Binding Limits Here:** {primary_limits_plain}. For example, **{top_limit_label}**: {top_limit_desc}",
+                f"**The most common limit here is the {top_limit_label}.** {top_limit_desc}",
                 "",
-                "| # | Subtopic | Maturity | Fundamental Limit |",
+                "| # | Subtopic | How far it has come | Fundamental limit |",
                 "| ---: | --- | --- | --- |",
                 *subtopic_preview_rows,
                 "",
                 "### 2.5D Isometric Cutaway Specification",
                 "",
-                f"- **Base Layer (First Principles):** Course anchors ({anchor_repo_str}) supply formal bounds and fast CPU checks.",
-                f"- **Middle Layer (Mechanisms):** {len(subtopics)} direct system tracks show each exact change and failure condition.",
-                f"- **Limit Boundary (Hard Walls):** Cross-section markers labeled {limit_summary} mark where simple scaling stops working.",
-                "- **Top Layer (Disproof & Gate):** Disproof tests per track sit under the `claims_allowed: false` human Meaning Review gate.",
+                "This is the plan for the topic's drawing. It is drawn as a cut-away block in four layers, from the bottom up.",
                 "",
-                f"<!-- Speaker Notes: Start by reading the Plain-English Topic Primer for {title} so anyone with zero background understands the real-world problem first. Then use the 2.5D Isometric Cutaway layout to trace from course foundations through each mechanism to its hard limit and disproof test. -->",
+                f"- **Bottom layer, the course material:** the course repositories ({anchor_repo_str}). They hold the formal limits and the small checks that run on an ordinary computer.",
+                f"- **Middle layer, the methods:** one track for each of the {n_sub} {sub_word}. Each track shows what teams change and when that change stops helping.",
+                f"- **The limit markers:** a cut line for each fundamental limit in this topic. Past this line, a bigger system alone stops helping.",
+                "- **Top layer, the tests:** each track's disproof test, under the human Meaning Review check (`claims_allowed: false`).",
+                "",
+                f"<!-- Speaker Notes: Read the primer first, so a listener with no background knows the real problem. Then walk the drawing from the bottom up. Start at the course material, follow each method, and stop at the limit it meets. End on the test that could prove it wrong. -->",
             ]
         )
     )
 
-    # Build Slides 4..(3+N) first so Slide 3 defines the exact technical terms used in this deck.
+    # Build the subtopic slides first, so slide 3 defines the exact technical terms they use.
     subtopic_slides: list[str] = []
+    plain_subs = plain.get("subtopics") or {}
     for idx, sub in enumerate(subtopics, start=1):
         stitle = clean_text(sub["title"])
         mat = sub["maturity"]
@@ -1644,85 +1753,32 @@ def build_topic_deck(
         repo = sub["anchor_repo"]
         anchor_path_clean = clean_text(sub["anchor_path"])
         sha = sub["source_sha256"]
-        lenses = sub["three_lenses"]
-
-        problem_direct = shorten_prose_sentences(
-            clean_text(sub["research_problem"]),
-            max_words=30,
-            first_sentence_prefix_words=5,
-        )
-        plain_direct = clean_text(sub["plain_answer"])
-        hard_direct = shorten_prose_sentences(
-            clean_text(sub["answer_changing_condition"]),
-            max_words=30,
-            first_sentence_prefix_words=4,
-        )
-        change_direct = shorten_prose_sentences(
-            clean_text(sub["solution_approach"]),
-            max_words=30,
-            first_sentence_prefix_words=3,
-        )
-        mech_direct = shorten_prose_sentences(
-            clean_text(sub["mechanism"]),
-            max_words=30,
-            first_sentence_prefix_words=4,
-        )
-        why_matters_direct = shorten_prose_sentences(
-            clean_text(sub["why_matters"]),
-            max_words=30,
-            first_sentence_prefix_words=8,
-        )
-        disproof_direct = shorten_prose_sentences(
-            clean_text(sub["disproof_test"]),
-            max_words=30,
-            first_sentence_prefix_words=2,
-        )
-        acad_direct = shorten_prose_sentences(
-            clean_text(lenses["academia_signal"]),
-            max_words=30,
-            first_sentence_prefix_words=2,
-        )
-        lab_direct = shorten_prose_sentences(
-            clean_text(lenses["industrial_lab_signal"]),
-            max_words=30,
-            first_sentence_prefix_words=3,
-        )
-        ind_direct = shorten_prose_sentences(
-            clean_text(lenses["industry_signal"]),
-            max_words=30,
-            first_sentence_prefix_words=2,
-        )
-        gap_direct = shorten_prose_sentences(
-            clean_text(lenses["gap_diagnosis"]),
-            max_words=30,
-            first_sentence_prefix_words=3,
-        )
+        w = _subtopic_words(sub, plain_subs.get(sub["slug"]))
+        rows = [f"- **{label}:** {w[key]}" for key, label in SUBTOPIC_ROW_LABELS if w[key]]
+        notes = w["notes"] or ""
 
         subtopic_slides.append(
             "\n".join(
                 [
-                    f"# Subtopic {idx}/{len(subtopics)}: {stitle}",
-                    f"**Maturity:** `{mat}` | **Fundamental Limit:** `{lim}` ({lim_label}) | **Anchor:** `{repo}` | `claims_allowed: false`",
+                    f"# Subtopic {idx} of {n_sub}: {stitle}",
+                    f"**How far it has come:** `{mat}` ({MATURITY_PLAIN.get(mat, mat)}) | **Fundamental limit:** {lim_label} (`{lim}`) | **Course source:** `{repo}` | `claims_allowed: false`",
                     "",
-                    f"- **Why It Is a Problem:** {problem_direct}",
-                    f"- **When This Answer Flips:** {hard_direct}",
-                    f"- **What Actually Changes:** {change_direct}",
-                    f"- **Why the Mechanism Works:** {mech_direct}",
-                    f"- **Fundamental Limit (`{lim}` — {lim_label}):** {why_matters_direct}",
-                    "- **Academia vs. Lab vs. Industry Gap:**",
-                    f"  - *Academia:* {acad_direct}",
-                    f"  - *Industrial Lab:* {lab_direct}",
-                    f"  - *Industry:* {ind_direct}",
-                    f"  - *Gap Diagnosis:* {gap_direct}",
-                    f"- **Disproof Test:** {disproof_direct}",
-                    f"- **SHA-256 Source Pin:** `{sha}` (`{repo}` -> `{anchor_path_clean}`)",
+                    *rows,
+                    f"- **The limit underneath ({lim_label}):** {w['limit']}",
+                    "- **Academia vs. Lab vs. Industry Gap:** what three groups report.",
+                    f"  - *Universities:* {w['academia']}",
+                    f"  - *Research labs:* {w['lab']}",
+                    f"  - *Companies:* {w['industry']}",
+                    f"  - *The gap between them:* {w['gap']}",
+                    f"- **Disproof Test:** how to prove it wrong. {w['disproof']}",
+                    f"- **Source file and its SHA-256 fingerprint:** `{sha}` (`{repo}` -> `{anchor_path_clean}`)",
                     "",
-                    f"<!-- Speaker Notes: Direct system explanation for {stitle}: {plain_direct} Highlight the {lim_label} ({lim}) and the exact disproof test before moving to the next slide. Provenance pin: {sha[:16]}... (claims_allowed: false). -->",
+                    f"<!-- Speaker Notes: {stitle}. {notes} Name the {lim_label} ({lim}) and read the test that could prove it wrong before the next slide. Source fingerprint: {sha[:16]} (claims_allowed: false). -->",
                 ]
             )
         )
 
-    # Slide 3: Dedicated Words Defined Before You Read slide (customized to this deck's terms)
+    # Slide 3: the technical words this deck uses, defined first
     scan_blob = "\n".join([*slides, *subtopic_slides])
     term_rows = find_terms_in_text(scan_blob)
     if term_rows:
@@ -1740,22 +1796,22 @@ def build_topic_deck(
         "\n".join(
             [
                 "# Words Defined Before You Read",
-                f"## Plain-English Terms Used in This Deck ({len(gloss_rows)} terms)",
+                f"## The technical words this deck uses, in plain English ({len(gloss_rows)} terms)",
                 "",
-                "| Word or Term | Plain-English Meaning |",
+                "| Word or term | What it means |",
                 "| --- | --- |",
                 *gloss_rows,
                 "",
-                f"<!-- Speaker Notes: Define only the exact technical words that appear in the {title} slides before diving into the mechanisms. Readers need zero prior background to follow the rest of the deck. -->",
+                f"<!-- Speaker Notes: Define each word in this table before the subtopic slides. A listener then needs no background to follow the rest of the deck. -->",
             ]
         )
     )
 
     slides.extend(subtopic_slides)
 
-    # Final Slide: What This Deck Does Not Show
+    # Final slide: what this deck does not show, and where to check it
     anchor_bullets = [
-        f"  - `{sub['anchor_repo']}` -> `{clean_text(sub['anchor_path'])}` (`{sub['source_sha256'][:16]}...`)"
+        f"  - `{sub['anchor_repo']}` -> `{clean_text(sub['anchor_path'])}` (fingerprint starts `{sub['source_sha256'][:16]}`)"
         for sub in subtopics
     ]
     slides.append(
@@ -1763,14 +1819,16 @@ def build_topic_deck(
             [
                 "# What This Deck Does Not Show",
                 "",
-                f"- **Human Review Gate (`claims_allowed: false`):** All {len(subtopics)} subtopics in `{tid}` stay in `draft_awaiting_meaning_review` status until a human finishes Meaning Review (`Accept / Revise / Reject`).",
-                f"- **No Invented Benchmarks or Live Measurements:** Every line in this deck is rendered deterministically from `frontier-landscape.json` (`{fl_sha256[:24]}...`).",
-                "- **No Universal Deployment Guarantee:** Every mechanism breaks outside its stated condition. Run each slide's disproof test on local data first.",
-                "- **Course Anchors for Primary Source Verification:**",
+                f"- **No approved claims (`claims_allowed: false`):** all {n_sub} {sub_word} in `{tid}` are drafts (`draft_awaiting_meaning_review`). A person must finish the Meaning Review (`Accept / Revise / Reject`) before any claim counts.",
+                f"- **No new measurements:** every line here is built from one file, `frontier-landscape.json`. Its fingerprint starts `{fl_sha256[:24]}`.",
+                "- **No promise that a method works everywhere:** each method stops working outside its stated condition. Run each slide's disproof test on your own data first.",
+                "- **Where to check each subtopic at its source:**",
                 *anchor_bullets,
-                f"- **Companion Whitepaper:** `docs/whitepapers/{tid}.md`",
+                f"- **The longer write-up of this topic:** `docs/whitepapers/{tid}.md`",
                 "",
-                f"<!-- Speaker Notes: Close the {title} deck by stating its evidence boundaries clearly. None of these slides are human-approved production claims yet (claims_allowed: false). Point listeners to the listed course anchors and companion whitepaper for primary inspection. -->",
+                "**Next step:** pick one subtopic and run its disproof test on your own data.",
+                "",
+                f"<!-- Speaker Notes: Close by saying what this deck does not prove. No slide here is an approved claim yet (claims_allowed: false). Point listeners to the course sources and the longer write-up to check each point themselves. -->",
             ]
         )
     )
@@ -1783,19 +1841,20 @@ def build_decks_index(fl: dict[str, Any], hashes: dict[str, str]) -> str:
     fl_summary = fl["summary"]
 
     lines = [
-        "# Frontier Signal Atlas — Conference Decks Index",
+        "# Frontier Signal Atlas: Topic Slide Decks",
         "",
-        "> **Review Gate:** `claims_allowed: false` | `review_status: draft_awaiting_meaning_review`",
-        f"> **Coverage:** 1 Big-Picture Keynote Deck + {fl_summary['total_topics']} Topic-Specific Conference Decks ({fl_summary['total_subtopics']} subtopics total).",
-        f"> **Pinned Source (`frontier-landscape.json`):** `{hashes['frontier-landscape.json']}`",
+        f"This folder holds one keynote deck and {fl_summary['total_topics']} topic decks (Measured). Each topic deck gives one slide to each subtopic, {fl_summary['total_subtopics']} subtopics in all (Measured). The decks are written for the Marp slide tool, and each one ends with what it does not show.",
         "",
-        "## Big-Picture Keynote Deck",
+        "> **Review status:** `claims_allowed: false` | `review_status: draft_awaiting_meaning_review`. No claim here is approved until a person finishes the Meaning Review.",
+        f"> **Source file (`frontier-landscape.json`) fingerprint:** `{hashes['frontier-landscape.json']}`",
         "",
-        "- [00-big-picture-keynote-deck.md](./00-big-picture-keynote-deck.md) — 10-slide Marp/Reveal conference keynote deck (starting with a Zero-Background Primer) with `---` slide breaks and `<!-- Speaker Notes -->` on every slide (`claims_allowed: false`).",
+        "## Keynote Deck",
         "",
-        "## 20 Topic-Specific Conference Slide Decks",
+        "- [00-big-picture-keynote-deck.md](./00-big-picture-keynote-deck.md): the opening talk in 10 slides (Measured). It starts with five facts a reader needs first, and every slide has speaker notes (`claims_allowed: false`).",
         "",
-        "| # | Topic Title | Subtopics | Slides | Binding Limits | Deck File |",
+        f"## {fl_summary['total_topics']} Topic Decks",
+        "",
+        "| # | Topic | Subtopics | Slides | Fundamental limits | Deck file |",
         "| ---: | --- | ---: | ---: | --- | --- |",
     ]
 
@@ -1812,20 +1871,22 @@ def build_decks_index(fl: dict[str, Any], hashes: dict[str, str]) -> str:
     lines.extend(
         [
             "",
-            "## Companion Whitepapers",
+            "All counts in this table are Measured: taken from the source file.",
             "",
-            "- [Executive Big-Picture Whitepaper](../whitepapers/00-big-picture-frontier-ai-whitepaper.md)",
-            "- [All 21 Whitepapers Index](../whitepapers/INDEX.md)",
+            "## The Longer Write-Ups",
             "",
-            "## Regeneration & Verification",
+            "- [The big-picture write-up](../whitepapers/00-big-picture-frontier-ai-whitepaper.md)",
+            "- [The list of all 21 write-ups](../whitepapers/INDEX.md)",
+            "",
+            "## How to Rebuild and Check These Files",
             "",
             "```bash",
-            "python3 scripts/build_conference_kit.py --verify",
+            "python3 scripts/build_conference_kit.py --decks-only --verify",
             "```",
             "",
             "## What This Index Does Not Show",
             "",
-            "- These decks are deterministic drafts generated from SHA-256-pinned snapshots (`claims_allowed: false`) and do not represent human-signed production claims.",
+            "- These decks are drafts built by a script from source files with recorded fingerprints (`claims_allowed: false`). They are not claims a person has signed off.",
             "",
         ]
     )
@@ -1856,6 +1917,14 @@ def generate_kit() -> list[pathlib.Path]:
     wp_index.write_text(build_whitepapers_index(fl, cc, hashes), encoding="utf-8")
     written.append(wp_index)
 
+    written.extend(generate_decks(fl, cc, vm, hashes))
+    return written
+
+
+def generate_decks(fl: dict[str, Any], cc: dict[str, Any], vm: dict[str, Any], hashes: dict[str, str]) -> list[pathlib.Path]:
+    """Write the 21 slide decks and their index under docs/decks, then the site pages that show them."""
+    DECKS_DIR.mkdir(parents=True, exist_ok=True)
+    written: list[pathlib.Path] = []
     deck_path = DECKS_DIR / "00-big-picture-keynote-deck.md"
     deck_path.write_text(build_keynote_deck(fl, cc, vm, hashes), encoding="utf-8")
     written.append(deck_path)
@@ -1872,6 +1941,9 @@ def generate_kit() -> list[pathlib.Path]:
     decks_index.write_text(build_decks_index(fl, hashes), encoding="utf-8")
     written.append(decks_index)
 
+    from deck_pages import build_all_deck_pages
+
+    build_all_deck_pages()
     return written
 
 
@@ -2061,9 +2133,17 @@ def main() -> int:
         action="store_true",
         help="Verify existing generated files without regenerating.",
     )
+    parser.add_argument(
+        "--decks-only",
+        action="store_true",
+        help="Rebuild only the slide decks in docs/decks (and the site pages that show them).",
+    )
     args = parser.parse_args()
 
-    if not args.verify_only:
+    if args.decks_only and not args.verify_only:
+        written = generate_decks(*load_sources())
+        print(f"Generated {len(written)} conference deck files.")
+    elif not args.verify_only:
         written = generate_kit()
         print(f"Generated {len(written)} conference kit files.")
 

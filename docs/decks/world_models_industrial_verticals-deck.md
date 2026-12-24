@@ -7,15 +7,22 @@ review_status: draft_awaiting_meaning_review
 ---
 
 # World Models in Production: Driving, Scientific & Digital Simulators
-## Frontier Topic Conference Deck (`world_models_industrial_verticals`)
+## A plain-words slide deck on one frontier topic (`world_models_industrial_verticals`)
 
-- **Subtopic Count:** 3 pinned frontier subtopics
-- **Primary Fundamental Limits:** `boundary_constraint` (1), `incentive_or_proxy_gap` (1), `sample_support` (1)
-- **Maturity Distribution:** `deploying` (2), `emerging` (1)
-- **Provenance Gate:** `claims_allowed: false` | `review_status: draft_awaiting_meaning_review`
-- **Pinned Source:** `platform/frontend/src/data/frontier-landscape.json` (`22bdcbe6939f3132...`)
+This deck explains how companies use learned simulators for driving, weather, living cells and computer code. It is for anyone who decides whether to trust such a simulator, with or without a technical background. You will learn what each simulator does, where it fails, and which test would show that it fails.
 
-<!-- Speaker Notes: Welcome to the topic deck for World Models in Production: Driving, Scientific & Digital Simulators. We cover 3 pinned subtopics anchored to 2 course repositories. Every slide stays at claims_allowed: false until human Meaning Review is completed. -->
+- **Subtopics in this deck:** 3 (Measured: counted in the source file).
+- **The fundamental limit under each subtopic (Measured):**
+  - Boundary Constraint (`boundary_constraint`): 1
+  - Incentive or Proxy Gap (`incentive_or_proxy_gap`): 1
+  - Sample Support Limit (`sample_support`): 1
+- **How far each subtopic has come (Measured):**
+  - `deploying`, in use in real company systems: 2
+  - `emerging`, an active research area with open failures: 1
+- **Review status:** Draft. `claims_allowed: false` means no claim here is approved yet. A person must finish the Meaning Review first (`review_status: draft_awaiting_meaning_review`).
+- **Source file:** `platform/frontend/src/data/frontier-landscape.json`. Its SHA-256 fingerprint starts `22bdcbe6939f3132`.
+
+<!-- Speaker Notes: This deck covers World Models in Production: Driving, Scientific & Digital Simulators. It holds 3 subtopics (Measured). They draw on 2 course repositories (Measured). No claim is approved yet: claims_allowed: false stays on until a person finishes the Meaning Review. -->
 
 ---
 
@@ -23,108 +30,114 @@ review_status: draft_awaiting_meaning_review
 
 ### Plain-English Topic Primer (Zero Background Needed)
 
-Companies use learned simulators to test self-driving cars on rare road hazards, forecast weather, model living cells, and check computer code before running it live. This topic studies what breaks when a simulator leaves clean lab benchmarks and faces real industrial workloads. Rare dangerous events are scarce in recorded data, so simulators often guess poorly right where safety matters most. Useful vertical simulators pair learned predictions with real physical measurements and strict test checks.
+A learned simulator is a computer program trained on recorded data to predict what happens next. Companies use them to test self-driving cars on rare road hazards. They also use them to forecast weather, to model living cells and to check computer code before it runs for real. This topic asks what goes wrong when such a simulator leaves tidy lab tests and meets real company work. Rare dangerous events are scarce in recorded data. So a simulator often guesses badly exactly where safety matters most. The useful ones pair their predictions with real physical measurements and strict tests.
 
-**Binding Limits Here:** Boundary Constraint (`boundary_constraint`); Incentive or Proxy Gap (`incentive_or_proxy_gap`); Sample Support Limit (`sample_support`). For example, **Boundary Constraint**: Hard physical, legal, safety, or logic rules block any answer outside a strict safe zone.
+**The most common limit here is the Boundary Constraint.** Hard physical, legal, safety, or logic rules block any answer outside a strict safe zone.
 
-| # | Subtopic | Maturity | Fundamental Limit |
+| # | Subtopic | How far it has come | Fundamental limit |
 | ---: | --- | --- | --- |
-| 1 | Autonomous Driving Neural Simulators & Counterfactual Long-Tail Testing | `deploying` | `sample_support` |
-| 2 | Scientific & Multi-Scale World Models (Weather, Climate & Cellular Simulators) | `deploying` | `boundary_constraint` |
-| 3 | Digital, Code & Executable World Models for Reasoning Agents | `emerging` | `incentive_or_proxy_gap` |
+| 1 | Autonomous Driving Neural Simulators & Counterfactual Long-Tail Testing | `deploying` | Sample Support Limit (`sample_support`) |
+| 2 | Scientific & Multi-Scale World Models (Weather, Climate & Cellular Simulators) | `deploying` | Boundary Constraint (`boundary_constraint`) |
+| 3 | Digital, Code & Executable World Models for Reasoning Agents | `emerging` | Incentive or Proxy Gap (`incentive_or_proxy_gap`) |
 
 ### 2.5D Isometric Cutaway Specification
 
-- **Base Layer (First Principles):** Course anchors (`frontier-signal-atlas`, `upenn-cis6280-world-models-concepts-research`) supply formal bounds and fast CPU checks.
-- **Middle Layer (Mechanisms):** 3 direct system tracks show each exact change and failure condition.
-- **Limit Boundary (Hard Walls):** Cross-section markers labeled `boundary_constraint` (1), `incentive_or_proxy_gap` (1), `sample_support` (1) mark where simple scaling stops working.
-- **Top Layer (Disproof & Gate):** Disproof tests per track sit under the `claims_allowed: false` human Meaning Review gate.
+This is the plan for the topic's drawing. It is drawn as a cut-away block in four layers, from the bottom up.
 
-<!-- Speaker Notes: Start by reading the Plain-English Topic Primer for World Models in Production: Driving, Scientific & Digital Simulators so anyone with zero background understands the real-world problem first. Then use the 2.5D Isometric Cutaway layout to trace from course foundations through each mechanism to its hard limit and disproof test. -->
+- **Bottom layer, the course material:** the course repositories (`frontier-signal-atlas`, `upenn-cis6280-world-models-concepts-research`). They hold the formal limits and the small checks that run on an ordinary computer.
+- **Middle layer, the methods:** one track for each of the 3 subtopics. Each track shows what teams change and when that change stops helping.
+- **The limit markers:** a cut line for each fundamental limit in this topic. Past this line, a bigger system alone stops helping.
+- **Top layer, the tests:** each track's disproof test, under the human Meaning Review check (`claims_allowed: false`).
+
+<!-- Speaker Notes: Read the primer first, so a listener with no background knows the real problem. Then walk the drawing from the bottom up. Start at the course material, follow each method, and stop at the limit it meets. End on the test that could prove it wrong. -->
 
 ---
 
 # Words Defined Before You Read
-## Plain-English Terms Used in This Deck (2 terms)
+## The technical words this deck uses, in plain English (1 terms)
 
-| Word or Term | Plain-English Meaning |
+| Word or term | What it means |
 | --- | --- |
 | `counterfactual` | A structured what-if test that alters one factor while holding the rest of the scenario fixed to measure its causal effect. |
-| `partial differential equations` | Mathematical equations linking how a physical quantity—such as wind, heat, or fluid pressure—changes across both space and time. |
 
-<!-- Speaker Notes: Define only the exact technical words that appear in the World Models in Production: Driving, Scientific & Digital Simulators slides before diving into the mechanisms. Readers need zero prior background to follow the rest of the deck. -->
-
----
-
-# Subtopic 1/3: Autonomous Driving Neural Simulators & Counterfactual Long-Tail Testing
-**Maturity:** `deploying` | **Fundamental Limit:** `sample_support` (Sample Support Limit) | **Anchor:** `frontier-signal-atlas` | `claims_allowed: false`
-
-- **Why It Is a Problem:** How can a self-driving car practice rare road emergencies that almost never happen during normal fleet driving?
-- **When This Answer Flips:** This virtual practice stops protecting real riders if the generated street reacts unrealistically to sudden brakes. Or fakes depth sensor readings that no real car would see.
-- **What Actually Changes:** Instead of replaying fixed recorded road logs or training a driving simulator strictly from fleet-only road data. AV teams post-train a broad general-purpose world model to synthesize synchronized multi-sensor (camera and LiDAR) step-by-step trials controlled by driving actions, road layouts, and language prompts.
-- **Why the Mechanism Works:** Broad pretraining supplies visual and physical priors for rare hazards never captured by the fleet. At the same time, action and layout conditioning lets the simulator react dynamically. When the planner takes a different steering or braking path than the original recording.
-- **Fundamental Limit (`sample_support` — Sample Support Limit):** Rare road hazards occur too infrequently in physical fleet logs to test every safety-critical reaction on public streets. This creates a severe sample-support gap in the tail of real-world driving.
-- **Academia vs. Lab vs. Industry Gap:**
-  - *Academia:* Autonomous-driving surveys organize neural world models into future physical-world generation (image, BEV, occupancy, point-cloud), behavior planning, and coupled prediction-planning. This shows that open-loop log replay fails whenever a new planner deviates from the recorded ego trajectory.
-  - *Industrial Lab:* Frontier AV labs now post-train general-purpose video world models into multi-sensor driving simulators. The Waymo World Model (Feb 2026) adapts Google DeepMind's Genie 3 to generate synchronized camera and 3D LiDAR outputs with driving-action, scene-layout. In addition, language control, alongside Wayve GAIA-4, Waabi UniSim, and NVIDIA Cosmos-Drive.
-  - *Industry:* Robotaxi and trucking fleets log hundreds of millions of real miles yet still cannot collect enough real-world crashes, wrong-way drivers, or extreme weather events on public roads. This makes controllable closed-loop counterfactual simulation a core pillar of safety validation before expanding to new cities.
-  - *Gap Diagnosis:* Transferring 2D internet video pretraining into 3D multi-sensor driving simulators dramatically widens long-tail scenario coverage. Yet certifying that a generated rare event obeys exact sensor physics, occlusion, and multi-agent reaction rules remains an unsolved validation boundary.
-- **Disproof Test:** If a planner validated on synthetic rare-event step-by-step trials fails at the same rate on real closed-track staged hazards as a planner tested only on historical log replay. Or if generated LiDAR returns contradict physical occlusion geometry—then the neural simulator is not closing the long-tail validation gap.
-- **SHA-256 Source Pin:** `5a7a4954b1a595a5dc700f960bcc7b5bc8eb895d04f35833d7e34c87c7f8b8b5` (`frontier-signal-atlas` -> `data/sources/world-models/waymo-world-model-2026.txt`)
-
-<!-- Speaker Notes: Direct system explanation for Autonomous Driving Neural Simulators & Counterfactual Long-Tail Testing: Normal road logs hold millions of routine trips but very few rare hazards like wrong-way cars or sudden storms. Plain replay breaks the moment a car chooses to steer differently, because the recorded street cannot react to the new path. A learned driving simulator fixes this by generating fresh camera and depth sensor views that react live to every turn or brake. Starting from broad video knowledge lets engineers stage rare events for safe practice before the car ever faces them on public roads. Highlight the Sample Support Limit (sample_support) and the exact disproof test before moving to the next slide. Provenance pin: 5a7a4954b1a595a5... (claims_allowed: false). -->
+<!-- Speaker Notes: Define each word in this table before the subtopic slides. A listener then needs no background to follow the rest of the deck. -->
 
 ---
 
-# Subtopic 2/3: Scientific & Multi-Scale World Models (Weather, Climate & Cellular Simulators)
-**Maturity:** `deploying` | **Fundamental Limit:** `boundary_constraint` (Boundary Constraint) | **Anchor:** `frontier-signal-atlas` | `claims_allowed: false`
+# Subtopic 1 of 3: Autonomous Driving Neural Simulators & Counterfactual Long-Tail Testing
+**How far it has come:** `deploying` (in use in real company systems) | **Fundamental limit:** Sample Support Limit (`sample_support`) | **Course source:** `frontier-signal-atlas` | `claims_allowed: false`
 
-- **Why It Is a Problem:** How can a learned weather or cell simulator run in minutes without blurring away rare extreme storms?
-- **When This Answer Flips:** Speed turns into false confidence if conditions move far outside historical records where learned shortcuts break underlying physical conservation laws.
-- **What Actually Changes:** Instead of stepping stiff partial differential equations forward on a fine grid for hours on a supercomputer—or emitting one blurred deterministic average. Scientific world models learn a probabilistic transition operator on multi-scale meshes that samples sharp, physically coherent ensemble trajectories in minutes.
-- **Why the Mechanism Works:** Learning the coarse-to-fine transition directly from decades of reanalysis data bypasses tiny numerical stability time-steps. At the same time, diffusion-based ensemble sampling preserves sharp extreme-event tails (such as cyclone tracks) instead of washing them out into a blurry mean.
-- **Fundamental Limit (`boundary_constraint` — Boundary Constraint):** Chaotic physical systems obey strict conservation boundaries and amplify small initial uncertainties. If a simulator blurs uncertainty or runs too slowly to sample ensembles, decision makers miss rare extreme tail risks.
-- **Academia vs. Lab vs. Industry Gap:**
-  - *Academia:* Computational physics and scientific ML formalize learned PDE and Earth-system emulators on spherical meshes and multi-scale graphs. This proves that deterministic mean-squared-error step-by-step trials blur fine turbulence over long horizons unless probabilistic ensemble sampling or conservation constraints are built into the transition operator.
-  - *Industrial Lab:* Google DeepMind's GraphCast and diffusion-based GenCast generate 15-day global ensemble forecasts (0.25-degree resolution, >80 variables) in 8 minutes. Beating ECMWF ENS on 97.4% of 1,320 evaluated targets—while GenBio AI's AIDO Cell Simulator extends multi-scale world modeling to cellular perturbation dynamics.
-  - *Industry:* National meteorological agencies, renewable-grid operators, insurers, and biotech R&D teams adopt learned scientific world models for orders-of-magnitude faster ensemble risk sweeps. Yet keep traditional physics solvers and wet-lab assays as ground-truth anchors whenever regimes drift outside historical reanalysis or assay distributions.
-  - *Gap Diagnosis:* Data-driven scientific simulators slash inference time from supercomputer hours to minutes. However, because they are trained on historical reanalysis rather than exact governing conservation laws, they can violate mass/energy balance or under-predict unprecedented climate or biological perturbations.
-- **Disproof Test:** If a learned weather or cellular world model drifts into unphysical energy/mass violations over multi-week step-by-step trials. Or scores worse than a numerical physics solver on unprecedented out-of-distribution climate regimes. Then learned data transitions cannot replace explicit conservation constraints alone.
-- **SHA-256 Source Pin:** `3ed64ec9cdd29f83bec182ed9ac207f1ad30d050e761e2dd33447c29e82d9531` (`frontier-signal-atlas` -> `data/sources/world-models/deepmind-gencast-2312.15796.txt`)
+- **What this is:** A learned driving simulator is a program that makes fresh camera and depth-sensor views of a street. The views change when the test car steers or brakes. Engineers use it to practise rare road emergencies before a car meets them.
+- **Why It Is a Problem:** A self-driving car must react well to emergencies that almost never happen in normal driving. Examples are a car driving the wrong way or a sudden storm. Recorded drives hold few of these events.
+- **When This Answer Flips:** The practice stops protecting riders if the made-up street reacts in a way a real street would not, for example after a sudden brake. It also stops helping if the simulator makes depth-sensor readings that no real car would record.
+- **What teams change:** Teams used to replay recorded drives, or train a simulator only on their own fleet's driving data. Now they start from a general video model trained on a broad range of video. They then train it further to produce matching camera and LiDAR views. LiDAR is a sensor that measures distance with laser light. The views respond to driving actions, road layouts and written instructions.
+- **Why the Mechanism Works:** The broad starting model has already seen many scenes that the fleet never recorded. So it can show rare hazards the fleet has no data for. Because the views respond to the car's actions, the street reacts when the planner steers or brakes differently from the recording. A plain replay cannot do this, because a recording never changes.
+- **The limit underneath (Sample Support Limit):** Rare road hazards happen too seldom in recorded fleet driving to test every safety reaction on public streets. This leaves too few real examples at the rare end of driving.
+- **Academia vs. Lab vs. Industry Gap:** what three groups report.
+  - *Universities:* University surveys sort driving simulators into three jobs: making future scenes, planning the car's behaviour, and doing both together. They show that replaying a fixed recording fails as soon as a new planner drives a different path from the one recorded.
+  - *Research labs:* Driving research labs now take general video models and train them further into driving simulators with several sensors. The source names the Waymo World Model (February 2026). It adapts Google DeepMind's Genie 3 to produce matching camera and 3D LiDAR views. Those views respond to driving actions, scene layout and written instructions. The source also names Wayve GAIA-4, Waabi UniSim and NVIDIA Cosmos-Drive.
+  - *Companies:* Robotaxi and trucking fleets record hundreds of millions of real miles (Assumed: the source reports it, not checked here). They still cannot collect enough real crashes, wrong-way drivers or extreme weather on public roads. So they rely on simulated what-if tests, where the street reacts to the car. These tests are a main part of safety checks before a fleet moves to a new city.
+  - *The gap between them:* Training on flat internet video and moving that into 3D driving simulators covers many more rare scenes. It is still unsolved how to prove that a made-up rare event follows real sensor physics. That includes what each sensor can and cannot see, and how other road users react.
+- **Disproof Test:** how to prove it wrong. Train one planner on simulated rare events. Train another only on replayed recordings. Then stage real hazards on a closed test track. If both planners fail at the same rate, the simulator is not closing the gap. It also fails if its LiDAR readings show objects a real sensor could not see from that spot.
+- **Source file and its SHA-256 fingerprint:** `5a7a4954b1a595a5dc700f960bcc7b5bc8eb895d04f35833d7e34c87c7f8b8b5` (`frontier-signal-atlas` -> `data/sources/world-models/waymo-world-model-2026.txt`)
 
-<!-- Speaker Notes: Direct system explanation for Scientific & Multi-Scale World Models (Weather, Climate & Cellular Simulators): Classical weather code solves tiny physical steps one by one, so running many test futures takes hours. A learned simulator jumps across twelve-hour strides at high speed by learning patterns from decades of past records. If it guesses only one average future, rival storm paths blur together and hide the true danger. Instead, it draws dozens of sharp branch futures so planners can measure real storm risk. The catch is that past records alone do not force every branch to obey every physical law in brand-new climate regimes. Highlight the Boundary Constraint (boundary_constraint) and the exact disproof test before moving to the next slide. Provenance pin: 3ed64ec9cdd29f83... (claims_allowed: false). -->
+<!-- Speaker Notes: Autonomous Driving Neural Simulators & Counterfactual Long-Tail Testing. Normal recorded drives hold many routine trips and few rare hazards. A plain replay breaks as soon as the car steers differently, because a recording cannot react. A learned driving simulator makes fresh sensor views that react to each turn or brake. Name the Sample Support Limit (sample_support) and read the test that could prove it wrong before the next slide. Source fingerprint: 5a7a4954b1a595a5 (claims_allowed: false). -->
 
 ---
 
-# Subtopic 3/3: Digital, Code & Executable World Models for Reasoning Agents
-**Maturity:** `emerging` | **Fundamental Limit:** `incentive_or_proxy_gap` (Incentive or Proxy Gap) | **Anchor:** `upenn-cis6280-world-models-concepts-research` | `claims_allowed: false`
+# Subtopic 2 of 3: Scientific & Multi-Scale World Models (Weather, Climate & Cellular Simulators)
+**How far it has come:** `deploying` (in use in real company systems) | **Fundamental limit:** Boundary Constraint (`boundary_constraint`) | **Course source:** `frontier-signal-atlas` | `claims_allowed: false`
 
-- **Why It Is a Problem:** Why do language agents often talk themselves into wrong plans, and how does turning their beliefs into runnable code fix it?
-- **When This Answer Flips:** This code check stops helping when the real world is messy and unwritten. Like human office politics or soft fabrics that cannot be captured in clean rules.
-- **What Actually Changes:** Instead of letting a language agent hallucinate future environment outcomes in free-form text or grade its own plans. Executable world-model systems synthesize explicit code transitions (or train on execution traces) and revise the model whenever real environment feedback produces a counterexample.
-- **Why the Mechanism Works:** Running an explicit code transition inside a deterministic interpreter catches logical contradictions, state-tracking slips. In addition, invalid actions immediately rather than letting plausible-sounding prose hide a broken mental model.
-- **Fundamental Limit (`incentive_or_proxy_gap` — Incentive or Proxy Gap):** Self-evaluation in natural language creates a severe proxy gap. Fluent explanations sound convincing even when the predicted next state violates the true rules of the environment.
-- **Academia vs. Lab vs. Industry Gap:**
-  - *Academia:* Recent LLM-agent research decomposes language models across four world-model roles—state inference, policy, transition prediction, and reward evaluation. Showing that verbal chain-of-thought self-evaluation suffers from systematic blind spots unless grounded in executable code or external counterexample checks (WorldCoder, RAP, CWM).
-  - *Industrial Lab:* Labs train execution-trace models (such as CWM 32B) and code-synthesizing world models that write explicit Python transition simulators, revise them on observed counterexamples. In addition, run tree search inside deterministic sandboxes before touching real software or robot APIs.
-  - *Industry:* Coding, browser, and enterprise workflow agents achieve high reliability in reversible, test-verifiable software sandboxes (git repos, containers, unit tests). Yet break down in open-ended enterprise workflows where internal state transitions are undocumented and self-judging agents hallucinate task completion.
-  - *Gap Diagnosis:* Asking an LLM to simulate complex state transitions purely in prose turns every step-by-step trial into an unchecked proxy guess. In contrast, compiling the agent's beliefs into executable code exposes exact counterexamples. But only in domains whose rules can be cleanly formalized.
-- **Disproof Test:** If an agent that compiles. It also revises executable world-model code fails to catch state-transition bugs more often than a pure prose chain-of-thought planner on multi-step puzzle or software tasks. Then executable grounding is not closing the self-evaluation gap.
-- **SHA-256 Source Pin:** `81a2757840a207f88993d85d819e0a6c9b33f7a11b7913cbd805291498c4dbc3` (`upenn-cis6280-world-models-concepts-research` -> `analysis/why-ladder/l19-llms-code-executable-world-models.json`)
+- **What this is:** A learned weather or cell simulator is a program trained on decades of past records. It predicts the next state of the weather, or of a living cell, much faster than classic physics code.
+- **Why It Is a Problem:** Forecasters need many possible futures quickly, and the rare extreme storms must stay visible in them. A learned simulator can run in minutes, but it can smooth those rare storms away.
+- **When This Answer Flips:** Speed turns into false confidence when conditions move far outside the historical records. There the learned shortcuts can break the physical laws that keep mass and energy in balance.
+- **What teams change:** Classic weather code solves physics equations in tiny steps on a fine grid, for hours on a supercomputer. Some learned models instead give one smoothed average forecast. Scientific world models do neither. They learn how the weather moves from one state to the next on meshes at several scales. They then draw many sharp sample futures in minutes.
+- **Why the Mechanism Works:** The model learns the large and small steps straight from decades of re-analysed weather records. So it does not need the tiny time steps that classic code needs to stay stable. It draws each sample future separately with a diffusion model, a type of model that builds a sample from random noise step by step. This keeps rare extreme events, such as cyclone paths, sharp instead of averaging them away.
+- **The limit underneath (Boundary Constraint):** Weather and cells follow strict conservation laws: mass and energy cannot appear or vanish. Small uncertainties at the start also grow large over time. If a simulator smooths that uncertainty away, or runs too slowly to draw many futures, decision makers miss the rare extreme risks.
+- **Academia vs. Lab vs. Industry Gap:** what three groups report.
+  - *Universities:* Physics and scientific machine-learning research sets out learned versions of weather and Earth-system equations on round and multi-scale meshes. It shows a known failure: a model trained to match one average future smooths away fine turbulence over long forecasts. This holds unless the model samples many futures, or has conservation laws built in.
+  - *Research labs:* Google DeepMind's GraphCast and GenCast make 15-day global sets of forecasts (Assumed: the source reports it, not checked here). They run at 0.25-degree grid spacing with more than 80 weather variables (Assumed). They finish in 8 minutes (Assumed). The source reports that they beat the European centre's ECMWF ENS forecast on 97.4% of 1,320 tested targets (Assumed). GenBio AI's AIDO Cell Simulator applies the same idea to how cells respond when they are disturbed.
+  - *Companies:* Weather agencies, power-grid operators, insurers and biotech research teams use learned simulators to run large sets of risk forecasts far faster. They keep classic physics code and wet-lab experiments as the reference. They fall back on those whenever conditions move outside the past records.
+  - *The gap between them:* Learned simulators cut run time from hours on a supercomputer to minutes. But they learn from past records, not from the exact laws of physics. So they can break the balance of mass or energy. They can also under-predict climate or biological changes never seen before.
+- **Disproof Test:** how to prove it wrong. Run the learned simulator forward for several weeks. If it starts to create or lose mass or energy, the idea fails. It also fails if it scores worse than classic physics code on climate conditions never seen in the records. Either result shows that learned steps cannot replace explicit conservation laws.
+- **Source file and its SHA-256 fingerprint:** `3ed64ec9cdd29f83bec182ed9ac207f1ad30d050e761e2dd33447c29e82d9531` (`frontier-signal-atlas` -> `data/sources/world-models/deepmind-gencast-2312.15796.txt`)
 
-<!-- Speaker Notes: Direct system explanation for Digital, Code & Executable World Models for Reasoning Agents: When a language agent predicts what will happen next as a plain text story, a smooth sentence can hide a broken rule. Worse, if the same agent grades its own story, it rarely spots its own mistake. Writing its mental model down as runnable code changes the game. Every step of a plan can be tested against strict rules before acting in the real world. Whenever real feedback disagrees with the code, the mismatch pinpoints the exact bug so the agent can repair its rule. Highlight the Incentive or Proxy Gap (incentive_or_proxy_gap) and the exact disproof test before moving to the next slide. Provenance pin: 81a2757840a207f8... (claims_allowed: false). -->
+<!-- Speaker Notes: Scientific & Multi-Scale World Models (Weather, Climate & Cellular Simulators). Classic weather code works through tiny physical steps, so many test futures take hours. A learned simulator takes twelve-hour steps, learned from decades of records. It draws dozens of sharp sample futures, so planners can measure real storm risk. Past records alone do not force every future to obey physical law in new climate conditions. Name the Boundary Constraint (boundary_constraint) and read the test that could prove it wrong before the next slide. Source fingerprint: 3ed64ec9cdd29f83 (claims_allowed: false). -->
+
+---
+
+# Subtopic 3 of 3: Digital, Code & Executable World Models for Reasoning Agents
+**How far it has come:** `emerging` (an active research area with open failures) | **Fundamental limit:** Incentive or Proxy Gap (`incentive_or_proxy_gap`) | **Course source:** `upenn-cis6280-world-models-concepts-research` | `claims_allowed: false`
+
+- **What this is:** An executable world model is a short computer program that an AI agent writes to describe how its task works. The agent runs that program to test a plan before it acts. An AI agent is a program that takes actions, such as editing files or using a browser, to finish a task.
+- **Why It Is a Problem:** Language agents often reason their way into wrong plans. When an agent predicts the next step as a written story, a smooth sentence can hide a broken rule. When the same agent grades its own story, it seldom spots its own mistake.
+- **When This Answer Flips:** The code check stops helping when the real task has messy, unwritten rules. Examples are office politics, or soft fabrics that clean rules cannot describe.
+- **What teams change:** Teams used to let the agent describe future outcomes in free text and grade its own plans. Now the agent writes its picture of the task as runnable code, or learns from records of real program runs. When real feedback contradicts the code, the agent repairs the code.
+- **Why the Mechanism Works:** The code runs in an interpreter that always gives the same output for the same input. So a contradiction, a lost track of the current state, or a forbidden action shows up at once. A fluent paragraph cannot hide it.
+- **The limit underneath (Incentive or Proxy Gap):** An agent that judges its own written reasoning is grading itself with a score that is not the real goal. A fluent explanation can sound right even when the predicted next state breaks the task's real rules.
+- **Academia vs. Lab vs. Industry Gap:** what three groups report.
+  - *Universities:* Recent research splits a language model's picture of a task into four jobs. The jobs are working out the current state, choosing actions, predicting the next state, and judging rewards. It shows that self-grading in words has steady blind spots. The fix is to tie it to runnable code or to outside counter-examples. The work named is WorldCoder, RAP and CWM.
+  - *Research labs:* Labs train models on records of real program runs, such as CWM 32B (32 billion model numbers; Assumed: the source reports it, not checked here). They also build models that write Python simulators of the task. These models repair the simulator when it is shown wrong. They search through plans inside closed test copies before touching real software or robot controls.
+  - *Companies:* Coding, browser and office-workflow agents are reliable in software test areas where each step can be undone and checked. Examples are code stores, containers and unit tests. They break down in open office workflows, where the internal steps are not written down. There, self-grading agents report tasks as done when they are not.
+  - *The gap between them:* Asking a language model to act out complex steps in prose turns every trial into an unchecked guess. Turning its beliefs into code exposes exact counter-examples. This only works where the task's rules can be written down cleanly.
+- **Disproof Test:** how to prove it wrong. Compare two agents on multi-step puzzles or software tasks. One writes and repairs code that describes the task. The other only reasons in prose. If the code-writing agent catches step errors no more often, the code is not closing the self-grading gap.
+- **Source file and its SHA-256 fingerprint:** `81a2757840a207f88993d85d819e0a6c9b33f7a11b7913cbd805291498c4dbc3` (`upenn-cis6280-world-models-concepts-research` -> `analysis/why-ladder/l19-llms-code-executable-world-models.json`)
+
+<!-- Speaker Notes: Digital, Code & Executable World Models for Reasoning Agents. When an agent predicts the next step as a story, a smooth sentence can hide a broken rule. Writing the agent's model of the task as runnable code lets each plan step be tested against strict rules first. When real feedback disagrees with the code, the mismatch points to the exact bug. Name the Incentive or Proxy Gap (incentive_or_proxy_gap) and read the test that could prove it wrong before the next slide. Source fingerprint: 81a2757840a207f8 (claims_allowed: false). -->
 
 ---
 
 # What This Deck Does Not Show
 
-- **Human Review Gate (`claims_allowed: false`):** All 3 subtopics in `world_models_industrial_verticals` stay in `draft_awaiting_meaning_review` status until a human finishes Meaning Review (`Accept / Revise / Reject`).
-- **No Invented Benchmarks or Live Measurements:** Every line in this deck is rendered deterministically from `frontier-landscape.json` (`22bdcbe6939f3132248f463f...`).
-- **No Universal Deployment Guarantee:** Every mechanism breaks outside its stated condition. Run each slide's disproof test on local data first.
-- **Course Anchors for Primary Source Verification:**
-  - `frontier-signal-atlas` -> `data/sources/world-models/waymo-world-model-2026.txt` (`5a7a4954b1a595a5...`)
-  - `frontier-signal-atlas` -> `data/sources/world-models/deepmind-gencast-2312.15796.txt` (`3ed64ec9cdd29f83...`)
-  - `upenn-cis6280-world-models-concepts-research` -> `analysis/why-ladder/l19-llms-code-executable-world-models.json` (`81a2757840a207f8...`)
-- **Companion Whitepaper:** `docs/whitepapers/world_models_industrial_verticals.md`
+- **No approved claims (`claims_allowed: false`):** all 3 subtopics in `world_models_industrial_verticals` are drafts (`draft_awaiting_meaning_review`). A person must finish the Meaning Review (`Accept / Revise / Reject`) before any claim counts.
+- **No new measurements:** every line here is built from one file, `frontier-landscape.json`. Its fingerprint starts `22bdcbe6939f3132248f463f`.
+- **No promise that a method works everywhere:** each method stops working outside its stated condition. Run each slide's disproof test on your own data first.
+- **Where to check each subtopic at its source:**
+  - `frontier-signal-atlas` -> `data/sources/world-models/waymo-world-model-2026.txt` (fingerprint starts `5a7a4954b1a595a5`)
+  - `frontier-signal-atlas` -> `data/sources/world-models/deepmind-gencast-2312.15796.txt` (fingerprint starts `3ed64ec9cdd29f83`)
+  - `upenn-cis6280-world-models-concepts-research` -> `analysis/why-ladder/l19-llms-code-executable-world-models.json` (fingerprint starts `81a2757840a207f8`)
+- **The longer write-up of this topic:** `docs/whitepapers/world_models_industrial_verticals.md`
 
-<!-- Speaker Notes: Close the World Models in Production: Driving, Scientific & Digital Simulators deck by stating its evidence boundaries clearly. None of these slides are human-approved production claims yet (claims_allowed: false). Point listeners to the listed course anchors and companion whitepaper for primary inspection. -->
+**Next step:** pick one subtopic and run its disproof test on your own data.
+
+<!-- Speaker Notes: Close by saying what this deck does not prove. No slide here is an approved claim yet (claims_allowed: false). Point listeners to the course sources and the longer write-up to check each point themselves. -->

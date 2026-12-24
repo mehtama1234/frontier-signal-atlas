@@ -1,141 +1,146 @@
-# DECK-02: FabricOS: Breaking the Memory-Wire Slowdown in Live AI
+# DECK-02: FabricOS: Cutting the Wait on Memory in Live AI
 
-> **Why Moving Stored Numbers Costs More Time Than Math — and How Smaller Numbers & Batching Fix It**
-> **Audience:** Systems, Hardware & Infrastructure Teams · **Duration:** 25 min (11 slides) · `review_status: draft_awaiting_meaning_review` · `claims_allowed: false`
-
----
-## Slide 1: FabricOS: Breaking the Memory-Wire Slowdown in Live AI
-*Conference Track Talk · 25 Minutes · DECK-02 · ~2.0 min · Layout: `title` · Visual: `iso25d_pillar:memory-bandwidth-serving-and-hardware-codesign`*
-
-**Why Moving Stored Numbers Costs More Time Than Math — and How Smaller Numbers & Batching Fix It**
-
-- Hard Limit: Waiting Or Movement
-- Covers 2 frontier topics & 16 evidence-pinned trends
-- Verified by CPU lab `lab02_memory_bandwidth_roofline` & 6 pinned papers
-- All claims remain draft_awaiting_meaning_review (claims_allowed = false)
-
-> **Speaker Notes:** Introduce FabricOS: Breaking the Memory-Wire Slowdown in Live AI for Systems, Hardware & Infrastructure Teams. State the plain question immediately without assuming background.
+> **Moving stored numbers takes more time than the math. Smaller numbers and serving users in groups cut that wait.**
+>
+> This talk explains why AI chips spend most of their time waiting for data when they write answers one word at a time. It is for systems, hardware and infrastructure teams, and for anyone who pays for AI serving. You will learn what the chip waits on, which changes cut the wait, and where those changes stop helping.
+>
+> **For:** Systems, Hardware & Infrastructure Teams · **Length:** about 25 minutes, 11 slides · `review_status: draft_awaiting_meaning_review` · `claims_allowed: false` (no claim is approved until a person finishes the Meaning Review)
 
 ---
-## Slide 2: Why This Is a Real Problem Today
-*Plain-Language Puzzle · ~2.5 min · Layout: `problem` · Visual: `iso25d_limit:waiting_or_movement`*
+## Slide 1: FabricOS: Cutting the Wait on Memory in Live AI
+*Track talk · DECK-02 · about 2.0 minutes*
 
-**Why do fast computer chips spend most of their time waiting when writing one word at a time?**
+**Smaller numbers and grouped users cut the chip's wait for data.**
 
-- Problem: Most of the chip's math circuits sit idle while waiting for numbers to arrive
-- Why it is hard: Adding faster math circuits does not speed up a chip that spends its time waiting for data to travel over wires
-- Everyday words: wires, memory, trip, batch, wait
+- Fundamental limit: waiting for data to move. The chip must wait for numbers to travel from memory before it can do the math.
+- This talk covers 2 topics (Measured) and 16 trends with pinned evidence (Measured).
+- A laptop lab, `lab02_memory_bandwidth_roofline`, tests the main idea. The talk also draws on 6 pinned papers (Measured).
+- Every claim here is still a draft awaiting human review: `draft_awaiting_meaning_review`, `claims_allowed = false`.
 
-> **Speaker Notes:** Full context: Modern computer chips can multiply billions of numbers in a split second, yet answering one person still feels slow and expensive. Most of the chip's math circuits sit idle while waiting for numbers to arrive. Writing each new word forces the chip to pull billions of stored numbers and past conversation notes across narrow wires from main memory. Adding faster math circuits does not speed up a chip that spends its time waiting for data to travel over wires.
-
----
-## Slide 3: Deep 5-Whys: Tracing the Failure to the Hard Limit
-*First-Principles Root Cause · ~3.0 min · Layout: `five_whys` · Visual: `five_whys:memory-bandwidth-serving-and-hardware-codesign`*
-
-**Five direct cause-and-effect steps with zero vague words.**
-
-- Why 1: The chip must haul the entire set of stored numbers from main memory just to pick one single word
-- Why 2: Sending electrical signals across wires between memory and the processor takes far more time and power than multiplying numbers already inside the processor
-- Why 3: Every earlier word leaves behind saved notes in memory that must also be fetched on every new word
-- Why 4: Reading a long question hogs the chip while single-word writers wait in line for memory wires
-
-> **Speaker Notes:** Full 5-Whys landing on Why 5: Why 5: What hard limit sits at the bottom? Waiting on Data Movement: the speed of moving bytes over wires—not raw math speed—caps live answers until you shrink the bytes moved per word.
+> **Speaker Notes:** Introduce FabricOS to systems, hardware and infrastructure teams. FabricOS is this project's platform plan for serving AI answers. Start with the plain question: why does a fast chip still answer one person slowly? Pinned evidence means each claim names its source file and a fingerprint code. The code shows that the file has not changed since someone read it.
 
 ---
-## Slide 4: Why the Modern Fix Works (Direct Cause)
-*2.5D System Architecture · ~3.0 min · Layout: `iso25d` · Visual: `iso25d_pillar:memory-bandwidth-serving-and-hardware-codesign`*
+## Slide 2: Why This Matters Today
+*The problem · about 2.5 minutes*
 
-**Once fewer bytes cross the wire per math step, the chip's math circuits stay busy**
+**Why do fast computer chips spend most of their time waiting when they write one word at a time?**
 
-- What changed: Modern serving stacks fuse memory-bound kernels, compress weights to low bit-widths, separate prompt reading from word-by-word writing, and reuse shared prefix caches
-- Direct cause: Fusing operations keeps intermediate values in fast on-chip memory, and sharing prefix caches eliminates repeated reads of the same long prompt across parallel workers
-- Physical rule: Hauling billions of stored numbers across wires from main chip memory takes far longer than multiplying them inside the processor, leaving fast math circuits idle on single-word replies
+- Problem: most of the chip's math circuits sit idle. They wait for numbers to arrive from memory.
+- Why it is hard: faster math circuits do not help a chip that spends its time waiting for data on the wires.
+- Everyday words for this talk: wires, memory, trip, batch, wait.
 
-> **Speaker Notes:** Walk left-to-right across the 2.5D plate. Full mechanism: Storing numbers with fewer digits, packing saved conversation notes tightly, separating reading a question from writing one word at a time, and grouping many users together cuts the bytes moved per word. Once fewer bytes cross the wire per math step, the chip's math circuits stay busy.
-
----
-## Slide 5: Academia vs. Industrial Lab vs. Industry Reality
-*Three-Angle Reality Check · ~3.0 min · Layout: `three_lens` · Visual: `three_lens:memory-bandwidth-serving-and-hardware-codesign`*
-
-**Key gaps across 16 pinned trends in this pillar.**
-
-- Outlier-Aware Low-Bit Quantization (AWQ, SmoothQuant & SVDQuant) — deploying (information)
-- Paged Saved Prompt Memory, Attention Sinks & Unified Long-Context Serving — inflecting (waiting or movement)
-- Hardware-Co-Designed Edge Search, Patch SRAM & Ahead-of-Time Codegen — deploying (boundary constraint)
-- Kernel Compilers, CUDA Graphs & IO-Aware Hardware Execution — deploying (waiting or movement)
-
-> **Speaker Notes:** Gap diagnoses (SHA-256 pinned): Outlier-Aware Low-Bit Quantization (AWQ, SmoothQuant & SVDQuant) [sha256:54ab8998]: Low-bit weights slash memory traffic, but uncalibrated rounding or naive activation clipping silently degrades reasoning and long-tail code fidelity unless outlier channels are smoothed or absorbed. | Paged Saved Prompt Memory, Attention Sinks & Unified Long-Context Serving [sha256:c05ddee7]: Paging eliminates wasted empty slots, but truly million-token agent traces still outgrow single-GPU fast chip memory unless retrieval and streaming heads are separated without hurting needle-in-a-haystack recall.
+> **Speaker Notes:** Chips can multiply billions of numbers in a split second. Yet answering one person still feels slow and costly. To write each new word, the chip pulls billions of stored numbers across narrow wires from main memory. It also pulls the saved notes from the conversation so far. While those numbers travel, the math circuits wait. A batch is a group of users whose next words the chip writes in one step.
 
 ---
-## Slide 6: Measured Verification: lab02_memory_bandwidth_roofline
-*Repeatable CPU Proof · ~2.5 min · Layout: `chart` · Visual: `lab_chart:labs`*
+## Slide 3: Five Whys: Tracing the Failure to Its Root Limit
+*Root cause, step by step · about 3.0 minutes*
 
-**Single-user decode is strictly memory-bound: 4-bit number packing cuts latency ~4x and batching 32 users multiplies throughput ~32x before hitting math-unit capacity.**
+**Five cause-and-effect steps, each one leading to the next.**
 
-- 1 user, standard 16-bit numbers: 41.79 ms/word
-- 1 user, compact 4-bit numbers: 10.45 ms/word
-- 32 users batched together (16-bit): 41.79 ms/word
-- 4-bit single-user speedup: 4.0x
+- First cause: to pick one word, the chip must haul the full set of stored numbers from main memory.
+- Second cause: sending signals over wires between memory and processor takes far more time and power than multiplying numbers inside the processor.
+- Third cause: each earlier word leaves saved notes in memory. The chip must fetch those notes again for every new word.
+- Fourth cause: reading a long question ties up the chip. Users waiting for their next word queue for the memory wires.
 
-> **Speaker Notes:** Explain that every number on this slide is reproduced deterministically by `python3 labs/run_all_labs.py`.
-
----
-## Slide 7: FabricOS — Memory-First Serving, Shared Memory Lanes & Majority-Vote State
-*Platform Architecture Blueprint · ~2.5 min · Layout: `north_stars` · Visual: `iso25d_pillar:memory-bandwidth-serving-and-hardware-codesign`*
-
-**Co-designs memory-bandwidth-aware serving (disaggregated prefill/decode, shared prompt memory, low-bit quantization, regime-aware routing) with idempotent Raft state so agent fleets scale without stalling or duplicating side effects**
-
-- Live workspaces: /fabric, /labs, /operations
-- Failure avoided: Buying faster math speed while single-user decode remains limited by memory-wire speed on off-chip chip memory
-- Next 2-week target: Benchmark regime-aware routing + shared prompt memory + safe majority-vote handoffs in Fabric planner
-
-> **Speaker Notes:** Full North Star thesis: Co-designs memory-bandwidth-aware serving (disaggregated prefill/decode, shared prefix KV fabric, low-bit quantization, regime-aware routing) with idempotent Raft state so agent fleets scale without stalling or duplicating side effects.
+> **Speaker Notes:** The fifth why names the limit at the bottom: waiting on data movement. The speed of moving bytes over wires caps live answers, not raw math speed. A byte is a small unit of stored data. The cap stays until you shrink the bytes moved for each word.
 
 ---
-## Slide 8: Where This Rule Holds — and Where It Stops
-*Exact Boundary · No Analogies · ~2.0 min · Layout: `before_after` · Visual: `before_after:memory-bandwidth-serving-and-hardware-codesign`*
+## Slide 4: Why the Current Fix Works
+*How the fix works · about 3.0 minutes*
 
-**Direct cause-and-effect scope without metaphors or shortcuts.**
+**Once fewer bytes cross the wire for each math step, the math circuits stay busy.**
 
-- Where this rule stops: At very large batch sizes or long dense prefills, arithmetic units saturate first and memory compression stops speeding up execution
-- Hard limit that governs this boundary: Waiting Or Movement
-- Linked Stress Tests: 4 measured benchmarks
+- What changed: serving software now merges memory-heavy steps and stores the model's numbers with fewer bits.
+- It splits reading the question from writing words. It reuses saved notes for prompts that share an opening.
+- Direct cause: merged steps keep middle results in fast memory on the chip. Shared saved notes stop the chip from reading the same long prompt again for each worker.
+- Underlying rule: hauling billions of stored numbers from main memory takes far longer than multiplying them. So fast math circuits sit idle during single-word replies.
 
-> **Speaker Notes:** Full boundary: At very large batch sizes or long dense prefills, arithmetic units saturate first and memory compression stops speeding up execution.
-
----
-## Slide 9: What Would Prove This Wrong (And What We Do Not Claim)
-*Disproof Test & Kill Gates · ~2.5 min · Layout: `does_not_show` · Visual: `does_not_show:memory-bandwidth-serving-and-hardware-codesign`*
-
-**If doubling arithmetic speed while holding memory bandwidth fixed cuts single-user token latency by nearly half, memory movement is not the bottleneck**
-
-- Kill gate: Kill regime switching if saved-memory handoff adds >15 ms overhead or fails to beat the best static serving profile by >=20% goodput
-- Review gate: draft_awaiting_meaning_review (claims_allowed = false)
-
-> **Speaker Notes:** Full disproof test: If doubling arithmetic speed while holding memory bandwidth fixed cuts single-user token latency by nearly half, memory movement is not the bottleneck.
+> **Speaker Notes:** Walk across the diagram from left to right. First, store numbers with fewer digits. Second, pack the saved conversation notes tightly. Third, separate reading a question from writing one word at a time. Fourth, group many users into each step. Each of these cuts the bytes moved per word. Once fewer bytes cross the wire for each math step, the chip's math circuits stay busy.
 
 ---
-## Slide 10: Where This Field Is Headed & Where Durable Value Accrues
-*Next 3–5 Years & Commercial Opportunity (2026–2031) · ~2.5 min · Layout: `north_stars` · Visual: `iso25d_pillar:memory-bandwidth-serving-and-hardware-codesign`*
+## Slide 5: What Universities, Research Labs and Companies Each See
+*Three views: universities, research labs, companies · about 3.0 minutes*
 
-**AI serving behaves like a smart power grid that routes each request to the smallest, fastest chip pool and reuses shared context across thousands of concurrent users**
+**Main gaps across the 16 pinned trends in this area (Measured).**
 
-- 2027–2028 shift: Serving clusters standardize on splitting prompt reading from word-by-word writing, sharing saved prompt memory across users, and running compact 4-bit number formats by default
-- Next bottleneck (2028–2030): As chip math gets even faster, electrical wire limits between chips, rack cooling, and grid power supply become the main ceiling on total serving capacity
-- Who buys: Cloud providers, AI application companies with heavy daily traffic, edge-device makers, and enterprise platform teams trying to cut monthly GPU bills
-- Moat vs. commodity: Renting raw unoptimized GPU hours becomes a low-margin commodity
+- Outlier-Aware Low-Bit Quantization (AWQ, SmoothQuant & SVDQuant): storing numbers with few bits while protecting rare large values. Status: in use at companies. Limit: information lost in rounding.
+- Paged Saved Prompt Memory, Attention Sinks & Unified Long-Context Serving: storing conversation notes in small fixed blocks. Status: growing fast. Limit: waiting for data to move.
+- Hardware-Co-Designed Edge Search, Patch SRAM & Ahead-of-Time Codegen: designing software and chip hardware together for small devices. Status: in use at companies. Limit: fixed hardware boundaries.
+- Kernel Compilers, CUDA Graphs & IO-Aware Hardware Execution: tools that arrange chip steps to cut data movement. Status: in use at companies. Limit: waiting for data to move.
 
-> **Speaker Notes:** 2031 picture: AI serving behaves like a smart power grid that routes each request to the smallest, fastest chip pool and reuses shared context across thousands of concurrent users. | Winning products: Memory-aware inference routers, shared prompt-memory fabrics, automated kernel compilers for new chips, and compact on-device runtimes for phones, cars, and laptops.
+> **Speaker Notes:** Gap for low-bit quantization (`sha256:54ab8998`). Storing weights with few bits cuts memory traffic. Weights are the model's stored numbers. But careless rounding can quietly harm reasoning and rare code cases. This happens unless the few channels with large values are smoothed or handled apart. Gap for paged prompt memory (`sha256:c05ddee7`). Paging stores notes in small blocks and removes wasted empty slots. But agent records of a million tokens still outgrow the fast memory of one GPU. A token is a word piece, and a GPU is the graphics chip most AI runs on. Fixing that needs separate retrieval, without losing recall of single facts in long text.
 
 ---
-## Slide 11: Next Steps & Q&A (WP-02)
-*Read the Whitepaper & Run the Lab · ~2.0 min · Layout: `qa` · Visual: `iso25d_limit:waiting_or_movement`*
+## Slide 6: Laptop Lab Result: lab02_memory_bandwidth_roofline
+*Lab results (Simulated) · about 2.5 minutes*
 
-**Full whitepaper: whitepapers/wp-02-memory-bandwidth-serving-and-hardware-codesign.md**
+**Writing for one user waits on memory (Simulated). Compact 4-bit numbers cut the wait about 4x, and serving 32 users together gives about 32x the output (Simulated).**
 
-- Read WP-02: Why Moving Data Costs More Time Than Doing the Math on Modern Chips
-- Inspect all 16 trend packets and 6 pinned papers
-- Run laptop Python lab `lab02_memory_bandwidth_roofline` locally without a GPU
-- Complete Human Meaning Review in the Workbench before publishing claims
+- 1 user, standard 16-bit numbers: 41.79 milliseconds per word (Simulated).
+- 1 user, compact 4-bit numbers: 10.45 milliseconds per word (Simulated).
+- 32 users served together, 16-bit numbers: 41.79 milliseconds per step (Simulated). Each step writes one word for every user in the group.
+- Speed-up from 4-bit numbers for one user: 4.0x (Simulated).
 
-> **Speaker Notes:** Invite audience questions focused on real production bottlenecks matching this wall.
+> **Speaker Notes:** Every number on this slide comes from a small laptop simulation of a chip. It is not a measurement of real hardware. Rerun it with `python3 labs/run_all_labs.py`; it gives the same numbers each time. The bit count says how much storage each stored number uses. Fewer bits mean fewer bytes to move for each word. The group of users shares one trip of the stored numbers per step, so the step time stays the same.
+
+---
+## Slide 7: FabricOS: Serving Built Around Memory
+*Platform plan · about 2.5 minutes*
+
+**FabricOS plans AI serving around memory speed. It splits question reading from word writing, shares prompt notes, stores small numbers and routes each request by traffic. It keeps shared records with Raft, so agent fleets grow without stalls or repeated actions.**
+
+- Live workspaces: `/fabric`, `/labs`, `/operations`.
+- Failure it avoids: buying faster math while single-user writing still waits on the wires to memory off the chip.
+- Next 2-week target (Planning estimate): test traffic-aware routing, shared prompt notes and safe majority-vote handoffs in the Fabric planner.
+
+> **Speaker Notes:** FabricOS is this project's platform plan for serving AI answers. Traffic-aware routing picks a serving setup that suits the current traffic pattern. Raft is a method that lets several computers agree on shared records by majority vote. The plan also asks that a repeated request has the same effect as one request. So a retried tool call does not run its side effect twice.
+
+---
+## Slide 8: Where This Rule Holds, and Where It Stops
+*Exact boundary · about 2.0 minutes*
+
+**The direct cause and its limits, with no shortcuts.**
+
+- Where the rule stops: with large enough user groups, or long questions read at once, the math units fill up first. Then smaller numbers stop speeding things up.
+- Limit behind this boundary: waiting for data to move.
+- Linked stress tests: 4 benchmarks recorded in this repo (Measured).
+
+> **Speaker Notes:** The rule holds while the chip waits on memory. Large user groups and long questions give the math units enough work to fill them. From that point the math units set the pace. Shrinking the stored numbers then no longer speeds up the work.
+
+---
+## Slide 9: What Would Prove This Wrong?
+*Disproof test and stop rules · about 2.5 minutes*
+
+**Double the math speed and keep memory speed fixed. If single-user time per word then falls by nearly half, memory movement is not what the chip waits on.**
+
+- Stop rule: drop traffic-based switching if moving saved notes adds more than 15 ms (Planning estimate).
+- Also drop it if it fails to beat the best fixed setup by at least 20% in useful output (Planning estimate).
+- Review status: `draft_awaiting_meaning_review` (`claims_allowed = false`). No claim here is approved yet.
+
+> **Speaker Notes:** The disproof test changes only the math speed. If the time per word falls by nearly half, the chip was waiting on math, not on memory. Then this talk's main claim is wrong. In the stop rule, ms means milliseconds. Useful output counts the requests that finish within their time targets.
+
+---
+## Slide 10: Where the Field May Head
+*Forecast, 2026–2031 · about 2.5 minutes*
+
+**Forecast: by 2031, AI serving may route each request to the smallest, fastest pool of chips. It may also reuse shared context across thousands of users at once.**
+
+- Forecast for 2027–2028: serving clusters may make three habits standard. They would split question reading from word writing, share saved prompt notes, and use compact 4-bit numbers by default (Planning estimate).
+- Forecast for 2028–2030, the next limit: as chip math speeds up, wires between chips, rack cooling and grid power may cap total serving capacity.
+- Likely buyers: cloud providers, AI app companies with heavy daily traffic, device makers, and company platform teams that want lower monthly GPU bills.
+- Market view: renting raw, untuned GPU time may become a low-margin commodity.
+
+> **Speaker Notes:** Say plainly that this slide is a forecast and a market view, not a result. Possible products are routers that know memory limits, shared prompt-memory systems, automatic compilers for new chips, and compact runtimes for phones, cars and laptops. A GPU is the graphics chip most AI serving runs on.
+
+---
+## Slide 11: Next Steps and Questions (WP-02)
+*Next steps · about 2.0 minutes*
+
+**Full whitepaper: `whitepapers/wp-02-memory-bandwidth-serving-and-hardware-codesign.md`.**
+
+- Read WP-02: Why Moving Data Costs More Time Than Doing the Math on Modern Chips.
+- Open all 16 trend packets (Measured) and the 6 pinned papers (Measured). A trend packet is the record file for one trend.
+- Run the laptop lab `lab02_memory_bandwidth_roofline` on your own machine. It needs no graphics card.
+- Before anyone publishes a claim, complete human Meaning Review in the Workbench.
+
+> **Speaker Notes:** Close with one concrete step. First, run `python3 labs/run_all_labs.py` and check that the lab numbers from this talk come back. Then pick one trend packet and complete its Meaning Review in the Workbench. Meaning Review is a person checking what a claim means before anyone may publish it. Take questions about real serving problems where the chip waits on memory.

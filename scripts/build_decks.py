@@ -639,6 +639,9 @@ def build_track_deck(
         "duration_min": cfg["duration_min"],
         "slide_count": len(slides),
         "fundamental_limit": wp["fundamental_limit"],
+        "lab_id": lab.get("lab_id", ""),
+        "whitepaper_code": wp["code"],
+        "whitepaper_slug": wp["slug"],
         "review_status": "draft_awaiting_meaning_review",
         "claims_allowed": False,
         "slides": slides,
@@ -866,14 +869,16 @@ def render_deck_md(deck: dict[str, Any]) -> str:
         f"# {deck['code']}: {deck['title']}",
         "",
         f"> **{deck['subtitle']}**",
-        f"> **Audience:** {deck['audience']} · **Duration:** {deck['duration_min']} min ({deck['slide_count']} slides) · `review_status: {deck['review_status']}` · `claims_allowed: false`",
+        *([f">", f"> {deck['opening']}"] if deck.get("opening") else []),
+        ">",
+        f"> **For:** {deck['audience']} · **Length:** about {deck['duration_min']} minutes, {deck['slide_count']} slides · `review_status: {deck['review_status']}` · `claims_allowed: false` (no claim is approved until a person finishes the Meaning Review)",
         "",
     ]
     for s in deck["slides"]:
         lines.extend([
             f"---",
             f"## Slide {s['number']}: {s['title']}",
-            f"*{s['kicker']} · ~{s['timing_min']} min · Layout: `{s['layout']}` · Visual: `{s['visual']['kind']}:{s['visual']['key']}`*",
+            f"*{s['kicker']} · about {s['timing_min']} minutes*",
             "",
             f"**{s['subtitle']}**",
             "",
@@ -888,8 +893,36 @@ def render_deck_md(deck: dict[str, Any]) -> str:
     return "\n".join(lines)
 
 
-def main() -> int:
-    DECKS_DIR.mkdir(parents=True, exist_ok=True)
+# An earlier version of the investor deck. No builder makes it any more; its JSON file is the source,
+# and this script keeps its Markdown, its plain words and its site page in step.
+EARLIER_DECKS: tuple[str, ...] = ("deck-06-investor-and-enterprise-pitch",)
+
+
+def apply_plain_words(deck: dict[str, Any]) -> dict[str, Any]:
+    """Swap each slide's wording for its plain-words version (scripts/deck_words/decks/<slug>.json).
+
+    deck_plain checks that the plain text brings in no number the built slide does not hold."""
+    from deck_plain import apply_slide, load, require_clean, require_no_new_numbers
+
+    plain = load(f"decks/{deck['slug']}.json")
+    if not plain:
+        return deck
+    out = dict(deck)
+    for key in ("title", "subtitle", "audience", "opening"):
+        if plain.get(key):
+            require_no_new_numbers(f"{deck['slug']} {key}", plain[key], deck, allowed=[str(i) for i in range(11)])
+            require_clean(f"{deck['slug']} {key}", plain[key])
+            out[key] = plain[key]
+    slides_plain = plain.get("slides") or {}
+    out["slides"] = [
+        apply_slide(s, slides_plain.get(str(s["number"])), f"{deck['slug']} slide {s['number']}", deck_source=deck)
+        for s in deck["slides"]
+    ]
+    return out
+
+
+def build_all_decks() -> tuple[list[dict[str, Any]], list[dict[str, Any]]]:
+    """The seven decks the site lists, and the earlier decks kept beside them, each in plain words."""
     wp_data = load_json(DATA_DIR / "whitepapers.json")
     all_wps = wp_data["whitepapers"]
     master_wp = all_wps[0]
@@ -901,30 +934,49 @@ def main() -> int:
     for cfg in TRACK_CONFIG:
         decks.append(build_track_deck(cfg, wp_by_pillar, ns_by_id))
     decks.append(build_investor_deck(master_wp, all_wps[1:], vision_map))
+    decks = [apply_plain_words(d) for d in decks]
+    earlier = [apply_plain_words(load_json(DECKS_DIR / f"{slug}.json")) for slug in EARLIER_DECKS]
+    return decks, earlier
 
-    for d in decks:
+
+def main() -> int:
+    DECKS_DIR.mkdir(parents=True, exist_ok=True)
+    decks, earlier = build_all_decks()
+
+    for d in decks + earlier:
         (DECKS_DIR / f"{d['slug']}.json").write_text(json.dumps(d, indent=2, ensure_ascii=False) + "\n", encoding="utf-8")
         (DECKS_DIR / f"{d['slug']}.md").write_text(render_deck_md(d), encoding="utf-8")
 
     idx_lines = [
-        "# Frontier Signal Atlas — Conference Slide Decks",
+        "# Frontier Signal Atlas: Presenter Slide Decks",
         "",
-        "Six conference-ready slide decks (1 flagship 45-min keynote + 5 platform track talks) built from verified local evidence, custom 2.5D isometric plates, and `signal-desk-ui` presentation archetypes.",
+        f"This folder holds {len(decks)} presenter decks (Measured): a keynote, five track talks and an investor deck. Each one is built by `scripts/build_decks.py` from this repository's own files, then reworded in plain words from `scripts/deck_words/decks/`.",
         "",
-        "| Code | Deck Title | Slides | Duration | Binding Limit |",
+        "| Code | Deck | Slides | Length | Fundamental limit |",
         "|---|---|---:|---:|---|",
     ]
     for d in decks:
         idx_lines.append(
             f"| **{d['code']}** | [{d['title']}]({d['slug']}.md) | {d['slide_count']} | {d['duration_min']} min | `{d['fundamental_limit']}` |"
         )
-    idx_lines.append("")
+    idx_lines.extend([
+        "",
+        "Slide counts and lengths are Measured: read from each deck file.",
+        "",
+        "## Earlier Version",
+        "",
+        *[f"- [{d['code']}: {d['title']}]({d['slug']}.md): an earlier version of the investor deck, {d['slide_count']} slides (Measured)." for d in earlier],
+        "",
+    ])
     (DECKS_DIR / "INDEX.md").write_text("\n".join(idx_lines), encoding="utf-8")
 
     (DATA_DIR / "decks.json").write_text(
         json.dumps({"deck_count": len(decks), "decks": decks}, indent=2, ensure_ascii=False) + "\n",
         encoding="utf-8",
     )
+    from deck_pages import build_all_deck_pages
+
+    build_all_deck_pages()
     total_slides = sum(d["slide_count"] for d in decks)
     print(f"build_decks: generated {len(decks)} conference decks ({total_slides} total slides) -> {DECKS_DIR}")
     return 0

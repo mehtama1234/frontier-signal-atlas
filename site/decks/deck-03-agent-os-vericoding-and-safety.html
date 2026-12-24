@@ -3,656 +3,142 @@
 <head>
   <meta charset="utf-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1" />
-  <title>DECK-03: AgentOS: Checked Code Changes &amp; Safe Tool Execution · Conference Deck</title>
-  <style>
-    :root { --espresso:#2c221e; --espresso-deep:#1f1714; --cream:#faf6f0; --paper:#fffdf9; --sand:#efe7dc; --ink:#261e1a; --muted:#66584f; --accent:#a64b2a; --teal:#1f5f5b; --border:#d5c7b4; }
-    * { box-sizing:border-box; }
-    body { margin:0; background:var(--sand); color:var(--ink); font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif; }
-    .deck-bar { display:flex; flex-wrap:wrap; align-items:center; justify-content:space-between; gap:0.6rem; padding:0.7rem 1.2rem; background:var(--espresso-deep); color:var(--cream); border-bottom:1px solid rgba(255,255,255,0.12); font-size:0.82rem; }
-    .deck-bar a { color:#e8c7aa; text-decoration:none; font-weight:600; }
-    .controls { display:flex; flex-wrap:wrap; gap:0.4rem; align-items:center; }
-    .controls button { background:var(--espresso); color:var(--cream); border:1px solid rgba(255,255,255,0.2); border-radius:6px; padding:0.35rem 0.7rem; cursor:pointer; font-size:0.8rem; }
-    .controls button:hover { border-color:#e8c7aa; background:#3a2d27; }
-    .stage-wrap { max-width:1180px; margin:1.3rem auto; padding:0 1rem 2rem; }
-    .slide { display:none; background:linear-gradient(155deg,#fffdf9 0%,#faf6f0 60%,#f3eadc 100%); border:1px solid var(--border); border-radius:14px; padding:2.1rem 2.3rem 1.5rem; min-height:610px; flex-direction:column; box-shadow:0 18px 46px rgba(44,34,30,0.12); }
-    .slide.active { display:flex; }
-    .slide-meta { display:flex; justify-content:space-between; align-items:center; gap:1rem; font-size:0.76rem; text-transform:uppercase; letter-spacing:0.08em; color:var(--accent); font-weight:700; margin-bottom:0.7rem; }
-    .counter { color:var(--muted); font-family:ui-monospace,monospace; }
-    .slide-title { font-family:Georgia,"Iowan Old Style",serif; font-size:clamp(1.5rem,2.7vw,2.2rem); margin:0 0 0.4rem; line-height:1.2; color:var(--espresso); }
-    .slide-sub { color:var(--muted); font-size:1rem; margin:0 0 1.2rem; max-width:85ch; }
-    .slide-grid { display:grid; grid-template-columns:1.05fr 1.15fr; gap:1.5rem; align-items:center; flex:1; }
-    @media (max-width:860px) { .slide-grid { grid-template-columns:1fr; } }
-    .slide-text ul { margin:0; padding-left:1.2rem; display:flex; flex-direction:column; gap:0.75rem; font-size:0.98rem; line-height:1.55; color:var(--ink); }
-    .slide-footer { display:flex; justify-content:space-between; gap:1rem; margin-top:1.2rem; padding-top:0.7rem; border-top:1px solid var(--border); font-size:0.74rem; color:var(--muted); font-family:ui-monospace,monospace; }
-    .speaker-notes { display:none; margin-top:0.9rem; padding:0.85rem 1rem; background:var(--sand); border-left:3px solid var(--accent); border-radius:6px; font-size:0.88rem; color:var(--ink); line-height:1.5; }
-    body.show-notes .speaker-notes { display:block; }
-    .grid-drawer { display:none; max-width:1180px; margin:0 auto 1.2rem; padding:0 1rem; grid-template-columns:repeat(auto-fit,minmax(210px,1fr)); gap:0.5rem; }
-    body.show-grid .grid-drawer { display:grid; }
-    .grid-thumb { text-align:left; background:var(--paper); color:var(--ink); border:1px solid var(--border); border-radius:8px; padding:0.65rem 0.8rem; cursor:pointer; font-size:0.8rem; }
-    .grid-thumb span { color:var(--accent); font-weight:700; }
-    .progress { height:4px; background:#3b2e28; width:100%; }
-    .progress-fill { height:100%; background:var(--accent); width:0%; transition:width 0.2s ease; }
-    @media print {
-      @page { size: 13.333in 7.5in; margin: 0; }
-      body { background:#faf6f0; color:#261e1a; }
-      .deck-bar, .grid-drawer, .progress { display:none !important; }
-      .stage-wrap { max-width:none; margin:0; padding:0; }
-      .slide { display:flex !important; page-break-after:always; break-after:page; border-radius:0; height:7.5in; min-height:7.5in; max-height:7.5in; padding:1.45rem 2.1rem 1.05rem; overflow:hidden; box-shadow:none; border:none; }
-      .slide:last-child { page-break-after:auto; break-after:auto; }
-      .speaker-notes { display:block !important; font-size:0.8rem; padding:0.55rem 0.85rem; margin-top:0.55rem; }
-    }
-  </style>
+  <title>DECK-03: AgentOS: Checked Code Changes and Safe Tool Use · Slide deck</title>
+  <link rel="stylesheet" href="../house-kit/fonts.css" />
+  <link rel="stylesheet" href="../house-kit/tokens.css" />
+  <link rel="stylesheet" href="../house-site/site.css" />
+  <link rel="stylesheet" href="../house-kit/components.css" />
+  <link rel="stylesheet" href="../house-kit/premium.css" />
+  <link rel="stylesheet" href="../house-site/decks.css" />
+  <script src="../house-site/decks.js" defer></script>
 </head>
-<body class="show-notes">
-  <header class="deck-bar">
-    <div><a href="../decks.html">&larr; All Conference Decks</a> · <strong>DECK-03</strong> · AgentOS: Checked Code Changes &amp; Safe Tool Execution</div>
-    <div class="controls">
-      <button id="prevBtn">&larr; Prev</button>
-      <span id="posLabel" style="font-family:ui-monospace,monospace;font-size:0.8rem;">1 / 10</span>
-      <button id="nextBtn">Next &rarr;</button>
-      <button id="notesBtn">Notes (N)</button>
-      <button id="gridBtn">Grid (G)</button>
-      <button id="printBtn">Export PDF (P)</button>
-    </div>
+<body class="dv-page">
+  <a class="dv-skip" href="#s1">Skip to the first slide</a>
+  <header class="dv-top">
+    <a class="dv-top__back" href="../decks.html">&larr; All slide decks</a>
+    <span class="dv-top__name"><b>DECK-03</b> AgentOS: Checked Code Changes and Safe Tool Use</span>
+    <span class="dv-top__end"><a class="dv-top__link" href="../pdf/decks/deck-03-agent-os-vericoding-and-safety.pdf">PDF</a></span>
   </header>
-  <div class="progress"><div class="progress-fill" id="progFill"></div></div>
-  <div class="grid-drawer" id="gridDrawer"><button class="grid-thumb" data-jump="0"><span>1.</span> AgentOS: Checked Code Changes &amp; Safe Tool Execution</button><button class="grid-thumb" data-jump="1"><span>2.</span> Why This Is a Real Problem Today</button><button class="grid-thumb" data-jump="2"><span>3.</span> Deep 5-Whys: Tracing the Failure to the Hard Limit</button><button class="grid-thumb" data-jump="3"><span>4.</span> Why the Modern Fix Works (Direct Cause)</button><button class="grid-thumb" data-jump="4"><span>5.</span> Academia vs. Industrial Lab vs. Industry Reality</button><button class="grid-thumb" data-jump="5"><span>6.</span> Measured Verification: lab03_vericoding_authority_gates</button><button class="grid-thumb" data-jump="6"><span>7.</span> AgentOS — Verifier-Caged Software Factories &amp; Bounded Execution</button><button class="grid-thumb" data-jump="7"><span>8.</span> Where This Rule Holds — and Where It Stops</button><button class="grid-thumb" data-jump="8"><span>9.</span> What Would Prove This Wrong (And What We Do Not Claim)</button><button class="grid-thumb" data-jump="9"><span>10.</span> Next Steps &amp; Q&amp;A (WP-04)</button></div>
-  <main class="stage-wrap"><section class="slide active" data-idx="0">
-  <div class="slide-meta">
-    <span class="kicker">Conference Track Talk · 25 Minutes · DECK-03</span>
-    <span class="counter">DECK-03 · Slide 1 / 10 · ~2.0 min</span>
+  <div class="dv-controls" data-controls hidden>
+    <button class="dv-btn dv-btn--line" type="button" data-prev>Previous slide</button>
+    <span class="dv-pos" data-pos aria-live="polite">1 of 11</span>
+    <button class="dv-btn dv-btn--line" type="button" data-next>Next slide</button>
+    <button class="dv-btn dv-btn--line" type="button" data-exit>Show all slides</button>
   </div>
-  <h1 class="slide-title">AgentOS: Checked Code Changes &amp; Safe Tool Execution</h1>
-  <p class="slide-sub">Enforcing Hard Permission Locks, Automated Tests &amp; Honest Multi-Agent Rules</p>
-  <div class="slide-grid">
-    <div class="slide-text"><ul><li>Hard Limit: Boundary Constraint</li><li>Covers 2 frontier topics &amp; 10 evidence-pinned trends</li><li>Verified by CPU lab `lab03_vericoding_authority_gates` &amp; 8 pinned papers</li><li>All claims remain draft_awaiting_meaning_review (claims_allowed = false)</li></ul></div>
-    <div class="slide-visual"><svg viewBox="0 0 560 330" role="img" aria-label="Rule Vault -&gt; Code Builder -&gt; Type / Test / Sandbox Airlock" class="iso25d-svg" xmlns="http://www.w3.org/2000/svg" style="width:100%;height:auto;display:block;border-radius:10px;background:linear-gradient(155deg,#fffdf9 0%,#faf6f0 55%,#f2e8da 100%);border:1px solid #d5c7b4;">
-  <defs>
-    <radialGradient id="isoGlow-84377" cx="50%" cy="52%" r="54%">
-      <stop offset="0%" stop-color="#a64b2a" stop-opacity="0.10" />
-      <stop offset="100%" stop-color="#a64b2a" stop-opacity="0" />
-    </radialGradient>
-  </defs>
-  <rect x="0" y="0" width="560" height="330" fill="url(#isoGlow-84377)" />
-  <rect x="16" y="12" width="188" height="21" rx="10.5" fill="#efe7dc" stroke="#a64b2a" stroke-opacity="0.65" stroke-width="0.9" />
-  <text x="110.0" y="25.8" text-anchor="middle" font-size="8.8" font-weight="700" letter-spacing="0.05em" fill="#a64b2a" font-family="-apple-system,BlinkMacSystemFont,Segoe UI,sans-serif">PILLAR · HARD BOUNDARY WALL</text>
-  <text x="544" y="25.5" text-anchor="end" font-size="8.8" fill="#66584f" font-family="ui-monospace,SFMono-Regular,monospace">2.5D DIAGRAM</text>
-  <text x="18" y="51" font-size="13" font-weight="700" fill="#2c221e" font-family="Georgia,serif">Rule Vault -&gt; Code Builder -&gt; Type / Test / Sandbox Airlock</text>
-  <line x1="16" y1="60" x2="544" y2="60" stroke="#e4d8c8" stroke-width="0.8" />
-  <polygon points="265.7,168.0 394.3,242.2 294.3,300.0 165.7,225.8" fill="#f3eadc" stroke="#cbbba6" stroke-width="1" />
-  <line x1="280.0" y1="176.2" x2="180.0" y2="234.0" stroke="rgba(44,34,30,0.10)" stroke-width="0.75" />
-  <line x1="294.3" y1="184.5" x2="194.3" y2="242.2" stroke="rgba(44,34,30,0.10)" stroke-width="0.75" />
-  <line x1="308.6" y1="192.8" x2="208.6" y2="250.5" stroke="rgba(44,34,30,0.10)" stroke-width="0.75" />
-  <line x1="322.9" y1="201.0" x2="222.8" y2="258.8" stroke="rgba(44,34,30,0.10)" stroke-width="0.75" />
-  <line x1="337.2" y1="209.2" x2="237.1" y2="267.0" stroke="rgba(44,34,30,0.10)" stroke-width="0.75" />
-  <line x1="351.4" y1="217.5" x2="251.4" y2="275.2" stroke="rgba(44,34,30,0.10)" stroke-width="0.75" />
-  <line x1="365.7" y1="225.8" x2="265.7" y2="283.5" stroke="rgba(44,34,30,0.10)" stroke-width="0.75" />
-  <line x1="380.0" y1="234.0" x2="280.0" y2="291.8" stroke="rgba(44,34,30,0.10)" stroke-width="0.75" />
-  <line x1="251.4" y1="176.2" x2="380.0" y2="250.5" stroke="rgba(44,34,30,0.10)" stroke-width="0.75" />
-  <line x1="237.1" y1="184.5" x2="365.7" y2="258.8" stroke="rgba(44,34,30,0.10)" stroke-width="0.75" />
-  <line x1="222.8" y1="192.8" x2="351.4" y2="267.0" stroke="rgba(44,34,30,0.10)" stroke-width="0.75" />
-  <line x1="208.6" y1="201.0" x2="337.2" y2="275.2" stroke="rgba(44,34,30,0.10)" stroke-width="0.75" />
-  <line x1="194.3" y1="209.2" x2="322.9" y2="283.5" stroke="rgba(44,34,30,0.10)" stroke-width="0.75" />
-  <line x1="180.0" y1="217.5" x2="308.6" y2="291.8" stroke="rgba(44,34,30,0.10)" stroke-width="0.75" />
-  <polygon points="240.0,191.9 260.0,203.5 222.8,224.9 202.8,213.4" fill="rgba(44,34,30,0.14)" />
-  <polygon points="202.8,209.2 222.8,220.8 222.8,181.2 202.8,169.7" fill="#345270" stroke="rgba(44,34,30,0.45)" stroke-width="0.9" />
-  <polygon points="260.0,199.3 222.8,220.8 222.8,181.2 260.0,159.8" fill="#22384e" stroke="rgba(44,34,30,0.45)" stroke-width="0.9" />
-  <polygon points="240.0,148.2 260.0,159.8 222.8,181.2 202.8,169.7" fill="#4c7296" stroke="rgba(44,34,30,0.45)" stroke-width="0.9" />
-  <polygon points="278.6,204.3 286.4,208.8 232.1,240.2 224.3,235.7" fill="rgba(44,34,30,0.14)" />
-  <polygon points="224.3,231.5 232.1,236.1 232.1,186.6 224.3,182.0" fill="#9b6412" stroke="rgba(44,34,30,0.45)" stroke-width="0.9" />
-  <polygon points="286.4,204.7 232.1,236.1 232.1,186.6 286.4,155.2" fill="#6e4408" stroke="rgba(44,34,30,0.45)" stroke-width="0.9" />
-  <polygon points="278.6,150.7 286.4,155.2 232.1,186.6 224.3,182.0" fill="#c78624" stroke="rgba(44,34,30,0.45)" stroke-width="0.9" />
-  <polygon points="298.6,215.8 306.4,220.4 252.1,251.7 244.3,247.2" fill="rgba(44,34,30,0.14)" />
-  <polygon points="244.3,243.1 252.1,247.6 252.1,191.5 244.3,187.0" fill="#a64b2a" stroke="rgba(44,34,30,0.45)" stroke-width="0.9" />
-  <polygon points="306.4,216.3 252.1,247.6 252.1,191.5 306.4,160.2" fill="#75321a" stroke="rgba(44,34,30,0.45)" stroke-width="0.9" />
-  <polygon points="298.6,155.6 306.4,160.2 252.1,191.5 244.3,187.0" fill="#c25b3a" stroke="rgba(44,34,30,0.45)" stroke-width="0.9" />
-  <polygon points="318.6,227.4 326.4,231.9 272.1,263.3 264.3,258.8" fill="rgba(44,34,30,0.14)" />
-  <polygon points="264.3,254.6 272.1,259.2 272.1,209.7 264.3,205.1" fill="#3b2e28" stroke="rgba(44,34,30,0.45)" stroke-width="0.9" />
-  <polygon points="326.4,227.8 272.1,259.2 272.1,209.7 326.4,178.3" fill="#261e1a" stroke="rgba(44,34,30,0.45)" stroke-width="0.9" />
-  <polygon points="318.6,173.8 326.4,178.3 272.1,209.7 264.3,205.1" fill="#5c4a42" stroke="rgba(44,34,30,0.45)" stroke-width="0.9" />
-  <polygon points="237.1,246.4 250.0,253.8 237.1,261.2 224.3,253.8" fill="rgba(44,34,30,0.14)" />
-  <polygon points="224.3,249.7 237.1,257.1 237.1,242.3 224.3,234.8" fill="#75321a" stroke="rgba(44,34,30,0.45)" stroke-width="0.9" />
-  <polygon points="250.0,249.7 237.1,257.1 237.1,242.3 250.0,234.8" fill="#4d1f0e" stroke="rgba(44,34,30,0.45)" stroke-width="0.9" />
-  <polygon points="237.1,227.4 250.0,234.8 237.1,242.3 224.3,234.8" fill="#a64b2a" stroke="rgba(44,34,30,0.45)" stroke-width="0.9" />
-  <polygon points="330.0,243.9 354.3,257.9 317.2,279.4 292.9,265.4" fill="rgba(44,34,30,0.14)" />
-  <polygon points="292.9,261.2 317.2,275.2 317.2,238.9 292.9,224.9" fill="#1f5f5b" stroke="rgba(44,34,30,0.45)" stroke-width="0.9" />
-  <polygon points="354.3,253.8 317.2,275.2 317.2,238.9 354.3,217.5" fill="#15423f" stroke="rgba(44,34,30,0.45)" stroke-width="0.9" />
-  <polygon points="330.0,203.5 354.3,217.5 317.2,238.9 292.9,224.9" fill="#2d7a74" stroke="rgba(44,34,30,0.45)" stroke-width="0.9" />
-  <line x1="241.4" y1="182.0" x2="311.4" y2="222.4" stroke="#1f5f5b" stroke-width="2.8" stroke-linecap="round" /><circle cx="311.4" cy="222.4" r="3.4" fill="#1f5f5b" />
-  <line x1="265.7" y1="210.9" x2="244.3" y2="236.5" stroke="#a64b2a" stroke-width="2.0" stroke-dasharray="6 4" stroke-linecap="round" /><circle cx="244.3" cy="236.5" r="3.4" fill="#a64b2a" />
-  <text x="128" y="102" text-anchor="middle" font-size="11" font-weight="700" fill="#2b4d6e" font-family="-apple-system,BlinkMacSystemFont,Segoe UI,sans-serif">Clear Rules &amp; Tests</text><text x="128" y="115" text-anchor="middle" font-size="9.5" fill="#66584f" font-family="-apple-system,BlinkMacSystemFont,Segoe UI,sans-serif">Machine-checkable spec</text>
-  <text x="284" y="84" text-anchor="middle" font-size="11" font-weight="700" fill="#a64b2a" font-family="-apple-system,BlinkMacSystemFont,Segoe UI,sans-serif">Compiler + Sandbox</text><text x="284" y="97" text-anchor="middle" font-size="9.5" fill="#66584f" font-family="-apple-system,BlinkMacSystemFont,Segoe UI,sans-serif">Blocks unsafe changes</text>
-  <text x="436" y="104" text-anchor="middle" font-size="11" font-weight="700" fill="#1f5f5b" font-family="-apple-system,BlinkMacSystemFont,Segoe UI,sans-serif">Scoped Merge Gate</text><text x="436" y="117" text-anchor="middle" font-size="9.5" fill="#66584f" font-family="-apple-system,BlinkMacSystemFont,Segoe UI,sans-serif">Small blast radius</text>
-  <line x1="16" y1="300" x2="544" y2="300" stroke="#d5c7b4" stroke-width="0.9" />
-  <text x="18" y="317" font-size="10" fill="#4f433b" font-family="-apple-system,BlinkMacSystemFont,Segoe UI,sans-serif">Automated compilers and sandbox tests catch bugs before human review.</text>
-</svg></div>
+  <main class="dv-deck" id="deck">
+    <section class="dv-slide dv-slide--first" id="s1" aria-labelledby="s1-h" data-slide>
+  <div class="dv-slide__text">
+    <p class="hk-kicker"><span>DECK-03</span><span>Slide 1 of 11</span></p>
+    <h1 id="s1-h" class="dv-title">AgentOS: Checked Code Changes and Safe Tool Use</h1>
+    <p class="dv-opening">This talk explains why AI programs that write code fast still leave teams waiting to ship safely. It is for software, agent platform and security teams, with or without a background in formal methods. You will learn which automatic checks and permission limits catch bad changes, where they stop, and which test would prove the idea wrong.</p>
+    <p class="dv-meta">11 slides · about 25 minutes · For: Software Engineering, Agent Platform &amp; Security Teams</p>
+    <ul class="dv-points"><li>Fundamental limit: hard boundaries. Some rules and permissions must never be crossed, so a machine must enforce them.</li><li>This talk covers 2 topics (Measured) and 10 trends with pinned evidence (Measured).</li><li>A laptop lab, <code>lab03_vericoding_authority_gates</code>, tests the main idea. The talk also draws on 8 pinned papers (Measured).</li><li>Every claim here is still a draft awaiting human review: <code>draft_awaiting_meaning_review</code>, <code>claims_allowed = false</code>.</li></ul>
+    <p class="dv-acts"><a class="dv-btn" href="#s2">Start with slide 2</a><button class="dv-btn dv-btn--line" type="button" data-present hidden>Present one slide at a time</button></p>
   </div>
-  <div class="slide-footer">
-    <span>Frontier Signal Atlas · First-Principles Plain-Language Conference Series</span>
-    <span>Review Gate: draft_awaiting_meaning_review (claims_allowed = false)</span>
+  <div class="dv-slide__fig"><figure class="hk-figure dv-fig"><div class="dv-bars" role="group" aria-label="Laptop lab lab03_vericoding_authority_gates: two runs compared"><p class="dv-bars__u">planted bugs that got through, out of 25 (lower is better)</p><ul><li><span class="dv-bars__k">People review the code alone</span><svg class="dv-bars__b" viewBox="0 0 100 10" preserveAspectRatio="none" aria-hidden="true"><rect class="dv-track" x="0" y="0" width="100" height="10"/><rect class="dv-bar" x="0" y="0" width="100.0" height="10"/></svg><b class="dv-bars__n">10</b></li><li><span class="dv-bars__k">Automatic checks, then people review</span><svg class="dv-bars__b" viewBox="0 0 100 10" preserveAspectRatio="none" aria-hidden="true"><rect class="dv-track" x="0" y="0" width="100" height="10"/><rect class="dv-bar dv-bar--focus" x="0" y="0" width="50.0" height="10"/></svg><b class="dv-bars__n">5</b></li></ul><p class="dv-bars__src">Source: data/exports/lab-verification-results.json, written by labs/run_all_labs.py (lab03_vericoding_authority_gates)</p></div><figcaption class="hk-figplate"><b class="hk-figplate__n">FIG. 1</b><span class="hk-figplate__t">Laptop lab lab03_vericoding_authority_gates: the usual way against the changed way</span><span class="hk-pill hk-label" data-hk-label>Simulated</span></figcaption></figure></div>
+  <details class="dv-notes"><summary>Speaker notes</summary><p>Introduce AgentOS to software engineering, agent platform and security teams. AgentOS is this project&#x27;s platform plan for AI coding agents. A coding agent is an AI program that writes and changes code, and runs tools, on its own. Start with the plain question: why does faster code writing not mean faster safe releases? Pinned evidence means each claim names its source file and a fingerprint code that shows the file has not changed.</p></details>
+</section><section class="dv-slide dv-slide--wide" id="s2" aria-labelledby="s2-h" data-slide>
+  <div class="dv-slide__text">
+    <p class="hk-kicker"><span>The problem</span><span>Slide 2 of 11</span></p>
+    <h2 id="s2-h" class="dv-h">Why This Matters Today</h2>
+    <p class="dv-sub">Why does writing code ten times faster still leave teams stuck waiting to ship safely?</p>
+    <ul class="dv-points"><li>Problem: faster code writing moves the wait to broken releases and tired reviewers.</li><li>Why it is hard: people miss quiet rule breaks in huge changes. Tests often check only the easy cases.</li><li>Everyday words in the record: draft, gate, map, cage, proof.</li></ul>
+    
   </div>
-  <aside class="speaker-notes"><strong>Speaker Notes (~2.0 min):</strong> Introduce AgentOS: Checked Code Changes &amp; Safe Tool Execution for Software Engineering, Agent Platform &amp; Security Teams. State the plain question immediately without assuming background.</aside>
-</section><section class="slide" data-idx="1">
-  <div class="slide-meta">
-    <span class="kicker">Plain-Language Puzzle</span>
-    <span class="counter">DECK-03 · Slide 2 / 10 · ~2.5 min</span>
+  
+  <details class="dv-notes"><summary>Speaker notes</summary><p>Coding programs can write thousands of lines in minutes. Human reviewers then face piles of neat-looking edits with quiet bugs inside. Faster typing alone moves the wait to broken releases and tired reviewers. Without automatic checks and tight permission limits, one bad edit can damage live data or running services.</p></details>
+</section><section class="dv-slide dv-slide--wide" id="s3" aria-labelledby="s3-h" data-slide>
+  <div class="dv-slide__text">
+    <p class="hk-kicker"><span>Root cause, step by step</span><span>Slide 3 of 11</span></p>
+    <h2 id="s3-h" class="dv-h">Five Whys: Tracing the Failure to Its Root Limit</h2>
+    <p class="dv-sub">Five cause-and-effect steps, each one leading to the next.</p>
+    <ul class="dv-points"><li>First cause: unchecked code moves the time cost from writing code to finding bugs and fixing outages.</li><li>Second cause: clean formatting hides broken rules across files. Human attention drops on huge changes.</li><li>Third cause: a program can pass three narrow examples and still break unlisted edge cases or security rules.</li><li>Fourth cause: one stray command or database edit can cause damage that cannot be undone.</li></ul>
+    
   </div>
-  <h1 class="slide-title">Why This Is a Real Problem Today</h1>
-  <p class="slide-sub">Why does generating code ten times faster still leave engineering teams stuck waiting to ship safely?</p>
-  <div class="slide-grid">
-    <div class="slide-text"><ul><li>Problem: Typing code faster alone shifts the bottleneck to broken releases and tired reviewers</li><li>Why it is hard: Human eyes miss quiet rule breaks when code changes are huge and tests only check easy cases</li><li>Everyday words: draft, gate, map, cage, proof</li></ul></div>
-    <div class="slide-visual"><svg viewBox="0 0 560 330" role="img" aria-label="Hard Boundary Wall — Physics &amp; Safety Fences Cannot Be Averaged" class="iso25d-svg" xmlns="http://www.w3.org/2000/svg" style="width:100%;height:auto;display:block;border-radius:10px;background:linear-gradient(155deg,#fffdf9 0%,#faf6f0 55%,#f2e8da 100%);border:1px solid #d5c7b4;">
-  <defs>
-    <radialGradient id="isoGlow-71619" cx="50%" cy="52%" r="54%">
-      <stop offset="0%" stop-color="#a64b2a" stop-opacity="0.10" />
-      <stop offset="100%" stop-color="#a64b2a" stop-opacity="0" />
-    </radialGradient>
-  </defs>
-  <rect x="0" y="0" width="560" height="330" fill="url(#isoGlow-71619)" />
-  <rect x="16" y="12" width="140" height="21" rx="10.5" fill="#efe7dc" stroke="#a64b2a" stroke-opacity="0.65" stroke-width="0.9" />
-  <text x="86.0" y="25.8" text-anchor="middle" font-size="8.8" font-weight="700" letter-spacing="0.05em" fill="#a64b2a" font-family="-apple-system,BlinkMacSystemFont,Segoe UI,sans-serif">FUNDAMENTAL LIMIT 5</text>
-  <text x="544" y="25.5" text-anchor="end" font-size="8.8" fill="#66584f" font-family="ui-monospace,SFMono-Regular,monospace">2.5D DIAGRAM</text>
-  <text x="18" y="51" font-size="13" font-weight="700" fill="#2c221e" font-family="Georgia,serif">Hard Boundary Wall — Physics &amp; Safety Fences Cannot Be Averaged</text>
-  <line x1="16" y1="60" x2="544" y2="60" stroke="#e4d8c8" stroke-width="0.8" />
-  <polygon points="265.3,164.0 397.8,240.5 294.7,300.0 162.2,223.5" fill="#f3eadc" stroke="#cbbba6" stroke-width="1" />
-  <line x1="280.0" y1="172.5" x2="176.9" y2="232.0" stroke="rgba(44,34,30,0.10)" stroke-width="0.75" />
-  <line x1="294.7" y1="181.0" x2="191.7" y2="240.5" stroke="rgba(44,34,30,0.10)" stroke-width="0.75" />
-  <line x1="309.4" y1="189.5" x2="206.4" y2="249.0" stroke="rgba(44,34,30,0.10)" stroke-width="0.75" />
-  <line x1="324.2" y1="198.0" x2="221.1" y2="257.5" stroke="rgba(44,34,30,0.10)" stroke-width="0.75" />
-  <line x1="338.9" y1="206.5" x2="235.8" y2="266.0" stroke="rgba(44,34,30,0.10)" stroke-width="0.75" />
-  <line x1="353.6" y1="215.0" x2="250.6" y2="274.5" stroke="rgba(44,34,30,0.10)" stroke-width="0.75" />
-  <line x1="368.3" y1="223.5" x2="265.3" y2="283.0" stroke="rgba(44,34,30,0.10)" stroke-width="0.75" />
-  <line x1="383.1" y1="232.0" x2="280.0" y2="291.5" stroke="rgba(44,34,30,0.10)" stroke-width="0.75" />
-  <line x1="250.6" y1="172.5" x2="383.1" y2="249.0" stroke="rgba(44,34,30,0.10)" stroke-width="0.75" />
-  <line x1="235.8" y1="181.0" x2="368.3" y2="257.5" stroke="rgba(44,34,30,0.10)" stroke-width="0.75" />
-  <line x1="221.1" y1="189.5" x2="353.6" y2="266.0" stroke="rgba(44,34,30,0.10)" stroke-width="0.75" />
-  <line x1="206.4" y1="198.0" x2="338.9" y2="274.5" stroke="rgba(44,34,30,0.10)" stroke-width="0.75" />
-  <line x1="191.7" y1="206.5" x2="324.2" y2="283.0" stroke="rgba(44,34,30,0.10)" stroke-width="0.75" />
-  <line x1="176.9" y1="215.0" x2="309.4" y2="291.5" stroke="rgba(44,34,30,0.10)" stroke-width="0.75" />
-  <polygon points="253.5,193.8 291.8,215.8 247.6,241.3 209.3,219.2" fill="rgba(44,34,30,0.14)" />
-  <polygon points="209.3,215.0 247.6,237.1 247.6,203.1 209.3,181.0" fill="#345270" stroke="rgba(44,34,30,0.45)" stroke-width="0.9" />
-  <polygon points="291.8,211.6 247.6,237.1 247.6,203.1 291.8,177.6" fill="#22384e" stroke="rgba(44,34,30,0.45)" stroke-width="0.9" />
-  <polygon points="253.5,155.5 291.8,177.6 247.6,203.1 209.3,181.0" fill="#4c7296" stroke="rgba(44,34,30,0.45)" stroke-width="0.9" />
-  <polygon points="308.0,211.6 316.1,216.3 248.3,255.4 240.2,250.7" fill="rgba(44,34,30,0.14)" />
-  <polygon points="240.2,246.4 248.3,251.1 248.3,186.5 240.2,181.8" fill="#a64b2a" stroke="rgba(44,34,30,0.45)" stroke-width="0.9" />
-  <polygon points="316.1,212.0 248.3,251.1 248.3,186.5 316.1,147.4" fill="#75321a" stroke="rgba(44,34,30,0.45)" stroke-width="0.9" />
-  <polygon points="308.0,142.8 316.1,147.4 248.3,186.5 240.2,181.8" fill="#c25b3a" stroke="rgba(44,34,30,0.45)" stroke-width="0.9" />
-  <polygon points="310.9,226.9 349.2,249.0 305.0,274.5 266.7,252.4" fill="rgba(44,34,30,0.14)" />
-  <polygon points="266.7,248.2 305.0,270.2 305.0,261.8 266.7,239.7" fill="rgba(166,75,42,0.20)" stroke="#a64b2a" stroke-width="0.9" />
-  <polygon points="349.2,244.8 305.0,270.2 305.0,261.8 349.2,236.2" fill="rgba(117,50,26,0.26)" stroke="#a64b2a" stroke-width="0.9" />
-  <polygon points="310.9,214.2 349.2,236.2 305.0,261.8 266.7,239.7" fill="rgba(166,75,42,0.14)" stroke="#a64b2a" stroke-width="0.9" />
-  <line x1="262.3" y1="186.1" x2="273.4" y2="192.5" stroke="#8a5a00" stroke-width="2.6" stroke-linecap="round" /><circle cx="273.4" cy="192.5" r="3.4" fill="#8a5a00" />
-  <text x="152" y="120" text-anchor="middle" font-size="11" font-weight="700" fill="#2b4d6e" font-family="-apple-system,BlinkMacSystemFont,Segoe UI,sans-serif">Safe Feasible Region</text><text x="152" y="133" text-anchor="middle" font-size="9.5" fill="#66584f" font-family="-apple-system,BlinkMacSystemFont,Segoe UI,sans-serif">Optimum sits on edge</text>
-  <text x="296" y="92" text-anchor="middle" font-size="11" font-weight="700" fill="#a64b2a" font-family="-apple-system,BlinkMacSystemFont,Segoe UI,sans-serif">Hard Physical / Safety Wall</text><text x="296" y="105" text-anchor="middle" font-size="9.5" fill="#66584f" font-family="-apple-system,BlinkMacSystemFont,Segoe UI,sans-serif">Cannot be averaged away</text>
-  <text x="426" y="168" text-anchor="middle" font-size="11" font-weight="700" fill="#75321a" font-family="-apple-system,BlinkMacSystemFont,Segoe UI,sans-serif">Forbidden Zone</text><text x="426" y="181" text-anchor="middle" font-size="9.5" fill="#66584f" font-family="-apple-system,BlinkMacSystemFont,Segoe UI,sans-serif">Crash or rule breach</text>
-  <line x1="16" y1="300" x2="544" y2="300" stroke="#d5c7b4" stroke-width="0.9" />
-  <text x="18" y="317" font-size="10" fill="#4f433b" font-family="-apple-system,BlinkMacSystemFont,Segoe UI,sans-serif">Real optima sit right against hard constraints; crossing the fence causes immediate failure.</text>
-</svg></div>
+  
+  <details class="dv-notes"><summary>Speaker notes</summary><p>The fifth why names the limit at the bottom: hard boundaries in logic and permissions. Software rules, type checks and permission locks must be enforced by machines, not hoped for. A type check is an automatic test that each value has the expected kind, such as a number or text.</p></details>
+</section><section class="dv-slide dv-slide--wide" id="s4" aria-labelledby="s4-h" data-slide>
+  <div class="dv-slide__text">
+    <p class="hk-kicker"><span>How the fix works</span><span>Slide 4 of 11</span></p>
+    <h2 id="s4-h" class="dv-h">Why the Current Fix Works</h2>
+    <p class="dv-sub">Strict permission limits cap what any automated tool can touch without human approval.</p>
+    <ul class="dv-points"><li>What changed: coding-agent pipelines now run checks before a human sees a change. They use authority maps, sealed replay spaces and formal rule checks.</li><li>Direct cause: automatic boundary checks reject forbidden changes in seconds. That shrinks the part of each change a human must understand.</li><li>Underlying rule: running rule checks and sealed tests on every draft removes broken edits before a reviewer opens the change.</li></ul>
+    
   </div>
-  <div class="slide-footer">
-    <span>Frontier Signal Atlas · First-Principles Plain-Language Conference Series</span>
-    <span>Review Gate: draft_awaiting_meaning_review (claims_allowed = false)</span>
+  
+  <details class="dv-notes"><summary>Speaker notes</summary><p>Walk across the diagram from left to right. First, write clear rules that a machine can check. An authority map records which parts of the code each change may touch. Second, run compilers, type checks, broad tests and sealed test spaces on every edit. A sealed test space runs the code away from real data and live services. Third, a human reads only the edits that pass. Strict permission limits cap what any automated tool can touch without human approval.</p></details>
+</section><section class="dv-slide dv-slide--wide" id="s5" aria-labelledby="s5-h" data-slide>
+  <div class="dv-slide__text">
+    <p class="hk-kicker"><span>Three views: universities, research labs, companies</span><span>Slide 5 of 11</span></p>
+    <h2 id="s5-h" class="dv-h">What Universities, Research Labs and Companies Each See</h2>
+    <p class="dv-sub">Main gaps across the 10 pinned trends in this area (Measured).</p>
+    <ul class="dv-points"><li>Agent Harnesses, Tool Ergonomics &amp; Progressive-Disclosure Skills: the software around an agent, and tool instructions loaded only when needed. Status: growing fast. Limit: waiting for data to move.</li><li>Context Engineering, Spec-Driven Dev &amp; Authority Maps: choosing what an agent reads, and writing the rules first. Status: in use at companies. Limit: missing or wrong information.</li><li>Agentic Code Review, Security Noise &amp; The Understanding Bottleneck: AI review of code, and humans who cannot keep up. Status: held up by an unsolved problem. Limit: score versus real goal.</li><li>Coding Evals, Benchmark Contamination &amp; Private Repo Regression Suites: tests of coding agents, and test answers leaking into training data. Status: held up by an unsolved problem. Limit: score versus real goal.</li></ul>
+    
   </div>
-  <aside class="speaker-notes"><strong>Speaker Notes (~2.5 min):</strong> Full context: Coding programs can write thousands of lines in minutes, flooding human reviewers with neat-looking edits that hide quiet bugs. Typing code faster alone shifts the bottleneck to broken releases and tired reviewers. Human eyes miss quiet rule breaks when code changes are huge and tests only check easy cases. Without automated machine checks and tight permission limits, one bad edit can damage live data or running services.</aside>
-</section><section class="slide" data-idx="2">
-  <div class="slide-meta">
-    <span class="kicker">First-Principles Root Cause</span>
-    <span class="counter">DECK-03 · Slide 3 / 10 · ~3.0 min</span>
+  
+  <details class="dv-notes"><summary>Speaker notes</summary><p>Gap for agent harnesses (<code>sha256:0f343391</code>). Companies first handed every raw tool to the agent at once through MCP, a standard for connecting tools to AI agents. The CS146S course and this project&#x27;s lab show the cost. Loading 120 always-on tool descriptions used 22,800 tokens per turn (Simulated). Loading skills only when needed used 3,780 tokens per turn (Simulated). A token is a word piece the model reads. Gap for context engineering (<code>sha256:59a95f9e</code>). Teams assume an <code>AGENTS.md</code> file fixes context errors. The Switchyard codebase from the CS146S course shows the opposite. There, <code>AGENTS.md</code> said &#x27;at-most-once&#x27; and &#x27;API assigns IDs&#x27;. Accepted design records <code>ADR-0009/0008</code> required &#x27;at-least-once&#x27; and &#x27;router assigns IDs&#x27;. An unranked root file then feeds the agent wrong instructions.</p></details>
+</section><section class="dv-slide" id="s6" aria-labelledby="s6-h" data-slide>
+  <div class="dv-slide__text">
+    <p class="hk-kicker"><span>Lab results (Simulated)</span><span>Slide 6 of 11</span></p>
+    <h2 id="s6-h" class="dv-h">Laptop Lab Result: lab03_vericoding_authority_gates</h2>
+    <p class="dv-sub">Authority maps and rule checks catch boundary bugs before human review (Simulated). They cut the bugs that slip through.</p>
+    <ul class="dv-points"><li>Test bugs planted in the code: 25 (Simulated).</li><li>Bugs missed by human review alone: 10 (Simulated).</li><li>Bugs missed with automatic checks plus review: 5 (Simulated).</li><li>Drop in bugs that slip through: 50.0% (Simulated).</li></ul>
+    
   </div>
-  <h1 class="slide-title">Deep 5-Whys: Tracing the Failure to the Hard Limit</h1>
-  <p class="slide-sub">Five direct cause-and-effect steps with zero vague words.</p>
-  <div class="slide-grid">
-    <div class="slide-text"><ul><li>Why 1: Unchecked code shifts the time cost from writing into finding bugs and fixing outages</li><li>Why 2: Clean formatting hides broken rules across files, and human attention drops on huge changes</li><li>Why 3: A program can pass three narrow examples while breaking unlisted edge cases or security rules</li><li>Why 4: One stray command or database edit can cause damage that cannot be undone</li></ul></div>
-    <div class="slide-visual"><svg viewBox="0 0 560 330" role="img" aria-label="Rule Vault -&gt; Code Builder -&gt; Type / Test / Sandbox Airlock" class="iso25d-svg" xmlns="http://www.w3.org/2000/svg" style="width:100%;height:auto;display:block;border-radius:10px;background:linear-gradient(155deg,#fffdf9 0%,#faf6f0 55%,#f2e8da 100%);border:1px solid #d5c7b4;">
-  <defs>
-    <radialGradient id="isoGlow-84377" cx="50%" cy="52%" r="54%">
-      <stop offset="0%" stop-color="#a64b2a" stop-opacity="0.10" />
-      <stop offset="100%" stop-color="#a64b2a" stop-opacity="0" />
-    </radialGradient>
-  </defs>
-  <rect x="0" y="0" width="560" height="330" fill="url(#isoGlow-84377)" />
-  <rect x="16" y="12" width="188" height="21" rx="10.5" fill="#efe7dc" stroke="#a64b2a" stroke-opacity="0.65" stroke-width="0.9" />
-  <text x="110.0" y="25.8" text-anchor="middle" font-size="8.8" font-weight="700" letter-spacing="0.05em" fill="#a64b2a" font-family="-apple-system,BlinkMacSystemFont,Segoe UI,sans-serif">PILLAR · HARD BOUNDARY WALL</text>
-  <text x="544" y="25.5" text-anchor="end" font-size="8.8" fill="#66584f" font-family="ui-monospace,SFMono-Regular,monospace">2.5D DIAGRAM</text>
-  <text x="18" y="51" font-size="13" font-weight="700" fill="#2c221e" font-family="Georgia,serif">Rule Vault -&gt; Code Builder -&gt; Type / Test / Sandbox Airlock</text>
-  <line x1="16" y1="60" x2="544" y2="60" stroke="#e4d8c8" stroke-width="0.8" />
-  <polygon points="265.7,168.0 394.3,242.2 294.3,300.0 165.7,225.8" fill="#f3eadc" stroke="#cbbba6" stroke-width="1" />
-  <line x1="280.0" y1="176.2" x2="180.0" y2="234.0" stroke="rgba(44,34,30,0.10)" stroke-width="0.75" />
-  <line x1="294.3" y1="184.5" x2="194.3" y2="242.2" stroke="rgba(44,34,30,0.10)" stroke-width="0.75" />
-  <line x1="308.6" y1="192.8" x2="208.6" y2="250.5" stroke="rgba(44,34,30,0.10)" stroke-width="0.75" />
-  <line x1="322.9" y1="201.0" x2="222.8" y2="258.8" stroke="rgba(44,34,30,0.10)" stroke-width="0.75" />
-  <line x1="337.2" y1="209.2" x2="237.1" y2="267.0" stroke="rgba(44,34,30,0.10)" stroke-width="0.75" />
-  <line x1="351.4" y1="217.5" x2="251.4" y2="275.2" stroke="rgba(44,34,30,0.10)" stroke-width="0.75" />
-  <line x1="365.7" y1="225.8" x2="265.7" y2="283.5" stroke="rgba(44,34,30,0.10)" stroke-width="0.75" />
-  <line x1="380.0" y1="234.0" x2="280.0" y2="291.8" stroke="rgba(44,34,30,0.10)" stroke-width="0.75" />
-  <line x1="251.4" y1="176.2" x2="380.0" y2="250.5" stroke="rgba(44,34,30,0.10)" stroke-width="0.75" />
-  <line x1="237.1" y1="184.5" x2="365.7" y2="258.8" stroke="rgba(44,34,30,0.10)" stroke-width="0.75" />
-  <line x1="222.8" y1="192.8" x2="351.4" y2="267.0" stroke="rgba(44,34,30,0.10)" stroke-width="0.75" />
-  <line x1="208.6" y1="201.0" x2="337.2" y2="275.2" stroke="rgba(44,34,30,0.10)" stroke-width="0.75" />
-  <line x1="194.3" y1="209.2" x2="322.9" y2="283.5" stroke="rgba(44,34,30,0.10)" stroke-width="0.75" />
-  <line x1="180.0" y1="217.5" x2="308.6" y2="291.8" stroke="rgba(44,34,30,0.10)" stroke-width="0.75" />
-  <polygon points="240.0,191.9 260.0,203.5 222.8,224.9 202.8,213.4" fill="rgba(44,34,30,0.14)" />
-  <polygon points="202.8,209.2 222.8,220.8 222.8,181.2 202.8,169.7" fill="#345270" stroke="rgba(44,34,30,0.45)" stroke-width="0.9" />
-  <polygon points="260.0,199.3 222.8,220.8 222.8,181.2 260.0,159.8" fill="#22384e" stroke="rgba(44,34,30,0.45)" stroke-width="0.9" />
-  <polygon points="240.0,148.2 260.0,159.8 222.8,181.2 202.8,169.7" fill="#4c7296" stroke="rgba(44,34,30,0.45)" stroke-width="0.9" />
-  <polygon points="278.6,204.3 286.4,208.8 232.1,240.2 224.3,235.7" fill="rgba(44,34,30,0.14)" />
-  <polygon points="224.3,231.5 232.1,236.1 232.1,186.6 224.3,182.0" fill="#9b6412" stroke="rgba(44,34,30,0.45)" stroke-width="0.9" />
-  <polygon points="286.4,204.7 232.1,236.1 232.1,186.6 286.4,155.2" fill="#6e4408" stroke="rgba(44,34,30,0.45)" stroke-width="0.9" />
-  <polygon points="278.6,150.7 286.4,155.2 232.1,186.6 224.3,182.0" fill="#c78624" stroke="rgba(44,34,30,0.45)" stroke-width="0.9" />
-  <polygon points="298.6,215.8 306.4,220.4 252.1,251.7 244.3,247.2" fill="rgba(44,34,30,0.14)" />
-  <polygon points="244.3,243.1 252.1,247.6 252.1,191.5 244.3,187.0" fill="#a64b2a" stroke="rgba(44,34,30,0.45)" stroke-width="0.9" />
-  <polygon points="306.4,216.3 252.1,247.6 252.1,191.5 306.4,160.2" fill="#75321a" stroke="rgba(44,34,30,0.45)" stroke-width="0.9" />
-  <polygon points="298.6,155.6 306.4,160.2 252.1,191.5 244.3,187.0" fill="#c25b3a" stroke="rgba(44,34,30,0.45)" stroke-width="0.9" />
-  <polygon points="318.6,227.4 326.4,231.9 272.1,263.3 264.3,258.8" fill="rgba(44,34,30,0.14)" />
-  <polygon points="264.3,254.6 272.1,259.2 272.1,209.7 264.3,205.1" fill="#3b2e28" stroke="rgba(44,34,30,0.45)" stroke-width="0.9" />
-  <polygon points="326.4,227.8 272.1,259.2 272.1,209.7 326.4,178.3" fill="#261e1a" stroke="rgba(44,34,30,0.45)" stroke-width="0.9" />
-  <polygon points="318.6,173.8 326.4,178.3 272.1,209.7 264.3,205.1" fill="#5c4a42" stroke="rgba(44,34,30,0.45)" stroke-width="0.9" />
-  <polygon points="237.1,246.4 250.0,253.8 237.1,261.2 224.3,253.8" fill="rgba(44,34,30,0.14)" />
-  <polygon points="224.3,249.7 237.1,257.1 237.1,242.3 224.3,234.8" fill="#75321a" stroke="rgba(44,34,30,0.45)" stroke-width="0.9" />
-  <polygon points="250.0,249.7 237.1,257.1 237.1,242.3 250.0,234.8" fill="#4d1f0e" stroke="rgba(44,34,30,0.45)" stroke-width="0.9" />
-  <polygon points="237.1,227.4 250.0,234.8 237.1,242.3 224.3,234.8" fill="#a64b2a" stroke="rgba(44,34,30,0.45)" stroke-width="0.9" />
-  <polygon points="330.0,243.9 354.3,257.9 317.2,279.4 292.9,265.4" fill="rgba(44,34,30,0.14)" />
-  <polygon points="292.9,261.2 317.2,275.2 317.2,238.9 292.9,224.9" fill="#1f5f5b" stroke="rgba(44,34,30,0.45)" stroke-width="0.9" />
-  <polygon points="354.3,253.8 317.2,275.2 317.2,238.9 354.3,217.5" fill="#15423f" stroke="rgba(44,34,30,0.45)" stroke-width="0.9" />
-  <polygon points="330.0,203.5 354.3,217.5 317.2,238.9 292.9,224.9" fill="#2d7a74" stroke="rgba(44,34,30,0.45)" stroke-width="0.9" />
-  <line x1="241.4" y1="182.0" x2="311.4" y2="222.4" stroke="#1f5f5b" stroke-width="2.8" stroke-linecap="round" /><circle cx="311.4" cy="222.4" r="3.4" fill="#1f5f5b" />
-  <line x1="265.7" y1="210.9" x2="244.3" y2="236.5" stroke="#a64b2a" stroke-width="2.0" stroke-dasharray="6 4" stroke-linecap="round" /><circle cx="244.3" cy="236.5" r="3.4" fill="#a64b2a" />
-  <text x="128" y="102" text-anchor="middle" font-size="11" font-weight="700" fill="#2b4d6e" font-family="-apple-system,BlinkMacSystemFont,Segoe UI,sans-serif">Clear Rules &amp; Tests</text><text x="128" y="115" text-anchor="middle" font-size="9.5" fill="#66584f" font-family="-apple-system,BlinkMacSystemFont,Segoe UI,sans-serif">Machine-checkable spec</text>
-  <text x="284" y="84" text-anchor="middle" font-size="11" font-weight="700" fill="#a64b2a" font-family="-apple-system,BlinkMacSystemFont,Segoe UI,sans-serif">Compiler + Sandbox</text><text x="284" y="97" text-anchor="middle" font-size="9.5" fill="#66584f" font-family="-apple-system,BlinkMacSystemFont,Segoe UI,sans-serif">Blocks unsafe changes</text>
-  <text x="436" y="104" text-anchor="middle" font-size="11" font-weight="700" fill="#1f5f5b" font-family="-apple-system,BlinkMacSystemFont,Segoe UI,sans-serif">Scoped Merge Gate</text><text x="436" y="117" text-anchor="middle" font-size="9.5" fill="#66584f" font-family="-apple-system,BlinkMacSystemFont,Segoe UI,sans-serif">Small blast radius</text>
-  <line x1="16" y1="300" x2="544" y2="300" stroke="#d5c7b4" stroke-width="0.9" />
-  <text x="18" y="317" font-size="10" fill="#4f433b" font-family="-apple-system,BlinkMacSystemFont,Segoe UI,sans-serif">Automated compilers and sandbox tests catch bugs before human review.</text>
-</svg></div>
+  <div class="dv-slide__fig"><figure class="hk-figure dv-fig"><div class="dv-bars" role="group" aria-label="Laptop lab lab03_vericoding_authority_gates: two runs compared"><p class="dv-bars__u">planted bugs that got through, out of 25 (lower is better)</p><ul><li><span class="dv-bars__k">People review the code alone</span><svg class="dv-bars__b" viewBox="0 0 100 10" preserveAspectRatio="none" aria-hidden="true"><rect class="dv-track" x="0" y="0" width="100" height="10"/><rect class="dv-bar" x="0" y="0" width="100.0" height="10"/></svg><b class="dv-bars__n">10</b></li><li><span class="dv-bars__k">Automatic checks, then people review</span><svg class="dv-bars__b" viewBox="0 0 100 10" preserveAspectRatio="none" aria-hidden="true"><rect class="dv-track" x="0" y="0" width="100" height="10"/><rect class="dv-bar" x="0" y="0" width="50.0" height="10"/></svg><b class="dv-bars__n">5</b></li></ul><p class="dv-bars__src">Source: data/exports/lab-verification-results.json, written by labs/run_all_labs.py (lab03_vericoding_authority_gates)</p></div><figcaption class="hk-figplate"><b class="hk-figplate__n">FIG. 2</b><span class="hk-figplate__t">Laptop lab lab03_vericoding_authority_gates: the usual way against the changed way</span><span class="hk-pill hk-label" data-hk-label>Simulated</span></figcaption></figure></div>
+  <details class="dv-notes"><summary>Speaker notes</summary><p>Every number on this slide comes from a small laptop simulation. It is not a measurement of a real engineering team. Rerun it with <code>python3 labs/run_all_labs.py</code>; it gives the same numbers each time. Planted bugs are known mistakes put in on purpose. Because the lab knows every planted bug, it can count how many each method misses.</p></details>
+</section><section class="dv-slide dv-slide--wide" id="s7" aria-labelledby="s7-h" data-slide>
+  <div class="dv-slide__text">
+    <p class="hk-kicker"><span>Platform plan</span><span>Slide 7 of 11</span></p>
+    <h2 id="s7-h" class="dv-h">AgentOS: Agents Inside Checks and Limited Permissions</h2>
+    <p class="dv-sub">AgentOS runs coding and operations agents inside tool locks with the fewest permissions needed. It adds authority maps, sealed replay spaces that cannot be changed, and formal rule checks.</p>
+    <ul class="dv-points"><li>Live workspaces: <code>/agents</code>, <code>/operations</code>, <code>/</code>.</li><li>Failure it avoids: relying on prompts that ask the model to refuse risky actions. A fixed tool lock blocks the same actions every time.</li><li>Next 2-week target (Planning estimate): enforce tool locks, authority maps and TITO checked step logs in long-running AgentOS jobs.</li></ul>
+    
   </div>
-  <div class="slide-footer">
-    <span>Frontier Signal Atlas · First-Principles Plain-Language Conference Series</span>
-    <span>Review Gate: draft_awaiting_meaning_review (claims_allowed = false)</span>
+  
+  <details class="dv-notes"><summary>Speaker notes</summary><p>AgentOS is this project&#x27;s platform plan for coding agents. A tool lock with the fewest permissions lets an agent use only the actions its task needs. A sealed replay space records each run so that it can be replayed and checked later. A formal rule check proves that a stated rule still holds after a change. The plan changes review from reading raw changes line by line to checking that stated rules still hold.</p></details>
+</section><section class="dv-slide dv-slide--wide" id="s8" aria-labelledby="s8-h" data-slide>
+  <div class="dv-slide__text">
+    <p class="hk-kicker"><span>Exact boundary</span><span>Slide 8 of 11</span></p>
+    <h2 id="s8-h" class="dv-h">Where This Rule Holds, and Where It Stops</h2>
+    <p class="dv-sub">The direct cause and its limits, with no shortcuts.</p>
+    <ul class="dv-points"><li>Where the rule stops: automatic gates catch only rules that someone has written down. Unstated product intent still needs human design review.</li><li>Limit behind this boundary: hard boundaries that software must not cross.</li><li>Linked stress tests: 4 benchmarks recorded in this repo (Measured).</li></ul>
+    
   </div>
-  <aside class="speaker-notes"><strong>Speaker Notes (~3.0 min):</strong> Full 5-Whys landing on Why 5: Why 5: What hard limit sits at the bottom? Hard Physical and Logic Boundaries: software rules, type checks, and permission locks must be enforced automatically rather than hoped for.</aside>
-</section><section class="slide" data-idx="3">
-  <div class="slide-meta">
-    <span class="kicker">2.5D System Architecture</span>
-    <span class="counter">DECK-03 · Slide 4 / 10 · ~3.0 min</span>
+  
+  <details class="dv-notes"><summary>Speaker notes</summary><p>Automatic gates check only the rules someone has written down. What the product should do, when nobody has stated it, stays outside their reach. People still need to review the design for that.</p></details>
+</section><section class="dv-slide dv-slide--bounds dv-slide--wide" id="s9" aria-labelledby="s9-h" data-slide>
+  <div class="dv-slide__text">
+    <p class="hk-kicker"><span>Disproof test and stop rules</span><span>Slide 9 of 11</span></p>
+    <h2 id="s9-h" class="dv-h">What Would Prove This Wrong?</h2>
+    <p class="dv-sub">The gate design fails if authority maps and rule checks cut slipped bugs by less than 20% (Planning estimate). It also fails if their upkeep costs more time than review saves.</p>
+    <ul class="dv-points"><li>Stop rule: stop writing formal rule checks if upkeep takes more than 3 engineer-days per module (Planning estimate). Also stop if fewer than 60% of rules are proved automatically (Planning estimate).</li><li>Review status: <code>draft_awaiting_meaning_review</code> (<code>claims_allowed = false</code>). No claim here is approved yet.</li></ul>
+    
   </div>
-  <h1 class="slide-title">Why the Modern Fix Works (Direct Cause)</h1>
-  <p class="slide-sub">Strict permission limits cap what any automated tool can touch without human approval</p>
-  <div class="slide-grid">
-    <div class="slide-text"><ul><li>What changed: Modern coding-agent pipelines add machine-checked authority maps, isolated replay cages, and formal property checks before a human ever inspects a patch</li><li>Direct cause: Automatic boundary checks reject illegal state transitions and unauthorized edits in seconds, shrinking the diff surface a human must understand</li><li>Physical rule: Running automated rule checks and isolated test rooms on every code draft filters out broken edits before a human reviewer ever opens the change</li></ul></div>
-    <div class="slide-visual"><svg viewBox="0 0 560 330" role="img" aria-label="Rule Vault -&gt; Code Builder -&gt; Type / Test / Sandbox Airlock" class="iso25d-svg" xmlns="http://www.w3.org/2000/svg" style="width:100%;height:auto;display:block;border-radius:10px;background:linear-gradient(155deg,#fffdf9 0%,#faf6f0 55%,#f2e8da 100%);border:1px solid #d5c7b4;">
-  <defs>
-    <radialGradient id="isoGlow-84377" cx="50%" cy="52%" r="54%">
-      <stop offset="0%" stop-color="#a64b2a" stop-opacity="0.10" />
-      <stop offset="100%" stop-color="#a64b2a" stop-opacity="0" />
-    </radialGradient>
-  </defs>
-  <rect x="0" y="0" width="560" height="330" fill="url(#isoGlow-84377)" />
-  <rect x="16" y="12" width="188" height="21" rx="10.5" fill="#efe7dc" stroke="#a64b2a" stroke-opacity="0.65" stroke-width="0.9" />
-  <text x="110.0" y="25.8" text-anchor="middle" font-size="8.8" font-weight="700" letter-spacing="0.05em" fill="#a64b2a" font-family="-apple-system,BlinkMacSystemFont,Segoe UI,sans-serif">PILLAR · HARD BOUNDARY WALL</text>
-  <text x="544" y="25.5" text-anchor="end" font-size="8.8" fill="#66584f" font-family="ui-monospace,SFMono-Regular,monospace">2.5D DIAGRAM</text>
-  <text x="18" y="51" font-size="13" font-weight="700" fill="#2c221e" font-family="Georgia,serif">Rule Vault -&gt; Code Builder -&gt; Type / Test / Sandbox Airlock</text>
-  <line x1="16" y1="60" x2="544" y2="60" stroke="#e4d8c8" stroke-width="0.8" />
-  <polygon points="265.7,168.0 394.3,242.2 294.3,300.0 165.7,225.8" fill="#f3eadc" stroke="#cbbba6" stroke-width="1" />
-  <line x1="280.0" y1="176.2" x2="180.0" y2="234.0" stroke="rgba(44,34,30,0.10)" stroke-width="0.75" />
-  <line x1="294.3" y1="184.5" x2="194.3" y2="242.2" stroke="rgba(44,34,30,0.10)" stroke-width="0.75" />
-  <line x1="308.6" y1="192.8" x2="208.6" y2="250.5" stroke="rgba(44,34,30,0.10)" stroke-width="0.75" />
-  <line x1="322.9" y1="201.0" x2="222.8" y2="258.8" stroke="rgba(44,34,30,0.10)" stroke-width="0.75" />
-  <line x1="337.2" y1="209.2" x2="237.1" y2="267.0" stroke="rgba(44,34,30,0.10)" stroke-width="0.75" />
-  <line x1="351.4" y1="217.5" x2="251.4" y2="275.2" stroke="rgba(44,34,30,0.10)" stroke-width="0.75" />
-  <line x1="365.7" y1="225.8" x2="265.7" y2="283.5" stroke="rgba(44,34,30,0.10)" stroke-width="0.75" />
-  <line x1="380.0" y1="234.0" x2="280.0" y2="291.8" stroke="rgba(44,34,30,0.10)" stroke-width="0.75" />
-  <line x1="251.4" y1="176.2" x2="380.0" y2="250.5" stroke="rgba(44,34,30,0.10)" stroke-width="0.75" />
-  <line x1="237.1" y1="184.5" x2="365.7" y2="258.8" stroke="rgba(44,34,30,0.10)" stroke-width="0.75" />
-  <line x1="222.8" y1="192.8" x2="351.4" y2="267.0" stroke="rgba(44,34,30,0.10)" stroke-width="0.75" />
-  <line x1="208.6" y1="201.0" x2="337.2" y2="275.2" stroke="rgba(44,34,30,0.10)" stroke-width="0.75" />
-  <line x1="194.3" y1="209.2" x2="322.9" y2="283.5" stroke="rgba(44,34,30,0.10)" stroke-width="0.75" />
-  <line x1="180.0" y1="217.5" x2="308.6" y2="291.8" stroke="rgba(44,34,30,0.10)" stroke-width="0.75" />
-  <polygon points="240.0,191.9 260.0,203.5 222.8,224.9 202.8,213.4" fill="rgba(44,34,30,0.14)" />
-  <polygon points="202.8,209.2 222.8,220.8 222.8,181.2 202.8,169.7" fill="#345270" stroke="rgba(44,34,30,0.45)" stroke-width="0.9" />
-  <polygon points="260.0,199.3 222.8,220.8 222.8,181.2 260.0,159.8" fill="#22384e" stroke="rgba(44,34,30,0.45)" stroke-width="0.9" />
-  <polygon points="240.0,148.2 260.0,159.8 222.8,181.2 202.8,169.7" fill="#4c7296" stroke="rgba(44,34,30,0.45)" stroke-width="0.9" />
-  <polygon points="278.6,204.3 286.4,208.8 232.1,240.2 224.3,235.7" fill="rgba(44,34,30,0.14)" />
-  <polygon points="224.3,231.5 232.1,236.1 232.1,186.6 224.3,182.0" fill="#9b6412" stroke="rgba(44,34,30,0.45)" stroke-width="0.9" />
-  <polygon points="286.4,204.7 232.1,236.1 232.1,186.6 286.4,155.2" fill="#6e4408" stroke="rgba(44,34,30,0.45)" stroke-width="0.9" />
-  <polygon points="278.6,150.7 286.4,155.2 232.1,186.6 224.3,182.0" fill="#c78624" stroke="rgba(44,34,30,0.45)" stroke-width="0.9" />
-  <polygon points="298.6,215.8 306.4,220.4 252.1,251.7 244.3,247.2" fill="rgba(44,34,30,0.14)" />
-  <polygon points="244.3,243.1 252.1,247.6 252.1,191.5 244.3,187.0" fill="#a64b2a" stroke="rgba(44,34,30,0.45)" stroke-width="0.9" />
-  <polygon points="306.4,216.3 252.1,247.6 252.1,191.5 306.4,160.2" fill="#75321a" stroke="rgba(44,34,30,0.45)" stroke-width="0.9" />
-  <polygon points="298.6,155.6 306.4,160.2 252.1,191.5 244.3,187.0" fill="#c25b3a" stroke="rgba(44,34,30,0.45)" stroke-width="0.9" />
-  <polygon points="318.6,227.4 326.4,231.9 272.1,263.3 264.3,258.8" fill="rgba(44,34,30,0.14)" />
-  <polygon points="264.3,254.6 272.1,259.2 272.1,209.7 264.3,205.1" fill="#3b2e28" stroke="rgba(44,34,30,0.45)" stroke-width="0.9" />
-  <polygon points="326.4,227.8 272.1,259.2 272.1,209.7 326.4,178.3" fill="#261e1a" stroke="rgba(44,34,30,0.45)" stroke-width="0.9" />
-  <polygon points="318.6,173.8 326.4,178.3 272.1,209.7 264.3,205.1" fill="#5c4a42" stroke="rgba(44,34,30,0.45)" stroke-width="0.9" />
-  <polygon points="237.1,246.4 250.0,253.8 237.1,261.2 224.3,253.8" fill="rgba(44,34,30,0.14)" />
-  <polygon points="224.3,249.7 237.1,257.1 237.1,242.3 224.3,234.8" fill="#75321a" stroke="rgba(44,34,30,0.45)" stroke-width="0.9" />
-  <polygon points="250.0,249.7 237.1,257.1 237.1,242.3 250.0,234.8" fill="#4d1f0e" stroke="rgba(44,34,30,0.45)" stroke-width="0.9" />
-  <polygon points="237.1,227.4 250.0,234.8 237.1,242.3 224.3,234.8" fill="#a64b2a" stroke="rgba(44,34,30,0.45)" stroke-width="0.9" />
-  <polygon points="330.0,243.9 354.3,257.9 317.2,279.4 292.9,265.4" fill="rgba(44,34,30,0.14)" />
-  <polygon points="292.9,261.2 317.2,275.2 317.2,238.9 292.9,224.9" fill="#1f5f5b" stroke="rgba(44,34,30,0.45)" stroke-width="0.9" />
-  <polygon points="354.3,253.8 317.2,275.2 317.2,238.9 354.3,217.5" fill="#15423f" stroke="rgba(44,34,30,0.45)" stroke-width="0.9" />
-  <polygon points="330.0,203.5 354.3,217.5 317.2,238.9 292.9,224.9" fill="#2d7a74" stroke="rgba(44,34,30,0.45)" stroke-width="0.9" />
-  <line x1="241.4" y1="182.0" x2="311.4" y2="222.4" stroke="#1f5f5b" stroke-width="2.8" stroke-linecap="round" /><circle cx="311.4" cy="222.4" r="3.4" fill="#1f5f5b" />
-  <line x1="265.7" y1="210.9" x2="244.3" y2="236.5" stroke="#a64b2a" stroke-width="2.0" stroke-dasharray="6 4" stroke-linecap="round" /><circle cx="244.3" cy="236.5" r="3.4" fill="#a64b2a" />
-  <text x="128" y="102" text-anchor="middle" font-size="11" font-weight="700" fill="#2b4d6e" font-family="-apple-system,BlinkMacSystemFont,Segoe UI,sans-serif">Clear Rules &amp; Tests</text><text x="128" y="115" text-anchor="middle" font-size="9.5" fill="#66584f" font-family="-apple-system,BlinkMacSystemFont,Segoe UI,sans-serif">Machine-checkable spec</text>
-  <text x="284" y="84" text-anchor="middle" font-size="11" font-weight="700" fill="#a64b2a" font-family="-apple-system,BlinkMacSystemFont,Segoe UI,sans-serif">Compiler + Sandbox</text><text x="284" y="97" text-anchor="middle" font-size="9.5" fill="#66584f" font-family="-apple-system,BlinkMacSystemFont,Segoe UI,sans-serif">Blocks unsafe changes</text>
-  <text x="436" y="104" text-anchor="middle" font-size="11" font-weight="700" fill="#1f5f5b" font-family="-apple-system,BlinkMacSystemFont,Segoe UI,sans-serif">Scoped Merge Gate</text><text x="436" y="117" text-anchor="middle" font-size="9.5" fill="#66584f" font-family="-apple-system,BlinkMacSystemFont,Segoe UI,sans-serif">Small blast radius</text>
-  <line x1="16" y1="300" x2="544" y2="300" stroke="#d5c7b4" stroke-width="0.9" />
-  <text x="18" y="317" font-size="10" fill="#4f433b" font-family="-apple-system,BlinkMacSystemFont,Segoe UI,sans-serif">Automated compilers and sandbox tests catch bugs before human review.</text>
-</svg></div>
+  
+  <details class="dv-notes"><summary>Speaker notes</summary><p>The disproof test counts the bugs that slip past review, with and without the gates. It also counts the hours spent keeping the gates up to date. If the gates cost more time than they save, the design fails. A module is one separate part of a codebase.</p></details>
+</section><section class="dv-slide dv-slide--wide" id="s10" aria-labelledby="s10-h" data-slide>
+  <div class="dv-slide__text">
+    <p class="hk-kicker"><span>Forecast, 2026–2031</span><span>Slide 10 of 11</span></p>
+    <h2 id="s10-h" class="dv-h">Where the Field May Head</h2>
+    <p class="dv-sub">Forecast: by 2031, routine bug fixes, code moves and test updates may run through automatic checked pipelines. Engineers would focus on system rules, security boundaries and product design.</p>
+    <ul class="dv-points"><li>Forecast for 2027–2028: teams may stop reading raw AI changes line by line. They would write change rules, automatic rule checks and locked test spaces that filter drafts.</li><li>Forecast for 2028–2030, the next hard problem: stating exact business intent, and keeping change-rule maps current as products change.</li><li>Likely buyers: mid-size and large software organizations, company IT modernization teams, and security-focused finance, health and infrastructure companies.</li><li>Market view: raw code autocomplete may become built in and cheap.</li></ul>
+    
   </div>
-  <div class="slide-footer">
-    <span>Frontier Signal Atlas · First-Principles Plain-Language Conference Series</span>
-    <span>Review Gate: draft_awaiting_meaning_review (claims_allowed = false)</span>
+  
+  <details class="dv-notes"><summary>Speaker notes</summary><p>Say plainly that this slide is a forecast and a market view, not a result. Possible products are change-authority mapping tools, automatic rule-test generators, sealed replay spaces for coding agents, and pipelines that move old code to new systems.</p></details>
+</section><section class="dv-slide dv-slide--wide" id="s11" aria-labelledby="s11-h" data-slide>
+  <div class="dv-slide__text">
+    <p class="hk-kicker"><span>Next steps</span><span>Slide 11 of 11</span></p>
+    <h2 id="s11-h" class="dv-h">Next Steps and Questions (WP-04)</h2>
+    <p class="dv-sub">Full whitepaper: <code>whitepapers/wp-04-ai-native-software-factories-and-vericoding.md</code>.</p>
+    <ul class="dv-points"><li>Read WP-04: Why Faster Code Generation Stalls Without Hard Checks and Authority Maps.</li><li>Open all 10 trend packets (Measured) and the 8 pinned papers (Measured). A trend packet is the record file for one trend.</li><li>Run the laptop lab <code>lab03_vericoding_authority_gates</code> on your own machine. It needs no graphics card.</li><li>Before anyone publishes a claim, complete human Meaning Review in the Workbench.</li></ul>
+    <p class="dv-acts"><a class="dv-btn" href="../whitepapers/wp-04-ai-native-software-factories-and-vericoding.html">Read the full write-up, WP-04</a><a class="dv-btn dv-btn--line" href="../decks.html">All decks</a></p>
   </div>
-  <aside class="speaker-notes"><strong>Speaker Notes (~3.0 min):</strong> Walk left-to-right across the 2.5D plate. Full mechanism: Writing clear checkable rules first, then running automated compilers, type checks, broad tests, and isolated test rooms on every edit catches mistakes before a human reads the change. Strict permission limits cap what any automated tool can touch without human approval.</aside>
-</section><section class="slide" data-idx="4">
-  <div class="slide-meta">
-    <span class="kicker">Three-Angle Reality Check</span>
-    <span class="counter">DECK-03 · Slide 5 / 10 · ~3.0 min</span>
-  </div>
-  <h1 class="slide-title">Academia vs. Industrial Lab vs. Industry Reality</h1>
-  <p class="slide-sub">Key gaps across 10 pinned trends in this pillar.</p>
-  <div class="slide-grid">
-    <div class="slide-text"><ul><li>Agent Harnesses, Tool Ergonomics &amp; Progressive-Disclosure Skills — inflecting (waiting or movement)</li><li>Context Engineering, Spec-Driven Dev &amp; Authority Maps — deploying (information)</li><li>Agentic Code Review, Security Noise &amp; The Understanding Bottleneck — bottlenecked (incentive or proxy gap)</li><li>Coding Evals, Benchmark Contamination &amp; Private Repo Regression Suites — bottlenecked (incentive or proxy gap)</li></ul></div>
-    <div class="slide-visual"><svg viewBox="0 0 560 330" role="img" aria-label="Rule Vault -&gt; Code Builder -&gt; Type / Test / Sandbox Airlock" class="iso25d-svg" xmlns="http://www.w3.org/2000/svg" style="width:100%;height:auto;display:block;border-radius:10px;background:linear-gradient(155deg,#fffdf9 0%,#faf6f0 55%,#f2e8da 100%);border:1px solid #d5c7b4;">
-  <defs>
-    <radialGradient id="isoGlow-84377" cx="50%" cy="52%" r="54%">
-      <stop offset="0%" stop-color="#a64b2a" stop-opacity="0.10" />
-      <stop offset="100%" stop-color="#a64b2a" stop-opacity="0" />
-    </radialGradient>
-  </defs>
-  <rect x="0" y="0" width="560" height="330" fill="url(#isoGlow-84377)" />
-  <rect x="16" y="12" width="188" height="21" rx="10.5" fill="#efe7dc" stroke="#a64b2a" stroke-opacity="0.65" stroke-width="0.9" />
-  <text x="110.0" y="25.8" text-anchor="middle" font-size="8.8" font-weight="700" letter-spacing="0.05em" fill="#a64b2a" font-family="-apple-system,BlinkMacSystemFont,Segoe UI,sans-serif">PILLAR · HARD BOUNDARY WALL</text>
-  <text x="544" y="25.5" text-anchor="end" font-size="8.8" fill="#66584f" font-family="ui-monospace,SFMono-Regular,monospace">2.5D DIAGRAM</text>
-  <text x="18" y="51" font-size="13" font-weight="700" fill="#2c221e" font-family="Georgia,serif">Rule Vault -&gt; Code Builder -&gt; Type / Test / Sandbox Airlock</text>
-  <line x1="16" y1="60" x2="544" y2="60" stroke="#e4d8c8" stroke-width="0.8" />
-  <polygon points="265.7,168.0 394.3,242.2 294.3,300.0 165.7,225.8" fill="#f3eadc" stroke="#cbbba6" stroke-width="1" />
-  <line x1="280.0" y1="176.2" x2="180.0" y2="234.0" stroke="rgba(44,34,30,0.10)" stroke-width="0.75" />
-  <line x1="294.3" y1="184.5" x2="194.3" y2="242.2" stroke="rgba(44,34,30,0.10)" stroke-width="0.75" />
-  <line x1="308.6" y1="192.8" x2="208.6" y2="250.5" stroke="rgba(44,34,30,0.10)" stroke-width="0.75" />
-  <line x1="322.9" y1="201.0" x2="222.8" y2="258.8" stroke="rgba(44,34,30,0.10)" stroke-width="0.75" />
-  <line x1="337.2" y1="209.2" x2="237.1" y2="267.0" stroke="rgba(44,34,30,0.10)" stroke-width="0.75" />
-  <line x1="351.4" y1="217.5" x2="251.4" y2="275.2" stroke="rgba(44,34,30,0.10)" stroke-width="0.75" />
-  <line x1="365.7" y1="225.8" x2="265.7" y2="283.5" stroke="rgba(44,34,30,0.10)" stroke-width="0.75" />
-  <line x1="380.0" y1="234.0" x2="280.0" y2="291.8" stroke="rgba(44,34,30,0.10)" stroke-width="0.75" />
-  <line x1="251.4" y1="176.2" x2="380.0" y2="250.5" stroke="rgba(44,34,30,0.10)" stroke-width="0.75" />
-  <line x1="237.1" y1="184.5" x2="365.7" y2="258.8" stroke="rgba(44,34,30,0.10)" stroke-width="0.75" />
-  <line x1="222.8" y1="192.8" x2="351.4" y2="267.0" stroke="rgba(44,34,30,0.10)" stroke-width="0.75" />
-  <line x1="208.6" y1="201.0" x2="337.2" y2="275.2" stroke="rgba(44,34,30,0.10)" stroke-width="0.75" />
-  <line x1="194.3" y1="209.2" x2="322.9" y2="283.5" stroke="rgba(44,34,30,0.10)" stroke-width="0.75" />
-  <line x1="180.0" y1="217.5" x2="308.6" y2="291.8" stroke="rgba(44,34,30,0.10)" stroke-width="0.75" />
-  <polygon points="240.0,191.9 260.0,203.5 222.8,224.9 202.8,213.4" fill="rgba(44,34,30,0.14)" />
-  <polygon points="202.8,209.2 222.8,220.8 222.8,181.2 202.8,169.7" fill="#345270" stroke="rgba(44,34,30,0.45)" stroke-width="0.9" />
-  <polygon points="260.0,199.3 222.8,220.8 222.8,181.2 260.0,159.8" fill="#22384e" stroke="rgba(44,34,30,0.45)" stroke-width="0.9" />
-  <polygon points="240.0,148.2 260.0,159.8 222.8,181.2 202.8,169.7" fill="#4c7296" stroke="rgba(44,34,30,0.45)" stroke-width="0.9" />
-  <polygon points="278.6,204.3 286.4,208.8 232.1,240.2 224.3,235.7" fill="rgba(44,34,30,0.14)" />
-  <polygon points="224.3,231.5 232.1,236.1 232.1,186.6 224.3,182.0" fill="#9b6412" stroke="rgba(44,34,30,0.45)" stroke-width="0.9" />
-  <polygon points="286.4,204.7 232.1,236.1 232.1,186.6 286.4,155.2" fill="#6e4408" stroke="rgba(44,34,30,0.45)" stroke-width="0.9" />
-  <polygon points="278.6,150.7 286.4,155.2 232.1,186.6 224.3,182.0" fill="#c78624" stroke="rgba(44,34,30,0.45)" stroke-width="0.9" />
-  <polygon points="298.6,215.8 306.4,220.4 252.1,251.7 244.3,247.2" fill="rgba(44,34,30,0.14)" />
-  <polygon points="244.3,243.1 252.1,247.6 252.1,191.5 244.3,187.0" fill="#a64b2a" stroke="rgba(44,34,30,0.45)" stroke-width="0.9" />
-  <polygon points="306.4,216.3 252.1,247.6 252.1,191.5 306.4,160.2" fill="#75321a" stroke="rgba(44,34,30,0.45)" stroke-width="0.9" />
-  <polygon points="298.6,155.6 306.4,160.2 252.1,191.5 244.3,187.0" fill="#c25b3a" stroke="rgba(44,34,30,0.45)" stroke-width="0.9" />
-  <polygon points="318.6,227.4 326.4,231.9 272.1,263.3 264.3,258.8" fill="rgba(44,34,30,0.14)" />
-  <polygon points="264.3,254.6 272.1,259.2 272.1,209.7 264.3,205.1" fill="#3b2e28" stroke="rgba(44,34,30,0.45)" stroke-width="0.9" />
-  <polygon points="326.4,227.8 272.1,259.2 272.1,209.7 326.4,178.3" fill="#261e1a" stroke="rgba(44,34,30,0.45)" stroke-width="0.9" />
-  <polygon points="318.6,173.8 326.4,178.3 272.1,209.7 264.3,205.1" fill="#5c4a42" stroke="rgba(44,34,30,0.45)" stroke-width="0.9" />
-  <polygon points="237.1,246.4 250.0,253.8 237.1,261.2 224.3,253.8" fill="rgba(44,34,30,0.14)" />
-  <polygon points="224.3,249.7 237.1,257.1 237.1,242.3 224.3,234.8" fill="#75321a" stroke="rgba(44,34,30,0.45)" stroke-width="0.9" />
-  <polygon points="250.0,249.7 237.1,257.1 237.1,242.3 250.0,234.8" fill="#4d1f0e" stroke="rgba(44,34,30,0.45)" stroke-width="0.9" />
-  <polygon points="237.1,227.4 250.0,234.8 237.1,242.3 224.3,234.8" fill="#a64b2a" stroke="rgba(44,34,30,0.45)" stroke-width="0.9" />
-  <polygon points="330.0,243.9 354.3,257.9 317.2,279.4 292.9,265.4" fill="rgba(44,34,30,0.14)" />
-  <polygon points="292.9,261.2 317.2,275.2 317.2,238.9 292.9,224.9" fill="#1f5f5b" stroke="rgba(44,34,30,0.45)" stroke-width="0.9" />
-  <polygon points="354.3,253.8 317.2,275.2 317.2,238.9 354.3,217.5" fill="#15423f" stroke="rgba(44,34,30,0.45)" stroke-width="0.9" />
-  <polygon points="330.0,203.5 354.3,217.5 317.2,238.9 292.9,224.9" fill="#2d7a74" stroke="rgba(44,34,30,0.45)" stroke-width="0.9" />
-  <line x1="241.4" y1="182.0" x2="311.4" y2="222.4" stroke="#1f5f5b" stroke-width="2.8" stroke-linecap="round" /><circle cx="311.4" cy="222.4" r="3.4" fill="#1f5f5b" />
-  <line x1="265.7" y1="210.9" x2="244.3" y2="236.5" stroke="#a64b2a" stroke-width="2.0" stroke-dasharray="6 4" stroke-linecap="round" /><circle cx="244.3" cy="236.5" r="3.4" fill="#a64b2a" />
-  <text x="128" y="102" text-anchor="middle" font-size="11" font-weight="700" fill="#2b4d6e" font-family="-apple-system,BlinkMacSystemFont,Segoe UI,sans-serif">Clear Rules &amp; Tests</text><text x="128" y="115" text-anchor="middle" font-size="9.5" fill="#66584f" font-family="-apple-system,BlinkMacSystemFont,Segoe UI,sans-serif">Machine-checkable spec</text>
-  <text x="284" y="84" text-anchor="middle" font-size="11" font-weight="700" fill="#a64b2a" font-family="-apple-system,BlinkMacSystemFont,Segoe UI,sans-serif">Compiler + Sandbox</text><text x="284" y="97" text-anchor="middle" font-size="9.5" fill="#66584f" font-family="-apple-system,BlinkMacSystemFont,Segoe UI,sans-serif">Blocks unsafe changes</text>
-  <text x="436" y="104" text-anchor="middle" font-size="11" font-weight="700" fill="#1f5f5b" font-family="-apple-system,BlinkMacSystemFont,Segoe UI,sans-serif">Scoped Merge Gate</text><text x="436" y="117" text-anchor="middle" font-size="9.5" fill="#66584f" font-family="-apple-system,BlinkMacSystemFont,Segoe UI,sans-serif">Small blast radius</text>
-  <line x1="16" y1="300" x2="544" y2="300" stroke="#d5c7b4" stroke-width="0.9" />
-  <text x="18" y="317" font-size="10" fill="#4f433b" font-family="-apple-system,BlinkMacSystemFont,Segoe UI,sans-serif">Automated compilers and sandbox tests catch bugs before human review.</text>
-</svg></div>
-  </div>
-  <div class="slide-footer">
-    <span>Frontier Signal Atlas · First-Principles Plain-Language Conference Series</span>
-    <span>Review Gate: draft_awaiting_meaning_review (claims_allowed = false)</span>
-  </div>
-  <aside class="speaker-notes"><strong>Speaker Notes (~3.0 min):</strong> Gap diagnoses (SHA-256 pinned): Agent Harnesses, Tool Ergonomics &amp; Progressive-Disclosure Skills [sha256:0f343391]: Industry initially treated MCP as a universal plug-and-play bus by exposing raw vendor endpoints upfront; CS146S Weeks 1–3 and our deterministic lab show that loading 120 always-on schemas consumes 22,800 tokens/turn vs. 3,780 tokens with progressive-disclosure skills, forcing teams to separate ergonomic typed APIs from lazy-loaded procedural judgment. | Context Engineering, Spec-Driven Dev &amp; Authority Maps [sha256:59a95f9e]: Teams assume adding an AGENTS.md file automatically fixes context errors, yet CS146S Week 6&#x27;s Switchyard codebase proves the opposite: when AGENTS.md claims &#x27;at-most-once&#x27; and &#x27;API assigns IDs&#x27; while accepted ADR-0009/0008 require &#x27;at-least-once&#x27; and &#x27;router assigns IDs&#x27;, an unranked root file becomes an active context-poisoning vector.</aside>
-</section><section class="slide" data-idx="5">
-  <div class="slide-meta">
-    <span class="kicker">Repeatable CPU Proof</span>
-    <span class="counter">DECK-03 · Slide 6 / 10 · ~2.5 min</span>
-  </div>
-  <h1 class="slide-title">Measured Verification: lab03_vericoding_authority_gates</h1>
-  <p class="slide-sub">Machine-checked authority maps and property oracles intercept boundary defects before human review, sharply cutting escaped regressions.</p>
-  <div class="slide-grid">
-    <div class="slide-text"><ul><li>Test bugs planted in code: 25</li><li>Bugs missed by human review alone: 10</li><li>Bugs missed with automated checks + review: 5</li><li>Reduction in escaped bugs: 50.0%</li></ul></div>
-    <div class="slide-visual"><svg viewBox="0 0 560 284" role="img" aria-label="Zero-GPU lab verification results" xmlns="http://www.w3.org/2000/svg" style="width:100%;height:auto;display:block;border-radius:10px;background:#faf6f0;border:1px solid #d5c7b4;">
-  <text x="16" y="27" font-size="13" font-weight="700" fill="#2c221e" font-family="Georgia,serif">8/8 Deterministic Zero-GPU Pillar Labs — Measured Headline Signals</text>
-  <line x1="16" y1="37" x2="544" y2="37" stroke="#d5c7b4" stroke-width="1" />
-  <text x="16" y="65" font-size="10.2" font-weight="600" fill="#2c221e" font-family="ui-monospace,monospace">lab01 verifiable reasoning fly</text><rect x="218" y="54" width="82" height="15" rx="3" fill="#b5692b" /><text x="307" y="65" font-size="9.8" fill="#4f433b" font-family="-apple-system,BlinkMacSystemFont,Segoe UI,sans-serif">2.06 (verifier advantage rat)</text><text x="16" y="92" font-size="10.2" font-weight="600" fill="#2c221e" font-family="ui-monospace,monospace">lab02 memory bandwidth rooflin</text><rect x="218" y="81" width="107" height="15" rx="3" fill="#2d7a74" /><text x="332" y="92" font-size="9.8" fill="#4f433b" font-family="-apple-system,BlinkMacSystemFont,Segoe UI,sans-serif">4 (int4 decode speedup)</text><text x="16" y="119" font-size="10.2" font-weight="600" fill="#2c221e" font-family="ui-monospace,monospace">lab03 vericoding authority gat</text><rect x="218" y="108" width="210" height="15" rx="3" fill="#c25b3a" /><text x="435" y="119" font-size="9.8" fill="#4f433b" font-family="-apple-system,BlinkMacSystemFont,Segoe UI,sans-serif">50 (escape reduction pct)</text><text x="16" y="146" font-size="10.2" font-weight="600" fill="#2c221e" font-family="ui-monospace,monospace">lab04 compliant flow mpc</text><rect x="218" y="135" width="210" height="15" rx="3" fill="#c78624" /><text x="435" y="146" font-size="9.8" fill="#4f433b" font-family="-apple-system,BlinkMacSystemFont,Segoe UI,sans-serif">170 (rigid jams out of 200)</text><text x="16" y="173" font-size="10.2" font-weight="600" fill="#2c221e" font-family="ui-monospace,monospace">lab05 coupled agent cascades</text><rect x="218" y="162" width="32" height="15" rx="3" fill="#b5692b" /><text x="257" y="173" font-size="9.8" fill="#4f433b" font-family="-apple-system,BlinkMacSystemFont,Segoe UI,sans-serif">0.186 (low coupling lag1 ac)</text><text x="16" y="200" font-size="10.2" font-weight="600" fill="#2c221e" font-family="ui-monospace,monospace">lab06 equivariant wetlab funne</text><rect x="218" y="189" width="168" height="15" rx="3" fill="#856294" /><text x="393" y="200" font-size="9.8" fill="#4f433b" font-family="-apple-system,BlinkMacSystemFont,Segoe UI,sans-serif">15.2 (stability only hits pe)</text><text x="16" y="227" font-size="10.2" font-weight="600" fill="#2c221e" font-family="ui-monospace,monospace">lab07 tool locks vs probes</text><rect x="218" y="216" width="182" height="15" rx="3" fill="#c25b3a" /><text x="407" y="227" font-size="9.8" fill="#4f433b" font-family="-apple-system,BlinkMacSystemFont,Segoe UI,sans-serif">20 (prompt only bypass pct)</text><text x="16" y="254" font-size="10.2" font-weight="600" fill="#2c221e" font-family="ui-monospace,monospace">lab08 partial pooling quorum</text><rect x="218" y="243" width="96" height="15" rx="3" fill="#4c7296" /><text x="321" y="254" font-size="9.8" fill="#4f433b" font-family="-apple-system,BlinkMacSystemFont,Segoe UI,sans-serif">3 (raw slice false rollba)</text>
-  <text x="16" y="272" font-size="9.5" fill="#66584f" font-family="ui-monospace,monospace">Source: data/exports/lab-verification-results.json (log-scaled bar widths for readability)</text>
-</svg></div>
-  </div>
-  <div class="slide-footer">
-    <span>Frontier Signal Atlas · First-Principles Plain-Language Conference Series</span>
-    <span>Review Gate: draft_awaiting_meaning_review (claims_allowed = false)</span>
-  </div>
-  <aside class="speaker-notes"><strong>Speaker Notes (~2.5 min):</strong> Explain that every number on this slide is reproduced deterministically by `python3 labs/run_all_labs.py`.</aside>
-</section><section class="slide" data-idx="6">
-  <div class="slide-meta">
-    <span class="kicker">Platform Architecture Blueprint</span>
-    <span class="counter">DECK-03 · Slide 7 / 10 · ~2.5 min</span>
-  </div>
-  <h1 class="slide-title">AgentOS — Verifier-Caged Software Factories &amp; Bounded Execution</h1>
-  <p class="slide-sub">Runs autonomous coding and operations agents inside least-privilege tool locks, authority maps, immutable replay cages, and formal property oracles</p>
-  <div class="slide-grid">
-    <div class="slide-text"><ul><li>Live workspaces: /agents, /operations, /</li><li>Failure avoided: Relying on probabilistic prompt-refusal guards instead of deterministic least-privilege tool locks</li><li>Next 2-week target: Enforce least-privilege tool locks + authority maps + TITO verified trace logging in durable AgentOS runs</li></ul></div>
-    <div class="slide-visual"><svg viewBox="0 0 560 330" role="img" aria-label="Rule Vault -&gt; Code Builder -&gt; Type / Test / Sandbox Airlock" class="iso25d-svg" xmlns="http://www.w3.org/2000/svg" style="width:100%;height:auto;display:block;border-radius:10px;background:linear-gradient(155deg,#fffdf9 0%,#faf6f0 55%,#f2e8da 100%);border:1px solid #d5c7b4;">
-  <defs>
-    <radialGradient id="isoGlow-84377" cx="50%" cy="52%" r="54%">
-      <stop offset="0%" stop-color="#a64b2a" stop-opacity="0.10" />
-      <stop offset="100%" stop-color="#a64b2a" stop-opacity="0" />
-    </radialGradient>
-  </defs>
-  <rect x="0" y="0" width="560" height="330" fill="url(#isoGlow-84377)" />
-  <rect x="16" y="12" width="188" height="21" rx="10.5" fill="#efe7dc" stroke="#a64b2a" stroke-opacity="0.65" stroke-width="0.9" />
-  <text x="110.0" y="25.8" text-anchor="middle" font-size="8.8" font-weight="700" letter-spacing="0.05em" fill="#a64b2a" font-family="-apple-system,BlinkMacSystemFont,Segoe UI,sans-serif">PILLAR · HARD BOUNDARY WALL</text>
-  <text x="544" y="25.5" text-anchor="end" font-size="8.8" fill="#66584f" font-family="ui-monospace,SFMono-Regular,monospace">2.5D DIAGRAM</text>
-  <text x="18" y="51" font-size="13" font-weight="700" fill="#2c221e" font-family="Georgia,serif">Rule Vault -&gt; Code Builder -&gt; Type / Test / Sandbox Airlock</text>
-  <line x1="16" y1="60" x2="544" y2="60" stroke="#e4d8c8" stroke-width="0.8" />
-  <polygon points="265.7,168.0 394.3,242.2 294.3,300.0 165.7,225.8" fill="#f3eadc" stroke="#cbbba6" stroke-width="1" />
-  <line x1="280.0" y1="176.2" x2="180.0" y2="234.0" stroke="rgba(44,34,30,0.10)" stroke-width="0.75" />
-  <line x1="294.3" y1="184.5" x2="194.3" y2="242.2" stroke="rgba(44,34,30,0.10)" stroke-width="0.75" />
-  <line x1="308.6" y1="192.8" x2="208.6" y2="250.5" stroke="rgba(44,34,30,0.10)" stroke-width="0.75" />
-  <line x1="322.9" y1="201.0" x2="222.8" y2="258.8" stroke="rgba(44,34,30,0.10)" stroke-width="0.75" />
-  <line x1="337.2" y1="209.2" x2="237.1" y2="267.0" stroke="rgba(44,34,30,0.10)" stroke-width="0.75" />
-  <line x1="351.4" y1="217.5" x2="251.4" y2="275.2" stroke="rgba(44,34,30,0.10)" stroke-width="0.75" />
-  <line x1="365.7" y1="225.8" x2="265.7" y2="283.5" stroke="rgba(44,34,30,0.10)" stroke-width="0.75" />
-  <line x1="380.0" y1="234.0" x2="280.0" y2="291.8" stroke="rgba(44,34,30,0.10)" stroke-width="0.75" />
-  <line x1="251.4" y1="176.2" x2="380.0" y2="250.5" stroke="rgba(44,34,30,0.10)" stroke-width="0.75" />
-  <line x1="237.1" y1="184.5" x2="365.7" y2="258.8" stroke="rgba(44,34,30,0.10)" stroke-width="0.75" />
-  <line x1="222.8" y1="192.8" x2="351.4" y2="267.0" stroke="rgba(44,34,30,0.10)" stroke-width="0.75" />
-  <line x1="208.6" y1="201.0" x2="337.2" y2="275.2" stroke="rgba(44,34,30,0.10)" stroke-width="0.75" />
-  <line x1="194.3" y1="209.2" x2="322.9" y2="283.5" stroke="rgba(44,34,30,0.10)" stroke-width="0.75" />
-  <line x1="180.0" y1="217.5" x2="308.6" y2="291.8" stroke="rgba(44,34,30,0.10)" stroke-width="0.75" />
-  <polygon points="240.0,191.9 260.0,203.5 222.8,224.9 202.8,213.4" fill="rgba(44,34,30,0.14)" />
-  <polygon points="202.8,209.2 222.8,220.8 222.8,181.2 202.8,169.7" fill="#345270" stroke="rgba(44,34,30,0.45)" stroke-width="0.9" />
-  <polygon points="260.0,199.3 222.8,220.8 222.8,181.2 260.0,159.8" fill="#22384e" stroke="rgba(44,34,30,0.45)" stroke-width="0.9" />
-  <polygon points="240.0,148.2 260.0,159.8 222.8,181.2 202.8,169.7" fill="#4c7296" stroke="rgba(44,34,30,0.45)" stroke-width="0.9" />
-  <polygon points="278.6,204.3 286.4,208.8 232.1,240.2 224.3,235.7" fill="rgba(44,34,30,0.14)" />
-  <polygon points="224.3,231.5 232.1,236.1 232.1,186.6 224.3,182.0" fill="#9b6412" stroke="rgba(44,34,30,0.45)" stroke-width="0.9" />
-  <polygon points="286.4,204.7 232.1,236.1 232.1,186.6 286.4,155.2" fill="#6e4408" stroke="rgba(44,34,30,0.45)" stroke-width="0.9" />
-  <polygon points="278.6,150.7 286.4,155.2 232.1,186.6 224.3,182.0" fill="#c78624" stroke="rgba(44,34,30,0.45)" stroke-width="0.9" />
-  <polygon points="298.6,215.8 306.4,220.4 252.1,251.7 244.3,247.2" fill="rgba(44,34,30,0.14)" />
-  <polygon points="244.3,243.1 252.1,247.6 252.1,191.5 244.3,187.0" fill="#a64b2a" stroke="rgba(44,34,30,0.45)" stroke-width="0.9" />
-  <polygon points="306.4,216.3 252.1,247.6 252.1,191.5 306.4,160.2" fill="#75321a" stroke="rgba(44,34,30,0.45)" stroke-width="0.9" />
-  <polygon points="298.6,155.6 306.4,160.2 252.1,191.5 244.3,187.0" fill="#c25b3a" stroke="rgba(44,34,30,0.45)" stroke-width="0.9" />
-  <polygon points="318.6,227.4 326.4,231.9 272.1,263.3 264.3,258.8" fill="rgba(44,34,30,0.14)" />
-  <polygon points="264.3,254.6 272.1,259.2 272.1,209.7 264.3,205.1" fill="#3b2e28" stroke="rgba(44,34,30,0.45)" stroke-width="0.9" />
-  <polygon points="326.4,227.8 272.1,259.2 272.1,209.7 326.4,178.3" fill="#261e1a" stroke="rgba(44,34,30,0.45)" stroke-width="0.9" />
-  <polygon points="318.6,173.8 326.4,178.3 272.1,209.7 264.3,205.1" fill="#5c4a42" stroke="rgba(44,34,30,0.45)" stroke-width="0.9" />
-  <polygon points="237.1,246.4 250.0,253.8 237.1,261.2 224.3,253.8" fill="rgba(44,34,30,0.14)" />
-  <polygon points="224.3,249.7 237.1,257.1 237.1,242.3 224.3,234.8" fill="#75321a" stroke="rgba(44,34,30,0.45)" stroke-width="0.9" />
-  <polygon points="250.0,249.7 237.1,257.1 237.1,242.3 250.0,234.8" fill="#4d1f0e" stroke="rgba(44,34,30,0.45)" stroke-width="0.9" />
-  <polygon points="237.1,227.4 250.0,234.8 237.1,242.3 224.3,234.8" fill="#a64b2a" stroke="rgba(44,34,30,0.45)" stroke-width="0.9" />
-  <polygon points="330.0,243.9 354.3,257.9 317.2,279.4 292.9,265.4" fill="rgba(44,34,30,0.14)" />
-  <polygon points="292.9,261.2 317.2,275.2 317.2,238.9 292.9,224.9" fill="#1f5f5b" stroke="rgba(44,34,30,0.45)" stroke-width="0.9" />
-  <polygon points="354.3,253.8 317.2,275.2 317.2,238.9 354.3,217.5" fill="#15423f" stroke="rgba(44,34,30,0.45)" stroke-width="0.9" />
-  <polygon points="330.0,203.5 354.3,217.5 317.2,238.9 292.9,224.9" fill="#2d7a74" stroke="rgba(44,34,30,0.45)" stroke-width="0.9" />
-  <line x1="241.4" y1="182.0" x2="311.4" y2="222.4" stroke="#1f5f5b" stroke-width="2.8" stroke-linecap="round" /><circle cx="311.4" cy="222.4" r="3.4" fill="#1f5f5b" />
-  <line x1="265.7" y1="210.9" x2="244.3" y2="236.5" stroke="#a64b2a" stroke-width="2.0" stroke-dasharray="6 4" stroke-linecap="round" /><circle cx="244.3" cy="236.5" r="3.4" fill="#a64b2a" />
-  <text x="128" y="102" text-anchor="middle" font-size="11" font-weight="700" fill="#2b4d6e" font-family="-apple-system,BlinkMacSystemFont,Segoe UI,sans-serif">Clear Rules &amp; Tests</text><text x="128" y="115" text-anchor="middle" font-size="9.5" fill="#66584f" font-family="-apple-system,BlinkMacSystemFont,Segoe UI,sans-serif">Machine-checkable spec</text>
-  <text x="284" y="84" text-anchor="middle" font-size="11" font-weight="700" fill="#a64b2a" font-family="-apple-system,BlinkMacSystemFont,Segoe UI,sans-serif">Compiler + Sandbox</text><text x="284" y="97" text-anchor="middle" font-size="9.5" fill="#66584f" font-family="-apple-system,BlinkMacSystemFont,Segoe UI,sans-serif">Blocks unsafe changes</text>
-  <text x="436" y="104" text-anchor="middle" font-size="11" font-weight="700" fill="#1f5f5b" font-family="-apple-system,BlinkMacSystemFont,Segoe UI,sans-serif">Scoped Merge Gate</text><text x="436" y="117" text-anchor="middle" font-size="9.5" fill="#66584f" font-family="-apple-system,BlinkMacSystemFont,Segoe UI,sans-serif">Small blast radius</text>
-  <line x1="16" y1="300" x2="544" y2="300" stroke="#d5c7b4" stroke-width="0.9" />
-  <text x="18" y="317" font-size="10" fill="#4f433b" font-family="-apple-system,BlinkMacSystemFont,Segoe UI,sans-serif">Automated compilers and sandbox tests catch bugs before human review.</text>
-</svg></div>
-  </div>
-  <div class="slide-footer">
-    <span>Frontier Signal Atlas · First-Principles Plain-Language Conference Series</span>
-    <span>Review Gate: draft_awaiting_meaning_review (claims_allowed = false)</span>
-  </div>
-  <aside class="speaker-notes"><strong>Speaker Notes (~2.5 min):</strong> Full North Star thesis: Runs autonomous coding and operations agents inside least-privilege tool locks, authority maps, immutable replay cages, and formal property oracles—turning review from manual diff reading into verified invariant discharge.</aside>
-</section><section class="slide" data-idx="7">
-  <div class="slide-meta">
-    <span class="kicker">Exact Boundary · No Analogies</span>
-    <span class="counter">DECK-03 · Slide 8 / 10 · ~2.0 min</span>
-  </div>
-  <h1 class="slide-title">Where This Rule Holds — and Where It Stops</h1>
-  <p class="slide-sub">Direct cause-and-effect scope without metaphors or shortcuts.</p>
-  <div class="slide-grid">
-    <div class="slide-text"><ul><li>Where this rule stops: Automated gates only catch rules that have been specified; unstated product intent still requires human design review</li><li>Hard limit that governs this boundary: Boundary Constraint</li><li>Linked Stress Tests: 4 measured benchmarks</li></ul></div>
-    <div class="slide-visual"><div style="display:grid;grid-template-columns:1fr 1fr;gap:0.75rem;font-family:-apple-system,BlinkMacSystemFont,Segoe UI,sans-serif;">
-  <div style="background:#261b18;border:1px solid rgba(248,113,113,0.38);border-radius:10px;padding:1rem;color:#f8fafc;">
-    <div style="font-size:0.72rem;text-transform:uppercase;color:#fca5a5;font-weight:700;">BEFORE · SURFACE GUESSING</div>
-    <p style="font-size:0.86rem;line-height:1.5;margin:0.5rem 0 0;">Throw bigger models at vague symptoms, trust soft proxy scores, and discover silent failures in live production.</p>
-  </div>
-  <div style="background:#112322;border:1px solid rgba(45,212,191,0.45);border-radius:10px;padding:1rem;color:#f8fafc;">
-    <div style="font-size:0.72rem;text-transform:uppercase;color:#5eead4;font-weight:700;">AFTER · FIRST-PRINCIPLES WALL MAP</div>
-    <p style="font-size:0.86rem;line-height:1.5;margin:0.5rem 0 0;">Name the binding wall, pair with a hard verifier / byte cut / safety fence, and test every claim against an explicit disproof rule.</p>
-  </div>
-</div></div>
-  </div>
-  <div class="slide-footer">
-    <span>Frontier Signal Atlas · First-Principles Plain-Language Conference Series</span>
-    <span>Review Gate: draft_awaiting_meaning_review (claims_allowed = false)</span>
-  </div>
-  <aside class="speaker-notes"><strong>Speaker Notes (~2.0 min):</strong> Full boundary: Automated gates only catch rules that have been specified; unstated product intent still requires human design review.</aside>
-</section><section class="slide" data-idx="8">
-  <div class="slide-meta">
-    <span class="kicker">Disproof Test &amp; Kill Gates</span>
-    <span class="counter">DECK-03 · Slide 9 / 10 · ~2.5 min</span>
-  </div>
-  <h1 class="slide-title">What Would Prove This Wrong (And What We Do Not Claim)</h1>
-  <p class="slide-sub">If adding authority maps and property checks fails to cut escaped defects by at least 20% or takes more time to maintain than it saves in review, the gate design fails</p>
-  <div class="slide-grid">
-    <div class="slide-text"><ul><li>Kill gate: Kill formal-oracle authoring if invariant maintenance exceeds 3 engineer-days/module or auto-discharge falls below 60%</li><li>Review gate: draft_awaiting_meaning_review (claims_allowed = false)</li></ul></div>
-    <div class="slide-visual"><div style="background:#1c1614;border:1px solid rgba(248,113,113,0.45);border-radius:10px;padding:1.25rem;color:#fde8e8;font-family:-apple-system,BlinkMacSystemFont,Segoe UI,sans-serif;">
-  <div style="font-size:0.74rem;text-transform:uppercase;letter-spacing:0.08em;color:#fca5a5;font-weight:700;margin-bottom:0.5rem;">HONEST BOUNDARY · SIGNAL-DESK GATE</div>
-  <h3 style="color:#fff;margin:0 0 0.6rem;font-size:1.05rem;">What This Presentation Does NOT Claim</h3>
-  <ul style="margin:0;padding-left:1.1rem;font-size:0.88rem;line-height:1.6;">
-    <li>Zero-GPU simulations verify causal mechanisms, not cluster wall-clock speedups.</li>
-    <li>All drafts stay at <code>claims_allowed: false</code> until Human Meaning Review.</li>
-    <li>No unverified numbers, private benchmarks, or hidden future claims.</li>
-  </ul>
-</div></div>
-  </div>
-  <div class="slide-footer">
-    <span>Frontier Signal Atlas · First-Principles Plain-Language Conference Series</span>
-    <span>Review Gate: draft_awaiting_meaning_review (claims_allowed = false)</span>
-  </div>
-  <aside class="speaker-notes"><strong>Speaker Notes (~2.5 min):</strong> Full disproof test: If adding authority maps and property checks fails to cut escaped defects by at least 20% or takes more time to maintain than it saves in review, the gate design fails.</aside>
-</section><section class="slide" data-idx="9">
-  <div class="slide-meta">
-    <span class="kicker">Read the Whitepaper &amp; Run the Lab</span>
-    <span class="counter">DECK-03 · Slide 10 / 10 · ~2.0 min</span>
-  </div>
-  <h1 class="slide-title">Next Steps &amp; Q&amp;A (WP-04)</h1>
-  <p class="slide-sub">Full whitepaper: whitepapers/wp-04-ai-native-software-factories-and-vericoding.md</p>
-  <div class="slide-grid">
-    <div class="slide-text"><ul><li>Read WP-04: Why Faster Code Generation Stalls Without Hard Checks and Authority Maps</li><li>Inspect all 10 trend packets and 8 pinned papers</li><li>Run Zero-GPU lab `lab03_vericoding_authority_gates` locally in Python</li><li>Complete Human Meaning Review in the Workbench before publishing claims</li></ul></div>
-    <div class="slide-visual"><svg viewBox="0 0 560 330" role="img" aria-label="Hard Boundary Wall — Physics &amp; Safety Fences Cannot Be Averaged" class="iso25d-svg" xmlns="http://www.w3.org/2000/svg" style="width:100%;height:auto;display:block;border-radius:10px;background:linear-gradient(155deg,#fffdf9 0%,#faf6f0 55%,#f2e8da 100%);border:1px solid #d5c7b4;">
-  <defs>
-    <radialGradient id="isoGlow-71619" cx="50%" cy="52%" r="54%">
-      <stop offset="0%" stop-color="#a64b2a" stop-opacity="0.10" />
-      <stop offset="100%" stop-color="#a64b2a" stop-opacity="0" />
-    </radialGradient>
-  </defs>
-  <rect x="0" y="0" width="560" height="330" fill="url(#isoGlow-71619)" />
-  <rect x="16" y="12" width="140" height="21" rx="10.5" fill="#efe7dc" stroke="#a64b2a" stroke-opacity="0.65" stroke-width="0.9" />
-  <text x="86.0" y="25.8" text-anchor="middle" font-size="8.8" font-weight="700" letter-spacing="0.05em" fill="#a64b2a" font-family="-apple-system,BlinkMacSystemFont,Segoe UI,sans-serif">FUNDAMENTAL LIMIT 5</text>
-  <text x="544" y="25.5" text-anchor="end" font-size="8.8" fill="#66584f" font-family="ui-monospace,SFMono-Regular,monospace">2.5D DIAGRAM</text>
-  <text x="18" y="51" font-size="13" font-weight="700" fill="#2c221e" font-family="Georgia,serif">Hard Boundary Wall — Physics &amp; Safety Fences Cannot Be Averaged</text>
-  <line x1="16" y1="60" x2="544" y2="60" stroke="#e4d8c8" stroke-width="0.8" />
-  <polygon points="265.3,164.0 397.8,240.5 294.7,300.0 162.2,223.5" fill="#f3eadc" stroke="#cbbba6" stroke-width="1" />
-  <line x1="280.0" y1="172.5" x2="176.9" y2="232.0" stroke="rgba(44,34,30,0.10)" stroke-width="0.75" />
-  <line x1="294.7" y1="181.0" x2="191.7" y2="240.5" stroke="rgba(44,34,30,0.10)" stroke-width="0.75" />
-  <line x1="309.4" y1="189.5" x2="206.4" y2="249.0" stroke="rgba(44,34,30,0.10)" stroke-width="0.75" />
-  <line x1="324.2" y1="198.0" x2="221.1" y2="257.5" stroke="rgba(44,34,30,0.10)" stroke-width="0.75" />
-  <line x1="338.9" y1="206.5" x2="235.8" y2="266.0" stroke="rgba(44,34,30,0.10)" stroke-width="0.75" />
-  <line x1="353.6" y1="215.0" x2="250.6" y2="274.5" stroke="rgba(44,34,30,0.10)" stroke-width="0.75" />
-  <line x1="368.3" y1="223.5" x2="265.3" y2="283.0" stroke="rgba(44,34,30,0.10)" stroke-width="0.75" />
-  <line x1="383.1" y1="232.0" x2="280.0" y2="291.5" stroke="rgba(44,34,30,0.10)" stroke-width="0.75" />
-  <line x1="250.6" y1="172.5" x2="383.1" y2="249.0" stroke="rgba(44,34,30,0.10)" stroke-width="0.75" />
-  <line x1="235.8" y1="181.0" x2="368.3" y2="257.5" stroke="rgba(44,34,30,0.10)" stroke-width="0.75" />
-  <line x1="221.1" y1="189.5" x2="353.6" y2="266.0" stroke="rgba(44,34,30,0.10)" stroke-width="0.75" />
-  <line x1="206.4" y1="198.0" x2="338.9" y2="274.5" stroke="rgba(44,34,30,0.10)" stroke-width="0.75" />
-  <line x1="191.7" y1="206.5" x2="324.2" y2="283.0" stroke="rgba(44,34,30,0.10)" stroke-width="0.75" />
-  <line x1="176.9" y1="215.0" x2="309.4" y2="291.5" stroke="rgba(44,34,30,0.10)" stroke-width="0.75" />
-  <polygon points="253.5,193.8 291.8,215.8 247.6,241.3 209.3,219.2" fill="rgba(44,34,30,0.14)" />
-  <polygon points="209.3,215.0 247.6,237.1 247.6,203.1 209.3,181.0" fill="#345270" stroke="rgba(44,34,30,0.45)" stroke-width="0.9" />
-  <polygon points="291.8,211.6 247.6,237.1 247.6,203.1 291.8,177.6" fill="#22384e" stroke="rgba(44,34,30,0.45)" stroke-width="0.9" />
-  <polygon points="253.5,155.5 291.8,177.6 247.6,203.1 209.3,181.0" fill="#4c7296" stroke="rgba(44,34,30,0.45)" stroke-width="0.9" />
-  <polygon points="308.0,211.6 316.1,216.3 248.3,255.4 240.2,250.7" fill="rgba(44,34,30,0.14)" />
-  <polygon points="240.2,246.4 248.3,251.1 248.3,186.5 240.2,181.8" fill="#a64b2a" stroke="rgba(44,34,30,0.45)" stroke-width="0.9" />
-  <polygon points="316.1,212.0 248.3,251.1 248.3,186.5 316.1,147.4" fill="#75321a" stroke="rgba(44,34,30,0.45)" stroke-width="0.9" />
-  <polygon points="308.0,142.8 316.1,147.4 248.3,186.5 240.2,181.8" fill="#c25b3a" stroke="rgba(44,34,30,0.45)" stroke-width="0.9" />
-  <polygon points="310.9,226.9 349.2,249.0 305.0,274.5 266.7,252.4" fill="rgba(44,34,30,0.14)" />
-  <polygon points="266.7,248.2 305.0,270.2 305.0,261.8 266.7,239.7" fill="rgba(166,75,42,0.20)" stroke="#a64b2a" stroke-width="0.9" />
-  <polygon points="349.2,244.8 305.0,270.2 305.0,261.8 349.2,236.2" fill="rgba(117,50,26,0.26)" stroke="#a64b2a" stroke-width="0.9" />
-  <polygon points="310.9,214.2 349.2,236.2 305.0,261.8 266.7,239.7" fill="rgba(166,75,42,0.14)" stroke="#a64b2a" stroke-width="0.9" />
-  <line x1="262.3" y1="186.1" x2="273.4" y2="192.5" stroke="#8a5a00" stroke-width="2.6" stroke-linecap="round" /><circle cx="273.4" cy="192.5" r="3.4" fill="#8a5a00" />
-  <text x="152" y="120" text-anchor="middle" font-size="11" font-weight="700" fill="#2b4d6e" font-family="-apple-system,BlinkMacSystemFont,Segoe UI,sans-serif">Safe Feasible Region</text><text x="152" y="133" text-anchor="middle" font-size="9.5" fill="#66584f" font-family="-apple-system,BlinkMacSystemFont,Segoe UI,sans-serif">Optimum sits on edge</text>
-  <text x="296" y="92" text-anchor="middle" font-size="11" font-weight="700" fill="#a64b2a" font-family="-apple-system,BlinkMacSystemFont,Segoe UI,sans-serif">Hard Physical / Safety Wall</text><text x="296" y="105" text-anchor="middle" font-size="9.5" fill="#66584f" font-family="-apple-system,BlinkMacSystemFont,Segoe UI,sans-serif">Cannot be averaged away</text>
-  <text x="426" y="168" text-anchor="middle" font-size="11" font-weight="700" fill="#75321a" font-family="-apple-system,BlinkMacSystemFont,Segoe UI,sans-serif">Forbidden Zone</text><text x="426" y="181" text-anchor="middle" font-size="9.5" fill="#66584f" font-family="-apple-system,BlinkMacSystemFont,Segoe UI,sans-serif">Crash or rule breach</text>
-  <line x1="16" y1="300" x2="544" y2="300" stroke="#d5c7b4" stroke-width="0.9" />
-  <text x="18" y="317" font-size="10" fill="#4f433b" font-family="-apple-system,BlinkMacSystemFont,Segoe UI,sans-serif">Real optima sit right against hard constraints; crossing the fence causes immediate failure.</text>
-</svg></div>
-  </div>
-  <div class="slide-footer">
-    <span>Frontier Signal Atlas · First-Principles Plain-Language Conference Series</span>
-    <span>Review Gate: draft_awaiting_meaning_review (claims_allowed = false)</span>
-  </div>
-  <aside class="speaker-notes"><strong>Speaker Notes (~2.0 min):</strong> Invite audience questions focused on real production bottlenecks matching this wall.</aside>
-</section></main>
-  <script>
-    const slides = Array.from(document.querySelectorAll('.slide'));
-    let cur = 0;
-    function show(i) {
-      cur = Math.max(0, Math.min(slides.length - 1, i));
-      slides.forEach((s, idx) => s.classList.toggle('active', idx === cur));
-      document.getElementById('posLabel').textContent = `${cur + 1} / ${slides.length}`;
-      document.getElementById('progFill').style.width = `${((cur + 1) / slides.length) * 100}%`;
-    }
-    document.getElementById('prevBtn').onclick = () => show(cur - 1);
-    document.getElementById('nextBtn').onclick = () => show(cur + 1);
-    document.getElementById('notesBtn').onclick = () => document.body.classList.toggle('show-notes');
-    document.getElementById('gridBtn').onclick = () => document.body.classList.toggle('show-grid');
-    document.getElementById('printBtn').onclick = () => window.print();
-    document.querySelectorAll('.grid-thumb').forEach(b => {
-      b.onclick = () => { show(Number(b.dataset.jump)); document.body.classList.remove('show-grid'); };
-    });
-    document.addEventListener('keydown', e => {
-      if (e.key === 'ArrowRight' || e.key === ' ') { e.preventDefault(); show(cur + 1); }
-      else if (e.key === 'ArrowLeft') { e.preventDefault(); show(cur - 1); }
-      else if (e.key.toLowerCase() === 'n') { document.body.classList.toggle('show-notes'); }
-      else if (e.key.toLowerCase() === 'g') { document.body.classList.toggle('show-grid'); }
-      else if (e.key.toLowerCase() === 'f') { document.documentElement.requestFullscreen?.(); }
-      else if (e.key.toLowerCase() === 'p') { window.print(); }
-    });
-    show(0);
-  </script>
+  
+  <details class="dv-notes"><summary>Speaker notes</summary><p>Close with one concrete step. First, run <code>python3 labs/run_all_labs.py</code> and check that the lab numbers from this talk come back. Then pick one trend packet and complete its Meaning Review in the Workbench. Meaning Review is a person checking what a claim means before anyone may publish it. Take questions about real release problems where unchecked agent changes caused harm.</p></details>
+</section>
+  </main>
+  <footer class="dv-foot"><p>Draft: no claim in this deck is approved yet (<code>claims_allowed = false</code>). A person must finish the Meaning Review first.</p><p>Built from this repository's own files by <code>scripts/build_decks.py</code>. Plain words: <code>scripts/deck_words/decks/deck-03-agent-os-vericoding-and-safety.json</code>. Script version: <a href="text/deck-03-agent-os-vericoding-and-safety.html">read this deck as text</a>.</p></footer>
 </body>
 </html>

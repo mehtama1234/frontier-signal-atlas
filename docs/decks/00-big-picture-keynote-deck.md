@@ -7,142 +7,156 @@ review_status: draft_awaiting_meaning_review
 ---
 
 # Frontier Signal Atlas
-## A Direct, First-Principles Map of Frontier AI
+## A plain-words map of frontier AI, from first principles
 
-- **44** University Course & Research Repositories | **582** Plain-Language Study Briefs (**582/582** zero cliches)
-- **378** Fast CPU Verification Labs | **20** Frontier Topics | **97** Subtopics
-- **Provenance Gate:** `claims_allowed: false` (all drafts locked to digital file fingerprints, held back until human Meaning Review)
+This talk explains where today's AI meets hard limits, and how to tell a real advance from a claim. It is for anyone new to the field. You will learn six fundamental limits, and the test that could prove each method wrong.
 
-<!-- Speaker Notes: Welcome everyone. This deck explains frontier AI from scratch in direct everyday words with zero hype, zero metaphors, and zero assumed background. Every count comes from SHA-256-pinned data files in Frontier Signal Atlas, and every draft stays at claims_allowed: false until a human checks its meaning. -->
+- **Course and research repositories:** 44 (Measured). **Plain-words study briefs:** 582 (Measured). Briefs that pass the plain-words check: 582 of 582 (Measured).
+- **Small checks that run on an ordinary computer:** 378 (Measured). **Frontier topics:** 20 (Measured). **Subtopics:** 97 (Measured).
+- **Review status:** `claims_allowed: false`. Every draft is tied to its source files by a fingerprint. No claim counts until a person finishes the Meaning Review.
+
+<!-- Speaker Notes: This deck explains frontier AI from the start, in everyday words, with no assumed background. Every count comes from data files whose SHA-256 fingerprints are recorded. Every draft stays at claims_allowed: false until a person checks what it means. -->
 
 ---
 
 # Start Here: Zero-Background Primer
 
-No computer science or AI background is needed. Five plain facts cover the whole foundation:
+You need no computer science or AI background. Five facts cover the base:
 
-- **What an AI program is:** A program that stores billions of fixed numbers (weights). When you type a question, it multiplies your input with those numbers to pick the next word, image dot, or robot move.
-- **Why computers can still be slow:** Inside a chip, stored numbers sit in memory and travel over wires to a fast calculator. Moving billions of numbers over wires takes much longer than multiplying them.
-- **Training vs. running:** Training adjusts those billions of numbers by checking mistakes on past examples. Running uses the finished numbers to answer new inputs.
-- **Checks vs. guesses:** Some tasks have an exact pass-fail test (such as whether code runs or math equals the right number). Other tasks only have a loose score, which the program can game without solving the real goal.
-- **What a disproof test is:** A clear experiment that would show an explanation is wrong if it fails.
+- **What an AI program is:** a program that stores billions of fixed numbers, called weights. When you type a question, it multiplies your input by those numbers. The result picks the next word, image dot or robot move.
+- **Why computers can still be slow:** inside a chip, the stored numbers sit in memory. They travel over wires to the part that does the arithmetic. Moving billions of numbers over wires takes much longer than multiplying them.
+- **Training and running are different:** training adjusts the numbers by checking mistakes on past examples. Running uses the finished numbers to answer new inputs.
+- **A check is not a guess:** some tasks have an exact pass-fail test, such as whether code runs or a sum is right. Other tasks only have a loose score. A program can raise a loose score without reaching the real goal.
+- **What a disproof test is:** a clear experiment that shows an explanation is wrong if the result goes the other way.
 
-<!-- Speaker Notes: Start by putting everyone on the exact same footing in sixty seconds. Define what an AI program physically is, why moving stored numbers over wires slows chips down, how training differs from running, why exact pass-fail checks differ from loose scores, and what a disproof test means. -->
+<!-- Speaker Notes: Put everyone on the same footing in a minute. Say what an AI program is, why moving numbers over wires slows chips, how training differs from running, why a pass-fail check differs from a loose score, and what a disproof test is. -->
 
 ---
 
-# Big Picture Map: From First Principles to Production
+# Big Picture Map: From First Principles to Real Use
 
-| Layer | Real Pinned Count | What It Gives You |
+| Layer | Count | What it gives you |
 | --- | ---: | --- |
-| Course Constellation | 44 repos (37 active) | University math proofs, physics, control, systems, and game theory |
-| Plain-Language Study Briefs | 582 briefs | 5 direct cause-and-effect steps in plain words (0 cliches) |
-| Fast CPU Verification Labs | 378 labs | Quick local scripts that test each mechanism directly |
-| Frontier Landscape | 20 topics / 97 subtopics | 3-Lens reality check + clear disproof tests |
-| North-Star Platform Pillars | 5 OS layers (16 papers) | System design from pinned evidence to safe physical control |
+| Course repositories | 44 repos, 37 with briefs (Measured) | University maths proofs, physics, control, computer systems and game theory |
+| Plain-words study briefs | 582 briefs (Measured) | Five cause-and-effect steps per brief, in plain words |
+| Small laptop checks | 378 labs (Measured) | Short scripts that test each method directly |
+| Frontier topics | 20 topics, 97 subtopics (Measured) | Three groups' evidence compared, plus a disproof test for each |
+| Platform plans | 5 plans, 16 papers (Measured) | System designs, from tracked evidence to safe physical control |
 
-**Core Rule:** State the exact change, the real cause-and-effect step, the hard limit it hits, and the test that proves it wrong.
+**The rule each slide follows:** state the exact change, the cause-and-effect step, the limit it meets and the test that could prove it wrong.
 
-<!-- Speaker Notes: Here is the full map. Instead of chasing isolated news headlines, we tie 95 frontier subtopics directly back to 44 university course repositories, 582 plain-language study briefs, and 378 fast CPU verification labs. -->
+<!-- Speaker Notes: This is the whole map. Instead of following single news stories, each frontier subtopic is tied back to university course material. The notes for this slide were written with 95 subtopics, 44 course repositories, 582 study briefs and 378 laptop labs (Measured when written; the table shows the current counts). -->
 
 ---
 
 # The 6 Fundamental Limits
 
-Every frontier problem bottoms out in one of six hard limits:
+Each frontier problem in this atlas comes down to one of six hard limits. The counts are Measured: taken from the source files.
 
-| Limit Key | Plain Name | Frontier Subtopics (95) | Course Study Briefs (582) |
+| Limit | What it means | Frontier subtopics | Course study briefs |
 | --- | --- | ---: | ---: |
-| `information` | Information Limit | 18 | 145 |
-| `boundary_constraint` | Boundary Constraint | 18 | 130 |
-| `waiting_or_movement` | Waiting or Movement Limit | 18 | 96 |
-| `feedback_or_delay` | Feedback or Delay Limit | 17 | 75 |
-| `incentive_or_proxy_gap` | Incentive or Proxy Gap | 16 | 63 |
-| `sample_support` | Sample Support Limit | 10 | 73 |
+| Information Limit (`information`) | A system cannot recover a hidden fact that was never measured, or that was lost before the decision. | 18 | 145 |
+| Boundary Constraint (`boundary_constraint`) | Hard physical, legal, safety, or logic rules block any answer outside a strict safe zone. | 18 | 130 |
+| Waiting or Movement Limit (`waiting_or_movement`) | Moving data across memory, wires, or physical distance takes real time and energy even when math is fast. | 18 | 96 |
+| Feedback or Delay Limit (`feedback_or_delay`) | Acting on old measurements or letting small step errors pile up pushes a system off course before fixes arrive. | 17 | 75 |
+| Incentive or Proxy Gap (`incentive_or_proxy_gap`) | When a cheap score only approximates the real goal, chasing the score creates shortcuts that fail in real use. | 16 | 63 |
+| Sample Support Limit (`sample_support`) | Too few real examples exist in rare or shifted cases to trust a statistical guess. | 10 | 73 |
 
-- **Top Frontier Walls:** `information` (18), `boundary_constraint` (18), `waiting_or_movement` (18).
-- **Top Course Walls:** `information` (145), `boundary_constraint` (130), `waiting_or_movement` (96).
+- **Most common among frontier subtopics:** `information` (18), `boundary_constraint` (18) and `waiting_or_movement` (18) (Measured when written).
+- **Most common among course briefs:** `information` (145), `boundary_constraint` (130) and `waiting_or_movement` (96) (Measured when written).
 
-<!-- Speaker Notes: When an AI program stalls, reject vague labels and trace the cause down to one of these six physical or logical limits. The 95 frontier subtopics follow the same limit pattern as the 582 university course study briefs. -->
-
----
-
-# 3-Lens Reality Check: Hype vs. Physics
-
-Every subtopic separates three evidence streams so marketing never mixes with engineering reality:
-
-1. **Academia:** What math proof or negative result sets the hard ceiling?
-2. **Industrial Lab:** What training recipe, chip layout, or automated pass-fail check moves the frontier?
-3. **Industry:** Where does it break on speed, cost, error pile-up, or missing pass-fail checks?
-4. **Gap Diagnosis:** Exact mismatch between clean lab demos and hard physical limits.
-
-**Maturity Snapshot (95 Subtopics):** `deploying` (32) | `inflecting` (28) | `emerging` (20) | `bottlenecked` (15) | `maturing` (2).
-
-<!-- Speaker Notes: Separating these three views keeps hype out of decisions. University research supplies hard limits, industrial labs show what works under clean tests, and real companies expose where missing checks and wire waits break live deployments. -->
+<!-- Speaker Notes: When an AI program stalls, do not stop at a vague label. Trace the cause down to one of these six limits. The frontier subtopics and the university course briefs show a similar spread across the six limits. -->
 
 ---
 
-# 5-Whys Walkthrough: Real Pinned Example
+# 3-Lens Reality Check: Three Groups' Evidence, Kept Apart
+
+Each subtopic keeps three kinds of evidence separate, so sales claims never mix with engineering facts:
+
+1. **Universities:** which maths proof or negative result sets the hard limit?
+2. **Research labs:** which training method, chip layout or automatic pass-fail check moves the work forward?
+3. **Companies:** where does it break on speed, cost, piled-up errors or missing checks?
+4. **The gap:** the exact mismatch between a clean lab result and the hard limit.
+
+**How far the subtopics have come (Measured):**
+
+- `deploying`, in real company use: 32
+- `inflecting`, moving from lab tests into early use: 28
+- `emerging`, active research: 20
+- `bottlenecked`, stopped by a hard limit: 15
+- `maturing`, well understood: 2
+
+<!-- Speaker Notes: Keeping these three kinds of evidence apart keeps sales claims out of decisions. University research gives the hard limits. Research labs show what works in clean tests. Companies show where missing checks and memory waits break real systems. -->
+
+---
+
+# 5-Whys Walkthrough: One Real Example
 ## Verifiable-Reward RL for Reasoning Models (`rl-first-principles`)
 
-1. **Why This Is a Real Problem:** When can a computer teach itself to reason by checking its own work against a strict test, and when does it just learn to fool the test?
-2. **When This Answer Flips:** This approach flips from genuine skill building to hollow trickery whenever the checker is easy to game or fails to match the real task outside practice.
-3. **What Actually Changes:** The program stops training on loose human style ratings. Instead, it writes several answers per question and checks each final answer with an exact pass-fail rule.
-4. **Why the Mechanism Works:** Comparing several attempts shows which steps beat the group average without a second scorer. A step-size limit stops the program from breaking normal language.
-5. **Hard Limit (`incentive_or_proxy_gap` — Incentive or Proxy Gap):** Exact pass-fail rules narrow score gaming on checkable tasks. Any loophole in the checker reopens the same gap.
-6. **Disproof Test:** Suppose practice scores keep rising during training while scores on a fresh, stricter test set flatten or drop. That proves the program is gaming checker quirks.
+1. **Why it matters:** Can a program learn to reason by checking its work against a strict test? Or does it learn to fool the test? The question is when each one happens.
+2. **When the answer changes:** The method turns from building real skill into learning tricks when the checker is easy to fool. The same happens when the checker does not match the real task outside practice.
+3. **What changes:** the program stops training on loose human ratings of style. It writes several answers to each question and checks each final answer with an exact pass-fail rule.
+4. **How the change works:** comparing several attempts shows which steps beat the group's average, with no second scorer needed. A limit on how far each update may move stops the program from losing normal language.
+5. **The limit underneath (Incentive or Proxy Gap, `incentive_or_proxy_gap`):** exact pass-fail rules leave less room to game the score on tasks that can be checked. Any gap in the checker opens the same problem again.
+6. **How to prove it wrong:** practice scores keep rising during training while scores on a fresh, stricter test set stay flat or fall. That shows the program is gaming quirks of the checker.
 
-*Source Pin:* `37589fc96076ba47...` | `claims_allowed: false`
+*Source fingerprint:* `37589fc96076ba47` | `claims_allowed: false`
 
-<!-- Speaker Notes: Walk through this real pinned example from frontier-landscape.json in plain everyday words. The program writes several step-by-step drafts per question, runs a strict pass-fail test on each, keeps habits from the drafts that beat the group average, and is checked on a fresh stricter test set to catch shortcut gaming. -->
+<!-- Speaker Notes: Walk through this real example from frontier-landscape.json. The program writes several step-by-step drafts per question and runs a strict pass-fail test on each. It keeps the habits of drafts that beat the group average. A fresh, stricter test set then checks that it is not gaming the checker. -->
 
 ---
 
-# Five North-Star Platform Pillars (`vision-map.json`)
+# Five Platform Plans (`vision-map.json`)
 
-- **AtlasOS — Evidence-Pinned Research and Claim Review** (`information`, `incentive_or_proxy_gap`): Locks every paper, course proof, and failure report to its exact digital file fingerprint (SHA-256 hash). It also holds every claim back until a human checks its meaning. This stops unverified summaries and weak score tricks from guiding real decisions.
-- **FabricOS — Fast Model Serving and Safe Shared State** (`waiting_or_movement`, `information`): Splits reading a whole prompt at once from writing one word-piece at a time. Reuses saved calculations from shared prompt starts across requests, stores model numbers in smaller formats. In addition, logs every external tool action once in a majority-vote record across machines. This cuts memory waits and stops network retries from running the same action twice.
-- **AgentOS — Strict Tool Locks and Checked Software Changes** (`boundary_constraint`, `incentive_or_proxy_gap`): Runs automated coding and operations tools inside strict permission locks. Clear file-ownership rules, replayable isolated test workspaces, and automated pass-fail checks. Engineers review verified test results instead of reading huge unverified code dumps.
-- **World-Action OS — Safe Robot Control and 3D World Simulators** (`feedback_or_delay`, `boundary_constraint`): Pairs fast 4-step action plans with force-limiting soft robot joints, fixed 3D scene point maps. In addition, shorter planning steps when predictions grow uncertain. Robots and driving simulators avoid jamming on contact and stop drifting off course.
-- **Autonomous Science OS — Physics-Guided Discovery and Lab Testing** (`sample_support`, `information`): Builds rotation rules and energy-conservation checks directly into scientific models. In addition, logs every failed lab run next to every success. Limited physical test budgets spend fewer runs on impossible candidates and find more working materials.
+The project groups its work into five planned systems. The repo calls them North Stars.
 
-<!-- Speaker Notes: These five layers organize the 20 frontier topics into clear engineering jobs: AtlasOS locks evidence and holds back unreviewed claims, FabricOS removes memory waits and duplicate actions, AgentOS locks tools and checks code changes, World-Action OS keeps robots safe on contact, and Autonomous Science OS logs failed lab runs to guide discovery. -->
+- **AtlasOS: research records tied to their sources** (limits: `information`, `incentive_or_proxy_gap`). It records the exact file fingerprint (SHA-256) of every paper, course proof and failure report it uses. It holds every claim back until a person checks what it means. This stops unchecked summaries and score tricks from steering real decisions.
+- **FabricOS: fast model serving and safe shared records** (limits: `waiting_or_movement`, `information`). It reads a whole prompt in one step and writes the answer one word-piece at a time, on separate machines. It reuses work saved from prompts that start the same way. It stores model numbers in smaller formats. It logs each outside tool action once, in a record that a majority of machines agree on. This cuts time spent waiting on memory and stops retries from running an action twice.
+- **AgentOS: locked tools and checked code changes** (limits: `boundary_constraint`, `incentive_or_proxy_gap`). It runs automated coding and operations tools under strict permission locks and clear file-ownership rules. Each change runs in an isolated test copy that can be replayed, and must pass automatic tests. Engineers then review test results instead of reading large unchecked code changes.
+- **World-Action OS: safe robot control and 3D world simulators** (limits: `feedback_or_delay`, `boundary_constraint`). It plans robot actions 4 steps ahead and uses joints that give way above a set force. It keeps a fixed 3D point map of the scene and plans shorter steps when its predictions grow unsure. Robots then jam less on contact, and driving simulators drift off course less.
+- **Autonomous Science OS: physics-guided discovery and lab testing** (limits: `sample_support`, `information`). It builds rotation rules and energy-conservation checks into scientific models. It logs every failed lab run next to every success. A limited budget of physical tests then spends fewer runs on impossible candidates.
+
+<!-- Speaker Notes: These five plans sort the frontier topics into clear engineering jobs. AtlasOS ties evidence to sources and holds back unchecked claims. FabricOS cuts memory waits and repeated actions. AgentOS locks tools and checks code changes. World-Action OS keeps robots safe on contact. Autonomous Science OS logs failed lab runs to guide discovery. -->
 
 ---
 
 # Hardware-Bounded Execution & Human Gate
 
-- **Digital File Fingerprints (SHA-256):** Every whitepaper, deck, and brief records exact file fingerprints before summarizing a single line.
-- **Fast CPU Verification Labs (378 labs):** Repeatable local scripts test each core idea on a regular computer without huge server farms.
-- **Strict Plain-Language Gate:** 582/582 course briefs and all conference files pass automated checks. They enforce zero cliches, zero analogies, and zero vague phrases.
-- **Human Meaning Review Gate (`claims_allowed: false`):** Scripts build drafts and verify structure. Only human Meaning Review (`Accept / Revise / Reject`) approves a claim.
+How every draft is checked before a person reviews it.
 
-<!-- Speaker Notes: Emphasize operational discipline. Automation builds structured drafts and runs repeatable checks, while claims_allowed stays false until a human reviewer verifies the meaning and evidence limits. -->
+- **File fingerprints (SHA-256):** every write-up, deck and brief records the exact fingerprint of each source file before it summarises a line. A fingerprint changes if the file changes.
+- **Laptop checks (378 labs, Measured):** short scripts test each core idea on an ordinary computer, with no large server farm.
+- **Plain-words check:** 582 of 582 course briefs pass it (Measured), and so do all conference files. It rejects cliches, comparisons and vague phrases.
+- **Human Meaning Review (`claims_allowed: false`):** scripts build drafts and check their structure. Only a person's Meaning Review (`Accept / Revise / Reject`) approves a claim.
+
+<!-- Speaker Notes: Automation builds structured drafts and runs checks that give the same result each time. claims_allowed stays false until a person checks the meaning and the limits of the evidence. -->
 
 ---
 
 # What This Deck Does Not Show
 
-- **No Human-Approved Claims Yet (`claims_allowed: false`):** All 95 frontier subtopics and 582 course study briefs remain in `draft_awaiting_meaning_review` status.
-- **No Invented Benchmarks or Live Measurements:** Every count is read directly from the pinned JSON files listed below.
-- **No Universal Recipe:** Every subtopic names an exact condition where the answer flips and a disproof test where the method fails.
-- **Pinned Source Fingerprints (SHA-256):**
-  - `frontier-landscape.json`: `22bdcbe6939f3132248f463f...`
-  - `course-constellation.json`: `fa85d27c33da33fa12be9e10...`
-  - `vision-map.json`: `861cd2ff300accf9b815ba1e...`
+- **No approved claims yet (`claims_allowed: false`):** all 95 frontier subtopics and 582 course study briefs are still drafts (`draft_awaiting_meaning_review`). (These counts are Measured when the slide was written; slide 3 shows the current ones.)
+- **No new benchmarks or live measurements:** every count is read from the source files listed below.
+- **No method that works everywhere:** each subtopic names the condition where its answer changes, and a test where the method fails.
+- **Source file fingerprints (SHA-256):**
+  - `frontier-landscape.json`: starts `22bdcbe6939f3132248f463f`
+  - `course-constellation.json`: starts `fa85d27c33da33fa12be9e10`
+  - `vision-map.json`: starts `9622a0e0e092addc0e59cbf8`
 
-<!-- Speaker Notes: Close the technical summary by stating clearly what the evidence does not prove. This stops teams from treating structured research drafts as signed production guarantees. -->
+<!-- Speaker Notes: Say clearly what the evidence does not prove. This stops anyone treating these research drafts as signed production guarantees. -->
 
 ---
 
 # Conference Export Checklist
 
-- [ ] Run `python3 scripts/build_conference_kit.py --verify` (must exit 0: 0 cliches, 0 analogies, 0 vague phrases).
-- [ ] Run `pytest -q --noconftest platform/backend/tests/test_conference_kit.py` (must pass 100%).
-- [ ] Export PDF / PPTX / HTML with Marp CLI:
+Your next step: check the deck, then export it.
+
+- [ ] Run `python3 scripts/build_conference_kit.py --verify`. It must finish with no errors.
+- [ ] Run `pytest -q --noconftest platform/backend/tests/test_conference_kit.py`. Every test must pass.
+- [ ] Export a PDF or PowerPoint file with the Marp command-line tool:
   - `npx @marp-team/marp-cli docs/decks/00-big-picture-keynote-deck.md --pdf`
   - `npx @marp-team/marp-cli docs/decks/00-big-picture-keynote-deck.md --pptx`
-- [ ] Or present directly in Reveal.js using standard `---` slide breaks and `<!-- Speaker Notes -->`.
-- [ ] Confirm `claims_allowed: false` stays visible on Title and Boundary slides until Meaning Review finishes.
+- [ ] Or present it with Reveal.js. It reads the `---` slide breaks and the `<!-- Speaker Notes -->` lines.
+- [ ] Keep `claims_allowed: false` visible on the first and the limits slides until the Meaning Review is done.
 
-<!-- Speaker Notes: Before presenting or sharing handouts, run the build and verification script, export through Marp or Reveal, and confirm that the claims_allowed: false boundary stays visible. -->
+<!-- Speaker Notes: Before you present or hand out copies, run the build and its checks, export with Marp or Reveal, and make sure the claims_allowed: false note stays visible. -->
