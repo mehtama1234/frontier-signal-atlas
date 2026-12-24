@@ -73,8 +73,8 @@ def api_get(path: str, params: dict[str, Any], api_key: str) -> dict[str, Any]:
             return json.loads(resp.read().decode("utf-8", errors="replace"))
     except urllib.error.HTTPError as exc:
         body = exc.read().decode("utf-8", errors="replace")[:400]
-        if exc.code == 404:
-            return {"success": False, "posts": [], "_http_404": body}
+        if exc.code in (404, 500, 502, 503, 504):
+            return {"success": False, "posts": [], f"_http_{exc.code}": body}
         raise RuntimeError(f"ScrapeCreators HTTP {exc.code} on {path}: {body}") from exc
 
 
