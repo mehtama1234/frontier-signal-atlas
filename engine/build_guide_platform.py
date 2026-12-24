@@ -390,7 +390,7 @@ def build_isometric_model_svg(data: dict) -> str:
         short_name = prod["name"][:18]
         lbl = f"{prod['letter']} · {short_name}"
         pw = max(72, len(lbl) * 6.8 + 14)
-        chunks.append(f'<a class="ds-st" href="how.html#product-{_esc(prod["letter"])}" style="text-decoration:none">')
+        chunks.append(f'<a class="ds-st" href="{_how_tool_href(data, idx)}">')
         chunks.append(f'<g class="ds-drop" style="animation-delay:{(len(layers) + idx) * 45}ms">')
         chunks.append(_iso_box(px, py, top_z, 88, 56, th, focus=False, ghost=is_ghost))
         chunks.append(
@@ -755,6 +755,18 @@ def build_causal_diagram_svg(brand: str, limit_label: str, problem_short: str, f
     )
 
 
+def _tool_anchor(idx: int) -> str:
+    """The id of the idx-th tool card on how.html (render_how writes one card per products_plain entry)."""
+    return f"product-{chr(65 + idx)}"
+
+
+def _how_tool_href(data: dict, idx: int) -> str:
+    """Where a station on the drawing links: the tool card at the same place on how.html when that card exists,
+    else the tools section itself (placeholder stations, or a course with fewer tool cards than stations)."""
+    n_cards = len(_bespoke_for(data)["products_plain"])
+    return f"how.html#{_tool_anchor(idx)}" if idx < n_cards else "how.html#tools"
+
+
 def _bespoke_for(data: dict) -> dict:
     bp = BESPOKE_PLATFORMS.get(data["repo"])
     if bp:
@@ -924,7 +936,7 @@ def render_how(data: dict) -> str:
         letter = chr(65 + idx)
         ic = SVG_ICONS[icon_keys[idx % len(icon_keys)]]
         tool_cards.append(
-            f'<article class="card" id="product-{letter}">'
+            f'<article class="card" id="{_tool_anchor(idx)}">'
             f'<div style="display:flex;align-items:center;justify-content:space-between;gap:8px">'
             f'<span style="display:inline-flex;align-items:center;gap:8px;color:var(--rust)">{ic}<span class="badge rust">Tool {letter}</span></span>'
             f'<span class="mono" style="font-size:12px;color:var(--mute)">Measured proof</span>'
@@ -983,7 +995,7 @@ def render_how(data: dict) -> str:
   </div>
 </section>
 
-<section class="sec" style="padding-top:8px" aria-labelledby="h2-specs">
+<section class="sec" id="tools" style="padding-top:8px" aria-labelledby="h2-specs">
   <div class="wrap">
     <p class="eyebrow">Four Practical Tools</p>
     <h2 id="h2-specs" style="margin:6px 0 16px">Each tool explained in <em>plain everyday terms</em></h2>
