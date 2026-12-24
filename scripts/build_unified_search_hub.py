@@ -560,8 +560,8 @@ def main() -> int:
               (arx ? '<div class="arxiv-row" style="margin-top:8px;">' + arx + '</div>' : '') +
             '</div>' +
             '<div class="links">' +
-              '<a class="primary" href="' + esc(r.href) + '">Open Surface</a>' +
-              '<a href="' + esc(r.github_url) + '" target="_blank" rel="noopener">GitHub Source</a>' +
+              `<a class="primary" href="${{esc(r.href)}}">Open Surface</a>` +
+              `<a href="${{esc(r.github_url)}}" target="_blank" rel="noopener">GitHub Source</a>` +
             '</div>' +
           '</article>';
         }}).join('');

@@ -23,7 +23,7 @@ Every trend must bottom out in one of the **6 fundamental limits**:
 ## 4. MML 3-Layer Plain Language (Everyday Words First)
 - **Layer 1**: 4–6 declared `everyday_words` (all actually used in Layer 1 prose), zero technical jargon or marketing clichés, average sentence length `<= 26` words, explicit `answer_changing_condition`.
 - **Layer 2**: Familiar everyday analogy + explicit `what_analogy_does_not_preserve` + unfamiliar transfer puzzle with `strong / partial / misconception` rubric.
-- **Layer 3**: Anchored `precise_terms`, pinned `course_anchors` back to the 31 first-principles course repositories, and explicit `scope_limits`.
+- **Layer 3**: Anchored `precise_terms`, pinned `course_anchors` back to the first-principles course repositories (the course catalog; current count in `data/repo-counts.json`, key `course_constellation_repos`), and explicit `scope_limits`.
 
 ## 5. Validation Command
 ```bash

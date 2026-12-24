@@ -18,6 +18,17 @@ from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[1]
 OUT = ROOT / "data" / "repo-counts.json"
+# The frontend's build copies only platform/frontend, so it cannot import data/repo-counts.json.
+# This small TypeScript copy of the counts it shows is written from the same values.
+TS_OUT = ROOT / "platform" / "frontend" / "src" / "lib" / "repoCounts.ts"
+TS_KEYS = {
+    "topics": "topics",
+    "trends": "trends",
+    "courseRepos": "course_constellation_repos",
+    "mmlBriefs": "course_constellation_packets",
+    "labs": "course_constellation_labs",
+    "landscapeSubtopics": "landscape_subtopics",
+}
 TEST_CASE_RE = re.compile(r"^\s*(?:it|test)(?:\.each\([^)]*\))?\(", re.M)
 BACKEND_TEST_RE = re.compile(r"^\s*(?:async\s+)?def test_", re.M)
 ROUTER_RE = re.compile(r"APIRouter\(")
@@ -128,6 +139,26 @@ def load() -> dict:
     return json.loads(OUT.read_text(encoding="utf-8"))
 
 
+def render_ts(data: dict) -> str:
+    rows = "\n".join(f"  {k}: {int(data[v])}," for k, v in TS_KEYS.items())
+    return (
+        "// Written by scripts/repo_counts.py from data/repo-counts.json. Do not edit by hand.\n"
+        f"// Measured: counted from the repo's files on {data['counted_on']}.\n"
+        "export const REPO_COUNTS = {\n"
+        f"{rows}\n"
+        "} as const;\n"
+        f'export const REPO_COUNTS_DATE = "{data["counted_on"]}";\n'
+    )
+
+
+def write_ts(data: dict) -> bool:
+    text = render_ts(data)
+    if TS_OUT.exists() and TS_OUT.read_text(encoding="utf-8") == text:
+        return False
+    TS_OUT.write_text(text, encoding="utf-8")
+    return True
+
+
 def main() -> int:
     ap = argparse.ArgumentParser(description=__doc__.splitlines()[0])
     ap.add_argument("--check", action="store_true")
@@ -142,15 +173,21 @@ def main() -> int:
             for k, (a, b) in diff.items():
                 print(f"  {k}: stored {a!r}, now {b!r}", file=sys.stderr)
             return 1
+        if not TS_OUT.exists() or TS_OUT.read_text(encoding="utf-8") != render_ts(stored):
+            print(f"repo_counts: {TS_OUT.relative_to(ROOT)} differs from data/repo-counts.json; run scripts/repo_counts.py", file=sys.stderr)
+            return 1
         print(f"repo_counts: stored counts match (counted on {stored['counted_on']})")
         return 0
     if OUT.exists():
         old = load()
         if strip_date(old) == strip_date(count(old["counted_on"])):
+            if write_ts(old):
+                print(f"repo_counts: wrote {TS_OUT.relative_to(ROOT)}")
             print(f"repo_counts: unchanged since {old['counted_on']}")
             return 0
     data = count(args.date)
     OUT.write_text(json.dumps(data, indent=2) + "\n", encoding="utf-8")
+    write_ts(data)
     print(f"repo_counts: wrote {OUT.relative_to(ROOT)} ({data['trends']} trends, {data['site_pages']} pages)")
     return 0
 

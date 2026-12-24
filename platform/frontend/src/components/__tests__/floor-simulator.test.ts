@@ -101,7 +101,7 @@ describe("Platform Floor modular physics & contract helpers", () => {
     const planes = buildPlatformPlanes(SAMPLE_FLOOR_DATA);
     expect(planes).toHaveLength(4);
     expect(planes[0].id).toBe("signal-desk-studio");
-    expect(planes[0].metrics).toBe("44 repos · 582 MML briefs · 95 trends");
+    expect(planes[0].metrics).toBe("44 repos · 582 MML briefs · 95 subtopics");
     expect(planes[1].external).toBe(true);
   });
 

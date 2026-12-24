@@ -68,7 +68,7 @@
 - 8 laptop labs that need no graphics chip (Measured), all passing (Simulated). Also 20 stress tests (Simulated).
 - 7 standalone prototypes covering all five platform plans (Measured), all passing (Simulated), with a FastAPI backend.
 - A Next.js studio with 26 routes (Measured, counted on 2026-12-24).
-- A static site of 215 pages (Measured, counted on 2026-12-24). The interface test files hold 186 tests (Measured, counted on 2026-12-24). The tests were not run for this count.
+- A static site of 215 pages (Measured, counted on 2026-12-24). The interface test files hold 188 tests (Measured, counted on 2026-12-24). The tests were not run for this count.
 
 > **Speaker Notes:** Working proof carries more weight with investors than promises. Each item is in the repo and can be inspected now. Items labelled Assumed still need a fresh count.
 

@@ -1,3 +1,4 @@
+import { REPO_COUNTS } from "../../lib/repoCounts";
 import { ROOFLINEOS_ORIGIN } from "../CommandPalette";
 
 export type CountMode = "data" | "docs";
@@ -207,7 +208,7 @@ export function buildPlatformPlanes(data: FloorPageData = DEFAULT_FLOOR_DATA): P
       name: "Signal-Desk Studio",
       repo: "frontier-signal-atlas",
       role: "Research, 3-Lens Triangulation & Human Meaning Review Control Plane",
-      metrics: `${data.constellationSummary.total_repos} repos · ${data.constellationSummary.total_packets} MML briefs · ${data.landscapeSummary.total_subtopics} trends`,
+      metrics: `${data.constellationSummary.total_repos} repos · ${data.constellationSummary.total_packets} MML briefs · ${data.landscapeSummary.total_subtopics} subtopics`,
       href: "/studio",
       external: false,
     },
@@ -288,9 +289,9 @@ export function buildFloorStations(data: FloorPageData = DEFAULT_FLOOR_DATA): St
       num: "01",
       name: "Research Constellation",
       short: "Constellation",
-      repo: "44 sibling repos",
+      repo: `${REPO_COUNTS.courseRepos} sibling repos`,
       dataCount: `${data.constellationSummary.total_packets} MML briefs · ${data.constellationSummary.total_labs} labs`,
-      docsCount: "44 course & systems repos",
+      docsCount: `${REPO_COUNTS.courseRepos} course & systems repos`,
       fileRef: "scripts/build_course_constellation.py",
       href: "/studio",
       x: 34,
@@ -304,7 +305,7 @@ export function buildFloorStations(data: FloorPageData = DEFAULT_FLOOR_DATA): St
       short: "Landscape",
       repo: "frontier-signal-atlas",
       dataCount: `${data.landscapeSummary.total_topics} topics · ${data.landscapeSummary.total_subtopics} subtopics`,
-      docsCount: "20 topics · 95 trends",
+      docsCount: `${REPO_COUNTS.topics} topics · ${REPO_COUNTS.trends} trends`,
       fileRef: "data/taxonomy.json",
       href: "/landscape",
       x: 174,
@@ -361,7 +362,7 @@ export function buildFloorStations(data: FloorPageData = DEFAULT_FLOOR_DATA): St
       name: "Human Meaning Review Gate",
       short: "Human Gate",
       repo: "frontier-signal-atlas",
-      dataCount: "0 reviewed · 95 waiting",
+      dataCount: `0 reviewed · ${REPO_COUNTS.trends} waiting`,
       docsCount: "Accept / Revise / Reject",
       fileRef: "platform/frontend/src/app/blind/ClientPage.tsx",
       href: "/blind",
