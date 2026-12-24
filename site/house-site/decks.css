@@ -167,3 +167,4 @@
 }
 /* On the dark top bar the icon draws in the bar's own text colour, so its lines show in light and dark mode. */
 .dv-top__icon .dk{--ink:var(--on-bar,var(--paper));--face-top:transparent;--face-left:transparent;--face-right:color-mix(in srgb,var(--on-bar,var(--paper)) 18%,transparent)}
+.dv-row__icon{display:inline-block;width:40px;height:40px;vertical-align:middle;margin-right:var(--s1)}

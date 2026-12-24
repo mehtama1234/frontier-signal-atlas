@@ -413,8 +413,15 @@ def build_index(decks: list[dict[str, Any]], earlier: list[dict[str, Any]], topi
   <p>{inline(d.get('opening') or d.get('subtitle', ''))}</p>
   <p class="dv-card__links"><a href="decks/{esc(d['slug'])}.html">Open the slides</a><a href="decks/text/{esc(d['slug'])}.html">Read as text</a></p>
 </li>""" for d in earlier)
+    from topic_art import topic_icon_for
+
+    def _topic_id(name: str) -> str:
+        stem = name[:-3] if name.endswith(".md") else name
+        stem = stem[:-5] if stem.endswith("-deck") else stem
+        return "keynote" if stem.startswith("00-") else stem
+
     topic_rows = "".join(
-        f'<tr><td><a href="{esc(t["href"])}">{esc(t["title"])}</a></td><td class="dv-num">{t["slides"]}</td></tr>'
+        f'<tr><td><span class="dv-row__icon">{topic_icon_for(_topic_id(t["file"]))}</span><a href="{esc(t["href"])}">{esc(t["title"])}</a></td><td class="dv-num">{t["slides"]}</td></tr>'
         for t in topics
     )
     body = f"""<section class="dv-sec dv-chart-ink" aria-labelledby="size-h">
