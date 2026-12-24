@@ -68,7 +68,7 @@ def atlas_system_figure(n: int = 1) -> str:
     S.callout((2, 11.75, 3.3), -40, 52, "C", "Industry", side="below")
     S.callout((13, 7, 2.7), 96, -40, "1", "3-lens trend", state="focus", side="right")
     S.callout((14.5, 14.5, 1.1), 30, 50, "D", "Fundamental limits", side="below")
-    S.callout((20.7, 7, 4.5), 30, -78, "E", "Meaning Review", "Not run", state="notrun", side="above")
+    S.callout((20.7, 7, 4.5), 20, -120, "E", "Meaning Review", "Not run", state="notrun", side="above")
     return S.figure(
         "Three lenses feed one trend brief, which rests on the fundamental limits; the human review after it has not run",
         "Illustrative",
