@@ -109,7 +109,9 @@ def kit_links(prefix: str) -> str:
         f'  <link rel="stylesheet" href="{prefix}house-site/site.css" />\n'
         f'  <link rel="stylesheet" href="{prefix}house-kit/components.css" />\n'
         f'  <link rel="stylesheet" href="{prefix}house-kit/premium.css" />\n'
+        f'  <link rel="stylesheet" href="{prefix}house-kit/drawkit/drawkit.css" />\n'
         f'  <link rel="stylesheet" href="{prefix}house-site/decks.css" />\n'
+        f'  <script src="{prefix}house-kit/premium.js" defer></script>\n'
         f'  <script src="{prefix}house-site/decks.js" defer></script>'
     )
 
@@ -201,11 +203,11 @@ def all_labs_figure(labs: list[dict[str, Any]], n: int) -> str:
     return figure(inner, n, f"All {len(blocks)} laptop labs: the usual way against the changed way", "Simulated")
 
 
-def first_figure(deck: dict[str, Any], limit_counts: dict[str, int], labs: list[dict[str, Any]]) -> str:
-    """The first slide's drawing, made from the deck's own content."""
+def first_figure(deck: dict[str, Any], limit_counts: dict[str, int], labs: list[dict[str, Any]], n: int = 1) -> str:
+    """The deck's own chart: its laptop lab's two runs, or the limit counts with the deck's limit marked."""
     lab = next((l for l in labs if l.get("lab_id") == deck.get("lab_id")), None)
-    fig = lab_figure(lab, 1, focus=True) if lab else ""
-    return fig or limit_figure(limit_counts, 1, deck.get("fundamental_limit"))
+    fig = lab_figure(lab, n, focus=True) if lab else ""
+    return fig or limit_figure(limit_counts, n, deck.get("fundamental_limit"))
 
 
 # ---------------------------------------------------------------- the presenter page
@@ -258,6 +260,12 @@ def build_presenter(deck: dict[str, Any], limit_counts: dict[str, int], labs: li
     minutes = deck.get("duration_min")
     meta = [f"{total} slides", f"about {minutes} minutes" if minutes else "", f"For: {deck.get('audience', '')}"]
 
+    from deck_art import art_defs, deck_icon, deck_illustration
+
+    art = deck_illustration(deck["code"], 1)
+    chart = first_figure(deck, limit_counts, labs)
+    first_fig = art or chart
+    icon = deck_icon(deck["code"])
     blocks = [f"""<section class="dv-slide dv-slide--first" id="s1" aria-labelledby="s1-h" data-slide>
   <div class="dv-slide__text">
     <p class="hk-kicker"><span>{esc(deck['code'])}</span><span>Slide 1 of {total}</span></p>
@@ -267,13 +275,16 @@ def build_presenter(deck: dict[str, Any], limit_counts: dict[str, int], labs: li
     {_bullets(first.get('bullets', []))}
     <p class="dv-acts"><a class="dv-btn" href="#s2">Start with slide 2</a><button class="dv-btn dv-btn--line" type="button" data-present hidden>Present one slide at a time</button></p>
   </div>
-  <div class="dv-slide__fig">{first_figure(deck, limit_counts, labs)}</div>
+  <div class="dv-slide__fig">{first_fig}</div>
   {_notes(first)}
 </section>"""]
     for s in slides[1:]:
         num = s["number"]
         vis = ""
         fig_html = _slide_visual(s, deck, limit_counts, labs, fig_n + 1)
+        if not fig_html and art and num == 2:
+            # the illustration took slide 1, so the deck's own chart moves to slide 2
+            fig_html = first_figure(deck, limit_counts, labs, n=fig_n + 1)
         if fig_html:
             fig_n += 1
             vis = f'<div class="dv-slide__fig">{fig_html}</div>'
@@ -304,11 +315,12 @@ def build_presenter(deck: dict[str, Any], limit_counts: dict[str, int], labs: li
   <title>{esc(deck['code'])}: {esc(deck['title'])} · Slide deck</title>
   {kit_links(prefix)}
 </head>
-<body class="dv-page">
+<body class="dv-page{' dv-page--art' if art else ''}">
+  {art_defs() if art else ''}
   <a class="dv-skip" href="#s1">Skip to the first slide</a>
   <header class="dv-top">
     <a class="dv-top__back" href="{prefix}decks.html">&larr; All slide decks</a>
-    <span class="dv-top__name"><b>{esc(deck['code'])}</b> {esc(deck['title'])}</span>
+    <span class="dv-top__name">{f'<span class="dv-top__icon" aria-hidden="true">{icon}</span>' if icon else ''}<b>{esc(deck['code'])}</b> {esc(deck['title'])}</span>
     <span class="dv-top__end"><a class="dv-top__link" href="{prefix}pdf/decks/{esc(deck['slug'])}.pdf">PDF</a></span>
   </header>
   <div class="dv-controls" data-controls hidden>
@@ -342,11 +354,14 @@ def build_index(decks: list[dict[str, Any]], earlier: list[dict[str, Any]], topi
     total_slides = sum(d["slide_count"] for d in decks)
     topic_slides = sum(t["slides"] for t in topics)
     rows = [(f"{d['code']}: {short_title(d['title'])}", float(d["slide_count"]), str(d["slide_count"])) for d in decks]
-    fig = figure(
+    from deck_art import art_defs, deck_icon, illustration
+
+    fig = illustration("atlas_system", 1)
+    chart = figure(
         bars(rows, 0, f"Slides in each presenter deck ({total_slides} in all)", "data/decks.json",
              "Slides per presenter deck"),
-        1, "How many slides each deck holds; the keynote, the place to start, is marked", "Measured")
-    opening = f"""<section class="hs-open" aria-labelledby="decks-h">
+        2, "How many slides each deck holds; the keynote, the place to start, is marked in ink", "Measured")
+    opening = f"""{art_defs()}<section class="hs-open" aria-labelledby="decks-h">
   <div class="hs-open__text">
     <p class="hk-kicker"><span>Slide decks</span><span>Plain words</span><span>Free to present</span></p>
     <h1 id="decks-h">Frontier AI, explained in slides <em>anyone can follow</em></h1>
@@ -365,9 +380,13 @@ def build_index(decks: list[dict[str, Any]], earlier: list[dict[str, Any]], topi
   <p class="hs-note"><span class="hk-pill">Measured</span> Counted from data/decks.json and the files in docs/decks when the page was built.</p>
 </div>"""
 
+    def card_icon(d: dict[str, Any]) -> str:
+        ic = deck_icon(d["code"])
+        return f'<span class="dv-card__icon" aria-hidden="true">{ic}</span>' if ic else ""
+
     def card(d: dict[str, Any]) -> str:
         return f"""<li class="dv-card">
-  <p class="hk-kicker"><span>{esc(d['code'])}</span><span>{d['slide_count']} slides</span><span>{d['duration_min']} min</span></p>
+  {card_icon(d)}<p class="hk-kicker"><span>{esc(d['code'])}</span><span>{d['slide_count']} slides</span><span>{d['duration_min']} min</span></p>
   <h3><a href="decks/{esc(d['slug'])}.html">{inline(d['title'])}</a></h3>
   <p>{inline(d.get('opening') or d.get('subtitle', ''))}</p>
   <p class="dv-card__links"><a href="decks/{esc(d['slug'])}.html">Open the slides</a><a href="decks/text/{esc(d['slug'])}.html">Read as text</a><a href="pdf/decks/{esc(d['slug'])}.pdf">PDF</a></p>
@@ -378,7 +397,7 @@ def build_index(decks: list[dict[str, Any]], earlier: list[dict[str, Any]], topi
     investor = [d for d in decks if d["code"] == "DECK-06"]
     earlier_items = "".join(
         f"""<li class="dv-card">
-  <p class="hk-kicker"><span>{esc(d['code'])}</span><span>Earlier version</span><span>{d['slide_count']} slides</span></p>
+  {card_icon(d)}<p class="hk-kicker"><span>{esc(d['code'])}</span><span>Earlier version</span><span>{d['slide_count']} slides</span></p>
   <h3><a href="decks/{esc(d['slug'])}.html">{inline(d['title'])}</a></h3>
   <p>{inline(d.get('opening') or d.get('subtitle', ''))}</p>
   <p class="dv-card__links"><a href="decks/{esc(d['slug'])}.html">Open the slides</a><a href="decks/text/{esc(d['slug'])}.html">Read as text</a></p>
@@ -387,7 +406,11 @@ def build_index(decks: list[dict[str, Any]], earlier: list[dict[str, Any]], topi
         f'<tr><td><a href="{esc(t["href"])}">{esc(t["title"])}</a></td><td class="dv-num">{t["slides"]}</td></tr>'
         for t in topics
     )
-    body = f"""<section class="dv-sec" aria-labelledby="start-h">
+    body = f"""<section class="dv-sec dv-chart-ink" aria-labelledby="size-h">
+  <h2 id="size-h">The decks at a glance</h2>
+  <div class="dv-chartwrap">{chart}</div>
+</section>
+<section class="dv-sec" aria-labelledby="start-h">
   <h2 id="start-h">Start here</h2>
   <ul class="dv-cards dv-cards--one">{''.join(card(d) for d in keynote)}</ul>
 </section>
@@ -412,7 +435,7 @@ def build_index(decks: list[dict[str, Any]], earlier: list[dict[str, Any]], topi
   <p class="dv-acts"><a class="dv-btn" href="decks/{esc(decks[0]['slug'])}.html">Open the keynote</a><a class="dv-btn dv-btn--line" href="decks/text/index.html">All decks as text</a></p>
 </section>"""
     return shell_fn("Slide decks", "decks", "", body, depth=0,
-                    extra_head='<link rel="stylesheet" href="house-kit/components.css" />\n  <link rel="stylesheet" href="house-kit/premium.css" />\n  <link rel="stylesheet" href="house-site/decks.css" />',
+                    extra_head='<link rel="stylesheet" href="house-kit/components.css" />\n  <link rel="stylesheet" href="house-kit/premium.css" />\n  <link rel="stylesheet" href="house-kit/drawkit/drawkit.css" />\n  <link rel="stylesheet" href="house-site/decks.css" />\n  <script src="house-kit/premium.js" defer></script>',
                     open_html=opening)
 
 

@@ -1,6 +1,6 @@
 /* house-site/decks.css: the slide-deck pages (site/decks.html, site/decks/*.html, site/decks/text/, site/decks/topics/).
    Layout only: every colour, size and space is a house-kit token, so dark mode follows the reader's system setting.
-   One rust mark per page: .dv-bar--focus, the focus bar in the first slide's figure. No green. Text is 14px or more,
+   One rust mark per page: the focus part of the illustration (drawkit .focus), or, on a page without one, .dv-bar--focus. No green. Text is 14px or more,
    every control is at least 44px tall, and nothing is wider than a 390px screen. Written by hand; no script makes it. */
 
 /* ---- the presenter page frame ---- */
@@ -63,6 +63,13 @@
 .dv-track{fill:var(--sand)}
 .dv-bar{fill:color-mix(in srgb,var(--ink) 38%,var(--card));stroke:var(--ink);stroke-width:1;vector-effect:non-scaling-stroke}
 .dv-bar--focus{fill:var(--rust);stroke:var(--rust)}
+/* Pages whose illustration carries the one rust mark draw the chart's marked bar in solid ink instead. */
+.dv-page--art .dv-bar--focus,.dv-chart-ink .dv-bar--focus{fill:var(--ink);stroke:var(--ink)}
+/* Deck icons: line drawings in ink, no rust, no text. */
+.dv-icon{display:block;width:100%;height:100%}
+.dv-top__icon{display:inline-block;width:32px;height:32px;vertical-align:middle;margin-right:var(--s1)}
+.dv-card__icon{display:block;width:56px;height:56px;margin-bottom:var(--s1)}
+.dv-chartwrap{max-width:860px}
 .dv-bars__n{font:500 var(--t-label)/1 var(--font-mono);font-variant-numeric:tabular-nums;min-width:4ch;text-align:right}
 .dv-bars__src{margin:var(--s15) 0 0;font:400 var(--t-label)/1.45 var(--font-ui);color:var(--mute);overflow-wrap:anywhere}
 .dv-labgrid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,300px),1fr));gap:var(--s2)}
@@ -145,3 +152,5 @@
   .dv-slide{break-inside:avoid;page-break-inside:avoid;border:0}
   .dv-notes{display:block}
 }
+/* On the dark top bar the icon draws in the bar's own text colour, so its lines show in light and dark mode. */
+.dv-top__icon .dk{--ink:var(--on-bar,var(--paper));--face-top:transparent;--face-left:transparent;--face-right:color-mix(in srgb,var(--on-bar,var(--paper)) 18%,transparent)}
