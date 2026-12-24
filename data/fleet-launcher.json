@@ -1,9 +1,9 @@
 {
-  "generated_utc": "2026-12-24 08:00 UTC",
-  "repo_count": 5,
+  "generated_utc": "2026-12-24 19:12 UTC",
+  "repo_count": 6,
   "total_linkedin_posts": 445,
-  "total_labs": 44,
-  "total_packets": 44,
+  "total_labs": 52,
+  "total_packets": 52,
   "repos": [
     {
       "slug": "mit-65940-efficient-ai-concepts-research",
@@ -92,6 +92,24 @@
         "whitepaper": "../../llm-architecture-and-reasoning-concepts-research/site/whitepaper.html",
         "deck": "../../llm-architecture-and-reasoning-concepts-research/site/deck.html",
         "workbench": "../../llm-architecture-and-reasoning-concepts-research/site/learn.html"
+      },
+      "has_sota_atlas": false
+    },
+    {
+      "slug": "oxford-aics-ai-cognition-society-concepts-research",
+      "title": "Oxford AI, Cognition and Society (AICS)",
+      "github_url": "https://github.com/mehtama1234/oxford-aics-ai-cognition-society-concepts-research",
+      "packet_count": 8,
+      "lab_count": 8,
+      "linkedin_posts": 0,
+      "frontier_briefs": 8,
+      "notebooklm_files": 25,
+      "plate_count": 3,
+      "surfaces": {
+        "portal": "../../oxford-aics-ai-cognition-society-concepts-research/site/index.html",
+        "whitepaper": "../../oxford-aics-ai-cognition-society-concepts-research/site/whitepaper.html",
+        "deck": "../../oxford-aics-ai-cognition-society-concepts-research/site/deck.html",
+        "workbench": "../../oxford-aics-ai-cognition-society-concepts-research/site/learn.html"
       },
       "has_sota_atlas": false
     }

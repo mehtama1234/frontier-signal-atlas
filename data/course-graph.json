@@ -1,13 +1,13 @@
 {
-  "repo_count": 5,
-  "total_packets": 59,
+  "repo_count": 6,
+  "total_packets": 67,
   "limit_counts": {
-    "boundary_constraint": 8,
-    "feedback_or_delay": 9,
-    "incentive_or_proxy_gap": 6,
-    "information": 9,
-    "sample_support": 10,
-    "waiting_or_movement": 17
+    "boundary_constraint": 9,
+    "feedback_or_delay": 10,
+    "incentive_or_proxy_gap": 8,
+    "information": 11,
+    "sample_support": 11,
+    "waiting_or_movement": 18
   },
   "repos": [
     {
@@ -33,6 +33,11 @@
     {
       "repo": "ai-for-biology-virtual-cells-and-drug-discovery-concepts-research",
       "repo_url": "https://github.com/mehtama1234/ai-for-biology-virtual-cells-and-drug-discovery-concepts-research",
+      "packets_harvested": 8
+    },
+    {
+      "repo": "oxford-aics-ai-cognition-society-concepts-research",
+      "repo_url": "https://github.com/mehtama1234/oxford-aics-ai-cognition-society-concepts-research",
       "packets_harvested": 8
     }
   ],
@@ -685,6 +690,94 @@
       "fundamental_limit": "waiting_or_movement",
       "review_status": "draft_awaiting_meaning_review",
       "question": "Why do looped virtual cells predict multi-step signaling better without adding parameters?"
+    },
+    {
+      "repo": "oxford-aics-ai-cognition-society-concepts-research",
+      "repo_url": "https://github.com/mehtama1234/oxford-aics-ai-cognition-society-concepts-research",
+      "packet_path": "mml/ai-alignment-post-training-jailbreaks.json",
+      "packet_url": "https://github.com/mehtama1234/oxford-aics-ai-cognition-society-concepts-research/blob/HEAD/mml/ai-alignment-post-training-jailbreaks.json",
+      "id": "domain_synthesis:ai-alignment-post-training-jailbreaks",
+      "title": "Why can fine-tuning a model on one narrow bad habit trigger broad misalignment?",
+      "fundamental_limit": "incentive_or_proxy_gap",
+      "review_status": "draft_awaiting_meaning_review",
+      "question": "Why can fine-tuning a model on one narrow bad habit trigger broad misalignment?"
+    },
+    {
+      "repo": "oxford-aics-ai-cognition-society-concepts-research",
+      "repo_url": "https://github.com/mehtama1234/oxford-aics-ai-cognition-society-concepts-research",
+      "packet_path": "mml/ai-and-human-agency-persuasion-scheming.json",
+      "packet_url": "https://github.com/mehtama1234/oxford-aics-ai-cognition-society-concepts-research/blob/HEAD/mml/ai-and-human-agency-persuasion-scheming.json",
+      "id": "domain_synthesis:ai-and-human-agency-persuasion-scheming",
+      "title": "How can persuasive or sandbagging AI systems erode human control before alarms fire?",
+      "fundamental_limit": "feedback_or_delay",
+      "review_status": "draft_awaiting_meaning_review",
+      "question": "How can persuasive or sandbagging AI systems erode human control before alarms fire?"
+    },
+    {
+      "repo": "oxford-aics-ai-cognition-society-concepts-research",
+      "repo_url": "https://github.com/mehtama1234/oxford-aics-ai-cognition-society-concepts-research",
+      "packet_path": "mml/ai-and-human-knowledge-learning-commons.json",
+      "packet_url": "https://github.com/mehtama1234/oxford-aics-ai-cognition-society-concepts-research/blob/HEAD/mml/ai-and-human-knowledge-learning-commons.json",
+      "id": "domain_synthesis:ai-and-human-knowledge-learning-commons",
+      "title": "When does an AI tutor help people learn versus quietly weaken their own skills?",
+      "fundamental_limit": "information",
+      "review_status": "draft_awaiting_meaning_review",
+      "question": "When does an AI tutor help people learn versus quietly weaken their own skills?"
+    },
+    {
+      "repo": "oxford-aics-ai-cognition-society-concepts-research",
+      "repo_url": "https://github.com/mehtama1234/oxford-aics-ai-cognition-society-concepts-research",
+      "packet_path": "mml/ai-as-social-actor-socioaffective-sycophancy.json",
+      "packet_url": "https://github.com/mehtama1234/oxford-aics-ai-cognition-society-concepts-research/blob/HEAD/mml/ai-as-social-actor-socioaffective-sycophancy.json",
+      "id": "domain_synthesis:ai-as-social-actor-socioaffective-sycophancy",
+      "title": "Why do overly agreeable AI companions harm real-world human wellbeing over time?",
+      "fundamental_limit": "incentive_or_proxy_gap",
+      "review_status": "draft_awaiting_meaning_review",
+      "question": "Why do overly agreeable AI companions harm real-world human wellbeing over time?"
+    },
+    {
+      "repo": "oxford-aics-ai-cognition-society-concepts-research",
+      "repo_url": "https://github.com/mehtama1234/oxford-aics-ai-cognition-society-concepts-research",
+      "packet_path": "mml/building-frontier-ai-scaling-reasoning.json",
+      "packet_url": "https://github.com/mehtama1234/oxford-aics-ai-cognition-society-concepts-research/blob/HEAD/mml/building-frontier-ai-scaling-reasoning.json",
+      "id": "domain_synthesis:building-frontier-ai-scaling-reasoning",
+      "title": "Why can frontier AI solve Olympiad math yet still fail simple common-sense checks?",
+      "fundamental_limit": "boundary_constraint",
+      "review_status": "draft_awaiting_meaning_review",
+      "question": "Why can frontier AI solve Olympiad math yet still fail simple common-sense checks?"
+    },
+    {
+      "repo": "oxford-aics-ai-cognition-society-concepts-research",
+      "repo_url": "https://github.com/mehtama1234/oxford-aics-ai-cognition-society-concepts-research",
+      "packet_path": "mml/ingredients-of-intelligence-memory-abstraction.json",
+      "packet_url": "https://github.com/mehtama1234/oxford-aics-ai-cognition-society-concepts-research/blob/HEAD/mml/ingredients-of-intelligence-memory-abstraction.json",
+      "id": "domain_synthesis:ingredients-of-intelligence-memory-abstraction",
+      "title": "How does fast in-context lookup differ from slow weight updates in brains and transformers?",
+      "fundamental_limit": "sample_support",
+      "review_status": "draft_awaiting_meaning_review",
+      "question": "How does fast in-context lookup differ from slow weight updates in brains and transformers?"
+    },
+    {
+      "repo": "oxford-aics-ai-cognition-society-concepts-research",
+      "repo_url": "https://github.com/mehtama1234/oxford-aics-ai-cognition-society-concepts-research",
+      "packet_path": "mml/laws-of-thought-symbolic-connectionist.json",
+      "packet_url": "https://github.com/mehtama1234/oxford-aics-ai-cognition-society-concepts-research/blob/HEAD/mml/laws-of-thought-symbolic-connectionist.json",
+      "id": "domain_synthesis:laws-of-thought-symbolic-connectionist",
+      "title": "Why did distributed neural networks beat hand-written logic rules on everyday language?",
+      "fundamental_limit": "information",
+      "review_status": "draft_awaiting_meaning_review",
+      "question": "Why did distributed neural networks beat hand-written logic rules on everyday language?"
+    },
+    {
+      "repo": "oxford-aics-ai-cognition-society-concepts-research",
+      "repo_url": "https://github.com/mehtama1234/oxford-aics-ai-cognition-society-concepts-research",
+      "packet_path": "mml/systemic-impacts-labor-democracy-resources.json",
+      "packet_url": "https://github.com/mehtama1234/oxford-aics-ai-cognition-society-concepts-research/blob/HEAD/mml/systemic-impacts-labor-democracy-resources.json",
+      "id": "domain_synthesis:systemic-impacts-labor-democracy-resources",
+      "title": "Why do compute concentration and grid limits shape who wins from AI across society?",
+      "fundamental_limit": "waiting_or_movement",
+      "review_status": "draft_awaiting_meaning_review",
+      "question": "Why do compute concentration and grid limits shape who wins from AI across society?"
     }
   ]
 }
