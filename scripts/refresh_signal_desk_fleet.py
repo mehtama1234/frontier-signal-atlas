@@ -55,6 +55,7 @@ def main() -> int:
         ([py, str(ROOT / "scripts" / "harvest_courses.py")], "Harvest Course Graph (data/course-graph.json)"),
         ([py, str(ROOT / "scripts" / "build_fleet_catalog.py"), "--workspace-root", str(ORG_ROOT)], "Build Unified Fleet Catalog"),
         ([py, str(ROOT / "scripts" / "build_fleet_launcher.py")], "Build Unified Fleet Launcher (site/fleet.html)"),
+        ([py, str(ROOT / "scripts" / "build_unified_search_hub.py")], "Build Cross-Course Master Search Hub (site/search.html)"),
     ]
     for cmd, label in steps:
         rc = run_step(cmd, label)

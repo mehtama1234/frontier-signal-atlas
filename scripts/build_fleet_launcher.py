@@ -49,7 +49,14 @@ def scan_repo(repo_dir: Path) -> dict[str, Any]:
 
     site_dir = repo_dir / "site"
     surfaces = {}
-    for key, fname in (("portal", "index.html"), ("whitepaper", "whitepaper.html"), ("deck", "deck.html"), ("workbench", "learn.html")):
+    for key, fname in (
+        ("portal", "index.html"),
+        ("partha", "partha-series.html"),
+        ("companion", "papers-companion.html"),
+        ("whitepaper", "whitepaper.html"),
+        ("deck", "deck.html"),
+        ("workbench", "learn.html"),
+    ):
         if (site_dir / fname).is_file():
             surfaces[key] = f"../../{slug}/site/{fname}"
 
@@ -100,6 +107,10 @@ def main() -> int:
         links = []
         if "portal" in r["surfaces"]:
             links.append(f'<a class="btn primary" href="{html.escape(r["surfaces"]["portal"])}">Portal</a>')
+        if "partha" in r["surfaces"]:
+            links.append(f'<a class="btn" href="{html.escape(r["surfaces"]["partha"])}">Day-by-Day Guide</a>')
+        if "companion" in r["surfaces"]:
+            links.append(f'<a class="btn" href="{html.escape(r["surfaces"]["companion"])}">5-Track Papers</a>')
         if "whitepaper" in r["surfaces"]:
             links.append(f'<a class="btn" href="{html.escape(r["surfaces"]["whitepaper"])}">Whitepaper</a>')
         if "deck" in r["surfaces"]:
@@ -179,6 +190,7 @@ def main() -> int:
     <nav>
       <a href="index.html">Atlas Home</a>
       <a href="fleet.html" class="active">Fleet Launcher</a>
+      <a href="search.html">Master Search</a>
     </nav>
   </header>
   <main class="wrap">

@@ -1,7 +1,7 @@
 {
-  "generated_utc": "2026-12-24 06:04 UTC",
+  "generated_utc": "2026-12-24 08:00 UTC",
   "repo_count": 5,
-  "total_linkedin_posts": 442,
+  "total_linkedin_posts": 445,
   "total_labs": 44,
   "total_packets": 44,
   "repos": [
@@ -27,12 +27,14 @@
       "github_url": "https://github.com/mehtama1234/ai-for-systems-unified-concepts-research",
       "packet_count": 8,
       "lab_count": 8,
-      "linkedin_posts": 124,
-      "frontier_briefs": 12,
+      "linkedin_posts": 127,
+      "frontier_briefs": 15,
       "notebooklm_files": 25,
       "plate_count": 3,
       "surfaces": {
         "portal": "../../ai-for-systems-unified-concepts-research/site/index.html",
+        "partha": "../../ai-for-systems-unified-concepts-research/site/partha-series.html",
+        "companion": "../../ai-for-systems-unified-concepts-research/site/papers-companion.html",
         "whitepaper": "../../ai-for-systems-unified-concepts-research/site/whitepaper.html",
         "deck": "../../ai-for-systems-unified-concepts-research/site/deck.html",
         "workbench": "../../ai-for-systems-unified-concepts-research/site/learn.html"
