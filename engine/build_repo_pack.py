@@ -12,6 +12,8 @@ from datetime import datetime, timezone
 from pathlib import Path
 from typing import Any
 
+import house_pages
+
 
 def utc_now_iso() -> str:
     return datetime.now(timezone.utc).replace(microsecond=0).isoformat()
@@ -24,107 +26,47 @@ def load_json(path: Path, default: Any = None) -> Any:
 
 
 def build_workbench_html(domain_id: str, packets: list[dict[str, Any]], labs: list[dict[str, Any]]) -> str:
+    counts: dict[str, int] = {}
+    for pkt in packets:
+        lim = (pkt.get("why_ladder") or {}).get("fundamental_limit") or "boundary_constraint"
+        counts[lim] = counts.get(lim, 0) + 1
+    pending = bool(packets) and all(
+        str((pkt.get("revision_data") or {}).get("review_status", "draft_awaiting_meaning_review")).startswith("draft")
+        for pkt in packets
+    )
+    house_head = house_pages.head("learn.css")
+    defs_svg = house_pages.drawing_defs()
+    ladder_fig = house_pages.why_ladder_figure(pending, n=1)
+    bars_fig = house_pages.chart_figure(
+        house_pages.limit_bars(counts, "Validated MML packets by fundamental limit", "Source: this repo's mml/*.json packets, counted when the page was built"),
+        2, "Packets per fundamental limit", "Measured")
     data_blob = json.dumps({"domain_id": domain_id, "packets": packets, "labs": labs}, ensure_ascii=False)
     data_blob = data_blob.replace("</", "<\\/")
     return f"""<!doctype html>
-<html lang="en" data-theme="research-dark">
+<html lang="en">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>{domain_id} — Signal-Desk Active Learning Workbench</title>
-<style>
-  :root {{
-    --page: #faf7f2; --paper: #ffffff; --sand: #f2ece3; --ink: #1f1916; --muted: #655952;
-    --line: #e2d8cc; --line-strong: #c8bbae; --rust: #b54726; --espresso: #2c221e;
-    --on-espresso: #faf7f2; --selected-fill: rgba(181, 71, 38, 0.10); --radius: 10px;
-    --plate-bg: #f6f1e9; --plate-fill: #e7ded2; --plate-top: #f2ebe1;
-    --font-display: Georgia, "Iowan Old Style", serif;
-    --font-body: system-ui, -apple-system, "Segoe UI", sans-serif;
-    --font-mono: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
-  }}
-  [data-theme="research-dark"] {{
-    color-scheme: dark;
-    --page: #151210; --paper: #1e1916; --sand: #27201c; --ink: #f4ede4; --muted: #b0a398;
-    --line: #342b26; --line-strong: #4d4038; --rust: #e07a54; --espresso: #f4c2a3;
-    --on-espresso: #1c1512; --selected-fill: rgba(224, 122, 84, 0.14);
-    --plate-bg: #191512; --plate-fill: #2d2520; --plate-top: #382e28;
-  }}
-  [data-theme="pitch"] {{
-    color-scheme: light;
-    --page: #ffffff; --paper: #ffffff; --sand: #f6f4f0; --ink: #111111; --muted: #57534e;
-    --line: #e5e0d8; --line-strong: #1f1916; --rust: #a63d1e; --espresso: #111111;
-    --on-espresso: #ffffff; --selected-fill: rgba(166, 61, 30, 0.08);
-    --plate-bg: #faf9f7; --plate-fill: #ebe6de; --plate-top: #f5f2ec;
-  }}
-  * {{ box-sizing: border-box; }}
-  body {{ margin: 0; font-family: var(--font-body); color: var(--ink); background: var(--page); line-height: 1.6; }}
-  .topbar {{ position: sticky; top: 0; z-index: 20; background: var(--sand); border-bottom: 1.5px solid var(--line-strong); padding: 12px clamp(16px, 4vw, 48px); display: flex; align-items: center; justify-content: space-between; gap: 12px; flex-wrap: wrap; }}
-  .brand {{ font: 600 1.05rem/1.2 var(--font-display); }}
-  .brand small {{ display: block; font: 500 0.78rem/1.2 var(--font-mono); color: var(--muted); }}
-  .themes {{ display: inline-flex; border: 1.5px solid var(--line-strong); border-radius: 8px; overflow: hidden; background: var(--paper); }}
-  .themes button {{ border: 0; border-inline-start: 1px solid var(--line); background: transparent; color: var(--muted); padding: 6px 10px; font: 600 12px/1 var(--font-body); cursor: pointer; }}
-  .themes button:first-child {{ border-inline-start: 0; }}
-  .themes button[aria-pressed="true"] {{ background: var(--espresso); color: var(--on-espresso); }}
-  .wrap {{ max-width: 1100px; margin: 0 auto; padding: 24px clamp(16px, 4vw, 40px) 64px; display: flex; flex-direction: column; gap: 18px; }}
-  .panel {{ background: var(--paper); border: 1.5px solid var(--line); border-radius: var(--radius); padding: 20px 22px; }}
-  .panel--accent {{ border-top: 4px solid var(--rust); }}
-  .eyebrow {{ margin: 0; font: 600 11px/1.2 var(--font-mono); text-transform: uppercase; letter-spacing: 0.08em; color: var(--rust); }}
-  h1 {{ margin: 6px 0 4px; font: 600 clamp(1.5rem, 2.5vw, 2.05rem)/1.2 var(--font-display); }}
-  h2 {{ margin: 6px 0 8px; font: 600 1.25rem/1.25 var(--font-display); }}
-  .meta {{ color: var(--muted); font-size: 0.9rem; }}
-  .row {{ display: flex; flex-wrap: wrap; gap: 8px; align-items: center; }}
-  .between {{ justify-content: space-between; }}
-  .pill {{ display: inline-flex; align-items: center; gap: 5px; padding: 5px 10px; border-radius: 999px; border: 1.5px solid var(--line-strong); background: var(--paper); color: var(--ink); font: 600 12px/1.1 var(--font-body); cursor: pointer; }}
-  .pill[aria-pressed="true"] {{ background: var(--rust); border-color: var(--rust); color: #fff; }}
-  .pill--tag {{ cursor: default; background: var(--sand); border-color: var(--line); font-family: var(--font-mono); font-size: 11px; }}
-  .pill--word {{ cursor: default; background: var(--selected-fill); border-color: var(--rust); color: var(--ink); font-size: 12px; }}
-  input[type="search"] {{ flex: 1 1 220px; padding: 8px 12px; border-radius: 8px; border: 1.5px solid var(--line-strong); background: var(--page); color: var(--ink); font: inherit; }}
-  .tabs {{ display: flex; flex-wrap: wrap; gap: 6px; margin: 14px 0; border-bottom: 1px solid var(--line); padding-bottom: 10px; }}
-  .tab {{ padding: 7px 13px; border-radius: 8px; border: 1.5px solid var(--line-strong); background: var(--sand); color: var(--ink); font: 600 12px/1.1 var(--font-body); cursor: pointer; }}
-  .tab[aria-selected="true"] {{ background: var(--espresso); border-color: var(--espresso); color: var(--on-espresso); }}
-  .plate {{ margin: 12px 0 14px; border: 1px solid var(--line); border-radius: 9px; background: var(--plate-bg); padding: 12px 14px; }}
-  .plate svg {{ width: 100%; height: auto; max-height: 158px; display: block; }}
-  .plate figcaption {{ margin-top: 8px; font: 500 12px/1.4 var(--font-mono); color: var(--muted); display: flex; justify-content: space-between; gap: 10px; flex-wrap: wrap; }}
-  .callout {{ padding: 11px 14px; border-radius: 8px; background: var(--selected-fill); border-left: 3.5px solid var(--rust); margin: 10px 0 14px; font-size: 0.94rem; }}
-  .ladder {{ display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 10px; list-style: none; padding: 0; margin: 12px 0 0; }}
-  .ladder li {{ background: var(--page); border: 1px solid var(--line); border-top: 3px solid var(--rust); border-radius: 8px; padding: 11px 13px; font-size: 0.92rem; }}
-  .ladder b {{ display: block; font: 600 11px/1.25 var(--font-mono); text-transform: uppercase; letter-spacing: 0.04em; color: var(--rust); margin-bottom: 5px; }}
-  .split {{ display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 12px; margin-bottom: 12px; }}
-  .box {{ padding: 12px 14px; border-radius: 8px; border: 1px solid var(--line); background: var(--page); }}
-  .box--warn {{ border-left: 3.5px solid var(--rust); }}
-  .term-grid {{ display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 10px; margin: 10px 0 14px; }}
-  .term-card {{ padding: 10px 12px; border-radius: 8px; border: 1px solid var(--line); background: var(--page); }}
-  .term-card strong {{ display: block; font-family: var(--font-display); margin-bottom: 3px; }}
-  textarea {{ width: 100%; min-height: 78px; margin-top: 8px; padding: 10px; border: 1.5px solid var(--line-strong); border-radius: 8px; background: var(--page); color: var(--ink); font-family: inherit; }}
-  .rubric {{ display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 10px; margin-top: 10px; }}
-  .rubric > div {{ padding: 10px 12px; border-radius: 8px; border: 1px solid var(--line); background: var(--page); font-size: 0.9rem; }}
-  .labs-grid {{ display: grid; grid-template-columns: repeat(auto-fill, minmax(300px, 1fr)); gap: 12px; }}
-  .metric-grid {{ display: grid; grid-template-columns: repeat(auto-fill, minmax(130px, 1fr)); gap: 7px; margin-top: 10px; }}
-  .metric {{ padding: 7px 9px; border: 1px solid var(--line); border-radius: 6px; background: var(--page); font: 500 11px/1.25 var(--font-mono); }}
-  .metric b {{ display: block; font-size: 13px; color: var(--ink); margin-top: 2px; }}
-  .mbar {{ height: 5px; border-radius: 999px; background: var(--sand); overflow: hidden; margin-top: 5px; }}
-  .mbar > span {{ display: block; height: 100%; background: var(--rust); }}
-  .bar {{ height: 8px; border-radius: 999px; background: var(--sand); overflow: hidden; margin-top: 8px; }}
-  .bar > span {{ display: block; height: 100%; background: var(--rust); transition: width 180ms ease; }}
-  .prov-grid {{ display: grid; grid-template-columns: repeat(auto-fit, minmax(180px, 1fr)); gap: 8px; margin-top: 8px; }}
-  code {{ font-family: var(--font-mono); font-size: 0.86em; background: var(--sand); padding: 1px 5px; border-radius: 4px; }}
-</style>
+{house_head}
 </head>
 <body>
-<header class="topbar">
-  <div class="brand">{domain_id}<small>Signal-Desk OS · Plain-Language &amp; First-Principles Active Learning Workbench</small></div>
-  <div class="themes" role="group" aria-label="Color theme">
-    <button type="button" data-set-theme="research-dark" aria-pressed="true">Dark</button>
-    <button type="button" data-set-theme="research" aria-pressed="false">Paper</button>
-    <button type="button" data-set-theme="pitch" aria-pressed="false">Pitch</button>
-  </div>
+{defs_svg}
+<header class="hk-appbar hs-bar">
+  <a class="hk-appbar__brand hs-brand" href="#main">{domain_id}<small>Signal-Desk OS · Plain-Language &amp; First-Principles Active Learning Workbench</small></a>
 </header>
-<main class="wrap">
-  <section class="panel panel--accent">
-    <p class="eyebrow">Generated {utc_now_iso()[:10]} · Plain Words First · 5-Rung Why-Ladder · Zero-GPU Labs</p>
-    <h1>{domain_id} — Active Learning Workbench</h1>
-    <div class="meta" id="summary-line">{len(packets)} validated MML packets · {len(labs)} Zero-GPU labs · Press / to search</div>
-    <div class="bar" aria-label="Local mastery progress"><span id="mastery-bar" style="width:0%"></span></div>
+<main class="wrap" id="main">
+  <section class="hs-open hs-open--inset" aria-labelledby="learn-h">
+    <div class="hs-open__text">
+      <p class="hk-kicker"><span>Generated {utc_now_iso()[:10]}</span><span>Plain Words First</span><span>5-Rung Why-Ladder</span><span>Zero-GPU Labs</span></p>
+      <h1 id="learn-h">{domain_id} — <em>Active Learning Workbench</em></h1>
+      <div class="meta" id="summary-line">{len(packets)} validated MML packets · {len(labs)} Zero-GPU labs · Press / to search</div>
+      <div class="bar" role="img" aria-label="Local mastery progress"><span id="mastery-bar"></span></div>
+    </div>
+    {ladder_fig}
+  </section>
+  <section class="panel hs-limits">
+    {bars_fig}
   </section>
   <section class="panel">
     <div class="row">
@@ -133,7 +75,7 @@ def build_workbench_html(domain_id: str, packets: list[dict[str, Any]], labs: li
     </div>
   </section>
   <div id="app"></div>
-  <section class="panel" id="labs-section" style="display:none">
+  <section class="panel" id="labs-section" hidden>
     <p class="eyebrow">Deterministic Zero-GPU verification labs</p>
     <h2>Verified Simulation Results</h2>
     <div class="labs-grid" id="labs-grid"></div>
@@ -142,20 +84,11 @@ def build_workbench_html(domain_id: str, packets: list[dict[str, Any]], labs: li
 <script>
 const DATA = {data_blob};
 const STORE_KEY = "signal-desk.learn." + DATA.domain_id;
-const THEME_KEY = "signal-desk.theme.v1";
 const LIMITS = ["information","waiting_or_movement","feedback_or_delay","sample_support","boundary_constraint","incentive_or_proxy_gap"];
 let activeLimit = "all";
 let query = "";
 let mastery = {{}};
 try {{ mastery = JSON.parse(localStorage.getItem(STORE_KEY) || "{{}}"); }} catch {{ mastery = {{}}; }}
-
-function applyTheme(t) {{
-  document.documentElement.setAttribute("data-theme", t);
-  document.querySelectorAll("[data-set-theme]").forEach(b => b.setAttribute("aria-pressed", String(b.dataset.setTheme === t)));
-  try {{ localStorage.setItem(THEME_KEY, t); }} catch {{}}
-}}
-try {{ const saved = localStorage.getItem(THEME_KEY); if (saved) applyTheme(saved); }} catch {{}}
-document.querySelectorAll("[data-set-theme]").forEach(b => b.addEventListener("click", () => applyTheme(b.dataset.setTheme)));
 
 const searchEl = document.getElementById("search");
 searchEl.addEventListener("input", () => {{ query = searchEl.value.trim().toLowerCase(); render(); }});
@@ -336,7 +269,7 @@ function render() {{
     const sha = p.source_sha256 ? String(p.source_sha256).slice(0, 16) + "…" : "Unpinned";
     const card = document.createElement("article");
     card.className = "panel";
-    card.style.marginBottom = "16px";
+    card.dataset.hkScope = "";  /* one rust mark per card: its limit plate */
     card.innerHTML = `
       <div class="row between">
         <div class="row">
@@ -432,7 +365,7 @@ function render() {{
 }}
 
 if (DATA.labs && DATA.labs.length) {{
-  document.getElementById("labs-section").style.display = "";
+  document.getElementById("labs-section").hidden = false;
   const grid = document.getElementById("labs-grid");
   DATA.labs.forEach(lab => {{
     const div = document.createElement("div");
@@ -567,6 +500,7 @@ def main() -> None:
     site_dir = root / "site"
     site_dir.mkdir(parents=True, exist_ok=True)
     (site_dir / "learn.html").write_text(build_workbench_html(domain_id, packets, labs), encoding="utf-8")
+    house = house_pages.copy_house_assets(site_dir)
 
     print(json.dumps({
         "domain_id": domain_id,
@@ -574,6 +508,7 @@ def main() -> None:
         "labs_embedded": len(labs),
         "notebooklm_dir": str(nb_dir),
         "workbench": str(site_dir / "learn.html"),
+        **house,
     }, indent=2))
 
 
