@@ -16,4 +16,7 @@ All posts below were mined via `engine/mine_linkedin_scrapecreators.py`, normali
 | **Song Han / MIT HAN Lab (Efficient AI)** | `mit-65940-efficient-ai-concepts-research` | 76 (49 in Jun–Dec 2026) | 69 | 85 | 44 | **Live & Upgraded** (12/12 labs + 20-subtheme 2026 SOTA atlas) |
 | **Agentic Engineering & Harness Verification** | `agentic-engineering-and-harness-verification-concepts-research` | 90 (29 in Sep–Dec 2026) | 66 | 109 | 39 | **Built & Live** (8 labs, 16-slide deck, 24 kits, 3 plates) |
 | **AI for Biology, Virtual Cells & Drug Discovery** | `ai-for-biology-virtual-cells-and-drug-discovery-concepts-research` | 94 (61 in Aug–Dec 2026) | 97 | 120 | 41 | **Built & Live** (8 labs, 16-slide deck, 24 kits, 3 plates) |
-| **Chip Huyen (AI Engineering & Eval)** | `sources/linkedin-harvests/chip-huyen/` | 2 | 2 | 4 | 0 | Pending broader query |
+| **Chip Huyen (AI Engineering & Eval)** | `sources/linkedin-harvests/chip-huyen/` | 20 | 22 | 28 | 7 | **Harvested & Pinned** (20 posts, 7 primary anchors) |
+| **UPenn CIS 6280 World Models (JEPA / Cosmos / Genie)** | `upenn-cis6280-world-models-concepts-research` | 19 | 13 | 19 | 5 | **Upgraded & Live** (10 arXiv papers, 3 plates, Trends Atlas, Stage Deck) |
+| **RL First Principles (Silver / CS 285 / GRPO / RLVR)** | `rl-first-principles` | 4-Pillar Screenshot | 4 | 10 | 10 | **Upgraded & Live** (10 labs, 32 subthemes, 3 plates, 22-slide Stage Deck) |
+| **Oxford AI, Cognition & Society (Summerfield HIP Lab)** | `oxford-aics-ai-cognition-society-concepts-research` | 9 Oxford Pages | 178 | 9 | 9 | **Built & Live** (8 labs, 32 subthemes, 3 plates, 27-slide Stage Deck) |

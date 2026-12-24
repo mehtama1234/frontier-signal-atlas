@@ -1,8 +1,57 @@
 {
-  "generated_utc": "2026-12-23T23:22:39Z",
-  "total_urls": 4,
-  "primary_anchor_urls": 0,
+  "generated_utc": "2026-12-24T22:53:37Z",
+  "total_urls": 28,
+  "primary_anchor_urls": 7,
   "urls": [
+    {
+      "url": "https://arxiv.org/abs/2312.10997",
+      "category": "arxiv",
+      "cited_in": [
+        "2025-12-11-jean-lee-587381551105.md"
+      ]
+    },
+    {
+      "url": "https://arxiv.org/abs/2404.07503",
+      "category": "arxiv",
+      "cited_in": [
+        "2025-12-11-jean-lee-587381551105.md"
+      ]
+    },
+    {
+      "url": "https://arxiv.org/abs/2503.23278",
+      "category": "arxiv",
+      "cited_in": [
+        "2025-12-11-jean-lee-587381551105.md"
+      ]
+    },
+    {
+      "url": "https://github.com/PacktPublishing/LLM-Engineers-Handbook",
+      "category": "github",
+      "cited_in": [
+        "2025-12-26-virender-bhargav-142387421185.md"
+      ]
+    },
+    {
+      "url": "https://github.com/rasbt/LLMs-from-scratch",
+      "category": "github",
+      "cited_in": [
+        "2025-12-26-virender-bhargav-142387421185.md"
+      ]
+    },
+    {
+      "url": "https://developer.nvidia.com/blog/mastering-llm-techniques-inference-optimization/",
+      "category": "industrial_lab",
+      "cited_in": [
+        "2025-12-11-jean-lee-587381551105.md"
+      ]
+    },
+    {
+      "url": "https://www.anthropic.com/news/evaluating-ai-systems",
+      "category": "industrial_lab",
+      "cited_in": [
+        "2025-12-11-jean-lee-587381551105.md"
+      ]
+    },
     {
       "url": "https://www.linkedin.com/posts/ahmed-abdulwahid_ab-testing-activity-7303702436618117120-htuS?utm_source=share&utm_medium=member_desktop&rcm=ACoAAFRiYpoBwNE2LMuY-UcVwUZVpdF5vrs3I_4",
       "category": "linkedin_or_shortlink",
@@ -11,10 +60,110 @@
       ]
     },
     {
+      "url": "https://a16z.com/generative-ai-enterprise-2024/",
+      "category": "web",
+      "cited_in": [
+        "2025-12-11-jean-lee-587381551105.md"
+      ]
+    },
+    {
+      "url": "https://amzn.to/49j1cGS",
+      "category": "web",
+      "cited_in": [
+        "2024-12-04-chip-huyen-742465716224.md"
+      ]
+    },
+    {
+      "url": "https://cs231n.github.io/",
+      "category": "web",
+      "cited_in": [
+        "2025-12-11-jean-lee-587381551105.md"
+      ]
+    },
+    {
+      "url": "https://developer.apple.com/design/human-interface-guidelines/machine-learning",
+      "category": "web",
+      "cited_in": [
+        "2025-12-11-jean-lee-587381551105.md"
+      ]
+    },
+    {
+      "url": "https://forms.gle/kFexGViANaZVyLvh6",
+      "category": "web",
+      "cited_in": [
+        "2025-12-26-virender-bhargav-142387421185.md"
+      ]
+    },
+    {
       "url": "https://oreillymedia.pxf.io/GmaeBn",
       "category": "web",
       "cited_in": [
         "2024-04-23-chip-huyen-075230236672.md"
+      ]
+    },
+    {
+      "url": "https://oreillymedia.pxf.io/c/5719111/2146021/15173",
+      "category": "web",
+      "cited_in": [
+        "2024-12-04-chip-huyen-742465716224.md"
+      ]
+    },
+    {
+      "url": "https://thelmbook.com/",
+      "category": "web",
+      "cited_in": [
+        "2025-12-26-virender-bhargav-142387421185.md"
+      ]
+    },
+    {
+      "url": "https://twimlai.com/go/715",
+      "category": "web",
+      "cited_in": [
+        "2025-01-22-twiml-294316822528.md"
+      ]
+    },
+    {
+      "url": "https://www.microsoft.com/en-us/research/publication/guidelines-for-human-ai-interaction/",
+      "category": "web",
+      "cited_in": [
+        "2025-12-11-jean-lee-587381551105.md"
+      ]
+    },
+    {
+      "url": "https://www.oreilly.com/library/view/ai-engineering/9781098166298/",
+      "category": "web",
+      "cited_in": [
+        "2025-02-14-mukesh-soni-017030840320.md",
+        "2025-12-26-virender-bhargav-142387421185.md",
+        "2025-12-30-pooja-palod-930803458048.md"
+      ]
+    },
+    {
+      "url": "https://www.oreilly.com/library/view/build-a-large/9781633437166/",
+      "category": "web",
+      "cited_in": [
+        "2025-12-26-virender-bhargav-142387421185.md"
+      ]
+    },
+    {
+      "url": "https://www.oreilly.com/library/view/designing-machine-learning/9781098107956/",
+      "category": "web",
+      "cited_in": [
+        "2025-12-26-virender-bhargav-142387421185.md"
+      ]
+    },
+    {
+      "url": "https://www.oreilly.com/library/view/hands-on-large-language/9781098150952/preface01.html",
+      "category": "web",
+      "cited_in": [
+        "2025-12-26-virender-bhargav-142387421185.md"
+      ]
+    },
+    {
+      "url": "https://www.oreilly.com/library/view/llm-engineers-handbook/9781836200079/",
+      "category": "web",
+      "cited_in": [
+        "2025-12-26-virender-bhargav-142387421185.md"
       ]
     },
     {
@@ -29,6 +178,27 @@
       "category": "web",
       "cited_in": [
         "2025-01-23-chip-huyen-633339797505.md"
+      ]
+    },
+    {
+      "url": "https://www.youtube.com/watch?v=tng20xPUpWg",
+      "category": "web",
+      "cited_in": [
+        "2025-09-15-optimized-ai-conference-752902803456.md"
+      ]
+    },
+    {
+      "url": "https://youtu.be/KPhZkvPBiMk",
+      "category": "web",
+      "cited_in": [
+        "2025-12-11-jean-lee-587381551105.md"
+      ]
+    },
+    {
+      "url": "https://youtube.com/playlist?list=PLTKMiZHVd_2IIEsoJrWACkIxLRdfMlw11&amp;si=cmi2IdOhRJOBfqX1",
+      "category": "web",
+      "cited_in": [
+        "2025-12-26-virender-bhargav-142387421185.md"
       ]
     }
   ]

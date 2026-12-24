@@ -1,9 +1,9 @@
 {
-  "generated_utc": "2026-12-24 22:24 UTC",
-  "repo_count": 7,
-  "total_linkedin_posts": 445,
-  "total_labs": 62,
-  "total_packets": 60,
+  "generated_utc": "2026-12-24 23:05 UTC",
+  "repo_count": 8,
+  "total_linkedin_posts": 464,
+  "total_labs": 70,
+  "total_packets": 68,
   "repos": [
     {
       "slug": "mit-65940-efficient-ai-concepts-research",
@@ -17,6 +17,8 @@
       "plate_count": 0,
       "surfaces": {
         "portal": "../../mit-65940-efficient-ai-concepts-research/site/index.html",
+        "deck": "../../mit-65940-efficient-ai-concepts-research/site/deck.html",
+        "handout": "../../mit-65940-efficient-ai-concepts-research/site/handout.html",
         "workbench": "../../mit-65940-efficient-ai-concepts-research/site/learn.html"
       },
       "has_sota_atlas": true
@@ -37,6 +39,7 @@
         "companion": "../../ai-for-systems-unified-concepts-research/site/papers-companion.html",
         "whitepaper": "../../ai-for-systems-unified-concepts-research/site/whitepaper.html",
         "deck": "../../ai-for-systems-unified-concepts-research/site/deck.html",
+        "handout": "../../ai-for-systems-unified-concepts-research/site/handout.html",
         "workbench": "../../ai-for-systems-unified-concepts-research/site/learn.html"
       },
       "has_sota_atlas": true
@@ -55,6 +58,7 @@
         "portal": "../../ai-for-biology-virtual-cells-and-drug-discovery-concepts-research/site/index.html",
         "whitepaper": "../../ai-for-biology-virtual-cells-and-drug-discovery-concepts-research/site/whitepaper.html",
         "deck": "../../ai-for-biology-virtual-cells-and-drug-discovery-concepts-research/site/deck.html",
+        "handout": "../../ai-for-biology-virtual-cells-and-drug-discovery-concepts-research/site/handout.html",
         "workbench": "../../ai-for-biology-virtual-cells-and-drug-discovery-concepts-research/site/learn.html"
       },
       "has_sota_atlas": false
@@ -73,6 +77,7 @@
         "portal": "../../agentic-engineering-and-harness-verification-concepts-research/site/index.html",
         "whitepaper": "../../agentic-engineering-and-harness-verification-concepts-research/site/whitepaper.html",
         "deck": "../../agentic-engineering-and-harness-verification-concepts-research/site/deck.html",
+        "handout": "../../agentic-engineering-and-harness-verification-concepts-research/site/handout.html",
         "workbench": "../../agentic-engineering-and-harness-verification-concepts-research/site/learn.html"
       },
       "has_sota_atlas": false
@@ -91,6 +96,7 @@
         "portal": "../../llm-architecture-and-reasoning-concepts-research/site/index.html",
         "whitepaper": "../../llm-architecture-and-reasoning-concepts-research/site/whitepaper.html",
         "deck": "../../llm-architecture-and-reasoning-concepts-research/site/deck.html",
+        "handout": "../../llm-architecture-and-reasoning-concepts-research/site/handout.html",
         "workbench": "../../llm-architecture-and-reasoning-concepts-research/site/learn.html"
       },
       "has_sota_atlas": false
@@ -109,7 +115,29 @@
         "portal": "../../rl-first-principles/site/index.html",
         "whitepaper": "../../rl-first-principles/site/whitepaper.html",
         "deck": "../../rl-first-principles/site/deck.html",
+        "atlas": "../../rl-first-principles/site/atlas.html",
+        "handout": "../../rl-first-principles/site/handout.html",
         "workbench": "../../rl-first-principles/site/learn.html"
+      },
+      "has_sota_atlas": false
+    },
+    {
+      "slug": "upenn-cis6280-world-models-concepts-research",
+      "title": "UPENN Cis6280 World Models",
+      "github_url": "https://github.com/mehtama1234/upenn-cis6280-world-models-concepts-research",
+      "packet_count": 8,
+      "lab_count": 8,
+      "linkedin_posts": 19,
+      "frontier_briefs": 1,
+      "notebooklm_files": 26,
+      "plate_count": 6,
+      "surfaces": {
+        "portal": "../../upenn-cis6280-world-models-concepts-research/site/index.html",
+        "whitepaper": "../../upenn-cis6280-world-models-concepts-research/site/whitepaper.html",
+        "deck": "../../upenn-cis6280-world-models-concepts-research/site/deck.html",
+        "atlas": "../../upenn-cis6280-world-models-concepts-research/site/atlas.html",
+        "handout": "../../upenn-cis6280-world-models-concepts-research/site/handout.html",
+        "workbench": "../../upenn-cis6280-world-models-concepts-research/site/learn.html"
       },
       "has_sota_atlas": false
     },
@@ -127,6 +155,8 @@
         "portal": "../../oxford-aics-ai-cognition-society-concepts-research/site/index.html",
         "whitepaper": "../../oxford-aics-ai-cognition-society-concepts-research/site/whitepaper.html",
         "deck": "../../oxford-aics-ai-cognition-society-concepts-research/site/deck.html",
+        "atlas": "../../oxford-aics-ai-cognition-society-concepts-research/site/atlas.html",
+        "handout": "../../oxford-aics-ai-cognition-society-concepts-research/site/handout.html",
         "workbench": "../../oxford-aics-ai-cognition-society-concepts-research/site/learn.html"
       },
       "has_sota_atlas": true

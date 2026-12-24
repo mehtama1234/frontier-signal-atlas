@@ -55,6 +55,8 @@ def scan_repo(repo_dir: Path) -> dict[str, Any]:
         ("companion", "papers-companion.html"),
         ("whitepaper", "whitepaper.html"),
         ("deck", "deck.html"),
+        ("atlas", "atlas.html"),
+        ("handout", "handout.html"),
         ("workbench", "learn.html"),
     ):
         if (site_dir / fname).is_file():
@@ -115,6 +117,10 @@ def main() -> int:
             links.append(f'<a class="btn" href="{html.escape(r["surfaces"]["whitepaper"])}">Whitepaper</a>')
         if "deck" in r["surfaces"]:
             links.append(f'<a class="btn" href="{html.escape(r["surfaces"]["deck"])}">Deck</a>')
+        if "atlas" in r["surfaces"]:
+            links.append(f'<a class="btn" href="{html.escape(r["surfaces"]["atlas"])}">Trends Atlas</a>')
+        if "handout" in r["surfaces"]:
+            links.append(f'<a class="btn" href="{html.escape(r["surfaces"]["handout"])}">2-Page Handout</a>')
         if "workbench" in r["surfaces"]:
             links.append(f'<a class="btn" href="{html.escape(r["surfaces"]["workbench"])}">Workbench</a>')
         links.append(f'<a class="btn ghost" href="{html.escape(r["github_url"])}" target="_blank" rel="noopener">GitHub</a>')
@@ -191,6 +197,7 @@ def main() -> int:
       <a href="index.html">Atlas Home</a>
       <a href="fleet.html" class="active">Fleet Launcher</a>
       <a href="search.html">Master Search</a>
+      <a href="opportunities-radar.html">2027-2031 Opportunity Radar</a>
     </nav>
   </header>
   <main class="wrap">

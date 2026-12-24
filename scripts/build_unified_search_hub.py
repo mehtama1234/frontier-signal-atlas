@@ -58,6 +58,9 @@ def short_course_label(slug: str) -> str:
         "mit-65940-efficient-ai-concepts-research": "MIT 6.5940 Efficient AI",
         "agentic-engineering-and-harness-verification-concepts-research": "Agentic Engineering & Harnesses",
         "ai-for-biology-virtual-cells-and-drug-discovery-concepts-research": "AI for Biology & Virtual Cells",
+        "oxford-aics-ai-cognition-society-concepts-research": "Oxford AI, Cognition & Society",
+        "rl-first-principles": "RL First Principles (Silver -> RLVR)",
+        "upenn-cis6280-world-models-concepts-research": "UPenn CIS 6280 World Models",
     }
     return mapping.get(slug, slug.replace("-concepts-research", "").replace("-", " ").title())
 
@@ -285,6 +288,35 @@ def harvest_repo(repo_dir: Path) -> tuple[dict[str, Any], list[dict[str, Any]]]:
                 }
             )
 
+
+    # 5. Any 32-subtheme / trends atlas markdown under analysis/survey/
+    survey_dir = repo_dir / "analysis" / "survey"
+    if survey_dir.is_dir():
+        for ap in sorted(survey_dir.glob("*atlas*.md")):
+            txt = ap.read_text(encoding="utf-8", errors="ignore")
+            atlas_href = f"../../{slug}/site/atlas.html" if (repo_dir / "site" / "atlas.html").is_file() else portal_href
+            for blk in re.split(r"\n### ", txt)[1:]:
+                head = blk.splitlines()[0].strip()
+                lim_m = re.search(r"\(`([a-z_]+)`\)", head)
+                lim = normalize_limit(lim_m.group(1)) if lim_m else ""
+                title = re.sub(r"\s*\(`[a-z_]+`\)\s*$", "", head).strip()
+                tr_m = re.search(r"\*\*(?:Subtrend|What happens):\*\*\s*(.+)", blk)
+                summary = tr_m.group(1).strip()[:240] if tr_m else "Plain-English trends atlas subtheme."
+                arxiv_ids = sorted(set(ARXIV_RE.findall(blk)))[:5]
+                records.append({
+                    "id": f"{slug}:atlas:{re.sub(r'[^a-z0-9]+', '-', title.lower()).strip('-')[:40]}",
+                    "type": "concept",
+                    "type_label": "Trends Subtheme",
+                    "course_slug": slug,
+                    "course_short": course_short,
+                    "title": title,
+                    "limit": lim,
+                    "summary": summary,
+                    "arxiv_ids": arxiv_ids,
+                    "href": atlas_href,
+                    "github_url": f"{github_url}/blob/main/analysis/survey/{ap.name}",
+                })
+
     course_meta = {
         "slug": slug,
         "title": course_title,
@@ -303,7 +335,7 @@ def main() -> int:
         for child in sorted(ORG_ROOT.iterdir()):
             if not child.is_dir() or child.name == ROOT.name or child.name.startswith("."):
                 continue
-            if child.name.endswith("-concepts-research"):
+            if child.name.endswith("-concepts-research") or child.name == "rl-first-principles":
                 cmeta, recs = harvest_repo(child)
                 if recs:
                     courses.append(cmeta)
@@ -456,6 +488,7 @@ def main() -> int:
       <a href="index.html">Atlas Home</a>
       <a href="fleet.html">Fleet Launcher</a>
       <a href="search.html" class="active">Master Search</a>
+      <a href="opportunities-radar.html">2027-2031 Opportunity Radar</a>
     </nav>
   </header>
   <main class="wrap">

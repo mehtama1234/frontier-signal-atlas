@@ -1,18 +1,35 @@
 {
   "schema_version": "1.1",
-  "generated_utc": "2026-12-23T23:22:39Z",
+  "generated_utc": "2026-12-24T22:53:37Z",
   "review_status": "draft_awaiting_meaning_review",
   "claims_allowed": false,
-  "post_count": 2,
-  "days_detected": [],
+  "post_count": 20,
+  "days_detected": [
+    4
+  ],
   "signal_triage": {
-    "unique_posts": 2,
-    "primary_anchor_urls": 0,
-    "total_seed_urls": 4,
-    "shortlinks_resolved": 2,
-    "ready_for_course_factory": false
+    "unique_posts": 20,
+    "primary_anchor_urls": 7,
+    "total_seed_urls": 28,
+    "shortlinks_resolved": 22,
+    "ready_for_course_factory": true
   },
   "posts": [
+    {
+      "path": "raw-material/uploaded/linkedin/2026-01-05-etqad-ahmad-khan-day04-716844597248.md",
+      "filename": "2026-01-05-etqad-ahmad-khan-day04-716844597248.md",
+      "activity_urn": "urn:li:activity:7413919716844597248",
+      "post_url": "https://www.linkedin.com/posts/etqad-ahmad-khan_ai-engineering-chapter-2-part-2-activity-7413919716844597248-bcOE",
+      "date_published": "2026-01-05T12:30:04.438Z",
+      "author_name": "Etqad Ahmad Khan",
+      "author_url": "https://in.linkedin.com/in/etqad-ahmad-khan",
+      "series_day": 4,
+      "hashtags": [],
+      "extracted_urls": [],
+      "resolved_urls": [],
+      "bytes": 1388,
+      "sha256": "daaad7a065f32b695d81c649612875212b69da1dd4654771eb3171a62666f229"
+    },
     {
       "path": "raw-material/uploaded/linkedin/2024-04-23-chip-huyen-075230236672.md",
       "filename": "2024-04-23-chip-huyen-075230236672.md",
@@ -35,8 +52,67 @@
         "https://oreillymedia.pxf.io/GmaeBn",
         "https://www.techtotherescue.org/ai-for-changemakers/"
       ],
-      "bytes": 5624,
-      "sha256": "4683cb901c290a3180e4ca48ce9557572c5f9e1d52383fadf172b0aebe7c4137"
+      "bytes": 5617,
+      "sha256": "cfa41723befff21b5df16de3135739efe8206e0a09dd44f1ca71106d8bae79ae"
+    },
+    {
+      "path": "raw-material/uploaded/linkedin/2024-12-04-chip-huyen-742465716224.md",
+      "filename": "2024-12-04-chip-huyen-742465716224.md",
+      "activity_urn": "urn:li:activity:7270147742465716224",
+      "post_url": "https://www.linkedin.com/posts/chiphuyen_aiengineering-aiapplications-llms-activity-7270147742465716224-1s1X",
+      "date_published": "2024-12-04T18:51:34.589Z",
+      "author_name": "Chip Huyen",
+      "author_url": "https://www.linkedin.com/in/chiphuyen",
+      "series_day": null,
+      "hashtags": [
+        "#aiapplications",
+        "#aiengineering",
+        "#llms"
+      ],
+      "extracted_urls": [
+        "https://amzn.to/49j1cGS",
+        "https://lnkd.in/gYtF2taE"
+      ],
+      "resolved_urls": [
+        "https://amzn.to/49j1cGS",
+        "https://oreillymedia.pxf.io/c/5719111/2146021/15173"
+      ],
+      "bytes": 1740,
+      "sha256": "6cea91aaba675c7384744f50c162c8cfa7b2714abde1e8fcc0879e30c52038d2"
+    },
+    {
+      "path": "raw-material/uploaded/linkedin/2025-01-20-valliappa-lakshmanan-816934539266.md",
+      "filename": "2025-01-20-valliappa-lakshmanan-816934539266.md",
+      "activity_urn": "urn:li:activity:7287198816934539266",
+      "post_url": "https://www.linkedin.com/posts/valliappalakshmanan_i-strongly-recommend-this-book-by-chip-huyen-activity-7287198816934539266-18IC",
+      "date_published": "2025-01-20T20:06:27.537Z",
+      "author_name": "Valliappa Lakshmanan",
+      "author_url": "https://www.linkedin.com/in/valliappalakshmanan",
+      "series_day": null,
+      "hashtags": [],
+      "extracted_urls": [],
+      "resolved_urls": [],
+      "bytes": 1830,
+      "sha256": "91467c77e4bd5d96eaeccc89cff15da8179a175f872aa71f87d35fb1495daba2"
+    },
+    {
+      "path": "raw-material/uploaded/linkedin/2025-01-22-twiml-294316822528.md",
+      "filename": "2025-01-22-twiml-294316822528.md",
+      "activity_urn": "urn:li:activity:7287650294316822528",
+      "post_url": "https://www.linkedin.com/posts/twimlai_today-were-joined-by-chip-huyen-independent-activity-7287650294316822528-BT59",
+      "date_published": "2025-01-22T02:00:28.129Z",
+      "author_name": "TWIML",
+      "author_url": "https://www.linkedin.com/company/twimlai",
+      "series_day": null,
+      "hashtags": [],
+      "extracted_urls": [
+        "https://twimlai.com/go/715"
+      ],
+      "resolved_urls": [
+        "https://twimlai.com/go/715"
+      ],
+      "bytes": 1886,
+      "sha256": "209726c4662ace8d4b45432213a8891f06c84f8ffe9e3045170c3eca637682f4"
     },
     {
       "path": "raw-material/uploaded/linkedin/2025-01-23-chip-huyen-633339797505.md",
@@ -60,8 +136,299 @@
         "https://www.youtube.com/watch?v=p7F4f42iZ-c",
         "https://www.linkedin.com/posts/ahmed-abdulwahid_ab-testing-activity-7303702436618117120-htuS?utm_source=share&utm_medium=member_desktop&rcm=ACoAAFRiYpoBwNE2LMuY-UcVwUZVpdF5vrs3I_4"
       ],
-      "bytes": 5820,
-      "sha256": "73368e8a263b89838239da87cc80a32fbfda43328ac3fdfd2f1505832ead6e01"
+      "bytes": 5813,
+      "sha256": "864b5815744622779d3c3996238128a4cf1196e60bcb0f13495022b2b601335b"
+    },
+    {
+      "path": "raw-material/uploaded/linkedin/2025-02-14-mukesh-soni-017030840320.md",
+      "filename": "2025-02-14-mukesh-soni-017030840320.md",
+      "activity_urn": "urn:li:activity:7296065017030840320",
+      "post_url": "https://www.linkedin.com/posts/mksoni_book-suggestion-ai-engineering-by-chip-activity-7296065017030840320-XkFJ",
+      "date_published": "2025-02-14T07:17:34.367Z",
+      "author_name": "Mukesh Soni",
+      "author_url": "https://in.linkedin.com/in/mksoni",
+      "series_day": null,
+      "hashtags": [],
+      "extracted_urls": [
+        "https://www.oreilly.com/library/view/ai-engineering/9781098166298/"
+      ],
+      "resolved_urls": [
+        "https://www.oreilly.com/library/view/ai-engineering/9781098166298/"
+      ],
+      "bytes": 3391,
+      "sha256": "78d2990ae8b8289c59407d3c8a32a98f762db199e65a6aee644d9ee9f6bf88f8"
+    },
+    {
+      "path": "raw-material/uploaded/linkedin/2025-05-02-rama-ramakrishnan-486255505408.md",
+      "filename": "2025-05-02-rama-ramakrishnan-486255505408.md",
+      "activity_urn": "urn:li:activity:7324081486255505408",
+      "post_url": "https://www.linkedin.com/posts/ramar_if-you-are-interested-in-llm-based-applications-activity-7324081486255505408-2Uac",
+      "date_published": "2025-05-02T14:45:01.147Z",
+      "author_name": "Rama Ramakrishnan",
+      "author_url": "https://www.linkedin.com/in/ramar",
+      "series_day": null,
+      "hashtags": [],
+      "extracted_urls": [],
+      "resolved_urls": [],
+      "bytes": 2036,
+      "sha256": "8420032705d09289351f5e749b5d9939f36250c22c5206def3dae30bc2fd6a97"
+    },
+    {
+      "path": "raw-material/uploaded/linkedin/2025-08-16-mottakin-chowdhury-869865795585.md",
+      "filename": "2025-08-16-mottakin-chowdhury-869865795585.md",
+      "activity_urn": "urn:li:activity:7362458869865795585",
+      "post_url": "https://www.linkedin.com/posts/mochow13_my-super-quick-review-of-the-book-ai-engineering-activity-7362458869865795585-bE0C",
+      "date_published": "2025-08-16T12:23:02.415Z",
+      "author_name": "Mottakin Chowdhury",
+      "author_url": "https://nl.linkedin.com/in/mochow13",
+      "series_day": null,
+      "hashtags": [],
+      "extracted_urls": [],
+      "resolved_urls": [],
+      "bytes": 2405,
+      "sha256": "b52a64394154c6336db98c9048bd749d8c6c70b73ecc92baf476db10959e3aa8"
+    },
+    {
+      "path": "raw-material/uploaded/linkedin/2025-08-25-astha-garg-ph-d-940467564544.md",
+      "filename": "2025-08-25-astha-garg-ph-d-940467564544.md",
+      "activity_urn": "urn:li:activity:7365691940467564544",
+      "post_url": "https://www.linkedin.com/posts/gargastha_review-of-ai-engineering-by-chip-huyen-i-activity-7365691940467564544-6tOK",
+      "date_published": "2025-08-25T10:30:06.520Z",
+      "author_name": "Astha Garg, Ph.D.",
+      "author_url": "https://sg.linkedin.com/in/gargastha",
+      "series_day": null,
+      "hashtags": [],
+      "extracted_urls": [],
+      "resolved_urls": [],
+      "bytes": 3242,
+      "sha256": "af08649aab7ac293110bfb7fdf0aef863098f64ad6dd81506aa71058f1a99a44"
+    },
+    {
+      "path": "raw-material/uploaded/linkedin/2025-09-15-optimized-ai-conference-752902803456.md",
+      "filename": "2025-09-15-optimized-ai-conference-752902803456.md",
+      "activity_urn": "urn:li:activity:7373408752902803456",
+      "post_url": "https://www.linkedin.com/posts/oaiconference_ai-engineering-anti-patterns-chip-huyen-activity-7373408752902803456-Y7Aj",
+      "date_published": "2025-09-15T17:33:57.977Z",
+      "author_name": "Optimized AI Conference",
+      "author_url": "https://www.linkedin.com/company/oaiconference",
+      "series_day": null,
+      "hashtags": [],
+      "extracted_urls": [
+        "https://lnkd.in/eapuxkNe"
+      ],
+      "resolved_urls": [
+        "https://www.youtube.com/watch?v=tng20xPUpWg"
+      ],
+      "bytes": 1409,
+      "sha256": "feba58b4070f49f223539dcb930c2967d8065560c97b1fcb96d4a4e6a6624fb1"
+    },
+    {
+      "path": "raw-material/uploaded/linkedin/2025-10-25-lenny-rachitsky-880999436288.md",
+      "filename": "2025-10-25-lenny-rachitsky-880999436288.md",
+      "activity_urn": "urn:li:activity:7387888880999436288",
+      "post_url": "https://www.linkedin.com/posts/lennyrachitsky_my-biggest-takeaway-from-chip-huyen-1-activity-7387888880999436288-IdOs",
+      "date_published": "2025-10-25T16:32:49.541Z",
+      "author_name": "Lenny Rachitsky",
+      "author_url": "https://www.linkedin.com/in/lennyrachitsky",
+      "series_day": null,
+      "hashtags": [],
+      "extracted_urls": [],
+      "resolved_urls": [],
+      "bytes": 7802,
+      "sha256": "875f95749ce1692d7fe4863f145379c5ae3bbfeb215fc53cfc6a247ee1f46f05"
+    },
+    {
+      "path": "raw-material/uploaded/linkedin/2025-12-11-jean-lee-587381551105.md",
+      "filename": "2025-12-11-jean-lee-587381551105.md",
+      "activity_urn": "urn:li:activity:7404904587381551105",
+      "post_url": "https://www.linkedin.com/posts/jeanklee_you-dont-need-to-pay-thousands-of-to-activity-7404904587381551105-gB0r",
+      "date_published": "2025-12-11T15:27:10.079Z",
+      "author_name": "Jean Lee",
+      "author_url": "https://www.linkedin.com/in/jeanklee",
+      "series_day": null,
+      "hashtags": [],
+      "extracted_urls": [
+        "https://cs231n.github.io/",
+        "https://lnkd.in/g4T9swi8",
+        "https://lnkd.in/gEJ8uibZ",
+        "https://lnkd.in/gjreqzAm",
+        "https://lnkd.in/gQH4PRH5",
+        "https://lnkd.in/gzdD_cAh",
+        "https://lnkd.in/gg5H4gwB",
+        "https://lnkd.in/gHXmhciF",
+        "https://lnkd.in/g-cPixVd",
+        "https://lnkd.in/gRzVFSD3"
+      ],
+      "resolved_urls": [
+        "https://cs231n.github.io/",
+        "https://developer.apple.com/design/human-interface-guidelines/machine-learning",
+        "https://arxiv.org/abs/2404.07503",
+        "https://www.anthropic.com/news/evaluating-ai-systems",
+        "https://a16z.com/generative-ai-enterprise-2024/",
+        "https://arxiv.org/abs/2312.10997",
+        "https://arxiv.org/abs/2503.23278",
+        "https://developer.nvidia.com/blog/mastering-llm-techniques-inference-optimization/",
+        "https://www.microsoft.com/en-us/research/publication/guidelines-for-human-ai-interaction/",
+        "https://youtu.be/KPhZkvPBiMk"
+      ],
+      "bytes": 4493,
+      "sha256": "02ff465567a20e71afe81785c8f1916ebac2c8ebe50be322c4040e26d635e01c"
+    },
+    {
+      "path": "raw-material/uploaded/linkedin/2025-12-26-virender-bhargav-142387421185.md",
+      "filename": "2025-12-26-virender-bhargav-142387421185.md",
+      "activity_urn": "urn:li:activity:7410174142387421185",
+      "post_url": "https://www.linkedin.com/posts/virender-bhargav_designing-machine-learning-systems-activity-7410174142387421185-LL1W",
+      "date_published": "2025-12-26T04:26:29.902Z",
+      "author_name": "Virender Bhargav",
+      "author_url": "https://in.linkedin.com/in/virender-bhargav",
+      "series_day": null,
+      "hashtags": [
+        "#AIAgents",
+        "#AIEngineering",
+        "#GenerativeAI",
+        "#LLMs",
+        "#MachineLearning",
+        "#YearInReview"
+      ],
+      "extracted_urls": [
+        "https://lnkd.in/geXRJbUT",
+        "https://lnkd.in/gDb6QvQs",
+        "https://lnkd.in/gfud3wmu",
+        "https://lnkd.in/gU4AZscz",
+        "https://lnkd.in/gkv8gGnk",
+        "https://lnkd.in/ga8mHjh6",
+        "https://lnkd.in/gjEemDwV",
+        "https://lnkd.in/gqqjuFAA",
+        "https://forms.gle/kFexGViANaZVyLvh6",
+        "https://thelmbook.com/"
+      ],
+      "resolved_urls": [
+        "https://www.oreilly.com/library/view/ai-engineering/9781098166298/",
+        "https://www.oreilly.com/library/view/hands-on-large-language/9781098150952/preface01.html",
+        "https://www.oreilly.com/library/view/llm-engineers-handbook/9781836200079/",
+        "https://github.com/PacktPublishing/LLM-Engineers-Handbook",
+        "https://www.oreilly.com/library/view/build-a-large/9781633437166/",
+        "https://youtube.com/playlist?list=PLTKMiZHVd_2IIEsoJrWACkIxLRdfMlw11&amp;si=cmi2IdOhRJOBfqX1",
+        "https://github.com/rasbt/LLMs-from-scratch",
+        "https://www.oreilly.com/library/view/designing-machine-learning/9781098107956/",
+        "https://forms.gle/kFexGViANaZVyLvh6",
+        "https://thelmbook.com/"
+      ],
+      "bytes": 4570,
+      "sha256": "e970f49088f8dece1cc68ccb1bfe77c6286ad005c67d482c90be250b249e1c88"
+    },
+    {
+      "path": "raw-material/uploaded/linkedin/2025-12-30-pooja-palod-930803458048.md",
+      "filename": "2025-12-30-pooja-palod-930803458048.md",
+      "activity_urn": "urn:li:activity:7411823930803458048",
+      "post_url": "https://www.linkedin.com/posts/poojapalod_ai-engineering-activity-7411823930803458048-2WTn",
+      "date_published": "2025-12-30T17:42:10.116Z",
+      "author_name": "Pooja Palod",
+      "author_url": "https://in.linkedin.com/in/poojapalod",
+      "series_day": null,
+      "hashtags": [
+        "#AI",
+        "#AIEngineering",
+        "#BookRecommendation",
+        "#MachineLearning"
+      ],
+      "extracted_urls": [
+        "https://lnkd.in/gKP3NUz6"
+      ],
+      "resolved_urls": [
+        "https://www.oreilly.com/library/view/ai-engineering/9781098166298/"
+      ],
+      "bytes": 1675,
+      "sha256": "ef11b68102f250bc6ca0754d31d27a0b76768135a2eecadd7007d6d4da6ed221"
+    },
+    {
+      "path": "raw-material/uploaded/linkedin/2026-03-17-indu-muthunarayanan-713597698048.md",
+      "filename": "2026-03-17-indu-muthunarayanan-713597698048.md",
+      "activity_urn": "urn:li:activity:7439792713597698048",
+      "post_url": "https://www.linkedin.com/posts/indubalam_ai-leadership-aiengineering-activity-7439792713597698048-TsxO",
+      "date_published": "2026-03-17T22:00:07.555Z",
+      "author_name": "Indu Muthunarayanan",
+      "author_url": "https://www.linkedin.com/in/indubalam",
+      "series_day": null,
+      "hashtags": [
+        "#AI",
+        "#AIEngineering",
+        "#Leadership",
+        "#SystemsThinking",
+        "#TechLeadership",
+        "#ThingsIlearnSeries"
+      ],
+      "extracted_urls": [],
+      "resolved_urls": [],
+      "bytes": 3293,
+      "sha256": "2f063e8fded5094db9dc2d47cd5c1aa1d6d3803b4bdb787f0e3748e9424c7634"
+    },
+    {
+      "path": "raw-material/uploaded/linkedin/2026-07-28-mario-falletti-781104791552.md",
+      "filename": "2026-07-28-mario-falletti-781104791552.md",
+      "activity_urn": "urn:li:activity:7487839781104791552",
+      "post_url": "https://www.linkedin.com/posts/mariofalletti_chip-huyens-ai-engineering-came-out-about-activity-7487839781104791552-r1_1",
+      "date_published": "2026-07-28T12:02:01.125Z",
+      "author_name": "Mario Falletti",
+      "author_url": "https://www.linkedin.com/in/mariofalletti",
+      "series_day": null,
+      "hashtags": [],
+      "extracted_urls": [],
+      "resolved_urls": [],
+      "bytes": 2582,
+      "sha256": "c2e18766efc7ddf6b1499ddcdcf9dfc87d8c78ac9ab93cef558f1cafef87ff5b"
+    },
+    {
+      "path": "raw-material/uploaded/linkedin/2026-09-30-michael-mai-756761321472.md",
+      "filename": "2026-09-30-michael-mai-756761321472.md",
+      "activity_urn": "urn:li:activity:7510973756761321472",
+      "post_url": "https://www.linkedin.com/posts/michael-mai-8154b3111_highly-recommend-this-book-ai-engineering-activity-7510973756761321472-DZfp",
+      "date_published": "2026-09-30T08:08:10.755Z",
+      "author_name": "Michael Mai",
+      "author_url": "https://sg.linkedin.com/in/michael-mai-8154b3111",
+      "series_day": null,
+      "hashtags": [],
+      "extracted_urls": [],
+      "resolved_urls": [],
+      "bytes": 1601,
+      "sha256": "9555364ee00b24e6393dd1c6aa4cdd1bc418d37d66c059c5cd909fdc555a1d5d"
+    },
+    {
+      "path": "raw-material/uploaded/linkedin/2026-11-29-shubham-harish-jain-008800993280.md",
+      "filename": "2026-11-29-shubham-harish-jain-008800993280.md",
+      "activity_urn": "urn:li:activity:7532813008800993280",
+      "post_url": "https://www.linkedin.com/posts/shubham-harish-jain_aiengineering-llm-generativeai-activity-7532813008800993280-HZkd",
+      "date_published": "2026-11-29T14:29:34.195Z",
+      "author_name": "Shubham Harish Jain",
+      "author_url": "https://in.linkedin.com/in/shubham-harish-jain",
+      "series_day": null,
+      "hashtags": [
+        "#AIEngineering",
+        "#EnterpriseAI",
+        "#GenerativeAI",
+        "#LLM",
+        "#SoftwareArchitecture"
+      ],
+      "extracted_urls": [],
+      "resolved_urls": [],
+      "bytes": 2223,
+      "sha256": "649d4c0d368b1aeed01ebfbc3a7e63ba287dc71c2c8bddb9e3e436d4509e7bc4"
+    },
+    {
+      "path": "raw-material/uploaded/linkedin/2026-12-16-raiyan-talkhani-202357477376.md",
+      "filename": "2026-12-16-raiyan-talkhani-202357477376.md",
+      "activity_urn": "urn:li:activity:7539034202357477376",
+      "post_url": "https://www.linkedin.com/posts/raiyan-talkhani-221075172_if-you-are-getting-into-ai-engineering-read-activity-7539034202357477376-8ER4",
+      "date_published": "2026-12-16T18:30:22.323Z",
+      "author_name": "Raiyan Talkhani",
+      "author_url": "https://in.linkedin.com/in/raiyan-talkhani-221075172",
+      "series_day": null,
+      "hashtags": [],
+      "extracted_urls": [],
+      "resolved_urls": [],
+      "bytes": 1334,
+      "sha256": "37d07ee97b3d155f98d88d6ebe9ae63dc47ad1d1bb01f2d583e5218085695a85"
     }
   ]
 }
