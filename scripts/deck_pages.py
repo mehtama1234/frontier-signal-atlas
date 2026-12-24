@@ -441,6 +441,23 @@ def text_page(path: Path, deck: dict[str, Any] | None, limit_counts: dict[str, i
     return _page(title, _opening(kicker, title, lede, fig, acts), main)
 
 
+def _with_topic_icons(html: str) -> str:
+    """Put each topic's icon (scripts/topic_art.py) beside its name in the topic deck list, as on the decks landing page."""
+    from topic_art import topic_icon_for
+
+    def row(m: re.Match) -> str:
+        r = m.group(0)
+        link = re.search(r'href="\.\./topics/([a-z0-9_]+)-deck\.html"', r)
+        if not link:
+            return r
+        icon = topic_icon_for(link.group(1))
+        return re.sub(r'(<td class="dv-num">\d+</td><td>)', rf'\1<span class="dv-row__icon">{icon}</span>', r, count=1) if icon else r
+
+    html = re.sub(r"<tr>.*?</tr>", row, html, flags=re.S)
+    keynote = topic_icon_for("keynote")
+    return re.sub(r'(<li>)(<a href="\.\./topics/00-[^"]+-deck\.html")', rf'\1<span class="dv-row__icon">{keynote}</span>\2', html, count=1)
+
+
 def index_page(path: Path, kind: str) -> str:
     """The list page for a folder of deck files (decks/INDEX.md or docs/decks/INDEX.md)."""
     from deck_views import bars, figure
@@ -467,7 +484,7 @@ def index_page(path: Path, kind: str) -> str:
     main = (
         f'<p class="dv-crumbs"><a href="../../decks.html">All slide decks</a> · '
         f'<a href="{REPO_URL}{esc(path.relative_to(ROOT).as_posix())}">Markdown source</a></p>'
-        f'<div class="dv-md">{render_block(split_front_matter(text)[1], path)}</div>'
+        f'<div class="dv-md">{_with_topic_icons(render_block(split_front_matter(text)[1], path)) if kind == "topics" else render_block(split_front_matter(text)[1], path)}</div>'
         + _next([("../../decks.html", "All slide decks")], "Open a deck from the list above.")
     )
     return _page(title, _opening(["Deck list", f"{len(rows)} decks", f"{total} slides"], title, lede, fig), main)
