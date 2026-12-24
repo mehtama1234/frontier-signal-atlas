@@ -1,19 +1,24 @@
 {
-  "repo_count": 6,
-  "total_packets": 67,
+  "repo_count": 7,
+  "total_packets": 79,
   "limit_counts": {
-    "boundary_constraint": 9,
-    "feedback_or_delay": 10,
-    "incentive_or_proxy_gap": 8,
-    "information": 11,
-    "sample_support": 11,
-    "waiting_or_movement": 18
+    "boundary_constraint": 10,
+    "feedback_or_delay": 14,
+    "incentive_or_proxy_gap": 11,
+    "information": 12,
+    "sample_support": 13,
+    "waiting_or_movement": 19
   },
   "repos": [
     {
       "repo": "mit-65940-efficient-ai-concepts-research",
       "repo_url": "https://github.com/mehtama1234/mit-65940-efficient-ai-concepts-research",
       "packets_harvested": 27
+    },
+    {
+      "repo": "rl-first-principles",
+      "repo_url": "https://github.com/mehtama1234/rl-first-principles",
+      "packets_harvested": 12
     },
     {
       "repo": "ai-for-systems-unified-concepts-research",
@@ -338,6 +343,138 @@
       "fundamental_limit": "waiting_or_movement",
       "review_status": "draft_awaiting_meaning_review",
       "question": ""
+    },
+    {
+      "repo": "rl-first-principles",
+      "repo_url": "https://github.com/mehtama1234/rl-first-principles",
+      "packet_path": "mml/bellman-optimality-and-credit-assignment.json",
+      "packet_url": "https://github.com/mehtama1234/rl-first-principles/blob/HEAD/mml/bellman-optimality-and-credit-assignment.json",
+      "id": "domain_synthesis:bellman-optimality-and-credit-assignment",
+      "title": "How Can You Judge Today's Move Before Knowing How the Story Ends?",
+      "fundamental_limit": "feedback_or_delay",
+      "review_status": "draft_awaiting_meaning_review",
+      "question": "When a choice today only pays off many steps later, how can a learner update its score for today's move without waiting for the entire journey to finish?"
+    },
+    {
+      "repo": "rl-first-principles",
+      "repo_url": "https://github.com/mehtama1234/rl-first-principles",
+      "packet_path": "mml/exploration-coverage-and-ucb.json",
+      "packet_url": "https://github.com/mehtama1234/rl-first-principles/blob/HEAD/mml/exploration-coverage-and-ucb.json",
+      "id": "domain_synthesis:exploration-coverage-and-ucb",
+      "title": "Why Does Picking Your Current Favorite Hide the Truly Best Choice?",
+      "fundamental_limit": "sample_support",
+      "review_status": "draft_awaiting_meaning_review",
+      "question": "If you always pick the option that looks best from past tries, why can you stay stuck on a mediocre choice forever?"
+    },
+    {
+      "repo": "rl-first-principles",
+      "repo_url": "https://github.com/mehtama1234/rl-first-principles",
+      "packet_path": "mml/function-approximation-and-value-generalization.json",
+      "packet_url": "https://github.com/mehtama1234/rl-first-principles/blob/HEAD/mml/function-approximation-and-value-generalization.json",
+      "id": "domain_synthesis:function-approximation-and-value-generalization",
+      "title": "How Do You Score Millions of Situations Without a Giant Lookup Table?",
+      "fundamental_limit": "information",
+      "review_status": "draft_awaiting_meaning_review",
+      "question": "When there are too many situations to store a separate score for each one, how can a learner predict scores for places it has never visited, and what new mistakes appear?"
+    },
+    {
+      "repo": "rl-first-principles",
+      "repo_url": "https://github.com/mehtama1234/rl-first-principles",
+      "packet_path": "mml/off-policy-q-learning-and-deadly-triad.json",
+      "packet_url": "https://github.com/mehtama1234/rl-first-principles/blob/HEAD/mml/off-policy-q-learning-and-deadly-triad.json",
+      "id": "domain_synthesis:off-policy-q-learning-and-deadly-triad",
+      "title": "Why Can Chasing Your Own Best Guess Make Learning Blow Up?",
+      "fundamental_limit": "feedback_or_delay",
+      "review_status": "draft_awaiting_meaning_review",
+      "question": "When a learner tries random moves to explore but updates its score sheet using its own best guess for the next step, why can shared rules spiral out of control?"
+    },
+    {
+      "repo": "rl-first-principles",
+      "repo_url": "https://github.com/mehtama1234/rl-first-principles",
+      "packet_path": "mml/policy-gradients-ppo-and-trust-regions.json",
+      "packet_url": "https://github.com/mehtama1234/rl-first-principles/blob/HEAD/mml/policy-gradients-ppo-and-trust-regions.json",
+      "id": "domain_synthesis:policy-gradients-ppo-and-trust-regions",
+      "title": "Why Can One Big Winning Step Ruin a Learning Strategy Overnight?",
+      "fundamental_limit": "boundary_constraint",
+      "review_status": "draft_awaiting_meaning_review",
+      "question": "When a learner discovers an action that beat expectations, why does pushing its odds up too hard in one jump often crash performance instead of speeding up learning?"
+    },
+    {
+      "repo": "rl-first-principles",
+      "repo_url": "https://github.com/mehtama1234/rl-first-principles",
+      "packet_path": "mml/preference-rl-rlhf-dpo-and-kl-control.json",
+      "packet_url": "https://github.com/mehtama1234/rl-first-principles/blob/HEAD/mml/preference-rl-rlhf-dpo-and-kl-control.json",
+      "id": "domain_synthesis:preference-rl-rlhf-dpo-and-kl-control",
+      "title": "How Do You Learn From Human Choices Without Drifting Off Track?",
+      "fundamental_limit": "incentive_or_proxy_gap",
+      "review_status": "draft_awaiting_meaning_review",
+      "question": "When there is no exact grading formula and you only have pairs of preferred and rejected answers, how can a model improve without exploiting quirks in a learned grader?"
+    },
+    {
+      "repo": "rl-first-principles",
+      "repo_url": "https://github.com/mehtama1234/rl-first-principles",
+      "packet_path": "mml/verifiable-reward-rl-and-reward-hacking.json",
+      "packet_url": "https://github.com/mehtama1234/rl-first-principles/blob/HEAD/mml/verifiable-reward-rl-and-reward-hacking.json",
+      "id": "domain_synthesis:verifiable-reward-rl-and-reward-hacking",
+      "title": "Why Can an Agent Ace Every Automated Check While Failing the Real Job?",
+      "fundamental_limit": "incentive_or_proxy_gap",
+      "review_status": "draft_awaiting_meaning_review",
+      "question": "If you train an AI assistant using an automatic answer checker instead of noisy human ratings, why can its checker score climb to 100% while its real-world answers get worse?"
+    },
+    {
+      "repo": "rl-first-principles",
+      "repo_url": "https://github.com/mehtama1234/rl-first-principles",
+      "packet_path": "mml/world-models-planning-and-meta-reasoning.json",
+      "packet_url": "https://github.com/mehtama1234/rl-first-principles/blob/HEAD/mml/world-models-planning-and-meta-reasoning.json",
+      "id": "domain_synthesis:world-models-planning-and-meta-reasoning",
+      "title": "When Should You Practice Inside Your Head Instead of Trying Again in Reality?",
+      "fundamental_limit": "waiting_or_movement",
+      "review_status": "draft_awaiting_meaning_review",
+      "question": "When real-world trials are slow or costly, how does rehearsing on an internal map save real steps, and when does that internal map mislead you?"
+    },
+    {
+      "repo": "rl-first-principles",
+      "repo_url": "https://github.com/mehtama1234/rl-first-principles",
+      "packet_path": "analysis/why-ladder/bellman-backup.json",
+      "packet_url": "https://github.com/mehtama1234/rl-first-principles/blob/HEAD/analysis/why-ladder/bellman-backup.json",
+      "id": "course_concept:bellman-backup",
+      "title": "Bellman Backup and One-Step Return Recursion",
+      "fundamental_limit": "feedback_or_delay",
+      "review_status": "draft_awaiting_meaning_review",
+      "question": ""
+    },
+    {
+      "repo": "rl-first-principles",
+      "repo_url": "https://github.com/mehtama1234/rl-first-principles",
+      "packet_path": "analysis/why-ladder/bellman-optimality-mml.json",
+      "packet_url": "https://github.com/mehtama1234/rl-first-principles/blob/HEAD/analysis/why-ladder/bellman-optimality-mml.json",
+      "id": "course_concept:bellman-optimality-mml",
+      "title": "Bellman Backup & Value Iteration — One-Step Credit Assignment",
+      "fundamental_limit": "feedback_or_delay",
+      "review_status": "draft_awaiting_meaning_review",
+      "question": "How can a decision maker judge today's move when the real payoff does not arrive until many steps later?"
+    },
+    {
+      "repo": "rl-first-principles",
+      "repo_url": "https://github.com/mehtama1234/rl-first-principles",
+      "packet_path": "analysis/why-ladder/exploration-and-coverage.json",
+      "packet_url": "https://github.com/mehtama1234/rl-first-principles/blob/HEAD/analysis/why-ladder/exploration-and-coverage.json",
+      "id": "course_concept:exploration-and-coverage",
+      "title": "Control, Exploration, and Dataset Coverage",
+      "fundamental_limit": "sample_support",
+      "review_status": "draft_awaiting_meaning_review",
+      "question": ""
+    },
+    {
+      "repo": "rl-first-principles",
+      "repo_url": "https://github.com/mehtama1234/rl-first-principles",
+      "packet_path": "analysis/why-ladder/llm-post-training.json",
+      "packet_url": "https://github.com/mehtama1234/rl-first-principles/blob/HEAD/analysis/why-ladder/llm-post-training.json",
+      "id": "course_lecture:llm-post-training",
+      "title": "Session 5: LLM Post-Training",
+      "fundamental_limit": "incentive_or_proxy_gap",
+      "review_status": "draft_awaiting_meaning_review",
+      "question": "Why can an AI model's training score keep climbing while its real answers on fresh tests actually get worse?"
     },
     {
       "repo": "ai-for-systems-unified-concepts-research",
