@@ -2610,7 +2610,7 @@ html[data-theme="coffee-cream"] aside a.active {
   opacity: 0.85;
 }
 
-/* === Sense-to-Silicon Platform Floor Drawing Set (/floor) === */
+/* === Platform Floor Drawing Set (/floor), house style === */
 .s2s-sheet {
   border-top: 3px solid var(--teal);
   min-width: 0;

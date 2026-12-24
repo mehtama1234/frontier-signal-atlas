@@ -27,7 +27,6 @@ jobs:
           ref: main
           sparse-checkout: |
             engine
-            design/s2s
             site/house-kit
             site/house-site
           path: engine-hub
@@ -65,8 +64,8 @@ jobs:
       - name: Build Standalone NotebookLM Packs & Active Learning Workbench
         run: python3 engine-hub/engine/build_repo_pack.py --target target
 
-      - name: Build Sense-to-Silicon (S2S) 6-Page Platform Drawing Set (site/s2s/)
-        run: python3 engine-hub/engine/build_s2s_platform.py --target target --s2s-assets engine-hub/design/s2s
+      - name: Build 6-Page Platform Drawing Set in the house style
+        run: python3 engine-hub/engine/build_s2s_platform.py --target target
 
       - name: Build 5-Tab Signal-Desk Course Studio (site/studio.html)
         run: python3 engine-hub/engine/build_course_studio.py --target target
@@ -79,7 +78,7 @@ jobs:
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
           git add raw-material/auto-ingested data/exports data/state site/learn.html site/studio.html site/s2s site/house-kit site/house-site 2>/dev/null || true
           if ! git diff --cached --quiet; then
-            git commit -m "chore(signal-desk): autonomous ingest, backfill queue, S2S drawing set & NotebookLM pack refresh"
+            git commit -m "chore(signal-desk): autonomous ingest, backfill queue, drawing set & NotebookLM pack refresh"
             git push
           else
             echo "No new changes to commit."

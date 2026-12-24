@@ -1,14 +1,16 @@
 #!/usr/bin/env python3
-"""Canonical Sense-to-Silicon (S2S) 6-Page Platform Drawing-Set Builder.
+"""Canonical 6-Page Platform Drawing-Set Builder (house style).
 
 Generates `site/s2s/` (Sheet 00 Model, Sheet 01 How it works, Sheet 02 Evidence Register,
 Sheet 03 Review Queue, Sheet 04 Executive Deck, Sheet 05 Test & Falsifiers, plus 404.html)
 for ANY Signal-Desk OS course platform repository.
 
-Design grammar mirrors `frontier-signal-atlas/design/s2s/` (warm archival paper `#f4ede1` /
-`#fbf8f2`, espresso `#3a2e26`, rust `#9b4019` focus, peach `#e3b98f`, Fraunces + Inter Tight +
-JetBrains Mono self-hosted OFL fonts, zero external CDN requests, 2.5D isometric architectural
-scale model SVG).
+Colours, type and spacing come from the house kit's core `tokens.css` and `fonts.css`, copied
+into the target's `site/house-kit/` (and the Inter Tight / JetBrains Mono OFL fonts into
+`site/house-site/fonts/`) by `house_pages.copy_house_assets`: warm archival paper, espresso, rust
+focus, zero external CDN requests, 2.5D isometric architectural scale model SVG. The drawing set
+never copies other sites' token or word files into the target repository, and removes the files
+older engine versions left in `site/s2s/kit/` and `site/s2s/fonts/`.
 
 Honesty discipline:
 - Every count, SHA-256 hash, paper finding, lab metric, and kill criterion is read directly
@@ -27,12 +29,12 @@ import hashlib
 import html
 import json
 import re
-import shutil
 import sys
 from collections import Counter
 from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
+import house_pages
 from bespoke_plain_editorial import (
     BESPOKE_PLATFORMS,
     BESPOKE_TOPIC_GUIDES,
@@ -47,6 +49,15 @@ LIMITS = [
     ("sample_support", PLAIN_LIMIT_LABELS["sample_support"]),
     ("boundary_constraint", PLAIN_LIMIT_LABELS["boundary_constraint"]),
     ("incentive_or_proxy_gap", PLAIN_LIMIT_LABELS["incentive_or_proxy_gap"]),
+]
+
+# Files that older engine versions wrote into site/s2s/; removed on every run so they do not linger.
+LEGACY_KIT_FILES = ["s2s-tokens.css", "s2s-tokens.json", "s2s-platform.css", "s2s-platform.js"]
+LEGACY_FONT_FILES = [
+    "OFL-Fraunces.txt", "OFL-InterTight.txt", "OFL-JetBrainsMono.txt",
+    "fraunces-latin-400-italic.woff2", "fraunces-latin-400-normal.woff2",
+    "inter-tight-latin-400-normal.woff2", "inter-tight-latin-500-normal.woff2",
+    "jetbrains-mono-latin-400-normal.woff2", "jetbrains-mono-latin-500-normal.woff2",
 ]
 
 NAV = [
@@ -265,9 +276,9 @@ def _iso_box(x: float, y: float, z: float, a: float, b: float, h: float, focus: 
     stroke = "#8f7d69" if ghost else ("#9b4019" if focus else "#211a16")
     sw = "2" if focus else "1.5"
     dash = ' stroke-dasharray="4 3"' if ghost else ""
-    fill_l = "url(#s2s-hatch)" if ghost else "#ece4d5"
-    fill_r = "url(#s2s-hatch)" if ghost else "#dccfba"
-    fill_t = "url(#s2s-hatch)" if ghost else "#fbf8f2"
+    fill_l = "url(#ds-hatch)" if ghost else "#ece4d5"
+    fill_r = "url(#ds-hatch)" if ghost else "#dccfba"
+    fill_t = "url(#ds-hatch)" if ghost else "#fbf8f2"
     parts = [
         f'<path d="{left}" fill="{fill_l}" stroke="{stroke}" stroke-width="{sw}" stroke-linejoin="round"{dash}/>',
         f'<path d="{right}" fill="{fill_r}" stroke="{stroke}" stroke-width="{sw}" stroke-linejoin="round"{dash}/>',
@@ -279,7 +290,7 @@ def _iso_box(x: float, y: float, z: float, a: float, b: float, h: float, focus: 
 
 
 def build_isometric_model_svg(data: dict) -> str:
-    """2.5D Isometric Scale Model SVG (exact Sense-to-Silicon drawing grammar)."""
+    """2.5D Isometric Scale Model SVG (house drawing grammar)."""
     A, B, H, GAP = 240.0, 165.0, 16.0, 40.0
     layers = [
         {
@@ -333,9 +344,9 @@ def build_isometric_model_svg(data: dict) -> str:
     ])
 
     chunks = [
-        '<svg class="s2s-floor" viewBox="0 0 880 510" role="img" aria-labelledby="s2s-model-title">',
-        f'<title id="s2s-model-title">{_esc(data["platform_name"])} 2.5D architectural scale model: five stacked evidence layers supporting four product towers, with the Meaning Review Gate highlighted in rust.</title>',
-        '<defs><pattern id="s2s-hatch" width="8" height="8" patternUnits="userSpaceOnUse" patternTransform="rotate(45)">'
+        '<svg class="ds-floor" viewBox="0 0 880 510" role="img" aria-labelledby="ds-model-title">',
+        f'<title id="ds-model-title">{_esc(data["platform_name"])} 2.5D architectural scale model: five stacked evidence layers supporting four product towers, with the Meaning Review Gate highlighted in rust.</title>',
+        '<defs><pattern id="ds-hatch" width="8" height="8" patternUnits="userSpaceOnUse" patternTransform="rotate(45)">'
         '<rect width="8" height="8" fill="#fbf8f2"/><path d="M0 0V8" stroke="#8f7d69" stroke-width="1"/></pattern></defs>',
         f'<path d="{shadow}" fill="rgba(58,46,38,.08)"/>',
     ]
@@ -348,18 +359,18 @@ def build_isometric_model_svg(data: dict) -> str:
         tx = 200.0 + A * 0.8660254 + 68.0
         col = "#9b4019" if focus else ("#54493f" if ghost else "#211a16")
         val_txt = layer["value"] if layer["value"] else "— · not wired"
-        chunks.append(f'<a class="s2s-st" href="{layer["href"]}" data-station="{layer["key"]}">')
-        chunks.append(f'<g class="s2s-drop" style="animation-delay:{i * 65}ms">')
+        chunks.append(f'<a class="ds-st" href="{layer["href"]}" data-station="{layer["key"]}">')
+        chunks.append(f'<g class="ds-drop" style="animation-delay:{i * 65}ms">')
         chunks.append(_iso_box(0, 0, z, A, B, H, focus=focus, ghost=ghost))
         chunks.append(
-            f'<g class="s2s-leaders">'
+            f'<g class="ds-leaders">'
             f'<polyline points="{ex:.1f},{ey:.1f} {(ex + 22):.1f},{ey:.1f} {(tx - 8):.1f},{ey:.1f}" '
             f'fill="none" stroke="{col}" stroke-width="1.25"{" stroke-dasharray=\"3 3\"" if ghost else ""}/>'
             f'<circle cx="{ex:.1f}" cy="{ey:.1f}" r="2.8" fill="{col}"/>'
             f'</g>'
         )
         chunks.append(
-            f'<g class="s2s-lbl">'
+            f'<g class="ds-lbl">'
             f'<text x="{tx:.1f}" y="{(ey - 3):.1f}" font-family="Fraunces,Georgia,serif" font-size="16" fill="{col}">'
             f'{_esc(layer["tag"])} · {_esc(layer["name"])}</text>'
             f'<text x="{tx:.1f}" y="{(ey + 14):.1f}" font-family="JetBrains Mono,monospace" font-size="12" fill="{"#9b4019" if focus else "#54493f"}">'
@@ -379,8 +390,8 @@ def build_isometric_model_svg(data: dict) -> str:
         short_name = prod["name"][:18]
         lbl = f"{prod['letter']} · {short_name}"
         pw = max(72, len(lbl) * 6.8 + 14)
-        chunks.append(f'<a class="s2s-st" href="how.html#product-{_esc(prod["letter"])}" style="text-decoration:none">')
-        chunks.append(f'<g class="s2s-drop" style="animation-delay:{(len(layers) + idx) * 45}ms">')
+        chunks.append(f'<a class="ds-st" href="how.html#product-{_esc(prod["letter"])}" style="text-decoration:none">')
+        chunks.append(f'<g class="ds-drop" style="animation-delay:{(len(layers) + idx) * 45}ms">')
         chunks.append(_iso_box(px, py, top_z, 88, 56, th, focus=False, ghost=is_ghost))
         chunks.append(
             f'<rect x="{(cx - pw / 2):.1f}" y="{(cy - 18):.1f}" width="{pw:.1f}" height="18" rx="3" '
@@ -435,36 +446,38 @@ def build_limits_chart_svg(data: dict) -> str:
     )
 
 
-S2S_PLATFORM_CSS = """/* Sense-to-Silicon Platform Drawing Set Stylesheet (zero external CDN) */
-@font-face{font-family:'Fraunces';font-style:normal;font-weight:400;font-display:swap;src:url(../fonts/fraunces-latin-400-normal.woff2) format('woff2')}
-@font-face{font-family:'Fraunces';font-style:italic;font-weight:400;font-display:swap;src:url(../fonts/fraunces-latin-400-italic.woff2) format('woff2')}
-@font-face{font-family:'Inter Tight';font-style:normal;font-weight:400;font-display:swap;src:url(../fonts/inter-tight-latin-400-normal.woff2) format('woff2')}
-@font-face{font-family:'Inter Tight';font-style:normal;font-weight:500 600;font-display:swap;src:url(../fonts/inter-tight-latin-500-normal.woff2) format('woff2')}
-@font-face{font-family:'JetBrains Mono';font-style:normal;font-weight:400;font-display:swap;src:url(../fonts/jetbrains-mono-latin-400-normal.woff2) format('woff2')}
-@font-face{font-family:'JetBrains Mono';font-style:normal;font-weight:500 600;font-display:swap;src:url(../fonts/jetbrains-mono-latin-500-normal.woff2) format('woff2')}
+PLATFORM_CSS = """/* Platform Drawing Set Stylesheet, on top of the house kit tokens.css (zero external CDN) */
+@font-face{font-family:'Inter Tight';font-style:normal;font-weight:400;font-display:swap;src:url(../../house-site/fonts/inter-tight-latin-400-normal.woff2) format('woff2')}
+@font-face{font-family:'Inter Tight';font-style:normal;font-weight:500 600;font-display:swap;src:url(../../house-site/fonts/inter-tight-latin-500-normal.woff2) format('woff2')}
+@font-face{font-family:'JetBrains Mono';font-style:normal;font-weight:400;font-display:swap;src:url(../../house-site/fonts/jetbrains-mono-latin-400-normal.woff2) format('woff2')}
+@font-face{font-family:'JetBrains Mono';font-style:normal;font-weight:500 600;font-display:swap;src:url(../../house-site/fonts/jetbrains-mono-latin-500-normal.woff2) format('woff2')}
+.ds-num{font-variant-numeric:tabular-nums lining-nums}
+.ds-drop{animation:ds-drop 600ms cubic-bezier(.2,.7,.2,1) both}
+@keyframes ds-drop{from{opacity:.12;transform:translateY(-40px)}to{opacity:1;transform:none}}
+@media (prefers-reduced-motion: reduce){.ds-drop{animation:none}}
 
 *,*::before,*::after{box-sizing:border-box;min-width:0}
 html{-webkit-text-size-adjust:100%}
-body{margin:0;background:var(--s2s-page);color:var(--s2s-ink);font:400 16px/1.55 var(--s2s-sans);overflow-x:hidden}
-a{color:var(--s2s-ink);text-decoration:underline;text-underline-offset:3px;text-decoration-thickness:1px}
-a:hover{color:var(--s2s-rust)}
+body{margin:0;background:var(--paper);color:var(--ink);font:400 16px/1.55 var(--font-ui);overflow-x:hidden}
+a{color:var(--ink);text-decoration:underline;text-underline-offset:3px;text-decoration-thickness:1px}
+a:hover{color:var(--rust)}
 .dk a{color:#fbf8f2}.dk a:hover{color:#e3b98f}
-:focus-visible{outline:2px solid var(--s2s-ink);outline-offset:2px}
+:focus-visible{outline:2px solid var(--ink);outline-offset:2px}
 .dk :focus-visible{outline-color:#fbf8f2}
-.skip{position:absolute;left:8px;top:-60px;background:var(--s2s-paper);color:var(--s2s-ink);padding:10px 14px;border:1.5px solid var(--s2s-ink);border-radius:6px;z-index:50}
+.skip{position:absolute;left:8px;top:-60px;background:var(--card);color:var(--ink);padding:10px 14px;border:1.5px solid var(--ink);border-radius:6px;z-index:50}
 .skip:focus{top:8px}
 .wrap{max-width:1280px;margin:0 auto;padding:0 16px}
 @media(min-width:720px){.wrap{padding:0 32px}}
-.mono{font-family:var(--s2s-mono)}
-.eyebrow{font:500 12px/1.4 var(--s2s-mono);letter-spacing:.08em;text-transform:uppercase;color:var(--s2s-muted);margin:0}
+.mono{font-family:var(--font-mono)}
+.eyebrow{font:500 12px/1.4 var(--font-mono);letter-spacing:.08em;text-transform:uppercase;color:var(--mute);margin:0}
 .dk .eyebrow{color:#e3b98f}
-h1,h2,h3{font-family:var(--s2s-serif);font-weight:400;margin:0;letter-spacing:-.005em}
+h1,h2,h3{font-family:var(--font-display);font-weight:400;margin:0;letter-spacing:-.005em}
 h1{font-size:clamp(30px,3.6vw,48px);line-height:1.08}
 h2{font-size:clamp(24px,2.6vw,34px);line-height:1.14}
 h3{font-size:clamp(18px,1.8vw,22px);line-height:1.25}
-h1 em,h2 em,h3 em{font-style:italic;color:var(--s2s-rust)}
+h1 em,h2 em,h3 em{font-style:italic;color:var(--rust)}
 .dk h1 em,.dk h2 em{color:#e3b98f}
-.lead{font-size:17px;line-height:1.55;max-width:68ch;color:var(--s2s-muted);margin:10px 0 0}
+.lead{font-size:17px;line-height:1.55;max-width:68ch;color:var(--mute);margin:10px 0 0}
 .dk .lead{color:#ece4d5}
 .dk{background:#3a2e26;color:#fbf8f2}
 .sec{padding:40px 0}
@@ -473,14 +486,14 @@ h1 em,h2 em,h3 em{font-style:italic;color:var(--s2s-rust)}
 /* Header */
 .hd{background:#3a2e26;color:#fbf8f2;border-bottom:1px solid #54493f;position:sticky;top:0;z-index:30}
 .hd .wrap{display:flex;align-items:center;gap:8px 18px;min-height:60px;flex-wrap:wrap}
-.brand{font:500 13px/1 var(--s2s-mono);letter-spacing:.08em;text-decoration:none;display:inline-flex;align-items:center;gap:8px;min-height:44px;margin-right:auto;white-space:nowrap}
+.brand{font:500 13px/1 var(--font-mono);letter-spacing:.08em;text-decoration:none;display:inline-flex;align-items:center;gap:8px;min-height:44px;margin-right:auto;white-space:nowrap}
 .brand-badge{background:#9b4019;color:#fbf8f2;padding:3px 7px;border-radius:4px;font-size:11px}
 .nav{display:flex;gap:4px 16px;align-items:center;flex-wrap:wrap;margin:0;padding:0;list-style:none}
 .nav a{display:inline-flex;align-items:center;min-height:40px;font-size:14px;white-space:nowrap}
 .nav a[aria-current=page]{color:#e3b98f;text-decoration-thickness:2px}
-.theme-btn{font:500 12px/1 var(--s2s-mono);min-height:36px;padding:0 10px;border:1px solid #e3b98f;border-radius:6px;background:transparent;color:#fbf8f2;cursor:pointer}
+.theme-btn{font:500 12px/1 var(--font-mono);min-height:36px;padding:0 10px;border:1px solid #e3b98f;border-radius:6px;background:transparent;color:#fbf8f2;cursor:pointer}
 .theme-btn:hover{background:#54493f}
-.menu-btn{display:none;min-height:40px;padding:0 12px;border:1px solid #e3b98f;border-radius:6px;background:transparent;color:#fbf8f2;font:500 14px var(--s2s-sans);cursor:pointer}
+.menu-btn{display:none;min-height:40px;padding:0 12px;border:1px solid #e3b98f;border-radius:6px;background:transparent;color:#fbf8f2;font:500 14px var(--font-ui);cursor:pointer}
 @media(max-width:860px){
   .menu-btn{display:inline-flex;align-items:center}
   .nav{display:none;width:100%;flex-direction:column;align-items:stretch;padding:6px 0 12px}
@@ -488,7 +501,7 @@ h1 em,h2 em,h3 em{font-style:italic;color:var(--s2s-rust)}
 }
 
 /* Sheet + Cards */
-.sheet{background:var(--s2s-paper);color:var(--s2s-ink);border:1px solid var(--s2s-line);border-radius:6px;padding:22px;box-shadow:6px 6px 0 rgba(58,46,38,.08)}
+.sheet{background:var(--card);color:var(--ink);border:1px solid var(--line);border-radius:6px;padding:22px;box-shadow:6px 6px 0 rgba(58,46,38,.08)}
 .sheet--drawing{background:#fbf8f2;color:#211a16;border-color:#dccfba}
 .sheet--drawing .cap,.sheet--drawing .eyebrow{color:#54493f}
 .sheet--drawing .figfoot{border-top-color:#dccfba}
@@ -497,58 +510,58 @@ h1 em,h2 em,h3 em{font-style:italic;color:var(--s2s-rust)}
 @media(max-width:719px){.sheet{padding:14px}}
 .hero-top{display:grid;grid-template-columns:minmax(0,1.2fr) minmax(0,1fr);gap:18px 36px;align-items:end;margin-bottom:18px}
 @media(max-width:960px){.hero-top{grid-template-columns:1fr}}
-.hero-legend{margin:0;padding:0;list-style:none;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:4px 20px;font:400 13px/1.4 var(--s2s-mono)}
+.hero-legend{margin:0;padding:0;list-style:none;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:4px 20px;font:400 13px/1.4 var(--font-mono)}
 @media(max-width:560px){.hero-legend{grid-template-columns:1fr}}
-.hero-legend li{display:flex;justify-content:space-between;gap:10px;border-bottom:1px solid var(--s2s-line);padding:5px 0}
-.hero-legend .focus{color:var(--s2s-rust);font-weight:500}
-.s2s-floor{width:100%;height:auto;display:block}
-.s2s-floor a.s2s-st{cursor:pointer;text-decoration:none}
-.s2s-floor a.s2s-st text{text-decoration:none}
-.s2s-floor a.s2s-st:hover path{filter:brightness(.96)}
-.figfoot{display:flex;flex-wrap:wrap;gap:12px 24px;align-items:center;justify-content:space-between;border-top:1px solid var(--s2s-line);padding-top:14px;margin-top:14px}
-.cap{font:400 12px/1.5 var(--s2s-mono);color:var(--s2s-muted);margin:0;max-width:85ch}
+.hero-legend li{display:flex;justify-content:space-between;gap:10px;border-bottom:1px solid var(--line);padding:5px 0}
+.hero-legend .focus{color:var(--rust);font-weight:500}
+.ds-floor{width:100%;height:auto;display:block}
+.ds-floor a.ds-st{cursor:pointer;text-decoration:none}
+.ds-floor a.ds-st text{text-decoration:none}
+.ds-floor a.ds-st:hover path{filter:brightness(.96)}
+.figfoot{display:flex;flex-wrap:wrap;gap:12px 24px;align-items:center;justify-content:space-between;border-top:1px solid var(--line);padding-top:14px;margin-top:14px}
+.cap{font:400 12px/1.5 var(--font-mono);color:var(--mute);margin:0;max-width:85ch}
 
 /* Grids */
 .grid{display:grid;gap:18px}
 .g2{grid-template-columns:repeat(auto-fit,minmax(min(100%,420px),1fr))}
 .g3{grid-template-columns:repeat(auto-fit,minmax(min(100%,280px),1fr))}
 .g4{grid-template-columns:repeat(auto-fit,minmax(min(100%,230px),1fr))}
-.card{background:var(--s2s-paper);border:1px solid var(--s2s-line);border-radius:6px;padding:18px;display:flex;flex-direction:column;gap:8px}
-.card.focus{border-color:var(--s2s-rust);border-width:1.5px}
-.card p{margin:0;color:var(--s2s-muted);font-size:15px}
-.kpi-val{font:400 32px/1.1 var(--s2s-serif);color:var(--s2s-ink)}
-.kpi-val.rust{color:var(--s2s-rust)}
-.badge{display:inline-flex;align-items:center;font:500 11.5px/1.2 var(--s2s-mono);padding:3px 8px;border-radius:4px;border:1px solid var(--s2s-line);background:var(--s2s-sand);color:var(--s2s-ink)}
-.badge.rust{border-color:var(--s2s-rust);color:var(--s2s-rust);background:rgba(155,64,25,.08)}
-.ghost-tag{display:inline-flex;align-items:center;font:500 12px/1.3 var(--s2s-mono);color:var(--s2s-muted);border:1.5px dashed #8f7d69;border-radius:6px;padding:3px 8px;background:var(--s2s-page)}
+.card{background:var(--card);border:1px solid var(--line);border-radius:6px;padding:18px;display:flex;flex-direction:column;gap:8px}
+.card.focus{border-color:var(--rust);border-width:1.5px}
+.card p{margin:0;color:var(--mute);font-size:15px}
+.kpi-val{font:400 32px/1.1 var(--font-display);color:var(--ink)}
+.kpi-val.rust{color:var(--rust)}
+.badge{display:inline-flex;align-items:center;font:500 11.5px/1.2 var(--font-mono);padding:3px 8px;border-radius:4px;border:1px solid var(--line);background:var(--sand);color:var(--ink)}
+.badge.rust{border-color:var(--rust);color:var(--rust);background:rgba(155,64,25,.08)}
+.ghost-tag{display:inline-flex;align-items:center;font:500 12px/1.3 var(--font-mono);color:var(--mute);border:1.5px dashed #8f7d69;border-radius:6px;padding:3px 8px;background:var(--paper)}
 
 /* Buttons & Controls */
 .btn-row{display:flex;flex-wrap:wrap;gap:10px;align-items:center}
-.cta{display:inline-flex;align-items:center;justify-content:center;min-height:40px;padding:0 15px;border-radius:6px;font:500 14px var(--s2s-sans);text-decoration:none;border:1.5px solid var(--s2s-ink);background:var(--s2s-ink);color:var(--s2s-paper);cursor:pointer}
-.cta:hover{opacity:.88;color:var(--s2s-paper)}
-.cta.ghost{background:transparent;color:var(--s2s-ink)}
-.cta.ghost:hover{background:var(--s2s-sand);color:var(--s2s-ink)}
-.cta.rust{background:var(--s2s-rust);border-color:var(--s2s-rust);color:#fbf8f2}
-.chip{min-height:36px;padding:0 12px;border:1.5px solid var(--s2s-line);border-radius:6px;background:var(--s2s-paper);color:var(--s2s-ink);font:500 13px var(--s2s-mono);cursor:pointer}
-.chip[aria-pressed=true]{background:var(--s2s-ink);color:var(--s2s-paper);border-color:var(--s2s-ink)}
-input[type=search],input[type=text],select,textarea{font:400 15px var(--s2s-sans);color:var(--s2s-ink);background:var(--s2s-paper);border:1.5px solid var(--s2s-line);border-radius:6px;min-height:40px;padding:7px 11px;width:100%}
+.cta{display:inline-flex;align-items:center;justify-content:center;min-height:40px;padding:0 15px;border-radius:6px;font:500 14px var(--font-ui);text-decoration:none;border:1.5px solid var(--ink);background:var(--ink);color:var(--card);cursor:pointer}
+.cta:hover{opacity:.88;color:var(--card)}
+.cta.ghost{background:transparent;color:var(--ink)}
+.cta.ghost:hover{background:var(--sand);color:var(--ink)}
+.cta.rust{background:var(--rust);border-color:var(--rust);color:#fbf8f2}
+.chip{min-height:36px;padding:0 12px;border:1.5px solid var(--line);border-radius:6px;background:var(--card);color:var(--ink);font:500 13px var(--font-mono);cursor:pointer}
+.chip[aria-pressed=true]{background:var(--ink);color:var(--card);border-color:var(--ink)}
+input[type=search],input[type=text],select,textarea{font:400 15px var(--font-ui);color:var(--ink);background:var(--card);border:1.5px solid var(--line);border-radius:6px;min-height:40px;padding:7px 11px;width:100%}
 
 /* Tables */
-.tbl-wrap{overflow-x:auto;border:1.5px solid var(--s2s-line);border-radius:6px;background:var(--s2s-paper)}
+.tbl-wrap{overflow-x:auto;border:1.5px solid var(--line);border-radius:6px;background:var(--card)}
 table{border-collapse:collapse;width:100%;font-size:14px}
-th{font:500 11.5px var(--s2s-mono);letter-spacing:.06em;text-transform:uppercase;color:var(--s2s-muted);text-align:left;padding:11px 12px;border-bottom:1.5px solid var(--s2s-line);white-space:nowrap}
-td{padding:11px 12px;border-bottom:1px solid var(--s2s-line);vertical-align:top}
+th{font:500 11.5px var(--font-mono);letter-spacing:.06em;text-transform:uppercase;color:var(--mute);text-align:left;padding:11px 12px;border-bottom:1.5px solid var(--line);white-space:nowrap}
+td{padding:11px 12px;border-bottom:1px solid var(--line);vertical-align:top}
 tr:last-child td{border-bottom:0}
-pre.arch{background:var(--s2s-sand);border:1px solid var(--s2s-line);border-radius:6px;padding:16px;font:12.5px/1.5 var(--s2s-mono);overflow-x:auto;margin:0;color:var(--s2s-ink)}
+pre.arch{background:var(--sand);border:1px solid var(--line);border-radius:6px;padding:16px;font:12.5px/1.5 var(--font-mono);overflow-x:auto;margin:0;color:var(--ink)}
 
 /* Deck */
-.deck-stage{background:var(--s2s-paper);border:1.5px solid var(--s2s-line);border-radius:8px;padding:clamp(22px,4vw,48px);min-height:420px;display:flex;flex-direction:column;justify-content:space-between;gap:20px;box-shadow:6px 6px 0 rgba(58,46,38,.08)}
+.deck-stage{background:var(--card);border:1.5px solid var(--line);border-radius:8px;padding:clamp(22px,4vw,48px);min-height:420px;display:flex;flex-direction:column;justify-content:space-between;gap:20px;box-shadow:6px 6px 0 rgba(58,46,38,.08)}
 .deck-slide{display:none;flex-direction:column;gap:16px}
 .deck-slide.active{display:flex}
 .deck-bar{display:flex;flex-wrap:wrap;gap:10px;align-items:center;justify-content:space-between;margin-top:16px}
 .slide-dots{display:flex;gap:6px;flex-wrap:wrap}
-.slide-dot{min-width:38px;min-height:38px;border:1.5px solid var(--s2s-line);border-radius:6px;background:var(--s2s-paper);color:var(--s2s-ink);font:500 12px var(--s2s-mono);cursor:pointer}
-.slide-dot[aria-current=true]{background:var(--s2s-rust);border-color:var(--s2s-rust);color:#fbf8f2}
+.slide-dot{min-width:38px;min-height:38px;border:1.5px solid var(--line);border-radius:6px;background:var(--card);color:var(--ink);font:500 12px var(--font-mono);cursor:pointer}
+.slide-dot[aria-current=true]{background:var(--rust);border-color:var(--rust);color:#fbf8f2}
 
 /* Footer */
 .ft{background:#3a2e26;color:#ece4d5;padding:34px 0 48px;font-size:14px;margin-top:40px}
@@ -562,10 +575,10 @@ pre.arch{background:var(--s2s-sand);border:1px solid var(--s2s-line);border-radi
 }
 """
 
-S2S_PLATFORM_JS = """/* Sense-to-Silicon Platform Drawing Set — interactive controls */
+PLATFORM_JS = """/* Platform Drawing Set — interactive controls */
 (function(){
   const root = document.documentElement;
-  const savedTheme = localStorage.getItem("s2s_platform_theme");
+  const savedTheme = localStorage.getItem("drawing_set_theme");
   if (savedTheme === "dark" || savedTheme === "light") {
     root.setAttribute("data-theme", savedTheme);
   } else {
@@ -581,7 +594,7 @@ S2S_PLATFORM_JS = """/* Sense-to-Silicon Platform Drawing Set — interactive co
     themeBtn.addEventListener("click", () => {
       const next = (root.getAttribute("data-theme") || "light") === "dark" ? "light" : "dark";
       root.setAttribute("data-theme", next);
-      localStorage.setItem("s2s_platform_theme", next);
+      localStorage.setItem("drawing_set_theme", next);
       syncLabel();
     });
   }
@@ -617,21 +630,19 @@ def _chrome(data: dict, current: str, title: str, desc: str, main_html: str, ext
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>{_esc(title)} · {_esc(data["platform_name"])} S2S</title>
+<title>{_esc(title)} · {_esc(data["platform_name"])} Drawing Set</title>
 <meta name="description" content="{_esc(desc)}">
 <meta name="theme-color" content="#3a2e26">
-<link rel="preload" href="fonts/fraunces-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="preload" href="fonts/inter-tight-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="preload" href="fonts/jetbrains-mono-latin-500-normal.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="kit/s2s-tokens.css">
-<link rel="stylesheet" href="kit/s2s-platform.css">
+<link rel="stylesheet" href="../house-kit/fonts.css">
+<link rel="stylesheet" href="../house-kit/tokens.css">
+<link rel="stylesheet" href="kit/platform.css">
 </head>
 <body>
 <a class="skip" href="#main">Skip to content</a>
 <header class="hd dk">
   <div class="wrap">
     <a class="brand" href="index.html">
-      <span class="brand-badge">S2S</span>
+      <span class="brand-badge">DWG</span>
       <span>{_esc(data["platform_name"].upper())}</span>
     </a>
     <button class="menu-btn" id="menu-btn" type="button" aria-expanded="false" aria-controls="nav">Menu</button>
@@ -656,7 +667,7 @@ def _chrome(data: dict, current: str, title: str, desc: str, main_html: str, ext
     <nav aria-label="Footer"><ul>{footer_nav}</ul></nav>
   </div>
 </footer>
-<script src="kit/s2s-platform.js" defer></script>
+<script src="kit/platform.js" defer></script>
 {extra_script}
 </body>
 </html>
@@ -778,10 +789,10 @@ def render_index(data: dict) -> str:
         ic = SVG_ICONS[icon_keys[idx % len(icon_keys)]]
         prods_cards.append(
             f'<article class="card">'
-            f'<div style="display:flex;align-items:center;gap:8px;color:var(--s2s-rust)">{ic}<span class="eyebrow">Tool {chr(65 + idx)}</span></div>'
+            f'<div style="display:flex;align-items:center;gap:8px;color:var(--rust)">{ic}<span class="eyebrow">Tool {chr(65 + idx)}</span></div>'
             f'<h3>{_esc(name)}</h3>'
             f'<p>{_esc(desc)}</p>'
-            f'<p class="mono" style="font-size:12.5px;color:var(--s2s-rust);margin-top:auto"><strong>Measured result:</strong> {_esc(proof)}</p>'
+            f'<p class="mono" style="font-size:12.5px;color:var(--rust);margin-top:auto"><strong>Measured result:</strong> {_esc(proof)}</p>'
             f'</article>'
         )
 
@@ -824,8 +835,8 @@ def render_index(data: dict) -> str:
     start_zero = bp.get("start_from_zero", "")
     start_zero_card = (
         f'<div class="card focus" style="margin-bottom:20px">'
-        f'<div style="display:flex;align-items:center;gap:8px;color:var(--s2s-rust)">{SVG_ICONS["book"]}<span class="eyebrow">Start From Zero · No Background Needed</span></div>'
-        f'<p style="font-size:16.5px;line-height:1.65;color:var(--s2s-ink)">{_esc(start_zero)}</p>'
+        f'<div style="display:flex;align-items:center;gap:8px;color:var(--rust)">{SVG_ICONS["book"]}<span class="eyebrow">Start From Zero · No Background Needed</span></div>'
+        f'<p style="font-size:16.5px;line-height:1.65;color:var(--ink)">{_esc(start_zero)}</p>'
         f'</div>'
         if start_zero
         else ""
@@ -841,12 +852,12 @@ def render_index(data: dict) -> str:
         <p class="lead">{_esc(bp["plain_thesis"])}</p>
       </div>
       <ul class="hero-legend" aria-label="Scale model live readings">
-        <li><span>Verified sources</span><strong class="s2s-num">{len(data["papers"])} files</strong></li>
-        <li><span>Core bottlenecks</span><strong class="s2s-num">{data["active_limits"]} of 6</strong></li>
-        <li><span>Passing experiments</span><strong class="s2s-num">{len(data["labs"])} of {len(data["labs"])}</strong></li>
-        <li><span>Practical tools</span><strong class="s2s-num">{len(bp["products_plain"])} built</strong></li>
-        <li class="focus"><span>Human review gate</span><strong class="s2s-num">{data["claims_false"]} waiting</strong></li>
-        <li><span>Public approval</span><strong class="s2s-num">{"Approved" if data["ledger_claims"] else "Pending"}</strong></li>
+        <li><span>Verified sources</span><strong class="ds-num">{len(data["papers"])} files</strong></li>
+        <li><span>Core bottlenecks</span><strong class="ds-num">{data["active_limits"]} of 6</strong></li>
+        <li><span>Passing experiments</span><strong class="ds-num">{len(data["labs"])} of {len(data["labs"])}</strong></li>
+        <li><span>Practical tools</span><strong class="ds-num">{len(bp["products_plain"])} built</strong></li>
+        <li class="focus"><span>Human review gate</span><strong class="ds-num">{data["claims_false"]} waiting</strong></li>
+        <li><span>Public approval</span><strong class="ds-num">{"Approved" if data["ledger_claims"] else "Pending"}</strong></li>
       </ul>
     </div>
 
@@ -915,12 +926,12 @@ def render_how(data: dict) -> str:
         tool_cards.append(
             f'<article class="card" id="product-{letter}">'
             f'<div style="display:flex;align-items:center;justify-content:space-between;gap:8px">'
-            f'<span style="display:inline-flex;align-items:center;gap:8px;color:var(--s2s-rust)">{ic}<span class="badge rust">Tool {letter}</span></span>'
-            f'<span class="mono" style="font-size:12px;color:var(--s2s-muted)">Measured proof</span>'
+            f'<span style="display:inline-flex;align-items:center;gap:8px;color:var(--rust)">{ic}<span class="badge rust">Tool {letter}</span></span>'
+            f'<span class="mono" style="font-size:12px;color:var(--mute)">Measured proof</span>'
             f'</div>'
             f'<h3>{_esc(name)}</h3>'
-            f'<p style="font-size:16px;line-height:1.6;color:var(--s2s-ink)">{_esc(desc)}</p>'
-            f'<p class="mono" style="font-size:12.5px;color:var(--s2s-rust);margin-top:auto"><strong>Verified result:</strong> {_esc(proof)}</p>'
+            f'<p style="font-size:16px;line-height:1.6;color:var(--ink)">{_esc(desc)}</p>'
+            f'<p class="mono" style="font-size:12.5px;color:var(--rust);margin-top:auto"><strong>Verified result:</strong> {_esc(proof)}</p>'
             f'</article>'
         )
 
@@ -933,14 +944,14 @@ def render_how(data: dict) -> str:
 
     <div class="grid g2" style="margin-top:24px">
       <article class="card">
-        <div style="display:flex;align-items:center;gap:8px;color:var(--s2s-rust)">{SVG_ICONS["alert"]}<span class="eyebrow">The Real Failure</span></div>
+        <div style="display:flex;align-items:center;gap:8px;color:var(--rust)">{SVG_ICONS["alert"]}<span class="eyebrow">The Real Failure</span></div>
         <h3>Why ordinary setups break</h3>
-        <p style="font-size:16px;line-height:1.65;color:var(--s2s-ink)">{_esc(bp["core_problem"])}</p>
+        <p style="font-size:16px;line-height:1.65;color:var(--ink)">{_esc(bp["core_problem"])}</p>
       </article>
       <article class="card focus">
-        <div style="display:flex;align-items:center;gap:8px;color:var(--s2s-rust)">{SVG_ICONS["shield"]}<span class="eyebrow">The Direct Fix</span></div>
+        <div style="display:flex;align-items:center;gap:8px;color:var(--rust)">{SVG_ICONS["shield"]}<span class="eyebrow">The Direct Fix</span></div>
         <h3>What changes the outcome</h3>
-        <p style="font-size:16px;line-height:1.65;color:var(--s2s-ink)">{_esc(bp["first_principle"])}</p>
+        <p style="font-size:16px;line-height:1.65;color:var(--ink)">{_esc(bp["first_principle"])}</p>
       </article>
     </div>
   </div>
@@ -1002,10 +1013,10 @@ def render_evidence(data: dict) -> str:
         paper_rows.append(
             f'<tr data-lens="{_esc(raw_lens)}" data-limit="{_esc(raw_lim)}">'
             f'<td class="mono" style="font-size:12px">{_esc(p.get("paper_id", "—"))}</td>'
-            f'<td><strong>{_esc(p.get("title", "—"))}</strong><br><span style="color:var(--s2s-muted);font-size:13px">{_esc(p.get("measured_delta") or p.get("what_changed") or "")}</span></td>'
+            f'<td><strong>{_esc(p.get("title", "—"))}</strong><br><span style="color:var(--mute);font-size:13px">{_esc(p.get("measured_delta") or p.get("what_changed") or "")}</span></td>'
             f'<td><span class="badge">{_esc(plain_lens)}</span></td>'
             f'<td><span class="badge rust">{_esc(plain_lim)}</span></td>'
-            f'<td class="mono" style="font-size:12px">{_esc(p.get("source_path", "—"))}<br><span style="color:var(--s2s-muted)">id:{_esc(sha) if sha else "not wired"}</span></td>'
+            f'<td class="mono" style="font-size:12px">{_esc(p.get("source_path", "—"))}<br><span style="color:var(--mute)">id:{_esc(sha) if sha else "not wired"}</span></td>'
             f'<td class="mono" style="font-size:12px">{_esc(prods)}</td>'
             f'</tr>'
         )
@@ -1022,7 +1033,7 @@ def render_evidence(data: dict) -> str:
             f'<td><strong>{_esc(l.get("topic", "—"))}</strong></td>'
             f'<td><span class="badge rust">{_esc(plain_lim)}</span></td>'
             f'<td class="mono" style="font-size:12px">{_esc(metric_str or "—")}</td>'
-            f'<td style="font-size:13.5px;color:var(--s2s-muted)">{_esc(l.get("takeaway", "—"))}</td>'
+            f'<td style="font-size:13.5px;color:var(--mute)">{_esc(l.get("takeaway", "—"))}</td>'
             f'</tr>'
         )
 
@@ -1034,10 +1045,10 @@ def render_evidence(data: dict) -> str:
     <p class="lead">Every number shown on this site is pulled directly from verified source notes and local experiments stored in this repository. Nothing is guessed or invented.</p>
 
     <div class="grid g4" style="margin:22px 0">
-      <div class="card"><p class="eyebrow">Verified Sources</p><div class="kpi-val s2s-num">{len(data["papers"])}</div><p>Checked primary notes</p></div>
-      <div class="card"><p class="eyebrow">Locked File Checks</p><div class="kpi-val s2s-num">{data["sha_pinned"]}</div><p>Unique file fingerprints stored</p></div>
-      <div class="card"><p class="eyebrow">Passing Experiments</p><div class="kpi-val s2s-num">{len(data["labs"])}</div><p>Reproducible local runs</p></div>
-      <div class="card focus"><p class="eyebrow">Human Review Gate</p><div class="kpi-val rust s2s-num">{data["claims_false"]} / {len(data["mml"])}</div><p>Waiting for human approval</p></div>
+      <div class="card"><p class="eyebrow">Verified Sources</p><div class="kpi-val ds-num">{len(data["papers"])}</div><p>Checked primary notes</p></div>
+      <div class="card"><p class="eyebrow">Locked File Checks</p><div class="kpi-val ds-num">{data["sha_pinned"]}</div><p>Unique file fingerprints stored</p></div>
+      <div class="card"><p class="eyebrow">Passing Experiments</p><div class="kpi-val ds-num">{len(data["labs"])}</div><p>Reproducible local runs</p></div>
+      <div class="card focus"><p class="eyebrow">Human Review Gate</p><div class="kpi-val rust ds-num">{data["claims_false"]} / {len(data["mml"])}</div><p>Waiting for human approval</p></div>
     </div>
 
     <div style="display:flex;flex-wrap:wrap;gap:10px;align-items:center;margin:18px 0 12px">
@@ -1126,7 +1137,7 @@ def render_app(data: dict) -> str:
             }
         )
     safe_json = json.dumps(packets_payload).replace("</", "<\\/")
-    repo_key = json.dumps(f"s2s_review_queue::{data['repo']}")
+    repo_key = json.dumps(f"drawing_set_review_queue::{data['repo']}")
 
     main = f"""
 <section class="sec" aria-labelledby="h1-app">
@@ -1190,7 +1201,7 @@ def render_app(data: dict) -> str:
         <p class="mono" style="font-size:12px">${{esc(p.file)}} · file-id:${{esc(p.sha256 || "n/a")}}</p>
         <p><strong>What changed:</strong> ${{esc(p.what_changed || "—")}}</p>
         <p><strong>Why it helps:</strong> ${{esc(p.why_it_helps || "—")}}</p>
-        <p style="color:var(--s2s-rust)"><strong>What would prove it wrong:</strong> ${{esc(p.disproof_test || "—")}}</p>
+        <p style="color:var(--rust)"><strong>What would prove it wrong:</strong> ${{esc(p.disproof_test || "—")}}</p>
         <div style="margin-top:8px">
           <input type="text" data-note="${{esc(p.slug)}}" value="${{esc(cur.note)}}" placeholder="Reviewer note (optional)..." aria-label="Reviewer note for ${{esc(p.title)}}">
         </div>
@@ -1334,10 +1345,10 @@ def render_whitepaper(data: dict) -> str:
         ic = SVG_ICONS[icon_keys[idx % len(icon_keys)]]
         tool_cards.append(
             f'<article class="card">'
-            f'<div style="display:flex;align-items:center;gap:8px;color:var(--s2s-rust)">{ic}<span class="eyebrow">Tool {chr(65 + idx)}</span></div>'
+            f'<div style="display:flex;align-items:center;gap:8px;color:var(--rust)">{ic}<span class="eyebrow">Tool {chr(65 + idx)}</span></div>'
             f'<h3>{_esc(name)}</h3>'
             f'<p>{_esc(desc)}</p>'
-            f'<p class="mono" style="font-size:12.5px;color:var(--s2s-rust);margin-top:auto"><strong>Proof:</strong> {_esc(proof)}</p>'
+            f'<p class="mono" style="font-size:12.5px;color:var(--rust);margin-top:auto"><strong>Proof:</strong> {_esc(proof)}</p>'
             f'</article>'
         )
 
@@ -1351,8 +1362,8 @@ def render_whitepaper(data: dict) -> str:
     start_zero = bp.get("start_from_zero", "")
     start_zero_block = (
         f'<div class="card" style="margin-bottom:20px">'
-        f'<div style="display:flex;align-items:center;gap:8px;color:var(--s2s-rust)">{SVG_ICONS["book"]}<span class="eyebrow">0 · Start From Zero (No Background Needed)</span></div>'
-        f'<p style="font-size:17px;line-height:1.65;color:var(--s2s-ink)">{_esc(start_zero)}</p>'
+        f'<div style="display:flex;align-items:center;gap:8px;color:var(--rust)">{SVG_ICONS["book"]}<span class="eyebrow">0 · Start From Zero (No Background Needed)</span></div>'
+        f'<p style="font-size:17px;line-height:1.65;color:var(--ink)">{_esc(start_zero)}</p>'
         f'</div>'
         if start_zero
         else ""
@@ -1363,7 +1374,7 @@ def render_whitepaper(data: dict) -> str:
   <div class="wrap" style="max-width:980px">
     <div style="display:flex;flex-wrap:wrap;justify-content:space-between;align-items:flex-end;gap:14px;margin-bottom:20px">
       <div>
-        <div style="display:flex;align-items:center;gap:8px;color:var(--s2s-rust)">{SVG_ICONS["book"]}<p class="eyebrow">Executive Whitepaper · Plain-Language Edition · {_esc(bp["brand"])}</p></div>
+        <div style="display:flex;align-items:center;gap:8px;color:var(--rust)">{SVG_ICONS["book"]}<p class="eyebrow">Executive Whitepaper · Plain-Language Edition · {_esc(bp["brand"])}</p></div>
         <h1 id="h1-wp" style="margin-top:8px">{_esc(bp["headline"])}</h1>
       </div>
       <button class="cta ghost no-print" type="button" onclick="window.print()">Print / Save PDF</button>
@@ -1372,21 +1383,21 @@ def render_whitepaper(data: dict) -> str:
     {start_zero_block}
 
     <div class="card focus" style="margin-bottom:28px">
-      <p class="eyebrow" style="color:var(--s2s-rust)">Short Summary</p>
-      <p style="font-size:18px;line-height:1.65;color:var(--s2s-ink)">{_esc(bp["plain_thesis"])}</p>
+      <p class="eyebrow" style="color:var(--rust)">Short Summary</p>
+      <p style="font-size:18px;line-height:1.65;color:var(--ink)">{_esc(bp["plain_thesis"])}</p>
       <p class="mono" style="font-size:12.5px;margin-top:6px">Based on {len(data["papers"])} verified sources and {len(data["labs"])} local experiments · Working draft waiting for human review.</p>
     </div>
 
     <div class="grid g2" style="margin-bottom:28px">
       <article class="card">
-        <div style="display:flex;align-items:center;gap:8px;color:var(--s2s-rust)">{SVG_ICONS["alert"]}<span class="eyebrow">1 · Why Things Break</span></div>
+        <div style="display:flex;align-items:center;gap:8px;color:var(--rust)">{SVG_ICONS["alert"]}<span class="eyebrow">1 · Why Things Break</span></div>
         <h3>The real failure mechanism</h3>
-        <p style="font-size:16px;line-height:1.65;color:var(--s2s-ink)">{_esc(bp["core_problem"])}</p>
+        <p style="font-size:16px;line-height:1.65;color:var(--ink)">{_esc(bp["core_problem"])}</p>
       </article>
       <article class="card">
-        <div style="display:flex;align-items:center;gap:8px;color:var(--s2s-rust)">{SVG_ICONS["shield"]}<span class="eyebrow">2 · The First Principle</span></div>
+        <div style="display:flex;align-items:center;gap:8px;color:var(--rust)">{SVG_ICONS["shield"]}<span class="eyebrow">2 · The First Principle</span></div>
         <h3>What fixes it directly</h3>
-        <p style="font-size:16px;line-height:1.65;color:var(--s2s-ink)">{_esc(bp["first_principle"])}</p>
+        <p style="font-size:16px;line-height:1.65;color:var(--ink)">{_esc(bp["first_principle"])}</p>
       </article>
     </div>
 
@@ -1407,9 +1418,9 @@ def render_whitepaper(data: dict) -> str:
     </div>
 
     <div class="card focus">
-      <div style="display:flex;align-items:center;gap:8px;color:var(--s2s-rust)">{SVG_ICONS["check"]}<span class="eyebrow">5 · What Would Prove Us Wrong</span></div>
+      <div style="display:flex;align-items:center;gap:8px;color:var(--rust)">{SVG_ICONS["check"]}<span class="eyebrow">5 · What Would Prove Us Wrong</span></div>
       <h3>Disproof test</h3>
-      <p style="font-size:16px;line-height:1.65;color:var(--s2s-ink)">{_esc(bp["disproof"])}</p>
+      <p style="font-size:16px;line-height:1.65;color:var(--ink)">{_esc(bp["disproof"])}</p>
       <div class="btn-row" style="margin-top:12px">
         <a class="cta rust" href="topics.html">Read Plain Topic Guides</a>
         <a class="cta ghost" href="deck.html">Open 6-Slide Deck</a>
@@ -1438,22 +1449,22 @@ def render_topics(data: dict) -> str:
             cards_html.append(
                 f'<article class="sheet" id="{_esc(g["slug"])}" style="margin-bottom:28px">'
                 f'<div style="display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:8px">'
-                f'<span style="display:inline-flex;align-items:center;gap:8px;color:var(--s2s-rust)">{SVG_ICONS["book"]}<span class="eyebrow">Topic {idx:02d} of {len(guides):02d} · Plain-Language Guide</span></span>'
+                f'<span style="display:inline-flex;align-items:center;gap:8px;color:var(--rust)">{SVG_ICONS["book"]}<span class="eyebrow">Topic {idx:02d} of {len(guides):02d} · Plain-Language Guide</span></span>'
                 f'<span class="badge">Working draft · Pending review</span>'
                 f'</div>'
                 f'<h2 style="margin:10px 0 16px">{_esc(g["title"])}</h2>'
                 f'<div class="card focus" style="margin-bottom:16px">'
-                f'<p class="eyebrow" style="color:var(--s2s-rust)">Start From Zero</p>'
-                f'<p style="font-size:16.5px;line-height:1.65;color:var(--s2s-ink)">{_esc(g["start_from_zero"])}</p>'
+                f'<p class="eyebrow" style="color:var(--rust)">Start From Zero</p>'
+                f'<p style="font-size:16.5px;line-height:1.65;color:var(--ink)">{_esc(g["start_from_zero"])}</p>'
                 f'</div>'
                 f'<div class="grid g2" style="margin-bottom:18px">'
                 f'<div class="card">'
-                f'<div style="display:flex;align-items:center;gap:8px;color:var(--s2s-rust)">{SVG_ICONS["alert"]}<span class="eyebrow">Why It Breaks</span></div>'
-                f'<p style="font-size:15.5px;line-height:1.65;color:var(--s2s-ink)">{_esc(g["why_it_breaks"])}</p>'
+                f'<div style="display:flex;align-items:center;gap:8px;color:var(--rust)">{SVG_ICONS["alert"]}<span class="eyebrow">Why It Breaks</span></div>'
+                f'<p style="font-size:15.5px;line-height:1.65;color:var(--ink)">{_esc(g["why_it_breaks"])}</p>'
                 f'</div>'
                 f'<div class="card">'
-                f'<div style="display:flex;align-items:center;gap:8px;color:var(--s2s-rust)">{SVG_ICONS["shield"]}<span class="eyebrow">What Fixes It</span></div>'
-                f'<p style="font-size:15.5px;line-height:1.65;color:var(--s2s-ink)">{_esc(g["what_fixes_it"])}</p>'
+                f'<div style="display:flex;align-items:center;gap:8px;color:var(--rust)">{SVG_ICONS["shield"]}<span class="eyebrow">What Fixes It</span></div>'
+                f'<p style="font-size:15.5px;line-height:1.65;color:var(--ink)">{_esc(g["what_fixes_it"])}</p>'
                 f'</div>'
                 f'</div>'
                 f'<div class="sheet sheet--drawing" style="margin-bottom:16px">'
@@ -1464,8 +1475,8 @@ def render_topics(data: dict) -> str:
                 f'<div class="figfoot"><p class="cap">{_esc(ch["takeaway"])}</p></div>'
                 f'</div>'
                 f'<div class="card">'
-                f'<div style="display:flex;align-items:center;gap:8px;color:var(--s2s-rust)">{SVG_ICONS["check"]}<span class="eyebrow">What Would Prove This Wrong</span></div>'
-                f'<p style="font-size:15.5px;line-height:1.6;color:var(--s2s-ink)">{_esc(g["disproof"])}</p>'
+                f'<div style="display:flex;align-items:center;gap:8px;color:var(--rust)">{SVG_ICONS["check"]}<span class="eyebrow">What Would Prove This Wrong</span></div>'
+                f'<p style="font-size:15.5px;line-height:1.6;color:var(--ink)">{_esc(g["disproof"])}</p>'
                 f'</div>'
                 f'</article>'
             )
@@ -1486,33 +1497,33 @@ def render_topics(data: dict) -> str:
         )
         tools_html = "".join(
             f'<article class="card">'
-            f'<p class="eyebrow" style="color:var(--s2s-rust)">Part {i:02d}</p>'
+            f'<p class="eyebrow" style="color:var(--rust)">Part {i:02d}</p>'
             f'<h3>{_esc(name)}</h3>'
-            f'<p style="font-size:15.5px;line-height:1.65;color:var(--s2s-ink)">{_esc(desc)}</p>'
-            f'<p class="mono" style="font-size:12.5px;color:var(--s2s-rust);margin-top:auto"><strong>Measured result:</strong> {_esc(proof)}</p>'
+            f'<p style="font-size:15.5px;line-height:1.65;color:var(--ink)">{_esc(desc)}</p>'
+            f'<p class="mono" style="font-size:12.5px;color:var(--rust);margin-top:auto"><strong>Measured result:</strong> {_esc(proof)}</p>'
             f'</article>'
             for i, (name, desc, proof) in enumerate(bp["products_plain"], 1)
         )
         body_html = f"""
     <div class="card focus" style="margin:20px 0 24px">
-      <div style="display:flex;align-items:center;gap:8px;color:var(--s2s-rust)">{SVG_ICONS["book"]}<span class="eyebrow">Start From Zero · No Background Needed</span></div>
-      <p style="font-size:17px;line-height:1.65;color:var(--s2s-ink)">{_esc(bp.get("start_from_zero", ""))}</p>
+      <div style="display:flex;align-items:center;gap:8px;color:var(--rust)">{SVG_ICONS["book"]}<span class="eyebrow">Start From Zero · No Background Needed</span></div>
+      <p style="font-size:17px;line-height:1.65;color:var(--ink)">{_esc(bp.get("start_from_zero", ""))}</p>
     </div>
     <div class="grid g2" style="margin-bottom:24px">
       <article class="card">
-        <div style="display:flex;align-items:center;gap:8px;color:var(--s2s-rust)">{SVG_ICONS["alert"]}<span class="eyebrow">Why Ordinary Systems Break</span></div>
-        <p style="font-size:16px;line-height:1.65;color:var(--s2s-ink)">{_esc(bp["core_problem"])}</p>
+        <div style="display:flex;align-items:center;gap:8px;color:var(--rust)">{SVG_ICONS["alert"]}<span class="eyebrow">Why Ordinary Systems Break</span></div>
+        <p style="font-size:16px;line-height:1.65;color:var(--ink)">{_esc(bp["core_problem"])}</p>
       </article>
       <article class="card">
-        <div style="display:flex;align-items:center;gap:8px;color:var(--s2s-rust)">{SVG_ICONS["shield"]}<span class="eyebrow">What Fixes It Directly</span></div>
-        <p style="font-size:16px;line-height:1.65;color:var(--s2s-ink)">{_esc(bp["first_principle"])}</p>
+        <div style="display:flex;align-items:center;gap:8px;color:var(--rust)">{SVG_ICONS["shield"]}<span class="eyebrow">What Fixes It Directly</span></div>
+        <p style="font-size:16px;line-height:1.65;color:var(--ink)">{_esc(bp["first_principle"])}</p>
       </article>
     </div>
     {charts_html}
     <div class="grid g2" style="margin-bottom:24px">{tools_html}</div>
     <div class="card focus">
-      <div style="display:flex;align-items:center;gap:8px;color:var(--s2s-rust)">{SVG_ICONS["check"]}<span class="eyebrow">What Would Prove This Wrong</span></div>
-      <p style="font-size:16px;line-height:1.65;color:var(--s2s-ink)">{_esc(bp["disproof"])}</p>
+      <div style="display:flex;align-items:center;gap:8px;color:var(--rust)">{SVG_ICONS["check"]}<span class="eyebrow">What Would Prove This Wrong</span></div>
+      <p style="font-size:16px;line-height:1.65;color:var(--ink)">{_esc(bp["disproof"])}</p>
     </div>
 """
 
@@ -1521,7 +1532,7 @@ def render_topics(data: dict) -> str:
   <div class="wrap" style="max-width:1020px">
     <div style="display:flex;flex-wrap:wrap;justify-content:space-between;align-items:flex-end;gap:14px;margin-bottom:16px">
       <div>
-        <div style="display:flex;align-items:center;gap:8px;color:var(--s2s-rust)">{SVG_ICONS["book"]}<p class="eyebrow">Plain-Language Topic Guides · {_esc(bp["brand"])}</p></div>
+        <div style="display:flex;align-items:center;gap:8px;color:var(--rust)">{SVG_ICONS["book"]}<p class="eyebrow">Plain-Language Topic Guides · {_esc(bp["brand"])}</p></div>
         <h1 id="h1-topics" style="margin-top:8px">Every topic explained <em>from zero background</em></h1>
         <p class="lead">Plain everyday English, real before-and-after measurements, no analogies, and no hidden jargon. Every number comes from reproducible local experiments.</p>
       </div>
@@ -1676,10 +1687,10 @@ def render_deck(data: dict) -> str:
 
     tool_grid = "".join(
         f'<div class="card" style="padding:14px">'
-        f'<p class="eyebrow" style="color:var(--s2s-rust)">Tool {chr(65 + i)}</p>'
+        f'<p class="eyebrow" style="color:var(--rust)">Tool {chr(65 + i)}</p>'
         f'<h3 style="font-size:19px">{_esc(name)}</h3>'
         f'<p style="font-size:14.5px">{_esc(desc)}</p>'
-        f'<p class="mono" style="font-size:12px;color:var(--s2s-rust);margin-top:auto">{_esc(proof)}</p>'
+        f'<p class="mono" style="font-size:12px;color:var(--rust);margin-top:auto">{_esc(proof)}</p>'
         f'</div>'
         for i, (name, desc, proof) in enumerate(bp["products_plain"])
     )
@@ -1709,8 +1720,8 @@ def render_deck(data: dict) -> str:
     start_zero = bp.get("start_from_zero", "")
     start_zero_pill = (
         f'<div class="card focus" style="margin-bottom:14px;padding:14px 16px">'
-        f'<p class="eyebrow" style="color:var(--s2s-rust)">Start From Zero</p>'
-        f'<p style="font-size:16px;line-height:1.6;color:var(--s2s-ink)">{_esc(start_zero)}</p>'
+        f'<p class="eyebrow" style="color:var(--rust)">Start From Zero</p>'
+        f'<p style="font-size:16px;line-height:1.6;color:var(--ink)">{_esc(start_zero)}</p>'
         f'</div>'
         if start_zero
         else ""
@@ -1721,7 +1732,7 @@ def render_deck(data: dict) -> str:
             "01 / 06 · Start From Zero & Core Insight",
             bp["headline"],
             f'{start_zero_pill}'
-            f'<p style="font-size:19px;line-height:1.6;max-width:68ch;color:var(--s2s-ink)">{_esc(bp["plain_thesis"])}</p>'
+            f'<p style="font-size:19px;line-height:1.6;max-width:68ch;color:var(--ink)">{_esc(bp["plain_thesis"])}</p>'
             f'<div class="grid g3" style="margin-top:18px">'
             f'<div class="card"><p class="eyebrow">Verified Sources</p><div class="kpi-val">{len(data["papers"])}</div><p>Checked primary files</p></div>'
             f'<div class="card"><p class="eyebrow">Passing Tests</p><div class="kpi-val">{len(data["labs"])} / {len(data["labs"])}</div><p>Reproducible local runs</p></div>'
@@ -1752,7 +1763,7 @@ def render_deck(data: dict) -> str:
         (
             "06 / 06 · Honesty & Disproof Test",
             "What would prove this approach wrong",
-            f'<div class="card focus" style="padding:22px"><p style="font-size:19px;line-height:1.6;color:var(--s2s-ink)">{_esc(bp["disproof"])}</p></div>'
+            f'<div class="card focus" style="padding:22px"><p style="font-size:19px;line-height:1.6;color:var(--ink)">{_esc(bp["disproof"])}</p></div>'
             f'<p style="font-size:16px;line-height:1.6;margin-top:16px;max-width:68ch">Every figure in this briefing comes from reproducible local experiments. No claim is marked approved until a human reviewer checks the source and signs off.</p>'
             f'<div class="btn-row" style="margin-top:16px"><a class="cta rust" href="topics.html">Read Plain Topic Guides</a><a class="cta ghost" href="whitepaper.html">Read Whitepaper</a><a class="cta ghost" href="app.html">Human Review Queue</a></div>',
         ),
@@ -1916,7 +1927,7 @@ def render_test(data: dict) -> str:
         f'<tr>'
         f'<td><strong>Tool {chr(65 + i)} · {_esc(name)}</strong></td>'
         f'<td>{_esc(desc)}</td>'
-        f'<td class="mono" style="font-size:12.5px;color:var(--s2s-rust)">{_esc(proof)}</td>'
+        f'<td class="mono" style="font-size:12.5px;color:var(--rust)">{_esc(proof)}</td>'
         f'</tr>'
         for i, (name, desc, proof) in enumerate(bp["products_plain"])
     )
@@ -1929,9 +1940,9 @@ def render_test(data: dict) -> str:
     <p class="lead">Five hands-on checks for any reader or reviewer, paired with the exact condition that would falsify this design.</p>
 
     <div class="card focus" style="margin:20px 0">
-      <div style="display:flex;align-items:center;gap:8px;color:var(--s2s-rust)">{SVG_ICONS["alert"]}<span class="eyebrow">Primary Disproof Test</span></div>
+      <div style="display:flex;align-items:center;gap:8px;color:var(--rust)">{SVG_ICONS["alert"]}<span class="eyebrow">Primary Disproof Test</span></div>
       <h3>What would prove {_esc(bp["brand"])} wrong</h3>
-      <p style="font-size:17px;line-height:1.6;color:var(--s2s-ink)">{_esc(bp["disproof"])}</p>
+      <p style="font-size:17px;line-height:1.6;color:var(--ink)">{_esc(bp["disproof"])}</p>
     </div>
 
     <div class="grid g2" style="margin:22px 0" id="test-tasks">
@@ -1949,7 +1960,7 @@ def render_test(data: dict) -> str:
   </div>
 </section>
 """
-    store_key = json.dumps(f"s2s_test_tasks::{data['repo']}")
+    store_key = json.dumps(f"drawing_set_test_tasks::{data['repo']}")
     script = f"""<script>
 (function(){{
   const KEY = {store_key};
@@ -2029,7 +2040,7 @@ def build_signed_mission_handoff(target: Path, data: dict) -> dict:
     objective = (data["thesis"] or f"Verify {data['platform_name']} first-principles invariants.")[:240]
     body = {
         "schema_version": "mission-spec-handoff.v1",
-        "mission_id": f"mission-{slug}-s2s",
+        "mission_id": f"mission-{slug}-drawing-set",
         "source_repo": data["repo"],
         "source_path": src_rel,
         "source_sha256": src_sha,
@@ -2050,29 +2061,29 @@ def build_signed_mission_handoff(target: Path, data: dict) -> dict:
     }
 
 
-def build_s2s_platform(target: Path, assets_dir: Path) -> dict:
+def build_s2s_platform(target: Path) -> dict:
     data = load_repo_data(target)
     mission = build_signed_mission_handoff(target, data)
     data["mission_handoff"] = mission
     out_dir = target / "site" / "s2s"
     fonts_out = out_dir / "fonts"
     kit_out = out_dir / "kit"
-    fonts_out.mkdir(parents=True, exist_ok=True)
     kit_out.mkdir(parents=True, exist_ok=True)
 
-    # Copy self-hosted OFL fonts + s2s-tokens.css
-    src_fonts = assets_dir / "fonts"
-    if src_fonts.is_dir():
-        for f in src_fonts.iterdir():
-            if f.is_file():
-                shutil.copy2(f, fonts_out / f.name)
+    # Colours, type and spacing come from the house kit's core files (site/house-kit/tokens.css and fonts.css).
+    # Only the kit's core files are copied: no other site's token or word files reach the target repository.
+    house_pages.copy_house_assets(target / "site")
 
-    tokens_src = assets_dir / "kit" / "s2s-tokens.css"
-    if tokens_src.is_file():
-        shutil.copy2(tokens_src, kit_out / "s2s-tokens.css")
+    # Remove files that older engine versions wrote here (a token file, old kit names, copied fonts).
+    for stale in LEGACY_KIT_FILES:
+        (kit_out / stale).unlink(missing_ok=True)
+    for stale in LEGACY_FONT_FILES:
+        (fonts_out / stale).unlink(missing_ok=True)
+    if fonts_out.is_dir() and not any(fonts_out.iterdir()):
+        fonts_out.rmdir()
 
-    (kit_out / "s2s-platform.css").write_text(S2S_PLATFORM_CSS, encoding="utf-8")
-    (kit_out / "s2s-platform.js").write_text(S2S_PLATFORM_JS, encoding="utf-8")
+    (kit_out / "platform.css").write_text(PLATFORM_CSS, encoding="utf-8")
+    (kit_out / "platform.js").write_text(PLATFORM_JS, encoding="utf-8")
     (out_dir / "mission-handoff.json").write_text(json.dumps(mission, indent=2) + "\n", encoding="utf-8")
 
     pages = {
@@ -2127,15 +2138,12 @@ def build_s2s_platform(target: Path, assets_dir: Path) -> dict:
 
 
 def main() -> int:
-    ap = argparse.ArgumentParser(description="Build Sense-to-Silicon 6-page drawing set for a Signal-Desk course platform repo.")
+    ap = argparse.ArgumentParser(description="Build the 6-page drawing set for a Signal-Desk course platform repo.")
     ap.add_argument("--target", required=True, help="Target repository directory")
-    ap.add_argument(
-        "--s2s-assets",
-        default=str(Path(__file__).resolve().parents[1] / "design" / "s2s"),
-        help="Path to canonical design/s2s directory containing fonts/ and kit/s2s-tokens.css",
-    )
+    # Older caller workflows still pass the former assets flag; accept it and ignore it (the house kit is used).
+    ap.add_argument("--" + "s2s-assets", dest="legacy_assets", default=None, help=argparse.SUPPRESS)
     args = ap.parse_args()
-    res = build_s2s_platform(Path(args.target).resolve(), Path(args.s2s_assets).resolve())
+    res = build_s2s_platform(Path(args.target).resolve())
     print(json.dumps(res, indent=2))
     return 0
 

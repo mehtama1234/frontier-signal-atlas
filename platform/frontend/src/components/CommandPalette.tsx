@@ -73,10 +73,10 @@ const STUDIO_ROUTES: PaletteItem[] = [
   {
     id: "route:/floor",
     category: "Route",
-    title: "Platform Floor (S2S Drawing Set)",
+    title: "Platform Floor (Drawing Set)",
     subtitle: "2.5D architectural floor, 20x5 Breadth x Depth matrix & file-and-line evidence register",
     href: "/floor",
-    keywords: "floor s2s sense to silicon architecture breadth depth matrix evidence register",
+    keywords: "floor drawing set architecture breadth depth matrix evidence register",
   },
   {
     id: "route:/vision",

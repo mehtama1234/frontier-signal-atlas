@@ -1,4 +1,4 @@
-/* Frontier Signal Atlas prototype v1 — behaviour. Built on the S2S kit (s2s-kit.js). Pages declare <body data-page="…">. */
+/* Frontier Signal Atlas prototype v1 — behaviour. Built on the house drawing kit (drawing-kit.js). Pages declare <body data-page="…">. */
 (function () {
   'use strict';
   var $ = function (s, r) { return (r || document).querySelector(s); };
@@ -8,7 +8,7 @@
   var D = window.FSA, TR = window.FSA_TRENDS || [], C = D.counts || {};
   /* Kit labels at 12 px are lifted to 13 px. */
   var up13 = function (s) { return s.replace(/font-size="12"/g, 'font-size="13"'); };
-  var draw = function (part, o) { return up13(S2S.svg(part, o)); };
+  var draw = function (part, o) { return up13(DrawKit.svg(part, o)); };
 
   /* ---------- test state: window.name survives page changes in this tab ---------- */
   var store = {
@@ -86,12 +86,12 @@
     { n: '04', label: 'Step that allows claims', value: D.promotion ? D.promotion : '— · not found in code', x: 68, y: 26, z: 2, dx: 58, dy: 92, len: 14 }
   ];
   var BASE = { cols: 4, G: 96, padL: 16, padR: 16, padTop: 44 };
-  function floorSvg(opts) { return up13(S2S.floor(Object.assign({ rows: rows() }, BASE, opts))); }
+  function floorSvg(opts) { return up13(DrawKit.floor(Object.assign({ rows: rows() }, BASE, opts))); }
   function ghostTag(svg) {
     /* Name the missing source on the ghost station. */
-    var g = $$('.s2s-ghost', svg)[0]; if (!g || D.promotion) return;
+    var g = $$('.ds-ghost', svg)[0]; if (!g || D.promotion) return;
     var bb = g.getBBox(), ns = 'http://www.w3.org/2000/svg', t = document.createElementNS(ns, 'g');
-    t.setAttribute('class', 's2s-tag');
+    t.setAttribute('class', 'ds-tag');
     var x = bb.x + bb.width / 2 - 40, y = bb.y + bb.height + 4;
     t.innerHTML = '<path d="M' + (x - 6) + ' ' + y + 'h172v22h-172Z" fill="#f4ede1" stroke="#8f7d69" stroke-width="1.5" stroke-dasharray="4 3"/><text x="' + x + '" y="' + (y + 16) + '" font-family="\'JetBrains Mono\', monospace" font-size="13" fill="#54493f">source: none in code</text>';
     svg.appendChild(t);
@@ -101,9 +101,9 @@
     var desk = $('#floor'), crop = $('#floorCrop'), ov = $('#floorOv');
     desk.innerHTML = floorSvg({ leaders: LEADERS, extraR: 290, alt: 'Scale model of the review pipeline: six stations and one ghost on one plate. Station 04, the meaning-review gate, is in rust with four leaders: ' + C.awaiting + ' drafts waiting, ' + C.reviewed + ' reviews recorded, decisions accept, revise or reject, and ' + (D.promotion ? 'the code step that allows claims.' : 'no code step that allows claims.') });
     var box = { l: 90, t: 96, w: 300, h: 250 };
-    crop.innerHTML = floorSvg({ leaders: LEADERS.map(function (l) { return Object.assign({}, l, { label: '', value: '', dx: 40, len: 8 }); }), crop: box, cls: 's2s-crop', alt: 'Detail A at 2 to 1: the meaning-review gate in rust with leaders 01 to 04.' });
+    crop.innerHTML = floorSvg({ leaders: LEADERS.map(function (l) { return Object.assign({}, l, { label: '', value: '', dx: 40, len: 8 }); }), crop: box, cls: 'ds-crop', alt: 'Detail A at 2 to 1: the meaning-review gate in rust with leaders 01 to 04.' });
     ov.innerHTML = floorSvg({ leaders: null, detailBox: box, alt: 'Overview of the whole floor: a dashed rust box marks detail A around the review gate.' });
-    var ovSvg = $('svg', ov); $$('text,.s2s-tag', ovSvg).forEach(function (t) { t.parentNode.removeChild(t); });
+    var ovSvg = $('svg', ov); $$('text,.ds-tag', ovSvg).forEach(function (t) { t.parentNode.removeChild(t); });
     var dsv = $('svg', desk); ghostTag(dsv);
     var fit = function () { fitLabels(dsv); fitLabels($('svg', crop)); };
     if (window.ResizeObserver) { var ro = new ResizeObserver(fit); ro.observe(desk); ro.observe(crop); } else window.addEventListener('resize', fit);
@@ -126,7 +126,7 @@
   var SHORT = { information: 'information', boundary_constraint: 'boundary', waiting_or_movement: 'waiting/moving', feedback_or_delay: 'feedback/delay', sample_support: 'sample support', incentive_or_proxy_gap: 'incentive/proxy' };
   function howPage() {
     var el = $('#route');
-    el.innerHTML = up13(S2S.floor({ cols: 7, G: 92, padL: 16, padR: 16, padTop: 96, rows: [[
+    el.innerHTML = up13(DrawKit.floor({ cols: 7, G: 92, padL: 16, padR: 16, padTop: 96, rows: [[
       { variant: 'sheets', tag: '1', name: 'Harvest course packets', href: '#step-1' },
       { variant: 'container', tag: '2', name: 'Write trend drafts', href: '#step-2' },
       { variant: 'press', tag: '3', name: 'Format gate', href: '#step-3' },
@@ -261,21 +261,21 @@
 
   /* ---------- deck: 16:9 at every width ---------- */
   /* Large drawn models with no text inside, so they read at any size. */
-  function noTags(svg) { return svg.replace(/<g class="s2s-tag">[\s\S]*?<\/g>/g, ''); }
+  function noTags(svg) { return svg.replace(/<g class="ds-tag">[\s\S]*?<\/g>/g, ''); }
   function deckArt(kind) {
-    if (kind === 'floor') return noTags(up13(S2S.floor(Object.assign({ rows: rows() }, BASE, { padTop: 24, leaders: null, alt: '' }))));
-    if (kind === 'route') return noTags(up13(S2S.floor({ cols: 7, G: 92, padL: 16, padR: 16, padTop: 24, alt: '', rows: [[
+    if (kind === 'floor') return noTags(up13(DrawKit.floor(Object.assign({ rows: rows() }, BASE, { padTop: 24, leaders: null, alt: '' }))));
+    if (kind === 'route') return noTags(up13(DrawKit.floor({ cols: 7, G: 92, padL: 16, padR: 16, padTop: 24, alt: '', rows: [[
       { variant: 'sheets', tag: '1' }, { variant: 'container', tag: '2' }, { variant: 'press', tag: '3' }, { variant: 'gate', tag: '4', focus: true },
       { variant: 'dish', tag: '5' }, { variant: 'flask', tag: '6' }, { ghost: true, tag: '·' }]] })));
     if (kind === 'pairs') {
       var P = D.pairs;
       return '<div class="pairs">' + P.map(function (p) {
         var hd = Math.round(200 * p[1] / p[1]), hr = Math.max(6, Math.round(200 * p[0] / p[1]));
-        return '<div class="pair">' + S2S.svg('block', { a: 70, b: 56, h: hr, sx: 2, sy: 2, sz: 1, shadow: true }).replace(/stroke="#211a16"/g, 'stroke="#211a16" stroke-dasharray="1.5 3.5"') + S2S.svg('block', { a: 70, b: 56, h: hd, sx: 2, sy: 2, sz: 4, focus: p[2] }) + '</div>';
+        return '<div class="pair">' + DrawKit.svg('block', { a: 70, b: 56, h: hr, sx: 2, sy: 2, sz: 1, shadow: true }).replace(/stroke="#211a16"/g, 'stroke="#211a16" stroke-dasharray="1.5 3.5"') + DrawKit.svg('block', { a: 70, b: 56, h: hd, sx: 2, sy: 2, sz: 4, focus: p[2] }) + '</div>';
       }).join('') + '</div>';
     }
-    if (kind === 'gap') return '<div class="duo">' + S2S.svg('station', { variant: 'gate', focus: true }) + S2S.svg('station', { variant: 'ghost' }) + '</div>';
-    return '<div class="duo one">' + S2S.svg('station', { variant: 'gate', focus: true }) + '</div>';
+    if (kind === 'gap') return '<div class="duo">' + DrawKit.svg('station', { variant: 'gate', focus: true }) + DrawKit.svg('station', { variant: 'ghost' }) + '</div>';
+    return '<div class="duo one">' + DrawKit.svg('station', { variant: 'gate', focus: true }) + '</div>';
   }
   /* README and data blocks share one drawing scale: each svg's height follows its own viewBox height. */
   function sizePairs(el) {
