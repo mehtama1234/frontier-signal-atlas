@@ -201,7 +201,7 @@ def render_studio_html(bundle: dict) -> str:
         if bundle["drive_url"]
         else ""
     )
-    s2s_link = '<a href="s2s/index.html">S2S Drawing Set</a>' if bundle.get("has_s2s") else ""
+    s2s_link = '<a href="s2s/index.html">Drawing Set</a>' if bundle.get("has_s2s") else ""
 
     return f"""<!doctype html>
 <html lang="en">

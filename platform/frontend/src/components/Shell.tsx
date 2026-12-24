@@ -40,7 +40,7 @@ const navGroups: { label: string; items: NavItem[] }[] = [
     label: "START",
     items: [
       ["/overview", "Overview", Orbit],
-      ["/floor", "Platform floor (S2S)", Compass],
+      ["/floor", "Platform floor", Compass],
       ["/vision", "Visionary OS", Compass],
       ["/", "Decision desk", PanelsTopLeft],
     ],

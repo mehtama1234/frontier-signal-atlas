@@ -44,7 +44,7 @@ export function EvidenceRegisterSheet({ data }: EvidenceRegisterSheetProps) {
       </div>
 
       <div className="s2s-title-block">
-        <span>FIG. 4 — Contract-to-code register. Static Sense-to-Silicon drawing prototype also lives at site/s2s/index.html.</span>
+        <span>FIG. 4 — Contract-to-code register. Static drawing-set prototype also lives at site/s2s/index.html.</span>
         <span className="mono">FSA-003 EVIDENCE REGISTER · DRAFT · REV B</span>
       </div>
     </section>

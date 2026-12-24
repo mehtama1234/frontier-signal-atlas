@@ -207,7 +207,7 @@ export function App() {
           </div>
 
           <a href="../s2s/index.html" className="sd-os-pill" style={{ textDecoration: "none" }}>
-            S2S Drawing Set
+            Drawing Set
           </a>
           <a href="../index.html" className="sd-os-pill" style={{ textDecoration: "none" }}>
             ← Atlas Home

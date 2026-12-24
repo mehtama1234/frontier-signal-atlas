@@ -54,8 +54,8 @@ body{color:#211a16}
 :focus-visible{outline:2px solid #211a16;outline-offset:2px}
 .dk :focus-visible{outline-color:#fbf8f2}
 .dk .sheet :focus-visible{outline-color:#211a16}
-.s2s-floor a.s2s-st:focus-visible .s2s-tag path{stroke:#211a16;stroke-width:2.5}
-.s2s-floor a.s2s-st:focus-visible{outline:2px solid #211a16;outline-offset:2px}
+.ds-floor a.ds-st:focus-visible .ds-tag path{stroke:#211a16;stroke-width:2.5}
+.ds-floor a.ds-st:focus-visible{outline:2px solid #211a16;outline-offset:2px}
 
 /* Prototype corner tag. */
 .proto-tag{font-size:13px;padding:8px 10px;right:max(12px,env(safe-area-inset-right,0px));bottom:max(12px,env(safe-area-inset-bottom,0px))}
@@ -86,7 +86,7 @@ body{color:#211a16}
 @media (max-width:899px){.floor-desk svg{max-height:none}}
 @media (max-width:699px){.hero-legend{grid-template-columns:minmax(0,1fr)}}
 /* Floor label visibility: the kit hides labels under 1200 px; here the desktop model shows them from 900 px and phones get the 2x crop. */
-@media (max-width:1199px){.floor-desk .s2s-floor .s2s-lbl,.floor-desk .s2s-floor .s2s-tag,.floor-desk .s2s-floor .s2s-leaders{display:inline}}
+@media (max-width:1199px){.floor-desk .ds-floor .ds-lbl,.floor-desk .ds-floor .ds-tag,.floor-desk .ds-floor .ds-leaders{display:inline}}
 .floor-mobile .crop-box{border:1.5px dashed #9b4019;border-radius:6px;overflow:hidden;background:#fbf8f2}
 .floor-mobile .crop-box svg{display:block;width:100%;height:auto}
 .floor-mobile .ov svg{display:block;width:100%;height:auto}

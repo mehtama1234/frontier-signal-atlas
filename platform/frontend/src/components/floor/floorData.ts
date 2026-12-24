@@ -169,7 +169,7 @@ export function buildMissionSpecHandoffUrl(
       contract_type: "MissionSpec",
       contract_version: "1.0.0",
       id: `mission:s2s-floor:${paramsB}b-int${bits}-${hw}`,
-      title: `S2S Floor Budget: ${paramsB}B INT${bits} on ${calc.minDevices}x ${spec.label}`,
+      title: `Floor Budget: ${paramsB}B INT${bits} on ${calc.minDevices}x ${spec.label}`,
       outcome: `Simulated ${calc.totalGb} GB footprint (${calc.regime}); verify against hardware SLOs.`,
       workload: {
         family: "serving",
