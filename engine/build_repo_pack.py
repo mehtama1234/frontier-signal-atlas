@@ -307,7 +307,7 @@ function render() {{
             <p style="margin:6px 0 0">${{esc(fam.example || "")}}</p>
           </div>
           <div class="box box--warn">
-            <p class="eyebrow">Where the analogy breaks</p>
+            <p class="eyebrow">Where this stops matching</p>
             <p style="margin:6px 0 0">${{esc(fam.what_analogy_does_not_preserve || "")}}</p>
           </div>
         </div>

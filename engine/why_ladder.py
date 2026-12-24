@@ -212,7 +212,7 @@ def render_markdown(packet: dict[str, Any]) -> str:
         "",
         "## Layer 2 — Familiar Example, Break Point & Transfer Check",
         f"- **Familiar situation:** {packet['familiar_situation']['example']}",
-        f"- **Where the analogy breaks:** {packet['familiar_situation']['what_analogy_does_not_preserve']}",
+        f"- **Where this stops matching:** {packet['familiar_situation']['what_analogy_does_not_preserve']}",
         f"- **Boundary / counterexample:** {packet['boundary']}",
         f"- **Transfer puzzle:** {packet['transfer']['scenario']} *{packet['transfer']['question']}*",
         f"  - *Strong answer:* {packet['rubric']['strong']}",
