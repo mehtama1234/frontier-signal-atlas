@@ -1,46 +1,11 @@
-/* Frontier Signal Atlas — Zero-Dependency Cmd+K Command Palette & Theme Toggle */
+/* Frontier Signal Atlas — Zero-Dependency Cmd+K Command Palette */
 (function () {
   "use strict";
 
   var THEME_KEY = "sd_atlas_theme";
-  var LIGHT = "research-light";
-  var DARK = "research-dark";
 
-  function readStoredTheme() {
-    try {
-      var saved = window.localStorage.getItem(THEME_KEY);
-      if (saved === DARK || saved === LIGHT) return saved;
-    } catch (_) {
-      /* ignore storage access errors */
-    }
-    return LIGHT;
-  }
-
-  function applyTheme(theme) {
-    var next = theme === DARK ? DARK : LIGHT;
-    document.documentElement.dataset.theme = next;
-    try {
-      window.localStorage.setItem(THEME_KEY, next);
-    } catch (_) {
-      /* ignore storage access errors */
-    }
-    var btn = document.getElementById("sd-theme-toggle");
-    if (btn) {
-      var isDark = next === DARK;
-      btn.setAttribute("aria-pressed", String(isDark));
-      btn.setAttribute("title", isDark ? "Switch to Research Light theme" : "Switch to Research Dark theme");
-      btn.textContent = isDark ? "☀ Light" : "☾ Dark";
-    }
-    return next;
-  }
-
-  function toggleTheme() {
-    var current = document.documentElement.dataset.theme === DARK ? DARK : LIGHT;
-    return applyTheme(current === DARK ? LIGHT : DARK);
-  }
-
-  /* Apply persisted theme immediately */
-  applyTheme(readStoredTheme());
+  /* Dark mode follows the reader's system setting (house style): no stored or forced theme. */
+  try { window.localStorage.removeItem(THEME_KEY); } catch (_) { /* ignore storage access errors */ }
 
   function slugify(text) {
     return (text || "")
@@ -150,14 +115,6 @@
       });
     }
 
-    /* 5. Built-in theme action */
-    pushItem({
-      kind: "Action",
-      title: "Toggle Light / Dark Theme",
-      sub: "Switch between Research Light and Research Dark",
-      action: toggleTheme,
-    });
-
     return items;
   }
 
@@ -166,7 +123,7 @@
     var isMac = /Mac|iPhone|iPad|iPod/i.test(navigator.platform || navigator.userAgent || "");
     var shortcutLabel = isMac ? "⌘K" : "Ctrl+K";
 
-    /* Inject topbar search trigger + theme toggle */
+    /* Inject topbar search trigger */
     if (topbar && !document.getElementById("sd-topbar-actions")) {
       var actions = document.createElement("div");
       actions.id = "sd-topbar-actions";
@@ -182,16 +139,8 @@
         openPalette();
       });
 
-      var themeBtn = document.createElement("button");
-      themeBtn.type = "button";
-      themeBtn.id = "sd-theme-toggle";
-      themeBtn.className = "sd-theme-toggle";
-      themeBtn.addEventListener("click", toggleTheme);
-
       actions.appendChild(trigger);
-      actions.appendChild(themeBtn);
       topbar.appendChild(actions);
-      applyTheme(document.documentElement.dataset.theme || readStoredTheme());
     }
 
     /* Build modal DOM */

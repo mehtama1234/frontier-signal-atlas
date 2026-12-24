@@ -1,149 +1,70 @@
-/* Signal Desk visual token system for Frontier Signal Atlas.
- * Ported from signal-desk-ui/src/tokens.css (research-light & research-dark)
- * with bridge mappings for style.css, Cmd+K Command Palette, and Theme Toggle.
+/* Signal Desk bridge for Frontier Signal Atlas, now drawn in the house style.
+ * It loads the house kit's fonts and tokens (site/house-kit, MIT) and the repo's thin layer (site/house-site),
+ * then maps the older Signal Desk variable names onto kit tokens, so every page that links this file
+ * takes the house palette, type and dark mode. Dark mode follows the reader's system setting.
+ * No raw colours below this block: every value is a kit token. One rust mark per page lives in its drawing.
  */
+@import url("house-kit/fonts.css");
+@import url("house-kit/tokens.css");
+@import url("house-site/site.css");
 
-:root,
-[data-theme="research-light"] {
-  /* Signal Desk palette */
-  --page: #f3ede2;
-  --paper: #fbf7f0;
-  --sand: #ece4d5;
-  --line: #d9cdba;
-  --line-strong: #8f7d69;
-  --control-border: #8f7d69;
-  --ink: #2b2622;
-  --muted: #5a5047;
-  --rust: #9a4a22;
-  --rust-dark: #6e3214;
-  --espresso: #3a2e26;
-  --on-espresso: #f3ede2;
-  --on-espresso-muted: #e5dacb;
-  --peach: #e3b98f;
-  --on-peach: #2b2622;
-  --on-rust: #fbf6ee;
-  --peach-soft: #f5e6d3;
-  --hold: #8b2e1f;
-  --hold-wash: #f4e1d8;
-  --focus: #2b2622;
-  --link: #9a4a22;
-  --link-hover: #6e3214;
-  --scrim: #3a2e26b8;
-  --shadow-float: 0 8px 24px -6px #2b26223d;
-
-  /* Semantic roles */
-  --primary: #3a2e26;
-  --primary-hover: #2b2622;
-  --primary-active: #1f1915;
-  --on-primary: #f3ede2;
-  --hover-fill: #ece4d5;
-  --selected-fill: #f5e6d3;
-  --selected-line: #9a4a22;
-  --card-line: #d9cdba;
-  --card-line-hover: #8f7d69;
-  --band: #3a2e26;
-  --on-band: #f3ede2;
-  --on-band-muted: #e5dacb;
-  --band-accent: #e3b98f;
-  --band-line: #5a4a3e;
-  --field: #fbf7f0;
-  --table-head: #ece4d5;
-  --on-table-head: #2b2622;
-  --table-edge: #d9cdba;
-
-  /* Typography, shape & motion */
-  --font-display: Fraunces, Georgia, "Iowan Old Style", "Times New Roman", serif;
-  --font-body: "Source Serif 4", "Source Serif Pro", Georgia, serif;
-  --font-label: "IBM Plex Sans Condensed", -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
-  --font-mono: "IBM Plex Mono", ui-monospace, "SFMono-Regular", Menlo, monospace;
-
-  --radius: 6px;
+:root {
+  /* older Signal Desk names, mapped onto the kit (the kit owns --paper, --card, --ink, --sand, --line, --rust, --espresso) */
+  --page: var(--paper);
+  --muted: var(--mute);
+  --cream: var(--paper);
+  --border: var(--line);
+  --accent: var(--ink);
+  --accent-soft: var(--sand);
+  --teal: var(--ink);
+  --teal-soft: var(--sand);
+  --amber: var(--ink);
+  --amber-soft: var(--sand);
+  --espresso-deep: var(--bar);
+  --band: var(--bar);
+  --on-band: var(--on-bar);
+  --on-band-muted: var(--on-bar-mute);
+  --band-accent: var(--on-bar);
+  --band-line: var(--bar-line);
+  --on-espresso: var(--on-dark);
+  --on-espresso-muted: var(--on-bar-mute);
+  --card-line: var(--line);
+  --card-line-hover: var(--line-strong);
+  --control-border: var(--mute);
+  --field: var(--card);
+  --focus: var(--ink);
+  --link: var(--ink);
+  --link-hover: var(--ink);
+  --hover-fill: var(--sand);
+  --selected-fill: var(--sand);
+  --selected-line: var(--ink);
+  --primary: var(--espresso);
+  --primary-hover: var(--espresso);
+  --primary-active: var(--espresso);
+  --on-primary: var(--on-dark);
+  --table-head: var(--sand);
+  --on-table-head: var(--ink);
+  --table-edge: var(--line);
+  --peach: var(--sand);
+  --peach-soft: var(--sand);
+  --on-peach: var(--ink);
+  --rust-dark: var(--rust);
+  --on-rust: var(--card);
+  --hold: var(--ink);
+  --hold-wash: var(--sand);
+  --scrim: color-mix(in srgb, var(--espresso) 72%, transparent);
+  --shadow-float: var(--shadow-sheet);
+  --font-body: var(--font-read);
+  --font-label: var(--font-ui);
+  --radius: var(--r);
   --radius-inner: 4px;
   --radius-pill: 999px;
-  --ring: 3px solid var(--focus);
-
-  --motion-quick: 120ms;
-  --motion-rest: 160ms;
-  --ease-state: cubic-bezier(.3, .7, .2, 1);
-  --state-transition: background-color var(--motion-rest) var(--ease-state),
-    border-color var(--motion-rest) var(--ease-state),
-    color var(--motion-rest) var(--ease-state),
-    box-shadow var(--motion-rest) var(--ease-state);
-
+  --motion-quick: var(--t1);
+  --motion-rest: var(--t2);
+  --ease-state: var(--ease);
+  --state-transition: background-color var(--t1) var(--ease), border-color var(--t1) var(--ease), color var(--t1) var(--ease);
   --z-sticky: 20;
   --z-dialog: 60;
-
-  /* Bridge legacy style.css tokens onto Signal Desk tokens */
-  --espresso-deep: #2b221c;
-  --cream: var(--page);
-  --border: var(--line);
-  --accent: var(--rust);
-  --accent-soft: var(--peach-soft);
-  --teal: #1f5f5b;
-  --teal-soft: #e3f0ef;
-  --amber: #8a5a00;
-  --amber-soft: #f5e6d3;
-
-  color-scheme: light;
-}
-
-[data-theme="research-dark"] {
-  --page: #3b2f28;
-  --paper: #46382f;
-  --sand: #30261f;
-  --line: #5a4a3e;
-  --line-strong: #7a6858;
-  --control-border: #b3a291;
-  --ink: #f3ece1;
-  --muted: #dccfbe;
-  --rust: #e3b98f;
-  --rust-dark: #f0c9a0;
-  --espresso: #30261f;
-  --on-espresso: #f3ede2;
-  --on-espresso-muted: #e5dacb;
-  --peach: #e3b98f;
-  --on-peach: #2b2622;
-  --on-rust: #2b2622;
-  --peach-soft: #573f31;
-  --hold: #f2a48f;
-  --hold-wash: #4a2a22;
-  --focus: #f3ece1;
-  --link: #e3b98f;
-  --link-hover: #f0c9a0;
-  --scrim: #1f1915b3;
-  --shadow-float: 0 10px 28px -6px #30261fe6;
-
-  --primary: #f3ece1;
-  --primary-hover: #fbf7f0;
-  --primary-active: #e5dacb;
-  --on-primary: #2b2622;
-  --hover-fill: #30261f;
-  --selected-fill: #573f31;
-  --selected-line: #e3b98f;
-  --card-line: #5a4a3e;
-  --card-line-hover: #b8a58e;
-  --band: #28201a;
-  --on-band: #f3ede2;
-  --on-band-muted: #e5dacb;
-  --band-accent: #e3b98f;
-  --band-line: #5a4a3e;
-  --field: #46382f;
-  --table-head: #30261f;
-  --on-table-head: #f3ece1;
-  --table-edge: #5a4a3e;
-
-  /* Bridge legacy style.css tokens for dark mode */
-  --espresso-deep: #241c17;
-  --cream: var(--page);
-  --border: var(--line);
-  --accent: var(--rust);
-  --accent-soft: var(--peach-soft);
-  --teal: #9ed4ce;
-  --teal-soft: #263f3d;
-  --amber: #f0c9a0;
-  --amber-soft: #4e3b26;
-
-  color-scheme: dark;
 }
 
 /* Editorial typography & surface alignment */
@@ -191,19 +112,22 @@ h2, h3 {
 }
 
 .hero {
-  background: var(--espresso);
-  color: var(--on-espresso);
-  border-bottom: 1px solid var(--band-line);
+  background: var(--paper);
+  color: var(--ink);
+  border-bottom: 1px solid var(--line);
 }
 .hero h1 {
-  color: var(--on-espresso);
+  color: var(--ink);
+  font-weight: 400;
+  letter-spacing: -0.015em;
 }
 .hero .eyebrow {
-  color: var(--band-accent);
-  font-family: var(--font-label);
+  color: var(--mute);
+  font: 500 var(--t-label)/1.4 var(--font-mono);
+  letter-spacing: var(--track-kicker);
 }
 .lede {
-  color: var(--on-espresso-muted);
+  color: var(--mute);
 }
 
 .card, .panel {
@@ -281,13 +205,14 @@ textarea, select, input[type="text"], input[type="search"] {
   display: inline-flex;
   align-items: center;
   gap: 0.4rem;
-  padding: 0.32rem 0.65rem;
+  min-height: var(--hit);
+  padding: 0 0.75rem;
   border-radius: var(--radius);
   border: 1px solid var(--band-line);
-  background: rgba(255, 255, 255, 0.08);
+  background: transparent;
   color: var(--on-band);
   font-family: var(--font-label);
-  font-size: 0.78rem;
+  font-size: var(--t-label);
   font-weight: 600;
   letter-spacing: 0.03em;
   cursor: pointer;
@@ -296,7 +221,7 @@ textarea, select, input[type="text"], input[type="search"] {
 
 .sd-cmd-trigger:hover,
 .sd-theme-toggle:hover {
-  background: rgba(255, 255, 255, 0.16);
+  background: var(--espresso);
   border-color: var(--band-accent);
 }
 
@@ -305,10 +230,10 @@ textarea, select, input[type="text"], input[type="search"] {
   padding: 0.08rem 0.35rem;
   border-radius: var(--radius-inner);
   border: 1px solid var(--band-line);
-  background: rgba(0, 0, 0, 0.22);
+  background: transparent;
   color: var(--band-accent);
   font-family: var(--font-mono);
-  font-size: 0.7rem;
+  font-size: var(--t-label);
   line-height: 1.25;
 }
 
@@ -354,7 +279,7 @@ textarea, select, input[type="text"], input[type="search"] {
 
 .sd-cmd-icon {
   color: var(--muted);
-  font-size: 0.95rem;
+  font-size: var(--t-body);
   user-select: none;
 }
 
@@ -364,7 +289,7 @@ textarea, select, input[type="text"], input[type="search"] {
   background: transparent !important;
   color: var(--ink) !important;
   font-family: var(--font-body);
-  font-size: 1rem;
+  font-size: var(--t-body);
   padding: 0.2rem 0 !important;
   outline: none !important;
 }
@@ -375,7 +300,7 @@ textarea, select, input[type="text"], input[type="search"] {
 
 .sd-cmd-esc {
   font-family: var(--font-mono);
-  font-size: 0.72rem;
+  font-size: var(--t-label);
   color: var(--muted);
   background: var(--sand);
   border: 1px solid var(--line);
@@ -416,7 +341,7 @@ textarea, select, input[type="text"], input[type="search"] {
 
 .sd-cmd-item-title {
   font-family: var(--font-body);
-  font-size: 0.95rem;
+  font-size: var(--t-body);
   font-weight: 600;
   color: var(--ink);
   white-space: nowrap;
@@ -425,7 +350,7 @@ textarea, select, input[type="text"], input[type="search"] {
 }
 
 .sd-cmd-item-sub {
-  font-size: 0.78rem;
+  font-size: var(--t-label);
   color: var(--muted);
   white-space: nowrap;
   overflow: hidden;
@@ -435,7 +360,7 @@ textarea, select, input[type="text"], input[type="search"] {
 
 .sd-cmd-item-kind {
   flex-shrink: 0;
-  font-size: 0.68rem;
+  font-size: var(--t-label);
   font-weight: 600;
   text-transform: uppercase;
   letter-spacing: 0.05em;
@@ -450,7 +375,7 @@ textarea, select, input[type="text"], input[type="search"] {
   padding: 1.6rem 1rem;
   text-align: center;
   color: var(--muted);
-  font-size: 0.9rem;
+  font-size: var(--t-body);
 }
 
 .sd-cmd-footer {
@@ -463,12 +388,12 @@ textarea, select, input[type="text"], input[type="search"] {
   border-top: 1px solid var(--line);
   background: var(--sand);
   color: var(--muted);
-  font-size: 0.74rem;
+  font-size: var(--t-label);
 }
 
 .sd-cmd-footer kbd {
   font-family: var(--font-mono);
-  font-size: 0.7rem;
+  font-size: var(--t-label);
   padding: 0.08rem 0.32rem;
   border-radius: var(--radius-inner);
   border: 1px solid var(--line-strong);

@@ -21,6 +21,8 @@ import json
 import re
 from pathlib import Path
 
+import house_pages
+
 
 def _read_json(path: Path) -> dict | list | None:
     if not path.is_file():
@@ -190,6 +192,9 @@ def render_studio_html(bundle: dict) -> str:
         for p in papers
     )
     kit_css_tag = '<link rel="stylesheet" href="sd-kit/site.css" />' if bundle["has_sd_kit"] else ""
+    house_head = (kit_css_tag + "\n  " if kit_css_tag else "") + house_pages.head("studio.css").replace("\n", "\n  ")
+    defs_svg = house_pages.drawing_defs()
+    studio_fig = house_pages.studio_figure(n=1)
     payload_json = json.dumps(bundle, ensure_ascii=False).replace("</", "<\\/")
     drive_link = (
         f'<a href="{html.escape(bundle["drive_url"])}" target="_blank" rel="noopener">NotebookLM Drive ↗</a>'
@@ -199,380 +204,39 @@ def render_studio_html(bundle: dict) -> str:
     s2s_link = '<a href="s2s/index.html">S2S Drawing Set</a>' if bundle.get("has_s2s") else ""
 
     return f"""<!doctype html>
-<html lang="en" data-theme="paper">
+<html lang="en">
 <head>
   <meta charset="utf-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1" />
   <title>{html.escape(bundle["platform_name"])} · Signal-Desk Course Studio ({html.escape(bundle["domain_id"])})</title>
-  {kit_css_tag}
-  <style>
-    :root, [data-theme="paper"] {{
-      --st-bg: #f8f6f1;
-      --st-surface: #ffffff;
-      --st-surface-2: #f1eee7;
-      --st-ink: #17181c;
-      --st-muted: #525660;
-      --st-line: #dcd7cc;
-      --st-band-bg: #14161a;
-      --st-band-ink: #f8f6f1;
-      --st-accent: #1d4ed8;
-      --st-gold: #f6d38b;
-      --st-warn-bg: #fffbeb;
-      --st-warn-ink: #5c4308;
-      --st-kill-bg: #fef2f2;
-      --st-kill-ink: #7f1d1d;
-    }}
-    [data-theme="light"] {{
-      --st-bg: #ffffff;
-      --st-surface: #ffffff;
-      --st-surface-2: #f4f5f7;
-      --st-ink: #111827;
-      --st-muted: #4b5563;
-      --st-line: #e5e7eb;
-      --st-band-bg: #0f172a;
-      --st-band-ink: #f8fafc;
-    }}
-    [data-theme="dark"] {{
-      --st-bg: #0e1014;
-      --st-surface: #171a21;
-      --st-surface-2: #20242e;
-      --st-ink: #f1f3f7;
-      --st-muted: #9ca3af;
-      --st-line: #2d323f;
-      --st-band-bg: #090b0e;
-      --st-band-ink: #f8fafc;
-      --st-warn-bg: #29200b;
-      --st-warn-ink: #fde68a;
-      --st-kill-bg: #2a1215;
-      --st-kill-ink: #fecaca;
-    }}
-    * {{ box-sizing: border-box; }}
-    body {{
-      margin: 0;
-      background: var(--st-bg);
-      color: var(--st-ink);
-      font-family: "Source Serif 4", Georgia, serif;
-      line-height: 1.55;
-      transition: background 0.15s, color 0.15s;
-    }}
-    .st-topbar {{
-      position: sticky;
-      top: 0;
-      z-index: 40;
-      display: flex;
-      flex-wrap: wrap;
-      align-items: center;
-      justify-content: space-between;
-      gap: 10px;
-      padding: 10px 24px;
-      background: var(--st-band-bg);
-      color: var(--st-band-ink);
-      border-bottom: 1px solid #2b2f38;
-      font-family: "IBM Plex Sans Condensed", system-ui, sans-serif;
-    }}
-    .st-topbar a {{
-      color: #d7d2c7;
-      text-decoration: none;
-      margin-right: 14px;
-      font-size: 0.9rem;
-    }}
-    .st-topbar a:hover {{ color: #fff; text-decoration: underline; }}
-    .st-topbar-right {{ display: flex; flex-wrap: wrap; align-items: center; gap: 8px; }}
-    .st-btn {{
-      padding: 5px 11px;
-      border-radius: 6px;
-      border: 1px solid rgba(255,255,255,0.22);
-      background: rgba(255,255,255,0.08);
-      color: #f8f6f1;
-      font-family: "IBM Plex Mono", monospace;
-      font-size: 0.78rem;
-      cursor: pointer;
-    }}
-    .st-btn:hover {{ background: rgba(255,255,255,0.16); }}
-    .st-btn--light {{
-      border: 1px solid var(--st-line);
-      background: var(--st-surface);
-      color: var(--st-ink);
-    }}
-    .st-btn--light.active {{
-      background: var(--st-ink);
-      color: var(--st-surface);
-      border-color: var(--st-ink);
-    }}
-    .st-band {{
-      background: var(--st-band-bg);
-      color: var(--st-band-ink);
-      padding: 32px 24px 26px;
-    }}
-    .st-wrap {{ max-width: 1200px; margin: 0 auto; }}
-    .st-band-grid {{
-      display: grid;
-      grid-template-columns: 1.7fr 1fr;
-      gap: 24px;
-      align-items: end;
-    }}
-    @media (max-width: 820px) {{ .st-band-grid {{ grid-template-columns: 1fr; }} }}
-    .st-kicker {{
-      font-family: "IBM Plex Sans Condensed", system-ui, sans-serif;
-      text-transform: uppercase;
-      letter-spacing: 0.09em;
-      font-size: 0.8rem;
-      color: #c8c1b4;
-      margin-bottom: 6px;
-    }}
-    .st-band h1 {{
-      font-family: "Fraunces", Georgia, serif;
-      font-size: clamp(1.8rem, 3.2vw, 2.65rem);
-      font-weight: 500;
-      line-height: 1.12;
-      margin: 0 0 10px;
-    }}
-    .st-band h1 em {{ font-style: italic; color: var(--st-gold); }}
-    .st-dek {{ color: #d5cfc3; margin: 0; max-width: 65ch; font-size: 1rem; }}
-    .st-figure {{
-      background: rgba(255,255,255,0.05);
-      border: 1px solid rgba(255,255,255,0.14);
-      border-radius: 10px;
-      padding: 14px 16px;
-    }}
-    .st-squares {{
-      display: grid;
-      grid-template-columns: repeat(8, 1fr);
-      gap: 5px;
-      margin: 8px 0;
-    }}
-    .sd-sq {{ height: 15px; border-radius: 3px; display: block; }}
-    .sd-sq--academia {{ background: #2dd4bf; }}
-    .sd-sq--industrial_lab {{ background: #fbbf24; }}
-    .sd-sq--industry {{ background: #818cf8; }}
-    .st-boundary {{
-      background: var(--st-warn-bg);
-      color: var(--st-warn-ink);
-      border-top: 1px solid #f59e0b;
-      border-bottom: 1px solid var(--st-line);
-      padding: 10px 24px;
-      font-family: "IBM Plex Sans Condensed", system-ui, sans-serif;
-      font-size: 0.92rem;
-    }}
-    .st-tabs {{
-      background: var(--st-surface);
-      border-bottom: 1px solid var(--st-line);
-      padding: 0 24px;
-      overflow-x: auto;
-    }}
-    .st-tabs-inner {{
-      max-width: 1200px;
-      margin: 0 auto;
-      display: flex;
-      gap: 4px;
-    }}
-    .st-tab {{
-      padding: 13px 16px;
-      border: none;
-      border-bottom: 3px solid transparent;
-      background: transparent;
-      color: var(--st-muted);
-      font-family: "IBM Plex Sans Condensed", system-ui, sans-serif;
-      font-size: 0.96rem;
-      font-weight: 600;
-      cursor: pointer;
-      white-space: nowrap;
-    }}
-    .st-tab[aria-selected="true"] {{
-      color: var(--st-ink);
-      border-bottom-color: var(--st-accent);
-    }}
-    main {{ padding: 26px 24px 60px; }}
-    .st-panel {{ display: none; }}
-    .st-panel.active {{ display: block; }}
-    .st-grid {{
-      display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(270px, 1fr));
-      gap: 16px;
-    }}
-    .st-grid-2 {{
-      display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(360px, 1fr));
-      gap: 18px;
-    }}
-    .st-card {{
-      background: var(--st-surface);
-      border: 1px solid var(--st-line);
-      border-radius: 10px;
-      padding: 18px;
-      display: flex;
-      flex-direction: column;
-      gap: 10px;
-    }}
-    .st-card--click {{ cursor: pointer; transition: border-color 0.15s, transform 0.15s; }}
-    .st-card--click:hover {{ border-color: var(--st-accent); transform: translateY(-1px); }}
-    .st-card h3 {{ font-family: "Fraunces", Georgia, serif; font-size: 1.12rem; margin: 0; line-height: 1.25; }}
-    .st-pills {{ display: flex; flex-wrap: wrap; gap: 6px; }}
-    .st-pill {{
-      font-family: "IBM Plex Mono", monospace;
-      font-size: 0.72rem;
-      padding: 2px 8px;
-      border-radius: 999px;
-      background: var(--st-surface-2);
-      color: var(--st-ink);
-      border: 1px solid var(--st-line);
-    }}
-    .st-pill--academia {{ background: #ccfbf1; color: #115e59; border-color: #99f6e4; }}
-    .st-pill--industrial_lab {{ background: #fef3c7; color: #92400e; border-color: #fde68a; }}
-    .st-pill--industry {{ background: #e0e7ff; color: #3730a3; border-color: #c7d2fe; }}
-    .st-meta {{ font-family: "IBM Plex Mono", monospace; font-size: 0.76rem; color: var(--st-muted); }}
-    .st-kill {{
-      font-size: 0.86rem;
-      background: var(--st-kill-bg);
-      color: var(--st-kill-ink);
-      border-left: 3px solid #dc2626;
-      padding: 8px 10px;
-      border-radius: 4px;
-    }}
-    .st-controls {{
-      display: flex;
-      flex-wrap: wrap;
-      gap: 8px;
-      margin-bottom: 16px;
-      font-family: "IBM Plex Sans Condensed", system-ui, sans-serif;
-    }}
-    .st-controls select {{
-      padding: 6px 10px;
-      border-radius: 6px;
-      border: 1px solid var(--st-line);
-      background: var(--st-surface);
-      color: var(--st-ink);
-      font-family: inherit;
-    }}
-    .st-arch {{
-      background: #14161a;
-      color: #e6e2d8;
-      padding: 18px;
-      border-radius: 10px;
-      font-family: "IBM Plex Mono", monospace;
-      font-size: 0.79rem;
-      overflow-x: auto;
-      line-height: 1.45;
-    }}
-    .st-slider-row {{
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: 12px;
-      font-family: "IBM Plex Sans Condensed", system-ui, sans-serif;
-      font-size: 0.92rem;
-    }}
-    .st-slider-row input[type="range"] {{ flex: 1; accent-color: var(--st-accent); }}
-    .st-kpi-strip {{
-      display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(120px, 1fr));
-      gap: 10px;
-    }}
-    .st-kpi {{
-      background: var(--st-surface-2);
-      border: 1px solid var(--st-line);
-      border-radius: 8px;
-      padding: 10px;
-    }}
-    .st-kpi-val {{
-      font-family: "Fraunces", Georgia, serif;
-      font-size: 1.45rem;
-      line-height: 1.1;
-    }}
-    .st-modal-bg {{
-      position: fixed;
-      inset: 0;
-      background: rgba(10, 12, 16, 0.62);
-      display: none;
-      z-index: 100;
-    }}
-    .st-modal-bg.open {{ display: flex; }}
-    .st-drawer-bg {{ justify-content: flex-end; }}
-    .st-drawer {{
-      width: min(640px, 95vw);
-      height: 100%;
-      background: var(--st-bg);
-      color: var(--st-ink);
-      overflow-y: auto;
-      padding: 22px;
-      box-shadow: -10px 0 32px rgba(0,0,0,0.28);
-    }}
-    .st-cmd-bg {{ align-items: flex-start; justify-content: center; padding-top: 10vh; }}
-    .st-cmd {{
-      width: min(640px, 92vw);
-      background: var(--st-surface);
-      color: var(--st-ink);
-      border: 1px solid var(--st-line);
-      border-radius: 12px;
-      overflow: hidden;
-      box-shadow: 0 20px 50px rgba(0,0,0,0.35);
-    }}
-    .st-cmd input {{
-      width: 100%;
-      padding: 14px 16px;
-      border: none;
-      border-bottom: 1px solid var(--st-line);
-      background: transparent;
-      color: var(--st-ink);
-      font-size: 1rem;
-      outline: none;
-    }}
-    .st-cmd-list {{ max-height: 55vh; overflow-y: auto; }}
-    .st-cmd-item {{
-      padding: 10px 16px;
-      border-bottom: 1px solid var(--st-line);
-      cursor: pointer;
-      display: flex;
-      justify-content: space-between;
-      gap: 10px;
-      align-items: center;
-    }}
-    .st-cmd-item:hover, .st-cmd-item.selected {{ background: var(--st-surface-2); }}
-    .st-slide {{
-      background: var(--st-surface);
-      border: 1px solid var(--st-line);
-      border-radius: 12px;
-      padding: 28px 32px;
-      min-height: 360px;
-      display: flex;
-      flex-direction: column;
-      justify-content: space-between;
-    }}
-    @media print {{
-      .st-topbar, .st-tabs, .st-controls, .no-print {{ display: none !important; }}
-      .st-panel {{ display: block !important; page-break-after: always; }}
-    }}
-  </style>
+  {house_head}
 </head>
 <body>
-  <nav class="st-topbar" aria-label="Course Studio Navigation">
-    <div>
+  {defs_svg}
+  <header class="hk-appbar hs-bar">
+    <nav class="hs-nav st-topbar" aria-label="Course Studio Navigation">
       <a href="index.html">← Course Home</a>
       <a href="learn.html">Workbench</a>
       <a href="sources.html">Sources</a>
       {s2s_link}
       {drive_link}
-    </div>
-    <div class="st-topbar-right">
-      <button type="button" class="st-btn" id="open-cmd" aria-label="Open Command Palette">⌘K Search</button>
-      <button type="button" class="st-btn" id="cycle-theme" aria-label="Switch Theme">Theme: Paper</button>
-    </div>
-  </nav>
-
-  <header class="st-band">
-    <div class="st-wrap st-band-grid">
-      <div>
-        <div class="st-kicker">{html.escape(bundle["domain_id"])} · Signal-Desk UI 5-Tab Course OS</div>
-        <h1><em>{html.escape(bundle["platform_name"])}</em> — Papers, Live Labs &amp; Platform Visionary</h1>
-        <p class="st-dek">{html.escape(bundle["platform_sub"])} · {len(papers)} SHA-256 pinned findings · {len(bundle["mml_list"])} validated 5-Rung Why-Ladders · {len(bundle["labs"])} Zero-GPU labs · {len(bundle["products"])} Product North Stars.</p>
-      </div>
-      <div class="st-figure" aria-label="Pinned findings overview">
-        <div style="font-family: Fraunces, Georgia, serif; font-size: 2rem; line-height: 1;">{len(papers)} <span style="font-size: 0.95rem; color: #c8c1b4;">pinned findings</span></div>
-        <div class="st-squares">{squares_html}</div>
-        <div class="st-meta" style="color: #d5cfc3;">■ Acad {lens_counts.get('academia', 0)} · ■ Lab {lens_counts.get('industrial_lab', 0)} · ■ Industry {lens_counts.get('industry', 0)}</div>
-      </div>
-    </div>
+    </nav>
+    <button type="button" class="st-btn st-search" id="open-cmd" aria-label="Open Command Palette">⌘K Search</button>
   </header>
+
+  <section class="hs-open st-open" aria-labelledby="studio-h">
+    <div class="hs-open__text">
+      <p class="hk-kicker"><span>{html.escape(bundle["domain_id"])}</span><span>Signal-Desk UI 5-Tab Course OS</span></p>
+      <h1 id="studio-h"><em>{html.escape(bundle["platform_name"])}</em> — Papers, Live Labs &amp; Platform Visionary</h1>
+      <p class="hs-lede st-dek">{html.escape(bundle["platform_sub"])} · {len(papers)} SHA-256 pinned findings · {len(bundle["mml_list"])} validated 5-Rung Why-Ladders · {len(bundle["labs"])} Zero-GPU labs · {len(bundle["products"])} Product North Stars.</p>
+      <div class="st-figure" aria-label="Pinned findings overview">
+        <div class="st-figure__n">{len(papers)} <span>pinned findings</span></div>
+        <div class="st-squares">{squares_html}</div>
+        <div class="st-meta">■ Acad {lens_counts.get('academia', 0)} · ■ Lab {lens_counts.get('industrial_lab', 0)} · ■ Industry {lens_counts.get('industry', 0)}</div>
+      </div>
+    </div>
+    {studio_fig}
+  </section>
 
   <div class="st-boundary">
     <div class="st-wrap">
@@ -616,18 +280,18 @@ def render_studio_html(bundle: dict) -> str:
 
     <!-- TAB 2: INTERACTIVE ZERO-GPU LABS -->
     <section class="st-panel" id="panel-labs" role="tabpanel">
-      <h2 style="font-family: Fraunces, Georgia, serif; margin-top: 0;">Interactive Zero-GPU Micro-Labs</h2>
+      <h2 style="margin-top: 0;">Interactive Zero-GPU Micro-Labs</h2>
       <p style="color: var(--st-muted); margin-top: 0;">Drag the levers below to test the exact causal mechanisms behind this course's fundamental limits in real time.</p>
       <div class="st-grid-2" id="sim-grid"></div>
-      <h3 style="font-family: Fraunces, Georgia, serif; margin-top: 32px;">Pinned Pure-Python Verification Results (8/8 PASS)</h3>
+      <h3 style="margin-top: 32px;">Pinned Pure-Python Verification Results (8/8 PASS)</h3>
       <div class="st-grid" id="labs-cards"></div>
     </section>
 
     <!-- TAB 3: PLATFORM VISIONARY -->
     <section class="st-panel" id="panel-vision" role="tabpanel">
-      <h2 style="font-family: Fraunces, Georgia, serif; margin-top: 0;">{html.escape(bundle["platform_name"])} — Products A–D North-Star Portfolio</h2>
+      <h2 style="margin-top: 0;">{html.escape(bundle["platform_name"])} — Products A–D North-Star Portfolio</h2>
       <div class="st-grid" id="products-grid"></div>
-      <h3 style="font-family: Fraunces, Georgia, serif; margin-top: 28px;">Shared Kernel &amp; Closed-Loop Architecture</h3>
+      <h3 style="margin-top: 28px;">Shared Kernel &amp; Closed-Loop Architecture</h3>
       <pre class="st-arch" id="arch-box"></pre>
     </section>
 
@@ -635,7 +299,7 @@ def render_studio_html(bundle: dict) -> str:
     <section class="st-panel" id="panel-review" role="tabpanel">
       <div style="display:flex; flex-wrap:wrap; justify-content:space-between; align-items:center; gap:12px; margin-bottom:16px;">
         <div>
-          <h2 style="font-family: Fraunces, Georgia, serif; margin:0;">3-Layer MML Transfer Drills &amp; Meaning Review Queue</h2>
+          <h2 style="margin:0;">3-Layer MML Transfer Drills &amp; Meaning Review Queue</h2>
           <p style="color: var(--st-muted); margin:4px 0 0;">Practice each unfamiliar transfer puzzle, reveal the Strong / Partial / Misconception rubric, and record human Meaning Review decisions locally.</p>
         </div>
         <div style="display:flex; gap:8px;">
@@ -649,7 +313,7 @@ def render_studio_html(bundle: dict) -> str:
     <!-- TAB 5: EXECUTIVE DECK & PODCAST -->
     <section class="st-panel" id="panel-deck" role="tabpanel">
       <div style="display:flex; flex-wrap:wrap; justify-content:space-between; align-items:center; gap:10px; margin-bottom:14px;" class="no-print">
-        <h2 style="font-family: Fraunces, Georgia, serif; margin:0;">6-Slide Executive Visionary Deck</h2>
+        <h2 style="margin:0;">6-Slide Executive Visionary Deck</h2>
         <div style="display:flex; gap:8px;">
           <button type="button" class="st-btn st-btn--light" id="prev-slide">← Prev</button>
           <span class="st-pill" id="slide-counter">Slide 1 / 6</span>
@@ -658,7 +322,7 @@ def render_studio_html(bundle: dict) -> str:
         </div>
       </div>
       <div class="st-slide" id="slide-stage"></div>
-      <h3 style="font-family: Fraunces, Georgia, serif; margin-top: 30px;">NotebookLM Podcast Host Prompts</h3>
+      <h3 style="margin-top: 30px;">NotebookLM Podcast Host Prompts</h3>
       <div class="st-grid" id="podcast-grid"></div>
     </section>
   </main>
@@ -669,7 +333,7 @@ def render_studio_html(bundle: dict) -> str:
       <div style="display:flex; justify-content:space-between; align-items:start; gap:12px; border-bottom:1px solid var(--st-line); padding-bottom:12px; margin-bottom:14px;">
         <div>
           <div class="st-meta" id="drawer-kicker"></div>
-          <h3 id="drawer-title" style="font-family: Fraunces, Georgia, serif; margin:4px 0 0;"></h3>
+          <h3 id="drawer-title" style="margin:4px 0 0;"></h3>
         </div>
         <button type="button" class="st-btn st-btn--light" id="drawer-close">Close ✕</button>
       </div>
@@ -688,28 +352,13 @@ def render_studio_html(bundle: dict) -> str:
   <script id="studio-data" type="application/json">{payload_json}</script>
   <script>
     const STUDIO = JSON.parse(document.getElementById('studio-data').textContent);
-    const STORAGE_THEME = 'sd-studio-theme';
     const STORAGE_REV = 'sd-studio-reviews-' + STUDIO.domain_id;
-    const THEMES = ['paper', 'light', 'dark'];
     let activeLens = 'all';
     let slideIdx = 0;
 
     function esc(s) {{
       return String(s ?? '').replace(/[&<>"']/g, c => ({{'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}}[c]));
     }}
-
-    // Theme Switcher
-    function applyTheme(t) {{
-      const val = THEMES.includes(t) ? t : 'paper';
-      document.documentElement.setAttribute('data-theme', val);
-      document.getElementById('cycle-theme').textContent = 'Theme: ' + val[0].toUpperCase() + val.slice(1);
-      try {{ localStorage.setItem(STORAGE_THEME, val); }} catch (e) {{}}
-    }}
-    applyTheme((() => {{ try {{ return localStorage.getItem(STORAGE_THEME) || 'paper'; }} catch (e) {{ return 'paper'; }} }})());
-    document.getElementById('cycle-theme').addEventListener('click', () => {{
-      const cur = document.documentElement.getAttribute('data-theme') || 'paper';
-      applyTheme(THEMES[(THEMES.indexOf(cur) + 1) % THEMES.length]);
-    }});
 
     // Tabs
     function activateTab(tabName) {{
@@ -862,8 +511,8 @@ def render_studio_html(bundle: dict) -> str:
           const flat = Math.max(5, 92 * Math.exp(-0.066 * n));
           const mapped = Math.max(78, 96 - 0.21 * n);
           document.getElementById('chart-auth').innerHTML = svgBars([
-            {{ label: 'No Authority Map', val: flat, display: flat.toFixed(1) + '%', color: '#dc2626' }},
-            {{ label: 'With Authority Map', val: mapped, display: mapped.toFixed(1) + '%', color: '#0f766e' }},
+            {{ label: 'No Authority Map', val: flat, display: flat.toFixed(1) + '%', color: 'var(--mute)' }},
+            {{ label: 'With Authority Map', val: mapped, display: mapped.toFixed(1) + '%', color: 'var(--ink)' }},
           ], 100);
         }};
         const updCage = () => {{
@@ -874,9 +523,9 @@ def render_studio_html(bundle: dict) -> str:
           const openLoop = Math.pow(1 - f, s) * 100;
           const falseGreen = Math.min(35, (1 - Math.pow(1 - f, s)) * 11.6);
           document.getElementById('chart-cage').innerHTML = svgBars([
-            {{ label: 'Open-Loop True Pass', val: openLoop, display: openLoop.toFixed(1) + '%', color: '#d97706' }},
-            {{ label: 'Immutable Cage True Pass', val: 100, display: '100.0%', color: '#0f766e' }},
-            {{ label: 'Tamperable False-Green', val: falseGreen, display: falseGreen.toFixed(1) + '%', color: '#dc2626' }},
+            {{ label: 'Open-Loop True Pass', val: openLoop, display: openLoop.toFixed(1) + '%', color: 'var(--line-strong)' }},
+            {{ label: 'Immutable Cage True Pass', val: 100, display: '100.0%', color: 'var(--ink)' }},
+            {{ label: 'Tamperable False-Green', val: falseGreen, display: falseGreen.toFixed(1) + '%', color: 'var(--mute)' }},
           ], 100);
         }};
         const updQueue = () => {{
@@ -887,8 +536,8 @@ def render_studio_html(bundle: dict) -> str:
           const rawUtil = 60.6 * pr * (0.82 + 0.5 * fp);
           const sastUtil = 60.6 * (0.55 + 0.28 * pr);
           document.getElementById('chart-queue').innerHTML = svgBars([
-            {{ label: 'Raw AI Scanner Queue', val: rawUtil, display: rawUtil.toFixed(1) + '%', color: rawUtil > 100 ? '#dc2626' : '#d97706' }},
-            {{ label: 'SAST + ExplainGate', val: sastUtil, display: sastUtil.toFixed(1) + '%', color: '#0f766e' }},
+            {{ label: 'Raw AI Scanner Queue', val: rawUtil, display: rawUtil.toFixed(1) + '%', color: rawUtil > 100 ? 'var(--mute)' : 'var(--line-strong)' }},
+            {{ label: 'SAST + ExplainGate', val: sastUtil, display: sastUtil.toFixed(1) + '%', color: 'var(--ink)' }},
           ], Math.max(160, rawUtil));
         }};
         const updCost = () => {{
@@ -899,8 +548,8 @@ def render_studio_html(bundle: dict) -> str:
           const uncached = 22.88 * Math.pow(t / 80, 2);
           const cached = uncached * 0.145 * (1 - 0.48 * fast);
           document.getElementById('chart-cost').innerHTML = svgBars([
-            {{ label: 'Uncached Frontier O(T²)', val: uncached, display: '$' + uncached.toFixed(2), color: '#dc2626' }},
-            {{ label: 'KV-Cached + Tiered', val: cached, display: '$' + cached.toFixed(2), color: '#0f766e' }},
+            {{ label: 'Uncached Frontier O(T²)', val: uncached, display: '$' + uncached.toFixed(2), color: 'var(--mute)' }},
+            {{ label: 'KV-Cached + Tiered', val: cached, display: '$' + cached.toFixed(2), color: 'var(--ink)' }},
           ], Math.max(25, uncached));
         }};
         ['s-files'].forEach(id => document.getElementById(id).addEventListener('input', updAuth));
@@ -939,8 +588,8 @@ def render_studio_html(bundle: dict) -> str:
           const effK = 1 + (k - 1) * (1 - corr);
           const redun = (1 - Math.pow(1 - 0.38, effK)) * 100;
           document.getElementById('chart-passk').innerHTML = svgBars([
-            {{ label: 'Independent Pass@K', val: indep, display: indep.toFixed(1) + '%', color: '#0f766e' }},
-            {{ label: 'Redundant Samples', val: redun, display: redun.toFixed(1) + '%', color: '#d97706' }},
+            {{ label: 'Independent Pass@K', val: indep, display: indep.toFixed(1) + '%', color: 'var(--ink)' }},
+            {{ label: 'Redundant Samples', val: redun, display: redun.toFixed(1) + '%', color: 'var(--line-strong)' }},
           ], 100);
         }};
         const updCliff = () => {{
@@ -950,9 +599,9 @@ def render_studio_html(bundle: dict) -> str:
           const h80 = -Math.log(0.8) / lam;
           const h95 = -Math.log(0.95) / lam;
           document.getElementById('chart-cliff').innerHTML = svgBars([
-            {{ label: '50% Reliability Horizon', val: h50, display: h50.toFixed(1) + ' min', color: '#1d4ed8' }},
-            {{ label: '80% Reliability Horizon', val: h80, display: h80.toFixed(1) + ' min', color: '#d97706' }},
-            {{ label: '95% Reliability Horizon', val: h95, display: h95.toFixed(1) + ' min', color: '#dc2626' }},
+            {{ label: '50% Reliability Horizon', val: h50, display: h50.toFixed(1) + ' min', color: 'var(--quiet)' }},
+            {{ label: '80% Reliability Horizon', val: h80, display: h80.toFixed(1) + ' min', color: 'var(--line-strong)' }},
+            {{ label: '95% Reliability Horizon', val: h95, display: h95.toFixed(1) + ' min', color: 'var(--mute)' }},
           ], 120);
         }};
         const updWatt = () => {{
@@ -961,8 +610,8 @@ def render_studio_html(bundle: dict) -> str:
           const watts = loc * 35 + (1 - loc) * 450;
           const mult = (450 / watts) * (0.94 + 0.06 * (1 - loc));
           document.getElementById('chart-watt').innerHTML = svgBars([
-            {{ label: 'Avg Power (Watts)', val: watts, display: watts.toFixed(0) + ' W', color: '#d97706' }},
-            {{ label: 'Intel/Watt Gain (x100)', val: mult * 100, display: mult.toFixed(2) + 'x', color: '#0f766e' }},
+            {{ label: 'Avg Power (Watts)', val: watts, display: watts.toFixed(0) + ' W', color: 'var(--line-strong)' }},
+            {{ label: 'Intel/Watt Gain (x100)', val: mult * 100, display: mult.toFixed(2) + 'x', color: 'var(--ink)' }},
           ], 500);
         }};
         ['c-k', 'c-corr'].forEach(id => document.getElementById(id).addEventListener('input', updPassK));
@@ -992,8 +641,8 @@ def render_studio_html(bundle: dict) -> str:
           document.getElementById('rlv-sw').textContent = k;
           const remErr = Math.pow(g, k) * 100;
           document.getElementById('chart-bellman').innerHTML = svgBars([
-            {{ label: 'Remaining Error γ^k', val: remErr, display: remErr.toFixed(2) + '%', color: '#dc2626' }},
-            {{ label: 'Converged Signal', val: 100 - remErr, display: (100 - remErr).toFixed(2) + '%', color: '#0f766e' }},
+            {{ label: 'Remaining Error γ^k', val: remErr, display: remErr.toFixed(2) + '%', color: 'var(--mute)' }},
+            {{ label: 'Converged Signal', val: 100 - remErr, display: (100 - remErr).toFixed(2) + '%', color: 'var(--ink)' }},
           ], 100);
         }};
         const updKL = () => {{
@@ -1002,8 +651,8 @@ def render_studio_html(bundle: dict) -> str:
           const proxy = Math.min(98, 95 * Math.exp(-0.55 * b) + 38 * (1 - Math.exp(-0.55 * b)));
           const heldOut = 15.9 + 46 * (1 - Math.exp(-3.4 * b)) * Math.exp(-0.22 * b);
           document.getElementById('chart-kl').innerHTML = svgBars([
-            {{ label: 'Proxy Reward Score', val: proxy, display: proxy.toFixed(1) + '%', color: '#d97706' }},
-            {{ label: 'True Held-Out Quality', val: heldOut, display: heldOut.toFixed(1) + '%', color: '#0f766e' }},
+            {{ label: 'Proxy Reward Score', val: proxy, display: proxy.toFixed(1) + '%', color: 'var(--line-strong)' }},
+            {{ label: 'True Held-Out Quality', val: heldOut, display: heldOut.toFixed(1) + '%', color: 'var(--ink)' }},
           ], 100);
         }};
         ['rl-g', 'rl-sw'].forEach(id => document.getElementById(id).addEventListener('input', updBell));
@@ -1030,8 +679,8 @@ def render_studio_html(bundle: dict) -> str:
           const markup = (1 / (n + 1)) * 100;
           const deltaStar = ((n + 1) * (n + 1)) / ((n + 1) * (n + 1) + 4 * n) * 100;
           document.getElementById('chart-cournot').innerHTML = svgBars([
-            {{ label: 'Cournot Markup (1/(n+1))', val: markup, display: markup.toFixed(1) + '%', color: '#1d4ed8' }},
-            {{ label: 'Min Cartel Patience δ*', val: deltaStar, display: (deltaStar / 100).toFixed(3), color: '#dc2626' }},
+            {{ label: 'Cournot Markup (1/(n+1))', val: markup, display: markup.toFixed(1) + '%', color: 'var(--quiet)' }},
+            {{ label: 'Min Cartel Patience δ*', val: deltaStar, display: (deltaStar / 100).toFixed(3), color: 'var(--mute)' }},
           ], 100);
         }};
         const updRub = () => {{
@@ -1040,8 +689,8 @@ def render_studio_html(bundle: dict) -> str:
           const p1 = (1 / (1 + d)) * 100;
           const p2 = 100 - p1;
           document.getElementById('chart-rub').innerHTML = svgBars([
-            {{ label: 'Proposer Share 1/(1+δ)', val: p1, display: p1.toFixed(1) + '%', color: '#0f766e' }},
-            {{ label: 'Responder Share δ/(1+δ)', val: p2, display: p2.toFixed(1) + '%', color: '#d97706' }},
+            {{ label: 'Proposer Share 1/(1+δ)', val: p1, display: p1.toFixed(1) + '%', color: 'var(--ink)' }},
+            {{ label: 'Responder Share δ/(1+δ)', val: p2, display: p2.toFixed(1) + '%', color: 'var(--line-strong)' }},
           ], 100);
         }};
         document.getElementById('gt-n').addEventListener('input', updCournot);
@@ -1066,8 +715,8 @@ def render_studio_html(bundle: dict) -> str:
           const n = +document.getElementById('gdl-n').value;
           document.getElementById('gdlv-n').textContent = n;
           document.getElementById('chart-gdl-w').innerHTML = svgBars([
-            {{ label: 'Unconstrained Linear (N²)', val: n * n, display: (n * n) + ' weights', color: '#dc2626' }},
-            {{ label: '3x3 Equivariant Conv', val: 9, display: '9 weights', color: '#0f766e' }},
+            {{ label: 'Unconstrained Linear (N²)', val: n * n, display: (n * n) + ' weights', color: 'var(--mute)' }},
+            {{ label: '3x3 Equivariant Conv', val: 9, display: '9 weights', color: 'var(--ink)' }},
           ], Math.max(100, n * n));
         }};
         const updGdlV = () => {{
@@ -1076,8 +725,8 @@ def render_studio_html(bundle: dict) -> str:
           const tree = 3 * (Math.pow(2, r) - 1) + 1;
           const gridN = 2 * r * (r + 1) + 1;
           document.getElementById('chart-gdl-v').innerHTML = svgBars([
-            {{ label: 'Tree Volume (exponential)', val: tree, display: tree + ' nodes', color: '#dc2626' }},
-            {{ label: '2D Grid Volume (quadratic)', val: gridN, display: gridN + ' nodes', color: '#0f766e' }},
+            {{ label: 'Tree Volume (exponential)', val: tree, display: tree + ' nodes', color: 'var(--mute)' }},
+            {{ label: '2D Grid Volume (quadratic)', val: gridN, display: gridN + ' nodes', color: 'var(--ink)' }},
           ], Math.max(50, tree));
         }};
         document.getElementById('gdl-n').addEventListener('input', updGdlW);
@@ -1104,9 +753,9 @@ def render_studio_html(bundle: dict) -> str:
           const dt = 1 / s;
           const dw = 0.5 / dt;
           document.getElementById('chart-ph').innerHTML = svgBars([
-            {{ label: 'Time Spread Δt', val: dt * 100, display: dt.toFixed(3), color: '#1d4ed8' }},
-            {{ label: 'Frequency Spread Δω', val: dw * 20, display: dw.toFixed(3), color: '#d97706' }},
-            {{ label: 'Uncertainty Product Δt·Δω', val: 50, display: (dt * dw).toFixed(4) + ' (>=0.5)', color: '#0f766e' }},
+            {{ label: 'Time Spread Δt', val: dt * 100, display: dt.toFixed(3), color: 'var(--quiet)' }},
+            {{ label: 'Frequency Spread Δω', val: dw * 20, display: dw.toFixed(3), color: 'var(--line-strong)' }},
+            {{ label: 'Uncertainty Product Δt·Δω', val: 50, display: (dt * dw).toFixed(4) + ' (>=0.5)', color: 'var(--ink)' }},
           ], 100);
         }};
         const updPhN = () => {{
@@ -1115,8 +764,8 @@ def render_studio_html(bundle: dict) -> str:
           const fd = n * n * 40;
           const weak = n * 0.082;
           document.getElementById('chart-ph-n').innerHTML = svgBars([
-            {{ label: 'Finite-Diff Error', val: fd, display: fd.toFixed(1) + '%', color: '#dc2626' }},
-            {{ label: 'Weak-Form Integral Error', val: weak, display: weak.toFixed(2) + '%', color: '#0f766e' }},
+            {{ label: 'Finite-Diff Error', val: fd, display: fd.toFixed(1) + '%', color: 'var(--mute)' }},
+            {{ label: 'Weak-Form Integral Error', val: weak, display: weak.toFixed(2) + '%', color: 'var(--ink)' }},
           ], Math.max(100, fd));
         }};
         document.getElementById('ph-w').addEventListener('input', updPh);
@@ -1204,12 +853,12 @@ def render_studio_html(bundle: dict) -> str:
 
     // Tab 5: 6-Slide Executive Deck & Podcast Studio
     const SLIDES = [
-      () => `<div><div class="st-meta">SLIDE 1 / 6 · EXECUTIVE THESIS</div><h2 style="font-family:Fraunces,Georgia,serif; font-size:2rem;">${{esc(STUDIO.platform_name)}}</h2><p style="font-size:1.1rem;">${{esc(STUDIO.platform_sub)}}</p><p>${{STUDIO.ledger.papers.length}} SHA-256 pinned findings · ${{STUDIO.mml_list.length}} validated 5-Rung Why-Ladders · ${{STUDIO.labs.length}} passing Zero-GPU labs · ${{STUDIO.products.length}} interlocking Product North Stars.</p></div>`,
-      () => `<div><div class="st-meta">SLIDE 2 / 6 · EVIDENCE LEDGER</div><h2 style="font-family:Fraunces,Georgia,serif;">Pinned Primary Signals</h2><ul>${{(STUDIO.ledger.papers || []).slice(0, 6).map(p => `<li><strong>${{esc(p.title)}}</strong> — ${{esc(p.measured_delta)}}</li>`).join('')}}</ul></div>`,
-      () => `<div><div class="st-meta">SLIDE 3 / 6 · DETERMINISTIC PROOF</div><h2 style="font-family:Fraunces,Georgia,serif;">Zero-GPU Verification Labs (8/8 PASS)</h2><ul>${{STUDIO.labs.slice(0, 6).map(l => `<li><code>${{esc(l.lab_id)}}</code> (${{esc(l.fundamental_limit)}}): ${{esc(l.takeaway)}}</li>`).join('')}}</ul></div>`,
-      () => `<div><div class="st-meta">SLIDE 4 / 6 · PRODUCT PORTFOLIO</div><h2 style="font-family:Fraunces,Georgia,serif;">Four Interlocking Products (A–D)</h2><div class="st-grid-2">${{STUDIO.products.map(p => `<div><strong>${{esc(p.code)}} · ${{esc(p.name)}}</strong><div class="st-meta">${{esc(p.limits)}}</div><p style="margin:4px 0;">${{esc(p.north_star)}}</p></div>`).join('')}}</div></div>`,
-      () => `<div><div class="st-meta">SLIDE 5 / 6 · SHARED KERNEL</div><h2 style="font-family:Fraunces,Georgia,serif;">Closed-Loop Architecture</h2><pre class="st-arch" style="margin:0;">${{esc(STUDIO.arch_diagram)}}</pre></div>`,
-      () => `<div><div class="st-meta">SLIDE 6 / 6 · DISCIPLINE &amp; FALSIFIERS</div><h2 style="font-family:Fraunces,Georgia,serif;">Explicit Kill Criteria</h2><ul>${{STUDIO.products.map(p => `<li><strong>${{esc(p.name)}}:</strong> ${{esc(p.kill_criteria)}}</li>`).join('')}}</ul></div>`,
+      () => `<div><div class="st-meta">SLIDE 1 / 6 · EXECUTIVE THESIS</div><h2 style="font-size:2rem;">${{esc(STUDIO.platform_name)}}</h2><p style="font-size:1.1rem;">${{esc(STUDIO.platform_sub)}}</p><p>${{STUDIO.ledger.papers.length}} SHA-256 pinned findings · ${{STUDIO.mml_list.length}} validated 5-Rung Why-Ladders · ${{STUDIO.labs.length}} passing Zero-GPU labs · ${{STUDIO.products.length}} interlocking Product North Stars.</p></div>`,
+      () => `<div><div class="st-meta">SLIDE 2 / 6 · EVIDENCE LEDGER</div><h2>Pinned Primary Signals</h2><ul>${{(STUDIO.ledger.papers || []).slice(0, 6).map(p => `<li><strong>${{esc(p.title)}}</strong> — ${{esc(p.measured_delta)}}</li>`).join('')}}</ul></div>`,
+      () => `<div><div class="st-meta">SLIDE 3 / 6 · DETERMINISTIC PROOF</div><h2>Zero-GPU Verification Labs (8/8 PASS)</h2><ul>${{STUDIO.labs.slice(0, 6).map(l => `<li><code>${{esc(l.lab_id)}}</code> (${{esc(l.fundamental_limit)}}): ${{esc(l.takeaway)}}</li>`).join('')}}</ul></div>`,
+      () => `<div><div class="st-meta">SLIDE 4 / 6 · PRODUCT PORTFOLIO</div><h2>Four Interlocking Products (A–D)</h2><div class="st-grid-2">${{STUDIO.products.map(p => `<div><strong>${{esc(p.code)}} · ${{esc(p.name)}}</strong><div class="st-meta">${{esc(p.limits)}}</div><p style="margin:4px 0;">${{esc(p.north_star)}}</p></div>`).join('')}}</div></div>`,
+      () => `<div><div class="st-meta">SLIDE 5 / 6 · SHARED KERNEL</div><h2>Closed-Loop Architecture</h2><pre class="st-arch" style="margin:0;">${{esc(STUDIO.arch_diagram)}}</pre></div>`,
+      () => `<div><div class="st-meta">SLIDE 6 / 6 · DISCIPLINE &amp; FALSIFIERS</div><h2>Explicit Kill Criteria</h2><ul>${{STUDIO.products.map(p => `<li><strong>${{esc(p.name)}}:</strong> ${{esc(p.kill_criteria)}}</li>`).join('')}}</ul></div>`,
     ];
     function renderSlide() {{
       document.getElementById('slide-stage').innerHTML = SLIDES[slideIdx]() + `<div class="st-meta">review_status: draft_awaiting_meaning_review · claims_allowed: false · ${{esc(STUDIO.domain_id)}}</div>`;
@@ -1298,6 +947,7 @@ def main() -> int:
     site_dir.mkdir(parents=True, exist_ok=True)
     studio_path = site_dir / "studio.html"
     studio_path.write_text(html_out, encoding="utf-8")
+    house_pages.copy_house_assets(site_dir)
     if args.replace_vision:
         (site_dir / "vision.html").write_text(html_out, encoding="utf-8")
     print(

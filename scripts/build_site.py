@@ -17,7 +17,9 @@ from whitepapers_decks_views import (
     build_whitepaper_detail,
     build_whitepapers_index,
 )
+from house_figures import atlas_system_figure, chart_figure, drawing_defs, kit_head, limit_chart
 from iso25d_illustrations import (
+    PALETTES,
     render_limit_25d,
     render_pillar_25d,
     svg_limit_distribution_chart,
@@ -25,6 +27,8 @@ from iso25d_illustrations import (
 from signal_cli import compute_trend_status
 
 ROOT = Path(__file__).resolve().parents[1]
+# The chart's own row names ("Information Wall", ...), as the earlier chart printed them.
+LIMIT_WALL_LABELS = {k: v["label"] for k, v in PALETTES.items()}
 SITE = ROOT / "site"
 TRENDS_DIR = ROOT / "analysis" / "trends"
 BETS_DIR = ROOT / "analysis" / "bets"
@@ -62,135 +66,116 @@ LIMIT_LABELS = {
 }
 
 STYLE_CSS = """\
-:root {
-  --espresso: #2c221e;
-  --espresso-deep: #1f1714;
-  --cream: #faf6f0;
-  --paper: #ffffff;
-  --sand: #efe7dc;
-  --border: #ddd2c3;
-  --ink: #261e1a;
-  --muted: #66584f;
-  --accent: #a64b2a;
-  --accent-soft: #f6e7df;
-  --teal: #1f5f5b;
-  --teal-soft: #e3f0ef;
-  --amber: #8a5a00;
-  --amber-soft: #fbf0d9;
-}
+/* style.css: layout for every atlas page, drawn in the house style. Colours, type and sizes are house-kit tokens,
+   loaded by signal-desk-theme.css (which imports site/house-kit/tokens.css). No raw colours, no green, text >= 14px. */
 * { box-sizing: border-box; }
+html { -webkit-text-size-adjust: 100%; }
 body {
   margin: 0;
-  background: var(--cream);
+  background: var(--paper);
   color: var(--ink);
-  font-family: Georgia, "Iowan Old Style", "Times New Roman", serif;
-  line-height: 1.6;
+  font: 400 var(--t-read)/1.6 var(--font-read);
+  overflow-x: clip;
 }
-a { color: var(--accent); text-decoration: none; }
-a:hover { text-decoration: underline; }
+a { color: var(--ink); text-decoration: underline; text-decoration-thickness: 1px; text-underline-offset: .18em; }
+a:hover { text-decoration-thickness: 2px; }
 .topbar {
-  background: var(--espresso-deep);
-  color: var(--cream);
-  border-bottom: 1px solid rgba(255,255,255,0.12);
-  padding: 0.85rem 1.4rem;
+  background: var(--bar);
+  color: var(--on-bar);
+  border-bottom: 1px solid var(--bar-line);
+  min-height: var(--bar-h);
+  padding: 0 var(--s3);
   display: flex;
-  flex-wrap: wrap;
   align-items: center;
-  justify-content: space-between;
-  gap: 0.8rem;
-  font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+  gap: var(--s2);
+  font-family: var(--font-ui);
 }
-.brand { font-weight: 700; letter-spacing: 0.04em; text-transform: uppercase; font-size: 0.85rem; color: var(--cream); }
-.nav { display: flex; flex-wrap: wrap; gap: 0.9rem; font-size: 0.78rem; text-transform: uppercase; letter-spacing: 0.04em; }
-.nav a { color: #e8ddd0; }
-.nav a.active { color: #fff; font-weight: 700; border-bottom: 2px solid var(--accent); padding-bottom: 2px; }
-.hero { background: var(--espresso); color: var(--cream); padding: 2.5rem 1.5rem 2.1rem; }
+.brand { display: inline-flex; align-items: center; min-height: var(--hit); font: italic 400 var(--t-lede)/1 var(--font-display); color: var(--on-bar); text-decoration: none; white-space: nowrap; }
+.nav { display: flex; align-items: stretch; flex: 1; min-width: 0; align-self: stretch; overflow-x: auto; scrollbar-width: thin; scrollbar-color: var(--bar-line) transparent; }
+.nav a { display: inline-flex; align-items: center; min-height: var(--bar-h); padding: 0 var(--s15); font: 400 var(--t-body)/1 var(--font-ui); color: var(--on-bar-mute); white-space: nowrap; text-decoration: none; box-shadow: inset 0 -2px 0 transparent; }
+.nav a:hover { color: var(--on-bar); }
+.nav a.active { color: var(--on-bar); box-shadow: inset 0 -2px 0 var(--on-bar); }
+.topbar :focus-visible { outline: 2px solid var(--on-bar); outline-offset: -2px; }
+@media (max-width: 760px) {
+  .topbar { flex-wrap: wrap; gap: 0 var(--s15); padding: 0 var(--gutter); }
+  .nav { flex-basis: 100%; order: 3; margin: 0 calc(-1 * var(--gutter)); padding: 0 var(--s1); }
+  .nav a { min-height: var(--hit); }
+}
+.hero { background: var(--paper); color: var(--ink); padding: var(--s5) var(--s4) var(--s4); border-bottom: 1px solid var(--line); }
 .hero-inner, .wrap { max-width: 1160px; margin: 0 auto; }
-.eyebrow {
-  font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
-  font-size: 0.73rem;
-  text-transform: uppercase;
-  letter-spacing: 0.08em;
-  color: #d6b89c;
-  margin: 0 0 0.45rem;
-}
-.card .eyebrow, .panel .eyebrow { color: var(--muted); }
-h1 { font-size: clamp(1.8rem, 3.2vw, 2.6rem); line-height: 1.18; margin: 0 0 0.8rem; font-weight: 600; }
-h2 { font-size: 1.4rem; margin: 1.8rem 0 0.6rem; color: var(--espresso); }
-h3 { font-size: 1.1rem; margin: 0.6rem 0 0.4rem; color: var(--espresso); }
-.lede { max-width: 74ch; color: #e8ddd0; font-size: 1.02rem; margin: 0 0 1.2rem; }
-.stats { display: grid; grid-template-columns: repeat(auto-fit, minmax(150px, 1fr)); gap: 0.75rem; margin-top: 1.2rem; }
-.stat {
-  background: rgba(255,255,255,0.07);
-  border: 1px solid rgba(255,255,255,0.14);
-  border-radius: 6px;
-  padding: 0.8rem 0.95rem;
-  font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
-}
-.stat strong { display: block; font-size: 1.38rem; color: #fff; }
-.stat span { font-size: 0.78rem; color: #d6c8bc; }
-main.wrap { padding: 1.8rem 1.5rem 3.5rem; }
-.banner {
-  background: var(--amber-soft);
-  border-left: 4px solid var(--amber);
-  padding: 0.85rem 1rem;
-  border-radius: 4px;
-  margin: 0 0 1.4rem;
-  font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
-  font-size: 0.86rem;
-}
-.filters { display: flex; flex-wrap: wrap; gap: 0.45rem; margin: 0 0 1.4rem; font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif; }
+.eyebrow { font: 500 var(--t-label)/1.4 var(--font-mono); text-transform: uppercase; letter-spacing: var(--track-kicker); color: var(--mute); margin: 0 0 var(--s1); }
+.card .eyebrow, .panel .eyebrow { color: var(--mute); }
+h1 { font: 400 var(--t-board)/1.1 var(--font-display); letter-spacing: -0.015em; margin: 0 0 var(--s2); text-wrap: balance; overflow-wrap: anywhere; }
+h2 { font: 400 var(--t-h2)/1.2 var(--font-display); margin: var(--s4) 0 var(--s15); color: var(--ink); text-wrap: balance; }
+h3 { font: 600 var(--t-h3)/1.25 var(--font-display); margin: var(--s15) 0 var(--s1); color: var(--ink); }
+.lede { max-width: 66ch; color: var(--mute); font-size: var(--t-read); margin: 0 0 var(--s3); }
+.stats { display: grid; grid-template-columns: repeat(auto-fit, minmax(170px, 1fr)); gap: 0; margin-top: var(--s3); background: var(--card); border: 1px solid var(--line); border-radius: 10px; overflow: hidden; }
+.stat { padding: var(--s2) var(--s3); border-left: 1px solid var(--line); font-family: var(--font-ui); min-width: 0; }
+.stat:first-child { border-left: 0; }
+.stat strong { display: block; font: 400 var(--t-panel)/1.15 var(--font-display); color: var(--ink); font-variant-numeric: lining-nums tabular-nums; }
+.stat span { font: 500 var(--t-label)/1.35 var(--font-ui); color: var(--mute); }
+@media (max-width: 600px) { .hero { padding: var(--s4) var(--gutter) var(--s3); } .stat { border-left: 0; border-top: 1px solid var(--line); } .stat:first-child { border-top: 0; } }
+main.wrap { padding: var(--s4) var(--s4) var(--s6); }
+@media (max-width: 600px) { main.wrap { padding: var(--s3) var(--gutter) var(--s5); } }
+.banner { background: var(--sand); border: 1px dashed var(--mute); padding: var(--s15) var(--s2); border-radius: var(--r); margin: 0 0 var(--s3); font: 400 var(--t-body)/1.5 var(--font-ui); }
+.filters { display: flex; flex-wrap: wrap; gap: var(--s1); margin: 0 0 var(--s3); font-family: var(--font-ui); }
 .pill, button.btn {
-  background: var(--paper);
-  border: 1px solid var(--border);
+  display: inline-flex; align-items: center; justify-content: center;
+  min-height: var(--hit); min-width: var(--hit);
+  background: var(--card);
+  border: 1px solid var(--mute);
   color: var(--ink);
-  padding: 0.38rem 0.8rem;
+  padding: 0 var(--s2);
   border-radius: 999px;
-  font-size: 0.8rem;
+  font: 500 var(--t-label)/1.2 var(--font-ui);
+  text-decoration: none;
   cursor: pointer;
-  font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
 }
-.pill.active, button.btn.primary { background: var(--espresso); color: var(--cream); border-color: var(--espresso); }
-button.btn { border-radius: 6px; }
-.grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(310px, 1fr)); gap: 1rem; }
-.card, .panel { background: var(--paper); border: 1px solid var(--border); border-radius: 8px; padding: 1.1rem 1.2rem; }
-.panel { margin-bottom: 1.2rem; }
-.chips { display: flex; flex-wrap: wrap; gap: 0.4rem; margin: 0.55rem 0 0; font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif; }
-.chip { display: inline-block; font-size: 0.74rem; padding: 0.2rem 0.55rem; border-radius: 4px; background: var(--sand); color: var(--ink); }
-.chip.limit { background: var(--teal-soft); color: var(--teal); font-weight: 600; }
-.chip.maturity { background: var(--accent-soft); color: var(--accent); font-weight: 600; }
-.bet-bench { margin: 0.9rem 0; padding: 0.85rem 1rem; background: #fbf8f3; border: 1px solid var(--border); border-left: 4px solid var(--teal); border-radius: 6px; }
-.bet-bench.verdict-card-WATCH { border-left-color: var(--amber); }
-.bet-bench.verdict-card-KILL { border-left-color: var(--accent); }
-.bet-bench-head { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 0.5rem; margin-bottom: 0.45rem; font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif; font-size: 0.82rem; }
-.verdict-badge { display: inline-block; padding: 0.16rem 0.55rem; border-radius: 4px; font-weight: 700; font-size: 0.74rem; letter-spacing: 0.04em; text-transform: uppercase; font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif; }
-.verdict-PROCEED { background: var(--teal-soft); color: var(--teal); }
-.verdict-WATCH { background: var(--amber-soft); color: var(--amber); }
-.verdict-KILL { background: var(--accent-soft); color: var(--accent); }
-.bet-bench svg { width: 100%; max-width: 640px; height: auto; display: block; margin-top: 0.55rem; }
-.chip.warn { background: var(--amber-soft); color: var(--amber); font-weight: 600; }
-.lens-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(250px, 1fr)); gap: 0.85rem; margin: 0.9rem 0; }
-.lens { background: var(--cream); border: 1px solid var(--border); border-radius: 6px; padding: 0.85rem 1rem; }
+.pill.active, button.btn.primary { background: var(--espresso); color: var(--on-dark); border-color: var(--espresso); }
+button.btn { border-radius: var(--r); }
+.grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 310px), 1fr)); gap: var(--s2); }
+.card, .panel { background: var(--card); border: 1px solid var(--line); border-radius: 10px; padding: var(--s3); min-width: 0; }
+.panel { margin-bottom: var(--s3); }
+@media (max-width: 600px) { .card, .panel { padding: var(--s2); } }
+.chips { display: flex; flex-wrap: wrap; gap: var(--s1); margin: var(--s15) 0 0; font-family: var(--font-ui); }
+.chip { display: inline-flex; align-items: center; min-height: 28px; font: 500 var(--t-label)/1.2 var(--font-ui); padding: var(--s0) var(--s15); border-radius: 4px; background: var(--sand); color: var(--ink); border: 1px solid var(--line); }
+a.chip { min-height: var(--hit); text-decoration: underline; }
+.chip.limit { background: var(--card); color: var(--ink); border-color: var(--ink); }
+.chip.maturity { background: var(--sand); color: var(--ink); border-style: dashed; border-color: var(--mute); }
+.bet-bench { margin: var(--s2) 0; padding: var(--s2) var(--s3); background: var(--card); border: 1px solid var(--line); border-top: 4px solid var(--ink); border-radius: var(--r); }
+.bet-bench.verdict-card-WATCH { border-top-style: dashed; }
+.bet-bench.verdict-card-KILL { border-top-style: double; }
+.bet-bench-head { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: var(--s1); margin-bottom: var(--s1); font: 400 var(--t-label)/1.4 var(--font-ui); }
+.verdict-badge { display: inline-block; padding: 2px var(--s1); border-radius: 4px; font: 600 var(--t-label)/1.3 var(--font-mono); letter-spacing: .06em; text-transform: uppercase; border: 1.25px solid var(--ink); }
+.verdict-PROCEED { background: var(--card); color: var(--ink); }
+.verdict-WATCH { background: var(--sand); color: var(--ink); border-style: dashed; }
+.verdict-KILL { background: var(--sand); color: var(--ink); border-style: double; border-width: 3px; }
+.bet-bench svg { width: 100%; max-width: 640px; height: auto; display: block; margin-top: var(--s1); }
+.chip.warn { background: var(--sand); color: var(--ink); border-style: dashed; border-color: var(--mute); }
+.lens-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 250px), 1fr)); gap: var(--s2); margin: var(--s2) 0; }
+.lens { background: var(--paper); border: 1px solid var(--line); border-radius: var(--r); padding: var(--s2); }
 .table-wrap { overflow-x: auto; }
-table { width: 100%; border-collapse: collapse; background: var(--paper); border: 1px solid var(--border); font-size: 0.88rem; }
-th, td { border-bottom: 1px solid var(--border); padding: 0.7rem 0.75rem; text-align: left; vertical-align: top; }
-th { background: var(--sand); font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif; font-size: 0.76rem; text-transform: uppercase; letter-spacing: 0.05em; }
-code, pre { font-family: ui-monospace, SFMono-Regular, Menlo, monospace; font-size: 0.83em; background: var(--sand); border-radius: 3px; }
-code { padding: 0.1rem 0.3rem; }
-pre { padding: 0.75rem 0.9rem; overflow-x: auto; }
+table { width: 100%; border-collapse: collapse; background: var(--card); border: 1px solid var(--line); font: 400 var(--t-body)/1.45 var(--font-ui); }
+th, td { border-bottom: 1px solid var(--line); padding: var(--s15); text-align: left; vertical-align: top; }
+th { background: var(--sand); font: 500 var(--t-label)/1.3 var(--font-mono); text-transform: uppercase; letter-spacing: .06em; }
+code, pre { font-family: var(--font-mono); font-size: max(.86em, 14px); background: var(--sand); border-radius: 3px; }
+code { padding: 1px 4px; overflow-wrap: anywhere; }
+pre { padding: var(--s15) var(--s2); overflow-x: auto; }
 textarea, select, input[type="text"] {
-  font-family: inherit;
-  font-size: 0.9rem;
-  padding: 0.45rem 0.6rem;
-  border: 1px solid var(--border);
-  border-radius: 6px;
-  background: var(--paper);
+  font: 400 var(--t-body)/1.4 var(--font-ui);
+  min-height: var(--hit);
+  padding: var(--s1) var(--s15);
+  border: 1px solid var(--mute);
+  border-radius: var(--r);
+  background: var(--card);
   color: var(--ink);
+  max-width: 100%;
 }
 textarea { width: 100%; min-height: 76px; }
-.lab-readout { font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif; font-size: 0.86rem; background: var(--sand); padding: 0.65rem 0.85rem; border-radius: 6px; margin-top: 0.7rem; }
-footer { border-top: 1px solid var(--border); padding: 1.4rem; text-align: center; color: var(--muted); font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif; font-size: 0.8rem; }
+.lab-readout { font: 400 var(--t-body)/1.5 var(--font-ui); background: var(--sand); padding: var(--s15) var(--s2); border-radius: var(--r); margin-top: var(--s15); }
+footer { border-top: 1px solid var(--line); padding: var(--s3); text-align: center; color: var(--mute); font: 400 var(--t-label)/1.5 var(--font-ui); }
 .hidden { display: none !important; }
+small { font-size: max(.85em, 14px); }
 """
 
 
@@ -198,7 +183,7 @@ def esc(val: str) -> str:
     return html.escape(str(val), quote=True)
 
 
-def shell(title: str, active: str, hero_html: str, main_html: str, depth: int = 0, extra_js: str = "") -> str:
+def shell(title: str, active: str, hero_html: str, main_html: str, depth: int = 0, extra_js: str = "", extra_head: str = "", open_html: str = "") -> str:
     prefix = "../" * depth
     nav_items = [
         ("index", f"{prefix}index.html", "Themes"),
@@ -225,6 +210,9 @@ def shell(title: str, active: str, hero_html: str, main_html: str, depth: int = 
         for key, href, label in nav_items
     )
     js_line = f'\n  <script src="{prefix}{extra_js}"></script>' if extra_js else ""
+    head_line = f"\n  {extra_head}" if extra_head else ""
+    # A page may replace the dark-free hero with a house-style opening (kicker, headline, signature drawing).
+    opening = open_html or f'<section class="hero"><div class="hero-inner">{hero_html}</div></section>'
     return f"""<!doctype html>
 <html lang="en">
 <head>
@@ -233,14 +221,14 @@ def shell(title: str, active: str, hero_html: str, main_html: str, depth: int = 
   <title>{esc(title)} · Frontier Signal Desk v2</title>
   <link rel="stylesheet" href="{prefix}style.css" />
   <link rel="stylesheet" href="{prefix}signal-desk-theme.css" />
-  <script defer src="{prefix}cmd-palette.js"></script>
+  <script defer src="{prefix}cmd-palette.js"></script>{head_line}
 </head>
 <body>
   <header class="topbar">
     <a class="brand" href="{prefix}index.html">Frontier Signal Desk v2</a>
     <nav class="nav">{nav_html}</nav>
   </header>
-  <section class="hero"><div class="hero-inner">{hero_html}</div></section>
+  {opening}
   <main class="wrap">{main_html}</main>
   <footer>Frontier Signal Desk v2 · 3-Lens Triangulation + 5-Rung Why-Ladder + 3-Layer MML + Zero-GPU Labs · Drafts await human Meaning Review.</footer>{js_line}
 </body>
@@ -249,15 +237,24 @@ def shell(title: str, active: str, hero_html: str, main_html: str, depth: int = 
 
 
 def build_index(taxonomy: dict, trends: dict[str, dict], graph: dict, bets: list[dict], signals: list[dict]) -> str:
-    hero = f"""<p class="eyebrow">Academia · Industrial Labs · Industry · {graph['repo_count']} First-Principles Courses</p>
-<h1>Frontier Signal Desk v2: Themes, Subthemes &amp; Decision Engine</h1>
-<p class="lede">Every major AI, world-model, market, control, and physics trend triangulated across academia, industrial labs, and industry deployment—backed by interactive Zero-GPU micro-labs, a recall-first Meaning-Review workbench, a live falsification watchlist, and white-space collision bets.</p>
-<div class="stats">
-  <div class="stat"><strong>{len(taxonomy['themes'])} / {len(trends)}</strong><span>Themes &amp; 3-lens trends</span></div>
-  <div class="stat"><strong>{graph['repo_count']} / {graph['total_packets']}</strong><span>Course repos &amp; packets</span></div>
-  <div class="stat"><strong>{len(LAB_META)}</strong><span>Zero-GPU interactive labs</span></div>
-  <div class="stat"><strong>{len(bets)}</strong><span>Collision bet memos</span></div>
-  <div class="stat"><strong>{len(signals)}</strong><span>Pinned ledger signals</span></div>
+    hero = ""
+    opening = f"""{drawing_defs()}<section class="hs-open" aria-labelledby="atlas-h">
+  <div class="hs-open__text">
+    <p class="hk-kicker"><span>Academia</span><span>Industrial Labs</span><span>Industry</span><span>{graph['repo_count']} First-Principles Courses</span></p>
+    <h1 id="atlas-h">Frontier Signal Desk v2: <em>Themes, Subthemes &amp; Decision Engine</em></h1>
+    <p class="hs-lede">Every major AI, world-model, market, control, and physics trend triangulated across academia, industrial labs, and industry deployment—backed by interactive Zero-GPU micro-labs, a recall-first Meaning-Review workbench, a live falsification watchlist, and white-space collision bets.</p>
+  </div>
+  {atlas_system_figure(1)}
+</section>
+<div class="hs-counts">
+  <dl class="hk-counts" aria-label="The atlas in counts">
+    <div><dt>Themes &amp; 3-lens trends</dt><dd><b class="hk-fig">{len(taxonomy['themes'])} / {len(trends)}</b></dd></div>
+    <div><dt>Course repos &amp; packets</dt><dd><b class="hk-fig">{graph['repo_count']} / {graph['total_packets']}</b></dd></div>
+    <div><dt>Zero-GPU interactive labs</dt><dd><b class="hk-fig">{len(LAB_META)}</b></dd></div>
+    <div><dt>Collision bet memos</dt><dd><b class="hk-fig">{len(bets)}</b></dd></div>
+    <div><dt>Pinned ledger signals</dt><dd><b class="hk-fig">{len(signals)}</b></dd></div>
+  </dl>
+  <p class="hs-note"><span class="hk-pill">Measured</span> Counted from this repo's files when the page was built.</p>
 </div>"""
 
     filter_pills = ['<button class="pill active" data-limit="all">All limits</button>'] + [
@@ -265,8 +262,8 @@ def build_index(taxonomy: dict, trends: dict[str, dict], graph: dict, bets: list
     ]
     limit_counts = dict(Counter(t["why_ladder"]["fundamental_limit"] for t in trends.values()))
     sections = [
-        f'<div class="panel" style="margin-bottom:1.2rem;border-left:4px solid var(--teal);"><p class="eyebrow">New Here? 30-Second Plain-English Guide (Zero Background Needed)</p><h2 style="margin:0.2rem 0 0.5rem;">What This Site Does in Four Plain Steps</h2><ol style="margin:0;padding-left:1.2rem;line-height:1.6;"><li><strong>Start with the 6 real limits:</strong> Every AI failure comes down to missing facts, slow memory wires, late feedback, unseen examples, hard safety fences, or loose scorecards.</li><li><strong>Compare 3 real angles:</strong> For each of the {len(trends)} trends, we separate what university math proves, what labs build, and where real companies hit failures.</li><li><strong>See where the field is headed &amp; who pays:</strong> Every field includes a plain-language <strong>Next 3–5 Years</strong> outlook and <strong>Commercial Opportunities</strong> guide.</li><li><strong>Test on a laptop &amp; wait for human review:</strong> Every core idea has a repeatable Python check and stays locked at <code>claims_allowed: false</code> until a human checks it in the <a href="workbench.html">Review Workbench</a>.</li></ol></div>',
-        f'<div class="panel" style="display:grid;grid-template-columns:repeat(auto-fit,minmax(310px,1fr));gap:1rem;align-items:center;margin-bottom:1.4rem;"><div><p class="eyebrow">Executive, Investor &amp; Community Distribution Suite</p><h2 style="margin-top:0;">Whitepapers, Conference Decks, Investor Pitch &amp; Live Tools</h2><p>Read any field from scratch in everyday words: 9 plain-language whitepapers (with Next 3–5 Years &amp; Commercial Opportunities), 7 presentation-ready 16:9 decks (including our 12-slide Investor &amp; Enterprise Pitch Deck), 16 Coffee &amp; Cream PDFs, and 7 runnable Python prototypes.</p><div style="display:flex;flex-wrap:wrap;gap:0.5rem;"><a class="pill active" href="whitepapers.html">9 Whitepapers (PDF)</a><a class="pill" style="background:#a64b2a;color:#fffdf9;border-color:#a64b2a;font-weight:700;" href="decks/deck-06-investor-and-enterprise-pitch.html">Investor Pitch Deck (DECK-06)</a><a class="pill" href="decks.html">All 7 Slide Decks (16:9 PDF)</a><a class="pill" href="prototypes.html">7 Live Demos</a></div></div><div>{svg_limit_distribution_chart(limit_counts, f"{len(trends)} Tracked Trends")}</div></div>',
+        f'<div class="panel" style="margin-bottom:1.2rem;"><p class="eyebrow">New Here? 30-Second Plain-English Guide (Zero Background Needed)</p><h2 style="margin:0.2rem 0 0.5rem;">What This Site Does in Four Plain Steps</h2><ol style="margin:0;padding-left:1.2rem;line-height:1.6;"><li><strong>Start with the 6 real limits:</strong> Every AI failure comes down to missing facts, slow memory wires, late feedback, unseen examples, hard safety fences, or loose scorecards.</li><li><strong>Compare 3 real angles:</strong> For each of the {len(trends)} trends, we separate what university math proves, what labs build, and where real companies hit failures.</li><li><strong>See where the field is headed &amp; who pays:</strong> Every field includes a plain-language <strong>Next 3–5 Years</strong> outlook and <strong>Commercial Opportunities</strong> guide.</li><li><strong>Test on a laptop &amp; wait for human review:</strong> Every core idea has a repeatable Python check and stays locked at <code>claims_allowed: false</code> until a human checks it in the <a href="workbench.html">Review Workbench</a>.</li></ol></div>',
+        f'<div class="panel" style="display:grid;grid-template-columns:repeat(auto-fit,minmax(310px,1fr));gap:1rem;align-items:center;margin-bottom:1.4rem;"><div><p class="eyebrow">Executive, Investor &amp; Community Distribution Suite</p><h2 style="margin-top:0;">Whitepapers, Conference Decks, Investor Pitch &amp; Live Tools</h2><p>Read any field from scratch in everyday words: 9 plain-language whitepapers (with Next 3–5 Years &amp; Commercial Opportunities), 7 presentation-ready 16:9 decks (including our 12-slide Investor &amp; Enterprise Pitch Deck), 16 Coffee &amp; Cream PDFs, and 7 runnable Python prototypes.</p><div style="display:flex;flex-wrap:wrap;gap:0.5rem;"><a class="pill active" href="whitepapers.html">9 Whitepapers (PDF)</a><a class="pill" href="decks/deck-06-investor-and-enterprise-pitch.html">Investor Pitch Deck (DECK-06)</a><a class="pill" href="decks.html">All 7 Slide Decks (16:9 PDF)</a><a class="pill" href="prototypes.html">7 Live Demos</a></div></div><div>{chart_figure(limit_chart(limit_counts, LIMIT_WALL_LABELS, f"{len(trends)} Tracked Trends"), 2, "Trends per fundamental limit, counted from the trend files", "Measured")}</div></div>',
         f'<div class="filters" id="limit-filters">{"".join(filter_pills)}</div>',
     ]
 
@@ -305,7 +302,7 @@ document.querySelectorAll('#limit-filters .pill').forEach(btn => {
   });
 });
 </script>"""
-    return shell("Themes & Trends", "index", hero, "\n".join(sections) + script, depth=0)
+    return shell("Themes & Trends", "index", hero, "\n".join(sections) + script, depth=0, extra_head=kit_head(""), open_html=opening)
 
 
 def build_matrix(taxonomy: dict, trends: dict[str, dict]) -> str:
