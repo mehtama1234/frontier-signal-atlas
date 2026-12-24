@@ -1,7 +1,7 @@
 # Physical AI, Control & World Models
 
 > **Topic ID:** `physical_ai_control_and_world_models` | **Subtopics:** 8 | **Review Gate:** `claims_allowed: false` | `review_status: draft_awaiting_meaning_review`
-> **Pinned Source:** `platform/frontend/src/data/frontier-landscape.json` (`22bdcbe6939f3132248f463fafdaa3b7fbdff744eba01b2487d701e0d823cf90`)
+> **Pinned Source:** `platform/frontend/src/data/frontier-landscape.json` (`fc28aebe61e1019b8262d5c7411a3bad8bd84677d87404e3a625f6736eb3c413`)
 
 ## 1. Plain-Language Big Picture
 
@@ -118,7 +118,7 @@ Current maturity mix: `bottlenecked`: 1, `deploying`: 1, `emerging`: 3, `inflect
 
 - **Academia:** Representation-learning theory shows that pixel-space squared error weights high-variance background clutter far more heavily than small contact changes (up to roughly 90x in manipulation tasks). Motivating joint-embedding predictive architectures (JEPA) paired with explicit anti-collapse regularizers such as EMA teachers, VICReg. In addition, SIGReg 1D Gaussian projections.
 - **Industrial Lab:** Frontier labs split between pixel-generative video simulators and compact internal-space predictors such as V-JEPA 2, DINO-WM. In addition, LeWorldModel, demonstrating that action-conditioned planning in frozen or jointly regularized feature spaces avoids wasting capacity on leaves, shadows, and texture flicker.
-- **Industry:** Embodied-AI and robotics teams favor compact compact internal predictors for fast receding-horizon planning on edge hardware. Yet still need pixel-level or 3D renderers when human operators must inspect imagined step-by-step trials or verify subtle object contacts visually.
+- **Industry:** Embodied-AI and robotics teams favor compact internal predictors for fast receding-horizon planning on edge hardware. Yet still need pixel-level or 3D renderers when human operators must inspect imagined step-by-step trials or verify subtle object contacts visually.
 - **Gap Diagnosis:** Compact-State prediction eliminates the pixel-reconstruction proxy mismatch. However, introduces its own collapse and planner-exploitation risk whenever an uncalibrated feature space hides a physically fatal contact event behind a smooth compact internal vector.
 
 ### 2.5 Autoregressive Video World Models: Self Forcing & Fast Flow Sampling
@@ -138,7 +138,7 @@ Current maturity mix: `bottlenecked`: 1, `deploying`: 1, `emerging`: 3, `inflect
 #### 3-Lens Triangulation
 
 - **Academia:** Formal analysis of autoregressive video generation isolates two coupled bottlenecks. Exposure bias under teacher forcing and multi-step ODE/SDE sampling latency, driving Diffusion Forcing, Self Forcing, Causal Forcing, MeanFlow, and distribution-matching distillation (DMD/Drifting). Details: where feeding clean ground-truth prefixes during training leaves the model uncalibrated to its own noisy step-by-step trial errors.
-- **Industrial Lab:** Interactive video world models such as Genie, GAIA-4, and Self-Forcing++ combine causal KV-cached chunk generation with few-step flow maps and rolling self-step-by-step trial supervision. As a result, generated worlds respond to user or robot actions in real time over long horizons.
+- **Industrial Lab:** Interactive video world models such as Genie, GAIA-4, and Self-Forcing++ combine causal KV-cached chunk generation with few-step flow maps and rolling self-generated step-by-step trial supervision. As a result, generated worlds respond to user or robot actions in real time over long horizons.
 - **Industry:** Simulation and gaming studios want sub-100 ms interactive frame generation that remains visually coherent for minutes. Yet production step-by-step trials still degrade in fine physics, memory persistence, and rare corner cases once the step-by-step trial exceeds the training horizon.
 - **Gap Diagnosis:** Self Forcing and few-step flow distillation narrow the training-test step-by-step trial gap and cut sampling latency by an order of magnitude. However, distribution-matching teachers still bound physical accuracy to whatever short-horizon dynamics the teacher captured.
 

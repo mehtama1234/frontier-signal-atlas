@@ -1,7 +1,7 @@
 # AI Infrastructure, Distributed Training & Inference Serving
 
 > **Topic ID:** `ai_infrastructure_training_and_serving` | **Subtopics:** 6 | **Review Gate:** `claims_allowed: false` | `review_status: draft_awaiting_meaning_review`
-> **Pinned Source:** `platform/frontend/src/data/frontier-landscape.json` (`22bdcbe6939f3132248f463fafdaa3b7fbdff744eba01b2487d701e0d823cf90`)
+> **Pinned Source:** `platform/frontend/src/data/frontier-landscape.json` (`fc28aebe61e1019b8262d5c7411a3bad8bd84677d87404e3a625f6736eb3c413`)
 
 ## 1. Plain-Language Big Picture
 
@@ -22,6 +22,7 @@ Current maturity mix: `bottlenecked`: 1, `deploying`: 3, `inflecting`: 2.
 | `rlvr` | Reinforcement Learning with Verifiable Rewards, training a program with automatic pass-fail tests instead of loose human style ratings. |
 | `fp8` | An 8-bit floating-point number format that halves memory transfers compared with 16-bit formats while keeping wide numeric range. |
 | `fp4` | A 4-bit floating-point number format that cuts stored weight size roughly fourfold compared with 16-bit formats at higher rounding risk. |
+| `hbm` | High Bandwidth Memory, the large main memory bank stacked beside an AI chip that holds billions of weights but moves data slower than on-chip memory. |
 | `sram` | Static Random-Access Memory, tiny ultra-fast memory sitting directly inside the chip right next to the math units. |
 | `nvlink` | A high-speed direct wire link between AI chips that lets them share numbers far faster than standard server network cables. |
 | `prefill` | The first serving stage that reads an entire user prompt in parallel across the chip to build the initial saved prompt memory. |
@@ -37,7 +38,7 @@ Current maturity mix: `bottlenecked`: 1, `deploying`: 3, `inflecting`: 2.
 | 2 | Asynchronous & Disaggregated RLVR Post-Training Infrastructure | `inflecting` | `feedback_or_delay` | `frontier-signal-atlas` | `f16ae7a8c4d8` |
 | 3 | FP8/FP4 Mixed-Precision & 3D/4D MoE Parallel Training | `deploying` | `waiting_or_movement` | `frontier-signal-atlas` | `f16ae7a8c4d8` |
 | 4 | Hardware-Aware GPU Kernels & ML Compiler Stacks | `inflecting` | `waiting_or_movement` | `frontier-signal-atlas` | `f16ae7a8c4d8` |
-| 5 | Datacenter Power, Cooling, fast chip memory & Interconnect Walls | `bottlenecked` | `boundary_constraint` | `frontier-signal-atlas` | `f16ae7a8c4d8` |
+| 5 | Datacenter Power, Cooling, high-bandwidth memory (HBM) & Interconnect Walls | `bottlenecked` | `boundary_constraint` | `frontier-signal-atlas` | `f16ae7a8c4d8` |
 | 6 | Async Host Dispatch, XLA Fusion & Explicit Shard-Map Collective Overlap | `deploying` | `feedback_or_delay` | `jax-ml-scaling-book-concepts-research` | `b44d4e7965ee` |
 
 ## 2. Deep 5-Whys Breakdown & 3-Lens Triangulation
@@ -52,7 +53,7 @@ Current maturity mix: `bottlenecked`: 1, `deploying`: 3, `inflecting`: 2.
 
 1. **Why This Is a Real Problem:** Why does one long prompt freeze replies for everyone else sharing the same AI server, and how does splitting the work fix it? Reading a huge prompt is heavy math work, while typing each reply word is quick memory work. Running both on one chip makes quick replies wait behind every heavy read. Splitting them onto separate chips linked by a fast pipe keeps replies smooth.
 2. **When This Answer Flips:** If prompts are short or the network pipe between chips is slow. Copying saved memory across the pipe costs more time than keeping both steps on one chip.
-3. **What Actually Changes & Step-by-Step Mechanism:** LLM serving engines split prompt reading (prefill). It also token generation (decode) onto dedicated GPU pools connected by a distributed saved prompt memory transfer fabric (Mooncake, LMCache, NVIDIA Dynamo). Prefill saturates matrix-multiply compute while decode waits on fast chip memory memory bandwidth. Putting them on separate GPUs stops one heavy prompt from freezing the token-generation pace of every active user on the same chip.
+3. **What Actually Changes & Step-by-Step Mechanism:** LLM serving engines split prompt reading (prefill). It also token generation (decode) onto dedicated GPU pools connected by a distributed saved prompt memory transfer fabric (Mooncake, LMCache, NVIDIA Dynamo). Prefill saturates matrix-multiply compute while decode waits on high-bandwidth memory (HBM) bandwidth. Putting them on separate GPUs stops one heavy prompt from freezing the token-generation pace of every active user on the same chip.
 4. **The Hard Limit It Hits (`waiting_or_movement` — Waiting or Movement Limit):** Moving data across memory, wires, or physical distance takes real time and energy even when math is fast. It resolves the waiting_or_movement interference wall between two mismatched workloads, lifting tail-latency goodput dramatically once traffic and prompt lengths are large enough to amortize KV transfer.
 5. **What Test Proves It Wrong (Disproof Test):** If colocated prefill and decode matched disaggregated pools in P99 time-between-tokens under mixed 32K-prompt and short-chat traffic without stalling active streams. Splitting GPU pools would add pure network overhead.
 
@@ -115,18 +116,18 @@ Current maturity mix: `bottlenecked`: 1, `deploying`: 3, `inflecting`: 2.
 
 1. **Why This Is a Real Problem:** Why can two programs doing the exact same AI math run at totally different speeds on the exact same chip? A chip can multiply numbers much faster than it can fetch them from main memory. Naive code makes wasted trips back and forth, leaving the math units idle. Fused kernels pack several steps onto the fast on-chip bench and match the chip's exact layout.
 2. **When This Answer Flips:** When a new chip generation changes its hardware layout, hand-tuned kernels break or lose speed until rewritten. In contrast, portable compilers adapt automatically with a modest speed gap.
-3. **What Actually Changes & Step-by-Step Mechanism:** Core Transformer and MoE operators moved from unfused high-level tensor ops to fused. Tile-scheduled kernels (FlashMLA, DeepGEMM, Triton, ThunderKittens) that keep intermediate values inside fast on-chip SRAM. It avoids writing back to fast chip memory. Fusing operations eliminates redundant fast chip memory round-trips and saturates asynchronous tensor-core pipelines, turning memory-bound steps into compute-bound throughput.
-4. **The Hard Limit It Hits (`waiting_or_movement` — Waiting or Movement Limit):** Moving data across memory, wires, or physical distance takes real time and energy even when math is fast. It directly attacks the waiting_or_movement limit inside a single chip. Fast chip memory memory bandwidth grows far slower than tensor-core math operations, so avoiding off-chip reads is the primary lever for real speedup.
-5. **What Test Proves It Wrong (Disproof Test):** If unfused eager PyTorch ops achieved the same tokens/sec and fast chip memory utilization as fused SRAM-tiled kernels (FlashMLA/Triton) on long-context inference. Custom kernel fusion would not matter.
+3. **What Actually Changes & Step-by-Step Mechanism:** Core Transformer and MoE operators moved from unfused high-level tensor ops to fused. Tile-scheduled kernels (FlashMLA, DeepGEMM, Triton, ThunderKittens) that keep intermediate values inside fast on-chip SRAM. It avoids writing back to high-bandwidth memory (HBM). Fusing operations eliminates redundant high-bandwidth memory (HBM) round-trips and saturates asynchronous tensor-core pipelines, turning memory-bound steps into compute-bound throughput.
+4. **The Hard Limit It Hits (`waiting_or_movement` — Waiting or Movement Limit):** Moving data across memory, wires, or physical distance takes real time and energy even when math is fast. It directly attacks the waiting_or_movement limit inside a single chip. High-bandwidth memory (HBM) bandwidth grows far slower than tensor-core math operations, so avoiding off-chip reads is the primary lever for real speedup.
+5. **What Test Proves It Wrong (Disproof Test):** If unfused eager PyTorch ops achieved the same tokens/sec and high-bandwidth memory (HBM) utilization as fused SRAM-tiled kernels (FlashMLA/Triton) on long-context inference. Custom kernel fusion would not matter.
 
 #### 3-Lens Triangulation
 
-- **Academia:** Compiler and kernel research (Triton, ThunderKittens, FlashAttention, MLIR) shows naive PyTorch graphs spend most time shuttling intermediate tensors to. It also from fast chip memory rather than executing tensor-core math.
+- **Academia:** Compiler and kernel research (Triton, ThunderKittens, FlashAttention, MLIR) shows naive PyTorch graphs spend most time shuttling intermediate tensors to. It also from high-bandwidth memory (HBM) rather than executing tensor-core math.
 - **Industrial Lab:** Frontier labs open-source bespoke architecture-tuned kernels (DeepSeek FlashMLA, DeepGEMM, DeepEP) that fuse attention, quantization. In addition, all-to-all communication directly into SRAM/register tiles, even dropping older GPU generations for new FP8/FP4 paths.
 - **Industry:** Most enterprises rely on TorchInductor/Triton compilers for portability. At the same time, paying a 1.3–2× gap on new attention/MoE ops until vendor or open-source custom kernels catch up on each new chip generation.
 - **Gap Diagnosis:** Every new GPU generation (Hopper → Blackwell → next-gen) changes tensor-core shapes, async copy engines, and FP4/FP8 units faster than general compilers adapt. This creates a recurring tension between portable compiler code and hand-tuned kernels.
 
-### 2.5 Datacenter Power, Cooling, fast chip memory & Interconnect Walls
+### 2.5 Datacenter Power, Cooling, high-bandwidth memory (HBM) & Interconnect Walls
 
 - **Maturity:** `bottlenecked` | **Fundamental Limit:** `boundary_constraint` (Boundary Constraint) | **Review Gate:** `claims_allowed: false` (`draft_awaiting_meaning_review`)
 - **Course Anchor:** `frontier-signal-atlas` -> `data/frontier-sources-2026.md`
@@ -136,16 +137,16 @@ Current maturity mix: `bottlenecked`: 1, `deploying`: 3, `inflecting`: 2.
 
 1. **Why This Is a Real Problem:** When AI chips keep getting faster every year, why do giant datacenters still hit a wall on power, heat, and cables? Packing faster chips tighter demands far more electrical power, sheds intense heat, and needs faster cables between racks. When the building hits a power or cable wall, extra chips cannot run at full speed. Real progress now tracks useful tokens per watt, not raw chip count.
 2. **When This Answer Flips:** If sparse models, quantization, or local edge hardware cut energy per token sharply, existing power and cooling budgets can serve far more users without new plants.
-3. **What Actually Changes & Step-by-Step Mechanism:** AI scaling shifted from a pure chip-count problem to a co-designed physical infrastructure problem spanning rack power/liquid cooling. Fast chip memory capacity, NVLink domain topology, and optical networking. Designing model architectures (MLA, MoE sparsity, FP8/FP4) directly against rack-power and NVLink boundaries extracts higher tokens-per-watt and avoids cross-node communication cliffs.
+3. **What Actually Changes & Step-by-Step Mechanism:** AI scaling shifted from a pure chip-count problem to a co-designed physical infrastructure problem spanning rack power/liquid cooling. High-bandwidth memory (HBM) capacity, NVLink domain topology, and optical networking. Designing model architectures (MLA, MoE sparsity, FP8/FP4) directly against rack-power and NVLink boundaries extracts higher tokens-per-watt and avoids cross-node communication cliffs.
 4. **The Hard Limit It Hits (`boundary_constraint` — Boundary Constraint):** Hard physical, legal, safety, or logic rules block any answer outside a strict safe zone. It hits a hard physical boundary_constraint: you cannot software-patch a missing electrical substation, an overheated rack, or a saturated copper link.
 5. **What Test Proves It Wrong (Disproof Test):** If scaling cluster size by 10× scaled training and serving throughput linearly without rack-power limits. Cooling redesigns, or cross-node interconnect stalls, physical datacenter walls would not bind AI scaling.
 
 #### 3-Lens Triangulation
 
-- **Academia:** Computer-architecture and systems studies show chip math operations scaled far faster than off-chip electrical signaling, fast chip memory packaging yield, and grid-interconnection power capacity.
-- **Industrial Lab:** Labs design architectures explicitly around interconnect domains. Details: keeping MoE expert parallelism inside NVLink domains, compressing KV caches via MLA to cut fast chip memory footprint, and co-locating clusters near dedicated power.
+- **Academia:** Computer-architecture and systems studies show chip math operations scaled far faster than off-chip electrical signaling, high-bandwidth memory (HBM) packaging yield, and grid-interconnection power capacity.
+- **Industrial Lab:** Labs design architectures explicitly around interconnect domains. Details: keeping MoE expert parallelism inside NVLink domains, compressing KV caches via MLA to cut high-bandwidth memory (HBM) footprint, and co-locating clusters near dedicated power.
 - **Industry:** Hyperscalers face multi-year electrical transformer/grid queues, liquid-cooling retrofits for 100kW+ racks, and networking cost walls when scaling disaggregated inference and 100K-GPU training fabrics.
-- **Gap Diagnosis:** Algorithmic benchmarks assume elastic, free compute, whereas real 2026 deployment is physically gated by megawatts per rack, liquid cooling, fast chip memory capacity, and inter-node optical bandwidth.
+- **Gap Diagnosis:** Algorithmic benchmarks assume elastic, free compute, whereas real 2026 deployment is physically gated by megawatts per rack, liquid cooling, high-bandwidth memory (HBM) capacity, and inter-node optical bandwidth.
 
 ### 2.6 Async Host Dispatch, XLA Fusion & Explicit Shard-Map Collective Overlap
 
@@ -176,7 +177,7 @@ Current maturity mix: `bottlenecked`: 1, `deploying`: 3, `inflecting`: 2.
 | Asynchronous & Disaggregated RLVR Post-Training Infrastructure | `frontier-signal-atlas` | `data/frontier-sources-2026.md` | `f16ae7a8c4d860eec49369705070b4253561046912f3c245ea0d72eb8c74a471` |
 | FP8/FP4 Mixed-Precision & 3D/4D MoE Parallel Training | `frontier-signal-atlas` | `data/frontier-sources-2026.md` | `f16ae7a8c4d860eec49369705070b4253561046912f3c245ea0d72eb8c74a471` |
 | Hardware-Aware GPU Kernels & ML Compiler Stacks | `frontier-signal-atlas` | `data/frontier-sources-2026.md` | `f16ae7a8c4d860eec49369705070b4253561046912f3c245ea0d72eb8c74a471` |
-| Datacenter Power, Cooling, fast chip memory & Interconnect Walls | `frontier-signal-atlas` | `data/frontier-sources-2026.md` | `f16ae7a8c4d860eec49369705070b4253561046912f3c245ea0d72eb8c74a471` |
+| Datacenter Power, Cooling, high-bandwidth memory (HBM) & Interconnect Walls | `frontier-signal-atlas` | `data/frontier-sources-2026.md` | `f16ae7a8c4d860eec49369705070b4253561046912f3c245ea0d72eb8c74a471` |
 | Async Host Dispatch, XLA Fusion & Explicit Shard-Map Collective Overlap | `jax-ml-scaling-book-concepts-research` | `mml/jax-sharding-jit-and-compiler-overlap.json` | `b44d4e7965ee3928713d1c6d4d353dcc01054d399e829748699bd0ad443bc08a` |
 
 ## 4. What This Document Does Not Show

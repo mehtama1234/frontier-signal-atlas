@@ -19,7 +19,7 @@ Every idea moves through six explicit stages without hidden steps or unverified 
 
 | Plane | Repository / Routes | Responsibility | Contract Boundary |
 | --- | --- | --- | --- |
-| **Signal-Desk Studio** | `frontier-signal-atlas` (`/floor`, `/studio`, `/landscape`, `/courses`, `/blind`, `/operations`) | 44-repo constellation, 383 MML briefs, 20 topics / 95 subtopics, 3-Lens synthesis, Blind Review Gate | Emits `?handoff_b64=` `MissionSpec`; ingests `?drift_b64=` draft proposals |
+| **Signal-Desk Studio** | `frontier-signal-atlas` (`/floor`, `/studio`, `/landscape`, `/courses`, `/blind`, `/operations`) | 44-repo constellation, 582 MML briefs, 20 topics / 97 subtopics (94 counted trends plus 3 draft notes; Measured, counted on 2026-12-24), 3-Lens synthesis, Blind Review Gate | Emits `?handoff_b64=` `MissionSpec`; ingests `?drift_b64=` draft proposals |
 | **RooflineOS** | `mit-65940-efficient-ai-concepts-research` (`MissionControl`, `ElasticServe`, `BitSmith`, `TinyForge`, `ClusterCoPilot`, `FastGen`) | Roofline physics compiler, fail-closed Preflight Gate, SQLite WAL append-only ledger, Prometheus `/metrics`, `/api/v1/ready` | Enforces tenant/OIDC auth, security headers, rate limits, and canary rollback |
 | **AgentOS** | `frontier-signal-atlas` (`/agents`) + backend runs API | Multi-step agent run execution, SSE event streaming, terminal-run abort cleanup, `TaskProgress` & `ConsentLedgerTable` | Scoped RBAC + structured JSON request logging + graceful shutdown drain |
 | **World Models & Physical AI OS** | `upenn-cis6280` + `/landscape` | Learned dynamics, MPC safety envelopes, PDE surrogates, and falsifier-gated claims | Disproof-test contract + `claims_allowed: false` until verified |

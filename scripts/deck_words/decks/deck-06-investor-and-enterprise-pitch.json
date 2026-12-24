@@ -10,7 +10,7 @@
       "subtitle": "Trends, courses and working checks turned into a review platform for companies.",
       "bullets": [
         "Plain-English research plus working check software for teams that run AI in production. First principles means reasoning from basic causes up.",
-        "94 trends with pinned evidence (Measured) and 9 whitepapers (Measured). 7 Python prototypes (Measured), all passing (Simulated). 5 courses (Assumed: an older count in the records; the current course file differs).",
+        "94 trends with pinned evidence (Measured) and 9 whitepapers (Measured). 7 Python prototypes (Measured), all passing (Simulated). {count:course_graph_courses} courses (Measured, counted on {count:counted_on}).",
         "Every claim points to a local source file by its SHA-256 hash, a code that changes when the file changes. Every claim waits for human Meaning Review.",
         "A free community edition brings people in. Paid company workspaces and programming interfaces would earn revenue (Planning estimate)."
       ],
@@ -57,11 +57,11 @@
       "title": "Already Built, Checked and Reproducible Offline",
       "subtitle": "Each figure here is generated repeatably from local files.",
       "bullets": [
-        "94 trend records in the topic map (Measured), 9 plain-language whitepapers (Measured) and 7 slide decks (Measured). The deck also reports 16 PDFs (Assumed: a count here did not match).",
+        "94 trend records in the topic map (Measured), 9 plain-language whitepapers (Measured) and 7 slide decks (Measured). The site holds {count:deck_pdfs} deck PDFs and {count:whitepaper_pdfs} whitepaper PDFs (Measured, counted on {count:counted_on}).",
         "8 laptop labs that need no graphics chip (Measured), all passing (Simulated). Also 20 stress tests (Simulated).",
         "7 standalone prototypes covering all five platform plans (Measured), all passing (Simulated), with a FastAPI backend.",
-        "A Next.js studio with 27 routes (Assumed: a count here did not match).",
-        "A static site of 137 pages (Assumed: a count here did not match). 187 passing interface tests (Assumed: the source reports it, not checked here)."
+        "A Next.js studio with {count:nextjs_routes} routes (Measured, counted on {count:counted_on}).",
+        "A static site of {count:site_pages} pages (Measured, counted on {count:counted_on}). The interface test files hold {count:frontend_test_cases} tests (Measured, counted on {count:counted_on}). The tests were not run for this count."
       ],
       "speaker_notes": "Working proof carries more weight with investors than promises. Each item is in the repo and can be inspected now. Items labelled Assumed still need a fresh count."
     },
@@ -109,7 +109,7 @@
         "SHA-256 source graph: every claim links to inspected files and to Python checks anyone can repeat.",
         "Meaning Review record: a public history of Accept, Revise and Reject decisions builds credibility over time.",
         "Plain-language writing: briefs that boards and engineers can both read.",
-        "Links across fields: 5 university courses (Assumed: an older count in the records; the current course file differs). They connect to 94 trends (Measured) and runnable checks."
+        "Links across fields: {count:course_graph_courses} university courses (Measured, counted on {count:counted_on}). They connect to 94 trends (Measured) and runnable checks."
       ],
       "speaker_notes": "Anyone can generate an AI summary. Few teams keep an audited evidence graph with disproof tests and human sign-off."
     },

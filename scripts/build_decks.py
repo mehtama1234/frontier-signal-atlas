@@ -285,7 +285,7 @@ def build_keynote_deck(master_wp: dict[str, Any], whitepapers: list[dict[str, An
             "layout": "north_stars",
             "kicker": "Platform Visionary Map",
             "title": "Five Platform OS North Stars Built From These Six Walls",
-            "subtitle": f"Turning 94 trends and {st['course_repos']} courses ({st['course_harvest_note']}) into concrete, verifiable operating systems.",
+            "subtitle": f"Turning {st['trends']} trends and {st['course_repos']} courses ({st['course_harvest_note']}) into concrete, verifiable operating systems.",
             "bullets": [
                 "AtlasOS: pins every paper and trend to SHA-256 sources until human Meaning Review",
                 "FabricOS: cuts memory-wire stalls with compact 4-bit numbers, tight memory packing, and grouped user output",
@@ -424,13 +424,14 @@ _SLIDE_PLAIN_MAP: tuple[tuple[str, str], ...] = (
     ("MPC horizons", "short-step lookahead plans"),
     ("INT4 compression", "4-bit number packing"),
     ("INT4", "4-bit"),
-    ("off-chip HBM", "off-chip chip memory"),
-    ("HBM", "chip memory"),
+    ("HBM", "high-bandwidth memory (HBM)"),
     ("FLOPs", "math speed"),
     ("shared prefix KV fabric", "shared prompt memory"),
     ("paged KV", "tight memory packing"),
     ("KV cache", "saved conversation memory"),
     ("idempotent quorum handoffs", "safe majority-vote handoffs"),
+    ("majority-quorum", "majority-vote"),
+    ("majority quorum", "majority vote"),
     ("quorum", "majority-vote"),
     ("compute saturation", "math-unit capacity"),
     ("memory-bandwidth bound", "limited by memory-wire speed"),
@@ -439,9 +440,14 @@ _SLIDE_PLAIN_MAP: tuple[tuple[str, str], ...] = (
 
 def _plain_slide_text(text: str) -> str:
     """Translate insider acronyms on slide surfaces into plain, zero-background English."""
-    out = text or ""
+    out = (text or "").replace("high-bandwidth memory (HBM)", "HBM")
     for old, new in _SLIDE_PLAIN_MAP:
         out = out.replace(old, new)
+    # Explain HBM once per text; later mentions keep the short name.
+    first = out.find("high-bandwidth memory (HBM)")
+    if first != -1:
+        head, tail = out[: first + 27], out[first + 27 :]
+        out = head + tail.replace("high-bandwidth memory (HBM)", "HBM")
     return out
 
 
@@ -808,7 +814,7 @@ def build_investor_deck(
                 f"9 Plain-Language Whitepapers & 7 Presentation Decks (Vector PDF + PowerPoint)",
                 f"{stats['trends']} Source-Pinned Trends across {stats['themes']} Frontier Topics & {stats['course_repos']} Course Repos ({stats['course_harvest_note']})",
                 f"{stats['pillar_labs_passed']}/{stats['pillar_labs_total']} Laptop Verification Labs & {stats['bet_benchmarks']} Stress-Test Benchmarks",
-                "24-route Next.js Studio + 15-router FastAPI Backend + 187 Passing Frontend Tests",
+                f"{RC['nextjs_routes']}-route Next.js Studio + {RC['fastapi_router_files']}-router FastAPI Backend + {RC['frontend_test_cases']} Frontend Tests in the test files (Measured, counted on {RC['counted_on']})",
             ],
             "visual": {"kind": "lab_chart", "key": "labs"},
             "timing_min": 2.5,
@@ -898,11 +904,14 @@ def render_deck_md(deck: dict[str, Any]) -> str:
 EARLIER_DECKS: tuple[str, ...] = ("deck-06-investor-and-enterprise-pitch",)
 
 
+# Measured counts written by scripts/repo_counts.py; decks quote these instead of typed numbers.
+RC: dict[str, Any] = json.loads((DATA_DIR / "repo-counts.json").read_text(encoding="utf-8"))
+
 def apply_plain_words(deck: dict[str, Any]) -> dict[str, Any]:
     """Swap each slide's wording for its plain-words version (scripts/deck_words/decks/<slug>.json).
 
     deck_plain checks that the plain text brings in no number the built slide does not hold."""
-    from deck_plain import apply_slide, load, require_clean, require_no_new_numbers
+    from deck_plain import apply_slide, load, repo_counts, require_clean, require_no_new_numbers
 
     plain = load(f"decks/{deck['slug']}.json")
     if not plain:
@@ -910,7 +919,7 @@ def apply_plain_words(deck: dict[str, Any]) -> dict[str, Any]:
     out = dict(deck)
     for key in ("title", "subtitle", "audience", "opening"):
         if plain.get(key):
-            require_no_new_numbers(f"{deck['slug']} {key}", plain[key], deck, allowed=[str(i) for i in range(11)])
+            require_no_new_numbers(f"{deck['slug']} {key}", plain[key], [deck, repo_counts()], allowed=[str(i) for i in range(11)])
             require_clean(f"{deck['slug']} {key}", plain[key])
             out[key] = plain[key]
     slides_plain = plain.get("slides") or {}

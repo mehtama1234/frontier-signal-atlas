@@ -13,13 +13,13 @@
 - **Academia Signal**: Long-context systems studies in MIT 6.5940 show that softmax attention dumps unused probability mass onto opening sink tokens (StreamingLLM) and separates into a small set of retrieval heads plus many local streaming heads (DuoAttention).
 - **Industrial Lab Signal**: Labs pair PagedAttention block tables and prefix sharing with hierarchical sparse KV paging (LServe) to cut both prefill and decode memory traffic across 100k+ token windows.
 - **Industry Deployment Signal**: Production LLM engines rely on paged KV blocks and continuous iteration-level batching to eliminate 60%+ memory fragmentation, while sparse head-level KV eviction is beginning to enter long-context agent serving.
-- **Gap Diagnosis**: Paging eliminates wasted empty slots, but truly million-token agent traces still outgrow single-GPU fast chip memory unless retrieval and streaming heads are separated without hurting needle-in-a-haystack recall.
+- **Gap Diagnosis**: Paging eliminates wasted empty slots, but truly million-token agent traces still outgrow single-GPU high-bandwidth memory (HBM) unless retrieval and streaming heads are separated without hurting needle-in-a-haystack recall.
 
 ## 5-Rung Why-Ladder
 
 1. **What changed**: Replacing contiguous max-length KV buffers and dense all-head attention with non-contiguous paged KV blocks, copy-on-write prefix sharing, attention-sink retention, and retrieval-vs-streaming head separation (DuoAttention / LServe).
 2. **Why it helps**: Block paging removes internal fragmentation from unknown output lengths, while restricting non-retrieval heads to opening sink tokens plus a recent window cuts KV bytes fetched per generated token.
-3. **Why that matters** (`waiting_or_movement`): Autoregressive decoding must haul the entire live saved prompt memory from fast chip memory for every single generated token, so memory capacity and bandwidth strictly cap concurrent users and speed.
+3. **Why that matters** (`waiting_or_movement`): Autoregressive decoding must haul the entire live saved prompt memory from high-bandwidth memory (HBM) for every single generated token, so memory capacity and bandwidth strictly cap concurrent users and speed.
 4. **Simple picture**: Picture a research team reading a 1,000-page binder: two archivists keep the full binder indexed in neat loose-leaf folders, while everyone else only holds the cover page and the last two pages.
 5. **Disproof test**: If compressing streaming heads to sink-plus-window causes needle-in-a-haystack recall to collapse even when retrieval heads keep full KV history, then attention roles are not separable across heads.
 

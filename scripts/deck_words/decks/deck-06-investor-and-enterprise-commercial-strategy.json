@@ -113,11 +113,11 @@
       "subtitle": "Each item is built repeatably from pinned local files and checked automatically.",
       "bullets": [
         "9 plain-language whitepapers (Measured) and 7 presentation decks (Measured), as PDF and PowerPoint files.",
-        "94 trends with pinned sources across 20 topics (Measured). Also 5 course repos (Assumed: an older count in the records; the current course file differs).",
+        "94 trends with pinned sources across 20 topics (Measured). Also {count:course_graph_courses} course repos (Measured, counted on {count:counted_on}).",
         "8 laptop labs (Measured), all passing (Simulated), and 20 stress tests (Simulated).",
-        "The Next.js studio has 24 routes, or page addresses (Assumed: a count here did not match).",
-        "The FastAPI backend has 15 routers, or groups of server endpoints (Assumed: a count here did not match).",
-        "The deck reports 187 passing frontend tests (Assumed: the source reports it, not checked here)."
+        "The Next.js studio has {count:nextjs_routes} routes, or page addresses (Measured, counted on {count:counted_on}).",
+        "The FastAPI backend has {count:fastapi_router_files} router files, or groups of server endpoints (Measured, counted on {count:counted_on}).",
+        "The frontend test files hold {count:frontend_test_cases} tests (Measured, counted on {count:counted_on}). The tests were not run for this count."
       ],
       "speaker_notes": "Each number on this slide carries a label. Measured numbers were counted from the repo's own files. Assumed numbers are reported by the deck and still need a fresh count."
     },

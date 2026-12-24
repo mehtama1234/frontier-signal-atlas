@@ -163,10 +163,10 @@
   <h2>Academia · Industrial Lab · Industry Reality</h2>
   <div class="lens-grid">
     <div class="lens"><h3>Academia Signal</h3><p>Stanford CS336 (Spring 2026), CMU 10-714 (Fall 2026), and Stanford CS149 show that arithmetic intensity—not peak math operations—governs modern AI kernel speed, motivating SRAM-tiled FlashAttention, cache-blocked GEMM, and elementwise operator fusion.</p></div>
-    <div class="lens"><h3>Industrial Lab Signal</h3><p>AI compiler and kernel teams (Triton, FlashAttention-3/4, torch.compile, Cutlass) co-design fused tiled kernels and zero-copy strided views to eliminate fast chip memory round-trips.</p></div>
+    <div class="lens"><h3>Industrial Lab Signal</h3><p>AI compiler and kernel teams (Triton, FlashAttention-3/4, torch.compile, Cutlass) co-design fused tiled kernels and zero-copy strided views to eliminate high-bandwidth memory (HBM) round-trips.</p></div>
     <div class="lens"><h3>Industry Deployment Signal</h3><p>Serving teams cut GPU cluster bills by 2x–5x simply by replacing unfused eager PyTorch ops and naive O(N^2) attention with IO-aware fused kernels—without changing a single weight.</p></div>
   </div>
-  <p><strong>Gap diagnosis:</strong> Practitioners still tune math operation counts on paper while ignoring fast chip memory bytes moved; a &#x27;fewer-math operation&#x27; layer that reads fast chip memory twice often runs slower than a fused higher-math operation kernel that stays in SRAM.</p>
+  <p><strong>Gap diagnosis:</strong> Practitioners still tune math operation counts on paper while ignoring high-bandwidth memory (HBM) bytes moved; a layer with &#x27;fewer math operations&#x27; that reads HBM twice often runs slower than a fused kernel with more math operations that stays in SRAM.</p>
 </section>
 
 <section class="panel lab-box" id="lab-roofline-raft" data-lab="lab-roofline-raft">
@@ -182,7 +182,7 @@
   <p class="eyebrow">5-Rung Why-Ladder</p>
   <h2>Down to the Fundamental Limit (Waiting / Movement)</h2>
   <ol>
-    <li><strong>What changed:</strong> Modern deep learning systems fuse elementwise chains and tile attention/matrix multiplies into fast on-chip SRAM/registers instead of writing large intermediates back to fast chip memory.</li>
+    <li><strong>What changed:</strong> Modern deep learning systems fuse elementwise chains and tile attention/matrix multiplies into fast on-chip SRAM/registers instead of writing large intermediates back to high-bandwidth memory (HBM).</li>
     <li><strong>Why it helps:</strong> Reusing every loaded block B times and keeping attention scores on-chip cuts slow memory traffic by 16x–32x while computing the exact same mathematical output.</li>
     <li><strong>Why that matters (waiting_or_movement):</strong> GPU compute throughput has outpaced memory bandwidth by orders of magnitude, leaving unfused kernels starved waiting on data movement.</li>
     <li><strong>Simple picture:</strong> Bringing a full tray of ingredients to the cutting board and finishing all prep in one stop instead of walking back to the pantry after slicing every single carrot.</li>

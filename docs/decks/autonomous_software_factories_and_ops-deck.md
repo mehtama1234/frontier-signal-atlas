@@ -23,7 +23,7 @@ This deck explains how companies run AI coding agents, programs that edit code a
   - `emerging`, an active research area with open failures: 1
   - `inflecting`, moving from lab tests into early real use: 1
 - **Review status:** Draft. `claims_allowed: false` means no claim here is approved yet. A person must finish the Meaning Review first (`review_status: draft_awaiting_meaning_review`).
-- **Source file:** `platform/frontend/src/data/frontier-landscape.json`. Its SHA-256 fingerprint starts `22bdcbe6939f3132`.
+- **Source file:** `platform/frontend/src/data/frontier-landscape.json`. Its SHA-256 fingerprint starts `fc28aebe61e1019b`.
 
 <!-- Speaker Notes: This deck covers Autonomous Software Factories, Operations & Economics. It holds 5 subtopics (Measured). They draw on 1 course repositories (Measured). No claim is approved yet: claims_allowed: false stays on until a person finishes the Meaning Review. -->
 
@@ -179,7 +179,7 @@ This is the plan for the topic's drawing. It is drawn as a cut-away block in fou
 # What This Deck Does Not Show
 
 - **No approved claims (`claims_allowed: false`):** all 5 subtopics in `autonomous_software_factories_and_ops` are drafts (`draft_awaiting_meaning_review`). A person must finish the Meaning Review (`Accept / Revise / Reject`) before any claim counts.
-- **No new measurements:** every line here is built from one file, `frontier-landscape.json`. Its fingerprint starts `22bdcbe6939f3132248f463f`.
+- **No new measurements:** every line here is built from one file, `frontier-landscape.json`. Its fingerprint starts `fc28aebe61e1019b8262d5c7`.
 - **No promise that a method works everywhere:** each method stops working outside its stated condition. Run each slide's disproof test on your own data first.
 - **Where to check each subtopic at its source:**
   - `stanford-cs146s-modern-software-dev-concepts-research` -> `analysis/why-ladder/loop-engineering-feedback-cages.json` (fingerprint starts `21687ab2ce2b96a5`)

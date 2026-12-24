@@ -2,11 +2,11 @@
 
 > **Review Gate:** `claims_allowed: false` | `review_status: draft_awaiting_meaning_review`
 > **Coverage:** 1 Executive Big-Picture Whitepaper + 20 Frontier Topic Whitepapers (97 subtopics, 44 repos, 582 Why-Ladder briefs, 378 Zero-GPU labs).
-> **Source Pin (`frontier-landscape.json`):** `22bdcbe6939f3132248f463fafdaa3b7fbdff744eba01b2487d701e0d823cf90`
+> **Source Pin (`frontier-landscape.json`):** `fc28aebe61e1019b8262d5c7411a3bad8bd84677d87404e3a625f6736eb3c413`
 
 ## Executive Whitepaper
 
-- [00-big-picture-frontier-ai-whitepaper.md](./00-big-picture-frontier-ai-whitepaper.md) — Direct plain-language map of all 44 repositories, 582 Why-Ladder MML briefs, 378 Zero-GPU labs, 20 topics, 95 subtopics, 6 fundamental limits, and 3-Lens Gap Diagnosis (`claims_allowed: false`).
+- [00-big-picture-frontier-ai-whitepaper.md](./00-big-picture-frontier-ai-whitepaper.md) — Direct plain-language map of all 44 repositories, 582 Why-Ladder MML briefs, 378 Zero-GPU labs, 20 topics, 97 subtopics, 6 fundamental limits, and 3-Lens Gap Diagnosis (`claims_allowed: false`).
 
 ## 20 Frontier Topic Whitepapers
 

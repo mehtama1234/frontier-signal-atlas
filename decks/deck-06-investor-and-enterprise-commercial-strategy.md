@@ -125,11 +125,11 @@
 **Each item is built repeatably from pinned local files and checked automatically.**
 
 - 9 plain-language whitepapers (Measured) and 7 presentation decks (Measured), as PDF and PowerPoint files.
-- 94 trends with pinned sources across 20 topics (Measured). Also 5 course repos (Assumed: an older count in the records; the current course file differs).
+- 94 trends with pinned sources across 20 topics (Measured). Also 6 course repos (Measured, counted on 2026-12-24).
 - 8 laptop labs (Measured), all passing (Simulated), and 20 stress tests (Simulated).
-- The Next.js studio has 24 routes, or page addresses (Assumed: a count here did not match).
-- The FastAPI backend has 15 routers, or groups of server endpoints (Assumed: a count here did not match).
-- The deck reports 187 passing frontend tests (Assumed: the source reports it, not checked here).
+- The Next.js studio has 26 routes, or page addresses (Measured, counted on 2026-12-24).
+- The FastAPI backend has 17 router files, or groups of server endpoints (Measured, counted on 2026-12-24).
+- The frontend test files hold 186 tests (Measured, counted on 2026-12-24). The tests were not run for this count.
 
 > **Speaker Notes:** Each number on this slide carries a label. Measured numbers were counted from the repo's own files. Assumed numbers are reported by the deck and still need a fresh count.
 

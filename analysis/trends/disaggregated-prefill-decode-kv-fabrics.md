@@ -18,7 +18,7 @@
 ## 5-Rung Why-Ladder
 
 1. **What changed**: LLM serving engines split prompt reading (prefill) and token generation (decode) onto dedicated GPU pools connected by a distributed saved prompt memory transfer fabric (Mooncake, LMCache, NVIDIA Dynamo).
-2. **Why it helps**: Prefill saturates matrix-multiply compute while decode waits on fast chip memory memory bandwidth; putting them on separate GPUs stops one heavy prompt from freezing the token-generation pace of every active user on the same chip.
+2. **Why it helps**: Prefill saturates matrix-multiply compute while decode waits on high-bandwidth memory (HBM) bandwidth; putting them on separate GPUs stops one heavy prompt from freezing the token-generation pace of every active user on the same chip.
 3. **Why that matters** (`waiting_or_movement`): It resolves the waiting_or_movement interference wall between two mismatched workloads, lifting tail-latency goodput dramatically once traffic and prompt lengths are large enough to amortize KV transfer.
 4. **Simple picture**: A busy coffee shop stops making the same barista both roast big bean batches and pour single espressos, putting roasting in the back room and passing warm beans to the front counter.
 5. **Disproof test**: If colocated prefill and decode matched disaggregated pools in P99 time-between-tokens under mixed 32K-prompt and short-chat traffic without stalling active streams, splitting GPU pools would add pure network overhead.

@@ -21,7 +21,7 @@ This deck explains how large AI programs are trained and served on thousands of 
   - `deploying`, in use in real company systems: 3
   - `inflecting`, moving from lab tests into early real use: 2
 - **Review status:** Draft. `claims_allowed: false` means no claim here is approved yet. A person must finish the Meaning Review first (`review_status: draft_awaiting_meaning_review`).
-- **Source file:** `platform/frontend/src/data/frontier-landscape.json`. Its SHA-256 fingerprint starts `22bdcbe6939f3132`.
+- **Source file:** `platform/frontend/src/data/frontier-landscape.json`. Its SHA-256 fingerprint starts `fc28aebe61e1019b`.
 
 <!-- Speaker Notes: This deck covers AI Infrastructure, Distributed Training & Inference Serving. It holds 6 subtopics (Measured). They draw on 2 course repositories (Measured). No claim is approved yet: claims_allowed: false stays on until a person finishes the Meaning Review. -->
 
@@ -41,7 +41,7 @@ Large AI programs are trained and run on thousands of linked computer chips. The
 | 2 | Asynchronous & Disaggregated RLVR Post-Training Infrastructure | `inflecting` | Feedback or Delay Limit (`feedback_or_delay`) |
 | 3 | FP8/FP4 Mixed-Precision & 3D/4D MoE Parallel Training | `deploying` | Waiting or Movement Limit (`waiting_or_movement`) |
 | 4 | Hardware-Aware GPU Kernels & ML Compiler Stacks | `inflecting` | Waiting or Movement Limit (`waiting_or_movement`) |
-| 5 | Datacenter Power, Cooling, fast chip memory & Interconnect Walls | `bottlenecked` | Boundary Constraint (`boundary_constraint`) |
+| 5 | Datacenter Power, Cooling, high-bandwidth memory (HBM) & Interconnect Walls | `bottlenecked` | Boundary Constraint (`boundary_constraint`) |
 | 6 | Async Host Dispatch, XLA Fusion & Explicit Shard-Map Collective Overlap | `deploying` | Feedback or Delay Limit (`feedback_or_delay`) |
 
 ### 2.5D Isometric Cutaway Specification
@@ -58,7 +58,7 @@ This is the plan for the topic's drawing. It is drawn as a cut-away block in fou
 ---
 
 # Words Defined Before You Read
-## The technical words this deck uses, in plain English (11 terms)
+## The technical words this deck uses, in plain English (12 terms)
 
 | Word or term | What it means |
 | --- | --- |
@@ -67,6 +67,7 @@ This is the plan for the topic's drawing. It is drawn as a cut-away block in fou
 | `rlvr` | Reinforcement Learning with Verifiable Rewards, training a program with automatic pass-fail tests instead of loose human style ratings. |
 | `fp8` | An 8-bit floating-point number format that halves memory transfers compared with 16-bit formats while keeping wide numeric range. |
 | `fp4` | A 4-bit floating-point number format that cuts stored weight size roughly fourfold compared with 16-bit formats at higher rounding risk. |
+| `hbm` | High Bandwidth Memory, the large main memory bank stacked beside an AI chip that holds billions of weights but moves data slower than on-chip memory. |
 | `sram` | Static Random-Access Memory, tiny ultra-fast memory sitting directly inside the chip right next to the math units. |
 | `nvlink` | A high-speed direct wire link between AI chips that lets them share numbers far faster than standard server network cables. |
 | `prefill` | The first serving stage that reads an entire user prompt in parallel across the chip to build the initial saved prompt memory. |
@@ -162,7 +163,7 @@ This is the plan for the topic's drawing. It is drawn as a cut-away block in fou
 
 ---
 
-# Subtopic 5 of 6: Datacenter Power, Cooling, fast chip memory & Interconnect Walls
+# Subtopic 5 of 6: Datacenter Power, Cooling, high-bandwidth memory (HBM) & Interconnect Walls
 **How far it has come:** `bottlenecked` (stopped by a hard physical, data or checking limit) | **Fundamental limit:** Boundary Constraint (`boundary_constraint`) | **Course source:** `frontier-signal-atlas` | `claims_allowed: false`
 
 - **What this is:** A datacenter is a building full of computers. This subtopic covers its physical limits for AI: electrical power, cooling, chip memory and the cables between machines. When these run out, extra chips cannot run at full speed.
@@ -179,7 +180,7 @@ This is the plan for the topic's drawing. It is drawn as a cut-away block in fou
 - **Disproof Test:** how to prove it wrong. Grow a cluster to 10 times its size. Suppose training and serving speed also grow 10 times, with no rack-power limits, cooling redesigns or link stalls. Then physical datacenter limits would not hold back AI growth, and the idea fails.
 - **Source file and its SHA-256 fingerprint:** `f16ae7a8c4d860eec49369705070b4253561046912f3c245ea0d72eb8c74a471` (`frontier-signal-atlas` -> `data/frontier-sources-2026.md`)
 
-<!-- Speaker Notes: Datacenter Power, Cooling, fast chip memory & Interconnect Walls. Packing faster chips more tightly needs far more electrical power. It gives off intense heat and needs faster cables between racks. When the building reaches its power or cable limit, extra chips cannot run at full speed. Real progress is now judged by useful word-pieces per watt, not by the raw count of chips. Name the Boundary Constraint (boundary_constraint) and read the test that could prove it wrong before the next slide. Source fingerprint: f16ae7a8c4d860ee (claims_allowed: false). -->
+<!-- Speaker Notes: Datacenter Power, Cooling, high-bandwidth memory (HBM) & Interconnect Walls. Packing faster chips more tightly needs far more electrical power. It gives off intense heat and needs faster cables between racks. When the building reaches its power or cable limit, extra chips cannot run at full speed. Real progress is now judged by useful word-pieces per watt, not by the raw count of chips. Name the Boundary Constraint (boundary_constraint) and read the test that could prove it wrong before the next slide. Source fingerprint: f16ae7a8c4d860ee (claims_allowed: false). -->
 
 ---
 
@@ -207,7 +208,7 @@ This is the plan for the topic's drawing. It is drawn as a cut-away block in fou
 # What This Deck Does Not Show
 
 - **No approved claims (`claims_allowed: false`):** all 6 subtopics in `ai_infrastructure_training_and_serving` are drafts (`draft_awaiting_meaning_review`). A person must finish the Meaning Review (`Accept / Revise / Reject`) before any claim counts.
-- **No new measurements:** every line here is built from one file, `frontier-landscape.json`. Its fingerprint starts `22bdcbe6939f3132248f463f`.
+- **No new measurements:** every line here is built from one file, `frontier-landscape.json`. Its fingerprint starts `fc28aebe61e1019b8262d5c7`.
 - **No promise that a method works everywhere:** each method stops working outside its stated condition. Run each slide's disproof test on your own data first.
 - **Where to check each subtopic at its source:**
   - `frontier-signal-atlas` -> `data/frontier-sources-2026.md` (fingerprint starts `f16ae7a8c4d860ee`)

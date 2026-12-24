@@ -1,7 +1,7 @@
 # Distributed Consensus, Parallel Silicon & Production AI Assurance
 
 > **Topic ID:** `distributed_consensus_parallel_silicon_and_production_ai` | **Subtopics:** 4 | **Review Gate:** `claims_allowed: false` | `review_status: draft_awaiting_meaning_review`
-> **Pinned Source:** `platform/frontend/src/data/frontier-landscape.json` (`22bdcbe6939f3132248f463fafdaa3b7fbdff744eba01b2487d701e0d823cf90`)
+> **Pinned Source:** `platform/frontend/src/data/frontier-landscape.json` (`fc28aebe61e1019b8262d5c7411a3bad8bd84677d87404e3a625f6736eb3c413`)
 
 ## 1. Plain-Language Big Picture
 
@@ -19,6 +19,7 @@ Current maturity mix: `deploying`: 3, `inflecting`: 1.
 | Word or Term | Plain-English Meaning |
 | --- | --- |
 | `raft` | A majority-vote coordination rule across servers that keeps an ordered log of actions consistent even when machines crash or messages retry. |
+| `hbm` | High Bandwidth Memory, the large main memory bank stacked beside an AI chip that holds billions of weights but moves data slower than on-chip memory. |
 | `sram` | Static Random-Access Memory, tiny ultra-fast memory sitting directly inside the chip right next to the math units. |
 | `idempotent` | An operation that produces the exact same end state whether a flaky network runs it once or retries it several times. |
 | `mcp` | Model Context Protocol, a standard typed interface that lets an AI agent call external tools and data sources under explicit schemas. |
@@ -44,16 +45,16 @@ Current maturity mix: `deploying`: 3, `inflecting`: 1.
 
 1. **Why This Is a Real Problem:** Why can reorganizing the exact same additions and multiplications into fused blocks make an AI chip run ten times faster? Modern chips do math far faster than they carry numbers from the main shelf to the desk. Running steps separately or saving giant tables forces endless shelf trips while the math units wait. Combining steps and working on small desk-sized blocks cuts shelf trips dramatically for the exact same math.
 2. **When This Answer Flips:** If a block grows too large to fit on the fast desk, numbers spill back to the slow shelf and the speedup vanishes.
-3. **What Actually Changes & Step-by-Step Mechanism:** Modern deep learning systems fuse elementwise chains and tile attention/matrix multiplies into fast on-chip SRAM/registers. It avoids writing large intermediates back to fast chip memory. Reusing every loaded block B times and keeping attention scores on-chip cuts slow memory traffic by 16x–32x while computing the exact same mathematical output.
+3. **What Actually Changes & Step-by-Step Mechanism:** Modern deep learning systems fuse elementwise chains and tile attention/matrix multiplies into fast on-chip SRAM/registers. It avoids writing large intermediates back to high-bandwidth memory (HBM). Reusing every loaded block B times and keeping attention scores on-chip cuts slow memory traffic by 16x–32x while computing the exact same mathematical output.
 4. **The Hard Limit It Hits (`waiting_or_movement` — Waiting or Movement Limit):** Moving data across memory, wires, or physical distance takes real time and energy even when math is fast. GPU compute throughput has outpaced memory bandwidth by orders of magnitude, leaving unfused kernels starved waiting on data movement.
 5. **What Test Proves It Wrong (Disproof Test):** If a fused kernel overflows per-thread registers or SRAM tile size, values spill back to slow memory and erase the speedup.
 
 #### 3-Lens Triangulation
 
 - **Academia:** Stanford CS336 (Spring 2026), CMU 10-714 (Fall 2026), and Stanford CS149 show that arithmetic intensity—not peak math operations. Governs modern AI kernel speed, motivating SRAM-tiled FlashAttention, cache-blocked GEMM, and elementwise operator fusion.
-- **Industrial Lab:** AI compiler and kernel teams (Triton, FlashAttention-3/4, torch.compile, Cutlass) co-design fused tiled kernels and zero-copy strided views to eliminate fast chip memory round-trips.
+- **Industrial Lab:** AI compiler and kernel teams (Triton, FlashAttention-3/4, torch.compile, Cutlass) co-design fused tiled kernels and zero-copy strided views to eliminate high-bandwidth memory (HBM) round-trips.
 - **Industry:** Serving teams cut GPU cluster bills by 2x–5x simply by replacing unfused eager PyTorch ops and naive O(N^2) attention with IO-aware fused kernels. Without changing a single weight.
-- **Gap Diagnosis:** Practitioners still tune math operation counts on paper while ignoring fast chip memory bytes moved. A 'fewer-math operation' layer that reads fast chip memory twice often runs slower than a fused higher-math operation kernel that stays in SRAM.
+- **Gap Diagnosis:** Practitioners still tune math operation counts on paper while ignoring high-bandwidth memory (HBM) bytes moved. A layer with 'fewer math operations' that reads HBM twice often runs slower than a fused kernel with more math operations that stays in SRAM.
 
 ### 2.2 Sharded State Parallelism, Amdahl Ceilings & Surface-to-Volume Locality
 
@@ -86,7 +87,7 @@ Current maturity mix: `deploying`: 3, `inflecting`: 1.
 
 1. **Why This Is a Real Problem:** Why do simple retry loops in AI agents and cloud apps cause double charges, and how do servers agree without split-brain? When a reply drops over a network, the caller cannot tell whether the job ran or never arrived. Stamping every request with a unique ID lets the server hand back the saved answer on any retry instead of running twice. Requiring more than half of servers to agree guarantees rival halves never split the record, keeping state safe.
 2. **When This Answer Flips:** If a server forgets its stamp table across a reboot—or if more than half the servers crash—safety or availability breaks until state is recovered.
-3. **What Actually Changes & Step-by-Step Mechanism:** Durable agent and storage runtimes attach unique idempotency keys to every side-effecting call and commit shared state through majority-majority-vote replicated logs (Raft). Unique request IDs let servers return cached results on retries instead of executing twice, while overlapping majority quorums make split-brain rival leaders impossible.
+3. **What Actually Changes & Step-by-Step Mechanism:** Durable agent and storage runtimes attach unique idempotency keys to every side-effecting call and commit shared state through majority-vote replicated logs (Raft). Unique request IDs let servers return cached results on retries instead of executing twice, while overlapping majority quorums make split-brain rival leaders impossible.
 4. **The Hard Limit It Hits (`information` — Information Limit):** A system cannot recover a hidden fact that was never measured, or that was lost before the decision. Over real networks, a lost reply looks identical to a lost request, and a cable cut looks identical to a crashed server.
 5. **What Test Proves It Wrong (Disproof Test):** If a server wipes its deduplication table after a crash before clients finish retrying, duplicate charges execute a second time.
 

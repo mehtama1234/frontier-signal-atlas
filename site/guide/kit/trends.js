@@ -314,7 +314,7 @@ window.FSA_TRENDS = [
 },
 {
 "slug": "datacenter-power-hbm-optical-walls",
-"title": "Datacenter Power, Cooling, fast chip memory & Interconnect Walls",
+"title": "Datacenter Power, Cooling, high-bandwidth memory (HBM) & Interconnect Walls",
 "theme": "AI Infrastructure, Distributed Training & Inference Serving",
 "maturity": "bottlenecked",
 "limit": "boundary_constraint",
@@ -541,7 +541,7 @@ window.FSA_TRENDS = [
 "limit": "sample_support",
 "status": "draft_awaiting_meaning_review",
 "claims": false,
-"disproof": "If scalar-reward RL matches or beats trace-guided reflective prompt evolution under an identical 100-step-by-step trial budget on unseen multi-step agent tasks, then textual diagnostic traces do not confer the claimed sample-support advantage.",
+"disproof": "If scalar-reward RL matches or beats trace-guided reflective prompt evolution under an identical 100-trial budget on unseen multi-step agent tasks, then textual diagnostic traces do not confer the claimed sample-support advantage.",
 "file": "analysis/trends/gepa-reflective-prompt-evolution-vs-rl.json",
 "lStatus": 11,
 "lDisproof": 25
@@ -554,7 +554,7 @@ window.FSA_TRENDS = [
 "limit": "waiting_or_movement",
 "status": "draft_awaiting_meaning_review",
 "claims": false,
-"disproof": "If unfused eager PyTorch ops achieved the same tokens/sec and fast chip memory utilization as fused SRAM-tiled kernels (FlashMLA/Triton) on long-context inference, custom kernel fusion would not matter.",
+"disproof": "If unfused eager PyTorch ops achieved the same tokens/sec and high-bandwidth memory (HBM) utilization as fused SRAM-tiled kernels (FlashMLA/Triton) on long-context inference, custom kernel fusion would not matter.",
 "file": "analysis/trends/gpu-kernel-engineering-and-ml-compilers.json",
 "lStatus": 11,
 "lDisproof": 25
@@ -658,7 +658,7 @@ window.FSA_TRENDS = [
 "limit": "waiting_or_movement",
 "status": "draft_awaiting_meaning_review",
 "claims": false,
-"disproof": "If fusing elementwise ops into SRAM tiles and capturing static CUDA Graphs fails to reduce fast chip memory bytes transferred or idle profiler gaps on a GPU trace, then memory round-trips and launch stalls were not the bottleneck.",
+"disproof": "If fusing elementwise ops into SRAM tiles and capturing static CUDA Graphs fails to reduce high-bandwidth memory (HBM) bytes transferred or idle profiler gaps on a GPU trace, then memory round-trips and launch stalls were not the bottleneck.",
 "file": "analysis/trends/kernel-compilers-and-io-aware-execution.json",
 "lStatus": 11,
 "lDisproof": 25
@@ -697,7 +697,7 @@ window.FSA_TRENDS = [
 "limit": "boundary_constraint",
 "status": "draft_awaiting_meaning_review",
 "claims": false,
-"disproof": "If expanding the lifted coordinate dictionary fails to reduce multi-step step-by-step trial error or causes fitted linear updates to diverge outside the narrow training trajectory, then the chosen finite subspace does not approximately close under the dynamics.",
+"disproof": "If expanding the lifted coordinate dictionary fails to reduce multi-step trial error or causes fitted linear updates to diverge outside the narrow training trajectory, then the chosen finite subspace does not approximately close under the dynamics.",
 "file": "analysis/trends/linear-operator-koopman-models.json",
 "lStatus": 11,
 "lDisproof": 25
@@ -1113,7 +1113,7 @@ window.FSA_TRENDS = [
 "limit": "waiting_or_movement",
 "status": "draft_awaiting_meaning_review",
 "claims": false,
-"disproof": "If doubling the number of routed experts across nodes leaves All-to-All dispatch time negligible and single-user fast chip memory footprint flat, then expert movement and capacity walls are not binding.",
+"disproof": "If doubling the number of routed experts across nodes leaves All-to-All dispatch time negligible and single-user high-bandwidth memory (HBM) footprint flat, then expert movement and capacity walls are not binding.",
 "file": "analysis/trends/sparse-moe-routing-and-expert-parallelism.json",
 "lStatus": 11,
 "lDisproof": 25
