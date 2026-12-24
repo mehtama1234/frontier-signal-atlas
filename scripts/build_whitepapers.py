@@ -24,6 +24,7 @@ ROOT = Path(__file__).resolve().parents[1]
 if str(ROOT / "scripts") not in sys.path:
     sys.path.insert(0, str(ROOT / "scripts"))
 from whitepaper_future_commercial import FUTURE_AND_COMMERCIAL  # noqa: E402
+from course_counts import counts as course_counts, harvest_note_text  # noqa: E402
 
 WP_DIR = ROOT / "whitepapers"
 DATA_DIR = ROOT / "data"
@@ -392,7 +393,7 @@ def build_master_whitepaper(
         "subtitle": (
             f"Plain-Language Map of 20 Frontier Topics, {len(trends)} Pinned Trends, {len(papers)} Papers, "
             f"{lab_results.get('labs_total', 8)} CPU Verification Labs, {bet_count} Stress Tests & "
-            f"{course_graph.get('repo_count', 31)} Courses"
+            f"{course_counts(course_graph)[0]} Courses ({harvest_note_text(course_graph)})"
         ),
         "north_star_id": "atlas-os",
         "north_star_name": "All 5 Platform Pillars",
@@ -429,7 +430,7 @@ def build_master_whitepaper(
             {"step": 5, "question": "What habit turns this map into reliable engineering?", "answer": "Pinning every claim to a real source file, pairing every explanation with a test that could prove it wrong, and waiting for human Meaning Review before trusting any claim."},
         ],
         "why_ladder": {
-            "what_changed": "Mapped all 20 frontier topics, 94 pinned trends, 16 papers, 8 CPU verification labs, and 31 university courses onto 6 plain physical and logical limits.",
+            "what_changed": f"Mapped all 20 frontier topics, 94 pinned trends, 16 papers, 8 CPU verification labs, and {course_counts(course_graph)[0]} university courses ({harvest_note_text(course_graph)}) onto 6 plain physical and logical limits.",
             "why_it_helps": "Naming the exact limit matches each failure to its real fix—exact pass-fail checks for loose scores, smaller stored numbers and batching for memory wires, and hard permission locks for safety boundaries—instead of blind scaling.",
             "why_that_matters": "Prevents wasted spending and silent failures by exposing the exact information, movement, delay, data, boundary, or scoring limit up front.",
             "fundamental_limit": "information",
@@ -448,8 +449,9 @@ def build_master_whitepaper(
             "bet_benchmarks": bet_count,
             "bet_verdicts": dict(verdicts),
             "north_stars": len(vision_map.get("north_stars", [])),
-            "course_repos": course_graph.get("repo_count", 31),
-            "course_packets": course_graph.get("total_packets", 709),
+            "course_repos": course_counts(course_graph)[0],
+            "course_packets": course_counts(course_graph)[1],
+            "course_harvest_note": harvest_note_text(course_graph),
         },
         "pillar_summaries": [
             {

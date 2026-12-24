@@ -10,6 +10,8 @@ import json
 from collections import defaultdict
 from typing import Callable
 
+from course_counts import harvest_note_html
+
 LIMIT_LABELS = {
     "information": "Information",
     "waiting_or_movement": "Waiting / Movement",
@@ -137,7 +139,8 @@ def build_search_page(
 
     hero = f"""<p class="eyebrow">Zero-Dependency Cross-Atlas Search Engine</p>
 <h1>Instant Search ({len(records)} Indexed Items)</h1>
-<p class="lede">Search across all {len(trends)} 3-lens frontier trends, {len(bets)} benchmarked collision bets, {len(signal_data.get('signals', []))} pinned signals, and {graph['total_packets']} first-principles course packets from {graph['repo_count']} repositories. Press <code>/</code> or <code>⌘K</code> anytime to focus.</p>"""
+<p class="lede">Search across all {len(trends)} 3-lens frontier trends, {len(bets)} benchmarked collision bets, {len(signal_data.get('signals', []))} pinned signals, and {graph['total_packets']} first-principles course packets from {graph['repo_count']} repositories. Press <code>/</code> or <code>⌘K</code> anytime to focus.</p>
+<p class="hs-note">{harvest_note_html(graph)}</p>"""
 
     limit_pills = ['<button class="pill active" data-slim="all">All limits</button>'] + [
         f'<button class="pill" data-slim="{k}">{_esc(v)}</button>' for k, v in LIMIT_LABELS.items()
@@ -375,7 +378,8 @@ def build_graph_page(
 
     hero = f"""<p class="eyebrow">Cross-Repo First-Principles Knowledge Graph</p>
 <h1>Concept Flow Graph &amp; Prerequisite Navigator</h1>
-<p class="lede">Trace how {graph['total_packets']} validated packets across {graph['repo_count']} course repositories flow through the 6 Fundamental Limits into {len(trends)} frontier trends and {len(bets)} benchmarked collision bets.</p>"""
+<p class="lede">Trace how {graph['total_packets']} validated packets across {graph['repo_count']} course repositories flow through the 6 Fundamental Limits into {len(trends)} frontier trends and {len(bets)} benchmarked collision bets.</p>
+<p class="hs-note">{harvest_note_html(graph)}</p>"""
 
     main = f"""<section class="panel">
   <p class="eyebrow">Interactive 3-Tier Flow Map</p>

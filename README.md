@@ -4,7 +4,7 @@ Cross-domain **Themes, Subthemes & Frontier Trends Decision Engine** connecting 
 
 ## What Is Inside (v2)
 
-- **31-Repo First-Principles Graph** (`data/course-graph.json`): 709 harvested Why-Ladder & MML packets across 31 sibling course repos (including UPenn CIS 6280: World Models), indexed by the **6 fundamental limits**.
+- **First-Principles Course Graph** (`data/course-graph.json`): 59 harvested Why-Ladder & MML packets across 5 sibling course repos, indexed by the **6 fundamental limits** (Measured; latest harvest: 5 of about 35 course repos). An older harvest (2026-12-13, commit 5f36358) counted 709 packets across 31 repos, including UPenn CIS 6280: World Models.
 - **20 Cross-Cutting Themes × 95 3-Lens Trend Briefs** (`data/taxonomy.json`, `analysis/trends/`): Validated by `scripts/trend_gate.py` (Academia · Industrial Lab · Industry · Gap Diagnosis + 5-Rung Why-Ladder + 3-Layer MML + SHA-256 provenance), including **12 end-to-end World Models & Control trends** spanning mechanisms, production verticals (Waymo World Model / Genie 3, NVIDIA Cosmos, Wayve GAIA, DeepMind GenCast, AIDO Cell, CWM/WorldCoder), and physics/control evaluation (WorldMark, Physics-IQ Verified, WorldModelBench, WorldScore).
 - **End-to-End World Models Radar** (`site/world-models.html`): Single cockpit view unifying all 3 World-Model themes, 12 3-lens trends, live evidence signals, and World-Model collision bets.
 - **Module 1 — Meaning-Review & Recall-First Workbench** (`site/workbench.html`, `scripts/review_ledger.py`, `data/review-ledger.json`): Hidden-rubric transfer puzzle attempts, `Accept / Revise / Reject` review decisions, spaced-revisit queue (`+3d / +14d / +45d`), and CLI export.
@@ -15,7 +15,7 @@ Cross-domain **Themes, Subthemes & Frontier Trends Decision Engine** connecting 
 ## Workflow & Validation
 
 ```bash
-python3 scripts/harvest_courses.py          # Refresh 31-repo course graph
+python3 scripts/harvest_courses.py          # Refresh the course graph (needs the sibling course repos checked out)
 python3 scripts/validate_all.py             # Validate trends, signals, review ledger, bets, and rebuild site/
 python3 scripts/e2e_site.py                 # Playwright desktop+mobile interactive E2E test
 python3 scripts/review_ledger.py status     # Check human Meaning Review progress

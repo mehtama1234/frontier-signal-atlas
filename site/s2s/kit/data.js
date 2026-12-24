@@ -42,14 +42,6 @@ window.FSA = {
    "note": ""
   },
   {
-   "id": "N-06",
-   "v": "709 · 31",
-   "what": "Packets and repositories the README states",
-   "ev": "conflict",
-   "src": "README.md:7",
-   "note": "The graph file says 59 packets across 5 repos (N-04, N-05)."
-  },
-  {
    "id": "N-07",
    "v": "31",
    "what": "Course repositories AGENTS.md names",
@@ -191,7 +183,7 @@ window.FSA = {
    "what": "Code that sets claims_allowed to true after an accept",
    "ev": "unknown",
    "src": "policy: data/review-ledger.json:9",
-   "note": "The policy says only an accept sets claims_allowed=true. The recorder (scripts/review_ledger.py:50-71) only appends a ledger entry. No script in scripts/ or engine/ writes claims_allowed = True. The site's option labelled “Accept (promote claims_allowed)” (scripts/build_site.py:378) promotes nothing."
+   "note": "The policy says only an accept sets claims_allowed=true. The recorder (scripts/review_ledger.py:50-71) only appends a ledger entry. No script in scripts/ or engine/ writes claims_allowed = True. The site's option labelled “Accept (promote claims_allowed)” (scripts/build_site.py:380) promotes nothing."
   },
   {
    "id": "N-26",
@@ -207,7 +199,7 @@ window.FSA = {
    "tag": "01",
    "name": "Course packets",
    "repo": "59",
-   "readme": "709",
+   "readme": "59",
    "href": "evidence.html?n=N-04"
   },
   {
@@ -303,7 +295,7 @@ window.FSA = {
  },
  "pairs": [
   [
-   709,
+   59,
    59,
    false
   ],

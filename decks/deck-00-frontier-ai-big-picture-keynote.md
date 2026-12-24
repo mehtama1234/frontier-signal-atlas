@@ -10,7 +10,7 @@
 **Six Fundamental Walls, 20 Themes, 94 Pinned Trends & 5 Platform North Stars**
 
 - 94 evidence-pinned trends across Academia, Industrial Labs, and Industry
-- 31 first-principles courses (709 packets) + 16 pinned paper findings
+- 5 first-principles courses (59 packets; Measured; latest harvest: 5 of about 35 course repos) + 16 pinned paper findings
 - 8/8 pillar labs & 20/20 collision bet benchmarks verified with zero GPU
 - Honest gate: all drafts stay at claims_allowed = false until human Meaning Review
 
@@ -163,7 +163,7 @@
 ## Slide 13: Five Platform OS North Stars Built From These Six Walls
 *Platform Visionary Map · ~3.5 min · Layout: `north_stars` · Visual: `iso25d_pillar:ai-native-software-factories-and-vericoding`*
 
-**Turning 94 trends and 31 courses into concrete, verifiable operating systems.**
+**Turning 94 trends and 5 courses (Measured; latest harvest: 5 of about 35 course repos) into concrete, verifiable operating systems.**
 
 - AtlasOS: pins every paper and trend to SHA-256 sources until human Meaning Review
 - FabricOS: cuts memory-wire stalls with compact 4-bit numbers, tight memory packing, and grouped user output
@@ -181,7 +181,7 @@
 - Before: Guess a bigger model -> Hope soft scores hold -> Discover failure in production
 - After: Name the binding wall -> Add a hard verifier / byte cut / safety fence -> Run disproof test
 - Before: Unpinned slides and blog claims -> After: SHA-256 source ledger + Meaning Review gate
-- Before: Siloed courses and papers -> After: Unified Atlas linking 31 courses to live architecture
+- Before: Siloed courses and papers -> After: Unified Atlas linking 5 courses (Measured; latest harvest: 5 of about 35 course repos) to live architecture
 
 > **Speaker Notes:** This slide maps directly to signal-desk-ui's CnBeforeAfterBoard in the interactive Next.js presenter.
 

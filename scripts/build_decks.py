@@ -96,7 +96,7 @@ def build_keynote_deck(master_wp: dict[str, Any], whitepapers: list[dict[str, An
             "subtitle": f"Six Fundamental Walls, {st['themes']} Themes, {st['trends']} Pinned Trends & {st['north_stars']} Platform North Stars",
             "bullets": [
                 f"{st['trends']} evidence-pinned trends across Academia, Industrial Labs, and Industry",
-                f"{st['course_repos']} first-principles courses ({st['course_packets']} packets) + {st['papers']} pinned paper findings",
+                f"{st['course_repos']} first-principles courses ({st['course_packets']} packets; {st['course_harvest_note']}) + {st['papers']} pinned paper findings",
                 f"{st['pillar_labs_passed']}/{st['pillar_labs_total']} pillar labs & {st['bet_benchmarks']}/{st['bet_benchmarks']} collision bet benchmarks verified with zero GPU",
                 "Honest gate: all drafts stay at claims_allowed = false until human Meaning Review",
             ],
@@ -285,7 +285,7 @@ def build_keynote_deck(master_wp: dict[str, Any], whitepapers: list[dict[str, An
             "layout": "north_stars",
             "kicker": "Platform Visionary Map",
             "title": "Five Platform OS North Stars Built From These Six Walls",
-            "subtitle": "Turning 94 trends and 31 courses into concrete, verifiable operating systems.",
+            "subtitle": f"Turning 94 trends and {st['course_repos']} courses ({st['course_harvest_note']}) into concrete, verifiable operating systems.",
             "bullets": [
                 "AtlasOS: pins every paper and trend to SHA-256 sources until human Meaning Review",
                 "FabricOS: cuts memory-wire stalls with compact 4-bit numbers, tight memory packing, and grouped user output",
@@ -306,7 +306,7 @@ def build_keynote_deck(master_wp: dict[str, Any], whitepapers: list[dict[str, An
                 "Before: Guess a bigger model -> Hope soft scores hold -> Discover failure in production",
                 "After: Name the binding wall -> Add a hard verifier / byte cut / safety fence -> Run disproof test",
                 "Before: Unpinned slides and blog claims -> After: SHA-256 source ledger + Meaning Review gate",
-                "Before: Siloed courses and papers -> After: Unified Atlas linking 31 courses to live architecture",
+                f"Before: Siloed courses and papers -> After: Unified Atlas linking {st['course_repos']} courses ({st['course_harvest_note']}) to live architecture",
             ],
             "visual": {"kind": "before_after", "key": "master"},
             "timing_min": 3.0,
@@ -803,7 +803,7 @@ def build_investor_deck(
             "subtitle": "Every asset below is generated deterministically from pinned local files and verified by automated gates.",
             "bullets": [
                 f"9 Plain-Language Whitepapers & 7 Presentation Decks (Vector PDF + PowerPoint)",
-                f"{stats['trends']} Source-Pinned Trends across {stats['themes']} Frontier Topics & {stats['course_repos']} Course Repos",
+                f"{stats['trends']} Source-Pinned Trends across {stats['themes']} Frontier Topics & {stats['course_repos']} Course Repos ({stats['course_harvest_note']})",
                 f"{stats['pillar_labs_passed']}/{stats['pillar_labs_total']} Laptop Verification Labs & {stats['bet_benchmarks']} Stress-Test Benchmarks",
                 "24-route Next.js Studio + 15-router FastAPI Backend + 187 Passing Frontend Tests",
             ],

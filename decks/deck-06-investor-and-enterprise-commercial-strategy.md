@@ -121,7 +121,7 @@
 **Every asset below is generated deterministically from pinned local files and verified by automated gates.**
 
 - 9 Plain-Language Whitepapers & 7 Presentation Decks (Vector PDF + PowerPoint)
-- 94 Source-Pinned Trends across 20 Frontier Topics & 31 Course Repos
+- 94 Source-Pinned Trends across 20 Frontier Topics & 5 Course Repos (Measured; latest harvest: 5 of about 35 course repos)
 - 8/8 Laptop Verification Labs & 20 Stress-Test Benchmarks
 - 24-route Next.js Studio + 15-router FastAPI Backend + 187 Passing Frontend Tests
 

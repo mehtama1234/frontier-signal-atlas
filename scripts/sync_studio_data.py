@@ -23,7 +23,7 @@ def main() -> int:
     if bets_src.exists():
         (FRONTEND_DATA / "bet-results.json").write_text(bets_src.read_text(encoding="utf-8"), encoding="utf-8")
 
-    # 3. Course Academy (28 repos + 709 packets + 8 NotebookLM podcast companion kits)
+    # 3. Course Academy (course repos and packets from data/course-graph.json + NotebookLM podcast companion kits)
     graph = json.loads((ROOT / "data" / "course-graph.json").read_text(encoding="utf-8"))
     nb_dir = ROOT / "data" / "exports" / "notebooklm"
     podcasts = []
