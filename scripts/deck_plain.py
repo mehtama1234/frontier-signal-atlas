@@ -130,11 +130,43 @@ def lint_text(text: str) -> tuple[list[str], list[str]]:
     return errors, warnings
 
 
+COUNTS_PATH = WORDS_DIR.parent.parent / "data" / "repo-counts.json"
+COUNT_TOKEN_RE = re.compile(r"\{count:([a-z_]+)\}")
+
+
+def repo_counts() -> dict[str, Any]:
+    """The Measured counts written by scripts/repo_counts.py."""
+    return json.loads(COUNTS_PATH.read_text(encoding="utf-8"))
+
+
+def fill_counts(value: Any, counts: dict[str, Any] | None = None) -> Any:
+    """Replace {count:key} tokens with the value from data/repo-counts.json ({count:counted_on} gives the date)."""
+    counts = counts if counts is not None else repo_counts()
+
+    def one(text: str) -> str:
+        def sub(m: re.Match[str]) -> str:
+            if m.group(1) not in counts:
+                raise SystemExit(f"deck_plain: unknown count token {m.group(0)}")
+            return str(counts[m.group(1)])
+
+        return COUNT_TOKEN_RE.sub(sub, text)
+
+    if isinstance(value, str):
+        return one(value)
+    if isinstance(value, list):
+        return [fill_counts(v, counts) for v in value]
+    if isinstance(value, dict):
+        return {k: fill_counts(v, counts) for k, v in value.items()}
+    return value
+
+
 def load(rel: str) -> dict[str, Any] | None:
+    """A plain-words file, with {count:key} tokens filled from data/repo-counts.json."""
     path = WORDS_DIR / rel
     if not path.exists():
         return None
-    return json.loads(path.read_text(encoding="utf-8"))
+    data = json.loads(path.read_text(encoding="utf-8"))
+    return fill_counts(data) if COUNT_TOKEN_RE.search(json.dumps(data)) else data
 
 
 def require_no_new_numbers(where: str, plain: Any, source: Any, allowed: Iterable[str] = ()) -> None:
@@ -154,7 +186,7 @@ def apply_slide(slide: dict[str, Any], override: dict[str, Any] | None, where: s
     if not override:
         return slide
     small = {str(i) for i in range(0, 11)}
-    require_no_new_numbers(where, override, [slide, deck_source], allowed=small)
+    require_no_new_numbers(where, override, [slide, deck_source, repo_counts()], allowed=small)
     require_clean(where, override)
     out = dict(slide)
     for key in ("kicker", "title", "subtitle", "bullets", "speaker_notes"):

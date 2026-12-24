@@ -22,7 +22,7 @@
     "why_that_matters": "Exact closure of the linear operator requires an infinite function space, so any finite computer model faces a hard truncation boundary where missing observables leak approximation error or instability back into long-horizon step-by-step trials.",
     "fundamental_limit": "boundary_constraint",
     "simple_picture": "Lifting a curved physical trajectory into a higher-dimensional feature list lets a single linear matrix step predict the motion forward, provided the feature list captures every active mode.",
-    "disproof_test": "If expanding the lifted coordinate dictionary fails to reduce multi-step step-by-step trial error or causes fitted linear updates to diverge outside the narrow training trajectory, then the chosen finite subspace does not approximately close under the dynamics."
+    "disproof_test": "If expanding the lifted coordinate dictionary fails to reduce multi-step trial error or causes fitted linear updates to diverge outside the narrow training trajectory, then the chosen finite subspace does not approximately close under the dynamics."
   },
   "mml": {
     "layer_1": {

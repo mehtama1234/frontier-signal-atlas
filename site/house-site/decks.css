@@ -140,8 +140,21 @@
 
 @media (prefers-reduced-motion:reduce){*{scroll-behavior:auto !important}}
 @media print{
-  .dv-top,.dv-controls,.dv-skip,.dv-acts{display:none !important}
-  .dv-page{background:var(--paper)}
-  .dv-slide{break-inside:avoid;page-break-inside:avoid;border:0}
-  .dv-notes{display:block}
+  /* One slide per 16:9 page. Speaker notes stay on screen and in the PowerPoint files. */
+  @page{size:13.333in 7.5in;margin:0}
+  html{font-size:14px}
+  .dv-top,.dv-controls,.dv-skip,.dv-acts,.dv-notes{display:none !important}
+  .dv-page,body{background:var(--paper)}
+  .dv-deck{padding:0;margin:0;max-width:none;gap:0}
+  .dv-slide{break-after:page;page-break-after:always;border:0;border-radius:0;box-shadow:none;
+    margin:0;padding:.35in .5in;min-height:0;overflow:hidden}
+  .dv-slide:last-of-type{break-after:auto;page-break-after:auto}
+  .dv-slide h1{font-size:2.4rem}
+  .dv-slide h2{font-size:1.8rem}
+  .dv-opening{font-size:1.05rem}
+  .dv-slide:has(.dv-labgrid){grid-template-columns:minmax(0,1fr) minmax(0,2.2fr);gap:var(--s3)}
+  .dv-labgrid{grid-template-columns:repeat(4,minmax(0,1fr));gap:var(--s1)}
+  .dv-labgrid .dv-bars{padding:var(--s1)}
+  .dv-labgrid .dv-bars ul{gap:var(--s1)}
+  .dv-labgrid .dv-bars__src,.dv-labgrid ~ .dv-fig__cap{font-size:14px}
 }

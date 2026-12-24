@@ -23,7 +23,7 @@ This deck explains how engineers make AI programs run faster and cheaper on real
   - `deploying`, in use in real company systems: 5
   - `inflecting`, moving from lab tests into early real use: 4
 - **Review status:** Draft. `claims_allowed: false` means no claim here is approved yet. A person must finish the Meaning Review first (`review_status: draft_awaiting_meaning_review`).
-- **Source file:** `platform/frontend/src/data/frontier-landscape.json`. Its SHA-256 fingerprint starts `22bdcbe6939f3132`.
+- **Source file:** `platform/frontend/src/data/frontier-landscape.json`. Its SHA-256 fingerprint starts `fc28aebe61e1019b`.
 
 <!-- Speaker Notes: This deck covers Efficient AI Systems, Compression & Hardware Co-Design. It holds 10 subtopics (Measured). They draw on 2 course repositories (Measured). No claim is approved yet: claims_allowed: false stays on until a person finishes the Meaning Review. -->
 
@@ -299,7 +299,7 @@ This is the plan for the topic's drawing. It is drawn as a cut-away block in fou
 # What This Deck Does Not Show
 
 - **No approved claims (`claims_allowed: false`):** all 10 subtopics in `efficient_ai_systems_and_hardware_codesign` are drafts (`draft_awaiting_meaning_review`). A person must finish the Meaning Review (`Accept / Revise / Reject`) before any claim counts.
-- **No new measurements:** every line here is built from one file, `frontier-landscape.json`. Its fingerprint starts `22bdcbe6939f3132248f463f`.
+- **No new measurements:** every line here is built from one file, `frontier-landscape.json`. Its fingerprint starts `fc28aebe61e1019b8262d5c7`.
 - **No promise that a method works everywhere:** each method stops working outside its stated condition. Run each slide's disproof test on your own data first.
 - **Where to check each subtopic at its source:**
   - `mit-65940-efficient-ai-concepts-research` -> `analysis/why-ladder/llm-outlier-quantization-awq-smoothquant.json` (fingerprint starts `54ab899867daa467`)

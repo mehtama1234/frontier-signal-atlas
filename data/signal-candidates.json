@@ -44,9 +44,9 @@
     },
     {
       "slug": "datacenter-power-hbm-optical-walls",
-      "title": "Datacenter Power, Cooling, fast chip memory & Interconnect Walls",
+      "title": "Datacenter Power, Cooling, high-bandwidth memory (HBM) & Interconnect Walls",
       "signal_count": 1,
-      "gap_diagnosis": "Algorithmic benchmarks assume elastic, free compute, whereas real 2026 deployment is physically gated by megawatts per rack, liquid cooling, fast chip memory capacity, and inter-node optical bandwidth."
+      "gap_diagnosis": "Algorithmic benchmarks assume elastic, free compute, whereas real 2026 deployment is physically gated by megawatts per rack, liquid cooling, high-bandwidth memory (HBM) capacity, and inter-node optical bandwidth."
     },
     {
       "slug": "defense-in-depth-and-elicitation-evals",

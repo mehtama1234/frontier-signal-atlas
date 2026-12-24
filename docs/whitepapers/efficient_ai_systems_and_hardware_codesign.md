@@ -1,7 +1,7 @@
 # Efficient AI Systems, Compression & Hardware Co-Design
 
 > **Topic ID:** `efficient_ai_systems_and_hardware_codesign` | **Subtopics:** 10 | **Review Gate:** `claims_allowed: false` | `review_status: draft_awaiting_meaning_review`
-> **Pinned Source:** `platform/frontend/src/data/frontier-landscape.json` (`22bdcbe6939f3132248f463fafdaa3b7fbdff744eba01b2487d701e0d823cf90`)
+> **Pinned Source:** `platform/frontend/src/data/frontier-landscape.json` (`fc28aebe61e1019b8262d5c7411a3bad8bd84677d87404e3a625f6736eb3c413`)
 
 ## 1. Plain-Language Big Picture
 
@@ -26,6 +26,7 @@ Current maturity mix: `bottlenecked`: 1, `deploying`: 5, `inflecting`: 4.
 | `fp8` | An 8-bit floating-point number format that halves memory transfers compared with 16-bit formats while keeping wide numeric range. |
 | `fp4` | A 4-bit floating-point number format that cuts stored weight size roughly fourfold compared with 16-bit formats at higher rounding risk. |
 | `int4` | A 4-bit whole-number storage format that packs eight stored model numbers into a single 32-bit memory slot. |
+| `hbm` | High Bandwidth Memory, the large main memory bank stacked beside an AI chip that holds billions of weights but moves data slower than on-chip memory. |
 | `sram` | Static Random-Access Memory, tiny ultra-fast memory sitting directly inside the chip right next to the math units. |
 | `nvlink` | A high-speed direct wire link between AI chips that lets them share numbers far faster than standard server network cables. |
 | `prefill` | The first serving stage that reads an entire user prompt in parallel across the chip to build the initial saved prompt memory. |
@@ -84,7 +85,7 @@ Current maturity mix: `bottlenecked`: 1, `deploying`: 5, `inflecting`: 4.
 1. **Why This Is a Real Problem:** How can serving systems handle book-length chats for many users without running out of GPU memory room? Reserving one giant empty strip per chat wastes most of the chip memory room. Breaking stored notes into small blocks lets you fill gaps and share common starts across users. In long texts, most heads only need the first few input items and the most recent items, so they can skip older middle items.
 2. **When This Answer Flips:** If every chat is short, fixed-length, and demands all heads to cross-reference every token, static buffers work without paging or skipping.
 3. **What Actually Changes & Step-by-Step Mechanism:** Replacing contiguous max-length KV buffers and dense all-head attention with non-contiguous paged KV blocks, copy-on-write prefix sharing, attention-sink retention. In addition, retrieval-vs-streaming head separation (DuoAttention / LServe). Block paging removes internal fragmentation from unknown output lengths, while restricting non-retrieval heads to opening sink tokens plus a recent window cuts KV bytes fetched per generated token.
-4. **The Hard Limit It Hits (`waiting_or_movement` — Waiting or Movement Limit):** Moving data across memory, wires, or physical distance takes real time and energy even when math is fast. Autoregressive decoding must haul the entire live saved prompt memory from fast chip memory for every single generated token, so memory capacity and bandwidth strictly cap concurrent users and speed.
+4. **The Hard Limit It Hits (`waiting_or_movement` — Waiting or Movement Limit):** Moving data across memory, wires, or physical distance takes real time and energy even when math is fast. Autoregressive decoding must haul the entire live saved prompt memory from high-bandwidth memory (HBM) for every single generated token, so memory capacity and bandwidth strictly cap concurrent users and speed.
 5. **What Test Proves It Wrong (Disproof Test):** If compressing streaming heads to sink-plus-window causes needle-in-a-haystack recall to collapse even when retrieval heads keep full KV history. Then attention roles are not separable across heads.
 
 #### 3-Lens Triangulation
@@ -92,7 +93,7 @@ Current maturity mix: `bottlenecked`: 1, `deploying`: 5, `inflecting`: 4.
 - **Academia:** Long-context systems studies in MIT 6.5940 show that softmax attention dumps unused probability mass onto opening sink tokens (StreamingLLM). It also separates into a small set of retrieval heads plus many local streaming heads (DuoAttention).
 - **Industrial Lab:** Labs pair PagedAttention block tables and prefix sharing with hierarchical sparse KV paging (LServe) to cut both prefill and decode memory traffic across 100k+ token windows.
 - **Industry:** Production LLM engines rely on paged KV blocks and continuous iteration-level batching to eliminate 60%+ memory fragmentation. At the same time, sparse head-level KV eviction is beginning to enter long-context agent serving.
-- **Gap Diagnosis:** Paging eliminates wasted empty slots, but truly million-token agent traces still outgrow single-GPU fast chip memory unless retrieval and streaming heads are separated without hurting needle-in-a-haystack recall.
+- **Gap Diagnosis:** Paging eliminates wasted empty slots, but truly million-token agent traces still outgrow single-GPU high-bandwidth memory (HBM) unless retrieval and streaming heads are separated without hurting needle-in-a-haystack recall.
 
 ### 2.3 Hardware-Co-Designed Edge Search, Patch SRAM & Ahead-of-Time Codegen
 
@@ -125,15 +126,15 @@ Current maturity mix: `bottlenecked`: 1, `deploying`: 5, `inflecting`: 4.
 
 1. **Why This Is a Real Problem:** Why do two programs running the exact same math finish at totally different speeds on the same chip? Running the exact same math crawls if the chip pauses before every tiny step and takes extra trips to a distant shed. Keeping small chunks on a fast local desk lets the chip finish a whole bundle before writing back. Cutting pauses and shed trips makes the same math fly.
 2. **When This Answer Flips:** If every single math step is already huge enough to hide launch pauses and fits on the local desk, extra bundling and tiling add little speed.
-3. **What Actually Changes & Step-by-Step Mechanism:** Replacing unfused eager kernel launches and fast chip memory-materialized intermediate tables with SRAM-tiled fused kernels (FlashAttention/Triton) and replayable CUDA Graphs. Keeping intermediate blocks in on-chip SRAM eliminates redundant off-chip memory round-trips, while CUDA Graph capture removes repeated CPU-to-GPU launch pauses between tiny ops.
-4. **The Hard Limit It Hits (`waiting_or_movement` — Waiting or Movement Limit):** Moving data across memory, wires, or physical distance takes real time and energy even when math is fast. Off-chip chip memory speed grows far slower than chip arithmetic throughput, leaving compute cores idle whenever intermediate tensors spill to main memory.
-5. **What Test Proves It Wrong (Disproof Test):** If fusing elementwise ops into SRAM tiles. It also capturing static CUDA Graphs fails to reduce fast chip memory bytes transferred or idle profiler gaps on a GPU trace. Then memory round-trips and launch stalls were not the bottleneck.
+3. **What Actually Changes & Step-by-Step Mechanism:** Replacing unfused eager kernel launches and HBM-materialized intermediate tables with SRAM-tiled fused kernels (FlashAttention/Triton) and replayable CUDA Graphs. Keeping intermediate blocks in on-chip SRAM eliminates redundant off-chip memory round-trips, while CUDA Graph capture removes repeated CPU-to-GPU launch pauses between tiny ops.
+4. **The Hard Limit It Hits (`waiting_or_movement` — Waiting or Movement Limit):** Moving data across memory, wires, or physical distance takes real time and energy even when math is fast. Off-chip high-bandwidth memory (HBM) speed grows far slower than chip arithmetic throughput, leaving compute cores idle whenever intermediate tensors spill to main memory.
+5. **What Test Proves It Wrong (Disproof Test):** If fusing elementwise ops into SRAM tiles. It also capturing static CUDA Graphs fails to reduce high-bandwidth memory (HBM) bytes transferred or idle profiler gaps on a GPU trace. Then memory round-trips and launch stalls were not the bottleneck.
 
 #### 3-Lens Triangulation
 
-- **Academia:** Roofline analysis and IO-aware algorithms (FlashAttention, MIT 6.5940 Lab 1) prove that off-chip chip memory transfers and host kernel launch gaps. Not arithmetic math operations—dominate runtime whenever operations per byte sit below the hardware ridge point.
+- **Academia:** Roofline analysis and IO-aware algorithms (FlashAttention, MIT 6.5940 Lab 1) prove that off-chip high-bandwidth memory (HBM) transfers and host kernel launch gaps. Not arithmetic math operations—dominate runtime whenever operations per byte sit below the hardware ridge point.
 - **Industrial Lab:** Labs build warp-specialized SRAM-tiled kernels (FlashAttention-3, CUTLASS/CuTe, DeepSeek TileKernels) and compiler stacks (Triton, TorchInductor) to fuse elementwise ops and keep intermediate tiles inside fast on-chip SRAM.
-- **Industry:** Production inference servers capture static decode steps into CUDA Graphs and ship fused quantization-plus-attention kernels. As a result, GPUs spend cycles computing instead of stalling on Python/CPU dispatch or fast chip memory round-trips.
+- **Industry:** Production inference servers capture static decode steps into CUDA Graphs and ship fused quantization-plus-attention kernels. As a result, GPUs spend cycles computing instead of stalling on Python/CPU dispatch or high-bandwidth memory (HBM) round-trips.
 - **Gap Diagnosis:** Every new chip generation widens the gap between Tensor Core compute and chip memory speed. As a result, handwritten or compiler-fused IO-aware kernels matter more than shaving raw parameter counts.
 
 ### 2.5 Structured 2:4 N:M Sparsity & Hardware-Aligned Pruning
@@ -168,15 +169,15 @@ Current maturity mix: `bottlenecked`: 1, `deploying`: 5, `inflecting`: 4.
 1. **Why This Is a Real Problem:** How can a model hold hundreds of billions of weights while doing the math of a much smaller model, and what slows it down? A sparse expert model routes each word to just a few small specialist blocks instead of running every weight. Active math drops sharply, but all inactive specialists still take up memory room. If too many words crowd one expert or walk across chips to reach it, the whole step must wait.
 2. **When This Answer Flips:** If all experts fit inside one fast chip with balanced traffic, cross-chip walking disappears and active math stays tiny.
 3. **What Actually Changes & Step-by-Step Mechanism:** Replacing dense feed-forward layers (where every token uses 100% of weights). It uses routed Sparse Mixture-of-Experts sharded across GPUs via Expert Parallelism and overlapped All-to-All communication (DeepEP). Routing each token to a tiny subset of specialist experts slashes active arithmetic per token. At the same time, keeping total stored knowledge huge, and dedicated All-to-All kernels overlap token dispatch with local expert math.
-4. **The Hard Limit It Hits (`waiting_or_movement` — Waiting or Movement Limit):** Moving data across memory, wires, or physical distance takes real time and energy even when math is fast. Even though active math shrinks, every GPU must still hold large dormant expert weights in fast chip memory and shuffle tokens across interconnects whenever experts live on different chips.
-5. **What Test Proves It Wrong (Disproof Test):** If doubling the number of routed experts across nodes leaves All-to-All dispatch time negligible and single-user fast chip memory footprint flat. Then expert movement and capacity walls are not binding.
+4. **The Hard Limit It Hits (`waiting_or_movement` — Waiting or Movement Limit):** Moving data across memory, wires, or physical distance takes real time and energy even when math is fast. Even though active math shrinks, every GPU must still hold large dormant expert weights in high-bandwidth memory (HBM) and shuffle tokens across interconnects whenever experts live on different chips.
+5. **What Test Proves It Wrong (Disproof Test):** If doubling the number of routed experts across nodes leaves All-to-All dispatch time negligible and single-user high-bandwidth memory (HBM) footprint flat. Then expert movement and capacity walls are not binding.
 
 #### 3-Lens Triangulation
 
 - **Academia:** Conditional computation theory shows that activating only top-k experts per token decouples total parameter capacity from per-token math operations. Yet imbalanced routing collapses capacity onto a few hot experts.
 - **Industrial Lab:** Frontier labs (DeepSeek-V3/V4, Qwen3-MoE, Llama-4, gpt-oss-120b) pair auxiliary-loss-free load balancing with dedicated All-to-All Expert Parallelism kernels (DeepEP) and native FP8/MXFP4 expert weights.
-- **Industry:** Large-scale serving stacks (SGLang DP+EP on 96 H100s, vLLM, TensorRT-LLM) achieve massive token throughput on MoE models. However, small single-user batches still suffer because all expert weights must sit in fast chip memory even when few are active.
-- **Gap Diagnosis:** MoE cuts active math per token dramatically, yet shifts the bottleneck directly into fast chip memory capacity for dormant experts and cross-GPU All-to-All dispatch/combine network traffic.
+- **Industry:** Large-scale serving stacks (SGLang DP+EP on 96 H100s, vLLM, TensorRT-LLM) achieve massive token throughput on MoE models. However, small single-user batches still suffer because all expert weights must sit in high-bandwidth memory (HBM) even when few are active.
+- **Gap Diagnosis:** MoE cuts active math per token dramatically, yet shifts the bottleneck directly into high-bandwidth memory (HBM) capacity for dormant experts and cross-GPU All-to-All dispatch/combine network traffic.
 
 ### 2.7 3D/4D Distributed Parallelism & Native FP8/FP4 Pretraining
 

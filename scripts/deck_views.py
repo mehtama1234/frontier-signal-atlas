@@ -125,7 +125,13 @@ def bars(rows: list[tuple[str, float, str]], focus: int | None, unit: str, sourc
     for i, (name, value, shown) in enumerate(rows):
         w = round(value / top * 100, 2)
         cls = "dv-bar dv-bar--focus" if i == focus else "dv-bar"
-        bar = f'<rect class="{cls}" x="0" y="0" width="{w}" height="10"/>' if value else ""
+        if value:
+            bar = f'<rect class="{cls}" x="0" y="0" width="{w}" height="10"/>'
+        elif i == focus:
+            # A zero has no length; a thin mark at zero keeps the focus row visible without faking a value.
+            bar = f'<rect class="{cls} dv-bar--zero" x="0" y="0" width="1.2" height="10"/>'
+        else:
+            bar = ""
         items.append(
             f'<li><span class="dv-bars__k">{esc(name)}</span>'
             f'<svg class="dv-bars__b" viewBox="0 0 100 10" preserveAspectRatio="none" aria-hidden="true">'
@@ -175,7 +181,12 @@ def lab_figure(lab: dict[str, Any] | None, n: int, focus: bool) -> str:
     rows = [(pair["a"], a, fmt(a) + pair["short"]), (pair["b"], b, fmt(b) + pair["short"])]
     inner = bars(rows, 1 if focus else None, pair["unit"], f"{LAB_SOURCE} ({lab['lab_id']})",
                  f"Laptop lab {lab['lab_id']}: two runs compared")
-    return figure(inner, n, f"Laptop lab {lab['lab_id']}: the usual way against the changed way", "Simulated")
+    caption = f"Laptop lab {lab['lab_id']}: the usual way against the changed way"
+    if focus:
+        caption += ", with the changed way marked"
+    if focus and b == 0:
+        caption += f". The changed way scored 0, so its bar is only a thin rust mark at zero"
+    return figure(inner, n, caption, "Simulated")
 
 
 def all_labs_figure(labs: list[dict[str, Any]], n: int) -> str:

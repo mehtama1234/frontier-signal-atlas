@@ -1,7 +1,7 @@
 # Representation, Geometry & Efficient Sequence/Field Models
 
 > **Topic ID:** `representation_geometry_and_efficient_models` | **Subtopics:** 3 | **Review Gate:** `claims_allowed: false` | `review_status: draft_awaiting_meaning_review`
-> **Pinned Source:** `platform/frontend/src/data/frontier-landscape.json` (`22bdcbe6939f3132248f463fafdaa3b7fbdff744eba01b2487d701e0d823cf90`)
+> **Pinned Source:** `platform/frontend/src/data/frontier-landscape.json` (`fc28aebe61e1019b8262d5c7411a3bad8bd84677d87404e3a625f6736eb3c413`)
 
 ## 1. Plain-Language Big Picture
 
@@ -85,7 +85,7 @@ Current maturity mix: `deploying`: 1, `emerging`: 1, `inflecting`: 1.
 2. **When This Answer Flips:** A real computer must pick a finite cutoff for the list. If the bending rule never closes inside that cutoff, or if the system's mass or friction changes, the straight-line fit drifts.
 3. **What Actually Changes & Step-by-Step Mechanism:** Instead of linearizing a bending nonlinear system only near one operating point. The model lifts the raw state into a richer list of derived measurements. Such as squares, products, or learned features—and fits a fixed linear step-ahead rule on that lifted list. Tracking derived combinations alongside raw variables absorbs the bending interaction terms into the lifted coordinates. This allows global linear prediction, filtering, and control tools to operate across a wide region rather than failing the moment the state moves away from one point.
 4. **The Hard Limit It Hits (`boundary_constraint` — Boundary Constraint):** Hard physical, legal, safety, or logic rules block any answer outside a strict safe zone. Exact closure of the linear operator requires an infinite function space. As a result, any finite computer model faces a hard truncation boundary where missing observables leak approximation error or instability back into long-horizon step-by-step trials.
-5. **What Test Proves It Wrong (Disproof Test):** If expanding the lifted coordinate dictionary fails to reduce multi-step step-by-step trial error. Or causes fitted linear updates to diverge outside the narrow training trajectory. Then the chosen finite subspace does not approximately close under the dynamics.
+5. **What Test Proves It Wrong (Disproof Test):** If expanding the lifted coordinate dictionary fails to reduce multi-step trial error. Or causes fitted linear updates to diverge outside the narrow training trajectory. Then the chosen finite subspace does not approximately close under the dynamics.
 
 #### 3-Lens Triangulation
 

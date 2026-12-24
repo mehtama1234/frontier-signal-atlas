@@ -11,7 +11,7 @@
 ## Three-Lens Triangulation (Academia · Industrial Lab · Industry)
 
 - **Academia Signal**: Formal analysis of autoregressive video generation isolates two coupled bottlenecks: exposure bias under teacher forcing (where feeding clean ground-truth prefixes during training leaves the model uncalibrated to its own noisy step-by-step trial errors) and multi-step ODE/SDE sampling latency, driving Diffusion Forcing, Self Forcing, Causal Forcing, MeanFlow, and distribution-matching distillation (DMD/Drifting).
-- **Industrial Lab Signal**: Interactive video world models such as Genie, GAIA-4, and Self-Forcing++ combine causal KV-cached chunk generation with few-step flow maps and rolling self-step-by-step trial supervision so generated worlds respond to user or robot actions in real time over long horizons.
+- **Industrial Lab Signal**: Interactive video world models such as Genie, GAIA-4, and Self-Forcing++ combine causal KV-cached chunk generation with few-step flow maps and rolling self-generated step-by-step trial supervision so generated worlds respond to user or robot actions in real time over long horizons.
 - **Industry Deployment Signal**: Simulation and gaming studios want sub-100 ms interactive frame generation that remains visually coherent for minutes, yet production step-by-step trials still degrade in fine physics, memory persistence, and rare corner cases once the step-by-step trial exceeds the training horizon.
 - **Gap Diagnosis**: Self Forcing and few-step flow distillation narrow the training-test step-by-step trial gap and cut sampling latency by an order of magnitude, but distribution-matching teachers still bound physical accuracy to whatever short-horizon dynamics the teacher captured.
 

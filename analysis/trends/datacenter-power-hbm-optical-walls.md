@@ -1,4 +1,4 @@
-# Datacenter Power, Cooling, fast chip memory & Interconnect Walls
+# Datacenter Power, Cooling, high-bandwidth memory (HBM) & Interconnect Walls
 
 > **Review Gate**: `review_status: draft_awaiting_meaning_review` · `claims_allowed: false` · **Maturity**: `bottlenecked` · **Fundamental Limit**: `boundary_constraint`
 
@@ -10,14 +10,14 @@
 
 ## Three-Lens Triangulation (Academia · Industrial Lab · Industry)
 
-- **Academia Signal**: Computer-architecture and systems studies show chip math operations scaled far faster than off-chip electrical signaling, fast chip memory packaging yield, and grid-interconnection power capacity.
-- **Industrial Lab Signal**: Labs design architectures explicitly around interconnect domains (keeping MoE expert parallelism inside NVLink domains, compressing KV caches via MLA to cut fast chip memory footprint, and co-locating clusters near dedicated power).
+- **Academia Signal**: Computer-architecture and systems studies show chip math operations scaled far faster than off-chip electrical signaling, high-bandwidth memory (HBM) packaging yield, and grid-interconnection power capacity.
+- **Industrial Lab Signal**: Labs design architectures explicitly around interconnect domains (keeping MoE expert parallelism inside NVLink domains, compressing KV caches via MLA to cut high-bandwidth memory (HBM) footprint, and co-locating clusters near dedicated power).
 - **Industry Deployment Signal**: Hyperscalers face multi-year electrical transformer/grid queues, liquid-cooling retrofits for 100kW+ racks, and networking cost walls when scaling disaggregated inference and 100K-GPU training fabrics.
-- **Gap Diagnosis**: Algorithmic benchmarks assume elastic, free compute, whereas real 2026 deployment is physically gated by megawatts per rack, liquid cooling, fast chip memory capacity, and inter-node optical bandwidth.
+- **Gap Diagnosis**: Algorithmic benchmarks assume elastic, free compute, whereas real 2026 deployment is physically gated by megawatts per rack, liquid cooling, high-bandwidth memory (HBM) capacity, and inter-node optical bandwidth.
 
 ## 5-Rung Why-Ladder
 
-1. **What changed**: AI scaling shifted from a pure chip-count problem to a co-designed physical infrastructure problem spanning rack power/liquid cooling, fast chip memory capacity, NVLink domain topology, and optical networking.
+1. **What changed**: AI scaling shifted from a pure chip-count problem to a co-designed physical infrastructure problem spanning rack power/liquid cooling, high-bandwidth memory (HBM) capacity, NVLink domain topology, and optical networking.
 2. **Why it helps**: Designing model architectures (MLA, MoE sparsity, FP8/FP4) directly against rack-power and NVLink boundaries extracts higher tokens-per-watt and avoids cross-node communication cliffs.
 3. **Why that matters** (`boundary_constraint`): It hits a hard physical boundary_constraint: you cannot software-patch a missing electrical substation, an overheated rack, or a saturated copper link.
 4. **Simple picture**: Buying ten faster sports cars does not speed up your commute when the bridge into town only has two lanes and one gas station.

@@ -22,7 +22,7 @@
     "why_that_matters": "It directly attacks the sample_support limit: when a team only has dozens or hundreds of real agent runs, extracting rich textual credit assignment per step-by-step trial avoids waiting for tens of thousands of episodes before improving.",
     "fundamental_limit": "sample_support",
     "simple_picture": "A coach who reads game film and points out the exact footwork slip fixes a mistake in five practices, while a coach who only shouts win or lose from the stands needs a whole season.",
-    "disproof_test": "If scalar-reward RL matches or beats trace-guided reflective prompt evolution under an identical 100-step-by-step trial budget on unseen multi-step agent tasks, then textual diagnostic traces do not confer the claimed sample-support advantage."
+    "disproof_test": "If scalar-reward RL matches or beats trace-guided reflective prompt evolution under an identical 100-trial budget on unseen multi-step agent tasks, then textual diagnostic traces do not confer the claimed sample-support advantage."
   },
   "mml": {
     "layer_1": {

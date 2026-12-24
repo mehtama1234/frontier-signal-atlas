@@ -1,7 +1,7 @@
 # World-Model Evaluation, Physics Verification & Deployment Economics
 
 > **Topic ID:** `world_model_evaluation_and_economics` | **Subtopics:** 3 | **Review Gate:** `claims_allowed: false` | `review_status: draft_awaiting_meaning_review`
-> **Pinned Source:** `platform/frontend/src/data/frontier-landscape.json` (`22bdcbe6939f3132248f463fafdaa3b7fbdff744eba01b2487d701e0d823cf90`)
+> **Pinned Source:** `platform/frontend/src/data/frontier-landscape.json` (`fc28aebe61e1019b8262d5c7411a3bad8bd84677d87404e3a625f6736eb3c413`)
 
 ## 1. Plain-Language Big Picture
 
@@ -89,7 +89,7 @@ Current maturity mix: `bottlenecked`: 1, `emerging`: 1, `inflecting`: 1.
 
 #### 3-Lens Triangulation
 
-- **Academia:** Scaling and systems analyses show that naive scraped web video lacks four ingredients required for physical world modeling. Action conditioning, counterfactual coverage, physically informative contact, and verified ground truth—while long-horizon spatiotemporal attention hits quadratic compute and saved prompt memory memory-movement walls.
+- **Academia:** Scaling and systems analyses show that naive scraped web video lacks four ingredients required for physical world modeling. Action conditioning, counterfactual coverage, physically informative contact, and verified ground truth—while long-horizon spatiotemporal attention hits quadratic compute and saved prompt memory and memory-movement walls.
 - **Industrial Lab:** NVIDIA's Cosmos platform exemplifies the industrial shift toward open-weight World Foundation Models (WFMs) built on massive video curation pipelines and Sim2Real/Real2Real translation. Details: Cosmos-Predict1 -> Cosmos-Predict2.5 2B/14B trained on 200M curated video clips with RL post-training and Cosmos-Reason1 grounding, plus Cosmos-Transfer2.5 at 3.5x smaller size.
 - **Industry:** Robotics and AV startups cannot afford to pretrain 14B-parameter video world models on 200M clips from scratch. As a result, the commercial stack is bifurcating into hyperscaler/chip-vendor open-weight WFMs plus domain-specific post-training and compressed transfer models that fit operational latency and GPU budgets.
 - **Gap Diagnosis:** Massive video curation and open-weight WFM platforms lower the barrier to photorealistic simulation. Yet raw video volume alone hits a hard ceiling without action-aligned telemetry, 3D geometry, and memory-bounded inference architectures.

@@ -1,11 +1,12 @@
 # Frontier Signal Atlas: Executive Big-Picture Whitepaper
 
 > **Review Gate:** `claims_allowed: false` | `review_status: draft_awaiting_meaning_review`
-> **Purpose:** Plain-language, first-principles map of 20 frontier AI topics, 95 subtopics, 44 university course repositories, 582 plain-language study briefs, and 378 fast CPU verification labs.
+> **Purpose:** Plain-language, first-principles map of 20 frontier AI topics, 97 subtopics, 44 university course repositories, 582 plain-language study briefs, and 378 fast CPU verification labs.
+> **Counts:** 97 subtopics (94 counted trends plus 3 draft notes outside the taxonomy; Measured, counted on 2026-12-24).
 > **Pinned Sources (SHA-256 digital file fingerprints):**
-> - `platform/frontend/src/data/frontier-landscape.json`: `22bdcbe6939f3132248f463fafdaa3b7fbdff744eba01b2487d701e0d823cf90`
+> - `platform/frontend/src/data/frontier-landscape.json`: `fc28aebe61e1019b8262d5c7411a3bad8bd84677d87404e3a625f6736eb3c413`
 > - `platform/frontend/src/data/course-constellation.json`: `fa85d27c33da33fa12be9e10d08ad9302c8944c21828b8ab27ae3e9c97ca4188`
-> - `data/vision-map.json`: `861cd2ff300accf9b815ba1efd73717f381ae791f0c8d59f59d9e09d4580ee1f`
+> - `data/vision-map.json`: `9622a0e0e092addc0e59cbf8d66cd6178012bfe673dfcb97ec93547188699967`
 
 ## Start Here: Zero-Background Primer
 
@@ -54,9 +55,9 @@ No claim counts as approved truth until a human finishes an independent Meaning 
 
 ## 3. The 6 Fundamental Limits (Exact Counts)
 
-Every one of the 95 frontier subtopics and 582 course study briefs bottoms out in one of six hard limits:
+Every one of the 97 frontier subtopics and 582 course study briefs bottoms out in one of six hard limits:
 
-| Fundamental Limit | Plain-Language Meaning | Frontier Subtopics (n=95) | Course Study Briefs (n=582) |
+| Fundamental Limit | Plain-Language Meaning | Frontier Subtopics (n=97) | Course Study Briefs (n=582) |
 | --- | --- | ---: | ---: |
 | `information` (Information Limit) | A system cannot recover a hidden fact that was never measured, or that was lost before the decision. | 18 | 145 |
 | `boundary_constraint` (Boundary Constraint) | Hard physical, legal, safety, or logic rules block any answer outside a strict safe zone. | 18 | 130 |
@@ -65,7 +66,7 @@ Every one of the 95 frontier subtopics and 582 course study briefs bottoms out i
 | `incentive_or_proxy_gap` (Incentive or Proxy Gap) | When a cheap score only approximates the real goal, chasing the score creates shortcuts that fail in real use. | 16 | 63 |
 | `sample_support` (Sample Support Limit) | Too few real examples exist in rare or shifted cases to trust a statistical guess. | 10 | 73 |
 
-## 4. Frontier Maturity Distribution (95 Subtopics)
+## 4. Frontier Maturity Distribution (97 Subtopics)
 
 Each subtopic is tagged with how close it is to everyday real-world use:
 

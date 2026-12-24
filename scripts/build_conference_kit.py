@@ -859,6 +859,20 @@ def get_plain_north_star(ns: dict[str, Any]) -> tuple[str, str, str]:
     )
 
 
+
+def _subtopics_phrase(fl_summary: dict[str, Any]) -> str:
+    """The landscape's subtopic count, split into counted trends and draft notes (data/repo-counts.json)."""
+    rc = json.loads((REPO_ROOT / "data" / "repo-counts.json").read_text(encoding="utf-8"))
+    total = fl_summary["total_subtopics"]
+    drafts = total - rc["trends"]
+    if drafts <= 0:
+        return f"{total} subtopics (Measured, counted on {rc['counted_on']})"
+    return (
+        f"{total} subtopics ({rc['trends']} counted trends plus {drafts} draft notes outside the taxonomy; "
+        f"Measured, counted on {rc['counted_on']})"
+    )
+
+
 def build_big_picture_whitepaper(
     fl: dict[str, Any],
     cc: dict[str, Any],
@@ -877,7 +891,8 @@ def build_big_picture_whitepaper(
         "# Frontier Signal Atlas: Executive Big-Picture Whitepaper",
         "",
         "> **Review Gate:** `claims_allowed: false` | `review_status: draft_awaiting_meaning_review`",
-        "> **Purpose:** Plain-language, first-principles map of 20 frontier AI topics, 95 subtopics, 44 university course repositories, 582 plain-language study briefs, and 378 fast CPU verification labs.",
+        f"> **Purpose:** Plain-language, first-principles map of {fl_summary['total_topics']} frontier AI topics, {fl_summary['total_subtopics']} subtopics, {cc_summary['total_repos']} university course repositories, {cc_summary['total_packets']} plain-language study briefs, and {cc_summary['total_labs']} fast CPU verification labs.",
+        f"> **Counts:** {_subtopics_phrase(fl_summary)}.",
         "> **Pinned Sources (SHA-256 digital file fingerprints):**",
         f"> - `platform/frontend/src/data/frontier-landscape.json`: `{hashes['frontier-landscape.json']}`",
         f"> - `platform/frontend/src/data/course-constellation.json`: `{hashes['course-constellation.json']}`",
@@ -923,9 +938,9 @@ def build_big_picture_whitepaper(
         "",
         "## 3. The 6 Fundamental Limits (Exact Counts)",
         "",
-        "Every one of the 95 frontier subtopics and 582 course study briefs bottoms out in one of six hard limits:",
+        f"Every one of the {fl_summary['total_subtopics']} frontier subtopics and {cc_summary['total_packets']} course study briefs bottoms out in one of six hard limits:",
         "",
-        "| Fundamental Limit | Plain-Language Meaning | Frontier Subtopics (n=95) | Course Study Briefs (n=582) |",
+        f"| Fundamental Limit | Plain-Language Meaning | Frontier Subtopics (n={fl_summary['total_subtopics']}) | Course Study Briefs (n={cc_summary['total_packets']}) |",
         "| --- | --- | ---: | ---: |",
     ]
 
@@ -940,7 +955,7 @@ def build_big_picture_whitepaper(
     lines.extend(
         [
             "",
-            "## 4. Frontier Maturity Distribution (95 Subtopics)",
+            f"## 4. Frontier Maturity Distribution ({fl_summary['total_subtopics']} Subtopics)",
             "",
             "Each subtopic is tagged with how close it is to everyday real-world use:",
             "",
@@ -1269,7 +1284,7 @@ def build_whitepapers_index(
         "",
         "## Executive Whitepaper",
         "",
-        "- [00-big-picture-frontier-ai-whitepaper.md](./00-big-picture-frontier-ai-whitepaper.md) — Direct plain-language map of all 44 repositories, 582 Why-Ladder MML briefs, 378 Zero-GPU labs, 20 topics, 95 subtopics, 6 fundamental limits, and 3-Lens Gap Diagnosis (`claims_allowed: false`).",
+        f"- [00-big-picture-frontier-ai-whitepaper.md](./00-big-picture-frontier-ai-whitepaper.md) — Direct plain-language map of all {cc_summary['total_repos']} repositories, {cc_summary['total_packets']} Why-Ladder MML briefs, {cc_summary['total_labs']} Zero-GPU labs, {fl_summary['total_topics']} topics, {fl_summary['total_subtopics']} subtopics, 6 fundamental limits, and 3-Lens Gap Diagnosis (`claims_allowed: false`).",
         "",
         "## 20 Frontier Topic Whitepapers",
         "",
@@ -1412,7 +1427,7 @@ def build_keynote_deck(
                 "",
                 "**The rule each slide follows:** state the exact change, the cause-and-effect step, the limit it meets and the test that could prove it wrong.",
                 "",
-                "<!-- Speaker Notes: This is the whole map. Instead of following single news stories, each frontier subtopic is tied back to university course material. The notes for this slide were written with 95 subtopics, 44 course repositories, 582 study briefs and 378 laptop labs (Measured when written; the table shows the current counts). -->",
+                f"<!-- Speaker Notes: This is the whole map. Instead of following single news stories, each frontier subtopic is tied back to university course material. The map holds {_subtopics_phrase(fl_summary)}, {cc_summary['total_repos']} course repositories, {cc_summary['total_packets']} study briefs and {cc_summary['total_labs']} laptop labs (Measured). -->",
             ]
         )
     )
@@ -1535,7 +1550,7 @@ def build_keynote_deck(
             [
                 "# What This Deck Does Not Show",
                 "",
-                "- **No approved claims yet (`claims_allowed: false`):** all 95 frontier subtopics and 582 course study briefs are still drafts (`draft_awaiting_meaning_review`). (These counts are Measured when the slide was written; slide 3 shows the current ones.)",
+                f"- **No approved claims yet (`claims_allowed: false`):** all {fl_summary['total_subtopics']} frontier subtopics (Measured) and {cc_summary['total_packets']} course study briefs (Measured) are still drafts (`draft_awaiting_meaning_review`).",
                 "- **No new benchmarks or live measurements:** every count is read from the source files listed below.",
                 "- **No method that works everywhere:** each subtopic names the condition where its answer changes, and a test where the method fails.",
                 "- **Source file fingerprints (SHA-256):**",
@@ -2018,7 +2033,7 @@ def verify_kit() -> tuple[bool, list[str]]:
                     f"Max prose sentence length {max_w}w > 35w in {path.relative_to(REPO_ROOT)}: {worst_s[:100]}"
                 )
 
-    # Verify all 20 topics and 95 subtopics + SHA-256 pins are represented in whitepapers and topic decks
+    # Verify all topics and subtopics + SHA-256 pins are represented in whitepapers and topic decks
     decks_index_path = DECKS_DIR / "INDEX.md"
     decks_index_text = (
         decks_index_path.read_text(encoding="utf-8") if decks_index_path.exists() else ""

@@ -6,7 +6,7 @@ This guide takes **Frontier Signal Atlas** from local/GitHub Pages mode to a ful
 
 | Layer | Technology | Hosting Target | Config File |
 |---|---|---|---|
-| **Public Distribution Portal & 16 PDFs** | Static Coffee & Cream HTML + Vector PDFs | GitHub Pages (already live) | `.github/workflows/ci-pages.yml` |
+| **Public Distribution Portal & 17 PDFs (8 decks, 9 whitepapers; Measured, counted on 2026-12-24)** | Static Coffee & Cream HTML + Vector PDFs | GitHub Pages (already live) | `.github/workflows/ci-pages.yml` |
 | **Interactive Studio Frontend** | Next.js 15 + React + `signal-desk-ui` | Vercel / Cloudflare | `platform/frontend/vercel.json` |
 | **Verification & Review API** | FastAPI + Alembic + 5 Platform OS Engines | Render / Fly.io / Cloud Run | `platform/render.yaml` |
 | **State & Audit Ledger** | PostgreSQL 16 + Redis | Managed Postgres + Redis | `platform/render.yaml` |

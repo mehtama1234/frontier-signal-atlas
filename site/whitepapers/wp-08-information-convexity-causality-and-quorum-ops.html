@@ -247,9 +247,9 @@
 </tr><tr>
   <td><strong><a href="../trends/io-aware-kernels-and-roofline-tiling.html">IO-Aware Kernels, Cache Tiling &amp; Operator Fusion at the Roofline</a></strong><br/><span class="chip limit">waiting_or_movement</span> <span class="chip maturity">deploying</span></td>
   <td>Stanford CS336 (Spring 2026), CMU 10-714 (Fall 2026), and Stanford CS149 show that arithmetic intensity—not peak math operations—governs modern AI kernel speed, motivating SRAM-tiled FlashAttention, cache-blocked GEMM, and elementwise operator fusion.</td>
-  <td>AI compiler and kernel teams (Triton, FlashAttention-3/4, torch.compile, Cutlass) co-design fused tiled kernels and zero-copy strided views to eliminate fast chip memory round-trips.</td>
+  <td>AI compiler and kernel teams (Triton, FlashAttention-3/4, torch.compile, Cutlass) co-design fused tiled kernels and zero-copy strided views to eliminate high-bandwidth memory (HBM) round-trips.</td>
   <td>Serving teams cut GPU cluster bills by 2x–5x simply by replacing unfused eager PyTorch ops and naive O(N^2) attention with IO-aware fused kernels—without changing a single weight.</td>
-  <td>Practitioners still tune math operation counts on paper while ignoring fast chip memory bytes moved; a &#x27;fewer-math operation&#x27; layer that reads fast chip memory twice often runs slower than a fused higher-math operation kernel that stays in SRAM.</td>
+  <td>Practitioners still tune math operation counts on paper while ignoring high-bandwidth memory (HBM) bytes moved; a layer with &#x27;fewer math operations&#x27; that reads HBM twice often runs slower than a fused kernel with more math operations that stays in SRAM.</td>
 </tr><tr>
   <td><strong><a href="../trends/sharded-training-and-surface-to-volume-locality.html">Sharded State Parallelism, Amdahl Ceilings &amp; Surface-to-Volume Locality</a></strong><br/><span class="chip limit">waiting_or_movement</span> <span class="chip maturity">deploying</span></td>
   <td>Stanford CS149 and CS336 (Spring 2026) quantify the hard laws of multi-node scaling: Amdahl&#x27;s serial ceiling, FSDP/ZeRO state sharding, SIMD warp coherence, and 2D/3D surface-to-volume communication ratios.</td>

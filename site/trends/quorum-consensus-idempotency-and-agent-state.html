@@ -180,7 +180,7 @@
   <p class="eyebrow">5-Rung Why-Ladder</p>
   <h2>Down to the Fundamental Limit (Information)</h2>
   <ol>
-    <li><strong>What changed:</strong> Durable agent and storage runtimes attach unique idempotency keys to every side-effecting call and commit shared state through majority-majority-vote replicated logs (Raft).</li>
+    <li><strong>What changed:</strong> Durable agent and storage runtimes attach unique idempotency keys to every side-effecting call and commit shared state through majority-vote replicated logs (Raft).</li>
     <li><strong>Why it helps:</strong> Unique request IDs let servers return cached results on retries instead of executing twice, while overlapping majority quorums make split-brain rival leaders impossible.</li>
     <li><strong>Why that matters (information):</strong> Over real networks, a lost reply looks identical to a lost request, and a cable cut looks identical to a crashed server.</li>
     <li><strong>Simple picture:</strong> Writing a unique check number on every bank check so mailing a photocopy twice never pays twice, and needing 3 of 5 board votes so two split rooms cannot pass rival rules.</li>

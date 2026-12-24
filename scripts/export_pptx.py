@@ -27,7 +27,6 @@ BORDER = RGBColor(0xD5, 0xC7, 0xB4)
 ESPRESSO = RGBColor(0x2C, 0x22, 0x1E)
 MUTED = RGBColor(0x5C, 0x4E, 0x45)
 ACCENT = RGBColor(0xB8, 0x5D, 0x3B)
-TEAL = RGBColor(0x24, 0x6A, 0x62)
 
 
 def _set_bg(slide: Any, color: RGBColor) -> None:
@@ -51,7 +50,7 @@ def export_deck_pptx(deck: dict[str, Any], out_path: Path) -> None:
         # Top subtle accent bar
         bar = slide.shapes.add_shape(MSO_SHAPE.RECTANGLE, Inches(0), Inches(0), Inches(13.333), Inches(0.10))
         bar.fill.solid()
-        bar.fill.fore_color.rgb = ACCENT if s["number"] == 1 else TEAL
+        bar.fill.fore_color.rgb = ACCENT if s["number"] == 1 else ESPRESSO  # house rule: one rust mark, no green
         bar.line.fill.background()
 
         # Kicker pill

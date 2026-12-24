@@ -1,7 +1,7 @@
 # End-to-End AI Agents: RL Systems, Verticals, Safety & Trust
 
 > **Topic ID:** `end_to_end_ai_agents_systems_safety_and_trust` | **Subtopics:** 10 | **Review Gate:** `claims_allowed: false` | `review_status: draft_awaiting_meaning_review`
-> **Pinned Source:** `platform/frontend/src/data/frontier-landscape.json` (`22bdcbe6939f3132248f463fafdaa3b7fbdff744eba01b2487d701e0d823cf90`)
+> **Pinned Source:** `platform/frontend/src/data/frontier-landscape.json` (`fc28aebe61e1019b8262d5c7411a3bad8bd84677d87404e3a625f6736eb3c413`)
 
 ## 1. Plain-Language Big Picture
 
@@ -244,7 +244,7 @@ Current maturity mix: `bottlenecked`: 2, `deploying`: 1, `emerging`: 2, `inflect
 2. **When This Answer Flips:** The answer flips once you have tens of thousands of cheap verified tries and need the skill baked into model weights for speed.
 3. **What Actually Changes & Step-by-Step Mechanism:** Optimizers like GEPA replace scalar-only reward updates with reflective mutation over execution traces. Maintaining a Pareto frontier of prompt candidates across task slices. Reading the actual error log tells the proposer exactly which step failed and why. It avoids forcing the learner to guess from a single pass-or-fail number across thousands of blind trials.
 4. **The Hard Limit It Hits (`sample_support` — Sample Support Limit):** Too few real examples exist in rare or shifted cases to trust a statistical guess. It directly attacks the sample_support limit. When a team only has dozens or hundreds of real agent runs, extracting rich textual credit assignment per step-by-step trial avoids waiting for tens of thousands of episodes before improving.
-5. **What Test Proves It Wrong (Disproof Test):** If scalar-reward RL matches or beats trace-guided reflective prompt evolution under an identical 100-step-by-step trial budget on unseen multi-step agent tasks. Then textual diagnostic traces do not confer the claimed sample-support advantage.
+5. **What Test Proves It Wrong (Disproof Test):** If scalar-reward RL matches or beats trace-guided reflective prompt evolution under an identical 100-trial budget on unseen multi-step agent tasks. Then textual diagnostic traces do not confer the claimed sample-support advantage.
 
 #### 3-Lens Triangulation
 

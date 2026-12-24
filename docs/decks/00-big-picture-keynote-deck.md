@@ -45,7 +45,7 @@ You need no computer science or AI background. Five facts cover the base:
 
 **The rule each slide follows:** state the exact change, the cause-and-effect step, the limit it meets and the test that could prove it wrong.
 
-<!-- Speaker Notes: This is the whole map. Instead of following single news stories, each frontier subtopic is tied back to university course material. The notes for this slide were written with 95 subtopics, 44 course repositories, 582 study briefs and 378 laptop labs (Measured when written; the table shows the current counts). -->
+<!-- Speaker Notes: This is the whole map. Instead of following single news stories, each frontier subtopic is tied back to university course material. The map holds 97 subtopics (94 counted trends plus 3 draft notes outside the taxonomy; Measured, counted on 2026-12-24), 44 course repositories, 582 study briefs and 378 laptop labs (Measured). -->
 
 ---
 
@@ -135,11 +135,11 @@ How every draft is checked before a person reviews it.
 
 # What This Deck Does Not Show
 
-- **No approved claims yet (`claims_allowed: false`):** all 95 frontier subtopics and 582 course study briefs are still drafts (`draft_awaiting_meaning_review`). (These counts are Measured when the slide was written; slide 3 shows the current ones.)
+- **No approved claims yet (`claims_allowed: false`):** all 97 frontier subtopics (Measured) and 582 course study briefs (Measured) are still drafts (`draft_awaiting_meaning_review`).
 - **No new benchmarks or live measurements:** every count is read from the source files listed below.
 - **No method that works everywhere:** each subtopic names the condition where its answer changes, and a test where the method fails.
 - **Source file fingerprints (SHA-256):**
-  - `frontier-landscape.json`: starts `22bdcbe6939f3132248f463f`
+  - `frontier-landscape.json`: starts `fc28aebe61e1019b8262d5c7`
   - `course-constellation.json`: starts `fa85d27c33da33fa12be9e10`
   - `vision-map.json`: starts `9622a0e0e092addc0e59cbf8`
 

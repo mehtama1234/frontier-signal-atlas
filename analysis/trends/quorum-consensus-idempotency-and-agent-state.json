@@ -17,7 +17,7 @@
     "gap_diagnosis": "Agent frameworks treat tool calls like reliable local Python functions and add naive retry loops, violating MIT 6.5840 at-most-once semantics and triggering duplicate external actions under network timeouts."
   },
   "why_ladder": {
-    "what_changed": "Durable agent and storage runtimes attach unique idempotency keys to every side-effecting call and commit shared state through majority-majority-vote replicated logs (Raft).",
+    "what_changed": "Durable agent and storage runtimes attach unique idempotency keys to every side-effecting call and commit shared state through majority-vote replicated logs (Raft).",
     "why_it_helps": "Unique request IDs let servers return cached results on retries instead of executing twice, while overlapping majority quorums make split-brain rival leaders impossible.",
     "why_that_matters": "Over real networks, a lost reply looks identical to a lost request, and a cable cut looks identical to a crashed server.",
     "fundamental_limit": "information",

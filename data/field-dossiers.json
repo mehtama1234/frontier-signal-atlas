@@ -1781,7 +1781,7 @@
       "plainTitle": "Keeping Distributed AI Systems Consistent, Fast & Honest in Production",
       "oneLinePromise": "Why networks drop messages, parallel speedups hit hard ceilings, and live AI products silently decay unless systems enforce strict state rules and sliced live checks.",
       "thirtySecondGuide": {
-        "whatItIs": "The core distributed-systems and production-engineering guarantees—agreement across servers, safe retries, fast chip memory tiling, and live quality checks—that keep real software trustworthy.",
+        "whatItIs": "The core distributed-systems and production-engineering guarantees—agreement across servers, safe retries, high-bandwidth memory (HBM) tiling, and live quality checks—that keep real software trustworthy.",
         "whyItBreaksToday": "Retrying a timed-out payment or tool call twice charges twice without unique action keys; one serial bottleneck caps 1,000 parallel workers; and silent data drift breaks live models unnoticed.",
         "whatWorksNow": "Unique idempotency keys on every write, majority-vote server logs, chip cache tiling that avoids main-memory trips, and sliced production checks across user subgroups.",
         "next3To5Years": "Classic distributed-systems rigor merges permanently with AI engineering: every agent action carries signed idempotency keys and continuous slice-level drift alarms."

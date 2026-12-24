@@ -3,7 +3,7 @@
 This folder holds one keynote deck and 20 topic decks (Measured). Each topic deck gives one slide to each subtopic, 97 subtopics in all (Measured). The decks are written for the Marp slide tool, and each one ends with what it does not show.
 
 > **Review status:** `claims_allowed: false` | `review_status: draft_awaiting_meaning_review`. No claim here is approved until a person finishes the Meaning Review.
-> **Source file (`frontier-landscape.json`) fingerprint:** `22bdcbe6939f3132248f463fafdaa3b7fbdff744eba01b2487d701e0d823cf90`
+> **Source file (`frontier-landscape.json`) fingerprint:** `fc28aebe61e1019b8262d5c7411a3bad8bd84677d87404e3a625f6736eb3c413`
 
 ## Keynote Deck
 
