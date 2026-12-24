@@ -1,3 +1,4 @@
+import { REPO_COUNTS } from "../../lib/repoCounts";
 import rawConstellationData from "../../data/course-constellation.json";
 import rawLandscapeData from "../../data/frontier-landscape.json";
 import {
@@ -10,7 +11,7 @@ import CurriculumClientPage from "./ClientPage";
 export const metadata = {
   title: "First-Principles Curriculum · 6 Progressive Modules · Frontier Signal Atlas",
   description:
-    "Progressive 6-module first-principles syllabus organizing 44 course repositories, 582 Why-Ladder briefs, 378 Zero-GPU labs, and 20 frontier topics across the 6 fundamental limits.",
+    `Progressive 6-module first-principles syllabus organizing ${REPO_COUNTS.courseRepos} course repositories, ${REPO_COUNTS.mmlBriefs} Why-Ladder briefs, ${REPO_COUNTS.labs} Zero-GPU labs, and ${REPO_COUNTS.topics} frontier topics across the 6 fundamental limits.`,
 };
 
 const CURRICULUM_PAGE_DATA = projectCurriculumPageData(

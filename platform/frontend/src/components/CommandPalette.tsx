@@ -1,5 +1,6 @@
 "use client";
 
+import { REPO_COUNTS } from "../lib/repoCounts";
 import { useRouter } from "next/navigation";
 import { useEffect, useMemo, useRef, useState } from "react";
 import {
@@ -97,7 +98,7 @@ const STUDIO_ROUTES: PaletteItem[] = [
   {
     id: "route:/landscape",
     category: "Route",
-    title: "Frontier Landscape (20 topics · 95 subtopics)",
+    title: `Frontier Landscape (${REPO_COUNTS.topics} topics · ${REPO_COUNTS.landscapeSubtopics} subtopics)`,
     subtitle: "Structured map of research problems, solution approaches, 3-Lens triangulation & limits",
     href: "/landscape",
     keywords: "landscape taxonomy topics subtopics research problems solutions 3-lens frontier",
@@ -105,10 +106,10 @@ const STUDIO_ROUTES: PaletteItem[] = [
   {
     id: "route:/studio",
     category: "Route",
-    title: "Signal Desk Studio (41 repos)",
+    title: `Signal Desk Studio (${REPO_COUNTS.courseRepos} repos)`,
     subtitle: "277 Why-Ladder MML briefs, 6-limit filter, architecture canvas & slide deck exporter",
     href: "/studio",
-    keywords: "studio courses constellation mml why ladder 41 repos architecture deck",
+    keywords: "studio courses constellation mml why ladder repos architecture deck",
   },
   {
     id: "route:/conference",
@@ -138,9 +139,9 @@ const STUDIO_ROUTES: PaletteItem[] = [
     id: "route:/curriculum",
     category: "Route",
     title: "Curriculum · 6-Module Master Course Syllabus",
-    subtitle: "6 fundamental limits, 44 course repositories & structured study guide",
+    subtitle: `6 fundamental limits, ${REPO_COUNTS.courseRepos} course repositories & structured study guide`,
     href: "/curriculum",
-    keywords: "curriculum syllabus modules study guide 6 limits 44 courses mastery",
+    keywords: "curriculum syllabus modules study guide 6 limits courses mastery",
   },
   {
     id: "route:/visionary",

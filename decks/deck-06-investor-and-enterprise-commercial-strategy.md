@@ -129,7 +129,7 @@
 - 8 laptop labs (Measured), all passing (Simulated), and 20 stress tests (Simulated).
 - The Next.js studio has 26 routes, or page addresses (Measured, counted on 2026-12-24).
 - The FastAPI backend has 17 router files, or groups of server endpoints (Measured, counted on 2026-12-24).
-- The frontend test files hold 186 tests (Measured, counted on 2026-12-24). The tests were not run for this count.
+- The frontend test files hold 188 tests (Measured, counted on 2026-12-24). The tests were not run for this count.
 
 > **Speaker Notes:** Each number on this slide carries a label. Measured numbers were counted from the repo's own files. Assumed numbers are reported by the deck and still need a fresh count.
 

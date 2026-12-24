@@ -1,5 +1,6 @@
 "use client";
 
+import { REPO_COUNTS } from "../../lib/repoCounts";
 import Link from "next/link";
 import { useMemo, useState } from "react";
 import {
@@ -36,7 +37,7 @@ export function PlatformFloorSheet({ data, onExportSpecJson }: PlatformFloorShee
             <em>one human approval gate.</em>
           </h1>
           <p className="muted" style={{ margin: 0, maxWidth: "68ch" }}>
-            Track 44 course repositories across 4 workspaces and 20 research areas. Inspect 5 computer chip families, 145 laptop-ready labs (Zero-GPU), chip memory-wire speed limits (Roofline), and file fingerprint (SHA-256) disproof tests.
+            Track {REPO_COUNTS.courseRepos} course repositories across 4 workspaces and {REPO_COUNTS.topics} research areas. Inspect 5 computer chip families, 145 laptop-ready labs (Zero-GPU), chip memory-wire speed limits (Roofline), and file fingerprint (SHA-256) disproof tests.
           </p>
         </div>
         <div className="guide-controls">
