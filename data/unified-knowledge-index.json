@@ -1,16 +1,16 @@
 {
   "schema_version": "1.0",
-  "generated_utc": "2026-12-24 19:12 UTC",
+  "generated_utc": "2026-12-24 19:21 UTC",
   "review_status": "draft_awaiting_meaning_review",
   "claims_allowed": false,
   "counts": {
     "courses": 6,
-    "total_records": 199,
+    "total_records": 200,
     "labs": 52,
     "mml_briefs": 52,
-    "frontier_briefs": 50,
+    "frontier_briefs": 51,
     "companion_concepts": 45,
-    "unique_arxiv_papers": 47
+    "unique_arxiv_papers": 55
   },
   "courses": [
     {
@@ -53,7 +53,7 @@
       "title": "Oxford AI, Cognition and Society (AICS)",
       "short": "Oxford Aics Ai Cognition Society",
       "portal_href": "../../oxford-aics-ai-cognition-society-concepts-research/site/index.html",
-      "record_count": 24
+      "record_count": 25
     }
   ],
   "limit_matrix": {
@@ -2764,6 +2764,28 @@
       "arxiv_ids": [],
       "href": "../../oxford-aics-ai-cognition-society-concepts-research/site/index.html",
       "github_url": "https://github.com/mehtama1234/oxford-aics-ai-cognition-society-concepts-research/blob/main/raw-material/frontier-sources/ai-human-knowledge-learning-commons-2026.md"
+    },
+    {
+      "id": "oxford-aics-ai-cognition-society-concepts-research:brief:aics-frontier-arxiv-papers-digest-2026",
+      "type": "brief",
+      "type_label": "Frontier Brief",
+      "course_slug": "oxford-aics-ai-cognition-society-concepts-research",
+      "course_short": "Oxford Aics Ai Cognition Society",
+      "title": "Frontier Source Brief 09: Verified Primary arXiv Papers Digest (Oxford AICS 2024\u20132026)",
+      "limit": "",
+      "summary": "1. **Model Organisms for Emergent Misalignment (`arXiv:2506.11613`, published 2025-06-13)** \u2014 Edward Turner, Anna Soligo, Mia Taylor, Senthooran Rajamanoharan, Neel Nanda.",
+      "arxiv_ids": [
+        "arXiv:2402.05070",
+        "arXiv:2405.07987",
+        "arXiv:2406.07358",
+        "arXiv:2411.00986",
+        "arXiv:2412.14093",
+        "arXiv:2501.16946",
+        "arXiv:2502.02528",
+        "arXiv:2504.07128"
+      ],
+      "href": "../../oxford-aics-ai-cognition-society-concepts-research/site/index.html",
+      "github_url": "https://github.com/mehtama1234/oxford-aics-ai-cognition-society-concepts-research/blob/main/raw-material/frontier-sources/aics-frontier-arxiv-papers-digest-2026.md"
     },
     {
       "id": "oxford-aics-ai-cognition-society-concepts-research:brief:alignment-post-training-emergent-misalignment-2026",

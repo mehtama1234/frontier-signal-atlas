@@ -1,5 +1,5 @@
 {
-  "generated_utc": "2026-12-24 19:12 UTC",
+  "generated_utc": "2026-12-24 19:21 UTC",
   "repo_count": 6,
   "total_linkedin_posts": 445,
   "total_labs": 52,
@@ -102,7 +102,7 @@
       "packet_count": 8,
       "lab_count": 8,
       "linkedin_posts": 0,
-      "frontier_briefs": 8,
+      "frontier_briefs": 9,
       "notebooklm_files": 25,
       "plate_count": 3,
       "surfaces": {
@@ -111,7 +111,7 @@
         "deck": "../../oxford-aics-ai-cognition-society-concepts-research/site/deck.html",
         "workbench": "../../oxford-aics-ai-cognition-society-concepts-research/site/learn.html"
       },
-      "has_sota_atlas": false
+      "has_sota_atlas": true
     }
   ]
 }
