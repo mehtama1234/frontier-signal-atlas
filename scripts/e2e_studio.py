@@ -106,7 +106,7 @@ def main() -> int:
             page.get_by_role("heading", name="Active Learning Workbench", exact=False).wait_for(timeout=10000)
             assert page.locator(".plate svg").count() >= 1, "Expected conceptual SVG plates in /learn.html"
             page.get_by_role("tab", name="Layer 2 · Analogy & Transfer Check").first.click()
-            page.get_by_text("Where the analogy breaks").first.wait_for(timeout=10000)
+            page.get_by_text("Where this stops matching").first.wait_for(timeout=10000)
             page.get_by_role("tab", name="Layer 3 · Formal Terms & Provenance").first.click()
             page.get_by_text("Formal terms anchored to plain meanings").first.wait_for(timeout=10000)
             print("PASS /learn.html upgraded Illustrated Signal-Desk Active Learning Workbench", flush=True)
