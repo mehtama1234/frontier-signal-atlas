@@ -22,6 +22,8 @@ const GALLERY_PLATE_KEYS = [
   "patent_heatmap",
   "unit_economics_waterfall",
   "horizon_roadmap",
+  "diagram_build_vs_buy_moat",
+  "six_limits_radar",
 ];
 
 export default function StartupsPage() {

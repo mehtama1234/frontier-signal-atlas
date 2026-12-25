@@ -66,6 +66,10 @@ function matchesFilter(sec: StageSection, filter: QuickFilterKey): boolean {
   return true;
 }
 
+function formatPlateLabel(plateId: string): string {
+  return plateId.replace(/[_-]+/g, " ").toUpperCase();
+}
+
 export default function StageWhitepaperReader({
   editions,
   visualPlates,
@@ -79,7 +83,10 @@ export default function StageWhitepaperReader({
   const [activeFilter, setActiveFilter] = useState<QuickFilterKey>("all");
   const [readProgress, setReadProgress] = useState<number>(0);
   const [copied, setCopied] = useState<boolean>(false);
-  const [lightboxOpen, setLightboxOpen] = useState<boolean>(false);
+  const [lightboxPlate, setLightboxPlate] = useState<{
+    plateId: string;
+    svg: string;
+  } | null>(null);
 
   // Sync from URL query param ?edition=<slug> on mount
   useEffect(() => {
@@ -93,13 +100,13 @@ export default function StageWhitepaperReader({
 
   // Close lightbox on Escape key
   useEffect(() => {
-    if (!lightboxOpen) return;
+    if (!lightboxPlate) return;
     const onKey = (e: KeyboardEvent) => {
-      if (e.key === "Escape") setLightboxOpen(false);
+      if (e.key === "Escape") setLightboxPlate(null);
     };
     window.addEventListener("keydown", onKey);
     return () => window.removeEventListener("keydown", onKey);
-  }, [lightboxOpen]);
+  }, [lightboxPlate]);
 
   // Top reading progress bar listener
   useEffect(() => {
@@ -127,9 +134,42 @@ export default function StageWhitepaperReader({
 
   if (!active) return null;
 
-  const editionPlateSvg = active.visualPlateId
-    ? visualPlates?.[active.visualPlateId]
-    : undefined;
+  // Multi-figure visual plates: plate 0 in hero, plate 1 before section 2/3, plate 2 before Horizon/Commercial
+  const availableSectionPlates = (active.sectionPlates ?? []).filter((id) =>
+    Boolean(visualPlates?.[id])
+  );
+  const heroPlateId =
+    availableSectionPlates[0] ??
+    (active.visualPlateId && visualPlates?.[active.visualPlateId]
+      ? active.visualPlateId
+      : undefined);
+  const heroPlateSvg = heroPlateId ? visualPlates?.[heroPlateId] : undefined;
+
+  const inlinePlate1Id = availableSectionPlates[1];
+  const inlinePlate2Id = availableSectionPlates[2];
+
+  const inlinePlateBySectionIndex = new Map<number, string>();
+  if (inlinePlate1Id && visibleSections.length >= 2) {
+    const midIdx = visibleSections.length >= 3 ? 2 : 1;
+    inlinePlateBySectionIndex.set(midIdx, inlinePlate1Id);
+  }
+  if (inlinePlate2Id && visibleSections.length >= 2) {
+    const horizonOrCommercialIdx = visibleSections.findIndex(
+      (sec, idx) =>
+        idx > 0 &&
+        !inlinePlateBySectionIndex.has(idx) &&
+        (sec.hasHorizon || sec.hasCommercial)
+    );
+    const targetIdx =
+      horizonOrCommercialIdx !== -1
+        ? horizonOrCommercialIdx
+        : !inlinePlateBySectionIndex.has(visibleSections.length - 1)
+        ? visibleSections.length - 1
+        : -1;
+    if (targetIdx !== -1) {
+      inlinePlateBySectionIndex.set(targetIdx, inlinePlate2Id);
+    }
+  }
 
   const handleCopyShare = async () => {
     if (typeof window === "undefined") return;
@@ -147,6 +187,7 @@ export default function StageWhitepaperReader({
   const handleSelectEdition = (slug: string) => {
     setSelectedSlug(slug);
     setActiveFilter("all");
+    setLightboxPlate(null);
   };
 
   const handleQuickJump = (key: QuickFilterKey) => {
@@ -157,8 +198,80 @@ export default function StageWhitepaperReader({
     }
   };
 
+  const renderPlateFigure = (
+    plateId: string,
+    svg: string,
+    testId: string,
+    figureLabel: string
+  ) => (
+    <figure
+      data-testid={testId}
+      style={{
+        margin: "0 0 18px",
+        borderRadius: "12px",
+        overflow: "hidden",
+        background: "#F4EDE1",
+        border: "1px solid #DCCFBA",
+        boxShadow: "0 10px 26px rgba(36, 28, 23, 0.1)",
+      }}
+    >
+      <div
+        style={{
+          display: "flex",
+          alignItems: "center",
+          justifyContent: "space-between",
+          gap: "10px",
+          padding: "9px 14px",
+          background: "#EFE6D7",
+          borderBottom: "1px solid #DCCFBA",
+        }}
+      >
+        <span
+          style={{
+            fontFamily: "ui-monospace, monospace",
+            fontSize: "11px",
+            fontWeight: 700,
+            letterSpacing: "0.08em",
+            color: "#7A6352",
+            textTransform: "uppercase",
+          }}
+        >
+          {figureLabel} · {formatPlateLabel(plateId)}
+        </span>
+        <button
+          type="button"
+          onClick={() => setLightboxPlate({ plateId, svg })}
+          className="btn"
+          style={{
+            fontSize: "11.5px",
+            padding: "4px 10px",
+            display: "inline-flex",
+            alignItems: "center",
+            gap: "5px",
+            background: "#FBF8F2",
+            borderColor: "#DCCFBA",
+            color: "#3A2E26",
+          }}
+        >
+          <Maximize2 size={12} />
+          Expand Plate
+        </button>
+      </div>
+      <div
+        style={{
+          padding: "16px",
+          display: "flex",
+          justifyContent: "center",
+          alignItems: "center",
+          background: "#F4EDE1",
+        }}
+        dangerouslySetInnerHTML={{ __html: svg }}
+      />
+    </figure>
+  );
+
   return (
-    <div style={{ display: "flex", flexDirection: "column", gap: "18px" }}>
+    <div style={{ display: "flex", flexDirection: "column", gap: "18px", color: "#241C17" }}>
       {/* Top sticky reading progress bar */}
       <div
         aria-label="Reading progress"
@@ -168,7 +281,7 @@ export default function StageWhitepaperReader({
           left: 0,
           right: 0,
           height: "3px",
-          background: "rgba(148,163,184,0.14)",
+          background: "#E6DAC6",
           zIndex: 50,
         }}
       >
@@ -176,7 +289,7 @@ export default function StageWhitepaperReader({
           style={{
             height: "100%",
             width: `${readProgress}%`,
-            background: "linear-gradient(90deg, #0ea5e9, #10b981)",
+            background: "#9B4019",
             transition: "width 120ms ease-out",
           }}
         />
@@ -186,10 +299,10 @@ export default function StageWhitepaperReader({
       <section
         className="panel"
         style={{
-          padding: "14px 18px",
-          background:
-            "radial-gradient(circle at 90% 10%, rgba(14,165,233,0.14), transparent 45%), #0b1020",
-          border: "1px solid rgba(148,163,184,0.24)",
+          padding: "16px 20px",
+          background: "#3A2E26",
+          border: "1px solid #241C17",
+          borderRadius: "12px",
           display: "flex",
           flexWrap: "wrap",
           alignItems: "center",
@@ -207,7 +320,7 @@ export default function StageWhitepaperReader({
               fontWeight: 700,
               letterSpacing: "0.08em",
               textTransform: "uppercase",
-              color: "#38bdf8",
+              color: "#E3B98F",
             }}
           >
             <BookOpen size={14} />
@@ -222,9 +335,9 @@ export default function StageWhitepaperReader({
               fontSize: "11px",
               padding: "3px 10px",
               borderRadius: "999px",
-              background: "rgba(245,158,11,0.14)",
-              border: "1px solid rgba(245,158,11,0.45)",
-              color: "#fcd34d",
+              background: "#241C17",
+              border: "1px solid #7A6352",
+              color: "#E3B98F",
             }}
           >
             <ShieldAlert size={12} />
@@ -238,7 +351,15 @@ export default function StageWhitepaperReader({
             target="_blank"
             rel="noopener noreferrer"
             className="btn primary"
-            style={{ fontSize: "12px", display: "inline-flex", alignItems: "center", gap: "6px" }}
+            style={{
+              fontSize: "12px",
+              display: "inline-flex",
+              alignItems: "center",
+              gap: "6px",
+              background: "#9B4019",
+              borderColor: "#9B4019",
+              color: "#FBF8F2",
+            }}
           >
             <ExternalLink size={13} />
             Open Standalone HTML
@@ -249,7 +370,15 @@ export default function StageWhitepaperReader({
               target="_blank"
               rel="noopener noreferrer"
               className="btn"
-              style={{ fontSize: "12px", display: "inline-flex", alignItems: "center", gap: "6px" }}
+              style={{
+                fontSize: "12px",
+                display: "inline-flex",
+                alignItems: "center",
+                gap: "6px",
+                background: "#241C17",
+                borderColor: "#7A6352",
+                color: "#E3B98F",
+              }}
             >
               <FileText size={13} />
               Download PDF
@@ -259,7 +388,15 @@ export default function StageWhitepaperReader({
             type="button"
             className="btn"
             onClick={() => window.print()}
-            style={{ fontSize: "12px", display: "inline-flex", alignItems: "center", gap: "6px" }}
+            style={{
+              fontSize: "12px",
+              display: "inline-flex",
+              alignItems: "center",
+              gap: "6px",
+              background: "#241C17",
+              borderColor: "#7A6352",
+              color: "#F4EDE1",
+            }}
           >
             <Printer size={13} />
             Print / Save PDF
@@ -268,7 +405,15 @@ export default function StageWhitepaperReader({
             type="button"
             className="btn"
             onClick={handleCopyShare}
-            style={{ fontSize: "12px", display: "inline-flex", alignItems: "center", gap: "6px" }}
+            style={{
+              fontSize: "12px",
+              display: "inline-flex",
+              alignItems: "center",
+              gap: "6px",
+              background: "#241C17",
+              borderColor: "#7A6352",
+              color: "#F4EDE1",
+            }}
           >
             {copied ? <Check size={13} /> : <Copy size={13} />}
             {copied ? "Copied Link" : "Copy Share Link"}
@@ -277,13 +422,21 @@ export default function StageWhitepaperReader({
       </section>
 
       {/* Field Selector (Flagship + Topics 01-20) */}
-      <section className="panel" style={{ padding: "14px 16px" }}>
+      <section
+        className="panel"
+        style={{
+          padding: "14px 16px",
+          background: "#FBF8F2",
+          border: "1px solid #DCCFBA",
+          borderRadius: "12px",
+        }}
+      >
         <div
           style={{
             fontSize: "11px",
             textTransform: "uppercase",
             letterSpacing: "0.08em",
-            color: "var(--muted, #94a3b8)",
+            color: "#7A6352",
             fontWeight: 700,
             marginBottom: "8px",
           }}
@@ -300,7 +453,13 @@ export default function StageWhitepaperReader({
                 type="button"
                 onClick={() => handleSelectEdition(ed.slug)}
                 className={isSelected ? "btn primary" : "btn"}
-                style={{ fontSize: "11.5px", padding: "5px 10px" }}
+                style={{
+                  fontSize: "11.5px",
+                  padding: "5px 10px",
+                  background: isSelected ? "#3A2E26" : "#EFE6D7",
+                  borderColor: isSelected ? "#3A2E26" : "#DCCFBA",
+                  color: isSelected ? "#FBF8F2" : "#241C17",
+                }}
               >
                 <strong>{code}</strong> · {ed.title.slice(0, 26)}
                 {ed.title.length > 26 ? "…" : ""}
@@ -325,23 +484,33 @@ export default function StageWhitepaperReader({
             fontWeight: 700,
             textTransform: "uppercase",
             letterSpacing: "0.08em",
-            color: "var(--muted, #94a3b8)",
+            color: "#7A6352",
             marginRight: "4px",
           }}
         >
           Jump / Filter:
         </span>
-        {QUICK_FILTERS.map((f) => (
-          <button
-            key={f.key}
-            type="button"
-            onClick={() => handleQuickJump(f.key)}
-            className={activeFilter === f.key ? "btn primary" : "btn"}
-            style={{ fontSize: "12px", padding: "5px 12px", borderRadius: "999px" }}
-          >
-            {f.label}
-          </button>
-        ))}
+        {QUICK_FILTERS.map((f) => {
+          const isSelected = activeFilter === f.key;
+          return (
+            <button
+              key={f.key}
+              type="button"
+              onClick={() => handleQuickJump(f.key)}
+              className={isSelected ? "btn primary" : "btn"}
+              style={{
+                fontSize: "12px",
+                padding: "5px 12px",
+                borderRadius: "999px",
+                background: isSelected ? "#9B4019" : "#EFE6D7",
+                borderColor: isSelected ? "#9B4019" : "#DCCFBA",
+                color: isSelected ? "#FBF8F2" : "#241C17",
+              }}
+            >
+              {f.label}
+            </button>
+          );
+        })}
       </section>
 
       {/* Main 2-Column Editorial Reader (Sticky Chapter Rail + Long-Form Publication) */}
@@ -361,6 +530,9 @@ export default function StageWhitepaperReader({
             position: "sticky",
             top: "18px",
             padding: "16px",
+            background: "#FBF8F2",
+            border: "1px solid #DCCFBA",
+            borderRadius: "12px",
             display: "flex",
             flexDirection: "column",
             gap: "12px",
@@ -371,7 +543,7 @@ export default function StageWhitepaperReader({
               fontSize: "11px",
               textTransform: "uppercase",
               letterSpacing: "0.09em",
-              color: "#38bdf8",
+              color: "#7A6352",
               fontWeight: 700,
             }}
           >
@@ -386,15 +558,16 @@ export default function StageWhitepaperReader({
                 style={{
                   fontSize: "12.5px",
                   lineHeight: 1.38,
-                  color: "var(--ink, #e2e8f0)",
+                  color: "#241C17",
                   textDecoration: "none",
-                  padding: "4px 6px",
+                  padding: "4px 8px",
                   borderRadius: "6px",
+                  background: sec.hasHorizon ? "#F6E6DE" : "transparent",
                   borderLeft: sec.hasHorizon
-                    ? "2px solid #0ea5e9"
+                    ? "2px solid #9B4019"
                     : sec.hasCommercial
-                    ? "2px solid #10b981"
-                    : "2px solid rgba(148,163,184,0.28)",
+                    ? "2px solid #3A2E26"
+                    : "2px solid #DCCFBA",
                 }}
               >
                 {sec.heading}
@@ -405,10 +578,11 @@ export default function StageWhitepaperReader({
                 href="#stage-evidence-pins"
                 style={{
                   fontSize: "12px",
-                  color: "#34d399",
+                  color: "#3A2E26",
+                  fontWeight: 600,
                   textDecoration: "none",
-                  padding: "4px 6px",
-                  borderLeft: "2px solid #10b981",
+                  padding: "4px 8px",
+                  borderLeft: "2px solid #7A6352",
                 }}
               >
                 SHA-256 Pin Ledger ({active.evidencePins.length})
@@ -420,10 +594,10 @@ export default function StageWhitepaperReader({
             style={{
               marginTop: "6px",
               paddingTop: "10px",
-              borderTop: "1px solid var(--line, rgba(148,163,184,0.2))",
+              borderTop: "1px solid #DCCFBA",
               fontFamily: "ui-monospace, monospace",
               fontSize: "11px",
-              color: "var(--muted, #94a3b8)",
+              color: "#5E5045",
               display: "flex",
               flexDirection: "column",
               gap: "4px",
@@ -440,6 +614,9 @@ export default function StageWhitepaperReader({
           className="panel"
           style={{
             padding: "26px 30px",
+            background: "#FBF8F2",
+            border: "1px solid #DCCFBA",
+            borderRadius: "12px",
             display: "flex",
             flexDirection: "column",
             gap: "22px",
@@ -447,7 +624,7 @@ export default function StageWhitepaperReader({
         >
           <header
             style={{
-              borderBottom: "1px solid var(--line, rgba(148,163,184,0.22))",
+              borderBottom: "1px solid #DCCFBA",
               paddingBottom: "18px",
             }}
           >
@@ -459,9 +636,9 @@ export default function StageWhitepaperReader({
                   fontWeight: 700,
                   padding: "3px 9px",
                   borderRadius: "999px",
-                  background: "rgba(14,165,233,0.16)",
-                  color: "#7dd3fc",
-                  border: "1px solid rgba(14,165,233,0.38)",
+                  background: "#EFE6D7",
+                  color: "#3A2E26",
+                  border: "1px solid #DCCFBA",
                 }}
               >
                 {active.topicNumber ? `TOPIC ${active.topicNumber}` : "FLAGSHIP EXECUTIVE EDITION"}
@@ -473,87 +650,31 @@ export default function StageWhitepaperReader({
                   fontWeight: 700,
                   padding: "3px 9px",
                   borderRadius: "999px",
-                  background: "rgba(16,185,129,0.14)",
-                  color: "#6ee7b7",
-                  border: "1px solid rgba(16,185,129,0.38)",
+                  background: "#3A2E26",
+                  color: "#E3B98F",
+                  border: "1px solid #241C17",
                 }}
               >
                 PRIMARY LIMIT: {active.primaryLimit.replace(/_/g, " ").toUpperCase()}
               </span>
             </div>
-            <h1 style={{ margin: "0 0 8px", fontSize: "28px", lineHeight: 1.18 }}>
+            <h1 style={{ margin: "0 0 8px", fontSize: "28px", lineHeight: 1.18, color: "#241C17" }}>
               {active.title}
             </h1>
-            <p className="muted" style={{ margin: 0, fontSize: "15.5px" }}>
+            <p style={{ margin: 0, fontSize: "15.5px", color: "#5E5045", lineHeight: 1.55 }}>
               {active.subtitle}
             </p>
           </header>
 
-          {/* Handcrafted SVG Visual Plate (when available) or 2.5D Isometric Fallback */}
+          {/* Hero Visual Plate (plate 0 or visualPlateId) or 2.5D Isometric Fallback */}
           <div>
-            {editionPlateSvg ? (
-              <figure
-                data-testid="whitepaper-visual-plate"
-                style={{
-                  margin: 0,
-                  borderRadius: "12px",
-                  overflow: "hidden",
-                  background: "#060a14",
-                  border: "1px solid rgba(56,189,248,0.34)",
-                  boxShadow: "0 12px 30px rgba(0,0,0,0.28)",
-                }}
-              >
-                <div
-                  style={{
-                    display: "flex",
-                    alignItems: "center",
-                    justifyContent: "space-between",
-                    gap: "10px",
-                    padding: "9px 14px",
-                    background: "rgba(15,23,42,0.92)",
-                    borderBottom: "1px solid rgba(148,163,184,0.2)",
-                  }}
-                >
-                  <span
-                    style={{
-                      fontFamily: "ui-monospace, monospace",
-                      fontSize: "11px",
-                      fontWeight: 700,
-                      letterSpacing: "0.08em",
-                      color: "#7dd3fc",
-                      textTransform: "uppercase",
-                    }}
-                  >
-                    VISUAL PLATE · {(active.visualPlateId ?? active.primaryLimit).replace(/[_-]+/g, " ")}
-                  </span>
-                  <button
-                    type="button"
-                    onClick={() => setLightboxOpen(true)}
-                    className="btn"
-                    style={{
-                      fontSize: "11.5px",
-                      padding: "4px 10px",
-                      display: "inline-flex",
-                      alignItems: "center",
-                      gap: "5px",
-                      borderColor: "rgba(56,189,248,0.45)",
-                      color: "#bae6fd",
-                    }}
-                  >
-                    <Maximize2 size={12} />
-                    Expand Plate
-                  </button>
-                </div>
-                <div
-                  style={{
-                    padding: "16px",
-                    display: "flex",
-                    justifyContent: "center",
-                    alignItems: "center",
-                  }}
-                  dangerouslySetInnerHTML={{ __html: editionPlateSvg }}
-                />
-              </figure>
+            {heroPlateId && heroPlateSvg ? (
+              renderPlateFigure(
+                heroPlateId,
+                heroPlateSvg,
+                "whitepaper-visual-plate",
+                "FIGURE 01 · VISUAL PLATE"
+              )
             ) : (
               <IsometricTopicIllustration
                 limit={active.primaryLimit}
@@ -562,94 +683,117 @@ export default function StageWhitepaperReader({
             )}
           </div>
 
-          {/* Sections */}
-          {visibleSections.map((sec) => (
-            <section
-              key={sec.id}
-              id={`stage-sec-${sec.id}`}
-              style={{
-                paddingTop: "14px",
-                borderTop: "1px solid var(--line, rgba(148,163,184,0.18))",
-              }}
-            >
-              <div
-                style={{
-                  display: "flex",
-                  flexWrap: "wrap",
-                  alignItems: "center",
-                  justifyContent: "space-between",
-                  gap: "8px",
-                  marginBottom: "10px",
-                }}
-              >
-                <h2 style={{ margin: 0, fontSize: "21px", lineHeight: 1.25 }}>
-                  {sec.heading}
-                </h2>
-                <div style={{ display: "flex", gap: "6px" }}>
-                  {sec.hasHorizon && (
-                    <span
-                      style={{
-                        display: "inline-flex",
-                        alignItems: "center",
-                        gap: "4px",
-                        fontSize: "11px",
-                        fontFamily: "ui-monospace, monospace",
-                        padding: "2px 8px",
-                        borderRadius: "999px",
-                        background: "rgba(14,165,233,0.14)",
-                        color: "#7dd3fc",
-                        border: "1px solid rgba(14,165,233,0.35)",
-                      }}
-                    >
-                      <Sparkles size={11} /> Next 3–5 Years
-                    </span>
-                  )}
-                  {sec.hasCommercial && (
-                    <span
-                      style={{
-                        fontSize: "11px",
-                        fontFamily: "ui-monospace, monospace",
-                        padding: "2px 8px",
-                        borderRadius: "999px",
-                        background: "rgba(16,185,129,0.14)",
-                        color: "#6ee7b7",
-                        border: "1px solid rgba(16,185,129,0.35)",
-                      }}
-                    >
-                      Commercial Opportunities
-                    </span>
-                  )}
-                </div>
-              </div>
+          {/* Sections with Inline Multi-Figure Visual Storytelling */}
+          {visibleSections.map((sec, secIdx) => {
+            const inlinePlateId = inlinePlateBySectionIndex.get(secIdx);
+            const inlinePlateSvg = inlinePlateId
+              ? visualPlates?.[inlinePlateId]
+              : undefined;
+            const figureNumber =
+              inlinePlateId === inlinePlate1Id ? "FIGURE 02" : "FIGURE 03";
 
-              {sec.body && <StageMarkdown content={sec.body} />}
+            return (
+              <React.Fragment key={sec.id}>
+                {inlinePlateId && inlinePlateSvg && (
+                  <div>
+                    {renderPlateFigure(
+                      inlinePlateId,
+                      inlinePlateSvg,
+                      `whitepaper-inline-plate-${inlinePlateId}`,
+                      `${figureNumber} · INLINE PLATE`
+                    )}
+                  </div>
+                )}
 
-              {sec.subsections.map((sub) => (
-                <div
-                  key={sub.id}
-                  id={`stage-sub-${sub.id}`}
+                <section
+                  id={`stage-sec-${sec.id}`}
                   style={{
-                    marginTop: "16px",
-                    padding: "14px 16px",
-                    borderRadius: "10px",
-                    background: "rgba(255,255,255,0.025)",
-                    border: "1px solid rgba(148,163,184,0.16)",
+                    paddingTop: "14px",
+                    borderTop: "1px solid #E6DAC6",
                   }}
                 >
-                  <h3
+                  <div
                     style={{
-                      margin: "0 0 8px",
-                      fontSize: "16.5px",
-                      color: "#7dd3fc",
+                      display: "flex",
+                      flexWrap: "wrap",
+                      alignItems: "center",
+                      justifyContent: "space-between",
+                      gap: "8px",
+                      marginBottom: "10px",
                     }}
                   >
-                    {sub.heading}
-                  </h3>
-                  <StageMarkdown content={sub.body} />
-                </div>
-              ))}
-            </section>
-          ))}
+                    <h2 style={{ margin: 0, fontSize: "21px", lineHeight: 1.25, color: "#241C17" }}>
+                      {sec.heading}
+                    </h2>
+                    <div style={{ display: "flex", gap: "6px" }}>
+                      {sec.hasHorizon && (
+                        <span
+                          style={{
+                            display: "inline-flex",
+                            alignItems: "center",
+                            gap: "4px",
+                            fontSize: "11px",
+                            fontFamily: "ui-monospace, monospace",
+                            fontWeight: 700,
+                            padding: "2px 8px",
+                            borderRadius: "999px",
+                            background: "#F6E6DE",
+                            color: "#9B4019",
+                            border: "1px solid #9B4019",
+                          }}
+                        >
+                          <Sparkles size={11} /> Next 3–5 Years
+                        </span>
+                      )}
+                      {sec.hasCommercial && (
+                        <span
+                          style={{
+                            fontSize: "11px",
+                            fontFamily: "ui-monospace, monospace",
+                            fontWeight: 700,
+                            padding: "2px 8px",
+                            borderRadius: "999px",
+                            background: "#EFE6D7",
+                            color: "#3A2E26",
+                            border: "1px solid #DCCFBA",
+                          }}
+                        >
+                          Commercial Opportunities
+                        </span>
+                      )}
+                    </div>
+                  </div>
+
+                  {sec.body && <StageMarkdown content={sec.body} />}
+
+                  {sec.subsections.map((sub) => (
+                    <div
+                      key={sub.id}
+                      id={`stage-sub-${sub.id}`}
+                      style={{
+                        marginTop: "16px",
+                        padding: "14px 16px",
+                        borderRadius: "10px",
+                        background: "#F4EDE1",
+                        border: "1px solid #DCCFBA",
+                      }}
+                    >
+                      <h3
+                        style={{
+                          margin: "0 0 8px",
+                          fontSize: "16.5px",
+                          color: "#3A2E26",
+                        }}
+                      >
+                        {sub.heading}
+                      </h3>
+                      <StageMarkdown content={sub.body} />
+                    </div>
+                  ))}
+                </section>
+              </React.Fragment>
+            );
+          })}
 
           {/* SHA-256 Evidence Pin Ledger */}
           {active.evidencePins.length > 0 && (
@@ -658,8 +802,8 @@ export default function StageWhitepaperReader({
               style={{
                 padding: "16px 18px",
                 borderRadius: "10px",
-                background: "rgba(16,185,129,0.06)",
-                border: "1px solid rgba(16,185,129,0.3)",
+                background: "#EFE6D7",
+                border: "1px solid #DCCFBA",
               }}
             >
               <div
@@ -668,7 +812,7 @@ export default function StageWhitepaperReader({
                   fontFamily: "ui-monospace, monospace",
                   textTransform: "uppercase",
                   letterSpacing: "0.09em",
-                  color: "#34d399",
+                  color: "#3A2E26",
                   fontWeight: 700,
                   marginBottom: "8px",
                 }}
@@ -685,7 +829,7 @@ export default function StageWhitepaperReader({
                   gap: "5px",
                   fontFamily: "ui-monospace, monospace",
                   fontSize: "12px",
-                  color: "#a7f3d0",
+                  color: "#5E5045",
                   wordBreak: "break-all",
                 }}
               >
@@ -699,17 +843,17 @@ export default function StageWhitepaperReader({
       </div>
 
       {/* Expanded Visual Plate Lightbox Modal */}
-      {lightboxOpen && editionPlateSvg && (
+      {lightboxPlate && (
         <div
           role="dialog"
           aria-modal="true"
           aria-label={`Expanded visual plate for ${active.title}`}
-          onClick={() => setLightboxOpen(false)}
+          onClick={() => setLightboxPlate(null)}
           style={{
             position: "fixed",
             inset: 0,
             zIndex: 100,
-            background: "rgba(2,6,23,0.88)",
+            background: "rgba(36, 28, 23, 0.82)",
             backdropFilter: "blur(6px)",
             display: "flex",
             alignItems: "center",
@@ -726,9 +870,9 @@ export default function StageWhitepaperReader({
               flexDirection: "column",
               borderRadius: "14px",
               overflow: "hidden",
-              background: "#070b17",
-              border: "1px solid rgba(56,189,248,0.45)",
-              boxShadow: "0 24px 64px rgba(0,0,0,0.65)",
+              background: "#FBF8F2",
+              border: "1px solid #DCCFBA",
+              boxShadow: "0 24px 64px rgba(36, 28, 23, 0.45)",
             }}
           >
             <div
@@ -738,8 +882,8 @@ export default function StageWhitepaperReader({
                 justifyContent: "space-between",
                 gap: "12px",
                 padding: "12px 16px",
-                background: "rgba(15,23,42,0.95)",
-                borderBottom: "1px solid rgba(148,163,184,0.22)",
+                background: "#EFE6D7",
+                borderBottom: "1px solid #DCCFBA",
               }}
             >
               <div>
@@ -749,20 +893,20 @@ export default function StageWhitepaperReader({
                     fontSize: "11px",
                     fontWeight: 700,
                     letterSpacing: "0.08em",
-                    color: "#38bdf8",
+                    color: "#9B4019",
                     textTransform: "uppercase",
                   }}
                 >
-                  VISUAL PLATE · {(active.visualPlateId ?? active.primaryLimit).replace(/[_-]+/g, " ")}
+                  VISUAL PLATE · {formatPlateLabel(lightboxPlate.plateId)}
                 </div>
-                <div style={{ fontSize: "14px", fontWeight: 600, color: "#f8fafc" }}>
+                <div style={{ fontSize: "14px", fontWeight: 700, color: "#241C17" }}>
                   {active.title}
                 </div>
               </div>
               <button
                 type="button"
                 className="btn"
-                onClick={() => setLightboxOpen(false)}
+                onClick={() => setLightboxPlate(null)}
                 aria-label="Close expanded plate"
                 style={{
                   fontSize: "12px",
@@ -770,6 +914,9 @@ export default function StageWhitepaperReader({
                   display: "inline-flex",
                   alignItems: "center",
                   gap: "5px",
+                  background: "#FBF8F2",
+                  borderColor: "#DCCFBA",
+                  color: "#241C17",
                 }}
               >
                 <X size={14} /> Close
@@ -782,8 +929,9 @@ export default function StageWhitepaperReader({
                 display: "flex",
                 alignItems: "center",
                 justifyContent: "center",
+                background: "#F4EDE1",
               }}
-              dangerouslySetInnerHTML={{ __html: editionPlateSvg }}
+              dangerouslySetInnerHTML={{ __html: lightboxPlate.svg }}
             />
           </div>
         </div>

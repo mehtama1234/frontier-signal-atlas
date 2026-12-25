@@ -63,23 +63,33 @@ export interface StartupPatentLandscapeProps {
 const GALLERY_PLATES: { id: string; label: string; subtitle: string }[] = [
   {
     id: "whitespace_matrix",
-    label: "White-Space Matrix",
-    subtitle: "Incumbent crowding vs. underserved technical & commercial whitespace across 6 verticals",
+    label: "Crowding vs. White Space",
+    subtitle: "Where incumbents pile up versus where open room sits across all 6 verticals",
   },
   {
     id: "patent_heatmap",
-    label: "Patent & CPC Heatmap",
-    subtitle: "Verified CPC patent thicket density vs. open freedom-to-operate IP corridors",
+    label: "Patent Density & Open Room",
+    subtitle: "Verified CPC patent thickets alongside open freedom-to-operate corridors",
   },
   {
     id: "unit_economics_waterfall",
-    label: "Unit Economics Waterfall",
-    subtitle: "Measured cost-reduction levers from first-principles hardware & verification labs",
+    label: "Plain-Math Cost Drops",
+    subtitle: "Measured unit-cost drops from first-principles hardware and verification labs",
   },
   {
     id: "horizon_roadmap",
-    label: "3–5 Year Horizon Roadmap",
-    subtitle: "Staged 2027–2031 deployment milestones and falsifiable disproof checkpoints",
+    label: "2026–2031 Milestones",
+    subtitle: "Staged 5-year deployment checkpoints and falsifiable disproof dates",
+  },
+  {
+    id: "diagram_build_vs_buy_moat",
+    label: "Build vs. Buy Value Stack",
+    subtitle: "Where teams should buy off-the-shelf versus build a defensible moat",
+  },
+  {
+    id: "six_limits_radar",
+    label: "Six Hard Walls",
+    subtitle: "The six physical, data, time, and incentive limits governing every frontier bet",
   },
 ];
 
@@ -89,21 +99,21 @@ const CROWDING_STYLES: Record<
 > = {
   low: {
     label: "Low Crowding",
-    bg: "rgba(16,185,129,0.16)",
-    border: "rgba(16,185,129,0.48)",
-    color: "#6ee7b7",
+    bg: "#3A2E26",
+    border: "#241C17",
+    color: "#E3B98F",
   },
   medium: {
     label: "Medium Crowding",
-    bg: "rgba(14,165,233,0.16)",
-    border: "rgba(14,165,233,0.48)",
-    color: "#7dd3fc",
+    bg: "#EFE6D7",
+    border: "#DCCFBA",
+    color: "#5E5045",
   },
   high: {
     label: "High Crowding",
-    bg: "rgba(245,158,11,0.16)",
-    border: "rgba(245,158,11,0.48)",
-    color: "#fcd34d",
+    bg: "#F6E6DE",
+    border: "#9B4019",
+    color: "#9B4019",
   },
 };
 
@@ -199,16 +209,16 @@ export default function StartupPatentLandscape({
     : undefined;
 
   return (
-    <div style={{ display: "flex", flexDirection: "column", gap: "18px" }}>
+    <div style={{ display: "flex", flexDirection: "column", gap: "18px", color: "#241C17" }}>
       {/* Executive Header & Export Bar */}
       <section
         className="panel"
         style={{
-          padding: "20px 22px",
-          background:
-            "radial-gradient(circle at 88% 12%, rgba(14,165,233,0.18), transparent 45%), radial-gradient(circle at 10% 90%, rgba(16,185,129,0.12), transparent 42%), #0b1020",
-          border: "1px solid rgba(148,163,184,0.26)",
-          color: "#f8fafc",
+          padding: "22px 24px",
+          background: "#3A2E26",
+          border: "1px solid #241C17",
+          borderRadius: "14px",
+          color: "#F4EDE1",
           display: "flex",
           flexDirection: "column",
           gap: "14px",
@@ -233,20 +243,20 @@ export default function StartupPatentLandscape({
                 fontWeight: 700,
                 letterSpacing: "0.09em",
                 textTransform: "uppercase",
-                color: "#38bdf8",
+                color: "#E3B98F",
                 marginBottom: "6px",
               }}
             >
               <Compass size={13} />
               Signal-Desk OS · Investor, Founder &amp; Enterprise Intelligence
             </div>
-            <h1 style={{ margin: "0 0 6px", fontSize: "26px", lineHeight: 1.18, color: "#f8fafc" }}>
+            <h1 style={{ margin: "0 0 6px", fontSize: "26px", lineHeight: 1.18, color: "#FBF8F2" }}>
               Startup Landscape, White Spaces &amp; Patent Map
             </h1>
-            <p style={{ margin: 0, fontSize: "14.5px", lineHeight: 1.55, color: "#cbd5e1" }}>
-              Six frontier verticals mapped from hard physical limits down to startup archetypes,
-              crowding levels, plain-language unit economics, verified CPC patent thickets vs. open
-              IP corridors, and falsifiable 3–5 year disproof tests.
+            <p style={{ margin: 0, fontSize: "14.5px", lineHeight: 1.56, color: "#F4EDE1" }}>
+              Six frontier verticals mapped from hard physical walls down to startup roles,
+              crowding levels, plain-math unit economics, verified CPC patent thickets versus open
+              IP room, and falsifiable 3–5 year disproof tests.
             </p>
           </div>
 
@@ -261,9 +271,9 @@ export default function StartupPatentLandscape({
                 fontSize: "11px",
                 padding: "4px 10px",
                 borderRadius: "999px",
-                background: "rgba(245,158,11,0.14)",
-                border: "1px solid rgba(245,158,11,0.45)",
-                color: "#fcd34d",
+                background: "#241C17",
+                border: "1px solid #7A6352",
+                color: "#E3B98F",
               }}
             >
               <ShieldAlert size={12} />
@@ -275,9 +285,9 @@ export default function StartupPatentLandscape({
                 fontSize: "11px",
                 padding: "4px 10px",
                 borderRadius: "999px",
-                background: "rgba(14,165,233,0.14)",
-                border: "1px solid rgba(14,165,233,0.38)",
-                color: "#7dd3fc",
+                background: "#241C17",
+                border: "1px solid #5E5045",
+                color: "#F4EDE1",
               }}
             >
               {verticals.length} Verticals · {totalArchetypes} Archetypes · {totalCpcCodes} CPC Classes
@@ -291,8 +301,8 @@ export default function StartupPatentLandscape({
             display: "flex",
             flexWrap: "wrap",
             gap: "8px",
-            paddingTop: "10px",
-            borderTop: "1px solid rgba(148,163,184,0.2)",
+            paddingTop: "12px",
+            borderTop: "1px solid #5E5045",
           }}
         >
           <a
@@ -300,7 +310,15 @@ export default function StartupPatentLandscape({
             target="_blank"
             rel="noopener noreferrer"
             className="btn primary"
-            style={{ fontSize: "12px", display: "inline-flex", alignItems: "center", gap: "6px" }}
+            style={{
+              fontSize: "12px",
+              display: "inline-flex",
+              alignItems: "center",
+              gap: "6px",
+              background: "#9B4019",
+              borderColor: "#9B4019",
+              color: "#FBF8F2",
+            }}
           >
             <Presentation size={13} />
             Master Conference Deck (HTML)
@@ -315,8 +333,9 @@ export default function StartupPatentLandscape({
               display: "inline-flex",
               alignItems: "center",
               gap: "6px",
-              borderColor: "rgba(16,185,129,0.5)",
-              color: "#6ee7b7",
+              background: "#241C17",
+              borderColor: "#7A6352",
+              color: "#E3B98F",
             }}
           >
             <Download size={13} />
@@ -327,7 +346,15 @@ export default function StartupPatentLandscape({
             target="_blank"
             rel="noopener noreferrer"
             className="btn"
-            style={{ fontSize: "12px", display: "inline-flex", alignItems: "center", gap: "6px" }}
+            style={{
+              fontSize: "12px",
+              display: "inline-flex",
+              alignItems: "center",
+              gap: "6px",
+              background: "#241C17",
+              borderColor: "#7A6352",
+              color: "#F4EDE1",
+            }}
           >
             <FileText size={13} />
             Conference Deck (PDF)
@@ -342,8 +369,9 @@ export default function StartupPatentLandscape({
               display: "inline-flex",
               alignItems: "center",
               gap: "6px",
-              borderColor: "rgba(56,189,248,0.45)",
-              color: "#bae6fd",
+              background: "#241C17",
+              borderColor: "#7A6352",
+              color: "#F4EDE1",
             }}
           >
             <BookOpen size={13} />
@@ -352,13 +380,16 @@ export default function StartupPatentLandscape({
         </div>
       </section>
 
-      {/* Interactive Visual Intelligence Gallery */}
+      {/* Interactive Visual Intelligence Gallery (Up to 6 Plates) */}
       {availableGalleryPlates.length > 0 && activeGalleryMeta && activeGallerySvg && (
         <section
           className="panel"
           aria-label="Visual Intelligence Gallery"
           style={{
-            padding: "16px 18px",
+            padding: "18px 20px",
+            background: "#FBF8F2",
+            border: "1px solid #DCCFBA",
+            borderRadius: "12px",
             display: "flex",
             flexDirection: "column",
             gap: "12px",
@@ -383,18 +414,22 @@ export default function StartupPatentLandscape({
                   fontWeight: 700,
                   letterSpacing: "0.08em",
                   textTransform: "uppercase",
-                  color: "#38bdf8",
+                  color: "#7A6352",
                 }}
               >
-                <Layers size={13} />
+                <Layers size={13} color="#9B4019" />
                 Visual Intelligence Gallery ({availableGalleryPlates.length} Handcrafted SVG Plates)
               </div>
-              <div style={{ fontSize: "12.5px", color: "var(--muted, #94a3b8)", marginTop: "2px" }}>
+              <div style={{ fontSize: "12.5px", color: "#5E5045", marginTop: "3px" }}>
                 {activeGalleryMeta.subtitle}
               </div>
             </div>
 
-            <div role="tablist" aria-label="Visual intelligence plates" style={{ display: "flex", flexWrap: "wrap", gap: "6px" }}>
+            <div
+              role="tablist"
+              aria-label="Visual intelligence plates"
+              style={{ display: "flex", flexWrap: "wrap", gap: "6px" }}
+            >
               {availableGalleryPlates.map((plate) => {
                 const isSelected = plate.id === activeGalleryMeta.id;
                 return (
@@ -405,7 +440,13 @@ export default function StartupPatentLandscape({
                     aria-selected={isSelected}
                     onClick={() => setActivePlateId(plate.id)}
                     className={isSelected ? "btn primary" : "btn"}
-                    style={{ fontSize: "12px", padding: "5px 11px" }}
+                    style={{
+                      fontSize: "12px",
+                      padding: "5px 11px",
+                      background: isSelected ? "#9B4019" : "#EFE6D7",
+                      borderColor: isSelected ? "#9B4019" : "#DCCFBA",
+                      color: isSelected ? "#FBF8F2" : "#241C17",
+                    }}
                   >
                     {plate.label}
                   </button>
@@ -419,8 +460,8 @@ export default function StartupPatentLandscape({
             style={{
               borderRadius: "12px",
               overflow: "hidden",
-              background: "#060a14",
-              border: "1px solid rgba(56,189,248,0.32)",
+              background: "#F4EDE1",
+              border: "1px solid #DCCFBA",
             }}
           >
             <div
@@ -430,8 +471,8 @@ export default function StartupPatentLandscape({
                 justifyContent: "space-between",
                 gap: "10px",
                 padding: "8px 14px",
-                background: "rgba(15,23,42,0.92)",
-                borderBottom: "1px solid rgba(148,163,184,0.18)",
+                background: "#EFE6D7",
+                borderBottom: "1px solid #DCCFBA",
               }}
             >
               <span
@@ -439,7 +480,7 @@ export default function StartupPatentLandscape({
                   fontFamily: "ui-monospace, monospace",
                   fontSize: "11px",
                   fontWeight: 700,
-                  color: "#7dd3fc",
+                  color: "#7A6352",
                   letterSpacing: "0.07em",
                   textTransform: "uppercase",
                 }}
@@ -462,8 +503,9 @@ export default function StartupPatentLandscape({
                   display: "inline-flex",
                   alignItems: "center",
                   gap: "5px",
-                  borderColor: "rgba(56,189,248,0.45)",
-                  color: "#bae6fd",
+                  background: "#FBF8F2",
+                  borderColor: "#DCCFBA",
+                  color: "#3A2E26",
                 }}
               >
                 <Maximize2 size={12} />
@@ -477,6 +519,7 @@ export default function StartupPatentLandscape({
                 justifyContent: "center",
                 alignItems: "center",
                 overflowX: "auto",
+                background: "#F4EDE1",
               }}
               dangerouslySetInnerHTML={{ __html: activeGallerySvg }}
             />
@@ -491,17 +534,21 @@ export default function StartupPatentLandscape({
           data-testid="startup-landscape-fallback"
           style={{
             padding: "16px 18px",
-            borderLeft: "4px solid #f59e0b",
+            background: "#F6E6DE",
+            border: "1px solid #DCCFBA",
+            borderLeft: "4px solid #9B4019",
+            borderRadius: "10px",
             display: "flex",
             flexDirection: "column",
             gap: "6px",
+            color: "#241C17",
           }}
         >
-          <div style={{ display: "flex", alignItems: "center", gap: "8px", fontWeight: 700, fontSize: "14px" }}>
-            <AlertTriangle size={16} color="#f59e0b" />
+          <div style={{ display: "flex", alignItems: "center", gap: "8px", fontWeight: 700, fontSize: "14px", color: "#9B4019" }}>
+            <AlertTriangle size={16} color="#9B4019" />
             Startup &amp; Patent Dataset Awaiting Local Sync
           </div>
-          <p style={{ margin: 0, fontSize: "13px", opacity: 0.88 }}>
+          <p style={{ margin: 0, fontSize: "13px", color: "#5E5045", lineHeight: 1.55 }}>
             <code>platform/frontend/src/data/startup-patent-landscape.json</code> has not been synced
             into this build yet. Run <code>python3 scripts/sync_studio_data.py</code> to populate all
             6 interactive verticals, CPC patent maps, and unit-economics models.
@@ -515,6 +562,9 @@ export default function StartupPatentLandscape({
           className="panel"
           style={{
             padding: "14px 16px",
+            background: "#FBF8F2",
+            border: "1px solid #DCCFBA",
+            borderRadius: "12px",
             display: "flex",
             flexDirection: "column",
             gap: "12px",
@@ -527,7 +577,7 @@ export default function StartupPatentLandscape({
                 fontWeight: 700,
                 textTransform: "uppercase",
                 letterSpacing: "0.08em",
-                color: "var(--muted, #94a3b8)",
+                color: "#7A6352",
                 marginRight: "4px",
               }}
             >
@@ -537,21 +587,38 @@ export default function StartupPatentLandscape({
               type="button"
               onClick={() => setVerticalFilter("all")}
               className={verticalFilter === "all" ? "btn primary" : "btn"}
-              style={{ fontSize: "12px", padding: "5px 11px", borderRadius: "999px" }}
+              style={{
+                fontSize: "12px",
+                padding: "5px 11px",
+                borderRadius: "999px",
+                background: verticalFilter === "all" ? "#3A2E26" : "#EFE6D7",
+                borderColor: verticalFilter === "all" ? "#3A2E26" : "#DCCFBA",
+                color: verticalFilter === "all" ? "#FBF8F2" : "#241C17",
+              }}
             >
               All Verticals ({verticals.length})
             </button>
-            {verticals.map((v) => (
-              <button
-                key={v.id}
-                type="button"
-                onClick={() => setVerticalFilter(v.id)}
-                className={verticalFilter === v.id ? "btn primary" : "btn"}
-                style={{ fontSize: "12px", padding: "5px 11px", borderRadius: "999px" }}
-              >
-                {v.name}
-              </button>
-            ))}
+            {verticals.map((v) => {
+              const isSelected = verticalFilter === v.id;
+              return (
+                <button
+                  key={v.id}
+                  type="button"
+                  onClick={() => setVerticalFilter(v.id)}
+                  className={isSelected ? "btn primary" : "btn"}
+                  style={{
+                    fontSize: "12px",
+                    padding: "5px 11px",
+                    borderRadius: "999px",
+                    background: isSelected ? "#3A2E26" : "#EFE6D7",
+                    borderColor: isSelected ? "#3A2E26" : "#DCCFBA",
+                    color: isSelected ? "#FBF8F2" : "#241C17",
+                  }}
+                >
+                  {v.name}
+                </button>
+              );
+            })}
           </div>
 
           <div style={{ display: "flex", flexWrap: "wrap", alignItems: "center", gap: "7px" }}>
@@ -561,29 +628,39 @@ export default function StartupPatentLandscape({
                 fontWeight: 700,
                 textTransform: "uppercase",
                 letterSpacing: "0.08em",
-                color: "var(--muted, #94a3b8)",
+                color: "#7A6352",
                 marginRight: "4px",
               }}
             >
               Crowding:
             </span>
-            {(["all", "low", "medium", "high"] as const).map((level) => (
-              <button
-                key={level}
-                type="button"
-                onClick={() => setCrowdingFilter(level)}
-                className={crowdingFilter === level ? "btn primary" : "btn"}
-                style={{ fontSize: "12px", padding: "4px 11px", borderRadius: "999px" }}
-              >
-                {level === "all"
-                  ? "All Crowding"
-                  : level === "low"
-                  ? "Low"
-                  : level === "medium"
-                  ? "Medium"
-                  : "High"}
-              </button>
-            ))}
+            {(["all", "low", "medium", "high"] as const).map((level) => {
+              const isSelected = crowdingFilter === level;
+              return (
+                <button
+                  key={level}
+                  type="button"
+                  onClick={() => setCrowdingFilter(level)}
+                  className={isSelected ? "btn primary" : "btn"}
+                  style={{
+                    fontSize: "12px",
+                    padding: "4px 11px",
+                    borderRadius: "999px",
+                    background: isSelected ? "#9B4019" : "#EFE6D7",
+                    borderColor: isSelected ? "#9B4019" : "#DCCFBA",
+                    color: isSelected ? "#FBF8F2" : "#241C17",
+                  }}
+                >
+                  {level === "all"
+                    ? "All Crowding"
+                    : level === "low"
+                    ? "Low"
+                    : level === "medium"
+                    ? "Medium"
+                    : "High"}
+                </button>
+              );
+            })}
           </div>
         </section>
       )}
@@ -610,10 +687,13 @@ export default function StartupPatentLandscape({
               className="panel"
               style={{
                 padding: "20px 22px",
+                background: "#FBF8F2",
+                border: "1px solid #DCCFBA",
+                borderTop: "3px solid #3A2E26",
+                borderRadius: "12px",
                 display: "flex",
                 flexDirection: "column",
                 gap: "16px",
-                borderTop: "3px solid #0ea5e9",
               }}
             >
               {/* Card Header */}
@@ -625,11 +705,11 @@ export default function StartupPatentLandscape({
                   alignItems: "flex-start",
                   gap: "10px",
                   paddingBottom: "12px",
-                  borderBottom: "1px solid var(--line, rgba(148,163,184,0.2))",
+                  borderBottom: "1px solid #DCCFBA",
                 }}
               >
                 <div>
-                  <h2 style={{ margin: "0 0 6px", fontSize: "20px", lineHeight: 1.25 }}>
+                  <h2 style={{ margin: "0 0 6px", fontSize: "20px", lineHeight: 1.25, color: "#241C17" }}>
                     {vertical.name}
                   </h2>
                   <div style={{ display: "flex", flexWrap: "wrap", gap: "8px" }}>
@@ -640,9 +720,9 @@ export default function StartupPatentLandscape({
                         fontWeight: 700,
                         padding: "3px 9px",
                         borderRadius: "999px",
-                        background: "rgba(14,165,233,0.14)",
-                        border: "1px solid rgba(14,165,233,0.38)",
-                        color: "#7dd3fc",
+                        background: "#EFE6D7",
+                        border: "1px solid #DCCFBA",
+                        color: "#3A2E26",
                       }}
                     >
                       LIMIT: {vertical.fundamental_limit.replace(/_/g, " ").toUpperCase()}
@@ -680,7 +760,9 @@ export default function StartupPatentLandscape({
                       display: "inline-flex",
                       alignItems: "center",
                       gap: "6px",
-                      borderColor: "rgba(56,189,248,0.45)",
+                      background: "#EFE6D7",
+                      borderColor: "#DCCFBA",
+                      color: "#3A2E26",
                     }}
                   >
                     <Maximize2 size={13} />
@@ -701,8 +783,8 @@ export default function StartupPatentLandscape({
                   style={{
                     padding: "14px 16px",
                     borderRadius: "10px",
-                    background: "rgba(14,165,233,0.06)",
-                    border: "1px solid rgba(14,165,233,0.22)",
+                    background: "#F4EDE1",
+                    border: "1px solid #DCCFBA",
                   }}
                 >
                   <div
@@ -712,13 +794,13 @@ export default function StartupPatentLandscape({
                       fontWeight: 700,
                       textTransform: "uppercase",
                       letterSpacing: "0.08em",
-                      color: "#38bdf8",
+                      color: "#7A6352",
                       marginBottom: "6px",
                     }}
                   >
                     Current Frontier (SOTA)
                   </div>
-                  <p style={{ margin: 0, fontSize: "13.5px", lineHeight: 1.58 }}>
+                  <p style={{ margin: 0, fontSize: "13.5px", lineHeight: 1.58, color: "#241C17" }}>
                     {vertical.sota_summary}
                   </p>
                 </div>
@@ -727,8 +809,8 @@ export default function StartupPatentLandscape({
                   style={{
                     padding: "14px 16px",
                     borderRadius: "10px",
-                    background: "rgba(255,255,255,0.025)",
-                    border: "1px solid rgba(148,163,184,0.2)",
+                    background: "#EFE6D7",
+                    border: "1px solid #DCCFBA",
                   }}
                 >
                   <div
@@ -738,7 +820,7 @@ export default function StartupPatentLandscape({
                       fontWeight: 700,
                       textTransform: "uppercase",
                       letterSpacing: "0.08em",
-                      color: "#94a3b8",
+                      color: "#5E5045",
                       marginBottom: "6px",
                     }}
                   >
@@ -753,6 +835,7 @@ export default function StartupPatentLandscape({
                       gap: "6px",
                       fontSize: "13.5px",
                       lineHeight: 1.5,
+                      color: "#241C17",
                     }}
                   >
                     {vertical.problems_solved.map((prob, i) => (
@@ -771,7 +854,7 @@ export default function StartupPatentLandscape({
                     fontWeight: 700,
                     textTransform: "uppercase",
                     letterSpacing: "0.08em",
-                    color: "#38bdf8",
+                    color: "#7A6352",
                     marginBottom: "8px",
                   }}
                 >
@@ -793,8 +876,8 @@ export default function StartupPatentLandscape({
                         style={{
                           padding: "12px 14px",
                           borderRadius: "10px",
-                          background: "rgba(15,23,42,0.55)",
-                          border: "1px solid rgba(148,163,184,0.22)",
+                          background: "#F4EDE1",
+                          border: "1px solid #DCCFBA",
                           display: "flex",
                           flexDirection: "column",
                           gap: "7px",
@@ -808,7 +891,7 @@ export default function StartupPatentLandscape({
                             gap: "8px",
                           }}
                         >
-                          <strong style={{ fontSize: "13.5px", lineHeight: 1.35 }}>
+                          <strong style={{ fontSize: "13.5px", lineHeight: 1.35, color: "#241C17" }}>
                             {arch.archetype}
                           </strong>
                           <span
@@ -827,7 +910,7 @@ export default function StartupPatentLandscape({
                             {level.toUpperCase()}
                           </span>
                         </div>
-                        <p style={{ margin: 0, fontSize: "13px", lineHeight: 1.5, opacity: 0.9 }}>
+                        <p style={{ margin: 0, fontSize: "13px", lineHeight: 1.5, color: "#5E5045" }}>
                           {arch.unique_value_proposition}
                         </p>
                       </div>
@@ -841,8 +924,9 @@ export default function StartupPatentLandscape({
                 style={{
                   padding: "14px 16px",
                   borderRadius: "10px",
-                  background: "rgba(16,185,129,0.08)",
-                  border: "1px solid rgba(16,185,129,0.32)",
+                  background: "#EFE6D7",
+                  border: "1px solid #DCCFBA",
+                  borderLeft: "3px solid #3A2E26",
                 }}
               >
                 <div
@@ -855,11 +939,11 @@ export default function StartupPatentLandscape({
                     fontWeight: 700,
                     textTransform: "uppercase",
                     letterSpacing: "0.08em",
-                    color: "#34d399",
+                    color: "#3A2E26",
                     marginBottom: "8px",
                   }}
                 >
-                  <Sparkles size={13} />
+                  <Sparkles size={13} color="#9B4019" />
                   Underserved White Spaces &amp; Plain Unit Economics
                 </div>
                 <ul
@@ -871,6 +955,7 @@ export default function StartupPatentLandscape({
                     gap: "6px",
                     fontSize: "13.5px",
                     lineHeight: 1.55,
+                    color: "#241C17",
                   }}
                 >
                   {vertical.white_spaces.map((ws, i) => (
@@ -884,8 +969,8 @@ export default function StartupPatentLandscape({
                 style={{
                   padding: "14px 16px",
                   borderRadius: "10px",
-                  background: "rgba(15,23,42,0.42)",
-                  border: "1px solid rgba(148,163,184,0.24)",
+                  background: "#F4EDE1",
+                  border: "1px solid #DCCFBA",
                   display: "flex",
                   flexDirection: "column",
                   gap: "12px",
@@ -910,7 +995,7 @@ export default function StartupPatentLandscape({
                       fontWeight: 700,
                       textTransform: "uppercase",
                       letterSpacing: "0.08em",
-                      color: "#38bdf8",
+                      color: "#3A2E26",
                     }}
                   >
                     <Scale size={13} />
@@ -926,9 +1011,9 @@ export default function StartupPatentLandscape({
                           fontWeight: 700,
                           padding: "2px 8px",
                           borderRadius: "6px",
-                          background: "rgba(56,189,248,0.14)",
-                          border: "1px solid rgba(56,189,248,0.4)",
-                          color: "#bae6fd",
+                          background: "#3A2E26",
+                          border: "1px solid #241C17",
+                          color: "#E3B98F",
                         }}
                       >
                         CPC {cpc}
@@ -948,8 +1033,8 @@ export default function StartupPatentLandscape({
                     style={{
                       padding: "10px 12px",
                       borderRadius: "8px",
-                      background: "rgba(245,158,11,0.08)",
-                      border: "1px solid rgba(245,158,11,0.28)",
+                      background: "#F6E6DE",
+                      border: "1px solid #9B4019",
                     }}
                   >
                     <div
@@ -958,13 +1043,13 @@ export default function StartupPatentLandscape({
                         fontSize: "10.5px",
                         fontWeight: 700,
                         textTransform: "uppercase",
-                        color: "#fcd34d",
+                        color: "#9B4019",
                         marginBottom: "4px",
                       }}
                     >
                       Incumbent Patent Thicket
                     </div>
-                    <p style={{ margin: 0, fontSize: "13px", lineHeight: 1.52 }}>
+                    <p style={{ margin: 0, fontSize: "13px", lineHeight: 1.52, color: "#241C17" }}>
                       {vertical.patent_landscape?.incumbent_thicket}
                     </p>
                   </div>
@@ -973,8 +1058,8 @@ export default function StartupPatentLandscape({
                     style={{
                       padding: "10px 12px",
                       borderRadius: "8px",
-                      background: "rgba(16,185,129,0.08)",
-                      border: "1px solid rgba(16,185,129,0.28)",
+                      background: "#FBF8F2",
+                      border: "1px solid #DCCFBA",
                     }}
                   >
                     <div
@@ -983,27 +1068,27 @@ export default function StartupPatentLandscape({
                         fontSize: "10.5px",
                         fontWeight: 700,
                         textTransform: "uppercase",
-                        color: "#6ee7b7",
+                        color: "#3A2E26",
                         marginBottom: "4px",
                       }}
                     >
                       Open IP White Space
                     </div>
-                    <p style={{ margin: 0, fontSize: "13px", lineHeight: 1.52 }}>
+                    <p style={{ margin: 0, fontSize: "13px", lineHeight: 1.52, color: "#241C17" }}>
                       {vertical.patent_landscape?.open_ip_whitespace}
                     </p>
                   </div>
                 </div>
 
                 {(vertical.patent_landscape?.verified_references?.length ?? 0) > 0 && (
-                  <div style={{ fontSize: "12px", opacity: 0.9 }}>
+                  <div style={{ fontSize: "12px", color: "#5E5045" }}>
                     <div
                       style={{
                         fontFamily: "ui-monospace, monospace",
                         fontSize: "10.5px",
                         fontWeight: 700,
                         textTransform: "uppercase",
-                        color: "#94a3b8",
+                        color: "#7A6352",
                         marginBottom: "4px",
                       }}
                     >
@@ -1018,6 +1103,7 @@ export default function StartupPatentLandscape({
                         gap: "3px",
                         fontFamily: "ui-monospace, monospace",
                         fontSize: "11.5px",
+                        color: "#5E5045",
                       }}
                     >
                       {vertical.patent_landscape.verified_references.map((ref, idx) => (
@@ -1040,8 +1126,8 @@ export default function StartupPatentLandscape({
                   style={{
                     padding: "12px 14px",
                     borderRadius: "10px",
-                    background: "rgba(14,165,233,0.06)",
-                    border: "1px solid rgba(14,165,233,0.24)",
+                    background: "#EFE6D7",
+                    border: "1px solid #DCCFBA",
                   }}
                 >
                   <div
@@ -1050,13 +1136,13 @@ export default function StartupPatentLandscape({
                       fontSize: "10.5px",
                       fontWeight: 700,
                       textTransform: "uppercase",
-                      color: "#7dd3fc",
+                      color: "#3A2E26",
                       marginBottom: "5px",
                     }}
                   >
                     Next 3–5 Year Horizon (2027–2031)
                   </div>
-                  <p style={{ margin: 0, fontSize: "13px", lineHeight: 1.54 }}>
+                  <p style={{ margin: 0, fontSize: "13px", lineHeight: 1.54, color: "#241C17" }}>
                     {vertical.horizon_3_to_5_years}
                   </p>
                 </div>
@@ -1065,8 +1151,8 @@ export default function StartupPatentLandscape({
                   style={{
                     padding: "12px 14px",
                     borderRadius: "10px",
-                    background: "rgba(244,63,94,0.07)",
-                    border: "1px solid rgba(244,63,94,0.28)",
+                    background: "#F6E6DE",
+                    border: "1px solid #9B4019",
                   }}
                 >
                   <div
@@ -1078,14 +1164,14 @@ export default function StartupPatentLandscape({
                       fontSize: "10.5px",
                       fontWeight: 700,
                       textTransform: "uppercase",
-                      color: "#fda4af",
+                      color: "#9B4019",
                       marginBottom: "5px",
                     }}
                   >
                     <FlaskConical size={12} />
                     Falsifiable Disproof Test
                   </div>
-                  <p style={{ margin: 0, fontSize: "13px", lineHeight: 1.54 }}>
+                  <p style={{ margin: 0, fontSize: "13px", lineHeight: 1.54, color: "#241C17" }}>
                     {vertical.disproof_test}
                   </p>
                 </div>
@@ -1106,7 +1192,7 @@ export default function StartupPatentLandscape({
             position: "fixed",
             inset: 0,
             zIndex: 100,
-            background: "rgba(2,6,23,0.88)",
+            background: "rgba(36, 28, 23, 0.82)",
             backdropFilter: "blur(6px)",
             display: "flex",
             alignItems: "center",
@@ -1123,9 +1209,9 @@ export default function StartupPatentLandscape({
               flexDirection: "column",
               borderRadius: "14px",
               overflow: "hidden",
-              background: "#070b17",
-              border: "1px solid rgba(56,189,248,0.45)",
-              boxShadow: "0 24px 64px rgba(0,0,0,0.65)",
+              background: "#FBF8F2",
+              border: "1px solid #DCCFBA",
+              boxShadow: "0 24px 64px rgba(36, 28, 23, 0.45)",
             }}
           >
             <div
@@ -1135,8 +1221,8 @@ export default function StartupPatentLandscape({
                 justifyContent: "space-between",
                 gap: "12px",
                 padding: "12px 16px",
-                background: "rgba(15,23,42,0.95)",
-                borderBottom: "1px solid rgba(148,163,184,0.22)",
+                background: "#EFE6D7",
+                borderBottom: "1px solid #DCCFBA",
               }}
             >
               <div>
@@ -1146,13 +1232,13 @@ export default function StartupPatentLandscape({
                     fontSize: "11px",
                     fontWeight: 700,
                     letterSpacing: "0.08em",
-                    color: "#38bdf8",
+                    color: "#9B4019",
                     textTransform: "uppercase",
                   }}
                 >
                   VISUAL PLATE · {lightboxPlate.plateId.replace(/[_-]+/g, " ")}
                 </div>
-                <div style={{ fontSize: "14px", fontWeight: 600, color: "#f8fafc" }}>
+                <div style={{ fontSize: "14px", fontWeight: 700, color: "#241C17" }}>
                   {lightboxPlate.title}
                 </div>
               </div>
@@ -1167,6 +1253,9 @@ export default function StartupPatentLandscape({
                   display: "inline-flex",
                   alignItems: "center",
                   gap: "5px",
+                  background: "#FBF8F2",
+                  borderColor: "#DCCFBA",
+                  color: "#241C17",
                 }}
               >
                 <X size={14} /> Close
@@ -1179,6 +1268,7 @@ export default function StartupPatentLandscape({
                 display: "flex",
                 alignItems: "center",
                 justifyContent: "center",
+                background: "#F4EDE1",
               }}
               dangerouslySetInnerHTML={{ __html: lightboxPlate.svg }}
             />

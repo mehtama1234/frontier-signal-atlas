@@ -3,7 +3,10 @@
 import React from "react";
 
 /** Render inline markdown (**bold**, *italic*, `code`) safely as React nodes. */
-export function renderInlineMarkdown(text: string): React.ReactNode[] {
+export function renderInlineMarkdown(
+  text: string,
+  darkSurface = false
+): React.ReactNode[] {
   const nodes: React.ReactNode[] = [];
   const tokenRe = /(`[^`]+`|\*\*[^*]+\*\*|\*[^*]+\*)/g;
   let lastIndex = 0;
@@ -22,11 +25,11 @@ export function renderInlineMarkdown(text: string): React.ReactNode[] {
           style={{
             fontFamily: "ui-monospace, SFMono-Regular, Menlo, Consolas, monospace",
             fontSize: "0.88em",
-            padding: "1px 5px",
+            padding: "1px 6px",
             borderRadius: "4px",
-            background: "rgba(14,165,233,0.12)",
-            border: "1px solid rgba(14,165,233,0.28)",
-            color: "#7dd3fc",
+            background: darkSurface ? "#241C17" : "#EFE6D7",
+            border: darkSurface ? "1px solid #7A6352" : "1px solid #DCCFBA",
+            color: darkSurface ? "#E3B98F" : "#3A2E26",
           }}
         >
           {token.slice(1, -1)}
@@ -34,7 +37,13 @@ export function renderInlineMarkdown(text: string): React.ReactNode[] {
       );
     } else if (token.startsWith("**") && token.endsWith("**")) {
       nodes.push(
-        <strong key={key++} style={{ color: "var(--ink, #f8fafc)", fontWeight: 700 }}>
+        <strong
+          key={key++}
+          style={{
+            color: darkSurface ? "#FBF8F2" : "#241C17",
+            fontWeight: 700,
+          }}
+        >
           {token.slice(2, -2)}
         </strong>
       );
@@ -77,13 +86,14 @@ export function StageMarkdown({ content }: { content: string }) {
         <blockquote
           key={bKey++}
           style={{
-            margin: "10px 0",
-            padding: "10px 14px",
-            borderLeft: "3px solid #0ea5e9",
-            background: "rgba(14,165,233,0.08)",
+            margin: "12px 0",
+            padding: "11px 15px",
+            borderLeft: "3px solid #9B4019",
+            background: "#EFE6D7",
             borderRadius: "0 8px 8px 0",
             fontSize: "13.5px",
-            lineHeight: 1.6,
+            lineHeight: 1.62,
+            color: "#241C17",
           }}
         >
           {qLines.map((ql, idx) => (
@@ -122,19 +132,21 @@ export function StageMarkdown({ content }: { content: string }) {
               width: "100%",
               borderCollapse: "collapse",
               fontSize: "13.5px",
+              color: "#241C17",
             }}
           >
             <thead>
-              <tr>
+              <tr style={{ background: "#EFE6D7" }}>
                 {headers.map((h, idx) => (
                   <th
                     key={idx}
                     style={{
                       textAlign: "left",
                       padding: "8px 10px",
-                      borderBottom: "1px solid var(--line, rgba(148,163,184,0.28))",
-                      color: "#38bdf8",
+                      borderBottom: "1px solid #DCCFBA",
+                      color: "#3A2E26",
                       fontSize: "11px",
+                      fontWeight: 700,
                       textTransform: "uppercase",
                       letterSpacing: "0.06em",
                     }}
@@ -152,9 +164,10 @@ export function StageMarkdown({ content }: { content: string }) {
                       key={cIdx}
                       style={{
                         padding: "8px 10px",
-                        borderBottom: "1px solid rgba(148,163,184,0.14)",
+                        borderBottom: "1px solid #E6DAC6",
                         verticalAlign: "top",
-                        lineHeight: 1.5,
+                        lineHeight: 1.52,
+                        color: "#241C17",
                       }}
                     >
                       {renderInlineMarkdown(cell)}
@@ -186,6 +199,7 @@ export function StageMarkdown({ content }: { content: string }) {
             flexDirection: "column",
             gap: "7px",
             lineHeight: 1.64,
+            color: "#241C17",
           }}
         >
           {items.map((item, idx) => (
@@ -213,6 +227,7 @@ export function StageMarkdown({ content }: { content: string }) {
             flexDirection: "column",
             gap: "7px",
             lineHeight: 1.64,
+            color: "#241C17",
           }}
         >
           {items.map((item, idx) => (
@@ -239,7 +254,10 @@ export function StageMarkdown({ content }: { content: string }) {
     }
     if (pLines.length) {
       blocks.push(
-        <p key={bKey++} style={{ margin: "0 0 11px", lineHeight: 1.68 }}>
+        <p
+          key={bKey++}
+          style={{ margin: "0 0 11px", lineHeight: 1.68, color: "#241C17" }}
+        >
           {renderInlineMarkdown(pLines.join(" "))}
         </p>
       );
