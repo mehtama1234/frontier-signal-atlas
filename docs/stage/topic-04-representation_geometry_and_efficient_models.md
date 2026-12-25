@@ -7,18 +7,18 @@ review_status: draft_awaiting_meaning_review
 ---
 
 # Representation, Geometry & Efficient Sequence/Field Models
-## A Zero-Background, First-Principles Stage Keynote
+## How turning words, molecules, and fields into numbers shapes speed and accuracy
 
-- **Topic 04** | **3** source-pinned frontier subtopics
-- **Hard Limits Hit:** Waiting/Movement (1) · Sample Support (1) · Boundary Constraint (1)
-- **No analogies. No buzzwords. No unverified claims.**
-- **Review Gate:** `claims_allowed: false` (`draft_awaiting_meaning_review`)
+- Why long-sequence attention stalls on memory wires long before math runs out.
+- How built-in rotation and symmetry rules cut data waste on molecules and 3D fields.
+- How lifting nonlinear motion into structured state spaces keeps long forecasts stable.
+- Where representation design lowers serving cost across text, science, and control.
 
 <!-- Speaker Notes: Welcome to Topic 4: Representation, Geometry, and Efficient Sequence and Field Models. Before an AI program multiplies anything, it converts words, 3D molecules, or curved motion into lists of numbers. Today we use concrete arithmetic to show how that number layout decides which hard wall stops the system first. -->
 
 ---
 
-# Start From Zero: Turning the World Into Lists of Numbers
+# Turning the World Into Lists of Numbers
 
 - Every AI program converts text, 3D shapes, or moving systems into stored lists of numbers.
 - Choosing the wrong number layout wastes wire speed, training examples, or prediction steps.
@@ -100,7 +100,7 @@ review_status: draft_awaiting_meaning_review
 
 ---
 
-# What This Keynote Does Not Show
+# Limits of This Talk
 
 - **No Human-Approved Production Claims (`claims_allowed: false`):** All three subtopics stay in `draft_awaiting_meaning_review` until human sign-off.
 - **No Live Hardware Chip Program Benchmarks:** Memory-movement and lookup trade-offs come from pinned lecture analyses, not custom GPU profiling runs.

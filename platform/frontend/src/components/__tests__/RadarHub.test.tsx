@@ -60,6 +60,10 @@ describe("RadarHub", () => {
       />
     );
 
+    expect(screen.getByText("Five-Year Outlook (2027–2031)")).toBeTruthy();
+    expect(screen.getByText("Commercial Opportunities & Cross-Domain Search")).toBeTruthy();
+    expect(screen.getByTestId("radar-draft-footer").textContent).toContain("claims_allowed: false");
+
     expect(screen.getByText("Verification & Fleet Migration Factories")).toBeTruthy();
     expect(screen.getByText("Closed-Loop Wet-Lab Binder Triage")).toBeTruthy();
 

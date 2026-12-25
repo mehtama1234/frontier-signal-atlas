@@ -1,14 +1,9 @@
-# Cross-Industry Frontier, Startup Landscape, White Space & Patent Dossier
-## A Zero-Background Executive Whitepaper Across Six AI Verticals (Stage Edition)
-
-> **Review Gate:** `claims_allowed: false` | `review_status: draft_awaiting_meaning_review`
-> **Audience:** Founders, investors, enterprise buyers, and engineers with zero prior background in AI hardware or patent law.
-> **Writing Standard:** Direct everyday words, concrete arithmetic, short sentences, zero analogies, zero buzzwords, zero fabricated patent numbers.
-> **Pinned Sources:** `data/startup-patent-landscape.json` (6 verticals), `data/repo-counts.json` (44 course repos, 582 briefs, 378 CPU labs, 20 topics, 94 counted trends).
+# Where AI Breaks — And Where Real Companies Win
+## Research frontiers, startup gaps, and patent walls across six industries
 
 ---
 
-## 1. Start From Zero: Why Startup Markets Crowd Around Easy Demos and Miss Hard Walls
+## 1. Why Startup Markets Crowd Around Easy Demos and Miss Hard Walls
 
 An AI program stores billions of fixed numbers and multiplies new inputs against them to pick words, actions, or measurements. Building a short demo that looks impressive for 30 seconds is now cheap and fast. Running that same system safely at full industrial scale hits six hard physical or logical walls.
 
@@ -155,7 +150,7 @@ Founders, investors, and enterprise buyers can apply four concrete rules across 
 
 ---
 
-## 5. What This Whitepaper Does Not Show
+## 5. Scope and Limits
 
 Honest scope boundaries keep decisions grounded in verified evidence:
 

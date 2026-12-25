@@ -7,18 +7,18 @@ review_status: draft_awaiting_meaning_review
 ---
 
 # AI Infrastructure, Distributed Training & Inference Serving
-## A Zero-Background, First-Principles Keynote (Topic 13)
+## Where time, memory, and power actually go inside modern training and serving clusters
 
-- **6** source-pinned frontier subtopics across serving pools, async training, low-precision math, chip kernels, datacenter walls, and host dispatch
-- **Anchor Repos:** `frontier-signal-atlas`, `jax-ml-scaling-book-concepts-research`
-- **No analogies. No buzzwords. No unverified claims.**
-- **Review Gate:** `claims_allowed: false` (human review required before final approval)
+- Why separating prompt reading from word-by-word writing cuts serving tail latency.
+- How low-precision math, custom kernels, and async host dispatch keep chips busy.
+- Where datacenter power, liquid cooling, and network links set hard cluster ceilings.
+- Practical infrastructure choices for teams operating at multi-chip scale.
 
 <!-- Speaker Notes: Welcome to Topic 13 on AI infrastructure, distributed training, and live serving. Today we trace the physical limits inside chips, memory cables, and power racks that govern real AI speed. -->
 
 ---
 
-# Start From Zero: Where Time Actually Goes Inside an AI Cluster
+# Where Time Actually Goes Inside an AI Cluster
 
 - Running or training a large model splits arithmetic across thousands of math chips linked by cables.
 - Suppose a chip multiplies 1,000 numbers in 1 nanosecond, but fetching those numbers from main chip memory takes 20 nanoseconds.
@@ -154,7 +154,7 @@ review_status: draft_awaiting_meaning_review
 
 ---
 
-# What This Keynote Does Not Show
+# Limits of This Talk
 
 - **No Human-Approved Production Claims Yet (`claims_allowed: false`):** All 6 subtopics remain in `draft_awaiting_meaning_review` until independent human sign-off.
 - **No Attached Live GPU Cluster Measurements:** All infrastructure trade-offs derive from pinned source briefs and deterministic scaling analysis, not live cluster telemetry.

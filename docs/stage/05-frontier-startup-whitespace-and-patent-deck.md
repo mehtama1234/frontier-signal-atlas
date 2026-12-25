@@ -6,21 +6,21 @@ claims_allowed: false
 review_status: draft_awaiting_meaning_review
 ---
 
-# Cross-Industry AI Frontier, Startup White Space & Patent Dossier
-## Conference, Investor & Enterprise Master Keynote (18 Slides)
+# Where AI Breaks — And Where Real Companies Win
+## Energy, sensing, biology, software, robotics, and chips over the next five years
 
 *Visual Plate: architecture_two_plane*
 
-- **Six Audited Verticals:** Energy & 800 VDC, Sensing, Bio & Wet Labs, Software Factories, Robotics, Silicon & Trust
-- **Pinned Corpus:** **44** course repos | **582** plain-language briefs | **378** CPU labs | **20** topics | **94** counted trends
-- **Strict Editorial Standard:** Plain arithmetic, verified CPC classes, zero analogies, zero buzzwords, zero fabricated patents
-- **Review Gate:** `claims_allowed: false` | `review_status: draft_awaiting_meaning_review`
+- Why capital crowds into thin software demos while durable value sits at six hard walls.
+- Industry-by-industry breakdown across energy, sensing, biology, software, robotics, and chips.
+- Where crowded patent thickets block newcomers and where defensible openings remain.
+- Plain unit economics, build-versus-buy rules, and falsifiable milestones through 2031.
 
 <!-- Speaker Notes: Welcome everyone. This 18-slide keynote covers six AI verticals using verified industry numbers, real USPTO and WIPO patent classes, and plain arithmetic. Every draft claim remains locked at claims_allowed: false until independent human review completes. -->
 
 ---
 
-# 2. Start From Zero: Where AI Research Ends and Real Businesses Begin
+# 2. Where AI Research Ends and Real Businesses Begin
 
 *Visual Plate: six_limits_radar*
 
@@ -249,7 +249,7 @@ review_status: draft_awaiting_meaning_review
 
 ---
 
-# 18. What This Keynote Does Not Show
+# 18. Limits of This Talk
 
 *Visual Plate: architecture_two_plane*
 

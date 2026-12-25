@@ -100,11 +100,13 @@ const MOCK_PLATES: Record<string, string> = {
 };
 
 describe("StartupPatentLandscape", () => {
-  it("renders provenance pill, export links, CPC patent codes, and filters by vertical and crowding", () => {
+  it("renders clean human header, quiet provenance footer, export links, CPC patent codes, and filters by vertical and crowding", () => {
     render(<StartupPatentLandscape data={MOCK_DATA} visualPlates={MOCK_PLATES} />);
 
-    // Provenance pill and deck/whitepaper export links
-    expect(screen.getByTestId("provenance-pill").textContent).toContain("claims_allowed: false");
+    // Clean human header and quiet bottom provenance footer
+    expect(screen.getByText("Industry & Startup Outlook")).toBeTruthy();
+    expect(screen.getByText("Where AI Breaks — And Where Real Companies Win")).toBeTruthy();
+    expect(screen.getByTestId("provenance-footer").textContent).toContain("claims_allowed: false");
     expect(
       screen.getByRole("link", { name: /Master Conference Deck \(HTML\)/i }).getAttribute("href")
     ).toBe("/stage/decks/05-frontier-startup-whitespace-and-patent-deck.html");

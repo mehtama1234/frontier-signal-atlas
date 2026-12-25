@@ -1,14 +1,9 @@
 # AI-Native Coding, Specs, Harnesses & Verification
-## A Zero-Background, First-Principles Executive Whitepaper (Stage Edition)
-
-> **Review Gate:** `claims_allowed: false` | `review_status: draft_awaiting_meaning_review`
-> **Audience:** Engineering leaders, developers, and decision-makers with zero prior background in AI coding assistants.
-> **Writing Standard:** Direct everyday words, concrete numbers, short sentences, zero analogies, zero buzzwords, zero unverified claims.
-> **Pinned Sources:** `frontier-landscape.json` (Topic 7, 5 subtopics), `stanford-cs146s-modern-software-dev-concepts-research`.
+## Why fast code generation breaks without strict specs, harnesses, and automated checks
 
 ---
 
-## 1. Start From Zero
+## 1. How It Works
 
 An AI coding assistant is a program that reads software files, runs terminal commands, and writes code edits. Typing code lines is now cheap and fast. Shipping reliable software has not sped up at the same rate.
 
@@ -18,7 +13,7 @@ AI-native software engineering focuses on the checks around the model rather tha
 
 ---
 
-## 2. Deep First-Principles Analysis
+## 2. What Works Today and Where It Breaks
 
 ### 2.1 Agent Harnesses, Tool Ergonomics & Progressive-Disclosure Skills
 
@@ -114,7 +109,7 @@ AI-native software engineering focuses on the checks around the model rather tha
 
 ---
 
-## 5. What This Whitepaper Does Not Show
+## 5. Scope and Limits
 
 1. **No Human-Approved Claims Yet (`claims_allowed: false`):** All 5 subtopics remain in `draft_awaiting_meaning_review` status until an independent human reviewer completes review.
 2. **No Universal Harness Formula:** Every safeguard depends on clean human specifications, active deletion of stale rules, and audited pass-fail tests.

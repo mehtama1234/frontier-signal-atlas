@@ -1,14 +1,9 @@
 # AI Infrastructure, Distributed Training & Inference Serving
-## A Zero-Background, First-Principles Executive Whitepaper (Stage Edition)
-
-> **Review Gate:** `claims_allowed: false` | `review_status: draft_awaiting_meaning_review`
-> **Audience:** Decision-makers, engineers, and readers with zero prior background in AI chips or clusters.
-> **Writing Standard:** Direct everyday words, concrete arithmetic, short sentences, zero analogies, zero buzzwords.
-> **Pinned Sources:** `frontier-landscape.json` (Topic 13, 6 subtopics), `frontier-signal-atlas`, `jax-ml-scaling-book-concepts-research`.
+## Where time, memory, and power actually go inside modern training and serving clusters
 
 ---
 
-## 1. Start From Zero: Why Moving Numbers Costs More Than Doing Math
+## 1. Why Moving Numbers Costs More Than Doing Math
 
 An AI server cluster holds thousands of math chips wired together inside racks. Each chip has two main parts: a fast calculator and a large memory bank.
 
@@ -24,7 +19,7 @@ Every subtopic below isolates one physical wall, shows the arithmetic, and names
 
 ---
 
-## 2. Deep First-Principles Analysis
+## 2. What Works Today and Where It Breaks
 
 ### 2.1 Disaggregated Prefill/Decode Serving & Saved Prompt Memory Fabrics
 
@@ -123,7 +118,7 @@ Over the next 3 to 5 years, AI infrastructure shifts from chasing raw chip multi
 
 ---
 
-## 5. What This Whitepaper Does Not Show
+## 5. Scope and Limits
 
 1. **No Human-Approved Claims Yet (`claims_allowed: false`):** All 6 subtopics remain in `draft_awaiting_meaning_review` status until independent human review completes.
 2. **No Live Hardware Telemetry:** No live GPU or TPU cluster was benchmarked during this write-up; every claim maps back to pinned source documents.

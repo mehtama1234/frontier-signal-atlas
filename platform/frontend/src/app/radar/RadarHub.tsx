@@ -102,50 +102,32 @@ export default function RadarHub({
         className="card"
         style={{
           padding: "1.5rem",
-          borderTop: "4px solid var(--accent, #0ea5e9)",
+          borderTop: "4px solid #9B4019",
+          background: "#3A2E26",
+          color: "#F4EDE1",
+          border: "1px solid #241C17",
+          borderRadius: "14px",
         }}
       >
-        <div
-          style={{
-            display: "flex",
-            flexWrap: "wrap",
-            justifyContent: "space-between",
-            alignItems: "flex-start",
-            gap: "1rem",
-          }}
-        >
-          <div>
-            <p
-              style={{
-                fontSize: "0.75rem",
-                fontWeight: 700,
-                textTransform: "uppercase",
-                letterSpacing: "0.08em",
-                opacity: 0.75,
-                margin: "0 0 0.35rem",
-              }}
-            >
-              Signal-Desk OS · 2027–2031 Horizon &amp; Cross-Course Fleet Index
-            </p>
-            <h1 style={{ margin: "0 0 0.5rem", fontSize: "1.75rem", lineHeight: 1.2 }}>
-              Opportunity Radar, Master Search &amp; Fleet Launcher
-            </h1>
-            <p style={{ margin: 0, maxWidth: "72ch", opacity: 0.85, fontSize: "0.95rem" }}>
-              Explore {opportunities.length} cross-domain 2027–2031 commercial bets anchored to hard
-              physical limits and falsifiable disproof tests, search all{" "}
-              {counts.records ?? records.length} records ({counts.arxiv_papers ?? 74} arXiv papers)
-              across {counts.courses ?? fleetRepos.length} courses, or launch any sibling course site
-              directly.
-            </p>
-          </div>
-          <div style={{ display: "flex", gap: "0.5rem", flexWrap: "wrap" }}>
-            <span className="pill" style={{ fontFamily: "monospace", fontSize: "0.75rem" }}>
-              claims_allowed: false
-            </span>
-            <span className="pill" style={{ fontSize: "0.75rem" }}>
-              {counts.courses ?? fleetRepos.length} Courses · {counts.records ?? records.length} Records
-            </span>
-          </div>
+        <div style={{ maxWidth: "74ch" }}>
+          <p
+            style={{
+              fontSize: "0.78rem",
+              fontWeight: 600,
+              letterSpacing: "0.04em",
+              color: "#E3B98F",
+              margin: "0 0 0.35rem",
+            }}
+          >
+            Five-Year Outlook (2027–2031)
+          </p>
+          <h1 style={{ margin: "0 0 0.5rem", fontSize: "1.75rem", lineHeight: 1.2, color: "#FBF8F2" }}>
+            Commercial Opportunities &amp; Cross-Domain Search
+          </h1>
+          <p style={{ margin: 0, maxWidth: "72ch", color: "#F4EDE1", fontSize: "0.95rem", lineHeight: 1.55 }}>
+            Ten concrete bets across energy, chips, software, robotics, and biology — each paired
+            with a clear test that can prove it wrong.
+          </p>
         </div>
 
         <div
@@ -240,8 +222,9 @@ export default function RadarHub({
                       fontSize: "0.84rem",
                       padding: "0.55rem 0.7rem",
                       borderRadius: "6px",
-                      background: "rgba(16, 185, 129, 0.08)",
-                      borderLeft: "3px solid #10b981",
+                      background: "#F6E6DE",
+                      borderLeft: "3px solid #9B4019",
+                      color: "#241C17",
                     }}
                   >
                     <ShieldAlert size={13} style={{ marginRight: 5, verticalAlign: "-2px" }} />
@@ -434,6 +417,19 @@ export default function RadarHub({
           ))}
         </section>
       )}
+
+      <footer
+        data-testid="radar-draft-footer"
+        style={{
+          padding: "12px 16px",
+          borderTop: "1px solid #DCCFBA",
+          fontFamily: "ui-monospace, SFMono-Regular, Menlo, Consolas, monospace",
+          fontSize: "11px",
+          color: "#7A6352",
+        }}
+      >
+        Draft awaiting human review · claims_allowed: false
+      </footer>
     </div>
   );
 }

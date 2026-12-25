@@ -1,14 +1,9 @@
 # The Six Hard Limits of Modern AI
-## A Zero-Background, First-Principles Executive Whitepaper (Stage Edition)
-
-> **Review Gate:** `claims_allowed: false` | `review_status: draft_awaiting_meaning_review`
-> **Audience:** Decision-makers, engineers, and curious readers with zero prior background in AI or computer chips.
-> **Writing Standard:** Direct everyday words, concrete arithmetic, short sentences, zero analogies, zero buzzwords, zero unverified claims.
-> **Pinned Sources:** `frontier-landscape.json` (20 topics, 95 subtopics), `course-constellation.json` (44 repos, 582 briefs, 378 CPU labs), `vision-map.json` (5 platform pillars).
+## How physical, data, time, and rule limits shape every real AI system
 
 ---
 
-## 1. Start From Zero: What an AI Program Actually Is
+## 1. What an AI Program Actually Is
 
 An AI program stores billions of fixed numbers. When you send a question, photo, or sensor reading, the computer turns your input into numbers. It multiplies each input number `x` by a stored number `w` and adds the results together.
 
@@ -123,7 +118,7 @@ Buying decisions in AI follow plain arithmetic rather than hype. Durable busines
 
 ---
 
-## 6. What This Whitepaper Does Not Show
+## 6. Scope and Limits
 
 1. **No Human-Approved Claims Yet (`claims_allowed: false`):** All **95** frontier subtopics and **582** course briefs remain in `draft_awaiting_meaning_review` status until an independent human reviewer completes review in `/blind`.
 2. **No Measured Live GPU Benchmarks:** All chip figures come from pinned catalog specs and deterministic math, not an attached live GPU cluster.

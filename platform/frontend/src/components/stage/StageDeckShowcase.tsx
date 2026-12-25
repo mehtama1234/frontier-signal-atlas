@@ -13,20 +13,10 @@ import {
   MessageSquareText,
   Presentation,
   Printer,
-  ShieldAlert,
   X,
 } from "lucide-react";
 import { renderInlineMarkdown } from "./StageMarkdown";
 import type { StageEdition } from "./types";
-
-function getDeckBadge(ed: StageEdition): string {
-  if (ed.topicNumber) return `T${ed.topicNumber}`;
-  if (ed.slug.startsWith("01-")) return "KEYNOTE 01";
-  if (ed.slug.startsWith("03-")) return "KEYNOTE 03";
-  if (ed.slug.startsWith("04-")) return "PITCH DECK 04";
-  if (ed.slug.startsWith("05-")) return "STARTUP & PATENT 05";
-  return "STAGE DECK";
-}
 
 function formatPlateLabel(plateId: string): string {
   return plateId.replace(/[_-]+/g, " ").toUpperCase();
@@ -144,32 +134,14 @@ export default function StageDeckShowcase({
               display: "inline-flex",
               alignItems: "center",
               gap: "6px",
-              fontSize: "11px",
+              fontSize: "12px",
               fontWeight: 700,
-              letterSpacing: "0.08em",
-              textTransform: "uppercase",
+              letterSpacing: "0.04em",
               color: "#7A6352",
             }}
           >
             <Presentation size={14} color="#9B4019" />
-            Flagship Keynotes &amp; Investor Pitch Deck ({flagshipDecks.length}) + Topic Keynotes ({topicDecks.length})
-          </span>
-          <span
-            style={{
-              display: "inline-flex",
-              alignItems: "center",
-              gap: "6px",
-              fontFamily: "ui-monospace, monospace",
-              fontSize: "11px",
-              padding: "3px 10px",
-              borderRadius: "999px",
-              background: "#F6E6DE",
-              border: "1px solid #9B4019",
-              color: "#9B4019",
-            }}
-          >
-            <ShieldAlert size={12} />
-            claims_allowed: {String(active.claimsAllowed)} · {active.evidencePins.length} SHA-256 pins
+            Slide Decks
           </span>
         </div>
 
@@ -191,14 +163,14 @@ export default function StageDeckShowcase({
                   color: isSelected ? "#FBF8F2" : "#241C17",
                 }}
               >
-                <strong>{getDeckBadge(ed)}</strong> · {ed.title.slice(0, 34)}
-                {ed.title.length > 34 ? "…" : ""} ({ed.slides.length}s)
+                {ed.title.slice(0, 40)}
+                {ed.title.length > 40 ? "…" : ""}
               </button>
             );
           })}
         </div>
 
-        {/* 20 Topic Keynotes Row */}
+        {/* Topic Decks Row */}
         <div style={{ display: "flex", flexWrap: "wrap", gap: "6px" }}>
           {topicDecks.map((ed) => {
             const isSelected = ed.slug === active.slug;
@@ -216,8 +188,8 @@ export default function StageDeckShowcase({
                   color: isSelected ? "#FBF8F2" : "#241C17",
                 }}
               >
-                <strong>T{ed.topicNumber}</strong> · {ed.title.slice(0, 22)}
-                {ed.title.length > 22 ? "…" : ""}
+                {ed.title.slice(0, 28)}
+                {ed.title.length > 28 ? "…" : ""}
               </button>
             );
           })}
@@ -240,21 +212,11 @@ export default function StageDeckShowcase({
         }}
       >
         <div>
-          <div style={{ fontSize: "14.5px", fontWeight: 700, color: "#FBF8F2" }}>
+          <div style={{ fontSize: "15px", fontWeight: 700, color: "#FBF8F2" }}>
             {active.title}
           </div>
-          <div style={{ fontSize: "12px", color: "#E3B98F", marginTop: "2px" }}>
-            {active.subtitle} · {slides.length} slides · Source:{" "}
-            <code
-              style={{
-                background: "#241C17",
-                color: "#F4EDE1",
-                padding: "1px 5px",
-                borderRadius: "4px",
-              }}
-            >
-              {active.sourceFile}
-            </code>
+          <div style={{ fontSize: "12.5px", color: "#E3B98F", marginTop: "2px" }}>
+            {active.subtitle}
           </div>
         </div>
 
@@ -409,18 +371,18 @@ export default function StageDeckShowcase({
             borderBottom: isTitleSlide ? "1px solid #5E5045" : "1px solid #DCCFBA",
           }}
         >
-          <div style={{ display: "flex", alignItems: "center", gap: "8px" }}>
+          <div style={{ display: "flex", alignItems: "center", gap: "8px", minWidth: 0 }}>
             <span
               style={{
-                fontFamily: "ui-monospace, monospace",
-                fontSize: "11px",
-                fontWeight: 700,
-                letterSpacing: "0.1em",
+                fontSize: "12.5px",
+                fontWeight: 600,
                 color: isTitleSlide ? "#E3B98F" : "#7A6352",
-                textTransform: "uppercase",
+                overflow: "hidden",
+                textOverflow: "ellipsis",
+                whiteSpace: "nowrap",
               }}
             >
-              {getDeckBadge(active)} · FRONTIER SIGNAL ATLAS
+              {active.title}
             </span>
           </div>
 
@@ -445,12 +407,12 @@ export default function StageDeckShowcase({
                 fontFamily: "ui-monospace, monospace",
                 fontSize: "12px",
                 color: isTitleSlide ? "#E3B98F" : "#5E5045",
-                minWidth: "52px",
+                minWidth: "78px",
                 textAlign: "center",
                 fontWeight: 600,
               }}
             >
-              {safeIdx + 1} / {slides.length}
+              Slide {safeIdx + 1} / {slides.length}
             </span>
             <button
               type="button"
@@ -756,15 +718,17 @@ export default function StageDeckShowcase({
             justifyContent: "space-between",
             alignItems: "center",
             fontFamily: "ui-monospace, monospace",
-            fontSize: "11px",
-            color: isTitleSlide ? "#E3B98F" : "#7A6352",
+            fontSize: "10.5px",
+            color: isTitleSlide ? "#D9BA94" : "#7A6352",
             paddingTop: "8px",
             borderTop: isTitleSlide ? "1px solid #5E5045" : "1px solid #DCCFBA",
           }}
         >
           <span>Keyboard: ← / → navigate · N toggle notes</span>
-          <span style={{ color: isTitleSlide ? "#E3B98F" : "#9B4019", fontWeight: 600 }}>
-            claims_allowed: {String(active.claimsAllowed)} · {active.reviewStatus}
+          <span>
+            {active.claimsAllowed
+              ? "Reviewed · claims_allowed: true"
+              : "Draft awaiting human review · claims_allowed: false"}
           </span>
         </div>
       </section>

@@ -1,14 +1,9 @@
 # AI for Science, Bio/Drug Discovery & Materials Automation
-## A Zero-Background, First-Principles Executive Whitepaper (Stage Edition)
-
-> **Review Gate:** `claims_allowed: false` | `review_status: draft_awaiting_meaning_review`
-> **Audience:** Decision-makers, engineers, and readers with zero prior background in biology, chemistry, or physics solvers.
-> **Writing Standard:** Direct everyday words, concrete arithmetic, short sentences, zero analogies, zero buzzwords.
-> **Pinned Sources:** `frontier-landscape.json` (Topic 14, 4 subtopics), `frontier-signal-atlas`.
+## Where fast computer predictions meet slow wet labs in biology, materials, and climate
 
 ---
 
-## 1. Start From Zero: Why Fast Computer Predictions Still Meet Slow Physical Labs
+## 1. Why Fast Computer Predictions Still Meet Slow Physical Labs
 
 Scientists search for new medicines, battery crystals, and weather forecasts across enormous sets of options. Testing 1,000,000 candidate molecules by hand at 1 day each would take 2,740 years.
 
@@ -24,7 +19,7 @@ Every subtopic below connects one scientific wall to its concrete arithmetic and
 
 ---
 
-## 2. Deep First-Principles Analysis
+## 2. What Works Today and Where It Breaks
 
 ### 2.1 Biomolecular Structure Prediction & De Novo Protein Design
 
@@ -99,7 +94,7 @@ Over the next 3 to 5 years, scientific AI shifts from generating millions of unv
 
 ---
 
-## 5. What This Whitepaper Does Not Show
+## 5. Scope and Limits
 
 1. **No Human-Approved Claims Yet (`claims_allowed: false`):** All 4 subtopics remain in `draft_awaiting_meaning_review` status until independent human review completes.
 2. **No Clinical or Lab Safety Certification:** Computational shortlists and fast neural weather models do not replace wet-lab assays, clinical trials, or certified engineering solvers.

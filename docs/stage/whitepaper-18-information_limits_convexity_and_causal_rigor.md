@@ -1,14 +1,9 @@
 # Information Theory, Convex Duality & Causal-Bayesian Rigor
-## A Zero-Background, First-Principles Executive Whitepaper (Stage Edition)
-
-> **Review Gate:** `claims_allowed: false` | `review_status: draft_awaiting_meaning_review`
-> **Audience:** Decision-makers, engineers, and readers with zero prior background in information theory, optimization, or causal statistics.
-> **Writing Standard:** Direct everyday words, short sentences, zero analogies, zero buzzwords, zero unverified claims.
-> **Topic Scope:** Topic 18 (`information_limits_convexity_and_causal_rigor`) | 4 Source-Pinned Subtopics.
+## Four mathematical laws that set hard floors on compression, optimization, and cause
 
 ---
 
-## 1. Start From Zero
+## 1. How It Works
 
 Before an AI program writes a sentence or makes a business forecast, it obeys hard mathematical rules about data, search, and cause and effect. Ignoring those rules leads to wasted chip time, silent bias, and false confidence even when datasets reach 1,000,000 rows.
 
@@ -23,7 +18,7 @@ Understanding these four foundations tells engineers when more data helps, when 
 
 ---
 
-## 2. Deep First-Principles Analysis
+## 2. What Works Today and Where It Breaks
 
 ### 2.1 Shannon Coding Floors, KL Mismatch & Subword Token Compression
 
@@ -104,7 +99,7 @@ Over the next 3 to 5 years, mathematical rigor moves out of academic textbooks d
 
 ---
 
-## 5. What This Whitepaper Does Not Show
+## 5. Scope and Limits
 
 1. **No Human-Approved Claims Yet (`claims_allowed: false`):** All four subtopics remain in `draft_awaiting_meaning_review` status until an independent human reviewer completes Meaning Review.
 2. **No Automatic Causal Discovery:** Causal arrow maps require domain knowledge or controlled experiments; statistical software cannot discover causal arrows from observational spreadsheets alone.

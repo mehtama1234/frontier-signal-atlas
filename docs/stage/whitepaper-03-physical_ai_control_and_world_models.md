@@ -1,14 +1,9 @@
 # Physical AI, Control, and World Models
-## A Zero-Background, First-Principles Executive Whitepaper (Stage Edition)
-
-> **Review Gate:** `claims_allowed: false` | `review_status: draft_awaiting_meaning_review`
-> **Audience:** Decision-makers, engineers, and readers with zero prior background in robotics, control theory, or 3D vision.
-> **Writing Standard:** Direct everyday words, concrete arithmetic, short sentences, zero analogies, zero buzzwords, zero unverified claims.
-> **Pinned Sources:** `frontier-landscape.json` (Topic 3, 8 subtopics), anchored across `stanford-aa203-optimal-learning-control-concepts-research`, `stanford-course-concepts-research`, `upenn-cis6280-world-models-concepts-research`, and `frontier-signal-atlas`.
+## How robots, cars, and simulators predict motion and stay safe under physical delay
 
 ---
 
-## 1. Start From Zero
+## 1. How It Works
 
 A text program writes words on a screen and stops. A **physical AI system**—such as a robot arm, drone, or car—sends motor commands into a real world where gravity, mass, and solid objects push back.
 
@@ -26,7 +21,7 @@ Five hard walls govern every physical AI system:
 
 ---
 
-## 2. Deep First-Principles Analysis
+## 2. What Works Today and Where It Breaks
 
 ### 2.1 Receding-Horizon Control with Learned World Models
 
@@ -122,7 +117,7 @@ Industrial and vehicle buyers pay for uptime, cycle speed, and hard safety caps 
 
 ---
 
-## 5. What This Whitepaper Does Not Show
+## 5. Scope and Limits
 
 1. **No Human-Approved Claims (`claims_allowed: false`):** All eight subtopics remain in `draft_awaiting_meaning_review` status until an independent human reviewer verifies meaning and evidence boundaries.
 2. **No Physical Safety Certification:** Learned world models and train-only visual experts do not provide formal closed-loop safety certificates for autonomous vehicles or industrial robots.

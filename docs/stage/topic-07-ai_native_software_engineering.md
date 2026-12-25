@@ -7,18 +7,18 @@ review_status: draft_awaiting_meaning_review
 ---
 
 # AI-Native Coding, Specs, Harnesses & Verification
-## Why Fast Code Generation Breaks Without Strict Checkers
+## Why fast code generation breaks without strict specs, harnesses, and automated checks
 
-- **Topic 07** | **5** source-pinned frontier subtopics
-- **Hard Limits Covered:** `incentive_or_proxy_gap` (2) · `waiting_or_movement` (1) · `information` (1) · `boundary_constraint` (1)
-- **Anchor Repository:** `stanford-cs146s-modern-software-dev-concepts-research`
-- **Review Gate:** `claims_allowed: false` (human verification required before final approval)
+- Why generating code quickly shifts the bottleneck to review, tests, and ownership.
+- How clean tool harnesses, written specs, and strict types keep coding agents on track.
+- Why public coding scores mislead when private repositories carry hidden rules.
+- Where formal checks and regression suites turn cheap drafts into safe software.
 
 <!-- Speaker Notes: Welcome to Topic 7 on AI-native software engineering. Writing code is now cheap and fast, which exposes five real bottlenecks: bloated tool menus, conflicting documents, noisy reviewers, leaky public tests, and the shift toward machine-checked proofs. Every claim stays gated at claims_allowed: false until human review. -->
 
 ---
 
-# Start From Zero: What Happens When Code Gets Cheap
+# What Happens When Code Gets Cheap
 
 - An AI coding assistant reads project files, runs commands, and edits software.
 - Every tool manual loaded upfront fills limited working prompt space on every single turn.
@@ -135,7 +135,7 @@ review_status: draft_awaiting_meaning_review
 
 ---
 
-# What This Keynote Does Not Show
+# Limits of This Talk
 
 - **No Human-Approved Production Claims (`claims_allowed: false`):** All 5 subtopics stay in `draft_awaiting_meaning_review` until human sign-off.
 - **No Live Company Rollout Telemetry:** Word-unit counts (22,800 vs. 3,780) and test splits (77.9% vs. 22.4%) come from pinned CS146S deterministic labs.

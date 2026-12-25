@@ -7,18 +7,18 @@ review_status: draft_awaiting_meaning_review
 ---
 
 # Distributed Consensus, Parallel Silicon & Production AI Assurance
-## Topic 19 — A Zero-Background, First-Principles Keynote
+## Why real multi-machine AI systems stall, double-charge, or fail silently in production
 
-- **4** source-pinned frontier subtopics | **3** hard hardware, network, and feedback walls
-- Anchored in `stanford-cs336`, `stanford-cs149`, `mit-65840`, and `cmu-mlip`
-- **No analogies. No buzzwords. No unverified claims.**
-- **Review Gate:** `claims_allowed: false` (`review_status: draft_awaiting_meaning_review`)
+- How on-chip memory tiling cuts slow wire trips without changing the math.
+- Why serial coordination sets a hard speedup ceiling even with a thousand chips.
+- How majority-vote logs and idempotency keys stop double charges during retries.
+- How slice monitoring catches silent quality drops before customers notice.
 
 <!-- Speaker Notes: Welcome to Topic 19. Today we trace what happens when AI programs leave a single laptop and run across fast chips, multi-server clusters, real networks, and live customer traffic. Every slide starts from zero background. -->
 
 ---
 
-# Start From Zero: Why Real Systems Stall or Fail Silently
+# Why Real Systems Stall or Fail Silently
 
 - Modern AI chips multiply 1,000 numbers per nanosecond, while main memory wires deliver only 10 numbers per nanosecond.
 - Adding 1,000 chips stalls whenever even 10% of the job runs serially on one machine.
@@ -126,7 +126,7 @@ review_status: draft_awaiting_meaning_review
 
 ---
 
-# What This Keynote Does Not Show
+# Limits of This Talk
 
 - **No Human-Approved Production Claims (`claims_allowed: false`):** All four subtopics remain `draft_awaiting_meaning_review` until human review completes.
 - **No Live Cluster Telemetry:** Chip speedups, cluster overlap ratios, and majority failover times depend on real hardware wiring and network load.

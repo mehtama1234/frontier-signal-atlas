@@ -1,14 +1,9 @@
 # Strategic Agents, Markets, and Incentive Design
-## A Zero-Background, First-Principles Executive Whitepaper (Stage Edition)
-
-> **Review Gate:** `claims_allowed: false` | `review_status: draft_awaiting_meaning_review`
-> **Audience:** Decision-makers, engineers, and readers with zero prior background in game theory or automated markets.
-> **Writing Standard:** Direct everyday words, concrete arithmetic, short sentences, zero analogies, zero buzzwords, zero unverified claims.
-> **Pinned Sources:** `frontier-landscape.json` (Topic 2, 3 subtopics), anchored in `mit-game-theory-concepts-research`.
+## How automated programs bid, signal, and react when every move changes the other side
 
 ---
 
-## 1. Start From Zero
+## 1. How It Works
 
 One isolated AI tool solves a fixed puzzle where the rules never push back. **Strategic agents** operate in a different setting. Many automated programs buy cloud compute, bid for ad slots, set retail prices, or negotiate tasks at the same time.
 
@@ -24,7 +19,7 @@ Three hard walls govern every multi-agent market:
 
 ---
 
-## 2. Deep First-Principles Analysis
+## 2. What Works Today and Where It Breaks
 
 ### 2.1 Ad, Attention & Compute Auctions for Automated Bidders
 
@@ -78,7 +73,7 @@ In multi-agent markets, durable value sits in the clearinghouse rules, escrow en
 
 ---
 
-## 5. What This Whitepaper Does Not Show
+## 5. Scope and Limits
 
 1. **No Human-Approved Claims (`claims_allowed: false`):** All three subtopics remain in `draft_awaiting_meaning_review` status until an independent human reviewer completes review.
 2. **No Live Marketplace Audits:** This brief analyzes structural incentive mechanisms from pinned game-theory sources rather than live commercial ad-exchange or pricing-bot telemetry.

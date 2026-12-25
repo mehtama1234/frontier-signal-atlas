@@ -1,14 +1,9 @@
 # World-Model Evaluation, Physics Verification & Deployment Economics
-## A Zero-Background, First-Principles Executive Whitepaper (Stage Edition)
-
-> **Review Gate:** `claims_allowed: false` | `review_status: draft_awaiting_meaning_review`
-> **Audience:** Executive buyers, robotics engineers, and researchers with zero prior background in world-model evaluation.
-> **Writing Standard:** Direct everyday words, concrete numbers, short sentences, zero analogies, zero buzzwords, zero unverified claims.
-> **Pinned Sources:** `frontier-landscape.json` (Topic 10, 3 subtopics), `frontier-signal-atlas`, `upenn-cis6280-world-models-concepts-research`.
+## Measuring true physics, scoring uncertainty, and managing world-model data costs
 
 ---
 
-## 1. Start From Zero
+## 1. How It Works
 
 Suppose a video predictor draws a 10 cm steel block sliding across a table. The lighting looks real, yet the block shrinks to 7 cm and passes through a wall. Judging simulators by picture polish alone leads teams to ship broken planners.
 
@@ -18,7 +13,7 @@ Each challenge bottoms out in a hard limit: misleading score proxies, missing un
 
 ---
 
-## 2. Deep First-Principles Analysis
+## 2. What Works Today and Where It Breaks
 
 ### 2.1 Physics Adherence, Control-Systems Probing & Counterfactual Evaluation
 
@@ -88,7 +83,7 @@ Each challenge bottoms out in a hard limit: misleading score proxies, missing un
 
 ---
 
-## 5. What This Whitepaper Does Not Show
+## 5. Scope and Limits
 
 1. **No Human-Approved Claims Yet (`claims_allowed: false`):** All 3 subtopics remain in `draft_awaiting_meaning_review` status until an independent human reviewer completes review.
 2. **No Universal Deployment Cost Curve:** Total compute savings depend on whether passive video training transfers to contact-rich tasks without heavy real-world tuning.

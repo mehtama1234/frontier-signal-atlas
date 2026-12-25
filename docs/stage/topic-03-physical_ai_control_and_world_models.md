@@ -7,18 +7,18 @@ review_status: draft_awaiting_meaning_review
 ---
 
 # Physical AI, Control & World Models
-## A Zero-Background, First-Principles Stage Keynote
+## How robots, cars, and simulators predict motion and stay safe under physical delay
 
-- **Topic 03** | **6** source-pinned frontier subtopics
-- **Hard Limits Hit:** Feedback/Delay (2) · Information (1) · Sample Support (1) · Incentive/Proxy Gap (1) · Waiting/Movement (1)
-- **No analogies. No buzzwords. No unverified claims.**
-- **Review Gate:** `claims_allowed: false` (`draft_awaiting_meaning_review`)
+- Why small prediction mistakes snowball faster in physical motion than in text.
+- How short planning loops, multi-path action sampling, and latent predictors cut drift.
+- Where learned video simulators break contact physics and real-time latency budgets.
+- Commercial openings in warehouse robotics, driving validation, and 3D world models.
 
 <!-- Speaker Notes: Welcome to Topic 3: Physical AI, Control, and World Models. Here we use concrete arithmetic to trace what changes when an AI program controls real motors, vehicles, or interactive 3D worlds. Every slide preserves real SHA-256 pins and clear disproof tests. -->
 
 ---
 
-# Start From Zero: Acting Inside a Moving Physical World
+# Acting Inside a Moving Physical World
 
 - A robot arm or vehicle must predict what happens next before moving a motor.
 - Every physical move permanently changes the position the system faces on the next tick.
@@ -145,7 +145,7 @@ review_status: draft_awaiting_meaning_review
 
 ---
 
-# What This Keynote Does Not Show
+# Limits of This Talk
 
 - **No Human-Approved Production Claims (`claims_allowed: false`):** All six subtopics stay in `draft_awaiting_meaning_review` until human sign-off.
 - **No Live Robot Fleet Safety Certification:** Timing figures such as `190 ms` vs. `810 ms` come from pinned literature summaries, not attached hardware.

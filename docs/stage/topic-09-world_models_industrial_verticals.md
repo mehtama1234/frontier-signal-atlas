@@ -7,18 +7,18 @@ review_status: draft_awaiting_meaning_review
 ---
 
 # World Models in Production: Driving, Scientific & Digital Simulators
-## Where Learned Predictors Help and Where Real Physics Pushes Back
+## Where learned simulators help in driving, weather, and code—and where physics pushes back
 
-- **Topic 09** | **3** source-pinned frontier subtopics
-- **Hard Limits Covered:** `sample_support` (1) · `boundary_constraint` (1) · `incentive_or_proxy_gap` (1)
-- **Anchor Repositories:** `frontier-signal-atlas`, `upenn-cis6280-world-models-concepts-research`
-- **Review Gate:** `claims_allowed: false` (human verification required before final approval)
+- How driving simulators test rare edge cases without putting test fleets at risk.
+- Where neural weather and cell models speed up forecasts while hitting conservation walls.
+- How executable code worlds give reasoning agents exact pass-fail feedback.
+- Real deployment economics across automotive, climate, and enterprise software.
 
 <!-- Speaker Notes: Welcome to Topic 9 on production world models across driving, weather, and software tasks. Learned predictors are moving into real engineering stacks, yet each field hits a hard limit. All slides remain at claims_allowed: false until human review. -->
 
 ---
 
-# Start From Zero: What a World Model Does
+# What a World Model Does
 
 - A world model is a program that predicts what happens next after an action or over time.
 - Teams run thousands of virtual trials first instead of risking real cars or waiting hours for supercomputers.
@@ -104,7 +104,7 @@ review_status: draft_awaiting_meaning_review
 
 ---
 
-# What This Keynote Does Not Show
+# Limits of This Talk
 
 - **No Human-Approved Production Claims (`claims_allowed: false`):** All three vertical subtopics remain in `draft_awaiting_meaning_review` pending independent human review.
 - **No Closed-Track Safety Certification:** Visual driving predictors expand test coverage but do not replace physical 3D sensor checks or real track tests.

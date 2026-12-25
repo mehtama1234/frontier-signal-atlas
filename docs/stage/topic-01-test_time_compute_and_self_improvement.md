@@ -7,18 +7,18 @@ review_status: draft_awaiting_meaning_review
 ---
 
 # Test-Time Compute, Search & Self-Improvement
-## A Zero-Background, First-Principles Stage Keynote
+## When spending extra computer time to check answers works, and when loopholes break it
 
-- **Topic 01** | **5** source-pinned frontier subtopics
-- **Hard Limits Hit:** Incentive/Proxy Gap (2) · Sample Support (1) · Boundary Constraint (1) · Feedback/Delay (1)
-- **No analogies. No buzzwords. No unverified claims.**
-- **Review Gate:** `claims_allowed: false` (`draft_awaiting_meaning_review`)
+- How extra checking steps after a question arrives catch errors before delivery.
+- Why strict pass-fail checkers beat learned style scorers on math and code.
+- Where repeated tries hit budget walls, missing answers, or score gaming.
+- Commercial wedges in automated test suites and adaptive try-budget routing.
 
 <!-- Speaker Notes: Welcome to Topic 1: Test-Time Compute, Search, and Self-Improvement. Today we use concrete arithmetic to trace what happens when an AI program spends extra computer time checking its own work. Every slide preserves real SHA-256 evidence pins and explicit falsification tests. -->
 
 ---
 
-# Start From Zero: Spending Extra Time to Check Answers
+# Spending Extra Time to Check Answers
 
 - Normally, an AI program reads a question and writes `1` answer in a single pass.
 - Test-time compute lets the program write `8` or `16` step-by-step tries before replying.
@@ -130,7 +130,7 @@ review_status: draft_awaiting_meaning_review
 
 ---
 
-# What This Keynote Does Not Show
+# Limits of This Talk
 
 - **No Human-Approved Production Claims (`claims_allowed: false`):** All five subtopics stay in `draft_awaiting_meaning_review` until human sign-off.
 - **No Universal Self-Improvement Guarantee:** Gains shown here break whenever automated checkers lack strict rules or feedback arrives too slowly.

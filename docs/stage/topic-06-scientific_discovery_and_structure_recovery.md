@@ -7,18 +7,18 @@ review_status: draft_awaiting_meaning_review
 ---
 
 # Scientific Discovery & Structure Recovery
-## Finding Exact Rules, True Curvature, and Unbreakable Counts
+## Finding exact equations, coordinate-free physics, and unbreakable counts in raw data
 
-- **Topic 06** | **3** source-pinned frontier subtopics
-- **Hard Limits Covered:** `information` (2) · `boundary_constraint` (1)
-- **Anchor Repositories:** `eigensteve-concepts-research`, `gravity-light-course-concepts-research`, `topology-geometry-course-concepts-research`
-- **Review Gate:** `claims_allowed: false` (human verification required before final approval)
+- How sparse regression pulls clean physical equations out of noisy sensor readings.
+- Why coordinate-free geometry stops models from breaking when frames rotate or stretch.
+- How topological counts verify global structure that local checks miss.
+- Where exact structure recovery beats black-box curve fitting in science and engineering.
 
 <!-- Speaker Notes: Welcome to Topic 6 on scientific discovery and structure recovery. Instead of settling for unreadable tables of millions of numbers, these three methods recover short physical formulas, true surface bending, and exact global counts. Every slide is pinned to a real source hash and stays at claims_allowed: false until human review. -->
 
 ---
 
-# Start From Zero: Finding Structure Inside Raw Data
+# Finding Structure Inside Raw Data
 
 - Sensors record streams of numbers from motion, wind, or gravity.
 - A large prediction program can guess the next reading using millions of stored numbers without showing the rule.
@@ -103,7 +103,7 @@ review_status: draft_awaiting_meaning_review
 
 ---
 
-# What This Keynote Does Not Show
+# Limits of This Talk
 
 - **No Human-Approved Production Claims (`claims_allowed: false`):** All 3 subtopics remain in `draft_awaiting_meaning_review` pending independent human verification.
 - **No Unfiltered Factory Sensor Benchmarks:** Sparse recovery works cleanly on simulated data; noisy factory sensors still need custom filtering and domain menus.

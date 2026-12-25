@@ -1,14 +1,9 @@
 # Test-Time Compute, Search, and Self-Improvement
-## A Zero-Background, First-Principles Executive Whitepaper (Stage Edition)
-
-> **Review Gate:** `claims_allowed: false` | `review_status: draft_awaiting_meaning_review`
-> **Audience:** Decision-makers, engineers, and readers with zero prior background in AI or computer chips.
-> **Writing Standard:** Direct everyday words, concrete arithmetic, short sentences, zero analogies, zero buzzwords, zero unverified claims.
-> **Pinned Sources:** `frontier-landscape.json` (Topic 1, 5 subtopics), anchored across `rl-first-principles`, `stanford-cs329a-self-improving-ai-agents-concepts-research`, `berkeley-ee290-scalable-ai-concepts-research`, and `frontier-signal-atlas`.
+## When spending extra computer time to check answers works, and when loopholes break it
 
 ---
 
-## 1. Start From Zero
+## 1. How It Works
 
 Normally, an AI program reads a question and writes `1` answer in a single fast pass. If it makes an arithmetic slip on line 2, every later line builds on that error.
 
@@ -25,7 +20,7 @@ Four hard walls decide whether extra checking time actually works:
 
 ---
 
-## 2. Deep First-Principles Analysis
+## 2. What Works Today and Where It Breaks
 
 ### 2.1 Verifiable-Reward RL for Reasoning Models
 
@@ -95,7 +90,7 @@ Customers pay for verified answers per dollar, not for raw extra computer time. 
 
 ---
 
-## 5. What This Whitepaper Does Not Show
+## 5. Scope and Limits
 
 1. **No Human-Approved Claims (`claims_allowed: false`):** All five subtopics remain in `draft_awaiting_meaning_review` status until an independent human reviewer verifies meaning and boundaries.
 2. **No Universal Self-Improvement Guarantee:** Extra test-time compute fails whenever automated checkers have loopholes, right answers have `0%` sample support, or slow feedback traps agents in local reruns.

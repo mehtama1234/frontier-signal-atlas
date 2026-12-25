@@ -7,18 +7,18 @@ review_status: draft_awaiting_meaning_review
 ---
 
 # Efficient AI Systems, Compression & Hardware Co-Design
-## Moving Fewer Bytes, Respecting Memory Walls, and Matching Real Silicon
+## Moving fewer bytes, respecting memory walls, and matching models to real silicon
 
-- **Topic 08** | **10** source-pinned frontier subtopics
-- **Hard Limits Covered:** `waiting_or_movement` (4) · `information` (2) · `boundary_constraint` (2) · `feedback_or_delay` (1) · `incentive_or_proxy_gap` (1)
-- **Anchor Repositories:** `mit-65940-efficient-ai-concepts-research`, `d2l-dive-into-deep-learning-concepts-research`
-- **Review Gate:** `claims_allowed: false` (human verification required before final approval)
+- Why carrying stored numbers across wires decides AI speed more than raw math.
+- How low-bit storage, paged prompt memory, and sparse routing cut memory traffic.
+- How hardware-aware compilers and edge search fit models onto tight chips.
+- Where prefill-decode splitting and speculative drafting lower live serving bills.
 
 <!-- Speaker Notes: Welcome to Topic 8 on efficient AI systems and hardware co-design. Across ten pinned subtopics, we examine why real chips stall on wire transfers, 256 KB working-memory walls, network wait times, and misleading speed averages. Every draft stays at claims_allowed: false until human review. -->
 
 ---
 
-# Start From Zero: Why AI Speed Is Mostly About Wires and Memory
+# Why AI Speed Is Mostly About Wires and Memory
 
 - An AI program stores billions of numbers inside large main chip memory.
 - Fast math units sit in another part of the chip next to tiny local working memory.
@@ -206,7 +206,7 @@ review_status: draft_awaiting_meaning_review
 
 ---
 
-# What This Keynote Does Not Show
+# Limits of This Talk
 
 - **No Human-Approved Production Claims (`claims_allowed: false`):** All 10 subtopics remain in `draft_awaiting_meaning_review` pending independent human verification.
 - **No Attached Live Cluster Runs:** Speedup ratios, the 256 KB working-memory wall, and step savings come from pinned course analyses and cited papers, not live runs here.

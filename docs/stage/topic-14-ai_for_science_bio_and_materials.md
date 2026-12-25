@@ -7,18 +7,18 @@ review_status: draft_awaiting_meaning_review
 ---
 
 # AI for Science, Bio/Drug Discovery & Materials Automation
-## A Zero-Background, First-Principles Keynote (Topic 14)
+## Where fast computer predictions meet slow wet labs in biology, materials, and climate
 
-- **4** source-pinned frontier subtopics across protein modeling, crystal discovery, fast weather models, and robotic wet labs
-- **Anchor Repo:** `frontier-signal-atlas`
-- **No analogies. No buzzwords. No unverified claims.**
-- **Review Gate:** `claims_allowed: false` (human review required before final approval)
+- How structure models speed up protein and crystal screening before synthesis begins.
+- Why synthesizability rules and physical lab throughput still decide total discovery speed.
+- How neural physics surrogates cut simulation time while requiring conservation checks.
+- Where closed-loop robotic labs turn negative experiments into durable data moats.
 
 <!-- Speaker Notes: Welcome to Topic 14 on AI for science, biology, and materials. Today we look at where scientific models speed up discovery and where physical tests, quantum checks, and conservation laws stay hard walls. -->
 
 ---
 
-# Start From Zero: How AI Assists Physical Science
+# How AI Assists Physical Science
 
 - Finding a new medicine, battery crystal, or storm forecast requires checking rules of atoms and moving air.
 - Classic physics programs solve exact step-by-step equations, which can take hours or weeks on supercomputers.
@@ -122,7 +122,7 @@ review_status: draft_awaiting_meaning_review
 
 ---
 
-# What This Keynote Does Not Show
+# Limits of This Talk
 
 - **No Human-Approved Production Claims Yet (`claims_allowed: false`):** All 4 subtopics remain in `draft_awaiting_meaning_review` until independent human sign-off.
 - **No Clinical, Regulatory, or Wet-Lab Yield Guarantees:** All mechanisms come from pinned research summaries, not executed laboratory trials or clinical approvals.

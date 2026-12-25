@@ -1,14 +1,9 @@
 # Autonomous Software Factories, Operations & Economics
-## A Zero-Background, First-Principles Executive Whitepaper (Stage Edition)
-
-> **Review Gate:** `claims_allowed: false` | `review_status: draft_awaiting_meaning_review`
-> **Audience:** Decision-makers, engineers, and readers with zero prior background in software factories.
-> **Writing Standard:** Direct everyday words, concrete numbers, short sentences, zero analogies, zero buzzwords.
-> **Pinned Sources:** `frontier-landscape.json` (Topic 12, 5 subtopics), `stanford-cs146s-modern-software-dev-concepts-research`.
+## Running background coding pipelines, legacy migrations, and incident response safely
 
 ---
 
-## 1. Start From Zero: What an Autonomous Software Factory Actually Is
+## 1. What an Autonomous Software Factory Actually Is
 
 Most teams start using AI coding tools inside one chat box on a developer's laptop. An autonomous software factory moves that work to background servers. Multiple AI agents pick up tickets, edit code, run tests, check live outages, and open reviewable change requests.
 
@@ -24,7 +19,7 @@ Every subtopic below maps one operational wall to its exact mechanism and test.
 
 ---
 
-## 2. Deep First-Principles Analysis
+## 2. What Works Today and Where It Breaks
 
 ### 2.1 Background Agents, Loop Engineering & Software Factories
 
@@ -115,7 +110,7 @@ Every subtopic below maps one operational wall to its exact mechanism and test.
 
 ---
 
-## 5. What This Whitepaper Does Not Show
+## 5. Scope and Limits
 
 1. **No Human-Approved Claims Yet (`claims_allowed: false`):** All 5 subtopics remain in `draft_awaiting_meaning_review` status until independent human review completes.
 2. **No Universal Cost Forecast:** Prompt-cache discounts and routing savings depend on turn count, prefix stability, and provider pricing rules.

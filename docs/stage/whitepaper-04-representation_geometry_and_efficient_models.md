@@ -1,14 +1,9 @@
 # Representation, Geometry, and Efficient Sequence/Field Models
-## A Zero-Background, First-Principles Executive Whitepaper (Stage Edition)
-
-> **Review Gate:** `claims_allowed: false` | `review_status: draft_awaiting_meaning_review`
-> **Audience:** Decision-makers, engineers, and readers with zero prior background in geometry, linear algebra, or chip memory.
-> **Writing Standard:** Direct everyday words, concrete arithmetic, short sentences, zero analogies, zero buzzwords, zero unverified claims.
-> **Pinned Sources:** `frontier-landscape.json` (Topic 4, 3 subtopics), anchored across `stanford-course-concepts-research`, `ammi-geometric-deep-learning-2022`, and `eigensteve-concepts-research`.
+## How turning words, molecules, and fields into numbers shapes speed and accuracy
 
 ---
 
-## 1. Start From Zero
+## 1. How It Works
 
 Before an AI program computes any answer, it turns sentences, 3D molecules, graphs, or sensor streams into organized lists of numbers. That numerical layout is called a **representation**.
 
@@ -24,7 +19,7 @@ Three hard walls govern number layouts across modern AI:
 
 ---
 
-## 2. Deep First-Principles Analysis
+## 2. What Works Today and Where It Breaks
 
 ### 2.1 Long-Context Attention & Hardware Memory-Movement Walls
 
@@ -78,7 +73,7 @@ Better number layouts attack two of the largest real-world bills in AI: long-doc
 
 ---
 
-## 5. What This Whitepaper Does Not Show
+## 5. Scope and Limits
 
 1. **No Human-Approved Claims (`claims_allowed: false`):** All three subtopics remain in `draft_awaiting_meaning_review` status until an independent human reviewer verifies meaning and boundaries.
 2. **No Hardware-Specific Throughput Guarantees:** Exact speedups from lookup compression or symmetry layers depend on specific chip memory layouts and code not benchmarked live here.

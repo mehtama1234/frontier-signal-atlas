@@ -7,18 +7,18 @@ review_status: draft_awaiting_meaning_review
 ---
 
 # End-to-End AI Agents: Systems, Safety & Trust
-## A Zero-Background, First-Principles Keynote (Topic 11)
+## How multi-step AI agents train, use tools safely, and stay reliable under real risk
 
-- **10** source-pinned frontier subtopics across agent training, harnesses, security, and testing
-- **Anchor Repos:** `cmu-11768-ai-agents-concepts-research`, `agent-os-platform`, `frontier-signal-atlas`
-- **No analogies. No buzzwords. No unverified claims.**
-- **Review Gate:** `claims_allowed: false` (human review required before final approval)
+- Why multi-step tool use magnifies tiny per-step errors across long workflows.
+- How strict sandboxes, credential locks, and single-writer logs stop silent damage.
+- Why repeated-run reliability matters far more than one lucky pass on a benchmark.
+- How teams balance model weights, software harnesses, and human review.
 
 <!-- Speaker Notes: Welcome to Topic 11 on end-to-end AI agents. Today we look at what happens when an AI program stops just writing text and starts running tools, clicking screens, and editing live files. Every slide starts from zero background and pins its claims to real repository hashes. -->
 
 ---
 
-# Start From Zero: What an AI Agent Actually Does
+# What an AI Agent Actually Does
 
 - A basic text model reads one request and prints one reply.
 - An **AI agent** runs in a loop: read state, call a tool, read the tool result, and repeat.
@@ -206,7 +206,7 @@ review_status: draft_awaiting_meaning_review
 
 ---
 
-# What This Keynote Does Not Show
+# Limits of This Talk
 
 - **No Human-Approved Production Claims Yet (`claims_allowed: false`):** All 10 subtopics remain in `draft_awaiting_meaning_review` until independent human sign-off.
 - **No Unverified Live Deployment Guarantees:** Sandbox, verifier, and reliability numbers reflect pinned research briefs, not a live customer audit.

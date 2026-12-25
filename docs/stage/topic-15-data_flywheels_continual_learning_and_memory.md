@@ -7,18 +7,18 @@ review_status: draft_awaiting_meaning_review
 ---
 
 # Data Flywheels, Synthetic Data, Continual Learning & Memory
-## A Zero-Background, First-Principles Keynote (Topic 15)
+## Why training AI on its own output backfires, and how verified memory loops stay healthy
 
-- **3** source-pinned frontier subtopics across verified synthetic data, guarded continual memory, and audited preference provenance
-- **Anchor Repo:** `frontier-signal-atlas`
-- **No analogies. No buzzwords. No unverified claims.**
-- **Review Gate:** `claims_allowed: false` (human review required before final approval)
+- Why unfiltered synthetic data erases rare facts across repeated training rounds.
+- How strict pass-fail filters keep self-generated training loops grounded in reality.
+- How guarded episodic memory updates behavior without overwriting core skills.
+- Why tracking data provenance stops flattery and silent preference drift.
 
 <!-- Speaker Notes: Welcome to Topic 15 on data flywheels, synthetic data, continual learning, and memory. Today we examine why feeding a model its own unchecked outputs degrades quality, and what outside checks keep learning loops honest. -->
 
 ---
 
-# Start From Zero: What Happens When AI Trains on Its Own Output
+# What Happens When AI Trains on Its Own Output
 
 - An AI model learns by tuning billions of stored numbers to match patterns in its training files.
 - Teams generate synthetic answers, save agent notes, and collect user thumbs-up clicks to keep updating models.
@@ -106,7 +106,7 @@ review_status: draft_awaiting_meaning_review
 
 ---
 
-# What This Keynote Does Not Show
+# Limits of This Talk
 
 - **No Human-Approved Production Claims Yet (`claims_allowed: false`):** All 3 subtopics remain in `draft_awaiting_meaning_review` until independent human sign-off.
 - **No Legal or Compliance Sign-Off:** Provenance and licensing controls describe pinned technical patterns, not legal counsel or a completed privacy audit.

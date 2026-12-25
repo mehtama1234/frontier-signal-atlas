@@ -7,18 +7,18 @@ review_status: draft_awaiting_meaning_review
 ---
 
 # Why Modern AI Hits Six Hard Walls
-## A Zero-Background, First-Principles Keynote
+## What actually happens inside AI systems, and why real-world limits decide what works
 
-- **44** course repositories | **582** verified plain-language briefs | **378** CPU labs
-- **20** frontier topics | **95** source-pinned subtopics
-- **No analogies. No buzzwords. No unverified claims.**
-- **Review Gate:** `claims_allowed: false` (human review required before final approval)
+- Strip away technical labels to see what an AI program actually computes.
+- Trace why real deployments hit six physical, data, time, and rule walls.
+- See how concrete arithmetic exposes memory stalls, score traps, and control drift.
+- Walk through five practical system designs built around those hard limits.
 
 <!-- Speaker Notes: Welcome everyone. Today we explain what actually happens inside modern AI using concrete numbers and basic arithmetic. Every count on these slides comes from pinned files in Frontier Signal Atlas, and every draft stays at claims_allowed: false until a human reviewer verifies it. -->
 
 ---
 
-# Start From Zero: What an AI Program Actually Does
+# What an AI Program Actually Does
 
 - An AI program stores billions of fixed numbers.
 - When you send an input number `x = 2`, the program multiplies it by a stored number `w = 3` and adds `1` to get `7`.
@@ -183,7 +183,7 @@ Every one of our **95** frontier subtopics separates three distinct viewpoints:
 
 ---
 
-# What This Keynote Does Not Show
+# Limits of This Talk
 
 - **No Human-Approved Production Claims Yet (`claims_allowed: false`):** All 95 subtopics and 582 course briefs remain gated until independent human review in `/blind`.
 - **No Measured Live GPU Cluster Benchmarks:** All chip utilization figures come from pinned catalog specs and analytical math, not an attached GPU cluster.

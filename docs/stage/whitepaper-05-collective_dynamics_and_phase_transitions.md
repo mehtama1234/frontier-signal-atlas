@@ -1,14 +1,9 @@
 # Collective Dynamics, Emergence, and Phase Transitions
-## A Zero-Background, First-Principles Executive Whitepaper (Stage Edition)
-
-> **Review Gate:** `claims_allowed: false` | `review_status: draft_awaiting_meaning_review`
-> **Audience:** Decision-makers, engineers, and readers with zero prior background in physics, network math, or geometry.
-> **Writing Standard:** Direct everyday words, concrete numbers, short sentences, zero analogies, zero buzzwords, zero unverified claims.
-> **Pinned Sources:** `frontier-landscape.json` (Topic 5, 3 subtopics), anchored across `lmu-physics-course-concepts-research` and `topology-geometry-course-concepts-research`.
+## Why large networks and training runs shift suddenly once they cross a threshold
 
 ---
 
-## 1. Start From Zero
+## 1. How It Works
 
 When engineers grow a system—adding more servers, more trading bots, or more stored numbers—they expect smooth change. Double the size, expect double the output.
 
@@ -24,7 +19,7 @@ Three hard walls govern collective behavior in large systems:
 
 ---
 
-## 2. Deep First-Principles Analysis
+## 2. What Works Today and Where It Breaks
 
 ### 2.1 Critical Thresholds, Grokking & Emergent Order in Large Systems
 
@@ -78,7 +73,7 @@ Enterprises do not buy physics textbooks; they pay to stop sudden six-figure loc
 
 ---
 
-## 5. What This Whitepaper Does Not Show
+## 5. Scope and Limits
 
 1. **No Human-Approved Claims (`claims_allowed: false`):** All 3 subtopics remain in `draft_awaiting_meaning_review` status until an independent human reviewer verifies meaning and boundaries.
 2. **No Fast Search Guarantee:** Proving a threshold or fixed point exists on an ideal grid or circle does not guarantee fast convergence in live networks.
