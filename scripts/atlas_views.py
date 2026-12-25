@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
 """Modular interactive views for Frontier Signal Desk v2:
-- `search.html`: Cross-Atlas Instant Search across 487 course packets, tracked field findings, 20 bets, and 92 signals.
+- `search.html`: Cross-Atlas Instant Search across 487 course packets, 80 trends, 20 bets, and 92 signals.
 - `graph.html`: Interactive 3-Tier Concept Flow Graph & First-Principles Learning Path Generator.
 """
 from __future__ import annotations
@@ -317,7 +317,7 @@ def build_graph_page(
         f'<svg id="conceptFlowSvg" viewBox="0 0 980 {svg_h}" role="img" aria-label="Cross-repo first-principles concept flow graph" style="width:100%;height:auto;display:block;background:#fbf8f3;border:1px solid var(--border);border-radius:8px">'
     ]
     # Column headers
-    svg_parts.append('<text x="115" y="26" text-anchor="middle" font-size="12" font-weight="700" fill="#6b5b4b" font-family="-apple-system,sans-serif">UNIVERSITY COURSES (BY LIMIT)</text>')
+    svg_parts.append('<text x="115" y="26" text-anchor="middle" font-size="12" font-weight="700" fill="#6b5b4b" font-family="-apple-system,sans-serif">UNIVERSITY COURSES</text>')
     svg_parts.append('<text x="490" y="26" text-anchor="middle" font-size="12" font-weight="700" fill="#1f5f5b" font-family="-apple-system,sans-serif">6 FUNDAMENTAL LIMITS (CLICK TO INSPECT)</text>')
     svg_parts.append('<text x="860" y="26" text-anchor="middle" font-size="12" font-weight="700" fill="#b54524" font-family="-apple-system,sans-serif">TRENDS &amp; COLLISION BETS</text>')
 
@@ -338,8 +338,8 @@ def build_graph_page(
         svg_parts.append(
             f'<g class="g-node" data-lim="{lim}" style="cursor:pointer">'
             f'<rect x="20" y="{y}" width="200" height="44" rx="6" fill="#fbf8f2" stroke="#d8cfc2" stroke-width="1.5"/>'
-            f'<text x="120" y="{y+19}" text-anchor="middle" font-size="11.5" font-weight="600" fill="#2c241e" font-family="-apple-system,sans-serif">{n_repos} Course Repos</text>'
-            f'<text x="120" y="{y+35}" text-anchor="middle" font-size="10.5" fill="#6b5b4b" font-family="-apple-system,sans-serif">{n_pkts} first-principles packets</text>'
+            f'<text x="120" y="{y+19}" text-anchor="middle" font-size="11.5" font-weight="600" fill="#2c241e" font-family="-apple-system,sans-serif">{n_repos} University Courses</text>'
+            f'<text x="120" y="{y+35}" text-anchor="middle" font-size="10.5" fill="#6b5b4b" font-family="-apple-system,sans-serif">{n_pkts} foundational lessons</text>'
             f'</g>'
         )
         # Center box (Fundamental Limit hub)
@@ -354,7 +354,7 @@ def build_graph_page(
             f'<g class="g-node" data-lim="{lim}" style="cursor:pointer">'
             f'<rect x="750" y="{y}" width="210" height="44" rx="6" fill="#fbf8f2" stroke="#d8cfc2" stroke-width="1.5"/>'
             f'<text x="855" y="{y+19}" text-anchor="middle" font-size="11.5" font-weight="600" fill="#2c241e" font-family="-apple-system,sans-serif">{n_trends} Frontier Trends</text>'
-            f'<text x="855" y="{y+35}" text-anchor="middle" font-size="10.5" fill="#b54524" font-family="-apple-system,sans-serif">{n_bets} Collision Bet edges</text>'
+            f'<text x="855" y="{y+35}" text-anchor="middle" font-size="10.5" fill="#b54524" font-family="-apple-system,sans-serif">{n_bets} Engineering Bets</text>'
             f'</g>'
         )
     svg_parts.append("</svg>")
@@ -376,9 +376,9 @@ def build_graph_page(
         for slug, t in sorted(trends.items(), key=lambda kv: kv[1]["title"])
     )
 
-    hero = f"""<p class="eyebrow">Cross-Repo First-Principles Knowledge Graph</p>
-<h1>Concept Flow Graph &amp; Prerequisite Navigator</h1>
-<p class="lede">Trace how {graph['total_packets']} validated packets across {graph['repo_count']} course repositories flow through the 6 Fundamental Limits into {len(trends)} frontier trends and {len(bets)} benchmarked collision bets.</p>
+    hero = f"""<p class="eyebrow">Cross-Course Knowledge Graph</p>
+<h1>How Course Foundations Flow Into Frontier Trends and Bets</h1>
+<p class="lede">Trace how foundational lessons from {graph['repo_count']} university courses flow through six hard limits into real-world trends and engineering bets.</p>
 <p class="hs-note">{harvest_note_html(graph)}</p>"""
 
     main = f"""<section class="panel">
@@ -437,11 +437,11 @@ const TREND_PATHS = {_safe_json(trend_paths)};
     ).join('');
 
     document.getElementById('limitInspector').innerHTML =
-      `<div class="banner"><strong>Active Limit: ${{escHtml(d.label)}}</strong> — ${{d.repos.length}} course repos · ${{d.total_packets}} packets · ${{d.trends.length}} frontier trends · ${{d.bets.length}} collision bets</div>` +
+      `<div class="banner"><strong>Active Limit: ${{escHtml(d.label)}}</strong> — ${{d.repos.length}} university courses · ${{d.total_packets}} lessons · ${{d.trends.length}} frontier trends · ${{d.bets.length}} engineering bets</div>` +
       `<div class="grid">` +
-        `<div class="card"><h3>Upstream Course Packets (Sample of ${{d.total_packets}})</h3><div class="chips" style="margin-bottom:0.6rem">${{repoChips}}</div><ul>${{pktLis}}</ul></div>` +
-        `<div class="card"><h3>Frontier 3-Lens Trends (${{d.trends.length}})</h3><ul>${{trendLis}}</ul></div>` +
-        `<div class="card"><h3>Downstream Collision Bets (${{d.bets.length}})</h3><ul>${{betLis}}</ul></div>` +
+        `<div class="card"><h3>Course Foundations That Explain This Limit</h3><div class="chips" style="margin-bottom:0.6rem">${{repoChips}}</div><ul>${{pktLis}}</ul></div>` +
+        `<div class="card"><h3>Frontier Trends Hit by This Limit</h3><ul>${{trendLis}}</ul></div>` +
+        `<div class="card"><h3>Engineering Bets Testing This Limit</h3><ul>${{betLis}}</ul></div>` +
       `</div>`;
   }}
 
@@ -460,9 +460,9 @@ const TREND_PATHS = {_safe_json(trend_paths)};
 
     document.getElementById('learningPathOut').innerHTML =
       `<div class="grid">` +
-        `<div class="card"><p class="eyebrow">Step 1 · Course Foundations</p><h3>Pinned Course Anchors &amp; Packets</h3><ul>${{anchorLis}}${{pktLis}}</ul></div>` +
+        `<div class="card"><p class="eyebrow">Step 1 · Course Foundations</p><h3>Core Course Lessons &amp; Proofs</h3><ul>${{anchorLis}}${{pktLis}}</ul></div>` +
         `<div class="card"><p class="eyebrow">Step 2 · Frontier 3-Lens Brief</p><h3><a href="trends/${{escHtml(p.slug)}}.html">${{escHtml(p.title)}}</a></h3><p>${{escHtml(p.question)}}</p><p><strong>Gap diagnosis:</strong> ${{escHtml(p.gap)}}</p><p><strong>Disproof test:</strong> ${{escHtml(p.disproof)}}</p></div>` +
-        `<div class="card"><p class="eyebrow">Step 3 · Actionable Collision Bets</p><h3>Benchmarked Prototypes</h3><ul>${{betLis}}</ul></div>` +
+        `<div class="card"><p class="eyebrow">Step 3 · Actionable Engineering Bets</p><h3>Benchmarked Engineering Bets</h3><ul>${{betLis}}</ul></div>` +
       `</div>`;
   }}
 
@@ -628,9 +628,9 @@ def build_vision_page(vision_map: dict, trends: dict[str, dict], shell_fn: Calla
       <ul>{charters}</ul>
     </div>
   </div>
-  <h3>Pinned Paper Findings ({len(ns['papers'])})</h3>
+  <h3>Supporting Research Findings</h3>
   <ul>{paper_lis}</ul>
-  <h3>Benchmarked Collision Bets ({len(ns['bets'])})</h3>
+  <h3>Benchmarked Engineering Bets</h3>
   <ul>{bet_lis}</ul>
   <div class="chips" style="margin-top:0.75rem">{trend_chips}</div>
 </section>""")

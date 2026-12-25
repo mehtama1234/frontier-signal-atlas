@@ -66,6 +66,42 @@ LIMIT_LABELS = {
     "waiting_or_movement": "Waiting / Movement",
 }
 
+LIMIT_INSIGHT_HEADINGS = {
+    "information": "Information — Lost Context Cannot Be Rebuilt",
+    "incentive_or_proxy_gap": "Incentive / Proxy Gap — Loose Scores Reward Shortcuts",
+    "feedback_or_delay": "Feedback / Delay — Delayed Signals Cause Runaway Swings",
+    "sample_support": "Sample Support — Sparse Examples Break Naive Averages",
+    "boundary_constraint": "Boundary Constraint — Hard Walls Break Soft Averages",
+    "waiting_or_movement": "Waiting / Movement — Moving Data Costs More Than Math",
+}
+
+REPO_DISPLAY_NAMES = {
+    "mit-65940-efficient-ai-concepts-research": "MIT 6.5940 — Efficient AI",
+    "berkeley-ee290-scalable-ai-concepts-research": "UC Berkeley EE290 — Scalable AI",
+    "rl-first-principles": "Reinforcement Learning from First Principles",
+    "upenn-cis6280-world-models-concepts-research": "UPenn CIS 6280 — World Models",
+    "ai-for-systems-unified-concepts-research": "AI for Systems — Unified Foundations",
+    "llm-architecture-and-reasoning-concepts-research": "LLM Architecture & Reasoning",
+    "agentic-engineering-and-harness-verification-concepts-research": "Agentic Engineering & Harness Verification",
+    "ai-for-biology-virtual-cells-and-drug-discovery-concepts-research": "AI for Biology & Virtual Cells",
+    "oxford-aics-ai-cognition-society-concepts-research": "Oxford AICS — AI, Cognition & Society",
+}
+
+
+def humanize_repo_title(slug: str) -> str:
+    if slug in REPO_DISPLAY_NAMES:
+        return REPO_DISPLAY_NAMES[slug]
+    title = slug.removesuffix("-concepts-research").replace("-", " ").title()
+    for abbr, repl in (
+        ("Ai", "AI"), ("Llm", "LLM"), ("Mit", "MIT"), ("Mcp", "MCP"),
+        ("Rlvr", "RLVR"), ("Cmu", "CMU"), ("Upenn", "UPenn"), ("Lmu", "LMU"),
+        ("Aics", "AICS"), ("Rl", "RL"), ("Gpu", "GPU"), ("Jax", "JAX"),
+        ("Ee290", "EE290"), ("Cs", "CS"), ("65940", "6.5940"), ("64210", "6.4210"),
+        ("65840", "6.5840"), ("68210", "6.8210"), ("6s184", "6.S184"),
+    ):
+        title = f" {title} ".replace(f" {abbr} ", f" {repl} ").strip()
+    return title
+
 STYLE_CSS = """\
 /* style.css: layout for every atlas page, drawn in the house style. Colours, type and sizes are house-kit tokens,
    loaded by signal-desk-theme.css (which imports site/house-kit/tokens.css). No raw colours, no green, text >= 14px. */
@@ -190,7 +226,7 @@ def shell(title: str, active: str, hero_html: str, main_html: str, depth: int = 
         ("index", f"{prefix}index.html", "Themes"),
         ("world_models", f"{prefix}world-models.html", "World Models Radar"),
         ("matrix", f"{prefix}matrix.html", "3-Lens Matrix"),
-        ("labs", f"{prefix}labs.html", "Zero-GPU Labs"),
+        ("labs", f"{prefix}labs.html", "Interactive Labs"),
         ("workbench", f"{prefix}workbench.html", "Review Workbench"),
         ("watchlist", f"{prefix}watchlist.html", "Watchlist"),
         ("opportunities", f"{prefix}opportunities.html", "Collision Bets"),
@@ -200,13 +236,13 @@ def shell(title: str, active: str, hero_html: str, main_html: str, depth: int = 
         ("prototypes", f"{prefix}prototypes.html", "Prototypes"),
         ("vision", f"{prefix}vision.html", "Vision"),
         ("digest", f"{prefix}digest.html", "Digest"),
-        ("bridge", f"{prefix}course-bridge.html", "27-Repo Portal"),
+        ("bridge", f"{prefix}course-bridge.html", "Course Portal"),
         ("graph", f"{prefix}graph.html", "Concept Graph"),
         ("search", f"{prefix}search.html", "Master Search"),
-        ("fleet", f"{prefix}fleet.html", "Fleet Launcher"),
+        ("fleet", f"{prefix}fleet.html", "Course Hub"),
         ("radar", f"{prefix}opportunities-radar.html", "2027-2031 Radar"),
         ("studio", f"{prefix}studio.html", "Studio"),
-        ("os_studio", f"{prefix}os/index.html", "Courses"),
+        ("os_studio", f"{prefix}os/index.html", "Interactive Studio"),
     ]
     nav_html = "".join(
         f'<a href="{href}" class="{"active" if key == active else ""}">{label}</a>'
@@ -325,11 +361,11 @@ def build_matrix(taxonomy: dict, trends: dict[str, dict]) -> str:
 
 
 def build_labs_page() -> str:
-    hero = """<p class="eyebrow">Interactive Verification · Pure JS + SVG · Zero GPU</p>
-<h1>Zero-GPU Interactive Micro-Labs</h1>
-<p class="lede">Drag a single slider to trigger each theme's <code>answer_changing_condition</code> and <code>disproof_test</code> live in your browser.</p>"""
+    hero = """<p class="eyebrow">Interactive Browser Experiments · No GPU Needed</p>
+<h1>See Where AI and Systems Break — Live in Your Browser</h1>
+<p class="lede">Drag a single slider to watch each system cross its breaking point and see the exact test that proves or disproves the fix.</p>"""
     body = "\n".join(lab_container_html(m[0]) for m in LAB_META)
-    return shell("Zero-GPU Labs", "labs", hero, body, depth=0, extra_js="labs.js")
+    return shell("Interactive Labs", "labs", hero, body, depth=0, extra_js="labs.js")
 
 
 def build_workbench(taxonomy: dict, trends: dict[str, dict], review_ledger: dict) -> str:
@@ -643,9 +679,9 @@ def build_opportunities(bets: list[dict], trends: dict[str, dict], bet_results: 
     verdicts = bet_results.get("verdicts", {})
     bench_count = bet_results.get("benchmark_count", len(by_slug_res))
 
-    hero = f"""<p class="eyebrow">White-Space Collision Radar</p>
-<h1>6×6 Fundamental-Limit Collisions &amp; Bet Memos ({len(bets)} Bets)</h1>
-<p class="lede">Where two fundamental limits collide across your 27 course repos, conventional single-field teams miss the interaction. Each bet memo defines the bounding course theorems, a 2-week prototype, and explicit kill criteria.</p>"""
+    hero = """<p class="eyebrow">White-Space Collision Radar</p>
+<h1>Where Two Hard Limits Collide — Concrete Engineering Bets</h1>
+<p class="lede">When two physical or logical walls meet at once, single-field teams miss the interaction. Each memo pins the bounding course ideas, a two-week prototype, and the exact stop rule.</p>"""
 
     lim_keys = list(LIMIT_LABELS.keys())
     pair_map: dict[tuple[str, str], list[dict]] = defaultdict(list)
@@ -674,11 +710,11 @@ def build_opportunities(bets: list[dict], trends: dict[str, dict], bet_results: 
         n_watch = verdicts.get("WATCH", 0)
         n_kill = verdicts.get("KILL", 0)
         scoreboard_html = f"""<section class="panel" id="benchmark-scoreboard">
-  <p class="eyebrow">Executable Prototype Verification · <code>experiments/run_bets.py</code></p>
-  <h2>Zero-GPU Prototype Benchmark Scoreboard</h2>
-  <p>Pure-Python deterministic simulations stress-testing {bench_count} of {len(bets)} Collision Bet Memos directly against their stated kill criteria.</p>
+  <p class="eyebrow">Reproducible Laptop Benchmarks</p>
+  <h2>How Each Engineering Bet Performs in Controlled Tests</h2>
+  <p>Standalone Python simulations stress-testing each engineering bet directly against its stop rule.</p>
   <div class="chips">
-    <span class="chip"><strong>{bench_count} / {len(bets)}</strong> bets benchmarked</span>
+    <span class="chip"><strong>{bench_count}</strong> bets tested</span>
     <span class="verdict-badge verdict-PROCEED">PROCEED: {n_proceed}</span>
     <span class="verdict-badge verdict-WATCH">WATCH: {n_watch}</span>
     <span class="verdict-badge verdict-KILL">KILL: {n_kill}</span>
@@ -688,7 +724,7 @@ def build_opportunities(bets: list[dict], trends: dict[str, dict], bet_results: 
     bet_cards = []
     for b in bets:
         bounds = "".join(
-            f'<li><code>{esc(m["repo"])}</code> — <strong>{esc(m["mechanism"])}</strong>: {esc(m["bound"])}</li>'
+            f'<li><code>{esc(humanize_repo_title(m["repo"]))}</code> — <strong>{esc(m["mechanism"])}</strong>: {esc(m["bound"])}</li>'
             for m in b["course_theorems_bounding_it"]
         )
         tlinks = "".join(
@@ -703,27 +739,27 @@ def build_opportunities(bets: list[dict], trends: dict[str, dict], bet_results: 
             svg = _render_bet_svg(res.get("bars", []))
             bench_html = f"""<div class="bet-bench verdict-card-{esc(v)}">
     <div class="bet-bench-head">
-      <strong>Zero-GPU Prototype Benchmark</strong>
+      <strong>Controlled Mechanism Benchmark</strong>
       <span class="verdict-badge verdict-{esc(v)}">{esc(v)}</span>
     </div>
     <p style="margin:0.25rem 0">{esc(res['summary'])}</p>
-    <p style="margin:0.25rem 0;font-size:0.88rem"><strong>Kill-criteria check:</strong> {esc(res['kill_check'])}</p>
+    <p style="margin:0.25rem 0;font-size:0.88rem"><strong>Stop-rule check:</strong> {esc(res['kill_check'])}</p>
     {svg}
   </div>"""
         bet_cards.append(f"""<article class="panel" id="{esc(b['slug'])}">
-  <p class="eyebrow">Collision Bet · <code>{esc(b['colliding_limits'][0])}</code> × <code>{esc(b['colliding_limits'][1])}</code> · <code>{esc(b['review_status'])}</code></p>
+  <p class="eyebrow">Collision Bet · <code>{esc(LIMIT_LABELS.get(b['colliding_limits'][0], b['colliding_limits'][0]))}</code> × <code>{esc(LIMIT_LABELS.get(b['colliding_limits'][1], b['colliding_limits'][1]))}</code></p>
   <h3>{esc(b['title'])}</h3>
   <p><strong>Hypothesis:</strong> {esc(b['hypothesis'])}</p>
   <p><strong>Why white space:</strong> {esc(b['why_unexplored_white_space'])}</p>
   <h4>Bounding Course Mechanisms</h4>
   <ul>{bounds}</ul>
   <p><strong>2-Week Falsifiable Prototype:</strong> {esc(b['two_week_prototype'])}</p>
-  <p><strong>Kill Criteria:</strong> {esc(b['kill_criteria'])}</p>
+  <p><strong>Stop Rule:</strong> {esc(b['kill_criteria'])}</p>
   {bench_html}
   <div class="chips">{tlinks}</div>
 </article>""")
 
-    main = f'{scoreboard_html}<h2>6×6 Limit-Collision Matrix</h2><div class="table-wrap"><table><thead>{header}</thead><tbody>{"".join(matrix_rows)}</tbody></table></div><h2>Research &amp; Product Bet Memos</h2>{"".join(bet_cards)}'
+    main = f'{scoreboard_html}<h2>Where Limits Collide Across Fields</h2><div class="table-wrap"><table><thead>{header}</thead><tbody>{"".join(matrix_rows)}</tbody></table></div><h2>Engineering &amp; Product Bet Memos</h2>{"".join(bet_cards)}'
     return shell("Collision Bets", "opportunities", hero, main, depth=0)
 
 
@@ -767,12 +803,12 @@ def build_digest(
 
 
 def build_course_bridge(graph: dict) -> str:
-    hero = f"""<p class="eyebrow">Cross-Repo Knowledge Graph</p>
-<h1>{graph['repo_count']}-Repository First-Principles Portal</h1>
-<p class="lede">{graph['total_packets']} validated Why-Ladder &amp; MML packets harvested across {graph['repo_count']} course repositories, unified by the 6 fundamental limits.</p>
+    hero = f"""<p class="eyebrow">Cross-Course Foundations</p>
+<h1>How University Course Ideas Explain Modern AI Bottlenecks</h1>
+<p class="lede">Foundational proofs and mechanisms from {graph['repo_count']} university courses, organized by the six physical and logical limits they explain.</p>
 <p class="hs-note">{harvest_note_html(graph)}</p>"""
     repo_cards = "".join(
-        f'<div class="card"><h3><a href="{esc(r["repo_url"])}" target="_blank" rel="noopener">{esc(r["repo"])}</a></h3><p><strong>{r["packets_harvested"]}</strong> first-principles packets indexed · <a href="https://mehtama1234.github.io/{esc(r["repo"])}/" target="_blank" rel="noopener">Live Signal Desk &rarr;</a></p></div>'
+        f'<div class="card"><h3><a href="{esc(r["repo_url"])}" target="_blank" rel="noopener">{esc(humanize_repo_title(r["repo"]))}</a></h3><p><strong>{r["packets_harvested"]}</strong> foundational lessons · <a href="https://mehtama1234.github.io/{esc(r["repo"])}/" target="_blank" rel="noopener">Open Course Guide &rarr;</a></p></div>'
         for r in graph["repos"]
     )
     by_limit: dict[str, list[dict]] = defaultdict(list)
@@ -783,14 +819,15 @@ def build_course_bridge(graph: dict) -> str:
     for lim, label in LIMIT_LABELS.items():
         items = by_limit.get(lim, [])
         lis = "".join(
-            f'<li><a href="{esc(e["packet_url"])}" target="_blank" rel="noopener"><strong>{esc(e["title"])}</strong></a> <code>{esc(e["repo"])}</code> — {esc(e["question"][:160])}</li>'
+            f'<li><a href="{esc(e["packet_url"])}" target="_blank" rel="noopener"><strong>{esc(e["title"])}</strong></a> <span class="chip">{esc(humanize_repo_title(e["repo"]))}</span> — {esc(e["question"][:160])}</li>'
             for e in items[:30]
         )
-        more = f"<p><em>Showing first 30 of {len(items)} packets in this limit; full list in <code>data/course-graph.json</code>.</em></p>" if len(items) > 30 else ""
-        limit_sections.append(f'<section class="panel"><h2 id="limit-{esc(lim)}">{esc(label)} ({len(items)} packets)</h2><ul>{lis}</ul>{more}</section>')
+        more = f"<p><em>Showing first 30 of {len(items)} lessons in this limit.</em></p>" if len(items) > 30 else ""
+        heading = LIMIT_INSIGHT_HEADINGS.get(lim, label)
+        limit_sections.append(f'<section class="panel"><h2 id="limit-{esc(lim)}">{esc(heading)}</h2><ul>{lis}</ul>{more}</section>')
 
-    main = f'<h2>Connected Course Repositories ({graph["repo_count"]})</h2><div class="grid">{repo_cards}</div><h2>Packets Grouped by Fundamental Limit</h2>{"".join(limit_sections)}'
-    return shell(f"{graph['repo_count']}-Repo Course Bridge", "bridge", hero, main, depth=0)
+    main = f'<h2>University Courses Behind the Atlas</h2><div class="grid">{repo_cards}</div><h2>Foundational Lessons Grouped by What Limits Them</h2>{"".join(limit_sections)}'
+    return shell("Course Foundations Portal", "bridge", hero, main, depth=0)
 
 
 def build_trend_page(theme: dict, t: dict, trend_signals: list[dict]) -> str:

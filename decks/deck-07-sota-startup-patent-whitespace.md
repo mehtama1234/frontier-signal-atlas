@@ -4,7 +4,7 @@
 > **Audience:** Conferences, Investors, Founders, Patent Teams & Company Leaders · **Slides:** 18 · `review_status: draft_awaiting_meaning_review` · `claims_allowed: false`
 
 ---
-## Slide 1: Where Modern Technology Is Headed: What Works, Who Is Building It, and What Is Still Unsolved
+## Where Modern Technology Is Headed: What Works, Who Is Building It, and What Is Still Unsolved
 *Field Guide · 2026–2031*
 
 **Software, Chips, Robots, Energy Grids, Physical Sensing, Science Labs, and Weather Systems**
@@ -17,7 +17,7 @@
 > **Speaker Notes:** Open by framing the whole landscape: every bottleneck across software, chips, robots, power grids, and science comes down to a handful of concrete physical or logical limits.
 
 ---
-## Slide 2: Where Competitors Crowd Together vs. Where Open Problems Remain
+## Where Competitors Crowd Together vs. Where Open Problems Remain
 *Competition & Open Problems*
 
 **Code helpers and chip rentals are crowded; tool locks, power control, touch sensing, and market brakes are wide open.**
@@ -30,7 +30,7 @@
 > **Speaker Notes:** Walk through the top-left corner: that is where few competitors exist while customer pain is already urgent.
 
 ---
-## Slide 3: When Each Field Moves From Lab Tests to Everyday Business Use
+## When Each Field Moves From Lab Tests to Everyday Business Use
 *2026–2031 Timing*
 
 **Code checking, faster chip memory, and tool locks scale today; robots, touch skin, and automated labs surge in 2028–2031.**
@@ -43,7 +43,7 @@
 > **Speaker Notes:** Use the rust dots for immediate budgets today and the espresso dots for the 2028–2031 physical wave.
 
 ---
-## Slide 4: Prices Fall on Base Programs While Lasting Profit Moves to Checked Layers
+## Prices Fall on Base Programs While Lasting Profit Moves to Checked Layers
 *Where Profit Moves*
 
 **Base language programs face rapid price drops; durable profit builds up in checking, safety, power, and real-world sensor layers.**
@@ -56,7 +56,7 @@
 > **Speaker Notes:** Owning the right-hand side protects a business even as base models get cheaper every six months.
 
 ---
-## Slide 5: Where Patents Are Already Crowded vs. Where New Patents Are Open
+## Where Patents Are Already Crowded vs. Where New Patents Are Open
 *Patents & Protection*
 
 **Hardware chips, grid inverters, and drug molecules are heavily patented; live safety checks, locks, and power software remain open.**
@@ -69,7 +69,7 @@
 > **Speaker Notes:** Contrast the espresso blocks (existing patent walls) against the rust blocks (open room for new defensible filings).
 
 ---
-## Slide 6: Checked Thinking & Clean Learning Loops
+## Checked Thinking & Clean Learning Loops
 *Checked Thinking*
 
 **Programs that try several answers and check each one with an exact pass-fail test now beat much larger programs on math and code.**
@@ -82,7 +82,7 @@
 > **Speaker Notes:** Bottleneck: Loose Score vs. Real Goal. Direct fix: Build exact pass-fail rule checkers for each industry before saving answers. Patents held today: Large labs hold patents on step-scoring methods; exact industry rule checkers remain mostly open.
 
 ---
-## Slide 7: Faster Chip Memory & Lower Running Costs
+## Faster Chip Memory & Lower Running Costs
 *Chip Memory & Speed*
 
 **Storing numbers with fewer digits, grouping many users together, and keeping memory right next to math units cuts wait time 4x to 10x.**
@@ -95,7 +95,7 @@
 > **Speaker Notes:** Bottleneck: Waiting on Memory Wires. Direct fix: Pack stored numbers tightly and route traffic to keep math units busy. Patents held today: NVIDIA, Cerebras, Groq, AMD, and TSMC hold dense patents on chip layout, stacking, and fast interconnects.
 
 ---
-## Slide 8: 3D Physical Maps & Contact-Safe Robots
+## 3D Physical Maps & Contact-Safe Robots
 *3D Maps & Robots*
 
 **General robot programs and steady 3D maps now let arms and walking machines handle messy shelves and varied objects.**
@@ -108,7 +108,7 @@
 > **Speaker Notes:** Bottleneck: Hard Physical Limits. Direct fix: Add hard force ceilings and live camera checks before every motor move. Patents held today: Boston Dynamics, Tesla, Fanuc, and ABB hold mechanical joint patents; new startups are filing sensor-to-action patents fast.
 
 ---
-## Slide 9: Checked Code Factories & Bug Gates
+## Checked Code Factories & Bug Gates
 *Checked Code*
 
 **Companies spent over $13B on coding helpers in 2026; automated tools now write whole features, upgrades, and tests.**
@@ -121,7 +121,7 @@
 > **Speaker Notes:** Bottleneck: Hard Logic & Rule Limits. Direct fix: Run automated tests, permission rules, and proof gates before humans review code. Patents held today: Microsoft/GitHub, Snyk, and Checkmarx hold pattern-scanning patents; rule-proof gates for AI edits remain open.
 
 ---
-## Slide 10: Tool Permission Locks & Program Identity
+## Tool Permission Locks & Program Identity
 *Tool Safety & Locks*
 
 **Live permission firewalls and short-lived access keys now check every action an automated assistant tries to take.**
@@ -134,7 +134,7 @@
 > **Speaker Notes:** Bottleneck: Loose Score vs. Real Goal. Direct fix: Lock tool permissions outside the text program with instant undo switches. Patents held today: Okta, Microsoft, Cisco, and CyberArk hold human login patents; action-escrow locks for automated tools are still wide open.
 
 ---
-## Slide 11: Virtual Cells, New Drugs & Automated Labs
+## Virtual Cells, New Drugs & Automated Labs
 *Bio & Science Labs*
 
 **Physics-aware programs predict how tightly molecules bind and how human cells react, paired with automated wet labs that test designs.**
@@ -147,7 +147,7 @@
 > **Speaker Notes:** Bottleneck: Too Few Real Examples. Direct fix: Build physical laws into models and record every failed lab test. Patents held today: Drug companies, Isomorphic, Recursion, and IBM/Google hold molecule and expert-guided materials patents (US12135927B2, US12347530B2).
 
 ---
-## Slide 12: Automated Markets, Deposits & Crash Brakes
+## Automated Markets, Deposits & Crash Brakes
 *Automated Markets*
 
 **Automated buying, pricing, and ad-bidding programs are rolling out with early spending caps and rate limits to curb spam.**
@@ -160,7 +160,7 @@
 > **Speaker Notes:** Bottleneck: Late Feedback & Swings. Direct fix: Require held deposits, speed caps, and automatic market pause switches. Patents held today: Stock exchanges hold old trading-halt patents; multi-program crash detection and deposit vaults are wide open.
 
 ---
-## Slide 13: Cause-and-Effect Proof & Majority-Vote Logs
+## Cause-and-Effect Proof & Majority-Vote Logs
 *Cause Proof & Logs*
 
 **Controlled change-test tools and crash-safe task logs separate real cause from coincidence and stop duplicate actions.**
@@ -173,7 +173,7 @@
 > **Speaker Notes:** Bottleneck: Missing Information. Direct fix: Run controlled change tests and save shared state only on a strict majority vote. Patents held today: Cloud giants hold core server-consensus patents; cause-and-effect checkers for automated assistants remain open.
 
 ---
-## Slide 14: High-Voltage Data-Center Power & Grid Control
+## High-Voltage Data-Center Power & Grid Control
 *Energy & Power Grid*
 
 **800-volt direct-current power racks (400 to 900 kilowatts per rack), fast power chips, and grid-steadying inverters feed huge computing loads.**
@@ -186,7 +186,7 @@
 > **Speaker Notes:** Bottleneck: Hard Physical Limits. Direct fix: Link computing schedules directly to 800-volt battery buffers and grid-steadying controls. Patents held today: GE Vernova, TMEIC, ABB, Vestas, and Siemens Gamesa hold the largest share of grid-steadying inverter patents (PatSnap 2026).
 
 ---
-## Slide 15: Touch Skin, Light Wires & 4D Radar Sensing
+## Touch Skin, Light Wires & 4D Radar Sensing
 *Physical Sensing*
 
 **Soft touch-sensing skins, solid-state laser depth sensors, 4D imaging radar, and light-based chip links measure touch, force, and depth directly.**
@@ -199,7 +199,7 @@
 > **Speaker Notes:** Bottleneck: Missing Information. Direct fix: Pair tough, replaceable touch pads with millisecond slip detection. Patents held today: Auto suppliers and chip foundries hold 4D radar, solid-state laser, and light-chip patents (KnowMade & PatSnap 2026).
 
 ---
-## Slide 16: Earth Weather Models, Satellites & Risk Alerts
+## Earth Weather Models, Satellites & Risk Alerts
 *Nature & Weather*
 
 **New weather programs and digital Earth models (European Destination Earth, NVIDIA Earth-2) forecast storms 1,000x faster than old simulators.**
@@ -212,7 +212,7 @@
 > **Speaker Notes:** Bottleneck: Too Few Real Examples. Direct fix: Lock physical conservation laws into local storm, wildfire, and leak alerts. Patents held today: Weather firms, satellite makers, and cloud labs hold weather-model patents (PatSnap 2026: 26% long-range climate, 18% hazard tracking).
 
 ---
-## Slide 17: Five Wide-Open Opportunities With Strong Patent Room
+## Five Wide-Open Opportunities With Strong Patent Room
 *Where to Build Next*
 
 **Where low competition, urgent customer budgets, and open patent space line up today.**
@@ -226,7 +226,7 @@
 > **Speaker Notes:** Close the strategy arc with these five concrete, non-crowded opportunities.
 
 ---
-## Slide 18: Inspect Every Company, Patent Note, and Open Problem
+## Inspect Every Company, Patent Note, and Open Problem
 *Explore & Challenge*
 
 **Every claim in this guide is linked to public sources and stays open for human review.**

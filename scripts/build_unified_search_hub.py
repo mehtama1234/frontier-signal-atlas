@@ -497,20 +497,20 @@ def main() -> int:
   </header>
   <main class="wrap">
     <section class="hero">
-      <p class="eyebrow">All 5 Flagship Courses · Everyday Words · SHA-256 Pinned Provenance</p>
-      <h1>Search Every Lab, MML Brief, Paper, and Concept Across the Fleet</h1>
-      <p>Type any topic, chip, paper identifier (such as <code>AlphaEvolve</code>, <code>CUDA-L2</code>, <code>Palomar</code>, <code>800 VDC</code>, <code>MLGO</code>, <code>Rust</code>, <code>NVFP4</code>, <code>HarnessTax</code>, or <code>AlphaGenome</code>) to find matching verified simulations, Mental-Model-Lab (MML) briefs, and primary frontier sources across all five courses. Updated {generated}.</p>
+      <p class="eyebrow">Cross-Course Library · Plain Language · Verified Sources</p>
+      <h1>Find Any Concept, Experiment, or Research Paper Across Courses</h1>
+      <p>Type any topic, chip, or paper name (such as <code>AlphaEvolve</code>, <code>CUDA-L2</code>, <code>Palomar</code>, <code>800 VDC</code>, <code>MLGO</code>, <code>Rust</code>, <code>NVFP4</code>, or <code>AlphaGenome</code>) to find matching interactive experiments, plain-language guides, and primary sources. Updated {generated}.</p>
       <div class="stats">
-        <div class="stat"><div class="val">{len(all_records)}</div><div class="lbl">Indexed Records</div></div>
-        <div class="stat"><div class="val">{type_counts['lab']}</div><div class="lbl">Verified Zero-GPU Labs</div></div>
-        <div class="stat"><div class="val">{type_counts['mml']}</div><div class="lbl">Validated MML Briefs</div></div>
-        <div class="stat"><div class="val">{type_counts['brief']}</div><div class="lbl">Frontier Paper Briefs</div></div>
-        <div class="stat"><div class="val">{len(unique_arxiv)}</div><div class="lbl">Unique arXiv Papers</div></div>
+        <div class="stat"><div class="val">{len(all_records)}</div><div class="lbl">Total Entries</div></div>
+        <div class="stat"><div class="val">{type_counts['lab']}</div><div class="lbl">Interactive Labs</div></div>
+        <div class="stat"><div class="val">{type_counts['mml']}</div><div class="lbl">Plain-Language Guides</div></div>
+        <div class="stat"><div class="val">{type_counts['brief']}</div><div class="lbl">Paper Briefs</div></div>
+        <div class="stat"><div class="val">{len(unique_arxiv)}</div><div class="lbl">Research Papers</div></div>
       </div>
     </section>
 
     <section class="matrix-box" aria-labelledby="matrix-title">
-      <h2 id="matrix-title">Cross-Course Fundamental-Limit Matrix (Click Any Count to Filter)</h2>
+      <h2 id="matrix-title">Where Six Hard Limits Appear Across University Courses</h2>
       <p style="margin:0 0 12px;font-size:0.88rem;color:var(--muted);">The same six physical limits explain why systems fail across computer hardware, reasoning models, efficient quantization, coding agents, and virtual cell biology.</p>
       <div class="table-scroll">
         <table class="matrix">

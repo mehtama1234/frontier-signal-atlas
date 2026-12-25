@@ -81,7 +81,7 @@ Extra guesses help only when a strict test separates true answers from clever sh
 - **Lasting Advantage vs. Commodity:** Plain chat models quickly become cheap to copy; curated domain checkers and private records of real failures grow more valuable every quarter.
 - **How Buyers Measure Value:** Buyers pay for higher first-try pass rates on hard tasks without spending weeks manually auditing noisy drafts.
 
-## Evidence & Provenance Ledger
+## What Verifier Experiments and Source Checks Show
 
 | Source File | Fingerprint |
 |---|---|

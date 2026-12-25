@@ -29,121 +29,121 @@ LAB_META = [
     (
         "lab-search-proxy",
         "test_time_compute_and_self_improvement",
-        "Lab 1 · Test-Time Search Coverage vs. Verifier Proxy Hacking",
+        "Test-Time Search Coverage vs. Verifier Proxy Hacking",
         "Dial sampling budget N, single-try solve rate p, and verifier false-positive rate ε. Watch true pass@N rise monotonically while imperfect-verifier best-of-N peaks and collapses under proxy hacking.",
     ),
     (
         "lab-auction-shading",
         "strategic_agents_and_market_mechanisms",
-        "Lab 2 · Second-Price Truthfulness vs. First-Price Bid Shading",
+        "Second-Price Truthfulness vs. First-Price Bid Shading",
         "Compare expected surplus vs. bid b under Second-Price (Vickrey) and First-Price auctions with k rivals. Watch Vickrey peak at truthful bidding b = v while First-Price shifts strictly below v.",
     ),
     (
         "lab-mpc-shift",
         "physical_ai_control_and_world_models",
-        "Lab 3 · Receding-Horizon MPC vs. Open-Loop Covariate Shift",
+        "Receding-Horizon MPC vs. Open-Loop Covariate Shift",
         "Dial disturbance / model mismatch σ and MPC lookahead H. Watch open-loop imitation drift quadratically off-track while closed-loop MPC recovers — unless H is too short to stop before the boundary.",
     ),
     (
         "lab-attention-io",
         "representation_geometry_and_efficient_models",
-        "Lab 4 · Long-Context Attention Memory-Movement Wall",
+        "Long-Context Attention Memory-Movement Wall",
         "Dial sequence length L and model width d. Watch quadratic score/KV memory traffic overtake arithmetic compute and flip the bottleneck from FLOPs to waiting on memory movement.",
     ),
     (
         "lab-kuramoto-phase",
         "collective_dynamics_and_phase_transitions",
-        "Lab 5 · Coupled Phase Transition & Kuramoto Synchronization",
+        "Coupled Phase Transition & Kuramoto Synchronization",
         "Drag coupling strength K across the critical threshold K_c = 2γ. Below K_c the order parameter stays flat at 0; above K_c oscillators snap into global phase lock-in.",
     ),
     (
         "lab-sindy-noise",
         "scientific_discovery_and_structure_recovery",
-        "Lab 6 · Sparse Equation Discovery (SINDy) Under Measurement Noise",
+        "Sparse Equation Discovery (SINDy) Under Measurement Noise",
         "Dial measurement noise σ and sparsity threshold λ on true law dx/dt = -0.5x + 0.3x³. See exact recovery in the sweet spot, spurious terms when λ is too low, and dropped true terms when noise overwhelms differentiation.",
     ),
     (
         "lab-review-cage",
         "ai_native_software_engineering",
-        "Lab 7 · AI PR Volume, Security False-Positive Noise & Verifier-Cage Relief",
+        "AI PR Volume, Security False-Positive Noise & Verifier-Cage Relief",
         "Dial AI PR volume multiplier M, AI scanner false-positive rate fp, and deterministic test-cage coverage c. Watch human review queue utilization blow past 100% under the Faros + Semgrep regime until deterministic cages absorb routine checks.",
     ),
     (
         "lab-cache-economics",
         "autonomous_software_factories_and_ops",
-        "Lab 8 · Multi-Turn Agent Loop Cost: Prompt-Cache Prefix Stability & Tiered Routing",
+        "Multi-Turn Agent Loop Cost: Prompt-Cache Prefix Stability & Tiered Routing",
         "Dial agent turns T, prompt-cache hit rate h, and fast/diffusion model routing share r. Watch quadratic uncached token bills explode over long loops versus prefix-stable caching and tiered routing.",
     ),
     (
         "lab-quant-compression",
         "efficient_ai_systems_and_hardware_codesign",
-        "Lab 9 · Quantization Bit-Width vs. HBM Speedup & Outlier Error",
+        "Quantization Bit-Width vs. HBM Speedup & Outlier Error",
         "Dial weight/activation precision bits b and outlier-channel ratio o. Watch HBM bandwidth speedup jump at 4-bit while unmitigated outlier channels spike perplexity unless isolated in block scaling.",
     ),
     (
         "lab-wm-rollout",
         "world_models_industrial_verticals",
-        "Lab 10 · World-Model Rollout Horizon vs. Physics Anchoring",
+        "World-Model Rollout Horizon vs. Physics Anchoring",
         "Dial rollout horizon H and physics-anchor frequency f. Watch unanchored video/world-model trajectories diverge quadratically while periodic real/physics grounding keeps trajectory error bounded.",
     ),
     (
         "lab-wm-economics",
         "world_model_evaluation_and_economics",
-        "Lab 11 · World-Model Sim Cost vs. Physical Fleet Economics",
+        "World-Model Sim Cost vs. Physical Fleet Economics",
         "Dial sim-to-real transfer gap g and GPU sim-hour cost. Compare total validation cost per verified edge-case mile between pure physical fleets and hybrid sim + real verification.",
     ),
     (
         "lab-agent-trust",
         "end_to_end_ai_agents_systems_safety_and_trust",
-        "Lab 12 · Multi-Step Agent Horizon Reliability & Safety-Gate Recall",
+        "Multi-Step Agent Horizon Reliability & Safety-Gate Recall",
         "Dial task steps K, per-step success p, and deterministic safety-gate recall r. Watch end-to-end reliability decay as p^K while high-recall boundary gates bound catastrophic failure rates.",
     ),
     (
         "lab-disagg-serving",
         "ai_infrastructure_training_and_serving",
-        "Lab 13 · Colocated vs. Disaggregated Prefill/Decode Goodput",
+        "Colocated vs. Disaggregated Prefill/Decode Goodput",
         "Dial prompt length L and interconnect bandwidth B. Watch colocated P99 decode latency stall under long prompts while disaggregated pools (DistServe/Mooncake) stay smooth once B clears KV-transfer cost.",
     ),
     (
         "lab-wetlab-funnel",
         "ai_for_science_bio_and_materials",
-        "Lab 14 · AI Science Generation vs. DFT & Wet-Lab Synthesis Funnel",
+        "AI Science Generation vs. DFT & Wet-Lab Synthesis Funnel",
         "Dial AI candidate batch N, DFT stability pass rate d, and physical synthesizability s. Watch 10,000 virtual candidates narrow to a handful of verified lab hits—showing why active negative-label filtering dominates.",
     ),
     (
         "lab-synthetic-collapse",
         "data_flywheels_continual_learning_and_memory",
-        "Lab 15 · Recursive Model Collapse vs. Settlement / Verifier-Filtered Flywheel",
+        "Recursive Model Collapse vs. Settlement / Verifier-Filtered Flywheel",
         "Dial generation rounds G and external verifier / Settlement gate strength v. Watch unfiltered self-training lose tail fidelity (Shumailov/KAUST TTT drift) while verifier-gated updates preserve real accuracy.",
     ),
     (
         "lab-goodhart-patch",
         "preference_alignment_interpretability_and_safety",
-        "Lab 16 · Goodhart Reward Overoptimization & Observational Probe vs. Causal Patch",
+        "Goodhart Reward Overoptimization & Observational Probe vs. Causal Patch",
         "Dial KL drift distance d and bystander coupling noise σ. Watch true human quality peak and collapse while proxy reward climbs linearly—and see a 95%+ observational probe still yield 0% causal effect under activation patching.",
     ),
     (
         "lab-flow-impedance",
         "generative_flows_sdes_and_embodied_manipulation",
-        "Lab 17 · Straight OT Flow Sampling Steps & Compliant Impedance Contact Force",
+        "Straight OT Flow Sampling Steps & Compliant Impedance Contact Force",
         "Dial Euler sampling steps S and arm stiffness Kp under 2 mm camera jitter. Watch straight optimal-transport paths achieve low error in 4–8 steps while compliant impedance caps peak contact force 100x below rigid tracking.",
     ),
     (
         "lab-collider-pooling",
         "information_limits_convexity_and_causal_rigor",
-        "Lab 18 · Causal Collider Bias & Small-Group Hierarchical Partial Pooling",
+        "Causal Collider Bias & Small-Group Hierarchical Partial Pooling",
         "Dial collider selection threshold τ and small-group sample size n. Watch conditioning on a shared effect invent strong negative correlation out of thin air while partial pooling slashes small-group estimation error.",
     ),
     (
         "lab-roofline-raft",
         "distributed_consensus_parallel_silicon_and_production_ai",
-        "Lab 19 · Amdahl's Serial Ceiling & Idempotent Retries Under Network Reply Loss",
+        "Amdahl's Serial Ceiling & Idempotent Retries Under Network Reply Loss",
         "Dial serial code fraction s and network reply drop rate p. Watch even a 10% serial step cap 1,000 cores under 10x speedup, and see naive retry loops double-charge requests that idempotency keys execute exactly once.",
     ),
     (
         "lab-multimodal-pid",
         "multimodal_grounding_fusion_and_new_senses",
-        "Lab 20 · Multimodal Interaction Ceiling (Late vs. Early Fusion) & Modality Starvation",
+        "Multimodal Interaction Ceiling (Late vs. Early Fusion) & Modality Starvation",
         "Dial joint-only interaction share S, fast-modality dominance ratio R, and adaptive masking rate m. Watch late additive fusion hit a hard ceiling at 1 - 0.5·S while unbalanced training starves the slow modality unless adaptive masking is active.",
     ),
 ]
@@ -153,7 +153,7 @@ def lab_container_html(lab_id: str) -> str:
     meta = next(m for m in LAB_META if m[0] == lab_id)
     _, _, title, desc = meta
     return f"""<section class="panel lab-box" id="{lab_id}" data-lab="{lab_id}">
-  <p class="eyebrow">Zero-GPU Interactive Micro-Lab</p>
+  <p class="eyebrow">Interactive Browser Experiment</p>
   <h3>{title}</h3>
   <p>{desc}</p>
   <div class="lab-controls"></div>

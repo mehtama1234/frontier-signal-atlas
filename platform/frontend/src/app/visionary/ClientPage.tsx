@@ -75,7 +75,7 @@ export default function VisionaryClientPage() {
         </h1>
         <p style={{ margin: 0, color: "#e0e7ff", maxWidth: "76ch", fontSize: "0.92rem", lineHeight: 1.5 }}>
           Every Product North Star below is derived directly from SHA-256 pinned course findings, colliding pairs of the
-          6 fundamental limits, and deterministic Zero-GPU lab proofs—strictly gated at{" "}
+          6 fundamental limits, and reproducible laptop lab proofs—strictly gated at{" "}
           <code>draft_awaiting_meaning_review</code> until human sign-off.
         </p>
       </div>

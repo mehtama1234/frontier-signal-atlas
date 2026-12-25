@@ -285,7 +285,7 @@
           "body": "- **Who Buys:** Engineering leaders, cloud infrastructure teams, robotics and factory operators, scientific research labs, and regulated organizations that cannot tolerate silent errors.\n- **Winning Product Categories:** Check-first software factories, memory-aware serving routers, hard tool permission gateways, physics-checked robot controllers, and closed-loop science platforms.\n- **Lasting Advantage vs. Commodity:** Plain text generation and thin chat apps quickly become cheap to copy; lasting value stays with exact checkers, private failure records, hardware-matched serving, and verified audit trails.\n- **How Buyers Measure Value:** Customers pay to cut human review hours, prevent silent outages, and lower the real cost per finished task rather than the cost per raw word."
         },
         {
-          "heading": "Evidence & Provenance Ledger",
+          "heading": "What Real Measurements and Source Checks Show",
           "body": "| Source File | Fingerprint |\n|---|---|\n| `content/canonical/00-master-six-walls.md` | `7a2e7a38f09a2c0f` |\n| `data/taxonomy.json` | `6798bd707f2c2da6` |\n| `data/vision-map.json` | `20b373558550c37e` |\n| `data/bet-results.json` | `6b68c82efaac68ef` |\n| `data/exports/lab-verification-results.json` | `16660b867960caec` |\n\n*Draft under human review.*\n\n\n> Draft awaiting human review (`review_status: draft_awaiting_meaning_review` · `claims_allowed: false`)."
         }
       ],
@@ -580,7 +580,7 @@
           "body": "*Enterprise buyers fund verifiable audit logs and domain test harnesses over raw chat fluency.*\n\n- **Who Buys:** Software teams, financial modeling desks, chip-design verification groups, and regulated organizations that cannot accept plausible-sounding wrong answers.\n- **Winning Product Categories:** Domain-specific pass-fail test suites, clean self-training data engines, and hidden-test monitors that catch score gaming early.\n- **Lasting Advantage vs. Commodity:** Plain chat models quickly become cheap to copy; curated domain checkers and private records of real failures grow more valuable every quarter.\n- **How Buyers Measure Value:** Buyers pay for higher first-try pass rates on hard tasks without spending weeks manually auditing noisy drafts."
         },
         {
-          "heading": "Evidence & Provenance Ledger",
+          "heading": "What Verifier Experiments and Source Checks Show",
           "body": "| Source File | Fingerprint |\n|---|---|\n| `content/canonical/01-verifiable-reasoning-and-data-flywheels.md` | `6d8a30ddb06dbd65` |\n| `mml/verifiable-reasoning-and-data-flywheels.json` | `4d38e8092a838be2` |\n| `research/deep-surveys/verifiable-reasoning-and-data-flywheels.md` | `43a44bd34544df4d` |\n\n*Draft under human review.*\n\n\n> Draft awaiting human review (`review_status: draft_awaiting_meaning_review` · `claims_allowed: false`)."
         }
       ]
@@ -1195,7 +1195,7 @@
           "industry_signal": "Warehouse and manipulation teams hit a hard deployment wall when multi-step video imagination adds hundreds of milliseconds of control lag, pushing production stacks toward joint world-action training with overlapped or direct action decoding at runtime.",
           "gap_diagnosis": "Joint world-action pretraining transfers rich physical dynamics from unlabeled video, but imagining full high-resolution future frames inside the live robot control loop violates real-time latency budgets unless visual imagination is decoupled, overlapped, or compressed into lightweight 3D point flows.",
           "disproof_test": "If a World-Action Model that skips visual step-by-step trial at test time drops to the exact same success rate as a pure action-only VLA on novel objects, or if imagine-then-act at 810 ms beats direct 190 ms control on fast dynamic catches, then decoupling test-time imagination is not preserving the physical gain.",
-          "source_sha256": "1e317a6eae024332"
+          "source_sha256": "e492d89214975b1c"
         },
         {
           "slug": "online-render-and-compare-3d-kv-compression",
@@ -1265,7 +1265,7 @@
           "industry_signal": "Coding, browser, and enterprise workflow agents achieve high reliability in reversible, test-verifiable software sandboxes (git repos, containers, unit tests), yet break down in open-ended enterprise workflows where internal state transitions are undocumented and self-judging agents hallucinate task completion.",
           "gap_diagnosis": "Asking an LLM to simulate complex state transitions purely in prose turns every step-by-step trial into an unchecked proxy guess, whereas compiling the agent's beliefs into executable code exposes exact counterexamples—but only in domains whose rules can be cleanly formalized.",
           "disproof_test": "If an agent that compiles and revises executable world-model code fails to catch state-transition bugs more often than a pure prose chain-of-thought planner on multi-step puzzle or software tasks, then executable grounding is not closing the self-evaluation gap.",
-          "source_sha256": "81a2757840a207f8"
+          "source_sha256": "09855b6e8659d869"
         },
         {
           "slug": "physics-and-counterfactual-wm-evaluation",
@@ -2373,7 +2373,7 @@
           "industry_signal": "Drug-discovery, materials-screening, and molecular-dynamics teams deploy equivariant graph and 3D-field networks because lab assays and quantum-chemistry labels are too costly to cover every 3D orientation by brute-force sampling.",
           "gap_diagnosis": "Enforcing exact symmetry slashes sample requirements in high-dimensional 3D domains, yet custom equivariant number grid operations often run slower on standard matrix-multiply hardware than plain modern sequence networks, creating an ongoing trade-off between data scarcity and hardware throughput.",
           "disproof_test": "If an unconstrained network trained with random pose augmentation matches the out-of-orientation generalization of an equivariant network using the exact same small labeled dataset, then hard symmetry constraints are not reducing the sample-support bottleneck.",
-          "source_sha256": "805b40547d5a278c"
+          "source_sha256": "b9121f631cad202b"
         },
         {
           "slug": "linear-operator-koopman-models",

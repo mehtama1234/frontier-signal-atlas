@@ -40,7 +40,7 @@ export function HardwareBudgetSimulator({ state, onChange }: HardwareBudgetSimul
       <div className="guide-sheet-head">
         <div>
           <div className="eyebrow" style={{ color: "var(--teal)" }}>
-            Sheet 02 · Interactive Roofline &amp; Hardware Budget Simulator (Zero-GPU Physics Kernel)
+            Sheet 02 · Interactive Roofline &amp; Hardware Budget Simulator (Browser Physics Kernel)
           </div>
           <h2 style={{ margin: "4px 0 6px" }}>Test memory ceilings &amp; hand off directly to RooflineOS</h2>
           <p className="muted" style={{ margin: 0, fontSize: "13px" }}>

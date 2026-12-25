@@ -282,7 +282,7 @@
       "body": "- **Who Buys:** Engineering leaders, cloud infrastructure teams, robotics and factory operators, scientific research labs, and regulated organizations that cannot tolerate silent errors.\n- **Winning Product Categories:** Check-first software factories, memory-aware serving routers, hard tool permission gateways, physics-checked robot controllers, and closed-loop science platforms.\n- **Lasting Advantage vs. Commodity:** Plain text generation and thin chat apps quickly become cheap to copy; lasting value stays with exact checkers, private failure records, hardware-matched serving, and verified audit trails.\n- **How Buyers Measure Value:** Customers pay to cut human review hours, prevent silent outages, and lower the real cost per finished task rather than the cost per raw word."
     },
     {
-      "heading": "Evidence & Provenance Ledger",
+      "heading": "What Real Measurements and Source Checks Show",
       "body": "| Source File | Fingerprint |\n|---|---|\n| `content/canonical/00-master-six-walls.md` | `7a2e7a38f09a2c0f` |\n| `data/taxonomy.json` | `6798bd707f2c2da6` |\n| `data/vision-map.json` | `20b373558550c37e` |\n| `data/bet-results.json` | `6b68c82efaac68ef` |\n| `data/exports/lab-verification-results.json` | `16660b867960caec` |\n\n*Draft under human review.*\n\n\n> Draft awaiting human review (`review_status: draft_awaiting_meaning_review` · `claims_allowed: false`)."
     }
   ],

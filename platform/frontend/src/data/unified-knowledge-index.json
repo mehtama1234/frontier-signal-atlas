@@ -1,6 +1,6 @@
 {
   "schema_version": "1.0",
-  "generated_utc": "2026-12-25 08:15 UTC",
+  "generated_utc": "2026-12-25 08:35 UTC",
   "review_status": "draft_awaiting_meaning_review",
   "claims_allowed": false,
   "counts": {
@@ -608,12 +608,12 @@
       "incentive_or_proxy_gap": 2
     },
     "upenn-cis6280-world-models-concepts-research": {
-      "information": 6,
-      "waiting_or_movement": 5,
-      "feedback_or_delay": 5,
-      "sample_support": 3,
-      "boundary_constraint": 7,
-      "incentive_or_proxy_gap": 6
+      "information": 4,
+      "waiting_or_movement": 2,
+      "feedback_or_delay": 2,
+      "sample_support": 0,
+      "boundary_constraint": 4,
+      "incentive_or_proxy_gap": 4
     }
   },
   "records": [
@@ -12187,14 +12187,14 @@
       "github_url": "https://github.com/mehtama1234/upenn-cis6280-world-models-concepts-research/blob/main/raw-material/frontier-sources/world-models-10-arxiv-sota-digest-2026.md"
     },
     {
-      "id": "upenn-cis6280-world-models-concepts-research:atlas:v-jepa-v-jepa-2-self-supervised-video-pr",
+      "id": "upenn-cis6280-world-models-concepts-research:atlas:v-jepa-and-v-jepa-2-self-supervised-vide",
       "type": "concept",
       "type_label": "Trends Subtheme",
       "course_slug": "upenn-cis6280-world-models-concepts-research",
       "course_short": "UPenn CIS 6280 World Models",
-      "title": "V-JEPA & V-JEPA 2 Self-Supervised Video Prediction",
-      "limit": "information",
-      "summary": "Masking video blocks in latent space learns physical motion without reconstructing background noise.",
+      "title": "V-JEPA and V-JEPA 2 Self-Supervised Video Prediction (`information`, Active 2025\u20132026)",
+      "limit": "",
+      "summary": "Plain-English trends atlas subtheme.",
       "arxiv_ids": [
         "arXiv:2404.08471",
         "arXiv:2506.09985"
@@ -12203,14 +12203,14 @@
       "github_url": "https://github.com/mehtama1234/upenn-cis6280-world-models-concepts-research/blob/main/analysis/survey/world-models-trends-and-subtrends-atlas.md"
     },
     {
-      "id": "upenn-cis6280-world-models-concepts-research:atlas:energy-based-latent-planning-mpc",
+      "id": "upenn-cis6280-world-models-concepts-research:atlas:energy-based-latent-planning-feedback-or",
       "type": "concept",
       "type_label": "Trends Subtheme",
       "course_slug": "upenn-cis6280-world-models-concepts-research",
       "course_short": "UPenn CIS 6280 World Models",
-      "title": "Energy-Based Latent Planning (MPC)",
-      "limit": "feedback_or_delay",
-      "summary": "Optimizing action sequences by minimizing latent distance to a goal image enables zero-shot control.",
+      "title": "Energy-Based Latent Planning (`feedback_or_delay`, Active 2025\u20132026)",
+      "limit": "",
+      "summary": "Plain-English trends atlas subtheme.",
       "arxiv_ids": [
         "arXiv:2506.09985"
       ],
@@ -12218,14 +12218,14 @@
       "github_url": "https://github.com/mehtama1234/upenn-cis6280-world-models-concepts-research/blob/main/analysis/survey/world-models-trends-and-subtrends-atlas.md"
     },
     {
-      "id": "upenn-cis6280-world-models-concepts-research:atlas:representational-collapse-target-ema-sta",
+      "id": "upenn-cis6280-world-models-concepts-research:atlas:target-ema-anti-collapse-stabilization-i",
       "type": "concept",
       "type_label": "Trends Subtheme",
       "course_slug": "upenn-cis6280-world-models-concepts-research",
       "course_short": "UPenn CIS 6280 World Models",
-      "title": "Representational Collapse & Target EMA Stabilization",
-      "limit": "incentive_or_proxy_gap",
-      "summary": "Exponential Moving Average (EMA) target encoders stop joint-embedding networks from collapsing to trivial constants.",
+      "title": "Target EMA Anti-Collapse Stabilization (`incentive_or_proxy_gap`, Active 2025\u20132026)",
+      "limit": "",
+      "summary": "Plain-English trends atlas subtheme.",
       "arxiv_ids": [
         "arXiv:2404.08471"
       ],
@@ -12233,14 +12233,14 @@
       "github_url": "https://github.com/mehtama1234/upenn-cis6280-world-models-concepts-research/blob/main/analysis/survey/world-models-trends-and-subtrends-atlas.md"
     },
     {
-      "id": "upenn-cis6280-world-models-concepts-research:atlas:hierarchical-multi-timescale-world-abstr",
+      "id": "upenn-cis6280-world-models-concepts-research:atlas:hierarchical-multi-timescale-abstraction",
       "type": "concept",
       "type_label": "Trends Subtheme",
       "course_slug": "upenn-cis6280-world-models-concepts-research",
       "course_short": "UPenn CIS 6280 World Models",
-      "title": "Hierarchical Multi-Timescale World Abstraction",
-      "limit": "waiting_or_movement",
-      "summary": "Fast low-level dynamics handle millisecond contacts while slow high-level states plan multi-minute goals.",
+      "title": "Hierarchical Multi-Timescale Abstraction (`waiting_or_movement`, Emerging 2027\u20132029)",
+      "limit": "",
+      "summary": "Plain-English trends atlas subtheme.",
       "arxiv_ids": [],
       "href": "https://mehtama1234.github.io/upenn-cis6280-world-models-concepts-research/atlas.html",
       "github_url": "https://github.com/mehtama1234/upenn-cis6280-world-models-concepts-research/blob/main/analysis/survey/world-models-trends-and-subtrends-atlas.md"
@@ -12251,9 +12251,9 @@
       "type_label": "Trends Subtheme",
       "course_slug": "upenn-cis6280-world-models-concepts-research",
       "course_short": "UPenn CIS 6280 World Models",
-      "title": "Genie: Unsupervised Latent Action Discovery",
-      "limit": "information",
-      "summary": "Learning discrete latent actions directly from unlabeled internet videos creates playable worlds without action labels.",
+      "title": "Genie Unsupervised Latent Action Discovery (`information`, Active 2025\u20132026)",
+      "limit": "",
+      "summary": "Plain-English trends atlas subtheme.",
       "arxiv_ids": [
         "arXiv:2402.15391"
       ],
@@ -12261,14 +12261,14 @@
       "github_url": "https://github.com/mehtama1234/upenn-cis6280-world-models-concepts-research/blob/main/analysis/survey/world-models-trends-and-subtrends-atlas.md"
     },
     {
-      "id": "upenn-cis6280-world-models-concepts-research:atlas:nvidia-cosmos-world-foundation-models",
+      "id": "upenn-cis6280-world-models-concepts-research:atlas:nvidia-cosmos-world-foundation-models-bo",
       "type": "concept",
       "type_label": "Trends Subtheme",
       "course_slug": "upenn-cis6280-world-models-concepts-research",
       "course_short": "UPenn CIS 6280 World Models",
-      "title": "NVIDIA Cosmos World Foundation Models",
-      "limit": "boundary_constraint",
-      "summary": "Pre-trained physical-AI video tokenizers and diffusion models generate synthetic driving and robot training rollouts.",
+      "title": "NVIDIA Cosmos World Foundation Models (`boundary_constraint`, Active 2025\u20132026)",
+      "limit": "",
+      "summary": "Plain-English trends atlas subtheme.",
       "arxiv_ids": [
         "arXiv:2501.03575"
       ],
@@ -12276,14 +12276,14 @@
       "github_url": "https://github.com/mehtama1234/upenn-cis6280-world-models-concepts-research/blob/main/analysis/survey/world-models-trends-and-subtrends-atlas.md"
     },
     {
-      "id": "upenn-cis6280-world-models-concepts-research:atlas:diamond-gamengen-real-time-diffusion-eng",
+      "id": "upenn-cis6280-world-models-concepts-research:atlas:diamond-and-gamengen-real-time-diffusion",
       "type": "concept",
       "type_label": "Trends Subtheme",
       "course_slug": "upenn-cis6280-world-models-concepts-research",
       "course_short": "UPenn CIS 6280 World Models",
-      "title": "DIAMOND & GameNGen Real-Time Diffusion Engines",
-      "limit": "feedback_or_delay",
-      "summary": "Few-step diffusion models simulate interactive Atari and 3D shooter frames at 20+ frames per second.",
+      "title": "DIAMOND and GameNGen Real-Time Diffusion (`feedback_or_delay`, Active 2025\u20132026)",
+      "limit": "",
+      "summary": "Plain-English trends atlas subtheme.",
       "arxiv_ids": [
         "arXiv:2405.12399",
         "arXiv:2408.14837"
@@ -12292,27 +12292,27 @@
       "github_url": "https://github.com/mehtama1234/upenn-cis6280-world-models-concepts-research/blob/main/analysis/survey/world-models-trends-and-subtrends-atlas.md"
     },
     {
-      "id": "upenn-cis6280-world-models-concepts-research:atlas:3d-spatial-memory-persistent-scene-graph",
+      "id": "upenn-cis6280-world-models-concepts-research:atlas:persistent-3d-spatial-memory-waiting-or-",
       "type": "concept",
       "type_label": "Trends Subtheme",
       "course_slug": "upenn-cis6280-world-models-concepts-research",
       "course_short": "UPenn CIS 6280 World Models",
-      "title": "3D Spatial Memory & Persistent Scene Graphs",
-      "limit": "waiting_or_movement",
-      "summary": "Coupling video generators with explicit 3D Gaussian or voxel memory fixes off-screen forgetting.",
+      "title": "Persistent 3D Spatial Memory (`waiting_or_movement`, Emerging 2027\u20132029)",
+      "limit": "",
+      "summary": "Plain-English trends atlas subtheme.",
       "arxiv_ids": [],
       "href": "https://mehtama1234.github.io/upenn-cis6280-world-models-concepts-research/atlas.html",
       "github_url": "https://github.com/mehtama1234/upenn-cis6280-world-models-concepts-research/blob/main/analysis/survey/world-models-trends-and-subtrends-atlas.md"
     },
     {
-      "id": "upenn-cis6280-world-models-concepts-research:atlas:dreamerv3-recurrent-state-space-models-r",
+      "id": "upenn-cis6280-world-models-concepts-research:atlas:dreamerv3-recurrent-state-space-models-s",
       "type": "concept",
       "type_label": "Trends Subtheme",
       "course_slug": "upenn-cis6280-world-models-concepts-research",
       "course_short": "UPenn CIS 6280 World Models",
-      "title": "DreamerV3 Recurrent State-Space Models (RSSM)",
-      "limit": "sample_support",
-      "summary": "Combining deterministic memory with stochastic latent jumps masters diverse domains with one fixed hyperparameter set.",
+      "title": "DreamerV3 Recurrent State-Space Models (`sample_support`, Active 2025\u20132026)",
+      "limit": "",
+      "summary": "Plain-English trends atlas subtheme.",
       "arxiv_ids": [
         "arXiv:2301.04104"
       ],
@@ -12320,14 +12320,14 @@
       "github_url": "https://github.com/mehtama1234/upenn-cis6280-world-models-concepts-research/blob/main/analysis/survey/world-models-trends-and-subtrends-atlas.md"
     },
     {
-      "id": "upenn-cis6280-world-models-concepts-research:atlas:unisim-unified-real-world-interactive-si",
+      "id": "upenn-cis6280-world-models-concepts-research:atlas:unisim-unified-interactive-simulation-sa",
       "type": "concept",
       "type_label": "Trends Subtheme",
       "course_slug": "upenn-cis6280-world-models-concepts-research",
       "course_short": "UPenn CIS 6280 World Models",
-      "title": "UniSim: Unified Real-World Interactive Simulation",
-      "limit": "sample_support",
-      "summary": "Fusing navigation, manipulation, and human video datasets builds one general action-conditioned simulator.",
+      "title": "UniSim Unified Interactive Simulation (`sample_support`, Active 2025\u20132026)",
+      "limit": "",
+      "summary": "Plain-English trends atlas subtheme.",
       "arxiv_ids": [
         "arXiv:2310.06114"
       ],
@@ -12335,14 +12335,14 @@
       "github_url": "https://github.com/mehtama1234/upenn-cis6280-world-models-concepts-research/blob/main/analysis/survey/world-models-trends-and-subtrends-atlas.md"
     },
     {
-      "id": "upenn-cis6280-world-models-concepts-research:atlas:gaia-1-autonomous-driving-world-models",
+      "id": "upenn-cis6280-world-models-concepts-research:atlas:gaia-1-driving-world-models-boundary-con",
       "type": "concept",
       "type_label": "Trends Subtheme",
       "course_slug": "upenn-cis6280-world-models-concepts-research",
       "course_short": "UPenn CIS 6280 World Models",
-      "title": "GAIA-1 & Autonomous Driving World Models",
-      "limit": "boundary_constraint",
-      "summary": "Multimodal driving world models forecast multi-agent traffic scenes conditioned on steering and text.",
+      "title": "GAIA-1 Driving World Models (`boundary_constraint`, Active 2025\u20132026)",
+      "limit": "",
+      "summary": "Plain-English trends atlas subtheme.",
       "arxiv_ids": [
         "arXiv:2309.17080"
       ],
@@ -12350,14 +12350,14 @@
       "github_url": "https://github.com/mehtama1234/upenn-cis6280-world-models-concepts-research/blob/main/analysis/survey/world-models-trends-and-subtrends-atlas.md"
     },
     {
-      "id": "upenn-cis6280-world-models-concepts-research:atlas:compounding-rollout-error-uncertainty-aw",
+      "id": "upenn-cis6280-world-models-concepts-research:atlas:uncertainty-aware-horizon-truncation-fee",
       "type": "concept",
       "type_label": "Trends Subtheme",
       "course_slug": "upenn-cis6280-world-models-concepts-research",
       "course_short": "UPenn CIS 6280 World Models",
-      "title": "Compounding Rollout Error & Uncertainty-Aware Horizon Truncation",
-      "limit": "feedback_or_delay",
-      "summary": "Stopping imagined rollouts as soon as ensemble disagreement spikes prevents policies from exploiting model hallucinations.",
+      "title": "Uncertainty-Aware Horizon Truncation (`feedback_or_delay`, Active 2025\u20132026)",
+      "limit": "",
+      "summary": "Plain-English trends atlas subtheme.",
       "arxiv_ids": [
         "arXiv:1803.10122"
       ],
@@ -12365,27 +12365,27 @@
       "github_url": "https://github.com/mehtama1234/upenn-cis6280-world-models-concepts-research/blob/main/analysis/survey/world-models-trends-and-subtrends-atlas.md"
     },
     {
-      "id": "upenn-cis6280-world-models-concepts-research:atlas:physics-violation-auditing-gravity-conta",
+      "id": "upenn-cis6280-world-models-concepts-research:atlas:physics-violation-auditing-incentive-or-",
       "type": "concept",
       "type_label": "Trends Subtheme",
       "course_slug": "upenn-cis6280-world-models-concepts-research",
       "course_short": "UPenn CIS 6280 World Models",
-      "title": "Physics Violation Auditing (Gravity, Contact & Conservation)",
-      "limit": "incentive_or_proxy_gap",
-      "summary": "Visual realism scores (FVD) miss impossible physics; explicit mechanical verifiers must score world models.",
+      "title": "Physics Violation Auditing (`incentive_or_proxy_gap`, Active 2025\u20132026)",
+      "limit": "",
+      "summary": "Plain-English trends atlas subtheme.",
       "arxiv_ids": [],
       "href": "https://mehtama1234.github.io/upenn-cis6280-world-models-concepts-research/atlas.html",
       "github_url": "https://github.com/mehtama1234/upenn-cis6280-world-models-concepts-research/blob/main/analysis/survey/world-models-trends-and-subtrends-atlas.md"
     },
     {
-      "id": "upenn-cis6280-world-models-concepts-research:atlas:hybrid-neural-physics-simulators-mujoco-",
+      "id": "upenn-cis6280-world-models-concepts-research:atlas:hybrid-neural-physics-simulators-boundar",
       "type": "concept",
       "type_label": "Trends Subtheme",
       "course_slug": "upenn-cis6280-world-models-concepts-research",
       "course_short": "UPenn CIS 6280 World Models",
-      "title": "Hybrid Neural-Physics Simulators (MuJoCo + Neural Rendering)",
-      "limit": "boundary_constraint",
-      "summary": "Using exact rigid-body physics engines for contacts and neural models for lighting combines speed and truth.",
+      "title": "Hybrid Neural-Physics Simulators (`boundary_constraint`, Active 2025\u20132026)",
+      "limit": "",
+      "summary": "Plain-English trends atlas subtheme.",
       "arxiv_ids": [
         "arXiv:2501.03575"
       ],
@@ -12393,14 +12393,14 @@
       "github_url": "https://github.com/mehtama1234/upenn-cis6280-world-models-concepts-research/blob/main/analysis/survey/world-models-trends-and-subtrends-atlas.md"
     },
     {
-      "id": "upenn-cis6280-world-models-concepts-research:atlas:real-time-inference-latency-distilled-wo",
+      "id": "upenn-cis6280-world-models-concepts-research:atlas:real-time-distilled-world-models-waiting",
       "type": "concept",
       "type_label": "Trends Subtheme",
       "course_slug": "upenn-cis6280-world-models-concepts-research",
       "course_short": "UPenn CIS 6280 World Models",
-      "title": "Real-Time Inference Latency & Distilled World Models",
-      "limit": "waiting_or_movement",
-      "summary": "Closing a 30-Hz control loop requires 1-step to 4-step distilled world models rather than 50-step diffusion.",
+      "title": "Real-Time Distilled World Models (`waiting_or_movement`, Active 2025\u20132026)",
+      "limit": "",
+      "summary": "Plain-English trends atlas subtheme.",
       "arxiv_ids": [
         "arXiv:2408.14837"
       ],
@@ -12408,14 +12408,14 @@
       "github_url": "https://github.com/mehtama1234/upenn-cis6280-world-models-concepts-research/blob/main/analysis/survey/world-models-trends-and-subtrends-atlas.md"
     },
     {
-      "id": "upenn-cis6280-world-models-concepts-research:atlas:synthetic-data-loops-real-world-calibrat",
+      "id": "upenn-cis6280-world-models-concepts-research:atlas:real-world-anchored-synthetic-loops-samp",
       "type": "concept",
       "type_label": "Trends Subtheme",
       "course_slug": "upenn-cis6280-world-models-concepts-research",
       "course_short": "UPenn CIS 6280 World Models",
-      "title": "Synthetic Data Loops & Real-World Calibration Anchors",
-      "limit": "sample_support",
-      "summary": "Pure synthetic self-training amplifies physics bias unless anchored continuously by real sensor logs.",
+      "title": "Real-World Anchored Synthetic Loops (`sample_support`, Emerging 2027\u20132029)",
+      "limit": "",
+      "summary": "Plain-English trends atlas subtheme.",
       "arxiv_ids": [],
       "href": "https://mehtama1234.github.io/upenn-cis6280-world-models-concepts-research/atlas.html",
       "github_url": "https://github.com/mehtama1234/upenn-cis6280-world-models-concepts-research/blob/main/analysis/survey/world-models-trends-and-subtrends-atlas.md"

@@ -20,7 +20,7 @@ Every whitepaper (`WP-00`–`WP-08`) and conference slide deck (`DECK-00`–`DEC
 
 | Code | Deck Title | Slides | PDF Pages | Max Bullet Words | Truncations | Speaker Notes | Clichés | Verdict |
 |---|---|---:|---:|---:|---:|---:|---:|---|
-| **DECK-00** | Where Modern AI Breaks — And What Actually Fix | 16 | 16 (1:1) | 25w | 0 | 16/16 | 0 | **PASS** |
+| **DECK-00** | Where Modern AI Breaks — And What Actually Fix | 16 | 16 (1:1) | 27w | 0 | 16/16 | 0 | **PASS** |
 | **DECK-01** | AtlasOS: Checkable Reasoning and Pinned Eviden | 11 | 11 (1:1) | 30w | 0 | 11/11 | 0 | **PASS** |
 | **DECK-02** | FabricOS: Cutting the Wait on Memory in Live A | 11 | 11 (1:1) | 30w | 0 | 11/11 | 0 | **PASS** |
 | **DECK-03** | AgentOS: Checked Code Changes and Safe Tool Us | 11 | 11 (1:1) | 28w | 0 | 11/11 | 0 | **PASS** |

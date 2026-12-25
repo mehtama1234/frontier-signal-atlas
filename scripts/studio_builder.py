@@ -49,9 +49,9 @@ def build_studio_page(taxonomy: dict, trends: dict[str, dict], graph: dict, shel
 
     payload = json.dumps({"trends": trend_items, "courses": course_items}, ensure_ascii=False).replace("</", "<\\/")
 
-    hero = f"""<p class="eyebrow">Active Learning · Zero-CDN Local-First Studio</p>
-<h1>Transfer-Puzzle Dojo &amp; Meaning-Review Studio</h1>
-<p class="lede">Practice blind transfer puzzles across all <strong>{len(trend_items)} frontier trends</strong>, record human Meaning Review decisions (<code>Accept / Revise / Reject</code>), track recall-first revisits, and search all <strong>{len(course_items)} course packets</strong> across <strong>{graph['repo_count']} repositories</strong>.</p>
+    hero = f"""<p class="eyebrow">Active Learning · Local-First Study Studio</p>
+<h1>Practice Transfer Puzzles &amp; Explore Course Foundations</h1>
+<p class="lede">Test your intuition on unfamiliar transfer puzzles, compare your reasoning against plain-language rubrics, and explore foundational lessons across {graph['repo_count']} university courses.</p>
 <p class="hs-note">{harvest_note_html(graph)}</p>"""
 
     main = f"""<style>
@@ -78,10 +78,10 @@ def build_studio_page(taxonomy: dict, trends: dict[str, dict], graph: dict, shel
 <div class="st-metrics" id="studioMetrics"></div>
 
 <div class="st-tabs" role="tablist">
-  <button class="st-tab active" data-tab="dojo" type="button">1. Transfer-Puzzle Dojo ({len(trend_items)})</button>
+  <button class="st-tab active" data-tab="dojo" type="button">1. Transfer-Puzzle Practice</button>
   <button class="st-tab" data-tab="review" type="button">2. Meaning-Review Workbench</button>
   <button class="st-tab" data-tab="revisit" type="button">3. Recall-First Revisit Queue</button>
-  <button class="st-tab" data-tab="explorer" type="button">4. Course Explorer ({len(course_items)})</button>
+  <button class="st-tab" data-tab="explorer" type="button">4. Course Foundations Explorer</button>
 </div>
 
 <section id="pane-dojo">
@@ -117,7 +117,7 @@ def build_studio_page(taxonomy: dict, trends: dict[str, dict], graph: dict, shel
 
 <section id="pane-revisit" class="st-hidden">
   <div class="st-card">
-    <h3>409 Recall-First Revisit Queue</h3>
+    <h3>Recall-First Revisit Queue</h3>
     <p>Puzzles graded <strong>Partial</strong> or <strong>Needs Revisit</strong> appear here automatically for delayed recall practice.</p>
     <ul class="st-list" id="revisitList"></ul>
   </div>
@@ -125,9 +125,9 @@ def build_studio_page(taxonomy: dict, trends: dict[str, dict], graph: dict, shel
 
 <section id="pane-explorer" class="st-hidden">
   <div class="st-bar">
-    <input id="expQuery" type="search" placeholder="Search 487 course packets..." style="min-width:240px;">
+    <input id="expQuery" type="search" placeholder="Search course lessons and proofs..." style="min-width:240px;">
     <select id="expLimit"><option value="">All 6 Fundamental Limits</option></select>
-    <select id="expRepo"><option value="">All 27 Repositories</option></select>
+    <select id="expRepo"><option value="">All Courses</option></select>
     <span id="expCount" style="font-size:0.9rem;opacity:0.8;"></span>
   </div>
   <div class="st-card">
@@ -168,11 +168,11 @@ def build_studio_page(taxonomy: dict, trends: dict[str, dict], graph: dict, shel
     const due = gvals.filter(g => g === 'partial' || g === 'revisit').length;
     const revDone = Object.keys(state.reviews).length;
     document.getElementById('studioMetrics').innerHTML = `
-      <div class="st-metric"><strong>${{DATA.trends.length}}</strong><span>Frontier Transfer Puzzles</span></div>
+      <div class="st-metric"><strong>${{DATA.trends.length}}</strong><span>Transfer Puzzles</span></div>
       <div class="st-metric"><strong>${{strong}}</strong><span>Mastered (Strong)</span></div>
       <div class="st-metric"><strong>${{due}}</strong><span>Due for Recall Revisit</span></div>
       <div class="st-metric"><strong>${{revDone}}</strong><span>Local Meaning Reviews</span></div>
-      <div class="st-metric"><strong>${{DATA.courses.length}}</strong><span>Course Packets Indexed</span></div>`;
+      <div class="st-metric"><strong>${{DATA.courses.length}}</strong><span>Course Lessons</span></div>`;
   }}
 
   // Tabs

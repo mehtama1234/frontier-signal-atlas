@@ -75,7 +75,7 @@ If simply making a model larger eliminates score gaming, memory-wire slowdowns, 
 - **Lasting Advantage vs. Commodity:** Plain text generation and thin chat apps quickly become cheap to copy; lasting value stays with exact checkers, private failure records, hardware-matched serving, and verified audit trails.
 - **How Buyers Measure Value:** Customers pay to cut human review hours, prevent silent outages, and lower the real cost per finished task rather than the cost per raw word.
 
-## Evidence & Provenance Ledger
+## What Real Measurements and Source Checks Show
 
 | Source File | Fingerprint |
 |---|---|

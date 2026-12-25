@@ -106,8 +106,8 @@ export default function WhitepapersClientPage({
     <div style={{ display: "flex", flexDirection: "column", gap: "18px" }}>
       <OpeningBand
         kicker="First-Principles Publication Series · Zero Clichés · Zero Unanchored Jargon"
-        title={`SOTA First-Principles Whitepapers (${whitepapers.length} Publications)`}
-        dek="Every whitepaper explains why a problem is hard in everyday words, climbs 5 explicit Whys down to one of the 6 fundamental limits, pairs custom 2.5D isometric architectural plates with Zero-GPU lab proof, and triangulates Academia vs. Industrial Lab vs. Industry."
+        title="Why Modern AI Hits Hard Limits — Deep Field Guides"
+        dek="Every whitepaper explains why a problem is hard in everyday words, climbs 5 explicit Whys down to one of the 6 fundamental limits, pairs custom 2.5D architectural plates with reproducible laptop lab proof, and triangulates Academia vs. Industrial Lab vs. Industry."
       />
 
       <BoundaryNote>
@@ -288,7 +288,7 @@ export default function WhitepapersClientPage({
 
         {active.lab_verification ? (
           <section className="panel" style={{ padding: "14px 16px" }}>
-            <div className="eyebrow">Deterministic Zero-GPU Verification Lab · {active.lab_verification.lab_id}</div>
+            <div className="eyebrow">Reproducible Laptop Verification Lab · {active.lab_verification.lab_id}</div>
             <p style={{ margin: "6px 0 10px" }}>{active.lab_verification.takeaway}</p>
             <div style={{ display: "flex", flexWrap: "wrap", gap: "8px" }}>
               {Object.entries(active.lab_verification.metrics).map(([k, v]) => (
