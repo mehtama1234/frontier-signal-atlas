@@ -60,7 +60,7 @@ def scan_repo(repo_dir: Path) -> dict[str, Any]:
         ("workbench", "learn.html"),
     ):
         if (site_dir / fname).is_file():
-            surfaces[key] = f"../../{slug}/site/{fname}"
+            surfaces[key] = f"https://mehtama1234.github.io/{slug}/{fname}"
 
     plates = sorted((site_dir / "assets").glob("*.jpg")) if (site_dir / "assets").is_dir() else []
     title = manifest.get("title") or slug.replace("-concepts-research", "").replace("-", " ").title()
