@@ -133,7 +133,7 @@ def visual_for_section(sec: dict) -> str:
     v = sec.get("visual", "")
     if v == "steps":
         return """<div class="kpi-strip">
-          <div class="kpi"><div class="kv s2s-num">8</div><div class="kl" data-plain="Flagship Courses (70 Labs)" data-tech="Signal-Desk Fleet">Flagship Courses (70 Labs)</div></div>
+          <div class="kpi"><div class="kv s2s-num">8</div><div class="kl" data-plain="Core First-Principles Courses" data-tech="Signal-Desk Fleet">Core First-Principles Courses</div></div>
           <div class="kpi"><div class="kv s2s-num">9,142</div><div class="kl" data-plain="Verified Research Records" data-tech="industry-SOTA Corpus">Verified Research Records</div></div>
           <div class="kpi"><div class="kv s2s-num">$23.14B</div><div class="kl" data-plain="40 AI-for-R&amp;D Startups" data-tech="8 R&amp;D Clusters">40 AI-for-R&amp;D Startups</div></div>
           <div class="kpi focal"><div class="kv s2s-num">24</div><div class="kl" data-plain="Patent Whitespace Drafts" data-tech="Patent-Forge IDPs">Patent Whitespace Drafts</div></div>
@@ -165,7 +165,7 @@ def visual_for_section(sec: dict) -> str:
     if v == "table_idps":
         return '<table class="clean-tbl"><thead><tr><th>IDP</th><th>Plain-English Mechanism</th><th>Bottleneck Solved</th><th>Specialist Sign-Off</th></tr></thead><tbody><tr><td><code>IDP-001/004</code></td><td>Thermal-coupled CXL memory migration</td><td>Stops 250+ kW rack throttling</td><td><span class="st-wait">Waiting on Patent Counsel</span></td></tr><tr><td><code>IDP-002/015</code></td><td>Closed-loop lab + conformal bounds</td><td>Cuts wasted wet-lab assays</td><td><span class="st-wait">Waiting on Patent Counsel</span></td></tr><tr><td><code>IDP-003/009</code></td><td>Physical-AI 3-link safety shield</td><td>Zero robot collision breaches</td><td><span class="st-wait">Waiting on Patent Counsel</span></td></tr><tr><td><code>IDP-010</code></td><td>Predictive microfluidic cooling</td><td>Cuts cooling water &amp; heat spikes</td><td><span class="st-wait">Waiting on Patent Counsel</span></td></tr><tr><td><code>IDP-012/014</code></td><td>Pre-execution tool finality gate</td><td>Stops rogue agent side effects</td><td><span class="st-wait">Waiting on Patent Counsel</span></td></tr></tbody></table>'
     if v == "links_room":
-        return '<div class="link-grid"><a class="lbtn" href="master-whitepaper.html">Illustrated Master Whitepaper (Canonical MD)</a><a class="lbtn" href="fleet.html">8-Course Unified Fleet Launcher (70 Labs)</a><a class="lbtn" href="search.html">Cross-Course Master Search (316 Records)</a><a class="lbtn" href="opportunities-radar.html">2027–2031 Commercial Opportunity Radar</a></div>'
+        return '<div class="link-grid"><a class="lbtn" href="master-whitepaper.html">Illustrated Master Whitepaper (Canonical MD)</a><a class="lbtn" href="fleet.html">First-Principles Course Library</a><a class="lbtn" href="search.html">Cross-Course Master Search (316 Records)</a><a class="lbtn" href="opportunities-radar.html">2027–2031 Commercial Opportunity Radar</a></div>'
     # Clean 4-card plain-English first-principles mechanism grid for icon/Q&A slides
     return f"""<div class="fp-grid">
       <div class="fp-card"><div class="fhead">{ICONS['research']}<strong>What happens</strong></div><p>{html.escape(sec.get('what_happens',''))}</p></div>
