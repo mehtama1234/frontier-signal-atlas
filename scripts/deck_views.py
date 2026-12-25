@@ -259,81 +259,81 @@ def capital_rotation_figure(n: int) -> str:
 
 def whitespace_quadrant_figure(n: int) -> str:
     """Handcrafted 2x2 Whitespace Map in house Coffee & Cream ink + rust style."""
-    svg = """<svg viewBox="0 0 640 345" role="img" aria-label="2x2 Startup Whitespace Quadrant Map" xmlns="http://www.w3.org/2000/svg" style="width:100%;height:auto;display:block;border-radius:8px;background:#faf6f0;border:1px solid #d5c7b4;">
-  <rect x="336" y="20" width="286" height="142" rx="6" fill="#b85d3b" fill-opacity="0.10" stroke="#b85d3b" stroke-width="1.4" stroke-dasharray="5 4"/>
-  <text x="479" y="37" text-anchor="middle" font-size="9.5" font-weight="700" fill="#a64b2a" font-family="-apple-system,BlinkMacSystemFont,Segoe UI,sans-serif">UNCLAIMED WHITESPACE (HIGH MOAT)</text>
-  <line x1="60" y1="172" x2="622" y2="172" stroke="#8b7d72" stroke-width="1.2"/>
-  <line x1="330" y1="20" x2="330" y2="306" stroke="#8b7d72" stroke-width="1.2"/>
-  <text x="330" y="330" text-anchor="middle" font-size="10.5" font-weight="700" fill="#2c221e" font-family="-apple-system,BlinkMacSystemFont,Segoe UI,sans-serif">Thin Model Wrapper  ←   Hard Physical / Logical Wall Solved   →  Deep Technical Moat</text>
-  <text x="20" y="172" text-anchor="middle" font-size="10.5" font-weight="700" fill="#2c221e" transform="rotate(-90 20 172)" font-family="-apple-system,BlinkMacSystemFont,Segoe UI,sans-serif">Crowded  →  Unclaimed</text>
-  <text x="192" y="196" text-anchor="middle" font-size="10" fill="#66584f" font-family="-apple-system,BlinkMacSystemFont,Segoe UI,sans-serif">CROWDED COMMODITIES</text>
-  <circle cx="114" cy="226" r="5.5" fill="#8b7d72"/><text x="126" y="230" font-size="11" fill="#4f433b" font-family="-apple-system,sans-serif">Generic Chat Wrappers</text>
-  <circle cx="136" cy="254" r="5.5" fill="#8b7d72"/><text x="148" y="258" font-size="11" fill="#4f433b" font-family="-apple-system,sans-serif">Basic Prompt Filters</text>
-  <circle cx="122" cy="282" r="5.5" fill="#8b7d72"/><text x="134" y="286" font-size="11" fill="#4f433b" font-family="-apple-system,sans-serif">Raw GPU Rental &amp; Autocomplete</text>
-  <circle cx="354" cy="58" r="5.5" fill="#2c221e"/><text x="366" y="62" font-size="10.5" font-weight="700" fill="#2c221e" font-family="-apple-system,sans-serif">Failed-Run Lab Loops</text>
-  <circle cx="354" cy="82" r="5.5" fill="#b85d3b"/><text x="366" y="86" font-size="10.5" font-weight="700" fill="#2c221e" font-family="-apple-system,sans-serif">Domain Pass-Fail Checkers</text>
-  <circle cx="354" cy="106" r="5.5" fill="#b85d3b"/><text x="366" y="110" font-size="10.5" font-weight="700" fill="#2c221e" font-family="-apple-system,sans-serif">Change-Authority Maps</text>
-  <circle cx="354" cy="130" r="5.5" fill="#b85d3b"/><text x="366" y="134" font-size="10.5" font-weight="700" fill="#2c221e" font-family="-apple-system,sans-serif">Contact-Safe Robots</text>
-  <circle cx="498" cy="106" r="5.5" fill="#b85d3b"/><text x="510" y="110" font-size="10.5" font-weight="700" fill="#2c221e" font-family="-apple-system,sans-serif">Memory Routers</text>
-  <circle cx="498" cy="144" r="5.5" fill="#b85d3b"/><text x="510" y="148" font-size="10.5" font-weight="700" fill="#2c221e" font-family="-apple-system,sans-serif">Tool Locks &amp; Audits</text>
+    svg = """<svg viewBox="0 0 640 345" role="img" aria-label="2x2 Startup Whitespace Quadrant Map" xmlns="http://www.w3.org/2000/svg" style="width:100%;height:auto;display:block;border-radius:8px;background:var(--card);border:1px solid var(--line);">
+  <rect x="336" y="20" width="286" height="142" rx="6" fill="var(--rust)" fill-opacity="0.10" stroke="var(--rust)" stroke-width="1.4" stroke-dasharray="5 4"/>
+  <text x="479" y="37" text-anchor="middle" font-size="9.5" font-weight="700" fill="var(--rust)" font-family="var(--font-mono)">UNCLAIMED WHITESPACE (HIGH MOAT)</text>
+  <line x1="60" y1="172" x2="622" y2="172" stroke="var(--line-strong)" stroke-width="1.2"/>
+  <line x1="330" y1="20" x2="330" y2="306" stroke="var(--line-strong)" stroke-width="1.2"/>
+  <text x="330" y="330" text-anchor="middle" font-size="10.5" font-weight="700" fill="var(--ink)" font-family="var(--font-mono)">Thin Model Wrapper  ←   Hard Physical / Logical Wall Solved   →  Deep Technical Moat</text>
+  <text x="20" y="172" text-anchor="middle" font-size="10.5" font-weight="700" fill="var(--ink)" transform="rotate(-90 20 172)" font-family="var(--font-mono)">Crowded  →  Unclaimed</text>
+  <text x="192" y="196" text-anchor="middle" font-size="10" fill="var(--quiet)" font-family="var(--font-mono)">CROWDED COMMODITIES</text>
+  <circle cx="114" cy="226" r="5.5" fill="var(--line-strong)"/><text x="126" y="230" font-size="11" fill="var(--mute)" font-family="var(--font-ui)">Generic Chat Wrappers</text>
+  <circle cx="136" cy="254" r="5.5" fill="var(--line-strong)"/><text x="148" y="258" font-size="11" fill="var(--mute)" font-family="var(--font-ui)">Basic Prompt Filters</text>
+  <circle cx="122" cy="282" r="5.5" fill="var(--line-strong)"/><text x="134" y="286" font-size="11" fill="var(--mute)" font-family="var(--font-ui)">Raw GPU Rental &amp; Autocomplete</text>
+  <circle cx="354" cy="58" r="5.5" fill="var(--ink)"/><text x="366" y="62" font-size="10.5" font-weight="700" fill="var(--ink)" font-family="var(--font-ui)">Failed-Run Lab Loops</text>
+  <circle cx="354" cy="82" r="5.5" fill="var(--rust)"/><text x="366" y="86" font-size="10.5" font-weight="700" fill="var(--ink)" font-family="var(--font-ui)">Domain Pass-Fail Checkers</text>
+  <circle cx="354" cy="106" r="5.5" fill="var(--rust)"/><text x="366" y="110" font-size="10.5" font-weight="700" fill="var(--ink)" font-family="var(--font-ui)">Change-Authority Maps</text>
+  <circle cx="354" cy="130" r="5.5" fill="var(--rust)"/><text x="366" y="134" font-size="10.5" font-weight="700" fill="var(--ink)" font-family="var(--font-ui)">Contact-Safe Robots</text>
+  <circle cx="498" cy="106" r="5.5" fill="var(--rust)"/><text x="510" y="110" font-size="10.5" font-weight="700" fill="var(--ink)" font-family="var(--font-ui)">Memory Routers</text>
+  <circle cx="498" cy="144" r="5.5" fill="var(--rust)"/><text x="510" y="148" font-size="10.5" font-weight="700" fill="var(--ink)" font-family="var(--font-ui)">Tool Locks &amp; Audits</text>
 </svg>"""
     return figure(svg, n, "Startup Whitespace Map: crowded commodities vs. unclaimed hard-wall moats", "Illustrative")
 
 
 def horizon_timeline_figure(n: int) -> str:
     """Handcrafted 2026-2031 Multi-Horizon Research & Bottleneck Shift Roadmap SVG."""
-    svg = """<svg viewBox="0 0 640 310" role="img" aria-label="2026 to 2031 Frontier AI Horizon Roadmap" xmlns="http://www.w3.org/2000/svg" style="width:100%;height:auto;display:block;border-radius:8px;background:#faf6f0;border:1px solid #d5c7b4;">
-  <rect x="20" y="18" width="190" height="32" rx="6" fill="#efe7dc" stroke="#d5c7b4"/>
-  <text x="115" y="38" text-anchor="middle" font-size="12" font-weight="700" fill="#2c221e" font-family="Georgia,serif">2026–2027 · Now</text>
-  <rect x="225" y="18" width="190" height="32" rx="6" fill="#b85d3b" fill-opacity="0.14" stroke="#b85d3b"/>
-  <text x="320" y="38" text-anchor="middle" font-size="12" font-weight="700" fill="#a64b2a" font-family="Georgia,serif">2028–2029 · Next Wall</text>
-  <rect x="430" y="18" width="190" height="32" rx="6" fill="#efe7dc" stroke="#d5c7b4"/>
-  <text x="525" y="38" text-anchor="middle" font-size="12" font-weight="700" fill="#2c221e" font-family="Georgia,serif">2030–2031 · Mature Stack</text>
+    svg = """<svg viewBox="0 0 640 310" role="img" aria-label="2026 to 2031 Frontier AI Horizon Roadmap" xmlns="http://www.w3.org/2000/svg" style="width:100%;height:auto;display:block;border-radius:8px;background:var(--card);border:1px solid var(--line);">
+  <rect x="20" y="18" width="190" height="32" rx="6" fill="var(--sand)" stroke="var(--line)"/>
+  <text x="115" y="38" text-anchor="middle" font-size="12" font-weight="700" fill="var(--ink)" font-family="var(--font-display)">2026–2027 · Now</text>
+  <rect x="225" y="18" width="190" height="32" rx="6" fill="var(--rust)" fill-opacity="0.14" stroke="var(--rust)"/>
+  <text x="320" y="38" text-anchor="middle" font-size="12" font-weight="700" fill="var(--rust)" font-family="var(--font-display)">2028–2029 · Next Wall</text>
+  <rect x="430" y="18" width="190" height="32" rx="6" fill="var(--sand)" stroke="var(--line)"/>
+  <text x="525" y="38" text-anchor="middle" font-size="12" font-weight="700" fill="var(--ink)" font-family="var(--font-display)">2030–2031 · Mature Stack</text>
 
-  <rect x="20" y="66" width="190" height="68" rx="6" fill="#fffdf9" stroke="#d5c7b4"/>
-  <text x="32" y="86" font-size="10.5" font-weight="700" fill="#a64b2a" font-family="-apple-system,sans-serif">COMPUTE &amp; ENERGY</text>
-  <text x="32" y="104" font-size="11.5" fill="#2c221e" font-family="-apple-system,sans-serif">4-bit serving &amp; split</text>
-  <text x="32" y="120" font-size="11.5" fill="#2c221e" font-family="-apple-system,sans-serif">prompt/word routing</text>
+  <rect x="20" y="66" width="190" height="68" rx="6" fill="var(--card)" stroke="var(--line)"/>
+  <text x="32" y="86" font-size="10.5" font-weight="700" fill="var(--rust)" font-family="var(--font-ui)">COMPUTE &amp; ENERGY</text>
+  <text x="32" y="104" font-size="11.5" fill="var(--ink)" font-family="var(--font-ui)">4-bit serving &amp; split</text>
+  <text x="32" y="120" font-size="11.5" fill="var(--ink)" font-family="var(--font-ui)">prompt/word routing</text>
 
-  <rect x="225" y="66" width="190" height="68" rx="6" fill="#fffdf9" stroke="#b85d3b"/>
-  <text x="237" y="86" font-size="10.5" font-weight="700" fill="#a64b2a" font-family="-apple-system,sans-serif">COMPUTE &amp; ENERGY</text>
-  <text x="237" y="104" font-size="11.5" fill="#2c221e" font-family="-apple-system,sans-serif">Grid power, cooling &amp;</text>
-  <text x="237" y="120" font-size="11.5" fill="#2c221e" font-family="-apple-system,sans-serif">inter-chip wire limits</text>
+  <rect x="225" y="66" width="190" height="68" rx="6" fill="var(--card)" stroke="var(--rust)"/>
+  <text x="237" y="86" font-size="10.5" font-weight="700" fill="var(--rust)" font-family="var(--font-ui)">COMPUTE &amp; ENERGY</text>
+  <text x="237" y="104" font-size="11.5" fill="var(--ink)" font-family="var(--font-ui)">Grid power, cooling &amp;</text>
+  <text x="237" y="120" font-size="11.5" fill="var(--ink)" font-family="var(--font-ui)">inter-chip wire limits</text>
 
-  <rect x="430" y="66" width="190" height="68" rx="6" fill="#fffdf9" stroke="#d5c7b4"/>
-  <text x="442" y="86" font-size="10.5" font-weight="700" fill="#a64b2a" font-family="-apple-system,sans-serif">COMPUTE &amp; ENERGY</text>
-  <text x="442" y="104" font-size="11.5" fill="#2c221e" font-family="-apple-system,sans-serif">Smart power-grid AI</text>
-  <text x="442" y="120" font-size="11.5" fill="#2c221e" font-family="-apple-system,sans-serif">routing per watt &amp; task</text>
+  <rect x="430" y="66" width="190" height="68" rx="6" fill="var(--card)" stroke="var(--line)"/>
+  <text x="442" y="86" font-size="10.5" font-weight="700" fill="var(--rust)" font-family="var(--font-ui)">COMPUTE &amp; ENERGY</text>
+  <text x="442" y="104" font-size="11.5" fill="var(--ink)" font-family="var(--font-ui)">Smart power-grid AI</text>
+  <text x="442" y="120" font-size="11.5" fill="var(--ink)" font-family="var(--font-ui)">routing per watt &amp; task</text>
 
-  <rect x="20" y="148" width="190" height="68" rx="6" fill="#fffdf9" stroke="#d5c7b4"/>
-  <text x="32" y="168" font-size="10.5" font-weight="700" fill="#4f433b" font-family="-apple-system,sans-serif">VERIFICATION &amp; AGENTS</text>
-  <text x="32" y="186" font-size="11.5" fill="#2c221e" font-family="-apple-system,sans-serif">Exact pass-fail checks</text>
-  <text x="32" y="202" font-size="11.5" fill="#2c221e" font-family="-apple-system,sans-serif">&amp; locked tool badges</text>
+  <rect x="20" y="148" width="190" height="68" rx="6" fill="var(--card)" stroke="var(--line)"/>
+  <text x="32" y="168" font-size="10.5" font-weight="700" fill="var(--mute)" font-family="var(--font-ui)">VERIFICATION &amp; AGENTS</text>
+  <text x="32" y="186" font-size="11.5" fill="var(--ink)" font-family="var(--font-ui)">Exact pass-fail checks</text>
+  <text x="32" y="202" font-size="11.5" fill="var(--ink)" font-family="var(--font-ui)">&amp; locked tool badges</text>
 
-  <rect x="225" y="148" width="190" height="68" rx="6" fill="#fffdf9" stroke="#b85d3b"/>
-  <text x="237" y="168" font-size="10.5" font-weight="700" fill="#4f433b" font-family="-apple-system,sans-serif">VERIFICATION &amp; AGENTS</text>
-  <text x="237" y="186" font-size="11.5" fill="#2c221e" font-family="-apple-system,sans-serif">Multi-agent handoffs &amp;</text>
-  <text x="237" y="202" font-size="11.5" fill="#2c221e" font-family="-apple-system,sans-serif">tamper-proof test specs</text>
+  <rect x="225" y="148" width="190" height="68" rx="6" fill="var(--card)" stroke="var(--rust)"/>
+  <text x="237" y="168" font-size="10.5" font-weight="700" fill="var(--mute)" font-family="var(--font-ui)">VERIFICATION &amp; AGENTS</text>
+  <text x="237" y="186" font-size="11.5" fill="var(--ink)" font-family="var(--font-ui)">Multi-agent handoffs &amp;</text>
+  <text x="237" y="202" font-size="11.5" fill="var(--ink)" font-family="var(--font-ui)">tamper-proof test specs</text>
 
-  <rect x="430" y="148" width="190" height="68" rx="6" fill="#fffdf9" stroke="#d5c7b4"/>
-  <text x="442" y="168" font-size="10.5" font-weight="700" fill="#4f433b" font-family="-apple-system,sans-serif">VERIFICATION &amp; AGENTS</text>
-  <text x="442" y="186" font-size="11.5" fill="#2c221e" font-family="-apple-system,sans-serif">Checked software OS &amp;</text>
-  <text x="442" y="202" font-size="11.5" fill="#2c221e" font-family="-apple-system,sans-serif">signed financial-grade logs</text>
+  <rect x="430" y="148" width="190" height="68" rx="6" fill="var(--card)" stroke="var(--line)"/>
+  <text x="442" y="168" font-size="10.5" font-weight="700" fill="var(--mute)" font-family="var(--font-ui)">VERIFICATION &amp; AGENTS</text>
+  <text x="442" y="186" font-size="11.5" fill="var(--ink)" font-family="var(--font-ui)">Checked software OS &amp;</text>
+  <text x="442" y="202" font-size="11.5" fill="var(--ink)" font-family="var(--font-ui)">signed financial-grade logs</text>
 
-  <rect x="20" y="230" width="190" height="68" rx="6" fill="#fffdf9" stroke="#d5c7b4"/>
-  <text x="32" y="250" font-size="10.5" font-weight="700" fill="#4f433b" font-family="-apple-system,sans-serif">PHYSICAL, SENSING &amp; BIO</text>
-  <text x="32" y="268" font-size="11.5" fill="#2c221e" font-family="-apple-system,sans-serif">Soft-spring robots &amp;</text>
-  <text x="32" y="284" font-size="11.5" fill="#2c221e" font-family="-apple-system,sans-serif">symmetry bio predictors</text>
+  <rect x="20" y="230" width="190" height="68" rx="6" fill="var(--card)" stroke="var(--line)"/>
+  <text x="32" y="250" font-size="10.5" font-weight="700" fill="var(--mute)" font-family="var(--font-ui)">PHYSICAL, SENSING &amp; BIO</text>
+  <text x="32" y="268" font-size="11.5" fill="var(--ink)" font-family="var(--font-ui)">Soft-spring robots &amp;</text>
+  <text x="32" y="284" font-size="11.5" fill="var(--ink)" font-family="var(--font-ui)">symmetry bio predictors</text>
 
-  <rect x="225" y="230" width="190" height="68" rx="6" fill="#fffdf9" stroke="#b85d3b"/>
-  <text x="237" y="250" font-size="10.5" font-weight="700" fill="#4f433b" font-family="-apple-system,sans-serif">PHYSICAL, SENSING &amp; BIO</text>
-  <text x="237" y="268" font-size="11.5" fill="#2c221e" font-family="-apple-system,sans-serif">Rare physical contact &amp;</text>
-  <text x="237" y="284" font-size="11.5" fill="#2c221e" font-family="-apple-system,sans-serif">wet-lab bench throughput</text>
+  <rect x="225" y="230" width="190" height="68" rx="6" fill="var(--card)" stroke="var(--rust)"/>
+  <text x="237" y="250" font-size="10.5" font-weight="700" fill="var(--mute)" font-family="var(--font-ui)">PHYSICAL, SENSING &amp; BIO</text>
+  <text x="237" y="268" font-size="11.5" fill="var(--ink)" font-family="var(--font-ui)">Rare physical contact &amp;</text>
+  <text x="237" y="284" font-size="11.5" fill="var(--ink)" font-family="var(--font-ui)">wet-lab bench throughput</text>
 
-  <rect x="430" y="230" width="190" height="68" rx="6" fill="#fffdf9" stroke="#d5c7b4"/>
-  <text x="442" y="250" font-size="10.5" font-weight="700" fill="#4f433b" font-family="-apple-system,sans-serif">PHYSICAL, SENSING &amp; BIO</text>
-  <text x="442" y="268" font-size="11.5" fill="#2c221e" font-family="-apple-system,sans-serif">Closed-loop labs &amp; field</text>
-  <text x="442" y="284" font-size="11.5" fill="#2c221e" font-family="-apple-system,sans-serif">robots trained on failures</text>
+  <rect x="430" y="230" width="190" height="68" rx="6" fill="var(--card)" stroke="var(--line)"/>
+  <text x="442" y="250" font-size="10.5" font-weight="700" fill="var(--mute)" font-family="var(--font-ui)">PHYSICAL, SENSING &amp; BIO</text>
+  <text x="442" y="268" font-size="11.5" fill="var(--ink)" font-family="var(--font-ui)">Closed-loop labs &amp; field</text>
+  <text x="442" y="284" font-size="11.5" fill="var(--ink)" font-family="var(--font-ui)">robots trained on failures</text>
 </svg>"""
     return figure(svg, n, "Where Frontier AI Is Headed (2026–2031): bottleneck shifts across three layers", "Illustrative")
 
@@ -351,21 +351,21 @@ def moat_matrix_figure(n: int) -> str:
     y_rows = []
     for idx, (name, v1, v2, v3, v4) in enumerate(rows):
         y = 74 + idx * 38
-        bg = "#fffdf9" if idx % 2 == 0 else "#f6efe5"
+        bg = "var(--card)" if idx % 2 == 0 else "var(--paper)"
         dots = []
         for col_i, score in enumerate((v1, v2, v3, v4)):
             cx = 272 + col_i * 96
-            fill = "#b85d3b" if score == 3 else ("#4f433b" if score == 2 else "#d5c7b4")
+            fill = "var(--rust)" if score == 3 else ("var(--mute)" if score == 2 else "var(--line)")
             lbl = "Primary" if score == 3 else ("Support" if score == 2 else "Low")
-            dots.append(f'<rect x="{cx - 34}" y="{y - 12}" width="68" height="22" rx="11" fill="{fill}" fill-opacity="0.18" stroke="{fill}"/><text x="{cx}" y="{y + 3}" text-anchor="middle" font-size="10.5" font-weight="700" fill="#2c221e" font-family="-apple-system,sans-serif">{lbl}</text>')
-        y_rows.append(f'<rect x="16" y="{y - 20}" width="608" height="36" rx="4" fill="{bg}"/><text x="28" y="{y + 4}" font-size="11.5" font-weight="700" fill="#2c221e" font-family="-apple-system,sans-serif">{name}</text>{"".join(dots)}')
-    svg = f"""<svg viewBox="0 0 640 315" role="img" aria-label="6-Category Moat and Patent Defensibility Matrix" xmlns="http://www.w3.org/2000/svg" style="width:100%;height:auto;display:block;border-radius:8px;background:#faf6f0;border:1px solid #d5c7b4;">
-  <text x="28" y="34" font-size="10.5" font-weight="700" fill="#66584f" font-family="-apple-system,sans-serif">STARTUP CATEGORY</text>
-  <text x="272" y="34" text-anchor="middle" font-size="10" font-weight="700" fill="#66584f" font-family="-apple-system,sans-serif">CHECKER</text>
-  <text x="368" y="34" text-anchor="middle" font-size="10" font-weight="700" fill="#66584f" font-family="-apple-system,sans-serif">HARDWARE</text>
-  <text x="464" y="34" text-anchor="middle" font-size="10" font-weight="700" fill="#66584f" font-family="-apple-system,sans-serif">FAIL DATA</text>
-  <text x="560" y="34" text-anchor="middle" font-size="10" font-weight="700" fill="#66584f" font-family="-apple-system,sans-serif">PATENT / IP</text>
-  <line x1="16" y1="46" x2="624" y2="46" stroke="#d5c7b4" stroke-width="1"/>
+            dots.append(f'<rect x="{cx - 34}" y="{y - 12}" width="68" height="22" rx="11" fill="{fill}" fill-opacity="0.18" stroke="{fill}"/><text x="{cx}" y="{y + 3}" text-anchor="middle" font-size="10.5" font-weight="700" fill="var(--ink)" font-family="var(--font-ui)">{lbl}</text>')
+        y_rows.append(f'<rect x="16" y="{y - 20}" width="608" height="36" rx="4" fill="{bg}"/><text x="28" y="{y + 4}" font-size="11.5" font-weight="700" fill="var(--ink)" font-family="var(--font-ui)">{name}</text>{"".join(dots)}')
+    svg = f"""<svg viewBox="0 0 640 315" role="img" aria-label="6-Category Moat and Patent Defensibility Matrix" xmlns="http://www.w3.org/2000/svg" style="width:100%;height:auto;display:block;border-radius:8px;background:var(--card);border:1px solid var(--line);">
+  <text x="28" y="34" font-size="10.5" font-weight="700" fill="var(--quiet)" font-family="var(--font-ui)">STARTUP CATEGORY</text>
+  <text x="272" y="34" text-anchor="middle" font-size="10" font-weight="700" fill="var(--quiet)" font-family="var(--font-ui)">CHECKER</text>
+  <text x="368" y="34" text-anchor="middle" font-size="10" font-weight="700" fill="var(--quiet)" font-family="var(--font-ui)">HARDWARE</text>
+  <text x="464" y="34" text-anchor="middle" font-size="10" font-weight="700" fill="var(--quiet)" font-family="var(--font-ui)">FAIL DATA</text>
+  <text x="560" y="34" text-anchor="middle" font-size="10" font-weight="700" fill="var(--quiet)" font-family="var(--font-ui)">PATENT / IP</text>
+  <line x1="16" y1="46" x2="624" y2="46" stroke="var(--line)" stroke-width="1"/>
   {"".join(y_rows)}
 </svg>"""
     return figure(svg, n, "Defensibility Matrix: which moats protect each startup category from commoditization", "Illustrative")
@@ -383,17 +383,17 @@ def diligence_flow_figure(n: int) -> str:
     nodes = []
     for i, (num, title, desc) in enumerate(steps):
         y = 22 + i * 58
-        accent = "#b85d3b" if i in (0, 3) else "#4f433b"
-        conn = f'<line x1="42" y1="{y + 38}" x2="42" y2="{y + 56}" stroke="#8b7d72" stroke-width="1.5" stroke-dasharray="3 2"/>' if i < 4 else ""
+        accent = "var(--rust)" if i in (0, 3) else "var(--mute)"
+        conn = f'<line x1="42" y1="{y + 38}" x2="42" y2="{y + 56}" stroke="var(--line-strong)" stroke-width="1.5" stroke-dasharray="3 2"/>' if i < 4 else ""
         nodes.append(
             f'<circle cx="42" cy="{y + 20}" r="16" fill="{accent}" fill-opacity="0.14" stroke="{accent}" stroke-width="1.5"/>'
-            f'<text x="42" y="{y + 24}" text-anchor="middle" font-size="12" font-weight="700" fill="{accent}" font-family="-apple-system,sans-serif">{num}</text>'
-            f'<rect x="70" y="{y + 2}" width="546" height="40" rx="6" fill="#fffdf9" stroke="#d5c7b4"/>'
-            f'<text x="84" y="{y + 19}" font-size="11.5" font-weight="700" fill="#2c221e" font-family="-apple-system,sans-serif">{title}</text>'
-            f'<text x="84" y="{y + 34}" font-size="10.5" fill="#5c4e45" font-family="-apple-system,sans-serif">{desc}</text>'
+            f'<text x="42" y="{y + 24}" text-anchor="middle" font-size="12" font-weight="700" fill="{accent}" font-family="var(--font-ui)">{num}</text>'
+            f'<rect x="70" y="{y + 2}" width="546" height="40" rx="6" fill="var(--card)" stroke="var(--line)"/>'
+            f'<text x="84" y="{y + 19}" font-size="11.5" font-weight="700" fill="var(--ink)" font-family="var(--font-ui)">{title}</text>'
+            f'<text x="84" y="{y + 34}" font-size="10.5" fill="var(--mute)" font-family="var(--font-ui)">{desc}</text>'
             f'{conn}'
         )
-    svg = f"""<svg viewBox="0 0 640 320" role="img" aria-label="Five-Step Diligence Check Flowchart" xmlns="http://www.w3.org/2000/svg" style="width:100%;height:auto;display:block;border-radius:8px;background:#faf6f0;border:1px solid #d5c7b4;">
+    svg = f"""<svg viewBox="0 0 640 320" role="img" aria-label="Five-Step Diligence Check Flowchart" xmlns="http://www.w3.org/2000/svg" style="width:100%;height:auto;display:block;border-radius:8px;background:var(--card);border:1px solid var(--line);">
   {"".join(nodes)}
 </svg>"""
     return figure(svg, n, "Five-step check to separate lasting deep-tech products from short-lived wrappers", "Illustrative")
@@ -401,21 +401,21 @@ def diligence_flow_figure(n: int) -> str:
 
 def before_after_figure(n: int) -> str:
     """Handcrafted Old Way vs. Direct Fix split visual card."""
-    svg = """<svg viewBox="0 0 640 250" role="img" aria-label="Old Way vs Direct Fix Comparison" xmlns="http://www.w3.org/2000/svg" style="width:100%;height:auto;display:block;border-radius:8px;background:#faf6f0;border:1px solid #d5c7b4;">
-  <rect x="20" y="20" width="286" height="210" rx="8" fill="#fffdf9" stroke="#8b7d72" stroke-width="1.2"/>
-  <text x="36" y="46" font-size="11" font-weight="700" fill="#66584f" font-family="-apple-system,sans-serif">OLD WAY · FAILS QUIETLY</text>
-  <line x1="36" y1="56" x2="290" y2="56" stroke="#e4d8c8"/>
-  <text x="36" y="84" font-size="12" fill="#4f433b" font-family="-apple-system,sans-serif">✕  Buys bigger models for wire waits</text>
-  <text x="36" y="118" font-size="12" fill="#4f433b" font-family="-apple-system,sans-serif">✕  Trusts loose judges &amp; polite prompts</text>
-  <text x="36" y="152" font-size="12" fill="#4f433b" font-family="-apple-system,sans-serif">✕  Throws away failed lab &amp; field runs</text>
-  <text x="36" y="186" font-size="12" fill="#4f433b" font-family="-apple-system,sans-serif">✕  No file hash, no disproof test</text>
-  <rect x="334" y="20" width="286" height="210" rx="8" fill="#b85d3b" fill-opacity="0.09" stroke="#b85d3b" stroke-width="1.6"/>
-  <text x="350" y="46" font-size="11" font-weight="700" fill="#a64b2a" font-family="-apple-system,sans-serif">DIRECT FIX · CHECKED &amp; SAFE</text>
-  <line x1="350" y1="56" x2="604" y2="56" stroke="#d5c7b4"/>
-  <text x="350" y="84" font-size="12" font-weight="700" fill="#2c221e" font-family="-apple-system,sans-serif">✓  Matches fix to the exact hard limit</text>
-  <text x="350" y="118" font-size="12" font-weight="700" fill="#2c221e" font-family="-apple-system,sans-serif">✓  Uses pass-fail tests &amp; hard tool locks</text>
-  <text x="350" y="152" font-size="12" font-weight="700" fill="#2c221e" font-family="-apple-system,sans-serif">✓  Logs both passes and failures</text>
-  <text x="350" y="186" font-size="12" font-weight="700" fill="#2c221e" font-family="-apple-system,sans-serif">✓  Source-pinned &amp; human reviewed</text>
+    svg = """<svg viewBox="0 0 640 250" role="img" aria-label="Old Way vs Direct Fix Comparison" xmlns="http://www.w3.org/2000/svg" style="width:100%;height:auto;display:block;border-radius:8px;background:var(--card);border:1px solid var(--line);">
+  <rect x="20" y="20" width="286" height="210" rx="8" fill="var(--card)" stroke="var(--line-strong)" stroke-width="1.2"/>
+  <text x="36" y="46" font-size="11" font-weight="700" fill="var(--quiet)" font-family="var(--font-ui)">OLD WAY · FAILS QUIETLY</text>
+  <line x1="36" y1="56" x2="290" y2="56" stroke="var(--line)"/>
+  <text x="36" y="84" font-size="12" fill="var(--mute)" font-family="var(--font-ui)">✕  Buys bigger models for wire waits</text>
+  <text x="36" y="118" font-size="12" fill="var(--mute)" font-family="var(--font-ui)">✕  Trusts loose judges &amp; polite prompts</text>
+  <text x="36" y="152" font-size="12" fill="var(--mute)" font-family="var(--font-ui)">✕  Throws away failed lab &amp; field runs</text>
+  <text x="36" y="186" font-size="12" fill="var(--mute)" font-family="var(--font-ui)">✕  No file hash, no disproof test</text>
+  <rect x="334" y="20" width="286" height="210" rx="8" fill="var(--rust)" fill-opacity="0.09" stroke="var(--rust)" stroke-width="1.6"/>
+  <text x="350" y="46" font-size="11" font-weight="700" fill="var(--rust)" font-family="var(--font-ui)">DIRECT FIX · CHECKED &amp; SAFE</text>
+  <line x1="350" y1="56" x2="604" y2="56" stroke="var(--line)"/>
+  <text x="350" y="84" font-size="12" font-weight="700" fill="var(--ink)" font-family="var(--font-ui)">✓  Matches fix to the exact hard limit</text>
+  <text x="350" y="118" font-size="12" font-weight="700" fill="var(--ink)" font-family="var(--font-ui)">✓  Uses pass-fail tests &amp; hard tool locks</text>
+  <text x="350" y="152" font-size="12" font-weight="700" fill="var(--ink)" font-family="var(--font-ui)">✓  Logs both passes and failures</text>
+  <text x="350" y="186" font-size="12" font-weight="700" fill="var(--ink)" font-family="var(--font-ui)">✓  Source-pinned &amp; human reviewed</text>
 </svg>"""
     return figure(svg, n, "Why direct physical and logical fixes outlast blind model scaling", "Illustrative")
 

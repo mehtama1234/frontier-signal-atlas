@@ -107,21 +107,21 @@
     <ul class="dv-points"><li>Where the rule stops: control that is too soft cannot hold precise positions against heavy outside loads.</li><li>A lookahead that is too short can miss traps that need a detour of several steps.</li><li>Limit behind this boundary: late feedback.</li><li>Linked stress tests: 4 benchmarks recorded in this repo (Measured).</li></ul>
     
   </div>
-  <div class="dv-slide__fig"><figure class="hk-figure dv-fig"><svg viewBox="0 0 640 250" role="img" aria-label="Old Way vs Direct Fix Comparison" xmlns="http://www.w3.org/2000/svg" style="width:100%;height:auto;display:block;border-radius:8px;background:#faf6f0;border:1px solid #d5c7b4;">
-  <rect x="20" y="20" width="286" height="210" rx="8" fill="#fffdf9" stroke="#8b7d72" stroke-width="1.2"/>
-  <text x="36" y="46" font-size="11" font-weight="700" fill="#66584f" font-family="-apple-system,sans-serif">OLD WAY · FAILS QUIETLY</text>
-  <line x1="36" y1="56" x2="290" y2="56" stroke="#e4d8c8"/>
-  <text x="36" y="84" font-size="12" fill="#4f433b" font-family="-apple-system,sans-serif">✕  Buys bigger models for wire waits</text>
-  <text x="36" y="118" font-size="12" fill="#4f433b" font-family="-apple-system,sans-serif">✕  Trusts loose judges &amp; polite prompts</text>
-  <text x="36" y="152" font-size="12" fill="#4f433b" font-family="-apple-system,sans-serif">✕  Throws away failed lab &amp; field runs</text>
-  <text x="36" y="186" font-size="12" fill="#4f433b" font-family="-apple-system,sans-serif">✕  No file hash, no disproof test</text>
-  <rect x="334" y="20" width="286" height="210" rx="8" fill="#b85d3b" fill-opacity="0.09" stroke="#b85d3b" stroke-width="1.6"/>
-  <text x="350" y="46" font-size="11" font-weight="700" fill="#a64b2a" font-family="-apple-system,sans-serif">DIRECT FIX · CHECKED &amp; SAFE</text>
-  <line x1="350" y1="56" x2="604" y2="56" stroke="#d5c7b4"/>
-  <text x="350" y="84" font-size="12" font-weight="700" fill="#2c221e" font-family="-apple-system,sans-serif">✓  Matches fix to the exact hard limit</text>
-  <text x="350" y="118" font-size="12" font-weight="700" fill="#2c221e" font-family="-apple-system,sans-serif">✓  Uses pass-fail tests &amp; hard tool locks</text>
-  <text x="350" y="152" font-size="12" font-weight="700" fill="#2c221e" font-family="-apple-system,sans-serif">✓  Logs both passes and failures</text>
-  <text x="350" y="186" font-size="12" font-weight="700" fill="#2c221e" font-family="-apple-system,sans-serif">✓  Source-pinned &amp; human reviewed</text>
+  <div class="dv-slide__fig"><figure class="hk-figure dv-fig"><svg viewBox="0 0 640 250" role="img" aria-label="Old Way vs Direct Fix Comparison" xmlns="http://www.w3.org/2000/svg" style="width:100%;height:auto;display:block;border-radius:8px;background:var(--card);border:1px solid var(--line);">
+  <rect x="20" y="20" width="286" height="210" rx="8" fill="var(--card)" stroke="var(--line-strong)" stroke-width="1.2"/>
+  <text x="36" y="46" font-size="11" font-weight="700" fill="var(--quiet)" font-family="var(--font-ui)">OLD WAY · FAILS QUIETLY</text>
+  <line x1="36" y1="56" x2="290" y2="56" stroke="var(--line)"/>
+  <text x="36" y="84" font-size="12" fill="var(--mute)" font-family="var(--font-ui)">✕  Buys bigger models for wire waits</text>
+  <text x="36" y="118" font-size="12" fill="var(--mute)" font-family="var(--font-ui)">✕  Trusts loose judges &amp; polite prompts</text>
+  <text x="36" y="152" font-size="12" fill="var(--mute)" font-family="var(--font-ui)">✕  Throws away failed lab &amp; field runs</text>
+  <text x="36" y="186" font-size="12" fill="var(--mute)" font-family="var(--font-ui)">✕  No file hash, no disproof test</text>
+  <rect x="334" y="20" width="286" height="210" rx="8" fill="var(--rust)" fill-opacity="0.09" stroke="var(--rust)" stroke-width="1.6"/>
+  <text x="350" y="46" font-size="11" font-weight="700" fill="var(--rust)" font-family="var(--font-ui)">DIRECT FIX · CHECKED &amp; SAFE</text>
+  <line x1="350" y1="56" x2="604" y2="56" stroke="var(--line)"/>
+  <text x="350" y="84" font-size="12" font-weight="700" fill="var(--ink)" font-family="var(--font-ui)">✓  Matches fix to the exact hard limit</text>
+  <text x="350" y="118" font-size="12" font-weight="700" fill="var(--ink)" font-family="var(--font-ui)">✓  Uses pass-fail tests &amp; hard tool locks</text>
+  <text x="350" y="152" font-size="12" font-weight="700" fill="var(--ink)" font-family="var(--font-ui)">✓  Logs both passes and failures</text>
+  <text x="350" y="186" font-size="12" font-weight="700" fill="var(--ink)" font-family="var(--font-ui)">✓  Source-pinned &amp; human reviewed</text>
 </svg><figcaption class="hk-figplate"><b class="hk-figplate__n">FIG. 6</b><span class="hk-figplate__t">Why direct physical and logical fixes outlast blind model scaling</span><span class="hk-pill hk-label" data-hk-label>Illustrative</span></figcaption></figure></div>
   <details class="dv-notes"><summary>Speaker notes</summary><p>Softness and short plans each have a price. An arm that is too soft sags under a heavy load and loses precision. A short plan cannot see a trap that only a longer detour avoids. Teams must set both to fit the task.</p></details>
 </section><section class="dv-slide dv-slide--bounds" id="s9" aria-labelledby="s9-h" data-slide>
