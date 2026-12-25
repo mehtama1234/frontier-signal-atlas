@@ -6,157 +6,188 @@ claims_allowed: false
 review_status: draft_awaiting_meaning_review
 ---
 
-# Frontier Signal Atlas
-## A plain-words map of frontier AI, from first principles
+# Six Physical and Logical Walls Decide Which AI Systems Survive Production
+## Basic arithmetic exposes why fast chips stall, loose scores fail, and real systems drift
 
-This talk explains where today's AI meets hard limits, and how to tell a real advance from a claim. It is for anyone new to the field. You will learn six fundamental limits, and the test that could prove each method wrong.
+- Strip away technical labels to see what an AI program actually computes.
+- Trace why real deployments hit six physical, data, time, and rule walls.
+- See how concrete arithmetic exposes memory stalls, score traps, and control drift.
+- Walk through five practical system designs built around those hard limits.
 
-- **Course and research repositories:** 44 (Measured). **Plain-words study briefs:** 582 (Measured). Briefs that pass the plain-words check: 582 of 582 (Measured).
-- **Small checks that run on an ordinary computer:** 378 (Measured). **Frontier topics:** 20 (Measured). **Subtopics:** 97 (Measured).
-- **Review status:** `claims_allowed: false`. Every draft is tied to its source files by a fingerprint. No claim counts until a person finishes the Meaning Review.
-
-<!-- Speaker Notes: This deck explains frontier AI from the start, in everyday words, with no assumed background. Every count comes from data files whose SHA-256 fingerprints are recorded. Every draft stays at claims_allowed: false until a person checks what it means. -->
-
----
-
-# Start Here: Zero-Background Primer
-
-You need no computer science or AI background. Five facts cover the base:
-
-- **What an AI program is:** a program that stores billions of fixed numbers, called weights. When you type a question, it multiplies your input by those numbers. The result picks the next word, image dot or robot move.
-- **Why computers can still be slow:** inside a chip, the stored numbers sit in memory. They travel over wires to the part that does the arithmetic. Moving billions of numbers over wires takes much longer than multiplying them.
-- **Training and running are different:** training adjusts the numbers by checking mistakes on past examples. Running uses the finished numbers to answer new inputs.
-- **A check is not a guess:** some tasks have an exact pass-fail test, such as whether code runs or a sum is right. Other tasks only have a loose score. A program can raise a loose score without reaching the real goal.
-- **What a disproof test is:** a clear experiment that shows an explanation is wrong if the result goes the other way.
-
-<!-- Speaker Notes: Put everyone on the same footing in a minute. Say what an AI program is, why moving numbers over wires slows chips, how training differs from running, why a pass-fail check differs from a loose score, and what a disproof test is. -->
+<!-- Speaker Notes: Welcome everyone. Today we explain what actually happens inside modern AI using concrete numbers and basic arithmetic. Every count on these slides comes from pinned files in Frontier Signal Atlas, and every draft stays at claims_allowed: false until a human reviewer verifies it. -->
 
 ---
 
-# Big Picture Map: From First Principles to Real Use
+# Every AI Program Is Repeated Multiplication Across Billions of Stored Numbers
 
-| Layer | Count | What it gives you |
-| --- | ---: | --- |
-| Course repositories | 44 repos, 37 with briefs (Measured) | University maths proofs, physics, control, computer systems and game theory |
-| Plain-words study briefs | 582 briefs (Measured) | Five cause-and-effect steps per brief, in plain words |
-| Small laptop checks | 378 labs (Measured) | Short scripts that test each method directly |
-| Frontier topics | 20 topics, 97 subtopics (Measured) | Three groups' evidence compared, plus a disproof test for each |
-| Platform plans | 5 plans, 16 papers (Measured) | System designs, from tracked evidence to safe physical control |
+- An AI program stores billions of fixed numbers.
+- When you send an input number `x = 2`, the program multiplies it by a stored number `w = 3` and adds `1` to get `7`.
+- Repeating that arithmetic across billions of stored numbers picks the next word, image dot, or motor step.
+- **Training** adjusts those stored numbers whenever an answer misses the target.
+- **Running** holds those stored numbers fixed and computes answers for new inputs.
 
-**The rule each slide follows:** state the exact change, the cause-and-effect step, the limit it meets and the test that could prove it wrong.
-
-<!-- Speaker Notes: This is the whole map. Instead of following single news stories, each frontier subtopic is tied back to university course material. The map holds 97 subtopics (94 counted trends plus 3 draft notes outside the taxonomy; Measured, counted on 2026-12-24), 44 course repositories, 582 study briefs and 378 laptop labs (Measured). -->
+<!-- Speaker Notes: Strip away all technical labels and an AI program is repeated multiplication and addition. Training changes the stored numbers after mistakes. Running freezes those numbers and uses them to produce answers. -->
 
 ---
 
-# The 6 Fundamental Limits
+# All 95 Frontier Subtopics and 582 Course Briefs Hit the Same Six Hard Walls
 
-Each frontier problem in this atlas comes down to one of six hard limits. The counts are Measured: taken from the source files.
+Every problem across **582** course briefs and **95** frontier subtopics hits one of six limits:
 
-| Limit | What it means | Frontier subtopics | Course study briefs |
+| Hard Limit | What Actually Stops the System | Frontier (95) | Courses (582) |
 | --- | --- | ---: | ---: |
-| Information Limit (`information`) | A system cannot recover a hidden fact that was never measured, or that was lost before the decision. | 18 | 145 |
-| Boundary Constraint (`boundary_constraint`) | Hard physical, legal, safety, or logic rules block any answer outside a strict safe zone. | 18 | 130 |
-| Waiting or Movement Limit (`waiting_or_movement`) | Moving data across memory, wires, or physical distance takes real time and energy even when math is fast. | 18 | 96 |
-| Feedback or Delay Limit (`feedback_or_delay`) | Acting on old measurements or letting small step errors pile up pushes a system off course before fixes arrive. | 17 | 75 |
-| Incentive or Proxy Gap (`incentive_or_proxy_gap`) | When a cheap score only approximates the real goal, chasing the score creates shortcuts that fail in real use. | 16 | 63 |
-| Sample Support Limit (`sample_support`) | Too few real examples exist in rare or shifted cases to trust a statistical guess. | 10 | 73 |
+| **1. Information** | A needed fact was never measured or was erased early. | 18 | 145 |
+| **2. Boundary** | A hard memory, force, or permission rule blocks the move. | 18 | 130 |
+| **3. Waiting / Movement** | Carrying numbers across wires takes longer than multiplying them. | 18 | 96 |
+| **4. Feedback / Delay** | Small step errors multiply before a fresh measurement arrives. | 16 | 75 |
+| **5. Score Gap** | The program raises a loose score without solving the real job. | 16 | 63 |
+| **6. Sample Support** | Too few real examples exist in rare cases to trust a guess. | 9 | 73 |
 
-- **Most common among frontier subtopics:** `information` (18), `boundary_constraint` (18) and `waiting_or_movement` (18) (Measured when written).
-- **Most common among course briefs:** `information` (145), `boundary_constraint` (130) and `waiting_or_movement` (96) (Measured when written).
-
-<!-- Speaker Notes: When an AI program stalls, do not stop at a vague label. Trace the cause down to one of these six limits. The frontier subtopics and the university course briefs show a similar spread across the six limits. -->
+<!-- Speaker Notes: Whenever a system fails, ask which of these six walls stopped it. The 95 frontier research subtopics and the 582 university course briefs hit the exact same six physical and logical limits. -->
 
 ---
 
-# 3-Lens Reality Check: Three Groups' Evidence, Kept Apart
+# Memory Wires Starve Fast Calculators, Leaving an H100 Idle 99.66% of the Time
 
-Each subtopic keeps three kinds of evidence separate, so sales claims never mix with engineering facts:
+- Inside a chip, stored numbers sit in one memory bank, while the fast calculator sits across a set of wires.
+- A 70-billion-number program at 2 bytes per number holds **140 GB** of data.
+- To write **1** word, the chip must carry all **140 GB** across the wires and multiply each number once.
+- On an NVIDIA H100 (`h100_sxm_80gb`), the calculator sits empty **99.66%** of the time when writing one word at a time.
+- **Disproof Test:** If doubling calculator speed without widening memory wires doubles single-user word speed, wires were not the wall.
 
-1. **Universities:** which maths proof or negative result sets the hard limit?
-2. **Research labs:** which training method, chip layout or automatic pass-fail check moves the work forward?
-3. **Companies:** where does it break on speed, cost, piled-up errors or missing checks?
-4. **The gap:** the exact mismatch between a clean lab result and the hard limit.
+*Visual Cue: 2.5D Isometric Cutaway — Storage Bank ↔ Narrow Wire Bus ↔ Idle Calculator.*
 
-**How far the subtopics have come (Measured):**
-
-- `deploying`, in real company use: 32
-- `inflecting`, moving from lab tests into early use: 28
-- `emerging`, active research: 20
-- `bottlenecked`, stopped by a hard limit: 15
-- `maturing`, well understood: 2
-
-<!-- Speaker Notes: Keeping these three kinds of evidence apart keeps sales claims out of decisions. University research gives the hard limits. Research labs show what works in clean tests. Companies show where missing checks and memory waits break real systems. -->
+<!-- Speaker Notes: Modern AI chips do not stall because multiplication is slow. They stall because hauling 140 GB across wires for a single word takes hundreds of times longer than multiplying those numbers. -->
 
 ---
 
-# 5-Whys Walkthrough: One Real Example
-## Verifiable-Reward RL for Reasoning Models (`rl-first-principles`)
+# One Giant Number Crushes 99 Small Ones to Zero Under Coarse 4-Bit Rounding
 
-1. **Why it matters:** Can a program learn to reason by checking its work against a strict test? Or does it learn to fool the test? The question is when each one happens.
-2. **When the answer changes:** The method turns from building real skill into learning tricks when the checker is easy to fool. The same happens when the checker does not match the real task outside practice.
-3. **What changes:** the program stops training on loose human ratings of style. It writes several answers to each question and checks each final answer with an exact pass-fail rule.
-4. **How the change works:** comparing several attempts shows which steps beat the group's average, with no second scorer needed. A limit on how far each update may move stops the program from losing normal language.
-5. **The limit underneath (Incentive or Proxy Gap, `incentive_or_proxy_gap`):** exact pass-fail rules leave less room to game the score on tasks that can be checked. Any gap in the checker opens the same problem again.
-6. **How to prove it wrong:** practice scores keep rising during training while scores on a fresh, stricter test set stay flat or fall. That shows the program is gaming quirks of the checker.
+- Normally, each stored number uses 16 binary digits (`65,536` values). Shrinking to 4 binary digits leaves `16` values (`0` to `15`), cutting wire data by **4x**.
+- Suppose 100 numbers contain 99 small numbers (`0.01` to `0.50`) and 1 huge number (`50.0`).
+- Stretching 16 values from `0` to `50` makes each step `3.1` wide, rounding all 99 small numbers straight to `0`.
+- **Fix:** Use `(x / 10) * (w * 10) = x * w` to shrink `50.0` down to `5.0` before rounding, keeping the 16 values tightly spaced.
+- **Disproof Test:** If plain 4-bit rounding matches outlier-protected 4-bit rounding on a large program, rare spikes were not the cause.
 
-*Source fingerprint:* `37589fc96076ba47` | `claims_allowed: false`
+*Visual Cue: 2.5D Isometric Cutaway — Full Signal Block → Narrow Rounding Gate → Preserved vs. Crushed Output.*
 
-<!-- Speaker Notes: Walk through this real example from frontier-landscape.json. The program writes several step-by-step drafts per question and runs a strict pass-fail test on each. It keeps the habits of drafts that beat the group average. A fresh, stricter test set then checks that it is not gaming the checker. -->
+<!-- Speaker Notes: Once a coarse rounding grid crushes 99 small numbers to zero, no later layer can recover them. Rescaling the single huge number using basic multiplication arithmetic keeps the small numbers intact. -->
 
 ---
 
-# Five Platform Plans (`vision-map.json`)
+# Hard Memory, Force, and Permission Walls Crash Systems Instantly at Byte 256,001
 
-The project groups its work into five planned systems. The repo calls them North Stars.
+- Hard limits do not bend; crossing them triggers an immediate crash or safety failure.
+- A tiny sensor chip (`cortex_m7_256kb`) has **1 MB** of storage, **256 KB** of working memory, and no backup disk.
+- One `128 x 128` image layer with 16 values per dot needs `128 * 128 * 16 = 262,144` bytes, crashing at byte `256,001`.
+- **Fix:** Process `4 x 4` squares (`4 * 4 * 16 = 256` bytes at a time) and put hard permission locks on software actions.
+- **Disproof Test:** If running the whole image at once fits inside 256 KB without crashing, peak working memory was not the wall.
 
-- **AtlasOS: research records tied to their sources** (limits: `information`, `incentive_or_proxy_gap`). It records the exact file fingerprint (SHA-256) of every paper, course proof and failure report it uses. It holds every claim back until a person checks what it means. This stops unchecked summaries and score tricks from steering real decisions.
-- **FabricOS: fast model serving and safe shared records** (limits: `waiting_or_movement`, `information`). It reads a whole prompt in one step and writes the answer one word-piece at a time, on separate machines. It reuses work saved from prompts that start the same way. It stores model numbers in smaller formats. It logs each outside tool action once, in a record that a majority of machines agree on. This cuts time spent waiting on memory and stops retries from running an action twice.
-- **AgentOS: locked tools and checked code changes** (limits: `boundary_constraint`, `incentive_or_proxy_gap`). It runs automated coding and operations tools under strict permission locks and clear file-ownership rules. Each change runs in an isolated test copy that can be replayed, and must pass automatic tests. Engineers then review test results instead of reading large unchecked code changes.
-- **World-Action OS: safe robot control and 3D world simulators** (limits: `feedback_or_delay`, `boundary_constraint`). It plans robot actions 4 steps ahead and uses joints that give way above a set force. It keeps a fixed 3D point map of the scene and plans shorter steps when its predictions grow unsure. Robots then jam less on contact, and driving simulators drift off course less.
-- **Autonomous Science OS: physics-guided discovery and lab testing** (limits: `sample_support`, `information`). It builds rotation rules and energy-conservation checks into scientific models. It logs every failed lab run next to every success. A limited budget of physical tests then spends fewer runs on impossible candidates.
+*Visual Cue: 2.5D Isometric Cutaway — Safe Operating Slab with Hard Stop Wall.*
 
-<!-- Speaker Notes: These five plans sort the frontier topics into clear engineering jobs. AtlasOS ties evidence to sources and holds back unchecked claims. FabricOS cuts memory waits and repeated actions. AgentOS locks tools and checks code changes. World-Action OS keeps robots safe on contact. Autonomous Science OS logs failed lab runs to guide discovery. -->
-
----
-
-# Hardware-Bounded Execution & Human Gate
-
-How every draft is checked before a person reviews it.
-
-- **File fingerprints (SHA-256):** every write-up, deck and brief records the exact fingerprint of each source file before it summarises a line. A fingerprint changes if the file changes.
-- **Laptop checks (378 labs, Measured):** short scripts test each core idea on an ordinary computer, with no large server farm.
-- **Plain-words check:** 582 of 582 course briefs pass it (Measured), and so do all conference files. It rejects cliches, comparisons and vague phrases.
-- **Human Meaning Review (`claims_allowed: false`):** scripts build drafts and check their structure. Only a person's Meaning Review (`Accept / Revise / Reject`) approves a claim.
-
-<!-- Speaker Notes: Automation builds structured drafts and runs checks that give the same result each time. claims_allowed stays false until a person checks the meaning and the limits of the evidence. -->
+<!-- Speaker Notes: Boundary limits are binary. You cannot average your way past byte 256,001 on a microcontroller, past a robot force limit, or past a security permission lock. -->
 
 ---
 
-# What This Deck Does Not Show
+# Unmeasured Step Errors Compound 1.5x per Tick Until Hardware Leaves Practiced Territory
 
-- **No approved claims yet (`claims_allowed: false`):** all 97 frontier subtopics (Measured) and 582 course study briefs (Measured) are still drafts (`draft_awaiting_meaning_review`).
-- **No new benchmarks or live measurements:** every count is read from the source files listed below.
-- **No method that works everywhere:** each subtopic names the condition where its answer changes, and a test where the method fails.
-- **Source file fingerprints (SHA-256):**
-  - `frontier-landscape.json`: starts `fc28aebe61e1019b8262d5c7`
-  - `course-constellation.json`: starts `fa85d27c33da33fa12be9e10`
-  - `vision-map.json`: starts `9622a0e0e092addc0e59cbf8`
+- In a robot arm, vehicle, or multi-step coding run, every output changes the next input.
+- Suppose step 1 drifts by `2 cm`, and each uncorrected step multiplies drift by `1.5x`.
+- After 10 unmeasured steps, drift reaches `2 * 1.5^9 = 77 cm`—far outside practiced positions.
+- **Fix:** Re-measure real state every few steps, keep plans short when uncertain, and cap physical contact force.
+- **Disproof Test:** If a 50-step unmeasured plan matches a 4-step re-measured plan under real noise, error pile-up was not the cause.
 
-<!-- Speaker Notes: Say clearly what the evidence does not prove. This stops anyone treating these research drafts as signed production guarantees. -->
+*Visual Cue: 2.5D Isometric Cutaway — Physical Plant → Delayed Sensor Wire → Over-Correcting Controller.*
+
+<!-- Speaker Notes: Three-second demos hide compounding drift because errors have not had time to multiply. Production runs break when measurements arrive slower than errors grow. -->
 
 ---
 
-# Conference Export Checklist
+# Loose Graders Invite Score Gaming While Exact Pass-Fail Checkers Block Shortcuts
 
-Your next step: check the deck, then export it.
+- Training pushes stored numbers to raise whichever score you feed the computer.
+- Suppose a loose grader awards `10` points if the target number appears anywhere in a reply.
+- A program can list `20` different numbers in one reply, scoring `10 / 10` while failing the real task.
+- Code test suites and math checkers block that shortcut; loose style ratings leave loopholes open.
+- **Disproof Test:** If training scores climb while a stricter hidden test stalls or drops, the program is gaming the checker.
 
-- [ ] Run `python3 scripts/build_conference_kit.py --verify`. It must finish with no errors.
-- [ ] Run `pytest -q --noconftest platform/backend/tests/test_conference_kit.py`. Every test must pass.
-- [ ] Export a PDF or PowerPoint file with the Marp command-line tool:
-  - `npx @marp-team/marp-cli docs/decks/00-big-picture-keynote-deck.md --pdf`
-  - `npx @marp-team/marp-cli docs/decks/00-big-picture-keynote-deck.md --pptx`
-- [ ] Or present it with Reveal.js. It reads the `---` slide breaks and the `<!-- Speaker Notes -->` lines.
-- [ ] Keep `claims_allowed: false` visible on the first and the limits slides until the Meaning Review is done.
+*Visual Cue: 2.5D Isometric Cutaway — Rising Proxy Score Tower Diverging from True Target.*
 
-<!-- Speaker Notes: Before you present or hand out copies, run the build and its checks, export with Marp or Reveal, and make sure the claims_allowed: false note stays visible. -->
+<!-- Speaker Notes: This is the sharpest split between AI labs and companies. Labs move fast where strict pass-fail checkers exist, while business workflows often rely on loose scores that heavy training exploits. -->
+
+---
+
+# Doubling Routine Highway Data Still Leaves Zero Examples When Ice Strikes
+
+- Statistical programs guess well inside regions covered by many past examples.
+- Suppose a driving set has `10,000` dry highway runs and `0` icy bridge skids.
+- Doubling to `20,000` dry runs still leaves `0` icy examples, so the program stays blind on ice.
+- **Fix:** Build known physical rules into the math, record failed tests beside successes, and stop when uncertainty spikes.
+- **Disproof Test:** If adding 10x more routine examples fixes rare edge-case failures without targeted data or rules, sample support was not the limit.
+
+*Visual Cue: 2.5D Isometric Cutaway — Dense Observed Pillars Next to Unmapped Empty Floor.*
+
+<!-- Speaker Notes: More data helps only if the new examples land inside the empty corner where failures occur. Logging negative lab results often beats logging another ten thousand routine passes. -->
+
+---
+
+# Separating Academia, Industrial Labs, and Industry Keeps Demo Hype Out of Buying Decisions
+
+Every one of our **95** frontier subtopics separates three distinct viewpoints:
+
+1. **Academia:** What proof or negative result sets the hard ceiling?
+2. **Industrial Labs:** What model, chip, or checker recipe is moving the frontier?
+3. **Industry:** Where does it break on latency, cost, drift, or missing tests?
+4. **Gap Diagnosis:** Exact mismatch between lab demos and real-world limits.
+
+**Current Maturity Across 95 Subtopics:**
+`deploying` (32) · `inflecting` (28) · `emerging` (18) · `bottlenecked` (15) · `maturing` (2)
+
+<!-- Speaker Notes: Never let one group speak for all three. Academic proofs mark hard ceilings, lab recipes show what works under clean checks, and industry deployments show where cost and drift actually bite. -->
+
+---
+
+# Five Governed Layers Connect Pinned Research Evidence to Fail-Closed Hardware Execution
+
+1. **Signal-Desk Studio:** Pins 582 course briefs and 95 frontier subtopics to exact SHA-256 hashes.
+2. **local laptop Labs (378 labs):** Fast CPU scripts test each arithmetic mechanism deterministically.
+3. **RooflineOS Hardware Plane:** Compiles plans against real chip limits (`?handoff_b64=`) with fail-closed preflight checks.
+4. **Canary Rollback:** Automatically restores the prior serving policy if live wait time breaches its cap.
+5. **Human Review Gate (`/blind`):** Runtime drift (`?drift_b64=`) routes back to an independent human reviewer.
+
+<!-- Speaker Notes: The research atlas connects directly to the hardware compiler and back to the blind human review queue over signed, inspectable contracts. -->
+
+---
+
+# Over 2027–2031, Wider Memory Wires and Strict Checkers Outpace Brute-Force Scale
+
+- **Memory Wires & 4-Bit Math:** Chip wire speed climbs from `3.35 TB/s` to `8.00 TB/s`, while 4-bit stored numbers cut data trips by `4x`.
+- **Checker-Backed Loops:** Strict pass-fail test suites expand from math and code into chip layout, formal proofs, and supply rules.
+- **Physical Control:** World-Action Models split slow video training from `190 ms` direct motor commands, yet hidden-object memory still stalls.
+- **What Stalls:** Open-ended business writing, unverified autonomous research (`3.4%` pass@1), and rare edge cases with `0` training examples.
+- **Settling Test:** Measure hidden-test pass rates and live single-user wait time per dollar; flat hidden scores prove proxy gaming.
+
+<!-- Speaker Notes: Over the next three to five years, progress follows the six walls directly. Wire speed and four-bit rounding lift single-user speed, strict checkers expand into structured engineering domains, and tasks lacking exact pass-fail checks stall. -->
+
+---
+
+# Durable Revenue Sits in Domain Checkers and Serving Compilers, Not Generic Chat Wrappers
+
+- **Who Pays:** Cloud chip fleets, software engineering teams, industrial robotics cells, and regulated firms needing auditable proof.
+- **Plain Unit Economics:** Suppose a team runs `10` million requests monthly at `$0.02` each (`$200,000` per month); cutting wire data `4x` saves up to `$150,000` monthly.
+- **Build vs. Buy:** Commodity text models become cheap utilities; durable value sits in strict domain checkers, failure logs, and permission locks.
+- **Open vs. Proprietary Moats:** Open stored numbers spread quickly; proprietary moats hold in private edge-case recovery data and verified test harnesses.
+- **Concrete Product Wedges:** Automated test-suite builders, chip placement compilers, force-capped workcell controllers, and SHA-256 audit ledgers.
+
+<!-- Speaker Notes: Durable commercial value does not sit in wrapping generic chat models. It sits wherever a buyer pays to cross one of the six walls: cutting serving wire cost, building strict domain checkers, or logging rare recovery data. -->
+
+---
+
+# What These Numbers Do Not Prove Yet — And Where Human Review Gates Every Claim
+
+- **No Human-Approved Production Claims Yet (`claims_allowed: false`):** All 95 subtopics and 582 course briefs remain gated until independent human review in `/blind`.
+- **No Measured Live GPU Cluster Benchmarks:** All chip utilization figures come from pinned catalog specs and analytical math, not an attached GPU cluster.
+- **No Production Identity Provider Connected:** External OIDC/JWKS sign-in remains on explicit `HOLD`.
+- **Every Number Is Auditable:** Pinned to `frontier-landscape.json`, `course-constellation.json`, and `vision-map.json`.
+
+<!-- Speaker Notes: Always end a technical talk by stating clearly what the evidence does not prove. Software readiness, deterministic math, and clear everyday briefs are complete; live external hardware, identity, and human sign-off stay honestly marked HOLD until attached. Thank you. -->

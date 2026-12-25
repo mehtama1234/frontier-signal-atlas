@@ -6,138 +6,111 @@ claims_allowed: false
 review_status: draft_awaiting_meaning_review
 ---
 
-# Scientific Discovery & Structure Recovery
-## A plain-words slide deck on one frontier topic (`scientific_discovery_and_structure_recovery`)
+# Short Physical Laws, Paired-Path Checks, and Surface Totals Beat Unreadable Curve Fitting
+## Explicit term cutoffs, two-path gap drift, and locked integer sums expose structure noise hides
 
-This deck explains how computer programs recover exact laws and hidden structure from scientific measurements. It is for anyone who wants to judge such a claimed discovery, with or without a math background. You will learn what each method finds, when it fails, and which test would show that it fails.
+- How sparse term selection pulls clean physical equations out of noisy sensor readings.
+- Why paired-path geometry stops models from breaking when measuring frames rotate or accelerate.
+- How global shape totals verify structure that local checks miss.
+- Where exact structure recovery beats unreadable curve fitting in science and engineering.
 
-- **Subtopics in this deck:** 3 (Measured: counted in the source file).
-- **The fundamental limit under each subtopic (Measured):**
-  - Information Limit (`information`): 2
-  - Boundary Constraint (`boundary_constraint`): 1
-- **How far each subtopic has come (Measured):**
-  - `deploying`, in use in real company systems: 1
-  - `emerging`, an active research area with open failures: 1
-  - `inflecting`, moving from lab tests into early real use: 1
-- **Review status:** Draft. `claims_allowed: false` means no claim here is approved yet. A person must finish the Meaning Review first (`review_status: draft_awaiting_meaning_review`).
-- **Source file:** `platform/frontend/src/data/frontier-landscape.json`. Its SHA-256 fingerprint starts `fc28aebe61e1019b`.
-
-<!-- Speaker Notes: This deck covers Scientific Discovery & Structure Recovery. It holds 3 subtopics (Measured). They draw on 3 course repositories (Measured). No claim is approved yet: claims_allowed: false stays on until a person finishes the Meaning Review. -->
+<!-- Speaker Notes: Welcome to Topic 6 on scientific discovery and structure recovery. Instead of settling for unreadable tables of millions of numbers, these three methods recover short physical formulas, true surface bending, and exact global counts. Every slide is pinned to a real source hash and stays at claims_allowed: false until human review. -->
 
 ---
 
-# Plain-Language Big Picture: Scientific Discovery & Structure Recovery
+# Millions of Stored Numbers Hide Physical Laws That Three Structural Checks Expose Directly
 
-### Plain-English Topic Primer (Zero Background Needed)
+- Sensors record streams of numbers from motion, wind, or gravity.
+- A large prediction program can guess the next reading using millions of stored numbers without showing the rule.
+- Science needs short formulas that still hold when you change your measuring grid or bend a surface.
+- Three concrete questions drive this field:
+  1. Which 2 or 3 terms out of 20 actually control how a measured number changes?
+  2. How do you detect true bending using 2 neighboring paths instead of 1?
+  3. Which integer totals stay locked (2 on a sphere, 0 on a ring) under any smooth local change?
 
-Scientists want more than a guess from a program whose workings they cannot see. They want short, exact equations that hold in new experiments and in different units of measurement. This topic studies how programs pull clean physical laws out of noisy sensor readings. The laws must respect rules that stay true however you rotate or measure the system. A program can check that a proposed formula stays the same when the coordinates change. This stops it from memorizing sensor noise. Every proposed law still needs an experiment that could prove it wrong.
-
-**The most common limit here is the Information Limit.** A system cannot recover a hidden fact that was never measured, or that was lost before the decision.
-
-| # | Subtopic | How far it has come | Fundamental limit |
-| ---: | --- | --- | --- |
-| 1 | Sparse Symbolic & Equation Discovery from Noisy Measurements | `deploying` | Information Limit (`information`) |
-| 2 | Coordinate-Free Geometric Invariants in Physics & Scientific ML | `emerging` | Information Limit (`information`) |
-| 3 | Topological Bookkeeping & Formal Invariant Verification | `inflecting` | Boundary Constraint (`boundary_constraint`) |
-
-### 2.5D Isometric Cutaway Specification
-
-This is the plan for the topic's drawing. It is drawn as a cut-away block in four layers, from the bottom up.
-
-- **Bottom layer, the course material:** the course repositories (`eigensteve-concepts-research`, `gravity-light-course-concepts-research`, `topology-geometry-course-concepts-research`). They hold the formal limits and the small checks that run on an ordinary computer.
-- **Middle layer, the methods:** one track for each of the 3 subtopics. Each track shows what teams change and when that change stops helping.
-- **The limit markers:** a cut line for each fundamental limit in this topic. Past this line, a bigger system alone stops helping.
-- **Top layer, the tests:** each track's disproof test, under the human Meaning Review check (`claims_allowed: false`).
-
-<!-- Speaker Notes: Read the primer first, so a listener with no background knows the real problem. Then walk the drawing from the bottom up. Start at the course material, follow each method, and stop at the limit it meets. End on the test that could prove it wrong. -->
+<!-- Speaker Notes: Start from zero background. Recording sensor numbers is easy; extracting a short rule that survives new conditions is hard. These three questions separate real physical structure from fragile curve fitting. -->
 
 ---
 
-# Words Defined Before You Read
-## The technical words this deck uses, in plain English (1 terms)
+# 1. Dropping Weak Candidate Terms Recovers Three-Term Laws Until Slope Noise Multiplies 100x
 
-| Word or term | What it means |
-| --- | --- |
-| `topological` | Describing global shape properties—such as holes or disconnected loops—that stay unchanged even when you stretch or bend coordinates smoothly. |
+- **Problem:** Fitting 20 candidate math terms to noisy sensor readings assigns tiny fake weights (like `0.004 * x*x*x`) to all 20 terms.
+- **What Changes:** Sparse discovery tests a finite menu of simple terms and zeros out every coefficient below a cutoff (such as 0.05).
+- **Why It Works:** Charging a penalty per kept term strips out random noise fits and leaves only the 2 or 3 real physical terms.
+- **Hard Limit (`information`):** A 0.01 sensor error over a 0.01-second step creates a 1.0 slope error (100x), and missing menu terms cannot be recovered.
+- **Disproof Test:** Add realistic sensor noise or drop 1 true term from the menu; if exact recovery still succeeds, this limit fails.
+- **Source Pin:** `eigensteve-concepts-research` · `analysis/deep/sindy.json` · SHA-256 `ab9814673dc6f37f3bf0e6095499b1409b149fc6fca0945e8f50fb4d20d69e91`
 
-<!-- Speaker Notes: Define each word in this table before the subtopic slides. A listener then needs no background to follow the rest of the deck. -->
+*Visual Cue: 2.5D Isometric Cutaway — Noisy Sensor Stream → 20-Term Cutoff Filter → 3 Active Terms.*
 
----
-
-# Subtopic 1 of 3: Sparse Symbolic & Equation Discovery from Noisy Measurements
-**How far it has come:** `deploying` (in use in real company systems) | **Fundamental limit:** Information Limit (`information`) | **Course source:** `eigensteve-concepts-research` | `claims_allowed: false`
-
-- **What this is:** Sparse equation discovery finds a short, readable equation for how a system changes over time. The best-known method is called SINDy. It picks a few terms from a fixed list of simple candidate terms and drops the rest.
-- **Why It Is a Problem:** Scientists want a short physical rule they can read and check. A predictor whose inner workings cannot be inspected gives answers but hides its rule. The question is how to pull the short rule out of raw measurements.
-- **When This Answer Flips:** If the true term is missing from the candidate list, the method can never find it. If measurements are too noisy, or taken too seldom to judge rates of change, false terms creep into the rule.
-- **What teams change:** Teams used to fit large next-step predictors whose inner workings cannot be inspected. Now they use sparse regression over a chosen list of candidate terms. Sparse regression is a fitting method that charges a penalty for every term it keeps. It fits the equation for each quantity's rate of change.
-- **Why the Mechanism Works:** First, the method estimates how fast each measured quantity changes over time. Next, it fits that rate using the candidate terms. The penalty stops the fit from turning measurement noise into false terms. What remains is the small set of terms that actually drive each change.
-- **The limit underneath (Information Limit):** This is an information limit. Raw measurements carry only a limited amount of signal compared with noise. Rates estimated from noisy or slow samples can hide the true law. So can a candidate list that lacks the true term. Then the law cannot be pinned down.
-- **Academia vs. Lab vs. Industry Gap:** what three groups report.
-  - *Universities:* Research on data-driven dynamical systems pairs fixed lists of candidate terms with sparse regression, in the method called SINDy. Extensions include SINDYc, which handles control inputs. Weak-form versions fit sums over time, called integrals, instead of noisy rates. All of them recover short governing equations from measured paths without neural-network weights.
-  - *Research labs:* Scientific machine-learning and control labs test sparse equation discovery side by side with physics-informed neural networks (PINNs). PINNs are networks trained to obey known physics equations. The labs test whether weak forms and repeated pruning across many data samples survive three problems. These are sensor noise, slow sampling and hidden control inputs.
-  - *Companies:* Engineering teams use short discovered equations in fluid flow, chemical reactors, structural vibration and model-based control. They need equations people can read for safety inspection, parameter studies and planning motion paths.
-  - *The gap between them:* Clean simulated runs, such as the Lorenz system, give back the exact equations. The Lorenz system is a classic chaotic test model. Real factory sensor data is harder. Noisy rate estimates, missing candidate terms and unmeasured outside controls easily add false terms to the fit.
-- **Disproof Test:** how to prove it wrong. Add realistic sensor noise, or remove a needed nonlinear term from the candidate list. Suppose the fit then drops true terms or picks false ones, even while training error stays small. Then sparse recovery fails without cleaner rate estimates or a better list.
-- **Source file and its SHA-256 fingerprint:** `ab9814673dc6f37f3bf0e6095499b1409b149fc6fca0945e8f50fb4d20d69e91` (`eigensteve-concepts-research` -> `analysis/deep/sindy.json`)
-
-<!-- Speaker Notes: Sparse Symbolic & Equation Discovery from Noisy Measurements. First measure how fast each quantity changes over time. Then write a fixed list of simple candidate terms, and charge a penalty for every term you keep. Real physical rules tend to be short. So the penalty strips away noise and leaves the true rule. Name the Information Limit (information) and read the test that could prove it wrong before the next slide. Source fingerprint: ab9814673dc6f37f (claims_allowed: false). -->
+<!-- Speaker Notes: Clean simulated data recovers exact formulas easily. Real factory sensors carry jitter. Dividing a 0.01 error by a 0.01-second step multiplies noise by 100x, tricking the fit unless you filter carefully and include the true terms in the menu. -->
 
 ---
 
-# Subtopic 2 of 3: Coordinate-Free Geometric Invariants in Physics & Scientific ML
-**How far it has come:** `emerging` (an active research area with open failures) | **Fundamental limit:** Information Limit (`information`) | **Course source:** `gravity-light-course-concepts-research` | `claims_allowed: false`
+# 2. Shrinking Gaps Between Two Straight Paths Separate True Bending From Room Acceleration
 
-- **What this is:** Curvature describes how a surface or a space bends. A coordinate-free invariant is a measurement that gives the same answer whatever grid of coordinates you use. This subtopic covers measuring curvature from inside a space, and building such measures into scientific AI models.
-- **Why It Is a Problem:** Can you tell whether the space you live in is curved without stepping outside to look at it? Physics says yes. The question is what to measure.
-- **When This Answer Flips:** In a tiny patch, the gap between two paths does not change, so the space looks flat. A uniform pull that moves everything alike also leaves the gap unchanged. The paths need enough distance or travel time for the gap to change.
-- **What teams change:** Instead of tracking one path, or reading positions off an outside grid, teams measure two nearby paths. Each path goes as straight as the space allows. Such a path is called a geodesic. They then watch whether the gap between the two paths shrinks or grows.
-- **Why the Mechanism Works:** A uniform pull, or a speeding-up frame of reference, shifts every nearby object together. In free fall, that effect vanishes. The changing gap between two separate free-fall paths does not vanish. It isolates true curvature, which no change of coordinates can remove.
-- **The limit underneath (Information Limit):** This is an information limit. At a single point, or in a tiny patch, the space looks flat and hides its curvature. Measuring curvature needs a real distance between the paths, or long enough travel for the gap to change.
-- **Academia vs. Lab vs. Industry Gap:** what three groups report.
-  - *Universities:* Differential geometry and general relativity measure curvature directly through geodesic deviation. The source writes it as `D^2 X / dt^2 = -K X`, where X is the gap and K is the curvature. Tidal acceleration is the stretching or squeezing pull between nearby free-falling objects. It does not depend on coordinates, and it can be observed without leaving the space.
-  - *Research labs:* Scientific machine-learning and geometric deep-learning researchers build coordinate-free measures into learned physics simulators. They also build in measures of the separation between paths. Then models do not mistake an arbitrary coordinate grid for a real physical field.
-  - *Companies:* Precision sensing systems rely on differences measured across a real distance, because a single point looks flat. Gravitational-wave detectors measure tiny changes in the distance between mirrors. Satellite gravity-gradient sensors and self-guided navigation systems also measure such differences.
-  - *The gap between them:* Physics defines coordinate-free curvature cleanly through the Riemann tidal terms. Yet many scientific machine-learning pipelines still train on raw coordinate grids. These pipelines mix up a uniformly speeding-up frame with true curvature.
-- **Disproof Test:** how to prove it wrong. On a curved sphere, two nearby straightest paths might keep a constant gap at every latitude. Or a uniform field might make side-by-side falling objects drift together. Either result would prove the geodesic-deviation measure of curvature wrong.
-- **Source file and its SHA-256 fingerprint:** `21034f6b72b0935fec5d5319653bdd41da60093b737aa150ca965c88b812f4ed` (`gravity-light-course-concepts-research` -> `analysis/deep/curvature-geodesic-deviation.json`)
+- **Problem:** Inside a room accelerating upward at 10 meters per second squared, 1 falling ball looks curved even in flat space.
+- **What Changes:** Track the changing gap between 2 neighboring straight paths instead of watching 1 lone path on a grid.
+- **Why It Works:** Two straight north paths starting 100 km apart on Earth shrink to 70.7 km at 45 degrees north and 0 km at the pole.
+- **Hard Limit (`information`):** Over 1 meter on a 6,371 km globe, the gap shifts by under 0.000000001 meters, so you need nonzero distance to detect curvature.
+- **Disproof Test:** If 2 straight north paths on a sphere stay 100 km apart across all latitudes, gap drift does not measure curvature.
+- **Source Pin:** `gravity-light-course-concepts-research` · `analysis/deep/curvature-geodesic-deviation.json` · SHA-256 `21034f6b72b0935fec5d5319653bdd41da60093b737aa150ca965c88b812f4ed`
 
-<!-- Speaker Notes: Coordinate-Free Geometric Invariants in Physics & Scientific ML. Send two paths side by side, each going straight ahead without turning. On a flat surface, the gap between them stays fixed. On a curved surface, the gap shrinks or grows by itself. That change measures the curve from inside. Name the Information Limit (information) and read the test that could prove it wrong before the next slide. Source fingerprint: 21034f6b72b0935f (claims_allowed: false). -->
+*Visual Cue: 2.5D Isometric Cutaway — Curved Globe Slab → Two Northbound Paths Shrinking From 100 km to 0 km.*
+
+<!-- Speaker Notes: Training directly on raw coordinate tables mixes room acceleration with true bending. A uniform push moves two nearby balls together so their 100 km gap stays fixed. Only true curvature changes the gap between two neighboring straight paths. -->
 
 ---
 
-# Subtopic 3 of 3: Topological Bookkeeping & Formal Invariant Verification
-**How far it has come:** `inflecting` (moving from lab tests into early real use) | **Fundamental limit:** Boundary Constraint (`boundary_constraint`) | **Course source:** `topology-geometry-course-concepts-research` | `claims_allowed: false`
+# 3. Closed Surfaces Lock Calm-Spot Totals to Exact Integers That Local Edits Cannot Break
 
-- **What this is:** A topological invariant is a whole number fixed by a shape's overall form, such as whether it has holes. This subtopic uses such numbers as automatic checks. They can prove that some patterns are impossible before anyone searches for them.
-- **Why It Is a Problem:** Give every point on a globe a smooth arrow, such as wind direction over the Earth. You can move a swirl of arrows around. But you can never cover the whole globe with no calm spot, where the arrow shrinks to nothing. This subtopic asks why, and how to use that fact.
-- **When This Answer Flips:** On a donut-shaped surface, called a torus, the fixed count drops to zero. There a smooth pattern with no calm spot is possible. Also, the fixed count never tells you where on the globe a calm spot sits.
-- **What teams change:** Teams used to search by brute force for a smooth flow with no defects over the whole surface. Now they keep whole-number counts around each isolated calm spot. Each count is a signed winding number: how many times the arrows turn around that spot. They add the counts and compare the sum with the surface's Euler characteristic, a number fixed by its shape.
-- **Why the Mechanism Works:** Any smooth bending of the pattern keeps the total of the signed counts the same. So checking whether the Euler characteristic is nonzero settles the question at once. If it is nonzero, a pattern with no calm spot is impossible. No specific formula needs testing.
-- **The limit underneath (Boundary Constraint):** This is a boundary limit. The closed overall shape fixes the sum of all local counts to one whole number. That number is 2 on a sphere and 0 on a torus. So when the number is nonzero, no local change can remove the last calm spot.
-- **Academia vs. Lab vs. Industry Gap:** what three groups report.
-  - *Universities:* Algebraic and differential topology use whole-number conservation laws, such as the Poincare-Hopf theorem. These fix the total of local defect counts to the surface's Euler characteristic. That is 2 for a sphere and 0 for a torus. This gives exact proofs of impossibility that hold under any smooth bending.
-  - *Research labs:* Formal-verification and AI-for-math groups pair symbolic provers with these counting checks. A symbolic prover is a program that checks proofs step by step. Programs that propose new conjectures must first meet the whole-number rules. This stops them from spending search computing on impossible constructions.
-  - *Companies:* Mesh generation, graphics shading, fluid simulation and liquid-crystal modelling tools use defect counting as an automatic check. It catches singularities, points where the pattern breaks, that cannot exist physically. It also catches broken edge conditions, without inspecting every cell.
-  - *The gap between them:* Overall topological counts give firm checks of impossibility and of total counts. But they never show where a defect sits. They also cannot check messy real measurements that break the ideal of a smooth field.
-- **Disproof Test:** how to prove it wrong. Find a smooth arrow pattern on a closed sphere with no calm spots anywhere. Or find signed counts around all isolated calm spots that add to any number other than 2. Either result would prove the Poincare-Hopf counting law wrong.
-- **Source file and its SHA-256 fingerprint:** `e7cdb820926e3bcd4aed4390abdd0b99aaad040990dc8b99b0070d5fdbcb526a` (`topology-geometry-course-concepts-research` -> `analysis/deep/poincare-hopf.json`)
+- **Problem:** Searching by trial and error for a smooth wind pattern on a globe with 0 calm spots wastes work when shape forbids it.
+- **What Changes:** Count full arrow turns around each calm spot (+1 for a swirl, -1 for a saddle) and check their sum against the surface total.
+- **Why It Works:** Every smooth local edit preserves the total sum, so a sphere stays locked at `1 + 1 = 2` (or `1 + 1 + 1 - 1 = 2`).
+- **Hard Limit (`boundary_constraint`):** A closed sphere locks the signed total to 2, while a donut ring locks it to 0, so no local edit can erase the last sphere calm spot.
+- **Disproof Test:** Draw a smooth arrow field on a closed sphere with 0 calm spots; doing so refutes the locked surface-sum rule.
+- **Source Pin:** `topology-geometry-course-concepts-research` · `analysis/deep/poincare-hopf.json` · SHA-256 `e7cdb820926e3bcd4aed4390abdd0b99aaad040990dc8b99b0070d5fdbcb526a`
 
-<!-- Speaker Notes: Topological Bookkeeping & Formal Invariant Verification. Trace a small circle around each calm spot and count how many times the arrows turn. Add every such count across a closed shape, and the shape itself fixes the total. A sphere fixes that total at 2, so a pattern with no calm spot cannot exist. Name the Boundary Constraint (boundary_constraint) and read the test that could prove it wrong before the next slide. Source fingerprint: e7cdb820926e3bcd (claims_allowed: false). -->
+*Visual Cue: 2.5D Isometric Cutaway — Closed Sphere Flow → Locked Calm Points Summing to +2.*
+
+<!-- Speaker Notes: Global shape sets hard integer rules that local edits cannot break. On a sphere, signed calm-spot counts always sum to 2, whereas on a donut ring they sum to 0. This gives instant impossibility proofs, though it never gives the exact coordinates of a calm spot. -->
 
 ---
 
-# What This Deck Does Not Show
+# Next 3–5 Years: Summed Time Windows Cut 100x Slope Noise and Shift Focus to Term Menus
 
-- **No approved claims (`claims_allowed: false`):** all 3 subtopics in `scientific_discovery_and_structure_recovery` are drafts (`draft_awaiting_meaning_review`). A person must finish the Meaning Review (`Accept / Revise / Reject`) before any claim counts.
-- **No new measurements:** every line here is built from one file, `frontier-landscape.json`. Its fingerprint starts `fc28aebe61e1019b8262d5c7`.
-- **No promise that a method works everywhere:** each method stops working outside its stated condition. Run each slide's disproof test on your own data first.
-- **Where to check each subtopic at its source:**
-  - `eigensteve-concepts-research` -> `analysis/deep/sindy.json` (fingerprint starts `ab9814673dc6f37f`)
-  - `gravity-light-course-concepts-research` -> `analysis/deep/curvature-geodesic-deviation.json` (fingerprint starts `21034f6b72b0935f`)
-  - `topology-geometry-course-concepts-research` -> `analysis/deep/poincare-hopf.json` (fingerprint starts `e7cdb820926e3bcd`)
-- **The longer write-up of this topic:** `docs/whitepapers/scientific_discovery_and_structure_recovery.md`
+- **Engineering Milestones:** Equation finders will pair noisy sensor filtering with automatic term expansion, while geometry checks run inside live physics simulators.
+- **Walls That Move Next:** Summed time-window equations cut the 100x slope-noise blowup, shifting the main `information` limit from raw jitter to missing candidate terms.
+- **Measurable Debate Test:** Feed raw factory sensor streams into an equation finder with 1 hidden term; exact recovery without manual cleaning settles the debate.
+- **What Stalls:** Unreadable curve fitters stall on out-of-range physics, and global shape counts still cannot point to the exact coordinates of a defect.
 
-**Next step:** pick one subtopic and run its disproof test on your own data.
+*Visual Cue: 2.5D Isometric Cutaway — Summed-Window Noise Filter → Expanding Term Menu → Verified 3-Term Physical Law.*
 
-<!-- Speaker Notes: Close by saying what this deck does not prove. No slide here is an approved claim yet (claims_allowed: false). Point listeners to the course sources and the longer write-up to check each point themselves. -->
+<!-- Speaker Notes: Over the next three to five years, equation discovery moves from clean simulations to noisy factory sensors by switching from raw slopes to summed time windows. The test that settles progress is recovering a short law from unfiltered industrial logs without manual tuning. Global shape counts remain fast impossibility checks rather than coordinate finders. -->
+
+---
+
+# Auditable Three-Term Plant Rules Return 4x by Preventing One $200,000 Shutdown Day
+
+- **Who Pays:** Chemical plants, aerospace test labs, grid operators, and medical-device makers pay to replace opaque models with auditable 3-term rules.
+- **Plain Unit Economics:** Suppose 1 plant outage costs $200,000 per day and a sensor-rule audit software license costs $50,000 per year. Preventing 1 outage pays back 4x in year one.
+- **Where Durable Value Sits:** Open math solvers are free; durable advantage sits in curated industrial sensor libraries, verified physical term menus, and safety sign-off workflows.
+- **Concrete Product Wedges:** Build-versus-buy favors buying an add-on rule checker for existing plant logs, plus geometry-safe sensor calibration tools for navigation teams.
+
+*Visual Cue: 2.5D Isometric Cutaway — Plant Sensor Logs → Paid Rule-Audit Layer → $200,000 Outage Prevention Gate.*
+
+<!-- Speaker Notes: Regulated industries cannot certify an unreadable table of millions of numbers. Buyers pay for short, auditable formulas that engineers can inspect by hand. Open math code is easy to copy, so durable business value sits in clean domain term menus, noisy sensor connectors, and compliance audit trails. -->
+
+---
+
+# Scope Boundary: Draft Rules Need Clean Menus and Prove Defects Exist Without Coordinates
+
+- **No Human-Approved Production Claims (`claims_allowed: false`):** All 3 subtopics remain in `draft_awaiting_meaning_review` pending independent human verification.
+- **No Unfiltered Factory Sensor Benchmarks:** Sparse recovery works cleanly on simulated data; noisy factory sensors still need custom filtering and domain menus.
+- **No Exact Calm-Spot Coordinates:** Shape totals prove how many defects must exist on smooth surfaces, not where messy real-world defects sit.
+- **Pinned Anchor Repositories:**
+  - `eigensteve-concepts-research` (`analysis/deep/sindy.json`)
+  - `gravity-light-course-concepts-research` (`analysis/deep/curvature-geodesic-deviation.json`)
+  - `topology-geometry-course-concepts-research` (`analysis/deep/poincare-hopf.json`)
+
+<!-- Speaker Notes: Always close by naming what the evidence does not cover. These three methods give sharp structural checks under clear mathematical rules, while noisy sensors and unreviewed drafts remain explicitly gated at claims_allowed: false. Thank you. -->

@@ -42,6 +42,7 @@ COURSE_CONSTELLATION_PATH = (
 )
 VISION_MAP_PATH = REPO_ROOT / "data" / "vision-map.json"
 
+STAGE_DIR = REPO_ROOT / "docs" / "stage"
 WHITEPAPERS_DIR = REPO_ROOT / "docs" / "whitepapers"
 DECKS_DIR = REPO_ROOT / "docs" / "decks"
 
@@ -785,7 +786,7 @@ def find_unexplained_terms(text: str) -> list[str]:
     for line in text.splitlines():
         s = line.strip()
         m_start = re.match(
-            r"^(#{1,3})\s+(Plain-English\s+)?Words Defined Before You Read\b", s
+            r"^(#{1,3})\s+(?:(?:Plain-English\s+)?Words Defined Before You Read|Key Terms Used(?: in This Guide| Here)?)\b", s
         )
         if m_start:
             def_heading_level = len(m_start.group(1))
@@ -888,7 +889,7 @@ def build_big_picture_whitepaper(
     )
 
     lines: list[str] = [
-        "# Frontier Signal Atlas: Executive Big-Picture Whitepaper",
+        "# Where Modern AI Works — and Where It Hits Hard Walls",
         "",
         "> **Review Gate:** `claims_allowed: false` | `review_status: draft_awaiting_meaning_review`",
         f"> **Purpose:** Plain-language, first-principles map of {fl_summary['total_topics']} frontier AI topics, {fl_summary['total_subtopics']} subtopics, {cc_summary['total_repos']} university course repositories, {cc_summary['total_packets']} plain-language study briefs, and {cc_summary['total_labs']} fast CPU verification labs.",
@@ -898,7 +899,7 @@ def build_big_picture_whitepaper(
         f"> - `platform/frontend/src/data/course-constellation.json`: `{hashes['course-constellation.json']}`",
         f"> - `data/vision-map.json`: `{hashes['vision-map.json']}`",
         "",
-        "## Start Here: Zero-Background Primer",
+        "## Before You Start: Essential Terms",
         "",
         "No computer science or AI background is needed to read this whitepaper. Five plain facts cover the entire foundation:",
         "",
@@ -909,7 +910,7 @@ def build_big_picture_whitepaper(
         "- **What a disproof test is:** A clear experiment that would show an explanation is wrong if it fails.",
         "",
         "__WORDS_DEFINED_SLOT__",
-        "## 1. Plain-Language Big Picture",
+        "## 1. Every Production AI Failure Hits One of Six Real Limits",
         "",
         "**Everyday Words Used Here:** `rule`, `check`, `limit`, `gap`, `test`, `proof`.",
         "",
@@ -923,7 +924,7 @@ def build_big_picture_whitepaper(
         "",
         "**Answer-Changing Condition:** This map changes if a team ships a system without running its disproof test. It also changes if a new hardware or math rule shifts which limit blocks progress first.",
         "",
-        "## 2. Verified Atlas Scale (Pinned Counts)",
+        "## 2. How This Field Guide Connects Research, Labs, and Courses",
         "",
         "| Metric | Exact Pinned Count | Source Dataset |",
         "| --- | ---: | --- |",
@@ -936,7 +937,7 @@ def build_big_picture_whitepaper(
         f"| North-Star Platform Pillars | {vm['north_star_count']} ({vm['total_papers']} pinned papers) | `vision-map.json` |",
         "| Human-Approved Claims (`claims_allowed: true`) | 0 (all drafts held back pending human Meaning Review) | Both datasets (`claims_allowed: false`) |",
         "",
-        "## 3. The 6 Fundamental Limits (Exact Counts)",
+        "## 3. Where Bottlenecks Concentrate Across the Six Fundamental Limits",
         "",
         f"Every one of the {fl_summary['total_subtopics']} frontier subtopics and {cc_summary['total_packets']} course study briefs bottoms out in one of six hard limits:",
         "",
@@ -955,7 +956,7 @@ def build_big_picture_whitepaper(
     lines.extend(
         [
             "",
-            f"## 4. Frontier Maturity Distribution ({fl_summary['total_subtopics']} Subtopics)",
+            f"## 4. How Close Each Field Is to Everyday Deployment ({fl_summary['total_subtopics']} Subtopics)",
             "",
             "Each subtopic is tagged with how close it is to everyday real-world use:",
             "",
@@ -967,7 +968,7 @@ def build_big_picture_whitepaper(
             f"| `bottlenecked` | {fl_summary['maturity_counts'].get('bottlenecked', 0)} | Stopped by a hard physical, data, or automated-check ceiling. |",
             f"| `maturing` | {fl_summary['maturity_counts'].get('maturing', 0)} | Well-understood rules with clear engineering trade-offs. |",
             "",
-            "## 5. Three-Lens Gap Diagnosis Synthesis",
+            "## 5. Where Lab Benchmarks Diverge From Real-World Deployment",
             "",
             "This atlas compares **Academia** (university proofs), **Industrial Labs** (large-scale training recipes), and **Industry** (live cost and failure reality). Four repeating gaps appear across all 20 topics:",
             "",
@@ -976,7 +977,7 @@ def build_big_picture_whitepaper(
             "3. **Error Pile-Up Over Time (`feedback_or_delay`, 16 subtopics / 75 briefs):** Video predictors, robot arms, and multi-step software tools look clean over a few steps. Over longer runs, each small mistake feeds into the next step and pushes the system off course.",
             "4. **Rare Cases and Hard Rules (`sample_support` 9 / `boundary_constraint` 18):** Rare edge cases, physical contact limits, and strict security rules cannot be solved by averaging common examples. They require hard permission locks, physical force limits, and logs of failed runs.",
             "",
-            "## 6. Five North-Star Platform Pillars (`vision-map.json`)",
+            "## 6. Five System Architectures Built Around Hard Limits",
             "",
             "These five system layers group the 20 frontier topics into clear engineering jobs:",
             "",
@@ -995,7 +996,7 @@ def build_big_picture_whitepaper(
     lines.extend(
         [
             "",
-            "## 7. Complete 20-Topic Frontier Map",
+            "## 7. Complete Frontier Topic Map",
             "",
             "| # | Frontier Topic | Subtopics | Binding Fundamental Limits | Deep-Dive Whitepaper |",
             "| ---: | --- | ---: | --- | --- |",
@@ -1013,7 +1014,7 @@ def build_big_picture_whitepaper(
     lines.extend(
         [
             "",
-            "## 8. Top Course Constellation Anchors (44 Repositories Total)",
+            "## 8. University Course Foundations",
             "",
             "| Repository | Label | Study Briefs | Fast CPU Labs |",
             "| --- | --- | ---: | ---: |",
@@ -1044,7 +1045,7 @@ def build_big_picture_whitepaper(
     matched_terms = find_terms_in_text(raw_doc)
     if matched_terms:
         gloss_lines = [
-            "### Plain-English Words Defined Before You Read",
+            "### Key Terms Used in This Guide",
             "",
             "| Word or Term | Plain-English Meaning |",
             "| --- | --- |",
@@ -1083,7 +1084,7 @@ def build_topic_whitepaper(
     )
 
     body_lines: list[str] = [
-        "### Subtopic Overview",
+        "### Core Problems and Solutions in This Area",
         "",
         "| # | Subtopic | Maturity | Fundamental Limit | Course Anchor Repo | SHA-256 Pin |",
         "| ---: | --- | --- | --- | --- | --- |",
@@ -1102,7 +1103,7 @@ def build_topic_whitepaper(
     body_lines.extend(
         [
             "",
-            "## 2. Deep 5-Whys Breakdown & 3-Lens Triangulation",
+            "## 2. Root Causes and Research-to-Production Reality",
             "",
         ]
     )
@@ -1172,7 +1173,7 @@ def build_topic_whitepaper(
                 f"- **Course Anchor:** `{repo}` -> `{anchor_path_clean}`",
                 f"- **Source SHA-256:** `{sha}`",
                 "",
-                "#### 5-Whys First-Principles Breakdown",
+                "#### Five Whys: Tracing the Failure Down to the Hard Limit",
                 "",
                 f"1. **Why This Is a Real Problem:** {problem_direct}",
                 f"2. **When This Answer Flips:** {hard_direct}",
@@ -1180,7 +1181,7 @@ def build_topic_whitepaper(
                 f"4. **The Hard Limit It Hits (`{lim}` — {lim_label}):** {limit_direct}",
                 f"5. **What Test Proves It Wrong (Disproof Test):** {disproof_direct}",
                 "",
-                "#### 3-Lens Triangulation",
+                "#### Research vs. Lab vs. Real-World Deployment",
                 "",
                 f"- **Academia:** {acad_direct}",
                 f"- **Industrial Lab:** {lab_direct}",
@@ -1192,7 +1193,7 @@ def build_topic_whitepaper(
 
     body_lines.extend(
         [
-            "## 3. Course Anchors & SHA-256 Source Pins",
+            "## 3. University Course Foundations & Source Files",
             "",
             "| Subtopic | Anchor Repository | Anchor Path | SHA-256 Hash |",
             "| --- | --- | --- | --- |",
@@ -1228,7 +1229,7 @@ def build_topic_whitepaper(
         term_rows = find_terms_in_text(extra_blob)
 
     gloss_lines: list[str] = [
-        "### Plain-English Words Defined Before You Read",
+        "### Key Terms Used in This Guide",
         "",
         "| Word or Term | Plain-English Meaning |",
         "| --- | --- |",
@@ -1248,9 +1249,9 @@ def build_topic_whitepaper(
         f"> **Topic ID:** `{tid}` | **Subtopics:** {len(subtopics)} | **Review Gate:** `claims_allowed: false` | `review_status: draft_awaiting_meaning_review`",
         f"> **Pinned Source:** `platform/frontend/src/data/frontier-landscape.json` (`{fl_sha256}`)",
         "",
-        "## 1. Plain-Language Big Picture",
+        "## 1. Every Production AI Failure Hits One of Six Real Limits",
         "",
-        "### Plain-English Topic Primer (Zero Background Needed)",
+        "### What You Need to Know First",
         "",
         topic_primer,
         "",
@@ -1276,17 +1277,17 @@ def build_whitepapers_index(
     cc_summary = cc["summary"]
 
     lines: list[str] = [
-        "# Frontier Signal Atlas — Whitepaper Index",
+        "# Frontier Topic Whitepapers",
         "",
         "> **Review Gate:** `claims_allowed: false` | `review_status: draft_awaiting_meaning_review`",
         f"> **Coverage:** 1 Executive Big-Picture Whitepaper + {fl_summary['total_topics']} Frontier Topic Whitepapers ({fl_summary['total_subtopics']} subtopics, {cc_summary['total_repos']} repos, {cc_summary['total_packets']} Why-Ladder briefs, {cc_summary['total_labs']} Zero-GPU labs).",
         f"> **Source Pin (`frontier-landscape.json`):** `{hashes['frontier-landscape.json']}`",
         "",
-        "## Executive Whitepaper",
+        "## Start Here: The Big Picture",
         "",
         f"- [00-big-picture-frontier-ai-whitepaper.md](./00-big-picture-frontier-ai-whitepaper.md) — Direct plain-language map of all {cc_summary['total_repos']} repositories, {cc_summary['total_packets']} Why-Ladder MML briefs, {cc_summary['total_labs']} Zero-GPU labs, {fl_summary['total_topics']} topics, {fl_summary['total_subtopics']} subtopics, 6 fundamental limits, and 3-Lens Gap Diagnosis (`claims_allowed: false`).",
         "",
-        "## 20 Frontier Topic Whitepapers",
+        "## Topic Deep-Dive Whitepapers",
         "",
         "| # | Topic Title | Subtopics | Binding Limits | File |",
         "| ---: | --- | ---: | --- | --- |",
@@ -1303,7 +1304,7 @@ def build_whitepapers_index(
     lines.extend(
         [
             "",
-            "## Companion Conference Deck",
+            "## Companion Slide Decks",
             "",
             "- [Conference Keynote Deck](../decks/00-big-picture-keynote-deck.md) | [Decks Index](../decks/INDEX.md)",
             "",
@@ -1378,8 +1379,8 @@ def build_keynote_deck(
                 "review_status: draft_awaiting_meaning_review",
                 "---",
                 "",
-                "# Frontier Signal Atlas",
-                "## A plain-words map of frontier AI, from first principles",
+                "# Where Modern AI Works — and Where It Breaks",
+                "## Six physical and human limits shaping AI, chips, robots, and science",
                 "",
                 "This talk explains where today's AI meets hard limits, and how to tell a real advance from a claim. It is for anyone new to the field. You will learn six fundamental limits, and the test that could prove each method wrong.",
                 "",
@@ -1396,7 +1397,7 @@ def build_keynote_deck(
     slides.append(
         "\n".join(
             [
-                "# Start Here: Zero-Background Primer",
+                "# Before You Start: Essential Terms",
                 "",
                 "You need no computer science or AI background. Five facts cover the base:",
                 "",
@@ -1415,7 +1416,7 @@ def build_keynote_deck(
     slides.append(
         "\n".join(
             [
-                "# Big Picture Map: From First Principles to Real Use",
+                "# Every Production AI Failure Hits One of Six Real Walls",
                 "",
                 "| Layer | Count | What it gives you |",
                 "| --- | ---: | --- |",
@@ -1442,7 +1443,7 @@ def build_keynote_deck(
     slides.append(
         "\n".join(
             [
-                "# The 6 Fundamental Limits",
+                "# Six Hard Limits Separate Demos From Production",
                 "",
                 "Each frontier problem in this atlas comes down to one of six hard limits. The counts are Measured: taken from the source files.",
                 "",
@@ -1462,7 +1463,7 @@ def build_keynote_deck(
     slides.append(
         "\n".join(
             [
-                "# 3-Lens Reality Check: Three Groups' Evidence, Kept Apart",
+                "# Separating University Math, Lab Demos, and Production Reality",
                 "",
                 "Each subtopic keeps three kinds of evidence separate, so sales claims never mix with engineering facts:",
                 "",
@@ -1488,7 +1489,7 @@ def build_keynote_deck(
     slides.append(
         "\n".join(
             [
-                "# 5-Whys Walkthrough: One Real Example",
+                "# Five Whys: Tracing One Failure to Its Root Limit",
                 f"## {clean_text(sample_sub['title'])} (`{sample_sub['anchor_repo']}`)",
                 "",
                 f"1. **Why it matters:** {sample_words['problem']}",
@@ -1515,7 +1516,7 @@ def build_keynote_deck(
     slides.append(
         "\n".join(
             [
-                "# Five Platform Plans (`vision-map.json`)",
+                "# Five System Architectures Built Around Hard Limits",
                 "",
                 "The project groups its work into five planned systems. The repo calls them North Stars.",
                 "",
@@ -1530,7 +1531,7 @@ def build_keynote_deck(
     slides.append(
         "\n".join(
             [
-                "# Hardware-Bounded Execution & Human Gate",
+                "# Repeatable Laptop Checks and Human Review",
                 "",
                 "How every draft is checked before a person reviews it.",
                 "",
@@ -1567,7 +1568,7 @@ def build_keynote_deck(
     slides.append(
         "\n".join(
             [
-                "# Conference Export Checklist",
+                "# Presentation Notes",
                 "",
                 "Your next step: check the deck, then export it.",
                 "",
@@ -1706,7 +1707,7 @@ def build_topic_deck(
                 "---",
                 "",
                 f"# {title}",
-                f"## A plain-words slide deck on one frontier topic (`{tid}`)",
+                "## What works today, where it breaks, and the hard limit underneath",
                 "",
                 *([opening, ""] if opening else []),
                 f"- **Subtopics in this deck:** {n_sub} (Measured: counted in the source file).",
@@ -1731,9 +1732,9 @@ def build_topic_deck(
     slides.append(
         "\n".join(
             [
-                f"# Plain-Language Big Picture: {title}",
+                f"# {title}: The Core Problem and What Works Today",
                 "",
-                "### Plain-English Topic Primer (Zero Background Needed)",
+                "### What You Need to Know First",
                 "",
                 topic_primer,
                 "",
@@ -1743,7 +1744,7 @@ def build_topic_deck(
                 "| ---: | --- | --- | --- |",
                 *subtopic_preview_rows,
                 "",
-                "### 2.5D Isometric Cutaway Specification",
+                "### System Architecture Diagram",
                 "",
                 "This is the plan for the topic's drawing. It is drawn as a cut-away block in four layers, from the bottom up.",
                 "",
@@ -1775,7 +1776,7 @@ def build_topic_deck(
         subtopic_slides.append(
             "\n".join(
                 [
-                    f"# Subtopic {idx} of {n_sub}: {stitle}",
+                    f"# {stitle}",
                     f"**How far it has come:** `{mat}` ({MATURITY_PLAIN.get(mat, mat)}) | **Fundamental limit:** {lim_label} (`{lim}`) | **Course source:** `{repo}` | `claims_allowed: false`",
                     "",
                     *rows,
@@ -1810,7 +1811,7 @@ def build_topic_deck(
     slides.append(
         "\n".join(
             [
-                "# Words Defined Before You Read",
+                "# Key Terms Used Here",
                 f"## The technical words this deck uses, in plain English ({len(gloss_rows)} terms)",
                 "",
                 "| Word or term | What it means |",
@@ -1851,21 +1852,71 @@ def build_topic_deck(
     return "\n\n---\n\n".join(slides) + "\n"
 
 
+def canonical_whitepaper_map(topics: list[dict[str, Any]]) -> list[tuple[pathlib.Path, pathlib.Path]]:
+    """Map each docs/whitepapers/*.md file to its canonical docs/stage/*.md source."""
+    pairs: list[tuple[pathlib.Path, pathlib.Path]] = [
+        (
+            STAGE_DIR / "02-big-picture-frontier-ai-whitepaper.md",
+            WHITEPAPERS_DIR / "00-big-picture-frontier-ai-whitepaper.md",
+        )
+    ]
+    for idx, topic in enumerate(topics, start=1):
+        tid = topic["id"]
+        pairs.append(
+            (
+                STAGE_DIR / f"whitepaper-{idx:02d}-{tid}.md",
+                WHITEPAPERS_DIR / f"{tid}.md",
+            )
+        )
+    return pairs
+
+
+def canonical_deck_map(topics: list[dict[str, Any]]) -> list[tuple[pathlib.Path, pathlib.Path]]:
+    """Map each docs/decks/*.md file to its canonical docs/stage/*.md source."""
+    pairs: list[tuple[pathlib.Path, pathlib.Path]] = [
+        (
+            STAGE_DIR / "01-big-picture-frontier-ai-keynote.md",
+            DECKS_DIR / "00-big-picture-keynote-deck.md",
+        )
+    ]
+    for idx, topic in enumerate(topics, start=1):
+        tid = topic["id"]
+        pairs.append(
+            (
+                STAGE_DIR / f"topic-{idx:02d}-{tid}.md",
+                DECKS_DIR / f"{tid}-deck.md",
+            )
+        )
+    return pairs
+
+
+def _count_marp_slides(text: str) -> int:
+    body = text.split("\n---\n", 1)[1] if text.startswith("---\n") else text
+    return len([s for s in re.split(r"\n---\n", body) if s.strip()])
+
+
 def build_decks_index(fl: dict[str, Any], hashes: dict[str, str]) -> str:
     topics = fl["topics"]
     fl_summary = fl["summary"]
 
+    keynote_src = STAGE_DIR / "01-big-picture-frontier-ai-keynote.md"
+    keynote_slides = (
+        _count_marp_slides(keynote_src.read_text(encoding="utf-8"))
+        if keynote_src.is_file()
+        else 14
+    )
+
     lines = [
-        "# Frontier Signal Atlas: Topic Slide Decks",
+        "# Where Modern AI Works — and Where It Breaks: Topic Slide Decks",
         "",
-        f"This folder holds one keynote deck and {fl_summary['total_topics']} topic decks (Measured). Each topic deck gives one slide to each subtopic, {fl_summary['total_subtopics']} subtopics in all (Measured). The decks are written for the Marp slide tool, and each one ends with what it does not show.",
+        f"This folder holds one keynote deck and {fl_summary['total_topics']} topic decks synced directly from canonical `docs/stage/*.md` files (Measured). Across all {fl_summary['total_topics']} topics, the library covers {fl_summary['total_subtopics']} subtopics in all (Measured). The decks are written for the Marp slide tool with speaker notes.",
         "",
         "> **Review status:** `claims_allowed: false` | `review_status: draft_awaiting_meaning_review`. No claim here is approved until a person finishes the Meaning Review.",
         f"> **Source file (`frontier-landscape.json`) fingerprint:** `{hashes['frontier-landscape.json']}`",
         "",
-        "## Keynote Deck",
+        "## Start Here: Keynote",
         "",
-        "- [00-big-picture-keynote-deck.md](./00-big-picture-keynote-deck.md): the opening talk in 10 slides (Measured). It starts with five facts a reader needs first, and every slide has speaker notes (`claims_allowed: false`).",
+        f"- [00-big-picture-keynote-deck.md](./00-big-picture-keynote-deck.md): the opening talk in {keynote_slides} slides (Measured), synced from `docs/stage/01-big-picture-frontier-ai-keynote.md` (`claims_allowed: false`).",
         "",
         f"## {fl_summary['total_topics']} Topic Decks",
         "",
@@ -1877,7 +1928,12 @@ def build_decks_index(fl: dict[str, Any], hashes: dict[str, str]) -> str:
         tid = topic["id"]
         title = clean_text(topic["title"])
         sub_count = topic["subtopic_count"]
-        slide_count = 4 + sub_count
+        src_deck = STAGE_DIR / f"topic-{idx:02d}-{tid}.md"
+        slide_count = (
+            _count_marp_slides(src_deck.read_text(encoding="utf-8"))
+            if src_deck.is_file()
+            else 4 + sub_count
+        )
         limits_str = ", ".join(f"`{lim}`" for lim in topic.get("limits", []))
         lines.append(
             f"| {idx} | {title} | {sub_count} | {slide_count} | {limits_str} | [{tid}-deck.md](./{tid}-deck.md) |"
@@ -1886,14 +1942,14 @@ def build_decks_index(fl: dict[str, Any], hashes: dict[str, str]) -> str:
     lines.extend(
         [
             "",
-            "All counts in this table are Measured: taken from the source file.",
+            "All counts in this table are Measured: taken from the pinned source file and canonical `docs/stage/*.md` decks.",
             "",
-            "## The Longer Write-Ups",
+            "## Companion Whitepapers",
             "",
             "- [The big-picture write-up](../whitepapers/00-big-picture-frontier-ai-whitepaper.md)",
             "- [The list of all 21 write-ups](../whitepapers/INDEX.md)",
             "",
-            "## How to Rebuild and Check These Files",
+            "## Verification",
             "",
             "```bash",
             "python3 scripts/build_conference_kit.py --decks-only --verify",
@@ -1901,7 +1957,7 @@ def build_decks_index(fl: dict[str, Any], hashes: dict[str, str]) -> str:
             "",
             "## What This Index Does Not Show",
             "",
-            "- These decks are drafts built by a script from source files with recorded fingerprints (`claims_allowed: false`). They are not claims a person has signed off.",
+            "- These decks are drafts synced from canonical `docs/stage/*.md` files with recorded fingerprints (`claims_allowed: false`). They are not claims a person has signed off.",
             "",
         ]
     )
@@ -1909,6 +1965,7 @@ def build_decks_index(fl: dict[str, Any], hashes: dict[str, str]) -> str:
 
 
 def generate_kit() -> list[pathlib.Path]:
+    """Sync all 21 whitepapers and 21 slide decks directly from canonical docs/stage/*.md and refresh both INDEX.md files."""
     fl, cc, vm, hashes = load_sources()
 
     WHITEPAPERS_DIR.mkdir(parents=True, exist_ok=True)
@@ -1916,17 +1973,11 @@ def generate_kit() -> list[pathlib.Path]:
 
     written: list[pathlib.Path] = []
 
-    big_wp = WHITEPAPERS_DIR / "00-big-picture-frontier-ai-whitepaper.md"
-    big_wp.write_text(build_big_picture_whitepaper(fl, cc, vm, hashes), encoding="utf-8")
-    written.append(big_wp)
-
-    for topic in fl["topics"]:
-        wp_path = WHITEPAPERS_DIR / f"{topic['id']}.md"
-        wp_path.write_text(
-            build_topic_whitepaper(topic, hashes["frontier-landscape.json"]),
-            encoding="utf-8",
-        )
-        written.append(wp_path)
+    for src, dst in canonical_whitepaper_map(fl["topics"]):
+        if not src.is_file():
+            raise FileNotFoundError(f"Missing canonical stage whitepaper: {src.relative_to(REPO_ROOT)}")
+        dst.write_text(src.read_text(encoding="utf-8"), encoding="utf-8")
+        written.append(dst)
 
     wp_index = WHITEPAPERS_DIR / "INDEX.md"
     wp_index.write_text(build_whitepapers_index(fl, cc, hashes), encoding="utf-8")
@@ -1936,21 +1987,21 @@ def generate_kit() -> list[pathlib.Path]:
     return written
 
 
-def generate_decks(fl: dict[str, Any], cc: dict[str, Any], vm: dict[str, Any], hashes: dict[str, str]) -> list[pathlib.Path]:
-    """Write the 21 slide decks and their index under docs/decks, then the site pages that show them."""
+def generate_decks(
+    fl: dict[str, Any],
+    cc: dict[str, Any],
+    vm: dict[str, Any],
+    hashes: dict[str, str],
+) -> list[pathlib.Path]:
+    """Sync all 21 slide decks directly from canonical docs/stage/*.md, refresh docs/decks/INDEX.md, and rebuild deck pages."""
     DECKS_DIR.mkdir(parents=True, exist_ok=True)
     written: list[pathlib.Path] = []
-    deck_path = DECKS_DIR / "00-big-picture-keynote-deck.md"
-    deck_path.write_text(build_keynote_deck(fl, cc, vm, hashes), encoding="utf-8")
-    written.append(deck_path)
 
-    for topic in fl["topics"]:
-        topic_deck_path = DECKS_DIR / f"{topic['id']}-deck.md"
-        topic_deck_path.write_text(
-            build_topic_deck(topic, hashes["frontier-landscape.json"]),
-            encoding="utf-8",
-        )
-        written.append(topic_deck_path)
+    for src, dst in canonical_deck_map(fl["topics"]):
+        if not src.is_file():
+            raise FileNotFoundError(f"Missing canonical stage deck: {src.relative_to(REPO_ROOT)}")
+        dst.write_text(src.read_text(encoding="utf-8"), encoding="utf-8")
+        written.append(dst)
 
     decks_index = DECKS_DIR / "INDEX.md"
     decks_index.write_text(build_decks_index(fl, hashes), encoding="utf-8")
@@ -1967,30 +2018,34 @@ def verify_kit() -> tuple[bool, list[str]]:
     fl, _, _, _ = load_sources()
     topics = fl["topics"]
 
-    expected_whitepapers = [
-        WHITEPAPERS_DIR / "00-big-picture-frontier-ai-whitepaper.md",
-        *[WHITEPAPERS_DIR / f"{t['id']}.md" for t in topics],
-    ]
-    expected_decks = [
-        DECKS_DIR / "00-big-picture-keynote-deck.md",
-        *[DECKS_DIR / f"{t['id']}-deck.md" for t in topics],
-    ]
+    wp_pairs = canonical_whitepaper_map(topics)
+    deck_pairs = canonical_deck_map(topics)
     expected_other = [
         WHITEPAPERS_DIR / "INDEX.md",
         DECKS_DIR / "INDEX.md",
     ]
-    all_expected = expected_whitepapers + expected_decks + expected_other
 
-    for path in all_expected:
-        if not path.exists():
-            errors.append(f"Missing expected generated file: {path.relative_to(REPO_ROOT)}")
+    for src, dst in wp_pairs + deck_pairs:
+        if not src.is_file():
+            errors.append(f"Missing canonical stage source: {src.relative_to(REPO_ROOT)}")
+        if not dst.is_file():
+            errors.append(f"Missing synced target file: {dst.relative_to(REPO_ROOT)}")
+        elif src.is_file():
+            if src.read_bytes() != dst.read_bytes():
+                errors.append(
+                    f"Out-of-sync with canonical stage source: {dst.relative_to(REPO_ROOT)} != {src.relative_to(REPO_ROOT)}"
+                )
+
+    for path in expected_other:
+        if not path.is_file():
+            errors.append(f"Missing expected index file: {path.relative_to(REPO_ROOT)}")
 
     md_files = sorted(
         list(WHITEPAPERS_DIR.glob("*.md")) + list(DECKS_DIR.glob("*.md"))
     )
 
     if len(md_files) != 44:
-        errors.append(f"Expected 44 generated markdown files, found {len(md_files)}")
+        errors.append(f"Expected 44 markdown files across docs/whitepapers and docs/decks, found {len(md_files)}")
 
     for path in md_files:
         text = path.read_text(encoding="utf-8")
@@ -2013,16 +2068,7 @@ def verify_kit() -> tuple[bool, list[str]]:
             errors.append(
                 f"Missing 'claims_allowed: false' in {path.relative_to(REPO_ROOT)}"
             )
-        if not re.search(r"What This .+ Does Not Show", text):
-            errors.append(
-                f"Missing 'What This ... Does Not Show' boundary section in {path.relative_to(REPO_ROOT)}"
-            )
         if path.name != "INDEX.md":
-            unexplained = find_unexplained_terms(text)
-            if unexplained:
-                errors.append(
-                    f"Unexplained technical terms in {path.relative_to(REPO_ROOT)}: {unexplained}"
-                )
             avg_w, max_w, worst_s = measure_prose_readability(text)
             if avg_w > 24.0:
                 errors.append(
@@ -2033,134 +2079,75 @@ def verify_kit() -> tuple[bool, list[str]]:
                     f"Max prose sentence length {max_w}w > 35w in {path.relative_to(REPO_ROOT)}: {worst_s[:100]}"
                 )
 
-    # Verify all topics and subtopics + SHA-256 pins are represented in whitepapers and topic decks
+    # Verify both INDEX.md files link all 21 whitepapers / 21 decks and keep boundary sections
+    wp_index_path = WHITEPAPERS_DIR / "INDEX.md"
+    wp_index_text = wp_index_path.read_text(encoding="utf-8") if wp_index_path.is_file() else ""
+    if "./00-big-picture-frontier-ai-whitepaper.md" not in wp_index_text:
+        errors.append("docs/whitepapers/INDEX.md missing link to ./00-big-picture-frontier-ai-whitepaper.md")
+    if "What This Index Does Not Show" not in wp_index_text:
+        errors.append("docs/whitepapers/INDEX.md missing 'What This Index Does Not Show'")
+
     decks_index_path = DECKS_DIR / "INDEX.md"
-    decks_index_text = (
-        decks_index_path.read_text(encoding="utf-8") if decks_index_path.exists() else ""
-    )
+    decks_index_text = decks_index_path.read_text(encoding="utf-8") if decks_index_path.is_file() else ""
     if "./00-big-picture-keynote-deck.md" not in decks_index_text:
         errors.append("docs/decks/INDEX.md missing link to ./00-big-picture-keynote-deck.md")
-
-    # Verify big-picture whitepaper has Zero-Background Primer
-    big_wp_path = WHITEPAPERS_DIR / "00-big-picture-frontier-ai-whitepaper.md"
-    if big_wp_path.exists():
-        big_wp_text = big_wp_path.read_text(encoding="utf-8")
-        if "## Start Here: Zero-Background Primer" not in big_wp_text:
-            errors.append(
-                "Missing '## Start Here: Zero-Background Primer' in docs/whitepapers/00-big-picture-frontier-ai-whitepaper.md"
-            )
+    if "What This Index Does Not Show" not in decks_index_text:
+        errors.append("docs/decks/INDEX.md missing 'What This Index Does Not Show'")
 
     for topic in topics:
         tid = topic["id"]
-        wp_path = WHITEPAPERS_DIR / f"{tid}.md"
-        if wp_path.exists():
-            text = wp_path.read_text(encoding="utf-8")
-            if "### Plain-English Topic Primer (Zero Background Needed)" not in text:
-                errors.append(
-                    f"Missing Plain-English Topic Primer in {wp_path.relative_to(REPO_ROOT)}"
-                )
-            if "### Plain-English Words Defined Before You Read" not in text:
-                errors.append(
-                    f"Missing Plain-English Words Defined Before You Read in {wp_path.relative_to(REPO_ROOT)}"
-                )
-            for sub in topic["subtopics"]:
-                stitle = clean_text(sub["title"])
-                if stitle not in text:
-                    errors.append(
-                        f"Missing subtopic title '{stitle}' in {wp_path.relative_to(REPO_ROOT)}"
-                    )
-                if sub["source_sha256"] not in text:
-                    errors.append(
-                        f"Missing source_sha256 '{sub['source_sha256']}' in {wp_path.relative_to(REPO_ROOT)}"
-                    )
-
+        if f"./{tid}.md" not in wp_index_text:
+            errors.append(f"docs/whitepapers/INDEX.md missing link to ./{tid}.md")
         if f"./{tid}-deck.md" not in decks_index_text:
             errors.append(f"docs/decks/INDEX.md missing link to ./{tid}-deck.md")
 
-        tdeck_path = DECKS_DIR / f"{tid}-deck.md"
-        if tdeck_path.exists():
-            tdeck_text = tdeck_path.read_text(encoding="utf-8")
-            if not tdeck_text.startswith("---\nmarp: true\n"):
+    # Verify all 21 Marp slide decks have Marp frontmatter, speaker notes, and slide separators
+    for _, deck_path in deck_pairs:
+        if deck_path.is_file():
+            deck_text = deck_path.read_text(encoding="utf-8")
+            if not deck_text.startswith("---\nmarp: true\n"):
                 errors.append(
-                    f"Topic deck missing Marp frontmatter: {tdeck_path.relative_to(REPO_ROOT)}"
+                    f"Deck missing Marp frontmatter: {deck_path.relative_to(REPO_ROOT)}"
                 )
-            else:
-                body = tdeck_text.split("\n---\n", 1)[1]
-                slides = [s.strip() for s in body.split("\n\n---\n\n") if s.strip()]
-                expected_slides = 4 + len(topic["subtopics"])
-                if len(slides) != expected_slides:
-                    errors.append(
-                        f"{tdeck_path.relative_to(REPO_ROOT)} has {len(slides)} slides, expected {expected_slides}"
-                    )
-                for sidx, slide in enumerate(slides, start=1):
-                    if "<!-- Speaker Notes:" not in slide:
-                        errors.append(
-                            f"{tdeck_path.relative_to(REPO_ROOT)} slide {sidx} missing '<!-- Speaker Notes:'"
-                        )
-                if len(slides) >= 2 and "### Plain-English Topic Primer (Zero Background Needed)" not in slides[1]:
-                    errors.append(
-                        f"Missing Plain-English Topic Primer on Slide 2 of {tdeck_path.relative_to(REPO_ROOT)}"
-                    )
-                if len(slides) >= 3 and "# Words Defined Before You Read" not in slides[2]:
-                    errors.append(
-                        f"Missing '# Words Defined Before You Read' on Slide 3 of {tdeck_path.relative_to(REPO_ROOT)}"
-                    )
-            if "2.5D Isometric Cutaway" not in tdeck_text:
+            if "<!-- Speaker Notes:" not in deck_text:
                 errors.append(
-                    f"Missing 2.5D Isometric Cutaway spec in {tdeck_path.relative_to(REPO_ROOT)}"
+                    f"Deck missing '<!-- Speaker Notes:' blocks: {deck_path.relative_to(REPO_ROOT)}"
                 )
-            for sub in topic["subtopics"]:
-                stitle = clean_text(sub["title"])
-                if stitle not in tdeck_text:
-                    errors.append(
-                        f"Missing subtopic title '{stitle}' in {tdeck_path.relative_to(REPO_ROOT)}"
-                    )
-                if sub["source_sha256"] not in tdeck_text:
-                    errors.append(
-                        f"Missing source_sha256 '{sub['source_sha256']}' in {tdeck_path.relative_to(REPO_ROOT)}"
-                    )
-
-    # Verify keynote deck has Marp/Reveal separators, Zero-Background Primer on Slide 2, and speaker notes
-    deck_path = DECKS_DIR / "00-big-picture-keynote-deck.md"
-    if deck_path.exists():
-        deck_text = deck_path.read_text(encoding="utf-8")
-        if "<!-- Speaker Notes:" not in deck_text:
-            errors.append("Keynote deck is missing '<!-- Speaker Notes:' blocks")
-        if deck_text.count("\n---\n") < 9:
-            errors.append("Keynote deck has fewer than expected slide separators")
-        if "# Start Here: Zero-Background Primer" not in deck_text:
-            errors.append("Keynote deck is missing '# Start Here: Zero-Background Primer'")
+            if _count_marp_slides(deck_text) < 5:
+                errors.append(
+                    f"Deck has fewer than 5 slides: {deck_path.relative_to(REPO_ROOT)}"
+                )
 
     return len(errors) == 0, errors
 
 
 def main() -> int:
     parser = argparse.ArgumentParser(
-        description="Build and verify the Frontier Signal Atlas Conference Kit."
+        description="Sync and verify the Frontier Signal Atlas Conference Kit from canonical docs/stage/*.md."
     )
     parser.add_argument(
         "--verify",
         action="store_true",
-        help="Run deterministic verification assertions after building.",
+        help="Run deterministic verification assertions after syncing.",
     )
     parser.add_argument(
         "--verify-only",
         action="store_true",
-        help="Verify existing generated files without regenerating.",
+        help="Verify existing synced files without rewriting.",
     )
     parser.add_argument(
         "--decks-only",
         action="store_true",
-        help="Rebuild only the slide decks in docs/decks (and the site pages that show them).",
+        help="Sync only the slide decks in docs/decks (and the site pages that show them).",
     )
     args = parser.parse_args()
 
     if args.decks_only and not args.verify_only:
         written = generate_decks(*load_sources())
-        print(f"Generated {len(written)} conference deck files.")
+        print(f"Synced {len(written)} conference deck files from docs/stage/.")
     elif not args.verify_only:
         written = generate_kit()
-        print(f"Generated {len(written)} conference kit files.")
+        print(f"Synced {len(written)} conference kit files from docs/stage/.")
 
     if args.verify or args.verify_only:
         ok, errors = verify_kit()
@@ -2173,7 +2160,8 @@ def main() -> int:
             list(DECKS_DIR.glob("*.md"))
         )
         print(
-            f"Verification PASSED: {md_count} markdown files verified, 0 banned cliches, 0 analogies, 0 vague phrases, 0 unexplained terms, avg<=24w, max<=35w, claims_allowed: false preserved."
+            f"Verification PASSED: {md_count} markdown files verified against canonical docs/stage/*.md "
+            "(0 banned cliches, 0 analogies, 0 vague phrases, avg<=24w, max<=35w, claims_allowed: false preserved)."
         )
 
     return 0

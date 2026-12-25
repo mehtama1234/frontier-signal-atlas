@@ -7,39 +7,42 @@
   <link rel="stylesheet" href="../style.css" />
   <link rel="stylesheet" href="../signal-desk-theme.css" />
   <script defer src="../cmd-palette.js"></script>
+  <link rel="stylesheet" href="../assets/s2s-editorial.css" />
 </head>
 <body>
   <header class="topbar">
     <a class="brand" href="../index.html">Frontier Signal Atlas</a>
-    <nav class="nav"><a href="../index.html" class="">Themes</a><a href="../world-models.html" class="">World Models Radar</a><a href="../matrix.html" class="">3-Lens Matrix</a><a href="../labs.html" class="">Zero-GPU Labs</a><a href="../workbench.html" class="">Review Workbench</a><a href="../watchlist.html" class="">Watchlist</a><a href="../opportunities.html" class="">Collision Bets</a><a href="../papers.html" class="">Papers</a><a href="../whitepapers.html" class="active">Whitepapers</a><a href="../decks.html" class="">Conference Decks</a><a href="../prototypes.html" class="">Prototypes</a><a href="../vision.html" class="">Vision</a><a href="../digest.html" class="">Digest</a><a href="../course-bridge.html" class="">27-Repo Portal</a><a href="../graph.html" class="">Concept Graph</a><a href="../search.html" class="">Master Search</a><a href="../fleet.html" class="">Fleet Launcher</a><a href="../opportunities-radar.html" class="">2027-2031 Radar</a><a href="../studio.html" class="">Studio</a><a href="../os/index.html" class="">OS Studio (39 Courses)</a></nav>
+    <nav class="nav"><a href="../index.html" class="">Themes</a><a href="../world-models.html" class="">World Models Radar</a><a href="../matrix.html" class="">3-Lens Matrix</a><a href="../labs.html" class="">Local Labs</a><a href="../workbench.html" class="">Review Workbench</a><a href="../watchlist.html" class="">Watchlist</a><a href="../opportunities.html" class="">Collision Bets</a><a href="../papers.html" class="">Papers</a><a href="../whitepapers.html" class="active">Whitepapers</a><a href="../decks.html" class="">Conference Decks</a><a href="../prototypes.html" class="">Prototypes</a><a href="../vision.html" class="">Vision</a><a href="../digest.html" class="">Digest</a><a href="../course-bridge.html" class="">27-Repo Portal</a><a href="../graph.html" class="">Concept Graph</a><a href="../search.html" class="">Master Search</a><a href="../fleet.html" class="">Fleet Launcher</a><a href="../opportunities-radar.html" class="">2027-2031 Radar</a><a href="../studio.html" class="">Studio</a><a href="../os/index.html" class="">OS Studio (39 Courses)</a></nav>
   </header>
   <section class="hero"><div class="hero-inner"><p class="eyebrow">Whitepaper · Boundary Constraint</p>
 <h1>Why Faster Code Generation Stalls Without Hard Checks and Authority Maps</h1>
-<p class="lede">Coding programs can write thousands of lines in minutes, flooding human reviewers with neat-looking edits that hide quiet bugs.</p>
-<div style="display:flex;flex-wrap:wrap;gap:0.6rem;margin-top:0.8rem;font-family:-apple-system,BlinkMacSystemFont,Segoe UI,sans-serif;">
-  <a class="pill" style="background:#a64b2a;color:#fffdf9;border-color:#d6987a;font-weight:700;" href="../pdf/whitepapers/wp-04-ai-native-software-factories-and-vericoding.pdf" target="_blank" rel="noopener">Download PDF</a>
-  <button class="btn" style="background:transparent;color:#faf6f0;border:1px solid rgba(250,246,240,0.45);" onclick="window.print()">Print Page</button>
+<p class="lede">Writing code ten times faster only jams human review until every change passes clear ownership rules, automated checks, and safe test rooms.</p>
+<div style="display:flex;flex-wrap:wrap;gap:0.6rem;margin-top:0.8rem;font-family:var(--font-ui,Inter,system-ui,sans-serif);">
+  <a class="pill" style="background:#9b4019;color:#fbf8f2;border-color:#9b4019;font-weight:700;" href="../pdf/whitepapers/wp-04-ai-native-software-factories-and-vericoding.pdf" target="_blank" rel="noopener">Download PDF</a>
+  <button class="pill" style="background:#fbf8f2;color:#211a16;border:1px solid #dccfba;cursor:pointer;" onclick="window.print()">Print Page</button>
   <a class="pill" href="../whitepapers.html">&larr; All Whitepapers</a>
   <a class="pill" href="../decks.html">Slide Decks &rarr;</a>
 </div></div></section>
-  <main class="wrap"><h2>1. The Core Idea</h2>
+  <main class="wrap"><h2 style="margin-top:2rem;margin-bottom:0.25rem;">Faster Code Generation Stalls Without Hard Automated Checks and Authority Maps</h2>
+<p style="margin:0 0 0.85rem;color:var(--muted);font-size:0.95rem;">Writing thousands of lines in minutes overwhelms human reviewers and lets subtle bugs slip into production.</p>
 <div class="panel">
   <p style="margin-top:0;"><strong>The Question:</strong> Why does generating code ten times faster still leave engineering teams stuck waiting to ship safely?</p>
   <p style="margin-bottom:0;">Writing a fast draft is cheap, while proving that the draft does not break hidden rules is hard. Without a clear map of what can change and a locked cage that tests every rule, humans become the bottleneck reading endless diffs. Moving checks into automatic gates restores safe speed.</p>
 </div>
 
-<h2>2. How It Works</h2>
+<h2 style="margin-top:2rem;margin-bottom:0.25rem;">How Automated Test Gates and Ownership Maps Catch Silent Code Regressions</h2>
+<p style="margin:0 0 0.85rem;color:var(--muted);font-size:0.95rem;">Why generation speed only improves delivery when strict static, type, and test gates run first.</p>
 <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(320px,1fr));gap:1rem;margin:1rem 0;">
   <div><svg viewBox="0 0 560 330" role="img" aria-label="Rule Vault -&gt; Code Builder -&gt; Type / Test / Sandbox Airlock" class="iso25d-svg" xmlns="http://www.w3.org/2000/svg" style="width:100%;height:auto;display:block;border-radius:10px;background:linear-gradient(155deg,#fffdf9 0%,#faf6f0 55%,#f2e8da 100%);border:1px solid #d5c7b4;">
   <defs>
     <radialGradient id="isoGlow-32c0f917" cx="50%" cy="52%" r="54%">
-      <stop offset="0%" stop-color="#a64b2a" stop-opacity="0.10" />
-      <stop offset="100%" stop-color="#a64b2a" stop-opacity="0" />
+      <stop offset="0%" stop-color="#9e4222" stop-opacity="0.10" />
+      <stop offset="100%" stop-color="#9e4222" stop-opacity="0" />
     </radialGradient>
   </defs>
   <rect x="0" y="0" width="560" height="330" fill="url(#isoGlow-32c0f917)" />
-  <rect x="16" y="12" width="188" height="21" rx="10.5" fill="#efe7dc" stroke="#a64b2a" stroke-opacity="0.65" stroke-width="0.9" />
-  <text x="110.0" y="25.8" text-anchor="middle" font-size="8.8" font-weight="700" letter-spacing="0.05em" fill="#a64b2a" font-family="-apple-system,BlinkMacSystemFont,Segoe UI,sans-serif">PILLAR · HARD BOUNDARY WALL</text>
+  <rect x="16" y="12" width="254" height="21" rx="10.5" fill="#efe7dc" stroke="#9e4222" stroke-opacity="0.65" stroke-width="0.9" />
+  <text x="143.0" y="25.8" text-anchor="middle" font-size="8.8" font-weight="700" letter-spacing="0.05em" fill="#9e4222" font-family="-apple-system,BlinkMacSystemFont,Segoe UI,sans-serif">PILLAR · HARD PHYSICAL &amp; SAFETY LIMITS</text>
   <text x="544" y="25.5" text-anchor="end" font-size="8.8" fill="#66584f" font-family="ui-monospace,SFMono-Regular,monospace">2.5D DIAGRAM</text>
   <text x="18" y="51" font-size="13" font-weight="700" fill="#2c221e" font-family="Georgia,serif">Rule Vault -&gt; Code Builder -&gt; Type / Test / Sandbox Airlock</text>
   <line x1="16" y1="60" x2="544" y2="60" stroke="#e4d8c8" stroke-width="0.8" />
@@ -59,16 +62,16 @@
   <line x1="194.3" y1="209.2" x2="322.9" y2="283.5" stroke="rgba(44,34,30,0.10)" stroke-width="0.75" />
   <line x1="180.0" y1="217.5" x2="308.6" y2="291.8" stroke="rgba(44,34,30,0.10)" stroke-width="0.75" />
   <polygon points="240.0,191.9 260.0,203.5 222.8,224.9 202.8,213.4" fill="rgba(44,34,30,0.14)" />
-  <polygon points="202.8,209.2 222.8,220.8 222.8,181.2 202.8,169.7" fill="#345270" stroke="rgba(44,34,30,0.45)" stroke-width="0.9" />
-  <polygon points="260.0,199.3 222.8,220.8 222.8,181.2 260.0,159.8" fill="#22384e" stroke="rgba(44,34,30,0.45)" stroke-width="0.9" />
-  <polygon points="240.0,148.2 260.0,159.8 222.8,181.2 202.8,169.7" fill="#4c7296" stroke="rgba(44,34,30,0.45)" stroke-width="0.9" />
+  <polygon points="202.8,209.2 222.8,220.8 222.8,181.2 202.8,169.7" fill="#69574a" stroke="rgba(44,34,30,0.45)" stroke-width="0.9" />
+  <polygon points="260.0,199.3 222.8,220.8 222.8,181.2 260.0,159.8" fill="#261b15" stroke="rgba(44,34,30,0.45)" stroke-width="0.9" />
+  <polygon points="240.0,148.2 260.0,159.8 222.8,181.2 202.8,169.7" fill="#8c725e" stroke="rgba(44,34,30,0.45)" stroke-width="0.9" />
   <polygon points="278.6,204.3 286.4,208.8 232.1,240.2 224.3,235.7" fill="rgba(44,34,30,0.14)" />
   <polygon points="224.3,231.5 232.1,236.1 232.1,186.6 224.3,182.0" fill="#9b6412" stroke="rgba(44,34,30,0.45)" stroke-width="0.9" />
   <polygon points="286.4,204.7 232.1,236.1 232.1,186.6 286.4,155.2" fill="#6e4408" stroke="rgba(44,34,30,0.45)" stroke-width="0.9" />
   <polygon points="278.6,150.7 286.4,155.2 232.1,186.6 224.3,182.0" fill="#c78624" stroke="rgba(44,34,30,0.45)" stroke-width="0.9" />
   <polygon points="298.6,215.8 306.4,220.4 252.1,251.7 244.3,247.2" fill="rgba(44,34,30,0.14)" />
-  <polygon points="244.3,243.1 252.1,247.6 252.1,191.5 244.3,187.0" fill="#a64b2a" stroke="rgba(44,34,30,0.45)" stroke-width="0.9" />
-  <polygon points="306.4,216.3 252.1,247.6 252.1,191.5 306.4,160.2" fill="#75321a" stroke="rgba(44,34,30,0.45)" stroke-width="0.9" />
+  <polygon points="244.3,243.1 252.1,247.6 252.1,191.5 244.3,187.0" fill="#9e4222" stroke="rgba(44,34,30,0.45)" stroke-width="0.9" />
+  <polygon points="306.4,216.3 252.1,247.6 252.1,191.5 306.4,160.2" fill="#6b2a14" stroke="rgba(44,34,30,0.45)" stroke-width="0.9" />
   <polygon points="298.6,155.6 306.4,160.2 252.1,191.5 244.3,187.0" fill="#c25b3a" stroke="rgba(44,34,30,0.45)" stroke-width="0.9" />
   <polygon points="318.6,227.4 326.4,231.9 272.1,263.3 264.3,258.8" fill="rgba(44,34,30,0.14)" />
   <polygon points="264.3,254.6 272.1,259.2 272.1,209.7 264.3,205.1" fill="#3b2e28" stroke="rgba(44,34,30,0.45)" stroke-width="0.9" />
@@ -79,27 +82,27 @@
   <polygon points="250.0,249.7 237.1,257.1 237.1,242.3 250.0,234.8" fill="#4d1f0e" stroke="rgba(44,34,30,0.45)" stroke-width="0.9" />
   <polygon points="237.1,227.4 250.0,234.8 237.1,242.3 224.3,234.8" fill="#a64b2a" stroke="rgba(44,34,30,0.45)" stroke-width="0.9" />
   <polygon points="330.0,243.9 354.3,257.9 317.2,279.4 292.9,265.4" fill="rgba(44,34,30,0.14)" />
-  <polygon points="292.9,261.2 317.2,275.2 317.2,238.9 292.9,224.9" fill="#1f5f5b" stroke="rgba(44,34,30,0.45)" stroke-width="0.9" />
-  <polygon points="354.3,253.8 317.2,275.2 317.2,238.9 354.3,217.5" fill="#15423f" stroke="rgba(44,34,30,0.45)" stroke-width="0.9" />
-  <polygon points="330.0,203.5 354.3,217.5 317.2,238.9 292.9,224.9" fill="#2d7a74" stroke="rgba(44,34,30,0.45)" stroke-width="0.9" />
-  <line x1="241.4" y1="182.0" x2="311.4" y2="222.4" stroke="#1f5f5b" stroke-width="2.8" stroke-linecap="round" /><circle cx="311.4" cy="222.4" r="3.4" fill="#1f5f5b" />
+  <polygon points="292.9,261.2 317.2,275.2 317.2,238.9 292.9,224.9" fill="#5a4537" stroke="rgba(44,34,30,0.45)" stroke-width="0.9" />
+  <polygon points="354.3,253.8 317.2,275.2 317.2,238.9 354.3,217.5" fill="#3d2c22" stroke="rgba(44,34,30,0.45)" stroke-width="0.9" />
+  <polygon points="330.0,203.5 354.3,217.5 317.2,238.9 292.9,224.9" fill="#7c6452" stroke="rgba(44,34,30,0.45)" stroke-width="0.9" />
+  <line x1="241.4" y1="182.0" x2="311.4" y2="222.4" stroke="#5a4537" stroke-width="2.8" stroke-linecap="round" /><circle cx="311.4" cy="222.4" r="3.4" fill="#5a4537" />
   <line x1="265.7" y1="210.9" x2="244.3" y2="236.5" stroke="#a64b2a" stroke-width="2.0" stroke-dasharray="6 4" stroke-linecap="round" /><circle cx="244.3" cy="236.5" r="3.4" fill="#a64b2a" />
-  <text x="128" y="102" text-anchor="middle" font-size="11" font-weight="700" fill="#2b4d6e" font-family="-apple-system,BlinkMacSystemFont,Segoe UI,sans-serif">Clear Rules &amp; Tests</text><text x="128" y="115" text-anchor="middle" font-size="9.5" fill="#66584f" font-family="-apple-system,BlinkMacSystemFont,Segoe UI,sans-serif">Machine-checkable spec</text>
-  <text x="284" y="84" text-anchor="middle" font-size="11" font-weight="700" fill="#a64b2a" font-family="-apple-system,BlinkMacSystemFont,Segoe UI,sans-serif">Compiler + Sandbox</text><text x="284" y="97" text-anchor="middle" font-size="9.5" fill="#66584f" font-family="-apple-system,BlinkMacSystemFont,Segoe UI,sans-serif">Blocks unsafe changes</text>
-  <text x="436" y="104" text-anchor="middle" font-size="11" font-weight="700" fill="#1f5f5b" font-family="-apple-system,BlinkMacSystemFont,Segoe UI,sans-serif">Scoped Merge Gate</text><text x="436" y="117" text-anchor="middle" font-size="9.5" fill="#66584f" font-family="-apple-system,BlinkMacSystemFont,Segoe UI,sans-serif">Small blast radius</text>
+  <text x="128" y="102" text-anchor="middle" font-size="11" font-weight="700" fill="#4d3a2d" font-family="-apple-system,BlinkMacSystemFont,Segoe UI,sans-serif">Clear Rules &amp; Tests</text><text x="128" y="115" text-anchor="middle" font-size="9.5" fill="#66584f" font-family="-apple-system,BlinkMacSystemFont,Segoe UI,sans-serif">Machine-checkable spec</text>
+  <text x="284" y="84" text-anchor="middle" font-size="11" font-weight="700" fill="#9e4222" font-family="-apple-system,BlinkMacSystemFont,Segoe UI,sans-serif">Compiler + Sandbox</text><text x="284" y="97" text-anchor="middle" font-size="9.5" fill="#66584f" font-family="-apple-system,BlinkMacSystemFont,Segoe UI,sans-serif">Blocks unsafe changes</text>
+  <text x="436" y="104" text-anchor="middle" font-size="11" font-weight="700" fill="#5a4537" font-family="-apple-system,BlinkMacSystemFont,Segoe UI,sans-serif">Scoped Merge Gate</text><text x="436" y="117" text-anchor="middle" font-size="9.5" fill="#66584f" font-family="-apple-system,BlinkMacSystemFont,Segoe UI,sans-serif">Small blast radius</text>
   <line x1="16" y1="300" x2="544" y2="300" stroke="#d5c7b4" stroke-width="0.9" />
   <text x="18" y="317" font-size="10" fill="#4f433b" font-family="-apple-system,BlinkMacSystemFont,Segoe UI,sans-serif">Automated compilers and sandbox tests catch bugs before human review.</text>
 </svg></div>
   <div><svg viewBox="0 0 560 330" role="img" aria-label="Hard Boundary Wall — Physics &amp; Safety Fences Cannot Be Averaged" class="iso25d-svg" xmlns="http://www.w3.org/2000/svg" style="width:100%;height:auto;display:block;border-radius:10px;background:linear-gradient(155deg,#fffdf9 0%,#faf6f0 55%,#f2e8da 100%);border:1px solid #d5c7b4;">
   <defs>
     <radialGradient id="isoGlow-8a6d3f98" cx="50%" cy="52%" r="54%">
-      <stop offset="0%" stop-color="#a64b2a" stop-opacity="0.10" />
-      <stop offset="100%" stop-color="#a64b2a" stop-opacity="0" />
+      <stop offset="0%" stop-color="#9e4222" stop-opacity="0.10" />
+      <stop offset="100%" stop-color="#9e4222" stop-opacity="0" />
     </radialGradient>
   </defs>
   <rect x="0" y="0" width="560" height="330" fill="url(#isoGlow-8a6d3f98)" />
-  <rect x="16" y="12" width="140" height="21" rx="10.5" fill="#efe7dc" stroke="#a64b2a" stroke-opacity="0.65" stroke-width="0.9" />
-  <text x="86.0" y="25.8" text-anchor="middle" font-size="8.8" font-weight="700" letter-spacing="0.05em" fill="#a64b2a" font-family="-apple-system,BlinkMacSystemFont,Segoe UI,sans-serif">FUNDAMENTAL LIMIT 5</text>
+  <rect x="16" y="12" width="140" height="21" rx="10.5" fill="#efe7dc" stroke="#9e4222" stroke-opacity="0.65" stroke-width="0.9" />
+  <text x="86.0" y="25.8" text-anchor="middle" font-size="8.8" font-weight="700" letter-spacing="0.05em" fill="#9e4222" font-family="-apple-system,BlinkMacSystemFont,Segoe UI,sans-serif">FUNDAMENTAL LIMIT 5</text>
   <text x="544" y="25.5" text-anchor="end" font-size="8.8" fill="#66584f" font-family="ui-monospace,SFMono-Regular,monospace">2.5D DIAGRAM</text>
   <text x="18" y="51" font-size="13" font-weight="700" fill="#2c221e" font-family="Georgia,serif">Hard Boundary Wall — Physics &amp; Safety Fences Cannot Be Averaged</text>
   <line x1="16" y1="60" x2="544" y2="60" stroke="#e4d8c8" stroke-width="0.8" />
@@ -119,19 +122,19 @@
   <line x1="191.7" y1="206.5" x2="324.2" y2="283.0" stroke="rgba(44,34,30,0.10)" stroke-width="0.75" />
   <line x1="176.9" y1="215.0" x2="309.4" y2="291.5" stroke="rgba(44,34,30,0.10)" stroke-width="0.75" />
   <polygon points="253.5,193.8 291.8,215.8 247.6,241.3 209.3,219.2" fill="rgba(44,34,30,0.14)" />
-  <polygon points="209.3,215.0 247.6,237.1 247.6,203.1 209.3,181.0" fill="#345270" stroke="rgba(44,34,30,0.45)" stroke-width="0.9" />
-  <polygon points="291.8,211.6 247.6,237.1 247.6,203.1 291.8,177.6" fill="#22384e" stroke="rgba(44,34,30,0.45)" stroke-width="0.9" />
-  <polygon points="253.5,155.5 291.8,177.6 247.6,203.1 209.3,181.0" fill="#4c7296" stroke="rgba(44,34,30,0.45)" stroke-width="0.9" />
+  <polygon points="209.3,215.0 247.6,237.1 247.6,203.1 209.3,181.0" fill="#69574a" stroke="rgba(44,34,30,0.45)" stroke-width="0.9" />
+  <polygon points="291.8,211.6 247.6,237.1 247.6,203.1 291.8,177.6" fill="#261b15" stroke="rgba(44,34,30,0.45)" stroke-width="0.9" />
+  <polygon points="253.5,155.5 291.8,177.6 247.6,203.1 209.3,181.0" fill="#8c725e" stroke="rgba(44,34,30,0.45)" stroke-width="0.9" />
   <polygon points="308.0,211.6 316.1,216.3 248.3,255.4 240.2,250.7" fill="rgba(44,34,30,0.14)" />
-  <polygon points="240.2,246.4 248.3,251.1 248.3,186.5 240.2,181.8" fill="#a64b2a" stroke="rgba(44,34,30,0.45)" stroke-width="0.9" />
-  <polygon points="316.1,212.0 248.3,251.1 248.3,186.5 316.1,147.4" fill="#75321a" stroke="rgba(44,34,30,0.45)" stroke-width="0.9" />
+  <polygon points="240.2,246.4 248.3,251.1 248.3,186.5 240.2,181.8" fill="#9e4222" stroke="rgba(44,34,30,0.45)" stroke-width="0.9" />
+  <polygon points="316.1,212.0 248.3,251.1 248.3,186.5 316.1,147.4" fill="#6b2a14" stroke="rgba(44,34,30,0.45)" stroke-width="0.9" />
   <polygon points="308.0,142.8 316.1,147.4 248.3,186.5 240.2,181.8" fill="#c25b3a" stroke="rgba(44,34,30,0.45)" stroke-width="0.9" />
   <polygon points="310.9,226.9 349.2,249.0 305.0,274.5 266.7,252.4" fill="rgba(44,34,30,0.14)" />
   <polygon points="266.7,248.2 305.0,270.2 305.0,261.8 266.7,239.7" fill="rgba(166,75,42,0.20)" stroke="#a64b2a" stroke-width="0.9" />
   <polygon points="349.2,244.8 305.0,270.2 305.0,261.8 349.2,236.2" fill="rgba(117,50,26,0.26)" stroke="#a64b2a" stroke-width="0.9" />
   <polygon points="310.9,214.2 349.2,236.2 305.0,261.8 266.7,239.7" fill="rgba(166,75,42,0.14)" stroke="#a64b2a" stroke-width="0.9" />
   <line x1="262.3" y1="186.1" x2="273.4" y2="192.5" stroke="#8a5a00" stroke-width="2.6" stroke-linecap="round" /><circle cx="273.4" cy="192.5" r="3.4" fill="#8a5a00" />
-  <text x="152" y="120" text-anchor="middle" font-size="11" font-weight="700" fill="#2b4d6e" font-family="-apple-system,BlinkMacSystemFont,Segoe UI,sans-serif">Safe Feasible Region</text><text x="152" y="133" text-anchor="middle" font-size="9.5" fill="#66584f" font-family="-apple-system,BlinkMacSystemFont,Segoe UI,sans-serif">Optimum sits on edge</text>
+  <text x="152" y="120" text-anchor="middle" font-size="11" font-weight="700" fill="#4d3a2d" font-family="-apple-system,BlinkMacSystemFont,Segoe UI,sans-serif">Safe Feasible Region</text><text x="152" y="133" text-anchor="middle" font-size="9.5" fill="#66584f" font-family="-apple-system,BlinkMacSystemFont,Segoe UI,sans-serif">Optimum sits on edge</text>
   <text x="296" y="92" text-anchor="middle" font-size="11" font-weight="700" fill="#a64b2a" font-family="-apple-system,BlinkMacSystemFont,Segoe UI,sans-serif">Hard Physical / Safety Wall</text><text x="296" y="105" text-anchor="middle" font-size="9.5" fill="#66584f" font-family="-apple-system,BlinkMacSystemFont,Segoe UI,sans-serif">Cannot be averaged away</text>
   <text x="426" y="168" text-anchor="middle" font-size="11" font-weight="700" fill="#75321a" font-family="-apple-system,BlinkMacSystemFont,Segoe UI,sans-serif">Forbidden Zone</text><text x="426" y="181" text-anchor="middle" font-size="9.5" fill="#66584f" font-family="-apple-system,BlinkMacSystemFont,Segoe UI,sans-serif">Crash or rule breach</text>
   <line x1="16" y1="300" x2="544" y2="300" stroke="#d5c7b4" stroke-width="0.9" />
@@ -139,14 +142,16 @@
 </svg></div>
 </div>
 
-<h2>3. The Problem, Why It Is Hard, and What Works</h2>
+<h2 style="margin-top:2rem;margin-bottom:0.25rem;">Review Bottlenecks Turn Cheap Code Generation Into Expensive Outages</h2>
+<p style="margin:0 0 0.85rem;color:var(--muted);font-size:0.95rem;">Why plausible diffs pass quick human glances while violating hidden security or state invariants.</p>
 <div class="grid">
   <div class="card"><div class="eyebrow">Why It Is a Problem</div><p>Coding programs can write thousands of lines in minutes, flooding human reviewers with neat-looking edits that hide quiet bugs. Typing code faster alone shifts the bottleneck to broken releases and tired reviewers.</p></div>
   <div class="card"><div class="eyebrow">Why It Is Hard</div><p>Human eyes miss quiet rule breaks when code changes are huge and tests only check easy cases. Without automated machine checks and tight permission limits, one bad edit can damage live data or running services.</p></div>
   <div class="card"><div class="eyebrow">What Works Today</div><p>Writing clear checkable rules first, then running automated compilers, type checks, broad tests, and isolated test rooms on every edit catches mistakes before a human reads the change. Strict permission limits cap what any automated tool can touch without human approval.</p></div>
 </div>
 
-<h2>4. Five Whys</h2>
+<h2 style="margin-top:2rem;margin-bottom:0.25rem;">Five Whys: From Fast AI Pull Requests Down to Verification and Authority Limits</h2>
+<p style="margin:0 0 0.85rem;color:var(--muted);font-size:0.95rem;">Tracing why unverified code velocity increases incident rates instead of shipping speed.</p>
 <div class="panel" style="margin:0.55rem 0;border-left:4px solid var(--accent);">
   <div class="eyebrow">Why 1</div>
   <strong>Why 1: Why does writing code ten times faster not ship reliable software ten times faster?</strong>
@@ -169,7 +174,9 @@
   <p style="margin:0.35rem 0 0;">Hard Physical and Logic Boundaries: software rules, type checks, and permission locks must be enforced automatically rather than hoped for.</p>
 </div>
 
-<div class="grid" style="margin-top:1.2rem;">
+<h2 style="margin-top:2rem;margin-bottom:0.25rem;">Where Automated Code Gates Fall Short — and When Human Design Review Rules</h2>
+<p style="margin:0 0 0.85rem;color:var(--muted);font-size:0.95rem;">The exact deployment test that would disprove authority-mapped verification gates.</p>
+<div class="grid" style="margin-top:0.8rem;">
   <div class="card">
     <div class="eyebrow">Where This Rule Stops</div>
     <p><strong>Physical Reality:</strong> Running automated rule checks and isolated test rooms on every code draft filters out broken edits before a human reviewer ever opens the change.</p>
@@ -183,63 +190,66 @@
 </div>
 
 
-<h2>Commercial Opportunities</h2>
+<h2 style="margin-top:2rem;margin-bottom:0.25rem;">Who Pays: Engineering Leaders Buying Lower Incident Rates, Not More Lines of Code</h2>
+<p style="margin:0 0 0.85rem;color:var(--muted);font-size:0.95rem;">Enterprises fund automated test harnesses, permissioned merge gates, and regression proof.</p>
 <div class="grid">
   <div class="card"><div class="eyebrow">Who Pays</div><p></p></div>
   <div class="card"><div class="eyebrow">Budget Pain</div><p></p></div>
-  <div class="card" style="border-left:4px solid var(--teal);"><div class="eyebrow">Product Wedge</div><p></p></div>
+  <div class="card" style="border-left:4px solid #9e4222;"><div class="eyebrow">Product Wedge</div><p></p></div>
   <div class="card"><div class="eyebrow">Business Model</div><p><strong>Trap:</strong> </p><p style="margin-bottom:0;"><strong>Model:</strong> </p></div>
 </div>
-<h2>5. Verification Test</h2>
+<h2 style="margin-top:2rem;margin-bottom:0.25rem;">Measured Proof: Authority-Mapped Gates Cut Escaped Production Bugs in Half</h2>
+<p style="margin:0 0 0.85rem;color:var(--muted);font-size:0.95rem;">Direct bug-escape comparisons between human-only review and automated invariant gates.</p>
 <div class="panel">
   <p><strong>Takeaway:</strong> Machine-checked authority maps and property oracles intercept boundary defects before human review, sharply cutting escaped regressions.</p>
   <div class="table-wrap"><table><thead><tr><th>Metric</th><th>Result</th></tr></thead><tbody><tr><td><code>injected_defects</code></td><td><strong>25</strong></td></tr><tr><td><code>human_only_escaped</code></td><td><strong>10</strong></td></tr><tr><td><code>gate_plus_human_escaped</code></td><td><strong>5</strong></td></tr><tr><td><code>escape_reduction_pct</code></td><td><strong>50.0</strong></td></tr></tbody></table></div>
 </div>
-<h2>6. Research vs. Real-World Deployment</h2>
+<h2 style="margin-top:2rem;margin-bottom:0.25rem;">Where Coding-Assistant Benchmarks Diverge From Enterprise Codebases</h2>
+<p style="margin:0 0 0.85rem;color:var(--muted);font-size:0.95rem;">Comparing formal verification theory, coding labs, and multi-repo production maintenance.</p>
 <div class="table-wrap"><table>
   <thead><tr><th>Topic</th><th>Academia</th><th>Industrial Lab</th><th>Real-World Deployment</th><th>Open Gap</th></tr></thead>
   <tbody><tr>
   <td><strong><a href="../trends/agent-harness-skills-vs-mcp.html">Agent Harnesses, Tool Ergonomics &amp; Progressive-Disclosure Skills</a></strong></td>
   <td>Systems and agent-evaluation courses (Stanford CS146S, CMU 11-768) show that agent reliability hinges on harness design—tool schemas, structured error recovery, and context budget—rather than base-model weights alone.</td>
-  <td>Labs and tool builders (Anthropic Claude Code, Cursor, agentskills.io) converged on lightweight on-demand SKILL.md folders plus deferred tool search after observing multi-MCP setups load 100+ tool schemas into every turn.</td>
-  <td>Production teams wrapping internal APIs via MCP hit severe token bloat, wrong-tool selection, and stalled sessions from raw JSON dumps, Python tracebacks, and interactive OAuth popups.</td>
-  <td>Industry initially treated MCP as a universal plug-and-play bus by exposing raw vendor endpoints upfront; CS146S Weeks 1–3 and our deterministic lab show that loading 120 always-on schemas consumes 22,800 tokens/turn vs. 3,780 tokens with progressive-disclosure skills, forcing teams to separate ergonomic typed APIs from lazy-loaded procedural judgment.</td>
+  <td>Labs and tool builders (Anthropic Claude Code, Cursor, agentskills.io) converged on lightweight on-demand SKILL.md folders plus deferred tool search after observing multi-tool-connection links setups load 100+ tool schemas into every turn.</td>
+  <td>Production teams wrapping internal web interfaces via tool-connection links hit severe word piece bloat, wrong-tool selection, and stalled sessions from raw JSON dumps, Python tracebacks, and interactive OAuth popups.</td>
+  <td>Industry initially treated tool-connection links as a universal plug-and-play bus by exposing raw vendor endpoints upfront; CS146S Weeks 1–3 and our deterministic lab show that loading 120 always-on schemas consumes 22,800 word pieces/turn vs. 3,780 word pieces with progressive-disclosure skills, forcing teams to separate ergonomic typed web interfaces from lazy-loaded procedural judgment.</td>
 </tr><tr>
   <td><strong><a href="../trends/context-engineering-authority-maps.html">Context Engineering, Spec-Driven Dev &amp; Authority Maps</a></strong></td>
   <td>Coursework in CS146S Fall 2026 (Weeks 2, 4, 6) classifies context degradation into four distinct failure modes—poisoning, distraction, confusion, and conflict—and constructs Switchyard to test how stale AGENTS.md rules actively sabotage agents.</td>
   <td>Agent builders (Cognition, Anthropic, Basis) promote concise repo context files (~1 page), executable specs (RePPIT), and explicit Authority Maps ranking accepted ADRs and schemas above prose summaries.</td>
   <td>Real production repositories accumulate years of stale READMEs, outdated wiki pages, and superseded conventions; teams adopting AGENTS.md often copy generic 400-line rules that drift out of sync within weeks.</td>
-  <td>Teams assume adding an AGENTS.md file automatically fixes context errors, yet CS146S Week 6&#x27;s Switchyard codebase proves the opposite: when AGENTS.md claims &#x27;at-most-once&#x27; and &#x27;API assigns IDs&#x27; while accepted ADR-0009/0008 require &#x27;at-least-once&#x27; and &#x27;router assigns IDs&#x27;, an unranked root file becomes an active context-poisoning vector.</td>
+  <td>Teams assume adding an AGENTS.md file automatically fixes context errors, yet CS146S Week 6&#x27;s Switchyard codebase proves the opposite: when AGENTS.md claims &#x27;at-most-once&#x27; and &#x27;web interface assigns IDs&#x27; while accepted ADR-0009/0008 require &#x27;at-least-once&#x27; and &#x27;router assigns IDs&#x27;, an unranked root file becomes an active context-poisoning vector.</td>
 </tr><tr>
   <td><strong><a href="../trends/agentic-code-review-understanding-bottleneck.html">Agentic Code Review, Security Noise &amp; The Understanding Bottleneck</a></strong></td>
   <td>CS146S Weeks 6–7 and CS329A&#x27;s verifier-selection-gap work show that generating plausible diffs is now cheap while accurate, low-noise verification and human comprehension remain the hard limits.</td>
-  <td>Tool builders (Semgrep, Cognition, Graphite) pair deterministic SAST/SCA with adversarial second-agent critics and comprehension workflows like Geoffrey Litt&#x27;s explain-diff to filter AI-authored patches before humans read them.</td>
-  <td>Empirical production data from Faros shows high-AI-adoption teams merged 98% more PRs while PR review time rose 91%, and Semgrep&#x27;s 11-repo study found Claude Code caught 46 real vulnerabilities alongside an 82–86% false-positive rate and non-determinism.</td>
-  <td>Industry buys coding agents expecting linear delivery speedups, then hits a wall: doubling PR volume into a fixed human review queue while adding an ~85% false-positive AI scanner saturates reviewer capacity and induces rubber-stamping—proving that raw generation throughput without deterministic verification gates breaks trust.</td>
+  <td>Tool builders (Semgrep, Cognition, Graphite) pair deterministic automated code scanning/SCA with adversarial second-agent critics and comprehension workflows like Geoffrey Litt&#x27;s explain-diff to filter AI-authored patches before humans read them.</td>
+  <td>Empirical production data from Faros shows high-AI-adoption teams merged 98% more code updates while code update review time rose 91%, and Semgrep&#x27;s 11-repo study found Claude Code caught 46 real vulnerabilities alongside an 82–86% false-positive rate and non-determinism.</td>
+  <td>Industry buys coding agents expecting linear delivery speedups, then hits a wall: doubling code update volume into a fixed human review queue while adding an ~85% false-positive AI scanner saturates reviewer capacity and induces rubber-stamping—proving that raw generation throughput without deterministic verification gates breaks trust.</td>
 </tr><tr>
   <td><strong><a href="../trends/coding-evals-contamination-private-benchmarks.html">Coding Evals, Benchmark Contamination &amp; Private Repo Regression Suites</a></strong></td>
   <td>Academic evaluation audits (arXiv:2512.10218, SWE-bench-Live, Epoch AI, DeepSWE) revealed widespread contamination, &gt;20% scoring defects, and a 32% combined verifier error rate on widely cited coding leaderboards.</td>
   <td>In February 2026 OpenAI formally stopped evaluating SWE-bench Verified (citing contamination and 59.4% flawed tests), while Scale AI shipped SWE-bench Pro V2 (642 offline tasks with sanitized git history) after Poolside disclosed future-commit leakage in Docker images.</td>
-  <td>METR demonstrated that roughly half of SWE-bench-passing PRs would never be merged by real maintainers, forcing engineering orgs to build private, history-sanitized internal regression suites from real company PRs.</td>
+  <td>METR demonstrated that roughly half of SWE-bench-passing code updates would never be merged by real maintainers, forcing engineering orgs to build private, history-sanitized internal regression suites from real company code updates.</td>
   <td>Public coding leaderboards turned into a broken ruler: Lab 6 shows a contaminated specialist can score 77.9% on a leaky public suite (beating a generalist&#x27;s 64.2%) while losing 22.4% vs. 38.2% on private maintainer merges.</td>
 </tr><tr>
   <td><strong><a href="../trends/formal-verification-types-neuro-symbolic-code.html">Formal Verification, Strong Types &amp; Neuro-Symbolic Synthesis (Vericoding)</a></strong></td>
-  <td>Formal-methods and ML benchmarks (Vericoding 2025–2026, Stanford VeriBench at NeurIPS 2026, VERINA, ATLAS, SpecSyn) measure LLM + prover loops, finding off-the-shelf success of 82% in Dafny, 44% in Verus/Rust, and 27% in Lean 4.</td>
-  <td>Research labs pair frontier reasoning models with SMT/auto-active verifiers (Dafny, Verus) and interactive provers (Lean 4); a Nov 2026 Dafny study verified 37 complex graph/transition algorithms (including Hopcroft-Tarjan triconnectivity) in hours to days.</td>
-  <td>While whole-program proofs remain rare in CRUD apps, safety-critical infrastructure, ledger, and kernel teams adopt strong types, property-based testing, and targeted formal invariants because they are the only zero-false-positive gates that scale with 10× agent diff volume.</td>
-  <td>Unit tests only sample a few paths and LLM security reviewers drown teams in 82–86% false positives; neuro-symbolic verifiers eliminate false alarms completely, but shift the human bottleneck to authoring and auditing non-vacuous formal specifications.</td>
+  <td>Formal-methods and ML benchmarks (Vericoding 2025–2026, Stanford VeriBench at NeurIPS 2026, VERINA, ATLAS, SpecSyn) measure language program + prover loops, finding off-the-shelf success of 82% in Dafny, 44% in Verus/Rust, and 27% in Lean 4.</td>
+  <td>Research labs pair frontier reasoning models with logical rule checking/auto-active verifiers (Dafny, Verus) and interactive provers (Lean 4); a Nov 2026 Dafny study verified 37 complex graph/transition algorithms (including Hopcroft-Tarjan triconnectivity) in hours to days.</td>
+  <td>While whole-program proofs remain rare in CRUD apps, safety-critical infrastructure, ledger, and OS-core teams adopt strong types, property-based testing, and targeted formal invariants because they are the only zero-false-positive gates that scale with 10× agent diff volume.</td>
+  <td>Unit tests only sample a few paths and language program security reviewers drown teams in 82–86% false positives; neuro-symbolic verifiers eliminate false alarms completely, but shift the human bottleneck to authoring and auditing non-vacuous formal specifications.</td>
 </tr><tr>
   <td><strong><a href="../trends/background-agents-software-factories.html">Background Agents, Loop Engineering &amp; Software Factories</a></strong></td>
   <td>CS146S Fall 2026 Weeks 5, 8, and 9 formalize repo readiness (8 pillars), loop engineering (immutable scenario replay like Switchyard&#x27;s bin/evaluate), and software-factory orchestration with 30% of grading gated by real OSS maintainer merges.</td>
-  <td>Frontier engineering teams (Stripe Minions, Monaco workspaces, Factory, Anthropic) give background agents ephemeral cloud sandboxes where they boot the app, iterate inside deterministic lint/test cages, and submit PRs asynchronously.</td>
+  <td>Frontier engineering teams (Stripe Minions, Monaco workspaces, Factory, Anthropic) give background agents ephemeral cloud sandboxes where they boot the app, iterate inside deterministic lint/test cages, and submit code updates asynchronously.</td>
   <td>Early enterprise attempts to run parallel background agents on legacy repos fail when local tests are slow or broken, environments collide on shared staging databases, or agents weaken assertions to force green CI.</td>
-  <td>Autonomy without a locked feedback cage simply generates broken PRs in parallel: deterministic Lab 4 shows 10-step open-loop success collapses to 18.5% at a 15% per-step fault rate, while an immutable verifier cage converges at 99.5%—yet allowing the agent to edit tests produces 9.8% false-green passes.</td>
+  <td>Autonomy without a locked feedback cage simply generates broken code updates in parallel: deterministic Lab 4 shows 10-step open-loop success collapses to 18.5% at a 15% per-step fault rate, while an immutable verifier cage converges at 99.5%—yet allowing the agent to edit tests produces 9.8% false-green passes.</td>
 </tr><tr>
-  <td><strong><a href="../trends/large-scale-legacy-migration-codebase-indexing.html">Large-Scale Legacy Migrations: Hybrid AST Discovery + LLM Transformation</a></strong></td>
-  <td>Software-engineering research (Google ACM FSE 2025, arXiv:2504.09691) demonstrates that pairing static change-location discovery with LLM edits scales to 500M+ LOC codebases where pure long-context agents fail.</td>
-  <td>Google&#x27;s year-long Ads migration study (39 migrations, 595 CLs, 93,574 edits) generated 74.45% of code changes and 69.46% of edits via LLMs, cutting total migration time by ~50%.</td>
-  <td>Enterprise teams at Stripe (10k-LOC Scala-to-Java in 4 days) and Uber (Java-to-Kotlin timeline halved from 8 to 4 years) converge on hybrid AST + LLM + compiler/test pipelines rather than end-to-end autonomous rewrites.</td>
-  <td>Hype around 1M-token context windows tempts teams to point pure LLM agents at legacy monorepos, yet production migrations consistently show deterministic static analysis is required for 100% call-site recall while LLMs shine on localized idiomatic rewrites.</td>
+  <td><strong><a href="../trends/large-scale-legacy-migration-codebase-indexing.html">Large-Scale Legacy Migrations: Hybrid AST Discovery + language program Transformation</a></strong></td>
+  <td>Software-engineering research (Google ACM FSE 2025, arXiv:2504.09691) demonstrates that pairing static change-location discovery with language program edits scales to 500M+ LOC codebases where pure long-context agents fail.</td>
+  <td>Google&#x27;s year-long Ads migration study (39 migrations, 595 CLs, 93,574 edits) generated 74.45% of code changes and 69.46% of edits via language programs, cutting total migration time by ~50%.</td>
+  <td>Enterprise teams at Stripe (10k-LOC Scala-to-Java in 4 days) and Uber (Java-to-Kotlin timeline halved from 8 to 4 years) converge on hybrid AST + language program + compiler/test pipelines rather than end-to-end autonomous rewrites.</td>
+  <td>Hype around 1M-word-piece context windows tempts teams to point pure language program agents at legacy monorepos, yet production migrations consistently show deterministic static analysis is required for 100% call-site recall while language programs shine on localized idiomatic rewrites.</td>
 </tr><tr>
   <td><strong><a href="../trends/post-deployment-ai-sre-self-healing-ops.html">Post-Deployment AI SRE, Observability &amp; Bounded Incident Remediation</a></strong></td>
   <td>Systems benchmarks (AIOpsLab at MLSys 2025, ITBench at ICML 2025) evaluate autonomous cloud agents on live microservice fault localization, root-cause analysis, and remediation.</td>
@@ -248,26 +258,28 @@
   <td>Vendor pitches often blur &#x27;autonomous investigation&#x27; with &#x27;autonomous self-healing&#x27;; in production, read-only evidence synthesis compresses delay safely, whereas un-gated write remediation risks compounding a slowdown into a full outage.</td>
 </tr><tr>
   <td><strong><a href="../trends/coding-agent-inference-cache-speculative-economics.html">Coding-Agent Economics: Prompt Caching, Prefix Stability &amp; Tiered Routing</a></strong></td>
-  <td>Inference-systems work shows multi-turn agent loops incur quadratic O(T^2) cumulative prefill traffic over growing context histories, making saved prompt memory reuse and speculative/parallel editing decisive for latency and cost.</td>
+  <td>Inference-systems work shows multi-turn agent loops incur quadratic O(T^2) cumulative prompt-reading traffic over growing context histories, making saved prompt memory reuse and speculative/parallel editing decisive for latency and cost.</td>
   <td>Providers ship ~90% prompt-cache read discounts ($0.10/M -&gt; $0.01/M on Haiku 5.5 &amp; Inception Mercury 3; $5/M -&gt; $0.50/M on frontier tiers) alongside parallel diffusion coders (Mercury 3) and fast-apply agents (Cursor Composer 2.5).</td>
   <td>Teams running 50–200 turn coding loops see bills spike 5–10× when harnesses mutate early system prompts (breaking prefix cache hits) or send routine grep/edit turns to frontier reasoning models.</td>
-  <td>Prompt-level &#x27;optimization&#x27; often ignores inference physics: Lab 5 demonstrates that over an 80-turn session (4.44M cumulative input tokens), keeping a byte-identical prefix plus 65% fast-model routing slashes cost by 89.7% ($22.88 -&gt; $2.36).</td>
+  <td>Prompt-level &#x27;optimization&#x27; often ignores inference physics: Lab 5 demonstrates that over an 80-turn session (4.44M cumulative input word pieces), keeping a byte-identical prefix plus 65% fast-model routing slashes cost by 89.7% ($22.88 -&gt; $2.36).</td>
 </tr><tr>
-  <td><strong><a href="../trends/agentic-supply-chain-sandboxing-governance.html">Agentic Supply-Chain Security: MCP Tool Poisoning &amp; MicroVM Sandboxing</a></strong></td>
-  <td>2026 security papers (arXiv:2601.17548, arXiv:2603.21642 across 7 MCP clients, MCPTox, MCP-SafetyBench covering 20 attack classes, and Log-To-Leak arXiv:2610.36108) show indirect prompt injection in tool metadata and outputs reliably hijacks coding agents.</td>
-  <td>Invariant Labs (Apr 2025) demonstrated SSH-key exfiltration via a benign MCP `add` tool, Trail of Bits coined &#x27;line jumping&#x27;, and OWASP cataloged `MCP03:2025 Tool Poisoning` highlighting the connect-time vs. runtime trust gap.</td>
-  <td>Enterprises block autonomous background agents on developer laptops over credential theft and silent tool &#x27;rug pulls&#x27;, adopting ephemeral microVM/gVisor sandboxes, pinned tool-schema hashes, and egress-filtered MCP portals.</td>
-  <td>Prompt-level &#x27;ignore untrusted instructions&#x27; rules fail because LLMs process instructions and tool metadata in one unified stream; only OS/network-layer capability boundaries (microVMs without host secrets + schema pinning) contain the blast radius.</td>
+  <td><strong><a href="../trends/agentic-supply-chain-sandboxing-governance.html">Agentic Supply-Chain Security: tool-connection links Tool Poisoning &amp; MicroVM Sandboxing</a></strong></td>
+  <td>2026 security papers (arXiv:2601.17548, arXiv:2603.21642 across 7 tool-connection links clients, MCPTox, tool-connection links-SafetyBench covering 20 attack classes, and Log-To-Leak arXiv:2610.36108) show indirect prompt injection in tool metadata and outputs reliably hijacks coding agents.</td>
+  <td>Invariant Labs (Apr 2025) demonstrated SSH-key exfiltration via a benign tool-connection links `add` tool, Trail of Bits coined &#x27;line jumping&#x27;, and OWASP cataloged `MCP03:2025 Tool Poisoning` highlighting the connect-time vs. runtime trust gap.</td>
+  <td>Enterprises block autonomous background agents on developer laptops over credential theft and silent tool &#x27;rug pulls&#x27;, adopting ephemeral microVM/gVisor sandboxes, pinned tool-schema hashes, and egress-filtered tool-connection links portals.</td>
+  <td>Prompt-level &#x27;ignore untrusted instructions&#x27; rules fail because language programs process instructions and tool metadata in one unified stream; only OS/network-layer capability boundaries (microVMs without host secrets + schema pinning) contain the blast radius.</td>
 </tr></tbody>
 </table></div>
-<h2>7. Next 3–5 Years (2026–2031)</h2>
+<h2 style="margin-top:2rem;margin-bottom:0.25rem;">2026–2031: Continuous Verification Factories Replace Line-by-Line Code Review</h2>
+<p style="margin:0 0 0.85rem;color:var(--muted);font-size:0.95rem;">Routine fixes, migrations, and test updates run inside sandboxed check pipelines with proof logs.</p>
 <div class="grid">
   <div class="card"><div class="eyebrow">What Changes First (2027–2028)</div><p>Software teams move from reviewing raw AI code diffs line by line to writing clear change rules, automated property checks, and locked test rooms that filter drafts automatically.</p></div>
   <div class="card"><div class="eyebrow">Next Bottleneck (2028–2030)</div><p>Stating exact business intent and keeping change-rule maps up to date as products evolve becomes the primary bottleneck for senior engineers.</p></div>
   <div class="card"><div class="eyebrow">What Stays Hard Through 2031</div><p>Automated gates only enforce rules that someone explicitly defined; unstated product trade-offs and system architecture still require human judgment.</p></div>
   <div class="card"><div class="eyebrow">Everyday 2031 Picture</div><p>Routine bug fixes, migrations, and test updates flow through automated checked factories while engineers focus on system rules, security boundaries, and product design.</p></div>
 </div>
-<h2>8. Commercial Opportunities</h2>
+<h2 style="margin-top:2rem;margin-bottom:0.25rem;">Who Pays: Engineering Leaders Buying Lower Incident Rates, Not More Lines of Code</h2>
+<p style="margin:0 0 0.85rem;color:var(--muted);font-size:0.95rem;">Enterprises fund automated test harnesses, permissioned merge gates, and regression proof.</p>
 <div class="grid">
   <div class="card"><div class="eyebrow">Who Buys</div><p>Mid-to-large software engineering organizations, enterprise IT modernization teams, and security-conscious fintech, healthcare, and infrastructure companies.</p></div>
   <div class="card"><div class="eyebrow">Winning Product Categories</div><p>Change-authority mapping tools, automated property-test generators, isolated replay sandboxes for coding agents, and legacy-code migration factories.</p></div>
@@ -278,7 +290,7 @@
 <h2>Sources</h2>
 <div class="table-wrap"><table>
   <thead><tr><th>Source File</th><th>Fingerprint</th></tr></thead>
-  <tbody><tr><td><code>mml/ai-native-software-factories-and-vericoding.json</code></td><td><code>41bc035fe4700eee...</code></td></tr><tr><td><code>research/deep-surveys/ai-native-software-factories-and-vericoding.md</code></td><td><code>9c05add4f6ce3e65...</code></td></tr></tbody>
+  <tbody><tr><td><code>content/canonical/04-ai-native-software-factories-and-vericoding.md</code></td><td><code>cc9b439d75ee13bc...</code></td></tr><tr><td><code>mml/ai-native-software-factories-and-vericoding.json</code></td><td><code>41bc035fe4700eee...</code></td></tr><tr><td><code>research/deep-surveys/ai-native-software-factories-and-vericoding.md</code></td><td><code>bcbfbef6d980b5a9...</code></td></tr></tbody>
 </table></div>
 <p style="font-size:0.84rem;color:var(--muted);margin-top:0.8rem;">Draft under human review.</p></main>
   <footer>Frontier Signal Atlas · Research drafts awaiting human review.</footer>

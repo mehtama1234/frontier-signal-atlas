@@ -23,6 +23,6 @@ Extra guesses help only when a strict check separates right answers from clever 
   - *Common misconception:* Assumes generating 20 drafts and picking the highest-rated one always yields safer clinical notes.
 
 ## Layer 3 — Technical Names & Provenance
-- **Technical names:** **RLVR (Reinforcement Learning with Verifiable Rewards)** (Training on hard pass-or-fail checks instead of soft opinion scores.), **Goodhart Collapse** (When pushing harder on a flawed judge makes the real result worse.), **Model Collapse** (Losing rare truths when a system repeatedly trains on its own unfiltered outputs.)
+- **Technical names:** **pass-fail checked training (Reinforcement Learning with Verifiable Rewards)** (Training on hard pass-or-fail checks instead of soft opinion scores.), **Goodhart Collapse** (When pushing harder on a flawed judge makes the real result worse.), **Model Collapse** (Losing rare truths when a system repeatedly trains on its own unfiltered outputs.)
 - **Source:** `research/deep-surveys/verifiable-reasoning-and-data-flywheels.md` (SHA-256: `41d796132ca95a4a…`)
 - **What proof does not establish:** Local trend packets and zero-GPU simulations do not establish exact token-scaling curves on proprietary frontier checkpoints.

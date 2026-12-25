@@ -23,6 +23,6 @@ A stiff arm turns a tiny position mismatch into a huge crash force, while a soft
   - *Common misconception:* Assumes planning further ahead is always safer regardless of model uncertainty.
 
 ## Layer 3 — Technical Names & Provenance
-- **Technical names:** **Optimal-Transport Flow Matching** (Straightening the path from noise to action so only a few steps are needed.), **Impedance Compliance** (Acting like a tuned spring on contact instead of an immovable steel rod.), **Horizon-Adaptive MPC** (Shortening how far ahead you plan whenever your mental map gets blurry.)
+- **Technical names:** **Optimal-Transport Flow Matching** (Straightening the path from noise to action so only a few steps are needed.), **Impedance Compliance** (Acting like a tuned spring on contact instead of an immovable steel rod.), **Horizon-Adaptive short-horizon step planner** (Shortening how far ahead you plan whenever your mental map gets blurry.)
 - **Source:** `research/deep-surveys/world-models-and-embodied-physical-control.md` (SHA-256: `19360e50a5c3691e…`)
-- **What proof does not establish:** Zero-GPU peg-in-hole and rollout-drift simulations do not capture actuator backlash, cable friction, or full deformable-object dynamics.
+- **What proof does not establish:** laptop peg-in-hole and rollout-drift simulations do not capture actuator backlash, cable friction, or full deformable-object dynamics.

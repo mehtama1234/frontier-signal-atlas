@@ -483,8 +483,8 @@ def build_track_deck(
         {
             "number": 2,
             "layout": "problem",
-            "kicker": "Plain-Language Puzzle",
-            "title": "Why This Is a Real Problem Today",
+            "kicker": "Core Bottleneck",
+            "title": wp["title"],
             "subtitle": wp["question_and_purpose"],
             "bullets": [
                 f"Problem: {_first_sentence(wp['why_it_is_a_problem'], 18)}",
@@ -498,8 +498,8 @@ def build_track_deck(
         {
             "number": 3,
             "layout": "five_whys",
-            "kicker": "First-Principles Root Cause",
-            "title": "Deep 5-Whys: Tracing the Failure to the Hard Limit",
+            "kicker": "Root-Cause Chain",
+            "title": f"Five Whys: Tracing {cfg['title'].split(':')[0]} to Its Root Limit",
             "subtitle": "Five direct cause-and-effect steps with zero vague words.",
             "bullets": [f"Why {item['step']}: {_first_sentence(item['answer'], 19)}" for item in fw[:4]],
             "visual": {"kind": "five_whys", "key": cfg["pillar_slug"]},
@@ -509,8 +509,8 @@ def build_track_deck(
         {
             "number": 4,
             "layout": "iso25d",
-            "kicker": "2.5D System Architecture",
-            "title": "Why the Modern Fix Works (Direct Cause)",
+            "kicker": "Direct Mechanism",
+            "title": _first_sentence(wp["why_ladder"]["what_changed"], 14),
             "subtitle": _first_sentence(wp["why_sota_works"], 24),
             "bullets": [
                 f"What changed: {_first_sentence(wp['why_ladder']['what_changed'], 18)}",
@@ -524,8 +524,8 @@ def build_track_deck(
         {
             "number": 5,
             "layout": "three_lens",
-            "kicker": "Three-Angle Reality Check",
-            "title": "Academia vs. Industrial Lab vs. Industry Reality",
+            "kicker": "Field Reality Check",
+            "title": f"{cfg['title'].split(':')[0]}: What Universities, Labs, and Companies Each See",
             "subtitle": f"Key gaps across {len(trends)} pinned trends in this pillar.",
             "bullets": [
                 f"{t['title']} — {t['maturity']} ({t['fundamental_limit'].replace('_', ' ')})"
@@ -540,8 +540,8 @@ def build_track_deck(
         {
             "number": 6,
             "layout": "chart",
-            "kicker": "Repeatable CPU Proof",
-            "title": f"Measured Verification: {lab.get('lab_id', 'CPU Lab')}",
+            "kicker": "Repeatable Simulation Check",
+            "title": _plain_slide_text(_first_sentence(lab.get("takeaway", "Measured Simulation Check"), 14)),
             "subtitle": _plain_slide_text(lab.get("takeaway", "Repeatable Python check of the core mechanism.")),
             "bullets": _format_lab_metrics(lab.get("metrics") or {}),
             "visual": {"kind": "lab_chart", "key": "labs"},
@@ -551,7 +551,7 @@ def build_track_deck(
         {
             "number": 7,
             "layout": "north_stars",
-            "kicker": "Platform Architecture Blueprint",
+            "kicker": "Platform Architecture Plan",
             "title": _plain_slide_text(ns["name"]),
             "subtitle": _plain_slide_text(_first_sentence(ns["thesis"], 26)),
             "bullets": [
@@ -566,7 +566,7 @@ def build_track_deck(
         {
             "number": 8,
             "layout": "before_after",
-            "kicker": "Exact Boundary · No Analogies",
+            "kicker": "Exact Boundary",
             "title": "Where This Rule Holds — and Where It Stops",
             "subtitle": "Direct cause-and-effect scope without metaphors or shortcuts.",
             "bullets": [
@@ -600,7 +600,7 @@ def build_track_deck(
             "number": 10,
             "layout": "north_stars",
             "kicker": "Next 3–5 Years & Commercial Opportunity (2026–2031)",
-            "title": "Where This Field Is Headed & Where Durable Value Accrues",
+            "title": f"{cfg['title'].split(':')[0]} Over 2026–2031: Where Value Accumulates",
             "subtitle": _first_sentence((wp.get("outlook_3_to_5_years") or {}).get("horizon_2031_picture", "Systems shift from raw demos to verified production stacks."), 26),
             "bullets": [
                 f"2027–2028 shift: {_first_sentence((wp.get('outlook_3_to_5_years') or {}).get('what_changes_2027_2028', ''), 20)}",
@@ -619,7 +619,7 @@ def build_track_deck(
             "number": 11,
             "layout": "qa",
             "kicker": "Read the Whitepaper & Run the Lab",
-            "title": f"Next Steps & Q&A ({wp['code']})",
+            "title": f"Practical Checks Before Adopting {cfg['title'].split(':')[0]}",
             "subtitle": f"Full whitepaper: whitepapers/{wp['slug']}.md",
             "bullets": [
                 f"Read {wp['code']}: {wp['title']}",
@@ -955,7 +955,7 @@ def build_startup_landscape_deck(
             "subtitle": "Problem: Trying more guesses finds loopholes in loose graders unless an exact test checks every answer.",
             "bullets": [
                 "What customers pay for: Turning rough drafts into checked math, working code, or proven answers",
-                "What gets cheap to copy: Plain chat tools and simple prompt wrappers",
+                "What gets cheap to copy: Plain chat tools and thin prompt interfaces",
                 "Open gap: Exact pass-fail test suites for finance, chip design, and legal work",
             ],
             "visual": {"kind": "iso25d_pillar", "key": "verifiable-reasoning-and-data-flywheels"},
@@ -1057,9 +1057,9 @@ def build_startup_landscape_deck(
             "layout": "iso25d",
             "kicker": "Crowded vs. Open",
             "title": "Where Startups Crowd vs. Where Open Problems Remain",
-            "subtitle": "Skip crowded wrapper tools; build where a real physical or logical bottleneck protects lasting value.",
+            "subtitle": "Skip crowded thin chat apps; build where a real physical or logical bottleneck protects lasting value.",
             "bullets": [
-                "Crowded bottom-left: plain chat wrappers, basic prompt filters, raw GPU rental, simple autocomplete",
+                "Crowded bottom-left: plain chat apps, basic prompt filters, raw GPU rental, simple autocomplete",
                 "Open top-right: exact pass-fail checkers, memory routers, change-rule maps, hard tool locks",
                 "Deepest physical barriers: soft-touch robot stacks and failed-run closed-loop science labs",
             ],
@@ -1086,7 +1086,7 @@ def build_startup_landscape_deck(
             "number": 14,
             "layout": "five_whys",
             "kicker": "Buyer & Investor Checklist",
-            "title": "Five Plain Questions to Tell Real Technology From Hype",
+            "title": "Five Plain Questions to Separate Real Engineering From Empty Claims",
             "subtitle": "Ask any startup or vendor these five direct questions before investing or buying.",
             "bullets": [
                 "1. Which physical or logical bottleneck does your product actually remove?",
@@ -1172,7 +1172,7 @@ def render_deck_md(deck: dict[str, Any]) -> str:
             f"> **Speaker Notes:** {s['speaker_notes']}",
             "",
         ])
-    lines.extend(["---", "", "*Draft under human review.*", ""])
+    lines.extend(["---", "", "*Draft under human review (`review_status: draft_awaiting_meaning_review` · `claims_allowed: false`).*", ""])
     return "\n".join(lines)
 
 

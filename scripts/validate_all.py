@@ -28,6 +28,7 @@ def main() -> int:
         run(["python3", "scripts/build_whitepapers.py"])
         run(["python3", "scripts/build_decks.py"])
         run(["python3", "scripts/whitepaper_gate.py"])
+        run(["python3", "scripts/audit_canonical_md.py"])
         run(["python3", "prototypes/run_all_prototypes.py"])
         run(["python3", "scripts/sync_studio_data.py"])
         run(["python3", "scripts/ingest_signals.py"])
@@ -36,6 +37,7 @@ def main() -> int:
         run(["python3", "scripts/build_conference_kit.py", "--verify-only"])
         run(["python3", "scripts/build_master_curriculum.py", "--verify-only"])
         run(["python3", "scripts/review_all_artifacts.py"])
+        run(["python3", "scripts/audit_canonical_markdown.py", "--strict"])
     except subprocess.CalledProcessError as exc:
         return exc.returncode
     return 0

@@ -94,7 +94,7 @@
       "subtitle": "Problem: Trying more guesses finds loopholes in loose graders unless an exact test checks every answer.",
       "bullets": [
         "What customers pay for: Turning rough drafts into checked math, working code, or proven answers",
-        "What gets cheap to copy: Plain chat tools and simple prompt wrappers",
+        "What gets cheap to copy: Plain chat tools and thin prompt interfaces",
         "Open gap: Exact pass-fail test suites for finance, chip design, and legal work"
       ],
       "visual": {
@@ -217,9 +217,9 @@
       "layout": "iso25d",
       "kicker": "Crowded vs. Open",
       "title": "Where Startups Crowd vs. Where Open Problems Remain",
-      "subtitle": "Skip crowded wrapper tools; build where a real physical or logical bottleneck protects lasting value.",
+      "subtitle": "Skip crowded thin chat apps; build where a real physical or logical bottleneck protects lasting value.",
       "bullets": [
-        "Crowded bottom-left: plain chat wrappers, basic prompt filters, raw GPU rental, simple autocomplete",
+        "Crowded bottom-left: plain chat apps, basic prompt filters, raw GPU rental, simple autocomplete",
         "Open top-right: exact pass-fail checkers, memory routers, change-rule maps, hard tool locks",
         "Deepest physical barriers: soft-touch robot stacks and failed-run closed-loop science labs"
       ],
@@ -252,7 +252,7 @@
       "number": 14,
       "layout": "five_whys",
       "kicker": "Buyer & Investor Checklist",
-      "title": "Five Plain Questions to Tell Real Technology From Hype",
+      "title": "Five Plain Questions to Separate Real Engineering From Empty Claims",
       "subtitle": "Ask any startup or vendor these five direct questions before investing or buying.",
       "bullets": [
         "1. Which physical or logical bottleneck does your product actually remove?",
@@ -306,6 +306,11 @@
   ],
   "sources": [
     {
+      "path": "content/canonical/00-master-six-walls.md",
+      "sha256": "08dfac6ed1946998b55f471a79467f87b32131f862235b0e9d4932dea1bc5e82",
+      "inspection_scope": "complete_source_read"
+    },
+    {
       "path": "data/taxonomy.json",
       "sha256": "6798bd707f2c2da69c1a17b863fdecb155cb2ca64d7792b343495808abd5c9db",
       "inspection_scope": "complete_source_read"
@@ -327,7 +332,7 @@
     },
     {
       "path": "research/startup-patent-landscape-2026.md",
-      "sha256": "d36eb077542cc38a68996f7dc85f32fb78ac5403f453cad2cbbb86da7277d017",
+      "sha256": "10bfb7c008daeff6534958f3766d525bd92efd9431c390465ce7d3fc01c83f4a",
       "inspection_scope": "complete_source_read"
     }
   ]

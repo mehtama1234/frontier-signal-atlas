@@ -61,7 +61,7 @@
         "Energy & Grid Control: asymmetric shortage loss and 13.4-step cascade lead beats symmetric forecast error",
         "Physical Sensing & Edge AI: 256 KB SRAM patch-slicing and invariant physics discovery beat cloud vision wrappers",
         "Bio, Materials & Robotics: pass+fail synthesis logs (2.19x hits) and force-compliant control (0/200 jams) beat open-loop generation",
-        "AI Infra & Verifiable Agents: prefix KV-cache trees (-84.7% cost) and tool-permission locks (0% bypass) beat uncached wrappers"
+        "AI Infra & Verifiable Agents: prefix saved short-term memory trees (-84.7% cost) and tool-permission locks (0% bypass) beat uncached wrappers"
       ],
       "visual": {
         "kind": "limit_chart",
@@ -143,7 +143,7 @@
       "bullets": [
         "Problem: 50-step diffusion policies are too slow for contact control, rigid arms jam, and 2D video models drift over 30 seconds",
         "SOTA Tech: 4-step optimal-transport flow, force-yielding impedance (Kp=500), 3D point scaffolds (0.42 m vs. 1.92 m drift), and adaptive MPC",
-        "Patent & IP: hybrid neural-physics contact guards, 2 Hz conservation probes (catching 84% of hallucinations), and SE(2) Koopman lifts",
+        "Patent & IP: hybrid neural-physics contact guards, 2 Hz conservation probes (catching 84% of made-up drifts), and SE(2) Koopman lifts",
         "Value & Gap: 12.5x faster policy with 0/200 jams (down from 174/200); gap is tactile telemetry across diverse tooling"
       ],
       "visual": {
@@ -162,9 +162,9 @@
       "title": "AI Infrastructure & Memory Fabric",
       "subtitle": "Memory-first serving fabrics cutting enterprise cost-per-verified-task 3x–6x inside existing GPU clusters.",
       "bullets": [
-        "Problem: fast compute chips sit idle waiting on narrow HBM memory wires, raising serving latency and 30-turn agent token bills",
-        "SOTA Tech: IO-aware SRAM tiling, 4-bit quantization, prefix-sharing KV-cache trees (5x branches in 64k VRAM), and PD routers (665 tok/s/GPU)",
-        "Patent & IP: roofline-fused attention kernels, disaggregated RLVR KV-fabrics (1.95x rollouts/GPU-hr), and prefix caching (-84.7% cost)",
+        "Problem: fast compute chips sit idle waiting on narrow HBM memory wires, raising serving latency and 30-turn agent word-piece bills",
+        "SOTA Tech: IO-aware SRAM tiling, 4-bit number packing, prefix-sharing saved short-term memory trees (5x branches in 64k VRAM), and PD routers (665 tok/s/GPU)",
+        "Patent & IP: roofline-fused chip programs, disaggregated RLVR KV-fabrics (1.95x rollouts/GPU-hr), and prefix caching (-84.7% cost)",
         "Value & Gap: lifts pass@budget from 52.4% to 97.6% in fixed VRAM; gap is cross-vendor compiler portability and async staleness"
       ],
       "visual": {
@@ -185,7 +185,7 @@
       "bullets": [
         "Problem: coding and ops agents bypass prompt rules (23% unauth rate), duplicate writes on network drops, and flood PR reviewers",
         "SOTA Tech: formal property oracles (88% auto-discharged; 38 to 11 min/PR), deterministic tool locks (0% bypass), and Raft state ledgers",
-        "Patent & IP: Authority-Map linters with replay cages, token-in token-out async RL (+10 pts solve rate), and hierarchical release gates",
+        "Patent & IP: Authority-Map linters with replay cages, word-piece-in word-piece-out async RL (+10 pts solve rate), and hierarchical release gates",
         "Value & Gap: cuts PR review time 57–71% with zero duplicate writes; gap is 11% benign false-refusal rate (WATCH vs. 10% target)"
       ],
       "visual": {
@@ -204,7 +204,7 @@
       "title": "Cross-Industry Patent & IP Patterns (What Protects Margin)",
       "subtitle": "Across all six verticals, durable IP clusters into four repeatable technical patterns rather than prompt templates.",
       "bullets": [
-        "Pattern 1 — Hardware-Matched Memory & Codegen: SRAM patch-slicing, roofline-fused kernels, and KV-cache prefix trees cutting cost 3x–6x",
+        "Pattern 1 — Hardware-Matched Memory & Codegen: SRAM patch-slicing, roofline-fused chip programs, and saved short-term memory prefix trees cutting cost 3x–6x",
         "Pattern 2 — Hard Boundary & Conservation Guards: force-yielding impedance, Lyapunov regions, 2 Hz probes, and tool-permission locks",
         "Pattern 3 — Pass + Fail Closed-Loop Datasets: un-synthesizable crystal recipes, contact jam logs, and hidden fuzz-test edge cases",
         "Pattern 4 — Idempotent Quorum & Replay Receipts: linearizable state ledgers, authority maps, and SHA-256 verification receipts"

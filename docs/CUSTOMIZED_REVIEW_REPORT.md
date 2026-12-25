@@ -6,27 +6,27 @@ Every whitepaper (`WP-00`–`WP-08`) and conference slide deck (`DECK-00`–`DEC
 
 | Code | Title | PDF Pages | Avg / Max Sent | 5-Whys | Clichés / Circular | Trends | Review Gate | Verdict |
 |---|---|---:|---:|---:|---:|---:|---|---|
-| **WP-00** | The Six Walls of Modern AI | 8 | 15.8 / 22 | 5/5 | 0 / 0 | 94 | `claims_allowed=false` | **PASS** |
+| **WP-00** | Why Modern AI Systems Stall, Overspend, or Fai | 8 | 15.8 / 22 | 5/5 | 0 / 0 | 94 | `claims_allowed=false` | **PASS** |
 | **WP-01** | Why Spending More Thinking Time Fails When the | 13 | 16.3 / 19 | 5/5 | 0 / 0 | 8 | `claims_allowed=false` | **PASS** |
 | **WP-02** | Why Moving Data Costs More Time Than Doing the | 16 | 18.0 / 23 | 5/5 | 0 / 0 | 16 | `claims_allowed=false` | **PASS** |
-| **WP-03** | Why Soft Grips and Short Lookahead Beat Rigid  | 25 | 18.0 / 23 | 5/5 | 0 / 0 | 25 | `claims_allowed=false` | **PASS** |
+| **WP-03** | Why Soft Grips and Short Lookahead Beat Rigid  | 24 | 18.0 / 23 | 5/5 | 0 / 0 | 25 | `claims_allowed=false` | **PASS** |
 | **WP-04** | Why Faster Code Generation Stalls Without Hard | 15 | 16.3 / 23 | 5/5 | 0 / 0 | 10 | `claims_allowed=false` | **PASS** |
 | **WP-05** | Why Hard Tool Locks Beat Reading a Model's Min | 16 | 15.7 / 21 | 5/5 | 0 / 0 | 11 | `claims_allowed=false` | **PASS** |
-| **WP-06** | Why Baking Physical Laws Into Models Beats Bli | 14 | 15.7 / 18 | 5/5 | 0 / 0 | 10 | `claims_allowed=false` | **PASS** |
-| **WP-07** | Why Smart Agents Copying Each Other Can Trigge | 12 | 16.3 / 27 | 5/5 | 0 / 0 | 6 | `claims_allowed=false` | **PASS** |
-| **WP-08** | Why Pooling Noisy Slices and Locking Shared St | 12 | 17.0 / 24 | 5/5 | 0 / 0 | 8 | `claims_allowed=false` | **PASS** |
+| **WP-06** | Why Baking Physical Laws Into Models Beats Bli | 15 | 15.7 / 18 | 5/5 | 0 / 0 | 10 | `claims_allowed=false` | **PASS** |
+| **WP-07** | Why Smart Agents Copying Each Other Can Trigge | 11 | 16.3 / 27 | 5/5 | 0 / 0 | 6 | `claims_allowed=false` | **PASS** |
+| **WP-08** | Why Pooling Noisy Slices and Locking Shared St | 13 | 17.0 / 24 | 5/5 | 0 / 0 | 8 | `claims_allowed=false` | **PASS** |
 
 ## 2. Conference & Investor Slide Decks — 16:9 Coffee & Cream PDFs (8/8 Audited · 99 Slides)
 
 | Code | Deck Title | Slides | PDF Pages | Max Bullet Words | Truncations | Speaker Notes | Clichés | Verdict |
 |---|---|---:|---:|---:|---:|---:|---:|---|
-| **DECK-00** | The Big Picture of Frontier AI (2026): Six Lim | 16 | 16 (1:1) | 31w | 0 | 16/16 | 0 | **PASS** |
+| **DECK-00** | Where Modern AI Breaks — And What Actually Fix | 16 | 16 (1:1) | 32w | 0 | 16/16 | 0 | **PASS** |
 | **DECK-01** | AtlasOS: Checkable Reasoning and Pinned Eviden | 11 | 11 (1:1) | 32w | 0 | 11/11 | 0 | **PASS** |
 | **DECK-02** | FabricOS: Cutting the Wait on Memory in Live A | 11 | 11 (1:1) | 31w | 0 | 11/11 | 0 | **PASS** |
 | **DECK-03** | AgentOS: Checked Code Changes and Safe Tool Us | 11 | 11 (1:1) | 32w | 0 | 11/11 | 0 | **PASS** |
 | **DECK-04** | World-Action OS: Steady 3D Maps and Safe Robot | 11 | 11 (1:1) | 30w | 0 | 11/11 | 0 | **PASS** |
 | **DECK-05** | Autonomous Science OS: Physical Laws Built In, | 11 | 11 (1:1) | 30w | 0 | 11/11 | 0 | **PASS** |
-| **DECK-06** | Frontier Signal Atlas: Plan for Investors and  | 12 | 12 (1:1) | 30w | 0 | 12/12 | 0 | **PASS** |
+| **DECK-06** | Where Lasting Value Forms in Production AI | 12 | 12 (1:1) | 29w | 0 | 12/12 | 0 | **PASS** |
 | **DECK-07** | Where Modern AI Is Headed (2026–2031): Today's | 16 | 16 (1:1) | 21w | 0 | 16/16 | 0 | **PASS** |
 
 ## 3. Customized Visual & Editorial Improvements Completed

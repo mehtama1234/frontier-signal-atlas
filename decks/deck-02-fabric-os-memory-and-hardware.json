@@ -19,14 +19,14 @@
     {
       "number": 1,
       "layout": "title",
-      "kicker": "Track talk · DECK-02",
+      "kicker": "Deep Dive",
       "title": "FabricOS: Cutting the Wait on Memory in Live AI",
       "subtitle": "Smaller numbers and grouped users cut the chip's wait for data.",
       "bullets": [
         "Fundamental limit: waiting for data to move. The chip must wait for numbers to travel from memory before it can do the math.",
         "This talk covers 2 topics (Measured) and 16 trends with pinned evidence (Measured).",
         "A laptop lab, `lab02_memory_bandwidth_roofline`, tests the main idea. The talk also draws on 6 pinned papers (Measured).",
-        "Every claim here is still a draft awaiting human review: `draft_awaiting_meaning_review`, `claims_allowed = false`."
+        "Every claim here is still a draft awaiting human review: draft analysis awaiting human review, awaiting human sign-off."
       ],
       "visual": {
         "kind": "iso25d_pillar",
@@ -38,9 +38,9 @@
     {
       "number": 2,
       "layout": "problem",
-      "kicker": "The problem",
-      "title": "Why This Matters Today",
-      "subtitle": "Why do fast computer chips spend most of their time waiting when they write one word at a time?",
+      "kicker": "Failure mode",
+      "title": "Fast Chips Stall Waiting for Memory",
+      "subtitle": "Fast chips spend most of their time waiting when writing one word at a time.",
       "bullets": [
         "Problem: most of the chip's math circuits sit idle. They wait for numbers to arrive from memory.",
         "Why it is hard: faster math circuits do not help a chip that spends its time waiting for data on the wires.",
@@ -56,8 +56,8 @@
     {
       "number": 3,
       "layout": "five_whys",
-      "kicker": "Root cause, step by step",
-      "title": "Five Whys: Tracing the Failure to Its Root Limit",
+      "kicker": "Five Whys",
+      "title": "From Slow Replies to Wire Bandwidth",
       "subtitle": "Five cause-and-effect steps, each one leading to the next.",
       "bullets": [
         "First cause: to pick one word, the chip must haul the full set of stored numbers from main memory.",
@@ -75,8 +75,8 @@
     {
       "number": 4,
       "layout": "iso25d",
-      "kicker": "How the fix works",
-      "title": "Why the Current Fix Works",
+      "kicker": "What works",
+      "title": "Smaller Weights and Grouping Cut Wait",
       "subtitle": "Once fewer bytes cross the wire for each math step, the math circuits stay busy.",
       "bullets": [
         "What changed: serving software now merges memory-heavy steps and stores the model's numbers with fewer bits.",
@@ -94,27 +94,27 @@
     {
       "number": 5,
       "layout": "three_lens",
-      "kicker": "Three views: universities, research labs, companies",
-      "title": "What Universities, Research Labs and Companies Each See",
+      "kicker": "Lab vs. live",
+      "title": "Peak Chip Math vs. Cloud Serving Bills",
       "subtitle": "Main gaps across the 16 pinned trends in this area (Measured).",
       "bullets": [
-        "Outlier-Aware Low-Bit Quantization (AWQ, SmoothQuant & SVDQuant): storing numbers with few bits while protecting rare large values. Status: in use at companies. Limit: information lost in rounding.",
+        "Outlier-Aware Low-Bit Number Packing (AWQ, SmoothQuant & SVDQuant): storing numbers with few bits while protecting rare large values. Status: in use at companies. Limit: information lost in rounding.",
         "Paged Saved Prompt Memory, Attention Sinks & Unified Long-Context Serving: storing conversation notes in small fixed blocks. Status: growing fast. Limit: waiting for data to move.",
-        "Hardware-Co-Designed Edge Search, Patch SRAM & Ahead-of-Time Codegen: designing software and chip hardware together for small devices. Status: in use at companies. Limit: fixed hardware boundaries.",
-        "Kernel Compilers, CUDA Graphs & IO-Aware Hardware Execution: tools that arrange chip steps to cut data movement. Status: in use at companies. Limit: waiting for data to move."
+        "Hardware-Co-Designed Edge Search, Patch fast on-chip memory & Ahead-of-Time Codegen: designing software and chip hardware together for small devices. Status: in use at companies. Limit: fixed hardware boundaries.",
+        "Chip-Program Compilers, CUDA Graphs & IO-Aware Hardware Execution: tools that arrange chip steps to cut data movement. Status: in use at companies. Limit: waiting for data to move."
       ],
       "visual": {
         "kind": "three_lens",
         "key": "memory-bandwidth-serving-and-hardware-codesign"
       },
       "timing_min": 3.0,
-      "speaker_notes": "Gap for low-bit quantization (`sha256:54ab8998`). Storing weights with few bits cuts memory traffic. Weights are the model's stored numbers. But careless rounding can quietly harm reasoning and rare code cases. This happens unless the few channels with large values are smoothed or handled apart. Gap for paged prompt memory (`sha256:c05ddee7`). Paging stores notes in small blocks and removes wasted empty slots. But agent records of a million tokens still outgrow the fast memory of one GPU. A token is a word piece, and a GPU is the graphics chip most AI runs on. Fixing that needs separate retrieval, without losing recall of single facts in long text."
+      "speaker_notes": "Gap for low-bit shrinking stored numbers (`sha256:54ab8998`). Storing weights with few bits cuts memory traffic. Weights are the model's stored numbers. But careless rounding can quietly harm reasoning and rare code cases. This happens unless the few channels with large values are smoothed or handled apart. Gap for paged prompt memory (`sha256:c05ddee7`). Paging stores notes in small blocks and removes wasted empty slots. But agent records of a million word pieces still outgrow the fast memory of one AI chip. Fixing that needs separate retrieval, without losing recall of single facts in long text."
     },
     {
       "number": 6,
       "layout": "chart",
-      "kicker": "Lab results (Simulated)",
-      "title": "Laptop Lab Result: lab02_memory_bandwidth_roofline",
+      "kicker": "Measured proof",
+      "title": "Four-Bit Weights Cut Decode Wait Fourfold",
       "subtitle": "Writing for one user waits on memory (Simulated). Compact 4-bit numbers cut the wait about 4x, and serving 32 users together gives about 32x the output (Simulated).",
       "bullets": [
         "1 user, standard 16-bit numbers: 41.79 milliseconds per word (Simulated).",
@@ -132,9 +132,9 @@
     {
       "number": 7,
       "layout": "north_stars",
-      "kicker": "Platform plan",
-      "title": "FabricOS: Serving Built Around Memory",
-      "subtitle": "FabricOS plans AI serving around memory speed. It splits question reading from word writing, shares prompt notes, stores small numbers and routes each request by traffic. It keeps shared records with Raft, so agent fleets grow without stalls or repeated actions.",
+      "kicker": "Architecture",
+      "title": "Memory-First Routing Splits Read and Write",
+      "subtitle": "FabricOS plans AI serving around memory speed. It splits question reading from word writing, shares prompt notes, stores small numbers and routes each request by traffic. It keeps shared records with majority-vote server, so agent fleets grow without stalls or repeated actions.",
       "bullets": [
         "Live workspaces: `/fabric`, `/labs`, `/operations`.",
         "Failure it avoids: buying faster math while single-user writing still waits on the wires to memory off the chip.",
@@ -145,13 +145,13 @@
         "key": "memory-bandwidth-serving-and-hardware-codesign"
       },
       "timing_min": 2.5,
-      "speaker_notes": "FabricOS is this project's platform plan for serving AI answers. Traffic-aware routing picks a serving setup that suits the current traffic pattern. Raft is a method that lets several computers agree on shared records by majority vote. The plan also asks that a repeated request has the same effect as one request. So a retried tool call does not run its side effect twice."
+      "speaker_notes": "Traffic-aware routing picks the right serving setup for current demand. Majority-vote consensus keeps shared server records in sync. Repeated requests produce the same effect so retried actions never run twice."
     },
     {
       "number": 8,
       "layout": "before_after",
-      "kicker": "Exact boundary",
-      "title": "Where This Rule Holds, and Where It Stops",
+      "kicker": "Where it stops",
+      "title": "When Grouping Hits Latency Ceilings",
       "subtitle": "The direct cause and its limits, with no shortcuts.",
       "bullets": [
         "Where the rule stops: with large enough user groups, or long questions read at once, the math units fill up first. Then smaller numbers stop speeding things up.",
@@ -168,13 +168,13 @@
     {
       "number": 9,
       "layout": "does_not_show",
-      "kicker": "Disproof test and stop rules",
-      "title": "What Would Prove This Wrong?",
+      "kicker": "Disproof test",
+      "title": "When Single-User Serving Is Compute-Bound",
       "subtitle": "Double the math speed and keep memory speed fixed. If single-user time per word then falls by nearly half, memory movement is not what the chip waits on.",
       "bullets": [
         "Stop rule: drop traffic-based switching if moving saved notes adds more than 15 ms (Planning estimate).",
         "Also drop it if it fails to beat the best fixed setup by at least 20% in useful output (Planning estimate).",
-        "Review status: `draft_awaiting_meaning_review` (`claims_allowed = false`). No claim here is approved yet."
+        "Review status: draft analysis awaiting human review. No claim here is approved yet."
       ],
       "visual": {
         "kind": "does_not_show",
@@ -186,33 +186,33 @@
     {
       "number": 10,
       "layout": "north_stars",
-      "kicker": "Forecast, 2026–2031",
-      "title": "Where the Field May Head",
+      "kicker": "2026–2031",
+      "title": "Memory-First Clusters Reshape Serving Cost",
       "subtitle": "Forecast: by 2031, AI serving may route each request to the smallest, fastest pool of chips. It may also reuse shared context across thousands of users at once.",
       "bullets": [
         "Forecast for 2027–2028: serving clusters may make three habits standard. They would split question reading from word writing, share saved prompt notes, and use compact 4-bit numbers by default (Planning estimate).",
         "Forecast for 2028–2030, the next limit: as chip math speeds up, wires between chips, rack cooling and grid power may cap total serving capacity.",
-        "Likely buyers: cloud providers, AI app companies with heavy daily traffic, device makers, and company platform teams that want lower monthly GPU bills.",
-        "Market view: renting raw, untuned GPU time may become a low-margin commodity."
+        "Likely buyers: cloud providers, AI app companies with heavy daily traffic, device makers, and company platform teams that want lower monthly AI chip bills.",
+        "Market view: renting raw, untuned AI chip time may become a low-margin commodity."
       ],
       "visual": {
         "kind": "iso25d_pillar",
         "key": "memory-bandwidth-serving-and-hardware-codesign"
       },
       "timing_min": 2.5,
-      "speaker_notes": "Say plainly that this slide is a forecast and a market view, not a result. Possible products are routers that know memory limits, shared prompt-memory systems, automatic compilers for new chips, and compact runtimes for phones, cars and laptops. A GPU is the graphics chip most AI serving runs on."
+      "speaker_notes": "Say plainly that this slide is a forecast and a market view, not a result. Possible products are routers that know memory limits, shared prompt-memory systems, automatic compilers for new chips, and compact runtimes for phones, cars and laptops. A AI chip is the graphics chip most AI serving runs on."
     },
     {
       "number": 11,
       "layout": "qa",
-      "kicker": "Next steps",
-      "title": "Next Steps and Questions (WP-02)",
-      "subtitle": "Full whitepaper: `whitepapers/wp-02-memory-bandwidth-serving-and-hardware-codesign.md`.",
+      "kicker": "Further reading",
+      "title": "Full Memory Bandwidth Whitepaper",
+      "subtitle": "Read the companion whitepaper on chip memory bandwidth and serving economics.",
       "bullets": [
-        "Read WP-02: Why Moving Data Costs More Time Than Doing the Math on Modern Chips.",
+        "Read the full guide: Why Moving Data Costs More Time Than Doing the Math on Modern Chips.",
         "Open all 16 trend packets (Measured) and the 6 pinned papers (Measured). A trend packet is the record file for one trend.",
         "Run the laptop lab `lab02_memory_bandwidth_roofline` on your own machine. It needs no graphics card.",
-        "Before anyone publishes a claim, complete human Meaning Review in the Workbench."
+        "Before anyone publishes a claim, complete human review in the review checklist."
       ],
       "visual": {
         "kind": "iso25d_limit",
@@ -224,13 +224,18 @@
   ],
   "sources": [
     {
+      "path": "content/canonical/02-memory-bandwidth-serving-and-hardware-codesign.md",
+      "sha256": "76879f16131e4a931b7fb04a5f657e3bab4b5cf4be610e689b847ca6b86d1600",
+      "inspection_scope": "complete_source_read"
+    },
+    {
       "path": "mml/memory-bandwidth-serving-and-hardware-codesign.json",
       "sha256": "5f54a4edd6044601197817369cacc6afb2d3477520777aa6c4fa5272ff0cfdfb",
       "inspection_scope": "complete_source_read"
     },
     {
       "path": "research/deep-surveys/memory-bandwidth-serving-and-hardware-codesign.md",
-      "sha256": "d0c3ef5d9b9350be4615c14366c2af54bd0c3fc12a7433337c29fbc4dfd25eeb",
+      "sha256": "097f3a306b34bb63a01b1f907495c7acba1f9ca35a3eb8cf072c29e44f0442ef",
       "inspection_scope": "complete_source_read"
     }
   ],

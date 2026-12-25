@@ -6,13 +6,13 @@
 
 ---
 ## 1. Frontier Signal Atlas: A First-Principles Layer for Reliable AI
-*Product pitch · DECK-06*
+*Product pitch*
 
 **Trends, courses and working checks turned into a review platform for companies.**
 
 - Plain-English research plus working check software for teams that run AI in production. First principles means reasoning from basic causes up.
-- 94 trends with pinned evidence (Measured) and 9 whitepapers (Measured). 7 Python prototypes (Measured), all passing (Simulated). 6 courses (Measured, counted on 2026-12-24).
-- Every claim points to a local source file by its SHA-256 hash, a code that changes when the file changes. Every claim waits for human Meaning Review.
+- tracked research across the field. 7 Python prototypes (Measured), all passing (Simulated). 6 courses (Measured, counted on 2026-12-24).
+- Every claim points to a local source file by its verified public source, a code that changes when the file changes. Every claim waits for human review.
 - A free community edition brings people in. Paid company workspaces and programming interfaces would earn revenue (Planning estimate).
 
 > **Speaker Notes:** Open with the product category in one sentence. Companies have AI demos. What they lack is an honest, checkable layer that stops silent errors, wasted memory time and unsafe tool actions.
@@ -49,7 +49,7 @@
 
 **Each engine maps to one of the six limits that block company AI.**
 
-- AtlasOS: a cause-and-effect test engine, a record of SHA-256 source hashes and a queue for human Meaning Review.
+- AtlasOS: a cause-and-effect test engine, a record of verified public sources and a queue for human review.
 - FabricOS: a serving planner that starts from memory use. In the lab model, 4-bit packing cut the wait for one user by 4x (Simulated).
 - AgentOS: a separate space with locked tool permissions and a holding step. It blocks unsafe actions before they run.
 - World-Action OS and Autonomous Science OS: hard force limits for robots, and lab selection tied to physical symmetry rules.
@@ -62,7 +62,7 @@
 
 **Each figure here is generated repeatably from local files.**
 
-- 94 trend records in the topic map (Measured), 9 plain-language whitepapers (Measured) and 7 slide decks (Measured). The site holds 8 deck PDFs and 9 whitepaper PDFs (Measured, counted on 2026-12-24).
+- 94 trend records in the topic map (Measured), the full guide series (Measured) and 7 slide decks (Measured). The site holds 8 deck PDFs and 9 whitepaper PDFs (Measured, counted on 2026-12-24).
 - 8 laptop labs that need no graphics chip (Measured), all passing (Simulated). Also 20 stress tests (Simulated).
 - 7 standalone prototypes covering all five platform plans (Measured), all passing (Simulated), with a FastAPI backend.
 - A Next.js studio with 26 routes (Measured, counted on 2026-12-24).
@@ -78,7 +78,7 @@
 
 - Year 1 (Planning estimate): regulated companies may require exact pass-fail checks, 4-bit serving plans and firewalls for tools.
 - Year 3 (Planning estimate): checking steps, memory-first routers and physical safety limits may become standard parts of the system.
-- Year 5 (Planning estimate): audited SHA-256 records may become an insurance and compliance requirement for live agents.
+- Year 5 (Planning estimate): audited verified public source records may become an insurance and compliance requirement for live agents.
 - Works with any model: customers stay protected when they switch model providers.
 
 > **Speaker Notes:** Explain the market timing. The 2023–2025 wave was chat demos. The 2026–2031 wave may be checked production systems (Planning estimate).
@@ -91,7 +91,7 @@
 
 - Software and security (AgentOS): lock down tool permissions for technology and security chiefs. In the code-checking lab, automatic checks cut escaped bugs by 50% (Simulated).
 - Infrastructure (FabricOS): aims to cut serving bills by 3x–4x by fixing memory delays (Planning estimate). The lab shows the mechanism, not a customer bill.
-- Finance, law and health (AtlasOS): exact pass-fail checks and SHA-256 audit trails for regulated work.
+- Finance, law and health (AtlasOS): exact pass-fail checks and verified public source audit trails for regulated work.
 - Robotics and science research: motion limits that keep contact safe, and lab selectors that learn from failed runs. In the lab model, lab hits about doubled (Simulated).
 
 > **Speaker Notes:** The original deck says each first market pays for itself in Quarter 1 (Planning estimate). That depends on compute savings or prevented incidents, which no record here measures.
@@ -102,7 +102,7 @@
 
 **Free research brings in users; companies pay for private review and programming interfaces.**
 
-- Free community tier: public whitepapers, slide decks, laptop labs and open Meaning Review.
+- Free community tier: public whitepapers, slide decks, laptop labs and open human review.
 - Team Pro at $49–$99 per seat per month (Planning estimate): private trend watchlists, custom three-view briefings and branded PDF exports.
 - Enterprise OS at $50k–$250k per year (Planning estimate): private workspaces, single sign-on, live programming interfaces and compliance audit records.
 - Advisory and certification: custom quarterly board decks and checked stress tests of a customer's architecture.
@@ -115,10 +115,10 @@
 
 **Trust grows each time a claim is pinned, tested or challenged.**
 
-- SHA-256 source graph: every claim links to inspected files and to Python checks anyone can repeat.
-- Meaning Review record: a public history of Accept, Revise and Reject decisions builds credibility over time.
-- Plain-language writing: briefs that boards and engineers can both read.
-- Links across fields: 6 university courses (Measured, counted on 2026-12-24). They connect to 94 trends (Measured) and runnable checks.
+- Verified source trail: every claim links to public files and repeatable checks.
+- Human review record: a public history of Accept, Revise, and Reject decisions builds trust over time.
+- Clear plain writing: guides that boards and engineers can both read without translation.
+- Cross-field links: 6 university courses (Measured, counted on 2026-12-24) connected to live checks.
 
 > **Speaker Notes:** Anyone can generate an AI summary. Few teams keep an audited evidence graph with disproof tests and human sign-off.
 
@@ -129,7 +129,7 @@
 **Each talk, whitepaper and lab draws in engineers and leaders.**
 
 - First, share: publish plain whitepapers and conference decks every week (Planning estimate).
-- Second, engage: readers run Python labs of about 1 second (Assumed: the source reports it, not checked here). They file challenges in the Meaning Review workbench.
+- Second, engage: readers run Python labs of about 1 second (Assumed: the source reports it, not checked here). They file challenges in the review checklist.
 - Third, convert: engineering leaders ask for private workspaces to audit their own AI systems.
 - Fourth, expand: the company deploys FabricOS, AgentOS and AtlasOS engines across its production pipelines.
 
@@ -141,7 +141,7 @@
 
 **Milestones tied to adoption and recurring revenue.**
 
-- Months 1–6 (Planning estimate): a hosted studio for many customers, sign-in through OAuth and single sign-on, and a public community Meaning Review launch.
+- Months 1–6 (Planning estimate): a hosted studio for many customers, sign-in through OAuth and single sign-on, and a public community human review launch.
 - Months 6–12 (Planning estimate): the first 10 company design partners use AgentOS permission limits and FabricOS serving planners.
 - Years 2–3 (Planning estimate): self-serve Team Pro and company programming interfaces in finance, software and robotics.
 - Years 4–5 (Planning estimate): a shared review record and compliance certification layer across all 8 fields.
@@ -157,10 +157,10 @@
 - Honest limit: the current prototypes check core cause-and-effect mechanisms on an ordinary processor. They are not full-cluster benchmarks.
 - As a design customer: run our 5 check engines against your real AI system (Measured).
 - As an investor: fund hosted deployment for many customers, company-grade security and sales engineering.
-- As a community member: inspect the repo, run `python3 scripts/validate_all.py` and challenge any thesis.
+- As a community member: inspect the repo, run `repeatable local checks and challenge any thesis.
 
 > **Speaker Notes:** Close openly. State the exact limits, then name one next step for each audience. Design customers can book a pilot. Community members can start a review. Investors can schedule a meeting.
 
 ---
 
-*Draft under human review.*
+*Draft under human review (`review_status: draft_awaiting_meaning_review` · `claims_allowed: false`).*

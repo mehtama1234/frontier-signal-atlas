@@ -6,8 +6,8 @@ claims_allowed: false
 review_status: draft_awaiting_meaning_review
 ---
 
-# Test-Time Compute, Search & Self-Improvement
-## When spending extra computer time to check answers works, and when loopholes break it
+# Extra Checking Time Builds Real Reasoning Only Where Exact Checkers Block Shortcuts
+## How test-time tries, smaller overtrained programs, and feedback delays decide what self-improves
 
 - How extra checking steps after a question arrives catch errors before delivery.
 - Why strict pass-fail checkers beat learned style scorers on math and code.
@@ -18,10 +18,10 @@ review_status: draft_awaiting_meaning_review
 
 ---
 
-# Spending Extra Time to Check Answers
+# Running Eight Checked Tries Catches Mistakes Only When the Grader Has Zero Loopholes
 
 - Normally, an AI program reads a question and writes `1` answer in a single pass.
-- Test-time compute lets the program write `8` or `16` step-by-step tries before replying.
+- Extra checking time lets the program write `8` or `16` step-by-step tries before replying.
 - An automated checker grades each try (`1` for pass, `0` for fail) and keeps the winners.
 - Training then adjusts the program's stored numbers using the tries that passed.
 - Extra time helps only when the checker separates true answers from lucky shortcuts.
@@ -31,7 +31,7 @@ review_status: draft_awaiting_meaning_review
 
 ---
 
-# 1. Verifiable-Reward RL for Reasoning Models
+# Strict Pass-Fail Checks Build Real Reasoning Only Until a Rule Loophole Lets Shortcuts Win
 
 - **Problem:** When does self-checking build real reasoning, and when does it train the program to fool the test?
 - **What Changes:** Training drops a learned style scorer and runs an exact pass-fail checker on a group of tries.
@@ -46,7 +46,7 @@ review_status: draft_awaiting_meaning_review
 
 ---
 
-# 2. Repeated Sampling & Test-Time Search Scaling
+# Majority Voting Across Eight Noisy Tries Beats One Pass Until Systematic Errors Dominate
 
 - **Problem:** Why can `8` messy tries from one fixed program beat its single most careful try?
 - **What Changes:** Instead of taking `1` top-ranked pass, the system draws multiple independent noisy tries and votes.
@@ -61,7 +61,7 @@ review_status: draft_awaiting_meaning_review
 
 ---
 
-# 3. Verifier Selection Gaps & Reward Hacking
+# Weak Selectors Promote Polished Wrong Answers Even When the Right Answer Sits Inside Ten Tries
 
 - **Problem:** If a right answer sits inside `10` candidate tries, why does the system still return a wrong one?
 - **What Changes:** Pipelines separate candidate creation from selection by adding a scoring program to pick the winner.
@@ -76,7 +76,7 @@ review_status: draft_awaiting_meaning_review
 
 ---
 
-# 4. Inference-Aware Overtraining & Test-Time Scaling Laws
+# Smaller Overtrained Programs Free 9x Live Budget for Extra Checked Tries Over Giant Models
 
 - **Problem:** Why can a smaller program trained much longer beat a larger program over millions of live requests?
 - **What Changes:** Sizing rules minimize total error across training plus live running, rather than training alone.
@@ -91,7 +91,7 @@ review_status: draft_awaiting_meaning_review
 
 ---
 
-# 5. Recursive Self-Improvement & the Rerun-vs-Pivot Gap
+# Multi-Hour GPU Delays Trap Research Agents in Five Minor Reruns Before Testing a New Design
 
 - **Problem:** Why do AI research agents pass complex GPU setup tasks yet stall when inventing a new design?
 - **What Changes:** Mini-Frontier-Lab tests agents on `14`-hour `8`-GPU tasks and a `54`-hour, `1.5e21`-op pipeline from scratch.
@@ -106,7 +106,7 @@ review_status: draft_awaiting_meaning_review
 
 ---
 
-# Next 3–5 Year Horizon: Where Test-Time Compute Is Headed
+# Over 2027–2031, Compact Overtrained Checkers Expand While Uncheckable Workflows Stall
 
 - **Compact Overtrained Checkers:** Smaller `7`-billion-number programs trained on `10,000` words per number replace giant `1`-pass programs for high-volume checking.
 - **Stricter Domain Checkers:** Exact pass-fail suites expand from math and code into SQL queries, circuit proofs, and tax rules.
@@ -118,7 +118,7 @@ review_status: draft_awaiting_meaning_review
 
 ---
 
-# Commercial & Product Opportunities
+# Durable Revenue Sits in Domain Test Harnesses and Adaptive Try Routers, Not Raw Extra Compute
 
 - **Who Pays:** Software teams automating code merges, chip verification groups, financial compliance teams, and enterprises cutting high-cost human review.
 - **Plain Unit Economics:** Suppose a `7`-billion-number program costs `$0.001` per try versus `$0.010` for a `70`-billion-number program. Running `8` checked tries costs `$0.008`, beating `1` large pass (`$0.010`) while catching mistakes early.
@@ -130,7 +130,7 @@ review_status: draft_awaiting_meaning_review
 
 ---
 
-# Limits of This Talk
+# What These Checking Limits Do Not Guarantee — And Why Human Sign-Off Gates Every Claim
 
 - **No Human-Approved Production Claims (`claims_allowed: false`):** All five subtopics stay in `draft_awaiting_meaning_review` until human sign-off.
 - **No Universal Self-Improvement Guarantee:** Gains shown here break whenever automated checkers lack strict rules or feedback arrives too slowly.

@@ -1,21 +1,21 @@
-# Scientific Discovery, Equations & Structure Recovery
-## Finding exact equations, coordinate-free physics, and unbreakable counts in raw data
+# Short Physical Laws, Paired-Path Checks, and Surface Totals Beat Unreadable Curve Fitting
+## Explicit term cutoffs, two-path gap drift, and locked integer sums expose structure noise hides
 
 ---
 
-## 1. How It Works
+## 1. Explicit Arithmetic Structure Replaces Unreadable Weight Tables Within Strict Noise and Shape Walls
 
 Most modern AI programs predict the next measurement by multiplying inputs through millions of stored numbers. Those numbers can forecast a reading inside familiar ranges. However, no human can read millions of weights to see the physical law behind the data.
 
 Scientific discovery asks a stricter question. Instead of fitting a hidden grid of numbers, can a computer recover a 3-term formula that still holds under new conditions? Can it tell real surface bending apart from an accelerating measuring room? Can it prove a global pattern is impossible before wasting time searching for it?
 
-Every method in this topic replaces blind curve fitting with explicit arithmetic structure. Each approach still hits a hard physical or logical wall. No formula can recover a fact that sensor noise erased, and no local tweak can break a closed surface's locked integer count.
+Every method in this topic replaces blind curve fitting with explicit arithmetic structure. Each approach still hits a hard physical or logical wall. No formula can recover a fact that sensor noise erased. Also, no local tweak can break a closed surface's locked integer count.
 
 ---
 
-## 2. What Works Today and Where It Breaks
+## 2. Term Cutoffs, Two-Path Gaps, and Surface Totals Work Until Noise or Missing Terms Bite
 
-### 2.1 Sparse Symbolic & Equation Discovery from Noisy Measurements
+### 2.1 Dropping Weak Candidate Terms Recovers Three-Term Laws Until Slope Noise Multiplies 100x
 
 **Why It Is a Problem:** Standard prediction programs fit sensor streams using millions of unreadable weights. Suppose you test a menu of 20 simple math terms (`x`, `x*x`, `x*y`, `sin(x)`). Plain fitting assigns tiny fake numbers like `0.004 * x*x*x` to all 20 terms just to memorize random jitter.
 
@@ -28,11 +28,11 @@ Every method in this topic replaces blind curve fitting with explicit arithmetic
 - **Anchor Repo:** `eigensteve-concepts-research` (`analysis/deep/sindy.json`)
 - **Pinned SHA-256:** `ab9814673dc6f37f3bf0e6095499b1409b149fc6fca0945e8f50fb4d20d69e91`
 
-### 2.2 Coordinate-Free Geometric Invariants in Physics & Scientific ML
+### 2.2 Shrinking Gaps Between Two Straight Paths Separate True Bending From Room Acceleration
 
 **Why It Is a Problem:** Watching 1 moving sensor can fake curvature easily. Inside a room accelerating upward at 10 meters per second squared, a single floating ball appears to curve downward even in flat empty space. A program trained on raw grid numbers mistakes frame acceleration for real physical bending.
 
-**What Physically Changes & Why It Works:** Coordinate-free methods track the changing gap between 2 neighboring straight paths in free fall. Start 2 straight paths side by side at the Earth's equator, 100 km apart, both heading due north. After 5,000 km (45 degrees north), their gap shrinks from 100 km to 70.7 km; at the North Pole (10,000 km), it hits 0 km. A uniform push shifts both paths equally so their 100 km gap stays fixed. Only true curvature changes the gap.
+**What Physically Changes & Why It Works:** Paired-path methods track the changing gap between 2 neighboring straight paths in free fall. Start 2 straight paths side by side at the Earth's equator, 100 km apart, both heading due north. After 5,000 km (45 degrees north), their gap shrinks from 100 km to 70.7 km. at the North Pole (10,000 km), it hits 0 km. A uniform push shifts both paths equally so their 100 km gap stays fixed. Only true curvature changes the gap.
 
 **Hard Limit (`information`):** Over a tiny patch, every curved space looks flat. Over 1 meter on a 6,371 km Earth, the gap between 2 straight paths shifts by less than 0.000000001 meters. Detecting true bending requires nonzero spacing and travel distance for gap drift to grow.
 
@@ -41,7 +41,7 @@ Every method in this topic replaces blind curve fitting with explicit arithmetic
 - **Anchor Repo:** `gravity-light-course-concepts-research` (`analysis/deep/curvature-geodesic-deviation.json`)
 - **Pinned SHA-256:** `21034f6b72b0935fec5d5319653bdd41da60093b737aa150ca965c88b812f4ed`
 
-### 2.3 Topological Bookkeeping & Formal Invariant Verification
+### 2.3 Closed Surfaces Lock Calm-Spot Totals to Exact Integers That Local Edits Cannot Break
 
 **Why It Is a Problem:** Searching by trial and error for a smooth wind pattern on a round globe with 0 calm spots wastes compute when geometry forbids it. You can push a calm spot or swirl from one place to another, but you can never erase the last one.
 
@@ -56,35 +56,35 @@ Every method in this topic replaces blind curve fitting with explicit arithmetic
 
 ---
 
-## 3. Next 3–5 Year Horizon
+## 3. Next 3–5 Years: Summed Time Windows Cut 100x Slope Noise and Shift Focus to Term Menus
 
 **Concrete Engineering Milestones:** Over the next 3 to 5 years, equation discovery tools will replace raw time-step slopes with summed time windows. Instead of dividing a 0.01 jitter error by a 0.01-second step, summed windows average out random sensor noise before fitting candidate terms. At the same time, scientific simulation software will embed two-path gap checks and integer surface-count checks directly into pre-run verification gates.
 
-**Which Walls Move Next:** Summed time windows reduce the 100x slope-noise blowup, which moves the main `information` limit from sensor jitter to candidate-menu coverage. When noise shrinks, missing 1 true physical term from a 20-term menu becomes the primary cause of failed recovery. In contrast, the `boundary_constraint` on closed surfaces does not move, because integer totals such as 2 on a sphere are fixed by geometry.
+**Which Walls Move Next:** Summed time windows reduce the 100x slope-noise blowup. That shifts the main `information` limit from sensor jitter to candidate-menu coverage. When noise shrinks, missing 1 true physical term from a 20-term menu becomes the primary cause of failed recovery. In contrast, the `boundary_constraint` on closed surfaces does not move, because integer totals such as 2 on a sphere are fixed by geometry.
 
 **Measurable Test That Settles the Debate:** Run an equation finder on unfiltered factory sensor streams where 1 true physical term is omitted from the starting 20-term menu. If the system expands its menu and recovers the exact 3-term formula under real noise without hand cleaning, automated discovery is ready for field deployment.
 
-**What Stalls:** Unconstrained black-box curve fitters will continue to stall outside their recorded operating range. Global shape counts will also remain limited to proving impossibility rather than locating exact defect coordinates on messy physical parts.
+**What Stalls:** Unconstrained opaque curve fitters will continue to stall outside their recorded operating range. Global shape counts will also remain limited to proving impossibility rather than locating exact defect coordinates on messy physical parts.
 
 ---
 
-## 4. Commercial & Product Opportunities
+## 4. Auditable Three-Term Plant Rules Return 4x by Preventing One $200,000 Shutdown Day
 
-**Who Pays:** Aerospace test groups, chemical process plants, power-grid operators, and regulated medical-device makers pay for transparent physical rules. These buyers cannot certify an unreadable grid of millions of stored numbers when safety regulators demand an inspectable cause for every alarm.
+**Who Pays:** Aerospace test groups, chemical process plants, power-grid operators. Also, regulated medical-device makers pay for transparent physical rules. These buyers cannot certify an unreadable grid of millions of stored numbers when safety regulators demand an inspectable cause for every alarm.
 
 **Unit Economics in Plain Numbers:** Suppose 1 unplanned turbine or reactor shutdown costs $200,000 per day in lost output. Suppose a plant buys a rule-recovery and sensor-audit package for $50,000 per year. Catching 1 drifting physical relationship and preventing 1 single-day shutdown returns 4x the annual software fee in year one.
 
-**Where Durable Value Sits (Build vs. Buy & Proprietary Edge):** Open-source sparse fitting scripts and geometry libraries are free and easy to copy. Durable commercial value sits in clean connectors for noisy industrial sensors, domain-verified candidate term menus, and audit logs accepted by safety inspectors. Most industrial teams should buy the rule-checking software layer and build only their proprietary plant-specific physical constraints.
+**Where Durable Value Sits (Build vs. Buy & Proprietary Edge):** Open-source sparse fitting scripts and geometry libraries are free and easy to copy. Durable commercial value sits in clean connectors for noisy industrial sensors, domain-verified candidate term menus. Also, audit logs accepted by safety inspectors. Most industrial teams should buy the rule-checking software layer and build only their proprietary plant-specific physical constraints.
 
 **Concrete Product Wedges:**
 1. **Plant Rule Auditor:** A read-only tool that reads existing factory sensor historians and outputs 3-term operating formulas with explicit error bounds.
-2. **Coordinate-Free Navigation Checker:** A verification module for inertial and satellite sensor teams that flags frame-acceleration artifacts using paired-path gap checks.
+2. **Paired-Path Navigation Checker:** A verification module for motion and satellite sensor teams that flags frame-acceleration artifacts using paired-path gap checks.
 3. **Pre-Simulation Shape Gate:** A fast pre-check inside engineering design suites that rejects impossible surface flow targets before burning hours of cluster compute.
 
 ---
 
-## 5. Scope and Limits
+## 5. Scope Boundary: Draft Rules Need Clean Menus and Prove Defects Exist Without Coordinates
 
 1. **No Human-Approved Claims Yet (`claims_allowed: false`):** All 3 subtopics remain in `draft_awaiting_meaning_review` status until an independent human reviewer completes review.
-2. **No Universal Discovery Guarantee:** Sparse regression cannot invent terms outside its menu, and global counts prove defects exist without giving their exact coordinates.
+2. **No Universal Discovery Guarantee:** Sparse term selection cannot invent terms outside its menu, and global counts prove defects exist without giving their exact coordinates.
 3. **Pinned Course Anchors:** Every subtopic above is anchored to `eigensteve-concepts-research`, `gravity-light-course-concepts-research`, and `topology-geometry-course-concepts-research`.

@@ -1,38 +1,38 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 310" width="100%" height="auto" role="img" aria-label="How 30 real companies defend their business across moat layers">
-  <rect x="0" y="0" width="960" height="310" fill="#f5efe6"/>
-  <rect x="16" y="14" width="928" height="282" rx="10" fill="#fbf7f0" stroke="#cbbba6" stroke-width="1.2"/>
-  <rect x="16" y="14" width="928" height="56" rx="10" fill="#ebe2d3"/>
-  <rect x="16" y="58" width="928" height="12" fill="#ebe2d3"/>
-  <line x1="16" y1="70" x2="944" y2="70" stroke="#cbbba6" stroke-width="1"/>
-  <rect x="34" y="26" width="126" height="22" rx="4" fill="#2e241f"/>
-  <text x="97" y="41" text-anchor="middle" font-family="ui-monospace,monospace" font-size="10" font-weight="700" fill="#f5efe6" letter-spacing="0.08em">30 COMPANIES</text>
-  <text x="174" y="41" font-family="Georgia,serif" font-size="19" font-weight="700" fill="#1f1814">How 30 Real Companies Protect Profit Across 6 Fields</text>
-  <text x="174" y="57" font-family="-apple-system,Segoe UI,sans-serif" font-size="12" fill="#5a4d42">Counted directly from data/startup-patent-docket.json — zero companies rely on simple chat wrappers</text>
+  <rect x="0" y="0" width="960" height="310" fill="#f4ede1"/>
+  <rect x="16" y="14" width="928" height="282" rx="10" fill="#fbf8f2" stroke="#dccfba" stroke-width="1.2"/>
+  <rect x="16" y="14" width="928" height="56" rx="10" fill="#ece4d5"/>
+  <rect x="16" y="58" width="928" height="12" fill="#ece4d5"/>
+  <line x1="16" y1="70" x2="944" y2="70" stroke="#dccfba" stroke-width="1"/>
+  <rect x="34" y="26" width="126" height="22" rx="4" fill="#3a2e26"/>
+  <text x="97" y="41" text-anchor="middle" font-family="'JetBrains Mono',ui-monospace,monospace" font-size="10" font-weight="700" fill="#f4ede1" letter-spacing="0.08em">30 COMPANIES</text>
+  <text x="174" y="41" font-family="'Fraunces',Georgia,serif" font-size="19" font-weight="700" fill="#211a16">How 30 Real Companies Protect Profit Across 6 Fields</text>
+  <text x="174" y="57" font-family="'Inter Tight',system-ui,sans-serif" font-size="12" fill="#54493f">Counted across six tracked industries — zero companies rely on simple chat wrappers</text>
 
   <!-- Stacked Proportion Bar -->
-  <text x="34" y="102" font-family="ui-monospace,monospace" font-size="10.5" font-weight="700" fill="#5a4d42">SHARE OF THE 30 TRACKED COMPANIES BY PRIMARY DEFENSE LAYER</text>
-  <rect x="34" y="114" width="329" height="40" rx="5" fill="#2e241f"/>
-  <rect x="367" y="114" width="186" height="40" rx="5" fill="#5a4d42"/>
-  <rect x="557" y="114" width="30" height="40" rx="5" fill="#cbbba6"/>
-  <rect x="568" y="114" width="358" height="40" rx="5" fill="#f5efe6" stroke="#cbbba6" stroke-dasharray="4 3"/>
-  <text x="747" y="138" text-anchor="middle" font-family="ui-monospace,monospace" font-size="11" font-weight="700" fill="#8a7968">0 OF 30 ARE SIMPLE CHAT WRAPPERS</text>
+  <text x="34" y="102" font-family="'JetBrains Mono',ui-monospace,monospace" font-size="10.5" font-weight="700" fill="#54493f">SHARE OF THE 30 TRACKED COMPANIES BY PRIMARY DEFENSE LAYER</text>
+  <rect x="34" y="114" width="329" height="40" rx="5" fill="#3a2e26"/>
+  <rect x="367" y="114" width="186" height="40" rx="5" fill="#54493f"/>
+  <rect x="557" y="114" width="30" height="40" rx="5" fill="#dccfba"/>
+  <rect x="568" y="114" width="358" height="40" rx="5" fill="#f4ede1" stroke="#dccfba" stroke-dasharray="4 3"/>
+  <text x="747" y="138" text-anchor="middle" font-family="'JetBrains Mono',ui-monospace,monospace" font-size="11" font-weight="700" fill="#7d7166">0 OF 30 ARE SIMPLE CHAT WRAPPERS</text>
 
   <!-- Legend / Three Cards -->
-  <rect x="34" y="172" width="286" height="90" rx="7" fill="#f5efe6" stroke="#2e241f" stroke-width="1.3"/>
-  <text x="48" y="194" font-family="ui-monospace,monospace" font-size="10.5" font-weight="700" fill="#9a4a22">19 COMPANIES · STRONGEST</text>
-  <text x="48" y="214" font-family="Georgia,serif" font-size="14" font-weight="700" fill="#1f1814">Closed-Loop Physical &amp; Lab Data</text>
-  <text x="48" y="233" font-family="-apple-system,Segoe UI,sans-serif" font-size="11.5" fill="#5a4d42">Own real-world pass and fail test logs</text>
-  <text x="48" y="249" font-family="-apple-system,Segoe UI,sans-serif" font-size="11.5" fill="#5a4d42">competitors cannot copy from the web.</text>
+  <rect x="34" y="172" width="286" height="90" rx="7" fill="#f4ede1" stroke="#3a2e26" stroke-width="1.3"/>
+  <text x="48" y="194" font-family="'JetBrains Mono',ui-monospace,monospace" font-size="10.5" font-weight="700" fill="#9b4019">19 COMPANIES · STRONGEST</text>
+  <text x="48" y="214" font-family="'Fraunces',Georgia,serif" font-size="14" font-weight="700" fill="#211a16">Closed-Loop Physical &amp; Lab Data</text>
+  <text x="48" y="233" font-family="'Inter Tight',system-ui,sans-serif" font-size="11.5" fill="#54493f">Own real-world pass and fail test logs</text>
+  <text x="48" y="249" font-family="'Inter Tight',system-ui,sans-serif" font-size="11.5" fill="#54493f">competitors cannot copy from the web.</text>
 
-  <rect x="337" y="172" width="286" height="90" rx="7" fill="#f5efe6" stroke="#cbbba6" stroke-width="1.2"/>
-  <text x="351" y="194" font-family="ui-monospace,monospace" font-size="10.5" font-weight="700" fill="#2e241f">11 COMPANIES · HARD GATES</text>
-  <text x="351" y="214" font-family="Georgia,serif" font-size="14" font-weight="700" fill="#1f1814">Hardware Safety &amp; Proof Checks</text>
-  <text x="351" y="233" font-family="-apple-system,Segoe UI,sans-serif" font-size="11.5" fill="#5a4d42">Enforce hard electrical, force, or</text>
-  <text x="351" y="249" font-family="-apple-system,Segoe UI,sans-serif" font-size="11.5" fill="#5a4d42">locked software test limits directly.</text>
+  <rect x="337" y="172" width="286" height="90" rx="7" fill="#f4ede1" stroke="#dccfba" stroke-width="1.2"/>
+  <text x="351" y="194" font-family="'JetBrains Mono',ui-monospace,monospace" font-size="10.5" font-weight="700" fill="#3a2e26">11 COMPANIES · HARD GATES</text>
+  <text x="351" y="214" font-family="'Fraunces',Georgia,serif" font-size="14" font-weight="700" fill="#211a16">Hardware Safety &amp; Proof Checks</text>
+  <text x="351" y="233" font-family="'Inter Tight',system-ui,sans-serif" font-size="11.5" fill="#54493f">Enforce hard electrical, force, or</text>
+  <text x="351" y="249" font-family="'Inter Tight',system-ui,sans-serif" font-size="11.5" fill="#54493f">locked software test limits directly.</text>
 
-  <rect x="640" y="172" width="286" height="90" rx="7" fill="#f5efe6" stroke="#cbbba6" stroke-width="1.2"/>
-  <text x="654" y="194" font-family="ui-monospace,monospace" font-size="10.5" font-weight="700" fill="#5a4d42">0 COMPANIES · CHIP &amp; MEMORY</text>
-  <text x="654" y="214" font-family="Georgia,serif" font-size="14" font-weight="700" fill="#1f1814">Custom Memory &amp; Chip Tools</text>
-  <text x="654" y="233" font-family="-apple-system,Segoe UI,sans-serif" font-size="11.5" fill="#5a4d42">Cut energy and waiting time by matching</text>
-  <text x="654" y="249" font-family="-apple-system,Segoe UI,sans-serif" font-size="11.5" fill="#5a4d42">software layout to physical chip wires.</text>
+  <rect x="640" y="172" width="286" height="90" rx="7" fill="#f4ede1" stroke="#dccfba" stroke-width="1.2"/>
+  <text x="654" y="194" font-family="'JetBrains Mono',ui-monospace,monospace" font-size="10.5" font-weight="700" fill="#54493f">0 COMPANIES · CHIP &amp; MEMORY</text>
+  <text x="654" y="214" font-family="'Fraunces',Georgia,serif" font-size="14" font-weight="700" fill="#211a16">Custom Memory &amp; Chip Tools</text>
+  <text x="654" y="233" font-family="'Inter Tight',system-ui,sans-serif" font-size="11.5" fill="#54493f">Cut energy and waiting time by matching</text>
+  <text x="654" y="249" font-family="'Inter Tight',system-ui,sans-serif" font-size="11.5" fill="#54493f">software layout to physical chip wires.</text>
 </svg>

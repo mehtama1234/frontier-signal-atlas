@@ -6,10 +6,10 @@ claims_allowed: false
 review_status: draft_awaiting_meaning_review
 ---
 
-# Representation, Geometry & Efficient Sequence/Field Models
-## How turning words, molecules, and fields into numbers shapes speed and accuracy
+# Number Layout Decides Whether Chip Wires, Missing Angles, or Cutoff Errors Stop AI First
+## How turning words, 3D molecules, and curving motion into numbers governs speed and sample cost
 
-- Why long-sequence attention stalls on memory wires long before math runs out.
+- Why long-document lookup stalls on memory wires long before math runs out.
 - How built-in rotation and symmetry rules cut data waste on molecules and 3D fields.
 - How lifting nonlinear motion into structured state spaces keeps long forecasts stable.
 - Where representation design lowers serving cost across text, science, and control.
@@ -18,7 +18,7 @@ review_status: draft_awaiting_meaning_review
 
 ---
 
-# Turning the World Into Lists of Numbers
+# Choosing the Wrong Number Layout Multiplies Wire Traffic 100x or Wastes 1,000 Rotated Copies
 
 - Every AI program converts text, 3D shapes, or moving systems into stored lists of numbers.
 - Choosing the wrong number layout wastes wire speed, training examples, or prediction steps.
@@ -31,7 +31,7 @@ review_status: draft_awaiting_meaning_review
 
 ---
 
-# 1. Long-Context Attention & Hardware Memory-Movement Walls
+# Reading 100,000 Past Words Hauls 10 GB per New Word Until Tiling and Shared Tables Cut Traffic
 
 - **Problem:** Why did letting every word read every earlier word fix fading memory yet slow down long documents?
 - **What Changes:** Programs save lookup numbers for every past word, then tile math in fast on-chip memory and share lookup tables across groups.
@@ -46,7 +46,7 @@ review_status: draft_awaiting_meaning_review
 
 ---
 
-# 2. Equivariant & Geometric Priors for Molecules, Graphs & 3D Fields
+# Built-In 3D Rotation Symmetry Lets One Labeled Molecule Teach 1,000 Angles at Once
 
 - **Problem:** How can a program recognize a 3D molecule from any angle without training on `1,000` rotated copies?
 - **What Changes:** Designers restrict every inner layer so rotating the input shape by `90` degrees rotates the inner numbers by `90` degrees automatically.
@@ -61,7 +61,7 @@ review_status: draft_awaiting_meaning_review
 
 ---
 
-# 3. Operator Lifting & State-Space Linearization of Nonlinear Systems
+# Expanding State Into Derived Powers Straightens Curving Physics Until Finite Cutoffs Leak Error
 
 - **Problem:** Can a curving, hard-to-predict system follow a straight-line rule simply by tracking extra derived numbers?
 - **What Changes:** Models expand a raw number `x` into a richer list `[x, x^2, x^3]` and multiply by `1` fixed step table.
@@ -76,7 +76,7 @@ review_status: draft_awaiting_meaning_review
 
 ---
 
-# Next 3–5 Year Horizon: Where Representations & Geometry Are Headed
+# Over 2027–2031, Shared History Tables and Chip-Aligned 3D Symmetry Cut Wire and Data Bills
 
 - **Compressed Long-Text Memory:** Shared lookup tables and selective history dropping cut per-word wire trips well below `100 KB` per word on `100,000`-word files.
 - **Hardware-Friendly 3D Symmetry:** Molecular and materials networks align rotation-locked math with standard matrix units so symmetry no longer runs slower on real chips.
@@ -88,7 +88,7 @@ review_status: draft_awaiting_meaning_review
 
 ---
 
-# Commercial & Product Opportunities
+# Better Number Layouts Cut Four-Million-Dollar Wet-Lab Bills and Long-Document Server Costs
 
 - **Who Pays:** Enterprise legal and code-search platforms running `100,000`-word files, pharma and battery labs modeling 3D molecules, and aerospace or grid control teams.
 - **Plain Unit Economics:** Suppose a pharma lab pays `$5,000` per wet-lab molecule test across `1,000` tests (`$5,000,000`). Symmetry-locked 3D models that reach target accuracy with `5x` fewer tests save `$4,000,000` in lab costs.
@@ -100,7 +100,7 @@ review_status: draft_awaiting_meaning_review
 
 ---
 
-# Limits of This Talk
+# What These Representation Trade-Offs Do Not Guarantee — And Where Angle Sensitivity Flips Results
 
 - **No Human-Approved Production Claims (`claims_allowed: false`):** All three subtopics stay in `draft_awaiting_meaning_review` until human sign-off.
 - **No Live Hardware Chip Program Benchmarks:** Memory-movement and lookup trade-offs come from pinned lecture analyses, not custom GPU profiling runs.

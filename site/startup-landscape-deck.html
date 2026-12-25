@@ -3,36 +3,53 @@
 <head>
   <meta charset="utf-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1" />
-  <title>Frontier Research to Startup Moats (2026–2030) · 14-Slide Executive Deck</title>
+  <title>Where Tech Startups Win (2026–2030) · Executive Briefing</title>
   <style>
+    @font-face { font-family: 'Fraunces'; font-style: normal; font-weight: 400; font-display: swap; src: url('guide/fonts/fraunces-latin-400-normal.woff2') format('woff2'); }
+    @font-face { font-family: 'Fraunces'; font-style: italic; font-weight: 400; font-display: swap; src: url('guide/fonts/fraunces-latin-400-italic.woff2') format('woff2'); }
+    @font-face { font-family: 'Inter Tight'; font-style: normal; font-weight: 400; font-display: swap; src: url('guide/fonts/inter-tight-latin-400-normal.woff2') format('woff2'); }
+    @font-face { font-family: 'Inter Tight'; font-style: normal; font-weight: 500 600; font-display: swap; src: url('guide/fonts/inter-tight-latin-500-normal.woff2') format('woff2'); }
+    @font-face { font-family: 'JetBrains Mono'; font-style: normal; font-weight: 400; font-display: swap; src: url('guide/fonts/jetbrains-mono-latin-400-normal.woff2') format('woff2'); }
+    @font-face { font-family: 'JetBrains Mono'; font-style: normal; font-weight: 500 600; font-display: swap; src: url('guide/fonts/jetbrains-mono-latin-500-normal.woff2') format('woff2'); }
+
     :root {
-      --cream: #f4ede1;
-      --sheet: #fbf8f2;
-      --sand: #ece3d3;
-      --espresso: #2a1f19;
-      --espresso-mid: #3a2e26;
+      --font-display: 'Fraunces', Georgia, serif;
+      --font-body: 'Inter Tight', system-ui, sans-serif;
+      --font-mono: 'JetBrains Mono', ui-monospace, monospace;
+      --bg: #f4ede1;
+      --surface: #fbf8f2;
+      --sand: #ece4d5;
+      --line: #dccfba;
       --ink: #211a16;
       --muted: #54493f;
-      --quiet: #6b5f54;
+      --control: #8f7d69;
+      --espresso: #3a2e26;
+      --peach: #e3b98f;
       --rust: #9b4019;
-      --rust-wash: #f6e9dc;
-      --crema: #e3b98f;
-      --amber: #c78624;
-      --border: #dccfba;
-      --line-strong: #b9a98f;
+      /* Semantic aliases */
+      --cream: var(--bg);
+      --sheet: var(--surface);
+      --taupe: var(--control);
+      --crema: var(--peach);
+      --espresso-mid: var(--espresso);
+      --quiet: var(--muted);
+      --rust-wash: #f5e9dc;
+      --border: var(--line);
+      --line-strong: var(--control);
     }
     * { box-sizing: border-box; }
     html, body {
-      margin: 0; padding: 0;
-      background: var(--cream);
+      margin: 0;
+      padding: 0;
+      background: var(--bg);
       color: var(--ink);
-      font-family: "Segoe UI", system-ui, -apple-system, sans-serif;
-      line-height: 1.48;
+      font-family: var(--font-body);
+      line-height: 1.44;
       height: 100%;
     }
     .topbar {
       background: var(--espresso);
-      color: var(--cream);
+      color: var(--surface);
       padding: 10px 20px;
       display: flex;
       flex-wrap: wrap;
@@ -45,33 +62,35 @@
       z-index: 40;
     }
     .topbar-left { display: flex; align-items: center; gap: 12px; flex-wrap: wrap; }
-    .topbar-left a { color: var(--crema); text-decoration: none; font-size: 0.85rem; font-weight: 600; }
-    .topbar-left a:hover { color: var(--cream); text-decoration: underline; }
-    .topbar-title { font-family: Georgia, serif; font-weight: 700; font-size: 0.98rem; color: var(--cream); }
+    .topbar-left a { color: var(--peach); text-decoration: none; font-size: 0.85rem; font-weight: 500; }
+    .topbar-left a:hover { color: var(--surface); text-decoration: underline; }
+    .topbar-title { font-family: var(--font-display); font-weight: 400; font-size: 0.98rem; color: var(--surface); }
     .controls { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; }
     .btn {
-      background: var(--espresso-mid);
-      color: var(--cream);
-      border: 1px solid var(--line-strong);
+      background: var(--ink);
+      color: var(--surface);
+      border: 1px solid var(--control);
       border-radius: 6px;
       padding: 6px 12px;
+      font-family: var(--font-body);
       font-size: 0.82rem;
-      font-weight: 600;
+      font-weight: 500;
       cursor: pointer;
     }
     .btn:hover { background: var(--rust); border-color: var(--rust); }
-    .btn-accent { background: var(--rust); border-color: var(--rust); color: var(--sheet); }
-    .btn-accent:hover { background: var(--espresso-mid); }
+    .btn-accent { background: var(--rust); border-color: var(--rust); color: var(--surface); }
+    .btn-accent:hover { background: var(--ink); }
     .pos {
-      font-family: ui-monospace, monospace;
+      font-family: var(--font-mono);
       font-size: 0.82rem;
-      color: var(--crema);
+      color: var(--peach);
       padding: 0 6px;
+      font-variant-numeric: tabular-nums lining-nums;
     }
 
     .stage {
       max-width: 1280px;
-      margin: 20px auto;
+      margin: 18px auto;
       padding: 0 18px 40px;
     }
     .slide {
@@ -81,8 +100,8 @@
       border-top: 6px solid var(--rust);
       border-radius: 12px;
       aspect-ratio: 16 / 9;
-      padding: 28px 36px;
-      box-shadow: 0 16px 36px -24px rgba(42, 31, 25, 0.35);
+      padding: 22px 30px 18px;
+      box-shadow: 0 16px 36px -24px rgba(43, 38, 34, 0.35);
       flex-direction: column;
       justify-content: space-between;
       overflow: hidden;
@@ -99,74 +118,104 @@
     body.grid-mode .slide {
       display: flex;
       aspect-ratio: 16 / 9;
-      padding: 16px 18px;
+      padding: 14px 16px;
       cursor: pointer;
       font-size: 0.72rem;
     }
     body.grid-mode .slide:hover { border-color: var(--rust); }
-    body.grid-mode .slide h1, body.grid-mode .slide h2 { font-size: 1.05rem; }
+    body.grid-mode .slide h1, body.grid-mode .slide h2 { font-size: 1.02rem; }
 
+    .slide-body {
+      display: flex;
+      flex-direction: column;
+      flex: 1;
+      min-height: 0;
+    }
     .slide-head {
       display: flex;
       justify-content: space-between;
       align-items: baseline;
       border-bottom: 1px solid var(--border);
-      padding-bottom: 8px;
-      margin-bottom: 14px;
+      padding-bottom: 6px;
+      margin-bottom: 10px;
     }
     .kicker {
-      font-family: ui-monospace, monospace;
-      font-size: 0.76rem;
-      font-weight: 700;
+      font-family: var(--font-mono);
+      font-size: 0.74rem;
+      font-weight: 500;
       text-transform: uppercase;
-      letter-spacing: 0.08em;
+      letter-spacing: 0.07em;
       color: var(--rust);
       margin: 0;
     }
     .slide-num {
-      font-family: ui-monospace, monospace;
-      font-size: 0.78rem;
-      color: var(--quiet);
+      font-family: var(--font-mono);
+      font-size: 0.76rem;
+      color: var(--muted);
+      font-variant-numeric: tabular-nums lining-nums;
     }
     h1 {
-      font-family: Georgia, serif;
-      font-size: clamp(1.8rem, 3vw, 2.55rem);
-      color: var(--espresso);
-      margin: 0 0 10px;
-      line-height: 1.18;
+      font-family: var(--font-display);
+      font-weight: 400;
+      font-size: clamp(1.5rem, 2.45vw, 2.05rem);
+      color: var(--ink);
+      margin: 0 0 6px;
+      line-height: 1.16;
+      letter-spacing: -0.005em;
     }
     h2 {
-      font-family: Georgia, serif;
-      font-size: clamp(1.35rem, 2.1vw, 1.8rem);
-      color: var(--espresso);
-      margin: 0 0 8px;
-      line-height: 1.22;
+      font-family: var(--font-display);
+      font-weight: 400;
+      font-size: clamp(1.14rem, 1.72vw, 1.44rem);
+      color: var(--ink);
+      margin: 0 0 6px;
+      line-height: 1.2;
+      letter-spacing: -0.005em;
     }
-    .lede { font-size: 1.02rem; color: var(--muted); margin: 0 0 14px; }
+    h1 em, h2 em { font-style: italic; color: var(--rust); }
+    .num { font-variant-numeric: tabular-nums lining-nums; }
+    .lede { font-size: 0.9rem; color: var(--muted); margin: 0 0 9px; line-height: 1.38; }
 
     .cols-2 {
       display: grid;
-      grid-template-columns: 1.05fr 0.95fr;
-      gap: 20px;
-      align-items: start;
+      grid-template-columns: 1fr 1fr;
+      gap: 16px;
+      align-items: stretch;
       flex: 1;
+      min-height: 0;
+    }
+    .cols-visual-wide {
+      display: grid;
+      grid-template-columns: 0.82fr 1.18fr;
+      gap: 16px;
+      align-items: stretch;
+      flex: 1;
+      min-height: 0;
     }
     .cols-3 {
       display: grid;
       grid-template-columns: repeat(3, 1fr);
-      gap: 14px;
-      flex: 1;
+      gap: 12px;
+      align-items: stretch;
     }
-    .cols-5-grid {
+    .stack-col {
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+      justify-content: space-between;
+      min-height: 0;
+    }
+    .cards-2x2 {
       display: grid;
       grid-template-columns: 1fr 1fr;
-      gap: 10px;
+      gap: 8px;
     }
+
     .box {
       background: var(--cream);
       border: 1px solid var(--border);
       border-radius: 8px;
-      padding: 11px 14px;
+      padding: 9px 12px;
     }
     .box.accent {
       background: var(--rust-wash);
@@ -174,107 +223,152 @@
       border-left: 4px solid var(--rust);
     }
     .box-label {
-      font-family: ui-monospace, monospace;
-      font-size: 0.72rem;
-      font-weight: 700;
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      font-family: var(--font-mono);
+      font-size: 0.7rem;
+      font-weight: 500;
       text-transform: uppercase;
-      color: var(--rust);
+      letter-spacing: 0.04em;
+      color: var(--espresso);
       margin: 0 0 4px;
     }
-    .box p, .box ul { margin: 0; font-size: 0.87rem; color: var(--ink); }
+    .box.accent .box-label { color: var(--rust); }
+    .ico {
+      width: 18px;
+      height: 18px;
+      flex: 0 0 18px;
+      display: inline-block;
+    }
+    .box p, .box ul { margin: 0; font-size: 0.83rem; color: var(--ink); line-height: 1.38; }
     .box ul { padding-left: 16px; }
-    .box li { margin-bottom: 4px; }
+    .box li { margin-bottom: 3px; }
 
-    .diagram-frame {
-      background: var(--sheet);
-      border: 1px solid var(--border);
-      border-radius: 8px;
-      padding: 8px;
+    .visual-showcase {
       display: flex;
       flex-direction: column;
-      gap: 6px;
+      gap: 8px;
+      justify-content: space-between;
+      min-height: 0;
     }
-    .diagram-frame img {
+    .diagram-frame {
+      background: var(--sand);
+      border: 1px solid var(--line);
+      border-radius: 8px;
+      padding: 7px 9px;
+      display: flex;
+      flex-direction: column;
+      gap: 4px;
+      min-height: 0;
+    }
+    .diagram-frame.light {
+      background: var(--surface);
+    }
+    .plate-head {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 8px;
+    }
+    .plate-label {
+      display: flex;
+      align-items: center;
+      gap: 5px;
+      font-family: var(--font-mono);
+      font-size: 0.68rem;
+      font-weight: 500;
+      text-transform: uppercase;
+      color: var(--rust);
+      margin: 0;
+    }
+    .diagram-cap {
+      font-family: var(--font-mono);
+      font-size: 0.68rem;
+      color: var(--muted);
+      line-height: 1.25;
+    }
+    .visual-showcase .iso-img {
+      width: 100%;
+      height: 206px;
+      object-fit: contain;
+      background: var(--bg);
+      border-radius: 6px;
+      display: block;
+    }
+    .visual-showcase .svg-img {
+      width: 100%;
+      height: 206px;
+      object-fit: contain;
+      background: var(--surface);
+      border-radius: 6px;
+      display: block;
+    }
+    .full-chart {
+      width: 100%;
+      max-height: 470px;
+      object-fit: contain;
+      display: block;
+      margin: 0 auto;
+      border-radius: 6px;
+    }
+    .inline-graphic {
       width: 100%;
       height: auto;
       display: block;
       border-radius: 6px;
     }
-    .diagram-cap {
-      font-family: ui-monospace, monospace;
-      font-size: 0.7rem;
-      color: var(--quiet);
-      line-height: 1.3;
-    }
-    .visual-plate {
-      display: grid;
-      grid-template-columns: 1fr 1fr;
-      gap: 10px;
-      align-items: stretch;
-    }
-    .visual-plate .diagram-frame {
-      justify-content: space-between;
-    }
-    .visual-plate .plate-label {
-      font-family: ui-monospace, monospace;
-      font-size: 0.68rem;
-      font-weight: 700;
-      text-transform: uppercase;
-      color: var(--rust);
-      margin: 0;
-    }
-    .right-stack {
-      display: flex;
-      flex-direction: column;
-      gap: 10px;
-    }
 
     .stat-row {
       display: grid;
       grid-template-columns: repeat(4, 1fr);
-      gap: 12px;
-      margin: 12px 0;
+      gap: 10px;
+      margin: 8px 0;
     }
     .stat {
-      background: var(--cream);
-      border: 1px solid var(--border);
+      background: var(--bg);
+      border: 1px solid var(--line);
       border-radius: 8px;
-      padding: 12px;
+      padding: 9px 12px;
     }
     .stat b {
       display: block;
-      font-family: Georgia, serif;
-      font-size: 1.45rem;
+      font-family: var(--font-display);
+      font-weight: 400;
+      font-variant-numeric: tabular-nums lining-nums;
+      font-size: 1.38rem;
       color: var(--rust);
+      line-height: 1.15;
     }
-    .stat span { font-size: 0.82rem; color: var(--muted); }
+    .stat span { font-size: 0.78rem; color: var(--muted); }
 
     .slide-foot {
       display: flex;
       justify-content: space-between;
       align-items: center;
-      border-top: 1px solid var(--border);
-      padding-top: 8px;
-      margin-top: 10px;
-      font-family: ui-monospace, monospace;
-      font-size: 0.72rem;
-      color: var(--quiet);
+      border-top: 1px solid var(--line);
+      padding-top: 6px;
+      margin-top: 8px;
+      font-family: var(--font-mono);
+      font-size: 0.7rem;
+      color: var(--muted);
     }
     .notes {
       display: none;
-      margin-top: 8px;
+      margin-top: 6px;
       background: var(--sand);
       border-left: 4px solid var(--espresso);
-      padding: 8px 12px;
+      padding: 7px 11px;
       border-radius: 6px;
-      font-size: 0.83rem;
+      font-size: 0.8rem;
       color: var(--ink);
     }
     body.show-notes .slide.active .notes { display: block; }
 
     @media (max-width: 960px) {
-      .slide { aspect-ratio: auto; min-height: 540px; padding: 20px; }
-      .cols-2, .cols-3, .cols-5-grid, .stat-row { grid-template-columns: 1fr; }
+      .slide { aspect-ratio: auto; min-height: 540px; padding: 18px; }
+      .cols-2, .cols-visual-wide, .cols-3, .cards-2x2, .stat-row { grid-template-columns: 1fr; }
+      .visual-showcase .iso-img, .visual-showcase .svg-img { height: auto; max-height: 280px; }
     }
     @media print {
       body { background: var(--sheet); }
@@ -286,22 +380,22 @@
         break-after: page;
         box-shadow: none;
         border: 1px solid var(--border);
-        margin-bottom: 12px;
+        margin-bottom: 10px;
         width: 100%;
         aspect-ratio: 16 / 9;
       }
       .notes { display: none !important; }
     }
   </style>
+  <link rel="stylesheet" href="assets/s2s-editorial.css" />
 </head>
 <body>
   <header class="topbar">
     <div class="topbar-left">
       <a href="index.html">&larr; Atlas Home</a>
-      <a href="startup-patent-explorer.html">Startups &amp; Patents</a>
-      <a href="startup-landscape-whitepaper.html">Whitepaper</a>
-      <a href="downloads/startup-landscape-2026-2030-handout.pdf" download>2-Page Handout</a>
-      <span class="topbar-title">Startup Landscape &amp; IP Moat Deck (2026–2030)</span>
+      <a href="opportunities-radar.html">Opportunity Radar</a>
+      <a href="startup-landscape-whitepaper.html">Full Whitepaper</a>
+      <span class="topbar-title">Where Tech Startups Win (2026–2030) · Executive Briefing</span>
     </div>
     <div class="controls">
       <button class="btn" id="prevBtn" type="button">&larr; Prev</button>
@@ -309,435 +403,1155 @@
       <button class="btn" id="nextBtn" type="button">Next &rarr;</button>
       <button class="btn" id="gridBtn" type="button">Grid (G)</button>
       <button class="btn" id="notesBtn" type="button">Notes (N)</button>
-      <a class="btn" href="downloads/startup-landscape-2026-2030-deck.pptx" download style="text-decoration:none;">PPTX</a>
-      <a class="btn" href="downloads/startup-landscape-2026-2030-deck.pdf" download style="text-decoration:none;">PDF</a>
-      <button class="btn btn-accent" type="button" onclick="window.print()">Print</button>
+      <button class="btn btn-accent" type="button" onclick="window.print()">Print / Save PDF</button>
     </div>
   </header>
 
   <main class="stage" id="stage">
     <!-- SLIDE 1 -->
     <section class="slide active" data-slide="1">
-      <div>
+      <div class="slide-body">
         <div class="slide-head">
-          <p class="kicker">2026–2030 Field Outlook</p>
+          <p class="kicker">Executive Summary · 2026–2030</p>
           <span class="slide-num">Slide 1 of 14</span>
         </div>
-        <h1>Where AI Value Moves Next</h1>
-        <p class="lede">Why thin software wrappers lose margin — and how companies build lasting businesses across six real-world industries.</p>
-        <div class="cols-3" style="margin-top:16px;">
-          <div class="box">
-            <p class="box-label">1 · What Commoditizes</p>
-            <p>Raw text and code generation get cheaper every year. Products that only wrap a public model face a price war.</p>
-          </div>
-          <div class="box">
-            <p class="box-label">2 · What Stops Progress</p>
-            <p>Real deployments hit six hard walls: missing facts, slow memory wires, late checks, safety caps, shortcuts, and missing failure data.</p>
-          </div>
-          <div class="box accent">
-            <p class="box-label">3 · What Compounds</p>
-            <p>Lasting businesses pair AI with hard physical or software checks and log every real pass and failure so rivals cannot catch up.</p>
-          </div>
+        <h1>Simple AI Add-Ons Lose Pricing Power While Physical, Memory, and Safety Loops <em>Compound</em></h1>
+        <p class="lede">Public model weights get cheaper every year, so durable margins shift to teams that own private failure logs, chip-matched memory layouts, and pass-or-fail safety locks.</p>
+        <div class="stat-row">
+          <div class="stat"><b class="num">15–20%</b><span>Lower cooling build cost (&lt;1 in 1,000 outage risk)</span></div>
+          <div class="stat"><b class="num">2x+</b><span>Higher lab discovery rate with failure logs</span></div>
+          <div class="stat"><b class="num">3x–6x</b><span>Lower memory cost per task on existing chips</span></div>
+          <div class="stat"><b class="num">50%+</b><span>Faster code review with automated checks</span></div>
         </div>
-        <div class="box" style="margin-top:14px;">
-          <p class="box-label">Six Industries Covered in This Briefing</p>
-          <p><strong>Power Grids &amp; Storage</strong> · <strong>Smart Edge Sensors</strong> · <strong>Materials &amp; Lab Discovery</strong> · <strong>Physical Robots</strong> · <strong>Fast AI Memory Chips</strong> · <strong>Checked Software Agents</strong></p>
+        <div class="cols-2">
+          <div class="stack-col">
+            <div class="box accent">
+              <p class="box-label">
+                <svg class="ico" viewBox="0 0 24 24" fill="none" stroke="#3a2e26" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2" stroke="#9b4019"/></svg>
+                
+                
+                <svg class="ico" viewBox="0 0 24 24" fill="none" stroke="#3a2e26" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2" stroke="#9b4019"/></svg>
+                
+                Margin Holds Only When Hardware, Logs, or Locks Block Copycats
+              </p>
+              <p>Anyone can rent a public text or image model today. Companies keep high margins only when they own private failure records, match software to physical hardware, or run strict pass-or-fail safety checks.</p>
+            </div>
+            <div class="box">
+              <p class="box-label">
+                <svg class="ico" viewBox="0 0 24 24" fill="none" stroke="#3a2e26" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M9 12l2 2 4-4" stroke="#9b4019"/><rect x="4" y="4" width="16" height="16" rx="3"/></svg>
+                
+                
+                <svg class="ico" viewBox="0 0 24 24" fill="none" stroke="#3a2e26" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M9 12l2 2 4-4" stroke="#9b4019"/><rect x="4" y="4" width="16" height="16" rx="3"/></svg>
+                
+                Rented Public Weights Drive Thin Chat Apps Toward Zero Margin
+              </p>
+              <p>As base model weights get cheaper every year, thin chat interfaces face a race to zero. Durable businesses anchor their advantage in physical loops, chip memory limits, and audit-grade verification.</p>
+            </div>
+          </div>
+          <div class="diagram-frame light">
+            <div class="plate-head">
+              <p class="plate-label">
+                <svg class="ico" viewBox="0 0 24 24" fill="none" stroke="#3a2e26" stroke-width="1.8"><path d="M4 18h16M6 14l4-4 4 3 4-6" stroke="#9b4019"/></svg>
+                2023–2025 Thin Wrappers vs. 2026–2030 Closed-Loop Systems
+              </p>
+            </div>
+            <svg class="inline-graphic" viewBox="0 0 540 235" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Shift from thin add-on apps to hard-to-copy tested systems">
+              <rect x="4" y="4" width="532" height="227" rx="8" fill="#fbf8f2" stroke="#dccfba"/>
+              <text x="20" y="28" font-family="Georgia, serif" font-size="13" font-weight="700" fill="#211a16">How Startup Advantage Shifts Over Time</text>
+              <!-- Left column: 2023-2025 -->
+              <rect x="20" y="42" width="225" height="118" rx="6" fill="#ece4d5" stroke="#8f7d69"/>
+              <text x="34" y="62" font-family="ui-monospace, monospace" font-size="11" font-weight="700" fill="#54493f">2023–2025: EASY TO COPY</text>
+              <rect x="34" y="74" width="197" height="24" rx="4" fill="#f4ede1" stroke="#dccfba"/>
+              <text x="44" y="90" font-family="sans-serif" font-size="11" fill="#211a16">Simple chat front-end</text>
+              <rect x="34" y="104" width="197" height="24" rx="4" fill="#f4ede1" stroke="#dccfba"/>
+              <text x="44" y="120" font-family="sans-serif" font-size="11" fill="#211a16">Rented public AI service</text>
+              <text x="34" y="148" font-family="sans-serif" font-size="10.5" fill="#9b4019" font-weight="700">Result: Competitors copy in weeks</text>
+              <!-- Arrow -->
+              <path d="M254 101 L284 101" stroke="#9b4019" stroke-width="2.5" stroke-linecap="round"/>
+              <path d="M278 95 L286 101 L278 107" fill="none" stroke="#9b4019" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/>
+              <!-- Right column: 2026-2030 -->
+              <rect x="294" y="42" width="226" height="118" rx="6" fill="#f5e9dc" stroke="#9b4019" stroke-width="1.5"/>
+              <text x="308" y="62" font-family="ui-monospace, monospace" font-size="11" font-weight="700" fill="#9b4019">2026–2030: HARD TO COPY</text>
+              <rect x="308" y="74" width="198" height="24" rx="4" fill="#fbf8f2" stroke="#9b4019"/>
+              <text x="318" y="90" font-family="sans-serif" font-size="11" fill="#211a16">Hardware fit + safety fences</text>
+              <rect x="308" y="104" width="198" height="24" rx="4" fill="#fbf8f2" stroke="#9b4019"/>
+              <text x="318" y="120" font-family="sans-serif" font-size="11" fill="#211a16">Private pass &amp; fail test logs</text>
+              <text x="308" y="148" font-family="sans-serif" font-size="10.5" fill="#211a16" font-weight="700">Result: Value compounds every cycle</text>
+              <!-- Bottom bar -->
+              <text x="20" y="184" font-family="ui-monospace, monospace" font-size="10.5" font-weight="700" fill="#3a2e26">SIX SECTORS: PHYSICAL LOOPS · CHIP MEMORY · SAFETY GATES</text>
+              <rect x="20" y="194" width="500" height="18" rx="4" fill="#3a2e26"/>
+              <rect x="340" y="194" width="180" height="18" rx="4" fill="#9b4019"/>
+              <text x="30" y="207" font-family="ui-monospace, monospace" font-size="10" fill="#fbf8f2">Where Margin Compounds (2026–2030)</text>
+            </svg>
+          </div>
         </div>
       </div>
-      <div class="notes"><strong>Speaker Notes:</strong> Open with the business shift: 2023–2025 rewarded chat wrappers; 2026–2030 rewards teams that own a physical loop, chip-matched memory runtime, or locked verification gate.</div>
-      <div class="slide-foot"><span>Frontier Signal Atlas · 2026–2030 Outlook</span><span>Keys: &larr;/&rarr; navigate · G grid · N notes</span></div>
+      <div class="notes"><strong>Speaker Notes:</strong> Start with the clear business contrast: in 2023–2025, teams could grow fast by putting a simple interface over a rented model. From 2026–2030, lasting profits belong to teams that own physical hardware loops, private test records, or strict safety checks. ---</div>
+      <div class="slide-foot"><span>Frontier Signal Atlas · Executive Briefing</span><span>Keys: &larr;/&rarr; navigate · G grid · N notes</span></div>
     </section>
 
     <!-- SLIDE 2 -->
     <section class="slide" data-slide="2">
-      <div>
+      <div class="slide-body">
         <div class="slide-head">
-          <p class="kicker">The Core Shift</p>
+          <p class="kicker">Key Concepts</p>
           <span class="slide-num">Slide 2 of 14</span>
         </div>
-        <h2>Why Checked Real-World Systems Outlast Chat Wrappers</h2>
-        <div class="diagram-frame" style="margin-top:6px;">
-          <img src="assets/diagrams/diag_plain_04_wrapper_vs_real_loop.svg" alt="Fragile chat wrapper versus durable checked real-world system" />
-        </div>
-        <div class="cols-3" style="margin-top:10px;">
-          <div class="box">
-            <p class="box-label">1 · Measured Reality</p>
-            <p>Judge every approach by real work completed under real limits — not cherry-picked demos.</p>
+        <h2>Four Engineering Rules Decide Which Startups <em>Survive</em> Commodity AI</h2>
+        <p class="lede">Because larger models cannot bypass missing sensors, slow memory wires, or safety bounds, durable companies anchor on tested physical loops.</p>
+        <div class="cols-2">
+          <div class="stack-col">
+            <div class="box">
+              <p class="box-label">
+                <svg class="ico" viewBox="0 0 24 24" fill="none" stroke="#3a2e26" stroke-width="1.8"><path d="M12 3l2.5 5 5.5.8-4 3.9.9 5.5-4.9-2.6-4.9 2.6.9-5.5-4-3.9 5.5-.8z" stroke="#9b4019"/></svg>
+                
+                
+                <svg class="ico" viewBox="0 0 24 24" fill="none" stroke="#3a2e26" stroke-width="1.8"><path d="M12 3l2.5 5 5.5.8-4 3.9.9 5.5-4.9-2.6-4.9 2.6.9-5.5-4-3.9 5.5-.8z" stroke="#9b4019"/></svg>
+                
+                1. Production Methods Beat Lab Demos Before Becoming Commodity Code
+              </p>
+              <p>The strongest proven engineering method running in real operations today—before it becomes commodity software.</p>
+            </div>
+            <div class="box">
+              <p class="box-label">
+                <svg class="ico" viewBox="0 0 24 24" fill="none" stroke="#3a2e26" stroke-width="1.8"><rect x="4" y="10" width="16" height="10" rx="2"/><path d="M8 10V7a4 4 0 018 0v3" stroke="#9b4019"/></svg>
+                
+                
+                <svg class="ico" viewBox="0 0 24 24" fill="none" stroke="#3a2e26" stroke-width="1.8"><rect x="4" y="10" width="16" height="10" rx="2"/><path d="M8 10V7a4 4 0 018 0v3" stroke="#9b4019"/></svg>
+                
+                2. Bigger Models Cannot Fix Missing Sensors, Slow Memory, or Safety Caps
+              </p>
+              <p>Real-world bottlenecks that a bigger computer model cannot fix: missing sensor facts, slow memory wires, delayed feedback, and physical safety bounds.</p>
+            </div>
+            <div class="box accent">
+              <p class="box-label">
+                <svg class="ico" viewBox="0 0 24 24" fill="none" stroke="#3a2e26" stroke-width="1.8"><path d="M4 12h16M12 4v16" stroke="#9b4019"/></svg>
+                
+                
+                <svg class="ico" viewBox="0 0 24 24" fill="none" stroke="#3a2e26" stroke-width="1.8"><path d="M4 12h16M12 4v16" stroke="#9b4019"/></svg>
+                
+                3. Every Claim Names the Exact Real-World Test That Disproves It
+              </p>
+              <p>Every claim names the exact real-world test that would prove it wrong, separating working systems from hype.</p>
+            </div>
           </div>
-          <div class="box">
-            <p class="box-label">2 · Hard Boundaries</p>
-            <p>Power caps, chip memory ceilings, force limits, and locked tests must live outside the AI itself.</p>
-          </div>
-          <div class="box accent">
-            <p class="box-label">3 · Private Failure Data</p>
-            <p>Every real run teaches the system what breaks in the field — data competitors can never scrape online.</p>
+          <div class="stack-col">
+            <div class="diagram-frame light">
+              <div class="plate-head">
+                <p class="plate-label">
+                  <svg class="ico" viewBox="0 0 24 24" fill="none" stroke="#3a2e26" stroke-width="1.8"><rect x="3" y="5" width="7" height="14" rx="1.5"/><rect x="14" y="5" width="7" height="14" rx="1.5" stroke="#9b4019"/></svg>
+                  Thin Add-On vs. Lasting Business Edge
+                </p>
+              </div>
+              <svg class="inline-graphic" viewBox="0 0 540 205" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Comparing a thin add-on tool against a closed-loop tested business">
+                <rect x="4" y="4" width="532" height="197" rx="8" fill="#fbf8f2" stroke="#dccfba"/>
+                <!-- Row 1: Thin Add-On -->
+                <text x="18" y="28" font-family="ui-monospace, monospace" font-size="10.5" font-weight="700" fill="#54493f">THIN ADD-ON (WEAK)</text>
+                <rect x="18" y="38" width="120" height="36" rx="5" fill="#ece4d5" stroke="#8f7d69"/>
+                <text x="78" y="60" text-anchor="middle" font-family="sans-serif" font-size="11" fill="#211a16">User Request</text>
+                <path d="M142 56 L172 56" stroke="#8f7d69" stroke-width="2"/>
+                <rect x="176" y="38" width="150" height="36" rx="5" fill="#ece4d5" stroke="#8f7d69"/>
+                <text x="251" y="60" text-anchor="middle" font-family="sans-serif" font-size="11" fill="#211a16">Rented Public Model</text>
+                <path d="M330 56 L360 56" stroke="#8f7d69" stroke-width="2"/>
+                <rect x="364" y="38" width="156" height="36" rx="5" fill="#f4ede1" stroke="#8f7d69" stroke-dasharray="4 3"/>
+                <text x="442" y="60" text-anchor="middle" font-family="sans-serif" font-size="11" fill="#54493f">Unchecked Guess</text>
+
+                <!-- Divider -->
+                <line x1="18" y1="94" x2="522" y2="94" stroke="#dccfba"/>
+
+                <!-- Row 2: Lasting Business Edge -->
+                <text x="18" y="114" font-family="ui-monospace, monospace" font-size="10.5" font-weight="700" fill="#9b4019">CLOSED-LOOP SYSTEM (HARD TO COPY)</text>
+                <rect x="18" y="124" width="108" height="42" rx="5" fill="#f5e9dc" stroke="#9b4019"/>
+                <text x="72" y="143" text-anchor="middle" font-family="sans-serif" font-size="10.5" font-weight="700" fill="#211a16">Real Sensors</text>
+                <text x="72" y="157" text-anchor="middle" font-family="sans-serif" font-size="9.5" fill="#54493f">+ Live Limits</text>
+                <path d="M130 145 L154 145" stroke="#9b4019" stroke-width="2"/>
+                <rect x="158" y="124" width="122" height="42" rx="5" fill="#3a2e26"/>
+                <text x="219" y="143" text-anchor="middle" font-family="sans-serif" font-size="10.5" font-weight="700" fill="#fbf8f2">Hardware-Matched</text>
+                <text x="219" y="157" text-anchor="middle" font-family="sans-serif" font-size="9.5" fill="#e3b98f">Software</text>
+                <path d="M284 145 L308 145" stroke="#9b4019" stroke-width="2"/>
+                <rect x="312" y="124" width="108" height="42" rx="5" fill="#f5e9dc" stroke="#9b4019"/>
+                <text x="366" y="143" text-anchor="middle" font-family="sans-serif" font-size="10.5" font-weight="700" fill="#211a16">Pass / Fail</text>
+                <text x="366" y="157" text-anchor="middle" font-family="sans-serif" font-size="9.5" fill="#54493f">Safety Check</text>
+                <path d="M424 145 L446 145" stroke="#9b4019" stroke-width="2"/>
+                <rect x="450" y="124" width="70" height="42" rx="5" fill="#9b4019"/>
+                <text x="485" y="143" text-anchor="middle" font-family="sans-serif" font-size="10" font-weight="700" fill="#fbf8f2">Verified</text>
+                <text x="485" y="157" text-anchor="middle" font-family="sans-serif" font-size="9.5" fill="#f5e9dc">Action</text>
+                <path d="M366 168 L366 184 L72 184 L72 170" fill="none" stroke="#3a2e26" stroke-width="1.6" stroke-dasharray="4 3"/>
+                <text x="219" y="196" text-anchor="middle" font-family="ui-monospace, monospace" font-size="9.5" fill="#3a2e26">Saves both passes &amp; failures to improve next cycle</text>
+              </svg>
+            </div>
+            <div class="box">
+              <p class="box-label">
+                <svg class="ico" viewBox="0 0 24 24" fill="none" stroke="#3a2e26" stroke-width="1.8"><path d="M12 2l7 4v6c0 5-3 8-7 10-4-2-7-5-7-10V6l7-4z"/><path d="M9 12l2 2 4-4" stroke="#9b4019"/></svg>
+                
+                
+                <svg class="ico" viewBox="0 0 24 24" fill="none" stroke="#3a2e26" stroke-width="1.8"><path d="M12 2l7 4v6c0 5-3 8-7 10-4-2-7-5-7-10V6l7-4z"/><path d="M9 12l2 2 4-4" stroke="#9b4019"/></svg>
+                
+                4. Patents Protect Chip Layouts and Failure Logs, Never Prompt Text
+              </p>
+              <p>Patents and trade secrets protect chip layouts, safety limits, and private failure logs—not prompt wording. Closed-loop proof checks every action against reality and records every win and mistake.</p>
+            </div>
           </div>
         </div>
       </div>
-      <div class="notes"><strong>Speaker Notes:</strong> Contrast the two architectures directly: thin wrappers compete on price; checked real-world loops compound private proof.</div>
-      <div class="slide-foot"><span>The Core Shift · Wrapper vs. Real System</span><span>Slide 2 / 14</span></div>
+      <div class="notes"><strong>Speaker Notes:</strong> Make sure every person in the room—especially non-technical investors and business buyers—agrees on the difference between a thin add-on and a closed-loop tested system before looking at the industry slides. ---</div>
+      <div class="slide-foot"><span>Key Concepts · Six Industries</span><span>Slide 2 / 14</span></div>
     </section>
 
     <!-- SLIDE 3 -->
     <section class="slide" data-slide="3">
-      <div>
+      <div class="slide-body">
         <div class="slide-head">
-          <p class="kicker">Cross-Vertical Value Map</p>
+          <p class="kicker">Market Overview</p>
           <span class="slide-num">Slide 3 of 14</span>
         </div>
-        <h2>Where Value Moves Across Six Real-World Industries</h2>
-        <div class="diagram-frame" style="margin-top:8px;">
-          <img src="assets/diagrams/diag_startup_00_moat_vs_wrapper_chart.svg" alt="Where Value Accrues Across 6 Startup Verticals: Thin Wrapper vs Closed-Loop Moat" />
-          <div class="diagram-cap">Source: verified trend records and local engineering benchmarks (20 benchmarked bets: 19 PROCEED, 1 WATCH, 0 KILL).</div>
+        <h2>Across All Six Fields, Closed-Loop Proof Beats Unchecked Add-Ons by <em>2x to 6x</em></h2>
+        <p class="lede">Unguarded add-ons hit physical, memory, and safety ceilings; closed-loop systems remove them with hardware fit, failure records, and hard locks.</p>
+        <div class="diagram-frame light" style="flex:1; justify-content:center;">
+          <img class="full-chart" src="assets/diagrams/diag_startup_00_moat_vs_wrapper_chart.svg" alt="Chart comparing thin add-ons against closed-loop systems across six industries" />
+          <div class="diagram-cap">Every row pairs a commodity add-on failure mode against a measured hardware, data, or safety-lock gain.</div>
         </div>
       </div>
-      <div class="notes"><strong>Speaker Notes:</strong> Walk down the 6 rows. Every vertical maps to a distinct binding limit and a measured proof signal from local engineering benchmarks.</div>
-      <div class="slide-foot"><span>diag_startup_00_moat_vs_wrapper_chart.svg</span><span>Slide 3 / 14</span></div>
+      <div class="notes"><strong>Speaker Notes:</strong> Walk down the six rows from power grids to software helpers. Every industry hits a different real-world ceiling and has a measured test result. ---</div>
+      <div class="slide-foot"><span>Six-Industry Value Map</span><span>Slide 3 / 14</span></div>
     </section>
 
     <!-- SLIDE 4: Vertical 1 -->
     <section class="slide" data-slide="4">
-      <div>
+      <div class="slide-body">
         <div class="slide-head">
-          <p class="kicker">Vertical 1 of 6 · boundary_constraint &amp; feedback_or_delay</p>
+          <p class="kicker">Power Grids, Data Centers &amp; Storage</p>
           <span class="slide-num">Slide 4 of 14</span>
         </div>
-        <h2>Power Grids Overload Without Look-Ahead Storage Caps</h2>
-        <div class="cols-2">
-          <div class="cols-5-grid">
-            <div class="box"><p class="box-label">Problem Being Solved</p><p>AI data centers and renewables hit utility queues, heatwaves, and feeder trips. Symmetric forecast error (MSE) under-weights rare shortage spikes.</p></div>
-            <div class="box"><p class="box-label">Best Verified Method Today</p><p>Decision-focused asymmetric shortage loss, 800 VDC rack dispatch, and lag-1 cascade monitors (13.4-step warning lead; 0.905 vs. 0.186 signal).</p></div>
-            <div class="box"><p class="box-label">Patent &amp; IP Landscape</p><p>Site-specific thermal sizing, Lyapunov capture-basin stability bounds, functional uncoupling, and online order-parameter variance triggers.</p></div>
-            <div class="box"><p class="box-label">Open Research Gaps</p><p>30% false-alarm rate under exogenous shocks (at the 30% kill ceiling), sparse-graph latency violating all-to-all thresholds, and operator compliance.</p></div>
-          </div>
-          <div class="right-stack">
-            <div class="visual-plate">
-              <div class="diagram-frame">
-                <p class="plate-label">Physical Topology (2.5D)</p>
-                <img src="assets/illustrations/iso_energy_grid.jpg" alt="Isometric Energy Grid and 800 VDC Data Center Control" />
-                <div class="diagram-cap">800 VDC rack, storage, and thermal loop.</div>
+        <h2>Multi-Year Grid Waits Stall Data Centers Until <em>Live Battery Controls</em> Guard Wire Limits</h2>
+        <p class="lede">Shortage-weighted forecasts and direct-current cooling cut build costs 15–20% while keeping heatwave outage risk below 1 in 1,000.</p>
+        <div class="cols-visual-wide">
+          <div class="stack-col">
+            <div class="cards-2x2">
+              <div class="box">
+                <p class="box-label">
+                  <svg class="ico" viewBox="0 0 24 24" fill="none" stroke="#3a2e26" stroke-width="1.8"><path d="M13 2L4 14h7l-1 8 9-12h-7z" stroke="#9b4019"/></svg>
+                  
+                  
+                  <svg class="ico" viewBox="0 0 24 24" fill="none" stroke="#3a2e26" stroke-width="1.8"><path d="M13 2L4 14h7l-1 8 9-12h-7z" stroke="#9b4019"/></svg>
+                  
+                  Bottleneck: Average Forecasts Miss Heatwave Spikes
+              </p>
+                <p>Data centers and solar farms face multi-year power hookup waits and heatwave outages. Standard forecast averages treat rare shortages too lightly.</p>
               </div>
-              <div class="diagram-frame">
-                <p class="plate-label">Control Architecture (SVG)</p>
-                <img src="assets/diagrams/diag_startup_01_energy_grid.svg" alt="Energy, Grid and Storage Control Architecture" />
-                <div class="diagram-cap">0.905 vs 0.186 cascade autocorrelation.</div>
+              <div class="box">
+                <p class="box-label">
+                  <svg class="ico" viewBox="0 0 24 24" fill="none" stroke="#3a2e26" stroke-width="1.8"><circle cx="12" cy="12" r="9"/><path d="M8 12l3 3 5-6" stroke="#9b4019"/></svg>
+                  
+                  
+                  <svg class="ico" viewBox="0 0 24 24" fill="none" stroke="#3a2e26" stroke-width="1.8"><circle cx="12" cy="12" r="9"/><path d="M8 12l3 3 5-6" stroke="#9b4019"/></svg>
+                  
+                  Working Fix: Shortage Penalties &amp; Early Monitors
+              </p>
+                <p>Shortage-weighted forecasts, direct-current power racks, and early-warning monitors that detect chain-reaction line trips well before blackout lock-in.</p>
+              </div>
+              <div class="box">
+                <p class="box-label">
+                  <svg class="ico" viewBox="0 0 24 24" fill="none" stroke="#3a2e26" stroke-width="1.8"><path d="M12 2l7 4v6c0 5-3 8-7 10-4-2-7-5-7-10V6l7-4z"/></svg>
+                  
+                  
+                  <svg class="ico" viewBox="0 0 24 24" fill="none" stroke="#3a2e26" stroke-width="1.8"><path d="M12 2l7 4v6c0 5-3 8-7 10-4-2-7-5-7-10V6l7-4z"/></svg>
+                  
+                  Hard to Copy: Site Heat Plans &amp; Safe-Zone Fences
+              </p>
+                <p>Site-specific cooling plans, proven safe-zone bounds, decoupled grid queues, and spread-based overload triggers.</p>
+              </div>
+              <div class="box">
+                <p class="box-label">
+                  <svg class="ico" viewBox="0 0 24 24" fill="none" stroke="#3a2e26" stroke-width="1.8"><path d="M12 9v4m0 4h.01M10.3 3.9L2.6 17a2 2 0 001.7 3h15.4a2 2 0 001.7-3L13.7 3.9a2 2 0 00-3.4 0z" stroke="#9b4019"/></svg>
+                  
+                  
+                  <svg class="ico" viewBox="0 0 24 24" fill="none" stroke="#3a2e26" stroke-width="1.8"><path d="M12 9v4m0 4h.01M10.3 3.9L2.6 17a2 2 0 001.7 3h15.4a2 2 0 001.7-3L13.7 3.9a2 2 0 00-3.4 0z" stroke="#9b4019"/></svg>
+                  
+                  Open Gap: Demand Shocks Trigger False Alarms
+              </p>
+                <p>Sudden outside demand shocks still trigger false alarms, sparse lines lack live readings, and utility sign-offs move slowly.</p>
               </div>
             </div>
             <div class="box accent">
-              <p class="box-label">Core Advantage &amp; Next 3–5 Years (2027–2030)</p>
-              <p>Cuts cooling build spend 15–20% under &lt;0.001 outage uptime. Operators shift from static dashboards to closed-loop 800 VDC dispatch certified by physics-bounded safety controllers.</p>
+              <p class="box-label">
+                <svg class="ico" viewBox="0 0 24 24" fill="none" stroke="#3a2e26" stroke-width="1.8"><path d="M4 17l6-6 4 4 6-8" stroke="#9b4019"/></svg>
+                
+                
+                <svg class="ico" viewBox="0 0 24 24" fill="none" stroke="#3a2e26" stroke-width="1.8"><path d="M4 17l6-6 4 4 6-8" stroke="#9b4019"/></svg>
+                
+                2026–2030 Shift: Live Battery &amp; Cooling Control Replaces Dashboards
+              </p>
+              <p>Cuts cooling build costs 15–20% while keeping outages below 1 in 1,000. Power operators move from passive dashboards to automatic battery and cooling control.</p>
+            </div>
+          </div>
+          <div class="visual-showcase">
+            <div class="diagram-frame">
+              <div class="plate-head">
+                <p class="plate-label">Data Center Power &amp; Cooling</p>
+                <span class="diagram-cap">Direct-current racks, batteries &amp; cooling loop</span>
+              </div>
+              <img class="iso-img" src="assets/illustrations/iso_energy_grid.jpg" alt="Isometric view of data center power grid, batteries, and cooling" />
+            </div>
+            <div class="diagram-frame light">
+              <div class="plate-head">
+                <p class="plate-label">Grid Control &amp; Safety Reserves</p>
+                <span class="diagram-cap">Rolling forecasts and wire limits prevent cascading trips</span>
+              </div>
+              <img class="svg-img" src="assets/diagrams/diag_startup_01_energy_grid.svg" alt="Power grid and storage control diagram" />
             </div>
           </div>
         </div>
       </div>
-      <div class="notes"><strong>Speaker Notes:</strong> Symmetric forecast error (MSE) fails on the grid because a 1% heatwave miss causes an outage. Asymmetric decision loss + cascade monitors fix this, though the 30% exogenous shock false-alarm rate remains an active calibration gap.</div>
-      <div class="slide-foot"><span>Vertical 1 · Energy, Grid &amp; Storage Control</span><span>Slide 4 / 14</span></div>
+      <div class="notes"><strong>Speaker Notes:</strong> Standard average-error forecasts fail on power grids because missing one heatwave spike causes a blackout. Asymmetric shortage penalties and early-warning checks fix this, though false alarms during sudden outside shocks still need tuning. ---</div>
+      <div class="slide-foot"><span>Power Grids, Data Centers &amp; Battery Control</span><span>Slide 4 / 14</span></div>
     </section>
 
     <!-- SLIDE 5: Vertical 2 -->
     <section class="slide" data-slide="5">
-      <div>
+      <div class="slide-body">
         <div class="slide-head">
-          <p class="kicker">Vertical 2 of 6 · information &amp; boundary_constraint</p>
+          <p class="kicker">Industrial Sensors &amp; Edge Chips</p>
           <span class="slide-num">Slide 5 of 14</span>
         </div>
-        <h2>Smart Edge Sensors Cut Energy 15x by Processing Only What Moves</h2>
-        <div class="cols-2">
-          <div class="cols-5-grid">
-            <div class="box"><p class="box-label">Problem Being Solved</p><p>Microcontrollers cap on-chip fast on-chip memory at 256 KB—static weight pruning still overflows live activation buffers—while field sensors carry 12%+ noise.</p></div>
-            <div class="box"><p class="box-label">Best Verified Method Today</p><p>Patch-sliced fast on-chip memory execution with ahead-of-time codegen, plus invariant-filtered sparse equation discovery (85% exact ID vs. 54% weak-form SINDy).</p></div>
-            <div class="box"><p class="box-label">Patent &amp; IP Landscape</p><p>Compiler-scheduled patch-tile activation memory layouts for sub-MB fast on-chip memory and post-regression topological/frame-invariance equation filters.</p></div>
-            <div class="box"><p class="box-label">Open Research Gaps</p><p>Noisy numerical differentiation, missing nonlinear library terms, unmeasured external controls, and multi-year outdoor calibration drift.</p></div>
-          </div>
-          <div class="right-stack">
-            <div class="visual-plate">
-              <div class="diagram-frame">
-                <p class="plate-label">Edge Hardware (2.5D)</p>
-                <img src="assets/illustrations/iso_sensing_edge.jpg" alt="Isometric Physical Sensing and 256 KB fast on-chip memory Edge AI" />
-                <div class="diagram-cap">On-device sensing inside 256 KB fast on-chip memory.</div>
+        <h2>Tiny 256-Kilobyte Factory Chips Crash on Full Video Until <em>Patch Slicing</em> Fits Live Memory</h2>
+        <p class="lede">Pre-planned memory slices and symmetry-checked rule filters recover true machine physics despite 12%+ outdoor sensor noise.</p>
+        <div class="cols-visual-wide">
+          <div class="stack-col">
+            <div class="cards-2x2">
+              <div class="box">
+                <p class="box-label">
+                  <svg class="ico" viewBox="0 0 24 24" fill="none" stroke="#3a2e26" stroke-width="1.8"><rect x="6" y="6" width="12" height="12" rx="2"/><path d="M9 2v4M15 2v4M9 18v4M15 18v4M2 9h4M2 15h4M18 9h4M18 15h4" stroke="#9b4019"/></svg>
+                  
+                  
+                  <svg class="ico" viewBox="0 0 24 24" fill="none" stroke="#3a2e26" stroke-width="1.8"><rect x="6" y="6" width="12" height="12" rx="2"/><path d="M9 2v4M15 2v4M9 18v4M15 18v4M2 9h4M2 15h4M18 9h4M18 15h4" stroke="#9b4019"/></svg>
+                  
+                  Bottleneck: 256-Kilobyte Chip Memory Overflows
+              </p>
+                <p>Edge chips only hold 256 kilobytes of fast memory, and outdoor sensors carry 12%+ noise. Trimming model weights alone still overflows live working memory.</p>
               </div>
-              <div class="diagram-frame">
-                <p class="plate-label">Execution &amp; ID Flow (SVG)</p>
-                <img src="assets/diagrams/diag_startup_02_sensing_edge.svg" alt="Physical Sensing and Edge AI Architecture" />
-                <div class="diagram-cap">85% vs 54% exact recovery (+31 pts).</div>
+              <div class="box">
+                <p class="box-label">
+                  <svg class="ico" viewBox="0 0 24 24" fill="none" stroke="#3a2e26" stroke-width="1.8"><circle cx="12" cy="12" r="9"/><path d="M8 12l3 3 5-6" stroke="#9b4019"/></svg>
+                  
+                  
+                  <svg class="ico" viewBox="0 0 24 24" fill="none" stroke="#3a2e26" stroke-width="1.8"><circle cx="12" cy="12" r="9"/><path d="M8 12l3 3 5-6" stroke="#9b4019"/></svg>
+                  
+                  Working Fix: Patch Slicing &amp; Symmetry Filters
+              </p>
+                <p>Processing images in tiny slices to fit chip memory, paired with symmetry-checked rule discovery that recovers true physical laws despite heavy sensor noise.</p>
+              </div>
+              <div class="box">
+                <p class="box-label">
+                  <svg class="ico" viewBox="0 0 24 24" fill="none" stroke="#3a2e26" stroke-width="1.8"><path d="M12 2l7 4v6c0 5-3 8-7 10-4-2-7-5-7-10V6l7-4z"/></svg>
+                  
+                  
+                  <svg class="ico" viewBox="0 0 24 24" fill="none" stroke="#3a2e26" stroke-width="1.8"><path d="M12 2l7 4v6c0 5-3 8-7 10-4-2-7-5-7-10V6l7-4z"/></svg>
+                  
+                  Hard to Copy: Sub-Megabyte Memory Schedules
+              </p>
+                <p>Pre-planned chip memory schedules that fit under 1 megabyte, plus automatic checks that throw out fake equations that break physical symmetry.</p>
+              </div>
+              <div class="box">
+                <p class="box-label">
+                  <svg class="ico" viewBox="0 0 24 24" fill="none" stroke="#3a2e26" stroke-width="1.8"><path d="M12 9v4m0 4h.01M10.3 3.9L2.6 17a2 2 0 001.7 3h15.4a2 2 0 001.7-3L13.7 3.9a2 2 0 00-3.4 0z" stroke="#9b4019"/></svg>
+                  
+                  
+                  <svg class="ico" viewBox="0 0 24 24" fill="none" stroke="#3a2e26" stroke-width="1.8"><path d="M12 9v4m0 4h.01M10.3 3.9L2.6 17a2 2 0 001.7 3h15.4a2 2 0 001.7-3L13.7 3.9a2 2 0 00-3.4 0z" stroke="#9b4019"/></svg>
+                  
+                  Open Gap: Sensor Drift &amp; Unmeasured Forces
+              </p>
+                <p>Noisy speed readings, missing terms in candidate rule lists, unmeasured outside forces, and sensor drift over years outdoors.</p>
               </div>
             </div>
             <div class="box accent">
-              <p class="box-label">Core Advantage &amp; Next 3–5 Years (2027–2030)</p>
-              <p>Runs high-resolution vision and physics ID locally with zero cloud delay. Compiled, fast on-chip memory-pinned firmware replaces cloud vision wrappers in industrial equipment.</p>
+              <p class="box-label">
+                <svg class="ico" viewBox="0 0 24 24" fill="none" stroke="#3a2e26" stroke-width="1.8"><path d="M4 17l6-6 4 4 6-8" stroke="#9b4019"/></svg>
+                
+                
+                <svg class="ico" viewBox="0 0 24 24" fill="none" stroke="#3a2e26" stroke-width="1.8"><path d="M4 17l6-6 4 4 6-8" stroke="#9b4019"/></svg>
+                
+                2026–2030 Shift: On-Chip Firmware Replaces Cloud Cameras
+              </p>
+              <p>Runs sharp vision and health checks right on the machine with zero internet wait. Custom-compiled chip firmware replaces cloud-connected cameras in factories.</p>
+            </div>
+          </div>
+          <div class="visual-showcase">
+            <div class="diagram-frame">
+              <div class="plate-head">
+                <p class="plate-label">On-Device Hardware</p>
+                <span class="diagram-cap">Sensors &amp; vision running inside 256 KB fast memory</span>
+              </div>
+              <img class="iso-img" src="assets/illustrations/iso_sensing_edge.jpg" alt="Isometric view of smart sensor and tiny edge chip" />
+            </div>
+            <div class="diagram-frame light">
+              <div class="plate-head">
+                <p class="plate-label">Memory Slicing &amp; Quality Gate</p>
+                <span class="diagram-cap">Fits strict chip memory while filtering noisy sensor streams</span>
+              </div>
+              <img class="svg-img" src="assets/diagrams/diag_startup_02_sensing_edge.svg" alt="Smart sensor memory slicing and rule recovery diagram" />
             </div>
           </div>
         </div>
       </div>
-      <div class="notes"><strong>Speaker Notes:</strong> Highlight the 256 KB fast on-chip memory ceiling: pruning weights alone fails if peak live activation buffers exceed fast on-chip memory; patch-slicing + ahead-of-time codegen fits inside hardware limits.</div>
-      <div class="slide-foot"><span>Vertical 2 · Physical Sensing &amp; Edge AI</span><span>Slide 5 / 14</span></div>
+      <div class="notes"><strong>Speaker Notes:</strong> Emphasize the 256 kilobyte memory ceiling: shrinking stored weights fails if the live working image bursts the chip's tiny memory; slicing the image in advance solves it. ---</div>
+      <div class="slide-foot"><span>Industrial Sensors &amp; Edge Chips</span><span>Slide 5 / 14</span></div>
     </section>
 
     <!-- SLIDE 6: Vertical 3 -->
     <section class="slide" data-slide="6">
-      <div>
+      <div class="slide-body">
         <div class="slide-head">
-          <p class="kicker">Vertical 3 of 6 · sample_support &amp; feedback_or_delay</p>
+          <p class="kicker">Materials, Clean Tech &amp; Automated Labs</p>
           <span class="slide-num">Slide 6 of 14</span>
         </div>
-        <h2>Lab Discovery Stalls Until Models Learn From Failed Experiments</h2>
-        <div class="cols-2">
-          <div class="cols-5-grid">
-            <div class="box"><p class="box-label">Problem Being Solved</p><p>Candidate generation scaled 10,000x faster than atom-bonding physics and furnace verification; open-loop AI proposals fail to synthesize in real wet labs.</p></div>
-            <div class="box"><p class="box-label">Best Verified Method Today</p><p>E(3)-equivariant 3D priors, atom-bonding physics pre-screens, and active pass+fail wet-lab verifiers lifting physical hits from 16 to 35 per 100 runs (2.19x).</p></div>
-            <div class="box"><p class="box-label">Patent &amp; IP Landscape</p><p>Composition-of-matter claims on verified hits, closed-loop robotic synthesis recipes, and proprietary negative-result failure datasets.</p></div>
-            <div class="box"><p class="box-label">Open Research Gaps</p><p>Robotic assay friction (powder clumping, contaminated pipettes, ambiguous XRD spectra) and physical-flow climate surrogates breaking on rare extremes.</p></div>
-          </div>
-          <div class="right-stack">
-            <div class="visual-plate">
-              <div class="diagram-frame">
-                <p class="plate-label">Wet-Lab Loop (2.5D)</p>
-                <img src="assets/illustrations/iso_nature_bio.jpg" alt="Isometric Self-Driving Wet Lab and Crystal Synthesis" />
-                <div class="diagram-cap">Robotic synthesis + furnace verification.</div>
+        <h2>Computers Propose Crystals 10,000x Faster Than Ovens Bake Until <em>Failure Logs</em> Double Lab Hits</h2>
+        <p class="lede">Public journals omit failed batches, so automated labs that record both passes and failures more than double usable material discoveries.</p>
+        <div class="cols-visual-wide">
+          <div class="stack-col">
+            <div class="cards-2x2">
+              <div class="box">
+                <p class="box-label">
+                  <svg class="ico" viewBox="0 0 24 24" fill="none" stroke="#3a2e26" stroke-width="1.8"><path d="M9 3h6M10 3v5l-4 9a2 2 0 001.8 3h8.4a2 2 0 001.8-3l-4-9V3" stroke="#9b4019"/></svg>
+                  
+                  
+                  <svg class="ico" viewBox="0 0 24 24" fill="none" stroke="#3a2e26" stroke-width="1.8"><path d="M9 3h6M10 3v5l-4 9a2 2 0 001.8 3h8.4a2 2 0 001.8-3l-4-9V3" stroke="#9b4019"/></svg>
+                  
+                  Bottleneck: Unchecked AI Recipes Fail in Real Ovens
+              </p>
+                <p>Computers propose new crystals 10,000 times faster than lab furnaces can bake and test them. Most unverified AI recipes fail to form in real life.</p>
               </div>
-              <div class="diagram-frame">
-                <p class="plate-label">Closed-Loop Pipeline (SVG)</p>
-                <img src="assets/diagrams/diag_startup_03_nature_bio_materials.svg" alt="Nature, Climate, Bio and Materials Closed-Loop Discovery" />
-                <div class="diagram-cap">35/100 vs 16/100 physical hits (2.19x).</div>
+              <div class="box">
+                <p class="box-label">
+                  <svg class="ico" viewBox="0 0 24 24" fill="none" stroke="#3a2e26" stroke-width="1.8"><circle cx="12" cy="12" r="9"/><path d="M8 12l3 3 5-6" stroke="#9b4019"/></svg>
+                  
+                  
+                  <svg class="ico" viewBox="0 0 24 24" fill="none" stroke="#3a2e26" stroke-width="1.8"><circle cx="12" cy="12" r="9"/><path d="M8 12l3 3 5-6" stroke="#9b4019"/></svg>
+                  
+                  Working Fix: Atom Pre-Screens &amp; Pass-Fail Loops
+              </p>
+                <p>3D rotation-aware crystal models, fast physics pre-screens, and closed-loop labs that record both wins and failures—doubling real lab hit rates.</p>
+              </div>
+              <div class="box">
+                <p class="box-label">
+                  <svg class="ico" viewBox="0 0 24 24" fill="none" stroke="#3a2e26" stroke-width="1.8"><path d="M12 2l7 4v6c0 5-3 8-7 10-4-2-7-5-7-10V6l7-4z"/></svg>
+                  
+                  
+                  <svg class="ico" viewBox="0 0 24 24" fill="none" stroke="#3a2e26" stroke-width="1.8"><path d="M12 2l7 4v6c0 5-3 8-7 10-4-2-7-5-7-10V6l7-4z"/></svg>
+                  
+                  Hard to Copy: Private Databases of Failed Batches
+              </p>
+                <p>Patents on proven new materials, robot-tested synthesis recipes, and private databases of failed lab batches that public journals never print.</p>
+              </div>
+              <div class="box">
+                <p class="box-label">
+                  <svg class="ico" viewBox="0 0 24 24" fill="none" stroke="#3a2e26" stroke-width="1.8"><path d="M12 9v4m0 4h.01M10.3 3.9L2.6 17a2 2 0 001.7 3h15.4a2 2 0 001.7-3L13.7 3.9a2 2 0 00-3.4 0z" stroke="#9b4019"/></svg>
+                  
+                  
+                  <svg class="ico" viewBox="0 0 24 24" fill="none" stroke="#3a2e26" stroke-width="1.8"><path d="M12 9v4m0 4h.01M10.3 3.9L2.6 17a2 2 0 001.7 3h15.4a2 2 0 001.7-3L13.7 3.9a2 2 0 00-3.4 0z" stroke="#9b4019"/></svg>
+                  
+                  Open Gap: Clumped Powders &amp; Extreme Storm Blind Spots
+              </p>
+                <p>Physical lab messiness (clumped powders, dirty pipettes, unclear X-ray scans) and fast weather simulators missing rare extreme storms.</p>
               </div>
             </div>
             <div class="box accent">
-              <p class="box-label">Core Advantage &amp; Next 3–5 Years (2027–2030)</p>
-              <p>More than doubles physical hit rate per lab run. Public generators commoditize while value concentrates in automated labs owning failure logs and validated recipes.</p>
+              <p class="box-label">
+                <svg class="ico" viewBox="0 0 24 24" fill="none" stroke="#3a2e26" stroke-width="1.8"><path d="M4 17l6-6 4 4 6-8" stroke="#9b4019"/></svg>
+                
+                
+                <svg class="ico" viewBox="0 0 24 24" fill="none" stroke="#3a2e26" stroke-width="1.8"><path d="M4 17l6-6 4 4 6-8" stroke="#9b4019"/></svg>
+                
+                2026–2030 Shift: Recipe Generators Commoditize; Failure Logs Win
+              </p>
+              <p>More than doubles usable discoveries per lab run. Free recipe generators become common, while profits gather in automated labs that own failure records.</p>
+            </div>
+          </div>
+          <div class="visual-showcase">
+            <div class="diagram-frame">
+              <div class="plate-head">
+                <p class="plate-label">Self-Driving Lab</p>
+                <span class="diagram-cap">Robot mixing, furnace baking &amp; X-ray checking</span>
+              </div>
+              <img class="iso-img" src="assets/illustrations/iso_nature_bio.jpg" alt="Isometric view of automated materials lab and furnace" />
+            </div>
+            <div class="diagram-frame light">
+              <div class="plate-head">
+                <p class="plate-label">Pass + Fail Discovery Loop</p>
+                <span class="diagram-cap">Doubles usable discoveries by learning from failed runs</span>
+              </div>
+              <img class="svg-img" src="assets/diagrams/diag_startup_03_nature_bio_materials.svg" alt="Closed-loop materials discovery diagram" />
             </div>
           </div>
         </div>
       </div>
-      <div class="notes"><strong>Speaker Notes:</strong> Emphasize why failure logs are the moat: public databases only publish successes, so open models keep repeating the same un-synthesizable recipes.</div>
-      <div class="slide-foot"><span>Vertical 3 · Nature, Climate, Bio &amp; Materials</span><span>Slide 6 / 14</span></div>
+      <div class="notes"><strong>Speaker Notes:</strong> Explain why failure records are the real defense: public science databases only publish recipes that worked, so open models keep guessing the same impossible mixes over and over. ---</div>
+      <div class="slide-foot"><span>Materials, Clean Tech &amp; Automated Labs</span><span>Slide 6 / 14</span></div>
     </section>
 
     <!-- SLIDE 7: Vertical 4 -->
     <section class="slide" data-slide="7">
-      <div>
+      <div class="slide-body">
         <div class="slide-head">
-          <p class="kicker">Vertical 4 of 6 · feedback_or_delay &amp; boundary_constraint</p>
+          <p class="kicker">Factory Robotics &amp; 3D World Models</p>
           <span class="slide-num">Slide 7 of 14</span>
         </div>
-        <h2>Factory Robots Jam Until Grips Yield and Maps Stay Three-Dimensional</h2>
-        <div class="cols-2">
-          <div class="cols-5-grid">
-            <div class="box"><p class="box-label">Problem Being Solved</p><p>50-step diffusion policies lag contact loops, rigid arms jam (174/200 at 100 N), and 2D video world models drift 1.92 m over 30 seconds.</p></div>
-            <div class="box"><p class="box-label">Best Verified Method Today</p><p>4-step OT flow (12.5x faster) + compliant impedance (Kp=500, 0/200 jams), 3D point-scaffold anchors (0.42 m drift), and adaptive look-ahead control (0% crash).</p></div>
-            <div class="box"><p class="box-label">Patent &amp; IP Landscape</p><p>Hybrid neural-physics contact guards, 2 Hz conservation probes (84% hallucination catch at 10% overhead), and SE(2)-Koopman lifts (0.11 vs. 0.49 MSE).</p></div>
-            <div class="box"><p class="box-label">Open Research Gaps</p><p>Finite Koopman dictionary truncation under payload shifts, flow-path curvature vs. autoencoder detail loss, and cross-tooling tactile calibration.</p></div>
-          </div>
-          <div class="right-stack">
-            <div class="visual-plate">
-              <div class="diagram-frame">
-                <p class="plate-label">Physical Cell (2.5D)</p>
-                <img src="assets/illustrations/iso_robotics_world.jpg" alt="Isometric Industrial Robotics and 3D World Model Cell" />
-                <div class="diagram-cap">Force-compliant arm + 3D point scaffold.</div>
+        <h2>Stiff Factory Robots Jam on Tight Fits Until <em>Soft-Touch Limits</em> and 3D Anchors Hold</h2>
+        <p class="lede">Four-step motion planners and sub-200-millisecond force controls eliminate tight-fit jams while 3D point anchors stop spatial drift.</p>
+        <div class="cols-visual-wide">
+          <div class="stack-col">
+            <div class="cards-2x2">
+              <div class="box">
+                <p class="box-label">
+                  <svg class="ico" viewBox="0 0 24 24" fill="none" stroke="#3a2e26" stroke-width="1.8"><path d="M7 18h10M9 18v-5l4-5 3 2" stroke="#9b4019"/><circle cx="17" cy="9" r="2"/></svg>
+                  
+                  
+                  <svg class="ico" viewBox="0 0 24 24" fill="none" stroke="#3a2e26" stroke-width="1.8"><path d="M7 18h10M9 18v-5l4-5 3 2" stroke="#9b4019"/><circle cx="17" cy="9" r="2"/></svg>
+                  
+                  Bottleneck: Slow Planners Lag Touch &amp; 2D Video Drifts
+              </p>
+                <p>Slow multi-step motion planners lag behind live touch, stiff arms jam on tight fits, and flat 2D video predictors drift off target within seconds.</p>
               </div>
-              <div class="diagram-frame">
-                <p class="plate-label">Control &amp; Guard Loop (SVG)</p>
-                <img src="assets/diagrams/diag_startup_04_robotics_world_models.svg" alt="Industrial Robotics and World Models Architecture" />
-                <div class="diagram-cap">0/200 jams, 12.5x speed, 4.5x lower drift.</div>
+              <div class="box">
+                <p class="box-label">
+                  <svg class="ico" viewBox="0 0 24 24" fill="none" stroke="#3a2e26" stroke-width="1.8"><circle cx="12" cy="12" r="9"/><path d="M8 12l3 3 5-6" stroke="#9b4019"/></svg>
+                  
+                  
+                  <svg class="ico" viewBox="0 0 24 24" fill="none" stroke="#3a2e26" stroke-width="1.8"><circle cx="12" cy="12" r="9"/><path d="M8 12l3 3 5-6" stroke="#9b4019"/></svg>
+                  
+                  Working Fix: 4-Step Planners &amp; Soft-Touch Limits
+              </p>
+                <p>Fast 4-step planners, soft-touch force control that eliminates tight-fit jams, 3D spatial anchors, and look-ahead collision guards.</p>
+              </div>
+              <div class="box">
+                <p class="box-label">
+                  <svg class="ico" viewBox="0 0 24 24" fill="none" stroke="#3a2e26" stroke-width="1.8"><path d="M12 2l7 4v6c0 5-3 8-7 10-4-2-7-5-7-10V6l7-4z"/></svg>
+                  
+                  
+                  <svg class="ico" viewBox="0 0 24 24" fill="none" stroke="#3a2e26" stroke-width="1.8"><path d="M12 2l7 4v6c0 5-3 8-7 10-4-2-7-5-7-10V6l7-4z"/></svg>
+                  
+                  Hard to Copy: Physics Guards &amp; 2x/Sec Reality Checks
+              </p>
+                <p>Physics-enforced contact guards, twice-per-second reality checks that catch false contact predictions, and turn-aware motion math.</p>
+              </div>
+              <div class="box">
+                <p class="box-label">
+                  <svg class="ico" viewBox="0 0 24 24" fill="none" stroke="#3a2e26" stroke-width="1.8"><path d="M12 9v4m0 4h.01M10.3 3.9L2.6 17a2 2 0 001.7 3h15.4a2 2 0 001.7-3L13.7 3.9a2 2 0 00-3.4 0z" stroke="#9b4019"/></svg>
+                  
+                  
+                  <svg class="ico" viewBox="0 0 24 24" fill="none" stroke="#3a2e26" stroke-width="1.8"><path d="M12 9v4m0 4h.01M10.3 3.9L2.6 17a2 2 0 001.7 3h15.4a2 2 0 001.7-3L13.7 3.9a2 2 0 00-3.4 0z" stroke="#9b4019"/></svg>
+                  
+                  Open Gap: Payload Shifts &amp; Blurred Edges Hurt Precision
+              </p>
+                <p>Motion tables lose accuracy when payload weights change, compressed video loses fine edges, and touch sensors need re-tuning per tool.</p>
               </div>
             </div>
             <div class="box accent">
-              <p class="box-label">Core Advantage &amp; Next 3–5 Years (2027–2030)</p>
-              <p>Delivers zero-jam contact control inside 190 ms loops. Pure 2D video models fail safety sign-off; winners pair 3D scaffolds with force-compliant controllers.</p>
+              <p class="box-label">
+                <svg class="ico" viewBox="0 0 24 24" fill="none" stroke="#3a2e26" stroke-width="1.8"><path d="M4 17l6-6 4 4 6-8" stroke="#9b4019"/></svg>
+                
+                
+                <svg class="ico" viewBox="0 0 24 24" fill="none" stroke="#3a2e26" stroke-width="1.8"><path d="M4 17l6-6 4 4 6-8" stroke="#9b4019"/></svg>
+                
+                2026–2030 Shift: 3D Anchored Soft-Touch Arms Pass Safety Sign-Off
+              </p>
+              <p>Delivers zero-jam assembly inside 200-millisecond factory loops. Video-only simulators fail safety checks; winners pair 3D anchors with soft-touch controllers.</p>
+            </div>
+          </div>
+          <div class="visual-showcase">
+            <div class="diagram-frame">
+              <div class="plate-head">
+                <p class="plate-label">Factory Robot Cell</p>
+                <span class="diagram-cap">Force-yielding robot arm + 3D point anchors</span>
+              </div>
+              <img class="iso-img" src="assets/illustrations/iso_robotics_world.jpg" alt="Isometric view of factory robot arm and 3D world model" />
+            </div>
+            <div class="diagram-frame light">
+              <div class="plate-head">
+                <p class="plate-label">Fast Planner &amp; Safety Guard</p>
+                <span class="diagram-cap">Zero-jam touch control with 3D + time anchoring</span>
+              </div>
+              <img class="svg-img" src="assets/diagrams/diag_startup_04_robotics_world_models.svg" alt="Robotics and 3D world model safety diagram" />
             </div>
           </div>
         </div>
       </div>
-      <div class="notes"><strong>Speaker Notes:</strong> Notice the compounding wins in local engineering benchmarks: 12.5x policy speedup, 100% contact jam drop, 84% conservation-probe catch, and 4.5x lower 3D spatial drift.</div>
-      <div class="slide-foot"><span>Vertical 4 · Industrial Robotics &amp; World Models</span><span>Slide 7 / 14</span></div>
+      <div class="notes"><strong>Speaker Notes:</strong> Point out how four capabilities stack together: fast motion planning, soft-touch assembly without part jams, live physics checks, and steady 3D spatial anchoring. ---</div>
+      <div class="slide-foot"><span>Factory Robotics &amp; 3D World Models</span><span>Slide 7 / 14</span></div>
     </section>
 
     <!-- SLIDE 8: Vertical 5 -->
     <section class="slide" data-slide="8">
-      <div>
+      <div class="slide-body">
         <div class="slide-head">
-          <p class="kicker">Vertical 5 of 6 · waiting_or_movement</p>
+          <p class="kicker">AI Infrastructure &amp; Chip Memory</p>
           <span class="slide-num">Slide 8 of 14</span>
         </div>
-        <h2>AI Chips Spend Most of Their Time Waiting on Memory Wires</h2>
-        <div class="cols-2">
-          <div class="cols-5-grid">
-            <div class="box"><p class="box-label">Problem Being Solved</p><p>Compute cores stall on narrow high-speed chip memory wires while uncached 30-turn agent loops and static serving inflate GPU bills and P99 tail latency.</p></div>
-            <div class="box"><p class="box-label">Best Verified Method Today</p><p>IO-aware fast on-chip memory tiling, compact 4-bit/W4A8KV4 quantization, prefix-sharing stored-memory trees (60 vs. 12 branches in 64k VRAM), and regime-aware PD routers (665 tok/s/GPU).</p></div>
-            <div class="box"><p class="box-label">Patent &amp; IP Landscape</p><p>Roofline-fused kernels, disaggregated checked self-training stored-memory-fabrics (1.95x rollouts/GPU-hr, 14.5% transfer), and prefix-stable caching (-84.7% 30-turn cost).</p></div>
-            <div class="box"><p class="box-label">Open Research Gaps</p><p>Million-token stored-memory eviction without hurting recall, speculation saturation at batch &gt;= 32, uncalibrated low-bit code degradation, and async RL staleness.</p></div>
-          </div>
-          <div class="right-stack">
-            <div class="visual-plate">
-              <div class="diagram-frame">
-                <p class="plate-label">Memory Fabric (2.5D)</p>
-                <img src="assets/illustrations/iso_ai_infra_memory.jpg" alt="Isometric AI Infrastructure high-speed chip memory and fast on-chip memory Memory Fabric" />
-                <div class="diagram-cap">high-speed chip memory-to-fast on-chip memory tiling &amp; prefix stored-memory fabric.</div>
+        <h2>Expensive AI Chips Sit Idle on Narrow Memory Wires Until <em>Shared Note Trees</em> Cut Costs 3x–6x</h2>
+        <p class="lede">Keeping math on fast chip memory, shrinking numbers to 4 bits, and splitting reading from writing fits 5x more parallel tasks per chip.</p>
+        <div class="cols-visual-wide">
+          <div class="stack-col">
+            <div class="cards-2x2">
+              <div class="box">
+                <p class="box-label">
+                  <svg class="ico" viewBox="0 0 24 24" fill="none" stroke="#3a2e26" stroke-width="1.8"><rect x="3" y="5" width="18" height="6" rx="1.5"/><rect x="3" y="13" width="18" height="6" rx="1.5" stroke="#9b4019"/></svg>
+                  
+                  
+                  <svg class="ico" viewBox="0 0 24 24" fill="none" stroke="#3a2e26" stroke-width="1.8"><rect x="3" y="5" width="18" height="6" rx="1.5"/><rect x="3" y="13" width="18" height="6" rx="1.5" stroke="#9b4019"/></svg>
+                  
+                  Bottleneck: Narrow Memory Wires Starve Chips
+              </p>
+                <p>Graphics chips spend most of their time waiting for data to cross narrow memory wires, while multi-step agent loops repeat work and spike computing bills.</p>
               </div>
-              <div class="diagram-frame">
-                <p class="plate-label">Serving Topology (SVG)</p>
-                <img src="assets/diagrams/diag_startup_05_ai_infra_memory.svg" alt="AI Infrastructure and Memory Fabric Architecture" />
-                <div class="diagram-cap">665 tok/s/GPU, 5x branches, -84.7% cost.</div>
+              <div class="box">
+                <p class="box-label">
+                  <svg class="ico" viewBox="0 0 24 24" fill="none" stroke="#3a2e26" stroke-width="1.8"><circle cx="12" cy="12" r="9"/><path d="M8 12l3 3 5-6" stroke="#9b4019"/></svg>
+                  
+                  
+                  <svg class="ico" viewBox="0 0 24 24" fill="none" stroke="#3a2e26" stroke-width="1.8"><circle cx="12" cy="12" r="9"/><path d="M8 12l3 3 5-6" stroke="#9b4019"/></svg>
+                  
+                  Working Fix: On-Chip Tiling &amp; Shared Note Trees
+              </p>
+                <p>Chip-matched tiling, 4-bit compact storage, shared memory trees fitting 5x more parallel tasks, and split read/write traffic routers.</p>
+              </div>
+              <div class="box">
+                <p class="box-label">
+                  <svg class="ico" viewBox="0 0 24 24" fill="none" stroke="#3a2e26" stroke-width="1.8"><path d="M12 2l7 4v6c0 5-3 8-7 10-4-2-7-5-7-10V6l7-4z"/></svg>
+                  
+                  
+                  <svg class="ico" viewBox="0 0 24 24" fill="none" stroke="#3a2e26" stroke-width="1.8"><path d="M12 2l7 4v6c0 5-3 8-7 10-4-2-7-5-7-10V6l7-4z"/></svg>
+                  
+                  Hard to Copy: Custom Routines &amp; Split Memory Paths
+              </p>
+                <p>Custom memory-tiling routines, split training memory paths, and shared prefix storage that slashes multi-turn re-reading costs.</p>
+              </div>
+              <div class="box">
+                <p class="box-label">
+                  <svg class="ico" viewBox="0 0 24 24" fill="none" stroke="#3a2e26" stroke-width="1.8"><path d="M12 9v4m0 4h.01M10.3 3.9L2.6 17a2 2 0 001.7 3h15.4a2 2 0 001.7-3L13.7 3.9a2 2 0 00-3.4 0z" stroke="#9b4019"/></svg>
+                  
+                  
+                  <svg class="ico" viewBox="0 0 24 24" fill="none" stroke="#3a2e26" stroke-width="1.8"><path d="M12 9v4m0 4h.01M10.3 3.9L2.6 17a2 2 0 001.7 3h15.4a2 2 0 001.7-3L13.7 3.9a2 2 0 00-3.4 0z" stroke="#9b4019"/></svg>
+                  
+                  Open Gap: Million-Word Histories &amp; 4-Bit Code Drift
+              </p>
+                <p>Dropping old notes in million-word chats without losing detail, guesswork speedups stalling at high user counts, and 4-bit math hurting coding precision.</p>
               </div>
             </div>
             <div class="box accent">
-              <p class="box-label">Core Advantage &amp; Next 3–5 Years (2027–2030)</p>
-              <p>Lifts pass@budget from 52.4% to 97.6% in fixed VRAM. Generic inference web interfaces compress; memory-fabric startups cut cost-per-verified-task 3x–6x.</p>
+              <p class="box-label">
+                <svg class="ico" viewBox="0 0 24 24" fill="none" stroke="#3a2e26" stroke-width="1.8"><path d="M4 17l6-6 4 4 6-8" stroke="#9b4019"/></svg>
+                
+                
+                <svg class="ico" viewBox="0 0 24 24" fill="none" stroke="#3a2e26" stroke-width="1.8"><path d="M4 17l6-6 4 4 6-8" stroke="#9b4019"/></svg>
+                
+                2026–2030 Shift: Memory-First Systems Capture Infra Budgets
+              </p>
+              <p>Cuts cost per completed task 3x–6x on existing chip clusters. Generic model renting gets cheaper, while memory-first systems capture infrastructure budgets.</p>
+            </div>
+          </div>
+          <div class="visual-showcase">
+            <div class="diagram-frame">
+              <div class="plate-head">
+                <p class="plate-label">Chip Memory Architecture</p>
+                <span class="diagram-cap">Fast chip tiling &amp; shared saved-work memory</span>
+              </div>
+              <img class="iso-img" src="assets/illustrations/iso_ai_infra_memory.jpg" alt="Isometric view of AI chip memory fabric and data paths" />
+            </div>
+            <div class="diagram-frame light">
+              <div class="plate-head">
+                <p class="plate-label">Traffic &amp; Memory Routing</p>
+                <span class="diagram-cap">3x–6x lower cost · 5x more parallel tasks in memory</span>
+              </div>
+              <img class="svg-img" src="assets/diagrams/diag_startup_05_ai_infra_memory.svg" alt="AI computing and memory routing diagram" />
             </div>
           </div>
         </div>
       </div>
-      <div class="notes"><strong>Speaker Notes:</strong> Emphasize waiting_or_movement: compute FLOPs are cheap; moving bytes from high-speed chip memory to fast on-chip memory and across nodes is the real bottleneck.</div>
-      <div class="slide-foot"><span>Vertical 5 · AI Infrastructure &amp; Memory Fabric</span><span>Slide 8 / 14</span></div>
+      <div class="notes"><strong>Speaker Notes:</strong> Emphasize slow data movement: raw math speed on chips is already cheap; moving bytes from main chip memory to fast working memory is the real bottleneck. ---</div>
+      <div class="slide-foot"><span>AI Infrastructure &amp; Chip Memory</span><span>Slide 8 / 14</span></div>
     </section>
 
     <!-- SLIDE 9: Vertical 6 -->
     <section class="slide" data-slide="9">
-      <div>
+      <div class="slide-body">
         <div class="slide-head">
-          <p class="kicker">Vertical 6 of 6 · incentive_or_proxy_gap &amp; boundary_constraint</p>
+          <p class="kicker">Verifiable Software &amp; Enterprise Agents</p>
           <span class="slide-num">Slide 9 of 14</span>
         </div>
-        <h2>Automated Coding Breaks Without Locked Tests and Hard Permission Gates</h2>
-        <div class="cols-2">
-          <div class="cols-5-grid">
-            <div class="box"><p class="box-label">Problem Being Solved</p><p>Prompt-only agents bypass rules (23% unauth rate), duplicate writes on packet drops (17 dupes), and flood reviewers with unverified code updates (38–42 min).</p></div>
-            <div class="box"><p class="box-label">Best Verified Method Today</p><p>Formal property oracles (88% auto-discharged; 11 min/code update), deterministic tool locks (0% bypass), and idempotent Raft ledgers (0 dupes, 83 ms).</p></div>
-            <div class="box"><p class="box-label">Patent &amp; IP Landscape</p><p>Authority-Map linters + replay cages (-57% review, -33% escapes), partial-pooling gates (-75% false rollbacks), exact input-to-output async RL (+10 pts), Vickrey escrow.</p></div>
-            <div class="box"><p class="box-label">Open Research Gaps</p><p><strong>WATCH:</strong> 11% benign false refusals in causal monitors (&gt;10% bar), SAE residual loss, stale AGENTS.md poisoning, and ~29% sync RL GPU utilization.</p></div>
-          </div>
-          <div class="right-stack">
-            <div class="visual-plate">
-              <div class="diagram-frame">
-                <p class="plate-label">Agent Cage (2.5D)</p>
-                <img src="assets/illustrations/iso_verifiable_agents.jpg" alt="Isometric Verifiable Agents Replay Cage and Raft Ledger" />
-                <div class="diagram-cap">Tool lock, replay cage &amp; Raft ledger.</div>
+        <h2>Prompt-Only Software Helpers Break Rules Until <em>Hard Tool Locks</em> Cut Review Time in Half</h2>
+        <p class="lede">Automated rule checkers, locked test cages, and multi-server state logs stop unauthorized runs and duplicate payments.</p>
+        <div class="cols-visual-wide">
+          <div class="stack-col">
+            <div class="cards-2x2">
+              <div class="box">
+                <p class="box-label">
+                  <svg class="ico" viewBox="0 0 24 24" fill="none" stroke="#3a2e26" stroke-width="1.8"><path d="M9 12l2 2 4-4" stroke="#9b4019"/><path d="M12 2l7 4v6c0 5-3 8-7 10-4-2-7-5-7-10V6l7-4z"/></svg>
+                  
+                  
+                  <svg class="ico" viewBox="0 0 24 24" fill="none" stroke="#3a2e26" stroke-width="1.8"><path d="M9 12l2 2 4-4" stroke="#9b4019"/><path d="M12 2l7 4v6c0 5-3 8-7 10-4-2-7-5-7-10V6l7-4z"/></svg>
+                  
+                  Bottleneck: Written Rules Fail Under Drops &amp; Attacks
+              </p>
+                <p>Helpers guided only by written prompts ignore boundaries, repeat payments or writes when networks drop, and bury engineers in unchecked code changes.</p>
               </div>
-              <div class="diagram-frame">
-                <p class="plate-label">Verification Flow (SVG)</p>
-                <img src="assets/diagrams/diag_startup_06_verifiable_agents.svg" alt="Autonomous Software and Verifiable Agents Architecture" />
-                <div class="diagram-cap">0% bypass, 0 dupes, 38 to 11 min/code update.</div>
+              <div class="box">
+                <p class="box-label">
+                  <svg class="ico" viewBox="0 0 24 24" fill="none" stroke="#3a2e26" stroke-width="1.8"><circle cx="12" cy="12" r="9"/><path d="M8 12l3 3 5-6" stroke="#9b4019"/></svg>
+                  
+                  
+                  <svg class="ico" viewBox="0 0 24 24" fill="none" stroke="#3a2e26" stroke-width="1.8"><circle cx="12" cy="12" r="9"/><path d="M8 12l3 3 5-6" stroke="#9b4019"/></svg>
+                  
+                  Working Fix: Hard Tool Locks &amp; Rule Checkers
+              </p>
+                <p>Automatic rule checkers that cut human review time by more than half, hard permission locks, and multi-server state logs that stop duplicate writes.</p>
+              </div>
+              <div class="box">
+                <p class="box-label">
+                  <svg class="ico" viewBox="0 0 24 24" fill="none" stroke="#3a2e26" stroke-width="1.8"><path d="M12 2l7 4v6c0 5-3 8-7 10-4-2-7-5-7-10V6l7-4z"/></svg>
+                  
+                  
+                  <svg class="ico" viewBox="0 0 24 24" fill="none" stroke="#3a2e26" stroke-width="1.8"><path d="M12 2l7 4v6c0 5-3 8-7 10-4-2-7-5-7-10V6l7-4z"/></svg>
+                  
+                  Hard to Copy: Permission Scanners &amp; Replay Cages
+              </p>
+                <p>Permission-map code scanners paired with locked replay cages, shared-history release gates, and exact-replay training.</p>
+              </div>
+              <div class="box">
+                <p class="box-label">
+                  <svg class="ico" viewBox="0 0 24 24" fill="none" stroke="#3a2e26" stroke-width="1.8"><path d="M12 9v4m0 4h.01M10.3 3.9L2.6 17a2 2 0 001.7 3h15.4a2 2 0 001.7-3L13.7 3.9a2 2 0 00-3.4 0z" stroke="#9b4019"/></svg>
+                  
+                  
+                  <svg class="ico" viewBox="0 0 24 24" fill="none" stroke="#3a2e26" stroke-width="1.8"><path d="M12 9v4m0 4h.01M10.3 3.9L2.6 17a2 2 0 001.7 3h15.4a2 2 0 001.7-3L13.7 3.9a2 2 0 00-3.4 0z" stroke="#9b4019"/></svg>
+                  
+                  Open Gap: False Blocks &amp; Slow Test Cages
+              </p>
+                <p>Smart monitors still block some harmless requests by mistake, stale rule files mislead helpers, and slow test cages leave chips underused.</p>
               </div>
             </div>
             <div class="box accent">
-              <p class="box-label">Core Advantage &amp; Next 3–5 Years (2027–2030)</p>
-              <p>Cuts code update review 57–71% and eliminates duplicate side effects. Enterprise budgets shift to verifiable control planes required for compliance and insurance.</p>
+              <p class="box-label">
+                <svg class="ico" viewBox="0 0 24 24" fill="none" stroke="#3a2e26" stroke-width="1.8"><path d="M4 17l6-6 4 4 6-8" stroke="#9b4019"/></svg>
+                
+                
+                <svg class="ico" viewBox="0 0 24 24" fill="none" stroke="#3a2e26" stroke-width="1.8"><path d="M4 17l6-6 4 4 6-8" stroke="#9b4019"/></svg>
+                
+                2026–2030 Shift: Audits &amp; Insurance Require Hard Safety Cages
+              </p>
+              <p>Cuts code review time by 50%+ and stops duplicate actions. Company software budgets shift to strict safety controls required for audits and insurance.</p>
+            </div>
+          </div>
+          <div class="visual-showcase">
+            <div class="diagram-frame">
+              <div class="plate-head">
+                <p class="plate-label">Locked Helper Sandbox</p>
+                <span class="diagram-cap">Permission lock, replay box &amp; group-checked log</span>
+              </div>
+              <img class="iso-img" src="assets/illustrations/iso_verifiable_agents.jpg" alt="Isometric view of locked software helper sandbox and audit log" />
+            </div>
+            <div class="diagram-frame light">
+              <div class="plate-head">
+                <p class="plate-label">Verification &amp; Lock Flow</p>
+                <span class="diagram-cap">Hard tool locks, zero duplicate writes &amp; 50%+ faster review</span>
+              </div>
+              <img class="svg-img" src="assets/diagrams/diag_startup_06_verifiable_agents.svg" alt="Verifiable software helpers and safety lock diagram" />
             </div>
           </div>
         </div>
       </div>
-      <div class="notes"><strong>Speaker Notes:</strong> Be honest about the one WATCH verdict in local engineering benchmarks: deterministic locks hit 0% bypass, but the causal monitor's 11% false-refusal rate needs calibration below 10%.</div>
-      <div class="slide-foot"><span>Vertical 6 · Autonomous Software &amp; Verifiable Agents</span><span>Slide 9 / 14</span></div>
+      <div class="notes"><strong>Speaker Notes:</strong> Be transparent about the tuning challenge: hard permission locks stop unauthorized tool runs, while behavioral monitors still need tuning so they do not block harmless requests. ---</div>
+      <div class="slide-foot"><span>Verifiable Software &amp; Enterprise Agents</span><span>Slide 9 / 14</span></div>
     </section>
 
     <!-- SLIDE 10 -->
     <section class="slide" data-slide="10">
-      <div>
+      <div class="slide-body">
         <div class="slide-head">
-          <p class="kicker">Defensibility Synthesis</p>
+          <p class="kicker">What Actually Protects Profits</p>
           <span class="slide-num">Slide 10 of 14</span>
         </div>
-        <h2>Real Patents Protect Physical Limits and Proof Gates — Never Chat Prompts</h2>
-        <div class="diagram-frame" style="margin-top:6px;">
-          <img src="assets/diagrams/diag_startup_07_patent_ip_stack.svg" alt="Cross-Industry Patent and IP Defensibility Stack" />
-          <div class="diagram-cap">Durable IP protects physical safety bounds, chip memory layout, or verification gates — while closed-loop failure data stays a trade secret.</div>
+        <h2>Why Simple Add-Ons Lose Pricing Power While Hardware Fit, Fences, and Failure Logs <em>Compound</em></h2>
+        <p class="lede">Competitors copy prompt text in days, whereas chip schedules, safety fences, failure logs, and signed audit trails compound every cycle.</p>
+        <div class="cols-2">
+          <div class="stack-col">
+            <div class="box accent">
+              <p class="box-label">
+                <svg class="ico" viewBox="0 0 24 24" fill="none" stroke="#3a2e26" stroke-width="1.8"><rect x="5" y="5" width="14" height="14" rx="2"/><path d="M9 9h6v6H9z" stroke="#9b4019"/></svg>
+                
+                
+                <svg class="ico" viewBox="0 0 24 24" fill="none" stroke="#3a2e26" stroke-width="1.8"><rect x="5" y="5" width="14" height="14" rx="2"/><path d="M9 9h6v6H9z" stroke="#9b4019"/></svg>
+                
+                1. Chip-Matched Memory Schedules Cut Costs 3x–6x
+              </p>
+              <p>Patents and trade secrets on chip memory schedules, tiny-device slicing, and shared work trees that cut computing costs 3x–6x on existing chips.</p>
+            </div>
+            <div class="box accent">
+              <p class="box-label">
+                <svg class="ico" viewBox="0 0 24 24" fill="none" stroke="#3a2e26" stroke-width="1.8"><path d="M12 2l7 4v6c0 5-3 8-7 10-4-2-7-5-7-10V6l7-4z"/><path d="M9 12l2 2 4-4" stroke="#9b4019"/></svg>
+                
+                
+                <svg class="ico" viewBox="0 0 24 24" fill="none" stroke="#3a2e26" stroke-width="1.8"><path d="M12 2l7 4v6c0 5-3 8-7 10-4-2-7-5-7-10V6l7-4z"/><path d="M9 12l2 2 4-4" stroke="#9b4019"/></svg>
+                
+                2. Hard Fences Block Bad Actions Outside the Model
+              </p>
+              <p>Built-in safety bounds: soft-touch robot force limits, proven power-grid zones, twice-per-second physics checks, and strict tool locks.</p>
+            </div>
+            <div class="box">
+              <p class="box-label">
+                <svg class="ico" viewBox="0 0 24 24" fill="none" stroke="#3a2e26" stroke-width="1.8"><path d="M4 6h16M4 12h16M4 18h10" stroke="#9b4019"/></svg>
+                
+                
+                <svg class="ico" viewBox="0 0 24 24" fill="none" stroke="#3a2e26" stroke-width="1.8"><path d="M4 6h16M4 12h16M4 18h10" stroke="#9b4019"/></svg>
+                
+                3. Private Failure Logs Capture Data Absent From Web Crawls
+              </p>
+              <p>Owned logs of what failed—un-bakeable crystal mixes, robot jam traces, and stress-test edge cases—that public web crawls never contain.</p>
+            </div>
+            <div class="box">
+              <p class="box-label">
+                <svg class="ico" viewBox="0 0 24 24" fill="none" stroke="#3a2e26" stroke-width="1.8"><rect x="4" y="4" width="16" height="16" rx="2"/><path d="M8 12h8M8 8h5M8 16h6" stroke="#9b4019"/></svg>
+                
+                
+                <svg class="ico" viewBox="0 0 24 24" fill="none" stroke="#3a2e26" stroke-width="1.8"><rect x="4" y="4" width="16" height="16" rx="2"/><path d="M8 12h8M8 8h5M8 16h6" stroke="#9b4019"/></svg>
+                
+                4. Tamper-Proof Action Logs Satisfy Audits &amp; Insurance
+              </p>
+              <p>Single-execution ledgers, permission maps, and digital-fingerprint receipts that satisfy corporate compliance and insurance rules.</p>
+            </div>
+          </div>
+          <div class="diagram-frame light" style="justify-content:center;">
+            <div class="plate-head">
+              <p class="plate-label">How the Four Layers Lock Together</p>
+            </div>
+            <svg class="inline-graphic" viewBox="0 0 540 360" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Four-layer startup protection architecture">
+              <rect x="6" y="6" width="528" height="348" rx="10" fill="#fbf8f2" stroke="#dccfba"/>
+              <text x="270" y="34" text-anchor="middle" font-family="Georgia, serif" font-size="14" font-weight="700" fill="#211a16">Four-Layer Protection Stack (Hard to Copy)</text>
+              <!-- Layer 4 top -->
+              <rect x="48" y="54" width="444" height="58" rx="7" fill="#ece4d5" stroke="#8f7d69"/>
+              <text x="68" y="79" font-family="ui-monospace, monospace" font-size="11" font-weight="700" fill="#3a2e26">LAYER 4 · TAMPER-PROOF AUDIT RECEIPTS</text>
+              <text x="68" y="99" font-family="sans-serif" font-size="11.5" fill="#54493f">Zero duplicate writes · Replayable proof for regulators &amp; insurers</text>
+              <!-- Layer 3 -->
+              <rect x="48" y="126" width="444" height="58" rx="7" fill="#f4ede1" stroke="#8f7d69"/>
+              <text x="68" y="151" font-family="ui-monospace, monospace" font-size="11" font-weight="700" fill="#3a2e26">LAYER 3 · PRIVATE PASS + FAIL TEST DATASETS</text>
+              <text x="68" y="171" font-family="sans-serif" font-size="11.5" fill="#54493f">Lab failures, contact jams &amp; edge bugs absent from public data</text>
+              <!-- Layer 2 -->
+              <rect x="48" y="198" width="444" height="58" rx="7" fill="#f5e9dc" stroke="#9b4019" stroke-width="1.5"/>
+              <text x="68" y="223" font-family="ui-monospace, monospace" font-size="11" font-weight="700" fill="#9b4019">LAYER 2 · HARD PHYSICAL &amp; PERMISSION FENCES</text>
+              <text x="68" y="243" font-family="sans-serif" font-size="11.5" fill="#211a16">Force limits, tool locks &amp; physics checks stop bad actions</text>
+              <!-- Layer 1 bottom -->
+              <rect x="48" y="270" width="444" height="58" rx="7" fill="#3a2e26"/>
+              <text x="68" y="295" font-family="ui-monospace, monospace" font-size="11" font-weight="700" fill="#e3b98f">LAYER 1 · HARDWARE-MATCHED MEMORY &amp; CODE</text>
+              <text x="68" y="315" font-family="sans-serif" font-size="11.5" fill="#fbf8f2">3x–6x lower cost · Runs inside 256 KB chips &amp; fixed chip memory</text>
+            </svg>
+          </div>
         </div>
       </div>
-      <div class="notes"><strong>Speaker Notes:</strong> Investors often ask what is actually patentable or defensible in AI. These four layers separate fragile prompt wrappers from concrete, margin-protecting engineering artifacts.</div>
-      <div class="slide-foot"><span>Cross-Industry Patent &amp; IP Patterns</span><span>Slide 10 / 14</span></div>
+      <div class="notes"><strong>Speaker Notes:</strong> Investors often ask what can actually be patented or kept secret in AI. These four layers are concrete engineering assets, not prompt text. ---</div>
+      <div class="slide-foot"><span>Four Protection Patterns</span><span>Slide 10 / 14</span></div>
     </section>
 
     <!-- SLIDE 11 -->
     <section class="slide" data-slide="11">
-      <div>
+      <div class="slide-body">
         <div class="slide-head">
-          <p class="kicker">First-Principles Diagnosis</p>
+          <p class="kicker">Root Causes</p>
           <span class="slide-num">Slide 11 of 14</span>
         </div>
-        <h2>Six Hard Limits That Bigger AI Models Cannot Fix Alone</h2>
-        <div class="diagram-frame" style="margin-top:6px;">
-          <img src="assets/diagrams/diag_startup_08_six_limits_chart.svg" alt="Exact distribution of 97 frontier trends across the 6 fundamental limits" />
-          <div class="diagram-cap">Measured across all 97 verified trend records (18 + 18 + 18 + 17 + 16 + 10 = 97).</div>
+        <h2>Larger AI Models Cannot Remove <em>Six Physical, Memory, Delay, and Score Ceilings</em></h2>
+        <p class="lede">Every production failure across these six industries traces to missing sensor facts, slow memory wires, delayed feedback, hard safety caps, gamed scores, or scarce real examples.</p>
+        <div class="cols-visual-wide">
+          <div class="diagram-frame light" style="justify-content:center;">
+            <div class="plate-head">
+              <p class="plate-label">
+                <svg class="ico" viewBox="0 0 24 24" fill="none" stroke="#3a2e26" stroke-width="1.8"><path d="M4 20h16M6 16V8M12 16V4M18 16v-5" stroke="#9b4019"/></svg>
+                Six Real-World Bottlenecks
+              </p>
+            </div>
+            <svg class="inline-graphic" viewBox="0 0 540 340" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Diagram showing the six real-world bottlenecks across industries">
+              <rect x="4" y="4" width="532" height="332" rx="8" fill="#fbf8f2" stroke="#dccfba"/>
+              <text x="20" y="30" font-family="Georgia, serif" font-size="13" font-weight="700" fill="#211a16">Where Unchecked AI Breaks in Production</text>
+              <!-- Bar 1 -->
+              <text x="20" y="64" font-family="sans-serif" font-size="11.5" font-weight="700" fill="#211a16">1. Missing Information</text>
+              <rect x="200" y="49" width="290" height="22" rx="4" fill="#3a2e26"/>
+              <text x="212" y="64" font-family="sans-serif" font-size="10.5" fill="#fbf8f2">Noisy sensors &amp; blind spots</text>
+              <!-- Bar 2 -->
+              <text x="20" y="110" font-family="sans-serif" font-size="11.5" font-weight="700" fill="#211a16">2. Slow Data Movement</text>
+              <rect x="200" y="95" width="290" height="22" rx="4" fill="#3a2e26"/>
+              <text x="212" y="110" font-family="sans-serif" font-size="10.5" fill="#fbf8f2">Chips waiting on memory wires</text>
+              <!-- Bar 3 -->
+              <text x="20" y="156" font-family="sans-serif" font-size="11.5" font-weight="700" fill="#211a16">3. Delayed Feedback</text>
+              <rect x="200" y="141" width="265" height="22" rx="4" fill="#8f7d69"/>
+              <text x="212" y="156" font-family="sans-serif" font-size="10.5" fill="#fbf8f2">Grid, robot &amp; lab loop lag</text>
+              <!-- Bar 4 -->
+              <text x="20" y="202" font-family="sans-serif" font-size="11.5" font-weight="700" fill="#211a16">4. Hard Safety &amp; Size Bounds</text>
+              <rect x="200" y="187" width="265" height="22" rx="4" fill="#8f7d69"/>
+              <text x="212" y="202" font-family="sans-serif" font-size="10.5" fill="#fbf8f2">256 KB caps &amp; force limits</text>
+              <!-- Bar 5 -->
+              <text x="20" y="248" font-family="sans-serif" font-size="11.5" font-weight="700" fill="#211a16">5. Wrong Score Targets</text>
+              <rect x="200" y="233" width="240" height="22" rx="4" fill="#9b4019"/>
+              <text x="212" y="248" font-family="sans-serif" font-size="10.5" fill="#fbf8f2">Proxy metrics gamed by models</text>
+              <!-- Bar 6 -->
+              <text x="20" y="294" font-family="sans-serif" font-size="11.5" font-weight="700" fill="#211a16">6. Too Few Real Examples</text>
+              <rect x="200" y="279" width="195" height="22" rx="4" fill="#e3b98f" stroke="#8f7d69"/>
+              <text x="212" y="294" font-family="sans-serif" font-size="10.5" fill="#211a16">Rare storms &amp; new materials</text>
+              <text x="20" y="324" font-family="ui-monospace, monospace" font-size="10" fill="#54493f">Bigger models alone cannot remove any of these six physical or operational ceilings</text>
+            </svg>
+          </div>
+          <div class="stack-col">
+            <div class="cards-2x2">
+              <div class="box"><p class="box-label">1. Missing Information</p><p>If a sensor never measured a fact, a bigger model can only guess.</p></div>
+              <div class="box"><p class="box-label">2. Slow Data Movement</p><p>Chips sit idle waiting on slow memory wires until data layout changes.</p></div>
+              <div class="box"><p class="box-label">3. Delayed Feedback</p><p>Late readings cause robots to jam, grids to trip, and video to drift.</p></div>
+              <div class="box"><p class="box-label">4. Hard Bounds</p><p>256-kilobyte memory caps, force limits, and safety rules must be enforced directly.</p></div>
+            </div>
+            <div class="cards-2x2">
+              <div class="box accent"><p class="box-label">5. Wrong Score Targets</p><p>Optimizing a cheap proxy score teaches the system to game the test.</p></div>
+              <div class="box"><p class="box-label">6. Too Few Real Examples</p><p>Models fail on rare cases unless physics rules or real lab loops fill the gap.</p></div>
+            </div>
+          </div>
         </div>
       </div>
-      <div class="notes"><strong>Speaker Notes:</strong> These 6 counts come directly from all 97 tracked trends in verified trend records. Naming the exact limit prevents teams from buying bigger models for memory or safety problems.</div>
-      <div class="slide-foot"><span>The 6 Fundamental Limits · Verified Atlas Counts</span><span>Slide 11 / 14</span></div>
+      <div class="notes"><strong>Speaker Notes:</strong> Naming the exact bottleneck stops teams from buying a larger model when their real problem is memory speed or missing safety checks. ---</div>
+      <div class="slide-foot"><span>Six Real-World Bottlenecks</span><span>Slide 11 / 14</span></div>
     </section>
 
     <!-- SLIDE 12 -->
     <section class="slide" data-slide="12">
-      <div>
+      <div class="slide-body">
         <div class="slide-head">
-          <p class="kicker">2027–2030 Horizon</p>
+          <p class="kicker">2027–2030 Outlook</p>
           <span class="slide-num">Slide 12 of 14</span>
         </div>
-        <h2>2027–2030: Chat Wrappers Race to Zero While Closed Loops Compound</h2>
-        <div class="diagram-frame" style="margin-top:6px;">
-          <img src="assets/diagrams/diag_startup_09_horizon_2027_2030.svg" alt="2026 to 2030 Horizon Curve: What Commoditizes vs What Compounds" />
-          <div class="diagram-cap">Never build a company on thin prompt wrappers or open-loop generators; anchor every product wedge in closed-loop verification, memory fabrics, or physical bounds.</div>
+        <h2>By 2030, Base Models Converge While Physical Test Records and Safety Locks <em>Double Value</em></h2>
+        <p class="lede">Teams selling unguarded chat or video layers face falling margins, while closed-loop systems gain pricing power every cycle.</p>
+        <div class="cols-visual-wide">
+          <div class="stack-col">
+            <div class="box">
+              <p class="box-label">
+                <svg class="ico" viewBox="0 0 24 24" fill="none" stroke="#3a2e26" stroke-width="1.8"><path d="M4 7l6 6 4-4 6 8" stroke="#9b4019"/></svg>
+                
+                <svg class="ico" viewBox="0 0 24 24" fill="none" stroke="#3a2e26" stroke-width="1.8"><path d="M4 7l6 6 4-4 6 8" stroke="#9b4019"/></svg>
+                Drops Toward Zero Profit
+              </p>
+              <ul>
+                <li><strong>Plain text &amp; code services:</strong> Base models converge in quality and price.</li>
+                <li><strong>Text-only safety rules:</strong> Prompt-only rules fail under adversarial inputs and audits.</li>
+                <li><strong>Unverified material guesses:</strong> Recipes without lab checks mostly fail to form.</li>
+                <li><strong>Flat 2D video predictors:</strong> Drift off target within seconds and fail safety sign-off.</li>
+                <li><strong>Uncached model add-ons:</strong> Waste 3x–6x on memory traffic.</li>
+              </ul>
+            </div>
+            <div class="box accent">
+              <p class="box-label">
+                <svg class="ico" viewBox="0 0 24 24" fill="none" stroke="#3a2e26" stroke-width="1.8"><path d="M4 17l6-6 4 4 6-8" stroke="#9b4019"/></svg>
+                
+                <svg class="ico" viewBox="0 0 24 24" fill="none" stroke="#3a2e26" stroke-width="1.8"><path d="M4 17l6-6 4 4 6-8" stroke="#9b4019"/></svg>
+                Compounds Into Lasting Advantage
+              </p>
+              <ul>
+                <li><strong>Strict pass/fail test factories:</strong> Rule checkers gating every release.</li>
+                <li><strong>Pass + fail physical logs:</strong> Lab and robot records doubling hit rates.</li>
+                <li><strong>Memory-first serving systems:</strong> Shared memory trees &amp; split routers.</li>
+                <li><strong>Soft-touch 3D robot controls:</strong> Under 200 ms loops with zero-jam assembly.</li>
+                <li><strong>Audited compliance logs:</strong> Single-run ledgers required by regulators.</li>
+              </ul>
+            </div>
+          </div>
+          <div class="diagram-frame light" style="justify-content:center;">
+            <div class="plate-head">
+              <p class="plate-label">Profit Margin Path (2026–2030)</p>
+            </div>
+            <svg class="inline-graphic" viewBox="0 0 540 330" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Chart showing thin add-on margins falling while closed-loop systems compound">
+              <rect x="4" y="4" width="532" height="322" rx="8" fill="#fbf8f2" stroke="#dccfba"/>
+              <text x="24" y="32" font-family="Georgia, serif" font-size="13.5" font-weight="700" fill="#211a16">2026–2030 Value Split</text>
+              <!-- Axes -->
+              <line x1="56" y1="270" x2="500" y2="270" stroke="#3a2e26" stroke-width="1.8"/>
+              <line x1="56" y1="58" x2="56" y2="270" stroke="#3a2e26" stroke-width="1.8"/>
+              <!-- Gridlines -->
+              <line x1="56" y1="110" x2="500" y2="110" stroke="#ece4d5" stroke-width="1"/>
+              <line x1="56" y1="165" x2="500" y2="165" stroke="#ece4d5" stroke-width="1"/>
+              <line x1="56" y1="220" x2="500" y2="220" stroke="#ece4d5" stroke-width="1"/>
+              <!-- Years -->
+              <text x="72" y="290" font-family="ui-monospace, monospace" font-size="11" fill="#54493f">2026</text>
+              <text x="176" y="290" font-family="ui-monospace, monospace" font-size="11" fill="#54493f">2027</text>
+              <text x="280" y="290" font-family="ui-monospace, monospace" font-size="11" fill="#54493f">2028</text>
+              <text x="384" y="290" font-family="ui-monospace, monospace" font-size="11" fill="#54493f">2029</text>
+              <text x="476" y="290" font-family="ui-monospace, monospace" font-size="11" fill="#54493f">2030</text>
+              <text x="16" y="165" font-family="ui-monospace, monospace" font-size="10" fill="#54493f" transform="rotate(-90 16 165)">PRICING POWER</text>
+              <!-- Rising curve: Compounding Systems -->
+              <path d="M74 205 C 170 180, 290 130, 488 74" fill="none" stroke="#9b4019" stroke-width="4" stroke-linecap="round"/>
+              <circle cx="488" cy="74" r="5" fill="#9b4019"/>
+              <text x="260" y="88" font-family="sans-serif" font-size="12" font-weight="700" fill="#9b4019">Closed-Loop Tested Systems</text>
+              <text x="260" y="104" font-family="sans-serif" font-size="10.5" fill="#54493f">Private failure logs + safety locks compound</text>
+              <!-- Falling curve: Thin Add-ons -->
+              <path d="M74 135 C 180 175, 310 232, 488 256" fill="none" stroke="#8f7d69" stroke-width="3.5" stroke-dasharray="7 5" stroke-linecap="round"/>
+              <circle cx="488" cy="256" r="4.5" fill="#8f7d69"/>
+              <text x="225" y="242" font-family="sans-serif" font-size="11.5" font-weight="700" fill="#54493f">Thin Add-On Tools (Easy to Copy)</text>
+            </svg>
+          </div>
         </div>
       </div>
-      <div class="notes"><strong>Speaker Notes:</strong> Use this slide for portfolio construction and build-vs-buy decisions: base model weights converge while closed-loop physical, lab, and verification moats compound.</div>
-      <div class="slide-foot"><span>3–5 Year Horizon (2027–2030)</span><span>Slide 12 / 14</span></div>
+      <div class="notes"><strong>Speaker Notes:</strong> Use this slide for investment and build-vs-buy choices: never build a company on the top list; anchor every product in the bottom list. ---</div>
+      <div class="slide-foot"><span>3–5 Year Outlook (2027–2030)</span><span>Slide 12 / 14</span></div>
     </section>
 
     <!-- SLIDE 13 -->
     <section class="slide" data-slide="13">
-      <div>
+      <div class="slide-body">
         <div class="slide-head">
-          <p class="kicker">Our Unique Value Proposition</p>
+          <p class="kicker">Research Methodology</p>
           <span class="slide-num">Slide 13 of 14</span>
         </div>
-        <h2>Testing Every Claim Locally Before Building Protects Capital</h2>
-        <div class="diagram-frame" style="margin-top:6px;">
-          <img src="assets/diagrams/diag_startup_10_uvp_operating_loop.svg" alt="Five-Step Build Loop: From Primary Research to Defensible Products" />
-        </div>
-        <div class="cols-3" style="margin-top:10px;">
-          <div class="box">
-            <p class="box-label">1. Three-Lens Triangulation</p>
-            <p>Separates <strong>University</strong> math, <strong>Research Lab</strong> recipes, and <strong>Industry</strong> outages before diagnosing the gap.</p>
+        <h2>Separating Theory, Lab Recipes, and Operations Exposes Hype Through <em>Explicit Disproof Tests</em></h2>
+        <p class="lede">Every market claim pins its primary source, measures gains against an unguarded baseline, and names the exact test that would prove it wrong.</p>
+        <div class="cols-2">
+          <div class="stack-col">
+            <div class="box">
+              <p class="box-label">
+                <svg class="ico" viewBox="0 0 24 24" fill="none" stroke="#3a2e26" stroke-width="1.8"><circle cx="12" cy="12" r="9"/><path d="M8 12h8M12 8v8" stroke="#9b4019"/></svg>
+                
+                
+                <svg class="ico" viewBox="0 0 24 24" fill="none" stroke="#3a2e26" stroke-width="1.8"><circle cx="12" cy="12" r="9"/><path d="M8 12h8M12 8v8" stroke="#9b4019"/></svg>
+                
+                1. Three Checks Expose Where Prototypes Break in Production
+              </p>
+              <p>Every market separates <strong>University Theory</strong> (hard limits), <strong>Research Lab Recipes</strong> (what scales), and <strong>Real-World Operations</strong> (cost, delays, outages).</p>
+            </div>
+            <div class="box accent">
+              <p class="box-label">
+                <svg class="ico" viewBox="0 0 24 24" fill="none" stroke="#3a2e26" stroke-width="1.8"><path d="M9 12l2 2 4-4" stroke="#9b4019"/><rect x="4" y="4" width="16" height="16" rx="3"/></svg>
+                
+                
+                <svg class="ico" viewBox="0 0 24 24" fill="none" stroke="#3a2e26" stroke-width="1.8"><path d="M9 12l2 2 4-4" stroke="#9b4019"/><rect x="4" y="4" width="16" height="16" rx="3"/></svg>
+                
+                2. Pinned Sources &amp; Disproof Tests Prevent Unchecked Claims
+              </p>
+              <p>Every claim pins its exact primary source and names a concrete condition that would prove it wrong.</p>
+            </div>
+            <div class="box">
+              <p class="box-label">
+                <svg class="ico" viewBox="0 0 24 24" fill="none" stroke="#3a2e26" stroke-width="1.8"><path d="M5 12h14M13 6l6 6-6 6" stroke="#9b4019"/></svg>
+                
+                
+                <svg class="ico" viewBox="0 0 24 24" fill="none" stroke="#3a2e26" stroke-width="1.8"><path d="M5 12h14M13 6l6 6-6 6" stroke="#9b4019"/></svg>
+                
+                3. Unguarded Baselines Separate Real Gains From Marketing
+              </p>
+              <p>Every engineering claim is measured against a standard unguarded baseline so buyers can separate real gains from marketing.</p>
+            </div>
           </div>
-          <div class="box accent">
-            <p class="box-label">2. Pinned &amp; Falsifiable</p>
-            <p>Every claim pins its local source hash and states a concrete <strong>disproof test</strong>—held for human sign-off.</p>
-          </div>
-          <div class="box">
-            <p class="box-label">3. Reproducible Local Tests</p>
-            <p>20 benchmarked bets (19 PROCEED, 1 WATCH) let buyers verify every mechanism locally in seconds.</p>
+          <div class="diagram-frame light" style="justify-content:center;">
+            <div class="plate-head">
+              <p class="plate-label">Evidence &amp; Verification Loop</p>
+            </div>
+            <svg class="inline-graphic" viewBox="0 0 540 315" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Three-lens evidence and verification loop diagram">
+              <rect x="4" y="4" width="532" height="307" rx="8" fill="#fbf8f2" stroke="#dccfba"/>
+              <!-- 3 Inputs -->
+              <rect x="22" y="24" width="150" height="58" rx="6" fill="#ece4d5" stroke="#8f7d69"/>
+              <text x="97" y="48" text-anchor="middle" font-family="sans-serif" font-size="11.5" font-weight="700" fill="#211a16">University Theory</text>
+              <text x="97" y="66" text-anchor="middle" font-family="sans-serif" font-size="10" fill="#54493f">Hard math &amp; safety bounds</text>
+
+              <rect x="195" y="24" width="150" height="58" rx="6" fill="#ece4d5" stroke="#8f7d69"/>
+              <text x="270" y="48" text-anchor="middle" font-family="sans-serif" font-size="11.5" font-weight="700" fill="#211a16">Research Labs</text>
+              <text x="270" y="66" text-anchor="middle" font-family="sans-serif" font-size="10" fill="#54493f">What works in prototypes</text>
+
+              <rect x="368" y="24" width="150" height="58" rx="6" fill="#ece4d5" stroke="#8f7d69"/>
+              <text x="443" y="48" text-anchor="middle" font-family="sans-serif" font-size="11.5" font-weight="700" fill="#211a16">Real Operations</text>
+              <text x="443" y="66" text-anchor="middle" font-family="sans-serif" font-size="10" fill="#54493f">Cost, outages &amp; delays</text>
+
+              <!-- Arrows down -->
+              <path d="M97 82 L270 124 M270 82 L270 124 M443 82 L270 124" stroke="#8f7d69" stroke-width="1.8"/>
+
+              <!-- Middle box -->
+              <rect x="95" y="124" width="350" height="62" rx="7" fill="#f5e9dc" stroke="#9b4019" stroke-width="1.6"/>
+              <text x="270" y="150" text-anchor="middle" font-family="Georgia, serif" font-size="13" font-weight="700" fill="#9b4019">Gap Check + Disproof Test</text>
+              <text x="270" y="170" text-anchor="middle" font-family="sans-serif" font-size="11" fill="#211a16">Where lab claims break against real-world limits</text>
+
+              <!-- Arrow down -->
+              <path d="M270 186 L270 218" stroke="#9b4019" stroke-width="2.2"/>
+              <path d="M264 212 L270 220 L276 212" fill="none" stroke="#9b4019" stroke-width="2.2"/>
+
+              <!-- Bottom box -->
+              <rect x="75" y="220" width="390" height="68" rx="7" fill="#3a2e26"/>
+              <text x="270" y="246" text-anchor="middle" font-family="Georgia, serif" font-size="13" font-weight="700" fill="#fbf8f2">Executive Brief + Falsifiable Criteria</text>
+              <text x="270" y="268" text-anchor="middle" font-family="ui-monospace, monospace" font-size="10.5" fill="#e3b98f">Three-Lens Analysis · Primary Sources · Clear Disproof Tests</text>
+            </svg>
           </div>
         </div>
       </div>
-      <div class="notes"><strong>Speaker Notes:</strong> Emphasize that this entire deck and its companion whitepaper are generated from the same audited local evidence graph.</div>
-      <div class="slide-foot"><span>Evidence-First Operating Loop</span><span>Slide 13 / 14</span></div>
+      <div class="notes"><strong>Speaker Notes:</strong> Emphasize that this entire deck and its companion whitepaper come from the same source-pinned research framework. ---</div>
+      <div class="slide-foot"><span>Three-Lens Evidence Loop</span><span>Slide 13 / 14</span></div>
     </section>
 
     <!-- SLIDE 14 -->
     <section class="slide" data-slide="14">
-      <div>
+      <div class="slide-body">
         <div class="slide-head">
-          <p class="kicker">Next Steps · Practical Checklist</p>
+          <p class="kicker">Next Steps</p>
           <span class="slide-num">Slide 14 of 14</span>
         </div>
-        <h2>Four Questions Before You Build, Buy, or Invest</h2>
-        <div class="diagram-frame" style="margin-top:6px;">
-          <img src="assets/diagrams/diag_plain_06_investor_checklist.svg" alt="Four-step visual diligence checklist for investors, leaders, and founders" />
-        </div>
-        <div class="cols-3" style="margin-top:10px;">
+        <h2>Check Every Pitch and Deployment Against Real Bottlenecks, Hard Fences, and <em>Disproof Tests</em></h2>
+        <p class="lede">Before funding or scaling any automated system, verify which physical limit it removes and demand pass-or-fail baseline numbers.</p>
+        <div class="cols-3">
           <div class="box accent">
-            <p class="box-label">For Investors &amp; Boards</p>
-            <p>Inspect all 30 companies and 19 verified patent filings in the <a href="startup-patent-explorer.html" style="color:var(--rust);font-weight:700;">Startups &amp; Patents Explorer</a>.</p>
+            <p class="box-label">
+              <svg class="ico" viewBox="0 0 24 24" fill="none" stroke="#3a2e26" stroke-width="1.8"><path d="M12 2v20M17 6H9.5a3.5 3.5 0 000 7h5a3.5 3.5 0 010 7H7" stroke="#9b4019"/></svg>
+              
+              
+              <svg class="ico" viewBox="0 0 24 24" fill="none" stroke="#3a2e26" stroke-width="1.8"><path d="M12 2v20M17 6H9.5a3.5 3.5 0 000 7h5a3.5 3.5 0 010 7H7" stroke="#9b4019"/></svg>
+              
+              Investors: Demand Failure Logs &amp; Disproof Tests
+              </p>
+            <p>Check every startup pitch against the 6 bottlenecks and 4 protection layers. Ask for their disproof test and private failure-log loop before investing.</p>
           </div>
           <div class="box">
-            <p class="box-label">For Company Leaders</p>
-            <p>Require locked tests, hard safety limits, and local benchmarks before scaling automated software or hardware.</p>
+            <p class="box-label">
+              <svg class="ico" viewBox="0 0 24 24" fill="none" stroke="#3a2e26" stroke-width="1.8"><rect x="3" y="4" width="18" height="14" rx="2"/><path d="M8 20h8M12 18v2" stroke="#9b4019"/></svg>
+              
+              
+              <svg class="ico" viewBox="0 0 24 24" fill="none" stroke="#3a2e26" stroke-width="1.8"><rect x="3" y="4" width="18" height="14" rx="2"/><path d="M8 20h8M12 18v2" stroke="#9b4019"/></svg>
+              
+              Tech Leaders: Enforce Tool Locks Before Scaling
+              </p>
+            <p>Put hard permission locks, shared-memory routing, and automatic rule checks in place before scaling automated software spending.</p>
           </div>
           <div class="box">
-            <p class="box-label">Share Offline</p>
-            <p>Download the <a href="downloads/startup-landscape-2026-2030-deck.pptx" download style="color:var(--rust);font-weight:700;">Editable Slides</a>, <a href="downloads/startup-landscape-2026-2030-handout.pdf" download style="color:var(--rust);font-weight:700;">2-Page Handout</a>, or <a href="startup-landscape-whitepaper.html" style="color:var(--rust);font-weight:700;">Full Whitepaper</a>.</p>
+            <p class="box-label">
+              <svg class="ico" viewBox="0 0 24 24" fill="none" stroke="#3a2e26" stroke-width="1.8"><path d="M14 4l6 6-10 10H4v-6L14 4z" stroke="#9b4019"/></svg>
+              
+              
+              <svg class="ico" viewBox="0 0 24 24" fill="none" stroke="#3a2e26" stroke-width="1.8"><path d="M14 4l6 6-10 10H4v-6L14 4z" stroke="#9b4019"/></svg>
+              
+              Founders: Anchor Products in Physical Proof
+              </p>
+            <p>Read the <a href="startup-landscape-whitepaper.html" style="color:var(--rust);font-weight:700;">Full Whitepaper</a> and explore the <a href="opportunities-radar.html" style="color:var(--rust);font-weight:700;">2027–2031 Opportunity Radar</a>.</p>
           </div>
+        </div>
+        <div class="diagram-frame light" style="margin-top:8px;">
+          <svg class="inline-graphic" viewBox="0 0 1120 140" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Three-step due diligence checklist">
+            <rect x="4" y="4" width="1112" height="132" rx="8" fill="#fbf8f2" stroke="#dccfba"/>
+            <text x="24" y="30" font-family="Georgia, serif" font-size="13.5" font-weight="700" fill="#211a16">3-Step Pre-Decision Checklist</text>
+            <!-- Step 1 -->
+            <rect x="24" y="44" width="330" height="76" rx="6" fill="#ece4d5" stroke="#8f7d69"/>
+            <circle cx="48" cy="68" r="12" fill="#3a2e26"/><text x="48" y="72" text-anchor="middle" font-family="ui-monospace, monospace" font-size="11" font-weight="700" fill="#fbf8f2">1</text>
+            <text x="70" y="72" font-family="sans-serif" font-size="12" font-weight="700" fill="#211a16">Name the Real-World Limit</text>
+            <text x="40" y="98" font-family="sans-serif" font-size="11" fill="#54493f">Memory, delay, missing data, or safety bound?</text>
+            <path d="M362 82 L386 82" stroke="#9b4019" stroke-width="2.2"/>
+            <!-- Step 2 -->
+            <rect x="392" y="44" width="330" height="76" rx="6" fill="#f5e9dc" stroke="#9b4019"/>
+            <circle cx="416" cy="68" r="12" fill="#9b4019"/><text x="416" y="72" text-anchor="middle" font-family="ui-monospace, monospace" font-size="11" font-weight="700" fill="#fbf8f2">2</text>
+            <text x="438" y="72" font-family="sans-serif" font-size="12" font-weight="700" fill="#211a16">Verify the Protection Layer</text>
+            <text x="408" y="98" font-family="sans-serif" font-size="11" fill="#54493f">Hardware fit, safety fence, failure log, or audit log?</text>
+            <path d="M730 82 L754 82" stroke="#9b4019" stroke-width="2.2"/>
+            <!-- Step 3 -->
+            <rect x="760" y="44" width="336" height="76" rx="6" fill="#3a2e26"/>
+            <circle cx="784" cy="68" r="12" fill="#e3b98f"/><text x="784" y="72" text-anchor="middle" font-family="ui-monospace, monospace" font-size="11" font-weight="700" fill="#211a16">3</text>
+            <text x="806" y="72" font-family="sans-serif" font-size="12" font-weight="700" fill="#fbf8f2">Run the Disproof Test</text>
+            <text x="776" y="98" font-family="sans-serif" font-size="11" fill="#e3b98f">Check real pass/fail numbers before scaling.</text>
+          </svg>
         </div>
       </div>
-      <div class="notes"><strong>Speaker Notes:</strong> Invite attendees to open the interactive Startups &amp; Patents Explorer, download the 2-page handout, or run the local verification experiments themselves.</div>
-      <div class="slide-foot"><span>Working draft · All numbers verified locally</span><span>Slide 14 / 14</span></div>
+      <div class="notes"><strong>Speaker Notes:</strong> Invite attendees to open the companion whitepaper for full analysis or click Print / Save PDF to export the 14 slides.</div>
+      <div class="slide-foot"><span>Frontier Signal Atlas · Executive Briefing</span><span>Slide 14 / 14</span></div>
     </section>
   </main>
 

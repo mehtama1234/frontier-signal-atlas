@@ -54,7 +54,7 @@ def _visual_svg(
     <p style="font-size:0.86rem;line-height:1.5;margin:0.5rem 0 0;">Throw bigger models at vague symptoms, trust soft proxy scores, and discover silent failures in live production.</p>
   </div>
   <div style="background:#112322;border:1px solid rgba(45,212,191,0.45);border-radius:10px;padding:1rem;color:#f8fafc;">
-    <div style="font-size:0.72rem;text-transform:uppercase;color:#5eead4;font-weight:700;">AFTER · FIRST-PRINCIPLES WALL MAP</div>
+    <div style="font-size:0.72rem;text-transform:uppercase;color:#d6c3ae;font-weight:700;">AFTER · FIRST-PRINCIPLES WALL MAP</div>
     <p style="font-size:0.86rem;line-height:1.5;margin:0.5rem 0 0;">Name the binding wall, pair with a hard verifier / byte cut / safety fence, and test every claim against an explicit disproof rule.</p>
   </div>
 </div>"""
@@ -102,12 +102,21 @@ def build_whitepaper_detail(
     labs: list[dict[str, Any]],
     shell_fn: Callable[..., str],
 ) -> str:
+    from editorial_headers import get_wp_sections
+
+    sec = get_wp_sections(wp.get("pillar_slug", "master-six-walls"))
+
+    def sec_hdr(key: str) -> str:
+        h, sub = sec[key]
+        return f"""<h2 style="margin-top:2rem;margin-bottom:0.25rem;">{esc(h)}</h2>
+<p style="margin:0 0 0.85rem;color:var(--muted);font-size:0.95rem;">{esc(sub)}</p>"""
+
     hero = f"""<p class="eyebrow">Whitepaper · {esc(wp['fundamental_limit'].replace('_', ' ').title())}</p>
 <h1>{esc(wp['title'])}</h1>
 <p class="lede">{esc(wp['subtitle'])}</p>
-<div style="display:flex;flex-wrap:wrap;gap:0.6rem;margin-top:0.8rem;font-family:-apple-system,BlinkMacSystemFont,Segoe UI,sans-serif;">
-  <a class="pill" style="background:#a64b2a;color:#fffdf9;border-color:#d6987a;font-weight:700;" href="../pdf/whitepapers/{esc(wp['slug'])}.pdf" target="_blank" rel="noopener">Download PDF</a>
-  <button class="btn" style="background:transparent;color:#faf6f0;border:1px solid rgba(250,246,240,0.45);" onclick="window.print()">Print Page</button>
+<div style="display:flex;flex-wrap:wrap;gap:0.6rem;margin-top:0.8rem;font-family:var(--font-ui,Inter,system-ui,sans-serif);">
+  <a class="pill" style="background:#9b4019;color:#fbf8f2;border-color:#9b4019;font-weight:700;" href="../pdf/whitepapers/{esc(wp['slug'])}.pdf" target="_blank" rel="noopener">Download PDF</a>
+  <button class="pill" style="background:#fbf8f2;color:#211a16;border:1px solid #dccfba;cursor:pointer;" onclick="window.print()">Print Page</button>
   <a class="pill" href="../whitepapers.html">&larr; All Whitepapers</a>
   <a class="pill" href="../decks.html">Slide Decks &rarr;</a>
 </div>"""
@@ -140,7 +149,7 @@ def build_whitepaper_detail(
             f"<tr><td><code>{esc(k)}</code></td><td><strong>{esc(v)}</strong></td></tr>"
             for k, v in (lab.get("metrics") or {}).items()
         )
-        lab_html = f"""<h2>5. Verification Test</h2>
+        lab_html = f"""{sec_hdr('verification')}
 <div class="panel">
   <p><strong>Takeaway:</strong> {esc(lab.get('takeaway', ''))}</p>
   <div class="table-wrap"><table><thead><tr><th>Metric</th><th>Result</th></tr></thead><tbody>{m_rows}</tbody></table></div>
@@ -158,7 +167,7 @@ def build_whitepaper_detail(
 </tr>"""
             for t in wp["trends"]
         )
-        trends_html = f"""<h2>6. Research vs. Real-World Deployment</h2>
+        trends_html = f"""{sec_hdr('reality')}
 <div class="table-wrap"><table>
   <thead><tr><th>Topic</th><th>Academia</th><th>Industrial Lab</th><th>Real-World Deployment</th><th>Open Gap</th></tr></thead>
   <tbody>{t_rows}</tbody>
@@ -171,7 +180,7 @@ def build_whitepaper_detail(
 </tr>"""
             for p in wp["pillar_summaries"]
         )
-        trends_html = f"""<h2>5. Topics Covered</h2>
+        trends_html = f"""{sec_hdr('reality')}
 <div class="table-wrap"><table>
   <thead><tr><th>Whitepaper</th><th>Core Bottleneck</th></tr></thead>
   <tbody>{p_rows}</tbody>
@@ -183,26 +192,27 @@ def build_whitepaper_detail(
     )
 
     wl = wp["why_ladder"]
-    body = f"""<h2>1. The Core Idea</h2>
+    body = f"""{sec_hdr('core')}
 <div class="panel">
   <p style="margin-top:0;"><strong>The Question:</strong> {esc(wp['question_and_purpose'])}</p>
   <p style="margin-bottom:0;">{esc(wp['plain_language_brief'])}</p>
 </div>
 
-<h2>2. How It Works</h2>
+{sec_hdr('visual')}
 {plates}
 
-<h2>3. The Problem, Why It Is Hard, and What Works</h2>
+{sec_hdr('diagnosis')}
 <div class="grid">
   <div class="card"><div class="eyebrow">Why It Is a Problem</div><p>{esc(wp['why_it_is_a_problem'])}</p></div>
   <div class="card"><div class="eyebrow">Why It Is Hard</div><p>{esc(wp['why_it_is_challenging'])}</p></div>
   <div class="card"><div class="eyebrow">What Works Today</div><p>{esc(wp['why_sota_works'])}</p></div>
 </div>
 
-<h2>4. Five Whys</h2>
+{sec_hdr('whys')}
 {five_whys_html}
 
-<div class="grid" style="margin-top:1.2rem;">
+{sec_hdr('boundary')}
+<div class="grid" style="margin-top:0.8rem;">
   <div class="card">
     <div class="eyebrow">Where This Rule Stops</div>
     <p><strong>Physical Reality:</strong> {esc(wl['simple_picture'])}</p>
@@ -217,7 +227,7 @@ def build_whitepaper_detail(
 
     fut = wp.get("future_3_to_5_years") or {}
     future_html = (
-        f"""<h2>Next 3–5 Years</h2>
+        f"""{sec_hdr('outlook')}
 <div class="grid">
   <div class="card"><div class="eyebrow">Year 1</div><p>{esc(fut.get('year_1', ''))}</p></div>
   <div class="card"><div class="eyebrow">By Year 3</div><p>{esc(fut.get('year_3', ''))}</p></div>
@@ -230,11 +240,11 @@ def build_whitepaper_detail(
 
     comm = wp.get("commercial_opportunities") or {}
     commercial_html = (
-        f"""<h2>Commercial Opportunities</h2>
+        f"""{sec_hdr('commercial')}
 <div class="grid">
   <div class="card"><div class="eyebrow">Who Pays</div><p>{esc(comm.get('who_pays', ''))}</p></div>
   <div class="card"><div class="eyebrow">Budget Pain</div><p>{esc(comm.get('budget_pain', ''))}</p></div>
-  <div class="card" style="border-left:4px solid var(--teal);"><div class="eyebrow">Product Wedge</div><p>{esc(comm.get('defensible_wedge', ''))}</p></div>
+  <div class="card" style="border-left:4px solid #9e4222;"><div class="eyebrow">Product Wedge</div><p>{esc(comm.get('defensible_wedge', ''))}</p></div>
   <div class="card"><div class="eyebrow">Business Model</div><p><strong>Trap:</strong> {esc(comm.get('build_vs_buy_trap', ''))}</p><p style="margin-bottom:0;"><strong>Model:</strong> {esc(comm.get('business_model', ''))}</p></div>
 </div>"""
         if comm
@@ -247,14 +257,14 @@ def build_whitepaper_detail(
 {commercial_html}
 {lab_html}
 {trends_html}
-{f'''<h2>7. Next 3–5 Years (2026–2031)</h2>
+{f'''{sec_hdr('outlook')}
 <div class="grid">
   <div class="card"><div class="eyebrow">What Changes First (2027–2028)</div><p>{esc(wp["outlook_3_to_5_years"]["what_changes_2027_2028"])}</p></div>
   <div class="card"><div class="eyebrow">Next Bottleneck (2028–2030)</div><p>{esc(wp["outlook_3_to_5_years"]["next_bottleneck_2028_2030"])}</p></div>
   <div class="card"><div class="eyebrow">What Stays Hard Through 2031</div><p>{esc(wp["outlook_3_to_5_years"]["what_stays_hard_through_2031"])}</p></div>
   <div class="card"><div class="eyebrow">Everyday 2031 Picture</div><p>{esc(wp["outlook_3_to_5_years"]["horizon_2031_picture"])}</p></div>
 </div>''' if wp.get("outlook_3_to_5_years") else ''}
-{f'''<h2>8. Commercial Opportunities</h2>
+{f'''{sec_hdr('commercial')}
 <div class="grid">
   <div class="card"><div class="eyebrow">Who Buys</div><p>{esc(wp["commercial_opportunities"]["who_buys"])}</p></div>
   <div class="card"><div class="eyebrow">Winning Product Categories</div><p>{esc(wp["commercial_opportunities"]["winning_products"])}</p></div>

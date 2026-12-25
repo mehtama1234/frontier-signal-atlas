@@ -1,14 +1,14 @@
-# Frontier Signal Atlas — Whitepaper Index
+# Frontier Topic Whitepapers
 
 > **Review Gate:** `claims_allowed: false` | `review_status: draft_awaiting_meaning_review`
 > **Coverage:** 1 Executive Big-Picture Whitepaper + 20 Frontier Topic Whitepapers (97 subtopics, 44 repos, 582 Why-Ladder briefs, 378 Zero-GPU labs).
 > **Source Pin (`frontier-landscape.json`):** `fc28aebe61e1019b8262d5c7411a3bad8bd84677d87404e3a625f6736eb3c413`
 
-## Executive Whitepaper
+## Start Here: The Big Picture
 
 - [00-big-picture-frontier-ai-whitepaper.md](./00-big-picture-frontier-ai-whitepaper.md) — Direct plain-language map of all 44 repositories, 582 Why-Ladder MML briefs, 378 Zero-GPU labs, 20 topics, 97 subtopics, 6 fundamental limits, and 3-Lens Gap Diagnosis (`claims_allowed: false`).
 
-## 20 Frontier Topic Whitepapers
+## Topic Deep-Dive Whitepapers
 
 | # | Topic Title | Subtopics | Binding Limits | File |
 | ---: | --- | ---: | --- | --- |
@@ -33,7 +33,7 @@
 | 19 | Distributed Consensus, Parallel Silicon & Production AI Assurance | 4 | `feedback_or_delay`, `information`, `waiting_or_movement` | [distributed_consensus_parallel_silicon_and_production_ai.md](./distributed_consensus_parallel_silicon_and_production_ai.md) |
 | 20 | Multimodal Grounding, Fusion & New-Sense Intelligence | 7 | `feedback_or_delay`, `incentive_or_proxy_gap`, `information`, `waiting_or_movement` | [multimodal_grounding_fusion_and_new_senses.md](./multimodal_grounding_fusion_and_new_senses.md) |
 
-## Companion Conference Deck
+## Companion Slide Decks
 
 - [Conference Keynote Deck](../decks/00-big-picture-keynote-deck.md) | [Decks Index](../decks/INDEX.md)
 

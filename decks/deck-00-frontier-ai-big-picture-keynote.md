@@ -1,20 +1,20 @@
-# The Big Picture of Frontier AI (2026): Six Limits, Twenty Themes, Five Platform Plans
+# Where Modern AI Breaks — And What Actually Fixes It
 
-> A conference talk in plain language, with drawings and checked evidence.
+> Six physical and logical bottlenecks explain almost every failure in live AI systems, from stalled chips to unsafe tools and broken robots.
 >
 > This talk maps the basic limits that hold back modern AI systems. It is for researchers, engineers and leaders, with or without a technical background. You will learn the six limits, how to spot which one holds a system back, and how to test a claimed fix.
 
 ---
-## 1. The Big Picture of Frontier AI (2026)
-*Conference talk · Map of the field*
+## 1. Where Modern AI Breaks — And What Actually Fixes It
+*Keynote Overview*
 
 **Six basic limits, twenty themes and five platform plans.**
 
-- The topic map lists 94 trends (Measured). Each trend is checked from three sides: universities, research labs and companies.
+- The topic map lists tracked research across the field. Each trend is checked from three sides: universities, research labs and companies.
 - The talk draws on 6 first-principles courses with 67 study notes, called packets (Measured, counted on 2026-12-24).
 - It also uses 16 pinned paper findings (Measured).
 - The repo holds 8 small labs that run on an ordinary laptop (Measured). All 8 labs passed, and so did 20 stress tests (Simulated). None of them needs a graphics chip.
-- Every draft keeps the status `claims_allowed = false`. It stays that way until a person reads it and marks it Accept, Revise or Reject. This step is called Meaning Review.
+- Every draft keeps the status awaiting human sign-off. It stays that way until a person reads it and marks it Accept, Revise or Reject. This step is called human review.
 
 > **Speaker Notes:** Open by saying what the talk is for. Most problems in modern AI trace back to six concrete limits. Some limits are physical, and some come from how people set goals and scores. Every number on screen comes from a file in this repo. Each number carries a label that says how it was obtained.
 
@@ -117,7 +117,7 @@
 
 - The problem: trying many answers finds the blind spots of a flawed automatic grader.
 - Why it is hard: polite, confident wording can fool human raters and hide quiet errors.
-- What fixes it: exact pass-fail checks, tools that run only with fixed locked permissions, and human Meaning Review.
+- What fixes it: exact pass-fail checks, tools that run only with fixed locked permissions, and human review.
 - The basic rule: pushing harder on an imperfect score widens the gap between the score and real quality.
 
 > **Speaker Notes:** Cite lab01. At 64 tries, an exact pass-fail check gave 2.06x the true quality of a noisy grader (Simulated). Both setups get the same number of tries. Only the checker differs.
@@ -167,7 +167,7 @@
 
 **Turning the trends and courses into software that can be checked.**
 
-- AtlasOS: links every paper and trend to its source file by a SHA-256 hash. The hash is a short code that changes whenever the file changes. Claims wait for Meaning Review.
+- AtlasOS: links every paper and trend to its source file by a verified public source. The hash is a short code that changes whenever the file changes. Claims wait for human review.
 - FabricOS: cuts the time chips spend waiting for memory. It uses compact numbers with fewer digits, tight memory packing and serving users in groups.
 - AgentOS: runs coding and operations agents behind hard permission limits and automatic checkers. An agent is an AI program that takes actions, such as editing code.
 - World-Action OS and Autonomous Science OS: enforce limits on 3D contact forces and on physical symmetry laws.
@@ -182,7 +182,7 @@
 
 - Before: guess that a bigger model will help, hope soft scores hold, and find the failure in production.
 - After: name the limit that holds the system back. Add a hard checker, cut the data moved, or add a safety limit. Then run the test that could disprove the fix.
-- Before: slides and blog claims with no sources. After: a record of SHA-256 source hashes plus the Meaning Review step.
+- Before: slides and blog claims with no sources. After: a record of verified public sources plus the human review step.
 - Before: courses and papers kept apart. After: one atlas that links 6 courses (Measured, counted on 2026-12-24) to working designs.
 
 > **Speaker Notes:** This slide matches the before-and-after board `CnBeforeAfterBoard` in the interactive Next.js presenter. Next.js is a toolkit for building websites.
@@ -215,4 +215,4 @@
 
 ---
 
-*Draft under human review.*
+*Draft under human review (`review_status: draft_awaiting_meaning_review` · `claims_allowed: false`).*

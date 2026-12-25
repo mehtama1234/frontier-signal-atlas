@@ -1,10 +1,10 @@
 # Whitepapers
 
-Plain-English guides to where modern AI, chips, robotics, software, and science hit real limits, what works today, and where the next five years are headed.
+Plain-English guides to where modern AI, chips, robotics, software, and science hit real limits, what works today, and where the next five years are headed — generated directly from `content/canonical/*.md`.
 
 | Whitepaper | Core Bottleneck |
 |---|---|
-| [The Six Walls of Modern AI](wp-00-the-six-walls-of-modern-ai.md) | Information |
+| [Why Modern AI Systems Stall, Overspend, or Fail Quietly — And What Fixes Each Limit](wp-00-the-six-walls-of-modern-ai.md) | Information |
 | [Why Spending More Thinking Time Fails When the Scoreboard Can Be Gamed](wp-01-verifiable-reasoning-and-data-flywheels.md) | Incentive Or Proxy Gap |
 | [Why Moving Data Costs More Time Than Doing the Math on Modern Chips](wp-02-memory-bandwidth-serving-and-hardware-codesign.md) | Waiting Or Movement |
 | [Why Soft Grips and Short Lookahead Beat Rigid Planning in the Real World](wp-03-world-models-and-embodied-physical-control.md) | Feedback Or Delay |

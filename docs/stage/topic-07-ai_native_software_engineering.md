@@ -6,19 +6,19 @@ claims_allowed: false
 review_status: draft_awaiting_meaning_review
 ---
 
-# AI-Native Coding, Specs, Harnesses & Verification
-## Why fast code generation breaks without strict specs, harnesses, and automated checks
+# Fast Code Generation Stalls Until Harnesses, Authority Rules, and Proof Gates Replace Typing Speed
+## On-demand tool loading, ranked specs, low-noise review, private tests, and proof checkers remove real bottlenecks
 
 - Why generating code quickly shifts the bottleneck to review, tests, and ownership.
 - How clean tool harnesses, written specs, and strict types keep coding agents on track.
 - Why public coding scores mislead when private repositories carry hidden rules.
-- Where formal checks and regression suites turn cheap drafts into safe software.
+- Where mathematical proof checkers and private test suites turn cheap drafts into safe software.
 
 <!-- Speaker Notes: Welcome to Topic 7 on AI-native software engineering. Writing code is now cheap and fast, which exposes five real bottlenecks: bloated tool menus, conflicting documents, noisy reviewers, leaky public tests, and the shift toward machine-checked proofs. Every claim stays gated at claims_allowed: false until human review. -->
 
 ---
 
-# What Happens When Code Gets Cheap
+# Cheap Code Shifts the Shipping Bottleneck to Prompt Bloat, Stale Docs, and Review Queues
 
 - An AI coding assistant reads project files, runs commands, and edits software.
 - Every tool manual loaded upfront fills limited working prompt space on every single turn.
@@ -34,7 +34,7 @@ review_status: draft_awaiting_meaning_review
 
 ---
 
-# 1. Agent Harnesses, Tool Ergonomics & Progressive-Disclosure Skills
+# 1. On-Demand Skill Loading Cuts Per-Turn Prompt Bloat 6x From 22,800 to 3,780 Word Units
 
 - **Problem:** Loading 120 tool manuals upfront burns 22,800 word units on every single turn (`120 * 190 = 22,800`), slowing replies.
 - **What Changes:** Keep short 1-line triggers in default context and load full skill checklists (`SKILL.md`) only when a task matches.
@@ -49,7 +49,7 @@ review_status: draft_awaiting_meaning_review
 
 ---
 
-# 2. Context Engineering, Spec-Driven Dev & Authority Maps
+# 2. Three-Tier Authority Maps Rank Passing Tests Above Stale Guides to Stop 50/50 Rule Guesses
 
 - **Problem:** When 1 stale root guide (`AGENTS.md`) contradicts 2 newer architecture decisions, a coding assistant often obeys the stale rule.
 - **What Changes:** Add a 3-tier Authority Map ranking passing tests (1) and dated accepted decisions (2) above prose guides (3), plus 1-page specs.
@@ -64,7 +64,7 @@ review_status: draft_awaiting_meaning_review
 
 ---
 
-# 3. Agentic Code Review, Security Noise & The Understanding Bottleneck
+# 3. Replacing 85% False-Alarm Scanners With Locked Tests and Diff Walkthroughs Clears Review Queues
 
 - **Problem:** Doubling weekly code changes from 10 to 20 while running a scanner with 85 false alarms per 100 alerts clogs human review.
 - **What Changes:** Put low-noise rule checks and locked tests in the blocking gate, and require a short behavioral walkthrough (`explain-diff`) before merge.
@@ -79,7 +79,7 @@ review_status: draft_awaiting_meaning_review
 
 ---
 
-# 4. Coding Evals, Benchmark Contamination & Private Repo Regression Suites
+# 4. Leaked Public History Inflates Scores to 77.9% While Private Company Merges Drop to 22.4%
 
 - **Problem:** In CS146S Lab 6, a leaky specialist scored 77.9% on a public test yet merged only 22.4% of private company changes.
 - **What Changes:** Replace static public tests with freshly pulled issues, history-cleaned offline containers, and private internal change suites.
@@ -94,25 +94,25 @@ review_status: draft_awaiting_meaning_review
 
 ---
 
-# 5. Formal Verification, Strong Types & Neuro-Symbolic Synthesis (Vericoding)
+# 5. Pairing Code Writers With Zero-False-Alarm Proof Checkers Verifies 100% of Valid Program Inputs
 
 - **Problem:** Unit tests check only sampled cases (say 50 inputs out of billions), and AI reviewers produce 82% to 86% false alarms.
-- **What Changes:** Pair AI code writers with mathematical proof checkers (Dafny, Verus for Rust, Lean 4) inside automated retry loops.
-- **Why It Works:** A formal checker rejects every invalid proof with 0% false alarms, turning 10 cheap retries into guarantees over 100% of valid inputs.
+- **What Changes:** Pair AI code writers with mathematical proof checkers (`Dafny`, `Verus` for Rust, `Lean 4`) inside automated retry loops.
+- **Why It Works:** A mathematical proof checker rejects every invalid proof with 0% false alarms, turning 10 cheap retries into guarantees over 100% of valid inputs.
 - **Hard Limit (`boundary_constraint`):** The machine checker never tires, though humans must still write specifications that match real business intent.
-- **Disproof Test:** If invalid code passes Dafny, Verus, or Lean while breaking its stated rule, or writing specs always beats outage cost, vericoding fails.
+- **Disproof Test:** If invalid code passes `Dafny`, `Verus`, or `Lean 4` while breaking its stated rule, or spec cost beats outage cost, proof-backed coding fails.
 - **Source Pin:** `stanford-cs146s-modern-software-dev-concepts-research` · `analysis/why-ladder/formal-verification-types-neuro-symbolic-code.json` · SHA-256 `7fd1eb790c998125192ac2835db9f36578bcae556fd52b1b17b956d63401d7a6`
 
-*Visual Cue: 2.5D Isometric Cutaway — AI Code Writer → Formal Proof Gate (0% False Alarms) → Verified Module.*
+*Visual Cue: 2.5D Isometric Cutaway — AI Code Writer → Mathematical Proof Gate (0% False Alarms) → Verified Module.*
 
-<!-- Speaker Notes: Vericoding flips the cost of formal proofs. Instead of humans writing long proofs by hand, assistants retry against an exact mathematical checker until the proof compiles. The human job shifts from hunting syntax bugs to writing clear specifications. -->
+<!-- Speaker Notes: Proof-backed coding flips the cost of mathematical proofs. Instead of humans writing long proofs by hand, assistants retry against an exact mathematical checker until the proof compiles. The human job shifts from hunting syntax bugs to writing clear specifications. -->
 
 ---
 
-# Next 3–5 Year Horizon: Where the Field Is Headed
+# Next 3–5 Years: Private Rolling Test Suites and Proof-Checked Core Modules Replace Public Scoreboards
 
 - **Engineering Milestones:** Coding wrappers will standardize on-demand skill loading, automatic stale-doc detectors, private rolling test suites, and proof-checked core libraries.
-- **Walls That Move Next:** On-demand tool loading eases the `waiting_or_movement` prompt tax, shifting the main bottleneck to human specification clarity (`boundary_constraint`) and private review truth (`incentive_or_proxy_gap`).
+- **Walls That Move Next:** On-demand tool loading eases the `waiting_or_movement` prompt tax. The main bottleneck shifts to human specification clarity (`boundary_constraint`) and private review truth (`incentive_or_proxy_gap`).
 - **Measurable Debate Test:** Track private company merge rates and post-merge bug rates over 12 months; tools that cut review hours without adding outages settle the debate.
 - **What Stalls:** Static public coding scoreboards lose value due to leaked git history, and noisy 85% false-alarm AI scanners get removed from blocking merge paths.
 
@@ -122,7 +122,7 @@ review_status: draft_awaiting_meaning_review
 
 ---
 
-# Commercial & Product Opportunities
+# Cutting Four Review Hours Weekly Across 50 Engineers Returns 6.7x on $150,000 Verification Software
 
 - **Who Pays:** Mid-size and large software teams pay for verified merge speed, security compliance, and lower senior-engineer review load.
 - **Plain Unit Economics:** Suppose 50 engineers each save 4 review hours per week at $100 per hour (`50 * 4 * 50 * $100 = $1,000,000` per year). Paying $150,000 per year for low-noise verification returns 6.7x.
@@ -135,7 +135,7 @@ review_status: draft_awaiting_meaning_review
 
 ---
 
-# Limits of This Talk
+# Scope Boundary: Draft Lab Numbers Require Human Specs Because Proof Checkers Only Verify Written Rules
 
 - **No Human-Approved Production Claims (`claims_allowed: false`):** All 5 subtopics stay in `draft_awaiting_meaning_review` until human sign-off.
 - **No Live Company Rollout Telemetry:** Word-unit counts (22,800 vs. 3,780) and test splits (77.9% vs. 22.4%) come from pinned CS146S deterministic labs.

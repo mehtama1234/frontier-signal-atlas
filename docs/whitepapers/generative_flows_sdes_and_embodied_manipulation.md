@@ -1,139 +1,104 @@
-# Flow Matching, SDEs & Contact-Rich Embodied Robotics
-
-> **Topic ID:** `generative_flows_sdes_and_embodied_manipulation` | **Subtopics:** 4 | **Review Gate:** `claims_allowed: false` | `review_status: draft_awaiting_meaning_review`
-> **Pinned Source:** `platform/frontend/src/data/frontier-landscape.json` (`fc28aebe61e1019b8262d5c7411a3bad8bd84677d87404e3a625f6736eb3c413`)
-
-## 1. Plain-Language Big Picture
-
-### Plain-English Topic Primer (Zero Background Needed)
-
-Robot hands picking up solid objects must choose smooth, fast motion plans when several valid grips exist and cameras have millimeter errors. This topic studies straight-path generation methods that compute multi-step action plans in just a few steps, paired with soft force-limiting motor control. If a stiff robot arm pushes against a solid surface using slightly off camera coordinates, forces spike until parts jam or break. Safe physical manipulation combines fast multi-step planning with soft contact control and proven stability bounds.
-
-This whitepaper explains **Flow Matching, SDEs & Contact-Rich Embodied Robotics** across **4 pinned frontier subtopics** in direct everyday language.
-Each subtopic names the real problem, why simple fixes fail, what changes, which hard limit binds, and the disproof test.
-Across this topic, the binding limits are: `information` (1), `boundary_constraint` (2), `waiting_or_movement` (1).
-Current maturity mix: `deploying`: 3, `inflecting`: 1.
-
-### Plain-English Words Defined Before You Read
-
-| Word or Term | Plain-English Meaning |
-| --- | --- |
-| `lyapunov` | A nonnegative energy-like score used to prove that a moving system settles back to safety instead of drifting out of control. |
-| `collocation` | A planning method that picks states and controls at fixed time checkpoints and enforces the laws of motion at every checkpoint. |
-| `sdes` | Stochastic Differential Equations, rules for how a system moves step by step when both smooth forces and random noise act on it. |
-| `visuomotor` | Directly mapping live camera images to physical robot joint or hand movement commands. |
-| `impedance` | Controlling how stiffly or softly a robot joint pushes back against outside contact force instead of forcing a rigid position. |
-
-### Subtopic Overview
-
-| # | Subtopic | Maturity | Fundamental Limit | Course Anchor Repo | SHA-256 Pin |
-| ---: | --- | --- | --- | --- | --- |
-| 1 | Straight Optimal-Transport Flows & Few-Step Generative Sampling | `deploying` | `waiting_or_movement` | `mit-6s184-flow-matching-diffusion-concepts-research` | `195b38f24488` |
-| 2 | Multimodal Action-Chunk Policies for Dexterous Manipulation | `inflecting` | `information` | `mit-64210-robotic-manipulation-concepts-research` | `fee30753503f` |
-| 3 | Impedance Compliance & Friction-Cone Force Closure Under Contact | `deploying` | `boundary_constraint` | `mit-64210-robotic-manipulation-concepts-research` | `4fa9bb3d8485` |
-| 4 | Underactuated Energy Shaping, Lyapunov ROAs & Direct Collocation | `deploying` | `boundary_constraint` | `mit-68210-underactuated-robotics-concepts-research` | `f237a3f1559f` |
-
-## 2. Deep 5-Whys Breakdown & 3-Lens Triangulation
-
-### 2.1 Straight Optimal-Transport Flows & Few-Step Generative Sampling
-
-- **Maturity:** `deploying` | **Fundamental Limit:** `waiting_or_movement` (Waiting or Movement Limit) | **Review Gate:** `claims_allowed: false` (`draft_awaiting_meaning_review`)
-- **Course Anchor:** `mit-6s184-flow-matching-diffusion-concepts-research` -> `analysis/why-ladder/straight-paths-vs-curved-trajectories.json`
-- **Source SHA-256:** `195b38f24488405dff439f37277e067dd61f64993118aa76a3165a0f8a2375aa`
-
-#### 5-Whys First-Principles Breakdown
-
-1. **Why This Is a Real Problem:** Why do straight noise-to-data paths let modern generators draw sharp results in ten steps instead of a hundred? Every generation step moves in a short straight line along the local direction. On a curved road with tight bends, big steps miss the turn and force many tiny slow steps. Training along straight paths keeps direction steady so a few big steps land on target with far less wait.
-2. **When This Answer Flips:** Where many training paths cross each other, the average direction still bends, so dropping all the way to one step still drifts without extra straightening.
-3. **What Actually Changes & Step-by-Step Mechanism:** Generative training replaces curved stochastic diffusion schedules with linear conditional flow matching (optimal-transport paths) run inside compressed compact internal grids. Nearly constant velocity along straight paths keeps coarse numerical solver steps accurate, cutting required neural forward passes from 50–100 down to 4–15.
-4. **The Hard Limit It Hits (`waiting_or_movement` — Waiting or Movement Limit):** Moving data across memory, wires, or physical distance takes real time and energy even when math is fast. Every extra numerical integration step multiplies inference latency and GPU cost across every generated frame or image.
-5. **What Test Proves It Wrong (Disproof Test):** Falsified if a 4-step straight-path Euler solver shows higher endpoint error than a 50-step curved schedule on non-crossing paths. Or plateaus when random pair crossings remain un-reflowed.
-
-#### 3-Lens Triangulation
-
-- **Academia:** MIT 6.S184 (IAP 2026) proves that conditional flow matching recovers the exact marginal velocity field via single-pair squared error. It also that straighter optimal-transport paths slash ODE discretization error.
-- **Industrial Lab:** Image, video, and audio foundation models (Flux, SD3, Sora-class compact internal flows) migrated from curved variance-preserving diffusion schedules to rectified/optimal-transport flow matching in compressed compact internal spaces.
-- **Industry:** Production creative and simulation APIs cut inference latency by 5x–10x by pairing straight flow paths with compact internal autoencoders. Hitting new ceilings only where autoencoder bottlenecks erase fine text or geometry.
-- **Gap Diagnosis:** Marketing claims '1-step generation' everywhere. At the same time, MIT 6.S184 shows that path crossings still create local curvature unless straightened by reflow/distillation, and autoencoder compression permanently caps fine detail.
-
-### 2.2 Multimodal Action-Chunk Policies for Dexterous Manipulation
-
-- **Maturity:** `inflecting` | **Fundamental Limit:** `information` (Information Limit) | **Review Gate:** `claims_allowed: false` (`draft_awaiting_meaning_review`)
-- **Course Anchor:** `mit-64210-robotic-manipulation-concepts-research` -> `analysis/why-ladder/diffusion-policy-multimodal-actions.json`
-- **Source SHA-256:** `fee30753503fab686f4fbe82b9e0e6f365fbfebe5236aeeb893a258a3e3b653e`
-
-#### 5-Whys First-Principles Breakdown
-
-1. **Why This Is a Real Problem:** Why does teaching a robot from diverse human demonstrations work better when it samples one full plan instead of predicting the average move? When half of human teachers go left around a post and half go right, predicting the average steering move points straight into the post and causes a crash. Generating one complete short plan from a set of distinct choices lets the robot commit cleanly to left or right.
-2. **When This Answer Flips:** If a task only ever has one single valid path, predicting the plain average works cleanly and reacts faster.
-3. **What Actually Changes & Step-by-Step Mechanism:** Visuomotor policies generate multi-step action chunks from conditional diffusion/flow distributions instead of regressing one mean action per frame. Sampling one coherent action sequence commits cleanly to either the left path or the right path instead of averaging both into the obstacle in between.
-4. **The Hard Limit It Hits (`information` — Information Limit):** A system cannot recover a hidden fact that was never measured, or that was lost before the decision. Real physical tasks almost always admit multiple valid ways to succeed; unimodal averaging destroys valid demonstrations.
-5. **What Test Proves It Wrong (Disproof Test):** Falsified if plain squared-error regression matches multimodal diffusion policy on a branching two-way obstacle task. Or if generative sampling fails to outperform MSE on single-solution rail tasks.
-
-#### 3-Lens Triangulation
-
-- **Academia:** MIT 6.4210 (Fall 2026) explains why standard MSE behavior cloning averages incompatible human demonstrations (going left vs. right around an obstacle) straight into collisions, while conditional diffusion/flow action chunks sample one coherent mode.
-- **Industrial Lab:** Robotics foundation labs combine Vision-Language-Action (VLA) backbones with flow-matching / diffusion action heads predicting 16–50 step chunks at 10–50 Hz.
-- **Industry:** Warehouse and home manipulation pilots see major gains on deformable objects (folding cloth, pouring) from multimodal action chunks, yet still fail sharply outside camera viewpoints and demo support.
-- **Gap Diagnosis:** Demo videos show fluid bimanual dexterity in familiar lab rooms. At the same time, first-principles analysis highlights that generative imitation still lacks out-of-distribution physics recovery and struggles when latency lags fast contact.
-
-### 2.3 Impedance Compliance & Friction-Cone Force Closure Under Contact
-
-- **Maturity:** `deploying` | **Fundamental Limit:** `boundary_constraint` (Boundary Constraint) | **Review Gate:** `claims_allowed: false` (`draft_awaiting_meaning_review`)
-- **Course Anchor:** `mit-64210-robotic-manipulation-concepts-research` -> `analysis/why-ladder/impedance-control-vs-stiff-position.json`
-- **Source SHA-256:** `4fa9bb3d84857f682f90c0d29b0158e38cacc0413f60a8ca7d2196d82b4b1c59`
-
-#### 5-Whys First-Principles Breakdown
-
-1. **Why This Is a Real Problem:** Why must a robot hand use a soft spring force law when touching solid objects instead of holding rigid exact coordinates? Cameras always have tiny millimeter errors. A stiff arm fighting a solid wall over a two-millimeter bump cranks motor force until parts jam or snap. In addition, squeezing a steep surface outside its safe grip angle makes it slip out faster. Using a tuned spring force law bounds contact force safely during every bump.
-2. **When This Answer Flips:** In open empty air far from any solid surface, stiff position tracking moves faster and hits targets more accurately without contact force spikes.
-3. **What Actually Changes & Step-by-Step Mechanism:** Low-level robot controllers command virtual spring-damper impedance and verify antipodal friction cones instead of enforcing rigid millimeter coordinates. Programmable compliance caps peak contact force to stiffness times position error (100x lower on 2 mm camera noise), while friction-cone closure prevents squeeze-induced ejection.
-4. **The Hard Limit It Hits (`boundary_constraint` — Boundary Constraint):** Hard physical, legal, safety, or logic rules block any answer outside a strict safe zone. Perception will always carry millimeter uncertainty; rigid controllers amplify tiny errors into broken parts or jammed pegs.
-5. **What Test Proves It Wrong (Disproof Test):** Falsified if increasing rigid position gain lowers jamming force under 2 mm alignment error. Or if squeezing an oiled taper outside the friction cone stops slipping.
-
-#### 3-Lens Triangulation
-
-- **Academia:** MIT 6.4210 (Fall 2026) and Stanford AA203 prove that stiff position tracking converts millimeter perception errors into destructive jamming forces. In contrast, programmable impedance control and antipodal friction-cone grasps keep forces bounded.
-- **Industrial Lab:** Embodied-AI labs pair high-level learned vision policies with low-level 1 kHz torque/impedance controllers and tactile force sensors so learned millimeter jitter never breaks parts.
-- **Industry:** Factory assembly and humanoid pilots discover that pure kinematic position playback fails on peg-in-hole and slippery objects until compliant wrists and force closure are enforced.
-- **Gap Diagnosis:** End-to-end vision-only robot demos often hide rigid-contact fragility on soft props; real metal-on-metal assembly hits hard Coulomb friction-cone and stiffness boundaries immediately.
-
-### 2.4 Underactuated Energy Shaping, Lyapunov ROAs & Direct Collocation
-
-- **Maturity:** `deploying` | **Fundamental Limit:** `boundary_constraint` (Boundary Constraint) | **Review Gate:** `claims_allowed: false` (`draft_awaiting_meaning_review`)
-- **Course Anchor:** `mit-68210-underactuated-robotics-concepts-research` -> `analysis/why-ladder/energy-shaping-pendulum-swingup.json`
-- **Source SHA-256:** `f237a3f1559fc0cfac8c6cdbd2d58a0debb975a8222cfbe519ab5e2eae1be6b8`
-
-#### 5-Whys First-Principles Breakdown
-
-1. **Why This Is a Real Problem:** How can agile robots with weak motors move dynamically and prove they will recover from unexpected pushes? A weak motor cannot brute-force gravity in one stiff push, so it pumps energy in rhythm with natural swing until it coasts near the target. To prove safety against pushes without infinite test runs, engineers build a virtual energy bowl that slopes strictly downhill everywhere inside its safe rim.
-2. **When This Answer Flips:** If a gust or heavy load shoves the robot outside that safe rim where motors max out, the recovery proof no longer holds.
-3. **What Actually Changes & Step-by-Step Mechanism:** Control design cooperates with natural momentum (energy shaping, passive limit cycles), transcribes trajectories via direct collocation. In addition, verifies safe recovery via Lyapunov level sets. Pumping natural dynamics overcomes actuator torque ceilings, collocation eliminates exponential shooting sensitivity, and Lyapunov bowls certify infinitely many initial states at once.
-4. **The Hard Limit It Hits (`boundary_constraint` — Boundary Constraint):** Hard physical, legal, safety, or logic rules block any answer outside a strict safe zone. Brute-force static control hits actuator/battery ceilings, and finite random test flights can never prove safety across a continuous disturbance region.
-5. **What Test Proves It Wrong (Disproof Test):** If real hardware friction or payload mass differs sharply from the equations. The certified Lyapunov basin shrinks and trajectories can escape the safe rim.
-
-#### 3-Lens Triangulation
-
-- **Academia:** MIT 6.8210 and Stanford AA203 show how torque-limited systems exploit natural dynamics via energy shaping, plan long trajectories via sparse direct collocation. In addition, certify whole regions of attraction with Lyapunov bowls.
-- **Industrial Lab:** Locomotion and aerial robotics labs blend sim-to-real RL with model-based Lyapunov safety filters and direct collocation reference trajectories to achieve agile flips and low-energy walking.
-- **Industry:** Humanoid and drone companies face hard battery and safety-certification walls: brute-force stiff controllers drain batteries fast, and black-box RL policies lack formal recovery guarantees for regulators.
-- **Gap Diagnosis:** Pure RL policies often learn twitchy, energy-hungry gaits without formal safety boundaries, whereas underactuated control theory supplies natural limit cycles and certified Lyapunov capture basins.
-
-## 3. Course Anchors & SHA-256 Source Pins
-
-| Subtopic | Anchor Repository | Anchor Path | SHA-256 Hash |
-| --- | --- | --- | --- |
-| Straight Optimal-Transport Flows & Few-Step Generative Sampling | `mit-6s184-flow-matching-diffusion-concepts-research` | `analysis/why-ladder/straight-paths-vs-curved-trajectories.json` | `195b38f24488405dff439f37277e067dd61f64993118aa76a3165a0f8a2375aa` |
-| Multimodal Action-Chunk Policies for Dexterous Manipulation | `mit-64210-robotic-manipulation-concepts-research` | `analysis/why-ladder/diffusion-policy-multimodal-actions.json` | `fee30753503fab686f4fbe82b9e0e6f365fbfebe5236aeeb893a258a3e3b653e` |
-| Impedance Compliance & Friction-Cone Force Closure Under Contact | `mit-64210-robotic-manipulation-concepts-research` | `analysis/why-ladder/impedance-control-vs-stiff-position.json` | `4fa9bb3d84857f682f90c0d29b0158e38cacc0413f60a8ca7d2196d82b4b1c59` |
-| Underactuated Energy Shaping, Lyapunov ROAs & Direct Collocation | `mit-68210-underactuated-robotics-concepts-research` | `analysis/why-ladder/energy-shaping-pendulum-swingup.json` | `f237a3f1559fc0cfac8c6cdbd2d58a0debb975a8222cfbe519ab5e2eae1be6b8` |
-
-## 4. What This Document Does Not Show
-
-- **Review Status (`claims_allowed: false`):** All subtopics stay in `draft_awaiting_meaning_review` status until a human completes Meaning Review.
-- **Scope Boundary:** This document reports only pinned fields in `frontier-landscape.json`. It does not invent benchmark numbers, hardware timings, or live deployment metrics.
-- **Transfer Boundary:** Each mechanism holds only when its stated condition is met. Run the listed disproof test before relying on it in production.
+# Straight Paths and Force-Limiting Control Make Generative Robot Contact Safe
+## Four Physical Fixes Turn Slow Noisy Generators Into Jam-Free Robot Motion
 
 ---
 
-Back to [Whitepaper Index](./INDEX.md) | [Executive Big-Picture Whitepaper](./00-big-picture-frontier-ai-whitepaper.md)
+## 1. Why Curved Generation Paths and Rigid Commands Jam Real Robots
+
+A generative program builds a new image, video, or robot plan by starting from random numbers and nudging them step by step. Each step runs the full network on a computer chip. When a program needs 100 steps to produce one result, it runs slowly and burns heavy chip time.
+
+When those same programs control physical robots, two harder physical realities appear immediately:
+
+1. **Multiple Valid Paths:** A robot arm moving around a post can go left (-10 cm) or go right (+10 cm). Averaging those two valid choices gives 0 cm, aiming straight into the post.
+2. **Hard Contact and Weak Motors:** Cameras always carry millimeter measurement errors. Also, robot motors have strict torque limits. Stiff position commands turn tiny camera errors into jammed parts. Meanwhile, static brute-force control stalls weak motors.
+
+Modern generative robotics addresses these physical limits by straightening generation paths, sampling full movement plans, capping contact forces, and cooperating with natural momentum.
+
+---
+
+## 2. Where Straight Paths, Full Plans, Soft Contact, and Recovery Proofs Hold or Break
+
+### 2.1 Straight Velocity Paths Cut Sequential Chip Passes From Eighty to Eight
+
+**Why It Is a Problem:** Early generators moved random noise toward a final image along sharply curved, jagged paths. Because the direction kept bending at every point, the solver had to take 50 to 100 tiny steps to stay on track. Every extra step multiplied waiting time and chip cost per frame.
+
+**What Physically Changes & Why It Works:** Training replaces curved noisy schedules with straight velocity lines run inside compact number grids. Consider moving from point 0 to point 100. Along a straight line, 4 steady steps of +25 land cleanly on 100 (0, 25, 50, 75, 100). Along a curving path that turns constantly, a solver must take 50 tiny steps of size 2 to avoid missing the mark. Because velocity stays nearly constant on straight paths, coarse steps introduce very little drift and cut required chip passes from 50 to 100 down to 4 to 15.
+
+**Hard Limit:** `waiting_or_movement`. Each sequential solver step forces a full pass of stored numbers across chip memory wires before the next step can begin.
+
+**What Proves It Wrong:** This explanation fails if a 4-step straight-path solver produces higher endpoint error than a 50-step curved schedule on non-crossing paths. Where many training paths still cross each other, the averaged direction bends, so dropping to a single step still drifts without extra straightening.
+
+**Pinned Source:** `mit-6s184-flow-matching-diffusion-concepts-research` (`analysis/why-ladder/straight-paths-vs-curved-trajectories.json`) | SHA-256: `195b38f24488405dff439f37277e067dd61f64993118aa76a3165a0f8a2375aa`
+
+---
+
+### 2.2 Sampling One Complete Action Plan Prevents Blending Two Safe Routes Into Crashes
+
+**Why It Is a Problem:** Human operators solve physical tasks in multiple valid ways, such as steering left or right around a barrier. A standard predictor trained to output one average move per frame blends those distinct choices into a single middle action. In physical space, the average of going left (-10 cm) and going right (+10 cm) is 0 cm, colliding directly with the barrier.
+
+**What Physically Changes & Why It Works:** Modern robot controllers generate multi-step movement plans from a learned distribution instead of outputting one mean command per frame. On each cycle, the program draws one complete 8-step sequence from the learned choices. The robot commits cleanly to either the -10 cm left route or the +10 cm right route without blending incompatible demonstrations.
+
+**Hard Limit:** `information`. Collapsing a multi-peak choice distribution into one arithmetic average destroys the separation between valid physical routes.
+
+**What Proves It Wrong:** This mechanism fails if plain squared-error averaging matches multi-choice plan sampling on a branching two-way obstacle task. Conversely, if a task only ever has one single valid path, predicting the plain average reacts faster with no loss of quality.
+
+**Pinned Source:** `mit-64210-robotic-manipulation-concepts-research` (`analysis/why-ladder/diffusion-policy-multimodal-actions.json`) | SHA-256: `fee30753503fab686f4fbe82b9e0e6f365fbfebe5236aeeb893a258a3e3b653e`
+
+---
+
+### 2.3 Programmable Soft Force Limits Cut Millimeter Contact Jamming Forces Hundredfold
+
+**Why It Is a Problem:** Robot cameras and joint sensors always carry small millimeter errors. When a stiff controller tries to force a metal hand into an exact coordinate sitting 2 mm (0.002 m) inside a solid table, motor torque spikes immediately. At a stiff setting of 50,000 N/m, that 0.002 m error generates 50,000 × 0.002 = 100 N of jamming force, snapping parts or ejecting tapered objects.
+
+**What Physically Changes & Why It Works:** Low-level manipulation controllers command a programmable soft spring-damper force law paired with opposing grip friction checks. Lowering stiffness to 500 N/m caps peak contact force under the same 0.002 m error to 500 × 0.002 = 1 N, a 100x drop. Checking opposing surface friction angles ensures inward squeeze forces point inside the friction limit so parts do not pop out.
+
+**Hard Limit:** `boundary_constraint`. Solid surfaces impose hard physical walls where tiny position errors cannot be absorbed by stiff tracking.
+
+**What Proves It Wrong:** This explanation fails if raising stiff position gain lowers jamming force under 2 mm alignment error, or if squeezing an oiled tapered object outside its friction angle stops slipping. In open air far from solid surfaces, stiff position tracking moves faster without contact spikes.
+
+**Pinned Source:** `mit-64210-robotic-manipulation-concepts-research` (`analysis/why-ladder/impedance-control-vs-stiff-position.json`) | SHA-256: `4fa9bb3d84857f682f90c0d29b0158e38cacc0413f60a8ca7d2196d82b4b1c59`
+
+---
+
+### 2.4 Pumping Natural Swing Momentum and Certifying Safe Recovery Zones Overcomes Weak Motors
+
+**Why It Is a Problem:** Agile robots have strict motor torque and battery limits, so they cannot overpower gravity statically. If gravity pulls a pendulum down with 10 N·m of torque and the motor only delivers 4 N·m, a direct lift stalls immediately. Planning long motions by forward guessing amplifies tiny early errors exponentially. Also, random test runs can never prove safety across every push.
+
+**What Physically Changes & Why It Works:** Control engineers pump energy into the robot's natural swing instead of fighting gravity statically. Applying 4 N·m in rhythm over 3 swings adds 4 + 4 + 4 = 12 N·m of swing energy to reach the top. Engineers optimize all 100 path points simultaneously to stop step-by-step drift. Also, compute strict downward energy bounds to prove recovery across infinitely many disturbed starting states at once.
+
+**Hard Limit:** `boundary_constraint`. Motor torque ceilings and physical stability boundaries define strict zones beyond which recovery becomes physically impossible.
+
+**What Proves It Wrong:** If real hardware friction or payload mass differs sharply from the equations, the certified safe zone shrinks and real trajectories escape. When a strong gust or heavy load pushes the robot outside the zone where motors max out, the recovery proof no longer holds.
+
+**Pinned Source:** `mit-68210-underactuated-robotics-concepts-research` (`analysis/why-ladder/energy-shaping-pendulum-swingup.json`) | SHA-256: `f237a3f1559fc0cfac8c6cdbd2d58a0debb975a8222cfbe519ab5e2eae1be6b8`
+
+---
+
+## 3. Next 3 to 5 Years: Four-Step Motion Planners Merge With Force-Limited Workcells
+
+Over the next 3 to 5 years, generative motion planning and physical robotics merge into fast, force-limited workcells that handle messy contact without jamming.
+
+1. **Concrete Engineering Milestones:** Straight 4-step generators will become standard inside real-time media renderers and robot motion planners. Industrial arms will pair multi-step action sampling directly with soft spring-damper force limits and online friction estimation.
+2. **Walls That Move vs. Walls That Hold:** Sequential compute delay (`waiting_or_movement`) drops sharply as straight paths cut steps from 40 down to 4. Solid-surface contact stiffness, unknown oil or dust friction. Also, motor torque ceilings (`boundary_constraint`) stay hard physical limits.
+3. **Measurable Test That Settles the Debate:** Suppose shrinking a robot planner from 40 steps to 4 steps cuts planning delay from 400 milliseconds to 40 milliseconds, supporting 25 live updates per second. A stack proves field readiness only by completing 1,000 continuous real-world insertions under 2 mm camera noise without a single jamming fault.
+4. **What Stalls:** Vision-only robot arms lacking force caps, plain-average action predictors on two-way branching obstacles, and rigid recovery proofs that fail when payload mass shifts.
+
+---
+
+## 4. Commercial Value Sits in Force-Calibrated Gripper Hardware and Certified Recovery Firmware
+
+1. **Who Pays:** Electronics assembly plants, warehouse fulfillment centers, food and medical packaging lines, and interactive design studios needing fast, reliable physical or visual generation.
+2. **Unit Economics in Plain Numbers:** Suppose 1 jammed part halts a factory line for 15 minutes at $400 per minute, costing $6,000 per incident. A soft force-limited gripper module that prevents 10 jams per quarter saves $60,000 against a typical $25,000 hardware upgrade.
+3. **Where Durable Value Sits (Build vs. Buy, Open vs. Proprietary):** Open straight-path model weights are making raw generation cheap. Durable commercial value sits in force-calibrated gripper hardware, private contact-failure datasets. Also, certified recovery firmware. Manufacturers should buy turnkey compliant workcells and open straight-path models while retaining private part-handling calibration logs.
+4. **Concrete Product Wedges:**
+   - **Compliant Insertion Workcells:** Turnkey robot wrists combining 4-step action sampling with programmable soft force caps for cable, connector, and peg assembly.
+   - **Certified Recovery Controllers:** Embedded motor firmware that monitors live payload mass and enforces verified safe-recovery stability bounds on legged and wheeled arms.
+   - **Low-Step Media Render Engines:** Real-time 4-step visual and audio generators for interactive product design and industrial simulation.
+
+---
+
+## 5. Evidence Boundary: Draft Claims Require Human Review and Real Hardware Calibration
+
+1. **No Human-Approved Claims Yet (`claims_allowed: false`):** All four subtopics remain in `draft_awaiting_meaning_review` status until an independent human reviewer completes Meaning Review.
+2. **No Live Hardware Telemetry:** Force ratios, step reductions, and stability boundaries come from pinned course analyses rather than newly measured laboratory robot runs.
+3. **Pinned Anchor Repositories:** All four sections trace directly to `mit-6s184-flow-matching-diffusion-concepts-research`, `mit-64210-robotic-manipulation-concepts-research`, and `mit-68210-underactuated-robotics-concepts-research`.

@@ -59,7 +59,7 @@
 **Problem: Trying more guesses finds loopholes in loose graders unless an exact test checks every answer.**
 
 - What customers pay for: Turning rough drafts into checked math, working code, or proven answers
-- What gets cheap to copy: Plain chat tools and simple prompt wrappers
+- What gets cheap to copy: Plain chat tools and thin prompt interfaces
 - Open gap: Exact pass-fail test suites for finance, chip design, and legal work
 
 > **Speaker Notes:** Buyers pay to get the right answer on the first try without spending hours manually checking confident-sounding mistakes.
@@ -140,9 +140,9 @@
 ## 12. Where Startups Crowd vs. Where Open Problems Remain
 *Crowded vs. Open*
 
-**Skip crowded wrapper tools; build where a real physical or logical bottleneck protects lasting value.**
+**Skip crowded thin chat apps; build where a real physical or logical bottleneck protects lasting value.**
 
-- Crowded bottom-left: plain chat wrappers, basic prompt filters, raw GPU rental, simple autocomplete
+- Crowded bottom-left: plain chat apps, basic prompt filters, raw GPU rental, simple autocomplete
 - Open top-right: exact pass-fail checkers, memory routers, change-rule maps, hard tool locks
 - Deepest physical barriers: soft-touch robot stacks and failed-run closed-loop science labs
 
@@ -161,7 +161,7 @@
 > **Speaker Notes:** Walk row by row across the scorecard to show how patents, private failure records, and exact checks reinforce each other.
 
 ---
-## 14. Five Plain Questions to Tell Real Technology From Hype
+## 14. Five Plain Questions to Separate Real Engineering From Empty Claims
 *Buyer & Investor Checklist*
 
 **Ask any startup or vendor these five direct questions before investing or buying.**
@@ -199,4 +199,4 @@
 
 ---
 
-*Draft under human review.*
+*Draft under human review (`review_status: draft_awaiting_meaning_review` · `claims_allowed: false`).*

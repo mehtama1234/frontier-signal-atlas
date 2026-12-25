@@ -14,7 +14,7 @@ FUTURE_AND_COMMERCIAL: dict[str, dict[str, Any]] = {
             "what_changes_2027_2028": "Teams stop competing on raw chat quality alone and shift budgets toward automated pass-fail checkers, memory-saving serving systems, and locked tool rooms.",
             "next_bottleneck_2028_2030": "Once cheap models handle routine drafts, the binding wall moves to verifying complex multi-step work, electrical power at data centers, and safe real-world physical contact.",
             "what_stays_hard_through_2031": "Missing facts cannot be guessed back, moving bytes over wires still costs time and energy, and loose test scores will always be gamed under heavy search.",
-            "horizon_2031_picture": "Production AI looks less like a single giant chatbot and more like a checked operating system with hard permission locks, live disproof tests, and clear human approval gates.",
+            "horizon_2031_picture": "Production AI shifts from a single giant chatbot to a checked operating system with hard permission locks, live disproof tests, and clear human approval gates.",
         },
         "commercial_opportunities": {
             "who_buys": "Engineering leaders, cloud infrastructure teams, robotics and manufacturing operators, scientific R&D labs, and regulated enterprise buyers who need predictable reliability.",
@@ -42,11 +42,11 @@ FUTURE_AND_COMMERCIAL: dict[str, dict[str, Any]] = {
             "what_changes_2027_2028": "Serving clusters standardize on splitting prompt reading from word-by-word writing, sharing saved prompt memory across users, and running compact 4-bit number formats by default.",
             "next_bottleneck_2028_2030": "As chip math gets even faster, electrical wire limits between chips, rack cooling, and grid power supply become the main ceiling on total serving capacity.",
             "what_stays_hard_through_2031": "Fetching billions of numbers over physical wires for one user at a time will always cost far more time and energy than multiplying numbers already inside the chip.",
-            "horizon_2031_picture": "AI serving behaves like a smart power grid that routes each request to the smallest, fastest chip pool and reuses shared context across thousands of concurrent users.",
+            "horizon_2031_picture": "AI serving routes each request to the smallest, fastest chip pool and reuses shared prompt memory across thousands of concurrent users.",
         },
         "commercial_opportunities": {
             "who_buys": "Cloud providers, AI application companies with heavy daily traffic, edge-device makers, and enterprise platform teams trying to cut monthly GPU bills.",
-            "winning_products": "Memory-aware inference routers, shared prompt-memory fabrics, automated kernel compilers for new chips, and compact on-device runtimes for phones, cars, and laptops.",
+            "winning_products": "Memory-aware serving routers, shared prompt-memory fabrics, automated chip-program compilers for new chips, and compact on-device runtimes for phones, cars, and laptops.",
             "moat_vs_commodity": "Renting raw unoptimized GPU hours becomes a low-margin commodity; software that cuts memory traffic per finished answer captures immediate cost savings.",
             "value_driver": "Customers measure value directly in lower dollar cost per task and faster response times under peak user load.",
         },

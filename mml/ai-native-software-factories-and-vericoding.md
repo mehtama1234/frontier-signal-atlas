@@ -25,4 +25,4 @@ Writing a fast draft is cheap, while proving that the draft does not break hidde
 ## Layer 3 — Technical Names & Provenance
 - **Technical names:** **Authority Map** (A declared permission boundary stating which components a patch may modify.), **Vericoding / Property Oracle** (An automated proof or property check that verifies invariants across many inputs.), **MicroVM Replay Cage** (A disposable isolated sandbox that replays production failures safely.)
 - **Source:** `research/deep-surveys/ai-native-software-factories-and-vericoding.md` (SHA-256: `9c05add4f6ce3e65…`)
-- **What proof does not establish:** Simulated PR review metrics in local benchmarks do not guarantee identical authoring effort across every legacy language ecosystem.
+- **What proof does not establish:** Simulated code change review metrics in local benchmarks do not guarantee identical authoring effort across every legacy language ecosystem.

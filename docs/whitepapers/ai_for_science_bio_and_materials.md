@@ -1,136 +1,101 @@
-# AI for Science, Bio/Drug Discovery & Materials Automation
-
-> **Topic ID:** `ai_for_science_bio_and_materials` | **Subtopics:** 4 | **Review Gate:** `claims_allowed: false` | `review_status: draft_awaiting_meaning_review`
-> **Pinned Source:** `platform/frontend/src/data/frontier-landscape.json` (`fc28aebe61e1019b8262d5c7411a3bad8bd84677d87404e3a625f6736eb3c413`)
-
-## 1. Plain-Language Big Picture
-
-### Plain-English Topic Primer (Zero Background Needed)
-
-Designing a new medicine, protein, or battery material requires finding a molecule that both works on paper and can actually be built in a physical lab. This topic studies how AI programs narrow millions of candidate structures down to a small set worth testing with real chemicals and robots. Computer predictions can miss subtle physical forces or suggest compounds that are impossible to manufacture. Closing the loop requires logging every failed lab experiment alongside every success so the next search round avoids dead ends.
-
-This whitepaper explains **AI for Science, Bio/Drug Discovery & Materials Automation** across **4 pinned frontier subtopics** in direct everyday language.
-Each subtopic names the real problem, why simple fixes fail, what changes, which hard limit binds, and the disproof test.
-Across this topic, the binding limits are: `boundary_constraint` (1), `feedback_or_delay` (2), `sample_support` (1).
-Current maturity mix: `bottlenecked`: 1, `deploying`: 1, `emerging`: 1, `inflecting`: 1.
-
-### Plain-English Words Defined Before You Read
-
-| Word or Term | Plain-English Meaning |
-| --- | --- |
-| `dft` | Density Functional Theory, a quantum-physics calculation that estimates electron energy in atoms and molecules from electron density. |
-| `bayesian` | A probability framework that updates beliefs systematically whenever new data arrives and tracks uncertainty instead of a single point guess. |
-
-### Subtopic Overview
-
-| # | Subtopic | Maturity | Fundamental Limit | Course Anchor Repo | SHA-256 Pin |
-| ---: | --- | --- | --- | --- | --- |
-| 1 | Biomolecular Structure Prediction & De Novo Protein Design | `inflecting` | `sample_support` | `frontier-signal-atlas` | `f16ae7a8c4d8` |
-| 2 | Generative Materials Discovery & DFT/Synthesizability Bottlenecks | `bottlenecked` | `feedback_or_delay` | `frontier-signal-atlas` | `f16ae7a8c4d8` |
-| 3 | Neural Weather, Climate & Physics PDE Surrogates | `deploying` | `boundary_constraint` | `frontier-signal-atlas` | `f16ae7a8c4d8` |
-| 4 | Self-Driving Wet Labs & Closed-Loop Robotic Synthesis | `emerging` | `feedback_or_delay` | `frontier-signal-atlas` | `f16ae7a8c4d8` |
-
-## 2. Deep 5-Whys Breakdown & 3-Lens Triangulation
-
-### 2.1 Biomolecular Structure Prediction & De Novo Protein Design
-
-- **Maturity:** `inflecting` | **Fundamental Limit:** `sample_support` (Sample Support Limit) | **Review Gate:** `claims_allowed: false` (`draft_awaiting_meaning_review`)
-- **Course Anchor:** `frontier-signal-atlas` -> `data/frontier-sources-2026.md`
-- **Source SHA-256:** `f16ae7a8c4d860eec49369705070b4253561046912f3c245ea0d72eb8c74a471`
-
-#### 5-Whys First-Principles Breakdown
-
-1. **Why This Is a Real Problem:** If AI can now predict the 3D shape of almost any protein and drug pair, why do new medicines still take years to test in real labs? AI gives scientists a sharp shortlist by predicting how a drug and protein fit together in a still snapshot. Yet living bodies move, fold, and react in ways still snapshots do not capture. Every promising design still must pass real lab tests for safety and true effect.
-2. **When This Answer Flips:** For narrow, well-characterized binder targets where lab assays run fast in parallel, AI shortlists already cut early discovery from years to months.
-3. **What Actually Changes & Step-by-Step Mechanism:** Computational biology shifted from rigid physics docking and single-protein folding to unified all-atom diffusion models (AlphaFold 3, Boltz-1/2). That jointly predict protein, nucleic-acid, and small-molecule complexes. Joint all-atom modeling narrows millions of candidate molecules down to a focused shortlist of plausible binders in hours instead of years of blind high-throughput screening.
-4. **The Hard Limit It Hits (`sample_support` — Sample Support Limit):** Too few real examples exist in rare or shifted cases to trust a statistical guess. It addresses the sample_support limit of exploring vast chemical/sequence space, though physical wet-lab assays remain mandatory because training data over-represents crystallized static structures rather than messy living biology.
-5. **What Test Proves It Wrong (Disproof Test):** If in-silico structure confidence scores predicted real wet-lab binding affinity, expression. In addition, human toxicity with >95% precision without physical assays, wet-lab screening bottlenecks would disappear.
-
-#### 3-Lens Triangulation
-
-- **Academia:** Structural-biology models progressed from single-chain folding (AlphaFold 2) to all-atom biomolecular complexes (AlphaFold 3, RoseTTAFold All-Atom, open-source Boltz-1/2), modeling proteins, DNA/RNA, and small-molecule ligands together.
-- **Industrial Lab:** Labs combine diffusion structure generators (RFdiffusion, AlphaFold 3) with inverse-folding models to propose thousands of de novo binders in silico. At the same time, open weights (Boltz-1/2) democratize academic and biotech iteration.
-- **Industry:** Pharma and biotech pipelines discover that high in-silico structure confidence does not guarantee real wet-lab binding affinity, solubility, immunogenicity, or clinical safety. Keeping physical assays and clinical trials as the true gate.
-- **Gap Diagnosis:** Predicting a static 3D crystal-like pose became cheap. Yet real drug discovery lives in dynamic water-filled cells where off-target toxicity, expression yield, and sparse experimental binding data limit transfer.
-
-### 2.2 Generative Materials Discovery & DFT/Synthesizability Bottlenecks
-
-- **Maturity:** `bottlenecked` | **Fundamental Limit:** `feedback_or_delay` (Feedback or Delay Limit) | **Review Gate:** `claims_allowed: false` (`draft_awaiting_meaning_review`)
-- **Course Anchor:** `frontier-signal-atlas` -> `data/frontier-sources-2026.md`
-- **Source SHA-256:** `f16ae7a8c4d860eec49369705070b4253561046912f3c245ea0d72eb8c74a471`
-
-#### 5-Whys First-Principles Breakdown
-
-1. **Why This Is a Real Problem:** If AI already proposed millions of new battery and chip materials, why are they not sitting in phones and factories yet? AI can generate millions of crystal ideas overnight, yet a computer sketch does not tell a chemist how to actually cook that crystal in a real furnace. Checking physics carefully and testing real samples in a lab is a slow funnel that limits how fast ideas become products.
-2. **When This Answer Flips:** When generative models are paired directly with synthesis-recipe predictors and automated robotic furnaces, the lab funnel widens significantly.
-3. **What Actually Changes & Step-by-Step Mechanism:** Materials discovery moved from manual element substitution to graph neural networks. It also crystal diffusion models (GNoME, MatterGen) capable of proposing millions of novel inorganic structures. Generative and graph surrogates filter vast compositional spaces cheaply before spending expensive quantum-mechanical (DFT) compute or lab furnace time.
-4. **The Hard Limit It Hits (`feedback_or_delay` — Feedback or Delay Limit):** Acting on old measurements or letting small step errors pile up pushes a system off course before fixes arrive. It exposes a stark feedback_or_delay bottleneck: virtual generation takes milliseconds, quantum DFT verification takes hours, and proving a real synthesis pathway in a physical furnace takes weeks.
-5. **What Test Proves It Wrong (Disproof Test):** If >80% of AI-proposed inorganic crystals synthesized cleanly on the first furnace attempt without DFT filtering or recipe iteration. Verification and synthesizability would not be the bottleneck.
-
-#### 3-Lens Triangulation
-
-- **Academia:** Materials-informatics audits emphasize that thermodynamic stability on a 0-Kelvin convex hull (DFT) is only a necessary filter. Not proof that a crystal can actually be synthesized at realistic temperatures and pressures.
-- **Industrial Lab:** Google DeepMind's GNoME predicted 2.4 million candidate crystal structures, while target-conditioned diffusion models (MatterGen) generate crystals with desired magnetic, electronic, or mechanical properties.
-- **Industry:** Battery, semiconductor, and catalyst R&D teams drown in millions of virtual crystal candidates. At the same time, expensive DFT calculations, synthesis-recipe planning, and physical furnace runs validate only dozens per month.
-- **Gap Diagnosis:** Candidate generation scaled 10,000× faster than verification. Without synthesizability-aware scoring and fast physical validation, generating millions of virtual crystals moves the bottleneck straight into DFT queues and wet-lab furnaces.
-
-### 2.3 Neural Weather, Climate & Physics PDE Surrogates
-
-- **Maturity:** `deploying` | **Fundamental Limit:** `boundary_constraint` (Boundary Constraint) | **Review Gate:** `claims_allowed: false` (`draft_awaiting_meaning_review`)
-- **Course Anchor:** `frontier-signal-atlas` -> `data/frontier-sources-2026.md`
-- **Source SHA-256:** `f16ae7a8c4d860eec49369705070b4253561046912f3c245ea0d72eb8c74a471`
-
-#### 5-Whys First-Principles Breakdown
-
-1. **Why This Is a Real Problem:** Why can AI weather models run a thousand times faster than classic physics supercomputers, yet still need physics checks during rare extreme storms? AI models learn patterns from decades of past weather, letting one chip forecast the globe in seconds. Because they learn from past records rather than strict physical laws, rare extreme storms can make long forecasts drift. Pairing fast AI ensembles with physics checks gets both speed and safety.
-2. **When This Answer Flips:** When physics conservation laws are built directly into the model or. When a fast AI screens scenarios before a strict physics solver verifies the worst cases, drift stays contained.
-3. **What Actually Changes & Step-by-Step Mechanism:** Forecasting and engineering simulation adopted learned neural surrogates (GraphCast, GenCast, Aurora) trained on decades of reanalysis. It also PDE trajectories to step forward in seconds on a single GPU. It avoids hours on a supercomputer. Replacing fine-grid iterative PDE stepping with a learned multi-scale forward pass cuts inference compute by 1,000×+, unlocking large probabilistic ensembles that were previously unaffordable.
-4. **The Hard Limit It Hits (`boundary_constraint` — Boundary Constraint):** Hard physical, legal, safety, or logic rules block any answer outside a strict safe zone. It relieves the waiting_or_movement compute wall of numerical simulation, while hitting a boundary_constraint whenever the system drifts outside historical training regimes or violates physical conservation.
-5. **What Test Proves It Wrong (Disproof Test):** If purely data-driven neural surrogates preserved exact energy/mass conservation and beat physics solvers on unprecedented out-of-distribution storm intensities without physics constraints. Conservation boundaries would not limit them.
-
-#### 3-Lens Triangulation
-
-- **Academia:** Scientific-ML work contrasts learned neural operators and graph/diffusion weather models against classical numerical PDE solvers, focusing on spectral bias, long step-by-step trial drift, and conservation-law violations.
-- **Industrial Lab:** DeepMind (GraphCast, GenCast) and Microsoft (Aurora) run 10–15 day global weather ensembles orders of magnitude faster and cheaper than supercomputer numerical weather prediction (NWP) models.
-- **Industry:** Meteorological agencies, energy grid operators, and aerospace/CFD engineers deploy neural surrogates for rapid ensemble screening while retaining classical physics solvers for extreme out-of-distribution events and regulatory certification.
-- **Gap Diagnosis:** Neural surrogates excel inside historical reanalysis data distributions (like ERA5), yet break down on unprecedented climate extremes or unmodeled boundary conditions where exact conservation laws matter.
-
-### 2.4 Self-Driving Wet Labs & Closed-Loop Robotic Synthesis
-
-- **Maturity:** `emerging` | **Fundamental Limit:** `feedback_or_delay` (Feedback or Delay Limit) | **Review Gate:** `claims_allowed: false` (`draft_awaiting_meaning_review`)
-- **Course Anchor:** `frontier-signal-atlas` -> `data/frontier-sources-2026.md`
-- **Source SHA-256:** `f16ae7a8c4d860eec49369705070b4253561046912f3c245ea0d72eb8c74a471`
-
-#### 5-Whys First-Principles Breakdown
-
-1. **Why This Is a Real Problem:** Why does hooking an AI planner directly to lab robots beat having AI print a list of a thousand experiments for humans to run later? A giant static list repeats the same dead ends because the planner never sees what happened at the bench. A closed loop feeds every real win and failed recipe right back into the planner so the next test gets smarter and reaches a working result faster.
-2. **When This Answer Flips:** If the lab robots jam often or misread noisy measurements, bad sensor data misleads the planner and slows work below a skilled human chemist.
-3. **What Actually Changes & Step-by-Step Mechanism:** Experimental science connected AI planners directly to robotic synthesis and characterization hardware in a closed physical loop. Details: propose → synthesize → measure → update model. Logging every real physical success and failure automatically turns slow, sporadic human bench work into continuous active learning grounded in actual lab yields.
-4. **The Hard Limit It Hits (`feedback_or_delay` — Feedback or Delay Limit):** Acting on old measurements or letting small step errors pile up pushes a system off course before fixes arrive. It directly attacks the feedback_or_delay limit of physical R&D: without fast physical measurements feeding back into the model, AI planners stay stuck optimizing virtual proxies.
-5. **What Test Proves It Wrong (Disproof Test):** If robotic synthesis setups spent more hours clearing jammed hardware and misreading noisy spectra than running valid assays compared with human chemists. Closed-loop labs would not accelerate discovery.
-
-#### 3-Lens Triangulation
-
-- **Academia:** Autonomous-science groups (e.g., Lawrence Berkeley National Lab's autonomous materials labs / Genesis Mission) integrate Bayesian/LLM experiment planners with robotic powder-handling, furnaces, and automated X-ray/spectroscopy characterization.
-- **Industrial Lab:** Closed-loop lab platforms feed real failure and yield outcomes directly back into experiment-selection models, discovering workable synthesis recipes that static literature mining misses.
-- **Industry:** Real robotic wet labs hit physical friction—powder clumping, contaminated pipettes, ambiguous XRD spectra, and hardware maintenance—making hardware reliability and negative-result logging the true throughput limit.
-- **Gap Diagnosis:** Virtual AI proposals scale effortlessly, yet physical discovery only accelerates when robotic assays return clean, structured pass/fail measurements fast enough to update the planner every cycle.
-
-## 3. Course Anchors & SHA-256 Source Pins
-
-| Subtopic | Anchor Repository | Anchor Path | SHA-256 Hash |
-| --- | --- | --- | --- |
-| Biomolecular Structure Prediction & De Novo Protein Design | `frontier-signal-atlas` | `data/frontier-sources-2026.md` | `f16ae7a8c4d860eec49369705070b4253561046912f3c245ea0d72eb8c74a471` |
-| Generative Materials Discovery & DFT/Synthesizability Bottlenecks | `frontier-signal-atlas` | `data/frontier-sources-2026.md` | `f16ae7a8c4d860eec49369705070b4253561046912f3c245ea0d72eb8c74a471` |
-| Neural Weather, Climate & Physics PDE Surrogates | `frontier-signal-atlas` | `data/frontier-sources-2026.md` | `f16ae7a8c4d860eec49369705070b4253561046912f3c245ea0d72eb8c74a471` |
-| Self-Driving Wet Labs & Closed-Loop Robotic Synthesis | `frontier-signal-atlas` | `data/frontier-sources-2026.md` | `f16ae7a8c4d860eec49369705070b4253561046912f3c245ea0d72eb8c74a471` |
-
-## 4. What This Document Does Not Show
-
-- **Review Status (`claims_allowed: false`):** All subtopics stay in `draft_awaiting_meaning_review` status until a human completes Meaning Review.
-- **Scope Boundary:** This document reports only pinned fields in `frontier-landscape.json`. It does not invent benchmark numbers, hardware timings, or live deployment metrics.
-- **Transfer Boundary:** Each mechanism holds only when its stated condition is met. Run the listed disproof test before relying on it in production.
+# Fast Scientific Predictions Still Wait on Physical Wet Labs, Real Furnaces, and Conservation Laws
+## Virtual screening shrinks million-option lists in hours while chemistry, living cells, and physics decide outcomes
 
 ---
 
-Back to [Whitepaper Index](./INDEX.md) | [Executive Big-Picture Whitepaper](./00-big-picture-frontier-ai-whitepaper.md)
+## 1. Filtering One Million Molecules Takes One Hour Virtually Versus Two Thousand Years by Hand
+
+Scientists search for new medicines, battery crystals, and weather forecasts across enormous sets of options. Testing 1,000,000 candidate molecules by hand at 1 day each would take 2,740 years.
+
+AI models now propose new proteins, rank crystal layouts, and forecast global weather in seconds on 1 chip. Yet new drugs and batteries still take years to reach patients and factories.
+
+The limit is no longer generating ideas on a screen. Three physical realities govern scientific AI:
+
+1. **Missing living-world data:** Training datasets mostly hold clean static lab crystals rather than messy living cells or rare extreme storms.
+2. **Slow physical proof:** Generating a virtual candidate takes 1 millisecond, quantum energy checks take hours, and baking real matter in a furnace takes weeks.
+3. **Strict conservation laws:** Pure statistical predictors can drift outside past records and break mass or energy conservation.
+
+Every subtopic below connects one scientific limit to its concrete arithmetic and falsification test.
+
+---
+
+## 2. Four Scientific Workflows Show Where Fast Virtual Screening Ends and Physical Proof Begins
+
+### 2.1 All-Atom Shape Models Shrink Drug Shortlists in Hours, Yet Living-Cell Tests Still Drive Timelines
+
+**Why It Is a Problem:** Even when an AI predicts the 3D shape of a protein and drug pair in minutes, real drug discovery still takes years. Suppose an AI screens 1,000,000 compounds in 2 hours and shortlists 100 top binders. If 10 bind in a dish and 1 passes human safety trials, wet-lab and clinical work still dominate the timeline.
+
+**What Physically Changes & Why It Works:** Biology teams moved from rigid single-protein folding to unified all-atom models (`AlphaFold 3`, `Boltz-1/2`) that predict proteins, nucleic acids. Also, drugs together. Joint all-atom modeling cuts early virtual screening from years down to hours by removing poor shapes before lab work begins. Physical wet-lab assays still verify living-cell behavior and human safety.
+
+**Hard Limit:** Sample Support (`sample_support`). Public structural datasets over-represent crystallized static proteins and under-represent moving living biology and human toxicity.
+
+**What Proves It Wrong:** If computer shape confidence predicted real wet-lab binding, expression, and human toxicity above 95% without physical assays, wet-lab limits would disappear.
+
+**Pinned Source:** `frontier-signal-atlas` (`data/frontier-sources-2026.md`, SHA-256 `f16ae7a8c4d860eec49369705070b4253561046912f3c245ea0d72eb8c74a471`).
+
+### 2.2 Crystal Generators Propose Options in Milliseconds While Quantum Checks Take Hours and Furnaces Take Weeks
+
+**Why It Is a Problem:** AI models have proposed millions of candidate battery and chip crystals, yet almost none sit inside commercial products. Suppose a generator proposes 10,000 crystals in 10 seconds (1 millisecond each). Running 4-hour quantum energy checks on all 10,000 takes 40,000 compute-hours. Baking 100 finalists in a furnace at 1 week each takes 100 furnace-weeks.
+
+**What Physically Changes & Why It Works:** Materials teams use graph networks and crystal generators (`GNoME`, `MatterGen`) to filter huge chemical search spaces cheaply. Only top-ranked layouts advance to slow quantum energy checks and furnace-recipe prediction. Cheap pre-filtering saves expensive quantum compute and physical furnace runs for plausible crystals.
+
+**Hard Limit:** Feedback or Delay (`feedback_or_delay`). Virtual generation takes milliseconds, quantum energy checks take hours, and physical furnace validation takes weeks.
+
+**What Proves It Wrong:** If over 80% of AI-proposed inorganic crystals baked cleanly on the first furnace try without quantum filtering or recipe tuning, synthesis would not be the bottleneck.
+
+**Pinned Source:** `frontier-signal-atlas` (`data/frontier-sources-2026.md`, SHA-256 `f16ae7a8c4d860eec49369705070b4253561046912f3c245ea0d72eb8c74a471`).
+
+### 2.3 Learned Weather Shortcuts Run One Thousand Times Faster Yet Need Conservation Checks on Extreme Storms
+
+**Why It Is a Problem:** Classic weather supercomputers step through fine fluid equations slowly, limiting how many storm scenarios a center can afford. Suppose 1 physics forecast takes 1,000 seconds (16.7 minutes), so 100 scenarios take 28 hours. Purely data-driven weather models run in 1 second, yet can break mass or energy conservation during unprecedented storms.
+
+**What Physically Changes & Why It Works:** Forecasting teams deploy learned multi-scale weather models (`GraphCast`, `GenCast`, `Aurora`) trained on decades of past weather records and physics runs. One forward pass on 1 chip runs 100 storm scenarios in 100 seconds instead of 28 hours. Teams pair fast neural screening with physics rules or exact equation solvers on extreme tail storms.
+
+**Hard Limit:** Boundary Constraint (`boundary_constraint`). Pure statistical predictors drift when storms move outside historical weather records or violate physical conservation laws.
+
+**What Proves It Wrong:** If purely data-driven models kept exact mass and energy balance and beat physics solvers on unprecedented storm intensities without physics rules, conservation limits would not bind them.
+
+**Pinned Source:** `frontier-signal-atlas` (`data/frontier-sources-2026.md`, SHA-256 `f16ae7a8c4d860eec49369705070b4253561046912f3c245ea0d72eb8c74a471`).
+
+### 2.4 Closed-Loop Robotic Labs Log Failed Batches Automatically, Giving Planners Forty Times More Real Feedback
+
+**Why It Is a Problem:** Having an AI print a list of 1,000 experiments for humans to run months later breaks the learning loop. Without prompt physical measurements, the planner keeps chasing virtual scores that disagree with real lab yields.
+
+**What Physically Changes & Why It Works:** Self-driving labs connect AI planners directly to robotic mixers, furnaces. Also, sensors in one closed loop: propose, build, measure. Also, update. Suppose a manual bench runs 10 batches a month and logs only 2 winners. A robotic loop runs 20 batches a week and logs all 80 pass-fail yields per month. Logging every real success and failure gives the planner 40 times more real feedback, though hardware jams and noisy sensors can still mislead it.
+
+**Hard Limit:** Feedback or Delay (`feedback_or_delay`). Without rapid real-world measurements returning to the planner, scientific models stay trapped chasing imperfect virtual scores.
+
+**What Proves It Wrong:** If robotic lab setups spent more hours clearing jammed hardware and misreading noisy spectra than running valid assays versus human chemists, closed-loop labs would not speed discovery.
+
+**Pinned Source:** `frontier-signal-atlas` (`data/frontier-sources-2026.md`, SHA-256 `f16ae7a8c4d860eec49369705070b4253561046912f3c245ea0d72eb8c74a471`).
+
+---
+
+## 3. Over Three to Five Years, Two-Day Robotic Assay Cycles Replace Screen-Only Candidate Lists
+
+Over the next 3 to 5 years, scientific AI shifts from generating millions of unverified screen candidates to closing the physical feedback loop in wet labs and weather centers.
+
+1. **Concrete Engineering Milestones:** All-atom biomolecular models will expand from static crystal shapes into moving cell-assay records. Robotic synthesis benches will log every failed powder mix and furnace run automatically. Also, weather centers will pair fast learned forecasts with hard mass-and-energy conservation checks.
+2. **Limits That Move vs. Limits That Hold:** Virtual search time shrinks to minutes. Meanwhile, physical synthesis delay (`feedback_or_delay`) and sparse human-cell data (`sample_support`) stay binding. Extreme-weather physics conservation (`boundary_constraint`) will remain a strict safety limit.
+3. **Measurable Test That Settles the Debate:** Track physical first-try synthesis yield and real lab binding rates rather than virtual screen scores. Suppose a robotic bench cuts one experiment cycle from 14 days to 2 days, raising learning rounds from 3 per year to 26 per year. Progress is real only when real lab hit rates rise across those rounds.
+4. **What Stalls:** Purely virtual crystal catalogs lacking physical furnace recipes, and unchecked data-only weather shortcuts that drift outside historical storm records.
+
+---
+
+## 4. Durable Scientific Margins Sit in Private Pass-Fail Lab Datasets and Physics-Checked Storm Feeds
+
+1. **Who Pays:** Pharmaceutical companies, battery and chip material suppliers, electric utilities, crop firms, and property insurers pricing extreme storm risk.
+2. **Unit Economics in Plain Numbers:** Suppose 1 failed late-stage drug trial costs $200,000,000. Meanwhile, an automated early cell-and-binding screen costs $2,000,000. Eliminating just 1 doomed candidate before human trials yields a 100-to-1 cost avoidance.
+3. **Where Durable Value Sits (Build vs. Buy, Open vs. Proprietary):** Open protein and crystal models make virtual candidate generation widely available. Durable commercial value sits in private pass-fail wet-lab datasets, jam-resistant robotic benches. Also, physics-verified forecast engines. Most R&D groups should buy open or hosted prediction tools and invest internal budgets in clean experimental data capture.
+4. **Concrete Product Wedges:**
+   - **Closed-Loop Contract Wet Labs:** Pay-per-assay robotic benches that return both raw failed measurements and passing yields directly to client planners.
+   - **Furnace Recipe Planners:** Software that pairs crystal stability checks with tested temperature, pressure, and precursor-powder paths.
+   - **Physics-Guarded Storm Feeds:** Fast 100-scenario weather ensembles with strict energy-balance checks sold to power grids and insurers.
+
+---
+
+## 5. All Four Scientific AI Briefs Remain Unapproved Drafts Without Executed Wet-Lab or Clinical Trials
+
+1. **No Human-Approved Claims Yet (`claims_allowed: false`):** All 4 subtopics remain in `draft_awaiting_meaning_review` status until independent human review completes.
+2. **No Clinical or Lab Safety Certification:** Computational shortlists and fast neural weather models do not replace wet-lab assays, clinical trials, or certified engineering solvers.
+3. **Anchor Repository:** Primary evidence is pinned to `frontier-signal-atlas`.

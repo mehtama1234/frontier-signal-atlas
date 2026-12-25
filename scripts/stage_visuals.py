@@ -12,24 +12,39 @@ import math
 import re
 from typing import Any
 
-# Strict Coffee, Cream, Espresso + Occasional Rust Print-Monograph Palette
-CREAM_CANVAS = "#F4EDE1"
-PAPER = "#FBF8F2"
-LATTE = "#EFE6D7"
-LATTE_DEEP = "#E6DAC6"
-GRID_LINE = "#DCCFBA"
-BORDER = "#C7B69E"
-COCOA_MUTED = "#7A6352"
-COCOA_DARK = "#5E5045"
-ESPRESSO = "#3A2E26"
-ESPRESSO_DEEP = "#241C17"
-CREMA = "#D9BA94"
-CREMA_LIGHT = "#E3B98F"
-RUST = "#9B4019"
-RUST_WASH = "#F6E6DE"
+# Exact Sense-to-Silicon / site/house-kit/tokens.css Palette
+PAPER_PAGE = "#f4ede1"      # --paper (the page)
+CARD = "#fbf8f2"            # --card (raised sheet: cards, figure plates)
+SAND = "#ece3d3"            # --sand (quiet band or ground)
+ESPRESSO = "#2a1f19"        # --espresso (dark blocks, title slides, stamps)
+INK = "#211a16"             # --ink (crisp text and isometric ink edges)
+MUTE = "#54493f"            # --mute (secondary text)
+QUIET = "#6b5f54"           # --quiet (captions, notes)
+LINE = "#dccfba"            # --line (hairlines)
+LINE_STRONG = "#b9a98f"     # --line-strong (stronger rules, dark fills)
+RUST = "#9b4019"            # --rust (the ONE thing in focus)
+RUST_WASH = "#f6e9dc"       # --rust-wash (pale ground for a rust hatch)
+ON_DARK = "#f4ede1"         # --on-dark (text on espresso)
+FACE_TOP = "#fbf8f2"        # --face-top (3-tone isometric top face)
+FACE_LEFT = "#ebe3d6"       # --face-left (3-tone isometric left face)
+FACE_RIGHT = "#ddd3c4"      # --face-right (3-tone isometric right face)
+CREMA_LIGHT = "#e3b98f"     # warm highlight on espresso
 
-FONT_SANS = "-apple-system, BlinkMacSystemFont, 'Segoe UI', Inter, Roboto, Helvetica, Arial, sans-serif"
-FONT_MONO = "ui-monospace, SFMono-Regular, Menlo, Consolas, monospace"
+# Legacy aliases mapped strictly to house-kit tokens (zero off-palette hexes)
+CREAM_CANVAS = PAPER_PAGE
+PAPER = CARD
+LATTE = SAND
+LATTE_DEEP = FACE_RIGHT
+GRID_LINE = LINE
+BORDER = LINE_STRONG
+COCOA_MUTED = QUIET
+COCOA_DARK = MUTE
+ESPRESSO_DEEP = INK
+CREMA = LINE_STRONG
+
+FONT_DISPLAY = "'Source Serif 4', Georgia, serif"
+FONT_SANS = "Inter, 'IBM Plex Sans', sans-serif"
+FONT_MONO = "'JetBrains Mono', ui-monospace, monospace"
 
 PLATE_CATALOG: dict[str, dict[str, str]] = {
     "whitespace_matrix": {
@@ -209,7 +224,7 @@ def _iso_box(
     top_fill: str,
     left_fill: str,
     right_fill: str,
-    stroke: str = ESPRESSO,
+    stroke: str = INK,
     stroke_width: float = 1.0,
     opacity: float = 1.0,
 ) -> str:
@@ -246,36 +261,36 @@ def _svg_shell(
     body: str,
     extra_defs: str = "",
 ) -> str:
-    """Wrap plate artwork in a consistent 640x420 Coffee/Cream/Espresso drafting frame."""
+    """Wrap plate artwork in a consistent 640x420 house-kit drafting frame."""
     sub_text = subtitle.strip() if subtitle else PLATE_CATALOG[pid]["metric"]
     if len(sub_text) > 54:
         sub_text = sub_text[:51].rstrip() + "..."
-    pill_fill = RUST_WASH if accent == RUST else LATTE
-    pill_stroke = RUST if accent == RUST else BORDER
+    pill_fill = RUST_WASH if accent == RUST else SAND
+    pill_stroke = RUST if accent == RUST else LINE_STRONG
     pill_ink = RUST if accent == RUST else ESPRESSO
     return (
         f'<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 420" width="640" height="420" '
         f'role="img" aria-label="{_esc(title)}">'
         f"<defs>"
         f'<pattern id="{pid}-grid" width="24" height="24" patternUnits="userSpaceOnUse">'
-        f'<path d="M 24 0 L 0 0 0 24" fill="none" stroke="{GRID_LINE}" stroke-width="0.7" opacity="0.55"/>'
+        f'<path d="M 24 0 L 0 0 0 24" fill="none" stroke="{LINE}" stroke-width="0.7" opacity="0.55"/>'
         f"</pattern>"
         f"{extra_defs}"
         f"</defs>"
-        # Outer warm paper sheet with subtle cream drafting grid
-        f'<rect x="0" y="0" width="640" height="420" rx="10" fill="{PAPER}"/>'
+        # Outer warm card sheet with subtle drafting grid
+        f'<rect x="0" y="0" width="640" height="420" rx="10" fill="{CARD}"/>'
         f'<rect x="0" y="0" width="640" height="420" rx="10" fill="url(#{pid}-grid)"/>'
-        f'<rect x="1" y="1" width="638" height="418" rx="9" fill="none" stroke="{BORDER}" stroke-width="1.4"/>'
+        f'<rect x="1" y="1" width="638" height="418" rx="9" fill="none" stroke="{LINE_STRONG}" stroke-width="1.4"/>'
         # Top editorial hairline
         f'<rect x="20" y="1" width="128" height="3" rx="1.5" fill="{accent}"/>'
         # Header band
-        f'<rect x="2" y="4" width="636" height="53" fill="{PAPER}" opacity="0.92"/>'
-        f'<text x="24" y="25" fill="{COCOA_MUTED}" font-family="{FONT_MONO}" font-size="9.2" font-weight="700" letter-spacing="1.2">{_esc(kicker.upper())}</text>'
-        f'<text x="24" y="46" fill="{ESPRESSO_DEEP}" font-family="{FONT_SANS}" font-size="15" font-weight="700">{_esc(title)}</text>'
+        f'<rect x="2" y="4" width="636" height="53" fill="{CARD}" opacity="0.92"/>'
+        f'<text x="24" y="25" fill="{QUIET}" font-family="{FONT_MONO}" font-size="9.2" font-weight="700" letter-spacing="1.2">{_esc(kicker.upper())}</text>'
+        f'<text x="24" y="46" fill="{INK}" font-family="{FONT_DISPLAY}" font-size="15.5" font-weight="700">{_esc(title)}</text>'
         # Right metric pill
         f'<rect x="444" y="15" width="174" height="24" rx="12" fill="{pill_fill}" stroke="{pill_stroke}" stroke-width="1"/>'
         f'<text x="531" y="30.5" text-anchor="middle" fill="{pill_ink}" font-family="{FONT_MONO}" font-size="9.2" font-weight="700">{_esc(sub_text)}</text>'
-        f'<line x1="24" y1="57" x2="616" y2="57" stroke="{GRID_LINE}" stroke-width="1.2"/>'
+        f'<line x1="24" y1="57" x2="616" y2="57" stroke="{LINE}" stroke-width="1.2"/>'
         f"{body}"
         f"</svg>"
     )
@@ -460,12 +475,12 @@ def _render_unit_economics_waterfall(subtitle: str = "") -> str:
     kpis = (
         f'<rect x="434" y="84" width="182" height="114" rx="8" fill="{LATTE}" stroke="{BORDER}" stroke-width="1.2"/>'
         f'<text x="448" y="106" fill="{COCOA_MUTED}" font-family="{FONT_MONO}" font-size="9.2" font-weight="700">SERVING POWER</text>'
-        f'<text x="448" y="144" fill="{RUST}" font-family="{FONT_SANS}" font-size="32" font-weight="800">8×</text>'
+        f'<text x="448" y="144" fill="{RUST}" font-family="{FONT_DISPLAY}" font-size="32" font-weight="700">8×</text>'
         f'<text x="448" y="164" fill="{ESPRESSO_DEEP}" font-family="{FONT_SANS}" font-size="11" font-weight="700">Power Drop</text>'
         f'<text x="448" y="182" fill="{COCOA_DARK}" font-family="{FONT_SANS}" font-size="9.5">Fast local memory + small math</text>'
         f'<rect x="434" y="214" width="182" height="120" rx="8" fill="{LATTE}" stroke="{BORDER}" stroke-width="1.2"/>'
         f'<text x="448" y="236" fill="{COCOA_MUTED}" font-family="{FONT_MONO}" font-size="9.2" font-weight="700">COOLING LOOP COST</text>'
-        f'<text x="448" y="274" fill="{ESPRESSO_DEEP}" font-family="{FONT_SANS}" font-size="25" font-weight="800">$1.77M</text>'
+        f'<text x="448" y="274" fill="{ESPRESSO_DEEP}" font-family="{FONT_DISPLAY}" font-size="25" font-weight="700">$1.77M</text>'
         f'<text x="448" y="294" fill="{ESPRESSO}" font-family="{FONT_SANS}" font-size="11" font-weight="700">Build Cost per MW</text>'
         f'<text x="448" y="314" fill="{COCOA_DARK}" font-family="{FONT_SANS}" font-size="9.5">High-voltage rack + cold plates</text>'
     )
@@ -756,23 +771,24 @@ def _render_iso_energy_800vdc(subtitle: str = "") -> str:
     ox, oy, sc = 260.0, 290.0, 24.0
     parts: list[str] = []
 
-    # Floor slab
-    parts.append(_iso_box(-5.5, -2.5, -0.4, 13.0, 6.2, 0.4, ox, oy, sc, LATTE, BORDER, LATTE_DEEP, COCOA_MUTED))
+    # Floor slab (quiet sand ground)
+    parts.append(_iso_box(-5.5, -2.5, -0.4, 13.0, 6.2, 0.4, ox, oy, sc, SAND, FACE_LEFT, FACE_RIGHT, LINE_STRONG, 1.0))
 
-    # Left: High-Voltage Power Rack
-    parts.append(_iso_box(-4.2, -1.2, 0.0, 2.2, 2.6, 5.4, ox, oy, sc, CREMA_LIGHT, ESPRESSO, COCOA_DARK, ESPRESSO_DEEP, 1.1))
-    parts.append(_iso_box(-3.6, 1.4, 0.6, 1.0, 0.25, 4.2, ox, oy, sc, RUST_WASH, RUST, RUST, ESPRESSO_DEEP, 0.8))
+    # Left: High-Voltage Power Rack (3-tone house-kit paper block)
+    parts.append(_iso_box(-4.2, -1.2, 0.0, 2.2, 2.6, 5.4, ox, oy, sc, FACE_TOP, FACE_LEFT, FACE_RIGHT, INK, 1.1))
+    parts.append(_iso_box(-3.6, 1.4, 0.6, 1.0, 0.25, 4.2, ox, oy, sc, SAND, LINE_STRONG, MUTE, INK, 0.85))
 
-    # Center: Liquid-Cooled Server Rack (5 stacked trays)
+    # Center: Liquid-Cooled Server Rack (5 stacked trays in 3-tone house-kit paper)
     for b in range(5):
         bz = 0.2 + b * 1.15
-        parts.append(_iso_box(-0.5, -1.4, bz, 3.2, 3.0, 0.85, ox, oy, sc, LATTE_DEEP, ESPRESSO, COCOA_DARK, ESPRESSO_DEEP, 0.9))
-        parts.append(_iso_box(-0.4, 1.6, bz + 0.25, 3.0, 0.12, 0.3, ox, oy, sc, CREMA_LIGHT, CREMA, COCOA_MUTED, ESPRESSO_DEEP, 0.5))
+        parts.append(_iso_box(-0.5, -1.4, bz, 3.2, 3.0, 0.85, ox, oy, sc, FACE_TOP, FACE_LEFT, FACE_RIGHT, INK, 1.0))
+        # ONE focal element: liquid cold-plate manifold strip in rust-wash/rust
+        parts.append(_iso_box(-0.4, 1.6, bz + 0.25, 3.0, 0.12, 0.3, ox, oy, sc, RUST_WASH, RUST, RUST, INK, 0.65))
 
-    # Right: Cooling Loop Unit
-    parts.append(_iso_box(4.2, -1.2, 0.0, 2.0, 2.6, 4.2, ox, oy, sc, CREMA, COCOA_DARK, COCOA_MUTED, ESPRESSO_DEEP, 1.1))
+    # Right: Cooling Loop Unit (3-tone house-kit paper block)
+    parts.append(_iso_box(4.2, -1.2, 0.0, 2.0, 2.6, 4.2, ox, oy, sc, FACE_TOP, FACE_LEFT, FACE_RIGHT, INK, 1.1))
 
-    # Pipes & Drip-Free Plugs
+    # Pipes & Drip-Free Plugs (focal warm return loop in Rust)
     c1 = _iso_pt(4.2, 0.0, 1.1, ox, oy, sc)
     c2 = _iso_pt(2.7, 0.0, 1.1, ox, oy, sc)
     h1 = _iso_pt(2.7, 0.8, 4.4, ox, oy, sc)
@@ -781,27 +797,27 @@ def _render_iso_energy_800vdc(subtitle: str = "") -> str:
     p2 = _iso_pt(-0.5, 0.2, 3.6, ox, oy, sc)
 
     parts.append(
-        f'<line x1="{p1[0]}" y1="{p1[1]}" x2="{p2[0]}" y2="{p2[1]}" stroke="{ESPRESSO}" stroke-width="5" stroke-linecap="round"/>'
-        f'<line x1="{c1[0]}" y1="{c1[1]}" x2="{c2[0]}" y2="{c2[1]}" stroke="{COCOA_MUTED}" stroke-width="5" stroke-linecap="round"/>'
-        f'<line x1="{h1[0]}" y1="{h1[1]}" x2="{h2[0]}" y2="{h2[1]}" stroke="{RUST}" stroke-width="5" stroke-linecap="round"/>'
-        f'<circle cx="{(c1[0] + c2[0]) / 2}" cy="{(c1[1] + c2[1]) / 2}" r="5" fill="{PAPER}" stroke="{ESPRESSO}" stroke-width="2"/>'
-        f'<circle cx="{(h1[0] + h2[0]) / 2}" cy="{(h1[1] + h2[1]) / 2}" r="5" fill="{PAPER}" stroke="{RUST}" stroke-width="2"/>'
+        f'<line x1="{p1[0]}" y1="{p1[1]}" x2="{p2[0]}" y2="{p2[1]}" stroke="{INK}" stroke-width="4.5" stroke-linecap="round"/>'
+        f'<line x1="{c1[0]}" y1="{c1[1]}" x2="{c2[0]}" y2="{c2[1]}" stroke="{QUIET}" stroke-width="4.5" stroke-linecap="round"/>'
+        f'<line x1="{h1[0]}" y1="{h1[1]}" x2="{h2[0]}" y2="{h2[1]}" stroke="{RUST}" stroke-width="4.8" stroke-linecap="round"/>'
+        f'<circle cx="{(c1[0] + c2[0]) / 2}" cy="{(c1[1] + c2[1]) / 2}" r="5" fill="{CARD}" stroke="{INK}" stroke-width="1.8"/>'
+        f'<circle cx="{(h1[0] + h2[0]) / 2}" cy="{(h1[1] + h2[1]) / 2}" r="5.5" fill="{RUST_WASH}" stroke="{RUST}" stroke-width="2"/>'
     )
 
     # Callout boxes
     parts.append(
-        f'<rect x="24" y="74" width="174" height="54" rx="6" fill="{PAPER}" stroke="{BORDER}" stroke-width="1.1"/>'
+        f'<rect x="24" y="74" width="174" height="54" rx="6" fill="{CARD}" stroke="{LINE_STRONG}" stroke-width="1.1"/>'
         f'<text x="34" y="92" fill="{ESPRESSO}" font-family="{FONT_MONO}" font-size="8.8" font-weight="700">HIGH-VOLTAGE POWER</text>'
-        f'<text x="34" y="108" fill="{ESPRESSO_DEEP}" font-family="{FONT_SANS}" font-size="10.2" font-weight="700">Thinner Copper Wires</text>'
-        f'<text x="34" y="122" fill="{COCOA_MUTED}" font-family="{FONT_SANS}" font-size="9">Less Heat Lost in Delivery</text>'
+        f'<text x="34" y="108" fill="{INK}" font-family="{FONT_SANS}" font-size="10.2" font-weight="700">Thinner Copper Wires</text>'
+        f'<text x="34" y="122" fill="{QUIET}" font-family="{FONT_SANS}" font-size="9">Less Heat Lost in Delivery</text>'
         f'<rect x="434" y="74" width="182" height="54" rx="6" fill="{RUST_WASH}" stroke="{RUST}" stroke-width="1.1"/>'
         f'<text x="444" y="92" fill="{RUST}" font-family="{FONT_MONO}" font-size="8.8" font-weight="700">LIQUID COLD PLATES</text>'
-        f'<text x="444" y="108" fill="{ESPRESSO_DEEP}" font-family="{FONT_SANS}" font-size="10.2" font-weight="700">195,636 Drip-Free Plugs</text>'
-        f'<text x="444" y="122" fill="{COCOA_DARK}" font-family="{FONT_SANS}" font-size="9">Per 100 MW Site · $1.77M/MW</text>'
-        f'<rect x="24" y="380" width="592" height="28" rx="5" fill="{LATTE}" stroke="{GRID_LINE}"/>'
-        f'<rect x="38" y="390" width="14" height="8" rx="2" fill="{ESPRESSO}"/><text x="58" y="398" fill="{ESPRESSO_DEEP}" font-family="{FONT_SANS}" font-size="10">High-Voltage Line</text>'
-        f'<rect x="192" y="390" width="14" height="8" rx="2" fill="{COCOA_MUTED}"/><text x="212" y="398" fill="{ESPRESSO_DEEP}" font-family="{FONT_SANS}" font-size="10">Cool Liquid In</text>'
-        f'<rect x="326" y="390" width="14" height="8" rx="2" fill="{RUST}"/><text x="346" y="398" fill="{ESPRESSO_DEEP}" font-family="{FONT_SANS}" font-size="10">Warm Return Loop</text>'
+        f'<text x="444" y="108" fill="{INK}" font-family="{FONT_SANS}" font-size="10.2" font-weight="700">195,636 Drip-Free Plugs</text>'
+        f'<text x="444" y="122" fill="{MUTE}" font-family="{FONT_SANS}" font-size="9">Per 100 MW Site · $1.77M/MW</text>'
+        f'<rect x="24" y="380" width="592" height="28" rx="5" fill="{SAND}" stroke="{LINE}"/>'
+        f'<rect x="38" y="390" width="14" height="8" rx="2" fill="{INK}"/><text x="58" y="398" fill="{INK}" font-family="{FONT_SANS}" font-size="10">High-Voltage Line</text>'
+        f'<rect x="192" y="390" width="14" height="8" rx="2" fill="{QUIET}"/><text x="212" y="398" fill="{INK}" font-family="{FONT_SANS}" font-size="10">Cool Liquid In</text>'
+        f'<rect x="326" y="390" width="14" height="8" rx="2" fill="{RUST}"/><text x="346" y="398" fill="{INK}" font-family="{FONT_SANS}" font-size="10">Cold Plates &amp; Warm Return</text>'
         f'<text x="602" y="398" text-anchor="end" fill="{RUST}" font-family="{FONT_MONO}" font-size="9.2" font-weight="700">195,636 PLUGS / 100 MW</text>'
     )
 
@@ -824,50 +840,50 @@ def _render_iso_sensing_fusion(subtitle: str = "") -> str:
     ox, oy, sc = 315.0, 260.0, 21.0
     parts: list[str] = []
 
-    # Bottom Output Slab: Shared 64-Number Summary
-    parts.append(_iso_box(-3.5, -2.5, -3.2, 7.0, 5.0, 0.8, ox, oy, sc, CREMA_LIGHT, ESPRESSO, COCOA_DARK, ESPRESSO_DEEP, 1.2))
+    # Bottom Output Slab: Shared 64-Number Summary (3-tone house-kit paper)
+    parts.append(_iso_box(-3.5, -2.5, -3.2, 7.0, 5.0, 0.8, ox, oy, sc, FACE_TOP, FACE_LEFT, FACE_RIGHT, INK, 1.2))
 
-    # Middle Core: Shared Combine Block
-    parts.append(_iso_box(-1.8, -1.5, -0.6, 3.6, 3.0, 1.8, ox, oy, sc, RUST_WASH, RUST, ESPRESSO, ESPRESSO_DEEP, 1.2))
+    # ONE focal element: Middle Core Shared Combine Block (rust-wash top + rust highlight)
+    parts.append(_iso_box(-1.8, -1.5, -0.6, 3.6, 3.0, 1.8, ox, oy, sc, RUST_WASH, RUST, FACE_RIGHT, RUST, 1.3))
 
-    # Top 5 Sense Tiles
+    # Top 5 Sense Tiles (uniform 3-tone house-kit paper blocks)
     sensors = [
-        (-5.4, -1.8, 3.8, "Camera", LATTE_DEEP),
-        (-2.8, -3.4, 4.4, "Radar", CREMA),
-        (0.0, -3.8, 4.6, "Laser", CREMA_LIGHT),
-        (2.8, -3.0, 4.2, "Touch", RUST_WASH),
-        (4.8, -1.0, 3.6, "Sound", LATTE),
+        (-5.4, -1.8, 3.8, "Camera"),
+        (-2.8, -3.4, 4.4, "Radar"),
+        (0.0, -3.8, 4.6, "Laser"),
+        (2.8, -3.0, 4.2, "Touch"),
+        (4.8, -1.0, 3.6, "Sound"),
     ]
     core_top = _iso_pt(0.0, 0.0, 1.2, ox, oy, sc)
-    for sx, sy, sz, lbl, top_col in sensors:
+    for sx, sy, sz, lbl in sensors:
         src = _iso_pt(sx + 0.7, sy + 0.7, sz, ox, oy, sc)
         parts.append(
-            f'<line x1="{src[0]}" y1="{src[1]}" x2="{core_top[0]}" y2="{core_top[1]}" stroke="{COCOA_MUTED}" stroke-width="1.6" stroke-dasharray="4 3"/>'
+            f'<line x1="{src[0]}" y1="{src[1]}" x2="{core_top[0]}" y2="{core_top[1]}" stroke="{QUIET}" stroke-width="1.5" stroke-dasharray="4 3"/>'
         )
-        parts.append(_iso_box(sx, sy, sz, 1.4, 1.4, 0.55, ox, oy, sc, top_col, ESPRESSO, COCOA_DARK, ESPRESSO_DEEP, 0.9))
+        parts.append(_iso_box(sx, sy, sz, 1.4, 1.4, 0.55, ox, oy, sc, FACE_TOP, FACE_LEFT, FACE_RIGHT, INK, 1.0))
         top_pt = _iso_pt(sx + 0.7, sy + 0.7, sz + 0.95, ox, oy, sc)
         parts.append(
-            f'<text x="{top_pt[0]}" y="{top_pt[1] - 4}" text-anchor="middle" fill="{ESPRESSO_DEEP}" font-family="{FONT_SANS}" font-size="9.8" font-weight="700">{_esc(lbl)}</text>'
+            f'<text x="{top_pt[0]}" y="{top_pt[1] - 4}" text-anchor="middle" fill="{INK}" font-family="{FONT_SANS}" font-size="9.8" font-weight="700">{_esc(lbl)}</text>'
         )
 
     c_bot = _iso_pt(0.0, 0.0, -0.7, ox, oy, sc)
     s_top = _iso_pt(0.0, 0.0, -2.3, ox, oy, sc)
     parts.append(
-        f'<line x1="{c_bot[0]}" y1="{c_bot[1]}" x2="{s_top[0]}" y2="{s_top[1]}" stroke="{RUST}" stroke-width="3"/>'
+        f'<line x1="{c_bot[0]}" y1="{c_bot[1]}" x2="{s_top[0]}" y2="{s_top[1]}" stroke="{RUST}" stroke-width="2.8"/>'
         f'<polygon points="{s_top[0]},{s_top[1] + 2} {s_top[0] - 5},{s_top[1] - 7} {s_top[0] + 5},{s_top[1] - 7}" fill="{RUST}"/>'
     )
 
     parts.append(
-        f'<rect x="24" y="264" width="166" height="58" rx="6" fill="{PAPER}" stroke="{BORDER}" stroke-width="1.1"/>'
+        f'<rect x="24" y="264" width="166" height="58" rx="6" fill="{CARD}" stroke="{LINE_STRONG}" stroke-width="1.1"/>'
         f'<text x="34" y="283" fill="{ESPRESSO}" font-family="{FONT_MONO}" font-size="8.8" font-weight="700">FIVE-SENSE MERGE</text>'
-        f'<text x="34" y="299" fill="{ESPRESSO_DEEP}" font-family="{FONT_SANS}" font-size="10.2" font-weight="700">Time-Matched Streams</text>'
-        f'<text x="34" y="313" fill="{COCOA_MUTED}" font-family="{FONT_SANS}" font-size="9">Every Sensor Aligned Fast</text>'
+        f'<text x="34" y="299" fill="{INK}" font-family="{FONT_SANS}" font-size="10.2" font-weight="700">Time-Matched Streams</text>'
+        f'<text x="34" y="313" fill="{QUIET}" font-family="{FONT_SANS}" font-size="9">Every Sensor Aligned Fast</text>'
         f'<rect x="450" y="264" width="166" height="58" rx="6" fill="{RUST_WASH}" stroke="{RUST}" stroke-width="1.1"/>'
-        f'<text x="460" y="283" fill="{RUST}" font-family="{FONT_MONO}" font-size="8.8" font-weight="700">64-NUMBER SUMMARY</text>'
-        f'<text x="460" y="299" fill="{ESPRESSO_DEEP}" font-family="{FONT_SANS}" font-size="10.2" font-weight="700">No Single-Sense Blind Spot</text>'
-        f'<text x="460" y="313" fill="{COCOA_DARK}" font-family="{FONT_SANS}" font-size="9">Works in Fog, Dark &amp; Contact</text>'
-        f'<rect x="24" y="380" width="592" height="28" rx="5" fill="{LATTE}" stroke="{GRID_LINE}"/>'
-        f'<text x="320" y="398" text-anchor="middle" fill="{ESPRESSO_DEEP}" font-family="{FONT_MONO}" font-size="9.2">CAMERA · RADAR · LASER · TOUCH · SOUND → ONE SHARED 64-NUMBER SUMMARY</text>'
+        f'<text x="460" y="283" fill="{RUST}" font-family="{FONT_MONO}" font-size="8.8" font-weight="700">SHARED COMBINE CORE</text>'
+        f'<text x="460" y="299" fill="{INK}" font-family="{FONT_SANS}" font-size="10.2" font-weight="700">No Single-Sense Blind Spot</text>'
+        f'<text x="460" y="313" fill="{MUTE}" font-family="{FONT_SANS}" font-size="9">Works in Fog, Dark &amp; Contact</text>'
+        f'<rect x="24" y="380" width="592" height="28" rx="5" fill="{SAND}" stroke="{LINE}"/>'
+        f'<text x="320" y="398" text-anchor="middle" fill="{INK}" font-family="{FONT_MONO}" font-size="9.2">CAMERA · RADAR · LASER · TOUCH · SOUND → ONE SHARED 64-NUMBER SUMMARY</text>'
     )
 
     return _svg_shell(
@@ -889,22 +905,22 @@ def _render_iso_bio_wetlab(subtitle: str = "") -> str:
     ox, oy, sc = 285.0, 265.0, 22.0
     parts: list[str] = []
 
-    # Left: Design Planner Slab
-    parts.append(_iso_box(-6.0, -1.6, 0.0, 3.0, 3.2, 1.4, ox, oy, sc, CREMA_LIGHT, ESPRESSO, COCOA_DARK, ESPRESSO_DEEP, 1.1))
+    # Left: Design Planner Slab (3-tone house-kit paper)
+    parts.append(_iso_box(-6.0, -1.6, 0.0, 3.0, 3.2, 1.4, ox, oy, sc, FACE_TOP, FACE_LEFT, FACE_RIGHT, INK, 1.1))
     m1 = _iso_pt(-4.8, -0.4, 2.3, ox, oy, sc)
     m2 = _iso_pt(-3.9, 0.5, 2.8, ox, oy, sc)
     m3 = _iso_pt(-4.5, 0.9, 1.9, ox, oy, sc)
     parts.append(
-        f'<line x1="{m1[0]}" y1="{m1[1]}" x2="{m2[0]}" y2="{m2[1]}" stroke="{ESPRESSO}" stroke-width="2"/>'
-        f'<line x1="{m2[0]}" y1="{m2[1]}" x2="{m3[0]}" y2="{m3[1]}" stroke="{COCOA_MUTED}" stroke-width="2"/>'
-        f'<line x1="{m1[0]}" y1="{m1[1]}" x2="{m3[0]}" y2="{m3[1]}" stroke="{RUST}" stroke-width="2"/>'
-        f'<circle cx="{m1[0]}" cy="{m1[1]}" r="5.5" fill="{ESPRESSO}" stroke="{PAPER}" stroke-width="1.2"/>'
-        f'<circle cx="{m2[0]}" cy="{m2[1]}" r="6.5" fill="{RUST}" stroke="{PAPER}" stroke-width="1.2"/>'
-        f'<circle cx="{m3[0]}" cy="{m3[1]}" r="5" fill="{CREMA}" stroke="{ESPRESSO}" stroke-width="1.2"/>'
+        f'<line x1="{m1[0]}" y1="{m1[1]}" x2="{m2[0]}" y2="{m2[1]}" stroke="{INK}" stroke-width="1.8"/>'
+        f'<line x1="{m2[0]}" y1="{m2[1]}" x2="{m3[0]}" y2="{m3[1]}" stroke="{QUIET}" stroke-width="1.8"/>'
+        f'<line x1="{m1[0]}" y1="{m1[1]}" x2="{m3[0]}" y2="{m3[1]}" stroke="{MUTE}" stroke-width="1.8"/>'
+        f'<circle cx="{m1[0]}" cy="{m1[1]}" r="5.5" fill="{ESPRESSO}" stroke="{CARD}" stroke-width="1.2"/>'
+        f'<circle cx="{m2[0]}" cy="{m2[1]}" r="6.5" fill="{CARD}" stroke="{INK}" stroke-width="1.5"/>'
+        f'<circle cx="{m3[0]}" cy="{m3[1]}" r="5" fill="{SAND}" stroke="{INK}" stroke-width="1.2"/>'
     )
 
-    # Center: Tiny Fluid Channels Chip
-    parts.append(_iso_box(-1.2, -1.8, 0.0, 3.8, 3.6, 0.65, ox, oy, sc, PAPER, BORDER, LATTE_DEEP, ESPRESSO, 1.2))
+    # Center: Tiny Fluid Channels Chip (3-tone house-kit paper)
+    parts.append(_iso_box(-1.2, -1.8, 0.0, 3.8, 3.6, 0.65, ox, oy, sc, FACE_TOP, FACE_LEFT, FACE_RIGHT, INK, 1.1))
     ch_pts = [
         _iso_pt(-0.6, -1.0, 0.68, ox, oy, sc),
         _iso_pt(1.8, -1.0, 0.68, ox, oy, sc),
@@ -915,41 +931,41 @@ def _render_iso_bio_wetlab(subtitle: str = "") -> str:
     ]
     ch_d = "M " + " L ".join(f"{px},{py}" for px, py in ch_pts)
     parts.append(
-        f'<path d="{ch_d}" fill="none" stroke="{ESPRESSO}" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round"/>'
-        f'<circle cx="{ch_pts[0][0]}" cy="{ch_pts[0][1]}" r="4" fill="{RUST}"/>'
-        f'<circle cx="{ch_pts[-1][0]}" cy="{ch_pts[-1][1]}" r="4" fill="{ESPRESSO}"/>'
+        f'<path d="{ch_d}" fill="none" stroke="{INK}" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/>'
+        f'<circle cx="{ch_pts[0][0]}" cy="{ch_pts[0][1]}" r="3.8" fill="{MUTE}"/>'
+        f'<circle cx="{ch_pts[-1][0]}" cy="{ch_pts[-1][1]}" r="3.8" fill="{INK}"/>'
     )
 
-    # Right: Real Lab Test Bench
-    parts.append(_iso_box(4.2, -1.6, 0.0, 3.0, 3.2, 1.4, ox, oy, sc, LATTE_DEEP, ESPRESSO, COCOA_DARK, ESPRESSO_DEEP, 1.1))
-    parts.append(_iso_box(5.2, -1.0, 1.4, 0.8, 0.8, 2.2, ox, oy, sc, CREMA, COCOA_DARK, COCOA_MUTED, ESPRESSO_DEEP, 0.9))
+    # Right: Real Lab Test Bench (3-tone house-kit paper)
+    parts.append(_iso_box(4.2, -1.6, 0.0, 3.0, 3.2, 1.4, ox, oy, sc, FACE_TOP, FACE_LEFT, FACE_RIGHT, INK, 1.1))
+    parts.append(_iso_box(5.2, -1.0, 1.4, 0.8, 0.8, 2.2, ox, oy, sc, FACE_TOP, FACE_LEFT, FACE_RIGHT, INK, 1.0))
 
     a1_s = _iso_pt(-2.9, 0.0, 0.8, ox, oy, sc)
     a1_e = _iso_pt(-1.3, 0.0, 0.8, ox, oy, sc)
     a2_s = _iso_pt(2.7, 0.0, 0.8, ox, oy, sc)
     a2_e = _iso_pt(4.1, 0.0, 0.8, ox, oy, sc)
     parts.append(
-        f'<line x1="{a1_s[0]}" y1="{a1_s[1]}" x2="{a1_e[0]}" y2="{a1_e[1]}" stroke="{ESPRESSO}" stroke-width="2.5"/>'
-        f'<line x1="{a2_s[0]}" y1="{a2_s[1]}" x2="{a2_e[0]}" y2="{a2_e[1]}" stroke="{ESPRESSO}" stroke-width="2.5"/>'
+        f'<line x1="{a1_s[0]}" y1="{a1_s[1]}" x2="{a1_e[0]}" y2="{a1_e[1]}" stroke="{INK}" stroke-width="2.2"/>'
+        f'<line x1="{a2_s[0]}" y1="{a2_s[1]}" x2="{a2_e[0]}" y2="{a2_e[1]}" stroke="{INK}" stroke-width="2.2"/>'
     )
 
-    # Update loop back to Design
+    # ONE focal element: Real Lab Feedback Return Loop (Rust + Rust-Wash)
     parts.append(
-        f'<path d="M 488 318 C 460 364, 180 364, 140 288" fill="none" stroke="{RUST}" stroke-width="2.2" stroke-dasharray="5 3"/>'
+        f'<path d="M 488 318 C 460 364, 180 364, 140 288" fill="none" stroke="{RUST}" stroke-width="2.4" stroke-dasharray="5 3"/>'
         f'<polygon points="138,283 135,294 145,291" fill="{RUST}"/>'
         f'<rect x="224" y="338" width="196" height="22" rx="11" fill="{RUST_WASH}" stroke="{RUST}" stroke-width="1"/>'
         f'<text x="322" y="352.5" text-anchor="middle" fill="{RUST}" font-family="{FONT_MONO}" font-size="8.8" font-weight="700">4. UPDATE FROM REAL LAB RESULT</text>'
     )
 
     parts.append(
-        f'<text x="128" y="94" text-anchor="middle" fill="{ESPRESSO_DEEP}" font-family="{FONT_MONO}" font-size="9.2" font-weight="700">1. DESIGN</text>'
-        f'<text x="128" y="109" text-anchor="middle" fill="{COCOA_MUTED}" font-family="{FONT_SANS}" font-size="9.4">Pick Top Candidates</text>'
-        f'<text x="312" y="94" text-anchor="middle" fill="{ESPRESSO_DEEP}" font-family="{FONT_MONO}" font-size="9.2" font-weight="700">2. TINY FLUID CHANNELS</text>'
-        f'<text x="312" y="109" text-anchor="middle" fill="{COCOA_MUTED}" font-family="{FONT_SANS}" font-size="9.4">Run Many Tiny Drops</text>'
-        f'<text x="502" y="94" text-anchor="middle" fill="{ESPRESSO_DEEP}" font-family="{FONT_MONO}" font-size="9.2" font-weight="700">3. REAL LAB TEST</text>'
-        f'<text x="502" y="109" text-anchor="middle" fill="{COCOA_MUTED}" font-family="{FONT_SANS}" font-size="9.4">Measure Pass or Fail</text>'
-        f'<rect x="24" y="380" width="592" height="28" rx="5" fill="{LATTE}" stroke="{GRID_LINE}"/>'
-        f'<text x="320" y="398" text-anchor="middle" fill="{ESPRESSO_DEEP}" font-family="{FONT_MONO}" font-size="9.2">WALL FIXED: SLOW FEEDBACK · EVERY REAL LAB TEST UPDATES THE NEXT DESIGN</text>'
+        f'<text x="128" y="94" text-anchor="middle" fill="{INK}" font-family="{FONT_MONO}" font-size="9.2" font-weight="700">1. DESIGN</text>'
+        f'<text x="128" y="109" text-anchor="middle" fill="{QUIET}" font-family="{FONT_SANS}" font-size="9.4">Pick Top Candidates</text>'
+        f'<text x="312" y="94" text-anchor="middle" fill="{INK}" font-family="{FONT_MONO}" font-size="9.2" font-weight="700">2. TINY FLUID CHANNELS</text>'
+        f'<text x="312" y="109" text-anchor="middle" fill="{QUIET}" font-family="{FONT_SANS}" font-size="9.4">Run Many Tiny Drops</text>'
+        f'<text x="502" y="94" text-anchor="middle" fill="{INK}" font-family="{FONT_MONO}" font-size="9.2" font-weight="700">3. REAL LAB TEST</text>'
+        f'<text x="502" y="109" text-anchor="middle" fill="{QUIET}" font-family="{FONT_SANS}" font-size="9.4">Measure Pass or Fail</text>'
+        f'<rect x="24" y="380" width="592" height="28" rx="5" fill="{SAND}" stroke="{LINE}"/>'
+        f'<text x="320" y="398" text-anchor="middle" fill="{INK}" font-family="{FONT_MONO}" font-size="9.2">WALL FIXED: SLOW FEEDBACK · EVERY REAL LAB TEST UPDATES THE NEXT DESIGN</text>'
     )
 
     return _svg_shell(
@@ -971,34 +987,34 @@ def _render_iso_software_factory(subtitle: str = "") -> str:
     ox, oy, sc = 278.0, 266.0, 21.0
     parts: list[str] = []
 
-    # Stage 1: Code Map Slab
-    parts.append(_iso_box(-6.6, -1.6, 0.0, 2.8, 3.2, 1.5, ox, oy, sc, LATTE_DEEP, ESPRESSO, COCOA_DARK, ESPRESSO_DEEP, 1.1))
+    # Stage 1: Code Map Slab (3-tone house-kit paper)
+    parts.append(_iso_box(-6.6, -1.6, 0.0, 2.8, 3.2, 1.5, ox, oy, sc, FACE_TOP, FACE_LEFT, FACE_RIGHT, INK, 1.1))
     g1 = _iso_pt(-5.8, -0.6, 1.6, ox, oy, sc)
     g2 = _iso_pt(-4.6, -0.4, 1.6, ox, oy, sc)
     g3 = _iso_pt(-5.2, 0.6, 1.6, ox, oy, sc)
     parts.append(
-        f'<line x1="{g1[0]}" y1="{g1[1]}" x2="{g2[0]}" y2="{g2[1]}" stroke="{ESPRESSO}" stroke-width="1.6"/>'
-        f'<line x1="{g2[0]}" y1="{g2[1]}" x2="{g3[0]}" y2="{g3[1]}" stroke="{ESPRESSO}" stroke-width="1.6"/>'
-        f'<circle cx="{g1[0]}" cy="{g1[1]}" r="3.5" fill="{ESPRESSO}"/>'
-        f'<circle cx="{g2[0]}" cy="{g2[1]}" r="3.5" fill="{ESPRESSO}"/>'
-        f'<circle cx="{g3[0]}" cy="{g3[1]}" r="3.5" fill="{RUST}"/>'
+        f'<line x1="{g1[0]}" y1="{g1[1]}" x2="{g2[0]}" y2="{g2[1]}" stroke="{INK}" stroke-width="1.5"/>'
+        f'<line x1="{g2[0]}" y1="{g2[1]}" x2="{g3[0]}" y2="{g3[1]}" stroke="{INK}" stroke-width="1.5"/>'
+        f'<circle cx="{g1[0]}" cy="{g1[1]}" r="3.5" fill="{INK}"/>'
+        f'<circle cx="{g2[0]}" cy="{g2[1]}" r="3.5" fill="{INK}"/>'
+        f'<circle cx="{g3[0]}" cy="{g3[1]}" r="3.5" fill="{MUTE}"/>'
     )
 
-    # Stage 2: Locked Test Box (Outer cage + inner runner)
-    parts.append(_iso_box(-1.6, -1.2, 0.3, 2.4, 2.4, 1.6, ox, oy, sc, CREMA_LIGHT, COCOA_DARK, COCOA_MUTED, ESPRESSO_DEEP, 1.0))
-    parts.append(_iso_box(-2.1, -1.7, 0.0, 3.4, 3.4, 2.6, ox, oy, sc, "none", "none", "none", ESPRESSO, 1.6, 0.9))
+    # Stage 2: Locked Test Box (3-tone inner runner + crisp ink outer cage)
+    parts.append(_iso_box(-1.6, -1.2, 0.3, 2.4, 2.4, 1.6, ox, oy, sc, FACE_TOP, FACE_LEFT, FACE_RIGHT, INK, 1.0))
+    parts.append(_iso_box(-2.1, -1.7, 0.0, 3.4, 3.4, 2.6, ox, oy, sc, "none", "none", "none", INK, 1.5, 0.9))
 
-    # Stage 3: Pass/Fail Rule Gate
-    parts.append(_iso_box(3.2, -1.8, 0.0, 1.0, 3.6, 3.4, ox, oy, sc, RUST_WASH, RUST, ESPRESSO, ESPRESSO_DEEP, 1.2))
+    # ONE focal element: Stage 3 Pass/Fail Rule Gate (rust-wash + rust highlight)
+    parts.append(_iso_box(3.2, -1.8, 0.0, 1.0, 3.6, 3.4, ox, oy, sc, RUST_WASH, RUST, FACE_RIGHT, RUST, 1.3))
 
-    # Stage 4: Signed Release Slab
-    parts.append(_iso_box(5.6, -1.4, 0.0, 2.4, 2.8, 1.5, ox, oy, sc, CREMA, ESPRESSO, COCOA_DARK, ESPRESSO_DEEP, 1.2))
+    # Stage 4: Signed Release Slab (3-tone house-kit paper)
+    parts.append(_iso_box(5.6, -1.4, 0.0, 2.4, 2.8, 1.5, ox, oy, sc, FACE_TOP, FACE_LEFT, FACE_RIGHT, INK, 1.1))
 
     f1 = (_iso_pt(-3.7, 0.0, 0.9, ox, oy, sc), _iso_pt(-2.1, 0.0, 0.9, ox, oy, sc))
     f2 = (_iso_pt(1.3, 0.0, 1.2, ox, oy, sc), _iso_pt(3.1, 0.0, 1.2, ox, oy, sc))
     f3 = (_iso_pt(4.3, 0.0, 1.2, ox, oy, sc), _iso_pt(5.5, 0.0, 1.2, ox, oy, sc))
     for p_start, p_end in (f1, f2, f3):
-        parts.append(f'<line x1="{p_start[0]}" y1="{p_start[1]}" x2="{p_end[0]}" y2="{p_end[1]}" stroke="{ESPRESSO}" stroke-width="2.4"/>')
+        parts.append(f'<line x1="{p_start[0]}" y1="{p_start[1]}" x2="{p_end[0]}" y2="{p_end[1]}" stroke="{INK}" stroke-width="2.2"/>')
 
     rej_s = _iso_pt(3.7, 1.8, 0.6, ox, oy, sc)
     parts.append(
@@ -1007,16 +1023,16 @@ def _render_iso_software_factory(subtitle: str = "") -> str:
     )
 
     parts.append(
-        f'<text x="108" y="94" text-anchor="middle" fill="{ESPRESSO_DEEP}" font-family="{FONT_MONO}" font-size="9.2" font-weight="700">CODE MAP</text>'
-        f'<text x="108" y="109" text-anchor="middle" fill="{COCOA_MUTED}" font-family="{FONT_SANS}" font-size="9.2">Saved Context</text>'
-        f'<text x="270" y="94" text-anchor="middle" fill="{ESPRESSO_DEEP}" font-family="{FONT_MONO}" font-size="9.2" font-weight="700">LOCKED TEST BOX</text>'
-        f'<text x="270" y="109" text-anchor="middle" fill="{COCOA_MUTED}" font-family="{FONT_SANS}" font-size="9.2">0 Host Keys Inside</text>'
+        f'<text x="108" y="94" text-anchor="middle" fill="{INK}" font-family="{FONT_MONO}" font-size="9.2" font-weight="700">CODE MAP</text>'
+        f'<text x="108" y="109" text-anchor="middle" fill="{QUIET}" font-family="{FONT_SANS}" font-size="9.2">Saved Context</text>'
+        f'<text x="270" y="94" text-anchor="middle" fill="{INK}" font-family="{FONT_MONO}" font-size="9.2" font-weight="700">LOCKED TEST BOX</text>'
+        f'<text x="270" y="109" text-anchor="middle" fill="{QUIET}" font-family="{FONT_SANS}" font-size="9.2">0 Host Keys Inside</text>'
         f'<text x="412" y="94" text-anchor="middle" fill="{RUST}" font-family="{FONT_MONO}" font-size="9.2" font-weight="700">PASS/FAIL RULE</text>'
-        f'<text x="412" y="109" text-anchor="middle" fill="{COCOA_MUTED}" font-family="{FONT_SANS}" font-size="9.2">Build + Real Tests</text>'
-        f'<text x="540" y="94" text-anchor="middle" fill="{ESPRESSO_DEEP}" font-family="{FONT_MONO}" font-size="9.2" font-weight="700">SIGNED RELEASE</text>'
-        f'<text x="540" y="109" text-anchor="middle" fill="{COCOA_MUTED}" font-family="{FONT_SANS}" font-size="9.2">Checked &amp; Logged</text>'
-        f'<rect x="24" y="380" width="592" height="28" rx="5" fill="{LATTE}" stroke="{GRID_LINE}"/>'
-        f'<text x="320" y="398" text-anchor="middle" fill="{ESPRESSO_DEEP}" font-family="{FONT_MONO}" font-size="9.2">HARD SAFETY WALL · NO UNCHECKED CODE CAN REACH LIVE USERS</text>'
+        f'<text x="412" y="109" text-anchor="middle" fill="{QUIET}" font-family="{FONT_SANS}" font-size="9.2">Build + Real Tests</text>'
+        f'<text x="540" y="94" text-anchor="middle" fill="{INK}" font-family="{FONT_MONO}" font-size="9.2" font-weight="700">SIGNED RELEASE</text>'
+        f'<text x="540" y="109" text-anchor="middle" fill="{QUIET}" font-family="{FONT_SANS}" font-size="9.2">Checked &amp; Logged</text>'
+        f'<rect x="24" y="380" width="592" height="28" rx="5" fill="{SAND}" stroke="{LINE}"/>'
+        f'<text x="320" y="398" text-anchor="middle" fill="{INK}" font-family="{FONT_MONO}" font-size="9.2">HARD SAFETY WALL · NO UNCHECKED CODE CAN REACH LIVE USERS</text>'
     )
 
     return _svg_shell(
@@ -1038,38 +1054,39 @@ def _render_iso_world_robotics(subtitle: str = "") -> str:
     ox, oy, sc = 276.0, 272.0, 22.0
     parts: list[str] = []
 
-    # Left Dual-Layer Slab: Exact Contact Physics (Bottom) + Motion Predictor (Top)
-    parts.append(_iso_box(-5.6, -1.8, 0.0, 4.4, 3.6, 1.1, ox, oy, sc, CREMA, ESPRESSO, COCOA_DARK, ESPRESSO_DEEP, 1.2))
-    parts.append(_iso_box(-5.6, -1.8, 1.8, 4.4, 3.6, 1.1, ox, oy, sc, LATTE_DEEP, COCOA_DARK, COCOA_MUTED, ESPRESSO_DEEP, 1.2))
+    # Left Dual-Layer Slab: Exact Contact Physics (Bottom) + Motion Predictor (Top) in 3-tone paper
+    parts.append(_iso_box(-5.6, -1.8, 0.0, 4.4, 3.6, 1.1, ox, oy, sc, FACE_TOP, FACE_LEFT, FACE_RIGHT, INK, 1.1))
+    parts.append(_iso_box(-5.6, -1.8, 1.8, 4.4, 3.6, 1.1, ox, oy, sc, FACE_TOP, FACE_LEFT, FACE_RIGHT, INK, 1.1))
     for px_o, py_o in [(-5.0, -1.2), (-1.8, -1.2), (-5.0, 1.2), (-1.8, 1.2)]:
         p_bot = _iso_pt(px_o, py_o, 1.1, ox, oy, sc)
         p_top = _iso_pt(px_o, py_o, 1.8, ox, oy, sc)
-        parts.append(f'<line x1="{p_bot[0]}" y1="{p_bot[1]}" x2="{p_top[0]}" y2="{p_top[1]}" stroke="{RUST}" stroke-width="2"/>')
+        parts.append(f'<line x1="{p_bot[0]}" y1="{p_bot[1]}" x2="{p_top[0]}" y2="{p_top[1]}" stroke="{LINE_STRONG}" stroke-width="1.8"/>')
 
-    # Right: Robot Base Platform + Arm
-    parts.append(_iso_box(2.2, -1.8, 0.0, 4.2, 3.6, 0.7, ox, oy, sc, LATTE, BORDER, LATTE_DEEP, ESPRESSO, 1.1))
-    parts.append(_iso_box(3.5, -0.6, 0.7, 1.4, 1.4, 0.9, ox, oy, sc, CREMA_LIGHT, ESPRESSO, COCOA_DARK, ESPRESSO_DEEP, 1.0))
+    # Right: Robot Base Platform + Arm Pedestal in 3-tone paper
+    parts.append(_iso_box(2.2, -1.8, 0.0, 4.2, 3.6, 0.7, ox, oy, sc, SAND, FACE_LEFT, FACE_RIGHT, INK, 1.1))
+    parts.append(_iso_box(3.5, -0.6, 0.7, 1.4, 1.4, 0.9, ox, oy, sc, FACE_TOP, FACE_LEFT, FACE_RIGHT, INK, 1.0))
 
     j0 = _iso_pt(4.2, 0.1, 1.6, ox, oy, sc)
     j1 = _iso_pt(3.6, -0.4, 3.8, ox, oy, sc)
     j2 = _iso_pt(5.4, 0.6, 4.4, ox, oy, sc)
     j3 = _iso_pt(5.9, 1.0, 2.7, ox, oy, sc)
     parts.append(
-        f'<line x1="{j0[0]}" y1="{j0[1]}" x2="{j1[0]}" y2="{j1[1]}" stroke="{ESPRESSO}" stroke-width="9" stroke-linecap="round"/>'
-        f'<line x1="{j1[0]}" y1="{j1[1]}" x2="{j2[0]}" y2="{j2[1]}" stroke="{COCOA_DARK}" stroke-width="7.5" stroke-linecap="round"/>'
-        f'<line x1="{j2[0]}" y1="{j2[1]}" x2="{j3[0]}" y2="{j3[1]}" stroke="{COCOA_MUTED}" stroke-width="5" stroke-linecap="round"/>'
-        f'<circle cx="{j0[0]}" cy="{j0[1]}" r="6.5" fill="{CREMA_LIGHT}" stroke="{ESPRESSO_DEEP}" stroke-width="1.5"/>'
-        f'<circle cx="{j1[0]}" cy="{j1[1]}" r="6" fill="{CREMA}" stroke="{ESPRESSO_DEEP}" stroke-width="1.5"/>'
-        f'<circle cx="{j2[0]}" cy="{j2[1]}" r="5.5" fill="{LATTE}" stroke="{ESPRESSO_DEEP}" stroke-width="1.5"/>'
-        f'<circle cx="{j3[0]}" cy="{j3[1]}" r="10" fill="{RUST_WASH}" stroke="{RUST}" stroke-width="1.4" stroke-dasharray="3 2"/>'
-        f'<circle cx="{j3[0]}" cy="{j3[1]}" r="4" fill="{RUST}"/>'
+        f'<line x1="{j0[0]}" y1="{j0[1]}" x2="{j1[0]}" y2="{j1[1]}" stroke="{ESPRESSO}" stroke-width="8.5" stroke-linecap="round"/>'
+        f'<line x1="{j1[0]}" y1="{j1[1]}" x2="{j2[0]}" y2="{j2[1]}" stroke="{MUTE}" stroke-width="7" stroke-linecap="round"/>'
+        f'<line x1="{j2[0]}" y1="{j2[1]}" x2="{j3[0]}" y2="{j3[1]}" stroke="{QUIET}" stroke-width="4.8" stroke-linecap="round"/>'
+        f'<circle cx="{j0[0]}" cy="{j0[1]}" r="6.5" fill="{FACE_TOP}" stroke="{INK}" stroke-width="1.5"/>'
+        f'<circle cx="{j1[0]}" cy="{j1[1]}" r="6" fill="{FACE_LEFT}" stroke="{INK}" stroke-width="1.5"/>'
+        f'<circle cx="{j2[0]}" cy="{j2[1]}" r="5.5" fill="{FACE_RIGHT}" stroke="{INK}" stroke-width="1.5"/>'
+        # ONE focal element: Force-Limited Gripper Contact Ring + 1,000 Checks/s Feedback Loop
+        f'<circle cx="{j3[0]}" cy="{j3[1]}" r="10.5" fill="{RUST_WASH}" stroke="{RUST}" stroke-width="1.5" stroke-dasharray="3 2"/>'
+        f'<circle cx="{j3[0]}" cy="{j3[1]}" r="4.2" fill="{RUST}"/>'
     )
 
     cmd_s = _iso_pt(-1.1, 0.0, 2.3, ox, oy, sc)
     cmd_e = _iso_pt(2.8, -0.2, 2.3, ox, oy, sc)
     parts.append(
-        f'<line x1="{cmd_s[0]}" y1="{cmd_s[1]}" x2="{cmd_e[0]}" y2="{cmd_e[1]}" stroke="{ESPRESSO}" stroke-width="2.4"/>'
-        f'<polygon points="{cmd_e[0] + 2},{cmd_e[1]} {cmd_e[0] - 7},{cmd_e[1] - 4} {cmd_e[0] - 7},{cmd_e[1] + 4}" fill="{ESPRESSO}"/>'
+        f'<line x1="{cmd_s[0]}" y1="{cmd_s[1]}" x2="{cmd_e[0]}" y2="{cmd_e[1]}" stroke="{INK}" stroke-width="2.2"/>'
+        f'<polygon points="{cmd_e[0] + 2},{cmd_e[1]} {cmd_e[0] - 7},{cmd_e[1] - 4} {cmd_e[0] - 7},{cmd_e[1] + 4}" fill="{INK}"/>'
         f'<path d="M 466 322 C 412 362, 232 362, 184 316" fill="none" stroke="{RUST}" stroke-width="2.2" stroke-dasharray="5 3"/>'
         f'<polygon points="180,312 183,322 191,316" fill="{RUST}"/>'
         f'<rect x="234" y="338" width="192" height="22" rx="11" fill="{RUST_WASH}" stroke="{RUST}" stroke-width="1"/>'
@@ -1077,16 +1094,16 @@ def _render_iso_world_robotics(subtitle: str = "") -> str:
     )
 
     parts.append(
-        f'<rect x="24" y="74" width="198" height="58" rx="6" fill="{PAPER}" stroke="{BORDER}" stroke-width="1.1"/>'
+        f'<rect x="24" y="74" width="198" height="58" rx="6" fill="{CARD}" stroke="{LINE_STRONG}" stroke-width="1.1"/>'
         f'<text x="34" y="92" fill="{ESPRESSO}" font-family="{FONT_MONO}" font-size="8.8" font-weight="700">PHYSICS + PREDICTOR</text>'
-        f'<text x="34" y="108" fill="{ESPRESSO_DEEP}" font-family="{FONT_SANS}" font-size="10.2" font-weight="700">Motion Plan + Exact Contact</text>'
-        f'<text x="34" y="122" fill="{COCOA_MUTED}" font-family="{FONT_SANS}" font-size="9">Blocks Impossible Moves</text>'
-        f'<rect x="434" y="74" width="182" height="58" rx="6" fill="{PAPER}" stroke="{BORDER}" stroke-width="1.1"/>'
+        f'<text x="34" y="108" fill="{INK}" font-family="{FONT_SANS}" font-size="10.2" font-weight="700">Motion Plan + Exact Contact</text>'
+        f'<text x="34" y="122" fill="{QUIET}" font-family="{FONT_SANS}" font-size="9">Blocks Impossible Moves</text>'
+        f'<rect x="434" y="74" width="182" height="58" rx="6" fill="{CARD}" stroke="{LINE_STRONG}" stroke-width="1.1"/>'
         f'<text x="444" y="92" fill="{ESPRESSO}" font-family="{FONT_MONO}" font-size="8.8" font-weight="700">ROBOT ARM LOOP</text>'
-        f'<text x="444" y="108" fill="{ESPRESSO_DEEP}" font-family="{FONT_SANS}" font-size="10.2" font-weight="700">Force-Limited Gripper</text>'
-        f'<text x="444" y="122" fill="{COCOA_MUTED}" font-family="{FONT_SANS}" font-size="9">Safe Touch on Real Parts</text>'
-        f'<rect x="24" y="380" width="592" height="28" rx="5" fill="{LATTE}" stroke="{GRID_LINE}"/>'
-        f'<text x="320" y="398" text-anchor="middle" fill="{ESPRESSO_DEEP}" font-family="{FONT_MONO}" font-size="9.2">EXACT CONTACT RULES STOP FAKE MOTION PLANS BEFORE THE ARM MOVES</text>'
+        f'<text x="444" y="108" fill="{INK}" font-family="{FONT_SANS}" font-size="10.2" font-weight="700">Force-Limited Gripper</text>'
+        f'<text x="444" y="122" fill="{QUIET}" font-family="{FONT_SANS}" font-size="9">Safe Touch on Real Parts</text>'
+        f'<rect x="24" y="380" width="592" height="28" rx="5" fill="{SAND}" stroke="{LINE}"/>'
+        f'<text x="320" y="398" text-anchor="middle" fill="{INK}" font-family="{FONT_MONO}" font-size="9.2">EXACT CONTACT RULES STOP FAKE MOTION PLANS BEFORE THE ARM MOVES</text>'
     )
 
     return _svg_shell(
@@ -1108,44 +1125,44 @@ def _render_iso_silicon_roofline(subtitle: str = "") -> str:
     ox, oy, sc = 278.0, 276.0, 22.0
     parts: list[str] = []
 
-    # Base board
-    parts.append(_iso_box(-6.2, -2.4, -0.45, 13.8, 5.2, 0.45, ox, oy, sc, LATTE, BORDER, LATTE_DEEP, COCOA_MUTED))
+    # Base board (quiet sand ground)
+    parts.append(_iso_box(-6.2, -2.4, -0.45, 13.8, 5.2, 0.45, ox, oy, sc, SAND, FACE_LEFT, FACE_RIGHT, LINE_STRONG, 1.0))
 
-    # Left: Slow Main Chip Memory Stack (4 layers)
+    # Left: Slow Main Chip Memory Stack (4 layers in 3-tone paper)
     for layer in range(4):
         lz = layer * 0.62
-        parts.append(_iso_box(-5.5, -1.6, lz, 3.0, 3.4, 0.48, ox, oy, sc, COCOA_MUTED, ESPRESSO_DEEP, ESPRESSO, PAPER, 0.9))
+        parts.append(_iso_box(-5.5, -1.6, lz, 3.0, 3.4, 0.48, ox, oy, sc, FACE_TOP, FACE_LEFT, FACE_RIGHT, INK, 1.0))
 
-    # Narrow Wire Bridge (Slow Wire Wall)
-    parts.append(_iso_box(-2.4, -0.35, 0.1, 2.8, 0.7, 0.25, ox, oy, sc, RUST_WASH, RUST, RUST, ESPRESSO_DEEP, 1.0))
+    # ONE focal element: Narrow Wire Bridge (Slow Wire Wall in Rust-Wash / Rust)
+    parts.append(_iso_box(-2.4, -0.35, 0.1, 2.8, 0.7, 0.25, ox, oy, sc, RUST_WASH, RUST, RUST, INK, 1.1))
 
-    # Right: Chip Die with Fast Local Memory + Math Units
-    parts.append(_iso_box(0.5, -1.9, 0.0, 6.2, 4.0, 0.5, ox, oy, sc, PAPER, BORDER, LATTE_DEEP, ESPRESSO, 1.1))
+    # Right: Chip Die with Fast Local Memory + Math Units (3-tone house-kit paper)
+    parts.append(_iso_box(0.5, -1.9, 0.0, 6.2, 4.0, 0.5, ox, oy, sc, FACE_TOP, FACE_LEFT, FACE_RIGHT, INK, 1.1))
 
     for row in range(2):
         for col_i in range(3):
             tx = 1.0 + col_i * 1.85
             ty = -1.4 + row * 1.75
-            # Fast local memory tile
-            parts.append(_iso_box(tx, ty, 0.5, 0.7, 1.3, 0.65, ox, oy, sc, CREMA_LIGHT, COCOA_DARK, CREMA, ESPRESSO_DEEP, 0.7))
-            # Math unit right beside it
-            parts.append(_iso_box(tx + 0.8, ty, 0.5, 0.8, 1.3, 1.05, ox, oy, sc, ESPRESSO, ESPRESSO_DEEP, COCOA_DARK, PAPER, 0.7))
+            # Fast local memory tile (3-tone paper)
+            parts.append(_iso_box(tx, ty, 0.5, 0.7, 1.3, 0.65, ox, oy, sc, FACE_TOP, FACE_LEFT, FACE_RIGHT, INK, 0.85))
+            # Math unit right beside it (espresso-anchored block)
+            parts.append(_iso_box(tx + 0.8, ty, 0.5, 0.8, 1.3, 1.05, ox, oy, sc, SAND, LINE_STRONG, MUTE, INK, 0.85))
 
     parts.append(
-        f'<rect x="24" y="74" width="188" height="58" rx="6" fill="{PAPER}" stroke="{BORDER}" stroke-width="1.1"/>'
-        f'<text x="34" y="92" fill="{COCOA_DARK}" font-family="{FONT_MONO}" font-size="8.8" font-weight="700">SLOW MAIN MEMORY</text>'
-        f'<text x="34" y="108" fill="{ESPRESSO_DEEP}" font-family="{FONT_SANS}" font-size="10.2" font-weight="700">Long Trip Over Narrow Wire</text>'
-        f'<text x="34" y="122" fill="{COCOA_MUTED}" font-family="{FONT_SANS}" font-size="9">Math Units Wait for Numbers</text>'
-        f'<rect x="422" y="74" width="194" height="58" rx="6" fill="{RUST_WASH}" stroke="{RUST}" stroke-width="1.1"/>'
-        f'<text x="432" y="92" fill="{RUST}" font-family="{FONT_MONO}" font-size="8.8" font-weight="700">FAST LOCAL MEMORY</text>'
-        f'<text x="432" y="108" fill="{ESPRESSO_DEEP}" font-family="{FONT_SANS}" font-size="10.2" font-weight="700">Local Reuse → 8× Less Power</text>'
-        f'<text x="432" y="122" fill="{COCOA_DARK}" font-family="{FONT_SANS}" font-size="9">Keeps Math Units Busy</text>'
+        f'<rect x="24" y="74" width="188" height="58" rx="6" fill="{CARD}" stroke="{LINE_STRONG}" stroke-width="1.1"/>'
+        f'<text x="34" y="92" fill="{MUTE}" font-family="{FONT_MONO}" font-size="8.8" font-weight="700">SLOW MAIN MEMORY</text>'
+        f'<text x="34" y="108" fill="{INK}" font-family="{FONT_SANS}" font-size="10.2" font-weight="700">Long Trip Over Narrow Wire</text>'
+        f'<text x="34" y="122" fill="{QUIET}" font-family="{FONT_SANS}" font-size="9">Math Units Wait for Numbers</text>'
+        f'<rect x="422" y="74" width="194" height="58" rx="6" fill="{CARD}" stroke="{LINE_STRONG}" stroke-width="1.1"/>'
+        f'<text x="432" y="92" fill="{ESPRESSO}" font-family="{FONT_MONO}" font-size="8.8" font-weight="700">FAST LOCAL MEMORY</text>'
+        f'<text x="432" y="108" fill="{INK}" font-family="{FONT_SANS}" font-size="10.2" font-weight="700">Local Reuse → 8× Less Power</text>'
+        f'<text x="432" y="122" fill="{QUIET}" font-family="{FONT_SANS}" font-size="9">Keeps Math Units Busy</text>'
         f'<rect x="218" y="218" width="112" height="20" rx="10" fill="{RUST_WASH}" stroke="{RUST}" stroke-width="1.1"/>'
         f'<text x="274" y="231" text-anchor="middle" fill="{RUST}" font-family="{FONT_MONO}" font-size="8.5" font-weight="700">SLOW WIRE WALL</text>'
-        f'<rect x="24" y="380" width="592" height="28" rx="5" fill="{LATTE}" stroke="{GRID_LINE}"/>'
-        f'<rect x="38" y="390" width="12" height="8" rx="2" fill="{COCOA_MUTED}"/><text x="56" y="398" fill="{ESPRESSO_DEEP}" font-family="{FONT_SANS}" font-size="10">Slow Main Memory</text>'
-        f'<rect x="182" y="390" width="12" height="8" rx="2" fill="{CREMA_LIGHT}" stroke="{ESPRESSO}"/><text x="200" y="398" fill="{ESPRESSO_DEEP}" font-family="{FONT_SANS}" font-size="10">Fast Local Memory</text>'
-        f'<rect x="332" y="390" width="12" height="8" rx="2" fill="{ESPRESSO}"/><text x="350" y="398" fill="{ESPRESSO_DEEP}" font-family="{FONT_SANS}" font-size="10">Math Units</text>'
+        f'<rect x="24" y="380" width="592" height="28" rx="5" fill="{SAND}" stroke="{LINE}"/>'
+        f'<rect x="38" y="390" width="12" height="8" rx="2" fill="{FACE_LEFT}" stroke="{INK}"/><text x="56" y="398" fill="{INK}" font-family="{FONT_SANS}" font-size="10">Slow Main Memory</text>'
+        f'<rect x="182" y="390" width="12" height="8" rx="2" fill="{FACE_TOP}" stroke="{INK}"/><text x="200" y="398" fill="{INK}" font-family="{FONT_SANS}" font-size="10">Fast Local Memory</text>'
+        f'<rect x="332" y="390" width="12" height="8" rx="2" fill="{LINE_STRONG}" stroke="{INK}"/><text x="350" y="398" fill="{INK}" font-family="{FONT_SANS}" font-size="10">Math Units</text>'
         f'<text x="602" y="398" text-anchor="end" fill="{RUST}" font-family="{FONT_MONO}" font-size="9" font-weight="700">SLOW WIRES WALL</text>'
     )
 
@@ -1228,7 +1245,7 @@ def _render_graph_test_time_voting(subtitle: str = "") -> str:
         + "".join(tiles)
         + f'<rect x="418" y="244" width="182" height="96" rx="6" fill="{PAPER}" stroke="{RUST}" stroke-width="1.1"/>'
         + f'<text x="509" y="266" text-anchor="middle" fill="{COCOA_MUTED}" font-family="{FONT_MONO}" font-size="8.8" font-weight="700">GROUP AVERAGE</text>'
-        + f'<text x="509" y="302" text-anchor="middle" fill="{RUST}" font-family="{FONT_SANS}" font-size="28" font-weight="800">0.375</text>'
+        + f'<text x="509" y="302" text-anchor="middle" fill="{RUST}" font-family="{FONT_DISPLAY}" font-size="28" font-weight="700">0.375</text>'
         + f'<text x="509" y="324" text-anchor="middle" fill="{ESPRESSO_DEEP}" font-family="{FONT_MONO}" font-size="9.2">3 / 8 = +0.625 pass, -0.375 fail</text>'
         # Footer
         + f'<rect x="24" y="378" width="592" height="28" rx="5" fill="{LATTE}" stroke="{GRID_LINE}"/>'

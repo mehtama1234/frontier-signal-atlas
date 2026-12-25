@@ -53,6 +53,25 @@ FORBIDDEN_HEX_CODES = (
     "#F43F5E",
     "#FB7185",
     "#0F172A",
+    # Pre-house-kit legacy palette codes (must be replaced by exact house-kit/tokens.css values)
+    "#3A2E26",
+    "#241C17",
+    "#EFE6D7",
+    "#E6DAC6",
+    "#C7B69E",
+    "#7A6352",
+    "#5E5045",
+    "#D9BA94",
+    "#F6E6DE",
+)
+
+ISO_PLATE_IDS = (
+    "iso_energy_800vdc",
+    "iso_sensing_fusion",
+    "iso_bio_wetlab",
+    "iso_software_factory",
+    "iso_world_robotics",
+    "iso_silicon_roofline",
 )
 
 
@@ -84,6 +103,17 @@ def test_stage_visuals_all_18_plates_and_icons() -> None:
         root = ET.fromstring(svg)
         assert root.attrib.get("viewBox") == "0 0 640 420", f"{pid} bad viewBox"
         _assert_no_forbidden_colors(svg, f"plate:{pid}")
+        assert "Source Serif 4" in svg, f"{pid} missing Source Serif 4 display font"
+        assert "Inter" in svg, f"{pid} missing Inter label font"
+        assert "JetBrains Mono" in svg, f"{pid} missing JetBrains Mono code font"
+        if pid in ISO_PLATE_IDS:
+            low = svg.lower()
+            assert "#fbf8f2" in low, f"{pid} missing house-kit --face-top"
+            assert "#ebe3d6" in low, f"{pid} missing house-kit --face-left"
+            assert "#ddd3c4" in low, f"{pid} missing house-kit --face-right"
+            assert "#211a16" in low, f"{pid} missing house-kit --ink outline"
+            assert "#9b4019" in low, f"{pid} missing house-kit --rust focus"
+            assert "#f6e9dc" in low, f"{pid} missing house-kit --rust-wash"
         seen_svgs.add(svg)
 
         icon = sv.get_vertical_icon_svg(pid)
@@ -149,6 +179,16 @@ def test_export_stage_distribution_schema_html_and_pptx(tmp_path: Path) -> None:
     assert loaded["counts"]["visualPlates"] == 18
     assert len(loaded["editions"]) == loaded["counts"]["total"]
 
+    # Verify self-hosted Source Serif 4 fonts were copied to both output directories
+    for out_dir in (out_public, out_site):
+        for fname in (
+            "source-serif-4-latin-wght-normal.woff2",
+            "source-serif-4-latin-wght-italic.woff2",
+        ):
+            font_path = out_dir / "fonts" / fname
+            assert font_path.exists(), f"Missing self-hosted font {font_path}"
+            assert font_path.stat().st_size > 10_000, f"Font file too small: {font_path}"
+
     # Verify top-level visualPlates dictionary in stage-editions.json
     visual_plates = loaded.get("visualPlates", {})
     assert set(visual_plates.keys()) == set(EXPECTED_PLATE_IDS)
@@ -201,11 +241,19 @@ def test_export_stage_distribution_schema_html_and_pptx(tmp_path: Path) -> None:
                 }.issubset(sl.keys())
                 assert sl["visualPlateId"] in visual_plates
 
-            # Check standalone 16:9 HTML deck
+            # Check standalone 16:9 HTML deck + self-hosted Source Serif 4 + house-kit tokens
             deck_html_path = out_public / "decks" / f"{ed['slug']}.html"
             assert deck_html_path.exists()
             deck_html = deck_html_path.read_text(encoding="utf-8")
             assert 'property="og:title"' in deck_html
+            assert "@font-face" in deck_html
+            assert "../fonts/source-serif-4-latin-wght-normal.woff2" in deck_html
+            assert "../fonts/source-serif-4-latin-wght-italic.woff2" in deck_html
+            assert "--paper: #f4ede1;" in deck_html
+            assert "--card: #fbf8f2;" in deck_html
+            assert "--espresso: #2a1f19;" in deck_html
+            assert "--ink: #211a16;" in deck_html
+            assert "--rust: #9b4019;" in deck_html
             assert "@media print" in deck_html
             assert "13.333in 7.5in" in deck_html
             assert "claims_allowed: false" in deck_html
@@ -216,7 +264,7 @@ def test_export_stage_distribution_schema_html_and_pptx(tmp_path: Path) -> None:
             for forbidden_cdn in ("https://cdn.", "unpkg.com", "jsdelivr.net", "fonts.googleapis.com"):
                 assert forbidden_cdn not in deck_html
 
-            # Check editable OOXML .pptx integrity + Coffee/Cream/Espresso palette
+            # Check editable OOXML .pptx integrity + exact house-kit theme
             pptx_path = out_public / "pptx" / f"{ed['slug']}.pptx"
             assert pptx_path.exists()
             assert zipfile.is_zipfile(pptx_path)
@@ -231,13 +279,19 @@ def test_export_stage_distribution_schema_html_and_pptx(tmp_path: Path) -> None:
                 assert 'cx="12192000"' in pres_xml
                 assert 'cy="6858000"' in pres_xml
                 slide1_xml = zf.read("ppt/slides/slide1.xml").decode("utf-8")
-                assert 'val="3A2E26"' in slide1_xml
+                assert 'val="2A1F19"' in slide1_xml
+                assert 'val="9B4019"' in slide1_xml
                 slide2_xml = zf.read("ppt/slides/slide2.xml").decode("utf-8")
                 assert "VisualCardBg" in slide2_xml
                 assert "VISUAL PLATE" in slide2_xml
                 assert 'val="FBF8F2"' in slide2_xml
-                assert 'val="EFE6D7"' in slide2_xml
+                assert 'val="ECE3D3"' in slide2_xml
+                assert 'val="211A16"' in slide2_xml
                 assert 'val="9B4019"' in slide2_xml
+                assert 'val="F6E9DC"' in slide2_xml
+                theme_xml = zf.read("ppt/theme/theme1.xml").decode("utf-8")
+                assert 'val="2A1F19"' in theme_xml
+                assert 'val="211A16"' in theme_xml
                 for name in names:
                     if name.endswith(".xml") or name.endswith(".rels"):
                         ET.fromstring(zf.read(name))
@@ -248,11 +302,19 @@ def test_export_stage_distribution_schema_html_and_pptx(tmp_path: Path) -> None:
             for sec in ed["sections"]:
                 assert {"id", "heading", "body", "subsections", "hasHorizon", "hasCommercial"}.issubset(sec.keys())
 
-            # Check standalone HTML whitepaper with multiple embedded SVG plates
+            # Check standalone HTML whitepaper + self-hosted Source Serif 4 + house-kit tokens
             wp_html_path = out_public / "whitepapers" / f"{ed['slug']}.html"
             assert wp_html_path.exists()
             wp_html = wp_html_path.read_text(encoding="utf-8")
             assert 'property="og:title"' in wp_html
+            assert "@font-face" in wp_html
+            assert "../fonts/source-serif-4-latin-wght-normal.woff2" in wp_html
+            assert "../fonts/source-serif-4-latin-wght-italic.woff2" in wp_html
+            assert "--paper: #f4ede1;" in wp_html
+            assert "--card: #fbf8f2;" in wp_html
+            assert "--espresso: #2a1f19;" in wp_html
+            assert "--ink: #211a16;" in wp_html
+            assert "--rust: #9b4019;" in wp_html
             assert "@media print" in wp_html
             assert "claims_allowed: false" in wp_html
             assert "<svg" in wp_html
