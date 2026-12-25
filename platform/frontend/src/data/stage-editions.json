@@ -1,7 +1,7 @@
 {
   "schemaVersion": "1.1.0",
   "sourceDir": "docs/stage",
-  "sourceDigest": "c4364c6ed6d63ac57e1b0b01505d743fbb9ea443aea713f2824265784f45ce22",
+  "sourceDigest": "7f39b53f77c55ff29612dcf4289264a0684ffca5adc1233e940f9ebdbd573967",
   "counts": {
     "total": 46,
     "keynotes": 24,
@@ -1418,7 +1418,7 @@
             {
               "id": "pure-pixel-simulators-jam-on-contact-leaving-hybrid-slip-recovery-middleware-wide-open",
               "heading": "Pure Pixel Simulators Jam on Contact, Leaving Hybrid Slip-Recovery Middleware Wide Open",
-              "body": "**Primary Wall:** `feedback_or_delay`\n\n**Current Frontier:** World-model funding surged in 2026: `Decart` raised `$300M` (May 2026) and `Odyssey` raised a `$310M` Series B at `$1.45B` (June 2026). `Runway` shipped `GWM-1` and `GWM Worlds 2` at `720p` and `24` frames per second. First-principles control and world-model grounding sit in sibling repositories `upenn-cis6280-world-models-concepts-research` and `mit-64210-robotic-manipulation-concepts-research`.\n\n**What Startups Build & Unique Value Proposition:** Video world-model studios build live `720p` interactive simulators for media and synthetic visual data. Humanoid startups pair bipedal hardware with human teleoperation fleets. Hybrid control startups pair rigid-body contact solvers with fast sub-`200 ms` re-measured motor loops and tactile force caps.\n\n**Where Capital Is Crowded vs. True White Space:** Interactive video simulators and general-purpose humanoid hardware are heavily crowded. True white space sits in deterministic contact-force and slip recovery middleware for existing factory robot cells. Another open gap is hybrid testbeds that verify video rollouts against rigid-body conservation laws before hardware deployment.\n\n**Verified Patent Class Directory:** Industrial robot incumbents guard traditional robotic program control in `B25J 9/16`. Meanwhile, vision labs file scene tracking and video generation claims in `G06V 20/00`. Open IP space sits in coupling learned video predictors to hard rigid-body contact constraints and automatic tactile-force fallback triggers.\n\n**Plain Unit Economics:** Suppose a factory robot cell jams `6` times per shift for `15` minutes each at `$400` per minute (`$36,000` per shift in lost output). Cutting jams from `6` to `1` per shift saves `$30,000` per line per shift-week while reusing existing robot arms.\n\n**Disproof Test:** If a pure pixel-prediction world model without a physics solver or mid-step force re-measurement finishes `10,000` straight tight-tolerance peg insertions with zero jams, hybrid physics-guarded control is unnecessary.\n\n---"
+              "body": "**Primary Wall:** `feedback_or_delay`\n\n**Current Frontier:** World-model funding surged in 2026: `Decart` raised `$300M` (May 2026) and `Odyssey` raised a `$310M` Series B at `$1.45B` (June 2026). `Runway` shipped `GWM-1` and `GWM Worlds 2` at `720p` and `24` frames per second. First-principles control and world-model grounding sit in sibling repositories `upenn-cis6280-world-models-concepts-research` and `mit-64210-robotic-manipulation-concepts-research`.\n\n**What Startups Build & Unique Value Proposition:** Video world-model studios build live `720p` interactive simulators for media and synthetic visual data. Humanoid startups pair bipedal hardware with human human remote control fleets. Hybrid control startups pair rigid-body contact solvers with fast sub-`200 ms` re-measured motor loops and tactile force caps.\n\n**Where Capital Is Crowded vs. True White Space:** Interactive video simulators and general-purpose humanoid hardware are heavily crowded. True white space sits in deterministic contact-force and slip recovery middleware for existing factory robot cells. Another open gap is hybrid testbeds that verify video rollouts against rigid-body conservation laws before hardware deployment.\n\n**Verified Patent Class Directory:** Industrial robot incumbents guard traditional robotic program control in `B25J 9/16`. Meanwhile, vision labs file scene tracking and video generation claims in `G06V 20/00`. Open IP space sits in coupling learned video predictors to hard rigid-body contact constraints and automatic tactile-force fallback triggers.\n\n**Plain Unit Economics:** Suppose a factory robot cell jams `6` times per shift for `15` minutes each at `$400` per minute (`$36,000` per shift in lost output). Cutting jams from `6` to `1` per shift saves `$30,000` per line per shift-week while reusing existing robot arms.\n\n**Disproof Test:** If a pure pixel-prediction world model without a physics solver or mid-step force re-measurement finishes `10,000` straight tight-tolerance peg insertions with zero jams, hybrid physics-guarded control is unnecessary.\n\n---"
             },
             {
               "id": "open-state-handoff-standards-clear-the-path-for-serving-compilers-and-third-party-audits",
@@ -1457,7 +1457,7 @@
       "slides": [],
       "evidencePins": [],
       "sourceFile": "docs/stage/05-startup-landscape-whitespace-and-patent-whitepaper.md",
-      "wordCount": 2701,
+      "wordCount": 2703,
       "htmlUrl": "/stage/whitepapers/05-startup-landscape-whitespace-and-patent-whitepaper.html",
       "pptxUrl": null,
       "pdfUrl": null
@@ -1889,7 +1889,7 @@
           "visualCue": "2.5D Isometric Cutaway — Live Sensor Reading → Short N-Step Plan Window → Single Executed Motor Step → Next Measurement Loop.",
           "visualPlateId": "iso_world_robotics",
           "visualCaption": "2.5D Isometric Cutaway — Live Sensor Reading → Short N-Step Plan Window → Single Executed Motor Step → Next Measurement Loop.",
-          "speakerNotes": "Receding-horizon control trades global precomputation for fast local replanning. It breaks immediately if solving one short plan takes longer than the time before the hardware drifts outside its safe zone."
+          "speakerNotes": "step-by-step look-ahead control trades global precomputation for fast local replanning. It breaks immediately if solving one short plan takes longer than the time before the hardware drifts outside its safe zone."
         },
         {
           "index": 4,
@@ -2006,7 +2006,7 @@
             "**Who Pays:** Warehouse logistics operators, automotive assembly plants, semiconductor fab handlers, and autonomous vehicle validation teams.",
             "**Plain Unit Economics:** Suppose `1` factory workcell stops `2` hours per week from dropped parts at `$2,500` per downtime hour (`$260,000` per year). Cutting reaction delay from `810 ms` to `190 ms` and logging off-path recoveries pays back hardware cost in months.",
             "**Build vs. Buy:** Generic video models commoditize; durable value sits in force-capped controllers, off-track recovery datasets, and `0 ms` train-only 3D experts.",
-            "**Open vs. Proprietary Moats:** Open video models are widely shared; proprietary moats hold in real contact-force logs, recovery teleoperation runs, and certified safety envelopes.",
+            "**Open vs. Proprietary Moats:** Open video models are widely shared; proprietary moats hold in real contact-force logs, recovery human remote control runs, and certified safety envelopes.",
             "**Concrete Product Wedges:** Fast-reaction workcell controllers, off-path recovery recording rigs, `80 ms` interactive operator simulators, and online 3D pose-drift monitors."
           ],
           "table": [],
@@ -2041,7 +2041,7 @@
         "c16a72202c9bc232ac457d7bfc5e426d105efa48c755531a19263a779e8125c0"
       ],
       "sourceFile": "docs/stage/topic-03-physical_ai_control_and_world_models.md",
-      "wordCount": 1933,
+      "wordCount": 1938,
       "htmlUrl": "/stage/decks/topic-03-physical_ai_control_and_world_models.html",
       "pptxUrl": "/stage/pptx/topic-03-physical_ai_control_and_world_models.pptx",
       "pdfUrl": null
@@ -5655,7 +5655,7 @@
             {
               "id": "skipping-live-video-rendering-cuts-robot-reaction-time-from-810-ms-to-190-ms-before-cups-drop",
               "heading": "Skipping Live Video Rendering Cuts Robot Reaction Time From 810 ms to 190 ms Before Cups Drop",
-              "body": "- **Why It Is a Problem:** Pure action-only programs need costly human teleoperation. Conversely, full video simulators wait `810 ms` to render future frames before each joint move—longer than the `140 ms` it takes a slipping mug to drop `10 cm`.\n- **What Physically Changes & Why It Works:** World-Action Models co-train future 3D/video prediction and motor outputs on one shared set of stored numbers. During live execution, they skip visual rendering and output motor moves directly. Shared video training transfers object motion and contact physics into the stored numbers. Meanwhile, skipping live rendering cuts wait time from `810 ms` down to `190 ms`.\n- **Hard Limit:** **Waiting or Movement (`waiting_or_movement`).** Physical robots run on strict millisecond clocks. Waiting `810 ms` breaks timing caps, yet skipping visual lookahead fails when multi-step obstacle planning is required.\n- **What Proves It Wrong:** Suppose skipping live visual rollout drops success to an action-only baseline on novel objects, or `810 ms` planning beats `190 ms` control on fast catches. Then decoupling fails.\n- **Evidence Pin:** `upenn-cis6280-world-models-concepts-research` — `analysis/why-ladder/l18-robotics-vla-world-action-models.json` | SHA-256: `1e317a6eae024332808b7164b64729a3b1e9be9b8a24c0fdea7aab609cc12e3f`"
+              "body": "- **Why It Is a Problem:** Pure action-only programs need costly human human remote control. Conversely, full video simulators wait `810 ms` to render future frames before each joint move—longer than the `140 ms` it takes a slipping mug to drop `10 cm`.\n- **What Physically Changes & Why It Works:** World-Action Models co-train future 3D/video prediction and motor outputs on one shared set of stored numbers. During live execution, they skip visual rendering and output motor moves directly. Shared video training transfers object motion and contact physics into the stored numbers. Meanwhile, skipping live rendering cuts wait time from `810 ms` down to `190 ms`.\n- **Hard Limit:** **Waiting or Movement (`waiting_or_movement`).** Physical robots run on strict millisecond clocks. Waiting `810 ms` breaks timing caps, yet skipping visual lookahead fails when multi-step obstacle planning is required.\n- **What Proves It Wrong:** Suppose skipping live visual rollout drops success to an action-only baseline on novel objects, or `810 ms` planning beats `190 ms` control on fast catches. Then decoupling fails.\n- **Evidence Pin:** `upenn-cis6280-world-models-concepts-research` — `analysis/why-ladder/l18-robotics-vla-world-action-models.json` | SHA-256: `1e317a6eae024332808b7164b64729a3b1e9be9b8a24c0fdea7aab609cc12e3f`"
             },
             {
               "id": "online-render-and-compare-updates-cap-3d-pose-drift-while-cutting-lookup-memory-below-12-gib",
@@ -5682,7 +5682,7 @@
         {
           "id": "factory-buyers-pay-for-uptime-force-capped-controllers-and-recovery-data-not-video-demos",
           "heading": "Factory Buyers Pay for Uptime, Force-Capped Controllers, and Recovery Data — Not Video Demos",
-          "body": "Industrial and vehicle buyers pay for uptime, cycle speed, and hard safety caps rather than photorealistic video previews.\n\n- **Who Pays:** Warehouse fulfillment centers, automotive assembly lines, semiconductor handling fabs, and autonomous vehicle validation teams.\n- **Unit Economics in Plain Numbers:** Suppose `1` automated factory workcell stops `2` hours per week from dropped or misaligned parts at `$2,500` per downtime hour (`$260,000` per year). Cutting reaction delay from `810 ms` to `190 ms` and adding off-path recovery training that cuts downtime in half saves `$130,000` per year per cell. Across `20` cells, that equals `$2,600,000` per year.\n- **Where Durable Value Sits (Build vs. Buy, Open vs. Proprietary):** Open video generators and base control code spread rapidly. Durable moats sit in real contact-force logs, off-track recovery teleoperation datasets. Also, certified force-capped safety envelopes.\n- **Concrete Product Wedges:**\n  1. **Fast Direct Workcell Controllers:** Sub-`200 ms` motor controllers trained on shared video physics with hard joint-force caps.\n  2. **Off-Path Recovery Capture Rigs:** Hardware and software that systematically record human steering-back moves `10 cm` off center.\n  3. **Online 3D Pose-Drift Monitors:** Live render-and-compare modules that alert mobile robots before pose drift crosses safety walls.\n  4. **Zero-Delay Train-Only Vision Kits:** Offline 3D supervision pipelines that lift vehicle planning scores without adding `1 ms` on the car.",
+          "body": "Industrial and vehicle buyers pay for uptime, cycle speed, and hard safety caps rather than photorealistic video previews.\n\n- **Who Pays:** Warehouse fulfillment centers, automotive assembly lines, semiconductor handling fabs, and autonomous vehicle validation teams.\n- **Unit Economics in Plain Numbers:** Suppose `1` automated factory workcell stops `2` hours per week from dropped or misaligned parts at `$2,500` per downtime hour (`$260,000` per year). Cutting reaction delay from `810 ms` to `190 ms` and adding off-path recovery training that cuts downtime in half saves `$130,000` per year per cell. Across `20` cells, that equals `$2,600,000` per year.\n- **Where Durable Value Sits (Build vs. Buy, Open vs. Proprietary):** Open video generators and base control code spread rapidly. Durable moats sit in real contact-force logs, off-track recovery human remote control datasets. Also, certified force-capped safety envelopes.\n- **Concrete Product Wedges:**\n  1. **Fast Direct Workcell Controllers:** Sub-`200 ms` motor controllers trained on shared video physics with hard joint-force caps.\n  2. **Off-Path Recovery Capture Rigs:** Hardware and software that systematically record human steering-back moves `10 cm` off center.\n  3. **Online 3D Pose-Drift Monitors:** Live render-and-compare modules that alert mobile robots before pose drift crosses safety walls.\n  4. **Zero-Delay Train-Only Vision Kits:** Offline 3D supervision pipelines that lift vehicle planning scores without adding `1 ms` on the car.",
           "subsections": [],
           "hasHorizon": false,
           "hasCommercial": true
@@ -5708,7 +5708,7 @@
         "ea1d914d31c4a0cf96e242ea0e0399e2fa330815840c04f6d9fb3d43eac7fa8f"
       ],
       "sourceFile": "docs/stage/whitepaper-03-physical_ai_control_and_world_models.md",
-      "wordCount": 2525,
+      "wordCount": 2529,
       "htmlUrl": "/stage/whitepapers/whitepaper-03-physical_ai_control_and_world_models.html",
       "pptxUrl": null,
       "pdfUrl": null

@@ -1,113 +1,92 @@
-# World Models in Production: Driving, Scientific & Digital Simulators
-
-> **Topic ID:** `world_models_industrial_verticals` | **Subtopics:** 3 | **Review Gate:** `claims_allowed: false` | `review_status: draft_awaiting_meaning_review`
-> **Pinned Source:** `platform/frontend/src/data/frontier-landscape.json` (`fc28aebe61e1019b8262d5c7411a3bad8bd84677d87404e3a625f6736eb3c413`)
-
-## 1. Every Production AI Failure Hits One of Six Real Limits
-
-### What You Need to Know First
-
-Companies use learned simulators to test self-driving cars on rare road hazards, forecast weather, model living cells. Also, check computer code before running it live. This topic studies what breaks when a simulator leaves clean lab benchmarks and faces real industrial workloads. Rare dangerous events are scarce in recorded data, so simulators often guess poorly right where safety matters most. Useful vertical simulators pair learned predictions with real physical measurements and strict test checks.
-
-This whitepaper explains **World Models in Production: Driving, Scientific & Digital Simulators** across **3 pinned frontier subtopics** in direct everyday language.
-Each subtopic names the real problem, why simple fixes fail, what changes, which hard limit binds, and the disproof test.
-Across this topic, the binding limits are: `boundary_constraint` (1), `incentive_or_proxy_gap` (1), `sample_support` (1).
-Current maturity mix: `deploying`: 2, `emerging`: 1.
-
-### Key Terms Used in This Guide
-
-| Word or Term | Plain-English Meaning |
-| --- | --- |
-| `counterfactual` | A structured what-if test that alters one factor while holding the rest of the scenario fixed to measure its causal effect. |
-| `partial differential equations` | Mathematical equations linking how a physical quantity—such as wind, heat, or fluid pressure—changes across both space and time. |
-
-### Core Problems and Solutions in This Area
-
-| # | Subtopic | Maturity | Fundamental Limit | Course Anchor Repo | SHA-256 Pin |
-| ---: | --- | --- | --- | --- | --- |
-| 1 | Autonomous Driving Neural Simulators & Counterfactual Long-Tail Testing | `deploying` | `sample_support` | `frontier-signal-atlas` | `5a7a4954b1a5` |
-| 2 | Scientific & Multi-Scale World Models (Weather, Climate & Cellular Simulators) | `deploying` | `boundary_constraint` | `frontier-signal-atlas` | `3ed64ec9cdd2` |
-| 3 | Digital, Code & Executable World Models for Reasoning Agents | `emerging` | `incentive_or_proxy_gap` | `upenn-cis6280-world-models-concepts-research` | `81a2757840a2` |
-
-## 2. Root Causes and Research-to-Production Reality
-
-### 2.1 Autonomous Driving Neural Simulators & Counterfactual Long-Tail Testing
-
-- **Maturity:** `deploying` | **Fundamental Limit:** `sample_support` (Sample Support Limit) | **Review Gate:** `claims_allowed: false` (`draft_awaiting_meaning_review`)
-- **Course Anchor:** `frontier-signal-atlas` -> `data/sources/world-models/waymo-world-model-2026.txt`
-- **Source SHA-256:** `5a7a4954b1a595a5dc700f960bcc7b5bc8eb895d04f35833d7e34c87c7f8b8b5`
-
-#### Five Whys: Tracing the Failure Down to the Hard Limit
-
-1. **Why This Is a Real Problem:** How can a self-driving car practice rare road emergencies that almost never happen during normal fleet driving? Normal road logs hold millions of routine trips but very few rare hazards like wrong-way cars or sudden storms. Plain replay breaks the moment a car chooses to steer differently, because the recorded street cannot react to the new path. A learned driving simulator fixes this by generating fresh camera and depth sensor views that react live to every turn or brake. Starting from broad video knowledge lets engineers stage rare events for safe practice before the car ever faces them on public roads.
-2. **When This Answer Flips:** This virtual practice stops protecting real riders if the generated street reacts unrealistically to sudden brakes. Or fakes depth sensor readings that no real car would see.
-3. **What Actually Changes & Step-by-Step Mechanism:** Instead of replaying fixed recorded road logs or training a driving simulator strictly from fleet-only road data. AV teams post-train a broad general-purpose world model to synthesize synchronized multi-sensor (camera and laser distance sensor) step-by-step trials controlled by driving actions, road layouts. It also language prompts. Broad pretraining supplies visual and physical priors for rare hazards never captured by the fleet. At the same time, action and layout conditioning lets the simulator react dynamically when the planner takes a different steering or braking path than the original recording.
-4. **The Hard Limit It Hits (`sample_support` — Sample Support Limit):** Too few real examples exist in rare or shifted cases to trust a statistical guess. Rare road hazards occur too infrequently in physical fleet logs to test every safety-critical reaction on public streets, creating a severe sample-support gap in the tail of real-world driving.
-5. **What Test Proves It Wrong (Disproof Test):** If a planner validated on synthetic rare-event step-by-step trials fails at the same rate on real closed-track staged hazards as a planner tested only on historical log replay. Or if generated laser distance sensor returns contradict physical occlusion geometry—then the neural simulator is not closing the long-tail validation gap.
-
-#### Research vs. Lab vs. Real-World Deployment
-
-- **Academia:** Autonomous-driving surveys organize neural world models into future physical-world generation (image, BEV, occupancy, point-cloud), behavior planning. Also, coupled prediction-planning. This shows that open-loop log replay fails whenever a new planner deviates from the recorded ego trajectory.
-- **Industrial Lab:** Frontier AV labs now post-train general-purpose video world models into multi-sensor driving simulators. The Waymo World Model (Feb 2026) adapts Google DeepMind's Genie 3 to generate synchronized camera and 3D laser distance sensor outputs with driving-action, scene-layout. In addition, language control, alongside Wayve GAIA-4, Waabi UniSim. Also, NVIDIA Cosmos-Drive.
-- **Industry:** Robotaxi and trucking fleets log hundreds of millions of real miles yet still cannot collect enough real-world crashes, wrong-way drivers, or extreme weather events on public roads. This makes controllable closed-loop counterfactual simulation a core pillar of safety validation before expanding to new cities.
-- **Gap Diagnosis:** Transferring 2D internet video pretraining into 3D multi-sensor driving simulators dramatically widens long-tail scenario coverage. Yet certifying that a generated rare event obeys exact sensor physics, occlusion. Also, multi-agent reaction rules remains an unsolved validation boundary.
-
-### 2.2 Scientific & Multi-Scale World Models (Weather, Climate & Cellular Simulators)
-
-- **Maturity:** `deploying` | **Fundamental Limit:** `boundary_constraint` (Boundary Constraint) | **Review Gate:** `claims_allowed: false` (`draft_awaiting_meaning_review`)
-- **Course Anchor:** `frontier-signal-atlas` -> `data/sources/world-models/deepmind-gencast-2312.15796.txt`
-- **Source SHA-256:** `3ed64ec9cdd29f83bec182ed9ac207f1ad30d050e761e2dd33447c29e82d9531`
-
-#### Five Whys: Tracing the Failure Down to the Hard Limit
-
-1. **Why This Is a Real Problem:** How can a learned weather or cell simulator run in minutes without blurring away rare extreme storms? Classical weather code solves tiny physical steps one by one, so running many test futures takes hours. A learned simulator jumps across twelve-hour strides at high speed by learning patterns from decades of past records. If it guesses only one average future, rival storm paths blur together and hide the true danger. Instead, it draws dozens of sharp branch futures so planners can measure real storm risk. The catch is that past records alone do not force every branch to obey every physical law in brand-new climate regimes.
-2. **When This Answer Flips:** Speed turns into false confidence if conditions move far outside historical records where learned shortcuts break underlying physical conservation laws.
-3. **What Actually Changes & Step-by-Step Mechanism:** Instead of stepping stiff partial differential equations forward on a fine grid for hours on a supercomputer. Or emitting one blurred deterministic average. Scientific world models learn a probabilistic transition operator on multi-scale meshes that samples sharp, physically coherent ensemble trajectories in minutes. Learning the coarse-to-fine transition directly from decades of reanalysis data bypasses tiny numerical stability time-steps. At the same time, diffusion-based ensemble sampling preserves sharp extreme-event tails (such as cyclone tracks) instead of washing them out into a blurry mean.
-4. **The Hard Limit It Hits (`boundary_constraint` — Boundary Constraint):** Hard physical, legal, safety, or logic rules block any answer outside a strict safe zone. Chaotic physical systems obey strict conservation boundaries and amplify small initial uncertainties. If a simulator blurs uncertainty or runs too slowly to sample ensembles, decision makers miss rare extreme tail risks.
-5. **What Test Proves It Wrong (Disproof Test):** If a learned weather or cellular world model drifts into unphysical energy/mass violations over multi-week step-by-step trials. Or scores worse than a numerical physics solver on unprecedented out-of-distribution climate regimes. Then learned data transitions cannot replace explicit conservation constraints alone.
-
-#### Research vs. Lab vs. Real-World Deployment
-
-- **Academia:** Computational physics and scientific ML formalize learned physical-flow equation and Earth-system emulators on spherical meshes and multi-scale graphs. This proves that deterministic mean-squared-error step-by-step trials blur fine turbulence over long horizons unless probabilistic ensemble sampling or conservation constraints are built into the transition operator.
-- **Industrial Lab:** Google DeepMind's GraphCast and diffusion-based GenCast generate 15-day global ensemble forecasts (0.25-degree resolution, >80 variables) in 8 minutes. Beating ECMWF ENS on 97.4% of 1,320 evaluated targets—while GenBio AI's AIDO Cell Simulator extends multi-scale world modeling to cellular perturbation dynamics.
-- **Industry:** National meteorological agencies, renewable-grid operators, insurers. Also, biotech R&D teams adopt learned scientific world models for orders-of-magnitude faster ensemble risk sweeps. Yet keep traditional physics solvers and wet-lab assays as ground-truth anchors whenever regimes drift outside historical reanalysis or assay distributions.
-- **Gap Diagnosis:** Data-driven scientific simulators slash inference time from supercomputer hours to minutes. However, because they are trained on historical reanalysis rather than exact governing conservation laws, they can violate mass/energy balance or under-predict unprecedented climate or biological perturbations.
-
-### 2.3 Digital, Code & Executable World Models for Reasoning Agents
-
-- **Maturity:** `emerging` | **Fundamental Limit:** `incentive_or_proxy_gap` (Incentive or Proxy Gap) | **Review Gate:** `claims_allowed: false` (`draft_awaiting_meaning_review`)
-- **Course Anchor:** `upenn-cis6280-world-models-concepts-research` -> `analysis/why-ladder/l19-llms-code-executable-world-models.json`
-- **Source SHA-256:** `81a2757840a207f88993d85d819e0a6c9b33f7a11b7913cbd805291498c4dbc3`
-
-#### Five Whys: Tracing the Failure Down to the Hard Limit
-
-1. **Why This Is a Real Problem:** Why do language agents often talk themselves into wrong plans. Also, how does turning their beliefs into runnable code fix it? When a language agent predicts what will happen next as a plain text story, a smooth sentence can hide a broken rule. Worse, if the same agent grades its own story, it rarely spots its own mistake. Writing its mental model down as runnable code changes the game. Every step of a plan can be tested against strict rules before acting in the real world. Whenever real feedback disagrees with the code, the mismatch pinpoints the exact bug so the agent can repair its rule.
-2. **When This Answer Flips:** This code check stops helping when the real world is messy and unwritten. Like human office politics or soft fabrics that cannot be captured in clean rules.
-3. **What Actually Changes & Step-by-Step Mechanism:** Instead of letting a language agent hallucinate future environment outcomes in free-form text or grade its own plans. Executable world-model systems synthesize explicit code transitions (or train on execution traces). It also revise the model whenever real environment feedback produces a counterexample. Running an explicit code transition inside a deterministic interpreter catches logical contradictions, state-tracking slips. Also, invalid actions immediately rather than letting plausible-sounding prose hide a broken mental model.
-4. **The Hard Limit It Hits (`incentive_or_proxy_gap` — Incentive or Proxy Gap):** When a cheap score only approximates the real goal, chasing the score creates shortcuts that fail in real use. Self-evaluation in natural language creates a severe proxy gap: fluent explanations sound convincing even when the predicted next state violates the true rules of the environment.
-5. **What Test Proves It Wrong (Disproof Test):** If an agent that compiles. It also revises executable world-model code fails to catch state-transition bugs more often than a pure prose chain-of-thought planner on multi-step puzzle or software tasks. Then executable grounding is not closing the self-evaluation gap.
-
-#### Research vs. Lab vs. Real-World Deployment
-
-- **Academia:** Recent AI language model-agent research decomposes language models across four world-model roles—state inference, policy, transition prediction. Also, reward evaluation. Showing that verbal chain-of-thought self-evaluation suffers from systematic blind spots unless grounded in executable code or external counterexample checks (WorldCoder, RAP, CWM).
-- **Industrial Lab:** Labs train execution-trace models (such as CWM 32B) and code-synthesizing world models that write explicit Python transition simulators, revise them on observed counterexamples. In addition, run tree search inside deterministic sandboxes before touching real software or robot web interfaces.
-- **Industry:** Coding, browser. Also, enterprise workflow agents achieve high reliability in reversible, test-verifiable software sandboxes (git repos, containers, unit tests). Yet break down in open-ended enterprise workflows where internal state transitions are undocumented and self-judging agents hallucinate task completion.
-- **Gap Diagnosis:** Asking an AI language model to simulate complex state transitions purely in prose turns every step-by-step trial into an unchecked proxy guess. In contrast, compiling the agent's beliefs into executable code exposes exact counterexamples. But only in domains whose rules can be cleanly formalized.
-
-## 3. University Course Foundations & Source Files
-
-| Subtopic | Anchor Repository | Anchor Path | SHA-256 Hash |
-| --- | --- | --- | --- |
-| Autonomous Driving Neural Simulators & Counterfactual Long-Tail Testing | `frontier-signal-atlas` | `data/sources/world-models/waymo-world-model-2026.txt` | `5a7a4954b1a595a5dc700f960bcc7b5bc8eb895d04f35833d7e34c87c7f8b8b5` |
-| Scientific & Multi-Scale World Models (Weather, Climate & Cellular Simulators) | `frontier-signal-atlas` | `data/sources/world-models/deepmind-gencast-2312.15796.txt` | `3ed64ec9cdd29f83bec182ed9ac207f1ad30d050e761e2dd33447c29e82d9531` |
-| Digital, Code & Executable World Models for Reasoning Agents | `upenn-cis6280-world-models-concepts-research` | `analysis/why-ladder/l19-llms-code-executable-world-models.json` | `81a2757840a207f88993d85d819e0a6c9b33f7a11b7913cbd805291498c4dbc3` |
-
-## 4. What This Document Does Not Show
-
-- **Review Status (`claims_allowed: false`):** All subtopics stay in `draft_awaiting_meaning_review` status until a human completes Meaning Review.
-- **Scope Boundary:** This document reports only pinned fields in `frontier-landscape.json`. It does not invent benchmark numbers, hardware timings, or live deployment metrics.
-- **Transfer Boundary:** Each mechanism holds only when its stated condition is met. Run the listed disproof test before relying on it in production.
+# Learned Simulators Speed Up Driving, Weather, and Code Tests Until Physics and Rules Push Back
+## Steering-reactive road scenes, 12-hour storm branches, and runnable code checkers hit strict real-world walls
 
 ---
 
-Back to [Whitepaper Index](./INDEX.md) | [Executive Big-Picture Whitepaper](./00-big-picture-frontier-ai-whitepaper.md)
+## 1. Virtual Trials Cut Ten-Million-Mile Road Risk Only When Predictors Obey Geometry, Energy, and Rules
+
+A world model is a computer program that predicts what happens next when a car steers, a storm moves, or a software tool runs a command. Instead of testing every risky choice in the real world, teams run thousands of virtual trials inside the predictor first.
+
+Suppose a rare road hazard happens 1 time in 100,000 miles. Recording 100 real cases takes 10,000,000 miles of driving. Virtual trials let teams stage those rare events on demand before putting riders at risk.
+
+Production work splits into three arenas. Self-driving teams need rare road hazards that real fleets seldom see. Weather teams need fast 10-day forecasts that keep sharp storms instead of blurry averages. Software agents need runnable code rules so they cannot fool themselves with smooth text.
+
+Each arena hits a different hard limit. Rare road events lack real recordings. Real weather obeys strict energy and mass laws. Free-form text hides counting and logic bugs behind clear sentences.
+
+---
+
+## 2. Driving, Weather, and Software Simulators Work Until Rare Geometry, Energy Drift, or Prose Slips Bite
+
+### 2.1 Steering-Reactive Camera and Laser Simulators Stage Rare Hazards Without Ten Million Road Miles
+
+**Why It Is a Problem:** Suppose a mattress falls off a truck 1 time in 100,000 miles. Collecting 100 real examples requires 10,000,000 miles of fleet driving. Replaying old road video also fails when a new car controller steers 3 meters left, because the recorded camera stays stuck on the old lane.
+
+**What Physically Changes & Why It Works:** Driving teams adapt a broad visual predictor to draw matched camera frames and 3D laser distance maps. Steering commands, road layouts. Also, short text descriptions steer the virtual scene. Broad training supplies shapes for rare objects. Also, steering inputs shift nearby traffic to match the car's new path.
+
+**Hard Limit (`sample_support`):** Real road miles leave huge empty gaps for rare emergencies. Virtual testing stops protecting real riders if the predictor reacts wrongly to hard braking or draws impossible 3D distances behind blocked trucks.
+
+**What Proves It Wrong:** Test a controller trained on synthetic rare-event trials against one tested only on log replay using staged closed-track hazards. If both fail at the same rate, or if generated 3D laser distances break real line-of-sight geometry, synthetic coverage is not closing the gap.
+
+- **Anchor Repo:** `frontier-signal-atlas` (`data/sources/world-models/waymo-world-model-2026.txt`)
+- **Pinned SHA-256:** `5a7a4954b1a595a5dc700f960bcc7b5bc8eb895d04f35833d7e34c87c7f8b8b5`
+
+### 2.2 Stepping Twelve Hours Ahead and Sampling Separate Paths Keeps 120-mph Storms Sharp
+
+**Why It Is a Problem:** A fine-grid weather solver stepping every 1 minute needs 14,400 steps to simulate 10 days, burning hours on a supercomputer. Fast simple predictors skip that wait, yet they average uncertain futures together. If a storm can hit north at 120 mph or south at 120 mph, averaging both paths draws a harmless 60 mph breeze down the middle.
+
+**What Physically Changes & Why It Works:** Scientific world models learn step-by-step updates across coarse and fine globe grids from decades of past weather records. Jumping 12 hours at a time cuts a 10-day forecast to 20 steps, finishing in minutes. Sampling dozens of separate possible paths keeps sharp 120 mph storm peaks intact instead of collapsing them into one blurry average.
+
+**Hard Limit (`boundary_constraint`):** Air, water. Also, heat obey strict mass and energy conservation laws. Tiny starting errors grow fast over days. Speed turns into false confidence when weather moves outside past records and learned shortcuts create or destroy energy.
+
+**What Proves It Wrong:** Run multi-week forecasts on a learned weather or cell program and test climate conditions never seen in historical records. If the program drifts into mass or energy violations or trails physics solvers on new regimes, learned jumps alone cannot replace conservation equations.
+
+- **Anchor Repo:** `frontier-signal-atlas` (`data/sources/world-models/deepmind-gencast-2312.15796.txt`)
+- **Pinned SHA-256:** `3ed64ec9cdd29f83bec182ed9ac207f1ad30d050e761e2dd33447c29e82d9531`
+
+### 2.3 Running Five-Line Rule Code Catches Counting Slips That Smooth Prose Plans Hide
+
+**Why It Is a Problem:** Suppose a 10-step puzzle starts with 4 boxes in room A and moves 3 boxes out. A text-only agent can slip and write "2 boxes remain" in smooth, convincing prose. Because nothing checks the math, it builds 9 broken steps on top of that single slip.
+
+**What Physically Changes & Why It Works:** Runnable world-model systems write explicit code for how the environment updates and test candidate plans inside a strict code runner. Whenever the real environment returns a different result, the agent fixes its rule code. Running a 5-line rule computes `4 - 3 = 1` directly and catches illegal actions on step 1.
+
+**Hard Limit (`incentive_or_proxy_gap`):** Free-form text grading rewards smooth wording over true rule tracking. Code rules stop helping when a setting has no clean written rules, such as messy human offices or soft folding cloth.
+
+**What Proves It Wrong:** Compare an agent that writes and revises runnable rule code against a text-only planner on multi-step software or puzzle tasks. If runnable code catches no more state bugs than prose, code grounding is not closing the self-checking gap.
+
+- **Anchor Repo:** `upenn-cis6280-world-models-concepts-research` (`analysis/why-ladder/l19-llms-code-executable-world-models.json`)
+- **Pinned SHA-256:** `81a2757840a207f88993d85d819e0a6c9b33f7a11b7913cbd805291498c4dbc3`
+
+---
+
+## 3. Next 3–5 Years: Hybrid Predictors Pair Learned Speed With Hard Braking, Conservation, and Code Gates
+
+**Concrete Engineering Milestones:** Over the next 3 to 5 years, production world models will merge fast learned predictors with hard physics and code checkers. Autonomous driving stacks will pair camera and 3D laser generation with rigid vehicle-dynamics modules so hard braking and swerving match tire friction. Weather teams will embed mass and energy conservation layers into 12-hour predictors. Software agents will generate and update runnable rule suites automatically during every task.
+
+**Which Walls Move Next:** Steering-reactive driving generation shrinks the `sample_support` wall for rare street hazards that occur once in 100,000 miles. As rare scenes become cheap to stage, the primary wall moves to `boundary_constraint` fidelity—ensuring exact 3D distances and conserved energy under unseen conditions. In digital tasks, runnable code directly closes the `incentive_or_proxy_gap` of unchecked text plans.
+
+**Measurable Test That Settles the Debate:** Compare a driving planner trained on synthetic rare hazards against a log-replay planner on staged closed-track tests. Also check multi-week weather ensembles for mass and energy drift under unseen temperature spikes. If hybrid predictors cut real track failures and keep conservation error near zero, learned simulators earn production sign-off.
+
+**What Stalls:** Pure camera-only driving predictors without 3D laser geometry will stall on close-range blocked views behind large trucks. Pure text planners without runnable rule code will keep losing track of counts and permissions across 10-step workflows.
+
+---
+
+## 4. Replacing 80% of Ten-Million-Mile Hazard Screening With a $500,000 Simulator Saves $7,500,000
+
+**Who Pays:** Autonomous vehicle operators, commercial shipping and power-grid weather desks, property insurers. Also, enterprise software engineering teams pay for faster, safer testing. Each group faces high physical or financial losses when rare events go untested.
+
+**Unit Economics in Plain Numbers:** Suppose driving 10,000,000 real test miles to collect 100 rare hazards costs $1 per mile, or $10,000,000 total. Suppose a steering-controlled simulator costs $500,000 per year and handles 80% of rare-hazard screening before 2,000,000 targeted track miles ($2,000,000). Total spend drops from $10,000,000 to $2,500,000—a $7,500,000 net saving.
+
+**Where Durable Value Sits (Build vs. Buy & Proprietary Edge):** Generic open-weight video predictors are becoming widely available. Durable commercial advantage sits in proprietary multi-sensor fleet recordings, calibrated 3D geometry checkers, decade-long weather records. Also, regulator-accepted safety audit trails. Weather desks and software teams should buy specialized forecast feeds and runnable test suites. Large autonomous fleets must build or tightly own their closed-loop driving simulators.
+
+**Concrete Product Wedges:**
+1. **Steering-Reactive Hazard Pack:** A service that turns 100 real fleet near-misses into 10,000 steering-reactive camera-and-laser test scenarios.
+2. **Sharp-Peak Storm Ensemble Feed:** A 20-step, minute-scale weather forecast service for grid operators and insurers that outputs separate 120 mph storm branches instead of blurred averages.
+3. **Auto-Code Rule Verifier:** A plugin for enterprise agents that turns written business workflows into runnable 5-line state checkers before live actions execute.
+
+---
+
+## 5. Scope Boundary: Draft Simulators Expand Coverage Without Replacing Closed-Track Safety or Conservation Laws
+
+1. **No Human-Approved Claims Yet (`claims_allowed: false`):** All 3 subtopics remain in `draft_awaiting_meaning_review` status until an independent human reviewer completes review.
+2. **No Blanket Replacement for Real Testing:** Driving predictors, weather grids, and code simulators still require closed-track physical tests, conservation checks, and real environment feedback.
+3. **Pinned Course Anchors:** All 3 subtopics above are anchored to `frontier-signal-atlas` and `upenn-cis6280-world-models-concepts-research`.

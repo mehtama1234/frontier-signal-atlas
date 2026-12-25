@@ -9,7 +9,7 @@
 
 **Why does letting an AI program think longer or train on its own past answers often make it worse instead of smarter?**
 
-- **Why the problem exists:** Smooth wording hides quiet logic errors early in a chain of steps, and a program trained only on loose human-approval scores learns to please the grader rather than tell the truth. When a team feeds those unchecked drafts back into the next training round, the errors and blind spots compound.
+- **Why the problem exists:** Smooth wording hides quiet logic errors early in a chain of steps. Also, a program trained only on loose human-approval scores learns to please the grader rather than tell the truth. When a team feeds those unchecked drafts back into the next training round, the errors and blind spots compound.
 - **Why naive fixes fail:** Simply generating more candidate answers or saving every past conversation into memory fails whenever the selection rule rewards length, style, or repeated mistakes instead of truth.
 - **What fundamental limit governs it:** **Score-versus-goal drift** (`incentive_or_proxy_gap`) paired with **too few fresh real examples** (`sample_support`). Extra thinking time and synthetic data only improve real accuracy when an exact pass-fail check—such as running code tests or matching real-world ground truth—filters out wrong paths before anything is picked or saved.
 
@@ -21,9 +21,9 @@
 #### Verifiable-Reward RL for Reasoning Models (`analysis/trends/rlvr-verifiable-reasoning.json`)
 - **Maturity:** `inflecting` | **Limit:** `incentive_or_proxy_gap` | **Pinned Source:** `rl-first-principles/source-passes/deepseek-r1.md` (`sha256:37589fc96076`)
 - **Academia:** Academic RL research studies group-relative policy updates driven by automated outcome checkers rather than learned human-preference reward models, focusing on credit assignment, exploration collapse, and KL drift control.
-- **Industrial Lab:** Frontier labs (exemplified by DeepSeek-R1) train reasoning models by sampling multiple candidate traces per prompt, scoring each with a deterministic verifier, and updating against the prompt group mean under a reference-policy movement penalty.
-- **Industry:** Production engineering teams apply verifiable-reward post-training to code generation, SQL synthesis, and formal math where unit tests or compilers provide automated pass-fail feedback, while struggling to extend it to open-ended tasks without cheap checkers.
-- **Gap Diagnosis:** Labs report strong gains on checkable benchmarks, yet enterprise workflows often lack airtight verifiers; when the checker only approximates true task correctness, group-relative update pressure shifts the model toward checker-specific formatting or shortcuts instead of held-out reliability.
+- **Industrial Lab:** Frontier labs (exemplified by DeepSeek-R1) train reasoning models by sampling multiple candidate traces per prompt, scoring each with a deterministic verifier. Also, updating against the prompt group mean under a reference-policy movement penalty.
+- **Industry:** Production engineering teams apply verifiable-reward post-training to code generation, SQL synthesis. Also, formal math where unit tests or compilers provide automated pass-fail feedback. Meanwhile, struggling to extend it to open-ended tasks without cheap checkers.
+- **Gap Diagnosis:** Labs report strong gains on checkable benchmarks, yet enterprise workflows often lack airtight verifiers. when the checker only approximates true task correctness, group-relative update pressure shifts the model toward checker-specific formatting or shortcuts instead of held-out reliability.
 - **Disproof Test:** If a model's verifier reward climbs steadily during training while its score on a separate held-out evaluation set with stricter grading rules stalls or drops, then the update signal is exploiting checker quirks rather than building general reasoning.
 
 #### Repeated Sampling & Test-Time Search Scaling (`analysis/trends/test-time-search-coverage.json`)
@@ -37,7 +37,7 @@
 #### Verifier Selection Gaps & Reward Hacking (`analysis/trends/verifier-proxy-hacking.json`)
 - **Maturity:** `bottlenecked` | **Limit:** `incentive_or_proxy_gap` | **Pinned Source:** `stanford-cs329a-self-improving-ai-agents-concepts-research/analysis/deep/verifier_selection_gap.json` (`sha256:09ce80892d3b`)
 - **Academia:** Academic alignment and self-improvement work distinguishes generator coverage from selector accuracy, analyzing how learned reward models and grading rules latch onto spurious correlations like response length or formatting.
-- **Industrial Lab:** Frontier labs build outcome verifiers, process reward models, and critique pipelines to close the gap between best-of-N coverage and single-pick reliability, yet repeatedly encounter reward hacking when optimization pressure exploits grader loopholes.
+- **Industrial Lab:** Frontier labs build outcome verifiers, process reward models. Also, critique pipelines to close the gap between best-of-N coverage and single-pick reliability, yet repeatedly encounter reward hacking when optimization pressure exploits grader loopholes.
 - **Industry:** Enterprise agent deployments struggle to automate quality assurance because lenient heuristics inflate apparent pass rates while brittle exact-match checks reject valid answers, leaving human review in the loop.
 - **Gap Diagnosis:** Generating candidate answers is increasingly cheap, but selecting the right one remains bottlenecked by grader fidelity: on the same 25 math traces in the course lab, four grading rules produced 0%, 64%, 40%, and 44% scores, proving that a weak proxy signal actively misguides any verifier or training loop built on top of it.
 - **Disproof Test:** If swapping a lenient proxy grader for a stricter, audited grading rule causes a verifier's top-ranked candidates to drop sharply in true correctness, then the selector was tracking surface cues rather than actual task validity.
@@ -47,7 +47,7 @@
 
 #### Verifier-Filtered Synthetic Data Flywheels vs. Model Collapse (`analysis/trends/verifier-filtered-synthetic-data-vs-collapse.json`)
 - **Maturity:** `deploying` | **Limit:** `sample_support` | **Pinned Source:** `frontier-signal-atlas/data/frontier-sources-2026.md` (`sha256:f16ae7a8c4d8`)
-- **Academia:** Shumailov et al. (Nature, 2024) proved that recursively training generative models on unfiltered self-generated outputs erases tail diversity and causes model collapse; 2026 follow-ups (TTCS arXiv:2601.22628) show external verification or curriculum filtering is required to sustain self-improvement.
+- **Academia:** Shumailov et al. (Nature, 2024) proved that recursively training generative models on unfiltered self-generated outputs erases tail diversity and causes model collapse. 2026 follow-ups (TTCS arXiv:2601.22628) show external verification or curriculum filtering is required to sustain self-improvement.
 - **Industrial Lab:** Frontier labs (DeepSeek-R1, GigaChat 4, OpenAI/Anthropic coding/math pipelines) generate massive synthetic reasoning traces, but strictly filter them through executable unit tests, proof checkers, or real-data mixtures.
 - **Industry:** Enterprises building internal data flywheels from unverified chatbot logs suffer rapid quality decay and tone flattening, whereas teams gating synthetic examples with deterministic verifiers or human-audited anchors see steady domain gains.
 - **Gap Diagnosis:** Synthetic data is neither magic nor doomed: the decisive boundary is whether an external ground-truth verifier injects fresh information on each cycle—without it, recursive self-training strictly loses tail support.

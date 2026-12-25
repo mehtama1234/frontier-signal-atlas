@@ -92,6 +92,11 @@ CLICHE_REPLACEMENTS: tuple[tuple[str, str], ...] = (
     ("synergy", "joint-interaction"),
 )
 
+LABEL_JARGON_REPLACEMENTS: tuple[tuple[str, str], ...] = (
+    ("mechanistic interp", "Internal Circuit Inspection"),
+    ("mechanistic", "Internal Circuit"),
+)
+
 BANNED_REGEX = re.compile(
     "|".join(re.escape(term) for term in BANNED_CLICHES),
     flags=re.IGNORECASE,
@@ -116,7 +121,7 @@ ROOFLINEOS_FAMILIES: tuple[dict[str, str], ...] = (
     },
     {
         "key": "quant",
-        "label": "Quantization",
+        "label": "Low-Bit Number Packing",
         "workspace": "BitSmith",
         "focus": "Storing model numbers with fewer bits to shrink memory size while keeping rounding errors small enough that outputs stay right.",
     },
@@ -162,7 +167,7 @@ MODULES: tuple[dict[str, Any], ...] = (
         ),
         "roofline_targets": [
             "Visual / Multimodal (`FastGen`)",
-            "Quantization (`BitSmith`)",
+            "Low-Bit Number Packing (`BitSmith`)",
         ],
         "capstone_disproof": (
             "Feed two different real states that produce the exact same input numbers into a Zero-GPU lab. "
@@ -218,7 +223,7 @@ MODULES: tuple[dict[str, Any], ...] = (
         ),
         "roofline_targets": [
             "Edge / MCU (`TinyForge`)",
-            "Quantization (`BitSmith`)",
+            "Low-Bit Number Packing (`BitSmith`)",
         ],
         "capstone_disproof": (
             "Stress-test the system at its exact memory ceiling, contact force limit, or policy wall. "
@@ -322,6 +327,13 @@ def sanitize_cliches(text: str) -> str:
     return result
 
 
+def sanitize_label(text: str) -> str:
+    result = sanitize_cliches(text)
+    for term, replacement in LABEL_JARGON_REPLACEMENTS:
+        result = re.sub(re.escape(term), replacement, result, flags=re.IGNORECASE)
+    return result
+
+
 def find_cliches(text: str) -> list[str]:
     return [m.group(0) for m in BANNED_REGEX.finditer(text)]
 
@@ -416,7 +428,7 @@ def build_curriculum_markdown(
         f"| Frontier AI Topics / Subtopics | {fl_summary['total_topics']} topics / {fl_summary['total_subtopics']} subtopics | `frontier-landscape.json` |",
         f"| Frontier Whitepapers | {whitepaper_count} (1 big-picture + {fl_summary['total_topics']} topic deep dives) | `docs/whitepapers/INDEX.md` |",
         f"| Conference Slide Decks | {deck_count} (1 keynote + {fl_summary['total_topics']} topic decks) | `docs/decks/INDEX.md` |",
-        f"| RooflineOS Hardware Families | {len(ROOFLINEOS_FAMILIES)} (`Serving`, `Quantization`, `Edge / MCU`, `Cluster`, `Visual / Multimodal`) | RooflineOS hardware target matrix |",
+        f"| RooflineOS Hardware Families | {len(ROOFLINEOS_FAMILIES)} (`Serving`, `Low-Bit Number Packing`, `Edge / MCU`, `Cluster`, `Visual / Multimodal`) | RooflineOS hardware target matrix |",
         "| Human-Approved Claims (`claims_allowed: true`) | 0 (all drafts remain `claims_allowed: false` pending Meaning Review) | Both pinned datasets |",
         "",
         "## 3. Five Hardware Families and the Memory Limits They Hit",
@@ -490,7 +502,7 @@ def build_curriculum_markdown(
         for repo_name, lim_pkt_count in sorted_repos[:12]:
             repo_meta = repos_by_name[repo_name]
             lines.append(
-                f"| `{repo_name}` | {sanitize_cliches(repo_meta['label'])} | {lim_pkt_count} | "
+                f"| `{repo_name}` | {sanitize_label(repo_meta['label'])} | {lim_pkt_count} | "
                 f"{repo_meta['packet_count']} | {repo_meta['labs_count']} |"
             )
 
@@ -540,7 +552,7 @@ def build_curriculum_markdown(
     for idx, repo in enumerate(repos_sorted_all, start=1):
         lim_str = ", ".join(f"`{l}`" for l in repo.get("limits", [])) or "*(platform / infrastructure anchor)*"
         lines.append(
-            f"| {idx} | `{repo['name']}` | {sanitize_cliches(repo['label'])} | "
+            f"| {idx} | `{repo['name']}` | {sanitize_label(repo['label'])} | "
             f"{repo['packet_count']} | {repo['labs_count']} | {lim_str} |"
         )
 

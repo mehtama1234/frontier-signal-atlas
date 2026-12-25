@@ -99,7 +99,7 @@ Venture capital crowds into easy software wrappers where demos look polished in 
 
 **Current Frontier:** World-model funding surged in 2026: `Decart` raised `$300M` (May 2026) and `Odyssey` raised a `$310M` Series B at `$1.45B` (June 2026). `Runway` shipped `GWM-1` and `GWM Worlds 2` at `720p` and `24` frames per second. First-principles control and world-model grounding sit in sibling repositories `upenn-cis6280-world-models-concepts-research` and `mit-64210-robotic-manipulation-concepts-research`.
 
-**What Startups Build & Unique Value Proposition:** Video world-model studios build live `720p` interactive simulators for media and synthetic visual data. Humanoid startups pair bipedal hardware with human teleoperation fleets. Hybrid control startups pair rigid-body contact solvers with fast sub-`200 ms` re-measured motor loops and tactile force caps.
+**What Startups Build & Unique Value Proposition:** Video world-model studios build live `720p` interactive simulators for media and synthetic visual data. Humanoid startups pair bipedal hardware with human human remote control fleets. Hybrid control startups pair rigid-body contact solvers with fast sub-`200 ms` re-measured motor loops and tactile force caps.
 
 **Where Capital Is Crowded vs. True White Space:** Interactive video simulators and general-purpose humanoid hardware are heavily crowded. True white space sits in deterministic contact-force and slip recovery middleware for existing factory robot cells. Another open gap is hybrid testbeds that verify video rollouts against rigid-body conservation laws before hardware deployment.
 

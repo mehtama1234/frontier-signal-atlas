@@ -14,7 +14,7 @@ Electric grids must keep power supply and power demand balanced every single sec
 
 ## 1. University Lens (Academia)
 - **What formal theory proves:** Safe grid control is a constrained planning problem (`boundary_constraint` + `feedback_or_delay`). Open-loop price guessing fails whenever 15-minute meter delays hide local line congestion.
-- **Core local course anchors:** `stanford-aa203-optimal-learning-control-concepts-research` (constrained control & safety filters) and `apmonitor-interactive-control-engineering-concepts-research` (receding-horizon look-ahead control).
+- **Core local course anchors:** `stanford-aa203-optimal-learning-control-concepts-research` (constrained control & safety filters) and `apmonitor-interactive-control-engineering-concepts-research` (step-by-step look-ahead look-ahead control).
 
 ## 2. Research Lab Lens (Industrial Lab)
 - **Current best methods:** Look-ahead control paired with hard safety filters that clamp every proposed battery charge or discharge command inside the safe transformer and voltage envelope before switching hardware.

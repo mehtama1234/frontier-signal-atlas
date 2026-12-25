@@ -196,7 +196,7 @@
 
 | Company | Problem Solved | Why Buyers Pay | Stage |
 |---|---|---|---|
-| **Stripe / Visa / Mastercard** | Safe payments made by automated shoppers | Capped payment tokens and clear dispute rules for automated buying. | `Incumbent` |
+| **Stripe / Visa / Mastercard** | Safe payments made by automated shoppers | Capped payment credentials and clear dispute rules for automated buying. | `Incumbent` |
 | **Cloudflare / Akamai** | Automated bots flooding websites | Verified program identity and paid access controls at the network door. | `Incumbent` |
 | **Early Clearinghouse Startups** | No deposit or penalty for flaky bot quotes | Held-deposit vaults and group crash simulators tested before launch. | `Early Startup` |
 

@@ -551,7 +551,7 @@ def build_track_deck(
         {
             "number": 7,
             "layout": "north_stars",
-            "kicker": "Platform Architecture Blueprint",
+            "kicker": "Platform Architecture Plan",
             "title": _plain_slide_text(ns["name"]),
             "subtitle": _plain_slide_text(_first_sentence(ns["thesis"], 26)),
             "bullets": [
@@ -1172,27 +1172,8 @@ def render_deck_md(deck: dict[str, Any]) -> str:
             f"> **Speaker Notes:** {s['speaker_notes']}",
             "",
         ])
-    lines.extend(["---", "", "*Draft under human review.*", ""])
-    from plain_md_canon import clean_prose
-    return clean_prose("\n".join(lines))
-
-
-def _clean_deck_prose(deck: dict[str, Any]) -> dict[str, Any]:
-    from plain_md_canon import clean_prose
-    out = dict(deck)
-    for key in ("title", "subtitle", "opening"):
-        if isinstance(out.get(key), str):
-            out[key] = clean_prose(out[key])
-    cleaned_slides = []
-    for s in out.get("slides", []):
-        ns = dict(s)
-        for key in ("kicker", "title", "subtitle", "speaker_notes"):
-            if isinstance(ns.get(key), str):
-                ns[key] = clean_prose(ns[key])
-        ns["bullets"] = [clean_prose(b) for b in ns.get("bullets", [])]
-        cleaned_slides.append(ns)
-    out["slides"] = cleaned_slides
-    return out
+    lines.extend(["---", "", "*Draft under human review (`review_status: draft_awaiting_meaning_review` · `claims_allowed: false`).*", ""])
+    return "\n".join(lines)
 
 
 # An earlier version of the investor deck. No builder makes it any more; its JSON file is the source,
@@ -1240,8 +1221,8 @@ def build_all_decks() -> tuple[list[dict[str, Any]], list[dict[str, Any]]]:
         decks.append(build_track_deck(cfg, wp_by_pillar, ns_by_id))
     decks.append(build_investor_deck(master_wp, all_wps[1:], vision_map))
     decks.append(build_startup_landscape_deck(master_wp))
-    decks = [_clean_deck_prose(apply_plain_words(d)) for d in decks]
-    earlier = [_clean_deck_prose(apply_plain_words(load_json(DECKS_DIR / f"{slug}.json"))) for slug in EARLIER_DECKS]
+    decks = [apply_plain_words(d) for d in decks]
+    earlier = [apply_plain_words(load_json(DECKS_DIR / f"{slug}.json")) for slug in EARLIER_DECKS]
     return decks, earlier
 
 

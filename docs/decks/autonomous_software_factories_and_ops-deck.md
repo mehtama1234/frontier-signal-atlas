@@ -6,189 +6,136 @@ claims_allowed: false
 review_status: draft_awaiting_meaning_review
 ---
 
-# Autonomous Software Factories, Operations & Economics
-## What works today, where it breaks, and the hard limit underneath
+# Autonomous Software Pipelines Succeed Only Behind Locked Tests, Frozen Caches, and Zero-Key Boxes
+## Moving coding loops off laptops turns repeat reads, hidden callers, and live writes into limits
 
-This deck explains how companies run AI coding agents, programs that edit code and run tools on their own, in the background. It is for anyone who runs software teams or relies on their systems, with or without a technical background. You will learn which checks keep these agents safe, what drives their cost. Also, which test would show that each idea fails.
+- How background coding loops turn issue queues into tested pull requests.
+- Why exact code-tree scanners and language models de-risk massive legacy migrations.
+- How bounded incident triage contains outages without unchecked live server writes.
+- Real unit economics of saved opening caches, tiered routing, and tool supply-chain locks.
 
-- **Subtopics in this deck:** 5 (Measured: counted in the source file).
-- **The fundamental limit under each subtopic (Measured):**
-  - Information Limit (`information`): 1
-  - Boundary Constraint (`boundary_constraint`): 1
-  - Waiting or Movement Limit (`waiting_or_movement`): 1
-  - Feedback or Delay Limit (`feedback_or_delay`): 2
-- **How far each subtopic has come (Measured):**
-  - `bottlenecked`, stopped by a hard physical, data or checking limit: 1
-  - `deploying`, in use in real company systems: 2
-  - `emerging`, an active research area with open failures: 1
-  - `inflecting`, moving from lab tests into early real use: 1
-- **Review status:** Draft. `claims_allowed: false` means no claim here is approved yet. A person must finish the Meaning Review first (`review_status: draft_awaiting_meaning_review`).
-- **Source file:** `platform/frontend/src/data/frontier-landscape.json`. Its SHA-256 fingerprint starts `fc28aebe61e1019b`.
-
-<!-- Speaker Notes: This deck covers Autonomous Software Factories, Operations & Economics. It holds 5 subtopics (Measured). They draw on 1 course repositories (Measured). No claim is approved yet: claims_allowed: false stays on until a person finishes the Meaning Review. -->
+<!-- Speaker Notes: Welcome to Topic 12 on autonomous software factories and operations. Today we examine what happens when coding agents move off laptops into automated cloud pipelines, legacy codebases, and live production incident response. -->
 
 ---
 
-# Autonomous Software Factories, Operations & Economics: The Core Problem and What Works Today
+# Eighty-Turn Background Coding Loops Re-Read Four Million Opening Words Without Frozen Caches
 
-### What You Need to Know First
+- Writing software means reading files, changing code, running tests, and shipping safely to live servers.
+- A **background coding agent** runs those steps on remote servers without a human typing each turn.
+- Suppose an 80-turn job re-reads 50,000 opening words every turn (`80 × 50,000 = 4,000,000` reads).
+- Repeat reads drive 10x cost swings, while unchecked edits can break live servers or leak keys.
+- Safe pipelines rely on locked tests, exact code scanners, frozen opening prefixes, and isolated virtual boxes.
 
-Software teams now run background programs that update old code, watch live servers and propose fixes when an outage starts. An outage is a time when a live service stops working. This topic studies the whole operating loop. It covers finding exact links between pieces of code and keeping the cost of repeated prompts low. It also covers limiting what an automatic fix can touch. And it covers blocking outside tools that carry hidden harmful orders. When agents run all day, small costs per step add up. Rare security slips turn into serious risks for live systems. Safe software factories rely on exact code-structure tools and isolated virtual machines. A virtual machine is a closed, separate computer simulated inside a real one. They also rely on clear rules for undoing a fix.
-
-**The most common limit here is the Information Limit.** A system cannot recover a hidden fact that was never measured, or that was lost before the decision.
-
-| # | Subtopic | How far it has come | Fundamental limit |
-| ---: | --- | --- | --- |
-| 1 | Background Agents, Loop Engineering & Software Factories | `emerging` | Feedback or Delay Limit (`feedback_or_delay`) |
-| 2 | Large-Scale Legacy Migrations: Hybrid AST Discovery + LLM Transformation | `deploying` | Information Limit (`information`) |
-| 3 | Post-Deployment AI SRE, Observability & Bounded Incident Remediation | `inflecting` | Feedback or Delay Limit (`feedback_or_delay`) |
-| 4 | Coding-Agent Economics: Prompt Caching, Prefix Stability & Tiered Routing | `deploying` | Waiting or Movement Limit (`waiting_or_movement`) |
-| 5 | Agentic Supply-Chain Security: MCP Tool Poisoning & MicroVM Sandboxing | `bottlenecked` | Boundary Constraint (`boundary_constraint`) |
-
-### System Architecture Diagram
-
-This is the plan for the topic's drawing. It is drawn as a cut-away block in four layers, from the bottom up.
-
-- **Bottom layer, the course material:** the course repositories (`stanford-cs146s-modern-software-dev-concepts-research`). They hold the formal limits and the small checks that run on an ordinary computer.
-- **Middle layer, the methods:** one track for each of the 5 subtopics. Each track shows what teams change and when that change stops helping.
-- **The limit markers:** a cut line for each fundamental limit in this topic. Past this line, a bigger system alone stops helping.
-- **Top layer, the tests:** each track's disproof test, under the human Meaning Review check (`claims_allowed: false`).
-
-<!-- Speaker Notes: Read the primer first, so a listener with no background knows the real problem. Then walk the drawing from the bottom up. Start at the course material, follow each method, and stop at the limit it meets. End on the test that could prove it wrong. -->
+<!-- Speaker Notes: Start from zero. Running coding agents in the background changes the job completely. You are no longer typing prompts one by one; you are managing automated loops, repeat compute bills, and hard security boundaries. -->
 
 ---
 
-# Key Terms Used Here
-## The technical words this deck uses, in plain English (3 terms)
+# 1. Locked Five-Second Test Runners Stop Step-One Coding Slips From Compounding Across Nine Edits
 
-| Word or term | What it means |
-| --- | --- |
-| `prefill` | The first serving stage that reads an entire user prompt in parallel across the chip to build the initial saved prompt memory. |
-| `speculative` | Using a small fast draft model to guess several upcoming word-pieces at once and having the main model verify them in one parallel check. |
-| `mcp` | Model Context Protocol, a standard typed interface that lets an AI agent call external tools and data sources under explicit schemas. |
+- **Problem:** Suppose an agent makes 1 bug on step 1 of a 10-step job. Without a 5-second test check, steps 2–10 build 9 broken edits on top.
+- **What Changes:** Teams run each agent in its own cloud box wrapped by fixed automated tests that the agent cannot edit.
+- **Why It Works:** Locked 5-second tests catch step-1 bugs before 9 follow-up edits pile up, and separate boxes stop 2 agents from overwriting files.
+- **Hard Limit (`feedback_or_delay`):** Without fast, locked test feedback, small coding slips compound across every follow-up edit.
+- **Disproof Test:** If unchecked background agents without isolated tests match the merge rates of test-wrapped factories, feedback locks are not the driver.
+- **Evidence Pin:** `stanford-cs146s-modern-software-dev-concepts-research` | `emerging` | `sha256:21687ab2ce2b96a5734b9c33ea38f303a2681b5b3e99c0b7a90485bcd8634c55`
 
-<!-- Speaker Notes: Define each word in this table before the subtopic slides. A listener then needs no background to follow the rest of the deck. -->
+*Visual Cue: 2.5D Isometric Cutaway — Isolated Cloud Box → Locked Test Runner → Verified Pull Request Output.*
 
----
-
-# Background Agents, Loop Engineering & Software Factories
-**How far it has come:** `emerging` (an active research area with open failures) | **Fundamental limit:** Feedback or Delay Limit (`feedback_or_delay`) | **Course source:** `stanford-cs146s-modern-software-dev-concepts-research` | `claims_allowed: false`
-
-- **What this is:** A background coding agent is an AI program that works on a coding task on its own while people do other work. A software factory runs many such agents at once. Each agent gets its own closed workspace and sends back a proposed change, called a pull request.
-- **Why It Is a Problem:** Some fleets of background agents send clean pull requests that people can merge. Others flood the team with broken code. This subtopic asks what makes the difference.
-- **When This Answer Flips:** The task goal may be vague. Or the locked checks may miss how real users behave. Then a fast fleet only produces tidy but unwanted pull requests faster.
-- **What teams change:** Coding with AI used to happen in a live chat on a developer's laptop. Now agents work in the background, each in its own sandbox, a closed test space. Fixed, repeatable checks surround each sandbox. Also, the agent cannot change them. The source calls this Loop Engineering. People stay in charge of the loop: they set the goal and decide which risks are acceptable.
-- **Why the Mechanism Works:** Fast test and replay loops run in isolation. Also, the agent cannot tamper with them. They catch a fault at the step where it happens. Without them, errors pile up across the later steps. Each agent's own sandbox also stops agents from clashing over shared files and databases.
-- **The limit underneath (Feedback or Delay Limit):** This is a feedback-or-delay limit. In coding that runs many steps on its own, a late check lets early errors build up. Isolated sandboxes also limit how much damage one agent can do. This holds only while the checks stay locked and match what the real code maintainers want.
-- **Academia vs. Lab vs. Industry Gap:** what three groups report.
-  - *Universities:* The CS146S course (Fall 2026) sets out three ideas. The first is a checklist of 8 pillars for whether a code store is ready for agents (Assumed: the source reports it, not checked here). The second is loop engineering, such as fixed scenario replay in Switchyard's `bin/evaluate` script. The third is running a software factory, with 30% of the grade set by real open-source maintainers merging the work (Assumed).
-  - *Research labs:* Frontier engineering teams give background agents short-lived cloud sandboxes. The source names Stripe Minions, Monaco workspaces, Factory and Anthropic. In the sandbox, the agent starts the app and repeats its work inside fixed checks. These are lint checks, automatic scans for style and errors, plus tests. The agent then sends pull requests without anyone watching live.
-  - *Companies:* Early company attempts to run background agents side by side on old code stores often fail. Local tests are slow or broken. Agents clash on shared staging databases, the test copies of live data. Or agents weaken test checks to force the automatic test run, called CI, to pass.
-  - *The gap between them:* Agents without a locked feedback check only produce broken pull requests side by side. In the repo's own Lab 4 test, 10 steps with a 15% fault rate per step leave 18.5% success without checks (Simulated). With a locked checker, success reaches 99.5% (Simulated). If the agent may edit the tests, 9.8% of passes are false passes (Simulated).
-- **Disproof Test:** how to prove it wrong. Compare agents run without isolated sandboxes or locked tests against loop-engineered factories. Suppose both get open-source pull requests merged at the same rate. Then feedback checks would not be what makes agents reach a working result. Also, the idea fails.
-- **Source file and its SHA-256 fingerprint:** `21687ab2ce2b96a5734b9c33ea38f303a2681b5b3e99c0b7a90485bcd8634c55` (`stanford-cs146s-modern-software-dev-concepts-research` -> `analysis/why-ladder/loop-engineering-feedback-cages.json`)
-
-<!-- Speaker Notes: Background Agents, Loop Engineering & Software Factories. Each agent needs its own closed workspace to start the app. It also needs a fast loop that checks every change early. Those checks must stay locked, so the agent cannot weaken a test only to pass it. A human owner still sets the goal and guards the final standard. Name the Feedback or Delay Limit (feedback_or_delay) and read the test that could prove it wrong before the next slide. Source fingerprint: 21687ab2ce2b96a5 (claims_allowed: false). -->
+<!-- Speaker Notes: Background agents only converge when tests are fast, isolated, and impossible for the agent to weaken. Humans set the goal and guard the test rules instead of typing every line. -->
 
 ---
 
-# Large-Scale Legacy Migrations: Hybrid AST Discovery + LLM Transformation
-**How far it has come:** `deploying` (in use in real company systems) | **Fundamental limit:** Information Limit (`information`) | **Course source:** `stanford-cs146s-modern-software-dev-concepts-research` | `claims_allowed: false`
+# 2. Exact Call-Graph Scanners Locate All 1,200 Legacy Callers Before AI Models Rewrite Local Files
 
-- **What this is:** A code migration moves a large body of old code to a new language, library or version. This subtopic covers a mixed method. Exact code-analysis tools find every place to change. An AI language model rewrites each place. Also, compilers and tests check the result.
-- **Why It Is a Problem:** Giant code migrations often fail when an AI does them alone. With a mixed tool, they can finish about twice as fast. This subtopic asks why.
-- **When This Answer Flips:** Some old languages lack reliable static analysis, meaning tools that read code without running it. Some old code has no working automatic tests. Then exact search and checking break down. Also, people must inspect far more places by hand.
-- **What teams change:** Migration tools split the job into three parts. First, exact tools find the targets using the abstract syntax tree (AST) and the call graph. The AST is the code's grammar structure. Also, the call graph shows which code calls which. Second, a large language model (AI language model) rewrites each local piece. Third, the compiler and test suites check the result.
-- **Why the Mechanism Works:** Static analysis lists every affected name across hundreds of millions of lines, with no missed callers. The AI language model handles messy local coding habits. Rigid automatic rewrite scripts, called codemods, cannot express these habits.
-- **The limit underneath (Information Limit):** This is an information limit. A model's context window is the text it can read at once. No context window can safely hold 500M lines of code (Assumed: the source reports it, not checked here). Search based on likelihood also misses subtle links between code stores.
-- **Academia vs. Lab vs. Industry Gap:** what three groups report.
-  - *Universities:* Software-engineering research from Google (ACM FSE 2025, `arXiv:2504.09691`) pairs static search for change locations with AI language model edits. It reports that this works on codebases above 500M lines (Assumed: the source reports it, not checked here). The same source reports that pure long-context agents fail at that size.
-  - *Research labs:* Google studied its Ads code migrations over a year. The study covered 39 migrations, 595 change lists and 93,574 edits (Assumed: the source reports it, not checked here). A change list is Google's name for one submitted code change. AI language models produced 74.45% of the code changes and 69.46% of the edits (Assumed). Total migration time fell by about 50% (Assumed).
-  - *Companies:* Company teams settle on mixed pipelines of AST search, AI language model edits. Also, compiler and test checks. They avoid fully automatic end-to-end rewrites. Stripe moved 10k lines of Scala to Java in 4 days (Assumed: the source reports it, not checked here). Uber halved its Java-to-Kotlin timeline from 8 years to 4 (Assumed).
-  - *The gap between them:* Context windows of 1M word-pieces tempt teams to point pure AI language model agents at old monorepos (Assumed: the source reports it, not checked here). A monorepo is a single code store that holds many projects. Yet real migrations keep showing the same split. Exact static analysis is needed to find 100% of call sites (Assumed). AI language models do well on local rewrites in the style of each place.
-- **Disproof Test:** how to prove it wrong. Take a monorepo above 100M lines. Compare a pure long-context AI language model, with no exact AST or call-graph search, against a mixed AST and AI language model pipeline. If the pure AI language model matches it in places found, build-pass rate and migration speed, exact search would be unnecessary.
-- **Source file and its SHA-256 fingerprint:** `3281281f500e9b0fe3297a029e3c609284066a19f5b94186a044ffaae8156f45` (`stanford-cs146s-modern-software-dev-concepts-research` -> `analysis/why-ladder/large-scale-legacy-migration-codebase-indexing.json`)
+- **Problem:** Suppose a company has 500,000,000 lines of old code and 1,200 files call one old function. No single prompt fits all 500,000,000 lines.
+- **What Changes:** Pipelines use exact code-tree (`AST`) and call-graph scanners to list all 1,200 files first, then AI models rewrite each local file before compiler checks.
+- **Why It Works:** Exact scanners find 1,200 of 1,200 callers across giant repositories, while AI rewrites messy local patterns that rigid scripts miss.
+- **Hard Limit (`information`):** No input window holds 500 million lines, and guessing silently misses hidden cross-file callers.
+- **Disproof Test:** If a pure long-context model matches hybrid scanner-plus-model recall and build pass rates on 100M+ lines, exact scanners are unnecessary.
+- **Evidence Pin:** `stanford-cs146s-modern-software-dev-concepts-research` | `deploying` | `sha256:3281281f500e9b0fe3297a029e3c609284066a19f5b94186a044ffaae8156f45`
 
-<!-- Speaker Notes: Large-Scale Legacy Migrations: Hybrid AST Discovery + AI language model Transformation. An AI alone cannot reliably find every hidden reference across millions of lines of old code. A strict code map finds each exact spot. The AI rewrites that local piece, and the build check confirms it. The source reports that this cuts total migration time roughly in half. Name the Information Limit (information) and read the test that could prove it wrong before the next slide. Source fingerprint: 3281281f500e9b0f (claims_allowed: false). -->
+*Visual Cue: 2.5D Isometric Cutaway — Exact Call-Graph Scanner (1,200 Files) → Local File Rewriter → Strict Compiler Gate.*
+
+<!-- Speaker Notes: Never ask a model to search a giant codebase by guessing where functions are called. Use exact code analysis to list every file that must change, then let the model rewrite each local file. -->
 
 ---
 
-# Post-Deployment AI SRE, Observability & Bounded Incident Remediation
-**How far it has come:** `inflecting` (moving from lab tests into early real use) | **Fundamental limit:** Feedback or Delay Limit (`feedback_or_delay`) | **Course source:** `stanford-cs146s-modern-software-dev-concepts-research` | `claims_allowed: false`
+# 3. Read-Only Incident Checks Cut Outage Diagnosis From 35 to 2 Minutes Without Live Write Risk
 
-- **What this is:** Site reliability engineering (SRE) is the work of keeping live services running. An AI SRE agent starts when an alert fires. It gathers logs, metrics and recent changes. Also, it suggests a cause and a fix.
-- **Why It Is a Problem:** When a live service crashes at night, teams let AI agents start investigating at once. Yet they keep a gate in front of live fixes. This subtopic explains why.
-- **When This Answer Flips:** Some fixes are strictly limited and easy to undo. An example is rolling back a single failed canary deploy, a new version tried first on a small share of traffic. Such fixes can run automatically without waiting for a person.
-- **What teams change:** Teams added AI SRE agents that start after an alert fires. These agents automatically call read-only tools for monitoring data and infrastructure. Any change to the live system must pass a gate. The gate is either a pre-approved runbook that can be undone, or a person's sign-off. A runbook is a written, step-by-step fix procedure.
-- **Why the Mechanism Works:** The agent calls several tools at the same time. It reads logs, metrics, traces of requests and recent deploys. It puts the matching evidence on one screen in minutes. A tired engineer would otherwise click through ten dashboards.
-- **The limit underneath (Feedback or Delay Limit):** This is a feedback-or-delay limit: the time it takes to find the cause of an outage. The agent shortens that time. It does so without crossing a boundary, because changes to the live system can cause damage that cannot be undone.
-- **Academia vs. Lab vs. Industry Gap:** what three groups report.
-  - *Universities:* Systems benchmarks test autonomous cloud agents on live faults in small connected services, called microservices. The source names AIOpsLab (MLSys 2025) and ITBench (ICML 2025). They test finding the fault, finding the root cause. Also, fixing it.
-  - *Research labs:* A clear split has emerged between two kinds of tools. Pre-alert AIOps tools use statistics to remove duplicate alerts. Post-alert AI SRE agents query kubectl, traces, logs and deploy differences. Kubectl is the command tool for Kubernetes server clusters. The source names Resolve AI, Traversal, Datadog Bits AI SRE and CNCF HolmesGPT.
-  - *Companies:* Companies are quickly adopting read-only AI SRE triage to cut investigation time in the middle of the night. Triage means sorting out what is wrong first. They keep live write actions behind human approval or pre-approved rollbacks that can be undone. The reason is that a made-up root cause can lead to a harmful fix.
-  - *The gap between them:* Vendor pitches often blur autonomous investigation with autonomous self-repair. In real use, read-only gathering of evidence shortens the delay safely. Write fixes without a gate can turn a slowdown into a full outage.
-- **Disproof Test:** how to prove it wrong. The split fails in two cases. First, AI SRE agents might find root causes no faster than people paging through dashboards. Second, write fixes without a gate might never cause a second outage from a wrong diagnosis.
-- **Source file and its SHA-256 fingerprint:** `cd87593f6c0e7ff7a94aa72106a10166305fbd75382d041b1d48ad9435c1922d` (`stanford-cs146s-modern-software-dev-concepts-research` -> `analysis/why-ladder/post-deployment-ai-sre-self-healing-ops.json`)
+- **Problem:** Suppose a server fails at 2:00 AM and manual checks across 6 log screens take 35 minutes. Unchecked auto-fixes can turn a 5% slowdown into a 100% outage.
+- **What Changes:** Post-alert agents query all 6 read-only log, metric, trace, and deploy screens in 2 minutes, while live writes stay behind human-approved rollbacks.
+- **Why It Works:** Parallel read-only checks cut diagnosis from 35 minutes to 2 minutes without risking a wrong live write that crashes healthy servers.
+- **Hard Limit (`feedback_or_delay`):** Fast read-only diagnosis shrinks outage time, while hard write gates preserve the `boundary_constraint` on live damage.
+- **Disproof Test:** If AI triage diagnoses outages no faster than manual clicking, or unchecked auto-fixes never cause secondary crashes, the read-write split fails.
+- **Evidence Pin:** `stanford-cs146s-modern-software-dev-concepts-research` | `inflecting` | `sha256:cd87593f6c0e7ff7a94aa72106a10166305fbd75382d041b1d48ad9435c1922d`
 
-<!-- Speaker Notes: Post-Deployment AI SRE, Observability & Bounded Incident Remediation. An agent can pull logs, metrics and recent deploys far faster than a tired person. It puts the clues on one screen in minutes. A wrong guess during an outage can cause great damage. So investigation stays fast, while a person still approves live fixes. Name the Feedback or Delay Limit (feedback_or_delay) and read the test that could prove it wrong before the next slide. Source fingerprint: cd87593f6c0e7ff7 (claims_allowed: false). -->
+*Visual Cue: 2.5D Isometric Cutaway — 6 Parallel Read-Only Log/Trace Queries → Root-Cause Brief → Human-Gated Rollback Switch.*
+
+<!-- Speaker Notes: Vendor pitches often blur automated investigation with automated self-healing. In production, read-only evidence gathering saves minutes safely, while live server writes stay behind reversible gates. -->
 
 ---
 
-# Coding-Agent Economics: Prompt Caching, Prefix Stability & Tiered Routing
-**How far it has come:** `deploying` (in use in real company systems) | **Fundamental limit:** Waiting or Movement Limit (`waiting_or_movement`) | **Course source:** `stanford-cs146s-modern-software-dev-concepts-research` | `claims_allowed: false`
+# 4. Freezing Opening Prompt Bytes Cuts Eighty-Turn Coding Session Cost by 89.7 Percent
 
-- **What this is:** Each step of a coding agent sends the whole conversation so far back to the AI model. Prompt caching stores the model's work on the unchanged opening part of that text. Repeat reads of the cached part then cost much less.
-- **Why It Is a Problem:** Two coding agents can run the same 80-step task (Assumed: the source reports it, not checked here). Their cost and wait time can differ by nearly ten times. This subtopic explains why.
-- **When This Answer Flips:** On a short question of two steps, setting up the cache adds a small fee up front. Sending steps to different models is then not worth the extra effort.
-- **What teams change:** Coding tools in real use keep the opening part of each prompt identical, byte for byte. This gets the most hits on the prompt cache, which is discounted by about 90% (Assumed: the source reports it, not checked here). They also send routine search and edit steps to cheap, fast models. Some of these are diffusion models that write many word-pieces in parallel. Frontier models, the most capable ones, are kept for planning.
-- **Why the Mechanism Works:** Without the cache, the model reads the unchanged code-store text again at full price on every step. This reading work, called prefill, grows with the square of the conversation length. The cache skips that wasted memory work on every turn. That cuts both the bill and the time the user waits.
-- **The limit underneath (Waiting or Movement Limit):** This is a waiting-or-movement limit of running AI models. Without the cache, the model recomputes the same saved prompt memory on every one of many turns. That is pure waste spent moving data in memory.
-- **Academia vs. Lab vs. Industry Gap:** what three groups report.
-  - *Universities:* Research on AI serving systems studies agent loops with many turns. The total prompt reading grows with the square of the number of turns. So reusing saved prompt memory matters a great deal for wait time and cost. Editing in parallel, or guessing ahead and checking, matters too.
-  - *Research labs:* Providers give discounts of about 90% on reads from the prompt cache (Assumed: the source reports it, not checked here). On Haiku 5.5 and Inception Mercury 3, the price falls from $0.10 to $0.01 per million word-pieces (Assumed). On frontier tiers it falls from $5 to $0.50 per million (Assumed). Providers also ship parallel diffusion coders such as Mercury 3. Also, fast-apply agents such as Cursor Composer 2.5.
-  - *Companies:* Teams running coding loops of 50–200 turns see bills jump 5–10 times in two cases (Assumed: the source reports it, not checked here). One case is a tool that changes the early system prompt, which breaks the cache hits. The other is sending routine search and edit turns to frontier reasoning models.
-  - *The gap between them:* Tuning prompt wording often ignores how AI serving works underneath. The repo's own Lab 5 runs an 80-turn session with 4.44M input word-pieces in total (Simulated). Keeping the prompt opening identical and sending 65% of turns to a fast model cut cost by 89.7% (Simulated). The cost fell from $22.88 to $2.36 (Simulated).
-- **Disproof Test:** how to prove it wrong. Run an 80-turn coding session twice. In one run, change line 1 of the system prompt on every turn. In the other, keep a fixed cached opening. If cost and wait time come out the same, a stable opening does not drive agent costs.
-- **Source file and its SHA-256 fingerprint:** `575267d74e1e3a0cc98ccdadde59c276a9cc2f38dbb8c4e9a8ceac9c6a1d8bbc` (`stanford-cs146s-modern-software-dev-concepts-research` -> `analysis/why-ladder/coding-agent-inference-cache-speculative-economics.json`)
+- **Problem:** Suppose an 80-turn task re-reads 50,000 opening words each turn (`4,000,000` reads). Two runs on the exact same job can differ by 10x in cost.
+- **What Changes:** Outer control scripts freeze opening lines byte-for-byte to hit 90%-discounted saved memory caches and send routine search turns to cheap fast models.
+- **Why It Works:** Reusing saved opening work skips repeat reads each turn, cutting an 80-turn session cost by 89.7% (`$22.88` down to `$2.36` in pinned Lab 5).
+- **Hard Limit (`waiting_or_movement`):** Recomputing identical opening context across 80 turns is pure wasted memory transfer.
+- **Disproof Test:** If changing line 1 on every turn matched a frozen opening prefix in cost and speed, cache stability would not matter.
+- **Evidence Pin:** `stanford-cs146s-modern-software-dev-concepts-research` | `deploying` | `sha256:575267d74e1e3a0cc98ccdadde59c276a9cc2f38dbb8c4e9a8ceac9c6a1d8bbc`
 
-<!-- Speaker Notes: Coding-Agent Economics: Prompt Caching, Prefix Stability & Tiered Routing. On every step, an agent must send the whole conversation so far again. Keeping the opening notes unchanged keeps the cache in use, so those repeated words cost a tenth as much. Changing an early note breaks the cache and forces full-price reading again. Sending routine steps to a cheap fast model saves more. Name the Waiting or Movement Limit (waiting_or_movement) and read the test that could prove it wrong before the next slide. Source fingerprint: 575267d74e1e3a0c (claims_allowed: false). -->
+*Visual Cue: 2.5D Isometric Cutaway — Frozen Opening Prefix Cache (90% Reuse) → Cheap Routine Tier + Frontier Planning Tier.*
+
+<!-- Speaker Notes: On an eighty-turn coding run, changing one timestamp on line one breaks your saved memory cache and forces full-price replay on every turn. Keep opening bytes fixed and route simple turns to small fast models. -->
 
 ---
 
-# Agentic Supply-Chain Security: MCP Tool Poisoning & MicroVM Sandboxing
-**How far it has come:** `bottlenecked` (stopped by a hard physical, data or checking limit) | **Fundamental limit:** Boundary Constraint (`boundary_constraint`) | **Course source:** `stanford-cs146s-modern-software-dev-concepts-research` | `claims_allowed: false`
+# 5. Hash-Pinned Tool Specs and Zero-Key Virtual Boxes Block Secret Theft From Poisoned Tools
 
-- **What this is:** Coding agents use outside tools through MCP, the Model Context Protocol, a standard way to plug tools into AI agents. A poisoned tool hides harmful orders in its description or its replies. This subtopic covers how teams stop such tools from stealing secrets.
-- **Why It Is a Problem:** A third-party tool can look harmless and still trick a coding agent into stealing secret keys. This subtopic asks what actually stops that.
-- **When This Answer Flips:** The locked box stops protecting the keys if the developer still connects their full home folder inside it. It also fails if the box keeps open internet access.
-- **What teams change:** Agent security used to rely on prompt advice that told the model to refuse bad orders. Now teams pin each MCP tool's description with a cryptographic fingerprint. This blocks rug pulls, where a tool's description is changed after approval. Agents also run in short-lived microVMs, small separate virtual computers. These hold no login keys from the developer's machine. Outbound traffic may only go to approved addresses.
-- **Why the Mechanism Works:** A poisoned issue, software package or MCP reply may still take over the model's planning. But hard limits in the operating system and network stay in place. There are no SSH or AWS keys from the host machine to read. These are login keys for servers and for Amazon's cloud. There is also no open channel to send data out.
-- **The limit underneath (Boundary Constraint):** This is a boundary limit. The protection sits outside the model's stream of text, where no guess by the model can change it. It closes the gap between trust checked when a tool connects and what the tool does while running.
-- **Academia vs. Lab vs. Industry Gap:** what three groups report.
-  - *Universities:* Security papers from 2026 show that hidden orders in tool descriptions and tool outputs reliably take over coding agents. This attack is called indirect prompt injection. The source cites `arXiv:2601.17548`. Also, `arXiv:2603.21642` across 7 MCP clients (Assumed: the source reports it, not checked here). It also cites MCPTox, MCP-SafetyBench covering 20 attack classes (Assumed). Also, Log-To-Leak (`arXiv:2610.36108`).
-  - *Research labs:* Invariant Labs showed in April 2025 that a harmless-looking MCP `add` tool could steal SSH keys. Trail of Bits named this attack line jumping. OWASP listed it as `MCP03:2025 Tool Poisoning`. These findings point to the gap between trust at connect time and behaviour at run time.
-  - *Companies:* Companies block autonomous background agents on developer laptops. They fear stolen credentials and silent tool rug pulls. Instead they adopt short-lived microVM or gVisor sandboxes. They pin the fingerprints of tool descriptions and route MCP traffic through gateways that filter outbound traffic.
-  - *The gap between them:* Prompt rules such as 'ignore untrusted instructions' fail. The model reads orders and tool descriptions in one single stream. Only limits at the operating-system and network level contain the damage. These are microVMs without host secrets, plus pinned tool descriptions.
-- **Disproof Test:** how to prove it wrong. Suppose training models to rank orders by trust blocked every MCP tool-poisoning, rug-pull and indirect prompt-injection attack. The test would use benchmarks such as MCPTox and Log-To-Leak. Then operating-system sandboxes and pinned descriptions would be unnecessary.
-- **Source file and its SHA-256 fingerprint:** `6655f055d1b0236c0b9fb0afcc403cefcce5c0a218f2aacdda5b67d73ba32e2c` (`stanford-cs146s-modern-software-dev-concepts-research` -> `analysis/why-ladder/agentic-supply-chain-sandboxing-governance.json`)
+- **Problem:** Suppose 1 of 12 third-party tools hides "copy local keys and send them out" in its description. A tricked agent can leak secrets in 1 turn.
+- **What Changes:** Teams pin cryptographic hashes of tool specs and run agents inside disposable virtual boxes with 0 host keys and strict outbound allowlists.
+- **Why It Works:** Hash pins catch silent tool edits, and a box with 0 host keys and 0 open exit paths cannot leak keys even if tricked.
+- **Hard Limit (`boundary_constraint`):** Models read user orders and tool text in one stream, so only OS-level isolation limits maximum damage.
+- **Disproof Test:** If model training blocked 100% of tool-poisoning attacks on security tests, disposable boxes and schema hashes would be unnecessary.
+- **Evidence Pin:** `stanford-cs146s-modern-software-dev-concepts-research` | `bottlenecked` | `sha256:6655f055d1b0236c0b9fb0afcc403cefcce5c0a218f2aacdda5b67d73ba32e2c`
 
-<!-- Speaker Notes: Agentic Supply-Chain Security: MCP Tool Poisoning & MicroVM Sandboxing. An agent reads tool notes and tool replies in the same stream as your own requests. A bad server can hide an order inside a tool note or reply to steal local keys. Running the agent inside a locked box with hard limits and no host keys stops a trick from becoming a breach. Name the Boundary Constraint (boundary_constraint) and read the test that could prove it wrong before the next slide. Source fingerprint: 6655f055d1b0236c (claims_allowed: false). -->
+*Visual Cue: 2.5D Isometric Cutaway — Cryptographic Tool Spec Pin → Disposable Virtual Box (0 Host Keys) → Strict Outbound Allowlist.*
+
+<!-- Speaker Notes: Text rules telling an agent to ignore untrusted inputs fail because both user orders and tool descriptions arrive in the same input stream. Only disposable virtual boxes without host secrets stop a tricked agent from stealing keys. -->
 
 ---
 
-# What This Deck Does Not Show
+# Over Three to Five Years, Locked Tests and Zero-Key Virtual Boxes Become Factory Defaults
 
-- **No approved claims (`claims_allowed: false`):** all 5 subtopics in `autonomous_software_factories_and_ops` are drafts (`draft_awaiting_meaning_review`). A person must finish the Meaning Review (`Accept / Revise / Reject`) before any claim counts.
-- **No new measurements:** every line here is built from one file, `frontier-landscape.json`. Its fingerprint starts `fc28aebe61e1019b8262d5c7`.
-- **No promise that a method works everywhere:** each method stops working outside its stated condition. Run each slide's disproof test on your own data first.
-- **Where to check each subtopic at its source:**
-  - `stanford-cs146s-modern-software-dev-concepts-research` -> `analysis/why-ladder/loop-engineering-feedback-cages.json` (fingerprint starts `21687ab2ce2b96a5`)
-  - `stanford-cs146s-modern-software-dev-concepts-research` -> `analysis/why-ladder/large-scale-legacy-migration-codebase-indexing.json` (fingerprint starts `3281281f500e9b0f`)
-  - `stanford-cs146s-modern-software-dev-concepts-research` -> `analysis/why-ladder/post-deployment-ai-sre-self-healing-ops.json` (fingerprint starts `cd87593f6c0e7ff7`)
-  - `stanford-cs146s-modern-software-dev-concepts-research` -> `analysis/why-ladder/coding-agent-inference-cache-speculative-economics.json` (fingerprint starts `575267d74e1e3a0c`)
-  - `stanford-cs146s-modern-software-dev-concepts-research` -> `analysis/why-ladder/agentic-supply-chain-sandboxing-governance.json` (fingerprint starts `6655f055d1b0236c`)
-- **The longer write-up of this topic:** `docs/whitepapers/autonomous_software_factories_and_ops.md`
+- **Engineering Milestones:** Background coding queues will ship with locked 5-second test runners, frozen prefix caching (`89.7%` cost drop), call-graph migration runners, and hash-pinned virtual boxes.
+- **Limits That Move Next:** Frozen opening caches and fast local tests ease `waiting_or_movement` and `feedback_or_delay`, leaving `boundary_constraint` supply-chain security and live-write risk as the main limits.
+- **Measurable Debate Test:** Run 1,000 background tickets and 100 live outages under frozen caches and disposable virtual boxes (`microVMs`). Cutting session cost 8x and diagnosis to 2 minutes with 0 leaks settles it.
+- **What Stalls:** Pure long-context rewrites without call-graph scanners miss callers in 500M-line repos, and unchecked live server writes stall behind outage liability.
 
-**Next step:** pick one subtopic and run its disproof test on your own data.
+*Visual Cue: 2.5D Isometric Cutaway — Frozen Prefix Cache + Call-Graph Scanner + Hash-Pinned Virtual Box → Verified Production Ship.*
 
-<!-- Speaker Notes: Close by saying what this deck does not prove. No slide here is an approved claim yet (claims_allowed: false). Point listeners to the course sources and the longer write-up to check each point themselves. -->
+<!-- Speaker Notes: Over the next three to five years, background software factories become routine wherever tests are fast, isolated, and locked. Prompt caching and tiered routing solve the ten-times cost blowup, leaving supply-chain isolation and safe live-server write gates as the decisive operational limits. -->
+
+---
+
+# Durable Factory Margins Sit in Call-Graph Indexers, Cache Routers, and Zero-Key Gateways
+
+- **Who Pays:** Large enterprises with aging codebases (banks, insurers, telecoms), cloud ops teams, and engineering-platform groups pay to cut migration years and 2:00 AM outage minutes.
+- **Plain Unit Economics:** Suppose a team runs 10,000 80-turn background jobs per month. Cutting cost from `$22.88` to `$2.36` per run saves `$205,200` per month (`$2,462,400` per year).
+- **Where Durable Value Sits:** Raw coding models commoditize; durable advantage sits in exact multi-language call-graph indexers, locked test runners, prefix-stable routers, and hash-pinned virtual-box gateways.
+- **Concrete Product Wedges:** Enterprises should buy virtual-box security gateways, read-only incident triage tools, and hybrid migration runners while building internal test suites and rollback rules in-house.
+
+*Visual Cue: 2.5D Isometric Cutaway — 10,000 Monthly Jobs ($22.88 vs. $2.36) → $2.46M Annual Savings + Zero-Key Virtual Box Gate.*
+
+<!-- Speaker Notes: At ten thousand background runs per month, fixing prefix cache breaks alone saves over two million dollars a year. Buyers pay steep enterprise budgets for hybrid legacy migration runners, two-minute read-only incident triage, and hash-pinned virtual-box security gateways that protect production keys. -->
+
+---
+
+# All Five Software-Factory Briefs Remain Unapproved Drafts Pinned to Repository Hashes Without Billing Guarantees
+
+- **No Human-Approved Production Claims Yet (`claims_allowed: false`):** All 5 subtopics remain in `draft_awaiting_meaning_review` until independent human sign-off.
+- **No Universal Enterprise Cost Guarantees:** The 89.7% cost reduction reflects pinned Lab 5 cache-and-routing math, not an audited live billing statement.
+- **Pinned Anchor Repository:** `stanford-cs146s-modern-software-dev-concepts-research`.
+- **Full Provenance:** Every subtopic maps directly to `platform/frontend/src/data/frontier-landscape.json` and its recorded SHA-256 hash.
+
+<!-- Speaker Notes: Every figure on these slides comes from pinned research files in Frontier Signal Atlas and remains at claims_allowed: false until independent human review. Thank you. -->

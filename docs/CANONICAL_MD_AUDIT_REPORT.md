@@ -2,14 +2,16 @@
 
 > **Review Gate:** `claims_allowed: false` · Generated automatically by `scripts/canonical_first_principles_md.py`.
 
-## Before vs. After Recursive Clean-Up
+## Before vs. After Deep Recursive Clean-Up
 
 | Check | Before Recursive Audit | After Recursive Audit | Status |
 | --- | ---: | ---: | --- |
-| Canonical `.md` documents audited | 121 | 121 | PASS |
-| Marketing clichés in visible prose | 4 | 0 | PASS |
+| Canonical `.md` documents audited | 130 | 130 | PASS |
+| Marketing clichés in visible prose | 0 | 0 | PASS |
 | Circular why-words in visible prose | 0 | 0 | PASS |
-| Unexplained jargon acronyms in visible prose | 249 | 0 | PASS |
+| Unexplained jargon acronyms in visible prose | 45 | 0 | PASS |
+| Deep technical jargon words in prose (18 terms) | 34 | 0 | PASS |
+| Analogy / metaphor leaks in prose | 0 | 0 | PASS |
 | Documents missing deep Why-Questions | 0 | 0 | PASS |
 
 ## Downstream Pull Pipeline

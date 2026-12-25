@@ -30,7 +30,7 @@ This curriculum turns all 44 repositories, 582 Why-Ladder MML briefs, 378 Zero-G
 | Frontier AI Topics / Subtopics | 20 topics / 97 subtopics | `frontier-landscape.json` |
 | Frontier Whitepapers | 21 (1 big-picture + 20 topic deep dives) | `docs/whitepapers/INDEX.md` |
 | Conference Slide Decks | 21 (1 keynote + 20 topic decks) | `docs/decks/INDEX.md` |
-| RooflineOS Hardware Families | 5 (`Serving`, `Quantization`, `Edge / MCU`, `Cluster`, `Visual / Multimodal`) | RooflineOS hardware target matrix |
+| RooflineOS Hardware Families | 5 (`Serving`, `Low-Bit Number Packing`, `Edge / MCU`, `Cluster`, `Visual / Multimodal`) | RooflineOS hardware target matrix |
 | Human-Approved Claims (`claims_allowed: true`) | 0 (all drafts remain `claims_allowed: false` pending Meaning Review) | Both pinned datasets |
 
 ## 3. Five Hardware Families and the Memory Limits They Hit
@@ -40,7 +40,7 @@ Every curriculum module pairs first-principles theory with one or more of the 5 
 | Family Key | RooflineOS Hardware Family | Workspace | Execution Focus |
 | --- | --- | --- | --- |
 | `serving` | **Serving** | `ElasticServe` | How fast each output word arrives, how much memory saved context uses, splitting prompt reading from word generation, and checking agent answers before sending them. |
-| `quant` | **Quantization** | `BitSmith` | Storing model numbers with fewer bits to shrink memory size while keeping rounding errors small enough that outputs stay right. |
+| `quant` | **Low-Bit Number Packing** | `BitSmith` | Storing model numbers with fewer bits to shrink memory size while keeping rounding errors small enough that outputs stay right. |
 | `edge` | **Edge / MCU** | `TinyForge` | Running models and control loops inside strict chip memory, battery power, and physical robot safety limits. |
 | `cluster` | **Cluster** | `ClusterCoPilot` | Moving data across many machines during training, overlapping network wait time with math, and keeping fresh training data accurate. |
 | `visual` | **Visual / Multimodal** | `FastGen` | Matching images, video, and text to real 3D space, turning noise into clear images step by step, and combining multiple sensors. |
@@ -49,9 +49,9 @@ Every curriculum module pairs first-principles theory with one or more of the 5 
 
 | Module | Fundamental Limit | Course Repos (with Limit) | Course Packets | Frontier Topics | Frontier Subtopics | RooflineOS Hardware Target |
 | --- | --- | ---: | ---: | ---: | ---: | --- |
-| **Module 1: Information & Representation** | `information` | 31 | 145 | 13 | 18 | Visual / Multimodal (`FastGen`), Quantization (`BitSmith`) |
+| **Module 1: Information & Representation** | `information` | 31 | 145 | 13 | 18 | Visual / Multimodal (`FastGen`), Low-Bit Number Packing (`BitSmith`) |
 | **Module 2: Waiting, Movement & Silicon Roofline** | `waiting_or_movement` | 27 | 96 | 11 | 18 | Serving (`ElasticServe`), Cluster (`ClusterCoPilot`) |
-| **Module 3: Boundary Constraints & Safety Envelopes** | `boundary_constraint` | 34 | 130 | 14 | 18 | Edge / MCU (`TinyForge`), Quantization (`BitSmith`) |
+| **Module 3: Boundary Constraints & Safety Envelopes** | `boundary_constraint` | 34 | 130 | 14 | 18 | Edge / MCU (`TinyForge`), Low-Bit Number Packing (`BitSmith`) |
 | **Module 4: Feedback, Delay & Control** | `feedback_or_delay` | 28 | 75 | 12 | 17 | Edge / MCU (`TinyForge`), Cluster (`ClusterCoPilot`) |
 | **Module 5: Sample Support & Generalization** | `sample_support` | 23 | 73 | 8 | 10 | Cluster (`ClusterCoPilot`), Visual / Multimodal (`FastGen`) |
 | **Module 6: Incentives, Verifiers & Autonomous Agents** | `incentive_or_proxy_gap` | 20 | 63 | 11 | 16 | Serving (`ElasticServe`) |
@@ -60,11 +60,11 @@ Every curriculum module pairs first-principles theory with one or more of the 5 
 
 - **Fundamental Limit:** `information` — No math can recover a hidden detail that was never measured or was erased before the decision.
 - **Clear Everyday Question:** What clues are actually in the raw measurements, and what disappears forever once a sensor or layer drops them?
-- **Why It Is a Problem:** Models guess wrong when a sensor, tokenizer, or compression step erases the detail needed to tell two cases apart.
+- **Why It Is a Problem:** Models guess wrong when a sensor, word-piece splitter, or compression step erases the detail needed to tell two cases apart.
 - **Why It Is Hard:** Adding more layers or compute after a lossy step cannot invent bits that never entered the system.
 - **What Physically Changes:** Keep task-critical details in the input representation, add a sensor that measures the missing cue, or use a format that preserves the needed structure.
 - **Real Repo & Packet Counts:** 31 anchored course repositories, 145 Why-Ladder MML packets, 13 frontier topics, and 18 frontier subtopics.
-- **RooflineOS Hardware Family Target:** Visual / Multimodal (`FastGen`), Quantization (`BitSmith`)
+- **RooflineOS Hardware Family Target:** Visual / Multimodal (`FastGen`), Low-Bit Number Packing (`BitSmith`)
 - **Capstone Disproof Check:** Feed two different real states that produce the exact same input numbers into a Zero-GPU lab. If a model still separates them with no extra sensor or outside rule, the missing-information claim is disproved.
 
 #### Core University Courses
@@ -79,7 +79,7 @@ Every curriculum module pairs first-principles theory with one or more of the 5 
 | `ammi-geometric-deep-learning-2022` | AMMI Geometric Deep Learning 2022 | 5 | 12 | 9 |
 | `cmu-11768-ai-agents-concepts-research` | CMU 11768 AI Agents | 5 | 26 | 10 |
 | `mit-game-theory-concepts-research` | MIT Game Theory | 5 | 12 | 9 |
-| `ai-safety-mechanistic-interp-concepts-research` | AI Safety Mechanistic Interp | 4 | 6 | 8 |
+| `ai-safety-mechanistic-interp-concepts-research` | AI Safety Internal Circuit Inspection | 4 | 6 | 8 |
 | `mit-65940-efficient-ai-concepts-research` | MIT 65940 Efficient AI | 4 | 26 | 13 |
 | `david-mackay-information-theory-concepts-research` | David Mackay Information Theory | 3 | 6 | 8 |
 | `lmu-physics-course-concepts-research` | LMU Physics Course | 3 | 12 | 9 |
@@ -156,7 +156,7 @@ Every curriculum module pairs first-principles theory with one or more of the 5 
 - **Why It Is Hard:** Soft penalties fail when another reward term grows larger and pushes the system across the boundary anyway.
 - **What Physically Changes:** Build hard clamps, exact physics rules, and strict allowlist gates directly into the system so illegal states cannot be chosen.
 - **Real Repo & Packet Counts:** 34 anchored course repositories, 130 Why-Ladder MML packets, 14 frontier topics, and 18 frontier subtopics.
-- **RooflineOS Hardware Family Target:** Edge / MCU (`TinyForge`), Quantization (`BitSmith`)
+- **RooflineOS Hardware Family Target:** Edge / MCU (`TinyForge`), Low-Bit Number Packing (`BitSmith`)
 - **Capstone Disproof Check:** Stress-test the system at its exact memory ceiling, contact force limit, or policy wall. If an unconstrained optimizer never crosses the wall on worst-case inputs without a hard guard, the boundary claim is disproved.
 
 #### Core University Courses
@@ -362,7 +362,7 @@ Every repository in `course-constellation.json` is listed below with its exact p
 | 25 | `d2l-dive-into-deep-learning-concepts-research` | D2L Dive Into Deep Learning | 8 | 9 | `boundary_constraint`, `feedback_or_delay`, `incentive_or_proxy_gap`, `information`, `sample_support`, `waiting_or_movement` |
 | 26 | `nvidia-rl-for-real-concepts-research` | Nvidia RL For Real | 8 | 9 | `boundary_constraint`, `feedback_or_delay`, `incentive_or_proxy_gap`, `sample_support`, `waiting_or_movement` |
 | 27 | `stanford-cs144-computer-networking-concepts-research` | Stanford CS144 Computer Networking | 8 | 9 | `boundary_constraint`, `feedback_or_delay`, `incentive_or_proxy_gap`, `information`, `waiting_or_movement` |
-| 28 | `ai-safety-mechanistic-interp-concepts-research` | AI Safety Mechanistic Interp | 6 | 8 | `boundary_constraint`, `information`, `sample_support` |
+| 28 | `ai-safety-mechanistic-interp-concepts-research` | AI Safety Internal Circuit Inspection | 6 | 8 | `boundary_constraint`, `information`, `sample_support` |
 | 29 | `cmu-10714-deep-learning-systems-concepts-research` | CMU 10714 Deep Learning Systems | 6 | 8 | `boundary_constraint`, `waiting_or_movement` |
 | 30 | `cmu-mlip-ai-engineering-concepts-research` | CMU Mlip AI Engineering | 6 | 8 | `boundary_constraint`, `feedback_or_delay`, `information`, `sample_support`, `waiting_or_movement` |
 | 31 | `david-mackay-information-theory-concepts-research` | David Mackay Information Theory | 6 | 8 | `boundary_constraint`, `information`, `sample_support`, `waiting_or_movement` |

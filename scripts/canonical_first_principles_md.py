@@ -119,6 +119,28 @@ ACRONYM_REPLACEMENTS: list[tuple[str, str]] = [
     (r"\bMLA\b", "compressed-memory attention"),
 ]
 
+# 4. Deep technical jargon words -> simple everyday words anyone without background understands
+DEEP_JARGON_REPLACEMENTS: list[tuple[str, str]] = [
+    (r"\breceding-horizon\b", "step-by-step look-ahead"),
+    (r"\bteleoperation\b", "human remote control"),
+    (r"\bequivariant\b", "rotation-and-shift-preserving"),
+    (r"\bdisaggregation\b", "splitting prompt reading from word writing"),
+    (r"\bdisaggregated\b", "split across separate pools"),
+    (r"\bquantization\b", "storing numbers with fewer bits"),
+    (r"\bidempotency\b", "safe-retry protection"),
+    (r"\bidempotent\b", "safe to retry without repeating"),
+    (r"\bautoregressive\b", "one-word-at-a-time"),
+    (r"\btokenization\b", "splitting text into word pieces"),
+    (r"\btokenizer\b", "word-piece splitter"),
+    (r"\boveroptimization\b", "score gaming"),
+    (r"\bspectral\b", "largest-stretch"),
+    (r"\bsalient\b", "high-impact"),
+    (r"\bperplexity\b", "next-word surprise score"),
+    (r"\bsoftmax\b", "percentage-scoring step"),
+    (r"\bstochastic\b", "random-step"),
+    (r"\bamortized\b", "spread across repeated steps"),
+]
+
 AUDIT_CLICHE_PAT = re.compile(
     r"\b(?:revolutionary|paradigm shift|state[- ]of[- ]the[- ]art|holistic|unlocks|seamless(?:ly)?|game[- ]changer|synergy|cutting[- ]edge|next[- ]gen(?:eration)?|disruptive)\b",
     re.I,
@@ -130,10 +152,21 @@ AUDIT_CIRCULAR_PAT = re.compile(
 AUDIT_ACRONYM_PAT = re.compile(
     r"\b(?:SOTA|UVP|KV|HBM|SRAM|W4A4|W4A16|W4A8KV4|FP8|FP4|INT4|NVFP4|RLVR|TITO|MPC|DFT|PDE|PDEs|SDE|SDEs|SLA|API|APIs|VPP|CPC|LLM|LLMs|MLSoC|LiDAR|CMOS|VLA|SKU|PLC|LPU|CUDA|IDE|VMs|AWQ|SVDQuant|LoRA|RLHF|DPO|PPO|GRPO|MCTS|MoE|NVLink|RoPE|GQA|MLA)\b"
 )
+AUDIT_DEEP_JARGON_PAT = re.compile(
+    r"\b(?:receding-horizon|teleoperation|equivariant|disaggregation|disaggregated|quantization|"
+    r"idempotency|idempotent|autoregressive|tokenization|tokenizer|overoptimization|"
+    r"spectral|salient|perplexity|softmax|stochastic|amortized)\b",
+    re.I,
+)
+AUDIT_ANALOGY_PAT = re.compile(
+    r"\b(?:just like a|think of it as|imagine a|acts like a|similar to a|like a chef|like a highway)\b",
+    re.I,
+)
 
 
 def collect_canonical_md() -> list[tuple[str, Path]]:
     groups: list[tuple[str, list[Path]]] = [
+        ("Master Canonical Pillars", sorted((ROOT / "content" / "canonical").glob("*.md"))),
         ("Stage Editions (Decks & Whitepapers)", sorted((ROOT / "docs" / "stage").glob("*.md"))),
         ("Conference Whitepapers", sorted((ROOT / "docs" / "whitepapers").glob("*.md"))),
         ("Conference Slide Decks", sorted((ROOT / "docs" / "decks").glob("*.md"))),
@@ -170,6 +203,9 @@ def _clean_prose_outside_code_and_urls(line: str, *, preserve_zero_gpu: bool = F
         work = re.sub(pat, rep, work, flags=re.I)
     for pat, rep in ACRONYM_REPLACEMENTS:
         work = re.sub(pat, rep, work)
+    if not line.lstrip().startswith("|"):
+        for pat, rep in DEEP_JARGON_REPLACEMENTS:
+            work = re.sub(pat, rep, work, flags=re.I)
     if not preserve_zero_gpu:
         work = re.sub(r"\bZero-GPU\b", "local laptop", work, flags=re.I)
 
@@ -251,6 +287,7 @@ def audit_markdown_text(text: str, path: Path | None = None) -> dict[str, int | 
     in_frontmatter = False
     in_fence = False
     visible_lines: list[str] = []
+    prose_only_lines: list[str] = []
     for i, raw in enumerate(lines):
         s = raw.strip()
         if i == 0 and s == "---":
@@ -276,18 +313,25 @@ def audit_markdown_text(text: str, path: Path | None = None) -> dict[str, int | 
         cleaned = re.sub(r"\]\([^)]+\)", "]", cleaned)
         cleaned = re.sub(r"https?://\S+", " ", cleaned)
         visible_lines.append(cleaned)
+        if not s.startswith("|"):
+            prose_only_lines.append(cleaned)
 
     visible = "\n".join(visible_lines)
+    prose_only = "\n".join(prose_only_lines)
     cliches = sorted(set(m.lower() for m in AUDIT_CLICHE_PAT.findall(visible)))
     circulars = sorted(set(m.lower() for m in AUDIT_CIRCULAR_PAT.findall(visible)))
     acronyms = sorted(set(AUDIT_ACRONYM_PAT.findall(visible)))
+    deep_jargon = sorted(set(m.lower() for m in AUDIT_DEEP_JARGON_PAT.findall(prose_only)))
+    analogies = sorted(set(m.lower() for m in AUDIT_ANALOGY_PAT.findall(prose_only)))
     has_why = "why" in visible.lower()
     return {
         "cliches": cliches,
         "circulars": circulars,
         "acronyms": acronyms,
+        "deep_jargon": deep_jargon,
+        "analogies": analogies,
         "has_why": 1 if has_why else 0,
-        "total_issues": len(cliches) + len(circulars) + len(acronyms) + (0 if has_why else 1),
+        "total_issues": len(cliches) + len(circulars) + len(acronyms) + len(deep_jargon) + len(analogies) + (0 if has_why else 1),
     }
 
 
@@ -297,10 +341,10 @@ def write_index_and_report(items: list[tuple[str, Path]], before_stats: dict[str
         "",
         "> **Review Gate:** `claims_allowed: false` · All whitepapers, slide decks, stage editions, and course guides pull from these audited first-principles Markdown sources.",
         "",
-        "Every document below has passed recursive auditing for:",
+        "Every document below has passed deep recursive auditing for:",
         "- Deep first-principles **Why-Questions** tracing down to the six fundamental physical and logical limits.",
-        "- **Zero marketing clichés** and **zero circular why-words**.",
-        "- **Zero unexplained technical acronyms** — written in clear everyday words anyone without background can follow.",
+        "- **Zero marketing clichés**, **zero circular why-words**, and **zero analogies**.",
+        "- **Zero unexplained technical acronyms** AND **zero deep technical jargon words** — written in clear everyday words anyone without background can follow.",
         "",
         f"**Total Canonical Markdown Documents:** {len(items)}",
         "",
@@ -318,7 +362,7 @@ def write_index_and_report(items: list[tuple[str, Path]], before_stats: dict[str
         "",
         "> **Review Gate:** `claims_allowed: false` · Generated automatically by `scripts/canonical_first_principles_md.py`.",
         "",
-        "## Before vs. After Recursive Clean-Up",
+        "## Before vs. After Deep Recursive Clean-Up",
         "",
         "| Check | Before Recursive Audit | After Recursive Audit | Status |",
         "| --- | ---: | ---: | --- |",
@@ -326,6 +370,8 @@ def write_index_and_report(items: list[tuple[str, Path]], before_stats: dict[str
         f"| Marketing clichés in visible prose | {before_stats['cliches']} | {after_stats['cliches']} | {'PASS' if after_stats['cliches'] == 0 else 'FAIL'} |",
         f"| Circular why-words in visible prose | {before_stats['circulars']} | {after_stats['circulars']} | {'PASS' if after_stats['circulars'] == 0 else 'FAIL'} |",
         f"| Unexplained jargon acronyms in visible prose | {before_stats['acronyms']} | {after_stats['acronyms']} | {'PASS' if after_stats['acronyms'] == 0 else 'FAIL'} |",
+        f"| Deep technical jargon words in prose (18 terms) | {before_stats['deep_jargon']} | {after_stats['deep_jargon']} | {'PASS' if after_stats['deep_jargon'] == 0 else 'FAIL'} |",
+        f"| Analogy / metaphor leaks in prose | {before_stats['analogies']} | {after_stats['analogies']} | {'PASS' if after_stats['analogies'] == 0 else 'FAIL'} |",
         f"| Documents missing deep Why-Questions | {before_stats['missing_why']} | {after_stats['missing_why']} | {'PASS' if after_stats['missing_why'] == 0 else 'FAIL'} |",
         "",
         "## Downstream Pull Pipeline",
@@ -343,12 +389,14 @@ def main() -> int:
     args = parser.parse_args()
 
     items = collect_canonical_md()
-    before = {"cliches": 0, "circulars": 0, "acronyms": 0, "missing_why": 0}
+    before = {"cliches": 0, "circulars": 0, "acronyms": 0, "deep_jargon": 0, "analogies": 0, "missing_why": 0}
     for _, p in items:
         res = audit_markdown_text(p.read_text(encoding="utf-8"), p)
         before["cliches"] += len(res["cliches"])  # type: ignore[arg-type]
         before["circulars"] += len(res["circulars"])  # type: ignore[arg-type]
         before["acronyms"] += len(res["acronyms"])  # type: ignore[arg-type]
+        before["deep_jargon"] += len(res["deep_jargon"])  # type: ignore[arg-type]
+        before["analogies"] += len(res["analogies"])  # type: ignore[arg-type]
         before["missing_why"] += 0 if res["has_why"] else 1
 
     if not args.check_only:
@@ -365,13 +413,15 @@ def main() -> int:
             if changed == 0:
                 break
 
-    after = {"cliches": 0, "circulars": 0, "acronyms": 0, "missing_why": 0}
+    after = {"cliches": 0, "circulars": 0, "acronyms": 0, "deep_jargon": 0, "analogies": 0, "missing_why": 0}
     failing: list[tuple[str, dict]] = []
     for _, p in items:
         res = audit_markdown_text(p.read_text(encoding="utf-8"), p)
         after["cliches"] += len(res["cliches"])  # type: ignore[arg-type]
         after["circulars"] += len(res["circulars"])  # type: ignore[arg-type]
         after["acronyms"] += len(res["acronyms"])  # type: ignore[arg-type]
+        after["deep_jargon"] += len(res["deep_jargon"])  # type: ignore[arg-type]
+        after["analogies"] += len(res["analogies"])  # type: ignore[arg-type]
         after["missing_why"] += 0 if res["has_why"] else 1
         if res["total_issues"]:
             failing.append((p.relative_to(ROOT).as_posix(), res))
@@ -380,12 +430,12 @@ def main() -> int:
         write_index_and_report(items, before, after)
 
     print(f"Canonical .md files audited: {len(items)}")
-    print(f"  Before -> cliches={before['cliches']}, circulars={before['circulars']}, acronyms={before['acronyms']}, missing_why={before['missing_why']}")
-    print(f"  After  -> cliches={after['cliches']}, circulars={after['circulars']}, acronyms={after['acronyms']}, missing_why={after['missing_why']}")
+    print(f"  Before -> cliches={before['cliches']}, circulars={before['circulars']}, acronyms={before['acronyms']}, deep_jargon={before['deep_jargon']}, analogies={before['analogies']}, missing_why={before['missing_why']}")
+    print(f"  After  -> cliches={after['cliches']}, circulars={after['circulars']}, acronyms={after['acronyms']}, deep_jargon={after['deep_jargon']}, analogies={after['analogies']}, missing_why={after['missing_why']}")
 
     if failing:
         for rel, res in failing[:15]:
-            print(f"  FAIL {rel}: cliches={res['cliches']} circulars={res['circulars']} acronyms={res['acronyms']} has_why={res['has_why']}")
+            print(f"  FAIL {rel}: cliches={res['cliches']} circulars={res['circulars']} acronyms={res['acronyms']} deep_jargon={res['deep_jargon']} analogies={res['analogies']} has_why={res['has_why']}")
         return 1
 
     if args.pull:
@@ -398,7 +448,7 @@ def main() -> int:
             print("+", " ".join(cmd))
             subprocess.run(cmd, cwd=ROOT, check=True)
 
-    print(f"CANONICAL FIRST-PRINCIPLES MD AUDIT PASSED: {len(items)}/{len(items)} documents clean.")
+    print(f"DEEP CANONICAL FIRST-PRINCIPLES MD AUDIT PASSED: {len(items)}/{len(items)} documents clean.")
     return 0
 
 

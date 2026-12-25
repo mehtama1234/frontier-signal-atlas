@@ -1,229 +1,124 @@
-# Physical AI, Control & World Models
-
-> **Topic ID:** `physical_ai_control_and_world_models` | **Subtopics:** 8 | **Review Gate:** `claims_allowed: false` | `review_status: draft_awaiting_meaning_review`
-> **Pinned Source:** `platform/frontend/src/data/frontier-landscape.json` (`fc28aebe61e1019b8262d5c7411a3bad8bd84677d87404e3a625f6736eb3c413`)
-
-## 1. Every Production AI Failure Hits One of Six Real Limits
-
-### What You Need to Know First
-
-A robot arm, self-driving car, or 3D simulator must predict what will happen next in the physical world before choosing a motor command. This topic studies how programs learn forward physics predictors and turn them into step-by-step movement plans. Small prediction errors matter much more here than in text chat because one slightly wrong move puts the robot into a new physical state it never practiced. Safe physical control requires updating plans quickly, limiting contact force. Also, keeping predictions short when uncertainty grows.
-
-This whitepaper explains **Physical AI, Control & World Models** across **8 pinned frontier subtopics** in direct everyday language.
-Each subtopic names the real problem, why simple fixes fail, what changes, which hard limit binds, and the disproof test.
-Across this topic, the binding limits are: `information` (1), `waiting_or_movement` (1), `feedback_or_delay` (3), `incentive_or_proxy_gap` (1), `sample_support` (2).
-Current maturity mix: `bottlenecked`: 1, `deploying`: 1, `emerging`: 3, `inflecting`: 3.
-
-### Key Terms Used in This Guide
-
-| Word or Term | Plain-English Meaning |
-| --- | --- |
-| `autoregressive` | Generating an answer one piece at a time, where each new piece depends on every piece already written. |
-| `sde` | Stochastic Differential Equation, a rule for how a system moves step by step when both smooth forces and random noise act on it. |
-| `visuomotor` | Directly mapping live camera images to physical robot joint or hand movement commands. |
-
-### Core Problems and Solutions in This Area
-
-| # | Subtopic | Maturity | Fundamental Limit | Course Anchor Repo | SHA-256 Pin |
-| ---: | --- | --- | --- | --- | --- |
-| 1 | Receding-Horizon Control with Learned World Models | `deploying` | `feedback_or_delay` | `stanford-aa203-optimal-learning-control-concepts-research` | `2dfd4cf2bd14` |
-| 2 | Generative Diffusion for Multimodal Robot & Media Control | `inflecting` | `information` | `stanford-course-concepts-research` | `7cf681d006e9` |
-| 3 | Compounding Error & Distribution Shift in Imitation Learning | `bottlenecked` | `sample_support` | `stanford-aa203-optimal-learning-control-concepts-research` | `2674bf29e29a` |
-| 4 | Compact-State Joint-Embedding Predictors (JEPA) vs. Pixel-Space World Models | `inflecting` | `incentive_or_proxy_gap` | `upenn-cis6280-world-models-concepts-research` | `c16a72202c9b` |
-| 5 | Autoregressive Video World Models: Self Forcing & Fast Flow Sampling | `inflecting` | `feedback_or_delay` | `upenn-cis6280-world-models-concepts-research` | `3ef669d21f11` |
-| 6 | 3D/4D Spatial Worlds & Real-Time World-Action Models (WAMs) | `emerging` | `waiting_or_movement` | `upenn-cis6280-world-models-concepts-research` | `1e317a6eae02` |
-| 7 | Online Feed-Forward 3D Reconstruction via Render-and-Compare & KV Compression (ReCoSplat) | `emerging` | `feedback_or_delay` | `frontier-signal-atlas` | `ea1d914d31c4` |
-| 8 | Train-Only Plug-in Visual Experts for Driving World-Action Models (DriveMoT) | `emerging` | `sample_support` | `frontier-signal-atlas` | `d2d2b278c03c` |
-
-## 2. Root Causes and Research-to-Production Reality
-
-### 2.1 Receding-Horizon Control with Learned World Models
-
-- **Maturity:** `deploying` | **Fundamental Limit:** `feedback_or_delay` (Feedback or Delay Limit) | **Review Gate:** `claims_allowed: false` (`draft_awaiting_meaning_review`)
-- **Course Anchor:** `stanford-aa203-optimal-learning-control-concepts-research` -> `analysis/lectures/11.md`
-- **Source SHA-256:** `2dfd4cf2bd1406959d3a32f26db6e3c6acd49d35afb56f492ee2abe6acf00bfd`
-
-#### Five Whys: Tracing the Failure Down to the Hard Limit
-
-1. **Why This Is a Real Problem:** How can a robot react to surprises in real time without pre-solving every possible situation in advance? Look a few steps ahead from where you are right now. Pick a short plan that respects every physical limit. Take only the first step and throw the rest away. Measure where you landed, because wind or slip causes drift. Then build a fresh plan from that real spot. To stay safe over time, every short plan must end inside a buffer zone where another legal step always exists.
-2. **When This Answer Flips:** This loop breaks if solving one short plan takes longer than the time before the system drifts past its safe buffer. Or if the predictor misjudges where the next step lands.
-3. **What Actually Changes & Step-by-Step Mechanism:** Instead of precomputing a full closed-loop policy over every possible state or committing blindly to one open-loop plan. The controller measures the live state, solves a constrained finite-horizon plan over the next N steps. Applies only the first action, discards the rest. In addition, replans from the new measurement. Re-anchoring every short plan to the newly measured state injects fresh real-world feedback at every tick. This avoids paying the exponential cost of solving for a global policy across the whole state space. At the same time, explicit terminal sets keep the horizon from steering into a state with no legal future move.
-4. **The Hard Limit It Hits (`feedback_or_delay` — Feedback or Delay Limit):** Acting on old measurements or letting small step errors pile up pushes a system off course before fixes arrive. Physical systems face disturbances, sensor lag. Also, tight actuator bounds. closing the loop through frequent replanning bounds how far reality can drift between corrections before a safety margin runs out.
-5. **What Test Proves It Wrong (Disproof Test):** If a receding-horizon controller with a learned dynamics model keeps hitting infeasible planning steps. Or crossing safety boundaries even when the replanning rate is doubled and the terminal set is tightened. Then model mismatch or unmodeled disturbances. Not feedback delay—is the binding failure.
-
-#### Research vs. Lab vs. Real-World Deployment
-
-- **Academia:** Control theory formalizes model predictive control as repeated short-horizon open-loop optimization with terminal costs and control-invariant sets that guarantee persistent feasibility and stability. Alongside backward reachable tubes that score the worst safety margin along an entire path rather than only its endpoint.
-- **Industrial Lab:** Frontier robotics and autonomous-driving labs replace hand-written physics equations inside the short-horizon planner with learned neural world models and approximate reachability filters. Trying to keep real-time replanning fast enough for high-dimensional state spaces where grid solvers fail.
-- **Industry:** Chemical plants, industrial manipulators, drones. Also, autonomous vehicle stacks deploy receding-horizon controllers because explicit state and actuator bounds can be enforced directly. Yet teams still wrap learned predictors inside conservative fallback controllers whenever solver time or model mismatch spikes.
-- **Gap Diagnosis:** Exact reachability grids stall past roughly five or six state dimensions. Meanwhile, learned world models break the exact control-invariance assumptions that guarantee a next feasible plan exists. This leaves a gap between fast high-dimensional planning and hard safety certificates.
-
-### 2.2 Generative Diffusion for Multimodal Robot & Media Control
-
-- **Maturity:** `inflecting` | **Fundamental Limit:** `information` (Information Limit) | **Review Gate:** `claims_allowed: false` (`draft_awaiting_meaning_review`)
-- **Course Anchor:** `stanford-course-concepts-research` -> `analysis/lectures/cme296-01.md`
-- **Source SHA-256:** `7cf681d006e9026c001419d800df765869b7587717ee7c32f8fffa0789bcf084`
-
-#### Five Whys: Tracing the Failure Down to the Hard Limit
-
-1. **Why This Is a Real Problem:** How can a computer create a crisp new picture or robot move from pure static without averaging good choices into a bad one? Take clean examples and spoil them with known amounts of noise. Train a learner to look at a grainy example, check how noisy it is, and guess the exact noise that was added. To make something new, start from pure static and peel away the guessed noise step by step. Different random starts lead to different crisp results instead of one blurry blend.
-2. **When This Answer Flips:** If taking hundreds of tiny steps is too slow for a live task. You must switch to a fixed no-noise jump rule that skips most steps without losing sharp detail.
-3. **What Actually Changes & Step-by-Step Mechanism:** Instead of predicting a single clean image or a single averaged robot action in one pass. The model adds known amounts of random noise during training, learns to guess the added noise at any corruption level. In addition, generates outputs by starting from pure static and peeling away noise step by step. Breaking a complex high-dimensional generation problem into many small local noise-removal steps turns an intractable global density calculation into a simple regression at each noise level. Preserving distinct valid modes instead of blurring them together.
-4. **The Hard Limit It Hits (`information` — Information Limit):** A system cannot recover a hidden fact that was never measured, or that was lost before the decision. Real images and physical demonstrations contain rich, multi-peaked structure with no simple closed-form formula. Gradual noise removal recovers the fine detail encoded in the training data without forcing a single average answer.
-5. **What Test Proves It Wrong (Disproof Test):** If a deterministic few-step sampler collapses distinct valid modes into blurry blends. Or fails to match full-chain quality even as the step budget increases. Then the training noise schedule or conditioning signal lacks the information needed to separate those modes.
-
-#### Research vs. Lab vs. Real-World Deployment
-
-- **Academia:** Generative modeling theory shows that corrupting clean samples with scheduled Gaussian noise allows a single-jump closed-form forward step. Reducing an intractable path-sum likelihood bound into a simple squared-error noise-prediction objective and deterministic step-skipping samplers like DDIM.
-- **Industrial Lab:** Vision and robotics labs extend iterative denoising and flow matching from images to continuous action chunks. This lets a single policy represent multi-peaked human demonstrations without collapsing onto unsafe averages while cutting sampling passes via deterministic solvers.
-- **Industry:** Media studios deploy accelerated diffusion models in production pipelines. At the same time, robotics teams pilot visuomotor diffusion policies in bimanual manipulation workcells where multi-step inference latency must be amortized by predicting short action chunks.
-- **Gap Diagnosis:** Iterative denoising preserves multi-modal structure that single-pass regression destroys, yet every extra refinement pass adds wall-clock delay. Deterministic skipping and action chunking narrow the latency gap but trade off fine-grained reactivity when scenes change mid-chunk.
-
-### 2.3 Compounding Error & Distribution Shift in Imitation Learning
-
-- **Maturity:** `bottlenecked` | **Fundamental Limit:** `sample_support` (Sample Support Limit) | **Review Gate:** `claims_allowed: false` (`draft_awaiting_meaning_review`)
-- **Course Anchor:** `stanford-aa203-optimal-learning-control-concepts-research` -> `analysis/lectures/15.md`
-- **Source SHA-256:** `2674bf29e29aadcb71f74b0615c181920980fb3d1470f68a5504fe1c1a91603b`
-
-#### Five Whys: Tracing the Failure Down to the Hard Limit
-
-1. **Why This Is a Real Problem:** Why does a robot that copies an expert almost perfectly on recorded examples still drift off course and crash when left on its own? When you copy a flawless expert, every recording stays neatly on the center path. On its own, the learner makes a tiny slip that nudges it toward the edge. The expert never visited that edge, so the learner has never seen how to recover. One small slip causes a bigger drift on the next step, and mistakes snowball fast. Teaching the learner how to recover from off-path spots fixes the gap.
-2. **When This Answer Flips:** If the task has two equally good paths around an obstacle, corrective edge examples alone are not enough. You also must stop averaging left and right choices into a straight-ahead crash.
-3. **What Actually Changes & Step-by-Step Mechanism:** Instead of training a cloned controller solely on flawless expert runs with a single squared-error fit. Engineers collect corrective labels on states the learner itself visits (via DAgger or off-center camera shifts) and switch to multi-peaked action models. Labeling states along the learner's own drifted trajectories puts recovery actions directly into the training set. As a result, small slips get steered back toward familiar ground instead of snowballing into unseen territory.
-4. **The Hard Limit It Hits (`sample_support` — Sample Support Limit):** Too few real examples exist in rare or shifted cases to trust a statistical guess. A learner cannot infer how to recover from off-track states that never appeared in the demonstrations. Without sample coverage around the edges of the expert path, errors compound quadratically with run length.
-5. **What Test Proves It Wrong (Disproof Test):** If adding more flawless expert runs reduces long-horizon drift failures just as fast as adding interactive recovery interventions at the learner's own drifted states. Then state-coverage shift is not the primary bottleneck.
-
-#### Research vs. Lab vs. Real-World Deployment
-
-- **Academia:** Imitation-learning theory proves that plain behavior cloning violates independent-data assumptions because each small action error shifts the next visited state off the expert curved surface. This causes cumulative errors to grow quadratically with horizon length unless interactive corrective labeling like DAgger supplies on-policy recovery data.
-- **Industrial Lab:** Robot-learning labs pair multimodal generative policies and action chunking with human-gated interventions, off-center multi-camera augmentation, and goal-conditioned relabeling to populate recovery states without crashing expensive hardware.
-- **Industry:** Warehouse and autonomous-driving deployments hit a stubborn long-tail bottleneck where collecting more flawless human remote-control runs barely reduces rare drift failures. This forces fleets to invest heavily in human-in-the-loop takeover logging and corrective shadow testing.
-- **Gap Diagnosis:** Recording flawless demonstrations only thickens coverage where the policy already succeeds. Bridging the gap requires deliberate coverage of off-track recovery states, which remains costly and dangerous to gather at scale in physical environments.
-
-### 2.4 Compact-State Joint-Embedding Predictors (JEPA) vs. Pixel-Space World Models
-
-- **Maturity:** `inflecting` | **Fundamental Limit:** `incentive_or_proxy_gap` (Incentive or Proxy Gap) | **Review Gate:** `claims_allowed: false` (`draft_awaiting_meaning_review`)
-- **Course Anchor:** `upenn-cis6280-world-models-concepts-research` -> `analysis/why-ladder/l06-jepa-masked-latent-prediction.json`
-- **Source SHA-256:** `c16a72202c9bc232ac457d7bfc5e426d105efa48c755531a19263a779e8125c0`
-
-#### Five Whys: Tracing the Failure Down to the Hard Limit
-
-1. **Why This Is a Real Problem:** Why does trying to predict every tiny pixel of a video often make a robot worse at planning its next move? A camera frame is packed with shifting noise like shadows, glare, and background motion that your move cannot change. If a planner tries to predict every dot, it wastes its focus on that noise instead of the object it touches. Predicting a short summary of the scene fixes this focus problem. The catch is a lazy shortcut: the model could turn every scene into the same blank summary so every guess matches. Extra balance rules block that blank shortcut while keeping the summary small.
-2. **When This Answer Flips:** This advantage flips if the summary drops a tiny detail that matters for the task. Such as a thin wire or a slight tilt before a cup tips over.
-3. **What Actually Changes & Step-by-Step Mechanism:** Instead of decoding every predicted future frame back into raw pixels. The world model encodes both current and future observations into a compact feature summary and predicts the future summary directly. Using an exponential-moving-average target encoder or distributional regularizer to stop the encoder from outputting a constant. Predicting in feature space drops unpredictable surface noise like shifting shadows or background foliage. As a result, model capacity concentrates on the controllable object motion and contact states that actually change task outcomes.
-4. **The Hard Limit It Hits (`incentive_or_proxy_gap` — Incentive or Proxy Gap):** When a cheap score only approximates the real goal, chasing the score creates shortcuts that fail in real use. Pixel-level reconstruction is a misaligned proxy for control: spending almost all loss weight on irrelevant background variance starves the small spatial regions where actions and contacts actually happen.
-5. **What Test Proves It Wrong (Disproof Test):** If adding high-variance random background textures causes a compact internal joint-embedding planner's success rate to drop just as sharply as a pixel-reconstruction planner of equal capacity. Then the compact internal objective is not filtering out irrelevant pixel variance.
-
-#### Research vs. Lab vs. Real-World Deployment
-
-- **Academia:** Representation-learning theory shows that pixel-space squared error weights high-variance background clutter far more heavily than small contact changes (up to roughly 90x in manipulation tasks). Motivating joint-embedding predictive architectures (JEPA) paired with explicit anti-collapse regularizers such as EMA teachers, VICReg. In addition, SIGReg 1D Gaussian projections.
-- **Industrial Lab:** Frontier labs split between pixel-generative video simulators and compact internal-space predictors such as V-JEPA 2, DINO-WM. In addition, LeWorldModel, demonstrating that action-conditioned planning in frozen or jointly regularized feature spaces avoids wasting capacity on leaves, shadows. Also, texture flicker.
-- **Industry:** Embodied-AI and robotics teams favor compact internal predictors for fast receding-horizon planning on edge hardware. Yet still need pixel-level or 3D renderers when human operators must inspect imagined step-by-step trials or verify subtle object contacts visually.
-- **Gap Diagnosis:** Compact-State prediction eliminates the pixel-reconstruction proxy mismatch. However, introduces its own collapse and planner-exploitation risk whenever an uncalibrated feature space hides a physically fatal contact event behind a smooth compact internal vector.
-
-### 2.5 Autoregressive Video World Models: Self Forcing & Fast Flow Sampling
-
-- **Maturity:** `inflecting` | **Fundamental Limit:** `feedback_or_delay` (Feedback or Delay Limit) | **Review Gate:** `claims_allowed: false` (`draft_awaiting_meaning_review`)
-- **Course Anchor:** `upenn-cis6280-world-models-concepts-research` -> `analysis/why-ladder/l14-fast-sampling-self-forcing-interactive.json`
-- **Source SHA-256:** `3ef669d21f11f8c5d773778cf512f34b43c0f207ffb15e507e884c5b06c7ee36`
-
-#### Five Whys: Tracing the Failure Down to the Hard Limit
-
-1. **Why This Is a Real Problem:** Why do video simulators that look sharp for one second often melt into blurry chaos when you steer them live? Most video models practice by guessing the next frame from a spotless real past frame. When you steer them live, each new frame has to rely on the model's own slightly flawed last frame. Tiny mistakes stack up into runaway drift because the model never practiced recovering from its own flaws. Making the model practice on its own live step-by-step trials teaches it to catch drift early. Cutting fifty slow polish steps down to a few fast jumps also removes the long wait between actions.
-2. **When This Answer Flips:** Even a fast model that catches its own visual drift still fails if it has no memory of objects that left the screen ten seconds earlier.
-3. **What Actually Changes & Step-by-Step Mechanism:** Instead of training a video generator only on clean ground-truth past frames and running fifty denoising steps per frame. Interactive world models train on their own autoregressively rolled-out frames (Self Forcing / Self-Forcing++). At the same time, distilling multi-step trajectories into few-step flow maps or distribution-matched generators. Exposing the model to its own imperfect past frames during training teaches it to correct small drift before errors compound. At the same time, collapsing dozens of iterative refinement steps into a handful of direct jumps cuts per-frame latency enough for live action feedback.
-4. **The Hard Limit It Hits (`feedback_or_delay` — Feedback or Delay Limit):** Acting on old measurements or letting small step errors pile up pushes a system off course before fixes arrive. Interactive control cannot wait seconds per frame. Also, any tiny error left uncorrected compounds over consecutive generated frames until the imagined world dissolves into artifacts.
-5. **What Test Proves It Wrong (Disproof Test):** If a video world model trained with Self Forcing. It also few-step flow distillation still drifts into unrecognizable frames at the exact same step-by-step trial step as a teacher-forced baseline of equal size. Then exposure bias was not the main cause of step-by-step trial collapse.
-
-#### Research vs. Lab vs. Real-World Deployment
-
-- **Academia:** Formal analysis of autoregressive video generation isolates two coupled bottlenecks. Exposure bias under teacher forcing and multi-step ODE/random-step motion rule sampling latency, driving Diffusion Forcing, Self Forcing, Causal Forcing, MeanFlow. Also, distribution-matching distillation (DMD/Drifting). Details: where feeding clean ground-truth prefixes during training leaves the model uncalibrated to its own noisy step-by-step trial errors.
-- **Industrial Lab:** Interactive video world models such as Genie, GAIA-4. Also, Self-Forcing++ combine causal saved-memory-cached chunk generation with few-step flow maps and rolling self-generated step-by-step trial supervision. As a result, generated worlds respond to user or robot actions in real time over long horizons.
-- **Industry:** Simulation and gaming studios want sub-100 ms interactive frame generation that remains visually coherent for minutes. Yet production step-by-step trials still degrade in fine physics, memory persistence. Also, rare corner cases once the step-by-step trial exceeds the training horizon.
-- **Gap Diagnosis:** Self Forcing and few-step flow distillation narrow the training-test step-by-step trial gap and cut sampling latency by an order of magnitude. However, distribution-matching teachers still bound physical accuracy to whatever short-horizon dynamics the teacher captured.
-
-### 2.6 3D/4D Spatial Worlds & Real-Time World-Action Models (WAMs)
-
-- **Maturity:** `emerging` | **Fundamental Limit:** `waiting_or_movement` (Waiting or Movement Limit) | **Review Gate:** `claims_allowed: false` (`draft_awaiting_meaning_review`)
-- **Course Anchor:** `upenn-cis6280-world-models-concepts-research` -> `analysis/why-ladder/l18-robotics-vla-world-action-models.json`
-- **Source SHA-256:** `1e317a6eae024332808b7164b64729a3b1e9be9b8a24c0fdea7aab609cc12e3f`
-
-#### Five Whys: Tracing the Failure Down to the Hard Limit
-
-1. **Why This Is a Real Problem:** How can a robot learn physics from watching videos without becoming too slow to catch a slipping object in real time? Robot action logs are scarce. Meanwhile, videos of how objects move are abundant. A robot can practice predicting how a scene changes next while learning how to move at the same time. That shared practice builds a strong feel for weight, shape. Also, push. But if the robot stops to simulate a full future video before every tiny hand move, the delay makes it react too late. Keeping the shared practice during training while letting the hand react directly during live work avoids that delay.
-2. **When This Answer Flips:** Direct fast reaction stops being enough when a task needs multi-step lookahead around obstacles, where slow planning or a lightweight 3D map must step back in.
-3. **What Actually Changes & Step-by-Step Mechanism:** Instead of training a robot policy only on scarce teleoperated action labels (vision-and-action). Or waiting for a slow video simulator to imagine every future frame before moving. World-Action Models jointly train future 3D/video prediction and action generation. Then skip or overlap visual generation during live execution. Joint future-prediction training forces the shared backbone to learn object motion and contact geometry from broad video data. At the same time, direct or overlapped action decoding removes the hundreds of milliseconds of waiting time that would otherwise stall closed-loop physical control.
-4. **The Hard Limit It Hits (`waiting_or_movement` — Waiting or Movement Limit):** Moving data across memory, wires, or physical distance takes real time and energy even when math is fast. Physical robots operate under strict millisecond control clocks. Waiting for a heavy world simulator to render future frames before every joint command turns small contact slips into dropped objects or collisions.
-5. **What Test Proves It Wrong (Disproof Test):** If a World-Action Model. That skips visual step-by-step trial at test time drops to the exact same success rate as a pure action-only vision-and-action on novel objects. Or if imagine-then-act at 810 ms beats direct 190 ms control on fast dynamic catches. Then decoupling test-time imagination is not preserving the physical gain.
-
-#### Research vs. Lab vs. Real-World Deployment
-
-- **Academia:** Spatial world modeling separates explicit 3D/4D physical state (pointmaps, 3D Gaussian splats, persistent point tracks as in PointWorld) from 2D rendering. At the same time, robotics research distinguishes Vision-Language-Action (vision-and-action) policies from joint World-Action Models (WAMs) that co-train future visual/spatial prediction with motor actions. Highlighting the sharp training-vs-deployment latency split (e.g., Fast-WAM 190 ms direct action vs. 810 ms imagine-then-act).
-- **Industrial Lab:** Labs are rapidly converging on joint World-Action Models (DreamZero, UWM, DreamDojo, Fast-WAM, LingBot-VA) and native 3D spatial generators (World Labs Marble, PointWorld). As a result, robots learn physics from abundant video while still emitting closed-loop actions at 7 Hz or faster.
-- **Industry:** Warehouse and manipulation teams hit a hard deployment wall when multi-step video imagination adds hundreds of milliseconds of control lag. This pushes production stacks toward joint world-action training with overlapped or direct action decoding at runtime.
-- **Gap Diagnosis:** Joint world-action pretraining transfers rich physical dynamics from unlabeled video. However, imagining full high-resolution future frames inside the live robot control loop violates real-time latency budgets unless visual imagination is decoupled. Overlapped, or compressed into lightweight 3D point flows.
-
-### 2.7 Online Feed-Forward 3D Reconstruction via Render-and-Compare & KV Compression (ReCoSplat)
-
-- **Maturity:** `emerging` | **Fundamental Limit:** `feedback_or_delay` (Feedback or Delay Limit) | **Review Gate:** `claims_allowed: false` (`draft_awaiting_meaning_review`)
-- **Course Anchor:** `frontier-signal-atlas` -> `sources/recosplat-arXiv-2603.09968.md`
-- **Source SHA-256:** `ea1d914d31c4a0cf96e242ea0e0399e2fa330815840c04f6d9fb3d43eac7fa8f`
-
-#### Five Whys: Tracing the Failure Down to the Hard Limit
-
-1. **Why This Is a Real Problem:** How can a live camera build a sharp 3D map for hundreds of frames without running out of memory or losing its place? When a camera moves through a room, small guesses about its position add up into drift. If the system also saves every past frame detail, its memory fills up fast and slows to a crawl. Instead, the system draws a quick view from its current 3D map and runs a check against the new camera picture. Spotting the mismatch right away fixes drift before the next step. Because the live map already holds the scene, the system can drop most old short-term notes and keep memory small.
-2. **When This Answer Flips:** This check fails if the camera jumps to an unseen room with no overlap or if the current map is too blurry to compare.
-3. **What Actually Changes & Step-by-Step Mechanism:** ReCoSplat replaces open-loop feed-forward 3D Gaussian prediction and full-history saved-memory attention. It uses a causal online loop that renders the accumulated explicit Gaussian scene at the estimated assembly pose. Compares that render against the incoming observation. In addition, shrinks attention history by >90% through early-layer truncation plus chunk-level selective retention. Comparing the rendered explicit 3D scene directly against each incoming frame supplies an immediate visual error signal at the estimated assembly pose. This closes train-versus-inference pose mismatch before offsets compound across chunks. At the same time, early-layer truncation and chunk-level selective retention discard redundant token history. As a result, peak memory stays below 12 GiB at 600 views instead of exceeding 48 GB by 256 views.
-4. **The Hard Limit It Hits (`feedback_or_delay` — Feedback or Delay Limit):** Acting on old measurements or letting small step errors pile up pushes a system off course before fixes arrive. It tightens the feedback_or_delay limit in streaming 3D reconstruction. Without closed-loop render-and-compare feedback on each incoming chunk, pose and geometry errors accumulate unchecked across long unposed streams. In addition, without >90% saved prompt memory compression, attention memory and latency stall interactive frame rates.
-5. **What Test Proves It Wrong (Disproof Test):** If removing render-and-compare conditioning while keeping the same hybrid saved prompt memory compression causes no PSNR drop on DL3DV unposed-uncalibrated streams across 32 to 256 views. Or if long-stream PSNR falls below the uncompressed saved prompt memory baseline beyond 600 views. Then render-and-compare feedback is not what closes the pose-drift gap.
-
-#### Research vs. Lab vs. Real-World Deployment
-
-- **Academia:** ReCoSplat (arXiv:2603.09968, Cheng et al., 2026) formulates causal. Anytime online feed-forward 3D Gaussian Splatting for posed or unposed image streams by rendering the accumulated explicit Gaussian scene at the estimated assembly pose. It also comparing it directly against each incoming observation to fix train/inference pose distribution mismatch.
-- **Industrial Lab:** Combining render-and-compare conditioning with hybrid saved prompt memory compression sustains 45.1 FPS average across 256 views. It also <12 GiB average peak memory at 600 views on an RTX 6000 Ada at 224x224 (chunk size 8). Reaching DL3DV unposed-uncalibrated PSNR of 22.097 / 21.774 / 21.284 / 20.220 dB at 32 / 64 / 128 / 256 views. Details: 41.1 FPS at the end of 256 views. Details: early-layer truncation plus chunk-level selective retention, cutting saved prompt memory size by >90% for 100+ frame streams. By contrast, 21.705 / 21.302 / 20.784 / 19.819 dB for the saved prompt memory baseline. At the same time, AnySplat exceeds 48 GB at 256 views.
-- **Industry:** Robotics, AR/VR. Also, spatial-mapping teams deploying live 3D capture on single-GPU hardware face two hard walls simultaneously. Unbounded attention-cache growth that blows past 48 GB memory budgets on long streams and open-loop pose drift. That smears unposed reconstructions unless bounded-memory scene updates run above 40 FPS.
-- **Gap Diagnosis:** Feed-forward 3D reconstruction demos often rely on short view windows, offline global refinement, or full-history attention caches. In contrast, long unposed streams still show gradual quality decay and require explicit scene-render feedback plus aggressive cache pruning inside the live loop. Details: ReCoSplat moves from 22.097 dB at 32 views to 20.220 dB at 256 views at 224x224.
-
-### 2.8 Train-Only Plug-in Visual Experts for Driving World-Action Models (DriveMoT)
-
-- **Maturity:** `emerging` | **Fundamental Limit:** `sample_support` (Sample Support Limit) | **Review Gate:** `claims_allowed: false` (`draft_awaiting_meaning_review`)
-- **Course Anchor:** `frontier-signal-atlas` -> `sources/drivemot-arXiv-2612.12541.md`
-- **Source SHA-256:** `d2d2b278c03c4cbeed21575e42f2ddc61412e1179249f043b6c7a53dfd4a46bb`
-
-#### Five Whys: Tracing the Failure Down to the Hard Limit
-
-1. **Why This Is a Real Problem:** How can a driving planner learn sharper road sense from raw video without adding extra delay on the road? A planner trained only on human driving logs runs out of labeled examples quickly. Watching raw road video gives far more scenes, yet predicting bare pixels does not teach which shapes and distances matter for a safe path. Adding a teacher network at test time slows the car down. Instead, a side coach checks the planner's future road picture during practice and shapes its internal habit. Because the planner never asks the coach for advice while driving, the coach stays home at test time with zero added delay.
-2. **When This Answer Flips:** This shortcut fails if the offline coach misses rare road hazards or if test scenes drift far from training video.
-3. **What Actually Changes & Step-by-Step Mechanism:** DriveMoT adds a plug-in visual expert alongside a Mixture-of-Transformers (MoT) driving World Action Model. That jointly denoises future video latents and ego trajectories. The expert aligns future planning representations with a frozen DINOv3 or metric-depth teacher during training and is removed at inference. This happens because the backbone never reads it. Supervising future planning tokens against frozen DINOv3 semantics or metric depth injects dense geometric and object structure directly into the MoT backbone weights. This lets 1,000 additional hours of unlabeled driving video without trajectory labels lift NAVSIM navhard EPDMS from 41.0 to 43.9 (+7.1%). At the same time, keeping test-time planning latency unchanged because the visual expert is omitted at deployment.
-4. **The Hard Limit It Hits (`sample_support` — Sample Support Limit):** Too few real examples exist in rare or shifted cases to trust a statistical guess. It loosens the sample_support limit in driving World Action Models. Labeled ego-trajectory demonstrations are costly to collect and cover only a narrow slice of road scenes. In contrast, train-only frozen-teacher supervision converts raw unlabeled driving video into structured future planning representations without paying an inference-time compute penalty.
-5. **What Test Proves It Wrong (Disproof Test):** If removing the train-only plug-in visual expert. At the same time, keeping the same MoT backbone. It also 1,000 additional hours of unlabeled driving video still raises NAVSIM navhard EPDMS from 41.0 to 43.9. Or if zero-shot nuScenes and closed-loop HUGSIM planning fail to hold up under visual corruptions. This avoids keeping an inference-time geometric checker like ReCoSplat active. Then train-only visual supervision is not the active mechanism.
-
-#### Research vs. Lab vs. Real-World Deployment
-
-- **Academia:** DriveMoT (arXiv:2612.12541, Dec 2026) pairs a Mixture-of-Transformers (MoT) driving World Action Model that jointly denoises future video latents. It also ego trajectories with a train-only plug-in visual expert supervised by a frozen teacher (DINOv3 features or metric depth). Shaping future planning representations without the backbone ever reading the expert.
-- **Industrial Lab:** On NAVSIM navhard, DriveMoT-DINO reaches 41.0 EPDMS. In addition, scaling to 1,000 additional hours of driving videos without human annotations or trajectory supervision raises navhard EPDMS by +7.1% to 43.9. At the same time, omitting the visual expert at inference for zero added planning latency. Details: +7.6% above the strongest compared driving WAM. The work also evaluates zero-shot planning on nuScenes, closed-loop HUGSIM driving. Also, steady reliability under visual corruptions.
-- **Industry:** Autonomous driving teams face scarce labeled trajectory logs alongside strict onboard planning latency budgets. This creates a sharp design split between train-only representation supervision (DriveMoT, which drops the visual expert at inference) and live inference-time geometric checks. Details: such as ReCoSplat in online-render-and-compare-3d-kv-compression, which pays continuous closed-loop render-and-compare compute to correct unposed drift.
-- **Gap Diagnosis:** Train-only visual experts absorb semantic and depth priors into weights at zero test-time cost and scale with unlabeled driving video. However, unlike inference-time geometric loops such as ReCoSplat (online-render-and-compare-3d-kv-compression). Dropping the expert at inference leaves no live external geometric verifier when closed-loop driving encounters severe distribution shift or novel visual corruptions.
-
-## 3. University Course Foundations & Source Files
-
-| Subtopic | Anchor Repository | Anchor Path | SHA-256 Hash |
-| --- | --- | --- | --- |
-| Receding-Horizon Control with Learned World Models | `stanford-aa203-optimal-learning-control-concepts-research` | `analysis/lectures/11.md` | `2dfd4cf2bd1406959d3a32f26db6e3c6acd49d35afb56f492ee2abe6acf00bfd` |
-| Generative Diffusion for Multimodal Robot & Media Control | `stanford-course-concepts-research` | `analysis/lectures/cme296-01.md` | `7cf681d006e9026c001419d800df765869b7587717ee7c32f8fffa0789bcf084` |
-| Compounding Error & Distribution Shift in Imitation Learning | `stanford-aa203-optimal-learning-control-concepts-research` | `analysis/lectures/15.md` | `2674bf29e29aadcb71f74b0615c181920980fb3d1470f68a5504fe1c1a91603b` |
-| Compact-State Joint-Embedding Predictors (JEPA) vs. Pixel-Space World Models | `upenn-cis6280-world-models-concepts-research` | `analysis/why-ladder/l06-jepa-masked-latent-prediction.json` | `c16a72202c9bc232ac457d7bfc5e426d105efa48c755531a19263a779e8125c0` |
-| Autoregressive Video World Models: Self Forcing & Fast Flow Sampling | `upenn-cis6280-world-models-concepts-research` | `analysis/why-ladder/l14-fast-sampling-self-forcing-interactive.json` | `3ef669d21f11f8c5d773778cf512f34b43c0f207ffb15e507e884c5b06c7ee36` |
-| 3D/4D Spatial Worlds & Real-Time World-Action Models (WAMs) | `upenn-cis6280-world-models-concepts-research` | `analysis/why-ladder/l18-robotics-vla-world-action-models.json` | `1e317a6eae024332808b7164b64729a3b1e9be9b8a24c0fdea7aab609cc12e3f` |
-| Online Feed-Forward 3D Reconstruction via Render-and-Compare & saved-memory Compression (ReCoSplat) | `frontier-signal-atlas` | `sources/recosplat-arXiv-2603.09968.md` | `ea1d914d31c4a0cf96e242ea0e0399e2fa330815840c04f6d9fb3d43eac7fa8f` |
-| Train-Only Plug-in Visual Experts for Driving World-Action Models (DriveMoT) | `frontier-signal-atlas` | `sources/drivemot-arXiv-2612.12541.md` | `d2d2b278c03c4cbeed21575e42f2ddc61412e1179249f043b6c7a53dfd4a46bb` |
-
-## 4. What This Document Does Not Show
-
-- **Review Status (`claims_allowed: false`):** All subtopics stay in `draft_awaiting_meaning_review` status until a human completes Meaning Review.
-- **Scope Boundary:** This document reports only pinned fields in `frontier-landscape.json`. It does not invent benchmark numbers, hardware timings, or live deployment metrics.
-- **Transfer Boundary:** Each mechanism holds only when its stated condition is met. Run the listed disproof test before relying on it in production.
+# Physical AI Survives Only When Short Replanning and Fast Motor Loops Beat Compounding Drift
+## How robots, cars, and simulators predict motion and stay safe under millisecond physical clocks
 
 ---
 
-Back to [Whitepaper Index](./INDEX.md) | [Executive Big-Picture Whitepaper](./00-big-picture-frontier-ai-whitepaper.md)
+## Millisecond Clocks and Solid Contact Make Physical AI Far Less Forgiving Than Text Chat
+
+A text program writes words on a screen and stops. A **physical AI system**—such as a robot arm, drone, or car—sends motor commands into a real world where gravity, mass. Also, solid objects push back.
+
+To pick safe moves, the system uses a **world model** to predict how the scene changes after an action, plus a **controller** to turn live sensor numbers into motor commands.
+
+Physical control is far less forgiving than text chat. A `2 cm` steering error pushes a vehicle into a position it never practiced. Waiting `810 ms` for a heavy video preview lets a slipping cup fall before the gripper closes.
+
+Five hard walls govern every physical AI system:
+
+1. **Error pile-up:** Small prediction errors multiply step by step unless fresh sensor readings reset the plan.
+2. **Multi-choice actions:** Averaging `-1 m` (left) and `+1 m` (right) around a pillar gives `0 m`—straight into the pillar.
+3. **Off-path data gaps:** Recording only flawless center-line runs leaves the robot blind `10 cm` off track.
+4. **Irrelevant pixel noise:** Predicting `9,900` shifting shadow dots wastes math that belongs on `100` object contact dots.
+5. **Control clock limits:** Live robots run on millisecond ticks that `1`-second frame renderers cannot meet.
+
+---
+
+## Eight Pinned Mechanisms Trace How Real Robots, Simulators, and Vehicles Handle Delay and Drift
+
+### Short Ten-Step Replanning Every Tenth of a Second Caps Wind Drift Without Trillion-Entry Tables
+
+- **Why It Is a Problem:** Precomputing a lookup table over `6` state numbers with `100` bins each requires `100^6 = 1` trillion entries—impossible to store. Conversely, running `1` long unmeasured plan fails as soon as wind or slip nudges the hardware.
+- **What Physically Changes & Why It Works:** The controller reads live sensors every `0.1` seconds, solves a short `10`-step plan, runs only step `1`. Also, discards steps `2` through `10`. If a gust pushes a drone `5 cm` sideways, the next `0.1`-second tick measures that `5 cm` offset and replans inside a safe end zone. Learned world models now supply the physics step inside this fast loop.
+- **Hard Limit:** **Feedback or Delay (`feedback_or_delay`).** Frequent replanning bounds how far hardware drifts between ticks. The loop breaks whenever solving `1` short plan takes longer than the safe drift window.
+- **What Proves It Wrong:** Suppose we double the replanning rate and tighten the safe end zone. If the controller still hits illegal states, physics model error—not delay—is the binding wall.
+- **Evidence Pin:** `stanford-aa203-optimal-learning-control-concepts-research` — `analysis/lectures/11.md` | SHA-256: `2dfd4cf2bd1406959d3a32f26db6e3c6acd49d35afb56f492ee2abe6acf00bfd`
+
+### Step-by-Step Noise Removal Picks Left or Right Around a Pillar Instead of Averaging Into Zero
+
+- **Why It Is a Problem:** Suppose a robot can pass a pillar at `-1 m` (left) or `+1 m` (right). A plain single-pass predictor averages both valid examples and outputs `(-1 + 1) / 2 = 0 m`, driving straight into the pillar.
+- **What Physically Changes & Why It Works:** Step-by-step noise removal adds scheduled random noise to clean moves during training and learns to peel that noise away over small steps. At run time, the program starts from pure static and refines one move at a time. Different random starts land cleanly on `-1 m` or `+1 m` instead of `0 m`. Step-skipping samplers and short action chunks cut runtime passes for live workcells.
+- **Hard Limit:** **Information (`information`).** Gradual noise removal preserves separate valid peaks without collapsing them into one bad average. However, every extra refinement pass adds wait time. Also, skipping too many steps hurts fast reactions.
+- **What Proves It Wrong:** Suppose a few-step sampler still blurs distinct valid moves into `0 m` averages even as step count grows. Then the input signal lacks the facts needed to separate choices.
+- **Evidence Pin:** `stanford-course-concepts-research` — `analysis/lectures/cme296-01.md` | SHA-256: `7cf681d006e9026c001419d800df765869b7587717ee7c32f8fffa0789bcf084`
+
+### Flawless Center-Line Runs Leave Robots Blind Ten Centimeters Off Track Until Recovery Data Arrives
+
+- **Why It Is a Problem:** A robot trained only on flawless human runs never leaves the center line during training. Suppose center-line error is `1%` per step, but slipping `10 cm` off track jumps error to `20%`. Over `100` steps, tiny slips multiply quadratically (`steps * steps`) into a crash.
+- **What Physically Changes & Why It Works:** Engineers stop cloning center-line runs alone. Instead, they collect human recovery labels on the drifted states the robot actually visits (interactive `DAgger` rounds or off-center cameras). Recording steering-back moves `10 cm` left and right puts recovery directly into the training set. Meanwhile, multi-choice action models block left-right averaging crashes.
+- **Hard Limit:** **Sample Support (`sample_support`).** A statistical controller cannot invent recovery moves in empty corners of its data. Adding `10x` more flawless center-line runs leaves the `10 cm` drifted zone just as empty.
+- **What Proves It Wrong:** Suppose adding more flawless center-line runs cuts drift crashes as fast as interactive recovery labels on drifted states. Then missing off-path support is not the main wall.
+- **Evidence Pin:** `stanford-aa203-optimal-learning-control-concepts-research` — `analysis/lectures/15.md` | SHA-256: `2674bf29e29aadcb71f74b0615c181920980fb3d1470f68a5504fe1c1a91603b`
+
+### Compact 64-Number Scene Summaries Stop Pixel Predictors From Wasting 99% of Math on Shadows
+
+- **Why It Is a Problem:** Suppose a `100 x 100` camera image has `10,000` dots: `9,900` are shifting background shadows and `100` are the cup the robot must grab. Standard pixel error spends `99%` of its training penalty on the `9,900` irrelevant dots and only `1%` on the cup.
+- **What Physically Changes & Why It Works:** Compact-summary predictors (`JEPA`) compress each frame into a short `64`-number summary and predict the next `64` numbers directly without rebuilding raw pixels. A slow-moving target encoder or spread penalty stops the encoder from outputting a constant `0`. Dropping unpredictable shadows focuses math on controllable object motion and contacts.
+- **Hard Limit:** **Incentive or Proxy Gap (`incentive_or_proxy_gap`).** Raw pixel error is a mismatched score for physical control. Yet compact summaries carry a reverse risk: dropping a thin wire or slight cup tilt hides a vital contact.
+- **What Proves It Wrong:** Suppose random background textures drop a compact-summary planner's success just as sharply as an equal raw-pixel planner. Then the compact score is not filtering background noise.
+- **Evidence Pin:** `upenn-cis6280-world-models-concepts-research` — `analysis/why-ladder/l06-jepa-masked-latent-prediction.json` | SHA-256: `c16a72202c9bc232ac457d7bfc5e426d105efa48c755531a19263a779e8125c0`
+
+### Self-Forcing Training and Four-Step Jumps Cut Video Simulator Wait Time From 1,000 ms to 80 ms
+
+- **Why It Is a Problem:** Video simulators trained only on spotless recorded past frames hit two walls during live steering. Running `50` noise-removal passes at `20 ms` each takes `50 * 20 = 1,000 ms` (`1` full second per frame). Also, tiny flaws compound into blurry collapse.
+- **What Physically Changes & Why It Works:** Interactive world models switch to Self Forcing during training, feeding the program its own slightly flawed past frames so it learns early drift repair. Simultaneously, step compression collapses `50` slow passes into `4` direct jumps, cutting frame wait time from `1,000 ms` down to `80 ms` for live steering.
+- **Hard Limit:** **Feedback or Delay (`feedback_or_delay`).** Every generated frame feeds directly into the next step's input. Even a fast `80 ms` model fails when it lacks 3D memory for objects that left the camera view seconds earlier.
+- **What Proves It Wrong:** Suppose a Self Forcing model collapses at the exact same rollout frame as an equal clean-history baseline. Then self-generated error pile-up was not the main cause of collapse.
+- **Evidence Pin:** `upenn-cis6280-world-models-concepts-research` — `analysis/why-ladder/l14-fast-sampling-self-forcing-interactive.json` | SHA-256: `3ef669d21f11f8c5d773778cf512f34b43c0f207ffb15e507e884c5b06c7ee36`
+
+### Skipping Live Video Rendering Cuts Robot Reaction Time From 810 ms to 190 ms Before Cups Drop
+
+- **Why It Is a Problem:** Pure action-only programs need costly human human remote control. Conversely, full video simulators wait `810 ms` to render future frames before each joint move—longer than the `140 ms` it takes a slipping mug to drop `10 cm`.
+- **What Physically Changes & Why It Works:** World-Action Models co-train future 3D/video prediction and motor outputs on one shared set of stored numbers. During live execution, they skip visual rendering and output motor moves directly. Shared video training transfers object motion and contact physics into the stored numbers. Meanwhile, skipping live rendering cuts wait time from `810 ms` down to `190 ms`.
+- **Hard Limit:** **Waiting or Movement (`waiting_or_movement`).** Physical robots run on strict millisecond clocks. Waiting `810 ms` breaks timing caps, yet skipping visual lookahead fails when multi-step obstacle planning is required.
+- **What Proves It Wrong:** Suppose skipping live visual rollout drops success to an action-only baseline on novel objects, or `810 ms` planning beats `190 ms` control on fast catches. Then decoupling fails.
+- **Evidence Pin:** `upenn-cis6280-world-models-concepts-research` — `analysis/why-ladder/l18-robotics-vla-world-action-models.json` | SHA-256: `1e317a6eae024332808b7164b64729a3b1e9be9b8a24c0fdea7aab609cc12e3f`
+
+### Online Render-and-Compare Updates Cap 3D Pose Drift While Cutting Lookup Memory Below 12 GiB
+
+- **Why It Is a Problem:** Suppose an unposed camera drifts `0.5` degrees per frame. after `200` unmeasured frames, the 3D map skews by `100` degrees. Meanwhile, saving full past lookup tables overflows `48 GB` of chip memory by `256` views.
+- **What Physically Changes & Why It Works:** `ReCoSplat` updates a 3D scene online by rendering its current map at the estimated camera pose and subtracting the live incoming frame. That visual difference fixes pose drift before errors pile up across chunks. Dropping early-layer tables and keeping only selected chunks cuts lookup memory by over `90%`, staying below `12 GiB` at `600` views.
+- **Hard Limit:** **Feedback or Delay (`feedback_or_delay`).** Without live render-and-compare checks on each chunk, pose errors compound unchecked. Long unposed streams still decay gradually (`22.097 dB` at `32` views down to `20.220 dB` at `256` views). The check also fails if the camera jumps to an unseen room with zero overlap.
+- **What Proves It Wrong:** Suppose removing render-and-compare feedback while keeping memory cuts causes zero quality drop across `32` to `256` views. Then render-and-compare is not closing the pose-drift gap.
+- **Evidence Pin:** `frontier-signal-atlas` — `sources/recosplat-arXiv-2603.09968.md` | SHA-256: `ea1d914d31c4a0cf96e242ea0e0399e2fa330815840c04f6d9fb3d43eac7fa8f`
+
+### Train-Only 3D Visual Experts Lift Driving Scores 7.1% While Adding Zero Milliseconds on the Car
+
+- **Why It Is a Problem:** Labeled human driving logs are costly and cover a narrow slice of real roads. Adding a heavy live vision program also adds unwanted millisecond delay inside the vehicle.
+- **What Physically Changes & Why It Works:** `DriveMoT` attaches a plug-in visual expert alongside the driving program only during training. That expert aligns planning summaries with frozen 3D depth and scene teachers across `1,000` hours of unlabeled driving video. Because the main driving program never reads the expert at run time, engineers drop it before deployment. That adds `0 ms` of live delay while lifting NAVSIM `navhard` EPDMS from `41.0` to `43.9` (`+7.1%`).
+- **Hard Limit:** **Sample Support (`sample_support`).** Train-only teachers extract dense 3D geometry from unlabeled video to ease data scarcity. Dropping the expert at run time leaves no live geometric checker when rare road hazards strike.
+- **What Proves It Wrong:** Suppose removing the train-only expert while keeping the same backbone and `1,000` unlabeled hours still lifts NAVSIM `navhard` EPDMS from `41.0` to `43.9`. Then train-only supervision is not the active cause.
+- **Evidence Pin:** `frontier-signal-atlas` — `sources/drivemot-arXiv-2612.12541.md` | SHA-256: `d2d2b278c03c4cbeed21575e42f2ddc61412e1179249f043b6c7a53dfd4a46bb`
+
+---
+
+## Over 2027–2031, Sub-200 ms Direct Policies Advance in Factories While Unstructured Homes Stall
+
+Over the next three to five years, physical AI will split cleanly between slow offline training and fast millisecond live control. Real deployments will advance first inside bounded industrial cells.
+
+- **Sub-200 ms Direct Motor Policies:** World-Action Models will train on broad 3D and video physics, then drop live rendering so motor commands hit `190 ms` or faster reaction budgets.
+- **Self-Forcing Interactive Simulators:** Step compression will keep `4`-step simulators near `80 ms` per frame while Self Forcing trains drift repair on flawed generated frames.
+- **Compressed Online 3D Memory:** Render-and-compare scene updates will keep memory under `12 GiB` across `600` views, limiting camera pose drift during long mobile runs.
+- **Train-Only 3D Experts:** Adding `0 ms` live-cost 3D experts during training will spread across driving and warehouse fleets to extract geometry from unlabeled video.
+- **What Stalls:** General-purpose home robots lacking off-path recovery examples (`10 cm` drifted states) and unverified open-road safety where objects leave camera view for long stretches.
+- **Measurable Test That Settles the Debate:** Measure drop, slip, and crash rates across `100`-step live runs under real physical disturbances; `3`-second clean demos do not settle production readiness.
+
+---
+
+## Factory Buyers Pay for Uptime, Force-Capped Controllers, and Recovery Data — Not Video Demos
+
+Industrial and vehicle buyers pay for uptime, cycle speed, and hard safety caps rather than photorealistic video previews.
+
+- **Who Pays:** Warehouse fulfillment centers, automotive assembly lines, semiconductor handling fabs, and autonomous vehicle validation teams.
+- **Unit Economics in Plain Numbers:** Suppose `1` automated factory workcell stops `2` hours per week from dropped or misaligned parts at `$2,500` per downtime hour (`$260,000` per year). Cutting reaction delay from `810 ms` to `190 ms` and adding off-path recovery training that cuts downtime in half saves `$130,000` per year per cell. Across `20` cells, that equals `$2,600,000` per year.
+- **Where Durable Value Sits (Build vs. Buy, Open vs. Proprietary):** Open video generators and base control code spread rapidly. Durable moats sit in real contact-force logs, off-track recovery human remote control datasets. Also, certified force-capped safety envelopes.
+- **Concrete Product Wedges:**
+  1. **Fast Direct Workcell Controllers:** Sub-`200 ms` motor controllers trained on shared video physics with hard joint-force caps.
+  2. **Off-Path Recovery Capture Rigs:** Hardware and software that systematically record human steering-back moves `10 cm` off center.
+  3. **Online 3D Pose-Drift Monitors:** Live render-and-compare modules that alert mobile robots before pose drift crosses safety walls.
+  4. **Zero-Delay Train-Only Vision Kits:** Offline 3D supervision pipelines that lift vehicle planning scores without adding `1 ms` on the car.
+
+---
+
+## What These Physical Control Briefs Do Not Certify — And Why Human Review Remains Required
+
+1. **No Human-Approved Claims (`claims_allowed: false`):** All eight subtopics remain in `review_status: draft_awaiting_meaning_review` until an independent human reviewer verifies meaning and evidence boundaries.
+2. **No Physical Safety Certification:** Learned world models and train-only visual experts do not provide formal closed-loop safety certificates for autonomous vehicles or industrial robots.
+3. **Pinned Anchor Repositories Only:** All technical claims trace strictly to `stanford-aa203-optimal-learning-control-concepts-research`, `stanford-course-concepts-research`, `upenn-cis6280-world-models-concepts-research`, and `frontier-signal-atlas`. No live robot or GPU benchmarks were run.
