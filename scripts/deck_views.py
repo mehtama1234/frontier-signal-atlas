@@ -374,7 +374,7 @@ def moat_matrix_figure(n: int) -> str:
 def diligence_flow_figure(n: int) -> str:
     """Handcrafted 5-Step Buyer & Investor Check Flowchart SVG with icons."""
     steps = [
-        ("1", "Which hard wall?", "Name the exact physical or logical limit removed"),
+        ("1", "Which bottleneck?", "Name the exact physical or logical limit removed"),
         ("2", "Exact pass-fail check?", "Verify real outputs without a noisy grader"),
         ("3", "10x cheaper base models?", "Check if margins survive when raw AI drops 10x"),
         ("4", "Real barrier to copy?", "Failed-run data, hardware lock, or patent claim"),
@@ -387,7 +387,7 @@ def diligence_flow_figure(n: int) -> str:
         conn = f'<line x1="42" y1="{y + 38}" x2="42" y2="{y + 56}" stroke="var(--line-strong)" stroke-width="1.5" stroke-dasharray="3 2"/>' if i < 4 else ""
         nodes.append(
             f'<circle cx="42" cy="{y + 20}" r="16" fill="{accent}" fill-opacity="0.14" stroke="{accent}" stroke-width="1.5"/>'
-            f'<text x="42" y="{y + 24}" text-anchor="middle" font-size="12" font-weight="700" fill="{accent}" font-family="var(--font-ui)">{num}</text>'
+            f'<text x="42" y="{y + 24}" text-anchor="middle" font-size="12" font-weight="700" fill="{accent}" font-family="var(--font-mono)">{num}</text>'
             f'<rect x="70" y="{y + 2}" width="546" height="40" rx="6" fill="var(--card)" stroke="var(--line)"/>'
             f'<text x="84" y="{y + 19}" font-size="11.5" font-weight="700" fill="var(--ink)" font-family="var(--font-ui)">{title}</text>'
             f'<text x="84" y="{y + 34}" font-size="10.5" fill="var(--mute)" font-family="var(--font-ui)">{desc}</text>'
@@ -396,28 +396,28 @@ def diligence_flow_figure(n: int) -> str:
     svg = f"""<svg viewBox="0 0 640 320" role="img" aria-label="Five-Step Diligence Check Flowchart" xmlns="http://www.w3.org/2000/svg" style="width:100%;height:auto;display:block;border-radius:8px;background:var(--card);border:1px solid var(--line);">
   {"".join(nodes)}
 </svg>"""
-    return figure(svg, n, "Five-step check to separate lasting deep-tech products from short-lived wrappers", "Illustrative")
+    return figure(svg, n, "Five direct checks to separate lasting technology from short-lived hype", "Illustrative")
 
 
 def before_after_figure(n: int) -> str:
     """Handcrafted Old Way vs. Direct Fix split visual card."""
     svg = """<svg viewBox="0 0 640 250" role="img" aria-label="Old Way vs Direct Fix Comparison" xmlns="http://www.w3.org/2000/svg" style="width:100%;height:auto;display:block;border-radius:8px;background:var(--card);border:1px solid var(--line);">
   <rect x="20" y="20" width="286" height="210" rx="8" fill="var(--card)" stroke="var(--line-strong)" stroke-width="1.2"/>
-  <text x="36" y="46" font-size="11" font-weight="700" fill="var(--quiet)" font-family="var(--font-ui)">OLD WAY · FAILS QUIETLY</text>
+  <text x="36" y="46" font-size="11" font-weight="700" fill="var(--quiet)" font-family="var(--font-mono)">OLD WAY · FAILS QUIETLY</text>
   <line x1="36" y1="56" x2="290" y2="56" stroke="var(--line)"/>
   <text x="36" y="84" font-size="12" fill="var(--mute)" font-family="var(--font-ui)">✕  Buys bigger models for wire waits</text>
   <text x="36" y="118" font-size="12" fill="var(--mute)" font-family="var(--font-ui)">✕  Trusts loose judges &amp; polite prompts</text>
   <text x="36" y="152" font-size="12" fill="var(--mute)" font-family="var(--font-ui)">✕  Throws away failed lab &amp; field runs</text>
-  <text x="36" y="186" font-size="12" fill="var(--mute)" font-family="var(--font-ui)">✕  No file hash, no disproof test</text>
+  <text x="36" y="186" font-size="12" fill="var(--mute)" font-family="var(--font-ui)">✕  No clear test or proof of real gains</text>
   <rect x="334" y="20" width="286" height="210" rx="8" fill="var(--rust)" fill-opacity="0.09" stroke="var(--rust)" stroke-width="1.6"/>
-  <text x="350" y="46" font-size="11" font-weight="700" fill="var(--rust)" font-family="var(--font-ui)">DIRECT FIX · CHECKED &amp; SAFE</text>
+  <text x="350" y="46" font-size="11" font-weight="700" fill="var(--rust)" font-family="var(--font-mono)">DIRECT FIX · CHECKED &amp; SAFE</text>
   <line x1="350" y1="56" x2="604" y2="56" stroke="var(--line)"/>
-  <text x="350" y="84" font-size="12" font-weight="700" fill="var(--ink)" font-family="var(--font-ui)">✓  Matches fix to the exact hard limit</text>
+  <text x="350" y="84" font-size="12" font-weight="700" fill="var(--ink)" font-family="var(--font-ui)">✓  Matches fix to the exact bottleneck</text>
   <text x="350" y="118" font-size="12" font-weight="700" fill="var(--ink)" font-family="var(--font-ui)">✓  Uses pass-fail tests &amp; hard tool locks</text>
   <text x="350" y="152" font-size="12" font-weight="700" fill="var(--ink)" font-family="var(--font-ui)">✓  Logs both passes and failures</text>
-  <text x="350" y="186" font-size="12" font-weight="700" fill="var(--ink)" font-family="var(--font-ui)">✓  Source-pinned &amp; human reviewed</text>
+  <text x="350" y="186" font-size="12" font-weight="700" fill="var(--ink)" font-family="var(--font-ui)">✓  Backed by public data &amp; human checks</text>
 </svg>"""
-    return figure(svg, n, "Why direct physical and logical fixes outlast blind model scaling", "Illustrative")
+    return figure(svg, n, "Why direct fixes outlast blind model scaling", "Illustrative")
 
 
 _PILLAR_TO_SCENE = {
@@ -494,7 +494,7 @@ def next_step(deck: dict[str, Any], prefix: str) -> tuple[str, str]:
                 f"Read the full write-up, {deck.get('whitepaper_code', '')}")
     if deck.get("code") == "DECK-00":
         return (f"{prefix}decks.html#tracks", "Pick one of the five track talks")
-    return (f"{prefix}workbench.html", "Open the Review Workbench and check a claim")
+    return (f"{prefix}workbench.html", "Explore interactive checks")
 
 
 def build_presenter(deck: dict[str, Any], limit_counts: dict[str, int], labs: list[dict[str, Any]]) -> str:

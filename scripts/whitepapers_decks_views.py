@@ -114,9 +114,9 @@ def build_whitepaper_detail(
     hero = f"""<p class="eyebrow">Whitepaper · {esc(wp['fundamental_limit'].replace('_', ' ').title())}</p>
 <h1>{esc(wp['title'])}</h1>
 <p class="lede">{esc(wp['subtitle'])}</p>
-<div style="display:flex;flex-wrap:wrap;gap:0.6rem;margin-top:0.8rem;font-family:-apple-system,BlinkMacSystemFont,Segoe UI,sans-serif;">
-  <a class="pill" style="background:#9e4222;color:#fffdf9;border-color:#c97c5e;font-weight:700;" href="../pdf/whitepapers/{esc(wp['slug'])}.pdf" target="_blank" rel="noopener">Download PDF</a>
-  <button class="pill" style="background:transparent;color:#261b15;border:1px solid #c9b8a3;cursor:pointer;" onclick="window.print()">Print Page</button>
+<div style="display:flex;flex-wrap:wrap;gap:0.6rem;margin-top:0.8rem;font-family:var(--font-ui,Inter,system-ui,sans-serif);">
+  <a class="pill" style="background:#9b4019;color:#fbf8f2;border-color:#9b4019;font-weight:700;" href="../pdf/whitepapers/{esc(wp['slug'])}.pdf" target="_blank" rel="noopener">Download PDF</a>
+  <button class="pill" style="background:#fbf8f2;color:#211a16;border:1px solid #dccfba;cursor:pointer;" onclick="window.print()">Print Page</button>
   <a class="pill" href="../whitepapers.html">&larr; All Whitepapers</a>
   <a class="pill" href="../decks.html">Slide Decks &rarr;</a>
 </div>"""
