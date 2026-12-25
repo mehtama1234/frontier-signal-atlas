@@ -1,0 +1,446 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Frontier Signal Desk — Sense-to-Silicon Archival Brief</title>
+  <style>
+    :root {
+      --paper: #f4ede1;
+      --paper-light: #fbf8f2;
+      --paper-band: #ece3d3;
+      --hairline: #dccfba;
+      --espresso: #211a16;
+      --muted: #54493f;
+      --terracotta: #9b4019;
+      --ink-deep: #0f0b09;
+      --dark-surface: #1a1411;
+      --dark-ink: #f1e6d6;
+      --dark-muted: #cdbfad;
+      --dark-border: #3b3029;
+      --copper: #cc6a40;
+      --sand-gold: #e3b98f;
+      --font-display: 'Fraunces', Georgia, 'Times New Roman', serif;
+      --font-sans: 'Inter Tight', system-ui, -apple-system, 'Segoe UI', sans-serif;
+      --font-mono: 'JetBrains Mono', ui-monospace, Consolas, monospace;
+    }
+    *, *::before, *::after { box-sizing: border-box; }
+    html, body {
+      margin: 0;
+      padding: 0;
+      background: var(--paper);
+      color: var(--espresso);
+      font-family: var(--font-sans);
+      line-height: 1.6;
+      overflow-x: hidden;
+    }
+    a { color: var(--terracotta); text-decoration: none; }
+    a:hover { text-decoration: underline; }
+    .wrap {
+      width: 100%;
+      max-width: 1120px;
+      margin: 0 auto;
+      padding: 0 20px;
+    }
+    header.topbar {
+      background: var(--ink-deep);
+      color: var(--dark-ink);
+      border-bottom: 1px solid var(--dark-border);
+      padding: 14px 0;
+    }
+    .topbar-inner {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      flex-wrap: wrap;
+    }
+    .brand {
+      font-family: var(--font-mono);
+      font-size: 0.85rem;
+      letter-spacing: 0.06em;
+      text-transform: uppercase;
+      color: var(--sand-gold);
+    }
+    nav.topnav {
+      display: flex;
+      gap: 16px;
+      flex-wrap: wrap;
+      font-family: var(--font-mono);
+      font-size: 0.82rem;
+    }
+    nav.topnav a { color: var(--dark-ink); }
+    nav.topnav a:hover { color: var(--sand-gold); }
+
+    /* Espresso Hero */
+    .hero {
+      background: var(--espresso);
+      color: var(--dark-ink);
+      padding: 56px 0 48px;
+      border-bottom: 2px solid var(--dark-border);
+    }
+    .hero-grid {
+      display: grid;
+      grid-template-columns: minmax(0, 1.1fr) minmax(0, 1fr);
+      gap: 36px;
+      align-items: center;
+    }
+    .eyebrow {
+      display: inline-block;
+      font-family: var(--font-mono);
+      font-size: 0.78rem;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      color: var(--sand-gold);
+      border: 1px solid var(--dark-border);
+      background: var(--dark-surface);
+      padding: 4px 10px;
+      margin-bottom: 16px;
+    }
+    h1 {
+      font-family: var(--font-display);
+      font-size: clamp(2rem, 4vw, 3.1rem);
+      line-height: 1.12;
+      margin: 0 0 16px;
+      color: var(--dark-ink);
+      font-weight: 700;
+    }
+    .hero-lead {
+      font-size: 1.12rem;
+      color: var(--dark-muted);
+      margin: 0 0 24px;
+      max-width: 56ch;
+    }
+    .cta-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 12px;
+    }
+    .btn {
+      display: inline-block;
+      font-family: var(--font-mono);
+      font-size: 0.85rem;
+      padding: 11px 18px;
+      border: 1px solid var(--copper);
+      background: var(--terracotta);
+      color: var(--dark-ink);
+      font-weight: 600;
+    }
+    .btn.secondary {
+      background: var(--dark-surface);
+      border-color: var(--dark-border);
+      color: var(--sand-gold);
+    }
+    .diagram-frame {
+      background: var(--dark-surface);
+      border: 1px solid var(--dark-border);
+      padding: 14px;
+      width: 100%;
+    }
+    .diagram-frame svg {
+      display: block;
+      width: 100%;
+      height: auto;
+    }
+
+    /* KPI Strip */
+    .kpi-strip {
+      background: var(--paper-band);
+      border-bottom: 1px solid var(--hairline);
+      padding: 24px 0;
+    }
+    .kpi-grid {
+      display: grid;
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+      gap: 16px;
+    }
+    .kpi {
+      background: var(--paper-light);
+      border: 1px solid var(--hairline);
+      padding: 16px;
+      min-width: 0;
+    }
+    .kpi-label {
+      font-family: var(--font-mono);
+      font-size: 0.75rem;
+      text-transform: uppercase;
+      color: var(--muted);
+      letter-spacing: 0.05em;
+    }
+    .kpi-value {
+      font-family: var(--font-display);
+      font-size: 1.45rem;
+      line-height: 1.15;
+      font-weight: 700;
+      color: var(--espresso);
+      margin: 6px 0 6px;
+      word-break: break-word;
+    }
+    .kpi-takeaway {
+      font-family: var(--font-sans);
+      font-size: 0.9rem;
+      line-height: 1.45;
+      color: var(--muted);
+      margin: 0 0 8px;
+    }
+    .kpi-tag {
+      font-family: var(--font-mono);
+      font-size: 0.72rem;
+      color: var(--terracotta);
+    }
+
+    /* Sections */
+    section.band {
+      padding: 48px 0;
+      border-bottom: 1px solid var(--hairline);
+    }
+    section.band.alt { background: var(--paper-band); }
+    .section-head {
+      margin-bottom: 24px;
+      max-width: 68ch;
+    }
+    .section-head h2 {
+      font-family: var(--font-display);
+      font-size: clamp(1.45rem, 2.6vw, 2.05rem);
+      margin: 0 0 8px;
+      color: var(--espresso);
+    }
+    .section-sub {
+      font-size: 1.02rem;
+      color: var(--muted);
+      margin: 0;
+      border-left: 3px solid var(--terracotta);
+      padding-left: 12px;
+    }
+    .two-col {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 20px;
+    }
+    .card-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+      gap: 16px;
+    }
+    .card {
+      background: var(--paper-light);
+      border: 1px solid var(--hairline);
+      padding: 18px;
+      min-width: 0;
+    }
+    .card h3 {
+      font-family: var(--font-mono);
+      font-size: 0.85rem;
+      text-transform: uppercase;
+      color: var(--terracotta);
+      margin: 0 0 8px;
+    }
+    .card p { margin: 0; color: var(--espresso); }
+    ul.limits-list {
+      list-style: none;
+      margin: 0;
+      padding: 0;
+      display: grid;
+      gap: 12px;
+    }
+    ul.limits-list li {
+      display: flex;
+      gap: 12px;
+      align-items: flex-start;
+      background: var(--paper-light);
+      border: 1px solid var(--hairline);
+      padding: 14px 16px;
+    }
+    .dot {
+      width: 9px;
+      height: 9px;
+      margin-top: 8px;
+      background: var(--terracotta);
+      flex: 0 0 auto;
+    }
+    .airlock-banner {
+      margin-top: 20px;
+      background: var(--espresso);
+      color: var(--dark-ink);
+      border: 1px solid var(--dark-border);
+      padding: 18px 20px;
+      font-family: var(--font-mono);
+      font-size: 0.84rem;
+    }
+    .airlock-banner strong { color: var(--sand-gold); }
+    footer {
+      background: var(--ink-deep);
+      color: var(--dark-muted);
+      padding: 28px 0;
+      font-family: var(--font-mono);
+      font-size: 0.8rem;
+    }
+    .footer-inner {
+      display: flex;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 12px;
+    }
+    @media (max-width: 860px) {
+      .hero-grid, .two-col { grid-template-columns: minmax(0, 1fr); }
+      .kpi-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+    }
+    @media (max-width: 480px) {
+      .wrap { padding: 0 14px; }
+      .kpi-grid { grid-template-columns: minmax(0, 1fr); }
+      .hero { padding: 36px 0 32px; }
+    }
+  </style>
+</head>
+<body>
+  <header class="topbar">
+    <div class="wrap topbar-inner">
+      <div class="brand">SENSE-TO-SILICON · FRONTIER-SIGNAL-ATLAS</div>
+      <nav class="topnav" aria-label="Primary">
+        <a href="deck.html">Pitch Deck (6 Slides)</a>
+        <a href="whitepaper.html">Technical Whitepaper</a>
+        <a href="brief.md">Markdown SSOT</a>
+      </nav>
+    </div>
+  </header>
+
+  <main>
+    <section class="hero">
+      <div class="wrap hero-grid">
+        <div>
+          <span class="eyebrow">Frontier Signal Desk · Evidence &amp; Trend Decision Engine</span>
+          <h1 style="font-size:clamp(1.85rem,3.1vw,2.65rem);line-height:1.12;">Most tech trend reports lag the real shift by a year because they count press releases instead of hardware and research bottlenecks.</h1>
+          <p class="hero-lead">Separate lab claims from production reality by tying 94 frontier trends, 114 live evidence signals, and 23 bet memos back to six basic physical limits.</p>
+          <div class="cta-row">
+            <a class="btn" href="deck.html">Open 6-Slide Deck</a>
+            <a class="btn secondary" href="whitepaper.html">Read Whitepaper</a>
+          </div>
+        </div>
+        <div class="diagram-frame">
+          <svg viewBox="0 0 560 300" width="560" height="300" role="img" aria-label="2.5D Sense-to-Silicon architectural illustration (atlas) for Frontier Signal Desk" xmlns="http://www.w3.org/2000/svg">
+  <defs>
+    <pattern id="s2s-hatch-dark" width="7" height="7" patternUnits="userSpaceOnUse" patternTransform="rotate(45)">
+      <line x1="0" y1="0" x2="0" y2="7" stroke="#f1e6d6" stroke-width="1.2" stroke-opacity="0.28"/>
+    </pattern>
+  </defs>
+  <!-- Isometric Stacked Knowledge & Signal Index Plates with One Rust Active Lens -->
+  <polygon points="280,118 446,200 280,282 114,200" fill="url(#s2s-hatch-dark)" stroke="#3b3029" stroke-width="1"/>
+  <!-- Bottom plate -->
+  <polygon points="280,140 426,210 280,280 134,210" fill="#3b3029" stroke="#f1e6d6" stroke-width="1.6"/>
+  <!-- Middle plate -->
+  <polygon points="280,104 426,174 280,244 134,174" fill="#1a1411" stroke="#f1e6d6" stroke-width="1.6"/>
+  <!-- Top plate -->
+  <polygon points="280,68 426,138 280,208 134,138" fill="#1a1411" stroke="#f1e6d6" stroke-width="1.8"/>
+  <line x1="208" y1="104" x2="352" y2="174" stroke="#3b3029" stroke-width="1.2"/>
+  <line x1="352" y1="104" x2="208" y2="174" stroke="#3b3029" stroke-width="1.2"/>
+  <!-- Single Rust Evidence Prism -->
+  <polygon points="280,96 332,122 280,148 228,122" fill="#cc6a40" stroke="#f1e6d6" stroke-width="1.6"/>
+  <polygon points="228,122 280,148 280,164 228,138" fill="#9b4019" stroke="#f1e6d6" stroke-width="1.5"/>
+  <polygon points="332,122 280,148 280,164 332,138" fill="#211a16" stroke="#f1e6d6" stroke-width="1.5"/>
+</svg>
+        </div>
+      </div>
+    </section>
+
+    <section class="kpi-strip" aria-label="Core domain insights">
+      <div class="wrap kpi-grid">
+        <div class="kpi">
+          <div class="kpi-label">THE SIGNAL GAP</div>
+          <div class="kpi-value">Papers lead press</div>
+          <p class="kpi-takeaway">Breakthroughs show up in benchmark tables and memory-wall papers 12 to 18 months before mainstream news.</p>
+          <div class="kpi-tag">Illustrative</div>
+        </div><div class="kpi">
+          <div class="kpi-label">CONSTRAINT FIRST</div>
+          <div class="kpi-value">Physics picks winners</div>
+          <p class="kpi-takeaway">Power limits, wire speed, and cooling ceilings filter out hype faster than market commentary ever can.</p>
+          <div class="kpi-tag">Illustrative</div>
+        </div><div class="kpi">
+          <div class="kpi-label">CROSS-DOMAIN MAP</div>
+          <div class="kpi-value">One connected view</div>
+          <p class="kpi-takeaway">Reading chips, compilers, and models side by side reveals which software tricks unlock which hardware.</p>
+          <div class="kpi-tag">Illustrative</div>
+        </div><div class="kpi">
+          <div class="kpi-label">EVIDENCE LABELS</div>
+          <div class="kpi-value">Estimates stay labeled</div>
+          <p class="kpi-takeaway">Every forecast separates measured public benchmarks from planning estimates so assumptions stay visible.</p>
+          <div class="kpi-tag">Illustrative</div>
+        </div>
+      </div>
+    </section>
+
+    <section class="band">
+      <div class="wrap">
+        <div class="section-head">
+          <h2>Why surface news hides the real physical constraints driving AI and silicon breakthroughs.</h2>
+          <p class="section-sub">&gt; &gt; Most trend reports blend lab hype with field reality; pinning every claim to a checked source file, a falsification test, and human review keeps engineering bets honest.</p>
+        </div>
+        <div class="two-col">
+          <article class="card">
+            <h3>The Real Bottleneck</h3>
+            <p>Unbounded complexity without explicit checks.</p>
+          </article>
+          <article class="card">
+            <h3>How the Design Solves It</h3>
+            <p>Explicit plain-word architecture and verification.</p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section class="band alt">
+      <div class="wrap">
+        <div class="section-head">
+          <h2>How linking papers, hardware limits, and deployment signals surfaces real shifts months early.</h2>
+          <p class="section-sub">Specific design choices that solve the bottleneck without hidden trade-offs.</p>
+        </div>
+        <div class="card-grid">
+        <article class="card"><div style="display:flex;align-items:center;gap:12px;margin-bottom:10px;"><svg width="42" height="42" viewBox="0 0 48 48" aria-hidden="true" style="flex:none;display:block;"><rect x="2" y="2" width="44" height="44" rx="7" fill="#fbf8f2" stroke="#dccfba" stroke-width="1.2"/><rect x="12" y="12" width="24" height="24" rx="3" fill="#ece3d3" stroke="#211a16" stroke-width="2"/><rect x="17" y="17" width="14" height="14" rx="1.5" fill="#9b4019" stroke="#211a16" stroke-width="1.5"/><rect x="19" y="19" width="4" height="4" fill="#fbf8f2"/><line x1="18" y1="8" x2="18" y2="12" stroke="#211a16" stroke-width="2"/><line x1="30" y1="8" x2="30" y2="12" stroke="#211a16" stroke-width="2"/><line x1="18" y1="36" x2="18" y2="40" stroke="#211a16" stroke-width="2"/><line x1="30" y1="36" x2="30" y2="40" stroke="#211a16" stroke-width="2"/></svg><h3 style="margin:0;">Strength 01</h3></div><p>Three-lens separation across 20 themes and 94 validated trend briefs keeps academic theorems, lab recipes, and production failures distinct instead of mixing hype with reality.</p></article>
+        <article class="card"><div style="display:flex;align-items:center;gap:12px;margin-bottom:10px;"><svg width="42" height="42" viewBox="0 0 48 48" aria-hidden="true" style="flex:none;display:block;"><rect x="2" y="2" width="44" height="44" rx="7" fill="#fbf8f2" stroke="#dccfba" stroke-width="1.2"/><path d="M24 9 L36 14 V25 C36 32 30 37 24 39 C18 37 12 32 12 25 V14 Z" fill="#ece3d3" stroke="#211a16" stroke-width="2" stroke-linejoin="round"/><path d="M18 24 L22 28 L31 19" fill="none" stroke="#9b4019" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg><h3 style="margin:0;">Strength 02</h3></div><p>Every counted trend brief pins a checked source file fingerprint, a five-step plain-word explanation down to six basic limits, and an observable disproof test backed by 114 append-only evidence signals.</p></article>
+        <article class="card"><div style="display:flex;align-items:center;gap:12px;margin-bottom:10px;"><svg width="42" height="42" viewBox="0 0 48 48" aria-hidden="true" style="flex:none;display:block;"><rect x="2" y="2" width="44" height="44" rx="7" fill="#fbf8f2" stroke="#dccfba" stroke-width="1.2"/><rect x="9" y="11" width="30" height="8" rx="1.5" fill="#ece3d3" stroke="#211a16" stroke-width="2"/><rect x="9" y="22" width="22" height="7" rx="1.5" fill="#e3b98f" stroke="#211a16" stroke-width="2"/><rect x="9" y="32" width="12" height="6" rx="1.5" fill="#9b4019" stroke="#211a16" stroke-width="2"/></svg><h3 style="margin:0;">Strength 03</h3></div><p>20 interactive browser labs that need no graphics card, a recall-first human review workbench, and 23 bet memos with two-week prototypes and explicit kill rules run offline on a standard laptop.</p></article>
+        <article class="card"><div style="display:flex;align-items:center;gap:12px;margin-bottom:10px;"><svg width="42" height="42" viewBox="0 0 48 48" aria-hidden="true" style="flex:none;display:block;"><rect x="2" y="2" width="44" height="44" rx="7" fill="#fbf8f2" stroke="#dccfba" stroke-width="1.2"/><path d="M10 32 A14 14 0 0 1 38 32" fill="none" stroke="#211a16" stroke-width="2" stroke-linecap="round"/><line x1="24" y1="32" x2="33" y2="21" stroke="#9b4019" stroke-width="2.2" stroke-linecap="round"/><circle cx="24" cy="32" r="3" fill="#211a16"/></svg><h3 style="margin:0;">Strength 04</h3></div><p>Automated Python checks validate trends, signals, review ledgers, and bet memos, while proposal publishing verifies file fingerprints in an isolated copy of the repository before opening a pull request.</p></article>
+        </div>
+      </div>
+    </section>
+
+    <section class="band">
+      <div class="wrap">
+        <div class="section-head">
+          <h2>Open Engineering Limits</h2>
+          <p class="section-sub">What remains unverified until real silicon bench telemetry is captured.</p>
+        </div>
+        <ul class="limits-list">
+        <li><span class="dot" aria-hidden="true"></span><span>All memory, power, and response-time figures above are pre-lab planning estimates and have not been measured on a physical hardware bench yet.</span></li>
+        <li><span class="dot" aria-hidden="true"></span><span>The latest local course-graph harvest covers 67 packets across 6 checked-out sibling course repositories, compared with 709 packets across 31 repositories in an earlier harvest.</span></li>
+        <li><span class="dot" aria-hidden="true"></span><span>Three draft trend notes in analysis/trends sit outside the taxonomy and are skipped by the trend gate; two of the three would fail validation today.</span></li>
+        <li><span class="dot" aria-hidden="true"></span><span>Draft trend packets stay blocked from public claims until a human reviewer completes Meaning Review and records an Accept, Revise, or Reject decision.</span></li>
+        </ul>
+        <div class="airlock-banner" role="note">
+          <strong>HONEST PRE-LAB BOUNDARY:</strong> This architecture has not run on real hardware yet.
+          Status: <code>physical_lab_airlock = "notrun"</code> · <code>eligible_for_measured = False</code>.
+        </div>
+      </div>
+    </section>
+
+    <section class="band alt">
+      <div class="wrap">
+        <div class="section-head">
+          <h2>90-Day Hardware &amp; Software Plan</h2>
+          <p class="section-sub">Three 30-day engineering gates from analytical planning to bench readiness.</p>
+        </div>
+        <div class="card-grid">
+          <article class="card"><h3>Days 1–30</h3><p>Validate engineering milestones with plain-word evidence.</p></article>
+          <article class="card"><h3>Days 31–60</h3><p>Validate engineering milestones with plain-word evidence.</p></article>
+          <article class="card"><h3>Days 61–90</h3><p>Validate engineering milestones with plain-word evidence.</p></article>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <div class="wrap footer-inner">
+      <span>Frontier Signal Desk · Sense-to-Silicon Warm Archival Pack</span>
+      <span>physical_lab_airlock = "notrun" · eligible_for_measured = False</span>
+    </div>
+  </footer>
+</body>
+</html>
