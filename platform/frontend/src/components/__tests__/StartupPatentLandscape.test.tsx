@@ -94,6 +94,9 @@ const MOCK_PLATES: Record<string, string> = {
   unit_economics_waterfall:
     '<svg data-plate="unit_economics_waterfall"><text>Unit Economics SVG</text></svg>',
   horizon_roadmap: '<svg data-plate="horizon_roadmap"><text>Horizon Roadmap SVG</text></svg>',
+  diagram_build_vs_buy_moat:
+    '<svg data-plate="diagram_build_vs_buy_moat"><text>Build vs Buy SVG</text></svg>',
+  six_limits_radar: '<svg data-plate="six_limits_radar"><text>Six Hard Walls SVG</text></svg>',
 };
 
 describe("StartupPatentLandscape", () => {
@@ -141,21 +144,29 @@ describe("StartupPatentLandscape", () => {
     expect(screen.queryByText("Direct-to-Chip Cold Plate Vendors")).toBeNull();
   });
 
-  it("switches Visual Intelligence Gallery SVG tabs and opens Expand Plate lightbox", () => {
+  it("switches all 6 Visual Intelligence Gallery SVG tabs and opens Expand Plate lightbox", () => {
     render(<StartupPatentLandscape data={MOCK_DATA} visualPlates={MOCK_PLATES} />);
 
     expect(screen.getByTestId("gallery-plate-whitespace_matrix")).toBeTruthy();
     expect(screen.getByText("White-Space Matrix SVG")).toBeTruthy();
 
-    fireEvent.click(screen.getByRole("tab", { name: "Patent & CPC Heatmap" }));
+    fireEvent.click(screen.getByRole("tab", { name: "Patent Density & Open Room" }));
     expect(screen.getByTestId("gallery-plate-patent_heatmap")).toBeTruthy();
     expect(screen.getByText("Patent Heatmap SVG")).toBeTruthy();
 
-    fireEvent.click(screen.getByRole("tab", { name: "Unit Economics Waterfall" }));
+    fireEvent.click(screen.getByRole("tab", { name: "Plain-Math Cost Drops" }));
     expect(screen.getByTestId("gallery-plate-unit_economics_waterfall")).toBeTruthy();
 
-    fireEvent.click(screen.getByRole("tab", { name: "3–5 Year Horizon Roadmap" }));
+    fireEvent.click(screen.getByRole("tab", { name: "2026–2031 Milestones" }));
     expect(screen.getByTestId("gallery-plate-horizon_roadmap")).toBeTruthy();
+
+    fireEvent.click(screen.getByRole("tab", { name: "Build vs. Buy Value Stack" }));
+    expect(screen.getByTestId("gallery-plate-diagram_build_vs_buy_moat")).toBeTruthy();
+    expect(screen.getByText("Build vs Buy SVG")).toBeTruthy();
+
+    fireEvent.click(screen.getByRole("tab", { name: "Six Hard Walls" }));
+    expect(screen.getByTestId("gallery-plate-six_limits_radar")).toBeTruthy();
+    expect(screen.getByText("Six Hard Walls SVG")).toBeTruthy();
 
     fireEvent.click(screen.getByRole("button", { name: /Expand Plate/i }));
     expect(screen.getByRole("dialog")).toBeTruthy();
@@ -196,6 +207,30 @@ describe("Stage visualPlates integration", () => {
         body: "Plain language overview.",
         subsections: [],
         hasHorizon: false,
+        hasCommercial: false,
+      },
+      {
+        id: "sec-2",
+        heading: "2. Deep Analysis",
+        body: "Mechanism breakdown.",
+        subsections: [],
+        hasHorizon: false,
+        hasCommercial: false,
+      },
+      {
+        id: "sec-3",
+        heading: "3. Evidence & Unit Economics",
+        body: "Measured lab numbers.",
+        subsections: [],
+        hasHorizon: false,
+        hasCommercial: false,
+      },
+      {
+        id: "sec-4",
+        heading: "4. Next 3–5 Years & Commercial Opportunities",
+        body: "Deployment roadmap.",
+        subsections: [],
+        hasHorizon: true,
         hasCommercial: true,
       },
     ],
@@ -225,19 +260,38 @@ describe("Stage visualPlates integration", () => {
     expect(screen.getByRole("dialog")).toBeTruthy();
   });
 
-  it("renders handcrafted SVG plate in StageWhitepaperReader and falls back cleanly when absent", () => {
+  it("renders handcrafted SVG plate and multiple inline sectionPlates in StageWhitepaperReader", () => {
     const { rerender } = render(
       <StageWhitepaperReader
-        editions={[{ ...sampleEdition, kind: "whitepaper" }]}
+        editions={[
+          {
+            ...sampleEdition,
+            kind: "whitepaper",
+            sectionPlates: [
+              "whitespace_matrix",
+              "unit_economics_waterfall",
+              "horizon_roadmap",
+            ],
+          },
+        ]}
         visualPlates={MOCK_PLATES}
       />
     );
     expect(screen.getByTestId("whitepaper-visual-plate")).toBeTruthy();
     expect(screen.getByText("White-Space Matrix SVG")).toBeTruthy();
+    expect(screen.getByTestId("whitepaper-inline-plate-unit_economics_waterfall")).toBeTruthy();
+    expect(screen.getByTestId("whitepaper-inline-plate-horizon_roadmap")).toBeTruthy();
 
     rerender(
       <StageWhitepaperReader
-        editions={[{ ...sampleEdition, kind: "whitepaper", visualPlateId: undefined }]}
+        editions={[
+          {
+            ...sampleEdition,
+            kind: "whitepaper",
+            visualPlateId: undefined,
+            sectionPlates: undefined,
+          },
+        ]}
         visualPlates={MOCK_PLATES}
       />
     );

@@ -32,6 +32,7 @@ export interface StageEdition {
   topicNumber: string | null;
   primaryLimit: string;
   visualPlateId?: string;
+  sectionPlates?: string[];
   reviewStatus: string;
   claimsAllowed: boolean;
   sections: StageSection[];

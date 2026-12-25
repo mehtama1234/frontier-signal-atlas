@@ -1,8 +1,10 @@
 """Unit tests for scripts/stage_visuals.py and scripts/export_stage_distribution.py.
 
-Verifies all 12 handcrafted SVG visual plates & icons, structured JSON schema
-with top-level visualPlates + per-slide visualPlateId, zero-CDN standalone HTML
-decks & whitepapers with embedded SVGs, and valid 16:9 OOXML .pptx integrity.
+Verifies all 18 handcrafted Coffee/Cream/Espresso + Occasional Rust SVG visual
+plates & distinct editorial icons, zero off-palette colors, structured JSON schema
+with top-level visualPlates + per-slide visualPlateId + whitepaper sectionPlates,
+zero-CDN standalone HTML decks & whitepapers with multiple embedded SVGs, and
+valid 16:9 OOXML .pptx integrity.
 """
 from __future__ import annotations
 
@@ -30,7 +32,34 @@ EXPECTED_PLATE_IDS = (
     "iso_software_factory",
     "iso_world_robotics",
     "iso_silicon_roofline",
+    "graph_test_time_voting",
+    "graph_overtraining_budget",
+    "graph_delay_rerun_trap",
+    "diagram_verifier_proxy_gap",
+    "diagram_data_collapse_loop",
+    "diagram_build_vs_buy_moat",
 )
+
+FORBIDDEN_HEX_CODES = (
+    "#0B1020",
+    "#111827",
+    "#1E293B",
+    "#0EA5E9",
+    "#38BDF8",
+    "#10B981",
+    "#34D399",
+    "#F59E0B",
+    "#FCD34D",
+    "#F43F5E",
+    "#FB7185",
+    "#0F172A",
+)
+
+
+def _assert_no_forbidden_colors(text: str, context: str) -> None:
+    upper = text.upper()
+    for code in FORBIDDEN_HEX_CODES:
+        assert code not in upper, f"Forbidden off-palette color {code} found in {context}"
 
 
 def _load_module(name: str, path: Path):
@@ -42,24 +71,30 @@ def _load_module(name: str, path: Path):
     return mod
 
 
-def test_stage_visuals_all_12_plates_and_icons() -> None:
+def test_stage_visuals_all_18_plates_and_icons() -> None:
     sv = _load_module("stage_visuals", VISUALS_PATH)
     assert tuple(sv.PLATE_IDS) == EXPECTED_PLATE_IDS
+    assert len(sv.PLATE_IDS) == 18
 
     seen_svgs: set[str] = set()
+    seen_icons: set[str] = set()
     for pid in EXPECTED_PLATE_IDS:
         svg = sv.get_plate_svg(pid)
         assert svg and svg.startswith("<svg") and svg.endswith("</svg>")
         root = ET.fromstring(svg)
         assert root.attrib.get("viewBox") == "0 0 640 420", f"{pid} bad viewBox"
+        _assert_no_forbidden_colors(svg, f"plate:{pid}")
         seen_svgs.add(svg)
 
         icon = sv.get_vertical_icon_svg(pid)
         assert icon and icon.startswith("<svg") and icon.endswith("</svg>")
         iroot = ET.fromstring(icon)
         assert iroot.attrib.get("viewBox") == "0 0 28 28", f"{pid} bad icon viewBox"
+        _assert_no_forbidden_colors(icon, f"icon:{pid}")
+        seen_icons.add(icon)
 
-    assert len(seen_svgs) == 12, "All 12 visual plates must be distinct"
+    assert len(seen_svgs) == 18, "All 18 visual plates must be distinct"
+    assert len(seen_icons) == 18, "All 18 editorial icons must be distinct"
 
     # Explicit *Visual Plate: <id>* tag always wins over heuristics
     assert (
@@ -71,11 +106,26 @@ def test_stage_visuals_all_12_plates_and_icons() -> None:
         )
         == "iso_energy_800vdc"
     )
-    # Heuristic matching checks
+    # Heuristic matching checks (existing + 6 new plain-math graphs/diagrams)
     assert sv.infer_plate_id("Patent Density & CPC Map", "H05K 7/20 thicket", "04-investor", "") == "patent_heatmap"
     assert sv.infer_plate_id("Unit Economics Waterfall", "$22.88 to $2.36 savings", "topic-12", "") == "unit_economics_waterfall"
     assert sv.infer_plate_id("3-5 Year Frontier Horizon", "2026 to 2031 roadmap", "01-big", "") == "horizon_roadmap"
     assert sv.infer_plate_id("HBM Memory Wall", "SRAM tiles vs HBM roofline", "03-silicon", "") == "iso_silicon_roofline"
+    assert sv.infer_plate_id("Test-Time Voting Curve", "1 try 43% to 8 tries 57%", "topic-01", "") == "graph_test_time_voting"
+    assert sv.infer_plate_id("Overtraining Cost Crossover", "70B short vs 7B trained 10x longer", "topic-02", "") == "graph_overtraining_budget"
+    assert sv.infer_plate_id("14-Hour Slow Feedback Trap", "7 two-hour slots early switch", "topic-06", "") == "graph_delay_rerun_trap"
+    assert sv.infer_plate_id("Verifier Proxy Gap", "5-paragraph wrong answer vs 1-paragraph right", "topic-05", "") == "diagram_verifier_proxy_gap"
+    assert sv.infer_plate_id("Data Collapse Self-Copy Loop", "10-round rare cases vanishing", "topic-15", "") == "diagram_data_collapse_loop"
+    assert sv.infer_plate_id("Build vs. Buy Value Stack", "Thin chat wrapper vs commodity", "04-investor", "") == "diagram_build_vs_buy_moat"
+
+    # Whitepaper complementary plates helper returns 3-4 distinct valid plate IDs
+    wp_plates = sv.get_whitepaper_plates(
+        "whitepaper-01-test-time-search",
+        "Test-time voting lifts 43% to 57%. Cost savings and commercial moat.",
+    )
+    assert 3 <= len(wp_plates) <= 4
+    assert len(set(wp_plates)) == len(wp_plates)
+    assert all(p in EXPECTED_PLATE_IDS for p in wp_plates)
 
 
 def test_export_stage_distribution_schema_html_and_pptx(tmp_path: Path) -> None:
@@ -96,7 +146,7 @@ def test_export_stage_distribution_schema_html_and_pptx(tmp_path: Path) -> None:
     assert loaded["counts"]["total"] >= 43
     assert loaded["counts"]["keynotes"] >= 22
     assert loaded["counts"]["whitepapers"] >= 21
-    assert loaded["counts"]["visualPlates"] == 12
+    assert loaded["counts"]["visualPlates"] == 18
     assert len(loaded["editions"]) == loaded["counts"]["total"]
 
     # Verify top-level visualPlates dictionary in stage-editions.json
@@ -105,6 +155,7 @@ def test_export_stage_distribution_schema_html_and_pptx(tmp_path: Path) -> None:
     for pid, svg in visual_plates.items():
         assert svg.startswith("<svg")
         ET.fromstring(svg)
+        _assert_no_forbidden_colors(svg, f"stage-editions.visualPlates[{pid}]")
 
     manifest_public = json.loads((out_public / "manifest.json").read_text(encoding="utf-8"))
     manifest_site = json.loads((out_site / "manifest.json").read_text(encoding="utf-8"))
@@ -118,6 +169,7 @@ def test_export_stage_distribution_schema_html_and_pptx(tmp_path: Path) -> None:
         "subtitle",
         "topicNumber",
         "visualPlateId",
+        "sectionPlates",
         "reviewStatus",
         "claimsAllowed",
         "sections",
@@ -160,10 +212,11 @@ def test_export_stage_distribution_schema_html_and_pptx(tmp_path: Path) -> None:
             assert "<svg" in deck_html
             assert 'class="plate-viewport"' in deck_html
             assert 'class="stage-grid"' in deck_html
+            _assert_no_forbidden_colors(deck_html, f"deck:{ed['slug']}")
             for forbidden_cdn in ("https://cdn.", "unpkg.com", "jsdelivr.net", "fonts.googleapis.com"):
                 assert forbidden_cdn not in deck_html
 
-            # Check editable OOXML .pptx integrity + 2-column visual summary card
+            # Check editable OOXML .pptx integrity + Coffee/Cream/Espresso palette
             pptx_path = out_public / "pptx" / f"{ed['slug']}.pptx"
             assert pptx_path.exists()
             assert zipfile.is_zipfile(pptx_path)
@@ -177,18 +230,25 @@ def test_export_stage_distribution_schema_html_and_pptx(tmp_path: Path) -> None:
                 pres_xml = zf.read("ppt/presentation.xml").decode("utf-8")
                 assert 'cx="12192000"' in pres_xml
                 assert 'cy="6858000"' in pres_xml
+                slide1_xml = zf.read("ppt/slides/slide1.xml").decode("utf-8")
+                assert 'val="3A2E26"' in slide1_xml
                 slide2_xml = zf.read("ppt/slides/slide2.xml").decode("utf-8")
                 assert "VisualCardBg" in slide2_xml
                 assert "VISUAL PLATE" in slide2_xml
+                assert 'val="FBF8F2"' in slide2_xml
+                assert 'val="EFE6D7"' in slide2_xml
+                assert 'val="9B4019"' in slide2_xml
                 for name in names:
                     if name.endswith(".xml") or name.endswith(".rels"):
                         ET.fromstring(zf.read(name))
         else:
             assert len(ed["sections"]) >= 3
+            assert 3 <= len(ed["sectionPlates"]) <= 4
+            assert all(pid in visual_plates for pid in ed["sectionPlates"])
             for sec in ed["sections"]:
                 assert {"id", "heading", "body", "subsections", "hasHorizon", "hasCommercial"}.issubset(sec.keys())
 
-            # Check standalone HTML whitepaper with embedded SVG plates
+            # Check standalone HTML whitepaper with multiple embedded SVG plates
             wp_html_path = out_public / "whitepapers" / f"{ed['slug']}.html"
             assert wp_html_path.exists()
             wp_html = wp_html_path.read_text(encoding="utf-8")
@@ -196,7 +256,8 @@ def test_export_stage_distribution_schema_html_and_pptx(tmp_path: Path) -> None:
             assert "@media print" in wp_html
             assert "claims_allowed: false" in wp_html
             assert "<svg" in wp_html
-            assert 'class="wp-plate-figure"' in wp_html
+            assert wp_html.count('class="wp-plate-figure"') >= 3
+            _assert_no_forbidden_colors(wp_html, f"whitepaper:{ed['slug']}")
             for forbidden_cdn in ("https://cdn.", "unpkg.com", "jsdelivr.net", "fonts.googleapis.com"):
                 assert forbidden_cdn not in wp_html
 
