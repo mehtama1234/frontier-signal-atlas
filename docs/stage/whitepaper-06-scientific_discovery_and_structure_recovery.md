@@ -1,14 +1,9 @@
 # Scientific Discovery, Equations & Structure Recovery
-## A Zero-Background, First-Principles Executive Whitepaper (Stage Edition)
-
-> **Review Gate:** `claims_allowed: false` | `review_status: draft_awaiting_meaning_review`
-> **Audience:** Decision-makers, scientists, and engineers with zero prior background in physics or machine learning.
-> **Writing Standard:** Direct everyday words, concrete numbers, short sentences, zero analogies, zero buzzwords, zero unverified claims.
-> **Pinned Sources:** `frontier-landscape.json` (Topic 6, 3 subtopics), `eigensteve-concepts-research`, `gravity-light-course-concepts-research`, `topology-geometry-course-concepts-research`.
+## Finding exact equations, coordinate-free physics, and unbreakable counts in raw data
 
 ---
 
-## 1. Start From Zero
+## 1. How It Works
 
 Most modern AI programs predict the next measurement by multiplying inputs through millions of stored numbers. Those numbers can forecast a reading inside familiar ranges. However, no human can read millions of weights to see the physical law behind the data.
 
@@ -18,7 +13,7 @@ Every method in this topic replaces blind curve fitting with explicit arithmetic
 
 ---
 
-## 2. Deep First-Principles Analysis
+## 2. What Works Today and Where It Breaks
 
 ### 2.1 Sparse Symbolic & Equation Discovery from Noisy Measurements
 
@@ -88,7 +83,7 @@ Every method in this topic replaces blind curve fitting with explicit arithmetic
 
 ---
 
-## 5. What This Whitepaper Does Not Show
+## 5. Scope and Limits
 
 1. **No Human-Approved Claims Yet (`claims_allowed: false`):** All 3 subtopics remain in `draft_awaiting_meaning_review` status until an independent human reviewer completes review.
 2. **No Universal Discovery Guarantee:** Sparse regression cannot invent terms outside its menu, and global counts prove defects exist without giving their exact coordinates.

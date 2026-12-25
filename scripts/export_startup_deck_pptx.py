@@ -198,43 +198,43 @@ def build_pptx(pngs: dict[str, Path]) -> Path:
     _add_card(s2, 8.85, 5.55, 3.9, 1.35, "3 · Disproof Test", "Every claim states the exact observable test that would prove it wrong.", accent=True)
 
     # Slide 3
-    s3 = _style_slide(prs, "Cross-Vertical Value Map", "The Big Picture Chart: Where Value Accrues Across 6 Startup Verticals", 3, "Walk from bottom-left (Wrapper Trap) to top-right (2027-2030 Compounders).")
+    s3 = _style_slide(prs, "Cross-Industry Value Map", "Where Value Moves Across Six Real-World Industries", 3, "Walk from bottom-left (Wrapper Trap) to top-right (2027-2030 Compounders).")
     _add_image_fit(s3, pngs["diag_startup_00_moat_vs_wrapper_chart.svg"], 0.55, 1.32, 12.23, 5.65)
 
-    # Slides 4-9: 6 Verticals
+    # Slides 4-9: 6 Verticals with standalone insight-first titles
     vertical_slides = [
-        (4, "Vertical 1 · Energy & Grid", "Energy, Grid & Storage Control", "diag_startup_01_energy_grid.svg",
-         "Problem: Solar/wind swings and AI data center loads trip legacy transformer caps.\nSOTA: Multi-day storage (Form Energy 12 GWh deal) + look-ahead constrained dispatch (0 vs 4 cap violations in local lab).\nPatents (H02J3/32): US9960637B2, US11387654B2, US10536007B2.\nOpen Gap: Sub-second flexible AI load shedding with zero SLA violations."),
-        (5, "Vertical 2 · Physical Sensing & Edge", "Physical Sensing & Edge AI", "diag_startup_02_sensing_edge.svg",
-         "Problem: Shipping 60-fps video to the cloud burns battery and overflows 256 KB edge SRAM.\nSOTA: Event-based sensing (Prophesee, 15.41x less pixel work), patch-sliced SRAM scheduling (512 KB -> 64 KB), and periodic drift recalibration.\nPatents (G06N3/063): BrainChip SNN, Compute-in-Memory, Co-Packaged Optics.\nOpen Gap: Self-calibrating multi-sensor edge fusion under 5 watts."),
-        (6, "Vertical 3 · Nature, Bio & Materials", "Nature, Climate, Bio & Materials", "diag_startup_03_nature_bio_materials.svg",
-         "Problem: Published literature omits failed lab runs, causing open-loop AI models to propose unsynthesizable recipes.\nSOTA: 3D equivariant models + physics pre-screening + closed-loop pass/fail wet labs (4.0x hit lift in local lab; Orbital, Isomorphic, Recursion).\nPatents (G16C20/70): US12135927B2, US20210366580A1, US20210027862A1.\nOpen Gap: Translating lab-gram hits to ton-scale manufacturing and clinical efficacy."),
-        (7, "Vertical 4 · Robotics & World Models", "Industrial Robotics & World Models", "diag_startup_04_robotics_world_models.svg",
-         "Problem: 50-step diffusion is too slow for contact, rigid arms jam (174/200), and 2D video drifts 1.92 m in 30 s.\nSOTA: 4-step flow matching + force-yielding compliance (0/200 jams) + 3D point-scaffold anchors (0.42 m drift).\nPatents (B25J9/16): US12251831B2, US20230364776A1, US20140067121A1.\nOpen Gap: Standardizing tactile/force calibration across brownfield factory tooling."),
-        (8, "Vertical 5 · AI Infra & Memory Fabric", "AI Infrastructure & Memory Fabric", "diag_startup_05_ai_infra_memory.svg",
-         "Problem: AI chips stall waiting on memory wires, inflating serving bills and 30-turn agent costs.\nSOTA: Prefix-sharing KV trees (5x parallel branches), W4A4 quantization, and disaggregated prefill/decode (665 tok/s/GPU).\nPatents (G06F9/50, G06N3/0495): US12602270B1, US12657393B1, US20250238694A1.\nOpen Gap: Portable compiler tiling across heterogeneous accelerator memory hierarchies."),
-        (9, "Vertical 6 · Autonomous Software & Agents", "Autonomous Software & Verifiable Agents", "diag_startup_06_verifiable_agents.svg",
-         "Problem: Prompt-only agents bypass rules (23%), duplicate writes on drops, and flood human code reviewers.\nSOTA: Locked test/property oracles (38 -> 11 min/PR), deterministic tool locks (0% bypass), and idempotent state ledgers.\nPatents (G06F11/36): US9672355B2 + automated sandbox verification clusters.\nOpen Gap: Calibrating causal monitors below 10% benign false-refusal rate."),
+        (4, "Power Grids & Storage", "Power Grids Overload Without Look-Ahead Storage Caps", "diag_startup_01_energy_grid.svg",
+         "Problem: Solar/wind swings and data center loads trip legacy transformer caps.\nBest Method: Multi-day iron-air storage (Form Energy 12 GWh deal) + look-ahead constrained dispatch (0 vs 4 cap violations in local test).\nPatents: US9960637B2, US11387654B2, US10536007B2.\nOpen Problem: Sub-second flexible data-center load shedding without service drops."),
+        (5, "Smart Edge Sensors", "Smart Edge Sensors Cut Energy 15x by Processing Only What Moves", "diag_startup_02_sensing_edge.svg",
+         "Problem: Shipping 60-fps video to the cloud burns battery and overflows tiny on-chip memory.\nBest Method: Event-driven sensing (Prophesee, 15.4x less pixel work), sliced memory tiles (512 KB -> 64 KB), and periodic drift recalibration.\nPatents: BrainChip event-driven chips, Compute-in-Memory, Co-Packaged Optics.\nOpen Problem: Self-calibrating multi-sensor edge fusion under 5 watts."),
+        (6, "Materials & Lab Discovery", "Lab Discovery Stalls Until Models Learn From Failed Experiments", "diag_startup_03_nature_bio_materials.svg",
+         "Problem: Published papers omit failed lab runs, so open-loop models propose recipes that fail in real furnaces.\nBest Method: 3D physics checks + closed-loop pass/fail wet labs (4.0x hit lift in local test; Orbital, Isomorphic, Recursion).\nPatents: US12135927B2, US20210366580A1, US20210027862A1.\nOpen Problem: Scaling lab-gram hits to ton-scale manufacturing and clinical results."),
+        (7, "Physical Robots", "Factory Robots Jam Until Grips Yield and Maps Stay Three-Dimensional", "diag_startup_04_robotics_world_models.svg",
+         "Problem: Slow planning policies stall at contact, rigid arms jam (174/200), and flat 2D video drifts 1.92 m in 30 seconds.\nBest Method: 4-step fast motion flow + force-yielding grips (0/200 jams) + 3D spatial anchors (0.42 m drift).\nPatents: US12251831B2, US20230364776A1, US20140067121A1.\nOpen Problem: Standardizing touch and force calibration across older factory tooling."),
+        (8, "Fast AI Memory Chips", "AI Chips Spend Most of Their Time Waiting on Memory Wires", "diag_startup_05_ai_infra_memory.svg",
+         "Problem: Modern chips stall waiting on memory wires, inflating live serving bills and multi-step agent costs.\nBest Method: Shared conversation memory trees (5x parallel branches), compact 4-bit weights, and split reading/writing.\nPatents: US12602270B1, US12657393B1, US20250238694A1.\nOpen Problem: Portable compilers that tune memory layout across different chip makers."),
+        (9, "Checked Software Agents", "Automated Coding Breaks Without Locked Tests and Hard Permission Gates", "diag_startup_06_verifiable_agents.svg",
+         "Problem: Text-only rules get bypassed 23% of the time, retries duplicate writes, and engineers drown in unchecked code updates.\nBest Method: Locked test checks (38 -> 11 min review), hard permission locks (0% bypass), and duplicate-proof state ledgers.\nPatents: US9672355B2 + isolated sandbox test-execution clusters.\nOpen Problem: Cutting false refusals below 10% in automated safety monitors."),
     ]
     for snum, kick, ttl, svg_name, summary in vertical_slides:
         sv = _style_slide(prs, kick, ttl, snum, summary)
-        _add_card(sv, 0.55, 1.38, 5.15, 5.45, "Research SOTA, Patents & White Space", summary, accent=True)
+        _add_card(sv, 0.55, 1.38, 5.15, 5.45, "Real Bottleneck, Patents & Open Problem", summary, accent=True)
         _add_image_fit(sv, pngs[svg_name], 5.88, 1.38, 6.9, 5.45)
 
     # Slide 10: Patent Stack
-    s10 = _style_slide(prs, "Defensibility Synthesis", "Cross-Industry Patent & IP Patterns (What Actually Protects Margin)", 10, "Patent the physical safety boundary, hardware memory layout, or verification gate; keep closed-loop pass+fail data as a trade secret.")
+    s10 = _style_slide(prs, "What Protects Profit", "Real Patents Protect Physical Limits and Proof Gates — Never Chat Prompts", 10, "Patent the physical safety boundary, chip memory layout, or verification gate; keep closed-loop pass+fail data as a trade secret.")
     _add_image_fit(s10, pngs["diag_startup_07_patent_ip_stack.svg"], 0.55, 1.32, 12.23, 5.65)
 
     # Slide 11: 6 Fundamental Limits
-    s11 = _style_slide(prs, "First-Principles Diagnosis", "Why Simple AI Wrappers Fail: The 6 Fundamental Limits", 11, "Measured across all 97 SHA-256 pinned trend analyses in analysis/trends/*.json.")
+    s11 = _style_slide(prs, "Root Cause Diagnosis", "Six Hard Limits That Bigger AI Models Cannot Fix Alone", 11, "Measured across all tracked field trends.")
     _add_image_fit(s11, pngs["diag_startup_08_six_limits_chart.svg"], 0.55, 1.32, 12.23, 5.65)
 
     # Slide 12: 2027-2030 Horizon
-    s12 = _style_slide(prs, "2027–2030 Horizon", "Next 3–5 Years (2027–2030): What Commoditizes vs. What Compounds", 12, "Base model weights converge toward zero margin; closed-loop physical, lab, and verification moats compound.")
+    s12 = _style_slide(prs, "2027–2030 Horizon", "2027–2030: Chat Wrappers Race to Zero While Closed Loops Compound", 12, "Base model weights converge toward zero margin; closed-loop physical, lab, and verification moats compound.")
     _add_image_fit(s12, pngs["diag_startup_09_horizon_2027_2030.svg"], 0.55, 1.32, 12.23, 5.65)
 
-    # Slide 13: UVP Operating Loop
-    s13 = _style_slide(prs, "Our Unique Value Proposition", "Our Unique Value Proposition & Evidence-First Operating Loop", 13, "5-stage closed-loop evidence engine: pinned sources -> 6 limits -> reproducible local benchmarks -> human sign-off -> defensible vertical products.")
+    # Slide 13: Operating Loop
+    s13 = _style_slide(prs, "How We Work", "Testing Every Claim Locally Before Building Protects Capital", 13, "5-stage closed-loop evidence engine: pinned sources -> 6 limits -> reproducible local checks -> human sign-off -> defensible vertical products.")
     _add_image_fit(s13, pngs["diag_startup_10_uvp_operating_loop.svg"], 0.55, 1.32, 12.23, 5.65)
 
     # Slide 14: CTA

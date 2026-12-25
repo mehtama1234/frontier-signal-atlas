@@ -1,14 +1,12 @@
-# DECK-06: Where Lasting Value Forms in Production AI
+# Where Lasting Value Forms in Production AI
 
-> **Why raw text generation is getting cheap, which bottlenecks hold enterprise budgets, and how to separate durable technology from hype.**
+> Why raw text generation is getting cheap, which bottlenecks hold enterprise budgets, and how to separate durable technology from hype.
 >
 > This deck explains what Frontier Signal Atlas is and how it could become a business. It is for investors, company buyers and community members. You will see what exists today, what is only planned, and what the deck does not claim.
->
-> **For:** Investors, Enterprise Buyers, Design Partners & Community Leaders · **Length:** about 25 minutes, 12 slides · `review_status: draft_awaiting_meaning_review` · `claims_allowed: false` (no claim is approved until a person finishes the Meaning Review)
 
 ---
-## Slide 1: Frontier Signal Atlas: Checked Research for AI in Production
-*Enterprise & Investor Briefing · about 2.0 minutes*
+## 1. Frontier Signal Atlas: Checked Research for AI in Production
+*Enterprise & Investor Briefing*
 
 **Research and working tests turned into a decision tool.**
 
@@ -20,8 +18,8 @@
 > **Speaker Notes:** Open with the main idea. Many teams spend money on AI changes that do not act on what actually limits their system. The Atlas maps each failure to the physical or logical limit behind it.
 
 ---
-## Slide 2: Why AI Pilots Stall Before Production
-*The problem for buyers · about 2.5 minutes*
+## 2. Why AI Pilots Stall Before Production
+*The problem for buyers*
 
 **A bigger model does not fix memory waits, loose tests or unsafe tool permissions.**
 
@@ -33,8 +31,8 @@
 > **Speaker Notes:** Keep the problem in plain business terms. Companies have plenty of AI demos. What they lack is architecture decisions backed by checked cause and effect.
 
 ---
-## Slide 3: Six Basic Limits Behind Every Modern AI System
-*Our core framework · about 2.5 minutes*
+## 3. Six Basic Limits Behind Every Modern AI System
+*Our core framework*
 
 **Papers, hardware delays and production failures each map to one of six limits.**
 
@@ -45,8 +43,8 @@
 > **Speaker Notes:** Show how the six-limit map sorts the 94 trends (Measured) into a quick diagnosis. An executive or an engineer can read the map without a technical background.
 
 ---
-## Slide 4: The Atlas Records Cause, Proof and Disproof
-*Why current tools fall short · about 2.5 minutes*
+## 4. The Atlas Records Cause, Proof and Disproof
+*Why current tools fall short*
 
 **Each claim has a source hash, five cause steps and a disproof test.**
 
@@ -57,8 +55,8 @@
 > **Speaker Notes:** Set research newsletters that are read once against a decision tool that keeps an audit trail. The tool is built for technical buyers and for teams in regulated fields.
 
 ---
-## Slide 5: One Platform for Reading, Presenting, Testing and Review
-*What Exists Today · about 2.5 minutes*
+## 5. One Platform for Reading, Presenting, Testing and Review
+*What Exists Today*
 
 **Built for web reading, live presentations, repeatable tests, and human sign-off.**
 
@@ -69,8 +67,8 @@
 > **Speaker Notes:** Walk investors through the working product: read a guide, present a briefing, run a check on a laptop, and record a human review.
 
 ---
-## Slide 6: Five Product Lines Built on the Six Limits
-*Five product lines · about 3.0 minutes*
+## 6. Five Product Lines Built on the Six Limits
+*Five product lines*
 
 **Each line targets a specific company budget and a failure it aims to reduce.**
 
@@ -82,8 +80,8 @@
 > **Speaker Notes:** Name all five platform plans: AtlasOS, FabricOS, AgentOS, World-Action OS and Autonomous Science OS. Show how each one maps to a different buyer's budget.
 
 ---
-## Slide 7: Where the AI Industry May Head Over Five Years
-*Next three to five years (2026–2031) · about 2.5 minutes*
+## 7. Where the AI Industry May Head Over Five Years
+*Next three to five years (2026–2031)*
 
 **A planning view, not a measured result.**
 
@@ -95,8 +93,8 @@
 > **Speaker Notes:** Explain why the timing matters now. Basic text generation is getting cheaper. Checking, efficient serving and safe execution appear to be growing (Planning estimate).
 
 ---
-## Slide 8: Where Lasting Advantage May Form
-*Opportunities and defensibility · about 2.5 minutes*
+## 8. Where Lasting Advantage May Form
+*Opportunities and defensibility*
 
 **Customers pay to save review time, stop silent errors and lower cost per finished task.**
 
@@ -107,8 +105,8 @@
 > **Speaker Notes:** Explain why thin chat apps lose margin while exact checking tools, failure records, and verified systems keep their pricing.
 
 ---
-## Slide 9: Free Community, Team Workspace, Private Company Engine
-*Community and company sales path · about 2.5 minutes*
+## 9. Free Community, Team Workspace, Private Company Engine
+*Community and company sales path*
 
 **Free whitepapers attract practitioners; private evidence review brings in company teams.**
 
@@ -119,8 +117,8 @@
 > **Speaker Notes:** Walk through the three steps. Free teaching material builds trust. That trust can lead company architecture and safety teams to ask for the paid tiers.
 
 ---
-## Slide 10: Working Proofs You Can Inspect and Run Yourself
-*Working Proof · about 2.5 minutes*
+## 10. Working Proofs You Can Inspect and Run Yourself
+*Working Proof*
 
 **Every technical claim is paired with public sources and repeatable local checks.**
 
@@ -131,8 +129,8 @@
 > **Speaker Notes:** Show investors that the platform is already running end-to-end and every check can be reproduced locally.
 
 ---
-## Slide 11: What This Briefing Does Not Claim
-*Honest Limits · about 2.0 minutes*
+## 11. What This Briefing Does Not Claim
+*Honest Limits*
 
 **We state the limits up front and invent no market forecasts.**
 
@@ -143,8 +141,8 @@
 > **Speaker Notes:** Technical investors look for honesty about limits. Keeping checked technical evidence apart from unchecked forecasts builds trust.
 
 ---
-## Slide 12: Pick One Bottleneck and Measure It
-*Next Steps · about 2.5 minutes*
+## 12. Pick One Bottleneck and Measure It
+*Next Steps*
 
 **Read a guide, run a local check, or test your own system.**
 
@@ -153,3 +151,7 @@
 - Join public human review, or start a private pilot using your own internal engineering documents.
 
 > **Speaker Notes:** Close with one clear next step for each group: engineering leaders can test one bottleneck, and investors can review the live proof.
+
+---
+
+*Draft under human review.*

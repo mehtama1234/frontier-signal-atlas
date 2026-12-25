@@ -95,7 +95,7 @@
     },
     {
       "number": 6,
-      "kicker": "Core AI · Loose Score vs. Real Goal",
+      "kicker": "Checked Thinking",
       "title": "Checked Thinking & Clean Learning Loops",
       "subtitle": "Programs that try several answers and check each one with an exact pass-fail test now beat much larger programs on math and code.",
       "bullets": [
@@ -112,7 +112,7 @@
     },
     {
       "number": 7,
-      "kicker": "Infrastructure · Waiting on Memory Wires",
+      "kicker": "Chip Memory & Speed",
       "title": "Faster Chip Memory & Lower Running Costs",
       "subtitle": "Storing numbers with fewer digits, grouping many users together, and keeping memory right next to math units cuts wait time 4x to 10x.",
       "bullets": [
@@ -129,7 +129,7 @@
     },
     {
       "number": 8,
-      "kicker": "Physical AI · Hard Physical Limits",
+      "kicker": "3D Maps & Robots",
       "title": "3D Physical Maps & Contact-Safe Robots",
       "subtitle": "General robot programs and steady 3D maps now let arms and walking machines handle messy shelves and varied objects.",
       "bullets": [
@@ -146,7 +146,7 @@
     },
     {
       "number": 9,
-      "kicker": "Software · Hard Logic & Rule Limits",
+      "kicker": "Checked Code",
       "title": "Checked Code Factories & Bug Gates",
       "subtitle": "Companies spent over $13B on coding helpers in 2026; automated tools now write whole features, upgrades, and tests.",
       "bullets": [
@@ -163,7 +163,7 @@
     },
     {
       "number": 10,
-      "kicker": "Security · Loose Score vs. Real Goal",
+      "kicker": "Tool Safety & Locks",
       "title": "Tool Permission Locks & Program Identity",
       "subtitle": "Live permission firewalls and short-lived access keys now check every action an automated assistant tries to take.",
       "bullets": [
@@ -180,7 +180,7 @@
     },
     {
       "number": 11,
-      "kicker": "Science & Bio · Too Few Real Examples",
+      "kicker": "Bio & Science Labs",
       "title": "Virtual Cells, New Drugs & Automated Labs",
       "subtitle": "Physics-aware programs predict how tightly molecules bind and how human cells react, paired with automated wet labs that test designs.",
       "bullets": [
@@ -197,7 +197,7 @@
     },
     {
       "number": 12,
-      "kicker": "Markets & Ops · Late Feedback & Swings",
+      "kicker": "Automated Markets",
       "title": "Automated Markets, Deposits & Crash Brakes",
       "subtitle": "Automated buying, pricing, and ad-bidding programs are rolling out with early spending caps and rate limits to curb spam.",
       "bullets": [
@@ -214,7 +214,7 @@
     },
     {
       "number": 13,
-      "kicker": "Core Systems · Missing Information",
+      "kicker": "Cause Proof & Logs",
       "title": "Cause-and-Effect Proof & Majority-Vote Logs",
       "subtitle": "Controlled change-test tools and crash-safe task logs separate real cause from coincidence and stop duplicate actions.",
       "bullets": [
@@ -231,7 +231,7 @@
     },
     {
       "number": 14,
-      "kicker": "Physical Vertical · Hard Physical Limits",
+      "kicker": "Energy & Power Grid",
       "title": "High-Voltage Data-Center Power & Grid Control",
       "subtitle": "800-volt direct-current power racks (400 to 900 kilowatts per rack), fast power chips, and grid-steadying inverters feed huge computing loads.",
       "bullets": [
@@ -248,7 +248,7 @@
     },
     {
       "number": 15,
-      "kicker": "Physical Vertical · Missing Information",
+      "kicker": "Physical Sensing",
       "title": "Touch Skin, Light Wires & 4D Radar Sensing",
       "subtitle": "Soft touch-sensing skins, solid-state laser depth sensors, 4D imaging radar, and light-based chip links measure touch, force, and depth directly.",
       "bullets": [
@@ -265,7 +265,7 @@
     },
     {
       "number": 16,
-      "kicker": "Physical Vertical · Too Few Real Examples",
+      "kicker": "Nature & Weather",
       "title": "Earth Weather Models, Satellites & Risk Alerts",
       "subtitle": "New weather programs and digital Earth models (European Destination Earth, NVIDIA Earth-2) forecast storms 1,000x faster than old simulators.",
       "bullets": [

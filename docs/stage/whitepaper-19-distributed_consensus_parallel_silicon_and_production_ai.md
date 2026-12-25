@@ -1,14 +1,9 @@
 # Distributed Consensus, Parallel Silicon & Production AI Assurance
-## A Zero-Background, First-Principles Executive Whitepaper (Stage Edition)
-
-> **Review Gate:** `claims_allowed: false` | `review_status: draft_awaiting_meaning_review`
-> **Audience:** Decision-makers, engineers, and readers with zero prior background in computer hardware or distributed systems.
-> **Writing Standard:** Direct everyday words, short sentences, zero analogies, zero buzzwords, zero unverified claims.
-> **Topic Scope:** Topic 19 (`distributed_consensus_parallel_silicon_and_production_ai`) | 4 Source-Pinned Subtopics.
+## Why real multi-machine AI systems stall, double-charge, or fail silently in production
 
 ---
 
-## 1. Start From Zero
+## 1. How It Works
 
 Running an AI program in production is a physical systems problem, not just a math problem. Even when a program's equations are fixed, four hardware and software realities decide whether a live service runs fast, stays consistent, and avoids silent failures:
 
@@ -21,7 +16,7 @@ Reliable production AI combines memory-aware chip tiling, overlapped cluster tra
 
 ---
 
-## 2. Deep First-Principles Analysis
+## 2. What Works Today and Where It Breaks
 
 ### 2.1 IO-Aware Kernels, Cache Tiling & Operator Fusion at the Roofline
 
@@ -102,7 +97,7 @@ Over the next 3 to 5 years, production AI systems shift from fragile notebook pr
 
 ---
 
-## 5. What This Whitepaper Does Not Show
+## 5. Scope and Limits
 
 1. **No Human-Approved Claims Yet (`claims_allowed: false`):** All four subtopics remain in `draft_awaiting_meaning_review` status until an independent human reviewer completes Meaning Review.
 2. **No Live Cluster Benchmarks:** Speedup ranges and wire-speed ratios reflect pinned course analyses rather than newly executed cluster runs.

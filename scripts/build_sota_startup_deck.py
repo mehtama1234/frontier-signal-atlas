@@ -150,7 +150,7 @@ def build_deck_07(landscape: dict[str, Any]) -> dict[str, Any]:
         first_co = a["startups_and_incumbents"][0]
         slides.append({
             "number": idx,
-            "kicker": f"{a['category']} · {a['wall_plain']}",
+            "kicker": a["short_name"],
             "title": a["name"],
             "subtitle": a["sota_today"],
             "bullets": [
@@ -330,7 +330,7 @@ def render_deck_html(deck: dict[str, Any], areas: list[dict[str, Any]]) -> str:
     }}
   </style>
 </head>
-<body>
+<body class="hide-notes">
   <div class="toolbar">
     <div>
       <a href="../startup-landscape.html">&larr; Field Explorer</a> ·
@@ -387,7 +387,7 @@ def render_landscape_explorer_html(landscape: dict[str, Any]) -> str:
     <div style="display:flex;align-items:center;gap:0.55rem;">
       {icon}
       <div>
-        <div class="eyebrow">{esc(a['category'])} · {esc(a['wall_plain'])}</div>
+        <div class="eyebrow">{esc(a['wall_plain'])}</div>
         <h3 style="margin:0;">{esc(a['name'])}</h3>
       </div>
     </div>

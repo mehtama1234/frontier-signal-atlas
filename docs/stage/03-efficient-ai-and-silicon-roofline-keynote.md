@@ -6,13 +6,13 @@ claims_allowed: false
 review_status: draft_awaiting_meaning_review
 ---
 
-# Why Fast AI Chips Sit Empty
-## Hardware First Principles & The Five Real Fixes
+# Why Fast Chips Still Wait
+## Memory movement, power limits, and how modern hardware runs AI
 
-- Grounded in MIT 6.5940 & RooflineOS (`mit-65940-efficient-ai-concepts-research`)
-- Covers **6** pinned chips and **5** hardware families
-- **No analogies. No unexplained acronyms. No invented benchmarks.**
-- **Review Gate:** `claims_allowed: false` | `execution_authorized: false`
+- Why fast calculators sit idle while wires haul billions of stored numbers.
+- Real hardware arithmetic across six chips and five silicon families.
+- Five engineering fixes for live serving, smaller numbers, edge chips, clusters, and video.
+- Fail-closed safety checks before any software changes live hardware settings.
 
 <!-- Speaker Notes: Welcome to the hardware systems track. Most people assume AI is slow because multiplying billions of numbers is hard. In reality, multiplying is the fast part. Today we trace what physically happens inside real silicon using basic arithmetic. -->
 
@@ -143,7 +143,7 @@ review_status: draft_awaiting_meaning_review
 
 ---
 
-# What This Hardware Keynote Does Not Show
+# Limits of This Talk
 
 - **No Live GPU Cluster Acceptance Yet (`claims_allowed: false`):** All catalog math and canary rollouts are verified in local Zero-GPU rehearsal; live NVIDIA hardware calibration remains on `HOLD`.
 - **No Production OIDC Identity Provider Connected:** External operator/reviewer sign-in remains on `HOLD` (ready via `verify_oidc_readiness.py`).

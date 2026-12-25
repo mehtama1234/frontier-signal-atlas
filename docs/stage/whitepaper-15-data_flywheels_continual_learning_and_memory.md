@@ -1,14 +1,9 @@
 # Data Flywheels, Synthetic Data, Continual Learning & Memory
-## A Zero-Background, First-Principles Executive Whitepaper (Stage Edition)
-
-> **Review Gate:** `claims_allowed: false` | `review_status: draft_awaiting_meaning_review`
-> **Audience:** Decision-makers, engineers, and readers with zero prior background in training data or agent memory.
-> **Writing Standard:** Direct everyday words, concrete arithmetic, short sentences, zero analogies, zero buzzwords.
-> **Pinned Sources:** `frontier-landscape.json` (Topic 15, 3 subtopics), `frontier-signal-atlas`.
+## Why training AI on its own output backfires, and how verified memory loops stay healthy
 
 ---
 
-## 1. Start From Zero: Why Feeding an AI Its Own Outputs Usually Backfires
+## 1. Why Feeding an AI Its Own Outputs Usually Backfires
 
 Public human-written text on the web is finite. To keep improving, AI teams want models to learn from their own generated work, live agent memory, and daily user clicks.
 
@@ -24,7 +19,7 @@ Every subtopic below pins one data-loop failure to its concrete arithmetic, hard
 
 ---
 
-## 2. Deep First-Principles Analysis
+## 2. What Works Today and Where It Breaks
 
 ### 2.1 Verifier-Filtered Synthetic Data Flywheels vs. Model Collapse
 
@@ -87,7 +82,7 @@ Over the next 3 to 5 years, data engineering shifts from scraping raw public tex
 
 ---
 
-## 5. What This Whitepaper Does Not Show
+## 5. Scope and Limits
 
 1. **No Human-Approved Claims Yet (`claims_allowed: false`):** All 3 subtopics remain in `draft_awaiting_meaning_review` status until independent human review completes.
 2. **No Legal Advice on Data Licensing:** Provenance manifests support auditing and revocation, but do not substitute for legal review of enterprise data rights.

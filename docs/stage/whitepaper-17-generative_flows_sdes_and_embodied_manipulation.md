@@ -1,14 +1,9 @@
 # Flow Matching, SDEs & Contact-Rich Embodied Robotics
-## A Zero-Background, First-Principles Executive Whitepaper (Stage Edition)
-
-> **Review Gate:** `claims_allowed: false` | `review_status: draft_awaiting_meaning_review`
-> **Audience:** Decision-makers, engineers, and readers with zero prior background in generative modeling or robotics.
-> **Writing Standard:** Direct everyday words, short sentences, zero analogies, zero buzzwords, zero unverified claims.
-> **Topic Scope:** Topic 17 (`generative_flows_sdes_and_embodied_manipulation`) | 4 Source-Pinned Subtopics.
+## How straight generative paths and force-limiting control make robot contact safe
 
 ---
 
-## 1. Start From Zero
+## 1. How It Works
 
 A generative program builds a new image, video, or robot plan by starting from random numbers and nudging them step by step. Each step runs the full network on a computer chip. When a program needs 100 steps to produce one result, it runs slowly and burns heavy chip time.
 
@@ -21,7 +16,7 @@ Modern generative robotics addresses these walls by straightening generation pat
 
 ---
 
-## 2. Deep First-Principles Analysis
+## 2. What Works Today and Where It Breaks
 
 ### 2.1 Straight Optimal-Transport Flows & Few-Step Generative Sampling
 
@@ -102,7 +97,7 @@ Over the next 3 to 5 years, generative motion planning and physical robotics mer
 
 ---
 
-## 5. What This Whitepaper Does Not Show
+## 5. Scope and Limits
 
 1. **No Human-Approved Claims Yet (`claims_allowed: false`):** All four subtopics remain in `draft_awaiting_meaning_review` status until an independent human reviewer completes Meaning Review.
 2. **No Live Hardware Telemetry:** Force ratios, step reductions, and stability boundaries come from pinned course analyses rather than newly measured laboratory robot runs.

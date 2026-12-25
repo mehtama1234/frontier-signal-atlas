@@ -1,14 +1,9 @@
 # Efficient AI Systems, Compression & Hardware Co-Design
-## A Zero-Background, First-Principles Executive Whitepaper (Stage Edition)
-
-> **Review Gate:** `claims_allowed: false` | `review_status: draft_awaiting_meaning_review`
-> **Audience:** Infrastructure leaders, chip architects, and engineers with zero prior background in GPU hardware.
-> **Writing Standard:** Direct everyday words, concrete numbers, short sentences, zero analogies, zero buzzwords, zero unverified claims.
-> **Pinned Sources:** `frontier-landscape.json` (Topic 8, 10 subtopics), `mit-65940-efficient-ai-concepts-research`, `d2l-dive-into-deep-learning-concepts-research`.
+## Moving fewer bytes, respecting memory walls, and matching models to real silicon
 
 ---
 
-## 1. Start From Zero
+## 1. How It Works
 
 Running an AI program is mostly a wire-traffic problem, not a calculator problem. An AI program stores billions of numbers inside large main chip memory. Fast math units sit in another part of the chip connected by narrow wires.
 
@@ -18,7 +13,7 @@ Hardware co-design attacks these physical limits directly. Engineers shrink numb
 
 ---
 
-## 2. Deep First-Principles Analysis
+## 2. What Works Today and Where It Breaks
 
 ### 2.1 Outlier-Aware Low-Bit Quantization (AWQ, SmoothQuant & SVDQuant)
 
@@ -179,7 +174,7 @@ Hardware co-design attacks these physical limits directly. Engineers shrink numb
 
 ---
 
-## 5. What This Whitepaper Does Not Show
+## 5. Scope and Limits
 
 1. **No Human-Approved Claims Yet (`claims_allowed: false`):** All 10 subtopics remain in `draft_awaiting_meaning_review` status until an independent human reviewer completes review.
 2. **No Live Cluster Benchmarks:** Speedup mechanics come from pinned first-principles analysis and hardware limits, not live multi-node GPU runs.

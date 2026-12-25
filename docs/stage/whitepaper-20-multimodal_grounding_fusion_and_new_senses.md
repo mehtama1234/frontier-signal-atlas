@@ -1,14 +1,9 @@
 # Multimodal Grounding, Fusion & New-Sense Intelligence
-## A Zero-Background, First-Principles Executive Whitepaper (Stage Edition)
-
-> **Review Gate:** `claims_allowed: false` | `review_status: draft_awaiting_meaning_review`
-> **Audience:** Decision-makers, engineers, and readers with zero prior background in multimodal AI or sensor systems.
-> **Writing Standard:** Direct everyday words, short sentences, zero analogies, zero buzzwords, zero unverified claims.
-> **Topic Scope:** Topic 20 (`multimodal_grounding_fusion_and_new_senses`) | 7 Source-Pinned Subtopics.
+## Combining vision, sound, text, and new sensors without blind spots or shortcuts
 
 ---
 
-## 1. Start From Zero
+## 1. How It Works
 
 Most early AI programs read only one kind of input at a time, such as plain text or a single photo. Real work in hospitals, factories, and software interfaces combines multiple streams at once: text, images, audio, screens, and physical sensor readings.
 
@@ -26,7 +21,7 @@ Modern multimodal systems address these seven walls with early comparison, priva
 
 ---
 
-## 2. Deep First-Principles Analysis
+## 2. What Works Today and Where It Breaks
 
 ### 2.1 Cross-Modal Interaction Decomposition & Native Early Fusion
 
@@ -149,7 +144,7 @@ Over the next 3 to 5 years, multimodal AI shifts from stitched photo-caption ada
 
 ---
 
-## 5. What This Whitepaper Does Not Show
+## 5. Scope and Limits
 
 1. **No Human-Approved Claims Yet (`claims_allowed: false`):** All seven subtopics remain in `draft_awaiting_meaning_review` status until an independent human reviewer completes Meaning Review.
 2. **No Universal Fusion Recipe:** Early comparison, representation splitting, sparse routing, and flat-memory updates each carry explicit break conditions where simpler baselines win.

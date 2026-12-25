@@ -1,14 +1,12 @@
-# DECK-06: Frontier Signal Atlas: Product Pitch for Investors and Companies
+# Frontier Signal Atlas: Product Pitch for Investors and Companies
 
-> **An earlier pitch: the problem, working proof, a possible market shift over three to five years, the business model and the request.**
+> An earlier pitch: the problem, working proof, a possible market shift over three to five years, the business model and the request.
 >
 > This is an earlier version of the investor deck. It is for investors, company leaders and community members who want the short case. You will see the problem, what already works, the planned business model and what we ask for.
->
-> **For:** Venture Investors, Enterprise Executives, Design Partners & Community Leaders · **Length:** about 20 minutes, 12 slides · `review_status: draft_awaiting_meaning_review` · `claims_allowed: false` (no claim is approved until a person finishes the Meaning Review)
 
 ---
-## Slide 1: Frontier Signal Atlas: A First-Principles Layer for Reliable AI
-*Product pitch · about 1.5 minutes*
+## 1. Frontier Signal Atlas: A First-Principles Layer for Reliable AI
+*Product pitch*
 
 **Trends, courses and working checks turned into a review platform for companies.**
 
@@ -20,8 +18,8 @@
 > **Speaker Notes:** Open with the product category in one sentence. Companies have AI demos. What they lack is an honest, checkable layer that stops silent errors, wasted memory time and unsafe tool actions.
 
 ---
-## Slide 2: Why AI Spending Stalls Between Demo and Production
-*The problem for companies · about 2.0 minutes*
+## 2. Why AI Spending Stalls Between Demo and Production
+*The problem for companies*
 
 **Teams buy bigger models for problems caused by six concrete limits.**
 
@@ -33,8 +31,8 @@
 > **Speaker Notes:** Stress the budget problem. Technology, security and engineering leaders cannot tell which AI limits are real. They also cannot tell which vendor promises will hold.
 
 ---
-## Slide 3: Newsletters Give Opinions, Dashboards Give Noisy Scores
-*Why current tools fail · about 2.0 minutes*
+## 3. Newsletters Give Opinions, Dashboards Give Noisy Scores
+*Why current tools fail*
 
 **Neither proves cause. Buyers need a diagnosis linked to code that runs the check.**
 
@@ -46,8 +44,8 @@
 > **Speaker Notes:** Set static analyst reports and newsletters against a platform whose checks run and whose sources are pinned by SHA-256 hash.
 
 ---
-## Slide 4: One Atlas and Five Working Platform Engines
-*The product platform · about 2.5 minutes*
+## 4. One Atlas and Five Working Platform Engines
+*The product platform*
 
 **Each engine maps to one of the six limits that block company AI.**
 
@@ -59,8 +57,8 @@
 > **Speaker Notes:** Show that these engines run today, not only on slides. The deck says all 5 engines run locally and through live FastAPI endpoints with SHA-256 receipts (Assumed: the source reports it, not checked here).
 
 ---
-## Slide 5: Already Built, Checked and Reproducible Offline
-*Working proof today · about 2.0 minutes*
+## 5. Already Built, Checked and Reproducible Offline
+*Working proof today*
 
 **Each figure here is generated repeatably from local files.**
 
@@ -73,8 +71,8 @@
 > **Speaker Notes:** Working proof carries more weight with investors than promises. Each item is in the repo and can be inspected now. Items labelled Assumed still need a fresh count.
 
 ---
-## Slide 6: Value May Move to Checking and Review
-*Why now (2026–2031) · about 2.0 minutes*
+## 6. Value May Move to Checking and Review
+*Why now (2026–2031)*
 
 **As base models become interchangeable, value may move to reliability.**
 
@@ -86,8 +84,8 @@
 > **Speaker Notes:** Explain the market timing. The 2023–2025 wave was chat demos. The 2026–2031 wave may be checked production systems (Planning estimate).
 
 ---
-## Slide 7: Company Buyers With Urgent Budget Problems
-*First markets across the fields · about 2.5 minutes*
+## 7. Company Buyers With Urgent Budget Problems
+*First markets across the fields*
 
 **Start with checking and serving cost, then expand across the system.**
 
@@ -99,8 +97,8 @@
 > **Speaker Notes:** The original deck says each first market pays for itself in Quarter 1 (Planning estimate). That depends on compute savings or prevented incidents, which no record here measures.
 
 ---
-## Slide 8: Free Community Tier and Paid Company Tiers
-*Business model · about 2.0 minutes*
+## 8. Free Community Tier and Paid Company Tiers
+*Business model*
 
 **Free research brings in users; companies pay for private review and programming interfaces.**
 
@@ -112,8 +110,8 @@
 > **Speaker Notes:** Free research tools can build trust through open use. Revenue would come from security, private workspaces and compliance (Planning estimate).
 
 ---
-## Slide 9: Why a Pinned First-Principles Network Is Hard to Copy
-*Defensibility · about 2.0 minutes*
+## 9. Why a Pinned First-Principles Network Is Hard to Copy
+*Defensibility*
 
 **Trust grows each time a claim is pinned, tested or challenged.**
 
@@ -125,8 +123,8 @@
 > **Speaker Notes:** Anyone can generate an AI summary. Few teams keep an audited evidence graph with disproof tests and human sign-off.
 
 ---
-## Slide 10: Whitepapers and Decks Bring In Contributors and Buyers
-*Sales and community path · about 2.0 minutes*
+## 10. Whitepapers and Decks Bring In Contributors and Buyers
+*Sales and community path*
 
 **Each talk, whitepaper and lab draws in engineers and leaders.**
 
@@ -138,8 +136,8 @@
 > **Speaker Notes:** Show that the whitepapers and decks used for marketing are also the items that support company sales.
 
 ---
-## Slide 11: From Open Research Studio to a Company AI Checking Service
-*Three-to-five-year plan · about 2.0 minutes*
+## 11. From Open Research Studio to a Company AI Checking Service
+*Three-to-five-year plan*
 
 **Milestones tied to adoption and recurring revenue.**
 
@@ -151,8 +149,8 @@
 > **Speaker Notes:** Keep the plan tied to concrete engineering and customer milestones. Every date on this slide is a plan, not a result.
 
 ---
-## Slide 12: Limits Today and How to Partner
-*Honest limits and partnership request · about 2.0 minutes*
+## 12. Limits Today and How to Partner
+*Honest limits and partnership request*
 
 **Every draft stays at `claims_allowed = false` until a person reviews it.**
 
@@ -162,3 +160,7 @@
 - As a community member: inspect the repo, run `repeatable local checks and challenge any thesis.
 
 > **Speaker Notes:** Close openly. State the exact limits, then name one next step for each audience. Design customers can book a pilot. Community members can start a review. Investors can schedule a meeting.
+
+---
+
+*Draft under human review.*

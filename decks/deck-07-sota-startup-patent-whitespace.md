@@ -70,7 +70,7 @@
 
 ---
 ## Slide 6: Checked Thinking & Clean Learning Loops
-*Core AI · Loose Score vs. Real Goal*
+*Checked Thinking*
 
 **Programs that try several answers and check each one with an exact pass-fail test now beat much larger programs on math and code.**
 
@@ -83,7 +83,7 @@
 
 ---
 ## Slide 7: Faster Chip Memory & Lower Running Costs
-*Infrastructure · Waiting on Memory Wires*
+*Chip Memory & Speed*
 
 **Storing numbers with fewer digits, grouping many users together, and keeping memory right next to math units cuts wait time 4x to 10x.**
 
@@ -96,7 +96,7 @@
 
 ---
 ## Slide 8: 3D Physical Maps & Contact-Safe Robots
-*Physical AI · Hard Physical Limits*
+*3D Maps & Robots*
 
 **General robot programs and steady 3D maps now let arms and walking machines handle messy shelves and varied objects.**
 
@@ -109,7 +109,7 @@
 
 ---
 ## Slide 9: Checked Code Factories & Bug Gates
-*Software · Hard Logic & Rule Limits*
+*Checked Code*
 
 **Companies spent over $13B on coding helpers in 2026; automated tools now write whole features, upgrades, and tests.**
 
@@ -122,7 +122,7 @@
 
 ---
 ## Slide 10: Tool Permission Locks & Program Identity
-*Security · Loose Score vs. Real Goal*
+*Tool Safety & Locks*
 
 **Live permission firewalls and short-lived access keys now check every action an automated assistant tries to take.**
 
@@ -135,7 +135,7 @@
 
 ---
 ## Slide 11: Virtual Cells, New Drugs & Automated Labs
-*Science & Bio · Too Few Real Examples*
+*Bio & Science Labs*
 
 **Physics-aware programs predict how tightly molecules bind and how human cells react, paired with automated wet labs that test designs.**
 
@@ -148,7 +148,7 @@
 
 ---
 ## Slide 12: Automated Markets, Deposits & Crash Brakes
-*Markets & Ops · Late Feedback & Swings*
+*Automated Markets*
 
 **Automated buying, pricing, and ad-bidding programs are rolling out with early spending caps and rate limits to curb spam.**
 
@@ -161,7 +161,7 @@
 
 ---
 ## Slide 13: Cause-and-Effect Proof & Majority-Vote Logs
-*Core Systems · Missing Information*
+*Cause Proof & Logs*
 
 **Controlled change-test tools and crash-safe task logs separate real cause from coincidence and stop duplicate actions.**
 
@@ -174,7 +174,7 @@
 
 ---
 ## Slide 14: High-Voltage Data-Center Power & Grid Control
-*Physical Vertical · Hard Physical Limits*
+*Energy & Power Grid*
 
 **800-volt direct-current power racks (400 to 900 kilowatts per rack), fast power chips, and grid-steadying inverters feed huge computing loads.**
 
@@ -187,7 +187,7 @@
 
 ---
 ## Slide 15: Touch Skin, Light Wires & 4D Radar Sensing
-*Physical Vertical · Missing Information*
+*Physical Sensing*
 
 **Soft touch-sensing skins, solid-state laser depth sensors, 4D imaging radar, and light-based chip links measure touch, force, and depth directly.**
 
@@ -200,7 +200,7 @@
 
 ---
 ## Slide 16: Earth Weather Models, Satellites & Risk Alerts
-*Physical Vertical · Too Few Real Examples*
+*Nature & Weather*
 
 **New weather programs and digital Earth models (European Destination Earth, NVIDIA Earth-2) forecast storms 1,000x faster than old simulators.**
 

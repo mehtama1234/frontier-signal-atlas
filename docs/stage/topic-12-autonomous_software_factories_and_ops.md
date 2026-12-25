@@ -7,18 +7,18 @@ review_status: draft_awaiting_meaning_review
 ---
 
 # Autonomous Software Factories, Operations & Economics
-## A Zero-Background, First-Principles Keynote (Topic 12)
+## Running background coding pipelines, legacy migrations, and incident response safely
 
-- **5** source-pinned frontier subtopics across background coding loops, legacy migrations, AI operations, cost physics, and supply-chain security
-- **Anchor Repo:** `stanford-cs146s-modern-software-dev-concepts-research`
-- **No analogies. No buzzwords. No unverified claims.**
-- **Review Gate:** `claims_allowed: false` (human review required before final approval)
+- How background coding loops turn issue queues into tested pull requests.
+- Why hybrid syntax analysis and language models de-risk massive legacy migrations.
+- How bounded incident remediation contains outages without unchecked production writes.
+- Real unit economics of prompt caching, tiered routing, and tool supply-chain security.
 
 <!-- Speaker Notes: Welcome to Topic 12 on autonomous software factories and operations. Today we examine what happens when coding agents move off laptops into automated cloud pipelines, legacy codebases, and live production incident response. -->
 
 ---
 
-# Start From Zero: How an Autonomous Software Pipeline Runs
+# How an Autonomous Software Pipeline Runs
 
 - Writing software means reading files, changing code, running tests, and shipping safely to live servers.
 - A **background coding agent** runs those steps on remote servers without a human typing each turn.
@@ -131,7 +131,7 @@ review_status: draft_awaiting_meaning_review
 
 ---
 
-# What This Keynote Does Not Show
+# Limits of This Talk
 
 - **No Human-Approved Production Claims Yet (`claims_allowed: false`):** All 5 subtopics remain in `draft_awaiting_meaning_review` until independent human sign-off.
 - **No Universal Enterprise Cost Guarantees:** The 89.7% cost reduction reflects pinned Lab 5 cache-and-routing math, not an audited live billing statement.

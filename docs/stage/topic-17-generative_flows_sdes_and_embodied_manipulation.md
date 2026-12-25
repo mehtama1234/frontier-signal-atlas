@@ -7,18 +7,18 @@ review_status: draft_awaiting_meaning_review
 ---
 
 # Flow Matching, SDEs & Contact-Rich Embodied Robotics
-## Topic 17 — A Zero-Background, First-Principles Keynote
+## How straight generative paths and force-limiting control make robot contact safe
 
-- **4** source-pinned frontier subtopics | **3** hard physical and information walls
-- Anchored in `mit-6s184`, `mit-64210`, and `mit-68210`
-- **No analogies. No buzzwords. No unverified claims.**
-- **Review Gate:** `claims_allowed: false` (`review_status: draft_awaiting_meaning_review`)
+- How straight transport paths cut image and action generation from dozens of steps to four.
+- Why sampling one clean action sequence avoids dangerous averaging between two paths.
+- How soft force-limiting control prevents jamming during tight physical contact.
+- Why working with natural momentum and verified recovery keeps robots stable.
 
 <!-- Speaker Notes: Welcome to Topic 17. Today we trace how modern generators build sharp media in few steps and how real robots grab, push, and balance without jamming or falling. Every explanation starts from zero background. -->
 
 ---
 
-# Start From Zero: Moving From Noise to Physical Action
+# Moving From Noise to Physical Action
 
 - Generative programs turn random numbers into a sharp image or robot movement plan across repeated small steps.
 - Curved paths force 50 to 100 slow steps; straight paths reach the target in 4 to 15 steps.
@@ -126,7 +126,7 @@ review_status: draft_awaiting_meaning_review
 
 ---
 
-# What This Keynote Does Not Show
+# Limits of This Talk
 
 - **No Human-Approved Production Claims (`claims_allowed: false`):** All four subtopics remain `draft_awaiting_meaning_review` until human review completes.
 - **No Uncalibrated Hardware Guarantees:** Certified recovery basins and contact force bounds depend on accurate physical friction and mass parameters.

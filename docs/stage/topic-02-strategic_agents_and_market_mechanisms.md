@@ -7,18 +7,18 @@ review_status: draft_awaiting_meaning_review
 ---
 
 # Strategic Agents, Markets & Incentive Design
-## A Zero-Background, First-Principles Stage Keynote
+## How automated programs bid, signal, and react when every move changes the other side
 
-- **Topic 02** | **3** source-pinned frontier subtopics
-- **Hard Limits Hit:** Incentive/Proxy Gap (1) · Information (1) · Feedback/Delay (1)
-- **No analogies. No buzzwords. No unverified claims.**
-- **Review Gate:** `claims_allowed: false` (`draft_awaiting_meaning_review`)
+- Why simple averages fail when automated buyers and sellers adapt to each other.
+- How auction rules, costly signals, and reputation keep automated markets honest.
+- Where repeated automated pricing risks silent coordination without explicit collusion.
+- Practical rules for compute exchanges, ad markets, and agent-to-agent trade.
 
 <!-- Speaker Notes: Welcome to Topic 2: Strategic Agents, Markets, and Incentive Design. When multiple automated programs bid, trade, or send messages, each program reacts to the others. Every slide here uses concrete arithmetic, real SHA-256 pins, and explicit falsification tests. -->
 
 ---
 
-# Start From Zero: When Programs React to Each Other
+# When Programs React to Each Other
 
 - One isolated program solves a fixed puzzle where the rules never push back.
 - In shared markets, many automated programs bid for compute, buy ads, and set prices at once.
@@ -100,7 +100,7 @@ review_status: draft_awaiting_meaning_review
 
 ---
 
-# What This Keynote Does Not Show
+# Limits of This Talk
 
 - **No Human-Approved Production Claims (`claims_allowed: false`):** All three subtopics stay in `draft_awaiting_meaning_review` until human sign-off.
 - **No Live Market Deployment Benchmarks:** Equilibrium thresholds come from pinned game-theory models, not live ad-exchange or trading telemetry.

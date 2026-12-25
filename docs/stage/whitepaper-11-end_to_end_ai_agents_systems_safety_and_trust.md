@@ -1,14 +1,9 @@
 # End-to-End AI Agents: RL Systems, Verticals, Safety & Trust
-## A Zero-Background, First-Principles Executive Whitepaper (Stage Edition)
-
-> **Review Gate:** `claims_allowed: false` | `review_status: draft_awaiting_meaning_review`
-> **Audience:** Decision-makers, engineers, and readers with zero prior background in AI agents.
-> **Writing Standard:** Direct everyday words, concrete numbers, short sentences, zero analogies, zero buzzwords.
-> **Pinned Sources:** `frontier-landscape.json` (Topic 11, 10 subtopics), `cmu-11768-ai-agents-concepts-research`, `agent-os-platform`, `frontier-signal-atlas`.
+## How multi-step AI agents train, use tools safely, and stay reliable under real risk
 
 ---
 
-## 1. Start From Zero: What an AI Agent Actually Does
+## 1. What an AI Agent Actually Does
 
 A normal chat program reads one question and writes one reply. An AI agent runs in a loop. It reads a goal, picks an action, calls a software tool, reads the tool output, and chooses the next step.
 
@@ -25,7 +20,7 @@ Every subtopic below maps one real failure in this loop to its exact physical or
 
 ---
 
-## 2. Deep First-Principles Analysis
+## 2. What Works Today and Where It Breaks
 
 ### 2.1 Agentic RL Systems: TITO, Sequence Extension & Async GRPO
 
@@ -176,7 +171,7 @@ Every subtopic below maps one real failure in this loop to its exact physical or
 
 ---
 
-## 5. What This Whitepaper Does Not Show
+## 5. Scope and Limits
 
 1. **No Human-Approved Claims Yet (`claims_allowed: false`):** All 10 subtopics remain in `draft_awaiting_meaning_review` status until independent human review completes.
 2. **No Live Production SLA Guarantees:** Cited utilization and compression figures come from pinned course labs and source documents, not your specific production cluster.

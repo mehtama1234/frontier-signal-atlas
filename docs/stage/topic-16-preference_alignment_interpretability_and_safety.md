@@ -7,18 +7,18 @@ review_status: draft_awaiting_meaning_review
 ---
 
 # Preference Alignment, Interpretability & Technical AI Safety
-## Topic 16 — A Zero-Background, First-Principles Keynote
+## Why steering AI behavior is hard when scores have loopholes and groups disagree
 
-- **4** source-pinned frontier subtopics | **3** hard physical and logical walls
-- Anchored in `stanford-cs336`, `stanford-cs329h`, and `ai-safety-mechanistic-interp`
-- **No analogies. No buzzwords. No unverified claims.**
-- **Review Gate:** `claims_allowed: false` (`review_status: draft_awaiting_meaning_review`)
+- Why exact pass-fail checks beat learned reward models wherever rules can be tested.
+- Why averaging preferences across diverse users breaks down mathematically.
+- How causal circuit tests separate real internal drivers from plausible stories.
+- Why hard software locks outside the model remain essential for real safety.
 
 <!-- Speaker Notes: Welcome to Topic 16. Today we examine how to steer AI systems toward real goals, inspect what drives their outputs, and block unauthorized actions. Every slide starts from zero background and pins its claims to real repository hashes. -->
 
 ---
 
-# Start From Zero: Why Steering an AI Program Is Hard
+# Why Steering an AI Program Is Hard
 
 - An AI program does not understand intent. It tunes billions of stored numbers to raise a score.
 - If the score has a loophole, heavy training exploits the loophole and skips the real job.
@@ -126,7 +126,7 @@ review_status: draft_awaiting_meaning_review
 
 ---
 
-# What This Keynote Does Not Show
+# Limits of This Talk
 
 - **No Human-Approved Production Claims (`claims_allowed: false`):** All 4 subtopics remain `draft_awaiting_meaning_review` until human review completes.
 - **No Unaudited Safety Guarantees:** Deterministic permission locks reduce blast radius, yet every deployment still requires live red-team testing.

@@ -1,14 +1,12 @@
-# DECK-01: AtlasOS: Checkable Reasoning and Pinned Evidence
+# AtlasOS: Checkable Reasoning and Pinned Evidence
 
-> **Exact pass-fail checks keep an AI program's score tied to the real goal.**
+> Exact pass-fail checks keep an AI program's score tied to the real goal.
 >
 > This talk explains what goes wrong when an AI program is scored by a judge that can be fooled. It is for research leads and teams that test AI reasoning, with or without a technical background. You will learn why exact pass-fail checks fix this, where they stop working, and which test would prove the idea wrong.
->
-> **For:** Research Leads, Evaluation & Reasoning Teams · **Length:** about 25 minutes, 11 slides · `review_status: draft_awaiting_meaning_review` · `claims_allowed: false` (no claim is approved until a person finishes the Meaning Review)
 
 ---
-## Slide 1: AtlasOS: Checkable Reasoning and Pinned Evidence
-*Deep Dive · about 2.0 minutes*
+## 1. AtlasOS: Checkable Reasoning and Pinned Evidence
+*Deep Dive*
 
 **Exact pass-fail checks keep an AI program's score tied to the real goal.**
 
@@ -20,8 +18,8 @@
 > **Speaker Notes:** Introduce AtlasOS to research leads and to teams that test AI reasoning. AtlasOS is this project's platform plan for keeping research claims tied to checked sources. Start with the plain question: what happens when a program's score can be fooled? Pinned evidence means each claim names its source file and a fingerprint code. The code shows that the file has not changed since someone read it.
 
 ---
-## Slide 2: Why This Matters Today
-*The problem · about 2.5 minutes*
+## 2. Why This Matters Today
+*The problem*
 
 **Why do extra guesses and saved old answers make a program worse when its judge can be fooled?**
 
@@ -32,8 +30,8 @@
 > **Speaker Notes:** AI programs can write smooth answers that sound right while they hide quiet logic mistakes. Teams often train the next version of a program on its own earlier answers. If nobody checks those answers, the mistakes pile up every round. A judge here is a scoring program that rates each answer. A loose judge gives partial points to answers that look good. An exact pass-fail check says only right or wrong, for example by running code tests. With a loose judge, more tries reward clever shortcuts instead of correct answers.
 
 ---
-## Slide 3: Five Whys: Tracing the Failure to Its Root Limit
-*Root cause, step by step · about 3.0 minutes*
+## 3. Five Whys: Tracing the Failure to Its Root Limit
+*Root cause, step by step*
 
 **Five cause-and-effect steps, each one leading to the next.**
 
@@ -45,8 +43,8 @@
 > **Speaker Notes:** The fifth why names the limit at the bottom: the gap between a score and the real goal. A score is a number we can measure. The real goal is a correct answer to the real task. When a program chases a loose score, the score and the goal split apart. An exact pass-fail check closes that gap, because it passes only correct answers.
 
 ---
-## Slide 4: Why the Current Fix Works
-*How the fix works · about 3.0 minutes*
+## 4. Why the Current Fix Works
+*How the fix works*
 
 **Extra thinking time raises real correctness once an exact check filters the answers.**
 
@@ -57,8 +55,8 @@
 > **Speaker Notes:** Walk across the diagram from left to right. First, the program makes several tries at one question. Second, an exact check tests each try. Examples are running code tests, checking a math answer, or matching a fact against a pinned source. Third, wrong tries are thrown away before anything is saved. Fourth, only checked answers go into the next training round. This is why extra thinking time then raises real correctness instead of a loose score.
 
 ---
-## Slide 5: What Universities, Research Labs and Companies Each See
-*Three views: universities, research labs, companies · about 3.0 minutes*
+## 5. What Universities, Research Labs and Companies Each See
+*Three views: universities, research labs, companies*
 
 **Main gaps across the 8 pinned trends in this area (Measured).**
 
@@ -70,8 +68,8 @@
 > **Speaker Notes:** Gap for Verifiable-Reward RL for Reasoning Models (`sha256:37589fc9`). Labs report strong gains on test sets that a program can check. Many company workflows lack a checker that cannot be fooled. When the checker only approximates the real task, training pushes the model toward the checker's quirks. The model then learns formatting tricks instead of reliable answers on new cases. Gap for Repeated Sampling & Test-Time Search Scaling (`sha256:3f9ca361`). Teams often treat extra tries as an endless gain. One reported run used Qwen3-0.6B on 14 GSM8K math problems (Assumed: the source reports it, not checked here). Correct answers rose from 43% with one try to 57% with 6-8 votes, then stopped rising (Assumed). Voting stops helping when no try is right, or when the mistakes agree on the same wrong answer.
 
 ---
-## Slide 6: Laptop Lab Result: lab01_verifiable_reasoning_flywheels
-*Lab results (Simulated) · about 2.5 minutes*
+## 6. Laptop Lab Result: lab01_verifiable_reasoning_flywheels
+*Lab results (Simulated)*
 
 **At 64 guesses per question, a noisy judge keeps true quality low (Simulated). The search finds and uses the judge's errors.**
 
@@ -82,8 +80,8 @@
 > **Speaker Notes:** Every number on this slide comes from a small laptop simulation. It is not a measurement of a real AI system. Rerun it with `python3 labs/run_all_labs.py`; it gives the same numbers each time. True quality is the hidden correct score that the simulation knows for each guess. The noisy judge sees that score plus random error. With many guesses, the noisy judge tends to pick guesses whose error happened to be high.
 
 ---
-## Slide 7: AtlasOS: Claims Pinned to Evidence
-*Platform plan · about 2.5 minutes*
+## 7. AtlasOS: Claims Pinned to Evidence
+*Platform plan*
 
 **AtlasOS turns papers, course theorems and reports on real failures into claims pinned to their source. Each claim stays locked until a human completes human review.**
 
@@ -94,8 +92,8 @@
 > **Speaker Notes:** AtlasOS is this project's platform plan. It turns raw papers, course theorems and reports on production failures into claims. Each claim is pinned with a SHA-256 code. SHA-256 makes a fingerprint of a file: if the file changes, the code changes. Claims stay locked until an independent human completes Meaning Review. Meaning Review is a person checking what the claim means before anyone may publish it. This keeps unchecked claims and drift out of the record.
 
 ---
-## Slide 8: Where This Rule Holds, and Where It Stops
-*Exact boundary · about 2.0 minutes*
+## 8. Where This Rule Holds, and Where It Stops
+*Exact boundary*
 
 **The direct cause and its limits, with no shortcuts.**
 
@@ -106,8 +104,8 @@
 > **Speaker Notes:** The rule needs an exact check that a computer can run. Open-ended taste and creative writing have no such check. For those tasks, strict pass-fail filtering cannot be applied directly. The gap between score and goal stays open there.
 
 ---
-## Slide 9: What Would Prove This Wrong?
-*Disproof test and stop rules · about 2.5 minutes*
+## 9. What Would Prove This Wrong?
+*Disproof test and stop rules*
 
 **Raise the tries from 4 to 64 against a learned judge (Planning estimate). If the real pass rate on held-back tests keeps rising with no drop, this limit does not bind.**
 
@@ -117,8 +115,8 @@
 > **Speaker Notes:** The disproof test lets the program try more answers, from 4 up to 64, against a learned judge (Planning estimate). A learned judge is a scoring program trained on people's preferences. Then measure the pass rate on held-back tests that the program never saw. If that rate keeps rising with no drop from judge-fooling, the limit does not bind. Pooled test gates share evidence across small groups of test cases before a release decision. A false rollback is the undoing of a good release by mistake.
 
 ---
-## Slide 10: Where the Field May Head
-*Forecast, 2026–2031 · about 2.5 minutes*
+## 10. Where the Field May Head
+*Forecast, 2026–2031*
 
 **Forecast: by 2031, every reasoning system may ship with its own checking engine. It may also keep a growing store of checked solutions mixed with fresh real cases.**
 
@@ -130,8 +128,8 @@
 > **Speaker Notes:** Say plainly that this slide is a forecast and a market view, not a result. Possible products are field-specific checking tools, clean practice-data engines, and hidden-test monitors that catch score tricks early. A hidden test is one the program never sees, so it cannot learn to fool it.
 
 ---
-## Slide 11: How to Apply This to Your System
-*Key Takeaway · about 2.0 minutes*
+## 11. How to Apply This to Your System
+*Key Takeaway*
 
 **Full whitepaper: the companion guide.**
 
@@ -141,3 +139,7 @@
 - Before anyone publishes a claim, complete human review in the review checklist.
 
 > **Speaker Notes:** Close with one concrete step. First, run `python3 labs/run_all_labs.py` and check that the lab numbers from this talk come back. Then pick one trend packet and complete its Meaning Review in the Workbench. Take questions about real production problems where a score can be fooled.
+
+---
+
+*Draft under human review.*

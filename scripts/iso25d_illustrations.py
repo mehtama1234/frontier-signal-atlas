@@ -20,52 +20,52 @@ SIN30 = 0.5
 
 PALETTES: dict[str, dict[str, str]] = {
     "information": {
-        "top": "#4c7296",
-        "left": "#345270",
-        "right": "#22384e",
-        "accent": "#2b4d6e",
-        "glow": "rgba(76,114,150,0.12)",
-        "label": "Information Wall",
+        "top": "#8c725e",
+        "left": "#69574a",
+        "right": "#3d2c22",
+        "accent": "#69574a",
+        "glow": "rgba(105,87,74,0.12)",
+        "label": "Missing Information",
     },
     "waiting_or_movement": {
-        "top": "#2d7a74",
-        "left": "#1f5f5b",
-        "right": "#15423f",
-        "accent": "#1f5f5b",
-        "glow": "rgba(31,95,91,0.12)",
-        "label": "Waiting & Movement Wall",
+        "top": "#b49a84",
+        "left": "#846c59",
+        "right": "#523e31",
+        "accent": "#6b5444",
+        "glow": "rgba(107,84,68,0.12)",
+        "label": "Waiting & Data Movement",
     },
     "feedback_or_delay": {
-        "top": "#c78624",
-        "left": "#9b6412",
-        "right": "#6e4408",
-        "accent": "#8a5a00",
-        "glow": "rgba(138,90,0,0.12)",
-        "label": "Feedback & Delay Wall",
+        "top": "#c7966b",
+        "left": "#966942",
+        "right": "#614127",
+        "accent": "#8c5c34",
+        "glow": "rgba(140,92,52,0.12)",
+        "label": "Feedback & Delay",
     },
     "sample_support": {
-        "top": "#856294",
-        "left": "#644672",
-        "right": "#463052",
-        "accent": "#5f416d",
-        "glow": "rgba(100,70,114,0.12)",
-        "label": "Sample Support Wall",
+        "top": "#786254",
+        "left": "#544136",
+        "right": "#30231b",
+        "accent": "#544136",
+        "glow": "rgba(84,65,54,0.12)",
+        "label": "Rare Cases & Unseen Data",
     },
     "boundary_constraint": {
         "top": "#c25b3a",
-        "left": "#a64b2a",
-        "right": "#75321a",
-        "accent": "#a64b2a",
-        "glow": "rgba(166,75,42,0.14)",
-        "label": "Hard Boundary Wall",
+        "left": "#9e4222",
+        "right": "#6b2a14",
+        "accent": "#9e4222",
+        "glow": "rgba(158,66,34,0.14)",
+        "label": "Hard Physical & Safety Limits",
     },
     "incentive_or_proxy_gap": {
-        "top": "#b5692b",
-        "left": "#8c4d1b",
-        "right": "#5f320f",
-        "accent": "#8c4d1b",
-        "glow": "rgba(140,77,27,0.13)",
-        "label": "Incentive & Proxy Gap Wall",
+        "top": "#a85a32",
+        "left": "#824020",
+        "right": "#522510",
+        "accent": "#824020",
+        "glow": "rgba(130,64,32,0.13)",
+        "label": "Loose Scorecards & Shortcuts",
     },
 }
 
@@ -235,13 +235,13 @@ def render_limit_25d(limit: str) -> str:
         body = "\n  ".join([
             grid,
             iso_box(-3.8, -1.6, 0, 1.4, 2.8, 3.6, p["top"], p["left"], p["right"], ox=ox, oy=oy, scale=sc),
-            iso_box(-2.2, -1.2, 0, 0.9, 2.0, 2.8, "#7a9bb8", p["top"], p["left"], ox=ox, oy=oy, scale=sc, opacity=0.92),
+            iso_box(-2.2, -1.2, 0, 0.9, 2.0, 2.8, "#b49a84", p["top"], p["left"], ox=ox, oy=oy, scale=sc, opacity=0.92),
             iso_box(-0.4, -2.5, 0, 0.8, 1.8, 3.2, "#5c4a42", "#3b2e28", "#261e1a", ox=ox, oy=oy, scale=sc),
             iso_box(-0.4, 0.5, 0, 0.8, 1.8, 3.2, "#5c4a42", "#3b2e28", "#261e1a", ox=ox, oy=oy, scale=sc),
             iso_pipe((-1.3, -0.2, 1.6), (1.7, -0.2, 1.1), p["accent"], ox=ox, oy=oy, scale=sc, width=2.8),
             iso_pipe((-1.3, 0.4, 2.4), (-0.4, 0.8, 2.5), "#a64b2a", ox=ox, oy=oy, scale=sc, dashed=True, width=2.0),
             iso_box(1.8, -1.0, 0, 1.4, 1.8, 1.5, p["top"], p["left"], p["right"], ox=ox, oy=oy, scale=sc),
-            _callout(138, 114, "Rich World Signal", "High detail before cut", "#2b4d6e"),
+            _callout(138, 114, "Rich World Signal", "High detail before cut", "#4d3a2d"),
             _callout(284, 96, "Narrow Channel Cut", "Dropped bits stay gone", "#a64b2a"),
             _callout(430, 152, "Recovered Model", "Capped by passed bits", "#2c221e"),
         ])
@@ -257,15 +257,15 @@ def render_limit_25d(limit: str) -> str:
         body = "\n  ".join([
             grid,
             iso_box(-3.8, -1.8, 0, 1.9, 3.2, 4.0, p["top"], p["left"], p["right"], ox=ox, oy=oy, scale=sc),
-            iso_box(-3.5, -1.5, 4.0, 1.3, 2.6, 0.5, "#68a8a1", p["top"], p["left"], ox=ox, oy=oy, scale=sc, shadow=False),
+            iso_box(-3.5, -1.5, 4.0, 1.3, 2.6, 0.5, "#b49a84", p["top"], p["left"], ox=ox, oy=oy, scale=sc, shadow=False),
             iso_box(-1.5, -0.5, 0.8, 3.0, 0.9, 0.35, "#c78624", "#9b6412", "#6e4408", ox=ox, oy=oy, scale=sc),
             iso_pipe((-1.8, 0.0, 1.4), (1.7, 0.0, 1.4), "#8a5a00", ox=ox, oy=oy, scale=sc, dashed=True, width=2.6),
-            iso_box(1.7, -1.8, 0, 1.1, 1.1, 1.3, "#4c7296", "#345270", "#22384e", ox=ox, oy=oy, scale=sc),
-            iso_box(1.7, -0.3, 0, 1.1, 1.1, 1.3, "#4c7296", "#345270", "#22384e", ox=ox, oy=oy, scale=sc),
-            iso_box(1.7, 1.2, 0, 1.1, 1.1, 1.3, "#4c7296", "#345270", "#22384e", ox=ox, oy=oy, scale=sc),
-            _callout(138, 102, "Off-Chip Memory Tower", "Gigabytes of weights + KV", "#1f5f5b"),
+            iso_box(1.7, -1.8, 0, 1.1, 1.1, 1.3, "#8c725e", "#69574a", "#261b15", ox=ox, oy=oy, scale=sc),
+            iso_box(1.7, -0.3, 0, 1.1, 1.1, 1.3, "#8c725e", "#69574a", "#261b15", ox=ox, oy=oy, scale=sc),
+            iso_box(1.7, 1.2, 0, 1.1, 1.1, 1.3, "#8c725e", "#69574a", "#261b15", ox=ox, oy=oy, scale=sc),
+            _callout(138, 102, "Off-Chip Memory Tower", "Gigabytes of weights + KV", "#5a4537"),
             _callout(284, 150, "Narrow Byte Bridge", "Bandwidth wall = bottleneck", "#8a5a00"),
-            _callout(430, 126, "Waiting Math Cores", "Idle until bytes arrive", "#2b4d6e"),
+            _callout(430, 126, "Waiting Math Cores", "Idle until bytes arrive", "#4d3a2d"),
         ])
         return _svg_frame(
             "Waiting & Movement Wall — Memory Bandwidth Dominates Math",
@@ -320,11 +320,11 @@ def render_limit_25d(limit: str) -> str:
     if limit == "boundary_constraint":
         body = "\n  ".join([
             grid,
-            iso_box(-3.4, -1.6, 0, 2.6, 3.0, 2.0, "#4c7296", "#345270", "#22384e", ox=ox, oy=oy, scale=sc),
+            iso_box(-3.4, -1.6, 0, 2.6, 3.0, 2.0, "#8c725e", "#69574a", "#261b15", ox=ox, oy=oy, scale=sc),
             iso_box(-0.5, -2.4, 0, 0.55, 4.6, 3.8, p["top"], p["left"], p["right"], ox=ox, oy=oy, scale=sc),
             iso_box(0.5, -1.6, 0, 2.6, 3.0, 0.5, "rgba(166,75,42,0.14)", "rgba(166,75,42,0.20)", "rgba(117,50,26,0.26)", ox=ox, oy=oy, scale=sc, stroke="#a64b2a"),
             iso_pipe((-1.2, 0.0, 2.1), (-0.45, 0.0, 2.1), "#8a5a00", ox=ox, oy=oy, scale=sc, width=2.6),
-            _callout(152, 120, "Safe Feasible Region", "Optimum sits on edge", "#2b4d6e"),
+            _callout(152, 120, "Safe Feasible Region", "Optimum sits on edge", "#4d3a2d"),
             _callout(296, 92, "Hard Physical / Safety Wall", "Cannot be averaged away", "#a64b2a"),
             _callout(426, 168, "Forbidden Zone", "Crash or rule breach", "#75321a"),
         ])
@@ -340,12 +340,12 @@ def render_limit_25d(limit: str) -> str:
         grid,
         iso_box(-3.6, -0.8, 0, 1.4, 1.6, 1.0, "#6e5d54", "#4f423b", "#2c221e", ox=ox, oy=oy, scale=sc),
         iso_box(-0.8, -2.6, 0, 1.6, 1.6, 4.0, p["top"], p["left"], p["right"], ox=ox, oy=oy, scale=sc),
-        iso_box(1.4, 0.6, 0, 1.8, 1.6, 1.4, "#2d7a74", "#1f5f5b", "#15423f", ox=ox, oy=oy, scale=sc),
+        iso_box(1.4, 0.6, 0, 1.8, 1.6, 1.4, "#7c6452", "#5a4537", "#3d2c22", ox=ox, oy=oy, scale=sc),
         iso_pipe((-2.2, -0.4, 1.2), (-0.4, -1.8, 3.9), p["accent"], ox=ox, oy=oy, scale=sc, width=2.8),
-        iso_pipe((-2.2, 0.4, 1.0), (1.4, 1.2, 1.5), "#1f5f5b", ox=ox, oy=oy, scale=sc, dashed=True, width=2.0),
+        iso_pipe((-2.2, 0.4, 1.0), (1.4, 1.2, 1.5), "#5a4537", ox=ox, oy=oy, scale=sc, dashed=True, width=2.0),
         _callout(134, 164, "Optimizer Start", "Searches for high score", "#2c221e"),
         _callout(286, 86, "Cheap Proxy Tower", "Agent hacks metric to peak", "#8c4d1b"),
-        _callout(428, 174, "True Real-World Goal", "Left behind by shortcut", "#1f5f5b"),
+        _callout(428, 174, "True Real-World Goal", "Left behind by shortcut", "#5a4537"),
     ])
     return _svg_frame(
         "Incentive & Proxy Gap Wall — Optimizing a Shortcut Splits From Truth",
@@ -463,65 +463,65 @@ def render_pillar_25d(slug: str) -> str:
     if slug == "verifiable-reasoning-and-data-flywheels":
         # 3 branching candidate towers -> 2 rejected at terracotta filter wall, 1 passes elevated verifier arch -> stepped flywheel deck
         shapes = [
-            iso_box(-4.0, -2.4, 0, 1.1, 1.1, 1.8, "#7a9bb8", "#4c7296", "#22384e", ox=ox, oy=oy, scale=sc),
-            iso_box(-4.0, -0.6, 0, 1.1, 1.1, 2.6, "#4c7296", "#345270", "#22384e", ox=ox, oy=oy, scale=sc),
-            iso_box(-4.0, 1.2, 0, 1.1, 1.1, 1.5, "#7a9bb8", "#4c7296", "#22384e", ox=ox, oy=oy, scale=sc),
+            iso_box(-4.0, -2.4, 0, 1.1, 1.1, 1.8, "#b49a84", "#8c725e", "#261b15", ox=ox, oy=oy, scale=sc),
+            iso_box(-4.0, -0.6, 0, 1.1, 1.1, 2.6, "#8c725e", "#69574a", "#261b15", ox=ox, oy=oy, scale=sc),
+            iso_box(-4.0, 1.2, 0, 1.1, 1.1, 1.5, "#b49a84", "#8c725e", "#261b15", ox=ox, oy=oy, scale=sc),
             # Binary Verifier Gate Arch (two pillars + lintel)
             iso_box(-0.9, -2.5, 0, 1.0, 1.4, 3.6, p["top"], p["left"], p["right"], ox=ox, oy=oy, scale=sc),
             iso_box(-0.9, 0.7, 0, 1.0, 1.4, 3.6, p["top"], p["left"], p["right"], ox=ox, oy=oy, scale=sc),
             iso_box(-0.9, -2.5, 3.6, 1.0, 4.6, 0.55, "#e8c7aa", p["top"], p["left"], ox=ox, oy=oy, scale=sc, shadow=False),
             # Stepped Verified Flywheel Memory Deck on right
-            iso_box(1.6, -1.8, 0, 2.4, 3.4, 1.0, "#2d7a74", "#1f5f5b", "#15423f", ox=ox, oy=oy, scale=sc),
-            iso_box(2.0, -1.3, 1.0, 1.6, 2.4, 1.2, "#46948d", "#2d7a74", "#1f5f5b", ox=ox, oy=oy, scale=sc, shadow=False),
-            iso_box(2.4, -0.8, 2.2, 0.8, 1.4, 0.9, "#68a8a1", "#46948d", "#2d7a74", ox=ox, oy=oy, scale=sc, shadow=False),
+            iso_box(1.6, -1.8, 0, 2.4, 3.4, 1.0, "#7c6452", "#5a4537", "#3d2c22", ox=ox, oy=oy, scale=sc),
+            iso_box(2.0, -1.3, 1.0, 1.6, 2.4, 1.2, "#8c725e", "#7c6452", "#5a4537", ox=ox, oy=oy, scale=sc, shadow=False),
+            iso_box(2.4, -0.8, 2.2, 0.8, 1.4, 0.9, "#b49a84", "#8c725e", "#7c6452", ox=ox, oy=oy, scale=sc, shadow=False),
             # Rejected shortcut paths (dashed terracotta) + verified pass-through (teal) + flywheel loop
             iso_pipe((-2.9, -1.8, 1.5), (-0.9, -1.8, 1.5), "#a64b2a", ox=ox, oy=oy, scale=sc, dashed=True, width=2.0),
             iso_pipe((-2.9, 1.7, 1.3), (-0.9, 1.4, 1.3), "#a64b2a", ox=ox, oy=oy, scale=sc, dashed=True, width=2.0),
-            iso_pipe((-2.9, 0.0, 1.8), (1.9, 0.0, 1.8), "#1f5f5b", ox=ox, oy=oy, scale=sc, width=2.8),
+            iso_pipe((-2.9, 0.0, 1.8), (1.9, 0.0, 1.8), "#5a4537", ox=ox, oy=oy, scale=sc, width=2.8),
             iso_pipe((2.8, 1.6, 0.8), (-3.4, 2.2, 0.8), p["accent"], ox=ox, oy=oy, scale=sc, dashed=True, width=1.8),
         ]
     elif slug == "memory-bandwidth-serving-and-hardware-codesign":
         # Disaggregated Prefill Slab + HBM Tower -> 4 parallel INT4 compressed lanes -> 2x2 Batched Decode Core Matrix
         shapes = [
-            iso_box(-4.2, -2.4, 0, 1.8, 2.2, 1.0, "#4c7296", "#345270", "#22384e", ox=ox, oy=oy, scale=sc),
+            iso_box(-4.2, -2.4, 0, 1.8, 2.2, 1.0, "#8c725e", "#69574a", "#261b15", ox=ox, oy=oy, scale=sc),
             iso_box(-4.2, 0.2, 0, 1.8, 2.2, 3.4, p["top"], p["left"], p["right"], ox=ox, oy=oy, scale=sc),
             # 3 parallel INT4 compressed bridge lanes
             iso_box(-1.8, -1.6, 0.7, 2.8, 0.55, 0.35, "#c78624", "#9b6412", "#6e4408", ox=ox, oy=oy, scale=sc),
             iso_box(-1.8, -0.3, 0.7, 2.8, 0.55, 0.35, "#c78624", "#9b6412", "#6e4408", ox=ox, oy=oy, scale=sc),
             iso_box(-1.8, 1.0, 0.7, 2.8, 0.55, 0.35, "#c78624", "#9b6412", "#6e4408", ox=ox, oy=oy, scale=sc),
             # 2x2 Batched Decode Core Matrix on right
-            iso_box(1.4, -2.0, 0, 1.2, 1.5, 1.8, "#2d7a74", "#1f5f5b", "#15423f", ox=ox, oy=oy, scale=sc),
-            iso_box(2.9, -2.0, 0, 1.2, 1.5, 1.8, "#2d7a74", "#1f5f5b", "#15423f", ox=ox, oy=oy, scale=sc),
-            iso_box(1.4, 0.0, 0, 1.2, 1.5, 1.8, "#2d7a74", "#1f5f5b", "#15423f", ox=ox, oy=oy, scale=sc),
-            iso_box(2.9, 0.0, 0, 1.2, 1.5, 1.8, "#2d7a74", "#1f5f5b", "#15423f", ox=ox, oy=oy, scale=sc),
+            iso_box(1.4, -2.0, 0, 1.2, 1.5, 1.8, "#7c6452", "#5a4537", "#3d2c22", ox=ox, oy=oy, scale=sc),
+            iso_box(2.9, -2.0, 0, 1.2, 1.5, 1.8, "#7c6452", "#5a4537", "#3d2c22", ox=ox, oy=oy, scale=sc),
+            iso_box(1.4, 0.0, 0, 1.2, 1.5, 1.8, "#7c6452", "#5a4537", "#3d2c22", ox=ox, oy=oy, scale=sc),
+            iso_box(2.9, 0.0, 0, 1.2, 1.5, 1.8, "#7c6452", "#5a4537", "#3d2c22", ox=ox, oy=oy, scale=sc),
             iso_pipe((-2.4, -1.3, 1.2), (1.4, -1.3, 1.2), "#8a5a00", ox=ox, oy=oy, scale=sc, width=2.3),
             iso_pipe((-2.4, 0.0, 1.2), (1.4, 0.0, 1.2), "#8a5a00", ox=ox, oy=oy, scale=sc, width=2.3),
-            iso_pipe((-2.4, 1.3, 1.2), (1.4, 0.8, 1.2), "#1f5f5b", ox=ox, oy=oy, scale=sc, width=2.3),
+            iso_pipe((-2.4, 1.3, 1.2), (1.4, 0.8, 1.2), "#5a4537", ox=ox, oy=oy, scale=sc, width=2.3),
         ]
     elif slug == "world-models-and-embodied-physical-control":
         # 4D Latent Voxel Cube (2x2x2 mini voxels) -> Render-and-Compare Sightlines -> Robot Arm stopped at Hard Torque Fence
         shapes = [
             # 2x2x2 Latent World Voxel Cube on left
-            iso_box(-4.0, -1.6, 0, 1.1, 1.1, 1.1, "#4c7296", "#345270", "#22384e", ox=ox, oy=oy, scale=sc),
-            iso_box(-2.7, -1.6, 0, 1.1, 1.1, 1.1, "#7a9bb8", "#4c7296", "#345270", ox=ox, oy=oy, scale=sc),
-            iso_box(-4.0, -0.3, 0, 1.1, 1.1, 1.1, "#7a9bb8", "#4c7296", "#345270", ox=ox, oy=oy, scale=sc),
-            iso_box(-2.7, -0.3, 0, 1.1, 1.1, 1.1, "#4c7296", "#345270", "#22384e", ox=ox, oy=oy, scale=sc),
+            iso_box(-4.0, -1.6, 0, 1.1, 1.1, 1.1, "#8c725e", "#69574a", "#261b15", ox=ox, oy=oy, scale=sc),
+            iso_box(-2.7, -1.6, 0, 1.1, 1.1, 1.1, "#b49a84", "#8c725e", "#69574a", ox=ox, oy=oy, scale=sc),
+            iso_box(-4.0, -0.3, 0, 1.1, 1.1, 1.1, "#b49a84", "#8c725e", "#69574a", ox=ox, oy=oy, scale=sc),
+            iso_box(-2.7, -0.3, 0, 1.1, 1.1, 1.1, "#8c725e", "#69574a", "#261b15", ox=ox, oy=oy, scale=sc),
             iso_box(-3.4, -1.0, 1.25, 1.2, 1.2, 1.2, "#c78624", "#9b6412", "#6e4408", ox=ox, oy=oy, scale=sc, shadow=False),
             # Camera / Render-and-Compare prism in center
-            iso_box(-0.7, -1.2, 0.6, 1.4, 2.2, 1.4, "#2d7a74", "#1f5f5b", "#15423f", ox=ox, oy=oy, scale=sc),
+            iso_box(-0.7, -1.2, 0.6, 1.4, 2.2, 1.4, "#7c6452", "#5a4537", "#3d2c22", ox=ox, oy=oy, scale=sc),
             # Articulated robot pedestal + arm halted before Hard Torque Fence
             iso_box(1.3, -0.8, 0, 1.3, 1.4, 1.0, "#5c4a42", "#3b2e28", "#261e1a", ox=ox, oy=oy, scale=sc),
             iso_box(1.7, -0.4, 1.0, 0.6, 0.6, 1.9, "#8a7266", "#5c4a42", "#3b2e28", ox=ox, oy=oy, scale=sc, shadow=False),
             iso_box(1.9, -0.3, 2.5, 1.3, 0.5, 0.45, "#c78624", "#9b6412", "#6e4408", ox=ox, oy=oy, scale=sc, shadow=False),
             # Hard Terracotta Contact/Torque Fence
             iso_box(3.4, -2.2, 0, 0.5, 4.4, 3.7, p["top"], p["left"], p["right"], ox=ox, oy=oy, scale=sc),
-            iso_pipe((-1.6, -0.2, 1.4), (-0.7, -0.2, 1.4), "#2b4d6e", ox=ox, oy=oy, scale=sc, width=2.4),
-            iso_pipe((0.7, -0.2, 1.4), (1.7, -0.2, 2.2), "#1f5f5b", ox=ox, oy=oy, scale=sc, dashed=True, width=2.4),
+            iso_pipe((-1.6, -0.2, 1.4), (-0.7, -0.2, 1.4), "#4d3a2d", ox=ox, oy=oy, scale=sc, width=2.4),
+            iso_pipe((0.7, -0.2, 1.4), (1.7, -0.2, 2.2), "#5a4537", ox=ox, oy=oy, scale=sc, dashed=True, width=2.4),
         ]
     elif slug == "ai-native-software-factories-and-vericoding":
         # Formal Spec Vault -> 3 Sequential Airlock Gates (Type -> Sandbox -> Blast-Radius) -> Scoped Production Deck
         shapes = [
-            iso_box(-4.2, -1.4, 0, 1.4, 2.6, 2.4, "#4c7296", "#345270", "#22384e", ox=ox, oy=oy, scale=sc),
+            iso_box(-4.2, -1.4, 0, 1.4, 2.6, 2.4, "#8c725e", "#69574a", "#261b15", ox=ox, oy=oy, scale=sc),
             # 3 sequential thin mechanical airlock gates
             iso_box(-2.1, -2.0, 0, 0.55, 3.8, 3.0, "#c78624", "#9b6412", "#6e4408", ox=ox, oy=oy, scale=sc),
             iso_box(-0.7, -2.0, 0, 0.55, 3.8, 3.4, p["top"], p["left"], p["right"], ox=ox, oy=oy, scale=sc),
@@ -529,8 +529,8 @@ def render_pillar_25d(slug: str) -> str:
             # Rejected bug cube diverted out to front-left
             iso_box(-1.0, 2.0, 0, 0.9, 0.9, 0.9, "#a64b2a", "#75321a", "#4d1f0e", ox=ox, oy=oy, scale=sc),
             # Verified Scoped Merge Deck on right
-            iso_box(2.1, -1.4, 0, 1.7, 2.6, 2.2, "#2d7a74", "#1f5f5b", "#15423f", ox=ox, oy=oy, scale=sc),
-            iso_pipe((-2.8, -0.1, 1.7), (2.1, -0.1, 1.7), "#1f5f5b", ox=ox, oy=oy, scale=sc, width=2.8),
+            iso_box(2.1, -1.4, 0, 1.7, 2.6, 2.2, "#7c6452", "#5a4537", "#3d2c22", ox=ox, oy=oy, scale=sc),
+            iso_pipe((-2.8, -0.1, 1.7), (2.1, -0.1, 1.7), "#5a4537", ox=ox, oy=oy, scale=sc, width=2.8),
             iso_pipe((-0.4, 0.6, 1.5), (-0.5, 2.0, 0.6), "#a64b2a", ox=ox, oy=oy, scale=sc, dashed=True, width=2.0),
         ]
     elif slug == "alignment-interpretability-and-tool-safety":
@@ -540,13 +540,13 @@ def render_pillar_25d(slug: str) -> str:
             iso_box(-3.6, -2.4, 0, 4.4, 0.45, 2.4, "#5c4a42", "#3b2e28", "#261e1a", ox=ox, oy=oy, scale=sc),
             iso_box(-3.6, 1.9, 0, 4.4, 0.45, 1.2, "#5c4a42", "#3b2e28", "#261e1a", ox=ox, oy=oy, scale=sc),
             # 3 X-Ray Circuit Inspection Slices inside the sandbox
-            iso_box(-3.0, -1.3, 0.2, 0.7, 2.4, 3.2, "#4c7296", "#345270", "#22384e", ox=ox, oy=oy, scale=sc, opacity=0.90),
+            iso_box(-3.0, -1.3, 0.2, 0.7, 2.4, 3.2, "#8c725e", "#69574a", "#261b15", ox=ox, oy=oy, scale=sc, opacity=0.90),
             iso_box(-1.9, -1.3, 0.2, 0.7, 2.4, 3.2, p["top"], p["left"], p["right"], ox=ox, oy=oy, scale=sc, opacity=0.90),
             iso_box(-0.8, -1.3, 0.2, 0.7, 2.4, 3.2, "#c78624", "#9b6412", "#6e4408", ox=ox, oy=oy, scale=sc, opacity=0.90),
             # Human Meaning-Review Drawbridge & Live Tools Deck
             iso_box(0.8, -0.6, 0.9, 1.4, 1.2, 0.35, "#e8c7aa", p["top"], p["left"], ox=ox, oy=oy, scale=sc),
-            iso_box(2.4, -1.4, 0, 1.6, 2.6, 2.3, "#2d7a74", "#1f5f5b", "#15423f", ox=ox, oy=oy, scale=sc),
-            iso_pipe((-0.1, 0.0, 1.6), (2.4, 0.0, 1.6), "#1f5f5b", ox=ox, oy=oy, scale=sc, width=2.6),
+            iso_box(2.4, -1.4, 0, 1.6, 2.6, 2.3, "#7c6452", "#5a4537", "#3d2c22", ox=ox, oy=oy, scale=sc),
+            iso_pipe((-0.1, 0.0, 1.6), (2.4, 0.0, 1.6), "#5a4537", ox=ox, oy=oy, scale=sc, width=2.6),
         ]
     elif slug == "geometry-invariants-and-scientific-discovery":
         # Symmetric Stepped Pyramid (Symmetry Group Invariant) -> Conservation Balance Deck -> Disproof Lab
@@ -559,66 +559,66 @@ def render_pillar_25d(slug: str) -> str:
             iso_box(-0.3, -0.6, 0, 0.9, 1.2, 2.0, "#5c4a42", "#3b2e28", "#261e1a", ox=ox, oy=oy, scale=sc),
             iso_box(-0.7, -1.8, 2.0, 1.7, 3.6, 0.4, "#c78624", "#9b6412", "#6e4408", ox=ox, oy=oy, scale=sc, shadow=False),
             # Wet/Dry Disproof Lab Bench on right
-            iso_box(1.9, -1.6, 0, 2.0, 3.0, 1.4, "#2d7a74", "#1f5f5b", "#15423f", ox=ox, oy=oy, scale=sc),
-            iso_box(2.3, -1.0, 1.4, 0.6, 0.6, 1.5, "#4c7296", "#345270", "#22384e", ox=ox, oy=oy, scale=sc, shadow=False),
+            iso_box(1.9, -1.6, 0, 2.0, 3.0, 1.4, "#7c6452", "#5a4537", "#3d2c22", ox=ox, oy=oy, scale=sc),
+            iso_box(2.3, -1.0, 1.4, 0.6, 0.6, 1.5, "#8c725e", "#69574a", "#261b15", ox=ox, oy=oy, scale=sc, shadow=False),
             iso_box(3.1, 0.1, 1.4, 0.6, 0.6, 1.1, "#c25b3a", "#a64b2a", "#75321a", ox=ox, oy=oy, scale=sc, shadow=False),
             iso_pipe((-2.2, -0.2, 2.2), (0.1, -0.2, 2.2), p["accent"], ox=ox, oy=oy, scale=sc, width=2.4),
-            iso_pipe((1.0, -0.2, 2.2), (2.2, -0.2, 1.9), "#1f5f5b", ox=ox, oy=oy, scale=sc, width=2.4),
+            iso_pipe((1.0, -0.2, 2.2), (2.2, -0.2, 1.9), "#5a4537", ox=ox, oy=oy, scale=sc, width=2.4),
         ]
     elif slug == "strategic-agents-markets-and-collective-cascades":
         # 4 Competing Agent Towers around Central Escrow Vault + Terracotta Circuit-Breaker Damper Wall
         shapes = [
-            iso_box(-3.9, -2.2, 0, 1.1, 1.1, 2.2, "#4c7296", "#345270", "#22384e", ox=ox, oy=oy, scale=sc),
-            iso_box(-3.9, 0.9, 0, 1.1, 1.1, 2.6, "#4c7296", "#345270", "#22384e", ox=ox, oy=oy, scale=sc),
-            iso_box(-1.5, -2.2, 0, 1.1, 1.1, 1.9, "#4c7296", "#345270", "#22384e", ox=ox, oy=oy, scale=sc),
-            iso_box(-1.5, 0.9, 0, 1.1, 1.1, 2.4, "#4c7296", "#345270", "#22384e", ox=ox, oy=oy, scale=sc),
+            iso_box(-3.9, -2.2, 0, 1.1, 1.1, 2.2, "#8c725e", "#69574a", "#261b15", ox=ox, oy=oy, scale=sc),
+            iso_box(-3.9, 0.9, 0, 1.1, 1.1, 2.6, "#8c725e", "#69574a", "#261b15", ox=ox, oy=oy, scale=sc),
+            iso_box(-1.5, -2.2, 0, 1.1, 1.1, 1.9, "#8c725e", "#69574a", "#261b15", ox=ox, oy=oy, scale=sc),
+            iso_box(-1.5, 0.9, 0, 1.1, 1.1, 2.4, "#8c725e", "#69574a", "#261b15", ox=ox, oy=oy, scale=sc),
             # Central Escrow Clearinghouse Vault
             iso_box(-2.8, -0.8, 0, 1.4, 1.4, 3.2, p["top"], p["left"], p["right"], ox=ox, oy=oy, scale=sc),
             # Circuit Breaker Damper Wall + Stabilized Market Deck
             iso_box(0.8, -2.2, 0, 0.6, 4.4, 3.6, "#c25b3a", "#a64b2a", "#75321a", ox=ox, oy=oy, scale=sc),
-            iso_box(2.1, -1.4, 0, 1.8, 2.6, 1.8, "#2d7a74", "#1f5f5b", "#15423f", ox=ox, oy=oy, scale=sc),
+            iso_box(2.1, -1.4, 0, 1.8, 2.6, 1.8, "#7c6452", "#5a4537", "#3d2c22", ox=ox, oy=oy, scale=sc),
             iso_pipe((-2.8, -1.6, 2.0), (-2.1, -0.1, 2.5), "#8a5a00", ox=ox, oy=oy, scale=sc, width=2.2),
             iso_pipe((-1.4, -0.1, 2.4), (0.8, -0.1, 2.4), "#a64b2a", ox=ox, oy=oy, scale=sc, dashed=True, width=2.4),
-            iso_pipe((1.4, -0.1, 1.7), (2.1, -0.1, 1.7), "#1f5f5b", ox=ox, oy=oy, scale=sc, width=2.6),
+            iso_pipe((1.4, -0.1, 1.7), (2.1, -0.1, 1.7), "#5a4537", ox=ox, oy=oy, scale=sc, width=2.6),
         ]
     elif slug == "energy-grid-and-power-control":
         shapes = [
             iso_box(-4.2, -1.8, 0, 1.5, 3.2, 3.6, "#c78624", "#9b6412", "#6e4408", ox=ox, oy=oy, scale=sc),
             iso_box(-2.2, -1.2, 0.8, 2.8, 0.7, 0.4, p["top"], p["left"], p["right"], ox=ox, oy=oy, scale=sc),
             iso_box(-2.2, 0.3, 0.8, 2.8, 0.7, 0.4, p["top"], p["left"], p["right"], ox=ox, oy=oy, scale=sc),
-            iso_box(1.1, -2.0, 0, 1.3, 1.6, 2.8, "#2d7a74", "#1f5f5b", "#15423f", ox=ox, oy=oy, scale=sc),
-            iso_box(2.7, -1.6, 0, 1.3, 2.8, 2.2, "#4c7296", "#345270", "#22384e", ox=ox, oy=oy, scale=sc),
+            iso_box(1.1, -2.0, 0, 1.3, 1.6, 2.8, "#7c6452", "#5a4537", "#3d2c22", ox=ox, oy=oy, scale=sc),
+            iso_box(2.7, -1.6, 0, 1.3, 2.8, 2.2, "#8c725e", "#69574a", "#261b15", ox=ox, oy=oy, scale=sc),
             iso_pipe((-2.7, -0.8, 1.5), (1.1, -0.8, 1.5), "#8a5a00", ox=ox, oy=oy, scale=sc, width=2.8),
-            iso_pipe((2.4, -0.4, 1.6), (2.8, -0.4, 1.6), "#1f5f5b", ox=ox, oy=oy, scale=sc, width=2.6),
+            iso_pipe((2.4, -0.4, 1.6), (2.8, -0.4, 1.6), "#5a4537", ox=ox, oy=oy, scale=sc, width=2.6),
         ]
     elif slug == "physical-sensing-and-new-senses":
         shapes = [
             # Multi-pixel deformable tactile pad on left
-            iso_box(-4.1, -2.0, 0, 0.9, 0.9, 1.0, "#2d7a74", "#1f5f5b", "#15423f", ox=ox, oy=oy, scale=sc),
-            iso_box(-3.0, -2.0, 0, 0.9, 0.9, 1.6, "#4c7296", "#345270", "#22384e", ox=ox, oy=oy, scale=sc),
-            iso_box(-4.1, -0.8, 0, 0.9, 0.9, 1.8, "#4c7296", "#345270", "#22384e", ox=ox, oy=oy, scale=sc),
+            iso_box(-4.1, -2.0, 0, 0.9, 0.9, 1.0, "#7c6452", "#5a4537", "#3d2c22", ox=ox, oy=oy, scale=sc),
+            iso_box(-3.0, -2.0, 0, 0.9, 0.9, 1.6, "#8c725e", "#69574a", "#261b15", ox=ox, oy=oy, scale=sc),
+            iso_box(-4.1, -0.8, 0, 0.9, 0.9, 1.8, "#8c725e", "#69574a", "#261b15", ox=ox, oy=oy, scale=sc),
             iso_box(-3.0, -0.8, 0, 0.9, 0.9, 1.2, "#c78624", "#9b6412", "#6e4408", ox=ox, oy=oy, scale=sc),
             # Fusion prism in center
             iso_box(-0.9, -1.6, 0, 1.8, 2.8, 2.4, p["top"], p["left"], p["right"], ox=ox, oy=oy, scale=sc),
             # Contact reflex actuator on right
             iso_box(1.9, -1.4, 0, 1.8, 2.4, 1.5, "#5c4a42", "#3b2e28", "#261e1a", ox=ox, oy=oy, scale=sc),
             iso_box(2.3, -0.8, 1.5, 1.0, 1.2, 1.6, "#c25b3a", "#a64b2a", "#75321a", ox=ox, oy=oy, scale=sc, shadow=False),
-            iso_pipe((-2.1, -1.2, 1.4), (-0.9, -0.4, 1.6), "#1f5f5b", ox=ox, oy=oy, scale=sc, width=2.4),
-            iso_pipe((0.9, -0.2, 1.5), (1.9, -0.2, 1.5), "#2b4d6e", ox=ox, oy=oy, scale=sc, width=2.8),
+            iso_pipe((-2.1, -1.2, 1.4), (-0.9, -0.4, 1.6), "#5a4537", ox=ox, oy=oy, scale=sc, width=2.4),
+            iso_pipe((0.9, -0.2, 1.5), (1.9, -0.2, 1.5), "#4d3a2d", ox=ox, oy=oy, scale=sc, width=2.8),
         ]
     elif slug == "nature-climate-and-earth-systems":
         shapes = [
             # Elevated satellite sensors on left
-            iso_box(-3.9, -1.6, 2.2, 1.1, 1.1, 0.7, "#4c7296", "#345270", "#22384e", ox=ox, oy=oy, scale=sc),
-            iso_box(-3.5, 0.5, 1.7, 1.1, 1.1, 0.7, "#2d7a74", "#1f5f5b", "#15423f", ox=ox, oy=oy, scale=sc),
+            iso_box(-3.9, -1.6, 2.2, 1.1, 1.1, 0.7, "#8c725e", "#69574a", "#261b15", ox=ox, oy=oy, scale=sc),
+            iso_box(-3.5, 0.5, 1.7, 1.1, 1.1, 0.7, "#7c6452", "#5a4537", "#3d2c22", ox=ox, oy=oy, scale=sc),
             # Layered Earth digital twin cube in center
-            iso_box(-1.3, -1.8, 0, 2.4, 3.2, 0.9, "#2d7a74", "#1f5f5b", "#15423f", ox=ox, oy=oy, scale=sc),
-            iso_box(-1.1, -1.5, 0.9, 2.0, 2.6, 0.9, "#4c7296", "#345270", "#22384e", ox=ox, oy=oy, scale=sc, shadow=False),
+            iso_box(-1.3, -1.8, 0, 2.4, 3.2, 0.9, "#7c6452", "#5a4537", "#3d2c22", ox=ox, oy=oy, scale=sc),
+            iso_box(-1.1, -1.5, 0.9, 2.0, 2.6, 0.9, "#8c725e", "#69574a", "#261b15", ox=ox, oy=oy, scale=sc, shadow=False),
             iso_box(-0.9, -1.2, 1.8, 1.6, 2.0, 0.8, p["top"], p["left"], p["right"], ox=ox, oy=oy, scale=sc, shadow=False),
             # Early warning & dispatch tower on right
             iso_box(2.0, -1.4, 0, 1.7, 2.6, 2.8, "#c78624", "#9b6412", "#6e4408", ox=ox, oy=oy, scale=sc),
-            iso_pipe((-2.8, -1.0, 2.3), (-0.8, -0.6, 2.1), "#2b4d6e", ox=ox, oy=oy, scale=sc, dashed=True, width=2.2),
-            iso_pipe((1.1, -0.2, 1.6), (2.0, -0.2, 1.8), "#1f5f5b", ox=ox, oy=oy, scale=sc, width=2.6),
+            iso_pipe((-2.8, -1.0, 2.3), (-0.8, -0.6, 2.1), "#4d3a2d", ox=ox, oy=oy, scale=sc, dashed=True, width=2.2),
+            iso_pipe((1.1, -0.2, 1.6), (2.0, -0.2, 1.8), "#5a4537", ox=ox, oy=oy, scale=sc, width=2.6),
         ]
     else:
         # information-convexity-causality-and-quorum-ops: Causal Fork -> Stepped Convex Bowl -> 3-of-5 Quorum Ring
@@ -632,21 +632,21 @@ def render_pillar_25d(slug: str) -> str:
             iso_box(-0.4, -1.1, 0.7, 1.2, 2.0, 0.5, "#8a7266", "#5c4a42", "#3b2e28", ox=ox, oy=oy, scale=sc, shadow=False),
             iso_box(0.0, -0.4, 1.2, 0.5, 0.6, 0.7, "#c25b3a", "#a64b2a", "#75321a", ox=ox, oy=oy, scale=sc, shadow=False),
             # 3-of-5 Quorum Consensus Nodes on right (3 committed teal + 2 muted partitioned)
-            iso_box(2.1, -2.0, 0, 0.9, 0.9, 2.0, "#2d7a74", "#1f5f5b", "#15423f", ox=ox, oy=oy, scale=sc),
-            iso_box(3.3, -1.1, 0, 0.9, 0.9, 2.0, "#2d7a74", "#1f5f5b", "#15423f", ox=ox, oy=oy, scale=sc),
-            iso_box(2.1, -0.2, 0, 0.9, 0.9, 2.0, "#2d7a74", "#1f5f5b", "#15423f", ox=ox, oy=oy, scale=sc),
+            iso_box(2.1, -2.0, 0, 0.9, 0.9, 2.0, "#7c6452", "#5a4537", "#3d2c22", ox=ox, oy=oy, scale=sc),
+            iso_box(3.3, -1.1, 0, 0.9, 0.9, 2.0, "#7c6452", "#5a4537", "#3d2c22", ox=ox, oy=oy, scale=sc),
+            iso_box(2.1, -0.2, 0, 0.9, 0.9, 2.0, "#7c6452", "#5a4537", "#3d2c22", ox=ox, oy=oy, scale=sc),
             iso_box(3.3, 1.0, 0, 0.9, 0.9, 0.8, "#b8a898", "#8c7d70", "#66584f", ox=ox, oy=oy, scale=sc),
-            iso_pipe((-3.1, -1.4, 1.8), (-2.5, -0.2, 1.6), "#2b4d6e", ox=ox, oy=oy, scale=sc, width=2.2),
+            iso_pipe((-3.1, -1.4, 1.8), (-2.5, -0.2, 1.6), "#4d3a2d", ox=ox, oy=oy, scale=sc, width=2.2),
             iso_pipe((-1.4, -0.1, 1.4), (0.2, -0.1, 1.6), "#8a5a00", ox=ox, oy=oy, scale=sc, width=2.2),
-            iso_pipe((1.3, -0.1, 1.4), (2.1, -0.5, 1.5), "#1f5f5b", ox=ox, oy=oy, scale=sc, width=2.6),
+            iso_pipe((1.3, -0.1, 1.4), (2.1, -0.5, 1.5), "#5a4537", ox=ox, oy=oy, scale=sc, width=2.6),
         ]
 
     body = "\n  ".join([
         grid,
         *shapes,
-        _callout(128, 102, b1_t, b1_s, "#2b4d6e"),
+        _callout(128, 102, b1_t, b1_s, "#4d3a2d"),
         _callout(284, 84, b2_t, b2_s, p["accent"]),
-        _callout(436, 104, b3_t, b3_s, "#1f5f5b"),
+        _callout(436, 104, b3_t, b3_s, "#5a4537"),
     ])
     return _svg_frame(
         meta["title"],

@@ -7,18 +7,18 @@ review_status: draft_awaiting_meaning_review
 ---
 
 # Multimodal Grounding, Fusion & New-Sense Intelligence
-## Topic 20 — A Zero-Background, First-Principles Keynote
+## Combining vision, sound, text, and new sensors without blind spots or shortcuts
 
-- **7** source-pinned frontier subtopics | **4** hard physical, information, and incentive walls
-- Anchored in `mit-mmai-concepts-research`
-- **No analogies. No buzzwords. No unverified claims.**
-- **Review Gate:** `claims_allowed: false` (`review_status: draft_awaiting_meaning_review`)
+- Why fast text or image streams starve slower sensors during joint training.
+- How alignment design preserves fine private details and exact word order.
+- How sparse routing and flat memory keep long-horizon sensor agents affordable.
+- Why training on real operational cost catches visual shortcuts early.
 
 <!-- Speaker Notes: Welcome to Topic 20. Today we trace what happens when AI programs combine text, images, touch, smell, screen clicks, and real operational decisions. Every explanation starts from zero background and pins its claims to real hashes. -->
 
 ---
 
-# Start From Zero: Combining Multiple Senses Without Blind Spots
+# Combining Multiple Senses Without Blind Spots
 
 - Real decisions rarely depend on text alone; they combine text, photos, audio, touch, and live sensor readings.
 - Scoring each stream separately and adding the numbers misses joint clues that only exist when both streams meet.
@@ -177,7 +177,7 @@ review_status: draft_awaiting_meaning_review
 
 ---
 
-# What This Keynote Does Not Show
+# Limits of This Talk
 
 - **No Human-Approved Production Claims (`claims_allowed: false`):** All seven subtopics remain `draft_awaiting_meaning_review` until human review completes.
 - **No Unaudited Clinical or Industrial Deployment:** Medical, manufacturing, and transit deployments require local validation, sensor calibration, and operator compliance testing.

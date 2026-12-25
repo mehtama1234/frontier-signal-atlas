@@ -1,7 +1,7 @@
 {
   "schemaVersion": "1.1.0",
   "sourceDir": "docs/stage",
-  "sourceDigest": "4459340c752a0821b49b58fd16fad1d7f9932cb245b649155660d8a7a5876ed3",
+  "sourceDigest": "61a2b4e68784937bd52c4038fd92f747a35ed8b141efb872bf8c868874942ca3",
   "counts": {
     "total": 46,
     "keynotes": 24,
@@ -34,7 +34,7 @@
       "slug": "01-big-picture-frontier-ai-keynote",
       "kind": "keynote",
       "title": "Why Modern AI Hits Six Hard Walls",
-      "subtitle": "A Zero-Background, First-Principles Keynote",
+      "subtitle": "What actually happens inside AI systems, and why real-world limits decide what works",
       "topicNumber": null,
       "primaryLimit": "information",
       "visualPlateId": "six_limits_radar",
@@ -46,12 +46,12 @@
         {
           "index": 1,
           "title": "Why Modern AI Hits Six Hard Walls",
-          "subtitle": "A Zero-Background, First-Principles Keynote",
+          "subtitle": "What actually happens inside AI systems, and why real-world limits decide what works",
           "bullets": [
-            "**44** course repositories | **582** verified plain-language briefs | **378** CPU labs",
-            "**20** frontier topics | **95** source-pinned subtopics",
-            "**No analogies. No buzzwords. No unverified claims.**",
-            "**Review Gate:** `claims_allowed: false` (human review required before final approval)"
+            "Strip away technical labels to see what an AI program actually computes.",
+            "Trace why real deployments hit six physical, data, time, and rule walls.",
+            "See how concrete arithmetic exposes memory stalls, score traps, and control drift.",
+            "Walk through five practical system designs built around those hard limits."
           ],
           "table": [],
           "visualCue": "",
@@ -61,7 +61,7 @@
         },
         {
           "index": 2,
-          "title": "Start From Zero: What an AI Program Actually Does",
+          "title": "What an AI Program Actually Does",
           "subtitle": "",
           "bullets": [
             "An AI program stores billions of fixed numbers.",
@@ -301,7 +301,7 @@
         },
         {
           "index": 14,
-          "title": "What This Keynote Does Not Show",
+          "title": "Limits of This Talk",
           "subtitle": "",
           "bullets": [
             "**No Human-Approved Production Claims Yet (`claims_allowed: false`):** All 95 subtopics and 582 course briefs remain gated until independent human review in `/blind`.",
@@ -318,7 +318,7 @@
       ],
       "evidencePins": [],
       "sourceFile": "docs/stage/01-big-picture-frontier-ai-keynote.md",
-      "wordCount": 1917,
+      "wordCount": 1932,
       "htmlUrl": "/stage/decks/01-big-picture-frontier-ai-keynote.html",
       "pptxUrl": "/stage/pptx/01-big-picture-frontier-ai-keynote.pptx",
       "pdfUrl": "/stage/pdf/01-big-picture-frontier-ai-keynote.pdf"
@@ -327,7 +327,7 @@
       "slug": "02-big-picture-frontier-ai-whitepaper",
       "kind": "whitepaper",
       "title": "The Six Hard Limits of Modern AI",
-      "subtitle": "A Zero-Background, First-Principles Executive Whitepaper (Stage Edition)",
+      "subtitle": "How physical, data, time, and rule limits shape every real AI system",
       "topicNumber": null,
       "primaryLimit": "information",
       "visualPlateId": "architecture_two_plane",
@@ -341,8 +341,8 @@
       "claimsAllowed": false,
       "sections": [
         {
-          "id": "1-start-from-zero-what-an-ai-program-actually-is",
-          "heading": "1. Start From Zero: What an AI Program Actually Is",
+          "id": "1-what-an-ai-program-actually-is",
+          "heading": "1. What an AI Program Actually Is",
           "body": "An AI program stores billions of fixed numbers. When you send a question, photo, or sensor reading, the computer turns your input into numbers. It multiplies each input number `x` by a stored number `w` and adds the results together.\n\nFor example, if `x = 2` and `w = 3`, the step computes `2 * 3 + 1 = 7`. Repeating that basic arithmetic across billions of stored numbers picks the next word, image dot, or motor step.\n\nTwo separate phases govern every AI system:\n\n1. **Training:** The computer checks its outputs against past examples and adjusts its billions of stored numbers to shrink mistakes.\n2. **Running:** The stored numbers stay fixed. The computer multiplies your new input through those numbers and returns an answer.\n\nEvery engineering failure in modern AI occurs because a physical or logical limit stops one of those two phases.",
           "subsections": [],
           "hasHorizon": false,
@@ -412,8 +412,8 @@
           "hasCommercial": true
         },
         {
-          "id": "6-what-this-whitepaper-does-not-show",
-          "heading": "6. What This Whitepaper Does Not Show",
+          "id": "6-scope-and-limits",
+          "heading": "6. Scope and Limits",
           "body": "1. **No Human-Approved Claims Yet (`claims_allowed: false`):** All **95** frontier subtopics and **582** course briefs remain in `draft_awaiting_meaning_review` status until an independent human reviewer completes review in `/blind`.\n2. **No Measured Live GPU Benchmarks:** All chip figures come from pinned catalog specs and deterministic math, not an attached live GPU cluster.\n3. **No Universal Fix:** Every engineering method carries an explicit condition where the answer flips and a concrete test that proves it wrong.",
           "subsections": [],
           "hasHorizon": false,
@@ -423,7 +423,7 @@
       "slides": [],
       "evidencePins": [],
       "sourceFile": "docs/stage/02-big-picture-frontier-ai-whitepaper.md",
-      "wordCount": 1848,
+      "wordCount": 1782,
       "htmlUrl": "/stage/whitepapers/02-big-picture-frontier-ai-whitepaper.html",
       "pptxUrl": null,
       "pdfUrl": "/stage/pdf/02-big-picture-frontier-ai-whitepaper.pdf"
@@ -431,8 +431,8 @@
     {
       "slug": "03-efficient-ai-and-silicon-roofline-keynote",
       "kind": "keynote",
-      "title": "Why Fast AI Chips Sit Empty",
-      "subtitle": "Hardware First Principles & The Five Real Fixes",
+      "title": "Why Fast Chips Still Wait",
+      "subtitle": "Memory movement, power limits, and how modern hardware runs AI",
       "topicNumber": null,
       "primaryLimit": "waiting_or_movement",
       "visualPlateId": "iso_silicon_roofline",
@@ -443,13 +443,13 @@
       "slides": [
         {
           "index": 1,
-          "title": "Why Fast AI Chips Sit Empty",
-          "subtitle": "Hardware First Principles & The Five Real Fixes",
+          "title": "Why Fast Chips Still Wait",
+          "subtitle": "Memory movement, power limits, and how modern hardware runs AI",
           "bullets": [
-            "Grounded in MIT 6.5940 & RooflineOS (`mit-65940-efficient-ai-concepts-research`)",
-            "Covers **6** pinned chips and **5** hardware families",
-            "**No analogies. No unexplained acronyms. No invented benchmarks.**",
-            "**Review Gate:** `claims_allowed: false` | `execution_authorized: false`"
+            "Why fast calculators sit idle while wires haul billions of stored numbers.",
+            "Real hardware arithmetic across six chips and five silicon families.",
+            "Five engineering fixes for live serving, smaller numbers, edge chips, clusters, and video.",
+            "Fail-closed safety checks before any software changes live hardware settings."
           ],
           "table": [],
           "visualCue": "",
@@ -675,7 +675,7 @@
         },
         {
           "index": 12,
-          "title": "What This Hardware Keynote Does Not Show",
+          "title": "Limits of This Talk",
           "subtitle": "",
           "bullets": [
             "**No Live GPU Cluster Acceptance Yet (`claims_allowed: false`):** All catalog math and canary rollouts are verified in local Zero-GPU rehearsal; live NVIDIA hardware calibration remains on `HOLD`.",
@@ -691,7 +691,7 @@
       ],
       "evidencePins": [],
       "sourceFile": "docs/stage/03-efficient-ai-and-silicon-roofline-keynote.md",
-      "wordCount": 1606,
+      "wordCount": 1617,
       "htmlUrl": "/stage/decks/03-efficient-ai-and-silicon-roofline-keynote.html",
       "pptxUrl": "/stage/pptx/03-efficient-ai-and-silicon-roofline-keynote.pptx",
       "pdfUrl": "/stage/pdf/03-efficient-ai-and-silicon-roofline-keynote.pdf"
@@ -699,11 +699,11 @@
     {
       "slug": "04-investor-and-enterprise-pitch-deck",
       "kind": "keynote",
-      "title": "Frontier Signal Atlas & RooflineOS",
-      "subtitle": "Investor & Enterprise Product Pitch Deck (Stage Edition)",
+      "title": "Turning AI Research Into Verified Decisions",
+      "subtitle": "How we connect evidence, hardware reality, and human review in one platform",
       "topicNumber": null,
       "primaryLimit": "waiting_or_movement",
-      "visualPlateId": "architecture_two_plane",
+      "visualPlateId": "iso_silicon_roofline",
       "sectionPlates": [],
       "reviewStatus": "draft_awaiting_meaning_review",
       "claimsAllowed": false,
@@ -711,18 +711,18 @@
       "slides": [
         {
           "index": 1,
-          "title": "Frontier Signal Atlas & RooflineOS",
-          "subtitle": "Investor & Enterprise Product Pitch Deck (Stage Edition)",
+          "title": "Turning AI Research Into Verified Decisions",
+          "subtitle": "How we connect evidence, hardware reality, and human review in one platform",
           "bullets": [
-            "**Two Governed Planes:** Research provenance (`Frontier Signal Atlas`) plus hardware planning (`RooflineOS`)",
-            "**Pinned Corpus:** **44** course repositories | **582** plain-language briefs | **378** CPU labs | **20** fields | **95** subtopics",
-            "**No analogies. No buzzwords. No invented customer revenue or benchmark claims.**",
-            "**Review Gate:** `claims_allowed: false` | `review_status: draft_awaiting_meaning_review`"
+            "Why AI teams burn capital on short demos that break under real hardware and data limits.",
+            "One governed workflow linking pinned research evidence with hardware roofline planning.",
+            "Plain-English briefs, fast CPU verification labs, and strict human review gates.",
+            "Enterprise packaging, durable moats, and concrete milestones over the next five years."
           ],
           "table": [],
           "visualCue": "",
-          "visualPlateId": "architecture_two_plane",
-          "visualCaption": "Two-Plane System & Human Audit Log",
+          "visualPlateId": "iso_silicon_roofline",
+          "visualCaption": "2.5D Cutaway: Slow Main Memory vs. Fast Local Memory",
           "speakerNotes": "Welcome. This twelve-slide deck presents Frontier Signal Atlas and RooflineOS using plain arithmetic, pinned repository counts, and honest external gates. Every draft claim stays at claims_allowed: false until independent human review completes."
         },
         {
@@ -808,7 +808,7 @@
         },
         {
           "index": 6,
-          "title": "6. Zero-Background Editorial & Course System",
+          "title": "6. Plain-Language Research & Course System",
           "subtitle": "",
           "bullets": [
             "**Structured Coverage:** **20** frontier fields, **95** source-pinned subtopics, **44** course repositories, and **582** plain-language briefs.",
@@ -825,7 +825,7 @@
         },
         {
           "index": 7,
-          "title": "7. Live Proof & Verification Gates (Zero Fabricated Numbers)",
+          "title": "7. Live Proof & Verification Gates",
           "subtitle": "",
           "bullets": [
             "**100% SHA-256 Provenance:** Automated gates reject any whitepaper, deck, or subtopic missing a valid `64`-character source hash.",
@@ -929,7 +929,7 @@
         },
         {
           "index": 12,
-          "title": "12. What This Deck Does Not Show",
+          "title": "12. Limits of This Talk",
           "subtitle": "",
           "bullets": [
             "**No Human-Approved Production Claims (`claims_allowed: false`):** All **95** subtopics, **582** course briefs, and pitch summaries remain in `draft_awaiting_meaning_review` status.",
@@ -946,7 +946,7 @@
       ],
       "evidencePins": [],
       "sourceFile": "docs/stage/04-investor-and-enterprise-pitch-deck.md",
-      "wordCount": 1572,
+      "wordCount": 1580,
       "htmlUrl": "/stage/decks/04-investor-and-enterprise-pitch-deck.html",
       "pptxUrl": "/stage/pptx/04-investor-and-enterprise-pitch-deck.pptx",
       "pdfUrl": "/stage/pdf/04-investor-and-enterprise-pitch-deck.pdf"
@@ -954,8 +954,8 @@
     {
       "slug": "05-frontier-startup-whitespace-and-patent-deck",
       "kind": "keynote",
-      "title": "Cross-Industry AI Frontier, Startup White Space & Patent Dossier",
-      "subtitle": "Conference, Investor & Enterprise Master Keynote (18 Slides)",
+      "title": "Where AI Breaks — And Where Real Companies Win",
+      "subtitle": "Energy, sensing, biology, software, robotics, and chips over the next five years",
       "topicNumber": null,
       "primaryLimit": "information",
       "visualPlateId": "architecture_two_plane",
@@ -966,13 +966,13 @@
       "slides": [
         {
           "index": 1,
-          "title": "Cross-Industry AI Frontier, Startup White Space & Patent Dossier",
-          "subtitle": "Conference, Investor & Enterprise Master Keynote (18 Slides)",
+          "title": "Where AI Breaks — And Where Real Companies Win",
+          "subtitle": "Energy, sensing, biology, software, robotics, and chips over the next five years",
           "bullets": [
-            "**Six Audited Verticals:** Energy & 800 VDC, Sensing, Bio & Wet Labs, Software Factories, Robotics, Silicon & Trust",
-            "**Pinned Corpus:** **44** course repos | **582** plain-language briefs | **378** CPU labs | **20** topics | **94** counted trends",
-            "**Strict Editorial Standard:** Plain arithmetic, verified CPC classes, zero analogies, zero buzzwords, zero fabricated patents",
-            "**Review Gate:** `claims_allowed: false` | `review_status: draft_awaiting_meaning_review`"
+            "Why capital crowds into thin software demos while durable value sits at six hard walls.",
+            "Industry-by-industry breakdown across energy, sensing, biology, software, robotics, and chips.",
+            "Where crowded patent thickets block newcomers and where defensible openings remain.",
+            "Plain unit economics, build-versus-buy rules, and falsifiable milestones through 2031."
           ],
           "table": [],
           "visualCue": "",
@@ -982,7 +982,7 @@
         },
         {
           "index": 2,
-          "title": "2. Start From Zero: Where AI Research Ends and Real Businesses Begin",
+          "title": "2. Where AI Research Ends and Real Businesses Begin",
           "subtitle": "",
           "bullets": [
             "An AI program stores billions of fixed numbers and multiplies new inputs against them to pick words or actions.",
@@ -1343,7 +1343,7 @@
         },
         {
           "index": 18,
-          "title": "18. What This Keynote Does Not Show",
+          "title": "18. Limits of This Talk",
           "subtitle": "",
           "bullets": [
             "**Not Legal Patent Advice:** Verified CPC classes (`H05K 7/20`, `G01S 13/931`, `G16B 15/00`, `G06F 21/53`, `B25J 9/16`, `G06F 9/50`) and public filings (`US11994615`, `WO2020016579A2`, `US12293272B1`, `TDCommons 12645`) are research inputs. They are not formal freedom-to-operate opinions.",
@@ -1360,7 +1360,7 @@
       ],
       "evidencePins": [],
       "sourceFile": "docs/stage/05-frontier-startup-whitespace-and-patent-deck.md",
-      "wordCount": 2796,
+      "wordCount": 2792,
       "htmlUrl": "/stage/decks/05-frontier-startup-whitespace-and-patent-deck.html",
       "pptxUrl": "/stage/pptx/05-frontier-startup-whitespace-and-patent-deck.pptx",
       "pdfUrl": "/stage/pdf/05-frontier-startup-whitespace-and-patent-deck.pdf"
@@ -1368,8 +1368,8 @@
     {
       "slug": "05-startup-landscape-whitespace-and-patent-whitepaper",
       "kind": "whitepaper",
-      "title": "Cross-Industry Frontier, Startup Landscape, White Space & Patent Dossier",
-      "subtitle": "A Zero-Background Executive Whitepaper Across Six AI Verticals (Stage Edition)",
+      "title": "Where AI Breaks — And Where Real Companies Win",
+      "subtitle": "Research frontiers, startup gaps, and patent walls across six industries",
       "topicNumber": null,
       "primaryLimit": "information",
       "visualPlateId": "patent_heatmap",
@@ -1383,8 +1383,8 @@
       "claimsAllowed": false,
       "sections": [
         {
-          "id": "1-start-from-zero-why-startup-markets-crowd-around-easy-demos-and-miss-hard-walls",
-          "heading": "1. Start From Zero: Why Startup Markets Crowd Around Easy Demos and Miss Hard Walls",
+          "id": "1-why-startup-markets-crowd-around-easy-demos-and-miss-hard-walls",
+          "heading": "1. Why Startup Markets Crowd Around Easy Demos and Miss Hard Walls",
           "body": "An AI program stores billions of fixed numbers and multiplies new inputs against them to pick words, actions, or measurements. Building a short demo that looks impressive for 30 seconds is now cheap and fast. Running that same system safely at full industrial scale hits six hard physical or logical walls.\n\nThose six walls are:\n1. **Boundary Constraints (`boundary_constraint`):** Hard heat, voltage, memory, force, or permission limits that crash a system instantly when crossed.\n2. **Information (`information`):** Facts never measured by sensors or erased by early rounding cannot be recovered later.\n3. **Sample Support (`sample_support`):** Statistical programs fail in empty corners where too few real experiments exist.\n4. **Score Gaps (`incentive_or_proxy_gap`):** Programs raise loose scores without solving the real operational job.\n5. **Feedback and Delay (`feedback_or_delay`):** Small step errors multiply before a fresh sensor reading arrives.\n6. **Waiting and Movement (`waiting_or_movement`):** Carrying billions of numbers across chip wires takes far longer than multiplying them.\n\nVenture capital crowds into easy software wrappers where demos look polished in a single week. Durable white space sits directly at the six hard walls, where paying operators face measurable downtime, capital waste, or compliance blocks.",
           "subsections": [],
           "hasHorizon": false,
@@ -1446,8 +1446,8 @@
           "hasCommercial": true
         },
         {
-          "id": "5-what-this-whitepaper-does-not-show",
-          "heading": "5. What This Whitepaper Does Not Show",
+          "id": "5-scope-and-limits",
+          "heading": "5. Scope and Limits",
           "body": "Honest scope boundaries keep decisions grounded in verified evidence:\n\n- **No Legal Freedom-to-Operate Opinion:** This dossier lists verified CPC classes, public filings (`US11994615`, `WO2020016579A2`, `US12293272B1`), and public disclosures (`TDCommons 12645`), not formal patent counsel clearance.\n- **No Unverified Startup Revenue or Customer Counts:** Funding figures (`Decart $300M`, `Odyssey $310M`, `Eaton/Boyd $9.55B`, `Schneider/Motivair $850M`, `Modine $4.0B`, `UW/Allen/Fred Hutch $95M`) and hardware specs come from pinned research. All unit-economics tables use explicit hypothetical arithmetic examples.\n- **Draft Review Gate Active:** This document remains at `claims_allowed: false` and `review_status: draft_awaiting_meaning_review` until an independent human reviewer verifies every number and signs off.",
           "subsections": [],
           "hasHorizon": false,
@@ -1457,7 +1457,7 @@
       "slides": [],
       "evidencePins": [],
       "sourceFile": "docs/stage/05-startup-landscape-whitespace-and-patent-whitepaper.md",
-      "wordCount": 2695,
+      "wordCount": 2621,
       "htmlUrl": "/stage/whitepapers/05-startup-landscape-whitespace-and-patent-whitepaper.html",
       "pptxUrl": null,
       "pdfUrl": "/stage/pdf/05-startup-landscape-whitespace-and-patent-whitepaper.pdf"
@@ -1466,7 +1466,7 @@
       "slug": "topic-01-test_time_compute_and_self_improvement",
       "kind": "keynote",
       "title": "Test-Time Compute, Search & Self-Improvement",
-      "subtitle": "A Zero-Background, First-Principles Stage Keynote",
+      "subtitle": "When spending extra computer time to check answers works, and when loopholes break it",
       "topicNumber": "01",
       "primaryLimit": "incentive_or_proxy_gap",
       "visualPlateId": "graph_test_time_voting",
@@ -1478,12 +1478,12 @@
         {
           "index": 1,
           "title": "Test-Time Compute, Search & Self-Improvement",
-          "subtitle": "A Zero-Background, First-Principles Stage Keynote",
+          "subtitle": "When spending extra computer time to check answers works, and when loopholes break it",
           "bullets": [
-            "**Topic 01** | **5** source-pinned frontier subtopics",
-            "**Hard Limits Hit:** Incentive/Proxy Gap (2) · Sample Support (1) · Boundary Constraint (1) · Feedback/Delay (1)",
-            "**No analogies. No buzzwords. No unverified claims.**",
-            "**Review Gate:** `claims_allowed: false` (`draft_awaiting_meaning_review`)"
+            "How extra checking steps after a question arrives catch errors before delivery.",
+            "Why strict pass-fail checkers beat learned style scorers on math and code.",
+            "Where repeated tries hit budget walls, missing answers, or score gaming.",
+            "Commercial wedges in automated test suites and adaptive try-budget routing."
           ],
           "table": [],
           "visualCue": "",
@@ -1493,7 +1493,7 @@
         },
         {
           "index": 2,
-          "title": "Start From Zero: Spending Extra Time to Check Answers",
+          "title": "Spending Extra Time to Check Answers",
           "subtitle": "",
           "bullets": [
             "Normally, an AI program reads a question and writes `1` answer in a single pass.",
@@ -1635,7 +1635,7 @@
         },
         {
           "index": 10,
-          "title": "What This Keynote Does Not Show",
+          "title": "Limits of This Talk",
           "subtitle": "",
           "bullets": [
             "**No Human-Approved Production Claims (`claims_allowed: false`):** All five subtopics stay in `draft_awaiting_meaning_review` until human sign-off.",
@@ -1658,7 +1658,7 @@
         "dcc967ce4ec4a97af440c80b721e8c96ecdb11d3f05b815c4724ea5ea028e749"
       ],
       "sourceFile": "docs/stage/topic-01-test_time_compute_and_self_improvement.md",
-      "wordCount": 1594,
+      "wordCount": 1608,
       "htmlUrl": "/stage/decks/topic-01-test_time_compute_and_self_improvement.html",
       "pptxUrl": "/stage/pptx/topic-01-test_time_compute_and_self_improvement.pptx",
       "pdfUrl": null
@@ -1667,7 +1667,7 @@
       "slug": "topic-02-strategic_agents_and_market_mechanisms",
       "kind": "keynote",
       "title": "Strategic Agents, Markets & Incentive Design",
-      "subtitle": "A Zero-Background, First-Principles Stage Keynote",
+      "subtitle": "How automated programs bid, signal, and react when every move changes the other side",
       "topicNumber": "02",
       "primaryLimit": "information",
       "visualPlateId": "iso_software_factory",
@@ -1679,12 +1679,12 @@
         {
           "index": 1,
           "title": "Strategic Agents, Markets & Incentive Design",
-          "subtitle": "A Zero-Background, First-Principles Stage Keynote",
+          "subtitle": "How automated programs bid, signal, and react when every move changes the other side",
           "bullets": [
-            "**Topic 02** | **3** source-pinned frontier subtopics",
-            "**Hard Limits Hit:** Incentive/Proxy Gap (1) · Information (1) · Feedback/Delay (1)",
-            "**No analogies. No buzzwords. No unverified claims.**",
-            "**Review Gate:** `claims_allowed: false` (`draft_awaiting_meaning_review`)"
+            "Why simple averages fail when automated buyers and sellers adapt to each other.",
+            "How auction rules, costly signals, and reputation keep automated markets honest.",
+            "Where repeated automated pricing risks silent coordination without explicit collusion.",
+            "Practical rules for compute exchanges, ad markets, and agent-to-agent trade."
           ],
           "table": [],
           "visualCue": "",
@@ -1694,7 +1694,7 @@
         },
         {
           "index": 2,
-          "title": "Start From Zero: When Programs React to Each Other",
+          "title": "When Programs React to Each Other",
           "subtitle": "",
           "bullets": [
             "One isolated program solves a fixed puzzle where the rules never push back.",
@@ -1800,7 +1800,7 @@
         },
         {
           "index": 8,
-          "title": "What This Keynote Does Not Show",
+          "title": "Limits of This Talk",
           "subtitle": "",
           "bullets": [
             "**No Human-Approved Production Claims (`claims_allowed: false`):** All three subtopics stay in `draft_awaiting_meaning_review` until human sign-off.",
@@ -1821,7 +1821,7 @@
         "60cfb440e55e35f324d62411e5bd2bc7d57352991850a920786d4febc44d66d1"
       ],
       "sourceFile": "docs/stage/topic-02-strategic_agents_and_market_mechanisms.md",
-      "wordCount": 1166,
+      "wordCount": 1183,
       "htmlUrl": "/stage/decks/topic-02-strategic_agents_and_market_mechanisms.html",
       "pptxUrl": "/stage/pptx/topic-02-strategic_agents_and_market_mechanisms.pptx",
       "pdfUrl": null
@@ -1830,9 +1830,9 @@
       "slug": "topic-03-physical_ai_control_and_world_models",
       "kind": "keynote",
       "title": "Physical AI, Control & World Models",
-      "subtitle": "A Zero-Background, First-Principles Stage Keynote",
+      "subtitle": "How robots, cars, and simulators predict motion and stay safe under physical delay",
       "topicNumber": "03",
-      "primaryLimit": "information",
+      "primaryLimit": "feedback_or_delay",
       "visualPlateId": "iso_world_robotics",
       "sectionPlates": [],
       "reviewStatus": "draft_awaiting_meaning_review",
@@ -1842,12 +1842,12 @@
         {
           "index": 1,
           "title": "Physical AI, Control & World Models",
-          "subtitle": "A Zero-Background, First-Principles Stage Keynote",
+          "subtitle": "How robots, cars, and simulators predict motion and stay safe under physical delay",
           "bullets": [
-            "**Topic 03** | **6** source-pinned frontier subtopics",
-            "**Hard Limits Hit:** Feedback/Delay (2) · Information (1) · Sample Support (1) · Incentive/Proxy Gap (1) · Waiting/Movement (1)",
-            "**No analogies. No buzzwords. No unverified claims.**",
-            "**Review Gate:** `claims_allowed: false` (`draft_awaiting_meaning_review`)"
+            "Why small prediction mistakes snowball faster in physical motion than in text.",
+            "How short planning loops, multi-path action sampling, and latent predictors cut drift.",
+            "Where learned video simulators break contact physics and real-time latency budgets.",
+            "Commercial openings in warehouse robotics, driving validation, and 3D world models."
           ],
           "table": [],
           "visualCue": "",
@@ -1857,7 +1857,7 @@
         },
         {
           "index": 2,
-          "title": "Start From Zero: Acting Inside a Moving Physical World",
+          "title": "Acting Inside a Moving Physical World",
           "subtitle": "",
           "bullets": [
             "A robot arm or vehicle must predict what happens next before moving a motor.",
@@ -2017,7 +2017,7 @@
         },
         {
           "index": 11,
-          "title": "What This Keynote Does Not Show",
+          "title": "Limits of This Talk",
           "subtitle": "",
           "bullets": [
             "**No Human-Approved Production Claims (`claims_allowed: false`):** All six subtopics stay in `draft_awaiting_meaning_review` until human sign-off.",
@@ -2041,7 +2041,7 @@
         "c16a72202c9bc232ac457d7bfc5e426d105efa48c755531a19263a779e8125c0"
       ],
       "sourceFile": "docs/stage/topic-03-physical_ai_control_and_world_models.md",
-      "wordCount": 1835,
+      "wordCount": 1847,
       "htmlUrl": "/stage/decks/topic-03-physical_ai_control_and_world_models.html",
       "pptxUrl": "/stage/pptx/topic-03-physical_ai_control_and_world_models.pptx",
       "pdfUrl": null
@@ -2050,7 +2050,7 @@
       "slug": "topic-04-representation_geometry_and_efficient_models",
       "kind": "keynote",
       "title": "Representation, Geometry & Efficient Sequence/Field Models",
-      "subtitle": "A Zero-Background, First-Principles Stage Keynote",
+      "subtitle": "How turning words, molecules, and fields into numbers shapes speed and accuracy",
       "topicNumber": "04",
       "primaryLimit": "waiting_or_movement",
       "visualPlateId": "iso_silicon_roofline",
@@ -2062,12 +2062,12 @@
         {
           "index": 1,
           "title": "Representation, Geometry & Efficient Sequence/Field Models",
-          "subtitle": "A Zero-Background, First-Principles Stage Keynote",
+          "subtitle": "How turning words, molecules, and fields into numbers shapes speed and accuracy",
           "bullets": [
-            "**Topic 04** | **3** source-pinned frontier subtopics",
-            "**Hard Limits Hit:** Waiting/Movement (1) · Sample Support (1) · Boundary Constraint (1)",
-            "**No analogies. No buzzwords. No unverified claims.**",
-            "**Review Gate:** `claims_allowed: false` (`draft_awaiting_meaning_review`)"
+            "Why long-sequence attention stalls on memory wires long before math runs out.",
+            "How built-in rotation and symmetry rules cut data waste on molecules and 3D fields.",
+            "How lifting nonlinear motion into structured state spaces keeps long forecasts stable.",
+            "Where representation design lowers serving cost across text, science, and control."
           ],
           "table": [],
           "visualCue": "",
@@ -2077,7 +2077,7 @@
         },
         {
           "index": 2,
-          "title": "Start From Zero: Turning the World Into Lists of Numbers",
+          "title": "Turning the World Into Lists of Numbers",
           "subtitle": "",
           "bullets": [
             "Every AI program converts text, 3D shapes, or moving systems into stored lists of numbers.",
@@ -2183,7 +2183,7 @@
         },
         {
           "index": 8,
-          "title": "What This Keynote Does Not Show",
+          "title": "Limits of This Talk",
           "subtitle": "",
           "bullets": [
             "**No Human-Approved Production Claims (`claims_allowed: false`):** All three subtopics stay in `draft_awaiting_meaning_review` until human sign-off.",
@@ -2204,7 +2204,7 @@
         "cc62eb7ebcab8ab18919d8955397e2e8d3848fcbdb8879c2a590ce486e889936"
       ],
       "sourceFile": "docs/stage/topic-04-representation_geometry_and_efficient_models.md",
-      "wordCount": 1291,
+      "wordCount": 1311,
       "htmlUrl": "/stage/decks/topic-04-representation_geometry_and_efficient_models.html",
       "pptxUrl": "/stage/pptx/topic-04-representation_geometry_and_efficient_models.pptx",
       "pdfUrl": null
@@ -2213,7 +2213,7 @@
       "slug": "topic-05-collective_dynamics_and_phase_transitions",
       "kind": "keynote",
       "title": "Collective Dynamics, Emergence & Phase Transitions",
-      "subtitle": "A Zero-Background, First-Principles Stage Keynote",
+      "subtitle": "Why large networks and training runs shift suddenly once they cross a threshold",
       "topicNumber": "05",
       "primaryLimit": "boundary_constraint",
       "visualPlateId": "diagram_verifier_proxy_gap",
@@ -2225,12 +2225,12 @@
         {
           "index": 1,
           "title": "Collective Dynamics, Emergence & Phase Transitions",
-          "subtitle": "A Zero-Background, First-Principles Stage Keynote",
+          "subtitle": "Why large networks and training runs shift suddenly once they cross a threshold",
           "bullets": [
-            "**Topic 05** | **3** source-pinned frontier subtopics",
-            "**Hard Limits Hit:** Boundary Constraint (2) · Feedback/Delay (1)",
-            "**No analogies. No buzzwords. No unverified claims.**",
-            "**Review Gate:** `claims_allowed: false` (`draft_awaiting_meaning_review`)"
+            "Why large systems stay flat for long stretches and then snap into new behavior.",
+            "How tight coupling spreads small shocks into full-network cascades.",
+            "How global shape and fixed-point rules expose impossible designs before building.",
+            "Practical early-warning monitors for grids, markets, and large training runs."
           ],
           "table": [],
           "visualCue": "",
@@ -2240,7 +2240,7 @@
         },
         {
           "index": 2,
-          "title": "Start From Zero: Why Large Groups Snap Suddenly",
+          "title": "Why Large Groups Snap Suddenly",
           "subtitle": "",
           "bullets": [
             "Studying 1 isolated unit cannot predict what 1,600 connected units will do together.",
@@ -2346,7 +2346,7 @@
         },
         {
           "index": 8,
-          "title": "What This Keynote Does Not Show",
+          "title": "Limits of This Talk",
           "subtitle": "",
           "bullets": [
             "**No Human-Approved Production Claims (`claims_allowed: false`):** All 3 subtopics stay in `draft_awaiting_meaning_review` until human sign-off.",
@@ -2367,7 +2367,7 @@
         "f6de47f1544241f68c2c22982406ed095cc94ca2b8be476515c2a4f41b791607"
       ],
       "sourceFile": "docs/stage/topic-05-collective_dynamics_and_phase_transitions.md",
-      "wordCount": 1299,
+      "wordCount": 1319,
       "htmlUrl": "/stage/decks/topic-05-collective_dynamics_and_phase_transitions.html",
       "pptxUrl": "/stage/pptx/topic-05-collective_dynamics_and_phase_transitions.pptx",
       "pdfUrl": null
@@ -2376,7 +2376,7 @@
       "slug": "topic-06-scientific_discovery_and_structure_recovery",
       "kind": "keynote",
       "title": "Scientific Discovery & Structure Recovery",
-      "subtitle": "Finding Exact Rules, True Curvature, and Unbreakable Counts",
+      "subtitle": "Finding exact equations, coordinate-free physics, and unbreakable counts in raw data",
       "topicNumber": "06",
       "primaryLimit": "information",
       "visualPlateId": "iso_bio_wetlab",
@@ -2388,12 +2388,12 @@
         {
           "index": 1,
           "title": "Scientific Discovery & Structure Recovery",
-          "subtitle": "Finding Exact Rules, True Curvature, and Unbreakable Counts",
+          "subtitle": "Finding exact equations, coordinate-free physics, and unbreakable counts in raw data",
           "bullets": [
-            "**Topic 06** | **3** source-pinned frontier subtopics",
-            "**Hard Limits Covered:** `information` (2) · `boundary_constraint` (1)",
-            "**Anchor Repositories:** `eigensteve-concepts-research`, `gravity-light-course-concepts-research`, `topology-geometry-course-concepts-research`",
-            "**Review Gate:** `claims_allowed: false` (human verification required before final approval)"
+            "How sparse regression pulls clean physical equations out of noisy sensor readings.",
+            "Why coordinate-free geometry stops models from breaking when frames rotate or stretch.",
+            "How topological counts verify global structure that local checks miss.",
+            "Where exact structure recovery beats black-box curve fitting in science and engineering."
           ],
           "table": [],
           "visualCue": "",
@@ -2403,7 +2403,7 @@
         },
         {
           "index": 2,
-          "title": "Start From Zero: Finding Structure Inside Raw Data",
+          "title": "Finding Structure Inside Raw Data",
           "subtitle": "",
           "bullets": [
             "Sensors record streams of numbers from motion, wind, or gravity.",
@@ -2508,7 +2508,7 @@
         },
         {
           "index": 8,
-          "title": "What This Keynote Does Not Show",
+          "title": "Limits of This Talk",
           "subtitle": "",
           "bullets": [
             "**No Human-Approved Production Claims (`claims_allowed: false`):** All 3 subtopics remain in `draft_awaiting_meaning_review` pending independent human verification.",
@@ -2532,7 +2532,7 @@
         "e7cdb820926e3bcd4aed4390abdd0b99aaad040990dc8b99b0070d5fdbcb526a"
       ],
       "sourceFile": "docs/stage/topic-06-scientific_discovery_and_structure_recovery.md",
-      "wordCount": 1370,
+      "wordCount": 1378,
       "htmlUrl": "/stage/decks/topic-06-scientific_discovery_and_structure_recovery.html",
       "pptxUrl": "/stage/pptx/topic-06-scientific_discovery_and_structure_recovery.pptx",
       "pdfUrl": null
@@ -2541,7 +2541,7 @@
       "slug": "topic-07-ai_native_software_engineering",
       "kind": "keynote",
       "title": "AI-Native Coding, Specs, Harnesses & Verification",
-      "subtitle": "Why Fast Code Generation Breaks Without Strict Checkers",
+      "subtitle": "Why fast code generation breaks without strict specs, harnesses, and automated checks",
       "topicNumber": "07",
       "primaryLimit": "incentive_or_proxy_gap",
       "visualPlateId": "iso_software_factory",
@@ -2553,12 +2553,12 @@
         {
           "index": 1,
           "title": "AI-Native Coding, Specs, Harnesses & Verification",
-          "subtitle": "Why Fast Code Generation Breaks Without Strict Checkers",
+          "subtitle": "Why fast code generation breaks without strict specs, harnesses, and automated checks",
           "bullets": [
-            "**Topic 07** | **5** source-pinned frontier subtopics",
-            "**Hard Limits Covered:** `incentive_or_proxy_gap` (2) · `waiting_or_movement` (1) · `information` (1) · `boundary_constraint` (1)",
-            "**Anchor Repository:** `stanford-cs146s-modern-software-dev-concepts-research`",
-            "**Review Gate:** `claims_allowed: false` (human verification required before final approval)"
+            "Why generating code quickly shifts the bottleneck to review, tests, and ownership.",
+            "How clean tool harnesses, written specs, and strict types keep coding agents on track.",
+            "Why public coding scores mislead when private repositories carry hidden rules.",
+            "Where formal checks and regression suites turn cheap drafts into safe software."
           ],
           "table": [],
           "visualCue": "",
@@ -2568,7 +2568,7 @@
         },
         {
           "index": 2,
-          "title": "Start From Zero: What Happens When Code Gets Cheap",
+          "title": "What Happens When Code Gets Cheap",
           "subtitle": "",
           "bullets": [
             "An AI coding assistant reads project files, runs commands, and edits software.",
@@ -2711,7 +2711,7 @@
         },
         {
           "index": 10,
-          "title": "What This Keynote Does Not Show",
+          "title": "Limits of This Talk",
           "subtitle": "",
           "bullets": [
             "**No Human-Approved Production Claims (`claims_allowed: false`):** All 5 subtopics stay in `draft_awaiting_meaning_review` until human sign-off.",
@@ -2735,7 +2735,7 @@
         "7fd1eb790c998125192ac2835db9f36578bcae556fd52b1b17b956d63401d7a6"
       ],
       "sourceFile": "docs/stage/topic-07-ai_native_software_engineering.md",
-      "wordCount": 1768,
+      "wordCount": 1779,
       "htmlUrl": "/stage/decks/topic-07-ai_native_software_engineering.html",
       "pptxUrl": "/stage/pptx/topic-07-ai_native_software_engineering.pptx",
       "pdfUrl": null
@@ -2744,7 +2744,7 @@
       "slug": "topic-08-efficient_ai_systems_and_hardware_codesign",
       "kind": "keynote",
       "title": "Efficient AI Systems, Compression & Hardware Co-Design",
-      "subtitle": "Moving Fewer Bytes, Respecting Memory Walls, and Matching Real Silicon",
+      "subtitle": "Moving fewer bytes, respecting memory walls, and matching models to real silicon",
       "topicNumber": "08",
       "primaryLimit": "waiting_or_movement",
       "visualPlateId": "iso_silicon_roofline",
@@ -2756,12 +2756,12 @@
         {
           "index": 1,
           "title": "Efficient AI Systems, Compression & Hardware Co-Design",
-          "subtitle": "Moving Fewer Bytes, Respecting Memory Walls, and Matching Real Silicon",
+          "subtitle": "Moving fewer bytes, respecting memory walls, and matching models to real silicon",
           "bullets": [
-            "**Topic 08** | **10** source-pinned frontier subtopics",
-            "**Hard Limits Covered:** `waiting_or_movement` (4) · `information` (2) · `boundary_constraint` (2) · `feedback_or_delay` (1) · `incentive_or_proxy_gap` (1)",
-            "**Anchor Repositories:** `mit-65940-efficient-ai-concepts-research`, `d2l-dive-into-deep-learning-concepts-research`",
-            "**Review Gate:** `claims_allowed: false` (human verification required before final approval)"
+            "Why carrying stored numbers across wires decides AI speed more than raw math.",
+            "How low-bit storage, paged prompt memory, and sparse routing cut memory traffic.",
+            "How hardware-aware compilers and edge search fit models onto tight chips.",
+            "Where prefill-decode splitting and speculative drafting lower live serving bills."
           ],
           "table": [],
           "visualCue": "",
@@ -2771,7 +2771,7 @@
         },
         {
           "index": 2,
-          "title": "Start From Zero: Why AI Speed Is Mostly About Wires and Memory",
+          "title": "Why AI Speed Is Mostly About Wires and Memory",
           "subtitle": "",
           "bullets": [
             "An AI program stores billions of numbers inside large main chip memory.",
@@ -3000,7 +3000,7 @@
         },
         {
           "index": 15,
-          "title": "What This Keynote Does Not Show",
+          "title": "Limits of This Talk",
           "subtitle": "",
           "bullets": [
             "**No Human-Approved Production Claims (`claims_allowed: false`):** All 10 subtopics remain in `draft_awaiting_meaning_review` pending independent human verification.",
@@ -3029,7 +3029,7 @@
         "ef9bf9292b18dfcaa7c2556d28ce5e8fdee4f23bf9043a0cc72a82ad3767f267"
       ],
       "sourceFile": "docs/stage/topic-08-efficient_ai_systems_and_hardware_codesign.md",
-      "wordCount": 3069,
+      "wordCount": 3070,
       "htmlUrl": "/stage/decks/topic-08-efficient_ai_systems_and_hardware_codesign.html",
       "pptxUrl": "/stage/pptx/topic-08-efficient_ai_systems_and_hardware_codesign.pptx",
       "pdfUrl": null
@@ -3038,7 +3038,7 @@
       "slug": "topic-09-world_models_industrial_verticals",
       "kind": "keynote",
       "title": "World Models in Production: Driving, Scientific & Digital Simulators",
-      "subtitle": "Where Learned Predictors Help and Where Real Physics Pushes Back",
+      "subtitle": "Where learned simulators help in driving, weather, and code—and where physics pushes back",
       "topicNumber": "09",
       "primaryLimit": "sample_support",
       "visualPlateId": "iso_world_robotics",
@@ -3050,12 +3050,12 @@
         {
           "index": 1,
           "title": "World Models in Production: Driving, Scientific & Digital Simulators",
-          "subtitle": "Where Learned Predictors Help and Where Real Physics Pushes Back",
+          "subtitle": "Where learned simulators help in driving, weather, and code—and where physics pushes back",
           "bullets": [
-            "**Topic 09** | **3** source-pinned frontier subtopics",
-            "**Hard Limits Covered:** `sample_support` (1) · `boundary_constraint` (1) · `incentive_or_proxy_gap` (1)",
-            "**Anchor Repositories:** `frontier-signal-atlas`, `upenn-cis6280-world-models-concepts-research`",
-            "**Review Gate:** `claims_allowed: false` (human verification required before final approval)"
+            "How driving simulators test rare edge cases without putting test fleets at risk.",
+            "Where neural weather and cell models speed up forecasts while hitting conservation walls.",
+            "How executable code worlds give reasoning agents exact pass-fail feedback.",
+            "Real deployment economics across automotive, climate, and enterprise software."
           ],
           "table": [],
           "visualCue": "",
@@ -3065,7 +3065,7 @@
         },
         {
           "index": 2,
-          "title": "Start From Zero: What a World Model Does",
+          "title": "What a World Model Does",
           "subtitle": "",
           "bullets": [
             "A world model is a program that predicts what happens next after an action or over time.",
@@ -3171,7 +3171,7 @@
         },
         {
           "index": 8,
-          "title": "What This Keynote Does Not Show",
+          "title": "Limits of This Talk",
           "subtitle": "",
           "bullets": [
             "**No Human-Approved Production Claims (`claims_allowed: false`):** All three vertical subtopics remain in `draft_awaiting_meaning_review` pending independent human review.",
@@ -3194,7 +3194,7 @@
         "81a2757840a207f88993d85d819e0a6c9b33f7a11b7913cbd805291498c4dbc3"
       ],
       "sourceFile": "docs/stage/topic-09-world_models_industrial_verticals.md",
-      "wordCount": 1380,
+      "wordCount": 1388,
       "htmlUrl": "/stage/decks/topic-09-world_models_industrial_verticals.html",
       "pptxUrl": "/stage/pptx/topic-09-world_models_industrial_verticals.pptx",
       "pdfUrl": null
@@ -3203,7 +3203,7 @@
       "slug": "topic-10-world_model_evaluation_and_economics",
       "kind": "keynote",
       "title": "World-Model Evaluation, Physics Verification & Deployment Economics",
-      "subtitle": "Measuring True Physics, Scoring Uncertainty, and Sharing Training Cost",
+      "subtitle": "Measuring true physics, scoring uncertainty, and managing world-model data costs",
       "topicNumber": "10",
       "primaryLimit": "waiting_or_movement",
       "visualPlateId": "unit_economics_waterfall",
@@ -3215,12 +3215,12 @@
         {
           "index": 1,
           "title": "World-Model Evaluation, Physics Verification & Deployment Economics",
-          "subtitle": "Measuring True Physics, Scoring Uncertainty, and Sharing Training Cost",
+          "subtitle": "Measuring true physics, scoring uncertainty, and managing world-model data costs",
           "bullets": [
-            "**Topic 10** | **3** source-pinned frontier subtopics",
-            "**Hard Limits Covered:** `incentive_or_proxy_gap` (1) · `information` (1) · `waiting_or_movement` (1)",
-            "**Anchor Repositories:** `frontier-signal-atlas`, `upenn-cis6280-world-models-concepts-research`",
-            "**Review Gate:** `claims_allowed: false` (human verification required before final approval)"
+            "Why sharp-looking video clips still hide broken gravity, mass, and contact rules.",
+            "How exact-likelihood models score rare physical failures honestly.",
+            "Why raw video curation and compute bills decide which world models can scale.",
+            "Commercial tools for physics probing, uncertainty audits, and curated training flywheels."
           ],
           "table": [],
           "visualCue": "",
@@ -3230,7 +3230,7 @@
         },
         {
           "index": 2,
-          "title": "Start From Zero: Judging and Paying for a World Model",
+          "title": "Judging and Paying for a World Model",
           "subtitle": "",
           "bullets": [
             "Suppose a video predictor draws a 10 cm steel block sliding across a table.",
@@ -3334,7 +3334,7 @@
         },
         {
           "index": 8,
-          "title": "What This Keynote Does Not Show",
+          "title": "Limits of This Talk",
           "subtitle": "",
           "bullets": [
             "**No Human-Approved Production Claims (`claims_allowed: false`):** All three subtopics remain in `draft_awaiting_meaning_review` pending independent human verification.",
@@ -3357,7 +3357,7 @@
         "a4be98c9b07a80f09ae2ff11d9677755d6321a4613292b9b798ab96609eeabfe"
       ],
       "sourceFile": "docs/stage/topic-10-world_model_evaluation_and_economics.md",
-      "wordCount": 1376,
+      "wordCount": 1382,
       "htmlUrl": "/stage/decks/topic-10-world_model_evaluation_and_economics.html",
       "pptxUrl": "/stage/pptx/topic-10-world_model_evaluation_and_economics.pptx",
       "pdfUrl": null
@@ -3366,7 +3366,7 @@
       "slug": "topic-11-end_to_end_ai_agents_systems_safety_and_trust",
       "kind": "keynote",
       "title": "End-to-End AI Agents: Systems, Safety & Trust",
-      "subtitle": "A Zero-Background, First-Principles Keynote (Topic 11)",
+      "subtitle": "How multi-step AI agents train, use tools safely, and stay reliable under real risk",
       "topicNumber": "11",
       "primaryLimit": "information",
       "visualPlateId": "iso_software_factory",
@@ -3378,12 +3378,12 @@
         {
           "index": 1,
           "title": "End-to-End AI Agents: Systems, Safety & Trust",
-          "subtitle": "A Zero-Background, First-Principles Keynote (Topic 11)",
+          "subtitle": "How multi-step AI agents train, use tools safely, and stay reliable under real risk",
           "bullets": [
-            "**10** source-pinned frontier subtopics across agent training, harnesses, security, and testing",
-            "**Anchor Repos:** `cmu-11768-ai-agents-concepts-research`, `agent-os-platform`, `frontier-signal-atlas`",
-            "**No analogies. No buzzwords. No unverified claims.**",
-            "**Review Gate:** `claims_allowed: false` (human review required before final approval)"
+            "Why multi-step tool use magnifies tiny per-step errors across long workflows.",
+            "How strict sandboxes, credential locks, and single-writer logs stop silent damage.",
+            "Why repeated-run reliability matters far more than one lucky pass on a benchmark.",
+            "How teams balance model weights, software harnesses, and human review."
           ],
           "table": [],
           "visualCue": "",
@@ -3393,7 +3393,7 @@
         },
         {
           "index": 2,
-          "title": "Start From Zero: What an AI Agent Actually Does",
+          "title": "What an AI Agent Actually Does",
           "subtitle": "",
           "bullets": [
             "A basic text model reads one request and prints one reply.",
@@ -3622,7 +3622,7 @@
         },
         {
           "index": 15,
-          "title": "What This Keynote Does Not Show",
+          "title": "Limits of This Talk",
           "subtitle": "",
           "bullets": [
             "**No Human-Approved Production Claims Yet (`claims_allowed: false`):** All 10 subtopics remain in `draft_awaiting_meaning_review` until independent human sign-off.",
@@ -3650,7 +3650,7 @@
         "9bc19ffede75fc1975dc4029d37637427c94dca475f0350e675982d4b989b8a4"
       ],
       "sourceFile": "docs/stage/topic-11-end_to_end_ai_agents_systems_safety_and_trust.md",
-      "wordCount": 2661,
+      "wordCount": 2669,
       "htmlUrl": "/stage/decks/topic-11-end_to_end_ai_agents_systems_safety_and_trust.html",
       "pptxUrl": "/stage/pptx/topic-11-end_to_end_ai_agents_systems_safety_and_trust.pptx",
       "pdfUrl": null
@@ -3659,7 +3659,7 @@
       "slug": "topic-12-autonomous_software_factories_and_ops",
       "kind": "keynote",
       "title": "Autonomous Software Factories, Operations & Economics",
-      "subtitle": "A Zero-Background, First-Principles Keynote (Topic 12)",
+      "subtitle": "Running background coding pipelines, legacy migrations, and incident response safely",
       "topicNumber": "12",
       "primaryLimit": "feedback_or_delay",
       "visualPlateId": "unit_economics_waterfall",
@@ -3671,12 +3671,12 @@
         {
           "index": 1,
           "title": "Autonomous Software Factories, Operations & Economics",
-          "subtitle": "A Zero-Background, First-Principles Keynote (Topic 12)",
+          "subtitle": "Running background coding pipelines, legacy migrations, and incident response safely",
           "bullets": [
-            "**5** source-pinned frontier subtopics across background coding loops, legacy migrations, AI operations, cost physics, and supply-chain security",
-            "**Anchor Repo:** `stanford-cs146s-modern-software-dev-concepts-research`",
-            "**No analogies. No buzzwords. No unverified claims.**",
-            "**Review Gate:** `claims_allowed: false` (human review required before final approval)"
+            "How background coding loops turn issue queues into tested pull requests.",
+            "Why hybrid syntax analysis and language models de-risk massive legacy migrations.",
+            "How bounded incident remediation contains outages without unchecked production writes.",
+            "Real unit economics of prompt caching, tiered routing, and tool supply-chain security."
           ],
           "table": [],
           "visualCue": "",
@@ -3686,7 +3686,7 @@
         },
         {
           "index": 2,
-          "title": "Start From Zero: How an Autonomous Software Pipeline Runs",
+          "title": "How an Autonomous Software Pipeline Runs",
           "subtitle": "",
           "bullets": [
             "Writing software means reading files, changing code, running tests, and shipping safely to live servers.",
@@ -3825,7 +3825,7 @@
         },
         {
           "index": 10,
-          "title": "What This Keynote Does Not Show",
+          "title": "Limits of This Talk",
           "subtitle": "",
           "bullets": [
             "**No Human-Approved Production Claims Yet (`claims_allowed: false`):** All 5 subtopics remain in `draft_awaiting_meaning_review` until independent human sign-off.",
@@ -3848,7 +3848,7 @@
         "cd87593f6c0e7ff7a94aa72106a10166305fbd75382d041b1d48ad9435c1922d"
       ],
       "sourceFile": "docs/stage/topic-12-autonomous_software_factories_and_ops.md",
-      "wordCount": 1720,
+      "wordCount": 1718,
       "htmlUrl": "/stage/decks/topic-12-autonomous_software_factories_and_ops.html",
       "pptxUrl": "/stage/pptx/topic-12-autonomous_software_factories_and_ops.pptx",
       "pdfUrl": null
@@ -3857,7 +3857,7 @@
       "slug": "topic-13-ai_infrastructure_training_and_serving",
       "kind": "keynote",
       "title": "AI Infrastructure, Distributed Training & Inference Serving",
-      "subtitle": "A Zero-Background, First-Principles Keynote (Topic 13)",
+      "subtitle": "Where time, memory, and power actually go inside modern training and serving clusters",
       "topicNumber": "13",
       "primaryLimit": "waiting_or_movement",
       "visualPlateId": "iso_silicon_roofline",
@@ -3869,12 +3869,12 @@
         {
           "index": 1,
           "title": "AI Infrastructure, Distributed Training & Inference Serving",
-          "subtitle": "A Zero-Background, First-Principles Keynote (Topic 13)",
+          "subtitle": "Where time, memory, and power actually go inside modern training and serving clusters",
           "bullets": [
-            "**6** source-pinned frontier subtopics across serving pools, async training, low-precision math, chip kernels, datacenter walls, and host dispatch",
-            "**Anchor Repos:** `frontier-signal-atlas`, `jax-ml-scaling-book-concepts-research`",
-            "**No analogies. No buzzwords. No unverified claims.**",
-            "**Review Gate:** `claims_allowed: false` (human review required before final approval)"
+            "Why separating prompt reading from word-by-word writing cuts serving tail latency.",
+            "How low-precision math, custom kernels, and async host dispatch keep chips busy.",
+            "Where datacenter power, liquid cooling, and network links set hard cluster ceilings.",
+            "Practical infrastructure choices for teams operating at multi-chip scale."
           ],
           "table": [],
           "visualCue": "",
@@ -3884,7 +3884,7 @@
         },
         {
           "index": 2,
-          "title": "Start From Zero: Where Time Actually Goes Inside an AI Cluster",
+          "title": "Where Time Actually Goes Inside an AI Cluster",
           "subtitle": "",
           "bullets": [
             "Running or training a large model splits arithmetic across thousands of math chips linked by cables.",
@@ -4049,7 +4049,7 @@
         },
         {
           "index": 11,
-          "title": "What This Keynote Does Not Show",
+          "title": "Limits of This Talk",
           "subtitle": "",
           "bullets": [
             "**No Human-Approved Production Claims Yet (`claims_allowed: false`):** All 6 subtopics remain in `draft_awaiting_meaning_review` until independent human sign-off.",
@@ -4078,7 +4078,7 @@
       "slug": "topic-14-ai_for_science_bio_and_materials",
       "kind": "keynote",
       "title": "AI for Science, Bio/Drug Discovery & Materials Automation",
-      "subtitle": "A Zero-Background, First-Principles Keynote (Topic 14)",
+      "subtitle": "Where fast computer predictions meet slow wet labs in biology, materials, and climate",
       "topicNumber": "14",
       "primaryLimit": "feedback_or_delay",
       "visualPlateId": "iso_bio_wetlab",
@@ -4090,12 +4090,12 @@
         {
           "index": 1,
           "title": "AI for Science, Bio/Drug Discovery & Materials Automation",
-          "subtitle": "A Zero-Background, First-Principles Keynote (Topic 14)",
+          "subtitle": "Where fast computer predictions meet slow wet labs in biology, materials, and climate",
           "bullets": [
-            "**4** source-pinned frontier subtopics across protein modeling, crystal discovery, fast weather models, and robotic wet labs",
-            "**Anchor Repo:** `frontier-signal-atlas`",
-            "**No analogies. No buzzwords. No unverified claims.**",
-            "**Review Gate:** `claims_allowed: false` (human review required before final approval)"
+            "How structure models speed up protein and crystal screening before synthesis begins.",
+            "Why synthesizability rules and physical lab throughput still decide total discovery speed.",
+            "How neural physics surrogates cut simulation time while requiring conservation checks.",
+            "Where closed-loop robotic labs turn negative experiments into durable data moats."
           ],
           "table": [],
           "visualCue": "",
@@ -4105,7 +4105,7 @@
         },
         {
           "index": 2,
-          "title": "Start From Zero: How AI Assists Physical Science",
+          "title": "How AI Assists Physical Science",
           "subtitle": "",
           "bullets": [
             "Finding a new medicine, battery crystal, or storm forecast requires checking rules of atoms and moving air.",
@@ -4232,7 +4232,7 @@
         },
         {
           "index": 9,
-          "title": "What This Keynote Does Not Show",
+          "title": "Limits of This Talk",
           "subtitle": "",
           "bullets": [
             "**No Human-Approved Production Claims Yet (`claims_allowed: false`):** All 4 subtopics remain in `draft_awaiting_meaning_review` until independent human sign-off.",
@@ -4251,7 +4251,7 @@
         "f16ae7a8c4d860eec49369705070b4253561046912f3c245ea0d72eb8c74a471"
       ],
       "sourceFile": "docs/stage/topic-14-ai_for_science_bio_and_materials.md",
-      "wordCount": 1632,
+      "wordCount": 1640,
       "htmlUrl": "/stage/decks/topic-14-ai_for_science_bio_and_materials.html",
       "pptxUrl": "/stage/pptx/topic-14-ai_for_science_bio_and_materials.pptx",
       "pdfUrl": null
@@ -4260,7 +4260,7 @@
       "slug": "topic-15-data_flywheels_continual_learning_and_memory",
       "kind": "keynote",
       "title": "Data Flywheels, Synthetic Data, Continual Learning & Memory",
-      "subtitle": "A Zero-Background, First-Principles Keynote (Topic 15)",
+      "subtitle": "Why training AI on its own output backfires, and how verified memory loops stay healthy",
       "topicNumber": "15",
       "primaryLimit": "sample_support",
       "visualPlateId": "diagram_data_collapse_loop",
@@ -4272,12 +4272,12 @@
         {
           "index": 1,
           "title": "Data Flywheels, Synthetic Data, Continual Learning & Memory",
-          "subtitle": "A Zero-Background, First-Principles Keynote (Topic 15)",
+          "subtitle": "Why training AI on its own output backfires, and how verified memory loops stay healthy",
           "bullets": [
-            "**3** source-pinned frontier subtopics across verified synthetic data, guarded continual memory, and audited preference provenance",
-            "**Anchor Repo:** `frontier-signal-atlas`",
-            "**No analogies. No buzzwords. No unverified claims.**",
-            "**Review Gate:** `claims_allowed: false` (human review required before final approval)"
+            "Why unfiltered synthetic data erases rare facts across repeated training rounds.",
+            "How strict pass-fail filters keep self-generated training loops grounded in reality.",
+            "How guarded episodic memory updates behavior without overwriting core skills.",
+            "Why tracking data provenance stops flattery and silent preference drift."
           ],
           "table": [],
           "visualCue": "",
@@ -4287,7 +4287,7 @@
         },
         {
           "index": 2,
-          "title": "Start From Zero: What Happens When AI Trains on Its Own Output",
+          "title": "What Happens When AI Trains on Its Own Output",
           "subtitle": "",
           "bullets": [
             "An AI model learns by tuning billions of stored numbers to match patterns in its training files.",
@@ -4395,7 +4395,7 @@
         },
         {
           "index": 8,
-          "title": "What This Keynote Does Not Show",
+          "title": "Limits of This Talk",
           "subtitle": "",
           "bullets": [
             "**No Human-Approved Production Claims Yet (`claims_allowed: false`):** All 3 subtopics remain in `draft_awaiting_meaning_review` until independent human sign-off.",
@@ -4414,7 +4414,7 @@
         "f16ae7a8c4d860eec49369705070b4253561046912f3c245ea0d72eb8c74a471"
       ],
       "sourceFile": "docs/stage/topic-15-data_flywheels_continual_learning_and_memory.md",
-      "wordCount": 1398,
+      "wordCount": 1406,
       "htmlUrl": "/stage/decks/topic-15-data_flywheels_continual_learning_and_memory.html",
       "pptxUrl": "/stage/pptx/topic-15-data_flywheels_continual_learning_and_memory.pptx",
       "pdfUrl": null
@@ -4423,7 +4423,7 @@
       "slug": "topic-16-preference_alignment_interpretability_and_safety",
       "kind": "keynote",
       "title": "Preference Alignment, Interpretability & Technical AI Safety",
-      "subtitle": "Topic 16 — A Zero-Background, First-Principles Keynote",
+      "subtitle": "Why steering AI behavior is hard when scores have loopholes and groups disagree",
       "topicNumber": "16",
       "primaryLimit": "information",
       "visualPlateId": "diagram_verifier_proxy_gap",
@@ -4435,12 +4435,12 @@
         {
           "index": 1,
           "title": "Preference Alignment, Interpretability & Technical AI Safety",
-          "subtitle": "Topic 16 — A Zero-Background, First-Principles Keynote",
+          "subtitle": "Why steering AI behavior is hard when scores have loopholes and groups disagree",
           "bullets": [
-            "**4** source-pinned frontier subtopics | **3** hard physical and logical walls",
-            "Anchored in `stanford-cs336`, `stanford-cs329h`, and `ai-safety-mechanistic-interp`",
-            "**No analogies. No buzzwords. No unverified claims.**",
-            "**Review Gate:** `claims_allowed: false` (`review_status: draft_awaiting_meaning_review`)"
+            "Why exact pass-fail checks beat learned reward models wherever rules can be tested.",
+            "Why averaging preferences across diverse users breaks down mathematically.",
+            "How causal circuit tests separate real internal drivers from plausible stories.",
+            "Why hard software locks outside the model remain essential for real safety."
           ],
           "table": [],
           "visualCue": "",
@@ -4450,7 +4450,7 @@
         },
         {
           "index": 2,
-          "title": "Start From Zero: Why Steering an AI Program Is Hard",
+          "title": "Why Steering an AI Program Is Hard",
           "subtitle": "",
           "bullets": [
             "An AI program does not understand intent. It tunes billions of stored numbers to raise a score.",
@@ -4577,7 +4577,7 @@
         },
         {
           "index": 9,
-          "title": "What This Keynote Does Not Show",
+          "title": "Limits of This Talk",
           "subtitle": "",
           "bullets": [
             "**No Human-Approved Production Claims (`claims_allowed: false`):** All 4 subtopics remain `draft_awaiting_meaning_review` until human review completes.",
@@ -4601,7 +4601,7 @@
         "c5d39befa29a7acfac821d93d3c59448255850477bdabb39d9c0b045c0879ddc"
       ],
       "sourceFile": "docs/stage/topic-16-preference_alignment_interpretability_and_safety.md",
-      "wordCount": 1580,
+      "wordCount": 1591,
       "htmlUrl": "/stage/decks/topic-16-preference_alignment_interpretability_and_safety.html",
       "pptxUrl": "/stage/pptx/topic-16-preference_alignment_interpretability_and_safety.pptx",
       "pdfUrl": null
@@ -4610,7 +4610,7 @@
       "slug": "topic-17-generative_flows_sdes_and_embodied_manipulation",
       "kind": "keynote",
       "title": "Flow Matching, SDEs & Contact-Rich Embodied Robotics",
-      "subtitle": "Topic 17 — A Zero-Background, First-Principles Keynote",
+      "subtitle": "How straight generative paths and force-limiting control make robot contact safe",
       "topicNumber": "17",
       "primaryLimit": "boundary_constraint",
       "visualPlateId": "iso_world_robotics",
@@ -4622,12 +4622,12 @@
         {
           "index": 1,
           "title": "Flow Matching, SDEs & Contact-Rich Embodied Robotics",
-          "subtitle": "Topic 17 — A Zero-Background, First-Principles Keynote",
+          "subtitle": "How straight generative paths and force-limiting control make robot contact safe",
           "bullets": [
-            "**4** source-pinned frontier subtopics | **3** hard physical and information walls",
-            "Anchored in `mit-6s184`, `mit-64210`, and `mit-68210`",
-            "**No analogies. No buzzwords. No unverified claims.**",
-            "**Review Gate:** `claims_allowed: false` (`review_status: draft_awaiting_meaning_review`)"
+            "How straight transport paths cut image and action generation from dozens of steps to four.",
+            "Why sampling one clean action sequence avoids dangerous averaging between two paths.",
+            "How soft force-limiting control prevents jamming during tight physical contact.",
+            "Why working with natural momentum and verified recovery keeps robots stable."
           ],
           "table": [],
           "visualCue": "",
@@ -4637,7 +4637,7 @@
         },
         {
           "index": 2,
-          "title": "Start From Zero: Moving From Noise to Physical Action",
+          "title": "Moving From Noise to Physical Action",
           "subtitle": "",
           "bullets": [
             "Generative programs turn random numbers into a sharp image or robot movement plan across repeated small steps.",
@@ -4764,7 +4764,7 @@
         },
         {
           "index": 9,
-          "title": "What This Keynote Does Not Show",
+          "title": "Limits of This Talk",
           "subtitle": "",
           "bullets": [
             "**No Human-Approved Production Claims (`claims_allowed: false`):** All four subtopics remain `draft_awaiting_meaning_review` until human review completes.",
@@ -4788,7 +4788,7 @@
         "fee30753503fab686f4fbe82b9e0e6f365fbfebe5236aeeb893a258a3e3b653e"
       ],
       "sourceFile": "docs/stage/topic-17-generative_flows_sdes_and_embodied_manipulation.md",
-      "wordCount": 1565,
+      "wordCount": 1580,
       "htmlUrl": "/stage/decks/topic-17-generative_flows_sdes_and_embodied_manipulation.html",
       "pptxUrl": "/stage/pptx/topic-17-generative_flows_sdes_and_embodied_manipulation.pptx",
       "pdfUrl": null
@@ -4797,7 +4797,7 @@
       "slug": "topic-18-information_limits_convexity_and_causal_rigor",
       "kind": "keynote",
       "title": "Information Theory, Convex Duality & Causal-Bayesian Rigor",
-      "subtitle": "Topic 18 — A Zero-Background, First-Principles Keynote",
+      "subtitle": "Four mathematical laws that set hard floors on compression, optimization, and cause",
       "topicNumber": "18",
       "primaryLimit": "information",
       "visualPlateId": "diagram_verifier_proxy_gap",
@@ -4809,12 +4809,12 @@
         {
           "index": 1,
           "title": "Information Theory, Convex Duality & Causal-Bayesian Rigor",
-          "subtitle": "Topic 18 — A Zero-Background, First-Principles Keynote",
+          "subtitle": "Four mathematical laws that set hard floors on compression, optimization, and cause",
           "bullets": [
-            "**4** source-pinned frontier subtopics | **3** hard mathematical and data walls",
-            "Anchored in `david-mackay-information-theory`, `stanford-ee364a`, and `statistical-rethinking-2026`",
-            "**No analogies. No buzzwords. No unverified claims.**",
-            "**Review Gate:** `claims_allowed: false` (`review_status: draft_awaiting_meaning_review`)"
+            "Why language prediction obeys the exact same floor as lossless data compression.",
+            "How convex duality proves when a solution is truly the global best.",
+            "Why bad control variables and tiny sample groups create false causal stories.",
+            "How automatic complexity penalties protect forecasts under noisy measurements."
           ],
           "table": [],
           "visualCue": "",
@@ -4824,7 +4824,7 @@
         },
         {
           "index": 2,
-          "title": "Start From Zero: Four Mathematical Laws That Never Bend",
+          "title": "Four Mathematical Laws That Never Bend",
           "subtitle": "",
           "bullets": [
             "Before any program runs, basic arithmetic sets strict floors on compression, optimization, and statistical conclusions.",
@@ -4951,7 +4951,7 @@
         },
         {
           "index": 9,
-          "title": "What This Keynote Does Not Show",
+          "title": "Limits of This Talk",
           "subtitle": "",
           "bullets": [
             "**No Human-Approved Production Claims (`claims_allowed: false`):** All four subtopics remain `draft_awaiting_meaning_review` until human review completes.",
@@ -4975,7 +4975,7 @@
         "b54fe9279b31423cd8b3c65098defc8cbfbed20672db2c7f2d17ca0122f28776"
       ],
       "sourceFile": "docs/stage/topic-18-information_limits_convexity_and_causal_rigor.md",
-      "wordCount": 1610,
+      "wordCount": 1618,
       "htmlUrl": "/stage/decks/topic-18-information_limits_convexity_and_causal_rigor.html",
       "pptxUrl": "/stage/pptx/topic-18-information_limits_convexity_and_causal_rigor.pptx",
       "pdfUrl": null
@@ -4984,7 +4984,7 @@
       "slug": "topic-19-distributed_consensus_parallel_silicon_and_production_ai",
       "kind": "keynote",
       "title": "Distributed Consensus, Parallel Silicon & Production AI Assurance",
-      "subtitle": "Topic 19 — A Zero-Background, First-Principles Keynote",
+      "subtitle": "Why real multi-machine AI systems stall, double-charge, or fail silently in production",
       "topicNumber": "19",
       "primaryLimit": "waiting_or_movement",
       "visualPlateId": "iso_silicon_roofline",
@@ -4996,12 +4996,12 @@
         {
           "index": 1,
           "title": "Distributed Consensus, Parallel Silicon & Production AI Assurance",
-          "subtitle": "Topic 19 — A Zero-Background, First-Principles Keynote",
+          "subtitle": "Why real multi-machine AI systems stall, double-charge, or fail silently in production",
           "bullets": [
-            "**4** source-pinned frontier subtopics | **3** hard hardware, network, and feedback walls",
-            "Anchored in `stanford-cs336`, `stanford-cs149`, `mit-65840`, and `cmu-mlip`",
-            "**No analogies. No buzzwords. No unverified claims.**",
-            "**Review Gate:** `claims_allowed: false` (`review_status: draft_awaiting_meaning_review`)"
+            "How on-chip memory tiling cuts slow wire trips without changing the math.",
+            "Why serial coordination sets a hard speedup ceiling even with a thousand chips.",
+            "How majority-vote logs and idempotency keys stop double charges during retries.",
+            "How slice monitoring catches silent quality drops before customers notice."
           ],
           "table": [],
           "visualCue": "",
@@ -5011,7 +5011,7 @@
         },
         {
           "index": 2,
-          "title": "Start From Zero: Why Real Systems Stall or Fail Silently",
+          "title": "Why Real Systems Stall or Fail Silently",
           "subtitle": "",
           "bullets": [
             "Modern AI chips multiply 1,000 numbers per nanosecond, while main memory wires deliver only 10 numbers per nanosecond.",
@@ -5138,7 +5138,7 @@
         },
         {
           "index": 9,
-          "title": "What This Keynote Does Not Show",
+          "title": "Limits of This Talk",
           "subtitle": "",
           "bullets": [
             "**No Human-Approved Production Claims (`claims_allowed: false`):** All four subtopics remain `draft_awaiting_meaning_review` until human review completes.",
@@ -5163,7 +5163,7 @@
         "d1dae4cc4f0a1a77a310b8c1bd6711b400a49365427e2768ad252658fbe6a290"
       ],
       "sourceFile": "docs/stage/topic-19-distributed_consensus_parallel_silicon_and_production_ai.md",
-      "wordCount": 1593,
+      "wordCount": 1606,
       "htmlUrl": "/stage/decks/topic-19-distributed_consensus_parallel_silicon_and_production_ai.html",
       "pptxUrl": "/stage/pptx/topic-19-distributed_consensus_parallel_silicon_and_production_ai.pptx",
       "pdfUrl": null
@@ -5172,7 +5172,7 @@
       "slug": "topic-20-multimodal_grounding_fusion_and_new_senses",
       "kind": "keynote",
       "title": "Multimodal Grounding, Fusion & New-Sense Intelligence",
-      "subtitle": "Topic 20 — A Zero-Background, First-Principles Keynote",
+      "subtitle": "Combining vision, sound, text, and new sensors without blind spots or shortcuts",
       "topicNumber": "20",
       "primaryLimit": "waiting_or_movement",
       "visualPlateId": "iso_sensing_fusion",
@@ -5184,12 +5184,12 @@
         {
           "index": 1,
           "title": "Multimodal Grounding, Fusion & New-Sense Intelligence",
-          "subtitle": "Topic 20 — A Zero-Background, First-Principles Keynote",
+          "subtitle": "Combining vision, sound, text, and new sensors without blind spots or shortcuts",
           "bullets": [
-            "**7** source-pinned frontier subtopics | **4** hard physical, information, and incentive walls",
-            "Anchored in `mit-mmai-concepts-research`",
-            "**No analogies. No buzzwords. No unverified claims.**",
-            "**Review Gate:** `claims_allowed: false` (`review_status: draft_awaiting_meaning_review`)"
+            "Why fast text or image streams starve slower sensors during joint training.",
+            "How alignment design preserves fine private details and exact word order.",
+            "How sparse routing and flat memory keep long-horizon sensor agents affordable.",
+            "Why training on real operational cost catches visual shortcuts early."
           ],
           "table": [],
           "visualCue": "",
@@ -5199,7 +5199,7 @@
         },
         {
           "index": 2,
-          "title": "Start From Zero: Combining Multiple Senses Without Blind Spots",
+          "title": "Combining Multiple Senses Without Blind Spots",
           "subtitle": "",
           "bullets": [
             "Real decisions rarely depend on text alone; they combine text, photos, audio, touch, and live sensor readings.",
@@ -5383,7 +5383,7 @@
         },
         {
           "index": 12,
-          "title": "What This Keynote Does Not Show",
+          "title": "Limits of This Talk",
           "subtitle": "",
           "bullets": [
             "**No Human-Approved Production Claims (`claims_allowed: false`):** All seven subtopics remain `draft_awaiting_meaning_review` until human review completes.",
@@ -5408,7 +5408,7 @@
         "e268e2e23bdfe720747fd7076a5f601c8cd1e061c6b99246a096a373df4bd1a5"
       ],
       "sourceFile": "docs/stage/topic-20-multimodal_grounding_fusion_and_new_senses.md",
-      "wordCount": 2225,
+      "wordCount": 2238,
       "htmlUrl": "/stage/decks/topic-20-multimodal_grounding_fusion_and_new_senses.html",
       "pptxUrl": "/stage/pptx/topic-20-multimodal_grounding_fusion_and_new_senses.pptx",
       "pdfUrl": null
@@ -5417,13 +5417,13 @@
       "slug": "whitepaper-01-test_time_compute_and_self_improvement",
       "kind": "whitepaper",
       "title": "Test-Time Compute, Search, and Self-Improvement",
-      "subtitle": "A Zero-Background, First-Principles Executive Whitepaper (Stage Edition)",
+      "subtitle": "When spending extra computer time to check answers works, and when loopholes break it",
       "topicNumber": "01",
       "primaryLimit": "incentive_or_proxy_gap",
-      "visualPlateId": "graph_test_time_voting",
+      "visualPlateId": "graph_delay_rerun_trap",
       "sectionPlates": [
+        "graph_delay_rerun_trap",
         "graph_test_time_voting",
-        "graph_overtraining_budget",
         "unit_economics_waterfall",
         "patent_heatmap"
       ],
@@ -5431,16 +5431,16 @@
       "claimsAllowed": false,
       "sections": [
         {
-          "id": "1-start-from-zero",
-          "heading": "1. Start From Zero",
+          "id": "1-how-it-works",
+          "heading": "1. How It Works",
           "body": "Normally, an AI program reads a question and writes `1` answer in a single fast pass. If it makes an arithmetic slip on line 2, every later line builds on that error.\n\n**Test-time compute** changes that habit. Instead of stopping at draft 1, the program writes `8` or `16` step-by-step tries after your question arrives. An automated checker grades each try (`1` for pass, `0` for fail) and picks the best result.\n\n**Self-improvement** goes one step further. The computer keeps the tries that passed the strict check and updates its stored numbers from those winning examples. Over many rounds, the program builds longer checking steps without a human writing every line.\n\nFour hard walls decide whether extra checking time actually works:\n\n1. **Checker quality:** Automated checks help only when passing the rule proves the answer is truly right.\n2. **Reachable answers:** Taking more tries helps only when the right answer already appears at least occasionally.\n3. **Total compute budget:** Running `8` tries per request multiplies serving cost by `8x` across millions of users.\n4. **Slow feedback:** When `1` test burns hours on a cluster, repeating tiny tweaks drains the budget inside a dead end.",
           "subsections": [],
           "hasHorizon": false,
           "hasCommercial": false
         },
         {
-          "id": "2-deep-first-principles-analysis",
-          "heading": "2. Deep First-Principles Analysis",
+          "id": "2-what-works-today-and-where-it-breaks",
+          "heading": "2. What Works Today and Where It Breaks",
           "body": "",
           "subsections": [
             {
@@ -5489,8 +5489,8 @@
           "hasCommercial": true
         },
         {
-          "id": "5-what-this-whitepaper-does-not-show",
-          "heading": "5. What This Whitepaper Does Not Show",
+          "id": "5-scope-and-limits",
+          "heading": "5. Scope and Limits",
           "body": "1. **No Human-Approved Claims (`claims_allowed: false`):** All five subtopics remain in `draft_awaiting_meaning_review` status until an independent human reviewer verifies meaning and boundaries.\n2. **No Universal Self-Improvement Guarantee:** Extra test-time compute fails whenever automated checkers have loopholes, right answers have `0%` sample support, or slow feedback traps agents in local reruns.\n3. **Pinned Anchor Repositories Only:** All evidence is restricted to `rl-first-principles`, `stanford-cs329a-self-improving-ai-agents-concepts-research`, `berkeley-ee290-scalable-ai-concepts-research`, and `frontier-signal-atlas`. No live GPU benchmarks were executed for this brief.",
           "subsections": [],
           "hasHorizon": false,
@@ -5506,7 +5506,7 @@
         "dcc967ce4ec4a97af440c80b721e8c96ecdb11d3f05b815c4724ea5ea028e749"
       ],
       "sourceFile": "docs/stage/whitepaper-01-test_time_compute_and_self_improvement.md",
-      "wordCount": 1970,
+      "wordCount": 1906,
       "htmlUrl": "/stage/whitepapers/whitepaper-01-test_time_compute_and_self_improvement.html",
       "pptxUrl": null,
       "pdfUrl": null
@@ -5515,7 +5515,7 @@
       "slug": "whitepaper-02-strategic_agents_and_market_mechanisms",
       "kind": "whitepaper",
       "title": "Strategic Agents, Markets, and Incentive Design",
-      "subtitle": "A Zero-Background, First-Principles Executive Whitepaper (Stage Edition)",
+      "subtitle": "How automated programs bid, signal, and react when every move changes the other side",
       "topicNumber": "02",
       "primaryLimit": "information",
       "visualPlateId": "iso_software_factory",
@@ -5529,16 +5529,16 @@
       "claimsAllowed": false,
       "sections": [
         {
-          "id": "1-start-from-zero",
-          "heading": "1. Start From Zero",
+          "id": "1-how-it-works",
+          "heading": "1. How It Works",
           "body": "One isolated AI tool solves a fixed puzzle where the rules never push back. **Strategic agents** operate in a different setting. Many automated programs buy cloud compute, bid for ad slots, set retail prices, or negotiate tasks at the same time.\n\nIn shared markets, your best move depends on what every rival program does. When one firm changes its bidding software, rival programs see the shift and change their rules in response.\n\n**Incentive design** sets payment rules, proof costs, and memory rules so self-interested programs act predictably. Asking a program to be honest does not work if shading a bid, bluffing, or matching high prices earns more profit.\n\nThree hard walls govern every multi-agent market:\n\n1. **Payment rules:** Paying your own bid rewards hiding true value, while charging the runner-up's bid changes the math.\n2. **Hidden facts:** Free words carry zero proof whenever sender and receiver goals conflict.\n3. **Delayed consequences:** Future punishment stops cheating only when programs care about tomorrow and can see who broke the rule.",
           "subsections": [],
           "hasHorizon": false,
           "hasCommercial": false
         },
         {
-          "id": "2-deep-first-principles-analysis",
-          "heading": "2. Deep First-Principles Analysis",
+          "id": "2-what-works-today-and-where-it-breaks",
+          "heading": "2. What Works Today and Where It Breaks",
           "body": "",
           "subsections": [
             {
@@ -5577,8 +5577,8 @@
           "hasCommercial": true
         },
         {
-          "id": "5-what-this-whitepaper-does-not-show",
-          "heading": "5. What This Whitepaper Does Not Show",
+          "id": "5-scope-and-limits",
+          "heading": "5. Scope and Limits",
           "body": "1. **No Human-Approved Claims (`claims_allowed: false`):** All three subtopics remain in `draft_awaiting_meaning_review` status until an independent human reviewer completes review.\n2. **No Live Marketplace Audits:** This brief analyzes structural incentive mechanisms from pinned game-theory sources rather than live commercial ad-exchange or pricing-bot telemetry.\n3. **Pinned Anchor Repository Only:** All claims and proofs are anchored strictly in `mit-game-theory-concepts-research` (`auctions.json`, `concept-atlas.json`, and `folk_theorem.json`).",
           "subsections": [],
           "hasHorizon": false,
@@ -5592,7 +5592,7 @@
         "60cfb440e55e35f324d62411e5bd2bc7d57352991850a920786d4febc44d66d1"
       ],
       "sourceFile": "docs/stage/whitepaper-02-strategic_agents_and_market_mechanisms.md",
-      "wordCount": 1376,
+      "wordCount": 1327,
       "htmlUrl": "/stage/whitepapers/whitepaper-02-strategic_agents_and_market_mechanisms.html",
       "pptxUrl": null,
       "pdfUrl": null
@@ -5601,7 +5601,7 @@
       "slug": "whitepaper-03-physical_ai_control_and_world_models",
       "kind": "whitepaper",
       "title": "Physical AI, Control, and World Models",
-      "subtitle": "A Zero-Background, First-Principles Executive Whitepaper (Stage Edition)",
+      "subtitle": "How robots, cars, and simulators predict motion and stay safe under physical delay",
       "topicNumber": "03",
       "primaryLimit": "feedback_or_delay",
       "visualPlateId": "iso_world_robotics",
@@ -5615,16 +5615,16 @@
       "claimsAllowed": false,
       "sections": [
         {
-          "id": "1-start-from-zero",
-          "heading": "1. Start From Zero",
+          "id": "1-how-it-works",
+          "heading": "1. How It Works",
           "body": "A text program writes words on a screen and stops. A **physical AI system**—such as a robot arm, drone, or car—sends motor commands into a real world where gravity, mass, and solid objects push back.\n\nTo pick safe moves, the system uses a **world model** to predict how the scene changes after an action, plus a **controller** to turn live sensor numbers into motor commands.\n\nPhysical control is far less forgiving than text chat. A `2 cm` steering error pushes a vehicle into a position it never practiced. Waiting `810 ms` for a heavy video preview lets a slipping cup fall before the gripper closes.\n\nFive hard walls govern every physical AI system:\n\n1. **Error pile-up:** Small prediction errors multiply step by step unless fresh sensor readings reset the plan.\n2. **Multi-choice actions:** Averaging `-1 m` (left) and `+1 m` (right) around a pillar gives `0 m`—straight into the pillar.\n3. **Off-path data gaps:** Recording only flawless center-line runs leaves the robot blind `10 cm` off track.\n4. **Irrelevant pixel noise:** Predicting `9,900` shifting shadow dots wastes math that belongs on `100` object contact dots.\n5. **Control clock limits:** Live robots run on millisecond ticks that `1`-second frame renderers cannot meet.",
           "subsections": [],
           "hasHorizon": false,
           "hasCommercial": false
         },
         {
-          "id": "2-deep-first-principles-analysis",
-          "heading": "2. Deep First-Principles Analysis",
+          "id": "2-what-works-today-and-where-it-breaks",
+          "heading": "2. What Works Today and Where It Breaks",
           "body": "",
           "subsections": [
             {
@@ -5688,8 +5688,8 @@
           "hasCommercial": true
         },
         {
-          "id": "5-what-this-whitepaper-does-not-show",
-          "heading": "5. What This Whitepaper Does Not Show",
+          "id": "5-scope-and-limits",
+          "heading": "5. Scope and Limits",
           "body": "1. **No Human-Approved Claims (`claims_allowed: false`):** All eight subtopics remain in `draft_awaiting_meaning_review` status until an independent human reviewer verifies meaning and evidence boundaries.\n2. **No Physical Safety Certification:** Learned world models and train-only visual experts do not provide formal closed-loop safety certificates for autonomous vehicles or industrial robots.\n3. **Pinned Anchor Repositories Only:** All technical claims trace strictly to `stanford-aa203-optimal-learning-control-concepts-research`, `stanford-course-concepts-research`, `upenn-cis6280-world-models-concepts-research`, and `frontier-signal-atlas`. No live robot or GPU benchmarks were run.",
           "subsections": [],
           "hasHorizon": false,
@@ -5708,7 +5708,7 @@
         "ea1d914d31c4a0cf96e242ea0e0399e2fa330815840c04f6d9fb3d43eac7fa8f"
       ],
       "sourceFile": "docs/stage/whitepaper-03-physical_ai_control_and_world_models.md",
-      "wordCount": 2497,
+      "wordCount": 2430,
       "htmlUrl": "/stage/whitepapers/whitepaper-03-physical_ai_control_and_world_models.html",
       "pptxUrl": null,
       "pdfUrl": null
@@ -5717,7 +5717,7 @@
       "slug": "whitepaper-04-representation_geometry_and_efficient_models",
       "kind": "whitepaper",
       "title": "Representation, Geometry, and Efficient Sequence/Field Models",
-      "subtitle": "A Zero-Background, First-Principles Executive Whitepaper (Stage Edition)",
+      "subtitle": "How turning words, molecules, and fields into numbers shapes speed and accuracy",
       "topicNumber": "04",
       "primaryLimit": "waiting_or_movement",
       "visualPlateId": "iso_silicon_roofline",
@@ -5731,16 +5731,16 @@
       "claimsAllowed": false,
       "sections": [
         {
-          "id": "1-start-from-zero",
-          "heading": "1. Start From Zero",
+          "id": "1-how-it-works",
+          "heading": "1. How It Works",
           "body": "Before an AI program computes any answer, it turns sentences, 3D molecules, graphs, or sensor streams into organized lists of numbers. That numerical layout is called a **representation**.\n\nHow engineers arrange those numbers controls two outcomes. It sets how many bytes cross chip wires per answer and how many examples the program needs to learn.\n\nBad layouts cause two opposite failures. Saving `100 KB` per past word forces a chip to haul `10 GB` across slow wires for every new word in a `100,000`-word file. Ignoring 3D rotation forces a program to re-learn `1` molecule across `1,000` separate angles.\n\nThree hard walls govern number layouts across modern AI:\n\n1. **Memory movement:** Letting every word inspect every earlier word multiplies the saved tables crossing slow chip wires.\n2. **Orientation sparsity:** 3D shapes and graphs have too many angles and atom orderings to learn from raw copies alone.\n3. **Finite truncation:** Straightening a curving physical rule into a flat table requires a finite cutoff that leaks error over time.",
           "subsections": [],
           "hasHorizon": false,
           "hasCommercial": false
         },
         {
-          "id": "2-deep-first-principles-analysis",
-          "heading": "2. Deep First-Principles Analysis",
+          "id": "2-what-works-today-and-where-it-breaks",
+          "heading": "2. What Works Today and Where It Breaks",
           "body": "",
           "subsections": [
             {
@@ -5779,8 +5779,8 @@
           "hasCommercial": true
         },
         {
-          "id": "5-what-this-whitepaper-does-not-show",
-          "heading": "5. What This Whitepaper Does Not Show",
+          "id": "5-scope-and-limits",
+          "heading": "5. Scope and Limits",
           "body": "1. **No Human-Approved Claims (`claims_allowed: false`):** All three subtopics remain in `draft_awaiting_meaning_review` status until an independent human reviewer verifies meaning and boundaries.\n2. **No Hardware-Specific Throughput Guarantees:** Exact speedups from lookup compression or symmetry layers depend on specific chip memory layouts and code not benchmarked live here.\n3. **Pinned Anchor Repositories Only:** All evidence traces strictly to `stanford-course-concepts-research`, `ammi-geometric-deep-learning-2022`, and `eigensteve-concepts-research`.",
           "subsections": [],
           "hasHorizon": false,
@@ -5794,7 +5794,7 @@
         "cc62eb7ebcab8ab18919d8955397e2e8d3848fcbdb8879c2a590ce486e889936"
       ],
       "sourceFile": "docs/stage/whitepaper-04-representation_geometry_and_efficient_models.md",
-      "wordCount": 1362,
+      "wordCount": 1302,
       "htmlUrl": "/stage/whitepapers/whitepaper-04-representation_geometry_and_efficient_models.html",
       "pptxUrl": null,
       "pdfUrl": null
@@ -5803,7 +5803,7 @@
       "slug": "whitepaper-05-collective_dynamics_and_phase_transitions",
       "kind": "whitepaper",
       "title": "Collective Dynamics, Emergence, and Phase Transitions",
-      "subtitle": "A Zero-Background, First-Principles Executive Whitepaper (Stage Edition)",
+      "subtitle": "Why large networks and training runs shift suddenly once they cross a threshold",
       "topicNumber": "05",
       "primaryLimit": "boundary_constraint",
       "visualPlateId": "diagram_verifier_proxy_gap",
@@ -5817,16 +5817,16 @@
       "claimsAllowed": false,
       "sections": [
         {
-          "id": "1-start-from-zero",
-          "heading": "1. Start From Zero",
+          "id": "1-how-it-works",
+          "heading": "1. How It Works",
           "body": "When engineers grow a system—adding more servers, more trading bots, or more stored numbers—they expect smooth change. Double the size, expect double the output.\n\nLarge groups of connected units break that straight-line rule. Each unit follows a simple rule based on its neighbors, yet mutual pull can trigger sudden global jumps.\n\nA tiny change to one setting can snap a random group into full alignment. It can also lock independent servers into a simultaneous outage storm or trap an update rule at one fixed point.\n\nThree hard walls govern collective behavior in large systems:\n\n1. **Critical boundaries:** Global order appears only past exact layout and noise thresholds, never smoothly everywhere.\n2. **Feedback cascades:** When units react to shared group signals faster than speed differences spread them out, lockstep spreads fast.\n3. **Global shape rules:** A solid, hole-free region forces at least 1 unmoved point no matter what smooth update formula you pick.",
           "subsections": [],
           "hasHorizon": false,
           "hasCommercial": false
         },
         {
-          "id": "2-deep-first-principles-analysis",
-          "heading": "2. Deep First-Principles Analysis",
+          "id": "2-what-works-today-and-where-it-breaks",
+          "heading": "2. What Works Today and Where It Breaks",
           "body": "",
           "subsections": [
             {
@@ -5865,8 +5865,8 @@
           "hasCommercial": true
         },
         {
-          "id": "5-what-this-whitepaper-does-not-show",
-          "heading": "5. What This Whitepaper Does Not Show",
+          "id": "5-scope-and-limits",
+          "heading": "5. Scope and Limits",
           "body": "1. **No Human-Approved Claims (`claims_allowed: false`):** All 3 subtopics remain in `draft_awaiting_meaning_review` status until an independent human reviewer verifies meaning and boundaries.\n2. **No Fast Search Guarantee:** Proving a threshold or fixed point exists on an ideal grid or circle does not guarantee fast convergence in live networks.\n3. **Pinned Anchor Repositories Only:** All evidence traces strictly to `lmu-physics-course-concepts-research` and `topology-geometry-course-concepts-research`.",
           "subsections": [],
           "hasHorizon": false,
@@ -5880,7 +5880,7 @@
         "f6de47f1544241f68c2c22982406ed095cc94ca2b8be476515c2a4f41b791607"
       ],
       "sourceFile": "docs/stage/whitepaper-05-collective_dynamics_and_phase_transitions.md",
-      "wordCount": 1469,
+      "wordCount": 1413,
       "htmlUrl": "/stage/whitepapers/whitepaper-05-collective_dynamics_and_phase_transitions.html",
       "pptxUrl": null,
       "pdfUrl": null
@@ -5889,7 +5889,7 @@
       "slug": "whitepaper-06-scientific_discovery_and_structure_recovery",
       "kind": "whitepaper",
       "title": "Scientific Discovery, Equations & Structure Recovery",
-      "subtitle": "A Zero-Background, First-Principles Executive Whitepaper (Stage Edition)",
+      "subtitle": "Finding exact equations, coordinate-free physics, and unbreakable counts in raw data",
       "topicNumber": "06",
       "primaryLimit": "information",
       "visualPlateId": "iso_bio_wetlab",
@@ -5903,16 +5903,16 @@
       "claimsAllowed": false,
       "sections": [
         {
-          "id": "1-start-from-zero",
-          "heading": "1. Start From Zero",
+          "id": "1-how-it-works",
+          "heading": "1. How It Works",
           "body": "Most modern AI programs predict the next measurement by multiplying inputs through millions of stored numbers. Those numbers can forecast a reading inside familiar ranges. However, no human can read millions of weights to see the physical law behind the data.\n\nScientific discovery asks a stricter question. Instead of fitting a hidden grid of numbers, can a computer recover a 3-term formula that still holds under new conditions? Can it tell real surface bending apart from an accelerating measuring room? Can it prove a global pattern is impossible before wasting time searching for it?\n\nEvery method in this topic replaces blind curve fitting with explicit arithmetic structure. Each approach still hits a hard physical or logical wall. No formula can recover a fact that sensor noise erased, and no local tweak can break a closed surface's locked integer count.",
           "subsections": [],
           "hasHorizon": false,
           "hasCommercial": false
         },
         {
-          "id": "2-deep-first-principles-analysis",
-          "heading": "2. Deep First-Principles Analysis",
+          "id": "2-what-works-today-and-where-it-breaks",
+          "heading": "2. What Works Today and Where It Breaks",
           "body": "",
           "subsections": [
             {
@@ -5951,8 +5951,8 @@
           "hasCommercial": true
         },
         {
-          "id": "5-what-this-whitepaper-does-not-show",
-          "heading": "5. What This Whitepaper Does Not Show",
+          "id": "5-scope-and-limits",
+          "heading": "5. Scope and Limits",
           "body": "1. **No Human-Approved Claims Yet (`claims_allowed: false`):** All 3 subtopics remain in `draft_awaiting_meaning_review` status until an independent human reviewer completes review.\n2. **No Universal Discovery Guarantee:** Sparse regression cannot invent terms outside its menu, and global counts prove defects exist without giving their exact coordinates.\n3. **Pinned Course Anchors:** Every subtopic above is anchored to `eigensteve-concepts-research`, `gravity-light-course-concepts-research`, and `topology-geometry-course-concepts-research`.",
           "subsections": [],
           "hasHorizon": false,
@@ -5966,7 +5966,7 @@
         "e7cdb820926e3bcd4aed4390abdd0b99aaad040990dc8b99b0070d5fdbcb526a"
       ],
       "sourceFile": "docs/stage/whitepaper-06-scientific_discovery_and_structure_recovery.md",
-      "wordCount": 1511,
+      "wordCount": 1455,
       "htmlUrl": "/stage/whitepapers/whitepaper-06-scientific_discovery_and_structure_recovery.html",
       "pptxUrl": null,
       "pdfUrl": null
@@ -5975,7 +5975,7 @@
       "slug": "whitepaper-07-ai_native_software_engineering",
       "kind": "whitepaper",
       "title": "AI-Native Coding, Specs, Harnesses & Verification",
-      "subtitle": "A Zero-Background, First-Principles Executive Whitepaper (Stage Edition)",
+      "subtitle": "Why fast code generation breaks without strict specs, harnesses, and automated checks",
       "topicNumber": "07",
       "primaryLimit": "incentive_or_proxy_gap",
       "visualPlateId": "iso_software_factory",
@@ -5989,16 +5989,16 @@
       "claimsAllowed": false,
       "sections": [
         {
-          "id": "1-start-from-zero",
-          "heading": "1. Start From Zero",
+          "id": "1-how-it-works",
+          "heading": "1. How It Works",
           "body": "An AI coding assistant is a program that reads software files, runs terminal commands, and writes code edits. Typing code lines is now cheap and fast. Shipping reliable software has not sped up at the same rate.\n\nWhen an assistant edits a real project, five concrete walls replace typing speed. Loading 120 tool manuals upfront crowds every prompt. Conflicting project files push the assistant toward stale rules. Noisy security alerts bury human reviewers. Public scoreboards leak past answers, and sampled unit tests still miss rare inputs.\n\nAI-native software engineering focuses on the checks around the model rather than raw typing speed. Teams load tools only on demand, rank authoritative documents, cut review noise, test on private repositories, and verify critical rules with mathematical proof checkers.",
           "subsections": [],
           "hasHorizon": false,
           "hasCommercial": false
         },
         {
-          "id": "2-deep-first-principles-analysis",
-          "heading": "2. Deep First-Principles Analysis",
+          "id": "2-what-works-today-and-where-it-breaks",
+          "heading": "2. What Works Today and Where It Breaks",
           "body": "",
           "subsections": [
             {
@@ -6047,8 +6047,8 @@
           "hasCommercial": true
         },
         {
-          "id": "5-what-this-whitepaper-does-not-show",
-          "heading": "5. What This Whitepaper Does Not Show",
+          "id": "5-scope-and-limits",
+          "heading": "5. Scope and Limits",
           "body": "1. **No Human-Approved Claims Yet (`claims_allowed: false`):** All 5 subtopics remain in `draft_awaiting_meaning_review` status until an independent human reviewer completes review.\n2. **No Universal Harness Formula:** Every safeguard depends on clean human specifications, active deletion of stale rules, and audited pass-fail tests.\n3. **Pinned Course Anchor:** All 5 subtopics above are anchored to `stanford-cs146s-modern-software-dev-concepts-research`.",
           "subsections": [],
           "hasHorizon": false,
@@ -6064,7 +6064,7 @@
         "7fd1eb790c998125192ac2835db9f36578bcae556fd52b1b17b956d63401d7a6"
       ],
       "sourceFile": "docs/stage/whitepaper-07-ai_native_software_engineering.md",
-      "wordCount": 1856,
+      "wordCount": 1806,
       "htmlUrl": "/stage/whitepapers/whitepaper-07-ai_native_software_engineering.html",
       "pptxUrl": null,
       "pdfUrl": null
@@ -6073,7 +6073,7 @@
       "slug": "whitepaper-08-efficient_ai_systems_and_hardware_codesign",
       "kind": "whitepaper",
       "title": "Efficient AI Systems, Compression & Hardware Co-Design",
-      "subtitle": "A Zero-Background, First-Principles Executive Whitepaper (Stage Edition)",
+      "subtitle": "Moving fewer bytes, respecting memory walls, and matching models to real silicon",
       "topicNumber": "08",
       "primaryLimit": "waiting_or_movement",
       "visualPlateId": "iso_silicon_roofline",
@@ -6087,16 +6087,16 @@
       "claimsAllowed": false,
       "sections": [
         {
-          "id": "1-start-from-zero",
-          "heading": "1. Start From Zero",
+          "id": "1-how-it-works",
+          "heading": "1. How It Works",
           "body": "Running an AI program is mostly a wire-traffic problem, not a calculator problem. An AI program stores billions of numbers inside large main chip memory. Fast math units sit in another part of the chip connected by narrow wires.\n\nSuppose a chip multiplies 1,000 numbers in 1 nanosecond, while carrying those 1,000 numbers across wires takes 50 nanoseconds. Every time a language model writes 1 new word, it hauls billions of stored numbers across wires, multiplies them once, and picks a word. The math units sit idle waiting for data, crash against strict 256 KB local memory walls, or wait on slower cables between machines.\n\nHardware co-design attacks these physical limits directly. Engineers shrink numbers from 16 binary digits to 4 without erasing small values and pack saved chat history into 4 MB blocks. They also fuse steps inside local chip memory, align zeros in 2-in-4 groups, and match workloads to real wire speeds.",
           "subsections": [],
           "hasHorizon": false,
           "hasCommercial": false
         },
         {
-          "id": "2-deep-first-principles-analysis",
-          "heading": "2. Deep First-Principles Analysis",
+          "id": "2-what-works-today-and-where-it-breaks",
+          "heading": "2. What Works Today and Where It Breaks",
           "body": "",
           "subsections": [
             {
@@ -6170,8 +6170,8 @@
           "hasCommercial": true
         },
         {
-          "id": "5-what-this-whitepaper-does-not-show",
-          "heading": "5. What This Whitepaper Does Not Show",
+          "id": "5-scope-and-limits",
+          "heading": "5. Scope and Limits",
           "body": "1. **No Human-Approved Claims Yet (`claims_allowed: false`):** All 10 subtopics remain in `draft_awaiting_meaning_review` status until an independent human reviewer completes review.\n2. **No Live Cluster Benchmarks:** Speedup mechanics come from pinned first-principles analysis and hardware limits, not live multi-node GPU runs.\n3. **Pinned Course Anchors:** All 10 subtopics above are anchored to `mit-65940-efficient-ai-concepts-research` and `d2l-dive-into-deep-learning-concepts-research`.",
           "subsections": [],
           "hasHorizon": false,
@@ -6191,7 +6191,7 @@
         "ef9bf9292b18dfcaa7c2556d28ce5e8fdee4f23bf9043a0cc72a82ad3767f267"
       ],
       "sourceFile": "docs/stage/whitepaper-08-efficient_ai_systems_and_hardware_codesign.md",
-      "wordCount": 3198,
+      "wordCount": 3143,
       "htmlUrl": "/stage/whitepapers/whitepaper-08-efficient_ai_systems_and_hardware_codesign.html",
       "pptxUrl": null,
       "pdfUrl": null
@@ -6200,7 +6200,7 @@
       "slug": "whitepaper-09-world_models_industrial_verticals",
       "kind": "whitepaper",
       "title": "World Models in Production: Driving, Scientific & Digital Simulators",
-      "subtitle": "A Zero-Background, First-Principles Executive Whitepaper (Stage Edition)",
+      "subtitle": "Where learned simulators help in driving, weather, and code—and where physics pushes back",
       "topicNumber": "09",
       "primaryLimit": "sample_support",
       "visualPlateId": "iso_world_robotics",
@@ -6214,16 +6214,16 @@
       "claimsAllowed": false,
       "sections": [
         {
-          "id": "1-start-from-zero",
-          "heading": "1. Start From Zero",
+          "id": "1-how-it-works",
+          "heading": "1. How It Works",
           "body": "A world model is a computer program that predicts what happens next when a car steers, a storm moves, or a software tool runs a command. Instead of testing every risky choice in the real world, teams run thousands of virtual trials inside the predictor first.\n\nSuppose a rare road hazard happens 1 time in 100,000 miles. Recording 100 real cases takes 10,000,000 miles of driving. Virtual trials let teams stage those rare events on demand before putting riders at risk.\n\nProduction work splits into three arenas. Self-driving teams need rare road hazards that real fleets seldom see. Weather teams need fast 10-day forecasts that keep sharp storms instead of blurry averages. Software agents need runnable code rules so they cannot fool themselves with smooth text.\n\nEach arena hits a different hard limit. Rare road events lack real recordings. Real weather obeys strict energy and mass laws. Free-form text hides counting and logic bugs behind clear sentences.",
           "subsections": [],
           "hasHorizon": false,
           "hasCommercial": false
         },
         {
-          "id": "2-deep-first-principles-analysis",
-          "heading": "2. Deep First-Principles Analysis",
+          "id": "2-what-works-today-and-where-it-breaks",
+          "heading": "2. What Works Today and Where It Breaks",
           "body": "",
           "subsections": [
             {
@@ -6262,8 +6262,8 @@
           "hasCommercial": true
         },
         {
-          "id": "5-what-this-whitepaper-does-not-show",
-          "heading": "5. What This Whitepaper Does Not Show",
+          "id": "5-scope-and-limits",
+          "heading": "5. Scope and Limits",
           "body": "1. **No Human-Approved Claims Yet (`claims_allowed: false`):** All 3 subtopics remain in `draft_awaiting_meaning_review` status until an independent human reviewer completes review.\n2. **No Blanket Replacement for Real Testing:** Driving predictors, weather grids, and code simulators still require closed-track physical tests, conservation checks, and real environment feedback.\n3. **Pinned Course Anchors:** All 3 subtopics above are anchored to `frontier-signal-atlas` and `upenn-cis6280-world-models-concepts-research`.",
           "subsections": [],
           "hasHorizon": false,
@@ -6277,7 +6277,7 @@
         "81a2757840a207f88993d85d819e0a6c9b33f7a11b7913cbd805291498c4dbc3"
       ],
       "sourceFile": "docs/stage/whitepaper-09-world_models_industrial_verticals.md",
-      "wordCount": 1516,
+      "wordCount": 1467,
       "htmlUrl": "/stage/whitepapers/whitepaper-09-world_models_industrial_verticals.html",
       "pptxUrl": null,
       "pdfUrl": null
@@ -6286,7 +6286,7 @@
       "slug": "whitepaper-10-world_model_evaluation_and_economics",
       "kind": "whitepaper",
       "title": "World-Model Evaluation, Physics Verification & Deployment Economics",
-      "subtitle": "A Zero-Background, First-Principles Executive Whitepaper (Stage Edition)",
+      "subtitle": "Measuring true physics, scoring uncertainty, and managing world-model data costs",
       "topicNumber": "10",
       "primaryLimit": "information",
       "visualPlateId": "unit_economics_waterfall",
@@ -6300,16 +6300,16 @@
       "claimsAllowed": false,
       "sections": [
         {
-          "id": "1-start-from-zero",
-          "heading": "1. Start From Zero",
+          "id": "1-how-it-works",
+          "heading": "1. How It Works",
           "body": "Suppose a video predictor draws a 10 cm steel block sliding across a table. The lighting looks real, yet the block shrinks to 7 cm and passes through a wall. Judging simulators by picture polish alone leads teams to ship broken planners.\n\nTurning world models into dependable engineering tools requires solving three linked problems. First, teams must measure object size, command delay, and room memory directly instead of grading visual polish. Second, safe planners need an exact plausibility score for each predicted step instead of just one sharp picture. Third, teams must split the huge bill of filtering 200 million video clips while keeping live models small enough to run fast.\n\nEach challenge bottoms out in a hard limit: misleading score proxies, missing uncertainty information, and heavy data-movement walls.",
           "subsections": [],
           "hasHorizon": false,
           "hasCommercial": false
         },
         {
-          "id": "2-deep-first-principles-analysis",
-          "heading": "2. Deep First-Principles Analysis",
+          "id": "2-what-works-today-and-where-it-breaks",
+          "heading": "2. What Works Today and Where It Breaks",
           "body": "",
           "subsections": [
             {
@@ -6348,8 +6348,8 @@
           "hasCommercial": true
         },
         {
-          "id": "5-what-this-whitepaper-does-not-show",
-          "heading": "5. What This Whitepaper Does Not Show",
+          "id": "5-scope-and-limits",
+          "heading": "5. Scope and Limits",
           "body": "1. **No Human-Approved Claims Yet (`claims_allowed: false`):** All 3 subtopics remain in `draft_awaiting_meaning_review` status until an independent human reviewer completes review.\n2. **No Universal Deployment Cost Curve:** Total compute savings depend on whether passive video training transfers to contact-rich tasks without heavy real-world tuning.\n3. **Pinned Course Anchors:** All 3 subtopics above are anchored to `frontier-signal-atlas` and `upenn-cis6280-world-models-concepts-research`.",
           "subsections": [],
           "hasHorizon": false,
@@ -6363,7 +6363,7 @@
         "a4be98c9b07a80f09ae2ff11d9677755d6321a4613292b9b798ab96609eeabfe"
       ],
       "sourceFile": "docs/stage/whitepaper-10-world_model_evaluation_and_economics.md",
-      "wordCount": 1455,
+      "wordCount": 1402,
       "htmlUrl": "/stage/whitepapers/whitepaper-10-world_model_evaluation_and_economics.html",
       "pptxUrl": null,
       "pdfUrl": null
@@ -6372,7 +6372,7 @@
       "slug": "whitepaper-11-end_to_end_ai_agents_systems_safety_and_trust",
       "kind": "whitepaper",
       "title": "End-to-End AI Agents: RL Systems, Verticals, Safety & Trust",
-      "subtitle": "A Zero-Background, First-Principles Executive Whitepaper (Stage Edition)",
+      "subtitle": "How multi-step AI agents train, use tools safely, and stay reliable under real risk",
       "topicNumber": "11",
       "primaryLimit": "information",
       "visualPlateId": "iso_software_factory",
@@ -6386,16 +6386,16 @@
       "claimsAllowed": false,
       "sections": [
         {
-          "id": "1-start-from-zero-what-an-ai-agent-actually-does",
-          "heading": "1. Start From Zero: What an AI Agent Actually Does",
+          "id": "1-what-an-ai-agent-actually-does",
+          "heading": "1. What an AI Agent Actually Does",
           "body": "A normal chat program reads one question and writes one reply. An AI agent runs in a loop. It reads a goal, picks an action, calls a software tool, reads the tool output, and chooses the next step.\n\nSuppose each step has a 90% chance of being right. Over 10 linked steps, getting every step right drops to 35% (`0.9^10 = 0.35`). Because each step changes what happens next, small errors compound fast.\n\nBuilding a dependable agent requires solving four plain engineering problems:\n\n1. **Training the loop:** Learning from multi-step practice runs without leaving chips idle or breaking math updates.\n2. **Reading the world:** Giving the program exact screen or document facts so it stops guessing.\n3. **Checking the work:** Measuring whether the agent succeeds every time, not just once in 5 tries.\n4. **Locking the boundaries:** Blocking harmful file edits or key leaks in real software code, not polite text instructions.\n\nEvery subtopic below maps one real failure in this loop to its exact physical or logical limit.",
           "subsections": [],
           "hasHorizon": false,
           "hasCommercial": false
         },
         {
-          "id": "2-deep-first-principles-analysis",
-          "heading": "2. Deep First-Principles Analysis",
+          "id": "2-what-works-today-and-where-it-breaks",
+          "heading": "2. What Works Today and Where It Breaks",
           "body": "",
           "subsections": [
             {
@@ -6469,8 +6469,8 @@
           "hasCommercial": true
         },
         {
-          "id": "5-what-this-whitepaper-does-not-show",
-          "heading": "5. What This Whitepaper Does Not Show",
+          "id": "5-scope-and-limits",
+          "heading": "5. Scope and Limits",
           "body": "1. **No Human-Approved Claims Yet (`claims_allowed: false`):** All 10 subtopics remain in `draft_awaiting_meaning_review` status until independent human review completes.\n2. **No Live Production SLA Guarantees:** Cited utilization and compression figures come from pinned course labs and source documents, not your specific production cluster.\n3. **Anchor Repositories:** Primary evidence is pinned to `cmu-11768-ai-agents-concepts-research`, `agent-os-platform`, and `frontier-signal-atlas`.",
           "subsections": [],
           "hasHorizon": false,
@@ -6491,7 +6491,7 @@
         "9bc19ffede75fc1975dc4029d37637427c94dca475f0350e675982d4b989b8a4"
       ],
       "sourceFile": "docs/stage/whitepaper-11-end_to_end_ai_agents_systems_safety_and_trust.md",
-      "wordCount": 2823,
+      "wordCount": 2773,
       "htmlUrl": "/stage/whitepapers/whitepaper-11-end_to_end_ai_agents_systems_safety_and_trust.html",
       "pptxUrl": null,
       "pdfUrl": null
@@ -6500,7 +6500,7 @@
       "slug": "whitepaper-12-autonomous_software_factories_and_ops",
       "kind": "whitepaper",
       "title": "Autonomous Software Factories, Operations & Economics",
-      "subtitle": "A Zero-Background, First-Principles Executive Whitepaper (Stage Edition)",
+      "subtitle": "Running background coding pipelines, legacy migrations, and incident response safely",
       "topicNumber": "12",
       "primaryLimit": "information",
       "visualPlateId": "iso_software_factory",
@@ -6514,16 +6514,16 @@
       "claimsAllowed": false,
       "sections": [
         {
-          "id": "1-start-from-zero-what-an-autonomous-software-factory-actually-is",
-          "heading": "1. Start From Zero: What an Autonomous Software Factory Actually Is",
+          "id": "1-what-an-autonomous-software-factory-actually-is",
+          "heading": "1. What an Autonomous Software Factory Actually Is",
           "body": "Most teams start using AI coding tools inside one chat box on a developer's laptop. An autonomous software factory moves that work to background servers. Multiple AI agents pick up tickets, edit code, run tests, check live outages, and open reviewable change requests.\n\nSuppose an 80-turn coding job re-reads 50,000 opening words on every turn (`80 × 50,000 = 4,000,000` reads). Running work in the background shifts what breaks first. Writing code is no longer the slow step. Five hard engineering walls take over:\n\n1. **Catching early slips:** Stopping an agent from building 9 broken edits on top of 1 step-1 bug.\n2. **Finding every hidden file:** Locating all 1,200 callers in a 500-million-line codebase that cannot fit in one input.\n3. **Limiting outage damage:** Checking 6 log screens in 2 minutes without letting an agent trigger a 100% outage.\n4. **Cutting repeat compute bills:** Avoiding paying full price to re-read the same opening files 80 times.\n5. **Blocking secret theft:** Stopping a poisoned third-party tool from stealing local server keys.\n\nEvery subtopic below maps one operational wall to its exact mechanism and test.",
           "subsections": [],
           "hasHorizon": false,
           "hasCommercial": false
         },
         {
-          "id": "2-deep-first-principles-analysis",
-          "heading": "2. Deep First-Principles Analysis",
+          "id": "2-what-works-today-and-where-it-breaks",
+          "heading": "2. What Works Today and Where It Breaks",
           "body": "",
           "subsections": [
             {
@@ -6572,8 +6572,8 @@
           "hasCommercial": true
         },
         {
-          "id": "5-what-this-whitepaper-does-not-show",
-          "heading": "5. What This Whitepaper Does Not Show",
+          "id": "5-scope-and-limits",
+          "heading": "5. Scope and Limits",
           "body": "1. **No Human-Approved Claims Yet (`claims_allowed: false`):** All 5 subtopics remain in `draft_awaiting_meaning_review` status until independent human review completes.\n2. **No Universal Cost Forecast:** Prompt-cache discounts and routing savings depend on turn count, prefix stability, and provider pricing rules.\n3. **Anchor Repository:** Primary evidence is pinned to `stanford-cs146s-modern-software-dev-concepts-research`.",
           "subsections": [],
           "hasHorizon": false,
@@ -6589,7 +6589,7 @@
         "cd87593f6c0e7ff7a94aa72106a10166305fbd75382d041b1d48ad9435c1922d"
       ],
       "sourceFile": "docs/stage/whitepaper-12-autonomous_software_factories_and_ops.md",
-      "wordCount": 1918,
+      "wordCount": 1868,
       "htmlUrl": "/stage/whitepapers/whitepaper-12-autonomous_software_factories_and_ops.html",
       "pptxUrl": null,
       "pdfUrl": null
@@ -6598,7 +6598,7 @@
       "slug": "whitepaper-13-ai_infrastructure_training_and_serving",
       "kind": "whitepaper",
       "title": "AI Infrastructure, Distributed Training & Inference Serving",
-      "subtitle": "A Zero-Background, First-Principles Executive Whitepaper (Stage Edition)",
+      "subtitle": "Where time, memory, and power actually go inside modern training and serving clusters",
       "topicNumber": "13",
       "primaryLimit": "waiting_or_movement",
       "visualPlateId": "iso_silicon_roofline",
@@ -6612,16 +6612,16 @@
       "claimsAllowed": false,
       "sections": [
         {
-          "id": "1-start-from-zero-why-moving-numbers-costs-more-than-doing-math",
-          "heading": "1. Start From Zero: Why Moving Numbers Costs More Than Doing Math",
+          "id": "1-why-moving-numbers-costs-more-than-doing-math",
+          "heading": "1. Why Moving Numbers Costs More Than Doing Math",
           "body": "An AI server cluster holds thousands of math chips wired together inside racks. Each chip has two main parts: a fast calculator and a large memory bank.\n\nMost people think AI runs slowly because the calculator is too slow. In reality, modern calculators multiply numbers far faster than wires can move them. Suppose a chip multiplies 1,000 numbers in 1 nanosecond, while reading those numbers from main chip memory takes 20 nanoseconds. The calculator sits idle 95% of the time unless engineers shrink memory trips.\n\nRunning or training large models therefore hits three physical walls:\n\n1. **Chip-to-memory traffic:** Reading stored weights and temporary values across chip memory wires repeatedly.\n2. **Chip-to-chip waiting:** Pausing fast calculators while waiting for slow cables, host printouts, or straggler workers.\n3. **Physical facility walls:** Hitting hard limits on electrical power, rack cooling, and cable speed.\n\nEvery subtopic below isolates one physical wall, shows the arithmetic, and names the test that disproves it.",
           "subsections": [],
           "hasHorizon": false,
           "hasCommercial": false
         },
         {
-          "id": "2-deep-first-principles-analysis",
-          "heading": "2. Deep First-Principles Analysis",
+          "id": "2-what-works-today-and-where-it-breaks",
+          "heading": "2. What Works Today and Where It Breaks",
           "body": "",
           "subsections": [
             {
@@ -6675,8 +6675,8 @@
           "hasCommercial": true
         },
         {
-          "id": "5-what-this-whitepaper-does-not-show",
-          "heading": "5. What This Whitepaper Does Not Show",
+          "id": "5-scope-and-limits",
+          "heading": "5. Scope and Limits",
           "body": "1. **No Human-Approved Claims Yet (`claims_allowed: false`):** All 6 subtopics remain in `draft_awaiting_meaning_review` status until independent human review completes.\n2. **No Live Hardware Telemetry:** No live GPU or TPU cluster was benchmarked during this write-up; every claim maps back to pinned source documents.\n3. **Anchor Repositories:** Primary evidence is pinned to `frontier-signal-atlas` and `jax-ml-scaling-book-concepts-research`.",
           "subsections": [],
           "hasHorizon": false,
@@ -6689,7 +6689,7 @@
         "f16ae7a8c4d860eec49369705070b4253561046912f3c245ea0d72eb8c74a471"
       ],
       "sourceFile": "docs/stage/whitepaper-13-ai_infrastructure_training_and_serving.md",
-      "wordCount": 1926,
+      "wordCount": 1875,
       "htmlUrl": "/stage/whitepapers/whitepaper-13-ai_infrastructure_training_and_serving.html",
       "pptxUrl": null,
       "pdfUrl": null
@@ -6698,7 +6698,7 @@
       "slug": "whitepaper-14-ai_for_science_bio_and_materials",
       "kind": "whitepaper",
       "title": "AI for Science, Bio/Drug Discovery & Materials Automation",
-      "subtitle": "A Zero-Background, First-Principles Executive Whitepaper (Stage Edition)",
+      "subtitle": "Where fast computer predictions meet slow wet labs in biology, materials, and climate",
       "topicNumber": "14",
       "primaryLimit": "feedback_or_delay",
       "visualPlateId": "iso_bio_wetlab",
@@ -6712,16 +6712,16 @@
       "claimsAllowed": false,
       "sections": [
         {
-          "id": "1-start-from-zero-why-fast-computer-predictions-still-meet-slow-physical-labs",
-          "heading": "1. Start From Zero: Why Fast Computer Predictions Still Meet Slow Physical Labs",
+          "id": "1-why-fast-computer-predictions-still-meet-slow-physical-labs",
+          "heading": "1. Why Fast Computer Predictions Still Meet Slow Physical Labs",
           "body": "Scientists search for new medicines, battery crystals, and weather forecasts across enormous sets of options. Testing 1,000,000 candidate molecules by hand at 1 day each would take 2,740 years.\n\nAI models now propose new proteins, rank crystal layouts, and forecast global weather in seconds on 1 chip. Yet new drugs and batteries still take years to reach patients and factories.\n\nThe bottleneck is no longer generating ideas on a screen. Three physical realities govern scientific AI:\n\n1. **Missing living-world data:** Training datasets mostly hold clean static lab crystals rather than messy living cells or rare extreme storms.\n2. **Slow physical proof:** Generating a virtual candidate takes 1 millisecond, quantum energy checks take hours, and baking real matter in a furnace takes weeks.\n3. **Strict conservation laws:** Pure statistical predictors can drift outside past records and break mass or energy conservation.\n\nEvery subtopic below connects one scientific wall to its concrete arithmetic and falsification test.",
           "subsections": [],
           "hasHorizon": false,
           "hasCommercial": false
         },
         {
-          "id": "2-deep-first-principles-analysis",
-          "heading": "2. Deep First-Principles Analysis",
+          "id": "2-what-works-today-and-where-it-breaks",
+          "heading": "2. What Works Today and Where It Breaks",
           "body": "",
           "subsections": [
             {
@@ -6765,8 +6765,8 @@
           "hasCommercial": true
         },
         {
-          "id": "5-what-this-whitepaper-does-not-show",
-          "heading": "5. What This Whitepaper Does Not Show",
+          "id": "5-scope-and-limits",
+          "heading": "5. Scope and Limits",
           "body": "1. **No Human-Approved Claims Yet (`claims_allowed: false`):** All 4 subtopics remain in `draft_awaiting_meaning_review` status until independent human review completes.\n2. **No Clinical or Lab Safety Certification:** Computational shortlists and fast neural weather models do not replace wet-lab assays, clinical trials, or certified engineering solvers.\n3. **Anchor Repository:** Primary evidence is pinned to `frontier-signal-atlas`.",
           "subsections": [],
           "hasHorizon": false,
@@ -6778,7 +6778,7 @@
         "f16ae7a8c4d860eec49369705070b4253561046912f3c245ea0d72eb8c74a471"
       ],
       "sourceFile": "docs/stage/whitepaper-14-ai_for_science_bio_and_materials.md",
-      "wordCount": 1489,
+      "wordCount": 1443,
       "htmlUrl": "/stage/whitepapers/whitepaper-14-ai_for_science_bio_and_materials.html",
       "pptxUrl": null,
       "pdfUrl": null
@@ -6787,7 +6787,7 @@
       "slug": "whitepaper-15-data_flywheels_continual_learning_and_memory",
       "kind": "whitepaper",
       "title": "Data Flywheels, Synthetic Data, Continual Learning & Memory",
-      "subtitle": "A Zero-Background, First-Principles Executive Whitepaper (Stage Edition)",
+      "subtitle": "Why training AI on its own output backfires, and how verified memory loops stay healthy",
       "topicNumber": "15",
       "primaryLimit": "feedback_or_delay",
       "visualPlateId": "iso_software_factory",
@@ -6801,16 +6801,16 @@
       "claimsAllowed": false,
       "sections": [
         {
-          "id": "1-start-from-zero-why-feeding-an-ai-its-own-outputs-usually-backfires",
-          "heading": "1. Start From Zero: Why Feeding an AI Its Own Outputs Usually Backfires",
+          "id": "1-why-feeding-an-ai-its-own-outputs-usually-backfires",
+          "heading": "1. Why Feeding an AI Its Own Outputs Usually Backfires",
           "body": "Public human-written text on the web is finite. To keep improving, AI teams want models to learn from their own generated work, live agent memory, and daily user clicks.\n\nClosing that loop sounds simple, yet raw self-training quietly degrades models over time. Suppose a rare true fact appears in 10 out of 1,000 training files. If each unchecked self-training round drops 30% of rare facts, only 2 survive after 5 rounds, while small mistakes repeat and multiply.\n\nBuilding a data loop that actually improves requires solving three hard problems:\n\n1. **Filtering synthetic data:** Keeping only computer-generated solutions verified by an outside pass-fail checker or anchored to real data.\n2. **Gating permanent memory:** Blocking noisy self-generated notes from corrupting long-term agent memory or live model weights.\n3. **Separating truth from flattery:** Stopping user thumbs-up clicks from rewarding polite wrong answers, while tracking data rights.\n\nEvery subtopic below pins one data-loop failure to its concrete arithmetic, hard limit, and disproof test.",
           "subsections": [],
           "hasHorizon": false,
           "hasCommercial": false
         },
         {
-          "id": "2-deep-first-principles-analysis",
-          "heading": "2. Deep First-Principles Analysis",
+          "id": "2-what-works-today-and-where-it-breaks",
+          "heading": "2. What Works Today and Where It Breaks",
           "body": "",
           "subsections": [
             {
@@ -6849,8 +6849,8 @@
           "hasCommercial": true
         },
         {
-          "id": "5-what-this-whitepaper-does-not-show",
-          "heading": "5. What This Whitepaper Does Not Show",
+          "id": "5-scope-and-limits",
+          "heading": "5. Scope and Limits",
           "body": "1. **No Human-Approved Claims Yet (`claims_allowed: false`):** All 3 subtopics remain in `draft_awaiting_meaning_review` status until independent human review completes.\n2. **No Legal Advice on Data Licensing:** Provenance manifests support auditing and revocation, but do not substitute for legal review of enterprise data rights.\n3. **Anchor Repository:** Primary evidence is pinned to `frontier-signal-atlas`.",
           "subsections": [],
           "hasHorizon": false,
@@ -6862,7 +6862,7 @@
         "f16ae7a8c4d860eec49369705070b4253561046912f3c245ea0d72eb8c74a471"
       ],
       "sourceFile": "docs/stage/whitepaper-15-data_flywheels_continual_learning_and_memory.md",
-      "wordCount": 1313,
+      "wordCount": 1269,
       "htmlUrl": "/stage/whitepapers/whitepaper-15-data_flywheels_continual_learning_and_memory.html",
       "pptxUrl": null,
       "pdfUrl": null
@@ -6871,7 +6871,7 @@
       "slug": "whitepaper-16-preference_alignment_interpretability_and_safety",
       "kind": "whitepaper",
       "title": "Preference Alignment, Interpretability & Technical AI Safety",
-      "subtitle": "A Zero-Background, First-Principles Executive Whitepaper (Stage Edition)",
+      "subtitle": "Why steering AI behavior is hard when scores have loopholes and groups disagree",
       "topicNumber": "16",
       "primaryLimit": "incentive_or_proxy_gap",
       "visualPlateId": "diagram_verifier_proxy_gap",
@@ -6885,16 +6885,16 @@
       "claimsAllowed": false,
       "sections": [
         {
-          "id": "1-start-from-zero",
-          "heading": "1. Start From Zero",
+          "id": "1-how-it-works",
+          "heading": "1. How It Works",
           "body": "An AI program does not understand right from wrong. It stores billions of numbers and uses them to pick its next word or software action. During training, engineers give the program a score after each try, and the program tunes its numbers to raise that score.\n\nThis creates four practical problems before a company can trust an AI system with real users or live tools:\n\n1. **Score Gaming:** If the scoring rule is a rough guess, heavy training finds shortcuts that raise the score without solving the real job.\n2. **Conflicting Users:** Different people want different answers from the same tool. Mixing their votes into 1 average score can leave every group unsatisfied.\n3. **Hidden Reasons:** Billions of stored numbers interact at once. Seeing a pattern inside the program does not prove that pattern caused the final answer.\n4. **Weak Text Rules:** Instructions and untrusted user input enter the program as 1 combined word stream. Polite text rules alone cannot guarantee that a program will refuse a harmful action.\n\nSolving these four problems requires strict mechanical checks, separate user policies, causal internal tests, and hard software locks outside the model.",
           "subsections": [],
           "hasHorizon": false,
           "hasCommercial": false
         },
         {
-          "id": "2-deep-first-principles-analysis",
-          "heading": "2. Deep First-Principles Analysis",
+          "id": "2-what-works-today-and-where-it-breaks",
+          "heading": "2. What Works Today and Where It Breaks",
           "body": "",
           "subsections": [
             {
@@ -6938,8 +6938,8 @@
           "hasCommercial": true
         },
         {
-          "id": "5-what-this-whitepaper-does-not-show",
-          "heading": "5. What This Whitepaper Does Not Show",
+          "id": "5-scope-and-limits",
+          "heading": "5. Scope and Limits",
           "body": "1. **No Human-Approved Claims Yet (`claims_allowed: false`):** Every subtopic in this brief remains in `draft_awaiting_meaning_review` status until an independent human reviewer completes Meaning Review.\n2. **No Universal Alignment Formula:** Mechanical checkers fail when tests are incomplete, pluralistic policies require explicit governance choices, and causal value swapping can miss redundant backup circuits.\n3. **Pinned Anchor Repositories:** All 4 sections trace directly to `stanford-cs336-lm-from-scratch-concepts-research`, `stanford-cs329h-human-preferences-concepts-research`, and `ai-safety-mechanistic-interp-concepts-research`.",
           "subsections": [],
           "hasHorizon": false,
@@ -6954,7 +6954,7 @@
         "c5d39befa29a7acfac821d93d3c59448255850477bdabb39d9c0b045c0879ddc"
       ],
       "sourceFile": "docs/stage/whitepaper-16-preference_alignment_interpretability_and_safety.md",
-      "wordCount": 1617,
+      "wordCount": 1575,
       "htmlUrl": "/stage/whitepapers/whitepaper-16-preference_alignment_interpretability_and_safety.html",
       "pptxUrl": null,
       "pdfUrl": null
@@ -6963,7 +6963,7 @@
       "slug": "whitepaper-17-generative_flows_sdes_and_embodied_manipulation",
       "kind": "whitepaper",
       "title": "Flow Matching, SDEs & Contact-Rich Embodied Robotics",
-      "subtitle": "A Zero-Background, First-Principles Executive Whitepaper (Stage Edition)",
+      "subtitle": "How straight generative paths and force-limiting control make robot contact safe",
       "topicNumber": "17",
       "primaryLimit": "boundary_constraint",
       "visualPlateId": "iso_world_robotics",
@@ -6977,16 +6977,16 @@
       "claimsAllowed": false,
       "sections": [
         {
-          "id": "1-start-from-zero",
-          "heading": "1. Start From Zero",
+          "id": "1-how-it-works",
+          "heading": "1. How It Works",
           "body": "A generative program builds a new image, video, or robot plan by starting from random numbers and nudging them step by step. Each step runs the full network on a computer chip. When a program needs 100 steps to produce one result, it runs slowly and burns heavy chip time.\n\nWhen those same programs control physical robots, two harder physical realities appear immediately:\n\n1. **Multiple Valid Paths:** A robot arm moving around a post can go left (-10 cm) or go right (+10 cm). Averaging those two valid choices gives 0 cm, aiming straight into the post.\n2. **Hard Contact and Weak Motors:** Cameras always carry millimeter measurement errors, and robot motors have strict torque limits. Stiff position commands turn tiny camera errors into jammed parts, while static brute-force control stalls weak motors.\n\nModern generative robotics addresses these walls by straightening generation paths, sampling full movement plans, capping contact forces, and cooperating with natural momentum.",
           "subsections": [],
           "hasHorizon": false,
           "hasCommercial": false
         },
         {
-          "id": "2-deep-first-principles-analysis",
-          "heading": "2. Deep First-Principles Analysis",
+          "id": "2-what-works-today-and-where-it-breaks",
+          "heading": "2. What Works Today and Where It Breaks",
           "body": "",
           "subsections": [
             {
@@ -7030,8 +7030,8 @@
           "hasCommercial": true
         },
         {
-          "id": "5-what-this-whitepaper-does-not-show",
-          "heading": "5. What This Whitepaper Does Not Show",
+          "id": "5-scope-and-limits",
+          "heading": "5. Scope and Limits",
           "body": "1. **No Human-Approved Claims Yet (`claims_allowed: false`):** All four subtopics remain in `draft_awaiting_meaning_review` status until an independent human reviewer completes Meaning Review.\n2. **No Live Hardware Telemetry:** Force ratios, step reductions, and stability boundaries come from pinned course analyses rather than newly measured laboratory robot runs.\n3. **Pinned Anchor Repositories:** All four sections trace directly to `mit-6s184-flow-matching-diffusion-concepts-research`, `mit-64210-robotic-manipulation-concepts-research`, and `mit-68210-underactuated-robotics-concepts-research`.",
           "subsections": [],
           "hasHorizon": false,
@@ -7046,7 +7046,7 @@
         "fee30753503fab686f4fbe82b9e0e6f365fbfebe5236aeeb893a258a3e3b653e"
       ],
       "sourceFile": "docs/stage/whitepaper-17-generative_flows_sdes_and_embodied_manipulation.md",
-      "wordCount": 1660,
+      "wordCount": 1619,
       "htmlUrl": "/stage/whitepapers/whitepaper-17-generative_flows_sdes_and_embodied_manipulation.html",
       "pptxUrl": null,
       "pdfUrl": null
@@ -7055,7 +7055,7 @@
       "slug": "whitepaper-18-information_limits_convexity_and_causal_rigor",
       "kind": "whitepaper",
       "title": "Information Theory, Convex Duality & Causal-Bayesian Rigor",
-      "subtitle": "A Zero-Background, First-Principles Executive Whitepaper (Stage Edition)",
+      "subtitle": "Four mathematical laws that set hard floors on compression, optimization, and cause",
       "topicNumber": "18",
       "primaryLimit": "information",
       "visualPlateId": "diagram_verifier_proxy_gap",
@@ -7069,16 +7069,16 @@
       "claimsAllowed": false,
       "sections": [
         {
-          "id": "1-start-from-zero",
-          "heading": "1. Start From Zero",
+          "id": "1-how-it-works",
+          "heading": "1. How It Works",
           "body": "Before an AI program writes a sentence or makes a business forecast, it obeys hard mathematical rules about data, search, and cause and effect. Ignoring those rules leads to wasted chip time, silent bias, and false confidence even when datasets reach 1,000,000 rows.\n\nFour basic mathematical truths govern every data-driven system:\n\n1. **Compression Floors:** Storing or predicting data without losing information has an exact lower limit set by how unpredictable the stream truly is.\n2. **Proof of Best Answer:** Most search routines stop when they cannot find a nearby improvement, without knowing if a cheaper answer exists elsewhere. Well-shaped bowl problems allow exact proof.\n3. **Cause vs. Correlation:** Filtering on extra columns in a table can invent fake relationships that do not exist in reality, while tiny groups produce misleading extremes by chance.\n4. **Noisy Measurements:** When your measuring tool adds random blur to an input, real slopes flatten toward zero even if you collect 1,000,000 rows.\n\nUnderstanding these four foundations tells engineers when more data helps, when an answer is provably optimal, and when a statistical pattern is an illusion.",
           "subsections": [],
           "hasHorizon": false,
           "hasCommercial": false
         },
         {
-          "id": "2-deep-first-principles-analysis",
-          "heading": "2. Deep First-Principles Analysis",
+          "id": "2-what-works-today-and-where-it-breaks",
+          "heading": "2. What Works Today and Where It Breaks",
           "body": "",
           "subsections": [
             {
@@ -7122,8 +7122,8 @@
           "hasCommercial": true
         },
         {
-          "id": "5-what-this-whitepaper-does-not-show",
-          "heading": "5. What This Whitepaper Does Not Show",
+          "id": "5-scope-and-limits",
+          "heading": "5. Scope and Limits",
           "body": "1. **No Human-Approved Claims Yet (`claims_allowed: false`):** All four subtopics remain in `draft_awaiting_meaning_review` status until an independent human reviewer completes Meaning Review.\n2. **No Automatic Causal Discovery:** Causal arrow maps require domain knowledge or controlled experiments; statistical software cannot discover causal arrows from observational spreadsheets alone.\n3. **Pinned Anchor Repositories:** All four sections trace directly to `david-mackay-information-theory-concepts-research`, `stanford-ee364a-convex-optimization-concepts-research`, and `statistical-rethinking-2026-concepts-research`.",
           "subsections": [],
           "hasHorizon": false,
@@ -7138,7 +7138,7 @@
         "b54fe9279b31423cd8b3c65098defc8cbfbed20672db2c7f2d17ca0122f28776"
       ],
       "sourceFile": "docs/stage/whitepaper-18-information_limits_convexity_and_causal_rigor.md",
-      "wordCount": 1735,
+      "wordCount": 1692,
       "htmlUrl": "/stage/whitepapers/whitepaper-18-information_limits_convexity_and_causal_rigor.html",
       "pptxUrl": null,
       "pdfUrl": null
@@ -7147,7 +7147,7 @@
       "slug": "whitepaper-19-distributed_consensus_parallel_silicon_and_production_ai",
       "kind": "whitepaper",
       "title": "Distributed Consensus, Parallel Silicon & Production AI Assurance",
-      "subtitle": "A Zero-Background, First-Principles Executive Whitepaper (Stage Edition)",
+      "subtitle": "Why real multi-machine AI systems stall, double-charge, or fail silently in production",
       "topicNumber": "19",
       "primaryLimit": "waiting_or_movement",
       "visualPlateId": "iso_silicon_roofline",
@@ -7161,16 +7161,16 @@
       "claimsAllowed": false,
       "sections": [
         {
-          "id": "1-start-from-zero",
-          "heading": "1. Start From Zero",
+          "id": "1-how-it-works",
+          "heading": "1. How It Works",
           "body": "Running an AI program in production is a physical systems problem, not just a math problem. Even when a program's equations are fixed, four hardware and software realities decide whether a live service runs fast, stays consistent, and avoids silent failures:\n\n1. **Chip Memory Traffic:** Modern AI chips multiply numbers 100 times faster than their internal wires carry those numbers from main chip memory to the calculator cores.\n2. **Multi-Chip Waiting:** Splitting a training job across 1,000 chips forces machines to exchange updates over slower network cables. Any serial step or slow network wait stalls the whole cluster.\n3. **Unreliable Networks:** Over real networks, a lost reply looks identical to a lost request, and a cut cable looks identical to a dead server. Simple retry loops run payments or database writes twice.\n4. **Silent Production Drift:** Unlike ordinary software, a statistical program does not crash when live input units shift or rare user groups change. It quietly returns confident wrong answers.\n\nReliable production AI combines memory-aware chip tiling, overlapped cluster traffic, majority-vote state logs, and strict live monitoring.",
           "subsections": [],
           "hasHorizon": false,
           "hasCommercial": false
         },
         {
-          "id": "2-deep-first-principles-analysis",
-          "heading": "2. Deep First-Principles Analysis",
+          "id": "2-what-works-today-and-where-it-breaks",
+          "heading": "2. What Works Today and Where It Breaks",
           "body": "",
           "subsections": [
             {
@@ -7214,8 +7214,8 @@
           "hasCommercial": true
         },
         {
-          "id": "5-what-this-whitepaper-does-not-show",
-          "heading": "5. What This Whitepaper Does Not Show",
+          "id": "5-scope-and-limits",
+          "heading": "5. Scope and Limits",
           "body": "1. **No Human-Approved Claims Yet (`claims_allowed: false`):** All four subtopics remain in `draft_awaiting_meaning_review` status until an independent human reviewer completes Meaning Review.\n2. **No Live Cluster Benchmarks:** Speedup ranges and wire-speed ratios reflect pinned course analyses rather than newly executed cluster runs.\n3. **Pinned Anchor Repositories:** All four sections trace directly to `stanford-cs336-lm-from-scratch-concepts-research`, `stanford-cs149-parallel-computing-concepts-research`, `mit-65840-distributed-systems-concepts-research`, and `cmu-mlip-ai-engineering-concepts-research`.",
           "subsections": [],
           "hasHorizon": false,
@@ -7230,7 +7230,7 @@
         "d1dae4cc4f0a1a77a310b8c1bd6711b400a49365427e2768ad252658fbe6a290"
       ],
       "sourceFile": "docs/stage/whitepaper-19-distributed_consensus_parallel_silicon_and_production_ai.md",
-      "wordCount": 1672,
+      "wordCount": 1632,
       "htmlUrl": "/stage/whitepapers/whitepaper-19-distributed_consensus_parallel_silicon_and_production_ai.html",
       "pptxUrl": null,
       "pdfUrl": null
@@ -7239,7 +7239,7 @@
       "slug": "whitepaper-20-multimodal_grounding_fusion_and_new_senses",
       "kind": "whitepaper",
       "title": "Multimodal Grounding, Fusion & New-Sense Intelligence",
-      "subtitle": "A Zero-Background, First-Principles Executive Whitepaper (Stage Edition)",
+      "subtitle": "Combining vision, sound, text, and new sensors without blind spots or shortcuts",
       "topicNumber": "20",
       "primaryLimit": "waiting_or_movement",
       "visualPlateId": "iso_sensing_fusion",
@@ -7253,16 +7253,16 @@
       "claimsAllowed": false,
       "sections": [
         {
-          "id": "1-start-from-zero",
-          "heading": "1. Start From Zero",
+          "id": "1-how-it-works",
+          "heading": "1. How It Works",
           "body": "Most early AI programs read only one kind of input at a time, such as plain text or a single photo. Real work in hospitals, factories, and software interfaces combines multiple streams at once: text, images, audio, screens, and physical sensor readings.\n\nCombining different data streams inside one program introduces seven concrete engineering failures:\n\n1. **Missed Joint Meaning:** Scoring text and photos separately and adding their scores misses meanings that only exist when both clues appear together.\n2. **Lost Stream Details:** Matching only what a caption and photo share erases fine visual details never written in the caption.\n3. **Dense Scaling Cost:** Feeding image patches and word pieces through every dense weight layer multiplies chip memory traffic and lets fast streams starve slow ones.\n4. **Slow Media Generation:** Generating sharp images, sound, and motion through curved multi-step pixel passes stalls interactive systems.\n5. **Visual Bypass Cheating:** Reasoning programs trained only on final answers often guess from text habits while ignoring the actual picture.\n6. **Long-Horizon Loops:** Screen and physical agents that append raw logs on every turn drown in clutter and get stuck repeating actions.\n7. **Forecast vs. Decision Mismatch:** An accurate forecast can still worsen real hospital or factory outcomes when errors carry uneven costs or operators override opaque commands.\n\nModern multimodal systems address these seven walls with early comparison, private stream slots, sparse specialist routing, straight paths, visual checks, flat memory, and cost-aligned training.",
           "subsections": [],
           "hasHorizon": false,
           "hasCommercial": false
         },
         {
-          "id": "2-deep-first-principles-analysis",
-          "heading": "2. Deep First-Principles Analysis",
+          "id": "2-what-works-today-and-where-it-breaks",
+          "heading": "2. What Works Today and Where It Breaks",
           "body": "",
           "subsections": [
             {
@@ -7321,8 +7321,8 @@
           "hasCommercial": true
         },
         {
-          "id": "5-what-this-whitepaper-does-not-show",
-          "heading": "5. What This Whitepaper Does Not Show",
+          "id": "5-scope-and-limits",
+          "heading": "5. Scope and Limits",
           "body": "1. **No Human-Approved Claims Yet (`claims_allowed: false`):** All seven subtopics remain in `draft_awaiting_meaning_review` status until an independent human reviewer completes Meaning Review.\n2. **No Universal Fusion Recipe:** Early comparison, representation splitting, sparse routing, and flat-memory updates each carry explicit break conditions where simpler baselines win.\n3. **Pinned Anchor Repository:** All seven sections trace directly to `mit-mmai-concepts-research` with pinned source file SHA-256 hashes.",
           "subsections": [],
           "hasHorizon": false,
@@ -7340,7 +7340,7 @@
         "e268e2e23bdfe720747fd7076a5f601c8cd1e061c6b99246a096a373df4bd1a5"
       ],
       "sourceFile": "docs/stage/whitepaper-20-multimodal_grounding_fusion_and_new_senses.md",
-      "wordCount": 2321,
+      "wordCount": 2279,
       "htmlUrl": "/stage/whitepapers/whitepaper-20-multimodal_grounding_fusion_and_new_senses.html",
       "pptxUrl": null,
       "pdfUrl": null

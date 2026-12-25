@@ -13,7 +13,6 @@ import {
   Maximize2,
   Presentation,
   Scale,
-  ShieldAlert,
   Sparkles,
   X,
 } from "lucide-react";
@@ -187,20 +186,6 @@ export default function StartupPatentLandscape({
     });
   }, [verticals, verticalFilter, crowdingFilter]);
 
-  const totalArchetypes = verticals.reduce(
-    (acc, v) => acc + v.startup_archetypes.length,
-    0
-  );
-  const totalCpcCodes = useMemo(() => {
-    const set = new Set<string>();
-    for (const v of verticals) {
-      for (const c of v.patent_landscape?.cpc_classes ?? []) {
-        set.add(c);
-      }
-    }
-    return set.size;
-  }, [verticals]);
-
   const activeGalleryMeta =
     availableGalleryPlates.find((p) => p.id === activePlateId) ??
     availableGalleryPlates[0];
@@ -224,75 +209,29 @@ export default function StartupPatentLandscape({
           gap: "14px",
         }}
       >
-        <div
-          style={{
-            display: "flex",
-            flexWrap: "wrap",
-            justifyContent: "space-between",
-            alignItems: "flex-start",
-            gap: "12px",
-          }}
-        >
-          <div style={{ maxWidth: "74ch" }}>
-            <div
-              style={{
-                display: "inline-flex",
-                alignItems: "center",
-                gap: "6px",
-                fontSize: "11px",
-                fontWeight: 700,
-                letterSpacing: "0.09em",
-                textTransform: "uppercase",
-                color: "#E3B98F",
-                marginBottom: "6px",
-              }}
-            >
-              <Compass size={13} />
-              Signal-Desk OS · Investor, Founder &amp; Enterprise Intelligence
-            </div>
-            <h1 style={{ margin: "0 0 6px", fontSize: "26px", lineHeight: 1.18, color: "#FBF8F2" }}>
-              Startup Landscape, White Spaces &amp; Patent Map
-            </h1>
-            <p style={{ margin: 0, fontSize: "14.5px", lineHeight: 1.56, color: "#F4EDE1" }}>
-              Six frontier verticals mapped from hard physical walls down to startup roles,
-              crowding levels, plain-math unit economics, verified CPC patent thickets versus open
-              IP room, and falsifiable 3–5 year disproof tests.
-            </p>
+        <div style={{ maxWidth: "74ch" }}>
+          <div
+            style={{
+              display: "inline-flex",
+              alignItems: "center",
+              gap: "6px",
+              fontSize: "12px",
+              fontWeight: 600,
+              letterSpacing: "0.04em",
+              color: "#E3B98F",
+              marginBottom: "6px",
+            }}
+          >
+            <Compass size={13} />
+            Industry &amp; Startup Outlook
           </div>
-
-          <div style={{ display: "flex", flexWrap: "wrap", gap: "8px", alignItems: "center" }}>
-            <span
-              data-testid="provenance-pill"
-              style={{
-                display: "inline-flex",
-                alignItems: "center",
-                gap: "6px",
-                fontFamily: "ui-monospace, monospace",
-                fontSize: "11px",
-                padding: "4px 10px",
-                borderRadius: "999px",
-                background: "#241C17",
-                border: "1px solid #7A6352",
-                color: "#E3B98F",
-              }}
-            >
-              <ShieldAlert size={12} />
-              claims_allowed: {String(data.claims_allowed)} · {data.review_status}
-            </span>
-            <span
-              style={{
-                fontFamily: "ui-monospace, monospace",
-                fontSize: "11px",
-                padding: "4px 10px",
-                borderRadius: "999px",
-                background: "#241C17",
-                border: "1px solid #5E5045",
-                color: "#F4EDE1",
-              }}
-            >
-              {verticals.length} Verticals · {totalArchetypes} Archetypes · {totalCpcCodes} CPC Classes
-            </span>
-          </div>
+          <h1 style={{ margin: "0 0 6px", fontSize: "26px", lineHeight: 1.18, color: "#FBF8F2" }}>
+            Where AI Breaks — And Where Real Companies Win
+          </h1>
+          <p style={{ margin: 0, fontSize: "14.5px", lineHeight: 1.56, color: "#F4EDE1" }}>
+            A plain-English look at six industries: what works today, where startups are crowded,
+            where open room remains, and what incumbents have already patented.
+          </p>
         </div>
 
         {/* 1-Click Conference Deck & Executive Whitepaper Links */}
@@ -1180,6 +1119,22 @@ export default function StartupPatentLandscape({
           );
         })}
       </div>
+
+      {/* Quiet Draft Footer */}
+      <footer
+        data-testid="provenance-footer"
+        style={{
+          padding: "12px 16px",
+          borderTop: "1px solid #DCCFBA",
+          fontFamily: "ui-monospace, SFMono-Regular, Menlo, Consolas, monospace",
+          fontSize: "11px",
+          color: "#7A6352",
+        }}
+      >
+        {data.claims_allowed
+          ? "Reviewed · claims_allowed: true"
+          : "Draft awaiting human review · claims_allowed: false"}
+      </footer>
 
       {/* Lightbox Modal for Expanded SVG Plates */}
       {lightboxPlate && (

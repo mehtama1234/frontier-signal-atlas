@@ -2,14 +2,12 @@
 
 import React, { useEffect, useMemo, useState } from "react";
 import {
-  BookOpen,
   Check,
   Copy,
   ExternalLink,
   FileText,
   Maximize2,
   Printer,
-  ShieldAlert,
   Sparkles,
   X,
 } from "lucide-react";
@@ -299,7 +297,7 @@ export default function StageWhitepaperReader({
       <section
         className="panel"
         style={{
-          padding: "16px 20px",
+          padding: "18px 22px",
           background: "#3A2E26",
           border: "1px solid #241C17",
           borderRadius: "12px",
@@ -307,42 +305,16 @@ export default function StageWhitepaperReader({
           flexWrap: "wrap",
           alignItems: "center",
           justifyContent: "space-between",
-          gap: "12px",
+          gap: "14px",
         }}
       >
-        <div style={{ display: "flex", flexWrap: "wrap", alignItems: "center", gap: "10px" }}>
-          <span
-            style={{
-              display: "inline-flex",
-              alignItems: "center",
-              gap: "6px",
-              fontSize: "11px",
-              fontWeight: 700,
-              letterSpacing: "0.08em",
-              textTransform: "uppercase",
-              color: "#E3B98F",
-            }}
-          >
-            <BookOpen size={14} />
-            Stage Whitepaper Edition ({editions.length} Fields)
-          </span>
-          <span
-            style={{
-              display: "inline-flex",
-              alignItems: "center",
-              gap: "6px",
-              fontFamily: "ui-monospace, SFMono-Regular, Menlo, Consolas, monospace",
-              fontSize: "11px",
-              padding: "3px 10px",
-              borderRadius: "999px",
-              background: "#241C17",
-              border: "1px solid #7A6352",
-              color: "#E3B98F",
-            }}
-          >
-            <ShieldAlert size={12} />
-            claims_allowed: {String(active.claimsAllowed)} · {active.evidencePins.length} SHA-256 pins
-          </span>
+        <div style={{ maxWidth: "66ch" }}>
+          <div style={{ fontSize: "17px", fontWeight: 700, color: "#FBF8F2", lineHeight: 1.25 }}>
+            {active.title}
+          </div>
+          <div style={{ fontSize: "13px", color: "#E3B98F", marginTop: "3px", lineHeight: 1.45 }}>
+            {active.subtitle}
+          </div>
         </div>
 
         <div style={{ display: "flex", flexWrap: "wrap", gap: "8px", alignItems: "center" }}>
@@ -362,7 +334,7 @@ export default function StageWhitepaperReader({
             }}
           >
             <ExternalLink size={13} />
-            Open Standalone HTML
+            Open HTML
           </a>
           {active.pdfUrl && (
             <a
@@ -399,7 +371,7 @@ export default function StageWhitepaperReader({
             }}
           >
             <Printer size={13} />
-            Print / Save PDF
+            Print / PDF
           </button>
           <button
             type="button"
@@ -416,12 +388,12 @@ export default function StageWhitepaperReader({
             }}
           >
             {copied ? <Check size={13} /> : <Copy size={13} />}
-            {copied ? "Copied Link" : "Copy Share Link"}
+            {copied ? "Copied Link" : "Copy Link"}
           </button>
         </div>
       </section>
 
-      {/* Field Selector (Flagship + Topics 01-20) */}
+      {/* Report Selector */}
       <section
         className="panel"
         style={{
@@ -433,20 +405,18 @@ export default function StageWhitepaperReader({
       >
         <div
           style={{
-            fontSize: "11px",
-            textTransform: "uppercase",
-            letterSpacing: "0.08em",
+            fontSize: "12px",
+            letterSpacing: "0.04em",
             color: "#7A6352",
             fontWeight: 700,
             marginBottom: "8px",
           }}
         >
-          Select Field Publication (Flagship + Topics 01–20)
+          Reports
         </div>
         <div style={{ display: "flex", flexWrap: "wrap", gap: "7px" }}>
           {editions.map((ed) => {
             const isSelected = ed.slug === active.slug;
-            const code = ed.topicNumber ? `T${ed.topicNumber}` : "FLAGSHIP";
             return (
               <button
                 key={ed.slug}
@@ -461,8 +431,8 @@ export default function StageWhitepaperReader({
                   color: isSelected ? "#FBF8F2" : "#241C17",
                 }}
               >
-                <strong>{code}</strong> · {ed.title.slice(0, 26)}
-                {ed.title.length > 26 ? "…" : ""}
+                {ed.title.slice(0, 32)}
+                {ed.title.length > 32 ? "…" : ""}
               </button>
             );
           })}
@@ -628,36 +598,6 @@ export default function StageWhitepaperReader({
               paddingBottom: "18px",
             }}
           >
-            <div style={{ display: "flex", flexWrap: "wrap", gap: "8px", marginBottom: "10px" }}>
-              <span
-                style={{
-                  fontFamily: "ui-monospace, monospace",
-                  fontSize: "11px",
-                  fontWeight: 700,
-                  padding: "3px 9px",
-                  borderRadius: "999px",
-                  background: "#EFE6D7",
-                  color: "#3A2E26",
-                  border: "1px solid #DCCFBA",
-                }}
-              >
-                {active.topicNumber ? `TOPIC ${active.topicNumber}` : "FLAGSHIP EXECUTIVE EDITION"}
-              </span>
-              <span
-                style={{
-                  fontFamily: "ui-monospace, monospace",
-                  fontSize: "11px",
-                  fontWeight: 700,
-                  padding: "3px 9px",
-                  borderRadius: "999px",
-                  background: "#3A2E26",
-                  color: "#E3B98F",
-                  border: "1px solid #241C17",
-                }}
-              >
-                PRIMARY LIMIT: {active.primaryLimit.replace(/_/g, " ").toUpperCase()}
-              </span>
-            </div>
             <h1 style={{ margin: "0 0 8px", fontSize: "28px", lineHeight: 1.18, color: "#241C17" }}>
               {active.title}
             </h1>
@@ -839,6 +779,20 @@ export default function StageWhitepaperReader({
               </ul>
             </section>
           )}
+
+          <footer
+            style={{
+              paddingTop: "14px",
+              borderTop: "1px solid #DCCFBA",
+              fontFamily: "ui-monospace, SFMono-Regular, Menlo, Consolas, monospace",
+              fontSize: "11px",
+              color: "#7A6352",
+            }}
+          >
+            {active.claimsAllowed
+              ? "Reviewed · claims_allowed: true"
+              : "Draft awaiting human review · claims_allowed: false"}
+          </footer>
         </article>
       </div>
 

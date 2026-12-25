@@ -1,14 +1,12 @@
-# DECK-00: Where Modern AI Breaks — And What Actually Fixes It
+# Where Modern AI Breaks — And What Actually Fixes It
 
-> **Six physical and logical bottlenecks explain almost every failure in live AI systems, from stalled chips to unsafe tools and broken robots.**
+> Six physical and logical bottlenecks explain almost every failure in live AI systems, from stalled chips to unsafe tools and broken robots.
 >
 > This talk maps the basic limits that hold back modern AI systems. It is for researchers, engineers and leaders, with or without a technical background. You will learn the six limits, how to spot which one holds a system back, and how to test a claimed fix.
->
-> **For:** AI Researchers, Systems Architects, Engineering Leaders & Conference Audiences · **Length:** about 45 minutes, 16 slides · `review_status: draft_awaiting_meaning_review` · `claims_allowed: false` (no claim is approved until a person finishes the Meaning Review)
 
 ---
-## Slide 1: Where Modern AI Breaks — And What Actually Fixes It
-*Keynote Overview · about 2.0 minutes*
+## 1. Where Modern AI Breaks — And What Actually Fixes It
+*Keynote Overview*
 
 **Six basic limits, twenty themes and five platform plans.**
 
@@ -21,8 +19,8 @@
 > **Speaker Notes:** Open by saying what the talk is for. Most problems in modern AI trace back to six concrete limits. Some limits are physical, and some come from how people set goals and scores. Every number on screen comes from a file in this repo. Each number carries a label that says how it was obtained.
 
 ---
-## Slide 2: Why Demos Look Easy While Live Systems Stall
-*Why we are here · about 3.0 minutes*
+## 2. Why Demos Look Easy While Live Systems Stall
+*Why we are here*
 
 **The symptoms look alike, but the causes differ.**
 
@@ -34,8 +32,8 @@
 > **Speaker Notes:** Ask the audience how often their team added more chips or longer prompts to fix a failure. Then ask how often the gain stopped soon after. That happens when the fix does not act on the limit that actually holds the system back.
 
 ---
-## Slide 3: Where Modern AI Reaches Its Limits
-*Map of all trends · about 3.0 minutes*
+## 3. Where Modern AI Reaches Its Limits
+*Map of all trends*
 
 **Each trend traces back to one of six basic limits.**
 
@@ -47,8 +45,8 @@
 > **Speaker Notes:** Walk through the bar chart. No single limit covers most of the trends. Systems fail across all six limits. So no single fix can solve every failure.
 
 ---
-## Slide 4: Missing Information: Lost Facts Cannot Be Recovered
-*Limit one: missing facts · about 2.5 minutes*
+## 4. Missing Information: Lost Facts Cannot Be Recovered
+*Limit one: missing facts*
 
 **Later programs cannot recover details nobody measured or saved.**
 
@@ -60,8 +58,8 @@
 > **Speaker Notes:** Point to the cutaway drawing. It shows detail being lost at a narrow point in the system. Calculations after that point cannot rebuild the missing facts.
 
 ---
-## Slide 5: Waiting on Data Movement
-*Limit two: moving data · about 2.5 minutes*
+## 5. Waiting on Data Movement
+*Limit two: moving data*
 
 **Moving data costs more time than math. The math circuits wait for memory.**
 
@@ -73,8 +71,8 @@
 > **Speaker Notes:** Point to lab02. In this laptop model, storing the model's numbers in 4-bit form cut the wait for a single user by 4.0x (Simulated). Serving 32 users together raised total output by 32.0x (Simulated). This holds until the math circuits are fully busy.
 
 ---
-## Slide 6: Late Feedback: Slow Corrections Cause Large Swings
-*Limit three: timing · about 2.5 minutes*
+## 6. Late Feedback: Slow Corrections Cause Large Swings
+*Limit three: timing*
 
 **Acting hard on old measurements can upset robots and markets.**
 
@@ -86,8 +84,8 @@
 > **Speaker Notes:** Connect delays in robot control with sudden swings among many trading programs. Both are cases of delayed feedback. One set of equations describes both.
 
 ---
-## Slide 7: Too Few Examples: Guesses Outside the Data Fail Quietly
-*Limit four: real examples · about 2.5 minutes*
+## 7. Too Few Examples: Guesses Outside the Data Fail Quietly
+*Limit four: real examples*
 
 **No formula gives certainty where nothing was measured.**
 
@@ -99,8 +97,8 @@
 > **Speaker Notes:** Show the lit region of measured data next to the empty region in the drawing. Rules built into the model extend what it covers. This avoids lab budgets that no team could afford.
 
 ---
-## Slide 8: Hard Limits: Strict Rules Cannot Be Averaged Away
-*Limit five: hard rules · about 2.5 minutes*
+## 8. Hard Limits: Strict Rules Cannot Be Averaged Away
+*Limit five: hard rules*
 
 **The best allowed choice often sits right at the limit.**
 
@@ -112,8 +110,8 @@
 > **Speaker Notes:** Point to lab03. Adding automatic permission and compiler checks cut escaped software bugs by 50% (Simulated). Escaped bugs are bugs that slip past review. The baseline was review by people alone.
 
 ---
-## Slide 9: Score Versus Real Goal
-*Limit six: scores and goals · about 2.5 minutes*
+## 9. Score Versus Real Goal
+*Limit six: scores and goals*
 
 **A search that chases a loose score exploits gaps in the test.**
 
@@ -125,8 +123,8 @@
 > **Speaker Notes:** Cite lab01. At 64 tries, an exact pass-fail check gave 2.06x the true quality of a noisy grader (Simulated). Both setups get the same number of tries. Only the checker differs.
 
 ---
-## Slide 10: The Five Whys: Ask Why Until You Reach the Limit
-*Method · about 3.0 minutes*
+## 10. The Five Whys: Ask Why Until You Reach the Limit
+*Method*
 
 **Do not stop at vague praise. Follow five cause-and-effect steps down to the basic limit.**
 
@@ -138,8 +136,8 @@
 > **Speaker Notes:** Explain the automatic check in this repo. It rejects vague result words in every explanation. These are words that praise a result without naming its cause.
 
 ---
-## Slide 11: Three Views on Each Trend
-*Keep claims apart from reality · about 3.0 minutes*
+## 11. Three Views on Each Trend
+*Keep claims apart from reality*
 
 **Each claim keeps university proofs, research lab recipes and company failures apart.**
 
@@ -151,8 +149,8 @@
 > **Speaker Notes:** Show why keeping the three views apart helps. Leaders and engineers can then discuss one view at a time. A lab result is no longer mistaken for a company result.
 
 ---
-## Slide 12: Eight Laptop Labs and Twenty Stress Tests
-*Results from laptop checks · about 3.5 minutes*
+## 12. Eight Laptop Labs and Twenty Stress Tests
+*Results from laptop checks*
 
 **Each core mechanism is tested with repeatable Python scripts on an ordinary laptop.**
 
@@ -164,8 +162,8 @@
 > **Speaker Notes:** Anyone in the room can run `python3 labs/run_all_labs.py` and `python3 experiments/run_bets.py` on a laptop. The deck reports that both finish in under 5 seconds (Assumed: the source reports it, not checked here).
 
 ---
-## Slide 13: Five Platform Plans Built on the Six Limits
-*Platform plan map · about 3.5 minutes*
+## 13. Five Platform Plans Built on the Six Limits
+*Platform plan map*
 
 **Turning the trends and courses into software that can be checked.**
 
@@ -177,8 +175,8 @@
 > **Speaker Notes:** Each of the five platform plans has a small reference program in Python in `prototypes/`. The folder holds 7 reference programs (Measured). All of them pass their pytest tests (Simulated).
 
 ---
-## Slide 14: From Guesswork to First-Principles Systems
-*How engineering work changes · about 3.0 minutes*
+## 14. From Guesswork to First-Principles Systems
+*How engineering work changes*
 
 **What changes on Monday when a team uses the six-limit method.**
 
@@ -190,8 +188,8 @@
 > **Speaker Notes:** This slide matches the before-and-after board `CnBeforeAfterBoard` in the interactive Next.js presenter. Next.js is a toolkit for building websites.
 
 ---
-## Slide 15: What This Keynote Does Not Claim
-*Honest Limits · about 2.5 minutes*
+## 15. What This Keynote Does Not Claim
+*Honest Limits*
 
 **Stating exact limits up front builds far more trust than guessing unverified numbers.**
 
@@ -203,8 +201,8 @@
 > **Speaker Notes:** Stating what your evidence does not prove builds far more trust than claiming perfection.
 
 ---
-## Slide 16: Six Practical Questions for Any AI Plan
-*Key Takeaway · about 3.5 minutes*
+## 16. Six Practical Questions for Any AI Plan
+*Key Takeaway*
 
 **Before buying or building, identify which physical or logical limit actually holds your system back.**
 
@@ -214,3 +212,7 @@
 - Log every failed run so real-world mistakes make your next version stronger.
 
 > **Speaker Notes:** Open for questions. Invite the audience to name a hard failure in their own system and identify which bottleneck is causing it.
+
+---
+
+*Draft under human review.*

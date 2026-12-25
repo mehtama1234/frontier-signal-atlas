@@ -7,18 +7,18 @@ review_status: draft_awaiting_meaning_review
 ---
 
 # Information Theory, Convex Duality & Causal-Bayesian Rigor
-## Topic 18 — A Zero-Background, First-Principles Keynote
+## Four mathematical laws that set hard floors on compression, optimization, and cause
 
-- **4** source-pinned frontier subtopics | **3** hard mathematical and data walls
-- Anchored in `david-mackay-information-theory`, `stanford-ee364a`, and `statistical-rethinking-2026`
-- **No analogies. No buzzwords. No unverified claims.**
-- **Review Gate:** `claims_allowed: false` (`review_status: draft_awaiting_meaning_review`)
+- Why language prediction obeys the exact same floor as lossless data compression.
+- How convex duality proves when a solution is truly the global best.
+- Why bad control variables and tiny sample groups create false causal stories.
+- How automatic complexity penalties protect forecasts under noisy measurements.
 
 <!-- Speaker Notes: Welcome to Topic 18. Today we examine four mathematical laws that govern every AI program: lossless compression floors, provable best-answer bounds, cause-and-effect traps, and noisy measurement correction. Every slide starts from zero background. -->
 
 ---
 
-# Start From Zero: Four Mathematical Laws That Never Bend
+# Four Mathematical Laws That Never Bend
 
 - Before any program runs, basic arithmetic sets strict floors on compression, optimization, and statistical conclusions.
 - No lossless code shrinks random data below its true unpredictability, and wrong probability guesses waste extra bits.
@@ -126,7 +126,7 @@ review_status: draft_awaiting_meaning_review
 
 ---
 
-# What This Keynote Does Not Show
+# Limits of This Talk
 
 - **No Human-Approved Production Claims (`claims_allowed: false`):** All four subtopics remain `draft_awaiting_meaning_review` until human review completes.
 - **No Domain-Specific Causal Discovery Guarantees:** Causal arrow maps must be defended from domain physics or randomized experiments, not guessed from tables alone.

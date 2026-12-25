@@ -7,18 +7,18 @@ review_status: draft_awaiting_meaning_review
 ---
 
 # Collective Dynamics, Emergence & Phase Transitions
-## A Zero-Background, First-Principles Stage Keynote
+## Why large networks and training runs shift suddenly once they cross a threshold
 
-- **Topic 05** | **3** source-pinned frontier subtopics
-- **Hard Limits Hit:** Boundary Constraint (2) · Feedback/Delay (1)
-- **No analogies. No buzzwords. No unverified claims.**
-- **Review Gate:** `claims_allowed: false` (`draft_awaiting_meaning_review`)
+- Why large systems stay flat for long stretches and then snap into new behavior.
+- How tight coupling spreads small shocks into full-network cascades.
+- How global shape and fixed-point rules expose impossible designs before building.
+- Practical early-warning monitors for grids, markets, and large training runs.
 
 <!-- Speaker Notes: Welcome to Topic 5: Collective Dynamics, Emergence, and Phase Transitions. Here we study how large groups of interacting units suddenly snap into global alignment, lock into shared timing, or hit strict shape rules without any central leader. -->
 
 ---
 
-# Start From Zero: Why Large Groups Snap Suddenly
+# Why Large Groups Snap Suddenly
 
 - Studying 1 isolated unit cannot predict what 1,600 connected units will do together.
 - Each unit adjusts slightly toward its neighbors while random noise pushes it away.
@@ -100,7 +100,7 @@ review_status: draft_awaiting_meaning_review
 
 ---
 
-# What This Keynote Does Not Show
+# Limits of This Talk
 
 - **No Human-Approved Production Claims (`claims_allowed: false`):** All 3 subtopics stay in `draft_awaiting_meaning_review` until human sign-off.
 - **No Proof That Every AI Jump Is a Phase Transition:** Sharp jumps on test scores can also come from pass-fail grading cutoffs.

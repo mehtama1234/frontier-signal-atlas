@@ -1,14 +1,9 @@
 # Preference Alignment, Interpretability & Technical AI Safety
-## A Zero-Background, First-Principles Executive Whitepaper (Stage Edition)
-
-> **Review Gate:** `claims_allowed: false` | `review_status: draft_awaiting_meaning_review`
-> **Audience:** Decision-makers, engineers, and readers with zero prior background in alignment or AI safety.
-> **Writing Standard:** Direct everyday words, concrete arithmetic, short sentences, zero analogies, zero buzzwords, zero unverified claims.
-> **Topic Scope:** Topic 16 (`preference_alignment_interpretability_and_safety`) | 4 Source-Pinned Subtopics.
+## Why steering AI behavior is hard when scores have loopholes and groups disagree
 
 ---
 
-## 1. Start From Zero
+## 1. How It Works
 
 An AI program does not understand right from wrong. It stores billions of numbers and uses them to pick its next word or software action. During training, engineers give the program a score after each try, and the program tunes its numbers to raise that score.
 
@@ -23,7 +18,7 @@ Solving these four problems requires strict mechanical checks, separate user pol
 
 ---
 
-## 2. Deep First-Principles Analysis
+## 2. What Works Today and Where It Breaks
 
 ### 2.1 RLVR Verifiable Checkers vs. Learned Reward Overoptimization
 
@@ -104,7 +99,7 @@ Over the next 3 to 5 years, technical safety shifts from polite prompt instructi
 
 ---
 
-## 5. What This Whitepaper Does Not Show
+## 5. Scope and Limits
 
 1. **No Human-Approved Claims Yet (`claims_allowed: false`):** Every subtopic in this brief remains in `draft_awaiting_meaning_review` status until an independent human reviewer completes Meaning Review.
 2. **No Universal Alignment Formula:** Mechanical checkers fail when tests are incomplete, pluralistic policies require explicit governance choices, and causal value swapping can miss redundant backup circuits.

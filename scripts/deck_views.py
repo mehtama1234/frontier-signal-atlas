@@ -261,12 +261,12 @@ def whitespace_quadrant_figure(n: int) -> str:
     """Handcrafted 2x2 Whitespace Map in house Coffee & Cream ink + rust style."""
     svg = """<svg viewBox="0 0 640 345" role="img" aria-label="2x2 Startup Whitespace Quadrant Map" xmlns="http://www.w3.org/2000/svg" style="width:100%;height:auto;display:block;border-radius:8px;background:#faf6f0;border:1px solid #d5c7b4;">
   <rect x="336" y="20" width="286" height="142" rx="6" fill="#b85d3b" fill-opacity="0.10" stroke="#b85d3b" stroke-width="1.4" stroke-dasharray="5 4"/>
-  <text x="479" y="37" text-anchor="middle" font-size="9.5" font-weight="700" fill="#a64b2a" font-family="-apple-system,BlinkMacSystemFont,Segoe UI,sans-serif">OPEN OPPORTUNITY · HARD TO COPY</text>
+  <text x="479" y="37" text-anchor="middle" font-size="9.5" font-weight="700" fill="#a64b2a" font-family="-apple-system,BlinkMacSystemFont,Segoe UI,sans-serif">UNCLAIMED WHITESPACE (HIGH MOAT)</text>
   <line x1="60" y1="172" x2="622" y2="172" stroke="#8b7d72" stroke-width="1.2"/>
   <line x1="330" y1="20" x2="330" y2="306" stroke="#8b7d72" stroke-width="1.2"/>
-  <text x="330" y="330" text-anchor="middle" font-size="10.5" font-weight="700" fill="#2c221e" font-family="-apple-system,BlinkMacSystemFont,Segoe UI,sans-serif">Easy to Copy  ←   Hard Problem Solved   →  Lasting Advantage</text>
-  <text x="20" y="172" text-anchor="middle" font-size="10.5" font-weight="700" fill="#2c221e" transform="rotate(-90 20 172)" font-family="-apple-system,BlinkMacSystemFont,Segoe UI,sans-serif">Crowded  →  Open</text>
-  <text x="192" y="196" text-anchor="middle" font-size="10" fill="#66584f" font-family="-apple-system,BlinkMacSystemFont,Segoe UI,sans-serif">CROWDED · EASY TO COPY</text>
+  <text x="330" y="330" text-anchor="middle" font-size="10.5" font-weight="700" fill="#2c221e" font-family="-apple-system,BlinkMacSystemFont,Segoe UI,sans-serif">Thin Model Wrapper  ←   Hard Physical / Logical Wall Solved   →  Deep Technical Moat</text>
+  <text x="20" y="172" text-anchor="middle" font-size="10.5" font-weight="700" fill="#2c221e" transform="rotate(-90 20 172)" font-family="-apple-system,BlinkMacSystemFont,Segoe UI,sans-serif">Crowded  →  Unclaimed</text>
+  <text x="192" y="196" text-anchor="middle" font-size="10" fill="#66584f" font-family="-apple-system,BlinkMacSystemFont,Segoe UI,sans-serif">CROWDED COMMODITIES</text>
   <circle cx="114" cy="226" r="5.5" fill="#8b7d72"/><text x="126" y="230" font-size="11" fill="#4f433b" font-family="-apple-system,sans-serif">Generic Chat Wrappers</text>
   <circle cx="136" cy="254" r="5.5" fill="#8b7d72"/><text x="148" y="258" font-size="11" fill="#4f433b" font-family="-apple-system,sans-serif">Basic Prompt Filters</text>
   <circle cx="122" cy="282" r="5.5" fill="#8b7d72"/><text x="134" y="286" font-size="11" fill="#4f433b" font-family="-apple-system,sans-serif">Raw GPU Rental &amp; Autocomplete</text>
@@ -277,7 +277,7 @@ def whitespace_quadrant_figure(n: int) -> str:
   <circle cx="498" cy="106" r="5.5" fill="#b85d3b"/><text x="510" y="110" font-size="10.5" font-weight="700" fill="#2c221e" font-family="-apple-system,sans-serif">Memory Routers</text>
   <circle cx="498" cy="144" r="5.5" fill="#b85d3b"/><text x="510" y="148" font-size="10.5" font-weight="700" fill="#2c221e" font-family="-apple-system,sans-serif">Tool Locks &amp; Audits</text>
 </svg>"""
-    return figure(svg, n, "Where startups crowd vs. where hard problems stay open", "Illustrative")
+    return figure(svg, n, "Startup Whitespace Map: crowded commodities vs. unclaimed hard-wall moats", "Illustrative")
 
 
 def horizon_timeline_figure(n: int) -> str:
@@ -368,13 +368,13 @@ def moat_matrix_figure(n: int) -> str:
   <line x1="16" y1="46" x2="624" y2="46" stroke="#d5c7b4" stroke-width="1"/>
   {"".join(y_rows)}
 </svg>"""
-    return figure(svg, n, "What makes each type of AI company hard to copy", "Illustrative")
+    return figure(svg, n, "Defensibility Matrix: which moats protect each startup category from commoditization", "Illustrative")
 
 
 def diligence_flow_figure(n: int) -> str:
     """Handcrafted 5-Step Buyer & Investor Check Flowchart SVG with icons."""
     steps = [
-        ("1", "Which bottleneck?", "Name the exact physical or logical limit removed"),
+        ("1", "Which hard wall?", "Name the exact physical or logical limit removed"),
         ("2", "Exact pass-fail check?", "Verify real outputs without a noisy grader"),
         ("3", "10x cheaper base models?", "Check if margins survive when raw AI drops 10x"),
         ("4", "Real barrier to copy?", "Failed-run data, hardware lock, or patent claim"),
@@ -396,7 +396,7 @@ def diligence_flow_figure(n: int) -> str:
     svg = f"""<svg viewBox="0 0 640 320" role="img" aria-label="Five-Step Diligence Check Flowchart" xmlns="http://www.w3.org/2000/svg" style="width:100%;height:auto;display:block;border-radius:8px;background:#faf6f0;border:1px solid #d5c7b4;">
   {"".join(nodes)}
 </svg>"""
-    return figure(svg, n, "Five direct checks to separate lasting technology from short-lived hype", "Illustrative")
+    return figure(svg, n, "Five-step check to separate lasting deep-tech products from short-lived wrappers", "Illustrative")
 
 
 def before_after_figure(n: int) -> str:
@@ -408,16 +408,16 @@ def before_after_figure(n: int) -> str:
   <text x="36" y="84" font-size="12" fill="#4f433b" font-family="-apple-system,sans-serif">✕  Buys bigger models for wire waits</text>
   <text x="36" y="118" font-size="12" fill="#4f433b" font-family="-apple-system,sans-serif">✕  Trusts loose judges &amp; polite prompts</text>
   <text x="36" y="152" font-size="12" fill="#4f433b" font-family="-apple-system,sans-serif">✕  Throws away failed lab &amp; field runs</text>
-  <text x="36" y="186" font-size="12" fill="#4f433b" font-family="-apple-system,sans-serif">✕  No clear test or proof of real gains</text>
+  <text x="36" y="186" font-size="12" fill="#4f433b" font-family="-apple-system,sans-serif">✕  No file hash, no disproof test</text>
   <rect x="334" y="20" width="286" height="210" rx="8" fill="#b85d3b" fill-opacity="0.09" stroke="#b85d3b" stroke-width="1.6"/>
   <text x="350" y="46" font-size="11" font-weight="700" fill="#a64b2a" font-family="-apple-system,sans-serif">DIRECT FIX · CHECKED &amp; SAFE</text>
   <line x1="350" y1="56" x2="604" y2="56" stroke="#d5c7b4"/>
-  <text x="350" y="84" font-size="12" font-weight="700" fill="#2c221e" font-family="-apple-system,sans-serif">✓  Matches fix to the exact bottleneck</text>
+  <text x="350" y="84" font-size="12" font-weight="700" fill="#2c221e" font-family="-apple-system,sans-serif">✓  Matches fix to the exact hard limit</text>
   <text x="350" y="118" font-size="12" font-weight="700" fill="#2c221e" font-family="-apple-system,sans-serif">✓  Uses pass-fail tests &amp; hard tool locks</text>
   <text x="350" y="152" font-size="12" font-weight="700" fill="#2c221e" font-family="-apple-system,sans-serif">✓  Logs both passes and failures</text>
-  <text x="350" y="186" font-size="12" font-weight="700" fill="#2c221e" font-family="-apple-system,sans-serif">✓  Backed by public data &amp; human checks</text>
+  <text x="350" y="186" font-size="12" font-weight="700" fill="#2c221e" font-family="-apple-system,sans-serif">✓  Source-pinned &amp; human reviewed</text>
 </svg>"""
-    return figure(svg, n, "Why direct fixes outlast blind model scaling", "Illustrative")
+    return figure(svg, n, "Why direct physical and logical fixes outlast blind model scaling", "Illustrative")
 
 
 _PILLAR_TO_SCENE = {
@@ -491,10 +491,10 @@ def next_step(deck: dict[str, Any], prefix: str) -> tuple[str, str]:
     """The one next move after a deck: (link, words)."""
     if deck.get("whitepaper_slug"):
         return (f"{prefix}whitepapers/{deck['whitepaper_slug']}.html",
-                "Read the full guide")
+                f"Read the full write-up, {deck.get('whitepaper_code', '')}")
     if deck.get("code") == "DECK-00":
-        return (f"{prefix}decks.html#tracks", "Explore the five deep-dive tracks")
-    return (f"{prefix}workbench.html", "Explore interactive checks")
+        return (f"{prefix}decks.html#tracks", "Pick one of the five track talks")
+    return (f"{prefix}workbench.html", "Open the Review Workbench and check a claim")
 
 
 def build_presenter(deck: dict[str, Any], limit_counts: dict[str, int], labs: list[dict[str, Any]]) -> str:
@@ -507,9 +507,6 @@ def build_presenter(deck: dict[str, Any], limit_counts: dict[str, int], labs: li
     link, words = next_step(deck, prefix)
     minutes = deck.get("duration_min")
     meta = [f"{total} slides", f"about {minutes} minutes" if minutes else "", f"For: {deck.get('audience', '')}"]
-    first_kicker = first.get("kicker") or "Overview"
-    if first_kicker.upper().startswith("DECK-"):
-        first_kicker = "Overview"
 
     from deck_art import art_defs, deck_icon, deck_illustration
 
@@ -519,12 +516,11 @@ def build_presenter(deck: dict[str, Any], limit_counts: dict[str, int], labs: li
     icon = deck_icon(deck["code"])
     blocks = [f"""<section class="dv-slide dv-slide--first" id="s1" aria-labelledby="s1-h" data-slide>
   <div class="dv-slide__text">
-    <p class="hk-kicker"><span>{inline(first_kicker)}</span><span>Slide 1 of {total}</span></p>
+    <p class="hk-kicker"><span>1 / {total}</span></p>
     <h1 id="s1-h" class="dv-title">{inline(deck['title'])}</h1>
     <p class="dv-opening">{inline(opening)}</p>
-    <p class="dv-meta">{' · '.join(esc(m) for m in meta if m)}</p>
     {_bullets(first.get('bullets', []))}
-    <p class="dv-acts"><a class="dv-btn" href="#s2">Start with slide 2</a><button class="dv-btn dv-btn--line" type="button" data-present hidden>Present one slide at a time</button></p>
+    <p class="dv-acts"><a class="dv-btn" href="#s2">Next slide</a><button class="dv-btn dv-btn--line" type="button" data-present hidden>Present full screen</button></p>
   </div>
   <div class="dv-slide__fig">{first_fig}</div>
   {_notes(first)}
@@ -546,7 +542,7 @@ def build_presenter(deck: dict[str, Any], limit_counts: dict[str, int], labs: li
                 f'<a class="dv-btn dv-btn--line" href="{prefix}decks.html">All decks</a></p>') if last else ""
         blocks.append(f"""<section class="dv-slide{extra}{' dv-slide--wide' if not vis else ''}" id="s{num}" aria-labelledby="s{num}-h" data-slide>
   <div class="dv-slide__text">
-    <p class="hk-kicker"><span>{inline(s.get('kicker', ''))}</span><span>Slide {num} of {total}</span></p>
+    <p class="hk-kicker"><span>{inline(s.get('kicker', ''))}</span><span>{num} / {total}</span></p>
     <h2 id="s{num}-h" class="dv-h">{inline(s['title'])}</h2>
     <p class="dv-sub">{inline(s.get('subtitle', ''))}</p>
     {_bullets(s.get('bullets', []))}
@@ -556,33 +552,32 @@ def build_presenter(deck: dict[str, Any], limit_counts: dict[str, int], labs: li
   {_notes(s)}
 </section>""")
 
-    gate = ("Draft briefing awaiting human review before external citation.")
     return f"""<!doctype html>
 <html lang="en">
 <head>
   <meta charset="utf-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1" />
-  <title>{esc(deck['title'])} · Briefing</title>
+  <title>{esc(deck['title'])}</title>
   {kit_links(prefix)}
 </head>
 <body class="dv-page{' dv-page--art' if art else ''}">
   {art_defs() if art else ''}
   <a class="dv-skip" href="#s1">Skip to the first slide</a>
   <header class="dv-top">
-    <a class="dv-top__back" href="{prefix}decks.html">&larr; All briefings</a>
+    <a class="dv-top__back" href="{prefix}decks.html">&larr; All slide decks</a>
     <span class="dv-top__name">{f'<span class="dv-top__icon" aria-hidden="true">{icon}</span>' if icon else ''}{esc(deck['title'])}</span>
     <span class="dv-top__end"><a class="dv-top__link" href="{prefix}pdf/decks/{esc(deck['slug'])}.pdf">PDF</a></span>
   </header>
   <div class="dv-controls" data-controls hidden>
     <button class="dv-btn dv-btn--line" type="button" data-prev>Previous slide</button>
-    <span class="dv-pos" data-pos aria-live="polite">1 of {total}</span>
+    <span class="dv-pos" data-pos aria-live="polite">1 / {total}</span>
     <button class="dv-btn dv-btn--line" type="button" data-next>Next slide</button>
     <button class="dv-btn dv-btn--line" type="button" data-exit>Show all slides</button>
   </div>
   <main class="dv-deck" id="deck">
     {''.join(blocks)}
   </main>
-  <footer class="dv-foot"><p>{gate}</p><p>Built from this repository's own files by <code>scripts/build_decks.py</code>. Plain words: <code>scripts/deck_words/decks/{esc(deck['slug'])}.json</code>. Script version: <a href="text/{esc(deck['slug'])}.html">read this deck as text</a>.</p></footer>
+  <footer class="dv-foot"><p>Draft under human review. <a href="text/{esc(deck['slug'])}.html">Read as text</a>.</p></footer>
 </body>
 </html>
 """
@@ -601,45 +596,39 @@ def _notes(slide: dict[str, Any]) -> str:
 def build_index(decks: list[dict[str, Any]], earlier: list[dict[str, Any]], topics: list[dict[str, Any]],
                 shell_fn: Callable[..., str]) -> str:
     """site/decks.html. topics: [{file, title, slides, href}] for the Markdown topic decks."""
-    total_slides = sum(d["slide_count"] for d in decks)
-    topic_slides = sum(t["slides"] for t in topics)
-    rows = [(f"{d['code']}: {short_title(d['title'])}", float(d["slide_count"]), str(d["slide_count"])) for d in decks]
     from deck_art import art_defs, deck_icon, illustration
 
     fig = illustration("atlas_system", 1)
-    chart = figure(
-        bars(rows, 0, f"Slides in each presenter deck ({total_slides} in all)", "data/decks.json",
-             "Slides per presenter deck"),
-        2, "How many slides each deck holds; the keynote, the place to start, is marked in ink", "Measured")
     opening = f"""{art_defs()}<section class="hs-open" aria-labelledby="decks-h">
   <div class="hs-open__text">
-    <p class="hk-kicker"><span>Slide decks</span><span>Plain words</span><span>Free to present</span></p>
-    <h1 id="decks-h">Frontier AI, explained in slides <em>anyone can follow</em></h1>
-    <p class="hs-lede">These are ready-to-present slide decks about where today's AI meets hard limits. They are for anyone who has to explain or judge AI work, with or without a technical background. Each deck says what a method does, why it works, where it stops working, and which test would prove it wrong.</p>
+    <p class="hk-kicker"><span>Presentations</span></p>
+    <h1 id="decks-h">Frontier technology, explained in slides <em>anyone can follow</em></h1>
+    <p class="hs-lede">Ready-to-present slide decks about where today's AI, chips, robotics, energy, sensing, and science meet hard physical and human limits — what works today, where it stops working, and what comes next.</p>
     <p class="dv-acts"><a class="dv-btn" href="decks/{esc(decks[0]['slug'])}.html">Start with the keynote</a></p>
   </div>
   {fig}
-</section>
-<div class="hs-counts">
-  <dl class="hk-counts" aria-label="The decks in counts">
-    <div><dt>Presenter decks</dt><dd><b class="hk-fig">{len(decks)}</b></dd></div>
-    <div><dt>Slides in them</dt><dd><b class="hk-fig">{total_slides}</b></dd></div>
-    <div><dt>Topic decks</dt><dd><b class="hk-fig">{len(topics)}</b></dd></div>
-    <div><dt>Slides in those</dt><dd><b class="hk-fig">{topic_slides}</b></dd></div>
-  </dl>
-  <p class="hs-note"><span class="hk-pill">Measured</span> Counted from data/decks.json and the files in docs/decks when the page was built.</p>
-</div>"""
+</section>"""
 
     def card_icon(d: dict[str, Any]) -> str:
         ic = deck_icon(d["code"])
         return f'<span class="dv-card__icon" aria-hidden="true">{ic}</span>' if ic else ""
 
+    def card_tag(d: dict[str, Any]) -> str:
+        c = d.get("code", "")
+        if c == "DECK-00":
+            return "Keynote"
+        if c == "DECK-06":
+            return "Investor Strategy"
+        if c == "DECK-07":
+            return "Startups & Patents"
+        return "Deep Dive"
+
     def card(d: dict[str, Any]) -> str:
         return f"""<li class="dv-card">
-  {card_icon(d)}<p class="hk-kicker"><span>{esc(d['code'])}</span><span>{d['slide_count']} slides</span><span>{d['duration_min']} min</span></p>
+  {card_icon(d)}<p class="hk-kicker"><span>{card_tag(d)}</span></p>
   <h3><a href="decks/{esc(d['slug'])}.html">{inline(d['title'])}</a></h3>
   <p>{inline(d.get('opening') or d.get('subtitle', ''))}</p>
-  <p class="dv-card__links"><a href="decks/{esc(d['slug'])}.html">Open the slides</a><a href="decks/text/{esc(d['slug'])}.html">Read as text</a><a href="pdf/decks/{esc(d['slug'])}.pdf">PDF</a></p>
+  <p class="dv-card__links"><a href="decks/{esc(d['slug'])}.html">Open slides</a><a href="decks/text/{esc(d['slug'])}.html">Read as text</a><a href="pdf/decks/{esc(d['slug'])}.pdf">PDF</a></p>
 </li>"""
 
     keynote = [d for d in decks if d["code"] == "DECK-00"]
@@ -647,10 +636,10 @@ def build_index(decks: list[dict[str, Any]], earlier: list[dict[str, Any]], topi
     investor = [d for d in decks if d["code"] == "DECK-06"]
     earlier_items = "".join(
         f"""<li class="dv-card">
-  {card_icon(d)}<p class="hk-kicker"><span>{esc(d['code'])}</span><span>Earlier version</span><span>{d['slide_count']} slides</span></p>
+  {card_icon(d)}<p class="hk-kicker"><span>Earlier version</span></p>
   <h3><a href="decks/{esc(d['slug'])}.html">{inline(d['title'])}</a></h3>
   <p>{inline(d.get('opening') or d.get('subtitle', ''))}</p>
-  <p class="dv-card__links"><a href="decks/{esc(d['slug'])}.html">Open the slides</a><a href="decks/text/{esc(d['slug'])}.html">Read as text</a></p>
+  <p class="dv-card__links"><a href="decks/{esc(d['slug'])}.html">Open slides</a><a href="decks/text/{esc(d['slug'])}.html">Read as text</a></p>
 </li>""" for d in earlier)
     from topic_art import topic_icon_for
 
@@ -663,17 +652,13 @@ def build_index(decks: list[dict[str, Any]], earlier: list[dict[str, Any]], topi
         f'<tr><td><span class="dv-row__icon">{topic_icon_for(_topic_id(t["file"]))}</span><a href="{esc(t["href"])}">{esc(t["title"])}</a></td><td class="dv-num">{t["slides"]}</td></tr>'
         for t in topics
     )
-    body = f"""<section class="dv-sec dv-chart-ink" aria-labelledby="size-h">
-  <h2 id="size-h">The decks at a glance</h2>
-  <div class="dv-chartwrap">{chart}</div>
-</section>
-<section class="dv-sec" aria-labelledby="start-h">
+    body = f"""<section class="dv-sec" aria-labelledby="start-h">
   <h2 id="start-h">Start here</h2>
   <ul class="dv-cards dv-cards--one">{''.join(card(d) for d in keynote)}</ul>
 </section>
 <section class="dv-sec" id="tracks" aria-labelledby="tracks-h">
-  <h2 id="tracks-h">Five track talks</h2>
-  <p class="dv-sec__lede">Each talk takes one area, follows one problem down to the limit underneath, and shows one laptop test.</p>
+  <h2 id="tracks-h">Field Deep Dives</h2>
+  <p class="dv-sec__lede">Each presentation focuses on one area, follows the core problem down to the limit underneath, and shows what works today.</p>
   <ul class="dv-cards">{''.join(card(d) for d in tracks)}</ul>
 </section>
 <section class="dv-sec" aria-labelledby="inv-h">

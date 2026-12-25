@@ -523,19 +523,27 @@ HEADER_SVG_MARK = (
 )
 
 
+def _deck_category_label(slug: str) -> str:
+    lower = slug.lower()
+    if "pitch-deck" in lower or "investor" in lower:
+        return "Briefing"
+    if "startup" in lower or "patent" in lower:
+        return "Industry Report"
+    return "Keynote"
+
+
 def render_standalone_deck_html(edition: dict[str, Any]) -> str:
     title_esc = html.escape(edition["title"])
     subtitle_esc = html.escape(edition["subtitle"])
     slug = edition["slug"]
     slides = edition["slides"]
     total = len(slides)
-    gate_label = (
-        "claims_allowed: false · draft_awaiting_meaning_review"
+    category_label = _deck_category_label(slug)
+    draft_footer = (
+        "Draft awaiting human review · claims_allowed: false"
         if not edition["claimsAllowed"]
-        else "claims_allowed: true · verified"
+        else "Reviewed · claims_allowed: true"
     )
-    pin_count = len(edition["evidencePins"])
-    primary_limit = html.escape(edition.get("primaryLimit", "waiting_or_movement"))
 
     slide_sections: list[str] = []
     for idx, sl in enumerate(slides):
@@ -578,20 +586,12 @@ def render_standalone_deck_html(edition: dict[str, Any]) -> str:
         )
 
         if is_cover:
-            cover_pills = (
-                f'<div class="cover-pills">'
-                f'  <span class="metric-pill pill-crema">{total} Stage Slides</span>'
-                f'  <span class="metric-pill pill-latte">{pin_count} SHA-256 Pins</span>'
-                f'  <span class="metric-pill pill-rust">Limit: {primary_limit}</span>'
-                f"</div>"
-            )
             body_inner = (
                 f'<div class="cover-grid">'
                 f'  <div class="cover-left">'
-                f'    <div class="cover-kicker-row">{icon_svg}<span class="cover-kicker">ZERO-BACKGROUND STAGE KEYNOTE · {html.escape(plate_meta["category"].upper())}</span></div>'
+                f'    <div class="cover-kicker-row">{icon_svg}<span class="cover-kicker">{html.escape(category_label)}</span></div>'
                 f'    <h1 class="slide-title">{html.escape(sl["title"])}</h1>'
                 f"    {sub_html}"
-                f"    {cover_pills}"
                 f"    {bullets_html}"
                 f"  </div>"
                 f'  <div class="cover-right">'
@@ -617,9 +617,8 @@ def render_standalone_deck_html(edition: dict[str, Any]) -> str:
         slide_sections.append(
             f'<section class="slide{cover_cls}{active_cls}" data-index="{idx}" data-plate="{html.escape(plate_id)}" data-notes="{notes_html}">'
             f'  <header class="slide-header">'
-            f'    <div class="brand">{HEADER_SVG_MARK}<span>FRONTIER SIGNAL ATLAS · STAGE EDITION</span></div>'
+            f'    <div class="brand">{HEADER_SVG_MARK}<span>Frontier Signal Atlas</span></div>'
             f'    <div class="header-meta">'
-            f'      <span class="gate-badge">{html.escape(gate_label)}</span>'
             f'      <span class="slide-num">{idx + 1} / {total}</span>'
             f"    </div>"
             f"  </header>"
@@ -627,8 +626,8 @@ def render_standalone_deck_html(edition: dict[str, Any]) -> str:
             f"    {body_inner}"
             f"  </div>"
             f'  <footer class="slide-footer">'
-            f'    <span>Source: {html.escape(edition["sourceFile"])}</span>'
-            f'    <span class="pin-badge">Plate: {html.escape(plate_id)} · {pin_count} SHA-256 evidence pins</span>'
+            f'    <span>{html.escape(draft_footer)}</span>'
+            f'    <span>{html.escape(category_label)} · {idx + 1} / {total}</span>'
             f"  </footer>"
             f"</section>"
         )
@@ -950,7 +949,7 @@ def render_standalone_deck_html(edition: dict[str, Any]) -> str:
       justify-content: space-between;
       align-items: center;
       font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
-      font-size: 10.5px;
+      font-size: 10px;
       color: var(--cocoa);
       padding-top: 8px;
       border-top: 1px solid var(--grid);
@@ -959,8 +958,6 @@ def render_standalone_deck_html(edition: dict[str, Any]) -> str:
       color: var(--crema);
       border-top-color: rgba(227, 185, 143, 0.28);
     }}
-    .pin-badge {{ color: var(--rust); font-weight: 600; }}
-    .slide-cover .pin-badge {{ color: var(--crema-light); }}
     .progress-track {{
       position: fixed;
       top: 0; left: 0; right: 0;
@@ -1125,7 +1122,11 @@ def _render_wp_plate_figure(plate_id: str, figure_label: str) -> str:
 def render_standalone_whitepaper_html(edition: dict[str, Any]) -> str:
     title_esc = html.escape(edition["title"])
     subtitle_esc = html.escape(edition["subtitle"])
-    gate_label = "claims_allowed: false · draft_awaiting_meaning_review" if not edition["claimsAllowed"] else "claims_allowed: true · verified"
+    draft_footer = (
+        "Draft awaiting human review · claims_allowed: false"
+        if not edition["claimsAllowed"]
+        else "Reviewed · claims_allowed: true"
+    )
     pin_count = len(edition["evidencePins"])
     section_plates: list[str] = list(edition.get("sectionPlates") or [])
     if len(section_plates) < 3:
@@ -1373,6 +1374,12 @@ def render_standalone_whitepaper_html(edition: dict[str, Any]) -> str:
     .wp-plate-figure figcaption {{
       margin-top: 10px; font-size: 12.5px; color: var(--cocoa-dark); line-height: 1.45;
     }}
+    .wp-footer {{
+      max-width: 1120px; margin: 0 auto; padding: 18px 24px 36px;
+      border-top: 1px solid var(--grid);
+      font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+      font-size: 11px; color: var(--cocoa);
+    }}
     @media (max-width: 840px) {{
       .layout {{ grid-template-columns: 1fr; }}
       .toc {{ position: static; }}
@@ -1397,20 +1404,13 @@ def render_standalone_whitepaper_html(edition: dict[str, Any]) -> str:
   <header class="hero">
     <div class="hero-inner">
       <div class="brand-row">
-        <div class="brand">{HEADER_SVG_MARK}<span>FRONTIER SIGNAL ATLAS · STAGE WHITEPAPER</span></div>
+        <div class="brand">{HEADER_SVG_MARK}<span>Frontier Signal Atlas</span></div>
         <div class="hero-actions">
-          <span class="gate-badge">{html.escape(gate_label)}</span>
           <button type="button" class="print-btn" onclick="window.print()">Print / Save PDF</button>
         </div>
       </div>
       <h1>{title_esc}</h1>
       <p class="hero-sub">{subtitle_esc}</p>
-      <div class="hero-meta">
-        <span>Source: {html.escape(edition["sourceFile"])}</span>
-        <span>Words: {edition["wordCount"]}</span>
-        <span>Primary Limit: {html.escape(edition["primaryLimit"])}</span>
-        <span>SHA-256 Pins: {pin_count}</span>
-      </div>
     </div>
   </header>
   <div class="layout">
@@ -1423,6 +1423,7 @@ def render_standalone_whitepaper_html(edition: dict[str, Any]) -> str:
       {pins_html}
     </main>
   </div>
+  <footer class="wp-footer">{html.escape(draft_footer)}</footer>
   <script>
     window.addEventListener('scroll', () => {{
       const doc = document.documentElement;
@@ -1535,50 +1536,24 @@ def _build_slide_xml(slide: dict[str, Any], edition: dict[str, Any], idx: int, t
     shapes.append(_pptx_rect_shape(2, "TopAccent", 0, 0, SLIDE_WIDTH_EMU, 95250, "9B4019"))
 
     if is_cover:
-        # Kicker
+        # Clean Cover Title + Subtitle
         shapes.append(
             _pptx_textbox(
-                3, "Kicker", 685800, 480000, 10820400, 400000,
-                _pptx_paragraphs_xml(
-                    [f"FRONTIER SIGNAL ATLAS · ZERO-BACKGROUND STAGE EDITION · {plate_meta['category'].upper()}"],
-                    12,
-                    "E3B98F",
-                    bold=True,
-                ),
-            )
-        )
-        # Cover Title
-        shapes.append(
-            _pptx_textbox(
-                4, "Title", 685800, 960000, 10820400, 1400000,
+                4, "Title", 685800, 1280000, 10820400, 1500000,
                 _pptx_paragraphs_xml([slide["title"]], 36, title_hex, bold=True),
             )
         )
-        # Cover Subtitle
         if slide.get("subtitle"):
             shapes.append(
                 _pptx_textbox(
-                    5, "Subtitle", 685800, 2360000, 10820400, 560000,
+                    5, "Subtitle", 685800, 2860000, 10820400, 620000,
                     _pptx_paragraphs_xml([slide["subtitle"]], 19, sub_hex, bold=False),
                 )
             )
-        # Cover Metric Strip
-        metric_line = (
-            f"SLIDES: {total}   |   SHA-256 PINS: {len(edition['evidencePins'])}   |   "
-            f"LIMIT: {edition.get('primaryLimit', 'waiting_or_movement')}   |   PLATE: {plate_meta['metric']}"
-        )
-        shapes.append(
-            _pptx_textbox(
-                6, "CoverMetrics", 685800, 3020000, 10820400, 460000,
-                _pptx_paragraphs_xml([metric_line], 11, "E3B98F", bold=True),
-                fill_hex="241C17",
-            )
-        )
-        # Cover Bullets
         if slide["bullets"]:
             shapes.append(
                 _pptx_textbox(
-                    9, "CoverBullets", 685800, 3620000, 10820400, 2300000,
+                    9, "CoverBullets", 685800, 3680000, 10820400, 2240000,
                     _pptx_paragraphs_xml(slide["bullets"][:6], 15, body_hex, bullet=True, bullet_hex="E3B98F"),
                 )
             )
@@ -1646,15 +1621,17 @@ def _build_slide_xml(slide: dict[str, Any], edition: dict[str, Any], idx: int, t
             )
         )
 
-    # Footer bar + gate badge
-    gate_text = (
-        f"GATE: claims_allowed: false ({edition['reviewStatus']})   |   "
-        f"{edition['sourceFile']}   |   Slide {idx + 1} / {total}"
+    # Quiet 9pt footer note
+    draft_note = (
+        "Draft awaiting human review · claims_allowed: false"
+        if not edition["claimsAllowed"]
+        else "Reviewed · claims_allowed: true"
     )
+    footer_text = f"{draft_note}   ·   Slide {idx + 1} / {total}"
     shapes.append(
         _pptx_textbox(
             7, "Footer", 685800, 6260000, 10820400, 420000,
-            _pptx_paragraphs_xml([gate_text], 10, footer_hex, bold=False),
+            _pptx_paragraphs_xml([footer_text], 9, footer_hex, bold=False),
         )
     )
     # Bottom espresso hairline indicator

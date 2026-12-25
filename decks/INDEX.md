@@ -1,20 +1,20 @@
-# Frontier Signal Atlas: Presenter Slide Decks
+# Slide Decks
 
-This folder holds 8 presenter decks (Measured): a keynote, five track talks and an investor deck. Each one is built by `scripts/build_decks.py` from this repository's own files, then reworded in plain words from `scripts/deck_words/decks/`.
+Ready-to-present slide decks covering where modern AI, chips, robotics, software, energy, sensing, and science are headed.
 
-| Code | Deck | Slides | Length | Fundamental limit |
-|---|---|---:|---:|---|
-| **DECK-00** | [Where Modern AI Breaks — And What Actually Fixes It](deck-00-frontier-ai-big-picture-keynote.md) | 16 | 45 min | `information` |
-| **DECK-01** | [AtlasOS: Checkable Reasoning and Pinned Evidence](deck-01-atlas-os-evidence-and-reasoning.md) | 11 | 25 min | `incentive_or_proxy_gap` |
-| **DECK-02** | [FabricOS: Cutting the Wait on Memory in Live AI](deck-02-fabric-os-memory-and-hardware.md) | 11 | 25 min | `waiting_or_movement` |
-| **DECK-03** | [AgentOS: Checked Code Changes and Safe Tool Use](deck-03-agent-os-vericoding-and-safety.md) | 11 | 25 min | `boundary_constraint` |
-| **DECK-04** | [World-Action OS: Steady 3D Maps and Safe Robot Contact](deck-04-world-action-os-spatial-control.md) | 11 | 25 min | `feedback_or_delay` |
-| **DECK-05** | [Autonomous Science OS: Physical Laws Built In, and Direct Lab Tests](deck-05-autonomous-science-os-geometry-physics.md) | 11 | 25 min | `sample_support` |
-| **DECK-06** | [Where Lasting Value Forms in Production AI](deck-06-investor-and-enterprise-commercial-strategy.md) | 12 | 25 min | `information` |
-| **DECK-07** | [Where Modern AI Is Headed (2026–2031): Today's Best Tools, Patents, Startups & Open Gaps](deck-07-research-frontier-startup-landscape-and-whitespace.md) | 16 | 35 min | `information` |
-
-Slide counts and lengths are Measured: read from each deck file.
+| Deck | Core Bottleneck |
+|---|---|
+| [Where Modern AI Breaks — And What Actually Fixes It](deck-00-frontier-ai-big-picture-keynote.md) | Information |
+| [AtlasOS: Checkable Reasoning and Pinned Evidence](deck-01-atlas-os-evidence-and-reasoning.md) | Incentive Or Proxy Gap |
+| [FabricOS: Cutting the Wait on Memory in Live AI](deck-02-fabric-os-memory-and-hardware.md) | Waiting Or Movement |
+| [AgentOS: Checked Code Changes and Safe Tool Use](deck-03-agent-os-vericoding-and-safety.md) | Boundary Constraint |
+| [World-Action OS: Steady 3D Maps and Safe Robot Contact](deck-04-world-action-os-spatial-control.md) | Feedback Or Delay |
+| [Autonomous Science OS: Physical Laws Built In, and Direct Lab Tests](deck-05-autonomous-science-os-geometry-physics.md) | Sample Support |
+| [Where Lasting Value Forms in Production AI](deck-06-investor-and-enterprise-commercial-strategy.md) | Information |
+| [Where Modern AI Is Headed (2026–2031): Today's Best Tools, Patents, Startups & Open Gaps](deck-07-research-frontier-startup-landscape-and-whitespace.md) | Information |
 
 ## Earlier Version
 
-- [DECK-06: Frontier Signal Atlas: Product Pitch for Investors and Companies](deck-06-investor-and-enterprise-pitch.md): an earlier version of the investor deck, 12 slides (Measured).
+- [Frontier Signal Atlas: Product Pitch for Investors and Companies](deck-06-investor-and-enterprise-pitch.md)
+
+*Drafts under human review.*

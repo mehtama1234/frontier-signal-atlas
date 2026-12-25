@@ -6,13 +6,13 @@ claims_allowed: false
 review_status: draft_awaiting_meaning_review
 ---
 
-# Frontier Signal Atlas & RooflineOS
-## Investor & Enterprise Product Pitch Deck (Stage Edition)
+# Turning AI Research Into Verified Decisions
+## How we connect evidence, hardware reality, and human review in one platform
 
-- **Two Governed Planes:** Research provenance (`Frontier Signal Atlas`) plus hardware planning (`RooflineOS`)
-- **Pinned Corpus:** **44** course repositories | **582** plain-language briefs | **378** CPU labs | **20** fields | **95** subtopics
-- **No analogies. No buzzwords. No invented customer revenue or benchmark claims.**
-- **Review Gate:** `claims_allowed: false` | `review_status: draft_awaiting_meaning_review`
+- Why AI teams burn capital on short demos that break under real hardware and data limits.
+- One governed workflow linking pinned research evidence with hardware roofline planning.
+- Plain-English briefs, fast CPU verification labs, and strict human review gates.
+- Enterprise packaging, durable moats, and concrete milestones over the next five years.
 
 <!-- Speaker Notes: Welcome. This twelve-slide deck presents Frontier Signal Atlas and RooflineOS using plain arithmetic, pinned repository counts, and honest external gates. Every draft claim stays at claims_allowed: false until independent human review completes. -->
 
@@ -68,7 +68,7 @@ review_status: draft_awaiting_meaning_review
 
 ---
 
-# 6. Zero-Background Editorial & Course System
+# 6. Plain-Language Research & Course System
 
 - **Structured Coverage:** **20** frontier fields, **95** source-pinned subtopics, **44** course repositories, and **582** plain-language briefs.
 - **Six Hard Limits:** Every brief bottoms out in `information`, `waiting_or_movement`, `feedback_or_delay`, `sample_support`, `boundary_constraint`, or `incentive_or_proxy_gap`.
@@ -80,7 +80,7 @@ review_status: draft_awaiting_meaning_review
 
 ---
 
-# 7. Live Proof & Verification Gates (Zero Fabricated Numbers)
+# 7. Live Proof & Verification Gates
 
 - **100% SHA-256 Provenance:** Automated gates reject any whitepaper, deck, or subtopic missing a valid `64`-character source hash.
 - **Automated Editorial Lint:** Deterministic scripts block banned buzzwords, circular result-word claims, and truncated bullets before build.
@@ -142,7 +142,7 @@ Three external integration gates remain explicitly marked `HOLD` until real exte
 
 ---
 
-# 12. What This Deck Does Not Show
+# 12. Limits of This Talk
 
 - **No Human-Approved Production Claims (`claims_allowed: false`):** All **95** subtopics, **582** course briefs, and pitch summaries remain in `draft_awaiting_meaning_review` status.
 - **No Claimed Customer Revenue or Live Enterprise Contracts:** Dollar figures in Slides 3 and 8 are illustrative plain-arithmetic examples, not reported sales.

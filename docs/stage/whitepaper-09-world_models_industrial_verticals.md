@@ -1,14 +1,9 @@
 # World Models in Production: Driving, Scientific & Digital Simulators
-## A Zero-Background, First-Principles Executive Whitepaper (Stage Edition)
-
-> **Review Gate:** `claims_allowed: false` | `review_status: draft_awaiting_meaning_review`
-> **Audience:** Industry leaders, robotics teams, and engineers with zero prior background in learned simulation.
-> **Writing Standard:** Direct everyday words, concrete numbers, short sentences, zero analogies, zero buzzwords, zero unverified claims.
-> **Pinned Sources:** `frontier-landscape.json` (Topic 9, 3 subtopics), `frontier-signal-atlas`, `upenn-cis6280-world-models-concepts-research`.
+## Where learned simulators help in driving, weather, and code—and where physics pushes back
 
 ---
 
-## 1. Start From Zero
+## 1. How It Works
 
 A world model is a computer program that predicts what happens next when a car steers, a storm moves, or a software tool runs a command. Instead of testing every risky choice in the real world, teams run thousands of virtual trials inside the predictor first.
 
@@ -20,7 +15,7 @@ Each arena hits a different hard limit. Rare road events lack real recordings. R
 
 ---
 
-## 2. Deep First-Principles Analysis
+## 2. What Works Today and Where It Breaks
 
 ### 2.1 Autonomous Driving Neural Simulators & Counterfactual Long-Tail Testing
 
@@ -90,7 +85,7 @@ Each arena hits a different hard limit. Rare road events lack real recordings. R
 
 ---
 
-## 5. What This Whitepaper Does Not Show
+## 5. Scope and Limits
 
 1. **No Human-Approved Claims Yet (`claims_allowed: false`):** All 3 subtopics remain in `draft_awaiting_meaning_review` status until an independent human reviewer completes review.
 2. **No Blanket Replacement for Real Testing:** Driving predictors, weather grids, and code simulators still require closed-track physical tests, conservation checks, and real environment feedback.

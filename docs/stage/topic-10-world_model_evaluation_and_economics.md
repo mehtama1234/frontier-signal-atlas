@@ -7,18 +7,18 @@ review_status: draft_awaiting_meaning_review
 ---
 
 # World-Model Evaluation, Physics Verification & Deployment Economics
-## Measuring True Physics, Scoring Uncertainty, and Sharing Training Cost
+## Measuring true physics, scoring uncertainty, and managing world-model data costs
 
-- **Topic 10** | **3** source-pinned frontier subtopics
-- **Hard Limits Covered:** `incentive_or_proxy_gap` (1) · `information` (1) · `waiting_or_movement` (1)
-- **Anchor Repositories:** `frontier-signal-atlas`, `upenn-cis6280-world-models-concepts-research`
-- **Review Gate:** `claims_allowed: false` (human verification required before final approval)
+- Why sharp-looking video clips still hide broken gravity, mass, and contact rules.
+- How exact-likelihood models score rare physical failures honestly.
+- Why raw video curation and compute bills decide which world models can scale.
+- Commercial tools for physics probing, uncertainty audits, and curated training flywheels.
 
 <!-- Speaker Notes: Welcome to Topic 10 on evaluating, verifying, and funding world models. Pretty video clips do not prove physical accuracy, sharp samples do not tell a planner when a future is impossible, and most robotics teams cannot afford to train a giant video model from scratch. All slides remain at claims_allowed: false until human review. -->
 
 ---
 
-# Start From Zero: Judging and Paying for a World Model
+# Judging and Paying for a World Model
 
 - Suppose a video predictor draws a 10 cm steel block sliding across a table.
 - The picture can look sharp while the block shrinks to 7 cm or passes through a wall.
@@ -102,7 +102,7 @@ review_status: draft_awaiting_meaning_review
 
 ---
 
-# What This Keynote Does Not Show
+# Limits of This Talk
 
 - **No Human-Approved Production Claims (`claims_allowed: false`):** All three subtopics remain in `draft_awaiting_meaning_review` pending independent human verification.
 - **No Universal Physics Benchmark Coverage:** Standardized command-matched physical probes remain costly and still trail fast-changing simulator interfaces.
