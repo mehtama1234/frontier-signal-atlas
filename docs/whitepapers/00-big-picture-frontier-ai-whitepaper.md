@@ -18,7 +18,7 @@ Every engineering failure in modern AI occurs because a physical or logical limi
 
 ---
 
-## All 95 Frontier Subtopics and 582 Course Briefs Bottom Out in Six Hard Walls
+## All 95 Frontier Subtopics and first-principles course derivations Bottom Out in Six Hard Walls
 
 Across **44** course repositories (**582** clear everyday briefs, **378** fast CPU labs) and **20** frontier topics (**95** source-pinned subtopics), every real failure bottoms out in one of six hard limits.
 

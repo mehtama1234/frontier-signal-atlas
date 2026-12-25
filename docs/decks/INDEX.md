@@ -1,15 +1,15 @@
 # Where Modern AI Works — and Where It Breaks: Topic Slide Decks
 
-This folder holds one keynote deck and 20 topic decks synced directly from canonical `docs/stage/*.md` files (Measured). Across all 20 topics, the library covers 97 subtopics in all (Measured). The decks are written for the Marp slide tool with speaker notes.
+Every presentation below starts from a real-world failure, traces it down to the physical or logical limit underneath, and names the exact test that would prove the explanation wrong.
 
 > **Review status:** `claims_allowed: false` | `review_status: draft_awaiting_meaning_review`. No claim here is approved until a person finishes the Meaning Review.
 > **Source file (`frontier-landscape.json`) fingerprint:** `fc28aebe61e1019b8262d5c7411a3bad8bd84677d87404e3a625f6736eb3c413`
 
 ## Start Here: Keynote
 
-- [00-big-picture-keynote-deck.md](./00-big-picture-keynote-deck.md): the opening talk in 14 slides (Measured), synced from `docs/stage/01-big-picture-frontier-ai-keynote.md` (`claims_allowed: false`).
+- [00-big-picture-keynote-deck.md](./00-big-picture-keynote-deck.md): Opening keynote tracing why fast chips wait, loose scores cheat, and physical robots jam (`claims_allowed: false`).
 
-## 20 Topic Decks
+## Topic Deep-Dive Decks
 
 | # | Topic | Subtopics | Slides | Fundamental limits | Deck file |
 | ---: | --- | ---: | ---: | --- | --- |

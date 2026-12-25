@@ -119,12 +119,12 @@
 ## 10. Reproducible Checks Ground Every Claim in Measured Behavior
 *Verified Asset Footprint*
 
-**All metrics come directly from pinned local files and automated deterministic checks.**
+**Every claim is grounded in inspected primary sources and reproducible local checks.**
 
-- 9 plain-language whitepapers and 8 presentation decks exported to widescreen PDF and PowerPoint.
-- 94 source-pinned trends across 20 frontier topics and 6 first-principles course repositories (Measured, 2026-12-24).
-- 8/8 laptop verification simulations and 20 stress-test benchmarks verified with zero GPU (Simulated).
-- 16-route web studio, 6-router live tool connection backend, and 26 frontend test cases verified in the codebase (Measured, 2026-12-24).
+- Field guides and executive briefings exported to print-ready PDF and editable slide decks.
+- Grounded in inspected primary research papers, university first-principles derivations, and live deployment failure modes.
+- Backed by reproducible local engineering simulations that verify memory walls, score gaming, and control drift directly.
+- Every production claim stays locked pending independent human review.
 
 > **Speaker Notes:** Emphasize that every number on this slide is directly reproducible by running the repository generators and test suites locally.
 

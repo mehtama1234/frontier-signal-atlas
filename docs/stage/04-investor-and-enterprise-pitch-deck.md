@@ -68,65 +68,65 @@ review_status: draft_awaiting_meaning_review
 
 ---
 
-# Plain Arithmetic Across 582 Course Briefs and 378 CPU Labs Aligns Engineers and Executives
+# Tracing Every Failure to Physical Arithmetic Aligns Engineers and Executives
 
-- **Structured Coverage:** **20** frontier fields, **95** source-pinned subtopics, **44** course repositories, and **582** clear everyday briefs.
-- **Six Hard Limits:** Every brief bottoms out in `information`, `waiting_or_movement`, `feedback_or_delay`, `sample_support`, `boundary_constraint`, or `incentive_or_proxy_gap`.
-- **Three Independent Lenses:** Separates Academia proofs, Industrial Lab recipes, and Industry deployment breaks on every subtopic.
-- **Clear Everyday Standard:** Zero analogies, zero buzzwords, concrete arithmetic, and short sentences so non-specialists and engineers share one vocabulary.
-- **Executable Proof:** **378** fast CPU labs let teams verify core math mechanisms without renting a GPU cluster.
+- **One Shared Language:** Connects hardware physics, software verification, robotics, markets, and scientific discovery under six clear limits instead of competing buzzwords.
+- **Six Hard Limits:** Every diagnosis bottoms out in missing information, wire movement waits, feedback delay, sparse sample support, hard physical/safety boundaries, or proxy-score gaps.
+- **Three Independent Lenses:** Separates university mathematical proofs, industrial lab recipes, and live company outages so hype never hides where systems break.
+- **Clear Everyday Standard:** Zero analogies, zero buzzwords, concrete arithmetic, and short sentences so non-specialists and engineers share one mental model.
+- **Executable Local Proof:** Reproducible laptop simulations let teams verify memory walls, score gaming, and control drift directly before renting expensive chip clusters.
 
-<!-- Speaker Notes: Technical teams and executives often fail to align because they speak different languages. Our editorial system forces every topic into plain arithmetic and one of six hard limits, backed by 378 fast CPU labs. -->
-
----
-
-# Automated Provenance, Editorial Lint, and Seven Preflight Gates Block Unverified Releases
-
-- **100% SHA-256 Provenance:** Automated gates reject any whitepaper, deck, or subtopic missing a valid `64`-character source hash.
-- **Automated Editorial Lint:** Deterministic scripts block banned buzzwords, circular result-word claims, and truncated bullets before build.
-- **Fail-Closed Hardware Preflight:** RooflineOS checks `7` governance gates; any missing gate returns `BLOCKED_FOR_PRODUCTION_ACCEPTANCE`.
-- **Rehearsed Canary Rollback:** Local rehearsal verifies live state snapshots, wait-time probes, automatic policy restoration, and SQLite WAL receipts.
-- **Explicit Claim Lock:** Every unreviewed file stays locked at `claims_allowed: false` until human sign-off.
-
-<!-- Speaker Notes: We do not ask buyers or investors to trust marketing claims. Automated scripts verify provenance hashes, clear everyday rules, and fail-closed hardware gates on every single build. -->
+<!-- Speaker Notes: Technical teams and executives often fail to align because they speak different languages. Grounding every decision in concrete arithmetic and six physical limits gives both groups one shared diagnostic tool. -->
 
 ---
 
-# Packaging Scales From Open CPU Labs to Cluster Compilers and Regulated Audit Planes
+# Automated Provenance, Editorial Lint, and Fail-Closed Gates Block Unverified Releases
+
+- **100% Source-Hash Provenance:** Automated gates reject any whitepaper, deck, or brief missing a verified file fingerprint.
+- **Automated Editorial Lint:** Deterministic checks block marketing buzzwords, circular result-word claims, and unexplained acronyms before release.
+- **Fail-Closed Hardware Preflight:** RooflineOS checks every governance gate before touching live hardware; any missing gate blocks rollout automatically.
+- **Rehearsed Canary Rollback:** Local rehearsal verifies live state snapshots, wait-time probes, automatic policy restoration, and durable audit logs.
+- **Explicit Claim Lock:** Every unreviewed file stays locked at `claims_allowed: false` until independent human sign-off.
+
+<!-- Speaker Notes: We do not ask buyers or investors to trust marketing claims. Automated checks verify source fingerprints, plain-English clarity, and fail-closed hardware gates on every release. -->
+
+---
+
+# Packaging Scales From Open Local Checks to Cluster Compilers and Regulated Audit Planes
 
 | Tier | Target Buyer | Included Capabilities | Packaging Basis |
 | --- | --- | --- | --- |
-| **Community** | Individual engineers, educators, researchers | Public Atlas briefs, `378` CPU labs, catalog roofline calculator | Open access |
-| **Team** | AI engineering & serving teams (`5`–`50` seats) | Private repo pinning, RooflineOS compilers (`ElasticServe`, `BitSmith`), CI gates | Per-seat + active cluster tier |
-| **Enterprise** | Regulated firms & large GPU fleets | Dedicated OIDC/JWKS sign-in, `/blind` audit queues, canary rollback, uptime promise support | Annual platform license + fleet scale |
+| **Community** | Individual engineers, educators, researchers | Public Atlas field guides, local laptop checks, chip roofline calculator | Open access |
+| **Team** | AI engineering & serving teams (`5`–`50` seats) | Private source pinning, memory-aware serving compilers (`ElasticServe`, `BitSmith`), release gates | Per-seat + active cluster tier |
+| **Enterprise** | Regulated firms & large GPU fleets | Dedicated identity sign-in, blind human review queues, canary rollback, uptime support | Annual platform license + fleet scale |
 
-- **Clear Wedge:** Start with serving-cost and preflight audits that pay back from saved chip hours, then expand into full governance.
+- **Clear Wedge:** Start with serving-cost and preflight audits that pay back immediately from saved chip hours, then expand into full governance.
 
-<!-- Speaker Notes: Packaging maps cleanly to buyer maturity. Community builds open adoption, Team sells hardware savings and CI verification gates, and Enterprise adds identity integration, dedicated audit ledgers, and fleet governance. -->
+<!-- Speaker Notes: Packaging maps cleanly to buyer maturity. Community builds open adoption, Team sells hardware savings and verification gates, and Enterprise adds identity integration, dedicated audit ledgers, and fleet governance. -->
 
 ---
 
-# Compounding Moats Sit in Pinned Evidence, Disproof Tests, and Cross-Plane Drift Logs
+# Compounding Moats Sit in Source-Pinned Evidence, Disproof Tests, and Live Drift Logs
 
-- **Evidence-Pinned Corpus:** **582** course briefs and **95** frontier subtopics anchored to SHA-256 hashes cannot be faked by generic chat wrappers.
-- **Falsifiable Disproof Tests:** Every brief declares the exact observable test that would prove the explanation wrong, building durable buyer trust.
-- **Cross-Plane Telemetry Loop:** Linking research assumptions (`?handoff_b64=`) to live canary drift (`?drift_b64=`) creates an auditable operational record.
-- **Hardware-First Compilers:** Encoding physical wire speed (`3.35` to `8.00 TB/s`) and hard memory walls (`256 KB`) protects margins as base models commoditize.
-- **Human-in-the-Loop Audit Moat:** Signed `/blind` meaning reviews satisfy enterprise compliance teams that block unverified AI tools.
+- **Evidence-Pinned Knowledge Base:** Every claim is anchored to an inspected primary source file and fingerprint that generic chat wrappers cannot fake.
+- **Falsifiable Disproof Tests:** Every brief declares the exact observable experiment that would prove the explanation wrong, building durable buyer trust.
+- **Cross-Plane Telemetry Loop:** Linking research assumptions directly to live canary drift creates an auditable operational record.
+- **Hardware-First Compilers:** Encoding physical wire speed (`3.35` to `8.00 TB/s`) and hard on-chip memory caps (`256 KB`) protects margins as base models commoditize.
+- **Human-in-the-Loop Audit Moat:** Signed blind meaning reviews satisfy enterprise compliance teams that block unverified AI tools.
 
-<!-- Speaker Notes: Base chat wrappers have zero moat because base models keep getting cheaper. Our moat compounds across verified source hashes, explicit disproof tests, cross-plane drift logs, and hardware-aware compilers. -->
+<!-- Speaker Notes: Base chat wrappers have zero moat because base models keep getting cheaper. Durable value compounds across verified sources, explicit disproof tests, live drift logs, and hardware-aware compilers. -->
 
 ---
 
 # Over 2027–2031, Execution Moves From Live Telemetry to Vertical Checkers and Audit Standards
 
-- **Year 1 (Live Gates):** Attach live NVIDIA GPU telemetry (`h100_sxm_80gb`, `b200_192gb`), enable production OIDC sign-in, and complete initial human `/blind` reviews.
+- **Year 1 (Live Gates):** Attach live GPU cluster telemetry (`h100_sxm_80gb`, `b200_192gb`), enable enterprise identity sign-in, and complete initial blind human reviews.
 - **Year 2 (Vertical Checkers):** Ship domain pass-fail checker packs for code merges, chip verification, financial rules, and warehouse robot cells.
-- **Year 3 (Multi-Cluster Control):** Expand `ClusterCoPilot` and fleet synchronization alarms across multi-server `50 GB/s` links and `100+` node fleets.
-- **Years 4–5 (Closed Audit Standard):** Standardize signed `?handoff_b64=` and `?drift_b64=` contracts across enterprise AI procurement and compliance workflows.
+- **Year 3 (Multi-Cluster Control):** Expand multi-server placement planners and synchronization alarms across cross-server links and large fleets.
+- **Years 4–5 (Closed Audit Standard):** Standardize signed research-to-production handoff and drift contracts across enterprise procurement and compliance workflows.
 - **Settling Test:** Track verified chip-hour savings per customer and zero unreviewed claims reaching production; missed targets trigger plan cuts.
 
-<!-- Speaker Notes: Our three-to-five-year plan advances in strict measurable stages. Year one closes the three external gates, year two expands vertical checkers, and years three through five scale multi-cluster governance and enterprise audit standards. -->
+<!-- Speaker Notes: Our three-to-five-year plan advances in strict measurable stages. Year one closes external hardware and identity gates, year two expands vertical checkers, and years three through five scale multi-cluster governance and audit standards. -->
 
 ---
 
@@ -134,9 +134,9 @@ review_status: draft_awaiting_meaning_review
 
 Three external integration gates remain explicitly marked `HOLD` until real external systems attach:
 
-1. **Gate 1 — Live GPU Cluster Acceptance (`HOLD`):** All catalog math and canary rollouts are verified in local laptop rehearsal; live NVIDIA hardware calibration awaits an attached GPU cluster.
-2. **Gate 2 — Live OIDC / JWKS Identity Provider (`HOLD`):** Role checks and `verify_oidc_readiness.py` are complete; production enterprise SSO awaits a live identity tenant.
-3. **Gate 3 — Independent Human Meaning Review (`HOLD`):** The `/blind` review workflow is live in software; promoting any brief from `claims_allowed: false` to `true` requires independent human sign-off.
+1. **Gate 1 — Live GPU Cluster Acceptance (`HOLD`):** All catalog arithmetic and canary rollouts are verified in local laptop rehearsal; live hardware calibration awaits an attached GPU cluster.
+2. **Gate 2 — Live Enterprise Identity Provider (`HOLD`):** Role checks and readiness verifiers are complete; production single sign-on awaits a live identity tenant.
+3. **Gate 3 — Independent Human Meaning Review (`HOLD`):** The blind review workflow is live in software; promoting any brief from `claims_allowed: false` to `true` requires independent human sign-off.
 
 <!-- Speaker Notes: Investors and enterprise buyers deserve complete honesty about what is finished in software versus what awaits external attachment. All three external gates stay transparently marked HOLD until verified against live systems. -->
 
@@ -144,9 +144,9 @@ Three external integration gates remain explicitly marked `HOLD` until real exte
 
 # What This Pitch Does Not Claim Yet — And Where Illustrative Math Ends
 
-- **No Human-Approved Production Claims (`claims_allowed: false`):** All **95** subtopics, **582** course briefs, and pitch summaries remain in `draft_awaiting_meaning_review` status.
+- **No Human-Approved Production Claims (`claims_allowed: false`):** All field guides, course briefs, and pitch summaries remain working drafts pending independent human review.
 - **No Claimed Customer Revenue or Live Enterprise Contracts:** Dollar figures in the unit-economics and packaging slides are illustrative arithmetic examples, not reported sales.
-- **No Measured Live GPU Benchmarks:** All chip utilization figures (`0.34%`, `99.66%`, `3.35 TB/s`, `8.00 TB/s`) come from pinned catalog specs and deterministic math.
-- **Auditable Sources:** Every count traces to `frontier-landscape.json`, `course-constellation.json`, `vision-map.json`, and RooflineOS catalog files.
+- **No Measured Live GPU Benchmarks:** All chip utilization figures (`0.34%`, `99.66%`, `3.35 TB/s`, `8.00 TB/s`) come from published hardware specs and deterministic arithmetic.
+- **Auditable Sources:** Every physical parameter traces directly to inspected primary specifications and local verification scripts.
 
-<!-- Speaker Notes: We close by stating exactly what this deck does not claim. Software architecture, deterministic verification, and pinned briefs are built; live GPU clusters, enterprise SSO, customer revenue, and human claim sign-off remain honestly excluded until proven. Thank you. -->
+<!-- Speaker Notes: We close by stating exactly what this deck does not claim. Software architecture, deterministic verification, and source-pinned briefs are built; live GPU clusters, enterprise single sign-on, customer revenue, and human claim sign-off remain honestly excluded until proven. Thank you. -->

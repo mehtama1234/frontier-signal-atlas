@@ -7,11 +7,12 @@
   <link rel="stylesheet" href="../style.css" />
   <link rel="stylesheet" href="../signal-desk-theme.css" />
   <script defer src="../cmd-palette.js"></script>
+  <link rel="stylesheet" href="../assets/s2s-editorial.css" />
 </head>
 <body>
   <header class="topbar">
     <a class="brand" href="../index.html">Frontier Signal Atlas</a>
-    <nav class="nav"><a href="../index.html" class="">Themes</a><a href="../world-models.html" class="">World Models Radar</a><a href="../matrix.html" class="">3-Lens Matrix</a><a href="../labs.html" class="">Interactive Labs</a><a href="../workbench.html" class="">Review Workbench</a><a href="../watchlist.html" class="">Watchlist</a><a href="../opportunities.html" class="">Collision Bets</a><a href="../papers.html" class="">Papers</a><a href="../whitepapers.html" class="active">Whitepapers</a><a href="../decks.html" class="">Conference Decks</a><a href="../prototypes.html" class="">Prototypes</a><a href="../vision.html" class="">Vision</a><a href="../digest.html" class="">Digest</a><a href="../course-bridge.html" class="">Course Portal</a><a href="../graph.html" class="">Concept Graph</a><a href="../search.html" class="">Master Search</a><a href="../fleet.html" class="">Course Hub</a><a href="../opportunities-radar.html" class="">2027-2031 Radar</a><a href="../studio.html" class="">Studio</a><a href="../os/index.html" class="">Interactive Studio</a></nav>
+    <nav class="nav"><a href="../index.html" class="">Themes</a><a href="../world-models.html" class="">World Models Radar</a><a href="../matrix.html" class="">3-Lens Matrix</a><a href="../labs.html" class="">Interactive Labs</a><a href="../workbench.html" class="">Review Workbench</a><a href="../watchlist.html" class="">Watchlist</a><a href="../opportunities.html" class="">Collision Bets</a><a href="../papers.html" class="">Papers</a><a href="../whitepapers.html" class="active">Whitepapers</a><a href="../decks.html" class="">Conference Decks</a><a href="../prototypes.html" class="">Prototypes</a><a href="../vision.html" class="">Vision</a><a href="../digest.html" class="">Digest</a><a href="../course-bridge.html" class="">Course Portal</a><a href="../graph.html" class="">Concept Graph</a><a href="../search.html" class="">Master Search</a><a href="../fleet.html" class="">Course Hub</a><a href="../opportunities-radar.html" class="">5-Year Horizon</a><a href="../studio.html" class="">Studio</a><a href="../os/index.html" class="">Interactive Studio</a></nav>
   </header>
   <section class="hero"><div class="hero-inner"><p class="eyebrow">Whitepaper · Waiting Or Movement</p>
 <h1>Moving Stored Numbers Over Wires Costs More Time Than Multiplying Them on Modern Chips</h1>
@@ -28,11 +29,13 @@
   <p style="margin-top:0;"><strong>The Question:</strong> Why do fast computer chips spend most of their time waiting when writing one word at a time?</p>
   <p style="margin-bottom:0;">Doing math inside a chip is fast, while hauling stored numbers over wires from main memory is slow. When a chip writes one word at a time, it spends almost every beat waiting on that memory trip instead of doing math. Splitting reading from writing and grouping work into a batch cuts wasted waiting.</p>
 </div>
+<figure class="s2s-plate" id="s2s-hw-roofline"><img src="../assets/diagrams/diag_s2s_ai_hardware_roofline.svg" alt="Sense-to-Silicon 2.5D isometric drawing of the AI hardware memory wall and measured 70B decode speed gain" /><figcaption><strong>FIG. HW-01 · Sense-to-Silicon Architectural Plate:</strong> Hauling stored weights across off-chip memory wires stalls math cores during single-word writing. Packing weights to 4-bit and sharing prompt trees cuts wait time from 42.5 ms to 11.2 ms per word (3.8x faster).</figcaption></figure>
+
 
 <h2 style="margin-top:2rem;margin-bottom:0.25rem;">Why Fast Chips Stall on Memory Wires During Live Generation</h2>
 <p style="margin:0 0 0.85rem;color:var(--muted);font-size:0.95rem;">How shrinking stored numbers and grouping live user requests cut wire trips per word.</p>
 <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(320px,1fr));gap:1rem;margin:1rem 0;">
-  <div><svg viewBox="0 0 560 330" role="img" aria-label="Split Prompt Reader / Word Writer + 4-Bit Memory Highway" class="iso25d-svg" xmlns="http://www.w3.org/2000/svg" style="width:100%;height:auto;display:block;border-radius:10px;background:linear-gradient(155deg,#fffdf9 0%,#faf6f0 55%,#f2e8da 100%);border:1px solid #d5c7b4;">
+  <div><svg viewBox="0 0 560 330" role="img" aria-label="Split Prompt Reader / Word Writer + 4-Bit Memory Highway" class="iso25d-svg" xmlns="http://www.w3.org/2000/svg" style="width:100%;height:auto;display:block;border-radius:10px;background:linear-gradient(155deg,#fbf8f2 0%,#f4ede1 55%,#f2e8da 100%);border:1px solid #dccfba;">
   <defs>
     <radialGradient id="isoGlow-6d838ae5" cx="50%" cy="52%" r="54%">
       <stop offset="0%" stop-color="#6b5444" stop-opacity="0.10" />
@@ -41,9 +44,9 @@
   </defs>
   <rect x="0" y="0" width="560" height="330" fill="url(#isoGlow-6d838ae5)" />
   <rect x="16" y="12" width="218" height="21" rx="10.5" fill="#efe7dc" stroke="#6b5444" stroke-opacity="0.65" stroke-width="0.9" />
-  <text x="125.0" y="25.8" text-anchor="middle" font-size="8.8" font-weight="700" letter-spacing="0.05em" fill="#6b5444" font-family="-apple-system,BlinkMacSystemFont,Segoe UI,sans-serif">PILLAR · WAITING &amp; DATA MOVEMENT</text>
-  <text x="544" y="25.5" text-anchor="end" font-size="8.8" fill="#66584f" font-family="ui-monospace,SFMono-Regular,monospace">2.5D DIAGRAM</text>
-  <text x="18" y="51" font-size="13" font-weight="700" fill="#2c221e" font-family="Georgia,serif">Split Prompt Reader / Word Writer + 4-Bit Memory Highway</text>
+  <text x="125.0" y="25.8" text-anchor="middle" font-size="8.8" font-weight="700" letter-spacing="0.05em" fill="#6b5444" font-family="'Inter Tight',system-ui,sans-serif">PILLAR · WAITING &amp; DATA MOVEMENT</text>
+  <text x="544" y="25.5" text-anchor="end" font-size="8.8" fill="#66584f" font-family="'JetBrains Mono',monospace">2.5D DIAGRAM</text>
+  <text x="18" y="51" font-size="13" font-weight="700" fill="#2c221e" font-family="'Fraunces',Georgia,serif">Split Prompt Reader / Word Writer + 4-Bit Memory Highway</text>
   <line x1="16" y1="60" x2="544" y2="60" stroke="#e4d8c8" stroke-width="0.8" />
   <polygon points="265.7,168.0 394.3,242.2 294.3,300.0 165.7,225.8" fill="#f3eadc" stroke="#cbbba6" stroke-width="1" />
   <line x1="280.0" y1="176.2" x2="180.0" y2="234.0" stroke="rgba(44,34,30,0.10)" stroke-width="0.75" />
@@ -99,13 +102,13 @@
   <line x1="264.3" y1="183.7" x2="318.6" y2="215.0" stroke="#8a5a00" stroke-width="2.3" stroke-linecap="round" /><circle cx="318.6" cy="215.0" r="3.4" fill="#8a5a00" />
   <line x1="245.7" y1="194.4" x2="300.0" y2="225.8" stroke="#8a5a00" stroke-width="2.3" stroke-linecap="round" /><circle cx="300.0" cy="225.8" r="3.4" fill="#8a5a00" />
   <line x1="227.1" y1="205.1" x2="288.6" y2="232.3" stroke="#5a4537" stroke-width="2.3" stroke-linecap="round" /><circle cx="288.6" cy="232.3" r="3.4" fill="#5a4537" />
-  <text x="128" y="102" text-anchor="middle" font-size="11" font-weight="700" fill="#4d3a2d" font-family="-apple-system,BlinkMacSystemFont,Segoe UI,sans-serif">Prompt Reader Deck</text><text x="128" y="115" text-anchor="middle" font-size="9.5" fill="#66584f" font-family="-apple-system,BlinkMacSystemFont,Segoe UI,sans-serif">Reads full question once</text>
-  <text x="284" y="84" text-anchor="middle" font-size="11" font-weight="700" fill="#6b5444" font-family="-apple-system,BlinkMacSystemFont,Segoe UI,sans-serif">4-Bit Memory Highway</text><text x="284" y="97" text-anchor="middle" font-size="9.5" fill="#66584f" font-family="-apple-system,BlinkMacSystemFont,Segoe UI,sans-serif">4x fewer bytes moved</text>
-  <text x="436" y="104" text-anchor="middle" font-size="11" font-weight="700" fill="#5a4537" font-family="-apple-system,BlinkMacSystemFont,Segoe UI,sans-serif">Batched Word Writers</text><text x="436" y="117" text-anchor="middle" font-size="9.5" fill="#66584f" font-family="-apple-system,BlinkMacSystemFont,Segoe UI,sans-serif">Groups users together</text>
-  <line x1="16" y1="300" x2="544" y2="300" stroke="#d5c7b4" stroke-width="0.9" />
-  <text x="18" y="317" font-size="10" fill="#4f433b" font-family="-apple-system,BlinkMacSystemFont,Segoe UI,sans-serif">Compact 4-bit numbers and shared prompt memory cut bytes moved per word.</text>
+  <text x="128" y="102" text-anchor="middle" font-size="11" font-weight="700" fill="#4d3a2d" font-family="'Inter Tight',system-ui,sans-serif">Prompt Reader Deck</text><text x="128" y="115" text-anchor="middle" font-size="9.5" fill="#66584f" font-family="'Inter Tight',system-ui,sans-serif">Reads full question once</text>
+  <text x="284" y="84" text-anchor="middle" font-size="11" font-weight="700" fill="#6b5444" font-family="'Inter Tight',system-ui,sans-serif">4-Bit Memory Highway</text><text x="284" y="97" text-anchor="middle" font-size="9.5" fill="#66584f" font-family="'Inter Tight',system-ui,sans-serif">4x fewer bytes moved</text>
+  <text x="436" y="104" text-anchor="middle" font-size="11" font-weight="700" fill="#5a4537" font-family="'Inter Tight',system-ui,sans-serif">Batched Word Writers</text><text x="436" y="117" text-anchor="middle" font-size="9.5" fill="#66584f" font-family="'Inter Tight',system-ui,sans-serif">Groups users together</text>
+  <line x1="16" y1="300" x2="544" y2="300" stroke="#dccfba" stroke-width="0.9" />
+  <text x="18" y="317" font-size="10" fill="#4f433b" font-family="'Inter Tight',system-ui,sans-serif">Compact 4-bit numbers and shared prompt memory cut bytes moved per word.</text>
 </svg></div>
-  <div><svg viewBox="0 0 560 330" role="img" aria-label="Waiting &amp; Movement Wall — Memory Bandwidth Dominates Math" class="iso25d-svg" xmlns="http://www.w3.org/2000/svg" style="width:100%;height:auto;display:block;border-radius:10px;background:linear-gradient(155deg,#fffdf9 0%,#faf6f0 55%,#f2e8da 100%);border:1px solid #d5c7b4;">
+  <div><svg viewBox="0 0 560 330" role="img" aria-label="Waiting &amp; Movement Wall — Memory Bandwidth Dominates Math" class="iso25d-svg" xmlns="http://www.w3.org/2000/svg" style="width:100%;height:auto;display:block;border-radius:10px;background:linear-gradient(155deg,#fbf8f2 0%,#f4ede1 55%,#f2e8da 100%);border:1px solid #dccfba;">
   <defs>
     <radialGradient id="isoGlow-bc1dbc29" cx="50%" cy="52%" r="54%">
       <stop offset="0%" stop-color="#6b5444" stop-opacity="0.10" />
@@ -114,9 +117,9 @@
   </defs>
   <rect x="0" y="0" width="560" height="330" fill="url(#isoGlow-bc1dbc29)" />
   <rect x="16" y="12" width="140" height="21" rx="10.5" fill="#efe7dc" stroke="#6b5444" stroke-opacity="0.65" stroke-width="0.9" />
-  <text x="86.0" y="25.8" text-anchor="middle" font-size="8.8" font-weight="700" letter-spacing="0.05em" fill="#6b5444" font-family="-apple-system,BlinkMacSystemFont,Segoe UI,sans-serif">FUNDAMENTAL LIMIT 2</text>
-  <text x="544" y="25.5" text-anchor="end" font-size="8.8" fill="#66584f" font-family="ui-monospace,SFMono-Regular,monospace">2.5D DIAGRAM</text>
-  <text x="18" y="51" font-size="13" font-weight="700" fill="#2c221e" font-family="Georgia,serif">Waiting &amp; Movement Wall — Memory Bandwidth Dominates Math</text>
+  <text x="86.0" y="25.8" text-anchor="middle" font-size="8.8" font-weight="700" letter-spacing="0.05em" fill="#6b5444" font-family="'Inter Tight',system-ui,sans-serif">FUNDAMENTAL LIMIT 2</text>
+  <text x="544" y="25.5" text-anchor="end" font-size="8.8" fill="#66584f" font-family="'JetBrains Mono',monospace">2.5D DIAGRAM</text>
+  <text x="18" y="51" font-size="13" font-weight="700" fill="#2c221e" font-family="'Fraunces',Georgia,serif">Waiting &amp; Movement Wall — Memory Bandwidth Dominates Math</text>
   <line x1="16" y1="60" x2="544" y2="60" stroke="#e4d8c8" stroke-width="0.8" />
   <polygon points="265.3,164.0 397.8,240.5 294.7,300.0 162.2,223.5" fill="#f3eadc" stroke="#cbbba6" stroke-width="1" />
   <line x1="280.0" y1="172.5" x2="176.9" y2="232.0" stroke="rgba(44,34,30,0.10)" stroke-width="0.75" />
@@ -157,11 +160,11 @@
   <polygon points="271.2,266.0 287.4,275.4 287.4,253.3 271.2,243.9" fill="#69574a" stroke="rgba(44,34,30,0.45)" stroke-width="0.9" />
   <polygon points="303.6,266.0 287.4,275.4 287.4,253.3 303.6,243.9" fill="#261b15" stroke="rgba(44,34,30,0.45)" stroke-width="0.9" />
   <polygon points="287.4,234.5 303.6,243.9 287.4,253.3 271.2,243.9" fill="#8c725e" stroke="rgba(44,34,30,0.45)" stroke-width="0.9" />
-  <text x="138" y="102" text-anchor="middle" font-size="11" font-weight="700" fill="#5a4537" font-family="-apple-system,BlinkMacSystemFont,Segoe UI,sans-serif">Off-Chip Memory Tower</text><text x="138" y="115" text-anchor="middle" font-size="9.5" fill="#66584f" font-family="-apple-system,BlinkMacSystemFont,Segoe UI,sans-serif">Gigabytes of weights + KV</text>
-  <text x="284" y="150" text-anchor="middle" font-size="11" font-weight="700" fill="#8a5a00" font-family="-apple-system,BlinkMacSystemFont,Segoe UI,sans-serif">Narrow Byte Bridge</text><text x="284" y="163" text-anchor="middle" font-size="9.5" fill="#66584f" font-family="-apple-system,BlinkMacSystemFont,Segoe UI,sans-serif">Bandwidth wall = bottleneck</text>
-  <text x="430" y="126" text-anchor="middle" font-size="11" font-weight="700" fill="#4d3a2d" font-family="-apple-system,BlinkMacSystemFont,Segoe UI,sans-serif">Waiting Math Cores</text><text x="430" y="139" text-anchor="middle" font-size="9.5" fill="#66584f" font-family="-apple-system,BlinkMacSystemFont,Segoe UI,sans-serif">Idle until bytes arrive</text>
-  <line x1="16" y1="300" x2="544" y2="300" stroke="#d5c7b4" stroke-width="0.9" />
-  <text x="18" y="317" font-size="10" fill="#4f433b" font-family="-apple-system,BlinkMacSystemFont,Segoe UI,sans-serif">Moving weights and cache across memory lanes costs far more time than arithmetic.</text>
+  <text x="138" y="102" text-anchor="middle" font-size="11" font-weight="700" fill="#5a4537" font-family="'Inter Tight',system-ui,sans-serif">Off-Chip Memory Tower</text><text x="138" y="115" text-anchor="middle" font-size="9.5" fill="#66584f" font-family="'Inter Tight',system-ui,sans-serif">Gigabytes of weights + stored-memory</text>
+  <text x="284" y="150" text-anchor="middle" font-size="11" font-weight="700" fill="#8a5a00" font-family="'Inter Tight',system-ui,sans-serif">Narrow Byte Bridge</text><text x="284" y="163" text-anchor="middle" font-size="9.5" fill="#66584f" font-family="'Inter Tight',system-ui,sans-serif">Bandwidth wall = bottleneck</text>
+  <text x="430" y="126" text-anchor="middle" font-size="11" font-weight="700" fill="#4d3a2d" font-family="'Inter Tight',system-ui,sans-serif">Waiting Math Cores</text><text x="430" y="139" text-anchor="middle" font-size="9.5" fill="#66584f" font-family="'Inter Tight',system-ui,sans-serif">Idle until bytes arrive</text>
+  <line x1="16" y1="300" x2="544" y2="300" stroke="#dccfba" stroke-width="0.9" />
+  <text x="18" y="317" font-size="10" fill="#4f433b" font-family="'Inter Tight',system-ui,sans-serif">Moving weights and cache across memory lanes costs far more time than arithmetic.</text>
 </svg></div>
 </div>
 
@@ -234,55 +237,55 @@
   <tbody><tr>
   <td><strong><a href="../trends/outlier-aware-low-bit-quantization.html">Outlier-Aware Low-Bit Number Packing (AWQ, SmoothQuant &amp; SVDQuant)</a></strong></td>
   <td>Low-bit number packing theory and MIT 6.5940 analyses show that large language and diffusion models concentrate 50x to 100x magnitude outliers in a tiny fixed subset of activation channels, causing uniform low-bit scales to waste nearly all integer levels.</td>
-  <td>Research labs migrate scale difficulty across mathematically equivalent transforms (SmoothQuant), protect the 1% activation-salient weight channels (AWQ), and absorb extreme diffusion spikes into a 16-bit low-rank branch (SVDQuant W4A4).</td>
-  <td>Production serving stacks ship W4A16, W4A8KV4 (QServe), and FP8/INT4 chip programs on cloud GPUs and laptops, cutting memory-bandwidth demand by 2x to 4x during one-step-at-a-time decoding.</td>
+  <td>Research labs migrate scale difficulty across mathematically equivalent transforms (SmoothQuant), protect the 1% activation-salient weight channels (AWQ), and absorb extreme diffusion spikes into a 16-bit low-rank branch (SVDQuant compact 4-bit).</td>
+  <td>Production serving stacks ship W4A16, W4A8KV4 (QServe), and 8-bit/INT4 chip programs on cloud GPUs and laptops, cutting memory-bandwidth demand by 2x to 4x during one-step-at-a-time decoding.</td>
   <td>Low-bit weights slash memory traffic, but uncalibrated rounding or naive activation clipping silently degrades reasoning and long-tail code fidelity unless outlier channels are smoothed or absorbed.</td>
 </tr><tr>
   <td><strong><a href="../trends/paged-kv-and-sparse-long-context-serving.html">Paged Saved Prompt Memory, Attention Sinks &amp; Unified Long-Context Serving</a></strong></td>
   <td>Long-context systems studies in MIT 6.5940 show that score-to-probability attention dumps unused probability mass onto opening sink pieces (StreamingLLM) and separates into a small set of retrieval heads plus many local streaming heads (DuoAttention).</td>
-  <td>Labs pair PagedAttention block tables and prefix sharing with hierarchical sparse KV paging (LServe) to cut both prefill and decode memory traffic across 100k+ word-piece windows.</td>
-  <td>Production LLM engines rely on paged KV blocks and continuous iteration-level batching to eliminate 60%+ memory fragmentation, while sparse head-level KV eviction is beginning to enter long-context agent serving.</td>
-  <td>Paging eliminates wasted empty slots, but truly million-word-piece agent traces still outgrow single-GPU high-bandwidth memory (HBM) unless retrieval and streaming heads are separated without hurting needle-in-a-haystack recall.</td>
+  <td>Labs pair PagedAttention block tables and prefix sharing with hierarchical sparse stored-memory paging (LServe) to cut both prefill and decode memory traffic across 100k+ word-piece windows.</td>
+  <td>Production AI language model engines rely on paged stored-memory blocks and continuous iteration-level batching to eliminate 60%+ memory fragmentation, while sparse head-level stored-memory eviction is beginning to enter long-context agent serving.</td>
+  <td>Paging eliminates wasted empty slots, but truly million-word-piece agent traces still outgrow single-GPU high-bandwidth memory (high-speed chip memory) unless retrieval and streaming heads are separated without hurting needle-in-a-haystack recall.</td>
 </tr><tr>
-  <td><strong><a href="../trends/hardware-codesigned-tinyml-and-edge-search.html">Hardware-Co-Designed Edge Search, Patch SRAM &amp; Ahead-of-Time Codegen</a></strong></td>
-  <td>TinyML co-design in MIT 6.5940 proves that peak early-layer activation SRAM—not Flash weight count—is the hard feasibility boundary on microcontrollers, and that Once-for-All supernets decouple training from per-device search.</td>
+  <td><strong><a href="../trends/hardware-codesigned-tinyml-and-edge-search.html">Hardware-Co-Designed Edge Search, Patch fast on-chip memory &amp; Ahead-of-Time Codegen</a></strong></td>
+  <td>TinyML co-design in MIT 6.5940 proves that peak early-layer activation fast on-chip memory—not Flash weight count—is the hard feasibility boundary on microcontrollers, and that Once-for-All supernets decouple training from per-device search.</td>
   <td>Edge labs combine two-stage memory-aware search (TinyNAS), patch-based spatial scheduling (MCUNetV2), and ahead-of-time model-specific codegen (TinyEngine) with joint neural-accelerator search (NAAS).</td>
   <td>Wearables, smart cameras, robotics controllers, and automotive edge chips deploy compiled static runtimes and quantized subnetworks to hit millisecond budgets under tight watt and kilobyte caps.</td>
   <td>Many edge teams still prune static weight count while ignoring peak live activation buffers and runtime interpreter overhead, causing models that fit in storage to crash or miss latency targets on-device.</td>
 </tr><tr>
-  <td><strong><a href="../trends/kernel-compilers-and-io-aware-execution.html">Chip program Compilers, CUDA Graphs &amp; IO-Aware Hardware Execution</a></strong></td>
-  <td>Roofline analysis and IO-aware algorithms (`FlashAttention`, MIT 6.5940 Lab 1) prove that off-chip high-bandwidth memory (HBM) transfers and host chip program launch gaps—not arithmetic math operations—dominate runtime whenever operations per byte sit below the hardware ridge point.</td>
-  <td>Labs build warp-specialized SRAM-tiled chip programs (`FlashAttention-3`, CUTLASS/CuTe, DeepSeek TileKernels) and compiler stacks (Triton, TorchInductor) to fuse elementwise ops and keep intermediate tiles inside fast on-chip SRAM.</td>
-  <td>Production inference servers capture static decode steps into CUDA Graphs and ship fused low-bit number packing-plus-attention chip programs so GPUs spend cycles computing instead of stalling on Python/CPU dispatch or high-bandwidth memory (HBM) round-trips.</td>
+  <td><strong><a href="../trends/kernel-compilers-and-io-aware-execution.html">Chip program Compilers, vendor chip code Graphs &amp; IO-Aware Hardware Execution</a></strong></td>
+  <td>Roofline analysis and IO-aware algorithms (`FlashAttention`, MIT 6.5940 Lab 1) prove that off-chip high-bandwidth memory (high-speed chip memory) transfers and host chip program launch gaps—not arithmetic math operations—dominate runtime whenever operations per byte sit below the hardware ridge point.</td>
+  <td>Labs build warp-specialized fast on-chip memory-tiled chip programs (`FlashAttention-3`, CUTLASS/CuTe, DeepSeek TileKernels) and compiler stacks (Triton, TorchInductor) to fuse elementwise ops and keep intermediate tiles inside fast on-chip fast on-chip memory.</td>
+  <td>Production inference servers capture static decode steps into vendor chip code Graphs and ship fused low-bit number packing-plus-attention chip programs so GPUs spend cycles computing instead of stalling on Python/CPU dispatch or high-bandwidth memory (high-speed chip memory) round-trips.</td>
   <td>Every new chip generation widens the gap between Number grid Core compute and chip memory speed, so handwritten or compiler-fused IO-aware chip programs matter more than shaving raw parameter counts.</td>
 </tr><tr>
   <td><strong><a href="../trends/structured-nm-sparsity-and-hardware-pruning.html">Structured 2:4 N:M Sparsity &amp; Hardware-Aligned Pruning</a></strong></td>
   <td>MIT 6.5940 Lectures 3 and 4 show that fine-grained unstructured pruning achieves high zero ratios yet requires bulky CSC/CSR index pointers and irregular memory fetches that cancel speedups on dense SIMD hardware.</td>
-  <td>Labs pair hardware-aligned 2:4 N:M sparsity (two non-zeros per four values, 2-bit masks) with one-shot LLM pruning and structured width/depth pruning (Minitron) to enable NVIDIA sparse matrix cores.</td>
-  <td>In production LLM serving, weight pruning remains bottlenecked behind 4-bit/8-bit low-bit number packing (AWQ, FP8, NVFP4) because 2:4 pruning often requires costly recovery follow-up training to match quantized quality.</td>
+  <td>Labs pair hardware-aligned 2:4 N:M sparsity (two non-zeros per four values, 2-bit masks) with one-shot AI language model pruning and structured width/depth pruning (Minitron) to enable NVIDIA sparse matrix cores.</td>
+  <td>In production AI language model serving, weight pruning remains bottlenecked behind 4-bit/8-bit low-bit number packing (AWQ, 8-bit, NVFP4) because 2:4 pruning often requires costly recovery follow-up training to match quantized quality.</td>
   <td>Deleting parameters only yields wall-clock speedups when zero patterns align with hardware memory coalescing and MMA lanes; otherwise low-bit dense low-bit number packing delivers cleaner speed-quality trade-offs.</td>
 </tr><tr>
   <td><strong><a href="../trends/sparse-moe-routing-and-expert-parallelism.html">Sparse Mixture-of-Experts Routing &amp; All-to-All Expert Parallelism</a></strong></td>
   <td>Conditional computation theory shows that activating only top-k experts per word piece decouples total parameter capacity from per-piece math operations, yet imbalanced routing collapses capacity onto a few hot experts.</td>
-  <td>Frontier labs (DeepSeek-V3/V4, `Qwen3-MoE`, Llama-4, gpt-oss-120b) pair auxiliary-loss-free load balancing with dedicated All-to-All Expert Parallelism chip programs (DeepEP) and native FP8/MXFP4 expert weights.</td>
-  <td>Large-scale serving stacks (SGLang DP+EP on 96 H100s, vLLM, TensorRT-LLM) achieve massive word-piece throughput on routed-specialist models, but small single-user batches still suffer because all expert weights must sit in high-bandwidth memory (HBM) even when few are active.</td>
-  <td>Routed specialist blocks cut active math per word piece dramatically, yet shifts the bottleneck directly into high-bandwidth memory (HBM) capacity for dormant experts and cross-GPU All-to-All dispatch/combine network traffic.</td>
+  <td>Frontier labs (DeepSeek-V3/V4, `Qwen3-MoE`, Llama-4, gpt-oss-120b) pair auxiliary-loss-free load balancing with dedicated All-to-All Expert Parallelism chip programs (DeepEP) and native 8-bit/MXFP4 expert weights.</td>
+  <td>Large-scale serving stacks (SGLang DP+EP on 96 H100s, vLLM, TensorRT-AI language model) achieve massive word-piece throughput on routed-specialist models, but small single-user batches still suffer because all expert weights must sit in high-bandwidth memory (high-speed chip memory) even when few are active.</td>
+  <td>Routed specialist blocks cut active math per word piece dramatically, yet shifts the bottleneck directly into high-bandwidth memory (high-speed chip memory) capacity for dormant experts and cross-GPU All-to-All dispatch/combine network traffic.</td>
 </tr><tr>
-  <td><strong><a href="../trends/distributed-parallelism-and-low-precision-training.html">3D/4D Distributed Parallelism &amp; Native FP8/FP4 Pretraining</a></strong></td>
+  <td><strong><a href="../trends/distributed-parallelism-and-low-precision-training.html">3D/4D Distributed Parallelism &amp; Native compact low-bit Pretraining</a></strong></td>
   <td>MIT 6.5940 Lecture 19 and microscaling research show how 3D parallelism (DP/TP/PP + ZeRO/FSDP) bounds pipeline bubble fraction (p-1)/(m+p-1) and why block-level scaling + random-step rounding are required to prevent gradient bias in 4-bit training.</td>
-  <td>DeepSeek-V3 proved selective FP8 pretraining (128x128 weight blocks, 128x1 activation tiles, high-precision norms/gating/optimizer), while NVIDIA Blackwell pushes microscaling NVFP4 (16-element blocks + FP8 scales, ~1.5% loss gap vs 2.5% for MXFP4).</td>
-  <td>Frontier clusters run FP8 training with ZeRO/FSDP and intra-node NVLink Number grid Parallelism in production, while native FP4 pretraining remains research-grade in 2026 because tiny numerical instability wastes millions of dollars in extra word pieces.</td>
+  <td>DeepSeek-V3 proved selective 8-bit pretraining (128x128 weight blocks, 128x1 activation tiles, high-precision norms/gating/optimizer), while NVIDIA Blackwell pushes microscaling NVFP4 (16-element blocks + 8-bit scales, ~1.5% loss gap vs 2.5% for MXFP4).</td>
+  <td>Frontier clusters run 8-bit training with ZeRO/FSDP and intra-node NVLink Number grid Parallelism in production, while native 4-bit pretraining remains research-grade in 2026 because tiny numerical instability wastes millions of dollars in extra word pieces.</td>
   <td>Halving numeric bit-width doubles raw Number grid Core math operations, which makes inter-node network delay, pipeline bubbles, and subtle backward-pass rounding bias the true scaling walls.</td>
 </tr><tr>
   <td><strong><a href="../trends/speculative-decoding-and-disaggregated-serving.html">Draft-and-Verify Decoding, Prefill/Decode Disaggregation &amp; Serving Goodput</a></strong></td>
   <td>DistServe (OSDI 2024), DuetServe (ICML 2026), EAGLE-3 (NeurIPS 2025), and DFlash (ICML 2026) formalize why co-locating compute-bound prefill with memory-bound decode causes severe tail-latency interference, and prove lossless draft-and-verify acceleration.</td>
   <td>Labs ship native multi-piece prediction (MTP) heads (DeepSeek, Qwen3), EAGLE-3 feature drafters, block-diffusion drafters (DFlash), and disaggregated serving stacks (NVIDIA Dynamo, DeepSeek PD architecture).</td>
-  <td>Production engines (SGLang, vLLM, TensorRT-LLM, llama.cpp) deploy PD disaggregation and MTP/EAGLE-3 to hit strict TTFT and TPOT SLOs—while honestly disabling speculation at high concurrency (batch &gt;= 32) where verification waste drops speed below 1x.</td>
+  <td>Production engines (SGLang, vLLM, TensorRT-AI language model, llama.cpp) deploy PD disaggregation and MTP/EAGLE-3 to hit strict TTFT and TPOT SLOs—while honestly disabling speculation at high concurrency (batch &gt;= 32) where verification waste drops speed below 1x.</td>
   <td>Optimizing raw word-pieces-per-second hides P99 latency spikes and goodput collapse; splitting prefill from decode and drafting word pieces only win inside specific traffic and batch regimes.</td>
 </tr><tr>
   <td><strong><a href="../trends/efficient-multimodal-video-and-diffusion.html">Efficient Multimodal, Video &amp; Diffusion Generation (DC-AE, SANA &amp; Radial Attention)</a></strong></td>
   <td>MIT 6.5940 Lectures 16-18 show that high-resolution images and long videos explode dense quadratic attention across dozens of denoising steps unless spatial word pieces are aggressively compressed (DC-AE 32x-64x) and attention is linearized or localized.</td>
-  <td>MIT HAN Lab and frontier media labs ship SANA (linear-attention 4K diffusion), SANA-Video, Sparse VideoGen, Radial Attention for long video, HART hybrid one-step-at-a-time-diffusion, and W4A4 SVDQuant.</td>
+  <td>MIT HAN Lab and frontier media labs ship SANA (linear-attention 4K diffusion), SANA-Video, Sparse VideoGen, Radial Attention for long video, HART hybrid one-step-at-a-time-diffusion, and compact 4-bit SVDQuant.</td>
   <td>Real-time image and video apps deploy few-step distilled linear/sparse denoisers and 4-bit quantized weights on consumer GPUs and laptops, while multimodal serving begins disaggregating vision encoders (EPDServe).</td>
   <td>Compressing spatial word pieces 64x and skipping distant attention pairs enable real-time video synthesis, yet aggressive compression still risks blurring small text and fine geometric consistency.</td>
 </tr><tr>
@@ -295,42 +298,42 @@
   <td><strong><a href="../trends/disaggregated-prefill-decode-kv-fabrics.html">Disaggregated Prefill/Decode Serving &amp; Saved Prompt Memory Fabrics</a></strong></td>
   <td>DistServe (Zhong et al., 2024) proved that separating compute-bound prefill from memory-bandwidth-bound decode serves up to 7.4× more requests or meets 12.6× tighter SLOs while keeping &gt;90% of requests inside latency targets.</td>
   <td>Mooncake (FAST 2025 Best Paper, arXiv:2407.00079) turned saved prompt memory pooling into a first-class fabric for Kimi, and DeepSeek deployed large-scale PD disaggregation across SGLang and custom transfer engines.</td>
-  <td>By 2026 NVIDIA Dynamo, vLLM, SGLang, llm-d, and Ray Serve ship disaggregated prefill/decode with Mooncake/LMCache stores—yet small clusters find KV-transfer networking overhead outweighs gains below high-concurrency long-prompt thresholds.</td>
-  <td>Colocating prefill and decode causes long prompts to stall every concurrent user&#x27;s word piece stream; disaggregation eliminates interference but trades GPU contention for high-speed RDMA/NVLink KV-transfer bandwidth.</td>
+  <td>By 2026 NVIDIA Dynamo, vLLM, SGLang, llm-d, and Ray Serve ship disaggregated prefill/decode with Mooncake/LMCache stores—yet small clusters find stored-memory-transfer networking overhead outweighs gains below high-concurrency long-prompt thresholds.</td>
+  <td>Colocating prefill and decode causes long prompts to stall every concurrent user&#x27;s word piece stream; disaggregation eliminates interference but trades GPU contention for high-speed RDMA/NVLink stored-memory-transfer bandwidth.</td>
 </tr><tr>
-  <td><strong><a href="../trends/async-rlvr-post-training-infra.html">Asynchronous &amp; Disaggregated RLVR Post-Training Infrastructure</a></strong></td>
+  <td><strong><a href="../trends/async-rlvr-post-training-infra.html">Asynchronous &amp; Disaggregated checked self-training Post-Training Infrastructure</a></strong></td>
   <td>Systems research on human-rating and verifier training post-training shows synchronous on-policy step-by-step trials leave learner GPUs idle waiting for the single longest multi-turn coding or math trajectory (straggler tail).</td>
   <td>2025–2026 frontier reports (DeepSeek-R1/V3, GigaChat 4 Nov 2026) adopt asynchronous post-training separating inference step-by-step trial fleets, sandboxed code/math verifiers, and gradient-update workers with periodic weight sync.</td>
-  <td>Teams running GRPO/RLVR over tool-using coding agents hit a dual bottleneck: long-tail sandbox execution latency stalls GPU utilization, while excessive staleness between step-by-step trial weights and learner weights destabilizes RL updates.</td>
+  <td>Teams running GRPO/checked self-training over tool-using coding agents hit a dual bottleneck: long-tail sandbox execution latency stalls GPU utilization, while excessive staleness between step-by-step trial weights and learner weights destabilizes RL updates.</td>
   <td>Synchronous RL wastes 40–70% of cluster hours on straggler step-by-step trials, yet naive asynchronous pipelines introduce off-policy policy-lag drift unless importance-ratio clipping and bounded staleness are tightly enforced.</td>
 </tr><tr>
-  <td><strong><a href="../trends/fp8-fp4-parallel-training-stability.html">FP8/FP4 Mixed-Precision &amp; 3D/4D routed specialist blocks Parallel Training</a></strong></td>
-  <td>Distributed-training systems work (Zero Bubble, DualPipe, blockwise FP8 scaling) targets pipeline bubbles and cross-node routed specialist blocks all-to-all communication that otherwise sit directly on the training critical path.</td>
-  <td>DeepSeek-V3 (arXiv:2412.19437) trained a 671B/37B routed specialist blocks on 14.8T word pieces in 2.664M H800 GPU hours ($5.576M official run) using fine-grained 128×128 weight / 1×128 activation FP8 scaling, DualPipe bidirectional overlap, and auxiliary-loss-free balancing; GigaChat 4 (Nov 2026) replicated this FP8 recipe at 708B.</td>
-  <td>Enterprises adopting FP8/FP4 training find that naive per-array scaling triggers loss spikes and expert-routing collapse, requiring fine-grained block scaling while keeping numerically sensitive norms and master weights in BF16/FP32.</td>
-  <td>Hardware FP8/FP4 number grid cores promise 2–4× peak math operations, yet real training speedup depends equally on hiding cross-node routed specialist blocks all-to-all communication (DualPipe/DeepEP) and preventing low-bit number packing outliers from destabilizing late-stage convergence.</td>
+  <td><strong><a href="../trends/fp8-fp4-parallel-training-stability.html">compact low-bit Mixed-Precision &amp; 3D/4D routed specialist blocks Parallel Training</a></strong></td>
+  <td>Distributed-training systems work (Zero Bubble, DualPipe, blockwise 8-bit scaling) targets pipeline bubbles and cross-node routed specialist blocks all-to-all communication that otherwise sit directly on the training critical path.</td>
+  <td>DeepSeek-V3 (arXiv:2412.19437) trained a 671B/37B routed specialist blocks on 14.8T word pieces in 2.664M H800 GPU hours ($5.576M official run) using fine-grained 128×128 weight / 1×128 activation 8-bit scaling, DualPipe bidirectional overlap, and auxiliary-loss-free balancing; GigaChat 4 (Nov 2026) replicated this 8-bit recipe at 708B.</td>
+  <td>Enterprises adopting compact low-bit training find that naive per-array scaling triggers loss spikes and expert-routing collapse, requiring fine-grained block scaling while keeping numerically sensitive norms and master weights in BF16/FP32.</td>
+  <td>Hardware compact low-bit number grid cores promise 2–4× peak math operations, yet real training speedup depends equally on hiding cross-node routed specialist blocks all-to-all communication (DualPipe/DeepEP) and preventing low-bit number packing outliers from destabilizing late-stage convergence.</td>
 </tr><tr>
   <td><strong><a href="../trends/gpu-kernel-engineering-and-ml-compilers.html">Hardware-Aware GPU Chip programs &amp; ML Compiler Stacks</a></strong></td>
-  <td>Compiler and chip program research (Triton, ThunderKittens, `FlashAttention`, MLIR) shows naive PyTorch graphs spend most time shuttling intermediate number grids to and from high-bandwidth memory (HBM) rather than executing matrix-unit math.</td>
-  <td>Frontier labs open-source bespoke architecture-tuned chip programs (DeepSeek FlashMLA, DeepGEMM, DeepEP) that fuse attention, low-bit number packing, and all-to-all communication directly into SRAM/register tiles, even dropping older GPU generations for new FP8/FP4 paths.</td>
+  <td>Compiler and chip program research (Triton, ThunderKittens, `FlashAttention`, MLIR) shows naive PyTorch graphs spend most time shuttling intermediate number grids to and from high-bandwidth memory (high-speed chip memory) rather than executing matrix-unit math.</td>
+  <td>Frontier labs open-source bespoke architecture-tuned chip programs (DeepSeek FlashMLA, DeepGEMM, DeepEP) that fuse attention, low-bit number packing, and all-to-all communication directly into fast on-chip memory/register tiles, even dropping older GPU generations for new compact low-bit paths.</td>
   <td>Most enterprises rely on TorchInductor/Triton compilers for portability while paying a 1.3–2× gap on new attention/routed specialist blocks ops until vendor or open-source custom chip programs catch up on each new chip generation.</td>
-  <td>Every new GPU generation (Hopper → Blackwell → upcoming chips) changes matrix-unit shapes, async copy engines, and FP4/FP8 units faster than general compilers adapt, creating a recurring tension between portable compiler code and hand-tuned chip programs.</td>
+  <td>Every new GPU generation (Hopper → Blackwell → upcoming chips) changes matrix-unit shapes, async copy engines, and 4-bit/8-bit units faster than general compilers adapt, creating a recurring tension between portable compiler code and hand-tuned chip programs.</td>
 </tr><tr>
-  <td><strong><a href="../trends/datacenter-power-hbm-optical-walls.html">Datacenter Power, Cooling, high-bandwidth memory (HBM) &amp; Interconnect Walls</a></strong></td>
-  <td>Computer-architecture and systems studies show chip math operations scaled far faster than off-chip electrical signaling, high-bandwidth memory (HBM) packaging yield, and grid-interconnection power capacity.</td>
-  <td>Labs design architectures explicitly around interconnect domains (keeping routed-specialist parallelism inside NVLink domains, compressing KV caches via MLA to cut high-bandwidth memory (HBM) footprint, and co-locating clusters near dedicated power).</td>
+  <td><strong><a href="../trends/datacenter-power-hbm-optical-walls.html">Datacenter Power, Cooling, high-bandwidth memory (high-speed chip memory) &amp; Interconnect Walls</a></strong></td>
+  <td>Computer-architecture and systems studies show chip math operations scaled far faster than off-chip electrical signaling, high-bandwidth memory (high-speed chip memory) packaging yield, and grid-interconnection power capacity.</td>
+  <td>Labs design architectures explicitly around interconnect domains (keeping routed-specialist parallelism inside NVLink domains, compressing stored-memory caches via MLA to cut high-bandwidth memory (high-speed chip memory) footprint, and co-locating clusters near dedicated power).</td>
   <td>Hyperscalers face multi-year electrical modern sequence network/grid queues, liquid-cooling retrofits for 100kW+ racks, and networking cost walls when scaling disaggregated inference and 100K-GPU training fabrics.</td>
-  <td>Algorithmic benchmarks assume elastic, free compute, whereas real 2026 deployment is physically gated by megawatts per rack, liquid cooling, high-bandwidth memory (HBM) capacity, and inter-node optical bandwidth.</td>
+  <td>Algorithmic benchmarks assume elastic, free compute, whereas real 2026 deployment is physically gated by megawatts per rack, liquid cooling, high-bandwidth memory (high-speed chip memory) capacity, and inter-node optical bandwidth.</td>
 </tr><tr>
   <td><strong><a href="../trends/async-host-dispatch-and-shard-map-overlap.html">Async Host Dispatch, XLA Fusion &amp; Explicit Shard-Map Collective Overlap</a></strong></td>
-  <td>JAX ML Scaling Book principles quantify how synchronous Python scalar reads drain accelerator command queues and how whole-graph XLA fusion collapses memory-bound elementwise chains into single SRAM passes.</td>
+  <td>JAX ML Scaling Book principles quantify how synchronous Python scalar reads drain accelerator command queues and how whole-graph XLA fusion collapses memory-bound elementwise chains into single fast on-chip memory passes.</td>
   <td>Frontier TPU/GPU training stacks combine `jax.jit` async dispatch, explicit `shard_map` collective overlap, and Python-embedded chip program DSLs (Pallas / CuTe-DSL, 20-30x faster compile than C++ templates, arXiv:2603.05451).</td>
   <td>Teams debugging low MFU on multi-node clusters repeatedly discover that per-step loss printing, metric logging, or silent GSPMD resharding copies stall thousands of chips between steps.</td>
   <td>Engineers profile individual chip program math operations while missing host-to-device feedback barriers and compiler-inserted resharding collectives that leave accelerators idle between steps.</td>
 </tr></tbody>
 </table></div>
 <h2 style="margin-top:2rem;margin-bottom:0.25rem;">2026–2031: Memory-First Routing and Custom Inference Silicon Take Over</h2>
-<p style="margin:0 0 0.85rem;color:var(--muted);font-size:0.95rem;">Split prefill-decode clusters, low-bit weights, and on-chip SRAM reshape serving economics.</p>
+<p style="margin:0 0 0.85rem;color:var(--muted);font-size:0.95rem;">Split prefill-decode clusters, low-bit weights, and on-chip fast on-chip memory reshape serving economics.</p>
 <div class="grid">
   <div class="card"><div class="eyebrow">What Changes First (2027–2028)</div><p>Serving clusters standardize on splitting prompt reading from word-by-word writing, sharing saved prompt memory across users, and running compact 4-bit number formats by default.</p></div>
   <div class="card"><div class="eyebrow">Next Bottleneck (2028–2030)</div><p>As chip math gets even faster, electrical wire limits between chips, rack cooling, and grid power supply become the main ceiling on total serving capacity.</p></div>

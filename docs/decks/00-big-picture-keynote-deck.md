@@ -30,7 +30,7 @@ review_status: draft_awaiting_meaning_review
 
 ---
 
-# All 95 Frontier Subtopics and 582 Course Briefs Hit the Same Six Hard Walls
+# All 95 Frontier Subtopics and first-principles course derivations Hit the Same Six Hard Walls
 
 Every problem across **582** course briefs and **95** frontier subtopics hits one of six limits:
 
@@ -149,7 +149,7 @@ Every one of our **95** frontier subtopics separates three distinct viewpoints:
 
 # Five Governed Layers Connect Pinned Research Evidence to Fail-Closed Hardware Execution
 
-1. **Signal-Desk Studio:** Pins 582 course briefs and 95 frontier subtopics to exact SHA-256 hashes.
+1. **Signal-Desk Studio:** Pins first-principles course derivations and 95 frontier subtopics to exact SHA-256 hashes.
 2. **local laptop Labs (378 labs):** Fast CPU scripts test each arithmetic mechanism deterministically.
 3. **RooflineOS Hardware Plane:** Compiles plans against real chip limits (`?handoff_b64=`) with fail-closed preflight checks.
 4. **Canary Rollback:** Automatically restores the prior serving policy if live wait time breaches its cap.
@@ -185,7 +185,7 @@ Every one of our **95** frontier subtopics separates three distinct viewpoints:
 
 # What These Numbers Do Not Prove Yet — And Where Human Review Gates Every Claim
 
-- **No Human-Approved Production Claims Yet (`claims_allowed: false`):** All 95 subtopics and 582 course briefs remain gated until independent human review in `/blind`.
+- **No Human-Approved Production Claims Yet (`claims_allowed: false`):** All 95 subtopics and first-principles course derivations remain gated until independent human review in `/blind`.
 - **No Measured Live GPU Cluster Benchmarks:** All chip utilization figures come from pinned catalog specs and analytical math, not an attached GPU cluster.
 - **No Production Identity Provider Connected:** External OIDC/JWKS sign-in remains on explicit `HOLD`.
 - **Every Number Is Auditable:** Pinned to `frontier-landscape.json`, `course-constellation.json`, and `vision-map.json`.

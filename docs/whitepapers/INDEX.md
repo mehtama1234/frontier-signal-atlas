@@ -1,12 +1,12 @@
 # Frontier Topic Whitepapers
 
 > **Review Gate:** `claims_allowed: false` | `review_status: draft_awaiting_meaning_review`
-> **Coverage:** 1 Executive Big-Picture Whitepaper + 20 Frontier Topic Whitepapers (97 subtopics, 44 repos, 582 Why-Ladder briefs, 378 Zero-GPU labs).
+> **Focus:** First-principles field guides tracing why fast chips wait on wires, loose scorecards get gamed, robots jam on contact, and lab discovery stalls — written in everyday words.
 > **Source Pin (`frontier-landscape.json`):** `fc28aebe61e1019b8262d5c7411a3bad8bd84677d87404e3a625f6736eb3c413`
 
 ## Start Here: The Big Picture
 
-- [00-big-picture-frontier-ai-whitepaper.md](./00-big-picture-frontier-ai-whitepaper.md) — Direct plain-language map of all 44 repositories, 582 Why-Ladder MML briefs, 378 Zero-GPU labs, 20 topics, 97 subtopics, 6 fundamental limits, and 3-Lens Gap Diagnosis (`claims_allowed: false`).
+- [00-big-picture-frontier-ai-whitepaper.md](./00-big-picture-frontier-ai-whitepaper.md) — First-principles map of the six physical and logical limits behind modern AI failures and what actually fixes each wall (`claims_allowed: false`).
 
 ## Topic Deep-Dive Whitepapers
 
