@@ -106,21 +106,21 @@ def svg_field_horizon() -> str:
         ("Checked Reasoning", "Single-pass chat drops toward zero", "Exact pass-fail suites + early-stop routers", 90),
         ("Chips & Live Serving", "Raw server rental turns commodity", "4-bit spike packing + split reading/writing", 96),
         ("Software Factories", "Code autocomplete becomes free", "Ownership fences + locked replay test rooms", 86),
-        ("Tool & Agent Safety", "Polite prompt rules get bypassed", "External badges, dollar caps & safe-retry logs", 92),
-        ("Robots, Grids & Edge", "Glossy video clips jam in factories", "Soft force caps, 3D maps & change-only sensors", 88),
+        ("Tool & Agent Safety", "Polite prompt rules get bypassed", "External badges, dollar caps & safe logs", 92),
+        ("Robots, Grids & Edge", "Glossy video clips jam in factories", "Soft force caps, 3D maps & change sensors", 88),
         ("Materials & Wet Labs", "Public-paper models fail 75% in labs", "3D symmetry checks + private failure logs", 94),
     ]
     row_svg = []
     for i, (field, comm, moat, pct) in enumerate(rows):
         y = 108 + i * 48
-        bw = int(pct * 1.45)
+        bw = int(pct * 1.22)
         bar_col = RUST if i in (1, 3) else ESPRESSO
         row_svg.append(f"""
   <rect x="34" y="{y}" width="852" height="38" rx="4" fill="{PAPER if i % 2 == 0 else SHEET}" stroke="{RULE}" stroke-width="0.9"/>
-  <text x="48" y="{y + 23}" font-family="'Fraunces',Georgia,serif" font-size="13" font-weight="500" fill="{INK}">{html.escape(field)}</text>
-  <text x="218" y="{y + 23}" font-family="'Inter Tight',system-ui,sans-serif" font-size="11.5" fill="{MUTED}">{html.escape(comm)}</text>
-  <text x="462" y="{y + 23}" font-family="'Inter Tight',system-ui,sans-serif" font-size="11.5" font-weight="600" fill="{INK}">{html.escape(moat)}</text>
-  <rect x="732" y="{y + 14}" width="{bw}" height="10" rx="2" fill="{bar_col}"/>""")
+  <text x="48" y="{y + 23}" font-family="'Fraunces',Georgia,serif" font-size="12.5" font-weight="500" fill="{INK}">{html.escape(field)}</text>
+  <text x="196" y="{y + 23}" font-family="'Inter Tight',system-ui,sans-serif" font-size="11" fill="{MUTED}">{html.escape(comm)}</text>
+  <text x="426" y="{y + 23}" font-family="'Inter Tight',system-ui,sans-serif" font-size="11" font-weight="600" fill="{INK}">{html.escape(moat)}</text>
+  <rect x="754" y="{y + 14}" width="{bw}" height="10" rx="2" fill="{bar_col}"/>""")
 
     return f"""<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 920 420" width="100%" height="auto" role="img" aria-label="2026 to 2031 Field Trends and Value Shift">
   <rect x="0" y="0" width="920" height="420" fill="{PAPER}"/>
@@ -129,9 +129,9 @@ def svg_field_horizon() -> str:
   <text x="34" y="68" font-family="'Fraunces',Georgia,serif" font-size="21" font-weight="500" fill="{INK}">What Drops Toward Zero Margin vs. What Compounds Through 2031</text>
   <line x1="34" y1="80" x2="886" y2="80" stroke="{RULE}" stroke-width="1"/>
   <text x="48" y="98" font-family="'JetBrains Mono',monospace" font-size="9.5" fill="{MUTED}">FIELD</text>
-  <text x="218" y="98" font-family="'JetBrains Mono',monospace" font-size="9.5" fill="{MUTED}">DROPS TOWARD ZERO</text>
-  <text x="462" y="98" font-family="'JetBrains Mono',monospace" font-size="9.5" fill="{RUST}">COMPOUNDS VALUE (2026–2031)</text>
-  <text x="732" y="98" font-family="'JetBrains Mono',monospace" font-size="9.5" fill="{MUTED}">DURABILITY</text>
+  <text x="196" y="98" font-family="'JetBrains Mono',monospace" font-size="9.5" fill="{MUTED}">DROPS TOWARD ZERO</text>
+  <text x="426" y="98" font-family="'JetBrains Mono',monospace" font-size="9.5" fill="{RUST}">COMPOUNDS VALUE (2026–2031)</text>
+  <text x="754" y="98" font-family="'JetBrains Mono',monospace" font-size="9.5" fill="{MUTED}">DURABILITY</text>
   {"".join(row_svg)}
 </svg>
 """
