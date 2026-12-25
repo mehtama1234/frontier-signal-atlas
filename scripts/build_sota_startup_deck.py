@@ -1,16 +1,12 @@
 #!/usr/bin/env python3
-"""Build DECK-07 (18-Slide SOTA, Startup Landscape, Patents & White Spaces Master Deck)
-and site/startup-landscape.html (Interactive 11-Area Executive Explorer).
+"""Build DECK-07 (18-Slide Plain-Language Research, Startup, Patent & White-Space Master Deck)
+and site/startup-landscape.html (Interactive 11-Area Visual Explorer).
 
-Exports:
-  - decks/deck-07-sota-startup-patent-whitespace.{json,md}
-  - site/decks/deck-07-sota-startup-patent-whitespace.html   (16:9 Interactive Presenter)
-  - site/pdf/decks/deck-07-sota-startup-patent-whitespace.pdf (18-page 16:9 Vector PDF)
-  - site/pptx/decks/deck-07-sota-startup-patent-whitespace.pptx (Editable PowerPoint)
-  - site/startup-landscape.html                             (Interactive 11-Area Explorer)
-
-All data is read from verified data/startup-patent-landscape.json.
-Zero cliches, zero circular why-words, claims_allowed=false.
+Strict Design & Editorial Standard:
+  - Coffee, Cream & Espresso colors ONLY, with occasional Rust (#9e4222).
+  - Zero cliches, zero jargon, zero unexplained acronyms, ZERO analogies.
+  - Visual-first slides pairing handcrafted 2.5D diagrams, scorecards, icons, and graphs.
+  - Review gate: review_status="draft_awaiting_meaning_review", claims_allowed=false.
 """
 from __future__ import annotations
 
@@ -22,12 +18,13 @@ from typing import Any
 
 from executive_charts import (
     svg_adoption_scurve,
+    svg_area_infographic,
     svg_domain_icon,
     svg_patent_heatmap,
     svg_value_chain_flow,
+    svg_wall_breakdown_bars,
     svg_whitespace_quadrant,
 )
-from iso25d_illustrations import render_pillar_25d
 
 ROOT = Path(__file__).resolve().parents[1]
 DATA_PATH = ROOT / "data" / "startup-patent-landscape.json"
@@ -49,144 +46,142 @@ def build_deck_07(landscape: dict[str, Any]) -> dict[str, Any]:
         {
             "number": 1,
             "kicker": "Master Executive & Conference Deck · DECK-07 · 18 Slides",
-            "title": "Where Frontier Tech Is Headed (2026–2031): SOTA, Startups, Patents & White Spaces",
-            "subtitle": "An Evidence-Pinned Map Across 8 Core AI Fields + 3 Physical Verticals (Energy, Sensing & Nature)",
+            "title": "Where Modern Technology Is Headed (2026–2031): What Works, Startups, Patents & Open Gaps",
+            "subtitle": "A Plain-English Visual Map of 8 Core AI Areas + 3 Physical Areas (Energy, Sensing & Nature)",
             "bullets": [
-                "Separates what actually works today (SOTA) from where real systems still break",
-                "Maps verified 2025–2026 startups, incumbents, and each company's unique value proposition",
-                "Audits patent density vs. open defensible IP white space across all 11 frontier areas",
-                "Zero clichés, zero assumed jargon, and honest draft_awaiting_meaning_review gate",
+                "Written in simple everyday words anyone without a technical background can read",
+                "Shows what works today, what still breaks, and why real companies get paid to fix it",
+                "Maps crowded patent zones against wide-open patent room across all 11 areas",
+                "Honest gate: all drafts stay at claims_allowed = false until human review",
             ],
-            "visual_kind": "quadrant",
+            "visual_kind": "wall_bars",
             "visual_key": "all",
             "timing_min": 2.0,
-            "speaker_notes": "Frame the deck for conference, investor, and executive audiences: this is a unified field map connecting research reality, real startups, patent moats, and open commercial white spaces.",
+            "speaker_notes": "Open clearly: every hard problem across these 11 areas bottoms out in six real-world limits. No buzzwords, no analogies, just direct cause and effect.",
         },
         {
             "number": 2,
-            "kicker": "Market Structure · 11 Frontier Areas",
-            "title": "Where Startups Are Crowded vs. Where High-Value White Spaces Sit",
-            "subtitle": "Raw coding wrappers and general chip clones are crowded; verification, security, energy & sensing have massive open room.",
+            "kicker": "Market Map · 11 Frontier Areas",
+            "title": "Where Companies Are Crowded vs. Where Open Business Gaps Sit",
+            "subtitle": "Code-writing helpers and chip rentals are crowded; tool locks, power control, touch sensing, and market brakes are wide open.",
             "bullets": [
-                "Prime White Space (Low Crowding, High Value): Agent Security, Multi-Agent Risk, Energy/Grid Control, Physical Sensing",
-                "High-Value Battleground: World Models & Robotics, Bio/Virtual Cells, Verifiable Reasoning",
-                "Crowded Red Ocean: Generic coding assistants and undifferentiated GPU rental clouds",
-                "Rule: Enter through an unsolved physical, verification, or safety wall rather than a feature race",
+                "Top Open Gaps (Low Crowding, High Value): Tool Safety Locks, Automated Market Brakes, Energy & Grid Control, Physical Sensing",
+                "High-Value Battlegrounds: 3D Maps & Robots, Bio & Science Labs, Checked Thinking",
+                "Crowded Markets: General coding helpers and plain chip rental clouds",
+                "Simple rule: enter where a hard physical, safety, or checking limit is still unsolved",
             ],
             "visual_kind": "quadrant",
             "visual_key": "all",
             "timing_min": 2.5,
-            "speaker_notes": "Walk the audience through the 2x2 quadrant: top-left is the highest risk-adjusted startup and enterprise investment zone.",
+            "speaker_notes": "Point to the rust-tinted top-left corner: that is where low crowding and high business need meet.",
         },
         {
             "number": 3,
             "kicker": "Timing & Horizon · 2026–2031",
-            "title": "Where Each Frontier Area Sits on the 2026–2031 Commercial S-Curve",
-            "subtitle": "Software verification and memory-first serving scale now; physical robotics, sensing & wet labs hit full stride in 2028–2031.",
+            "title": "When Each Area Moves From Early Lab Tests to Everyday Business Use",
+            "subtitle": "Code checking, faster chip memory, and tool locks scale right now; robots, touch skin, and automated labs surge in 2028–2031.",
             "bullets": [
-                "Standardizing Now (2026–2027): Checked Code Factories, Memory-First Serving, Agent Firewalls, Verifiable Reasoning",
-                "Rapid Inflection (2028–2029): 800 VDC AI Power & Grid Control, Earth Digital Twins, Causal & Majority-Vote State",
-                "High-Conviction Horizon (2029–2031): Contact-Safe Robotics, Tactile/Photonic Sensing, Closed-Loop Wet Labs, Agent Clearinghouses",
-                "Each area moves up the curve only when its binding physical, memory, or verification wall is solved",
+                "Urgent Now (2026–2027): Checked Code, Chip Memory & Speed, Tool Safety Locks, Checked Thinking",
+                "Growing Fast (2028–2029): High-Voltage Power & Grid Control, Earth Weather Alerts, Cause Proof & Logs",
+                "Next Physical Wave (2029–2031): Contact-Safe Robots, Touch & Radar Sensing, Automated Science Labs, Market Brakes",
+                "Each area moves forward only when its real physical, speed, or checking limit is solved",
             ],
             "visual_kind": "scurve",
             "visual_key": "all",
             "timing_min": 2.5,
-            "speaker_notes": "Timing matters as much as technology: invest in 2027 wedges for immediate revenue while building IP in 2029–2031 physical verticals.",
+            "speaker_notes": "Use the rust dots for immediate 2026–2027 revenue wedges and espresso dots for 2028–2031 physical-world investments.",
         },
         {
             "number": 4,
-            "kicker": "Economics & Moats · Margin Migration",
-            "title": "Margin Compresses at Base Models & Compounds at Verified Operating Layers",
-            "subtitle": "Base models are racing toward commodity pricing; durable enterprise margin accrues to control, safety, and physical data loops.",
+            "kicker": "Business Economics · 2026–2031",
+            "title": "Prices Fall on Base Programs While Lasting Profit Moves to Checked Layers",
+            "subtitle": "Base language programs face rapid price drops; durable profit builds up in checking, safety, power, and real-world sensor layers.",
             "bullets": [
-                "Compressing Layers: Thin chat wrappers (high churn), unverified base models (price wars), raw GPU rental (capex-heavy)",
-                "Compounding Layer 1: Exact pass-fail verification and tool-permission airlocks with high switching costs",
-                "Compounding Layer 2: Memory-first serving routers and 800 VDC power orchestration delivering Quarter-1 ROI",
-                "Compounding Layer 3: Physical safety shields, tactile sensor data, and closed-loop wet labs backed by patents",
+                "Shrinking-Margin Layers: Thin chat wrappers, unchecked base programs, and plain chip rentals",
+                "Lasting Layer 1: Exact pass-fail checks and tool permission locks that prevent costly errors",
+                "Lasting Layer 2: Memory-first routing and 800-volt power control cutting bills 3x to 4x immediately",
+                "Lasting Layer 3: Physical robot safety shields, touch sensors, and automated lab data loops",
             ],
             "visual_kind": "value_chain",
             "visual_key": "all",
             "timing_min": 2.5,
-            "speaker_notes": "Show investors and executives why owning the operating and verification layer survives every new base-model release.",
+            "speaker_notes": "Owning the right-hand side of this diagram protects a business even when base models get cheaper every six months.",
         },
         {
             "number": 5,
-            "kicker": "Patent & IP Strategy · USPTO · WIPO · PatSnap 2026",
-            "title": "Patent Density vs. Open Defensible IP White Space Across All 11 Areas",
-            "subtitle": "Silicon, inverters, and drug molecules are heavily patented; runtime verification, safety shields, and escrow control planes are open.",
+            "kicker": "Patent Protection Map · 2026 Filings",
+            "title": "Where Patents Are Already Crowded vs. Where New Patents Are Open",
+            "subtitle": "Hardware chips, grid inverters, and drug molecules are heavily patented; live safety checks, locks, and power software remain open.",
             "bullets": [
-                "High Incumbent Lock (70–86/100): Custom silicon (NVIDIA/Cerebras/Groq), Grid Inverters (GE/ABB/Siemens), Drug Molecules",
-                "Widest Open IP White Space (80–88/100): Multi-Agent Escrow & Brakes, Agent Capability Cages, Domain Verifier Ledgers",
-                "Physical-Software Bridge IP (74–79/100): Compute-coupled 800 VDC power control, self-calibrating tactile skin, contact shields",
-                "IP Legal Note: In AI science & bio, human-conception audit trails are essential to satisfy patent inventorship rules",
+                "Heavy Patent Lock (70–86/100): Custom chips, grid power inverters, drug molecules, and laser depth hardware",
+                "Widest Open Patent Room (80–88/100): Automated market brakes, tool permission vaults, exact industry checking logs",
+                "Physical-Software Bridge (74–79/100): Computing-linked 800-volt power control, tough touch skin, live robot force shields",
+                "Legal reality: In science and medicine, recording human decisions is required to win strong patents",
             ],
             "visual_kind": "patent_heatmap",
             "visual_key": "all",
             "timing_min": 2.5,
-            "speaker_notes": "Point out the exact asymmetry between red bars (incumbent patent lock) and teal bars (open IP white space).",
+            "speaker_notes": "Contrast the espresso bars (existing patent walls) against the rust bars (open room for new defensible filings).",
         },
     ]
 
-    # Slides 6..16: 1 deep executive slide per Frontier Area (11 areas)
     for idx, a in enumerate(areas, start=6):
         top_companies = ", ".join(s["company"] for s in a["startups_and_incumbents"][:3])
-        first_uvp = a["startups_and_incumbents"][0]
+        first_co = a["startups_and_incumbents"][0]
         slides.append({
             "number": idx,
-            "kicker": f"{a['code']} · {a['category']} · Horizon {a['horizon_year']} · Crowding {a['crowding_score']}/100 · White Space {a['white_space_value']}/100",
+            "kicker": f"{a['code']} · {a['category']} · Hard Limit: {a['wall_plain']}",
             "title": a["name"],
             "subtitle": a["sota_today"],
             "bullets": [
                 f"What still breaks: {a['what_breaks_today']}",
-                f"Key players & UVP: {top_companies} — e.g., {first_uvp['company']}: {first_uvp['uvp']}",
-                f"Patent & IP map: {a['patent_landscape']['open_ip_whitespace']}",
-                f"True white space: {a['white_spaces_and_gaps']}",
+                f"Real companies: {top_companies} — e.g., {first_co['company']}: {first_co['uvp']}",
+                f"Open patent room: {a['patent_landscape']['open_ip_whitespace']}",
+                f"Open business gap: {a['white_spaces_and_gaps']}",
             ],
-            "visual_kind": "pillar_25d",
+            "visual_kind": "area_infographic",
             "visual_key": a["id"],
             "area_id": a["id"],
             "timing_min": 2.0,
             "speaker_notes": (
-                f"Binding wall: {a['binding_wall']}. "
-                f"Key patent holders: {a['patent_landscape']['key_holders']} "
-                f"Heavily patented: {a['patent_landscape']['heavily_patented']}"
+                f"Hard limit: {a['wall_plain']}. Direct fix: {a['fix_step']} "
+                f"Patents held today: {a['patent_landscape']['key_holders']}"
             ),
         })
 
     slides.extend([
         {
             "number": 17,
-            "kicker": "Actionable 2027–2031 Playbook",
-            "title": "Top 5 High-Conviction White Spaces & Patentable Wedges",
-            "subtitle": "Where low crowding, urgent enterprise budgets, and open IP align right now.",
+            "kicker": "2027–2031 Action Summary",
+            "title": "Top 5 Open Business Gaps With Strong Patent Room",
+            "subtitle": "Where low crowding, urgent buyer budgets, and open patent space line up today.",
             "bullets": [
-                "1. Agent Capability Escrow & Instant Rollback (White Space 94 · IP Open 86): Unlocks autonomous enterprise actions",
-                "2. Compute-Coupled 800 VDC Power & Grid Control (White Space 95 · IP Open 74): Breaks 5-year utility connection bottlenecks",
-                "3. Contact-Safe Robot Shields & Durable Tactile Skin (White Space 92 · IP Open 78): Makes physical fleets insurable",
-                "4. Multi-Agent Clearinghouses & Cascade Brakes (White Space 89 · IP Open 88): Prevents synchronized market crashes",
-                "5. Failed-Run Wet-Lab Exchanges & Verifier Factories (White Space 90 · IP Open 82): Doubles real lab & regulated workflow hit rates",
+                "1. Tool Permission Vaults & Instant Undo (Gap 94 · Patent Room 86): Lets companies trust live automated actions",
+                "2. Computing-Linked 800-Volt Power Control (Gap 95 · Patent Room 74): Solves 5-year utility power waits",
+                "3. Live Robot Force Shields & Tough Touch Skin (Gap 92 · Patent Room 78): Makes factory robots safe to insure",
+                "4. Automated Market Deposits & Crash Brakes (Gap 89 · Patent Room 88): Stops synchronized bot price crashes",
+                "5. Failed-Lab Logs & Exact Rule Checkers (Gap 90 · Patent Room 82): Doubles real lab and compliance hit rates",
             ],
             "visual_kind": "quadrant",
             "visual_key": "all",
             "timing_min": 2.5,
-            "speaker_notes": "Use this slide as the decision summary for founders choosing a wedge, investors allocating capital, or enterprise leaders prioritizing build-vs-buy.",
+            "speaker_notes": "Close the strategy arc with these five concrete, non-crowded opportunities.",
         },
         {
             "number": 18,
-            "kicker": "Honest Scope, Disproof Tests & Q&A",
-            "title": "How to Verify Every Claim & Explore the Live Landscape Portal",
-            "subtitle": "Every startup, patent trend, and SOTA claim stays at claims_allowed = false until Human Meaning Review.",
+            "kicker": "Honest Scope & Next Steps",
+            "title": "How to Check Every Claim & Explore All 11 Areas",
+            "subtitle": "Every record stays at claims_allowed = false until a human verifies it in the Review Workbench.",
             "bullets": [
-                "Inspect the interactive 11-Area Startup & Patent Explorer at site/startup-landscape.html",
-                "Download all 17 Coffee & Cream PDFs and 8 editable PowerPoint (.pptx) decks offline",
-                "Run `python3 scripts/validate_all.py` to verify all 94 trends, 28 labs, and 7 prototypes on a laptop",
-                "Challenge any white-space thesis in the Meaning-Review Workbench with a concrete disproof test",
+                "Browse all 11 visual area cards and company tables at site/startup-landscape.html",
+                "Download this 18-slide deck as a crisp 16:9 PDF or editable PowerPoint file",
+                "Run `python3 scripts/validate_all.py` on any normal laptop to verify every source hash and test",
+                "Challenge any open gap or company claim directly inside the human Review Workbench",
             ],
             "visual_kind": "value_chain",
             "visual_key": "all",
             "timing_min": 2.0,
-            "speaker_notes": "Close with transparent provenance and invite live Q&A on specific verticals, patent filing strategies, or enterprise pilots.",
+            "speaker_notes": "Invite audience questions on any of the 11 areas, real companies, or patent opportunities.",
         },
     ])
 
@@ -196,9 +191,9 @@ def build_deck_07(landscape: dict[str, Any]) -> dict[str, Any]:
         "slug": "deck-07-sota-startup-patent-whitespace",
         "north_star_id": "atlas-os",
         "pillar_slug": "verifiable-reasoning-and-data-flywheels",
-        "title": "Research SOTA, Startup Landscape, Patents & White Spaces (2026–2031)",
-        "subtitle": "18-Slide Master Conference & Investor Deck · 11 Frontier Areas (AI + Energy, Sensing & Nature)",
-        "audience": "Conference Keynotes, Venture Investors, Founders, Patent/IP Teams & Enterprise Executives",
+        "title": "Where Modern Technology Is Headed (2026–2031): Startups, Patents & Open Gaps",
+        "subtitle": "18-Slide Plain-English Visual Deck · 11 Areas (8 Core AI + Energy, Sensing & Nature)",
+        "audience": "Conferences, Investors, Founders, Patent Teams & Company Leaders",
         "duration_min": 40,
         "slide_count": len(slides),
         "fundamental_limit": "information",
@@ -211,9 +206,11 @@ def build_deck_07(landscape: dict[str, Any]) -> dict[str, Any]:
     }
 
 
-def render_visual(slide: dict[str, Any], areas: list[dict[str, Any]]) -> str:
+def render_visual(slide: dict[str, Any], areas: list[dict[str, Any]], by_id: dict[str, dict[str, Any]]) -> str:
     kind = slide["visual_kind"]
     key = slide["visual_key"]
+    if kind == "wall_bars":
+        return svg_wall_breakdown_bars(areas)
     if kind == "quadrant":
         return svg_whitespace_quadrant(areas)
     if kind == "patent_heatmap":
@@ -222,7 +219,7 @@ def render_visual(slide: dict[str, Any], areas: list[dict[str, Any]]) -> str:
         return svg_adoption_scurve(areas)
     if kind == "value_chain":
         return svg_value_chain_flow()
-    return render_pillar_25d(key)
+    return svg_area_infographic(by_id[key])
 
 
 def render_deck_md(deck: dict[str, Any]) -> str:
@@ -249,11 +246,12 @@ def render_deck_md(deck: dict[str, Any]) -> str:
 
 
 def render_deck_html(deck: dict[str, Any], areas: list[dict[str, Any]]) -> str:
+    by_id = {a["id"]: a for a in areas}
     slides_html = []
     for s in deck["slides"]:
-        icon = svg_domain_icon(s["area_id"], 26) + " " if s.get("area_id") else ""
+        icon = svg_domain_icon(s["area_id"], 28) + " " if s.get("area_id") else ""
         bullets = "".join(f"<li>{esc(b)}</li>" for b in s["bullets"])
-        vis = render_visual(s, areas)
+        vis = render_visual(s, areas, by_id)
         slides_html.append(f"""<section class="slide" data-idx="{s['number'] - 1}">
   <div class="slide-head">
     <span class="kicker">{esc(s['kicker'])}</span>
@@ -266,7 +264,7 @@ def render_deck_html(deck: dict[str, Any], areas: list[dict[str, Any]]) -> str:
     <div class="visual-box">{vis}</div>
   </div>
   <div class="slide-foot">
-    <span>Frontier Signal Atlas · Research SOTA, Startup Landscape &amp; Patent Atlas (2026–2031)</span>
+    <span>Frontier Signal Atlas · Plain-English Visual Guide (Coffee, Cream &amp; Espresso Edition)</span>
     <span>Review Gate: draft_awaiting_meaning_review (claims_allowed = false)</span>
   </div>
   <aside class="notes"><strong>Speaker Notes (~{s['timing_min']} min):</strong> {esc(s['speaker_notes'])}</aside>
@@ -279,26 +277,26 @@ def render_deck_html(deck: dict[str, Any], areas: list[dict[str, Any]]) -> str:
   <meta name="viewport" content="width=device-width, initial-scale=1" />
   <title>{esc(deck['code'])} · {esc(deck['title'])}</title>
   <style>
-    :root {{ --cream:#faf6f0; --paper:#fffdf9; --sand:#efe7dc; --ink:#2c221e; --muted:#66584f; --accent:#a64b2a; --teal:#1f5f5b; --border:#d5c7b4; }}
+    :root {{ --cream:#faf6f0; --paper:#fffdf9; --latte:#efe7dc; --espresso:#261b15; --roast:#69574a; --rust:#9e4222; --border:#d2c2ae; }}
     * {{ box-sizing:border-box; }}
-    body {{ margin:0; background:#ece3d5; color:var(--ink); font-family:Georgia,"Times New Roman",serif; }}
-    .toolbar {{ position:sticky; top:0; z-index:20; background:#2c221e; color:#faf6f0; padding:0.55rem 1.2rem; display:flex; flex-wrap:wrap; align-items:center; justify-content:space-between; gap:0.6rem; font-family:-apple-system,BlinkMacSystemFont,Segoe UI,sans-serif; font-size:0.82rem; }}
-    .toolbar a {{ color:#e8c7aa; text-decoration:none; font-weight:600; }}
-    .toolbar button, .toolbar .dl-btn {{ background:#3f312b; color:#faf6f0; border:1px solid rgba(250,246,240,0.28); padding:0.3rem 0.65rem; border-radius:6px; cursor:pointer; font-size:0.78rem; text-decoration:none; }}
-    .toolbar .dl-btn.primary {{ background:#a64b2a; border-color:#d6987a; font-weight:700; color:#fffdf9; }}
-    .stage {{ max-width:1220px; margin:1.2rem auto; padding:0 1rem 2rem; }}
-    .slide {{ display:none; background:var(--paper); border:1px solid var(--border); border-radius:12px; padding:1.55rem 1.9rem 1.25rem; box-shadow:0 12px 32px rgba(44,34,30,0.10); }}
+    body {{ margin:0; background:#ebe1d3; color:var(--espresso); font-family:Georgia,"Times New Roman",serif; }}
+    .toolbar {{ position:sticky; top:0; z-index:20; background:var(--espresso); color:var(--cream); padding:0.55rem 1.2rem; display:flex; flex-wrap:wrap; align-items:center; justify-content:space-between; gap:0.6rem; font-family:-apple-system,BlinkMacSystemFont,Segoe UI,sans-serif; font-size:0.82rem; }}
+    .toolbar a {{ color:#e4d3be; text-decoration:none; font-weight:600; }}
+    .toolbar button, .toolbar .dl-btn {{ background:#3d2c22; color:var(--cream); border:1px solid rgba(250,246,240,0.26); padding:0.3rem 0.65rem; border-radius:6px; cursor:pointer; font-size:0.78rem; text-decoration:none; }}
+    .toolbar .dl-btn.primary {{ background:var(--rust); border-color:#c97c5e; font-weight:700; color:var(--paper); }}
+    .stage {{ max-width:1240px; margin:1.2rem auto; padding:0 1rem 2rem; }}
+    .slide {{ display:none; background:var(--paper); border:1px solid var(--border); border-radius:12px; padding:1.5rem 1.85rem 1.2rem; box-shadow:0 12px 32px rgba(38,27,21,0.10); }}
     .slide.active {{ display:block; }}
-    .slide-head {{ display:flex; justify-content:space-between; align-items:center; gap:0.8rem; font-family:-apple-system,BlinkMacSystemFont,Segoe UI,sans-serif; font-size:0.73rem; letter-spacing:0.06em; text-transform:uppercase; color:var(--accent); font-weight:700; }}
-    .slide-head .meta {{ color:var(--muted); font-family:ui-monospace,monospace; }}
-    h2 {{ margin:0.35rem 0 0.25rem; font-size:1.65rem; line-height:1.18; color:var(--ink); display:flex; align-items:center; gap:0.45rem; }}
-    .sub {{ margin:0 0 1rem; color:var(--muted); font-size:0.98rem; line-height:1.4; font-family:-apple-system,BlinkMacSystemFont,Segoe UI,sans-serif; }}
-    .slide-body {{ display:grid; grid-template-columns:1fr 1.15fr; gap:1.3rem; align-items:center; }}
-    .bullets {{ margin:0; padding-left:1.15rem; font-family:-apple-system,BlinkMacSystemFont,Segoe UI,sans-serif; font-size:0.93rem; line-height:1.48; }}
-    .bullets li {{ margin:0.5rem 0; }}
+    .slide-head {{ display:flex; justify-content:space-between; align-items:center; gap:0.8rem; font-family:-apple-system,BlinkMacSystemFont,Segoe UI,sans-serif; font-size:0.72rem; letter-spacing:0.06em; text-transform:uppercase; color:var(--rust); font-weight:700; }}
+    .slide-head .meta {{ color:var(--roast); font-family:ui-monospace,monospace; }}
+    h2 {{ margin:0.35rem 0 0.25rem; font-size:1.58rem; line-height:1.18; color:var(--espresso); display:flex; align-items:center; gap:0.45rem; }}
+    .sub {{ margin:0 0 0.95rem; color:var(--roast); font-size:0.96rem; line-height:1.4; font-family:-apple-system,BlinkMacSystemFont,Segoe UI,sans-serif; }}
+    .slide-body {{ display:grid; grid-template-columns:0.92fr 1.25fr; gap:1.25rem; align-items:center; }}
+    .bullets {{ margin:0; padding-left:1.15rem; font-family:-apple-system,BlinkMacSystemFont,Segoe UI,sans-serif; font-size:0.91rem; line-height:1.48; }}
+    .bullets li {{ margin:0.48rem 0; }}
     .visual-box {{ width:100%; }}
-    .slide-foot {{ margin-top:1rem; padding-top:0.55rem; border-top:1px solid var(--border); display:flex; justify-content:space-between; font-family:ui-monospace,monospace; font-size:0.72rem; color:var(--muted); }}
-    .notes {{ margin-top:0.85rem; padding:0.7rem 0.9rem; background:var(--sand); border-left:3px solid var(--accent); border-radius:6px; font-family:-apple-system,BlinkMacSystemFont,Segoe UI,sans-serif; font-size:0.83rem; line-height:1.45; }}
+    .slide-foot {{ margin-top:0.95rem; padding-top:0.5rem; border-top:1px solid var(--border); display:flex; justify-content:space-between; font-family:ui-monospace,monospace; font-size:0.72rem; color:var(--roast); }}
+    .notes {{ margin-top:0.8rem; padding:0.7rem 0.9rem; background:var(--latte); border-left:3px solid var(--rust); border-radius:6px; font-family:-apple-system,BlinkMacSystemFont,Segoe UI,sans-serif; font-size:0.83rem; line-height:1.45; }}
     body.hide-notes .notes {{ display:none; }}
     body.grid-mode .stage {{ display:grid; grid-template-columns:repeat(auto-fit,minmax(460px,1fr)); gap:1rem; max-width:1400px; }}
     body.grid-mode .slide {{ display:block; padding:1rem; }}
@@ -307,7 +305,7 @@ def render_deck_html(deck: dict[str, Any], areas: list[dict[str, Any]]) -> str:
       body {{ background:var(--paper); }}
       .toolbar, .notes {{ display:none !important; }}
       .stage {{ max-width:none; margin:0; padding:0; }}
-      .slide {{ display:flex !important; flex-direction:column; justify-content:space-between; width:13.333in; height:7.5in; overflow:hidden; page-break-after:always; break-after:page; border:none; border-radius:0; box-shadow:none; padding:0.42in 0.55in 0.36in; }}
+      .slide {{ display:flex !important; flex-direction:column; justify-content:space-between; width:13.333in; height:7.5in; overflow:hidden; page-break-after:always; break-after:page; border:none; border-radius:0; box-shadow:none; padding:0.40in 0.52in 0.34in; }}
       .slide:last-child {{ page-break-after:auto; }}
     }}
   </style>
@@ -370,31 +368,31 @@ def render_landscape_explorer_html(landscape: dict[str, Any]) -> str:
     <div style="display:flex;align-items:center;gap:0.55rem;">
       {icon}
       <div>
-        <div class="eyebrow">{esc(a['code'])} · {esc(a['category'])} · Horizon {a['horizon_year']}</div>
+        <div class="eyebrow">{esc(a['code'])} · {esc(a['category'])} · Hard Limit: {esc(a['wall_plain'])}</div>
         <h3 style="margin:0;">{esc(a['name'])}</h3>
       </div>
     </div>
     <div style="display:flex;gap:0.4rem;flex-wrap:wrap;font-family:ui-monospace,monospace;font-size:0.74rem;">
       <span class="chip">Crowding {a['crowding_score']}</span>
-      <span class="chip teal">White Space {a['white_space_value']}</span>
-      <span class="chip rust">Open IP {a['ip_whitespace_score']}</span>
+      <span class="chip rust">Open Gap {a['white_space_value']}</span>
+      <span class="chip espresso">Patent Room {a['ip_whitespace_score']}</span>
     </div>
   </div>
-  <div class="two-col" style="margin-top:0.85rem;">
+  <div class="two-col" style="margin-top:0.9rem;">
     <div>
-      <p style="margin:0 0 0.5rem;"><strong>SOTA Today:</strong> {esc(a['sota_today'])}</p>
+      <p style="margin:0 0 0.5rem;"><strong>What Works Today:</strong> {esc(a['sota_today'])}</p>
       <p style="margin:0 0 0.5rem;"><strong>What Still Breaks:</strong> {esc(a['what_breaks_today'])}</p>
-      <p style="margin:0 0 0.65rem;padding:0.55rem 0.7rem;background:#efe7dc;border-left:3px solid #1f5f5b;border-radius:4px;"><strong>True White Space:</strong> {esc(a['white_spaces_and_gaps'])}</p>
-      <div style="font-size:0.85rem;">
-        <p style="margin:0 0 0.35rem;"><strong>Key Patent Holders:</strong> {esc(pl['key_holders'])}</p>
-        <p style="margin:0;"><strong>Open IP Wedge:</strong> {esc(pl['open_ip_whitespace'])}</p>
+      <p style="margin:0 0 0.65rem;padding:0.6rem 0.75rem;background:#efe7dc;border-left:3px solid #9e4222;border-radius:4px;"><strong>Open Business Gap:</strong> {esc(a['white_spaces_and_gaps'])}</p>
+      <div style="font-size:0.86rem;">
+        <p style="margin:0 0 0.35rem;"><strong>Who Holds Patents:</strong> {esc(pl['key_holders'])}</p>
+        <p style="margin:0;"><strong>Open Patent Room:</strong> {esc(pl['open_ip_whitespace'])}</p>
       </div>
     </div>
-    <div>{render_pillar_25d(a['id'])}</div>
+    <div>{svg_area_infographic(a)}</div>
   </div>
-  <div class="table-wrap" style="margin-top:0.85rem;">
+  <div class="table-wrap" style="margin-top:0.9rem;">
     <table>
-      <thead><tr><th>Company</th><th>Problem Solved</th><th>Unique Value Proposition</th><th>Stage</th></tr></thead>
+      <thead><tr><th>Company</th><th>Problem Solved</th><th>Why Buyers Pay</th><th>Stage</th></tr></thead>
       <tbody>{rows}</tbody>
     </table>
   </div>
@@ -405,37 +403,37 @@ def render_landscape_explorer_html(landscape: dict[str, Any]) -> str:
 <head>
   <meta charset="utf-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1" />
-  <title>Frontier Signal Atlas · 11-Area Research SOTA, Startup Landscape &amp; Patent Explorer</title>
+  <title>Frontier Signal Atlas · 11-Area Plain-English Research, Startup &amp; Patent Explorer</title>
   <style>
-    :root {{ --cream:#faf6f0; --paper:#fffdf9; --sand:#efe7dc; --ink:#2c221e; --muted:#66584f; --accent:#a64b2a; --teal:#1f5f5b; --border:#d5c7b4; }}
+    :root {{ --cream:#faf6f0; --paper:#fffdf9; --latte:#efe7dc; --espresso:#261b15; --roast:#69574a; --rust:#9e4222; --rust-soft:#f4e5de; --border:#d2c2ae; }}
     * {{ box-sizing:border-box; }}
-    body {{ margin:0; background:var(--cream); color:var(--ink); font-family:Georgia,"Times New Roman",serif; line-height:1.55; }}
-    .nav {{ background:#2c221e; color:#faf6f0; padding:0.7rem 1.5rem; display:flex; flex-wrap:wrap; align-items:center; justify-content:space-between; gap:0.8rem; font-family:-apple-system,BlinkMacSystemFont,Segoe UI,sans-serif; font-size:0.84rem; }}
-    .nav a {{ color:#e8c7aa; text-decoration:none; font-weight:600; margin-right:0.9rem; }}
-    .hero {{ background:#2c221e; color:#faf6f0; padding:2rem 1.5rem 2.2rem; border-bottom:4px solid var(--accent); }}
-    .wrap {{ max-width:1180px; margin:0 auto; padding:1.6rem 1.2rem 4rem; }}
+    body {{ margin:0; background:var(--cream); color:var(--espresso); font-family:Georgia,"Times New Roman",serif; line-height:1.55; }}
+    .nav {{ background:var(--espresso); color:var(--cream); padding:0.7rem 1.5rem; display:flex; flex-wrap:wrap; align-items:center; justify-content:space-between; gap:0.8rem; font-family:-apple-system,BlinkMacSystemFont,Segoe UI,sans-serif; font-size:0.84rem; }}
+    .nav a {{ color:#e4d3be; text-decoration:none; font-weight:600; margin-right:0.9rem; }}
+    .hero {{ background:var(--espresso); color:var(--cream); padding:2rem 1.5rem 2.2rem; border-bottom:4px solid var(--rust); }}
+    .wrap {{ max-width:1200px; margin:0 auto; padding:1.6rem 1.2rem 4rem; }}
     .hero .wrap {{ padding:0 1.2rem; }}
-    .eyebrow {{ font-family:-apple-system,BlinkMacSystemFont,Segoe UI,sans-serif; font-size:0.73rem; letter-spacing:0.08em; text-transform:uppercase; font-weight:700; color:var(--accent); }}
-    .hero .eyebrow {{ color:#e8c7aa; }}
+    .eyebrow {{ font-family:-apple-system,BlinkMacSystemFont,Segoe UI,sans-serif; font-size:0.73rem; letter-spacing:0.08em; text-transform:uppercase; font-weight:700; color:var(--rust); }}
+    .hero .eyebrow {{ color:#e4d3be; }}
     h1 {{ margin:0.35rem 0 0.55rem; font-size:clamp(1.7rem,3vw,2.4rem); line-height:1.15; }}
     .lede {{ max-width:780px; color:#e6ddd1; font-family:-apple-system,BlinkMacSystemFont,Segoe UI,sans-serif; font-size:0.98rem; }}
     .cta-row {{ display:flex; flex-wrap:wrap; gap:0.6rem; margin-top:1.1rem; font-family:-apple-system,BlinkMacSystemFont,Segoe UI,sans-serif; }}
-    .btn {{ display:inline-block; padding:0.48rem 0.95rem; border-radius:999px; font-size:0.84rem; font-weight:700; text-decoration:none; border:1px solid rgba(250,246,240,0.35); color:#faf6f0; }}
-    .btn.primary {{ background:#a64b2a; border-color:#d6987a; color:#fffdf9; }}
-    .charts-grid {{ display:grid; grid-template-columns:repeat(auto-fit,minmax(460px,1fr)); gap:1.1rem; margin-bottom:1.6rem; }}
+    .btn {{ display:inline-block; padding:0.48rem 0.95rem; border-radius:999px; font-size:0.84rem; font-weight:700; text-decoration:none; border:1px solid rgba(250,246,240,0.35); color:var(--cream); }}
+    .btn.primary {{ background:var(--rust); border-color:#c97c5e; color:var(--paper); }}
+    .charts-grid {{ display:grid; grid-template-columns:repeat(auto-fit,minmax(460px,1fr)); gap:1.15rem; margin-bottom:1.6rem; }}
     .filters {{ display:flex; flex-wrap:wrap; gap:0.5rem; margin:1.2rem 0; font-family:-apple-system,BlinkMacSystemFont,Segoe UI,sans-serif; }}
-    .pill {{ background:var(--paper); border:1px solid var(--border); color:var(--ink); padding:0.38rem 0.85rem; border-radius:999px; cursor:pointer; font-size:0.82rem; font-weight:600; }}
-    .pill.active {{ background:#2c221e; color:#faf6f0; border-color:#2c221e; }}
-    .card {{ background:var(--paper); border:1px solid var(--border); border-radius:10px; padding:1.25rem 1.35rem; margin-bottom:1.2rem; font-family:-apple-system,BlinkMacSystemFont,Segoe UI,sans-serif; }}
-    .two-col {{ display:grid; grid-template-columns:1.15fr 1fr; gap:1.1rem; align-items:center; }}
+    .pill {{ background:var(--paper); border:1px solid var(--border); color:var(--espresso); padding:0.38rem 0.85rem; border-radius:999px; cursor:pointer; font-size:0.82rem; font-weight:600; }}
+    .pill.active {{ background:var(--espresso); color:var(--cream); border-color:var(--espresso); }}
+    .card {{ background:var(--paper); border:1px solid var(--border); border-radius:10px; padding:1.25rem 1.35rem; margin-bottom:1.25rem; font-family:-apple-system,BlinkMacSystemFont,Segoe UI,sans-serif; }}
+    .two-col {{ display:grid; grid-template-columns:0.95fr 1.2fr; gap:1.2rem; align-items:center; }}
     @media (max-width: 860px) {{ .two-col, .charts-grid {{ grid-template-columns:1fr; }} }}
-    .chip {{ background:var(--sand); padding:0.2rem 0.55rem; border-radius:4px; font-weight:700; }}
-    .chip.teal {{ background:#e0f0ee; color:var(--teal); }}
-    .chip.rust {{ background:#f6e4dc; color:var(--accent); }}
+    .chip {{ background:var(--latte); color:var(--espresso); padding:0.2rem 0.55rem; border-radius:4px; font-weight:700; }}
+    .chip.rust {{ background:var(--rust-soft); color:var(--rust); }}
+    .chip.espresso {{ background:var(--espresso); color:var(--cream); }}
     .table-wrap {{ overflow-x:auto; }}
     table {{ width:100%; border-collapse:collapse; font-size:0.84rem; }}
     th, td {{ border-bottom:1px solid var(--border); padding:0.55rem 0.65rem; text-align:left; vertical-align:top; }}
-    th {{ background:var(--sand); font-size:0.74rem; text-transform:uppercase; letter-spacing:0.05em; }}
+    th {{ background:var(--latte); font-size:0.74rem; text-transform:uppercase; letter-spacing:0.05em; color:var(--espresso); }}
   </style>
 </head>
 <body>
@@ -451,9 +449,9 @@ def render_landscape_explorer_html(landscape: dict[str, Any]) -> str:
   </nav>
   <header class="hero">
     <div class="wrap">
-      <div class="eyebrow">11 Frontier Areas · 8 Core AI Fields + Energy, Physical Sensing &amp; Nature/Climate</div>
-      <h1>Research SOTA, Startup Landscape, Patents &amp; White-Space Explorer</h1>
-      <p class="lede">Compare what actually works today, real 2025–2026 startups and incumbents with their unique value propositions, patent density vs. open IP white space, and where durable commercial value sits from 2026 to 2031—written in plain everyday words.</p>
+      <div class="eyebrow">11 Frontier Areas · Everyday Words · Zero Jargon · Zero Analogies</div>
+      <h1>Where Modern Technology Is Headed: Startups, Patents &amp; Open Gaps</h1>
+      <p class="lede">See what works today, which real companies are solving each problem, where patents are already crowded versus wide open, and where lasting business gaps sit from 2026 to 2031—using clear visual diagrams in Coffee, Cream &amp; Espresso.</p>
       <div class="cta-row">
         <a class="btn primary" href="decks/deck-07-sota-startup-patent-whitespace.html">Present DECK-07 (18 Slides)</a>
         <a class="btn" href="pdf/decks/deck-07-sota-startup-patent-whitespace.pdf" target="_blank" rel="noopener">Download 16:9 Vector PDF</a>
@@ -468,10 +466,11 @@ def render_landscape_explorer_html(landscape: dict[str, Any]) -> str:
       <div>{svg_adoption_scurve(areas)}</div>
       <div>{svg_value_chain_flow()}</div>
     </section>
+    <section style="margin-bottom:1.5rem;">{svg_wall_breakdown_bars(areas)}</section>
 
     <div class="filters" id="cat-filters">
-      <button class="pill active" data-cat="all">All 11 Frontier Areas</button>
-      <button class="pill" data-cat="Physical Vertical">Physical Verticals (Energy · Sensing · Nature)</button>
+      <button class="pill active" data-cat="all">All 11 Areas</button>
+      <button class="pill" data-cat="Physical Vertical">Physical Areas (Energy · Sensing · Nature)</button>
       <button class="pill" data-cat="Core AI">Core AI</button>
       <button class="pill" data-cat="Infrastructure">Infrastructure</button>
       <button class="pill" data-cat="Physical AI">Physical AI</button>
@@ -535,9 +534,9 @@ def export_deck_07_pptx(deck: dict[str, Any], pptx_path: Path) -> None:
     blank = prs.slide_layouts[6]
 
     CREAM = RGBColor(0xFA, 0xF6, 0xF0)
-    ESPRESSO = RGBColor(0x2C, 0x22, 0x1E)
-    TERRACOTTA = RGBColor(0xA6, 0x4B, 0x2A)
-    MUTED = RGBColor(0x66, 0x58, 0x4F)
+    ESPRESSO = RGBColor(0x26, 0x1B, 0x15)
+    RUST = RGBColor(0x9E, 0x42, 0x22)
+    ROAST = RGBColor(0x69, 0x57, 0x4A)
 
     for s in deck["slides"]:
         slide = prs.slides.add_slide(blank)
@@ -546,33 +545,29 @@ def export_deck_07_pptx(deck: dict[str, Any], pptx_path: Path) -> None:
         fill.solid()
         fill.fore_color.rgb = CREAM
 
-        # Kicker
         tb = slide.shapes.add_textbox(Inches(0.6), Inches(0.38), Inches(12.1), Inches(0.35))
         p = tb.text_frame.paragraphs[0]
         p.text = f"{s['kicker'].upper()}   |   {deck['code']} SLIDE {s['number']}/{deck['slide_count']}"
         p.font.size = Pt(10)
         p.font.bold = True
-        p.font.color.rgb = TERRACOTTA
+        p.font.color.rgb = RUST
 
-        # Title
         tb_t = slide.shapes.add_textbox(Inches(0.6), Inches(0.75), Inches(12.1), Inches(0.9))
         tb_t.text_frame.word_wrap = True
         pt = tb_t.text_frame.paragraphs[0]
         pt.text = s["title"]
         pt.font.name = "Georgia"
-        pt.font.size = Pt(26)
+        pt.font.size = Pt(25)
         pt.font.bold = True
         pt.font.color.rgb = ESPRESSO
 
-        # Subtitle
         tb_s = slide.shapes.add_textbox(Inches(0.6), Inches(1.65), Inches(12.1), Inches(0.6))
         tb_s.text_frame.word_wrap = True
         ps = tb_s.text_frame.paragraphs[0]
         ps.text = s["subtitle"]
         ps.font.size = Pt(14)
-        ps.font.color.rgb = MUTED
+        ps.font.color.rgb = ROAST
 
-        # Bullets
         tb_b = slide.shapes.add_textbox(Inches(0.6), Inches(2.35), Inches(12.1), Inches(4.3))
         tb_b.text_frame.word_wrap = True
         for i, b in enumerate(s["bullets"]):
@@ -582,12 +577,11 @@ def export_deck_07_pptx(deck: dict[str, Any], pptx_path: Path) -> None:
             pb.font.color.rgb = ESPRESSO
             pb.space_after = Pt(10)
 
-        # Footer
         tb_f = slide.shapes.add_textbox(Inches(0.6), Inches(6.95), Inches(12.1), Inches(0.35))
         pf = tb_f.text_frame.paragraphs[0]
-        pf.text = "Frontier Signal Atlas · Research SOTA, Startup Landscape & Patent Atlas (2026–2031) · claims_allowed = false"
+        pf.text = "Frontier Signal Atlas · Plain-English Visual Guide (Coffee, Cream & Espresso Edition) · claims_allowed = false"
         pf.font.size = Pt(9)
-        pf.font.color.rgb = MUTED
+        pf.font.color.rgb = ROAST
 
         slide.notes_slide.notes_text_frame.text = s["speaker_notes"]
 
