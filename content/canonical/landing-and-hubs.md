@@ -11,18 +11,18 @@ claims_allowed: false
 
 ## Home Hero
 <!-- slot:home_hero -->
-- **Eyebrow:** First-Principles Research Atlas
-- **Headline:** Where Modern AI Works — And Where Six Hard Limits Stop It
-- **Subtitle:** A direct guide to chips, software factories, robots, markets, and scientific discovery. Every breakdown is traced through five why-questions down to a physical or logical limit — written in everyday words with zero technical background required.
+- **Eyebrow:** Plain-Language Technology Analysis
+- **Headline:** Why Impressive AI Demos Stall in Real Work — And the Six Walls That Fix Them
+- **Subtitle:** A clear guide to chips, software factories, robots, markets, and scientific discovery. Every failure is traced through five why-questions down to a physical or logical limit — written in everyday words anyone can follow.
 
 ## Whitepapers Hub Hero
 <!-- slot:whitepapers_hero -->
-- **Eyebrow:** First-Principles Whitepapers
-- **Headline:** Deep First-Principles Guides to the Physical and Logical Walls of Modern AI
-- **Subtitle:** Each whitepaper starts from a concrete everyday question, traces the failure down to the binding limit, names what would prove the explanation wrong, and maps where lasting businesses are built over the next five years.
+- **Eyebrow:** Deep Technical Whitepapers
+- **Headline:** Six Hard Limits That Explain Why Modern AI Breaks — And What Actually Fixes Them
+- **Subtitle:** Each whitepaper opens with a concrete everyday puzzle, traces the failure down to the real physical or logical wall, names what would prove the explanation wrong, and shows where lasting businesses are built next.
 
 ## Decks Hub Hero
 <!-- slot:decks_hero -->
-- **Eyebrow:** Conference & Executive Decks
-- **Headline:** Clear, Presentation-Ready Briefings Built Around Real Limits
-- **Subtitle:** Every slide deck pairs one clear claim per slide with custom architectural scale models, verified local checks, and explicit disproof boundaries — ready for leadership reviews, engineering teams, and investors.
+- **Eyebrow:** Presentation Decks
+- **Headline:** Clear Visual Briefings Built Around Real Physical and Logical Limits
+- **Subtitle:** Every slide deck pairs one surprising claim per slide with handcrafted architectural scale models, quantitative comparison charts, and clear disproof tests — ready for engineering teams, executives, and investors.
