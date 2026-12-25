@@ -12,13 +12,13 @@
   "claims_allowed": false,
   "three_lenses": {
     "academia_signal": "MIT 6.5940 Lectures 3 and 4 show that fine-grained unstructured pruning achieves high zero ratios yet requires bulky CSC/CSR index pointers and irregular memory fetches that cancel speedups on dense SIMD hardware.",
-    "industrial_lab_signal": "Labs pair hardware-aligned 2:4 N:M sparsity (two non-zeros per four values, 2-bit masks) with one-shot LLM pruning and structured width/depth pruning (Minitron) to enable NVIDIA Sparse Tensor Cores.",
-    "industry_signal": "In production LLM serving, weight pruning remains bottlenecked behind 4-bit/8-bit quantization (AWQ, FP8, NVFP4) because 2:4 pruning often requires costly recovery fine-tuning to match quantized quality.",
-    "gap_diagnosis": "Deleting parameters only yields wall-clock speedups when zero patterns align with hardware memory coalescing and MMA lanes; otherwise low-bit dense quantization delivers cleaner speed-quality trade-offs."
+    "industrial_lab_signal": "Labs pair hardware-aligned 2:4 N:M sparsity (two non-zeros per four values, 2-bit masks) with one-shot LLM pruning and structured width/depth pruning (Minitron) to enable NVIDIA sparse matrix cores.",
+    "industry_signal": "In production LLM serving, weight pruning remains bottlenecked behind 4-bit/8-bit low-bit number packing (AWQ, FP8, NVFP4) because 2:4 pruning often requires costly recovery follow-up training to match quantized quality.",
+    "gap_diagnosis": "Deleting parameters only yields wall-clock speedups when zero patterns align with hardware memory coalescing and MMA lanes; otherwise low-bit dense low-bit number packing delivers cleaner speed-quality trade-offs."
   },
   "why_ladder": {
     "what_changed": "Replacing arbitrary fine-grained zeroing with hardware-aligned 2:4 N:M block sparsity or coarse channel/layer pruning paired with sparse MMA instructions.",
-    "why_it_helps": "A fixed 2-in-4 pattern packs non-zeros with tiny 2-bit index masks and streams contiguous rows into Sparse Tensor Cores without pointer chasing.",
+    "why_it_helps": "A fixed 2-in-4 pattern packs non-zeros with tiny 2-bit index masks and streams contiguous rows into sparse matrix cores without pointer chasing.",
     "why_that_matters": "Irregularly scattered zeros break coalesced memory reads and SIMD lockstep execution, so 50% unstructured pruning often runs slower than a dense multiply.",
     "fundamental_limit": "waiting_or_movement",
     "simple_picture": "Picture leaving half the seats empty at random on ten buses versus canceling five full buses: random empty seats still force drivers to haul all ten heavy buses down the highway.",
@@ -44,7 +44,7 @@
       "transfer": {
         "prompt": "A speech team prunes 60% of individual weights in an edge model with no accuracy drop, yet phone latency gets 8% slower. What pruning change fixes wall-clock speed?",
         "rubric": {
-          "strong": "Explains that irregular 60% sparsity adds index lookup overhead and breaks SIMD coalescing; recommends structured channel/filter pruning or hardware-supported 2:4 N:M sparsity (or combining with 4-bit quantization).",
+          "strong": "Explains that irregular 60% sparsity adds index lookup overhead and breaks SIMD coalescing; recommends structured channel/filter pruning or hardware-supported 2:4 N:M sparsity (or combining with 4-bit low-bit number packing).",
           "partial": "Notes that unstructured pruning is hardware-unfriendly without naming structured channels, N:M patterns, or index/coalescing overhead.",
           "misconception": "Suggests pruning even more random weights to 75% assuming speedup will appear automatically once fewer multiplies remain."
         }
@@ -55,12 +55,12 @@
         {
           "term": "2:4 N:M Structured Sparsity",
           "plain_anchor": "A repeating pattern keeping at most two live numbers in every group of four",
-          "role": "Matches NVIDIA Sparse Tensor Core MMA instructions with only 2-bit index metadata."
+          "role": "Matches NVIDIA sparse matrix core MMA instructions with only 2-bit index metadata."
         },
         {
           "term": "Structured Channel / Width Pruning",
           "plain_anchor": "Removing whole rows or columns so the remaining table stays dense",
-          "role": "Delivers immediate latency gains on commodity CPUs and GPUs without sparse kernels."
+          "role": "Delivers immediate latency gains on commodity CPUs and GPUs without sparse chip programs."
         },
         {
           "term": "CSC/CSR Index Overhead",
@@ -76,7 +76,7 @@
         }
       ],
       "evidence": {
-        "scope_limits": "Anchored to MIT 6.5940 Fall 2026 Lectures 3-4 and local sparsity model; production adoption trails quantization due to recovery fine-tuning cost."
+        "scope_limits": "Anchored to MIT 6.5940 Fall 2026 Lectures 3-4 and local sparsity model; production adoption trails low-bit number packing due to recovery follow-up training cost."
       }
     }
   }

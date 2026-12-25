@@ -11,7 +11,7 @@
 ## Three-Lens Triangulation (Academia · Industrial Lab · Industry)
 
 - **Academia Signal**: Stanford CS149 and CS336 (Spring 2026) quantify the hard laws of multi-node scaling: Amdahl's serial ceiling, FSDP/ZeRO state sharding, SIMD warp coherence, and 2D/3D surface-to-volume communication ratios.
-- **Industrial Lab Signal**: Frontier training stacks orchestrate 3D parallelism (FSDP + tensor + pipeline + context parallelism) with overlapped all-gather/reduce-scatter collectives to keep 10,000+ GPUs above 40% MFU.
+- **Industrial Lab Signal**: Frontier training stacks orchestrate 3D parallelism (FSDP + weight-slice + pipeline + context parallelism) with overlapped all-gather/reduce-scatter collectives to keep 10,000+ GPUs above 40% MFU.
 - **Industry Deployment Signal**: Companies scaling training from 1 node to 16 nodes frequently hit 3x speedups instead of 16x because single-threaded CPU data loaders, un-overlapped collectives, or straggler GPUs trigger Amdahl's cap.
 - **Gap Diagnosis**: Teams buy bigger GPU clusters before profiling serial fractions and network-to-compute ratios, hitting Amdahl's 10% serial wall (9.9x ceiling on 1,000 cores) immediately.
 
@@ -37,7 +37,7 @@
 
 ### Layer 2 — Familiar Analogy & Transfer
 
-**Familiar situation**: Eight chefs sharing one spice rack by each keeping one shelf and passing jars while simmering, while making sure no single oven bottlenecks all eight chefs.
+**Familiar situation**: Eight machinists sharing one tool cabinet by each keeping one drawer and passing gauges while cutting parts, while making sure no single lathe bottlenecks all eight workers.
 
 **What the analogy does not preserve**: In GPU clusters, hardware collective topology (NVLink inside a node vs. InfiniBand across nodes) creates steep bandwidth cliffs across parallelism axes.
 

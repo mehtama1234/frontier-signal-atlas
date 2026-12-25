@@ -3,7 +3,7 @@
 <head>
   <meta charset="utf-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1" />
-  <title>Why Hard Permission Boundaries Beat Guessing a Model&#x27;s Intent for Tool Safety · Frontier Signal Atlas</title>
+  <title>Hard Tool Permission Checks Beat Internal Model Monitors for Live Safety · Frontier Signal Atlas</title>
   <link rel="stylesheet" href="../style.css" />
   <link rel="stylesheet" href="../signal-desk-theme.css" />
   <script defer src="../cmd-palette.js"></script>
@@ -14,8 +14,8 @@
     <nav class="nav"><a href="../index.html" class="">Themes</a><a href="../world-models.html" class="">World Models Radar</a><a href="../matrix.html" class="">3-Lens Matrix</a><a href="../labs.html" class="">Zero-GPU Labs</a><a href="../workbench.html" class="">Review Workbench</a><a href="../watchlist.html" class="">Watchlist</a><a href="../opportunities.html" class="">Collision Bets</a><a href="../papers.html" class="">Papers</a><a href="../whitepapers.html" class="active">Whitepapers</a><a href="../decks.html" class="">Conference Decks</a><a href="../prototypes.html" class="">Prototypes</a><a href="../vision.html" class="">Vision</a><a href="../digest.html" class="">Digest</a><a href="../course-bridge.html" class="">27-Repo Portal</a><a href="../graph.html" class="">Concept Graph</a><a href="../search.html" class="">Master Search</a><a href="../fleet.html" class="">Fleet Launcher</a><a href="../opportunities-radar.html" class="">2027-2031 Radar</a><a href="../studio.html" class="">Studio</a><a href="../os/index.html" class="">OS Studio (39 Courses)</a></nav>
   </header>
   <section class="hero"><div class="hero-inner"><p class="eyebrow">Whitepaper · Boundary Constraint</p>
-<h1>Why Hard Permission Boundaries Beat Guessing a Model&#x27;s Intent for Tool Safety</h1>
-<p class="lede">Polite wording can always be talked around; lasting safety comes from hard permission limits, spending caps, and signed action records on every live tool.</p>
+<h1>Hard Tool Permission Checks Beat Internal Model Monitors for Live Safety</h1>
+<p class="lede">Polite chat rules can always be bypassed by hidden text; real safety comes from outside permission checks, spending caps, and signed records on every live tool.</p>
 <div style="display:flex;flex-wrap:wrap;gap:0.6rem;margin-top:0.8rem;font-family:var(--font-ui,Inter,system-ui,sans-serif);">
   <a class="pill" style="background:#9b4019;color:#fbf8f2;border-color:#9b4019;font-weight:700;" href="../pdf/whitepapers/wp-05-alignment-interpretability-and-tool-safety.pdf" target="_blank" rel="noopener">Download PDF</a>
   <button class="pill" style="background:#fbf8f2;color:#211a16;border:1px solid #dccfba;cursor:pointer;" onclick="window.print()">Print Page</button>
@@ -229,7 +229,7 @@
   <td>Enterprise deployments hit brittle pixel clicks on dynamic layouts, CAPTCHA/auth walls, high multi-hop web latency, and SEO-poisoned retrieval sources—making API/CLI tools far more reliable wherever they exist.</td>
   <td>Demo videos showcase zero-API pixel clicking and single-prompt research reports, but first-principles analysis shows both domains hit a hard information wall: without semantic UI handles, reversible sandboxes, and verified primary indexes, vertical agents click blind or echo web noise.</td>
 </tr><tr>
-  <td><strong><a href="../trends/multi-step-agent-evals-macro-mcc.html">Multi-Step Agent Evals, Macro-MCC &amp; Trajectory Distillation</a></strong></td>
+  <td><strong><a href="../trends/multi-step-agent-evals-macro-mcc.html">Multi-Step Agent Evals, Macro-MCC &amp; Trajectory Teacher-to-student copying</a></strong></td>
   <td>CMU 11-768 Assignment 2 and Lecture 20 expose two hard evaluation walls: raw accuracy hides rubber-stamp judges on imbalanced errors (requiring terminal-exclusion macro-MCC), and imperfect verifiers impose a strict Bayes ceiling on repeated-sampling Pass@k.</td>
   <td>Labs build executable sandboxed gyms (SWE-Gym, tau^2-bench, OSWorld) and move beyond naive best-of-N toward Parallel-Distill-Refine (PDR) and Recursive Tournament Voting (RTV) to extract signal from near-miss trajectories.</td>
   <td>Most production teams still rely on vibe-checks, raw accuracy, or uncalibrated LLM-as-judge prompts; observability tools (Laminar, MLflow) capture traces without controlled observation A/B experiments or error-family rubrics.</td>
@@ -251,11 +251,11 @@
   <td>Microsoft Research&#x27;s Magentic-One (arXiv:2411.04468) formalizes generalist multi-agent control with a dual-ledger Orchestrator that separates an outer-loop Task Ledger (given_facts, facts_to_lookup, facts_to_derive, educated_guesses, plan) from an inner-loop Progress Ledger with a stall counter that triggers outer-loop replanning when execution loops.</td>
   <td>Frontier labs diverged into two clear patterns across 2025-2026: external orchestrators with scoped boundaries (Anthropic&#x27;s June 2025 orchestrator-worker read-only research system at a ~15x token multiplier over single-agent chat; OpenAI&#x27;s Routines and Handoffs with scoped instructions, scoped tools, and typed stateful handoffs) versus xAI&#x27;s Grok 4.20 Multi-Agent (grok-4.20-multi-agent-0309, 2026), which runs 4-agent parallel debate and synthesis inside a single API call at ~4x lower throughput (9 RPS / 2.5M TPM vs. 37 RPS / 10M TPM).</td>
   <td>Production agent builders converged on strict read/write separation: Cognition (Walden Yan, June 12, 2025 and April 22, 2026) documented that parallel-writer swarms fail from conflicting implicit write decisions and that reliable deployments pair single-threaded writes with parallel read-only intelligence and zero-shared-context review agents, matching LangChain&#x27;s June 2025 guidance (Harrison Chase) on explicit context-passing boundaries.</td>
-  <td>Marketing narratives treat multi-agent swarms as free parallelism, whereas primary 2025-2026 engineering evidence shows that uncoordinated parallel writers corrupt shared state, read-only swarms carry a ~15x token multiplier, and in-model multi-agent calls trade ~4x throughput and external auditability for opaque internal debate.</td>
+  <td>Marketing narratives treat multi-agent swarms as free parallelism, whereas primary 2025-2026 engineering evidence shows that uncoordinated parallel writers corrupt shared state, read-only swarms carry a ~15x word piece multiplier, and in-model multi-agent calls trade ~4x throughput and external auditability for opaque internal debate.</td>
 </tr><tr>
   <td><strong><a href="../trends/rlvr-vs-reward-overoptimization.html">RLVR Verifiable Checkers vs. Learned Reward Overoptimization</a></strong></td>
   <td>Stanford CS336 (Spring 2026) and CS329H (Autumn 2026) formalize why learned reward models collapse under unconstrained KL drift (Goodhart overoptimization), whereas deterministic outcome verifiers eliminate style-hacking inside checkable domains.</td>
-  <td>Frontier reasoning labs shifted post-training compute from pure preference RLHF toward Reinforcement Learning from Verifiable Rewards (RLVR) on math, code execution, and formal proofs.</td>
+  <td>Frontier reasoning labs shifted post-training compute from pure human-rating training toward Reinforcement Learning from Verifiable Rewards (RLVR) on math, code execution, and formal proofs.</td>
   <td>Enterprise teams deploying RLVR hit a wall on open-ended customer support and design tasks where no deterministic unit test exists, and discover that weak test suites still get reward-hacked.</td>
   <td>Labs celebrate RLVR reasoning gains on closed math/code suites, while CS329H shows that any partial proxy—even an incomplete unit-test suite—still suffers Goodhart drift once optimization pressure exceeds verifier coverage.</td>
 </tr><tr>
@@ -272,7 +272,7 @@
   <td>Labs showcase dramatic human-readable SAE feature dashboards, while causal patching theory warns that high probe correlation proves presence rather than causal use—and backup circuits can hide true drivers.</td>
 </tr><tr>
   <td><strong><a href="../trends/defense-in-depth-and-elicitation-evals.html">Defense-in-Depth Capability Locks &amp; Adversarial Elicitation Evals</a></strong></td>
-  <td>Harvard CS 2881 (Fall 2026) shows that single-stream instruction/data mixing makes prompt injection structurally impossible to solve by refusal fine-tuning alone, requiring deterministic capability boundaries and elicitation evals.</td>
+  <td>Harvard CS 2881 (Fall 2026) shows that single-stream instruction/data mixing makes prompt injection structurally impossible to solve by refusal follow-up training alone, requiring deterministic capability boundaries and elicitation evals.</td>
   <td>Safety labs pair refusal training with independent input/output classifiers, private held-out risk suites, and fine-tuned/tool-assisted capability elicitation before weight release.</td>
   <td>Enterprises connecting agents to email, Slack, and billing APIs keep suffering indirect prompt-injection leaks whenever they rely on system prompts instead of least-privilege sandboxes.</td>
   <td>Teams treat zero-shot public refusal benchmarks as safety certificates, ignoring both benchmark contamination and the fact that an adaptive attacker or light fine-tuning bypasses soft text guards unless hard execution locks sit outside the model.</td>

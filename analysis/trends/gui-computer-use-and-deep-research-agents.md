@@ -17,11 +17,11 @@
 
 ## 5-Rung Why-Ladder
 
-1. **What changed**: Vertical agents moved from single-shot screenshot guessing or single-query RAG to hybrid pixel+DOM grounding, iterative multi-hop search with evidence verification, and sandboxed state-space search before committing side effects.
+1. **What changed**: Vertical agents moved from single-shot screenshot guessing or single-query live lookup to hybrid pixel+DOM grounding, iterative multi-hop search with evidence verification, and sandboxed state-space search before committing side effects.
 2. **Why it helps**: Pairing visual frames with structured UI trees anchors clicks against layout shifts, while multi-hop search fetches cross-referenced facts that were unknown at turn 1.
 3. **Why that matters** (`information`): It directly attacks the information limit: an agent cannot reliably click an element or cite a fact that never entered its grounded observation stream.
 4. **Simple picture**: Reading both a blurry photo and a labeled floorplan before flipping a breaker switch, and following footnotes across three filings instead of stopping at the first search hit.
-5. **Disproof test**: If pure pixel-coordinate clicking never broke on dynamic popups and single-query RAG retrieved all cross-referenced facts for multi-hop questions, hybrid grounding and iterative search would add pure latency.
+5. **Disproof test**: If pure pixel-coordinate clicking never broke on dynamic popups and single-query live lookup retrieved all cross-referenced facts for multi-hop questions, hybrid grounding and iterative search would add pure latency.
 
 ## MML 3-Layer Plain-Language Brief
 
@@ -41,9 +41,9 @@
 
 **What the analogy does not preserve**: Courthouse archives do not rearrange their shelves mid-reach or inject spam pages, whereas live web apps shift layouts dynamically and mix primary facts with SEO noise.
 
-**Transfer puzzle**: An operations team deploys a pixel-only browser agent to reconcile vendor invoices across three portals and a single-query RAG bot to flag contract clauses. Both fail weekly. How should they redesign each?
+**Transfer puzzle**: An operations team deploys a pixel-only browser agent to reconcile vendor invoices across three portals and a single-query live lookup bot to flag contract clauses. Both fail weekly. How should they redesign each?
 
-- **Strong**: Replaces brittle pixel clicks with APIs or semantic DOM/accessibility selectors plus pre-commit confirmation on financial actions, and upgrades single-query RAG to multi-hop cross-reference retrieval with exact clause citations.
+- **Strong**: Replaces brittle pixel clicks with APIs or semantic DOM/accessibility selectors plus pre-commit confirmation on financial actions, and upgrades single-query live lookup to multi-hop cross-reference retrieval with exact clause citations.
 - **Partial**: Suggests higher-res screenshots or larger top-k retrieval without addressing semantic grounding or multi-hop query expansion.
 - **Misconception**: Assumes a stronger vision-language model alone eliminates dynamic layout misclicks and multi-hop retrieval misses.
 

@@ -3,7 +3,7 @@
 <head>
   <meta charset="utf-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1" />
-  <title>FP8/FP4 Mixed-Precision &amp; 3D/4D MoE Parallel Training · Frontier Signal Atlas</title>
+  <title>FP8/FP4 Mixed-Precision &amp; 3D/4D routed specialist blocks Parallel Training · Frontier Signal Atlas</title>
   <link rel="stylesheet" href="../style.css" />
   <link rel="stylesheet" href="../signal-desk-theme.css" />
   <script defer src="../cmd-palette.js"></script>
@@ -14,7 +14,7 @@
     <nav class="nav"><a href="../index.html" class="active">Themes</a><a href="../world-models.html" class="">World Models Radar</a><a href="../matrix.html" class="">3-Lens Matrix</a><a href="../labs.html" class="">Zero-GPU Labs</a><a href="../workbench.html" class="">Review Workbench</a><a href="../watchlist.html" class="">Watchlist</a><a href="../opportunities.html" class="">Collision Bets</a><a href="../papers.html" class="">Papers</a><a href="../whitepapers.html" class="">Whitepapers</a><a href="../decks.html" class="">Conference Decks</a><a href="../prototypes.html" class="">Prototypes</a><a href="../vision.html" class="">Vision</a><a href="../digest.html" class="">Digest</a><a href="../course-bridge.html" class="">27-Repo Portal</a><a href="../graph.html" class="">Concept Graph</a><a href="../search.html" class="">Master Search</a><a href="../fleet.html" class="">Fleet Launcher</a><a href="../opportunities-radar.html" class="">2027-2031 Radar</a><a href="../studio.html" class="">Studio</a><a href="../os/index.html" class="">OS Studio (39 Courses)</a></nav>
   </header>
   <section class="hero"><div class="hero-inner"><p class="eyebrow">AI Infrastructure, Distributed Training &amp; Inference Serving · Waiting / Movement · deploying</p>
-<h1>FP8/FP4 Mixed-Precision &amp; 3D/4D MoE Parallel Training</h1>
+<h1>FP8/FP4 Mixed-Precision &amp; 3D/4D routed specialist blocks Parallel Training</h1>
 <p class="lede">How can a lab train a giant model with half-sized numbers without the math blowing up or chips waiting on each other?</p></div></section>
   <main class="wrap"><div class="banner"><strong>Review Gate:</strong> <code>draft_awaiting_meaning_review</code> · <code>claims_allowed: false</code> · Pinned source: <code>frontier-signal-atlas/data/frontier-sources-2026.md</code> (<code>sha256: f16ae7a8c4d8…</code>, selected_sections_read) · <a href="../workbench.html">Review in Workbench →</a></div>
 
@@ -160,11 +160,11 @@
   <p class="eyebrow">Three-Lens Triangulation</p>
   <h2>Academia · Industrial Lab · Industry Reality</h2>
   <div class="lens-grid">
-    <div class="lens"><h3>Academia Signal</h3><p>Distributed-training systems work (Zero Bubble, DualPipe, blockwise FP8 scaling) targets pipeline bubbles and cross-node MoE all-to-all communication that otherwise sit directly on the training critical path.</p></div>
-    <div class="lens"><h3>Industrial Lab Signal</h3><p>DeepSeek-V3 (arXiv:2412.19437) trained a 671B/37B MoE on 14.8T tokens in 2.664M H800 GPU hours ($5.576M official run) using fine-grained 128×128 weight / 1×128 activation FP8 scaling, DualPipe bidirectional overlap, and auxiliary-loss-free balancing; GigaChat 4 (Nov 2026) replicated this FP8 recipe at 708B.</p></div>
-    <div class="lens"><h3>Industry Deployment Signal</h3><p>Enterprises adopting FP8/FP4 training find that naive per-tensor scaling triggers loss spikes and expert-routing collapse, requiring fine-grained block scaling while keeping numerically sensitive norms and master weights in BF16/FP32.</p></div>
+    <div class="lens"><h3>Academia Signal</h3><p>Distributed-training systems work (Zero Bubble, DualPipe, blockwise FP8 scaling) targets pipeline bubbles and cross-node routed specialist blocks all-to-all communication that otherwise sit directly on the training critical path.</p></div>
+    <div class="lens"><h3>Industrial Lab Signal</h3><p>DeepSeek-V3 (arXiv:2412.19437) trained a 671B/37B routed specialist blocks on 14.8T word pieces in 2.664M H800 GPU hours ($5.576M official run) using fine-grained 128×128 weight / 1×128 activation FP8 scaling, DualPipe bidirectional overlap, and auxiliary-loss-free balancing; GigaChat 4 (Nov 2026) replicated this FP8 recipe at 708B.</p></div>
+    <div class="lens"><h3>Industry Deployment Signal</h3><p>Enterprises adopting FP8/FP4 training find that naive per-array scaling triggers loss spikes and expert-routing collapse, requiring fine-grained block scaling while keeping numerically sensitive norms and master weights in BF16/FP32.</p></div>
   </div>
-  <p><strong>Gap diagnosis:</strong> Hardware FP8/FP4 tensor cores promise 2–4× peak math operations, yet real training speedup depends equally on hiding cross-node MoE all-to-all communication (DualPipe/DeepEP) and preventing quantization outliers from destabilizing late-stage convergence.</p>
+  <p><strong>Gap diagnosis:</strong> Hardware FP8/FP4 number grid cores promise 2–4× peak math operations, yet real training speedup depends equally on hiding cross-node routed specialist blocks all-to-all communication (DualPipe/DeepEP) and preventing low-bit number packing outliers from destabilizing late-stage convergence.</p>
 </section>
 
 <section class="panel lab-box" id="lab-disagg-serving" data-lab="lab-disagg-serving">
@@ -180,11 +180,11 @@
   <p class="eyebrow">5-Rung Why-Ladder</p>
   <h2>Down to the Fundamental Limit (Waiting / Movement)</h2>
   <ol>
-    <li><strong>What changed:</strong> Large-scale MoE pre-training shifted from BF16 with synchronous pipeline/all-to-all stalls to blockwise FP8 mixed precision (128×128 weight / 1×128 activation tiles) paired with bidirectional compute-communication overlap (DualPipe + DeepEP).</li>
-    <li><strong>Why it helps:</strong> Fine-grained block scaling isolates activation outliers so low-precision matrix multiplies stay accurate without loss spikes, while overlapping MoE all-to-all transfers with forward/backward compute hides network wait time.</li>
+    <li><strong>What changed:</strong> Large-scale routed specialist blocks pre-training shifted from BF16 with synchronous pipeline/all-to-all stalls to blockwise FP8 mixed precision (128×128 weight / 1×128 activation tiles) paired with bidirectional compute-communication overlap (DualPipe + DeepEP).</li>
+    <li><strong>Why it helps:</strong> Fine-grained block scaling isolates activation outliers so low-precision matrix multiplies stay accurate without loss spikes, while overlapping routed specialist blocks all-to-all transfers with forward/backward compute hides network wait time.</li>
     <li><strong>Why that matters (waiting_or_movement):</strong> It attacks the waiting_or_movement limit of multi-thousand-GPU training—shrinking both memory-bandwidth traffic and cross-node communication bubbles simultaneously.</li>
     <li><strong>Simple picture:</strong> A factory speeds up assembly by packing parts into smaller, lighter trays (FP8) and shipping the next tray down the belt while workers bolt the current one (DualPipe), instead of halting the line for every delivery.</li>
-    <li><strong>Disproof / plateau test:</strong> If naive per-tensor FP8 matched blockwise FP8 stability at 600B+ scale, or if cross-node MoE all-to-all never stalled step time without DualPipe overlap, fine-grained co-design would be unnecessary.</li>
+    <li><strong>Disproof / plateau test:</strong> If naive per-array FP8 matched blockwise FP8 stability at 600B+ scale, or if cross-node routed specialist blocks all-to-all never stalled step time without DualPipe overlap, fine-grained co-design would be unnecessary.</li>
   </ol>
 </section>
 
@@ -196,15 +196,15 @@
   <p><strong>What flips the answer:</strong> If sensitive layers like master weights or normalizations are also forced into tiny numbers, small rounding errors accumulate and ruin late training.</p>
   <h3>Layer 2 — Familiar Analogy &amp; Transfer</h3>
   <p><strong>Familiar situation:</strong> Weighing a truckload of feathers and one anvil on separate small scales gives accurate readings for both, whereas putting them on one giant scale hides the weight of every feather.</p>
-  <p><strong>What the analogy does not preserve:</strong> Physical scales do not feed back into each other across thousands of steps, whereas numerical rounding errors in FP8 training can compound over trillions of tokens unless high-precision master weights and accumulation buffers are preserved.</p>
-  <p><strong>Transfer puzzle:</strong> A team switches a 400B MoE training run from BF16 to per-tensor FP8 across 128 nodes; training hits NaN loss spikes and step time barely improves because all-to-all networking stalls every layer. What two co-design fixes solve both issues?</p>
+  <p><strong>What the analogy does not preserve:</strong> Physical scales do not feed back into each other across thousands of steps, whereas numerical rounding errors in FP8 training can compound over trillions of word pieces unless high-precision master weights and accumulation buffers are preserved.</p>
+  <p><strong>Transfer puzzle:</strong> A team switches a 400B routed specialist blocks training run from BF16 to per-array FP8 across 128 nodes; training hits NaN loss spikes and step time barely improves because all-to-all networking stalls every layer. What two co-design fixes solve both issues?</p>
   <ul>
-    <li><strong>Strong:</strong> Switches from per-tensor to fine-grained blockwise FP8 scaling (retaining BF16/FP32 for norms/master weights) to eliminate outlier loss spikes, and overlaps MoE all-to-all transfers with compute (DualPipe/DeepEP) while keeping expert parallelism inside NVLink domains where possible.</li>
+    <li><strong>Strong:</strong> Switches from per-array to fine-grained blockwise FP8 scaling (retaining BF16/FP32 for norms/master weights) to eliminate outlier loss spikes, and overlaps routed specialist blocks all-to-all transfers with compute (DualPipe/DeepEP) while keeping expert parallelism inside NVLink domains where possible.</li>
     <li><strong>Partial:</strong> Identifies blockwise FP8 scaling for stability, but misses the cross-node all-to-all communication overlap bottleneck.</li>
-    <li><strong>Misconception:</strong> Assumes lowering the learning rate alone fixes per-tensor FP8 quantization spikes and network stalls.</li>
+    <li><strong>Misconception:</strong> Assumes lowering the learning rate alone fixes per-array FP8 low-bit number packing spikes and network stalls.</li>
   </ul>
   <h3>Layer 3 — Precise Terms, Course Anchors &amp; Scope Limits</h3>
-  <div class="table-wrap"><table><thead><tr><th>Term</th><th>Plain Anchor</th><th>Technical Role</th></tr></thead><tbody><tr><td><code>Blockwise FP8 Mixed-Precision (128×128 / 1×128)</code></td><td>Scaling tiny local blocks so one outlier never ruins a whole layer</td><td>Enabled DeepSeek-V3&#x27;s 2.664M H800-hour run on 14.8T tokens and replicated in GigaChat 4.</td></tr><tr><td><code>DualPipe &amp; DeepEP Overlap</code></td><td>Sending chip-to-chip data while other math runs</td><td>Hides pipeline bubbles and cross-node MoE all-to-all latency.</td></tr></tbody></table></div>
+  <div class="table-wrap"><table><thead><tr><th>Term</th><th>Plain Anchor</th><th>Technical Role</th></tr></thead><tbody><tr><td><code>Blockwise FP8 Mixed-Precision (128×128 / 1×128)</code></td><td>Scaling tiny local blocks so one outlier never ruins a whole layer</td><td>Enabled DeepSeek-V3&#x27;s 2.664M H800-hour run on 14.8T word pieces and replicated in GigaChat 4.</td></tr><tr><td><code>DualPipe &amp; DeepEP Overlap</code></td><td>Sending chip-to-chip data while other math runs</td><td>Hides pipeline bubbles and cross-node routed specialist blocks all-to-all latency.</td></tr></tbody></table></div>
   <h4>Course-Repo Anchors</h4>
   <ul><li><a href="https://github.com/mehtama1234/frontier-signal-atlas/blob/HEAD/data/frontier-sources-2026.md" target="_blank" rel="noopener"><code>frontier-signal-atlas/data/frontier-sources-2026.md</code></a> — Pins DeepSeek-V3 (arXiv:2412.19437) and GigaChat 4 (Nov 2026) FP8 + DualPipe details.</li></ul>
   <p><strong>Scope limits:</strong> DeepSeek-V3&#x27;s $5.576M figure covers only the official final run on H800s (excluding prior R&amp;D/ablations), as explicitly noted in arXiv:2412.19437.</p>

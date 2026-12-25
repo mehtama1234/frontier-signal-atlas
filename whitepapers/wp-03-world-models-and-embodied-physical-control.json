@@ -3,8 +3,8 @@
   "code": "WP-03",
   "slug": "wp-03-world-models-and-embodied-physical-control",
   "pillar_slug": "world-models-and-embodied-physical-control",
-  "title": "Why Soft Grips and Short Lookahead Beat Rigid Planning in the Real World",
-  "subtitle": "Stiff motion plans jam on tiny millimeter bumps and long unchecked video forecasts drift; short lookahead, live camera checks, and gentle force limits keep physical robots safe.",
+  "title": "Soft Grips and Short Lookahead Beat Rigid Motion Plans in the Physical World",
+  "subtitle": "Stiff robot plans jam on tiny millimeter bumps and long imagined video rollouts drift away from solid reality; fast camera checks, short lookahead, and gentle force limits keep physical machines safe.",
   "north_star_id": "world-action-os",
   "north_star_name": "World-Action OS — Compliant Embodied Control & 3D World Simulators",
   "fundamental_limit": "feedback_or_delay",
@@ -59,7 +59,7 @@
   },
   "familiar_situation": "Inserting a house key into a lock by feeling gentle resistance with your wrist instead of ramming it straight with a locked arm.",
   "what_analogy_does_not_preserve": "Human fingers have dense tactile nerves and sub-millisecond spinal reflexes that visual-only robot cameras lack.",
-  "answer_changing_condition": "Soft compliance alone cannot plan complex multi-room navigation or rare recovery sequences when sensors are blocked by dust, glare, or occlusion.",
+  "answer_changing_condition": "Overly soft spring limits cannot hold exact position against heavy external weights, and overly short lookahead can miss dead-end traps that require a longer detour.",
   "transfer_puzzle": {
     "scenario": "A drone flying through gusty wind switches from a 20-step trajectory planner with stiff motor gains to a 5-step planner with gentle attitude damping.",
     "question": "Why does the drone survive more gusts, and what happens if the wind dies down in a cluttered maze?"
@@ -515,7 +515,7 @@
     },
     {
       "path": "research/deep-surveys/world-models-and-embodied-physical-control.md",
-      "sha256": "5df85497ca25bafec82ec9c8f3414e788275822b41bc5fcc19d63f8f2b26b71b",
+      "sha256": "27898e2897a1fb23de76d8523a54959620a4ca6462359a70184038e452e9b6b7",
       "inspection_scope": "complete_source_read"
     }
   ],

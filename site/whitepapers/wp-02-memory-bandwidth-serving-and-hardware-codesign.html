@@ -3,7 +3,7 @@
 <head>
   <meta charset="utf-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1" />
-  <title>Why Moving Data Costs More Time Than Doing the Math on Modern Chips · Frontier Signal Atlas</title>
+  <title>Moving Stored Numbers Over Wires Costs More Time Than Multiplying Them on Modern Chips · Frontier Signal Atlas</title>
   <link rel="stylesheet" href="../style.css" />
   <link rel="stylesheet" href="../signal-desk-theme.css" />
   <script defer src="../cmd-palette.js"></script>
@@ -14,8 +14,8 @@
     <nav class="nav"><a href="../index.html" class="">Themes</a><a href="../world-models.html" class="">World Models Radar</a><a href="../matrix.html" class="">3-Lens Matrix</a><a href="../labs.html" class="">Zero-GPU Labs</a><a href="../workbench.html" class="">Review Workbench</a><a href="../watchlist.html" class="">Watchlist</a><a href="../opportunities.html" class="">Collision Bets</a><a href="../papers.html" class="">Papers</a><a href="../whitepapers.html" class="active">Whitepapers</a><a href="../decks.html" class="">Conference Decks</a><a href="../prototypes.html" class="">Prototypes</a><a href="../vision.html" class="">Vision</a><a href="../digest.html" class="">Digest</a><a href="../course-bridge.html" class="">27-Repo Portal</a><a href="../graph.html" class="">Concept Graph</a><a href="../search.html" class="">Master Search</a><a href="../fleet.html" class="">Fleet Launcher</a><a href="../opportunities-radar.html" class="">2027-2031 Radar</a><a href="../studio.html" class="">Studio</a><a href="../os/index.html" class="">OS Studio (39 Courses)</a></nav>
   </header>
   <section class="hero"><div class="hero-inner"><p class="eyebrow">Whitepaper · Waiting Or Movement</p>
-<h1>Why Moving Data Costs More Time Than Doing the Math on Modern Chips</h1>
-<p class="lede">Modern AI chips finish arithmetic far faster than memory wires can feed them, so cutting bytes moved per word and splitting prompt reading from word-by-word writing delivers real serving speed.</p>
+<h1>Moving Stored Numbers Over Wires Costs More Time Than Multiplying Them on Modern Chips</h1>
+<p class="lede">Modern AI chips finish math far faster than memory wires can feed them, so shrinking bytes moved, reusing saved prompt notes, and splitting prompt reading from word writing drive real speed.</p>
 <div style="display:flex;flex-wrap:wrap;gap:0.6rem;margin-top:0.8rem;font-family:var(--font-ui,Inter,system-ui,sans-serif);">
   <a class="pill" style="background:#9b4019;color:#fbf8f2;border-color:#9b4019;font-weight:700;" href="../pdf/whitepapers/wp-02-memory-bandwidth-serving-and-hardware-codesign.pdf" target="_blank" rel="noopener">Download PDF</a>
   <button class="pill" style="background:#fbf8f2;color:#211a16;border:1px solid #dccfba;cursor:pointer;" onclick="window.print()">Print Page</button>
@@ -177,24 +177,24 @@
 <p style="margin:0 0 0.85rem;color:var(--muted);font-size:0.95rem;">Tracing single-token latency to the physical limit of pulling billions of weights per word.</p>
 <div class="panel" style="margin:0.55rem 0;border-left:4px solid var(--accent);">
   <div class="eyebrow">Why 1</div>
-  <strong>Why does writing one word at a time leave fast AI chips mostly idle?</strong>
-  <p style="margin:0.35rem 0 0;">The chip must fetch the entire set of stored model weights from main memory just to produce one single word.</p>
+  <strong>Why 1: Why does writing one word at a time leave fast chips mostly idle?</strong>
+  <p style="margin:0.35rem 0 0;">The chip must haul the entire set of stored numbers from main memory just to pick one single word.</p>
 </div><div class="panel" style="margin:0.55rem 0;border-left:4px solid var(--accent);">
   <div class="eyebrow">Why 2</div>
-  <strong>Why is fetching data from memory slower than doing math on the chip?</strong>
-  <p style="margin:0.35rem 0 0;">Sending electrical signals across wires between memory chips and the processor takes far more time and energy than multiplying numbers already inside the processor.</p>
+  <strong>Why 2: Why is moving data from memory slower than doing math on the chip?</strong>
+  <p style="margin:0.35rem 0 0;">Sending electrical signals across wires between memory and the processor takes far more time and power than multiplying numbers already inside the processor.</p>
 </div><div class="panel" style="margin:0.55rem 0;border-left:4px solid var(--accent);">
   <div class="eyebrow">Why 3</div>
-  <strong>Why do long conversations make this slowdown much worse?</strong>
-  <p style="margin:0.35rem 0 0;">Every earlier word leaves behind saved context notes in memory that must also be fetched across the same wires on every new word.</p>
+  <strong>Why 3: Why do long conversations make this slowdown much worse?</strong>
+  <p style="margin:0.35rem 0 0;">Every earlier word leaves behind saved notes in memory that must also be fetched on every new word.</p>
 </div><div class="panel" style="margin:0.55rem 0;border-left:4px solid var(--accent);">
   <div class="eyebrow">Why 4</div>
-  <strong>Why does mixing long prompt reading and single-word writing on one chip cause delays?</strong>
-  <p style="margin:0.35rem 0 0;">Reading a long prompt uses all the chip&#x27;s math units at once, stalling single-word writers that are waiting for memory wires.</p>
+  <strong>Why 4: Why does mixing reading long questions and writing single words on one machine cause delays?</strong>
+  <p style="margin:0.35rem 0 0;">Reading a long question hogs the chip while single-word writers wait in line for memory wires.</p>
 </div><div class="panel" style="margin:0.55rem 0;border-left:4px solid var(--accent);">
   <div class="eyebrow">Why 5</div>
-  <strong>What hard limit sits at the bottom?</strong>
-  <p style="margin:0.35rem 0 0;">Waiting on Data Movement: wire bandwidth and energy per moved byte — not raw math speed — cap live answering until you shrink bytes moved per word.</p>
+  <strong>Why 5: What hard limit sits at the bottom?</strong>
+  <p style="margin:0.35rem 0 0;">Waiting on Data Movement: the speed of moving bytes over wires—not raw math speed—caps live answers until you shrink the bytes moved per word.</p>
 </div>
 
 <h2 style="margin-top:2rem;margin-bottom:0.25rem;">Where Grouping Users Stops Helping — and When Math Speed Matters Again</h2>

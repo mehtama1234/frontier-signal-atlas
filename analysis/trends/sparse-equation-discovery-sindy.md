@@ -20,7 +20,7 @@
 1. **What changed**: Replace dense black-box next-step predictors with sparse regression over a curated menu of candidate basis terms, charging a penalty for every nonzero term kept in the rate-of-change equation.
 2. **Why it helps**: Penalizing extra candidate terms prevents the fit from absorbing measurement noise into spurious coefficients, leaving only the small set of active terms that actually drive each state's rate of change.
 3. **Why that matters** (`information`): It confronts an information limit: raw trajectories carry finite signal-to-noise information, so estimating rates of change from noisy or slow samples—or omitting the true basis function from the menu—destroys identifiability of the underlying law.
-4. **Simple picture**: Imagine listening to a kitchen recipe only by tasting samples over time: instead of writing a ten-page essay about every crumb, you keep a spice rack of candidate ingredients and charge yourself a fee for each spice until only the three real ingredients remain.
+4. **Simple picture**: A chemist identifies an unknown syrup by tasting samples over time: instead of writing a ten-page essay about every trace, she keeps a rack of candidate extracts and charges herself a fee for each extract until only the three real ingredients remain.
 5. **Disproof test**: If adding realistic sensor noise or omitting a required nonlinear term from the candidate library causes sparse regression to drop true terms or select fake ones—even when training error stays small—then sparse library recovery fails without cleaner rates or a better library.
 
 ## MML 3-Layer Plain-Language Brief

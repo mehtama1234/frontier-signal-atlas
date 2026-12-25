@@ -14,18 +14,18 @@
 
 #### Long-Context Attention & Hardware Memory-Movement Walls (`analysis/trends/attention-memory-movement-wall.json`)
 - **Maturity:** `deploying` | **Limit:** `waiting_or_movement` | **Pinned Source:** `stanford-course-concepts-research/analysis/lectures/cme295-01.md` (`sha256:715a9984f5de`)
-- **Academia:** Sequence-modeling foundations show that self-attention removes the vanishing-gradient chain of recurrent summaries by letting every token compare its query directly against every key in one hop, yet that all-pairs score table grows quadratically with token count.
-- **Industrial Lab:** Systems and architecture labs attack the quadratic score table and growing key-value cache with IO-aware tiled attention kernels, grouped-query sharing, and hybrid recurrent-attention blocks so accelerators spend cycles computing rather than hauling data from main memory.
-- **Industry:** Cloud inference providers deploy paged key-value caches, prefix caching, and quantized context windows to serve long-document coding and agent workloads, where time-to-first-token and per-token decode latency are dominated by memory bandwidth rather than raw arithmetic throughput.
+- **Academia:** Sequence-modeling foundations show that self-attention removes the vanishing-gradient chain of recurrent summaries by letting every text unit compare its query directly against every key in one hop, yet that all-pairs score table grows quadratically with sequence length.
+- **Industrial Lab:** Systems and architecture labs attack the quadratic score table and growing key-value cache with IO-aware tiled attention routines, grouped-query sharing, and hybrid recurrent-attention blocks so accelerators spend cycles computing rather than hauling data from main memory.
+- **Industry:** Cloud inference providers deploy paged key-value caches, prefix caching, and quantized context windows to serve long-document coding and agent workloads, where time-to-first-word and per-word decode latency are dominated by memory bandwidth rather than raw arithmetic throughput.
 - **Gap Diagnosis:** Direct all-to-all links solved sequential fading and enabled parallel training, but as context windows stretch across whole codebases and multi-turn agent logs, moving stored keys and values across chip memory tiers becomes the primary bottleneck.
-- **Disproof Test:** If doubling the context length of a decoder model leaves per-token decode latency flat while arithmetic utilization stays near hardware peak, then memory movement of the stored history is no longer the limiting wall.
+- **Disproof Test:** If doubling the context length of a decoder model leaves per-word decode latency flat while arithmetic utilization stays near hardware peak, then memory movement of the stored history is no longer the limiting wall.
 
 #### Equivariant & Geometric Priors for Molecules, Graphs & 3D Fields (`analysis/trends/geometric-symmetry-inductive-priors.json`)
 - **Maturity:** `inflecting` | **Limit:** `sample_support` | **Pinned Source:** `ammi-geometric-deep-learning-2022/analysis/lectures/session-03.md` (`sha256:805b40547d5a`)
 - **Academia:** Geometric deep learning formalizes domain symmetries as group representations and proves that restricting layers to be equivariant—so transforming input before a layer matches transforming output after it—shrinks the hypothesis space without discarding the true function while preserving relative part pose.
-- **Industrial Lab:** Scientific AI labs debate hard-wired rotational and permutation equivariance against scale-heavy data augmentation and canonicalized transformers, finding that exact geometric priors shine when labeled 3D data is scarce while unconstrained architectures catch up when massive simulation corpora exist.
+- **Industrial Lab:** Scientific AI labs debate hard-wired rotational and permutation equivariance against scale-heavy data augmentation and canonicalized attention models, finding that exact geometric priors shine when labeled 3D data is scarce while unconstrained architectures catch up when massive simulation corpora exist.
 - **Industry:** Drug-discovery, materials-screening, and molecular-dynamics teams deploy equivariant graph and 3D-field networks because lab assays and quantum-chemistry labels are too costly to cover every 3D orientation by brute-force sampling.
-- **Gap Diagnosis:** Enforcing exact symmetry slashes sample requirements in high-dimensional 3D domains, yet custom equivariant tensor operations often run slower on standard matrix-multiply hardware than plain transformers, creating an ongoing trade-off between data scarcity and hardware throughput.
+- **Gap Diagnosis:** Enforcing exact symmetry slashes sample requirements in high-dimensional 3D domains, yet custom equivariant array operations often run slower on standard matrix-multiply hardware than plain attention models, creating an ongoing trade-off between data scarcity and hardware throughput.
 - **Disproof Test:** If an unconstrained network trained with random pose augmentation matches the out-of-orientation generalization of an equivariant network using the exact same small labeled dataset, then hard symmetry constraints are not reducing the sample-support bottleneck.
 
 #### Operator Lifting & State-Space Linearization of Nonlinear Systems (`analysis/trends/linear-operator-koopman-models.json`)
@@ -114,7 +114,7 @@
 
 ### Equivariant Koopman Lifting for Sample-Lean Nonlinear Control (`analysis/bets/symmetry-aware-linear-control-lifts.json`)
 - **Colliding Limits:** `sample_support` × `boundary_constraint` | **Benchmark Verdict:** `PROCEED`
-- **Hypothesis:** Constraining learned Koopman observable dictionaries to respect the physical system's known rotation/translation symmetries shrinks the data needed for accurate linear-operator prediction and keeps rollouts inside invariant manifolds.
+- **Hypothesis:** Constraining learned Koopman observable dictionaries to respect the physical system's known rotation/translation symmetries shrinks the data needed for accurate linear-operator prediction and keeps rollouts inside valid symmetry-preserving state regions.
 - **Measured Simulation Summary (`data/bet-results.json`):** SE(2)-equivariant Koopman lifting cut rotated multi-step rollout error from 0.49 to 0.11 (4.3x lower at 50 trajectories) and kept a 1.75x edge past 200 episodes.
 - **Kill-Criteria Check:** Pass: 4.3x low-data edge and sustained 1.75x advantage past 200 episodes.
 

@@ -10,7 +10,7 @@
 
 ## Three-Lens Triangulation (Academia · Industrial Lab · Industry)
 
-- **Academia Signal**: Information-theoretic analysis proves InfoNCE maximizes only shared mutual information across views, exposing the Multi-View Redundancy Trap; Factorized Contrastive Learning (FactorCL) splits shared from modality-unique slots, while the Platonic Representation Hypothesis tracks emergent kernel alignment across scaled unimodal models.
+- **Academia Signal**: Information-theoretic analysis proves InfoNCE maximizes only shared mutual information across views, exposing the Multi-View Redundancy Trap; Factorized Contrastive Learning (FactorCL) splits shared from modality-unique slots, while the Platonic Representation Hypothesis tracks emergent chip program alignment across scaled unimodal models.
 - **Industrial Lab Signal**: Labs deploy CLIP, SigLIP, and SigLIP2 as universal multimodal retrieval and vision-encoder backbones, yet the September 2026 Auto-Comp evaluation (arXiv:2602.02043v2) across 25+ VLMs up to 122B parameters shows universal Swap-vs-Confusion compositional binding gaps even in frontier MLLMs.
 - **Industry Deployment Signal**: Enterprise search, e-commerce, and medical imaging teams rely on contrastive dual-encoders for fast vector retrieval, but hit silent failures when queries depend on attribute binding ('red cube left of blue sphere') or subtle single-stream visual cues absent from brief captions.
 - **Gap Diagnosis**: Labs treat large-scale contrastive pretraining as solved grounding, while both InfoNCE theory and 2026 Auto-Comp benchmarks confirm that pure shared-view matching discards modality-unique signal and leaves compositional binding vulnerable to low-entropy distractors.

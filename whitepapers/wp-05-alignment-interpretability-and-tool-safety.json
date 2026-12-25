@@ -3,8 +3,8 @@
   "code": "WP-05",
   "slug": "wp-05-alignment-interpretability-and-tool-safety",
   "pillar_slug": "alignment-interpretability-and-tool-safety",
-  "title": "Why Hard Permission Boundaries Beat Guessing a Model's Intent for Tool Safety",
-  "subtitle": "Polite wording can always be talked around; lasting safety comes from hard permission limits, spending caps, and signed action records on every live tool.",
+  "title": "Hard Tool Permission Checks Beat Internal Model Monitors for Live Safety",
+  "subtitle": "Polite chat rules can always be bypassed by hidden text; real safety comes from outside permission checks, spending caps, and signed records on every live tool.",
   "north_star_id": "agent-os",
   "north_star_name": "AgentOS — Verifier-Caged Software Factories & Bounded Execution",
   "fundamental_limit": "boundary_constraint",
@@ -59,7 +59,7 @@
   },
   "familiar_situation": "Using a dedicated read-only database password for a reporting script instead of asking the script politely not to delete tables.",
   "what_analogy_does_not_preserve": "Database permissions cannot judge subtle semantic misuse inside allowed read queries, where monitoring probes still add value.",
-  "answer_changing_condition": "Hard locks stop forbidden tools, but a helper can still cause harm inside an allowed tool (such as sending a bad email to a permitted address), so live anomaly checks and human review for high-stakes actions remain needed.",
+  "answer_changing_condition": "Minimal permission locks stop forbidden actions cleanly, yet they cannot decide which of two conflicting human preferences an allowed reply should favor.",
   "transfer_puzzle": {
     "scenario": "A company gives its support bot admin refund keys and relies on a prompt-injection detector model to stop fraudulent refunds.",
     "question": "Why will attackers eventually steal funds, and what boundary change stops them?"
@@ -304,7 +304,7 @@
     },
     {
       "path": "research/deep-surveys/alignment-interpretability-and-tool-safety.md",
-      "sha256": "4aea2c5709449662d3fb3e6b80a8210e0465f5541bb072011d2098c1c803eb32",
+      "sha256": "7ac08198b3546058d867e427348b4a69ae3a9dfdbc09393a4f47222812759af1",
       "inspection_scope": "complete_source_read"
     }
   ],

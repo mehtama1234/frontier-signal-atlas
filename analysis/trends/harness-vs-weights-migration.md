@@ -43,7 +43,7 @@
 
 **Transfer puzzle**: A startup built 40 custom prompt rules and a 4-stage retry scaffold for a 2025 model. After upgrading to a 2026 frontier model, task completion barely improves and latency doubles. Why, and what should they do?
 
-- **Strong**: Diagnoses scaffold drag (old workarounds displacing better native model habits and adding turns/tokens), ablates the harness on their eval suite, strips redundant rules, and keeps only domain-specific constraints and verifiers.
+- **Strong**: Diagnoses scaffold drag (old workarounds displacing better native model habits and adding turns/word pieces), ablates the harness on their eval suite, strips redundant rules, and keeps only domain-specific constraints and verifiers.
 - **Partial**: Suggests simplifying prompts for speed without running controlled ablations to see which harness rules now hurt.
 - **Misconception**: Assumes every harness guardrail that helped an older model automatically helps a newer model.
 
@@ -56,6 +56,6 @@
 
 **Course-Repo Anchors**:
 - `cmu-11768-ai-agents-concepts-research` — `analysis/why-ladder/harness_vs_weights_loop.json`: Pins CMU 11-768 Lecture 1 harness-vs-training thesis and Assignment 1 ReAct scaffold.
-- `cmu-11768-ai-agents-concepts-research` — `analysis/why-ladder/kv_cache_prefix_and_context_compaction.json`: Pins Lecture 3 KV-cache prefix stability and 6k-token pinned-rule compaction.
+- `cmu-11768-ai-agents-concepts-research` — `analysis/why-ladder/kv_cache_prefix_and_context_compaction.json`: Pins Lecture 3 Saved Short-Term Memory prefix stability and 6k-word-piece pinned-rule compaction.
 
 **Scope limits**: Grounded in CMU 11-768 Lectures 1, 3, 4, and 20 plus deterministic Labs 1 and 2; the exact half-life of a harness patch varies by domain specificity.

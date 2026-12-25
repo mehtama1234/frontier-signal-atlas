@@ -28,7 +28,7 @@
     {
       "repo": "david-mackay-information-theory-concepts-research",
       "mechanism": "Marginal-evidence Occam's razor",
-      "bound": "Judging models by peak in-sample score without integrating parameter uncertainty systematically crowns overfit models."
+      "bound": "Judging models by peak in-sample score without integrating parameter uncertainty systematically crowns sample-memorizing models."
     }
   ],
   "two_week_prototype": "Replay 12 months of sliced model-eval runs (mix of 5-item rare slices and 1,000-item majority slices) comparing raw slice gating vs. hierarchical partially-pooled credible intervals + DAG collider linting; measure false promotion and false rollback rates.",

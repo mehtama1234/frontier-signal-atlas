@@ -11,7 +11,7 @@
   "claims_allowed": false,
   "fundamental_limit": "information",
   "core_claim": "Information-theoretic bit bounds and convex dual gaps provide hard, checkable certificates of how close compression or resource allocation is to optimal.",
-  "mechanism_delta": "Replaces heuristic stopping criteria with explicit entropy limits and primal-dual optimality gaps.",
+  "mechanism_delta": "Replaces rule-of-thumb stopping criteria with explicit entropy limits and primal-dual optimality gaps.",
   "verified_vs_unverified": {
     "establishes": "Establishes verifiable lower bounds on compression distortion and resource scheduling suboptimality.",
     "does_not_establish": "Does not yield tight certificates for deeply non-convex neural training trajectories without convex relaxations."

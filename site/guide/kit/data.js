@@ -155,7 +155,7 @@ window.FSA = {
   },
   {
    "id": "N-21",
-   "v": "32 · 28 · 20 · 15 · 2",
+   "v": "34 · 28 · 20 · 15 · 0",
    "what": "Drafts that are deploying · inflecting · emerging · bottlenecked · maturing",
    "ev": "worked out",
    "src": "analysis/trends/*.json (maturity)",

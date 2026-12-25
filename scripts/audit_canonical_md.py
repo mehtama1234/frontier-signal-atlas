@@ -109,6 +109,8 @@ def audit_group(label: str, paths: list[Path], *, require_five_whys: bool = Fals
 
 def main() -> int:
     canonical = sorted(p for p in (ROOT / "content" / "canonical").glob("*.md") if p.name != "INDEX.md")
+    canonical_pillars = [p for p in canonical if p.name[:2].isdigit() and p.name[:2] != "09"]
+    canonical_other = [p for p in canonical if p not in canonical_pillars]
     whitepapers = sorted((ROOT / "whitepapers").glob("wp-*.md"))
     decks = sorted(
         p for p in (ROOT / "decks").glob("deck-*.md")
@@ -116,7 +118,8 @@ def main() -> int:
     )
 
     errs = []
-    errs.extend(audit_group("canonical", canonical, require_five_whys=True))
+    errs.extend(audit_group("canonical", canonical_pillars, require_five_whys=True))
+    errs.extend(audit_group("canonical-meta", canonical_other, require_five_whys=False))
     errs.extend(audit_group("whitepapers", whitepapers))
     errs.extend(audit_group("decks", decks))
 

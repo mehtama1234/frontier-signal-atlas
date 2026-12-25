@@ -1,11 +1,11 @@
-# Paper Finding: Verifiable-Reward RL vs. Learned Preference Hacking in Multi-Step Reasoning
+# Verifiable-Reward RL vs. Learned Preference Hacking in Multi-Step Reasoning
 
 - **Slug:** `rlvr-verifiable-rewards-reasoning` | **Year:** `2026` | **Lens:** `industrial_lab` | **Venue / Source:** rl-first-principles & CS329A Verifiable Reasoning Literature
 - **Fundamental Limit:** `incentive_or_proxy_gap` | **North-Star OS:** `atlas-os`, `agent-os`
 - **Pinned Provenance:** `rl-first-principles/source-passes/deepseek-r1.md` (`sha256:37589fc96076`, `complete_source_read`)
 - **Review Gate:** `draft_awaiting_meaning_review` (`claims_allowed: false`)
 
-## 5-Part Finding Kernel
+## 5-Part Core Finding
 1. **Core Claim:** Replacing soft learned preference judges with executable binary checks prevents best-of-N search from exploiting grader loopholes.
 2. **Mechanism Delta:** Moves reward supervision from a learned proxy scorer to deterministic unit-test and proof-checker execution.
 3. **What It Establishes:** Establishes that verifier-gated rollouts keep true pass rate rising as search budget scales where noisy proxy judges peak and fall.

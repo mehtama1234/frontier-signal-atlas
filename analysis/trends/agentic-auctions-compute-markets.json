@@ -22,7 +22,7 @@
     "why_that_matters": "It directly addresses the incentive_or_proxy_gap between a bidder's private valuation and their reported bid, while proving that any change to the payment rule, value structure, or budget constraint reopens strategic shading.",
     "fundamental_limit": "incentive_or_proxy_gap",
     "simple_picture": "In a sealed-bid compute auction where the top bidder wins GPU time and pays the second-highest bid, bidding below true value risks losing needed capacity, while bidding above true value risks overpaying for the slot.",
-    "disproof_test": "If bidders share a common uncertain value (like an oil lease) or face tight multi-round budgets and quality multipliers, truthful bidding will fail by losing money to the winner's curse or exhausting budgets early, disproving the claim that second-price wording alone enforces honesty."
+    "disproof_test": "If bidders share a common uncertain value (such as an oil lease) or face tight multi-round budgets and quality multipliers, truthful bidding will fail by losing money to the winner's curse or exhausting budgets early, disproving the claim that second-price wording alone enforces honesty."
   },
   "mml": {
     "layer_1": {

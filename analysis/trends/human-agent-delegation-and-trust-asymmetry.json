@@ -19,9 +19,9 @@
   "why_ladder": {
     "what_changed": "Agent interfaces and collaboration protocols shifted from silent full-autonomy generation inside legacy IDEs to plan-first clarification, minimal scoped diffs, attached verification evidence, and async trace-review surfaces.",
     "why_it_helps": "Clarifying ambiguous goals before executing stops twenty-turn wasted runs, while concise diffs paired with automated test proof let human reviewers verify outcomes in seconds instead of reverse-engineering huge edits.",
-    "why_that_matters": "It resolves the information bottleneck of generation-verification asymmetry: when producing 1,000 lines of output costs pennies, human attention—not token speed—governs safe delegation.",
+    "why_that_matters": "It resolves the information bottleneck of generation-verification asymmetry: when producing 1,000 lines of output costs pennies, human attention—not word piece speed—governs safe delegation.",
     "fundamental_limit": "information",
-    "simple_picture": "An architect who confirms your budget with a five-line sketch before drawing a hundred blueprints, then attaches the structural inspection stamp to the final plan.",
+    "simple_picture": "An architect who confirms your budget with a five-line sketch before drawing a hundred floor plans, then attaches the structural inspection stamp to the final plan.",
     "disproof_test": "If human goals were always 100% unambiguous upfront and verifying a 2,000-line AI diff took zero human effort, clarification protocols and evidence-backed review surfaces would add pure friction."
   },
   "mml": {

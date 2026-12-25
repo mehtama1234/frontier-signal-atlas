@@ -3,8 +3,8 @@
   "code": "WP-02",
   "slug": "wp-02-memory-bandwidth-serving-and-hardware-codesign",
   "pillar_slug": "memory-bandwidth-serving-and-hardware-codesign",
-  "title": "Why Moving Data Costs More Time Than Doing the Math on Modern Chips",
-  "subtitle": "Modern AI chips finish arithmetic far faster than memory wires can feed them, so cutting bytes moved per word and splitting prompt reading from word-by-word writing delivers real serving speed.",
+  "title": "Moving Stored Numbers Over Wires Costs More Time Than Multiplying Them on Modern Chips",
+  "subtitle": "Modern AI chips finish math far faster than memory wires can feed them, so shrinking bytes moved, reusing saved prompt notes, and splitting prompt reading from word writing drive real speed.",
   "north_star_id": "fabric-os",
   "north_star_name": "FabricOS — Roofline-Native Serving, KV Fabric & Quorum State",
   "fundamental_limit": "waiting_or_movement",
@@ -25,28 +25,28 @@
   "five_whys": [
     {
       "step": 1,
-      "question": "Why does writing one word at a time leave fast AI chips mostly idle?",
-      "answer": "The chip must fetch the entire set of stored model weights from main memory just to produce one single word."
+      "question": "Why 1: Why does writing one word at a time leave fast chips mostly idle?",
+      "answer": "The chip must haul the entire set of stored numbers from main memory just to pick one single word."
     },
     {
       "step": 2,
-      "question": "Why is fetching data from memory slower than doing math on the chip?",
-      "answer": "Sending electrical signals across wires between memory chips and the processor takes far more time and energy than multiplying numbers already inside the processor."
+      "question": "Why 2: Why is moving data from memory slower than doing math on the chip?",
+      "answer": "Sending electrical signals across wires between memory and the processor takes far more time and power than multiplying numbers already inside the processor."
     },
     {
       "step": 3,
-      "question": "Why do long conversations make this slowdown much worse?",
-      "answer": "Every earlier word leaves behind saved context notes in memory that must also be fetched across the same wires on every new word."
+      "question": "Why 3: Why do long conversations make this slowdown much worse?",
+      "answer": "Every earlier word leaves behind saved notes in memory that must also be fetched on every new word."
     },
     {
       "step": 4,
-      "question": "Why does mixing long prompt reading and single-word writing on one chip cause delays?",
-      "answer": "Reading a long prompt uses all the chip's math units at once, stalling single-word writers that are waiting for memory wires."
+      "question": "Why 4: Why does mixing reading long questions and writing single words on one machine cause delays?",
+      "answer": "Reading a long question hogs the chip while single-word writers wait in line for memory wires."
     },
     {
       "step": 5,
-      "question": "What hard limit sits at the bottom?",
-      "answer": "Waiting on Data Movement: wire bandwidth and energy per moved byte — not raw math speed — cap live answering until you shrink bytes moved per word."
+      "question": "Why 5: What hard limit sits at the bottom?",
+      "answer": "Waiting on Data Movement: the speed of moving bytes over wires—not raw math speed—caps live answers until you shrink the bytes moved per word."
     }
   ],
   "why_ladder": {
@@ -59,7 +59,7 @@
   },
   "familiar_situation": "Bringing a full tray of ingredients to the counter once instead of walking back to the pantry for every single spoonful.",
   "what_analogy_does_not_preserve": "Chip memory has strict byte capacities, so overflowing on-chip scratchpad forces extra trips that a kitchen counter rarely punishes as sharply.",
-  "answer_changing_condition": "When a model is shrunk too aggressively on sensitive math or coding steps, rounding errors degrade answer quality; and when batch sizes are huge during long prompt reads, raw math speed takes over again.",
+  "answer_changing_condition": "When a server groups hundreds of users into one large batch or reads a massive dense prompt, arithmetic circuits saturate first and shrinking wire bytes stops speeding up execution.",
   "transfer_puzzle": {
     "scenario": "A warehouse robot can pick 100 items per minute once at a bin, but takes 40 seconds to drive between aisles. Management buys a robot arm that picks 200 items per minute.",
     "question": "Why does order throughput barely change, and what operational change actually speeds it up?"
@@ -375,7 +375,7 @@
     },
     {
       "path": "research/deep-surveys/memory-bandwidth-serving-and-hardware-codesign.md",
-      "sha256": "8b65d7337560183192de370ee24811bec99428b55ea742ef288b382e11a2a82b",
+      "sha256": "9f4c931a0fab0557425c8805f0f8196a63a96f0a991cc1090c75c75ae5ae3dcb",
       "inspection_scope": "complete_source_read"
     }
   ],

@@ -1,6 +1,6 @@
 {
   "slug": "straight-ot-flow-matching-compliance",
-  "title": "Straight Optimal-Transport Flow Policies Paired With Soft Impedance Compliance",
+  "title": "Straight Optimal-Transport Flow Policies Paired With Soft Spring-Force Compliance",
   "venue_or_source": "MIT 6.S184 Flow Matching & MIT 6.4210 Manipulation Literature",
   "year": 2026,
   "lens": "academia",
@@ -11,7 +11,7 @@
   "claims_allowed": false,
   "fundamental_limit": "waiting_or_movement",
   "core_claim": "Straightening generative action trajectories to 4 solver steps while commanding compliant spring stiffness eliminates millimeter-jitter contact jams.",
-  "mechanism_delta": "Replaces 50-step curved diffusion + rigid high-gain tracking with 4-step optimal-transport flow + compliant impedance control.",
+  "mechanism_delta": "Replaces 50-step curved diffusion + rigid high-gain tracking with 4-step optimal-transport flow + compliant soft spring-force control.",
   "verified_vs_unverified": {
     "establishes": "Establishes >10x inference speedup and bounded contact forces under 2 mm sensing jitter in tabletop insertion tasks.",
     "does_not_establish": "Does not establish full heavy-load precision where ultra-soft gains sag under external gravity disturbances."

@@ -12,11 +12,11 @@
 ### Theme: Information Theory, Convex Duality & Causal-Bayesian Rigor
 *What hard mathematical floors govern compression, global optimization certificates, and causal claims from messy data?*
 
-#### Shannon Coding Floors, KL Mismatch & Subword Token Compression (`analysis/trends/shannon-coding-limits-and-llm-compression.json`)
+#### Shannon Coding Floors, KL Mismatch & Subword Text Compression (`analysis/trends/shannon-coding-limits-and-llm-compression.json`)
 - **Maturity:** `deploying` | **Limit:** `information` | **Pinned Source:** `david-mackay-information-theory-concepts-research/analysis/why-ladder/shannon-source-coding-limit.json` (`sha256:8e304f73bfae`)
-- **Academia:** David MacKay's ITILA and Stanford CS336 (Spring 2026) prove that next-token cross-entropy loss is literally average compressed message length: Shannon entropy sets the unbreakable floor and KL divergence measures exact extra bits wasted by model mismatch.
-- **Industrial Lab:** Pretraining labs evaluate tokenizers by bytes-per-token fertility and treat frontier language modeling as universal lossless compression across text, code, and multimodal streams.
-- **Industry:** Production LLM teams routinely overlook tokenizer mismatch on non-English languages, JSON, and domain logs—paying 2x–4x extra inference tokens and latency purely from poor coding efficiency.
+- **Academia:** David MacKay's ITILA and Stanford CS336 (Spring 2026) prove that next-word cross-entropy loss is literally average compressed message length: Shannon entropy sets the unbreakable floor and KL divergence measures exact extra bits wasted by model mismatch.
+- **Industrial Lab:** Pretraining labs evaluate text encoders by bytes-per-unit fertility and treat frontier language modeling as universal lossless compression across text, code, and multimodal streams.
+- **Industry:** Production LLM teams routinely overlook tokenizer mismatch on non-English languages, JSON, and domain logs—paying 2x–4x extra inference text units and latency purely from poor coding efficiency.
 - **Gap Diagnosis:** Teams treat cross-entropy as an abstract ML score and tokenization as a minor preprocessing detail, whereas MacKay's coding theorem proves every extra bit of mismatch translates directly into sequence length, memory, and dollar cost.
 - **Disproof Test:** Falsified if any lossless tokenizer or language model compresses uniformly random bytes below raw fixed-width length without collisions.
 
@@ -25,7 +25,7 @@
 - **Academia:** Stanford EE364A (Boyd & Vandenberghe) proves that convex formulations eliminate non-global local traps, produce exact primal-dual optimality certificates under Slater's condition, and solve hard constraints in polynomial time via log-barrier paths.
 - **Industrial Lab:** Control, robotics, and ML-systems labs embed fast convex QPs/SOCPs (OSQP, Clarabel, GCS) inside real-time safety filters, resource schedulers, and motion planners where formal optimality guarantees are non-negotiable.
 - **Industry:** Cloud routing, power-grid dispatch, and portfolio engines rely on convex relaxations and KKT shadow prices to prove global optimality and pinpoint exact active bottlenecks in milliseconds.
-- **Gap Diagnosis:** Deep-learning engineers often default to heuristic non-convex gradient search even on subproblems (routing, safety projection, resource allocation) that have exact convex formulations with zero-gap certificates.
+- **Gap Diagnosis:** Deep-learning engineers often default to rule-of-thumb non-convex search even on subproblems (routing, safety projection, resource allocation) that have exact convex formulations with zero-gap certificates.
 - **Disproof Test:** Adding discrete integer choices or non-convex ripples breaks the single-bowl guarantee and opens a non-zero duality gap.
 
 #### Causal DAGs, Collider Bias Traps & Hierarchical Partial Pooling (`analysis/trends/causal-dags-collider-traps-and-partial-pooling.json`)
@@ -47,18 +47,18 @@
 ### Theme: Distributed Consensus, Parallel Silicon & Production AI Assurance
 *How do memory bandwidth, quorum agreement, and live feedback loops decide whether AI systems survive real traffic?*
 
-#### IO-Aware Kernels, Cache Tiling & Operator Fusion at the Roofline (`analysis/trends/io-aware-kernels-and-roofline-tiling.json`)
+#### IO-Aware Compute Routines, Cache Tiling & Operator Fusion at the Roofline (`analysis/trends/io-aware-kernels-and-roofline-tiling.json`)
 - **Maturity:** `deploying` | **Limit:** `waiting_or_movement` | **Pinned Source:** `stanford-cs336-lm-from-scratch-concepts-research/analysis/why-ladder/flash-attention-tiling.json` (`sha256:d1dae4cc4f0a`)
-- **Academia:** Stanford CS336 (Spring 2026), CMU 10-714 (Fall 2026), and Stanford CS149 show that arithmetic intensity—not peak FLOPs—governs modern AI kernel speed, motivating SRAM-tiled FlashAttention, cache-blocked GEMM, and elementwise operator fusion.
-- **Industrial Lab:** AI compiler and kernel teams (Triton, FlashAttention-3/4, torch.compile, Cutlass) co-design fused tiled kernels and zero-copy strided views to eliminate HBM round-trips.
-- **Industry:** Serving teams cut GPU cluster bills by 2x–5x simply by replacing unfused eager PyTorch ops and naive O(N^2) attention with IO-aware fused kernels—without changing a single weight.
-- **Gap Diagnosis:** Practitioners still optimize FLOP counts on paper while ignoring HBM bytes moved; a 'fewer-FLOP' layer that reads HBM twice often runs slower than a fused higher-FLOP kernel that stays in SRAM.
-- **Disproof Test:** If a fused kernel overflows per-thread registers or SRAM tile size, values spill back to slow memory and erase the speedup.
+- **Academia:** Stanford CS336 (Spring 2026), CMU 10-714 (Fall 2026), and Stanford CS149 show that arithmetic intensity—not peak FLOPs—governs modern AI compute-routine speed, motivating SRAM-tiled attention, cache-blocked GEMM, and elementwise operator fusion.
+- **Industrial Lab:** AI compiler and low-level runtime teams (Triton, tiled-attention v3/v4, torch.compile, Cutlass) co-design fused tiled routines and zero-copy strided views to eliminate HBM round-trips.
+- **Industry:** Serving teams cut GPU cluster bills by 2x–5x simply by replacing unfused eager PyTorch ops and naive O(N^2) attention with IO-aware fused routines—without changing a single weight.
+- **Gap Diagnosis:** Practitioners still optimize FLOP counts on paper while ignoring HBM bytes moved; a 'fewer-FLOP' layer that reads HBM twice often runs slower than a fused higher-FLOP routine that stays in SRAM.
+- **Disproof Test:** If a fused compute routine overflows per-thread registers or SRAM tile size, values spill back to slow memory and erase the speedup.
 
 #### Sharded State Parallelism, Amdahl Ceilings & Surface-to-Volume Locality (`analysis/trends/sharded-training-and-surface-to-volume-locality.json`)
 - **Maturity:** `deploying` | **Limit:** `waiting_or_movement` | **Pinned Source:** `stanford-cs149-parallel-computing-concepts-research/analysis/why-ladder/amdahls-law-serial-bottleneck.json` (`sha256:a0ef5e5f89b6`)
 - **Academia:** Stanford CS149 and CS336 (Spring 2026) quantify the hard laws of multi-node scaling: Amdahl's serial ceiling, FSDP/ZeRO state sharding, SIMD warp coherence, and 2D/3D surface-to-volume communication ratios.
-- **Industrial Lab:** Frontier training stacks orchestrate 3D parallelism (FSDP + tensor + pipeline + context parallelism) with overlapped all-gather/reduce-scatter collectives to keep 10,000+ GPUs above 40% MFU.
+- **Industrial Lab:** Frontier training stacks orchestrate 3D parallelism (FSDP + matrix-slice + pipeline + context parallelism) with overlapped all-gather/reduce-scatter collectives to keep 10,000+ GPUs above 40% MFU.
 - **Industry:** Companies scaling training from 1 node to 16 nodes frequently hit 3x speedups instead of 16x because single-threaded CPU data loaders, un-overlapped collectives, or straggler GPUs trigger Amdahl's cap.
 - **Gap Diagnosis:** Teams buy bigger GPU clusters before profiling serial fractions and network-to-compute ratios, hitting Amdahl's 10% serial wall (9.9x ceiling on 1,000 cores) immediately.
 - **Disproof Test:** If inter-node bandwidth drops below the layer's communication-to-compute ratio, overlapping fails and every GPU stalls waiting on all-gather packets.
@@ -87,9 +87,9 @@
 - **Measured Simulation Summary (`data/bet-results.json`):** Across 12 simulated releases with 10 small slices (n=6, true acc 82%), raw slice gating triggered 4/12 false rollbacks vs. 1/12 under hierarchical partial pooling (75% reduction).
 - **Kill-Criteria Check:** Pass: false-rollback reduction 75% exceeds 50% hypothesis bar without masking global regressions.
 
-### Roofline-Fused Kernel Serving Paired With Idempotent Quorum State for Fleet Agents (`analysis/bets/roofline-fused-serving-with-idempotent-quorum-state.json`)
+### Roofline-Fused Routine Serving Paired With Idempotent Quorum State for Fleet Agents (`analysis/bets/roofline-fused-serving-with-idempotent-quorum-state.json`)
 - **Colliding Limits:** `waiting_or_movement` × `information` | **Benchmark Verdict:** `PROCEED`
-- **Hypothesis:** Co-designing IO-aware fused inference kernels (cutting GPU HBM waits) with an idempotent Raft-backed tool-execution ledger cuts end-to-end multi-step agent p99 latency by >35% while eliminating 100% of duplicate tool side effects under network retries.
+- **Hypothesis:** Co-designing IO-aware fused inference routines (cutting GPU HBM waits) with an idempotent Raft-backed tool-execution ledger cuts end-to-end multi-step agent p99 latency by >35% while eliminating 100% of duplicate tool side effects under network retries.
 - **Measured Simulation Summary (`data/bet-results.json`):** Fused attention + idempotent Raft ledger cut step latency from 140 ms to 83 ms (40.7% faster) and eliminated all 17 duplicate external tool mutations under 15% packet drop.
 - **Kill-Criteria Check:** Pass: quorum commit overhead is 9.6% (<20% kill ceiling) with 0 duplicate side effects.
 

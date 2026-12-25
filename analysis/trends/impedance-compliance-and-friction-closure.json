@@ -53,7 +53,7 @@
       "precise_terms": [
         {
           "term": "Impedance control",
-          "plain_anchor": "Making a robot arm respond like a programmable spring and damper on contact",
+          "plain_anchor": "Making a robot arm act as a programmable spring and damper on contact",
           "role": "Caps peak jamming forces under inevitable millimeter perception error."
         },
         {

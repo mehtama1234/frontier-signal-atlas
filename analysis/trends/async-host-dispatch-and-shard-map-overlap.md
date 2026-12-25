@@ -11,27 +11,27 @@
 ## Three-Lens Triangulation (Academia · Industrial Lab · Industry)
 
 - **Academia Signal**: JAX ML Scaling Book principles quantify how synchronous Python scalar reads drain accelerator command queues and how whole-graph XLA fusion collapses memory-bound elementwise chains into single SRAM passes.
-- **Industrial Lab Signal**: Frontier TPU/GPU training stacks combine `jax.jit` async dispatch, explicit `shard_map` collective overlap, and Python-embedded kernel DSLs (Pallas / CuTe-DSL, 20-30x faster compile than C++ templates, arXiv:2603.05451).
+- **Industrial Lab Signal**: Frontier TPU/GPU training stacks combine `jax.jit` async dispatch, explicit `shard_map` collective overlap, and Python-embedded chip program DSLs (Pallas / CuTe-DSL, 20-30x faster compile than C++ templates, arXiv:2603.05451).
 - **Industry Deployment Signal**: Teams debugging low MFU on multi-node clusters repeatedly discover that per-step loss printing, metric logging, or silent GSPMD resharding copies stall thousands of chips between steps.
-- **Gap Diagnosis**: Engineers profile individual kernel math operations while missing host-to-device feedback barriers and compiler-inserted resharding collectives that leave accelerators idle between steps.
+- **Gap Diagnosis**: Engineers profile individual chip program math operations while missing host-to-device feedback barriers and compiler-inserted resharding collectives that leave accelerators idle between steps.
 
 ## 5-Rung Why-Ladder
 
 1. **What changed**: Whole-graph compilation (`jax.jit`), asynchronous host-device dispatch, operator fusion, and explicit `shard_map` collective placement replace eager un-fused ops and per-step host sync.
 2. **Why it helps**: Enqueuing future compiled steps ahead of time keeps hardware streams full, while explicit `shard_map` collectives overlap network transfers with math instead of triggering silent resharding stalls.
 3. **Why that matters** (`feedback_or_delay`): Synchronous host feedback barriers and un-overlapped collectives drain the execution queue, wasting huge fractions of cluster throughput.
-4. **Simple picture**: A waiter who hands the kitchen ten order tickets in advance so the cooks never stop chopping, versus a waiter who waits for a printed receipt from each dish before placing the next order.
+4. **Simple picture**: A shop dispatcher who hands the machine floor ten work tickets in advance so the cutters never stop running, versus a dispatcher who waits for a signed completion slip from each part before issuing the next ticket.
 5. **Disproof test**: Simulate a 100-step loop comparing eager un-fused ops plus per-step host sync against JIT-fused async dispatch (logging every 50 steps) with 80% collective overlap; if stall time does not drop sharply, the dispatch-delay explanation is falsified.
 
 ## MML 3-Layer Plain-Language Brief
 
 ### Layer 1 — Everyday Words First
 
-**Everyday words**: `ticket`, `kitchen`, `receipt`, `bundle`, `wait`
+**Everyday words**: `ticket`, `workshop`, `receipt`, `bundle`, `wait`
 
 **Question & purpose**: Why can printing one number inside a training loop stall a thousand chips?
 
-**Plain answer**: Fast frameworks drop work tickets ahead of time so the chip kitchen never runs dry, while compiling bundles small steps into one pass. Printing a loss number forces the host to stop and wait for a receipt before sending the next ticket. Moving logging out of the loop keeps queues full.
+**Plain answer**: Fast frameworks drop work tickets ahead of time so the chip workshop never runs dry, while compiling bundles small steps into one pass. Printing a loss number forces the host to stop and wait for a receipt before sending the next ticket. Moving logging out of the loop keeps queues full.
 
 **What flips the answer**: If each compiled step already takes many seconds of heavy math, a one-millisecond wait per step barely matters.
 

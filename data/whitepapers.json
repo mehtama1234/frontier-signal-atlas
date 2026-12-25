@@ -253,7 +253,7 @@
         },
         {
           "path": "data/vision-map.json",
-          "sha256": "9622a0e0e092addc0e59cbf8d66cd6178012bfe673dfcb97ec93547188699967",
+          "sha256": "28eedc0b660a2053bb2cb574c28ece182040da3051df25c2a584e3fd199e5141",
           "inspection_scope": "complete_source_read"
         },
         {
@@ -554,7 +554,7 @@
         },
         {
           "path": "research/deep-surveys/verifiable-reasoning-and-data-flywheels.md",
-          "sha256": "ab4f791fe4bc6b6aec4b47b720b2c850b291c351411ba4db2c9f7b10a517de64",
+          "sha256": "43a44bd34544df4d48cfd409d2cf2e1a72c8120c4d1e1bd7c0d2f20f738b1908",
           "inspection_scope": "complete_source_read"
         }
       ],
@@ -590,8 +590,8 @@
       "code": "WP-02",
       "slug": "wp-02-memory-bandwidth-serving-and-hardware-codesign",
       "pillar_slug": "memory-bandwidth-serving-and-hardware-codesign",
-      "title": "Why Moving Data Costs More Time Than Doing the Math on Modern Chips",
-      "subtitle": "Modern AI chips finish arithmetic far faster than memory wires can feed them, so cutting bytes moved per word and splitting prompt reading from word-by-word writing delivers real serving speed.",
+      "title": "Moving Stored Numbers Over Wires Costs More Time Than Multiplying Them on Modern Chips",
+      "subtitle": "Modern AI chips finish math far faster than memory wires can feed them, so shrinking bytes moved, reusing saved prompt notes, and splitting prompt reading from word writing drive real speed.",
       "north_star_id": "fabric-os",
       "north_star_name": "FabricOS — Roofline-Native Serving, KV Fabric & Quorum State",
       "fundamental_limit": "waiting_or_movement",
@@ -612,28 +612,28 @@
       "five_whys": [
         {
           "step": 1,
-          "question": "Why does writing one word at a time leave fast AI chips mostly idle?",
-          "answer": "The chip must fetch the entire set of stored model weights from main memory just to produce one single word."
+          "question": "Why 1: Why does writing one word at a time leave fast chips mostly idle?",
+          "answer": "The chip must haul the entire set of stored numbers from main memory just to pick one single word."
         },
         {
           "step": 2,
-          "question": "Why is fetching data from memory slower than doing math on the chip?",
-          "answer": "Sending electrical signals across wires between memory chips and the processor takes far more time and energy than multiplying numbers already inside the processor."
+          "question": "Why 2: Why is moving data from memory slower than doing math on the chip?",
+          "answer": "Sending electrical signals across wires between memory and the processor takes far more time and power than multiplying numbers already inside the processor."
         },
         {
           "step": 3,
-          "question": "Why do long conversations make this slowdown much worse?",
-          "answer": "Every earlier word leaves behind saved context notes in memory that must also be fetched across the same wires on every new word."
+          "question": "Why 3: Why do long conversations make this slowdown much worse?",
+          "answer": "Every earlier word leaves behind saved notes in memory that must also be fetched on every new word."
         },
         {
           "step": 4,
-          "question": "Why does mixing long prompt reading and single-word writing on one chip cause delays?",
-          "answer": "Reading a long prompt uses all the chip's math units at once, stalling single-word writers that are waiting for memory wires."
+          "question": "Why 4: Why does mixing reading long questions and writing single words on one machine cause delays?",
+          "answer": "Reading a long question hogs the chip while single-word writers wait in line for memory wires."
         },
         {
           "step": 5,
-          "question": "What hard limit sits at the bottom?",
-          "answer": "Waiting on Data Movement: wire bandwidth and energy per moved byte — not raw math speed — cap live answering until you shrink bytes moved per word."
+          "question": "Why 5: What hard limit sits at the bottom?",
+          "answer": "Waiting on Data Movement: the speed of moving bytes over wires—not raw math speed—caps live answers until you shrink the bytes moved per word."
         }
       ],
       "why_ladder": {
@@ -646,7 +646,7 @@
       },
       "familiar_situation": "Bringing a full tray of ingredients to the counter once instead of walking back to the pantry for every single spoonful.",
       "what_analogy_does_not_preserve": "Chip memory has strict byte capacities, so overflowing on-chip scratchpad forces extra trips that a kitchen counter rarely punishes as sharply.",
-      "answer_changing_condition": "When a model is shrunk too aggressively on sensitive math or coding steps, rounding errors degrade answer quality; and when batch sizes are huge during long prompt reads, raw math speed takes over again.",
+      "answer_changing_condition": "When a server groups hundreds of users into one large batch or reads a massive dense prompt, arithmetic circuits saturate first and shrinking wire bytes stops speeding up execution.",
       "transfer_puzzle": {
         "scenario": "A warehouse robot can pick 100 items per minute once at a bin, but takes 40 seconds to drive between aisles. Management buys a robot arm that picks 200 items per minute.",
         "question": "Why does order throughput barely change, and what operational change actually speeds it up?"
@@ -962,7 +962,7 @@
         },
         {
           "path": "research/deep-surveys/memory-bandwidth-serving-and-hardware-codesign.md",
-          "sha256": "8b65d7337560183192de370ee24811bec99428b55ea742ef288b382e11a2a82b",
+          "sha256": "9f4c931a0fab0557425c8805f0f8196a63a96f0a991cc1090c75c75ae5ae3dcb",
           "inspection_scope": "complete_source_read"
         }
       ],
@@ -998,8 +998,8 @@
       "code": "WP-03",
       "slug": "wp-03-world-models-and-embodied-physical-control",
       "pillar_slug": "world-models-and-embodied-physical-control",
-      "title": "Why Soft Grips and Short Lookahead Beat Rigid Planning in the Real World",
-      "subtitle": "Stiff motion plans jam on tiny millimeter bumps and long unchecked video forecasts drift; short lookahead, live camera checks, and gentle force limits keep physical robots safe.",
+      "title": "Soft Grips and Short Lookahead Beat Rigid Motion Plans in the Physical World",
+      "subtitle": "Stiff robot plans jam on tiny millimeter bumps and long imagined video rollouts drift away from solid reality; fast camera checks, short lookahead, and gentle force limits keep physical machines safe.",
       "north_star_id": "world-action-os",
       "north_star_name": "World-Action OS — Compliant Embodied Control & 3D World Simulators",
       "fundamental_limit": "feedback_or_delay",
@@ -1054,7 +1054,7 @@
       },
       "familiar_situation": "Inserting a house key into a lock by feeling gentle resistance with your wrist instead of ramming it straight with a locked arm.",
       "what_analogy_does_not_preserve": "Human fingers have dense tactile nerves and sub-millisecond spinal reflexes that visual-only robot cameras lack.",
-      "answer_changing_condition": "Soft compliance alone cannot plan complex multi-room navigation or rare recovery sequences when sensors are blocked by dust, glare, or occlusion.",
+      "answer_changing_condition": "Overly soft spring limits cannot hold exact position against heavy external weights, and overly short lookahead can miss dead-end traps that require a longer detour.",
       "transfer_puzzle": {
         "scenario": "A drone flying through gusty wind switches from a 20-step trajectory planner with stiff motor gains to a 5-step planner with gentle attitude damping.",
         "question": "Why does the drone survive more gusts, and what happens if the wind dies down in a cluttered maze?"
@@ -1510,7 +1510,7 @@
         },
         {
           "path": "research/deep-surveys/world-models-and-embodied-physical-control.md",
-          "sha256": "5df85497ca25bafec82ec9c8f3414e788275822b41bc5fcc19d63f8f2b26b71b",
+          "sha256": "27898e2897a1fb23de76d8523a54959620a4ca6462359a70184038e452e9b6b7",
           "inspection_scope": "complete_source_read"
         }
       ],
@@ -1546,8 +1546,8 @@
       "code": "WP-04",
       "slug": "wp-04-ai-native-software-factories-and-vericoding",
       "pillar_slug": "ai-native-software-factories-and-vericoding",
-      "title": "Why Faster Code Generation Stalls Without Hard Checks and Authority Maps",
-      "subtitle": "Generating code ten times faster only jams human review queues and multiplies silent defects until every edit must pass explicit ownership rules, automated property checks, and isolated test environments.",
+      "title": "Faster Code Generation Stalls Without Hard Automated Checks and Permission Rules",
+      "subtitle": "Generating code ten times faster only jams human review until every change passes explicit ownership lists, automated rule checks, and isolated test rooms.",
       "north_star_id": "agent-os",
       "north_star_name": "AgentOS — Verifier-Caged Software Factories & Bounded Execution",
       "fundamental_limit": "boundary_constraint",
@@ -1602,7 +1602,7 @@
       },
       "familiar_situation": "Airport baggage scanners automatically flag prohibited items so human officers only open flagged bags instead of hand-searching every suitcase.",
       "what_analogy_does_not_preserve": "Baggage rules are relatively static, whereas software invariants evolve as product requirements change.",
-      "answer_changing_condition": "Automated checks only enforce rules that have been written down clearly; deciding what product behavior customers actually want still requires human judgment.",
+      "answer_changing_condition": "Automated gates only enforce rules that someone wrote down. Unstated product goals, trade-offs, and system architecture still require human design review.",
       "transfer_puzzle": {
         "scenario": "A legal team uses software to draft 500 supplier contracts per day instead of 20, but senior counsel must still manually verify liability caps on every page.",
         "question": "Where is the true bottleneck, and what boundary tool removes it?"
@@ -1833,7 +1833,7 @@
         },
         {
           "path": "research/deep-surveys/ai-native-software-factories-and-vericoding.md",
-          "sha256": "16d30e9cfc33c1b8391a5284d239e09afcef696e757b04e89bd2c4e28d007820",
+          "sha256": "d639c2b6db17995a29ef5cdbef9429d427e30453fa8111c5040e916ce03dcc1b",
           "inspection_scope": "complete_source_read"
         }
       ],
@@ -1869,8 +1869,8 @@
       "code": "WP-05",
       "slug": "wp-05-alignment-interpretability-and-tool-safety",
       "pillar_slug": "alignment-interpretability-and-tool-safety",
-      "title": "Why Hard Permission Boundaries Beat Guessing a Model's Intent for Tool Safety",
-      "subtitle": "Polite wording can always be talked around; lasting safety comes from hard permission limits, spending caps, and signed action records on every live tool.",
+      "title": "Hard Tool Permission Checks Beat Internal Model Monitors for Live Safety",
+      "subtitle": "Polite chat rules can always be bypassed by hidden text; real safety comes from outside permission checks, spending caps, and signed records on every live tool.",
       "north_star_id": "agent-os",
       "north_star_name": "AgentOS — Verifier-Caged Software Factories & Bounded Execution",
       "fundamental_limit": "boundary_constraint",
@@ -1925,7 +1925,7 @@
       },
       "familiar_situation": "Using a dedicated read-only database password for a reporting script instead of asking the script politely not to delete tables.",
       "what_analogy_does_not_preserve": "Database permissions cannot judge subtle semantic misuse inside allowed read queries, where monitoring probes still add value.",
-      "answer_changing_condition": "Hard locks stop forbidden tools, but a helper can still cause harm inside an allowed tool (such as sending a bad email to a permitted address), so live anomaly checks and human review for high-stakes actions remain needed.",
+      "answer_changing_condition": "Minimal permission locks stop forbidden actions cleanly, yet they cannot decide which of two conflicting human preferences an allowed reply should favor.",
       "transfer_puzzle": {
         "scenario": "A company gives its support bot admin refund keys and relies on a prompt-injection detector model to stop fraudulent refunds.",
         "question": "Why will attackers eventually steal funds, and what boundary change stops them?"
@@ -2170,7 +2170,7 @@
         },
         {
           "path": "research/deep-surveys/alignment-interpretability-and-tool-safety.md",
-          "sha256": "4aea2c5709449662d3fb3e6b80a8210e0465f5541bb072011d2098c1c803eb32",
+          "sha256": "7ac08198b3546058d867e427348b4a69ae3a9dfdbc09393a4f47222812759af1",
           "inspection_scope": "complete_source_read"
         }
       ],
@@ -2489,7 +2489,7 @@
         },
         {
           "path": "research/deep-surveys/geometry-invariants-and-scientific-discovery.md",
-          "sha256": "c2873be1d42712b4339aebe07fced7c543577a03bb109e4bc692581b03ae56b4",
+          "sha256": "d584cd8ad44f646124b0ea158c7ce46487f79fda10a420f38179c2f790c996fa",
           "inspection_scope": "complete_source_read"
         }
       ],
@@ -2612,7 +2612,7 @@
           "industrial_lab_signal": "Economics and AI research groups build automated bidding agents and auction simulators to test how learning bidders behave under first-price, second-price, and quality-weighted ranking rules with repeated budget constraints.",
           "industry_signal": "Digital ad exchanges and cloud spot-compute markets run automated real-time auctions combining bids with quality scores, reserve thresholds, and budget pacing, forcing advertisers and workload schedulers to deploy automated bid-shading agents.",
           "gap_diagnosis": "Teams routinely cite textbook second-price truthfulness as if calling a platform an auction guarantees honesty, yet real ad and compute markets combine quality scores, multiple slots, shared uncertainty, and budgets where automated bidders must shade bids or risk overpaying.",
-          "disproof_test": "If bidders share a common uncertain value (like an oil lease) or face tight multi-round budgets and quality multipliers, truthful bidding will fail by losing money to the winner's curse or exhausting budgets early, disproving the claim that second-price wording alone enforces honesty.",
+          "disproof_test": "If bidders share a common uncertain value (such as an oil lease) or face tight multi-round budgets and quality multipliers, truthful bidding will fail by losing money to the winner's curse or exhausting budgets early, disproving the claim that second-price wording alone enforces honesty.",
           "source_sha256": "60cfb440e55e35f3"
         },
         {
@@ -2743,7 +2743,7 @@
         },
         {
           "path": "research/deep-surveys/strategic-agents-markets-and-collective-cascades.md",
-          "sha256": "61c33d6ad284bf4a643cd06aa42ec8936fa49df7a31b31075a84ccce333f7537",
+          "sha256": "e8022182a61165dc20b14e22272fd79e8eb9ff055e3060736c2b397fc1e71dac",
           "inspection_scope": "complete_source_read"
         }
       ],
@@ -2767,8 +2767,8 @@
       "code": "WP-08",
       "slug": "wp-08-information-convexity-causality-and-quorum-ops",
       "pillar_slug": "information-convexity-causality-and-quorum-ops",
-      "title": "Why Pooling Small Slices and Locking Shared State Stop False Alarms",
-      "subtitle": "Noisy logs and conflicting server updates break live operations; controlled change tests and majority-vote logs separate real causes from coincidence and stop duplicate writes.",
+      "title": "Group-Averaged Slice Checks and Majority-Vote Logs Stop False Alarms and Double Writes",
+      "subtitle": "Tiny test slices swing from pure chance and dropped network links split server records; blending related slices, running controlled change tests, and requiring majority-vote receipts prevent false rollbacks and silent corruption.",
       "north_star_id": "atlas-os",
       "north_star_name": "AtlasOS — Evidence-Pinned Research & Claim Governance",
       "fundamental_limit": "information",
@@ -2823,7 +2823,7 @@
       },
       "familiar_situation": "A bank wire transfer using a unique transaction ID so clicking Submit twice during bad Wi-Fi sends the money only once.",
       "what_analogy_does_not_preserve": "Bank transfers check exact equality of an ID, whereas causal partial pooling must also guard against confounding variables when blending statistical groups.",
-      "answer_changing_condition": "Requiring majority agreement adds network round-trip latency and pauses writes if fewer than half the servers are reachable, and controlled experiments cannot be run when changing a rule is unsafe or unethical.",
+      "answer_changing_condition": "Heavy averaging across truly unrelated customer groups can hide a sharp local outage if differences between groups are squeezed too hard.",
       "transfer_puzzle": {
         "scenario": "An automated deployment gate rolls back a release whenever any of 15 tiny country slices (5 orders each) dips below 80% success, while a retry worker re-sends failed webhooks without tracking keys.",
         "question": "What two operational failures will occur, and what two mechanisms fix them?"
@@ -3026,7 +3026,7 @@
         },
         {
           "path": "research/deep-surveys/information-convexity-causality-and-quorum-ops.md",
-          "sha256": "fef7b9c054a5d1204b503dfa232e265c3c30468b5d6ed23322571d077ee41a83",
+          "sha256": "f38d56a477b3207238a04ee28d7a5ac4756d638ecea604c80c1e273c5289f26f",
           "inspection_scope": "complete_source_read"
         }
       ],

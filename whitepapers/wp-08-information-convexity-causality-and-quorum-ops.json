@@ -3,8 +3,8 @@
   "code": "WP-08",
   "slug": "wp-08-information-convexity-causality-and-quorum-ops",
   "pillar_slug": "information-convexity-causality-and-quorum-ops",
-  "title": "Why Pooling Small Slices and Locking Shared State Stop False Alarms",
-  "subtitle": "Noisy logs and conflicting server updates break live operations; controlled change tests and majority-vote logs separate real causes from coincidence and stop duplicate writes.",
+  "title": "Group-Averaged Slice Checks and Majority-Vote Logs Stop False Alarms and Double Writes",
+  "subtitle": "Tiny test slices swing from pure chance and dropped network links split server records; blending related slices, running controlled change tests, and requiring majority-vote receipts prevent false rollbacks and silent corruption.",
   "north_star_id": "atlas-os",
   "north_star_name": "AtlasOS — Evidence-Pinned Research & Claim Governance",
   "fundamental_limit": "information",
@@ -59,7 +59,7 @@
   },
   "familiar_situation": "A bank wire transfer using a unique transaction ID so clicking Submit twice during bad Wi-Fi sends the money only once.",
   "what_analogy_does_not_preserve": "Bank transfers check exact equality of an ID, whereas causal partial pooling must also guard against confounding variables when blending statistical groups.",
-  "answer_changing_condition": "Requiring majority agreement adds network round-trip latency and pauses writes if fewer than half the servers are reachable, and controlled experiments cannot be run when changing a rule is unsafe or unethical.",
+  "answer_changing_condition": "Heavy averaging across truly unrelated customer groups can hide a sharp local outage if differences between groups are squeezed too hard.",
   "transfer_puzzle": {
     "scenario": "An automated deployment gate rolls back a release whenever any of 15 tiny country slices (5 orders each) dips below 80% success, while a retry worker re-sends failed webhooks without tracking keys.",
     "question": "What two operational failures will occur, and what two mechanisms fix them?"
@@ -262,7 +262,7 @@
     },
     {
       "path": "research/deep-surveys/information-convexity-causality-and-quorum-ops.md",
-      "sha256": "fef7b9c054a5d1204b503dfa232e265c3c30468b5d6ed23322571d077ee41a83",
+      "sha256": "f38d56a477b3207238a04ee28d7a5ac4756d638ecea604c80c1e273c5289f26f",
       "inspection_scope": "complete_source_read"
     }
   ],

@@ -20,7 +20,7 @@
 1. **What changed**: Instead of training a robot policy only on scarce teleoperated action labels (VLA) or waiting for a slow video simulator to imagine every future frame before moving, World-Action Models jointly train future 3D/video prediction and action generation—then skip or overlap visual generation during live execution.
 2. **Why it helps**: Joint future-prediction training forces the shared backbone to learn object motion and contact geometry from broad video data, while direct or overlapped action decoding removes the hundreds of milliseconds of waiting time that would otherwise stall closed-loop physical control.
 3. **Why that matters** (`waiting_or_movement`): Physical robots operate under strict millisecond control clocks; waiting for a heavy world simulator to render future frames before every joint command turns small contact slips into dropped objects or collisions.
-4. **Simple picture**: Picture a tennis player who watches hours of match film during practice to read spin and bounce, then reacts on court in a split second without pausing mid-swing to replay a full slow-motion video in their head.
+4. **Simple picture**: A tennis player who watches hours of match film during practice to read spin and bounce, then reacts on court in a split second without pausing mid-swing to replay a full slow-motion video in their head.
 5. **Disproof test**: If a World-Action Model that skips visual step-by-step trial at test time drops to the exact same success rate as a pure action-only VLA on novel objects, or if imagine-then-act at 810 ms beats direct 190 ms control on fast dynamic catches, then decoupling test-time imagination is not preserving the physical gain.
 
 ## MML 3-Layer Plain-Language Brief
@@ -37,7 +37,7 @@
 
 ### Layer 2 — Familiar Analogy & Transfer
 
-**Familiar situation**: A carpenter who builds spatial intuition over years of measuring and cutting wood, then adjusts a saw cut in milliseconds by feel without stopping to draft a new blueprint mid-stroke.
+**Familiar situation**: A carpenter who builds spatial intuition over years of measuring and cutting wood, then adjusts a saw cut in milliseconds by feel without stopping to draft a new scale drawing mid-stroke.
 
 **What the analogy does not preserve**: A human carpenter smoothly switches between fast reflex and deliberate mental simulation, whereas current WAM architectures must explicitly choose or overlap separate action and future-prediction compute paths at inference time.
 
