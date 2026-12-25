@@ -37,7 +37,7 @@ Between 2026 and 2031, every major trend and subtrend across research labs and i
 ## 4. How the Stack Shifts From 2026 to 2028 to 2031
 *A clear three-stage map of what becomes cheap commodity versus where lasting advantage moves.*
 
-1. **2026–2027 (Today's Bottleneck):** Base text generation commoditizes rapidly. Immediate wins come from 4-bit memory packing, exact pass-fail test gates for code, external tool permission vaults, and look-ahead power caps.
+1. **2026–2027 (Today's Bottleneck):** Base text generation turns into a cheap everyday tool rapidly. Immediate wins come from 4-bit memory packing, exact pass-fail test gates for code, external tool permission vaults, and look-ahead power caps.
 2. **2028–2029 (The Integration Wall):** Inter-chip wire speed, multi-agent coordination, and private failure logs separate leaders from laggards. Companies with verified bench logs in materials, bio, and robotics pull far ahead of teams relying on public web data.
 3. **2030–2031 (Mature Verified Stack):** Hardware-aware routing per watt, self-checking software factories, and force-safe physical robotics become standard infrastructure. Margin concentrates permanently in exact verifiers, patented physical layouts, and proprietary failure records.
 
