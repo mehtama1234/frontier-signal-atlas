@@ -1150,19 +1150,17 @@ def build_startup_landscape_deck(
 
 def render_deck_md(deck: dict[str, Any]) -> str:
     lines = [
-        f"# {deck['code']}: {deck['title']}",
+        f"# {deck['title']}",
         "",
-        f"> **{deck['subtitle']}**",
+        f"> {deck['subtitle']}",
         *([f">", f"> {deck['opening']}"] if deck.get("opening") else []),
-        ">",
-        f"> **For:** {deck['audience']} · **Length:** about {deck['duration_min']} minutes, {deck['slide_count']} slides · `review_status: {deck['review_status']}` · `claims_allowed: false` (no claim is approved until a person finishes the Meaning Review)",
         "",
     ]
     for s in deck["slides"]:
         lines.extend([
-            f"---",
-            f"## Slide {s['number']}: {s['title']}",
-            f"*{s['kicker']} · about {s['timing_min']} minutes*",
+            "---",
+            f"## {s['number']}. {s['title']}",
+            f"*{s['kicker']}*" if s.get("kicker") else "",
             "",
             f"**{s['subtitle']}**",
             "",
@@ -1174,6 +1172,7 @@ def render_deck_md(deck: dict[str, Any]) -> str:
             f"> **Speaker Notes:** {s['speaker_notes']}",
             "",
         ])
+    lines.extend(["---", "", "*Draft under human review.*", ""])
     return "\n".join(lines)
 
 
@@ -1236,24 +1235,24 @@ def main() -> int:
         (DECKS_DIR / f"{d['slug']}.md").write_text(render_deck_md(d), encoding="utf-8")
 
     idx_lines = [
-        "# Frontier Signal Atlas: Presenter Slide Decks",
+        "# Slide Decks",
         "",
-        f"This folder holds {len(decks)} presenter decks (Measured): a keynote, five track talks and an investor deck. Each one is built by `scripts/build_decks.py` from this repository's own files, then reworded in plain words from `scripts/deck_words/decks/`.",
+        "Ready-to-present slide decks covering where modern AI, chips, robotics, software, energy, sensing, and science are headed.",
         "",
-        "| Code | Deck | Slides | Length | Fundamental limit |",
-        "|---|---|---:|---:|---|",
+        "| Deck | Core Bottleneck |",
+        "|---|---|",
     ]
     for d in decks:
         idx_lines.append(
-            f"| **{d['code']}** | [{d['title']}]({d['slug']}.md) | {d['slide_count']} | {d['duration_min']} min | `{d['fundamental_limit']}` |"
+            f"| [{d['title']}]({d['slug']}.md) | {d['fundamental_limit'].replace('_', ' ').title()} |"
         )
     idx_lines.extend([
         "",
-        "Slide counts and lengths are Measured: read from each deck file.",
-        "",
         "## Earlier Version",
         "",
-        *[f"- [{d['code']}: {d['title']}]({d['slug']}.md): an earlier version of the investor deck, {d['slide_count']} slides (Measured)." for d in earlier],
+        *[f"- [{d['title']}]({d['slug']}.md)" for d in earlier],
+        "",
+        "*Drafts under human review.*",
         "",
     ])
     (DECKS_DIR / "INDEX.md").write_text("\n".join(idx_lines), encoding="utf-8")

@@ -221,19 +221,19 @@ def shell(title: str, active: str, hero_html: str, main_html: str, depth: int = 
 <head>
   <meta charset="utf-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1" />
-  <title>{esc(title)} · Frontier Signal Desk v2</title>
+  <title>{esc(title)} · Frontier Signal Atlas</title>
   <link rel="stylesheet" href="{prefix}style.css" />
   <link rel="stylesheet" href="{prefix}signal-desk-theme.css" />
   <script defer src="{prefix}cmd-palette.js"></script>{head_line}
 </head>
 <body>
   <header class="topbar">
-    <a class="brand" href="{prefix}index.html">Frontier Signal Desk v2</a>
+    <a class="brand" href="{prefix}index.html">Frontier Signal Atlas</a>
     <nav class="nav">{nav_html}</nav>
   </header>
   {opening}
   <main class="wrap">{main_html}</main>
-  <footer>Frontier Signal Desk v2 · 3-Lens Triangulation + 5-Rung Why-Ladder + 3-Layer MML + Zero-GPU Labs · Drafts await human Meaning Review.</footer>{js_line}
+  <footer>Frontier Signal Atlas · Research drafts awaiting human review.</footer>{js_line}
 </body>
 </html>
 """
@@ -243,31 +243,19 @@ def build_index(taxonomy: dict, trends: dict[str, dict], graph: dict, bets: list
     hero = ""
     opening = f"""{drawing_defs()}<section class="hs-open" aria-labelledby="atlas-h">
   <div class="hs-open__text">
-    <p class="hk-kicker"><span>Academia</span><span>Industrial Labs</span><span>Industry</span><span>{graph['repo_count']} First-Principles Courses</span></p>
-    <h1 id="atlas-h">Frontier Signal Desk v2: <em>Themes, Subthemes &amp; Decision Engine</em></h1>
-    <p class="hs-lede">Every major AI, world-model, market, control, and physics trend triangulated across academia, industrial labs, and industry deployment—backed by interactive Zero-GPU micro-labs, a recall-first Meaning-Review workbench, a live falsification watchlist, and white-space collision bets.</p>
+    <p class="hk-kicker"><span>Academia</span><span>Research Labs</span><span>Real-World Deployment</span></p>
+    <h1 id="atlas-h">Where Modern Technology Works — and <em>Where It Breaks</em></h1>
+    <p class="hs-lede">Plain-English research guides across AI, chips, robotics, energy, sensing, and science — comparing what university math proves, what labs build, and where real companies still hit hard physical and human limits.</p>
   </div>
   {atlas_system_figure(1)}
-</section>
-<div class="hs-counts">
-  <dl class="hk-counts" aria-label="The atlas in counts">
-    <div><dt>Themes &amp; 3-lens trends</dt><dd><b class="hk-fig">{len(taxonomy['themes'])} / {len(trends)}</b></dd></div>
-    <div><dt>Course repos &amp; packets</dt><dd><b class="hk-fig">{graph['repo_count']} / {graph['total_packets']}</b></dd></div>
-    <div><dt>Zero-GPU interactive labs</dt><dd><b class="hk-fig">{len(LAB_META)}</b></dd></div>
-    <div><dt>Collision bet memos</dt><dd><b class="hk-fig">{len(bets)}</b></dd></div>
-    <div><dt>Pinned ledger signals</dt><dd><b class="hk-fig">{len(signals)}</b></dd></div>
-  </dl>
-  <p class="hs-note"><span class="hk-pill">Measured</span> Counted from this repo's files when the page was built.</p>
-  <p class="hs-note">{harvest_note_html(graph)}</p>
-</div>"""
+</section>"""
 
     filter_pills = ['<button class="pill active" data-limit="all">All limits</button>'] + [
         f'<button class="pill" data-limit="{k}">{esc(v)}</button>' for k, v in LIMIT_LABELS.items()
     ]
     limit_counts = dict(Counter(t["why_ladder"]["fundamental_limit"] for t in trends.values()))
     sections = [
-        f'<div class="panel" style="margin-bottom:1.2rem;"><p class="eyebrow">New Here? 30-Second Plain-English Guide (Zero Background Needed)</p><h2 style="margin:0.2rem 0 0.5rem;">What This Site Does in Four Plain Steps</h2><ol style="margin:0;padding-left:1.2rem;line-height:1.6;"><li><strong>Start with the 6 real limits:</strong> Every AI failure comes down to missing facts, slow memory wires, late feedback, unseen examples, hard safety fences, or loose scorecards.</li><li><strong>Compare 3 real angles:</strong> For each of the {len(trends)} trends, we separate what university math proves, what labs build, and where real companies hit failures.</li><li><strong>See where the field is headed &amp; who pays:</strong> Every field includes a plain-language <strong>Next 3–5 Years</strong> outlook and <strong>Commercial Opportunities</strong> guide.</li><li><strong>Test on a laptop &amp; wait for human review:</strong> Every core idea has a repeatable Python check and stays locked at <code>claims_allowed: false</code> until a human checks it in the <a href="workbench.html">Review Workbench</a>.</li></ol></div>',
-        f'<div class="panel" style="display:grid;grid-template-columns:repeat(auto-fit,minmax(310px,1fr));gap:1rem;align-items:center;margin-bottom:1.4rem;"><div><p class="eyebrow">Executive, Investor &amp; Community Distribution Suite</p><h2 style="margin-top:0;">Whitepapers, Conference Decks, Investor Pitch &amp; Live Tools</h2><p>Read any field from scratch in everyday words: 9 plain-language whitepapers (with Next 3–5 Years &amp; Commercial Opportunities), 7 presentation-ready 16:9 decks (including our 12-slide Investor &amp; Enterprise Pitch Deck), 16 Coffee &amp; Cream PDFs, and 7 runnable Python prototypes.</p><div style="display:flex;flex-wrap:wrap;gap:0.5rem;"><a class="pill active" href="whitepapers.html">9 Whitepapers (PDF)</a><a class="pill" href="decks/deck-06-investor-and-enterprise-pitch.html">Investor Pitch Deck (DECK-06)</a><a class="pill" href="decks.html">All 7 Slide Decks (16:9 PDF)</a><a class="pill" href="prototypes.html">7 Live Demos</a><a class="pill" style="background:#9e4222;color:#fffdf9;border-color:#9e4222;font-weight:700;" href="startup-landscape.html">Startup, Patent &amp; Open-Gap Map (11 Areas)</a><a class="pill" href="decks/deck-07-sota-startup-patent-whitespace.html">DECK-07 SOTA + Startups (18 Slides)</a></div></div><div>{chart_figure(limit_chart(limit_counts, LIMIT_WALL_LABELS, f"{len(trends)} Tracked Trends"), 2, "Trends per fundamental limit, counted from the trend files", "Measured")}</div></div>',
+        f'<div class="panel" style="display:grid;grid-template-columns:repeat(auto-fit,minmax(310px,1fr));gap:1rem;align-items:center;margin-bottom:1.4rem;"><div><p class="eyebrow">Field Guides &amp; Presentations</p><h2 style="margin-top:0;">Whitepapers, Slide Decks, Startups &amp; Live Demos</h2><p>Explore where each field is headed over the next five years, which companies are solving real problems, where patents are crowded versus open, and runnable demos you can test on any laptop.</p><div style="display:flex;flex-wrap:wrap;gap:0.5rem;"><a class="pill active" href="whitepapers.html">Whitepapers</a><a class="pill" href="decks/deck-06-investor-and-enterprise-pitch.html">Investor Pitch</a><a class="pill" href="decks.html">Slide Decks</a><a class="pill" href="prototypes.html">Live Demos</a><a class="pill" style="background:#9e4222;color:#fffdf9;border-color:#9e4222;font-weight:700;" href="startup-landscape.html">Startups &amp; Patents</a><a class="pill" href="decks/deck-07-sota-startup-patent-whitespace.html">Startup &amp; Patent Deck</a></div></div><div>{chart_figure(limit_chart(limit_counts, LIMIT_WALL_LABELS, "Where Bottlenecks Sit"), 2, "Distribution of bottlenecks across tracked topics", "Measured")}</div></div>',
         f'<div class="filters" id="limit-filters">{"".join(filter_pills)}</div>',
     ]
 

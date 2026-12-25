@@ -4,7 +4,7 @@
   "slug": "wp-05-alignment-interpretability-and-tool-safety",
   "pillar_slug": "alignment-interpretability-and-tool-safety",
   "title": "Why Hard Tool Locks Beat Reading a Model's Mind for Safety",
-  "subtitle": "First-Principles Plain-Language Whitepaper · 2 Topics · 11 Pinned Trends",
+  "subtitle": "An assistant that sounds polite in chat can still leak private data, follow hidden text traps, or take risky shortcuts once given access to email, databases, or payments.",
   "north_star_id": "agent-os",
   "north_star_name": "AgentOS — Verifier-Caged Software Factories & Bounded Execution",
   "fundamental_limit": "boundary_constraint",

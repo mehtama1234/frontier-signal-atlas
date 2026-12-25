@@ -4,7 +4,7 @@
   "slug": "wp-08-information-convexity-causality-and-quorum-ops",
   "pillar_slug": "information-convexity-causality-and-quorum-ops",
   "title": "Why Pooling Noisy Slices and Locking Shared State Stop False Alarms",
-  "subtitle": "First-Principles Plain-Language Whitepaper · 2 Topics · 8 Pinned Trends",
+  "subtitle": "Live AI teams often mistake two things happening together for true cause and effect, tune fragile settings on noisy numbers, or corrupt shared records when network links drop between servers.",
   "north_star_id": "atlas-os",
   "north_star_name": "AtlasOS — Evidence-Pinned Research & Claim Governance",
   "fundamental_limit": "information",

@@ -4,7 +4,7 @@
   "slug": "wp-02-memory-bandwidth-serving-and-hardware-codesign",
   "pillar_slug": "memory-bandwidth-serving-and-hardware-codesign",
   "title": "Why Moving Data Costs More Time Than Doing the Math on Modern Chips",
-  "subtitle": "First-Principles Plain-Language Whitepaper · 2 Topics · 16 Pinned Trends",
+  "subtitle": "Modern computer chips can multiply billions of numbers in a split second, yet answering one person still feels slow and expensive.",
   "north_star_id": "fabric-os",
   "north_star_name": "FabricOS — Roofline-Native Serving, KV Fabric & Quorum State",
   "fundamental_limit": "waiting_or_movement",
