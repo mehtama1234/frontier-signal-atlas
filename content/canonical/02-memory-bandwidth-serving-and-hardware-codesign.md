@@ -8,7 +8,7 @@ claims_allowed: false
 
 # Why Moving Data Costs More Time Than Doing the Math on Modern Chips
 
-> Modern AI chips finish math far faster than memory wires can feed them, so shrinking bytes moved and splitting prompt reading from word writing enables real speed.
+> Modern AI chips finish math far faster than memory wires can feed them, so shrinking bytes moved and splitting prompt reading from word writing delivers real speed.
 
 ## Moving Stored Weights Over Wires Takes Longer Than Multiplying Them
 <!-- section:core -->
@@ -16,58 +16,58 @@ claims_allowed: false
 
 **The Question:** Why do fast computer chips spend most of their time waiting when writing one word at a time?
 
-Doing math inside a chip is fast, while hauling stored numbers over wires from main memory is slow. When a chip writes one word at a time, it spends almost every beat waiting on that memory trip instead of doing math. Splitting reading from writing and grouping work into a batch cuts wasted waiting.
+A modern AI chip can multiply billions of numbers in a tiny fraction of a second, yet writing a single new word forces it to haul billions of stored model numbers and past conversation notes across narrow wires from main memory. Because moving bytes over wires is far slower than doing math on the chip, the math circuits sit idle waiting for data. Cutting the number of bytes moved per word — through compact 4-bit numbers, tight memory packing, and grouping users together — turns idle waiting time into real output speed.
 
-## Memory Bandwidth — Not Arithmetic Speed — Sets Live Inference Cost
+## Faster Math Circuits Cannot Fix Narrow Memory Wires
 <!-- section:diagnosis -->
-*Why buying faster math units barely speeds up single-user generation until data movement shrinks.*
+*Why buying faster arithmetic hardware leaves live answering speed stuck unless memory traffic drops.*
 
-- **Why It Is a Problem:** Modern computer chips can multiply billions of numbers in a split second, yet answering one person still feels slow and expensive. Most of the chip's math circuits sit idle while waiting for numbers to arrive.
-- **Why It Is Hard:** Writing each new word forces the chip to pull billions of stored numbers and past conversation notes across narrow wires from main memory. Adding faster math circuits does not speed up a chip that spends its time waiting for data to travel over wires.
-- **What Works Today:** Storing numbers with fewer digits, packing saved conversation notes tightly, separating reading a question from writing one word at a time, and grouping many users together cuts the bytes moved per word. Once fewer bytes cross the wire per math step, the chip's math circuits stay busy.
+- **Why It Is a Problem:** Live AI answering stays slow and expensive even on top-tier chips because most of the chip's computing units sit idle while waiting for weights and saved conversation notes to cross memory wires.
+- **Why It Is Hard:** Long conversations leave behind large saved notes that grow with every word, and mixing long prompt reading with single-word writing on the same machine forces short replies to wait behind heavy prompt reads.
+- **What Works Today:** Storing weights in compact 4-bit or 8-bit formats, compressing saved conversation memory, splitting prompt reading from word writing onto separate machines, and grouping many users into one memory read slashes bytes moved per word.
 
-## Five Whys: From Slow Replies Down to Wire Bandwidth Physics
+## Five Whys: From Slow Live Replies Down to the Memory-Wire Limit
 <!-- section:whys -->
-*Tracing single-token latency to the physical limit of pulling billions of weights per word.*
+*Five direct steps showing why moving bytes over wires — not raw math speed — caps live AI answering.*
 
-1. **Why 1: Why does writing one word at a time leave fast chips mostly idle?**
-   The chip must haul the entire set of stored numbers from main memory just to pick one single word.
-2. **Why 2: Why is moving data from memory slower than doing math on the chip?**
-   Sending electrical signals across wires between memory and the processor takes far more time and power than multiplying numbers already inside the processor.
-3. **Why 3: Why do long conversations make this slowdown much worse?**
-   Every earlier word leaves behind saved notes in memory that must also be fetched on every new word.
-4. **Why 4: Why does mixing reading long questions and writing single words on one machine cause delays?**
-   Reading a long question hogs the chip while single-word writers wait in line for memory wires.
-5. **Why 5: What hard limit sits at the bottom?**
-   Waiting on Data Movement: the speed of moving bytes over wires—not raw math speed—caps live answers until you shrink the bytes moved per word.
+1. **Why does writing one word at a time leave fast AI chips mostly idle?**
+   The chip must fetch the entire set of stored model weights from main memory just to produce one single word.
+2. **Why is fetching data from memory slower than doing math on the chip?**
+   Sending electrical signals across wires between memory chips and the processor takes far more time and energy than multiplying numbers already inside the processor.
+3. **Why do long conversations make this slowdown much worse?**
+   Every earlier word leaves behind saved context notes in memory that must also be fetched across the same wires on every new word.
+4. **Why does mixing long prompt reading and single-word writing on one chip cause delays?**
+   Reading a long prompt uses all the chip's math units at once, stalling single-word writers that are waiting for memory wires.
+5. **What hard limit sits at the bottom?**
+   Waiting on Data Movement: wire bandwidth and energy per moved byte — not raw math speed — cap live answering until you shrink bytes moved per word.
 
-## Where Grouping Users Stops Helping — and When Math Speed Matters Again
+## Where Compact Serving Wins — and Where Precision Still Matters
 <!-- section:boundary -->
-*The exact latency and batch-size conditions that would disprove a memory-bound diagnosis.*
+*The exact test that would prove memory movement is not the binding bottleneck.*
 
-- **What Changed:** Modern serving stacks fuse memory-bound kernels, compress weights to low bit-widths, separate prompt reading from word-by-word writing, and reuse shared prefix caches.
-- **Direct Cause:** Fusing operations keeps intermediate values in fast on-chip memory, and sharing prefix caches eliminates repeated reads of the same long prompt across parallel workers.
-- **Why That Matters:** It relieves the waiting_or_movement wall where off-chip memory traffic dictates wall-clock latency long before compute units saturate.
-- **Physical Reality:** Hauling billions of stored numbers across wires from main chip memory takes far longer than multiplying them inside the processor, leaving fast math circuits idle on single-word replies.
-- **Where This Rule Stops:** At very large batch sizes or long dense prefills, arithmetic units saturate first and memory compression stops speeding up execution.
-- **What Would Prove This Wrong:** If doubling arithmetic speed while holding memory bandwidth fixed cuts single-user token latency by nearly half, memory movement is not the bottleneck.
+- **What Changed:** Modern serving engines store weights in compact 4-bit and 8-bit formats, compress saved conversation notes, split prompt reading from word writing, and batch many users per memory fetch.
+- **Direct Cause:** Shrinking each stored number cuts bytes crossing memory wires by 2x to 4x, and batching spreads one weight fetch across many users at once so math circuits stay busy.
+- **Why That Matters:** Lower wire traffic directly cuts both wait time per word and electricity spent per finished answer.
+- **Physical Reality:** Moving one byte from off-chip memory consumes orders of magnitude more energy and time than multiplying two numbers already sitting inside on-chip circuits.
+- **Where This Rule Stops:** When a model is shrunk too aggressively on sensitive math or coding steps, rounding errors degrade answer quality; and when batch sizes are huge during long prompt reads, raw math speed takes over again.
+- **What Would Prove This Wrong:** If doubling a chip's raw math speed without increasing memory-wire bandwidth doubled single-user word-writing speed, data movement would not be the binding limit.
 
-## 2026–2031: Memory-First Routing and Custom Inference Silicon Take Over
+## 2026–2031: From Raw Chip Count to Watts and Bytes Per Finished Task
 <!-- section:outlook -->
-*Split prompt-reading-word-writing clusters, low-bit weights, and on-chip fast on-chip memory reshape serving economics.*
+*Hardware-matched serving, shared memory pools, and power-aware scheduling replace brute-force GPU rental.*
 
-- **What Changes First (2027–2028):** Serving clusters standardize on splitting prompt reading from word-by-word writing, sharing saved prompt memory across users, and running compact 4-bit number formats by default.
-- **Next Bottleneck (2028–2030):** As chip math gets even faster, electrical wire limits between chips, rack cooling, and grid power supply become the main ceiling on total serving capacity.
-- **What Stays Hard Through 2031:** Fetching billions of numbers over physical wires for one user at a time will always cost far more time and energy than multiplying numbers already inside the chip.
-- **Everyday 2031 Picture:** AI serving behaves like a smart power grid that routes each request to the smallest, fastest chip pool and reuses shared context across thousands of concurrent users.
+- **What Changes First (2027–2028):** Compact 4-bit serving, split prompt/word clusters, and prefix memory sharing become standard across every large deployment.
+- **Next Bottleneck (2028–2030):** Once single-chip memory traffic is trimmed, the binding limits shift to inter-chip cables, data-center cooling, and local power-grid capacity.
+- **What Stays Hard Through 2031:** Physics sets a hard floor on the energy required to move bits across wires and cool dense silicon racks.
+- **Everyday 2031 Picture:** Serving routers automatically match each question to the right compact model, shared memory pool, and lowest-wattage machine in real time.
 
-## Who Pays: Teams Cutting Cost Per Million Tokens Own the Serving Margin
+## Who Pays: Cloud Operators and AI Teams Cutting Serving Bills
 <!-- section:commercial -->
-*High-volume software platforms buy memory-aware routers and shrunk-number serving stacks to protect gross margins.*
+*Buyers pay directly for lower cost per finished task, tighter latency, and higher output per watt.*
 
-- **Who Buys:** Cloud providers, AI application companies with heavy daily traffic, edge-device makers, and enterprise platform teams trying to cut monthly AI chip bills.
-- **Winning Product Categories:** Memory-aware inference routers, shared prompt-memory fabrics, automated kernel compilers for new chips, and compact on-device runtimes for phones, cars, and laptops.
-- **Lasting Advantage vs. Commodity:** Renting raw unoptimized AI chip hours becomes a low-margin commodity; software that cuts memory traffic per finished answer captures immediate cost savings.
-- **How Buyers Measure Value:** Customers measure value directly in lower dollar cost per task and faster response times under peak user load.
+- **Who Buys:** Cloud providers, large AI application teams, enterprise infrastructure leaders, and data-center power operators.
+- **Winning Product Categories:** Memory-aware serving routers, shared prompt-memory pools, automatic compact-number compilers, and power-aware workload schedulers.
+- **Lasting Advantage vs. Easy-to-Copy Tools:** Renting plain, untuned servers quickly becomes a price war; hardware-matched compilers, memory routers, and cooling/power patents protect margins.
+- **How Buyers Measure Value:** Measured directly in dollars saved per million finished tasks, faster first-word response times, and more useful answers per megawatt of electricity.
 
 *Draft under human review.*

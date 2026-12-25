@@ -224,10 +224,10 @@
       "maturity": "emerging",
       "fundamental_limit": "information",
       "what_changed": "Mechanistic auditing combines overcomplete sparse feature unmixing (SAEs) with counterfactual activation patching instead of inspecting raw neurons or observational probes alone.",
-      "academia_signal": "Harvard CS 2881 (Fall 2026) and Stanford CS221M establish why single-neuron inspection fails under sparse overlapping signals and why observational linear probes must be validated by counterfactual activation patching.",
-      "industrial_lab_signal": "Interpretability teams scale overcomplete Sparse Autoencoders (internal feature scanners) and transcoders across frontier models to unmix polysemantic activations and steer refusal, deception, and domain features.",
-      "industry_signal": "Applied safety teams still struggle to deploy internal feature scanner monitors in production because reconstruction residuals drop subtle signals and causal circuit tracing remains expensive at serving scale.",
-      "gap_diagnosis": "Labs showcase dramatic human-readable internal feature scanner feature dashboards, while causal patching theory warns that high probe correlation proves presence rather than causal use—and backup circuits can hide true drivers.",
+      "academia_signal": "Harvard CS 2881 (Fall 2026) and Stanford CS221M establish why single-neuron inspection fails under sparse superposition and why observational linear probes must be validated by counterfactual activation patching.",
+      "industrial_lab_signal": "Interpretability teams scale overcomplete Sparse Autoencoders (SAEs) and transcoders across frontier models to unmix polysemantic activations and steer refusal, deception, and domain features.",
+      "industry_signal": "Applied safety teams still struggle to deploy SAE monitors in production because reconstruction residuals drop subtle signals and causal circuit tracing remains expensive at serving scale.",
+      "gap_diagnosis": "Labs showcase dramatic human-readable SAE feature dashboards, while causal patching theory warns that high probe correlation proves presence rather than causal use—and backup circuits can hide true drivers.",
       "disproof_test": "If ablating a top SAE feature leaves model output unchanged while a backup circuit compensates, the isolated feature is neither necessary nor sufficient on its own.",
       "source_sha256": "0bebfa68c7ba036a"
     },
@@ -297,11 +297,6 @@
     "value_driver": "Buyers pay to pass security audits, prevent unauthorized data leaks or money movement, and safely deploy agents in regulated workflows."
   },
   "sources": [
-    {
-      "path": "content/canonical/05-alignment-interpretability-and-tool-safety.md",
-      "sha256": "d19cdd094aaa3763ea6fdcb9f2bbeb78e38a1b634d05494b0f64753ad5d5475a",
-      "inspection_scope": "complete_source_read"
-    },
     {
       "path": "mml/alignment-interpretability-and-tool-safety.json",
       "sha256": "886e7d324d40206cb1feec106f36d30c084907b9fd19ca8c9c24c359428e5ab1",

@@ -7,18 +7,19 @@
   <link rel="stylesheet" href="../style.css" />
   <link rel="stylesheet" href="../signal-desk-theme.css" />
   <script defer src="../cmd-palette.js"></script>
+  <link rel="stylesheet" href="../assets/s2s-editorial.css" />
 </head>
 <body>
   <header class="topbar">
     <a class="brand" href="../index.html">Frontier Signal Atlas</a>
-    <nav class="nav"><a href="../index.html" class="">Themes</a><a href="../world-models.html" class="">World Models Radar</a><a href="../matrix.html" class="">3-Lens Matrix</a><a href="../labs.html" class="">Zero-GPU Labs</a><a href="../workbench.html" class="">Review Workbench</a><a href="../watchlist.html" class="">Watchlist</a><a href="../opportunities.html" class="">Collision Bets</a><a href="../papers.html" class="">Papers</a><a href="../whitepapers.html" class="active">Whitepapers</a><a href="../decks.html" class="">Conference Decks</a><a href="../prototypes.html" class="">Prototypes</a><a href="../vision.html" class="">Vision</a><a href="../digest.html" class="">Digest</a><a href="../course-bridge.html" class="">27-Repo Portal</a><a href="../graph.html" class="">Concept Graph</a><a href="../search.html" class="">Master Search</a><a href="../fleet.html" class="">Fleet Launcher</a><a href="../opportunities-radar.html" class="">2027-2031 Radar</a><a href="../studio.html" class="">Studio</a><a href="../os/index.html" class="">OS Studio (39 Courses)</a></nav>
+    <nav class="nav"><a href="../index.html" class="">Themes</a><a href="../world-models.html" class="">World Models Radar</a><a href="../matrix.html" class="">3-Lens Matrix</a><a href="../labs.html" class="">Local Labs</a><a href="../workbench.html" class="">Review Workbench</a><a href="../watchlist.html" class="">Watchlist</a><a href="../opportunities.html" class="">Collision Bets</a><a href="../papers.html" class="">Papers</a><a href="../whitepapers.html" class="active">Whitepapers</a><a href="../decks.html" class="">Conference Decks</a><a href="../prototypes.html" class="">Prototypes</a><a href="../vision.html" class="">Vision</a><a href="../digest.html" class="">Digest</a><a href="../course-bridge.html" class="">27-Repo Portal</a><a href="../graph.html" class="">Concept Graph</a><a href="../search.html" class="">Master Search</a><a href="../fleet.html" class="">Fleet Launcher</a><a href="../opportunities-radar.html" class="">2027-2031 Radar</a><a href="../studio.html" class="">Studio</a><a href="../os/index.html" class="">OS Studio (39 Courses)</a></nav>
   </header>
   <section class="hero"><div class="hero-inner"><p class="eyebrow">Whitepaper · Boundary Constraint</p>
 <h1>Why Faster Code Generation Stalls Without Hard Checks and Authority Maps</h1>
 <p class="lede">Writing code ten times faster only jams human review until every change passes clear ownership rules, automated checks, and safe test rooms.</p>
-<div style="display:flex;flex-wrap:wrap;gap:0.6rem;margin-top:0.8rem;font-family:-apple-system,BlinkMacSystemFont,Segoe UI,sans-serif;">
-  <a class="pill" style="background:#9e4222;color:#fffdf9;border-color:#c97c5e;font-weight:700;" href="../pdf/whitepapers/wp-04-ai-native-software-factories-and-vericoding.pdf" target="_blank" rel="noopener">Download PDF</a>
-  <button class="pill" style="background:transparent;color:#261b15;border:1px solid #c9b8a3;cursor:pointer;" onclick="window.print()">Print Page</button>
+<div style="display:flex;flex-wrap:wrap;gap:0.6rem;margin-top:0.8rem;font-family:var(--font-ui,Inter,system-ui,sans-serif);">
+  <a class="pill" style="background:#9b4019;color:#fbf8f2;border-color:#9b4019;font-weight:700;" href="../pdf/whitepapers/wp-04-ai-native-software-factories-and-vericoding.pdf" target="_blank" rel="noopener">Download PDF</a>
+  <button class="pill" style="background:#fbf8f2;color:#211a16;border:1px solid #dccfba;cursor:pointer;" onclick="window.print()">Print Page</button>
   <a class="pill" href="../whitepapers.html">&larr; All Whitepapers</a>
   <a class="pill" href="../decks.html">Slide Decks &rarr;</a>
 </div></div></section>
@@ -257,7 +258,7 @@
   <td>Vendor pitches often blur &#x27;autonomous investigation&#x27; with &#x27;autonomous self-healing&#x27;; in production, read-only evidence synthesis compresses delay safely, whereas un-gated write remediation risks compounding a slowdown into a full outage.</td>
 </tr><tr>
   <td><strong><a href="../trends/coding-agent-inference-cache-speculative-economics.html">Coding-Agent Economics: Prompt Caching, Prefix Stability &amp; Tiered Routing</a></strong></td>
-  <td>Inference-systems work shows multi-turn agent loops incur quadratic O(T^2) cumulative prompt-reading traffic over growing context histories, making saved prompt memory reuse and speculative/parallel editing decisive for latency and cost.</td>
+  <td>Inference-systems work shows multi-turn agent loops incur quadratic O(T^2) cumulative prefill traffic over growing context histories, making saved prompt memory reuse and speculative/parallel editing decisive for latency and cost.</td>
   <td>Providers ship ~90% prompt-cache read discounts ($0.10/M -&gt; $0.01/M on Haiku 5.5 &amp; Inception Mercury 3; $5/M -&gt; $0.50/M on frontier tiers) alongside parallel diffusion coders (Mercury 3) and fast-apply agents (Cursor Composer 2.5).</td>
   <td>Teams running 50–200 turn coding loops see bills spike 5–10× when harnesses mutate early system prompts (breaking prefix cache hits) or send routine grep/edit turns to frontier reasoning models.</td>
   <td>Prompt-level &#x27;optimization&#x27; often ignores inference physics: Lab 5 demonstrates that over an 80-turn session (4.44M cumulative input tokens), keeping a byte-identical prefix plus 65% fast-model routing slashes cost by 89.7% ($22.88 -&gt; $2.36).</td>

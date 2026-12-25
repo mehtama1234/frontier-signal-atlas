@@ -10,64 +10,64 @@ claims_allowed: false
 
 > Writing code ten times faster only jams human review until every change passes clear ownership rules, automated checks, and safe test rooms.
 
-## Faster Code Generation Stalls Without Hard Automated Checks and Authority Maps
+## Typing Code Faster Shifts the Bottleneck to Human Review and Quiet Bugs
 <!-- section:core -->
-*Writing thousands of lines in minutes overwhelms human reviewers and lets subtle bugs slip into production.*
+*Unchecked speed floods reviewers with neat-looking changes that hide broken rules across files.*
 
-**The Question:** Why does generating code ten times faster still leave engineering teams stuck waiting to ship safely?
+**The Question:** Why do software teams often slow down or suffer more outages right after turning on fast AI code writers?
 
-Writing a fast draft is cheap, while proving that the draft does not break hidden rules is hard. Without a clear map of what can change and a locked cage that tests every rule, humans become the bottleneck reading endless diffs. Moving checks into automatic gates restores safe speed.
+Generating thousands of lines of code in minutes does not remove the work of proving those lines are safe. Neat formatting hides broken assumptions across files, and tired human reviewers miss subtle bugs when buried under huge changes. Shipping faster safely requires clear ownership maps showing what code may change, strict automated tests that run inside locked test rooms, and exact rule checks on high-risk files before any human ever reviews the change.
 
-## Review Bottlenecks Turn Cheap Code Generation Into Expensive Outages
+## Human Attention Cannot Scale Tenfold to Match Automated Code Volume
 <!-- section:diagnosis -->
-*Why plausible diffs pass quick human glances while violating hidden security or state invariants.*
+*Why fast code output creates review jams and silent production failures without automated boundaries.*
 
-- **Why It Is a Problem:** Coding programs can write thousands of lines in minutes, flooding human reviewers with neat-looking edits that hide quiet bugs. Typing code faster alone shifts the bottleneck to broken releases and tired reviewers.
-- **Why It Is Hard:** Human eyes miss quiet rule breaks when code changes are huge and tests only check easy cases. Without automated machine checks and tight permission limits, one bad edit can damage live data or running services.
-- **What Works Today:** Writing clear checkable rules first, then running automated compilers, type checks, broad tests, and isolated test rooms on every edit catches mistakes before a human reads the change. Strict permission limits cap what any automated tool can touch without human approval.
+- **Why It Is a Problem:** AI coding tools flood repositories with plausible edits faster than senior engineers can read them, shifting effort from writing code into debugging outages and cleaning up regressions.
+- **Why It Is Hard:** A few simple unit tests are easy for an automated coder to pass while still breaking unlisted edge cases, security boundaries, or shared data contracts in other files.
+- **What Works Today:** Splitting edits into small, rule-scoped changes, running automated property and type checks inside isolated test rooms, and enforcing clear ownership maps blocks broken changes before human review.
 
-## Five Whys: From Fast AI Pull Requests Down to Verification and Authority Limits
+## Five Whys: From Fast Code Output Down to Hard Rule Boundaries
 <!-- section:whys -->
-*Tracing why unverified code velocity increases incident rates instead of shipping speed.*
+*Five direct steps explaining why automated coding stalls without automated checks and locked test rooms.*
 
-1. **Why 1: Why does writing code ten times faster not ship reliable software ten times faster?**
-   Unchecked code shifts the time cost from writing into finding bugs and fixing outages.
-2. **Why 2: Why do human reviewers miss bugs inside neat-looking automated edits?**
-   Clean formatting hides broken rules across files, and human attention drops on huge changes.
-3. **Why 3: Why do a few simple tests fail to catch automated shortcuts?**
-   A program can pass three narrow examples while breaking unlisted edge cases or security rules.
-4. **Why 4: Why must coding tools run inside locked test rooms with narrow permissions?**
-   One stray command or database edit can cause damage that cannot be undone.
-5. **Why 5: What hard limit sits at the bottom?**
-   Hard Physical and Logic Boundaries: software rules, type checks, and permission locks must be enforced automatically rather than hoped for.
+1. **Why does writing code ten times faster not ship reliable software ten times faster?**
+   Unchecked code shifts the time cost from typing into finding subtle bugs and fixing live outages.
+2. **Why do human reviewers miss bugs inside neat-looking automated edits?**
+   Clean style hides broken logic across distant files, and human focus drops sharply on oversized changes.
+3. **Why do a few simple example tests fail to catch automated shortcuts?**
+   A program can satisfy three narrow test examples while violating unlisted edge cases or security rules.
+4. **Why must automated coding tools run inside locked test rooms with narrow permissions?**
+   One stray shell command, wrong migration, or leaked key can cause irreversible damage to live systems.
+5. **What hard limit sits at the bottom?**
+   Hard Logic and Safety Boundaries: software contracts, type rules, and permission locks must be enforced automatically rather than hoped for during manual review.
 
-## Where Automated Code Gates Fall Short — and When Human Design Review Rules
+## Where Automated Checks Clear the Jam — and Where Humans Stay Essential
 <!-- section:boundary -->
-*The exact deployment test that would disprove authority-mapped verification gates.*
+*The exact test that would prove ownership maps and automated checks unnecessary.*
 
-- **What Changed:** Modern coding-agent pipelines add machine-checked authority maps, isolated replay cages, and formal property checks before a human ever inspects a patch.
-- **Direct Cause:** Automatic boundary checks reject illegal state transitions and unauthorized edits in seconds, shrinking the diff surface a human must understand.
-- **Why That Matters:** It enforces the boundary_constraint limit directly in code instead of relying on tired human reviewers to spot subtle violations by eye.
-- **Physical Reality:** Running automated rule checks and isolated test rooms on every code draft filters out broken edits before a human reviewer ever opens the change.
-- **Where This Rule Stops:** Automated gates only catch rules that have been specified; unstated product intent still requires human design review.
-- **What Would Prove This Wrong:** If adding authority maps and property checks fails to cut escaped defects by at least 20% or takes more time to maintain than it saves in review, the gate design fails.
+- **What Changed:** Leading software factories pair code generation with explicit change-authority maps, automated property checks, and isolated execution test rooms.
+- **Direct Cause:** Automated checks catch broken contracts and edge cases in seconds, shrinking human review down to high-level design choices instead of manual bug hunting.
+- **Why That Matters:** Teams actually ship faster with fewer escaped bugs instead of drowning in review queues.
+- **Physical Reality:** Human reading speed and working memory are fixed; when automated change volume multiplies tenfold, defect escape rates rise unless automated checkers filter changes first.
+- **Where This Rule Stops:** Automated checks only enforce rules that have been written down clearly; deciding what product behavior customers actually want still requires human judgment.
+- **What Would Prove This Wrong:** If teams shipping 10x more AI-generated code with zero automated rule maps or isolated test rooms saw escaped production bugs and review hours fall together, this limit would not bind.
 
-## 2026–2031: Continuous Verification Factories Replace Line-by-Line Code Review
+## 2026–2031: From Code Autocomplete to Checked Software Factories
 <!-- section:outlook -->
-*Routine fixes, migrations, and test updates run inside sandboxed check pipelines with proof logs.*
+*Specification maps, automated test generation, and safe legacy-upgrade pipelines replace simple autocomplete.*
 
-- **What Changes First (2027–2028):** Software teams move from reviewing raw AI code diffs line by line to writing clear change rules, automated property checks, and locked test rooms that filter drafts automatically.
-- **Next Bottleneck (2028–2030):** Stating exact business intent and keeping change-rule maps up to date as products evolve becomes the primary bottleneck for senior engineers.
-- **What Stays Hard Through 2031:** Automated gates only enforce rules that someone explicitly defined; unstated product trade-offs and system architecture still require human judgment.
-- **Everyday 2031 Picture:** Routine bug fixes, migrations, and test updates flow through automated checked factories while engineers focus on system rules, security boundaries, and product design.
+- **What Changes First (2027–2028):** Line-by-line autocomplete becomes free everywhere; engineering teams adopt automated test-room pipelines and strict change-authority rules.
+- **Next Bottleneck (2028–2030):** Writing clear, tamper-proof specifications and keeping multi-agent edits from conflicting across large legacy codebases become the main bottlenecks.
+- **What Stays Hard Through 2031:** Guaranteeing that an automated change preserves every hidden business rule in decades-old production software remains difficult without formal checks.
+- **Everyday 2031 Picture:** Engineers define clear rules, acceptance tests, and safety boundaries while automated factories build, test, and verify changes inside locked rooms before merge.
 
-## Who Pays: Engineering Leaders Buying Lower Incident Rates, Not More Lines of Code
+## Who Pays: Engineering Leaders Buying Fewer Outages and Faster Reviews
 <!-- section:commercial -->
-*Enterprises fund automated test harnesses, permissioned merge gates, and regression proof.*
+*Companies pay to cut review hours and stop escaped bugs, not to generate more raw lines of code.*
 
-- **Who Buys:** Mid-to-large software engineering organizations, enterprise IT modernization teams, and security-conscious fintech, healthcare, and infrastructure companies.
-- **Winning Product Categories:** Change-authority mapping tools, automated property-test generators, isolated replay sandboxes for coding agents, and legacy-code migration factories.
-- **Lasting Advantage vs. Commodity:** Raw code autocomplete becomes built-in and cheap; verifiable merge gates that cut escaped production bugs and human review hours command enterprise budgets.
-- **How Buyers Measure Value:** Buyers pay for faster safe shipping speed and lower incident rates, not for generating more lines of unchecked code.
+- **Who Buys:** Engineering VPs, platform security teams, financial and healthcare software groups, and enterprises modernizing legacy systems.
+- **Winning Product Categories:** Change-authority and ownership mappers, isolated test-room execution runners, automated property-check generators, and verified legacy-code upgrade factories.
+- **Lasting Advantage vs. Easy-to-Copy Tools:** Basic code autocomplete is already cheap to copy; exact verification suites, rule maps, and signed audit logs become core engineering infrastructure.
+- **How Buyers Measure Value:** Measured in fewer escaped production bugs, shorter review turnaround times, and safe legacy migrations completed on schedule.
 
 *Draft under human review.*

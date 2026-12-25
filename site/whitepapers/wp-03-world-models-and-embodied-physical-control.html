@@ -7,18 +7,19 @@
   <link rel="stylesheet" href="../style.css" />
   <link rel="stylesheet" href="../signal-desk-theme.css" />
   <script defer src="../cmd-palette.js"></script>
+  <link rel="stylesheet" href="../assets/s2s-editorial.css" />
 </head>
 <body>
   <header class="topbar">
     <a class="brand" href="../index.html">Frontier Signal Atlas</a>
-    <nav class="nav"><a href="../index.html" class="">Themes</a><a href="../world-models.html" class="">World Models Radar</a><a href="../matrix.html" class="">3-Lens Matrix</a><a href="../labs.html" class="">Zero-GPU Labs</a><a href="../workbench.html" class="">Review Workbench</a><a href="../watchlist.html" class="">Watchlist</a><a href="../opportunities.html" class="">Collision Bets</a><a href="../papers.html" class="">Papers</a><a href="../whitepapers.html" class="active">Whitepapers</a><a href="../decks.html" class="">Conference Decks</a><a href="../prototypes.html" class="">Prototypes</a><a href="../vision.html" class="">Vision</a><a href="../digest.html" class="">Digest</a><a href="../course-bridge.html" class="">27-Repo Portal</a><a href="../graph.html" class="">Concept Graph</a><a href="../search.html" class="">Master Search</a><a href="../fleet.html" class="">Fleet Launcher</a><a href="../opportunities-radar.html" class="">2027-2031 Radar</a><a href="../studio.html" class="">Studio</a><a href="../os/index.html" class="">OS Studio (39 Courses)</a></nav>
+    <nav class="nav"><a href="../index.html" class="">Themes</a><a href="../world-models.html" class="">World Models Radar</a><a href="../matrix.html" class="">3-Lens Matrix</a><a href="../labs.html" class="">Local Labs</a><a href="../workbench.html" class="">Review Workbench</a><a href="../watchlist.html" class="">Watchlist</a><a href="../opportunities.html" class="">Collision Bets</a><a href="../papers.html" class="">Papers</a><a href="../whitepapers.html" class="active">Whitepapers</a><a href="../decks.html" class="">Conference Decks</a><a href="../prototypes.html" class="">Prototypes</a><a href="../vision.html" class="">Vision</a><a href="../digest.html" class="">Digest</a><a href="../course-bridge.html" class="">27-Repo Portal</a><a href="../graph.html" class="">Concept Graph</a><a href="../search.html" class="">Master Search</a><a href="../fleet.html" class="">Fleet Launcher</a><a href="../opportunities-radar.html" class="">2027-2031 Radar</a><a href="../studio.html" class="">Studio</a><a href="../os/index.html" class="">OS Studio (39 Courses)</a></nav>
   </header>
   <section class="hero"><div class="hero-inner"><p class="eyebrow">Whitepaper · Feedback Or Delay</p>
 <h1>Why Soft Grips and Short Lookahead Beat Rigid Planning in the Real World</h1>
 <p class="lede">Stiff motion plans jam on tiny real-world bumps and long unchecked video guesses drift; short lookahead, live camera checks, and gentle force limits keep robots safe.</p>
-<div style="display:flex;flex-wrap:wrap;gap:0.6rem;margin-top:0.8rem;font-family:-apple-system,BlinkMacSystemFont,Segoe UI,sans-serif;">
-  <a class="pill" style="background:#9e4222;color:#fffdf9;border-color:#c97c5e;font-weight:700;" href="../pdf/whitepapers/wp-03-world-models-and-embodied-physical-control.pdf" target="_blank" rel="noopener">Download PDF</a>
-  <button class="pill" style="background:transparent;color:#261b15;border:1px solid #c9b8a3;cursor:pointer;" onclick="window.print()">Print Page</button>
+<div style="display:flex;flex-wrap:wrap;gap:0.6rem;margin-top:0.8rem;font-family:var(--font-ui,Inter,system-ui,sans-serif);">
+  <a class="pill" style="background:#9b4019;color:#fbf8f2;border-color:#9b4019;font-weight:700;" href="../pdf/whitepapers/wp-03-world-models-and-embodied-physical-control.pdf" target="_blank" rel="noopener">Download PDF</a>
+  <button class="pill" style="background:#fbf8f2;color:#211a16;border:1px solid #dccfba;cursor:pointer;" onclick="window.print()">Print Page</button>
   <a class="pill" href="../whitepapers.html">&larr; All Whitepapers</a>
   <a class="pill" href="../decks.html">Slide Decks &rarr;</a>
 </div></div></section>
@@ -198,11 +199,11 @@
   <div class="card">
     <div class="eyebrow">Where This Rule Stops</div>
     <p><strong>Physical Reality:</strong> A robot arm with a short lookahead and gentle spring adjusts smoothly on contact; a stiff arm locked to long forecasts jams on millimeter error.</p>
-    <p><strong>Boundary:</strong> Overly soft spring-like force cannot hold precision against heavy external loads, and overly short horizons can miss traps that require multi-step detour planning.</p>
+    <p><strong>Boundary:</strong> Overly soft impedance cannot hold precision against heavy external loads, and overly short horizons can miss traps that require multi-step detour planning.</p>
   </div>
   <div class="card">
     <div class="eyebrow">What Would Prove This Wrong</div>
-    <p><strong>Direct Cause:</strong> Straight flow paths cut inference delay from dozens of steps to a handful, soft spring-like force bounds peak contact force under millimeter jitter, and shorter lookahead prevents compounding model drift.</p>
+    <p><strong>Direct Cause:</strong> Straight flow paths cut inference delay from dozens of steps to a handful, soft impedance bounds peak contact force under millimeter jitter, and shorter lookahead prevents compounding model drift.</p>
     <p><strong>Test:</strong> If rigid high-gain control with 50-step diffusion and fixed 25-step lookahead matches compliant 4-step flow and adaptive lookahead on millimeter-jitter insertions, this limit does not bind.</p>
   </div>
 </div>
@@ -236,7 +237,7 @@
   <td><strong><a href="../trends/diffusion-visuomotor-policies.html">Generative Diffusion for Multimodal Robot &amp; Media Control</a></strong></td>
   <td>Generative modeling theory shows that corrupting clean samples with scheduled Gaussian noise allows a single-jump closed-form forward step, reducing an intractable path-sum likelihood bound into a simple squared-error noise-prediction objective and deterministic step-skipping samplers like DDIM.</td>
   <td>Vision and robotics labs extend iterative denoising and flow matching from images to continuous action chunks, letting a single policy represent multi-peaked human demonstrations without collapsing onto unsafe averages while cutting sampling passes via deterministic solvers.</td>
-  <td>Media studios deploy accelerated diffusion models in production pipelines, while robotics teams pilot camera-to-motion diffusion policies in bimanual manipulation workcells where multi-step inference latency must be amortized by predicting short action chunks.</td>
+  <td>Media studios deploy accelerated diffusion models in production pipelines, while robotics teams pilot visuomotor diffusion policies in bimanual manipulation workcells where multi-step inference latency must be amortized by predicting short action chunks.</td>
   <td>Iterative denoising preserves multi-modal structure that single-pass regression destroys, yet every extra refinement pass adds wall-clock delay; deterministic skipping and action chunking narrow the latency gap but trade off fine-grained reactivity when scenes change mid-chunk.</td>
 </tr><tr>
   <td><strong><a href="../trends/sim-to-real-covariate-shift.html">Compounding Error &amp; Distribution Shift in Imitation Learning</a></strong></td>
@@ -266,7 +267,7 @@
   <td><strong><a href="../trends/online-render-and-compare-3d-kv-compression.html">Online Feed-Forward 3D Reconstruction via Render-and-Compare &amp; saved-context Compression (ReCoSplat)</a></strong></td>
   <td>ReCoSplat (arXiv:2603.09968, Cheng et al., 2026) formulates causal, anytime online feed-forward 3D Gaussian Splatting for posed or unposed image streams by rendering the accumulated explicit Gaussian scene at the estimated assembly pose and comparing it directly against each incoming observation to fix train/inference pose distribution mismatch.</td>
   <td>Combining render-and-compare conditioning with hybrid saved prompt memory compression (early-layer truncation plus chunk-level selective retention, cutting saved prompt memory size by &gt;90% for 100+ frame streams) sustains 45.1 FPS average across 256 views (41.1 FPS at the end of 256 views) and &lt;12 GiB average peak memory at 600 views on an RTX 6000 Ada at 224x224 (chunk size 8), reaching DL3DV unposed-uncalibrated PSNR of 22.097 / 21.774 / 21.284 / 20.220 dB at 32 / 64 / 128 / 256 views versus 21.705 / 21.302 / 20.784 / 19.819 dB for the saved prompt memory baseline while AnySplat exceeds 48 GB at 256 views.</td>
-  <td>Robotics, AR/VR, and spatial-mapping teams deploying live 3D capture on single-AI chip hardware face two hard walls simultaneously: unbounded attention-cache growth that blows past 48 GB memory budgets on long streams and open-loop pose drift that smears unposed reconstructions unless bounded-memory scene updates run above 40 FPS.</td>
+  <td>Robotics, AR/VR, and spatial-mapping teams deploying live 3D capture on single-GPU hardware face two hard walls simultaneously: unbounded attention-cache growth that blows past 48 GB memory budgets on long streams and open-loop pose drift that smears unposed reconstructions unless bounded-memory scene updates run above 40 FPS.</td>
   <td>Feed-forward 3D reconstruction demos often rely on short view windows, offline global refinement, or full-history attention caches, whereas long unposed streams still show gradual quality decay (ReCoSplat moves from 22.097 dB at 32 views to 20.220 dB at 256 views at 224x224) and require explicit scene-render feedback plus aggressive cache pruning inside the live loop.</td>
 </tr><tr>
   <td><strong><a href="../trends/train-only-plugin-visual-experts-wam.html">Train-Only Plug-in Visual Experts for Driving World-Action Models (DriveMoT)</a></strong></td>
@@ -300,15 +301,15 @@
   <td>Visual fidelity scores act as a weak and easily gamed proxy for world-model competence, while building standardized, action-adapted, human-verified physical benchmarks remains expensive and slow to keep pace with heterogeneous model interfaces.</td>
 </tr><tr>
   <td><strong><a href="../trends/exact-likelihood-normalizing-flow-world-models.html">Exact-Likelihood Normalizing Flows as Probabilistic World Models</a></strong></td>
-  <td>Recent one-word-at-a-time Transformer normalizing flows (TARFlow, STARFlow, STARFlow-V, STARFlow2) revive exact continuous log-likelihood modeling via triangular Jacobians and noise-augmented Tweedie denoising, while Normalizing Flow World Models (NFWM) show that inverse-dynamics geometry shaping lifts Push-T success from 34% to 86% and enables exact 6-step collision readout (0.97 vs. 0.05–0.07) on multimodal branching tasks.</td>
+  <td>Recent autoregressive Transformer normalizing flows (TARFlow, STARFlow, STARFlow-V, STARFlow2) revive exact continuous log-likelihood modeling via triangular Jacobians and noise-augmented Tweedie denoising, while Normalizing Flow World Models (NFWM) show that inverse-dynamics geometry shaping lifts Push-T success from 34% to 86% and enables exact 6-step collision readout (0.97 vs. 0.05–0.07) on multimodal branching tasks.</td>
   <td>While most frontier labs default to compact internal diffusion or flow matching for video generation, specialized research groups are testing large-scale Transformer flows (STARFlow FID 2.40, STARFlow-V VBench 78.67/79.70) because invertible mappings provide exact density evaluation, zero-cost out-of-distribution scoring, and exact multimodal branching likelihoods.</td>
   <td>Production robotics and safety-critical planning teams need calibrated uncertainty—knowing when an imagined state is impossible or out-of-distribution—yet normalizing flows still face adoption hurdles around invertible-block compute overhead and mature tooling compared to diffusion DiTs.</td>
   <td>Diffusion and flow-matching world models generate crisp samples but cannot cheaply evaluate exact state likelihoods for uncertainty-aware planning, whereas Transformer normalizing flows restore exact likelihoods at competitive visual fidelity yet remain early in large-scale 3D and robotics deployment.</td>
 </tr><tr>
   <td><strong><a href="../trends/world-foundation-model-data-compute-flywheels.html">World Foundation Model Data Flywheels, Video Curation &amp; Compute Walls</a></strong></td>
   <td>Scaling and systems analyses show that naive scraped web video lacks four ingredients required for physical world modeling—action conditioning, counterfactual coverage, physically informative contact, and verified ground truth—while long-horizon spatiotemporal attention hits quadratic compute and saved prompt memory and memory-movement walls.</td>
-  <td>NVIDIA&#x27;s Cosmos platform (Cosmos-Predict1 -&gt; Cosmos-Predict2.5 2B/14B trained on 200M curated video clips with trial-and-error learning post-training and Cosmos-Reason1 grounding, plus Cosmos-Transfer2.5 at 3.5x smaller size) exemplifies the industrial shift toward open-weight World Foundation Models (WFMs) built on massive video curation pipelines and Sim2Real/Real2Real translation.</td>
-  <td>Robotics and AV startups cannot afford to pretrain 14B-parameter video world models on 200M clips from scratch, so the commercial stack is bifurcating into hyperscaler/chip-vendor open-weight WFMs plus domain-specific post-training and compressed transfer models that fit operational latency and AI chip budgets.</td>
+  <td>NVIDIA&#x27;s Cosmos platform (Cosmos-Predict1 -&gt; Cosmos-Predict2.5 2B/14B trained on 200M curated video clips with RL post-training and Cosmos-Reason1 grounding, plus Cosmos-Transfer2.5 at 3.5x smaller size) exemplifies the industrial shift toward open-weight World Foundation Models (WFMs) built on massive video curation pipelines and Sim2Real/Real2Real translation.</td>
+  <td>Robotics and AV startups cannot afford to pretrain 14B-parameter video world models on 200M clips from scratch, so the commercial stack is bifurcating into hyperscaler/chip-vendor open-weight WFMs plus domain-specific post-training and compressed transfer models that fit operational latency and GPU budgets.</td>
   <td>Massive video curation and open-weight WFM platforms lower the barrier to photorealistic simulation, yet raw video volume alone hits a hard ceiling without action-aligned telemetry, 3D geometry, and memory-bounded inference architectures.</td>
 </tr><tr>
   <td><strong><a href="../trends/straight-ot-flow-matching-few-step-sampling.html">Straight Optimal-Transport Flows &amp; Few-Step Generative Sampling</a></strong></td>
@@ -324,16 +325,16 @@
   <td>Demo videos show fluid bimanual dexterity in familiar lab kitchens, while first-principles analysis highlights that generative imitation still lacks out-of-distribution physics recovery and struggles when latency lags fast contact.</td>
 </tr><tr>
   <td><strong><a href="../trends/impedance-compliance-and-friction-closure.html">Impedance Compliance &amp; Friction-Cone Force Closure Under Contact</a></strong></td>
-  <td>MIT 6.4210 (Fall 2026) and Stanford AA203 prove that stiff position tracking converts millimeter perception errors into destructive jamming forces, whereas programmable spring-like force control and antipodal friction-cone grasps keep forces bounded.</td>
-  <td>Embodied-AI labs pair high-level learned vision policies with low-level 1 kHz torque/spring-like force controllers and tactile force sensors so learned millimeter jitter never breaks parts.</td>
+  <td>MIT 6.4210 (Fall 2026) and Stanford AA203 prove that stiff position tracking converts millimeter perception errors into destructive jamming forces, whereas programmable impedance control and antipodal friction-cone grasps keep forces bounded.</td>
+  <td>Embodied-AI labs pair high-level learned vision policies with low-level 1 kHz torque/impedance controllers and tactile force sensors so learned millimeter jitter never breaks parts.</td>
   <td>Factory assembly and humanoid pilots discover that pure kinematic position playback fails on peg-in-hole and slippery objects until compliant wrists and force closure are enforced.</td>
   <td>End-to-end vision-only robot demos often hide rigid-contact fragility on soft props; real metal-on-metal assembly hits hard Coulomb friction-cone and stiffness boundaries immediately.</td>
 </tr><tr>
-  <td><strong><a href="../trends/energy-shaping-lyapunov-and-direct-collocation.html">Underactuated Energy Shaping, stability-proof ROAs &amp; Direct Collocation</a></strong></td>
-  <td>MIT 6.8210 and Stanford AA203 show how torque-limited systems exploit natural dynamics via energy shaping, plan long trajectories via sparse direct checkpoint path, and certify whole regions of attraction with stability-proof bowls.</td>
-  <td>Locomotion and aerial robotics labs blend sim-to-real trial-and-error learning with model-based stability-proof safety filters and direct checkpoint path reference trajectories to achieve agile flips and low-energy walking.</td>
-  <td>Humanoid and drone companies face hard battery and safety-certification walls: brute-force stiff controllers drain batteries fast, and black-box trial-and-error learning policies lack formal recovery guarantees for regulators.</td>
-  <td>Pure trial-and-error learning policies often learn twitchy, energy-hungry gaits without formal safety boundaries, whereas underactuated control theory supplies natural limit cycles and certified stability-proof capture basins.</td>
+  <td><strong><a href="../trends/energy-shaping-lyapunov-and-direct-collocation.html">Underactuated Energy Shaping, Lyapunov ROAs &amp; Direct Collocation</a></strong></td>
+  <td>MIT 6.8210 and Stanford AA203 show how torque-limited systems exploit natural dynamics via energy shaping, plan long trajectories via sparse direct collocation, and certify whole regions of attraction with Lyapunov bowls.</td>
+  <td>Locomotion and aerial robotics labs blend sim-to-real RL with model-based Lyapunov safety filters and direct collocation reference trajectories to achieve agile flips and low-energy walking.</td>
+  <td>Humanoid and drone companies face hard battery and safety-certification walls: brute-force stiff controllers drain batteries fast, and black-box RL policies lack formal recovery guarantees for regulators.</td>
+  <td>Pure RL policies often learn twitchy, energy-hungry gaits without formal safety boundaries, whereas underactuated control theory supplies natural limit cycles and certified Lyapunov capture basins.</td>
 </tr><tr>
   <td><strong><a href="../trends/multimodal-synergy-early-fusion.html">Cross-Modal Interaction Decomposition &amp; Native Early Fusion</a></strong></td>
   <td>Academic multimodal theory decomposes task information into Redundancy, Uniqueness, and joint-only interaction (PID), proves that late additive fusion cannot compute non-additive interactions like XOR or sarcasm, and introduces EMAP additive projections and OGR modality rebalancing.</td>
@@ -366,15 +367,15 @@
   <td>Labs celebrate higher multimodal pass-fail checked training benchmark scores, while 2026 EMNLP reward-hacking audits and clinical xHAIM results prove that outcome-only rewards let models bypass visual evidence and produce plausible-sounding but unfaithful rationales.</td>
 </tr><tr>
   <td><strong><a href="../trends/embodied-gui-new-sense-agents.html">Constant-Memory GUI/Embodied Agents &amp; New-Sense Grounding</a></strong></td>
-  <td>Interactive multimodal research exposes why HTML-only web agents fail (14% vs. 78% human on WebArena), introduces Set-of-Marks visual grounding, constant-memory trial-and-error learning state consolidation (MEM1), and extends grounding beyond vision-language to smell (SmellNet, AromaGen) and full-hand touch (OpenTouch).</td>
-  <td>Labs are training generalist GUI action models (OS-Atlas), Vision-Language-Action robot policies (OpenVLA, RT-X), and agent-native environments (tool-connection links tool reshaping) paired with tree search and end-to-end memory consolidation to sustain long horizons.</td>
-  <td>Production computer-use, transit, and factory deployments face severe long-horizon action loops, shifting UI layouts, sensor baseline drift, and human-operator compliance drops (as in CTA bus dispatching where aggressive trial-and-error learning commands cut gains from 58% to 19%).</td>
+  <td>Interactive multimodal research exposes why HTML-only web agents fail (14% vs. 78% human on WebArena), introduces Set-of-Marks visual grounding, constant-memory RL state consolidation (MEM1), and extends grounding beyond vision-language to smell (SmellNet, AromaGen) and full-hand touch (OpenTouch).</td>
+  <td>Labs are training generalist GUI action models (OS-Atlas), Vision-Language-Action robot policies (OpenVLA, RT-X), and agent-native environments (MCP tool reshaping) paired with tree search and end-to-end memory consolidation to sustain long horizons.</td>
+  <td>Production computer-use, transit, and factory deployments face severe long-horizon action loops, shifting UI layouts, sensor baseline drift, and human-operator compliance drops (as in CTA bus dispatching where aggressive RL commands cut gains from 58% to 19%).</td>
   <td>Demo agents look impressive on short scripted clips, yet real multi-turn environments suffer linear context bloat, compositional unseen-mixture collapse (SmellNet drops from 63.3% base to 16.0% unseen mixtures), and human-in-the-loop trust failures.</td>
 </tr><tr>
   <td><strong><a href="../trends/prescriptive-cyber-physical-multimodal-ai.html">Prescriptive Decision-Focused AI &amp; Grounded Cyber-Physical Control</a></strong></td>
   <td>Operations research and multimodal AI converge on Prescriptive Neural Networks (PNN) with doubly robust counterfactual rewards + Mirrored Optimal Classification Trees, multistage Decision-Focused Learning (arXiv:2611.34419, Nov 2026), Axiomatic FR-DP functional uncoupling, and Grounded AI for wicked urban problems.</td>
   <td>Applied labs build multimodal digital threads for LPBF metal manufacturing (IR + optical + acoustic emission per voxel), stepwise 3-stage ControlNet urban planning (He et al. 2025), and self-evolving algorithmic discovery agents (AlphaEvolve, CORAL, Meta-Harness) for operations and systems.</td>
-  <td>Hospitals (TAVR, REBOA trauma), transit agencies (Chicago Transit Authority Route 81 trial-and-error learning bus dispatching), and power-grid/supply-chain operators report large operational gains when training directly on decision cost—but only when human compliance, interpretability, and functional uncoupling are designed in from day one.</td>
+  <td>Hospitals (TAVR, REBOA trauma), transit agencies (Chicago Transit Authority Route 81 RL bus dispatching), and power-grid/supply-chain operators report large operational gains when training directly on decision cost—but only when human compliance, interpretability, and functional uncoupling are designed in from day one.</td>
   <td>Standard ML teams still tune forecast MSE and ship opaque commands, even though REBOA trauma benchmarks (-19.69% Regress &amp; Compare vs. +17.87% PNN), Newton Wellesley ER flow (~50% wait drop only after uncoupling), and CTA driver non-compliance (58% vs. 19% wait reduction) prove prediction accuracy alone fails in physical loops.</td>
 </tr></tbody>
 </table></div>

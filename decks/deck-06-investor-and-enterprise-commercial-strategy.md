@@ -60,7 +60,7 @@
 
 **Built for web reading, live presentations, repeatable tests, and human sign-off.**
 
-- Deep clear everyday guides covering every major bottleneck, with 3-to-5-year outlooks and buyer maps.
+- Deep plain-language guides covering every major bottleneck, with 3-to-5-year outlooks and buyer maps.
 - Presentation briefings exported as widescreen PDF and editable PowerPoint decks.
 - Interactive laptop checks and live community review so every claim can be tested directly.
 
@@ -110,7 +110,7 @@
 
 **Free whitepapers attract practitioners; private evidence review brings in company teams.**
 
-- Community tier: free clear everyday whitepapers, slide decks, laptop labs and public human review.
+- Community tier: free plain-language whitepapers, slide decks, laptop labs and public human review.
 - Team tier: shared review steps, live tracking of disproof tests, and custom deck and PDF exports.
 - Company tier: private loading of internal specifications, papers and architecture reviews, with audit trails.
 
@@ -122,7 +122,7 @@
 
 **Every technical claim is paired with public sources and repeatable local checks.**
 
-- Full clear everyday guides and presentation briefings exported as PDF and editable PowerPoint decks.
+- Full plain-language guides and presentation briefings exported as PDF and editable PowerPoint decks.
 - Interactive laptop simulations that test each bottleneck directly without needing a data center.
 - Live review workflow that logs every objection and keeps unverified claims clearly separated.
 

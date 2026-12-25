@@ -224,11 +224,6 @@
   ],
   "sources": [
     {
-      "path": "content/canonical/02-memory-bandwidth-serving-and-hardware-codesign.md",
-      "sha256": "922d1039c74dc80444ebd10878c0fcbe6e88ad219f5864849992e8e3ac588cfa",
-      "inspection_scope": "complete_source_read"
-    },
-    {
       "path": "mml/memory-bandwidth-serving-and-hardware-codesign.json",
       "sha256": "5f54a4edd6044601197817369cacc6afb2d3477520777aa6c4fa5272ff0cfdfb",
       "inspection_scope": "complete_source_read"

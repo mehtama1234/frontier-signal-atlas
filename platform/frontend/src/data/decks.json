@@ -323,11 +323,6 @@
       ],
       "sources": [
         {
-          "path": "content/canonical/00-master-six-walls.md",
-          "sha256": "d17122ae65138a1bd28a07bbc00e144a1764c3d4453c59309d6e02b710355646",
-          "inspection_scope": "complete_source_read"
-        },
-        {
           "path": "data/taxonomy.json",
           "sha256": "6798bd707f2c2da69c1a17b863fdecb155cb2ca64d7792b343495808abd5c9db",
           "inspection_scope": "complete_source_read"
@@ -573,11 +568,6 @@
       ],
       "sources": [
         {
-          "path": "content/canonical/01-verifiable-reasoning-and-data-flywheels.md",
-          "sha256": "fb443753c9cb878305dcf036f8cf9b1b8c22e90804ec2bd051c4b7f2b331d1b2",
-          "inspection_scope": "complete_source_read"
-        },
-        {
           "path": "mml/verifiable-reasoning-and-data-flywheels.json",
           "sha256": "4d38e8092a838be289b0e0b15f4c4d57757275577ca4e793fd08a1fc572385a4",
           "inspection_scope": "complete_source_read"
@@ -816,11 +806,6 @@
       ],
       "sources": [
         {
-          "path": "content/canonical/02-memory-bandwidth-serving-and-hardware-codesign.md",
-          "sha256": "922d1039c74dc80444ebd10878c0fcbe6e88ad219f5864849992e8e3ac588cfa",
-          "inspection_scope": "complete_source_read"
-        },
-        {
           "path": "mml/memory-bandwidth-serving-and-hardware-codesign.json",
           "sha256": "5f54a4edd6044601197817369cacc6afb2d3477520777aa6c4fa5272ff0cfdfb",
           "inspection_scope": "complete_source_read"
@@ -942,7 +927,7 @@
             "key": "ai-native-software-factories-and-vericoding"
           },
           "timing_min": 3.0,
-          "speaker_notes": "Gap for agent harnesses (`sha256:0f343391`). Companies first handed every raw tool to the agent at once through MCP, a standard for connecting tools to AI agents. The CS146S course and this project's lab show the cost. Loading 120 always-on tool descriptions used 22,800 tokens per turn (Simulated). Loading skills only when needed used 3,780 tokens per turn (Simulated). A token is a word piece the model reads. Gap for context engineering (`sha256:59a95f9e`). Teams assume an `AGENTS.md` file fixes context errors. The Switchyard codebase from the CS146S course shows the opposite. There, `AGENTS.md` said 'at-most-once' and 'live tool connection assigns IDs'. Accepted design records `ADR-0009/0008` required 'at-least-once' and 'router assigns IDs'. An unranked root file then feeds the agent wrong instructions."
+          "speaker_notes": "Gap for agent harnesses (`sha256:0f343391`). Companies first handed every raw tool to the agent at once through tool-connection links, a standard for connecting tools to AI agents. The CS146S course and this project's lab show the cost. Loading 120 always-on tool descriptions used 22,800 tokens per turn (Simulated). Loading skills only when needed used 3,780 tokens per turn (Simulated). A token is a word piece the model reads. Gap for context engineering (`sha256:59a95f9e`). Teams assume an `AGENTS.md` file fixes context errors. The Switchyard codebase from the CS146S course shows the opposite. There, `AGENTS.md` said 'at-most-once' and 'live tool connection assigns IDs'. Accepted design records `ADR-0009/0008` required 'at-least-once' and 'router assigns IDs'. An unranked root file then feeds the agent wrong instructions."
         },
         {
           "number": 6,
@@ -972,7 +957,7 @@
           "bullets": [
             "Live workspaces: `/agents`, `/operations`, `/`.",
             "Failure it avoids: relying on prompts that ask the model to refuse risky actions. A fixed tool lock blocks the same actions every time.",
-            "Next 2-week target (Planning estimate): enforce tool locks, authority maps and exact token-in token-out replay checked step logs in long-running AgentOS jobs."
+            "Next 2-week target (Planning estimate): enforce tool locks, authority maps and exact token-in-token-out tracking checked step logs in long-running AgentOS jobs."
           ],
           "visual": {
             "kind": "iso25d_pillar",
@@ -1056,11 +1041,6 @@
         }
       ],
       "sources": [
-        {
-          "path": "content/canonical/04-ai-native-software-factories-and-vericoding.md",
-          "sha256": "cc9b439d75ee13bcb5600bf3027b5968f5a77b7212e7b3681cbcf1c331db635d",
-          "inspection_scope": "complete_source_read"
-        },
         {
           "path": "mml/ai-native-software-factories-and-vericoding.json",
           "sha256": "41bc035fe4700eee4a6502424d374838c44f633e2a11407e1920fd9de36da0b8",
@@ -1221,7 +1201,7 @@
             "key": "world-models-and-embodied-physical-control"
           },
           "timing_min": 2.5,
-          "speaker_notes": "World-Action OS is this project's platform plan for robots and driving simulators. The goal is that they stay safe under contact jitter and drift. A flow policy is an action generator that turns random noise into a motion along a straight path, in few steps. Soft force control, also called impedance control, lets the arm give way by a set amount under force. short-horizon step planner means planning a few steps ahead, acting one step, then planning again. A conservation probe checks that the simulation keeps quantities such as energy in balance."
+          "speaker_notes": "This design keeps robots and driving simulators safe under contact jitter and drift. A flow policy turns noise into a straight-path motion in a few steps. Soft force control lets the arm give way safely under contact. Short-horizon planning looks a few steps ahead, acts once, then re-plans. Conservation checks verify that physical quantities like energy stay balanced."
         },
         {
           "number": 8,
@@ -1301,11 +1281,6 @@
         }
       ],
       "sources": [
-        {
-          "path": "content/canonical/03-world-models-and-embodied-physical-control.md",
-          "sha256": "2ec874d6423b66cdba644f03451dd6db9313225c092faa413148620af342a10e",
-          "inspection_scope": "complete_source_read"
-        },
         {
           "path": "mml/world-models-and-embodied-physical-control.json",
           "sha256": "37219f81cd7549ea321561468fb46934fa3c31e3ed76ad791ea3c51131392f8c",
@@ -1541,11 +1516,6 @@
         }
       ],
       "sources": [
-        {
-          "path": "content/canonical/06-geometry-invariants-and-scientific-discovery.md",
-          "sha256": "7f6aafa5a2e492a4d81471e21c8cd1379009bd47fa3cc0cf3244f55a81c5b4fe",
-          "inspection_scope": "complete_source_read"
-        },
         {
           "path": "mml/geometry-invariants-and-scientific-discovery.json",
           "sha256": "c22b9497f22507dc4b27cbedb9b41285783cbaac2d098d0f347c4267f4e7bbcf",
@@ -1795,11 +1765,6 @@
         }
       ],
       "sources": [
-        {
-          "path": "content/canonical/00-master-six-walls.md",
-          "sha256": "d17122ae65138a1bd28a07bbc00e144a1764c3d4453c59309d6e02b710355646",
-          "inspection_scope": "complete_source_read"
-        },
         {
           "path": "data/taxonomy.json",
           "sha256": "6798bd707f2c2da69c1a17b863fdecb155cb2ca64d7792b343495808abd5c9db",
@@ -2131,11 +2096,6 @@
       ],
       "sources": [
         {
-          "path": "content/canonical/00-master-six-walls.md",
-          "sha256": "d17122ae65138a1bd28a07bbc00e144a1764c3d4453c59309d6e02b710355646",
-          "inspection_scope": "complete_source_read"
-        },
-        {
           "path": "data/taxonomy.json",
           "sha256": "6798bd707f2c2da69c1a17b863fdecb155cb2ca64d7792b343495808abd5c9db",
           "inspection_scope": "complete_source_read"
@@ -2157,7 +2117,7 @@
         },
         {
           "path": "research/startup-patent-landscape-2026.md",
-          "sha256": "d36eb077542cc38a68996f7dc85f32fb78ac5403f453cad2cbbb86da7277d017",
+          "sha256": "10bfb7c008daeff6534958f3766d525bd92efd9431c390465ce7d3fc01c83f4a",
           "inspection_scope": "complete_source_read"
         }
       ]

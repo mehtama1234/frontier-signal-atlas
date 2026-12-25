@@ -91,7 +91,7 @@
 - Failure it avoids: running slow diffusion with many curved steps and rigid, high-force stiffness in tasks full of contact.
 - Next 2-week target: check 4-step straight-path generators, soft force control, and energy checks at 2 Hz on ordinary laptops.
 
-> **Speaker Notes:** World-Action OS is this project's platform plan for robots and driving simulators. The goal is that they stay safe under contact jitter and drift. A flow policy is an action generator that turns random noise into a motion along a straight path, in few steps. Soft force control, also called impedance control, lets the arm give way by a set amount under force. short-horizon step planner means planning a few steps ahead, acting one step, then planning again. A conservation probe checks that the simulation keeps quantities such as energy in balance.
+> **Speaker Notes:** This design keeps robots and driving simulators safe under contact jitter and drift. A flow policy turns noise into a straight-path motion in a few steps. Soft force control lets the arm give way safely under contact. Short-horizon planning looks a few steps ahead, acts once, then re-plans. Conservation checks verify that physical quantities like energy stay balanced.
 
 ---
 ## 8. When Rigid High-Force Precision Wins

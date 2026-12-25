@@ -221,11 +221,6 @@
   ],
   "sources": [
     {
-      "path": "content/canonical/01-verifiable-reasoning-and-data-flywheels.md",
-      "sha256": "fb443753c9cb878305dcf036f8cf9b1b8c22e90804ec2bd051c4b7f2b331d1b2",
-      "inspection_scope": "complete_source_read"
-    },
-    {
       "path": "mml/verifiable-reasoning-and-data-flywheels.json",
       "sha256": "4d38e8092a838be289b0e0b15f4c4d57757275577ca4e793fd08a1fc572385a4",
       "inspection_scope": "complete_source_read"

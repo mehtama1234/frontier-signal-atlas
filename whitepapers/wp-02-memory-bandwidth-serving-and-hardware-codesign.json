@@ -4,7 +4,7 @@
   "slug": "wp-02-memory-bandwidth-serving-and-hardware-codesign",
   "pillar_slug": "memory-bandwidth-serving-and-hardware-codesign",
   "title": "Why Moving Data Costs More Time Than Doing the Math on Modern Chips",
-  "subtitle": "Modern AI chips finish math far faster than memory wires can feed them, so shrinking bytes moved and splitting prompt reading from word writing enables real speed.",
+  "subtitle": "Modern AI chips finish math far faster than memory wires can feed them, so shrinking bytes moved and splitting prompt reading from word writing delivers real speed.",
   "north_star_id": "fabric-os",
   "north_star_name": "FabricOS — Roofline-Native Serving, saved-context Fabric & Quorum State",
   "fundamental_limit": "waiting_or_movement",
@@ -128,7 +128,7 @@
       "what_changed": "Co-designing weight-sharing architecture search (OFA / TinyNAS), patch-based early-layer inference (MCUNetV2), and ahead-of-time model-specific codegen with in-place buffers (TinyEngine).",
       "academia_signal": "TinyML co-design in MIT 6.5940 proves that peak early-layer activation fast on-chip memory—not Flash weight count—is the hard feasibility boundary on microcontrollers, and that Once-for-All supernets decouple training from per-device search.",
       "industrial_lab_signal": "Edge labs combine two-stage memory-aware search (TinyNAS), patch-based spatial scheduling (MCUNetV2), and ahead-of-time model-specific codegen (TinyEngine) with joint neural-accelerator search (NAAS).",
-      "industry_signal": "Wearables, smart cameras, robotics controllers, and automotive edge chips deploy compiled static runtimes and shrunk-number subnetworks to hit millisecond budgets under tight watt and kilobyte caps.",
+      "industry_signal": "Wearables, smart cameras, robotics controllers, and automotive edge chips deploy compiled static runtimes and quantized subnetworks to hit millisecond budgets under tight watt and kilobyte caps.",
       "gap_diagnosis": "Many edge teams still prune static weight count while ignoring peak live activation buffers and runtime interpreter overhead, causing models that fit in storage to crash or miss latency targets on-device.",
       "disproof_test": "If a standard layer-by-layer interpreter executes a high-resolution vision network inside 256 KB fast on-chip memory without patch slicing or ahead-of-time buffer scheduling, then peak activation memory and interpreter overhead are not the binding boundary.",
       "source_sha256": "81f1a2dac23065fa"
@@ -275,7 +275,7 @@
     },
     {
       "slug": "gpu-kernel-engineering-and-ml-compilers",
-      "title": "Hardware-Aware AI chip Kernels & ML Compiler Stacks",
+      "title": "Hardware-Aware GPU Kernels & ML Compiler Stacks",
       "theme_id": "ai_infrastructure_training_and_serving",
       "maturity": "inflecting",
       "fundamental_limit": "waiting_or_movement",
@@ -362,17 +362,12 @@
     "horizon_2031_picture": "AI serving behaves like a smart power grid that routes each request to the smallest, fastest chip pool and reuses shared context across thousands of concurrent users."
   },
   "commercial_opportunities": {
-    "who_buys": "Cloud providers, AI application companies with heavy daily traffic, edge-device makers, and enterprise platform teams trying to cut monthly AI chip bills.",
+    "who_buys": "Cloud providers, AI application companies with heavy daily traffic, edge-device makers, and enterprise platform teams trying to cut monthly GPU bills.",
     "winning_products": "Memory-aware inference routers, shared prompt-memory fabrics, automated kernel compilers for new chips, and compact on-device runtimes for phones, cars, and laptops.",
-    "moat_vs_commodity": "Renting raw unoptimized AI chip hours becomes a low-margin commodity; software that cuts memory traffic per finished answer captures immediate cost savings.",
+    "moat_vs_commodity": "Renting raw unoptimized GPU hours becomes a low-margin commodity; software that cuts memory traffic per finished answer captures immediate cost savings.",
     "value_driver": "Customers measure value directly in lower dollar cost per task and faster response times under peak user load."
   },
   "sources": [
-    {
-      "path": "content/canonical/02-memory-bandwidth-serving-and-hardware-codesign.md",
-      "sha256": "922d1039c74dc80444ebd10878c0fcbe6e88ad219f5864849992e8e3ac588cfa",
-      "inspection_scope": "complete_source_read"
-    },
     {
       "path": "mml/memory-bandwidth-serving-and-hardware-codesign.json",
       "sha256": "5f54a4edd6044601197817369cacc6afb2d3477520777aa6c4fa5272ff0cfdfb",
