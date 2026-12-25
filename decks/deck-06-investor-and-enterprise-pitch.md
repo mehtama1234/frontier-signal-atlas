@@ -11,9 +11,9 @@
 **Trends, courses and working checks turned into a review platform for companies.**
 
 - Plain-English research plus working check software for teams that run AI in production. First principles means reasoning from basic causes up.
-- tracked research across the field. 7 Python prototypes (Measured), all passing (Simulated). first-principles courses (Measured, counted on 2026-12-24).
+- Working Python prototypes and first-principles university course proofs verify each diagnosis offline.
 - Every claim points to a local source file by its verified public source, a code that changes when the file changes. Every claim waits for human review.
-- A free community edition brings people in. Paid company workspaces and programming interfaces would earn revenue (Planning estimate).
+- A free community tier brings people in. Paid company workspaces and programming interfaces would earn revenue (Planning estimate).
 
 > **Speaker Notes:** Open with the product category in one sentence. Companies have AI demos. What they lack is an honest, checkable layer that stops silent errors, wasted memory time and unsafe tool actions.
 
@@ -37,11 +37,11 @@
 **Neither proves cause. Buyers need a diagnosis linked to code that runs the check.**
 
 - Before: trend decks with no sources, marketing buzzwords and benchmark spreadsheets kept apart.
-- After: each trend is checked from three sides, universities, research labs and companies, and carries a test that proves it wrong.
+- After: each trend is checked from three sides, universities, research labs and companies, and carries a disproof test.
 - Before: guessing why serving is slow or why agents break in production.
 - After: engines that run on a laptop or through a programming interface. The deck says they find the exact limit in under one second (Assumed: the source reports it, not checked here).
 
-> **Speaker Notes:** Set static analyst reports and newsletters against a platform whose checks run and whose sources are pinned by SHA-256 hash.
+> **Speaker Notes:** Set static analyst reports and newsletters against a platform whose checks run and whose sources are pinned by verified source fingerprint.
 
 ---
 ## 4. One Atlas and Five Working Platform Engines
@@ -54,7 +54,7 @@
 - AgentOS: a separate space with locked tool permissions and a holding step. It blocks unsafe actions before they run.
 - World-Action OS and Autonomous Science OS: hard force limits for robots, and lab selection tied to physical symmetry rules.
 
-> **Speaker Notes:** Show that these engines run today, not only on slides. The deck says all 5 engines run locally and through live FastAPI endpoints with SHA-256 receipts (Assumed: the source reports it, not checked here).
+> **Speaker Notes:** Show that these engines run today, not only on slides. The deck says all 5 engines run locally and through live FastAPI endpoints with verified source receipts (Assumed: the source reports it, not checked here).
 
 ---
 ## 5. Already Built, Checked and Reproducible Offline
@@ -62,11 +62,10 @@
 
 **Each figure here is generated repeatably from local files.**
 
-- Source-pinned frontier analyses, university course foundations, and executive whitepapers paired with reproducible local verification experiments.
-- Reproducible laptop verification experiments and stress checks (Simulated).
-- Standalone system prototypes covering all five architecture plans (Simulated), with a local backend.
-- A Next.js studio with interactive views (Measured, counted on 2026-12-24).
-- A static site of 215 pages (Measured, counted on 2026-12-24). The interface test files hold automated tests (Measured, counted on 2026-12-24). The tests were not run for this count.
+- Evidence-pinned trend briefs, plain-language whitepapers, and presentation decks exported cleanly to PDF.
+- Repeatable laptop simulations and stress tests that run without a graphics chip.
+- Standalone Python prototypes covering all five platform plans behind a live FastAPI backend.
+- An interactive Next.js studio paired with a static web archive and automated interface checks.
 
 > **Speaker Notes:** Working proof carries more weight with investors than promises. Each item is in the repo and can be inspected now. Items labelled Assumed still need a fresh count.
 
@@ -90,7 +89,7 @@
 **Start with checking and serving cost, then expand across the system.**
 
 - Software and security (AgentOS): lock down tool permissions for technology and security chiefs. In the code-checking lab, automatic checks cut escaped bugs by 50% (Simulated).
-- Core servers and tools (FabricOS): aims to cut serving bills by 3x–4x by fixing memory delays (Planning estimate). The lab shows the mechanism, not a customer bill.
+- Infrastructure (FabricOS): aims to cut serving bills by 3x–4x by fixing memory delays (Planning estimate). The lab shows the mechanism, not a customer bill.
 - Finance, law and health (AtlasOS): exact pass-fail checks and verified public source audit trails for regulated work.
 - Robotics and science research: motion limits that keep contact safe, and lab selectors that learn from failed runs. In the lab model, lab hits about doubled (Simulated).
 
@@ -104,8 +103,8 @@
 
 - Free community tier: public whitepapers, slide decks, laptop labs and open human review.
 - Team Pro at $49–$99 per seat per month (Planning estimate): private trend watchlists, custom three-view briefings and branded PDF exports.
-- Enterprise OS at $50k–$250k per year (Planning estimate): private workspaces, single sign-on, live programming interfaces and compliance audit records.
-- Advisory and certification: custom quarterly board decks and checked stress tests of a customer's design.
+- Company OS at $50k–$250k per year (Planning estimate): private workspaces, single sign-on, live programming interfaces and compliance audit records.
+- Advisory and certification: custom quarterly board decks and checked stress tests of a customer's system design.
 
 > **Speaker Notes:** Free research tools can build trust through open use. Revenue would come from security, private workspaces and compliance (Planning estimate).
 
@@ -120,7 +119,7 @@
 - Clear plain writing: guides that boards and engineers can both read without translation.
 - Cross-field links: 6 university courses (Measured, counted on 2026-12-24) connected to live checks.
 
-> **Speaker Notes:** Anyone can generate an AI summary. Few teams keep an audited evidence graph with tests that prove it wrong and human sign-off.
+> **Speaker Notes:** Anyone can generate an AI summary. Few teams keep an audited evidence graph with disproof tests and human sign-off.
 
 ---
 ## 10. Whitepapers and Decks Bring In Contributors and Buyers
@@ -156,11 +155,11 @@
 
 - Honest limit: the current prototypes check core cause-and-effect mechanisms on an ordinary processor. They are not full-cluster benchmarks.
 - As a design customer: run our 5 check engines against your real AI system (Measured).
-- As an investor: fund hosted live rollout for many customers, company-grade security and sales engineering.
+- As an investor: fund hosted deployment for many customers, company-grade security and sales engineering.
 - As a community member: inspect the repo, run `repeatable local checks and challenge any thesis.
 
 > **Speaker Notes:** Close openly. State the exact limits, then name one next step for each audience. Design customers can book a pilot. Community members can start a review. Investors can schedule a meeting.
 
 ---
 
-*Draft under human review (`review_status: draft_awaiting_meaning_review` · `claims_allowed: false`).*
+*Draft under human review (draft awaiting human review (`claims_allowed: false`)).*

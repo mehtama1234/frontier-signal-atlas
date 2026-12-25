@@ -119,7 +119,7 @@ Venture capital crowds into easy software wrappers where demos look polished in 
 
 **What Startups Build & Unique Value Proposition:** Custom silicon startups design chips with wider local memory wires. Serving teams build schedulers that separate prompt reading from word writing, batch `64` users per memory trip. Also, apply outlier-safe `4`-bit rounding. Safety oversight teams build cross-chip state migration routers and independent unrotated audit bureaus.
 
-**Where Capital Is Crowded vs. True Open market:** Custom AI accelerator chips face steep tape-out costs and crowded competition. True open market sits in hardware-aware serving compilers across mixed chip fleets and independent third-party audit bureaus with signed SHA-256 receipts.
+**Where Capital Is Crowded vs. True Open market:** Custom AI accelerator chips face steep tape-out costs and crowded competition. True open market sits in hardware-aware serving compilers across mixed chip fleets and independent third-party audit bureaus with signed verified source receipts.
 
 **Verified Patent Class Directory:** Chipmakers and cloud providers patent hardware resource scheduling in `G06F 9/50` and serving system designs in `G06N 20/00`. Open standards (`IETF draft-das-heterogeneous-ai-state-continuation-00`, Dec 2026) and defensive prior art (`TDCommons 12645`, Aug 2026) preserve freedom to operate on state handoff and short-memory compression.
 
@@ -134,7 +134,7 @@ Venture capital crowds into easy software wrappers where demos look polished in 
 Over the next three to five years, measurable physical milestones will settle which startup categories compound and which stall:
 
 - **2027–2028 (Power, Cooling & Memory Wires):** `800 VDC` rack power moves into standard `100 MW` AI halls as Rubin liquid cooling reaches `$1.77M` per MW. Chip memory wire speed rises from `3.35 TB/s` (H100) to `8.00 TB/s` (B200) while `4`-bit serving and tiered short-memory compression become default.
-- **2027–2028 (Bio, Software & Sensing):** Compact `111M`-scale physics-constrained bio models replace brute-force `100B` runs for routine design. Company CI pipelines require cached sub-`$3` agent sessions and cryptographic permission scopes. Meanwhile, radar-plus-camera fusion spreads into industrial yards.
+- **2027–2028 (Bio, Software & Sensing):** Compact `111M`-scale physics-constrained bio models replace brute-force `100B` runs for routine design. Company CI workflows require cached sub-`$3` agent sessions and cryptographic permission scopes. Meanwhile, radar-plus-camera fusion spreads into industrial yards.
 - **2029–2031 (Couplings, Wet Labs, Tactile Cells & Audits):** Secondary coupling vendors break the `80%` 4-vendor share. Closed-loop microfluidic wet labs supply private negative data for virtual cells, tactile robot cells recover autonomously on deformable parts. Also, regulated buyers mandate independent unrotated audits.
 
 ---
@@ -143,7 +143,7 @@ Over the next three to five years, measurable physical milestones will settle wh
 
 Founders, investors, and company buyers can apply four concrete rules across all six verticals:
 
-1. **Buy Commoditized Layers, Own the Wall:** Base models, generic chat wrappers. Also, standard video demos turn into cheap look-alikes fast. Build or buy durable moats in verification suites, private failure logs, hardware-aware compilers. Also, signed audit trails.
+1. **Buy Commoditized Layers, Own the Wall:** Base models, generic chat wrappers. Also, standard video demos turn into cheap look-alikes fast. Build or buy durable edges in verification suites, private failure logs, hardware-aware compilers. Also, signed audit trails.
 2. **Respect Mechanical and Silicon Thickets:** Avoid head-on patent fights against CoolIT (`100+` patents), the 4-vendor coupling oligopoly, automotive radar thickets (`US11994615`), or `5,346` drug-composition filings. Patent control loops, accuracy check verification, cryptographic capability delegation. Also, stop-on-error safety oversight instead.
 3. **Use Open Standards and Defensive Disclosures:** Build serving and state-handoff products on open prior art such as `IETF draft-das-heterogeneous-ai-state-continuation-00` and `TDCommons 12645` to avoid cloud vendor lock-in.
 4. **Price Against Plain Arithmetic:** Sell directly against measurable line items: `$17.7M` cooling capital savings, `$205,200` monthly cached coding savings, `$144,000` monthly chip savings, or `$300,000` avoided outage costs.
@@ -156,4 +156,4 @@ Honest scope boundaries keep decisions grounded in verified evidence:
 
 - **No Legal Freedom-to-Operate Opinion:** This dossier lists verified patent classes, public filings (`US11994615`, `WO2020016579A2`, `US12293272B1`), and public disclosures (`TDCommons 12645`), not formal patent counsel clearance.
 - **No Unverified Startup Revenue or Customer Counts:** Funding figures (`Decart $300M`, `Odyssey $310M`, `Eaton/Boyd $9.55B`, `Schneider/Motivair $850M`, `Modine $4.0B`, `UW/Allen/Fred Hutch $95M`) and hardware specs come from pinned research. All unit-economics tables use explicit hypothetical arithmetic examples.
-- **Draft Review Gate Active:** This document remains at `claims_allowed: false` and `review_status: draft_awaiting_meaning_review` until an independent human reviewer verifies every number and signs off.
+- **Draft Review Gate Active:** This document remains at `claims_allowed: false` and draft awaiting human review until an independent human reviewer verifies every number and signs off.

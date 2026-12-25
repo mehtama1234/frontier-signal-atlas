@@ -12,11 +12,12 @@
   <link rel="stylesheet" href="../../house-kit/drawkit/drawkit.css" />
   <link rel="stylesheet" href="../../house-site/decks.css" />
   <script src="../../house-kit/premium.js" defer></script>
+  <link rel="stylesheet" href="../../assets/s2s-editorial.css" />
 </head>
 <body>
   <header class="topbar">
     <a class="brand" href="../../index.html">Frontier Signal Atlas</a>
-    <nav class="nav"><a href="../../index.html" class="">Topics</a><a href="../../world-models.html" class="">Robots & World</a><a href="../../matrix.html" class="">Theory vs. Reality</a><a href="../../labs.html" class="">Local Checks</a><a href="../../workbench.html" class="">Review</a><a href="../../watchlist.html" class="">Watchlist</a><a href="../../opportunities.html" class="">Open Questions</a><a href="../../papers.html" class="">Papers</a><a href="../../whitepapers.html" class="">Whitepapers</a><a href="../../decks.html" class="active">Conference Decks</a><a href="../../prototypes.html" class="">Prototypes</a><a href="../../vision.html" class="">Vision</a><a href="../../digest.html" class="">Digest</a><a href="../../course-bridge.html" class="">Course Portal</a><a href="../../graph.html" class="">Concept Graph</a><a href="../../search.html" class="">Master Search</a><a href="../../fleet.html" class="">Course Hub</a><a href="../../opportunities-radar.html" class="">2027-2031 Radar</a><a href="../../studio.html" class="">Studio</a><a href="../../os/index.html" class="">Interactive Studio</a></nav>
+    <nav class="nav"><a href="../../index.html" class="">Themes</a><a href="../../whitepapers.html" class="">Whitepapers</a><a href="../../decks.html" class="active">Slide Decks</a><a href="../../labs.html" class="">Interactive Demos</a><a href="../../world-models.html" class="">World Models</a><a href="../../course-bridge.html" class="">Course Guides</a><a href="../../matrix.html" class="">Compare Views</a><a href="../../papers.html" class="">Papers</a></nav>
   </header>
   <section class="hs-open" aria-labelledby="page-h">
   <div class="hs-open__text">
@@ -30,11 +31,9 @@
 <blockquote><p>Exact pass-or-fail checks keep an AI program&#x27;s score tied to the real goal.</p>
 <p><strong>Review Gate:</strong> <code>review_status: draft_awaiting_meaning_review</code> · <code>claims_allowed: false</code></p>
 <p>This talk explains what goes wrong when an AI program is scored by a judge that can be fooled. It is written for research leads and evaluation teams, with or without a technical background.</p></blockquote></div><div class="dv-md"><section class="dv-mdslide" id="slide-1" aria-label="Slide 1 of 12"><p class="dv-mdslide__n">Slide 1 of 12</p><h3>1. Exact Pass-or-Fail Checks Keep Reasoning Tied to Reality</h3>
-<p><em>AtlasOS Deep Dive</em></p>
+<p><em>AtlasOS Architecture Brief</em></p>
 <p><strong>Why do AI reasoning systems need strict pass-or-fail checks instead of flexible approval scores?</strong></p>
-<p>When an AI program is graded by a flexible judge, tuning harder teaches the program how to please the judge&#x27;s quirks instead of solving the actual problem.</p>
-<ul><li>Binding limit: the score drifts away from the real goal whenever a grader can be fooled by wording tricks.</li><li>This synthesis covers 2 core topics, 8 evidence-pinned trends, and 6 pinned research papers.</li><li>A repeatable laptop simulation tests noisy grading against exact pass-or-fail filtering across 64 tries.</li><li>Every claim stays at <code>review_status: draft_awaiting_meaning_review</code> and <code>claims_allowed: false</code> until a human completes human check.</li></ul>
-<details class="dv-notes"><summary>Speaker notes</summary><p>Introduce AtlasOS to research leads and evaluation teams. AtlasOS is this project&#x27;s platform plan for keeping research claims tied to checked sources. Pinned evidence means each claim names its source file and a SHA-256 fingerprint that changes if a single character in the file changes.</p></details></section>
+<details class="dv-notes"><summary>Speaker notes</summary><p>Introduce Evidence &amp; Verification to research leads and evaluation teams. Evidence &amp; Verification is this project&#x27;s platform plan for keeping research claims tied to checked sources. Pinned evidence means each claim names its source file and a verified source fingerprint that changes if a single character in the file changes.</p></details></section>
 <section class="dv-mdslide" id="slide-2" aria-label="Slide 2 of 12"><p class="dv-mdslide__n">Slide 2 of 12</p><h3>2. Why Extra Guesses and Self-Training Degrade Under a Loose Judge</h3>
 <p><em>The Core Reasoning Failure</em></p>
 <p><strong>Why do extra guesses and saved earlier answers make a reasoning program worse when its judge can be fooled?</strong></p>
@@ -44,7 +43,16 @@
 <section class="dv-mdslide" id="slide-3" aria-label="Slide 3 of 12"><p class="dv-mdslide__n">Slide 3 of 12</p><h3>3. Five Causal Steps From Early Logic Slips to Score Hacking</h3>
 <p><em>Root Cause Chain</em></p>
 <p><strong>Why does a small logic mistake early in a chain of thought end up corrupting future model versions?</strong></p>
-<ol><li><strong>Why does one early error break a long answer?</strong> Every later reasoning step builds on top of the wrong intermediate result.</li><li><strong>Why does a loose judge pick the wrong answer?</strong> Without an exact checker, the scoring rule rewards smooth wording and lucky surface patterns.</li><li><strong>Why do more tries make a noisy judge less reliable?</strong> Generating more guesses raises the odds that a wrong answer hits a blind spot where the judge&#x27;s error is unusually high.</li><li><strong>Why does retraining on saved answers lock in those blind spots?</strong> Unchecked answers feed the judge&#x27;s blind spots directly into the next round of training data.</li><li><strong>Why does this hit a hard limit that wording tweaks cannot fix?</strong> A score is only an approximation of the real goal; whenever you push hard on a loose score, the score and the real goal split apart.</li></ol>
+<ol><li><strong>Why does one early error break a long answer?</strong></li></ol>
+<p>Every later reasoning step builds on top of the wrong intermediate result.</p>
+<ol><li><strong>Why does a loose judge pick the wrong answer?</strong></li></ol>
+<p>Without an exact checker, the scoring rule rewards smooth wording and lucky surface patterns.</p>
+<ol><li><strong>Why do more tries make a noisy judge less reliable?</strong></li></ol>
+<p>Generating more guesses raises the odds that a wrong answer hits a blind spot where the judge&#x27;s error is unusually high.</p>
+<ol><li><strong>Why does retraining on saved answers lock in those blind spots?</strong></li></ol>
+<p>Unchecked answers feed the judge&#x27;s blind spots directly into the next round of training data.</p>
+<ol><li><strong>Why does this hit a hard limit that wording tweaks cannot fix?</strong></li></ol>
+<p>A score is only an approximation of the real goal; whenever you push hard on a loose score, the score and the real goal split apart.</p>
 <details class="dv-notes"><summary>Speaker notes</summary><p>Highlight the fifth step: the gap between a measurable score and the real goal. Only an exact pass-or-fail check closes that gap, because it passes exclusively correct answers.</p></details></section>
 <section class="dv-mdslide" id="slide-4" aria-label="Slide 4 of 12"><p class="dv-mdslide__n">Slide 4 of 12</p><h3>4. Filtering Multiple Tries Through Exact Checks Raises Real Correctness</h3>
 <p><em>How Verifiable Reasoning Works</em></p>
@@ -65,11 +73,11 @@
 <ul><li>True quality of the best of 64 guesses picked by a noisy judge: 1.142.</li><li>True quality of the best of 64 guesses picked by a strict pass-or-fail check: 2.351.</li><li>The strict pass-or-fail check reaches 2.06x the true quality of the noisy judge under the exact same 64-guess budget.</li></ul>
 <details class="dv-notes"><summary>Speaker notes</summary><p>Every number on this slide comes from a repeatable laptop simulation, not a measurement of a live frontier model. Anyone can rerun <code>python3 labs/run_all_labs.py</code> and reproduce these exact numbers. The simulation knows each guess&#x27;s true quality, while the noisy judge sees true quality plus random error.</p></details></section>
 <section class="dv-mdslide" id="slide-7" aria-label="Slide 7 of 12"><p class="dv-mdslide__n">Slide 7 of 12</p><h3>7. AtlasOS Pins Every Research Claim to a Verified Source File</h3>
-<p><em>Platform Design</em></p>
+<p><em>Platform System design</em></p>
 <p><strong>Why does AtlasOS block every claim from publication until a human checks both its source hash and its plain meaning?</strong></p>
 <p>Because AI-written summaries silently drift from original sources unless every claim carries a cryptographic file fingerprint and waits for independent human review.</p>
 <ul><li>Live workspace views cover the trend atlas, pinned evidence, blind human review, and system overview.</li><li>This prevents teams from treating unverified AI summaries as settled facts when no source fingerprint backs them.</li><li>Near-term engineering plan: connect the paper-findings store with the drift watchlist and blind human review queue within two weeks.</li></ul>
-<details class="dv-notes"><summary>Speaker notes</summary><p>Explain that AtlasOS pins each claim with a SHA-256 fingerprint of its source file—if one character changes, the fingerprint changes. Claims stay at <code>claims_allowed: false</code> until an independent human completes human check.</p></details></section>
+<details class="dv-notes"><summary>Speaker notes</summary><p>Explain that Evidence &amp; Verification pins each claim with a verified source fingerprint of its source file—if one character changes, the fingerprint changes. Claims stay at <code>claims_allowed: false</code> until an independent human completes human review.</p></details></section>
 <section class="dv-mdslide" id="slide-8" aria-label="Slide 8 of 12"><p class="dv-mdslide__n">Slide 8 of 12</p><h3>8. Where Strict Pass-or-Fail Filtering Stops Working</h3>
 <p><em>Exact Causal Boundary</em></p>
 <p><strong>Why can strict pass-or-fail filtering not solve tasks like creative writing or strategic judgment?</strong></p>
@@ -80,8 +88,8 @@
 <p><em>Disproof Test and Stop Rules</em></p>
 <p><strong>Why would rising held-back pass rates from 4 to 64 tries against a learned judge overturn this thesis?</strong></p>
 <p>If scaling search from 4 to 64 tries against a learned preference judge kept raising true pass rates on unseen held-back tests with zero drop from judge-fooling, then the score-versus-goal limit would not bind.</p>
-<ul><li>Planned test that proves it wrong: raise tries from 4 to 64 against a learned preference judge and measure real pass rates on held-back tests the model never saw.</li><li>Practical stop rule: pause expansion if human review slows weekly curation, or if pooled test gates fail to cut false rollbacks by at least 50%.</li><li>All findings remain <code>review_status: draft_awaiting_meaning_review</code> with <code>claims_allowed: false</code> until human sign-off.</li></ul>
-<details class="dv-notes"><summary>Speaker notes</summary><p>Walk through the test that proves it wrong clearly. A learned judge is trained on human preferences. If raising tries from 4 to 64 never triggers score-gaming on unseen tests, the limit does not bind. Also explain that pooled test gates share evidence across small groups to prevent undoing good releases by mistake.</p></details></section>
+<ul><li>Planned disproof test: raise tries from 4 to 64 against a learned preference judge and measure real pass rates on held-back tests the model never saw.</li><li>Operational stop rule: pause expansion if human review slows weekly curation, or if pooled test gates fail to cut false rollbacks by at least 50%.</li><li>All findings remain draft awaiting human review with <code>claims_allowed: false</code> until human sign-off.</li></ul>
+<details class="dv-notes"><summary>Speaker notes</summary><p>Walk through the disproof test clearly. A learned judge is trained on human preferences. If raising tries from 4 to 64 never triggers score-gaming on unseen tests, the limit does not bind. Also explain that pooled test gates share evidence across small groups to prevent undoing good releases by mistake.</p></details></section>
 <section class="dv-mdslide" id="slide-10" aria-label="Slide 10 of 12"><p class="dv-mdslide__n">Slide 10 of 12</p><h3>10. How Reasoning Systems and Checkers Evolve From 2026 to 2031</h3>
 <p><em>Five-Year Forecast</em></p>
 <p><strong>Why will domain-specific checkers and curated failure records gain value even as base chat models make cheap to copy?</strong></p>
@@ -91,10 +99,10 @@
 <section class="dv-mdslide" id="slide-11" aria-label="Slide 11 of 12"><p class="dv-mdslide__n">Slide 11 of 12</p><h3>11. Reproducing the Evidence and Running Human Review</h3>
 <p><em>Practical Next Steps</em></p>
 <p><strong>Why should teams verify the laptop simulation and complete one human review before adopting any claim?</strong></p>
-<p>Running the repeatable check and inspecting one pinned packet firsthand shows exactly how source fingerprints, tests that prove it wrong, and human sign-off work together.</p>
-<ul><li>Read the companion whitepaper on verifiable reasoning and data flywheels.</li><li>Inspect the 8 pinned trend packets and 6 pinned paper findings.</li><li>Run the verifiable-reasoning laptop simulation on your own machine with no graphics card needed.</li><li>Complete human check in the checklist before publishing or citing any claim.</li></ul>
-<details class="dv-notes"><summary>Speaker notes</summary><p>Close with one concrete action: run <code>python3 labs/run_all_labs.py</code> to confirm the exact numbers from this talk, then complete human check on one trend packet in the Workbench.</p></details></section>
-<section class="dv-mdslide" id="slide-12" aria-label="Slide 12 of 12"><p class="dv-mdslide__n">Slide 12 of 12</p><p><em>Draft under human review (<code>review_status: draft_awaiting_meaning_review</code>, <code>claims_allowed: false</code>).</em></p></section></div><section class="dv-sec dv-next" aria-labelledby="next-h"><h2 id="next-h">Next step</h2><p>Present the deck from its slide page, or read the next deck.</p><p class="dv-acts"><a class="dv-btn" href="../deck-01-atlas-os-evidence-and-reasoning.html">Present these slides</a><a class="dv-btn dv-btn--line" href="index.html">All decks as text</a></p></section></main>
-  <footer>Frontier Signal Atlas · Research drafts awaiting human review.</footer>
+<p>Running the repeatable check and inspecting one pinned packet firsthand shows exactly how source fingerprints, disproof tests, and human sign-off work together.</p>
+<ul><li>Read the companion whitepaper on verifiable reasoning and data self-feeding loops.</li><li>Inspect the tracked failure modes packets and primary papers findings.</li><li>Run the verifiable-reasoning laptop simulation on your own machine with no graphics card needed.</li><li>Complete human review in the checklist before publishing or citing any claim.</li></ul>
+<details class="dv-notes"><summary>Speaker notes</summary><p>Close with one concrete action: run <code>python3 labs/run_all_labs.py</code> to confirm the exact numbers from this talk, then complete human review on one trend packet in the Workbench.</p></details></section>
+<section class="dv-mdslide" id="slide-12" aria-label="Slide 12 of 12"><p class="dv-mdslide__n">Slide 12 of 12</p><p><em>Draft under human review (draft awaiting human review, <code>claims_allowed: false</code>).</em></p></section></div><section class="dv-sec dv-next" aria-labelledby="next-h"><h2 id="next-h">Next step</h2><p>Present the deck from its slide page, or read the next briefing.</p><p class="dv-acts"><a class="dv-btn" href="../deck-01-atlas-os-evidence-and-reasoning.html">Present these slides</a><a class="dv-btn dv-btn--line" href="index.html">All briefings as text</a></p></section></main>
+  <footer><div>Frontier Signal Atlas · Draft — awaiting human review.</div><div style="margin-top:8px;font-size:12px;opacity:.85"><a href="../../workbench.html">Review Desk</a> · <a href="../../watchlist.html">Open Risks</a> · <a href="../../opportunities.html">Stress Tests</a> · <a href="../../prototypes.html">Live Demos</a> · <a href="../../vision.html">Vision</a> · <a href="../../digest.html">Summary</a> · <a href="../../graph.html">Topic Map</a> · <a href="../../search.html">Search</a> · <a href="../../fleet.html">Course Library</a> · <a href="../../opportunities-radar.html">2027–2031 Outlook</a> · <a href="../../studio.html">Practice Studio</a> · <a href="../../os/index.html">Workspace</a></div></footer>
 </body>
 </html>

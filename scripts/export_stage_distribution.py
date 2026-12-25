@@ -545,9 +545,9 @@ def render_standalone_deck_html(edition: dict[str, Any]) -> str:
     total = len(slides)
     category_label = _deck_category_label(slug)
     draft_footer = (
-        "Draft awaiting human review · claims_allowed: false"
+        "Draft — awaiting human review"
         if not edition["claimsAllowed"]
-        else "Reviewed · claims_allowed: true"
+        else "Reviewed"
     )
 
     slide_sections: list[str] = []
@@ -935,6 +935,10 @@ def render_standalone_deck_html(edition: dict[str, Any]) -> str:
     }}
     .plate-viewport {{
       width: 100%;
+      max-width: 100%;
+      min-width: 0;
+      box-sizing: border-box;
+      overflow: hidden;
       background: var(--card);
       border: 1px solid var(--line);
       border-radius: 10px;
@@ -1193,9 +1197,9 @@ def render_standalone_whitepaper_html(edition: dict[str, Any]) -> str:
     title_esc = html.escape(edition["title"])
     subtitle_esc = html.escape(edition["subtitle"])
     draft_footer = (
-        "Draft awaiting human review · claims_allowed: false"
+        "Draft — awaiting human review"
         if not edition["claimsAllowed"]
-        else "Reviewed · claims_allowed: true"
+        else "Reviewed"
     )
     pin_count = len(edition["evidencePins"])
     section_plates: list[str] = list(edition.get("sectionPlates") or [])
@@ -1283,11 +1287,11 @@ def render_standalone_whitepaper_html(edition: dict[str, Any]) -> str:
         pin_lis = "".join(f"<li><code>{p}</code></li>" for p in edition["evidencePins"])
         pins_html = (
             f'<section class="wp-section" id="evidence-pins">'
-            f"  <h2>SHA-256 Evidence Pin Ledger ({pin_count})</h2>"
+            f"  <h2>Verified Source Fingerprints</h2>"
             f'  <ul class="pin-list">{pin_lis}</ul>'
             f"</section>"
         )
-        toc_items.append('<li><a href="#evidence-pins">SHA-256 Evidence Pins</a></li>')
+        toc_items.append('<li><a href="#evidence-pins">Verified Source Fingerprints</a></li>')
 
     return f"""<!DOCTYPE html>
 <html lang="en">
@@ -1776,9 +1780,9 @@ def _build_slide_xml(slide: dict[str, Any], edition: dict[str, Any], idx: int, t
 
     # Quiet 9pt footer note
     draft_note = (
-        "Draft awaiting human review · claims_allowed: false"
+        "Draft — awaiting human review"
         if not edition["claimsAllowed"]
-        else "Reviewed · claims_allowed: true"
+        else "Reviewed"
     )
     footer_text = f"{draft_note}   ·   Slide {idx + 1} / {total}"
     shapes.append(

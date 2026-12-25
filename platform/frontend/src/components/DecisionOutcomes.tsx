@@ -108,7 +108,7 @@ export default function DecisionOutcomes({
                 Origin · {o.origin_observation.kind} ·{" "}
                 <code>{o.origin_observation.id}</code>
               </p>
-              <p>Origin SHA-256 · {o.origin_observation.sha256}</p>
+              <p>Origin verified source fingerprint · {o.origin_observation.sha256}</p>
               {o.origin_observation.kind === "agent_verifier_event" && (
                 <a
                   href={`/agents?run=${encodeURIComponent(o.origin_observation.id.match(/^agent-run:([^:]+):node:/)?.[1] || "")}`}
@@ -130,13 +130,13 @@ export default function DecisionOutcomes({
           )}
           {audit?.evidence_pins.filter((pin) => pin.opening_sample_id === o.sample_id).map((pin) => (
             <div key={pin.id} className="mono">
-              <p>Follow-up pin · {pin.meaning_review?.decision || "awaiting Meaning Review"} · {pin.evidence_class}</p>
+              <p>Follow-up pin · {pin.meaning_review?.decision || "awaiting Human Review"} · {pin.evidence_class}</p>
               <p><code>{pin.source_reference}</code> · {pin.source_revision} · {pin.locator}</p>
-              <p>Excerpt SHA-256 · <code>{pin.excerpt_sha256}</code></p>
+              <p>Excerpt verified source fingerprint · <code>{pin.excerpt_sha256}</code></p>
               <p>Submitter attestation (not independently verified) · {pin.independence_attestation}</p>
               {pin.meaning_review ? <>
                 <p>Reviewer · {pin.meaning_review.reviewer_id} · planning permission only; claims and execution remain disabled.</p>
-                {pin.meaning_review.requirement_text && <p>Recorded requirement · <code>{pin.meaning_review.requirement_text}</code> · SHA-256 <code>{pin.meaning_review.requirement_sha256}</code></p>}
+                {pin.meaning_review.requirement_text && <p>Recorded requirement · <code>{pin.meaning_review.requirement_text}</code> · fingerprint <code>{pin.meaning_review.requirement_sha256}</code></p>}
                 {pin.meaning_review.requirement_assessment && <p>Reviewer comparison · {pin.meaning_review.requirement_assessment}</p>}
                 {pin.meaning_review.decision === "accept_for_planning" && pin.meaning_review.contract_version !== "1.5.0" && <p>This historical review did not record a requirement comparison. Add a new follow-up pin to create a current review before preparing a Fabric plan.</p>}
               </> : (
@@ -148,7 +148,7 @@ export default function DecisionOutcomes({
                     refreshAudit();
                   } catch (e) { setError(String(e)); } finally { setBusy(false); }
                 }}>
-                  <fieldset disabled={busy || !o.additional_evidence_required}><h3>Meaning Review</h3><p>A different signed-in reviewer from the submitter must compare the pinned source with this exact recorded requirement before deciding whether it can inform planning.</p>
+                  <fieldset disabled={busy || !o.additional_evidence_required}><h3>Human Review</h3><p>A different signed-in reviewer from the submitter must compare the pinned source with this exact recorded requirement before deciding whether it can inform planning.</p>
                     <p>Recorded requirement · <code>{o.additional_evidence_required || "No requirement recorded"}</code></p>
                     <label>Decision<select name="meaning_decision"><option value="accept_for_planning">Accept for planning</option><option value="request_more_evidence">Request more evidence</option><option value="reject">Reject</option></select></label>
                     <label>How does this source address the requirement?<textarea required minLength={10} name="requirement_assessment" /></label>
@@ -162,11 +162,11 @@ export default function DecisionOutcomes({
                   const run = await request<{ id: string }>(`${path}/${encodeURIComponent(o.sample_id)}/evidence-pins/${encodeURIComponent(pin.id)}/fabric-plan`, "POST", { seq_len: Number(d.get("seq_len")), batch_size: Number(d.get("batch_size")), output_tokens: Number(d.get("output_tokens")), ttft_sla_ms: Number(d.get("ttft_sla_ms")), tpot_sla_ms: Number(d.get("tpot_sla_ms")), device_memory_gb: Number(d.get("device_memory_gb")) });
                   setFabricRuns((prev) => ({ ...prev, [pin.id]: run.id }));
                 } catch (e) { setError(String(e)); } finally { setBusy(false); }
-              }}><fieldset disabled={busy}><h3>Prepare revised Fabric plan</h3><p>Produces deterministic simulated candidates. No candidate is selected, deployed, or treated as measured.</p>
+              }}><fieldset disabled={busy}><h3>Prepare revised Fabric plan</h3><p>Produces repeatable simulated candidates. No candidate is selected, deployed, or treated as measured.</p>
                 <label>Device memory ceiling (GB)<input required type="number" min="1" step="any" name="device_memory_gb" defaultValue="80" /></label>
-                <label>Context tokens<input required type="number" min="1" name="seq_len" defaultValue="2048" /></label>
+                <label>Context word pieces<input required type="number" min="1" name="seq_len" defaultValue="2048" /></label>
                 <label>Batch size<input required type="number" min="1" name="batch_size" defaultValue="8" /></label>
-                <label>Output tokens<input required type="number" min="1" name="output_tokens" defaultValue="128" /></label>
+                <label>Output word pieces<input required type="number" min="1" name="output_tokens" defaultValue="128" /></label>
                 <label>First-Word Wait Limit (ms)<input required type="number" min="1" step="any" name="ttft_sla_ms" defaultValue="3000" /></label>
                 <label>Per-Word Speed Limit (ms)<input required type="number" min="1" step="any" name="tpot_sla_ms" defaultValue="50" /></label>
                 <button className="primary">Create AgentOS plan review</button>
@@ -208,7 +208,7 @@ export default function DecisionOutcomes({
               }}>
                 <fieldset disabled={busy}>
                   <h3>Pin follow-up evidence</h3>
-                  <p>The excerpt is hashed and discarded. Independence is a submitter attestation and still needs Meaning Review.</p>
+                  <p>The excerpt is hashed and discarded. Independence is a submitter attestation and still needs Human Review.</p>
                   <label>Source reference<input required name="evidence_source_reference" /></label>
                   <label>Source revision<input required name="evidence_source_revision" /></label>
                   <label>Page, section, or line locator<input required name="evidence_locator" /></label>

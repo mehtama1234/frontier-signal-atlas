@@ -21,19 +21,14 @@
       "layout": "title",
       "kicker": "Deep Dive",
       "title": "Hard Permission Limits and Automatic Checks Keep Coding Agents Safe",
-      "subtitle": "*AgentOS Deep Dive*",
-      "bullets": [
-        "Binding limit: hard boundaries in software rules and tool permissions that machines must enforce automatically.",
-        "This synthesis covers 2 core topics, 10 evidence-pinned trends, and 8 pinned research papers.",
-        "A repeatable laptop simulation tests human review alone against automatic rule checks and authority maps on 25 planted bugs.",
-        "Every claim stays at `review_status: draft_awaiting_meaning_review` and `claims_allowed: false` until a human completes human check."
-      ],
+      "subtitle": "*AgentOS Architecture Brief*",
+      "bullets": [],
       "visual": {
         "kind": "iso25d_pillar",
         "key": "ai-native-software-factories-and-vericoding"
       },
       "timing_min": 2.0,
-      "speaker_notes": "Introduce AgentOS to software engineering, agent platform, and security teams. AgentOS is this project's platform plan for AI coding agents—programs that write code and run tools on their own. Pinned evidence means each claim names its source file and a SHA-256 fingerprint that changes if the file changes."
+      "speaker_notes": "Introduce Checked Code & Safe Tools to software engineering, agent platform, and security teams. Checked Code & Safe Tools is this project's platform plan for AI coding agents—programs that write code and run tools on their own. Pinned evidence means each claim names its source file and a verified source fingerprint that changes if the file changes."
     },
     {
       "number": 2,
@@ -122,7 +117,7 @@
       "layout": "north_stars",
       "kicker": "Architecture",
       "title": "AgentOS Runs Agents Inside Least-Privilege Tool Boundaries",
-      "subtitle": "*Platform Design*",
+      "subtitle": "*Platform System design*",
       "bullets": [
         "Live workspaces: `/agents`, `/operations`, `/`.",
         "Failure it avoids: relying on prompts that ask the model to refuse risky actions. A fixed tool lock blocks the same actions every time.",
@@ -164,15 +159,15 @@
       "subtitle": "*Disproof Test and Stop Rules*",
       "bullets": [
         "Disproof test: measure bugs escaping past review and total upkeep time; the design fails if escaped bugs drop by less than 20% or upkeep exceeds time saved.",
-        "Practical stop rule: stop writing formal rule checks if upkeep takes more than 3 engineer-days per module, or if fewer than 60% of rules can be proved automatically.",
-        "All findings remain `review_status: draft_awaiting_meaning_review` with `claims_allowed: false` until human sign-off."
+        "Operational stop rule: stop writing formal rule checks if upkeep takes more than 3 engineer-days per module, or if fewer than 60% of rules can be proved automatically.",
+        "All findings remain draft awaiting human review with `claims_allowed: false` until human sign-off."
       ],
       "visual": {
         "kind": "does_not_show",
         "key": "ai-native-software-factories-and-vericoding"
       },
       "timing_min": 2.5,
-      "speaker_notes": "Walk through the test that proves it wrong: count slipped bugs with and without the gates alongside the hours spent maintaining the rules. If upkeep costs more than it saves, stop using heavy formal gates on that module."
+      "speaker_notes": "Walk through the disproof test: count slipped bugs with and without the gates alongside the hours spent maintaining the rules. If upkeep costs more than it saves, stop using heavy formal gates on that module."
     },
     {
       "number": 10,
@@ -183,7 +178,7 @@
       "bullets": [
         "**2027–2028:** Teams stop reading raw AI changes line by line and instead write change rules, automatic checks, and locked test spaces that filter drafts.",
         "**2028–2030:** Stating exact business intent and keeping authority maps current as products evolve becomes the central challenge.",
-        "**Likely buyers:** Mid-size and large software teams, enterprise modernization groups, and security-sensitive finance, health, and core servers and tools companies.",
+        "**Likely buyers:** Mid-size and large software teams, company modernization groups, and security-sensitive finance, health, and infrastructure companies.",
         "**Market structure:** Raw code autocomplete becomes a built-in commodity, while authority-mapping tools, rule-test generators, and sealed replay spaces hold lasting value."
       ],
       "visual": {
@@ -191,7 +186,7 @@
         "key": "ai-native-software-factories-and-vericoding"
       },
       "timing_min": 2.5,
-      "speaker_notes": "State plainly that this slide is a forecast and market view, not a measured result. Highlight that routine fixes, code migrations, and test updates will flow through checked workflows while engineers focus on design and boundaries."
+      "speaker_notes": "State plainly that this slide is a forecast and market view, not a measured result. Highlight that routine fixes, code migrations, and test updates will flow through checked workflows while engineers focus on architecture and boundaries."
     },
     {
       "number": 11,
@@ -203,14 +198,14 @@
         "Read the companion whitepaper on AI-native software factories and checked code.",
         "Inspect the tracked failure modes packets and primary papers findings.",
         "Run the checked-code laptop simulation on your own machine with no graphics card needed.",
-        "Complete human check in the checklist before publishing or citing any claim."
+        "Complete human review in the checklist before publishing or citing any claim."
       ],
       "visual": {
         "kind": "iso25d_limit",
         "key": "boundary_constraint"
       },
       "timing_min": 2.0,
-      "speaker_notes": "Close with one concrete action: run `python3 labs/run_all_labs.py` to reproduce the exact simulation numbers, then complete human check on one trend packet in the Workbench."
+      "speaker_notes": "Close with one concrete action: run `python3 labs/run_all_labs.py` to reproduce the exact simulation numbers, then complete human review on one trend packet in the Workbench."
     }
   ],
   "sources": [
@@ -221,7 +216,7 @@
     },
     {
       "path": "research/deep-surveys/ai-native-software-factories-and-vericoding.md",
-      "sha256": "6101b5b928c914040efa1614b827791ba3b6f3673d90d3c81c084debff169b44",
+      "sha256": "7ab1dc9840aa49e0fd275a3f51a01918dff63162ed1dd674b4a31fce91126442",
       "inspection_scope": "complete_source_read"
     }
   ],

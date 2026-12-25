@@ -14,7 +14,7 @@ review_status: draft_awaiting_meaning_review
 - How runnable code worlds give reasoning agents exact pass-fail feedback.
 - Real deployment economics across automotive, climate, and company software.
 
-<!-- Speaker Notes: Welcome to Topic 9 on production world models across driving, weather, and software tasks. Learned predictors are moving into real engineering stacks, yet each field hits a hard limit. All slides remain at claims_allowed: false until human review. -->
+<!-- Speaker Notes: Welcome to this session on production world models across driving, weather, and software tasks. Learned predictors are moving into real engineering stacks, yet each field hits a hard limit. All slides remain at claims_allowed: false until human review. -->
 
 ---
 
@@ -25,9 +25,9 @@ review_status: draft_awaiting_meaning_review
 - Suppose a rare road crash happens 1 time in 100,000 miles.
 - Gathering 100 real examples would require driving 10,000,000 miles first.
 - Three questions separate useful predictors from fragile demos:
-  1. How can a self-driving car practice rare hazards absent from road logs?
-  2. How can a fast weather program avoid blurring sharp storms into mild averages?
-  3. How can a software planner check exact rules instead of trusting smooth text?
+ 1. How can a self-driving car practice rare hazards absent from road logs?
+ 2. How can a fast weather program avoid blurring sharp storms into mild averages?
+ 3. How can a software planner check exact rules instead of trusting smooth text?
 
 <!-- Speaker Notes: Start from zero. A world model predicts the next state of a road, storm, or software task. Its real value depends on handling rare events, obeying physical laws, and catching wrong steps before launch. -->
 
@@ -40,7 +40,7 @@ review_status: draft_awaiting_meaning_review
 - **Why It Works:** Broad training supplies patterns for rare objects, and steering inputs move nearby cars to match the new path.
 - **Hard Limit (`sample_support`):** Real road fleets cannot safely drive enough miles to record every rare street emergency.
 - **Disproof Test:** If planners trained on synthetic hazards stop-on-error-track tests at the same rate as log-replay planners, synthetic trials fail.
-- **Source Pin:** `frontier-signal-atlas` · `data/sources/world-models/waymo-world-model-2026.txt` · SHA-256 `5a7a4954b1a595a5dc700f960bcc7b5bc8eb895d04f35833d7e34c87c7f8b8b5`
+- **Source Pin:** `frontier-signal-atlas` · `data/sources/world-models/waymo-world-model-2026.txt` · verified source fingerprint `5a7a4954b1a595a5dc700f960bcc7b5bc8eb895d04f35833d7e34c87c7f8b8b5`
 
 *Visual Cue: 2.5D Isometric Cutaway — Matched Camera + 3D Laser Street Grid Updating Under New Steering Action.*
 
@@ -55,7 +55,7 @@ review_status: draft_awaiting_meaning_review
 - **Why It Works:** Larger jumps cut runtimes from hours to minutes, and drawing separate paths keeps sharp storm peaks instead of one flat average.
 - **Hard Limit (`boundary_constraint`):** Real air and heat obey strict conservation laws that pure data shortcuts can drift past.
 - **Disproof Test:** If a learned weather program breaks energy balance over multi-week runs or fails unseen climate shifts, data jumps alone fail.
-- **Source Pin:** `frontier-signal-atlas` · `data/sources/world-models/deepmind-gencast-2312.15796.txt` · SHA-256 `3ed64ec9cdd29f83bec182ed9ac207f1ad30d050e761e2dd33447c29e82d9531`
+- **Source Pin:** `frontier-signal-atlas` · `data/sources/world-models/deepmind-gencast-2312.15796.txt` · verified source fingerprint `3ed64ec9cdd29f83bec182ed9ac207f1ad30d050e761e2dd33447c29e82d9531`
 
 *Visual Cue: 2.5D Isometric Cutaway — Multi-Scale Globe Grid → Fast Separate Storm Branches vs. Blurred Average Forecast.*
 
@@ -70,7 +70,7 @@ review_status: draft_awaiting_meaning_review
 - **Why It Works:** Running a 5-line rule computes `4 - 3 = 1` directly and flags illegal moves on step 1 instead of hiding slips in fluent text.
 - **Hard Limit (`incentive_or_proxy_gap`):** Smooth prose sounds right even when the tracked numbers break the true rules.
 - **Disproof Test:** If an agent using runnable rule code catches no more state bugs than a text-only planner, code grounding adds no gain.
-- **Source Pin:** `upenn-cis6280-world-models-concepts-research` · `analysis/why-ladder/l19-llms-code-executable-world-models.json` · SHA-256 `81a2757840a207f88993d85d819e0a6c9b33f7a11b7913cbd805291498c4dbc3`
+- **Source Pin:** `upenn-cis6280-world-models-concepts-research` · `analysis/why-ladder/l19-llms-code-executable-world-models.json` · verified source fingerprint `81a2757840a207f88993d85d819e0a6c9b33f7a11b7913cbd805291498c4dbc3`
 
 *Visual Cue: 2.5D Isometric Cutaway — Prose Plan Passing Unchecked vs. Runnable Code Checked by Exact Rule Engine.*
 
@@ -106,11 +106,11 @@ review_status: draft_awaiting_meaning_review
 
 # Scope Boundary: Draft Simulators Expand Coverage Without Replacing Closed-Track Safety or Conservation Laws
 
-- **No Human-Approved Production Claims (`claims_allowed: false`):** All three vertical subtopics remain in `draft_awaiting_meaning_review` pending independent human review.
+- **No Human-Approved Production Claims (`claims_allowed: false`):** All three vertical subtopics remain in draft awaiting human review pending independent human review.
 - **No Closed-Track Safety Certification:** Visual driving predictors expand test coverage but do not replace physical 3D sensor checks or real track tests.
 - **No Guaranteed Physical Conservation:** Learned scientific predictors still risk energy or mass drift outside historical weather records.
 - **Pinned Anchor Repositories:**
-  - `frontier-signal-atlas` (`data/sources/world-models/waymo-world-model-2026.txt`, `deepmind-gencast-2312.15796.txt`)
-  - `upenn-cis6280-world-models-concepts-research` (`analysis/why-ladder/l19-llms-code-executable-world-models.json`)
+ - `frontier-signal-atlas` (`data/sources/world-models/waymo-world-model-2026.txt`, `deepmind-gencast-2312.15796.txt`)
+ - `upenn-cis6280-world-models-concepts-research` (`analysis/why-ladder/l19-llms-code-executable-world-models.json`)
 
 <!-- Speaker Notes: Every field shows the same limit: learned predictors speed up testing, yet physical safety, conservation laws, and clear rules remain hard gates. All drafts stay at claims_allowed: false until human sign-off. Thank you. -->

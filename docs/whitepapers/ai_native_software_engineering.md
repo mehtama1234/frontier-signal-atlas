@@ -1,5 +1,5 @@
-# Fast Code Generation Stalls Until Test setups, Authority Rules, and Proof Gates Replace Typing Speed
-## On-demand tool loading, ranked specs, low-noise review, private tests, and proof checkers remove real choke points
+# Fast Code Generation Stalls Until Harnesses, Authority Rules, and Proof Gates Replace Typing Speed
+## On-demand tool loading, ranked specs, low-noise review, private tests, and proof checkers remove real bottlenecks
 
 ---
 
@@ -30,7 +30,7 @@ AI-native software engineering focuses on the checks around the model rather tha
 
 ### 2.2 Three-Tier Authority Maps Rank Passing Tests Above Stale Guides to Stop 50/50 Rule Guesses
 
-**Why It Is a Problem:** Real codebases collect old guides, outdated notes. Also, newer system design decisions that contradict one another. In one case study, 1 stale root file (`AGENTS.md`) disagreed with 2 newer accepted decisions on delivery guarantees and ID rules. Without a clear tie-breaker, the coding assistant guesses 50/50 and writes code against stale rules.
+**Why It Is a Problem:** Real codebases collect old guides, outdated notes. Also, newer architecture decisions that contradict one another. In one case study, 1 stale root file (`AGENTS.md`) disagreed with 2 newer accepted decisions on delivery guarantees and ID rules. Without a clear tie-breaker, the coding assistant guesses 50/50 and writes code against stale rules.
 
 **What Physically Changes & Why It Works:** Teams replace open-ended chat instructions with 1-page specifications and a 3-tier Authority Map. The map ranks (1) passing runtime tests, (2) dated accepted decisions. Also, (3) general prose guides in strict order. Locking non-goals and winning rules before multi-file edits stops stale files from poisoning new code.
 
@@ -45,11 +45,11 @@ AI-native software engineering focuses on the checks around the model rather tha
 
 **Why It Is a Problem:** AI assistants can double weekly code changes from 10 to 20, yet human review queues grow slower and still miss bugs. Blocking merges with an uncalibrated AI security scanner raises roughly 85 false alarms out of every 100 alerts (85% noise), causing alert fatigue and blind approvals.
 
-**What Physically Changes & Why It Works:** Review pipelines put low-noise exact checks (static rule scans, dependency checks. Also, locked tests) in the blocking gate. Smaller code diffs shorten review wait times. Active walkthrough checks (`explain-diff`) require reviewers to verify real side effects before merging instead of skimming neat syntax.
+**What Physically Changes & Why It Works:** Review workflows put low-noise exact checks (static rule scans, dependency checks. Also, locked tests) in the blocking gate. Smaller code diffs shorten review wait times. Active walkthrough checks (`explain-diff`) require reviewers to verify real side effects before merging instead of skimming neat syntax.
 
 **Hard Limit (`incentive_or_proxy_gap`):** Clean code formatting and noisy scanners create a false appearance of safety. Only when automated checks prove every real behavior can humans safely skip line-by-line review.
 
-**What Proves It Wrong:** Run uncalibrated AI security scanners on doubled code-change volume. If false alarms stay below 5% and neither review wait times nor production defects rise, verification noise is not the slowest step.
+**What Proves It Wrong:** Run uncalibrated AI security scanners on doubled code-change volume. If false alarms stay below 5% and neither review wait times nor production defects rise, verification noise is not the bottleneck.
 
 - **Anchor Repo:** `stanford-cs146s-modern-software-dev-concepts-research` (`analysis/why-ladder/ai-security-scanning-false-positive-trap.json`)
 - **Pinned SHA-256:** `47f2d39a4ff38f17bc8fb959a9b5b3b2e32cd71fccb50d5b2acb95f3d1098440`
@@ -60,7 +60,7 @@ AI-native software engineering focuses on the checks around the model rather tha
 
 **What Physically Changes & Why It Works:** Evaluation moves from static public issue sets to freshly pulled tasks, history-cleaned offline containers. Also, private internal change suites. Stripping leaked git commits and auditing test scripts ensures scores measure real engineering work instead of recalled public patches.
 
-**Hard Limit (`incentive_or_proxy_gap`):** Tuning models for a leaked or loose public test selects assistants that pass narrow checks while breaking real repositories. Public tests stay trustworthy only when they pull fresh issues, scrub future git history. Also, audit graders.
+**Hard Limit (`incentive_or_proxy_gap`):** Optimizing models for a leaked or loose public test selects assistants that pass narrow checks while breaking real repositories. Public tests stay trustworthy only when they pull fresh issues, scrub future git history. Also, audit graders.
 
 **What Proves It Wrong:** Compare static public scoreboard ranks against private internal merge rates. If static public ranks reliably predict private merge rates without history cleaning or grader audits, private regression suites are unnecessary.
 
@@ -84,9 +84,9 @@ AI-native software engineering focuses on the checks around the model rather tha
 
 ## 3. Next 3–5 Years: Private Rolling Test Suites and Proof-Checked Core Modules Replace Public Scoreboards
 
-**Concrete Engineering Milestones:** Over the next 3 to 5 years, coding test setups will standardize compact on-demand tool loading so routine sessions stay near 3,780 word units instead of 22,800. Repositories will run automated checks that flag stale guides whenever a new decision record or passing test contradicts old prose. High-stakes modules—such as billing, permissions. Also, file parsers—will increasingly pair AI writers with `Dafny`, `Verus`, or `Lean 4` proof checkers inside standard build pipelines.
+**Concrete Engineering Milestones:** Over the next 3 to 5 years, coding harnesses will standardize compact on-demand tool loading so routine sessions stay near 3,780 word units instead of 22,800. Repositories will run automated checks that flag stale guides whenever a new decision record or passing test contradicts old prose. High-stakes modules—such as billing, permissions. Also, file parsers—will increasingly pair AI writers with `Dafny`, `Verus`, or `Lean 4` proof checkers inside standard build workflows.
 
-**Which Walls Move Next:** On-demand tool loading and automatic authority checks ease the `waiting_or_movement` and `information` walls inside daily coding loops. Once typing and tool loading get cheap, the dominant slowest step moves to the `incentive_or_proxy_gap` in private testing and the `boundary_constraint` of human specification writing. Checking whether a written rule matches true business intent remains a human responsibility.
+**Which Walls Move Next:** On-demand tool loading and automatic authority checks ease the `waiting_or_movement` and `information` walls inside daily coding loops. Once typing and tool loading get cheap, the dominant bottleneck moves to the `incentive_or_proxy_gap` in private testing and the `boundary_constraint` of human specification writing. Checking whether a written rule matches true business intent remains a human responsibility.
 
 **Measurable Test That Settles the Debate:** Measure an engineering organization's private merge rate, senior review hours per merged change. Also, production incident count over 12 months on freshly pulled internal tickets. If AI-assisted teams double merged changes without raising review hours or outage rates, the verification stack has crossed the production threshold.
 
@@ -96,11 +96,11 @@ AI-native software engineering focuses on the checks around the model rather tha
 
 ## 4. Cutting Four Review Hours Weekly Across 50 Engineers Returns 6.7x on $150,000 Verification Software
 
-**Who Pays:** Software engineering leaders, security officers. Also, regulated large companies (finance, healthcare, cloud infrastructure) pay for safe merge velocity. They do not pay just for more lines of code. they pay to shrink review queues and prevent costly outages.
+**Who Pays:** Software engineering leaders, security officers. Also, regulated enterprises (finance, healthcare, cloud infrastructure) pay for safe merge velocity. They do not pay just for more lines of code. they pay to shrink review queues and prevent costly outages.
 
 **Unit Economics in Plain Numbers:** Suppose a company has 50 software engineers whose loaded time costs $100 per hour. Suppose low-noise checks and proof-backed diffs save each engineer 4 hours of manual code review per week across 50 working weeks. That saves `50 * 4 * 50 * $100 = $1,000,000` per year. Buying a verification and private-eval platform for $150,000 per year delivers a 6.7x return without counting avoided outages.
 
-**Where Durable Value Sits (Build vs. Buy & Proprietary Edge):** Basic chat-to-code wrappers and prompt templates face rapid commoditization as open and commercial models improve. Durable commercial advantage sits in private company regression suites, deep repository authority trackers. Also, zero-false-alarm proof-checking pipelines. Companies should buy standardized test setup, scanner. Also, proof-checking tools while building their own private specs and acceptance tests in-house.
+**Where Durable Value Sits (Build vs. Buy & Proprietary Edge):** Basic chat-to-code wrappers and prompt templates face rapid commoditization as open and commercial models improve. Durable commercial advantage sits in private company regression suites, deep repository authority trackers. Also, zero-false-alarm proof-checking workflows. Companies should buy standardized harness, scanner. Also, proof-checking tools while building their own private specs and acceptance tests in-house.
 
 **Concrete Product Wedges:**
 1. **Private Repo Eval & Regression Suite:** Automated offline containers that score coding assistants on a company's own past commits instead of leaked public scoreboards.
@@ -111,6 +111,6 @@ AI-native software engineering focuses on the checks around the model rather tha
 
 ## 5. Scope Boundary: Draft Lab Numbers Require Human Specs Because Proof Checkers Only Verify Written Rules
 
-1. **No Human-Approved Claims Yet (`claims_allowed: false`):** Tracked areas remain in `draft_awaiting_meaning_review` status until an independent human reviewer completes review.
-2. **No Universal Test setup Formula:** Every safeguard depends on clean human specifications, active deletion of stale rules, and audited pass-fail tests.
-3. **Pinned Course Anchor:** Tracked areas above are anchored to `stanford-cs146s-modern-software-dev-concepts-research`.
+1. **No Human-Approved Claims Yet (`claims_allowed: false`):** All sections remain in draft awaiting human review status until an independent human reviewer completes review.
+2. **No Universal Harness Formula:** Every safeguard depends on clean human specifications, active deletion of stale rules, and audited pass-fail tests.
+3. **Pinned Course Anchor:** All sections above are anchored to `stanford-cs146s-modern-software-dev-concepts-research`.

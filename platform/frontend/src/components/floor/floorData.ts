@@ -1,4 +1,3 @@
-import { REPO_COUNTS } from "../../lib/repoCounts";
 import { ROOFLINEOS_ORIGIN } from "../CommandPalette";
 
 export type CountMode = "data" | "docs";
@@ -151,7 +150,7 @@ export function computeHardwareBudget(
   const totalGb = Number((weightGb + kvGb).toFixed(1));
   const ridgeFlopsPerByte = Math.round((spec.tflops * 1e12) / (spec.bwTbs * 1e12));
   const decodeIntensity = Math.round(batch * (16 / Math.max(4, bits)));
-  const regime = decodeIntensity < ridgeFlopsPerByte ? "Memory-Bandwidth Bound (Decode)" : "Compute Bound";
+  const regime = decodeIntensity < ridgeFlopsPerByte ? "Memory Wire Speed Bound (Word-by-Word Writing)" : "Compute Bound";
   const fits = totalGb <= spec.memGb;
   const minDevices = Math.max(1, Math.ceil(totalGb / (spec.memGb * 0.85)));
   return { weightGb, kvGb, totalGb, ridgeFlopsPerByte, decodeIntensity, regime, fits, minDevices };
@@ -202,13 +201,14 @@ export function buildMissionSpecHandoffUrl(
 }
 
 export function buildPlatformPlanes(data: FloorPageData = DEFAULT_FLOOR_DATA): PlatformPlane[] {
+  void data;
   return [
     {
       id: "signal-desk-studio",
       name: "Signal-Desk Studio",
       repo: "frontier-signal-atlas",
-      role: "Research, 3-Lens Triangulation & Human Meaning Review Control Plane",
-      metrics: `${data.constellationSummary.total_repos} repos · ${data.constellationSummary.total_packets} MML briefs · ${data.landscapeSummary.total_subtopics} subtopics`,
+      role: "Research, Three-View Triangulation & Human Review Control Plane",
+      metrics: "Source-pinned proofs · Three-View map · Human review gate",
       href: "/studio",
       external: false,
     },
@@ -217,7 +217,7 @@ export function buildPlatformPlanes(data: FloorPageData = DEFAULT_FLOOR_DATA): P
       name: "RooflineOS",
       repo: "mit-65940-efficient-ai-concepts-research",
       role: "Hardware-Bounded Compilation, Preflight Gate & Governed Canary Rollout",
-      metrics: "5 hardware families · SQLite WAL audit ledger · ?handoff_b64= / ?drift_b64=",
+      metrics: "Hardware families · SQLite WAL audit ledger · ?handoff_b64= / ?drift_b64=",
       href: `${ROOFLINEOS_ORIGIN}/`,
       external: true,
     },
@@ -246,17 +246,17 @@ export function buildEvidenceRegister(data: FloorPageData = DEFAULT_FLOOR_DATA):
   return [
     {
       id: "EV-01",
-      claim: `${data.constellationSummary.total_repos} course & systems repos, ${data.constellationSummary.total_packets} Why-Ladder MML packets, ${data.constellationSummary.total_labs} Zero-GPU labs`,
+      claim: `${data.constellationSummary.total_repos} course & systems repos, ${data.constellationSummary.total_packets} Why-Ladder MML packets, ${data.constellationSummary.total_labs} interactive labs`,
       source: "scripts/build_course_constellation.py -> platform/frontend/src/data/course-constellation.json",
       status: "Verified in repo",
       gate: "0 Layer-1 clichés · 0 circular why-words",
     },
     {
       id: "EV-02",
-      claim: `${data.landscapeSummary.total_topics} frontier topics and ${data.landscapeSummary.total_subtopics} source-pinned subtopics with 3-Lens triangulation`,
+      claim: `${data.landscapeSummary.total_topics} frontier topics and ${data.landscapeSummary.total_subtopics} source-pinned subtopics with Three-View triangulation`,
       source: "data/taxonomy.json + analysis/trends/*.json -> scripts/build_frontier_landscape.py",
       status: "Verified in repo",
-      gate: "SHA-256 pinned · claims_allowed: false",
+      gate: "Verified source fingerprint · Draft only (awaiting human sign-off)",
     },
     {
       id: "EV-03",
@@ -267,14 +267,14 @@ export function buildEvidenceRegister(data: FloorPageData = DEFAULT_FLOOR_DATA):
     },
     {
       id: "EV-04",
-      claim: "Governed canary policy rollout + automatic latency rollback on roofline-router",
+      claim: "Governed canary policy rollout + automatic wait time rollback on roofline-router",
       source: "mit-65940/platform/backend/app/services/router_fleet.py + tests/test_governed_rollout.py",
       status: "Verified in local rehearsal",
       gate: "Fails closed without ROOFLINE_ADMIN_TOKEN",
     },
     {
       id: "EV-05",
-      claim: "External GPU serving acceptance & independent human Meaning Review promotion",
+      claim: "External GPU serving acceptance & independent Human Review promotion",
       source: "mit-65940/vision/acceptance/platform-family-acceptance-matrix.md",
       status: "Open external gate (hold)",
       gate: "Requires external GPU + OIDC/JWKS + human reviewer",
@@ -283,20 +283,21 @@ export function buildEvidenceRegister(data: FloorPageData = DEFAULT_FLOOR_DATA):
 }
 
 export function buildFloorStations(data: FloorPageData = DEFAULT_FLOOR_DATA): Station[] {
+  void data;
   return [
     {
       id: "constellation",
       num: "01",
       name: "Research Constellation",
       short: "Constellation",
-      repo: `${REPO_COUNTS.courseRepos} sibling repos`,
-      dataCount: `${data.constellationSummary.total_packets} MML briefs · ${data.constellationSummary.total_labs} labs`,
-      docsCount: `${REPO_COUNTS.courseRepos} course & systems repos`,
+      repo: "Foundational courses",
+      dataCount: "Plain-language proofs & CPU labs",
+      docsCount: "Course & systems foundations",
       fileRef: "scripts/build_course_constellation.py",
       href: "/studio",
       x: 34,
       y: 120,
-      summary: "Source-pinned 3-layer MML briefs, 6-limit SVG mental models, 5-rung Why-Ladders, and Zero-GPU verification labs.",
+      summary: "Source-pinned 3-layer MML briefs, physical-limit SVG mental models, 5-rung Why-Ladders, and interactive verification labs.",
     },
     {
       id: "landscape",
@@ -304,13 +305,13 @@ export function buildFloorStations(data: FloorPageData = DEFAULT_FLOOR_DATA): St
       name: "Frontier Landscape & AtlasOS",
       short: "Landscape",
       repo: "frontier-signal-atlas",
-      dataCount: `${data.landscapeSummary.total_topics} topics · ${data.landscapeSummary.total_subtopics} subtopics`,
-      docsCount: `${REPO_COUNTS.topics} topics · ${REPO_COUNTS.trends} trends`,
+      dataCount: "Problems, fixes & physical limits",
+      docsCount: "Three-View frontier triangulation",
       fileRef: "data/taxonomy.json",
       href: "/landscape",
       x: 174,
       y: 120,
-      summary: "Maps every research problem to its solution approach, Academia/Lab/Industry 3-Lens triangulation, and disproof test.",
+      summary: "Maps every research problem to its solution approach, Academia/Lab/Industry Three-View triangulation, and disproof test.",
     },
     {
       id: "agents",
@@ -332,14 +333,14 @@ export function buildFloorStations(data: FloorPageData = DEFAULT_FLOOR_DATA): St
       name: "RooflineOS Hardware Plane",
       short: "RooflineOS",
       repo: "mit-65940-efficient-ai",
-      dataCount: "5 hardware families · Preflight",
+      dataCount: "Hardware families · Preflight",
       docsCount: "Serving · Quant · Edge · Cluster · Visual",
       fileRef: "platform/backend/app/services/production_preflight.py",
       href: `${ROOFLINEOS_ORIGIN}/`,
       external: true,
       x: 454,
       y: 120,
-      summary: "Compiles MissionSpec against roofline ceilings, runs the fail-closed Preflight Gate, and logs every run to SQLite.",
+      summary: "Compiles MissionSpec against hardware speed ceilings, runs the fail-closed Preflight Gate, and logs every run to SQLite.",
     },
     {
       id: "fleet",
@@ -354,15 +355,15 @@ export function buildFloorStations(data: FloorPageData = DEFAULT_FLOOR_DATA): St
       external: true,
       x: 594,
       y: 120,
-      summary: "Executes governed canary rollouts with automatic latency rollback and emits SHA-256 drift proposals back to Atlas.",
+      summary: "Executes governed canary rollouts with automatic wait time rollback and emits verified source fingerprint drift proposals back to Atlas.",
     },
     {
       id: "gate",
       num: "06",
-      name: "Human Meaning Review Gate",
+      name: "Human Review Gate",
       short: "Human Gate",
       repo: "frontier-signal-atlas",
-      dataCount: `0 reviewed · ${REPO_COUNTS.trends} waiting`,
+      dataCount: "Drafts held for human review",
       docsCount: "Accept / Revise / Reject",
       fileRef: "platform/frontend/src/app/blind/ClientPage.tsx",
       href: "/blind",

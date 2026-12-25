@@ -292,7 +292,9 @@ def render_keynote(h1: str, lead_sub: str, sections: list[dict]):
   </script>
 </body>
 </html>"""
-    (ATLAS / "site" / "master-keynote.html").write_text(page, encoding="utf-8")
+    from plain_text_rewriter import rewrite_html_visible
+
+    (ATLAS / "site" / "master-keynote.html").write_text(rewrite_html_visible(page), encoding="utf-8")
 
 
 def render_whitepaper(h1: str, lead_sub: str, sections: list[dict]):
@@ -403,7 +405,9 @@ def render_whitepaper(h1: str, lead_sub: str, sections: list[dict]):
   </script>
 </body>
 </html>"""
-    (ATLAS / "site" / "master-whitepaper.html").write_text(page, encoding="utf-8")
+    from plain_text_rewriter import rewrite_html_visible
+
+    (ATLAS / "site" / "master-whitepaper.html").write_text(rewrite_html_visible(page), encoding="utf-8")
 
 
 def export_pdfs_and_verify():

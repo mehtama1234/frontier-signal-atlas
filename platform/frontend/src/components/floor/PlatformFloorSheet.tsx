@@ -1,6 +1,5 @@
 "use client";
 
-import { REPO_COUNTS } from "../../lib/repoCounts";
 import Link from "next/link";
 import { useMemo, useState } from "react";
 import {
@@ -30,14 +29,14 @@ export function PlatformFloorSheet({ data, onExportSpecJson }: PlatformFloorShee
       <div className="guide-sheet-head">
         <div>
           <div className="eyebrow" style={{ color: "var(--teal)" }}>
-            Sheet 00 · Full Platform Map (From Research Files to Computer Chips)
+            Full Platform Map · From Primary Research Files to Computer Chips
           </div>
           <h1 style={{ margin: "6px 0 8px", fontFamily: "var(--font-display, Georgia, serif)" }}>
-            {data.constellationSummary.total_packets} course briefs &amp; {data.landscapeSummary.total_subtopics} research topics flow to{" "}
+            Every course mechanism and frontier problem flows to{" "}
             <em>one human approval gate.</em>
           </h1>
           <p className="muted" style={{ margin: 0, maxWidth: "68ch" }}>
-            Track {REPO_COUNTS.courseRepos} course repositories across 4 workspaces and {REPO_COUNTS.topics} research areas. Inspect 5 computer chip families, interactive laptop labs, chip memory-wire speed limits (Roofline), and file fingerprint (SHA-256) disproof tests.
+            Trace how source-pinned research feeds into hardware chip-family budgets, laptop-reproducible verification labs, memory-wire hardware speed ceilings, and tamper-proof verified source fingerprint disproof tests.
           </p>
         </div>
         <div className="guide-controls">
@@ -243,7 +242,7 @@ export function PlatformFloorSheet({ data, onExportSpecJson }: PlatformFloorShee
       </div>
 
       <div className="guide-title-block">
-        <span>FIG. 1 — Full Signal-Desk Studio and chip speed limit (RooflineOS) pipeline. Rust: Human Approval Gate. Dashed: Optional external graphics chip step.</span>
+        <span>FIG. 1 — Full Signal-Desk Studio and chip speed limit (RooflineOS) workflow. Rust: Human Approval Gate. Dashed: Optional external graphics chip step.</span>
         <span className="mono">FSA-000 PLATFORM MAP · DRAFT WAITING FOR HUMAN APPROVAL</span>
       </div>
     </section>

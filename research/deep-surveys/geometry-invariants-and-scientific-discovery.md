@@ -47,7 +47,7 @@
 
 #### Sparse Symbolic & Equation Discovery from Noisy Measurements (`analysis/trends/sparse-equation-discovery-sindy.json`)
 - **Maturity:** `deploying` | **Limit:** `information` | **Pinned Source:** `eigensteve-concepts-research/analysis/deep/sindy.json` (`sha256:ab9814673dc6`)
-- **Academia:** Data-driven dynamical systems research pairs fixed candidate function libraries with sparsity-promoting regression (`SINDy`), control extensions (`SINDYc`), and weak-form integral formulations to recover compact governing equations from measured trajectories without black-box neural weights.
+- **Academia:** Data-driven dynamical systems research pairs fixed candidate function libraries with sparsity-promoting regression (sparse equation search), control extensions (`SINDYc`), and weak-form integral formulations to recover compact governing equations from measured trajectories without black-box neural weights.
 - **Industrial Lab:** Scientific ML and control labs benchmark sparse symbolic discovery alongside physics-informed neural networks (PINNs), testing whether integral weak forms and ensembled thresholding can survive sensor noise, slow sampling, and unobserved actuation.
 - **Industry:** Engineering teams in fluid dynamics, chemical reactors, structural vibration, and model-based control deploy compact discovered equations where human-readable dynamics are required for safety inspection, parameter studies, and trajectory optimization.
 - **Gap Diagnosis:** Clean simulated runs such as the Lorenz system recover exact equations, yet real industrial telemetry suffers from noisy numerical differentiation, missing library terms, and unmeasured external controls that easily inject false terms into the sparse fit.
@@ -115,8 +115,8 @@
 ### Coordinate-Free & Topological-Invariant Filters for Sparse Scientific Model Discovery (`analysis/bets/invariant-guided-equation-discovery.json`)
 - **Colliding Limits:** `information` × `boundary_constraint` | **Benchmark Verdict:** `PROCEED`
 - **Hypothesis:** Pruning candidate sparse-regression equations that violate coordinate-free invariance or global topological index conservation eliminates physically impossible spurious terms under high measurement noise.
-- **Measured Simulation Summary (`data/bet-results.json`):** At 12% measurement noise, post-regression topological-index + frame-invariance filtering raised exact equation support recovery from 54% (weak-form `SINDy`) to 85% (+31 pts).
-- **Kill-Criteria Check:** Pass: +31 pt exact-support recovery gain over weak-form `SINDy` at >10% noise.
+- **Measured Simulation Summary (`data/bet-results.json`):** At 12% measurement noise, post-regression topological-index + frame-invariance filtering raised exact equation support recovery from 54% (weak-form sparse equation search) to 85% (+31 pts).
+- **Kill-Criteria Check:** Pass: +31 pt exact-support recovery gain over weak-form sparse equation search at >10% noise.
 
 ### Rotation- and Shift-Preserving Koopman Lifting for Sample-Lean Nonlinear Control (`analysis/bets/symmetry-aware-linear-control-lifts.json`)
 - **Colliding Limits:** `sample_support` × `boundary_constraint` | **Benchmark Verdict:** `PROCEED`

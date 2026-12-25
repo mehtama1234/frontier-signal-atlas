@@ -7,22 +7,23 @@
   <link rel="stylesheet" href="../style.css" />
   <link rel="stylesheet" href="../signal-desk-theme.css" />
   <script defer src="../cmd-palette.js"></script>
+  <link rel="stylesheet" href="../assets/s2s-editorial.css" />
 </head>
 <body>
   <header class="topbar">
     <a class="brand" href="../index.html">Frontier Signal Atlas</a>
-    <nav class="nav"><a href="../index.html" class="active">Topics</a><a href="../world-models.html" class="">Robots & World</a><a href="../matrix.html" class="">Theory vs. Reality</a><a href="../labs.html" class="">Local Checks</a><a href="../workbench.html" class="">Review</a><a href="../watchlist.html" class="">Watchlist</a><a href="../opportunities.html" class="">Open Questions</a><a href="../papers.html" class="">Papers</a><a href="../whitepapers.html" class="">Whitepapers</a><a href="../decks.html" class="">Decks</a><a href="../prototypes.html" class="">Prototypes</a><a href="../vision.html" class="">Vision</a><a href="../digest.html" class="">Digest</a><a href="../course-bridge.html" class="">Course Portal</a><a href="../graph.html" class="">Concept Graph</a><a href="../search.html" class="">Master Search</a><a href="../fleet.html" class="">Course Hub</a><a href="../opportunities-radar.html" class="">2027-2031 Radar</a><a href="../studio.html" class="">Studio</a><a href="../os/index.html" class="">Interactive Studio</a></nav>
+    <nav class="nav"><a href="../index.html" class="active">Themes</a><a href="../whitepapers.html" class="">Whitepapers</a><a href="../decks.html" class="">Slide Decks</a><a href="../labs.html" class="">Interactive Demos</a><a href="../world-models.html" class="">World Models</a><a href="../course-bridge.html" class="">Course Guides</a><a href="../matrix.html" class="">Compare Views</a><a href="../papers.html" class="">Papers</a></nav>
   </header>
-  <section class="hero"><div class="hero-inner"><p class="eyebrow">Distributed Consensus, Parallel Silicon &amp; Production AI Assurance · Waiting / Movement · deploying</p>
+  <section class="hero"><div class="hero-inner"><p class="eyebrow">Distributed Consensus, Parallel Silicon &amp; Production AI Assurance · Waiting / Movement · Used in products</p>
 <h1>Sharded State Parallelism, Amdahl Ceilings &amp; Surface-to-Volume Locality</h1>
 <p class="lede">Why does scaling a job from 8 chips to 1,000 chips often hit a frustrating ceiling?</p></div></section>
-  <main class="wrap"><div class="banner"><strong>Review Gate:</strong> <code>draft_awaiting_meaning_review</code> · <code>claims_allowed: false</code> · Pinned source: Stanford Cs149 Parallel Computing · <code>analysis/why-ladder/amdahls-law-serial-bottleneck.json</code> (<code>sha256: a0ef5e5f89b6…</code>, complete_source_read) · <a href="../workbench.html">Review in Workbench →</a></div>
+  <main class="wrap"><div class="banner"><strong>Status:</strong> Draft — awaiting human review · Source: <strong>Parallel Computing</strong> (full source read) · <a href="../workbench.html">Review in Review Desk →</a></div>
 
 <section class="panel">
-  <p class="eyebrow">Bespoke 2.5D Coffee &amp; Cream Architectural Plates</p>
-  <h2>System Architecture &amp; Binding Fundamental Limit</h2>
+  <p class="eyebrow">System Diagrams</p>
+  <h2>How the System Works &amp; Where It Hits a Wall</h2>
   <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(310px,1fr));gap:1rem;">
-    <div><svg viewBox="0 0 560 330" role="img" aria-label="Cause-and-Effect Filter -&gt; Clean Balance -&gt; Majority-Vote Ring" class="iso25d-svg" xmlns="http://www.w3.org/2000/svg" style="width:100%;height:auto;display:block;border-radius:10px;background:linear-gradient(155deg,#fffdf9 0%,#faf6f0 55%,#f2e8da 100%);border:1px solid #d5c7b4;">
+    <div><svg viewBox="0 0 560 330" role="img" aria-label="Cause-and-Effect Filter -&gt; Clean Balance -&gt; Majority-Vote Ring" class="iso25d-svg" xmlns="http://www.w3.org/2000/svg" style="width:100%;height:auto;display:block;border-radius:10px;background:linear-gradient(155deg,#fbf8f2 0%,#f4ede1 55%,#f2e8da 100%);border:1px solid #dccfba;">
   <defs>
     <radialGradient id="isoGlow-0c6d97cd" cx="50%" cy="52%" r="54%">
       <stop offset="0%" stop-color="#69574a" stop-opacity="0.10" />
@@ -31,9 +32,9 @@
   </defs>
   <rect x="0" y="0" width="560" height="330" fill="url(#isoGlow-0c6d97cd)" />
   <rect x="16" y="12" width="194" height="21" rx="10.5" fill="#efe7dc" stroke="#69574a" stroke-opacity="0.65" stroke-width="0.9" />
-  <text x="113.0" y="25.8" text-anchor="middle" font-size="8.8" font-weight="700" letter-spacing="0.05em" fill="#69574a" font-family="-apple-system,BlinkMacSystemFont,Segoe UI,sans-serif">PILLAR · MISSING INFORMATION</text>
-  <text x="544" y="25.5" text-anchor="end" font-size="8.8" fill="#66584f" font-family="ui-monospace,SFMono-Regular,monospace">2.5D DIAGRAM</text>
-  <text x="18" y="51" font-size="13" font-weight="700" fill="#2c221e" font-family="Georgia,serif">Cause-and-Effect Filter -&gt; Clean Balance -&gt; Majority-Vote Ring</text>
+  <text x="113.0" y="25.8" text-anchor="middle" font-size="8.8" font-weight="700" letter-spacing="0.05em" fill="#69574a" font-family="'Inter Tight',system-ui,sans-serif">PILLAR · MISSING INFORMATION</text>
+  <text x="544" y="25.5" text-anchor="end" font-size="8.8" fill="#66584f" font-family="'JetBrains Mono',monospace">2.5D DIAGRAM</text>
+  <text x="18" y="51" font-size="13" font-weight="700" fill="#2c221e" font-family="'Fraunces',Georgia,serif">Cause-and-Effect Filter -&gt; Clean Balance -&gt; Majority-Vote Ring</text>
   <line x1="16" y1="60" x2="544" y2="60" stroke="#e4d8c8" stroke-width="0.8" />
   <polygon points="265.7,168.0 394.3,242.2 294.3,300.0 165.7,225.8" fill="#f3eadc" stroke="#cbbba6" stroke-width="1" />
   <line x1="280.0" y1="176.2" x2="180.0" y2="234.0" stroke="rgba(44,34,30,0.10)" stroke-width="0.75" />
@@ -91,13 +92,13 @@
   <line x1="255.7" y1="167.2" x2="247.1" y2="185.3" stroke="#4d3a2d" stroke-width="2.2" stroke-linecap="round" /><circle cx="247.1" cy="185.3" r="3.4" fill="#4d3a2d" />
   <line x1="261.4" y1="198.5" x2="284.3" y2="208.4" stroke="#8a5a00" stroke-width="2.2" stroke-linecap="round" /><circle cx="284.3" cy="208.4" r="3.4" fill="#8a5a00" />
   <line x1="300.0" y1="220.8" x2="317.2" y2="222.4" stroke="#5a4537" stroke-width="2.6" stroke-linecap="round" /><circle cx="317.2" cy="222.4" r="3.4" fill="#5a4537" />
-  <text x="128" y="102" text-anchor="middle" font-size="11" font-weight="700" fill="#4d3a2d" font-family="-apple-system,BlinkMacSystemFont,Segoe UI,sans-serif">Causal Intervention</text><text x="128" y="115" text-anchor="middle" font-size="9.5" fill="#66584f" font-family="-apple-system,BlinkMacSystemFont,Segoe UI,sans-serif">Separates true cause</text>
-  <text x="284" y="84" text-anchor="middle" font-size="11" font-weight="700" fill="#69574a" font-family="-apple-system,BlinkMacSystemFont,Segoe UI,sans-serif">Clean Balance Solver</text><text x="284" y="97" text-anchor="middle" font-size="9.5" fill="#66584f" font-family="-apple-system,BlinkMacSystemFont,Segoe UI,sans-serif">Finds single best point</text>
-  <text x="436" y="104" text-anchor="middle" font-size="11" font-weight="700" fill="#5a4537" font-family="-apple-system,BlinkMacSystemFont,Segoe UI,sans-serif">Majority-Vote Ring</text><text x="436" y="117" text-anchor="middle" font-size="9.5" fill="#66584f" font-family="-apple-system,BlinkMacSystemFont,Segoe UI,sans-serif">Blocks double actions</text>
-  <line x1="16" y1="300" x2="544" y2="300" stroke="#d5c7b4" stroke-width="0.9" />
-  <text x="18" y="317" font-size="10" fill="#4f433b" font-family="-apple-system,BlinkMacSystemFont,Segoe UI,sans-serif">Separate real cause from noise and record actions only on majority proof.</text>
+  <text x="128" y="102" text-anchor="middle" font-size="11" font-weight="700" fill="#4d3a2d" font-family="'Inter Tight',system-ui,sans-serif">Causal Intervention</text><text x="128" y="115" text-anchor="middle" font-size="9.5" fill="#66584f" font-family="'Inter Tight',system-ui,sans-serif">Separates true cause</text>
+  <text x="284" y="84" text-anchor="middle" font-size="11" font-weight="700" fill="#69574a" font-family="'Inter Tight',system-ui,sans-serif">Clean Balance Solver</text><text x="284" y="97" text-anchor="middle" font-size="9.5" fill="#66584f" font-family="'Inter Tight',system-ui,sans-serif">Finds single best point</text>
+  <text x="436" y="104" text-anchor="middle" font-size="11" font-weight="700" fill="#5a4537" font-family="'Inter Tight',system-ui,sans-serif">Majority-Vote Ring</text><text x="436" y="117" text-anchor="middle" font-size="9.5" fill="#66584f" font-family="'Inter Tight',system-ui,sans-serif">Blocks double actions</text>
+  <line x1="16" y1="300" x2="544" y2="300" stroke="#dccfba" stroke-width="0.9" />
+  <text x="18" y="317" font-size="10" fill="#4f433b" font-family="'Inter Tight',system-ui,sans-serif">Separate real cause from noise and record actions only on majority proof.</text>
 </svg></div>
-    <div><svg viewBox="0 0 560 330" role="img" aria-label="Waiting &amp; Movement Wall — Memory Bandwidth Dominates Math" class="iso25d-svg" xmlns="http://www.w3.org/2000/svg" style="width:100%;height:auto;display:block;border-radius:10px;background:linear-gradient(155deg,#fffdf9 0%,#faf6f0 55%,#f2e8da 100%);border:1px solid #d5c7b4;">
+    <div><svg viewBox="0 0 560 330" role="img" aria-label="Waiting &amp; Movement Wall — Memory Bandwidth Dominates Math" class="iso25d-svg" xmlns="http://www.w3.org/2000/svg" style="width:100%;height:auto;display:block;border-radius:10px;background:linear-gradient(155deg,#fbf8f2 0%,#f4ede1 55%,#f2e8da 100%);border:1px solid #dccfba;">
   <defs>
     <radialGradient id="isoGlow-bc1dbc29" cx="50%" cy="52%" r="54%">
       <stop offset="0%" stop-color="#6b5444" stop-opacity="0.10" />
@@ -106,9 +107,9 @@
   </defs>
   <rect x="0" y="0" width="560" height="330" fill="url(#isoGlow-bc1dbc29)" />
   <rect x="16" y="12" width="140" height="21" rx="10.5" fill="#efe7dc" stroke="#6b5444" stroke-opacity="0.65" stroke-width="0.9" />
-  <text x="86.0" y="25.8" text-anchor="middle" font-size="8.8" font-weight="700" letter-spacing="0.05em" fill="#6b5444" font-family="-apple-system,BlinkMacSystemFont,Segoe UI,sans-serif">FUNDAMENTAL LIMIT 2</text>
-  <text x="544" y="25.5" text-anchor="end" font-size="8.8" fill="#66584f" font-family="ui-monospace,SFMono-Regular,monospace">2.5D DIAGRAM</text>
-  <text x="18" y="51" font-size="13" font-weight="700" fill="#2c221e" font-family="Georgia,serif">Waiting &amp; Movement Wall — Memory Bandwidth Dominates Math</text>
+  <text x="86.0" y="25.8" text-anchor="middle" font-size="8.8" font-weight="700" letter-spacing="0.05em" fill="#6b5444" font-family="'Inter Tight',system-ui,sans-serif">FUNDAMENTAL LIMIT 2</text>
+  <text x="544" y="25.5" text-anchor="end" font-size="8.8" fill="#66584f" font-family="'JetBrains Mono',monospace">2.5D DIAGRAM</text>
+  <text x="18" y="51" font-size="13" font-weight="700" fill="#2c221e" font-family="'Fraunces',Georgia,serif">Waiting &amp; Movement Wall — Memory Wire speed Dominates Math</text>
   <line x1="16" y1="60" x2="544" y2="60" stroke="#e4d8c8" stroke-width="0.8" />
   <polygon points="265.3,164.0 397.8,240.5 294.7,300.0 162.2,223.5" fill="#f3eadc" stroke="#cbbba6" stroke-width="1" />
   <line x1="280.0" y1="172.5" x2="176.9" y2="232.0" stroke="rgba(44,34,30,0.10)" stroke-width="0.75" />
@@ -149,24 +150,24 @@
   <polygon points="271.2,266.0 287.4,275.4 287.4,253.3 271.2,243.9" fill="#69574a" stroke="rgba(44,34,30,0.45)" stroke-width="0.9" />
   <polygon points="303.6,266.0 287.4,275.4 287.4,253.3 303.6,243.9" fill="#261b15" stroke="rgba(44,34,30,0.45)" stroke-width="0.9" />
   <polygon points="287.4,234.5 303.6,243.9 287.4,253.3 271.2,243.9" fill="#8c725e" stroke="rgba(44,34,30,0.45)" stroke-width="0.9" />
-  <text x="138" y="102" text-anchor="middle" font-size="11" font-weight="700" fill="#5a4537" font-family="-apple-system,BlinkMacSystemFont,Segoe UI,sans-serif">Off-Chip Memory Tower</text><text x="138" y="115" text-anchor="middle" font-size="9.5" fill="#66584f" font-family="-apple-system,BlinkMacSystemFont,Segoe UI,sans-serif">Gigabytes of weights + KV</text>
-  <text x="284" y="150" text-anchor="middle" font-size="11" font-weight="700" fill="#8a5a00" font-family="-apple-system,BlinkMacSystemFont,Segoe UI,sans-serif">Narrow Byte Bridge</text><text x="284" y="163" text-anchor="middle" font-size="9.5" fill="#66584f" font-family="-apple-system,BlinkMacSystemFont,Segoe UI,sans-serif">Bandwidth wall = bottleneck</text>
-  <text x="430" y="126" text-anchor="middle" font-size="11" font-weight="700" fill="#4d3a2d" font-family="-apple-system,BlinkMacSystemFont,Segoe UI,sans-serif">Waiting Math Cores</text><text x="430" y="139" text-anchor="middle" font-size="9.5" fill="#66584f" font-family="-apple-system,BlinkMacSystemFont,Segoe UI,sans-serif">Idle until bytes arrive</text>
-  <line x1="16" y1="300" x2="544" y2="300" stroke="#d5c7b4" stroke-width="0.9" />
-  <text x="18" y="317" font-size="10" fill="#4f433b" font-family="-apple-system,BlinkMacSystemFont,Segoe UI,sans-serif">Moving weights and cache across memory lanes costs far more time than arithmetic.</text>
+  <text x="138" y="102" text-anchor="middle" font-size="11" font-weight="700" fill="#5a4537" font-family="'Inter Tight',system-ui,sans-serif">Off-Chip Memory Tower</text><text x="138" y="115" text-anchor="middle" font-size="9.5" fill="#66584f" font-family="'Inter Tight',system-ui,sans-serif">Gigabytes of weights + SAVED PROMPT MEMORY</text>
+  <text x="284" y="150" text-anchor="middle" font-size="11" font-weight="700" fill="#8a5a00" font-family="'Inter Tight',system-ui,sans-serif">Narrow Byte Bridge</text><text x="284" y="163" text-anchor="middle" font-size="9.5" fill="#66584f" font-family="'Inter Tight',system-ui,sans-serif">Wire speed wall = slowest step</text>
+  <text x="430" y="126" text-anchor="middle" font-size="11" font-weight="700" fill="#4d3a2d" font-family="'Inter Tight',system-ui,sans-serif">Waiting Math Cores</text><text x="430" y="139" text-anchor="middle" font-size="9.5" fill="#66584f" font-family="'Inter Tight',system-ui,sans-serif">Idle until bytes arrive</text>
+  <line x1="16" y1="300" x2="544" y2="300" stroke="#dccfba" stroke-width="0.9" />
+  <text x="18" y="317" font-size="10" fill="#4f433b" font-family="'Inter Tight',system-ui,sans-serif">Moving weights and cache across memory lanes costs far more time than arithmetic.</text>
 </svg></div>
   </div>
 </section>
 
 <section class="panel">
-  <p class="eyebrow">Three-Lens Triangulation</p>
-  <h2>Academia · Industrial Lab · Industry Reality</h2>
+  <p class="eyebrow">Compare Three Views</p>
+  <h2>University Research · Research Labs · Real-World Companies</h2>
   <div class="lens-grid">
-    <div class="lens"><h3>Academia Signal</h3><p>Stanford CS149 and CS336 (Spring 2026) quantify the hard laws of multi-node scaling: Amdahl&#x27;s serial ceiling, FSDP/ZeRO state sharding, SIMD warp coherence, and 2D/3D surface-to-volume communication ratios.</p></div>
-    <div class="lens"><h3>Industrial Lab Signal</h3><p>Frontier training stacks orchestrate 3D parallelism (FSDP + weight-slice + pipeline + context parallelism) with overlapped all-gather/reduce-scatter collectives to keep 10,000+ GPUs above 40% MFU.</p></div>
-    <div class="lens"><h3>Industry Deployment Signal</h3><p>Companies scaling training from 1 node to 16 nodes frequently hit 3x speedups instead of 16x because single-threaded CPU data loaders, un-overlapped collectives, or straggler GPUs trigger Amdahl&#x27;s cap.</p></div>
+    <div class="lens"><h3>University Research</h3><p>Stanford CS149 and CS336 (Spring 2026) quantify the hard laws of multi-node scaling: Amdahl&#x27;s serial ceiling, FSDP/ZeRO state sharding, SIMD warp coherence, and 2D/3D surface-to-volume communication ratios.</p></div>
+    <div class="lens"><h3>Research Labs</h3><p>Frontier training stacks orchestrate 3D parallelism (FSDP + weight-slice + workflow + context parallelism) with overlapped all-gather/reduce-scatter collectives to keep 10,000+ GPUs above 40% CHIP-MATH UTILIZATION.</p></div>
+    <div class="lens"><h3>Real-World Companies</h3><p>Companies scaling training from 1 node to 16 nodes frequently hit 3x speedups instead of 16x because single-threaded CPU data loaders, un-overlapped collectives, or straggler GPUs trigger Amdahl&#x27;s cap.</p></div>
   </div>
-  <p><strong>Gap diagnosis:</strong> Teams buy bigger GPU clusters before profiling serial fractions and network-to-compute ratios, hitting Amdahl&#x27;s 10% serial wall (9.9x ceiling on 1,000 cores) immediately.</p>
+  <p><strong>Where it breaks in real use:</strong> Teams buy bigger GPU clusters before profiling serial fractions and network-to-compute ratios, hitting Amdahl&#x27;s 10% serial wall (9.9x ceiling on 1,000 cores) immediately.</p>
 </section>
 
 <section class="panel lab-box" id="lab-roofline-raft" data-lab="lab-roofline-raft">
@@ -179,46 +180,46 @@
 </section>
 
 <section class="panel">
-  <p class="eyebrow">5-Rung Why-Ladder</p>
-  <h2>Down to the Fundamental Limit (Waiting / Movement)</h2>
+  <p class="eyebrow">Root-Cause Breakdown</p>
+  <h2>Five Steps Down to the Root Limit (Waiting / Movement)</h2>
   <ol>
     <li><strong>What changed:</strong> Distributed training partitions optimizer states across GPUs (FSDP/ZeRO), overlaps communication with compute, and structures multi-dimensional decompositions to minimize boundary-to-interior traffic.</li>
     <li><strong>Why it helps:</strong> Sharding removes redundant memory copies per GPU while overlapping collectives and compact partitioning keeps slow inter-node wires from stalling fast compute cores.</li>
-    <li><strong>Why that matters (waiting_or_movement):</strong> Any un-parallelized serial step or slow communication barrier caps cluster-wide utilization regardless of how many GPUs you add.</li>
+    <li><strong>Why that matters (Waiting / Movement):</strong> Any un-parallelized serial step or slow communication barrier caps cluster-wide utilization regardless of how many GPUs you add.</li>
     <li><strong>Simple picture:</strong> Opening 100 airport check-in desks while still funneling every passenger through one single metal detector—or fencing square pastures instead of long skinny strips.</li>
-    <li><strong>Disproof / plateau test:</strong> If inter-node bandwidth drops below the layer&#x27;s communication-to-compute ratio, overlapping fails and every GPU stalls waiting on all-gather packets.</li>
+    <li><strong>What would prove this wrong:</strong> If inter-node memory wire speed drops below the layer&#x27;s communication-to-compute ratio, overlapping fails and every GPU stalls waiting on all-gather packets.</li>
   </ol>
 </section>
 
 <section class="panel">
-  <p class="eyebrow">MML 3-Layer Plain-Language Brief</p>
-  <h2>Layer 1 — Everyday Words First</h2>
+  <p class="eyebrow">Plain-English Explanation</p>
+  <h2>The Core Answer in Everyday Words</h2>
   <div class="chips"><span class="chip">file</span><span class="chip">slice</span><span class="chip">edge</span><span class="chip">wait</span><span class="chip">cap</span></div>
   <p><strong>Plain answer:</strong> Even a tiny ten-percent single-file step puts a hard cap of ten times speedup on a thousand chips. Meanwhile, copying giant states onto every chip overflows memory, and poorly shaped splits force huge edge chatter across slow wires. Sharding slices, shrinking shared edges, and removing single-file waits keep large clusters moving.</p>
-  <p><strong>What flips the answer:</strong> If you grow the total job size along with the cluster while keeping serial setup tiny, useful throughput scales much further.</p>
-  <h3>Layer 2 — Familiar Analogy &amp; Transfer</h3>
-  <p><strong>Familiar situation:</strong> Eight machinists sharing one tool cabinet by each keeping one drawer and passing gauges while cutting parts, while making sure no single lathe bottlenecks all eight workers.</p>
-  <p><strong>What the analogy does not preserve:</strong> In GPU clusters, hardware collective topology (NVLink inside a node vs. InfiniBand across nodes) creates steep bandwidth cliffs across parallelism axes.</p>
-  <p><strong>Transfer puzzle:</strong> A team scales a training run from 1 GPU to 8 GPUs and only gets a 3.3x speedup because CPU data preprocessing takes 20% of each step. Should they buy 16 more GPUs or parallelize the data loader?</p>
+  <p><strong>What flips the answer:</strong> If you grow the total job size along with the cluster while keeping serial setup tiny, useful work per second scales much further.</p>
+  <h3>Familiar Analogy &amp; Practice Puzzle</h3>
+  <p><strong>Familiar situation:</strong> Eight machinists sharing one tool cabinet by each keeping one drawer and passing gauges while cutting parts, while making sure no single lathe choke points all eight workers.</p>
+  <p><strong>Where the analogy stops working:</strong> In GPU clusters, hardware collective topology (NVLink inside a node vs. InfiniBand across nodes) creates steep memory wire speed cliffs across parallelism axes.</p>
+  <p><strong>Try it in a new setting:</strong> A team scales a training run from 1 GPU to 8 GPUs and only gets a 3.3x speedup because CPU data preprocessing takes 20% of each step. Should they buy 16 more GPUs or parallelize the data loader?</p>
   <ul>
-    <li><strong>Strong:</strong> Applies Amdahl&#x27;s law (20% serial caps infinite GPUs at 5x) and parallelizes/prefetches the CPU data loader asynchronously before adding any GPUs.</li>
-    <li><strong>Partial:</strong> Identifies the CPU loader as the bottleneck without computing the 5x Amdahl ceiling.</li>
-    <li><strong>Misconception:</strong> Assumes scaling to 32 GPUs will amortize the CPU loader cost.</li>
+    <li><strong>Strong answer:</strong> Applies Amdahl&#x27;s law (20% serial caps infinite GPUs at 5x) and parallelizes/prefetches the CPU data loader asynchronously before adding any GPUs.</li>
+    <li><strong>Partial answer:</strong> Identifies the CPU loader as the slowest step without computing the 5x Amdahl ceiling.</li>
+    <li><strong>Common trap:</strong> Assumes scaling to 32 GPUs will amortize the CPU loader cost.</li>
   </ul>
-  <h3>Layer 3 — Precise Terms, Course Anchors &amp; Scope Limits</h3>
-  <div class="table-wrap"><table><thead><tr><th>Term</th><th>Plain Anchor</th><th>Technical Role</th></tr></thead><tbody><tr><td><code>Amdahl&#x27;s law</code></td><td>Hard speedup cap 1/(s + (1-s)/P) set by the single-file serial fraction s</td><td>Prioritizes eliminating serial bottlenecks before scaling hardware.</td></tr><tr><td><code>FSDP / ZeRO sharding</code></td><td>Storing 1/N of optimizer and weight state per GPU and gathering active slices just in time</td><td>Breaks per-GPU memory walls during large-model training.</td></tr></tbody></table></div>
-  <h4>Course Anchors</h4>
-  <ul><li><a href="https://github.com/mehtama1234/stanford-cs149-parallel-computing-concepts-research/blob/HEAD/analysis/why-ladder/amdahls-law-serial-bottleneck.json" target="_blank" rel="noopener">Stanford Cs149 Parallel Computing · <code>analysis/why-ladder/amdahls-law-serial-bottleneck.json</code></a> — Pins CS149 Amdahl 10%-serial ceiling lab (1,000 cores -&gt; 9.91x).</li><li><a href="https://github.com/mehtama1234/stanford-cs336-lm-from-scratch-concepts-research/blob/HEAD/analysis/why-ladder/sharded-parallelism-communication.json" target="_blank" rel="noopener">Stanford Cs336 Lm From Scratch · <code>analysis/why-ladder/sharded-parallelism-communication.json</code></a> — Pins CS336 Lecture 7 FSDP/ZeRO sharding analysis.</li></ul>
-  <p><strong>Scope limits:</strong> Grounded in Stanford CS149 and CS336 Lecture 7; weak scaling (growing batch/model size with P) relaxes fixed-size Amdahl limits.</p>
+  <h3>Key Terms, Course Foundations &amp; Limits</h3>
+  <div class="table-wrap"><table><thead><tr><th>Term</th><th>Plain-English Meaning</th><th>Role in This Topic</th></tr></thead><tbody><tr><td><strong>Amdahl&#x27;s law</strong></td><td>Hard speedup cap 1/(s + (1-s)/P) set by the single-file serial fraction s</td><td>Prioritizes eliminating serial choke points before scaling hardware.</td></tr><tr><td><strong>FSDP / ZeRO sharding</strong></td><td>Storing 1/N of optimizer and weight state per GPU and gathering active slices just in time</td><td>Breaks per-GPU memory walls during large-model training.</td></tr></tbody></table></div>
+  <h4>Related Course Guides</h4>
+  <ul><li><a href="https://github.com/mehtama1234/stanford-cs149-parallel-computing-concepts-research/blob/HEAD/analysis/why-ladder/amdahls-law-serial-bottleneck.json" target="_blank" rel="noopener"><strong>Parallel Computing</strong></a> — Pins CS149 Amdahl 10%-serial ceiling lab (1,000 cores -&gt; 9.91x).</li><li><a href="https://github.com/mehtama1234/stanford-cs336-lm-from-scratch-concepts-research/blob/HEAD/analysis/why-ladder/sharded-parallelism-communication.json" target="_blank" rel="noopener"><strong>Language Models from Scratch</strong></a> — Pins CS336 Lecture 7 FSDP/ZeRO sharding analysis.</li></ul>
+  <p><strong>Where this evidence stops:</strong> Grounded in Stanford CS149 and CS336 Lecture 7; weak scaling (growing batch/model size with P) relaxes fixed-size Amdahl limits.</p>
 </section>
 
 <section class="panel">
-  <p class="eyebrow">Signal Timeline</p>
-  <h3>Pinned Evidence Signals</h3>
-  <ul><li><code>2026-11-30</code> · <strong>strengthens</strong> (academia) — Stanford CS149 and CS336 (Spring 2026) quantify the hard laws of multi-node scaling: Amdahl&#x27;s serial ceiling, FSDP/ZeRO state sharding, SIMD warp coherence, and 2D/3D surface-to-volume communication ratios.</li></ul>
-  <p><a href="../watchlist.html">Open full Watchlist &amp; Source Checks →</a></p>
+  <p class="eyebrow">Evidence Timeline</p>
+  <h3>Source-Checked Evidence Notes</h3>
+  <ul><li><code>2026-11-30</code> · <strong>Supports</strong> (University research) — Stanford CS149 and CS336 (Spring 2026) quantify the hard laws of multi-node scaling: Amdahl&#x27;s serial ceiling, FSDP/ZeRO state sharding, SIMD warp coherence, and 2D/3D surface-to-volume communication ratios.</li></ul>
+  <p><a href="../watchlist.html">Open all Open Risks &amp; Evidence Notes →</a></p>
 </section></main>
-  <footer>Frontier Signal Atlas · Research drafts awaiting human review.</footer>
+  <footer><div>Frontier Signal Atlas · Draft — awaiting human review.</div><div style="margin-top:8px;font-size:12px;opacity:.85"><a href="../workbench.html">Review Desk</a> · <a href="../watchlist.html">Open Risks</a> · <a href="../opportunities.html">Stress Tests</a> · <a href="../prototypes.html">Live Demos</a> · <a href="../vision.html">Vision</a> · <a href="../digest.html">Summary</a> · <a href="../graph.html">Topic Map</a> · <a href="../search.html">Search</a> · <a href="../fleet.html">Course Library</a> · <a href="../opportunities-radar.html">2027–2031 Outlook</a> · <a href="../studio.html">Practice Studio</a> · <a href="../os/index.html">Workspace</a></div></footer>
   <script src="../labs.js"></script>
 </body>
 </html>

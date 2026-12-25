@@ -18,7 +18,7 @@ interface EvidenceMeta {
 const EVIDENCE_META: Record<EvidenceClass, EvidenceMeta> = {
   simulated: {
     label: "Simulated",
-    description: "Produced by deterministic simulation without hardware measurement.",
+    description: "Produced by repeatable simulation without hardware measurement.",
     badgeClass: "border-sky-500/40 bg-sky-500/10 text-sky-200",
     dotClass: "bg-sky-400",
   },
@@ -41,8 +41,8 @@ const EVIDENCE_META: Record<EvidenceClass, EvidenceMeta> = {
     dotClass: "bg-violet-400",
   },
   draft_awaiting_meaning_review: {
-    label: "Draft — Awaiting Meaning Review",
-    description: "Draft artifact awaiting human meaning review; claims are not yet allowed.",
+    label: "Draft — awaiting human review",
+    description: "Draft artifact awaiting human review; Draft only (awaiting human sign-off).",
     badgeClass: "border-orange-500/40 bg-orange-500/10 text-orange-200",
     dotClass: "bg-orange-400",
   },

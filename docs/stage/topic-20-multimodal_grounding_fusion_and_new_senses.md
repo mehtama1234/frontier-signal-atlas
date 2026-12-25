@@ -14,7 +14,7 @@ review_status: draft_awaiting_meaning_review
 - How sparse routing and flat memory keep long-horizon sensor agents affordable.
 - Why training on real operational cost catches visual shortcuts early.
 
-<!-- Speaker Notes: Welcome to Topic 20. Today we trace what happens when AI programs combine text, images, touch, smell, screen clicks, and real operational decisions. Every explanation starts from zero background and pins its claims to real hashes. -->
+<!-- Speaker Notes: Welcome. Today we trace what happens when AI programs combine text, images, touch, smell, screen clicks, and real operational decisions. Every explanation starts from zero background and pins its claims to real hashes. -->
 
 ---
 
@@ -102,7 +102,7 @@ review_status: draft_awaiting_meaning_review
 ## Requiring Highlighted Picture Evidence and Blinded Audits Exposes Unfaithful Written Explanations
 
 - **Problem:** Rewarding only final answers lets multi-sense programs guess from text habits, skip the photo, and write unfaithful explanations.
-- **What Changes:** Add image-region overlap rewards, rare-domain reweighting, source-cited clinical pipelines, and blinded human debugging tests.
+- **What Changes:** Add image-region overlap rewards, rare-domain reweighting, source-cited clinical workflows, and blinded human debugging tests.
 - **Concrete Math:** If 80% of questions answer "yes", guessing "yes" without viewing the photo scores 80%; requiring 70% box overlap on the true region blocks that shortcut.
 - **Why It Works:** Spatial overlap checks block text-only guessing, and blinded human debugging tests verify whether explanations actually expose errors.
 - **Hard Limit:** `incentive_or_proxy_gap` (`inflecting`) — final-answer scores reward format tricks and text guesses instead of faithful photo reading.
@@ -173,15 +173,15 @@ review_status: draft_awaiting_meaning_review
 
 *Visual Cue: 2.5D Isometric Cutaway — Hospital and Factory Dispatch Console Saving $500,000 Monthly via Cost-Aligned 3-Step Readable Rules.*
 
-<!-- Speaker Notes: General multi-sense chat is rapidly becoming an open commodity. Durable commercial value sits where uneven real-world costs live: source-cited clinical tools, calibrated sensor pipelines, flat-memory workflow agents, and readable prescriptive dispatch rules. -->
+<!-- Speaker Notes: General multi-sense chat is rapidly becoming an open commodity. Durable commercial value sits where uneven real-world costs live: source-cited clinical tools, calibrated sensor workflows, flat-memory workflow agents, and readable prescriptive dispatch rules. -->
 
 ---
 
 # Evidence Boundary: Draft Claims Require Human Review and Live Site Validation
 
-- **No Human-Approved Production Claims (`claims_allowed: false`):** All seven subtopics remain `draft_awaiting_meaning_review` until human review completes.
+- **No Human-Approved Production Claims (`claims_allowed: false`):** All seven subtopics remain draft awaiting human review until human review completes.
 - **No Unaudited Clinical or Industrial Deployment:** Medical, manufacturing, and transit deployments require local validation, sensor accuracy check, and operator compliance testing.
 - **No Unpinned Numbers:** Every claim traces to real anchor repositories in Frontier Signal Atlas:
-  - `mit-mmai-concepts-research`
+ - `mit-mmai-concepts-research`
 
 <!-- Speaker Notes: Multi-sense grounding spans theory, silicon, sensors, and human operators. All seven subtopics are source-pinned and validated for clarity, while independent human review and live site validation remain required before production claims. Thank you. -->

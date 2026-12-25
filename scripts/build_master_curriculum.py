@@ -666,8 +666,10 @@ def build_curriculum_markdown(
 
 
 def generate_curriculum() -> pathlib.Path:
+    from plain_text_rewriter import rewrite_plain_text
+
     cc, fl, hashes, wp_count, deck_count = load_sources()
-    content = build_curriculum_markdown(cc, fl, hashes, wp_count, deck_count)
+    content = rewrite_plain_text(build_curriculum_markdown(cc, fl, hashes, wp_count, deck_count))
     OUTPUT_PATH.parent.mkdir(parents=True, exist_ok=True)
     OUTPUT_PATH.write_text(content, encoding="utf-8")
     return OUTPUT_PATH

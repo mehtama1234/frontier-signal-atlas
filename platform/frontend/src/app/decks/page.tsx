@@ -7,7 +7,7 @@ import type { StageEdition, StageEditionsPayload } from "../../components/stage/
 export const metadata = {
   title: "Distributable Stage Decks & Keynotes · Frontier Signal Studio",
   description:
-    "23 zero-background Stage Keynotes & Investor Pitch Deck + 6 conference track talks with live 16:9 stage, speaker notes, standalone HTML, editable .pptx downloads, and 16:9 PDF export.",
+    "Zero-background stage keynotes, investor strategy briefs, and conference track talks with live 16:9 stage, speaker notes, standalone HTML, editable .pptx downloads, and 16:9 PDF export.",
 };
 
 export default function DecksPage() {

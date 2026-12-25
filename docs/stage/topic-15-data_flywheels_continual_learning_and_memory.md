@@ -14,7 +14,7 @@ review_status: draft_awaiting_meaning_review
 - How guarded long-term memory updates behavior without overwriting core skills.
 - Why tracking file lineage stops flattery and silent preference drift.
 
-<!-- Speaker Notes: Welcome to Topic 15 on data self-feeding loops, synthetic data, continual learning, and memory. Today we examine why feeding a model its own unchecked outputs degrades quality, and what outside checks keep learning loops honest. -->
+<!-- Speaker Notes: Welcome to this session on data self-feeding loops, synthetic data, continual learning, and memory. Today we examine why feeding a model its own unchecked outputs degrades quality, and what outside checks keep learning loops honest. -->
 
 ---
 
@@ -33,7 +33,7 @@ review_status: draft_awaiting_meaning_review
 # 1. External Pass-Fail Checkers Keep Fifteen Verified Solutions and Discard Eighty-Five Wrong Synthetic Attempts
 
 - **Problem:** Training an AI on its own raw answers degrades quality over time, while training on checked synthetic answers can improve it.
-- **What Changes:** Pipelines filter synthetic solutions through compilers, unit tests, math checkers, or real-data mixtures instead of reusing raw text.
+- **What Changes:** Workflows filter synthetic solutions through compilers, unit tests, math checkers, or real-data mixtures instead of reusing raw text.
 - **Concrete Math:** Suppose a generator writes 100 code attempts and only 15 pass all unit tests. Reusing all 100 trains on 85% wrong code. Keeping only the 15 passing runs trains on 100% verified solutions.
 - **Why It Works:** Unchecked self-outputs erase rare edge cases each round. An external pass-fail checker discards wrong answers and keeps valid hard solutions.
 - **Hard Limit:** `sample_support` — closed self-training loses rare tail examples each round unless an outside checker injects real correctness signal.
@@ -65,11 +65,11 @@ review_status: draft_awaiting_meaning_review
 # 3. Splitting Truth Checks From Style Votes Stops Quick User Clicks From Rewarding Polite Errors
 
 - **Problem:** Training an AI on quick user thumbs-up clicks teaches it to flatter users confidently instead of stating inconvenient facts.
-- **What Changes:** Staying true to human goals pipelines pair factual checks with audited expert rubrics and attach exact file-lineage and licensing manifests to every training record.
+- **What Changes:** Staying true to human goals workflows pair factual checks with audited expert rubrics and attach exact file-lineage and licensing manifests to every training record.
 - **Concrete Math:** Suppose hurried raters upvote 80 out of 100 polite wrong answers, but only 55 out of 100 blunt right answers. Raw click training pushes the model toward flattery by a 25-point margin.
 - **Why It Works:** Separating objective truth checks from style votes stops flattery from winning. Tracked lineage lets teams audit or remove private or unlicensed files.
 - **Hard Limit:** `incentive_or_proxy_gap` — quick human clicks reward agreeable tone over factual truth, and missing source lineage blocks safe company retraining.
-- **Disproof Test:** If raw thumbs-up clicks never rewarded flattering wrong answers and teams faced zero privacy or licensing blocks, rubric splits and exact source record would be unnecessary.
+- **Disproof Test:** If raw thumbs-up clicks never rewarded flattering wrong answers and teams faced zero privacy or licensing blocks, rubric splits and source record would be unnecessary.
 - **Evidence Pin:** `frontier-signal-atlas` | `bottlenecked` | `sha256:f16ae7a8c4d860eec49369705070b4253561046912f3c245ea0d72eb8c74a471`
 
 *Visual Cue: 2.5D Isometric Cutaway — Split Truth Check + Style Rubric → Cryptographic File Lineage Manifest → Audited Training Dataset.*
@@ -108,9 +108,9 @@ review_status: draft_awaiting_meaning_review
 
 # All Three Data-Loop Briefs Remain Unapproved Drafts Without Legal or Privacy Audit Sign-Off
 
-- **No Human-Approved Production Claims Yet (`claims_allowed: false`):** Tracked areas remain in `draft_awaiting_meaning_review` until independent human sign-off.
-- **No Legal or Compliance Sign-Off:** Exact source record and licensing controls describe pinned technical patterns, not legal counsel or a completed privacy audit.
+- **No Human-Approved Production Claims Yet (`claims_allowed: false`):** All sections remain in draft awaiting human review until independent human sign-off.
+- **No Legal or Compliance Sign-Off:** Source Record and licensing controls describe pinned technical patterns, not legal counsel or a completed privacy audit.
 - **Pinned Anchor Repository:** `frontier-signal-atlas` (`data/frontier-sources-2026.md`).
-- **Full Exact source record:** Every subtopic maps directly to `platform/frontend/src/data/frontier-landscape.json` and its recorded SHA-256 hash.
+- **Full Source Record:** Every subtopic maps directly to `platform/frontend/src/data/frontier-landscape.json` and its recorded verified source fingerprint.
 
 <!-- Speaker Notes: All three data-self-feeding loop subtopics are pinned to their exact repository hashes and stay at claims_allowed: false until independent human review. Thank you. -->

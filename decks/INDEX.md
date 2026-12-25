@@ -8,13 +8,19 @@ Ready-to-present slide decks covering where modern AI, chips, robotics, software
 | [AtlasOS: Checkable Reasoning and Pinned Evidence](deck-01-atlas-os-evidence-and-reasoning.md) | Incentive Or Proxy Gap |
 | [FabricOS: Cutting the Wait on Memory in Live AI](deck-02-fabric-os-memory-and-hardware.md) | Waiting Or Movement |
 | [AgentOS: Checked Code Changes and Safe Tool Use](deck-03-agent-os-vericoding-and-safety.md) | Boundary Constraint |
-| [World-Action OS: Steady 3D Maps and Safe Robot Contact](deck-04-world-action-os-spatial-control.md) | Feedback Or Delay |
-| [Autonomous Science OS: Physical Laws Built In, and Direct Lab Tests](deck-05-autonomous-science-os-geometry-physics.md) | Sample Support |
-| [Where Lasting Value Forms in Production AI](deck-06-investor-and-enterprise-commercial-strategy.md) | Information |
+| [Why Realistic Video Is Not Physics for Real Robots](deck-04-world-action-os-spatial-control.md) | Feedback Or Delay |
+| [Why Logging Failed Lab Runs Beats Scraping More Published Wins](deck-05-autonomous-science-os-geometry-physics.md) | Sample Support |
+| [Why Profits Move From Base Models to Verification and Safety](deck-06-investor-and-enterprise-commercial-strategy.md) | Information |
 | [Where Modern AI Is Headed (2026–2031): Today's Best Tools, Patents, Startups & Open Gaps](deck-07-research-frontier-startup-landscape-and-whitespace.md) | Information |
 
 ## Earlier Version
 
 - [Frontier Signal Atlas: Product Pitch for Investors and Companies](deck-06-investor-and-enterprise-pitch.md)
+
+| [Hard Tool Permission Checks Beat Internal Model Monitors for Live Safety](deck-08-hard-tool-locks-for-live-ai-safety.md) | Hard Safety & Physics Rules |
+
+| [Automated Agents Copying Shared Signals Trigger Sudden Market Swings](deck-09-stopping-agent-crowd-cascades.md) | Wrong Scorecard |
+
+| [Group-Averaged Slice Checks and Majority-Vote Logs Stop False Alarms and Double Writes](deck-10-slice-checks-and-majority-vote-logs.md) | Missing Facts |
 
 *Drafts under human review.*

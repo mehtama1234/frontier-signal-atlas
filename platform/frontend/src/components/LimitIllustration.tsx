@@ -29,7 +29,7 @@ const LIMIT_META: Record<FundamentalLimitKey, LimitMeta> = {
   waiting_or_movement: {
     label: "Waiting & Movement Wall",
     headline: "Moving bytes across memory costs far more than doing math.",
-    caption: "Arithmetic units sit idle whenever data is stuck waiting on memory bandwidth or network hops.",
+    caption: "Arithmetic units sit idle whenever data is stuck waiting on memory wire speed or network hops.",
     accent: "#2dd4bf",
     wash: "rgba(45, 212, 191, 0.10)",
   },
@@ -92,7 +92,7 @@ function renderDiagram(limit: FundamentalLimitKey, accent: string) {
       );
     case "waiting_or_movement":
       return (
-        <svg viewBox="0 0 420 150" role="img" aria-label="Roofline memory movement diagram" className="sd-limit-svg">
+        <svg viewBox="0 0 420 150" role="img" aria-label="Hardware speed ceiling memory movement diagram" className="sd-limit-svg">
           <line x1="42" y1="122" x2="394" y2="122" stroke="currentColor" strokeOpacity="0.45" strokeWidth="1.5" />
           <line x1="42" y1="122" x2="42" y2="18" stroke="currentColor" strokeOpacity="0.45" strokeWidth="1.5" />
           <text x="218" y="140" textAnchor="middle" fontSize="9.5" fill="currentColor" opacity="0.75">Work per byte moved (Arithmetic Intensity)</text>

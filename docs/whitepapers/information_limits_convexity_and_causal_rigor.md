@@ -10,7 +10,7 @@ Before an AI program writes a sentence or makes a business forecast, it obeys ha
 Four basic mathematical truths govern every data-driven system:
 
 1. **Compression Floors:** Storing or predicting data without losing information has an exact lower limit set by how unpredictable the stream truly is.
-2. **Proof of Best Answer:** Most search routines stop when they cannot find a nearby improvement, without knowing if a cheaper answer exists elsewhere. Single-minimum convex problems allow exact proof.
+2. **Proof of Best Answer:** Most search routines stop when they cannot find a nearby improvement, without knowing if a cheaper answer exists elsewhere. Single-minimum single-valley problems allow exact proof.
 3. **Cause vs. Correlation:** Filtering on extra columns in a table can invent fake relationships that do not exist in reality, while tiny groups produce misleading extremes by chance.
 4. **Noisy Measurements:** When your measuring tool adds random blur to an input, real slopes flatten toward zero even if you collect 1,000,000 rows.
 
@@ -18,7 +18,7 @@ Understanding these four foundations tells engineers when more data helps, when 
 
 ---
 
-## 2. Where Coding Floors, Convex Bounds, Causal Arrows, and Blur Fixes Hold or Break
+## 2. Where Coding Floors, Single-Valley Bounds, Causal Arrows, and Blur Fixes Hold or Break
 
 ### 2.1 Language Prediction Obeys the Exact Unpredictability Floor of Lossless Compression
 
@@ -34,15 +34,15 @@ Understanding these four foundations tells engineers when more data helps, when 
 
 ---
 
-### 2.2 Single-Minimum Convex Lower Bounds Prove When a Plan Is Truly Best
+### 2.2 Single-Valley Lower Bounds Prove When a Plan Is Truly Best
 
 **Why It Is a Problem:** General search methods can halt inside a poor local minimum without ever reporting how much cost or safety margin they left behind. In power grids, budget allocation. Also, safety control, engineers need proof that no hidden better solution exists.
 
-**What Physically Changes & Why It Works:** Writing resource and control subproblems as single-minimum convex programs guarantees that every local low point is the global best answer. Curvature-aware smooth barrier solvers step directly toward the minimum while computing a mathematical lower floor. Suppose a candidate plan costs 102 dollars and the lower floor proves no valid plan costs under 100 dollars. The remaining gap is 102 - 100 = 2 dollars. Driving that gap down to 0 certifies 100 dollars as the exact global best and pinpoints which resource limits are tight.
+**What Physically Changes & Why It Works:** Writing resource and control subproblems as single-valley programs guarantees that every local low point is the global best answer. Curvature-aware smooth barrier solvers step directly toward the minimum while computing a mathematical lower floor. Suppose a candidate plan costs 102 dollars and the lower floor proves no valid plan costs under 100 dollars. The remaining gap is 102 - 100 = 2 dollars. Driving that gap down to 0 certifies 100 dollars as the exact global best and pinpoints which resource limits are tight.
 
 **Hard Limit:** `boundary_constraint`. Single-minimum geometry and active constraint boundaries decide whether an exact zero-gap certificate can exist.
 
-**What Proves It Wrong:** Introducing discrete yes-or-no integer switches or extra non-convex curves breaks the single-minimum guarantee. Once those discrete jumps appear, a permanent non-zero gap can remain between the lower floor and the true best answer.
+**What Proves It Wrong:** Introducing discrete yes-or-no integer switches or extra multi-valley curves breaks the single-minimum guarantee. Once those discrete jumps appear, a permanent non-zero gap can remain between the lower floor and the true best answer.
 
 **Pinned Source:** `stanford-ee364a-convex-optimization-concepts-research` (`analysis/why-ladder/lagrange-duality-and-slater.json`) | SHA-256: `b54fe9279b31423cd8b3c65098defc8cbfbed20672db2c7f2d17ca0122f28776`
 
@@ -80,9 +80,9 @@ Understanding these four foundations tells engineers when more data helps, when 
 
 Over the next 3 to 5 years, mathematical rigor moves out of academic textbooks directly into automated production schedulers, causal audit tools, and sensor-calibrated analytics.
 
-1. **Concrete Engineering Milestones:** Millisecond single-minimum convex solvers will embed inside live power-grid, cloud-routing. Also, robot-safety loops with automatic lower-bound cost receipts. Company analytics suites will add built-in causal arrow checks, multilevel small-group pooling. Also, input sensor-blur correction.
+1. **Concrete Engineering Milestones:** Millisecond single-valley solvers will embed inside live power-grid, cloud-routing. Also, robot-safety loops with automatic lower-bound cost receipts. Company analytics suites will add built-in causal arrow checks, multilevel small-group pooling. Also, input sensor-blur correction.
 2. **Walls That Move vs. Walls That Hold:** Faster solver code shrinks compute time for provably optimal plans. Lossless coding floors (`information`), discrete jump gaps (`boundary_constraint`). Also, unmeasured observational causes (`sample_support`) remain permanent mathematical laws.
-3. **Measurable Test That Settles the Debate:** Run randomized live holdout trials comparing blur-corrected causal estimates and certified convex plans against opaque predictors. Suppose a certified schedule lowers daily fleet fuel cost from $100,000 to $97,000 with a $100 lower-bound receipt, saving $1,095,000 per year. Any competing tool must match or beat that verified live outcome.
+3. **Measurable Test That Settles the Debate:** Run randomized live holdout trials comparing blur-corrected causal estimates and certified single-valley plans against opaque predictors. Suppose a certified schedule lowers daily fleet fuel cost from $100,000 to $97,000 with a $100 lower-bound receipt, saving $1,095,000 per year. Any competing tool must match or beat that verified live outcome.
 4. **What Stalls:** Automated dashboards promising cause-and-effect discovery from raw tables without domain arrows or experiments, and compression claims promising to shrink uniform random bytes.
 
 ---
@@ -91,16 +91,16 @@ Over the next 3 to 5 years, mathematical rigor moves out of academic textbooks d
 
 1. **Who Pays:** Electric utilities, freight fleets, hospital systems, ad-spend buyers, and financial risk teams making recurring multi-million-dollar allocation decisions.
 2. **Unit Economics in Plain Numbers:** Suppose filtering on a shared-effect column distorts a $10,000,000 budget decision by 10%, wasting $1,000,000. Paying $100,000 for causal arrow auditing and randomized holdout design delivers a 10-to-1 return on a single avoided error.
-3. **Where Durable Value Sits (Build vs. Buy, Open vs. Proprietary):** Open convex solvers and statistical packages are free. Durable commercial value sits in domain-verified causal arrow libraries, automated sensor-blur accuracy check pipelines. Also, certified real-time dispatch engines. Most large companies should buy standard solver and statistical engines while building private domain arrows and holdout tests internally.
+3. **Where Durable Value Sits (Build vs. Buy, Open vs. Proprietary):** Open single-valley solvers and statistical packages are free. Durable commercial value sits in domain-verified causal arrow libraries, automated sensor-blur accuracy check workflows. Also, certified real-time dispatch engines. Most large companies should buy standard solver and statistical engines while building private domain arrows and holdout tests internally.
 4. **Concrete Product Wedges:**
-   - **Certified Dispatch Solvers:** Real-time fleet, warehouse, and grid schedulers that output both an action plan and a mathematical lower-bound cost receipt.
-   - **Causal Dataset Checkers:** Pre-modeling audit tools that require explicit cause-and-effect arrows and warn teams before filtering on shared-effect columns.
-   - **Sensor-Blur Live readings Correctors:** Industrial and clinical measurement pipelines that track input noise variance and restore true slopes automatically.
+ - **Certified Dispatch Solvers:** Real-time fleet, warehouse, and grid schedulers that output both an action plan and a mathematical lower-bound cost receipt.
+ - **Causal Dataset Checkers:** Pre-modeling audit tools that require explicit cause-and-effect arrows and warn teams before filtering on shared-effect columns.
+ - **Sensor-Blur Live readings Correctors:** Industrial and clinical measurement workflows that track input noise variance and restore true slopes automatically.
 
 ---
 
 ## 5. Evidence Boundary: Draft Claims Require Human Review and Defended Causal Arrows
 
-1. **No Human-Approved Claims Yet (`claims_allowed: false`):** All four subtopics remain in `draft_awaiting_meaning_review` status until an independent human reviewer completes Meaning Review.
+1. **No Human-Approved Claims Yet (`claims_allowed: false`):** All four subtopics remain in draft awaiting human review status until an independent human reviewer completes human review.
 2. **No Automatic Causal Discovery:** Causal arrow maps require domain knowledge or controlled experiments; statistical software cannot discover causal arrows from observational spreadsheets alone.
 3. **Pinned Anchor Repositories:** All four sections trace directly to `david-mackay-information-theory-concepts-research`, `stanford-ee364a-convex-optimization-concepts-research`, and `statistical-rethinking-2026-concepts-research`.

@@ -1,4 +1,3 @@
-import { REPO_COUNTS } from "../../lib/repoCounts";
 import rawLandscapeData from "../../data/frontier-landscape.json";
 import {
   projectLandscapeDataset,
@@ -7,8 +6,9 @@ import {
 import ClientPage from "./ClientPage";
 
 export const metadata = {
-  title: `Frontier Landscape · ${REPO_COUNTS.topics} Topics & ${REPO_COUNTS.landscapeSubtopics} Subtopics · Signal-Desk Studio`,
-  description: `Complete source-pinned map of ${REPO_COUNTS.topics} AI & systems frontier topics, ${REPO_COUNTS.landscapeSubtopics} subtopics, core research problems, solution approaches, 3-Lens triangulation, and fundamental limits.`,
+  title: "Frontier Landscape · Everyday Problems, Fixes & Physical Limits · Signal-Desk Studio",
+  description:
+    "Source-pinned map of AI and systems frontier problems, design changes, university theory vs. lab recipes vs. production reality, and the physical limits that govern them.",
 };
 
 const LANDSCAPE_DATA = projectLandscapeDataset(rawLandscapeData as LandscapeDataset);

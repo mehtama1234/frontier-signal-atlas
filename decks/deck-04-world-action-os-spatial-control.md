@@ -1,20 +1,18 @@
-# World-Action OS: Steady 3D Maps and Safe Robot Contact
+# Why Realistic Video Is Not Physics for Real Robots
 
-> Realistic video pixels are not physics. Live camera checks and soft force limits stop robot crashes.
->
-> This talk explains why robots and driving systems fail when small real-world bumps meet stiff plans. It is for robotics, self-driving, and physical control teams, with or without a control background. You will learn why soft force control and short lookahead plans stop crashes, where they stop helping, and which test would prove the idea wrong.
->
-> **Review Gate:** `review_status: draft_awaiting_meaning_review` · `claims_allowed: false`
+> A two-millimeter error jams a stiff robot arm even when its video plan looks smooth — short lookahead and gentle force caps keep contact safe.
 
 ---
-## 1. Realistic Video Predictions Fail Because Pixels Ignore Solid Contact
-*Overview · Robotics & Physical Control*
+## 1. Why Realistic Video Is Not Physics for Real Robots
 
-**Steady 3D maps, live camera checks, and soft force limits keep physical motion safe.**
+- Core wall: slow feedback turns tiny steering errors into sudden physical crashes.
+- A two-millimeter slip jams a stiff robot arm even when its video plan looks smooth.
+- Soft wrists, short planning windows, and hard force limits keep real contact safe.
+- All findings remain drafts awaiting independent human review.
 
 - Fundamental limit: late feedback paired with hard physical ceilings. A correction that arrives late cannot stop motion already under way.
-- This talk covers core robotics domains (Measured) and 25 evidence-pinned trends (Measured).
-- A laptop simulation tests soft contact control and short lookahead plans, alongside 3 pinned research papers (Measured).
+- Covers forward physics models, real-time camera checks, soft joint force limits, and short-horizon motion planning.
+- Repeatable laptop checks test soft contact control and short lookahead plans directly against published physical control findings.
 - All claims here remain draft analyses awaiting human review before external citation.
 
 > **Speaker Notes:** Introduce World-Action OS to robotics, self-driving, and physical control teams. Start with the plain question: why does a one-millimetre bump make a stiff robot arm jam, even when a video model draws smooth motion? Every claim in this talk is pinned to a verified source file and stays in draft status until human review.
@@ -62,12 +60,12 @@
 ## 5. Universities, Research Labs, and Companies Disagree on Speed vs. Safety Proofs
 *Three-Angle Field Reality*
 
-**Across field findings (Measured), formal safety proofs and fast learned planners still do not meet.**
+**Across tracked failure modes (Measured), formal safety proofs and fast learned planners still do not meet.**
 
 - Receding-Horizon Control with Learned World Models: plan a few steps ahead, act one step, then plan again. Status: in use at companies. Limit: late feedback.
 - Generative Diffusion for Multimodal Robot & Media Control: making actions through many small clean-up steps that start from noise. Status: growing fast. Limit: what the data can tell.
 - Compounding Error & Distribution Shift in Imitation Learning: a robot that copies people drifts into states it never saw. Status: held up by an unsolved problem. Limit: too few examples.
-- Compact-State Joint-Summary Predictors (JEPA) vs. Pixel-Space World Models: predicting a short summary of the scene, not every pixel. Status: growing fast. Limit: score versus real goal.
+- Compact-State Joint-Summary Predictors vs. Pixel-Space World Models: predicting a short summary of the scene, not every pixel. Status: growing fast. Limit: score versus real goal.
 
 > **Speaker Notes:** A world model is a program that predicts what happens next. Gap for receding-horizon control (`sha256:2dfd4cf2`). Exact safety maps stall past roughly five or six state measures, such as position and speed. Learned world models break the exact assumptions that guarantee a next safe plan exists. So fast planning with many measures and hard safety proofs do not yet meet. Gap for generative diffusion (`sha256:7cf681d0`). Repeated clean-up steps keep several valid choices apart, where a one-pass guess blends them. But each extra step adds delay in real time. Skipping steps and sending actions in chunks cut the delay. They also slow the reaction when the scene changes during a chunk.
 
@@ -86,15 +84,15 @@
 
 ---
 ## 7. World-Action OS Unites 4-Step Action Generators With Hard Force Limits
-*Platform Design Plan*
+*Platform System design Plan*
 
-**World-Action OS pairs 4-step straight-path action generators with soft contact control and steady 3D anchors (Planning estimate).**
+**Safe Robotics & 3D Physics pairs 4-step straight-path action generators with soft contact control and steady 3D anchors (Planning estimate).**
 
 - Live studio workspaces: `/labs` and `/atlas`.
 - Failure avoided: running slow 50-step curved generators and rigid high-force stiffness in contact-heavy assembly tasks.
 - Near-term check (Planning estimate): verify 4-step straight-path generators, soft force control, and energy-balance probes at 2 Hz with zero GPU.
 
-> **Speaker Notes:** World-Action OS is this project's plan for robots and physical simulators. Rather than chasing longer video clips, it enforces physical grounding: 3D anchor points that do not vanish when occluded, soft force limits at the wrist, and short lookaheads that shrink whenever uncertainty rises.
+> **Speaker Notes:** Safe Robotics & 3D Physics is this project's plan for robots and physical simulators. Rather than chasing longer video clips, it enforces physical grounding: 3D anchor points that do not vanish when occluded, soft force limits at the wrist, and short lookaheads that shrink whenever uncertainty rises.
 
 ---
 ## 8. Soft Control Loses Precision Under Heavy Loads and Short Plans Miss Long Detours
@@ -111,7 +109,7 @@
 
 ---
 ## 9. Disproof Test: When Rigid 50-Step Control Would Prove This Thesis Wrong
-*Test That Proves This Wrong & Stop Rules*
+*Disproof Test & Stop Rules*
 
 **If rigid high-force control with a 25-step fixed lookahead matches soft 4-step adaptive control on jittery insertions, this limit does not bind (Planning estimate).**
 
@@ -132,7 +130,7 @@
 - Likely buyers: factory automation teams, warehouse operators, self-driving fleets, surgical robot builders, and simulation vendors.
 - What becomes cheap: realistic video demos that have no grounding in solid contact physics.
 
-> **Speaker Notes:** Be explicit that this slide is a 3-to-5-year planning estimate, not a measured result. As generating smooth pixels becomes cheap and common, lasting value moves to contact-safe controllers and simulators that test thousands of rare physical failure scenes before live rollout.
+> **Speaker Notes:** Be explicit that this slide is a 3-to-5-year planning estimate, not a measured result. As generating smooth pixels becomes cheap and common, lasting value moves to contact-safe controllers and simulators that test thousands of rare physical failure scenes before deployment.
 
 ---
 ## 11. Inspect the Full Guide and Run the Contact Simulation on Your Laptop
@@ -143,10 +141,10 @@
 - Read the companion guide on why soft grips and short lookahead beat rigid planning in the real world.
 - Inspect all 25 evidence-pinned trend records and 3 pinned research papers in the repository.
 - Run the compliant-control laptop simulation locally with `python3 labs/run_all_labs.py` (no graphics card required).
-- Complete human human check on any trend record before citing its claims externally.
+- Complete human review on any trend record before citing its claims externally.
 
-> **Speaker Notes:** Close with concrete actions for the audience. First, run the laptop simulation locally to verify the numbers yourself. Second, inspect one trend record and complete its human human check. Open the floor for questions about real robot jams or simulator crashes caused by late feedback.
+> **Speaker Notes:** Close with concrete actions for the audience. First, run the laptop simulation locally to verify the numbers yourself. Second, inspect one trend record and complete its human review. Open the floor for questions about real robot jams or simulator crashes caused by late feedback.
 
 ---
 
-*Draft under human review.*
+*Draft under human review (`claims_allowed: false`).*

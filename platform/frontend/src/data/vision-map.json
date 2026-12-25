@@ -167,7 +167,7 @@
     },
     {
       "id": "fabric-os",
-      "name": "FabricOS \u2014 Roofline-Native Serving, KV Fabric & Quorum State",
+      "name": "FabricOS \u2014 Roofline-Native Serving, Shared Memory Lanes & Quorum State",
       "category": "Core Platform OS",
       "charter_docs": [
         "vision/00-PLATFORM-VISION.md",

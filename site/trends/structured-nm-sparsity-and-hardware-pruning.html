@@ -7,22 +7,23 @@
   <link rel="stylesheet" href="../style.css" />
   <link rel="stylesheet" href="../signal-desk-theme.css" />
   <script defer src="../cmd-palette.js"></script>
+  <link rel="stylesheet" href="../assets/s2s-editorial.css" />
 </head>
 <body>
   <header class="topbar">
     <a class="brand" href="../index.html">Frontier Signal Atlas</a>
-    <nav class="nav"><a href="../index.html" class="active">Topics</a><a href="../world-models.html" class="">Robots & World</a><a href="../matrix.html" class="">Theory vs. Reality</a><a href="../labs.html" class="">Local Checks</a><a href="../workbench.html" class="">Review</a><a href="../watchlist.html" class="">Watchlist</a><a href="../opportunities.html" class="">Open Questions</a><a href="../papers.html" class="">Papers</a><a href="../whitepapers.html" class="">Whitepapers</a><a href="../decks.html" class="">Decks</a><a href="../prototypes.html" class="">Prototypes</a><a href="../vision.html" class="">Vision</a><a href="../digest.html" class="">Digest</a><a href="../course-bridge.html" class="">Course Portal</a><a href="../graph.html" class="">Concept Graph</a><a href="../search.html" class="">Master Search</a><a href="../fleet.html" class="">Course Hub</a><a href="../opportunities-radar.html" class="">2027-2031 Radar</a><a href="../studio.html" class="">Studio</a><a href="../os/index.html" class="">Interactive Studio</a></nav>
+    <nav class="nav"><a href="../index.html" class="active">Themes</a><a href="../whitepapers.html" class="">Whitepapers</a><a href="../decks.html" class="">Slide Decks</a><a href="../labs.html" class="">Interactive Demos</a><a href="../world-models.html" class="">World Models</a><a href="../course-bridge.html" class="">Course Guides</a><a href="../matrix.html" class="">Compare Views</a><a href="../papers.html" class="">Papers</a></nav>
   </header>
-  <section class="hero"><div class="hero-inner"><p class="eyebrow">Efficient AI Systems, Compression &amp; Hardware Co-Design · Waiting / Movement · bottlenecked</p>
+  <section class="hero"><div class="hero-inner"><p class="eyebrow">Efficient AI Systems, Compression &amp; Hardware Co-Design · Waiting / Movement · Blocked by a hard limit</p>
 <h1>Structured 2:4 N:M Sparsity &amp; Hardware-Aligned Pruning</h1>
 <p class="lede">Why can deleting half the weights in a model fail to make it run any faster on a real chip?</p></div></section>
-  <main class="wrap"><div class="banner"><strong>Review Gate:</strong> <code>draft_awaiting_meaning_review</code> · <code>claims_allowed: false</code> · Pinned source: MIT 6.5940 — Efficient AI · <code>analysis/why-ladder/structured-nm-pruning-sparse-hardware.json</code> (<code>sha256: 49d45d0a82fb…</code>, complete_source_read) · <a href="../workbench.html">Review in Workbench →</a></div>
+  <main class="wrap"><div class="banner"><strong>Status:</strong> Draft — awaiting human review · Source: <strong>Efficient AI</strong> (full source read) · <a href="../workbench.html">Review in Review Desk →</a></div>
 
 <section class="panel">
-  <p class="eyebrow">Bespoke 2.5D Coffee &amp; Cream Architectural Plates</p>
-  <h2>System Architecture &amp; Binding Fundamental Limit</h2>
+  <p class="eyebrow">System Diagrams</p>
+  <h2>How the System Works &amp; Where It Hits a Wall</h2>
   <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(310px,1fr));gap:1rem;">
-    <div><svg viewBox="0 0 560 330" role="img" aria-label="Split Prompt Reader / Word Writer + 4-Bit Memory Highway" class="iso25d-svg" xmlns="http://www.w3.org/2000/svg" style="width:100%;height:auto;display:block;border-radius:10px;background:linear-gradient(155deg,#fffdf9 0%,#faf6f0 55%,#f2e8da 100%);border:1px solid #d5c7b4;">
+    <div><svg viewBox="0 0 560 330" role="img" aria-label="Split Prompt Reader / Word Writer + 4-Bit Memory Highway" class="iso25d-svg" xmlns="http://www.w3.org/2000/svg" style="width:100%;height:auto;display:block;border-radius:10px;background:linear-gradient(155deg,#fbf8f2 0%,#f4ede1 55%,#f2e8da 100%);border:1px solid #dccfba;">
   <defs>
     <radialGradient id="isoGlow-6d838ae5" cx="50%" cy="52%" r="54%">
       <stop offset="0%" stop-color="#6b5444" stop-opacity="0.10" />
@@ -31,9 +32,9 @@
   </defs>
   <rect x="0" y="0" width="560" height="330" fill="url(#isoGlow-6d838ae5)" />
   <rect x="16" y="12" width="218" height="21" rx="10.5" fill="#efe7dc" stroke="#6b5444" stroke-opacity="0.65" stroke-width="0.9" />
-  <text x="125.0" y="25.8" text-anchor="middle" font-size="8.8" font-weight="700" letter-spacing="0.05em" fill="#6b5444" font-family="-apple-system,BlinkMacSystemFont,Segoe UI,sans-serif">PILLAR · WAITING &amp; DATA MOVEMENT</text>
-  <text x="544" y="25.5" text-anchor="end" font-size="8.8" fill="#66584f" font-family="ui-monospace,SFMono-Regular,monospace">2.5D DIAGRAM</text>
-  <text x="18" y="51" font-size="13" font-weight="700" fill="#2c221e" font-family="Georgia,serif">Split Prompt Reader / Word Writer + 4-Bit Memory Highway</text>
+  <text x="125.0" y="25.8" text-anchor="middle" font-size="8.8" font-weight="700" letter-spacing="0.05em" fill="#6b5444" font-family="'Inter Tight',system-ui,sans-serif">PILLAR · WAITING &amp; DATA MOVEMENT</text>
+  <text x="544" y="25.5" text-anchor="end" font-size="8.8" fill="#66584f" font-family="'JetBrains Mono',monospace">2.5D DIAGRAM</text>
+  <text x="18" y="51" font-size="13" font-weight="700" fill="#2c221e" font-family="'Fraunces',Georgia,serif">Split Prompt Reader / Word Writer + 4-Bit Memory Highway</text>
   <line x1="16" y1="60" x2="544" y2="60" stroke="#e4d8c8" stroke-width="0.8" />
   <polygon points="265.7,168.0 394.3,242.2 294.3,300.0 165.7,225.8" fill="#f3eadc" stroke="#cbbba6" stroke-width="1" />
   <line x1="280.0" y1="176.2" x2="180.0" y2="234.0" stroke="rgba(44,34,30,0.10)" stroke-width="0.75" />
@@ -89,13 +90,13 @@
   <line x1="264.3" y1="183.7" x2="318.6" y2="215.0" stroke="#8a5a00" stroke-width="2.3" stroke-linecap="round" /><circle cx="318.6" cy="215.0" r="3.4" fill="#8a5a00" />
   <line x1="245.7" y1="194.4" x2="300.0" y2="225.8" stroke="#8a5a00" stroke-width="2.3" stroke-linecap="round" /><circle cx="300.0" cy="225.8" r="3.4" fill="#8a5a00" />
   <line x1="227.1" y1="205.1" x2="288.6" y2="232.3" stroke="#5a4537" stroke-width="2.3" stroke-linecap="round" /><circle cx="288.6" cy="232.3" r="3.4" fill="#5a4537" />
-  <text x="128" y="102" text-anchor="middle" font-size="11" font-weight="700" fill="#4d3a2d" font-family="-apple-system,BlinkMacSystemFont,Segoe UI,sans-serif">Prompt Reader Deck</text><text x="128" y="115" text-anchor="middle" font-size="9.5" fill="#66584f" font-family="-apple-system,BlinkMacSystemFont,Segoe UI,sans-serif">Reads full question once</text>
-  <text x="284" y="84" text-anchor="middle" font-size="11" font-weight="700" fill="#6b5444" font-family="-apple-system,BlinkMacSystemFont,Segoe UI,sans-serif">4-Bit Memory Highway</text><text x="284" y="97" text-anchor="middle" font-size="9.5" fill="#66584f" font-family="-apple-system,BlinkMacSystemFont,Segoe UI,sans-serif">4x fewer bytes moved</text>
-  <text x="436" y="104" text-anchor="middle" font-size="11" font-weight="700" fill="#5a4537" font-family="-apple-system,BlinkMacSystemFont,Segoe UI,sans-serif">Batched Word Writers</text><text x="436" y="117" text-anchor="middle" font-size="9.5" fill="#66584f" font-family="-apple-system,BlinkMacSystemFont,Segoe UI,sans-serif">Groups users together</text>
-  <line x1="16" y1="300" x2="544" y2="300" stroke="#d5c7b4" stroke-width="0.9" />
-  <text x="18" y="317" font-size="10" fill="#4f433b" font-family="-apple-system,BlinkMacSystemFont,Segoe UI,sans-serif">Compact 4-bit numbers and shared prompt memory cut bytes moved per word.</text>
+  <text x="128" y="102" text-anchor="middle" font-size="11" font-weight="700" fill="#4d3a2d" font-family="'Inter Tight',system-ui,sans-serif">Prompt Reader Deck</text><text x="128" y="115" text-anchor="middle" font-size="9.5" fill="#66584f" font-family="'Inter Tight',system-ui,sans-serif">Reads full question once</text>
+  <text x="284" y="84" text-anchor="middle" font-size="11" font-weight="700" fill="#6b5444" font-family="'Inter Tight',system-ui,sans-serif">4-Bit Memory Highway</text><text x="284" y="97" text-anchor="middle" font-size="9.5" fill="#66584f" font-family="'Inter Tight',system-ui,sans-serif">4x fewer bytes moved</text>
+  <text x="436" y="104" text-anchor="middle" font-size="11" font-weight="700" fill="#5a4537" font-family="'Inter Tight',system-ui,sans-serif">Batched Word Writers</text><text x="436" y="117" text-anchor="middle" font-size="9.5" fill="#66584f" font-family="'Inter Tight',system-ui,sans-serif">Groups users together</text>
+  <line x1="16" y1="300" x2="544" y2="300" stroke="#dccfba" stroke-width="0.9" />
+  <text x="18" y="317" font-size="10" fill="#4f433b" font-family="'Inter Tight',system-ui,sans-serif">Compact 4-bit numbers and shared prompt memory cut bytes moved per word.</text>
 </svg></div>
-    <div><svg viewBox="0 0 560 330" role="img" aria-label="Waiting &amp; Movement Wall — Memory Bandwidth Dominates Math" class="iso25d-svg" xmlns="http://www.w3.org/2000/svg" style="width:100%;height:auto;display:block;border-radius:10px;background:linear-gradient(155deg,#fffdf9 0%,#faf6f0 55%,#f2e8da 100%);border:1px solid #d5c7b4;">
+    <div><svg viewBox="0 0 560 330" role="img" aria-label="Waiting &amp; Movement Wall — Memory Bandwidth Dominates Math" class="iso25d-svg" xmlns="http://www.w3.org/2000/svg" style="width:100%;height:auto;display:block;border-radius:10px;background:linear-gradient(155deg,#fbf8f2 0%,#f4ede1 55%,#f2e8da 100%);border:1px solid #dccfba;">
   <defs>
     <radialGradient id="isoGlow-bc1dbc29" cx="50%" cy="52%" r="54%">
       <stop offset="0%" stop-color="#6b5444" stop-opacity="0.10" />
@@ -104,9 +105,9 @@
   </defs>
   <rect x="0" y="0" width="560" height="330" fill="url(#isoGlow-bc1dbc29)" />
   <rect x="16" y="12" width="140" height="21" rx="10.5" fill="#efe7dc" stroke="#6b5444" stroke-opacity="0.65" stroke-width="0.9" />
-  <text x="86.0" y="25.8" text-anchor="middle" font-size="8.8" font-weight="700" letter-spacing="0.05em" fill="#6b5444" font-family="-apple-system,BlinkMacSystemFont,Segoe UI,sans-serif">FUNDAMENTAL LIMIT 2</text>
-  <text x="544" y="25.5" text-anchor="end" font-size="8.8" fill="#66584f" font-family="ui-monospace,SFMono-Regular,monospace">2.5D DIAGRAM</text>
-  <text x="18" y="51" font-size="13" font-weight="700" fill="#2c221e" font-family="Georgia,serif">Waiting &amp; Movement Wall — Memory Bandwidth Dominates Math</text>
+  <text x="86.0" y="25.8" text-anchor="middle" font-size="8.8" font-weight="700" letter-spacing="0.05em" fill="#6b5444" font-family="'Inter Tight',system-ui,sans-serif">FUNDAMENTAL LIMIT 2</text>
+  <text x="544" y="25.5" text-anchor="end" font-size="8.8" fill="#66584f" font-family="'JetBrains Mono',monospace">2.5D DIAGRAM</text>
+  <text x="18" y="51" font-size="13" font-weight="700" fill="#2c221e" font-family="'Fraunces',Georgia,serif">Waiting &amp; Movement Wall — Memory Wire speed Dominates Math</text>
   <line x1="16" y1="60" x2="544" y2="60" stroke="#e4d8c8" stroke-width="0.8" />
   <polygon points="265.3,164.0 397.8,240.5 294.7,300.0 162.2,223.5" fill="#f3eadc" stroke="#cbbba6" stroke-width="1" />
   <line x1="280.0" y1="172.5" x2="176.9" y2="232.0" stroke="rgba(44,34,30,0.10)" stroke-width="0.75" />
@@ -147,76 +148,76 @@
   <polygon points="271.2,266.0 287.4,275.4 287.4,253.3 271.2,243.9" fill="#69574a" stroke="rgba(44,34,30,0.45)" stroke-width="0.9" />
   <polygon points="303.6,266.0 287.4,275.4 287.4,253.3 303.6,243.9" fill="#261b15" stroke="rgba(44,34,30,0.45)" stroke-width="0.9" />
   <polygon points="287.4,234.5 303.6,243.9 287.4,253.3 271.2,243.9" fill="#8c725e" stroke="rgba(44,34,30,0.45)" stroke-width="0.9" />
-  <text x="138" y="102" text-anchor="middle" font-size="11" font-weight="700" fill="#5a4537" font-family="-apple-system,BlinkMacSystemFont,Segoe UI,sans-serif">Off-Chip Memory Tower</text><text x="138" y="115" text-anchor="middle" font-size="9.5" fill="#66584f" font-family="-apple-system,BlinkMacSystemFont,Segoe UI,sans-serif">Gigabytes of weights + KV</text>
-  <text x="284" y="150" text-anchor="middle" font-size="11" font-weight="700" fill="#8a5a00" font-family="-apple-system,BlinkMacSystemFont,Segoe UI,sans-serif">Narrow Byte Bridge</text><text x="284" y="163" text-anchor="middle" font-size="9.5" fill="#66584f" font-family="-apple-system,BlinkMacSystemFont,Segoe UI,sans-serif">Bandwidth wall = bottleneck</text>
-  <text x="430" y="126" text-anchor="middle" font-size="11" font-weight="700" fill="#4d3a2d" font-family="-apple-system,BlinkMacSystemFont,Segoe UI,sans-serif">Waiting Math Cores</text><text x="430" y="139" text-anchor="middle" font-size="9.5" fill="#66584f" font-family="-apple-system,BlinkMacSystemFont,Segoe UI,sans-serif">Idle until bytes arrive</text>
-  <line x1="16" y1="300" x2="544" y2="300" stroke="#d5c7b4" stroke-width="0.9" />
-  <text x="18" y="317" font-size="10" fill="#4f433b" font-family="-apple-system,BlinkMacSystemFont,Segoe UI,sans-serif">Moving weights and cache across memory lanes costs far more time than arithmetic.</text>
+  <text x="138" y="102" text-anchor="middle" font-size="11" font-weight="700" fill="#5a4537" font-family="'Inter Tight',system-ui,sans-serif">Off-Chip Memory Tower</text><text x="138" y="115" text-anchor="middle" font-size="9.5" fill="#66584f" font-family="'Inter Tight',system-ui,sans-serif">Gigabytes of weights + SAVED PROMPT MEMORY</text>
+  <text x="284" y="150" text-anchor="middle" font-size="11" font-weight="700" fill="#8a5a00" font-family="'Inter Tight',system-ui,sans-serif">Narrow Byte Bridge</text><text x="284" y="163" text-anchor="middle" font-size="9.5" fill="#66584f" font-family="'Inter Tight',system-ui,sans-serif">Wire speed wall = slowest step</text>
+  <text x="430" y="126" text-anchor="middle" font-size="11" font-weight="700" fill="#4d3a2d" font-family="'Inter Tight',system-ui,sans-serif">Waiting Math Cores</text><text x="430" y="139" text-anchor="middle" font-size="9.5" fill="#66584f" font-family="'Inter Tight',system-ui,sans-serif">Idle until bytes arrive</text>
+  <line x1="16" y1="300" x2="544" y2="300" stroke="#dccfba" stroke-width="0.9" />
+  <text x="18" y="317" font-size="10" fill="#4f433b" font-family="'Inter Tight',system-ui,sans-serif">Moving weights and cache across memory lanes costs far more time than arithmetic.</text>
 </svg></div>
   </div>
 </section>
 
 <section class="panel">
-  <p class="eyebrow">Three-Lens Triangulation</p>
-  <h2>Academia · Industrial Lab · Industry Reality</h2>
+  <p class="eyebrow">Compare Three Views</p>
+  <h2>University Research · Research Labs · Real-World Companies</h2>
   <div class="lens-grid">
-    <div class="lens"><h3>Academia Signal</h3><p>MIT 6.5940 Lectures 3 and 4 show that fine-grained unstructured pruning achieves high zero ratios yet requires bulky CSC/CSR index pointers and irregular memory fetches that cancel speedups on dense SIMD hardware.</p></div>
-    <div class="lens"><h3>Industrial Lab Signal</h3><p>Labs pair hardware-aligned 2:4 N:M sparsity (two non-zeros per four values, 2-bit masks) with one-shot LLM pruning and structured width/depth pruning (Minitron) to enable NVIDIA sparse matrix cores.</p></div>
-    <div class="lens"><h3>Industry Deployment Signal</h3><p>In production LLM serving, weight pruning remains bottlenecked behind 4-bit/8-bit low-bit number packing (AWQ, FP8, NVFP4) because 2:4 pruning often requires costly recovery follow-up training to match quantized quality.</p></div>
+    <div class="lens"><h3>University Research</h3><p>MIT 6.5940 Lectures 3 and 4 show that fine-grained unstructured pruning achieves high zero ratios yet requires bulky CSC/CSR index pointers and irregular memory fetches that cancel speedups on dense SIMD hardware.</p></div>
+    <div class="lens"><h3>Research Labs</h3><p>Labs pair hardware-aligned 2:4 N:M sparsity (two non-zeros per four values, 2-bit masks) with one-shot LLM pruning and structured width/depth pruning (Minitron) to enable NVIDIA sparse matrix cores.</p></div>
+    <div class="lens"><h3>Real-World Companies</h3><p>In production LLM serving, weight pruning remains bottlenecked behind 4-bit/8-bit low-bit number packing (AWQ, FP8, NVFP4) because 2:4 pruning often requires costly recovery follow-up training to match low-bit packed quality.</p></div>
   </div>
-  <p><strong>Gap diagnosis:</strong> Deleting parameters only yields wall-clock speedups when zero patterns align with hardware memory coalescing and MMA lanes; otherwise low-bit dense low-bit number packing delivers cleaner speed-quality trade-offs.</p>
+  <p><strong>Where it breaks in real use:</strong> Deleting stored numbers only yields wall-clock speedups when zero patterns align with hardware memory coalescing and MMA lanes; otherwise low-bit dense low-bit number packing delivers cleaner speed-quality trade-offs.</p>
 </section>
 
 <section class="panel lab-box" id="lab-quant-compression" data-lab="lab-quant-compression">
   <p class="eyebrow">Interactive Browser Experiment</p>
-  <h3>Quantization Bit-Width vs. HBM Speedup & Outlier Error</h3>
-  <p>Dial weight/activation precision bits b and outlier-channel ratio o. Watch HBM bandwidth speedup jump at 4-bit while unmitigated outlier channels spike perplexity unless isolated in block scaling.</p>
+  <h3>Quantization Bit-Width vs. HIGH-SPEED STACKED MEMORY Speedup & Outlier Error</h3>
+  <p>Dial weight/activation precision bits b and outlier-channel ratio o. Watch HIGH-SPEED STACKED MEMORY wire speed speedup jump at 4-bit while unmitigated outlier channels spike perplexity unless isolated in block scaling.</p>
   <div class="lab-controls"></div>
   <div class="lab-stage"></div>
   <p class="lab-readout"></p>
 </section>
 
 <section class="panel">
-  <p class="eyebrow">5-Rung Why-Ladder</p>
-  <h2>Down to the Fundamental Limit (Waiting / Movement)</h2>
+  <p class="eyebrow">Root-Cause Breakdown</p>
+  <h2>Five Steps Down to the Root Limit (Waiting / Movement)</h2>
   <ol>
     <li><strong>What changed:</strong> Replacing arbitrary fine-grained zeroing with hardware-aligned 2:4 N:M block sparsity or coarse channel/layer pruning paired with sparse MMA instructions.</li>
     <li><strong>Why it helps:</strong> A fixed 2-in-4 pattern packs non-zeros with tiny 2-bit index masks and streams contiguous rows into sparse matrix cores without pointer chasing.</li>
-    <li><strong>Why that matters (waiting_or_movement):</strong> Irregularly scattered zeros break coalesced memory reads and SIMD lockstep execution, so 50% unstructured pruning often runs slower than a dense multiply.</li>
+    <li><strong>Why that matters (Waiting / Movement):</strong> Irregularly scattered zeros break coalesced memory reads and SIMD lockstep execution, so 50% unstructured pruning often runs slower than a dense multiply.</li>
     <li><strong>Simple picture:</strong> Picture leaving half the seats empty at random on ten buses versus canceling five full buses: random empty seats still force drivers to haul all ten heavy buses down the highway.</li>
-    <li><strong>Disproof / plateau test:</strong> If a standard GPU runs a 50% randomly pruned matrix faster than a 2:4 structured matrix of equal size without custom sparse hardware, then irregular indexing is not the bottleneck.</li>
+    <li><strong>What would prove this wrong:</strong> If a standard GPU runs a 50% randomly pruned matrix faster than a 2:4 structured matrix of equal size without custom sparse hardware, then irregular indexing is not the slowest step.</li>
   </ol>
 </section>
 
 <section class="panel">
-  <p class="eyebrow">MML 3-Layer Plain-Language Brief</p>
-  <h2>Layer 1 — Everyday Words First</h2>
+  <p class="eyebrow">Plain-English Explanation</p>
+  <h2>The Core Answer in Everyday Words</h2>
   <div class="chips"><span class="chip">zero</span><span class="chip">pattern</span><span class="chip">skip</span><span class="chip">map</span><span class="chip">row</span><span class="chip">fast</span></div>
   <p><strong>Plain answer:</strong> Deleting weights at random scatters zeros across every row. To skip those zeros, the chip must read a bulky map of where each live number hides, breaking fast row reads. Using a neat repeating pattern lets hardware skip zeros cleanly and stay fast.</p>
   <p><strong>What flips the answer:</strong> If you build custom sparse hardware that decodes compressed columns directly, or reach extreme sparsity above 90%, unstructured skipping can pay off.</p>
-  <h3>Layer 2 — Familiar Analogy &amp; Transfer</h3>
+  <h3>Familiar Analogy &amp; Practice Puzzle</h3>
   <p><strong>Familiar situation:</strong> Whiting out random words across a textbook versus tearing out whole unused chapters: random blank spots barely shorten the time spent flipping pages.</p>
-  <p><strong>What the analogy does not preserve:</strong> Human readers ignore blank words easily, whereas GPU SIMD lanes execute in lockstep and stall an entire lane group if even one thread still has a non-zero weight.</p>
-  <p><strong>Transfer puzzle:</strong> A speech team prunes 60% of individual weights in an edge model with no accuracy drop, yet phone latency gets 8% slower. What pruning change fixes wall-clock speed?</p>
+  <p><strong>Where the analogy stops working:</strong> Human readers ignore blank words easily, whereas GPU SIMD lanes execute in lockstep and stall an entire lane group if even one thread still has a non-zero weight.</p>
+  <p><strong>Try it in a new setting:</strong> A speech team prunes 60% of individual weights in an edge model with no accuracy drop, yet phone wait time gets 8% slower. What pruning change fixes wall-clock speed?</p>
   <ul>
-    <li><strong>Strong:</strong> Explains that irregular 60% sparsity adds index lookup overhead and breaks SIMD coalescing; recommends structured channel/filter pruning or hardware-supported 2:4 N:M sparsity (or combining with 4-bit low-bit number packing).</li>
-    <li><strong>Partial:</strong> Notes that unstructured pruning is hardware-unfriendly without naming structured channels, N:M patterns, or index/coalescing overhead.</li>
-    <li><strong>Misconception:</strong> Suggests pruning even more random weights to 75% assuming speedup will appear automatically once fewer multiplies remain.</li>
+    <li><strong>Strong answer:</strong> Explains that irregular 60% sparsity adds index lookup overhead and breaks SIMD coalescing; recommends structured channel/filter pruning or hardware-supported 2:4 N:M sparsity (or combining with 4-bit low-bit number packing).</li>
+    <li><strong>Partial answer:</strong> Notes that unstructured pruning is hardware-unfriendly without naming structured channels, N:M patterns, or index/coalescing overhead.</li>
+    <li><strong>Common trap:</strong> Suggests pruning even more random weights to 75% assuming speedup will appear automatically once fewer multiplies remain.</li>
   </ul>
-  <h3>Layer 3 — Precise Terms, Course Anchors &amp; Scope Limits</h3>
-  <div class="table-wrap"><table><thead><tr><th>Term</th><th>Plain Anchor</th><th>Technical Role</th></tr></thead><tbody><tr><td><code>2:4 N:M Structured Sparsity</code></td><td>A repeating pattern keeping at most two live numbers in every group of four</td><td>Matches NVIDIA sparse matrix core MMA instructions with only 2-bit index metadata.</td></tr><tr><td><code>Structured Channel / Width Pruning</code></td><td>Removing whole rows or columns so the remaining table stays dense</td><td>Delivers immediate latency gains on commodity CPUs and GPUs without sparse chip programs.</td></tr><tr><td><code>CSC/CSR Index Overhead</code></td><td>The bulky pointer map needed to find scattered live weights</td><td>Adds storage and indirect memory fetches that erase 50% unstructured pruning speedups.</td></tr></tbody></table></div>
-  <h4>Course Anchors</h4>
-  <ul><li><a href="https://github.com/mehtama1234/mit-65940-efficient-ai-concepts-research/blob/HEAD/analysis/why-ladder/structured-nm-pruning-sparse-hardware.json" target="_blank" rel="noopener">MIT 6.5940 — Efficient AI · <code>analysis/why-ladder/structured-nm-pruning-sparse-hardware.json</code></a> — Pins MIT 6.5940 Lectures 3 and 4 on pruning granularities, AMC/NetAdapt, EIE, and 2:4 sparse MMA.</li></ul>
-  <p><strong>Scope limits:</strong> Anchored to MIT 6.5940 Fall 2026 Lectures 3-4 and local sparsity model; production adoption trails low-bit number packing due to recovery follow-up training cost.</p>
+  <h3>Key Terms, Course Foundations &amp; Limits</h3>
+  <div class="table-wrap"><table><thead><tr><th>Term</th><th>Plain-English Meaning</th><th>Role in This Topic</th></tr></thead><tbody><tr><td><strong>2:4 N:M Structured Sparsity</strong></td><td>A repeating pattern keeping at most two live numbers in every group of four</td><td>Matches NVIDIA sparse matrix core MMA instructions with only 2-bit index metadata.</td></tr><tr><td><strong>Structured Channel / Width Pruning</strong></td><td>Removing whole rows or columns so the remaining table stays dense</td><td>Delivers immediate wait time gains on commodity CPUs and GPUs without sparse chip programs.</td></tr><tr><td><strong>CSC/CSR Index Overhead</strong></td><td>The bulky pointer map needed to find scattered live weights</td><td>Adds storage and indirect memory fetches that erase 50% unstructured pruning speedups.</td></tr></tbody></table></div>
+  <h4>Related Course Guides</h4>
+  <ul><li><a href="https://github.com/mehtama1234/mit-65940-efficient-ai-concepts-research/blob/HEAD/analysis/why-ladder/structured-nm-pruning-sparse-hardware.json" target="_blank" rel="noopener"><strong>Efficient AI</strong></a> — Pins MIT 6.5940 Lectures 3 and 4 on pruning granularities, AMC/NetAdapt, EIE, and 2:4 sparse MMA.</li></ul>
+  <p><strong>Where this evidence stops:</strong> Anchored to MIT 6.5940 Fall 2026 Lectures 3-4 and local sparsity model; production adoption trails low-bit number packing due to recovery follow-up training cost.</p>
 </section>
 
 <section class="panel">
-  <p class="eyebrow">Signal Timeline</p>
-  <h3>Pinned Evidence Signals</h3>
-  <ul><li><code>2026-11-30</code> · <strong>baseline</strong> (course_anchor) — Baseline anchor from MIT 6.5940 Fall 2026 Lectures 3-4 (pruning granularities, AMC/NetAdapt, EIE, 2:4 sparse MMA).</li></ul>
-  <p><a href="../watchlist.html">Open full Watchlist &amp; Source Checks →</a></p>
+  <p class="eyebrow">Evidence Timeline</p>
+  <h3>Source-Checked Evidence Notes</h3>
+  <ul><li><code>2026-11-30</code> · <strong>Baseline</strong> (Course Anchor) — Baseline anchor from MIT 6.5940 Fall 2026 Lectures 3-4 (pruning granularities, AMC/NetAdapt, EIE, 2:4 sparse MMA).</li></ul>
+  <p><a href="../watchlist.html">Open all Open Risks &amp; Evidence Notes →</a></p>
 </section></main>
-  <footer>Frontier Signal Atlas · Research drafts awaiting human review.</footer>
+  <footer><div>Frontier Signal Atlas · Draft — awaiting human review.</div><div style="margin-top:8px;font-size:12px;opacity:.85"><a href="../workbench.html">Review Desk</a> · <a href="../watchlist.html">Open Risks</a> · <a href="../opportunities.html">Stress Tests</a> · <a href="../prototypes.html">Live Demos</a> · <a href="../vision.html">Vision</a> · <a href="../digest.html">Summary</a> · <a href="../graph.html">Topic Map</a> · <a href="../search.html">Search</a> · <a href="../fleet.html">Course Library</a> · <a href="../opportunities-radar.html">2027–2031 Outlook</a> · <a href="../studio.html">Practice Studio</a> · <a href="../os/index.html">Workspace</a></div></footer>
   <script src="../labs.js"></script>
 </body>
 </html>

@@ -298,7 +298,7 @@ export function buildFabricLineageDetail(params: {
         label: `Batch ${handoff.batchSize}, seq ${handoff.seqLen}, output ${handoff.outputTokens}, TTFT ≤ ${handoff.ttftSlaMs} ms, TPOT ≤ ${handoff.tpotSlaMs} ms`,
       },
       {
-        stage: "Roofline & Speculative Model",
+        stage: "Hardware Speed Ceiling & Speculative Model",
         label: `Precision ${target.precision.toUpperCase()}, KV ${target.kv_compression.toUpperCase()}, ${target.disaggregate ? "DistServe disaggregated" : "Colocated"}, draft ${target.draft_model}`,
       },
       {
@@ -384,9 +384,9 @@ export function formatSpeculativeComparison(
   spAlt: SpecSim | undefined
 ): string {
   if (!sp || !spAlt) {
-    return "Deterministic v3-calibrated speculative decoding simulator";
+    return "Repeatable v3-calibrated speculative word-by-word writing simulator";
   }
-  return `${draftModel}→7B: ${sp.total_speedup.toFixed(2)}× (${sp.speculative_total_ms.toFixed(1)} ms) vs ${spAlt.draft_model}→7B: ${spAlt.total_speedup.toFixed(2)}× (${spAlt.speculative_total_ms.toFixed(1)} ms) · baseline 7B: ${sp.baseline_total_ms.toFixed(1)} ms · deterministic v3-calibrated`;
+  return `${draftModel}→7B: ${sp.total_speedup.toFixed(2)}× (${sp.speculative_total_ms.toFixed(1)} ms) vs ${spAlt.draft_model}→7B: ${spAlt.total_speedup.toFixed(2)}× (${spAlt.speculative_total_ms.toFixed(1)} ms) · baseline 7B: ${sp.baseline_total_ms.toFixed(1)} ms · repeatable v3-calibrated`;
 }
 
 export function formatParetoSelectionSummary(candidate: PlanCandidate): string {

@@ -79,12 +79,12 @@ Each challenge bottoms out in a hard limit: misleading score proxies, missing un
 **Concrete Product Wedges:**
 1. **Independent Physics Certification Service:** A neutral test suite that grades vendor world models on unseen object-size conservation, command lag, and off-camera room memory.
 2. **Exact Crash-Score Safety Wrapper:** A reversible-layer plausibility checker that flags 0.01% impossible states and halts unsafe robot plans before execution.
-3. **Force-Paired Video Adaptation Kit:** A data-recording and transfer pipeline that pairs open video bases with local wrist-force and joint-torque logs for factory tasks.
+3. **Force-Paired Video Adaptation Kit:** A data-recording and transfer workflow that pairs open video bases with local wrist-force and joint-torque logs for factory tasks.
 
 ---
 
 ## 5. Scope Boundary: Draft Physics Probes Remain Early and Passive Video Cannot Replace Touch-Force Logs
 
-1. **No Human-Approved Claims Yet (`claims_allowed: false`):** Tracked areas remain in `draft_awaiting_meaning_review` status until an independent human reviewer completes review.
+1. **No Human-Approved Claims Yet (`claims_allowed: false`):** All sections remain in draft awaiting human review status until an independent human reviewer completes review.
 2. **No Universal Deployment Cost Curve:** Total compute savings depend on whether passive video training transfers to contact-rich tasks without heavy real-world tuning.
-3. **Pinned Course Anchors:** Tracked areas above are anchored to `frontier-signal-atlas` and `upenn-cis6280-world-models-concepts-research`.
+3. **Pinned Course Anchors:** All sections above are anchored to `frontier-signal-atlas` and `upenn-cis6280-world-models-concepts-research`.

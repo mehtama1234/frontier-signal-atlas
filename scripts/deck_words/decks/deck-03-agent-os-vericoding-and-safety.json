@@ -1,20 +1,20 @@
 {
   "slug": "deck-03-agent-os-vericoding-and-safety",
-  "title": "AgentOS: Checked Code Changes and Safe Tool Use",
-  "subtitle": "Hard permission locks, automatic tests and honest rules for groups of AI agents.",
+  "title": "Why Faster Code Writing Slows Shipping Without Hard Test Gates",
+  "subtitle": "Hard permission locks and automatic checks stop quiet bugs before release.",
   "opening": "This talk explains why AI programs that write code fast still leave teams waiting to ship safely. It is for software, agent platform and security teams, with or without a background in formal methods. You will learn which automatic checks and permission limits catch bad changes, where they stop, and which test would prove the idea wrong.",
   "slides": {
     "1": {
       "kicker": "Deep Dive",
-      "title": "AgentOS: Checked Code Changes and Safe Tool Use",
-      "subtitle": "Hard permission locks, automatic tests and honest rules for groups of AI agents.",
+      "title": "Why Faster Code Writing Slows Shipping Without Hard Test Gates",
+      "subtitle": "Hard permission locks and automatic checks stop quiet bugs before release.",
       "bullets": [
-        "Fundamental limit: hard boundaries. Some rules and permissions must never be crossed, so a machine must enforce them.",
-        "This talk covers 2 topics (Measured) and 10 trends with pinned evidence (Measured).",
-        "A laptop lab, `lab03_vericoding_authority_gates`, tests the main idea. The talk also draws on 8 pinned papers (Measured).",
-        "Every claim here is still a draft awaiting human review: draft analysis awaiting human review, awaiting human sign-off."
+        "Core wall: hard safety and permission rules cannot be enforced by polite prompts.",
+        "Flooding human reviewers with neat-looking diffs hides quiet production bugs.",
+        "External test rooms and strict tool vaults block unsafe edits before they run.",
+        "All findings remain drafts awaiting independent human review."
       ],
-      "speaker_notes": "Introduce AgentOS to software engineering, agent platform and security teams. AgentOS is this project's platform plan for AI coding agents. A coding agent is an AI program that writes and changes code, and runs tools, on its own. Start with the plain question: why does faster code writing not mean faster safe releases? Pinned evidence means each claim names its source file and a fingerprint code that shows the file has not changed."
+      "speaker_notes": "Introduce Checked Code & Safe Tools to software engineering, agent platform and security teams. Checked Code & Safe Tools is this project's platform plan for AI coding agents. A coding agent is an AI program that writes and changes code, and runs tools, on its own. Start with the plain question: why does faster code writing not mean faster safe releases? Pinned evidence means each claim names its source file and a fingerprint code that shows the file has not changed."
     },
     "2": {
       "kicker": "Failure mode",
@@ -77,13 +77,13 @@
     "7": {
       "kicker": "Architecture",
       "title": "Sandboxed Pipelines Guard Live Agents",
-      "subtitle": "AgentOS runs coding and operations agents inside tool locks with the fewest permissions needed. It adds authority maps, sealed replay spaces that cannot be changed, and formal rule checks.",
+      "subtitle": "Checked Code & Safe Tools runs coding and operations agents inside tool locks with the fewest permissions needed. It adds authority maps, sealed replay spaces that cannot be changed, and formal rule checks.",
       "bullets": [
         "Live workspaces: `/agents`, `/operations`, `/`.",
         "Failure it avoids: relying on prompts that ask the model to refuse risky actions. A fixed tool lock blocks the same actions every time.",
-        "Next 2-week target (Planning estimate): enforce tool locks, authority maps and exact word-piece-in-word-piece-out tracking checked step logs in long-running AgentOS jobs."
+        "Next 2-week target (Planning estimate): enforce tool locks, authority maps and exact word-piece-in-word-piece-out tracking checked step logs in long-running Checked Code & Safe Tools jobs."
       ],
-      "speaker_notes": "AgentOS is this project's platform plan for coding agents. A tool lock with the fewest permissions lets an agent use only the actions its task needs. A sealed replay space records each run so that it can be replayed and checked later. A formal rule check proves that a stated rule still holds after a change. The plan changes review from reading raw changes line by line to checking that stated rules still hold."
+      "speaker_notes": "Checked Code & Safe Tools is this project's platform plan for coding agents. A tool lock with the fewest permissions lets an agent use only the actions its task needs. A sealed replay space records each run so that it can be replayed and checked later. A formal rule check proves that a stated rule still holds after a change. The plan changes review from reading raw changes line by line to checking that stated rules still hold."
     },
     "8": {
       "kicker": "Where it stops",

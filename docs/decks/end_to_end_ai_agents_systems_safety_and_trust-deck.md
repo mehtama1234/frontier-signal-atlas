@@ -14,7 +14,7 @@ review_status: draft_awaiting_meaning_review
 - Why repeated-run reliability matters far more than one lucky pass on a test.
 - How teams balance model weights, outer control scripts, and human review.
 
-<!-- Speaker Notes: Welcome to Topic 11 on start to finish AI agents. Today we look at what happens when an AI program stops just writing text and starts running tools, clicking screens, and editing live files. Every slide starts from zero background and pins its claims to real repository hashes. -->
+<!-- Speaker Notes: Welcome to this session on end-to-end AI agents. Today we look at what happens when an AI program stops just writing text and starts running tools, clicking screens, and editing live files. Every slide starts from zero background and pins its claims to real repository hashes. -->
 
 ---
 
@@ -35,7 +35,7 @@ review_status: draft_awaiting_meaning_review
 - **Problem:** Suppose 7 practice runs finish in 10 seconds while 1 slow run takes 100 seconds. Waiting stalls chips for 90 seconds, and text round-trips change word-piece IDs.
 - **What Changes:** Systems send exact word-piece IDs (`TITO`), merge shared conversation starts, and run practice workers in parallel with weight updates.
 - **Why It Works:** Exact IDs stop rounding bugs, merged starts cut 12-turn work by 5.63x, and parallel queues keep training chips busy during slow runs.
-- **Hard Limit (`waiting_or_movement`):** Pinned CMU 11-reproducible local checks shows sync waits drop chip use to 29.0% versus 92.4% with parallel overlap.
+- **Hard Limit (`waiting_or_movement`):** Pinned CMU 11-768 lab shows sync waits drop chip use to 29.0% versus 92.4% with parallel overlap.
 - **Disproof Test:** If synchronous text-logged runs match parallel exact-ID speed and stability under uneven run lengths, parallel transport adds no gain.
 - **Evidence Pin:** `cmu-11768-ai-agents-concepts-research` | `inflecting` | `sha256:17ab3e88da55209d7689daf90acc90a0898c8795bd04e95702fab60ab01a63f9`
 
@@ -96,12 +96,12 @@ review_status: draft_awaiting_meaning_review
 - **What Changes:** Safety moves outside the model into isolated OS boxes holding 0 host keys, strict key proxies, and live tool-call monitors.
 - **Why It Works:** Hostile web text cannot rewrite external OS locks, and a box with 0 local keys cannot leak secrets it never holds.
 - **Hard Limit (`boundary_constraint`):** Irreversible file deletion or key leaks require hard physical blocks, not polite text requests.
-- **Disproof Test:** If text-only safety rules achieved 0% violation across hostile page inputs and long chats, OS locked test rooms would be pure overhead.
+- **Disproof Test:** If text-only safety rules achieved 0% violation across hostile page inputs and long chats, OS sandboxes would be pure overhead.
 - **Evidence Pin:** `cmu-11768-ai-agents-concepts-research` | `bottlenecked` | `sha256:404cf6812d85f2218235b0417fd2dbacf2a8231220e876e7d68386164834baca`
 
 *Visual Cue: 2.5D Isometric Cutaway — Agent Process Inside Sealed OS Box (0 Host Keys) → Key Proxy → Live Tool Monitor.*
 
-<!-- Speaker Notes: A model reads your orders and untrusted web text in the exact same input stream. That is why safety cannot live in text alone. Hard OS locked test rooms and key proxies block damage even when the model is tricked. -->
+<!-- Speaker Notes: A model reads your orders and untrusted web text in the exact same input stream. That is why safety cannot live in text alone. Hard OS sandboxes and key proxies block damage even when the model is tricked. -->
 
 ---
 
@@ -116,7 +116,7 @@ review_status: draft_awaiting_meaning_review
 
 *Visual Cue: 2.5D Isometric Cutaway — Plan Check Gate → 40-Line Scoped Diff + Test Proof → 2-Minute Human Sign-Off.*
 
-<!-- Speaker Notes: Writing code is now cheap, yet checking code still consumes human attention. Dumping one thousand unchecked lines shifts the slowest step onto the reviewer instead of finishing the job. -->
+<!-- Speaker Notes: Writing code is now cheap, yet checking code still consumes human attention. Dumping one thousand unchecked lines shifts the bottleneck onto the reviewer instead of finishing the job. -->
 
 ---
 
@@ -182,35 +182,35 @@ review_status: draft_awaiting_meaning_review
 
 # Over Three to Five Years, Zero-Key Boxes and Five-for-Five Gates Become Production Baselines
 
-- **Engineering Milestones:** Parallel exact-ID training (`92.4%` chip use), zero-key OS locked test rooms, single-writer locks, and every-time `pass^k` gates will become standard baselines.
+- **Engineering Milestones:** Parallel exact-ID training (`92.4%` chip use), zero-key OS sandboxes, single-writer locks, and every-time `pass^k` gates will become standard baselines.
 - **Limits That Move Next:** Parallel queues and trace-guided prompt edits ease `waiting_or_movement` and `sample_support` limits, pushing the main ceiling onto `boundary_constraint` security and human review time (`information`).
-- **Measurable Debate Test:** Require live company agents to pass `pass^5` above 90% under hostile web-page inputs with 0 unauthorized tool calls; passing this settles deployment readiness.
-- **What Stalls:** Text-only safety rules fail under hostile inputs, uncoordinated parallel file writers keep colliding, and lucky `pass@5` demos stall in company procurement.
+- **Measurable Debate Test:** Require live enterprise agents to pass `pass^5` above 90% under hostile web-page inputs with 0 unauthorized tool calls; passing this settles deployment readiness.
+- **What Stalls:** Text-only safety rules fail under hostile inputs, uncoordinated parallel file writers keep colliding, and lucky `pass@5` demos stall in enterprise procurement.
 
-*Visual Cue: 2.5D Isometric Cutaway — Zero-Key OS Locked test room + Single-Writer Lock + `pass^5` Gate → Company Production Floor.*
+*Visual Cue: 2.5D Isometric Cutaway — Zero-Key OS Sandbox + Single-Writer Lock + `pass^5` Gate → Enterprise Production Floor.*
 
-<!-- Speaker Notes: Over the next three to five years, company buyers stop paying for ninety-seven percent once-in-five demos and require ninety-percent every-time consistency inside zero-key OS locked test rooms. As agent training gets faster, human review time and hard runtime permission boundaries become the decisive engineering limits. -->
+<!-- Speaker Notes: Over the next three to five years, enterprise buyers stop paying for ninety-seven percent once-in-five demos and require ninety-percent every-time consistency inside zero-key OS sandboxes. As agent training gets faster, human review time and hard runtime permission boundaries become the decisive engineering limits. -->
 
 ---
 
 # Durable Agent Margins Sit in Zero-Key Runtimes and Proof-Backed Review, Not Chat Wrappers
 
-- **Who Pays:** Company IT, security teams, finance ops, and customer-operations leaders pay for audited agent runtimes that finish multi-step jobs without leaking secrets or stalling humans.
+- **Who Pays:** Enterprise IT, security teams, finance ops, and customer-operations leaders pay for audited agent runtimes that finish multi-step jobs without leaking secrets or stalling humans.
 - **Plain Unit Economics:** Suppose 1,000 support tickets per month take 30 minutes each at $60 per hour ($30,000/month). Verified 2-minute sign-off saves $28,000/month against $5,000/month in runtime costs.
-- **Where Durable Value Sits:** Base chat models and simple prompt wrappers turn into cheap look-alikes; durable advantage sits in zero-key locked test room runtimes, key proxies, 4-tuple `pass^k` test suites, and trace-guided tuning loops.
-- **Concrete Product Wedges:** Most companies should buy sealed agent locked test rooms, key proxies, and 3-tier check stacks while building proprietary domain workflows and approval policies in-house.
+- **Where Durable Value Sits:** Base chat models and simple prompt wrappers commoditize; durable advantage sits in zero-key sandbox runtimes, key proxies, 4-tuple `pass^k` test suites, and trace-guided tuning loops.
+- **Concrete Product Wedges:** Most companies should buy sealed agent sandboxes, key proxies, and 3-tier check stacks while building proprietary domain workflows and approval policies in-house.
 
 *Visual Cue: 2.5D Isometric Cutaway — $30k/mo Manual Queue → $5k/mo Sealed Agent Runtime + 2-Min Review → $23k/mo Net Gain.*
 
-<!-- Speaker Notes: Buyers will not pay high margins for thin wrappers around public models. Durable commercial value sits in the hard runtime infrastructure: disposable zero-key locked test rooms, credential proxies, calibrated three-tier check stacks, and proof-backed human review screens that cut forty-five-minute checks down to two minutes. -->
+<!-- Speaker Notes: Buyers will not pay high margins for thin wrappers around public models. Durable commercial value sits in the hard runtime infrastructure: disposable zero-key sandboxes, credential proxies, calibrated three-tier check stacks, and proof-backed human review screens that cut forty-five-minute checks down to two minutes. -->
 
 ---
 
 # All Ten Agent Briefs Remain Unapproved Drafts Pinned to Repository Hashes Without Live Audits
 
-- **No Human-Approved Production Claims Yet (`claims_allowed: false`):** Tracked areas remain in `draft_awaiting_meaning_review` until independent human sign-off.
-- **No Unverified Live Deployment Guarantees:** Locked test room, verifier, and reliability numbers reflect pinned research briefs, not a live customer audit.
+- **No Human-Approved Production Claims Yet (`claims_allowed: false`):** All sections remain in draft awaiting human review until independent human sign-off.
+- **No Unverified Live Deployment Guarantees:** Sandbox, verifier, and reliability numbers reflect pinned research briefs, not a live customer audit.
 - **Pinned Anchor Repositories:** `cmu-11768-ai-agents-concepts-research`, `agent-os-platform`, and `frontier-signal-atlas`.
-- **Full Exact source record:** Every subtopic maps directly to `platform/frontend/src/data/frontier-landscape.json` and its recorded SHA-256 hash.
+- **Full Source Record:** Every subtopic maps directly to `platform/frontend/src/data/frontier-landscape.json` and its recorded verified source fingerprint.
 
 <!-- Speaker Notes: We close by stating the exact boundary of this deck. All ten subtopics are pinned to real repository hashes and stay at claims_allowed: false until a human reviewer verifies them. Thank you. -->

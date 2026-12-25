@@ -71,12 +71,12 @@ export default function VisionaryClientPage() {
           Cross-Course Platform Visionary · AbPortfolio &amp; AbKillSwitch
         </div>
         <h1 style={{ margin: "0 0 8px", fontSize: "1.75rem", fontWeight: 600, color: "#f8fafc" }}>
-          Unified Product North-Star Portfolio
+          Unified Core Product Goals Portfolio
         </h1>
         <p style={{ margin: 0, color: "#e0e7ff", maxWidth: "76ch", fontSize: "0.92rem", lineHeight: 1.5 }}>
-          Every Product North Star below is derived directly from SHA-256 pinned course findings, colliding pairs of the
+          Every Product Goal below is derived directly from course findings backed by a verified source fingerprint, colliding pairs of the
           6 fundamental limits, and reproducible laptop lab proofs—strictly gated at{" "}
-          <code>draft_awaiting_meaning_review</code> until human sign-off.
+          <strong>Draft — awaiting human review</strong> until human sign-off.
         </p>
       </div>
 
@@ -95,7 +95,7 @@ export default function VisionaryClientPage() {
             cursor: "pointer",
           }}
         >
-          All Platforms ({visionaryCourses.reduce((a, c) => a + c.products.length, 0)} Products)
+          All Domains
         </button>
         {visionaryCourses.map((c) => {
           const active = platformFilter === c.repo;
@@ -115,7 +115,7 @@ export default function VisionaryClientPage() {
                 cursor: "pointer",
               }}
             >
-              {c.repo} ({c.products.length})
+              {c.repo}
             </button>
           );
         })}
@@ -143,9 +143,6 @@ export default function VisionaryClientPage() {
             }}
           >
             <div style={{ display: "flex", flexWrap: "wrap", gap: "6px", alignItems: "center" }}>
-              <span style={{ fontSize: "0.73rem", padding: "2px 8px", borderRadius: "999px", background: "#312e81", color: "#c7d2fe", fontWeight: 700 }}>
-                {p.code}
-              </span>
               <span style={{ fontSize: "0.73rem", padding: "2px 8px", borderRadius: "999px", background: "#1e293b", color: "#94a3b8", fontFamily: "monospace" }}>
                 {p.repo}
               </span>
@@ -165,7 +162,7 @@ export default function VisionaryClientPage() {
               </a>
               {p.hasStudio && (
                 <a href={`${p.pagesUrl}studio.html`} target="_blank" rel="noopener noreferrer" style={{ color: "#5eead4", textDecoration: "none", fontWeight: 600 }}>
-                  Open 5-Tab Studio ↗
+                  Open Interactive Studio ↗
                 </a>
               )}
             </div>
@@ -188,9 +185,9 @@ export default function VisionaryClientPage() {
       >
         <ShieldAlert size={18} color="#fbbf24" />
         <span>
-          <strong>Meaning Review Contract:</strong> Every Product North Star stays at{" "}
-          <code>draft_awaiting_meaning_review</code> (<code>claims_allowed: false</code>) until verified by{" "}
-          <code>vision/verify_claims_gate.py</code> and human Meaning Review.
+          <strong>Human Review Contract:</strong> Every Product Goal stays at{" "}
+          <strong>Draft — awaiting human review</strong> (Draft only, awaiting human sign-off) until verified by{" "}
+          <code>vision/verify_claims_gate.py</code> and Human Review.
         </span>
       </div>
     </div>

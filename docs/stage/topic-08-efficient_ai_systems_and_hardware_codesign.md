@@ -14,7 +14,7 @@ review_status: draft_awaiting_meaning_review
 - How hardware-aware compilers and edge patch search fit models onto tight chips.
 - Where split prompt-and-reply pools and 4-word drafting lower live serving bills.
 
-<!-- Speaker Notes: Welcome to Topic 8 on AI systems and hardware co-design. Across ten pinned subtopics, we examine why real chips stall on wire transfers, 256 KB working-memory walls, network wait times, and misleading speed averages. Every draft stays at claims_allowed: false until human review. -->
+<!-- Speaker Notes: Welcome to this session on AI systems and hardware co-design. Across these core mechanisms, we examine why real chips stall on wire transfers, 256 KB working-memory walls, network wait times, and misleading speed averages. Every draft stays at claims_allowed: false until human review. -->
 
 ---
 
@@ -33,11 +33,11 @@ review_status: draft_awaiting_meaning_review
 # 1. Rescaling Spiky Inputs Before Four-Digit Rounding Cuts Wire Traffic 4x Without Erasing Small Numbers
 
 - **Problem:** Shrinking 16 binary digits (65,536 values) to 4 digits (16 values) cuts wire data 4x. Yet 1 spike of 50.0 makes steps 3.1 wide and rounds 99 small numbers (0.01 to 0.50) to 0.
-- **What Changes:** Divide spiky inputs by 10 and multiply stored weights by 10 (`SmoothQuant`), protect active weights (`AWQ`), or put spikes in a tiny 16-digit side table (`SVDQuant`).
+- **What Changes:** Divide spiky inputs by 10 and multiply stored weights by 10 (`Scale-balancing rounding`), protect active weights (`AWQ`), or put spikes in a tiny 16-digit side table (`SVDQuant`).
 - **Why It Works:** Basic arithmetic keeps the product exact: `(x / 10) * (w * 10) = x * w`. Shrinking 50.0 to 5.0 keeps all 16 allowed values tight so the 99 small numbers survive.
 - **Hard Limit (`information`):** Four binary digits hold only 16 values (0 through 15); unsmoothed spikes erase the quiet 99% of numbers permanently.
 - **Disproof Test:** Run plain uniform 4-digit rounding on a 7B+ language model; if answer quality matches `AWQ` or `SmoothQuant`, spikes were not the cause.
-- **Source Pin:** `mit-65940-efficient-ai-concepts-research` · `analysis/why-ladder/llm-outlier-quantization-awq-smoothquant.json` · SHA-256 `54ab899867daa4673a4a55d603876b3a1aaf0f71c9b4fc7123e04f42f8c02813`
+- **Source Pin:** `mit-65940-efficient-ai-concepts-research` · `analysis/why-ladder/llm-outlier-quantization-awq-smoothquant.json` · verified source fingerprint `54ab899867daa4673a4a55d603876b3a1aaf0f71c9b4fc7123e04f42f8c02813`
 
 *Visual Cue: 2.5D Isometric Cutaway — 50.0 Spike Divided by 10 Before 16-Value Rounding Gate.*
 
@@ -52,7 +52,7 @@ review_status: draft_awaiting_meaning_review
 - **Why It Works:** Small blocks remove 85% empty slots, and trimming 24 streaming heads from 10,000 words to 516 cuts wire reads 19x on those heads.
 - **Hard Limit (`waiting_or_movement`):** Every new word written must haul live saved history across main memory wires, strictly capping concurrent users and word speed.
 - **Disproof Test:** Limit streaming heads to 4 opening words plus 512 recent words while keeping 8 full-scan heads; if buried-fact recall drops, head roles are not separable.
-- **Source Pin:** `mit-65940-efficient-ai-concepts-research` · `analysis/why-ladder/long-context-sparse-attention-lserve.json` · SHA-256 `c05ddee7d5215fc0e036bd130733b2af802a7db4b401920101a4e3d575692507`
+- **Source Pin:** `mit-65940-efficient-ai-concepts-research` · `analysis/why-ladder/long-context-sparse-attention-lserve.json` · verified source fingerprint `c05ddee7d5215fc0e036bd130733b2af802a7db4b401920101a4e3d575692507`
 
 *Visual Cue: 2.5D Isometric Cutaway — 85% Empty Reserved Block vs. Packed 4 MB Blocks and Split Reading Heads.*
 
@@ -67,9 +67,9 @@ review_status: draft_awaiting_meaning_review
 - **Why It Works:** Processing small patches cuts peak working memory 4x to 8x (below 200 KB), and ahead-of-time code removes runtime overhead and duplicate buffers.
 - **Hard Limit (`boundary_constraint`):** Edge chips have fixed 256 KB working memory with zero backup swap; touching byte 256,001 crashes the chip immediately.
 - **Disproof Test:** Run a 224x224 vision model layer by layer inside 256 KB working memory without patching or ahead-of-time code; if it runs, peak memory was not binding.
-- **Source Pin:** `mit-65940-efficient-ai-concepts-research` · `analysis/why-ladder/mcunet-sram-peak-activation-budgeting.json` · SHA-256 `81f1a2dac23065fab05dcc68126ec5224470c007e1de0f3f88a24526d2668438`
+- **Source Pin:** `mit-65940-efficient-ai-concepts-research` · `analysis/why-ladder/mcunet-sram-peak-activation-budgeting.json` · verified source fingerprint `81f1a2dac23065fab05dcc68126ec5224470c007e1de0f3f88a24526d2668438`
 
-*Visual Cue: 2.5D Isometric Cutaway — 784 KB Layer Crashing 256 KB Wall vs. Sub-200 KB Patch Pipeline.*
+*Visual Cue: 2.5D Isometric Cutaway — 784 KB Layer Crashing 256 KB Wall vs. Sub-200 KB Patch Workflow.*
 
 <!-- Speaker Notes: Small edge chips have 256 KB of working memory and zero backup swap. One 224 by 224 layer across 16 channels needs 802,816 bytes and crashes at byte 256,001. Patching early layers cuts peak memory 4x to 8x so the program fits cleanly. -->
 
@@ -78,11 +78,11 @@ review_status: draft_awaiting_meaning_review
 # 4. Keeping Temporary Math Inside Fast Local Chip Memory Cuts Wire Waits Fourfold
 
 - **Problem:** If 4 math steps take 1 nanosecond each but each writes back to main memory for 50 nanoseconds, wires burn 200 nanoseconds for 4 nanoseconds of math.
-- **What Changes:** Fuse consecutive steps into small blocks inside fast local chip memory (`FlashAttention`, `Triton`) and replay 100 captured chip steps together (`CUDA Graphs`).
+- **What Changes:** Fuse consecutive steps into small blocks inside fast local chip memory (`Tiled fast-memory attention`, `Triton`) and replay 100 captured chip steps together (`CUDA Graphs`).
 - **Why It Works:** Keeping temporary blocks in fast local memory cuts 4 main-wire trips down to 1 (4x less wait), and static replay removes 100 repeated CPU start pauses.
 - **Hard Limit (`waiting_or_movement`):** Main memory wire speed grows far slower than chip math speed, leaving fast math units idle during off-chip round-trips.
 - **Disproof Test:** Fuse steps into local chip blocks and capture static replay graphs; if main-memory bytes moved and idle gaps stay unchanged, wire traffic was not the wall.
-- **Source Pin:** `mit-65940-efficient-ai-concepts-research` · `analysis/why-ladder/gpu-profiling-cuda-graphs-flashattention.json` · SHA-256 `28a9d58729716b9ef2b83f468eb4503e80d6c6e9bd337261e437c3cb89a90055`
+- **Source Pin:** `mit-65940-efficient-ai-concepts-research` · `analysis/why-ladder/gpu-profiling-cuda-graphs-flashattention.json` · verified source fingerprint `28a9d58729716b9ef2b83f468eb4503e80d6c6e9bd337261e437c3cb89a90055`
 
 *Visual Cue: 2.5D Isometric Cutaway — 4 Off-Chip Wire Trips (200 ns) vs. 1 Local Fused Tile (50 ns).*
 
@@ -97,7 +97,7 @@ review_status: draft_awaiting_meaning_review
 - **Why It Works:** A fixed 2-in-4 rule packs the 2 nonzero numbers with tiny 2-bit position tags and streams clean rows at up to 2x hardware speed.
 - **Hard Limit (`waiting_or_movement`):** Scattered zeros break clean contiguous memory reads and force parallel chip lanes to waste cycles chasing random address lists.
 - **Disproof Test:** Time a 50% randomly zeroed table against a 2:4 structured table on a standard GPU; if random zeros win, irregular indexing was not the wall.
-- **Source Pin:** `mit-65940-efficient-ai-concepts-research` · `analysis/why-ladder/structured-nm-pruning-sparse-hardware.json` · SHA-256 `49d45d0a82fbba59ccc95a753ab84b67dfb50394a26232d471d4859cc143dd73`
+- **Source Pin:** `mit-65940-efficient-ai-concepts-research` · `analysis/why-ladder/structured-nm-pruning-sparse-hardware.json` · verified source fingerprint `49d45d0a82fbba59ccc95a753ab84b67dfb50394a26232d471d4859cc143dd73`
 
 *Visual Cue: 2.5D Isometric Cutaway — Scattered Random Zeros Stalling Lanes vs. Packed 2-in-4 Contiguous Blocks.*
 
@@ -112,7 +112,7 @@ review_status: draft_awaiting_meaning_review
 - **Why It Works:** Running 2 of 64 specialists uses 2 billion numbers instead of 64 billion (32x less math), while overlapped shipping hides cross-chip travel behind local math.
 - **Hard Limit (`waiting_or_movement`):** Chips must still store all 64 billion numbers in memory and ship words across cables whenever a chosen specialist sits on another chip.
 - **Disproof Test:** Double routed specialists across machines; if cross-chip shipping time stays near 0 and memory size stays flat, movement is not binding.
-- **Source Pin:** `mit-65940-efficient-ai-concepts-research` · `analysis/why-ladder/distributed-parallelism-dp-tp-pp-zero.json` · SHA-256 `551788f7f4ea695893415ace1acdaeeb48d0bcc601661f5f84787a9b40f7b72b`
+- **Source Pin:** `mit-65940-efficient-ai-concepts-research` · `analysis/why-ladder/distributed-parallelism-dp-tp-pp-zero.json` · verified source fingerprint `551788f7f4ea695893415ace1acdaeeb48d0bcc601661f5f84787a9b40f7b72b`
 
 *Visual Cue: 2.5D Isometric Cutaway — Word Router Picking 2 of 64 Specialists Across Linked Chips.*
 
@@ -127,7 +127,7 @@ review_status: draft_awaiting_meaning_review
 - **Why It Works:** Matching splits to link speed avoids 18x cable stalls, and fine block scaling keeps small training updates accurate at 2x to 4x fewer binary digits.
 - **Hard Limit (`feedback_or_delay`):** Sync waits across slow cables and biased rounding waste cluster hours and force millions of extra training steps.
 - **Disproof Test:** Run unscaled global 4-digit training or split tight layers across 50 GB/s Ethernet. If final error and clock time match block-scaled fast-link runs, delay is not binding.
-- **Source Pin:** `mit-65940-efficient-ai-concepts-research` · `analysis/why-ladder/distributed-parallelism-dp-tp-pp-zero.json` · SHA-256 `551788f7f4ea695893415ace1acdaeeb48d0bcc601661f5f84787a9b40f7b72b`
+- **Source Pin:** `mit-65940-efficient-ai-concepts-research` · `analysis/why-ladder/distributed-parallelism-dp-tp-pp-zero.json` · verified source fingerprint `551788f7f4ea695893415ace1acdaeeb48d0bcc601661f5f84787a9b40f7b72b`
 
 *Visual Cue: 2.5D Isometric Cutaway — 900 GB/s Local Mesh + 16-Number Scaled Blocks Avoiding 50 GB/s Stalls.*
 
@@ -142,7 +142,7 @@ review_status: draft_awaiting_meaning_review
 - **Why It Works:** Separate chip pools stop 2-second freezes, while checking 4 drafted words together uses idle low-load math to write up to 4 words per memory trip.
 - **Hard Limit (`incentive_or_proxy_gap`):** Average cluster speed hides first-word wait and mid-sentence freezes that decide true user experience.
 - **Disproof Test:** Turn on 4-word drafting at high load (32+ concurrent users) or split a tiny 1-chip server; if steady user smoothness drops, wrong guesses or transfer time dominate.
-- **Source Pin:** `mit-65940-efficient-ai-concepts-research` · `analysis/why-ladder/paged-kv-cache-and-serving-memory.json` · SHA-256 `ef9bf9292b18dfcaa7c2556d28ce5e8fdee4f23bf9043a0cc72a82ad3767f267`
+- **Source Pin:** `mit-65940-efficient-ai-concepts-research` · `analysis/why-ladder/paged-kv-cache-and-serving-memory.json` · verified source fingerprint `ef9bf9292b18dfcaa7c2556d28ce5e8fdee4f23bf9043a0cc72a82ad3767f267`
 
 *Visual Cue: 2.5D Isometric Cutaway — Separate Prompt-Reading Pool and Reply-Writing Pool Checking 4 Drafted Words at Once.*
 
@@ -157,7 +157,7 @@ review_status: draft_awaiting_meaning_review
 - **Why It Works:** Moving from 8x to 32x compression gives 16x fewer squares and `16 * 16 = 256x` fewer pairwise comparisons. 64x cuts comparisons 4,096x. Meanwhile, a 16-digit side table keeps sharp edges.
 - **Hard Limit (`information`):** Heavy 32x–64x spatial shrinking drops redundant background pixels cleanly, yet can blur tiny 8-pixel text or thin wires across frames.
 - **Disproof Test:** Compare 32x–64x shrinking and local-window checks against dense 8x baselines on small text; if tiny letters blur, too much spatial detail was discarded.
-- **Source Pin:** `mit-65940-efficient-ai-concepts-research` · `analysis/why-ladder/efficient-vit-and-diffusion-acceleration.json` · SHA-256 `03ea66e1f07a414d1ed47c3f632b97b2412ccb3f274b2a445346139ac7e69160`
+- **Source Pin:** `mit-65940-efficient-ai-concepts-research` · `analysis/why-ladder/efficient-vit-and-diffusion-acceleration.json` · verified source fingerprint `03ea66e1f07a414d1ed47c3f632b97b2412ccb3f274b2a445346139ac7e69160`
 
 *Visual Cue: 2.5D Isometric Cutaway — 32x Compressed Grid (256x Fewer Comparisons) + Local Window + 16-Digit Side Table.*
 
@@ -172,7 +172,7 @@ review_status: draft_awaiting_meaning_review
 - **Why It Works:** Balancing the whole 2D update table moves steep and flat directions at equal strength (near 1.0), cutting total training steps roughly in half.
 - **Hard Limit (`boundary_constraint`):** Coupled 2D tables create steep-vs-flat walls that single-number scaling cannot equalize without balancing the whole table together.
 - **Disproof Test:** Run `AdamW` and `Muon` on a 2D table problem with a 1,000x steep-to-flat spread; if `Muon` fails to equalize flat-direction progress, this mechanism fails.
-- **Source Pin:** `d2l-dive-into-deep-learning-concepts-research` · `mml/modern-optimization-from-sgd-to-muon.json` · SHA-256 `25b22b3d2073dcf503900b5d097ac3cfbd7af451758757415a83117314a880d1`
+- **Source Pin:** `d2l-dive-into-deep-learning-concepts-research` · `mml/modern-optimization-from-sgd-to-muon.json` · verified source fingerprint `25b22b3d2073dcf503900b5d097ac3cfbd7af451758757415a83117314a880d1`
 
 *Visual Cue: 2.5D Isometric Cutaway — 1,000x Steep-vs-Flat 2D Table Balanced to Equal Step Strength.*
 
@@ -208,11 +208,11 @@ review_status: draft_awaiting_meaning_review
 
 # Scope Boundary: Draft Hardware Ratios Hold Only Inside Strict Load, Memory, and Detail Regimes
 
-- **No Human-Approved Production Claims (`claims_allowed: false`):** Tracked areas remain in `draft_awaiting_meaning_review` pending independent human verification.
+- **No Human-Approved Production Claims (`claims_allowed: false`):** All sections remain in draft awaiting human review pending independent human verification.
 - **No Attached Live Cluster Runs:** Speedup ratios, the 256 KB working-memory wall, and step savings come from pinned course analyses and cited papers, not live runs here.
 - **No Universal Win Across All Loads:** Four-word drafting slows down at high load (`32+` users), and `Muon` requires careful multi-machine sharding.
 - **Pinned Anchor Repositories:**
-  - `mit-65940-efficient-ai-concepts-research` (9 pinned Why-Ladder briefs)
-  - `d2l-dive-into-deep-learning-concepts-research` (`mml/modern-optimization-from-sgd-to-muon.json`)
+ - `mit-65940-efficient-ai-concepts-research` (9 pinned Why-Ladder briefs)
+ - `d2l-dive-into-deep-learning-concepts-research` (`mml/modern-optimization-from-sgd-to-muon.json`)
 
 <!-- Speaker Notes: Every tuning has a strict operating regime. Drafting loses at 32 or more users, random pruning loses on standard GPUs, and heavy 64x compression blurs tiny text. All ten subtopics remain gated at claims_allowed: false until human sign-off. Thank you. -->

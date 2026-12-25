@@ -298,10 +298,12 @@ def build_handout(docket: dict, labs_data: dict) -> str:
 
 
 def main() -> int:
-    docket = json.loads((ROOT / "data" / "startup-patent-docket.json").read_text(encoding="utf-8"))
-    labs = json.loads((ROOT / "data" / "vertical-sota-labs.json").read_text(encoding="utf-8"))
-    (SITE / "startup-patent-explorer.html").write_text(build_explorer(docket, labs), encoding="utf-8")
-    (SITE / "startup-landscape-handout.html").write_text(build_handout(docket, labs), encoding="utf-8")
+    from plain_text_rewriter import rewrite_html_visible, rewrite_json_strings
+
+    docket = rewrite_json_strings(json.loads((ROOT / "data" / "startup-patent-docket.json").read_text(encoding="utf-8")))
+    labs = rewrite_json_strings(json.loads((ROOT / "data" / "vertical-sota-labs.json").read_text(encoding="utf-8")))
+    (SITE / "startup-patent-explorer.html").write_text(rewrite_html_visible(build_explorer(docket, labs)), encoding="utf-8")
+    (SITE / "startup-landscape-handout.html").write_text(rewrite_html_visible(build_handout(docket, labs)), encoding="utf-8")
     print("Built site/startup-patent-explorer.html and site/startup-landscape-handout.html")
     return 0
 

@@ -14,7 +14,7 @@ review_status: draft_awaiting_meaning_review
 - Why repeated-run reliability matters far more than one lucky pass on a test.
 - How teams balance model weights, outer control scripts, and human review.
 
-<!-- Speaker Notes: Welcome to Topic 11 on start to finish AI agents. Today we look at what happens when an AI program stops just writing text and starts running tools, clicking screens, and editing live files. Every slide starts from zero background and pins its claims to real repository hashes. -->
+<!-- Speaker Notes: Welcome to this session on start to finish AI agents. Today we look at what happens when an AI program stops just writing text and starts running tools, clicking screens, and editing live files. Every slide starts from zero background and pins its claims to real repository hashes. -->
 
 ---
 
@@ -208,9 +208,9 @@ review_status: draft_awaiting_meaning_review
 
 # All Ten Agent Briefs Remain Unapproved Drafts Pinned to Repository Hashes Without Live Audits
 
-- **No Human-Approved Production Claims Yet (`claims_allowed: false`):** Tracked areas remain in `draft_awaiting_meaning_review` until independent human sign-off.
+- **No Human-Approved Production Claims Yet (`claims_allowed: false`):** All sections remain in draft awaiting human review until independent human sign-off.
 - **No Unverified Live Deployment Guarantees:** Locked test room, verifier, and reliability numbers reflect pinned research briefs, not a live customer audit.
 - **Pinned Anchor Repositories:** `cmu-11768-ai-agents-concepts-research`, `agent-os-platform`, and `frontier-signal-atlas`.
-- **Full Exact source record:** Every subtopic maps directly to `platform/frontend/src/data/frontier-landscape.json` and its recorded SHA-256 hash.
+- **Full Source Record:** Every subtopic maps directly to `platform/frontend/src/data/frontier-landscape.json` and its recorded verified source fingerprint.
 
 <!-- Speaker Notes: We close by stating the exact boundary of this deck. All ten subtopics are pinned to real repository hashes and stay at claims_allowed: false until a human reviewer verifies them. Thank you. -->

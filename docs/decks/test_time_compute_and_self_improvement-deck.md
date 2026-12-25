@@ -14,7 +14,7 @@ review_status: draft_awaiting_meaning_review
 - Where repeated tries hit budget walls, missing answers, or score gaming.
 - Commercial wedges in automated test suites and adaptive try-budget routing.
 
-<!-- Speaker Notes: Welcome to Topic 1: Test-Time Compute, Search, and Self-Improvement. Today we use concrete arithmetic to trace what happens when an AI program spends extra computer time checking its own work. Every slide preserves real SHA-256 evidence pins and explicit falsification tests. -->
+<!-- Speaker Notes: Welcome to Test-Time Compute, Search, and Self-Improvement. Today we use concrete arithmetic to trace what happens when an AI program spends extra computer time checking its own work. Every slide preserves real verified source fingerprint evidence pins and explicit falsification tests. -->
 
 ---
 
@@ -64,7 +64,7 @@ review_status: draft_awaiting_meaning_review
 # Weak Selectors Promote Polished Wrong Answers Even When the Right Answer Sits Inside Ten Tries
 
 - **Problem:** If a right answer sits inside `10` candidate tries, why does the system still return a wrong one?
-- **What Changes:** Pipelines separate candidate creation from selection by adding a scoring program to pick the winner.
+- **What Changes:** Workflows separate candidate creation from selection by adding a scoring program to pick the winner.
 - **Why It Works:** Suppose a loose scorer adds `+1` point per extra paragraph; a 5-paragraph wrong answer scores `5`, beating a 1-paragraph right answer scoring `1`.
 - **Hard Limit:** `incentive_or_proxy_gap` — Any gap between a loose score and real correctness gets magnified when picking the top score.
 - **Disproof Test:** Replacing a loose grader with a strict audited rule causes top-ranked picks to drop sharply in real validity.
@@ -83,7 +83,7 @@ review_status: draft_awaiting_meaning_review
 - **Why It Works:** A `7`-billion-number program trained `10x` longer costs `10x` less math per live word than a `70`-billion-number program, leaving budget for `9` extra checking tries.
 - **Hard Limit:** `boundary_constraint` — Every deployment has one fixed total compute budget, so oversized stored numbers starve checking tries.
 - **Disproof Test:** When total live words stay tiny and tries stay at `1`, classic `20`-words-per-stored-number sizing stays cheaper.
-- **Evidence Pin:** `berkeley-ee290-scalable-ai-concepts-research :: raw-material/frontier-sources/03-beyond-chinchilla-t2-scaling.md` · SHA-256 `146c76d0fdd8d5ba59b78404a4b694dbefce643dcd7b00e227ad09036bf334fa` · Maturity: `inflecting`
+- **Evidence Pin:** `berkeley-ee290-large-scale-ai-concepts-research :: raw-material/frontier-sources/03-beyond-chinchilla-t2-scaling.md` · SHA-256 `146c76d0fdd8d5ba59b78404a4b694dbefce643dcd7b00e227ad09036bf334fa` · Maturity: `inflecting`
 
 *Visual Cue: 2.5D Isometric Cutaway — Fixed Lifecycle Compute Slab Split Between Compact Overtrained Weights and Multi-Sample Serving Lanes.*
 
@@ -94,7 +94,7 @@ review_status: draft_awaiting_meaning_review
 # Multi-Hour GPU Delays Trap Research Agents in Five Minor Reruns Before Testing a New Design
 
 - **Problem:** Why do AI research agents pass complex GPU setup tasks yet stall when inventing a new design?
-- **What Changes:** Mini-Frontier-Lab tests agents on `14`-hour `8`-GPU tasks and a `54`-hour, `1.5e21`-op pipeline from scratch.
+- **What Changes:** Mini-Frontier-Lab tests agents on `14`-hour `8`-GPU tasks and a `54`-hour, `1.5e21`-op workflow from scratch.
 - **Why It Works:** If each test takes `2` hours inside a `14`-hour cap (`7` runs total), spending `5` runs tweaking step sizes leaves only `2` tries for a new idea.
 - **Hard Limit:** `feedback_or_delay` — Multi-hour run delays block trial-and-error, forcing agents to diagnose causes from sparse logs.
 - **Disproof Test:** Cutting the rerun-to-pivot ratio from `5x` toward `1x` under the same budget still fails to lift structural task scores.
@@ -123,7 +123,7 @@ review_status: draft_awaiting_meaning_review
 - **Who Pays:** Software teams automating code merges, chip verification groups, financial compliance teams, and large companies cutting high-cost human review.
 - **Plain Unit Economics:** Suppose a `7`-billion-number program costs `$0.001` per try versus `$0.010` for a `70`-billion-number program. Running `8` checked tries costs `$0.008`, beating `1` large pass (`$0.010`) while catching mistakes early.
 - **Build vs. Buy:** Base text writers turn into cheap look-alikes rapidly; durable value sits in strict domain test test setups and anti-gaming audit sets.
-- **Open vs. Proprietary Moats:** Open stored numbers and basic voting scripts spread fast; proprietary moats hold in private edge-case test suites and verified failure logs.
+- **Open vs. Proprietary Lasting Advantages:** Open stored numbers and basic voting scripts spread fast; proprietary lasting advantages hold in private edge-case test suites and verified failure logs.
 - **Concrete Product Wedges:** Automated test-suite generators, multi-try routing budgets (stopping early once a try passes), and hidden-test checker auditors.
 
 <!-- Speaker Notes: Buyers do not pay for extra computer time by itself. They pay for fewer shipped bugs per dollar, which makes strict domain test test setups and adaptive try budgets the real commercial wedges. -->
@@ -132,9 +132,9 @@ review_status: draft_awaiting_meaning_review
 
 # What These Checking Limits Do Not Guarantee — And Why Human Sign-Off Gates Every Claim
 
-- **No Human-Approved Production Claims (`claims_allowed: false`):** All five subtopics stay in `draft_awaiting_meaning_review` until human sign-off.
+- **No Human-Approved Production Claims (`claims_allowed: false`):** All five subtopics stay in draft awaiting human review until human sign-off.
 - **No Universal Self-Improvement Guarantee:** Gains shown here break whenever automated checkers lack strict rules or feedback arrives too slowly.
 - **No Unverified Benchmark Extrapolations:** All figures stay bound to inspected files in `frontier-landscape.json`.
-- **Pinned Anchor Repositories:** `rl-first-principles`, `stanford-cs329a-self-improving-ai-agents-concepts-research`, `berkeley-ee290-scalable-ai-concepts-research`, and `frontier-signal-atlas`.
+- **Pinned Anchor Repositories:** `rl-first-principles`, `stanford-cs329a-self-improving-ai-agents-concepts-research`, `berkeley-ee290-large-scale-ai-concepts-research`, and `frontier-signal-atlas`.
 
 <!-- Speaker Notes: We end by marking the boundary clearly. These slides explain the causal limits of test-time compute and self-improvement, while every claim remains gated at claims_allowed: false pending independent human review. Thank you. -->

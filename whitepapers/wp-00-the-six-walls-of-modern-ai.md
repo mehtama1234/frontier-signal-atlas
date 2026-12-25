@@ -25,19 +25,19 @@ Every hard failure in modern AI hits one of six physical or logical limits. Some
 1. **Each group measures a different slice of reality.** University researchers prove where a method fails in principle; research labs tune headline benchmarks with massive compute; production teams pay the bill when wait time, edge cases, and security bugs hit live users.
 2. **Single benchmarks hide what breaks at scale.** A model can top a public leaderboard while blowing past memory budgets, leaking secrets through tool descriptions, or failing whenever an input shifts slightly.
 3. **Comparing all three views reveals the exact gap.** Placing formal limits side by side with lab recipes and production failures shows where a technique truly works and where it relies on fragile conditions.
-4. **Every claim requires an observable proof-wrong test condition.** An explanation only holds engineering value if you can state in advance what measurement would prove it wrong.
-5. **Evidence pinning keeps claims honest.** Every claim links directly to primary sources and repeatable laptop checks.
+4. **Every claim requires an observable disproof condition.** An explanation only holds engineering value if you can state in advance what measurement would prove it wrong.
+5. **Evidence pinning keeps claims honest.** Separating verified measurements from unreviewed drafts across research papers, university course proofs, and independent simulation checks prevents teams from building on illusions.
 
 1. **Why do high-scoring test models still fail unexpectedly in real work?**
-   Short tests check fixed snapshots, while live work hits memory delays, unseen situations, and strict tool or safety rules.
+ Short tests check fixed snapshots, while live work hits memory delays, unseen situations, and strict tool or safety rules.
 2. **Why does making the model bigger not erase every failure?**
-   More stored numbers help recall past patterns, but bigger size cannot bring back missing input facts, widen chip wires, or repair a flawed scoring rule.
+ More stored numbers help recall past patterns, but bigger size cannot bring back missing input facts, widen chip wires, or repair a flawed scoring rule.
 3. **Why do teams keep picking the wrong fix for stalled AI projects?**
-   Different root causes produce the same surface symptom — slow answers or wrong answers — so teams buy bigger models instead of fixing the true slowest step.
+ Different root causes produce the same surface symptom — slow answers or wrong answers — so teams buy bigger models instead of fixing the true slowest step.
 4. **Why do six limits cover the entire field from chips to robots to science?**
-   Every computing and physical system is bounded by the same six realities: what facts were measured, how fast bytes cross wires, how quickly feedback returns, how many real cases were observed, what hard physical or safety ceiling applies, and whether the score matches the real goal.
+ Every computing and physical system is bounded by the same six realities: what facts were measured, how fast bytes cross wires, how quickly feedback returns, how many real cases were observed, what hard physical or safety ceiling applies, and whether the score matches the real goal.
 5. **What turns this map into reliable engineering?**
-   Naming the exact limit before building, pairing every fix with a direct pass-fail check, and defining up front what test would prove the design wrong.
+ Naming the exact limit before building, pairing every fix with a direct pass-fail check, and defining up front what test would prove the design wrong.
 
 If simply making a model larger eliminates score gaming, memory-wire slowdowns, and delayed-control drift without adding exact pass-fail checks, smaller number formats, or hard safety boundaries, then this six-wall map is wrong.
 
@@ -48,16 +48,16 @@ If simply making a model larger eliminates score gaming, memory-wire slowdowns, 
 - **Where This Rule Stops:** When a task is purely limited by how many patterns a model can hold in memory, making the model bigger still helps directly.
 - **What Would Prove This Wrong:** If simply making a model larger eliminated score gaming, memory-wire waits, and late-feedback robot drift without adding pass-fail checks, compact memory formats, or hard safety locks, this six-limit map would be proved wrong.
 
-| Whitepaper | Domain Thesis | Binding Wall | Pinned Trends |
-|---|---|---|---:|
-| `WP-01` | [Why Extra Thinking Time Fails When the Scoreboard Can Be Gamed](wp-01-verifiable-reasoning-and-data-flywheels.md) | Score-to-Goal Divergence | 8 |
-| `WP-02` | [Why Moving Data Costs More Time Than Doing Math on Modern Chips](wp-02-memory-bandwidth-serving-and-hardware-codesign.md) | Waiting on Data Movement | 16 |
-| `WP-03` | [Why Soft Grips and Short Lookahead Beat Rigid Plans in Physical Control](wp-03-world-models-and-embodied-physical-control.md) | Feedback and Timing Delay | 25 |
-| `WP-04` | [Why Faster Code Generation Stalls Without Hard Checks and Authority Maps](wp-04-ai-native-software-factories-and-vericoding.md) | Hard Boundary Constraints | 10 |
-| `WP-05` | [Why Hard Tool Locks Beat Reading a Model's Mind for Safety](wp-05-alignment-interpretability-and-tool-safety.md) | Hard Boundary Constraints | 11 |
-| `WP-06` | [Why Baking Physical Laws Into Models Beats Blindly Scraping More Data](wp-06-geometry-invariants-and-scientific-discovery.md) | Thin Sample Coverage | 10 |
-| `WP-07` | [Why Smart Agents Copying Each Other Can Trigger Sudden Market Cascades](wp-07-strategic-agents-markets-and-collective-cascades.md) | Score-to-Goal Divergence | 6 |
-| `WP-08` | [Why Pooling Noisy Slices and Locking Shared State Stop False Alarms](wp-08-information-convexity-causality-and-quorum-ops.md) | Missing Information | 8 |
+| Domain Thesis | Binding Wall |
+|---|---|
+| [Why Extra Thinking Time Fails When the Scoreboard Can Be Gamed](wp-01-verifiable-reasoning-and-data-flywheels.md) | Score-to-Goal Divergence |
+| [Why Moving Data Costs More Time Than Doing Math on Modern Chips](wp-02-memory-bandwidth-serving-and-hardware-codesign.md) | Waiting on Data Movement |
+| [Why Soft Grips and Short Lookahead Beat Rigid Plans in Physical Control](wp-03-world-models-and-embodied-physical-control.md) | Feedback and Timing Delay |
+| [Why Faster Code Generation Stalls Without Hard Checks and Authority Maps](wp-04-ai-native-software-factories-and-vericoding.md) | Hard Boundary Constraints |
+| [Why Hard Tool Locks Beat Reading a Model's Mind for Safety](wp-05-alignment-interpretability-and-tool-safety.md) | Hard Boundary Constraints |
+| [Why Baking Physical Laws Into Models Beats Blindly Scraping More Data](wp-06-geometry-invariants-and-scientific-discovery.md) | Thin Sample Coverage |
+| [Why Smart Agents Copying Each Other Can Trigger Sudden Market Cascades](wp-07-strategic-agents-markets-and-collective-cascades.md) | Score-to-Goal Divergence |
+| [Why Pooling Noisy Slices and Locking Shared State Stop False Alarms](wp-08-information-convexity-causality-and-quorum-ops.md) | Missing Information |
 
 ## Where Engineering Budgets and Choke points Shift Between 2026 and 2031
 
@@ -70,12 +70,12 @@ If simply making a model larger eliminates score gaming, memory-wire slowdowns, 
 
 ## Where Durable Commercial Value Accumulates
 
-- **Who Buys:** Engineering leaders, cloud core servers and tools teams, robotics and factory operators, scientific research labs, and regulated organizations that cannot tolerate silent errors.
+- **Who Buys:** Engineering leaders, cloud infrastructure teams, robotics and factory operators, scientific research labs, and regulated organizations that cannot tolerate silent errors.
 - **Winning Product Categories:** Check-first software factories, memory-aware serving routers, hard tool permission gateways, physics-checked robot controllers, and closed-loop science platforms.
 - **Lasting Advantage vs. Commodity:** Plain text generation and thin chat apps quickly become cheap to copy; lasting value stays with exact checkers, private failure records, hardware-matched serving, and verified audit trails.
 - **How Buyers Measure Value:** Customers pay to cut human review hours, prevent silent outages, and lower the real cost per finished task rather than the cost per raw word.
 
-## What Real Measurements and Source Checks Show
+## Evidence & Source Record Signed record book
 
 | Source File | Fingerprint |
 |---|---|
@@ -88,4 +88,4 @@ If simply making a model larger eliminates score gaming, memory-wire slowdowns, 
 *Draft under human review.*
 
 
-> Draft awaiting human review (`review_status: draft_awaiting_meaning_review` · `claims_allowed: false`).
+> Draft awaiting human review (draft awaiting human review (`claims_allowed: false`)).

@@ -93,12 +93,12 @@ def build_keynote_deck(master_wp: dict[str, Any], whitepapers: list[dict[str, An
             "layout": "title",
             "kicker": "Conference Keynote · 45 Minutes · First-Principles Field Map",
             "title": "The Big Picture of Frontier AI (2026)",
-            "subtitle": f"Six Fundamental Walls, {st['themes']} Themes, {st['trends']} Pinned Trends & {st['north_stars']} Platform North Stars",
+            "subtitle": "Six Fundamental Walls Across Modern AI, Chips, Robots, and Science",
             "bullets": [
-                f"{st['trends']} evidence-pinned trends across Academia, Industrial Labs, and Industry",
-                f"University first-principles courses ({st['course_harvest_note']}) + primary research findings",
-                f"{st['pillar_labs_passed']}/{st['pillar_labs_total']} pillar labs & {st['bet_benchmarks']}/{st['bet_benchmarks']} collision bet benchmarks verified with zero GPU",
-                "Honest gate: all drafts stay at claims_allowed = false until human Meaning Review",
+                "Plain-English guide comparing university research, research labs, and real-world companies",
+                "Six physical and human limits explain where modern AI slows down or breaks",
+                "Interactive laptop demos test each limit directly without a data center",
+                "Draft — awaiting human review before any claim is treated as final",
             ],
             "visual": {"kind": "iso25d_pillar", "key": "verifiable-reasoning-and-data-flywheels"},
             "timing_min": 2.0,
@@ -123,13 +123,13 @@ def build_keynote_deck(master_wp: dict[str, Any], whitepapers: list[dict[str, An
         {
             "number": 3,
             "layout": "chart",
-            "kicker": "Empirical Map · 94 Verified Trends",
+            "kicker": "Empirical Map · Six Enduring Walls",
             "title": "Where Modern AI Actually Hits Walls",
-            "subtitle": "Every one of our 94 trends bottoms out in one of six fundamental limits.",
+            "subtitle": "Every frontier bottleneck bottoms out in one of six fundamental physical or human limits.",
             "bullets": [
-                f"Information Bottleneck: {lc.get('information', 0)} trends · Waiting & Movement: {lc.get('waiting_or_movement', 0)} trends",
-                f"Feedback & Delay: {lc.get('feedback_or_delay', 0)} trends · Sample Support: {lc.get('sample_support', 0)} trends",
-                f"Hard Boundary Constraint: {lc.get('boundary_constraint', 0)} trends · Incentive / Proxy Gap: {lc.get('incentive_or_proxy_gap', 0)} trends",
+                "Information & Waiting: missing measurements and slow memory wires throttle compute",
+                "Feedback Delay & Sample Support: compounding errors and rare edge cases break rollouts",
+                "Boundary & Proxy Gaps: physical safety caps and gamed scores defeat blind scaling",
                 "Once you identify the wall, the right engineering mechanism becomes clear",
             ],
             "visual": {"kind": "limit_chart", "key": "limit_counts"},
@@ -252,7 +252,7 @@ def build_keynote_deck(master_wp: dict[str, Any], whitepapers: list[dict[str, An
             "number": 11,
             "layout": "three_lens",
             "kicker": "No Mixing Hype With Reality",
-            "title": "Three-Angle Reality Check Across All 94 Frontier Trends",
+            "title": "Three-Angle Reality Check: Proofs, Lab Recipes, and Live Failures",
             "subtitle": "Every claim separates university math proofs, research lab recipes, and live company failures.",
             "bullets": [
                 "Academia: math proofs, negative results, and exact physical or data limits",
@@ -1172,7 +1172,7 @@ def render_deck_md(deck: dict[str, Any]) -> str:
             f"> **Speaker Notes:** {s['speaker_notes']}",
             "",
         ])
-    lines.extend(["---", "", "*Draft under human review (`review_status: draft_awaiting_meaning_review` · `claims_allowed: false`).*", ""])
+    lines.extend(["---", "", "*Draft — awaiting human review.*", ""])
     return "\n".join(lines)
 
 

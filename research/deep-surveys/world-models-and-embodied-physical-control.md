@@ -42,15 +42,15 @@
 - **Gap Diagnosis:** Recording flawless demonstrations only thickens coverage where the policy already succeeds. Bridging the gap requires deliberate coverage of off-track recovery states, which remains costly and dangerous to gather at scale in physical environments.
 - **Disproof Test:** If adding more flawless expert runs reduces long-horizon drift failures just as fast as adding interactive recovery interventions at the learner's own drifted states, then state-coverage shift is not the primary bottleneck.
 
-#### Joint Number-Summary Predictors (`JEPA`) vs. Pixel-Space World Models (`analysis/trends/latent-jepa-vs-pixel-world-models.json`)
+#### Joint Number-Summary Predictors vs. Pixel-Space World Models
 - **Maturity:** `inflecting` | **Limit:** `incentive_or_proxy_gap` | **Pinned Source:** `upenn-cis6280-world-models-concepts-research/analysis/why-ladder/l06-jepa-masked-latent-prediction.json` (`sha256:c16a72202c9b`)
-- **Academia:** Representation-learning theory shows that pixel-space squared error weights high-variance background clutter far more heavily than small contact changes (up to roughly 90× in manipulation tasks), motivating joint number-summary predictive architectures (`JEPA`) paired with explicit anti-collapse regularizers such as EMA teachers, `VICReg`, and `SIGReg` 1D Gaussian projections.
-- **Industrial Lab:** Frontier labs split between pixel-generative video simulators and compressed hidden-state predictors such as `V-JEPA 2`, `DINO-WM`, and `LeWorldModel`, demonstrating that action-conditioned planning in frozen or jointly regularized feature spaces avoids wasting capacity on leaves, shadows, and texture flicker.
+- **Academia:** Representation-learning theory shows that pixel-space squared error weights high-variance background clutter far more heavily than small contact changes (up to roughly 90× in manipulation tasks), motivating joint number-summary predictive architectures paired with explicit anti-collapse regularizers such as EMA teachers, `VICReg`, and `SIGReg` 1D Gaussian projections.
+- **Industrial Lab:** Frontier labs split between pixel-generative video simulators and compressed hidden-state predictors such as `V-joint-summary 2`, `DINO-WM`, and `LeWorldModel`, demonstrating that action-conditioned planning in frozen or jointly regularized feature spaces avoids wasting capacity on leaves, shadows, and texture flicker.
 - **Industry:** Embodied-AI and robotics teams favor compact hidden-state predictors for fast step-by-step lookahead planning on edge hardware, yet still need pixel-level or 3D renderers when human operators must inspect imagined rollouts or verify subtle object contacts visually.
 - **Gap Diagnosis:** Compressed-summary prediction eliminates the pixel-reconstruction proxy mismatch, but introduces its own collapse and planner-exploitation risk whenever an uncalibrated feature space hides a physically fatal contact event behind a smooth number summary.
 - **Disproof Test:** If adding high-variance random background textures causes a joint number-summary planner's success rate to drop just as sharply as a pixel-reconstruction planner of equal capacity, then the compressed objective is not filtering out irrelevant pixel variance.
 
-#### Sequential Video World Models: Self Forcing & Fast Flow Sampling (`analysis/trends/autoregressive-video-rollout-forcing.json`)
+#### Sequential Video World Models: Self Forcing & Fast Flow Sampling
 - **Maturity:** `inflecting` | **Limit:** `feedback_or_delay` | **Pinned Source:** `upenn-cis6280-world-models-concepts-research/analysis/why-ladder/l14-fast-sampling-self-forcing-interactive.json` (`sha256:3ef669d21f11`)
 - **Academia:** Formal analysis of sequential video generation isolates two coupled bottlenecks: exposure bias under teacher forcing (where feeding clean ground-truth prefixes during training leaves the model uncalibrated to its own noisy rollout errors) and multi-step differential-equation sampling latency, driving Diffusion Forcing, Self Forcing, Causal Forcing, MeanFlow, and distribution-matching step compression (`DMD`/`Drifting`).
 - **Industrial Lab:** Interactive video world models such as `Genie`, `GAIA-4`, and `Self-Forcing++` combine causal saved-memory chunk generation with few-step flow maps and rolling self-rollout supervision so generated worlds respond to user or robot actions in real time over long horizons.
@@ -107,7 +107,7 @@
 #### Exact-Likelihood Normalizing Flows as Probabilistic World Models (`analysis/trends/exact-likelihood-normalizing-flow-world-models.json`)
 - **Maturity:** `emerging` | **Limit:** `information` | **Pinned Source:** `upenn-cis6280-world-models-concepts-research/analysis/why-ladder/st-normalizing-flows-world-models.json` (`sha256:717427433a29`)
 - **Academia:** Recent sequential modern sequence-network normalizing flows (`TARFlow`, `STARFlow`, `STARFlow-V`, `STARFlow2`) revive exact continuous log-likelihood modeling via triangular Jacobians and noise-augmented Tweedie denoising. Meanwhile, Normalizing Flow World Models (`NFWM`) show that inverse-dynamics geometry shaping lifts Push-T success from 34% to 86% and enables exact 6-step collision readout (0.97 vs. 0.05–0.07) on multimodal branching tasks.
-- **Industrial Lab:** While most frontier labs default to hidden-state diffusion or flow matching for video generation, specialized research groups are testing scalable sequence-network flows (`STARFlow` FID 2.40, `STARFlow-V` VBench 78.67/79.70) because invertible mappings provide exact density evaluation, zero-cost out-of-distribution scoring, and exact multimodal branching likelihoods.
+- **Industrial Lab:** While most frontier labs default to hidden-state diffusion or flow matching for video generation, specialized research groups are testing large-scale sequence-network flows (`STARFlow` FID 2.40, `STARFlow-V` VBench 78.67/79.70) because invertible mappings provide exact density evaluation, zero-cost out-of-distribution scoring, and exact multimodal branching likelihoods.
 - **Industry:** Production robotics and safety-critical planning teams need calibrated uncertainty—knowing when an imagined state is impossible or out-of-distribution—yet normalizing flows still face adoption hurdles around invertible-block compute overhead and mature tooling compared to diffusion backbones.
 - **Gap Diagnosis:** Diffusion and flow-matching world models generate crisp samples but cannot cheaply evaluate exact state likelihoods for uncertainty-aware planning, whereas sequence-network normalizing flows restore exact likelihoods at competitive visual fidelity yet remain early in large-scale 3D and robotics deployment.
 - **Disproof Test:** If an exact-likelihood normalizing-flow world model cannot beat a diffusion world model of equal parameter count at detecting out-of-distribution rollout failures or scoring multimodal branching outcomes, then exact density tractability does not translate into a planning advantage.
@@ -139,12 +139,12 @@
 - **Gap Diagnosis:** Demo videos show fluid bimanual dexterity in familiar lab workcells, while first-principles analysis highlights that generative imitation still lacks out-of-distribution physics recovery and struggles when latency lags fast contact.
 - **Disproof Test:** Falsified if plain squared-error regression matches multimodal diffusion policy on a branching two-way obstacle task, or if generative sampling fails to outperform average-squared-error regression on single-solution rail tasks.
 
-#### Impedance Compliance & Friction-Cone Force Closure Under Contact (`analysis/trends/impedance-compliance-and-friction-closure.json`)
-- **Maturity:** `deploying` | **Limit:** `boundary_constraint` | **Pinned Source:** `mit-64210-robotic-manipulation-concepts-research/analysis/why-ladder/impedance-control-vs-stiff-position.json` (`sha256:4fa9bb3d8485`)
-- **Academia:** MIT 6.4210 (Fall 2026) and Stanford AA203 prove that stiff position tracking converts millimeter perception errors into destructive jamming forces, whereas programmable impedance control and antipodal friction-cone grasps keep forces bounded.
-- **Industrial Lab:** Embodied-AI labs pair high-level learned vision policies with low-level 1 kHz torque/impedance controllers and tactile force sensors so learned millimeter jitter never breaks parts.
+#### Force-Yielding Compliance & Friction-Cone Force Closure Under Contact
+- **Maturity:** `deploying` | **Limit:** `boundary_constraint` | **Pinned Source:** `MIT 6.4210 — Force-Yielding Control vs. Stiff Position` (`sha256:4fa9bb3d8485`)
+- **Academia:** MIT 6.4210 (Fall 2026) and Stanford AA203 prove that stiff position tracking converts millimeter perception errors into destructive jamming forces, whereas programmable force-yielding spring-damper control and antipodal friction-cone grasps keep forces bounded.
+- **Industrial Lab:** Embodied-AI labs pair high-level learned vision policies with low-level 1 kHz torque and force-yielding controllers and tactile force sensors so learned millimeter jitter never breaks parts.
 - **Industry:** Factory assembly and humanoid pilots discover that pure kinematic position playback fails on peg-in-hole and slippery objects until compliant wrists and force closure are enforced.
-- **Gap Diagnosis:** End-to-end vision-only robot demos often hide rigid-contact fragility on soft props; real metal-on-metal assembly hits hard Coulomb friction-cone and stiffness boundaries immediately.
+- **Gap Diagnosis:** Full-loop vision-only robot demos often hide rigid-contact fragility on soft props; real metal-on-metal assembly hits hard Coulomb friction-cone and stiffness boundaries immediately.
 - **Disproof Test:** Falsified if increasing rigid position gain lowers jamming force under 2 mm alignment error, or if squeezing an oiled taper outside the friction cone stops slipping.
 
 #### Underactuated Energy Shaping, Lyapunov Capture Basins & Direct Collocation (`analysis/trends/energy-shaping-lyapunov-and-direct-collocation.json`)
@@ -157,9 +157,9 @@
 
 ## 2. Collision Bet Memos & Measured Laptop Benchmark Verdicts
 
-### 4-Step Optimal-Transport Flow Policies Wrapped in 1 kHz Impedance + Lyapunov Safety Filters (`analysis/bets/straight-flow-policies-with-impedance-compliance.json`)
+### 4-Step Optimal-Transport Flow Policies Wrapped in 1 kHz Force-Yielding + Lyapunov Safety Filters
 - **Colliding Limits:** `waiting_or_movement` × `boundary_constraint` | **Benchmark Verdict:** `PROCEED`
-- **Hypothesis:** Replacing 50-step curved diffusion action heads with 4-step straight optimal-transport flow chunks wrapped in a 1 kHz impedance/friction-cone safety filter cuts manipulation cycle latency by >4× and cuts contact-jamming failures by >70% on tight-tolerance assembly.
+- **Hypothesis:** Replacing 50-step curved diffusion action heads with 4-step straight optimal-transport flow chunks wrapped in a 1 kHz force-yielding spring-damper and friction-cone safety filter cuts manipulation cycle latency by >4× and cuts contact-jamming failures by >70% on tight-tolerance assembly.
 - **Measured Simulation Summary (`data/bet-results.json`):** 4-step OT flow ran 12.5× faster than 50-step diffusion while compliant `Kp=500` cut contact jams from 174/200 to 0/200 (100% drop; peak force 100 N -> 1.0 N).
 - **Kill-Criteria Check:** Pass: 12.5× latency speedup (`>=4×` target) and 100% jam reduction (`>=70%` target).
 

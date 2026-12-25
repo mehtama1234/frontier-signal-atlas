@@ -90,7 +90,7 @@ const GALLERY_PLATES: { id: string; label: string; subtitle: string }[] = [
   {
     id: "diagram_build_vs_buy_moat",
     label: "Build vs. Buy Value Stack",
-    subtitle: "Where teams should buy off-the-shelf versus build a defensible moat",
+    subtitle: "Where teams should buy off-the-shelf versus build a lasting edge",
   },
   {
     id: "six_limits_radar",
@@ -1202,8 +1202,8 @@ export default function StartupPatentLandscape({
         }}
       >
         {data.claims_allowed
-          ? "Reviewed · claims_allowed: true"
-          : "Draft awaiting human review · claims_allowed: false"}
+          ? "Human reviewed and approved"
+          : "Draft — awaiting human review · Draft only (awaiting human sign-off)"}
       </footer>
 
       {/* Lightbox Modal for Expanded SVG Plates */}

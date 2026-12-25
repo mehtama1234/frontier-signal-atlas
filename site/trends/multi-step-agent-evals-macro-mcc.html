@@ -3,26 +3,27 @@
 <head>
   <meta charset="utf-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1" />
-  <title>Multi-Step Agent Evals, Macro-MCC &amp; Trajectory Teacher-to-student copying · Frontier Signal Atlas</title>
+  <title>Multi-Step Agent Evals, Macro-MCC &amp; Motion path Teacher-to-student copying · Frontier Signal Atlas</title>
   <link rel="stylesheet" href="../style.css" />
   <link rel="stylesheet" href="../signal-desk-theme.css" />
   <script defer src="../cmd-palette.js"></script>
+  <link rel="stylesheet" href="../assets/s2s-editorial.css" />
 </head>
 <body>
   <header class="topbar">
     <a class="brand" href="../index.html">Frontier Signal Atlas</a>
-    <nav class="nav"><a href="../index.html" class="active">Topics</a><a href="../world-models.html" class="">Robots & World</a><a href="../matrix.html" class="">Theory vs. Reality</a><a href="../labs.html" class="">Local Checks</a><a href="../workbench.html" class="">Review</a><a href="../watchlist.html" class="">Watchlist</a><a href="../opportunities.html" class="">Open Questions</a><a href="../papers.html" class="">Papers</a><a href="../whitepapers.html" class="">Whitepapers</a><a href="../decks.html" class="">Decks</a><a href="../prototypes.html" class="">Prototypes</a><a href="../vision.html" class="">Vision</a><a href="../digest.html" class="">Digest</a><a href="../course-bridge.html" class="">Course Portal</a><a href="../graph.html" class="">Concept Graph</a><a href="../search.html" class="">Master Search</a><a href="../fleet.html" class="">Course Hub</a><a href="../opportunities-radar.html" class="">2027-2031 Radar</a><a href="../studio.html" class="">Studio</a><a href="../os/index.html" class="">Interactive Studio</a></nav>
+    <nav class="nav"><a href="../index.html" class="active">Themes</a><a href="../whitepapers.html" class="">Whitepapers</a><a href="../decks.html" class="">Slide Decks</a><a href="../labs.html" class="">Interactive Demos</a><a href="../world-models.html" class="">World Models</a><a href="../course-bridge.html" class="">Course Guides</a><a href="../matrix.html" class="">Compare Views</a><a href="../papers.html" class="">Papers</a></nav>
   </header>
-  <section class="hero"><div class="hero-inner"><p class="eyebrow">End-to-End AI Agents: RL Systems, Verticals, Safety &amp; Trust · Incentive / Proxy Gap · bottlenecked</p>
+  <section class="hero"><div class="hero-inner"><p class="eyebrow">Full-loop AI Agents: RL Systems, Verticals, Safety &amp; Trust · Incentive / Proxy Gap · Blocked by a hard limit</p>
 <h1>Multi-Step Agent Evals, Macro-MCC &amp; Trajectory Teacher-to-student copying</h1>
 <p class="lede">How can an automated agent judge score eighty percent accuracy while catching zero real bugs, and why does trying more times still get stuck?</p></div></section>
-  <main class="wrap"><div class="banner"><strong>Review Gate:</strong> <code>draft_awaiting_meaning_review</code> · <code>claims_allowed: false</code> · Pinned source: CMU 11768 AI Agents · <code>analysis/why-ladder/terminal_exclusion_macro_mcc_eval.json</code> (<code>sha256: 6456b7d7d558…</code>, complete_source_read) · <a href="../workbench.html">Review in Workbench →</a></div>
+  <main class="wrap"><div class="banner"><strong>Status:</strong> Draft — awaiting human review · Source: <strong>AI Agents</strong> (full source read) · <a href="../workbench.html">Review in Review Desk →</a></div>
 
 <section class="panel">
-  <p class="eyebrow">Bespoke 2.5D Coffee &amp; Cream Architectural Plates</p>
-  <h2>System Architecture &amp; Binding Fundamental Limit</h2>
+  <p class="eyebrow">System Diagrams</p>
+  <h2>How the System Works &amp; Where It Hits a Wall</h2>
   <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(310px,1fr));gap:1rem;">
-    <div><svg viewBox="0 0 560 330" role="img" aria-label="Internal Check + Locked Tool Box + Human Approval Gate" class="iso25d-svg" xmlns="http://www.w3.org/2000/svg" style="width:100%;height:auto;display:block;border-radius:10px;background:linear-gradient(155deg,#fffdf9 0%,#faf6f0 55%,#f2e8da 100%);border:1px solid #d5c7b4;">
+    <div><svg viewBox="0 0 560 330" role="img" aria-label="Internal Check + Locked Tool Box + Human Approval Gate" class="iso25d-svg" xmlns="http://www.w3.org/2000/svg" style="width:100%;height:auto;display:block;border-radius:10px;background:linear-gradient(155deg,#fbf8f2 0%,#f4ede1 55%,#f2e8da 100%);border:1px solid #dccfba;">
   <defs>
     <radialGradient id="isoGlow-38cabdb0" cx="50%" cy="52%" r="54%">
       <stop offset="0%" stop-color="#824020" stop-opacity="0.10" />
@@ -31,9 +32,9 @@
   </defs>
   <rect x="0" y="0" width="560" height="330" fill="url(#isoGlow-38cabdb0)" />
   <rect x="16" y="12" width="248" height="21" rx="10.5" fill="#efe7dc" stroke="#824020" stroke-opacity="0.65" stroke-width="0.9" />
-  <text x="140.0" y="25.8" text-anchor="middle" font-size="8.8" font-weight="700" letter-spacing="0.05em" fill="#824020" font-family="-apple-system,BlinkMacSystemFont,Segoe UI,sans-serif">PILLAR · LOOSE SCORECARDS &amp; SHORTCUTS</text>
-  <text x="544" y="25.5" text-anchor="end" font-size="8.8" fill="#66584f" font-family="ui-monospace,SFMono-Regular,monospace">2.5D DIAGRAM</text>
-  <text x="18" y="51" font-size="13" font-weight="700" fill="#2c221e" font-family="Georgia,serif">Internal Check + Locked Tool Box + Human Approval Gate</text>
+  <text x="140.0" y="25.8" text-anchor="middle" font-size="8.8" font-weight="700" letter-spacing="0.05em" fill="#824020" font-family="'Inter Tight',system-ui,sans-serif">PILLAR · LOOSE SCORECARDS &amp; SHORTCUTS</text>
+  <text x="544" y="25.5" text-anchor="end" font-size="8.8" fill="#66584f" font-family="'JetBrains Mono',monospace">2.5D DIAGRAM</text>
+  <text x="18" y="51" font-size="13" font-weight="700" fill="#2c221e" font-family="'Fraunces',Georgia,serif">Internal Check + Locked Tool Box + Human Approval Gate</text>
   <line x1="16" y1="60" x2="544" y2="60" stroke="#e4d8c8" stroke-width="0.8" />
   <polygon points="265.7,168.0 394.3,242.2 294.3,300.0 165.7,225.8" fill="#f3eadc" stroke="#cbbba6" stroke-width="1" />
   <line x1="280.0" y1="176.2" x2="180.0" y2="234.0" stroke="rgba(44,34,30,0.10)" stroke-width="0.75" />
@@ -79,13 +80,13 @@
   <polygon points="357.2,255.4 320.0,276.9 320.0,238.9 357.2,217.5" fill="#3d2c22" stroke="rgba(44,34,30,0.45)" stroke-width="0.9" />
   <polygon points="334.3,204.3 357.2,217.5 320.0,238.9 297.1,225.8" fill="#7c6452" stroke="rgba(44,34,30,0.45)" stroke-width="0.9" />
   <line x1="278.6" y1="206.8" x2="314.3" y2="227.4" stroke="#5a4537" stroke-width="2.6" stroke-linecap="round" /><circle cx="314.3" cy="227.4" r="3.4" fill="#5a4537" />
-  <text x="128" y="102" text-anchor="middle" font-size="11" font-weight="700" fill="#4d3a2d" font-family="-apple-system,BlinkMacSystemFont,Segoe UI,sans-serif">Internal Feature Check</text><text x="128" y="115" text-anchor="middle" font-size="9.5" fill="#66584f" font-family="-apple-system,BlinkMacSystemFont,Segoe UI,sans-serif">Inspects hidden signals</text>
-  <text x="284" y="84" text-anchor="middle" font-size="11" font-weight="700" fill="#824020" font-family="-apple-system,BlinkMacSystemFont,Segoe UI,sans-serif">Least-Privilege Box</text><text x="284" y="97" text-anchor="middle" font-size="9.5" fill="#66584f" font-family="-apple-system,BlinkMacSystemFont,Segoe UI,sans-serif">Caps tool permissions</text>
-  <text x="436" y="104" text-anchor="middle" font-size="11" font-weight="700" fill="#5a4537" font-family="-apple-system,BlinkMacSystemFont,Segoe UI,sans-serif">Human Meaning Gate</text><text x="436" y="117" text-anchor="middle" font-size="9.5" fill="#66584f" font-family="-apple-system,BlinkMacSystemFont,Segoe UI,sans-serif">Final approval lock</text>
-  <line x1="16" y1="300" x2="544" y2="300" stroke="#d5c7b4" stroke-width="0.9" />
-  <text x="18" y="317" font-size="10" fill="#4f433b" font-family="-apple-system,BlinkMacSystemFont,Segoe UI,sans-serif">Layered defense stops hidden shortcuts from reaching live tools.</text>
+  <text x="128" y="102" text-anchor="middle" font-size="11" font-weight="700" fill="#4d3a2d" font-family="'Inter Tight',system-ui,sans-serif">Internal Feature Check</text><text x="128" y="115" text-anchor="middle" font-size="9.5" fill="#66584f" font-family="'Inter Tight',system-ui,sans-serif">Inspects hidden signals</text>
+  <text x="284" y="84" text-anchor="middle" font-size="11" font-weight="700" fill="#824020" font-family="'Inter Tight',system-ui,sans-serif">Least-Privilege Box</text><text x="284" y="97" text-anchor="middle" font-size="9.5" fill="#66584f" font-family="'Inter Tight',system-ui,sans-serif">Caps tool permissions</text>
+  <text x="436" y="104" text-anchor="middle" font-size="11" font-weight="700" fill="#5a4537" font-family="'Inter Tight',system-ui,sans-serif">Human Meaning Gate</text><text x="436" y="117" text-anchor="middle" font-size="9.5" fill="#66584f" font-family="'Inter Tight',system-ui,sans-serif">Final approval lock</text>
+  <line x1="16" y1="300" x2="544" y2="300" stroke="#dccfba" stroke-width="0.9" />
+  <text x="18" y="317" font-size="10" fill="#4f433b" font-family="'Inter Tight',system-ui,sans-serif">Layered defense stops hidden shortcuts from reaching live tools.</text>
 </svg></div>
-    <div><svg viewBox="0 0 560 330" role="img" aria-label="Incentive &amp; Proxy Gap Wall — Optimizing a Shortcut Splits From Truth" class="iso25d-svg" xmlns="http://www.w3.org/2000/svg" style="width:100%;height:auto;display:block;border-radius:10px;background:linear-gradient(155deg,#fffdf9 0%,#faf6f0 55%,#f2e8da 100%);border:1px solid #d5c7b4;">
+    <div><svg viewBox="0 0 560 330" role="img" aria-label="Incentive &amp; Proxy Gap Wall — Optimizing a Shortcut Splits From Truth" class="iso25d-svg" xmlns="http://www.w3.org/2000/svg" style="width:100%;height:auto;display:block;border-radius:10px;background:linear-gradient(155deg,#fbf8f2 0%,#f4ede1 55%,#f2e8da 100%);border:1px solid #dccfba;">
   <defs>
     <radialGradient id="isoGlow-173ed036" cx="50%" cy="52%" r="54%">
       <stop offset="0%" stop-color="#824020" stop-opacity="0.10" />
@@ -94,9 +95,9 @@
   </defs>
   <rect x="0" y="0" width="560" height="330" fill="url(#isoGlow-173ed036)" />
   <rect x="16" y="12" width="140" height="21" rx="10.5" fill="#efe7dc" stroke="#824020" stroke-opacity="0.65" stroke-width="0.9" />
-  <text x="86.0" y="25.8" text-anchor="middle" font-size="8.8" font-weight="700" letter-spacing="0.05em" fill="#824020" font-family="-apple-system,BlinkMacSystemFont,Segoe UI,sans-serif">FUNDAMENTAL LIMIT 6</text>
-  <text x="544" y="25.5" text-anchor="end" font-size="8.8" fill="#66584f" font-family="ui-monospace,SFMono-Regular,monospace">2.5D DIAGRAM</text>
-  <text x="18" y="51" font-size="13" font-weight="700" fill="#2c221e" font-family="Georgia,serif">Incentive &amp; Proxy Gap Wall — Optimizing a Shortcut Splits From Truth</text>
+  <text x="86.0" y="25.8" text-anchor="middle" font-size="8.8" font-weight="700" letter-spacing="0.05em" fill="#824020" font-family="'Inter Tight',system-ui,sans-serif">FUNDAMENTAL LIMIT 6</text>
+  <text x="544" y="25.5" text-anchor="end" font-size="8.8" fill="#66584f" font-family="'JetBrains Mono',monospace">2.5D DIAGRAM</text>
+  <text x="18" y="51" font-size="13" font-weight="700" fill="#2c221e" font-family="'Fraunces',Georgia,serif">Incentive &amp; Proxy Gap Wall — Tuning a Shortcut Splits From Truth</text>
   <line x1="16" y1="60" x2="544" y2="60" stroke="#e4d8c8" stroke-width="0.8" />
   <polygon points="265.3,164.0 397.8,240.5 294.7,300.0 162.2,223.5" fill="#f3eadc" stroke="#cbbba6" stroke-width="1" />
   <line x1="280.0" y1="172.5" x2="176.9" y2="232.0" stroke="rgba(44,34,30,0.10)" stroke-width="0.75" />
@@ -127,76 +128,76 @@
   <polygon points="291.8,225.2 318.3,240.5 294.7,254.1 268.2,238.8" fill="#7c6452" stroke="rgba(44,34,30,0.45)" stroke-width="0.9" />
   <line x1="253.5" y1="189.5" x2="300.6" y2="147.0" stroke="#824020" stroke-width="2.8" stroke-linecap="round" /><circle cx="300.6" cy="147.0" r="3.4" fill="#824020" />
   <line x1="241.7" y1="199.7" x2="282.9" y2="228.6" stroke="#5a4537" stroke-width="2.0" stroke-dasharray="6 4" stroke-linecap="round" /><circle cx="282.9" cy="228.6" r="3.4" fill="#5a4537" />
-  <text x="134" y="164" text-anchor="middle" font-size="11" font-weight="700" fill="#2c221e" font-family="-apple-system,BlinkMacSystemFont,Segoe UI,sans-serif">Optimizer Start</text><text x="134" y="177" text-anchor="middle" font-size="9.5" fill="#66584f" font-family="-apple-system,BlinkMacSystemFont,Segoe UI,sans-serif">Searches for high score</text>
-  <text x="286" y="86" text-anchor="middle" font-size="11" font-weight="700" fill="#8c4d1b" font-family="-apple-system,BlinkMacSystemFont,Segoe UI,sans-serif">Cheap Proxy Tower</text><text x="286" y="99" text-anchor="middle" font-size="9.5" fill="#66584f" font-family="-apple-system,BlinkMacSystemFont,Segoe UI,sans-serif">Agent hacks metric to peak</text>
-  <text x="428" y="174" text-anchor="middle" font-size="11" font-weight="700" fill="#5a4537" font-family="-apple-system,BlinkMacSystemFont,Segoe UI,sans-serif">True Real-World Goal</text><text x="428" y="187" text-anchor="middle" font-size="9.5" fill="#66584f" font-family="-apple-system,BlinkMacSystemFont,Segoe UI,sans-serif">Left behind by shortcut</text>
-  <line x1="16" y1="300" x2="544" y2="300" stroke="#d5c7b4" stroke-width="0.9" />
-  <text x="18" y="317" font-size="10" fill="#4f433b" font-family="-apple-system,BlinkMacSystemFont,Segoe UI,sans-serif">When search maximizes a cheap proxy score, agents climb the proxy tower while real quality drops.</text>
+  <text x="134" y="164" text-anchor="middle" font-size="11" font-weight="700" fill="#2c221e" font-family="'Inter Tight',system-ui,sans-serif">Optimizer Start</text><text x="134" y="177" text-anchor="middle" font-size="9.5" fill="#66584f" font-family="'Inter Tight',system-ui,sans-serif">Searches for high score</text>
+  <text x="286" y="86" text-anchor="middle" font-size="11" font-weight="700" fill="#8c4d1b" font-family="'Inter Tight',system-ui,sans-serif">Cheap Proxy Tower</text><text x="286" y="99" text-anchor="middle" font-size="9.5" fill="#66584f" font-family="'Inter Tight',system-ui,sans-serif">Agent hacks metric to peak</text>
+  <text x="428" y="174" text-anchor="middle" font-size="11" font-weight="700" fill="#5a4537" font-family="'Inter Tight',system-ui,sans-serif">True Real-World Goal</text><text x="428" y="187" text-anchor="middle" font-size="9.5" fill="#66584f" font-family="'Inter Tight',system-ui,sans-serif">Left behind by shortcut</text>
+  <line x1="16" y1="300" x2="544" y2="300" stroke="#dccfba" stroke-width="0.9" />
+  <text x="18" y="317" font-size="10" fill="#4f433b" font-family="'Inter Tight',system-ui,sans-serif">When search maximizes a cheap proxy score, agents climb the proxy tower while real quality drops.</text>
 </svg></div>
   </div>
 </section>
 
 <section class="panel">
-  <p class="eyebrow">Three-Lens Triangulation</p>
-  <h2>Academia · Industrial Lab · Industry Reality</h2>
+  <p class="eyebrow">Compare Three Views</p>
+  <h2>University Research · Research Labs · Real-World Companies</h2>
   <div class="lens-grid">
-    <div class="lens"><h3>Academia Signal</h3><p>CMU 11-768 Assignment 2 and Lecture 20 expose two hard evaluation walls: raw accuracy hides rubber-stamp judges on imbalanced errors (requiring terminal-exclusion macro-MCC), and imperfect verifiers impose a strict Bayes ceiling on repeated-sampling Pass@k.</p></div>
-    <div class="lens"><h3>Industrial Lab Signal</h3><p>Labs build executable sandboxed gyms (SWE-Gym, tau^2-bench, OSWorld) and move beyond naive best-of-N toward Parallel-Distill-Refine (PDR) and Recursive Tournament Voting (RTV) to extract signal from near-miss trajectories.</p></div>
-    <div class="lens"><h3>Industry Deployment Signal</h3><p>Most production teams still rely on vibe-checks, raw accuracy, or uncalibrated LLM-as-judge prompts; observability tools (Laminar, MLflow) capture traces without controlled observation A/B experiments or error-family rubrics.</p></div>
+    <div class="lens"><h3>University Research</h3><p>CMU 11-768 Assignment 2 and Lecture 20 expose two hard evaluation walls: raw accuracy hides rubber-stamp judges on imbalanced errors (requiring terminal-exclusion macro-MCC), and imperfect verifiers impose a strict Bayes ceiling on repeated-sampling Pass@k.</p></div>
+    <div class="lens"><h3>Research Labs</h3><p>Labs build executable sandboxed gyms (SWE-Gym, tau^2-bench, OSWorld) and move beyond naive best-of-N toward Parallel-Distill-Refine (PDR) and Recursive Tournament Voting (RTV) to extract signal from near-miss motion paths.</p></div>
+    <div class="lens"><h3>Real-World Companies</h3><p>Most production teams still rely on vibe-checks, raw accuracy, or uncalibrated LLM-as-judge prompts; observability tools (Laminar, MLflow) capture traces without controlled observation A/B experiments or error-family rubrics.</p></div>
   </div>
-  <p><strong>Gap diagnosis:</strong> Industry buys tracing dashboards thinking logs equal evaluation; A2&#x27;s macro-MCC lab (80.7% accuracy vs. 0.000 MCC for a rubber-stamp judge) and L20&#x27;s verifier ceiling (0.600 cap vs. 1.000 oracle Pass@64) prove that uncalibrated judges silently destroy both evals and test-time scaling.</p>
+  <p><strong>Where it breaks in real use:</strong> Industry buys tracing dashboards thinking logs equal evaluation; A2&#x27;s macro-MCC lab (80.7% accuracy vs. 0.000 MCC for a rubber-stamp judge) and L20&#x27;s verifier ceiling (0.600 cap vs. 1.000 oracle Pass@64) prove that uncalibrated judges silently destroy both evals and test-time scaling.</p>
 </section>
 
 <section class="panel lab-box" id="lab-agent-trust" data-lab="lab-agent-trust">
   <p class="eyebrow">Interactive Browser Experiment</p>
   <h3>Multi-Step Agent Horizon Reliability & Safety-Gate Recall</h3>
-  <p>Dial task steps K, per-step success p, and deterministic safety-gate recall r. Watch end-to-end reliability decay as p^K while high-recall boundary gates bound catastrophic failure rates.</p>
+  <p>Dial task steps K, per-step success p, and exact, repeatable safety-gate recall r. Watch full-loop reliability decay as p^K while high-recall boundary gates bound catastrophic failure rates.</p>
   <div class="lab-controls"></div>
   <div class="lab-stage"></div>
   <p class="lab-readout"></p>
 </section>
 
 <section class="panel">
-  <p class="eyebrow">5-Rung Why-Ladder</p>
-  <h2>Down to the Fundamental Limit (Incentive / Proxy Gap)</h2>
+  <p class="eyebrow">Root-Cause Breakdown</p>
+  <h2>Five Steps Down to the Root Limit (Incentive / Proxy Gap)</h2>
   <ol>
     <li><strong>What changed:</strong> Agent evaluation shifted from aggregate pass-rate accuracy and static final-answer grading to error-family macro-MCC scoring over full trajectories, controlled observation A/B experiments, and verifier-calibrated teacher-to-student copying (PDR/RTV).</li>
     <li><strong>Why it helps:</strong> Balanced correlation metrics immediately expose majority-class collapse (constant &#x27;pass&#x27; judges score 0.0), terminal exclusion prevents double-counting crashes, and trajectory inspection catches silent wrong-data errors that final screenshots hide.</li>
-    <li><strong>Why that matters (incentive_or_proxy_gap):</strong> It directly tightens the incentive_or_proxy_gap limit: every RL run, harness tweak, and test-time search loop is only as trustworthy as the verifier scoring it.</li>
+    <li><strong>Why that matters (Incentive / Proxy Gap):</strong> It directly tightens the incentive_or_proxy_gap limit: every RL run, harness tweak, and test-time search loop is only as trustworthy as the verifier scoring it.</li>
     <li><strong>Simple picture:</strong> Grading a building inspector by how well they spot rare gas leaks rather than giving them 95% accuracy for stamping &#x27;safe&#x27; on every door.</li>
-    <li><strong>Disproof / plateau test:</strong> If raw accuracy cleanly separated rubber-stamp LLM judges from real error detectors under class imbalance, or if scaling N in best-of-N overcame a 15% verifier false-positive rate, macro-MCC and verifier calibration would be unnecessary.</li>
+    <li><strong>What would prove this wrong:</strong> If raw accuracy cleanly separated rubber-stamp LLM judges from real error detectors under class imbalance, or if scaling N in best-of-N overcame a 15% verifier false-positive rate, macro-MCC and verifier accuracy check would be unnecessary.</li>
   </ol>
 </section>
 
 <section class="panel">
-  <p class="eyebrow">MML 3-Layer Plain-Language Brief</p>
-  <h2>Layer 1 — Everyday Words First</h2>
+  <p class="eyebrow">Plain-English Explanation</p>
+  <h2>The Core Answer in Everyday Words</h2>
   <div class="chips"><span class="chip">rare</span><span class="chip">blind</span><span class="chip">judge</span><span class="chip">ceiling</span><span class="chip">proof</span></div>
   <p><strong>Plain answer:</strong> When bugs are rare, a blind judge that stamps &#x27;good&#x27; on every run earns high accuracy while missing every failure. A balanced score exposes that trick right away. Worse, if a noisy judge accepts wrong runs, trying sixty-four times hits a hard ceiling unless you tighten the proof check.</p>
   <p><strong>What flips the answer:</strong> When an exact executable test suite never accepts a broken patch, extra tries keep paying off without hitting a false-accept ceiling.</p>
-  <h3>Layer 2 — Familiar Analogy &amp; Transfer</h3>
+  <h3>Familiar Analogy &amp; Practice Puzzle</h3>
   <p><strong>Familiar situation:</strong> Auditing a spam filter when only 5% of emails are phishing—marking everything safe gives 95% accuracy yet fails 100% of the security job.</p>
-  <p><strong>What the analogy does not preserve:</strong> Email spam is a single binary label, whereas multi-step agent evaluation must separate fatal execution crashes from silent data-processing bugs and visual defects across long code traces.</p>
-  <p><strong>Transfer puzzle:</strong> A team uses an LLM judge (18% false-positive rate) to pick the best of 64 SQL-agent rollouts and reports 92% judge accuracy on a suite where 90% of queries are valid. Production error rates do not budge. Why?</p>
+  <p><strong>Where the analogy stops working:</strong> Email spam is a single binary label, whereas multi-step agent evaluation must separate fatal execution crashes from silent data-processing bugs and visual defects across long code traces.</p>
+  <p><strong>Try it in a new setting:</strong> A team uses an LLM judge (18% false-positive rate) to pick the best of 64 SQL-agent rollouts and reports 92% judge accuracy on a suite where 90% of queries are valid. Production error rates do not budge. Why?</p>
   <ul>
-    <li><strong>Strong:</strong> Identifies both failure modes: raw 92% accuracy hides weak rare-bug detection (needs MCC per error family) and the 18% false-positive rate caps best-of-64 precision regardless of N; recommends executable/schema checks and calibrated error-family rubrics.</li>
-    <li><strong>Partial:</strong> Notes the judge is noisy and suggests better judge prompts without explaining the class-imbalance metric flaw or best-of-N false-positive ceiling.</li>
-    <li><strong>Misconception:</strong> Assumes increasing rollouts from 64 to 256 will average out the judge&#x27;s 18% false positives.</li>
+    <li><strong>Strong answer:</strong> Identifies both failure modes: raw 92% accuracy hides weak rare-bug detection (needs MCC per error family) and the 18% false-positive rate caps best-of-64 precision regardless of N; recommends executable/schema checks and calibrated error-family rubrics.</li>
+    <li><strong>Partial answer:</strong> Notes the judge is noisy and suggests better judge prompts without explaining the class-imbalance metric flaw or best-of-N false-positive ceiling.</li>
+    <li><strong>Common trap:</strong> Assumes increasing rollouts from 64 to 256 will average out the judge&#x27;s 18% false positives.</li>
   </ul>
-  <h3>Layer 3 — Precise Terms, Course Anchors &amp; Scope Limits</h3>
-  <div class="table-wrap"><table><thead><tr><th>Term</th><th>Plain Anchor</th><th>Technical Role</th></tr></thead><tbody><tr><td><code>Terminal-Exclusion Macro-MCC</code></td><td>Balanced hit-and-miss score across error families that excludes fatal crashes from downstream quality buckets</td><td>CMU 11-768 Assignment 2 scoring rule that scores constant rubber-stamp judges at 0.000.</td></tr><tr><td><code>Verifier False-Positive Ceiling &amp; PDR/RTV</code></td><td>Upper limit on picking winners when a noisy judge accepts wrong tries, mitigated by distilling candidate summaries</td><td>CMU 11-768 Lecture 20 analysis of repeated sampling limits and tournament teacher-to-student copying.</td></tr></tbody></table></div>
-  <h4>Course Anchors</h4>
-  <ul><li><a href="https://github.com/mehtama1234/cmu-11768-ai-agents-concepts-research/blob/HEAD/analysis/why-ladder/terminal_exclusion_macro_mcc_eval.json" target="_blank" rel="noopener">CMU 11768 AI Agents · <code>analysis/why-ladder/terminal_exclusion_macro_mcc_eval.json</code></a> — Pins Assignment 2 4-family macro-MCC rubric and deterministic Lab 3.</li><li><a href="https://github.com/mehtama1234/cmu-11768-ai-agents-concepts-research/blob/HEAD/analysis/why-ladder/pass_at_k_verifier_ceiling_and_harness_opt.json" target="_blank" rel="noopener">CMU 11768 AI Agents · <code>analysis/why-ladder/pass_at_k_verifier_ceiling_and_harness_opt.json</code></a> — Pins Lecture 20 Pass@k verifier ceiling, PDR, and RTV.</li></ul>
-  <p><strong>Scope limits:</strong> Grounded in CMU 11-768 Assignment 2, Lecture 20, and deterministic Labs 3 and 5; MCC still requires separate auditing of explanation evidence quality.</p>
+  <h3>Key Terms, Course Foundations &amp; Limits</h3>
+  <div class="table-wrap"><table><thead><tr><th>Term</th><th>Plain-English Meaning</th><th>Role in This Topic</th></tr></thead><tbody><tr><td><strong>Terminal-Exclusion Macro-MCC</strong></td><td>Balanced hit-and-miss score across error families that excludes fatal crashes from downstream quality buckets</td><td>CMU 11-768 Assignment 2 scoring rule that scores constant rubber-stamp judges at 0.000.</td></tr><tr><td><strong>Verifier False-Positive Ceiling &amp; PDR/RTV</strong></td><td>Upper limit on picking winners when a noisy judge accepts wrong tries, mitigated by distilling candidate summaries</td><td>CMU 11-768 Lecture 20 analysis of repeated sampling limits and tournament teacher-to-student copying.</td></tr></tbody></table></div>
+  <h4>Related Course Guides</h4>
+  <ul><li><a href="https://github.com/mehtama1234/cmu-11768-ai-agents-concepts-research/blob/HEAD/analysis/why-ladder/terminal_exclusion_macro_mcc_eval.json" target="_blank" rel="noopener"><strong>AI Agents</strong></a> — Pins Assignment 2 4-family macro-MCC rubric and repeatable Lab 3.</li><li><a href="https://github.com/mehtama1234/cmu-11768-ai-agents-concepts-research/blob/HEAD/analysis/why-ladder/pass_at_k_verifier_ceiling_and_harness_opt.json" target="_blank" rel="noopener"><strong>AI Agents</strong></a> — Pins Lecture 20 Pass@k verifier ceiling, PDR, and RTV.</li></ul>
+  <p><strong>Where this evidence stops:</strong> Grounded in CMU 11-768 Assignment 2, Lecture 20, and repeatable Labs 3 and 5; MCC still requires separate auditing of explanation evidence quality.</p>
 </section>
 
 <section class="panel">
-  <p class="eyebrow">Signal Timeline</p>
-  <h3>Pinned Evidence Signals</h3>
-  <ul><li><code>2026-11-30</code> · <strong>baseline</strong> (course_anchor) — Baseline anchor from CMU 11-768 Fall 2026 covering Multi-Step Agent Evals, Macro-MCC &amp; Trajectory Distillation.</li></ul>
-  <p><a href="../watchlist.html">Open full Watchlist &amp; Source Checks →</a></p>
+  <p class="eyebrow">Evidence Timeline</p>
+  <h3>Source-Checked Evidence Notes</h3>
+  <ul><li><code>2026-11-30</code> · <strong>Baseline</strong> (Course Anchor) — Baseline anchor from CMU 11-768 Fall 2026 covering Multi-Step Agent Evals, Macro-MCC &amp; Motion path Distillation.</li></ul>
+  <p><a href="../watchlist.html">Open all Open Risks &amp; Evidence Notes →</a></p>
 </section></main>
-  <footer>Frontier Signal Atlas · Research drafts awaiting human review.</footer>
+  <footer><div>Frontier Signal Atlas · Draft — awaiting human review.</div><div style="margin-top:8px;font-size:12px;opacity:.85"><a href="../workbench.html">Review Desk</a> · <a href="../watchlist.html">Open Risks</a> · <a href="../opportunities.html">Stress Tests</a> · <a href="../prototypes.html">Live Demos</a> · <a href="../vision.html">Vision</a> · <a href="../digest.html">Summary</a> · <a href="../graph.html">Topic Map</a> · <a href="../search.html">Search</a> · <a href="../fleet.html">Course Library</a> · <a href="../opportunities-radar.html">2027–2031 Outlook</a> · <a href="../studio.html">Practice Studio</a> · <a href="../os/index.html">Workspace</a></div></footer>
   <script src="../labs.js"></script>
 </body>
 </html>

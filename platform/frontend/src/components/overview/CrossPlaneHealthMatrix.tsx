@@ -219,7 +219,7 @@ export function CrossPlaneHealthMatrix({
       <div style={{ marginTop: "1rem" }}>
         <div className="row" style={{ alignItems: "center", justifyContent: "space-between" }}>
           <div className="eyebrow">External release gates (honest HOLD)</div>
-          <span className="muted">claims_allowed: false until externally verified</span>
+          <span className="muted">Draft only (awaiting human sign-off) until externally verified</span>
         </div>
         <div className="attention-grid" style={{ marginTop: "0.5rem" }}>
           {externalGates.map((gate) => (

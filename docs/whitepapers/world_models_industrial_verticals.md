@@ -72,7 +72,7 @@ Each arena hits a different hard limit. Rare road events lack real recordings. R
 
 ## 4. Replacing 80% of Ten-Million-Mile Hazard Screening With a $500,000 Simulator Saves $7,500,000
 
-**Who Pays:** Autonomous vehicle operators, commercial shipping and power-grid weather desks, property insurers. Also, company software engineering teams pay for faster, safer testing. Each group faces high physical or financial losses when rare events go untested.
+**Who Pays:** Autonomous vehicle operators, commercial shipping and power-grid weather desks, property insurers. Also, enterprise software engineering teams pay for faster, safer testing. Each group faces high physical or financial losses when rare events go untested.
 
 **Unit Economics in Plain Numbers:** Suppose driving 10,000,000 real test miles to collect 100 rare hazards costs $1 per mile, or $10,000,000 total. Suppose a steering-controlled simulator costs $500,000 per year and handles 80% of rare-hazard screening before 2,000,000 targeted track miles ($2,000,000). Total spend drops from $10,000,000 to $2,500,000—a $7,500,000 net saving.
 
@@ -81,12 +81,12 @@ Each arena hits a different hard limit. Rare road events lack real recordings. R
 **Concrete Product Wedges:**
 1. **Steering-Reactive Hazard Pack:** A service that turns 100 real fleet near-misses into 10,000 steering-reactive camera-and-laser test scenarios.
 2. **Sharp-Peak Storm Ensemble Feed:** A 20-step, minute-scale weather forecast service for grid operators and insurers that outputs separate 120 mph storm branches instead of blurred averages.
-3. **Auto-Code Rule Verifier:** A plugin for company agents that turns written business workflows into runnable 5-line state checkers before live actions execute.
+3. **Auto-Code Rule Verifier:** A plugin for enterprise agents that turns written business workflows into runnable 5-line state checkers before live actions execute.
 
 ---
 
 ## 5. Scope Boundary: Draft Simulators Expand Coverage Without Replacing Closed-Track Safety or Conservation Laws
 
-1. **No Human-Approved Claims Yet (`claims_allowed: false`):** Tracked areas remain in `draft_awaiting_meaning_review` status until an independent human reviewer completes review.
+1. **No Human-Approved Claims Yet (`claims_allowed: false`):** All sections remain in draft awaiting human review status until an independent human reviewer completes review.
 2. **No Blanket Replacement for Real Testing:** Driving predictors, weather grids, and code simulators still require closed-track physical tests, conservation checks, and real environment feedback.
-3. **Pinned Course Anchors:** Tracked areas above are anchored to `frontier-signal-atlas` and `upenn-cis6280-world-models-concepts-research`.
+3. **Pinned Course Anchors:** All sections above are anchored to `frontier-signal-atlas` and `upenn-cis6280-world-models-concepts-research`.

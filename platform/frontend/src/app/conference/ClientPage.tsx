@@ -42,7 +42,7 @@ export default function ConferenceClientPage({ data }: { data: ConferencePageDat
   const [slideIndex, setSlideIndex] = useState<number>(0);
   const [showSpeakerNotes, setShowSpeakerNotes] = useState<boolean>(true);
   const [exportAlt, setExportAlt] = useState<string>(
-    "Frontier Signal Atlas conference deck figure with six-limit provenance.",
+    "Frontier Signal Atlas conference deck figure with six-limit source record.",
   );
   const [exportHand, setExportHand] = useState<[boolean, boolean, boolean]>([false, false, false]);
   const [exportReceipt, setExportReceipt] = useState<string>("");
@@ -177,7 +177,7 @@ export default function ConferenceClientPage({ data }: { data: ConferencePageDat
 
   const handleExportChecklist = (format: string, openChecks: number) => {
     setExportReceipt(
-      `Prepared ${format.toUpperCase()} conference deck packet (${openChecks} open manual checks, claims_allowed: false). Opening print dialog.`,
+      `Prepared ${format.toUpperCase()} conference deck packet (${openChecks} open manual checks, Draft only — awaiting human sign-off). Opening print dialog.`,
     );
     if (typeof window !== "undefined") window.print();
   };
@@ -188,15 +188,15 @@ export default function ConferenceClientPage({ data }: { data: ConferencePageDat
         kicker="Frontier Signal Atlas · Plain-Language Briefing Studio"
         title={
           <>
-            Keynote Slides, 20 Plain-Language Briefs &amp; <em>Visual Limit Diagrams</em>
+            Keynote Slides, Plain-Language Briefs &amp; <em>Visual Limit Diagrams</em>
           </>
         }
-        dek={`Turns ${data.constellationSummary.totalRepos} courses, ${data.constellationSummary.totalPackets} 5-step plain-language proofs (Why-Ladder), ${data.constellationSummary.totalLabs} interactive laptop labs, and ${data.landscapeSummary.totalTopics} topics (${data.landscapeSummary.totalSubtopics} subtopics) into clear slides.`}
+        dek="Turns foundational course mechanisms, laptop-reproducible verification tests, and physical hardware limits into clear stage presentations."
       />
 
       <div style={{ margin: "14px 0" }}>
         <BoundaryNote>
-          Every slide, report, and diagram stays a draft waiting for human approval (<code>claims_allowed: false</code>). Each item is locked to a source file fingerprint until a human checks its meaning.
+          Every slide, report, and diagram stays a Draft — awaiting human review (Draft only, awaiting human sign-off). Each item is locked to a verified source fingerprint until a human checks its meaning.
         </BoundaryNote>
       </div>
 
@@ -220,7 +220,7 @@ export default function ConferenceClientPage({ data }: { data: ConferencePageDat
               className={`journey-step ${activeTab === "deck" ? "active" : ""}`}
               onClick={() => setActiveTab("deck")}
             >
-              1. Slide Deck Presenter ({slides.length} Slides)
+              Slide Deck Presenter
             </button>
             <button
               type="button"
@@ -230,7 +230,7 @@ export default function ConferenceClientPage({ data }: { data: ConferencePageDat
               className={`journey-step ${activeTab === "whitepapers" ? "active" : ""}`}
               onClick={() => setActiveTab("whitepapers")}
             >
-              2. 20-Topic Plain-Language Reports ({data.topics.length})
+              Plain-Language Topic Reports
             </button>
             <button
               type="button"
@@ -240,12 +240,12 @@ export default function ConferenceClientPage({ data }: { data: ConferencePageDat
               className={`journey-step ${activeTab === "visuals" ? "active" : ""}`}
               onClick={() => setActiveTab("visuals")}
             >
-              3. Visual Diagrams, Charts &amp; Source Fingerprints
+              Visual Diagrams, Charts &amp; Source Fingerprints
             </button>
           </div>
 
           <div style={{ display: "flex", flexWrap: "wrap", gap: "8px", alignItems: "center" }}>
-            <StatusTag kind="reading">Draft waiting for human approval (claims_allowed: false)</StatusTag>
+            <StatusTag kind="reading">Draft — awaiting human review</StatusTag>
             <button
               type="button"
               className="btn-inline"
@@ -295,15 +295,12 @@ export default function ConferenceClientPage({ data }: { data: ConferencePageDat
                 onChange={(e) => handleDeckChange(e.target.value)}
                 style={{ minWidth: "280px", maxWidth: "460px" }}
               >
-                <option value="keynote">00 · Big-Picture Keynote (keynote briefing)</option>
-                {data.topics.map((topic, idx) => {
-                  const slideCount = Math.max(1, topic.subtopics.length) + 3;
-                  return (
-                    <option key={topic.id} value={topic.id}>
-                      {String(idx + 1).padStart(2, "0")} · {topic.title} ({slideCount} slides)
-                    </option>
-                  );
-                })}
+                <option value="keynote">Big-Picture Keynote</option>
+                {data.topics.map((topic) => (
+                  <option key={topic.id} value={topic.id}>
+                    {topic.title}
+                  </option>
+                ))}
               </select>
             </div>
 
@@ -413,7 +410,7 @@ export default function ConferenceClientPage({ data }: { data: ConferencePageDat
                   area={currentSlide.kicker}
                   title={currentSlide.title}
                   subtitle={currentSlide.plainSummary}
-                  footer={`Draft waiting for human approval (${data.reviewStatus} · claims_allowed: false)`}
+                  footer="Draft — awaiting human review · Draft only (awaiting human sign-off)"
                 />
                 <ul style={{ margin: 0, paddingLeft: "20px", display: "grid", gap: "8px" }}>
                   {currentSlide.bullets.map((b) => (
@@ -430,7 +427,7 @@ export default function ConferenceClientPage({ data }: { data: ConferencePageDat
                   heading={currentSlide.title}
                   points={currentSlide.doesNotShow ?? currentSlide.bullets}
                   status="reading"
-                  note={`Draft waiting for human approval (claims_allowed: false · ${data.reviewStatus})`}
+                  note="Draft — awaiting human review · Draft only (awaiting human sign-off)"
                 />
                 <ExportChecklist
                   alt={exportAlt}
@@ -531,7 +528,7 @@ export default function ConferenceClientPage({ data }: { data: ConferencePageDat
                         }}
                       >
                         <div className="eyebrow" style={{ color: "var(--teal)" }}>
-                          3-View Reality Check (Universities, Labs, Companies)
+                          Three-View Reality Check (Universities, Labs, Companies)
                         </div>
                         <p style={{ margin: 0, fontSize: "13px" }}>
                           <strong>University Theory:</strong> {currentSlide.threeLenses.academia_signal}
@@ -555,10 +552,10 @@ export default function ConferenceClientPage({ data }: { data: ConferencePageDat
             <div style={{ marginTop: "16px" }}>
               <StateBanner
                 tone="hold"
-                label={data.reviewStatus}
-                meaning="Draft waiting for human approval (claims_allowed: false)"
+                label={data.reviewStatus === "draft_awaiting_meaning_review" ? "Draft — awaiting human review" : data.reviewStatus}
+                meaning="Draft only (awaiting human sign-off)"
                 head={`Slide ${slideIndex + 1} · Limit Focus: ${formatLimitLabel(currentSlide.limit)}`}
-                line={`Grounded in ${data.constellationSummary.totalRepos} courses (${data.constellationSummary.totalPackets} briefs) and ${data.landscapeSummary.totalTopics} frontier topics.`}
+                line="Grounded in source-pinned course mechanisms, laptop-reproducible benchmarks, and primary papers."
               />
             </div>
 
@@ -583,7 +580,7 @@ export default function ConferenceClientPage({ data }: { data: ConferencePageDat
         </section>
       )}
 
-      {/* TAB 2: 20-TOPIC WHITEPAPER READER */}
+      {/* TAB 2: TOPIC WHITEPAPER READER */}
       {activeTab === "whitepapers" && (
         <div
           data-testid="conference-panel-whitepapers"
@@ -594,10 +591,10 @@ export default function ConferenceClientPage({ data }: { data: ConferencePageDat
             alignItems: "start",
           }}
         >
-          {/* Left Rail: Core AI Bottlenecks */}
-          <aside className="panel" aria-label="Core AI Bottlenecks selector">
+          {/* Left Rail: Frontier Topics */}
+          <aside className="panel" aria-label="Frontier Topics selector">
             <div className="eyebrow" style={{ color: "var(--teal)", marginBottom: "8px" }}>
-              Core AI Bottlenecks ({filteredTopics.length})
+              Frontier Topics
             </div>
             <input
               type="search"
@@ -626,10 +623,10 @@ export default function ConferenceClientPage({ data }: { data: ConferencePageDat
                     }}
                   >
                     <span style={{ fontWeight: 600, fontSize: "13px" }}>
-                      {index + 1}. {topic.title}
+                      {topic.title}
                     </span>
                     <span className="muted" style={{ fontSize: "11px" }}>
-                      {formatLimitLabel(topic.primaryLimit)} · {topic.subtopicCount} subtopics · {topic.maturity}
+                      {formatLimitLabel(topic.primaryLimit)} · {topic.maturity}
                     </span>
                   </button>
                 );
@@ -652,17 +649,16 @@ export default function ConferenceClientPage({ data }: { data: ConferencePageDat
               >
                 <div>
                   <div className="eyebrow" style={{ color: "var(--teal)" }}>
-                    {formatLimitLabel(activeTopic.primaryLimit)} · {activeTopic.maturity} ·{" "}
-                    {activeTopic.subtopicCount} subtopics
+                    {formatLimitLabel(activeTopic.primaryLimit)} · {activeTopic.maturity}
                   </div>
                   <h2 style={{ margin: "4px 0 6px" }}>{activeTopic.title}</h2>
                   <div style={{ display: "flex", flexWrap: "wrap", gap: "6px", alignItems: "center" }}>
                     <StatusTag kind={activeTopic.claimsAllowed ? "company" : "reading"}>
                       {activeTopic.claimsAllowed
-                        ? "Human approved (claims_allowed: true)"
-                        : "Draft waiting for human approval (claims_allowed: false)"}
+                        ? "Human approved"
+                        : "Draft only (awaiting human sign-off)"}
                     </StatusTag>
-                    <span className="palette-group">{activeTopic.reviewStatus}</span>
+                    <span className="palette-group">{activeTopic.reviewStatus === "draft_awaiting_meaning_review" ? "Draft — awaiting human review" : activeTopic.reviewStatus}</span>
                   </div>
                 </div>
                 <div style={{ display: "flex", flexWrap: "wrap", gap: "8px", alignItems: "center" }}>
@@ -780,9 +776,9 @@ export default function ConferenceClientPage({ data }: { data: ConferencePageDat
                 />
               </div>
 
-              {/* 3-Lens Triangulation */}
+              {/* Three-View Triangulation */}
               <div style={{ marginBottom: "18px" }}>
-                <h3 style={{ margin: "0 0 10px" }}>3-View Reality Check (Universities, Labs, and Real Companies)</h3>
+                <h3 style={{ margin: "0 0 10px" }}>Three-View Reality Check (Universities, Labs, and Real Companies)</h3>
                 <div
                   style={{
                     display: "grid",
@@ -841,17 +837,17 @@ export default function ConferenceClientPage({ data }: { data: ConferencePageDat
                 </div>
               )}
 
-              {/* SHA-256 Source Pin */}
+              {/* Verified Source Fingerprint Pin */}
               <StateBanner
                 tone={activeTopic.claimsAllowed ? "calm" : "hold"}
-                label={activeTopic.reviewStatus}
+                label={activeTopic.reviewStatus === "draft_awaiting_meaning_review" ? "Draft — awaiting human review" : activeTopic.reviewStatus}
                 meaning={
                   activeTopic.claimsAllowed
-                    ? "Human approved (claims_allowed: true)"
-                    : "Draft waiting for human approval (claims_allowed: false)"
+                    ? "Human approved"
+                    : "Draft only (awaiting human sign-off)"
                 }
                 head={`Pinned Source: ${activeTopic.anchorRepo}/${activeTopic.anchorPath}`}
-                line={`File fingerprint (SHA-256): ${activeTopic.sourceSha256 || "not recorded"}`}
+                line={`Verified source fingerprint: ${activeTopic.sourceSha256 || "not recorded"}`}
               />
             </section>
           ) : (
@@ -862,7 +858,7 @@ export default function ConferenceClientPage({ data }: { data: ConferencePageDat
         </div>
       )}
 
-      {/* TAB 3: 2.5D VISUALS, CHARTS & PROVENANCE BOARDS */}
+      {/* TAB 3: 2.5D VISUALS, CHARTS & SOURCE RECORD BOARDS */}
       {activeTab === "visuals" && (
         <div data-testid="conference-panel-visuals" style={{ display: "grid", gap: "18px" }}>
           <section className="panel" aria-label="6 Fundamental Limits 2.5D Isometric Gallery">
@@ -935,7 +931,7 @@ export default function ConferenceClientPage({ data }: { data: ConferencePageDat
             </section>
           </PanelBoundary>
 
-          <section className="panel" aria-label="Sealed Provenance Board">
+          <section className="panel" aria-label="Sealed Source Record Board">
             <div style={{ marginBottom: "10px", display: "flex", justifyContent: "space-between", alignItems: "center", flexWrap: "wrap", gap: "8px" }}>
               <div>
                 <div className="eyebrow" style={{ color: "var(--teal)" }}>
@@ -943,7 +939,7 @@ export default function ConferenceClientPage({ data }: { data: ConferencePageDat
                 </div>
                 <h2 style={{ margin: "4px 0 0" }}>Sealed Evidence Board (Drafts Waiting for Human Approval)</h2>
               </div>
-              <StatusTag kind="reading">Draft waiting for human approval (claims_allowed: false)</StatusTag>
+              <StatusTag kind="reading">Draft — awaiting human review</StatusTag>
             </div>
             <EvSealedBoard />
           </section>

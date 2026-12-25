@@ -32,7 +32,7 @@ review_status: draft_awaiting_meaning_review
 
 # Catalog Arithmetic Shows Single-User Word Writing Uses Just 0.34% of an H100 Calculator
 
-| Chip | Peak Math (TFLOP/s) | Wire Speed (TB/s) | Balance Point (Ops/Byte) | Single-Word Use |
+| Chip | Peak Math (TRILLION MATH OPS PER SECOND/s) | Wire Speed (TB/s) | Balance Point (Ops/Byte) | Single-Word Use |
 | --- | ---: | ---: | ---: | ---: |
 | `h100_sxm_80gb` | 989.0 | 3.35 | 295.22 | **0.34%** |
 | `b200_192gb` | 2250.0 | 8.00 | 281.25 | **0.36%** |
@@ -64,7 +64,7 @@ review_status: draft_awaiting_meaning_review
 
 - **Problem:** Normally each stored number uses 16 binary digits (`65,536` values). Shrinking to 4 binary digits (`16` values) cuts wire data **4x** (`BitSmith`).
 - **Why It Is Hard:** Suppose 99 numbers sit in `0.01..0.50` and 1 spike hits `50.0`. Stretching `16` values across `0..50` makes steps `3.1` wide, rounding all 99 to `0`.
-- **Physical Fix 1:** Use `(x / 10) * (w * 10) = x * w` to shrink `50.0` down to `5.0` before rounding (`SmoothQuant` / `AWQ`).
+- **Physical Fix 1:** Use `(x / 10) * (w * 10) = x * w` to shrink `50.0` down to `5.0` before rounding (`Scale-balancing rounding` / `AWQ`).
 - **Physical Fix 2:** Move the worst spikes into a tiny 16-bit side list (`SVDQuant`) or scale every `16` numbers separately (`NVFP4`).
 - **Hard Limit:** `information` and `waiting_or_movement`.
 
@@ -112,7 +112,7 @@ review_status: draft_awaiting_meaning_review
 
 - **Stop-on-error Pre-launch:** Checks 7 safety oversight gates before authorizing production execution; any missing gate returns `BLOCKED_FOR_PRODUCTION_ACCEPTANCE`.
 - **Governed Small live tests:** Snapshots live serving state, applies candidate thresholds, and probes real wait time.
-- **Automatic Rollback:** If wait time breaches the cap, RooflineOS immediately restores the prior policy and logs a SHA-256 receipt.
+- **Automatic Rollback:** If wait time breaches the cap, RooflineOS immediately restores the prior policy and logs a verified source fingerprint receipt.
 - **Cross-Plane Loop:** Atlas sends `?handoff_b64=` plans to RooflineOS; RooflineOS sends `?drift_b64=` breach proposals back to Atlas `/blind`.
 
 <!-- Speaker Notes: Planning math is never allowed to silently modify production traffic. Every policy change snapshots first, probes wait time, rolls back automatically on breach, and routes drift to a human reviewer. -->
@@ -135,8 +135,8 @@ review_status: draft_awaiting_meaning_review
 
 - **Who Pays:** Cloud serving fleets, private company clusters, consumer GPU developers, and battery-powered industrial sensor makers.
 - **Plain Unit Economics:** Suppose a `100`-chip cluster rents at `$3` per chip-hour (`$300` per hour, or `$216,000` per month). Cutting wire data `4x` and separating prompt pools can serve `3x` more users per chip, saving `$144,000` monthly.
-- **Build vs. Buy:** Buying raw chips is table stakes; durable value sits in placement compilers, safe small live test rollbacks, and outlier-protected 4-bit pipelines.
-- **Open vs. Proprietary Moats:** Open chip specs are public; proprietary moats hold in cross-chip live readings, verified pre-launch gates, and automated rollback logs.
+- **Build vs. Buy:** Buying raw chips is table stakes; durable value sits in placement compilers, safe small live test rollbacks, and outlier-protected 4-bit workflows.
+- **Open vs. Proprietary Lasting Advantages:** Open chip specs are public; proprietary lasting advantages hold in cross-chip live readings, verified pre-launch gates, and automated rollback logs.
 - **Concrete Product Wedges:** Hardware-aware serving routers (`ElasticServe`), 4-bit conversion kits (`BitSmith`), `256 KB` edge compilers (`TinyForge`), and multi-server cluster planners (`ClusterCoPilot`).
 
 <!-- Speaker Notes: Hardware teams pay directly for measurable chip savings. Any tool that turns a 100-chip serving bill into a 35-chip serving bill with automated wait-time rollback pays for itself in weeks. -->

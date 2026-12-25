@@ -10,11 +10,11 @@ review_status: draft_awaiting_meaning_review
 ## Virtual screening shrinks million-option lists in hours while chemistry, living cells, and physics decide outcomes
 
 - How structure models speed up protein and crystal screening before synthesis begins.
-- Why real synthesis rules and physical lab output speed still decide total discovery speed.
+- Why real synthesis rules and physical lab work done per second still decide total discovery speed.
 - How learned physics shortcut models cut simulation time while requiring conservation checks.
 - Where closed-loop robotic labs turn negative experiments into durable private data advantages.
 
-<!-- Speaker Notes: Welcome to Topic 14 on AI for science, biology, and materials. Today we look at where scientific models speed up discovery and where physical tests, quantum checks, and conservation laws stay hard limits. -->
+<!-- Speaker Notes: Welcome to this session on AI for science, biology, and materials. Today we look at where scientific models speed up discovery and where physical tests, quantum checks, and conservation laws stay hard limits. -->
 
 ---
 
@@ -112,7 +112,7 @@ review_status: draft_awaiting_meaning_review
 
 - **Who Pays:** Drug makers, battery and semiconductor manufacturers, energy grids, insurers, and agricultural firms exposed to extreme weather.
 - **Plain Unit Economics:** Suppose 1 failed late-stage drug trial costs $200,000,000. Catching 1 bad candidate early via cell assays saves $200,000,000 against a $2,000,000 screen.
-- **Where Durable Value Sits:** Open shape predictors turn into cheap look-alikes virtual screening. Durable value sits in proprietary failed-batch datasets, calibrated robotic wet labs, and certified physics-checked forecasts.
+- **Where Durable Value Sits:** Open shape predictors commoditize virtual screening. Durable value sits in proprietary failed-batch datasets, calibrated robotic wet labs, and certified physics-checked forecasts.
 - **Build vs. Buy:** Mid-size labs should buy cloud weather and shape tools, while building private wet-lab assay data tied to their own target molecules.
 - **Concrete Product Wedges:** Automated furnace recipe planners, physics-guarded extreme storm risk feeds for insurers, and closed-loop contract wet-lab testing services.
 
@@ -124,9 +124,9 @@ review_status: draft_awaiting_meaning_review
 
 # All Four Scientific AI Briefs Remain Unapproved Drafts Without Executed Wet-Lab or Clinical Trials
 
-- **No Human-Approved Production Claims Yet (`claims_allowed: false`):** Tracked areas remain in `draft_awaiting_meaning_review` until independent human sign-off.
+- **No Human-Approved Production Claims Yet (`claims_allowed: false`):** All sections remain in draft awaiting human review until independent human sign-off.
 - **No Clinical, Regulatory, or Wet-Lab Yield Guarantees:** All mechanisms come from pinned research summaries, not executed laboratory trials or clinical approvals.
 - **Pinned Anchor Repository:** `frontier-signal-atlas` (`data/frontier-sources-2026.md`).
-- **Full Exact source record:** Every subtopic maps directly to `platform/frontend/src/data/frontier-landscape.json` and its recorded SHA-256 hash.
+- **Full Source Record:** Every subtopic maps directly to `platform/frontend/src/data/frontier-landscape.json` and its recorded verified source fingerprint.
 
 <!-- Speaker Notes: All four scientific subtopics on these slides are pinned to their exact repository hashes and stay at claims_allowed: false until independent human review. Thank you. -->

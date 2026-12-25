@@ -14,7 +14,7 @@ review_status: draft_awaiting_meaning_review
 - How soft force-limiting control prevents jamming during tight physical contact.
 - Why working with natural momentum and verified recovery zones keeps robots stable.
 
-<!-- Speaker Notes: Welcome to Topic 17. Today we trace how modern generators build sharp media in few steps and how real robots grab, push, and balance without jamming or falling. Every explanation starts from zero background. -->
+<!-- Speaker Notes: Welcome. Today we trace how modern generators build sharp media in few steps and how real robots grab, push, and balance without jamming or falling. Every explanation starts from zero background. -->
 
 ---
 
@@ -128,11 +128,11 @@ review_status: draft_awaiting_meaning_review
 
 # Evidence Boundary: Draft Claims Require Human Review and Live Hardware Accuracy check
 
-- **No Human-Approved Production Claims (`claims_allowed: false`):** All four subtopics remain `draft_awaiting_meaning_review` until human review completes.
+- **No Human-Approved Production Claims (`claims_allowed: false`):** All four subtopics remain draft awaiting human review until human review completes.
 - **No Uncalibrated Hardware Guarantees:** Certified recovery zones and contact force bounds depend on accurate physical friction and mass stored numbers.
 - **No Unpinned Numbers:** Every claim traces to real anchor repositories in Frontier Signal Atlas:
-  - `mit-6s184-flow-matching-diffusion-concepts-research`
-  - `mit-64210-robotic-manipulation-concepts-research`
-  - `mit-68210-underactuated-robotics-concepts-research`
+ - `mit-6s184-flow-matching-diffusion-concepts-research`
+ - `mit-64210-robotic-manipulation-concepts-research`
+ - `mit-68210-underactuated-robotics-concepts-research`
 
-<!-- Speaker Notes: Keep the evidence boundary clear. These mechanisms capture straight paths, full action plans, soft contact, and safe-zone recovery. Live physical accuracy check and human meaning review remain mandatory before production sign-off. Thank you. -->
+<!-- Speaker Notes: Keep the evidence boundary clear. These mechanisms capture straight paths, full action plans, soft contact, and safe-zone recovery. Live physical accuracy check and human review remain mandatory before production sign-off. Thank you. -->

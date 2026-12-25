@@ -261,9 +261,11 @@ def main() -> int:
 </body>
 </html>
 """
+    from plain_text_rewriter import rewrite_html_visible
+
     out_path = ROOT / "site" / "fleet.html"
     out_path.parent.mkdir(parents=True, exist_ok=True)
-    out_path.write_text(out_html, encoding="utf-8")
+    out_path.write_text(rewrite_html_visible(out_html), encoding="utf-8")
 
     manifest_out = ROOT / "data" / "fleet-launcher.json"
     manifest_out.parent.mkdir(parents=True, exist_ok=True)

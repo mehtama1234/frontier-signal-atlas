@@ -81,10 +81,10 @@ function WhitespaceQuadrantChart() {
   return (
     <svg viewBox="0 0 640 340" role="img" aria-label="2x2 Startup Whitespace Quadrant Map" style={{ width: "100%", height: "auto", display: "block", borderRadius: "10px", background: "#fbf8f2", border: "1px solid #dccfba" }}>
       <rect x="330" y="28" width="286" height="132" rx="6" fill="#9b4019" fillOpacity="0.11" stroke="#9b4019" strokeWidth="1.4" strokeDasharray="5 4" />
-      <text x="473" y="47" textAnchor="middle" fontSize="11" fontWeight="700" fill="#9b4019">UNCLAIMED WHITESPACE (HIGH MOAT · LOW CROWDING)</text>
+      <text x="473" y="47" textAnchor="middle" fontSize="11" fontWeight="700" fill="#9b4019">UNCLAIMED WHITESPACE (HIGH LASTING EDGE · LOW CROWDING)</text>
       <line x1="64" y1="168" x2="616" y2="168" stroke="#b9a98f" strokeWidth="1.2" />
       <line x1="330" y1="24" x2="330" y2="304" stroke="#b9a98f" strokeWidth="1.2" />
-      <text x="330" y="328" textAnchor="middle" fontSize="11" fontWeight="700" fill="#211a16">Thin Wrapper ← Hard Wall Solved → Deep Technical Moat</text>
+      <text x="330" y="328" textAnchor="middle" fontSize="11" fontWeight="700" fill="#211a16">Thin Wrapper ← Hard Wall Solved → Deep Lasting Edge</text>
       <text x="20" y="168" textAnchor="middle" fontSize="11" fontWeight="700" fill="#211a16" transform="rotate(-90 20 168)">Crowded → Unclaimed</text>
       <text x="195" y="192" textAnchor="middle" fontSize="10.5" fill="#6b5f54">CROWDED COMMODITIES</text>
       <circle cx="128" cy="224" r="6" fill="#b9a98f" /><text x="140" y="228" fontSize="11.5" fill="#54493f">Generic Chat Wrappers</text>
@@ -103,7 +103,7 @@ function WhitespaceQuadrantChart() {
 function HorizonTimelineChart() {
   const cols = [
     { head: "2026–2027 · Now", accent: false, items: ["4-bit serving & split prompt/word routing", "Exact pass-fail checks & locked tool badges", "Soft-spring robots & symmetry bio models"] },
-    { head: "2028–2029 · Next Wall", accent: true, items: ["Grid power, cooling & inter-chip wire limits", "Multi-agent handoffs & tamper-proof specs", "Rare physical contact & wet-lab throughput"] },
+    { head: "2028–2029 · Next Wall", accent: true, items: ["Grid power, cooling & inter-chip wire limits", "Multi-agent handoffs & tamper-proof specs", "Rare physical contact & wet-lab work per second"] },
     { head: "2030–2031 · Mature Stack", accent: false, items: ["Smart power-grid AI routing per watt & task", "Checked software OS & signed audit logs", "Closed-loop labs trained on real failures"] },
   ];
   return (

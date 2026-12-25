@@ -93,13 +93,10 @@ export default function SotaLandscapeMap() {
         <div className="sd-card-head">
           <div>
             <div className="eyebrow">
-              COMPLETE FRONTIER TAXONOMY · {sotaData.theme_count} TOPICS · {sotaData.subtopic_count} SUBTOPICS
+              FRONTIER MECHANISM TAXONOMY · THEORY, LABS &amp; PRODUCTION
             </div>
-            <h2 className="sd-h2">Topics, Subtopics, Research Problems &amp; 3-Lens Solution Approaches</h2>
+            <h2 className="sd-h2">Open Research Problems &amp; First-Principles Solution Approaches</h2>
           </div>
-          <span className="sd-badge" data-testid="sota-shown-count">
-            {totalShown} / {sotaData.subtopic_count} subtopics shown
-          </span>
         </div>
 
         <div className="sd-filter-bar" style={{ marginBottom: 10 }}>
@@ -109,7 +106,7 @@ export default function SotaLandscapeMap() {
               type="search"
               value={query}
               onChange={(e) => setQuery(e.target.value)}
-              placeholder="Search topics, research problems, solution approaches, or repos..."
+              placeholder="Search topics, research problems, or solution approaches..."
               data-testid="sota-search-input"
             />
           </label>
@@ -120,10 +117,10 @@ export default function SotaLandscapeMap() {
             className="sd-select"
             data-testid="sota-theme-select"
           >
-            <option value="all">All {THEMES.length} Topics ({sotaData.subtopic_count} subtopics)</option>
-            {THEMES.map((th, i) => (
+            <option value="all">All Frontier Topics</option>
+            {THEMES.map((th) => (
               <option key={th.id} value={th.id}>
-                {i + 1}. {th.title} ({th.subtopics.length})
+                {th.title}
               </option>
             ))}
           </select>
@@ -167,7 +164,7 @@ export default function SotaLandscapeMap() {
             <div>
               <div className="eyebrow">
                 <Layers3 size={12} style={{ display: "inline", marginRight: 4 }} />
-                TOPIC · {th.subtopics.length} SUBTOPICS
+                FRONTIER TOPIC
               </div>
               <h3 className="sd-h2">{th.title}</h3>
               <p className="sd-lede" style={{ margin: "2px 0 0" }}>{th.plain_question}</p>

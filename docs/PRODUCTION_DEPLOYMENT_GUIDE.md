@@ -25,6 +25,6 @@ This guide takes **Frontier Signal Atlas** from local/GitHub Pages mode to a ful
 
 ## 4. Enterprise Security & Community Governance Checklist
 
-- Keep `ALLOW_UNAUTHENTICATED_REVIEWER_ACTIONS=false` in production so all `POST/PUT/PATCH/DELETE /api/v1/*` mutations require signed reviewer tokens.
+- Keep `ALLOW_UNAUTHENTICATED_REVIEWER_ACTIONS=false` in production so all `POST/PUT/PATCH/DELETE /api/v1/*` mutations require signed reviewer word pieces.
 - Enable automated daily `pg_dump` backups (already verified by `platform/backend/tests/test_postgres_backup_restore.py`).
 - Keep every newly ingested trend, whitepaper, and deck at `review_status: "draft_awaiting_meaning_review"` and `claims_allowed: false` until a verified reviewer logs an Accept decision in `/blind`.

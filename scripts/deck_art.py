@@ -101,7 +101,7 @@ def memory_scene(n: int = 1, focus: bool = True) -> str:
     for a in range(2):
         for b in range(2):
             S.box(13.8 + a * 3.9, 3.2 + b * 3, 1.6, 3.2, 2.4, 1.2, key=31 + a + b * .1)
-    S.callout((4, 5, 5.2), -50, -60, "1", "Memory stack (HBM)", state="focus" if focus else "", side="above")
+    S.callout((4, 5, 5.2), -50, -60, "1", "Memory stack", state="focus" if focus else "", side="above")
     S.callout((9.5, 5, 1.3), 10, 70, "A", "Wires to the chip", side="below")
     S.callout((19, 6, 2.8), 70, -50, "B", "Math cores that wait for data", side="right")
     return S.figure(

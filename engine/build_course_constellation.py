@@ -152,8 +152,16 @@ def scan_workspace(workspace_root: Path) -> dict:
 
 
 def render_hub_html(data: dict) -> str:
-    payload = json.dumps(data, ensure_ascii=False).replace("</", "<\\/")
-    t = data["totals"]
+    import sys
+
+    scripts_dir = str(Path(__file__).resolve().parents[1] / "scripts")
+    if scripts_dir not in sys.path:
+        sys.path.insert(0, scripts_dir)
+    from plain_text_rewriter import rewrite_json_strings
+
+    clean_data = rewrite_json_strings(data)
+    payload = json.dumps(clean_data, ensure_ascii=False).replace("</", "<\\/")
+    t = clean_data["totals"]
     return f"""<!doctype html>
 <html lang="en" data-theme="paper">
 <head>
@@ -355,9 +363,16 @@ def main() -> int:
     fe_json.parent.mkdir(parents=True, exist_ok=True)
     fe_json.write_text(payload_str, encoding="utf-8")
 
+    import sys
+
+    scripts_dir = str(atlas / "scripts")
+    if scripts_dir not in sys.path:
+        sys.path.insert(0, scripts_dir)
+    from plain_text_rewriter import rewrite_html_visible
+
     out_html = atlas / "site" / "courses-hub.html"
     out_html.parent.mkdir(parents=True, exist_ok=True)
-    out_html.write_text(render_hub_html(data), encoding="utf-8")
+    out_html.write_text(rewrite_html_visible(render_hub_html(data)), encoding="utf-8")
     print(json.dumps({"json": str(out_json), "html": str(out_html), "totals": data["totals"]}, indent=2))
     return 0
 

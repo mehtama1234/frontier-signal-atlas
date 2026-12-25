@@ -61,7 +61,7 @@ Generating a neat code draft is cheap, while proving that the draft obeys every 
 *Routine bug fixes, migrations, and test updates flow through isolated check workflows with machine-checked proof logs.*
 
 - **What Changes First (2027–2028):** Engineering teams shift from reading raw automated edits line by line to writing explicit change rules, automated property checks, and isolated test rooms that filter drafts automatically.
-- **Next Bottleneck (2028–2030):** Stating exact business intent and keeping ownership rule lists current as products evolve becomes the primary bottleneck for senior engineers.
+- **Next Slowest step (2028–2030):** Stating exact business intent and keeping ownership rule lists current as products evolve becomes the primary slowest step for senior engineers.
 - **What Stays Hard Through 2031:** Automated gates only enforce rules that someone explicitly specified. Unstated product trade-offs and long-term design remain human decisions.
 - **Everyday 2031 Picture:** Routine bug fixes, migrations, and test updates pass through automated verified workflows while engineers focus on system rules, security boundaries, and product design.
 
@@ -69,9 +69,9 @@ Generating a neat code draft is cheap, while proving that the draft obeys every 
 <!-- section:commercial -->
 *Enterprise software buyers fund automated test setups, permissioned merge gates, and verifiable regression checks.*
 
-- **Who Buys:** Mid-to-large engineering organizations, enterprise modernization teams, and security-strict fintech, healthcare, and core servers and tools companies.
+- **Who Buys:** Mid-to-large engineering organizations, company modernization teams, and security-strict fintech, healthcare, and core servers and tools companies.
 - **Winning Product Categories:** Ownership-rule checkers, automated property-test generators, isolated replay test rooms for coding agents, and verified legacy-code migration workflows.
-- **Lasting Advantage vs. Commodity:** Raw code autocomplete becomes built-in and cheap. Verifiable merge gates that cut escaped production bugs and human review hours command lasting enterprise budgets.
+- **Lasting Advantage vs. Commodity:** Raw code autocomplete becomes built-in and cheap. Verifiable merge gates that cut escaped production bugs and human review hours command lasting company budgets.
 - **How Buyers Measure Value:** Buyers pay for faster safe releases and lower incident rates, not for generating more lines of unchecked code.
 
 *Draft under human review.*

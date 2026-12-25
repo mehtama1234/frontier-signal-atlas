@@ -93,14 +93,14 @@ Over the next 3 to 5 years, technical safety shifts from polite prompt instructi
 2. **Unit Economics in Plain Numbers:** Suppose 1 unauthorized data leak or wrong payment costs $500,000 in losses and fines. Spending $40,000 per year on exact, repeatable external permission locks and private red-team audits yields a 12.5-to-1 risk reduction on a single blocked incident.
 3. **Where Durable Value Sits (Build vs. Buy, Open vs. Proprietary):** Prompt-only safety filters are thin, easy to copy. Also, bypassable. Durable commercial value sits in exact, repeatable least-privilege tool gateways, continuously refreshed private red-team test suites. Also, auditable policy-switch controls. Most large companies should buy hardened tool gateways and third-party red-team audits while setting internal approval rules themselves.
 4. **Concrete Product Wedges:**
-   - **Exact, repeatable Agent Tool Gateways:** External software locks that verify user identity, spending caps, and read-versus-write permissions outside the model.
-   - **Private Red-Team Audit Suites:** Held-out adversarial testing services that stress-test agent deployments before every release and log exact pass-fail receipts.
-   - **Policy-Scoped Preference Routers:** Safety oversight tools that let distinct company teams enforce separate, explicit rules instead of one blended score.
+ - **Exact, repeatable Agent Tool Gateways:** External software locks that verify user identity, spending caps, and read-versus-write permissions outside the model.
+ - **Private Red-Team Audit Suites:** Held-out adversarial testing services that stress-test agent deployments before every release and log exact pass-fail receipts.
+ - **Policy-Scoped Preference Routers:** Safety oversight tools that let distinct company teams enforce separate, explicit rules instead of one blended score.
 
 ---
 
 ## 5. Evidence Boundary: Draft Claims Require Human Review and Live Security Audits
 
-1. **No Human-Approved Claims Yet (`claims_allowed: false`):** Every subtopic in this brief remains in `draft_awaiting_meaning_review` status until an independent human reviewer completes Meaning Review.
+1. **No Human-Approved Claims Yet (`claims_allowed: false`):** Every subtopic in this brief remains in draft awaiting human review status until an independent human reviewer completes human review.
 2. **No Universal Staying true to human goals Formula:** Mechanical checkers fail when tests are incomplete, separate group policies require explicit safety oversight choices, and causal value swapping can miss redundant backup circuits.
 3. **Pinned Anchor Repositories:** All 4 sections trace directly to `stanford-cs336-lm-from-scratch-concepts-research`, `stanford-cs329h-human-preferences-concepts-research`, and `ai-safety-mechanistic-interp-concepts-research`.

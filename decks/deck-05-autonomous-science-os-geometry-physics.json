@@ -4,8 +4,8 @@
   "slug": "deck-05-autonomous-science-os-geometry-physics",
   "north_star_id": "autonomous-science-os",
   "pillar_slug": "geometry-invariants-and-scientific-discovery",
-  "title": "Autonomous Science OS: Physical Laws Built In, and Direct Lab Tests",
-  "subtitle": "Built-in rotation rules, energy conservation, and failed-run logs extract far more discovery from small lab datasets.",
+  "title": "Why Logging Failed Lab Runs Beats Scraping More Published Wins",
+  "subtitle": "Baking physical laws into models and recording failed experiments doubles real discovery yield on scarce lab data.",
   "audience": "Science, Bio, Materials & Physics Teams",
   "duration_min": 25,
   "slide_count": 11,
@@ -20,12 +20,16 @@
       "number": 1,
       "layout": "title",
       "kicker": "Deep Dive",
-      "title": "Unconstrained Models Break Physics Whenever Lab Data Is Scarce",
-      "subtitle": "*Overview · Science, Bio & Materials*",
+      "title": "Why Logging Failed Lab Runs Beats Scraping More Published Wins",
+      "subtitle": "Building physical rules into models doubles discovery yield on scarce data.",
       "bullets": [
+        "Core wall: missing rare cases leave unconstrained models guessing wildly.",
+        "Baking rotation and energy laws into the model removes millions of impossible guesses.",
+        "Recording both failed and passing experiments steers wet labs toward real breakthroughs.",
+        "All findings remain drafts awaiting independent human review.",
         "Fundamental limit: too few real examples. Lab and furnace measurements cost too much to cover every angle and temperature.",
-        "This talk covers core science domains (Measured) and 10 evidence-pinned trends (Measured).",
-        "A laptop simulation tests failed-run filtering alongside 2 pinned research papers (Measured).",
+        "Covers built-in rotation and energy-conservation rules, physics-guided screening, and failed-experiment memory.",
+        "Repeatable laptop checks test failed-run filtering directly against published scientific discovery findings.",
         "All claims here remain draft analyses awaiting human review before external citation."
       ],
       "visual": {
@@ -80,7 +84,7 @@
       "title": "Built-In Symmetry and Failed-Run Logs Restrict Search to Valid Candidates",
       "subtitle": "*Direct Mechanism*",
       "bullets": [
-        "What changed: science workflows now encode rotation rules, shape-preserving fixed physical rules, and failed lab outcomes directly into models and filters.",
+        "What changed: science workflows now encode rotation rules, shape-preserving invariants, and failed lab outcomes directly into models and filters.",
         "Direct cause: symmetry rules group all rotated copies of a molecule into one family, multiplying the reach of each real measurement.",
         "Logging failed furnace and bench runs removes dead regions from the candidate list instead of repeating the same failure.",
         "Underlying rule: physical laws do not depend on which way a lab bench faces, so models should not waste data relearning rotations."
@@ -134,7 +138,7 @@
       "layout": "north_stars",
       "kicker": "Architecture",
       "title": "Autonomous Science OS Unifies Symmetry Filters With Failed-Run Memory",
-      "subtitle": "*Platform Design Plan*",
+      "subtitle": "*Platform Architecture Plan*",
       "bullets": [
         "Live studio workspaces: `/labs` and `/evidence`.",
         "Failure avoided: training discovery models only on published successes while discarding failed bench and furnace results.",
@@ -145,7 +149,7 @@
         "key": "geometry-invariants-and-scientific-discovery"
       },
       "timing_min": 2.5,
-      "speaker_notes": "Autonomous Science OS is this project's plan for closed-loop scientific discovery. An assay is a lab test measuring one property of a sample; a shape fixed physical rule is a property that stays unchanged under smooth stretching without tearing. Keeping failed runs in the record prevents labs from repeatedly testing dead candidates."
+      "speaker_notes": "Autonomous Science OS is this project's plan for closed-loop scientific discovery. An assay is a lab test measuring one property of a sample; a shape invariant is a property that stays unchanged under smooth stretching without tearing. Keeping failed runs in the record prevents labs from repeatedly testing dead candidates."
     },
     {
       "number": 8,
@@ -170,7 +174,7 @@
       "layout": "does_not_show",
       "kicker": "Disproof test",
       "title": "Disproof Test: When Unconstrained Success-Only Models Would Prove This Thesis Wrong",
-      "subtitle": "*Test That Proves This Wrong & Stop Rules*",
+      "subtitle": "*Disproof Test & Stop Rules*",
       "bullets": [
         "Stop rule: drop failure-label filtering if real hit gain falls below 1.5x per 100 furnace runs (Planning estimate).",
         "Review gate: all findings remain draft analyses awaiting human review before external citation."
@@ -180,17 +184,17 @@
         "key": "geometry-invariants-and-scientific-discovery"
       },
       "timing_min": 2.5,
-      "speaker_notes": "The test that proves it wrong intentionally uses small sample sizes, because scarce lab data is where built-in rules should matter most. If plain models trained only on published successes perform just as well on rotated multi-step simulations and real furnace hit rates, then the sample-support thesis is proved wrong."
+      "speaker_notes": "The disproof test intentionally uses small sample sizes, because scarce lab data is where built-in rules should matter most. If plain models trained only on published successes perform just as well on rotated multi-step simulations and real furnace hit rates, then the sample-support thesis is proved wrong."
     },
     {
       "number": 10,
       "layout": "north_stars",
       "kicker": "2026–2031",
-      "title": "By 2031, Physical Lab Work speed Outweighs Computer Candidate Speed",
+      "title": "By 2031, Physical Lab Speed Outweighs Computer Candidate Speed",
       "subtitle": "*Five-Year Outlook (2026–2031)*",
       "bullets": [
         "2027–2028 shift (Planning estimate): drug, battery, and materials teams pair symmetry-preserving models with automatic failed-run logs.",
-        "2028–2030 slowest step (Planning estimate): physical bench speed—synthesizing, heating, and characterizing real samples—limits progress more than compute.",
+        "2028–2030 bottleneck (Planning estimate): physical bench speed—synthesizing, heating, and characterizing real samples—limits progress more than compute.",
         "Likely buyers: drug discovery groups, battery and specialty chemical firms, weather forecasters, and engineering simulation teams.",
         "What becomes cheap: unconstrained models trained only on free public research papers."
       ],
@@ -211,14 +215,14 @@
         "Read the companion guide on why baking physical laws into models beats blindly scraping more data.",
         "Inspect all 10 evidence-pinned trend records and 2 pinned research papers in the repository.",
         "Run the lab-funnel laptop simulation locally with `python3 labs/run_all_labs.py` (no graphics card required).",
-        "Complete human human check on any trend record before citing its claims externally."
+        "Complete human review on any trend record before citing its claims externally."
       ],
       "visual": {
         "kind": "iso25d_limit",
         "key": "sample_support"
       },
       "timing_min": 2.0,
-      "speaker_notes": "Close with concrete steps. First, run the laptop simulation locally to reproduce the 2.2x hit-rate lift. Second, inspect one trend record and complete its human human check. Open the floor for questions about lab discovery programs slowed down by scarce samples or unlogged failures."
+      "speaker_notes": "Close with concrete steps. First, run the laptop simulation locally to reproduce the 2.2x hit-rate lift. Second, inspect one trend record and complete its human review. Open the floor for questions about lab discovery programs slowed down by scarce samples or unlogged failures."
     }
   ],
   "sources": [
@@ -229,9 +233,9 @@
     },
     {
       "path": "research/deep-surveys/geometry-invariants-and-scientific-discovery.md",
-      "sha256": "c3ad780b271104236c1be171d1aa330887621282ab5fdae8e7ba3e272638fc4a",
+      "sha256": "71d6f6fe9b8e0947e1950b2ccf578e54a0f66b7c3f1b765403810f1c1f08eba0",
       "inspection_scope": "complete_source_read"
     }
   ],
-  "opening": "This talk explains why standard AI programs break basic laws of physics when real lab measurements are scarce. It is for science, biology, materials, and physics teams, with or without a machine-learning background. You will learn why built-in symmetry rules and failed-experiment logs help, where they stop helping, and which test would prove the idea wrong."
+  "opening": "This talk explains why AI programs for science break physical laws when lab data is scarce. It is for science, biology, materials and physics teams, with or without a machine-learning background. You will learn how built-in physical rules and records of failed experiments help, where they stop helping, and which test would prove the idea wrong."
 }

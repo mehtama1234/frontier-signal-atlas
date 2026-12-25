@@ -14,7 +14,7 @@ review_status: draft_awaiting_meaning_review
 - Where repeated automated pricing risks silent coordination without explicit collusion.
 - Practical rules for compute exchanges, ad markets, and agent-to-agent trade.
 
-<!-- Speaker Notes: Welcome to Topic 2: Strategic Agents, Markets, and Incentive Design. When multiple automated programs bid, trade, or send messages, each program reacts to the others. Every slide here uses concrete arithmetic, real SHA-256 pins, and explicit falsification tests. -->
+<!-- Speaker Notes: Welcome to Strategic Agents, Markets, and Incentive Design. When multiple automated programs bid, trade, or send messages, each program reacts to the others. Every slide here uses concrete arithmetic, real verified source fingerprint pins, and explicit falsification tests. -->
 
 ---
 
@@ -93,7 +93,7 @@ review_status: draft_awaiting_meaning_review
 - **Who Pays:** Cloud compute brokers, ad exchanges, automated procurement desks, B2B marketplaces, and company risk teams.
 - **Plain Unit Economics:** Suppose a procurement desk spends `$500,000` monthly on automated cloud and ad bids. Cutting `4%` bid shading and overpayment waste saves `$20,000` per month (`$240,000` per year).
 - **Build vs. Buy:** Simple bidding scripts are easy to copy; durable value sits in clearinghouse rules, verifiable escrow signed record books, and cross-round reputation logs.
-- **Open vs. Proprietary Moats:** Open auction math is public; proprietary moats hold in multi-party settlement history and verified defect-rate live readings.
+- **Open vs. Proprietary Lasting Advantages:** Open auction math is public; proprietary lasting advantages hold in multi-party settlement history and verified defect-rate live readings.
 - **Concrete Product Wedges:** Escrow-backed agent clearinghouses, budget-paced compute auction routers, and automated pricing-bot collusion detectors.
 
 <!-- Speaker Notes: In automated markets, the clearinghouse and audit layer capture durable value. Any platform that cuts overpayment waste or blocks weak sellers through type-dependent refund rules creates measurable dollar savings. -->
@@ -102,7 +102,7 @@ review_status: draft_awaiting_meaning_review
 
 # What These Incentive Proofs Do Not Cover — And Why Live Market Data and Human Review Stay Gated
 
-- **No Human-Approved Production Claims (`claims_allowed: false`):** All three subtopics stay in `draft_awaiting_meaning_review` until human sign-off.
+- **No Human-Approved Production Claims (`claims_allowed: false`):** All three subtopics stay in draft awaiting human review until human sign-off.
 - **No Live Market Deployment Benchmarks:** Equilibrium thresholds come from pinned game-theory models, not live ad-exchange or trading live readings.
 - **No Legal or Antitrust Determination:** Algorithmic collusion dynamics describe mathematical feedback conditions, not legal rulings on specific firms.
 - **Pinned Anchor Repository:** `mit-game-theory-concepts-research`.

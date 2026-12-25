@@ -172,7 +172,7 @@ export function formatPinnedSourceLine(
   sourceSha256: string,
   answerChangingCondition: string,
 ): string {
-  return `SHA-256: ${sourceSha256 || "not recorded"} · Condition that changes the answer: ${answerChangingCondition || "see disproof test"}`;
+  return `Verified source fingerprint: ${sourceSha256 || "not recorded"} · Condition that changes the answer: ${answerChangingCondition || "see disproof test"}`;
 }
 
 export function projectLandscapeDataset(raw: LandscapeDataset): LandscapeDataset {

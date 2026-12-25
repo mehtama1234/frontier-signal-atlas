@@ -57,7 +57,7 @@ const HONEST_EXTERNAL_GATES: ExternalGate[] = [
     status: "pending_external",
     verified: false,
     detail:
-      "Awaiting signed H100/B200 hardware telemetry bundle upload and independent SHA-256 verification.",
+      "Awaiting signed H100/B200 hardware live readings bundle upload and independent verified source fingerprint check.",
   },
   {
     gate_id: "gate_2_oidc_sso_identity",
@@ -69,11 +69,11 @@ const HONEST_EXTERNAL_GATES: ExternalGate[] = [
   },
   {
     gate_id: "gate_3_human_meaning_review",
-    name: "Gate 3: Human Blind Meaning Review Quorum",
+    name: "Gate 3: Human Blind Review Majority Agreement",
     status: "pending_external",
     verified: false,
     detail:
-      "Awaiting independent human blind review quorum (accept >= 2 distinct reviewers and reject == 0 per packet).",
+      "Awaiting independent human blind review majority agreement (accept >= 2 distinct reviewers and reject == 0 per packet).",
   },
 ];
 
@@ -532,8 +532,8 @@ export default function EnterpriseConsole() {
               Enterprise Control Plane
             </h1>
             <p style={{ margin: "8px 0 0", opacity: 0.82, maxWidth: 680 }}>
-              Manage tenant organizations, issue SHA-256-hashed scoped API keys, monitor
-              monthly quota, export deterministic compliance audit bundles, and inspect
+              Manage tenant organizations, issue scoped API keys protected by a verified source fingerprint, monitor
+              monthly quota, export repeatable compliance audit bundles, and inspect
               external readiness gates.
             </p>
           </div>
@@ -833,7 +833,7 @@ export default function EnterpriseConsole() {
         }}
       >
         <h2 style={{ fontSize: 16, fontWeight: 700, marginTop: 0 }}>
-          Scoped API Keys (SHA-256 Stored Only)
+          Scoped API Keys (Verified Fingerprint Stored Only)
         </h2>
 
         {oneTimeKey && (
@@ -898,7 +898,7 @@ export default function EnterpriseConsole() {
             <span>Key Label</span>
             <input
               type="text"
-              placeholder="e.g. CI Audit Pipeline"
+              placeholder="e.g. CI Audit Workflow"
               value={keyLabel}
               onChange={(e) => setKeyLabel(e.target.value)}
               required

@@ -14,7 +14,7 @@ review_status: draft_awaiting_meaning_review
 - How direct value-swap tests separate real internal drivers from passive patterns.
 - Why hard software locks outside the model remain essential for real safety.
 
-<!-- Speaker Notes: Welcome to Topic 16. Today we examine how to steer AI systems toward real goals, test what drives their outputs, and block unauthorized actions. Every slide starts from zero background and pins its claims to real repository hashes. -->
+<!-- Speaker Notes: Welcome. Today we examine how to steer AI systems toward real goals, test what drives their outputs, and block unauthorized actions. Every slide starts from zero background and pins its claims to real repository hashes. -->
 
 ---
 
@@ -85,30 +85,30 @@ review_status: draft_awaiting_meaning_review
 ## Shared Input Streams Require Hard External Permission Gates Before Live Tool Calls
 
 - **Problem:** Polite text rules inside a prompt fail whenever untrusted external text tricks the model into ignoring them.
-- **What Changes:** Place exact, repeatable permission locks and private red-team stress tests outside the language model.
+- **What Changes:** Place repeatable permission locks and private red-team stress tests outside the language model.
 - **Concrete Math:** Suppose a prompt rule blocks 99% of attacks, leaving a 1% bypass rate. Across 1,000 untrusted web pages, 10 attacks still succeed. Adding a hard external permission lock drops unauthorized database writes to 0 out of 1,000.
 - **Why It Works:** Because instructions and untrusted data share 1 input stream, only hard external tool locks block forbidden actions.
 - **Hard Limit:** `boundary_constraint` (`bottlenecked`) — soft text refusals always leave a non-zero bypass surface.
 - **Disproof Test:** If every safety layer runs on the exact same base model without hard tool locks, 1 trick bypasses every layer together.
 - **Evidence Pin:** `ai-safety-mechanistic-interp-concepts-research` · `sha256: b2f259918b01633e02bc49e4df6abc3a7901a1c1774df3120be5df1a8a95fdb1`
 
-*Visual Cue: 2.5D Isometric Cutaway — Shared Text Input Stream Hitting a Exact, repeatable External Permission Gate Before Tool Execution.*
+*Visual Cue: 2.5D Isometric Cutaway — Shared Text Input Stream Hitting a Repeatable External Permission Gate Before Tool Execution.*
 
-<!-- Speaker Notes: Never rely on a language model to police its own tool permissions. Instructions and untrusted web text enter through the exact same word stream. Real safety requires exact, repeatable software locks outside the model that physically refuse unauthorized calls. -->
+<!-- Speaker Notes: Never rely on a language model to police its own tool permissions. Instructions and untrusted web text enter through the exact same word stream. Real safety requires repeatable software locks outside the model that physically refuse unauthorized calls. -->
 
 ---
 
 # Next 3 to 5 Years: External Gates and Exact Checks Become Standard
 
-- **Milestones:** Exact task checkers replace learned score models in coding and math, while exact, repeatable external permission gates become mandatory for company agents.
+- **Milestones:** Exact task checkers replace learned score models in coding and math, while repeatable external permission gates become mandatory for company agents.
 - **Walls That Move Next:** Automated swap audits speed up internal circuit inspection (`information`), while soft prompt bypasses (`boundary_constraint`) stay unfixable inside the model alone.
 - **Concrete Math:** Suppose a prompt filter blocks 99.5% of attacks, still leaking 50 breaches per 10,000 web pages. Hard external permission locks hold unauthorized writes at 0.
 - **What Settles the Debate:** Measure zero-breach rates under private red-team attacks and test whether disabling audited internal features flips live outputs reliably.
 - **What Stalls:** Single-score staying true to human goals across conflicting user groups, passive internal probes without swap tests, and prompt-only safety wrappers around live tools.
 
-*Visual Cue: 2.5D Isometric Cutaway — External Exact, repeatable Permission Gate Holding Unauthorized Tool Writes at Zero Across 10,000 Untrusted Pages.*
+*Visual Cue: 2.5D Isometric Cutaway — External Repeatable Permission Gate Holding Unauthorized Tool Writes at Zero Across 10,000 Untrusted Pages.*
 
-<!-- Speaker Notes: Over the next three to five years, teams stop trusting polite prompt rules to guard live databases. Exact, repeatable external permission gates and exact task checkers become standard infrastructure, while swap-based internal audits replace passive probes. -->
+<!-- Speaker Notes: Over the next three to five years, teams stop trusting polite prompt rules to guard live databases. Repeatable external permission gates and exact task checkers become standard infrastructure, while swap-based internal audits replace passive probes. -->
 
 ---
 
@@ -116,23 +116,23 @@ review_status: draft_awaiting_meaning_review
 
 - **Who Pays:** Banks, healthcare networks, defense contractors, and company security teams deploying AI agents with database, email, and payment access.
 - **Plain Unit Economics:** Suppose 1 unauthorized data leak or wire transfer costs $500,000. Paying $40,000 per year for hard external permission gates gives a 12.5-to-1 risk reduction.
-- **Where Durable Value Sits:** Generic prompt-filtering wrappers are easy to copy and easy to bypass. Durable value sits in exact, repeatable tool-boundary gateways, private red-team suites, and policy-scoped safety oversight controls.
+- **Where Durable Value Sits:** Generic prompt-filtering wrappers are easy to copy and easy to bypass. Durable value sits in repeatable tool-boundary gateways, private red-team suites, and policy-scoped safety oversight controls.
 - **Build vs. Buy:** Large companies should buy hardened external permission gateways and independent red-team audits, while defining their own group-specific approval policies internally.
 - **Concrete Product Wedges:** Least-privilege agent tool gateways, continuous private red-team testing platforms, and policy-switch staying true to human goals layers for regulated multi-group workflows.
 
 *Visual Cue: 2.5D Isometric Cutaway — Company Agent Tool Gateway Enforcing Least-Privilege Locks and Private Red-Team Audit Receipts.*
 
-<!-- Speaker Notes: Security buyers will not pay long-term premiums for prompt filters that still leak fifty times per ten thousand pages. Durable commercial value sits in exact, repeatable permission gateways, independent red-team suites, and policy-scoped safety oversight tools. -->
+<!-- Speaker Notes: Security buyers will not pay long-term premiums for prompt filters that still leak fifty times per ten thousand pages. Durable commercial value sits in repeatable permission gateways, independent red-team suites, and policy-scoped safety oversight tools. -->
 
 ---
 
 # Evidence Boundary: Draft Claims Require Human Review and Live Red-Team Audits
 
-- **No Human-Approved Production Claims (`claims_allowed: false`):** Tracked areas remain `draft_awaiting_meaning_review` until human review completes.
-- **No Unaudited Safety Guarantees:** Exact, repeatable permission locks limit damage scope, yet every deployment still requires live red-team testing.
+- **No Human-Approved Production Claims (`claims_allowed: false`):** All sections remain draft awaiting human review until human review completes.
+- **No Unaudited Safety Guarantees:** Repeatable permission locks limit damage scope, yet every deployment still requires live red-team testing.
 - **No Unpinned Numbers:** Every claim traces to real anchor repositories in Frontier Signal Atlas:
-  - `stanford-cs336-lm-from-scratch-concepts-research`
-  - `stanford-cs329h-human-preferences-concepts-research`
-  - `ai-safety-mechanistic-interp-concepts-research`
+ - `stanford-cs336-lm-from-scratch-concepts-research`
+ - `stanford-cs329h-human-preferences-concepts-research`
+ - `ai-safety-mechanistic-interp-concepts-research`
 
 <!-- Speaker Notes: Always close by naming the boundary of the evidence. These four mechanisms are source-pinned and validated for clarity, while final human approval and live deployment audits remain required before claiming production safety. Thank you. -->

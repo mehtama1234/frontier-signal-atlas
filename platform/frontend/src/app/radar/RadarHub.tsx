@@ -183,7 +183,7 @@ export default function RadarHub({
             }}
           >
             <Compass size={15} style={{ marginRight: 6, verticalAlign: "-2px" }} />
-            2027–2031 Opportunity Radar ({opportunities.length})
+            2027–2031 Opportunity Radar
           </button>
           <button
             type="button"
@@ -199,7 +199,7 @@ export default function RadarHub({
             }}
           >
             <Search size={15} style={{ marginRight: 6, verticalAlign: "-2px" }} />
-            Cross-Course Master Search ({counts.records ?? records.length})
+            Cross-Course Master Search
           </button>
           <button
             type="button"
@@ -215,7 +215,7 @@ export default function RadarHub({
             }}
           >
             <Layers3 size={15} style={{ marginRight: 6, verticalAlign: "-2px" }} />
-            Fleet Launcher ({fleetRepos.length})
+            Course Desk Launcher
           </button>
         </div>
       </section>
@@ -238,7 +238,7 @@ export default function RadarHub({
                   color: limitFilter === lim ? "#fbf8f2" : "#211a16",
                 }}
               >
-                {lim === "all" ? `All ${opportunities.length} Bets` : lim}
+                {lim === "all" ? "All Limits" : lim}
               </button>
             ))}
           </div>
@@ -383,7 +383,7 @@ export default function RadarHub({
             <input
               type="search"
               aria-label="Search cross-course records"
-              placeholder="Search 316 records, arXiv IDs, labs, or concepts..."
+              placeholder="Search papers, arXiv IDs, verification labs, or mechanisms..."
               value={query}
               onChange={(e) => setQuery(e.target.value)}
               style={{
@@ -409,7 +409,7 @@ export default function RadarHub({
                 fontFamily: HOUSE_SANS,
               }}
             >
-              <option value="all">All Courses ({courses.length})</option>
+              <option value="all">All Courses</option>
               {courses.map((c) => (
                 <option key={c.slug} value={c.slug}>
                   {c.short}
@@ -605,7 +605,7 @@ export default function RadarHub({
                       color: "#2a1f19",
                     }}
                   >
-                    {repo.packet_count} Packets
+                    Source-Pinned Briefs
                   </span>
                   <span
                     className="pill"
@@ -615,7 +615,7 @@ export default function RadarHub({
                       color: "#2a1f19",
                     }}
                   >
-                    {repo.lab_count} Labs
+                    Interactive Labs (Runs on Any Laptop)
                   </span>
                   <span
                     className="pill"
@@ -625,7 +625,7 @@ export default function RadarHub({
                       color: "#2a1f19",
                     }}
                   >
-                    {repo.linkedin_posts} Posts
+                    Plain-Language Study Kit
                   </span>
                 </div>
               </div>
@@ -680,7 +680,7 @@ export default function RadarHub({
           color: "#6b5f54",
         }}
       >
-        Draft awaiting human review · claims_allowed: false
+        Draft — awaiting human review · Draft only (awaiting human sign-off)
       </footer>
     </div>
   );

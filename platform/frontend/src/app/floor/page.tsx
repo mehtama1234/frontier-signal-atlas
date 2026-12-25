@@ -5,7 +5,8 @@ import ClientPage from "./ClientPage";
 
 export const metadata = {
   title: "Platform Floor (Drawing Set) · Signal-Desk Studio",
-  description: "2.5D architectural floor model, Breadth x Depth coverage matrix across core AI bottlenecks & 5 hardware families, and file-and-line evidence register.",
+  description:
+    "Architectural floor model mapping frontier problems to hardware chip families, preflight gates, and the file-and-line evidence register.",
 };
 
 function buildFloorPageData(): FloorPageData {

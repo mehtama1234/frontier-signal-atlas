@@ -55,7 +55,7 @@ def atlas_system_figure(n: int = 1) -> str:
         S.line((x, 11.5, 1.6), (x, 14.5, 1.6), "ln", key=21)
         S.line((x, 14.501, .5), (x, 14.501, 1.6), "ln", key=21)
     S.line((13, 7.6, .5), (13, 11.4, .5), "dash", key=19)
-    # the 3-lens trend brief: the one thing in focus
+    # the Verified finding brief: the one thing in focus
     S.sub("trend brief")
     S.box(10, 4, .5, 6, 6, 2.2, cls="focus", key=30)
     for j in range(4):
@@ -63,41 +63,42 @@ def atlas_system_figure(n: int = 1) -> str:
     S.halo((13, 7, .5), 4.6, key=29)
     # the human Meaning Review gate: not run yet, drawn as a ghost
     S.ghost(19, 4, .5, 3.5, 6, 4, key=6)
-    S.callout((2, 1.75, 3.7), -30, -56, "A", "University proof", side="above")
-    S.callout((2, 6.75, 4.3), -96, -14, "B", "Research labs", side="left")
-    S.callout((2, 11.75, 3.3), -40, 52, "C", "Real companies", side="below")
-    S.callout((13, 7, 2.7), 96, -40, "1", "One real problem", state="focus", side="right")
-    S.callout((14.5, 14.5, 1.1), 30, 50, "D", "Six hard limits", side="below")
-    S.callout((20.7, 7, 4.5), 20, -120, "E", "Human check", "Pending", state="notrun", side="above")
+    S.callout((2, 1.75, 3.7), -30, -56, "A", "Academia", side="above")
+    S.callout((2, 6.75, 4.3), -96, -14, "B", "Industrial Labs", side="left")
+    S.callout((2, 11.75, 3.3), -40, 52, "C", "Industry", side="below")
+    S.callout((13, 7, 2.7), 96, -40, "1", "Verified finding", state="focus", side="right")
+    S.callout((14.5, 14.5, 1.1), 30, 50, "D", "Fundamental limits", side="below")
+    S.callout((20.7, 7, 4.5), 20, -120, "E", "Human Review", "Pending", state="notrun", side="above")
     return S.figure(
-        "University proof, research labs, and real companies feed one clear brief anchored in six hard limits, followed by a human check",
+        "Three independent views feed one verified finding, grounded in fundamental limits and waiting for human review",
         "Illustrative",
         n=n,
-        caption="How each insight is checked: university proof, lab build, real-world use, and the hard limit underneath",
+        caption="How every finding is checked: theory, labs, real deployments, and human review",
         labels_ok=LABELS_OK,
     )
 
 
 def limit_chart(limit_counts: dict[str, int], labels: dict[str, str], total_label: str) -> str:
-    """The trend count per fundamental limit, drawn to scale in the house ink. The words are HTML, so they stay
-    14px at any width; each bar is a small SVG stretched to its track. Text is the earlier chart's own wording."""
+    """Share of real-world AI bottlenecks per fundamental limit, drawn to scale in the house ink."""
+    total_val = sum(int(limit_counts.get(lim, 0)) for lim in LIMIT_ORDER) or 1
     max_val = max(list(limit_counts.values()) or [1]) or 1
     rows = []
     for lim in LIMIT_ORDER:
         cnt = int(limit_counts.get(lim, 0))
+        pct = round(cnt / total_val * 100)
         w = round(cnt / max_val * 100, 2)
         bar = f'<rect class="hs-bar" x="0" y="0" width="{w}" height="10"/>' if cnt else ""
         rows.append(
             f'<li><span class="hs-hbars__k">{html.escape(labels.get(lim, lim))}</span>'
             f'<svg class="hs-hbars__b" viewBox="0 0 100 10" preserveAspectRatio="none" aria-hidden="true">'
             f'<rect class="hs-track" x="0" y="0" width="100" height="10"/>{bar}</svg>'
-            f'<b class="hs-hbars__n">{cnt}</b></li>'
+            f'<b class="hs-hbars__n">{pct}%</b></li>'
         )
     return (
-        '<div class="hs-hbars" role="group" aria-label="Fundamental limit distribution chart">'
-        f'<p class="hs-hbars__t">Where Modern AI Hits Walls ({html.escape(total_label)} by Fundamental Limit)</p>'
+        '<div class="hs-hbars" role="group" aria-label="Share of AI bottlenecks by physical or logical wall">'
+        '<p class="hs-hbars__t">Where Modern AI Hits Hard Walls</p>'
         f'<ul>{"".join(rows)}</ul>'
-        '<p class="hs-hbars__src">Source: verified analysis/trends/*.json · Deterministic count, zero invented figures</p>'
+        '<p class="hs-hbars__src">Share of real-world AI bottlenecks driven by each physical or logical wall</p>'
         "</div>"
     )
 

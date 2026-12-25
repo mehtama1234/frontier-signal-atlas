@@ -86,7 +86,7 @@ export function StudioBriefDetail({
           <h2 style={{ margin: "4px 0 6px" }}>{activePacket.title}</h2>
           <div style={{ display: "flex", flexWrap: "wrap", gap: "6px", alignItems: "center" }}>
             <StatusTag kind={activePacket.claims_allowed ? "company" : "reading"}>
-              {activePacket.claims_allowed ? "claims_allowed: true" : "claims_allowed: false"}
+              {activePacket.claims_allowed ? "Human approved" : "Draft only (awaiting human sign-off)"}
             </StatusTag>
             <span className="palette-group">{activePacket.review_status}</span>
             <span className="palette-group">{activePacket.provenance.inspection_scope}</span>
@@ -248,9 +248,9 @@ export function StudioBriefDetail({
           <StateBanner
             tone={activePacket.claims_allowed ? "calm" : "hold"}
             label={activePacket.review_status}
-            meaning={activePacket.claims_allowed ? "claims_allowed: true" : "claims_allowed: false"}
+            meaning={activePacket.claims_allowed ? "Human approved" : "Draft only (awaiting human sign-off)"}
             head={`Pinned Source: ${activePacket.provenance.source}`}
-            line={`SHA-256: ${activePacket.provenance.sha256 || "not recorded"} · Scope: ${activePacket.provenance.inspection_scope}`}
+            line={`Verified source fingerprint: ${activePacket.provenance.sha256 || "not recorded"} · Scope: ${activePacket.provenance.inspection_scope}`}
           />
         </div>
       )}
@@ -371,7 +371,7 @@ export function StudioBriefDetail({
               area={`${activePacket.repo_label} · ${limitLabel}`}
               title={activePacket.title}
               subtitle={activePacket.mml.layer_1_plain_answer.slice(0, 180)}
-              footer={`Source SHA-256: ${(activePacket.provenance.sha256 || "unhashed").slice(0, 16)} · ${activePacket.review_status}`}
+              footer={`Verified source fingerprint: ${(activePacket.provenance.sha256 || "unhashed").slice(0, 16)} · ${activePacket.review_status}`}
             />
             <DoesNotShowSlide
               alt={`Limits and disproof test for ${activePacket.title}`}
@@ -381,7 +381,7 @@ export function StudioBriefDetail({
                 activePacket.why_ladder.disproof_test || "Requires running the explicit disproof test on target hardware.",
               ]}
               status={activePacket.claims_allowed ? "company" : "reading"}
-              note={`claims_allowed: ${String(activePacket.claims_allowed)} · ${activePacket.provenance.inspection_scope}`}
+              note={`${activePacket.claims_allowed ? "Human approved" : "Draft only (awaiting human sign-off)"} · ${activePacket.provenance.inspection_scope}`}
             />
           </div>
           <ExportChecklist

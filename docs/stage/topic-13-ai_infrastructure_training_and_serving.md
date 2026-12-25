@@ -9,12 +9,12 @@ review_status: draft_awaiting_meaning_review
 # AI Clusters Stall on Memory Wires, Slow Cables, and Rack Power, Not Raw Math
 ## Moving numbers across chips and electrical racks limits real AI speed far more than multiplication
 
-- Why separating prompt reading from word-by-word writing cuts serving tail wait time.
+- Why separating prompt reading from word-by-word writing cuts serving worst-case wait time.
 - How low-precision math, fused on-chip programs, and async host queues keep chips busy.
 - Where datacenter power, liquid cooling, and network links set hard cluster ceilings.
 - Practical infrastructure choices for teams operating at multi-chip scale.
 
-<!-- Speaker Notes: Welcome to Topic 13 on AI infrastructure, distributed training, and live serving. Today we trace the physical limits inside chips, memory cables, and power racks that govern real AI speed. -->
+<!-- Speaker Notes: Welcome to this session on AI infrastructure, distributed training, and live serving. Today we trace the physical limits inside chips, memory cables, and power racks that govern real AI speed. -->
 
 ---
 
@@ -72,7 +72,7 @@ review_status: draft_awaiting_meaning_review
 - **Disproof Test:** If whole-table 8-bit scaling matched blockwise stability at 600-billion-weight scale and cross-node routing never stalled steps, co-design would be unnecessary.
 - **Evidence Pin:** `frontier-signal-atlas` | `deploying` | `sha256:f16ae7a8c4d860eec49369705070b4253561046912f3c245ea0d72eb8c74a471`
 
-*Visual Cue: 2.5D Isometric Cutaway — 128x128 Block-Scaled 8-Bit Tiles + Bidirectional Compute/Network Overlap Pipeline.*
+*Visual Cue: 2.5D Isometric Cutaway — 128x128 Block-Scaled 8-Bit Tiles + Bidirectional Compute/Network Overlap Workflow.*
 
 <!-- Speaker Notes: One giant outlier value fifty times larger than its neighbors ruins whole-table scaling. Scaling small blocks separately preserves small values while overlapping cable transfers with active math hides network waits. -->
 
@@ -90,7 +90,7 @@ review_status: draft_awaiting_meaning_review
 
 *Visual Cue: 2.5D Isometric Cutaway — Slow Main Chip Memory Bypassed → Fast On-Chip Tile Loop → Saturated Matrix Calculator.*
 
-<!-- Speaker Notes: Writing temporary results out to main chip memory and reading them right back wastes precious wire wire speed. Fused on-chip routines keep temporary tiles inside tiny fast on-chip memory until all three steps finish. -->
+<!-- Speaker Notes: Writing temporary results out to main chip memory and reading them right back wastes precious wire speed. Fused on-chip routines keep temporary tiles inside tiny fast on-chip memory until all three steps finish. -->
 
 ---
 
@@ -115,7 +115,7 @@ review_status: draft_awaiting_meaning_review
 - **Problem:** Printing one single number to the host screen inside a training loop can stall 1,000 AI chips at once.
 - **What Changes:** Systems compile whole math graphs, queue future steps asynchronously from the host processor, and schedule cross-chip transfers explicitly with `shard_map`.
 - **Concrete Math:** Suppose each training step takes 5 milliseconds. Meanwhile, pausing to print 1 number to the host processor adds a 2-millisecond stall. Printing every step wastes 200 milliseconds over 100 steps. Logging once every 50 steps wastes only 4 milliseconds.
-- **Why It Works:** Queuing work ahead keeps chip pipelines full. Explicit transfer placement overlaps network sync with math instead of triggering silent stalls.
+- **Why It Works:** Queuing work ahead keeps chip workflows full. Explicit transfer placement overlaps network sync with math instead of triggering silent stalls.
 - **Hard Limit:** `feedback_or_delay` — forcing chips to pause and wait for host processor feedback drains the execution queue and wastes cluster time.
 - **Disproof Test:** If step-by-step host printing matched compiled async dispatch with overlapped transfers in a 100-step test, dispatch delay is not the cause.
 - **Evidence Pin:** `jax-ml-scaling-book-concepts-research` | `deploying` | `sha256:b44d4e7965ee3928713d1c6d4d353dcc01054d399e829748699bd0ad443bc08a`
@@ -156,9 +156,9 @@ review_status: draft_awaiting_meaning_review
 
 # All Six Infrastructure Briefs Remain Unapproved Drafts Without Live Cluster Measurements Attached
 
-- **No Human-Approved Production Claims Yet (`claims_allowed: false`):** Tracked areas remain in `draft_awaiting_meaning_review` until independent human sign-off.
-- **No Attached Live Cluster Measurements:** All infrastructure trade-offs derive from pinned source briefs and exact, repeatable scaling analysis, not live cluster live readings.
+- **No Human-Approved Production Claims Yet (`claims_allowed: false`):** All sections remain in draft awaiting human review until independent human sign-off.
+- **No Attached Live Cluster Measurements:** All infrastructure trade-offs derive from pinned source briefs and repeatable scaling analysis, not live cluster live measurements.
 - **Pinned Anchor Repositories:** `frontier-signal-atlas` and `jax-ml-scaling-book-concepts-research`.
-- **Full Exact source record:** Every subtopic maps directly to `platform/frontend/src/data/frontier-landscape.json` and its recorded SHA-256 hash.
+- **Full Source Record:** Every subtopic maps directly to `platform/frontend/src/data/frontier-landscape.json` and its recorded verified source fingerprint.
 
 <!-- Speaker Notes: Every infrastructure mechanism on these slides is pinned to its repository source hash and stays at claims_allowed: false until independent human review. Thank you. -->

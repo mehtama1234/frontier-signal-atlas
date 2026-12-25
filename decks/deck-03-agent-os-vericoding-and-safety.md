@@ -8,18 +8,11 @@
 
 ---
 ## 1. Hard Permission Limits and Automatic Checks Keep Coding Agents Safe
-*AgentOS Deep Dive*
+*AgentOS System design Brief*
 
 **Why does generating code ten times faster still fail to speed up safe software releases?**
 
-Because generating code is only half the job; without automatic rule checks and strict permission limits, human reviewers get buried in huge changes while subtle bugs and unsafe tool commands slip into live systems.
-
-- Binding limit: hard boundaries in software rules and tool permissions that machines must enforce automatically.
-- This synthesis covers 2 core topics, 10 evidence-pinned trends, and 8 pinned research papers.
-- A repeatable laptop simulation tests human review alone against automatic rule checks and authority maps on 25 planted bugs.
-- Every claim stays at `review_status: draft_awaiting_meaning_review` and `claims_allowed: false` until a human completes human check.
-
-> **Speaker Notes:** Introduce AgentOS to software engineering, agent platform, and security teams. AgentOS is this project's platform plan for AI coding agents—programs that write code and run tools on their own. Pinned evidence means each claim names its source file and a SHA-256 fingerprint that changes if the file changes.
+> **Speaker Notes:** Introduce Checked Code & Safe Tools to software engineering, agent platform, and security teams. Checked Code & Safe Tools is this project's platform plan for AI coding agents—programs that write code and run tools on their own. Pinned evidence means each claim names its source file and a verified source fingerprint that changes if the file changes.
 
 ---
 ## 2. Why Faster Code Writing Moves the Slowest step to Review and Outages
@@ -42,15 +35,15 @@ When an AI program produces thousands of lines of clean-looking code in minutes,
 **Why do neat-looking AI code changes still cause silent outages after passing basic tests?**
 
 1. **Why does unchecked speed create more rework later?**
-   Unverified edits shift time cost from initial writing to debugging broken releases.
+ Unverified edits shift time cost from initial writing to debugging broken releases.
 2. **Why do human reviewers miss bugs in AI-written code?**
-   Clean formatting hides broken cross-file rules, and human attention drops across huge changes.
+ Clean formatting hides broken cross-file rules, and human attention drops across huge changes.
 3. **Why do basic unit tests fail to catch those bugs?**
-   A program can pass three narrow examples while breaking unlisted edge cases or security boundaries.
+ A program can pass three narrow examples while breaking unlisted edge cases or security boundaries.
 4. **Why can one mistake cause irreversible harm?**
-   An agent with broad tool permissions can run a stray delete or database edit that cannot be undone.
+ An agent with broad tool permissions can run a stray delete or database edit that cannot be undone.
 5. **Why does this hit a hard boundary limit?**
-   Software rules, type checks, and permission limits must be enforced mechanically by machines, not hoped for from polite instructions.
+ Software rules, type checks, and permission limits must be enforced mechanically by machines, not hoped for from polite instructions.
 
 > **Speaker Notes:** Highlight the fifth step: hard boundaries in logic and permissions. A type check is an automatic test confirming each value has the expected kind, such as a number or text. Machines must enforce these boundaries at every step.
 
@@ -94,7 +87,7 @@ Because repeatable rule checks catch structural and permission violations consis
 
 ---
 ## 7. AgentOS Runs Agents Inside Least-Privilege Tool Boundaries
-*Platform Design*
+*Platform System design*
 
 **Why does AgentOS enforce hard tool permissions outside the model instead of asking the model to be careful?**
 
@@ -131,10 +124,10 @@ Automatic gates can only check rules that someone has explicitly written down; i
 If authority maps and rule checks cut escaped bugs by less than 20%, or if keeping the rules updated costs more engineering hours than review saves, then the gate design fails in practice.
 
 - Disproof test: measure bugs escaping past review and total upkeep time; the design fails if escaped bugs drop by less than 20% or upkeep exceeds time saved.
-- Practical stop rule: stop writing formal rule checks if upkeep takes more than 3 engineer-days per module, or if fewer than 60% of rules can be proved automatically.
-- All findings remain `review_status: draft_awaiting_meaning_review` with `claims_allowed: false` until human sign-off.
+- Operational stop rule: stop writing formal rule checks if upkeep takes more than 3 engineer-days per module, or if fewer than 60% of rules can be proved automatically.
+- All findings remain draft awaiting human review with `claims_allowed: false` until human sign-off.
 
-> **Speaker Notes:** Walk through the test that proves it wrong: count slipped bugs with and without the gates alongside the hours spent maintaining the rules. If upkeep costs more than it saves, stop using heavy formal gates on that module.
+> **Speaker Notes:** Walk through the disproof test: count slipped bugs with and without the gates alongside the hours spent maintaining the rules. If upkeep costs more than it saves, stop using heavy formal gates on that module.
 
 ---
 ## 10. How Software Engineering Workflows Evolve From 2026 to 2031
@@ -146,10 +139,10 @@ As raw code generation becomes cheap and built-in, the scarce engineering work m
 
 - **2027–2028:** Teams stop reading raw AI changes line by line and instead write change rules, automatic checks, and locked test spaces that filter drafts.
 - **2028–2030:** Stating exact business intent and keeping authority maps current as products evolve becomes the central challenge.
-- **Likely buyers:** Mid-size and large software teams, enterprise modernization groups, and security-sensitive finance, health, and core servers and tools companies.
+- **Likely buyers:** Mid-size and large software teams, company modernization groups, and security-sensitive finance, health, and infrastructure companies.
 - **Market structure:** Raw code autocomplete becomes a built-in commodity, while authority-mapping tools, rule-test generators, and sealed replay spaces hold lasting value.
 
-> **Speaker Notes:** State plainly that this slide is a forecast and market view, not a measured result. Highlight that routine fixes, code migrations, and test updates will flow through checked workflows while engineers focus on design and boundaries.
+> **Speaker Notes:** State plainly that this slide is a forecast and market view, not a measured result. Highlight that routine fixes, code migrations, and test updates will flow through checked workflows while engineers focus on system design and boundaries.
 
 ---
 ## 11. Reproducing the Checked-Code Simulation and Reviewing One Packet
@@ -162,10 +155,10 @@ Inspecting how automatic gates cut escaped bugs and reviewing one pinned trend p
 - Read the companion whitepaper on AI-native software factories and checked code.
 - Inspect the tracked failure modes packets and primary papers findings.
 - Run the checked-code laptop simulation on your own machine with no graphics card needed.
-- Complete human check in the checklist before publishing or citing any claim.
+- Complete human review in the checklist before publishing or citing any claim.
 
-> **Speaker Notes:** Close with one concrete action: run `python3 labs/run_all_labs.py` to reproduce the exact simulation numbers, then complete human check on one trend packet in the Workbench.
+> **Speaker Notes:** Close with one concrete action: run `python3 labs/run_all_labs.py` to reproduce the exact simulation numbers, then complete human review on one trend packet in the Workbench.
 
 ---
 
-*Draft under human review (`review_status: draft_awaiting_meaning_review` · `claims_allowed: false`).*
+*Draft under human review (draft awaiting human review (`claims_allowed: false`)).*

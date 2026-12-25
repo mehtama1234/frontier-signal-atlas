@@ -3,19 +3,20 @@
 <head>
   <meta charset="utf-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1" />
-  <title>Interactive Labs · Frontier Signal Atlas</title>
+  <title>Interactive Demos · Frontier Signal Atlas</title>
   <link rel="stylesheet" href="style.css" />
   <link rel="stylesheet" href="signal-desk-theme.css" />
   <script defer src="cmd-palette.js"></script>
+  <link rel="stylesheet" href="assets/s2s-editorial.css" />
 </head>
 <body>
   <header class="topbar">
     <a class="brand" href="index.html">Frontier Signal Atlas</a>
-    <nav class="nav"><a href="index.html" class="">Topics</a><a href="world-models.html" class="">Robots & World</a><a href="matrix.html" class="">Theory vs. Reality</a><a href="labs.html" class="active">Local Checks</a><a href="workbench.html" class="">Review</a><a href="watchlist.html" class="">Watchlist</a><a href="opportunities.html" class="">Open Questions</a><a href="papers.html" class="">Papers</a><a href="whitepapers.html" class="">Whitepapers</a><a href="decks.html" class="">Decks</a><a href="prototypes.html" class="">Prototypes</a><a href="vision.html" class="">Vision</a><a href="digest.html" class="">Digest</a><a href="course-bridge.html" class="">Course Portal</a><a href="graph.html" class="">Concept Graph</a><a href="search.html" class="">Master Search</a><a href="fleet.html" class="">Course Hub</a><a href="opportunities-radar.html" class="">2027-2031 Radar</a><a href="studio.html" class="">Studio</a><a href="os/index.html" class="">Interactive Studio</a></nav>
+    <nav class="nav"><a href="index.html" class="">Themes</a><a href="whitepapers.html" class="">Whitepapers</a><a href="decks.html" class="">Slide Decks</a><a href="labs.html" class="active">Interactive Demos</a><a href="world-models.html" class="">World Models</a><a href="course-bridge.html" class="">Course Guides</a><a href="matrix.html" class="">Compare Views</a><a href="papers.html" class="">Papers</a></nav>
   </header>
-  <section class="hero"><div class="hero-inner"><p class="eyebrow">Interactive Browser Experiments · No GPU Needed</p>
-<h1>See Where AI and Systems Break — Live in Your Browser</h1>
-<p class="lede">Drag a single slider to watch each system cross its breaking point and see the exact test that proves or disproves the fix.</p></div></section>
+  <section class="hero"><div class="hero-inner"><p class="eyebrow">Interactive Demos · Runs Right in Your Browser</p>
+<h1>Interactive Demos</h1>
+<p class="lede">Drag a single slider to watch modern AI and physical systems cross their breaking point — from slow memory wires and gamed scores to slow feedback and physical safety limits — right in your browser.</p></div></section>
   <main class="wrap"><section class="panel lab-box" id="lab-search-proxy" data-lab="lab-search-proxy">
   <p class="eyebrow">Interactive Browser Experiment</p>
   <h3>Test-Time Search Coverage vs. Verifier Proxy Hacking</h3>
@@ -34,7 +35,7 @@
 </section>
 <section class="panel lab-box" id="lab-mpc-shift" data-lab="lab-mpc-shift">
   <p class="eyebrow">Interactive Browser Experiment</p>
-  <h3>Receding-Horizon MPC vs. Open-Loop Covariate Shift</h3>
+  <h3>Receding-Horizon MPC vs. Open-Loop Input-mix Shift</h3>
   <p>Dial disturbance / model mismatch σ and MPC lookahead H. Watch open-loop imitation drift quadratically off-track while closed-loop MPC recovers — unless H is too short to stop before the boundary.</p>
   <div class="lab-controls"></div>
   <div class="lab-stage"></div>
@@ -43,7 +44,7 @@
 <section class="panel lab-box" id="lab-attention-io" data-lab="lab-attention-io">
   <p class="eyebrow">Interactive Browser Experiment</p>
   <h3>Long-Context Attention Memory-Movement Wall</h3>
-  <p>Dial sequence length L and model width d. Watch quadratic score/KV memory traffic overtake arithmetic compute and flip the bottleneck from FLOPs to waiting on memory movement.</p>
+  <p>Dial sequence length L and model width d. Watch quadratic score/SAVED PROMPT MEMORY memory traffic overtake arithmetic compute and flip the slowest step from FLOPs to waiting on memory movement.</p>
   <div class="lab-controls"></div>
   <div class="lab-stage"></div>
   <p class="lab-readout"></p>
@@ -51,14 +52,14 @@
 <section class="panel lab-box" id="lab-kuramoto-phase" data-lab="lab-kuramoto-phase">
   <p class="eyebrow">Interactive Browser Experiment</p>
   <h3>Coupled Phase Transition & Kuramoto Synchronization</h3>
-  <p>Drag coupling strength K across the critical threshold K_c = 2γ. Below K_c the order parameter stays flat at 0; above K_c oscillators snap into global phase lock-in.</p>
+  <p>Drag coupling strength K across the critical threshold K_c = 2γ. Below K_c the order setting stays flat at 0; above K_c oscillators snap into global phase lock-in.</p>
   <div class="lab-controls"></div>
   <div class="lab-stage"></div>
   <p class="lab-readout"></p>
 </section>
 <section class="panel lab-box" id="lab-sindy-noise" data-lab="lab-sindy-noise">
   <p class="eyebrow">Interactive Browser Experiment</p>
-  <h3>Sparse Equation Discovery (SINDy) Under Measurement Noise</h3>
+  <h3>Sparse Equation Discovery (Sparse equation search) Under Measurement Noise</h3>
   <p>Dial measurement noise σ and sparsity threshold λ on true law dx/dt = -0.5x + 0.3x³. See exact recovery in the sweet spot, spurious terms when λ is too low, and dropped true terms when noise overwhelms differentiation.</p>
   <div class="lab-controls"></div>
   <div class="lab-stage"></div>
@@ -67,7 +68,7 @@
 <section class="panel lab-box" id="lab-review-cage" data-lab="lab-review-cage">
   <p class="eyebrow">Interactive Browser Experiment</p>
   <h3>AI PR Volume, Security False-Positive Noise & Verifier-Cage Relief</h3>
-  <p>Dial AI PR volume multiplier M, AI scanner false-positive rate fp, and deterministic test-cage coverage c. Watch human review queue utilization blow past 100% under the Faros + Semgrep regime until deterministic cages absorb routine checks.</p>
+  <p>Dial AI PR volume multiplier M, AI scanner false-positive rate fp, and exact, repeatable test-cage coverage c. Watch human review queue utilization blow past 100% under the Faros + Semgrep regime until exact, repeatable cages absorb routine checks.</p>
   <div class="lab-controls"></div>
   <div class="lab-stage"></div>
   <p class="lab-readout"></p>
@@ -75,15 +76,15 @@
 <section class="panel lab-box" id="lab-cache-economics" data-lab="lab-cache-economics">
   <p class="eyebrow">Interactive Browser Experiment</p>
   <h3>Multi-Turn Agent Loop Cost: Prompt-Cache Prefix Stability & Tiered Routing</h3>
-  <p>Dial agent turns T, prompt-cache hit rate h, and fast/diffusion model routing share r. Watch quadratic uncached token bills explode over long loops versus prefix-stable caching and tiered routing.</p>
+  <p>Dial agent turns T, prompt-cache hit rate h, and fast/diffusion model routing share r. Watch quadratic uncached word piece bills explode over long loops versus prefix-stable caching and tiered routing.</p>
   <div class="lab-controls"></div>
   <div class="lab-stage"></div>
   <p class="lab-readout"></p>
 </section>
 <section class="panel lab-box" id="lab-quant-compression" data-lab="lab-quant-compression">
   <p class="eyebrow">Interactive Browser Experiment</p>
-  <h3>Quantization Bit-Width vs. HBM Speedup & Outlier Error</h3>
-  <p>Dial weight/activation precision bits b and outlier-channel ratio o. Watch HBM bandwidth speedup jump at 4-bit while unmitigated outlier channels spike perplexity unless isolated in block scaling.</p>
+  <h3>Quantization Bit-Width vs. HIGH-SPEED STACKED MEMORY Speedup & Outlier Error</h3>
+  <p>Dial weight/activation precision bits b and outlier-channel ratio o. Watch HIGH-SPEED STACKED MEMORY wire speed speedup jump at 4-bit while unmitigated outlier channels spike perplexity unless isolated in block scaling.</p>
   <div class="lab-controls"></div>
   <div class="lab-stage"></div>
   <p class="lab-readout"></p>
@@ -91,7 +92,7 @@
 <section class="panel lab-box" id="lab-wm-rollout" data-lab="lab-wm-rollout">
   <p class="eyebrow">Interactive Browser Experiment</p>
   <h3>World-Model Rollout Horizon vs. Physics Anchoring</h3>
-  <p>Dial rollout horizon H and physics-anchor frequency f. Watch unanchored video/world-model trajectories diverge quadratically while periodic real/physics grounding keeps trajectory error bounded.</p>
+  <p>Dial rollout horizon H and physics-anchor frequency f. Watch unanchored video/world-model motion paths diverge quadratically while periodic real/physics grounding keeps motion path error bounded.</p>
   <div class="lab-controls"></div>
   <div class="lab-stage"></div>
   <p class="lab-readout"></p>
@@ -107,7 +108,7 @@
 <section class="panel lab-box" id="lab-agent-trust" data-lab="lab-agent-trust">
   <p class="eyebrow">Interactive Browser Experiment</p>
   <h3>Multi-Step Agent Horizon Reliability & Safety-Gate Recall</h3>
-  <p>Dial task steps K, per-step success p, and deterministic safety-gate recall r. Watch end-to-end reliability decay as p^K while high-recall boundary gates bound catastrophic failure rates.</p>
+  <p>Dial task steps K, per-step success p, and exact, repeatable safety-gate recall r. Watch full-loop reliability decay as p^K while high-recall boundary gates bound catastrophic failure rates.</p>
   <div class="lab-controls"></div>
   <div class="lab-stage"></div>
   <p class="lab-readout"></p>
@@ -115,7 +116,7 @@
 <section class="panel lab-box" id="lab-disagg-serving" data-lab="lab-disagg-serving">
   <p class="eyebrow">Interactive Browser Experiment</p>
   <h3>Colocated vs. Disaggregated Prefill/Decode Goodput</h3>
-  <p>Dial prompt length L and interconnect bandwidth B. Watch colocated P99 decode latency stall under long prompts while disaggregated pools (DistServe/Mooncake) stay smooth once B clears KV-transfer cost.</p>
+  <p>Dial prompt length L and interconnect wire speed B. Watch colocated P99 decode wait time stall under long prompts while disaggregated pools (DistServe/Mooncake) stay smooth once B clears SAVED PROMPT MEMORY-transfer cost.</p>
   <div class="lab-controls"></div>
   <div class="lab-stage"></div>
   <p class="lab-readout"></p>
@@ -130,7 +131,7 @@
 </section>
 <section class="panel lab-box" id="lab-synthetic-collapse" data-lab="lab-synthetic-collapse">
   <p class="eyebrow">Interactive Browser Experiment</p>
-  <h3>Recursive Model Collapse vs. Settlement / Verifier-Filtered Flywheel</h3>
+  <h3>Recursive Model Collapse vs. Settlement / Verifier-Filtered Self-feeding loop</h3>
   <p>Dial generation rounds G and external verifier / Settlement gate strength v. Watch unfiltered self-training lose tail fidelity (Shumailov/KAUST TTT drift) while verifier-gated updates preserve real accuracy.</p>
   <div class="lab-controls"></div>
   <div class="lab-stage"></div>
@@ -139,7 +140,7 @@
 <section class="panel lab-box" id="lab-goodhart-patch" data-lab="lab-goodhart-patch">
   <p class="eyebrow">Interactive Browser Experiment</p>
   <h3>Goodhart Reward Overoptimization & Observational Probe vs. Causal Patch</h3>
-  <p>Dial KL drift distance d and bystander coupling noise σ. Watch true human quality peak and collapse while proxy reward climbs linearly—and see a 95%+ observational probe still yield 0% causal effect under activation patching.</p>
+  <p>Dial DISTRIBUTION-DRIFT drift distance d and bystander coupling noise σ. Watch true human quality peak and collapse while proxy reward climbs linearly—and see a 95%+ observational probe still yield 0% causal effect under activation patching.</p>
   <div class="lab-controls"></div>
   <div class="lab-stage"></div>
   <p class="lab-readout"></p>
@@ -147,7 +148,7 @@
 <section class="panel lab-box" id="lab-flow-impedance" data-lab="lab-flow-impedance">
   <p class="eyebrow">Interactive Browser Experiment</p>
   <h3>Straight OT Flow Sampling Steps & Compliant Impedance Contact Force</h3>
-  <p>Dial Euler sampling steps S and arm stiffness Kp under 2 mm camera jitter. Watch straight optimal-transport paths achieve low error in 4–8 steps while compliant impedance caps peak contact force 100x below rigid tracking.</p>
+  <p>Dial Euler sampling steps S and arm stiffness Kp under 2 mm camera jitter. Watch straight optimal-transport paths achieve low error in 4–8 steps while compliant force-yielding spring-damper caps peak contact force 100x below rigid tracking.</p>
   <div class="lab-controls"></div>
   <div class="lab-stage"></div>
   <p class="lab-readout"></p>
@@ -176,7 +177,7 @@
   <div class="lab-stage"></div>
   <p class="lab-readout"></p>
 </section></main>
-  <footer>Frontier Signal Atlas · Research drafts awaiting human review.</footer>
+  <footer><div>Frontier Signal Atlas · Draft — awaiting human review.</div><div style="margin-top:8px;font-size:12px;opacity:.85"><a href="workbench.html">Review Desk</a> · <a href="watchlist.html">Open Risks</a> · <a href="opportunities.html">Stress Tests</a> · <a href="prototypes.html">Live Demos</a> · <a href="vision.html">Vision</a> · <a href="digest.html">Summary</a> · <a href="graph.html">Topic Map</a> · <a href="search.html">Search</a> · <a href="fleet.html">Course Library</a> · <a href="opportunities-radar.html">2027–2031 Outlook</a> · <a href="studio.html">Practice Studio</a> · <a href="os/index.html">Workspace</a></div></footer>
   <script src="labs.js"></script>
 </body>
 </html>
