@@ -119,34 +119,29 @@ export default function VisionClientPage({ data }: { data: VisionPageData }) {
     <div className="sd-page-stack" data-testid="vision-page">
       <header className="sd-hero-card">
         <div className="eyebrow">
-          Unified Architecture &amp; Frontier Landscape · {northStars.length} System Blueprints
+          UNIFIED PLATFORM ARCHITECTURE · FROM PHYSICAL LIMITS TO WORKING SYSTEMS
         </div>
-        <h1 className="sd-h1">How Five System Architectures Solve Modern AI&apos;s Hard Limits</h1>
+        <h1 className="sd-h1">Why Hard Physical Limits Decide Which Software Systems Survive</h1>
         <p className="sd-lede">
-          Every topic, open research problem, and reproducible benchmark laid out in
-          plain language and rolled up into {northStars.length} composable system architectures and{" "}
-          {courseNorthStars.length} domain blueprints.
+          Every frontier problem, open failure mode, and reproducible laptop test traced directly to the
+          physical bottleneck that governs it—and assembled into composable systems you can verify.
         </p>
         <div className="sd-kpi-row">
           <div className="sd-kpi">
-            <strong>20 / 92</strong>
-            <span>Themes &amp; Frontier Topics</span>
+            <strong>Memory Wire</strong>
+            <span>Bandwidth sets decode speed</span>
           </div>
           <div className="sd-kpi">
-            <strong>
-              {summary.repoCount} / {summary.totalPackets}
-            </strong>
-            <span>Courses &amp; Foundational Lessons</span>
+            <strong>Hard Limits</strong>
+            <span>Every claim bottoms out in physics</span>
           </div>
           <div className="sd-kpi">
-            <strong>{summary.totalPapers}</strong>
-            <span>Pinned Paper Findings</span>
+            <strong>SHA-256 Pinned</strong>
+            <span>Primary sources, never unverified quotes</span>
           </div>
           <div className="sd-kpi">
-            <strong>
-              {summary.totalProceed} PROCEED · {summary.totalWatch} WATCH
-            </strong>
-            <span>Verified Bet Verdicts</span>
+            <strong>Disproof Tests</strong>
+            <span>Observable failure rules before shipping</span>
           </div>
         </div>
       </header>
@@ -160,7 +155,7 @@ export default function VisionClientPage({ data }: { data: VisionPageData }) {
           onClick={() => setViewTab("platform")}
           data-testid="vision-tab-platform"
         >
-          <Compass size={14} /> 5 Platform OS North Stars &amp; 20/20 Benchmarks
+          <Compass size={14} /> Platform OS North Stars &amp; Benchmarks
         </button>
         <button
           type="button"
@@ -170,7 +165,7 @@ export default function VisionClientPage({ data }: { data: VisionPageData }) {
           onClick={() => setViewTab("sota-landscape")}
           data-testid="vision-tab-sota"
         >
-          <Layers3 size={14} /> SOTA Landscape: 20 Topics · 92 Subtopics
+          <Layers3 size={14} /> Frontier Topic &amp; Mechanism Map
         </button>
         <button
           type="button"
@@ -180,7 +175,7 @@ export default function VisionClientPage({ data }: { data: VisionPageData }) {
           onClick={() => setViewTab("course-products")}
           data-testid="vision-tab-course-products"
         >
-          <Sparkles size={14} /> {courseNorthStars.length} Course Product North Stars
+          <Sparkles size={14} /> Domain Product North Stars
         </button>
       </div>
 
@@ -191,13 +186,13 @@ export default function VisionClientPage({ data }: { data: VisionPageData }) {
           <div className="sd-card-head">
             <div>
               <div className="eyebrow">CROSS-COURSE PRODUCT CONSTELLATION</div>
-              <h2 className="sd-h2">All {courseNorthStars.length} First-Principles Product North Stars</h2>
+              <h2 className="sd-h2">First-Principles Product North Stars</h2>
             </div>
             <input
               type="search"
               value={courseFilter}
               onChange={(e) => setCourseFilter(e.target.value)}
-              placeholder="Filter by product, course repo, or fundamental limit..."
+              placeholder="Filter by product, course, or physical limit..."
               style={{
                 minWidth: 280,
                 padding: "7px 11px",
@@ -214,7 +209,7 @@ export default function VisionClientPage({ data }: { data: VisionPageData }) {
               <article key={`${item.repo}-${item.code}`} className="sd-subcard">
                 <div className="sd-card-head" style={{ marginBottom: 4 }}>
                   <span className="eyebrow">
-                    {item.repo} · {item.code}
+                    {item.repo}
                   </span>
                   <span className="sd-badge">{item.limits}</span>
                 </div>
@@ -237,7 +232,7 @@ export default function VisionClientPage({ data }: { data: VisionPageData }) {
                     rel="noopener noreferrer"
                     className="sd-badge"
                   >
-                    GitHub Repo
+                    Source Archive
                   </a>
                 </div>
               </article>
@@ -251,7 +246,7 @@ export default function VisionClientPage({ data }: { data: VisionPageData }) {
             <div className="sd-card-head">
               <div>
                 <div className="eyebrow">INTERACTIVE ARCHITECTURE LINEAGE</div>
-                <h2 className="sd-h2">Course Foundations → 6 Fundamental Limits → 5 Product North Stars</h2>
+                <h2 className="sd-h2">Course Foundations → Hard Physical Limits → Platform Systems</h2>
               </div>
               <div className="sd-pill-row" role="tablist" aria-label="Select Product North Star">
                 {northStars.map((ns) => {
@@ -289,7 +284,7 @@ export default function VisionClientPage({ data }: { data: VisionPageData }) {
                 fill="currentColor"
                 opacity={0.65}
               >
-                FOUNDATIONS ({summary.repoCount} REPOS)
+                FIRST-PRINCIPLES FOUNDATIONS
               </text>
               <text
                 x={460}
@@ -300,7 +295,7 @@ export default function VisionClientPage({ data }: { data: VisionPageData }) {
                 fill="currentColor"
                 opacity={0.65}
               >
-                6 FUNDAMENTAL LIMITS
+                HARD PHYSICAL LIMITS
               </text>
               <text
                 x={820}
@@ -311,7 +306,7 @@ export default function VisionClientPage({ data }: { data: VisionPageData }) {
                 fill="currentColor"
                 opacity={0.65}
               >
-                5 PRODUCT NORTH STARS (CLICK)
+                PLATFORM NORTH STARS (CLICK)
               </text>
 
               {/* Left Foundation Block */}
@@ -325,17 +320,17 @@ export default function VisionClientPage({ data }: { data: VisionPageData }) {
                 stroke="var(--line)"
                 strokeWidth={1.5}
               />
-              <text x={120} y={136} textAnchor="middle" fontSize="15" fontWeight={700} fill="currentColor">
-                {summary.totalPackets} Packets
+              <text x={120} y={136} textAnchor="middle" fontSize="14" fontWeight={700} fill="currentColor">
+                Evidence Base
               </text>
               <text x={120} y={160} textAnchor="middle" fontSize="11.5" fill="currentColor" opacity={0.75}>
-                {summary.repoCount} Course Repos
+                Course Mechanisms
               </text>
               <text x={120} y={184} textAnchor="middle" fontSize="11.5" fill="currentColor" opacity={0.75}>
-                {summary.totalPapers} Paper Findings
+                Primary Paper Proofs
               </text>
               <text x={120} y={208} textAnchor="middle" fontSize="11.5" fill="var(--teal)">
-                {summary.benchmarkCount}/20 Bet Benchmarks
+                CPU Disproof Benchmarks
               </text>
 
               {/* Center 6 Fundamental Limits */}
@@ -418,7 +413,7 @@ export default function VisionClientPage({ data }: { data: VisionPageData }) {
                     fill="currentColor"
                     opacity={0.75}
                   >
-                    {node.papersCount} papers · {node.proceedBets} PROCEED / {node.watchBets} WATCH
+                    Physical-limit architecture
                   </text>
                 </g>
               ))}
@@ -431,8 +426,7 @@ export default function VisionClientPage({ data }: { data: VisionPageData }) {
               <div className="sd-card-head">
                 <div>
                   <div className="eyebrow">
-                    {active.category.toUpperCase()} · {active.counts.themes} THEMES · {active.counts.trends} TRENDS ·{" "}
-                    {active.counts.papers} PAPERS
+                    {active.category.toUpperCase()} · PLATFORM NORTH STAR
                   </div>
                   <h2 className="sd-h2">{active.name}</h2>
                 </div>

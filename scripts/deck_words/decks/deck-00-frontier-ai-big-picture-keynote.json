@@ -7,12 +7,13 @@
     "1": {
       "kicker": "Keynote Overview",
       "title": "Where Modern AI Breaks — And What Actually Fixes It",
-      "subtitle": "Why fast chips sit idle, loose scorecards get gamed, and rigid robots jam.",
+      "subtitle": "Six basic limits, twenty themes and five platform plans.",
       "bullets": [
-        "Every real-world AI failure maps to one of six physical or human walls.",
-        "Bigger models alone do not speed up memory wires, lock tools, or stop robot jams.",
-        "Every claim pairs what university math proves with what actually breaks in live companies.",
-        "Every section names the exact real-world test that would prove the claim wrong."
+        "The topic map lists tracked research across the field. Each trend is checked from three sides: universities, research labs and companies.",
+        "The talk draws on {count:course_graph_courses} first-principles courses with {count:course_graph_packets} study notes, called packets (Measured, counted on {count:counted_on}).",
+        "It also uses 16 pinned paper findings (Measured).",
+        "The repo holds 8 small labs that run on an ordinary laptop (Measured). All 8 labs passed, and so did 20 stress tests (Simulated). None of them needs a graphics chip.",
+        "Every draft keeps the status awaiting human sign-off. It stays that way until a person reads it and marks it Accept, Revise or Reject. This step is called human review."
       ],
       "speaker_notes": "Open by saying what the talk is for. Most problems in modern AI trace back to six concrete limits. Some limits are physical, and some come from how people set goals and scores. Every number on screen comes from a file in this repo. Each number carries a label that says how it was obtained."
     },
@@ -29,14 +30,14 @@
       "speaker_notes": "Ask the audience how often their team added more chips or longer prompts to fix a failure. Then ask how often the gain stopped soon after. That happens when the fix does not act on the limit that actually holds the system back."
     },
     "3": {
-      "kicker": "Six hard walls",
-      "title": "Six Surprising Ways Modern AI Breaks Outside Demos",
-      "subtitle": "Each wall causes a distinct failure that bigger models alone cannot fix.",
+      "kicker": "Map of all trends",
+      "title": "Where Modern AI Reaches Its Limits",
+      "subtitle": "Each trend traces back to one of six basic limits.",
       "bullets": [
-        "Missing facts and slow memory wires keep fast chips waiting and starve live replies.",
-        "Delayed feedback jams rigid robots and triggers sudden swings across coupled bots.",
-        "Hard safety boundaries block tool leaks and silent code bugs that polite prompts miss.",
-        "Loose scorecards turn extra thinking time into shortcut gaming instead of real truth."
+        "Missing information and waiting on data movement are the two most common walls blocking modern AI systems.",
+        "Late feedback and hard physical or logical boundaries break reliability in robotics, control, and multi-step software work.",
+        "Too few real-world examples and score-versus-real-goal gaps cause systems to pass tests while failing in live deployment.",
+        "Once a team knows which limit holds it back, it can pick a fix that acts on that limit."
       ],
       "speaker_notes": "Walk through the bar chart. No single limit covers most of the trends. Systems fail across all six limits. So no single fix can solve every failure."
     },
@@ -142,35 +143,35 @@
       "subtitle": "Each core mechanism is tested with repeatable Python scripts on an ordinary laptop.",
       "bullets": [
         "In lab01, checkable reasoning: exact pass-fail checks gave 2.06x the true quality at 64 tries (Simulated).",
-        "Memory wires: 4-bit numbers gave 4.0x faster output for one user. Serving 32 users together gave 32.0x total output.",
-        "Checked code: automatic pass-fail tests cut escaped software bugs by 50.0%.",
-        "Every experiment defines a clear disproof condition before any real engineering budget is spent."
+        "In lab02, memory traffic: 4-bit numbers gave 4.0x faster output for one user (Simulated). Serving 32 users together gave 32.0x the total output (Simulated).",
+        "In lab03, checked code: automatic checks cut escaped software bugs by 50.0% (Simulated).",
+        "Stress tests: 19 PROCEED, 1 WATCH and 0 KILL verdicts (Simulated)."
       ],
-      "speaker_notes": "Anyone in the room can run these reproducible laptop experiments in seconds without a GPU."
+      "speaker_notes": "Anyone in the room can run `python3 labs/run_all_labs.py` and `python3 experiments/run_bets.py` on a laptop. The deck reports that both finish in under 5 seconds (Assumed: the source reports it, not checked here)."
     },
     "13": {
-      "kicker": "Architecture Blueprint",
-      "title": "Five Architecture Shifts Built on the Six Walls",
-      "subtitle": "Turning root-cause limits into software that can be checked directly.",
+      "kicker": "Platform plan map",
+      "title": "Five Platform Plans Built on the Six Limits",
+      "subtitle": "Turning the trends and courses into software that can be checked.",
       "bullets": [
-        "Evidence-first reasoning: links every claim to a verified public source and waits for human review.",
-        "Memory-aware serving: cuts the time chips spend waiting on memory using compact numbers, tight packing, and grouped users.",
-        "Locked tool execution: runs coding and operations agents behind hard permission limits and automatic checkers.",
-        "Physics-grounded control: enforces limits on 3D contact forces and physical symmetry laws."
+        "AtlasOS: links every paper and trend to its source file by a verified public source. The hash is a short code that changes whenever the file changes. Claims wait for human review.",
+        "FabricOS: cuts the time chips spend waiting for memory. It uses compact numbers with fewer digits, tight memory packing and serving users in groups.",
+        "AgentOS: runs coding and operations agents behind hard permission limits and automatic checkers. An agent is an AI program that takes actions, such as editing code.",
+        "World-Action OS and Autonomous Science OS: enforce limits on 3D contact forces and on physical symmetry laws."
       ],
-      "speaker_notes": "Each architecture shift ships with a small runnable Python prototype that anyone can test on a laptop."
+      "speaker_notes": "Each of the five platform plans has a small reference program in Python in `prototypes/`. The folder holds 7 reference programs (Measured). All of them pass their pytest tests (Simulated)."
     },
     "14": {
       "kicker": "How engineering work changes",
-      "title": "From Guesswork to Root-Cause Systems",
-      "subtitle": "What changes on Monday when a team uses the six-wall method.",
+      "title": "From Guesswork to First-Principles Systems",
+      "subtitle": "What changes on Monday when a team uses the six-limit method.",
       "bullets": [
         "Before: guess that a bigger model will help, hope soft scores hold, and find the failure in production.",
         "After: name the limit that holds the system back. Add a hard checker, cut the data moved, or add a safety limit. Then run the test that could disprove the fix.",
         "Before: slides and blog claims with no sources. After: a record of verified public sources plus the human review step.",
-        "Before: university theory and shipping code kept apart. After: root-cause laws wired straight into live engineering tests."
+        "Before: courses and papers kept apart. After: one atlas that links {count:course_graph_courses} courses (Measured, counted on {count:counted_on}) to working designs."
       ],
-      "speaker_notes": "Walk through how teams move from prompt guesswork to verifiable, root-cause engineering."
+      "speaker_notes": "This slide matches the before-and-after board `CnBeforeAfterBoard` in the interactive Next.js presenter. Next.js is a toolkit for building websites."
     },
     "15": {
       "kicker": "Honest Limits",

@@ -4,7 +4,6 @@ from __future__ import annotations
 
 import json
 
-from atlas_views import _clean_public_text, _humanize_repo_title
 from course_counts import harvest_note_html
 
 
@@ -27,23 +26,22 @@ def build_studio_page(taxonomy: dict, trends: dict[str, dict], graph: dict, shel
             "limit": wl["fundamental_limit"],
             "maturity": t.get("maturity", ""),
             "review_status": t.get("review_status", "draft_awaiting_meaning_review"),
-            "plain_answer": _clean_public_text(l1["layer_1_plain_answer"]),
-            "gap_diagnosis": _clean_public_text(tl["gap_diagnosis"]),
-            "disproof_test": _clean_public_text(wl["disproof_test"]),
-            "transfer_prompt": _clean_public_text(tr["prompt"]),
-            "strong": _clean_public_text(rub["strong"]),
-            "partial": _clean_public_text(rub["partial"]),
-            "misconception": _clean_public_text(rub["misconception"]),
+            "plain_answer": l1["layer_1_plain_answer"],
+            "gap_diagnosis": tl["gap_diagnosis"],
+            "disproof_test": wl["disproof_test"],
+            "transfer_prompt": tr["prompt"],
+            "strong": rub["strong"],
+            "partial": rub["partial"],
+            "misconception": rub["misconception"],
         })
 
     course_items = [
         {
             "id": e["id"],
             "repo": e["repo"],
-            "repo_label": _humanize_repo_title(e["repo"]),
             "title": e["title"],
             "limit": e["fundamental_limit"],
-            "question": _clean_public_text(e.get("question", "")),
+            "question": e.get("question", ""),
             "url": e["packet_url"],
         }
         for e in graph["entries"]
@@ -51,25 +49,24 @@ def build_studio_page(taxonomy: dict, trends: dict[str, dict], graph: dict, shel
 
     payload = json.dumps({"trends": trend_items, "courses": course_items}, ensure_ascii=False).replace("</", "<\\/")
 
-    hero = f"""<p class="eyebrow">Active Learning · Local-First Study Studio</p>
-<h1>Practice Transfer Puzzles &amp; Explore Course Foundations</h1>
-<p class="lede">Test your intuition on unfamiliar transfer puzzles, compare your reasoning against plain-language rubrics, and explore foundational lessons across leading university courses.</p>
-<p class="hs-note">{harvest_note_html(graph)}</p>"""
+    hero = """<p class="eyebrow">Active Learning · Local-First Studio</p>
+<h1>Test Your Mental Models on Unfamiliar Real-World Puzzles</h1>
+<p class="lede">If you truly understand why a system hits a memory, latency, or verifier wall, you can predict what happens in a brand-new setting. Practice blind transfer puzzles, self-grade your recall, and record human Meaning Review decisions locally.</p>"""
 
     main = f"""<style>
 .st-tabs {{ display:flex; gap:0.5rem; flex-wrap:wrap; margin-bottom:1.1rem; }}
-.st-tab {{ padding:0.5rem 1rem; border-radius:8px; border:1px solid var(--rule, #d6ccc2); background:var(--surface, #fbf8f2); cursor:pointer; font-weight:600; color:inherit; }}
-.st-tab.active {{ background:#b54524; color:#f4ede1; border-color:#b54524; }}
+.st-tab {{ padding:0.5rem 1rem; border-radius:8px; border:1px solid var(--rule, #d6ccc2); background:var(--surface, #fff); cursor:pointer; font-weight:600; color:inherit; }}
+.st-tab.active {{ background:#b54524; color:#fff; border-color:#b54524; }}
 .st-bar {{ display:flex; gap:0.75rem; flex-wrap:wrap; align-items:center; margin-bottom:1rem; }}
-.st-bar select, .st-bar input {{ padding:0.45rem 0.7rem; border-radius:6px; border:1px solid var(--rule, #cfc4b8); background:var(--surface, #fbf8f2); color:inherit; font-size:0.92rem; }}
+.st-bar select, .st-bar input {{ padding:0.45rem 0.7rem; border-radius:6px; border:1px solid var(--rule, #cfc4b8); background:var(--surface, #fff); color:inherit; font-size:0.92rem; }}
 .st-metrics {{ display:grid; grid-template-columns:repeat(auto-fit, minmax(150px, 1fr)); gap:0.75rem; margin-bottom:1.2rem; }}
-.st-metric {{ padding:0.75rem 0.9rem; border-radius:8px; border:1px solid var(--rule, #d6ccc2); background:var(--surface, #fbf8f2); }}
+.st-metric {{ padding:0.75rem 0.9rem; border-radius:8px; border:1px solid var(--rule, #d6ccc2); background:var(--surface, #fffdf9); }}
 .st-metric strong {{ display:block; font-size:1.45rem; color:#b54524; }}
-.st-card {{ padding:1.25rem; border-radius:10px; border:1px solid var(--rule, #d6ccc2); background:var(--surface, #fbf8f2); margin-bottom:1rem; }}
-.st-btn {{ padding:0.45rem 0.9rem; border-radius:6px; border:1px solid var(--rule, #cfc4b8); background:var(--surface, #fbf8f2); color:inherit; cursor:pointer; font-weight:600; margin-right:0.4rem; margin-top:0.4rem; }}
-.st-btn.primary {{ background:#1f5f5b; color:#f4ede1; border-color:#1f5f5b; }}
-.st-btn.warn {{ background:#b87a24; color:#f4ede1; border-color:#b87a24; }}
-.st-btn.danger {{ background:#a64b2a; color:#f4ede1; border-color:#a64b2a; }}
+.st-card {{ padding:1.25rem; border-radius:10px; border:1px solid var(--rule, #d6ccc2); background:var(--surface, #fffdf9); margin-bottom:1rem; }}
+.st-btn {{ padding:0.45rem 0.9rem; border-radius:6px; border:1px solid var(--rule, #cfc4b8); background:var(--surface, #fff); color:inherit; cursor:pointer; font-weight:600; margin-right:0.4rem; margin-top:0.4rem; }}
+.st-btn.primary {{ background:#1f5f5b; color:#fff; border-color:#1f5f5b; }}
+.st-btn.warn {{ background:#b87a24; color:#fff; border-color:#b87a24; }}
+.st-btn.danger {{ background:#a64b2a; color:#fff; border-color:#a64b2a; }}
 .st-textarea {{ width:100%; min-height:78px; padding:0.6rem; border-radius:6px; border:1px solid var(--rule, #cfc4b8); background:var(--bg, #faf6ef); color:inherit; font-family:inherit; margin:0.5rem 0; box-sizing:border-box; }}
 .st-hidden {{ display:none; }}
 .st-code {{ width:100%; min-height:110px; font-family:monospace; font-size:0.84rem; padding:0.65rem; border-radius:6px; border:1px solid var(--rule, #cfc4b8); background:#1d1916; color:#f2e8dc; box-sizing:border-box; }}
@@ -80,15 +77,15 @@ def build_studio_page(taxonomy: dict, trends: dict[str, dict], graph: dict, shel
 <div class="st-metrics" id="studioMetrics"></div>
 
 <div class="st-tabs" role="tablist">
-  <button class="st-tab active" data-tab="dojo" type="button">1. Transfer-Puzzle Practice</button>
+  <button class="st-tab active" data-tab="dojo" type="button">1. Transfer-Puzzle Dojo</button>
   <button class="st-tab" data-tab="review" type="button">2. Meaning-Review Workbench</button>
   <button class="st-tab" data-tab="revisit" type="button">3. Recall-First Revisit Queue</button>
-  <button class="st-tab" data-tab="explorer" type="button">4. Course Foundations Explorer</button>
+  <button class="st-tab" data-tab="explorer" type="button">4. Course Explorer</button>
 </div>
 
 <section id="pane-dojo">
   <div class="st-bar">
-    <select id="dojoLimit"><option value="">All 6 Fundamental Limits</option></select>
+    <select id="dojoLimit"><option value="">All Fundamental Limits</option></select>
     <select id="dojoTheme"><option value="">All Themes</option></select>
     <select id="dojoFilter">
       <option value="all">All Puzzles</option>
@@ -112,7 +109,7 @@ def build_studio_page(taxonomy: dict, trends: dict[str, dict], graph: dict, shel
   <div class="st-card" id="revCard"></div>
   <div class="st-card">
     <h3>Export Meaning-Review CLI Batch Script</h3>
-    <p>Copy and run inside <code>frontier-signal-atlas</code> to commit your local browser reviews into verified source checks and flip <code>claims_allowed: true</code> on accepted trends.</p>
+    <p>Copy and run inside <code>frontier-signal-atlas</code> to commit your local browser reviews into <code>data/review-ledger.json</code> and flip <code>claims_allowed: true</code> on accepted trends.</p>
     <textarea class="st-code" id="revExport" readonly></textarea>
   </div>
 </section>
@@ -127,9 +124,9 @@ def build_studio_page(taxonomy: dict, trends: dict[str, dict], graph: dict, shel
 
 <section id="pane-explorer" class="st-hidden">
   <div class="st-bar">
-    <input id="expQuery" type="search" placeholder="Search course lessons and proofs..." style="min-width:240px;">
-    <select id="expLimit"><option value="">All 6 Fundamental Limits</option></select>
-    <select id="expRepo"><option value="">All Courses</option></select>
+    <input id="expQuery" type="search" placeholder="Search foundational concepts, mechanisms, or limits..." style="min-width:240px;">
+    <select id="expLimit"><option value="">All Fundamental Limits</option></select>
+    <select id="expRepo"><option value="">All Course Portals</option></select>
     <span id="expCount" style="font-size:0.9rem;opacity:0.8;"></span>
   </div>
   <div class="st-card">
@@ -152,8 +149,7 @@ def build_studio_page(taxonomy: dict, trends: dict[str, dict], graph: dict, shel
 
   const LIMITS = ['information','waiting_or_movement','feedback_or_delay','sample_support','boundary_constraint','incentive_or_proxy_gap'];
   const THEMES = Array.from(new Map(DATA.trends.map(t => [t.theme_id, t.theme_title])).entries());
-  const REPO_LABELS = new Map(DATA.courses.map(c => [c.repo, c.repo_label || c.repo]));
-  const REPOS = Array.from(REPO_LABELS.keys()).sort((a, b) => REPO_LABELS.get(a).localeCompare(REPO_LABELS.get(b)));
+  const REPOS = Array.from(new Set(DATA.courses.map(c => c.repo))).sort();
 
   function fillSelect(id, opts) {{
     const sel = document.getElementById(id);
@@ -163,7 +159,7 @@ def build_studio_page(taxonomy: dict, trends: dict[str, dict], graph: dict, shel
   fillSelect('revLimit', LIMITS.map(x => [x, x]));
   fillSelect('expLimit', LIMITS.map(x => [x, x]));
   fillSelect('dojoTheme', THEMES);
-  fillSelect('expRepo', REPOS.map(r => [r, REPO_LABELS.get(r) || r]));
+  fillSelect('expRepo', REPOS.map(r => [r, r]));
 
   function renderMetrics() {{
     const gvals = Object.values(state.grades);
@@ -171,11 +167,9 @@ def build_studio_page(taxonomy: dict, trends: dict[str, dict], graph: dict, shel
     const due = gvals.filter(g => g === 'partial' || g === 'revisit').length;
     const revDone = Object.keys(state.reviews).length;
     document.getElementById('studioMetrics').innerHTML = `
-      <div class="st-metric"><strong>6</strong><span>Fundamental Limits</span></div>
       <div class="st-metric"><strong>${{strong}}</strong><span>Mastered (Strong)</span></div>
       <div class="st-metric"><strong>${{due}}</strong><span>Due for Recall Revisit</span></div>
-      <div class="st-metric"><strong>${{revDone}}</strong><span>Local Meaning Reviews</span></div>
-      <div class="st-metric"><strong>3 Lenses</strong><span>Academia · Labs · Industry</span></div>`;
+      <div class="st-metric"><strong>${{revDone}}</strong><span>Local Meaning Reviews</span></div>`;
   }}
 
   // Tabs
@@ -320,13 +314,13 @@ def build_studio_page(taxonomy: dict, trends: dict[str, dict], graph: dict, shel
     const hits = DATA.courses.filter(c => {{
       if (lim && c.limit !== lim) return false;
       if (repo && c.repo !== repo) return false;
-      if (q && !(c.title + ' ' + c.question + ' ' + (c.repo_label || c.repo)).toLowerCase().includes(q)) return false;
+      if (q && !(c.title + ' ' + c.question + ' ' + c.repo).toLowerCase().includes(q)) return false;
       return true;
     }});
-    document.getElementById('expCount').textContent = `${{hits.length}} matching lessons`;
+    document.getElementById('expCount').textContent = `${{hits.length}} / ${{DATA.courses.length}} packets`;
     document.getElementById('expList').innerHTML = hits.slice(0, 80).map(c =>
-      `<li><a href="${{esc(c.url)}}" target="_blank" rel="noopener"><strong>${{esc(c.title)}}</strong></a> <code>${{esc(c.repo_label || c.repo)}}</code> · <code>${{esc(c.limit)}}</code><br><span style="opacity:0.85;font-size:0.92rem;">${{esc(c.question.slice(0, 180))}}</span></li>`
-    ).join('') + (hits.length > 80 ? `<li><em>Showing top 80 matches — narrow your search or filter.</em></li>` : '');
+      `<li><a href="${{esc(c.url)}}" target="_blank" rel="noopener"><strong>${{esc(c.title)}}</strong></a> <code>${{esc(c.repo)}}</code> · <code>${{esc(c.limit)}}</code><br><span style="opacity:0.85;font-size:0.92rem;">${{esc(c.question.slice(0, 180))}}</span></li>`
+    ).join('') + (hits.length > 80 ? `<li><em>Showing first 80 of ${{hits.length}} matches — narrow your search or filter.</em></li>` : '');
   }}
   ['expQuery','expLimit','expRepo'].forEach(id => document.getElementById(id).addEventListener('input', renderExplorer));
 

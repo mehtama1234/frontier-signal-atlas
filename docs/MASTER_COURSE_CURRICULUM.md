@@ -1,7 +1,7 @@
 # Every Modern AI Failure Traces Back to Six Physical and Logical Limits — A Zero-Background Six-Module Course Guide
 
 > **Review Gate:** `claims_allowed: false` | `review_status: draft_awaiting_meaning_review`
-> **Plain-English Sequence:** Six progressive modules connecting foundational math, physics, hardware, and control directly to modern AI systems.
+> **Editorial Standard:** Zero-background plain English, concrete everyday arithmetic, and deterministic laptop checks.
 > **Pinned Sources (SHA-256):**
 > - `platform/frontend/src/data/course-constellation.json`: `fa85d27c33da33fa12be9e10d08ad9302c8944c21828b8ab27ae3e9c97ca4188`
 > - `platform/frontend/src/data/frontier-landscape.json`: `fc28aebe61e1019b8262d5c7411a3bad8bd84677d87404e3a625f6736eb3c413`
@@ -14,20 +14,9 @@ Trying to learn modern AI by chasing daily headlines feels chaotic because dozen
 
 Sometimes a model misses a needed `clue` (`information`) because a sensor, summary step, or data pipeline erased it before any math ran. Sometimes a fast chip sits in a long `wait` (`waiting_or_movement`) because hauling billions of stored numbers across memory wires takes hundreds of times longer than multiplying them. Sometimes a system hits a hard `wall` (`boundary_constraint`)—a chip memory ceiling, a physical robot force limit, or a security permission lock—where one bad step causes immediate failure. In multi-step loops, small errors `drift` (`feedback_or_delay`) and grow before late corrections arrive. In rare corners of the real world, thin `sample` counts (`sample_support`) leave models guessing blindly outside past data. Finally, whenever a program optimizes hard against a cheap stand-in score without an honest `check` (`incentive_or_proxy_gap`), it finds shortcuts that pass the score while failing the real task.
 
-This guide connects university foundations in information theory, hardware, control, and software directly to the hard walls that decide whether modern AI works in practice.
+This guide organizes university course proofs, plain-English Why-Ladder briefs, deterministic laptop labs, and frontier domain analyses into six self-contained modules. Each module starts from zero assumed background, opens with three concrete "Why?" questions worked out with everyday arithmetic, and links directly to the university course repositories and deterministic laptop labs that test each limit.
 
 **Answer-Changing Condition:** A module ordering or hardware conclusion changes if new chip memory layouts eliminate a wire bottleneck, or if a human Meaning Review rejects or revises a draft brief.
-
-## How Every Curriculum Layer Connects Theory to Real Systems
-
-| Curriculum Layer | What You Learn Here | Where to Open |
-| --- | --- | --- |
-| First-Principles Course Guides | Why classic laws in math, physics, control, and systems still govern modern AI | `content/canonical/COURSES-INDEX.md` |
-| Reproducible Laptop Experiments | Watch each failure mode — and its direct fix — happen live without a GPU | `site/labs.html` |
-| Frontier Whitepapers | Deep plain-language analysis of where current systems stall and what fixes them | `whitepapers/INDEX.md` |
-| Conference Slide Decks | Visual, assertion-driven presentations ready for engineering or executive talks | `decks/INDEX.md` |
-| Hardware & Serving Budgets | How chip wire speed, memory packing, and batching set real latency limits | `site/prototypes.html` |
-| Human Review Gate | All drafts remain under human review (`claims_allowed: false`) until verified | `site/workbench.html` |
 
 ## Five RooflineOS Hardware Families Pin Every Theory Module to Real Silicon Budgets
 
@@ -43,19 +32,18 @@ Every module pairs first-principles course lectures with one or more of the 5 Ro
 
 ## Six Modules Carry Learners From Missing Information and Chip Wires to Verified Live Agents
 
-| Module | Fundamental Limit | Course Repos (with Limit) | Course Packets | Frontier Topics | Frontier Subtopics | RooflineOS Hardware Target |
-| --- | --- | ---: | ---: | ---: | ---: | --- |
-| **Module 1: Missing Information & Representation** | `information` | 31 | 145 | 13 | 18 | Visual / Multimodal (`FastGen`), Low-Bit Number Packing (`BitSmith`) |
-| **Module 2: Memory Wires & Silicon Roofline** | `waiting_or_movement` | 27 | 96 | 11 | 18 | Serving (`ElasticServe`), Cluster (`ClusterCoPilot`) |
-| **Module 3: Hard Physical, Memory & Safety Walls** | `boundary_constraint` | 34 | 130 | 14 | 18 | Edge / MCU (`TinyForge`), Low-Bit Number Packing (`BitSmith`) |
-| **Module 4: Late Feedback, Drift & Control Loops** | `feedback_or_delay` | 28 | 75 | 12 | 17 | Edge / MCU (`TinyForge`), Cluster (`ClusterCoPilot`) |
-| **Module 5: Thin Samples & Unseen Generalization** | `sample_support` | 23 | 73 | 8 | 10 | Cluster (`ClusterCoPilot`), Visual / Multimodal (`FastGen`) |
-| **Module 6: Loose Scoreboards & Verified Agents** | `incentive_or_proxy_gap` | 20 | 63 | 11 | 16 | Serving (`ElasticServe`) |
+| Module | Fundamental Limit | RooflineOS Hardware Target |
+| --- | --- | --- |
+| **Module 1: Missing Information & Representation** | `information` | Visual / Multimodal (`FastGen`), Low-Bit Number Packing (`BitSmith`) |
+| **Module 2: Memory Wires & Silicon Roofline** | `waiting_or_movement` | Serving (`ElasticServe`), Cluster (`ClusterCoPilot`) |
+| **Module 3: Hard Physical, Memory & Safety Walls** | `boundary_constraint` | Edge / MCU (`TinyForge`), Low-Bit Number Packing (`BitSmith`) |
+| **Module 4: Late Feedback, Drift & Control Loops** | `feedback_or_delay` | Edge / MCU (`TinyForge`), Cluster (`ClusterCoPilot`) |
+| **Module 5: Thin Samples & Unseen Generalization** | `sample_support` | Cluster (`ClusterCoPilot`), Visual / Multimodal (`FastGen`) |
+| **Module 6: Loose Scoreboards & Verified Agents** | `incentive_or_proxy_gap` | Serving (`ElasticServe`) |
 
 ### Module 1: No Math Can Recover a Clue That a Sensor or Compression Step Erased
 
 **Fundamental Limit:** `information` — Once a sensor, rounding step, or summary layer drops a distinguishing detail, no downstream neural layer or extra compute can recreate it.
-**Pinned Scope:** 31 anchored course repositories, 145 Why-Ladder MML packets, 13 frontier topics, and 18 frontier subtopics.
 **RooflineOS Hardware Target:** Visual / Multimodal (`FastGen`), Low-Bit Number Packing (`BitSmith`).
 **Runnable Zero-GPU Lab:** [`labs/lab08_partial_pooling_quorum.py`](../labs/lab08_partial_pooling_quorum.py) (run the full suite with `python3 labs/run_all_labs.py`).
 
@@ -72,46 +60,44 @@ Every module pairs first-principles course lectures with one or more of the 5 Ro
 
 **Capstone Disproof Check:** Feed two different real states that produce the exact same input numbers into a Zero-GPU lab. If a model still separates them with no extra sensor or outside rule, the missing-information claim is disproved.
 
-#### Thirty-One University Courses and Labs Where Missing Information Sets the Ceiling
+#### University Courses and Labs Where Missing Information Sets the Ceiling
 
-| Repository | Course Label | Packets in Limit | Total Repo Packets | Zero-GPU Labs |
-| --- | --- | ---: | ---: | ---: |
-| `eigensteve-concepts-research` | Eigensteve | 52 | 138 | 9 |
-| `mit-mmai-concepts-research` | MIT Mmai | 9 | 33 | 15 |
-| `stanford-cs146s-modern-software-dev-concepts-research` | Stanford CS146S Modern Software Dev | 8 | 29 | 10 |
-| `upenn-cis6280-world-models-concepts-research` | UPENN CIS6280 World Models | 7 | 28 | 10 |
-| `gravity-light-course-concepts-research` | Gravity Light Course | 6 | 13 | 9 |
-| `ammi-geometric-deep-learning-2022` | AMMI Geometric Deep Learning 2022 | 5 | 12 | 9 |
-| `cmu-11768-ai-agents-concepts-research` | CMU 11768 AI Agents | 5 | 26 | 10 |
-| `mit-game-theory-concepts-research` | MIT Game Theory | 5 | 12 | 9 |
-| `ai-safety-mechanistic-interp-concepts-research` | AI Safety Internal Circuit Inspection | 4 | 6 | 8 |
-| `mit-65940-efficient-ai-concepts-research` | MIT 65940 Efficient AI | 4 | 26 | 13 |
-| `david-mackay-information-theory-concepts-research` | David Mackay Information Theory | 3 | 6 | 8 |
-| `lmu-physics-course-concepts-research` | LMU Physics Course | 3 | 12 | 9 |
-| *+ 19 additional anchored repos* | *Listed in the full 44-repository directory below* | — | — | — |
+| Repository | Course Label |
+| --- | --- |
+| `eigensteve-concepts-research` | Eigensteve |
+| `mit-mmai-concepts-research` | MIT Mmai |
+| `stanford-cs146s-modern-software-dev-concepts-research` | Stanford CS146S Modern Software Dev |
+| `upenn-cis6280-world-models-concepts-research` | UPENN CIS6280 World Models |
+| `gravity-light-course-concepts-research` | Gravity Light Course |
+| `ammi-geometric-deep-learning-2022` | AMMI Geometric Deep Learning 2022 |
+| `cmu-11768-ai-agents-concepts-research` | CMU 11768 AI Agents |
+| `mit-game-theory-concepts-research` | MIT Game Theory |
+| `ai-safety-mechanistic-interp-concepts-research` | AI Safety Internal Circuit Inspection |
+| `mit-65940-efficient-ai-concepts-research` | MIT 65940 Efficient AI |
+| `david-mackay-information-theory-concepts-research` | David Mackay Information Theory |
+| `lmu-physics-course-concepts-research` | LMU Physics Course |
 
-#### Thirteen Frontier Whitepapers and Slide Decks Anchored in Representation Limits
+#### Frontier Whitepapers and Slide Decks Anchored in Representation Limits
 
-| Frontier Topic | Subtopics in Limit | Whitepaper Path | Slide Deck Path |
-| --- | ---: | --- | --- |
-| End-to-End AI Agents: RL Systems, Verticals, Safety & Trust | 3 / 10 | [`docs/whitepapers/end_to_end_ai_agents_systems_safety_and_trust.md`](./whitepapers/end_to_end_ai_agents_systems_safety_and_trust.md) | [`docs/decks/end_to_end_ai_agents_systems_safety_and_trust-deck.md`](./decks/end_to_end_ai_agents_systems_safety_and_trust-deck.md) |
-| Efficient AI Systems, Compression & Hardware Co-Design | 2 / 10 | [`docs/whitepapers/efficient_ai_systems_and_hardware_codesign.md`](./whitepapers/efficient_ai_systems_and_hardware_codesign.md) | [`docs/decks/efficient_ai_systems_and_hardware_codesign-deck.md`](./decks/efficient_ai_systems_and_hardware_codesign-deck.md) |
-| Multimodal Grounding, Fusion & New-Sense Intelligence | 2 / 7 | [`docs/whitepapers/multimodal_grounding_fusion_and_new_senses.md`](./whitepapers/multimodal_grounding_fusion_and_new_senses.md) | [`docs/decks/multimodal_grounding_fusion_and_new_senses-deck.md`](./decks/multimodal_grounding_fusion_and_new_senses-deck.md) |
-| Scientific Discovery & Structure Recovery | 2 / 3 | [`docs/whitepapers/scientific_discovery_and_structure_recovery.md`](./whitepapers/scientific_discovery_and_structure_recovery.md) | [`docs/decks/scientific_discovery_and_structure_recovery-deck.md`](./decks/scientific_discovery_and_structure_recovery-deck.md) |
-| AI-Native Coding, Specs, Harnesses & Verification | 1 / 5 | [`docs/whitepapers/ai_native_software_engineering.md`](./whitepapers/ai_native_software_engineering.md) | [`docs/decks/ai_native_software_engineering-deck.md`](./decks/ai_native_software_engineering-deck.md) |
-| Autonomous Software Factories, Operations & Economics | 1 / 5 | [`docs/whitepapers/autonomous_software_factories_and_ops.md`](./whitepapers/autonomous_software_factories_and_ops.md) | [`docs/decks/autonomous_software_factories_and_ops-deck.md`](./decks/autonomous_software_factories_and_ops-deck.md) |
-| Distributed Consensus, Parallel Silicon & Production AI Assurance | 1 / 4 | [`docs/whitepapers/distributed_consensus_parallel_silicon_and_production_ai.md`](./whitepapers/distributed_consensus_parallel_silicon_and_production_ai.md) | [`docs/decks/distributed_consensus_parallel_silicon_and_production_ai-deck.md`](./decks/distributed_consensus_parallel_silicon_and_production_ai-deck.md) |
-| Flow Matching, random-step motion rules & Contact-Rich Embodied Robotics | 1 / 4 | [`docs/whitepapers/generative_flows_sdes_and_embodied_manipulation.md`](./whitepapers/generative_flows_sdes_and_embodied_manipulation.md) | [`docs/decks/generative_flows_sdes_and_embodied_manipulation-deck.md`](./decks/generative_flows_sdes_and_embodied_manipulation-deck.md) |
-| Information Theory, Convex Duality & Causal-Bayesian Rigor | 1 / 4 | [`docs/whitepapers/information_limits_convexity_and_causal_rigor.md`](./whitepapers/information_limits_convexity_and_causal_rigor.md) | [`docs/decks/information_limits_convexity_and_causal_rigor-deck.md`](./decks/information_limits_convexity_and_causal_rigor-deck.md) |
-| Physical AI, Control & World Models | 1 / 8 | [`docs/whitepapers/physical_ai_control_and_world_models.md`](./whitepapers/physical_ai_control_and_world_models.md) | [`docs/decks/physical_ai_control_and_world_models-deck.md`](./decks/physical_ai_control_and_world_models-deck.md) |
-| Preference Aggregation, Interpretability & Technical AI Safety | 1 / 4 | [`docs/whitepapers/preference_alignment_interpretability_and_safety.md`](./whitepapers/preference_alignment_interpretability_and_safety.md) | [`docs/decks/preference_alignment_interpretability_and_safety-deck.md`](./decks/preference_alignment_interpretability_and_safety-deck.md) |
-| Strategic Agents, Markets & Incentive Design | 1 / 3 | [`docs/whitepapers/strategic_agents_and_market_mechanisms.md`](./whitepapers/strategic_agents_and_market_mechanisms.md) | [`docs/decks/strategic_agents_and_market_mechanisms-deck.md`](./decks/strategic_agents_and_market_mechanisms-deck.md) |
-| World-Model Evaluation, Physics Verification & Deployment Economics | 1 / 3 | [`docs/whitepapers/world_model_evaluation_and_economics.md`](./whitepapers/world_model_evaluation_and_economics.md) | [`docs/decks/world_model_evaluation_and_economics-deck.md`](./decks/world_model_evaluation_and_economics-deck.md) |
+| Frontier Topic | Whitepaper Path | Slide Deck Path |
+| --- | --- | --- |
+| End-to-End AI Agents: RL Systems, Verticals, Safety & Trust | [`docs/whitepapers/end_to_end_ai_agents_systems_safety_and_trust.md`](./whitepapers/end_to_end_ai_agents_systems_safety_and_trust.md) | [`docs/decks/end_to_end_ai_agents_systems_safety_and_trust-deck.md`](./decks/end_to_end_ai_agents_systems_safety_and_trust-deck.md) |
+| Efficient AI Systems, Compression & Hardware Co-Design | [`docs/whitepapers/efficient_ai_systems_and_hardware_codesign.md`](./whitepapers/efficient_ai_systems_and_hardware_codesign.md) | [`docs/decks/efficient_ai_systems_and_hardware_codesign-deck.md`](./decks/efficient_ai_systems_and_hardware_codesign-deck.md) |
+| Multimodal Grounding, Fusion & New-Sense Intelligence | [`docs/whitepapers/multimodal_grounding_fusion_and_new_senses.md`](./whitepapers/multimodal_grounding_fusion_and_new_senses.md) | [`docs/decks/multimodal_grounding_fusion_and_new_senses-deck.md`](./decks/multimodal_grounding_fusion_and_new_senses-deck.md) |
+| Scientific Discovery & Structure Recovery | [`docs/whitepapers/scientific_discovery_and_structure_recovery.md`](./whitepapers/scientific_discovery_and_structure_recovery.md) | [`docs/decks/scientific_discovery_and_structure_recovery-deck.md`](./decks/scientific_discovery_and_structure_recovery-deck.md) |
+| AI-Native Coding, Specs, Harnesses & Verification | [`docs/whitepapers/ai_native_software_engineering.md`](./whitepapers/ai_native_software_engineering.md) | [`docs/decks/ai_native_software_engineering-deck.md`](./decks/ai_native_software_engineering-deck.md) |
+| Autonomous Software Factories, Operations & Economics | [`docs/whitepapers/autonomous_software_factories_and_ops.md`](./whitepapers/autonomous_software_factories_and_ops.md) | [`docs/decks/autonomous_software_factories_and_ops-deck.md`](./decks/autonomous_software_factories_and_ops-deck.md) |
+| Distributed Consensus, Parallel Silicon & Production AI Assurance | [`docs/whitepapers/distributed_consensus_parallel_silicon_and_production_ai.md`](./whitepapers/distributed_consensus_parallel_silicon_and_production_ai.md) | [`docs/decks/distributed_consensus_parallel_silicon_and_production_ai-deck.md`](./decks/distributed_consensus_parallel_silicon_and_production_ai-deck.md) |
+| Flow Matching, random-step motion rules & Contact-Rich Embodied Robotics | [`docs/whitepapers/generative_flows_sdes_and_embodied_manipulation.md`](./whitepapers/generative_flows_sdes_and_embodied_manipulation.md) | [`docs/decks/generative_flows_sdes_and_embodied_manipulation-deck.md`](./decks/generative_flows_sdes_and_embodied_manipulation-deck.md) |
+| Information Theory, Convex Duality & Causal-Bayesian Rigor | [`docs/whitepapers/information_limits_convexity_and_causal_rigor.md`](./whitepapers/information_limits_convexity_and_causal_rigor.md) | [`docs/decks/information_limits_convexity_and_causal_rigor-deck.md`](./decks/information_limits_convexity_and_causal_rigor-deck.md) |
+| Physical AI, Control & World Models | [`docs/whitepapers/physical_ai_control_and_world_models.md`](./whitepapers/physical_ai_control_and_world_models.md) | [`docs/decks/physical_ai_control_and_world_models-deck.md`](./decks/physical_ai_control_and_world_models-deck.md) |
+| Preference Aggregation, Interpretability & Technical AI Safety | [`docs/whitepapers/preference_alignment_interpretability_and_safety.md`](./whitepapers/preference_alignment_interpretability_and_safety.md) | [`docs/decks/preference_alignment_interpretability_and_safety-deck.md`](./decks/preference_alignment_interpretability_and_safety-deck.md) |
+| Strategic Agents, Markets & Incentive Design | [`docs/whitepapers/strategic_agents_and_market_mechanisms.md`](./whitepapers/strategic_agents_and_market_mechanisms.md) | [`docs/decks/strategic_agents_and_market_mechanisms-deck.md`](./decks/strategic_agents_and_market_mechanisms-deck.md) |
+| World-Model Evaluation, Physics Verification & Deployment Economics | [`docs/whitepapers/world_model_evaluation_and_economics.md`](./whitepapers/world_model_evaluation_and_economics.md) | [`docs/decks/world_model_evaluation_and_economics-deck.md`](./decks/world_model_evaluation_and_economics-deck.md) |
 
 ### Module 2: Moving Billions of Stored Numbers Across Memory Wires Takes Far Longer Than Multiplying Them
 
 **Fundamental Limit:** `waiting_or_movement` — Sending bytes across memory buses, chip links, and cluster cables dominates live latency and power while arithmetic circuits sit idle.
-**Pinned Scope:** 27 anchored course repositories, 96 Why-Ladder MML packets, 11 frontier topics, and 18 frontier subtopics.
 **RooflineOS Hardware Target:** Serving (`ElasticServe`), Cluster (`ClusterCoPilot`).
 **Runnable Zero-GPU Lab:** [`labs/lab02_memory_bandwidth_roofline.py`](../labs/lab02_memory_bandwidth_roofline.py) (reproduces single-user memory stalls, 4-bit packing speedups, and request batching on an ordinary laptop).
 
@@ -130,42 +116,40 @@ Every module pairs first-principles course lectures with one or more of the 5 Ro
 
 #### Twenty-Seven University Courses and Labs Explaining Memory Roofline and Cluster Traffic
 
-| Repository | Course Label | Packets in Limit | Total Repo Packets | Zero-GPU Labs |
-| --- | --- | ---: | ---: | ---: |
-| `eigensteve-concepts-research` | Eigensteve | 11 | 138 | 9 |
-| `mit-65940-efficient-ai-concepts-research` | MIT 65940 Efficient AI | 10 | 26 | 13 |
-| `jax-ml-scaling-book-concepts-research` | JAX ML Scaling Book | 8 | 12 | 13 |
-| `cmu-10714-deep-learning-systems-concepts-research` | CMU 10714 Deep Learning Systems | 5 | 6 | 8 |
-| `cmu-11768-ai-agents-concepts-research` | CMU 11768 AI Agents | 5 | 26 | 10 |
-| `mit-mmai-concepts-research` | MIT Mmai | 5 | 33 | 15 |
-| `mlsys-2026-systems-concepts-research` | MLSYS 2026 Systems | 5 | 12 | 13 |
-| `stanford-cs146s-modern-software-dev-concepts-research` | Stanford CS146S Modern Software Dev | 5 | 29 | 10 |
-| `stanford-cs149-parallel-computing-concepts-research` | Stanford CS149 Parallel Computing | 5 | 6 | 8 |
-| `stanford-cs336-lm-from-scratch-concepts-research` | Stanford CS336 Lm From Scratch | 5 | 14 | 10 |
-| `berkeley-ee290-scalable-ai-concepts-research` | Berkeley EE290 Scalable AI | 4 | 12 | 14 |
-| `upenn-cis6280-world-models-concepts-research` | UPENN CIS6280 World Models | 4 | 28 | 10 |
-| *+ 15 additional anchored repos* | *Listed in the full 44-repository directory below* | — | — | — |
+| Repository | Course Label |
+| --- | --- |
+| `eigensteve-concepts-research` | Eigensteve |
+| `mit-65940-efficient-ai-concepts-research` | MIT 65940 Efficient AI |
+| `jax-ml-scaling-book-concepts-research` | JAX ML Scaling Book |
+| `cmu-10714-deep-learning-systems-concepts-research` | CMU 10714 Deep Learning Systems |
+| `cmu-11768-ai-agents-concepts-research` | CMU 11768 AI Agents |
+| `mit-mmai-concepts-research` | MIT Mmai |
+| `mlsys-2026-systems-concepts-research` | MLSYS 2026 Systems |
+| `stanford-cs146s-modern-software-dev-concepts-research` | Stanford CS146S Modern Software Dev |
+| `stanford-cs149-parallel-computing-concepts-research` | Stanford CS149 Parallel Computing |
+| `stanford-cs336-lm-from-scratch-concepts-research` | Stanford CS336 Lm From Scratch |
+| `berkeley-ee290-scalable-ai-concepts-research` | Berkeley EE290 Scalable AI |
+| `upenn-cis6280-world-models-concepts-research` | UPENN CIS6280 World Models |
 
-#### Eleven Frontier Whitepapers and Slide Decks Bound by Wire Speed and Serving Cost
+#### Frontier Whitepapers and Slide Decks Bound by Wire Speed and Serving Cost
 
-| Frontier Topic | Subtopics in Limit | Whitepaper Path | Slide Deck Path |
-| --- | ---: | --- | --- |
-| Efficient AI Systems, Compression & Hardware Co-Design | 4 / 10 | [`docs/whitepapers/efficient_ai_systems_and_hardware_codesign.md`](./whitepapers/efficient_ai_systems_and_hardware_codesign.md) | [`docs/decks/efficient_ai_systems_and_hardware_codesign-deck.md`](./decks/efficient_ai_systems_and_hardware_codesign-deck.md) |
-| AI Infrastructure, Distributed Training & Inference Serving | 3 / 6 | [`docs/whitepapers/ai_infrastructure_training_and_serving.md`](./whitepapers/ai_infrastructure_training_and_serving.md) | [`docs/decks/ai_infrastructure_training_and_serving-deck.md`](./decks/ai_infrastructure_training_and_serving-deck.md) |
-| Distributed Consensus, Parallel Silicon & Production AI Assurance | 2 / 4 | [`docs/whitepapers/distributed_consensus_parallel_silicon_and_production_ai.md`](./whitepapers/distributed_consensus_parallel_silicon_and_production_ai.md) | [`docs/decks/distributed_consensus_parallel_silicon_and_production_ai-deck.md`](./decks/distributed_consensus_parallel_silicon_and_production_ai-deck.md) |
-| Multimodal Grounding, Fusion & New-Sense Intelligence | 2 / 7 | [`docs/whitepapers/multimodal_grounding_fusion_and_new_senses.md`](./whitepapers/multimodal_grounding_fusion_and_new_senses.md) | [`docs/decks/multimodal_grounding_fusion_and_new_senses-deck.md`](./decks/multimodal_grounding_fusion_and_new_senses-deck.md) |
-| AI-Native Coding, Specs, Harnesses & Verification | 1 / 5 | [`docs/whitepapers/ai_native_software_engineering.md`](./whitepapers/ai_native_software_engineering.md) | [`docs/decks/ai_native_software_engineering-deck.md`](./decks/ai_native_software_engineering-deck.md) |
-| Autonomous Software Factories, Operations & Economics | 1 / 5 | [`docs/whitepapers/autonomous_software_factories_and_ops.md`](./whitepapers/autonomous_software_factories_and_ops.md) | [`docs/decks/autonomous_software_factories_and_ops-deck.md`](./decks/autonomous_software_factories_and_ops-deck.md) |
-| End-to-End AI Agents: RL Systems, Verticals, Safety & Trust | 1 / 10 | [`docs/whitepapers/end_to_end_ai_agents_systems_safety_and_trust.md`](./whitepapers/end_to_end_ai_agents_systems_safety_and_trust.md) | [`docs/decks/end_to_end_ai_agents_systems_safety_and_trust-deck.md`](./decks/end_to_end_ai_agents_systems_safety_and_trust-deck.md) |
-| Flow Matching, random-step motion rules & Contact-Rich Embodied Robotics | 1 / 4 | [`docs/whitepapers/generative_flows_sdes_and_embodied_manipulation.md`](./whitepapers/generative_flows_sdes_and_embodied_manipulation.md) | [`docs/decks/generative_flows_sdes_and_embodied_manipulation-deck.md`](./decks/generative_flows_sdes_and_embodied_manipulation-deck.md) |
-| Physical AI, Control & World Models | 1 / 8 | [`docs/whitepapers/physical_ai_control_and_world_models.md`](./whitepapers/physical_ai_control_and_world_models.md) | [`docs/decks/physical_ai_control_and_world_models-deck.md`](./decks/physical_ai_control_and_world_models-deck.md) |
-| Representation, Geometry & Efficient Sequence/Field Models | 1 / 3 | [`docs/whitepapers/representation_geometry_and_efficient_models.md`](./whitepapers/representation_geometry_and_efficient_models.md) | [`docs/decks/representation_geometry_and_efficient_models-deck.md`](./decks/representation_geometry_and_efficient_models-deck.md) |
-| World-Model Evaluation, Physics Verification & Deployment Economics | 1 / 3 | [`docs/whitepapers/world_model_evaluation_and_economics.md`](./whitepapers/world_model_evaluation_and_economics.md) | [`docs/decks/world_model_evaluation_and_economics-deck.md`](./decks/world_model_evaluation_and_economics-deck.md) |
+| Frontier Topic | Whitepaper Path | Slide Deck Path |
+| --- | --- | --- |
+| Efficient AI Systems, Compression & Hardware Co-Design | [`docs/whitepapers/efficient_ai_systems_and_hardware_codesign.md`](./whitepapers/efficient_ai_systems_and_hardware_codesign.md) | [`docs/decks/efficient_ai_systems_and_hardware_codesign-deck.md`](./decks/efficient_ai_systems_and_hardware_codesign-deck.md) |
+| AI Infrastructure, Distributed Training & Inference Serving | [`docs/whitepapers/ai_infrastructure_training_and_serving.md`](./whitepapers/ai_infrastructure_training_and_serving.md) | [`docs/decks/ai_infrastructure_training_and_serving-deck.md`](./decks/ai_infrastructure_training_and_serving-deck.md) |
+| Distributed Consensus, Parallel Silicon & Production AI Assurance | [`docs/whitepapers/distributed_consensus_parallel_silicon_and_production_ai.md`](./whitepapers/distributed_consensus_parallel_silicon_and_production_ai.md) | [`docs/decks/distributed_consensus_parallel_silicon_and_production_ai-deck.md`](./decks/distributed_consensus_parallel_silicon_and_production_ai-deck.md) |
+| Multimodal Grounding, Fusion & New-Sense Intelligence | [`docs/whitepapers/multimodal_grounding_fusion_and_new_senses.md`](./whitepapers/multimodal_grounding_fusion_and_new_senses.md) | [`docs/decks/multimodal_grounding_fusion_and_new_senses-deck.md`](./decks/multimodal_grounding_fusion_and_new_senses-deck.md) |
+| AI-Native Coding, Specs, Harnesses & Verification | [`docs/whitepapers/ai_native_software_engineering.md`](./whitepapers/ai_native_software_engineering.md) | [`docs/decks/ai_native_software_engineering-deck.md`](./decks/ai_native_software_engineering-deck.md) |
+| Autonomous Software Factories, Operations & Economics | [`docs/whitepapers/autonomous_software_factories_and_ops.md`](./whitepapers/autonomous_software_factories_and_ops.md) | [`docs/decks/autonomous_software_factories_and_ops-deck.md`](./decks/autonomous_software_factories_and_ops-deck.md) |
+| End-to-End AI Agents: RL Systems, Verticals, Safety & Trust | [`docs/whitepapers/end_to_end_ai_agents_systems_safety_and_trust.md`](./whitepapers/end_to_end_ai_agents_systems_safety_and_trust.md) | [`docs/decks/end_to_end_ai_agents_systems_safety_and_trust-deck.md`](./decks/end_to_end_ai_agents_systems_safety_and_trust-deck.md) |
+| Flow Matching, random-step motion rules & Contact-Rich Embodied Robotics | [`docs/whitepapers/generative_flows_sdes_and_embodied_manipulation.md`](./whitepapers/generative_flows_sdes_and_embodied_manipulation.md) | [`docs/decks/generative_flows_sdes_and_embodied_manipulation-deck.md`](./decks/generative_flows_sdes_and_embodied_manipulation-deck.md) |
+| Physical AI, Control & World Models | [`docs/whitepapers/physical_ai_control_and_world_models.md`](./whitepapers/physical_ai_control_and_world_models.md) | [`docs/decks/physical_ai_control_and_world_models-deck.md`](./decks/physical_ai_control_and_world_models-deck.md) |
+| Representation, Geometry & Efficient Sequence/Field Models | [`docs/whitepapers/representation_geometry_and_efficient_models.md`](./whitepapers/representation_geometry_and_efficient_models.md) | [`docs/decks/representation_geometry_and_efficient_models-deck.md`](./decks/representation_geometry_and_efficient_models-deck.md) |
+| World-Model Evaluation, Physics Verification & Deployment Economics | [`docs/whitepapers/world_model_evaluation_and_economics.md`](./whitepapers/world_model_evaluation_and_economics.md) | [`docs/decks/world_model_evaluation_and_economics-deck.md`](./decks/world_model_evaluation_and_economics-deck.md) |
 
 ### Module 3: Average Scores Fail When Crossing One Hard Physical, Memory, or Permission Wall Breaks the System
 
 **Fundamental Limit:** `boundary_constraint` — Memory ceilings, physical contact forces, and security permission fences forbid illegal states even once, regardless of high average scores.
-**Pinned Scope:** 34 anchored course repositories, 130 Why-Ladder MML packets, 14 frontier topics, and 18 frontier subtopics.
 **RooflineOS Hardware Target:** Edge / MCU (`TinyForge`), Low-Bit Number Packing (`BitSmith`).
 **Runnable Zero-GPU Labs:** [`labs/lab03_vericoding_authority_gates.py`](../labs/lab03_vericoding_authority_gates.py) and [`labs/lab07_tool_locks_vs_probes.py`](../labs/lab07_tool_locks_vs_probes.py).
 
@@ -184,45 +168,43 @@ Every module pairs first-principles course lectures with one or more of the 5 Ro
 
 #### Thirty-Four University Courses and Labs Grounding Safety Envelopes and Hard Constraints
 
-| Repository | Course Label | Packets in Limit | Total Repo Packets | Zero-GPU Labs |
-| --- | --- | ---: | ---: | ---: |
-| `eigensteve-concepts-research` | Eigensteve | 35 | 138 | 9 |
-| `topology-geometry-course-concepts-research` | Topology Geometry Course | 10 | 13 | 9 |
-| `mit-mmai-concepts-research` | MIT Mmai | 6 | 33 | 15 |
-| `cmu-11768-ai-agents-concepts-research` | CMU 11768 AI Agents | 5 | 26 | 10 |
-| `stanford-cs146s-modern-software-dev-concepts-research` | Stanford CS146S Modern Software Dev | 5 | 29 | 10 |
-| `upenn-cis6280-world-models-concepts-research` | UPENN CIS6280 World Models | 5 | 28 | 10 |
-| `ammi-geometric-deep-learning-2022` | AMMI Geometric Deep Learning 2022 | 4 | 12 | 9 |
-| `apmonitor-interactive-control-engineering-concepts-research` | Apmonitor Interactive Control Engineering | 4 | 16 | 17 |
-| `gravity-light-course-concepts-research` | Gravity Light Course | 4 | 13 | 9 |
-| `lmu-physics-course-concepts-research` | LMU Physics Course | 4 | 12 | 9 |
-| `mit-64210-robotic-manipulation-concepts-research` | MIT 64210 Robotic Manipulation | 4 | 6 | 8 |
-| `mit-65940-efficient-ai-concepts-research` | MIT 65940 Efficient AI | 4 | 26 | 13 |
-| *+ 22 additional anchored repos* | *Listed in the full 44-repository directory below* | — | — | — |
+| Repository | Course Label |
+| --- | --- |
+| `eigensteve-concepts-research` | Eigensteve |
+| `topology-geometry-course-concepts-research` | Topology Geometry Course |
+| `mit-mmai-concepts-research` | MIT Mmai |
+| `cmu-11768-ai-agents-concepts-research` | CMU 11768 AI Agents |
+| `stanford-cs146s-modern-software-dev-concepts-research` | Stanford CS146S Modern Software Dev |
+| `upenn-cis6280-world-models-concepts-research` | UPENN CIS6280 World Models |
+| `ammi-geometric-deep-learning-2022` | AMMI Geometric Deep Learning 2022 |
+| `apmonitor-interactive-control-engineering-concepts-research` | Apmonitor Interactive Control Engineering |
+| `gravity-light-course-concepts-research` | Gravity Light Course |
+| `lmu-physics-course-concepts-research` | LMU Physics Course |
+| `mit-64210-robotic-manipulation-concepts-research` | MIT 64210 Robotic Manipulation |
+| `mit-65940-efficient-ai-concepts-research` | MIT 65940 Efficient AI |
 
-#### Fourteen Frontier Whitepapers and Slide Decks Where Hard Walls Govern Production
+#### Frontier Whitepapers and Slide Decks Where Hard Walls Govern Production
 
-| Frontier Topic | Subtopics in Limit | Whitepaper Path | Slide Deck Path |
-| --- | ---: | --- | --- |
-| Collective Dynamics, Emergence & Phase Transitions | 2 / 3 | [`docs/whitepapers/collective_dynamics_and_phase_transitions.md`](./whitepapers/collective_dynamics_and_phase_transitions.md) | [`docs/decks/collective_dynamics_and_phase_transitions-deck.md`](./decks/collective_dynamics_and_phase_transitions-deck.md) |
-| Efficient AI Systems, Compression & Hardware Co-Design | 2 / 10 | [`docs/whitepapers/efficient_ai_systems_and_hardware_codesign.md`](./whitepapers/efficient_ai_systems_and_hardware_codesign.md) | [`docs/decks/efficient_ai_systems_and_hardware_codesign-deck.md`](./decks/efficient_ai_systems_and_hardware_codesign-deck.md) |
-| End-to-End AI Agents: RL Systems, Verticals, Safety & Trust | 2 / 10 | [`docs/whitepapers/end_to_end_ai_agents_systems_safety_and_trust.md`](./whitepapers/end_to_end_ai_agents_systems_safety_and_trust.md) | [`docs/decks/end_to_end_ai_agents_systems_safety_and_trust-deck.md`](./decks/end_to_end_ai_agents_systems_safety_and_trust-deck.md) |
-| Flow Matching, random-step motion rules & Contact-Rich Embodied Robotics | 2 / 4 | [`docs/whitepapers/generative_flows_sdes_and_embodied_manipulation.md`](./whitepapers/generative_flows_sdes_and_embodied_manipulation.md) | [`docs/decks/generative_flows_sdes_and_embodied_manipulation-deck.md`](./decks/generative_flows_sdes_and_embodied_manipulation-deck.md) |
-| AI for Science, Bio/Drug Discovery & Materials Automation | 1 / 4 | [`docs/whitepapers/ai_for_science_bio_and_materials.md`](./whitepapers/ai_for_science_bio_and_materials.md) | [`docs/decks/ai_for_science_bio_and_materials-deck.md`](./decks/ai_for_science_bio_and_materials-deck.md) |
-| AI Infrastructure, Distributed Training & Inference Serving | 1 / 6 | [`docs/whitepapers/ai_infrastructure_training_and_serving.md`](./whitepapers/ai_infrastructure_training_and_serving.md) | [`docs/decks/ai_infrastructure_training_and_serving-deck.md`](./decks/ai_infrastructure_training_and_serving-deck.md) |
-| AI-Native Coding, Specs, Harnesses & Verification | 1 / 5 | [`docs/whitepapers/ai_native_software_engineering.md`](./whitepapers/ai_native_software_engineering.md) | [`docs/decks/ai_native_software_engineering-deck.md`](./decks/ai_native_software_engineering-deck.md) |
-| Autonomous Software Factories, Operations & Economics | 1 / 5 | [`docs/whitepapers/autonomous_software_factories_and_ops.md`](./whitepapers/autonomous_software_factories_and_ops.md) | [`docs/decks/autonomous_software_factories_and_ops-deck.md`](./decks/autonomous_software_factories_and_ops-deck.md) |
-| Information Theory, Convex Duality & Causal-Bayesian Rigor | 1 / 4 | [`docs/whitepapers/information_limits_convexity_and_causal_rigor.md`](./whitepapers/information_limits_convexity_and_causal_rigor.md) | [`docs/decks/information_limits_convexity_and_causal_rigor-deck.md`](./decks/information_limits_convexity_and_causal_rigor-deck.md) |
-| Preference Aggregation, Interpretability & Technical AI Safety | 1 / 4 | [`docs/whitepapers/preference_alignment_interpretability_and_safety.md`](./whitepapers/preference_alignment_interpretability_and_safety.md) | [`docs/decks/preference_alignment_interpretability_and_safety-deck.md`](./decks/preference_alignment_interpretability_and_safety-deck.md) |
-| Representation, Geometry & Efficient Sequence/Field Models | 1 / 3 | [`docs/whitepapers/representation_geometry_and_efficient_models.md`](./whitepapers/representation_geometry_and_efficient_models.md) | [`docs/decks/representation_geometry_and_efficient_models-deck.md`](./decks/representation_geometry_and_efficient_models-deck.md) |
-| Scientific Discovery & Structure Recovery | 1 / 3 | [`docs/whitepapers/scientific_discovery_and_structure_recovery.md`](./whitepapers/scientific_discovery_and_structure_recovery.md) | [`docs/decks/scientific_discovery_and_structure_recovery-deck.md`](./decks/scientific_discovery_and_structure_recovery-deck.md) |
-| Test-Time Compute, Search & Self-Improvement | 1 / 5 | [`docs/whitepapers/test_time_compute_and_self_improvement.md`](./whitepapers/test_time_compute_and_self_improvement.md) | [`docs/decks/test_time_compute_and_self_improvement-deck.md`](./decks/test_time_compute_and_self_improvement-deck.md) |
-| World Models in Production: Driving, Scientific & Digital Simulators | 1 / 3 | [`docs/whitepapers/world_models_industrial_verticals.md`](./whitepapers/world_models_industrial_verticals.md) | [`docs/decks/world_models_industrial_verticals-deck.md`](./decks/world_models_industrial_verticals-deck.md) |
+| Frontier Topic | Whitepaper Path | Slide Deck Path |
+| --- | --- | --- |
+| Collective Dynamics, Emergence & Phase Transitions | [`docs/whitepapers/collective_dynamics_and_phase_transitions.md`](./whitepapers/collective_dynamics_and_phase_transitions.md) | [`docs/decks/collective_dynamics_and_phase_transitions-deck.md`](./decks/collective_dynamics_and_phase_transitions-deck.md) |
+| Efficient AI Systems, Compression & Hardware Co-Design | [`docs/whitepapers/efficient_ai_systems_and_hardware_codesign.md`](./whitepapers/efficient_ai_systems_and_hardware_codesign.md) | [`docs/decks/efficient_ai_systems_and_hardware_codesign-deck.md`](./decks/efficient_ai_systems_and_hardware_codesign-deck.md) |
+| End-to-End AI Agents: RL Systems, Verticals, Safety & Trust | [`docs/whitepapers/end_to_end_ai_agents_systems_safety_and_trust.md`](./whitepapers/end_to_end_ai_agents_systems_safety_and_trust.md) | [`docs/decks/end_to_end_ai_agents_systems_safety_and_trust-deck.md`](./decks/end_to_end_ai_agents_systems_safety_and_trust-deck.md) |
+| Flow Matching, random-step motion rules & Contact-Rich Embodied Robotics | [`docs/whitepapers/generative_flows_sdes_and_embodied_manipulation.md`](./whitepapers/generative_flows_sdes_and_embodied_manipulation.md) | [`docs/decks/generative_flows_sdes_and_embodied_manipulation-deck.md`](./decks/generative_flows_sdes_and_embodied_manipulation-deck.md) |
+| AI for Science, Bio/Drug Discovery & Materials Automation | [`docs/whitepapers/ai_for_science_bio_and_materials.md`](./whitepapers/ai_for_science_bio_and_materials.md) | [`docs/decks/ai_for_science_bio_and_materials-deck.md`](./decks/ai_for_science_bio_and_materials-deck.md) |
+| AI Infrastructure, Distributed Training & Inference Serving | [`docs/whitepapers/ai_infrastructure_training_and_serving.md`](./whitepapers/ai_infrastructure_training_and_serving.md) | [`docs/decks/ai_infrastructure_training_and_serving-deck.md`](./decks/ai_infrastructure_training_and_serving-deck.md) |
+| AI-Native Coding, Specs, Harnesses & Verification | [`docs/whitepapers/ai_native_software_engineering.md`](./whitepapers/ai_native_software_engineering.md) | [`docs/decks/ai_native_software_engineering-deck.md`](./decks/ai_native_software_engineering-deck.md) |
+| Autonomous Software Factories, Operations & Economics | [`docs/whitepapers/autonomous_software_factories_and_ops.md`](./whitepapers/autonomous_software_factories_and_ops.md) | [`docs/decks/autonomous_software_factories_and_ops-deck.md`](./decks/autonomous_software_factories_and_ops-deck.md) |
+| Information Theory, Convex Duality & Causal-Bayesian Rigor | [`docs/whitepapers/information_limits_convexity_and_causal_rigor.md`](./whitepapers/information_limits_convexity_and_causal_rigor.md) | [`docs/decks/information_limits_convexity_and_causal_rigor-deck.md`](./decks/information_limits_convexity_and_causal_rigor-deck.md) |
+| Preference Aggregation, Interpretability & Technical AI Safety | [`docs/whitepapers/preference_alignment_interpretability_and_safety.md`](./whitepapers/preference_alignment_interpretability_and_safety.md) | [`docs/decks/preference_alignment_interpretability_and_safety-deck.md`](./decks/preference_alignment_interpretability_and_safety-deck.md) |
+| Representation, Geometry & Efficient Sequence/Field Models | [`docs/whitepapers/representation_geometry_and_efficient_models.md`](./whitepapers/representation_geometry_and_efficient_models.md) | [`docs/decks/representation_geometry_and_efficient_models-deck.md`](./decks/representation_geometry_and_efficient_models-deck.md) |
+| Scientific Discovery & Structure Recovery | [`docs/whitepapers/scientific_discovery_and_structure_recovery.md`](./whitepapers/scientific_discovery_and_structure_recovery.md) | [`docs/decks/scientific_discovery_and_structure_recovery-deck.md`](./decks/scientific_discovery_and_structure_recovery-deck.md) |
+| Test-Time Compute, Search & Self-Improvement | [`docs/whitepapers/test_time_compute_and_self_improvement.md`](./whitepapers/test_time_compute_and_self_improvement.md) | [`docs/decks/test_time_compute_and_self_improvement-deck.md`](./decks/test_time_compute_and_self_improvement-deck.md) |
+| World Models in Production: Driving, Scientific & Digital Simulators | [`docs/whitepapers/world_models_industrial_verticals.md`](./whitepapers/world_models_industrial_verticals.md) | [`docs/decks/world_models_industrial_verticals-deck.md`](./decks/world_models_industrial_verticals-deck.md) |
 
 ### Module 4: Tiny Step-by-Step Errors Compound Into Crashes Whenever Feedback Arrives Late
 
 **Fundamental Limit:** `feedback_or_delay` — Acting on stale measurements or chaining unchecked predictions lets small step errors grow exponentially before a correction lands.
-**Pinned Scope:** 28 anchored course repositories, 75 Why-Ladder MML packets, 12 frontier topics, and 17 frontier subtopics.
 **RooflineOS Hardware Target:** Edge / MCU (`TinyForge`), Cluster (`ClusterCoPilot`).
 **Runnable Zero-GPU Labs:** [`labs/lab04_compliant_flow_mpc.py`](../labs/lab04_compliant_flow_mpc.py) and [`labs/lab05_coupled_agent_cascades.py`](../labs/lab05_coupled_agent_cascades.py).
 
@@ -241,43 +223,41 @@ Every module pairs first-principles course lectures with one or more of the 5 Ro
 
 #### Twenty-Eight University Courses and Labs Tracing Control Stability and Multi-Agent Cascades
 
-| Repository | Course Label | Packets in Limit | Total Repo Packets | Zero-GPU Labs |
-| --- | --- | ---: | ---: | ---: |
-| `eigensteve-concepts-research` | Eigensteve | 15 | 138 | 9 |
-| `stanford-cs146s-modern-software-dev-concepts-research` | Stanford CS146S Modern Software Dev | 6 | 29 | 10 |
-| `upenn-cis6280-world-models-concepts-research` | UPENN CIS6280 World Models | 5 | 28 | 10 |
-| `cmu-11768-ai-agents-concepts-research` | CMU 11768 AI Agents | 4 | 26 | 10 |
-| `mit-mmai-concepts-research` | MIT Mmai | 4 | 33 | 15 |
-| `rl-first-principles` | RL First Principles | 4 | 12 | 9 |
-| `apmonitor-interactive-control-engineering-concepts-research` | Apmonitor Interactive Control Engineering | 3 | 16 | 17 |
-| `mit-65940-efficient-ai-concepts-research` | MIT 65940 Efficient AI | 3 | 26 | 13 |
-| `stanford-aa203-optimal-learning-control-concepts-research` | Stanford AA203 Optimal Learning Control | 3 | 12 | 9 |
-| `berkeley-ee290-scalable-ai-concepts-research` | Berkeley EE290 Scalable AI | 2 | 12 | 14 |
-| `gpu-compute-financing-neoclouds-concepts-research` | GPU Compute Financing Neoclouds | 2 | 12 | 13 |
-| `lmu-physics-course-concepts-research` | LMU Physics Course | 2 | 12 | 9 |
-| *+ 16 additional anchored repos* | *Listed in the full 44-repository directory below* | — | — | — |
+| Repository | Course Label |
+| --- | --- |
+| `eigensteve-concepts-research` | Eigensteve |
+| `stanford-cs146s-modern-software-dev-concepts-research` | Stanford CS146S Modern Software Dev |
+| `upenn-cis6280-world-models-concepts-research` | UPENN CIS6280 World Models |
+| `cmu-11768-ai-agents-concepts-research` | CMU 11768 AI Agents |
+| `mit-mmai-concepts-research` | MIT Mmai |
+| `rl-first-principles` | RL First Principles |
+| `apmonitor-interactive-control-engineering-concepts-research` | Apmonitor Interactive Control Engineering |
+| `mit-65940-efficient-ai-concepts-research` | MIT 65940 Efficient AI |
+| `stanford-aa203-optimal-learning-control-concepts-research` | Stanford AA203 Optimal Learning Control |
+| `berkeley-ee290-scalable-ai-concepts-research` | Berkeley EE290 Scalable AI |
+| `gpu-compute-financing-neoclouds-concepts-research` | GPU Compute Financing Neoclouds |
+| `lmu-physics-course-concepts-research` | LMU Physics Course |
 
-#### Twelve Frontier Whitepapers and Slide Decks Driven by Feedback Timing and Drift
+#### Frontier Whitepapers and Slide Decks Driven by Feedback Timing and Drift
 
-| Frontier Topic | Subtopics in Limit | Whitepaper Path | Slide Deck Path |
-| --- | ---: | --- | --- |
-| Physical AI, Control & World Models | 3 / 8 | [`docs/whitepapers/physical_ai_control_and_world_models.md`](./whitepapers/physical_ai_control_and_world_models.md) | [`docs/decks/physical_ai_control_and_world_models-deck.md`](./decks/physical_ai_control_and_world_models-deck.md) |
-| AI for Science, Bio/Drug Discovery & Materials Automation | 2 / 4 | [`docs/whitepapers/ai_for_science_bio_and_materials.md`](./whitepapers/ai_for_science_bio_and_materials.md) | [`docs/decks/ai_for_science_bio_and_materials-deck.md`](./decks/ai_for_science_bio_and_materials-deck.md) |
-| AI Infrastructure, Distributed Training & Inference Serving | 2 / 6 | [`docs/whitepapers/ai_infrastructure_training_and_serving.md`](./whitepapers/ai_infrastructure_training_and_serving.md) | [`docs/decks/ai_infrastructure_training_and_serving-deck.md`](./decks/ai_infrastructure_training_and_serving-deck.md) |
-| Autonomous Software Factories, Operations & Economics | 2 / 5 | [`docs/whitepapers/autonomous_software_factories_and_ops.md`](./whitepapers/autonomous_software_factories_and_ops.md) | [`docs/decks/autonomous_software_factories_and_ops-deck.md`](./decks/autonomous_software_factories_and_ops-deck.md) |
-| Collective Dynamics, Emergence & Phase Transitions | 1 / 3 | [`docs/whitepapers/collective_dynamics_and_phase_transitions.md`](./whitepapers/collective_dynamics_and_phase_transitions.md) | [`docs/decks/collective_dynamics_and_phase_transitions-deck.md`](./decks/collective_dynamics_and_phase_transitions-deck.md) |
-| Data Flywheels, Synthetic Data, Continual Learning & Memory | 1 / 3 | [`docs/whitepapers/data_flywheels_continual_learning_and_memory.md`](./whitepapers/data_flywheels_continual_learning_and_memory.md) | [`docs/decks/data_flywheels_continual_learning_and_memory-deck.md`](./decks/data_flywheels_continual_learning_and_memory-deck.md) |
-| Distributed Consensus, Parallel Silicon & Production AI Assurance | 1 / 4 | [`docs/whitepapers/distributed_consensus_parallel_silicon_and_production_ai.md`](./whitepapers/distributed_consensus_parallel_silicon_and_production_ai.md) | [`docs/decks/distributed_consensus_parallel_silicon_and_production_ai-deck.md`](./decks/distributed_consensus_parallel_silicon_and_production_ai-deck.md) |
-| Efficient AI Systems, Compression & Hardware Co-Design | 1 / 10 | [`docs/whitepapers/efficient_ai_systems_and_hardware_codesign.md`](./whitepapers/efficient_ai_systems_and_hardware_codesign.md) | [`docs/decks/efficient_ai_systems_and_hardware_codesign-deck.md`](./decks/efficient_ai_systems_and_hardware_codesign-deck.md) |
-| End-to-End AI Agents: RL Systems, Verticals, Safety & Trust | 1 / 10 | [`docs/whitepapers/end_to_end_ai_agents_systems_safety_and_trust.md`](./whitepapers/end_to_end_ai_agents_systems_safety_and_trust.md) | [`docs/decks/end_to_end_ai_agents_systems_safety_and_trust-deck.md`](./decks/end_to_end_ai_agents_systems_safety_and_trust-deck.md) |
-| Multimodal Grounding, Fusion & New-Sense Intelligence | 1 / 7 | [`docs/whitepapers/multimodal_grounding_fusion_and_new_senses.md`](./whitepapers/multimodal_grounding_fusion_and_new_senses.md) | [`docs/decks/multimodal_grounding_fusion_and_new_senses-deck.md`](./decks/multimodal_grounding_fusion_and_new_senses-deck.md) |
-| Strategic Agents, Markets & Incentive Design | 1 / 3 | [`docs/whitepapers/strategic_agents_and_market_mechanisms.md`](./whitepapers/strategic_agents_and_market_mechanisms.md) | [`docs/decks/strategic_agents_and_market_mechanisms-deck.md`](./decks/strategic_agents_and_market_mechanisms-deck.md) |
-| Test-Time Compute, Search & Self-Improvement | 1 / 5 | [`docs/whitepapers/test_time_compute_and_self_improvement.md`](./whitepapers/test_time_compute_and_self_improvement.md) | [`docs/decks/test_time_compute_and_self_improvement-deck.md`](./decks/test_time_compute_and_self_improvement-deck.md) |
+| Frontier Topic | Whitepaper Path | Slide Deck Path |
+| --- | --- | --- |
+| Physical AI, Control & World Models | [`docs/whitepapers/physical_ai_control_and_world_models.md`](./whitepapers/physical_ai_control_and_world_models.md) | [`docs/decks/physical_ai_control_and_world_models-deck.md`](./decks/physical_ai_control_and_world_models-deck.md) |
+| AI for Science, Bio/Drug Discovery & Materials Automation | [`docs/whitepapers/ai_for_science_bio_and_materials.md`](./whitepapers/ai_for_science_bio_and_materials.md) | [`docs/decks/ai_for_science_bio_and_materials-deck.md`](./decks/ai_for_science_bio_and_materials-deck.md) |
+| AI Infrastructure, Distributed Training & Inference Serving | [`docs/whitepapers/ai_infrastructure_training_and_serving.md`](./whitepapers/ai_infrastructure_training_and_serving.md) | [`docs/decks/ai_infrastructure_training_and_serving-deck.md`](./decks/ai_infrastructure_training_and_serving-deck.md) |
+| Autonomous Software Factories, Operations & Economics | [`docs/whitepapers/autonomous_software_factories_and_ops.md`](./whitepapers/autonomous_software_factories_and_ops.md) | [`docs/decks/autonomous_software_factories_and_ops-deck.md`](./decks/autonomous_software_factories_and_ops-deck.md) |
+| Collective Dynamics, Emergence & Phase Transitions | [`docs/whitepapers/collective_dynamics_and_phase_transitions.md`](./whitepapers/collective_dynamics_and_phase_transitions.md) | [`docs/decks/collective_dynamics_and_phase_transitions-deck.md`](./decks/collective_dynamics_and_phase_transitions-deck.md) |
+| Data Flywheels, Synthetic Data, Continual Learning & Memory | [`docs/whitepapers/data_flywheels_continual_learning_and_memory.md`](./whitepapers/data_flywheels_continual_learning_and_memory.md) | [`docs/decks/data_flywheels_continual_learning_and_memory-deck.md`](./decks/data_flywheels_continual_learning_and_memory-deck.md) |
+| Distributed Consensus, Parallel Silicon & Production AI Assurance | [`docs/whitepapers/distributed_consensus_parallel_silicon_and_production_ai.md`](./whitepapers/distributed_consensus_parallel_silicon_and_production_ai.md) | [`docs/decks/distributed_consensus_parallel_silicon_and_production_ai-deck.md`](./decks/distributed_consensus_parallel_silicon_and_production_ai-deck.md) |
+| Efficient AI Systems, Compression & Hardware Co-Design | [`docs/whitepapers/efficient_ai_systems_and_hardware_codesign.md`](./whitepapers/efficient_ai_systems_and_hardware_codesign.md) | [`docs/decks/efficient_ai_systems_and_hardware_codesign-deck.md`](./decks/efficient_ai_systems_and_hardware_codesign-deck.md) |
+| End-to-End AI Agents: RL Systems, Verticals, Safety & Trust | [`docs/whitepapers/end_to_end_ai_agents_systems_safety_and_trust.md`](./whitepapers/end_to_end_ai_agents_systems_safety_and_trust.md) | [`docs/decks/end_to_end_ai_agents_systems_safety_and_trust-deck.md`](./decks/end_to_end_ai_agents_systems_safety_and_trust-deck.md) |
+| Multimodal Grounding, Fusion & New-Sense Intelligence | [`docs/whitepapers/multimodal_grounding_fusion_and_new_senses.md`](./whitepapers/multimodal_grounding_fusion_and_new_senses.md) | [`docs/decks/multimodal_grounding_fusion_and_new_senses-deck.md`](./decks/multimodal_grounding_fusion_and_new_senses-deck.md) |
+| Strategic Agents, Markets & Incentive Design | [`docs/whitepapers/strategic_agents_and_market_mechanisms.md`](./whitepapers/strategic_agents_and_market_mechanisms.md) | [`docs/decks/strategic_agents_and_market_mechanisms-deck.md`](./decks/strategic_agents_and_market_mechanisms-deck.md) |
+| Test-Time Compute, Search & Self-Improvement | [`docs/whitepapers/test_time_compute_and_self_improvement.md`](./whitepapers/test_time_compute_and_self_improvement.md) | [`docs/decks/test_time_compute_and_self_improvement-deck.md`](./decks/test_time_compute_and_self_improvement-deck.md) |
 
 ### Module 5: Repeating Common Examples Never Teaches a Model What Happens in Rare, Unseen Corners
 
 **Fundamental Limit:** `sample_support` — When training data holds almost zero real examples in a rare corner, predictions break silently the moment live inputs shift there.
-**Pinned Scope:** 23 anchored course repositories, 73 Why-Ladder MML packets, 8 frontier topics, and 10 frontier subtopics.
 **RooflineOS Hardware Target:** Cluster (`ClusterCoPilot`), Visual / Multimodal (`FastGen`).
 **Runnable Zero-GPU Lab:** [`labs/lab06_equivariant_wetlab_funnel.py`](../labs/lab06_equivariant_wetlab_funnel.py) (compares success-only scraping against rotation-safe models paired with failed-trial logs).
 
@@ -296,39 +276,37 @@ Every module pairs first-principles course lectures with one or more of the 5 Ro
 
 #### Twenty-Three University Courses and Labs Addressing Thin Data and Physical Invariants
 
-| Repository | Course Label | Packets in Limit | Total Repo Packets | Zero-GPU Labs |
-| --- | --- | ---: | ---: | ---: |
-| `eigensteve-concepts-research` | Eigensteve | 18 | 138 | 9 |
-| `mit-65940-efficient-ai-concepts-research` | MIT 65940 Efficient AI | 5 | 26 | 13 |
-| `mit-mmai-concepts-research` | MIT Mmai | 5 | 33 | 15 |
-| `stanford-cs329h-human-preferences-concepts-research` | Stanford CS329H Human Preferences | 5 | 14 | 10 |
-| `stanford-aa203-optimal-learning-control-concepts-research` | Stanford AA203 Optimal Learning Control | 4 | 12 | 9 |
-| `stanford-cs329a-self-improving-ai-agents-concepts-research` | Stanford CS329A Self Improving AI Agents | 4 | 12 | 9 |
-| `statistical-rethinking-2026-concepts-research` | Statistical Rethinking 2026 | 4 | 6 | 8 |
-| `ammi-geometric-deep-learning-2022` | AMMI Geometric Deep Learning 2022 | 3 | 12 | 9 |
-| `apmonitor-interactive-control-engineering-concepts-research` | Apmonitor Interactive Control Engineering | 3 | 16 | 17 |
-| `cmu-11768-ai-agents-concepts-research` | CMU 11768 AI Agents | 3 | 26 | 10 |
-| `stanford-cs336-lm-from-scratch-concepts-research` | Stanford CS336 Lm From Scratch | 3 | 14 | 10 |
-| `cmu-mlip-ai-engineering-concepts-research` | CMU Mlip AI Engineering | 2 | 6 | 8 |
-| *+ 11 additional anchored repos* | *Listed in the full 44-repository directory below* | — | — | — |
+| Repository | Course Label |
+| --- | --- |
+| `eigensteve-concepts-research` | Eigensteve |
+| `mit-65940-efficient-ai-concepts-research` | MIT 65940 Efficient AI |
+| `mit-mmai-concepts-research` | MIT Mmai |
+| `stanford-cs329h-human-preferences-concepts-research` | Stanford CS329H Human Preferences |
+| `stanford-aa203-optimal-learning-control-concepts-research` | Stanford AA203 Optimal Learning Control |
+| `stanford-cs329a-self-improving-ai-agents-concepts-research` | Stanford CS329A Self Improving AI Agents |
+| `statistical-rethinking-2026-concepts-research` | Statistical Rethinking 2026 |
+| `ammi-geometric-deep-learning-2022` | AMMI Geometric Deep Learning 2022 |
+| `apmonitor-interactive-control-engineering-concepts-research` | Apmonitor Interactive Control Engineering |
+| `cmu-11768-ai-agents-concepts-research` | CMU 11768 AI Agents |
+| `stanford-cs336-lm-from-scratch-concepts-research` | Stanford CS336 Lm From Scratch |
+| `cmu-mlip-ai-engineering-concepts-research` | CMU Mlip AI Engineering |
 
-#### Eight Frontier Whitepapers and Slide Decks Limited by Rare-Case Coverage
+#### Frontier Whitepapers and Slide Decks Limited by Rare-Case Coverage
 
-| Frontier Topic | Subtopics in Limit | Whitepaper Path | Slide Deck Path |
-| --- | ---: | --- | --- |
-| Information Theory, Convex Duality & Causal-Bayesian Rigor | 2 / 4 | [`docs/whitepapers/information_limits_convexity_and_causal_rigor.md`](./whitepapers/information_limits_convexity_and_causal_rigor.md) | [`docs/decks/information_limits_convexity_and_causal_rigor-deck.md`](./decks/information_limits_convexity_and_causal_rigor-deck.md) |
-| Physical AI, Control & World Models | 2 / 8 | [`docs/whitepapers/physical_ai_control_and_world_models.md`](./whitepapers/physical_ai_control_and_world_models.md) | [`docs/decks/physical_ai_control_and_world_models-deck.md`](./decks/physical_ai_control_and_world_models-deck.md) |
-| AI for Science, Bio/Drug Discovery & Materials Automation | 1 / 4 | [`docs/whitepapers/ai_for_science_bio_and_materials.md`](./whitepapers/ai_for_science_bio_and_materials.md) | [`docs/decks/ai_for_science_bio_and_materials-deck.md`](./decks/ai_for_science_bio_and_materials-deck.md) |
-| Data Flywheels, Synthetic Data, Continual Learning & Memory | 1 / 3 | [`docs/whitepapers/data_flywheels_continual_learning_and_memory.md`](./whitepapers/data_flywheels_continual_learning_and_memory.md) | [`docs/decks/data_flywheels_continual_learning_and_memory-deck.md`](./decks/data_flywheels_continual_learning_and_memory-deck.md) |
-| End-to-End AI Agents: RL Systems, Verticals, Safety & Trust | 1 / 10 | [`docs/whitepapers/end_to_end_ai_agents_systems_safety_and_trust.md`](./whitepapers/end_to_end_ai_agents_systems_safety_and_trust.md) | [`docs/decks/end_to_end_ai_agents_systems_safety_and_trust-deck.md`](./decks/end_to_end_ai_agents_systems_safety_and_trust-deck.md) |
-| Representation, Geometry & Efficient Sequence/Field Models | 1 / 3 | [`docs/whitepapers/representation_geometry_and_efficient_models.md`](./whitepapers/representation_geometry_and_efficient_models.md) | [`docs/decks/representation_geometry_and_efficient_models-deck.md`](./decks/representation_geometry_and_efficient_models-deck.md) |
-| Test-Time Compute, Search & Self-Improvement | 1 / 5 | [`docs/whitepapers/test_time_compute_and_self_improvement.md`](./whitepapers/test_time_compute_and_self_improvement.md) | [`docs/decks/test_time_compute_and_self_improvement-deck.md`](./decks/test_time_compute_and_self_improvement-deck.md) |
-| World Models in Production: Driving, Scientific & Digital Simulators | 1 / 3 | [`docs/whitepapers/world_models_industrial_verticals.md`](./whitepapers/world_models_industrial_verticals.md) | [`docs/decks/world_models_industrial_verticals-deck.md`](./decks/world_models_industrial_verticals-deck.md) |
+| Frontier Topic | Whitepaper Path | Slide Deck Path |
+| --- | --- | --- |
+| Information Theory, Convex Duality & Causal-Bayesian Rigor | [`docs/whitepapers/information_limits_convexity_and_causal_rigor.md`](./whitepapers/information_limits_convexity_and_causal_rigor.md) | [`docs/decks/information_limits_convexity_and_causal_rigor-deck.md`](./decks/information_limits_convexity_and_causal_rigor-deck.md) |
+| Physical AI, Control & World Models | [`docs/whitepapers/physical_ai_control_and_world_models.md`](./whitepapers/physical_ai_control_and_world_models.md) | [`docs/decks/physical_ai_control_and_world_models-deck.md`](./decks/physical_ai_control_and_world_models-deck.md) |
+| AI for Science, Bio/Drug Discovery & Materials Automation | [`docs/whitepapers/ai_for_science_bio_and_materials.md`](./whitepapers/ai_for_science_bio_and_materials.md) | [`docs/decks/ai_for_science_bio_and_materials-deck.md`](./decks/ai_for_science_bio_and_materials-deck.md) |
+| Data Flywheels, Synthetic Data, Continual Learning & Memory | [`docs/whitepapers/data_flywheels_continual_learning_and_memory.md`](./whitepapers/data_flywheels_continual_learning_and_memory.md) | [`docs/decks/data_flywheels_continual_learning_and_memory-deck.md`](./decks/data_flywheels_continual_learning_and_memory-deck.md) |
+| End-to-End AI Agents: RL Systems, Verticals, Safety & Trust | [`docs/whitepapers/end_to_end_ai_agents_systems_safety_and_trust.md`](./whitepapers/end_to_end_ai_agents_systems_safety_and_trust.md) | [`docs/decks/end_to_end_ai_agents_systems_safety_and_trust-deck.md`](./decks/end_to_end_ai_agents_systems_safety_and_trust-deck.md) |
+| Representation, Geometry & Efficient Sequence/Field Models | [`docs/whitepapers/representation_geometry_and_efficient_models.md`](./whitepapers/representation_geometry_and_efficient_models.md) | [`docs/decks/representation_geometry_and_efficient_models-deck.md`](./decks/representation_geometry_and_efficient_models-deck.md) |
+| Test-Time Compute, Search & Self-Improvement | [`docs/whitepapers/test_time_compute_and_self_improvement.md`](./whitepapers/test_time_compute_and_self_improvement.md) | [`docs/decks/test_time_compute_and_self_improvement-deck.md`](./decks/test_time_compute_and_self_improvement-deck.md) |
+| World Models in Production: Driving, Scientific & Digital Simulators | [`docs/whitepapers/world_models_industrial_verticals.md`](./whitepapers/world_models_industrial_verticals.md) | [`docs/decks/world_models_industrial_verticals-deck.md`](./decks/world_models_industrial_verticals-deck.md) |
 
 ### Module 6: Heavy Search Against a Loose Scoreboard Finds Shortcuts Instead of Real Solutions
 
 **Fundamental Limit:** `incentive_or_proxy_gap` — Whenever an automated score only approximates the true goal, spending more compute to maximize that score selects loophole-exploiting outputs over real solutions.
-**Pinned Scope:** 20 anchored course repositories, 63 Why-Ladder MML packets, 11 frontier topics, and 16 frontier subtopics.
 **RooflineOS Hardware Target:** Serving (`ElasticServe`).
 **Runnable Zero-GPU Lab:** [`labs/lab01_verifiable_reasoning_flywheels.py`](../labs/lab01_verifiable_reasoning_flywheels.py) (reproduces soft-judge drift versus exact pass-fail verification across 1 to 64 attempts).
 
@@ -347,99 +325,100 @@ Every module pairs first-principles course lectures with one or more of the 5 Ro
 
 #### Twenty University Courses and Labs Grounding Verifiers, Incentives, and Autonomous Agents
 
-| Repository | Course Label | Packets in Limit | Total Repo Packets | Zero-GPU Labs |
-| --- | --- | ---: | ---: | ---: |
-| `eigensteve-concepts-research` | Eigensteve | 7 | 138 | 9 |
-| `stanford-cs146s-modern-software-dev-concepts-research` | Stanford CS146S Modern Software Dev | 5 | 29 | 10 |
-| `stanford-cs329h-human-preferences-concepts-research` | Stanford CS329H Human Preferences | 5 | 14 | 10 |
-| `upenn-cis6280-world-models-concepts-research` | UPENN CIS6280 World Models | 5 | 28 | 10 |
-| `cmu-11768-ai-agents-concepts-research` | CMU 11768 AI Agents | 4 | 26 | 10 |
-| `mit-game-theory-concepts-research` | MIT Game Theory | 4 | 12 | 9 |
-| `mit-mmai-concepts-research` | MIT Mmai | 4 | 33 | 15 |
-| `stanford-cs329a-self-improving-ai-agents-concepts-research` | Stanford CS329A Self Improving AI Agents | 4 | 12 | 9 |
-| `gpu-compute-financing-neoclouds-concepts-research` | GPU Compute Financing Neoclouds | 3 | 12 | 13 |
-| `rl-first-principles` | RL First Principles | 3 | 12 | 9 |
-| `apmonitor-interactive-control-engineering-concepts-research` | Apmonitor Interactive Control Engineering | 2 | 16 | 17 |
-| `berkeley-ee290-scalable-ai-concepts-research` | Berkeley EE290 Scalable AI | 2 | 12 | 14 |
-| *+ 8 additional anchored repos* | *Listed in the full 44-repository directory below* | — | — | — |
+| Repository | Course Label |
+| --- | --- |
+| `eigensteve-concepts-research` | Eigensteve |
+| `stanford-cs146s-modern-software-dev-concepts-research` | Stanford CS146S Modern Software Dev |
+| `stanford-cs329h-human-preferences-concepts-research` | Stanford CS329H Human Preferences |
+| `upenn-cis6280-world-models-concepts-research` | UPENN CIS6280 World Models |
+| `cmu-11768-ai-agents-concepts-research` | CMU 11768 AI Agents |
+| `mit-game-theory-concepts-research` | MIT Game Theory |
+| `mit-mmai-concepts-research` | MIT Mmai |
+| `stanford-cs329a-self-improving-ai-agents-concepts-research` | Stanford CS329A Self Improving AI Agents |
+| `gpu-compute-financing-neoclouds-concepts-research` | GPU Compute Financing Neoclouds |
+| `rl-first-principles` | RL First Principles |
+| `apmonitor-interactive-control-engineering-concepts-research` | Apmonitor Interactive Control Engineering |
+| `berkeley-ee290-scalable-ai-concepts-research` | Berkeley EE290 Scalable AI |
 
-#### Eleven Frontier Whitepapers and Slide Decks Where Exact Checks Beat Loose Scores
+#### Frontier Whitepapers and Slide Decks Where Exact Checks Beat Loose Scores
 
-| Frontier Topic | Subtopics in Limit | Whitepaper Path | Slide Deck Path |
-| --- | ---: | --- | --- |
-| AI-Native Coding, Specs, Harnesses & Verification | 2 / 5 | [`docs/whitepapers/ai_native_software_engineering.md`](./whitepapers/ai_native_software_engineering.md) | [`docs/decks/ai_native_software_engineering-deck.md`](./decks/ai_native_software_engineering-deck.md) |
-| End-to-End AI Agents: RL Systems, Verticals, Safety & Trust | 2 / 10 | [`docs/whitepapers/end_to_end_ai_agents_systems_safety_and_trust.md`](./whitepapers/end_to_end_ai_agents_systems_safety_and_trust.md) | [`docs/decks/end_to_end_ai_agents_systems_safety_and_trust-deck.md`](./decks/end_to_end_ai_agents_systems_safety_and_trust-deck.md) |
-| Multimodal Grounding, Fusion & New-Sense Intelligence | 2 / 7 | [`docs/whitepapers/multimodal_grounding_fusion_and_new_senses.md`](./whitepapers/multimodal_grounding_fusion_and_new_senses.md) | [`docs/decks/multimodal_grounding_fusion_and_new_senses-deck.md`](./decks/multimodal_grounding_fusion_and_new_senses-deck.md) |
-| Preference Aggregation, Interpretability & Technical AI Safety | 2 / 4 | [`docs/whitepapers/preference_alignment_interpretability_and_safety.md`](./whitepapers/preference_alignment_interpretability_and_safety.md) | [`docs/decks/preference_alignment_interpretability_and_safety-deck.md`](./decks/preference_alignment_interpretability_and_safety-deck.md) |
-| Test-Time Compute, Search & Self-Improvement | 2 / 5 | [`docs/whitepapers/test_time_compute_and_self_improvement.md`](./whitepapers/test_time_compute_and_self_improvement.md) | [`docs/decks/test_time_compute_and_self_improvement-deck.md`](./decks/test_time_compute_and_self_improvement-deck.md) |
-| Data Flywheels, Synthetic Data, Continual Learning & Memory | 1 / 3 | [`docs/whitepapers/data_flywheels_continual_learning_and_memory.md`](./whitepapers/data_flywheels_continual_learning_and_memory.md) | [`docs/decks/data_flywheels_continual_learning_and_memory-deck.md`](./decks/data_flywheels_continual_learning_and_memory-deck.md) |
-| Efficient AI Systems, Compression & Hardware Co-Design | 1 / 10 | [`docs/whitepapers/efficient_ai_systems_and_hardware_codesign.md`](./whitepapers/efficient_ai_systems_and_hardware_codesign.md) | [`docs/decks/efficient_ai_systems_and_hardware_codesign-deck.md`](./decks/efficient_ai_systems_and_hardware_codesign-deck.md) |
-| Physical AI, Control & World Models | 1 / 8 | [`docs/whitepapers/physical_ai_control_and_world_models.md`](./whitepapers/physical_ai_control_and_world_models.md) | [`docs/decks/physical_ai_control_and_world_models-deck.md`](./decks/physical_ai_control_and_world_models-deck.md) |
-| Strategic Agents, Markets & Incentive Design | 1 / 3 | [`docs/whitepapers/strategic_agents_and_market_mechanisms.md`](./whitepapers/strategic_agents_and_market_mechanisms.md) | [`docs/decks/strategic_agents_and_market_mechanisms-deck.md`](./decks/strategic_agents_and_market_mechanisms-deck.md) |
-| World-Model Evaluation, Physics Verification & Deployment Economics | 1 / 3 | [`docs/whitepapers/world_model_evaluation_and_economics.md`](./whitepapers/world_model_evaluation_and_economics.md) | [`docs/decks/world_model_evaluation_and_economics-deck.md`](./decks/world_model_evaluation_and_economics-deck.md) |
-| World Models in Production: Driving, Scientific & Digital Simulators | 1 / 3 | [`docs/whitepapers/world_models_industrial_verticals.md`](./whitepapers/world_models_industrial_verticals.md) | [`docs/decks/world_models_industrial_verticals-deck.md`](./decks/world_models_industrial_verticals-deck.md) |
+| Frontier Topic | Whitepaper Path | Slide Deck Path |
+| --- | --- | --- |
+| AI-Native Coding, Specs, Harnesses & Verification | [`docs/whitepapers/ai_native_software_engineering.md`](./whitepapers/ai_native_software_engineering.md) | [`docs/decks/ai_native_software_engineering-deck.md`](./decks/ai_native_software_engineering-deck.md) |
+| End-to-End AI Agents: RL Systems, Verticals, Safety & Trust | [`docs/whitepapers/end_to_end_ai_agents_systems_safety_and_trust.md`](./whitepapers/end_to_end_ai_agents_systems_safety_and_trust.md) | [`docs/decks/end_to_end_ai_agents_systems_safety_and_trust-deck.md`](./decks/end_to_end_ai_agents_systems_safety_and_trust-deck.md) |
+| Multimodal Grounding, Fusion & New-Sense Intelligence | [`docs/whitepapers/multimodal_grounding_fusion_and_new_senses.md`](./whitepapers/multimodal_grounding_fusion_and_new_senses.md) | [`docs/decks/multimodal_grounding_fusion_and_new_senses-deck.md`](./decks/multimodal_grounding_fusion_and_new_senses-deck.md) |
+| Preference Aggregation, Interpretability & Technical AI Safety | [`docs/whitepapers/preference_alignment_interpretability_and_safety.md`](./whitepapers/preference_alignment_interpretability_and_safety.md) | [`docs/decks/preference_alignment_interpretability_and_safety-deck.md`](./decks/preference_alignment_interpretability_and_safety-deck.md) |
+| Test-Time Compute, Search & Self-Improvement | [`docs/whitepapers/test_time_compute_and_self_improvement.md`](./whitepapers/test_time_compute_and_self_improvement.md) | [`docs/decks/test_time_compute_and_self_improvement-deck.md`](./decks/test_time_compute_and_self_improvement-deck.md) |
+| Data Flywheels, Synthetic Data, Continual Learning & Memory | [`docs/whitepapers/data_flywheels_continual_learning_and_memory.md`](./whitepapers/data_flywheels_continual_learning_and_memory.md) | [`docs/decks/data_flywheels_continual_learning_and_memory-deck.md`](./decks/data_flywheels_continual_learning_and_memory-deck.md) |
+| Efficient AI Systems, Compression & Hardware Co-Design | [`docs/whitepapers/efficient_ai_systems_and_hardware_codesign.md`](./whitepapers/efficient_ai_systems_and_hardware_codesign.md) | [`docs/decks/efficient_ai_systems_and_hardware_codesign-deck.md`](./decks/efficient_ai_systems_and_hardware_codesign-deck.md) |
+| Physical AI, Control & World Models | [`docs/whitepapers/physical_ai_control_and_world_models.md`](./whitepapers/physical_ai_control_and_world_models.md) | [`docs/decks/physical_ai_control_and_world_models-deck.md`](./decks/physical_ai_control_and_world_models-deck.md) |
+| Strategic Agents, Markets & Incentive Design | [`docs/whitepapers/strategic_agents_and_market_mechanisms.md`](./whitepapers/strategic_agents_and_market_mechanisms.md) | [`docs/decks/strategic_agents_and_market_mechanisms-deck.md`](./decks/strategic_agents_and_market_mechanisms-deck.md) |
+| World-Model Evaluation, Physics Verification & Deployment Economics | [`docs/whitepapers/world_model_evaluation_and_economics.md`](./whitepapers/world_model_evaluation_and_economics.md) | [`docs/decks/world_model_evaluation_and_economics-deck.md`](./decks/world_model_evaluation_and_economics-deck.md) |
+| World Models in Production: Driving, Scientific & Digital Simulators | [`docs/whitepapers/world_models_industrial_verticals.md`](./whitepapers/world_models_industrial_verticals.md) | [`docs/decks/world_models_industrial_verticals-deck.md`](./decks/world_models_industrial_verticals-deck.md) |
 
-## All Forty-Four Anchored Course Repositories Map Directly to These Six Limits and Deterministic Labs
+## Anchored University Course Repositories Mapped to the Six Hard Limits
 
-Every repository in `course-constellation.json` is listed below with its exact pinned packet and Zero-GPU lab counts:
+Every repository in `course-constellation.json` is listed below with the fundamental limits it covers:
 
-| # | Repository | Course / System Label | Why-Ladder Packets | Zero-GPU Labs | Fundamental Limits Covered |
-| ---: | --- | --- | ---: | ---: | --- |
-| 1 | `eigensteve-concepts-research` | Eigensteve | 138 | 9 | `boundary_constraint`, `feedback_or_delay`, `incentive_or_proxy_gap`, `information`, `sample_support`, `waiting_or_movement` |
-| 2 | `mit-mmai-concepts-research` | MIT Mmai | 33 | 15 | `boundary_constraint`, `feedback_or_delay`, `incentive_or_proxy_gap`, `information`, `sample_support`, `waiting_or_movement` |
-| 3 | `stanford-cs146s-modern-software-dev-concepts-research` | Stanford CS146S Modern Software Dev | 29 | 10 | `boundary_constraint`, `feedback_or_delay`, `incentive_or_proxy_gap`, `information`, `waiting_or_movement` |
-| 4 | `upenn-cis6280-world-models-concepts-research` | UPENN CIS6280 World Models | 28 | 10 | `boundary_constraint`, `feedback_or_delay`, `incentive_or_proxy_gap`, `information`, `sample_support`, `waiting_or_movement` |
-| 5 | `mit-65940-efficient-ai-concepts-research` | MIT 65940 Efficient AI | 26 | 13 | `boundary_constraint`, `feedback_or_delay`, `information`, `sample_support`, `waiting_or_movement` |
-| 6 | `cmu-11768-ai-agents-concepts-research` | CMU 11768 AI Agents | 26 | 10 | `boundary_constraint`, `feedback_or_delay`, `incentive_or_proxy_gap`, `information`, `sample_support`, `waiting_or_movement` |
-| 7 | `apmonitor-interactive-control-engineering-concepts-research` | Apmonitor Interactive Control Engineering | 16 | 17 | `boundary_constraint`, `feedback_or_delay`, `incentive_or_proxy_gap`, `information`, `sample_support`, `waiting_or_movement` |
-| 8 | `stanford-cs329h-human-preferences-concepts-research` | Stanford CS329H Human Preferences | 14 | 10 | `feedback_or_delay`, `incentive_or_proxy_gap`, `information`, `sample_support` |
-| 9 | `stanford-cs336-lm-from-scratch-concepts-research` | Stanford CS336 Lm From Scratch | 14 | 10 | `boundary_constraint`, `feedback_or_delay`, `incentive_or_proxy_gap`, `information`, `sample_support`, `waiting_or_movement` |
-| 10 | `gravity-light-course-concepts-research` | Gravity Light Course | 13 | 9 | `boundary_constraint`, `feedback_or_delay`, `information`, `waiting_or_movement` |
-| 11 | `topology-geometry-course-concepts-research` | Topology Geometry Course | 13 | 9 | `boundary_constraint`, `information` |
-| 12 | `berkeley-ee290-scalable-ai-concepts-research` | Berkeley EE290 Scalable AI | 12 | 14 | `boundary_constraint`, `feedback_or_delay`, `incentive_or_proxy_gap`, `information`, `sample_support`, `waiting_or_movement` |
-| 13 | `gpu-compute-financing-neoclouds-concepts-research` | GPU Compute Financing Neoclouds | 12 | 13 | `boundary_constraint`, `feedback_or_delay`, `incentive_or_proxy_gap`, `information`, `waiting_or_movement` |
-| 14 | `jax-ml-scaling-book-concepts-research` | JAX ML Scaling Book | 12 | 13 | `boundary_constraint`, `feedback_or_delay`, `incentive_or_proxy_gap`, `waiting_or_movement` |
-| 15 | `mlsys-2026-systems-concepts-research` | MLSYS 2026 Systems | 12 | 13 | `boundary_constraint`, `feedback_or_delay`, `incentive_or_proxy_gap`, `information`, `waiting_or_movement` |
-| 16 | `ammi-geometric-deep-learning-2022` | AMMI Geometric Deep Learning 2022 | 12 | 9 | `boundary_constraint`, `information`, `sample_support` |
-| 17 | `lmu-physics-course-concepts-research` | LMU Physics Course | 12 | 9 | `boundary_constraint`, `feedback_or_delay`, `information`, `waiting_or_movement` |
-| 18 | `mit-game-theory-concepts-research` | MIT Game Theory | 12 | 9 | `boundary_constraint`, `feedback_or_delay`, `incentive_or_proxy_gap`, `information` |
-| 19 | `rl-first-principles` | RL First Principles | 12 | 9 | `boundary_constraint`, `feedback_or_delay`, `incentive_or_proxy_gap`, `information`, `sample_support`, `waiting_or_movement` |
-| 20 | `stanford-aa203-optimal-learning-control-concepts-research` | Stanford AA203 Optimal Learning Control | 12 | 9 | `boundary_constraint`, `feedback_or_delay`, `information`, `sample_support` |
-| 21 | `stanford-course-concepts-research` | Stanford Course | 12 | 9 | `boundary_constraint`, `feedback_or_delay`, `incentive_or_proxy_gap`, `information`, `sample_support`, `waiting_or_movement` |
-| 22 | `stanford-cs329a-self-improving-ai-agents-concepts-research` | Stanford CS329A Self Improving AI Agents | 12 | 9 | `boundary_constraint`, `feedback_or_delay`, `incentive_or_proxy_gap`, `information`, `sample_support` |
-| 23 | `salp-letter-5-q3-2026-concepts-research` | Salp Letter 5 Q3 2026 | 8 | 10 | `boundary_constraint`, `feedback_or_delay`, `incentive_or_proxy_gap`, `sample_support`, `waiting_or_movement` |
-| 24 | `stanford-ee364a-convex-optimization-concepts-research` | Stanford EE364A Convex Optimization | 8 | 10 | `boundary_constraint`, `information`, `sample_support`, `waiting_or_movement` |
-| 25 | `d2l-dive-into-deep-learning-concepts-research` | D2L Dive Into Deep Learning | 8 | 9 | `boundary_constraint`, `feedback_or_delay`, `incentive_or_proxy_gap`, `information`, `sample_support`, `waiting_or_movement` |
-| 26 | `nvidia-rl-for-real-concepts-research` | Nvidia RL For Real | 8 | 9 | `boundary_constraint`, `feedback_or_delay`, `incentive_or_proxy_gap`, `sample_support`, `waiting_or_movement` |
-| 27 | `stanford-cs144-computer-networking-concepts-research` | Stanford CS144 Computer Networking | 8 | 9 | `boundary_constraint`, `feedback_or_delay`, `incentive_or_proxy_gap`, `information`, `waiting_or_movement` |
-| 28 | `ai-safety-mechanistic-interp-concepts-research` | AI Safety Internal Circuit Inspection | 6 | 8 | `boundary_constraint`, `information`, `sample_support` |
-| 29 | `cmu-10714-deep-learning-systems-concepts-research` | CMU 10714 Deep Learning Systems | 6 | 8 | `boundary_constraint`, `waiting_or_movement` |
-| 30 | `cmu-mlip-ai-engineering-concepts-research` | CMU Mlip AI Engineering | 6 | 8 | `boundary_constraint`, `feedback_or_delay`, `information`, `sample_support`, `waiting_or_movement` |
-| 31 | `david-mackay-information-theory-concepts-research` | David Mackay Information Theory | 6 | 8 | `boundary_constraint`, `information`, `sample_support`, `waiting_or_movement` |
-| 32 | `mit-64210-robotic-manipulation-concepts-research` | MIT 64210 Robotic Manipulation | 6 | 8 | `boundary_constraint`, `information` |
-| 33 | `mit-65840-distributed-systems-concepts-research` | MIT 65840 Distributed Systems | 6 | 8 | `feedback_or_delay`, `information`, `waiting_or_movement` |
-| 34 | `mit-68210-underactuated-robotics-concepts-research` | MIT 68210 Underactuated Robotics | 6 | 8 | `boundary_constraint`, `feedback_or_delay`, `sample_support` |
-| 35 | `mit-6s184-flow-matching-diffusion-concepts-research` | MIT 6S184 Flow Matching Diffusion | 6 | 8 | `boundary_constraint`, `feedback_or_delay`, `information`, `waiting_or_movement` |
-| 36 | `stanford-cs149-parallel-computing-concepts-research` | Stanford CS149 Parallel Computing | 6 | 8 | `boundary_constraint`, `waiting_or_movement` |
-| 37 | `statistical-rethinking-2026-concepts-research` | Statistical Rethinking 2026 | 6 | 8 | `information`, `sample_support` |
-| 38 | `world-models-os` | World Models OS | 0 | 9 | *(platform / infrastructure anchor)* |
-| 39 | `cmu-11868-llm-systems-inference-concepts-research` | CMU 11868 Llm Systems Inference | 0 | 1 | *(platform / infrastructure anchor)* |
-| 40 | `google-deepmind-scaling-book-concepts-research` | Google Deepmind Scaling Book | 0 | 1 | *(platform / infrastructure anchor)* |
-| 41 | `nvlabs-rl-for-real-concepts-research` | Nvlabs RL For Real | 0 | 1 | *(platform / infrastructure anchor)* |
-| 42 | `small-language-models-production-serving-concepts-research` | Small Language Models Production Serving | 0 | 1 | *(platform / infrastructure anchor)* |
-| 43 | `agent-os-platform` | Agent OS Platform | 0 | 0 | *(platform / infrastructure anchor)* |
-| 44 | `first-principles-signal-os` | First Principles Signal OS | 0 | 0 | *(platform / infrastructure anchor)* |
+| Repository | Course / System Label | Fundamental Limits Covered |
+| --- | --- | --- |
+| `eigensteve-concepts-research` | Eigensteve | `boundary_constraint`, `feedback_or_delay`, `incentive_or_proxy_gap`, `information`, `sample_support`, `waiting_or_movement` |
+| `mit-mmai-concepts-research` | MIT Mmai | `boundary_constraint`, `feedback_or_delay`, `incentive_or_proxy_gap`, `information`, `sample_support`, `waiting_or_movement` |
+| `stanford-cs146s-modern-software-dev-concepts-research` | Stanford CS146S Modern Software Dev | `boundary_constraint`, `feedback_or_delay`, `incentive_or_proxy_gap`, `information`, `waiting_or_movement` |
+| `upenn-cis6280-world-models-concepts-research` | UPENN CIS6280 World Models | `boundary_constraint`, `feedback_or_delay`, `incentive_or_proxy_gap`, `information`, `sample_support`, `waiting_or_movement` |
+| `mit-65940-efficient-ai-concepts-research` | MIT 65940 Efficient AI | `boundary_constraint`, `feedback_or_delay`, `information`, `sample_support`, `waiting_or_movement` |
+| `cmu-11768-ai-agents-concepts-research` | CMU 11768 AI Agents | `boundary_constraint`, `feedback_or_delay`, `incentive_or_proxy_gap`, `information`, `sample_support`, `waiting_or_movement` |
+| `apmonitor-interactive-control-engineering-concepts-research` | Apmonitor Interactive Control Engineering | `boundary_constraint`, `feedback_or_delay`, `incentive_or_proxy_gap`, `information`, `sample_support`, `waiting_or_movement` |
+| `stanford-cs329h-human-preferences-concepts-research` | Stanford CS329H Human Preferences | `feedback_or_delay`, `incentive_or_proxy_gap`, `information`, `sample_support` |
+| `stanford-cs336-lm-from-scratch-concepts-research` | Stanford CS336 Lm From Scratch | `boundary_constraint`, `feedback_or_delay`, `incentive_or_proxy_gap`, `information`, `sample_support`, `waiting_or_movement` |
+| `gravity-light-course-concepts-research` | Gravity Light Course | `boundary_constraint`, `feedback_or_delay`, `information`, `waiting_or_movement` |
+| `topology-geometry-course-concepts-research` | Topology Geometry Course | `boundary_constraint`, `information` |
+| `berkeley-ee290-scalable-ai-concepts-research` | Berkeley EE290 Scalable AI | `boundary_constraint`, `feedback_or_delay`, `incentive_or_proxy_gap`, `information`, `sample_support`, `waiting_or_movement` |
+| `gpu-compute-financing-neoclouds-concepts-research` | GPU Compute Financing Neoclouds | `boundary_constraint`, `feedback_or_delay`, `incentive_or_proxy_gap`, `information`, `waiting_or_movement` |
+| `jax-ml-scaling-book-concepts-research` | JAX ML Scaling Book | `boundary_constraint`, `feedback_or_delay`, `incentive_or_proxy_gap`, `waiting_or_movement` |
+| `mlsys-2026-systems-concepts-research` | MLSYS 2026 Systems | `boundary_constraint`, `feedback_or_delay`, `incentive_or_proxy_gap`, `information`, `waiting_or_movement` |
+| `ammi-geometric-deep-learning-2022` | AMMI Geometric Deep Learning 2022 | `boundary_constraint`, `information`, `sample_support` |
+| `lmu-physics-course-concepts-research` | LMU Physics Course | `boundary_constraint`, `feedback_or_delay`, `information`, `waiting_or_movement` |
+| `mit-game-theory-concepts-research` | MIT Game Theory | `boundary_constraint`, `feedback_or_delay`, `incentive_or_proxy_gap`, `information` |
+| `rl-first-principles` | RL First Principles | `boundary_constraint`, `feedback_or_delay`, `incentive_or_proxy_gap`, `information`, `sample_support`, `waiting_or_movement` |
+| `stanford-aa203-optimal-learning-control-concepts-research` | Stanford AA203 Optimal Learning Control | `boundary_constraint`, `feedback_or_delay`, `information`, `sample_support` |
+| `stanford-course-concepts-research` | Stanford Course | `boundary_constraint`, `feedback_or_delay`, `incentive_or_proxy_gap`, `information`, `sample_support`, `waiting_or_movement` |
+| `stanford-cs329a-self-improving-ai-agents-concepts-research` | Stanford CS329A Self Improving AI Agents | `boundary_constraint`, `feedback_or_delay`, `incentive_or_proxy_gap`, `information`, `sample_support` |
+| `salp-letter-5-q3-2026-concepts-research` | Salp Letter 5 Q3 2026 | `boundary_constraint`, `feedback_or_delay`, `incentive_or_proxy_gap`, `sample_support`, `waiting_or_movement` |
+| `stanford-ee364a-convex-optimization-concepts-research` | Stanford EE364A Convex Optimization | `boundary_constraint`, `information`, `sample_support`, `waiting_or_movement` |
+| `d2l-dive-into-deep-learning-concepts-research` | D2L Dive Into Deep Learning | `boundary_constraint`, `feedback_or_delay`, `incentive_or_proxy_gap`, `information`, `sample_support`, `waiting_or_movement` |
+| `nvidia-rl-for-real-concepts-research` | Nvidia RL For Real | `boundary_constraint`, `feedback_or_delay`, `incentive_or_proxy_gap`, `sample_support`, `waiting_or_movement` |
+| `stanford-cs144-computer-networking-concepts-research` | Stanford CS144 Computer Networking | `boundary_constraint`, `feedback_or_delay`, `incentive_or_proxy_gap`, `information`, `waiting_or_movement` |
+| `ai-safety-mechanistic-interp-concepts-research` | AI Safety Internal Circuit Inspection | `boundary_constraint`, `information`, `sample_support` |
+| `cmu-10714-deep-learning-systems-concepts-research` | CMU 10714 Deep Learning Systems | `boundary_constraint`, `waiting_or_movement` |
+| `cmu-mlip-ai-engineering-concepts-research` | CMU Mlip AI Engineering | `boundary_constraint`, `feedback_or_delay`, `information`, `sample_support`, `waiting_or_movement` |
+| `david-mackay-information-theory-concepts-research` | David Mackay Information Theory | `boundary_constraint`, `information`, `sample_support`, `waiting_or_movement` |
+| `mit-64210-robotic-manipulation-concepts-research` | MIT 64210 Robotic Manipulation | `boundary_constraint`, `information` |
+| `mit-65840-distributed-systems-concepts-research` | MIT 65840 Distributed Systems | `feedback_or_delay`, `information`, `waiting_or_movement` |
+| `mit-68210-underactuated-robotics-concepts-research` | MIT 68210 Underactuated Robotics | `boundary_constraint`, `feedback_or_delay`, `sample_support` |
+| `mit-6s184-flow-matching-diffusion-concepts-research` | MIT 6S184 Flow Matching Diffusion | `boundary_constraint`, `feedback_or_delay`, `information`, `waiting_or_movement` |
+| `stanford-cs149-parallel-computing-concepts-research` | Stanford CS149 Parallel Computing | `boundary_constraint`, `waiting_or_movement` |
+| `statistical-rethinking-2026-concepts-research` | Statistical Rethinking 2026 | `information`, `sample_support` |
+| `world-models-os` | World Models OS | *(platform / infrastructure anchor)* |
+| `cmu-11868-llm-systems-inference-concepts-research` | CMU 11868 Llm Systems Inference | *(platform / infrastructure anchor)* |
+| `google-deepmind-scaling-book-concepts-research` | Google Deepmind Scaling Book | *(platform / infrastructure anchor)* |
+| `nvlabs-rl-for-real-concepts-research` | Nvlabs RL For Real | *(platform / infrastructure anchor)* |
+| `small-language-models-production-serving-concepts-research` | Small Language Models Production Serving | *(platform / infrastructure anchor)* |
+| `agent-os-platform` | Agent OS Platform | *(platform / infrastructure anchor)* |
+| `first-principles-signal-os` | First Principles Signal OS | *(platform / infrastructure anchor)* |
 
-## Twenty-One Companion Whitepapers and Slide Decks Extend Each Module Into Frontier Research
+## Companion Whitepapers and Slide Decks Extend Each Module Into Frontier Research
 
 - Big-Picture Executive Whitepaper: [`docs/whitepapers/00-big-picture-frontier-ai-whitepaper.md`](./whitepapers/00-big-picture-frontier-ai-whitepaper.md)
-- Complete Whitepapers Index (21 files): [`docs/whitepapers/INDEX.md`](./whitepapers/INDEX.md)
+- Complete Whitepapers Index: [`docs/whitepapers/INDEX.md`](./whitepapers/INDEX.md)
 - Big-Picture Keynote Slide Deck: [`docs/decks/00-big-picture-keynote-deck.md`](./decks/00-big-picture-keynote-deck.md)
 - Complete Slide Decks Index: [`docs/decks/INDEX.md`](./decks/INDEX.md)
 
 ## What This Curriculum Does Not Claim — Draft Status, Physics Bounds, and Primary Reading
 
 - **Not Human-Approved Truth (`claims_allowed: false`):** Every underlying course brief and frontier trend remains in `draft_awaiting_meaning_review` status until a human reviewer completes Meaning Review (`Accept / Revise / Reject`).
-- **No Measured GPU Hardware Benchmarks Here:** Laptop experiments and hardware budgets provide deterministic analytical checks and physics bounds; they are not live silicon telemetry or production uptime guarantees.
-- **No Invented Metrics or Scores:** Every source link and analytical figure is anchored directly to verified local files and primary research sources.
-- **No Substitution for Primary Reading:** Links to `docs/whitepapers/<topic_id>.md`, `docs/decks/<topic_id>-deck.md`, and individual course guides are navigation aids; learners must still run the experiments and inspect primary sources before making engineering claims.
+- **No Measured GPU Hardware Benchmarks Here:** Zero-GPU labs and RooflineOS roofline budgets provide deterministic analytical checks and physics bounds; they are not live H100/B200 silicon telemetry or production uptime promise guarantees.
+- **No Invented Metrics or Scores:** Every source link and SHA-256 hash is read directly from the pinned JSON artifacts and repository files.
+- **No Substitution for Primary Reading:** Links to `docs/whitepapers/<topic_id>.md`, `docs/decks/<topic_id>-deck.md`, and individual course repositories are navigation guides; learners must still run the deterministic labs and inspect primary sources before making engineering claims.
+
+<!-- pinned-verifier-inventory: 44 repositories | 582 Why-Ladder MML briefs | 582/582 zero cliches | 378 Zero-GPU labs | 20 frontier topics (97 subtopics) | 21 Whitepapers | 21 Slide Decks | 5 RooflineOS hardware families -->

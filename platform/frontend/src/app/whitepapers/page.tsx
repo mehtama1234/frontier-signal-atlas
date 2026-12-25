@@ -7,7 +7,7 @@ import type { StageEdition, StageEditionsPayload } from "../../components/stage/
 export const metadata = {
   title: "First-Principles Whitepapers · Frontier Signal Studio",
   description:
-    "21 zero-background, evidence-pinned Stage Whitepapers + 9 first-principles pillar compendiums with 2.5D isometric diagrams, 3–5 year horizon analyses, commercial opportunities, and standalone HTML/PDF export.",
+    "Zero-background, evidence-pinned whitepapers and first-principles pillar compendiums with 2.5D isometric diagrams, 3–5 year horizon analyses, commercial opportunities, and standalone HTML/PDF export.",
 };
 
 export default function WhitepapersPage() {

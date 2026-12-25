@@ -14,7 +14,7 @@ review_status: draft_awaiting_meaning_review
 - Why raw video curation and compute bills decide which world models can scale.
 - Commercial tools for physics probing, uncertainty audits, and curated training pipelines.
 
-<!-- Speaker Notes: Welcome to Topic 10 on evaluating, verifying, and funding world models. Pretty video clips do not prove physical accuracy, sharp samples do not tell a planner when a future is impossible, and most robotics teams cannot afford to train a giant video model from scratch. All slides remain at claims_allowed: false until human review. -->
+<!-- Speaker Notes: Welcome to this session on evaluating, verifying, and funding world models. Pretty video clips do not prove physical accuracy, sharp samples do not tell a planner when a future is impossible, and most robotics teams cannot afford to train a giant video model from scratch. All slides remain at claims_allowed: false until human review. -->
 
 ---
 

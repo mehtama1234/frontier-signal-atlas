@@ -23,10 +23,10 @@
       "title": "Why Logging Failed Lab Runs Beats Scraping More Published Wins",
       "subtitle": "Building physical rules into models doubles discovery yield on scarce data.",
       "bullets": [
-        "Core wall: missing rare cases leave unconstrained models guessing wildly.",
-        "Baking rotation and energy laws into the model removes millions of impossible guesses.",
-        "Recording both failed and passing experiments steers wet labs toward real breakthroughs.",
-        "All findings remain drafts awaiting independent human review."
+        "Fundamental limit: too few real examples. Lab and furnace measurements cost too much to cover every angle and temperature.",
+        "Covers built-in rotation and energy-conservation rules, physics-guided screening, and failed-experiment memory.",
+        "Deterministic laptop checks test failed-run filtering directly against published scientific discovery findings.",
+        "All claims here remain draft analyses awaiting human review before external citation."
       ],
       "visual": {
         "kind": "iso25d_pillar",
@@ -133,7 +133,7 @@
       "number": 7,
       "layout": "north_stars",
       "kicker": "Architecture",
-      "title": "Law-Guided Science Unifies Symmetry Filters With Failed-Run Memory",
+      "title": "Autonomous Science OS Unifies Symmetry Filters With Failed-Run Memory",
       "subtitle": "*Platform Architecture Plan*",
       "bullets": [
         "Live studio workspaces: `/labs` and `/evidence`.",
@@ -145,7 +145,7 @@
         "key": "geometry-invariants-and-scientific-discovery"
       },
       "timing_min": 2.5,
-      "speaker_notes": "Law-Guided Science is this project's plan for closed-loop scientific discovery. An assay is a lab test measuring one property of a sample; a shape invariant is a property that stays unchanged under smooth stretching without tearing. Keeping failed runs in the record prevents labs from repeatedly testing dead candidates."
+      "speaker_notes": "Autonomous Science OS is this project's plan for closed-loop scientific discovery. An assay is a lab test measuring one property of a sample; a shape invariant is a property that stays unchanged under smooth stretching without tearing. Keeping failed runs in the record prevents labs from repeatedly testing dead candidates."
     },
     {
       "number": 8,

@@ -23,10 +23,10 @@
       "title": "Why Realistic Video Is Not Physics for Real Robots",
       "subtitle": "Short lookahead and gentle force caps beat rigid motion plans.",
       "bullets": [
-        "Core wall: slow feedback turns tiny steering errors into sudden physical crashes.",
-        "A two-millimeter slip jams a stiff robot arm even when its video plan looks smooth.",
-        "Soft wrists, short planning windows, and hard force limits keep real contact safe.",
-        "All findings remain drafts awaiting independent human review."
+        "Fundamental limit: late feedback paired with hard physical ceilings. A correction that arrives late cannot stop motion already under way.",
+        "Covers forward physics models, real-time camera checks, soft joint force limits, and short-horizon motion planning.",
+        "Deterministic laptop checks test soft contact control and short lookahead plans directly against published physical control findings.",
+        "All claims here remain draft analyses awaiting human review before external citation."
       ],
       "visual": {
         "kind": "iso25d_pillar",
@@ -134,7 +134,7 @@
       "number": 7,
       "layout": "north_stars",
       "kicker": "Architecture",
-      "title": "Safe Robotics & 3D Physics Unites 4-Step Action Generators With Hard Force Limits",
+      "title": "World-Action OS Unites 4-Step Action Generators With Hard Force Limits",
       "subtitle": "*Platform Architecture Plan*",
       "bullets": [
         "Live studio workspaces: `/labs` and `/atlas`.",

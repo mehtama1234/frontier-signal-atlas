@@ -7,7 +7,7 @@
 
 ---
 
-## 01 · Five Everyday Steps Explain Where Frontier AI Succeeds and Where It Breaks
+## Five Everyday Steps Explain Where Frontier AI Succeeds and Where It Breaks
 
 *Even with zero training in chips, biology, or math, these five plain steps separate real engineering moats from short-lived demos.*
 
@@ -17,10 +17,10 @@
 - **Why it works:** Pairing an AI generator with a separate non-AI checker catches mistakes before anything ships.
 - **Why it breaks:** If teams skip the outside checker, small errors pile up into broken software, failed lab runs, or safety incidents.
 - **How to prove it wrong:** Remove the outside checker on any task and measure how fast hidden errors climb on unseen test cases.
-- **Verified proof:** Across 70 exact, repeatable computer simulations in our core courses, removing independent checks always broke reliability.
+- **Verified proof:** Across deterministic computer simulations from first-principles courses, removing independent checks always broke reliability.
 - **Takeaway:** Writing drafts is now cheap; proving a draft works in reality is where lasting value lives.
 
-## 02 · Four Technical Frontiers All Depend on One Central Verification Bridge
+## Four Technical Frontiers All Depend on One Central Verification Bridge
 
 *Silicon and energy, robotics and world simulators, molecular biology, and human cognition all stall without outside checks.*
 
@@ -29,37 +29,37 @@
 - **What happens:** Each field uses large models to propose fast candidates. Each field still hits hard physical or logical limits in the real world.
 - **Why it works:** Putting one strict verification bridge between the model and reality keeps only valid designs.
 - **Why it breaks:** Trusting model confidence alone lets impossible physics, wrong biology, or unsafe code slip through.
-- **How to prove it wrong:** Compare start to finish pass rates of unverified model outputs against verifier-gated outputs across all four fields.
-- **Verified proof:** Confirmed across 8 flagship courses (316 indexed records and 74 primary arXiv papers).
+- **How to prove it wrong:** Compare end-to-end pass rates of unverified model outputs against verifier-gated outputs across all four fields.
+- **Verified proof:** Confirmed across university course proofs and primary research papers spanning hardware, control, and biology.
 - **Takeaway:** The central verification bridge—not any single model tower—keeps all four frontiers standing.
 
-## 03 · 9,142 Industry Research Records Show Closed-Loop Checks Replacing Open-Loop Guessing
+## Industry Research Shows Closed-Loop Feedback Checks Replacing Open-Loop Guessing
 
-*Across 5,198 confirmed papers in speech, robotics, and energy sensing, teams are moving from one-shot prediction to live feedback control.*
+*Across confirmed industry studies in speech, robotics, and energy sensing, teams are moving from one-shot prediction to live feedback control.*
 
 **Deep Why-Question:** Why are energy, robotics, and speech engineers shifting away from static models toward closed-loop systems?
 
-- **What happens:** Our local industry-SOTA corpus tracks 5,043 speech records, 3,589 robotics records, and 305 energy, compute, and sensing records.
+- **What happens:** Industry deployments across speech, robotics, and energy-compute-sensing consistently pair predictors with live sensor feedback loops.
 - **Why it works:** Measuring live sensors and feeding errors right back into the controller fixes drift as conditions change.
 - **Why it breaks:** Static models trained on old data cannot handle sudden heat spikes, worn robot joints, or noisy rooms.
 - **How to prove it wrong:** Run an open-loop predictor against a sensor-feedback controller during a sudden load or friction jump.
-- **Verified proof:** Verified in industry-SOTA/data/atlas-summary.json (9,142 total records; 5,198 confirmed; 937 full papers).
+- **Verified proof:** Verified in `industry-SOTA/data/atlas-summary.json` across confirmed speech, robotics, and energy-sensing studies.
 - **Takeaway:** Energy, power electronics, and physical sensing already anchor our research alongside software and robotics.
 
-## 04 · The Same Six Physical Limits Explain Every Failure Across All Eight Courses
+## The Same Six Physical and Logical Limits Explain Every Failure Across Modern AI
 
-*Waiting and movement (42), missing information (38), and slow feedback (37) drive more than half of all 212 mapped system failures.*
+*Waiting on data movement, missing information, and delayed feedback drive more than half of all real-world AI system failures.*
 
 **Deep Why-Question:** How can one short list of six physical limits explain failures in computer chips, classrooms, and living cells?
 
 - **What happens:** Every system runs into data movement delays, missing facts, slow tests, narrow training data, hard physical ceilings, or weak scorecards.
 - **Why it works:** Naming the exact physical limit immediately points to the right engineering fix and the exact disproof test.
-- **Why it breaks:** Teams that blame generic model quality keep buying bigger models while the real physical slowest step stays untouched.
+- **Why it breaks:** Teams that blame generic model quality keep buying bigger models while the real physical bottleneck stays untouched.
 - **How to prove it wrong:** Pick any failed AI project and check whether its root cause maps to one of these six limits.
 - **Verified proof:** Verified across 212 mapped concepts in frontier-signal-atlas/data/fleet-catalog.json.
 - **Takeaway:** Naming the physical limit turns vague AI failures into solvable engineering problems.
 
-## 05 · High-Voltage Racks, Optical Switches and Learned Chip Programs Redefine Hardware Co-Design
+## High-Voltage Racks, Optical Switches and Learned Chip Programs Redefine Hardware Co-Design
 
 *Rack electrical current, laser routing, and 4-bit math units now decide model cost and speed as much as software code does.*
 
@@ -72,7 +72,7 @@
 - **Verified proof:** Open Compute Project Mt. Diablo specs, Google Palomar optical switches, and Lab 06 (+64.1% co-design speedup).
 - **Takeaway:** Co-designing software with power, cooling, and silicon delivers gains neither layer can reach alone.
 
-## 06 · Exact Verifiers, Bounded Test setups and Active Probes Beat Open-Ended Autonomy
+## Exact Verifiers, Bounded Harnesses and Active Probes Beat Open-Ended Autonomy
 
 *Across reinforcement learning, coding agents, world simulators, and human safety, strict outside checks outperform unconstrained loops.*
 
@@ -85,85 +85,85 @@
 - **Verified proof:** RL Lab 10 (0% reward hacks), Oxford Lab 07 (14x faster sandbagging catch), and 1,600+ traced failures (arXiv:2503.13657).
 - **Takeaway:** Verified bounds and fast fallbacks turn fragile AI demos into dependable production tools.
 
-## 07 · Six Local Computer Simulations Quantify the Exact Cost of Skipping Verification
+## Local Computer Simulations Quantify the Exact Cost of Skipping Verification
 
 *Every number below runs on a standard laptop in seconds, showing where naive AI breaks and how outside checks recover accuracy.*
 
 **Deep Why-Question:** How can a skeptical engineer or investor test these claims directly without trusting a slide deck?
 
 - **What happens:** Our 70 pure-Python simulations model GPU co-design, code review gates, reinforcement learning bias, classroom tutoring, and safety probes.
-- **Why it works:** Exact, repeatable code lets anyone change one knob and watch failure modes appear or disappear immediately.
+- **Why it works:** Deterministic code lets anyone change one knob and watch failure modes appear or disappear immediately.
 - **Why it breaks:** Treating local simulations as live hardware proof would mislead buyers, so we tag every number clearly.
 - **How to prove it wrong:** Run `python labs/run_all_labs.py` in any course repo and inspect the exported verification numbers.
 - **Verified proof:** GPU co-design +64.1%, pre-review precision 94.0%, wrong-answer word pieces -45.1%, RLVR hacks 0.0%, Socratic mastery +7.8 points, probe catch 14.0x faster.
 - **Takeaway:** Local lab checks, published papers, and 3-to-5-year outlooks stay strictly separated on every page.
 
-## 08 · $23.14 Billion Crowds Into Model Towers While Verification Plumbing Stays Wide Open
+## $23.14 Billion Crowds Into Model Towers While Verification Plumbing Stays Wide Open
 
-*Investors pour billions into competing foundation models on the left, leaving exact, repeatable verifiers, wet-lab plumbing, and thermal racks open on the right.*
+*Investors pour billions into competing foundation models on the left, leaving deterministic verifiers, wet-lab plumbing, and thermal racks open on the right.*
 
 **Deep Why-Question:** Why do so many well-funded AI startups fight over the same crowded model layer instead of building verification tools?
 
 - **What happens:** Big model announcements attract giant funding rounds. Meanwhile, the unglamorous testing and physical integration layers stay underbuilt.
-- **Why it works:** Building the shared verification, cooling, and exact source record layer serves every model lab without fighting a price war.
+- **Why it works:** Building the shared verification, cooling, and provenance layer serves every model lab without fighting a price war.
 - **Why it breaks:** Thin wrappers with no proprietary verifier lose margin the moment base model prices drop.
 - **How to prove it wrong:** Ask any startup what happens to its gross margin if base model API prices fall 90% next year.
 - **Verified proof:** Mapped across 40 AI-for-R&D startups ($23.14 billion latest rounds) in ai-for-rd-40-startups/MASTER_MATRIX.md.
-- **Takeaway:** Capital crowds where differentiation fades fastest; open open market sits at the verification boundary.
+- **Takeaway:** Capital crowds where differentiation fades fastest; open white space sits at the verification boundary.
 
-## 09 · Engineering ($12.78B) and Biomolecular ($5.64B) Capture 79.6% of Startup Capital
+## Engineering ($12.78B) and Biomolecular ($5.64B) Capture 79.6% of Startup Capital
 
 *Autonomous wet labs ($0.45B) and virtual cells ($0.25B) receive under 3.1% combined even though they gate real-world proof for the whole stack.*
 
 **Deep Why-Question:** Where is startup capital heavily concentrated across AI for science and engineering, and where is it scarce?
 
 - **What happens:** Five engineering simulation startups raised $12.78 billion and five biomolecular startups raised $5.64 billion across their latest rounds.
-- **Why it works:** Focusing capital on the underfunded wet-lab, data-exact source record, and verification layers clears choke points for all 40 startups.
+- **Why it works:** Focusing capital on the underfunded wet-lab, data-provenance, and verification layers clears deployment bottlenecks across the entire AI-for-R&D stack.
 - **Why it breaks:** Without physical assay and simulation validation, huge model investments stall before reaching real customers.
 - **How to prove it wrong:** Check how many of the top 10 funded startups still rely on manual wet labs or legacy physics solvers for final sign-off.
-- **Verified proof:** Exact cluster sums parsed from ai-for-rd-40-startups/MASTER_MATRIX.md (40 startups, 8 clusters).
+- **Verified proof:** Exact cluster sums parsed from `ai-for-rd-40-startups/MASTER_MATRIX.md` across AI-for-R&D funding rounds.
 - **Takeaway:** Underfunded validation layers offer the sharpest risk-adjusted entry points in deep tech.
 
-## 10 · Agents, Biomolecular and Virtual-Cell Startups All Stall on Missing Ground-Truth Gates
+## Agents, Biomolecular and Virtual-Cell Startups All Stall on Missing Ground-Truth Gates
 
-*Across 20 startups ($8.71 billion), every category leader still lacks shared dead-end logs, bio-origin signed record books, or calibrated lab handoffs.*
+*Across $8.71 billion in funded category leaders, teams still lack shared dead-end logs, bio-origin ledgers, or calibrated lab handoffs.*
 
 **Deep Why-Question:** What exact technical gaps still hold back the highest-funded research agent and drug-discovery startups?
 
 - **What happens:** Research agents repeat failed ideas without shared dead-end graphs. Virtual cell models miss unseen human tissues and origin rules.
-- **Why it works:** Supplying the missing exact source record signed record book, anti-leakage audit, or binding-energy gate makes every customer's models ship faster.
+- **Why it works:** Supplying the missing provenance ledger, anti-leakage audit, or binding-energy gate makes every customer's models ship faster.
 - **Why it breaks:** Ignoring data lineage and negative experimental results causes models to memorize narrow lab benches.
 - **How to prove it wrong:** Audit whether a virtual cell model maintains accuracy when tested on a brand-new cell type never seen in training.
 - **Verified proof:** Audited across Clusters 1 to 4 (Isomorphic, Chai, Boltz, Enveda, Basecamp, Orakl, Edison, Mirendil).
 - **Takeaway:** Selling the missing verification primitive avoids head-on price wars with billion-dollar model labs.
 
-## 11 · Wet Labs, Materials and Physics Startups Need Hard Physical and Protocol Verifiers
+## Wet Labs, Materials and Physics Startups Need Hard Physical and Protocol Verifiers
 
 *Across 20 physical-world startups ($14.43 billion), fast generation means nothing unless conservation laws and lab safety rules pass strict checks.*
 
 **Deep Why-Question:** Why do industrial buyers reject fast AI physics and chemistry demos even when the pictures look realistic?
 
 - **What happens:** Visual realism scores miss broken gravity, solid collisions, and unsafe chemical precursors.
-- **Why it works:** Pairing fast neural fast stand-in models with exact differential-equation residual checks and formal math checkers guarantees physical safety.
+- **Why it works:** Pairing fast neural surrogates with exact differential-equation residual checks and formal math checkers guarantees physical safety.
 - **Why it breaks:** One unverified thermal warpage error on a chip or one bad aviation part costs millions in recalls.
 - **How to prove it wrong:** Score 100 generated engineering designs on both visual smoothness and exact physical conservation error.
 - **Verified proof:** Audited across Clusters 5 to 8 (Prometheus, PhysicsX, Vinci, Chemify, CuspAI, Axiom Math, JuliaHub, Tomorrow.io).
 - **Takeaway:** Physical-world buyers pay for certified error bounds, never for unverified demo speed.
 
-## 12 · Four Uncrowded Open market Corridors Pair High Physical Moats With Immediate Demand
+## Four Uncrowded White-Space Corridors Pair High Physical Moats With Immediate Demand
 
-*Skip generic model weights and thin prompt wrappers; build where exact, repeatable checkers, thermal silicon, finality gates, and wet labs meet.*
+*Skip generic model weights and thin prompt wrappers; build where deterministic checkers, thermal silicon, finality gates, and wet labs meet.*
 
-**Deep Why-Question:** Which exact open market markets have both urgent company budgets today and strong defense against big tech labs?
+**Deep Why-Question:** Which exact white-space markets have both urgent enterprise budgets today and strong defense against big tech labs?
 
 - **What happens:** Four corridors stand out: verifier factories, thermal-coupled 800-volt silicon, pre-execution agent finality gates, and closed-loop wet labs.
-- **Why it works:** Each corridor requires physical accuracy check, strict audit trails, or hardware co-design that pure text models cannot copy.
+- **Why it works:** Each corridor requires physical calibration, strict audit trails, or hardware co-design that pure text models cannot copy.
 - **Why it breaks:** Building a generic chat layer without an independent verifier leaves zero defense against falling API prices.
 - **How to prove it wrong:** Test whether a new model release replaces the product or makes the product more valuable.
-- **Verified proof:** Synthesized from 40 startup gap analyses and 70 verified Zero-GPU lab results.
-- **Takeaway:** Real open market gets stronger—not weaker—every time base models improve.
+- **Verified proof:** Synthesized from startup gap analyses and deterministic Zero-GPU lab results.
+- **Takeaway:** Real white space gets stronger—not weaker—every time base models improve.
 
-## 13 · Incumbent Patents Crowd Base Silicon While System-Boundary Corridors Stay Open
+## Incumbent Patents Crowd Base Silicon While System-Boundary Corridors Stay Open
 
 *Rather than fighting dense GPU and sequence-network walls on the left, our patent drafts lock into calibrated boundary interfaces on the right.*
 
@@ -173,49 +173,49 @@
 - **Why it works:** Claiming the exact cross-layer boundary—such as thermal-driven memory migration or pre-execution tool finality—avoids crowded walls.
 - **Why it breaks:** Filing vague software claims gets rejected or easily worked around by competitors.
 - **How to prove it wrong:** Compare prior-art density around standard attention layers against thermal-coupled CXL and agent finality gates.
-- **Verified proof:** Cross-checked against patent-landscape-atlas (22 expiring patents tracked) and 24 Patent-Forge disclosures.
+- **Verified proof:** Cross-checked against expiring incumbent patents in `patent-landscape-atlas` and pending Patent-Forge invention disclosures.
 - **Takeaway:** Durable patent moats live at the physical and safety boundaries between layers.
 
-## 14 · 24 Patent-Forge Disclosures Target Four Clean Corridors Outside Incumbent Walls
+## System-Boundary Invention Disclosures Target Four Clean Corridors Outside Incumbent Patent Walls
 
-*Every disclosure maps to a verified engineering slowest step and remains honestly marked Waiting on Patent Counsel until formal legal sign-off.*
+*Every disclosure maps to a verified engineering bottleneck and remains honestly marked Waiting on Patent Counsel until formal legal sign-off.*
 
 **Deep Why-Question:** What concrete inventions sit in our disclosure portfolio, and what legal checks are still required?
 
-- **What happens:** Our 24 disclosures span four clean corridors: thermal silicon, closed-loop science labs, physical-AI safety shields, and agent finality gates.
+- **What happens:** Targeted invention disclosures span four clean corridors: thermal silicon, closed-loop science labs, physical-AI safety shields, and agent finality gates.
 - **Why it works:** Grounding every disclosure in a real failing physical mechanism gives patent counsel tight, specific claims to review.
 - **Why it breaks:** Treating technical disclosures as cleared legal advice creates serious freedom-to-operate risk.
 - **How to prove it wrong:** Require formal Patent Counsel review and prior-art search before relying on any disclosure commercially.
-- **Verified proof:** 24 disclosure files in patent-forge/disclosures/ plus patent-landscape-atlas/data/strategy_radar.json.
+- **Verified proof:** Verified in `patent-forge/disclosures/` and `patent-landscape-atlas/data/strategy_radar.json`.
 - **Takeaway:** Technical signal focuses patent counsel spend on high-leverage claims without overstating legal clearance.
 
-## 15 · Eight Core Patent Disclosures Close Exact Gaps Found Across $23.14B of Startups
+## Core System-Boundary Disclosures Close Exact Verification Gaps Found Across $23.14B of Startups
 
 *From thermal-coupled memory migration to pre-execution agent finality gates, each disclosure protects a measurable operational failure boundary.*
 
-**Deep Why-Question:** How do our specific invention disclosures connect directly to the real pain points of company buyers?
+**Deep Why-Question:** How do our specific invention disclosures connect directly to the real pain points of enterprise buyers?
 
 - **What happens:** IDP-001 and IDP-004 stop 250-kilowatt rack throttling. IDP-010 cuts cooling water. IDP-012 and IDP-014 block rogue agent side effects.
 - **Why it works:** Each mechanism solves a costly physical or safety failure that model scaling alone cannot fix.
-- **Why it breaks:** Without tight operational live readings and formal review, claims stay theoretical rather than enforceable.
+- **Why it breaks:** Without tight operational telemetry and formal review, claims stay theoretical rather than enforceable.
 - **How to prove it wrong:** Pair each disclosure with a working prototype and a measurable failure-injection test.
 - **Verified proof:** Directly linked to IDP-001 through IDP-015 in patent-forge/disclosures/.
 - **Takeaway:** Every top disclosure protects a concrete boundary where failure costs real money or safety.
 
-## 16 · Four Verified Pillars Compound Into One Defensible Deep-Tech Platform (2027–2031)
+## Four Verified Pillars Compound Into One Defensible Deep-Tech Platform (2027–2031)
 
-*Verified silicon and software, closed-loop labs, exact, repeatable safety gates, and grid-coupled data centers reinforce one shared audit plane.*
+*Verified silicon and software, closed-loop labs, deterministic safety gates, and grid-coupled data centers reinforce one shared audit plane.*
 
 **Deep Why-Question:** How do these four separate pillars combine into one compounding business over the next three to five years?
 
 - **What happens:** Every verified deployment logs real edge-case failures, sharpening the next round of verifiers, cooling controllers, and safety gates.
-- **Why it works:** Proprietary failure traces and physical accuracy check data compound over time and cannot be scraped from the public web.
+- **Why it works:** Proprietary failure traces and physical calibration data compound over time and cannot be scraped from the public web.
 - **Why it breaks:** Siloed point tools lose this compounding loop when verification data is thrown away after each run.
 - **How to prove it wrong:** Measure whether verifier precision and recovery speed improve quarter over quarter from logged production faults.
 - **Verified proof:** Tagged [3-5 Year Outlook] grounded in verified 2025-2026 cost, power, and safety baselines.
 - **Takeaway:** Shared ground-truth failure logs turn four engineering products into one compounding platform.
 
-## 17 · Why Verifiers Outlast Foundation Models Even When API Prices Drop 90%
+## Why Verifiers Outlast Foundation Models Even When API Prices Drop 90%
 
 *Cheaper base models expand our market because stronger generators find subtler loopholes faster and still need outside checkers to ship.*
 
@@ -228,22 +228,22 @@
 - **Verified proof:** Proven in AI4SYS Lab 03 (0% cheats accepted under isolated verification vs. 100% cheats passed under shared weak tests).
 - **Takeaway:** We win from model price wars instead of getting squeezed by them.
 
-## 18 · Three 2027 Company Budgets Backed by Energy, Sensing and Regulated Audits
+## Three 2027 Enterprise Budgets Backed by Energy, Sensing and Regulated Audits
 
 *Near-term revenue does not wait for general intelligence; it targets existing cloud bills, compliance sign-offs, and utility power caps today.*
 
 **Deep Why-Question:** Which real corporate budgets will pay for these systems in 2027, including energy and sensing verticals?
 
-- **What happens:** Large companies already pay huge bills for cloud migration, data-center cooling, and regulated safety sign-offs.
+- **What happens:** Enterprises already pay huge bills for cloud migration, data-center cooling, and regulated safety sign-offs.
 - **Why it works:** Automated code migration cuts server bills, microfluidic cooling eases utility wait queues, and finality gates clear regulated procurement.
 - **Why it breaks:** Selling vague future AI promises stalls in procurement; tying pricing to measured bill or outage reductions closes deals.
 - **How to prove it wrong:** Measure net dollar savings on a 90-day pilot for cloud CPU reduction or cooling-water savings.
-- **Verified proof:** Grounded in 305 Energy/Compute/Sensing papers, AI4SYS Lab 05 (94% review precision), and Oxford Lab 08 (-68% water).
-- **Takeaway:** Every 2027 commercial bet attaches to a real, measurable company budget line today.
+- **Verified proof:** Grounded in energy, compute, and sensing studies, AI4SYS review checks (94% review precision), and Oxford Lab 08 (-68% water).
+- **Takeaway:** Every 2027 commercial bet attaches to a real, measurable enterprise budget line today.
 
-## 19 · How We Keep Proven Facts Strictly Separate From 3-to-5-Year Outlooks
+## How We Keep Proven Facts Strictly Separate From 3-to-5-Year Outlooks
 
-*Every number carries an explicit exact source record tag—local lab check, published paper, or 3-to-5-year outlook—and unreviewed items stay visibly pending.*
+*Every number carries an explicit provenance tag—local lab check, published paper, or 3-to-5-year outlook—and unreviewed items stay visibly pending.*
 
 **Deep Why-Question:** How can a skeptical executive or specialist trust that marketing hype has not crept into these numbers?
 
@@ -252,17 +252,17 @@
 - **Why it breaks:** Blending lab simulations with live production claims destroys trust the first time a technical reviewer checks a source.
 - **How to prove it wrong:** Pick any number in this deck and trace it directly to its local JSON export or pinned paper file.
 - **Verified proof:** 0 banned clichés across all canonical files; all patent drafts visibly tagged Waiting on Patent Counsel.
-- **Takeaway:** Transparent boundaries and clickable exact source record build faster executive trust than polished hype.
+- **Takeaway:** Transparent boundaries and clickable provenance build faster executive trust than polished hype.
 
-## 20 · Every Source, Course, Lab and Patent Disclosure Is Clickable and Verifiable Right Now
+## Every Source, Course, Lab and Patent Disclosure Is Clickable and Verifiable Right Now
 
-*Inspect all 8 flagship courses, reproducible local checks, 40 startup analyses, and 24 patent disclosures directly from one unified Sense-to-Silicon hub.*
+*Inspect every first-principles course guide, Zero-GPU verification lab, startup gap analysis, and patent disclosure directly from one unified Sense-to-Silicon hub.*
 
 **Deep Why-Question:** Where can investors, partners, or engineers open the underlying code, courses, and patent files right now?
 
-- **What happens:** One unified fleet hub connects the Master Whitepaper, all core courses portals, the 316-record master search, and the 2027-2031 opportunity radar.
+- **What happens:** One unified hub connects the Master Whitepaper, university course portals, full evidence search, and the 2027-2031 opportunity radar.
 - **Why it works:** Every HTML page, deck, and PDF pulls from the exact same audited Markdown source of truth.
 - **Why it breaks:** Letting slides drift away from underlying research files creates stale numbers and broken links.
 - **How to prove it wrong:** Run our automated editorial and headless browser audit script to verify 0 broken links and 0 layout defects.
-- **Verified proof:** 8 flagship courses, 316 indexed records, 74 unique arXiv papers, 70 passing labs, and 24 Patent-Forge disclosures.
+- **Verified proof:** First-principles course portals, primary arXiv papers, passing laptop verification labs, and Patent-Forge disclosures.
 - **Takeaway:** Open any link below to inspect the live data room and run the disproof checks yourself.

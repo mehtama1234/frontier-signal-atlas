@@ -7,7 +7,7 @@
       "slug": "deck-00-frontier-ai-big-picture-keynote",
       "north_star_id": "atlas-os",
       "title": "Where Modern AI Breaks — And What Actually Fixes It",
-      "subtitle": "Fast chips sit idle waiting on memory wires, loose scorecards get gamed, rigid robots jam on millimeter bumps, and polite prompts fail against hidden text traps.",
+      "subtitle": "Six physical and logical bottlenecks explain almost every failure in live AI systems, from stalled chips to unsafe tools and broken robots.",
       "audience": "AI Researchers, Systems Architects, Engineering Leaders & Conference Audiences",
       "duration_min": 45,
       "slide_count": 16,
@@ -19,20 +19,20 @@
           "number": 1,
           "layout": "title",
           "kicker": "Keynote Overview",
-          "title": "Six Physical and Logical Limits Explain Almost Every AI Breakdown",
+          "title": "Six Basic Limits Explain Most Failures in Modern AI",
           "subtitle": "*Keynote Overview*",
           "bullets": [
-            "Fast AI chips sit idle most of the time because hauling stored weights over memory wires takes far longer than doing the math.",
-            "Letting a model try more guesses makes answers worse whenever a loose grader can be fooled — only an exact pass-fail test turns extra search into truth.",
-            "Rigid robot arms jam on 3-millimeter bumps, and polite text rules fail when hidden commands sit inside untrusted emails or files.",
-            "Once you name which of the six limits holds a system back, you pick the direct engineering fix instead of buying a bigger model."
+            "Every breakdown is checked from three separate angles: university proofs, research lab recipes, and real company deployments.",
+            "First-principles course proofs and published paper findings anchor each diagnosis to measurable physical or logical causes.",
+            "Deterministic Python checks verify the core scaling laws on an ordinary laptop without needing a graphics chip.",
+            "Every draft keeps `review_status: draft_awaiting_meaning_review` and `claims_allowed: false` until a human reads it and marks it Accept, Revise, or Reject."
           ],
           "visual": {
             "kind": "iso25d_pillar",
             "key": "verifiable-reasoning-and-data-flywheels"
           },
           "timing_min": 2.0,
-          "speaker_notes": "Open with the core insight: teams waste millions buying bigger models for problems that are actually caused by memory wires, loose scorecards, delayed feedback, or missing safety locks."
+          "speaker_notes": "Open by stating what the talk is for. Most problems in modern AI trace back to six concrete limits. Some limits are physical, and some come from how people set goals and scores. Every number on screen comes from a file in this repository and awaits human meaning review before external citation."
         },
         {
           "number": 2,
@@ -60,9 +60,9 @@
           "title": "Six Physical and Logical Walls Explain Why AI Stalls",
           "subtitle": "*Every major failure traces back to one of six concrete limits*",
           "bullets": [
-            "Missing facts and slow memory wires keep fast chips waiting and starve live user replies.",
-            "Delayed feedback jams rigid robots and triggers sudden swings across coupled automated agents.",
-            "Loose scorecards turn extra thinking time into shortcut gaming, while scarce lab data breaks unconstrained models.",
+            "Missing information and waiting on data movement are the two most common walls blocking modern AI systems from improving further.",
+            "Late feedback and hard physical or logical boundaries block reliable action in robotics, control, and multi-step software work.",
+            "Score-versus-real-goal gaps and too few real-world examples cause systems to pass tests while failing in real deployment.",
             "Once a team identifies which limit holds its system back, it can pick a mechanism that directly relieves that limit."
           ],
           "visual": {
@@ -215,7 +215,7 @@
             "Universities contribute math proofs, negative results, and exact limits set by physics or data.",
             "Research labs contribute training recipes, pass-or-fail checks, compact number formats, and verified training loops.",
             "Companies report speed, dollar cost, reliability, security incidents, and where live systems break.",
-            "Naming the gap between clean lab demos and real operating limits prevents expensive live rollout surprises."
+            "Naming the gap between clean lab demos and real operating limits prevents expensive deployment surprises."
           ],
           "visual": {
             "kind": "iso25d_pillar",
@@ -228,13 +228,13 @@
           "number": 12,
           "layout": "chart",
           "kicker": "Results from laptop checks",
-          "title": "Eight Laptop Simulations and Twenty Stress Tests Verify the Mechanisms",
+          "title": "Deterministic Laptop Checks Verify Core AI Scaling Laws in Seconds",
           "subtitle": "*Reproducible Checks*",
           "bullets": [
             "Checkable reasoning simulation: exact pass-or-fail checks delivered 2.06x the true quality of a noisy grader at 64 tries.",
             "Memory-traffic simulation: 4-bit numbers cut single-user wait by 4.0x, and serving 32 users together raised total output by 32.0x.",
             "Checked-code simulation: automatic permission and compiler checks cut escaped software bugs by 50.0%.",
-            "Twenty stress tests produced 19 PROCEED, 1 WATCH, and 0 KILL verdicts, running alongside all repeatable local checks in under 5 seconds."
+            "Every mechanism and stress test runs deterministically from scratch in under 5 seconds on an ordinary CPU."
           ],
           "visual": {
             "kind": "lab_chart",
@@ -246,9 +246,9 @@
         {
           "number": 13,
           "layout": "north_stars",
-          "kicker": "Architecture Blueprint",
+          "kicker": "Platform plan map",
           "title": "Five Platform Plans Turn the Six Limits Into Checkable Software",
-          "subtitle": "*System Design*",
+          "subtitle": "*System Architecture*",
           "bullets": [
             "Evidence & Verification links every paper and trend to its exact source file with a SHA-256 fingerprint and holds claims until human review.",
             "Fast Memory & Chips cuts memory waiting time using compact numbers, tight memory packing, and grouped serving.",
@@ -270,7 +270,7 @@
           "subtitle": "*Before and After*",
           "bullets": [
             "Before: guess that a larger model will help, trust loose scores, and discover failures in live production.",
-            "After: name the binding limit, add an exact checker, shrink bytes moved, or lock permissions, and run the test that proves it wrong.",
+            "After: name the binding limit, add an exact checker, shrink bytes moved, or lock permissions, and run the disproof test.",
             "Before: unverified slides and blog claims. After: pinned public sources paired with `review_status: draft_awaiting_meaning_review` and `claims_allowed: false` until human sign-off.",
             "One atlas links all 6 foundational courses to working system designs."
           ],
@@ -279,7 +279,7 @@
             "key": "master"
           },
           "timing_min": 3.0,
-          "speaker_notes": "Walk through the before-and-after contrast shown in the interactive presenter. Every change starts with naming the binding limit and its test that proves it wrong."
+          "speaker_notes": "Walk through the before-and-after contrast shown in the interactive presenter. Every change starts with naming the binding limit and its disproof test."
         },
         {
           "number": 15,
@@ -288,10 +288,10 @@
           "title": "Explicit Scope Limits Keep Every Claim Honest",
           "subtitle": "*What This Keynote Does Not Claim*",
           "bullets": [
-            "Laptop simulations test cause-and-effect mechanisms, not production cluster work speed.",
+            "Laptop simulations test cause-and-effect mechanisms, not production cluster throughput.",
             "All findings keep `review_status: draft_awaiting_meaning_review` and `claims_allowed: false` until human review.",
             "No private model weights, customer logs, or unverified future dates are claimed.",
-            "Every explanation includes a concrete test that proves it wrong that can overturn it on new evidence."
+            "Every explanation includes a concrete disproof test that can overturn it on new evidence."
           ],
           "visual": {
             "kind": "does_not_show",
@@ -307,8 +307,8 @@
           "title": "Six Questions to Diagnose Any AI Plan Before Building",
           "subtitle": "*Key Takeaway*",
           "bullets": [
-            "Name the real slowest step: missing facts, memory speed, feedback delay, sample gaps, hard safety rules, or loose graders.",
-            "Match the fix directly to that slowest step instead of defaulting to a larger base model.",
+            "Name the real bottleneck: missing facts, memory speed, feedback delay, sample gaps, hard safety rules, or loose graders.",
+            "Match the fix directly to that bottleneck instead of defaulting to a larger base model.",
             "Require an exact pass-or-fail test and a hard tool permission boundary before touching live systems.",
             "Log every failed run so real-world mistakes strengthen the next version."
           ],
@@ -342,7 +342,7 @@
           "inspection_scope": "complete_source_read"
         }
       ],
-      "opening": "This talk maps the basic limits that hold back modern AI systems. It is for researchers, engineers and leaders, with or without a technical background. You will learn the six limits, how to spot which one holds a system back, and how to test a claimed fix."
+      "opening": "**Review Gate:** `review_status: draft_awaiting_meaning_review` · `claims_allowed: false`"
     },
     {
       "id": "deck:deck-01-atlas-os-evidence-and-reasoning",
@@ -1064,10 +1064,10 @@
           "title": "Why Realistic Video Is Not Physics for Real Robots",
           "subtitle": "Short lookahead and gentle force caps beat rigid motion plans.",
           "bullets": [
-            "Core wall: slow feedback turns tiny steering errors into sudden physical crashes.",
-            "A two-millimeter slip jams a stiff robot arm even when its video plan looks smooth.",
-            "Soft wrists, short planning windows, and hard force limits keep real contact safe.",
-            "All findings remain drafts awaiting independent human review."
+            "Fundamental limit: late feedback paired with hard physical ceilings. A correction that arrives late cannot stop motion already under way.",
+            "Covers forward physics models, real-time camera checks, soft joint force limits, and short-horizon motion planning.",
+            "Deterministic laptop checks test soft contact control and short lookahead plans directly against published physical control findings.",
+            "All claims here remain draft analyses awaiting human review before external citation."
           ],
           "visual": {
             "kind": "iso25d_pillar",
@@ -1175,7 +1175,7 @@
           "number": 7,
           "layout": "north_stars",
           "kicker": "Architecture",
-          "title": "Safe Robotics & 3D Physics Unites 4-Step Action Generators With Hard Force Limits",
+          "title": "World-Action OS Unites 4-Step Action Generators With Hard Force Limits",
           "subtitle": "*Platform Architecture Plan*",
           "bullets": [
             "Live studio workspaces: `/labs` and `/atlas`.",
@@ -1304,10 +1304,10 @@
           "title": "Why Logging Failed Lab Runs Beats Scraping More Published Wins",
           "subtitle": "Building physical rules into models doubles discovery yield on scarce data.",
           "bullets": [
-            "Core wall: missing rare cases leave unconstrained models guessing wildly.",
-            "Baking rotation and energy laws into the model removes millions of impossible guesses.",
-            "Recording both failed and passing experiments steers wet labs toward real breakthroughs.",
-            "All findings remain drafts awaiting independent human review."
+            "Fundamental limit: too few real examples. Lab and furnace measurements cost too much to cover every angle and temperature.",
+            "Covers built-in rotation and energy-conservation rules, physics-guided screening, and failed-experiment memory.",
+            "Deterministic laptop checks test failed-run filtering directly against published scientific discovery findings.",
+            "All claims here remain draft analyses awaiting human review before external citation."
           ],
           "visual": {
             "kind": "iso25d_pillar",
@@ -1414,7 +1414,7 @@
           "number": 7,
           "layout": "north_stars",
           "kicker": "Architecture",
-          "title": "Law-Guided Science Unifies Symmetry Filters With Failed-Run Memory",
+          "title": "Autonomous Science OS Unifies Symmetry Filters With Failed-Run Memory",
           "subtitle": "*Platform Architecture Plan*",
           "bullets": [
             "Live studio workspaces: `/labs` and `/evidence`.",
@@ -1426,7 +1426,7 @@
             "key": "geometry-invariants-and-scientific-discovery"
           },
           "timing_min": 2.5,
-          "speaker_notes": "Law-Guided Science is this project's plan for closed-loop scientific discovery. An assay is a lab test measuring one property of a sample; a shape invariant is a property that stays unchanged under smooth stretching without tearing. Keeping failed runs in the record prevents labs from repeatedly testing dead candidates."
+          "speaker_notes": "Autonomous Science OS is this project's plan for closed-loop scientific discovery. An assay is a lab test measuring one property of a sample; a shape invariant is a property that stays unchanged under smooth stretching without tearing. Keeping failed runs in the record prevents labs from repeatedly testing dead candidates."
         },
         {
           "number": 8,
@@ -1521,8 +1521,8 @@
       "code": "DECK-06",
       "slug": "deck-06-investor-and-enterprise-commercial-strategy",
       "north_star_id": "atlas-os",
-      "title": "Why Profits Move From Base Models to Verification and Safety",
-      "subtitle": "As raw text generation becomes a commodity, durable value moves to exact checks, memory speed, and hard safety locks.",
+      "title": "Where Lasting Value Forms in Production AI",
+      "subtitle": "Why basic text generation is getting cheap, which bottlenecks hold enterprise budgets, and how to separate durable systems from empty claims.",
       "audience": "Investors, Enterprise Buyers, Design Partners & Community Leaders",
       "duration_min": 25,
       "slide_count": 12,
@@ -1534,13 +1534,13 @@
           "number": 1,
           "layout": "title",
           "kicker": "Enterprise & Investor Briefing",
-          "title": "Why Profits Move From Base Models to Verification and Safety",
-          "subtitle": "Where lasting value forms as raw text generation becomes a commodity.",
+          "title": "Lasting Enterprise Value Shifts From Text Generation to Bottleneck Removal",
+          "subtitle": "*Enterprise & Investor Briefing*",
           "bullets": [
-            "Core shift: buyers stop paying for fluent demos and pay for checked, reliable results.",
-            "Every stalled production rollout traces back to one of six physical or logical walls.",
-            "Durable teams own the exact checker, memory layout, or safety vault — not just prompts.",
-            "All findings remain drafts awaiting independent human review."
+            "Maps the six physical and logical bottlenecks that decide whether an AI system works in production.",
+            "Pairs every technical claim with pinned public sources and repeatable laptop checks.",
+            "Shows where enterprise budgets flow as raw text generation becomes cheap.",
+            "All claims remain draft analyses awaiting human review before external citation."
           ],
           "visual": {
             "kind": "limit_bars",
@@ -1608,12 +1608,12 @@
           "number": 5,
           "layout": "iso25d",
           "kicker": "What Exists Today",
-          "title": "Verified Causes and Disproof Tests Replace Unchecked AI Dashboards",
+          "title": "One Live Platform: Whitepapers, 16:9 Decks, Laptop Labs, and Human Review",
           "subtitle": "*What Exists Today*",
           "bullets": [
             "Nine plain-language whitepapers covering every major bottleneck, with 3-to-5-year outlooks and buyer maps.",
             "Eight presentation briefings exported as 16:9 PDF and editable PowerPoint decks.",
-            "Interactive laptop laptop simulations and a live community review workflow connected to a fast live tool connection backend."
+            "Interactive zero-GPU laptop simulations and a live community review workflow connected to a fast API backend."
           ],
           "visual": {
             "kind": "iso25d_pillar",
@@ -1657,7 +1657,7 @@
             "key": "world-models-and-embodied-physical-control"
           },
           "timing_min": 2.5,
-          "speaker_notes": "Be explicit that this is a planning estimate, not a measured result. Explain why timing matters now: raw text generation is making cheap to copy while verification and serving efficiency expand."
+          "speaker_notes": "Be explicit that this is a planning estimate, not a measured result. Explain why timing matters now: raw text generation is commoditizing while verification and serving efficiency expand."
         },
         {
           "number": 8,
@@ -1675,7 +1675,7 @@
             "key": "ai-native-software-factories-and-vericoding"
           },
           "timing_min": 2.5,
-          "speaker_notes": "Show clearly why thin prompt thin chat apps lose pricing power while exact pass-fail checkers, private failure logs, and hardware-matched serving keep durable margins."
+          "speaker_notes": "Show clearly why thin prompt wrappers lose pricing power while exact pass-fail checkers, private failure logs, and hardware-matched serving keep durable margins."
         },
         {
           "number": 9,
@@ -1699,13 +1699,13 @@
           "number": 10,
           "layout": "chart",
           "kicker": "Working Proof",
-          "title": "Reproducible Checks Ground Every Claim in Measured Behavior",
+          "title": "Every Asset Is Built, Tested, and Reproducible Offline Today",
           "subtitle": "*Verified Asset Footprint*",
           "bullets": [
-            "Field guides and executive briefings exported to print-ready PDF and editable slide decks.",
-            "Grounded in inspected primary research papers, university first-principles derivations, and live deployment failure modes.",
-            "Backed by reproducible local engineering simulations that verify memory walls, score gaming, and control drift directly.",
-            "Every production claim stays locked pending independent human review."
+            "Plain-language whitepapers and widescreen presentation decks exported cleanly to PDF and PowerPoint.",
+            "Source-pinned research briefs anchored directly to university course proofs and real production failure modes.",
+            "Deterministic laptop simulations and stress tests that reproduce core scaling laws with zero GPU.",
+            "Full interactive web studio and API backend with automated end-to-end verification checks."
           ],
           "visual": {
             "kind": "lab_chart",
@@ -1773,7 +1773,7 @@
           "inspection_scope": "complete_source_read"
         }
       ],
-      "opening": "Why raw text generation is getting cheap, which bottlenecks hold enterprise budgets, and how to separate durable technology from hype."
+      "opening": "This briefing explains where enterprise AI spending flows over the next five years, why larger models fail to fix structural bottlenecks, and how evidence-pinned systems turn research into reliable architecture decisions."
     },
     {
       "id": "deck:deck-07-research-frontier-startup-landscape-and-whitespace",

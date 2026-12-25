@@ -14,7 +14,7 @@ review_status: draft_awaiting_meaning_review
 - Where repeated automated pricing risks silent coordination without explicit collusion.
 - Practical rules for compute exchanges, ad markets, and agent-to-agent trade.
 
-<!-- Speaker Notes: Welcome to Topic 2: Strategic Agents, Markets, and Incentive Design. When multiple automated programs bid, trade, or send messages, each program reacts to the others. Every slide here uses concrete arithmetic, real SHA-256 pins, and explicit falsification tests. -->
+<!-- Speaker Notes: Welcome to Strategic Agents, Markets, and Incentive Design. When multiple automated programs bid, trade, or send messages, each program reacts to the others. Every slide here uses concrete arithmetic, real SHA-256 pins, and explicit falsification tests. -->
 
 ---
 

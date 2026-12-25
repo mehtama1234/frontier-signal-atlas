@@ -41,9 +41,9 @@ export function CoverageMatrixSheet({ data }: CoverageMatrixSheetProps) {
       <div className="guide-sheet-head">
         <div>
           <div className="eyebrow" style={{ color: "var(--teal)" }}>
-            Sheet 01 · Breadth × Depth Coverage Matrix (Click any topic to drill down)
+            Breadth × Depth Coverage Matrix · Click any topic to drill down
           </div>
-          <h2 style={{ margin: "4px 0 6px" }}>20 Frontier Topics × 5 RooflineOS Hardware Families</h2>
+          <h2 style={{ margin: "4px 0 6px" }}>Frontier Problems Mapped to RooflineOS Hardware Families</h2>
           <p className="muted" style={{ margin: 0, fontSize: "13px" }}>
             Every row maps topic breadth (subtopics + SHA-256 pinning) to execution depth (Interactive labs + RooflineOS hardware family + clickable subtopic drilldown).
           </p>
@@ -55,7 +55,7 @@ export function CoverageMatrixSheet({ data }: CoverageMatrixSheetProps) {
             data-testid="guide-family-all"
             onClick={() => setFamilyFilter("all")}
           >
-            All Families (20)
+            All Hardware Families
           </button>
           {(Object.keys(FAMILY_LABELS) as Exclude<HardwareFamily, "all">[]).map((fam) => (
             <button
@@ -142,7 +142,7 @@ export function CoverageMatrixSheet({ data }: CoverageMatrixSheetProps) {
           <div style={{ display: "flex", flexWrap: "wrap", justifyContent: "space-between", alignItems: "center", gap: "8px", marginBottom: "10px" }}>
             <div>
               <div className="eyebrow" style={{ color: "var(--teal)" }}>
-                Topic Depth Drilldown · {expandedTopic.subtopic_count} Subtopics · {expandedTopic.labsCount} Zero-GPU Labs
+                Topic Depth Drilldown · Mechanisms &amp; Zero-GPU Verification
               </div>
               <strong style={{ fontSize: "15px" }}>{expandedTopic.title}</strong>
             </div>

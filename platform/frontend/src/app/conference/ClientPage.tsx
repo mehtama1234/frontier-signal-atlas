@@ -188,10 +188,10 @@ export default function ConferenceClientPage({ data }: { data: ConferencePageDat
         kicker="Frontier Signal Atlas · Plain-Language Briefing Studio"
         title={
           <>
-            Keynote Slides, 20 Plain-Language Briefs &amp; <em>Visual Limit Diagrams</em>
+            Keynote Slides, Plain-Language Briefs &amp; <em>Visual Limit Diagrams</em>
           </>
         }
-        dek={`Turns ${data.constellationSummary.totalRepos} courses, ${data.constellationSummary.totalPackets} 5-step plain-language proofs (Why-Ladder), ${data.constellationSummary.totalLabs} interactive laptop labs, and ${data.landscapeSummary.totalTopics} topics (${data.landscapeSummary.totalSubtopics} subtopics) into clear slides.`}
+        dek="Turns foundational course mechanisms, laptop-reproducible verification tests, and physical hardware limits into clear stage presentations."
       />
 
       <div style={{ margin: "14px 0" }}>
@@ -220,7 +220,7 @@ export default function ConferenceClientPage({ data }: { data: ConferencePageDat
               className={`journey-step ${activeTab === "deck" ? "active" : ""}`}
               onClick={() => setActiveTab("deck")}
             >
-              1. Slide Deck Presenter ({slides.length} Slides)
+              Slide Deck Presenter
             </button>
             <button
               type="button"
@@ -230,7 +230,7 @@ export default function ConferenceClientPage({ data }: { data: ConferencePageDat
               className={`journey-step ${activeTab === "whitepapers" ? "active" : ""}`}
               onClick={() => setActiveTab("whitepapers")}
             >
-              2. 20-Topic Plain-Language Reports ({data.topics.length})
+              Plain-Language Topic Reports
             </button>
             <button
               type="button"
@@ -240,7 +240,7 @@ export default function ConferenceClientPage({ data }: { data: ConferencePageDat
               className={`journey-step ${activeTab === "visuals" ? "active" : ""}`}
               onClick={() => setActiveTab("visuals")}
             >
-              3. Visual Diagrams, Charts &amp; Source Fingerprints
+              Visual Diagrams, Charts &amp; Source Fingerprints
             </button>
           </div>
 
@@ -295,15 +295,12 @@ export default function ConferenceClientPage({ data }: { data: ConferencePageDat
                 onChange={(e) => handleDeckChange(e.target.value)}
                 style={{ minWidth: "280px", maxWidth: "460px" }}
               >
-                <option value="keynote">00 · Big-Picture Keynote (keynote briefing)</option>
-                {data.topics.map((topic, idx) => {
-                  const slideCount = Math.max(1, topic.subtopics.length) + 3;
-                  return (
-                    <option key={topic.id} value={topic.id}>
-                      {String(idx + 1).padStart(2, "0")} · {topic.title} ({slideCount} slides)
-                    </option>
-                  );
-                })}
+                <option value="keynote">Big-Picture Keynote</option>
+                {data.topics.map((topic) => (
+                  <option key={topic.id} value={topic.id}>
+                    {topic.title}
+                  </option>
+                ))}
               </select>
             </div>
 
@@ -558,7 +555,7 @@ export default function ConferenceClientPage({ data }: { data: ConferencePageDat
                 label={data.reviewStatus}
                 meaning="Draft waiting for human approval (claims_allowed: false)"
                 head={`Slide ${slideIndex + 1} · Limit Focus: ${formatLimitLabel(currentSlide.limit)}`}
-                line={`Grounded in ${data.constellationSummary.totalRepos} courses (${data.constellationSummary.totalPackets} briefs) and ${data.landscapeSummary.totalTopics} frontier topics.`}
+                line="Grounded in source-pinned course mechanisms, laptop-reproducible benchmarks, and primary papers."
               />
             </div>
 
@@ -583,7 +580,7 @@ export default function ConferenceClientPage({ data }: { data: ConferencePageDat
         </section>
       )}
 
-      {/* TAB 2: 20-TOPIC WHITEPAPER READER */}
+      {/* TAB 2: TOPIC WHITEPAPER READER */}
       {activeTab === "whitepapers" && (
         <div
           data-testid="conference-panel-whitepapers"
@@ -594,10 +591,10 @@ export default function ConferenceClientPage({ data }: { data: ConferencePageDat
             alignItems: "start",
           }}
         >
-          {/* Left Rail: Core AI Bottlenecks */}
-          <aside className="panel" aria-label="Core AI Bottlenecks selector">
+          {/* Left Rail: Frontier Topics */}
+          <aside className="panel" aria-label="Frontier Topics selector">
             <div className="eyebrow" style={{ color: "var(--teal)", marginBottom: "8px" }}>
-              Core AI Bottlenecks ({filteredTopics.length})
+              Frontier Topics
             </div>
             <input
               type="search"
@@ -626,10 +623,10 @@ export default function ConferenceClientPage({ data }: { data: ConferencePageDat
                     }}
                   >
                     <span style={{ fontWeight: 600, fontSize: "13px" }}>
-                      {index + 1}. {topic.title}
+                      {topic.title}
                     </span>
                     <span className="muted" style={{ fontSize: "11px" }}>
-                      {formatLimitLabel(topic.primaryLimit)} · {topic.subtopicCount} subtopics · {topic.maturity}
+                      {formatLimitLabel(topic.primaryLimit)} · {topic.maturity}
                     </span>
                   </button>
                 );
@@ -652,8 +649,7 @@ export default function ConferenceClientPage({ data }: { data: ConferencePageDat
               >
                 <div>
                   <div className="eyebrow" style={{ color: "var(--teal)" }}>
-                    {formatLimitLabel(activeTopic.primaryLimit)} · {activeTopic.maturity} ·{" "}
-                    {activeTopic.subtopicCount} subtopics
+                    {formatLimitLabel(activeTopic.primaryLimit)} · {activeTopic.maturity}
                   </div>
                   <h2 style={{ margin: "4px 0 6px" }}>{activeTopic.title}</h2>
                   <div style={{ display: "flex", flexWrap: "wrap", gap: "6px", alignItems: "center" }}>

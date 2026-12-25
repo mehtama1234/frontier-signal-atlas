@@ -14,7 +14,7 @@ review_status: draft_awaiting_meaning_review
 - How runnable code worlds give reasoning agents exact pass-fail feedback.
 - Real deployment economics across automotive, climate, and company software.
 
-<!-- Speaker Notes: Welcome to Topic 9 on production world models across driving, weather, and software tasks. Learned predictors are moving into real engineering stacks, yet each field hits a hard limit. All slides remain at claims_allowed: false until human review. -->
+<!-- Speaker Notes: Welcome to this session on production world models across driving, weather, and software tasks. Learned predictors are moving into real engineering stacks, yet each field hits a hard limit. All slides remain at claims_allowed: false until human review. -->
 
 ---
 

@@ -1283,11 +1283,11 @@ def render_standalone_whitepaper_html(edition: dict[str, Any]) -> str:
         pin_lis = "".join(f"<li><code>{p}</code></li>" for p in edition["evidencePins"])
         pins_html = (
             f'<section class="wp-section" id="evidence-pins">'
-            f"  <h2>SHA-256 Evidence Pin Ledger ({pin_count})</h2>"
+            f"  <h2>Verified Source Fingerprints</h2>"
             f'  <ul class="pin-list">{pin_lis}</ul>'
             f"</section>"
         )
-        toc_items.append('<li><a href="#evidence-pins">SHA-256 Evidence Pins</a></li>')
+        toc_items.append('<li><a href="#evidence-pins">Verified Source Fingerprints</a></li>')
 
     return f"""<!DOCTYPE html>
 <html lang="en">

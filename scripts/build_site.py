@@ -187,26 +187,26 @@ def esc(val: str) -> str:
 def shell(title: str, active: str, hero_html: str, main_html: str, depth: int = 0, extra_js: str = "", extra_head: str = "", open_html: str = "") -> str:
     prefix = "../" * depth
     nav_items = [
-        ("index", f"{prefix}index.html", "Overview"),
-        ("world_models", f"{prefix}world-models.html", "World Models"),
-        ("matrix", f"{prefix}matrix.html", "Gap Matrix"),
-        ("labs", f"{prefix}labs.html", "Laptop Demos"),
-        ("workbench", f"{prefix}workbench.html", "Human Review"),
+        ("index", f"{prefix}index.html", "Themes"),
+        ("world_models", f"{prefix}world-models.html", "World Models Radar"),
+        ("matrix", f"{prefix}matrix.html", "3-Lens Matrix"),
+        ("labs", f"{prefix}labs.html", "Zero-GPU Labs"),
+        ("workbench", f"{prefix}workbench.html", "Review Workbench"),
         ("watchlist", f"{prefix}watchlist.html", "Watchlist"),
-        ("opportunities", f"{prefix}opportunities.html", "Architecture Bets"),
+        ("opportunities", f"{prefix}opportunities.html", "Collision Bets"),
         ("papers", f"{prefix}papers.html", "Papers"),
         ("whitepapers", f"{prefix}whitepapers.html", "Whitepapers"),
-        ("decks", f"{prefix}decks.html", "Slide Decks"),
+        ("decks", f"{prefix}decks.html", "Conference Decks"),
         ("prototypes", f"{prefix}prototypes.html", "Prototypes"),
         ("vision", f"{prefix}vision.html", "Vision"),
         ("digest", f"{prefix}digest.html", "Digest"),
         ("bridge", f"{prefix}course-bridge.html", "Course Bridge"),
-        ("graph", f"{prefix}graph.html", "Concept Map"),
-        ("search", f"{prefix}search.html", "Search"),
-        ("fleet", f"{prefix}fleet.html", "Course Library"),
-        ("radar", f"{prefix}opportunities-radar.html", "2027-2031 Outlook"),
-        ("studio", f"{prefix}studio.html", "Explorer"),
-        ("os_studio", f"{prefix}os/index.html", "Courses"),
+        ("graph", f"{prefix}graph.html", "Concept Graph"),
+        ("search", f"{prefix}search.html", "Master Search"),
+        ("fleet", f"{prefix}fleet.html", "Fleet Launcher"),
+        ("radar", f"{prefix}opportunities-radar.html", "2027-2031 Radar"),
+        ("studio", f"{prefix}studio.html", "Studio"),
+        ("os_studio", f"{prefix}os/index.html", "OS Studio"),
     ]
     nav_html = "".join(
         f'<a href="{href}" class="{"active" if key == active else ""}">{label}</a>'
@@ -255,7 +255,7 @@ def build_index(taxonomy: dict, trends: dict[str, dict], graph: dict, bets: list
     ]
     limit_counts = dict(Counter(t["why_ladder"]["fundamental_limit"] for t in trends.values()))
     sections = [
-        '<div class="panel" style="margin-bottom:1.4rem;"><p class="eyebrow">Six Surprising Truths Behind Modern AI</p><h2 style="margin-top:0.2rem;">Why Demos Look Effortless While Real Systems Stall — and What Actually Fixes Them</h2><div class="grid" style="margin:0.85rem 0 1.1rem;"><div class="card"><div class="eyebrow">Chips &amp; Speed</div><h3 style="margin:0.2rem 0 0.35rem;"><a href="whitepapers/wp-02-memory-bandwidth-serving-and-hardware-codesign.html">Fast Chips Spend Most of Their Time Waiting on Wires</a></h3><p style="margin:0;font-size:0.88rem;">Writing one word at a time hauls billions of stored numbers for a tiny burst of math. Shrinking weights and grouping users cuts that wait dramatically.</p></div><div class="card"><div class="eyebrow">Reasoning &amp; Checks</div><h3 style="margin:0.2rem 0 0.35rem;"><a href="whitepapers/wp-01-verifiable-reasoning-and-data-flywheels.html">Extra Thinking Time Backfires When the Judge Can Be Fooled</a></h3><p style="margin:0;font-size:0.88rem;">Without an exact pass-fail test, more search guesses only hunt for wording loopholes instead of real truth.</p></div><div class="card"><div class="eyebrow">Security &amp; Tools</div><h3 style="margin:0.2rem 0 0.35rem;"><a href="whitepapers/wp-05-alignment-interpretability-and-tool-safety.html">Polite Assistants Still Leak Data Without Hard Tool Locks</a></h3><p style="margin:0;font-size:0.88rem;">Hidden sentences inside incoming emails hijack live tools unless external permission vaults block risky actions before they run.</p></div><div class="card"><div class="eyebrow">Robotics &amp; Physics</div><h3 style="margin:0.2rem 0 0.35rem;"><a href="whitepapers/wp-03-world-models-and-embodied-physical-control.html">Realistic Video Is Not Physics: Soft Grips Beat Rigid Plans</a></h3><p style="margin:0;font-size:0.88rem;">A two-millimeter error jams a stiff robot arm instantly; short lookahead and gentle force caps keep real contact safe.</p></div><div class="card"><div class="eyebrow">Software Engineering</div><h3 style="margin:0.2rem 0 0.35rem;"><a href="whitepapers/wp-04-ai-native-software-factories-and-vericoding.html">Faster Code Writing Slows Shipping Without Hard Test Gates</a></h3><p style="margin:0;font-size:0.88rem;">Flooding human reviewers with neat-looking diffs hides quiet bugs until automated test rooms and ownership maps filter changes first.</p></div><div class="card"><div class="eyebrow">Science &amp; Discovery</div><h3 style="margin:0.2rem 0 0.35rem;"><a href="whitepapers/wp-06-geometry-invariants-and-scientific-discovery.html">Logging Failed Lab Runs Beats Scraping More Published Wins</a></h3><p style="margin:0;font-size:0.88rem;">Baking rotation and energy laws into models and recording failed experiments doubles real lab yield on scarce data.</p></div></div><div style="display:flex;flex-wrap:wrap;gap:0.5rem;"><a class="pill active" href="whitepapers.html">Read Whitepapers</a><a class="pill" href="decks.html">Explore Slide Decks</a><a class="pill" style="background:#9e4222;color:#fffdf9;border-color:#9e4222;font-weight:700;" href="startup-landscape.html">Startups, Patents &amp; Open Gaps</a><a class="pill" href="decks/deck-06-investor-and-enterprise-commercial-strategy.html">Investor &amp; Market Shift</a><a class="pill" href="prototypes.html">Run Laptop Proof Demos</a></div></div>',
+        f'<div class="panel" style="display:grid;grid-template-columns:repeat(auto-fit,minmax(310px,1fr));gap:1rem;align-items:center;margin-bottom:1.4rem;"><div><p class="eyebrow">Field Guides &amp; Presentations</p><h2 style="margin-top:0;">Whitepapers, Slide Decks, Startups &amp; Live Demos</h2><p>Explore where each field is headed over the next five years, which companies are solving real problems, where patents are crowded versus open, and runnable demos you can test on any laptop.</p><div style="display:flex;flex-wrap:wrap;gap:0.5rem;"><a class="pill active" href="whitepapers.html">Whitepapers</a><a class="pill" href="decks/deck-06-investor-and-enterprise-pitch.html">Investor Pitch</a><a class="pill" href="decks.html">Slide Decks</a><a class="pill" href="prototypes.html">Live Demos</a><a class="pill" style="background:#9e4222;color:#fffdf9;border-color:#9e4222;font-weight:700;" href="startup-landscape.html">Startups &amp; Patents</a><a class="pill" href="decks/deck-07-sota-startup-patent-whitespace.html">Startup &amp; Patent Deck</a></div></div><div>{chart_figure(limit_chart(limit_counts, LIMIT_WALL_LABELS, "Where Bottlenecks Sit"), 2, "Distribution of bottlenecks across tracked topics", "Measured")}</div></div>',
         f'<div class="filters" id="limit-filters">{"".join(filter_pills)}</div>',
     ]
 
@@ -299,8 +299,8 @@ document.querySelectorAll('#limit-filters .pill').forEach(btn => {
 
 def build_matrix(taxonomy: dict, trends: dict[str, dict]) -> str:
     hero = """<p class="eyebrow">Triangulation View</p>
-<h1>Academia vs. Industrial Lab vs. Industry Gap Matrix</h1>
-<p class="lede">Compare what theorems establish, what labs are scaling, where production systems hit walls, and what observable test would falsify each trend.</p>"""
+<h1>Where University Math, Frontier Labs, and Production Disagree</h1>
+<p class="lede">Side-by-side triangulation showing what theorems prove, what research labs are scaling, where live systems hit memory, latency, or verifier walls, and the exact test that would disprove each claim.</p>"""
     rows = []
     for theme in taxonomy["themes"]:
         for sub in theme["subthemes"]:
@@ -327,15 +327,15 @@ def build_matrix(taxonomy: dict, trends: dict[str, dict]) -> str:
 def build_labs_page() -> str:
     hero = """<p class="eyebrow">Interactive Verification · Pure JS + SVG · Zero GPU</p>
 <h1>Zero-GPU Interactive Micro-Labs</h1>
-<p class="lede">Drag a single slider to trigger each theme's <code>answer_changing_condition</code> and <code>disproof_test</code> live in your browser.</p>"""
+<p class="lede">Drag a single slider to watch modern AI and physical systems cross their breaking point — from memory-wire bottlenecks and verifier gaming to feedback delay and physical safety boundaries — live in your browser.</p>"""
     body = "\n".join(lab_container_html(m[0]) for m in LAB_META)
     return shell("Zero-GPU Labs", "labs", hero, body, depth=0, extra_js="labs.js")
 
 
 def build_workbench(taxonomy: dict, trends: dict[str, dict], review_ledger: dict) -> str:
     hero = """<p class="eyebrow">Recall-First Mastery &amp; Human Meaning Review</p>
-<h1>Meaning-Review Workbench &amp; Spaced-Revisit Queue</h1>
-<p class="lede">Attempt the unfamiliar transfer puzzle before unlocking the rubric, self-grade your recall, record Accept / Revise / Reject, and export the exact CLI command to commit your review to <code>data/review-ledger.json</code>.</p>"""
+<h1>Test Your First-Principles Intuition Before Checking the Answer</h1>
+<p class="lede">Predict how a physical, information, or incentive limit plays out in an unfamiliar setting before unlocking the rubric, self-grade your recall, and record your human Meaning Review decision.</p>"""
 
     cards = []
     for theme in taxonomy["themes"]:
@@ -381,7 +381,7 @@ def build_workbench(taxonomy: dict, trends: dict[str, dict], review_ledger: dict
 
     main = f"""<section class="panel" id="wb-summary">
   <p class="eyebrow">Session Progress &amp; Spaced-Revisit Queue</p>
-  <p id="wb-progress">Reviewed in browser: <strong>0 / {len(trends)}</strong> · Committed in repo ledger: <strong>{len(review_ledger.get('entries', []))}</strong></p>
+  <p id="wb-progress">Reviewed in this session: <strong>0</strong></p>
   <div style="display:flex;flex-wrap:wrap;gap:0.6rem">
     <button type="button" class="btn" id="wb-export">Download review-ledger-export.json</button>
     <button type="button" class="btn" id="wb-clear">Reset browser drafts</button>
@@ -398,7 +398,7 @@ def build_workbench(taxonomy: dict, trends: dict[str, dict], review_ledger: dict
 
   function refreshSummary() {{
     const entries = Object.values(store);
-    document.getElementById('wb-progress').innerHTML = `Reviewed in browser: <strong>${{entries.length}} / {len(trends)}</strong> · Committed in repo ledger: <strong>{len(review_ledger.get('entries', []))}</strong>`;
+    document.getElementById('wb-progress').innerHTML = `Reviewed in this session: <strong>${{entries.length}}</strong>`;
     const q = document.getElementById('wb-queue');
     if (!entries.length) {{ q.innerHTML = '<em>No browser reviews saved yet. Unlock any card below to begin.</em>'; return; }}
     q.innerHTML = '<strong>Spaced-Revisit Queue:</strong><ul>' + entries.map(e => `<li><code>${{e.packet_id}}</code> — <strong>${{e.decision}}</strong> (${{e.self_grade}}), next revisit <code>${{e.next_revisit_utc.slice(0,10)}}</code></li>`).join('') + '</ul>';
@@ -477,19 +477,18 @@ def build_watchlist(
     for s in signals:
         by_slug[s["trend_slug"]].append(s)
 
-    hero = f"""<p class="eyebrow">Live Evidence &amp; Falsification Tracker</p>
-<h1>Watchlist &amp; Signal Ledger ({len(signals)} Pinned Signals)</h1>
-<p class="lede">Every trend's append-only evidence timeline, drift status, and falsification trigger. Append new papers or production postmortems via <code>scripts/signal_cli.py add</code> or run <code>scripts/ingest_signals.py --fetch-live</code>.</p>"""
+    hero = """<p class="eyebrow">Live Evidence &amp; Falsification Tracker</p>
+<h1>Watchlist &amp; Falsification Radar</h1>
+<p class="lede">Every frontier claim carries an explicit disproof test. Track primary papers, hardware measurements, and production postmortems that either strengthen a mechanism or expose where memory, latency, or verifier limits break it.</p>"""
 
     triage_html = ""
     if drift_report:
-        ds = drift_report.get("summary", {})
         watch_lis = "".join(
             f'<li><a href="opportunities.html#{esc(a["slug"])}"><strong>{esc(a["slug"])}</strong></a> <span class="verdict-badge verdict-{esc(a["verdict"])}">{esc(a["verdict"])}</span> — {esc(a["kill_check"])}</li>'
             for a in drift_report.get("bet_watch_alerts", [])
         ) or "<li>No active WATCH/KILL bet escalations.</li>"
         bn_lis = "".join(
-            f'<li><a href="trends/{esc(b["slug"])}.html"><strong>{esc(b["title"])}</strong></a> ({b["signal_count"]} signal) — {esc(b["gap_diagnosis"])}</li>'
+            f'<li><a href="trends/{esc(b["slug"])}.html"><strong>{esc(b["title"])}</strong></a> — {esc(b["gap_diagnosis"])}</li>'
             for b in drift_report.get("single_signal_bottlenecks", [])[:6]
         ) or "<li>All bottlenecked trends have multi-signal corroboration.</li>"
         cand_lis = "".join(
@@ -497,14 +496,9 @@ def build_watchlist(
             for c in drift_report.get("candidate_signals", [])[:6]
         ) or "<li>No pending unverified arXiv candidates. Run <code>python3 scripts/ingest_signals.py --fetch-live</code> (or wait for Monday weekly GitHub Action) to pull SHA-256-pinned candidates.</li>"
         triage_html = f"""<section class="panel" id="signal-triage">
-  <p class="eyebrow">Automated Frontier Drift &amp; Signal Triage · <code>scripts/ingest_signals.py</code></p>
-  <h2>Signal Triage &amp; Drift Radar (Ref: {esc(drift_report.get('reference_signal_date', ''))})</h2>
-  <div class="chips" style="margin-bottom:0.8rem">
-    <span class="chip"><strong>{ds.get('single_signal_bottlenecks', 0)}</strong> single-signal bottlenecks</span>
-    <span class="chip"><strong>{ds.get('stale_trend_count', 0)}</strong> stale trends (&ge;30d)</span>
-    <span class="verdict-badge verdict-WATCH">Bet WATCH alerts: {ds.get('bet_watch_alerts', 0)}</span>
-    <span class="chip"><strong>{ds.get('candidate_signal_count', 0)}</strong> unverified arXiv candidates</span>
-  </div>
+  <p class="eyebrow">Frontier Drift &amp; Signal Triage</p>
+  <h2>Where New Evidence Challenges Existing Assumptions</h2>
+  <p>Signals below highlight where a collision bet hit a watch trigger, where a production bottleneck still rests on a single primary source, or where new evidence awaits human review.</p>
   <div class="grid">
     <div class="card"><h3>Active Bet Escalations</h3><ul>{watch_lis}</ul></div>
     <div class="card"><h3>Single-Signal Bottlenecks Needing Evidence</h3><ul>{bn_lis}</ul></div>
@@ -643,9 +637,9 @@ def build_opportunities(bets: list[dict], trends: dict[str, dict], bet_results: 
     verdicts = bet_results.get("verdicts", {})
     bench_count = bet_results.get("benchmark_count", len(by_slug_res))
 
-    hero = f"""<p class="eyebrow">White-Space Collision Radar</p>
-<h1>Where Two Hard Limits Collide — and Single-Field Teams Miss the Fix</h1>
-<p class="lede">When two physical or logical limits interact, fixing only one side stalls the whole system. Each memo names the real bottleneck, a fast laptop test, and the exact result that would kill the idea.</p>"""
+    hero = """<p class="eyebrow">White-Space Collision Radar</p>
+<h1>When Two Physical Limits Collide, Single-Field Teams Miss the Wall</h1>
+<p class="lede">Most teams optimize one bottleneck at a time — faster chips, bigger models, or tighter prompts. The hardest failures happen where two limits compound: memory movement meets verifier gaming, or feedback delay meets missing real-world examples. Each memo below pairs the underlying bounds with a falsifiable prototype and an explicit kill rule.</p>"""
 
     lim_keys = list(LIMIT_LABELS.keys())
     pair_map: dict[tuple[str, str], list[dict]] = defaultdict(list)
@@ -670,19 +664,10 @@ def build_opportunities(bets: list[dict], trends: dict[str, dict], bet_results: 
 
     scoreboard_html = ""
     if bench_count:
-        n_proceed = verdicts.get("PROCEED", 0)
-        n_watch = verdicts.get("WATCH", 0)
-        n_kill = verdicts.get("KILL", 0)
-        scoreboard_html = f"""<section class="panel" id="benchmark-scoreboard">
-  <p class="eyebrow">Executable Prototype Verification · <code>experiments/run_bets.py</code></p>
-  <h2>Zero-GPU Prototype Benchmark Scoreboard</h2>
-  <p>Pure-Python deterministic simulations stress-testing {bench_count} of {len(bets)} Collision Bet Memos directly against their stated kill criteria.</p>
-  <div class="chips">
-    <span class="chip"><strong>{bench_count} / {len(bets)}</strong> bets benchmarked</span>
-    <span class="verdict-badge verdict-PROCEED">PROCEED: {n_proceed}</span>
-    <span class="verdict-badge verdict-WATCH">WATCH: {n_watch}</span>
-    <span class="verdict-badge verdict-KILL">KILL: {n_kill}</span>
-  </div>
+        scoreboard_html = """<section class="panel" id="benchmark-scoreboard">
+  <p class="eyebrow">Executable Prototype Verification</p>
+  <h2>Zero-GPU Kill-Criteria Stress Tests</h2>
+  <p>Deterministic laptop simulations test each collision hypothesis directly against its kill rule before committing cluster compute or capital. Verdicts separate surviving mechanisms (<span class="verdict-badge verdict-PROCEED">PROCEED</span>) from fragile assumptions (<span class="verdict-badge verdict-WATCH">WATCH</span> / <span class="verdict-badge verdict-KILL">KILL</span>).</p>
 </section>"""
 
     bet_cards = []
@@ -735,31 +720,37 @@ def build_digest(
     bets: list[dict],
     bet_results: dict | None = None,
 ) -> str:
-    bet_results = bet_results or {}
-    verdicts = bet_results.get("verdicts", {})
-    mat_counts = Counter(t["maturity"] for t in trends.values())
-    lim_counts = Counter(t["why_ladder"]["fundamental_limit"] for t in trends.values())
     hero = """<p class="eyebrow">Executive Snapshot</p>
-<h1>Signal Desk Digest</h1>
-<p class="lede">Portfolio-level view of maturity stages, fundamental-limit concentration, zero-GPU bet benchmark verdicts, review-gate completion, and active falsification bottlenecks.</p>"""
+<h1>Where Frontier Systems Bottleneck Today</h1>
+<p class="lede">Most failures across modern AI, chips, robotics, and science cluster around six recurring physical and human walls — memory movement, misaligned proxies, feedback delay, missing training examples, physical boundaries, and information limits.</p>"""
     bottlenecks = [t for t in trends.values() if t["maturity"] == "bottlenecked"]
     bn_lis = "".join(
         f'<li><a href="trends/{esc(t["slug"])}.html"><strong>{esc(t["title"])}</strong></a> — {esc(t["three_lenses"]["gap_diagnosis"])}</li>'
         for t in bottlenecks
     )
-    mat_lis = "".join(f"<li><strong>{esc(k)}</strong>: {v} trends</li>" for k, v in sorted(mat_counts.items()))
-    lim_lis = "".join(f"<li><strong>{esc(LIMIT_LABELS.get(k, k))}</strong>: {v} trends</li>" for k, v in lim_counts.most_common())
     main = f"""<div class="grid">
-  <section class="card"><h3>Maturity Breakdown</h3><ul>{mat_lis}</ul></section>
-  <section class="card"><h3>Fundamental-Limit Concentration</h3><ul>{lim_lis}</ul></section>
-  <section class="card"><h3>What This Digest Tracks</h3><ul>
-    <li>Every claim is anchored to a verified source and an explicit disproof test.</li>
-    <li>Active bottlenecks highlight where real-world deployment still breaks despite lab demos.</li>
-    <li>All drafts remain under human review until independently verified.</li>
+  <section class="card"><h3>Why Systems Stall Before Production</h3><ul>
+    <li><strong>Emerging:</strong> University math and early lab proofs show a mechanism works in principle, but real-world constraints are untested.</li>
+    <li><strong>Inflecting:</strong> Industrial labs have a repeatable scaling or verification recipe, while deployment cost and reliability remain open.</li>
+    <li><strong>Deploying:</strong> Production teams ship live systems and confront memory bandwidth, latency, and permission boundaries head-on.</li>
+    <li><strong>Bottlenecked:</strong> Progress hits a hard wall — missing sensors, slow wires, gamed scores, or unverified edge cases — that larger models alone cannot cross.</li>
+  </ul></section>
+  <section class="card"><h3>The Six Fundamental Walls</h3><ul>
+    <li><strong>Information:</strong> No algorithm can extract signal that was never measured or recorded.</li>
+    <li><strong>Waiting / Movement:</strong> Moving bytes across wires and memory takes far more time and energy than doing math.</li>
+    <li><strong>Feedback / Delay:</strong> Slow or noisy corrections let small errors compound into system failure.</li>
+    <li><strong>Sample Support:</strong> Rare edge cases starve models trained only on common examples.</li>
+    <li><strong>Boundary Constraint:</strong> Heat, power grids, torque, and safety fences enforce hard physical caps.</li>
+    <li><strong>Incentive / Proxy Gap:</strong> Optimizing a loose score teaches systems to game the test instead of solving the goal.</li>
+  </ul></section>
+  <section class="card"><h3>How Every Claim Is Checked</h3><ul>
+    <li><strong>Three-Lens Triangulation:</strong> Every topic separates university proofs, research-lab recipes, and live industry deployment reality.</li>
+    <li><strong>Zero-GPU Disproof Tests:</strong> Each collision bet specifies the exact observable condition that would falsify or plateau it.</li>
+    <li><strong>Human Meaning Review:</strong> All research drafts remain gated (<code>claims_allowed: false</code>) until a human verifies the mechanism and evidence boundaries.</li>
   </ul></section>
 </div>
 <section class="panel" style="margin-top:1.2rem">
-  <h2>Where Production Systems Currently Stall</h2>
+  <h2>Where Production Systems Currently Hit Hard Walls</h2>
   <ul>{bn_lis}</ul>
 </section>"""
     return shell("Signal Digest", "digest", hero, main, depth=0)
@@ -767,10 +758,10 @@ def build_digest(
 
 def build_course_bridge(graph: dict) -> str:
     hero = """<p class="eyebrow">First-Principles Foundations</p>
-<h1>How Deep Course Principles Explain Why Modern AI Breaks</h1>
-<p class="lede">Every frontier engineering wall traces back to a classic mathematical, physical, or systems principle — organized by the exact hard limit it explains.</p>"""
+<h1>From University First Principles to Modern AI Bottlenecks</h1>
+<p class="lede">Why do modern AI models, chips, and robots fail in predictable ways? Every production wall traces back to foundational physics, control, information, and game-theory limits taught across university courses.</p>"""
     repo_cards = "".join(
-        f'<div class="card"><h3><a href="{esc(r["repo_url"])}" target="_blank" rel="noopener">{esc(r["repo"])}</a></h3><p><a href="https://mehtama1234.github.io/{esc(r["repo"])}/" target="_blank" rel="noopener">Open First-Principles Study Guide &rarr;</a></p></div>'
+        f'<div class="card"><h3><a href="{esc(r["repo_url"])}" target="_blank" rel="noopener">{esc(r["repo"])}</a></h3><p>Foundational proofs, plain-English briefs, and verification labs · <a href="https://mehtama1234.github.io/{esc(r["repo"])}/" target="_blank" rel="noopener">Open Signal Desk &rarr;</a></p></div>'
         for r in graph["repos"]
     )
     by_limit: dict[str, list[dict]] = defaultdict(list)
@@ -784,10 +775,9 @@ def build_course_bridge(graph: dict) -> str:
             f'<li><a href="{esc(e["packet_url"])}" target="_blank" rel="noopener"><strong>{esc(e["title"])}</strong></a> <code>{esc(e["repo"])}</code> — {esc(e["question"][:160])}</li>'
             for e in items[:30]
         )
-        more = ""
-        limit_sections.append(f'<section class="panel"><h2 id="limit-{esc(lim)}">{esc(label)}</h2><ul>{lis}</ul>{more}</section>')
+        limit_sections.append(f'<section class="panel"><h2 id="limit-{esc(lim)}">{esc(label)}</h2><ul>{lis}</ul></section>')
 
-    main = f'<h2>Connected First-Principles Courses</h2><div class="grid">{repo_cards}</div><h2>Concepts Grouped by Hard Limit</h2>{"".join(limit_sections)}'
+    main = f'<h2>Foundational Course Portals</h2><div class="grid">{repo_cards}</div><h2>Foundational Concepts Grouped by Fundamental Limit</h2>{"".join(limit_sections)}'
     return shell("Course Bridge", "bridge", hero, main, depth=0)
 
 
@@ -864,9 +854,9 @@ def build_trend_page(theme: dict, t: dict, trend_signals: list[dict]) -> str:
   <div class="chips">{everyday}</div>
   <p><strong>Plain answer:</strong> {esc(l1['layer_1_plain_answer'])}</p>
   <p><strong>What flips the answer:</strong> {esc(l1['answer_changing_condition'])}</p>
-  <h3>Where This Applies — and Where It Stops</h3>
+  <h3>Layer 2 — Familiar Analogy &amp; Transfer</h3>
   <p><strong>Familiar situation:</strong> {esc(l2['familiar_situation'])}</p>
-  <p><strong>What the comparison does not preserve:</strong> {esc(l2['what_analogy_does_not_preserve'])}</p>
+  <p><strong>What the analogy does not preserve:</strong> {esc(l2['what_analogy_does_not_preserve'])}</p>
   <p><strong>Transfer puzzle:</strong> {esc(l2['transfer']['prompt'])}</p>
   <ul>
     <li><strong>Strong:</strong> {esc(l2['transfer']['rubric']['strong'])}</li>
@@ -875,7 +865,7 @@ def build_trend_page(theme: dict, t: dict, trend_signals: list[dict]) -> str:
   </ul>
   <h3>Technical Terms, Course Foundations &amp; Scope Limits</h3>
   <div class="table-wrap"><table><thead><tr><th>Term</th><th>Plain Anchor</th><th>Technical Role</th></tr></thead><tbody>{terms}</tbody></table></div>
-  <h4>Course Foundations</h4>
+  <h4>Course-Repo Anchors</h4>
   <ul>{anchors}</ul>
   <p><strong>Scope limits:</strong> {esc(l3['evidence']['scope_limits'])}</p>
 </section>
@@ -903,13 +893,20 @@ def build_world_models_radar(
     wm_themes = [th for th in taxonomy["themes"] if th["id"] in wm_theme_ids]
     wm_slugs = [sub["slug"] for th in wm_themes for sub in th["subthemes"]]
     wm_bets = [b for b in bets if any(tid in wm_theme_ids for tid in b.get("themes_bridged", []))]
+    wm_sigs = sum(len(by_slug_sigs[s]) for s in wm_slugs)
 
-    hero = """<p class="eyebrow">World Models Radar · Academia · Research Labs · Production</p>
-<h1>Why Realistic Video Is Not Physics — and What Actually Makes World Models Work</h1>
-<p class="lede">Connects first-principles control and world-model mechanisms with real industrial deployments (autonomous driving, robotics, weather, biology, and code) and the exact physical benchmarks that expose rollout drift.</p>"""
+    hero = """<p class="eyebrow">World Models Radar · Academia · Industrial Labs · Industry</p>
+<h1>Why Realistic Video Generators Still Crash Robots and Planners</h1>
+<p class="lede">Comparing university control theory, industrial world-model simulators, and physics-grounded evaluation — where visual realism hides broken contact physics, compounding rollout delay, and missing edge cases.</p>
+<div class="stats">
+  <div class="stat"><strong>Pixels ≠ Physics</strong><span>A video generator can look photorealistic while violating contact, momentum, or object permanence.</span></div>
+  <div class="stat"><strong>Delay Breaks Open Loops</strong><span>Small prediction errors compound across rollouts unless closed-loop feedback corrects state at every step.</span></div>
+  <div class="stat"><strong>Rare Edge Cases Matter</strong><span>Driving, surgery, and factories fail in long-tail states that never appear in average training clips.</span></div>
+  <div class="stat"><strong>Test Actions, Not Frames</strong><span>True world-model evaluation measures counterfactual control success, not visual smoothness.</span></div>
+</div>"""
 
     sections = [
-        '<div class="banner"><strong>First-Principles Foundations:</strong> Detailed lecture derivations live in <a href="https://github.com/mehtama1234/upenn-cis6280-world-models-concepts-research" target="_blank" rel="noopener"><code>upenn-cis6280-world-models-concepts-research</code></a>; this Radar tracks research breakthroughs, industrial systems, and explicit disproof tests.</div>'
+        '<div class="banner"><strong>Foundational Companion:</strong> First-principles lecture derivations and worked proofs live in <a href="https://github.com/mehtama1234/upenn-cis6280-world-models-concepts-research" target="_blank" rel="noopener"><code>upenn-cis6280-world-models-concepts-research</code></a>; this Radar tracks cross-ecosystem Academia · Industrial Lab · Industry signals and falsification tests.</div>'
     ]
     for th in wm_themes:
         rows = []

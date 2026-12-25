@@ -22,62 +22,6 @@ LIMIT_LABELS = {
 }
 
 
-REPO_DISPLAY_NAMES = {
-    "mit-65940-efficient-ai-concepts-research": "MIT 6.5940 — Efficient AI",
-    "berkeley-ee290-scalable-ai-concepts-research": "UC Berkeley EE290 — Scalable AI",
-    "rl-first-principles": "Reinforcement Learning from First Principles",
-    "upenn-cis6280-world-models-concepts-research": "UPenn CIS 6280 — World Models",
-    "ai-for-systems-unified-concepts-research": "AI for Systems — Unified Foundations",
-    "llm-architecture-and-reasoning-concepts-research": "LLM Architecture & Reasoning",
-    "agentic-engineering-and-harness-verification-concepts-research": "Agentic Engineering & Harness Verification",
-    "ai-for-biology-virtual-cells-and-drug-discovery-concepts-research": "AI for Biology & Virtual Cells",
-    "oxford-aics-ai-cognition-society-concepts-research": "Oxford AICS — AI, Cognition & Society",
-}
-
-
-def _humanize_repo_title(slug: str) -> str:
-    if slug in REPO_DISPLAY_NAMES:
-        return REPO_DISPLAY_NAMES[slug]
-    title = slug.removesuffix("-concepts-research").replace("-", " ").title()
-    for abbr, repl in (
-        ("Ai", "AI"), ("Llm", "LLM"), ("Mit", "MIT"), ("Mcp", "MCP"),
-        ("Rlvr", "RLVR"), ("Cmu", "CMU"), ("Upenn", "UPenn"), ("Lmu", "LMU"),
-        ("Aics", "AICS"), ("Rl", "RL"), ("Gpu", "GPU"), ("Jax", "JAX"),
-        ("Ee290", "EE290"), ("Cs", "CS"), ("65940", "6.5940"), ("64210", "6.4210"),
-        ("65840", "6.5840"), ("68210", "6.8210"), ("6s184", "6.S184"),
-    ):
-        title = f" {title} ".replace(f" {abbr} ", f" {repl} ").strip()
-    return title
-
-
-def _clean_public_text(val: str) -> str:
-    s = str(val)
-    for old, new in (
-        ("Zero-GPU", "Laptop simulation"),
-        ("zero-GPU", "laptop simulation"),
-        ("zero-gpu", "laptop simulation"),
-        ("Kill criteria", "When this breaks"),
-        ("kill criteria", "when this breaks"),
-        ("Signal Ledger", "Source Checks"),
-        ("review ledger", "verified source checks"),
-        ("Review Ledger", "Verified Source Checks"),
-        ("Dual-Ledger", "Dual-State"),
-        ("dual-ledger", "dual-state"),
-        ("Dual Ledgers", "Dual State Logs"),
-        ("Task Ledger", "Task Log"),
-        ("Progress Ledger", "Progress Log"),
-        ("Ledger", "Measured Evidence"),
-        ("ledger", "source checks"),
-        ("rl-first-principles", "Reinforcement Learning from First Principles"),
-        ("stanford-cs329a-self-improving-ai-agents-concepts-research", "Stanford CS329A — Self-Improving AI Agents"),
-        ("berkeley-ee290-scalable-ai-concepts-research", "UC Berkeley EE290 — Scalable AI"),
-        ("upenn-cis6280-world-models-concepts-research", "UPenn CIS 6280 — World Models"),
-        ("mit-65940-efficient-ai-concepts-research", "MIT 6.5940 — Efficient AI"),
-    ):
-        s = s.replace(old, new)
-    return s
-
-
 def _esc(text: str) -> str:
     return html.escape(str(text), quote=True)
 
@@ -103,23 +47,22 @@ def build_search_page(
             slug = sub["slug"]
             t = trends[slug]
             lim = t["why_ladder"]["fundamental_limit"]
-            repo_label = _humanize_repo_title(t["source_repo"])
             records.append(
                 {
                     "kind": "trend",
                     "title": t["title"],
                     "subtitle": f"{theme['title']} · {t['maturity']}",
                     "limit": lim,
-                    "repo": repo_label,
+                    "repo": t["source_repo"],
                     "verdict": "",
-                    "snippet": _clean_public_text(t["three_lenses"]["gap_diagnosis"]),
+                    "snippet": t["three_lenses"]["gap_diagnosis"],
                     "url": f"trends/{slug}.html",
                     "external": False,
                     "hay": " ".join(
                         [
                             t["title"],
                             theme["title"],
-                            repo_label,
+                            t["source_repo"],
                             t["maturity"],
                             t["mml"]["layer_1"]["question_and_purpose"],
                             t["three_lenses"]["gap_diagnosis"],
@@ -133,7 +76,6 @@ def build_search_page(
         res = by_slug_res.get(b["slug"], {})
         verdict = res.get("verdict", "")
         lim0, lim1 = b["colliding_limits"]
-        repo_labels = ", ".join(sorted({_humanize_repo_title(m["repo"]) for m in b["course_theorems_bounding_it"]}))
         records.append(
             {
                 "kind": "bet",
@@ -141,9 +83,9 @@ def build_search_page(
                 "subtitle": f"Collision Bet · {LIMIT_LABELS.get(lim0, lim0)} × {LIMIT_LABELS.get(lim1, lim1)}",
                 "limit": lim0,
                 "limit2": lim1,
-                "repo": repo_labels,
+                "repo": ", ".join(sorted({m["repo"] for m in b["course_theorems_bounding_it"]})),
                 "verdict": verdict,
-                "snippet": _clean_public_text(res.get("summary") or b["hypothesis"]),
+                "snippet": res.get("summary") or b["hypothesis"],
                 "url": f"opportunities.html#{b['slug']}",
                 "external": False,
                 "hay": " ".join(
@@ -172,7 +114,7 @@ def build_search_page(
                 "limit": lim,
                 "repo": s["institution_type"],
                 "verdict": "",
-                "snippet": _clean_public_text(s["summary"]),
+                "snippet": s["summary"],
                 "url": f"trends/{slug}.html",
                 "external": False,
                 "hay": " ".join([s["date"], s["direction"], s["institution_type"], s["summary"], slug, t.get("title", "")]).lower(),
@@ -180,26 +122,24 @@ def build_search_page(
         )
 
     for e in graph.get("entries", []):
-        repo_label = _humanize_repo_title(e["repo"])
         records.append(
             {
                 "kind": "packet",
                 "title": e["title"],
-                "subtitle": f"Course Lesson · {repo_label}",
+                "subtitle": f"Course Packet · {e['repo']}",
                 "limit": e["fundamental_limit"],
-                "repo": repo_label,
+                "repo": e["repo"],
                 "verdict": "",
-                "snippet": _clean_public_text(e["question"]),
+                "snippet": e["question"],
                 "url": e["packet_url"],
                 "external": True,
-                "hay": " ".join([e["title"], repo_label, e["fundamental_limit"], e["question"]]).lower(),
+                "hay": " ".join([e["title"], e["repo"], e["fundamental_limit"], e["question"]]).lower(),
             }
         )
 
-    hero = f"""<p class="eyebrow">Cross-Atlas Instant Search</p>
-<h1>Instant Search</h1>
-<p class="lede">Search across frontier analyses, engineering bets, measured evidence, and university course lessons. Press <code>/</code> or <code>⌘K</code> anytime to focus.</p>
-<p class="hs-note">{harvest_note_html(graph)}</p>"""
+    hero = """<p class="eyebrow">Cross-Atlas Search Engine</p>
+<h1>Search Every Bottleneck, Proof, and Failure Test</h1>
+<p class="lede">Look up any mechanism — from memory-wire bottlenecks and verifier gaming to feedback delay, missing training examples, and physical safety boundaries — across frontier briefs, collision bets, live evidence, and foundational course proofs. Press <code>/</code> or <code>⌘K</code> anytime to focus.</p>"""
 
     limit_pills = ['<button class="pill active" data-slim="all">All limits</button>'] + [
         f'<button class="pill" data-slim="{k}">{_esc(v)}</button>' for k, v in LIMIT_LABELS.items()
@@ -207,16 +147,16 @@ def build_search_page(
 
     main = f"""<section class="panel" id="search-controls">
   <div style="display:flex;flex-wrap:wrap;gap:0.6rem;align-items:center;margin-bottom:0.85rem">
-    <input id="atlasSearchInput" type="search" placeholder="Search theorems, trends, bets, signals, or courses (e.g. roofline, Koopman, RLVR, Raft, Goodhart)..."
-      style="flex:1 1 320px;padding:0.65rem 0.9rem;border:1px solid var(--border);border-radius:6px;font-size:0.95rem;background:#fbf8f2;color:var(--ink)" />
-    <span id="atlasSearchCount" class="chip" style="font-size:0.82rem;padding:0.35rem 0.7rem">Showing top matches</span>
+    <input id="atlasSearchInput" type="search" placeholder="Search theorems, trends, bets, signals, or repos (e.g. roofline, Koopman, RLVR, Raft, Goodhart)..."
+      style="flex:1 1 320px;padding:0.65rem 0.9rem;border:1px solid var(--border);border-radius:6px;font-size:0.95rem;background:#fff;color:var(--ink)" />
+    <span id="atlasSearchCount" class="chip" style="font-size:0.82rem;padding:0.35rem 0.7rem">All matching entries</span>
   </div>
   <div class="filters" id="kind-filters" style="margin-bottom:0.6rem">
     <button class="pill active" data-kind="all">All</button>
-    <button class="pill" data-kind="trend">Trends</button>
+    <button class="pill" data-kind="trend">Frontier Briefs</button>
     <button class="pill" data-kind="bet">Collision Bets</button>
-    <button class="pill" data-kind="signal">Measured Evidence</button>
-    <button class="pill" data-kind="packet">Course Lessons</button>
+    <button class="pill" data-kind="signal">Evidence Signals</button>
+    <button class="pill" data-kind="packet">Course Proofs</button>
   </div>
   <div class="filters" id="slim-filters" style="margin-bottom:0">{"".join(limit_pills)}</div>
 </section>
@@ -246,9 +186,9 @@ const LIMIT_NAMES = {_safe_json(LIMIT_LABELS)};
       }}
       return true;
     }});
-    countEl.textContent = q || activeKind !== 'all' || activeLim !== 'all'
-      ? (matched.length + ' matching items')
-      : 'Showing top matches';
+    countEl.textContent = (q || activeKind !== 'all' || activeLim !== 'all')
+      ? (matched.length + (matched.length === 1 ? ' match' : ' matches'))
+      : 'All matching entries';
     const shown = matched.slice(0, 60);
     if (!shown.length) {{
       grid.innerHTML = '<div class="panel"><p>No matching items. Try a broader term or reset filters.</p></div>';
@@ -351,29 +291,22 @@ def build_graph_page(
                     "gap": t["three_lenses"]["gap_diagnosis"],
                 }
             )
-            anchors = [
-                {**a, "repo_label": _humanize_repo_title(a["repo"])}
-                for a in t["mml"]["layer_3"].get("course_anchors", [])
-            ]
+            anchors = t["mml"]["layer_3"].get("course_anchors", [])
             anchor_repos = {a["repo"] for a in anchors}
             related_pkts = [
-                {**p, "repo": _humanize_repo_title(p["repo"])}
-                for p in packets_by_limit.get(lim, []) if p["repo"] in anchor_repos
+                p for p in packets_by_limit.get(lim, []) if p["repo"] in anchor_repos
             ][:6]
             if not related_pkts:
-                related_pkts = [
-                    {**p, "repo": _humanize_repo_title(p["repo"])}
-                    for p in packets_by_limit.get(lim, [])[:4]
-                ]
+                related_pkts = packets_by_limit.get(lim, [])[:4]
             trend_paths[slug] = {
                 "slug": slug,
                 "title": t["title"],
                 "theme": theme["title"],
                 "limit": lim,
                 "maturity": t["maturity"],
-                "question": _clean_public_text(t["mml"]["layer_1"]["question_and_purpose"]),
-                "gap": _clean_public_text(t["three_lenses"]["gap_diagnosis"]),
-                "disproof": _clean_public_text(t["why_ladder"]["disproof_test"]),
+                "question": t["mml"]["layer_1"]["question_and_purpose"],
+                "gap": t["three_lenses"]["gap_diagnosis"],
+                "disproof": t["why_ladder"]["disproof_test"],
                 "anchors": anchors,
                 "packets": related_pkts,
                 "bets": bets_by_trend.get(slug, []),
@@ -382,12 +315,12 @@ def build_graph_page(
     # Build interactive 3-tier SVG (Course Repos -> 6 Fundamental Limits -> Collision Bets)
     svg_h = 460
     svg_parts = [
-        f'<svg id="conceptFlowSvg" viewBox="0 0 980 {svg_h}" role="img" aria-label="Cross-course first-principles concept flow graph" style="width:100%;height:auto;display:block;background:#fbf8f3;border:1px solid var(--border);border-radius:8px">'
+        f'<svg id="conceptFlowSvg" viewBox="0 0 980 {svg_h}" role="img" aria-label="Cross-repo first-principles concept flow graph" style="width:100%;height:auto;display:block;background:#fbf8f3;border:1px solid var(--border);border-radius:8px">'
     ]
     # Column headers
-    svg_parts.append('<text x="115" y="26" text-anchor="middle" font-size="12" font-weight="700" fill="#6b5b4b" font-family="-apple-system,sans-serif">UNIVERSITY COURSES</text>')
-    svg_parts.append('<text x="490" y="26" text-anchor="middle" font-size="12" font-weight="700" fill="#1f5f5b" font-family="-apple-system,sans-serif">6 FUNDAMENTAL LIMITS (CLICK TO INSPECT)</text>')
-    svg_parts.append('<text x="860" y="26" text-anchor="middle" font-size="12" font-weight="700" fill="#b54524" font-family="-apple-system,sans-serif">TRENDS &amp; COLLISION BETS</text>')
+    svg_parts.append('<text x="115" y="26" text-anchor="middle" font-size="12" font-weight="700" fill="#6b5b4b" font-family="-apple-system,sans-serif">UNIVERSITY FOUNDATIONS</text>')
+    svg_parts.append('<text x="490" y="26" text-anchor="middle" font-size="12" font-weight="700" fill="#1f5f5b" font-family="-apple-system,sans-serif">SIX FUNDAMENTAL LIMITS (CLICK TO INSPECT)</text>')
+    svg_parts.append('<text x="860" y="26" text-anchor="middle" font-size="12" font-weight="700" fill="#b54524" font-family="-apple-system,sans-serif">FRONTIER GAPS &amp; BETS</text>')
 
     for idx, lim in enumerate(lim_keys):
         y = 58 + idx * 66
@@ -398,12 +331,12 @@ def build_graph_page(
         svg_parts.append(
             f'<path class="g-edge" data-lim="{lim}" d="M 615 {y+22} C 680 {y+22}, 690 {y+22}, 750 {y+22}" fill="none" stroke="#c8bfb2" stroke-width="2.2"/>'
         )
-        # Left box (Repos + packets)
+        # Left box (Course Foundations)
         svg_parts.append(
             f'<g class="g-node" data-lim="{lim}" style="cursor:pointer">'
-            f'<rect x="20" y="{y}" width="200" height="44" rx="6" fill="#fbf8f2" stroke="#d8cfc2" stroke-width="1.5"/>'
-            f'<text x="120" y="{y+19}" text-anchor="middle" font-size="11.5" font-weight="600" fill="#2c241e" font-family="-apple-system,sans-serif">University Foundations</text>'
-            f'<text x="120" y="{y+35}" text-anchor="middle" font-size="10.5" fill="#6b5b4b" font-family="-apple-system,sans-serif">First-principles proofs</text>'
+            f'<rect x="20" y="{y}" width="200" height="44" rx="6" fill="#fff" stroke="#d8cfc2" stroke-width="1.5"/>'
+            f'<text x="120" y="{y+19}" text-anchor="middle" font-size="11.5" font-weight="600" fill="#2c241e" font-family="-apple-system,sans-serif">Course Foundations</text>'
+            f'<text x="120" y="{y+35}" text-anchor="middle" font-size="10.5" fill="#6b5b4b" font-family="-apple-system,sans-serif">Proofs &amp; plain-English briefs</text>'
             f'</g>'
         )
         # Center box (Fundamental Limit hub)
@@ -416,9 +349,9 @@ def build_graph_page(
         # Right box (Trends + Collision Bets)
         svg_parts.append(
             f'<g class="g-node" data-lim="{lim}" style="cursor:pointer">'
-            f'<rect x="750" y="{y}" width="210" height="44" rx="6" fill="#fbf8f2" stroke="#d8cfc2" stroke-width="1.5"/>'
-            f'<text x="855" y="{y+19}" text-anchor="middle" font-size="11.5" font-weight="600" fill="#2c241e" font-family="-apple-system,sans-serif">Frontier Research</text>'
-            f'<text x="855" y="{y+35}" text-anchor="middle" font-size="10.5" fill="#b54524" font-family="-apple-system,sans-serif">Engineering Bets</text>'
+            f'<rect x="750" y="{y}" width="210" height="44" rx="6" fill="#fff" stroke="#d8cfc2" stroke-width="1.5"/>'
+            f'<text x="855" y="{y+19}" text-anchor="middle" font-size="11.5" font-weight="600" fill="#2c241e" font-family="-apple-system,sans-serif">Frontier Reality &amp; Bets</text>'
+            f'<text x="855" y="{y+35}" text-anchor="middle" font-size="10.5" fill="#b54524" font-family="-apple-system,sans-serif">3-lens gaps &amp; kill tests</text>'
             f'</g>'
         )
     svg_parts.append("</svg>")
@@ -426,8 +359,8 @@ def build_graph_page(
     limit_data = {
         lim: {
             "label": LIMIT_LABELS[lim],
-            "repos": sorted({_humanize_repo_title(r) for r in repos_by_limit[lim]}),
-            "packets": [{**p, "repo": _humanize_repo_title(p["repo"])} for p in packets_by_limit[lim][:12]],
+            "repos": sorted(repos_by_limit[lim]),
+            "packets": packets_by_limit[lim][:12],
             "total_packets": len(packets_by_limit[lim]),
             "trends": trends_by_limit[lim],
             "bets": bets_by_limit[lim],
@@ -440,14 +373,13 @@ def build_graph_page(
         for slug, t in sorted(trends.items(), key=lambda kv: kv[1]["title"])
     )
 
-    hero = f"""<p class="eyebrow">Cross-Course Knowledge Graph</p>
-<h1>How Course Foundations Flow Into Frontier Trends and Bets</h1>
-<p class="lede">Trace how foundational lessons from leading university courses flow through six hard limits into real-world trends and engineering bets.</p>
-<p class="hs-note">{harvest_note_html(graph)}</p>"""
+    hero = """<p class="eyebrow">First-Principles Concept Map</p>
+<h1>How Six Physical &amp; Human Limits Connect Theory to Production</h1>
+<p class="lede">Every modern AI failure — slow token generation, gamed benchmarks, unstable robot control, or missing edge cases — traces back to one of six enduring limits. Click any limit below to follow the chain from university proofs to live deployment gaps.</p>"""
 
     main = f"""<section class="panel">
   <p class="eyebrow">Interactive 3-Tier Flow Map</p>
-  <h2>Click Any Fundamental Limit to Highlight Connected Courses, Trends &amp; Bets</h2>
+  <h2>Click Any Fundamental Limit to Follow the Chain From Theory to Production</h2>
   {"".join(svg_parts)}
   <div id="limitInspector" style="margin-top:1.1rem"></div>
 </section>
@@ -457,7 +389,7 @@ def build_graph_page(
   <h2>Minimal Reading Order From Course Foundations to Any Frontier Trend</h2>
   <div style="display:flex;flex-wrap:wrap;gap:0.7rem;align-items:center;margin-bottom:1rem">
     <label for="pathTrendSelect" style="font-family:-apple-system,sans-serif;font-size:0.88rem;font-weight:600">Target Frontier Trend:</label>
-    <select id="pathTrendSelect" style="flex:1 1 320px;padding:0.55rem 0.8rem;border:1px solid var(--border);border-radius:6px;background:#fbf8f2;color:var(--ink);font-size:0.92rem">
+    <select id="pathTrendSelect" style="flex:1 1 320px;padding:0.55rem 0.8rem;border:1px solid var(--border);border-radius:6px;background:#fff;color:var(--ink);font-size:0.92rem">
       {trend_options}
     </select>
   </div>
@@ -486,7 +418,7 @@ const TREND_PATHS = {_safe_json(trend_paths)};
     }});
     document.querySelectorAll('#conceptFlowSvg .g-hub text').forEach(el => {{
       const active = el.parentElement.dataset.lim === lim;
-      el.setAttribute('fill', active ? '#fbf8f2' : '#1f5f5b');
+      el.setAttribute('fill', active ? '#ffffff' : '#1f5f5b');
     }});
 
     const repoChips = d.repos.map(r => '<span class="chip">' + escHtml(r) + '</span>').join('');
@@ -501,11 +433,11 @@ const TREND_PATHS = {_safe_json(trend_paths)};
     ).join('');
 
     document.getElementById('limitInspector').innerHTML =
-      `<div class="banner"><strong>Active Limit: ${{escHtml(d.label)}}</strong> — University foundations, frontier research, and engineering bets constrained by this limit</div>` +
+      `<div class="banner"><strong>Active Limit: ${{escHtml(d.label)}}</strong> — Foundational course proofs, frontier 3-lens briefs, and falsifiable collision bets bound by this wall.</div>` +
       `<div class="grid">` +
-        `<div class="card"><h3>Course Foundations That Explain This Limit</h3><div class="chips" style="margin-bottom:0.6rem">${{repoChips}}</div><ul>${{pktLis}}</ul></div>` +
-        `<div class="card"><h3>Frontier Trends Hit by This Limit</h3><ul>${{trendLis}}</ul></div>` +
-        `<div class="card"><h3>Engineering Bets Testing This Limit</h3><ul>${{betLis}}</ul></div>` +
+        `<div class="card"><h3>Upstream Course Foundations</h3><div class="chips" style="margin-bottom:0.6rem">${{repoChips}}</div><ul>${{pktLis}}</ul></div>` +
+        `<div class="card"><h3>Frontier 3-Lens Briefs</h3><ul>${{trendLis}}</ul></div>` +
+        `<div class="card"><h3>Downstream Collision Bets</h3><ul>${{betLis}}</ul></div>` +
       `</div>`;
   }}
 
@@ -513,7 +445,7 @@ const TREND_PATHS = {_safe_json(trend_paths)};
     const p = TREND_PATHS[slug];
     if (!p) return;
     const anchorLis = p.anchors.map(a =>
-      `<li><a href="https://github.com/mehtama1234/${{escHtml(a.repo)}}/blob/HEAD/${{escHtml(a.path)}}" target="_blank" rel="noopener">${{escHtml(a.repo_label || a.repo)}} · <code>${{escHtml(a.path)}}</code></a> — ${{escHtml(a.why)}}</li>`
+      `<li><a href="https://github.com/mehtama1234/${{escHtml(a.repo)}}/blob/HEAD/${{escHtml(a.path)}}" target="_blank" rel="noopener"><code>${{escHtml(a.repo)}}/${{escHtml(a.path)}}</code></a> — ${{escHtml(a.why)}}</li>`
     ).join('');
     const pktLis = p.packets.map(k =>
       `<li><a href="${{escHtml(k.url)}}" target="_blank" rel="noopener"><strong>${{escHtml(k.title)}}</strong></a> <code>${{escHtml(k.repo)}}</code></li>`
@@ -524,9 +456,9 @@ const TREND_PATHS = {_safe_json(trend_paths)};
 
     document.getElementById('learningPathOut').innerHTML =
       `<div class="grid">` +
-        `<div class="card"><p class="eyebrow">Step 1 · Course Foundations</p><h3>Core Course Lessons &amp; Proofs</h3><ul>${{anchorLis}}${{pktLis}}</ul></div>` +
+        `<div class="card"><p class="eyebrow">Step 1 · Course Foundations</p><h3>Pinned Course Anchors &amp; Packets</h3><ul>${{anchorLis}}${{pktLis}}</ul></div>` +
         `<div class="card"><p class="eyebrow">Step 2 · Frontier 3-Lens Brief</p><h3><a href="trends/${{escHtml(p.slug)}}.html">${{escHtml(p.title)}}</a></h3><p>${{escHtml(p.question)}}</p><p><strong>Gap diagnosis:</strong> ${{escHtml(p.gap)}}</p><p><strong>Disproof test:</strong> ${{escHtml(p.disproof)}}</p></div>` +
-        `<div class="card"><p class="eyebrow">Step 3 · Actionable Engineering Bets</p><h3>Benchmarked Engineering Bets</h3><ul>${{betLis}}</ul></div>` +
+        `<div class="card"><p class="eyebrow">Step 3 · Actionable Collision Bets</p><h3>Benchmarked Prototypes</h3><ul>${{betLis}}</ul></div>` +
       `</div>`;
   }}
 
@@ -553,14 +485,14 @@ def build_papers_page(
     bets_by_slug = {b["slug"]: b for b in bets}
     ns_names = {ns["id"]: ns["name"].split(" — ")[0] for ns in vision_map.get("north_stars", [])}
 
-    hero = """<p class="eyebrow">Primary Research Distilled</p>
-<h1>What Landmark Research Actually Proved — and What It Did Not Prove</h1>
-<p class="lede">Every major paper separated cleanly into what changed, what the evidence genuinely proves, what it leaves unproven, and what it means for real systems.</p>"""
+    hero = """<p class="eyebrow">Evidence-Pinned Research Vault</p>
+<h1>What Landmark Papers Actually Prove — and What They Do Not</h1>
+<p class="lede">Every primary paper distilled into its exact mechanism change, proven boundary, and product implication — separating real causal gains from unverified benchmark hype. All drafts remain gated until human Meaning Review.</p>"""
 
-    lens_pills = ['<button class="pill active" data-plens="all">All views</button>'] + [
-        f'<button class="pill" data-plens="{l}">{_esc(l.replace("_", " ").title())}</button>' for l in ("academia", "industrial_lab", "industry")
+    lens_pills = ['<button class="pill active" data-plens="all">All lenses</button>'] + [
+        f'<button class="pill" data-plens="{l}">{_esc(l)}</button>' for l in ("academia", "industrial_lab", "industry")
     ]
-    ns_pills = ['<button class="pill active" data-pns="all">All areas</button>'] + [
+    ns_pills = ['<button class="pill active" data-pns="all">All North Stars</button>'] + [
         f'<button class="pill" data-pns="{ns["id"]}">{_esc(ns["name"].split(" — ")[0])}</button>'
         for ns in vision_map.get("north_stars", [])
     ]
@@ -576,7 +508,7 @@ def build_papers_page(
             if ts in trends
         )
         blinks = "".join(
-            f'<a class="chip maturity" href="opportunities.html#{_esc(bs)}">{_esc(bets_by_slug[bs]["slug"].replace("-", " ").title())}</a>'
+            f'<a class="chip maturity" href="opportunities.html#{_esc(bs)}">Bet: {_esc(bets_by_slug[bs]["slug"])}</a>'
             for bs in p.get("bet_slugs", [])
             if bs in bets_by_slug
         )
@@ -585,15 +517,15 @@ def build_papers_page(
             for nid in p.get("north_star_ids", [])
         )
         cards.append(f"""<article class="panel paper-card" data-plens="{_esc(p['lens'])}" data-pns="{_esc(ns_attr)}">
-  <p class="eyebrow">{_esc(_clean_public_text(p['venue_or_source']))} · {_esc(p.get('year', ''))}</p>
+  <p class="eyebrow">{_esc(p['lens'])} · {_esc(p.get('year', ''))} · {_esc(p['venue_or_source'])} · <code>sha256:{_esc(p['source_sha256'][:10])}</code> · <code>{_esc(p['review_status'])}</code></p>
   <h3>{_esc(p['title'])}</h3>
-  <p><strong>The Finding:</strong> {_esc(_clean_public_text(p['core_claim']))}</p>
-  <p><strong>What Changed:</strong> {_esc(_clean_public_text(p['mechanism_delta']))}</p>
+  <p><strong>Core claim:</strong> {_esc(p['core_claim'])}</p>
+  <p><strong>Mechanism delta:</strong> {_esc(p['mechanism_delta'])}</p>
   <div class="grid" style="margin:0.6rem 0">
-    <div class="card"><p class="eyebrow">What This Proves</p><p>{_esc(_clean_public_text(vvu['establishes']))}</p></div>
-    <div class="card"><p class="eyebrow">What This Does Not Prove</p><p>{_esc(_clean_public_text(vvu['does_not_establish']))}</p></div>
+    <div class="card"><p class="eyebrow">What It Establishes</p><p>{_esc(vvu['establishes'])}</p></div>
+    <div class="card"><p class="eyebrow">What It Does Not Establish</p><p>{_esc(vvu['does_not_establish'])}</p></div>
   </div>
-  <p><strong>Why It Matters in Practice:</strong> {_esc(_clean_public_text(p['product_implication']))}</p>
+  <p><strong>Product implication:</strong> {_esc(p['product_implication'])}</p>
   <div class="chips"><span class="chip limit">{_esc(LIMIT_LABELS.get(lim, lim))}</span>{ns_chips}{tlinks}{blinks}</div>
 </article>""")
 
@@ -602,11 +534,16 @@ def build_papers_page(
   let activeLens = 'all';
   let activeNs = 'all';
   function apply() {
+    let shown = 0;
     document.querySelectorAll('.paper-card').forEach(c => {
       const okLens = activeLens === 'all' || c.dataset.plens === activeLens;
       const okNs = activeNs === 'all' || (c.dataset.pns || '').split(' ').includes(activeNs);
-      c.classList.toggle('hidden', !(okLens && okNs));
+      const vis = okLens && okNs;
+      c.classList.toggle('hidden', !vis);
+      if (vis) shown++;
     });
+    const el = document.getElementById('paperFilterCount');
+    if (el) el.textContent = (activeLens === 'all' && activeNs === 'all') ? 'All findings' : (shown + (shown === 1 ? ' match' : ' matches'));
   }
   document.querySelectorAll('#paper-lens-filters .pill').forEach(btn => {
     btn.addEventListener('click', () => {
@@ -628,19 +565,20 @@ def build_papers_page(
 </script>"""
 
     main = (
-        f'<div class="filters" id="paper-lens-filters">{"".join(lens_pills)}</div>'
+        f'<div class="filters" id="paper-lens-filters">{"".join(lens_pills)}<span id="paperFilterCount" class="chip">All findings</span></div>'
         f'<div class="filters" id="paper-ns-filters">{"".join(ns_pills)}</div>'
         f'{"".join(cards)}{script}'
     )
-    return shell_fn("Research Findings", "papers", hero, main, depth=0)
+    return shell_fn("Paper Findings Vault", "papers", hero, main, depth=0)
 
 
 def build_vision_page(vision_map: dict, trends: dict[str, dict], shell_fn: Callable[..., str]) -> str:
     nstars = vision_map.get("north_stars", [])
+    ui_pkg = vision_map.get("signal_desk_ui_package", "@mehtama1234/signal-desk-ui")
 
-    hero = """<p class="eyebrow">Systems Architecture</p>
-<h1>Five Architecture Shifts That Turn Fragile AI Demos Into Reliable Products</h1>
-<p class="lede">Bigger models alone do not fix slow memory wires, fooled scorecards, unsafe tool access, or robot jams. Each architecture below solves one hard physical or logical wall directly.</p>"""
+    hero = """<p class="eyebrow">Platform Vision &amp; Architectural North Stars</p>
+<h1>Where Lasting Systems Win When Raw Models Commoditize</h1>
+<p class="lede">As public model weights get cheaper, durable engineering value shifts into composable architectural layers that solve memory movement, verification, compliance, and closed-loop discovery.</p>"""
 
     pills = "".join(
         f'<button class="pill" data-vns="{_esc(ns["id"])}">{_esc(ns["name"].split(" — ")[0])}</button>'
@@ -651,14 +589,16 @@ def build_vision_page(vision_map: dict, trends: dict[str, dict], shell_fn: Calla
     for ns in nstars:
         limits = "".join(f'<span class="chip limit">{_esc(LIMIT_LABELS.get(l, l))}</span>' for l in ns["binding_limits"])
         charters = "".join(f'<li><code>{_esc(c)}</code></li>' for c in ns["charter_docs"])
+        routes = "".join(f'<span class="chip"><code>{_esc(r)}</code></span>' for r in ns["studio_routes"])
         ui_mods = "".join(f'<li><code>{_esc(m)}</code></li>' for m in ns["signal_desk_ui_modules"])
-        antis = "".join(f'<li>{_esc(_clean_public_text(a))}</li>' for a in ns["anti_patterns"])
+        antis = "".join(f'<li>{_esc(a)}</li>' for a in ns["anti_patterns"])
         paper_lis = "".join(
-            f'<li><a href="papers.html"><strong>{_esc(p["title"])}</strong></a> — {_esc(_clean_public_text(p["core_claim"]))}</li>'
+            f'<li><a href="papers.html"><strong>{_esc(p["title"])}</strong></a> ({_esc(p["lens"])}) — {_esc(p["core_claim"])}</li>'
             for p in ns["papers"]
         )
         bet_lis = "".join(
-            f'<li><a href="opportunities.html#{_esc(b["slug"])}"><strong>{_esc(b["title"])}</strong></a> — {_esc(_clean_public_text(b["summary"]))}</li>'
+            f'<li><a href="opportunities.html#{_esc(b["slug"])}"><strong>{_esc(b["title"])}</strong></a> '
+            f'<span class="verdict-badge verdict-{_esc(b["verdict"])}">{_esc(b["verdict"])}</span> — {_esc(b["summary"])}</li>'
             for b in ns["bets"]
         )
         trend_chips = "".join(
@@ -670,31 +610,33 @@ def build_vision_page(vision_map: dict, trends: dict[str, dict], shell_fn: Calla
         sections.append(f"""<section class="panel vision-card" id="{_esc(ns['id'])}" data-vns="{_esc(ns['id'])}">
   <p class="eyebrow">{_esc(ns['category'])}</p>
   <h2>{_esc(ns['name'])}</h2>
-  <div class="chips" style="margin-bottom:0.75rem">{limits}</div>
-  <p><strong>Core Thesis:</strong> {_esc(_clean_public_text(ns['thesis']))}</p>
+  <div class="chips" style="margin-bottom:0.75rem">{limits}{routes}</div>
+  <p><strong>North-Star Thesis:</strong> {_esc(ns['thesis'])}</p>
   <div class="grid" style="margin:0.85rem 0">
     <div class="card">
-      <h3>Why Naive Approaches Fail</h3>
-      <ul>{antis}</ul>
-    </div>
-    <div class="card">
-      <h3>What to Build &amp; When to Stop</h3>
-      <ul>
-        <li><strong>First Step:</strong> {_esc(_clean_public_text(rm['now_2w']))}</li>
-        <li><strong>Next Quarter:</strong> {_esc(_clean_public_text(rm['next_90d']))}</li>
-        <li><strong>Long-Term Goal:</strong> {_esc(_clean_public_text(rm['north_star_12m']))}</li>
-      </ul>
-      <p><strong>Stop Rule:</strong> {_esc(_clean_public_text(ns['kill_gates']))}</p>
-    </div>
-    <div class="card">
-      <h3>Supporting Modules &amp; Specs</h3>
+      <h3>Composable UI &amp; Charters</h3>
+      <p class="eyebrow">Mapped <code>{_esc(ui_pkg)}</code> Modules</p>
       <ul>{ui_mods}</ul>
+      <p class="eyebrow" style="margin-top:0.6rem">Repository Charters</p>
       <ul>{charters}</ul>
     </div>
+    <div class="card">
+      <h3>Staged Roadmap &amp; Kill Gates</h3>
+      <ul>
+        <li><strong>Now (2 Weeks):</strong> {_esc(rm['now_2w'])}</li>
+        <li><strong>Next (90 Days):</strong> {_esc(rm['next_90d'])}</li>
+        <li><strong>North Star (12 Months):</strong> {_esc(rm['north_star_12m'])}</li>
+      </ul>
+      <p><strong>Kill Gate:</strong> {_esc(ns['kill_gates'])}</p>
+    </div>
+    <div class="card">
+      <h3>Anti-Patterns (What Breaks Naive Competitors)</h3>
+      <ul>{antis}</ul>
+    </div>
   </div>
-  <h3>Supporting Research Findings</h3>
+  <h3>Grounding Research Findings</h3>
   <ul>{paper_lis}</ul>
-  <h3>Benchmarked Engineering Bets</h3>
+  <h3>Falsifiable Collision Bets</h3>
   <ul>{bet_lis}</ul>
   <div class="chips" style="margin-top:0.75rem">{trend_chips}</div>
 </section>""")
@@ -713,8 +655,8 @@ document.querySelectorAll('#vision-filters .pill').forEach(btn => {
 </script>"""
 
     main = (
-        f'<div class="filters" id="vision-filters"><button class="pill active" data-vns="all">All Architecture Shifts</button>{pills}</div>'
+        f'<div class="filters" id="vision-filters"><button class="pill active" data-vns="all">All Product Layers</button>{pills}</div>'
         f'{"".join(sections)}{script}'
     )
-    return shell_fn("Systems Architecture Shifts", "vision", hero, main, depth=0)
+    return shell_fn("Platform Visionary & Product North Stars", "vision", hero, main, depth=0)
 

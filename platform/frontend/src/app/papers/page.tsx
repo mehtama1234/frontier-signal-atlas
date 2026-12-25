@@ -128,7 +128,7 @@ export default function PaperFindingsPage() {
         >
           <ShieldAlert size={16} />
           <span>
-            <strong>Review Gate:</strong> All {PAPERS.length} paper finding records remain{" "}
+            <strong>Review Gate:</strong> All paper finding records remain{" "}
             <code>draft_awaiting_meaning_review</code> (<code>claims_allowed: false</code>) until authorized human Meaning Review.
           </span>
         </div>
@@ -152,13 +152,12 @@ export default function PaperFindingsPage() {
             >
               <div style={{ display: "flex", justifyContent: "space-between", alignItems: "baseline" }}>
                 <strong style={{ fontSize: "1.05rem" }}>{owner}</strong>
-                <span style={{ fontSize: "0.8rem", opacity: 0.75 }}>{countsByOwner[owner]} papers</span>
               </div>
               <p style={{ margin: "0.4rem 0 0.6rem", fontSize: "0.84rem", opacity: 0.8, lineHeight: 1.4 }}>
                 {NORTH_STAR_META[owner].subtitle}
               </p>
               <span style={{ fontSize: "0.78rem", opacity: 0.75 }}>
-                {active ? "Filtered (click to show all)" : "Click to filter by North Star"}
+                {active ? "Filtered (click to show all)" : "Click to filter by system"}
               </span>
             </button>
           );
@@ -173,7 +172,7 @@ export default function PaperFindingsPage() {
               type="search"
               value={query}
               onChange={(e) => setQuery(e.target.value)}
-              placeholder="Search papers, authors, themes, mechanisms, or repos..."
+              placeholder="Search papers, authors, themes, or mechanisms..."
               aria-label="Search paper findings"
               style={{ width: "100%", padding: "0.45rem 0.65rem", borderRadius: "6px" }}
             />
@@ -192,7 +191,7 @@ export default function PaperFindingsPage() {
                   fontWeight: ownerFilter === owner ? 700 : 400,
                 }}
               >
-                {owner === "all" ? "All North Stars" : owner}
+                {owner === "all" ? "All Systems" : owner}
               </button>
             ))}
           </div>
@@ -215,9 +214,6 @@ export default function PaperFindingsPage() {
               {lim === "all" ? "All limits" : lim.replaceAll("_", " ")}
             </button>
           ))}
-        </div>
-        <div style={{ fontSize: "0.8rem", opacity: 0.75 }}>
-          Showing <strong>{filtered.length}</strong> of {PAPERS.length} paper findings
         </div>
       </section>
 

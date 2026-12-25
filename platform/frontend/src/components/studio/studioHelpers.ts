@@ -139,7 +139,7 @@ export const READER_TABS: readonly [ReaderTab, string][] = [
 export const VALID_READER_TABS: ReadonlySet<string> = new Set(READER_TABS.map(([id]) => id));
 
 export const PLATFORM_ARCH_BLOCKS: ArchBlock[] = [
-  { id: "courses", name: "41 Course Repos", kind: "outside", does: "Primary lecture notes, papers, and source-pinned Why-Ladder briefs.", x: 40, y: 60 },
+  { id: "courses", name: "Foundational Courses", kind: "outside", does: "Primary lecture notes, papers, and source-pinned first-principles briefs.", x: 40, y: 60 },
   { id: "atlas", name: "Frontier Signal Atlas", kind: "service", does: "3-Lens triangulation, Decision Desk, and AgentOS planning.", x: 300, y: 60 },
   { id: "roofline", name: "RooflineOS Compiler", kind: "service", does: "Compiles MissionSpec into hardware-bounded serving, quant, and edge plans.", x: 580, y: 60 },
   { id: "router", name: "ElasticServe Fleet", kind: "service", does: "Executes governed canary rollouts with automatic latency rollback.", x: 580, y: 240 },

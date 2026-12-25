@@ -14,7 +14,7 @@ review_status: draft_awaiting_meaning_review
 - How lifting nonlinear motion into structured state spaces keeps long forecasts stable.
 - Where representation design lowers serving cost across text, science, and control.
 
-<!-- Speaker Notes: Welcome to Topic 4: Representation, Geometry, and Efficient Sequence and Field Models. Before an AI program multiplies anything, it converts words, 3D molecules, or curved motion into lists of numbers. Today we use concrete arithmetic to show how that number layout decides which hard wall stops the system first. -->
+<!-- Speaker Notes: Welcome to Representation, Geometry, and Efficient Sequence and Field Models. Before an AI program multiplies anything, it converts words, 3D molecules, or curved motion into lists of numbers. Today we use concrete arithmetic to show how that number layout decides which hard wall stops the system first. -->
 
 ---
 

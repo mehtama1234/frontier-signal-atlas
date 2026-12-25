@@ -8,19 +8,19 @@ Every whitepaper (`WP-00`–`WP-08`) and conference slide deck (`DECK-00`–`DEC
 |---|---|---:|---:|---:|---:|---:|---|---|
 | **WP-00** | Six Physical and Logical Walls Explain Why Mod | 8 | 15.8 / 22 | 5/5 | 0 / 0 | 94 | `claims_allowed=false` | **PASS** |
 | **WP-01** | Why Spending More Thinking Time Fails When the | 13 | 16.3 / 19 | 5/5 | 0 / 0 | 8 | `claims_allowed=false` | **PASS** |
-| **WP-02** | Moving Stored Numbers Over Wires Costs More Ti | 16 | 18.0 / 23 | 5/5 | 0 / 0 | 16 | `claims_allowed=false` | **PASS** |
+| **WP-02** | Moving Stored Numbers Over Wires Costs More Ti | 17 | 18.0 / 23 | 5/5 | 0 / 0 | 16 | `claims_allowed=false` | **PASS** |
 | **WP-03** | Soft Grips and Short Lookahead Beat Rigid Moti | 25 | 18.0 / 23 | 5/5 | 0 / 0 | 25 | `claims_allowed=false` | **PASS** |
-| **WP-04** | Faster Code Generation Stalls Without Hard Aut | 15 | 16.3 / 23 | 5/5 | 0 / 0 | 10 | `claims_allowed=false` | **PASS** |
+| **WP-04** | Faster Code Generation Stalls Without Hard Aut | 16 | 16.3 / 23 | 5/5 | 0 / 0 | 10 | `claims_allowed=false` | **PASS** |
 | **WP-05** | Hard Tool Permission Checks Beat Internal Mode | 16 | 15.7 / 21 | 5/5 | 0 / 0 | 11 | `claims_allowed=false` | **PASS** |
 | **WP-06** | Why Baking Physical Laws Into Models Beats Scr | 14 | 15.7 / 18 | 5/5 | 0 / 0 | 10 | `claims_allowed=false` | **PASS** |
-| **WP-07** | Why Smart Agents Copying Each Other Trigger Su | 12 | 16.3 / 27 | 5/5 | 0 / 0 | 6 | `claims_allowed=false` | **PASS** |
-| **WP-08** | Group-Averaged Slice Checks and Majority-Vote  | 13 | 17.0 / 24 | 5/5 | 0 / 0 | 8 | `claims_allowed=false` | **PASS** |
+| **WP-07** | Why Smart Agents Copying Each Other Trigger Su | 11 | 16.3 / 27 | 5/5 | 0 / 0 | 6 | `claims_allowed=false` | **PASS** |
+| **WP-08** | Group-Averaged Slice Checks and Majority-Vote  | 12 | 17.0 / 24 | 5/5 | 0 / 0 | 8 | `claims_allowed=false` | **PASS** |
 
 ## 2. Conference & Investor Slide Decks — 16:9 Coffee & Cream PDFs (8/8 Audited · 99 Slides)
 
 | Code | Deck Title | Slides | PDF Pages | Max Bullet Words | Truncations | Speaker Notes | Clichés | Verdict |
 |---|---|---:|---:|---:|---:|---:|---:|---|
-| **DECK-00** | Where Modern AI Breaks — And What Actually Fix | 16 | 16 (1:1) | 27w | 0 | 16/16 | 0 | **PASS** |
+| **DECK-00** | Where Modern AI Breaks — And What Actually Fix | 16 | 16 (1:1) | 25w | 0 | 16/16 | 0 | **PASS** |
 | **DECK-01** | AtlasOS: Checkable Reasoning and Pinned Eviden | 11 | 11 (1:1) | 30w | 0 | 11/11 | 0 | **PASS** |
 | **DECK-02** | FabricOS: Cutting the Wait on Memory in Live A | 11 | 11 (1:1) | 30w | 0 | 11/11 | 0 | **PASS** |
 | **DECK-03** | AgentOS: Checked Code Changes and Safe Tool Us | 11 | 11 (1:1) | 28w | 0 | 11/11 | 0 | **PASS** |

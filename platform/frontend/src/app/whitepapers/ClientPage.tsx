@@ -106,15 +106,15 @@ export default function WhitepapersClientPage({
     <div style={{ display: "flex", flexDirection: "column", gap: "18px" }}>
       <OpeningBand
         kicker="First-Principles Publication Series · Zero Clichés · Zero Unanchored Jargon"
-        title="Why Modern AI Hits Hard Limits — Deep Field Guides"
-        dek="Every whitepaper explains why a problem is hard in everyday words, climbs 5 explicit Whys down to one of the 6 fundamental limits, pairs custom 2.5D architectural plates with reproducible laptop lab proof, and triangulates Academia vs. Industrial Lab vs. Industry."
+        title="Why Modern AI Systems Hit Hard Physical Walls — and How First-Principles Design Breaks Through"
+        dek="Every whitepaper explains why a problem is hard in everyday words, traces the mechanism down to a hard physical or data limit, pairs 2.5D architectural diagrams with laptop-reproducible proof, and separates university theory from lab recipes and production reality."
       />
 
       <BoundaryNote>
         <strong>New Here? Zero Background Needed:</strong> Every whitepaper starts with an everyday puzzle, a 2.5D
-        visual diagram, and five plain <em>Why?</em> steps before any technical table. All {whitepapers.length}{" "}
-        whitepapers stay at <code>review_status: draft_awaiting_meaning_review</code> (<code>claims_allowed: false</code>
-        ) until Human Meaning Review in <Link href="/blind">/blind</Link>. Use <strong>Print / PDF</strong> for handouts.
+        visual diagram, and five plain <em>Why?</em> steps before any technical table. All whitepapers stay at{" "}
+        <code>review_status: draft_awaiting_meaning_review</code> (<code>claims_allowed: false</code>) until Human
+        Meaning Review in <Link href="/blind">/blind</Link>. Use <strong>Print / PDF</strong> for handouts.
       </BoundaryNote>
 
       <section className="panel" style={{ padding: "14px 16px" }}>
@@ -128,8 +128,8 @@ export default function WhitepapersClientPage({
                 className={wp.slug === active.slug ? "btn primary" : "btn"}
                 style={{ fontSize: "12px", padding: "6px 11px" }}
               >
-                <strong>{wp.code}</strong> · {wp.title.slice(0, 28)}
-                {wp.title.length > 28 ? "…" : ""}
+                {wp.title.slice(0, 32)}
+                {wp.title.length > 32 ? "…" : ""}
               </button>
             ))}
           </div>
@@ -148,7 +148,6 @@ export default function WhitepapersClientPage({
 
       <article className="panel" style={{ padding: "22px 24px", display: "flex", flexDirection: "column", gap: "18px" }}>
         <div style={{ display: "flex", flexWrap: "wrap", gap: "8px", alignItems: "center" }}>
-          <Badge kind="count">{active.code}</Badge>
           <Badge kind="limit">{active.fundamental_limit.replace(/_/g, " ")}</Badge>
           <Badge kind="status">{active.north_star_name}</Badge>
         </div>
@@ -172,7 +171,7 @@ export default function WhitepapersClientPage({
         </section>
 
         <section style={{ display: "grid", gridTemplateColumns: "repeat(auto-fit, minmax(300px, 1fr))", gap: "14px" }}>
-          {active.code === "WP-00" ? (
+          {active.slug === whitepapers[0]?.slug ? (
             <>
               <LimitDistributionChart limitCounts={limitCounts} />
               <Iso25DIllustration mode="pillar" topicKey="verifiable-reasoning-and-data-flywheels" />
@@ -288,7 +287,7 @@ export default function WhitepapersClientPage({
 
         {active.lab_verification ? (
           <section className="panel" style={{ padding: "14px 16px" }}>
-            <div className="eyebrow">Reproducible Laptop Verification Lab · {active.lab_verification.lab_id}</div>
+            <div className="eyebrow">Deterministic Zero-GPU Verification Lab · {active.lab_verification.lab_id}</div>
             <p style={{ margin: "6px 0 10px" }}>{active.lab_verification.takeaway}</p>
             <div style={{ display: "flex", flexWrap: "wrap", gap: "8px" }}>
               {Object.entries(active.lab_verification.metrics).map(([k, v]) => (

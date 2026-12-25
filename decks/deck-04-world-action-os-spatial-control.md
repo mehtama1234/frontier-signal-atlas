@@ -10,7 +10,12 @@
 - Soft wrists, short planning windows, and hard force limits keep real contact safe.
 - All findings remain drafts awaiting independent human review.
 
-> **Speaker Notes:** Introduce Safe Robotics & 3D Physics to robotics, self-driving, and physical control teams. Start with the plain question: why does a one-millimetre bump make a stiff robot arm jam, even when a video model draws smooth motion? Every claim in this talk is pinned to a verified source file and stays in draft status until human review.
+- Fundamental limit: late feedback paired with hard physical ceilings. A correction that arrives late cannot stop motion already under way.
+- Covers forward physics models, real-time camera checks, soft joint force limits, and short-horizon motion planning.
+- Deterministic laptop checks test soft contact control and short lookahead plans directly against published physical control findings.
+- All claims here remain draft analyses awaiting human review before external citation.
+
+> **Speaker Notes:** Introduce World-Action OS to robotics, self-driving, and physical control teams. Start with the plain question: why does a one-millimetre bump make a stiff robot arm jam, even when a video model draws smooth motion? Every claim in this talk is pinned to a verified source file and stays in draft status until human review.
 
 ---
 ## 2. Why Does One Small Bump Jam a Stiff Robot and Crash a Long Imagined Plan?
@@ -55,7 +60,7 @@
 ## 5. Universities, Research Labs, and Companies Disagree on Speed vs. Safety Proofs
 *Three-Angle Field Reality*
 
-**Across field findings (Measured), formal safety proofs and fast learned planners still do not meet.**
+**Across 25 pinned trends (Measured), formal safety proofs and fast learned planners still do not meet.**
 
 - Receding-Horizon Control with Learned World Models: plan a few steps ahead, act one step, then plan again. Status: in use at companies. Limit: late feedback.
 - Generative Diffusion for Multimodal Robot & Media Control: making actions through many small clean-up steps that start from noise. Status: growing fast. Limit: what the data can tell.
@@ -78,7 +83,7 @@
 > **Speaker Notes:** Every number on this slide comes from a small deterministic Python simulation on a standard laptop, not a physical robot test. Anyone can rerun it with `python3 labs/run_all_labs.py` and get the exact same counts. It isolates two causes: stiff position control jams on millimetre errors, and long unchecked forecasts crash when model drift accumulates.
 
 ---
-## 7. Safe Robotics & 3D Physics Unites 4-Step Action Generators With Hard Force Limits
+## 7. World-Action OS Unites 4-Step Action Generators With Hard Force Limits
 *Platform Architecture Plan*
 
 **Safe Robotics & 3D Physics pairs 4-step straight-path action generators with soft contact control and steady 3D anchors (Planning estimate).**

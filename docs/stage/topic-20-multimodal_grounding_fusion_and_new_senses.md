@@ -14,7 +14,7 @@ review_status: draft_awaiting_meaning_review
 - How sparse routing and flat memory keep long-horizon sensor agents affordable.
 - Why training on real operational cost catches visual shortcuts early.
 
-<!-- Speaker Notes: Welcome to Topic 20. Today we trace what happens when AI programs combine text, images, touch, smell, screen clicks, and real operational decisions. Every explanation starts from zero background and pins its claims to real hashes. -->
+<!-- Speaker Notes: Welcome. Today we trace what happens when AI programs combine text, images, touch, smell, screen clicks, and real operational decisions. Every explanation starts from zero background and pins its claims to real hashes. -->
 
 ---
 

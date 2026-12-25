@@ -150,12 +150,12 @@ export default function ConstellationPage() {
         <h1 style={{ margin: "0.35rem 0 0.45rem", fontSize: "1.6rem" }}>
           {loadingData
             ? "Loading Connection Map…"
-            : `How ${courses.length} Courses Connect to 6 Real-World Limits, ${papers.length} Papers, and 3 Working Tools`}
+            : "How Core Ideas Hit Hard Physical Limits — and Turn Into Working Software"}
         </h1>
         <p style={{ margin: 0, opacity: 0.85, maxWidth: "78ch", lineHeight: 1.55 }}>
           {loadingData
             ? "Loading courses and research papers…"
-            : "Click any item below to trace one direct chain: what basic idea a course teaches → which hard real-world limit it hits → which paper solves it → which tool puts it to work."}
+            : "Click any item below to trace one direct chain: what mechanism a course teaches → which hard real-world limit it hits → which paper solves it → which system puts it to work."}
         </p>
       </header>
 
@@ -164,7 +164,7 @@ export default function ConstellationPage() {
           <div>
             <span style={{ fontSize: "0.76rem", opacity: 0.7, textTransform: "uppercase" }}>Selected: </span>
             <strong>{selectedNode.label}</strong>{" "}
-            <span style={{ fontSize: "0.82rem", opacity: 0.78 }}>({connectedSet.size} connected items highlighted across all 4 columns)</span>
+            <span style={{ fontSize: "0.82rem", opacity: 0.78 }}>(connected chain highlighted across all four stages)</span>
           </div>
           <div style={{ display: "flex", gap: "0.6rem", flexWrap: "wrap", fontSize: "0.82rem" }}>
             <Link href="/courses" style={{ display: "inline-flex", alignItems: "center", gap: "0.25rem" }}>Course Library <ArrowRight size={13} /></Link>
@@ -180,10 +180,10 @@ export default function ConstellationPage() {
 
       <section className="panel" style={{ padding: "1rem", overflowX: "auto" }}>
         <svg viewBox={`0 0 ${W} ${H}`} data-testid="constellation-svg" style={{ width: "100%", minWidth: "700px", height: "auto", display: "block" }}>
-          <text x={colX[0]} y="20" textAnchor="middle" fontSize="11" fontWeight="700" fill="currentColor" opacity="0.7">{courses.length} COURSES</text>
-          <text x={colX[1]} y="20" textAnchor="middle" fontSize="11" fontWeight="700" fill="currentColor" opacity="0.7">6 HARD LIMITS</text>
-          <text x={colX[2]} y="20" textAnchor="middle" fontSize="11" fontWeight="700" fill="currentColor" opacity="0.7">{papers.length} PAPERS</text>
-          <text x={colX[3]} y="20" textAnchor="middle" fontSize="11" fontWeight="700" fill="currentColor" opacity="0.7">3 WORKING TOOLS</text>
+          <text x={colX[0]} y="20" textAnchor="middle" fontSize="11" fontWeight="700" fill="currentColor" opacity="0.7">FOUNDATIONS</text>
+          <text x={colX[1]} y="20" textAnchor="middle" fontSize="11" fontWeight="700" fill="currentColor" opacity="0.7">HARD LIMITS</text>
+          <text x={colX[2]} y="20" textAnchor="middle" fontSize="11" fontWeight="700" fill="currentColor" opacity="0.7">PRIMARY PAPERS</text>
+          <text x={colX[3]} y="20" textAnchor="middle" fontSize="11" fontWeight="700" fill="currentColor" opacity="0.7">WORKING SYSTEMS</text>
 
           {edges.course_to_limit.map((e, i) => {
             const lit = isHighlighted(e.from) && isHighlighted(e.to);
@@ -266,21 +266,21 @@ export default function ConstellationPage() {
 
       <section style={{ display: "grid", gridTemplateColumns: "repeat(auto-fit, minmax(220px, 1fr))", gap: "0.9rem", alignItems: "start" }}>
         <div className="panel" style={{ padding: "0.9rem", display: "grid", gap: "0.45rem" }}>
-          <div style={{ fontSize: "0.74rem", fontWeight: 700, textTransform: "uppercase", opacity: 0.7 }}>1 · Course Library</div>
+          <div style={{ fontSize: "0.74rem", fontWeight: 700, textTransform: "uppercase", opacity: 0.7 }}>Foundational Courses</div>
           {courses.map((c) => {
             const lit = isHighlighted(c.repo);
             const active = selectedNode?.id === c.repo;
             return (
               <button key={c.repo} type="button" data-testid={`node-course-${c.repo}`} onClick={() => setSelectedNode({ col: 1, id: c.repo, label: c.title })} style={{ textAlign: "left", padding: "0.5rem 0.65rem", borderRadius: "6px", border: active ? "2px solid var(--accent, #a64b2a)" : "1px solid var(--border, #333)", opacity: lit ? 1 : 0.32, cursor: "pointer", fontSize: "0.82rem", background: "transparent", color: "inherit" }}>
                 <div style={{ fontWeight: 600 }}>{c.title}</div>
-                <div style={{ fontSize: "0.71rem", opacity: 0.72 }}>{c.total_harvested_packets} packets</div>
+                <div style={{ fontSize: "0.71rem", opacity: 0.72 }}>First-principles mechanisms</div>
               </button>
             );
           })}
         </div>
 
         <div className="panel" style={{ padding: "0.9rem", display: "grid", gap: "0.5rem" }}>
-          <div style={{ fontSize: "0.74rem", fontWeight: 700, textTransform: "uppercase", opacity: 0.7 }}>2 · 6 Fundamental Limits</div>
+          <div style={{ fontSize: "0.74rem", fontWeight: 700, textTransform: "uppercase", opacity: 0.7 }}>Physical &amp; Data Limits</div>
           {LIMITS.map((lim) => {
             const lit = isHighlighted(lim);
             const active = selectedNode?.id === lim;
@@ -293,7 +293,7 @@ export default function ConstellationPage() {
         </div>
 
         <div className="panel" style={{ padding: "0.9rem", display: "grid", gap: "0.4rem" }}>
-          <div style={{ fontSize: "0.74rem", fontWeight: 700, textTransform: "uppercase", opacity: 0.7 }}>3 · 16 Paper Findings</div>
+          <div style={{ fontSize: "0.74rem", fontWeight: 700, textTransform: "uppercase", opacity: 0.7 }}>Primary Paper Findings</div>
           {papers.map((p) => {
             const lit = isHighlighted(p.id);
             const active = selectedNode?.id === p.id;
@@ -307,7 +307,7 @@ export default function ConstellationPage() {
         </div>
 
         <div className="panel" style={{ padding: "0.9rem", display: "grid", gap: "0.65rem" }}>
-          <div style={{ fontSize: "0.74rem", fontWeight: 700, textTransform: "uppercase", opacity: 0.7 }}>4 · 3 Product North Stars</div>
+          <div style={{ fontSize: "0.74rem", fontWeight: 700, textTransform: "uppercase", opacity: 0.7 }}>Working Systems</div>
           {NORTH_STARS.map((ns) => {
             const lit = isHighlighted(ns);
             const active = selectedNode?.id === ns;

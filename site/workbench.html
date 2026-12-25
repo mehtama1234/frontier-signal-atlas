@@ -11,14 +11,14 @@
 <body>
   <header class="topbar">
     <a class="brand" href="index.html">Frontier Signal Atlas</a>
-    <nav class="nav"><a href="index.html" class="">Overview</a><a href="world-models.html" class="">World Models</a><a href="matrix.html" class="">Gap Matrix</a><a href="labs.html" class="">Laptop Demos</a><a href="workbench.html" class="active">Human Review</a><a href="watchlist.html" class="">Watchlist</a><a href="opportunities.html" class="">Architecture Bets</a><a href="papers.html" class="">Papers</a><a href="whitepapers.html" class="">Whitepapers</a><a href="decks.html" class="">Slide Decks</a><a href="prototypes.html" class="">Prototypes</a><a href="vision.html" class="">Vision</a><a href="digest.html" class="">Digest</a><a href="course-bridge.html" class="">Course Bridge</a><a href="graph.html" class="">Concept Map</a><a href="search.html" class="">Search</a><a href="fleet.html" class="">Course Library</a><a href="opportunities-radar.html" class="">2027-2031 Outlook</a><a href="studio.html" class="">Explorer</a><a href="os/index.html" class="">Courses</a></nav>
+    <nav class="nav"><a href="index.html" class="">Themes</a><a href="world-models.html" class="">World Models Radar</a><a href="matrix.html" class="">3-Lens Matrix</a><a href="labs.html" class="">Zero-GPU Labs</a><a href="workbench.html" class="active">Review Workbench</a><a href="watchlist.html" class="">Watchlist</a><a href="opportunities.html" class="">Collision Bets</a><a href="papers.html" class="">Papers</a><a href="whitepapers.html" class="">Whitepapers</a><a href="decks.html" class="">Conference Decks</a><a href="prototypes.html" class="">Prototypes</a><a href="vision.html" class="">Vision</a><a href="digest.html" class="">Digest</a><a href="course-bridge.html" class="">Course Bridge</a><a href="graph.html" class="">Concept Graph</a><a href="search.html" class="">Master Search</a><a href="fleet.html" class="">Fleet Launcher</a><a href="opportunities-radar.html" class="">2027-2031 Radar</a><a href="studio.html" class="">Studio</a><a href="os/index.html" class="">OS Studio</a></nav>
   </header>
   <section class="hero"><div class="hero-inner"><p class="eyebrow">Recall-First Mastery &amp; Human Meaning Review</p>
-<h1>Meaning-Review Workbench &amp; Spaced-Revisit Queue</h1>
-<p class="lede">Attempt the unfamiliar transfer puzzle before unlocking the rubric, self-grade your recall, record Accept / Revise / Reject, and export the exact CLI command to commit your review to <code>data/review-ledger.json</code>.</p></div></section>
+<h1>Test Your First-Principles Intuition Before Checking the Answer</h1>
+<p class="lede">Predict how a physical, information, or incentive limit plays out in an unfamiliar setting before unlocking the rubric, self-grade your recall, and record your human Meaning Review decision.</p></div></section>
   <main class="wrap"><section class="panel" id="wb-summary">
   <p class="eyebrow">Session Progress &amp; Spaced-Revisit Queue</p>
-  <p id="wb-progress">Reviewed in browser: <strong>0 / 94</strong> · Committed in repo ledger: <strong>0</strong></p>
+  <p id="wb-progress">Reviewed in this session: <strong>0</strong></p>
   <div style="display:flex;flex-wrap:wrap;gap:0.6rem">
     <button type="button" class="btn" id="wb-export">Download review-ledger-export.json</button>
     <button type="button" class="btn" id="wb-clear">Reset browser drafts</button>
@@ -3137,7 +3137,7 @@
 
   function refreshSummary() {
     const entries = Object.values(store);
-    document.getElementById('wb-progress').innerHTML = `Reviewed in browser: <strong>${entries.length} / 94</strong> · Committed in repo ledger: <strong>0</strong>`;
+    document.getElementById('wb-progress').innerHTML = `Reviewed in this session: <strong>${entries.length}</strong>`;
     const q = document.getElementById('wb-queue');
     if (!entries.length) { q.innerHTML = '<em>No browser reviews saved yet. Unlock any card below to begin.</em>'; return; }
     q.innerHTML = '<strong>Spaced-Revisit Queue:</strong><ul>' + entries.map(e => `<li><code>${e.packet_id}</code> — <strong>${e.decision}</strong> (${e.self_grade}), next revisit <code>${e.next_revisit_utc.slice(0,10)}</code></li>`).join('') + '</ul>';

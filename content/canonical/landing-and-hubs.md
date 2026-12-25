@@ -7,22 +7,22 @@ claims_allowed: false
 
 # Frontier Signal Atlas: Landing Pages & Hub Copy (Canonical Source)
 
-> Handcrafted, zero-background editorial copy focused on real physical and economic "aha!" insights — zero internal repo inventory counts.
+> Handcrafted, zero-background editorial copy for the main Atlas home page, Whitepapers hub, and Conference Decks hub.
 
 ## Home Hero
 <!-- slot:home_hero -->
-- **Eyebrow:** First-Principles Engineering & Physics
-- **Headline:** Why Fast Chips Sit 99% Idle, Loose Scores Cheat, and Robots Jam
-- **Subtitle:** Most AI failures have nothing to do with model size. Moving numbers over wires burns up to 80% of chip energy, loose graders reward shortcuts, and hidden lab failures break discovery. Trace every breakdown down to the physical law underneath — in simple everyday words.
+- **Eyebrow:** First-Principles Research Atlas
+- **Headline:** Where Modern AI Works — And Where Six Hard Limits Stop It
+- **Subtitle:** A direct guide to chips, software factories, robots, markets, and scientific discovery. Every breakdown is traced through five why-questions down to a physical or logical limit — written in everyday words with zero technical background required.
 
 ## Whitepapers Hub Hero
 <!-- slot:whitepapers_hero -->
-- **Eyebrow:** First-Principles Field Guides
-- **Headline:** Why Modern AI Hits Six Physical Walls — And What Actually Fixes Each One
-- **Subtitle:** Each guide starts with a concrete puzzle, climbs five causal why-questions down to the binding physical or logical limit, names the exact test that would prove the explanation wrong, and shows where lasting engineering value is built.
+- **Eyebrow:** First-Principles Whitepapers
+- **Headline:** Deep First-Principles Guides to the Physical and Logical Walls of Modern AI
+- **Subtitle:** Each whitepaper starts from a concrete everyday question, traces the failure down to the binding limit, names what would prove the explanation wrong, and maps where lasting businesses are built over the next five years.
 
 ## Decks Hub Hero
 <!-- slot:decks_hero -->
-- **Eyebrow:** Executive & Engineering Briefings
-- **Headline:** How Chips, Robots, Power Grids, and Code Break — Explained From First Principles
-- **Subtitle:** Every briefing pairs one clear insight per slide with architectural 2.5D scale models, reproducible local checks, and explicit stop boundaries — ready for engineers, founders, and leadership teams with no technical background required.
+- **Eyebrow:** Conference & Executive Decks
+- **Headline:** Clear, Presentation-Ready Briefings Built Around Real Limits
+- **Subtitle:** Every slide deck pairs one clear claim per slide with custom architectural scale models, verified local checks, and explicit disproof boundaries — ready for leadership reviews, engineering teams, and investors.

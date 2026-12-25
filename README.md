@@ -1,17 +1,16 @@
 # Frontier Signal Atlas
 
-**Why impressive AI demos stall in real work — and the six physical, mathematical, and human walls that actually fix them.**
+A first-principles map of where modern AI works and where six hard physical and logical limits stop it — connecting **Academia**, **Industrial Research Labs**, and **Industry Practice** back to foundational course proofs.
 
-Frontier Signal Atlas connects **academic theory**, **research lab breakthroughs**, and **real-world deployment failures** back to first-principles university foundations. Every briefing is written in plain everyday words, cites verified primary sources, and names the exact disproof test that would falsify its core claim.
+## What Is Inside
 
-## What You Can Explore
-
-- **Six-Wall Whitepapers & Conference Decks** (`whitepapers/`, `decks/`, `site/whitepapers.html`, `site/decks.html`): Plain-language deep dives explaining why chips stall on memory wires, why extra thinking time backfires without exact checks, why polite assistants leak data without hard tool locks, why realistic video is not physics, and why logging failed lab runs beats scraping more published wins.
-- **First-Principles Course Library** (`site/course-bridge.html`, `site/graph.html`): Trace any modern AI failure mode straight back to the underlying mathematics, physics, control theory, or systems law that explains it.
-- **World Models & Physical AI Radar** (`site/world-models.html`): Separates smooth video demos from real 3D contact control, weather, biology, and autonomous driving deployments.
-- **Reproducible Laptop Proof Demos** (`site/labs.html`, `site/prototypes.html`): Pure Python and browser experiments anyone can run without a GPU to watch each failure mode — and its fix — happen live.
-- **Startups, Patents & Collision Bets** (`site/startup-landscape.html`, `site/opportunities.html`): Maps where two hard limits collide, where patent walls are dense versus open, and which architecture shifts create durable products.
-- **Human Review Workbench & Live Signal Watchlist** (`site/workbench.html`, `site/watchlist.html`): Every draft stays at `claims_allowed: false` until an independent human reviewer verifies the reasoning and disproof criteria.
+- **First-Principles Course Graph** (`data/course-graph.json`): Evidence-pinned Why-Ladder and plain-language study briefs harvested from sibling university course repositories and indexed by the **six fundamental limits** (information, waiting or movement, feedback or delay, sample support, boundary constraint, and incentive or proxy gap).
+- **Cross-Cutting Themes & Three-Lens Trend Briefs** (`data/taxonomy.json`, `analysis/trends/`): Validated by `scripts/trend_gate.py` (Academia · Industrial Lab · Industry · Gap Diagnosis + 5-Rung Why-Ladder + 3-Layer plain language + SHA-256 provenance), including end-to-end World Models & Control coverage spanning mechanisms, production verticals (Waymo World Model / Genie 3, NVIDIA Cosmos, Wayve GAIA, DeepMind GenCast, AIDO Cell, CWM/WorldCoder), and physics/control evaluation (WorldMark, Physics-IQ Verified, WorldModelBench, WorldScore).
+- **End-to-End World Models Radar** (`site/world-models.html`): Single cockpit view unifying world-model themes, three-lens trends, live evidence signals, and collision bets.
+- **Meaning-Review & Recall-First Workbench** (`site/workbench.html`, `scripts/review_ledger.py`, `data/review-ledger.json`): Hidden-rubric transfer puzzle attempts, `Accept / Revise / Reject` human review decisions, spaced-revisit queue (`+3d / +14d / +45d`), and CLI export.
+- **Live Evidence & Falsification Watchlist** (`site/watchlist.html`, `site/digest.html`, `scripts/signal_cli.py`, `data/signal-ledger.json`): Append-only pinned evidence signals (`baseline | strengthens | weakens | triggers_disproof`) and executive digest.
+- **Zero-GPU Interactive Micro-Labs** (`site/labs.html`, `site/labs.js`, embedded in `site/trends/*.html`): Pure JS + SVG live simulators demonstrating each theme's `answer_changing_condition` and `disproof_test`.
+- **Limit-Collision Radar & Bet Memos** (`site/opportunities.html`, `analysis/bets/`, `scripts/bet_gate.py`): Structured research and product bet memos crossing colliding fundamental limits with bounding course theorems, two-week prototypes, and explicit kill criteria.
 
 ## Workflow & Validation
 

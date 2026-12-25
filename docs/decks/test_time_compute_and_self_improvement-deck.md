@@ -14,7 +14,7 @@ review_status: draft_awaiting_meaning_review
 - Where repeated tries hit budget walls, missing answers, or score gaming.
 - Commercial wedges in automated test suites and adaptive try-budget routing.
 
-<!-- Speaker Notes: Welcome to Topic 1: Test-Time Compute, Search, and Self-Improvement. Today we use concrete arithmetic to trace what happens when an AI program spends extra computer time checking its own work. Every slide preserves real SHA-256 evidence pins and explicit falsification tests. -->
+<!-- Speaker Notes: Welcome to Test-Time Compute, Search, and Self-Improvement. Today we use concrete arithmetic to trace what happens when an AI program spends extra computer time checking its own work. Every slide preserves real SHA-256 evidence pins and explicit falsification tests. -->
 
 ---
 

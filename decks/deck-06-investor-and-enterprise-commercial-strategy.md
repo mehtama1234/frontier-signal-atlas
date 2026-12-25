@@ -1,14 +1,19 @@
 # Why Profits Move From Base Models to Verification and Safety
 
-> As raw text generation becomes a commodity, durable value moves to exact checks, memory speed, and hard safety locks.
+> Why basic text generation is getting cheap, which bottlenecks hold enterprise budgets, and how to separate durable systems from empty claims.
+>
+> This briefing explains where enterprise AI spending flows over the next five years, why larger models fail to fix structural bottlenecks, and how evidence-pinned systems turn research into reliable architecture decisions.
 
 ---
-## 1. Why Profits Move From Base Models to Verification and Safety
+## 1. Lasting Enterprise Value Shifts From Text Generation to Bottleneck Removal
+*Enterprise & Investor Briefing*
 
-- Core shift: buyers stop paying for fluent demos and pay for checked, reliable results.
-- Every stalled production rollout traces back to one of six physical or logical walls.
-- Durable teams own the exact checker, memory layout, or safety vault — not just prompts.
-- All findings remain drafts awaiting independent human review.
+**Verified first-principles intelligence turns research, hardware limits, and repeatable checks into a decision platform.**
+
+- Maps the six physical and logical bottlenecks that decide whether an AI system works in production.
+- Pairs every technical claim with pinned public sources and repeatable laptop checks.
+- Shows where enterprise budgets flow as raw text generation becomes cheap.
+- All claims remain draft analyses awaiting human review before external citation.
 
 > **Speaker Notes:** Open with the core commercial thesis: teams waste engineering budgets buying larger models because nobody identifies which physical or logical limit actually holds their system back.
 
@@ -50,14 +55,14 @@
 > **Speaker Notes:** Contrast disposable AI newsletters with an auditable decision platform built for technical buyers and regulated teams.
 
 ---
-## 5. Verified Causes and Disproof Tests Replace Unchecked AI Dashboards
+## 5. One Live Platform: Whitepapers, 16:9 Decks, Laptop Labs, and Human Review
 *What Exists Today*
 
 **Built end-to-end for web reading, live presentations, repeatable local checks, and human sign-off.**
 
 - Nine plain-language whitepapers covering every major bottleneck, with 3-to-5-year outlooks and buyer maps.
 - Eight presentation briefings exported as 16:9 PDF and editable PowerPoint decks.
-- Interactive laptop laptop simulations and a live community review workflow connected to a fast live tool connection backend.
+- Interactive zero-GPU laptop simulations and a live community review workflow connected to a fast API backend.
 
 > **Speaker Notes:** Walk investors through the working product: read a guide, present a briefing, run a check on a laptop, and record a human Meaning Review.
 
@@ -84,7 +89,7 @@
 - 2028–2030 bottleneck (Planning estimate): checking multi-step work, data-centre electric power, and safe physical contact become primary limits.
 - Permanent limits: missing facts cannot be guessed back, moving bytes costs energy, and loose scores get gamed under heavy search.
 
-> **Speaker Notes:** Be explicit that this is a planning estimate, not a measured result. Explain why timing matters now: raw text generation is making cheap to copy while verification and serving efficiency expand.
+> **Speaker Notes:** Be explicit that this is a planning estimate, not a measured result. Explain why timing matters now: raw text generation is commoditizing while verification and serving efficiency expand.
 
 ---
 ## 8. Durable Barriers Form Around Exact Checkers, Hardware Links, and Failure Logs
@@ -96,7 +101,7 @@
 - Winning products: check-driven coding systems, memory-aware serving routers, permission-locked gateways, and physics-checked controllers.
 - What becomes cheap: plain text generation and thin chat apps that wrap another company's model.
 
-> **Speaker Notes:** Show clearly why thin prompt thin chat apps lose pricing power while exact pass-fail checkers, private failure logs, and hardware-matched serving keep durable margins.
+> **Speaker Notes:** Show clearly why thin prompt wrappers lose pricing power while exact pass-fail checkers, private failure logs, and hardware-matched serving keep durable margins.
 
 ---
 ## 9. Open Community Education Drives Inbound Trust Into Enterprise Governance
@@ -111,15 +116,15 @@
 > **Speaker Notes:** Walk through the three-step land-and-expand motion: open educational authority builds inbound trust with enterprise architecture and safety teams.
 
 ---
-## 10. Reproducible Checks Ground Every Claim in Measured Behavior
+## 10. Every Asset Is Built, Tested, and Reproducible Offline Today
 *Verified Asset Footprint*
 
-**Every claim is grounded in inspected primary sources and reproducible local checks.**
+**All metrics come directly from pinned local files and automated deterministic checks.**
 
-- Field guides and executive briefings exported to print-ready PDF and editable slide decks.
-- Grounded in inspected primary research papers, university first-principles derivations, and live deployment failure modes.
-- Backed by reproducible local engineering simulations that verify memory walls, score gaming, and control drift directly.
-- Every production claim stays locked pending independent human review.
+- Plain-language whitepapers and widescreen presentation decks exported cleanly to PDF and PowerPoint.
+- Source-pinned research briefs anchored directly to university course proofs and real production failure modes.
+- Deterministic laptop simulations and stress tests that reproduce core scaling laws with zero GPU.
+- Full interactive web studio and API backend with automated end-to-end verification checks.
 
 > **Speaker Notes:** Emphasize that every number on this slide is directly reproducible by running the repository generators and test suites locally.
 

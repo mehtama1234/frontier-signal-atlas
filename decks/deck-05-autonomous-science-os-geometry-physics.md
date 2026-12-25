@@ -10,7 +10,12 @@
 - Recording both failed and passing experiments steers wet labs toward real breakthroughs.
 - All findings remain drafts awaiting independent human review.
 
-> **Speaker Notes:** Introduce Law-Guided Science to science, biology, materials, and physics teams. Start with the plain question: how can a model learn valid physics from a tiny number of expensive lab runs? Every claim in this talk is pinned to a verified local file and stays in draft status until human review.
+- Fundamental limit: too few real examples. Lab and furnace measurements cost too much to cover every angle and temperature.
+- Covers built-in rotation and energy-conservation rules, physics-guided screening, and failed-experiment memory.
+- Deterministic laptop checks test failed-run filtering directly against published scientific discovery findings.
+- All claims here remain draft analyses awaiting human review before external citation.
+
+> **Speaker Notes:** Introduce Autonomous Science OS to science, biology, materials, and physics teams. Start with the plain question: how can a model learn valid physics from a tiny number of expensive lab runs? Every claim in this talk is pinned to a verified local file and stays in draft status until human review.
 
 ---
 ## 2. Why Does Turning a Molecule Fool a Standard Model Trained on Raw Coordinates?
@@ -55,7 +60,7 @@
 ## 5. Universities, Research Labs, and Companies Trade Scarce Data Against Chip Speed
 *Three-Angle Field Reality*
 
-**Across field findings (Measured), custom symmetry math saves lab data but runs slower on standard chips.**
+**Across 10 pinned trends (Measured), custom symmetry math saves lab data but runs slower on standard chips.**
 
 - Long-Context Attention and Memory-Movement Walls: models reading long sequences hit memory-wire waits. Status: in use at companies. Limit: waiting on data movement.
 - Symmetry-Preserving and Geometric Priors: building 3D shape rules into models. Status: growing fast. Limit: too few examples.
@@ -77,16 +82,16 @@
 > **Speaker Notes:** Every number on this slide comes from a deterministic Python simulation on a standard laptop, not a physical furnace. Anyone can rerun it with `python3 labs/run_all_labs.py` and get the exact same numbers. A furnace run is one simulated synthesis attempt; a hit is an attempt that yields the target material.
 
 ---
-## 7. Law-Guided Science Unifies Symmetry Filters With Failed-Run Memory
+## 7. Autonomous Science OS Unifies Symmetry Filters With Failed-Run Memory
 *Platform Architecture Plan*
 
-**Law-Guided Science builds rotation rules, shape invariants, and failure labels into experiment selection (Planning estimate).**
+**Autonomous Science OS builds rotation rules, shape invariants, and failure labels into experiment selection (Planning estimate).**
 
 - Live studio workspaces: `/labs` and `/evidence`.
 - Failure avoided: training discovery models only on published successes while discarding failed bench and furnace results.
 - Near-term check (Planning estimate): measure hit-rate lift from failure labels and test sparse equation recovery at 12% measurement noise.
 
-> **Speaker Notes:** Law-Guided Science is this project's plan for closed-loop scientific discovery. An assay is a lab test measuring one property of a sample; a shape invariant is a property that stays unchanged under smooth stretching without tearing. Keeping failed runs in the record prevents labs from repeatedly testing dead candidates.
+> **Speaker Notes:** Autonomous Science OS is this project's plan for closed-loop scientific discovery. An assay is a lab test measuring one property of a sample; a shape invariant is a property that stays unchanged under smooth stretching without tearing. Keeping failed runs in the record prevents labs from repeatedly testing dead candidates.
 
 ---
 ## 8. Hard Symmetry Rules Fail When Hidden External Fields Break the Symmetry
