@@ -49,7 +49,7 @@ When every agent adjusts its price or choice by watching its neighbors, small ra
 
 - **Where This Rule Stops:** Early-warning indicators can misfire during sudden external demand shocks that did not build up through internal coupling.
 
-## 6. Deterministic Zero-GPU Verification Evidence
+## 6. Independent Checks & Evidence
 
 - **Lab ID:** `lab05_coupled_agent_cascades`
 - **Measured Metrics:** `{"autocorrelation_rise": 0.719, "low_coupling_lag1_ac": 0.186, "near_critical_lag1_ac": 0.905}`

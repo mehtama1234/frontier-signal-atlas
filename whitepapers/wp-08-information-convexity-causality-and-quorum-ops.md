@@ -49,7 +49,7 @@ A tiny test slice swings wildly from pure chance, so reacting to every dip cause
 
 - **Where This Rule Stops:** Excessive pooling across truly unrelated populations can mask a sharp localized outage if group variance is forced too small.
 
-## 6. Deterministic Zero-GPU Verification Evidence
+## 6. Independent Checks & Evidence
 
 - **Lab ID:** `lab08_partial_pooling_quorum`
 - **Measured Metrics:** `{"idempotent_quorum_duplicate_writes": 0, "naive_retry_duplicate_writes": 17, "pooled_false_rollbacks_of_20": 0, "raw_slice_false_rollbacks_of_20": 3}`

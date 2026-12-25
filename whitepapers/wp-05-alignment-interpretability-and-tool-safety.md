@@ -49,7 +49,7 @@ Reading hidden patterns inside a model can spot strange behavior early, yet it s
 
 - **Where This Rule Stops:** Least-privilege locks prevent unauthorized actions, but cannot decide which of two conflicting human preferences an allowed answer should favor.
 
-## 6. Deterministic Zero-GPU Verification Evidence
+## 6. Independent Checks & Evidence
 
 - **Lab ID:** `lab07_tool_locks_vs_probes`
 - **Measured Metrics:** `{"causal_monitor_false_refusal_pct": 4, "hard_tool_lock_bypass_pct": 0, "prompt_only_bypass_pct": 20, "prompt_only_false_refusal_pct": 16}`

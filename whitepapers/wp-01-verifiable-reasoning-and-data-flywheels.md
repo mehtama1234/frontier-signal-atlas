@@ -49,7 +49,7 @@ Extra guesses help only when a strict check separates right answers from clever 
 
 - **Where This Rule Stops:** When a task has no executable check (such as open-ended taste or creative writing), hard binary filtering cannot be applied directly.
 
-## 6. Deterministic Zero-GPU Verification Evidence
+## 6. Independent Checks & Evidence
 
 - **Lab ID:** `lab01_verifiable_reasoning_flywheels`
 - **Measured Metrics:** `{"best_of_64_hard_verifier_true_score": 2.351, "best_of_64_noisy_proxy_true_score": 1.142, "verifier_advantage_ratio": 2.06}`

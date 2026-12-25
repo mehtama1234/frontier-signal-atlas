@@ -261,12 +261,12 @@ def whitespace_quadrant_figure(n: int) -> str:
     """Handcrafted 2x2 Whitespace Map in house Coffee & Cream ink + rust style."""
     svg = """<svg viewBox="0 0 640 345" role="img" aria-label="2x2 Startup Whitespace Quadrant Map" xmlns="http://www.w3.org/2000/svg" style="width:100%;height:auto;display:block;border-radius:8px;background:#faf6f0;border:1px solid #d5c7b4;">
   <rect x="336" y="20" width="286" height="142" rx="6" fill="#b85d3b" fill-opacity="0.10" stroke="#b85d3b" stroke-width="1.4" stroke-dasharray="5 4"/>
-  <text x="479" y="37" text-anchor="middle" font-size="9.5" font-weight="700" fill="#a64b2a" font-family="-apple-system,BlinkMacSystemFont,Segoe UI,sans-serif">UNCLAIMED WHITESPACE (HIGH MOAT)</text>
+  <text x="479" y="37" text-anchor="middle" font-size="9.5" font-weight="700" fill="#a64b2a" font-family="-apple-system,BlinkMacSystemFont,Segoe UI,sans-serif">OPEN OPPORTUNITY · HARD TO COPY</text>
   <line x1="60" y1="172" x2="622" y2="172" stroke="#8b7d72" stroke-width="1.2"/>
   <line x1="330" y1="20" x2="330" y2="306" stroke="#8b7d72" stroke-width="1.2"/>
-  <text x="330" y="330" text-anchor="middle" font-size="10.5" font-weight="700" fill="#2c221e" font-family="-apple-system,BlinkMacSystemFont,Segoe UI,sans-serif">Thin Model Wrapper  ←   Hard Physical / Logical Wall Solved   →  Deep Technical Moat</text>
-  <text x="20" y="172" text-anchor="middle" font-size="10.5" font-weight="700" fill="#2c221e" transform="rotate(-90 20 172)" font-family="-apple-system,BlinkMacSystemFont,Segoe UI,sans-serif">Crowded  →  Unclaimed</text>
-  <text x="192" y="196" text-anchor="middle" font-size="10" fill="#66584f" font-family="-apple-system,BlinkMacSystemFont,Segoe UI,sans-serif">CROWDED COMMODITIES</text>
+  <text x="330" y="330" text-anchor="middle" font-size="10.5" font-weight="700" fill="#2c221e" font-family="-apple-system,BlinkMacSystemFont,Segoe UI,sans-serif">Easy to Copy  ←   Hard Problem Solved   →  Lasting Advantage</text>
+  <text x="20" y="172" text-anchor="middle" font-size="10.5" font-weight="700" fill="#2c221e" transform="rotate(-90 20 172)" font-family="-apple-system,BlinkMacSystemFont,Segoe UI,sans-serif">Crowded  →  Open</text>
+  <text x="192" y="196" text-anchor="middle" font-size="10" fill="#66584f" font-family="-apple-system,BlinkMacSystemFont,Segoe UI,sans-serif">CROWDED · EASY TO COPY</text>
   <circle cx="114" cy="226" r="5.5" fill="#8b7d72"/><text x="126" y="230" font-size="11" fill="#4f433b" font-family="-apple-system,sans-serif">Generic Chat Wrappers</text>
   <circle cx="136" cy="254" r="5.5" fill="#8b7d72"/><text x="148" y="258" font-size="11" fill="#4f433b" font-family="-apple-system,sans-serif">Basic Prompt Filters</text>
   <circle cx="122" cy="282" r="5.5" fill="#8b7d72"/><text x="134" y="286" font-size="11" fill="#4f433b" font-family="-apple-system,sans-serif">Raw GPU Rental &amp; Autocomplete</text>
@@ -277,7 +277,7 @@ def whitespace_quadrant_figure(n: int) -> str:
   <circle cx="498" cy="106" r="5.5" fill="#b85d3b"/><text x="510" y="110" font-size="10.5" font-weight="700" fill="#2c221e" font-family="-apple-system,sans-serif">Memory Routers</text>
   <circle cx="498" cy="144" r="5.5" fill="#b85d3b"/><text x="510" y="148" font-size="10.5" font-weight="700" fill="#2c221e" font-family="-apple-system,sans-serif">Tool Locks &amp; Audits</text>
 </svg>"""
-    return figure(svg, n, "Startup Whitespace Map: crowded commodities vs. unclaimed hard-wall moats", "Illustrative")
+    return figure(svg, n, "Where startups crowd vs. where hard problems stay open", "Illustrative")
 
 
 def horizon_timeline_figure(n: int) -> str:
@@ -368,13 +368,13 @@ def moat_matrix_figure(n: int) -> str:
   <line x1="16" y1="46" x2="624" y2="46" stroke="#d5c7b4" stroke-width="1"/>
   {"".join(y_rows)}
 </svg>"""
-    return figure(svg, n, "Defensibility Matrix: which moats protect each startup category from commoditization", "Illustrative")
+    return figure(svg, n, "What makes each type of AI company hard to copy", "Illustrative")
 
 
 def diligence_flow_figure(n: int) -> str:
     """Handcrafted 5-Step Buyer & Investor Check Flowchart SVG with icons."""
     steps = [
-        ("1", "Which hard wall?", "Name the exact physical or logical limit removed"),
+        ("1", "Which bottleneck?", "Name the exact physical or logical limit removed"),
         ("2", "Exact pass-fail check?", "Verify real outputs without a noisy grader"),
         ("3", "10x cheaper base models?", "Check if margins survive when raw AI drops 10x"),
         ("4", "Real barrier to copy?", "Failed-run data, hardware lock, or patent claim"),
@@ -396,7 +396,7 @@ def diligence_flow_figure(n: int) -> str:
     svg = f"""<svg viewBox="0 0 640 320" role="img" aria-label="Five-Step Diligence Check Flowchart" xmlns="http://www.w3.org/2000/svg" style="width:100%;height:auto;display:block;border-radius:8px;background:#faf6f0;border:1px solid #d5c7b4;">
   {"".join(nodes)}
 </svg>"""
-    return figure(svg, n, "Five-step check to separate lasting deep-tech products from short-lived wrappers", "Illustrative")
+    return figure(svg, n, "Five direct checks to separate lasting technology from short-lived hype", "Illustrative")
 
 
 def before_after_figure(n: int) -> str:
@@ -408,16 +408,16 @@ def before_after_figure(n: int) -> str:
   <text x="36" y="84" font-size="12" fill="#4f433b" font-family="-apple-system,sans-serif">✕  Buys bigger models for wire waits</text>
   <text x="36" y="118" font-size="12" fill="#4f433b" font-family="-apple-system,sans-serif">✕  Trusts loose judges &amp; polite prompts</text>
   <text x="36" y="152" font-size="12" fill="#4f433b" font-family="-apple-system,sans-serif">✕  Throws away failed lab &amp; field runs</text>
-  <text x="36" y="186" font-size="12" fill="#4f433b" font-family="-apple-system,sans-serif">✕  No file hash, no disproof test</text>
+  <text x="36" y="186" font-size="12" fill="#4f433b" font-family="-apple-system,sans-serif">✕  No clear test or proof of real gains</text>
   <rect x="334" y="20" width="286" height="210" rx="8" fill="#b85d3b" fill-opacity="0.09" stroke="#b85d3b" stroke-width="1.6"/>
   <text x="350" y="46" font-size="11" font-weight="700" fill="#a64b2a" font-family="-apple-system,sans-serif">DIRECT FIX · CHECKED &amp; SAFE</text>
   <line x1="350" y1="56" x2="604" y2="56" stroke="#d5c7b4"/>
-  <text x="350" y="84" font-size="12" font-weight="700" fill="#2c221e" font-family="-apple-system,sans-serif">✓  Matches fix to the exact hard limit</text>
+  <text x="350" y="84" font-size="12" font-weight="700" fill="#2c221e" font-family="-apple-system,sans-serif">✓  Matches fix to the exact bottleneck</text>
   <text x="350" y="118" font-size="12" font-weight="700" fill="#2c221e" font-family="-apple-system,sans-serif">✓  Uses pass-fail tests &amp; hard tool locks</text>
   <text x="350" y="152" font-size="12" font-weight="700" fill="#2c221e" font-family="-apple-system,sans-serif">✓  Logs both passes and failures</text>
-  <text x="350" y="186" font-size="12" font-weight="700" fill="#2c221e" font-family="-apple-system,sans-serif">✓  Source-pinned &amp; human reviewed</text>
+  <text x="350" y="186" font-size="12" font-weight="700" fill="#2c221e" font-family="-apple-system,sans-serif">✓  Backed by public data &amp; human checks</text>
 </svg>"""
-    return figure(svg, n, "Why direct physical and logical fixes outlast blind model scaling", "Illustrative")
+    return figure(svg, n, "Why direct fixes outlast blind model scaling", "Illustrative")
 
 
 _PILLAR_TO_SCENE = {
@@ -491,10 +491,10 @@ def next_step(deck: dict[str, Any], prefix: str) -> tuple[str, str]:
     """The one next move after a deck: (link, words)."""
     if deck.get("whitepaper_slug"):
         return (f"{prefix}whitepapers/{deck['whitepaper_slug']}.html",
-                f"Read the full write-up, {deck.get('whitepaper_code', '')}")
+                "Read the full guide")
     if deck.get("code") == "DECK-00":
-        return (f"{prefix}decks.html#tracks", "Pick one of the five track talks")
-    return (f"{prefix}workbench.html", "Open the Review Workbench and check a claim")
+        return (f"{prefix}decks.html#tracks", "Explore the five deep-dive tracks")
+    return (f"{prefix}workbench.html", "Explore interactive checks")
 
 
 def build_presenter(deck: dict[str, Any], limit_counts: dict[str, int], labs: list[dict[str, Any]]) -> str:
@@ -507,6 +507,9 @@ def build_presenter(deck: dict[str, Any], limit_counts: dict[str, int], labs: li
     link, words = next_step(deck, prefix)
     minutes = deck.get("duration_min")
     meta = [f"{total} slides", f"about {minutes} minutes" if minutes else "", f"For: {deck.get('audience', '')}"]
+    first_kicker = first.get("kicker") or "Overview"
+    if first_kicker.upper().startswith("DECK-"):
+        first_kicker = "Overview"
 
     from deck_art import art_defs, deck_icon, deck_illustration
 
@@ -516,7 +519,7 @@ def build_presenter(deck: dict[str, Any], limit_counts: dict[str, int], labs: li
     icon = deck_icon(deck["code"])
     blocks = [f"""<section class="dv-slide dv-slide--first" id="s1" aria-labelledby="s1-h" data-slide>
   <div class="dv-slide__text">
-    <p class="hk-kicker"><span>{esc(deck['code'])}</span><span>Slide 1 of {total}</span></p>
+    <p class="hk-kicker"><span>{inline(first_kicker)}</span><span>Slide 1 of {total}</span></p>
     <h1 id="s1-h" class="dv-title">{inline(deck['title'])}</h1>
     <p class="dv-opening">{inline(opening)}</p>
     <p class="dv-meta">{' · '.join(esc(m) for m in meta if m)}</p>
@@ -553,22 +556,21 @@ def build_presenter(deck: dict[str, Any], limit_counts: dict[str, int], labs: li
   {_notes(s)}
 </section>""")
 
-    gate = ("Draft: no claim in this deck is approved yet (<code>claims_allowed = false</code>). "
-            "A person must finish the Meaning Review first.")
+    gate = ("Draft briefing awaiting human review before external citation.")
     return f"""<!doctype html>
 <html lang="en">
 <head>
   <meta charset="utf-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1" />
-  <title>{esc(deck['code'])}: {esc(deck['title'])} · Slide deck</title>
+  <title>{esc(deck['title'])} · Briefing</title>
   {kit_links(prefix)}
 </head>
 <body class="dv-page{' dv-page--art' if art else ''}">
   {art_defs() if art else ''}
   <a class="dv-skip" href="#s1">Skip to the first slide</a>
   <header class="dv-top">
-    <a class="dv-top__back" href="{prefix}decks.html">&larr; All slide decks</a>
-    <span class="dv-top__name">{f'<span class="dv-top__icon" aria-hidden="true">{icon}</span>' if icon else ''}<b>{esc(deck['code'])}</b> {esc(deck['title'])}</span>
+    <a class="dv-top__back" href="{prefix}decks.html">&larr; All briefings</a>
+    <span class="dv-top__name">{f'<span class="dv-top__icon" aria-hidden="true">{icon}</span>' if icon else ''}{esc(deck['title'])}</span>
     <span class="dv-top__end"><a class="dv-top__link" href="{prefix}pdf/decks/{esc(deck['slug'])}.pdf">PDF</a></span>
   </header>
   <div class="dv-controls" data-controls hidden>

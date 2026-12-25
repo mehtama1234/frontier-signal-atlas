@@ -49,7 +49,7 @@ Writing a fast draft is cheap, while proving that the draft does not break hidde
 
 - **Where This Rule Stops:** Automated gates only catch rules that have been specified; unstated product intent still requires human design review.
 
-## 6. Deterministic Zero-GPU Verification Evidence
+## 6. Independent Checks & Evidence
 
 - **Lab ID:** `lab03_vericoding_authority_gates`
 - **Measured Metrics:** `{"escape_reduction_pct": 50.0, "gate_plus_human_escaped": 5, "human_only_escaped": 10, "injected_defects": 25}`

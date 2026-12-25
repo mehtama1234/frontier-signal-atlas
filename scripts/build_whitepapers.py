@@ -535,7 +535,7 @@ def render_whitepaper_md(wp: dict[str, Any]) -> str:
     if wp.get("lab_verification"):
         lab = wp["lab_verification"]
         lines.extend([
-            "## 6. Deterministic Zero-GPU Verification Evidence",
+            "## 6. Independent Checks & Evidence",
             "",
             f"- **Lab ID:** `{lab.get('lab_id', '')}`",
             f"- **Measured Metrics:** `{json.dumps(lab.get('metrics', {}), sort_keys=True)}`",

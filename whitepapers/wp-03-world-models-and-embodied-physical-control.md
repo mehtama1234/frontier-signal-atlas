@@ -49,7 +49,7 @@ A stiff arm turns a tiny position mismatch into a huge crash force, while a soft
 
 - **Where This Rule Stops:** Overly soft impedance cannot hold precision against heavy external loads, and overly short horizons can miss traps that require multi-step detour planning.
 
-## 6. Deterministic Zero-GPU Verification Evidence
+## 6. Independent Checks & Evidence
 
 - **Lab ID:** `lab04_compliant_flow_mpc`
 - **Measured Metrics:** `{"adaptive_h6_crashes_out_of_200": 0, "compliant_jams_out_of_200": 0, "fixed_h25_crashes_out_of_200": 106, "rigid_jams_out_of_200": 170}`

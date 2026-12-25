@@ -1,24 +1,24 @@
 # DECK-07: Where Modern AI Is Headed (2026–2031): Today's Best Tools, Patents, Startups & Open Gaps
 
-> **16-Slide Plain-English Conference & Investor Guide · Patents, Startup Areas, Real Value & Open Opportunities**
+> **Where patents, funding, and customer spending are moving — and which hard problems stay open.**
 >
 > **For:** Conferences, Investors, Company Leaders & Deep-Tech Founders · **Length:** about 35 minutes, 16 slides · `review_status: draft_awaiting_meaning_review` · `claims_allowed: false` (no claim is approved until a person finishes the Meaning Review)
 
 ---
 ## Slide 1: Where Modern AI Is Headed (2026–2031): Today's Best Tools, Patents, Startups & Open Gaps
-*Big-Picture Field Guide · DECK-07 · about 2.0 minutes*
+*Research, Patents & Startups (2026–2031) · about 2.0 minutes*
 
-**A Simple Plain-English Map of Real Problems, What Customers Pay For & Open Opportunities**
+**Where patents, funding, and customer spending are moving — and which hard problems stay open.**
 
-- Built from 94 tracked research trends, WIPO July 2026 patent counts, and Crunchbase Dec 2026 funding data
-- Covers 6 startup areas: Exact Checkers, Memory & Power, Checked Code, Tool Locks, Robots & Science Labs
-- Written in simple everyday words with zero jargon, zero analogies, and custom drawings on every slide
-- Draft deck: review_status = draft_awaiting_meaning_review (claims_allowed = false)
+- Global generative AI patent families nearly tripled from ~14,000 in 2023 to over 37,000 in 2025 (WIPO)
+- Core AI funding outside the top two labs jumped from $29B in 2025 to $97B in 2026 (Crunchbase)
+- Six areas lead the next five years: exact checks, memory & power, checked code, tool locks, robots, and science labs
+- As generating text gets cheap, lasting value moves to physical limits, exact checks, and real-world failure data
 
-> **Speaker Notes:** Set the stage for anyone in the room without assuming technical background: this deck shows where AI research is headed over the next 3 to 5 years, what startups are building, and which big gaps are still open.
+> **Speaker Notes:** Set the stage without assuming technical background: this briefing shows where AI research is headed over the next 3 to 5 years, what startups are building, and which big gaps are still open.
 
 ---
-## Slide 2: Which Hard Walls Take Over During the Next Five Years
+## Slide 2: Which Bottlenecks Take Over During the Next Five Years
 *Next 3–5 Years (2026–2031) · about 2.5 minutes*
 
 **Generating text is getting cheap; checking answers, power limits, safe physical touch, and lab speed take over.**
@@ -27,7 +27,7 @@
 - 2028–2029: Power grids, chip cooling, multi-helper handoffs, tricky physical touch, and real lab speed
 - 2030–2031: Watt-aware computer grids, checked code factories, and labs that learn from failed runs
 
-> **Speaker Notes:** Walk across the three columns of the 2026–2031 roadmap: each time one hard wall gets fixed, the next physical or logical limit becomes the main opportunity.
+> **Speaker Notes:** Walk across the three columns of the 2026–2031 roadmap: each time one bottleneck gets fixed, the next physical or logical limit becomes the main opportunity.
 
 ---
 ## Slide 3: Published Generative AI Patents Nearly Tripled From 2023 to 2025
@@ -56,7 +56,7 @@
 
 ---
 ## Slide 5: Checking & Reasoning Startups: Exact Pass-Fail Tests Beat Loose Judges
-*Startup Area 1 · Exact Checkers · about 2.5 minutes*
+*Exact Checkers · about 2.5 minutes*
 
 **Problem: Trying more guesses finds loopholes in loose graders unless an exact test checks every answer.**
 
@@ -68,7 +68,7 @@
 
 ---
 ## Slide 6: Memory, Serving & Energy Startups: Moving Fewer Bytes & Using Less Power
-*Startup Area 2 · Memory, Chips & Power · about 2.5 minutes*
+*Memory, Chips & Power · about 2.5 minutes*
 
 **Problem: Fast chips sit waiting on memory wires while data centers hit cooling and electricity limits.**
 
@@ -80,7 +80,7 @@
 
 ---
 ## Slide 7: Software Factory Startups: Clearing the Human Code-Review Jam
-*Startup Area 3 · Checked Code Factories · about 2.5 minutes*
+*Checked Code Factories · about 2.5 minutes*
 
 **Problem: Writing code ten times faster overwhelms engineers when quiet bugs slip through unchecked.**
 
@@ -92,7 +92,7 @@
 
 ---
 ## Slide 8: Safety & Governance Startups: Hard Tool Locks Over Polite Instructions
-*Startup Area 4 · Safe Tool Locks · about 2.5 minutes*
+*Safe Tool Locks · about 2.5 minutes*
 
 **Problem: Polite text rules can be tricked; companies need hard locks before letting helpers touch live systems.**
 
@@ -104,7 +104,7 @@
 
 ---
 ## Slide 9: Physical AI & Sensing Startups: Soft-Touch Control Beats Pretty Video Demos
-*Startup Area 5 · Robots & Real Sensors · about 2.5 minutes*
+*Robots & Real Sensors · about 2.5 minutes*
 
 **Problem: Stiff robots jam on tiny bumps and long unchecked video guesses drift into crashes.**
 
@@ -116,7 +116,7 @@
 
 ---
 ## Slide 10: Science & Bio Startups: Built-In Physical Laws & Failed-Run Data
-*Startup Area 6 · Science, Bio & Materials · about 2.5 minutes*
+*Science, Bio & Materials · about 2.5 minutes*
 
 **Problem: Real lab tests cost a lot, and models trained only on past wins fail in the real furnace.**
 
@@ -139,19 +139,19 @@
 > **Speaker Notes:** Walk through the custom isometric drawing: power and chips feed live physical and bio sensors into a closed-loop check.
 
 ---
-## Slide 12: 2x2 Open-Gap Map: Crowded Products vs. Unclaimed Hard-Wall Moats
-*The Open-Gap Map · about 2.5 minutes*
+## Slide 12: Where Startups Crowd vs. Where Open Problems Remain
+*Crowded vs. Open · about 2.5 minutes*
 
-**Skip crowded wrapper tools; build where a real physical or logical wall protects lasting value.**
+**Skip crowded wrapper tools; build where a real physical or logical bottleneck protects lasting value.**
 
 - Crowded bottom-left: plain chat wrappers, basic prompt filters, raw GPU rental, simple autocomplete
 - Open top-right: exact pass-fail checkers, memory routers, change-rule maps, hard tool locks
 - Deepest physical barriers: soft-touch robot stacks and failed-run closed-loop science labs
 
-> **Speaker Notes:** Use this 2x2 visual map as the centerpiece slide when discussing startup strategy with investors or company leaders.
+> **Speaker Notes:** Use this visual map when discussing startup strategy with investors or company leaders.
 
 ---
-## Slide 13: Lasting Value vs. Easy-to-Copy: Four Real Barriers Across All 6 Areas
+## Slide 13: Lasting Value vs. Easy-to-Copy: Four Real Barriers
 *What Protects Each Startup · about 2.5 minutes*
 
 **Durable companies combine at least two hard barriers: exact checks, hardware/power, failure data, or patents.**
@@ -168,7 +168,7 @@
 
 **Ask any startup or vendor these five direct questions before investing or buying.**
 
-- 1. Which of the six physical or logical walls does your product actually remove?
+- 1. Which physical or logical bottleneck does your product actually remove?
 - 2. What exact pass-fail test proves your system works without a noisy judge?
 - 3. What happens to your cost per finished task if base AI models get 10x cheaper?
 - 4. What private failure data, hardware link, or patent stops big clouds from copying you?
@@ -176,25 +176,25 @@
 > **Speaker Notes:** Question 5 on the flowchart: What exact test would prove your product wrong and make you stop?
 
 ---
-## Slide 15: What This Deck Does NOT Claim
+## Slide 15: What This Briefing Does Not Claim
 *Honest Limits · about 2.0 minutes*
 
 **Stating exact limits up front builds far more trust than guessing unverified numbers.**
 
 - No guessed startup valuations, yearly sales estimates, or unverified market-size totals
 - WIPO patent counts publish ~18 months after filing and count patent families, not legal breadth
-- Every claim stays marked draft_awaiting_meaning_review (claims_allowed = false) until human sign-off
+- All figures come only from cited public WIPO and Crunchbase reports and await human sign-off
 
-> **Speaker Notes:** Point directly to the pinned source file `research/startup-patent-landscape-2026.md` so anyone can check every WIPO and Crunchbase number.
+> **Speaker Notes:** Point directly to the cited WIPO July 2026 and Crunchbase Dec 2026 reports so anyone can check every number.
 
 ---
-## Slide 16: Download Every Guide, Deck & Laptop Check
-*Full Kit & Live Demos · about 2.5 minutes*
+## Slide 16: How to Act on This Shift Today
+*Key Takeaway · about 2.5 minutes*
 
-**All 9 Plain-English Guides, 8 Slide Decks (PDF + PowerPoint) & Laptop Checks are ready to test.**
+**Generating text is no longer scarce. The next five years belong to teams that remove real physical and logical bottlenecks.**
 
-- Open the Press Kit (`site/press-kit.html`) for all 16:9 Vector PDF and editable PowerPoint downloads
-- Read companion guides `WP-00` through `WP-08` with 3–5 year outlooks and buyer maps
-- Challenge any claim or run laptop checks directly in Frontier Signal Studio
+- Founders: pick a hard limit (checking, memory, power, tool safety, contact, or lab data) that gains value as models get cheaper
+- Investors: ask for an exact pass-fail test, a hardware or failure-data barrier, and a clear stop condition
+- Buyers: demand hard tool locks, clear cost per finished task, and repeatable proof before rolling out to live teams
 
-> **Speaker Notes:** Open for Q&A: invite anyone in the room to pick one of the six startup areas and walk through its hard wall and open gap live.
+> **Speaker Notes:** Open for Q&A: invite anyone in the room to pick one of the six startup areas and walk through its bottleneck and open gap live.

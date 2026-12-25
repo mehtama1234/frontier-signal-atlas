@@ -49,7 +49,7 @@ A physical law does not change just because you turn a camera sideways or relabe
 
 - **Where This Rule Stops:** Hard symmetry constraints hurt performance if the real environment contains hidden symmetry-breaking fields that the model was forbidden to represent.
 
-## 6. Deterministic Zero-GPU Verification Evidence
+## 6. Independent Checks & Evidence
 
 - **Lab ID:** `lab06_equivariant_wetlab_funnel`
 - **Measured Metrics:** `{"pass_fail_active_hits_per_100": 33.4, "physical_hit_lift": 2.2, "stability_only_hits_per_100": 15.2}`

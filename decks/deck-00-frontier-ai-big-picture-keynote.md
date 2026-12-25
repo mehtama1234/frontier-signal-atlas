@@ -190,27 +190,27 @@
 > **Speaker Notes:** This slide matches the before-and-after board `CnBeforeAfterBoard` in the interactive Next.js presenter. Next.js is a toolkit for building websites.
 
 ---
-## Slide 15: What This Talk Does Not Show
-*Honest scope and review step · about 2.5 minutes*
+## Slide 15: What This Keynote Does Not Claim
+*Honest Limits · about 2.5 minutes*
 
-**State the limits of the evidence at the start.**
+**Stating exact limits up front builds far more trust than guessing unverified numbers.**
 
-- The laptop runs check cause and effect in small models. They are not timing tests on full-size computer clusters.
-- All 94 trends (Measured), 16 papers (Measured) and 9 whitepapers (Measured) are still drafts. Each keeps `draft_awaiting_meaning_review` and `claims_allowed = false`.
-- The talk claims no private model weights, no private customer records and no unchecked future dates. Model weights are the stored numbers a model learns.
-- Every main claim names a test that could prove it wrong. New evidence can retire the claim.
+- Small-scale tests check cause-and-effect behavior, not full data-center speed benchmarks.
+- All findings are draft research awaiting human review before external citation.
+- No private model weights, customer logs, or unverified future dates are claimed.
+- Every claim comes with a clear test that can prove it wrong on new evidence.
 
-> **Speaker Notes:** Reviewers and senior researchers often ask for this slide. Saying what the evidence does not prove helps them judge what it does prove.
+> **Speaker Notes:** Stating what your evidence does not prove builds far more trust than claiming perfection.
 
 ---
-## Slide 16: Read, Run and Challenge the Atlas
-*Questions and next steps · about 3.5 minutes*
+## Slide 16: Six Practical Questions for Any AI Plan
+*Key Takeaway · about 3.5 minutes*
 
-**Every slide, whitepaper, drawing and lab can be rebuilt without an internet connection.**
+**Before buying or building, identify which physical or logical limit actually holds your system back.**
 
-- Read the 9 plain-language whitepapers, WP-00 to WP-08 (Measured).
-- Open the 5 track decks: AtlasOS, FabricOS, AgentOS, World-Action OS and Autonomous Science OS (Measured).
-- Run `python3 scripts/validate_all.py`. It checks the source hashes and review gates, reruns the stress tests and reference programs, and rebuilds the output files.
-- Challenge any claim: open the Meaning Review workbench and record Accept, Revise or Reject.
+- Name the real bottleneck: missing facts, memory speed, feedback delay, sample gaps, hard safety rules, or loose graders.
+- Match the fix to the bottleneck instead of buying a larger base model.
+- Demand a clear pass-fail test and a hard tool lock before touching live systems.
+- Log every failed run so real-world mistakes make your next version stronger.
 
-> **Speaker Notes:** Open for questions. Ask someone in the audience to name a hard failure in their own system. Then work out together which of the six limits holds it back. End by pointing to the whitepapers and the workbench as the next place to go.
+> **Speaker Notes:** Open for questions. Invite the audience to name a hard failure in their own system and identify which bottleneck is causing it.

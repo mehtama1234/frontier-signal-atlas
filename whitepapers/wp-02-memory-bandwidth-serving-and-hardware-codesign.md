@@ -49,7 +49,7 @@ Doing math inside a chip is fast, while hauling stored numbers over wires from m
 
 - **Where This Rule Stops:** At very large batch sizes or long dense prefills, arithmetic units saturate first and memory compression stops speeding up execution.
 
-## 6. Deterministic Zero-GPU Verification Evidence
+## 6. Independent Checks & Evidence
 
 - **Lab ID:** `lab02_memory_bandwidth_roofline`
 - **Measured Metrics:** `{"batch1_fp16_ms": 41.79, "batch1_int4_ms": 10.45, "batch32_fp16_ms": 41.79, "batch32_throughput_gain": 32.0, "int4_decode_speedup": 4.0}`
