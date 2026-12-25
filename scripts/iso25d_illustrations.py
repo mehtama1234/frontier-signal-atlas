@@ -10,6 +10,7 @@ floor shadows, cutaway planes, signal pipes) for:
 """
 from __future__ import annotations
 
+import hashlib
 import html
 import math
 from typing import Any
@@ -204,14 +205,15 @@ def _callout(x: float, y: float, title: str, subtitle: str = "", color: str = "#
 def _svg_frame(title: str, subtitle: str, badge: str, accent: str, body: str, width: int = 560, height: int = 330) -> str:
     badge_txt = badge.upper()
     pill_w = max(136, min(285, len(badge_txt) * 6 + 26))
+    glow_id = f"isoGlow-{hashlib.sha256(title.encode('utf-8')).hexdigest()[:8]}"
     return f"""<svg viewBox="0 0 {width} {height}" role="img" aria-label="{html.escape(title)}" class="iso25d-svg" xmlns="http://www.w3.org/2000/svg" style="width:100%;height:auto;display:block;border-radius:10px;background:linear-gradient(155deg,#fffdf9 0%,#faf6f0 55%,#f2e8da 100%);border:1px solid #d5c7b4;">
   <defs>
-    <radialGradient id="isoGlow-{abs(hash(title)) % 99999}" cx="50%" cy="52%" r="54%">
+    <radialGradient id="{glow_id}" cx="50%" cy="52%" r="54%">
       <stop offset="0%" stop-color="{accent}" stop-opacity="0.10" />
       <stop offset="100%" stop-color="{accent}" stop-opacity="0" />
     </radialGradient>
   </defs>
-  <rect x="0" y="0" width="{width}" height="{height}" fill="url(#isoGlow-{abs(hash(title)) % 99999})" />
+  <rect x="0" y="0" width="{width}" height="{height}" fill="url(#{glow_id})" />
   <rect x="16" y="12" width="{pill_w}" height="21" rx="10.5" fill="#efe7dc" stroke="{accent}" stroke-opacity="0.65" stroke-width="0.9" />
   <text x="{16 + pill_w / 2:.1f}" y="25.8" text-anchor="middle" font-size="8.8" font-weight="700" letter-spacing="0.05em" fill="{accent}" font-family="-apple-system,BlinkMacSystemFont,Segoe UI,sans-serif">{html.escape(badge_txt)}</text>
   <text x="{width - 16}" y="25.5" text-anchor="end" font-size="8.8" fill="#66584f" font-family="ui-monospace,SFMono-Regular,monospace">2.5D DIAGRAM</text>
