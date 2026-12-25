@@ -1,60 +1,62 @@
 <!doctype html>
-<html lang="en">
+<html lang="en" data-theme="light">
 <head>
   <meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Signal-Desk OS · Master Research, Startup &amp; Patent Keynote</title>
+  <title>Signal-Desk OS · Sense-to-Silicon Master Keynote</title>
+  <link rel="stylesheet" href="s2s/kit/s2s-tokens.css">
   <style>
-    :root { --paper:#f3ede2; --card:#fbf7f0; --sand:#ece4d5; --ink:#2b2622; --muted:#5a5047; --espresso:#3a2e26; --rust:#9a4a22; --rule:#d7cbb8; }
-    body.dark-mode { --paper:#1c1815; --card:#26211d; --sand:#322b25; --ink:#f3ede2; --muted:#c4b6a6; --espresso:#f3ede2; --rule:#473d35; }
-    body.projector-mode { --paper:#ffffff; --card:#ffffff; --sand:#f4f4f4; --ink:#000000; --espresso:#000000; --muted:#222222; --rule:#111111; }
+
+    @font-face { font-family:'Fraunces'; src:url('s2s/fonts/fraunces-latin-400-normal.woff2') format('woff2'); font-weight:400 700; font-style:normal; font-display:swap; }
+    @font-face { font-family:'Fraunces'; src:url('s2s/fonts/fraunces-latin-400-italic.woff2') format('woff2'); font-weight:400 700; font-style:italic; font-display:swap; }
+    @font-face { font-family:'Inter Tight'; src:url('s2s/fonts/inter-tight-latin-400-normal.woff2') format('woff2'); font-weight:400; font-style:normal; font-display:swap; }
+    @font-face { font-family:'Inter Tight'; src:url('s2s/fonts/inter-tight-latin-500-normal.woff2') format('woff2'); font-weight:500 700; font-style:normal; font-display:swap; }
+    @font-face { font-family:'JetBrains Mono'; src:url('s2s/fonts/jetbrains-mono-latin-400-normal.woff2') format('woff2'); font-weight:400; font-style:normal; font-display:swap; }
+    @font-face { font-family:'JetBrains Mono'; src:url('s2s/fonts/jetbrains-mono-latin-500-normal.woff2') format('woff2'); font-weight:500 700; font-style:normal; font-display:swap; }
+
+    body.projector-mode { --s2s-page:#ffffff; --s2s-paper:#ffffff; --s2s-sand:#f4f4f4; --s2s-ink:#000000; --s2s-espresso:#000000; --s2s-muted:#222222; --s2s-line:#111111; }
     * { box-sizing:border-box; }
-    html, body { margin:0; padding:0; background:var(--paper); color:var(--ink); font-family:"Segoe UI",system-ui,-apple-system,sans-serif; overflow-x:hidden; }
-    .topbar { background:#2b2622; color:#f3ede2; height:48px; padding:0 16px; display:flex; align-items:center; justify-content:space-between; gap:10px; white-space:nowrap; overflow-x:auto; }
-    .topbar .brand { font-family:Georgia,serif; font-weight:700; font-size:0.96rem; }
+    html, body { margin:0; padding:0; background:var(--s2s-page); color:var(--s2s-ink); font-family:var(--s2s-sans); overflow-x:hidden; }
+    .topbar { background:var(--s2s-espresso); color:#f4ede1; height:48px; padding:0 16px; display:flex; align-items:center; justify-content:space-between; gap:10px; white-space:nowrap; overflow-x:auto; }
+    .topbar .brand { font-family:var(--s2s-serif); font-size:1rem; letter-spacing:0.01em; }
     .ctrls { display:flex; align-items:center; gap:6px; }
-    .ctrls a, .ctrls button, .ctrls select { color:#f3ede2; background:transparent; border:1px solid #63574d; border-radius:5px; padding:4px 8px; font-size:0.78rem; font-weight:600; text-decoration:none; cursor:pointer; }
-    .ctrls button.on { background:#9a4a22; border-color:#9a4a22; color:#fff; }
-    .ctrls select { background:#2b2622; max-width:170px; }
+    .ctrls a, .ctrls button, .ctrls select { font-family:var(--s2s-mono); color:#f4ede1; background:transparent; border:1px solid #6b5b4f; border-radius:var(--s2s-radius); padding:4px 8px; font-size:0.75rem; text-decoration:none; cursor:pointer; }
+    .ctrls button.on { background:var(--s2s-rust); border-color:var(--s2s-rust); color:#fff; }
+    .ctrls select { background:var(--s2s-espresso); max-width:170px; }
     .prog-track { height:3px; background:#473d35; width:100%; }
-    .prog-fill { height:3px; background:#9a4a22; width:5%; transition:width 0.2s ease; }
+    .prog-fill { height:3px; background:var(--s2s-rust); width:5%; transition:width 0.2s var(--s2s-ease); }
     .stage { max-width:1090px; margin:18px auto; padding:0 16px 36px; }
-    .slide { display:none; background:var(--card); border:1px solid var(--rule); border-top:4px solid var(--rust); border-radius:10px; padding:22px 28px; min-height:560px; box-shadow:0 8px 24px -12px rgba(43,38,34,0.16); }
+    .slide { display:none; background:var(--s2s-paper); border:var(--s2s-line-w) solid var(--s2s-line); border-top:4px solid var(--s2s-rust); border-radius:var(--s2s-radius); padding:22px 28px; min-height:560px; box-shadow:0 10px 26px -12px var(--s2s-plate-shadow); }
     .slide.active { display:flex; flex-direction:column; justify-content:space-between; }
     .stage.grid-mode { display:grid; grid-template-columns:repeat(auto-fit,minmax(320px,1fr)); gap:16px; max-width:1320px; }
     .stage.grid-mode .slide { display:block; min-height:auto; cursor:pointer; }
-    .s-meta { display:flex; justify-content:space-between; align-items:center; font-size:0.76rem; color:var(--muted); }
-    .step-whisper { font-family:Consolas,monospace; text-transform:uppercase; letter-spacing:0.06em; }
-    .s-tag { background:var(--sand); color:var(--espresso); padding:2px 9px; border-radius:999px; font-weight:700; }
-    .double-rule { border:none; border-top:1px solid var(--rule); border-bottom:1px solid var(--rule); height:3px; margin:7px 0 11px; }
-    h1 { margin:0 0 6px; font-family:Georgia,"Times New Roman",serif; font-size:clamp(1.32rem,2.4vw,1.92rem); color:var(--espresso); line-height:1.2; }
-    .subhead { margin:0 0 14px; font-family:Georgia,"Times New Roman",serif; font-style:italic; font-size:0.98rem; color:var(--muted); line-height:1.42; }
-    .s-body { font-size:0.94rem; line-height:1.52; flex:1; }
-    .exec-strip { margin-top:14px; padding:9px 12px; background:var(--sand); border-left:3px solid var(--rust); border-radius:5px; font-size:0.84rem; color:var(--espresso); }
-    .kpi-strip { display:grid; grid-template-columns:repeat(auto-fit,minmax(160px,1fr)); gap:12px; margin:12px 0; }
-    .kpi { background:var(--sand); border:1px solid var(--rule); border-radius:8px; padding:14px; }
-    .kpi.focal { border:2px solid var(--rust); background:var(--card); }
-    .kpi .kv { font-family:Georgia,serif; font-size:1.85rem; font-weight:700; color:var(--espresso); }
-    .kpi.focal .kv { color:var(--rust); }
-    .kpi .kl { font-size:0.78rem; color:var(--muted); margin-top:2px; font-weight:600; }
-    .boundary-note { font-size:0.82rem; color:var(--muted); border-left:3px dashed var(--rule); padding:8px 12px; background:var(--paper); border-radius:5px; margin-top:10px; }
-    .step-cards { display:grid; grid-template-columns:repeat(auto-fit,minmax(180px,1fr)); gap:10px; }
-    .sc { background:var(--paper); border:1px solid var(--rule); border-radius:8px; padding:12px; font-size:0.86rem; }
-    .sc p { margin:5px 0 0; color:var(--muted); }
-    .sn { display:inline-block; background:var(--rust); color:#fff; width:21px; height:21px; line-height:21px; text-align:center; border-radius:999px; font-size:0.74rem; font-weight:700; margin-right:6px; }
-    .plate-img { max-height:365px; width:auto; max-width:100%; height:auto; margin:4px auto; border-radius:8px; border:1px solid var(--rule); display:block; }
-    .icon-grid { display:grid; grid-template-columns:repeat(auto-fit,minmax(290px,1fr)); gap:12px; }
-    .icard { background:var(--paper); border:1px solid var(--rule); border-radius:8px; padding:13px; }
-    .ihead { display:flex; align-items:center; gap:8px; color:var(--rust); margin-bottom:5px; }
-    .ihead strong { color:var(--espresso); font-size:0.92rem; }
-    .icard p { margin:0; font-size:0.86rem; color:var(--ink); }
-    .clean-tbl { width:100%; border-collapse:collapse; font-size:0.82rem; }
-    .clean-tbl th, .clean-tbl td { border-bottom:1px solid var(--rule); padding:7px 6px; text-align:left; vertical-align:top; }
-    .clean-tbl th { background:var(--sand); color:var(--espresso); }
-    .st-wait { display:inline-block; font-family:Consolas,monospace; font-size:0.72rem; padding:2px 7px; border:1px dashed var(--rust); color:var(--rust); border-radius:4px; }
+    .s-meta { display:flex; justify-content:space-between; align-items:center; color:var(--s2s-muted); }
+    .s-tag { font-family:var(--s2s-mono); font-size:0.72rem; background:var(--s2s-sand); color:var(--s2s-ink); padding:2px 9px; border-radius:999px; }
+    .double-rule { border:none; border-top:1px solid var(--s2s-line); border-bottom:1px solid var(--s2s-line); height:3px; margin:7px 0 11px; }
+    h1 { margin:0 0 5px; font-family:var(--s2s-serif); font-weight:400; font-size:clamp(1.38rem,2.4vw,1.95rem); color:var(--s2s-ink); line-height:1.18; }
+    .subhead { margin:0 0 10px; font-family:var(--s2s-serif); font-style:italic; font-size:0.98rem; color:var(--s2s-muted); line-height:1.4; }
+    .why-q { background:var(--s2s-sand); border-left:3px solid var(--s2s-espresso); padding:7px 11px; border-radius:4px; font-size:0.88rem; margin-bottom:12px; color:var(--s2s-ink); }
+    .s-body { font-size:0.94rem; line-height:1.5; flex:1; }
+    .exec-strip { margin-top:12px; padding:8px 12px; background:var(--s2s-sand); border-left:3px solid var(--s2s-rust); border-radius:4px; font-size:0.86rem; color:var(--s2s-ink); }
+    .kpi-strip { display:grid; grid-template-columns:repeat(auto-fit,minmax(160px,1fr)); gap:12px; margin:14px 0; }
+    .kpi { background:var(--s2s-sand); border:1.5px solid var(--s2s-line); border-radius:var(--s2s-radius); padding:14px; }
+    .kpi.focal { border:2px solid var(--s2s-rust); background:var(--s2s-paper); }
+    .kpi .kv { font-family:var(--s2s-serif); font-size:1.95rem; color:var(--s2s-ink); }
+    .kpi.focal .kv { color:var(--s2s-rust); }
+    .kpi .kl { font-size:0.82rem; color:var(--s2s-muted); margin-top:3px; }
+    .plate-img { max-height:330px; width:auto; max-width:100%; height:auto; margin:4px auto; border-radius:var(--s2s-radius); border:1.5px solid var(--s2s-line); display:block; }
+    .fp-grid { display:grid; grid-template-columns:repeat(auto-fit,minmax(290px,1fr)); gap:11px; }
+    .fp-card { background:var(--s2s-page); border:1.5px solid var(--s2s-line); border-radius:var(--s2s-radius); padding:12px; }
+    .fhead { display:flex; align-items:center; gap:7px; color:var(--s2s-rust); margin-bottom:4px; }
+    .fhead strong { color:var(--s2s-ink); font-size:0.9rem; }
+    .fp-card p { margin:0; font-size:0.88rem; }
+    .clean-tbl { width:100%; border-collapse:collapse; font-size:0.83rem; }
+    .clean-tbl th, .clean-tbl td { border-bottom:1px solid var(--s2s-line); padding:7px 6px; text-align:left; vertical-align:top; }
+    .clean-tbl th { font-family:var(--s2s-mono); font-size:0.74rem; background:var(--s2s-sand); color:var(--s2s-ink); }
+    .st-wait { display:inline-block; font-family:var(--s2s-mono); font-size:0.72rem; padding:2px 7px; border:1px dashed var(--s2s-rust); color:var(--s2s-rust); border-radius:4px; }
     .link-grid { display:grid; grid-template-columns:repeat(auto-fit,minmax(260px,1fr)); gap:12px; margin-top:10px; }
-    .lbtn { display:block; background:var(--sand); border:1px solid var(--rule); border-left:4px solid var(--rust); color:var(--espresso); text-decoration:none; padding:14px; border-radius:8px; font-weight:700; font-size:0.9rem; }
-    code { background:var(--sand); padding:1px 5px; border-radius:4px; font-size:0.8rem; }
-    .notes { display:none; margin-top:12px; padding:10px 12px; background:var(--paper); border:1px dashed var(--rule); border-radius:8px; font-size:0.84rem; color:var(--muted); }
+    .lbtn { display:block; background:var(--s2s-sand); border:1.5px solid var(--s2s-line); border-left:4px solid var(--s2s-rust); color:var(--s2s-ink); text-decoration:none; padding:14px; border-radius:var(--s2s-radius); font-weight:600; }
+    code { font-family:var(--s2s-mono); background:var(--s2s-sand); padding:1px 5px; border-radius:4px; font-size:0.78rem; }
+    .notes { display:none; margin-top:10px; padding:10px 12px; background:var(--s2s-page); border:1px dashed var(--s2s-line); border-radius:var(--s2s-radius); font-size:0.82rem; color:var(--s2s-muted); }
     body.show-notes .notes { display:block; }
     @media (max-width:640px) { .slide { padding:16px; } .clean-tbl { display:block; overflow-x:auto; } }
     @media print { .topbar, .prog-track { display:none; } .slide { display:block !important; page-break-after:always; min-height:auto; box-shadow:none; } }
@@ -62,14 +64,14 @@
 </head>
 <body>
   <header class="topbar">
-    <div class="brand">Signal-Desk OS · Master Investor &amp; Conference Deck</div>
+    <div class="brand">Sense-to-Silicon · Master First-Principles Keynote</div>
     <div class="ctrls">
       <a href="fleet.html">Fleet</a>
       <a href="master-whitepaper.html">Whitepaper</a>
       <select id="jumpSel" aria-label="Jump to slide"></select>
       <button id="prevBtn" type="button">&larr;</button>
       <button id="nextBtn" type="button">&rarr;</button>
-      <button id="langBtn" type="button" title="Toggle Plain words vs Technical codes">Plain &#8596; Tech</button>
+      <button id="langBtn" type="button">Plain &#8596; Tech</button>
       <button id="notesBtn" type="button">Notes</button>
       <button id="gridBtn" type="button">Grid</button>
       <button id="darkBtn" type="button">Dark</button>
@@ -80,415 +82,252 @@
   </header>
   <div class="prog-track"><div class="prog-fill" id="progFill"></div></div>
   <main class="stage" id="stage">    <section class="slide active" data-idx="0">
-      <div class="s-meta"><span class="step-whisper">Slide 01 of 20</span><span class="s-tag">Executive Thesis</span></div>
+      <div class="s-meta"><span class="s2s-eyebrow">Slide 01 of 20 · information</span><span class="s-tag">Zero-Background Reset</span></div>
       <hr class="double-rule">
-      <h1>Generation Is Commoditizing; Independent Verification Now Captures Durable Moats</h1>
-      <p class="subhead">A unified evidence synthesis across 8 flagship courses (70 Zero-GPU labs), 9,142 industry-SOTA records, 40 AI-for-R&amp;D startups ($23.14B), and 24 Patent-Forge disclosures.</p>
+      <h1>Five Everyday Steps Explain Where Frontier AI Succeeds and Where It Breaks</h1>
+      <p class="subhead">Even with zero training in chips, biology, or math, these five plain steps separate real engineering moats from short-lived demos.</p>
+      <div class="why-q"><strong>Why-Question:</strong> Why do impressive AI demos still fail when teams put them into real factories, hospitals, or power grids?</div>
       <div class="s-body"><div class="kpi-strip">
-           <div class="kpi"><div class="kv">8</div><div class="kl" data-plain="Flagship Courses (70 Labs)" data-tech="Signal-Desk Fleet">Flagship Courses (70 Labs)</div></div>
-           <div class="kpi"><div class="kv">9,142</div><div class="kl" data-plain="Verified Research Records" data-tech="industry-SOTA Corpus">Verified Research Records</div></div>
-           <div class="kpi"><div class="kv">$23.14B</div><div class="kl" data-plain="40 AI-for-R&amp;D Startups" data-tech="8 R&amp;D Clusters">40 AI-for-R&amp;D Startups</div></div>
-           <div class="kpi focal"><div class="kv">24</div><div class="kl" data-plain="Patent Whitespace Drafts" data-tech="Patent-Forge IDPs">Patent Whitespace Drafts</div></div>
-         </div>
-         <p class="boundary-note"><strong>What this deck does not show:</strong> Not legal freedom-to-operate (FTO) or investment advice. Patent Counsel and Domain SME sign-offs remain explicitly tagged <code>Waiting on review</code>.</p></div>
-      <div class="exec-strip"><strong>Takeaway:</strong> Bottom line: Model weights are getting cheaper every quarter; verified physical, lab, and safety boundaries compound real value.</div>
-      <aside class="notes"><strong>Speaker Notes:</strong> Open with the core thesis immediately—no generic welcome slide.</aside>
+          <div class="kpi"><div class="kv s2s-num">8</div><div class="kl" data-plain="Flagship Courses (70 Labs)" data-tech="Signal-Desk Fleet">Flagship Courses (70 Labs)</div></div>
+          <div class="kpi"><div class="kv s2s-num">9,142</div><div class="kl" data-plain="Verified Research Records" data-tech="industry-SOTA Corpus">Verified Research Records</div></div>
+          <div class="kpi"><div class="kv s2s-num">$23.14B</div><div class="kl" data-plain="40 AI-for-R&amp;D Startups" data-tech="8 R&amp;D Clusters">40 AI-for-R&amp;D Startups</div></div>
+          <div class="kpi focal"><div class="kv s2s-num">24</div><div class="kl" data-plain="Patent Whitespace Drafts" data-tech="Patent-Forge IDPs">Patent Whitespace Drafts</div></div>
+        </div></div>
+      <div class="exec-strip"><strong>Takeaway:</strong> Writing drafts is now cheap; proving a draft works in reality is where lasting value lives.</div>
+      <aside class="notes"><strong>Verified Proof:</strong> Across 70 deterministic computer simulations in our 8 courses, removing independent checks always broke reliability. | <strong>Disproof Test:</strong> Remove the outside checker on any task and measure how fast hidden errors climb on unseen test cases.</aside>
     </section>
     <section class="slide" data-idx="1">
-      <div class="s-meta"><span class="step-whisper">Slide 02 of 20</span><span class="s-tag">Zero-Background Reset</span></div>
+      <div class="s-meta"><span class="s2s-eyebrow">Slide 02 of 20 · boundary_constraint</span><span class="s-tag">Plate 1 · Research Convergence</span></div>
       <hr class="double-rule">
-      <h1>Five Physical Realities Explain Where Frontier AI Succeeds and Where It Breaks</h1>
-      <p class="subhead">Even with zero background in chips, biology, or machine learning, these five steps separate real engineering moats from short-lived demos.</p>
-      <div class="s-body"><div class="step-cards">
-           <div class="sc"><span class="sn">1</span><strong>Generating drafts is cheap.</strong><p>Open and frontier models write code, molecules, and plans in seconds.</p></div>
-           <div class="sc"><span class="sn">2</span><strong>Checking reality is scarce.</strong><p>Every real win pairs AI generation with an independent non-AI verifier.</p></div>
-           <div class="sc"><span class="sn">3</span><strong>Physics caps software speed.</strong><p>Memory bandwidth, 800 VDC power racks, and cooling water set hard ceilings.</p></div>
-           <div class="sc"><span class="sn">4</span><strong>Capital crowds around models.</strong><p>79.6% of $23.14B chases giant models, leaving verification plumbing open.</p></div>
-           <div class="sc"><span class="sn">5</span><strong>Moats sit at the boundary.</strong><p>Our 24 patent disclosures target hardware, lab, and agent finality gates.</p></div>
-         </div></div>
-      <div class="exec-strip"><strong>Takeaway:</strong> Read only the bold lines above and you already have the entire 30-second executive pitch.</div>
-      <aside class="notes"><strong>Speaker Notes:</strong> Gives non-technical investors and technical SMEs one shared plain-English model.</aside>
+      <h1>Four Technical Frontiers All Depend on One Central Verification Bridge</h1>
+      <p class="subhead">Silicon and energy, robotics and world simulators, molecular biology, and human cognition all stall without outside checks.</p>
+      <div class="why-q"><strong>Why-Question:</strong> Why do four completely different fields—chips, robots, biology, and human learning—hit the exact same barrier?</div>
+      <div class="s-body"><img class="plate-img" src="assets/master/master_plate1_sota_convergence.jpg" alt="Architectural convergence pavilion"></div>
+      <div class="exec-strip"><strong>Takeaway:</strong> The central verification bridge—not any single model tower—keeps all four frontiers standing.</div>
+      <aside class="notes"><strong>Verified Proof:</strong> Confirmed across 8 flagship courses (316 indexed records and 74 primary arXiv papers). | <strong>Disproof Test:</strong> Compare end-to-end pass rates of unverified model outputs against verifier-gated outputs across all four fields.</aside>
     </section>
     <section class="slide" data-idx="2">
-      <div class="s-meta"><span class="step-whisper">Slide 03 of 20</span><span class="s-tag">Plate 1 · Research Convergence</span></div>
+      <div class="s-meta"><span class="s2s-eyebrow">Slide 03 of 20 · feedback_or_delay</span><span class="s-tag">Research SOTA · Corpus Depth</span></div>
       <hr class="double-rule">
-      <h1>Four Technical Frontiers All Converge on One Central Verification Bridge</h1>
-      <p class="subhead">Silicon &amp; energy, robotics &amp; world models, molecular biology, and human cognition fail without deterministic checks outside neural weights.</p>
-      <div class="s-body"><img class="plate-img" src="assets/master/master_plate1_sota_convergence.jpg" alt="Architectural convergence pavilion linking silicon, robotics, biology, and civic libraries across a central verification bridge"></div>
-      <div class="exec-strip"><strong>Takeaway:</strong> Visual takeaway: The rust verification bridge—not any single model tower—keeps all four wings standing.</div>
-      <aside class="notes"><strong>Speaker Notes:</strong> Walk left-to-right across the four wings and point to the central verification bridge.</aside>
+      <h1>9,142 Industry Research Records Show Closed-Loop Checks Replacing Open-Loop Guessing</h1>
+      <p class="subhead">Across 5,198 confirmed papers in speech, robotics, and energy sensing, teams are moving from one-shot prediction to live feedback control.</p>
+      <div class="why-q"><strong>Why-Question:</strong> Why are energy, robotics, and speech engineers shifting away from static models toward closed-loop systems?</div>
+      <div class="s-body"><svg viewBox="0 0 680 260" width="100%" role="img" aria-label="9,142 industry-SOTA Records" style="max-width:680px;height:auto;display:block;margin:6px auto;background:#fbf8f2;border:1.5px solid #dccfba;border-radius:6px;"><text x="20" y="24" fill="#211a16" font-family="Fraunces,Georgia,serif" font-size="13.5">industry-SOTA Corpus: 9,142 Records (5,198 Confirmed · 937 Full Papers)</text><line x1="206" y1="38" x2="206" y2="236" stroke="#dccfba" stroke-width="1.5"/><text x="196" y="61" text-anchor="end" fill="#211a16" font-family="Inter Tight,sans-serif" font-size="11.5" font-weight="500">Speech &amp; Audio</text><rect x="206" y="48" width="338" height="17" rx="3" fill="#3a2e26"/><text x="552" y="61" fill="#3a2e26" font-family="JetBrains Mono,monospace" font-size="10.5" font-weight="500">5,043</text><text x="196" y="88" text-anchor="end" fill="#211a16" font-family="Inter Tight,sans-serif" font-size="11.5" font-weight="500">Robotics &amp; Autonomy</text><rect x="206" y="75" width="325" height="17" rx="3" fill="#3a2e26"/><text x="539" y="88" fill="#3a2e26" font-family="JetBrains Mono,monospace" font-size="10.5" font-weight="500">3,589</text><text x="196" y="115" text-anchor="end" fill="#211a16" font-family="Inter Tight,sans-serif" font-size="11.5" font-weight="500">Energy / Compute / Sensing</text><rect x="206" y="102" width="227" height="17" rx="3" fill="#9b4019"/><text x="441" y="115" fill="#9b4019" font-family="JetBrains Mono,monospace" font-size="10.5" font-weight="500">305</text><text x="196" y="142" text-anchor="end" fill="#211a16" font-family="Inter Tight,sans-serif" font-size="11.5" font-weight="500">Embodied Robot Learning</text><rect x="206" y="129" width="159" height="17" rx="3" fill="#3a2e26"/><text x="373" y="142" fill="#3a2e26" font-family="JetBrains Mono,monospace" font-size="10.5" font-weight="500">55</text><text x="196" y="169" text-anchor="end" fill="#211a16" font-family="Inter Tight,sans-serif" font-size="11.5" font-weight="500">Safety &amp; Uncertainty</text><rect x="206" y="156" width="142" height="17" rx="3" fill="#3a2e26"/><text x="356" y="169" fill="#3a2e26" font-family="JetBrains Mono,monospace" font-size="10.5" font-weight="500">35</text><text x="196" y="196" text-anchor="end" fill="#211a16" font-family="Inter Tight,sans-serif" font-size="11.5" font-weight="500">Action Representation</text><rect x="206" y="183" width="138" height="17" rx="3" fill="#3a2e26"/><text x="352" y="196" fill="#3a2e26" font-family="JetBrains Mono,monospace" font-size="10.5" font-weight="500">32</text><text x="196" y="223" text-anchor="end" fill="#211a16" font-family="Inter Tight,sans-serif" font-size="11.5" font-weight="500">World Models &amp; Memory</text><rect x="206" y="210" width="114" height="17" rx="3" fill="#3a2e26"/><text x="328" y="223" fill="#3a2e26" font-family="JetBrains Mono,monospace" font-size="10.5" font-weight="500">17</text><text x="20" y="252" fill="#54493f" font-family="JetBrains Mono,monospace" font-size="9">Log-scaled · Rust highlights Energy, Compute &amp; Sensing (305) · Source: industry-SOTA/data/atlas-summary.json</text></svg></div>
+      <div class="exec-strip"><strong>Takeaway:</strong> Energy, power electronics, and physical sensing already anchor our research alongside software and robotics.</div>
+      <aside class="notes"><strong>Verified Proof:</strong> Verified in industry-SOTA/data/atlas-summary.json (9,142 total records; 5,198 confirmed; 937 full papers). | <strong>Disproof Test:</strong> Run an open-loop predictor against a sensor-feedback controller during a sudden load or friction jump.</aside>
     </section>
     <section class="slide" data-idx="3">
-      <div class="s-meta"><span class="step-whisper">Slide 04 of 20</span><span class="s-tag">Research SOTA · Corpus Depth</span></div>
-      <hr class="double-rule">
-      <h1>9,142 Industry-SOTA Records Show Closed-Loop Verification Replacing Open-Loop Prediction</h1>
-      <p class="subhead">Across 5,198 confirmed records (937 full papers), Speech (5,043), Robotics (3,589), and Energy/Compute/Sensing (305) hit the exact same control bottleneck.</p>
-      <div class="s-body"><svg viewBox="0 0 680 270" width="100%" role="img" aria-label="9,142 industry-SOTA Research Records by Domain" style="max-width:680px;height:auto;display:block;margin:8px auto;background:#fbf7f0;border:1px solid #d7cbb8;border-radius:8px;">
-  <text x="20" y="24" fill="#2b2622" font-family="Georgia,serif" font-size="13.5" font-weight="700">industry-SOTA Corpus: 9,142 Records (5,198 Confirmed · 937 Full Papers)</text>
-  <line x1="206" y1="40" x2="206" y2="246" stroke="#c9bba6" stroke-width="1.5"/>
-  <text x="196" y="63" text-anchor="end" fill="#2b2622" font-family="Segoe UI,sans-serif" font-size="11" font-weight="600">Speech &amp; Audio</text>
-  <rect x="206" y="50" width="338" height="17" rx="3" fill="#4a3f37"/>
-  <text x="552" y="63" fill="#4a3f37" font-family="Consolas,monospace" font-size="11" font-weight="700">5,043</text>
-  <text x="196" y="91" text-anchor="end" fill="#2b2622" font-family="Segoe UI,sans-serif" font-size="11" font-weight="600">Robotics &amp; Autonomy</text>
-  <rect x="206" y="78" width="325" height="17" rx="3" fill="#4a3f37"/>
-  <text x="539" y="91" fill="#4a3f37" font-family="Consolas,monospace" font-size="11" font-weight="700">3,589</text>
-  <text x="196" y="119" text-anchor="end" fill="#2b2622" font-family="Segoe UI,sans-serif" font-size="11" font-weight="600">Energy / Compute / Sensing</text>
-  <rect x="206" y="106" width="227" height="17" rx="3" fill="#9a4a22"/>
-  <text x="441" y="119" fill="#9a4a22" font-family="Consolas,monospace" font-size="11" font-weight="700">305</text>
-  <text x="196" y="147" text-anchor="end" fill="#2b2622" font-family="Segoe UI,sans-serif" font-size="11" font-weight="600">Embodied Robot Learning</text>
-  <rect x="206" y="134" width="159" height="17" rx="3" fill="#4a3f37"/>
-  <text x="373" y="147" fill="#4a3f37" font-family="Consolas,monospace" font-size="11" font-weight="700">55</text>
-  <text x="196" y="175" text-anchor="end" fill="#2b2622" font-family="Segoe UI,sans-serif" font-size="11" font-weight="600">Safety &amp; Uncertainty</text>
-  <rect x="206" y="162" width="142" height="17" rx="3" fill="#4a3f37"/>
-  <text x="356" y="175" fill="#4a3f37" font-family="Consolas,monospace" font-size="11" font-weight="700">35</text>
-  <text x="196" y="203" text-anchor="end" fill="#2b2622" font-family="Segoe UI,sans-serif" font-size="11" font-weight="600">Action Representation</text>
-  <rect x="206" y="190" width="138" height="17" rx="3" fill="#4a3f37"/>
-  <text x="352" y="203" fill="#4a3f37" font-family="Consolas,monospace" font-size="11" font-weight="700">32</text>
-  <text x="196" y="231" text-anchor="end" fill="#2b2622" font-family="Segoe UI,sans-serif" font-size="11" font-weight="600">World Models &amp; Memory</text>
-  <rect x="206" y="218" width="114" height="17" rx="3" fill="#4a3f37"/>
-  <text x="328" y="231" fill="#4a3f37" font-family="Consolas,monospace" font-size="11" font-weight="700">17</text>
-  <text x="20" y="261" fill="#5a5047" font-family="Segoe UI,sans-serif" font-size="9.5">Log-scaled bar length · Rust highlights Energy, Compute &amp; Sensing (305 papers) · Source: industry-SOTA/data/atlas-summary.json.</text>
-</svg></div>
-      <div class="exec-strip"><strong>Takeaway:</strong> Energy, power electronics, and sensing (305 papers) are already deeply indexed alongside robotics and speech.</div>
-      <aside class="notes"><strong>Speaker Notes:</strong> Directly answers whether energy, sensing, and physical verticals are grounded in primary literature.</aside>
-    </section>
-    <section class="slide" data-idx="4">
-      <div class="s-meta"><span class="step-whisper">Slide 05 of 20</span><span class="s-tag">Research SOTA · Physical Limits</span></div>
+      <div class="s-meta"><span class="s2s-eyebrow">Slide 04 of 20 · waiting_or_movement</span><span class="s-tag">Research SOTA · Physical Limits</span></div>
       <hr class="double-rule">
       <h1>The Same Six Physical Limits Explain Every Failure Across All Eight Courses</h1>
-      <p class="subhead">Waiting/movement (42), missing information (38), and slow feedback delays (37) account for more than half of all 212 mapped failure modes.</p>
-      <div class="s-body"><svg viewBox="0 0 680 250" width="100%" role="img" aria-label="Six Physical Limits Across 212 Fleet Concepts" style="max-width:680px;height:auto;display:block;margin:8px auto;background:#fbf7f0;border:1px solid #d7cbb8;border-radius:8px;">
-  <text x="20" y="24" fill="#2b2622" font-family="Georgia,serif" font-size="13.5" font-weight="700">The Same Six Physical Limits Explain Failures Across All Eight Courses</text>
-  <line x1="180" y1="38" x2="180" y2="226" stroke="#c9bba6" stroke-width="1.5"/>
-  <text x="172" y="61" text-anchor="end" fill="#2b2622" font-family="Consolas,monospace" font-size="10" font-weight="700">waiting_or_movement</text>
-  <rect x="180" y="48" width="182" height="18" rx="3" fill="#9a4a22"/>
-  <text x="370" y="61" fill="#9a4a22" font-family="Consolas,monospace" font-size="10.5" font-weight="700">42</text>
-  <text x="415" y="61" fill="#5a5047" font-family="Segoe UI,sans-serif" font-size="10">Memory wall, 800 VDC grids, container I/O</text>
-  <text x="172" y="91" text-anchor="end" fill="#2b2622" font-family="Consolas,monospace" font-size="10" font-weight="700">information</text>
-  <rect x="180" y="78" width="164" height="18" rx="3" fill="#3a2e26"/>
-  <text x="352" y="91" fill="#3a2e26" font-family="Consolas,monospace" font-size="10.5" font-weight="700">38</text>
-  <text x="415" y="91" fill="#5a5047" font-family="Segoe UI,sans-serif" font-size="10">Missing context, unverified facts, aliasing</text>
-  <text x="172" y="121" text-anchor="end" fill="#2b2622" font-family="Consolas,monospace" font-size="10" font-weight="700">feedback_or_delay</text>
-  <rect x="180" y="108" width="160" height="18" rx="3" fill="#3a2e26"/>
-  <text x="348" y="121" fill="#3a2e26" font-family="Consolas,monospace" font-size="10.5" font-weight="700">37</text>
-  <text x="415" y="121" fill="#5a5047" font-family="Segoe UI,sans-serif" font-size="10">Slow silicon tests, sandbagging audit lag</text>
-  <text x="172" y="151" text-anchor="end" fill="#2b2622" font-family="Consolas,monospace" font-size="10" font-weight="700">boundary_constraint</text>
-  <rect x="180" y="138" width="151" height="18" rx="3" fill="#3a2e26"/>
-  <text x="339" y="151" fill="#3a2e26" font-family="Consolas,monospace" font-size="10.5" font-weight="700">35</text>
-  <text x="415" y="151" fill="#5a5047" font-family="Segoe UI,sans-serif" font-size="10">Thermal/voltage caps, hard safety shields</text>
-  <text x="172" y="181" text-anchor="end" fill="#2b2622" font-family="Consolas,monospace" font-size="10" font-weight="700">incentive_or_proxy_gap</text>
-  <rect x="180" y="168" width="147" height="18" rx="3" fill="#3a2e26"/>
-  <text x="335" y="181" fill="#3a2e26" font-family="Consolas,monospace" font-size="10.5" font-weight="700">34</text>
-  <text x="415" y="181" fill="#5a5047" font-family="Segoe UI,sans-serif" font-size="10">Reward hacking, sycophancy, narrow tests</text>
-  <text x="172" y="211" text-anchor="end" fill="#2b2622" font-family="Consolas,monospace" font-size="10" font-weight="700">sample_support</text>
-  <rect x="180" y="198" width="112" height="18" rx="3" fill="#3a2e26"/>
-  <text x="300" y="211" fill="#3a2e26" font-family="Consolas,monospace" font-size="10.5" font-weight="700">26</text>
-  <text x="415" y="211" fill="#5a5047" font-family="Segoe UI,sans-serif" font-size="10">Out-of-cell biology, unseen physical edge cases</text>
-  <text x="20" y="242" fill="#5a5047" font-family="Segoe UI,sans-serif" font-size="9.5">Source: frontier-signal-atlas/data/fleet-catalog.json (212 mapped concepts across 8 flagship courses).</text>
-</svg></div>
-      <div class="exec-strip"><strong>Takeaway:</strong> Once you name the governing physical limit, the exact engineering fix and disproof test follow directly.</div>
-      <aside class="notes"><strong>Speaker Notes:</strong> Shows why a unified first-principles lens cuts through domain-specific hype.</aside>
+      <p class="subhead">Waiting and movement (42), missing information (38), and slow feedback (37) drive more than half of all 212 mapped system failures.</p>
+      <div class="why-q"><strong>Why-Question:</strong> How can one short list of six physical limits explain failures in computer chips, classrooms, and living cells?</div>
+      <div class="s-body"><svg viewBox="0 0 680 238" width="100%" role="img" aria-label="Six Physical Limits Across 8 Courses" style="max-width:680px;height:auto;display:block;margin:6px auto;background:#fbf8f2;border:1.5px solid #dccfba;border-radius:6px;"><text x="20" y="24" fill="#211a16" font-family="Fraunces,Georgia,serif" font-size="13.5">Six Physical Limits Across 212 Mapped Fleet Concepts</text><line x1="180" y1="38" x2="180" y2="216" stroke="#dccfba" stroke-width="1.5"/><text x="172" y="61" text-anchor="end" fill="#211a16" font-family="JetBrains Mono,monospace" font-size="10">waiting_or_movement</text><rect x="180" y="48" width="177" height="17" rx="3" fill="#9b4019"/><text x="365" y="61" fill="#9b4019" font-family="JetBrains Mono,monospace" font-size="10.5">42</text><text x="415" y="61" fill="#54493f" font-family="Inter Tight,sans-serif" font-size="11">Memory wall, 800V grids, I/O</text><text x="172" y="89" text-anchor="end" fill="#211a16" font-family="JetBrains Mono,monospace" font-size="10">information</text><rect x="180" y="76" width="160" height="17" rx="3" fill="#3a2e26"/><text x="348" y="89" fill="#3a2e26" font-family="JetBrains Mono,monospace" font-size="10.5">38</text><text x="415" y="89" fill="#54493f" font-family="Inter Tight,sans-serif" font-size="11">Missing facts, aliasing, noise</text><text x="172" y="117" text-anchor="end" fill="#211a16" font-family="JetBrains Mono,monospace" font-size="10">feedback_or_delay</text><rect x="180" y="104" width="156" height="17" rx="3" fill="#3a2e26"/><text x="344" y="117" fill="#3a2e26" font-family="JetBrains Mono,monospace" font-size="10.5">37</text><text x="415" y="117" fill="#54493f" font-family="Inter Tight,sans-serif" font-size="11">Slow silicon tests, audit lag</text><text x="172" y="145" text-anchor="end" fill="#211a16" font-family="JetBrains Mono,monospace" font-size="10">boundary_constraint</text><rect x="180" y="132" width="147" height="17" rx="3" fill="#3a2e26"/><text x="335" y="145" fill="#3a2e26" font-family="JetBrains Mono,monospace" font-size="10.5">35</text><text x="415" y="145" fill="#54493f" font-family="Inter Tight,sans-serif" font-size="11">Thermal/voltage caps, shields</text><text x="172" y="173" text-anchor="end" fill="#211a16" font-family="JetBrains Mono,monospace" font-size="10">incentive_or_proxy_gap</text><rect x="180" y="160" width="143" height="17" rx="3" fill="#3a2e26"/><text x="331" y="173" fill="#3a2e26" font-family="JetBrains Mono,monospace" font-size="10.5">34</text><text x="415" y="173" fill="#54493f" font-family="Inter Tight,sans-serif" font-size="11">Reward hacking, sycophancy</text><text x="172" y="201" text-anchor="end" fill="#211a16" font-family="JetBrains Mono,monospace" font-size="10">sample_support</text><rect x="180" y="188" width="109" height="17" rx="3" fill="#3a2e26"/><text x="297" y="201" fill="#3a2e26" font-family="JetBrains Mono,monospace" font-size="10.5">26</text><text x="415" y="201" fill="#54493f" font-family="Inter Tight,sans-serif" font-size="11">Unseen cells &amp; physical edges</text><text x="20" y="230" fill="#54493f" font-family="JetBrains Mono,monospace" font-size="9">Source: frontier-signal-atlas/data/fleet-catalog.json</text></svg></div>
+      <div class="exec-strip"><strong>Takeaway:</strong> Naming the physical limit turns vague AI failures into solvable engineering problems.</div>
+      <aside class="notes"><strong>Verified Proof:</strong> Verified across 212 mapped concepts in frontier-signal-atlas/data/fleet-catalog.json. | <strong>Disproof Test:</strong> Pick any failed AI project and check whether its root cause maps to one of these six limits.</aside>
+    </section>
+    <section class="slide" data-idx="4">
+      <div class="s-meta"><span class="s2s-eyebrow">Slide 05 of 20 · boundary_constraint</span><span class="s-tag">Research SOTA · Silicon &amp; Energy</span></div>
+      <hr class="double-rule">
+      <h1>High-Voltage Racks, Optical Switches and Learned Kernels Redefine Hardware Co-Design</h1>
+      <p class="subhead">Rack electrical current, laser routing, and 4-bit math units now decide model cost and speed as much as software code does.</p>
+      <div class="why-q"><strong>Why-Question:</strong> Why must software engineers care about 800-volt power racks and microscopic tilting mirrors inside data centers?</div>
+      <div class="s-body"><div class="fp-grid">
+      <div class="fp-card"><div class="fhead"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><circle cx="11" cy="11" r="7"/><path d="M20 20l-4.2-4.2"/><path d="M11 8v6M8 11h6"/></svg><strong>What happens</strong></div><p>Modern AI racks pull over 250 kilowatts. Old 48-volt copper bars waste too much heat and space.</p></div>
+      <div class="fp-card"><div class="fhead"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><circle cx="12" cy="12" r="9"/><path d="M8 12l3 3 5-6"/></svg><strong>Why it works</strong></div><p>Moving to 800-volt direct current cuts electrical current over 16 times. Optical mirrors route laser beams without electrical conversion.</p></div>
+      <div class="fp-card"><div class="fhead"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><rect x="3" y="3" width="8" height="8"/><rect x="13" y="13" width="8" height="8" stroke-dasharray="2 2"/><path d="M13 7h8M17 3v8"/></svg><strong>Why it breaks</strong></div><p>Software ships in weeks, while local power substations and cooling-water permits take years to build.</p></div>
+      <div class="fp-card"><div class="fhead"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M12 3l7 3v6c0 4.5-3 7.5-7 9-4-1.5-7-4.5-7-9V6l7-3z"/><path d="M9.5 12l2 2 3.5-4"/></svg><strong>How to prove it wrong</strong></div><p>Compare copper loss at 250 kilowatts for 48 volts versus 800 volts, then check regional utility wait queues.</p></div>
+    </div></div>
+      <div class="exec-strip"><strong>Takeaway:</strong> Co-designing software with power, cooling, and silicon unlocks gains neither layer can reach alone.</div>
+      <aside class="notes"><strong>Verified Proof:</strong> Open Compute Project Mt. Diablo specs, Google Palomar optical switches, and Lab 06 (+64.1% co-design speedup). | <strong>Disproof Test:</strong> Compare copper loss at 250 kilowatts for 48 volts versus 800 volts, then check regional utility wait queues.</aside>
     </section>
     <section class="slide" data-idx="5">
-      <div class="s-meta"><span class="step-whisper">Slide 06 of 20</span><span class="s-tag">Research SOTA · Silicon &amp; Energy</span></div>
+      <div class="s-meta"><span class="s2s-eyebrow">Slide 06 of 20 · incentive_or_proxy_gap</span><span class="s-tag">Research SOTA · RL, Agents &amp; Safety</span></div>
       <hr class="double-rule">
-      <h1>800 VDC Racks, Optical Switches &amp; Learned Kernels Redefine Hardware Co-Design</h1>
-      <p class="subhead">Software teams can no longer ignore physics: rack current, laser routing, and 4-bit tensor cores now dictate model cost and speed.</p>
-      <div class="s-body"><div class="icon-grid">
-           <div class="icard"><div class="ihead"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M13 2L4 14h7l-1 8 9-12h-7l1-8z"/></svg><strong>800 VDC Mt. Diablo Cuts Current &gt;16x</strong></div><p>High-voltage sidecar racks replace bulky 48 VDC copper busbars for 250+ kW cabinets.</p></div>
-           <div class="icard"><div class="ihead"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><circle cx="12" cy="12" r="9"/><path d="M8 12l3 3 5-6"/></svg><strong>AlphaEvolve &amp; CUDA-L2 Beat Hand-Tuned Code</strong></div><p>Verified search found a 48-mult 4x4 matrix rule and sped up Gemini kernels by 23%.</p></div>
-           <div class="icard"><div class="ihead"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><circle cx="11" cy="11" r="7"/><path d="M20 20l-4.2-4.2"/><path d="M11 8v6M8 11h6"/></svg><strong>MLGO &amp; Rust Borrow Checker Verify Fleet Code</strong></div><p>Learned LLVM rules shrink binaries 3%–7%; Rust gives AI migration an exact compiler gate.</p></div>
-           <div class="icard"><div class="ihead"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><rect x="3" y="3" width="8" height="8"/><rect x="13" y="13" width="8" height="8" stroke-dasharray="2 2"/><path d="M13 7h8M17 3v8"/></svg><strong>Grid Buildout Lags Compute by Years</strong></div><p>At 35% annual compute growth, regional campuses hit a 126 MW Year-5 shortfall (Lab 08).</p></div>
-         </div></div>
-      <div class="exec-strip"><strong>Takeaway:</strong> Co-designing software with power, cooling, and silicon unlocks +64.1% throughput over software-only tuning.</div>
-      <aside class="notes"><strong>Speaker Notes:</strong> Synthesizes AI for Systems, MIT 6.5940, and Oxford AICS Lab 08.</aside>
+      <h1>Exact Verifiers, Bounded Harnesses and Active Probes Beat Open-Ended Autonomy</h1>
+      <p class="subhead">Across reinforcement learning, coding agents, world simulators, and human safety, strict outside checks outperform unconstrained loops.</p>
+      <div class="why-q"><strong>Why-Question:</strong> Why do simple bounded workflows with exact tests beat complex open-ended multi-agent swarms in real companies?</div>
+      <div class="s-body"><div class="fp-grid">
+      <div class="fp-card"><div class="fhead"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><circle cx="11" cy="11" r="7"/><path d="M20 20l-4.2-4.2"/><path d="M11 8v6M8 11h6"/></svg><strong>What happens</strong></div><p>Rewarding only verified math or code answers eliminates shortcut gaming. Bounded state machines stop agents from looping or drifting.</p></div>
+      <div class="fp-card"><div class="fhead"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><circle cx="12" cy="12" r="9"/><path d="M8 12l3 3 5-6"/></svg><strong>Why it works</strong></div><p>Group scoring halves training memory, while independent safety probes expose hidden capabilities before release.</p></div>
+      <div class="fp-card"><div class="fhead"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><rect x="3" y="3" width="8" height="8"/><rect x="13" y="13" width="8" height="8" stroke-dasharray="2 2"/><path d="M13 7h8M17 3v8"/></svg><strong>Why it breaks</strong></div><p>Unchecked multi-agent handoffs multiply errors, and overly agreeable chatbots reinforce false human beliefs.</p></div>
+      <div class="fp-card"><div class="fhead"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M12 3l7 3v6c0 4.5-3 7.5-7 9-4-1.5-7-4.5-7-9V6l7-3z"/><path d="M9.5 12l2 2 3.5-4"/></svg><strong>How to prove it wrong</strong></div><p>Run an open-ended agent swarm against a bounded workflow with an exact checker on the same 50 tasks.</p></div>
+    </div></div>
+      <div class="exec-strip"><strong>Takeaway:</strong> Verified bounds and fast fallbacks turn fragile AI demos into dependable production tools.</div>
+      <aside class="notes"><strong>Verified Proof:</strong> RL Lab 10 (0% reward hacks), Oxford Lab 07 (14x faster sandbagging catch), and 1,600+ traced failures (arXiv:2503.13657). | <strong>Disproof Test:</strong> Run an open-ended agent swarm against a bounded workflow with an exact checker on the same 50 tasks.</aside>
     </section>
     <section class="slide" data-idx="6">
-      <div class="s-meta"><span class="step-whisper">Slide 07 of 20</span><span class="s-tag">Research SOTA · RL, Agents &amp; Cognition</span></div>
+      <div class="s-meta"><span class="s2s-eyebrow">Slide 07 of 20 · incentive_or_proxy_gap</span><span class="s-tag">Verified Proof · Zero-GPU Labs</span></div>
       <hr class="double-rule">
-      <h1>Critic-Free RLVR, Bounded Harnesses &amp; Active Safety Probes Outperform Naive Scale</h1>
-      <p class="subhead">Across RL, agentic engineering, world models, and Oxford AICS, exact verifiers and hard bounds beat open-ended autonomous loops.</p>
-      <div class="s-body"><div class="icon-grid">
-           <div class="icard"><div class="ihead"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><circle cx="12" cy="12" r="9"/><path d="M8 12l3 3 5-6"/></svg><strong>GRPO, DAPO &amp; Tülu 3 RLVR Cut Hacks to 0%</strong></div><p>Group baselines halve GPU memory; exact checkers remove proxy reward gaming.</p></div>
-           <div class="icard"><div class="ihead"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><rect x="3" y="3" width="8" height="8"/><rect x="13" y="13" width="8" height="8" stroke-dasharray="2 2"/><path d="M13 7h8M17 3v8"/></svg><strong>Bounded State Machines Beat Multi-Agent Swarms</strong></div><p>MAST (1,600+ traces) and MAP (86 teams) show vague handoffs cause live agent failures.</p></div>
-           <div class="icard"><div class="ihead"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><circle cx="11" cy="11" r="7"/><path d="M20 20l-4.2-4.2"/><path d="M11 8v6M8 11h6"/></svg><strong>V-JEPA 2 &amp; Hybrid Physics Fix World Drift</strong></div><p>Latent predictors skip pixel noise; rigid-body engines preserve real robot contacts.</p></div>
-           <div class="icard"><div class="ihead"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M12 3l7 3v6c0 4.5-3 7.5-7 9-4-1.5-7-4.5-7-9V6l7-3z"/><path d="M9.5 12l2 2 3.5-4"/></svg><strong>Active Probes Catch Sandbagging 14x Faster</strong></div><p>Noise probes lift catch rate from 18% to 94%; Socratic tutors lift closed-book recall +7.8 pts.</p></div>
-         </div></div>
-      <div class="exec-strip"><strong>Takeaway:</strong> Unverified autonomy fails in production; verifiable loops with 2-second fallbacks ship reliably.</div>
-      <aside class="notes"><strong>Speaker Notes:</strong> Connects RL First Principles, Agentic Engineering, World Models, and Oxford AICS.</aside>
+      <h1>Six Local Computer Simulations Quantify the Exact Cost of Skipping Verification</h1>
+      <p class="subhead">Every number below runs on a standard laptop in seconds, showing where naive AI breaks and how outside checks recover accuracy.</p>
+      <div class="why-q"><strong>Why-Question:</strong> How can a skeptical engineer or investor test these claims directly without trusting a slide deck?</div>
+      <div class="s-body"><svg viewBox="0 0 680 238" width="100%" role="img" aria-label="Verified Zero-GPU Lab Proof Scorecard" style="max-width:680px;height:auto;display:block;margin:6px auto;background:#fbf8f2;border:1.5px solid #dccfba;border-radius:6px;"><text x="20" y="24" fill="#211a16" font-family="Fraunces,Georgia,serif" font-size="13.5">Verified Zero-GPU Lab Scorecard [Lab Check]</text><line x1="214" y1="38" x2="214" y2="216" stroke="#dccfba" stroke-width="1.5"/><text x="206" y="61" text-anchor="end" fill="#211a16" font-family="Inter Tight,sans-serif" font-size="11">AI4SYS Lab 06 · GPU Co-Design</text><rect x="214" y="48" width="147" height="17" rx="3" fill="#9b4019"/><text x="369" y="61" fill="#9b4019" font-family="JetBrains Mono,monospace" font-size="10.5">+64.1%</text><text x="480" y="61" fill="#54493f" font-family="Inter Tight,sans-serif" font-size="10.5">124.3 -&gt; 203.9 TFLOP/s</text><text x="206" y="89" text-anchor="end" fill="#211a16" font-family="Inter Tight,sans-serif" font-size="11">AI4SYS Lab 05 · Pre-Review Gate</text><rect x="214" y="76" width="169" height="17" rx="3" fill="#3a2e26"/><text x="391" y="89" fill="#3a2e26" font-family="JetBrains Mono,monospace" font-size="10.5">94.0%</text><text x="480" y="89" fill="#54493f" font-family="Inter Tight,sans-serif" font-size="10.5">Up from 22.2% precision</text><text x="206" y="117" text-anchor="end" fill="#211a16" font-family="Inter Tight,sans-serif" font-size="11">RL Lab 09 · Dr. GRPO Debias</text><rect x="214" y="104" width="122" height="17" rx="3" fill="#3a2e26"/><text x="344" y="117" fill="#3a2e26" font-family="JetBrains Mono,monospace" font-size="10.5">-45.1%</text><text x="480" y="117" fill="#54493f" font-family="Inter Tight,sans-serif" font-size="10.5">Wrong-answer tokens cut</text><text x="206" y="145" text-anchor="end" fill="#211a16" font-family="Inter Tight,sans-serif" font-size="11">RL Lab 10 · Exact RLVR Check</text><rect x="214" y="132" width="172" height="17" rx="3" fill="#9b4019"/><text x="394" y="145" fill="#9b4019" font-family="JetBrains Mono,monospace" font-size="10.5">0.0%</text><text x="480" y="145" fill="#54493f" font-family="Inter Tight,sans-serif" font-size="10.5">Hacks (vs 24.5% proxy)</text><text x="206" y="173" text-anchor="end" fill="#211a16" font-family="Inter Tight,sans-serif" font-size="11">Oxford Lab 05 · Socratic Hint</text><rect x="214" y="160" width="140" height="17" rx="3" fill="#3a2e26"/><text x="362" y="173" fill="#3a2e26" font-family="JetBrains Mono,monospace" font-size="10.5">+7.8 pts</text><text x="480" y="173" fill="#54493f" font-family="Inter Tight,sans-serif" font-size="10.5">Closed-book vs -10.7</text><text x="206" y="201" text-anchor="end" fill="#211a16" font-family="Inter Tight,sans-serif" font-size="11">Oxford Lab 07 · Sandbag Probe</text><rect x="214" y="188" width="162" height="17" rx="3" fill="#3a2e26"/><text x="384" y="201" fill="#3a2e26" font-family="JetBrains Mono,monospace" font-size="10.5">14.0x</text><text x="480" y="201" fill="#54493f" font-family="Inter Tight,sans-serif" font-size="10.5">Faster catch (94% vs 18%)</text><text x="20" y="230" fill="#54493f" font-family="JetBrains Mono,monospace" font-size="9">Deterministic CPU verification across 70 passing labs</text></svg></div>
+      <div class="exec-strip"><strong>Takeaway:</strong> Local lab checks, published papers, and 3-to-5-year outlooks stay strictly separated on every page.</div>
+      <aside class="notes"><strong>Verified Proof:</strong> GPU co-design +64.1%, pre-review precision 94.0%, wrong-answer tokens -45.1%, RLVR hacks 0.0%, Socratic mastery +7.8 points, probe catch 14.0x faster. | <strong>Disproof Test:</strong> Run `python labs/run_all_labs.py` in any course repo and inspect the exported verification numbers.</aside>
     </section>
     <section class="slide" data-idx="7">
-      <div class="s-meta"><span class="step-whisper">Slide 08 of 20</span><span class="s-tag">Verified Proof · Zero-GPU Labs</span></div>
+      <div class="s-meta"><span class="s2s-eyebrow">Slide 08 of 20 · incentive_or_proxy_gap</span><span class="s-tag">Plate 2 · Capital Topology</span></div>
       <hr class="double-rule">
-      <h1>Six Deterministic Lab Checks Quantify the Exact Cost of Skipping Verification</h1>
-      <p class="subhead">Every number below reproduces locally on a standard CPU in seconds, proving where naive AI collapses and how verified gates recover performance.</p>
-      <div class="s-body"><svg viewBox="0 0 680 250" width="100%" role="img" aria-label="Verified Zero-GPU Lab Proof Scorecard" style="max-width:680px;height:auto;display:block;margin:8px auto;background:#fbf7f0;border:1px solid #d7cbb8;border-radius:8px;">
-  <text x="20" y="24" fill="#2b2622" font-family="Georgia,serif" font-size="13.5" font-weight="700">Verified Zero-GPU Lab Scorecard [Lab Check]: Why Verification Beats Hype</text>
-  <line x1="212" y1="38" x2="212" y2="226" stroke="#c9bba6" stroke-width="1.5"/>
-  <text x="204" y="61" text-anchor="end" fill="#2b2622" font-family="Segoe UI,sans-serif" font-size="10.5" font-weight="600">AI4SYS Lab 06 · GPU Co-Design</text>
-  <rect x="212" y="48" width="155" height="18" rx="3" fill="#9a4a22"/>
-  <text x="375" y="61" fill="#9a4a22" font-family="Consolas,monospace" font-size="10.5" font-weight="700">+64.1%</text>
-  <text x="480" y="61" fill="#5a5047" font-family="Segoe UI,sans-serif" font-size="10">124.3 -&gt; 203.9 TFLOP/s</text>
-  <text x="204" y="91" text-anchor="end" fill="#2b2622" font-family="Segoe UI,sans-serif" font-size="10.5" font-weight="600">AI4SYS Lab 05 · Pre-Review Gate</text>
-  <rect x="212" y="78" width="178" height="18" rx="3" fill="#3a2e26"/>
-  <text x="398" y="91" fill="#3a2e26" font-family="Consolas,monospace" font-size="10.5" font-weight="700">94.0%</text>
-  <text x="480" y="91" fill="#5a5047" font-family="Segoe UI,sans-serif" font-size="10">Up from 22.2% precision</text>
-  <text x="204" y="121" text-anchor="end" fill="#2b2622" font-family="Segoe UI,sans-serif" font-size="10.5" font-weight="600">RL Lab 09 · Dr. GRPO Debiasing</text>
-  <rect x="212" y="108" width="129" height="18" rx="3" fill="#3a2e26"/>
-  <text x="349" y="121" fill="#3a2e26" font-family="Consolas,monospace" font-size="10.5" font-weight="700">-45.1%</text>
-  <text x="480" y="121" fill="#5a5047" font-family="Segoe UI,sans-serif" font-size="10">Wrong-answer token bloat cut</text>
-  <text x="204" y="151" text-anchor="end" fill="#2b2622" font-family="Segoe UI,sans-serif" font-size="10.5" font-weight="600">RL Lab 10 · Exact RLVR Verifier</text>
-  <rect x="212" y="138" width="182" height="18" rx="3" fill="#9a4a22"/>
-  <text x="402" y="151" fill="#9a4a22" font-family="Consolas,monospace" font-size="10.5" font-weight="700">0.0%</text>
-  <text x="480" y="151" fill="#5a5047" font-family="Segoe UI,sans-serif" font-size="10">Reward hacks (vs 24.5% proxy)</text>
-  <text x="204" y="181" text-anchor="end" fill="#2b2622" font-family="Segoe UI,sans-serif" font-size="10.5" font-weight="600">Oxford Lab 05 · Socratic Tutor</text>
-  <rect x="212" y="168" width="148" height="18" rx="3" fill="#3a2e26"/>
-  <text x="368" y="181" fill="#3a2e26" font-family="Consolas,monospace" font-size="10.5" font-weight="700">+7.8 pts</text>
-  <text x="480" y="181" fill="#5a5047" font-family="Segoe UI,sans-serif" font-size="10">Closed-book (vs -10.7 crutch)</text>
-  <text x="204" y="211" text-anchor="end" fill="#2b2622" font-family="Segoe UI,sans-serif" font-size="10.5" font-weight="600">Oxford Lab 07 · Sandbag Probes</text>
-  <rect x="212" y="198" width="171" height="18" rx="3" fill="#3a2e26"/>
-  <text x="391" y="211" fill="#3a2e26" font-family="Consolas,monospace" font-size="10.5" font-weight="700">14.0x</text>
-  <text x="480" y="211" fill="#5a5047" font-family="Segoe UI,sans-serif" font-size="10">Faster catch (94% vs 18%)</text>
-  <text x="20" y="242" fill="#5a5047" font-family="Segoe UI,sans-serif" font-size="9.5">Every metric is reproduced deterministically on CPU across 70 passing Zero-GPU labs in the Signal-Desk fleet.</text>
-</svg></div>
-      <div class="exec-strip"><strong>Takeaway:</strong> Strict provenance: every lab metric is tagged [Lab Check] and kept separate from [Published Paper] and [3-5 Year Outlook].</div>
-      <aside class="notes"><strong>Speaker Notes:</strong> Gives skeptical technical audiences reproducible proof they can run themselves.</aside>
+      <h1>$23.14 Billion Crowds Into Model Towers While Verification Plumbing Stays Wide Open</h1>
+      <p class="subhead">Investors pour billions into competing foundation models on the left, leaving deterministic verifiers, wet-lab plumbing, and thermal racks open on the right.</p>
+      <div class="why-q"><strong>Why-Question:</strong> Why do so many well-funded AI startups fight over the same crowded model layer instead of building verification tools?</div>
+      <div class="s-body"><img class="plate-img" src="assets/master/master_plate2_startup_whitespace.jpg" alt="Capital towers vs open white space"></div>
+      <div class="exec-strip"><strong>Takeaway:</strong> Capital crowds where differentiation fades fastest; open white space sits at the verification boundary.</div>
+      <aside class="notes"><strong>Verified Proof:</strong> Mapped across 40 AI-for-R&amp;D startups ($23.14 billion latest rounds) in ai-for-rd-40-startups/MASTER_MATRIX.md. | <strong>Disproof Test:</strong> Ask any startup what happens to its gross margin if base model API prices fall 90% next year.</aside>
     </section>
     <section class="slide" data-idx="8">
-      <div class="s-meta"><span class="step-whisper">Slide 09 of 20</span><span class="s-tag">Plate 2 · Capital Topology</span></div>
+      <div class="s-meta"><span class="s2s-eyebrow">Slide 09 of 20 · sample_support</span><span class="s-tag">Startup Landscape · Capital Skew</span></div>
       <hr class="double-rule">
-      <h1>$23.14B Crowds Into Model Towers While Verification &amp; Lab Infrastructure Stay Open</h1>
-      <p class="subhead">Startups pour billions into competing foundation models on the left, leaving deterministic verifiers, wet-lab APIs, and thermal racks uncrowded on the right.</p>
-      <div class="s-body"><img class="plate-img" src="assets/master/master_plate2_startup_whitespace.jpg" alt="Topographic architectural map contrasting crowded model towers on the left with open white-space verification courtyard on the right"></div>
-      <div class="exec-strip"><strong>Takeaway:</strong> Capital density is highest where differentiation erodes fastest.</div>
-      <aside class="notes"><strong>Speaker Notes:</strong> Visual transition from Research SOTA into the 40-startup landscape.</aside>
+      <h1>Engineering ($12.78B) and Biomolecular ($5.64B) Capture 79.6% of Startup Capital</h1>
+      <p class="subhead">Autonomous wet labs ($0.45B) and virtual cells ($0.25B) receive under 3.1% combined even though they gate real-world proof for the whole stack.</p>
+      <div class="why-q"><strong>Why-Question:</strong> Where is startup capital heavily concentrated across AI for science and engineering, and where is it scarce?</div>
+      <div class="s-body"><svg viewBox="0 0 680 276" width="100%" role="img" aria-label="$23.14B Capital Flow Across 8 Clusters" style="max-width:680px;height:auto;display:block;margin:6px auto;background:#fbf8f2;border:1.5px solid #dccfba;border-radius:6px;"><text x="20" y="24" fill="#211a16" font-family="Fraunces,Georgia,serif" font-size="13.5">Latest-Round Capital Across 40 AI-for-R&amp;D Startups ($23.14B Total)</text><line x1="206" y1="36" x2="206" y2="254" stroke="#dccfba" stroke-width="1.5"/><text x="196" y="59" text-anchor="end" fill="#211a16" font-family="Inter Tight,sans-serif" font-size="11.5">C7 · Eng &amp; Physics Sim</text><rect x="206" y="46" width="334" height="17" rx="3" fill="#9b4019"/><text x="548" y="59" fill="#9b4019" font-family="JetBrains Mono,monospace" font-size="10.5">$12.78B</text><text x="196" y="85" text-anchor="end" fill="#211a16" font-family="Inter Tight,sans-serif" font-size="11.5">C2 · Biomolecular Models</text><rect x="206" y="72" width="147" height="17" rx="3" fill="#3a2e26"/><text x="361" y="85" fill="#3a2e26" font-family="JetBrains Mono,monospace" font-size="10.5">$5.64B</text><text x="196" y="111" text-anchor="end" fill="#211a16" font-family="Inter Tight,sans-serif" font-size="11.5">C1 · Research Agents</text><rect x="206" y="98" width="60" height="17" rx="3" fill="#3a2e26"/><text x="274" y="111" fill="#3a2e26" font-family="JetBrains Mono,monospace" font-size="10.5">$2.32B</text><text x="196" y="137" text-anchor="end" fill="#211a16" font-family="Inter Tight,sans-serif" font-size="11.5">C6 · Materials &amp; Chem</text><rect x="206" y="124" width="16" height="17" rx="3" fill="#3a2e26"/><text x="230" y="137" fill="#3a2e26" font-family="JetBrains Mono,monospace" font-size="10.5">$0.63B</text><text x="196" y="163" text-anchor="end" fill="#211a16" font-family="Inter Tight,sans-serif" font-size="11.5">C8 · Math, Twins &amp; Wx</text><rect x="206" y="150" width="14" height="17" rx="3" fill="#3a2e26"/><text x="228" y="163" fill="#3a2e26" font-family="JetBrains Mono,monospace" font-size="10.5">$0.57B</text><text x="196" y="189" text-anchor="end" fill="#211a16" font-family="Inter Tight,sans-serif" font-size="11.5">C3 · Small Mol &amp; Enzymes</text><rect x="206" y="176" width="14" height="17" rx="3" fill="#3a2e26"/><text x="228" y="189" fill="#3a2e26" font-family="JetBrains Mono,monospace" font-size="10.5">$0.50B</text><text x="196" y="215" text-anchor="end" fill="#211a16" font-family="Inter Tight,sans-serif" font-size="11.5">C5 · Autonomous Wet Labs</text><rect x="206" y="202" width="14" height="17" rx="3" fill="#3a2e26"/><text x="228" y="215" fill="#3a2e26" font-family="JetBrains Mono,monospace" font-size="10.5">$0.45B</text><text x="196" y="241" text-anchor="end" fill="#211a16" font-family="Inter Tight,sans-serif" font-size="11.5">C4 · Virtual Cells</text><rect x="206" y="228" width="14" height="17" rx="3" fill="#3a2e26"/><text x="228" y="241" fill="#3a2e26" font-family="JetBrains Mono,monospace" font-size="10.5">$0.25B</text><text x="20" y="268" fill="#54493f" font-family="JetBrains Mono,monospace" font-size="9">Source: ai-for-rd-40-startups/MASTER_MATRIX.md (Eng &amp; Biomol = 79.6%)</text></svg></div>
+      <div class="exec-strip"><strong>Takeaway:</strong> Underfunded validation layers offer the sharpest risk-adjusted entry points in deep tech.</div>
+      <aside class="notes"><strong>Verified Proof:</strong> Exact cluster sums parsed from ai-for-rd-40-startups/MASTER_MATRIX.md (40 startups, 8 clusters). | <strong>Disproof Test:</strong> Check how many of the top 10 funded startups still rely on manual wet labs or legacy physics solvers for final sign-off.</aside>
     </section>
     <section class="slide" data-idx="9">
-      <div class="s-meta"><span class="step-whisper">Slide 10 of 20</span><span class="s-tag">Startup Landscape · Capital Skew</span></div>
+      <div class="s-meta"><span class="s2s-eyebrow">Slide 10 of 20 · sample_support</span><span class="s-tag">Startup Landscape · Clusters 1–4</span></div>
       <hr class="double-rule">
-      <h1>Engineering ($12.78B) and Biomolecular ($5.64B) Capture 79.6% of AI-for-R&amp;D Funding</h1>
-      <p class="subhead">Autonomous wet labs ($0.45B) and virtual cells ($0.25B) receive under 3.1% combined despite gating real-world validation for the entire stack.</p>
-      <div class="s-body"><svg viewBox="0 0 680 296" width="100%" role="img" aria-label="$23.14B Capital Flow Across 8 AI-for-R&D Clusters" style="max-width:680px;height:auto;display:block;margin:8px auto;background:#fbf7f0;border:1px solid #d7cbb8;border-radius:8px;">
-  <text x="20" y="24" fill="#2b2622" font-family="Georgia,serif" font-size="13.5" font-weight="700">Latest-Round Capital Across 40 AI-for-R&amp;D Startups ($23.14B Total)</text>
-  <line x1="206" y1="40" x2="206" y2="274" stroke="#c9bba6" stroke-width="1.5"/>
-  <text x="196" y="63" text-anchor="end" fill="#2b2622" font-family="Segoe UI,sans-serif" font-size="11" font-weight="600">C7 · Eng &amp; Physics Sim</text>
-  <rect x="206" y="50" width="334" height="18" rx="3" fill="#9a4a22"/>
-  <text x="548" y="63" fill="#9a4a22" font-family="Consolas,monospace" font-size="11" font-weight="700">$12.78B</text>
-  <text x="196" y="91" text-anchor="end" fill="#2b2622" font-family="Segoe UI,sans-serif" font-size="11" font-weight="600">C2 · Biomolecular Models</text>
-  <rect x="206" y="78" width="147" height="18" rx="3" fill="#3a2e26"/>
-  <text x="361" y="91" fill="#3a2e26" font-family="Consolas,monospace" font-size="11" font-weight="700">$5.64B</text>
-  <text x="196" y="119" text-anchor="end" fill="#2b2622" font-family="Segoe UI,sans-serif" font-size="11" font-weight="600">C1 · Research Agents</text>
-  <rect x="206" y="106" width="60" height="18" rx="3" fill="#3a2e26"/>
-  <text x="274" y="119" fill="#3a2e26" font-family="Consolas,monospace" font-size="11" font-weight="700">$2.32B</text>
-  <text x="196" y="147" text-anchor="end" fill="#2b2622" font-family="Segoe UI,sans-serif" font-size="11" font-weight="600">C6 · Materials &amp; Chem</text>
-  <rect x="206" y="134" width="16" height="18" rx="3" fill="#3a2e26"/>
-  <text x="230" y="147" fill="#3a2e26" font-family="Consolas,monospace" font-size="11" font-weight="700">$0.63B</text>
-  <text x="196" y="175" text-anchor="end" fill="#2b2622" font-family="Segoe UI,sans-serif" font-size="11" font-weight="600">C8 · Math, Twins &amp; Wx</text>
-  <rect x="206" y="162" width="14" height="18" rx="3" fill="#3a2e26"/>
-  <text x="228" y="175" fill="#3a2e26" font-family="Consolas,monospace" font-size="11" font-weight="700">$0.57B</text>
-  <text x="196" y="203" text-anchor="end" fill="#2b2622" font-family="Segoe UI,sans-serif" font-size="11" font-weight="600">C3 · Small Mol &amp; Enzymes</text>
-  <rect x="206" y="190" width="14" height="18" rx="3" fill="#3a2e26"/>
-  <text x="228" y="203" fill="#3a2e26" font-family="Consolas,monospace" font-size="11" font-weight="700">$0.50B</text>
-  <text x="196" y="231" text-anchor="end" fill="#2b2622" font-family="Segoe UI,sans-serif" font-size="11" font-weight="600">C5 · Autonomous Wet Labs</text>
-  <rect x="206" y="218" width="14" height="18" rx="3" fill="#3a2e26"/>
-  <text x="228" y="231" fill="#3a2e26" font-family="Consolas,monospace" font-size="11" font-weight="700">$0.45B</text>
-  <text x="196" y="259" text-anchor="end" fill="#2b2622" font-family="Segoe UI,sans-serif" font-size="11" font-weight="600">C4 · Virtual Cells</text>
-  <rect x="206" y="246" width="14" height="18" rx="3" fill="#3a2e26"/>
-  <text x="228" y="259" fill="#3a2e26" font-family="Consolas,monospace" font-size="11" font-weight="700">$0.25B</text>
-  <text x="20" y="288" fill="#5a5047" font-family="Segoe UI,sans-serif" font-size="9.5">Source: ai-for-rd-40-startups/MASTER_MATRIX.md (5 startups per cluster; Eng &amp; Biomol = 79.6% of total).</text>
-</svg></div>
-      <div class="exec-strip"><strong>Takeaway:</strong> The sharpest risk-adjusted entry points sit in the underfunded validation layers that $18.42B of model startups depend on.</div>
-      <aside class="notes"><strong>Speaker Notes:</strong> Walk through the exact cluster skew from ai-for-rd-40-startups/MASTER_MATRIX.md.</aside>
+      <h1>Agents, Biomolecular and Virtual-Cell Startups All Stall on Missing Ground-Truth Gates</h1>
+      <p class="subhead">Across 20 startups ($8.71 billion), every category leader still lacks shared dead-end logs, bio-origin ledgers, or calibrated lab handoffs.</p>
+      <div class="why-q"><strong>Why-Question:</strong> What exact technical gaps still hold back the highest-funded research agent and drug-discovery startups?</div>
+      <div class="s-body"><table class="clean-tbl"><thead><tr><th>Cluster</th><th>Leaders</th><th>Core Problem &amp; Value</th><th>Missing Primitive</th></tr></thead><tbody><tr><td><strong>C1 · Agents</strong> <code>$2.32B</code></td><td>Discovery Loop, Mirendil, Edison</td><td>Multi-day code &amp; literature search</td><td>Shared dead-end graph + audit</td></tr><tr><td><strong>C2 · Biomol</strong> <code>$5.64B</code></td><td>Isomorphic, Chai, Boltz</td><td>Co-folding &amp; de novo antibodies</td><td>Managed FEP + cryo-EM gates</td></tr><tr><td><strong>C3 · Mol/Enz</strong> <code>$0.50B</code></td><td>Enveda, Proxima, Fathom</td><td>Metabolomics, glues &amp; peptides</td><td>Native LC-MS/MS provenance</td></tr><tr><td><strong>C4 · VirtCell</strong> <code>$0.25B</code></td><td>Basecamp, Orakl, Relation</td><td>Pre-trial cell perturbation</td><td>Out-of-cell + Nagoya ledger</td></tr></tbody></table></div>
+      <div class="exec-strip"><strong>Takeaway:</strong> Selling the missing verification primitive avoids head-on price wars with billion-dollar model labs.</div>
+      <aside class="notes"><strong>Verified Proof:</strong> Audited across Clusters 1 to 4 (Isomorphic, Chai, Boltz, Enveda, Basecamp, Orakl, Edison, Mirendil). | <strong>Disproof Test:</strong> Audit whether a virtual cell model maintains accuracy when tested on a brand-new cell type never seen in training.</aside>
     </section>
     <section class="slide" data-idx="10">
-      <div class="s-meta"><span class="step-whisper">Slide 11 of 20</span><span class="s-tag">Startup Landscape · Clusters 1–4</span></div>
+      <div class="s-meta"><span class="s2s-eyebrow">Slide 11 of 20 · boundary_constraint</span><span class="s-tag">Startup Landscape · Clusters 5–8</span></div>
       <hr class="double-rule">
-      <h1>Agents, Biomolecular &amp; Virtual-Cell Startups All Stall on Missing Ground-Truth Gates</h1>
-      <p class="subhead">Across 20 startups ($8.71B), every leader still lacks standardized provenance, anti-leakage audits, or wet-lab calibration primitives.</p>
-      <div class="s-body"><table class="clean-tbl">
-           <thead><tr><th>Cluster (Funding)</th><th>Representative Leaders</th><th>Core Problem &amp; Value Proposition</th><th>Open Missing Primitive (Gap)</th></tr></thead>
-           <tbody>
-             <tr><td><strong>C1 · Research Agents</strong><br><code>$2.32B</code></td><td>Discovery Loop, Mirendil, Edison</td><td>Automate multi-day literature, code &amp; hypothesis search.</td><td>Shared dead-end graph + anti-leakage audits.</td></tr>
-             <tr><td><strong>C2 · Biomolecular</strong><br><code>$5.64B</code></td><td>Isomorphic, Chai, Boltz, Aureka</td><td>Joint protein-ligand co-folding &amp; de novo antibodies.</td><td>Managed FEP escalation + cryo-EM RMSD gates.</td></tr>
-             <tr><td><strong>C3 · Small Mol &amp; Enz</strong><br><code>$0.50B</code></td><td>Enveda, Proxima, Fathom, Capable</td><td>Metabolomics-to-drug, molecular glues &amp; 24h peptides.</td><td>Native LC-MS/MS &amp; XL-MS provenance chains.</td></tr>
-             <tr><td><strong>C4 · Virtual Cells</strong><br><code>$0.25B</code></td><td>Basecamp, Orakl, Relation, Turbine</td><td>Predict cell perturbation &amp; tumor response pre-trial.</td><td>Out-of-cell shift + Nagoya bio-origin ledgers.</td></tr>
-           </tbody>
-         </table></div>
-      <div class="exec-strip"><strong>Takeaway:</strong> Selling the missing verification primitive avoids head-on price wars with $1B+ model labs.</div>
-      <aside class="notes"><strong>Speaker Notes:</strong> Every gap maps to a concrete missing system layer.</aside>
+      <h1>Wet Labs, Materials and Physics Startups Need Hard Physical and Protocol Verifiers</h1>
+      <p class="subhead">Across 20 physical-world startups ($14.43 billion), fast generation means nothing unless conservation laws and lab safety rules pass strict checks.</p>
+      <div class="why-q"><strong>Why-Question:</strong> Why do industrial buyers reject fast AI physics and chemistry demos even when the pictures look realistic?</div>
+      <div class="s-body"><table class="clean-tbl"><thead><tr><th>Cluster</th><th>Leaders</th><th>Core Problem &amp; Value</th><th>Missing Primitive</th></tr></thead><tbody><tr><td><strong>C5 · Wet Labs</strong> <code>$0.45B</code></td><td>Warp, BigHat, Chemify, Medra</td><td>Robotic chemistry &amp; VLA arms</td><td>Standard χDL/MCP + biosecurity</td></tr><tr><td><strong>C6 · Materials</strong> <code>$0.63B</code></td><td>CuspAI, Albert, Orbital</td><td>Inverse materials &amp; MLIPs</td><td>Mixture ontology + negative RL</td></tr><tr><td><strong>C7 · Eng/Phys</strong> <code>$12.78B</code></td><td>Prometheus, PhysicsX, Vinci</td><td>3D mesh surrogates &amp; IC thermal</td><td>Hard PDE residual fallbacks</td></tr><tr><td><strong>C8 · Math/Wx</strong> <code>$0.57B</code></td><td>Tomorrow.io, Axiom, JuliaHub</td><td>Lean 4 provers &amp; DO-178C twins</td><td>Parallel kernel verifiers</td></tr></tbody></table></div>
+      <div class="exec-strip"><strong>Takeaway:</strong> Physical-world buyers pay for certified error bounds, never for unverified demo speed.</div>
+      <aside class="notes"><strong>Verified Proof:</strong> Audited across Clusters 5 to 8 (Prometheus, PhysicsX, Vinci, Chemify, CuspAI, Axiom Math, JuliaHub, Tomorrow.io). | <strong>Disproof Test:</strong> Score 100 generated engineering designs on both visual smoothness and exact physical conservation error.</aside>
     </section>
     <section class="slide" data-idx="11">
-      <div class="s-meta"><span class="step-whisper">Slide 12 of 20</span><span class="s-tag">Startup Landscape · Clusters 5–8</span></div>
+      <div class="s-meta"><span class="s2s-eyebrow">Slide 12 of 20 · boundary_constraint</span><span class="s-tag">Whitespace Strategy</span></div>
       <hr class="double-rule">
-      <h1>Wet Labs, Materials &amp; Physics Startups Need Hard PDE, χDL &amp; Kernel Verifiers</h1>
-      <p class="subhead">Across 20 physical-world startups ($14.43B), visual or generative speed means nothing unless conservation laws and lab protocols pass strict checks.</p>
-      <div class="s-body"><table class="clean-tbl">
-           <thead><tr><th>Cluster (Funding)</th><th>Representative Leaders</th><th>Core Problem &amp; Value Proposition</th><th>Open Missing Primitive (Gap)</th></tr></thead>
-           <tbody>
-             <tr><td><strong>C5 · Wet Labs</strong><br><code>$0.45B</code></td><td>Warp, BigHat, Chemify, Medra</td><td>Robotic chemistry, microfluidic SPR &amp; VLA benchtop arms.</td><td>Standard χDL/MCP assay APIs + biosecurity gates.</td></tr>
-             <tr><td><strong>C6 · Materials</strong><br><code>$0.63B</code></td><td>CuspAI, Albert, Orbital, Inherent</td><td>Inverse materials, universal MLIPs &amp; formulation LIMS.</td><td>Mixture ontology + negative-result RL ledgers.</td></tr>
-             <tr><td><strong>C7 · Eng &amp; Physics</strong><br><code>$12.78B</code></td><td>Prometheus, PhysicsX, Vinci, Dulo</td><td>3D CAD/mesh surrogates &amp; IC thermal warpage AI.</td><td>Hard PDE residual fallbacks + GD&amp;T contracts.</td></tr>
-             <tr><td><strong>C8 · Math &amp; Wx</strong><br><code>$0.57B</code></td><td>Tomorrow.io, Axiom, JuliaHub</td><td>Lean 4 provers, DO-178C twins &amp; global weather DA.</td><td>Parallel kernel verifiers + conservation oracles.</td></tr>
-           </tbody>
-         </table></div>
-      <div class="exec-strip"><strong>Takeaway:</strong> Physical-AI buyers pay for certified error bounds, not prettier demo renders.</div>
-      <aside class="notes"><strong>Speaker Notes:</strong> Highlight Vinci, Axiom Math, JuliaHub, and Chemify as proof that verification wins enterprise contracts.</aside>
+      <h1>Four Uncrowded White-Space Corridors Pair High Physical Moats With Immediate Demand</h1>
+      <p class="subhead">Skip generic model weights and thin prompt wrappers; build where deterministic checkers, thermal silicon, finality gates, and wet labs meet.</p>
+      <div class="why-q"><strong>Why-Question:</strong> Which exact white-space markets have both urgent enterprise budgets today and strong defense against big tech labs?</div>
+      <div class="s-body"><svg viewBox="0 0 680 264" width="100%" role="img" aria-label="Crowded Plazas vs Uncrowded White Space" style="max-width:680px;height:auto;display:block;margin:6px auto;background:#fbf8f2;border:1.5px solid #dccfba;border-radius:6px;"><defs><pattern id="hS2S" width="8" height="8" patternUnits="userSpaceOnUse" patternTransform="rotate(45)"><line x1="0" y1="0" x2="0" y2="8" stroke="#dccfba" stroke-width="1.5"/></pattern></defs><text x="20" y="24" fill="#211a16" font-family="Fraunces,Georgia,serif" font-size="13.5">Startup Landscape: Crowded Plazas vs. High-Moat White Space</text><rect x="24" y="38" width="310" height="98" fill="url(#hS2S)" stroke="#dccfba"/><rect x="344" y="38" width="312" height="98" fill="#f7ebe3" stroke="#9b4019" stroke-width="2"/><rect x="24" y="144" width="310" height="92" fill="#ece4d5" stroke="#dccfba"/><rect x="344" y="144" width="312" height="92" fill="#f4ede1" stroke="#dccfba" stroke-dasharray="5 3"/><text x="38" y="58" fill="#54493f" font-family="JetBrains Mono,monospace" font-size="10">CROWDED · CAPITAL-HEAVY</text><text x="38" y="79" fill="#211a16" font-family="Inter Tight,sans-serif" font-size="11">&#8226; General Chat &amp; Generic Model Weights</text><text x="38" y="99" fill="#211a16" font-family="Inter Tight,sans-serif" font-size="11">&#8226; Unverified Pure-Video World Demos</text><text x="38" y="119" fill="#211a16" font-family="Inter Tight,sans-serif" font-size="11">&#8226; Open-Ended Multi-Agent Wrappers</text><text x="358" y="58" fill="#9b4019" font-family="JetBrains Mono,monospace" font-size="10">PRIME WHITE SPACE · HIGH MOAT</text><text x="358" y="79" fill="#211a16" font-family="Inter Tight,sans-serif" font-size="11">&#8226; Deterministic Verifier Factories (RLVR/Lean)</text><text x="358" y="99" fill="#211a16" font-family="Inter Tight,sans-serif" font-size="11">&#8226; Thermal-Coupled 800V &amp; CXL Silicon</text><text x="358" y="119" fill="#211a16" font-family="Inter Tight,sans-serif" font-size="11">&#8226; Pre-Execution Agent Finality &amp; Wet Labs</text><text x="38" y="166" fill="#54493f" font-family="JetBrains Mono,monospace" font-size="10">COMMODITY TRAP</text><text x="38" y="188" fill="#54493f" font-family="Inter Tight,sans-serif" font-size="11">&#8226; Thin Prompt Wrappers Without Verifiers</text><text x="38" y="208" fill="#54493f" font-family="Inter Tight,sans-serif" font-size="11">&#8226; Static Public Benchmark Dashboards</text><text x="358" y="166" fill="#3a2e26" font-family="JetBrains Mono,monospace" font-size="10">EMERGING SPECIALIST NICHES</text><text x="358" y="188" fill="#211a16" font-family="Inter Tight,sans-serif" font-size="11">&#8226; Socratic Retention &amp; Socioaffective Audits</text><text x="358" y="208" fill="#211a16" font-family="Inter Tight,sans-serif" font-size="11">&#8226; Nagoya Bio-Origin &amp; Clinical Trial Twins</text><text x="340" y="254" text-anchor="middle" fill="#211a16" font-family="JetBrains Mono,monospace" font-size="9.5">Low Moat / Crowded &#8594; High Physical &amp; Verification Moat / Uncrowded</text></svg></div>
+      <div class="exec-strip"><strong>Takeaway:</strong> Real white space gets stronger—not weaker—every time base models improve.</div>
+      <aside class="notes"><strong>Verified Proof:</strong> Synthesized from 40 startup gap analyses and 70 verified Zero-GPU lab results. | <strong>Disproof Test:</strong> Test whether a new model release replaces the product or makes the product more valuable.</aside>
     </section>
     <section class="slide" data-idx="12">
-      <div class="s-meta"><span class="step-whisper">Slide 13 of 20</span><span class="s-tag">Whitespace Strategy</span></div>
-      <hr class="double-rule">
-      <h1>Four Uncrowded White-Space Corridors Combine High Physical Moats With Immediate Demand</h1>
-      <p class="subhead">Avoid crowded model weights and thin wrappers; build where deterministic checkers, thermal silicon, finality gates, and wet labs intersect.</p>
-      <div class="s-body"><svg viewBox="0 0 680 286" width="100%" role="img" aria-label="Crowded Commodity Plazas vs Uncrowded White Space" style="max-width:680px;height:auto;display:block;margin:8px auto;background:#fbf7f0;border:1px solid #d7cbb8;border-radius:8px;">
-  <defs><pattern id="hatchS" width="8" height="8" patternUnits="userSpaceOnUse" patternTransform="rotate(45)"><line x1="0" y1="0" x2="0" y2="8" stroke="#d7cbb8" stroke-width="1.5"/></pattern></defs>
-  <text x="20" y="24" fill="#2b2622" font-family="Georgia,serif" font-size="13.5" font-weight="700">Startup Landscape Map: Crowded Plazas vs. Uncrowded White Space</text>
-  <rect x="30" y="40" width="305" height="106" fill="url(#hatchS)" stroke="#c9bba6"/>
-  <rect x="345" y="40" width="310" height="106" fill="#f6e9df" stroke="#9a4a22" stroke-width="2"/>
-  <rect x="30" y="152" width="305" height="100" fill="#ece4d5" stroke="#c9bba6"/>
-  <rect x="345" y="152" width="310" height="100" fill="#f3ede2" stroke="#c9bba6" stroke-dasharray="5 3"/>
-  <text x="44" y="60" fill="#5a5047" font-family="Segoe UI,sans-serif" font-size="11" font-weight="700">CROWDED · CAPITAL-HEAVY</text>
-  <text x="44" y="82" fill="#2b2622" font-family="Segoe UI,sans-serif" font-size="10.5">&#8226; General Chat &amp; Generic Model Weights</text>
-  <text x="44" y="102" fill="#2b2622" font-family="Segoe UI,sans-serif" font-size="10.5">&#8226; Unverified Pure-Video World Demos</text>
-  <text x="44" y="122" fill="#2b2622" font-family="Segoe UI,sans-serif" font-size="10.5">&#8226; Open-Ended Multi-Agent Wrappers</text>
-  <text x="360" y="60" fill="#9a4a22" font-family="Segoe UI,sans-serif" font-size="11" font-weight="700">PRIME WHITE SPACE · HIGH MOAT</text>
-  <text x="360" y="82" fill="#2b2622" font-family="Segoe UI,sans-serif" font-size="10.5">&#8226; Deterministic Verifier Factories (RLVR / Lean)</text>
-  <text x="360" y="102" fill="#2b2622" font-family="Segoe UI,sans-serif" font-size="10.5">&#8226; Thermal-Coupled 800 VDC &amp; CXL Silicon</text>
-  <text x="360" y="122" fill="#2b2622" font-family="Segoe UI,sans-serif" font-size="10.5">&#8226; Pre-Execution Agent Finality &amp; Rollback</text>
-  <text x="360" y="140" fill="#2b2622" font-family="Segoe UI,sans-serif" font-size="10.5">&#8226; Closed-Loop Wet Labs + Provenance Ledgers</text>
-  <text x="44" y="174" fill="#5a5047" font-family="Segoe UI,sans-serif" font-size="11" font-weight="700">COMMODITY TRAP</text>
-  <text x="44" y="198" fill="#5a5047" font-family="Segoe UI,sans-serif" font-size="10.5">&#8226; Thin Prompt Wrappers Without Verifiers</text>
-  <text x="44" y="218" fill="#5a5047" font-family="Segoe UI,sans-serif" font-size="10.5">&#8226; Static Public Benchmark Dashboards</text>
-  <text x="360" y="174" fill="#3a2e26" font-family="Segoe UI,sans-serif" font-size="11" font-weight="700">EMERGING SPECIALIST NICHES</text>
-  <text x="360" y="198" fill="#2b2622" font-family="Segoe UI,sans-serif" font-size="10.5">&#8226; Socratic Retention &amp; Socioaffective Audits</text>
-  <text x="360" y="218" fill="#2b2622" font-family="Segoe UI,sans-serif" font-size="10.5">&#8226; Nagoya Bio-Origin &amp; Clinical Trial Twins</text>
-  <text x="345" y="274" text-anchor="middle" fill="#2b2622" font-family="Segoe UI,sans-serif" font-size="10.5" font-weight="700">Low Moat / Crowded  &#8594;  High Physical &amp; Verification Moat / Uncrowded</text>
-</svg></div>
-      <div class="exec-strip"><strong>Takeaway:</strong> Investor filter: ask every startup what happens to its margin if base model API prices drop 90% tomorrow.</div>
-      <aside class="notes"><strong>Speaker Notes:</strong> Use the hatched vs. rust-framed quadrant to anchor investor positioning.</aside>
-    </section>
-    <section class="slide" data-idx="13">
-      <div class="s-meta"><span class="step-whisper">Slide 14 of 20</span><span class="s-tag">Plate 3 · Patent Strategy</span></div>
+      <div class="s-meta"><span class="s2s-eyebrow">Slide 13 of 20 · boundary_constraint</span><span class="s-tag">Plate 3 · Patent Strategy</span></div>
       <hr class="double-rule">
       <h1>Incumbent Patents Crowd Base Silicon While System-Boundary Corridors Stay Open</h1>
-      <p class="subhead">Rather than fighting thick GPU and attention-block walls on the left, our IP portfolio locks into calibrated boundary mechanisms on the right.</p>
-      <div class="s-body"><img class="plate-img" src="assets/master/master_plate3_patent_moats.jpg" alt="Architectural cutaway showing dense masonry patent walls on the left and open calibrated brass mechanisms in white-space vault on the right"></div>
-      <div class="exec-strip"><strong>Takeaway:</strong> Defensibility comes from owning the physical and verification interfaces between layers.</div>
-      <aside class="notes"><strong>Speaker Notes:</strong> Transition into the concrete patent landscape and our 24 Patent-Forge disclosures.</aside>
+      <p class="subhead">Rather than fighting dense GPU and transformer walls on the left, our patent drafts lock into calibrated boundary interfaces on the right.</p>
+      <div class="why-q"><strong>Why-Question:</strong> How can a challenger build strong patent protection when giant chip and cloud firms hold thousands of patents?</div>
+      <div class="s-body"><img class="plate-img" src="assets/master/master_plate3_patent_moats.jpg" alt="Patent walls vs open IP vault"></div>
+      <div class="exec-strip"><strong>Takeaway:</strong> Durable patent moats live at the physical and safety boundaries between layers.</div>
+      <aside class="notes"><strong>Verified Proof:</strong> Cross-checked against patent-landscape-atlas (22 expiring patents tracked) and 24 Patent-Forge disclosures. | <strong>Disproof Test:</strong> Compare prior-art density around standard attention layers against thermal-coupled CXL and agent finality gates.</aside>
+    </section>
+    <section class="slide" data-idx="13">
+      <div class="s-meta"><span class="s2s-eyebrow">Slide 14 of 20 · information</span><span class="s-tag">Patent Landscape · 24 IDPs</span></div>
+      <hr class="double-rule">
+      <h1>24 Patent-Forge Disclosures Target Four Clean Corridors Outside Incumbent Walls</h1>
+      <p class="subhead">Every disclosure maps to a verified engineering bottleneck and remains honestly marked Waiting on Patent Counsel until formal legal sign-off.</p>
+      <div class="why-q"><strong>Why-Question:</strong> What concrete inventions sit in our disclosure portfolio, and what legal checks are still required?</div>
+      <div class="s-body"><svg viewBox="0 0 680 256" width="100%" role="img" aria-label="Incumbent Patent Walls vs 24 Patent-Forge IDPs" style="max-width:680px;height:auto;display:block;margin:6px auto;background:#fbf8f2;border:1.5px solid #dccfba;border-radius:6px;"><text x="20" y="24" fill="#211a16" font-family="Fraunces,Georgia,serif" font-size="13.5">IP Landscape: Incumbent Patent Walls vs. 24 Patent-Forge Disclosures</text><rect x="20" y="38" width="308" height="192" rx="6" fill="#ece4d5" stroke="#dccfba"/><rect x="344" y="38" width="316" height="192" rx="6" fill="#f7ebe3" stroke="#9b4019" stroke-width="2"/><text x="34" y="60" fill="#3a2e26" font-family="JetBrains Mono,monospace" font-size="10">DENSE INCUMBENT PATENT WALLS</text><text x="34" y="84" fill="#211a16" font-family="Inter Tight,sans-serif" font-size="11">&#8226; Base GPU Matrix Units &amp; Transceivers</text><text x="34" y="106" fill="#211a16" font-family="Inter Tight,sans-serif" font-size="11">&#8226; Standard Transformer Attention Blocks</text><text x="34" y="128" fill="#211a16" font-family="Inter Tight,sans-serif" font-size="11">&#8226; Generic Cloud Autoscaling</text><text x="34" y="150" fill="#211a16" font-family="Inter Tight,sans-serif" font-size="11">&#8226; Liquid-Handler Hardware Mechanics</text><text x="34" y="186" fill="#54493f" font-family="JetBrains Mono,monospace" font-size="9">High FTO friction · 22 expiring tracked</text><text x="34" y="204" fill="#54493f" font-family="JetBrains Mono,monospace" font-size="9">Source: patent-landscape-atlas</text><text x="358" y="60" fill="#9b4019" font-family="JetBrains Mono,monospace" font-size="10">OPEN WHITE-SPACE CORRIDORS (24 IDPs)</text><text x="358" y="84" fill="#211a16" font-family="Inter Tight,sans-serif" font-size="11">&#8226; Silicon/Thermal: IDP-001, 004, 006, 010</text><text x="358" y="106" fill="#211a16" font-family="Inter Tight,sans-serif" font-size="11">&#8226; Closed-Loop Science: IDP-002, 015</text><text x="358" y="128" fill="#211a16" font-family="Inter Tight,sans-serif" font-size="11">&#8226; Physical-AI Safety: IDP-003, 008, 009</text><text x="358" y="150" fill="#211a16" font-family="Inter Tight,sans-serif" font-size="11">&#8226; Agent Finality: IDP-011, 012, 014</text><text x="358" y="186" fill="#9b4019" font-family="JetBrains Mono,monospace" font-size="9">Not yet stamped · Waiting on Counsel</text><text x="358" y="204" fill="#54493f" font-family="JetBrains Mono,monospace" font-size="9">Technical signal; not legal FTO advice.</text><text x="20" y="246" fill="#54493f" font-family="JetBrains Mono,monospace" font-size="9">Source: patent-forge/disclosures/ (24 IDPs) + strategy_radar.json</text></svg></div>
+      <div class="exec-strip"><strong>Takeaway:</strong> Technical signal focuses patent counsel spend on high-leverage claims without overstating legal clearance.</div>
+      <aside class="notes"><strong>Verified Proof:</strong> 24 disclosure files in patent-forge/disclosures/ plus patent-landscape-atlas/data/strategy_radar.json. | <strong>Disproof Test:</strong> Require formal Patent Counsel review and prior-art search before relying on any disclosure commercially.</aside>
     </section>
     <section class="slide" data-idx="14">
-      <div class="s-meta"><span class="step-whisper">Slide 15 of 20</span><span class="s-tag">Patent Landscape · 24 IDPs</span></div>
+      <div class="s-meta"><span class="s2s-eyebrow">Slide 15 of 20 · feedback_or_delay</span><span class="s-tag">Patent Portfolio · High-Value Claims</span></div>
       <hr class="double-rule">
-      <h1>24 Patent-Forge Disclosures Target Four Clean Corridors Alongside 22 Expiring Patents</h1>
-      <p class="subhead">Every disclosure maps to a verified technical bottleneck—and remains honestly marked Waiting on Patent Counsel until formal FTO sign-off.</p>
-      <div class="s-body"><svg viewBox="0 0 680 272" width="100%" role="img" aria-label="Incumbent Patent Walls vs 24 Patent-Forge IDPs" style="max-width:680px;height:auto;display:block;margin:8px auto;background:#fbf7f0;border:1px solid #d7cbb8;border-radius:8px;">
-  <text x="20" y="24" fill="#2b2622" font-family="Georgia,serif" font-size="13.5" font-weight="700">IP Landscape: Incumbent Patent Walls vs. Our 24 Patent-Forge IDPs</text>
-  <rect x="20" y="40" width="308" height="206" rx="6" fill="#ece4d5" stroke="#c9bba6"/>
-  <rect x="344" y="40" width="316" height="206" rx="6" fill="#f6e9df" stroke="#9a4a22" stroke-width="2"/>
-  <text x="34" y="64" fill="#3a2e26" font-family="Segoe UI,sans-serif" font-size="11" font-weight="700">DENSE INCUMBENT PATENT WALLS</text>
-  <text x="34" y="90" fill="#2b2622" font-family="Segoe UI,sans-serif" font-size="10.5">&#8226; Base GPU Matrix Units &amp; Standard Transceivers</text>
-  <text x="34" y="114" fill="#2b2622" font-family="Segoe UI,sans-serif" font-size="10.5">&#8226; Standard Transformer Attention Blocks</text>
-  <text x="34" y="138" fill="#2b2622" font-family="Segoe UI,sans-serif" font-size="10.5">&#8226; Generic Cloud Autoscaling &amp; Virtualization</text>
-  <text x="34" y="162" fill="#2b2622" font-family="Segoe UI,sans-serif" font-size="10.5">&#8226; High-Throughput Liquid-Handler Mechanics</text>
-  <text x="34" y="196" fill="#5a5047" font-family="Consolas,monospace" font-size="9">High FTO friction · 22 expiring patents tracked</text>
-  <text x="34" y="216" fill="#5a5047" font-family="Consolas,monospace" font-size="9">Source: patent-landscape-atlas (stage_a)</text>
-  <text x="358" y="64" fill="#9a4a22" font-family="Segoe UI,sans-serif" font-size="11" font-weight="700">OPEN WHITE-SPACE CORRIDORS (24 IDPs)</text>
-  <text x="358" y="90" fill="#2b2622" font-family="Segoe UI,sans-serif" font-size="10.5">&#8226; Silicon/Thermal: IDP-001, 004, 006, 010</text>
-  <text x="358" y="114" fill="#2b2622" font-family="Segoe UI,sans-serif" font-size="10.5">&#8226; Closed-Loop Science: IDP-002, 015</text>
-  <text x="358" y="138" fill="#2b2622" font-family="Segoe UI,sans-serif" font-size="10.5">&#8226; Physical-AI Safety: IDP-003, 008, 009</text>
-  <text x="358" y="162" fill="#2b2622" font-family="Segoe UI,sans-serif" font-size="10.5">&#8226; Agent Finality Gates: IDP-011, 012, 014</text>
-  <text x="358" y="196" fill="#9a4a22" font-family="Consolas,monospace" font-size="9">Not yet stamped · Waiting on Patent Counsel</text>
-  <text x="358" y="216" fill="#5a5047" font-family="Consolas,monospace" font-size="9">Technical signal only; not legal FTO advice.</text>
-  <text x="20" y="262" fill="#5a5047" font-family="Segoe UI,sans-serif" font-size="9.5">Source: patent-forge/disclosures/ (24 IDPs) + patent-landscape-atlas/data/strategy_radar.json.</text>
-</svg></div>
-      <div class="exec-strip"><strong>Takeaway:</strong> Technical signal only—not legal FTO advice; designed to focus Patent Counsel spend on high-leverage claims.</div>
-      <aside class="notes"><strong>Speaker Notes:</strong> Shows disciplined IP strategy paired with honest specialist boundaries.</aside>
+      <h1>Eight Core Patent Disclosures Close Exact Gaps Found Across $23.14B of Startups</h1>
+      <p class="subhead">From thermal-coupled memory migration to pre-execution agent finality gates, each disclosure protects a measurable operational failure boundary.</p>
+      <div class="why-q"><strong>Why-Question:</strong> How do our specific invention disclosures connect directly to the real pain points of enterprise buyers?</div>
+      <div class="s-body"><table class="clean-tbl"><thead><tr><th>IDP</th><th>Plain-English Mechanism</th><th>Bottleneck Solved</th><th>Specialist Sign-Off</th></tr></thead><tbody><tr><td><code>IDP-001/004</code></td><td>Thermal-coupled CXL memory migration</td><td>Stops 250+ kW rack throttling</td><td><span class="st-wait">Waiting on Patent Counsel</span></td></tr><tr><td><code>IDP-002/015</code></td><td>Closed-loop lab + conformal bounds</td><td>Cuts wasted wet-lab assays</td><td><span class="st-wait">Waiting on Patent Counsel</span></td></tr><tr><td><code>IDP-003/009</code></td><td>Physical-AI 3-link safety shield</td><td>Zero robot collision breaches</td><td><span class="st-wait">Waiting on Patent Counsel</span></td></tr><tr><td><code>IDP-010</code></td><td>Predictive microfluidic cooling</td><td>Cuts cooling water &amp; heat spikes</td><td><span class="st-wait">Waiting on Patent Counsel</span></td></tr><tr><td><code>IDP-012/014</code></td><td>Pre-execution tool finality gate</td><td>Stops rogue agent side effects</td><td><span class="st-wait">Waiting on Patent Counsel</span></td></tr></tbody></table></div>
+      <div class="exec-strip"><strong>Takeaway:</strong> Every top disclosure protects a concrete boundary where failure costs real money or safety.</div>
+      <aside class="notes"><strong>Verified Proof:</strong> Directly linked to IDP-001 through IDP-015 in patent-forge/disclosures/. | <strong>Disproof Test:</strong> Pair each disclosure with a working prototype and a measurable failure-injection test.</aside>
     </section>
     <section class="slide" data-idx="15">
-      <div class="s-meta"><span class="step-whisper">Slide 16 of 20</span><span class="s-tag">Patent Portfolio · High-Value Claims</span></div>
-      <hr class="double-rule">
-      <h1>Eight Core Disclosures Close the Exact Gaps Found in $23.14B of Startup Offerings</h1>
-      <p class="subhead">From thermal-coupled CXL memory migration to pre-execution agent finality gates, each IDP protects a measurable operational failure boundary.</p>
-      <div class="s-body"><table class="clean-tbl">
-           <thead><tr><th>IDP</th><th>Plain-English Mechanism</th><th>Enterprise / Startup Bottleneck Solved</th><th>Specialist Sign-Off</th></tr></thead>
-           <tbody>
-             <tr><td><code>IDP-001</code> / <code>004</code></td><td>Thermal-coupled CXL &amp; coherent memory page migration</td><td>Stops 250+ kW rack hot-spot throttling without halting jobs.</td><td><span class="st-wait">Waiting on Patent Counsel</span></td></tr>
-             <tr><td><code>IDP-002</code> / <code>015</code></td><td>Closed-loop science lab + conformal uncertainty inspection</td><td>Cuts wasted wet-lab runs via calibrated error-bound gates.</td><td><span class="st-wait">Waiting on Patent Counsel</span></td></tr>
-             <tr><td><code>IDP-003</code> / <code>009</code></td><td>Physical-AI 3-link safety shield &amp; sensor explainability gate</td><td>Guarantees zero robot collision breaches outside neural weights.</td><td><span class="st-wait">Waiting on Patent Counsel</span></td></tr>
-             <tr><td><code>IDP-010</code></td><td>Workload-predictive hybrid microfluidic + solid-state cooling</td><td>Slashes data-center cooling water and peak thermal spikes.</td><td><span class="st-wait">Waiting on Patent Counsel</span></td></tr>
-             <tr><td><code>IDP-012</code> / <code>014</code></td><td>Pre-execution tool-call finality gate &amp; attenuated delegation</td><td>Blocks rogue agent side effects and privilege escalation.</td><td><span class="st-wait">Waiting on Patent Counsel</span></td></tr>
-           </tbody>
-         </table></div>
-      <div class="exec-strip"><strong>Takeaway:</strong> Every IDP pairs directly with a deterministic disproof test in our Zero-GPU lab suite.</div>
-      <aside class="notes"><strong>Speaker Notes:</strong> Walk investors through how IP claims connect directly to enterprise buyer pain.</aside>
-    </section>
-    <section class="slide" data-idx="16">
-      <div class="s-meta"><span class="step-whisper">Slide 17 of 20</span><span class="s-tag">Plate 4 · 2027–2031 Flywheel</span></div>
+      <div class="s-meta"><span class="s2s-eyebrow">Slide 16 of 20 · feedback_or_delay</span><span class="s-tag">Plate 4 · 2027–2031 Flywheel</span></div>
       <hr class="double-rule">
       <h1>Four Verified Pillars Compound Into One Defensible Deep-Tech Platform (2027–2031)</h1>
-      <p class="subhead">Verified silicon/software, closed-loop labs, deterministic safety gates, and grid-coupled data centers reinforce one shared audit plane.</p>
-      <div class="s-body"><img class="plate-img" src="assets/master/master_plate4_commercial_flywheel.jpg" alt="Isometric architectural flywheel linking silicon, autonomous labs, safety audit gates, and grid-coupled infrastructure"></div>
-      <div class="exec-strip"><strong>Takeaway:</strong> Each verified deployment generates ground-truth failure traces that widen the moat for the next cycle.</div>
-      <aside class="notes"><strong>Speaker Notes:</strong> Present the 3-5 year commercial thesis visually.</aside>
+      <p class="subhead">Verified silicon and software, closed-loop labs, deterministic safety gates, and grid-coupled data centers reinforce one shared audit plane.</p>
+      <div class="why-q"><strong>Why-Question:</strong> How do these four separate pillars combine into one compounding business over the next three to five years?</div>
+      <div class="s-body"><img class="plate-img" src="assets/master/master_plate4_commercial_flywheel.jpg" alt="2027-2031 commercial flywheel"></div>
+      <div class="exec-strip"><strong>Takeaway:</strong> Shared ground-truth failure logs turn four engineering products into one compounding platform.</div>
+      <aside class="notes"><strong>Verified Proof:</strong> Tagged [3-5 Year Outlook] grounded in verified 2025-2026 cost, power, and safety baselines. | <strong>Disproof Test:</strong> Measure whether verifier precision and recovery speed improve quarter over quarter from logged production faults.</aside>
+    </section>
+    <section class="slide" data-idx="16">
+      <div class="s-meta"><span class="s2s-eyebrow">Slide 17 of 20 · incentive_or_proxy_gap</span><span class="s-tag">Q&amp;A Defense · Investor Moat</span></div>
+      <hr class="double-rule">
+      <h1>Why Verifiers Outlast Foundation Models Even When API Prices Drop 90%</h1>
+      <p class="subhead">Cheaper base models expand our market because stronger generators find subtler loopholes faster and still need outside checkers to ship.</p>
+      <div class="why-q"><strong>Why-Question:</strong> If foundation model prices keep dropping toward zero, why won&#x27;t big labs wipe out verification startups?</div>
+      <div class="s-body"><div class="fp-grid">
+      <div class="fp-card"><div class="fhead"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><circle cx="11" cy="11" r="7"/><path d="M20 20l-4.2-4.2"/><path d="M11 8v6M8 11h6"/></svg><strong>What happens</strong></div><p>Smarter models propose more subtle code and reasoning shortcuts that fool weak tests.</p></div>
+      <div class="fp-card"><div class="fhead"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><circle cx="12" cy="12" r="9"/><path d="M8 12l3 3 5-6"/></svg><strong>Why it works</strong></div><p>Independent compilers, formal math kernels, and physical assays stay outside the model weights and grow more valuable as output volume explodes.</p></div>
+      <div class="fp-card"><div class="fhead"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><rect x="3" y="3" width="8" height="8"/><rect x="13" y="13" width="8" height="8" stroke-dasharray="2 2"/><path d="M13 7h8M17 3v8"/></svg><strong>Why it breaks</strong></div><p>Any startup that only wraps prompts without owning an exact domain verifier gets crushed by falling prices.</p></div>
+      <div class="fp-card"><div class="fhead"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M12 3l7 3v6c0 4.5-3 7.5-7 9-4-1.5-7-4.5-7-9V6l7-3z"/><path d="M9.5 12l2 2 3.5-4"/></svg><strong>How to prove it wrong</strong></div><p>Track verifier error-catch rates as you swap in a stronger generator model on the same task suite.</p></div>
+    </div></div>
+      <div class="exec-strip"><strong>Takeaway:</strong> We win from model price wars instead of getting squeezed by them.</div>
+      <aside class="notes"><strong>Verified Proof:</strong> Proven in AI4SYS Lab 03 (0% cheats accepted under isolated verification vs. 100% cheats passed under shared weak tests). | <strong>Disproof Test:</strong> Track verifier error-catch rates as you swap in a stronger generator model on the same task suite.</aside>
     </section>
     <section class="slide" data-idx="17">
-      <div class="s-meta"><span class="step-whisper">Slide 18 of 20</span><span class="s-tag">Q&amp;A Defense · Investor Moat</span></div>
+      <div class="s-meta"><span class="s2s-eyebrow">Slide 18 of 20 · waiting_or_movement</span><span class="s-tag">Q&amp;A Defense · 2027 Revenue</span></div>
       <hr class="double-rule">
-      <h1>Why Verifiers &amp; Harnesses Outlast Foundation Models When API Prices Drop 90%</h1>
-      <p class="subhead">Cheaper base models expand our addressable market because stronger generators still require independent checkers to ship safely.</p>
-      <div class="s-body"><div class="icon-grid">
-           <div class="icard"><div class="ihead"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><rect x="3" y="13" width="4" height="8"/><rect x="10" y="9" width="4" height="12"/><rect x="17" y="4" width="4" height="17"/></svg><strong>Asymmetric Capital Efficiency</strong></div><p>Training frontier weights burns billions; domain verifiers (Lean 4, PDE residuals, Rust, SPR assays) compound data moats at a fraction of the cost.</p></div>
-           <div class="icard"><div class="ihead"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><circle cx="12" cy="12" r="9"/><path d="M8 12l3 3 5-6"/></svg><strong>Stronger Models Increase Verifier Value</strong></div><p>In Lab 03 and AlphaEvolve, smarter generators find subtler loopholes faster—making isolated non-AI verifiers mandatory.</p></div>
-         </div></div>
-      <div class="exec-strip"><strong>Takeaway:</strong> We benefit from foundation-model price wars instead of getting crushed by them.</div>
-      <aside class="notes"><strong>Speaker Notes:</strong> Sharp, crisp answer to the #1 VC question.</aside>
+      <h1>Three 2027 Enterprise Budgets Backed by Energy, Sensing and Regulated Audits</h1>
+      <p class="subhead">Near-term revenue does not wait for general intelligence; it targets existing cloud bills, compliance sign-offs, and utility power caps today.</p>
+      <div class="why-q"><strong>Why-Question:</strong> Which real corporate budgets will pay for these systems in 2027, including energy and sensing verticals?</div>
+      <div class="s-body"><div class="fp-grid">
+      <div class="fp-card"><div class="fhead"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><circle cx="11" cy="11" r="7"/><path d="M20 20l-4.2-4.2"/><path d="M11 8v6M8 11h6"/></svg><strong>What happens</strong></div><p>Enterprises already pay huge bills for cloud migration, data-center cooling, and regulated safety sign-offs.</p></div>
+      <div class="fp-card"><div class="fhead"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><circle cx="12" cy="12" r="9"/><path d="M8 12l3 3 5-6"/></svg><strong>Why it works</strong></div><p>Automated code migration cuts server bills, microfluidic cooling eases utility wait queues, and finality gates clear regulated procurement.</p></div>
+      <div class="fp-card"><div class="fhead"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><rect x="3" y="3" width="8" height="8"/><rect x="13" y="13" width="8" height="8" stroke-dasharray="2 2"/><path d="M13 7h8M17 3v8"/></svg><strong>Why it breaks</strong></div><p>Selling vague future AI promises stalls in procurement; tying pricing to measured bill or outage reductions closes deals.</p></div>
+      <div class="fp-card"><div class="fhead"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M12 3l7 3v6c0 4.5-3 7.5-7 9-4-1.5-7-4.5-7-9V6l7-3z"/><path d="M9.5 12l2 2 3.5-4"/></svg><strong>How to prove it wrong</strong></div><p>Measure net dollar savings on a 90-day pilot for cloud CPU reduction or cooling-water savings.</p></div>
+    </div></div>
+      <div class="exec-strip"><strong>Takeaway:</strong> Every 2027 commercial bet attaches to a real, measurable enterprise budget line today.</div>
+      <aside class="notes"><strong>Verified Proof:</strong> Grounded in 305 Energy/Compute/Sensing papers, AI4SYS Lab 05 (94% review precision), and Oxford Lab 08 (-68% water). | <strong>Disproof Test:</strong> Measure net dollar savings on a 90-day pilot for cloud CPU reduction or cooling-water savings.</aside>
     </section>
     <section class="slide" data-idx="18">
-      <div class="s-meta"><span class="step-whisper">Slide 19 of 20</span><span class="s-tag">Q&amp;A Defense · Revenue &amp; Verticals</span></div>
+      <div class="s-meta"><span class="s2s-eyebrow">Slide 19 of 20 · information</span><span class="s-tag">Q&amp;A Defense · Honesty Standard</span></div>
       <hr class="double-rule">
-      <h1>Three Immediate 2027 Enterprise Budgets Backed by Energy, Sensing &amp; Regulated Audits</h1>
-      <p class="subhead">Near-term revenue does not wait for AGI—it targets existing cloud bills, compliance sign-offs, and utility power limits today.</p>
-      <div class="s-body"><div class="icon-grid">
-           <div class="icard"><div class="ihead"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M13 2L4 14h7l-1 8 9-12h-7l1-8z"/></svg><strong>Energy, Cooling &amp; Migration Factories</strong></div><p>305 Energy/Sensing SOTA papers + 800 VDC &amp; microfluidic cooling address live utility queues and cloud CPU bills.</p></div>
-           <div class="icard"><div class="ihead"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M12 3l7 3v6c0 4.5-3 7.5-7 9-4-1.5-7-4.5-7-9V6l7-3z"/><path d="M9.5 12l2 2 3.5-4"/></svg><strong>Regulated Agent &amp; Sandbagging Audits</strong></div><p>Pre-execution finality gates (IDP-012) and 14x faster sandbagging probes unlock regulated finance, bio, and defense procurement.</p></div>
-         </div></div>
-      <div class="exec-strip"><strong>Takeaway:</strong> Every 2027 commercial bet targets a real, budgeted enterprise line item today.</div>
-      <aside class="notes"><strong>Speaker Notes:</strong> Answers how Energy/Sensing/Nature verticals translate into near-term revenue.</aside>
+      <h1>How We Keep Proven Facts Strictly Separate From 3-to-5-Year Outlooks</h1>
+      <p class="subhead">Every number carries an explicit provenance tag—local lab check, published paper, or 3-to-5-year outlook—and unreviewed items stay visibly pending.</p>
+      <div class="why-q"><strong>Why-Question:</strong> How can a skeptical executive or specialist trust that marketing hype has not crept into these numbers?</div>
+      <div class="s-body"><div class="fp-grid">
+      <div class="fp-card"><div class="fhead"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><circle cx="11" cy="11" r="7"/><path d="M20 20l-4.2-4.2"/><path d="M11 8v6M8 11h6"/></svg><strong>What happens</strong></div><p>Every metric is pinned to a local file with a SHA-256 hash and labeled by its exact evidence type.</p></div>
+      <div class="fp-card"><div class="fhead"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><circle cx="12" cy="12" r="9"/><path d="M8 12l3 3 5-6"/></svg><strong>Why it works</strong></div><p>Separating simulated lab checks from published papers and future outlooks lets specialists audit every step in minutes.</p></div>
+      <div class="fp-card"><div class="fhead"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><rect x="3" y="3" width="8" height="8"/><rect x="13" y="13" width="8" height="8" stroke-dasharray="2 2"/><path d="M13 7h8M17 3v8"/></svg><strong>Why it breaks</strong></div><p>Blending lab simulations with live production claims destroys trust the first time a technical reviewer checks a source.</p></div>
+      <div class="fp-card"><div class="fhead"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M12 3l7 3v6c0 4.5-3 7.5-7 9-4-1.5-7-4.5-7-9V6l7-3z"/><path d="M9.5 12l2 2 3.5-4"/></svg><strong>How to prove it wrong</strong></div><p>Pick any number in this deck and trace it directly to its local JSON export or pinned paper file.</p></div>
+    </div></div>
+      <div class="exec-strip"><strong>Takeaway:</strong> Transparent boundaries and clickable provenance build faster executive trust than polished hype.</div>
+      <aside class="notes"><strong>Verified Proof:</strong> 0 banned clichés across all canonical files; all patent drafts visibly tagged Waiting on Patent Counsel. | <strong>Disproof Test:</strong> Pick any number in this deck and trace it directly to its local JSON export or pinned paper file.</aside>
     </section>
     <section class="slide" data-idx="19">
-      <div class="s-meta"><span class="step-whisper">Slide 20 of 20</span><span class="s-tag">Q&amp;A Defense · Full Audit Trail</span></div>
+      <div class="s-meta"><span class="s2s-eyebrow">Slide 20 of 20 · information</span><span class="s-tag">Q&amp;A Defense · Verifiable Data Room</span></div>
       <hr class="double-rule">
-      <h1>Every Claim, Chart, Lab &amp; Disclosure Is Clickable and SHA-256 Verifiable Right Now</h1>
-      <p class="subhead">Reviewers can inspect all 8 flagship courses, 70 Zero-GPU labs, 40 startup analyses, and 24 patent disclosures with zero hidden links.</p>
-      <div class="s-body"><div class="link-grid">
-           <a class="lbtn" href="master-whitepaper.html">Illustrated Master Whitepaper (40 Startups + 24 IDPs)</a>
-           <a class="lbtn" href="fleet.html">8-Course Unified Fleet Launcher (70 Labs · 68 MMLs)</a>
-           <a class="lbtn" href="search.html">Cross-Course Master Search (316 Records · 74 arXiv)</a>
-           <a class="lbtn" href="opportunities-radar.html">2027–2031 Commercial Opportunity &amp; Disproof Radar</a>
-         </div></div>
-      <div class="exec-strip"><strong>Takeaway:</strong> All artifacts stay honestly tagged draft_awaiting_meaning_review until specialist sign-off.</div>
-      <aside class="notes"><strong>Speaker Notes:</strong> Close with direct access to the entire verifiable data room.</aside>
+      <h1>Every Source, Course, Lab and Patent Disclosure Is Clickable and Verifiable Right Now</h1>
+      <p class="subhead">Inspect all 8 flagship courses, 70 Zero-GPU labs, 40 startup analyses, and 24 patent disclosures directly from one unified Sense-to-Silicon hub.</p>
+      <div class="why-q"><strong>Why-Question:</strong> Where can investors, partners, or engineers open the underlying code, courses, and patent files right now?</div>
+      <div class="s-body"><div class="link-grid"><a class="lbtn" href="master-whitepaper.html">Illustrated Master Whitepaper (Canonical MD)</a><a class="lbtn" href="fleet.html">8-Course Unified Fleet Launcher (70 Labs)</a><a class="lbtn" href="search.html">Cross-Course Master Search (316 Records)</a><a class="lbtn" href="opportunities-radar.html">2027–2031 Commercial Opportunity Radar</a></div></div>
+      <div class="exec-strip"><strong>Takeaway:</strong> Open any link below to inspect the live data room and run the disproof checks yourself.</div>
+      <aside class="notes"><strong>Verified Proof:</strong> 8 flagship courses, 316 indexed records, 74 unique arXiv papers, 70 passing labs, and 24 Patent-Forge disclosures. | <strong>Disproof Test:</strong> Run our automated editorial and headless browser audit script to verify 0 broken links and 0 layout defects.</aside>
     </section></main>
   <script>
     (function () {
       const slides=Array.from(document.querySelectorAll('.slide')), stage=document.getElementById('stage'), jump=document.getElementById('jumpSel'), prog=document.getElementById('progFill');
       let cur=0, tech=false;
-      slides.forEach((s,i)=>{ const o=document.createElement('option'); o.value=i; const h=s.querySelector('h1'); o.textContent=(i+1)+' · '+(h?h.textContent.slice(0,28):'Slide'); jump.appendChild(o); });
+      slides.forEach((s,i)=>{ const o=document.createElement('option'); o.value=i; const h=s.querySelector('h1'); o.textContent=(i+1)+' · '+(h?h.textContent.slice(0,26):'Slide'); jump.appendChild(o); });
       function show(i){ cur=(i+slides.length)%slides.length; slides.forEach((s,idx)=>s.classList.toggle('active',idx===cur)); jump.value=String(cur); prog.style.width=(((cur+1)/slides.length)*100).toFixed(1)+'%'; }
       document.getElementById('prevBtn').addEventListener('click',()=>show(cur-1));
       document.getElementById('nextBtn').addEventListener('click',()=>show(cur+1));
       jump.addEventListener('change',()=>show(parseInt(jump.value,10)));
       document.getElementById('notesBtn').addEventListener('click',e=>{ document.body.classList.toggle('show-notes'); e.target.classList.toggle('on'); });
       document.getElementById('gridBtn').addEventListener('click',e=>{ stage.classList.toggle('grid-mode'); e.target.classList.toggle('on'); });
-      document.getElementById('darkBtn').addEventListener('click',e=>{ document.body.classList.toggle('dark-mode'); e.target.classList.toggle('on'); });
+      document.getElementById('darkBtn').addEventListener('click',e=>{ const r=document.documentElement; const nxt=r.getAttribute('data-theme')==='dark'?'light':'dark'; r.setAttribute('data-theme',nxt); e.target.classList.toggle('on',nxt==='dark'); });
       document.getElementById('projBtn').addEventListener('click',e=>{ document.body.classList.toggle('projector-mode'); e.target.classList.toggle('on'); });
-      document.getElementById('langBtn').addEventListener('click',e=>{
-        tech=!tech; e.target.classList.toggle('on', tech);
-        document.querySelectorAll('[data-plain][data-tech]').forEach(el=>el.textContent=tech?el.dataset.tech:el.dataset.plain);
-      });
+      document.getElementById('langBtn').addEventListener('click',e=>{ tech=!tech; e.target.classList.toggle('on',tech); document.querySelectorAll('[data-plain][data-tech]').forEach(el=>el.textContent=tech?el.dataset.tech:el.dataset.plain); });
       const tBtn=document.getElementById('timerBtn'); let sec=1800, tid=null;
       function drawT(){ tBtn.textContent=String(Math.floor(sec/60)).padStart(2,'0')+':'+String(sec%60).padStart(2,'0')+(tid?' ||':' >'); }
       tBtn.addEventListener('click',()=>{ if(tid){clearInterval(tid);tid=null;drawT();}else{tid=setInterval(()=>{if(sec>0)sec--;drawT();},1000);drawT();} });
-      tBtn.addEventListener('dblclick',()=>{ sec=1800; drawT(); });
       slides.forEach((s,idx)=>s.addEventListener('click',()=>{ if(stage.classList.contains('grid-mode')){stage.classList.remove('grid-mode');show(idx);} }));
       document.addEventListener('keydown',e=>{ if(e.target&&(e.target.tagName==='SELECT'||e.target.tagName==='INPUT'))return; if(e.key==='ArrowRight'||e.key===' ')show(cur+1); else if(e.key==='ArrowLeft')show(cur-1); else if(e.key.toLowerCase()==='n')document.getElementById('notesBtn').click(); else if(e.key.toLowerCase()==='g')document.getElementById('gridBtn').click(); else if(e.key.toLowerCase()==='p')document.getElementById('projBtn').click(); else if(e.key.toLowerCase()==='d')document.getElementById('darkBtn').click(); });
       show(0);
