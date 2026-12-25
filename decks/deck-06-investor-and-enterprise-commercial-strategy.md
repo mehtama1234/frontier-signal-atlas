@@ -62,7 +62,7 @@
 
 - Nine plain-language whitepapers covering every major bottleneck, with 3-to-5-year outlooks and buyer maps.
 - Eight presentation briefings exported as 16:9 PDF and editable PowerPoint decks.
-- Interactive zero-GPU laptop simulations and a live community review workflow connected to a fast API backend.
+- Interactive zero-GPU laptop simulations and a live community review workflow connected to a fast live tool connection backend.
 
 > **Speaker Notes:** Walk investors through the working product: read a guide, present a briefing, run a check on a laptop, and record a human Meaning Review.
 
@@ -89,7 +89,7 @@
 - 2028–2030 bottleneck (Planning estimate): checking multi-step work, data-centre electric power, and safe physical contact become primary limits.
 - Permanent limits: missing facts cannot be guessed back, moving bytes costs energy, and loose scores get gamed under heavy search.
 
-> **Speaker Notes:** Be explicit that this is a planning estimate, not a measured result. Explain why timing matters now: raw text generation is commoditizing while verification and serving efficiency expand.
+> **Speaker Notes:** Be explicit that this is a planning estimate, not a measured result. Explain why timing matters now: raw text generation is making cheap to copy while verification and serving efficiency expand.
 
 ---
 ## 8. Durable Barriers Form Around Exact Checkers, Hardware Links, and Failure Logs
@@ -101,7 +101,7 @@
 - Winning products: check-driven coding systems, memory-aware serving routers, permission-locked gateways, and physics-checked controllers.
 - What becomes cheap: plain text generation and thin chat apps that wrap another company's model.
 
-> **Speaker Notes:** Show clearly why thin prompt wrappers lose pricing power while exact pass-fail checkers, private failure logs, and hardware-matched serving keep durable margins.
+> **Speaker Notes:** Show clearly why thin prompt thin chat apps lose pricing power while exact pass-fail checkers, private failure logs, and hardware-matched serving keep durable margins.
 
 ---
 ## 9. Open Community Education Drives Inbound Trust Into Enterprise Governance
@@ -124,7 +124,7 @@
 - 9 plain-language whitepapers and 8 presentation decks exported to widescreen PDF and PowerPoint.
 - 94 source-pinned trends across 20 frontier topics and 6 first-principles course repositories (Measured, 2026-12-24).
 - 8/8 laptop verification simulations and 20 stress-test benchmarks verified with zero GPU (Simulated).
-- 16-route web studio, 6-router API backend, and 26 frontend test cases verified in the codebase (Measured, 2026-12-24).
+- 16-route web studio, 6-router live tool connection backend, and 26 frontend test cases verified in the codebase (Measured, 2026-12-24).
 
 > **Speaker Notes:** Emphasize that every number on this slide is directly reproducible by running the repository generators and test suites locally.
 

@@ -146,14 +146,14 @@ If you double raw math speed without changing memory bandwidth and single-user t
 ## 10. How AI Serving Infrastructure Evolves From 2026 to 2031
 *Five-Year Forecast*
 
-**Why will raw GPU rental commoditize while memory-aware routers and compilers gain lasting value?**
+**Why will raw GPU rental make cheap to copy while memory-aware routers and compilers gain lasting value?**
 
 As compact number formats and separated reading-and-writing pools become standard, the durable advantage shifts to software that packs memory tightly and routes each request to the smallest pool that meets its latency target.
 
 - **2027–2028:** Splitting question reading from word writing, sharing saved prompt notes, and defaulting to compact 4-bit numbers become standard practice.
 - **2028–2030:** As single-chip math speeds up, wires between chips, rack cooling, and electrical grid power become the next capacity ceiling.
 - **Likely buyers:** Cloud providers, high-traffic AI app companies, device makers, and enterprise platform teams cutting monthly GPU bills.
-- **Market structure:** Untuned GPU rental commoditizes, while memory-aware routers, shared context engines, and chip compilers hold value.
+- **Market structure:** Untuned GPU rental makes cheap to copy, while memory-aware routers, shared context engines, and chip compilers hold value.
 
 > **Speaker Notes:** State plainly that this slide is a forecast and market view, not a measured result. Clarify that a GPU is the graphics chip most AI serving runs on today.
 

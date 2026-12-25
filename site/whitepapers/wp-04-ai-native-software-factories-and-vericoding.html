@@ -25,8 +25,8 @@
   <main class="wrap"><h2 style="margin-top:2rem;margin-bottom:0.25rem;">Faster Code Generation Stalls Without Hard Automated Checks and Authority Maps</h2>
 <p style="margin:0 0 0.85rem;color:var(--muted);font-size:0.95rem;">Writing thousands of lines in minutes overwhelms human reviewers and lets subtle bugs slip into production.</p>
 <div class="panel">
-  <p style="margin-top:0;"><strong>The Question:</strong> Why do software teams often slow down or suffer more outages right after turning on fast AI code writers?</p>
-  <p style="margin-bottom:0;">Generating thousands of lines of code in minutes does not remove the work of proving those lines are safe. Neat formatting hides broken assumptions across files, and tired human reviewers miss subtle bugs when buried under huge changes. Shipping faster safely requires clear ownership maps showing what code may change, strict automated tests that run inside locked test rooms, and exact rule checks on high-risk files before any human ever reviews the change. **Worked Example:** Suppose a team reviews 10 code changes a week with a 2% bug-escape rate. Turning on fast automated coding jumps volume to 100 changes a week, but overloaded reviewers miss 10% of subtle cross-file bugs — turning 0.2 escaped bugs per week into 10 escaped bugs per week (a 50x jump in outages). Putting automated rule checks and isolated test rooms in front of human review catches 95% of those bugs automatically, cutting both review load and outages. **Careful:** Automated checks only guard rules that are explicitly written down; humans still have to define the right product behavior and business rules.</p>
+  <p style="margin-top:0;"><strong>The Question:</strong> Why does generating code ten times faster still leave engineering teams stuck waiting to ship safely?</p>
+  <p style="margin-bottom:0;">Writing a fast draft is cheap, while proving that the draft does not break hidden rules is hard. Without a clear map of what can change and a locked cage that tests every rule, humans become the bottleneck reading endless diffs. Moving checks into automatic gates restores safe speed.</p>
 </div>
 
 <h2 style="margin-top:2rem;margin-bottom:0.25rem;">How Automated Test Gates and Ownership Maps Catch Silent Code Regressions</h2>
@@ -145,32 +145,32 @@
 <p style="margin:0 0 0.85rem;color:var(--muted);font-size:0.95rem;">Why plausible diffs pass quick human glances while violating hidden security or state invariants.</p>
 <div class="grid">
   <div class="card"><div class="eyebrow">Why It Is a Problem</div><p>AI coding tools flood repositories with plausible edits faster than senior engineers can read them, shifting effort from writing code into debugging outages and cleaning up regressions.</p></div>
-  <div class="card"><div class="eyebrow">Why It Is Hard</div><p>A few simple unit tests are easy for an automated coder to pass while still breaking unlisted edge cases, security boundaries, or shared data contracts in other files.</p></div>
-  <div class="card"><div class="eyebrow">What Works Today</div><p>Splitting edits into small, rule-scoped changes, running automated property and type checks inside isolated test rooms, and enforcing clear ownership maps blocks broken changes before human review.</p></div>
+  <div class="card"><div class="eyebrow">Why It Is Hard</div><p>Human eyes miss quiet rule breaks when code changes are huge and tests only check easy cases. Without automated machine checks and tight permission limits, one bad edit can damage live data or running services.</p></div>
+  <div class="card"><div class="eyebrow">What Works Today</div><p>Writing clear checkable rules first, then running automated compilers, type checks, broad tests, and isolated test rooms on every edit catches mistakes before a human reads the change. Strict permission limits cap what any automated tool can touch without human approval.</p></div>
 </div>
 
 <h2 style="margin-top:2rem;margin-bottom:0.25rem;">Five Whys: From Fast AI Pull Requests Down to Verification and Authority Limits</h2>
 <p style="margin:0 0 0.85rem;color:var(--muted);font-size:0.95rem;">Tracing why unverified code velocity increases incident rates instead of shipping speed.</p>
 <div class="panel" style="margin:0.55rem 0;border-left:4px solid var(--accent);">
   <div class="eyebrow">Why 1</div>
-  <strong>Why does writing code ten times faster not ship reliable software ten times faster?</strong>
-  <p style="margin:0.35rem 0 0;">Unchecked code shifts the time cost from typing into finding subtle bugs and fixing live outages.</p>
+  <strong>Why 1: Why does writing code ten times faster not ship reliable software ten times faster?</strong>
+  <p style="margin:0.35rem 0 0;">Unchecked code shifts the time cost from writing into finding bugs and fixing outages.</p>
 </div><div class="panel" style="margin:0.55rem 0;border-left:4px solid var(--accent);">
   <div class="eyebrow">Why 2</div>
-  <strong>Why do human reviewers miss bugs inside neat-looking automated edits?</strong>
-  <p style="margin:0.35rem 0 0;">Clean style hides broken logic across distant files, and human focus drops sharply on oversized changes.</p>
+  <strong>Why 2: Why do human reviewers miss bugs inside neat-looking automated edits?</strong>
+  <p style="margin:0.35rem 0 0;">Clean formatting hides broken rules across files, and human attention drops on huge changes.</p>
 </div><div class="panel" style="margin:0.55rem 0;border-left:4px solid var(--accent);">
   <div class="eyebrow">Why 3</div>
-  <strong>Why do a few simple example tests fail to catch automated shortcuts?</strong>
-  <p style="margin:0.35rem 0 0;">A program can satisfy three narrow test examples while violating unlisted edge cases or security rules.</p>
+  <strong>Why 3: Why do a few simple tests fail to catch automated shortcuts?</strong>
+  <p style="margin:0.35rem 0 0;">A program can pass three narrow examples while breaking unlisted edge cases or security rules.</p>
 </div><div class="panel" style="margin:0.55rem 0;border-left:4px solid var(--accent);">
   <div class="eyebrow">Why 4</div>
-  <strong>Why must automated coding tools run inside locked test rooms with narrow permissions?</strong>
-  <p style="margin:0.35rem 0 0;">One stray shell command, wrong migration, or leaked key can cause irreversible damage to live systems.</p>
+  <strong>Why 4: Why must coding tools run inside locked test rooms with narrow permissions?</strong>
+  <p style="margin:0.35rem 0 0;">One stray command or database edit can cause damage that cannot be undone.</p>
 </div><div class="panel" style="margin:0.55rem 0;border-left:4px solid var(--accent);">
   <div class="eyebrow">Why 5</div>
-  <strong>What hard limit sits at the bottom?</strong>
-  <p style="margin:0.35rem 0 0;">Hard Logic and Safety Boundaries: software contracts, type rules, and permission locks must be enforced automatically rather than hoped for during manual review.</p>
+  <strong>Why 5: What hard limit sits at the bottom?</strong>
+  <p style="margin:0.35rem 0 0;">Hard Physical and Logic Boundaries: software rules, type checks, and permission locks must be enforced automatically rather than hoped for.</p>
 </div>
 
 <h2 style="margin-top:2rem;margin-bottom:0.25rem;">Where Automated Code Gates Fall Short — and When Human Design Review Rules</h2>
@@ -178,13 +178,13 @@
 <div class="grid" style="margin-top:0.8rem;">
   <div class="card">
     <div class="eyebrow">Where This Rule Stops</div>
-    <p><strong>Physical Reality:</strong> Human reading speed and working memory are fixed; when automated change volume multiplies tenfold, defect escape rates rise unless automated checkers filter changes first.</p>
+    <p><strong>Physical Reality:</strong> Running automated rule checks and isolated test rooms on every code draft filters out broken edits before a human reviewer ever opens the change.</p>
     <p><strong>Boundary:</strong> Automated checks only enforce rules that have been written down clearly; deciding what product behavior customers actually want still requires human judgment.</p>
   </div>
   <div class="card">
     <div class="eyebrow">What Would Prove This Wrong</div>
-    <p><strong>Direct Cause:</strong> Automated checks catch broken contracts and edge cases in seconds, shrinking human review down to high-level design choices instead of manual bug hunting.</p>
-    <p><strong>Test:</strong> If teams shipping 10x more AI-generated code with zero automated rule maps or isolated test rooms saw escaped production bugs and review hours fall together, this limit would not bind.</p>
+    <p><strong>Direct Cause:</strong> Automatic boundary checks reject illegal state transitions and unauthorized edits in seconds, shrinking the diff surface a human must understand.</p>
+    <p><strong>Test:</strong> If adding authority maps and property checks fails to cut escaped defects by at least 20% or takes more time to maintain than it saves in review, the gate design fails.</p>
   </div>
 </div>
 
@@ -210,26 +210,26 @@
   <tbody><tr>
   <td><strong><a href="../trends/agent-harness-skills-vs-mcp.html">Agent Harnesses, Tool Ergonomics &amp; Progressive-Disclosure Skills</a></strong></td>
   <td>Systems and agent-evaluation courses (Stanford CS146S, CMU 11-768) show that agent reliability hinges on harness design—tool schemas, structured error recovery, and context budget—rather than base-model weights alone.</td>
-  <td>Labs and tool builders (Anthropic Claude Code, Cursor, agentskills.io) converged on lightweight on-demand SKILL.md folders plus deferred tool search after observing multi-tool-connection links setups load 100+ tool schemas into every turn.</td>
-  <td>Production teams wrapping internal live tool connections via tool-connection links hit severe word piece bloat, wrong-tool selection, and stalled sessions from raw JSON dumps, Python tracebacks, and interactive OAuth popups.</td>
-  <td>Industry initially treated tool-connection links as a universal plug-and-play bus by exposing raw vendor endpoints upfront; CS146S Weeks 1–3 and our deterministic lab show that loading 120 always-on schemas consumes 22,800 word pieces/turn vs. 3,780 word pieces with progressive-disclosure skills, forcing teams to separate ergonomic typed live tool connections from lazy-loaded procedural judgment.</td>
+  <td>Labs and tool builders (Anthropic Claude Code, Cursor, agentskills.io) converged on lightweight on-demand SKILL.md folders plus deferred tool search after observing multi-MCP setups load 100+ tool schemas into every turn.</td>
+  <td>Production teams wrapping internal APIs via MCP hit severe token bloat, wrong-tool selection, and stalled sessions from raw JSON dumps, Python tracebacks, and interactive OAuth popups.</td>
+  <td>Industry initially treated MCP as a universal plug-and-play bus by exposing raw vendor endpoints upfront; CS146S Weeks 1–3 and our deterministic lab show that loading 120 always-on schemas consumes 22,800 tokens/turn vs. 3,780 tokens with progressive-disclosure skills, forcing teams to separate ergonomic typed APIs from lazy-loaded procedural judgment.</td>
 </tr><tr>
   <td><strong><a href="../trends/context-engineering-authority-maps.html">Context Engineering, Spec-Driven Dev &amp; Authority Maps</a></strong></td>
   <td>Coursework in CS146S Fall 2026 (Weeks 2, 4, 6) classifies context degradation into four distinct failure modes—poisoning, distraction, confusion, and conflict—and constructs Switchyard to test how stale AGENTS.md rules actively sabotage agents.</td>
   <td>Agent builders (Cognition, Anthropic, Basis) promote concise repo context files (~1 page), executable specs (RePPIT), and explicit Authority Maps ranking accepted ADRs and schemas above prose summaries.</td>
   <td>Real production repositories accumulate years of stale READMEs, outdated wiki pages, and superseded conventions; teams adopting AGENTS.md often copy generic 400-line rules that drift out of sync within weeks.</td>
-  <td>Teams assume adding an AGENTS.md file automatically fixes context errors, yet CS146S Week 6&#x27;s Switchyard codebase proves the opposite: when AGENTS.md claims &#x27;at-most-once&#x27; and &#x27;live tool connection assigns IDs&#x27; while accepted ADR-0009/0008 require &#x27;at-least-once&#x27; and &#x27;router assigns IDs&#x27;, an unranked root file becomes an active context-poisoning vector.</td>
+  <td>Teams assume adding an AGENTS.md file automatically fixes context errors, yet CS146S Week 6&#x27;s Switchyard codebase proves the opposite: when AGENTS.md claims &#x27;at-most-once&#x27; and &#x27;API assigns IDs&#x27; while accepted ADR-0009/0008 require &#x27;at-least-once&#x27; and &#x27;router assigns IDs&#x27;, an unranked root file becomes an active context-poisoning vector.</td>
 </tr><tr>
   <td><strong><a href="../trends/agentic-code-review-understanding-bottleneck.html">Agentic Code Review, Security Noise &amp; The Understanding Bottleneck</a></strong></td>
   <td>CS146S Weeks 6–7 and CS329A&#x27;s verifier-selection-gap work show that generating plausible diffs is now cheap while accurate, low-noise verification and human comprehension remain the hard limits.</td>
-  <td>Tool builders (Semgrep, Cognition, Graphite) pair deterministic automated code scanning/SCA with adversarial second-agent critics and comprehension workflows like Geoffrey Litt&#x27;s explain-diff to filter AI-authored patches before humans read them.</td>
-  <td>Empirical production data from Faros shows high-AI-adoption teams merged 98% more code changes while code change review time rose 91%, and Semgrep&#x27;s 11-repo study found Claude Code caught 46 real vulnerabilities alongside an 82–86% false-positive rate and non-determinism.</td>
-  <td>Industry buys coding agents expecting linear delivery speedups, then hits a wall: doubling code change volume into a fixed human review queue while adding an ~85% false-positive AI scanner saturates reviewer capacity and induces rubber-stamping—proving that raw generation throughput without deterministic verification gates breaks trust.</td>
+  <td>Tool builders (Semgrep, Cognition, Graphite) pair deterministic SAST/SCA with adversarial second-agent critics and comprehension workflows like Geoffrey Litt&#x27;s explain-diff to filter AI-authored patches before humans read them.</td>
+  <td>Empirical production data from Faros shows high-AI-adoption teams merged 98% more PRs while PR review time rose 91%, and Semgrep&#x27;s 11-repo study found Claude Code caught 46 real vulnerabilities alongside an 82–86% false-positive rate and non-determinism.</td>
+  <td>Industry buys coding agents expecting linear delivery speedups, then hits a wall: doubling PR volume into a fixed human review queue while adding an ~85% false-positive AI scanner saturates reviewer capacity and induces rubber-stamping—proving that raw generation throughput without deterministic verification gates breaks trust.</td>
 </tr><tr>
   <td><strong><a href="../trends/coding-evals-contamination-private-benchmarks.html">Coding Evals, Benchmark Contamination &amp; Private Repo Regression Suites</a></strong></td>
   <td>Academic evaluation audits (arXiv:2512.10218, SWE-bench-Live, Epoch AI, DeepSWE) revealed widespread contamination, &gt;20% scoring defects, and a 32% combined verifier error rate on widely cited coding leaderboards.</td>
   <td>In February 2026 OpenAI formally stopped evaluating SWE-bench Verified (citing contamination and 59.4% flawed tests), while Scale AI shipped SWE-bench Pro V2 (642 offline tasks with sanitized git history) after Poolside disclosed future-commit leakage in Docker images.</td>
-  <td>METR demonstrated that roughly half of SWE-bench-passing code changes would never be merged by real maintainers, forcing engineering orgs to build private, history-sanitized internal regression suites from real company code changes.</td>
+  <td>METR demonstrated that roughly half of SWE-bench-passing PRs would never be merged by real maintainers, forcing engineering orgs to build private, history-sanitized internal regression suites from real company PRs.</td>
   <td>Public coding leaderboards turned into a broken ruler: Lab 6 shows a contaminated specialist can score 77.9% on a leaky public suite (beating a generalist&#x27;s 64.2%) while losing 22.4% vs. 38.2% on private maintainer merges.</td>
 </tr><tr>
   <td><strong><a href="../trends/formal-verification-types-neuro-symbolic-code.html">Formal Verification, Strong Types &amp; Neuro-Symbolic Synthesis (Vericoding)</a></strong></td>
@@ -240,9 +240,9 @@
 </tr><tr>
   <td><strong><a href="../trends/background-agents-software-factories.html">Background Agents, Loop Engineering &amp; Software Factories</a></strong></td>
   <td>CS146S Fall 2026 Weeks 5, 8, and 9 formalize repo readiness (8 pillars), loop engineering (immutable scenario replay like Switchyard&#x27;s bin/evaluate), and software-factory orchestration with 30% of grading gated by real OSS maintainer merges.</td>
-  <td>Frontier engineering teams (Stripe Minions, Monaco workspaces, Factory, Anthropic) give background agents ephemeral cloud sandboxes where they boot the app, iterate inside deterministic lint/test cages, and submit code changes asynchronously.</td>
+  <td>Frontier engineering teams (Stripe Minions, Monaco workspaces, Factory, Anthropic) give background agents ephemeral cloud sandboxes where they boot the app, iterate inside deterministic lint/test cages, and submit PRs asynchronously.</td>
   <td>Early enterprise attempts to run parallel background agents on legacy repos fail when local tests are slow or broken, environments collide on shared staging databases, or agents weaken assertions to force green CI.</td>
-  <td>Autonomy without a locked feedback cage simply generates broken code changes in parallel: deterministic Lab 4 shows 10-step open-loop success collapses to 18.5% at a 15% per-step fault rate, while an immutable verifier cage converges at 99.5%—yet allowing the agent to edit tests produces 9.8% false-green passes.</td>
+  <td>Autonomy without a locked feedback cage simply generates broken PRs in parallel: deterministic Lab 4 shows 10-step open-loop success collapses to 18.5% at a 15% per-step fault rate, while an immutable verifier cage converges at 99.5%—yet allowing the agent to edit tests produces 9.8% false-green passes.</td>
 </tr><tr>
   <td><strong><a href="../trends/large-scale-legacy-migration-codebase-indexing.html">Large-Scale Legacy Migrations: Hybrid AST Discovery + LLM Transformation</a></strong></td>
   <td>Software-engineering research (Google ACM FSE 2025, arXiv:2504.09691) demonstrates that pairing static change-location discovery with LLM edits scales to 500M+ LOC codebases where pure long-context agents fail.</td>
@@ -257,7 +257,7 @@
   <td>Vendor pitches often blur &#x27;autonomous investigation&#x27; with &#x27;autonomous self-healing&#x27;; in production, read-only evidence synthesis compresses delay safely, whereas un-gated write remediation risks compounding a slowdown into a full outage.</td>
 </tr><tr>
   <td><strong><a href="../trends/coding-agent-inference-cache-speculative-economics.html">Coding-Agent Economics: Prompt Caching, Prefix Stability &amp; Tiered Routing</a></strong></td>
-  <td>Inference-systems work shows multi-turn agent loops incur quadratic O(T^2) cumulative prompt-reading traffic over growing context histories, making saved prompt memory reuse and speculative/parallel editing decisive for latency and cost.</td>
+  <td>Inference-systems work shows multi-turn agent loops incur quadratic O(T^2) cumulative prefill traffic over growing context histories, making saved prompt memory reuse and speculative/parallel editing decisive for latency and cost.</td>
   <td>Providers ship ~90% prompt-cache read discounts ($0.10/M -&gt; $0.01/M on Haiku 5.5 &amp; Inception Mercury 3; $5/M -&gt; $0.50/M on frontier tiers) alongside parallel diffusion coders (Mercury 3) and fast-apply agents (Cursor Composer 2.5).</td>
   <td>Teams running 50–200 turn coding loops see bills spike 5–10× when harnesses mutate early system prompts (breaking prefix cache hits) or send routine grep/edit turns to frontier reasoning models.</td>
   <td>Prompt-level &#x27;optimization&#x27; often ignores inference physics: Lab 5 demonstrates that over an 80-turn session (4.44M cumulative input tokens), keeping a byte-identical prefix plus 65% fast-model routing slashes cost by 89.7% ($22.88 -&gt; $2.36).</td>
@@ -272,24 +272,24 @@
 <h2 style="margin-top:2rem;margin-bottom:0.25rem;">2026–2031: Continuous Verification Factories Replace Line-by-Line Code Review</h2>
 <p style="margin:0 0 0.85rem;color:var(--muted);font-size:0.95rem;">Routine fixes, migrations, and test updates run inside sandboxed check pipelines with proof logs.</p>
 <div class="grid">
-  <div class="card"><div class="eyebrow">What Changes First (2027–2028)</div><p>Line-by-line autocomplete becomes free everywhere; engineering teams adopt automated test-room pipelines and strict change-authority rules.</p></div>
-  <div class="card"><div class="eyebrow">Next Bottleneck (2028–2030)</div><p>Writing clear, tamper-proof specifications and keeping multi-agent edits from conflicting across large legacy codebases become the main bottlenecks.</p></div>
-  <div class="card"><div class="eyebrow">What Stays Hard Through 2031</div><p>Guaranteeing that an automated change preserves every hidden business rule in decades-old production software remains difficult without formal checks.</p></div>
-  <div class="card"><div class="eyebrow">Everyday 2031 Picture</div><p>Engineers define clear rules, acceptance tests, and safety boundaries while automated factories build, test, and verify changes inside locked rooms before merge.</p></div>
+  <div class="card"><div class="eyebrow">What Changes First (2027–2028)</div><p>Software teams move from reviewing raw AI code diffs line by line to writing clear change rules, automated property checks, and locked test rooms that filter drafts automatically.</p></div>
+  <div class="card"><div class="eyebrow">Next Bottleneck (2028–2030)</div><p>Stating exact business intent and keeping change-rule maps up to date as products evolve becomes the primary bottleneck for senior engineers.</p></div>
+  <div class="card"><div class="eyebrow">What Stays Hard Through 2031</div><p>Automated gates only enforce rules that someone explicitly defined; unstated product trade-offs and system architecture still require human judgment.</p></div>
+  <div class="card"><div class="eyebrow">Everyday 2031 Picture</div><p>Routine bug fixes, migrations, and test updates flow through automated checked factories while engineers focus on system rules, security boundaries, and product design.</p></div>
 </div>
 <h2 style="margin-top:2rem;margin-bottom:0.25rem;">Who Pays: Engineering Leaders Buying Lower Incident Rates, Not More Lines of Code</h2>
 <p style="margin:0 0 0.85rem;color:var(--muted);font-size:0.95rem;">Enterprises fund automated test harnesses, permissioned merge gates, and regression proof.</p>
 <div class="grid">
-  <div class="card"><div class="eyebrow">Who Buys</div><p>Engineering VPs, platform security teams, financial and healthcare software groups, and enterprises modernizing legacy systems.</p></div>
-  <div class="card"><div class="eyebrow">Winning Product Categories</div><p>Change-authority and ownership mappers, isolated test-room execution runners, automated property-check generators, and verified legacy-code upgrade factories.</p></div>
-  <div class="card"><div class="eyebrow">Lasting Advantage vs. Commodity</div><p>Basic code autocomplete is already cheap to copy; exact verification suites, rule maps, and signed audit logs become core engineering infrastructure.</p></div>
-  <div class="card"><div class="eyebrow">How Buyers Measure Value</div><p>Measured in fewer escaped production bugs, shorter review turnaround times, and safe legacy migrations completed on schedule.</p></div>
+  <div class="card"><div class="eyebrow">Who Buys</div><p>Mid-to-large software engineering organizations, enterprise IT modernization teams, and security-conscious fintech, healthcare, and infrastructure companies.</p></div>
+  <div class="card"><div class="eyebrow">Winning Product Categories</div><p>Change-authority mapping tools, automated property-test generators, isolated replay sandboxes for coding agents, and legacy-code migration factories.</p></div>
+  <div class="card"><div class="eyebrow">Lasting Advantage vs. Commodity</div><p>Raw code autocomplete becomes built-in and cheap; verifiable merge gates that cut escaped production bugs and human review hours command enterprise budgets.</p></div>
+  <div class="card"><div class="eyebrow">How Buyers Measure Value</div><p>Buyers pay for faster safe shipping speed and lower incident rates, not for generating more lines of unchecked code.</p></div>
 </div>
 
 <h2>Sources</h2>
 <div class="table-wrap"><table>
   <thead><tr><th>Source File</th><th>Fingerprint</th></tr></thead>
-  <tbody><tr><td><code>content/canonical/04-ai-native-software-factories-and-vericoding.md</code></td><td><code>f08a4116a0741ab2...</code></td></tr><tr><td><code>mml/ai-native-software-factories-and-vericoding.json</code></td><td><code>41bc035fe4700eee...</code></td></tr><tr><td><code>research/deep-surveys/ai-native-software-factories-and-vericoding.md</code></td><td><code>16d30e9cfc33c1b8...</code></td></tr></tbody>
+  <tbody><tr><td><code>mml/ai-native-software-factories-and-vericoding.json</code></td><td><code>41bc035fe4700eee...</code></td></tr><tr><td><code>research/deep-surveys/ai-native-software-factories-and-vericoding.md</code></td><td><code>16d30e9cfc33c1b8...</code></td></tr></tbody>
 </table></div>
 <p style="font-size:0.84rem;color:var(--muted);margin-top:0.8rem;">Draft under human review.</p></main>
   <footer>Frontier Signal Atlas · Research drafts awaiting human review.</footer>

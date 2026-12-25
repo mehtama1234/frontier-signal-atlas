@@ -25,8 +25,8 @@
   <main class="wrap"><h2 style="margin-top:2rem;margin-bottom:0.25rem;">Pooling Noisy Slices and Locking Shared State Stop False Alarms and Split-Brain Drift</h2>
 <p style="margin:0 0 0.85rem;color:var(--muted);font-size:0.95rem;">Live teams mistake coincidence for cause and corrupt shared records when network links drop between servers.</p>
 <div class="panel">
-  <p style="margin-top:0;"><strong>The Question:</strong> Why do AI teams with massive log databases still make wrong decisions when they change a real rule, and why do multi-server systems silently corrupt shared records during network drops?</p>
-  <p style="margin-bottom:0;">Two hard information limits sit underneath live operations. First, past logs only record what happened together — they cannot prove what will happen when you actively change a rule unless you run a controlled change test. Second, when a network cable drops between two groups of servers, neither side can tell whether the other side crashed or is just slow; without a strict majority vote before saving, both sides can write conflicting histories. Controlled change tests and majority-vote logs respect what information is actually available instead of guessing. **Worked Example:** Suppose a cluster has 5 servers storing shared account balances, and a network cut splits them into a group of 3 and a group of 2. Requiring at least 3 servers (a strict majority) to agree before saving means the group of 3 can safely keep working while the group of 2 pauses writes — guaranteeing zero conflicting balances when the cable reconnects. **Careful:** Strict majority voting pauses writes if fewer than half the servers are reachable, so teams trade brief pause risk during major outages to guarantee zero silent data corruption.</p>
+  <p style="margin-top:0;"><strong>The Question:</strong> Why do small noisy test slices trigger false alarms and retries cause double charges in live systems?</p>
+  <p style="margin-bottom:0;">A tiny test slice swings wildly from pure chance, so reacting to every dip causes false rollbacks. Pooling information across related slices separates real drops from noise. In the same way, stamping every action with a unique receipt and a majority-server vote stops network retries from running the same change twice.</p>
 </div>
 
 <h2 style="margin-top:2rem;margin-bottom:0.25rem;">How Partial Pooling and Quorum Locks Keep Distributed AI Decisions Honest</h2>
@@ -169,32 +169,32 @@
 <p style="margin:0 0 0.85rem;color:var(--muted);font-size:0.95rem;">Why tuning thresholds on small cohorts triggers expensive rollbacks and conflicting state.</p>
 <div class="grid">
   <div class="card"><div class="eyebrow">Why It Is a Problem</div><p>Teams tune live systems on misleading correlations that break as soon as policies change, and distributed clusters silently corrupt shared state during brief network splits.</p></div>
-  <div class="card"><div class="eyebrow">Why It Is Hard</div><p>Collecting ten times more rows from a biased log shrinks random noise while leaving the hidden confounding error completely untouched — making the wrong conclusion look statistically certain.</p></div>
-  <div class="card"><div class="eyebrow">What Works Today</div><p>Running controlled change experiments to prove cause and effect, pooling noisy small slices conservatively, structuring optimization problems cleanly, and requiring strict majority server agreement before committing shared state stops both false alarms and split-brain corruption.</p></div>
+  <div class="card"><div class="eyebrow">Why It Is Hard</div><p>Past logs mix true causes with hidden third factors, and separated servers cannot tell a slow partner from a dead partner during a network drop. No amount of extra computing can recover causal proof or shared agreement that was never carried by the signals.</p></div>
+  <div class="card"><div class="eyebrow">What Works Today</div><p>Running controlled change tests separates real causes from coincidence, well-shaped optimization problems have one reliable best answer, and majority-vote server logs keep shared records consistent even when machines fail.</p></div>
 </div>
 
 <h2 style="margin-top:2rem;margin-bottom:0.25rem;">Five Whys: From Noisy Production Alerts Down to Information and Consensus Limits</h2>
 <p style="margin:0 0 0.85rem;color:var(--muted);font-size:0.95rem;">Tracing why statistical pooling and strict quorum rules beat reactive manual overrides.</p>
 <div class="panel" style="margin:0.55rem 0;border-left:4px solid var(--accent);">
   <div class="eyebrow">Why 1</div>
-  <strong>Why do models trained on past logs often fail right after a team changes a live rule?</strong>
-  <p style="margin:0.35rem 0 0;">Past patterns break as soon as an active change severs the hidden link between two measured numbers.</p>
+  <strong>Why 1: Why do programs trained on past logs often fail when a team changes a real-world rule?</strong>
+  <p style="margin:0.35rem 0 0;">Past patterns break as soon as a real change breaks the hidden link between two measured numbers.</p>
 </div><div class="panel" style="margin:0.55rem 0;border-left:4px solid var(--accent);">
   <div class="eyebrow">Why 2</div>
-  <strong>Why does collecting more past log rows not fix a biased estimate?</strong>
-  <p style="margin:0.35rem 0 0;">More rows from the same biased process only shrink random variance around the wrong answer, making the mistake look more certain.</p>
+  <strong>Why 2: Why does collecting more past log rows not fix a biased estimate?</strong>
+  <p style="margin:0.35rem 0 0;">More rows from the same biased process only make the wrong answer look more certain.</p>
 </div><div class="panel" style="margin:0.55rem 0;border-left:4px solid var(--accent);">
   <div class="eyebrow">Why 3</div>
-  <strong>Why do small customer or metric slices trigger constant false alarms?</strong>
-  <p style="margin:0.35rem 0 0;">Tiny samples swing wildly by chance unless noisy slices are pooled cleanly toward the overall baseline.</p>
+  <strong>Why 3: Why do multi-server systems corrupt shared records during network drops?</strong>
+  <p style="margin:0.35rem 0 0;">Two cut-off groups of servers can each believe they are in charge and save conflicting updates.</p>
 </div><div class="panel" style="margin:0.55rem 0;border-left:4px solid var(--accent);">
   <div class="eyebrow">Why 4</div>
-  <strong>Why do multi-server systems corrupt shared records during brief network drops?</strong>
-  <p style="margin:0.35rem 0 0;">Two cut-off groups of servers can each assume the other group died and write conflicting updates to the same record.</p>
+  <strong>Why 4: Why do shared logs require a strict majority of servers to agree before saving?</strong>
+  <p style="margin:0.35rem 0 0;">Any two majorities must share at least one server, which guarantees one single agreed history.</p>
 </div><div class="panel" style="margin:0.55rem 0;border-left:4px solid var(--accent);">
   <div class="eyebrow">Why 5</div>
-  <strong>What hard limit sits at the bottom?</strong>
-  <p style="margin:0.35rem 0 0;">Missing Information: no algorithm can recover causal proof or guaranteed cluster agreement from signals that never carried the required facts.</p>
+  <strong>Why 5: What hard limit sits at the bottom?</strong>
+  <p style="margin:0.35rem 0 0;">Missing Information: you cannot recover true cause-and-effect or shared agreement from signals that never carried the needed facts.</p>
 </div>
 
 <h2 style="margin-top:2rem;margin-bottom:0.25rem;">Where Pooling Blurs Real Subgroup Failures — and When Strict Locks Add Too Much Latency</h2>
@@ -202,13 +202,13 @@
 <div class="grid" style="margin-top:0.8rem;">
   <div class="card">
     <div class="eyebrow">Where This Rule Stops</div>
-    <p><strong>Physical Reality:</strong> In any finite set of servers, any two strict majorities must share at least one member; without that overlap, two isolated partitions have no physical way to know what the other wrote.</p>
+    <p><strong>Physical Reality:</strong> Blending a small noisy slice with related groups stops random swings from triggering false alarms, and recording a unique receipt across a majority of servers stops retries from charging or writing twice.</p>
     <p><strong>Boundary:</strong> Requiring majority agreement adds network round-trip latency and pauses writes if fewer than half the servers are reachable, and controlled experiments cannot be run when changing a rule is unsafe or unethical.</p>
   </div>
   <div class="card">
     <div class="eyebrow">What Would Prove This Wrong</div>
-    <p><strong>Direct Cause:</strong> Controlled changes isolate real cause from hidden confounders, pooling dampens small-sample noise, and strict majorities mathematically overlap by at least one server so only one agreed history can exist.</p>
-    <p><strong>Test:</strong> If a model trained strictly on unperturbed observational logs reliably predicted outcomes under new policy interventions across unseen confounders, or if two partitioned server groups stayed consistent without majority overlap, this limit would not bind.</p>
+    <p><strong>Direct Cause:</strong> Blending small-slice counts toward the group average shrinks random noise without hiding real drops, while majority-vote action receipts ensure retries never run an external action twice.</p>
+    <p><strong>Test:</strong> If raw unpooled slice gating triggers as few false rollbacks as partial pooling on n=6 slices, or naive retries cause zero duplicate writes under 15% packet drop, these guards are unnecessary.</p>
   </div>
 </div>
 
@@ -232,17 +232,17 @@
 <div class="table-wrap"><table>
   <thead><tr><th>Topic</th><th>Academia</th><th>Industrial Lab</th><th>Real-World Deployment</th><th>Open Gap</th></tr></thead>
   <tbody><tr>
-  <td><strong><a href="../trends/shannon-coding-limits-and-llm-compression.html">Shannon Coding Floors, KL Mismatch &amp; Subword Piece Compression</a></strong></td>
-  <td>David MacKay&#x27;s ITILA and Stanford CS336 (Spring 2026) prove that next-word-piece cross-entropy loss is literally average compressed message length: Shannon entropy sets the unbreakable floor and drift penalty measures exact extra bits wasted by model mismatch.</td>
-  <td>Pretraining labs evaluate tokenizers by bytes-per-word-piece fertility and treat frontier language modeling as universal lossless compression across text, code, and multimodal streams.</td>
-  <td>Production language program teams routinely overlook tokenizer mismatch on non-English languages, JSON, and domain logs—paying 2x–4x extra inference word pieces and latency purely from poor coding efficiency.</td>
+  <td><strong><a href="../trends/shannon-coding-limits-and-llm-compression.html">Shannon Coding Floors, KL Mismatch &amp; Subword Token Compression</a></strong></td>
+  <td>David MacKay&#x27;s ITILA and Stanford CS336 (Spring 2026) prove that next-token cross-entropy loss is literally average compressed message length: Shannon entropy sets the unbreakable floor and KL divergence measures exact extra bits wasted by model mismatch.</td>
+  <td>Pretraining labs evaluate tokenizers by bytes-per-token fertility and treat frontier language modeling as universal lossless compression across text, code, and multimodal streams.</td>
+  <td>Production LLM teams routinely overlook tokenizer mismatch on non-English languages, JSON, and domain logs—paying 2x–4x extra inference tokens and latency purely from poor coding efficiency.</td>
   <td>Teams treat cross-entropy as an abstract ML score and tokenization as a minor preprocessing detail, whereas MacKay&#x27;s coding theorem proves every extra bit of mismatch translates directly into sequence length, memory, and dollar cost.</td>
 </tr><tr>
   <td><strong><a href="../trends/convex-duality-certificates-and-interior-point.html">Convex Duality Certificates, KKT Slackness &amp; Log-Barrier Paths</a></strong></td>
   <td>Stanford EE364A (Boyd &amp; Vandenberghe) proves that convex formulations eliminate non-global local traps, produce exact primal-dual optimality certificates under Slater&#x27;s condition, and solve hard constraints in polynomial time via log-barrier paths.</td>
   <td>Control, robotics, and ML-systems labs embed fast convex QPs/SOCPs (OSQP, Clarabel, GCS) inside real-time safety filters, resource schedulers, and motion planners where formal optimality guarantees are non-negotiable.</td>
   <td>Cloud routing, power-grid dispatch, and portfolio engines rely on convex relaxations and KKT shadow prices to prove global optimality and pinpoint exact active bottlenecks in milliseconds.</td>
-  <td>Deep-learning engineers often default to rule-of-thumb non-convex gradient search even on subproblems (routing, safety projection, resource allocation) that have exact convex formulations with zero-gap certificates.</td>
+  <td>Deep-learning engineers often default to heuristic non-convex gradient search even on subproblems (routing, safety projection, resource allocation) that have exact convex formulations with zero-gap certificates.</td>
 </tr><tr>
   <td><strong><a href="../trends/causal-dags-collider-traps-and-partial-pooling.html">Causal DAGs, Collider Bias Traps &amp; Hierarchical Partial Pooling</a></strong></td>
   <td>Statistical Rethinking (2026 Edition) demonstrates that throwing all available covariates into a model invents fake associations whenever a shared effect (collider) is conditioned on, and that hierarchical partial pooling cuts small-group MSE dramatically.</td>
@@ -256,52 +256,52 @@
   <td>Applied teams relying on raw self-reported surveys or uncalibrated IoT sensors routinely underestimate true business and clinical effects even on millions of rows, because input noise bias does not average out with N.</td>
   <td>Teams assume &#x27;more rows fix noisy sensors&#x27; and &#x27;cross-validation alone picks complexity,&#x27; missing that predictor measurement error attenuates slopes permanently at infinite N unless modeled explicitly.</td>
 </tr><tr>
-  <td><strong><a href="../trends/io-aware-kernels-and-roofline-tiling.html">IO-Aware Chip Programs, Cache Tiling &amp; Operator Fusion at the Roofline</a></strong></td>
-  <td>Stanford CS336 (Spring 2026), CMU 10-714 (Fall 2026), and Stanford CS149 show that arithmetic intensity—not peak math operations—governs modern AI chip program speed, motivating fast on-chip memory-tiled tiled fast-attention, cache-blocked GEMM, and elementwise operator fusion.</td>
-  <td>AI compiler and OS-core teams (Triton, Tiled fast-attention (v3/4), torch.compile, Cutlass) co-design fused tiled chip programs and zero-copy strided views to eliminate high-bandwidth memory (high-speed stacked memory) round-trips.</td>
-  <td>Serving teams cut AI chip cluster bills by 2x–5x simply by replacing unfused eager PyTorch ops and naive O(N^2) attention with IO-aware fused chip programs—without changing a single weight.</td>
-  <td>Practitioners still tune math operation counts on paper while ignoring high-bandwidth memory (high-speed stacked memory) bytes moved; a layer with &#x27;fewer math operations&#x27; that reads high-speed stacked memory twice often runs slower than a fused chip program with more math operations that stays in fast on-chip memory.</td>
+  <td><strong><a href="../trends/io-aware-kernels-and-roofline-tiling.html">IO-Aware Kernels, Cache Tiling &amp; Operator Fusion at the Roofline</a></strong></td>
+  <td>Stanford CS336 (Spring 2026), CMU 10-714 (Fall 2026), and Stanford CS149 show that arithmetic intensity—not peak math operations—governs modern AI kernel speed, motivating SRAM-tiled FlashAttention, cache-blocked GEMM, and elementwise operator fusion.</td>
+  <td>AI compiler and kernel teams (Triton, FlashAttention-3/4, torch.compile, Cutlass) co-design fused tiled kernels and zero-copy strided views to eliminate high-bandwidth memory (HBM) round-trips.</td>
+  <td>Serving teams cut GPU cluster bills by 2x–5x simply by replacing unfused eager PyTorch ops and naive O(N^2) attention with IO-aware fused kernels—without changing a single weight.</td>
+  <td>Practitioners still tune math operation counts on paper while ignoring high-bandwidth memory (HBM) bytes moved; a layer with &#x27;fewer math operations&#x27; that reads HBM twice often runs slower than a fused kernel with more math operations that stays in SRAM.</td>
 </tr><tr>
   <td><strong><a href="../trends/sharded-training-and-surface-to-volume-locality.html">Sharded State Parallelism, Amdahl Ceilings &amp; Surface-to-Volume Locality</a></strong></td>
   <td>Stanford CS149 and CS336 (Spring 2026) quantify the hard laws of multi-node scaling: Amdahl&#x27;s serial ceiling, FSDP/ZeRO state sharding, SIMD warp coherence, and 2D/3D surface-to-volume communication ratios.</td>
-  <td>Frontier training stacks orchestrate 3D parallelism (FSDP + number array + pipeline + context parallelism) with overlapped all-gather/reduce-scatter collectives to keep 10,000+ AI chips above 40% MFU.</td>
-  <td>Companies scaling training from 1 node to 16 nodes frequently hit 3x speedups instead of 16x because single-threaded ordinary computer chip data loaders, un-overlapped collectives, or straggler AI chips trigger Amdahl&#x27;s cap.</td>
-  <td>Teams buy bigger AI chip clusters before profiling serial fractions and network-to-compute ratios, hitting Amdahl&#x27;s 10% serial wall (9.9x ceiling on 1,000 cores) immediately.</td>
+  <td>Frontier training stacks orchestrate 3D parallelism (FSDP + tensor + pipeline + context parallelism) with overlapped all-gather/reduce-scatter collectives to keep 10,000+ GPUs above 40% MFU.</td>
+  <td>Companies scaling training from 1 node to 16 nodes frequently hit 3x speedups instead of 16x because single-threaded CPU data loaders, un-overlapped collectives, or straggler GPUs trigger Amdahl&#x27;s cap.</td>
+  <td>Teams buy bigger GPU clusters before profiling serial fractions and network-to-compute ratios, hitting Amdahl&#x27;s 10% serial wall (9.9x ceiling on 1,000 cores) immediately.</td>
 </tr><tr>
   <td><strong><a href="../trends/quorum-consensus-idempotency-and-agent-state.html">Majority-Vote Consensus, Idempotency Keys &amp; Linearizable Agent State</a></strong></td>
-  <td>MIT 6.5840 (6.824) proves that unreliable networks make dropped requests indistinguishable from dropped replies—requiring majority quorums for split-brain safety, idempotency keys for safe retries, and 2PC/majority-vote server for atomic multi-shard commits.</td>
-  <td>Agent-runtime teams (durable execution engines, tool-connection links tool gateways) adopt safe-to-repeat tool-call keys and replicated state logs so long-running multi-step agents survive crashes without double-charging or corrupting state.</td>
-  <td>Production AI agents retrying timed-out billing, email, or ticket live tool connections without idempotency keys routinely execute duplicate side effects—repeating classic 1990s distributed-systems failures inside modern language program loops.</td>
+  <td>MIT 6.5840 (6.824) proves that unreliable networks make dropped requests indistinguishable from dropped replies—requiring majority quorums for split-brain safety, idempotency keys for safe retries, and 2PC/Raft for atomic multi-shard commits.</td>
+  <td>Agent-runtime teams (durable execution engines, MCP tool gateways) adopt idempotent tool-call keys and replicated state logs so long-running multi-step agents survive crashes without double-charging or corrupting state.</td>
+  <td>Production AI agents retrying timed-out billing, email, or ticket APIs without idempotency keys routinely execute duplicate side effects—repeating classic 1990s distributed-systems failures inside modern LLM loops.</td>
   <td>Agent frameworks treat tool calls like reliable local Python functions and add naive retry loops, violating MIT 6.5840 at-most-once semantics and triggering duplicate external actions under network timeouts.</td>
 </tr><tr>
   <td><strong><a href="../trends/production-ai-assurance-skew-and-closed-loops.html">Production AI Assurance: Feature Parity, Sliced Evals &amp; Exploration Loops</a></strong></td>
   <td>CMU MLiP (Spring 2026) demonstrates that silent training-serving skew, majority-masked subgroup failures, and closed feedback loops break deployed models with zero software crashes—requiring system-level deterministic guardrails and bounded exploration.</td>
   <td>AI-engineering and eval-ops teams pair unified feature pipelines with sliced canary gates, shadow replay parity checks, and cascaded model routing (fast cheap model + heavy fallback).</td>
-  <td>Organizations launching ML and language program features still over-invest in offline leaderboard tuning while under-investing in logged-feature parity, p99 latency budgets, and post-launch drift telemetry.</td>
+  <td>Organizations launching ML and LLM features still over-invest in offline leaderboard tuning while under-investing in logged-feature parity, p99 latency budgets, and post-launch drift telemetry.</td>
   <td>Offline test sets are frozen snapshots with zero software-pipeline skew and zero closed-loop censoring; production systems fail silently whenever feature code diverges or the model stops exploring rejected options.</td>
 </tr></tbody>
 </table></div>
 <h2 style="margin-top:2rem;margin-bottom:0.25rem;">2026–2031: Causal Telemetry and Quorum State Layers Replace Brittle Alert Dashboards</h2>
 <p style="margin:0 0 0.85rem;color:var(--muted);font-size:0.95rem;">Automated rollouts verify true causal lift before shifting traffic across distributed regions.</p>
 <div class="grid">
-  <div class="card"><div class="eyebrow">What Changes First (2027–2028)</div><p>Operations teams replace raw dashboard alerts with pooled noise-aware monitors and require controlled change checks before promoting automated policy updates.</p></div>
-  <div class="card"><div class="eyebrow">Next Bottleneck (2028–2030)</div><p>Keeping shared memory and tool state consistent across globally distributed AI agents without slowing live user replies becomes a core systems challenge.</p></div>
-  <div class="card"><div class="eyebrow">What Stays Hard Through 2031</div><p>Separating true cause from hidden confounders without active testing, and coordinating servers across slow physical network links, remain hard physical limits.</p></div>
-  <div class="card"><div class="eyebrow">Everyday 2031 Picture</div><p>Live AI platforms automatically test changes on small controlled slices, reject noisy false alarms, and guard every shared state update with majority-vote logs.</p></div>
+  <div class="card"><div class="eyebrow">What Changes First (2027–2028)</div><p>Production AI operations adopt group-level slice pooling to stop false rollback alarms and require one-time majority-vote receipts on every external agent action.</p></div>
+  <div class="card"><div class="eyebrow">Next Bottleneck (2028–2030)</div><p>Keeping causal release metrics honest as hundreds of autonomous agents change code, prompts, and customer state simultaneously becomes the core reliability challenge.</p></div>
+  <div class="card"><div class="eyebrow">What Stays Hard Through 2031</div><p>Small sample slices will always carry random noise, and unreliable networks will always drop or delay messages, making statistical pooling and one-time logs permanent necessities.</p></div>
+  <div class="card"><div class="eyebrow">Everyday 2031 Picture</div><p>Autonomous production systems run on mathematically clean release gates and tamper-proof majority-vote state logs that survive network splits without double-charging or false alarms.</p></div>
 </div>
 <h2 style="margin-top:2rem;margin-bottom:0.25rem;">Who Pays: Cloud, Fintech, and AI Platform Teams Stopping Costly False Rollbacks</h2>
 <p style="margin:0 0 0.85rem;color:var(--muted);font-size:0.95rem;">Engineering and ops leaders fund causal experimentation engines and zero-drift state planes.</p>
 <div class="grid">
-  <div class="card"><div class="eyebrow">Who Buys</div><p>Site reliability engineering leaders, experimentation and pricing teams, distributed database operators, and regulated enterprise IT groups.</p></div>
-  <div class="card"><div class="eyebrow">Winning Product Categories</div><p>Automated causal-check pipelines, noise-pooled alerting platforms, and majority-safe state coordinators for multi-agent workflows.</p></div>
-  <div class="card"><div class="eyebrow">Lasting Advantage vs. Commodity</div><p>Generic monitoring dashboards flood teams with false alarms; mathematically grounded causal and consensus controls directly prevent costly outages and bad rollouts.</p></div>
-  <div class="card"><div class="eyebrow">How Buyers Measure Value</div><p>Measured in fewer false-alarm pages, zero corrupted state incidents during network drops, and verified lift from real controlled changes.</p></div>
+  <div class="card"><div class="eyebrow">Who Buys</div><p>Site reliability engineering teams, payment and order-processing platforms, enterprise SaaS release-engineering groups, and multi-region AI infrastructure operators.</p></div>
+  <div class="card"><div class="eyebrow">Winning Product Categories</div><p>Statistically sound release-gate platforms, one-time idempotent action ledgers for AI agents, and causal incident-diagnosis tools that separate real bugs from noise.</p></div>
+  <div class="card"><div class="eyebrow">Lasting Advantage vs. Commodity</div><p>Basic threshold-alert dashboards commoditize; reliability engines that eliminate both false rollbacks and duplicate external mutations earn mission-critical budgets.</p></div>
+  <div class="card"><div class="eyebrow">How Buyers Measure Value</div><p>Buyers pay for fewer 3 a.m. false alarms, zero duplicate customer charges or webhooks, and faster safe release cadence.</p></div>
 </div>
 
 <h2>Sources</h2>
 <div class="table-wrap"><table>
   <thead><tr><th>Source File</th><th>Fingerprint</th></tr></thead>
-  <tbody><tr><td><code>content/canonical/08-information-convexity-causality-and-quorum-ops.md</code></td><td><code>74ee3e3c55a048f8...</code></td></tr><tr><td><code>mml/information-convexity-causality-and-quorum-ops.json</code></td><td><code>dd7c48f7449fcc4e...</code></td></tr><tr><td><code>research/deep-surveys/information-convexity-causality-and-quorum-ops.md</code></td><td><code>fef7b9c054a5d120...</code></td></tr></tbody>
+  <tbody><tr><td><code>mml/information-convexity-causality-and-quorum-ops.json</code></td><td><code>dd7c48f7449fcc4e...</code></td></tr><tr><td><code>research/deep-surveys/information-convexity-causality-and-quorum-ops.md</code></td><td><code>fef7b9c054a5d120...</code></td></tr></tbody>
 </table></div>
 <p style="font-size:0.84rem;color:var(--muted);margin-top:0.8rem;">Draft under human review.</p></main>
   <footer>Frontier Signal Atlas · Research drafts awaiting human review.</footer>

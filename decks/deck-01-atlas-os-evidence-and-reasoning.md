@@ -143,14 +143,14 @@ If scaling search from 4 to 64 tries against a learned preference judge kept rai
 ## 10. How Reasoning Systems and Checkers Evolve From 2026 to 2031
 *Five-Year Forecast*
 
-**Why will domain-specific checkers and curated failure records gain value even as base chat models commoditize?**
+**Why will domain-specific checkers and curated failure records gain value even as base chat models make cheap to copy?**
 
 As general text generation becomes cheap and interchangeable, the scarce bottleneck shifts to trustworthy, tamper-proof test suites that verify real-world work.
 
 - **2027–2028:** Training shifts from copying public web text toward generating many practice attempts filtered by exact math, code, and simulation checkers.
 - **2028–2030:** Building trustworthy, tamper-proof test suites for messy real-world business tasks becomes the central hard problem.
 - **Likely buyers:** Software teams, financial modeling desks, chip-design verification groups, and regulated industries that cannot tolerate confident wrong answers.
-- **Market structure:** General chat models commoditize, while domain checkers and well-curated failure archives gain value every quarter.
+- **Market structure:** General chat models make cheap to copy, while domain checkers and well-curated failure archives gain value every quarter.
 
 > **Speaker Notes:** State plainly that this slide is a forward-looking forecast, not a measured result. Likely products include field-specific checking tools, clean practice-data engines, and hidden-test monitors that catch score tricks early.
 
