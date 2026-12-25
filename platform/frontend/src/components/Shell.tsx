@@ -332,21 +332,21 @@ export default function Shell({ children }: { children: React.ReactNode }) {
               </>
             ) : (
               <>
-                <label htmlFor="reviewer-token">Reviewer token</label>
+                <label htmlFor="reviewer-token">Reviewer sign-in key</label>
                 <input
                   id="reviewer-token"
                   type="password"
                   autoComplete="off"
                   value={tokenDraft}
                   onChange={(event) => setTokenDraft(event.target.value)}
-                  placeholder="Paste reviewer token"
+                  placeholder="Paste reviewer sign-in key"
                   aria-describedby="reviewer-token-help"
                 />
                 <button type="submit" disabled={!tokenDraft.trim() || authBusy}>
                   {authBusy ? "Checking…" : "Connect"}
                 </button>
                 <small className="reviewer-auth-help" id="reviewer-token-help">
-                  Use a token provisioned for your workspace. Local setup: <code>make init-local</code> in <code>platform/</code>. Kept in memory; cleared on reload.
+                  Use a sign-in key provisioned for your workspace. Local setup: <code>make init-local</code> in <code>platform/</code>. Kept in memory; cleared on reload.
                 </small>
               </>
             )}

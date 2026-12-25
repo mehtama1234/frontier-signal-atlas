@@ -40,7 +40,7 @@ export function ParetoScatterPlot({
       className="chart"
       viewBox="0 0 530 220"
       role="img"
-      aria-label={`Pareto frontier scatter plot of ${frontier.length} simulated serving candidates: ${passCount} SLA pass and ${failCount} SLA fail. X-axis total latency in milliseconds from ${minMs.toFixed(1)} to ${maxMs.toFixed(1)} ms; Y-axis throughput from ${minTok.toFixed(1)} to ${maxTok.toFixed(1)} tokens per second; circle radius scaled by KV GB per step.${selected ? ` Selected candidate: ${selected.precision.toUpperCase()} ${selected.kv_compression.toUpperCase()} ${selected.disaggregate ? "disaggregated" : "colocated"} draft ${selected.draft_model}.` : ""}`}
+      aria-label={`Pareto frontier scatter plot of ${frontier.length} simulated serving candidates: ${passCount} SLA pass and ${failCount} SLA fail. X-axis total wait time in milliseconds from ${minMs.toFixed(1)} to ${maxMs.toFixed(1)} ms; Y-axis work per second from ${minTok.toFixed(1)} to ${maxTok.toFixed(1)} word pieces per second; circle radius scaled by KV GB per step.${selected ? ` Selected candidate: ${selected.precision.toUpperCase()} ${selected.kv_compression.toUpperCase()} ${selected.disaggregate ? "disaggregated" : "colocated"} draft ${selected.draft_model}.` : ""}`}
       style={{ marginTop: 6 }}
     >
       <g stroke="#334252">
@@ -120,7 +120,7 @@ export function ParetoScatterPlot({
           {minMs.toFixed(0)} ms
         </text>
         <text x="210" y="212">
-          Total latency (ms) · size = KV GB/step
+          Total wait time (ms) · size = KV GB/step
         </text>
         <text x="462" y="194">
           {maxMs.toFixed(0)} ms
@@ -304,7 +304,7 @@ export function ParetoClusterPlanner({
           )}
         </div>
         <div style={{ flex: 1.6 }}>
-          <small>Pareto frontier (total ms vs tokens/sec vs KV GB/step)</small>
+          <small>Pareto frontier (total ms vs word pieces/sec vs KV GB/step)</small>
           {cp && (
             <>
               <ParetoScatterPlot

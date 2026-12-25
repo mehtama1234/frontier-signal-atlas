@@ -11,16 +11,16 @@
 <body>
   <header class="topbar">
     <a class="brand" href="../index.html">Frontier Signal Atlas</a>
-    <nav class="nav"><a href="../index.html" class="active">Themes</a><a href="../world-models.html" class="">World Models Radar</a><a href="../matrix.html" class="">3-Lens Matrix</a><a href="../labs.html" class="">Interactive Labs</a><a href="../workbench.html" class="">Review Workbench</a><a href="../watchlist.html" class="">Watchlist</a><a href="../opportunities.html" class="">Collision Bets</a><a href="../papers.html" class="">Papers</a><a href="../whitepapers.html" class="">Whitepapers</a><a href="../decks.html" class="">Conference Decks</a><a href="../prototypes.html" class="">Prototypes</a><a href="../vision.html" class="">Vision</a><a href="../digest.html" class="">Digest</a><a href="../course-bridge.html" class="">Course Portal</a><a href="../graph.html" class="">Concept Graph</a><a href="../search.html" class="">Master Search</a><a href="../fleet.html" class="">Course Hub</a><a href="../opportunities-radar.html" class="">2027-2031 Radar</a><a href="../studio.html" class="">Studio</a><a href="../os/index.html" class="">Interactive Studio</a></nav>
+    <nav class="nav"><a href="../index.html" class="active">Themes</a><a href="../whitepapers.html" class="">Whitepapers</a><a href="../decks.html" class="">Slide Decks</a><a href="../labs.html" class="">Interactive Demos</a><a href="../world-models.html" class="">World Models</a><a href="../course-bridge.html" class="">Course Guides</a><a href="../matrix.html" class="">Compare Views</a><a href="../papers.html" class="">Papers</a></nav>
   </header>
-  <section class="hero"><div class="hero-inner"><p class="eyebrow">Distributed Consensus, Parallel Silicon &amp; Production AI Assurance · Information · inflecting</p>
+  <section class="hero"><div class="hero-inner"><p class="eyebrow">Distributed Consensus, Parallel Silicon &amp; Production AI Assurance · Information · Growing fast</p>
 <h1>Majority-Vote Consensus, Idempotency Keys &amp; Linearizable Agent State</h1>
 <p class="lede">Why do simple retry loops in AI agents and cloud apps cause double charges, and how do servers agree without split-brain?</p></div></section>
-  <main class="wrap"><div class="banner"><strong>Review Gate:</strong> <code>draft_awaiting_meaning_review</code> · <code>claims_allowed: false</code> · Pinned source: <code>mit-65840-distributed-systems-concepts-research/analysis/why-ladder/raft-majority-quorum-split-brain.json</code> (<code>sha256: 311e8eda33b8…</code>, complete_source_read) · <a href="../workbench.html">Review in Workbench →</a></div>
+  <main class="wrap"><div class="banner"><strong>Status:</strong> Draft — awaiting human review · Source: <strong>Distributed Systems</strong> (full source read) · <a href="../workbench.html">Review in Review Desk →</a></div>
 
 <section class="panel">
-  <p class="eyebrow">Bespoke 2.5D Coffee &amp; Cream Architectural Plates</p>
-  <h2>System Architecture &amp; Binding Fundamental Limit</h2>
+  <p class="eyebrow">System Diagrams</p>
+  <h2>How the System Works &amp; Where It Hits a Wall</h2>
   <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(310px,1fr));gap:1rem;">
     <div><svg viewBox="0 0 560 330" role="img" aria-label="Cause-and-Effect Filter -&gt; Clean Balance -&gt; Majority-Vote Ring" class="iso25d-svg" xmlns="http://www.w3.org/2000/svg" style="width:100%;height:auto;display:block;border-radius:10px;background:linear-gradient(155deg,#fffdf9 0%,#faf6f0 55%,#f2e8da 100%);border:1px solid #d5c7b4;">
   <defs>
@@ -157,14 +157,14 @@
 </section>
 
 <section class="panel">
-  <p class="eyebrow">Three-Lens Triangulation</p>
-  <h2>Academia · Industrial Lab · Industry Reality</h2>
+  <p class="eyebrow">Compare Three Views</p>
+  <h2>University Research · Research Labs · Real-World Companies</h2>
   <div class="lens-grid">
-    <div class="lens"><h3>Academia Signal</h3><p>MIT 6.5840 (6.824) proves that unreliable networks make dropped requests indistinguishable from dropped replies—requiring majority quorums for split-brain safety, idempotency keys for safe retries, and 2PC/Raft for atomic multi-shard commits.</p></div>
-    <div class="lens"><h3>Industrial Lab Signal</h3><p>Agent-runtime teams (durable execution engines, MCP tool gateways) adopt idempotent tool-call keys and replicated state logs so long-running multi-step agents survive crashes without double-charging or corrupting state.</p></div>
-    <div class="lens"><h3>Industry Deployment Signal</h3><p>Production AI agents retrying timed-out billing, email, or ticket APIs without idempotency keys routinely execute duplicate side effects—repeating classic 1990s distributed-systems failures inside modern LLM loops.</p></div>
+    <div class="lens"><h3>University Research</h3><p>MIT 6.5840 (6.824) proves that unreliable networks make dropped requests indistinguishable from dropped replies—requiring majority majority votes for split-brain safety, idempotency keys for safe retries, and 2PC/Raft for atomic multi-shard commits.</p></div>
+    <div class="lens"><h3>Research Labs</h3><p>Agent-runtime teams (durable execution engines, MCP tool gateways) adopt idempotent tool-call keys and replicated state logs so long-running multi-step agents survive crashes without double-charging or corrupting state.</p></div>
+    <div class="lens"><h3>Real-World Companies</h3><p>Production AI agents retrying timed-out billing, email, or ticket APIs without idempotency keys routinely execute duplicate side effects—repeating classic 1990s distributed-systems failures inside modern LLM loops.</p></div>
   </div>
-  <p><strong>Gap diagnosis:</strong> Agent frameworks treat tool calls like reliable local Python functions and add naive retry loops, violating MIT 6.5840 at-most-once semantics and triggering duplicate external actions under network timeouts.</p>
+  <p><strong>Where it breaks in real use:</strong> Agent frameworks treat tool calls like reliable local Python functions and add naive retry loops, violating MIT 6.5840 at-most-once semantics and triggering duplicate external actions under network timeouts.</p>
 </section>
 
 <section class="panel lab-box" id="lab-roofline-raft" data-lab="lab-roofline-raft">
@@ -177,46 +177,46 @@
 </section>
 
 <section class="panel">
-  <p class="eyebrow">5-Rung Why-Ladder</p>
-  <h2>Down to the Fundamental Limit (Information)</h2>
+  <p class="eyebrow">Root-Cause Breakdown</p>
+  <h2>Five Steps Down to the Root Limit (Information)</h2>
   <ol>
     <li><strong>What changed:</strong> Durable agent and storage runtimes attach unique idempotency keys to every side-effecting call and commit shared state through majority-vote replicated logs (Raft).</li>
-    <li><strong>Why it helps:</strong> Unique request IDs let servers return cached results on retries instead of executing twice, while overlapping majority quorums make split-brain rival leaders impossible.</li>
-    <li><strong>Why that matters (information):</strong> Over real networks, a lost reply looks identical to a lost request, and a cable cut looks identical to a crashed server.</li>
+    <li><strong>Why it helps:</strong> Unique request IDs let servers return cached results on retries instead of executing twice, while overlapping majority majority votes make split-brain rival leaders impossible.</li>
+    <li><strong>Why that matters (Information):</strong> Over real networks, a lost reply looks identical to a lost request, and a cable cut looks identical to a crashed server.</li>
     <li><strong>Simple picture:</strong> Writing a unique check number on every bank check so mailing a photocopy twice never pays twice, and needing 3 of 5 board votes so two split rooms cannot pass rival rules.</li>
-    <li><strong>Disproof / plateau test:</strong> If a server wipes its deduplication table after a crash before clients finish retrying, duplicate charges execute a second time.</li>
+    <li><strong>What would prove this wrong:</strong> If a server wipes its deduplication table after a crash before clients finish retrying, duplicate charges execute a second time.</li>
   </ol>
 </section>
 
 <section class="panel">
-  <p class="eyebrow">MML 3-Layer Plain-Language Brief</p>
-  <h2>Layer 1 — Everyday Words First</h2>
+  <p class="eyebrow">Plain-English Explanation</p>
+  <h2>The Core Answer in Everyday Words</h2>
   <div class="chips"><span class="chip">stamp</span><span class="chip">retry</span><span class="chip">twice</span><span class="chip">half</span><span class="chip">safe</span></div>
   <p><strong>Plain answer:</strong> When a reply drops over a network, the caller cannot tell whether the job ran or never arrived. Stamping every request with a unique ID lets the server hand back the saved answer on any retry instead of running twice. Requiring more than half of servers to agree guarantees rival halves never split the record, keeping state safe.</p>
   <p><strong>What flips the answer:</strong> If a server forgets its stamp table across a reboot—or if more than half the servers crash—safety or availability breaks until state is recovered.</p>
-  <h3>Layer 2 — Familiar Analogy &amp; Transfer</h3>
-  <p><strong>Familiar situation:</strong> A concert hand stamp preventing double admission combined with a parliament quorum rule preventing two rival committees from passing conflicting laws.</p>
-  <p><strong>What the analogy does not preserve:</strong> Network partitions also trade off speed-of-light waiting: guaranteed fresh global reads pay cross-region round-trip latency compared to fast local copies.</p>
-  <p><strong>Transfer puzzle:</strong> An autonomous support agent issues refunds via an HTTP API and retries after a 5-second timeout. During a brief network blip, 14 customers receive double refunds. What protocol change fixes this permanently?</p>
+  <h3>Familiar Analogy &amp; Practice Puzzle</h3>
+  <p><strong>Familiar situation:</strong> A concert hand stamp preventing double admission combined with a parliament majority vote rule preventing two rival committees from passing conflicting laws.</p>
+  <p><strong>Where the analogy stops working:</strong> Network partitions also trade off speed-of-light waiting: guaranteed fresh global reads pay cross-region round-trip wait time compared to fast local copies.</p>
+  <p><strong>Try it in a new setting:</strong> An autonomous support agent issues refunds via an HTTP API and retries after a 5-second timeout. During a brief network blip, 14 customers receive double refunds. What protocol change fixes this permanently?</p>
   <ul>
-    <li><strong>Strong:</strong> Adds a client-generated idempotency key per refund intent persisted durably in the server&#x27;s deduplication table (atomically with the refund write) to enforce at-most-once execution.</li>
-    <li><strong>Partial:</strong> Suggests increasing the HTTP timeout to 30 seconds without solving the lost-reply ambiguity.</li>
-    <li><strong>Misconception:</strong> Thinks TCP delivery guarantees prevent application-level duplicate execution across timeouts and retries.</li>
+    <li><strong>Strong answer:</strong> Adds a client-generated idempotency key per refund intent persisted durably in the server&#x27;s deduplication table (atomically with the refund write) to enforce at-most-once execution.</li>
+    <li><strong>Partial answer:</strong> Suggests increasing the HTTP timeout to 30 seconds without solving the lost-reply ambiguity.</li>
+    <li><strong>Common trap:</strong> Thinks TCP delivery guarantees prevent application-level duplicate execution across timeouts and retries.</li>
   </ul>
-  <h3>Layer 3 — Precise Terms, Course Anchors &amp; Scope Limits</h3>
-  <div class="table-wrap"><table><thead><tr><th>Term</th><th>Plain Anchor</th><th>Technical Role</th></tr></thead><tbody><tr><td><code>At-most-once idempotency key</code></td><td>Unique request stamp cached durably by the server so retries never execute twice</td><td>Essential safety primitive for every side-effecting AI agent tool.</td></tr><tr><td><code>Raft majority quorum</code></td><td>Requiring &gt;N/2 votes so any two winning groups overlap and prevent split-brain</td><td>Provides fault-tolerant linearizable state across crashes and partitions.</td></tr></tbody></table></div>
-  <h4>Course-Repo Anchors</h4>
-  <ul><li><a href="https://github.com/mehtama1234/mit-65840-distributed-systems-concepts-research/blob/HEAD/analysis/why-ladder/raft-majority-quorum-split-brain.json" target="_blank" rel="noopener"><code>mit-65840-distributed-systems-concepts-research/analysis/why-ladder/raft-majority-quorum-split-brain.json</code></a> — Pins MIT 6.5840 majority-quorum split-brain lab.</li><li><a href="https://github.com/mehtama1234/mit-65840-distributed-systems-concepts-research/blob/HEAD/analysis/why-ladder/idempotency-and-duplicate-rpc-detection.json" target="_blank" rel="noopener"><code>mit-65840-distributed-systems-concepts-research/analysis/why-ladder/idempotency-and-duplicate-rpc-detection.json</code></a> — Pins MIT 6.5840 40%-reply-loss duplicate-charge lab.</li></ul>
-  <p><strong>Scope limits:</strong> Grounded in MIT 6.5840; crash-stop consensus assumes non-malicious servers and requires cross-region RTT for linearizable freshness.</p>
+  <h3>Key Terms, Course Foundations &amp; Limits</h3>
+  <div class="table-wrap"><table><thead><tr><th>Term</th><th>Plain-English Meaning</th><th>Role in This Topic</th></tr></thead><tbody><tr><td><strong>At-most-once idempotency key</strong></td><td>Unique request stamp cached durably by the server so retries never execute twice</td><td>Essential safety primitive for every side-effecting AI agent tool.</td></tr><tr><td><strong>Raft majority majority vote</strong></td><td>Requiring &gt;N/2 votes so any two winning groups overlap and prevent split-brain</td><td>Provides fault-tolerant linearizable state across crashes and partitions.</td></tr></tbody></table></div>
+  <h4>Related Course Guides</h4>
+  <ul><li><a href="https://github.com/mehtama1234/mit-65840-distributed-systems-concepts-research/blob/HEAD/analysis/why-ladder/raft-majority-quorum-split-brain.json" target="_blank" rel="noopener"><strong>Distributed Systems</strong></a> — Pins MIT 6.5840 majority-majority vote split-brain lab.</li><li><a href="https://github.com/mehtama1234/mit-65840-distributed-systems-concepts-research/blob/HEAD/analysis/why-ladder/idempotency-and-duplicate-rpc-detection.json" target="_blank" rel="noopener"><strong>Distributed Systems</strong></a> — Pins MIT 6.5840 40%-reply-loss duplicate-charge lab.</li></ul>
+  <p><strong>Where this evidence stops:</strong> Grounded in MIT 6.5840; crash-stop consensus assumes non-malicious servers and requires cross-region ROUND-TRIP TIME for linearizable freshness.</p>
 </section>
 
 <section class="panel">
-  <p class="eyebrow">Signal Timeline</p>
-  <h3>Pinned Evidence Signals</h3>
-  <ul><li><code>2026-11-30</code> · <strong>strengthens</strong> (academia) — MIT 6.5840 (6.824) proves that unreliable networks make dropped requests indistinguishable from dropped replies—requiring majority quorums for split-brain safety, idempotency keys for safe retries, and 2PC/Raft for atomic multi-shard commits.</li></ul>
-  <p><a href="../watchlist.html">Open full Watchlist &amp; Signal Ledger →</a></p>
+  <p class="eyebrow">Evidence Timeline</p>
+  <h3>Source-Checked Evidence Notes</h3>
+  <ul><li><code>2026-11-30</code> · <strong>Supports</strong> (University research) — MIT 6.5840 (6.824) proves that unreliable networks make dropped requests indistinguishable from dropped replies—requiring majority majority votes for split-brain safety, idempotency keys for safe retries, and 2PC/Raft for atomic multi-shard commits.</li></ul>
+  <p><a href="../watchlist.html">Open all Open Risks &amp; Evidence Notes →</a></p>
 </section></main>
-  <footer>Frontier Signal Atlas · Research drafts awaiting human review.</footer>
+  <footer><div>Frontier Signal Atlas · Draft — awaiting human review.</div><div style="margin-top:8px;font-size:12px;opacity:.85"><a href="../workbench.html">Review Desk</a> · <a href="../watchlist.html">Open Risks</a> · <a href="../opportunities.html">Stress Tests</a> · <a href="../prototypes.html">Live Demos</a> · <a href="../vision.html">Vision</a> · <a href="../digest.html">Summary</a> · <a href="../graph.html">Topic Map</a> · <a href="../search.html">Search</a> · <a href="../fleet.html">Course Library</a> · <a href="../opportunities-radar.html">2027–2031 Outlook</a> · <a href="../studio.html">Practice Studio</a> · <a href="../os/index.html">Workspace</a></div></footer>
   <script src="../labs.js"></script>
 </body>
 </html>

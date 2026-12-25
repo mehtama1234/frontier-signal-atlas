@@ -11,16 +11,16 @@
 <body>
   <header class="topbar">
     <a class="brand" href="../index.html">Frontier Signal Atlas</a>
-    <nav class="nav"><a href="../index.html" class="active">Themes</a><a href="../world-models.html" class="">World Models Radar</a><a href="../matrix.html" class="">3-Lens Matrix</a><a href="../labs.html" class="">Interactive Labs</a><a href="../workbench.html" class="">Review Workbench</a><a href="../watchlist.html" class="">Watchlist</a><a href="../opportunities.html" class="">Collision Bets</a><a href="../papers.html" class="">Papers</a><a href="../whitepapers.html" class="">Whitepapers</a><a href="../decks.html" class="">Conference Decks</a><a href="../prototypes.html" class="">Prototypes</a><a href="../vision.html" class="">Vision</a><a href="../digest.html" class="">Digest</a><a href="../course-bridge.html" class="">Course Portal</a><a href="../graph.html" class="">Concept Graph</a><a href="../search.html" class="">Master Search</a><a href="../fleet.html" class="">Course Hub</a><a href="../opportunities-radar.html" class="">2027-2031 Radar</a><a href="../studio.html" class="">Studio</a><a href="../os/index.html" class="">Interactive Studio</a></nav>
+    <nav class="nav"><a href="../index.html" class="active">Themes</a><a href="../whitepapers.html" class="">Whitepapers</a><a href="../decks.html" class="">Slide Decks</a><a href="../labs.html" class="">Interactive Demos</a><a href="../world-models.html" class="">World Models</a><a href="../course-bridge.html" class="">Course Guides</a><a href="../matrix.html" class="">Compare Views</a><a href="../papers.html" class="">Papers</a></nav>
   </header>
-  <section class="hero"><div class="hero-inner"><p class="eyebrow">Efficient AI Systems, Compression &amp; Hardware Co-Design · Boundary Constraint · inflecting</p>
-<h1>Matrix-Orthogonalized Optimization (Muon &amp; Spectral Steepest Descent)</h1>
+  <section class="hero"><div class="hero-inner"><p class="eyebrow">Efficient AI Systems, Compression &amp; Hardware Co-Design · Boundary Constraint · Growing fast</p>
+<h1>Matrix-Orthogonalized Tuning (Muon &amp; Spectral Steepest Descent)</h1>
 <p class="lede">Why does reshaping a whole table of updates beat tuning each knob one by one?</p></div></section>
-  <main class="wrap"><div class="banner"><strong>Review Gate:</strong> <code>draft_awaiting_meaning_review</code> · <code>claims_allowed: false</code> · Pinned source: <code>d2l-dive-into-deep-learning-concepts-research/mml/modern-optimization-from-sgd-to-muon.json</code> (<code>sha256: 25b22b3d2073…</code>, complete_source_read) · <a href="../workbench.html">Review in Workbench →</a></div>
+  <main class="wrap"><div class="banner"><strong>Status:</strong> Draft — awaiting human review · Source: <strong>Deep Learning Foundations</strong> (full source read) · <a href="../workbench.html">Review in Review Desk →</a></div>
 
 <section class="panel">
-  <p class="eyebrow">Bespoke 2.5D Coffee &amp; Cream Architectural Plates</p>
-  <h2>System Architecture &amp; Binding Fundamental Limit</h2>
+  <p class="eyebrow">System Diagrams</p>
+  <h2>How the System Works &amp; Where It Hits a Wall</h2>
   <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(310px,1fr));gap:1rem;">
     <div><svg viewBox="0 0 560 330" role="img" aria-label="Split Prompt Reader / Word Writer + 4-Bit Memory Highway" class="iso25d-svg" xmlns="http://www.w3.org/2000/svg" style="width:100%;height:auto;display:block;border-radius:10px;background:linear-gradient(155deg,#fffdf9 0%,#faf6f0 55%,#f2e8da 100%);border:1px solid #d5c7b4;">
   <defs>
@@ -146,66 +146,66 @@
 </section>
 
 <section class="panel">
-  <p class="eyebrow">Three-Lens Triangulation</p>
-  <h2>Academia · Industrial Lab · Industry Reality</h2>
+  <p class="eyebrow">Compare Three Views</p>
+  <h2>University Research · Research Labs · Real-World Companies</h2>
   <div class="lens-grid">
-    <div class="lens"><h3>Academia Signal</h3><p>D2L modern optimization synthesis and spectral steepest-descent theory show diagonal preconditioners (AdamW) miss off-diagonal curvature in 2D weight tables, whereas orthogonalizing the momentum matrix equalizes singular-value progress.</p></div>
-    <div class="lens"><h3>Industrial Lab Signal</h3><p>Moonlight (3B/16B routed specialist blocks trained to 5.7T word pieces, arXiv:2502.16982) and Berkeley EE290 Frontier Source 04 (MARS/Muon) report ~2x training math operation savings over AdamW using fast Newton-Schulz iterations with decoupled weight decay.</p></div>
-    <div class="lens"><h3>Industry Deployment Signal</h3><p>Production pretraining stacks adopting Muon still keep AdamW for 1D norms/compact number summaries and must carefully shard momentum states so Newton-Schulz all-gathers do not stall multi-node clusters.</p></div>
+    <div class="lens"><h3>University Research</h3><p>D2L modern optimization synthesis and spectral steepest-descent theory show diagonal preconditioners (AdamW) miss off-diagonal curvature in 2D weight tables, whereas orthogonalizing the momentum matrix equalizes singular-value progress.</p></div>
+    <div class="lens"><h3>Research Labs</h3><p>Moonlight (3B/16B routed specialist blocks trained to 5.7T word pieces, arXiv:2502.16982) and Berkeley EE290 Frontier Source 04 (MARS/Muon) report ~2x training math operation savings over AdamW using fast Newton-Schulz iterations with decoupled weight decay.</p></div>
+    <div class="lens"><h3>Real-World Companies</h3><p>Production pretraining stacks adopting Muon still keep AdamW for 1D norms/compact number summaries and must carefully shard momentum states so Newton-Schulz all-gathers do not stall multi-node clusters.</p></div>
   </div>
-  <p><strong>Gap diagnosis:</strong> Teams treat optimizers as drop-in scalar rules and overlook how matrix orthogonalization trades extra local matmul math operations and collective traffic for half the total training steps.</p>
+  <p><strong>Where it breaks in real use:</strong> Teams treat optimizers as drop-in scalar rules and overlook how matrix orthogonalization trades extra local matmul math operations and collective traffic for half the total training steps.</p>
 </section>
 
 <section class="panel lab-box" id="lab-quant-compression" data-lab="lab-quant-compression">
   <p class="eyebrow">Interactive Browser Experiment</p>
-  <h3>Quantization Bit-Width vs. HBM Speedup & Outlier Error</h3>
-  <p>Dial weight/activation precision bits b and outlier-channel ratio o. Watch HBM bandwidth speedup jump at 4-bit while unmitigated outlier channels spike perplexity unless isolated in block scaling.</p>
+  <h3>Quantization Bit-Width vs. HIGH-SPEED STACKED MEMORY Speedup & Outlier Error</h3>
+  <p>Dial weight/activation precision bits b and outlier-channel ratio o. Watch HIGH-SPEED STACKED MEMORY bandwidth speedup jump at 4-bit while unmitigated outlier channels spike perplexity unless isolated in block scaling.</p>
   <div class="lab-controls"></div>
   <div class="lab-stage"></div>
   <p class="lab-readout"></p>
 </section>
 
 <section class="panel">
-  <p class="eyebrow">5-Rung Why-Ladder</p>
-  <h2>Down to the Fundamental Limit (Boundary Constraint)</h2>
+  <p class="eyebrow">Root-Cause Breakdown</p>
+  <h2>Five Steps Down to the Root Limit (Boundary Constraint)</h2>
   <ol>
     <li><strong>What changed:</strong> Muon replaces per-coordinate diagonal rescaling (AdamW) on 2D weight layers with fast Newton-Schulz matrix orthogonalization, matched RMS update scaling, and decoupled weight decay.</li>
     <li><strong>Why it helps:</strong> Pushing all nonzero singular values of the momentum update toward one moves weights equally along rare, low-curvature directions instead of letting high-variance directions dominate every step.</li>
-    <li><strong>Why that matters (boundary_constraint):</strong> Ill-conditioned curvature boundaries in coupled 2D layers force diagonal optimizers to take tiny steps along flat directions, doubling total training math operations.</li>
+    <li><strong>Why that matters (Boundary Constraint):</strong> Ill-conditioned curvature boundaries in coupled 2D layers force diagonal optimizers to take tiny steps along flat directions, doubling total training math operations.</li>
     <li><strong>Simple picture:</strong> Stepping down a slanted canyon where your compass equalizes stride length across both steep canyon walls and the gentle floor at once, instead of taking giant leaps sideways and tiny shuffles forward.</li>
-    <li><strong>Disproof / plateau test:</strong> Train an ill-conditioned matrix regression loss whose singular values span 1000x using AdamW and Newton-Schulz Muon at matched step budgets; if Muon fails to equalize progress across small singular modes, the explanation is falsified.</li>
+    <li><strong>What would prove this wrong:</strong> Train an ill-conditioned matrix regression loss whose singular values span 1000x using AdamW and Newton-Schulz Muon at matched step budgets; if Muon fails to equalize progress across small singular modes, the explanation is falsified.</li>
   </ol>
 </section>
 
 <section class="panel">
-  <p class="eyebrow">MML 3-Layer Plain-Language Brief</p>
-  <h2>Layer 1 — Everyday Words First</h2>
+  <p class="eyebrow">Plain-English Explanation</p>
+  <h2>The Core Answer in Everyday Words</h2>
   <div class="chips"><span class="chip">valley</span><span class="chip">table</span><span class="chip">direction</span><span class="chip">bounce</span><span class="chip">balance</span></div>
   <p><strong>Plain answer:</strong> Training a large model is like walking down a steep, narrow valley where one wall drops sharply while the floor slopes gently. Tuning each knob alone lets strong directions drown out weak ones and causes bounce across the walls. Reshaping the whole update table puts every direction in balance.</p>
   <p><strong>What flips the answer:</strong> If the weight table is tiny or slow network sharing stalls the cluster, extra math can wipe out the step savings.</p>
-  <h3>Layer 2 — Familiar Analogy &amp; Transfer</h3>
+  <h3>Familiar Analogy &amp; Practice Puzzle</h3>
   <p><strong>Familiar situation:</strong> Tuning a sound mixing board where five sliders interact through shared speakers; adjusting one slider at a time creates squeals, whereas rebalancing the whole speaker mix at once fixes quiet instruments cleanly.</p>
-  <p><strong>What the analogy does not preserve:</strong> Audio mixing has a handful of linear channels, whereas neural layers have thousands of coupled nonlinear weights whose curvature shifts every step.</p>
-  <p><strong>Transfer puzzle:</strong> A greenhouse climate controller adjusts heater power, roof vents, and misting nozzles separately, causing temperature and humidity to oscillate because vents affect both at once. What update change stops the bounce?</p>
+  <p><strong>Where the analogy stops working:</strong> Audio mixing has a handful of linear channels, whereas neural layers have thousands of coupled nonlinear weights whose curvature shifts every step.</p>
+  <p><strong>Try it in a new setting:</strong> A greenhouse climate controller adjusts heater power, roof vents, and misting nozzles separately, causing temperature and humidity to oscillate because vents affect both at once. What update change stops the bounce?</p>
   <ul>
-    <li><strong>Strong:</strong> Identifies cross-coupling between actuators and prescribes a coupled, orthogonalized multi-actuator update that equalizes step sizes along independent modes.</li>
-    <li><strong>Partial:</strong> Notes that controls interfere and lowers all step sizes, slowing convergence.</li>
-    <li><strong>Misconception:</strong> Claims faster per-knob adaptive scaling alone eliminates cross-actuator coupling.</li>
+    <li><strong>Strong answer:</strong> Identifies cross-coupling between actuators and prescribes a coupled, orthogonalized multi-actuator update that equalizes step sizes along independent modes.</li>
+    <li><strong>Partial answer:</strong> Notes that controls interfere and lowers all step sizes, slowing convergence.</li>
+    <li><strong>Common trap:</strong> Claims faster per-knob adaptive scaling alone eliminates cross-actuator coupling.</li>
   </ul>
-  <h3>Layer 3 — Precise Terms, Course Anchors &amp; Scope Limits</h3>
-  <div class="table-wrap"><table><thead><tr><th>Term</th><th>Plain Anchor</th><th>Technical Role</th></tr></thead><tbody><tr><td><code>Newton-Schulz Orthogonalization</code></td><td>a few fast matrix multiplies that push all nonzero singular values of an update table toward one</td><td>Equalizes step magnitude across coupled singular directions without expensive SVD.</td></tr><tr><td><code>Spectral / Operator-Norm Steepest Descent</code></td><td>picking the best step when the largest combined push of the whole table is capped</td><td>Gives Muon its theoretical curvature-balancing foundation.</td></tr></tbody></table></div>
-  <h4>Course-Repo Anchors</h4>
-  <ul><li><a href="https://github.com/mehtama1234/d2l-dive-into-deep-learning-concepts-research/blob/HEAD/mml/modern-optimization-from-sgd-to-muon.json" target="_blank" rel="noopener"><code>d2l-dive-into-deep-learning-concepts-research/mml/modern-optimization-from-sgd-to-muon.json</code></a> — Pins D2L Muon MML packet and Moonlight 3B/16B ~2x FLOP savings.</li><li><a href="https://github.com/mehtama1234/berkeley-ee290-scalable-ai-concepts-research/blob/HEAD/raw-material/frontier-sources/04-mars-muon-optimizers.md" target="_blank" rel="noopener"><code>berkeley-ee290-scalable-ai-concepts-research/raw-material/frontier-sources/04-mars-muon-optimizers.md</code></a> — Cross-links EE290 MARS/Muon variance-reduced optimizer scaling.</li></ul>
-  <p><strong>Scope limits:</strong> Grounded in D2L modern-optimization MML packet (complete_source_read); ~2x FLOP savings on 2D layers do not apply to 1D compact number summaries/norms and require low-overhead distributed sharding.</p>
+  <h3>Key Terms, Course Foundations &amp; Limits</h3>
+  <div class="table-wrap"><table><thead><tr><th>Term</th><th>Plain-English Meaning</th><th>Role in This Topic</th></tr></thead><tbody><tr><td><strong>Newton-Schulz Orthogonalization</strong></td><td>a few fast matrix multiplies that push all nonzero singular values of an update table toward one</td><td>Equalizes step magnitude across coupled singular directions without expensive SVD.</td></tr><tr><td><strong>Spectral / Operator-Norm Steepest Descent</strong></td><td>picking the best step when the largest combined push of the whole table is capped</td><td>Gives Muon its theoretical curvature-balancing foundation.</td></tr></tbody></table></div>
+  <h4>Related Course Guides</h4>
+  <ul><li><a href="https://github.com/mehtama1234/d2l-dive-into-deep-learning-concepts-research/blob/HEAD/mml/modern-optimization-from-sgd-to-muon.json" target="_blank" rel="noopener"><strong>Deep Learning Foundations</strong></a> — Pins D2L Muon MML packet and Moonlight 3B/16B ~2x FLOP savings.</li><li><a href="https://github.com/mehtama1234/berkeley-ee290-scalable-ai-concepts-research/blob/HEAD/raw-material/frontier-sources/04-mars-muon-optimizers.md" target="_blank" rel="noopener"><strong>Large-scale AI Systems</strong></a> — Cross-links EE290 MARS/Muon variance-reduced optimizer scaling.</li></ul>
+  <p><strong>Where this evidence stops:</strong> Grounded in D2L modern-tuning MML packet (complete_source_read); ~2x FLOP savings on 2D layers do not apply to 1D compact number summaries/norms and require low-overhead distributed sharding.</p>
 </section>
 
 <section class="panel">
-  <p class="eyebrow">Signal Timeline</p>
-  <h3>Pinned Evidence Signals</h3>
-  <ul><li><code>2026-12-03</code> · <strong>baseline</strong> (course_anchor) — Baseline mechanism pinned from d2l-dive-into-deep-learning-concepts-research (boundary_constraint): Newton-Schulz matrix orthogonalization equalizes singular-value updates (~2x FLOP savings in arXiv:2502.16982).</li></ul>
-  <p><a href="../watchlist.html">Open full Watchlist &amp; Signal Ledger →</a></p>
+  <p class="eyebrow">Evidence Timeline</p>
+  <h3>Source-Checked Evidence Notes</h3>
+  <ul><li><code>2026-12-03</code> · <strong>Baseline</strong> (Course Anchor) — Baseline mechanism pinned from Deep Learning Foundations (boundary_constraint): Newton-Schulz matrix orthogonalization equalizes singular-value updates (~2x FLOP savings in arXiv:2502.16982).</li></ul>
+  <p><a href="../watchlist.html">Open all Open Risks &amp; Evidence Notes →</a></p>
 </section></main>
-  <footer>Frontier Signal Atlas · Research drafts awaiting human review.</footer>
+  <footer><div>Frontier Signal Atlas · Draft — awaiting human review.</div><div style="margin-top:8px;font-size:12px;opacity:.85"><a href="../workbench.html">Review Desk</a> · <a href="../watchlist.html">Open Risks</a> · <a href="../opportunities.html">Stress Tests</a> · <a href="../prototypes.html">Live Demos</a> · <a href="../vision.html">Vision</a> · <a href="../digest.html">Summary</a> · <a href="../graph.html">Topic Map</a> · <a href="../search.html">Search</a> · <a href="../fleet.html">Course Library</a> · <a href="../opportunities-radar.html">2027–2031 Outlook</a> · <a href="../studio.html">Practice Studio</a> · <a href="../os/index.html">Workspace</a></div></footer>
   <script src="../labs.js"></script>
 </body>
 </html>

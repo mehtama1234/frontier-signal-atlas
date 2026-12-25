@@ -70,7 +70,7 @@ export function AtlasRecordGrid({
                       target="_blank"
                       rel="noreferrer"
                     >
-                      SHA-256 · {r.source_sha256?.slice(0, 16)} ↗
+                      Fingerprint · {r.source_sha256?.slice(0, 16)} ↗
                     </a>
                   </>
                 ) : tab === "claims" ? (

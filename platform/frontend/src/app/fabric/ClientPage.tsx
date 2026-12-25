@@ -117,14 +117,14 @@ export default function Fabric() {
   return (
     <>
       <div className="eyebrow">FabricOS</div>
-      <h1>Inference & rollout fabric</h1>
+      <h1>Running a trained model &amp; rollout fabric</h1>
       <p className="intro">
         Explore memory traffic, speculative verification and reward
         over-optimization.
       </p>
       <div className="columns">
         <section className="panel">
-          <h2>Inference policy</h2>
+          <h2>Model-running policy</h2>
           <Range label="Batch size" v={batch} set={A} min={1} max={1024} />
           <Range
             label="Context length"
@@ -172,25 +172,25 @@ export default function Fabric() {
         </section>
         <section className="panel" style={{ flex: 1.65 }}>
           <div className="row">
-            <h2>Decode roofline</h2>
+            <h2>Word-by-word writing hardware speed ceiling</h2>
             <span className="tag">{words(r?.regime || "Calculating")}</span>
           </div>
           {r && <RooflinePlot r={r} />}
           {roof.error && (
             <div className="error request-error" role="alert">
-              <span>Decode roofline unavailable: {roof.error}</span>
+              <span>Word-by-word writing hardware speed ceiling unavailable: {roof.error}</span>
               <button type="button" onClick={roof.retry}>
-                Retry decode roofline
+                Retry hardware speed ceiling
               </button>
             </div>
           )}
           {!r && !roof.error && (
             <p className="muted" role="status">
-              Calculating decode roofline…
+              Calculating hardware speed ceiling…
             </p>
           )}
           <small>
-            70B model · 989 TFLOP/s · 3.35 TB/s · idealized latency estimates
+            70B model · 989 TFLOP/s · 3.35 TB/s · idealized wait time estimates
           </small>
         </section>
       </div>
@@ -199,7 +199,7 @@ export default function Fabric() {
           [
             ["TTFT (ms)", r?.ttft_ms],
             ["TPOT (ms)", r?.tpot_ms],
-            ["Tokens / sec", r?.tokens_per_sec],
+            ["Word pieces / sec", r?.tokens_per_sec],
             ["KV GB / step", r?.kv_gb_per_step],
           ] as const
         ).map(([k, v]) => (
@@ -331,7 +331,7 @@ export default function Fabric() {
               step={0.05}
             />
             <Range
-              label="Prompt tokens"
+              label="Prompt word pieces"
               v={promptTokens}
               set={setPromptTokens}
               min={64}
@@ -339,7 +339,7 @@ export default function Fabric() {
               step={64}
             />
             <Range
-              label="Output tokens"
+              label="Output word pieces"
               v={outputTokens}
               set={setOutputTokens}
               min={1}
@@ -360,7 +360,7 @@ export default function Fabric() {
               {(
                 [
                   [
-                    "Decode speedup",
+                    "Word-by-word writing speedup",
                     sp ? `${sp.decode_speedup.toFixed(2)}×` : "—",
                   ],
                   [
@@ -368,7 +368,7 @@ export default function Fabric() {
                     sp ? `${sp.total_speedup.toFixed(2)}×` : "—",
                   ],
                   [
-                    "Expected tokens / step",
+                    "Expected word pieces / step",
                     sp ? sp.expected_tokens_per_step.toFixed(2) : "—",
                   ],
                   [

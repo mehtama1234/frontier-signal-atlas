@@ -41,7 +41,7 @@ Shared visual language and accessible primitives are provided by `@mehtama1234/s
 1. **Edge & TLS:** Reverse proxy (Caddy / Envoy / Cloud Load Balancer) terminating TLS and routing `/api/*` to stateless API replicas and `/` to static Next.js / Vite CDN bundles.
 2. **Stateless API Replicas:** Scale FastAPI workers horizontally behind `/api/v1/ready` readiness checks.
 3. **Shared State & Coordination:** Move append-only ledgers from single-node SQLite WAL to PostgreSQL (preserving `BEFORE UPDATE` / `BEFORE DELETE` immutability triggers) and back rate-limiting / SSE pub-sub with Redis.
-4. **Isolated Execution Workers:** Run GPU serving (`vLLM` / `TensorRT-LLM`), quantization calibration, and Zero-GPU Python labs on isolated worker queues with digest-pinned inputs.
+4. **Isolated Execution Workers:** Run GPU serving (`vLLM` / `TensorRT-LLM`), low-bit number packing calibration, and Zero-GPU Python labs on isolated worker queues with digest-pinned inputs.
 5. **Telemetry & Alerting:** Scrape RooflineOS `/metrics` into Prometheus + Grafana with alerts on canary latency breaches and preflight denials.
 
 ---
@@ -51,5 +51,5 @@ Shared visual language and accessible primitives are provided by `@mehtama1234/s
 Software readiness does not substitute for external physical or human verification. The following gates remain explicitly `hold` (`claims_allowed: false`) until external resources are supplied:
 
 - **External GPU Hardware:** Live NVIDIA H100/A100/B200 or edge MCU target for real hardware telemetry calibration (currently local CPU/Zero-GPU rehearsal only).
-- **Production OIDC / JWKS Identity Provider:** External issuer configuration for multi-tenant operator/reviewer tokens.
+- **Production OIDC / JWKS Identity Provider:** External issuer configuration for multi-tenant operator/reviewer word pieces.
 - **Independent Human Meaning Review:** Human sign-off in `/blind` to promote verified draft briefs from `claims_allowed: false` to `true`.

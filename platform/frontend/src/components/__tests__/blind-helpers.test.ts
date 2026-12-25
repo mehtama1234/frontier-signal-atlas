@@ -138,7 +138,7 @@ describe("drift banner formatting and links", () => {
     const proposal = makeDriftProposal();
     expect(formatDriftBannerHead(proposal)).toBe("Incoming RooflineOS Drift Proposal · drift-2026-0042");
     expect(formatDriftBannerLine(proposal)).toBe(
-      "Measured decode throughput crossed the predicted memory-wall ceiling by 14%. (Source Run #108 · kv_cache_roofline on h100_sxm_80gb · Signal: measured_bandwidth_exceeds_bound · Target: speculative-decode-memory-wall · SHA-256: a3f1c9e8b2d470198a3f1c9e8b2d470198a3f1c9e8b2d470198a3f1c9e8b2d470)",
+      "Measured decode throughput crossed the predicted memory-wall ceiling by 14%. (Source Run #108 · kv_cache_roofline on h100_sxm_80gb · Signal: measured_bandwidth_exceeds_bound · Target: speculative-decode-memory-wall · Fingerprint: a3f1c9e8b2d470198a3f1c9e8b2d470198a3f1c9e8b2d470198a3f1c9e8b2d470)",
     );
     expect(buildRooflineRunHref("https://roofline.example.com", 108)).toBe(
       "https://roofline.example.com/?tab=mission&run_id=108",

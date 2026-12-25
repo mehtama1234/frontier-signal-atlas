@@ -50,7 +50,7 @@ export function RooflinePlot({ r }: { r: Roof }) {
       className="chart"
       viewBox="0 0 530 220"
       role="img"
-      aria-label={`Decode roofline, idealized model. Arithmetic intensity ${v.toFixed(3)} FLOP per byte, ridge point ${r.ridge_point.toFixed(2)}, regime ${r.regime}, TTFT ${r.ttft_ms.toFixed(2)} ms, TPOT ${r.tpot_ms.toFixed(2)} ms, throughput ${r.tokens_per_sec.toFixed(2)} tokens per second.`}
+      aria-label={`Word-by-word writing hardware speed ceiling, idealized model. Arithmetic intensity ${v.toFixed(3)} FLOP per byte, ridge point ${r.ridge_point.toFixed(2)}, regime ${r.regime}, TTFT ${r.ttft_ms.toFixed(2)} ms, TPOT ${r.tpot_ms.toFixed(2)} ms, work per second ${r.tokens_per_sec.toFixed(2)} word pieces per second.`}
     >
       <g stroke="#334252">
         {ROOFLINE_GRID_TFLOPS.map((tick) => (

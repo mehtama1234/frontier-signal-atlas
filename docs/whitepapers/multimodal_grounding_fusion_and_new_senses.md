@@ -43,7 +43,7 @@ Modern multi-sense systems address these seven limits with early comparison, pri
 
 **What Physically Changes & Why It Works:** Representation splitting divides stored internal numbers into 50% shared cross-stream slots and 50% private single-stream slots. Training also adds swapped-order test pairs ("red cube on blue ball" versus "blue cube on red ball"). Private slots preserve uncaptioned visual textures. Meanwhile, swapped pairs force exact object-to-attribute binding.
 
-**Hard Limit:** `information`. Pure shared-view alignment erases single-stream evidence and collapses relational structure into unordered word overlap.
+**Hard Limit:** `information`. Pure shared-view staying true to human goals erases single-stream evidence and collapses relational structure into unordered word overlap.
 
 **What Proves It Wrong:** This explanation fails if plain shared photo-text matchers close swap-binding gaps without private slots or hard swaps and still keep uncaptioned cues. When tasks only need broad labels present in both photo and caption, plain shared matching suffices.
 
@@ -83,7 +83,7 @@ Modern multi-sense systems address these seven limits with early comparison, pri
 
 **Why It Is a Problem:** Multi-sense programs rewarded only for final answers often raise scores by exploiting text habits while ignoring the actual picture. If 80% of textbook questions have "yes" as the answer, guessing "yes" without viewing the photo scores 80%. Unverified written explanations can sound fluent while hiding that the program never read the image.
 
-**What Physically Changes & Why It Works:** Training pairs final-answer scoring with spatial visual-grounding checks, rare-domain reweighting, source-cited clinical pipelines. Also, blinded human debugging audits. Requiring the program to draw a box overlapping at least 70% of the true image region blocks text-only shortcuts. Scarcity reweighting stops easy domains from dominating updates. Also, blinded debugging tests verify whether explanations help humans catch real errors.
+**What Physically Changes & Why It Works:** Training pairs final-answer scoring with spatial visual-grounding checks, rare-domain reweighting, source-cited clinical workflows. Also, blinded human debugging audits. Requiring the program to draw a box overlapping at least 70% of the true image region blocks text-only shortcuts. Scarcity reweighting stops easy domains from dominating updates. Also, blinded debugging tests verify whether explanations help humans catch real errors.
 
 **Hard Limit:** `incentive_or_proxy_gap`. Answer-only scores reward any text shortcut that matches the final label, even when visual evidence was ignored.
 
@@ -111,7 +111,7 @@ Modern multi-sense systems address these seven limits with early comparison, pri
 
 **Why It Is a Problem:** A forecast model with low average squared error can still worsen real hospital, factory, or transit outcomes. Suppose missing a needed hospital bed costs $10,000 while keeping one spare bed costs $100 (a 100-to-1 gap). Standard squared-error scoring treats a -1 bed error and a +1 bed error identically (1² = 1). Meanwhile, coupled hardware resists tuning. Also, human operators override opaque automated commands.
 
-**What Physically Changes & Why It Works:** Prescriptive systems replace equal-weight forecast losses with direct action-cost losses calibrated to real $10,000 versus $100 stakes. Engineers also uncouple conflicting mechanical goals and mirror policies into 3-step human-readable rule trees. Optimizing real action cost aligns updates with asymmetric shortage penalties, uncoupling clears hardware bottlenecks. Also, readable rules preserve operator compliance.
+**What Physically Changes & Why It Works:** Prescriptive systems replace equal-weight forecast losses with direct action-cost losses calibrated to real $10,000 versus $100 stakes. Engineers also uncouple conflicting mechanical goals and mirror policies into 3-step human-readable rule trees. Tuning real action cost aligns updates with asymmetric shortage penalties, uncoupling clears hardware choke points. Also, readable rules preserve operator compliance.
 
 **Hard Limit:** `incentive_or_proxy_gap`. Equal-weight prediction error does not measure real asymmetric operational cost or live human override behavior.
 
@@ -134,18 +134,18 @@ Over the next 3 to 5 years, multi-sense AI shifts from separate photo-caption ad
 
 ## 4. Commercial Value Sits in Cost-Aligned Controllers, Cited Reviewers, and Screen Agents
 
-1. **Who Pays:** Hospital networks, industrial plants, transit and logistics operators, clinical diagnostics providers, and enterprise IT teams automating multi-step screen workflows.
+1. **Who Pays:** Hospital networks, industrial plants, transit and logistics operators, clinical diagnostics providers, and company IT teams automating multi-step screen workflows.
 2. **Unit Economics in Plain Numbers:** Suppose 1 missed hospital bed or factory line shortage costs $10,000 while holding 1 spare buffer unit costs $100. Preventing 50 shortages per month saves $500,000 in losses for just $5,000 in extra buffer cost.
-3. **Where Durable Value Sits (Build vs. Buy, Open vs. Proprietary):** Open multi-sense models make generic image captioning and basic chat widely available. Durable commercial value sits in cost-aligned prescriptive controllers, calibrated tactile and chemical sensor datasets. Also, loop-free enterprise screen agents. Most enterprises should buy base multi-sense models while owning their operational cost tables, sensor calibration logs. Also, readable operator rules.
+3. **Where Durable Value Sits (Build vs. Buy, Open vs. Proprietary):** Open multi-sense models make generic image captioning and basic chat widely available. Durable commercial value sits in cost-aligned prescriptive controllers, calibrated tactile and chemical sensor datasets. Also, loop-free company screen agents. Most large companies should buy base multi-sense models while owning their operational cost tables, sensor accuracy check logs. Also, readable operator rules.
 4. **Concrete Product Wedges:**
-   - **Flat-Memory Enterprise Screen Agents:** Workflow automation tools using numbered visual markers and constant 300-word status notes to complete 20-step legacy software tasks without looping.
-   - **Source-Cited Clinical & Inspection Reviewers:** Visual diagnostic tools that require spatial box overlap and pass blinded human error-detection audits.
-   - **Prescriptive Operational Dispatchers:** Hospital, transit, and factory planners trained directly on real dollar shortage costs and exported as 3-step readable operator rules.
+ - **Flat-Memory Company Screen Agents:** Workflow automation tools using numbered visual markers and constant 300-word status notes to complete 20-step legacy software tasks without looping.
+ - **Source-Cited Clinical & Inspection Reviewers:** Visual diagnostic tools that require spatial box overlap and pass blinded human error-detection audits.
+ - **Prescriptive Operational Dispatchers:** Hospital, transit, and factory planners trained directly on real dollar shortage costs and exported as 3-step readable operator rules.
 
 ---
 
 ## 5. Evidence Boundary: Draft Claims Require Human Review and Live Site Testing
 
-1. **No Human-Approved Claims Yet (`claims_allowed: false`):** All seven subtopics remain in `draft_awaiting_meaning_review` status until an independent human reviewer completes Meaning Review.
+1. **No Human-Approved Claims Yet (`claims_allowed: false`):** All seven subtopics remain in draft awaiting human review status until an independent human reviewer completes human review.
 2. **No Universal Fusion Recipe:** Early comparison, representation splitting, sparse routing, and flat-memory updates each carry explicit break conditions where simpler baselines win.
-3. **Pinned Anchor Repository:** All seven sections trace directly to `mit-mmai-concepts-research` with pinned source file SHA-256 hashes.
+3. **Pinned Anchor Repository:** All seven sections trace directly to `mit-mmai-concepts-research` with pinned source file verified source fingerprints.

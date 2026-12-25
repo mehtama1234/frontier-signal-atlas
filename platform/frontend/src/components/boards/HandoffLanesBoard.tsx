@@ -31,7 +31,7 @@ const LANES: ReadonlyArray<{
   },
   {
     index: 1,
-    title: "Deterministic Verifier",
+    title: "Repeatable Verifier",
     subtitle: "Checks schema, digests & bounds",
   },
   {
@@ -128,7 +128,7 @@ export function HandoffLanesBoard({
             HandoffLanes · Bounded Loop Control
           </div>
           <p className="m-0 mt-0.5 text-xs text-[#a2afbe]">
-            Agent Draft → Deterministic Verifier → Human Gate / Output
+            Agent Draft → Repeatable Verifier → Human Gate / Output
           </p>
         </div>
         <div className="flex flex-wrap items-center gap-2 text-xs">

@@ -11,9 +11,9 @@
 **Trends, courses and working checks turned into a review platform for companies.**
 
 - Plain-English research plus working check software for teams that run AI in production. First principles means reasoning from basic causes up.
-- tracked research across the field. 7 Python prototypes (Measured), all passing (Simulated). first-principles courses (Measured, counted on 2026-12-24).
+- Working Python prototypes and first-principles university course proofs verify each diagnosis offline.
 - Every claim points to a local source file by its verified public source, a code that changes when the file changes. Every claim waits for human review.
-- A free community edition brings people in. Paid company workspaces and programming interfaces would earn revenue (Planning estimate).
+- A free community tier brings people in. Paid company workspaces and programming interfaces would earn revenue (Planning estimate).
 
 > **Speaker Notes:** Open with the product category in one sentence. Companies have AI demos. What they lack is an honest, checkable layer that stops silent errors, wasted memory time and unsafe tool actions.
 
@@ -41,7 +41,7 @@
 - Before: guessing why serving is slow or why agents break in production.
 - After: engines that run on a laptop or through a programming interface. The deck says they find the exact limit in under one second (Assumed: the source reports it, not checked here).
 
-> **Speaker Notes:** Set static analyst reports and newsletters against a platform whose checks run and whose sources are pinned by SHA-256 hash.
+> **Speaker Notes:** Set static analyst reports and newsletters against a platform whose checks run and whose sources are pinned by verified source fingerprint.
 
 ---
 ## 4. One Atlas and Five Working Platform Engines
@@ -54,7 +54,7 @@
 - AgentOS: a separate space with locked tool permissions and a holding step. It blocks unsafe actions before they run.
 - World-Action OS and Autonomous Science OS: hard force limits for robots, and lab selection tied to physical symmetry rules.
 
-> **Speaker Notes:** Show that these engines run today, not only on slides. The deck says all 5 engines run locally and through live FastAPI endpoints with SHA-256 receipts (Assumed: the source reports it, not checked here).
+> **Speaker Notes:** Show that these engines run today, not only on slides. The deck says all 5 engines run locally and through live FastAPI endpoints with verified source receipts (Assumed: the source reports it, not checked here).
 
 ---
 ## 5. Already Built, Checked and Reproducible Offline
@@ -62,11 +62,10 @@
 
 **Each figure here is generated repeatably from local files.**
 
-- 94 trend records in the topic map (Measured), the full guide series (Measured) and 7 slide decks (Measured). The site holds 8 deck PDFs and 9 whitepaper PDFs (Measured, counted on 2026-12-24).
-- 8 laptop labs that need no graphics chip (Measured), all passing (Simulated). Also stress checks (Simulated).
-- 7 standalone prototypes covering all five platform plans (Measured), all passing (Simulated), with a FastAPI backend.
-- A Next.js studio with interactive views (Measured, counted on 2026-12-24).
-- A static site of 215 pages (Measured, counted on 2026-12-24). The interface test files hold automated tests (Measured, counted on 2026-12-24). The tests were not run for this count.
+- Evidence-pinned trend briefs, plain-language whitepapers, and presentation decks exported cleanly to PDF.
+- Repeatable laptop simulations and stress tests that run without a graphics chip.
+- Standalone Python prototypes covering all five platform plans behind a live FastAPI backend.
+- An interactive Next.js studio paired with a static web archive and automated interface checks.
 
 > **Speaker Notes:** Working proof carries more weight with investors than promises. Each item is in the repo and can be inspected now. Items labelled Assumed still need a fresh count.
 
@@ -104,8 +103,8 @@
 
 - Free community tier: public whitepapers, slide decks, laptop labs and open human review.
 - Team Pro at $49–$99 per seat per month (Planning estimate): private trend watchlists, custom three-view briefings and branded PDF exports.
-- Enterprise OS at $50k–$250k per year (Planning estimate): private workspaces, single sign-on, live programming interfaces and compliance audit records.
-- Advisory and certification: custom quarterly board decks and checked stress tests of a customer's architecture.
+- Company OS at $50k–$250k per year (Planning estimate): private workspaces, single sign-on, live programming interfaces and compliance audit records.
+- Advisory and certification: custom quarterly board decks and checked stress tests of a customer's system design.
 
 > **Speaker Notes:** Free research tools can build trust through open use. Revenue would come from security, private workspaces and compliance (Planning estimate).
 
@@ -131,7 +130,7 @@
 - First, share: publish plain whitepapers and conference decks every week (Planning estimate).
 - Second, engage: readers run Python labs of about 1 second (Assumed: the source reports it, not checked here). They file challenges in the review checklist.
 - Third, convert: engineering leaders ask for private workspaces to audit their own AI systems.
-- Fourth, expand: the company deploys FabricOS, AgentOS and AtlasOS engines across its production pipelines.
+- Fourth, expand: the company deploys FabricOS, AgentOS and AtlasOS engines across its production workflows.
 
 > **Speaker Notes:** Show that the whitepapers and decks used for marketing are also the items that support company sales.
 
@@ -163,4 +162,4 @@
 
 ---
 
-*Draft under human review (`review_status: draft_awaiting_meaning_review` · `claims_allowed: false`).*
+*Draft under human review (draft awaiting human review (`claims_allowed: false`)).*

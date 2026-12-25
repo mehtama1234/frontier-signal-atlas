@@ -11,16 +11,16 @@
 <body>
   <header class="topbar">
     <a class="brand" href="../index.html">Frontier Signal Atlas</a>
-    <nav class="nav"><a href="../index.html" class="active">Themes</a><a href="../world-models.html" class="">World Models Radar</a><a href="../matrix.html" class="">3-Lens Matrix</a><a href="../labs.html" class="">Interactive Labs</a><a href="../workbench.html" class="">Review Workbench</a><a href="../watchlist.html" class="">Watchlist</a><a href="../opportunities.html" class="">Collision Bets</a><a href="../papers.html" class="">Papers</a><a href="../whitepapers.html" class="">Whitepapers</a><a href="../decks.html" class="">Conference Decks</a><a href="../prototypes.html" class="">Prototypes</a><a href="../vision.html" class="">Vision</a><a href="../digest.html" class="">Digest</a><a href="../course-bridge.html" class="">Course Portal</a><a href="../graph.html" class="">Concept Graph</a><a href="../search.html" class="">Master Search</a><a href="../fleet.html" class="">Course Hub</a><a href="../opportunities-radar.html" class="">2027-2031 Radar</a><a href="../studio.html" class="">Studio</a><a href="../os/index.html" class="">Interactive Studio</a></nav>
+    <nav class="nav"><a href="../index.html" class="active">Themes</a><a href="../whitepapers.html" class="">Whitepapers</a><a href="../decks.html" class="">Slide Decks</a><a href="../labs.html" class="">Interactive Demos</a><a href="../world-models.html" class="">World Models</a><a href="../course-bridge.html" class="">Course Guides</a><a href="../matrix.html" class="">Compare Views</a><a href="../papers.html" class="">Papers</a></nav>
   </header>
-  <section class="hero"><div class="hero-inner"><p class="eyebrow">Test-Time Compute, Search &amp; Self-Improvement · Sample Support · deploying</p>
+  <section class="hero"><div class="hero-inner"><p class="eyebrow">Test-Time Compute, Search &amp; Self-Improvement · Sample Support · Used in products</p>
 <h1>Repeated Sampling &amp; Test-Time Search Scaling</h1>
 <p class="lede">Why can eight slightly messy attempts from the same model beat its single most careful try, and when do extra tries stop helping?</p></div></section>
-  <main class="wrap"><div class="banner"><strong>Review Gate:</strong> <code>draft_awaiting_meaning_review</code> · <code>claims_allowed: false</code> · Pinned source: <code>stanford-cs329a-self-improving-ai-agents-concepts-research/analysis/deep/repeated_sampling_coverage.json</code> (<code>sha256: 3f9ca36123d6…</code>, complete_source_read) · <a href="../workbench.html">Review in Workbench →</a></div>
+  <main class="wrap"><div class="banner"><strong>Status:</strong> Draft — awaiting human review · Source: <strong>Self-Improving AI Agents</strong> (full source read) · <a href="../workbench.html">Review in Review Desk →</a></div>
 
 <section class="panel">
-  <p class="eyebrow">Bespoke 2.5D Coffee &amp; Cream Architectural Plates</p>
-  <h2>System Architecture &amp; Binding Fundamental Limit</h2>
+  <p class="eyebrow">System Diagrams</p>
+  <h2>How the System Works &amp; Where It Hits a Wall</h2>
   <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(310px,1fr));gap:1rem;">
     <div><svg viewBox="0 0 560 330" role="img" aria-label="Generator -&gt; Hard Verifier Airlock -&gt; Verified Memory Flywheel" class="iso25d-svg" xmlns="http://www.w3.org/2000/svg" style="width:100%;height:auto;display:block;border-radius:10px;background:linear-gradient(155deg,#fffdf9 0%,#faf6f0 55%,#f2e8da 100%);border:1px solid #d5c7b4;">
   <defs>
@@ -148,14 +148,14 @@
 </section>
 
 <section class="panel">
-  <p class="eyebrow">Three-Lens Triangulation</p>
-  <h2>Academia · Industrial Lab · Industry Reality</h2>
+  <p class="eyebrow">Compare Three Views</p>
+  <h2>University Research · Research Labs · Real-World Companies</h2>
   <div class="lens-grid">
-    <div class="lens"><h3>Academia Signal</h3><p>Academic test-time scaling studies separate coverage (pass@k, whether any of k independent samples solves the task) from selection accuracy (self-consistency voting or best-of-N), showing that repeated sampling can beat single greedy decoding without changing model weights.</p></div>
-    <div class="lens"><h3>Industrial Lab Signal</h3><p>AI labs allocate inference budgets across parallel sampled reasoning paths and majority voting or verifier-guided search, trading extra test-time word pieces for higher reach on hard math and coding problems.</p></div>
-    <div class="lens"><h3>Industry Deployment Signal</h3><p>Applied product teams deploy small or mid-sized models with multi-sample voting or pass@k retries in coding and math workflows, balancing latency and word-piece cost against diminishing returns as the sampling curve flattens.</p></div>
+    <div class="lens"><h3>University Research</h3><p>Academic test-time scaling studies separate coverage (pass@k, whether any of k independent samples solves the task) from selection accuracy (self-consistency voting or best-of-N), showing that repeated sampling can beat single greedy decoding without changing model weights.</p></div>
+    <div class="lens"><h3>Research Labs</h3><p>AI labs allocate running a trained model budgets across parallel sampled reasoning paths and majority voting or verifier-guided search, trading extra test-time word pieces for higher reach on hard math and coding problems.</p></div>
+    <div class="lens"><h3>Real-World Companies</h3><p>Applied product teams deploy small or mid-sized models with multi-sample voting or pass@k retries in coding and math workflows, balancing wait time and word-piece cost against diminishing returns as the sampling curve flattens.</p></div>
   </div>
-  <p><strong>Gap diagnosis:</strong> Practitioners often treat extra test-time samples as an open-ended boost, but empirical runs (such as Qwen3-0.6B on 14 GSM8K problems jumping from 43% greedy to 57% at 6-8 votes and then flattening) show that voting hits a hard ceiling whenever coverage is zero or mistakes cluster on the same wrong answer.</p>
+  <p><strong>Where it breaks in real use:</strong> Practitioners often treat extra test-time samples as an open-ended boost, but empirical runs (such as Qwen3-0.6B on 14 GSM8K problems jumping from 43% greedy to 57% at 6-8 votes and then flattening) show that voting hits a hard ceiling whenever coverage is zero or mistakes cluster on the same wrong answer.</p>
 </section>
 
 <section class="panel lab-box" id="lab-search-proxy" data-lab="lab-search-proxy">
@@ -168,46 +168,46 @@
 </section>
 
 <section class="panel">
-  <p class="eyebrow">5-Rung Why-Ladder</p>
-  <h2>Down to the Fundamental Limit (Sample Support)</h2>
+  <p class="eyebrow">Root-Cause Breakdown</p>
+  <h2>Five Steps Down to the Root Limit (Sample Support)</h2>
   <ol>
     <li><strong>What changed:</strong> Instead of taking one greedy temperature-0 answer from a fixed model, the system draws multiple independent sampled reasoning chains at nonzero temperature and aggregates their final answers by majority vote or a selector.</li>
     <li><strong>Why it helps:</strong> A single greedy trace commits early to one reasoning path and cannot recover from an early slip, whereas independent noisy samples explore distinct chains so that scattered wrong answers cancel out while the recurring right answer wins the tally.</li>
-    <li><strong>Why that matters (sample_support):</strong> It directly probes the sample_support limit of a fixed model: repeated tries surface correct answers that already sit in the model&#x27;s reachable output space, but cannot manufacture solutions that have zero support across sampled paths.</li>
+    <li><strong>Why that matters (Sample Support):</strong> It directly probes the sample_support limit of a fixed model: repeated tries surface correct answers that already sit in the model&#x27;s reachable output space, but cannot manufacture solutions that have zero support across sampled paths.</li>
     <li><strong>Simple picture:</strong> Imagine asking eight students in separate rooms to solve a tricky word problem; each person might slip on a different arithmetic step, yet the correct final number repeats across rooms while the random slips scatter in different directions.</li>
-    <li><strong>Disproof / plateau test:</strong> If majority-vote accuracy plateaus or drops as the sample count grows because the model consistently repeats the same systematic mistake across paths, then adding more samples without an external checker or model change will fail.</li>
+    <li><strong>What would prove this wrong:</strong> If majority-vote accuracy plateaus or drops as the sample count grows because the model consistently repeats the same systematic mistake across paths, then adding more samples without an external checker or model change will fail.</li>
   </ol>
 </section>
 
 <section class="panel">
-  <p class="eyebrow">MML 3-Layer Plain-Language Brief</p>
-  <h2>Layer 1 — Everyday Words First</h2>
+  <p class="eyebrow">Plain-English Explanation</p>
+  <h2>The Core Answer in Everyday Words</h2>
   <div class="chips"><span class="chip">attempts</span><span class="chip">vote</span><span class="chip">scatter</span><span class="chip">cluster</span><span class="chip">ceiling</span></div>
   <p><strong>Plain answer:</strong> One careful try locks into a single chain of steps. If that chain slips early, the whole answer fails. Taking many independent attempts lets the model explore different paths. Wrong answers often scatter in many directions, while the right answer tends to cluster and repeat. A simple vote picks the most common result without retraining anything. Still, voting hits a hard ceiling whenever the right answer never shows up in the pile.</p>
   <p><strong>What flips the answer:</strong> Voting flips from helpful to harmful whenever the model makes the same confident mistake on most attempts, because extra tries only make the wrong answer win by a wider margin.</p>
-  <h3>Layer 2 — Familiar Analogy &amp; Transfer</h3>
+  <h3>Familiar Analogy &amp; Practice Puzzle</h3>
   <p><strong>Familiar situation:</strong> A trivia team splits up so eight teammates each estimate a tricky date independently and compare notes; random memory slips cancel out while the true date shows up repeatedly.</p>
-  <p><strong>What the analogy does not preserve:</strong> Human teammates draw from different life experiences and independent memories, whereas repeated samples from one language model share the exact same weights and blind spots, so shared misconceptions repeat together.</p>
-  <p><strong>Transfer puzzle:</strong> An engineering team runs a small model 16 times on a tricky legacy-code refactor and picks the most common output patch. On simple syntax cleanups the vote helps, but on subtle concurrency bugs all 16 patches fail in the exact same way. Diagnose why more samples stopped helping.</p>
+  <p><strong>Where the analogy stops working:</strong> Human teammates draw from different life experiences and independent memories, whereas repeated samples from one language model share the exact same weights and blind spots, so shared misconceptions repeat together.</p>
+  <p><strong>Try it in a new setting:</strong> An engineering team runs a small model 16 times on a tricky legacy-code refactor and picks the most common output patch. On simple syntax cleanups the vote helps, but on subtle concurrency bugs all 16 patches fail in the exact same way. Diagnose why more samples stopped helping.</p>
   <ul>
-    <li><strong>Strong:</strong> Distinguishes coverage from voting: on concurrency bugs the model either has zero coverage (never generates a safe patch) or clusters on one shared misconception, so voting amplifies the popular mistake rather than finding truth; recommends an external verifier or a stronger generator.</li>
-    <li><strong>Partial:</strong> Notes that the model is making the same mistake repeatedly on concurrency bugs, but does not separate reachable coverage from popularity-based selection.</li>
-    <li><strong>Misconception:</strong> Suggests raising the sample count from 16 to 128 or lowering temperature back to zero so the model is more careful.</li>
+    <li><strong>Strong answer:</strong> Distinguishes coverage from voting: on concurrency bugs the model either has zero coverage (never generates a safe patch) or clusters on one shared misconception, so voting amplifies the popular mistake rather than finding truth; recommends an external verifier or a stronger generator.</li>
+    <li><strong>Partial answer:</strong> Notes that the model is making the same mistake repeatedly on concurrency bugs, but does not separate reachable coverage from popularity-based selection.</li>
+    <li><strong>Common trap:</strong> Suggests raising the sample count from 16 to 128 or lowering temperature back to zero so the model is more careful.</li>
   </ul>
-  <h3>Layer 3 — Precise Terms, Course Anchors &amp; Scope Limits</h3>
-  <div class="table-wrap"><table><thead><tr><th>Term</th><th>Plain Anchor</th><th>Technical Role</th></tr></thead><tbody><tr><td><code>pass@k (coverage)</code></td><td>Whether the right answer appears at least once in k attempts</td><td>Measures the upper-bound reach of a generator across k independent samples, independent of whether a selector can pick it.</td></tr><tr><td><code>Self-consistency (majority voting)</code></td><td>Counting candidate answers and keeping the most popular cluster</td><td>Training-free aggregation rule that selects the modal final answer across high-temperature reasoning traces.</td></tr><tr><td><code>Best-of-N</code></td><td>Picking the top-scored attempt from N tries</td><td>Test-time scaling pattern that pairs repeated sampling with an explicit scoring function or verifier.</td></tr></tbody></table></div>
-  <h4>Course-Repo Anchors</h4>
-  <ul><li><a href="https://github.com/mehtama1234/stanford-cs329a-self-improving-ai-agents-concepts-research/blob/HEAD/analysis/deep/repeated_sampling_coverage.json" target="_blank" rel="noopener"><code>stanford-cs329a-self-improving-ai-agents-concepts-research/analysis/deep/repeated_sampling_coverage.json</code></a> — Documents the Qwen3-0.6B 14-problem GSM8K run (greedy 6/14 = 43%, single random sample avg 39%, majority vote of 8 = 8/14 = 57%, plateauing from 6 to 8 paths) and separates pass@k coverage from voting selection.</li></ul>
-  <p><strong>Scope limits:</strong> Empirical figures (43% greedy, 39% single sample, 57% majority-of-8 plateauing after 6 paths) are specific to the 14-problem GSM8K run on Qwen3-0.6B at temperature 0.9 documented in the anchor file and are not universal scaling constants.</p>
+  <h3>Key Terms, Course Foundations &amp; Limits</h3>
+  <div class="table-wrap"><table><thead><tr><th>Term</th><th>Plain-English Meaning</th><th>Role in This Topic</th></tr></thead><tbody><tr><td><strong>pass@k (coverage)</strong></td><td>Whether the right answer appears at least once in k attempts</td><td>Measures the upper-bound reach of a generator across k independent samples, independent of whether a selector can pick it.</td></tr><tr><td><strong>Self-consistency (majority voting)</strong></td><td>Counting candidate answers and keeping the most popular cluster</td><td>Training-free aggregation rule that selects the modal final answer across high-temperature reasoning traces.</td></tr><tr><td><strong>Best-of-N</strong></td><td>Picking the top-scored attempt from N tries</td><td>Test-time scaling pattern that pairs repeated sampling with an explicit scoring function or verifier.</td></tr></tbody></table></div>
+  <h4>Related Course Guides</h4>
+  <ul><li><a href="https://github.com/mehtama1234/stanford-cs329a-self-improving-ai-agents-concepts-research/blob/HEAD/analysis/deep/repeated_sampling_coverage.json" target="_blank" rel="noopener"><strong>Self-Improving AI Agents</strong></a> — Documents the Qwen3-0.6B 14-problem GSM8K run (greedy 6/14 = 43%, single random sample avg 39%, majority vote of 8 = 8/14 = 57%, plateauing from 6 to 8 paths) and separates pass@k coverage from voting selection.</li></ul>
+  <p><strong>Where this evidence stops:</strong> Empirical figures (43% greedy, 39% single sample, 57% majority-of-8 plateauing after 6 paths) are specific to the 14-problem GSM8K run on Qwen3-0.6B at temperature 0.9 documented in the anchor file and are not universal scaling constants.</p>
 </section>
 
 <section class="panel">
-  <p class="eyebrow">Signal Timeline</p>
-  <h3>Pinned Evidence Signals</h3>
-  <ul><li><code>2026-11-29</code> · <strong>baseline</strong> (course_anchor) — Baseline mechanism pinned from stanford-cs329a-self-improving-ai-agents-concepts-research (sample_support).</li></ul>
-  <p><a href="../watchlist.html">Open full Watchlist &amp; Signal Ledger →</a></p>
+  <p class="eyebrow">Evidence Timeline</p>
+  <h3>Source-Checked Evidence Notes</h3>
+  <ul><li><code>2026-11-29</code> · <strong>Baseline</strong> (Course Anchor) — Baseline mechanism pinned from Self-Improving AI Agents (sample_support).</li></ul>
+  <p><a href="../watchlist.html">Open all Open Risks &amp; Evidence Notes →</a></p>
 </section></main>
-  <footer>Frontier Signal Atlas · Research drafts awaiting human review.</footer>
+  <footer><div>Frontier Signal Atlas · Draft — awaiting human review.</div><div style="margin-top:8px;font-size:12px;opacity:.85"><a href="../workbench.html">Review Desk</a> · <a href="../watchlist.html">Open Risks</a> · <a href="../opportunities.html">Stress Tests</a> · <a href="../prototypes.html">Live Demos</a> · <a href="../vision.html">Vision</a> · <a href="../digest.html">Summary</a> · <a href="../graph.html">Topic Map</a> · <a href="../search.html">Search</a> · <a href="../fleet.html">Course Library</a> · <a href="../opportunities-radar.html">2027–2031 Outlook</a> · <a href="../studio.html">Practice Studio</a> · <a href="../os/index.html">Workspace</a></div></footer>
   <script src="../labs.js"></script>
 </body>
 </html>

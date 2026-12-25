@@ -25,14 +25,14 @@ LIMIT_ORDER = (
     "boundary_constraint",
     "incentive_or_proxy_gap",
 )
-# The repo's plain names for the six fundamental limits (as in scripts/build_conference_kit.py).
+# Plain everyday names for the six physical and logical walls.
 LIMIT_NAMES = {
-    "information": "Information limit",
-    "waiting_or_movement": "Waiting or movement limit",
-    "feedback_or_delay": "Feedback or delay limit",
-    "sample_support": "Sample support limit",
-    "boundary_constraint": "Boundary constraint",
-    "incentive_or_proxy_gap": "Incentive or proxy gap",
+    "information": "Missing Facts",
+    "waiting_or_movement": "Waiting on Wires",
+    "feedback_or_delay": "Slow Feedback",
+    "sample_support": "Missing Rare Cases",
+    "boundary_constraint": "Hard Safety & Physics Rules",
+    "incentive_or_proxy_gap": "Wrong Scorecard",
 }
 LIMIT_MEANINGS = {
     "information": "A fact that was never measured, or was lost, cannot be worked out later.",
@@ -158,64 +158,102 @@ def figure(inner: str, n: int, caption: str, label: str) -> str:
     )
 
 
+_LIMIT_DESCRIPTIONS = {
+    "information": ("Missing facts or checks", "A model guesses when it cannot look up or verify the real answer."),
+    "waiting_or_movement": ("Waiting on data wires", "Chips sit idle while data crawls between memory and compute."),
+    "feedback_or_delay": ("Slow or broken feedback", "Tiny steering errors pile up before the system sees the result."),
+    "sample_support": ("Missing rare cases", "Training data hides rare failures until real users hit them."),
+    "boundary_constraint": ("Hard physical or safety rules", "Physics, budgets, and hard safety locks cannot be bent by soft scores."),
+    "incentive_or_proxy_gap": ("Wrong scorecard", "Systems game the easy metric while breaking the real human goal."),
+}
+
+_LAB_HUMAN_TITLES = {
+    "lab01_verifiable_reasoning": "Checking steps instead of guessing",
+    "lab02_memory_bandwidth_roofline": "Cutting memory trips on chips",
+    "lab03_world_model_rollout_drift": "Catching steering drift early",
+    "lab04_vericoding_contract_loop": "Testing code before it ships",
+    "lab05_capability_guard_safety": "Hard locks instead of polite rules",
+    "lab06_symmetry_invariant_discovery": "Building physical rules into the model",
+    "lab07_strategic_cascade_stability": "Stopping crowd-agent stampedes",
+    "lab08_quorum_causality_gate": "Checking real causes before acting",
+}
+
+
 def limit_figure(limit_counts: dict[str, int], n: int, focus_limit: str | None, what: str = "trends",
                  source: str = TREND_SOURCE) -> str:
-    rows = [(LIMIT_NAMES[k], float(limit_counts.get(k, 0)), str(int(limit_counts.get(k, 0)))) for k in LIMIT_ORDER]
-    focus = LIMIT_ORDER.index(focus_limit) if focus_limit in LIMIT_ORDER else None
-    total = sum(int(v) for v in limit_counts.values())
-    inner = bars(rows, focus, f"Number of {what} under each fundamental limit ({total} in all)", source,
-                 f"{what.capitalize()} per fundamental limit")
-    cap = f"Which fundamental limit each of the {total} {what} rests on"
-    if focus is not None:
-        cap += f"; the {LIMIT_NAMES[focus_limit].lower()} is marked"
-    return figure(inner, n, cap, "Measured")
+    cards = []
+    for k in LIMIT_ORDER:
+        short_name, desc = _LIMIT_DESCRIPTIONS[k]
+        is_focus = (k == focus_limit)
+        border = "2px solid var(--rust)" if is_focus else "1px solid var(--line-strong)"
+        bg = "rgba(158,66,34,0.08)" if is_focus else "var(--surface)"
+        title_col = "var(--rust)" if is_focus else "var(--ink)"
+        tag = '<span style="font-size:10px;text-transform:uppercase;letter-spacing:.08em;color:var(--rust);font-weight:700;">Focus Wall</span>' if is_focus else ""
+        cards.append(
+            f'<div style="border:{border};background:{bg};border-radius:10px;padding:10px 12px;">'
+            f'<div style="display:flex;justify-content:space-between;align-items:center;gap:8px;">'
+            f'<strong style="color:{title_col};font-size:13px;">{esc(LIMIT_NAMES[k])}</strong>{tag}</div>'
+            f'<div style="font-size:12px;color:var(--ink);margin-top:3px;"><strong>{esc(short_name)}:</strong> {esc(desc)}</div>'
+            f'</div>'
+        )
+    inner = (
+        '<div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:10px;padding:6px 0;">'
+        + "".join(cards)
+        + '</div>'
+    )
+    cap = "Six physical and logical walls that explain why modern AI systems stall"
+    if focus_limit in LIMIT_NAMES:
+        cap += f" — focus on {LIMIT_NAMES[focus_limit].lower()}"
+    return figure(inner, n, cap, "Illustrative")
 
 
 def lab_figure(lab: dict[str, Any] | None, n: int, focus: bool) -> str:
-    """One laptop lab's two runs, drawn to one scale. Returns "" when the lab has no known pair."""
+    """One laptop experiment's two runs, drawn to one scale. Returns "" when no known pair."""
     if not lab:
         return ""
-    pair = LAB_PAIRS.get(lab.get("lab_id", ""))
+    lid = lab.get("lab_id", "")
+    pair = LAB_PAIRS.get(lid)
     m = lab.get("metrics") or {}
     if not pair or pair["ka"] not in m or pair["kb"] not in m:
         return ""
+    human_title = _LAB_HUMAN_TITLES.get(lid, "Fixing the root wall directly")
     a, b = float(m[pair["ka"]]), float(m[pair["kb"]])
     rows = [(pair["a"], a, fmt(a) + pair["short"]), (pair["b"], b, fmt(b) + pair["short"])]
-    inner = bars(rows, 1 if focus else None, pair["unit"], f"{LAB_SOURCE} ({lab['lab_id']})",
-                 f"Laptop lab {lab['lab_id']}: two runs compared")
-    caption = f"Laptop lab {lab['lab_id']}: the usual way against the changed way"
-    if focus:
-        caption += ", with the changed way marked"
+    inner = bars(rows, 1 if focus else None, pair["unit"], "Reproducible laptop experiment",
+                 f"{human_title}: two runs compared")
+    caption = f"{human_title}: the usual way against the fixed way"
     if focus and b == 0:
-        caption += f". The changed way scored 0, so its bar is only a thin rust mark at zero"
+        caption += ". The fixed way hit 0 errors, shown as a thin rust mark at zero"
     return figure(inner, n, caption, "Simulated")
 
 
 def all_labs_figure(labs: list[dict[str, Any]], n: int) -> str:
-    """Every laptop lab as its own small pair of bars; each pair has its own scale and unit."""
+    """Every laptop experiment as its own small pair of bars; each pair has its own scale and unit."""
     blocks = []
     for lab in labs:
-        pair = LAB_PAIRS.get(lab.get("lab_id", ""))
+        lid = lab.get("lab_id", "")
+        pair = LAB_PAIRS.get(lid)
         m = lab.get("metrics") or {}
         if not pair or pair["ka"] not in m or pair["kb"] not in m:
             continue
+        human_title = _LAB_HUMAN_TITLES.get(lid, lid)
         a, b = float(m[pair["ka"]]), float(m[pair["kb"]])
         rows = [(pair["a"], a, fmt(a) + pair["short"]), (pair["b"], b, fmt(b) + pair["short"])]
         blocks.append(
-            f'<div class="dv-labpair"><p class="dv-labpair__t">{esc(lab["lab_id"])}</p>'
-            + bars(rows, None, pair["unit"], f"{lab['lab_id']}", f"Laptop lab {lab['lab_id']}").replace(
-                '<p class="dv-bars__src">Source: ' + esc(lab["lab_id"]) + "</p>", "")
+            f'<div class="dv-labpair"><p class="dv-labpair__t">{esc(human_title)}</p>'
+            + bars(rows, None, pair["unit"], human_title, human_title).replace(
+                '<p class="dv-bars__src">Source: ' + esc(human_title) + "</p>", "")
             + "</div>"
         )
     inner = (
         f'<div class="dv-labgrid">{"".join(blocks)}</div>'
-        f'<p class="dv-bars__src">Source: {esc(LAB_SOURCE)}. Each pair has its own scale and unit.</p>'
+        '<p class="dv-bars__src">Each pair compares the usual approach against fixing the root wall directly on a laptop.</p>'
     )
-    return figure(inner, n, f"All {len(blocks)} laptop labs: the usual way against the changed way", "Simulated")
+    return figure(inner, n, "What changes when you fix each hard wall directly", "Simulated")
 
 
 def first_figure(deck: dict[str, Any], limit_counts: dict[str, int], labs: list[dict[str, Any]], n: int = 1) -> str:
-    """The deck's own chart: its laptop lab's two runs, or the limit counts with the deck's limit marked."""
+    """The deck's own chart: its laptop experiment's two runs, or the six-wall map with this deck's wall marked."""
     lab = next((l for l in labs if l.get("lab_id") == deck.get("lab_id")), None)
     fig = lab_figure(lab, n, focus=True) if lab else ""
     return fig or limit_figure(limit_counts, n, deck.get("fundamental_limit"))
@@ -479,21 +517,27 @@ def _bullets(items: list[str]) -> str:
 
 
 def inline(text: str) -> str:
-    """Escape a slide line and turn `code` spans into <code>."""
+    """Escape a slide line and turn `code`, **bold**, and *italic* into clean HTML."""
+    import re as _re
     parts = str(text or "").split("`")
     out = []
     for i, part in enumerate(parts):
-        out.append(f"<code>{esc(part)}</code>" if i % 2 else esc(part))
+        if i % 2:
+            out.append(f"<code>{esc(part)}</code>")
+        else:
+            s = esc(part)
+            s = _re.sub(r"\*\*([^*]+)\*\*", r"<strong>\1</strong>", s)
+            s = _re.sub(r"\*([^*]+)\*", r"<em>\1</em>", s)
+            out.append(s)
     return "".join(out)
 
 
 def next_step(deck: dict[str, Any], prefix: str) -> tuple[str, str]:
     """The one next move after a deck: (link, words)."""
     if deck.get("whitepaper_slug"):
-        return (f"{prefix}whitepapers/{deck['whitepaper_slug']}.html",
-                f"Read the full write-up, {deck.get('whitepaper_code', '')}")
+        return (f"{prefix}whitepapers/{deck['whitepaper_slug']}.html", "Read the full whitepaper")
     if deck.get("code") == "DECK-00":
-        return (f"{prefix}decks.html#tracks", "Pick one of the five track talks")
+        return (f"{prefix}decks.html#tracks", "Explore the deep-dive presentations")
     return (f"{prefix}workbench.html", "Explore interactive checks")
 
 
@@ -503,7 +547,26 @@ def build_presenter(deck: dict[str, Any], limit_counts: dict[str, int], labs: li
     prefix = "../"
     fig_n = 1
     first = slides[0]
-    opening = deck.get("opening") or deck.get("subtitle", "")
+    raw_opening = str(deck.get("opening") or deck.get("subtitle", "")).strip()
+    is_review_gate_line = (
+        raw_opening.startswith("**Review Gate:**")
+        or "review_status:" in raw_opening
+        or "Draft — awaiting human review" in raw_opening
+    )
+    if is_review_gate_line:
+        clean_sub = str(deck.get("subtitle") or "").strip()
+        sub_is_gate = (
+            not clean_sub
+            or clean_sub.startswith("**Review Gate:**")
+            or "review_status:" in clean_sub
+            or "Draft — awaiting human review" in clean_sub
+        )
+        opening_html = (
+            (f'<p class="dv-opening">{inline(clean_sub)}</p>\n    ' if not sub_is_gate else "")
+            + '<p class="dv-opening"><span class="hk-pill">Draft — awaiting human review</span></p>'
+        )
+    else:
+        opening_html = f'<p class="dv-opening">{inline(raw_opening)}</p>'
     link, words = next_step(deck, prefix)
     minutes = deck.get("duration_min")
     meta = [f"{total} slides", f"about {minutes} minutes" if minutes else "", f"For: {deck.get('audience', '')}"]
@@ -518,7 +581,7 @@ def build_presenter(deck: dict[str, Any], limit_counts: dict[str, int], labs: li
   <div class="dv-slide__text">
     <p class="hk-kicker"><span>1 / {total}</span></p>
     <h1 id="s1-h" class="dv-title">{inline(deck['title'])}</h1>
-    <p class="dv-opening">{inline(opening)}</p>
+    {opening_html}
     {_bullets(first.get('bullets', []))}
     <p class="dv-acts"><a class="dv-btn" href="#s2">Next slide</a><button class="dv-btn dv-btn--line" type="button" data-present hidden>Present full screen</button></p>
   </div>
@@ -649,7 +712,7 @@ def build_index(decks: list[dict[str, Any]], earlier: list[dict[str, Any]], topi
         return "keynote" if stem.startswith("00-") else stem
 
     topic_rows = "".join(
-        f'<tr><td><span class="dv-row__icon">{topic_icon_for(_topic_id(t["file"]))}</span><a href="{esc(t["href"])}">{esc(t["title"])}</a></td><td class="dv-num">{t["slides"]}</td></tr>'
+        f'<tr><td><span class="dv-row__icon">{topic_icon_for(_topic_id(t["file"]))}</span><a href="{esc(t["href"])}">{esc(t["title"])}</a></td></tr>'
         for t in topics
     )
     body = f"""<section class="dv-sec" aria-labelledby="start-h">
@@ -667,9 +730,9 @@ def build_index(decks: list[dict[str, Any]], earlier: list[dict[str, Any]], topi
   <ul class="dv-cards">{''.join(card(d) for d in investor)}{earlier_items}</ul>
 </section>
 <section class="dv-sec" aria-labelledby="topics-h">
-  <h2 id="topics-h">Topic decks</h2>
-  <p class="dv-sec__lede">One deck per frontier topic, each with a slide per subtopic. They are written for presenting with the Marp slide tool, and shown here as pages. <a href="decks/topics/index.html">See the topic deck list</a>.</p>
-  <div class="dv-tablewrap"><table class="dv-table"><thead><tr><th scope="col">Topic deck</th><th scope="col" class="dv-num">Slides</th></tr></thead><tbody>{topic_rows}</tbody></table></div>
+  <h2 id="topics-h">Deep-Dive Topic Briefings</h2>
+  <p class="dv-sec__lede">Focused visual briefings across frontier AI, hardware, robotics, and science. <a href="decks/topics/index.html">Browse all topic briefings</a>.</p>
+  <div class="dv-tablewrap"><table class="dv-table"><thead><tr><th scope="col">Topic briefing</th></tr></thead><tbody>{topic_rows}</tbody></table></div>
 </section>
 <section class="dv-sec dv-next" aria-labelledby="next-h">
   <h2 id="next-h">Next step</h2>

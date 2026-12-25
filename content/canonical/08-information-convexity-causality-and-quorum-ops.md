@@ -28,7 +28,7 @@ A tiny test slice swings wildly from pure chance, so reacting to raw small-slice
 
 - **Why It Is a Problem:** Live engineering teams often mistake two numbers moving together for true cause and effect, tune fragile alerts on tiny noisy slices, or corrupt shared records when network links drop between servers.
 - **Why It Is Hard:** Past logs mix true causes with hidden third factors, and separated servers cannot tell a slow partner from a dead partner during a network drop. Extra computing cannot recover causal proof or server agreement that never traveled over the wire.
-- **What Works Today:** Running controlled change tests separates real causes from coincidence, well-shaped optimization setups yield one dependable best setting, and majority-vote server logs keep shared records consistent even when machines fail.
+- **What Works Today:** Running controlled change tests separates real causes from coincidence, well-shaped tuning setups yield one dependable best setting, and majority-vote server logs keep shared records consistent even when machines fail.
 
 ## Why Extra Compute Cannot Invent Missing Causal Proof or Network Agreement
 <!-- section:whys -->
@@ -47,9 +47,9 @@ A tiny test slice swings wildly from pure chance, so reacting to raw small-slice
 
 ## Heavy Group Averaging Can Hide Sharp Local Outages When Subgroups Truly Differ
 <!-- section:boundary -->
-*The exact operational test that would disprove group-blended alarms and majority-vote action logs.*
+*The exact day-to-day test that would disprove group-blended alarms and majority-vote action logs.*
 
-- **What Changed:** Production reliability stacks combine group-blended slice checks, controlled cause-and-effect tests, provable single-best optimization checks, and majority-vote action logs.
+- **What Changed:** Production reliability stacks combine group-blended slice checks, controlled cause-and-effect tests, provable single-best tuning checks, and majority-vote action logs.
 - **Direct Cause:** Blending small-slice counts toward the group average shrinks random noise without hiding real drops, while majority-vote action receipts ensure retries never execute an external payment or write twice.
 - **Why That Matters:** It respects hard information limits by extracting real signal from sparse slices while preserving exact action identity across dropped network links.
 - **Physical Reality:** Blending a 6-run slice with related groups stops random 2-out-of-6 dips from paging engineers, and recording one unique receipt across 3 of 5 servers stops retries from double-charging customers.
@@ -61,7 +61,7 @@ A tiny test slice swings wildly from pure chance, so reacting to raw small-slice
 *Automated rollouts verify real causal improvement before shifting live traffic across regions.*
 
 - **What Changes First (2027–2028):** Production engineering teams adopt group-blended slice checks to stop false rollback alarms and require one-time majority-vote receipts on every external agent action.
-- **Next Bottleneck (2028–2030):** Keeping causal release measurements honest while hundreds of automated agents change code, instructions, and customer records simultaneously becomes the central reliability challenge.
+- **Next Slowest step (2028–2030):** Keeping causal release measurements honest while hundreds of automated agents change code, instructions, and customer records simultaneously becomes the central reliability challenge.
 - **What Stays Hard Through 2031:** Tiny sample slices will always carry random noise, and real networks will always drop or delay messages, making statistical blending and one-time logs permanent necessities.
 - **Everyday 2031 Picture:** Automated production systems run on clean causal release checks and tamper-evident majority-vote logs that survive network splits without double charges or false alarms.
 
@@ -69,9 +69,9 @@ A tiny test slice swings wildly from pure chance, so reacting to raw small-slice
 <!-- section:commercial -->
 *Engineering and operations leaders fund causal release checks and zero-drift state planes.*
 
-- **Who Buys:** Site reliability engineering teams, payment and order-processing platforms, enterprise software release teams, and multi-region infrastructure operators.
-- **Winning Product Categories:** Statistically sound release-check platforms, safe-to-repeat action ledgers for automated agents, and causal incident tools that separate real bugs from random noise.
-- **Lasting Advantage vs. Commodity:** Basic threshold-alert dashboards commoditize rapidly; reliability planes that eliminate both false rollbacks and duplicate external charges earn mission-critical budgets.
+- **Who Buys:** Site reliability engineering teams, payment and order-processing platforms, company software release teams, and multi-region core servers and tools operators.
+- **Winning Product Categories:** Statistically sound release-check platforms, safe-to-repeat action signed record books for automated agents, and causal incident tools that separate real bugs from random noise.
+- **Lasting Advantage vs. Commodity:** Basic threshold-alert dashboards turn into cheap everyday tools rapidly; reliability planes that eliminate both false rollbacks and duplicate external charges earn mission-critical budgets.
 - **How Buyers Measure Value:** Buyers pay for fewer 3 a.m. false pages, zero duplicate customer charges or repeated external messages, and faster safe release cycles.
 
 *Draft under human review.*

@@ -334,7 +334,7 @@ export function DoesNotShowSlide({
 const CHECKLIST_ITEMS = [
   "Plain-language Layer 1 answer has zero unanchored jargon.",
   "Analogy boundary (what_analogy_does_not_preserve) is explicitly stated.",
-  "Source SHA-256 and claims_allowed posture verified before external sharing.",
+  "Verified source fingerprint and human sign-off status checked before external sharing.",
 ] as const;
 
 export function ExportChecklist({
@@ -406,7 +406,7 @@ export function ExportChecklist({
 
 const SIX_LIMITS = [
   { id: "information", label: "Information", summary: "Missing, noisy, or aliased measurements cap identifiability." },
-  { id: "waiting_or_movement", label: "Waiting or Movement", summary: "Memory bandwidth, network hops, and queueing dominate runtime." },
+  { id: "waiting_or_movement", label: "Waiting or Movement", summary: "Memory wire speed, network hops, and queueing dominate runtime." },
   { id: "feedback_or_delay", label: "Feedback or Delay", summary: "Stale state and control lag destabilize closed-loop updates." },
   { id: "sample_support", label: "Sample Support", summary: "Sparse tail coverage causes silent out-of-distribution failure." },
   { id: "boundary_constraint", label: "Boundary Constraint", summary: "Conservation laws, geometry, and hard safety invariants restrict feasible moves." },
@@ -453,7 +453,7 @@ export function CnBeforeAfterBoard() {
         <div style={{ padding: "12px", borderRadius: "8px", border: "1px solid var(--teal, #78e4c1)" }}>
           <div style={{ fontWeight: 700, fontSize: "12px", color: "var(--teal, #78e4c1)", marginBottom: "6px" }}>AFTER (5-Rung Why-Ladder + MML)</div>
           <p style={{ margin: 0, fontSize: "13px", lineHeight: 1.5 }}>
-            SHA-256 pinned source, everyday-words-first Layer 1 answer, explicit analogy boundary, fundamental physical limit, and falsifiable disproof test.
+            Verified source fingerprint, everyday-words-first Layer 1 answer, explicit analogy boundary, fundamental physical limit, and falsifiable disproof test.
           </p>
         </div>
       </div>

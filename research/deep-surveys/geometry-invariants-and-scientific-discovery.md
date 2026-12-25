@@ -47,7 +47,7 @@
 
 #### Sparse Symbolic & Equation Discovery from Noisy Measurements (`analysis/trends/sparse-equation-discovery-sindy.json`)
 - **Maturity:** `deploying` | **Limit:** `information` | **Pinned Source:** `eigensteve-concepts-research/analysis/deep/sindy.json` (`sha256:ab9814673dc6`)
-- **Academia:** Data-driven dynamical systems research pairs fixed candidate function libraries with sparsity-promoting regression (`SINDy`), control extensions (`SINDYc`), and weak-form integral formulations to recover compact governing equations from measured trajectories without black-box neural weights.
+- **Academia:** Data-driven dynamical systems research pairs fixed candidate function libraries with sparsity-promoting regression (sparse equation search), control extensions (`SINDYc`), and weak-form integral formulations to recover compact governing equations from measured trajectories without black-box neural weights.
 - **Industrial Lab:** Scientific ML and control labs benchmark sparse symbolic discovery alongside physics-informed neural networks (PINNs), testing whether integral weak forms and ensembled thresholding can survive sensor noise, slow sampling, and unobserved actuation.
 - **Industry:** Engineering teams in fluid dynamics, chemical reactors, structural vibration, and model-based control deploy compact discovered equations where human-readable dynamics are required for safety inspection, parameter studies, and trajectory optimization.
 - **Gap Diagnosis:** Clean simulated runs such as the Lorenz system recover exact equations, yet real industrial telemetry suffers from noisy numerical differentiation, missing library terms, and unmeasured external controls that easily inject false terms into the sparse fit.
@@ -58,14 +58,14 @@
 - **Academia:** Differential geometry and general relativity measure intrinsic curvature directly through geodesic deviation (`D^2 X / dt^2 = -K X`), showing that tidal relative acceleration between neighboring free-fall paths is coordinate-free and observable without leaving the space.
 - **Industrial Lab:** Scientific ML and geometric deep learning researchers increasingly encode coordinate-free invariants and relative-separation observables into learned physical simulators so models do not confuse arbitrary coordinate grids with real physical fields.
 - **Industry:** Precision sensing systems—from gravitational-wave interferometers measuring tiny changes in mirror separation to satellite gradiometry and autonomous navigation—rely on differential measurements across separated baselines because a single local point looks flat.
-- **Gap Diagnosis:** Physics formalizes coordinate-free curvature cleanly via Riemann tidal components, while many scientific ML pipelines still train on raw coordinate charts that conflate uniform frame acceleration with intrinsic curvature.
+- **Gap Diagnosis:** Physics formalizes coordinate-free curvature cleanly via Riemann tidal components, while many scientific ML workflows still train on raw coordinate charts that conflate uniform frame acceleration with intrinsic curvature.
 - **Disproof Test:** If two neighboring straightest paths on a curved sphere keep a constant separation regardless of latitude—or if a uniform field produces nonzero relative convergence between side-by-side falling objects—then the geodesic-deviation measure of curvature is falsified.
 
 #### Topological Bookkeeping & Formal Invariant Verification (`analysis/trends/automated-conjecture-verification.json`)
 - **Maturity:** `inflecting` | **Limit:** `boundary_constraint` | **Pinned Source:** `topology-geometry-course-concepts-research/analysis/deep/poincare-hopf.json` (`sha256:e7cdb820926e`)
 - **Academia:** Algebraic and differential topology use integer conservation laws such as the Poincare-Hopf theorem to lock global sums of local defect indices to a surface's Euler characteristic (2 for a sphere, 0 for a torus), giving exact impossibility proofs invariant under smooth deformation.
 - **Industrial Lab:** Formal verification and AI-for-math groups pair symbolic provers with invariant bookkeeping checks so automated conjecture generators must satisfy global integer constraints before spending search compute on impossible constructions.
-- **Industry:** Mesh generation, graphics shading, fluid simulation, and liquid-crystal modeling pipelines use topological defect counting as an automated sanity audit to catch non-physical singularities or broken boundary conditions without inspecting every cell.
+- **Industry:** Mesh generation, graphics shading, fluid simulation, and liquid-crystal modeling workflows use topological defect counting as an automated sanity audit to catch non-physical singularities or broken boundary conditions without inspecting every cell.
 - **Gap Diagnosis:** Global topological invariants provide ironclad impossibility and total-count checks, yet they never locate where a defect sits or validate messy real-world measurements that violate idealized smooth-field assumptions.
 - **Disproof Test:** If a smooth tangent arrow field on a closed sphere has zero stagnation points everywhere—or if the signed winding counts around all isolated zeros sum to any integer other than 2—then the Poincare-Hopf invariant bookkeeping law is refuted.
 
@@ -76,7 +76,7 @@
 - **Maturity:** `inflecting` | **Limit:** `sample_support` | **Pinned Source:** `frontier-signal-atlas/data/frontier-sources-2026.md` (`sha256:f16ae7a8c4d8`)
 - **Academia:** Structural-biology models progressed from single-chain folding (AlphaFold 2) to all-atom biomolecular complexes (AlphaFold 3, RoseTTAFold All-Atom, open-source Boltz-1/2), modeling proteins, DNA/RNA, and small-molecule ligands together.
 - **Industrial Lab:** Labs combine diffusion structure generators (RFdiffusion, AlphaFold 3) with inverse-folding models to propose thousands of de novo binders in silico, while open weights (Boltz-1/2) democratize academic and biotech iteration.
-- **Industry:** Pharma and biotech pipelines discover that high in-silico structure confidence does not guarantee real wet-lab binding affinity, solubility, immunogenicity, or clinical safety—keeping physical assays and clinical trials as the true gate.
+- **Industry:** Pharma and biotech workflows discover that high in-silico structure confidence does not guarantee real wet-lab binding affinity, solubility, immunogenicity, or clinical safety—keeping physical assays and clinical trials as the true gate.
 - **Gap Diagnosis:** Predicting a static 3D crystal-like pose became cheap, yet real drug discovery lives in dynamic water-filled cells where off-target toxicity, expression yield, and sparse experimental binding data limit transfer.
 - **Disproof Test:** If in-silico structure confidence scores predicted real wet-lab binding affinity, expression, and human toxicity with >95% precision without physical assays, wet-lab screening bottlenecks would disappear.
 
@@ -115,8 +115,8 @@
 ### Coordinate-Free & Topological-Invariant Filters for Sparse Scientific Model Discovery (`analysis/bets/invariant-guided-equation-discovery.json`)
 - **Colliding Limits:** `information` × `boundary_constraint` | **Benchmark Verdict:** `PROCEED`
 - **Hypothesis:** Pruning candidate sparse-regression equations that violate coordinate-free invariance or global topological index conservation eliminates physically impossible spurious terms under high measurement noise.
-- **Measured Simulation Summary (`data/bet-results.json`):** At 12% measurement noise, post-regression topological-index + frame-invariance filtering raised exact equation support recovery from 54% (weak-form `SINDy`) to 85% (+31 pts).
-- **Kill-Criteria Check:** Pass: +31 pt exact-support recovery gain over weak-form `SINDy` at >10% noise.
+- **Measured Simulation Summary (`data/bet-results.json`):** At 12% measurement noise, post-regression topological-index + frame-invariance filtering raised exact equation support recovery from 54% (weak-form sparse equation search) to 85% (+31 pts).
+- **Kill-Criteria Check:** Pass: +31 pt exact-support recovery gain over weak-form sparse equation search at >10% noise.
 
 ### Rotation- and Shift-Preserving Koopman Lifting for Sample-Lean Nonlinear Control (`analysis/bets/symmetry-aware-linear-control-lifts.json`)
 - **Colliding Limits:** `sample_support` × `boundary_constraint` | **Benchmark Verdict:** `PROCEED`

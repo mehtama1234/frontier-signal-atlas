@@ -41,11 +41,11 @@ export function CoverageMatrixSheet({ data }: CoverageMatrixSheetProps) {
       <div className="guide-sheet-head">
         <div>
           <div className="eyebrow" style={{ color: "var(--teal)" }}>
-            Sheet 01 · Breadth × Depth Coverage Matrix (Click any topic to drill down)
+            Breadth × Depth Coverage Matrix · Click any topic to drill down
           </div>
-          <h2 style={{ margin: "4px 0 6px" }}>20 Frontier Topics × 5 RooflineOS Hardware Families</h2>
+          <h2 style={{ margin: "4px 0 6px" }}>Frontier Problems Mapped to RooflineOS Hardware Families</h2>
           <p className="muted" style={{ margin: 0, fontSize: "13px" }}>
-            Every row maps topic breadth (subtopics + SHA-256 pinning) to execution depth (Interactive labs + RooflineOS hardware family + clickable subtopic drilldown).
+            Every row maps topic breadth (subtopics + verified source fingerprint) to execution depth (Interactive labs + RooflineOS hardware family + clickable subtopic drilldown).
           </p>
         </div>
         <div style={{ display: "flex", flexWrap: "wrap", gap: "6px" }} role="group" aria-label="Filter by hardware family">
@@ -55,7 +55,7 @@ export function CoverageMatrixSheet({ data }: CoverageMatrixSheetProps) {
             data-testid="guide-family-all"
             onClick={() => setFamilyFilter("all")}
           >
-            All Families (20)
+            All Hardware Families
           </button>
           {(Object.keys(FAMILY_LABELS) as Exclude<HardwareFamily, "all">[]).map((fam) => (
             <button
@@ -79,7 +79,7 @@ export function CoverageMatrixSheet({ data }: CoverageMatrixSheetProps) {
               <th>Subtopics</th>
               <th>Interactive Labs (Depth)</th>
               <th>RooflineOS Family</th>
-              <th>SHA-256 Pinned</th>
+              <th>Verified Source Fingerprint</th>
               <th>Human Review</th>
             </tr>
           </thead>
@@ -142,12 +142,12 @@ export function CoverageMatrixSheet({ data }: CoverageMatrixSheetProps) {
           <div style={{ display: "flex", flexWrap: "wrap", justifyContent: "space-between", alignItems: "center", gap: "8px", marginBottom: "10px" }}>
             <div>
               <div className="eyebrow" style={{ color: "var(--teal)" }}>
-                Topic Depth Drilldown · {expandedTopic.subtopic_count} Subtopics · {expandedTopic.labsCount} Zero-GPU Labs
+                Topic Depth Drilldown · Mechanisms &amp; Interactive Verification
               </div>
               <strong style={{ fontSize: "15px" }}>{expandedTopic.title}</strong>
             </div>
             <Link href="/landscape" className="journey-switch">
-              Open Full 3-Lens Landscape →
+              Open Full Three-View Landscape →
             </Link>
           </div>
           <div style={{ display: "grid", gridTemplateColumns: "repeat(auto-fit, minmax(240px, 1fr))", gap: "8px" }}>

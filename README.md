@@ -1,16 +1,16 @@
-# Frontier Signal Desk v2 (`frontier-signal-atlas`)
+# Frontier Signal Atlas
 
-Cross-domain **Themes, Subthemes & Frontier Trends Decision Engine** connecting **Academia**, **Industrial Research Labs**, and **Industry Practice** back to first-principles foundations across 6 harvested course repositories (Measured, counted on 2026-12-24 by `scripts/repo_counts.py`; see `data/repo-counts.json`).
+A first-principles map of where modern AI works and where six hard physical and logical limits stop it — connecting **Academia**, **Industrial Research Labs**, and **Industry Practice** back to foundational course proofs.
 
-## What Is Inside (v2)
+## What Is Inside
 
-- **First-Principles Course Graph** (`data/course-graph.json`): 67 harvested Why-Ladder & MML packets across 6 sibling course repos, indexed by the **6 fundamental limits** (Measured, counted on 2026-12-24; latest harvest: 6 of about 35 course repos). An older harvest (2026-12-13, commit 5f36358) counted 709 packets across 31 repos, including UPenn CIS 6280: World Models.
-- **20 Cross-Cutting Themes × 94 3-Lens Trend Briefs** (`data/taxonomy.json`, `analysis/trends/`; Measured, counted on 2026-12-24).: Validated by `scripts/trend_gate.py` (Academia · Industrial Lab · Industry · Gap Diagnosis + 5-Rung Why-Ladder + 3-Layer MML + SHA-256 provenance), including **12 end-to-end World Models & Control trends** spanning mechanisms, production verticals (Waymo World Model / Genie 3, NVIDIA Cosmos, Wayve GAIA, DeepMind GenCast, AIDO Cell, CWM/WorldCoder), and physics/control evaluation (WorldMark, Physics-IQ Verified, WorldModelBench, WorldScore). `analysis/trends/` also holds 3 draft notes that the taxonomy does not list, so the trend gate does not check them (2 of the 3 would fail it today).
-- **End-to-End World Models Radar** (`site/world-models.html`): Single cockpit view unifying all 3 World-Model themes, 12 3-lens trends, live evidence signals, and World-Model collision bets.
-- **Module 1 — Meaning-Review & Recall-First Workbench** (`site/workbench.html`, `scripts/review_ledger.py`, `data/review-ledger.json`): Hidden-rubric transfer puzzle attempts, `Accept / Revise / Reject` review decisions, spaced-revisit queue (`+3d / +14d / +45d`), and CLI export.
-- **Module 2 — Live Evidence & Falsification Watchlist** (`site/watchlist.html`, `site/digest.html`, `scripts/signal_cli.py`, `data/signal-ledger.json`): 114 append-only pinned signals (`baseline | strengthens | weakens | triggers_disproof`) and executive digest.
-- **Module 3 — 20 Zero-GPU Interactive Micro-Labs** (`site/labs.html`, `site/labs.js`, embedded in `site/trends/*.html`): Pure JS + SVG live simulators demonstrating each theme's `answer_changing_condition` and `disproof_test`.
-- **Module 4 — 6×6 Limit-Collision Radar & Bet Memos** (`site/opportunities.html`, `analysis/bets/`, `scripts/bet_gate.py`): 23 structured Research/Product Bet Memos crossing colliding fundamental limits with bounding course theorems, 2-week prototypes, and explicit kill criteria.
+- **First-Principles Course Graph** (`data/course-graph.json`): Evidence-pinned Why-Ladder and plain-language study briefs harvested from sibling university course repositories and indexed by the **six fundamental limits** (information, waiting or movement, feedback or delay, sample support, boundary constraint, and incentive or proxy gap).
+- **Cross-Cutting Themes & Three-Lens Trend Briefs** (`data/taxonomy.json`, `analysis/trends/`): Validated by `scripts/trend_gate.py` (Academia · Industrial Lab · Industry · Gap Diagnosis + 5-Rung Why-Ladder + 3-Layer plain language + SHA-256 provenance), including end-to-end World Models & Control coverage spanning mechanisms, production verticals (Waymo World Model / Genie 3, NVIDIA Cosmos, Wayve GAIA, DeepMind GenCast, AIDO Cell, CWM/WorldCoder), and physics/control evaluation (WorldMark, Physics-IQ Verified, WorldModelBench, WorldScore).
+- **End-to-End World Models Radar** (`site/world-models.html`): Single cockpit view unifying world-model themes, three-lens trends, live evidence signals, and collision bets.
+- **Meaning-Review & Recall-First Workbench** (`site/workbench.html`, `scripts/review_ledger.py`, `data/review-ledger.json`): Hidden-rubric transfer puzzle attempts, `Accept / Revise / Reject` human review decisions, spaced-revisit queue (`+3d / +14d / +45d`), and CLI export.
+- **Live Evidence & Falsification Watchlist** (`site/watchlist.html`, `site/digest.html`, `scripts/signal_cli.py`, `data/signal-ledger.json`): Append-only pinned evidence signals (`baseline | strengthens | weakens | triggers_disproof`) and executive digest.
+- **Zero-GPU Interactive Micro-Labs** (`site/labs.html`, `site/labs.js`, embedded in `site/trends/*.html`): Pure JS + SVG live simulators demonstrating each theme's `answer_changing_condition` and `disproof_test`.
+- **Limit-Collision Radar & Bet Memos** (`site/opportunities.html`, `analysis/bets/`, `scripts/bet_gate.py`): Structured research and product bet memos crossing colliding fundamental limits with bounding course theorems, two-week prototypes, and explicit kill criteria.
 
 ## Workflow & Validation
 

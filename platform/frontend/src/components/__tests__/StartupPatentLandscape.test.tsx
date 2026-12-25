@@ -106,7 +106,7 @@ describe("StartupPatentLandscape", () => {
     // Clean human header and quiet bottom provenance footer
     expect(screen.getByText("Industry & Startup Outlook")).toBeTruthy();
     expect(screen.getByText("Where AI Breaks — And Where Real Companies Win")).toBeTruthy();
-    expect(screen.getByTestId("provenance-footer").textContent).toContain("claims_allowed: false");
+    expect(screen.getByTestId("provenance-footer").textContent).toContain("awaiting human sign-off");
     expect(
       screen.getByRole("link", { name: /Master Conference Deck \(HTML\)/i }).getAttribute("href")
     ).toBe("/stage/decks/05-frontier-startup-whitespace-and-patent-deck.html");

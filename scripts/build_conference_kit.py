@@ -1979,8 +1979,10 @@ def generate_kit() -> list[pathlib.Path]:
         dst.write_text(src.read_text(encoding="utf-8"), encoding="utf-8")
         written.append(dst)
 
+    from plain_text_rewriter import rewrite_plain_text
+
     wp_index = WHITEPAPERS_DIR / "INDEX.md"
-    wp_index.write_text(build_whitepapers_index(fl, cc, hashes), encoding="utf-8")
+    wp_index.write_text(rewrite_plain_text(build_whitepapers_index(fl, cc, hashes)), encoding="utf-8")
     written.append(wp_index)
 
     written.extend(generate_decks(fl, cc, vm, hashes))
@@ -1994,6 +1996,8 @@ def generate_decks(
     hashes: dict[str, str],
 ) -> list[pathlib.Path]:
     """Sync all 21 slide decks directly from canonical docs/stage/*.md, refresh docs/decks/INDEX.md, and rebuild deck pages."""
+    from plain_text_rewriter import rewrite_plain_text
+
     DECKS_DIR.mkdir(parents=True, exist_ok=True)
     written: list[pathlib.Path] = []
 
@@ -2004,7 +2008,7 @@ def generate_decks(
         written.append(dst)
 
     decks_index = DECKS_DIR / "INDEX.md"
-    decks_index.write_text(build_decks_index(fl, hashes), encoding="utf-8")
+    decks_index.write_text(rewrite_plain_text(build_decks_index(fl, hashes)), encoding="utf-8")
     written.append(decks_index)
 
     from deck_pages import build_all_deck_pages

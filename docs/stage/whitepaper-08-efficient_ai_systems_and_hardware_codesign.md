@@ -19,11 +19,11 @@ Hardware co-design attacks these physical limits directly. Engineers shrink numb
 
 **Why It Is a Problem:** An AI program stores billions of numbers. Normally, each number uses 16 binary digits (0s and 1s), which can hold 65,536 different values. Shrinking each number to 4 binary digits leaves only 16 allowed values (0 through 15), cutting wire data by 4x. Suppose 100 numbers include 99 small values between 0.01 and 0.50 plus 1 spike of 50.0. Stretching 16 values from 0 to 50 makes each step 3.1 wide, rounding all 99 small numbers straight to 0.
 
-**What Physically Changes & Why It Works:** Inside the program, each input number `x` is multiplied by a stored number `w`: `x * w`. Dividing `x` by 10 and multiplying `w` by 10 gives the exact same answer: `(x / 10) * (w * 10) = x * w`. That rule (`SmoothQuant`) shrinks the 50.0 input down to 5.0 before rounding, keeping the 16 allowed values tight so the 99 small numbers survive. `AWQ` protects the 1% most active stored numbers. Also, `SVDQuant` places extreme spikes in a tiny 16-digit side table.
+**What Physically Changes & Why It Works:** Inside the program, each input number `x` is multiplied by a stored number `w`: `x * w`. Dividing `x` by 10 and multiplying `w` by 10 gives the exact same answer: `(x / 10) * (w * 10) = x * w`. That rule (`Scale-balancing rounding`) shrinks the 50.0 input down to 5.0 before rounding, keeping the 16 allowed values tight so the 99 small numbers survive. `AWQ` protects the 1% most active stored numbers. Also, `SVDQuant` places extreme spikes in a tiny 16-digit side table.
 
 **Hard Limit (`information`):** Four binary digits hold only 16 distinct values. Once uniform rounding turns 99 small numbers into 0, later layers cannot recover them. If a layer has no large spikes, plain uniform rounding works without scale shifts.
 
-**What Proves It Wrong:** Test plain uniform 4-digit rounding against `SmoothQuant` and `AWQ` on a 7B+ language model with strong input spikes. If uniform 4-digit rounding matches their answer quality, spike-driven step widening was not the cause of error.
+**What Proves It Wrong:** Test plain uniform 4-digit rounding against `Scale-balancing rounding` and `AWQ` on a 7B+ language model with strong input spikes. If uniform 4-digit rounding matches their answer quality, spike-driven step widening was not the cause of error.
 
 - **Anchor Repo:** `mit-65940-efficient-ai-concepts-research` (`analysis/why-ladder/llm-outlier-quantization-awq-smoothquant.json`)
 - **Pinned SHA-256:** `54ab899867daa4673a4a55d603876b3a1aaf0f71c9b4fc7123e04f42f8c02813`
@@ -58,7 +58,7 @@ Hardware co-design attacks these physical limits directly. Engineers shrink numb
 
 **Why It Is a Problem:** Two programs doing the exact same arithmetic can finish at very different speeds on the same chip. Suppose 4 math steps take 1 nanosecond each. Meanwhile, writing temporary tables to main memory and reading them back takes 50 nanoseconds per step. Unfused code burns `4 * 50 = 200` nanoseconds on wires for 4 nanoseconds of math, plus repeated CPU launch pauses.
 
-**What Physically Changes & Why It Works:** Fused programs such as `FlashAttention` and `Triton` keep working blocks inside fast local chip memory. That cuts 4 main-wire trips down to 1 (200 ns down to 50 ns). Static `CUDA Graphs` record 100 small chip steps once and replay them directly without 100 separate CPU start pauses.
+**What Physically Changes & Why It Works:** Fused programs such as `Tiled fast-memory attention` and `Triton` keep working blocks inside fast local chip memory. That cuts 4 main-wire trips down to 1 (200 ns down to 50 ns). Static `CUDA Graphs` record 100 small chip steps once and replay them directly without 100 separate CPU start pauses.
 
 **Hard Limit (`waiting_or_movement`):** Main memory wire speed grows far slower than chip arithmetic speed, leaving math units idle whenever temporary tables spill off-chip. When single math steps are already huge and fit locally, extra fusing adds little speed.
 
@@ -73,9 +73,9 @@ Hardware co-design attacks these physical limits directly. Engineers shrink numb
 
 **What Physically Changes & Why It Works:** Structured 2:4 pruning forces exactly 2 zeros inside every block of 4 adjacent numbers, or deletes whole rows and channels. Sparse chip instructions pack the 2 nonzero numbers with tiny 2-bit position tags and stream clean rows at up to 2x math speed.
 
-**Hard Limit (`waiting_or_movement`):** Standard GPUs require regular memory alignment for full wire throughput. Random unstructured zeros pay off only with custom sparse hardware or extreme pruning above 90%.
+**Hard Limit (`waiting_or_movement`):** Standard GPUs require regular memory staying true to human goals for full wire speed. Random unstructured zeros pay off only with custom sparse hardware or extreme pruning above 90%.
 
-**What Proves It Wrong:** Time a 50% randomly zeroed table against a 2:4 structured table of equal size on a standard GPU without custom sparse hardware. If random pruning runs faster, irregular indexing is not the bottleneck.
+**What Proves It Wrong:** Time a 50% randomly zeroed table against a 2:4 structured table of equal size on a standard GPU without custom sparse hardware. If random pruning runs faster, irregular indexing is not the slowest step.
 
 - **Anchor Repo:** `mit-65940-efficient-ai-concepts-research` (`analysis/why-ladder/structured-nm-pruning-sparse-hardware.json`)
 - **Pinned SHA-256:** `49d45d0a82fbba59ccc95a753ab84b67dfb50394a26232d471d4859cc143dd73`
@@ -147,7 +147,7 @@ Hardware co-design attacks these physical limits directly. Engineers shrink numb
 
 ---
 
-## 3. Next 3–5 Years: Native Four-Digit Block Silicon Shifts the Bottleneck to Cross-Rack Cables and Power
+## 3. Next 3–5 Years: Native Four-Digit Block Silicon Shifts the Slowest step to Cross-Rack Cables and Power
 
 **Concrete Engineering Milestones:** Over the next 3 to 5 years, AI hardware and software will co-design around native 4-digit block-scaled arithmetic (16-number blocks) for both training and live serving. Split prompt-reading and reply-writing chip pools will become standard for interactive apps, paired with automated compilers that fuse local chip steps without hand tuning. On edge microcontrollers, patch-sliced memory planners will run vision and audio models reliably inside fixed 256 KB budgets.
 
@@ -169,13 +169,13 @@ Hardware co-design attacks these physical limits directly. Engineers shrink numb
 
 **Concrete Product Wedges:**
 1. **Smoothness-First Serving Router:** Software that splits prompt-reading and reply-writing pools dynamically and turns 4-word drafting off automatically above 32 concurrent users.
-2. **Automated 4-Digit Rounding Auditor:** A drop-in pipeline that applies spike-safe 4-digit rounding and verifies answer quality before deployment.
+2. **Automated 4-Digit Rounding Auditor:** A drop-in workflow that applies spike-safe 4-digit rounding and verifies answer quality before deployment.
 3. **256 KB Edge Patch Compiler:** An ahead-of-time code generator for factory and camera makers that guarantees zero memory-overflow crashes on fixed-memory microcontrollers.
 
 ---
 
 ## 5. Scope Boundary: Draft Hardware Ratios Hold Only Inside Strict Load, Memory, and Detail Regimes
 
-1. **No Human-Approved Claims Yet (`claims_allowed: false`):** All 10 subtopics remain in `draft_awaiting_meaning_review` status until an independent human reviewer completes review.
+1. **No Human-Approved Claims Yet (`claims_allowed: false`):** All sections remain in draft awaiting human review status until an independent human reviewer completes review.
 2. **No Live Cluster Benchmarks:** Speedup mechanics come from pinned first-principles analysis and hardware limits, not live multi-node GPU runs.
-3. **Pinned Course Anchors:** All 10 subtopics above are anchored to `mit-65940-efficient-ai-concepts-research` and `d2l-dive-into-deep-learning-concepts-research`.
+3. **Pinned Course Anchors:** All sections above are anchored to `mit-65940-efficient-ai-concepts-research` and `d2l-dive-into-deep-learning-concepts-research`.

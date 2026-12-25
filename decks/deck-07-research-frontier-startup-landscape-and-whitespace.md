@@ -8,7 +8,7 @@
 ## 1. Lasting Value Moves From Cheap Text Generation to Physical and Verification Limits
 *Research, Patents & Startups (2026–2031)*
 
-**Global patents tripled and capital outside top labs jumped to $97B as focus shifted to real bottlenecks.**
+**Global patents tripled and capital outside top labs jumped to $97B as focus shifted to real choke points.**
 
 - Global generative AI patent families nearly tripled from ~14,000 in 2023 to over 37,000 in 2025 (WIPO, July 2026).
 - Core AI funding outside the top two labs jumped from $29B in 2025 to $97B in 2026 (Crunchbase, Dec 2026).
@@ -18,7 +18,7 @@
 > **Speaker Notes:** Set the stage without assuming technical background: this briefing shows where AI research is headed over the next 3 to 5 years, what startups are building, and which big gaps are still open.
 
 ---
-## 2. Why Does Each Solved Bottleneck Expose a Harder Physical Limit Next?
+## 2. Why Does Each Solved Slowest step Expose a Harder Physical Limit Next?
 *Next 3–5 Years (2026–2031)*
 
 **Generating text is getting cheap; checking answers, electric power, safe physical touch, and lab speed take over.**
@@ -27,7 +27,7 @@
 - 2028–2029 (Planning estimate): power grids, chip cooling, multi-helper handoffs, tricky physical touch, and real lab speed.
 - 2030–2031 (Planning estimate): watt-aware computer grids, checked code factories, and labs that learn from failed runs.
 
-> **Speaker Notes:** Walk across the three horizons of the 2026–2031 roadmap: each time one bottleneck gets fixed, the next physical or logical limit becomes the main opportunity.
+> **Speaker Notes:** Walk across the three horizons of the 2026–2031 roadmap: each time one slowest step gets fixed, the next physical or logical limit becomes the main opportunity.
 
 ---
 ## 3. Published Generative AI Patents Nearly Tripled From 2023 to 2025
@@ -73,7 +73,7 @@
 **Fast chips sit waiting on memory wires while data centers hit cooling and electricity limits.**
 
 - What customers pay for: splitting prompt reading from word writing, packing 4-bit numbers, and lowering watts per answer.
-- What gets cheap to copy: renting plain, untuned GPU servers with no memory optimization.
+- What gets cheap to copy: renting plain, untuned GPU servers with no memory tuning.
 - Open gap: shared prompt-memory pools, automatic chip compilers, and power-aware workload routers.
 
 > **Speaker Notes:** Cutting memory-wire traffic and watts per finished answer lowers monthly cloud bills immediately.
@@ -100,7 +100,7 @@
 - What gets cheap to copy: simple text-blocking filters that only inspect surface wording.
 - Open gap: shared permission locks across teams of helpers and live misuse alerts inside allowed tools.
 
-> **Speaker Notes:** Security teams treat live tool permissions like bank controls—hard locks and signed logs become permanent company infrastructure.
+> **Speaker Notes:** Security teams treat live tool permissions like bank controls—hard locks and signed logs become permanent company core servers and tools.
 
 ---
 ## 9. Why Do Physical AI Startups Win With Soft-Touch Control Over Pretty Video?
@@ -139,10 +139,10 @@
 > **Speaker Notes:** Walk through the convergence drawing: power and chips feed live physical and biological sensors into a closed-loop check.
 
 ---
-## 12. Crowded Thin Chat Apps vs. Open Bottleneck-Solving White Space
+## 12. Crowded Thin Chat Apps vs. Open Slowest step-Solving Open market
 *Crowded vs. Open*
 
-**Skip crowded thin chat apps; build where a real physical or logical bottleneck protects lasting value.**
+**Skip crowded thin chat apps; build where a real physical or logical slowest step protects lasting value.**
 
 - Crowded area: plain chat apps, basic prompt filters, raw server rental, and simple autocomplete.
 - Open software area: exact pass-fail checkers, memory routers, change-rule maps, and hard tool locks.
@@ -156,7 +156,7 @@
 
 **Durable companies combine at least two hard barriers: exact checks, hardware/power, failure data, or patents.**
 
-- Software and helpers: exact pass-fail checkers and signed action logs keep enterprise customers.
+- Software and helpers: exact pass-fail checkers and signed action logs keep company customers.
 - Chips and power: hardware-matched software and cooling or power patents protect margins.
 - Robots and science: private failed-run records and patented sensor loops grow stronger every month.
 
@@ -168,7 +168,7 @@
 
 **Ask any startup or vendor these five direct questions before investing or buying.**
 
-- 1. Which physical or logical bottleneck does your product actually remove?
+- 1. Which physical or logical slowest step does your product actually remove?
 - 2. What exact pass-fail test proves your system works without a noisy judge?
 - 3. What happens to your cost per finished task if base AI models get 10x cheaper?
 - 4. What private failure data, hardware link, or patent stops big clouds from copying you?
@@ -191,14 +191,14 @@
 ## 16. Build Where Models Getting Cheaper Makes Your Product More Valuable
 *Practical Next Steps*
 
-**Generating text is no longer scarce; the next five years belong to teams removing real bottlenecks.**
+**Generating text is no longer scarce; the next five years belong to teams removing real choke points.**
 
 - Founders: pick a hard limit—checking, memory, power, tool safety, contact, or lab data—that gains value as models get cheaper.
 - Investors: ask for an exact pass-fail test, a hardware or failure-data barrier, and a clear stop condition.
 - Buyers: demand hard tool locks, clear cost per finished task, and repeatable proof before rolling out to live teams.
 
-> **Speaker Notes:** Open for Q&A: invite anyone in the room to pick one of the six startup areas and walk through its bottleneck and open gap live.
+> **Speaker Notes:** Open for Q&A: invite anyone in the room to pick one of the six startup areas and walk through its slowest step and open gap live.
 
 ---
 
-*Draft under human review (`review_status: draft_awaiting_meaning_review` · `claims_allowed: false`).*
+*Draft under human review (draft awaiting human review (`claims_allowed: false`)).*

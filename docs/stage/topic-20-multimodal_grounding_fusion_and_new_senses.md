@@ -14,7 +14,7 @@ review_status: draft_awaiting_meaning_review
 - How sparse routing and flat memory keep long-horizon sensor agents affordable.
 - Why training on real operational cost catches visual shortcuts early.
 
-<!-- Speaker Notes: Welcome to Topic 20. Today we trace what happens when AI programs combine text, images, touch, smell, screen clicks, and real operational decisions. Every explanation starts from zero background and pins its claims to real hashes. -->
+<!-- Speaker Notes: Welcome. Today we trace what happens when AI programs combine text, images, touch, smell, screen clicks, and real operational decisions. Every explanation starts from zero background and pins its claims to real hashes. -->
 
 ---
 
@@ -102,7 +102,7 @@ review_status: draft_awaiting_meaning_review
 ## Requiring Highlighted Picture Evidence and Blinded Audits Exposes Unfaithful Written Explanations
 
 - **Problem:** Rewarding only final answers lets multi-sense programs guess from text habits, skip the photo, and write unfaithful explanations.
-- **What Changes:** Add image-region overlap rewards, rare-domain reweighting, source-cited clinical pipelines, and blinded human debugging tests.
+- **What Changes:** Add image-region overlap rewards, rare-domain reweighting, source-cited clinical workflows, and blinded human debugging tests.
 - **Concrete Math:** If 80% of questions answer "yes", guessing "yes" without viewing the photo scores 80%; requiring 70% box overlap on the true region blocks that shortcut.
 - **Why It Works:** Spatial overlap checks block text-only guessing, and blinded human debugging tests verify whether explanations actually expose errors.
 - **Hard Limit:** `incentive_or_proxy_gap` (`inflecting`) — final-answer scores reward format tricks and text guesses instead of faithful photo reading.
@@ -138,7 +138,7 @@ review_status: draft_awaiting_meaning_review
 - **Problem:** Equal-weight forecast models treat costly shortages and cheap buffers identically, failing once opaque commands meet human operators.
 - **What Changes:** Train directly on real action costs, mirror policies into short readable rule trees, and uncouple conflicting hardware goals.
 - **Concrete Math:** Missing a hospital bed costs $10,000 while keeping one spare bed costs $100 (100-to-1); squared error scores -1 and +1 identically (1² = 1).
-- **Why It Works:** Cost-aligned scoring matches uneven real penalties, uncoupling clears hardware bottlenecks, and 3-step readable rules earn operator trust.
+- **Why It Works:** Cost-aligned scoring matches uneven real penalties, uncoupling clears hardware choke points, and 3-step readable rules earn operator trust.
 - **Hard Limit:** `incentive_or_proxy_gap` (`deploying`) — minimizing symmetric forecast error does not minimize uneven operational cost or operator overrides.
 - **Disproof Test:** Falsified if symmetric squared-error forecasts match cost-trained policies under 100-to-1 shortage penalties and opaque commands keep full operator compliance.
 - **Evidence Pin:** `mit-mmai-concepts-research` · `sha256: 564ae90a291bd186863f1dcf20b6cc61a2401b2d220449d7c5e6ea34b30efb77`
@@ -159,29 +159,29 @@ review_status: draft_awaiting_meaning_review
 
 *Visual Cue: 2.5D Isometric Cutaway — Constant 300-Word Screen Agent Running 20 Loop-Free Steps With Cost-Aligned 3-Step Operator Rules.*
 
-<!-- Speaker Notes: Over the next three to five years, multi-sense systems move past separate add-on adapters and short scripted demos. The real winners keep memory flat across twenty live steps, prove visual grounding through region overlap checks, and optimize real dollar costs that operators trust. -->
+<!-- Speaker Notes: Over the next three to five years, multi-sense systems move past separate add-on adapters and short scripted demos. The real winners keep memory flat across twenty live steps, prove visual grounding through region overlap checks, and tune real dollar costs that operators trust. -->
 
 ---
 
 # Commercial Value Sits in Cost-Aligned Dispatchers, Cited Diagnostics, and Screen Agents
 
-- **Who Pays:** Hospitals, factory operators, transit agencies, enterprise IT automation buyers, and retail or industrial inspection teams combining text, vision, and live sensors.
+- **Who Pays:** Hospitals, factory operators, transit agencies, company IT automation buyers, and retail or industrial inspection teams combining text, vision, and live sensors.
 - **Plain Unit Economics:** Suppose 1 missed hospital bed or factory outage costs $10,000 while 1 spare buffer costs $100. Cutting 50 monthly misses saves $500,000 for $5,000 in buffers.
 - **Where Durable Value Sits:** Open multi-sense models make basic image-and-text chat cheap. Durable value sits in cost-aligned prescriptive control, calibrated new-sense hardware datasets, and flat-memory screen automation.
-- **Build vs. Buy:** Most teams should buy base multi-sense and sparse-routed models, while building private operational cost functions, sensor calibration logs, and readable operator rules.
-- **Concrete Product Wedges:** Flat-memory enterprise screen agents, source-cited clinical imaging reviewers, and cost-aligned hospital and factory dispatch tools with 3-step readable rules.
+- **Build vs. Buy:** Most teams should buy base multi-sense and sparse-routed models, while building private operational cost functions, sensor accuracy check logs, and readable operator rules.
+- **Concrete Product Wedges:** Flat-memory company screen agents, source-cited clinical imaging reviewers, and cost-aligned hospital and factory dispatch tools with 3-step readable rules.
 
 *Visual Cue: 2.5D Isometric Cutaway — Hospital and Factory Dispatch Console Saving $500,000 Monthly via Cost-Aligned 3-Step Readable Rules.*
 
-<!-- Speaker Notes: General multi-sense chat is rapidly becoming an open commodity. Durable commercial value sits where uneven real-world costs live: source-cited clinical tools, calibrated sensor pipelines, flat-memory workflow agents, and readable prescriptive dispatch rules. -->
+<!-- Speaker Notes: General multi-sense chat is rapidly becoming an open commodity. Durable commercial value sits where uneven real-world costs live: source-cited clinical tools, calibrated sensor workflows, flat-memory workflow agents, and readable prescriptive dispatch rules. -->
 
 ---
 
 # Evidence Boundary: Draft Claims Require Human Review and Live Site Validation
 
-- **No Human-Approved Production Claims (`claims_allowed: false`):** All seven subtopics remain `draft_awaiting_meaning_review` until human review completes.
-- **No Unaudited Clinical or Industrial Deployment:** Medical, manufacturing, and transit deployments require local validation, sensor calibration, and operator compliance testing.
+- **No Human-Approved Production Claims (`claims_allowed: false`):** All seven subtopics remain draft awaiting human review until human review completes.
+- **No Unaudited Clinical or Industrial Deployment:** Medical, manufacturing, and transit deployments require local validation, sensor accuracy check, and operator compliance testing.
 - **No Unpinned Numbers:** Every claim traces to real anchor repositories in Frontier Signal Atlas:
-  - `mit-mmai-concepts-research`
+ - `mit-mmai-concepts-research`
 
 <!-- Speaker Notes: Multi-sense grounding spans theory, silicon, sensors, and human operators. All seven subtopics are source-pinned and validated for clarity, while independent human review and live site validation remain required before production claims. Thank you. -->

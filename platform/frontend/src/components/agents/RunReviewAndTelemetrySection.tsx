@@ -71,7 +71,7 @@ export function RunReviewAndTelemetrySection({
               {simulation ? (
                 <>
                   <p>
-                    Bounded local deterministic simulation completed. Every result is classified simulated; hardware and live KPI evidence are unknown.
+                    Bounded local repeatable simulation completed. Every result is classified simulated; hardware and live KPI evidence are unknown.
                   </p>
                   <div className="mono">
                     {simulation.observations
@@ -137,7 +137,7 @@ export function RunReviewAndTelemetrySection({
             >
               <fieldset disabled={busy || planCandidates.length === 0}>
                 <p>
-                  A reviewer different from the run starter can approve one candidate for deterministic local simulation. This does not authorize deployment, hardware execution, or claims.
+                  A reviewer different from the run starter can approve one candidate for repeatable local simulation. This does not authorize deployment, hardware execution, or claims.
                 </p>
                 <label>
                   Decision{" "}
@@ -193,7 +193,7 @@ export function RunReviewAndTelemetrySection({
           {feedbackProposal ? (
             <p className="success" role="status">
               Proposal submitted for independent curator review ·{" "}
-              <code>{feedbackProposal.id}</code> · SHA-256{" "}
+              <code>{feedbackProposal.id}</code> · verified source fingerprint{" "}
               <code>{feedbackProposal.proposal_sha256}</code>
             </p>
           ) : (
@@ -223,9 +223,9 @@ export function RunReviewAndTelemetrySection({
               }}
             >
               <label>
-                Atlas proposal bearer token
+                Atlas proposal access key
                 <input
-                  aria-label="Atlas proposal bearer token"
+                  aria-label="Atlas proposal access key"
                   type="password"
                   autoComplete="off"
                   required
@@ -266,7 +266,7 @@ export function RunReviewAndTelemetrySection({
             {localKpiWorkPlan.budget.external_writes} external writes
           </p>
           <p className="muted">
-            Proposal {localKpiWorkPlan.proposal_ref} · outcome SHA-256{" "}
+            Proposal {localKpiWorkPlan.proposal_ref} · outcome verified source fingerprint{" "}
             {localKpiWorkPlan.outcome_sha256}
           </p>
           {localKpiWorkPlanReview && (
@@ -334,13 +334,13 @@ export function RunReviewAndTelemetrySection({
           )}
         </section>
         <section className="panel">
-          <h2>Flywheel &amp; routing telemetry</h2>
-          <div className="metric">{savings.toFixed(1)}% tokens saved</div>
+          <h2>Compounding loop &amp; routing live readings</h2>
+          <div className="metric">{savings.toFixed(1)}% word pieces saved</div>
           <div className="bar">
             <i style={{ width: savings + "%" }} />
           </div>
           <small>
-            Estimated tokens · {run?.total_tokens_used || 0} routed ·{" "}
+            Estimated word pieces · {run?.total_tokens_used || 0} routed ·{" "}
             {run?.tokens_saved_by_routing || 0} saved against always /think
           </small>
           <div className="row" style={{ marginTop: "1rem" }}>

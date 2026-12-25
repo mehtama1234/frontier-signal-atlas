@@ -18,13 +18,13 @@
 ### Theme: Efficient AI Systems, Compression & Hardware Co-Design
 *How do you shrink, schedule, and co-design frontier models so chips stop waiting on memory wires and fit real devices?*
 
-#### Outlier-Aware Low-Bit Number Packing (`AWQ`, `SmoothQuant` & Side-List Spike Rounding) (`analysis/trends/outlier-aware-low-bit-quantization.json`)
-- **Maturity:** `deploying` | **Limit:** `information` | **Pinned Source:** `mit-65940-efficient-ai-concepts-research/analysis/why-ladder/llm-outlier-quantization-awq-smoothquant.json` (`sha256:54ab899867da`)
+#### Outlier-Aware Low-Bit Number Packing (`AWQ`, scale-balancing rounding & Side-List Spike Rounding)
+- **Maturity:** `deploying` | **Limit:** `information` | **Pinned Source:** `MIT 6.5940 — Outlier-Aware Low-Bit Rounding` (`sha256:54ab899867da`)
 - **Academia:** Low-bit number packing theory and MIT 6.5940 analyses show that large language and diffusion models concentrate 50× to 100× magnitude outliers in a tiny fixed subset of activation channels, causing uniform low-bit scales to waste nearly all integer levels.
-- **Industrial Lab:** Research labs migrate scale difficulty across mathematically equivalent transforms (`SmoothQuant`), protect the 1% high-impact weight channels (`AWQ`), and absorb extreme diffusion spikes into a 16-bit low-rank side branch (`SVDQuant` 4-bit weights and activations).
+- **Industrial Lab:** Research labs migrate scale difficulty across mathematically equivalent transforms (scale-balancing rounding), protect the 1% high-impact weight channels (`AWQ`), and absorb extreme diffusion spikes into a 16-bit low-rank side branch (`SVDQuant` 4-bit weights and activations).
 - **Industry:** Production serving stacks ship compact 4-bit stored weights, compact 4-bit weight-and-memory paths (`QServe`), and 8-bit/4-bit integer chip programs on cloud GPUs and laptops, cutting memory-bandwidth demand by 2× to 4× during one-word-at-a-time decoding.
 - **Gap Diagnosis:** Low-bit weights slash memory traffic, but uncalibrated rounding or naive activation clipping silently degrades reasoning and long-tail code fidelity unless outlier channels are smoothed or absorbed.
-- **Disproof Test:** If uniform per-array 4-bit integer number packing matches `SmoothQuant` or `AWQ` next-word surprise score on a 7B+ language model with strong activation outlier channels, then outlier-driven dynamic range distortion is not the cause of degradation.
+- **Disproof Test:** If uniform per-array 4-bit integer number packing matches scale-balancing rounding or `AWQ` next-word surprise score on a 7B+ language model with strong activation outlier channels, then outlier-driven dynamic range distortion is not the cause of degradation.
 
 #### Paged Saved Short-Term Memory, Attention Sinks & Unified Long-Context Serving (`analysis/trends/paged-kv-and-sparse-long-context-serving.json`)
 - **Maturity:** `inflecting` | **Limit:** `waiting_or_movement` | **Pinned Source:** `mit-65940-efficient-ai-concepts-research/analysis/why-ladder/long-context-sparse-attention-lserve.json` (`sha256:c05ddee7d521`)
@@ -36,16 +36,16 @@
 
 #### Hardware-Co-Designed Edge Search, Patch On-Chip Memory & Ahead-of-Time Codegen (`analysis/trends/hardware-codesigned-tinyml-and-edge-search.json`)
 - **Maturity:** `deploying` | **Limit:** `boundary_constraint` | **Pinned Source:** `mit-65940-efficient-ai-concepts-research/analysis/why-ladder/mcunet-sram-peak-activation-budgeting.json` (`sha256:81f1a2dac230`)
-- **Academia:** TinyML co-design in MIT 6.5940 proves that peak early-layer activation on-chip memory (`SRAM`)—not Flash weight count—is the hard feasibility boundary on microcontrollers, and that Once-for-All supernets decouple training from per-device search.
+- **Academia:** TinyML co-design in MIT 6.5940 proves that peak early-layer activation fast on-chip memory—not Flash weight count—is the hard feasibility boundary on microcontrollers, and that Once-for-All supernets decouple training from per-device search.
 - **Industrial Lab:** Edge labs combine two-stage memory-aware search (`TinyNAS`), patch-based spatial scheduling (`MCUNetV2`), and ahead-of-time model-specific codegen (`TinyEngine`) with joint neural-accelerator search (`NAAS`).
 - **Industry:** Wearables, smart cameras, robotics controllers, and automotive edge chips deploy compiled static runtimes and low-bit packed subnetworks to hit millisecond budgets under tight watt and kilobyte caps.
 - **Gap Diagnosis:** Many edge teams still prune static weight count while ignoring peak live activation buffers and runtime interpreter overhead, causing models that fit in storage to crash or miss latency targets on-device.
 - **Disproof Test:** If a standard layer-by-layer interpreter executes a high-resolution vision network inside 256 KB on-chip memory without patch slicing or ahead-of-time buffer scheduling, then peak activation memory and interpreter overhead are not the binding boundary.
 
-#### Chip-Program Compilers, Static Execution Graphs & IO-Aware Hardware Execution (`analysis/trends/kernel-compilers-and-io-aware-execution.json`)
+#### Chip-Program Compilers, Static Execution Graphs & IO-Aware Hardware Execution
 - **Maturity:** `deploying` | **Limit:** `waiting_or_movement` | **Pinned Source:** `mit-65940-efficient-ai-concepts-research/analysis/why-ladder/gpu-profiling-cuda-graphs-flashattention.json` (`sha256:28a9d5872971`)
-- **Academia:** Roofline analysis and IO-aware algorithms (`FlashAttention`, MIT 6.5940 Lab 1) prove that main chip memory transfers and host chip-program launch gaps—not arithmetic operations per second (`FLOPs`)—dominate runtime whenever operations per byte sit below the hardware ridge point.
-- **Industrial Lab:** Labs build warp-specialized on-chip memory-tiled chip programs (`FlashAttention-3`, `CUTLASS`/`CuTe`, `DeepSeek TileKernels`) and compiler stacks (`Triton`, `TorchInductor`) to fuse elementwise ops and keep intermediate tiles inside fast on-chip memory.
+- **Academia:** Roofline analysis and IO-aware algorithms (tiled fast-memory attention, MIT 6.5940 Lab 1) prove that main chip memory transfers and host chip-program launch gaps—not arithmetic operations per second (`FLOPs`)—dominate runtime whenever operations per byte sit below the hardware ridge point.
+- **Industrial Lab:** Labs build warp-specialized on-chip memory-tiled chip programs (tiled fast-memory attention v3, `CUTLASS`/`CuTe`, `DeepSeek TileKernels`) and compiler stacks (`Triton`, `TorchInductor`) to fuse elementwise ops and keep intermediate tiles inside fast on-chip memory.
 - **Industry:** Production inference servers capture static decode steps into static execution graphs (`CUDA Graphs`) and ship fused low-bit-packing-plus-attention chip programs so GPUs spend cycles computing instead of stalling on Python/CPU dispatch or main chip memory round-trips.
 - **Gap Diagnosis:** Every new chip generation widens the gap between matrix-math core compute and main chip memory bandwidth, so handwritten or compiler-fused IO-aware chip programs matter more than shaving raw parameter counts.
 - **Disproof Test:** If fusing elementwise ops into on-chip memory tiles and capturing static execution graphs fails to reduce main chip memory bytes transferred or idle profiler gaps on a GPU trace, then memory round-trips and launch stalls were not the bottleneck.
@@ -106,7 +106,7 @@
 - **Academia:** Systems research on human-preference and pass-fail outcome post-training shows synchronous on-policy rollouts leave learner GPUs idle waiting for the single longest multi-turn coding or math trajectory (straggler tail).
 - **Industrial Lab:** 2025–2026 frontier reports (`DeepSeek-R1/V3`, `GigaChat 4` Nov 2026) adopt asynchronous post-training separating inference rollout fleets, sandboxed code/math verifiers, and update workers with periodic weight sync.
 - **Industry:** Teams running group-scored pass-fail outcome training over tool-using coding agents hit a dual bottleneck: long-tail sandbox execution latency stalls GPU utilization, while excessive staleness between rollout weights and learner weights destabilizes RL updates.
-- **Gap Diagnosis:** Synchronous RL wastes 40–70% of cluster hours on straggler rollouts, yet naive asynchronous pipelines introduce off-policy lag drift unless importance-ratio clipping and bounded staleness are tightly enforced.
+- **Gap Diagnosis:** Synchronous RL wastes 40–70% of cluster hours on straggler rollouts, yet naive asynchronous workflows introduce off-policy lag drift unless importance-ratio clipping and bounded staleness are tightly enforced.
 - **Disproof Test:** If all pass-fail outcome rollouts had identical short lengths with zero external verifier latency, or if bounded-staleness async updates diverged on group-scored policy training even at 1-step lag, asynchronous RL infra would fail to beat synchronous loops.
 
 #### 8-Bit / 4-Bit Mixed-Precision & 3D/4D Specialist-Router Parallel Training (`analysis/trends/fp8-fp4-parallel-training-stability.json`)
@@ -117,9 +117,9 @@
 - **Gap Diagnosis:** Hardware 8-bit/4-bit matrix cores promise 2–4× peak math throughput, yet real training speedup depends equally on hiding cross-node specialist-router all-to-all communication (`DualPipe`/`DeepEP`) and preventing low-bit number-packing outliers from destabilizing late-stage convergence.
 - **Disproof Test:** If naive per-array 8-bit matched blockwise 8-bit stability at 600B+ scale, or if cross-node specialist-router all-to-all never stalled step time without `DualPipe` overlap, fine-grained co-design would be unnecessary.
 
-#### Hardware-Aware Chip Programs & ML Compiler Stacks (`analysis/trends/gpu-kernel-engineering-and-ml-compilers.json`)
+#### Hardware-Aware Chip Programs & ML Compiler Stacks
 - **Maturity:** `inflecting` | **Limit:** `waiting_or_movement` | **Pinned Source:** `frontier-signal-atlas/data/frontier-sources-2026.md` (`sha256:f16ae7a8c4d8`)
-- **Academia:** Compiler and chip-program research (`Triton`, `ThunderKittens`, `FlashAttention`, `MLIR`) shows naive PyTorch graphs spend most time shuttling intermediate arrays to and from main chip memory rather than executing matrix-core math.
+- **Academia:** Compiler and chip-program research (`Triton`, `ThunderKittens`, tiled fast-memory attention, `MLIR`) shows naive PyTorch graphs spend most time shuttling intermediate arrays to and from main chip memory rather than executing matrix-core math.
 - **Industrial Lab:** Frontier labs open-source bespoke architecture-tuned chip programs (`DeepSeek FlashMLA`, `DeepGEMM`, `DeepEP`) that fuse attention, low-bit number packing, and all-to-all communication directly into fast on-chip memory/register tiles, even dropping older GPU generations for new 8-bit/4-bit paths.
 - **Industry:** Most enterprises rely on `TorchInductor`/`Triton` compilers for portability while paying a 1.3–2× gap on new attention and specialist-router ops until vendor or open-source custom chip programs catch up on each new chip generation.
 - **Gap Diagnosis:** Every new GPU generation (Hopper → Blackwell → upcoming silicon) changes matrix-core shapes, async copy engines, and 4-bit/8-bit units faster than general compilers adapt, creating a recurring tension between portable compiler code and hand-tuned chip programs.

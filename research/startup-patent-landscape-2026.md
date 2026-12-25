@@ -33,7 +33,7 @@
 
 ## 3. Cross-Repository Fleet Grounding (mehtama1234 Research Constellation)
 
-- **Software-to-Silicon, Serving & Energy:** `ai-for-systems-unified-concepts-research`, `prompt-to-silicon-os`, `comatrix-north-star`, `berkeley-ee290-scalable-ai-concepts-research`
+- **Software-to-Silicon, Serving & Energy:** `ai-for-systems-unified-concepts-research`, `prompt-to-silicon-os`, `comatrix-north-star`, UC Berkeley EE290 (AI Systems & Scaling)
 - **Agentic Engineering & Verification:** `agentic-engineering-and-harness-verification-concepts-research`, `stanford-cs329a-self-improving-ai-agents-concepts-research`
 - **Physical AI, Robotics & Sensing:** `mit-68210-underactuated-robotics-concepts-research`, `mit-64210-robotic-manipulation-concepts-research`, `apmonitor-interactive-control-engineering-concepts-research`, `bci-startup-factory`
 - **Biology, Virtual Cells & Nature-Inspired Discovery:** `ai-for-biology-virtual-cells-and-drug-discovery-concepts-research`, `ammi-geometric-deep-learning-2022`

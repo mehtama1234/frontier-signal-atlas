@@ -4,8 +4,8 @@
   "slug": "deck-04-world-action-os-spatial-control",
   "north_star_id": "world-action-os",
   "pillar_slug": "world-models-and-embodied-physical-control",
-  "title": "World-Action OS: Steady 3D Maps and Safe Robot Contact",
-  "subtitle": "Realistic video pixels are not physics. Live camera checks and soft force limits stop robot crashes.",
+  "title": "Why Realistic Video Is Not Physics for Real Robots",
+  "subtitle": "A two-millimeter error jams a stiff robot arm even when its video plan looks smooth — short lookahead and gentle force caps keep contact safe.",
   "audience": "Robotics, Autonomous Driving & Physical Control Teams",
   "duration_min": 25,
   "slide_count": 11,
@@ -20,12 +20,16 @@
       "number": 1,
       "layout": "title",
       "kicker": "Deep Dive",
-      "title": "Realistic Video Predictions Fail Because Pixels Ignore Solid Contact",
-      "subtitle": "*Overview · Robotics & Physical Control*",
+      "title": "Why Realistic Video Is Not Physics for Real Robots",
+      "subtitle": "Short lookahead and gentle force caps beat rigid motion plans.",
       "bullets": [
+        "Core wall: slow feedback turns tiny steering errors into sudden physical crashes.",
+        "A two-millimeter slip jams a stiff robot arm even when its video plan looks smooth.",
+        "Soft wrists, short planning windows, and hard force limits keep real contact safe.",
+        "All findings remain drafts awaiting independent human review.",
         "Fundamental limit: late feedback paired with hard physical ceilings. A correction that arrives late cannot stop motion already under way.",
-        "This talk covers core robotics domains (Measured) and 25 evidence-pinned trends (Measured).",
-        "A laptop simulation tests soft contact control and short lookahead plans, alongside 3 pinned research papers (Measured).",
+        "Covers forward physics models, real-time camera checks, soft joint force limits, and short-horizon motion planning.",
+        "Repeatable laptop checks test soft contact control and short lookahead plans directly against published physical control findings.",
         "All claims here remain draft analyses awaiting human review before external citation."
       ],
       "visual": {
@@ -102,7 +106,7 @@
         "Receding-Horizon Control with Learned World Models: plan a few steps ahead, act one step, then plan again. Status: in use at companies. Limit: late feedback.",
         "Generative Diffusion for Multimodal Robot & Media Control: making actions through many small clean-up steps that start from noise. Status: growing fast. Limit: what the data can tell.",
         "Compounding Error & Distribution Shift in Imitation Learning: a robot that copies people drifts into states it never saw. Status: held up by an unsolved problem. Limit: too few examples.",
-        "Compact-State Joint-Summary Predictors (JEPA) vs. Pixel-Space World Models: predicting a short summary of the scene, not every pixel. Status: growing fast. Limit: score versus real goal."
+        "Compact-State Joint-Summary Predictors vs. Pixel-Space World Models: predicting a short summary of the scene, not every pixel. Status: growing fast. Limit: score versus real goal."
       ],
       "visual": {
         "kind": "three_lens",
@@ -128,14 +132,14 @@
         "key": "labs"
       },
       "timing_min": 2.5,
-      "speaker_notes": "Every number on this slide comes from a small deterministic Python simulation on a standard laptop, not a physical robot test. Anyone can rerun it with `python3 labs/run_all_labs.py` and get the exact same counts. It isolates two causes: stiff position control jams on millimetre errors, and long unchecked forecasts crash when model drift accumulates."
+      "speaker_notes": "Every number on this slide comes from a small repeatable Python simulation on a standard laptop, not a physical robot test. Anyone can rerun it with `python3 labs/run_all_labs.py` and get the exact same counts. It isolates two causes: stiff position control jams on millimetre errors, and long unchecked forecasts crash when model drift accumulates."
     },
     {
       "number": 7,
       "layout": "north_stars",
       "kicker": "Architecture",
       "title": "World-Action OS Unites 4-Step Action Generators With Hard Force Limits",
-      "subtitle": "*Platform Architecture Plan*",
+      "subtitle": "*Platform System design Plan*",
       "bullets": [
         "Live studio workspaces: `/labs` and `/atlas`.",
         "Failure avoided: running slow 50-step curved generators and rigid high-force stiffness in contact-heavy assembly tasks.",
@@ -146,7 +150,7 @@
         "key": "world-models-and-embodied-physical-control"
       },
       "timing_min": 2.5,
-      "speaker_notes": "World-Action OS is this project's plan for robots and physical simulators. Rather than chasing longer video clips, it enforces physical grounding: 3D anchor points that do not vanish when occluded, soft force limits at the wrist, and short lookaheads that shrink whenever uncertainty rises."
+      "speaker_notes": "Safe Robotics & 3D Physics is this project's plan for robots and physical simulators. Rather than chasing longer video clips, it enforces physical grounding: 3D anchor points that do not vanish when occluded, soft force limits at the wrist, and short lookaheads that shrink whenever uncertainty rises."
     },
     {
       "number": 8,
@@ -165,7 +169,7 @@
         "key": "world-models-and-embodied-physical-control"
       },
       "timing_min": 2.0,
-      "speaker_notes": "State the boundary plainly so engineers know how to tune the system. Softness and short lookaheads are not free: teams must set stiffness high enough to carry the payload while staying soft enough to survive millimetre alignment jitter, and pair short local plans with a coarser long-range map."
+      "speaker_notes": "State the boundary plainly so engineers know how to tune the system. Softness and short lookaheads are not free: teams must set stiffness high enough to carry the payload while staying soft enough to survive millimetre staying true to human goals jitter, and pair short local plans with a coarser long-range map."
     },
     {
       "number": 9,
@@ -193,7 +197,7 @@
       "subtitle": "*Five-Year Outlook (2026–2031)*",
       "bullets": [
         "2027–2028 shift (Planning estimate): factory and driving teams adopt fast 4-step action generators with soft contact control and 3D camera anchors.",
-        "2028–2030 bottleneck (Planning estimate): collecting rare failure data—slippery parts, bendable cables, sudden human moves—outweighs raw video speed.",
+        "2028–2030 slowest step (Planning estimate): collecting rare failure data—slippery parts, bendable cables, sudden human moves—outweighs raw video speed.",
         "Likely buyers: factory automation teams, warehouse operators, self-driving fleets, surgical robot builders, and simulation vendors.",
         "What becomes cheap: realistic video demos that have no grounding in solid contact physics."
       ],
@@ -214,14 +218,14 @@
         "Read the companion guide on why soft grips and short lookahead beat rigid planning in the real world.",
         "Inspect all 25 evidence-pinned trend records and 3 pinned research papers in the repository.",
         "Run the compliant-control laptop simulation locally with `python3 labs/run_all_labs.py` (no graphics card required).",
-        "Complete human Meaning Review on any trend record before citing its claims externally."
+        "Complete human review on any trend record before citing its claims externally."
       ],
       "visual": {
         "kind": "iso25d_limit",
         "key": "feedback_or_delay"
       },
       "timing_min": 2.0,
-      "speaker_notes": "Close with concrete actions for the audience. First, run the laptop simulation locally to verify the numbers yourself. Second, inspect one trend record and complete its human Meaning Review. Open the floor for questions about real robot jams or simulator crashes caused by late feedback."
+      "speaker_notes": "Close with concrete actions for the audience. First, run the laptop simulation locally to verify the numbers yourself. Second, inspect one trend record and complete its human review. Open the floor for questions about real robot jams or simulator crashes caused by late feedback."
     }
   ],
   "sources": [
@@ -232,9 +236,9 @@
     },
     {
       "path": "research/deep-surveys/world-models-and-embodied-physical-control.md",
-      "sha256": "27898e2897a1fb23de76d8523a54959620a4ca6462359a70184038e452e9b6b7",
+      "sha256": "089a08d28c64ed1a92fc959c17c466299dd203e7f36354b234be5dbd079d265a",
       "inspection_scope": "complete_source_read"
     }
   ],
-  "opening": "This talk explains why robots and driving systems fail when small real-world bumps meet stiff plans. It is for robotics, self-driving, and physical control teams, with or without a control background. You will learn why soft force control and short lookahead plans stop crashes, where they stop helping, and which test would prove the idea wrong."
+  "opening": "This talk explains why robots and driving simulators fail when their plans meet small bumps in the real world. It is for robotics, self-driving and physical control teams, with or without a control background. You will learn why soft force control and short lookahead plans help, where they stop helping, and which test would prove the idea wrong."
 }

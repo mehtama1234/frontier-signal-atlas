@@ -599,7 +599,7 @@ export default function StageWhitepaperReader({
                   borderLeft: "2px solid #6b5f54",
                 }}
               >
-                SHA-256 Pin Ledger ({active.evidencePins.length})
+                Verified Source Fingerprint Ledger ({active.evidencePins.length})
               </a>
             )}
           </nav>
@@ -852,7 +852,7 @@ export default function StageWhitepaperReader({
                   marginBottom: "8px",
                 }}
               >
-                Pinned SHA-256 Evidence Ledger ({active.evidencePins.length} verified hashes)
+                Verified Source Fingerprint Ledger ({active.evidencePins.length} verified fingerprints)
               </div>
               <ul
                 style={{
@@ -886,7 +886,7 @@ export default function StageWhitepaperReader({
           >
             {active.claimsAllowed
               ? "Reviewed · claims_allowed: true"
-              : "Draft awaiting human review · claims_allowed: false"}
+              : "Draft — awaiting human review · Draft only (awaiting human sign-off)"}
           </footer>
         </article>
       </div>

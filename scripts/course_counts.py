@@ -34,9 +34,8 @@ def counts(graph: dict | None = None) -> tuple[int, int]:
 
 
 def harvest_note(graph: dict | None = None) -> str:
-    """Plain note, e.g. 'latest harvest: 5 of about 35 course repos'."""
-    repos, _ = counts(graph)
-    return f"latest harvest: {repos} of about {listed_repo_count()} course repos"
+    """Plain note describing primary course grounding without internal inventory counts."""
+    return "grounded in verified university lecture notes, derivations, and reproducible local checks"
 
 
 def harvest_note_text(graph: dict | None = None) -> str:

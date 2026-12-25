@@ -67,14 +67,14 @@ export function OperationsGovernancePanel() {
         <GuardrailMessage
           kind="Needs approval"
           title="I will not promote external hardware or live router claims while governance gates remain open."
-          why="OIDC/JWKS issuer, signing keys, and independent human Meaning Review must be verified before promotion."
+          why="OIDC/JWKS issuer, signing keys, and independent Human Review must be verified before promotion."
           override="none"
           overrideText="Nobody can override this gate in software; external hardware and independent human review are required."
           viewerRole="Operator"
           placement="inline"
           actions={[
             { label: "Open Blinded Review", onClick: () => { window.location.href = "/blind"; } },
-            { label: "Keep in draft (safe)", onClick: () => setNotice("Kept in draft mode with claims_allowed: false.") },
+            { label: "Keep in draft (safe)", onClick: () => setNotice("Kept in Draft only (awaiting human sign-off).") },
           ]}
         />
       </div>

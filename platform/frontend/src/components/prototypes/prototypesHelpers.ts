@@ -70,14 +70,14 @@ export const FLAGSHIP_PROTOTYPE_IDS: readonly FlagshipPrototypeId[] = [
 export const PROTOTYPE_METADATA: Record<FlagshipPrototypeId, PrototypeMetadata> = {
   roofline_kv_serving_planner: {
     prototypeId: "roofline_kv_serving_planner",
-    title: "Roofline KV Serving Planner",
+    title: "Hardware Speed Ceiling KV Serving Planner",
     northStar: "fabric-os",
     fundamentalLimit: "waiting_or_movement",
     conferenceTopicId: "efficient_ai_systems_and_hardware_codesign",
     workloadFamily: "serving",
     sourcePath: "prototypes/roofline_kv_serving_planner.py",
     outcomeSummary:
-      "Measure HBM byte-movement ceilings, KV-cache footprint, and speculative decode gain before serving rollout.",
+      "Measure HBM byte-movement ceilings, KV-cache footprint, and speculative word-by-word writing gain before serving rollout.",
   },
   causal_dag_eval_engine: {
     prototypeId: "causal_dag_eval_engine",

@@ -152,14 +152,14 @@ Across all four domains, the winning recipe is identical: replace open-ended gue
 
 ---
 
-## 07 · Every Engineering Claim Must State Its Exact Failure Mode and Disproof Test
+## 07 · Six Local Computer Simulations Quantify the Exact Cost of Skipping Verification
 
 > Real technical rigor lets any skeptical engineer turn one safety guard off, test the claimed limit directly, and see whether the rule holds.
 
-- **Tag:** Disproof Discipline · First Principles
+- **Tag:** Verified Proof · Laptop Simulations
 - **Limit:** incentive_or_proxy_gap
 - **Visual:** chart_labs
-- **Why-Question:** How can a skeptical engineer or investor test first-principles claims directly instead of trusting a polished slide deck?
+- **Why-Question:** How can a skeptical engineer or investor test these claims directly without trusting a slide deck?
 
 ### Explanation
 Polished slides can make any design look effortless. Honest engineering requires every single claim to state four things plainly: what happens, why it works, what physical limit breaks it, and the exact test that would prove it wrong.

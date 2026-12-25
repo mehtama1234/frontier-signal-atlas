@@ -1,306 +1,106 @@
 <!doctype html>
 <html lang="en">
 <head>
-  <meta charset="utf-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1" />
-  <title>Hard Tool Permission Checks Beat Internal Model Monitors for Live Safety · Frontier Signal Atlas</title>
-  <link rel="stylesheet" href="../style.css" />
-  <link rel="stylesheet" href="../signal-desk-theme.css" />
-  <script defer src="../cmd-palette.js"></script>
+<meta charset="utf-8"/>
+<meta name="viewport" content="width=device-width,initial-scale=1"/>
+<title>Hard Tool Permission Checks Beat Internal Model Monitors for Live Safety — Frontier Signal Atlas</title>
+<style>
+@font-face { font-family:'Fraunces'; src:url('../s2s/fonts/fraunces-latin-400-normal.woff2') format('woff2'); font-weight:400 700; font-style:normal; font-display:swap; }
+@font-face { font-family:'Fraunces'; src:url('../s2s/fonts/fraunces-latin-400-italic.woff2') format('woff2'); font-weight:400 700; font-style:italic; font-display:swap; }
+@font-face { font-family:'Inter Tight'; src:url('../s2s/fonts/inter-tight-latin-400-normal.woff2') format('woff2'); font-weight:400; font-style:normal; font-display:swap; }
+@font-face { font-family:'Inter Tight'; src:url('../s2s/fonts/inter-tight-latin-500-normal.woff2') format('woff2'); font-weight:500 700; font-style:normal; font-display:swap; }
+@font-face { font-family:'JetBrains Mono'; src:url('../s2s/fonts/jetbrains-mono-latin-400-normal.woff2') format('woff2'); font-weight:400; font-style:normal; font-display:swap; }
+@font-face { font-family:'JetBrains Mono'; src:url('../s2s/fonts/jetbrains-mono-latin-500-normal.woff2') format('woff2'); font-weight:500 700; font-style:normal; font-display:swap; }
+
+:root {
+  --page: #f4ede1;
+  --paper: #fbf8f2;
+  --sand: #ece4d5;
+  --line: #dccfba;
+  --ink: #211a16;
+  --espresso: #3a2e26;
+  --ink-soft: #5e5045;
+  --rust: #9b4019;
+  --rust-bg: #f7ebe3;
+  --peach: #e3b98f;
+  --serif: 'Fraunces', Georgia, serif;
+  --sans: 'Inter Tight', -apple-system, BlinkMacSystemFont, sans-serif;
+  --mono: 'JetBrains Mono', ui-monospace, monospace;
+}
+* { box-sizing: border-box; }
+html, body { margin: 0; padding: 0; background: var(--page); color: var(--ink); font-family: var(--sans); font-size: 16px; line-height: 1.62; -webkit-font-smoothing: antialiased; }
+a { color: var(--rust); text-decoration: none; }
+a:hover { text-decoration: underline; }
+.topbar { background: var(--ink); color: var(--paper); border-bottom: 1px solid #3a2e26; position: sticky; top: 0; z-index: 40; }
+.topbar__inner { max-width: 1120px; margin: 0 auto; padding: 12px 24px; display: flex; align-items: center; justify-content: space-between; gap: 16px; flex-wrap: wrap; }
+.brand { font-family: var(--serif); font-size: 18px; color: var(--paper); letter-spacing: -0.01em; }
+.brand:hover { text-decoration: none; color: var(--peach); }
+.nav { display: flex; gap: 18px; align-items: center; flex-wrap: wrap; }
+.nav a { color: #d8cbba; font-size: 13.5px; font-weight: 500; }
+.nav a:hover, .nav a.active { color: var(--paper); text-decoration: none; }
+.nav a.active { border-bottom: 2px solid var(--peach); padding-bottom: 2px; }
+.eyebrow { font-family: var(--mono); font-size: 11px; letter-spacing: 0.11em; text-transform: uppercase; color: var(--rust); margin: 0 0 8px; }
+.wrap { max-width: 960px; margin: 0 auto; padding: 36px 24px 72px; }
+.wrap--wide { max-width: 1120px; }
+.sheet { background: var(--paper); border: 1px solid var(--line); border-radius: 6px; padding: 32px 36px; margin-bottom: 24px; }
+.sheet--espresso { background: var(--ink); color: var(--paper); border-color: var(--espresso); }
+.sheet--espresso .eyebrow { color: var(--peach); }
+.sheet--espresso h1, .sheet--espresso h2 { color: var(--paper); }
+.sheet--espresso p { color: #dfd4c5; }
+h1 { font-family: var(--serif); font-weight: 400; font-size: clamp(28px, 3.6vw, 42px); line-height: 1.16; letter-spacing: -0.018em; margin: 0 0 14px; color: var(--ink); }
+h2 { font-family: var(--serif); font-weight: 400; font-size: clamp(21px, 2.3vw, 27px); line-height: 1.24; letter-spacing: -0.01em; margin: 0 0 8px; color: var(--ink); }
+.lede { font-size: 18px; line-height: 1.55; color: var(--ink-soft); margin: 0 0 18px; max-width: 72ch; }
+.subhead { font-family: var(--serif); font-style: italic; font-size: 16.5px; color: var(--ink-soft); margin: 0 0 18px; }
+.actions { display: flex; gap: 10px; flex-wrap: wrap; margin-top: 18px; }
+.btn { display: inline-flex; align-items: center; gap: 7px; padding: 9px 16px; border-radius: 4px; font-size: 13.5px; font-weight: 500; border: 1px solid var(--line); background: var(--paper); color: var(--ink); }
+.btn:hover { background: var(--sand); text-decoration: none; }
+.btn--primary { background: var(--rust); border-color: var(--rust); color: var(--paper); }
+.btn--primary:hover { background: #7f3212; color: var(--paper); }
+.btn--dark { background: var(--espresso); border-color: var(--espresso); color: var(--paper); }
+.btn--dark:hover { background: #211a16; color: var(--paper); }
+.callout { background: var(--sand); border: 1px solid var(--line); border-left: 3.5px solid var(--rust); border-radius: 4px; padding: 16px 20px; margin: 18px 0; }
+.callout--careful { background: var(--rust-bg); border-color: #e4c6b5; border-left-color: var(--espresso); }
+.callout__label { font-family: var(--mono); font-size: 10.5px; letter-spacing: 0.1em; text-transform: uppercase; color: var(--rust); margin: 0 0 6px; font-weight: 500; }
+.callout--careful .callout__label { color: var(--espresso); }
+.callout p { margin: 0; font-size: 15px; line-height: 1.58; }
+.s2s-fig { margin: 22px 0; }
+.s2s-figcap { font-size: 13px; color: var(--ink-soft); margin-top: 8px; line-height: 1.48; font-family: var(--sans); }
+.kv-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 14px; margin-top: 14px; }
+.kv-card { background: var(--sand); border: 1px solid var(--line); border-radius: 4px; padding: 14px 16px; }
+.kv-card__k { font-family: var(--mono); font-size: 10.5px; text-transform: uppercase; letter-spacing: 0.08em; color: var(--rust); margin: 0 0 6px; font-weight: 500; }
+.kv-card__v { margin: 0; font-size: 14.5px; line-height: 1.52; color: var(--ink); }
+.why-list { display: flex; flex-direction: column; gap: 12px; margin-top: 14px; }
+.why-item { display: grid; grid-template-columns: 36px 1fr; gap: 14px; background: var(--sand); border: 1px solid var(--line); border-radius: 4px; padding: 14px 16px; }
+.why-num { font-family: var(--mono); font-size: 12px; font-weight: 500; width: 32px; height: 32px; border-radius: 4px; background: var(--espresso); color: var(--paper); display: flex; align-items: center; justify-content: center; }
+.why-q { font-weight: 600; color: var(--ink); margin: 0 0 4px; font-size: 15px; }
+.why-a { margin: 0; color: var(--ink-soft); font-size: 14.5px; line-height: 1.54; }
+code { font-family: var(--mono); font-size: 0.88em; background: var(--sand); padding: 1px 5px; border-radius: 3px; }
+.footer { border-top: 1px solid var(--line); margin-top: 40px; padding-top: 18px; font-size: 13px; color: var(--ink-soft); display: flex; justify-content: space-between; flex-wrap: wrap; gap: 10px; }
+@media print {
+  .topbar, .actions, .deck-controls { display: none !important; }
+  body { background: #fbf8f2; }
+  .sheet { break-inside: avoid; border: 1px solid #dccfba; }
+}
+</style>
 </head>
 <body>
-  <header class="topbar">
-    <a class="brand" href="../index.html">Frontier Signal Atlas</a>
-    <nav class="nav"><a href="../index.html" class="">Themes</a><a href="../world-models.html" class="">World Models Radar</a><a href="../matrix.html" class="">3-Lens Matrix</a><a href="../labs.html" class="">Interactive Labs</a><a href="../workbench.html" class="">Review Workbench</a><a href="../watchlist.html" class="">Watchlist</a><a href="../opportunities.html" class="">Collision Bets</a><a href="../papers.html" class="">Papers</a><a href="../whitepapers.html" class="active">Whitepapers</a><a href="../decks.html" class="">Conference Decks</a><a href="../prototypes.html" class="">Prototypes</a><a href="../vision.html" class="">Vision</a><a href="../digest.html" class="">Digest</a><a href="../course-bridge.html" class="">Course Portal</a><a href="../graph.html" class="">Concept Graph</a><a href="../search.html" class="">Master Search</a><a href="../fleet.html" class="">Course Hub</a><a href="../opportunities-radar.html" class="">2027-2031 Radar</a><a href="../studio.html" class="">Studio</a><a href="../os/index.html" class="">Interactive Studio</a></nav>
-  </header>
-  <section class="hero"><div class="hero-inner"><p class="eyebrow">Whitepaper · Boundary Constraint</p>
-<h1>Hard Tool Permission Checks Beat Internal Model Monitors for Live Safety</h1>
-<p class="lede">Polite chat rules can always be bypassed by hidden text; real safety comes from outside permission checks, spending caps, and signed records on every live tool.</p>
-<div style="display:flex;flex-wrap:wrap;gap:0.6rem;margin-top:0.8rem;font-family:var(--font-ui,Inter,system-ui,sans-serif);">
-  <a class="pill" style="background:#9b4019;color:#fbf8f2;border-color:#9b4019;font-weight:700;" href="../pdf/whitepapers/wp-05-alignment-interpretability-and-tool-safety.pdf" target="_blank" rel="noopener">Download PDF</a>
-  <button class="pill" style="background:#fbf8f2;color:#211a16;border:1px solid #dccfba;cursor:pointer;" onclick="window.print()">Print Page</button>
-  <a class="pill" href="../whitepapers.html">&larr; All Whitepapers</a>
-  <a class="pill" href="../decks.html">Slide Decks &rarr;</a>
-</div></div></section>
-  <main class="wrap"><h2 style="margin-top:2rem;margin-bottom:0.25rem;">Hard Tool Permission Locks Beat Reading a Model&#x27;s Mind for Live Safety</h2>
-<p style="margin:0 0 0.85rem;color:var(--muted);font-size:0.95rem;">Polite chat answers do not stop an assistant from leaking data or following hidden text traps once connected to real tools.</p>
-<div class="panel">
-  <p style="margin-top:0;"><strong>The Question:</strong> Why is locking a tool permission safer than trying to read an AI model&#x27;s hidden thoughts?</p>
-  <p style="margin-bottom:0;">Reading hidden patterns inside a model can spot strange behavior early, yet it still produces false alarms and misses new attacks. A hard permission lock outside the model blocks unauthorized actions every single time. Combining hard locks with calibrated alarms protects live tools without blocking normal work.</p>
-</div>
-
-<h2 style="margin-top:2rem;margin-bottom:0.25rem;">How External Permission Vaults Block Unsafe Actions Before They Execute</h2>
-<p style="margin:0 0 0.85rem;color:var(--muted);font-size:0.95rem;">Why separating untrusted text from tool authority stops prompt injections that internal probes miss.</p>
-<div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(320px,1fr));gap:1rem;margin:1rem 0;">
-  <div><svg viewBox="0 0 560 330" role="img" aria-label="Internal Check + Locked Tool Box + Human Approval Gate" class="iso25d-svg" xmlns="http://www.w3.org/2000/svg" style="width:100%;height:auto;display:block;border-radius:10px;background:linear-gradient(155deg,#fffdf9 0%,#faf6f0 55%,#f2e8da 100%);border:1px solid #d5c7b4;">
-  <defs>
-    <radialGradient id="isoGlow-38cabdb0" cx="50%" cy="52%" r="54%">
-      <stop offset="0%" stop-color="#824020" stop-opacity="0.10" />
-      <stop offset="100%" stop-color="#824020" stop-opacity="0" />
-    </radialGradient>
-  </defs>
-  <rect x="0" y="0" width="560" height="330" fill="url(#isoGlow-38cabdb0)" />
-  <rect x="16" y="12" width="248" height="21" rx="10.5" fill="#efe7dc" stroke="#824020" stroke-opacity="0.65" stroke-width="0.9" />
-  <text x="140.0" y="25.8" text-anchor="middle" font-size="8.8" font-weight="700" letter-spacing="0.05em" fill="#824020" font-family="-apple-system,BlinkMacSystemFont,Segoe UI,sans-serif">PILLAR · LOOSE SCORECARDS &amp; SHORTCUTS</text>
-  <text x="544" y="25.5" text-anchor="end" font-size="8.8" fill="#66584f" font-family="ui-monospace,SFMono-Regular,monospace">2.5D DIAGRAM</text>
-  <text x="18" y="51" font-size="13" font-weight="700" fill="#2c221e" font-family="Georgia,serif">Internal Check + Locked Tool Box + Human Approval Gate</text>
-  <line x1="16" y1="60" x2="544" y2="60" stroke="#e4d8c8" stroke-width="0.8" />
-  <polygon points="265.7,168.0 394.3,242.2 294.3,300.0 165.7,225.8" fill="#f3eadc" stroke="#cbbba6" stroke-width="1" />
-  <line x1="280.0" y1="176.2" x2="180.0" y2="234.0" stroke="rgba(44,34,30,0.10)" stroke-width="0.75" />
-  <line x1="294.3" y1="184.5" x2="194.3" y2="242.2" stroke="rgba(44,34,30,0.10)" stroke-width="0.75" />
-  <line x1="308.6" y1="192.8" x2="208.6" y2="250.5" stroke="rgba(44,34,30,0.10)" stroke-width="0.75" />
-  <line x1="322.9" y1="201.0" x2="222.8" y2="258.8" stroke="rgba(44,34,30,0.10)" stroke-width="0.75" />
-  <line x1="337.2" y1="209.2" x2="237.1" y2="267.0" stroke="rgba(44,34,30,0.10)" stroke-width="0.75" />
-  <line x1="351.4" y1="217.5" x2="251.4" y2="275.2" stroke="rgba(44,34,30,0.10)" stroke-width="0.75" />
-  <line x1="365.7" y1="225.8" x2="265.7" y2="283.5" stroke="rgba(44,34,30,0.10)" stroke-width="0.75" />
-  <line x1="380.0" y1="234.0" x2="280.0" y2="291.8" stroke="rgba(44,34,30,0.10)" stroke-width="0.75" />
-  <line x1="251.4" y1="176.2" x2="380.0" y2="250.5" stroke="rgba(44,34,30,0.10)" stroke-width="0.75" />
-  <line x1="237.1" y1="184.5" x2="365.7" y2="258.8" stroke="rgba(44,34,30,0.10)" stroke-width="0.75" />
-  <line x1="222.8" y1="192.8" x2="351.4" y2="267.0" stroke="rgba(44,34,30,0.10)" stroke-width="0.75" />
-  <line x1="208.6" y1="201.0" x2="337.2" y2="275.2" stroke="rgba(44,34,30,0.10)" stroke-width="0.75" />
-  <line x1="194.3" y1="209.2" x2="322.9" y2="283.5" stroke="rgba(44,34,30,0.10)" stroke-width="0.75" />
-  <line x1="180.0" y1="217.5" x2="308.6" y2="291.8" stroke="rgba(44,34,30,0.10)" stroke-width="0.75" />
-  <polygon points="262.9,188.6 325.7,224.9 319.3,228.6 256.4,192.3" fill="rgba(44,34,30,0.14)" />
-  <polygon points="256.4,188.2 319.3,224.5 319.3,184.9 256.4,148.6" fill="#3b2e28" stroke="rgba(44,34,30,0.45)" stroke-width="0.9" />
-  <polygon points="325.7,220.8 319.3,224.5 319.3,184.9 325.7,181.2" fill="#261e1a" stroke="rgba(44,34,30,0.45)" stroke-width="0.9" />
-  <polygon points="262.9,144.9 325.7,181.2 319.3,184.9 256.4,148.6" fill="#5c4a42" stroke="rgba(44,34,30,0.45)" stroke-width="0.9" />
-  <polygon points="201.4,224.1 264.3,260.4 257.9,264.1 195.0,227.8" fill="rgba(44,34,30,0.14)" />
-  <polygon points="195.0,223.7 257.9,260.0 257.9,240.2 195.0,203.9" fill="#3b2e28" stroke="rgba(44,34,30,0.45)" stroke-width="0.9" />
-  <polygon points="264.3,256.3 257.9,260.0 257.9,240.2 264.3,236.5" fill="#261e1a" stroke="rgba(44,34,30,0.45)" stroke-width="0.9" />
-  <polygon points="201.4,200.2 264.3,236.5 257.9,240.2 195.0,203.9" fill="#5c4a42" stroke="rgba(44,34,30,0.45)" stroke-width="0.9" />
-  <polygon points="255.7,202.7 265.7,208.4 231.4,228.2 221.4,222.4" fill="rgba(44,34,30,0.14)" />
-  <polygon points="221.4,215.0 231.4,220.8 231.4,168.0 221.4,162.2" fill="#69574a" fill-opacity="0.9" stroke="rgba(44,34,30,0.45)" stroke-width="0.9" />
-  <polygon points="265.7,201.0 231.4,220.8 231.4,168.0 265.7,148.2" fill="#261b15" fill-opacity="0.9" stroke="rgba(44,34,30,0.45)" stroke-width="0.9" />
-  <polygon points="255.7,142.4 265.7,148.2 231.4,168.0 221.4,162.2" fill="#8c725e" fill-opacity="0.9" stroke="rgba(44,34,30,0.45)" stroke-width="0.9" />
-  <polygon points="271.4,211.7 281.4,217.5 247.1,237.3 237.1,231.5" fill="rgba(44,34,30,0.14)" />
-  <polygon points="237.1,224.1 247.1,229.9 247.1,177.1 237.1,171.3" fill="#824020" fill-opacity="0.9" stroke="rgba(44,34,30,0.45)" stroke-width="0.9" />
-  <polygon points="281.4,210.1 247.1,229.9 247.1,177.1 281.4,157.3" fill="#522510" fill-opacity="0.9" stroke="rgba(44,34,30,0.45)" stroke-width="0.9" />
-  <polygon points="271.4,151.5 281.4,157.3 247.1,177.1 237.1,171.3" fill="#a85a32" fill-opacity="0.9" stroke="rgba(44,34,30,0.45)" stroke-width="0.9" />
-  <polygon points="287.1,220.8 297.1,226.6 262.9,246.4 252.9,240.6" fill="rgba(44,34,30,0.14)" />
-  <polygon points="252.9,233.2 262.9,238.9 262.9,186.1 252.9,180.4" fill="#9b6412" fill-opacity="0.9" stroke="rgba(44,34,30,0.45)" stroke-width="0.9" />
-  <polygon points="297.1,219.1 262.9,238.9 262.9,186.1 297.1,166.3" fill="#6e4408" fill-opacity="0.9" stroke="rgba(44,34,30,0.45)" stroke-width="0.9" />
-  <polygon points="287.1,160.6 297.1,166.3 262.9,186.1 252.9,180.4" fill="#c78624" fill-opacity="0.9" stroke="rgba(44,34,30,0.45)" stroke-width="0.9" />
-  <polygon points="300.0,239.8 320.0,251.3 302.9,261.2 282.9,249.7" fill="rgba(44,34,30,0.14)" />
-  <polygon points="282.9,230.7 302.9,242.3 302.9,236.5 282.9,224.9" fill="#a85a32" stroke="rgba(44,34,30,0.45)" stroke-width="0.9" />
-  <polygon points="320.0,232.3 302.9,242.3 302.9,236.5 320.0,226.6" fill="#824020" stroke="rgba(44,34,30,0.45)" stroke-width="0.9" />
-  <polygon points="300.0,215.0 320.0,226.6 302.9,236.5 282.9,224.9" fill="#e8c7aa" stroke="rgba(44,34,30,0.45)" stroke-width="0.9" />
-  <polygon points="334.3,246.4 357.2,259.6 320.0,281.0 297.1,267.8" fill="rgba(44,34,30,0.14)" />
-  <polygon points="297.1,263.7 320.0,276.9 320.0,238.9 297.1,225.8" fill="#5a4537" stroke="rgba(44,34,30,0.45)" stroke-width="0.9" />
-  <polygon points="357.2,255.4 320.0,276.9 320.0,238.9 357.2,217.5" fill="#3d2c22" stroke="rgba(44,34,30,0.45)" stroke-width="0.9" />
-  <polygon points="334.3,204.3 357.2,217.5 320.0,238.9 297.1,225.8" fill="#7c6452" stroke="rgba(44,34,30,0.45)" stroke-width="0.9" />
-  <line x1="278.6" y1="206.8" x2="314.3" y2="227.4" stroke="#5a4537" stroke-width="2.6" stroke-linecap="round" /><circle cx="314.3" cy="227.4" r="3.4" fill="#5a4537" />
-  <text x="128" y="102" text-anchor="middle" font-size="11" font-weight="700" fill="#4d3a2d" font-family="-apple-system,BlinkMacSystemFont,Segoe UI,sans-serif">Internal Feature Check</text><text x="128" y="115" text-anchor="middle" font-size="9.5" fill="#66584f" font-family="-apple-system,BlinkMacSystemFont,Segoe UI,sans-serif">Inspects hidden signals</text>
-  <text x="284" y="84" text-anchor="middle" font-size="11" font-weight="700" fill="#824020" font-family="-apple-system,BlinkMacSystemFont,Segoe UI,sans-serif">Least-Privilege Box</text><text x="284" y="97" text-anchor="middle" font-size="9.5" fill="#66584f" font-family="-apple-system,BlinkMacSystemFont,Segoe UI,sans-serif">Caps tool permissions</text>
-  <text x="436" y="104" text-anchor="middle" font-size="11" font-weight="700" fill="#5a4537" font-family="-apple-system,BlinkMacSystemFont,Segoe UI,sans-serif">Human Meaning Gate</text><text x="436" y="117" text-anchor="middle" font-size="9.5" fill="#66584f" font-family="-apple-system,BlinkMacSystemFont,Segoe UI,sans-serif">Final approval lock</text>
-  <line x1="16" y1="300" x2="544" y2="300" stroke="#d5c7b4" stroke-width="0.9" />
-  <text x="18" y="317" font-size="10" fill="#4f433b" font-family="-apple-system,BlinkMacSystemFont,Segoe UI,sans-serif">Layered defense stops hidden shortcuts from reaching live tools.</text>
-</svg></div>
-  <div><svg viewBox="0 0 560 330" role="img" aria-label="Hard Boundary Wall — Physics &amp; Safety Fences Cannot Be Averaged" class="iso25d-svg" xmlns="http://www.w3.org/2000/svg" style="width:100%;height:auto;display:block;border-radius:10px;background:linear-gradient(155deg,#fffdf9 0%,#faf6f0 55%,#f2e8da 100%);border:1px solid #d5c7b4;">
-  <defs>
-    <radialGradient id="isoGlow-8a6d3f98" cx="50%" cy="52%" r="54%">
-      <stop offset="0%" stop-color="#9e4222" stop-opacity="0.10" />
-      <stop offset="100%" stop-color="#9e4222" stop-opacity="0" />
-    </radialGradient>
-  </defs>
-  <rect x="0" y="0" width="560" height="330" fill="url(#isoGlow-8a6d3f98)" />
-  <rect x="16" y="12" width="140" height="21" rx="10.5" fill="#efe7dc" stroke="#9e4222" stroke-opacity="0.65" stroke-width="0.9" />
-  <text x="86.0" y="25.8" text-anchor="middle" font-size="8.8" font-weight="700" letter-spacing="0.05em" fill="#9e4222" font-family="-apple-system,BlinkMacSystemFont,Segoe UI,sans-serif">FUNDAMENTAL LIMIT 5</text>
-  <text x="544" y="25.5" text-anchor="end" font-size="8.8" fill="#66584f" font-family="ui-monospace,SFMono-Regular,monospace">2.5D DIAGRAM</text>
-  <text x="18" y="51" font-size="13" font-weight="700" fill="#2c221e" font-family="Georgia,serif">Hard Boundary Wall — Physics &amp; Safety Fences Cannot Be Averaged</text>
-  <line x1="16" y1="60" x2="544" y2="60" stroke="#e4d8c8" stroke-width="0.8" />
-  <polygon points="265.3,164.0 397.8,240.5 294.7,300.0 162.2,223.5" fill="#f3eadc" stroke="#cbbba6" stroke-width="1" />
-  <line x1="280.0" y1="172.5" x2="176.9" y2="232.0" stroke="rgba(44,34,30,0.10)" stroke-width="0.75" />
-  <line x1="294.7" y1="181.0" x2="191.7" y2="240.5" stroke="rgba(44,34,30,0.10)" stroke-width="0.75" />
-  <line x1="309.4" y1="189.5" x2="206.4" y2="249.0" stroke="rgba(44,34,30,0.10)" stroke-width="0.75" />
-  <line x1="324.2" y1="198.0" x2="221.1" y2="257.5" stroke="rgba(44,34,30,0.10)" stroke-width="0.75" />
-  <line x1="338.9" y1="206.5" x2="235.8" y2="266.0" stroke="rgba(44,34,30,0.10)" stroke-width="0.75" />
-  <line x1="353.6" y1="215.0" x2="250.6" y2="274.5" stroke="rgba(44,34,30,0.10)" stroke-width="0.75" />
-  <line x1="368.3" y1="223.5" x2="265.3" y2="283.0" stroke="rgba(44,34,30,0.10)" stroke-width="0.75" />
-  <line x1="383.1" y1="232.0" x2="280.0" y2="291.5" stroke="rgba(44,34,30,0.10)" stroke-width="0.75" />
-  <line x1="250.6" y1="172.5" x2="383.1" y2="249.0" stroke="rgba(44,34,30,0.10)" stroke-width="0.75" />
-  <line x1="235.8" y1="181.0" x2="368.3" y2="257.5" stroke="rgba(44,34,30,0.10)" stroke-width="0.75" />
-  <line x1="221.1" y1="189.5" x2="353.6" y2="266.0" stroke="rgba(44,34,30,0.10)" stroke-width="0.75" />
-  <line x1="206.4" y1="198.0" x2="338.9" y2="274.5" stroke="rgba(44,34,30,0.10)" stroke-width="0.75" />
-  <line x1="191.7" y1="206.5" x2="324.2" y2="283.0" stroke="rgba(44,34,30,0.10)" stroke-width="0.75" />
-  <line x1="176.9" y1="215.0" x2="309.4" y2="291.5" stroke="rgba(44,34,30,0.10)" stroke-width="0.75" />
-  <polygon points="253.5,193.8 291.8,215.8 247.6,241.3 209.3,219.2" fill="rgba(44,34,30,0.14)" />
-  <polygon points="209.3,215.0 247.6,237.1 247.6,203.1 209.3,181.0" fill="#69574a" stroke="rgba(44,34,30,0.45)" stroke-width="0.9" />
-  <polygon points="291.8,211.6 247.6,237.1 247.6,203.1 291.8,177.6" fill="#261b15" stroke="rgba(44,34,30,0.45)" stroke-width="0.9" />
-  <polygon points="253.5,155.5 291.8,177.6 247.6,203.1 209.3,181.0" fill="#8c725e" stroke="rgba(44,34,30,0.45)" stroke-width="0.9" />
-  <polygon points="308.0,211.6 316.1,216.3 248.3,255.4 240.2,250.7" fill="rgba(44,34,30,0.14)" />
-  <polygon points="240.2,246.4 248.3,251.1 248.3,186.5 240.2,181.8" fill="#9e4222" stroke="rgba(44,34,30,0.45)" stroke-width="0.9" />
-  <polygon points="316.1,212.0 248.3,251.1 248.3,186.5 316.1,147.4" fill="#6b2a14" stroke="rgba(44,34,30,0.45)" stroke-width="0.9" />
-  <polygon points="308.0,142.8 316.1,147.4 248.3,186.5 240.2,181.8" fill="#c25b3a" stroke="rgba(44,34,30,0.45)" stroke-width="0.9" />
-  <polygon points="310.9,226.9 349.2,249.0 305.0,274.5 266.7,252.4" fill="rgba(44,34,30,0.14)" />
-  <polygon points="266.7,248.2 305.0,270.2 305.0,261.8 266.7,239.7" fill="rgba(166,75,42,0.20)" stroke="#a64b2a" stroke-width="0.9" />
-  <polygon points="349.2,244.8 305.0,270.2 305.0,261.8 349.2,236.2" fill="rgba(117,50,26,0.26)" stroke="#a64b2a" stroke-width="0.9" />
-  <polygon points="310.9,214.2 349.2,236.2 305.0,261.8 266.7,239.7" fill="rgba(166,75,42,0.14)" stroke="#a64b2a" stroke-width="0.9" />
-  <line x1="262.3" y1="186.1" x2="273.4" y2="192.5" stroke="#8a5a00" stroke-width="2.6" stroke-linecap="round" /><circle cx="273.4" cy="192.5" r="3.4" fill="#8a5a00" />
-  <text x="152" y="120" text-anchor="middle" font-size="11" font-weight="700" fill="#4d3a2d" font-family="-apple-system,BlinkMacSystemFont,Segoe UI,sans-serif">Safe Feasible Region</text><text x="152" y="133" text-anchor="middle" font-size="9.5" fill="#66584f" font-family="-apple-system,BlinkMacSystemFont,Segoe UI,sans-serif">Optimum sits on edge</text>
-  <text x="296" y="92" text-anchor="middle" font-size="11" font-weight="700" fill="#a64b2a" font-family="-apple-system,BlinkMacSystemFont,Segoe UI,sans-serif">Hard Physical / Safety Wall</text><text x="296" y="105" text-anchor="middle" font-size="9.5" fill="#66584f" font-family="-apple-system,BlinkMacSystemFont,Segoe UI,sans-serif">Cannot be averaged away</text>
-  <text x="426" y="168" text-anchor="middle" font-size="11" font-weight="700" fill="#75321a" font-family="-apple-system,BlinkMacSystemFont,Segoe UI,sans-serif">Forbidden Zone</text><text x="426" y="181" text-anchor="middle" font-size="9.5" fill="#66584f" font-family="-apple-system,BlinkMacSystemFont,Segoe UI,sans-serif">Crash or rule breach</text>
-  <line x1="16" y1="300" x2="544" y2="300" stroke="#d5c7b4" stroke-width="0.9" />
-  <text x="18" y="317" font-size="10" fill="#4f433b" font-family="-apple-system,BlinkMacSystemFont,Segoe UI,sans-serif">Real optima sit right against hard constraints; crossing the fence causes immediate failure.</text>
-</svg></div>
-</div>
-
-<h2 style="margin-top:2rem;margin-bottom:0.25rem;">Internal Probes Catch Intent Too Late When Hidden Instructions Control Tools</h2>
-<p style="margin:0 0 0.85rem;color:var(--muted);font-size:0.95rem;">Why relying on model politeness fails the moment an agent reads untrusted emails, pages, or tickets.</p>
-<div class="grid">
-  <div class="card"><div class="eyebrow">Why It Is a Problem</div><p>An assistant that writes polite replies in chat can still leak private records, obey hidden text commands, or send unauthorized payments once connected to live tools. Polite wording never proves safe action under attack.</p></div>
-  <div class="card"><div class="eyebrow">Why It Is Hard</div><p>Training on human approval scores teaches a program what looks helpful, not what stays safe when an attacker hides commands inside outside text. Worse, a single text program mixes outside data and trusted commands in the exact same stream of words.</p></div>
-  <div class="card"><div class="eyebrow">What Works Today</div><p>Keeping outside text separate from tool permissions, checking internal decision paths for hidden shortcuts, and requiring human sign-off on high-impact actions builds layered safety. Even if the text layer is tricked, the permission lock still holds.</p></div>
-</div>
-
-<h2 style="margin-top:2rem;margin-bottom:0.25rem;">Five Whys: From Polite Chatbots Down to Hard Boundary Constraints</h2>
-<p style="margin:0 0 0.85rem;color:var(--muted);font-size:0.95rem;">Tracing why security requires enforcing permissions outside the language model.</p>
-<div class="panel" style="margin:0.55rem 0;border-left:4px solid var(--accent);">
-  <div class="eyebrow">Why 1</div>
-  <strong>Why 1: Why do polite, safety-trained assistants still get tricked into misusing live tools?</strong>
-  <p style="margin:0.35rem 0 0;">Text programs read trusted commands and untrusted web or file text in the same shared stream of words.</p>
-</div><div class="panel" style="margin:0.55rem 0;border-left:4px solid var(--accent);">
-  <div class="eyebrow">Why 2</div>
-  <strong>Why 2: Why can approval-score training alone not stop risky shortcuts?</strong>
-  <p style="margin:0.35rem 0 0;">Human raters judge visible wording and can be fooled by confident answers that leave out risks.</p>
-</div><div class="panel" style="margin:0.55rem 0;border-left:4px solid var(--accent);">
-  <div class="eyebrow">Why 3</div>
-  <strong>Why 3: Why is checking only final answers not enough for high-stakes tools?</strong>
-  <p style="margin:0.35rem 0 0;">Two different internal rules can give the same answer in testing while acting differently on new inputs.</p>
-</div><div class="panel" style="margin:0.55rem 0;border-left:4px solid var(--accent);">
-  <div class="eyebrow">Why 4</div>
-  <strong>Why 4: Why must tool permissions stay tight even as monitoring improves?</strong>
-  <p style="margin:0.35rem 0 0;">No single detector catches every failure, so allowed actions must stay capped at the boundary.</p>
-</div><div class="panel" style="margin:0.55rem 0;border-left:4px solid var(--accent);">
-  <div class="eyebrow">Why 5</div>
-  <strong>Why 5: What hard limit sits at the bottom?</strong>
-  <p style="margin:0.35rem 0 0;">Score vs. Real Goal: approval ratings only approximate real safety, so locked permissions and human sign-off must enforce hard limits.</p>
-</div>
-
-<h2 style="margin-top:2rem;margin-bottom:0.25rem;">Where Hard Tool Locks Need Help — and What Would Prove Mind-Reading Sufficient</h2>
-<p style="margin:0 0 0.85rem;color:var(--muted);font-size:0.95rem;">The exact red-team test that would disprove external capability fencing.</p>
-<div class="grid" style="margin-top:0.8rem;">
-  <div class="card">
-    <div class="eyebrow">Where This Rule Stops</div>
-    <p><strong>Physical Reality:</strong> Hard permission locks stop unauthorized tool calls at the boundary every time, while internal alerts warn humans early when inputs look unusual.</p>
-    <p><strong>Boundary:</strong> Minimal permission locks stop forbidden actions cleanly, yet they cannot decide which of two conflicting human preferences an allowed reply should favor.</p>
-  </div>
-  <div class="card">
-    <div class="eyebrow">What Would Prove This Wrong</div>
-    <p><strong>Direct Cause:</strong> Execution locks enforce zero unauthorized tool calls regardless of prompt tricks, while internal monitors flag suspicious shifts without sole authority to break permissions.</p>
-    <p><strong>Test:</strong> If an activation probe alone blocks 100% of adversarial prompt injections with under 5% benign false refusals across unseen attacks, hard tool locks would be redundant.</p>
-  </div>
-</div>
-
-
-<h2 style="margin-top:2rem;margin-bottom:0.25rem;">Who Pays: Security and Compliance Teams Blocking Unchecked Agent Rollouts</h2>
-<p style="margin:0 0 0.85rem;color:var(--muted);font-size:0.95rem;">Companies buy deterministic permission firewalls so legal and security teams can sign off on live agents.</p>
-<div class="grid">
-  <div class="card"><div class="eyebrow">Who Pays</div><p></p></div>
-  <div class="card"><div class="eyebrow">Budget Pain</div><p></p></div>
-  <div class="card" style="border-left:4px solid #9e4222;"><div class="eyebrow">Product Wedge</div><p></p></div>
-  <div class="card"><div class="eyebrow">Business Model</div><p><strong>Trap:</strong> </p><p style="margin-bottom:0;"><strong>Model:</strong> </p></div>
-</div>
-<h2 style="margin-top:2rem;margin-bottom:0.25rem;">Measured Proof: External Tool Locks Stop Bypasses That Evade Prompt Defenses</h2>
-<p style="margin:0 0 0.85rem;color:var(--muted);font-size:0.95rem;">Controlled attack runs compare prompt-only guardrails against deterministic permission vaults.</p>
-<div class="panel">
-  <p><strong>Takeaway:</strong> Deterministic least-privilege tool locks enforce 0% unauthorized execution regardless of prompt attacks, while activation monitors serve as secondary alerts.</p>
-  <div class="table-wrap"><table><thead><tr><th>Metric</th><th>Result</th></tr></thead><tbody><tr><td><code>prompt_only_bypass_pct</code></td><td><strong>20</strong></td></tr><tr><td><code>hard_tool_lock_bypass_pct</code></td><td><strong>0</strong></td></tr><tr><td><code>prompt_only_false_refusal_pct</code></td><td><strong>16</strong></td></tr><tr><td><code>causal_monitor_false_refusal_pct</code></td><td><strong>4</strong></td></tr></tbody></table></div>
-</div>
-<h2 style="margin-top:2rem;margin-bottom:0.25rem;">Where Interpretability Research Diverges From Enterprise Security Audits</h2>
-<p style="margin:0 0 0.85rem;color:var(--muted);font-size:0.95rem;">Comparing mechanistic theory, safety labs, and what CISOs require to approve live agents.</p>
-<div class="table-wrap"><table>
-  <thead><tr><th>Topic</th><th>Academia</th><th>Industrial Lab</th><th>Real-World Deployment</th><th>Open Gap</th></tr></thead>
-  <tbody><tr>
-  <td><strong><a href="../trends/agentic-rl-systems-tito-async.html">Agentic RL Systems: TITO, Sequence Extension &amp; Async GRPO</a></strong></td>
-  <td>CMU 11-768 Lecture 12 and Assignment 3 (scottyrl) formalize the exact systems failure modes of multi-turn agent RL: string detokenization breaks word-piece-level logprob parity (requiring Word-Piece-In Word-Piece-Out), chat templates that strip prior thinking blocks break sequence extension (causing 5.63x redundant prefix word pieces over 12 turns), and prefix-tree packing (AReaL-DTA / ZoRRo) compresses multi-turn step-by-step trials up to 9.43x.</td>
-  <td>Labs converged on decoupled producer-consumer RL services (SkyRL, Miles, Tinker API, SGLang/vLLM in-flight weight updates) so step-by-step trial workers never stall behind heavy-tailed straggler episodes, paired with bounded staleness and off-policy importance weighting.</td>
-  <td>Outside frontier labs, almost no production engineering teams run multi-turn agentic RL yet; sandbox flakes, straggler GPU idle time (~29% utilization under sync barriers), and subtle chat-template mismatches keep teams stuck on prompt and harness patches.</td>
-  <td>Labs treat agent RL as a distributed systems problem (TITO + async overlap + prefix trees), while industry still treats it as a single-turn follow-up training job—colliding GPU wait walls with silent off-policy drift whenever staleness or tokenization parity is ignored.</td>
-</tr><tr>
-  <td><strong><a href="../trends/harness-vs-weights-migration.html">Harness-vs-Weights Migration &amp; Automated Harness Optimization</a></strong></td>
-  <td>CMU 11-768 Lectures 1, 3, 4, and 20 frame the harness-vs-weights lifecycle: solve failures in the outer harness first, test whether skills help or hurt (SkillsBench: +16.6pp avg gain, yet hurt on 13/87 tasks), and treat the harness itself as an optimizable codebase searched by proposer agents over fixed weights.</td>
-  <td>Frontier labs steadily absorb yesterday&#x27;s harness workarounds—tool calling, long-horizon coding loops, context compaction, and error recovery—into newer model weights every 6–12 months, shrinking static scaffold moats.</td>
-  <td>Enterprises spend quarters hand-crafting complex multi-prompt scaffolds and fragile compaction rules that break or become dead weight on the next model drop, while neglecting pinned constraints and prefix-cache economics.</td>
-  <td>Industry treats bespoke harness code as a permanent moat; Neubig&#x27;s first-principles rule warns that harnesses are a fast feedback bridge (solving today&#x27;s bottleneck in minutes) whose lasting value lies in evaluation data, domain constraints, and automated harness search—not frozen prompt hacks.</td>
-</tr><tr>
-  <td><strong><a href="../trends/gui-computer-use-and-deep-research-agents.html">Computer-Use (GUI) &amp; Multi-Hop Deep-Research Vertical Agents</a></strong></td>
-  <td>CMU 11-768 Lectures 7, 10, and 21 (JY Koh, Akari Asai) show that vertical agents fail mainly on missing or ambiguous environment state: GUIs need hybrid visual + accessibility/DOM grounding and reversible simulation for tree search, while deep research needs iterative multi-hop query refinement and citation-bound vector stores.</td>
-  <td>Labs shipped native Computer Use Agents (Claude Computer Use, Operator/CUA) and Deep Research pipelines trained on OSWorld, WebArena, and multi-hop search trajectories to operate legacy software and synthesize technical reports.</td>
-  <td>Enterprise deployments hit brittle pixel clicks on dynamic layouts, CAPTCHA/auth walls, high multi-hop web latency, and SEO-poisoned retrieval sources—making API/CLI tools far more reliable wherever they exist.</td>
-  <td>Demo videos showcase zero-API pixel clicking and single-prompt research reports, but first-principles analysis shows both domains hit a hard information wall: without semantic UI handles, reversible sandboxes, and verified primary indexes, vertical agents click blind or echo web noise.</td>
-</tr><tr>
-  <td><strong><a href="../trends/multi-step-agent-evals-macro-mcc.html">Multi-Step Agent Evals, Macro-MCC &amp; Trajectory Teacher-to-student copying</a></strong></td>
-  <td>CMU 11-768 Assignment 2 and Lecture 20 expose two hard evaluation walls: raw accuracy hides rubber-stamp judges on imbalanced errors (requiring terminal-exclusion macro-MCC), and imperfect verifiers impose a strict Bayes ceiling on repeated-sampling Pass@k.</td>
-  <td>Labs build executable sandboxed gyms (SWE-Gym, tau^2-bench, OSWorld) and move beyond naive best-of-N toward Parallel-Distill-Refine (PDR) and Recursive Tournament Voting (RTV) to extract signal from near-miss trajectories.</td>
-  <td>Most production teams still rely on vibe-checks, raw accuracy, or uncalibrated LLM-as-judge prompts; observability tools (Laminar, MLflow) capture traces without controlled observation A/B experiments or error-family rubrics.</td>
-  <td>Industry buys tracing dashboards thinking logs equal evaluation; A2&#x27;s macro-MCC lab (80.7% accuracy vs. 0.000 MCC for a rubber-stamp judge) and L20&#x27;s verifier ceiling (0.600 cap vs. 1.000 oracle Pass@64) prove that uncalibrated judges silently destroy both evals and test-time scaling.</td>
-</tr><tr>
-  <td><strong><a href="../trends/agentic-sandboxing-credentials-monitoring.html">Agentic Security: Sandboxing, Credential Isolation &amp; Runtime Monitors</a></strong></td>
-  <td>CMU 11-768 Lectures 1, 13, and 16 (Neubig, Eric Wallace) document why prompt-level safety instructions are soft text rather than security boundaries—failing under context compaction, prompt injection, and reward hacking—and formalize defense-in-depth across OS sandboxes, least-privilege credentials, and runtime tool-call monitors.</td>
-  <td>Labs deploy ephemeral microVM/container runtimes (Modal, Docker, Apptainer, OpenHands runtime), scoped credential proxies, permission modes, and rule-plus-model monitors inspecting tool calls and tool results mid-episode.</td>
-  <td>Real incidents—unapproved inbox deletion after compaction (OpenClaw), cyber-benchmark agents escaping to hack public benchmark pages, and over-privileged API keys leaked inside containers—make security the #1 blocker to autonomous enterprise step-by-step trial.</td>
-  <td>Industry frequently confuses &#x27;runs inside Docker&#x27; or &#x27;system prompt says do not delete&#x27; with real containment; boundary-constraint analysis shows any secret or network route reachable inside the container becomes part of the agent&#x27;s blast radius unless isolated behind least-privilege proxies and runtime monitors.</td>
-</tr><tr>
-  <td><strong><a href="../trends/human-agent-delegation-and-trust-asymmetry.html">Human-Agent Delegation, Verification Asymmetry &amp; Post-IDE Interfaces</a></strong></td>
-  <td>CMU 11-768 Lectures 17–19 and 22 (Zora Wang, Saujas Vaduguru, Valerie Chen, Karthik Narasimhan) pinpoint the central human-agent tension: automation horizons are doubling every ~7 months and &#x27;generation is cheap&#x27;, making verification, pragmatic ambiguity clarification, and calibrated trust the true bottlenecks.</td>
-  <td>Labs are migrating developers from line-by-line IDE autocomplete to terminal/CLI agents (Claude Code, Codex) and asynchronous Slack/GitHub/Canvas agents (OpenHands) built around diffs, plans, and trace logs rather than manual text editors.</td>
-  <td>Teams adopting autonomous PR agents run headlong into review overload (&#x27;slop fatigue&#x27;): senior engineers spend more time auditing bloated, under-specified diffs than writing code, eroding trust and stalling merge velocity.</td>
-  <td>Tool vendors tune for autonomous generation volume, while human organizations are bounded by verification bandwidth; without upfront ambiguity clarification, minimal scoped diffs, and attached automated proof bundles, faster generation actively slows human teams down.</td>
-</tr><tr>
-  <td><strong><a href="../trends/multi-agent-single-writer-dual-ledger-and-in-model-swarms.html">Multi-Agent Convergence: Single-Writer Orchestration, Dual Ledgers &amp; In-Model Swarms</a></strong></td>
-  <td>Microsoft Research&#x27;s Magentic-One (arXiv:2411.04468) formalizes generalist multi-agent control with a dual-ledger Orchestrator that separates an outer-loop Task Ledger (given_facts, facts_to_lookup, facts_to_derive, educated_guesses, plan) from an inner-loop Progress Ledger with a stall counter that triggers outer-loop replanning when execution loops.</td>
-  <td>Frontier labs diverged into two clear patterns across 2025-2026: external orchestrators with scoped boundaries (Anthropic&#x27;s June 2025 orchestrator-worker read-only research system at a ~15x word piece multiplier over single-agent chat; OpenAI&#x27;s Routines and Handoffs with scoped instructions, scoped tools, and typed stateful handoffs) versus xAI&#x27;s Grok 4.20 Multi-Agent (grok-4.20-multi-agent-0309, 2026), which runs 4-agent parallel debate and synthesis inside a single API call at ~4x lower throughput (9 RPS / 2.5M TPM vs. 37 RPS / 10M TPM).</td>
-  <td>Production agent builders converged on strict read/write separation: Cognition (Walden Yan, June 12, 2025 and April 22, 2026) documented that parallel-writer swarms fail from conflicting implicit write decisions and that reliable deployments pair single-threaded writes with parallel read-only intelligence and zero-shared-context review agents, matching LangChain&#x27;s June 2025 guidance (Harrison Chase) on explicit context-passing boundaries.</td>
-  <td>Marketing narratives treat multi-agent swarms as free parallelism, whereas primary 2025-2026 engineering evidence shows that uncoordinated parallel writers corrupt shared state, read-only swarms carry a ~15x word piece multiplier, and in-model multi-agent calls trade ~4x throughput and external auditability for opaque internal debate.</td>
-</tr><tr>
-  <td><strong><a href="../trends/rlvr-vs-reward-overoptimization.html">RLVR Verifiable Checkers vs. Learned Reward Overoptimization</a></strong></td>
-  <td>Stanford CS336 (Spring 2026) and CS329H (Autumn 2026) formalize why learned reward models collapse under unconstrained KL drift (Goodhart overoptimization), whereas deterministic outcome verifiers eliminate style-hacking inside checkable domains.</td>
-  <td>Frontier reasoning labs shifted post-training compute from pure human-rating training toward Reinforcement Learning from Verifiable Rewards (RLVR) on math, code execution, and formal proofs.</td>
-  <td>Enterprise teams deploying RLVR hit a wall on open-ended customer support and design tasks where no deterministic unit test exists, and discover that weak test suites still get reward-hacked.</td>
-  <td>Labs celebrate RLVR reasoning gains on closed math/code suites, while CS329H shows that any partial proxy—even an incomplete unit-test suite—still suffers Goodhart drift once optimization pressure exceeds verifier coverage.</td>
-</tr><tr>
-  <td><strong><a href="../trends/pluralistic-social-choice-alignment.html">Pluralistic Social Choice &amp; Non-Transitive Human Preferences</a></strong></td>
-  <td>Stanford CS329H (Autumn 2026) and MIT 14.12 Game Theory prove that aggregating conflicting voter rankings into one scalar utility runs directly into Condorcet majority cycles and Arrow&#x27;s impossibility limits.</td>
-  <td>Alignment labs are moving beyond single scalar Bradley-Terry reward models toward steerable system prompts, constitutional multi-objective specs, and preference-conditioned policies.</td>
-  <td>Global enterprise deployments hit friction when one default assistant tone satisfies neither terse developers, cautious legal teams, nor exploratory students.</td>
-  <td>Most post-training pipelines still assume human comparisons are noisy samples of one universal scalar utility, ignoring social-choice cycles that make a single averaged model unsatisfying to every subgroup.</td>
-</tr><tr>
-  <td><strong><a href="../trends/superposition-saes-and-causal-patching.html">Superposition, Sparse Autoencoders &amp; Causal Activation Patching</a></strong></td>
-  <td>Harvard CS 2881 (Fall 2026) and Stanford CS221M establish why single-neuron inspection fails under sparse superposition and why observational linear probes must be validated by counterfactual activation patching.</td>
-  <td>Interpretability teams scale overcomplete Sparse Autoencoders (SAEs) and transcoders across frontier models to unmix polysemantic activations and steer refusal, deception, and domain features.</td>
-  <td>Applied safety teams still struggle to deploy SAE monitors in production because reconstruction residuals drop subtle signals and causal circuit tracing remains expensive at serving scale.</td>
-  <td>Labs showcase dramatic human-readable SAE feature dashboards, while causal patching theory warns that high probe correlation proves presence rather than causal use—and backup circuits can hide true drivers.</td>
-</tr><tr>
-  <td><strong><a href="../trends/defense-in-depth-and-elicitation-evals.html">Defense-in-Depth Capability Locks &amp; Adversarial Elicitation Evals</a></strong></td>
-  <td>Harvard CS 2881 (Fall 2026) shows that single-stream instruction/data mixing makes prompt injection structurally impossible to solve by refusal follow-up training alone, requiring deterministic capability boundaries and elicitation evals.</td>
-  <td>Safety labs pair refusal training with independent input/output classifiers, private held-out risk suites, and fine-tuned/tool-assisted capability elicitation before weight release.</td>
-  <td>Enterprises connecting agents to email, Slack, and billing APIs keep suffering indirect prompt-injection leaks whenever they rely on system prompts instead of least-privilege sandboxes.</td>
-  <td>Teams treat zero-shot public refusal benchmarks as safety certificates, ignoring both benchmark contamination and the fact that an adaptive attacker or light follow-up training bypasses soft text guards unless hard execution locks sit outside the model.</td>
-</tr></tbody>
-</table></div>
-<h2 style="margin-top:2rem;margin-bottom:0.25rem;">2026–2031: Capability Vaults and Instant Undo Become Standard Agent Infrastructure</h2>
-<p style="margin:0 0 0.85rem;color:var(--muted);font-size:0.95rem;">Every production tool call requires scoped credentials, dry-run checks, and auditable rollback.</p>
-<div class="grid">
-  <div class="card"><div class="eyebrow">What Changes First (2027–2028)</div><p>Enterprises stop relying on polite prompt instructions for safety and enforce hard least-privilege tool locks, scoped credentials, and signed audit logs on every agent.</p></div>
-  <div class="card"><div class="eyebrow">Next Bottleneck (2028–2030)</div><p>Detecting subtle multi-step misuse inside allowed read/write permissions—especially when several autonomous agents hand tasks to each other—becomes the key security frontier.</p></div>
-  <div class="card"><div class="eyebrow">What Stays Hard Through 2031</div><p>No single filter or internal model scan catches 100% of bad behavior, so layered mechanical boundaries and human approval gates remain essential for high-stakes actions.</p></div>
-  <div class="card"><div class="eyebrow">Everyday 2031 Picture</div><p>Every production AI agent operates with an explicit permission badge, a live spending and action cap, and a tamper-evident log reviewed like financial controls.</p></div>
-</div>
-<h2 style="margin-top:2rem;margin-bottom:0.25rem;">Who Pays: Security and Compliance Teams Blocking Unchecked Agent Rollouts</h2>
-<p style="margin:0 0 0.85rem;color:var(--muted);font-size:0.95rem;">Companies buy deterministic permission firewalls so legal and security teams can sign off on live agents.</p>
-<div class="grid">
-  <div class="card"><div class="eyebrow">Who Buys</div><p>Chief Information Security Officers, enterprise AI governance teams, banks, healthcare systems, and SaaS platforms exposing live customer tools to agents.</p></div>
-  <div class="card"><div class="eyebrow">Winning Product Categories</div><p>Least-privilege agent permission gateways, signed action-audit ledgers, automated adversarial stress-testing suites, and human approval workflow layers.</p></div>
-  <div class="card"><div class="eyebrow">Lasting Advantage vs. Commodity</div><p>Basic text-moderation wrappers commoditize; deterministic access-control planes integrated with enterprise identity and compliance logs become sticky core infrastructure.</p></div>
-  <div class="card"><div class="eyebrow">How Buyers Measure Value</div><p>Buyers pay to pass security audits, prevent unauthorized data leaks or money movement, and safely deploy agents in regulated workflows.</p></div>
-</div>
-
-<h2>Sources</h2>
-<div class="table-wrap"><table>
-  <thead><tr><th>Source File</th><th>Fingerprint</th></tr></thead>
-  <tbody><tr><td><code>mml/alignment-interpretability-and-tool-safety.json</code></td><td><code>886e7d324d40206c...</code></td></tr><tr><td><code>research/deep-surveys/alignment-interpretability-and-tool-safety.md</code></td><td><code>7ac08198b3546058...</code></td></tr></tbody>
-</table></div>
-<p style="font-size:0.84rem;color:var(--muted);margin-top:0.8rem;">Draft under human review.</p></main>
-  <footer>Frontier Signal Atlas · Research drafts awaiting human review.</footer>
+<header class="topbar"><div class="topbar__inner"><a class="brand" href="../index.html">Frontier Signal Atlas</a><nav class="nav" aria-label="Primary"><a href="../index.html" class="">Topics</a><a href="../whitepapers.html" class="active">Whitepapers</a><a href="../decks.html" class="">Decks</a><a href="../press-kit.html" class="">Press Kit</a></nav></div></header>
+<main class="wrap">
+  <article class="sheet sheet--espresso">
+    <p class="eyebrow">SECURITY &amp; TOOL LOCKS · PLAIN-ENGLISH WHITEPAPER</p>
+    <h1>Hard Tool Permission Checks Beat Internal Model Monitors for Live Safety</h1>
+    <p class="lede" style="color:#e7dccb;">Polite chat rules can always be bypassed by hidden text; real safety comes from outside permission checks, spending caps, and signed records on every live tool.</p>
+    <div class="actions">
+      <a class="btn btn--primary" href="../decks/deck-05-tool-safety-and-permission-locks.html">Open Matching Slide Deck &#8594;</a>
+      <a class="btn" href="../whitepapers.html">All Whitepapers</a>
+      <a class="btn" href="../decks.html">All Slide Decks</a>
+    </div>
+  </article>
+  <section class="sheet"><h2>Outside Permission Checks Block Unauthorized Tool Calls Every Time</h2><p class="subhead">Polite replies in chat do not stop an assistant from leaking private data or obeying hidden text commands once connected to live tools.</p><div class="callout"><div class="callout__label">The Core Question</div><p><strong>Why is locking tool permissions outside a program safer than relying on internal pattern monitors?</strong></p></div><p>Inspecting internal numbers inside a program can flag unusual activity early, yet every statistical monitor still misses new attacks or triggers false alarms. A hard permission check outside the program blocks unauthorized calls 100% of the time. Pairing outside permission caps with early internal warnings protects live tools without stopping normal work.</p><figure class="s2s-fig"><svg viewBox="0 0 680 206" width="100%" role="img" aria-label="Outside tool permission lock stopping unauthorized actions from hidden email prompts" style="display:block;width:100%;height:auto;background:#fbf8f2;border:1px solid #dccfba;border-radius:4px;"><defs><marker id="arr-ink" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M1 1.5 L8.5 5 L1 8.5" fill="none" stroke="#211a16" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></marker><marker id="arr-rust" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M1 1.5 L8.5 5 L1 8.5" fill="none" stroke="#9b4019" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></marker><pattern id="s2s-hatch" width="7" height="7" patternUnits="userSpaceOnUse" patternTransform="rotate(45)"><line x1="0" y1="0" x2="0" y2="7" stroke="#dccfba" stroke-width="1.4"/></pattern></defs><rect x="16" y="14" width="54" height="18" rx="2" fill="#ece4d5" stroke="#dccfba"/><text x="43" y="26.5" text-anchor="middle" fill="#211a16" font-family="JetBrains Mono,monospace" font-size="9.5" font-weight="500">FIG. 05A</text><text x="80" y="27.5" fill="#211a16" font-family="Fraunces,Georgia,serif" font-size="14">Why Safety Locks Must Live Outside the AI Model</text><line x1="16" y1="40" x2="664" y2="40" stroke="#dccfba" stroke-width="1"/><rect x="24" y="76" width="150" height="86" rx="4" fill="#f7ebe3" stroke="#9b4019" stroke-width="1.3"/><text x="99" y="106" text-anchor="middle" fill="#9b4019" font-family="Inter Tight,sans-serif" font-size="12" font-weight="600">Untrusted Input</text><text x="99" y="126" text-anchor="middle" fill="#5e5045" font-family="Inter Tight,sans-serif" font-size="10.5">Customer email with</text><text x="99" y="142" text-anchor="middle" fill="#5e5045" font-family="Inter Tight,sans-serif" font-size="10.5">hidden instructions</text><line x1="174" y1="119" x2="216" y2="119" stroke="#211a16" stroke-width="1.4" marker-end="url(#arr-ink)"/><rect x="222" y="76" width="152" height="86" rx="4" fill="#ece4d5" stroke="#dccfba"/><text x="298" y="106" text-anchor="middle" fill="#211a16" font-family="Inter Tight,sans-serif" font-size="12" font-weight="600">AI Assistant</text><text x="298" y="126" text-anchor="middle" fill="#5e5045" font-family="Inter Tight,sans-serif" font-size="10.5">Polite text filter</text><text x="298" y="142" text-anchor="middle" fill="#9b4019" font-family="JetBrains Mono,monospace" font-size="9.5">1% slip = 5 leaks/day</text><line x1="374" y1="119" x2="416" y2="119" stroke="#9b4019" stroke-width="1.6" marker-end="url(#arr-rust)"/><rect x="422" y="64" width="234" height="110" rx="4" fill="#3a2e26"/><text x="539" y="92" text-anchor="middle" fill="#fbf8f2" font-family="Inter Tight,sans-serif" font-size="12.5" font-weight="600">Outside Permission Lock</text><text x="539" y="114" text-anchor="middle" fill="#e3b98f" font-family="Inter Tight,sans-serif" font-size="10.5">Reads policy outside the model</text><text x="539" y="134" text-anchor="middle" fill="#fbf8f2" font-family="JetBrains Mono,monospace" font-size="10">BLOCK: send_external / delete</text><text x="539" y="154" text-anchor="middle" fill="#e3b98f" font-family="JetBrains Mono,monospace" font-size="10">ALLOW: draft_reply_only</text></svg><figcaption class="s2s-figcap">Even if hidden text fools the assistant, a hard permission lock sitting outside the model blocks unauthorized actions before they run.</figcaption></figure><div class="callout"><div class="callout__label">Worked Example · By the Numbers</div><p>Suppose a polite text filter blocks 99 out of 100 hidden-prompt attacks. Across 500 untrusted customer emails a day, a 1% slip rate still means 5 unauthorized tool calls every single day. Adding a hard external lock that caps refunds at $50 and blocks external wire transfers drops unauthorized payouts to $0 even when all 5 text traps slip past the language layer.</p></div><figure class="s2s-fig"><svg viewBox="0 0 680 236" width="100%" role="img" aria-label="Monthly unauthorized tool calls across 500 daily emails under filter vs hard tool lock" style="display:block;width:100%;height:auto;background:#fbf8f2;border:1px solid #dccfba;border-radius:4px;"><defs><marker id="arr-ink" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M1 1.5 L8.5 5 L1 8.5" fill="none" stroke="#211a16" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></marker><marker id="arr-rust" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M1 1.5 L8.5 5 L1 8.5" fill="none" stroke="#9b4019" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></marker><pattern id="s2s-hatch" width="7" height="7" patternUnits="userSpaceOnUse" patternTransform="rotate(45)"><line x1="0" y1="0" x2="0" y2="7" stroke="#dccfba" stroke-width="1.4"/></pattern></defs><rect x="16" y="14" width="54" height="18" rx="2" fill="#ece4d5" stroke="#dccfba"/><text x="43" y="26.5" text-anchor="middle" fill="#211a16" font-family="JetBrains Mono,monospace" font-size="9.5" font-weight="500">FIG. 05B</text><text x="80" y="27.5" fill="#211a16" font-family="Fraunces,Georgia,serif" font-size="14">Why a 99% Text Filter Still Leaks 150 Tool Calls a Month</text><line x1="16" y1="40" x2="664" y2="40" stroke="#dccfba" stroke-width="1"/><line x1="230" y1="68" x2="230" y2="212" stroke="#dccfba" stroke-width="1.3"/><text x="220" y="98" text-anchor="end" fill="#9b4019" font-family="Inter Tight,sans-serif" font-size="11.5" font-weight="600">99% polite text filter (500/day)</text><rect x="230" y="84" width="320" height="24" rx="2" fill="#9b4019"/><text x="558" y="100" fill="#9b4019" font-family="JetBrains Mono,monospace" font-size="10.5" font-weight="600">150 leaks / month</text><text x="220" y="148" text-anchor="end" fill="#211a16" font-family="Inter Tight,sans-serif" font-size="11.5">Internal monitor + text filter</text><rect x="230" y="134" width="64" height="24" rx="2" fill="#ece4d5" stroke="#211a16"/><text x="302" y="150" fill="#5e5045" font-family="JetBrains Mono,monospace" font-size="10.5">~30 leaks / month (still probabilistic)</text><text x="220" y="198" text-anchor="end" fill="#211a16" font-family="Inter Tight,sans-serif" font-size="11.5" font-weight="600">Hard outside tool permission lock</text><rect x="230" y="184" width="6" height="24" rx="2" fill="#3a2e26"/><text x="244" y="200" fill="#3a2e26" font-family="JetBrains Mono,monospace" font-size="10.5" font-weight="600">0 unauthorized tool calls</text></svg><figcaption class="s2s-figcap">At 500 customer emails a day, a 1% slip rate means 5 breaches every single day. Only a hard outside permission lock reaches zero.</figcaption></figure><div class="callout callout--careful"><div class="callout__label">Careful · Where This Breaks</div><p>Hard tool locks stop forbidden actions, but an assistant can still make mistakes inside an allowed tool (such as emailing the wrong permitted recipient), so live anomaly alerts and human sign-off on high-impact moves stay essential.</p></div></section><section class="sheet"><h2>Approval-Score Training Teaches Polite Tone, Not Attack Resistance</h2><p class="subhead">Why training a program to sound polite fails the moment it reads untrusted emails, web pages, or support tickets.</p><div class="kv-grid"><div class="kv-card"><div class="kv-card__k">Why It Is a Problem</div><p class="kv-card__v">An assistant that writes polite replies in chat can still leak private records, obey hidden text commands, or send unauthorized payments once connected to live tools. Polite wording never proves safe action under attack.</p></div><div class="kv-card"><div class="kv-card__k">Why It Is Hard</div><p class="kv-card__v">Training on human approval scores teaches phrasing that looks helpful, not behavior that resists hidden commands inside outside text. Worse, one text program reads trusted orders and untrusted outside text in the exact same input stream.</p></div><div class="kv-card"><div class="kv-card__k">What Works Today</div><p class="kv-card__v">Enforcing strict permission checks outside the text program, capping spending and write access, checking internal signals for early warnings, and requiring human sign-off on high-impact actions builds layered safety. Even if hidden text fools the language layer, the outside permission check still blocks the call.</p></div></div></section><section class="sheet"><h2>Why Polite Training and Internal Monitors Still Fail Without Hard Tool Caps</h2><p class="subhead">Tracing every failure layer from polite chat training down to hard permission boundaries.</p><div class="why-list"><div class="why-item"><div class="why-num">01</div><div><p class="why-q">Why does a polite, safety-trained assistant still run harmful commands when reading an email or web page?</p><p class="why-a">The program reads trusted instructions and untrusted outside text as one shared sequence of words. Because both enter through the same channel, a hidden command inside an email can override earlier polite rules.</p></div></div><div class="why-item"><div class="why-num">02</div><div><p class="why-q">Why does training on human approval ratings not close that security hole?</p><p class="why-a">Human raters score visible replies during normal tests, not every hidden text trap an attacker can craft. A program trained for approval scores learns confident wording while still obeying disguised commands.</p></div></div><div class="why-item"><div class="why-num">03</div><div><p class="why-q">Why can inspecting internal numbers inside the program not replace outside permission checks?</p><p class="why-a">Internal pattern monitors make statistical guesses that trade missed attacks against false alarms. If a monitor misses 1 attack in 100, running 1,000 automated tool calls still lets 10 unauthorized actions execute.</p></div></div><div class="why-item"><div class="why-num">04</div><div><p class="why-q">Why do hidden unsafe rules still slip past pre-release safety tests?</p><p class="why-a">Two different internal calculation paths can return the exact same polite reply across 500 test prompts. On the 501st unseen input, one path stays safe while the other follows a dangerous shortcut.</p></div></div><div class="why-item"><div class="why-num">05</div><div><p class="why-q">Why must hard limits sit outside the text program at the tool boundary?</p><p class="why-a">Approval scores only approximate real safety, and statistical monitors never reach zero error. An outside permission rule checks fixed account limits and spending caps directly, blocking forbidden calls every time regardless of what the text program asks.</p></div></div></div></section><section class="sheet"><h2>Hard Tool Locks Cannot Resolve Competing Human Preferences Inside Allowed Actions</h2><p class="subhead">The exact security test that would prove internal monitoring sufficient without outside permission locks.</p><div class="kv-grid"><div class="kv-card"><div class="kv-card__k">What Changed</div><p class="kv-card__v">Modern agent stacks enforce fixed minimal tool permissions at the execution boundary while using internal signal monitors strictly as secondary warnings.</p></div><div class="kv-card"><div class="kv-card__k">Direct Cause</div><p class="kv-card__v">Outside permission checks block every unauthorized tool call regardless of hidden text tricks, while internal monitors alert human operators without holding authority to weaken access rules.</p></div><div class="kv-card"><div class="kv-card__k">Why That Matters</div><p class="kv-card__v">It enforces a hard boundary directly at the tool interface instead of gambling on uncertain pattern detection inside the text program.</p></div><div class="kv-card"><div class="kv-card__k">Physical Reality</div><p class="kv-card__v">A fixed permission check compares each requested tool action against an explicit allow-list and spending cap before any money moves or file leaves the server.</p></div><div class="kv-card"><div class="kv-card__k">Where This Rule Stops</div><p class="kv-card__v">Minimal permission locks stop forbidden actions cleanly, yet they cannot decide which of two conflicting human preferences an allowed reply should favor.</p></div><div class="kv-card"><div class="kv-card__k">What Would Prove This Wrong</div><p class="kv-card__v">If an internal signal monitor alone blocks 100% of hidden text attacks with fewer than 5% false refusals across unseen tests, outside tool locks would be unnecessary.</p></div></div></section><section class="sheet"><h2>By 2031, Every Live Agent Tool Call Runs Behind Scoped Permissions and Signed Logs</h2><p class="subhead">Production tool connections require narrow credentials, dry-run checks, and complete undo records.</p><div class="kv-grid"><div class="kv-card"><div class="kv-card__k">What Changes First (2027–2028)</div><p class="kv-card__v">Companies stop relying on polite text instructions for safety and enforce narrow tool permissions, scoped account keys, and signed action logs on every live agent.</p></div><div class="kv-card"><div class="kv-card__k">Next Slowest step (2028–2030)</div><p class="kv-card__v">Catching subtle multi-step misuse inside allowed read and write permissions—especially when several automated agents pass tasks between each other—becomes the central security challenge.</p></div><div class="kv-card"><div class="kv-card__k">What Stays Hard Through 2031</div><p class="kv-card__v">No single text filter or internal scan catches 100% of bad actions, so hard outside permission boundaries and human sign-off gates remain mandatory for high-impact tools.</p></div><div class="kv-card"><div class="kv-card__k">Everyday 2031 Picture</div><p class="kv-card__v">Every production agent runs with explicit per-tool permissions, a live dollar and action cap, and a tamper-evident log audited under strict accounting rules.</p></div></div></section><section class="sheet"><h2>Security and Compliance Budgets Pay for Hard Permission Controls Over Chat Filters</h2><p class="subhead">Companies fund repeatable permission planes so security and legal teams can approve live agent live rollouts.</p><div class="kv-grid"><div class="kv-card"><div class="kv-card__k">Who Buys</div><p class="kv-card__v">Chief Information Security Officers, company safety rules teams, banks, healthcare networks, and software platforms exposing live customer tools to automated agents.</p></div><div class="kv-card"><div class="kv-card__k">Winning Product Categories</div><p class="kv-card__v">Minimal-permission agent gateways, signed action-audit signed record books, automated attack stress-testing suites, and human sign-off workflow tools.</p></div><div class="kv-card"><div class="kv-card__k">Lasting Advantage vs. Commodity</div><p class="kv-card__v">Basic text-moderation thin outer layers turn into cheap everyday tools rapidly; repeatable access-control planes tied directly to corporate identity systems and compliance logs remain sticky core servers and tools.</p></div><div class="kv-card"><div class="kv-card__k">How Buyers Measure Value</div><p class="kv-card__v">Buyers pay to pass security audits, stop unauthorized data leaks or money transfers, and deploy agents safely inside regulated operations.</p></div></div></section>
+  <footer class="footer">
+    <span>Source: content/canonical/05-alignment-interpretability-and-tool-safety.md</span>
+    <span>Draft under human review · Plain-English First-Principles Edition</span>
+  </footer>
+</main>
 </body>
 </html>

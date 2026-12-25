@@ -41,6 +41,7 @@ COCOA_MUTED = QUIET
 COCOA_DARK = MUTE
 ESPRESSO_DEEP = INK
 CREMA = LINE_STRONG
+RUST_ACCENT = RUST
 
 FONT_DISPLAY = "'Source Serif 4', Georgia, serif"
 FONT_SANS = "Inter, 'IBM Plex Sans', sans-serif"
@@ -190,6 +191,30 @@ PLATE_CATALOG: dict[str, dict[str, str]] = {
         "metric": "3 Value Layers",
         "accent": ESPRESSO,
         "summary": "Separates the crowded thin chat layer and shared base models from the lasting physical, security, and check layer.",
+    },
+    "modular_building_blocks": {
+        "id": "modular_building_blocks",
+        "title": "Six Reusable Modular Building Blocks",
+        "category": "Platform Modules",
+        "metric": "6 Snap-In Blocks",
+        "accent": ESPRESSO,
+        "summary": "Six reusable platform modules snapping onto one shared baseplate, anchored by an independent Human Review Gate.",
+    },
+    "platform_end_to_end_flow": {
+        "id": "platform_end_to_end_flow",
+        "title": "From Raw Question to Audited Outcome",
+        "category": "Platform Pipeline",
+        "metric": "6 Audited Stages",
+        "accent": ESPRESSO,
+        "summary": "End-to-end flow from initial question and source fingerprints through causal checks and blind human sign-off to published briefs.",
+    },
+    "field_trends_subtrends_map": {
+        "id": "field_trends_subtrends_map",
+        "title": "Where Six Technology Fields Head (2026 → 2031)",
+        "category": "Field Outlook",
+        "metric": "6 Fields · 2026 → 2031",
+        "accent": ESPRESSO,
+        "summary": "Compares today's hard wall against the next-five-year shift across six core technology fields in plain everyday words.",
     },
 }
 
@@ -713,7 +738,7 @@ def _render_architecture_two_plane(subtitle: str = "") -> str:
         f'<rect x="28" y="246" width="388" height="28" rx="8" fill="{COCOA_DARK}"/>'
         f'<text x="44" y="264" fill="{CREAM_CANVAS}" font-family="{FONT_MONO}" font-size="9.5" font-weight="700">PLANE 2 · HARDWARE &amp; RUN PLANE</text>'
         f'<rect x="44" y="286" width="112" height="74" rx="5" fill="{PAPER}" stroke="{BORDER}"/>'
-        f'<text x="100" y="310" text-anchor="middle" fill="{ESPRESSO_DEEP}" font-family="{FONT_SANS}" font-size="10.5" font-weight="700">Zero-GPU Labs</text>'
+        f'<text x="100" y="310" text-anchor="middle" fill="{ESPRESSO_DEEP}" font-family="{FONT_SANS}" font-size="10.5" font-weight="700">Laptop Math Checks</text>'
         f'<text x="100" y="327" text-anchor="middle" fill="{COCOA_MUTED}" font-family="{FONT_SANS}" font-size="9">Repeatable</text>'
         f'<text x="100" y="341" text-anchor="middle" fill="{COCOA_MUTED}" font-family="{FONT_SANS}" font-size="9">Math Checks</text>'
         f'<rect x="166" y="286" width="112" height="74" rx="5" fill="{PAPER}" stroke="{BORDER}"/>'
@@ -734,7 +759,7 @@ def _render_architecture_two_plane(subtitle: str = "") -> str:
         f'<rect x="454" y="76" width="162" height="30" rx="8" fill="{RUST}"/>'
         f'<text x="535" y="95" text-anchor="middle" fill="{PAPER}" font-family="{FONT_MONO}" font-size="9" font-weight="700">HUMAN REVIEW &amp; LOG</text>'
         f'<rect x="468" y="120" width="134" height="62" rx="5" fill="{PAPER}" stroke="{RUST}" stroke-width="1"/>'
-        f'<text x="535" y="141" text-anchor="middle" fill="{ESPRESSO_DEEP}" font-family="{FONT_SANS}" font-size="10.5" font-weight="700">Human Meaning</text>'
+        f'<text x="535" y="141" text-anchor="middle" fill="{ESPRESSO_DEEP}" font-family="{FONT_SANS}" font-size="10.5" font-weight="700">Independent Human</text>'
         f'<text x="535" y="156" text-anchor="middle" fill="{ESPRESSO_DEEP}" font-family="{FONT_SANS}" font-size="10.5" font-weight="700">Review Gate</text>'
         f'<text x="535" y="173" text-anchor="middle" fill="{RUST}" font-family="{FONT_MONO}" font-size="8.4" font-weight="700">Locked Until Signed</text>'
         f'<line x1="535" y1="182" x2="535" y2="206" stroke="{ESPRESSO}" stroke-width="1.5"/>'
@@ -1610,6 +1635,306 @@ def _render_diagram_build_vs_buy_moat(subtitle: str = "") -> str:
     )
 
 
+# ---------------------------------------------------------------------------
+# 19. modular_building_blocks
+# ---------------------------------------------------------------------------
+
+def _render_modular_building_blocks(subtitle: str = "") -> str:
+    pid = "modular_building_blocks"
+    ox, oy, sc = 320.0, 232.0, 23.0
+    parts: list[str] = []
+
+    # Shared modular baseplate slab (quiet sand ground + recessed grid lines)
+    parts.append(
+        _iso_box(-5.2, -3.3, -0.55, 10.4, 6.6, 0.55, ox, oy, sc, SAND, FACE_LEFT, FACE_RIGHT, LINE_STRONG, 1.1)
+    )
+    # Subtle rail seams on top of the shared baseplate
+    for gx in (-1.65, 1.65):
+        a = _iso_pt(gx, -3.2, 0.0, ox, oy, sc)
+        b = _iso_pt(gx, 3.2, 0.0, ox, oy, sc)
+        parts.append(f'<line x1="{a[0]}" y1="{a[1]}" x2="{b[0]}" y2="{b[1]}" stroke="{LINE_STRONG}" stroke-width="0.9" stroke-dasharray="3 2"/>')
+    ra = _iso_pt(-5.1, 0.0, 0.0, ox, oy, sc)
+    rb = _iso_pt(5.1, 0.0, 0.0, ox, oy, sc)
+    parts.append(f'<line x1="{ra[0]}" y1="{ra[1]}" x2="{rb[0]}" y2="{rb[1]}" stroke="{LINE_STRONG}" stroke-width="0.9" stroke-dasharray="3 2"/>')
+
+    # Painter's order (back to front by x + y) for 5 neutral 3-tone paper blocks + 1 rust focal block
+    neutral_blocks = [
+        ("1", -4.6, -2.7, 1.30),
+        ("4", -4.6, 0.5, 1.40),
+        ("2", -1.3, -2.7, 1.40),
+        ("5", -1.3, 0.5, 1.50),
+        ("3", 2.0, -2.7, 1.50),
+    ]
+    for num, bx, by, bz in neutral_blocks:
+        # Alignment socket pad on baseplate
+        parts.append(_iso_box(bx - 0.12, by - 0.12, 0.0, 2.84, 2.44, 0.14, ox, oy, sc, PAPER, LINE, LINE_STRONG, LINE_STRONG, 0.8))
+        # Main modular block
+        parts.append(_iso_box(bx, by, 0.14, 2.6, 2.2, bz, ox, oy, sc, FACE_TOP, FACE_LEFT, FACE_RIGHT, ESPRESSO_DEEP, 1.1))
+        # Top cap accent bar
+        parts.append(_iso_box(bx + 0.35, by + 0.35, 0.14 + bz, 1.9, 1.5, 0.16, ox, oy, sc, SAND, FACE_LEFT, FACE_RIGHT, COCOA_DARK, 0.8))
+        # Crisp numeral stamped on top face
+        tc = _iso_pt(bx + 1.3, by + 1.1, 0.32 + bz, ox, oy, sc)
+        parts.append(
+            f'<text x="{tc[0]}" y="{tc[1] + 3.5}" text-anchor="middle" fill="{ESPRESSO_DEEP}" '
+            f'font-family="{FONT_MONO}" font-size="10.5" font-weight="700">{num}</text>'
+        )
+
+    # Slot 6 baseplate socket + dashed snap guide lines for the ONE rust focal block
+    bx6, by6, bz6, lift6 = 2.0, 0.5, 1.65, 0.62
+    parts.append(_iso_box(bx6 - 0.12, by6 - 0.12, 0.0, 2.84, 2.44, 0.14, ox, oy, sc, RUST_WASH, LINE_STRONG, MUTE, RUST_ACCENT, 1.0))
+    for cx_o, cy_o in ((bx6, by6), (bx6 + 2.6, by6), (bx6 + 2.6, by6 + 2.2), (bx6, by6 + 2.2)):
+        p_sock = _iso_pt(cx_o, cy_o, 0.14, ox, oy, sc)
+        p_blk = _iso_pt(cx_o, cy_o, lift6, ox, oy, sc)
+        parts.append(f'<line x1="{p_sock[0]}" y1="{p_sock[1]}" x2="{p_blk[0]}" y2="{p_blk[1]}" stroke="{RUST_ACCENT}" stroke-width="1.1" stroke-dasharray="2.5 2"/>')
+
+    # ONE Rust Focal Element: Block 6 (Human Review Gate) snapping onto the shared baseplate
+    parts.append(_iso_box(bx6, by6, lift6, 2.6, 2.2, bz6, ox, oy, sc, RUST_WASH, RUST_ACCENT, RUST_ACCENT, ESPRESSO_DEEP, 1.25))
+    parts.append(_iso_box(bx6 + 0.35, by6 + 0.35, lift6 + bz6, 1.9, 1.5, 0.18, ox, oy, sc, PAPER, RUST_WASH, RUST_ACCENT, RUST_ACCENT, 0.9))
+    tc6 = _iso_pt(bx6 + 1.3, by6 + 1.1, lift6 + bz6 + 0.20, ox, oy, sc)
+    parts.append(
+        f'<text x="{tc6[0]}" y="{tc6[1] + 3.5}" text-anchor="middle" fill="{RUST_ACCENT}" '
+        f'font-family="{FONT_MONO}" font-size="11" font-weight="700">6</text>'
+    )
+
+    # Callout anchors on each block top
+    p1 = _iso_pt(-3.3, -1.6, 1.55, ox, oy, sc)
+    p2 = _iso_pt(0.0, -1.6, 1.65, ox, oy, sc)
+    p3 = _iso_pt(3.3, -1.6, 1.75, ox, oy, sc)
+    p4 = _iso_pt(-3.3, 1.6, 1.65, ox, oy, sc)
+    p5 = _iso_pt(0.0, 1.6, 1.75, ox, oy, sc)
+    p6 = _iso_pt(3.3, 1.6, lift6 + bz6 + 0.18, ox, oy, sc)
+
+    # Leader lines (left 3 cards: blocks 1, 4, 5; right 3 cards: blocks 2, 3, 6)
+    leaders = [
+        (178, 97, p1[0], p1[1], COCOA_DARK),
+        (178, 215, p4[0], p4[1], COCOA_DARK),
+        (178, 323, p5[0], p5[1], COCOA_DARK),
+        (462, 97, p2[0], p2[1], COCOA_DARK),
+        (462, 185, p3[0], p3[1], COCOA_DARK),
+        (462, 315, p6[0], p6[1], RUST_ACCENT),
+    ]
+    for lx1, ly1, lx2, ly2, col in leaders:
+        parts.append(
+            f'<line x1="{lx1}" y1="{ly1}" x2="{lx2}" y2="{ly2}" stroke="{col}" stroke-width="1.15"/>'
+            f'<circle cx="{lx2}" cy="{ly2}" r="2.6" fill="{col}"/>'
+        )
+
+    # 5 neutral callout cards + 1 rust-bordered focal callout card for Block 6
+    cards = [
+        (18, 74, "1. Pinned Sources", "Exact file fingerprints", False),
+        (18, 192, "4. Laptop Math Checks", "Repeatable offline stress tests", False),
+        (18, 300, "5. Single-Source Publisher", "One master feeds all formats", False),
+        (462, 74, "2. Five-Step Why", "Causal chain to six hard walls", False),
+        (462, 162, "3. Plain-English Gate", "Everyday words, zero hype", False),
+        (462, 292, "6. Human Review Gate", "Locked until signed off", True),
+    ]
+    for cx, cy, title_txt, sub_txt, is_focus in cards:
+        fill = RUST_WASH if is_focus else PAPER
+        stroke = RUST_ACCENT if is_focus else LINE_STRONG
+        sw = "1.5" if is_focus else "1.05"
+        tcol = RUST_ACCENT if is_focus else ESPRESSO_DEEP
+        scol = COCOA_DARK if is_focus else COCOA_MUTED
+        parts.append(
+            f'<rect x="{cx}" y="{cy}" width="160" height="46" rx="6" fill="{fill}" stroke="{stroke}" stroke-width="{sw}"/>'
+            f'<text x="{cx + 10}" y="{cy + 20}" fill="{tcol}" font-family="{FONT_SANS}" font-size="10.2" font-weight="700">{_esc(title_txt)}</text>'
+            f'<text x="{cx + 10}" y="{cy + 35}" fill="{scol}" font-family="{FONT_SANS}" font-size="8.8">{_esc(sub_txt)}</text>'
+        )
+
+    # Footer bar
+    parts.append(
+        f'<rect x="24" y="378" width="592" height="28" rx="5" fill="{SAND}" stroke="{LINE}"/>'
+        f'<text x="320" y="396" text-anchor="middle" fill="{ESPRESSO_DEEP}" font-family="{FONT_MONO}" font-size="9.1">SIX REUSABLE BLOCKS SNAP ONTO ONE BASEPLATE · NO CLAIM SHIPS WITHOUT BLOCK 6</text>'
+    )
+
+    return _svg_shell(
+        pid,
+        "Six Reusable Modular Building Blocks",
+        "2.5D Platform Architecture · Plate 19",
+        subtitle,
+        ESPRESSO,
+        "".join(parts),
+    )
+
+
+# ---------------------------------------------------------------------------
+# 20. platform_end_to_end_flow
+# ---------------------------------------------------------------------------
+
+def _render_platform_end_to_end_flow(subtitle: str = "") -> str:
+    pid = "platform_end_to_end_flow"
+    parts: list[str] = []
+
+    row1_y = 84
+    row2_y = 242
+    card_w = 176
+    card_h = 104
+    xs = (26, 232, 438)
+
+    stages_row1 = [
+        ("01", "Question & Rules", "Plain-language question", "Disproof test set up front", False, False),
+        ("02", "Source Fingerprints", "Primary file hash pinned", "Read scope logged honestly", False, False),
+        ("03", "Five-Step Causal", "Breakdown to hard wall", "Zero circular result words", False, False),
+    ]
+    stages_row2 = [
+        ("04", "Laptop Stress Checks", "Repeatable math checks", "Runs offline on any laptop", False, False),
+        ("05", "Blind Human Sign-Off", "Independent meaning gate", "Holds drafts until approved", True, False),
+        ("06", "Whitepapers, 16:9", "Decks & Web Editions", "Built from one master file", False, True),
+    ]
+
+    def _draw_stage(x: int, y: int, num: str, h1: str, l1: str, l2: str, is_rust: bool, is_end: bool) -> str:
+        box_fill = RUST_WASH if is_rust else PAPER
+        box_stroke = RUST_ACCENT if is_rust else (ESPRESSO if is_end else LINE_STRONG)
+        sw = "1.7" if is_rust else ("1.4" if is_end else "1.1")
+        hdr_fill = RUST_ACCENT if is_rust else (ESPRESSO if is_end else SAND)
+        hdr_text = CREAM_CANVAS if (is_rust or is_end) else ESPRESSO_DEEP
+        title_col = RUST_ACCENT if is_rust else ESPRESSO_DEEP
+        sub_col = COCOA_DARK if is_rust else COCOA_MUTED
+        return (
+            f'<rect x="{x}" y="{y}" width="{card_w}" height="{card_h}" rx="7" fill="{box_fill}" stroke="{box_stroke}" stroke-width="{sw}"/>'
+            f'<rect x="{x}" y="{y}" width="{card_w}" height="24" rx="7" fill="{hdr_fill}"/>'
+            f'<rect x="{x}" y="{y + 16}" width="{card_w}" height="8" fill="{hdr_fill}"/>'
+            f'<text x="{x + 11}" y="{y + 15.5}" fill="{hdr_text}" font-family="{FONT_MONO}" font-size="9.0" font-weight="700">STAGE {num}</text>'
+            + (
+                f'<text x="{x + card_w - 10}" y="{y + 15.5}" text-anchor="end" fill="{CREAM_CANVAS}" font-family="{FONT_MONO}" font-size="8.0" font-weight="700">REVIEW GATE</text>'
+                if is_rust else ""
+            )
+            + f'<text x="{x + 11}" y="{y + 47}" fill="{title_col}" font-family="{FONT_SANS}" font-size="11.2" font-weight="700">{_esc(h1)}</text>'
+            f'<text x="{x + 11}" y="{y + 68}" fill="{sub_col}" font-family="{FONT_SANS}" font-size="9.3">{_esc(l1)}</text>'
+            f'<text x="{x + 11}" y="{y + 84}" fill="{sub_col}" font-family="{FONT_SANS}" font-size="9.3">{_esc(l2)}</text>'
+        )
+
+    for idx, (num, h1, l1, l2, is_rust, is_end) in enumerate(stages_row1):
+        parts.append(_draw_stage(xs[idx], row1_y, num, h1, l1, l2, is_rust, is_end))
+
+    for idx, (num, h1, l1, l2, is_rust, is_end) in enumerate(stages_row2):
+        parts.append(_draw_stage(xs[idx], row2_y, num, h1, l1, l2, is_rust, is_end))
+
+    # Row 1 horizontal connectors: 1 -> 2 -> 3
+    mid1 = row1_y + card_h // 2
+    for ax in (xs[0] + card_w, xs[1] + card_w):
+        parts.append(
+            f'<line x1="{ax}" y1="{mid1}" x2="{ax + 24}" y2="{mid1}" stroke="{ESPRESSO}" stroke-width="1.8"/>'
+            f'<polygon points="{ax + 29},{mid1} {ax + 21},{mid1 - 4.5} {ax + 21},{mid1 + 4.5}" fill="{ESPRESSO}"/>'
+        )
+
+    # Clean stepped bus from Stage 03 bottom down to Stage 04 top
+    bus_y = 214
+    sx3 = xs[2] + card_w // 2
+    sx4 = xs[0] + card_w // 2
+    parts.append(
+        f'<path d="M {sx3} {row1_y + card_h} L {sx3} {bus_y} L {sx4} {bus_y} L {sx4} {row2_y - 6}" '
+        f'fill="none" stroke="{COCOA_DARK}" stroke-width="1.7" stroke-linejoin="round"/>'
+        f'<polygon points="{sx4},{row2_y - 1} {sx4 - 4.5},{row2_y - 9} {sx4 + 4.5},{row2_y - 9}" fill="{COCOA_DARK}"/>'
+        f'<rect x="242" y="{bus_y - 10}" width="156" height="20" rx="10" fill="{PAPER}" stroke="{LINE_STRONG}" stroke-width="1"/>'
+        f'<text x="320" y="{bus_y + 3.2}" text-anchor="middle" fill="{ESPRESSO_DEEP}" font-family="{FONT_MONO}" font-size="8.4" font-weight="700">PINNED SPEC HANDOFF</text>'
+    )
+
+    # Row 2 horizontal connectors: 4 -> 5 (rust focal gate) -> 6
+    mid2 = row2_y + card_h // 2
+    ax4 = xs[0] + card_w
+    parts.append(
+        f'<line x1="{ax4}" y1="{mid2}" x2="{ax4 + 24}" y2="{mid2}" stroke="{ESPRESSO}" stroke-width="1.8"/>'
+        f'<polygon points="{ax4 + 29},{mid2} {ax4 + 21},{mid2 - 4.5} {ax4 + 21},{mid2 + 4.5}" fill="{ESPRESSO}"/>'
+    )
+    ax5 = xs[1] + card_w
+    parts.append(
+        f'<line x1="{ax5}" y1="{mid2}" x2="{ax5 + 24}" y2="{mid2}" stroke="{RUST_ACCENT}" stroke-width="2.0"/>'
+        f'<polygon points="{ax5 + 29},{mid2} {ax5 + 21},{mid2 - 4.5} {ax5 + 21},{mid2 + 4.5}" fill="{RUST_ACCENT}"/>'
+    )
+
+    # Footer bar
+    parts.append(
+        f'<rect x="26" y="374" width="588" height="28" rx="5" fill="{SAND}" stroke="{LINE}"/>'
+        f'<text x="320" y="392" text-anchor="middle" fill="{ESPRESSO_DEEP}" font-family="{FONT_MONO}" font-size="9.0">EVERY PUBLISHED BRIEF TRACES BACK TO A PINNED FILE, A MATH CHECK &amp; HUMAN SIGN-OFF</text>'
+    )
+
+    return _svg_shell(
+        pid,
+        "From Raw Question to Audited Outcome",
+        "Platform Pipeline · Plate 20",
+        subtitle,
+        ESPRESSO,
+        "".join(parts),
+    )
+
+
+# ---------------------------------------------------------------------------
+# 21. field_trends_subtrends_map
+# ---------------------------------------------------------------------------
+
+def _render_field_trends_subtrends_map(subtitle: str = "") -> str:
+    pid = "field_trends_subtrends_map"
+    parts: list[str] = []
+
+    # Column geometry: Field (24..166) | Today's Wall (174..376) | Rust Shift Rail (382..406) | Next-5-Yr Shift (412..616)
+    parts.append(
+        f'<rect x="24" y="68" width="142" height="22" rx="4" fill="{ESPRESSO}"/>'
+        f'<text x="95" y="82.5" text-anchor="middle" fill="{CREAM_CANVAS}" font-family="{FONT_MONO}" font-size="8.4" font-weight="700">TECHNOLOGY FIELD</text>'
+        f'<rect x="174" y="68" width="202" height="22" rx="4" fill="{SAND}" stroke="{LINE_STRONG}" stroke-width="0.9"/>'
+        f'<text x="275" y="82.5" text-anchor="middle" fill="{ESPRESSO_DEEP}" font-family="{FONT_MONO}" font-size="8.4" font-weight="700">TODAY\'S HARD WALL (2026)</text>'
+        f'<rect x="412" y="68" width="204" height="22" rx="4" fill="{ESPRESSO}"/>'
+        f'<text x="514" y="82.5" text-anchor="middle" fill="{CREAM_CANVAS}" font-family="{FONT_MONO}" font-size="8.4" font-weight="700">NEXT-FIVE-YEAR SHIFT (2031)</text>'
+    )
+
+    # ONE Rust Focal Element: Central 2026 -> 2031 Shift Spine
+    parts.append(
+        f'<rect x="382" y="68" width="24" height="294" rx="6" fill="{RUST_WASH}" stroke="{RUST_ACCENT}" stroke-width="1.35"/>'
+        f'<text x="394" y="82.5" text-anchor="middle" fill="{RUST_ACCENT}" font-family="{FONT_MONO}" font-size="9.5" font-weight="700">→</text>'
+    )
+
+    rows = [
+        ("Chips & Memory", "Fast math waits on slow", "main memory wires", "Local chip memory & compact", "low-bit number storage"),
+        ("Self-Checking Code", "Loose scores reward long,", "plausible wrong answers", "Locked test boxes with strict", "pass/fail merge gates"),
+        ("Physical Robotics", "Stiff arms jam on tiny", "real-world contact slips", "Force-aware motion checked", "every millisecond"),
+        ("Science & Materials", "Slow lab cycles waste weeks", "on unverified guesses", "Closed-loop benches learning", "from passes & failures"),
+        ("Energy & Edge Sensing", "Power heat limits & noisy", "single-sensor blind spots", "High-voltage liquid cooling &", "fused five-sense inputs"),
+        ("Markets & Safety", "Thin chat apps copied in", "weeks with weak trust", "Audited workflows backed by", "hard locks & physical checks"),
+    ]
+
+    for i, (field, w1, w2, s1, s2) in enumerate(rows):
+        ry = 96 + i * 45
+        rh = 39
+        row_bg = PAPER if i % 2 == 0 else CREAM_CANVAS
+        # Field cell
+        parts.append(
+            f'<rect x="24" y="{ry}" width="142" height="{rh}" rx="5" fill="{SAND}" stroke="{LINE_STRONG}" stroke-width="0.9"/>'
+            f'<text x="34" y="{ry + 23}" fill="{ESPRESSO_DEEP}" font-family="{FONT_SANS}" font-size="10.0" font-weight="700">{_esc(field)}</text>'
+        )
+        # 2026 Hard Wall cell
+        parts.append(
+            f'<rect x="174" y="{ry}" width="202" height="{rh}" rx="5" fill="{row_bg}" stroke="{LINE}" stroke-width="0.9"/>'
+            f'<text x="184" y="{ry + 16}" fill="{COCOA_DARK}" font-family="{FONT_SANS}" font-size="9.2">{_esc(w1)}</text>'
+            f'<text x="184" y="{ry + 30}" fill="{COCOA_MUTED}" font-family="{FONT_SANS}" font-size="9.2">{_esc(w2)}</text>'
+        )
+        # Shift chevron inside the single rust spine
+        cy = ry + rh / 2
+        parts.append(
+            f'<line x1="387" y1="{cy}" x2="398" y2="{cy}" stroke="{RUST_ACCENT}" stroke-width="1.6"/>'
+            f'<polygon points="402,{cy} 396,{cy - 3.6} 396,{cy + 3.6}" fill="{RUST_ACCENT}"/>'
+        )
+        # 2031 Shift cell
+        parts.append(
+            f'<rect x="412" y="{ry}" width="204" height="{rh}" rx="5" fill="{PAPER}" stroke="{LINE_STRONG}" stroke-width="1.0"/>'
+            f'<text x="422" y="{ry + 16}" fill="{ESPRESSO_DEEP}" font-family="{FONT_SANS}" font-size="9.3" font-weight="700">{_esc(s1)}</text>'
+            f'<text x="422" y="{ry + 30}" fill="{COCOA_DARK}" font-family="{FONT_SANS}" font-size="9.2">{_esc(s2)}</text>'
+        )
+
+    # Footer bar
+    parts.append(
+        f'<rect x="24" y="374" width="592" height="28" rx="5" fill="{SAND}" stroke="{LINE}"/>'
+        f'<text x="320" y="392" text-anchor="middle" fill="{ESPRESSO_DEEP}" font-family="{FONT_MONO}" font-size="9.0">ACROSS ALL SIX FIELDS, LASTING GAINS COME FROM HARD CHECKS — NOT BIGGER GUESSES</text>'
+    )
+
+    return _svg_shell(
+        pid,
+        "Where Six Technology Fields Head (2026 → 2031)",
+        "Five-Year Field Outlook · Plate 21",
+        subtitle,
+        ESPRESSO,
+        "".join(parts),
+    )
+
+
 _RENDERERS = {
     "whitespace_matrix": _render_whitespace_matrix,
     "patent_heatmap": _render_patent_heatmap,
@@ -1629,6 +1954,9 @@ _RENDERERS = {
     "diagram_verifier_proxy_gap": _render_diagram_verifier_proxy_gap,
     "diagram_data_collapse_loop": _render_diagram_data_collapse_loop,
     "diagram_build_vs_buy_moat": _render_diagram_build_vs_buy_moat,
+    "modular_building_blocks": _render_modular_building_blocks,
+    "platform_end_to_end_flow": _render_platform_end_to_end_flow,
+    "field_trends_subtrends_map": _render_field_trends_subtrends_map,
 }
 
 
@@ -1683,6 +2011,9 @@ def infer_plate_id(
 
     # High-priority plain-math graphs & structural plates
     structural_rules: list[tuple[str, tuple[str, ...]]] = [
+        ("modular_building_blocks", ("modular building blocks", "reusable modular", "six reusable", "snap-in blocks", "shared baseplate", "building blocks")),
+        ("platform_end_to_end_flow", ("end-to-end flow", "end to end flow", "raw question to audited", "platform pipeline", "source fingerprints", "blind human sign-off")),
+        ("field_trends_subtrends_map", ("six technology fields", "field trends", "subtrends", "today's hard wall", "next-five-year shift", "where six technology")),
         ("patent_heatmap", ("patent", "cpc", "open ip", "thicket", "intellectual property", "h05k", "g06v", "g16b")),
         ("graph_test_time_voting", ("test-time", "test time", "voting", "majority vote", "pass@k", "43%", "57%", "0.375", "extra tries", "search budget")),
         ("graph_overtraining_budget", ("overtrain", "70b", "7b", "10x longer", "scaling law", "chinchilla", "training budget", "cost crossover", "inference-optimal", "small model", "smaller model", "post-training", "train longer")),
@@ -1729,6 +2060,9 @@ def infer_plate_id(
 
     # Topic-slug fallback map
     slug_map: list[tuple[str, tuple[str, ...]]] = [
+        ("platform_end_to_end_flow", ("06-platform-architecture", "platform-architecture")),
+        ("modular_building_blocks", ("modular-blocks", "building-blocks")),
+        ("field_trends_subtrends_map", ("field-outlook", "field-trends")),
         ("iso_energy_800vdc", ("infrastructure", "energy", "power", "topic-13", "whitepaper-13")),
         ("iso_sensing_fusion", ("multimodal", "senses", "fusion", "topic-20", "whitepaper-20")),
         ("iso_bio_wetlab", ("science", "bio", "materials", "discovery", "topic-06", "whitepaper-06", "topic-14", "whitepaper-14")),
@@ -1759,6 +2093,14 @@ def get_whitepaper_plates(slug: str, text: str) -> list[str]:
       3. Economics / Horizon plate
       4. Commercial / Value-Stack plate (when distinct)
     """
+    if "06-platform-architecture-modular-blocks-and-field-outlook" in slug.lower():
+        return [
+            "platform_end_to_end_flow",
+            "modular_building_blocks",
+            "field_trends_subtrends_map",
+            "horizon_roadmap",
+        ]
+
     hero = infer_plate_id(slug.replace("-", " "), text[:1800], slug)
     lower = f"{slug} {text}".lower()
 
@@ -1801,11 +2143,11 @@ def get_whitepaper_plates(slug: str, text: str) -> list[str]:
 
 
 # ---------------------------------------------------------------------------
-# 18 Custom 28x28 Editorial Icons (Espresso, Crema, Occasional Rust)
+# Custom 28x28 Editorial Icons (Espresso, Crema, Occasional Rust)
 # ---------------------------------------------------------------------------
 
 def get_vertical_icon_svg(plate_id: str) -> str:
-    """Return a crisp 28x28 custom editorial icon matching each of the 18 plates."""
+    """Return a crisp 28x28 custom editorial icon matching each visual plate."""
     meta = get_plate_meta(plate_id)
     border_col = RUST if meta["accent"] == RUST else BORDER
 
@@ -1904,6 +2246,35 @@ def get_vertical_icon_svg(plate_id: str) -> str:
             f'<rect x="6" y="12.2" width="16" height="3.6" rx="1" fill="{CREMA_LIGHT}" stroke="{ESPRESSO}" stroke-width="0.9"/>'
             f'<rect x="6" y="17.4" width="16" height="4" rx="1" fill="{ESPRESSO}"/>'
             f'<rect x="6" y="17.4" width="3.5" height="4" rx="1" fill="{RUST}"/>'
+        ),
+        "modular_building_blocks": (
+            f'<rect x="6" y="7.5" width="4.8" height="4.8" rx="1" fill="{SAND}" stroke="{ESPRESSO}" stroke-width="1"/>'
+            f'<rect x="11.6" y="7.5" width="4.8" height="4.8" rx="1" fill="{SAND}" stroke="{ESPRESSO}" stroke-width="1"/>'
+            f'<rect x="17.2" y="7.5" width="4.8" height="4.8" rx="1" fill="{SAND}" stroke="{ESPRESSO}" stroke-width="1"/>'
+            f'<rect x="6" y="14.5" width="4.8" height="4.8" rx="1" fill="{SAND}" stroke="{ESPRESSO}" stroke-width="1"/>'
+            f'<rect x="11.6" y="14.5" width="4.8" height="4.8" rx="1" fill="{SAND}" stroke="{ESPRESSO}" stroke-width="1"/>'
+            f'<rect x="17.2" y="13.5" width="4.8" height="5.8" rx="1" fill="{RUST}" stroke="{ESPRESSO}" stroke-width="1"/>'
+        ),
+        "platform_end_to_end_flow": (
+            f'<rect x="5.5" y="7" width="4.5" height="4.5" rx="1" fill="{SAND}" stroke="{ESPRESSO}" stroke-width="1"/>'
+            f'<rect x="11.8" y="7" width="4.5" height="4.5" rx="1" fill="{SAND}" stroke="{ESPRESSO}" stroke-width="1"/>'
+            f'<rect x="18" y="7" width="4.5" height="4.5" rx="1" fill="{SAND}" stroke="{ESPRESSO}" stroke-width="1"/>'
+            f'<rect x="5.5" y="16.5" width="4.5" height="4.5" rx="1" fill="{SAND}" stroke="{ESPRESSO}" stroke-width="1"/>'
+            f'<rect x="11.8" y="16.5" width="4.5" height="4.5" rx="1" fill="{RUST}" stroke="{ESPRESSO}" stroke-width="1"/>'
+            f'<rect x="18" y="16.5" width="4.5" height="4.5" rx="1" fill="{ESPRESSO}"/>'
+            f'<line x1="10" y1="9.2" x2="11.8" y2="9.2" stroke="{ESPRESSO}" stroke-width="1.2"/>'
+            f'<line x1="16.3" y1="9.2" x2="18" y2="9.2" stroke="{ESPRESSO}" stroke-width="1.2"/>'
+            f'<line x1="10" y1="18.7" x2="11.8" y2="18.7" stroke="{ESPRESSO}" stroke-width="1.2"/>'
+            f'<line x1="16.3" y1="18.7" x2="18" y2="18.7" stroke="{RUST}" stroke-width="1.3"/>'
+        ),
+        "field_trends_subtrends_map": (
+            f'<rect x="5.5" y="7.5" width="6.5" height="3" rx="0.8" fill="{SAND}" stroke="{ESPRESSO}" stroke-width="0.9"/>'
+            f'<rect x="5.5" y="12.5" width="6.5" height="3" rx="0.8" fill="{SAND}" stroke="{ESPRESSO}" stroke-width="0.9"/>'
+            f'<rect x="5.5" y="17.5" width="6.5" height="3" rx="0.8" fill="{SAND}" stroke="{ESPRESSO}" stroke-width="0.9"/>'
+            f'<rect x="16" y="7.5" width="6.5" height="3" rx="0.8" fill="{ESPRESSO}"/>'
+            f'<rect x="16" y="12.5" width="6.5" height="3" rx="0.8" fill="{ESPRESSO}"/>'
+            f'<rect x="16" y="17.5" width="6.5" height="3" rx="0.8" fill="{ESPRESSO}"/>'
+            f'<line x1="14" y1="7" x2="14" y2="21" stroke="{RUST}" stroke-width="2" stroke-linecap="round"/>'
         ),
     }
 

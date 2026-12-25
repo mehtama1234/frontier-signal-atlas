@@ -351,13 +351,13 @@ describe("Roofline, KL plot, Pareto scales, and formatting helpers", () => {
 
   it("formats speculative comparison and Pareto selection summaries", () => {
     expect(formatSpeculativeComparison("0.5B", undefined, undefined)).toBe(
-      "Deterministic v3-calibrated speculative decoding simulator"
+      "Repeatable v3-calibrated speculative word-by-word writing simulator"
     );
 
     const sp = makeSpecSim({ draft_model: "0.5B", total_speedup: 1.87, speculative_total_ms: 775.4, baseline_total_ms: 1450.2 });
     const spAlt = makeSpecSim({ draft_model: "1.5B", total_speedup: 1.62, speculative_total_ms: 895.1 });
     expect(formatSpeculativeComparison("0.5B", sp, spAlt)).toBe(
-      "0.5B→7B: 1.87× (775.4 ms) vs 1.5B→7B: 1.62× (895.1 ms) · baseline 7B: 1450.2 ms · deterministic v3-calibrated"
+      "0.5B→7B: 1.87× (775.4 ms) vs 1.5B→7B: 1.62× (895.1 ms) · baseline 7B: 1450.2 ms · repeatable v3-calibrated"
     );
 
     expect(formatParetoSelectionSummary(makeCandidate())).toBe(

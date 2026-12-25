@@ -1,18 +1,20 @@
-# Bespoke Conference Stage Editions (All 46 Hand-Crafted Docs — Zero-Background Concrete-Math Standard)
+# Conference Stage Briefs — Zero-Background Concrete-Math Standard
 
-> **Review Gate:** `claims_allowed: false` | `review_status: draft_awaiting_meaning_review`
-> **Library Scope:** 6 Flagship, Investor & Startup/Patent Stage Editions + 20 Bespoke Topic Stage Keynotes + 20 Bespoke Topic Executive Whitepapers (46 hand-crafted documents covering every frontier topic, Next 3–5 Year Horizon, and Commercial Opportunities).
-> **Editorial Standard:** Concrete numbers & basic arithmetic, zero assumed ML/CS background, zero analogies, zero clichés, zero vague words, short crisp sentences.
-> **Audited Score:** **46/46 PASS** | Worst Avg = `22.28w` | Worst Max = `35w` | Banned Jargon = `0` | Clichés = `0` | Analogies = `0` | Vague = `0`
+> **Review Gate:** `claims_allowed: false` | draft awaiting human review
+> **Library Scope:** Flagship, investor, startup, and frontier topic keynotes and executive whitepapers covering every core domain, the 3–5 year horizon, and commercial opportunities.
+> **Editorial Standard:** Concrete numbers and basic arithmetic, zero assumed ML/CS background, zero analogies, zero clichés, zero vague words, short crisp sentences.
+> **Audit Gate:** **PASS** | Worst Avg = `22.28w` | Worst Max = `35w` | Banned Jargon = `0` | Clichés = `0` | Analogies = `0` | Vague = `0`
 
 | Document | Avg Sent (w) | Max Sent (w) | 3–5 Yr | Commercial | Jargon | Clichés | Analogies | Vague | Status |
 | --- | ---: | ---: | :---: | :---: | ---: | ---: | ---: | ---: | :---: |
 | [01-big-picture-frontier-ai-keynote.md](./01-big-picture-frontier-ai-keynote.md) | 15.40 | 27 | YES | YES | 0 | 0 | 0 | 0 | **PASS** |
 | [02-big-picture-frontier-ai-whitepaper.md](./02-big-picture-frontier-ai-whitepaper.md) | 17.42 | 32 | YES | YES | 0 | 0 | 0 | 0 | **PASS** |
-| [03-efficient-ai-and-silicon-roofline-keynote.md](./03-efficient-ai-and-silicon-roofline-keynote.md) | 16.60 | 26 | YES | YES | 0 | 0 | 0 | 0 | **PASS** |
+| [03-efficient-ai-and-silicon-hardware speed ceiling-keynote.md](./03-efficient-ai-and-silicon-roofline-keynote.md) | 16.60 | 26 | YES | YES | 0 | 0 | 0 | 0 | **PASS** |
 | [04-investor-and-enterprise-pitch-deck.md](./04-investor-and-enterprise-pitch-deck.md) | 15.96 | 24 | YES | YES | 0 | 0 | 0 | 0 | **PASS** |
 | [05-frontier-startup-whitespace-and-patent-deck.md](./05-frontier-startup-whitespace-and-patent-deck.md) | 17.31 | 32 | YES | YES | 0 | 0 | 0 | 0 | **PASS** |
 | [05-startup-landscape-whitespace-and-patent-whitepaper.md](./05-startup-landscape-whitespace-and-patent-whitepaper.md) | 17.33 | 32 | YES | YES | 0 | 0 | 0 | 0 | **PASS** |
+| [06-platform-architecture-modular-blocks-and-field-outlook-keynote.md](./06-platform-architecture-modular-blocks-and-field-outlook-keynote.md) | 18.03 | 29 | YES | YES | 0 | 0 | 0 | 0 | **PASS** |
+| [06-platform-architecture-modular-blocks-and-field-outlook-whitepaper.md](./06-platform-architecture-modular-blocks-and-field-outlook-whitepaper.md) | 18.47 | 34 | YES | YES | 0 | 0 | 0 | 0 | **PASS** |
 | [topic-01-test_time_compute_and_self_improvement.md](./topic-01-test_time_compute_and_self_improvement.md) | 17.66 | 29 | YES | YES | 0 | 0 | 0 | 0 | **PASS** |
 | [topic-02-strategic_agents_and_market_mechanisms.md](./topic-02-strategic_agents_and_market_mechanisms.md) | 16.59 | 29 | YES | YES | 0 | 0 | 0 | 0 | **PASS** |
 | [topic-03-physical_ai_control_and_world_models.md](./topic-03-physical_ai_control_and_world_models.md) | 18.19 | 29 | YES | YES | 0 | 0 | 0 | 0 | **PASS** |

@@ -18,19 +18,16 @@ This guide connects university foundations in information theory, hardware, cont
 
 **Answer-Changing Condition:** A module ordering or hardware conclusion changes if new chip memory layouts eliminate a wire bottleneck, or if a human Meaning Review rejects or revises a draft brief.
 
-## Every Pinned Repository, Brief, Lab, and Whitepaper Connects to One Verified Inventory
+## How Every Curriculum Layer Connects Theory to Real Systems
 
-| Curriculum Layer | Exact Pinned Count | Source Anchor |
-| --- | ---: | --- |
-| Course & Research Repositories | 44 (37 with Why-Ladder packets) | `course-constellation.json` |
-| Why-Ladder MML Briefs | 582 (582/582 zero cliches, 582/582 zero circular whys) | `course-constellation.json` |
-| Deterministic Zero-GPU Labs | 378 | `course-constellation.json` |
-| Deep Surveys | 188 | `course-constellation.json` |
-| Frontier AI Topics / Subtopics | 20 topics / 97 subtopics | `frontier-landscape.json` |
-| Frontier Whitepapers | 21 (1 big-picture + 20 topic deep dives) | `docs/whitepapers/INDEX.md` |
-| Conference Slide Decks | 21 (1 keynote + 20 topic decks) | `docs/decks/INDEX.md` |
-| RooflineOS Hardware Families | 5 (`Serving`, `Low-Bit Number Packing`, `Edge / MCU`, `Cluster`, `Visual / Multimodal`) | RooflineOS hardware target matrix |
-| Human-Approved Claims (`claims_allowed: true`) | 0 (all drafts remain `claims_allowed: false` pending Meaning Review) | Both pinned datasets |
+| Curriculum Layer | What You Learn Here | Where to Open |
+| --- | --- | --- |
+| First-Principles Course Guides | Why classic laws in math, physics, control, and systems still govern modern AI | `content/canonical/COURSES-INDEX.md` |
+| Reproducible Laptop Experiments | Watch each failure mode — and its direct fix — happen live without a GPU | `site/labs.html` |
+| Frontier Whitepapers | Deep plain-language analysis of where current systems stall and what fixes them | `whitepapers/INDEX.md` |
+| Conference Slide Decks | Visual, assertion-driven presentations ready for engineering or executive talks | `decks/INDEX.md` |
+| Hardware & Serving Budgets | How chip wire speed, memory packing, and batching set real latency limits | `site/prototypes.html` |
+| Human Review Gate | All drafts remain under human review (`claims_allowed: false`) until verified | `site/workbench.html` |
 
 ## Five RooflineOS Hardware Families Pin Every Theory Module to Real Silicon Budgets
 
@@ -97,7 +94,7 @@ Every module pairs first-principles course lectures with one or more of the 5 Ro
 
 | Frontier Topic | Subtopics in Limit | Whitepaper Path | Slide Deck Path |
 | --- | ---: | --- | --- |
-| End-to-End AI Agents: RL Systems, Verticals, Safety & Trust | 3 / 10 | [`docs/whitepapers/end_to_end_ai_agents_systems_safety_and_trust.md`](./whitepapers/end_to_end_ai_agents_systems_safety_and_trust.md) | [`docs/decks/end_to_end_ai_agents_systems_safety_and_trust-deck.md`](./decks/end_to_end_ai_agents_systems_safety_and_trust-deck.md) |
+| Full-Loop AI Agents: RL Systems, Verticals, Safety & Trust | 3 / 10 | [`docs/whitepapers/end_to_end_ai_agents_systems_safety_and_trust.md`](./whitepapers/end_to_end_ai_agents_systems_safety_and_trust.md) | [`docs/decks/end_to_end_ai_agents_systems_safety_and_trust-deck.md`](./decks/end_to_end_ai_agents_systems_safety_and_trust-deck.md) |
 | Efficient AI Systems, Compression & Hardware Co-Design | 2 / 10 | [`docs/whitepapers/efficient_ai_systems_and_hardware_codesign.md`](./whitepapers/efficient_ai_systems_and_hardware_codesign.md) | [`docs/decks/efficient_ai_systems_and_hardware_codesign-deck.md`](./decks/efficient_ai_systems_and_hardware_codesign-deck.md) |
 | Multimodal Grounding, Fusion & New-Sense Intelligence | 2 / 7 | [`docs/whitepapers/multimodal_grounding_fusion_and_new_senses.md`](./whitepapers/multimodal_grounding_fusion_and_new_senses.md) | [`docs/decks/multimodal_grounding_fusion_and_new_senses-deck.md`](./decks/multimodal_grounding_fusion_and_new_senses-deck.md) |
 | Scientific Discovery & Structure Recovery | 2 / 3 | [`docs/whitepapers/scientific_discovery_and_structure_recovery.md`](./whitepapers/scientific_discovery_and_structure_recovery.md) | [`docs/decks/scientific_discovery_and_structure_recovery-deck.md`](./decks/scientific_discovery_and_structure_recovery-deck.md) |
@@ -145,7 +142,7 @@ Every module pairs first-principles course lectures with one or more of the 5 Ro
 | `stanford-cs146s-modern-software-dev-concepts-research` | Stanford CS146S Modern Software Dev | 5 | 29 | 10 |
 | `stanford-cs149-parallel-computing-concepts-research` | Stanford CS149 Parallel Computing | 5 | 6 | 8 |
 | `stanford-cs336-lm-from-scratch-concepts-research` | Stanford CS336 Lm From Scratch | 5 | 14 | 10 |
-| `berkeley-ee290-scalable-ai-concepts-research` | Berkeley EE290 Scalable AI | 4 | 12 | 14 |
+| `berkeley-ee290-scalable-ai-concepts-research` | Berkeley EE290 Large-Scale AI | 4 | 12 | 14 |
 | `upenn-cis6280-world-models-concepts-research` | UPENN CIS6280 World Models | 4 | 28 | 10 |
 | *+ 15 additional anchored repos* | *Listed in the full 44-repository directory below* | — | — | — |
 
@@ -159,7 +156,7 @@ Every module pairs first-principles course lectures with one or more of the 5 Ro
 | Multimodal Grounding, Fusion & New-Sense Intelligence | 2 / 7 | [`docs/whitepapers/multimodal_grounding_fusion_and_new_senses.md`](./whitepapers/multimodal_grounding_fusion_and_new_senses.md) | [`docs/decks/multimodal_grounding_fusion_and_new_senses-deck.md`](./decks/multimodal_grounding_fusion_and_new_senses-deck.md) |
 | AI-Native Coding, Specs, Harnesses & Verification | 1 / 5 | [`docs/whitepapers/ai_native_software_engineering.md`](./whitepapers/ai_native_software_engineering.md) | [`docs/decks/ai_native_software_engineering-deck.md`](./decks/ai_native_software_engineering-deck.md) |
 | Autonomous Software Factories, Operations & Economics | 1 / 5 | [`docs/whitepapers/autonomous_software_factories_and_ops.md`](./whitepapers/autonomous_software_factories_and_ops.md) | [`docs/decks/autonomous_software_factories_and_ops-deck.md`](./decks/autonomous_software_factories_and_ops-deck.md) |
-| End-to-End AI Agents: RL Systems, Verticals, Safety & Trust | 1 / 10 | [`docs/whitepapers/end_to_end_ai_agents_systems_safety_and_trust.md`](./whitepapers/end_to_end_ai_agents_systems_safety_and_trust.md) | [`docs/decks/end_to_end_ai_agents_systems_safety_and_trust-deck.md`](./decks/end_to_end_ai_agents_systems_safety_and_trust-deck.md) |
+| Full-Loop AI Agents: RL Systems, Verticals, Safety & Trust | 1 / 10 | [`docs/whitepapers/end_to_end_ai_agents_systems_safety_and_trust.md`](./whitepapers/end_to_end_ai_agents_systems_safety_and_trust.md) | [`docs/decks/end_to_end_ai_agents_systems_safety_and_trust-deck.md`](./decks/end_to_end_ai_agents_systems_safety_and_trust-deck.md) |
 | Flow Matching, random-step motion rules & Contact-Rich Embodied Robotics | 1 / 4 | [`docs/whitepapers/generative_flows_sdes_and_embodied_manipulation.md`](./whitepapers/generative_flows_sdes_and_embodied_manipulation.md) | [`docs/decks/generative_flows_sdes_and_embodied_manipulation-deck.md`](./decks/generative_flows_sdes_and_embodied_manipulation-deck.md) |
 | Physical AI, Control & World Models | 1 / 8 | [`docs/whitepapers/physical_ai_control_and_world_models.md`](./whitepapers/physical_ai_control_and_world_models.md) | [`docs/decks/physical_ai_control_and_world_models-deck.md`](./decks/physical_ai_control_and_world_models-deck.md) |
 | Representation, Geometry & Efficient Sequence/Field Models | 1 / 3 | [`docs/whitepapers/representation_geometry_and_efficient_models.md`](./whitepapers/representation_geometry_and_efficient_models.md) | [`docs/decks/representation_geometry_and_efficient_models-deck.md`](./decks/representation_geometry_and_efficient_models-deck.md) |
@@ -209,7 +206,7 @@ Every module pairs first-principles course lectures with one or more of the 5 Ro
 | --- | ---: | --- | --- |
 | Collective Dynamics, Emergence & Phase Transitions | 2 / 3 | [`docs/whitepapers/collective_dynamics_and_phase_transitions.md`](./whitepapers/collective_dynamics_and_phase_transitions.md) | [`docs/decks/collective_dynamics_and_phase_transitions-deck.md`](./decks/collective_dynamics_and_phase_transitions-deck.md) |
 | Efficient AI Systems, Compression & Hardware Co-Design | 2 / 10 | [`docs/whitepapers/efficient_ai_systems_and_hardware_codesign.md`](./whitepapers/efficient_ai_systems_and_hardware_codesign.md) | [`docs/decks/efficient_ai_systems_and_hardware_codesign-deck.md`](./decks/efficient_ai_systems_and_hardware_codesign-deck.md) |
-| End-to-End AI Agents: RL Systems, Verticals, Safety & Trust | 2 / 10 | [`docs/whitepapers/end_to_end_ai_agents_systems_safety_and_trust.md`](./whitepapers/end_to_end_ai_agents_systems_safety_and_trust.md) | [`docs/decks/end_to_end_ai_agents_systems_safety_and_trust-deck.md`](./decks/end_to_end_ai_agents_systems_safety_and_trust-deck.md) |
+| Full-Loop AI Agents: RL Systems, Verticals, Safety & Trust | 2 / 10 | [`docs/whitepapers/end_to_end_ai_agents_systems_safety_and_trust.md`](./whitepapers/end_to_end_ai_agents_systems_safety_and_trust.md) | [`docs/decks/end_to_end_ai_agents_systems_safety_and_trust-deck.md`](./decks/end_to_end_ai_agents_systems_safety_and_trust-deck.md) |
 | Flow Matching, random-step motion rules & Contact-Rich Embodied Robotics | 2 / 4 | [`docs/whitepapers/generative_flows_sdes_and_embodied_manipulation.md`](./whitepapers/generative_flows_sdes_and_embodied_manipulation.md) | [`docs/decks/generative_flows_sdes_and_embodied_manipulation-deck.md`](./decks/generative_flows_sdes_and_embodied_manipulation-deck.md) |
 | AI for Science, Bio/Drug Discovery & Materials Automation | 1 / 4 | [`docs/whitepapers/ai_for_science_bio_and_materials.md`](./whitepapers/ai_for_science_bio_and_materials.md) | [`docs/decks/ai_for_science_bio_and_materials-deck.md`](./decks/ai_for_science_bio_and_materials-deck.md) |
 | AI Infrastructure, Distributed Training & Inference Serving | 1 / 6 | [`docs/whitepapers/ai_infrastructure_training_and_serving.md`](./whitepapers/ai_infrastructure_training_and_serving.md) | [`docs/decks/ai_infrastructure_training_and_serving-deck.md`](./decks/ai_infrastructure_training_and_serving-deck.md) |
@@ -255,7 +252,7 @@ Every module pairs first-principles course lectures with one or more of the 5 Ro
 | `apmonitor-interactive-control-engineering-concepts-research` | Apmonitor Interactive Control Engineering | 3 | 16 | 17 |
 | `mit-65940-efficient-ai-concepts-research` | MIT 65940 Efficient AI | 3 | 26 | 13 |
 | `stanford-aa203-optimal-learning-control-concepts-research` | Stanford AA203 Optimal Learning Control | 3 | 12 | 9 |
-| `berkeley-ee290-scalable-ai-concepts-research` | Berkeley EE290 Scalable AI | 2 | 12 | 14 |
+| `berkeley-ee290-scalable-ai-concepts-research` | Berkeley EE290 Large-Scale AI | 2 | 12 | 14 |
 | `gpu-compute-financing-neoclouds-concepts-research` | GPU Compute Financing Neoclouds | 2 | 12 | 13 |
 | `lmu-physics-course-concepts-research` | LMU Physics Course | 2 | 12 | 9 |
 | *+ 16 additional anchored repos* | *Listed in the full 44-repository directory below* | — | — | — |
@@ -272,7 +269,7 @@ Every module pairs first-principles course lectures with one or more of the 5 Ro
 | Data Flywheels, Synthetic Data, Continual Learning & Memory | 1 / 3 | [`docs/whitepapers/data_flywheels_continual_learning_and_memory.md`](./whitepapers/data_flywheels_continual_learning_and_memory.md) | [`docs/decks/data_flywheels_continual_learning_and_memory-deck.md`](./decks/data_flywheels_continual_learning_and_memory-deck.md) |
 | Distributed Consensus, Parallel Silicon & Production AI Assurance | 1 / 4 | [`docs/whitepapers/distributed_consensus_parallel_silicon_and_production_ai.md`](./whitepapers/distributed_consensus_parallel_silicon_and_production_ai.md) | [`docs/decks/distributed_consensus_parallel_silicon_and_production_ai-deck.md`](./decks/distributed_consensus_parallel_silicon_and_production_ai-deck.md) |
 | Efficient AI Systems, Compression & Hardware Co-Design | 1 / 10 | [`docs/whitepapers/efficient_ai_systems_and_hardware_codesign.md`](./whitepapers/efficient_ai_systems_and_hardware_codesign.md) | [`docs/decks/efficient_ai_systems_and_hardware_codesign-deck.md`](./decks/efficient_ai_systems_and_hardware_codesign-deck.md) |
-| End-to-End AI Agents: RL Systems, Verticals, Safety & Trust | 1 / 10 | [`docs/whitepapers/end_to_end_ai_agents_systems_safety_and_trust.md`](./whitepapers/end_to_end_ai_agents_systems_safety_and_trust.md) | [`docs/decks/end_to_end_ai_agents_systems_safety_and_trust-deck.md`](./decks/end_to_end_ai_agents_systems_safety_and_trust-deck.md) |
+| Full-Loop AI Agents: RL Systems, Verticals, Safety & Trust | 1 / 10 | [`docs/whitepapers/end_to_end_ai_agents_systems_safety_and_trust.md`](./whitepapers/end_to_end_ai_agents_systems_safety_and_trust.md) | [`docs/decks/end_to_end_ai_agents_systems_safety_and_trust-deck.md`](./decks/end_to_end_ai_agents_systems_safety_and_trust-deck.md) |
 | Multimodal Grounding, Fusion & New-Sense Intelligence | 1 / 7 | [`docs/whitepapers/multimodal_grounding_fusion_and_new_senses.md`](./whitepapers/multimodal_grounding_fusion_and_new_senses.md) | [`docs/decks/multimodal_grounding_fusion_and_new_senses-deck.md`](./decks/multimodal_grounding_fusion_and_new_senses-deck.md) |
 | Strategic Agents, Markets & Incentive Design | 1 / 3 | [`docs/whitepapers/strategic_agents_and_market_mechanisms.md`](./whitepapers/strategic_agents_and_market_mechanisms.md) | [`docs/decks/strategic_agents_and_market_mechanisms-deck.md`](./decks/strategic_agents_and_market_mechanisms-deck.md) |
 | Test-Time Compute, Search & Self-Improvement | 1 / 5 | [`docs/whitepapers/test_time_compute_and_self_improvement.md`](./whitepapers/test_time_compute_and_self_improvement.md) | [`docs/decks/test_time_compute_and_self_improvement-deck.md`](./decks/test_time_compute_and_self_improvement-deck.md) |
@@ -323,7 +320,7 @@ Every module pairs first-principles course lectures with one or more of the 5 Ro
 | Physical AI, Control & World Models | 2 / 8 | [`docs/whitepapers/physical_ai_control_and_world_models.md`](./whitepapers/physical_ai_control_and_world_models.md) | [`docs/decks/physical_ai_control_and_world_models-deck.md`](./decks/physical_ai_control_and_world_models-deck.md) |
 | AI for Science, Bio/Drug Discovery & Materials Automation | 1 / 4 | [`docs/whitepapers/ai_for_science_bio_and_materials.md`](./whitepapers/ai_for_science_bio_and_materials.md) | [`docs/decks/ai_for_science_bio_and_materials-deck.md`](./decks/ai_for_science_bio_and_materials-deck.md) |
 | Data Flywheels, Synthetic Data, Continual Learning & Memory | 1 / 3 | [`docs/whitepapers/data_flywheels_continual_learning_and_memory.md`](./whitepapers/data_flywheels_continual_learning_and_memory.md) | [`docs/decks/data_flywheels_continual_learning_and_memory-deck.md`](./decks/data_flywheels_continual_learning_and_memory-deck.md) |
-| End-to-End AI Agents: RL Systems, Verticals, Safety & Trust | 1 / 10 | [`docs/whitepapers/end_to_end_ai_agents_systems_safety_and_trust.md`](./whitepapers/end_to_end_ai_agents_systems_safety_and_trust.md) | [`docs/decks/end_to_end_ai_agents_systems_safety_and_trust-deck.md`](./decks/end_to_end_ai_agents_systems_safety_and_trust-deck.md) |
+| Full-Loop AI Agents: RL Systems, Verticals, Safety & Trust | 1 / 10 | [`docs/whitepapers/end_to_end_ai_agents_systems_safety_and_trust.md`](./whitepapers/end_to_end_ai_agents_systems_safety_and_trust.md) | [`docs/decks/end_to_end_ai_agents_systems_safety_and_trust-deck.md`](./decks/end_to_end_ai_agents_systems_safety_and_trust-deck.md) |
 | Representation, Geometry & Efficient Sequence/Field Models | 1 / 3 | [`docs/whitepapers/representation_geometry_and_efficient_models.md`](./whitepapers/representation_geometry_and_efficient_models.md) | [`docs/decks/representation_geometry_and_efficient_models-deck.md`](./decks/representation_geometry_and_efficient_models-deck.md) |
 | Test-Time Compute, Search & Self-Improvement | 1 / 5 | [`docs/whitepapers/test_time_compute_and_self_improvement.md`](./whitepapers/test_time_compute_and_self_improvement.md) | [`docs/decks/test_time_compute_and_self_improvement-deck.md`](./decks/test_time_compute_and_self_improvement-deck.md) |
 | World Models in Production: Driving, Scientific & Digital Simulators | 1 / 3 | [`docs/whitepapers/world_models_industrial_verticals.md`](./whitepapers/world_models_industrial_verticals.md) | [`docs/decks/world_models_industrial_verticals-deck.md`](./decks/world_models_industrial_verticals-deck.md) |
@@ -363,7 +360,7 @@ Every module pairs first-principles course lectures with one or more of the 5 Ro
 | `gpu-compute-financing-neoclouds-concepts-research` | GPU Compute Financing Neoclouds | 3 | 12 | 13 |
 | `rl-first-principles` | RL First Principles | 3 | 12 | 9 |
 | `apmonitor-interactive-control-engineering-concepts-research` | Apmonitor Interactive Control Engineering | 2 | 16 | 17 |
-| `berkeley-ee290-scalable-ai-concepts-research` | Berkeley EE290 Scalable AI | 2 | 12 | 14 |
+| `berkeley-ee290-scalable-ai-concepts-research` | Berkeley EE290 Large-Scale AI | 2 | 12 | 14 |
 | *+ 8 additional anchored repos* | *Listed in the full 44-repository directory below* | — | — | — |
 
 #### Eleven Frontier Whitepapers and Slide Decks Where Exact Checks Beat Loose Scores
@@ -371,7 +368,7 @@ Every module pairs first-principles course lectures with one or more of the 5 Ro
 | Frontier Topic | Subtopics in Limit | Whitepaper Path | Slide Deck Path |
 | --- | ---: | --- | --- |
 | AI-Native Coding, Specs, Harnesses & Verification | 2 / 5 | [`docs/whitepapers/ai_native_software_engineering.md`](./whitepapers/ai_native_software_engineering.md) | [`docs/decks/ai_native_software_engineering-deck.md`](./decks/ai_native_software_engineering-deck.md) |
-| End-to-End AI Agents: RL Systems, Verticals, Safety & Trust | 2 / 10 | [`docs/whitepapers/end_to_end_ai_agents_systems_safety_and_trust.md`](./whitepapers/end_to_end_ai_agents_systems_safety_and_trust.md) | [`docs/decks/end_to_end_ai_agents_systems_safety_and_trust-deck.md`](./decks/end_to_end_ai_agents_systems_safety_and_trust-deck.md) |
+| Full-Loop AI Agents: RL Systems, Verticals, Safety & Trust | 2 / 10 | [`docs/whitepapers/end_to_end_ai_agents_systems_safety_and_trust.md`](./whitepapers/end_to_end_ai_agents_systems_safety_and_trust.md) | [`docs/decks/end_to_end_ai_agents_systems_safety_and_trust-deck.md`](./decks/end_to_end_ai_agents_systems_safety_and_trust-deck.md) |
 | Multimodal Grounding, Fusion & New-Sense Intelligence | 2 / 7 | [`docs/whitepapers/multimodal_grounding_fusion_and_new_senses.md`](./whitepapers/multimodal_grounding_fusion_and_new_senses.md) | [`docs/decks/multimodal_grounding_fusion_and_new_senses-deck.md`](./decks/multimodal_grounding_fusion_and_new_senses-deck.md) |
 | Preference Aggregation, Interpretability & Technical AI Safety | 2 / 4 | [`docs/whitepapers/preference_alignment_interpretability_and_safety.md`](./whitepapers/preference_alignment_interpretability_and_safety.md) | [`docs/decks/preference_alignment_interpretability_and_safety-deck.md`](./decks/preference_alignment_interpretability_and_safety-deck.md) |
 | Test-Time Compute, Search & Self-Improvement | 2 / 5 | [`docs/whitepapers/test_time_compute_and_self_improvement.md`](./whitepapers/test_time_compute_and_self_improvement.md) | [`docs/decks/test_time_compute_and_self_improvement-deck.md`](./decks/test_time_compute_and_self_improvement-deck.md) |
@@ -399,7 +396,7 @@ Every repository in `course-constellation.json` is listed below with its exact p
 | 9 | `stanford-cs336-lm-from-scratch-concepts-research` | Stanford CS336 Lm From Scratch | 14 | 10 | `boundary_constraint`, `feedback_or_delay`, `incentive_or_proxy_gap`, `information`, `sample_support`, `waiting_or_movement` |
 | 10 | `gravity-light-course-concepts-research` | Gravity Light Course | 13 | 9 | `boundary_constraint`, `feedback_or_delay`, `information`, `waiting_or_movement` |
 | 11 | `topology-geometry-course-concepts-research` | Topology Geometry Course | 13 | 9 | `boundary_constraint`, `information` |
-| 12 | `berkeley-ee290-scalable-ai-concepts-research` | Berkeley EE290 Scalable AI | 12 | 14 | `boundary_constraint`, `feedback_or_delay`, `incentive_or_proxy_gap`, `information`, `sample_support`, `waiting_or_movement` |
+| 12 | `berkeley-ee290-scalable-ai-concepts-research` | Berkeley EE290 Large-Scale AI | 12 | 14 | `boundary_constraint`, `feedback_or_delay`, `incentive_or_proxy_gap`, `information`, `sample_support`, `waiting_or_movement` |
 | 13 | `gpu-compute-financing-neoclouds-concepts-research` | GPU Compute Financing Neoclouds | 12 | 13 | `boundary_constraint`, `feedback_or_delay`, `incentive_or_proxy_gap`, `information`, `waiting_or_movement` |
 | 14 | `jax-ml-scaling-book-concepts-research` | JAX ML Scaling Book | 12 | 13 | `boundary_constraint`, `feedback_or_delay`, `incentive_or_proxy_gap`, `waiting_or_movement` |
 | 15 | `mlsys-2026-systems-concepts-research` | MLSYS 2026 Systems | 12 | 13 | `boundary_constraint`, `feedback_or_delay`, `incentive_or_proxy_gap`, `information`, `waiting_or_movement` |
@@ -438,11 +435,11 @@ Every repository in `course-constellation.json` is listed below with its exact p
 - Big-Picture Executive Whitepaper: [`docs/whitepapers/00-big-picture-frontier-ai-whitepaper.md`](./whitepapers/00-big-picture-frontier-ai-whitepaper.md)
 - Complete Whitepapers Index (21 files): [`docs/whitepapers/INDEX.md`](./whitepapers/INDEX.md)
 - Big-Picture Keynote Slide Deck: [`docs/decks/00-big-picture-keynote-deck.md`](./decks/00-big-picture-keynote-deck.md)
-- Complete Slide Decks Index (21 files): [`docs/decks/INDEX.md`](./decks/INDEX.md)
+- Complete Slide Decks Index: [`docs/decks/INDEX.md`](./decks/INDEX.md)
 
 ## What This Curriculum Does Not Claim — Draft Status, Physics Bounds, and Primary Reading
 
 - **Not Human-Approved Truth (`claims_allowed: false`):** Every underlying course brief and frontier trend remains in `draft_awaiting_meaning_review` status until a human reviewer completes Meaning Review (`Accept / Revise / Reject`).
-- **No Measured GPU Hardware Benchmarks Here:** Zero-GPU labs and RooflineOS roofline budgets provide deterministic analytical checks and physics bounds; they are not live H100/B200 silicon telemetry or production uptime promise guarantees.
-- **No Invented Metrics or Scores:** All repository counts (44), brief counts (582), zero-cliche audits (582/582), Zero-GPU lab counts (378), topic/subtopic counts (20/97), whitepaper/deck counts (21/21), and SHA-256 hashes are read directly from the pinned JSON artifacts and repository files.
-- **No Substitution for Primary Reading:** Links to `docs/whitepapers/<topic_id>.md`, `docs/decks/<topic_id>-deck.md`, and individual course repositories are navigation guides; learners must still run the deterministic labs and inspect primary sources before making engineering claims.
+- **No Measured GPU Hardware Benchmarks Here:** Laptop experiments and hardware budgets provide deterministic analytical checks and physics bounds; they are not live silicon telemetry or production uptime guarantees.
+- **No Invented Metrics or Scores:** Every source link and analytical figure is anchored directly to verified local files and primary research sources.
+- **No Substitution for Primary Reading:** Links to `docs/whitepapers/<topic_id>.md`, `docs/decks/<topic_id>-deck.md`, and individual course guides are navigation aids; learners must still run the experiments and inspect primary sources before making engineering claims.

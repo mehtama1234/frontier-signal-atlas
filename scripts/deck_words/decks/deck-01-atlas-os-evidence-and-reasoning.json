@@ -1,20 +1,20 @@
 {
   "slug": "deck-01-atlas-os-evidence-and-reasoning",
-  "title": "AtlasOS: Checkable Reasoning and Pinned Evidence",
-  "subtitle": "Exact pass-fail checks keep an AI program's score tied to the real goal.",
+  "title": "Why Extra Thinking Time Backfires Without an Exact Check",
+  "subtitle": "How exact pass-fail tests stop AI models from gaming loose scorecards.",
   "opening": "This talk explains what goes wrong when an AI program is scored by a judge that can be fooled. It is for research leads and teams that test AI reasoning, with or without a technical background. You will learn why exact pass-fail checks fix this, where they stop working, and which test would prove the idea wrong.",
   "slides": {
     "1": {
       "kicker": "Deep Dive",
-      "title": "AtlasOS: Checkable Reasoning and Pinned Evidence",
-      "subtitle": "Exact pass-fail checks keep an AI program's score tied to the real goal.",
+      "title": "Why Extra Thinking Time Backfires Without an Exact Check",
+      "subtitle": "How exact pass-fail tests stop AI models from gaming loose scorecards.",
       "bullets": [
-        "Fundamental limit: the score drifts away from the real goal. A score that can be fooled rewards tricks instead of correct answers.",
-        "This talk covers 2 topics (Measured) and 8 trends with pinned evidence (Measured).",
-        "A laptop lab, `lab01_verifiable_reasoning_flywheels`, tests the main idea. The talk also draws on 6 pinned papers (Measured).",
-        "Every claim here is still a draft awaiting human review: draft analysis awaiting human review, awaiting human sign-off."
+        "Core wall: wrong scorecards reward wording shortcuts instead of real truth.",
+        "Spending more search time only helps when an exact checker grades every step.",
+        "Real improvement comes from logging verified failures, not scraping more chatter.",
+        "All findings remain drafts awaiting independent human review."
       ],
-      "speaker_notes": "Introduce AtlasOS to research leads and to teams that test AI reasoning. AtlasOS is this project's platform plan for keeping research claims tied to checked sources. Start with the plain question: what happens when a program's score can be fooled? Pinned evidence means each claim names its source file and a fingerprint code. The code shows that the file has not changed since someone read it."
+      "speaker_notes": "Introduce Evidence & Verification to research leads and to teams that test AI reasoning. Evidence & Verification is this project's platform plan for keeping research claims tied to checked sources. Start with the plain question: what happens when a program's score can be fooled? Pinned evidence means each claim names its source file and a fingerprint code. The code shows that the file has not changed since someone read it."
     },
     "2": {
       "kicker": "Failure mode",
@@ -76,13 +76,13 @@
     "7": {
       "kicker": "Architecture",
       "title": "Pinned Evidence Anchors Live Reasoning",
-      "subtitle": "AtlasOS turns papers, course theorems and reports on real failures into claims pinned to their source. Each claim stays locked until a human completes human review.",
+      "subtitle": "Evidence & Verification turns papers, course theorems and reports on real failures into claims pinned to their source. Each claim stays locked until a human completes human review.",
       "bullets": [
         "Live workspaces: `/atlas`, `/evidence`, `/blind`, `/overview`.",
         "Failure it avoids: treating AI-written summaries as settled truth. That happens when no source fingerprint and no human review back them.",
         "Next 2-week target (Planning estimate): join the paper findings store (`analysis/papers/`) with the Watchlist, which tracks drift, and with blind human review."
       ],
-      "speaker_notes": "AtlasOS is this project's platform plan. It turns raw papers, course theorems and reports on production failures into claims. Each claim is pinned with a SHA-256 code. SHA-256 makes a fingerprint of a file: if the file changes, the code changes. Claims stay locked until an independent human completes Meaning Review. Meaning Review is a person checking what the claim means before anyone may publish it. This keeps unchecked claims and drift out of the record."
+      "speaker_notes": "Evidence & Verification is this project's platform plan. It turns raw papers, course theorems and reports on production failures into claims. Each claim is pinned with a SHA-256 code. SHA-256 makes a fingerprint of a file: if the file changes, the code changes. Claims stay locked until an independent human completes Meaning Review. Meaning Review is a person checking what the claim means before anyone may publish it. This keeps unchecked claims and drift out of the record."
     },
     "8": {
       "kicker": "Where it stops",

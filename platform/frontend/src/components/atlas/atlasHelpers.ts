@@ -11,7 +11,7 @@ export const ATLAS_VIEWS = [
 export type AtlasView = (typeof ATLAS_VIEWS)[number];
 
 export const ATLAS_VIEW_LABELS: Record<AtlasView, string> = {
-  themes: "Themes & 3-lens matrix",
+  themes: "Themes & Three-View matrix",
   papers: "Paper findings",
   claims: "Red-team claim audit",
   watchlist: "2027 watchlist",

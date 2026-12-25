@@ -5,7 +5,7 @@ import RadarHub, { type FleetRepo, type RadarOpportunity, type UnifiedRecord } f
 export const metadata = {
   title: "2027–2031 Opportunity Radar & Cross-Course Master Search · Frontier Signal Atlas",
   description:
-    "Explore 10 cross-domain 2027–2031 commercial bets anchored to hard limits and disproof tests, search 316 records across 8 flagship courses, and launch any sibling course site.",
+    "Explore cross-domain 2027–2031 commercial bets anchored to hard physical limits and disproof tests, search across flagship courses, and launch any sibling course site.",
 };
 
 const OPPORTUNITIES: RadarOpportunity[] = [
@@ -16,9 +16,9 @@ const OPPORTUNITIES: RadarOpportunity[] = [
     limit: "incentive_or_proxy_gap",
     title: "Verification & Fleet Migration Factories",
     thesis:
-      "Turnkey static-analysis playbooks, Rust borrow-checker pipelines, and isolated cheat-proof sandboxes that cut enterprise cloud bills while keeping review precision above 90%.",
+      "Turnkey static-analysis playbooks, Rust borrow-checker workflows, and isolated cheat-proof sandboxes that cut enterprise cloud bills while keeping review precision above 90%.",
     disproof:
-      "Run the migration factory on 500 unseen legacy services and verify >90% first-pass human merge rate with zero latency regression.",
+      "Run the migration factory on 500 unseen legacy services and verify >90% first-pass human merge rate with zero wait time regression.",
     href: "https://mehtama1234.github.io/ai-for-systems-unified-concepts-research/whitepaper.html",
   },
   {
@@ -50,7 +50,7 @@ const OPPORTUNITIES: RadarOpportunity[] = [
     course: "Oxford AICS",
     horizon: "2027-2030",
     limit: "incentive_or_proxy_gap",
-    title: "Socratic Learning & Socioaffective Safety Telemetry",
+    title: "Socratic Learning & Socioaffective Safety Live Readings",
     thesis:
       "Classroom and enterprise tutors verified on closed-book retention alongside sycophancy meters that protect offline human wellbeing.",
     disproof:
@@ -64,7 +64,7 @@ const OPPORTUNITIES: RadarOpportunity[] = [
     limit: "incentive_or_proxy_gap",
     title: "Domain-Specific Verifier Factories (RLVR + DAPO)",
     thesis:
-      "Building deterministic test harnesses and asynchronous container rollout pools for coding, CAD, finance, and science workflows.",
+      "Building repeatable test harnesses and asynchronous container rollout pools for coding, CAD, finance, and science workflows.",
     disproof:
       "Measure held-out pass@1 gain and 0% verifier shortcut rate on newly generated hidden fuzz tests.",
     href: "https://mehtama1234.github.io/rl-first-principles/atlas.html",
@@ -78,7 +78,7 @@ const OPPORTUNITIES: RadarOpportunity[] = [
     thesis:
       "Pairing MLA/GQA KV-cache compression, auxiliary-loss-free MoE, and distilled small reasoning models to slash serving dollar cost.",
     disproof:
-      "Benchmark words-per-dollar on held-out reasoning suites against dense baselines at identical p99 latency.",
+      "Benchmark words-per-dollar on held-out reasoning suites against dense baselines at identical p99 wait time.",
     href: "https://mehtama1234.github.io/llm-architecture-and-reasoning-concepts-research/",
   },
   {
@@ -88,17 +88,17 @@ const OPPORTUNITIES: RadarOpportunity[] = [
     limit: "boundary_constraint",
     title: "Native W4A4 NVFP4 & Causal Video Distillation Runtimes",
     thesis:
-      "Hardware-aligned 4-bit floating-point compression and streaming causal video cutting serving wattage and latency 3x to 8x.",
+      "Hardware-aligned 4-bit floating-point compression and streaming causal video cutting serving wattage and wait time 3x to 8x.",
     disproof:
       "Verify <1% accuracy drop on held-out calibration sets while hitting >2x measured GPU speedup.",
     href: "https://mehtama1234.github.io/mit-65940-efficient-ai-concepts-research/",
   },
   {
     id: "agentic-contractguard",
-    course: "Agentic Engineering",
+    course: "Multi-Step Automated Engineering",
     horizon: "2027-2029",
     limit: "feedback_or_delay",
-    title: "Deterministic ContractGuard & Rollback Control Planes",
+    title: "Repeatable ContractGuard & Rollback Control Planes",
     thesis:
       "Least-privilege container sandboxes, filesystem snapshots, and sub-2-second fallback watchdogs required for enterprise agent sign-off.",
     disproof:

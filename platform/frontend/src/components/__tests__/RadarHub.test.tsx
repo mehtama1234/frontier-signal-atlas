@@ -62,7 +62,7 @@ describe("RadarHub", () => {
 
     expect(screen.getByText("Five-Year Outlook (2027–2031)")).toBeTruthy();
     expect(screen.getByText("Commercial Opportunities & Cross-Domain Search")).toBeTruthy();
-    expect(screen.getByTestId("radar-draft-footer").textContent).toContain("claims_allowed: false");
+    expect(screen.getByTestId("radar-draft-footer").textContent).toContain("awaiting human sign-off");
 
     expect(screen.getByText("Verification & Fleet Migration Factories")).toBeTruthy();
     expect(screen.getByText("Closed-Loop Wet-Lab Binder Triage")).toBeTruthy();
@@ -72,7 +72,7 @@ describe("RadarHub", () => {
     expect(screen.getByText("Closed-Loop Wet-Lab Binder Triage")).toBeTruthy();
 
     fireEvent.click(screen.getByRole("tab", { name: /Cross-Course Master Search/i }));
-    fireEvent.click(screen.getByRole("tab", { name: /Fleet Launcher/i }));
+    fireEvent.click(screen.getByRole("tab", { name: /Course Desk Launcher/i }));
     expect(screen.getByText("MIT 6.5940 Efficient AI")).toBeTruthy();
   });
 });

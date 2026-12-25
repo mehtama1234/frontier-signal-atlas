@@ -14,7 +14,7 @@ review_status: draft_awaiting_meaning_review
 - How global shape totals verify structure that local checks miss.
 - Where exact structure recovery beats unreadable curve fitting in science and engineering.
 
-<!-- Speaker Notes: Welcome to Topic 6 on scientific discovery and structure recovery. Instead of settling for unreadable tables of millions of numbers, these three methods recover short physical formulas, true surface bending, and exact global counts. Every slide is pinned to a real source hash and stays at claims_allowed: false until human review. -->
+<!-- Speaker Notes: Welcome to this session on scientific discovery and structure recovery. Instead of settling for unreadable tables of millions of numbers, these three methods recover short physical formulas, true surface bending, and exact global counts. Every slide is pinned to a real source hash and stays at claims_allowed: false until human review. -->
 
 ---
 
@@ -24,9 +24,9 @@ review_status: draft_awaiting_meaning_review
 - A large prediction program can guess the next reading using millions of stored numbers without showing the rule.
 - Science needs short formulas that still hold when you change your measuring grid or bend a surface.
 - Three concrete questions drive this field:
-  1. Which 2 or 3 terms out of 20 actually control how a measured number changes?
-  2. How do you detect true bending using 2 neighboring paths instead of 1?
-  3. Which integer totals stay locked (2 on a sphere, 0 on a ring) under any smooth local change?
+ 1. Which 2 or 3 terms out of 20 actually control how a measured number changes?
+ 2. How do you detect true bending using 2 neighboring paths instead of 1?
+ 3. Which integer totals stay locked (2 on a sphere, 0 on a ring) under any smooth local change?
 
 <!-- Speaker Notes: Start from zero background. Recording sensor numbers is easy; extracting a short rule that survives new conditions is hard. These three questions separate real physical structure from fragile curve fitting. -->
 
@@ -39,7 +39,7 @@ review_status: draft_awaiting_meaning_review
 - **Why It Works:** Charging a penalty per kept term strips out random noise fits and leaves only the 2 or 3 real physical terms.
 - **Hard Limit (`information`):** A 0.01 sensor error over a 0.01-second step creates a 1.0 slope error (100x), and missing menu terms cannot be recovered.
 - **Disproof Test:** Add realistic sensor noise or drop 1 true term from the menu; if exact recovery still succeeds, this limit fails.
-- **Source Pin:** `eigensteve-concepts-research` · `analysis/deep/sindy.json` · SHA-256 `ab9814673dc6f37f3bf0e6095499b1409b149fc6fca0945e8f50fb4d20d69e91`
+- **Source Pin:** `eigensteve-concepts-research` · `analysis/deep/sindy.json` · verified source fingerprint `ab9814673dc6f37f3bf0e6095499b1409b149fc6fca0945e8f50fb4d20d69e91`
 
 *Visual Cue: 2.5D Isometric Cutaway — Noisy Sensor Stream → 20-Term Cutoff Filter → 3 Active Terms.*
 
@@ -54,7 +54,7 @@ review_status: draft_awaiting_meaning_review
 - **Why It Works:** Two straight north paths starting 100 km apart on Earth shrink to 70.7 km at 45 degrees north and 0 km at the pole.
 - **Hard Limit (`information`):** Over 1 meter on a 6,371 km globe, the gap shifts by under 0.000000001 meters, so you need nonzero distance to detect curvature.
 - **Disproof Test:** If 2 straight north paths on a sphere stay 100 km apart across all latitudes, gap drift does not measure curvature.
-- **Source Pin:** `gravity-light-course-concepts-research` · `analysis/deep/curvature-geodesic-deviation.json` · SHA-256 `21034f6b72b0935fec5d5319653bdd41da60093b737aa150ca965c88b812f4ed`
+- **Source Pin:** `gravity-light-course-concepts-research` · `analysis/deep/curvature-geodesic-deviation.json` · verified source fingerprint `21034f6b72b0935fec5d5319653bdd41da60093b737aa150ca965c88b812f4ed`
 
 *Visual Cue: 2.5D Isometric Cutaway — Curved Globe Slab → Two Northbound Paths Shrinking From 100 km to 0 km.*
 
@@ -69,7 +69,7 @@ review_status: draft_awaiting_meaning_review
 - **Why It Works:** Every smooth local edit preserves the total sum, so a sphere stays locked at `1 + 1 = 2` (or `1 + 1 + 1 - 1 = 2`).
 - **Hard Limit (`boundary_constraint`):** A closed sphere locks the signed total to 2, while a donut ring locks it to 0, so no local edit can erase the last sphere calm spot.
 - **Disproof Test:** Draw a smooth arrow field on a closed sphere with 0 calm spots; doing so refutes the locked surface-sum rule.
-- **Source Pin:** `topology-geometry-course-concepts-research` · `analysis/deep/poincare-hopf.json` · SHA-256 `e7cdb820926e3bcd4aed4390abdd0b99aaad040990dc8b99b0070d5fdbcb526a`
+- **Source Pin:** `topology-geometry-course-concepts-research` · `analysis/deep/poincare-hopf.json` · verified source fingerprint `e7cdb820926e3bcd4aed4390abdd0b99aaad040990dc8b99b0070d5fdbcb526a`
 
 *Visual Cue: 2.5D Isometric Cutaway — Closed Sphere Flow → Locked Calm Points Summing to +2.*
 
@@ -95,7 +95,7 @@ review_status: draft_awaiting_meaning_review
 - **Who Pays:** Chemical plants, aerospace test labs, grid operators, and medical-device makers pay to replace opaque models with auditable 3-term rules.
 - **Plain Unit Economics:** Suppose 1 plant outage costs $200,000 per day and a sensor-rule audit software license costs $50,000 per year. Preventing 1 outage pays back 4x in year one.
 - **Where Durable Value Sits:** Open math solvers are free; durable advantage sits in curated industrial sensor libraries, verified physical term menus, and safety sign-off workflows.
-- **Concrete Product Wedges:** Build-versus-buy favors buying an add-on rule checker for existing plant logs, plus geometry-safe sensor calibration tools for navigation teams.
+- **Concrete Product Wedges:** Build-versus-buy favors buying an add-on rule checker for existing plant logs, plus geometry-safe sensor accuracy check tools for navigation teams.
 
 *Visual Cue: 2.5D Isometric Cutaway — Plant Sensor Logs → Paid Rule-Audit Layer → $200,000 Outage Prevention Gate.*
 
@@ -105,12 +105,12 @@ review_status: draft_awaiting_meaning_review
 
 # Scope Boundary: Draft Rules Need Clean Menus and Prove Defects Exist Without Coordinates
 
-- **No Human-Approved Production Claims (`claims_allowed: false`):** All 3 subtopics remain in `draft_awaiting_meaning_review` pending independent human verification.
+- **No Human-Approved Production Claims (`claims_allowed: false`):** All sections remain in draft awaiting human review pending independent human verification.
 - **No Unfiltered Factory Sensor Benchmarks:** Sparse recovery works cleanly on simulated data; noisy factory sensors still need custom filtering and domain menus.
 - **No Exact Calm-Spot Coordinates:** Shape totals prove how many defects must exist on smooth surfaces, not where messy real-world defects sit.
 - **Pinned Anchor Repositories:**
-  - `eigensteve-concepts-research` (`analysis/deep/sindy.json`)
-  - `gravity-light-course-concepts-research` (`analysis/deep/curvature-geodesic-deviation.json`)
-  - `topology-geometry-course-concepts-research` (`analysis/deep/poincare-hopf.json`)
+ - `eigensteve-concepts-research` (`analysis/deep/sindy.json`)
+ - `gravity-light-course-concepts-research` (`analysis/deep/curvature-geodesic-deviation.json`)
+ - `topology-geometry-course-concepts-research` (`analysis/deep/poincare-hopf.json`)
 
 <!-- Speaker Notes: Always close by naming what the evidence does not cover. These three methods give sharp structural checks under clear mathematical rules, while noisy sensors and unreviewed drafts remain explicitly gated at claims_allowed: false. Thank you. -->

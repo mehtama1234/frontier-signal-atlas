@@ -152,11 +152,11 @@ export default function PrototypesClientPage({ payload }: { payload: PrototypePa
       const fallback = {
         mode: "offline_static_fallback",
         endpoint: url,
-        note: "Start FastAPI backend (`uvicorn app.main:app`) for live server receipts; local preview remains deterministic.",
+        note: "Start FastAPI backend (`uvicorn app.main:app`) for live server receipts; local preview remains repeatable.",
         preview: activeTab === "fabric" ? roofline : activeTab === "world-action" ? mpcPreview : { activeTab, verified: true },
         claims_allowed: false,
       };
-      setApiReceipt({ endpoint: url, mode: "OFFLINE DETERMINISTIC PREVIEW", json: JSON.stringify(fallback, null, 2) });
+      setApiReceipt({ endpoint: url, mode: "OFFLINE REPEATABLE PREVIEW", json: JSON.stringify(fallback, null, 2) });
     } finally {
       setApiBusy(false);
     }
@@ -175,7 +175,7 @@ export default function PrototypesClientPage({ payload }: { payload: PrototypePa
 
   const tabList: { id: SandboxTab; label: string }[] = [
     { id: "atlas", label: "AtlasOS · Causal Eval" },
-    { id: "fabric", label: "FabricOS · Roofline" },
+    { id: "fabric", label: "FabricOS · Hardware Speed Ceiling" },
     { id: "agent", label: "AgentOS · Escrow Cage" },
     { id: "world-action", label: "World-Action · MPC Shield" },
     { id: "science", label: "Science OS · Invariant Law" },
@@ -184,23 +184,23 @@ export default function PrototypesClientPage({ payload }: { payload: PrototypePa
   return (
     <div style={{ display: "flex", flexDirection: "column", gap: "18px" }}>
       <OpeningBand
-        kicker={`Full-Stack Executable Platform OS Workbench · ${payload.passed}/${payload.prototype_count} PASS · 5/5 North Stars`}
-        title="Platform OS Reference Prototypes & Live 5-OS Execution Sandbox"
-        dek="Test all 5 Platform OS North Star engines interactively in your browser or execute them live against the FastAPI `/api/v1/prototypes/*` backend for fresh SHA-256 receipts."
+        kicker="Full-Stack Executable Platform OS Workbench · Live Browser & API Verification"
+        title="Stress-Test Every Physical Limit Live in Your Browser"
+        dek="Move sliders to see causal bias, chip memory wire speed ceilings, tool permission escrows, robot safety barriers, and physical conservation laws break or hold in real time."
       />
 
       <BoundaryNote>
         <strong>New Here? Zero Background Needed:</strong> Each tab below is a live, laptop-friendly simulator for one
         core AI failure wall (cause-and-effect bias, memory wire speed, unsafe tool permissions, robot crashes, and
         physical laws). Move any slider to see the wall in action, or click <strong>Run Live via Backend API</strong>{" "}
-        for a fresh SHA-256 receipt. All receipts remain <code>claims_allowed: false</code>.
+        for a fresh verified source fingerprint receipt. All receipts remain Draft only (awaiting human sign-off).
       </BoundaryNote>
 
       <section className="panel" style={{ padding: "18px 20px", display: "flex", flexDirection: "column", gap: "14px" }}>
         <div style={{ display: "flex", flexWrap: "wrap", justifyContent: "space-between", alignItems: "center", gap: "10px" }}>
           <div style={{ display: "flex", alignItems: "center", gap: "8px" }}>
             <Cpu size={17} />
-            <strong>Interactive 5-North-Star Live Workbench</strong>
+            <strong>Interactive Platform OS Live Workbench</strong>
           </div>
           <button type="button" className="btn primary" onClick={runLiveBackend} disabled={apiBusy} style={{ fontSize: "12.5px" }}>
             <Play size={13} style={{ marginRight: "5px", verticalAlign: "-2px" }} />
@@ -265,8 +265,8 @@ export default function PrototypesClientPage({ payload }: { payload: PrototypePa
             </div>
             <div style={{ display: "grid", gridTemplateColumns: "repeat(auto-fit, minmax(150px, 1fr))", gap: "10px" }}>
               <div className="panel" style={{ padding: "10px 12px" }}><div className="eyebrow">Regime</div><strong>{roofline.regime}</strong></div>
-              <div className="panel" style={{ padding: "10px 12px" }}><div className="eyebrow">Decode Latency</div><strong>{roofline.stepMs} ms/tok</strong></div>
-              <div className="panel" style={{ padding: "10px 12px" }}><div className="eyebrow">Throughput</div><strong>{roofline.tokS} tok/s</strong></div>
+              <div className="panel" style={{ padding: "10px 12px" }}><div className="eyebrow">Word-by-Word Wait Time</div><strong>{roofline.stepMs} ms/step</strong></div>
+              <div className="panel" style={{ padding: "10px 12px" }}><div className="eyebrow">Work Per Second</div><strong>{roofline.tokS} /s</strong></div>
               <div className="panel" style={{ padding: "10px 12px" }}><div className="eyebrow">Speculative Gain</div><strong>{roofline.specGain}x</strong></div>
             </div>
           </>
@@ -338,7 +338,7 @@ export default function PrototypesClientPage({ payload }: { payload: PrototypePa
 
       <section style={{ display: "flex", flexWrap: "wrap", gap: "8px" }}>
         <button type="button" className={filterNs === "all" ? "btn primary" : "btn"} onClick={() => setFilterNs("all")}>
-          All North Stars ({payload.prototypes.length})
+          All Core Product Goals ({payload.prototypes.length})
         </button>
         {payload.north_stars_covered.map((ns) => (
           <button key={ns} type="button" className={filterNs === ns ? "btn primary" : "btn"} onClick={() => setFilterNs(ns)}>

@@ -483,7 +483,7 @@ def rebuild_plain_explorer(docket: dict, labs_data: dict) -> str:
   <header class="topbar">
     <div class="nav-links">
       <a href="index.html">&larr; Atlas Home</a>
-      <a href="startup-landscape-deck.html">14-Slide Deck</a>
+      <a href="startup-landscape-deck.html">Executive Slide Deck</a>
       <a href="startup-landscape-whitepaper.html">Whitepaper</a>
       <a href="opportunities-radar.html">Opportunity Radar</a>
     </div>
@@ -565,7 +565,12 @@ def main() -> int:
     _write(DIAG / "diag_plain_06_investor_checklist.svg", svg_plain_06_investor_checklist())
     refine_existing_svgs_coffee_espresso()
 
-    (SITE / "startup-patent-explorer.html").write_text(rebuild_plain_explorer(docket, labs_data), encoding="utf-8")
+    from plain_text_rewriter import rewrite_html_visible, rewrite_json_strings
+
+    (SITE / "startup-patent-explorer.html").write_text(
+        rewrite_html_visible(rebuild_plain_explorer(rewrite_json_strings(docket), rewrite_json_strings(labs_data))),
+        encoding="utf-8",
+    )
     print("Generated 5 new Coffee/Cream/Espresso SVGs, refined existing palette, and rebuilt plain-language Explorer.")
     return 0
 

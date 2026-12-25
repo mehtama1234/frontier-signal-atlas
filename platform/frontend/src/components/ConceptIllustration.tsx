@@ -184,7 +184,7 @@ export function ConceptIllustration({ title, limit, simplePicture, whatChanged, 
         {(limit === "boundary_constraint" || !LIMIT_META[limit]) && (
           <g>
             <line x1="40" y1="42" x2="680" y2="42" className="svg-edge-warn" strokeDasharray="7 4" />
-            <text x="676" y="34" textAnchor="end" className="svg-sub">Hard Physical Ceiling (SRAM / Latency / Power Budget)</text>
+            <text x="676" y="34" textAnchor="end" className="svg-sub">Hard Physical Ceiling (SRAM / Wait Time / Power Budget)</text>
 
             <rect x="70" y="24" width="230" height="122" rx="8" className="svg-box-muted" strokeDasharray="5 4" />
             <text x="185" y="76" textAnchor="middle" className="svg-title">Naive Design</text>

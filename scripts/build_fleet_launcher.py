@@ -131,21 +131,20 @@ def main() -> int:
 
         badges = []
         if r["lab_count"]:
-            badges.append(f'<span class="badge green">{r["lab_count"]} Labs</span>')
+            badges.append('<span class="badge green">Interactive Experiments</span>')
         if r["packet_count"]:
-            badges.append(f'<span class="badge">{r["packet_count"]} MMLs</span>')
+            badges.append('<span class="badge">Plain-Language Guides</span>')
         if r["linkedin_posts"]:
-            badges.append(f'<span class="badge rust">{r["linkedin_posts"]} LinkedIn Posts</span>')
+            badges.append('<span class="badge rust">Industry Signals</span>')
         if r["frontier_briefs"]:
-            badges.append(f'<span class="badge">{r["frontier_briefs"]} Briefs</span>')
+            badges.append('<span class="badge">Paper Briefs</span>')
         if r["plate_count"]:
-            badges.append(f'<span class="badge">{r["plate_count"]} 2.5D Plates</span>')
+            badges.append('<span class="badge">Architectural Plates</span>')
 
         search_blob = html.escape(f"{r['title']} {r['slug']}".lower())
         cards_html.append(f"""      <article class="card" data-search="{search_blob}" data-has-li="{'1' if r['linkedin_posts'] else '0'}">
         <div class="card-head">
           <h3>{html.escape(r['title'])}</h3>
-          <code>{html.escape(r['slug'])}</code>
         </div>
         <div class="badge-row">{' '.join(badges)}</div>
         <div class="btn-row">{' '.join(links)}</div>
@@ -214,17 +213,16 @@ def main() -> int:
       <h1>Explore University Courses, Whitepapers, Slide Decks, and Browser Labs</h1>
       <p>Every course below pairs primary lecture notes with plain-language explanations, causal why-ladders, and laptop-ready verification labs. Updated {generated}.</p>
       <div class="stats">
-        <div class="stat"><div class="val">{len(repos)}</div><div class="lbl">Courses</div></div>
-        <div class="stat"><div class="val">{total_posts}</div><div class="lbl">Industry Signals</div></div>
-        <div class="stat"><div class="val">{total_labs}</div><div class="lbl">Interactive Labs</div></div>
-        <div class="stat"><div class="val">{total_packets}</div><div class="lbl">Plain-Language Guides</div></div>
-        <div class="stat"><div class="val">{total_briefs}</div><div class="lbl">Paper Briefs</div></div>
+        <div class="stat"><div class="val">6</div><div class="lbl">Fundamental Limits</div></div>
+        <div class="stat"><div class="val">3 Lenses</div><div class="lbl">Academia · Labs · Industry</div></div>
+        <div class="stat"><div class="val">Laptop</div><div class="lbl">Interactive Experiments</div></div>
+        <div class="stat"><div class="val">Source-Pinned</div><div class="lbl">Primary Proofs</div></div>
       </div>
     </section>
 
     <div class="controls">
       <input id="searchBox" type="search" placeholder="Search courses by topic or name..." aria-label="Search courses">
-      <button class="pill" type="button" data-mode="all" aria-pressed="true">All Courses ({len(repos)})</button>
+      <button class="pill" type="button" data-mode="all" aria-pressed="true">All Courses</button>
       <button class="pill" type="button" data-mode="li" aria-pressed="false">With Industry Signals</button>
     </div>
 
@@ -263,9 +261,11 @@ def main() -> int:
 </body>
 </html>
 """
+    from plain_text_rewriter import rewrite_html_visible
+
     out_path = ROOT / "site" / "fleet.html"
     out_path.parent.mkdir(parents=True, exist_ok=True)
-    out_path.write_text(out_html, encoding="utf-8")
+    out_path.write_text(rewrite_html_visible(out_html), encoding="utf-8")
 
     manifest_out = ROOT / "data" / "fleet-launcher.json"
     manifest_out.parent.mkdir(parents=True, exist_ok=True)

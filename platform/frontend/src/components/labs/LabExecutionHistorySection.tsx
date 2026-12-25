@@ -168,7 +168,7 @@ export function LabExecutionHistorySection({
                           {run.audit_packet_links?.map((link) => (
                             <details key={link.link_id}>
                               <summary>
-                                Verified audit packet provenance ·{" "}
+                                Verified audit packet source record ·{" "}
                                 {link.integrity_valid ? "integrity valid" : "integrity failed"}
                               </summary>
                               <p>
@@ -176,7 +176,7 @@ export function LabExecutionHistorySection({
                                   Inspect reviewed packet {link.packet_id} in Operations
                                 </a>
                               </p>
-                              <p>Packet SHA-256 · {link.packet_sha256}</p>
+                              <p>Packet verified source fingerprint · {link.packet_sha256}</p>
                               <p>
                                 Payload · {link.payload_sha256} · manifest ·{" "}
                                 {link.manifest_sha256}

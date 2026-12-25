@@ -228,8 +228,8 @@ describe("conferenceHelpers", () => {
 
     expect(slides[8].kind).toBe("three-lens");
     expect(slides[9].kind).toBe("does-not-show");
-    expect(slides[9].title).toContain("claims_allowed: false");
-    expect(slides[9].doesNotShow?.join(" ")).toContain("claims_allowed: false");
+    expect(slides[9].title).toContain("awaiting human sign-off");
+    expect(slides[9].doesNotShow?.join(" ")).toContain("awaiting human sign-off");
 
     const UNEXPLAINED_JARGON = [
       "kv cache",
@@ -276,7 +276,7 @@ describe("conferenceHelpers", () => {
     const slides = buildConferenceSlides(data);
     const md = renderKeynoteMarkdown(data, slides);
 
-    expect(md).toContain("claims_allowed: false");
+    expect(md).toContain("awaiting human sign-off");
     expect(md).toContain("Slide 1 / 10");
     expect(md).toContain("Slide 10 / 10");
     for (const slide of slides) {
@@ -296,10 +296,10 @@ describe("conferenceHelpers", () => {
     const md = renderTopicWhitepaperMarkdown(topic, data);
 
     expect(md).toContain(topic.title);
-    expect(md).toContain("claims_allowed: false");
+    expect(md).toContain("awaiting human sign-off");
     expect(md).toContain(topic.sourceSha256);
     expect(md).toContain("Deep 5-Whys Causal Breakdown");
-    expect(md).toContain("Three-Lens Triangulation");
+    expect(md).toContain("Three-View Reality Check");
     expect(md).toContain(topic.disproofTest);
     expect(md).toContain(topic.threeLenses.gap_diagnosis);
     expect(findBannedCliches(md)).toEqual([]);
@@ -356,8 +356,8 @@ describe("conferenceHelpers", () => {
 
       const finalSlide = slides[slides.length - 1];
       expect(finalSlide.kind).toBe("does-not-show");
-      expect(finalSlide.title).toContain("claims_allowed: false");
-      expect(finalSlide.doesNotShow?.join(" ")).toContain("claims_allowed: false");
+      expect(finalSlide.title).toContain("awaiting human sign-off");
+      expect(finalSlide.doesNotShow?.join(" ")).toContain("awaiting human sign-off");
 
       for (const slide of slides) {
         expect(slide.speakerNotes.length).toBeGreaterThan(20);
@@ -379,7 +379,7 @@ describe("conferenceHelpers", () => {
       const md = renderKeynoteMarkdown(data, slides, `${topic.title} — Frontier Topic Conference Deck`);
       expect(md).toContain(topic.title);
       expect(md).toContain("Three-Lens Triangulation");
-      expect(md).toContain("claims_allowed: false");
+      expect(md).toContain("awaiting human sign-off");
       expect(findBannedCliches(md)).toEqual([]);
       expect(findVagueWords(md)).toEqual([]);
       expect(findAnalogyPhrases(md)).toEqual([]);

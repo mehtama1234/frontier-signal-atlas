@@ -44,7 +44,7 @@ export default function CoursesClientPage() {
 
   const [pinnedIds, setPinnedIds] = useState<string[]>([]);
   const [notesById, setNotesById] = useState<Record<string, string>>({});
-  const [exportAlt, setExportAlt] = useState<string>("Course concept summary figure with 6-limit provenance.");
+  const [exportAlt, setExportAlt] = useState<string>("Course concept summary figure with 6-limit source record.");
   const [exportHand, setExportHand] = useState<[boolean, boolean, boolean]>([false, false, false]);
   const [exportReceipt, setExportReceipt] = useState<string>("");
 
@@ -168,21 +168,21 @@ export default function CoursesClientPage() {
         kicker="Signal-Desk Course & Project Constellation"
         title={
           loadingData ? (
-            <>Loading repository constellation, Why-Ladder briefs, and <em>six fundamental limits</em>…</>
+            <>Loading first-principles mechanisms and <em>six fundamental limits</em>…</>
           ) : (
             <>
-              {data.summary.total_repos} repositories, {data.summary.total_packets} Why-Ladder briefs,{" "}
-              <em>six fundamental limits</em>
+              Trace every core AI and systems mechanism down to the{" "}
+              <em>hard physical limit</em> that governs it
             </>
           )
         }
-        dek={`Explore every first-principles course writeup, interactive verification lab, and cross-repo system architecture in one interactive reader powered by @mehtama1234/signal-desk-ui.`}
+        dek="Explore every first-principles course explanation, laptop-reproducible verification test, and cross-system architecture in one interactive reader."
       />
 
       <div style={{ margin: "14px 0" }}>
         <BoundaryNote>
-          Every brief below is indexed directly from its repository&apos;s source-pinned JSON packet. Draft items remain{" "}
-          <code>claims_allowed: false</code> until independent human Meaning Review is recorded.
+          Every brief below is indexed directly from its source-pinned record. Draft items remain{" "}
+          Draft only (awaiting human sign-off) until independent Human Review is recorded.
         </BoundaryNote>
       </div>
 
@@ -196,7 +196,7 @@ export default function CoursesClientPage() {
               data-testid="limit-filter-all"
               onClick={() => setSelectedLimit("all")}
             >
-              All Limits ({data.summary.total_packets})
+              All Limits
             </button>
             {Object.entries(LIMIT_LABELS).map(([key, label]) => (
               <button
@@ -206,7 +206,7 @@ export default function CoursesClientPage() {
                 data-testid={`limit-filter-${key}`}
                 onClick={() => setSelectedLimit(key)}
               >
-                {label} ({data.summary.limit_counts[key] ?? 0})
+                {label}
               </button>
             ))}
           </div>
@@ -233,7 +233,7 @@ export default function CoursesClientPage() {
               data-testid="btn-toggle-xrlimit-board"
               onClick={() => setShowReference((prev) => (prev === "limit" ? "none" : "limit"))}
             >
-              {showReference === "limit" ? "Hide Limit Map (XrLimit)" : "Cross-Repo Limit Map (XrLimit)"}
+              {showReference === "limit" ? "Hide Limit Map" : "Cross-Domain Limit Map"}
             </button>
             <button
               type="button"
@@ -252,30 +252,27 @@ export default function CoursesClientPage() {
             className="palette-input"
             data-testid="courses-search-input"
             style={{ maxWidth: "360px" }}
-            placeholder="Search 277 briefs by concept, mechanism, or course…"
+            placeholder="Search by concept, mechanism, or course…"
             value={search}
             onChange={(e) => setSearch(e.target.value)}
           />
           <select
-            aria-label="Filter by repository"
+            aria-label="Filter by course"
             data-testid="courses-repo-select"
             value={selectedRepo}
             onChange={(e) => setSelectedRepo(e.target.value)}
             className="palette-input"
             style={{ maxWidth: "320px" }}
           >
-            <option value="all">All {data.summary.repos_with_packets} repositories with MML briefs</option>
+            <option value="all">All foundational courses</option>
             {data.repos
               .filter((r) => r.packet_count > 0)
               .map((r) => (
                 <option key={r.name} value={r.name}>
-                  {r.label} ({r.packet_count} briefs · {r.labs_count} labs)
+                  {r.label}
                 </option>
               ))}
           </select>
-          <Badge kind="count" label={`${filteredPackets.length} matching briefs`}>
-            {filteredPackets.length}
-          </Badge>
           {pinnedIds.length > 0 && (
             <span className="palette-group" data-testid="study-queue-count">
               Study Queue: {pinnedIds.length} pinned
@@ -296,7 +293,7 @@ export default function CoursesClientPage() {
       {showArch && (
         <section className="panel" data-testid="platform-architecture-canvas" style={{ marginBottom: "16px", overflowX: "auto" }}>
           <ArchitectureDiagram
-            title="How Course Foundations Flow Into Hardware Plans and Verified Runs"
+            title="Research-to-Execution Architecture (Foundational Courses → Atlas → RooflineOS → Blinded Review)"
             system="Signal-Desk & RooflineOS Platform"
             blocks={PLATFORM_ARCH_BLOCKS}
             flows={PLATFORM_ARCH_FLOWS}

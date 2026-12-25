@@ -55,7 +55,7 @@ describe("EnterpriseConsole", () => {
     ).toBeTruthy();
 
     // Issue scoped API key
-    fireEvent.change(screen.getByPlaceholderText(/CI Audit Pipeline/i), {
+    fireEvent.change(screen.getByPlaceholderText(/CI Audit Workflow/i), {
       target: { value: "Compliance Runner" },
     });
     fireEvent.click(screen.getByRole("button", { name: /Issue API Key/i }));

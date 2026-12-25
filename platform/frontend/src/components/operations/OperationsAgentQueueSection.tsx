@@ -54,7 +54,7 @@ export function OperationsAgentQueueSection({ jobs }: OperationsAgentQueueSectio
               <li key={item.run_id} style={{ marginBottom: "0.8rem" }}>
                 <Link href={`/agents?run=${encodeURIComponent(item.run_id)}`}>{item.run_name || item.run_id}</Link>
                 <div className="muted">Run {item.run_id} · created by {item.created_by || "unknown legacy actor"} · attempts {formatCount(item.attempts)} · lease expired {formatAgeSeconds(item.expired_for_seconds)} ago</div>
-                <div className="muted">Latest verified event · {item.latest_event_type || "none"}{item.latest_event_sequence != null ? ` · sequence ${formatCount(item.latest_event_sequence)}` : ""}{item.latest_event_sha256 ? ` · SHA-256 ${item.latest_event_sha256}` : ""}</div>
+                <div className="muted">Latest verified event · {item.latest_event_type || "none"}{item.latest_event_sequence != null ? ` · sequence ${formatCount(item.latest_event_sequence)}` : ""}{item.latest_event_sha256 ? ` · Fingerprint ${item.latest_event_sha256}` : ""}</div>
               </li>
             ))}
           </ul>

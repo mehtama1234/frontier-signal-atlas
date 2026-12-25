@@ -93,12 +93,12 @@ def build_keynote_deck(master_wp: dict[str, Any], whitepapers: list[dict[str, An
             "layout": "title",
             "kicker": "Conference Keynote · 45 Minutes · First-Principles Field Map",
             "title": "The Big Picture of Frontier AI (2026)",
-            "subtitle": f"Six Fundamental Walls, {st['themes']} Themes, {st['trends']} Pinned Trends & {st['north_stars']} Platform North Stars",
+            "subtitle": "Six Fundamental Walls Across Modern AI, Chips, Robots, and Science",
             "bullets": [
-                f"{st['trends']} evidence-pinned trends across Academia, Industrial Labs, and Industry",
-                f"{st['course_repos']} first-principles courses ({st['course_packets']} packets; {st['course_harvest_note']}) + {st['papers']} pinned paper findings",
-                f"{st['pillar_labs_passed']}/{st['pillar_labs_total']} pillar labs & {st['bet_benchmarks']}/{st['bet_benchmarks']} collision bet benchmarks verified with zero GPU",
-                "Honest gate: all drafts stay at claims_allowed = false until human Meaning Review",
+                "Plain-English guide comparing university research, research labs, and real-world companies",
+                "Six physical and human limits explain where modern AI slows down or breaks",
+                "Interactive laptop demos test each limit directly without a data center",
+                "Draft — awaiting human review before any claim is treated as final",
             ],
             "visual": {"kind": "iso25d_pillar", "key": "verifiable-reasoning-and-data-flywheels"},
             "timing_min": 2.0,
@@ -123,13 +123,13 @@ def build_keynote_deck(master_wp: dict[str, Any], whitepapers: list[dict[str, An
         {
             "number": 3,
             "layout": "chart",
-            "kicker": "Empirical Map · 94 Verified Trends",
+            "kicker": "Empirical Map · Six Enduring Walls",
             "title": "Where Modern AI Actually Hits Walls",
-            "subtitle": "Every one of our 94 trends bottoms out in one of six fundamental limits.",
+            "subtitle": "Every frontier bottleneck bottoms out in one of six fundamental physical or human limits.",
             "bullets": [
-                f"Information Bottleneck: {lc.get('information', 0)} trends · Waiting & Movement: {lc.get('waiting_or_movement', 0)} trends",
-                f"Feedback & Delay: {lc.get('feedback_or_delay', 0)} trends · Sample Support: {lc.get('sample_support', 0)} trends",
-                f"Hard Boundary Constraint: {lc.get('boundary_constraint', 0)} trends · Incentive / Proxy Gap: {lc.get('incentive_or_proxy_gap', 0)} trends",
+                "Information & Waiting: missing measurements and slow memory wires throttle compute",
+                "Feedback Delay & Sample Support: compounding errors and rare edge cases break rollouts",
+                "Boundary & Proxy Gaps: physical safety caps and gamed scores defeat blind scaling",
                 "Once you identify the wall, the right engineering mechanism becomes clear",
             ],
             "visual": {"kind": "limit_chart", "key": "limit_counts"},
@@ -252,7 +252,7 @@ def build_keynote_deck(master_wp: dict[str, Any], whitepapers: list[dict[str, An
             "number": 11,
             "layout": "three_lens",
             "kicker": "No Mixing Hype With Reality",
-            "title": "Three-Angle Reality Check Across All 94 Frontier Trends",
+            "title": "Three-Angle Reality Check: Proofs, Lab Recipes, and Live Failures",
             "subtitle": "Every claim separates university math proofs, research lab recipes, and live company failures.",
             "bullets": [
                 "Academia: math proofs, negative results, and exact physical or data limits",
@@ -305,7 +305,7 @@ def build_keynote_deck(master_wp: dict[str, Any], whitepapers: list[dict[str, An
             "bullets": [
                 "Before: Guess a bigger model -> Hope soft scores hold -> Discover failure in production",
                 "After: Name the binding wall -> Add a hard verifier / byte cut / safety fence -> Run disproof test",
-                "Before: Unpinned slides and blog claims -> After: SHA-256 source ledger + Meaning Review gate",
+                "Before: Unpinned slides and blog claims -> After: SHA-256 source checks + Meaning Review gate",
                 f"Before: Siloed courses and papers -> After: Unified Atlas linking {st['course_repos']} courses ({st['course_harvest_note']}) to live architecture",
             ],
             "visual": {"kind": "before_after", "key": "master"},
@@ -737,7 +737,7 @@ def build_investor_deck(
             "bullets": [
                 "9 Plain-Language Whitepapers with 3–5 year outlooks and commercial market maps",
                 "7 Presentation-Ready Decks exported to 16:9 Vector PDFs and editable PowerPoint files",
-                "Interactive zero-GPU Python labs and live community Meaning Review connected to FastAPI",
+                "Interactive laptop simulation labs and live community Meaning Review connected to FastAPI",
             ],
             "visual": {"kind": "iso25d_pillar", "key": "information-convexity-causality-and-quorum-ops"},
             "timing_min": 2.5,
@@ -812,7 +812,7 @@ def build_investor_deck(
             "subtitle": "Every asset below is generated deterministically from pinned local files and verified by automated gates.",
             "bullets": [
                 f"9 Plain-Language Whitepapers & 7 Presentation Decks (Vector PDF + PowerPoint)",
-                f"{stats['trends']} Source-Pinned Trends across {stats['themes']} Frontier Topics & {stats['course_repos']} Course Repos ({stats['course_harvest_note']})",
+                f"Source-Pinned Frontier Analyses across University Courses ({stats['course_harvest_note']})",
                 f"{stats['pillar_labs_passed']}/{stats['pillar_labs_total']} Laptop Verification Labs & {stats['bet_benchmarks']} Stress-Test Benchmarks",
                 f"{RC['nextjs_routes']}-route Next.js Studio + {RC['fastapi_router_files']}-router FastAPI Backend + {RC['frontend_test_cases']} Frontend Tests in the test files (Measured, counted on {RC['counted_on']})",
             ],
@@ -1172,7 +1172,7 @@ def render_deck_md(deck: dict[str, Any]) -> str:
             f"> **Speaker Notes:** {s['speaker_notes']}",
             "",
         ])
-    lines.extend(["---", "", "*Draft under human review (`review_status: draft_awaiting_meaning_review` · `claims_allowed: false`).*", ""])
+    lines.extend(["---", "", "*Draft — awaiting human review.*", ""])
     return "\n".join(lines)
 
 
@@ -1252,7 +1252,14 @@ def parse_deck_md(md_text: str, base_deck: dict[str, Any]) -> dict[str, Any]:
                 bq_paras[-1].append(body)
             elif bq_paras[-1]:
                 bq_paras.append([])
-    bq_texts = [" ".join(p).strip() for p in bq_paras if p]
+    bq_texts = [
+        " ".join(p).strip()
+        for p in bq_paras
+        if p
+        and not " ".join(p).strip().startswith("**Review Gate:**")
+        and "review_status:" not in " ".join(p)
+        and "claims_allowed:" not in " ".join(p)
+    ]
     if bq_texts:
         out["subtitle"] = bq_texts[0]
     if len(bq_texts) > 1:

@@ -130,14 +130,14 @@ export function AtlasFeedbackQueue({ onError }: { onError: (msg: string) => void
             }}
           >
             <label>
-              Atlas curator bearer token
+              Atlas curator access key
               <input
-                aria-label="Atlas curator bearer token"
+                aria-label="Atlas curator access key"
                 type="password"
                 autoComplete="off"
                 value={tokenDraft}
                 onChange={(event) => setTokenDraft(event.target.value)}
-                placeholder="Signed curator identity token"
+                placeholder="Signed curator access key"
               />
               <small className="muted">
                 Requires Atlas feedback read and review permissions. Kept in memory for this page only.
@@ -244,15 +244,15 @@ export function AtlasFeedbackQueue({ onError }: { onError: (msg: string) => void
                 <p className="muted">{proposal.decision.rationale}</p>
               )}
               <details>
-                <summary>Inspect provenance and run evidence</summary>
+                <summary>Inspect source record and run evidence</summary>
                 <AtlasFields
                   items={[
                     ["AgentOS run", proposal.source.agentos_run_id],
                     ["Mission", proposal.source.mission_ref],
-                    ["Mission SHA-256", proposal.source.mission_sha256],
+                    ["Mission fingerprint", proposal.source.mission_sha256],
                     ["Plan", proposal.source.plan_ref],
-                    ["Plan SHA-256", proposal.source.plan_sha256],
-                    ["Proposal SHA-256", item.proposal_sha256],
+                    ["Plan fingerprint", proposal.source.plan_sha256],
+                    ["Proposal fingerprint", item.proposal_sha256],
                     ["Submitted", item.created_at],
                   ]}
                 />
@@ -292,7 +292,7 @@ export function AtlasFeedbackQueue({ onError }: { onError: (msg: string) => void
                             {source.repository} · {source.revision_kind} {source.revision}
                           </code>
                           <code>
-                            SHA-256 {source.source_sha256} · {source.inspection_scope} ·{" "}
+                            Verified source fingerprint {source.source_sha256} · {source.inspection_scope} ·{" "}
                             {source.access_class}
                           </code>
                           {href && (

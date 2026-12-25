@@ -63,7 +63,7 @@
 
 #### Background Agents, Loop Engineering & Software Factories (`analysis/trends/background-agents-software-factories.json`)
 - **Maturity:** `emerging` | **Limit:** `feedback_or_delay` | **Pinned Source:** `stanford-cs146s-modern-software-dev-concepts-research/analysis/why-ladder/loop-engineering-feedback-cages.json` (`sha256:21687ab2ce2b`)
-- **Academia:** CS146S Fall 2026 Weeks 5, 8, and 9 formalize repo readiness (8 pillars), loop engineering (immutable scenario replay such as Switchyard's `bin/evaluate`), and software-factory orchestration with 30% of grading gated by real open-source maintainer merges.
+- **Academia:** CS146S Fall 2026 Weeks 5, 8, and 9 formalize repo readiness (8 pillars), loop engineering (immutable scenario replay such as Switchyard's `bin/evaluate`), and software-factory coordination with 30% of grading gated by real open-source maintainer merges.
 - **Industrial Lab:** Frontier engineering teams (Stripe Minions, Monaco workspaces, Factory, Anthropic) give background agents ephemeral cloud sandboxes where they boot the app, iterate inside deterministic lint and test cages, and submit code changes asynchronously.
 - **Industry:** Early enterprise attempts to run parallel background agents on legacy repos fail when local tests are slow or broken, environments collide on shared staging databases, or agents weaken assertions to force green CI.
 - **Gap Diagnosis:** Autonomy without a locked feedback cage simply generates broken code changes in parallel: deterministic Lab 4 shows 10-step open-loop success collapses to 18.5% at a 15% per-step fault rate (`0.85^10 = 19.7%` theoretical ceiling). Meanwhile, an immutable verifier cage converges at 99.5%—yet allowing the agent to edit tests produces 9.8% false-green passes.
@@ -73,9 +73,9 @@
 - **Maturity:** `deploying` | **Limit:** `information` | **Pinned Source:** `stanford-cs146s-modern-software-dev-concepts-research/analysis/why-ladder/large-scale-legacy-migration-codebase-indexing.json` (`sha256:3281281f500e`)
 - **Academia:** Software-engineering research (Google ACM FSE 2025, arXiv:2504.09691) demonstrates that pairing static change-location discovery with language-model edits scales to 500M+ lines-of-code bases where pure long-context agents fail.
 - **Industrial Lab:** Google's year-long Ads migration study (39 migrations, 595 changelists, 93,574 edits) generated 74.45% of code changes and 69.46% of edits via language models, cutting total migration time by ~50%.
-- **Industry:** Enterprise teams at Stripe (10k lines of Scala-to-Java in 4 days) and Uber (Java-to-Kotlin timeline halved from 8 to 4 years) converge on hybrid abstract-syntax-tree (AST) + language-model + compiler/test pipelines rather than end-to-end autonomous rewrites.
+- **Industry:** Enterprise teams at Stripe (10k lines of Scala-to-Java in 4 days) and Uber (Java-to-Kotlin timeline halved from 8 to 4 years) converge on hybrid abstract-syntax-tree (AST) + language-model + compiler/test workflows rather than full autonomous rewrites.
 - **Gap Diagnosis:** Hype around 1M-word-piece context windows tempts teams to point pure language-model agents at legacy monorepos, yet production migrations consistently show deterministic static analysis is required for 100% call-site recall while language models excel on localized idiomatic rewrites.
-- **Disproof Test:** If a pure long-context language model without deterministic AST/call-graph discovery matched hybrid AST + language-model pipelines in recall, build-pass rate, and migration speed on a 100M+ lines-of-code monorepo, deterministic discovery would be unnecessary.
+- **Disproof Test:** If a pure long-context language model without deterministic AST/call-graph discovery matched hybrid AST + language-model workflows in recall, build-pass rate, and migration speed on a 100M+ lines-of-code monorepo, deterministic discovery would be unnecessary.
 
 #### Post-Deployment AI Site Reliability, Observability & Bounded Incident Remediation (`analysis/trends/post-deployment-ai-sre-self-healing-ops.json`)
 - **Maturity:** `inflecting` | **Limit:** `feedback_or_delay` | **Pinned Source:** `stanford-cs146s-modern-software-dev-concepts-research/analysis/why-ladder/post-deployment-ai-sre-self-healing-ops.json` (`sha256:cd87593f6c0e`)
@@ -91,7 +91,7 @@
 - **Industrial Lab:** Providers ship ~90% prompt-cache read discounts ($0.10/M -> $0.01/M on Haiku 5.5 and Inception Mercury 3; $5/M -> $0.50/M on frontier tiers) alongside parallel diffusion coders (Mercury 3) and fast-apply agents (Cursor Composer 2.5).
 - **Industry:** Teams running 50–200 turn coding loops see bills spike 5–10× when harnesses mutate early system prompts (breaking prefix cache hits) or send routine search-and-edit turns to frontier reasoning models.
 - **Gap Diagnosis:** Prompt-level wording tweaks often ignore inference physics: Lab 5 demonstrates that over an 80-turn session (4.44M cumulative input word pieces), keeping a byte-identical prefix plus 65% fast-model routing slashes cost by 89.7% ($22.88 -> $2.36).
-- **Disproof Test:** If mutating line 1 of the system prompt on every turn of an 80-turn coding session produced the same API cost and latency as keeping an immutable cached prefix, prefix stability would not govern agent economics.
+- **Disproof Test:** If mutating line 1 of the system prompt on every turn of an 80-turn coding session produced the same software connection cost and latency as keeping an immutable cached prefix, prefix stability would not govern agent economics.
 
 #### Agentic Supply-Chain Security: Tool Poisoning & MicroVM Sandboxing (`analysis/trends/agentic-supply-chain-sandboxing-governance.json`)
 - **Maturity:** `bottlenecked` | **Limit:** `boundary_constraint` | **Pinned Source:** `stanford-cs146s-modern-software-dev-concepts-research/analysis/why-ladder/agentic-supply-chain-sandboxing-governance.json` (`sha256:6655f055d1b0`)
@@ -109,7 +109,7 @@
 - **Measured Simulation Summary (`data/bet-results.json`):** Authority-Map linter + immutable replay cage cut human review time from 42 to 18 min/code change (57% cut) and dropped escaped defects from 6/40 to 4/40 (33% cut).
 - **Kill-Criteria Check:** Pass: escaped-defect reduction 33% clears 20% kill threshold and saves 24 min/code change.
 
-### Prefix-Stable, MicroVM-Sandboxed Background Agent & AI-SRE Pipelines (`analysis/bets/cache-aware-microvm-sre-factories.json`)
+### Prefix-Stable, MicroVM-Sandboxed Background Agent & AI-SRE Workflows (`analysis/bets/cache-aware-microvm-sre-factories.json`)
 - **Colliding Limits:** `waiting_or_movement` × `feedback_or_delay` | **Benchmark Verdict:** `PROCEED`
 - **Hypothesis:** Combining byte-identical prompt-cache prefixes plus tiered fast-model routing with ephemeral microVM sandboxes (pinned MCP schemas, zero host secrets) cuts multi-turn factory and AI-SRE run costs by >80% while eliminating credential-exfiltration blast radius.
 - **Measured Simulation Summary (`data/bet-results.json`):** Over 30-turn SRE loops, prefix-stable prompt caching (85% hit) + 60% tiered fast-model routing cut word-piece cost from 408 to 62 units (84.7% reduction).

@@ -225,11 +225,11 @@ const PILLAR_SCENES: Record<
 > = {
   "verifiable-reasoning-and-data-flywheels": {
     limit: "incentive_or_proxy_gap",
-    title: "Generator -> Binary Verifier Gate -> Verified Memory Flywheel",
+    title: "Generator -> Binary Verifier Gate -> Verified Compounding Loop",
     subtitle: "Candidate thoughts must pass a hard binary check before entering training memory.",
     b1: ["Candidate Generator", "Explores N paths"],
     b2: ["Binary Verifier Gate", "Rejects proxy hacks"],
-    b3: ["Verified Flywheel", "Clean training loop"],
+    b3: ["Verified Compounding Loop", "Clean training loop"],
   },
   "memory-bandwidth-serving-and-hardware-codesign": {
     limit: "waiting_or_movement",
@@ -460,7 +460,7 @@ function LimitBespokeShapes({
         <IsoBox x={1.7} y={-0.3} z={0} dx={1.1} dy={1.1} dz={1.3} top="#4c7296" left="#345270" right="#22384e" />
         <IsoBox x={1.7} y={1.2} z={0} dx={1.1} dy={1.1} dz={1.3} top="#4c7296" left="#345270" right="#22384e" />
         <Callout x={138} y={84} title="Off-Chip Memory Tower" subtitle="Gigabytes of weights + KV" color="#1f5f5b" />
-        <Callout x={284} y={132} title="Narrow Byte Bridge" subtitle="Bandwidth wall = bottleneck" color="#8a5a00" />
+        <Callout x={284} y={132} title="Narrow Byte Bridge" subtitle="Memory wire speed wall = bottleneck" color="#8a5a00" />
         <Callout x={430} y={108} title="Waiting Math Cores" subtitle="Idle until bytes arrive" color="#2b4d6e" />
       </g>
     );
@@ -618,7 +618,7 @@ export function LimitDistributionChart({ limitCounts }: { limitCounts: Record<st
       }}
     >
       <text x={18} y={28} fontSize={13} fontWeight={700} fill="#2c221e">
-        Where Modern AI Hits Walls (94 Verified SOTA Trends)
+        Where Modern AI Hits Walls (94 Verified Trends)
       </text>
       <line x1={18} y1={38} x2={542} y2={38} stroke="#d5c7b4" strokeWidth={1} />
       {order.map((lim, i) => {
@@ -640,7 +640,7 @@ export function LimitDistributionChart({ limitCounts }: { limitCounts: Record<st
         );
       })}
       <text x={18} y={252} fontSize={9.5} fill="#66584f" fontFamily="ui-monospace,monospace">
-        Source: verified analysis/trends/*.json · Deterministic count
+        Source: verified analysis/trends/*.json · Repeatable count
       </text>
     </svg>
   );

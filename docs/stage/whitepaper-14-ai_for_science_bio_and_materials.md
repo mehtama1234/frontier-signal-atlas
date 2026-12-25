@@ -41,7 +41,7 @@ Every subtopic below connects one scientific limit to its concrete arithmetic an
 
 **Hard Limit:** Feedback or Delay (`feedback_or_delay`). Virtual generation takes milliseconds, quantum energy checks take hours, and physical furnace validation takes weeks.
 
-**What Proves It Wrong:** If over 80% of AI-proposed inorganic crystals baked cleanly on the first furnace try without quantum filtering or recipe tuning, synthesis would not be the bottleneck.
+**What Proves It Wrong:** If over 80% of AI-proposed inorganic crystals baked cleanly on the first furnace try without quantum filtering or recipe tuning, synthesis would not be the slowest step.
 
 **Pinned Source:** `frontier-signal-atlas` (`data/frontier-sources-2026.md`, SHA-256 `f16ae7a8c4d860eec49369705070b4253561046912f3c245ea0d72eb8c74a471`).
 
@@ -88,14 +88,14 @@ Over the next 3 to 5 years, scientific AI shifts from generating millions of unv
 2. **Unit Economics in Plain Numbers:** Suppose 1 failed late-stage drug trial costs $200,000,000. Meanwhile, an automated early cell-and-binding screen costs $2,000,000. Eliminating just 1 doomed candidate before human trials yields a 100-to-1 cost avoidance.
 3. **Where Durable Value Sits (Build vs. Buy, Open vs. Proprietary):** Open protein and crystal models make virtual candidate generation widely available. Durable commercial value sits in private pass-fail wet-lab datasets, jam-resistant robotic benches. Also, physics-verified forecast engines. Most R&D groups should buy open or hosted prediction tools and invest internal budgets in clean experimental data capture.
 4. **Concrete Product Wedges:**
-   - **Closed-Loop Contract Wet Labs:** Pay-per-assay robotic benches that return both raw failed measurements and passing yields directly to client planners.
-   - **Furnace Recipe Planners:** Software that pairs crystal stability checks with tested temperature, pressure, and precursor-powder paths.
-   - **Physics-Guarded Storm Feeds:** Fast 100-scenario weather ensembles with strict energy-balance checks sold to power grids and insurers.
+ - **Closed-Loop Contract Wet Labs:** Pay-per-assay robotic benches that return both raw failed measurements and passing yields directly to client planners.
+ - **Furnace Recipe Planners:** Software that pairs crystal stability checks with tested temperature, pressure, and precursor-powder paths.
+ - **Physics-Guarded Storm Feeds:** Fast 100-scenario weather ensembles with strict energy-balance checks sold to power grids and insurers.
 
 ---
 
 ## 5. All Four Scientific AI Briefs Remain Unapproved Drafts Without Executed Wet-Lab or Clinical Trials
 
-1. **No Human-Approved Claims Yet (`claims_allowed: false`):** All 4 subtopics remain in `draft_awaiting_meaning_review` status until independent human review completes.
+1. **No Human-Approved Claims Yet (`claims_allowed: false`):** All sections remain in draft awaiting human review status until independent human review completes.
 2. **No Clinical or Lab Safety Certification:** Computational shortlists and fast neural weather models do not replace wet-lab assays, clinical trials, or certified engineering solvers.
 3. **Anchor Repository:** Primary evidence is pinned to `frontier-signal-atlas`.

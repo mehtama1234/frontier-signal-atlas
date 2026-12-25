@@ -454,8 +454,8 @@ export function renderCurriculumMarkdown(data: CurriculumPageData): string {
     "# Frontier Signal Atlas · First-Principles Master Syllabus",
     "",
     `> Governance Status: \`review_status: ${data.reviewStatus}\` · \`claims_allowed: ${String(data.claimsAllowed)}\``,
-    `> Source Coverage: ${data.totalRepos} course repositories (${data.reposWithPackets} with Why-Ladder briefs) · ${data.totalPackets} Why-Ladder briefs · ${data.totalLabs} Zero-GPU labs (small Python tests that run on any laptop) · ${data.totalTopics} frontier topics (${data.totalSubtopics} subtopics)`,
-    "> Honesty Boundary: All curriculum briefs and tests remain source-pinned working drafts with `claims_allowed: false` until an independent human reviewer checks their meaning in `/blind`.",
+    `> Source Coverage: ${data.totalRepos} course repositories (${data.reposWithPackets} with Why-Ladder briefs) · ${data.totalPackets} Why-Ladder briefs · ${data.totalLabs} interactive labs (small Python tests that run on any laptop) · ${data.totalTopics} frontier topics (${data.totalSubtopics} subtopics)`,
+    "> Honesty Boundary: All curriculum briefs and tests remain source-pinned working drafts (Draft only — awaiting human sign-off) until an independent human reviewer checks their meaning in `/blind`.",
     "",
     "---",
     "",
@@ -501,7 +501,7 @@ export function renderCurriculumMarkdown(data: CurriculumPageData): string {
   lines.push("## Review & Governance Footer");
   lines.push("");
   lines.push(
-    "This syllabus is a plain-language study map. Every claim must be checked against its pinned file fingerprint (SHA-256) and accepted through human Meaning Review (`claims_allowed: false` until accepted).",
+    "This syllabus is a plain-language study map. Every claim must be checked against its verified source fingerprint and accepted through Human Review (Draft only — awaiting human sign-off until accepted).",
   );
   lines.push("");
 

@@ -1,4 +1,4 @@
-# Autonomous Software Pipelines Succeed Only Behind Locked Tests, Frozen Caches, and Zero-Key Boxes
+# Autonomous Software Workflows Succeed Only Behind Locked Tests, Frozen Caches, and Zero-Key Boxes
 ## Moving coding loops off laptops turns repeat reads, hidden callers, and live writes into limits
 
 ---
@@ -37,11 +37,11 @@ Every subtopic below maps one operational limit to its exact mechanism and test.
 
 **Why It Is a Problem:** Suppose a company runs 500,000,000 lines of old code and 1,200 files call one outdated billing function. No AI input window can hold 500,000,000 lines at once. Plain text search misses indirect callers and cross-repo links, leaving broken builds behind.
 
-**What Physically Changes & Why It Works:** Hybrid migration pipelines split target finding from local file rewriting. Exact code-tree (`AST`) and call-graph scanners list all 1,200 affected callers across the whole codebase with 0 missed files. AI models then rewrite only the messy local code patterns that rigid scripts cannot handle, followed by strict compiler and test checks.
+**What Physically Changes & Why It Works:** Hybrid migration workflows split target finding from local file rewriting. Exact code-tree (`AST`) and call-graph scanners list all 1,200 affected callers across the whole codebase with 0 missed files. AI models then rewrite only the messy local code patterns that rigid scripts cannot handle, followed by strict compiler and test checks.
 
 **Hard Limit:** Information (`information`). Guessing with text search cannot reliably surface hidden cross-file dependencies across 500-million-line codebases.
 
-**What Proves It Wrong:** Suppose a pure long-context model runs without exact code-tree or call-graph scanners. If it matched hybrid pipelines in recall, build-pass rate. Also, speed on a 100-million-line repo, exact discovery would be unnecessary.
+**What Proves It Wrong:** Suppose a pure long-context model runs without exact code-tree or call-graph scanners. If it matched hybrid workflows in recall, build-pass rate. Also, speed on a 100-million-line repo, exact discovery would be unnecessary.
 
 **Pinned Source:** `stanford-cs146s-modern-software-dev-concepts-research` (`analysis/why-ladder/large-scale-legacy-migration-codebase-indexing.json`, SHA-256 `3281281f500e9b0fe3297a029e3c609284066a19f5b94186a044ffaae8156f45`).
 
@@ -49,7 +49,7 @@ Every subtopic below maps one operational limit to its exact mechanism and test.
 
 **Why It Is a Problem:** Suppose a live server fails at 2:00 AM and an on-call engineer spends 35 minutes clicking through 6 separate log, metric, trace. Also, deploy screens. Yet letting an AI agent edit live servers unchecked risks turning a 5% slowdown into a 100% outage from one wrong guess.
 
-**What Physically Changes & Why It Works:** Post-alert operations agents launch automatically with read-only access to logs, metrics, traces. Also, recent deploys. Parallel read-only checks gather correlated evidence across all 6 screens in 2 minutes. Live server writes stay locked behind human sign-off or strictly reversible steps, such as rolling back 1 failed canary release.
+**What Physically Changes & Why It Works:** Post-alert operations agents launch automatically with read-only access to logs, metrics, traces. Also, recent deploys. Parallel read-only checks gather correlated evidence across all 6 screens in 2 minutes. Live server writes stay locked behind human sign-off or strictly reversible steps, such as rolling back 1 failed small live test release.
 
 **Hard Limit:** Feedback or Delay (`feedback_or_delay`). Fast read-only diagnosis shrinks outage response time while strict write gates respect hard production safety boundaries.
 
@@ -97,11 +97,11 @@ Every subtopic below maps one operational limit to its exact mechanism and test.
 
 ## 4. Durable Factory Margins Sit in Call-Graph Indexers, Cache Routers, and Zero-Key Gateways
 
-**Who Pays:** Large enterprises carrying decades of legacy code (banks, insurers, telecoms, retailers), cloud platform teams, and site-reliability organizations pay directly for faster migrations, shorter 2:00 AM outages, and controlled compute bills.
+**Who Pays:** Large large companies carrying decades of legacy code (banks, insurers, telecoms, retailers), cloud platform teams, and site-reliability organizations pay directly for faster migrations, shorter 2:00 AM outages, and controlled compute bills.
 
 **Unit Economics in Plain Numbers:** Suppose an engineering organization runs 10,000 80-turn background coding jobs per month. Using the pinned Lab 5 cache-and-routing math, average session cost drops from `$22.88` to `$2.36`. Monthly spend falls from `$228,800` to `$23,600`, saving `$205,200` per month or `$2,462,400` per year. Separately, suppose a 1,200-file legacy migration takes 4 engineers 6 months manually at $150,000 loaded cost (`$300,000`). Completing the rewrite in 3 weeks with a $75,000 hybrid migration tool saves $225,000 and months of calendar delay.
 
-**Where Durable Value Sits (Build vs. Buy & Proprietary Edge):** General coding models are increasingly interchangeable across providers. Durable commercial advantage sits in multi-language call-graph indexers, locked cloud test runners, prefix-stable model routers, read-only monitoring connectors. Also, hash-pinned virtual-box gateways. Most enterprises should buy these factory coordination, triage. Also, security products while building only their private acceptance tests and deployment rollback policies in-house.
+**Where Durable Value Sits (Build vs. Buy & Proprietary Edge):** General coding models are increasingly interchangeable across providers. Durable commercial advantage sits in multi-language call-graph indexers, locked cloud test runners, prefix-stable model routers, read-only monitoring connectors. Also, hash-pinned virtual-box gateways. Most large companies should buy these factory coordination, triage. Also, security products while building only their private acceptance tests and deployment rollback policies in-house.
 
 **Concrete Product Wedges:**
 1. **Prefix-Stable Agent Cost Router:** A drop-in proxy that freezes opening prompt bytes for 90% cache reuse and routes simple search turns to small fast models automatically.
@@ -112,6 +112,6 @@ Every subtopic below maps one operational limit to its exact mechanism and test.
 
 ## 5. All Five Software-Factory Briefs Remain Unapproved Drafts Pinned to Repository Hashes Without Billing Guarantees
 
-1. **No Human-Approved Claims Yet (`claims_allowed: false`):** All 5 subtopics remain in `draft_awaiting_meaning_review` status until independent human review completes.
+1. **No Human-Approved Claims Yet (`claims_allowed: false`):** All sections remain in draft awaiting human review status until independent human review completes.
 2. **No Universal Cost Forecast:** Prompt-cache discounts and routing savings depend on turn count, prefix stability, and provider pricing rules.
 3. **Anchor Repository:** Primary evidence is pinned to `stanford-cs146s-modern-software-dev-concepts-research`.

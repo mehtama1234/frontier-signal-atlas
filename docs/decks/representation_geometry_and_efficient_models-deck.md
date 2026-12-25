@@ -14,7 +14,7 @@ review_status: draft_awaiting_meaning_review
 - How lifting nonlinear motion into structured state spaces keeps long forecasts stable.
 - Where representation design lowers serving cost across text, science, and control.
 
-<!-- Speaker Notes: Welcome to Topic 4: Representation, Geometry, and Efficient Sequence and Field Models. Before an AI program multiplies anything, it converts words, 3D molecules, or curved motion into lists of numbers. Today we use concrete arithmetic to show how that number layout decides which hard wall stops the system first. -->
+<!-- Speaker Notes: Welcome to Representation, Geometry, and Efficient Sequence and Field Models. Before an AI program multiplies anything, it converts words, 3D molecules, or curved motion into lists of numbers. Today we use concrete arithmetic to show how that number layout decides which hard wall stops the system first. -->
 
 ---
 
@@ -70,7 +70,7 @@ review_status: draft_awaiting_meaning_review
 - **Disproof Test:** Expanding the lifted list fails to cut multi-step rollout error or causes flat updates to blow up.
 - **Evidence Pin:** `eigensteve-concepts-research :: analysis/deep/koopman-operator.json` · SHA-256 `cc62eb7ebcab8ab18919d8955397e2e8d3848fcbdb8879c2a590ce486e889936` · Maturity: `emerging`
 
-*Visual Cue: 2.5D Isometric Cutaway — Curved Raw State Trajectory → Lifted Measurement Vector → Fixed Linear Matrix Step.*
+*Visual Cue: 2.5D Isometric Cutaway — Curved Raw State Motion path → Lifted Measurement Vector → Fixed Linear Matrix Step.*
 
 <!-- Speaker Notes: Operator lifting replaces tiny local straight-line guesses with global flat updates on a richer list of numbers. Real computers must always pick a finite cutoff, and missing higher terms leak error whenever motion leaves that finite list. -->
 
@@ -90,10 +90,10 @@ review_status: draft_awaiting_meaning_review
 
 # Better Number Layouts Cut Four-Million-Dollar Wet-Lab Bills and Long-Document Server Costs
 
-- **Who Pays:** Enterprise legal and code-search platforms running `100,000`-word files, pharma and battery labs modeling 3D molecules, and aerospace or grid control teams.
+- **Who Pays:** Company legal and code-search platforms running `100,000`-word files, pharma and battery labs modeling 3D molecules, and aerospace or grid control teams.
 - **Plain Unit Economics:** Suppose a pharma lab pays `$5,000` per wet-lab molecule test across `1,000` tests (`$5,000,000`). Symmetry-locked 3D models that reach target accuracy with `5x` fewer tests save `$4,000,000` in lab costs.
 - **Build vs. Buy:** Standard text lookup layers are open; durable value sits in domain-specific 3D symmetry layers, compressed history servers, and verified physics tables.
-- **Open vs. Proprietary Moats:** Open math formulas are public; proprietary moats hold in curated 3D molecular datasets, fast chip implementations, and validated rollout bounds.
+- **Open vs. Proprietary Lasting Advantages:** Open math formulas are public; proprietary lasting advantages hold in curated 3D molecular datasets, fast chip implementations, and validated rollout bounds.
 - **Concrete Product Wedges:** Long-document serving engines with shared lookup memory, low-data 3D molecular screening tools, and fast lifted-state industrial controllers.
 
 <!-- Speaker Notes: Number layout directly moves the customer's biggest bill. In long-document search, it cuts chip wire costs; in chemistry and materials, it cuts multi-million-dollar wet-lab testing bills. -->
@@ -102,7 +102,7 @@ review_status: draft_awaiting_meaning_review
 
 # What These Representation Trade-Offs Do Not Guarantee — And Where Angle Sensitivity Flips Results
 
-- **No Human-Approved Production Claims (`claims_allowed: false`):** All three subtopics stay in `draft_awaiting_meaning_review` until human sign-off.
+- **No Human-Approved Production Claims (`claims_allowed: false`):** All three subtopics stay in draft awaiting human review until human sign-off.
 - **No Live Hardware Chip Program Benchmarks:** Memory-movement and lookup trade-offs come from pinned lecture analyses, not custom GPU profiling runs.
 - **No Universal Symmetry or Closure Guarantee:** Rotation blindness fails on angle-sensitive tasks (`b` vs. `q`), and finite lifted lists fail when physics shifts.
 - **Pinned Anchor Repositories:** `stanford-course-concepts-research`, `ammi-geometric-deep-learning-2022`, and `eigensteve-concepts-research`.

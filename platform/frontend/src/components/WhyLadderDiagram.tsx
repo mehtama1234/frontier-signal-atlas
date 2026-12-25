@@ -73,7 +73,7 @@ export function WhyLadderDiagram({
             Causal Why Gate: {audit.circular_why_count === 0 ? "0 circular words" : `${audit.circular_why_count} circular`}
           </span>
           <span className="palette-group">Avg sentence: {audit.avg_sentence_words} words</span>
-          <span className="palette-group">{audit.has_sha256 ? "SHA-256 pinned" : "SHA-256 missing"}</span>
+          <span className="palette-group">{audit.has_sha256 ? "Verified source fingerprint pinned" : "Verified source fingerprint missing"}</span>
         </div>
       )}
 

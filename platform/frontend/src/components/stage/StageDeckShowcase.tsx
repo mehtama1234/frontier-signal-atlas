@@ -788,7 +788,7 @@ export default function StageDeckShowcase({
           <span>
             {active.claimsAllowed
               ? "Reviewed · claims_allowed: true"
-              : "Draft awaiting human review · claims_allowed: false"}
+              : "Draft — awaiting human review · Draft only (awaiting human sign-off)"}
           </span>
         </div>
       </section>

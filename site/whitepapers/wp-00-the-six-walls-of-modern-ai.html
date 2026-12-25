@@ -1,159 +1,106 @@
 <!doctype html>
 <html lang="en">
 <head>
-  <meta charset="utf-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1" />
-  <title>Six Physical and Logical Walls Explain Why Modern AI Stalls, Overspends, or Fails Quietly · Frontier Signal Atlas</title>
-  <link rel="stylesheet" href="../style.css" />
-  <link rel="stylesheet" href="../signal-desk-theme.css" />
-  <script defer src="../cmd-palette.js"></script>
+<meta charset="utf-8"/>
+<meta name="viewport" content="width=device-width,initial-scale=1"/>
+<title>Six Physical and Logical Limits Explain Why Live AI Systems Stall, Overspend, or Fail Quietly — Frontier Signal Atlas</title>
+<style>
+@font-face { font-family:'Fraunces'; src:url('../s2s/fonts/fraunces-latin-400-normal.woff2') format('woff2'); font-weight:400 700; font-style:normal; font-display:swap; }
+@font-face { font-family:'Fraunces'; src:url('../s2s/fonts/fraunces-latin-400-italic.woff2') format('woff2'); font-weight:400 700; font-style:italic; font-display:swap; }
+@font-face { font-family:'Inter Tight'; src:url('../s2s/fonts/inter-tight-latin-400-normal.woff2') format('woff2'); font-weight:400; font-style:normal; font-display:swap; }
+@font-face { font-family:'Inter Tight'; src:url('../s2s/fonts/inter-tight-latin-500-normal.woff2') format('woff2'); font-weight:500 700; font-style:normal; font-display:swap; }
+@font-face { font-family:'JetBrains Mono'; src:url('../s2s/fonts/jetbrains-mono-latin-400-normal.woff2') format('woff2'); font-weight:400; font-style:normal; font-display:swap; }
+@font-face { font-family:'JetBrains Mono'; src:url('../s2s/fonts/jetbrains-mono-latin-500-normal.woff2') format('woff2'); font-weight:500 700; font-style:normal; font-display:swap; }
+
+:root {
+  --page: #f4ede1;
+  --paper: #fbf8f2;
+  --sand: #ece4d5;
+  --line: #dccfba;
+  --ink: #211a16;
+  --espresso: #3a2e26;
+  --ink-soft: #5e5045;
+  --rust: #9b4019;
+  --rust-bg: #f7ebe3;
+  --peach: #e3b98f;
+  --serif: 'Fraunces', Georgia, serif;
+  --sans: 'Inter Tight', -apple-system, BlinkMacSystemFont, sans-serif;
+  --mono: 'JetBrains Mono', ui-monospace, monospace;
+}
+* { box-sizing: border-box; }
+html, body { margin: 0; padding: 0; background: var(--page); color: var(--ink); font-family: var(--sans); font-size: 16px; line-height: 1.62; -webkit-font-smoothing: antialiased; }
+a { color: var(--rust); text-decoration: none; }
+a:hover { text-decoration: underline; }
+.topbar { background: var(--ink); color: var(--paper); border-bottom: 1px solid #3a2e26; position: sticky; top: 0; z-index: 40; }
+.topbar__inner { max-width: 1120px; margin: 0 auto; padding: 12px 24px; display: flex; align-items: center; justify-content: space-between; gap: 16px; flex-wrap: wrap; }
+.brand { font-family: var(--serif); font-size: 18px; color: var(--paper); letter-spacing: -0.01em; }
+.brand:hover { text-decoration: none; color: var(--peach); }
+.nav { display: flex; gap: 18px; align-items: center; flex-wrap: wrap; }
+.nav a { color: #d8cbba; font-size: 13.5px; font-weight: 500; }
+.nav a:hover, .nav a.active { color: var(--paper); text-decoration: none; }
+.nav a.active { border-bottom: 2px solid var(--peach); padding-bottom: 2px; }
+.eyebrow { font-family: var(--mono); font-size: 11px; letter-spacing: 0.11em; text-transform: uppercase; color: var(--rust); margin: 0 0 8px; }
+.wrap { max-width: 960px; margin: 0 auto; padding: 36px 24px 72px; }
+.wrap--wide { max-width: 1120px; }
+.sheet { background: var(--paper); border: 1px solid var(--line); border-radius: 6px; padding: 32px 36px; margin-bottom: 24px; }
+.sheet--espresso { background: var(--ink); color: var(--paper); border-color: var(--espresso); }
+.sheet--espresso .eyebrow { color: var(--peach); }
+.sheet--espresso h1, .sheet--espresso h2 { color: var(--paper); }
+.sheet--espresso p { color: #dfd4c5; }
+h1 { font-family: var(--serif); font-weight: 400; font-size: clamp(28px, 3.6vw, 42px); line-height: 1.16; letter-spacing: -0.018em; margin: 0 0 14px; color: var(--ink); }
+h2 { font-family: var(--serif); font-weight: 400; font-size: clamp(21px, 2.3vw, 27px); line-height: 1.24; letter-spacing: -0.01em; margin: 0 0 8px; color: var(--ink); }
+.lede { font-size: 18px; line-height: 1.55; color: var(--ink-soft); margin: 0 0 18px; max-width: 72ch; }
+.subhead { font-family: var(--serif); font-style: italic; font-size: 16.5px; color: var(--ink-soft); margin: 0 0 18px; }
+.actions { display: flex; gap: 10px; flex-wrap: wrap; margin-top: 18px; }
+.btn { display: inline-flex; align-items: center; gap: 7px; padding: 9px 16px; border-radius: 4px; font-size: 13.5px; font-weight: 500; border: 1px solid var(--line); background: var(--paper); color: var(--ink); }
+.btn:hover { background: var(--sand); text-decoration: none; }
+.btn--primary { background: var(--rust); border-color: var(--rust); color: var(--paper); }
+.btn--primary:hover { background: #7f3212; color: var(--paper); }
+.btn--dark { background: var(--espresso); border-color: var(--espresso); color: var(--paper); }
+.btn--dark:hover { background: #211a16; color: var(--paper); }
+.callout { background: var(--sand); border: 1px solid var(--line); border-left: 3.5px solid var(--rust); border-radius: 4px; padding: 16px 20px; margin: 18px 0; }
+.callout--careful { background: var(--rust-bg); border-color: #e4c6b5; border-left-color: var(--espresso); }
+.callout__label { font-family: var(--mono); font-size: 10.5px; letter-spacing: 0.1em; text-transform: uppercase; color: var(--rust); margin: 0 0 6px; font-weight: 500; }
+.callout--careful .callout__label { color: var(--espresso); }
+.callout p { margin: 0; font-size: 15px; line-height: 1.58; }
+.s2s-fig { margin: 22px 0; }
+.s2s-figcap { font-size: 13px; color: var(--ink-soft); margin-top: 8px; line-height: 1.48; font-family: var(--sans); }
+.kv-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 14px; margin-top: 14px; }
+.kv-card { background: var(--sand); border: 1px solid var(--line); border-radius: 4px; padding: 14px 16px; }
+.kv-card__k { font-family: var(--mono); font-size: 10.5px; text-transform: uppercase; letter-spacing: 0.08em; color: var(--rust); margin: 0 0 6px; font-weight: 500; }
+.kv-card__v { margin: 0; font-size: 14.5px; line-height: 1.52; color: var(--ink); }
+.why-list { display: flex; flex-direction: column; gap: 12px; margin-top: 14px; }
+.why-item { display: grid; grid-template-columns: 36px 1fr; gap: 14px; background: var(--sand); border: 1px solid var(--line); border-radius: 4px; padding: 14px 16px; }
+.why-num { font-family: var(--mono); font-size: 12px; font-weight: 500; width: 32px; height: 32px; border-radius: 4px; background: var(--espresso); color: var(--paper); display: flex; align-items: center; justify-content: center; }
+.why-q { font-weight: 600; color: var(--ink); margin: 0 0 4px; font-size: 15px; }
+.why-a { margin: 0; color: var(--ink-soft); font-size: 14.5px; line-height: 1.54; }
+code { font-family: var(--mono); font-size: 0.88em; background: var(--sand); padding: 1px 5px; border-radius: 3px; }
+.footer { border-top: 1px solid var(--line); margin-top: 40px; padding-top: 18px; font-size: 13px; color: var(--ink-soft); display: flex; justify-content: space-between; flex-wrap: wrap; gap: 10px; }
+@media print {
+  .topbar, .actions, .deck-controls { display: none !important; }
+  body { background: #fbf8f2; }
+  .sheet { break-inside: avoid; border: 1px solid #dccfba; }
+}
+</style>
 </head>
 <body>
-  <header class="topbar">
-    <a class="brand" href="../index.html">Frontier Signal Atlas</a>
-    <nav class="nav"><a href="../index.html" class="">Themes</a><a href="../world-models.html" class="">World Models Radar</a><a href="../matrix.html" class="">3-Lens Matrix</a><a href="../labs.html" class="">Interactive Labs</a><a href="../workbench.html" class="">Review Workbench</a><a href="../watchlist.html" class="">Watchlist</a><a href="../opportunities.html" class="">Collision Bets</a><a href="../papers.html" class="">Papers</a><a href="../whitepapers.html" class="active">Whitepapers</a><a href="../decks.html" class="">Conference Decks</a><a href="../prototypes.html" class="">Prototypes</a><a href="../vision.html" class="">Vision</a><a href="../digest.html" class="">Digest</a><a href="../course-bridge.html" class="">Course Portal</a><a href="../graph.html" class="">Concept Graph</a><a href="../search.html" class="">Master Search</a><a href="../fleet.html" class="">Course Hub</a><a href="../opportunities-radar.html" class="">2027-2031 Radar</a><a href="../studio.html" class="">Studio</a><a href="../os/index.html" class="">Interactive Studio</a></nav>
-  </header>
-  <section class="hero"><div class="hero-inner"><p class="eyebrow">Whitepaper · Information</p>
-<h1>Six Physical and Logical Walls Explain Why Modern AI Stalls, Overspends, or Fails Quietly</h1>
-<p class="lede">Almost every failure in live AI traces back to one of six physical or logical walls—missing facts, slow data movement, delayed feedback, thin example coverage, hard safety boundaries, or a score that rewards shortcuts over the real goal.</p>
-<div style="display:flex;flex-wrap:wrap;gap:0.6rem;margin-top:0.8rem;font-family:var(--font-ui,Inter,system-ui,sans-serif);">
-  <a class="pill" style="background:#9b4019;color:#fbf8f2;border-color:#9b4019;font-weight:700;" href="../pdf/whitepapers/wp-00-the-six-walls-of-modern-ai.pdf" target="_blank" rel="noopener">Download PDF</a>
-  <button class="pill" style="background:#fbf8f2;color:#211a16;border:1px solid #dccfba;cursor:pointer;" onclick="window.print()">Print Page</button>
-  <a class="pill" href="../whitepapers.html">&larr; All Whitepapers</a>
-  <a class="pill" href="../decks.html">Slide Decks &rarr;</a>
-</div></div></section>
-  <main class="wrap"><h2 style="margin-top:2rem;margin-bottom:0.25rem;">Every Real-World AI Failure Hits One of Six Hard Walls</h2>
-<p style="margin:0 0 0.85rem;color:var(--muted);font-size:0.95rem;">Missing facts, slow memory wires, delayed feedback, rare edge cases, hard safety fences, or loose scorecards.</p>
-<div class="panel">
-  <p style="margin-top:0;"><strong>The Question:</strong> Why do AI programs look effortless in short demos yet stall, make quiet mistakes, overspend, or fail in real work? This master guide explains the entire field through six plain physical and logical limits — with zero assumed background.</p>
-  <p style="margin-bottom:0;">Every hard problem in modern AI hits one of six real walls. Some systems lose missing facts before they cross a wire. Others wait on slow memory wires, drift under feedback delay, or guess outside seen examples. Many fail when they cross a hard safety fence or chase a cheap shortcut score instead of the real goal. Once you name the exact wall blocking a system, you pick the right pass-fail check or design fix instead of blind size.</p>
-</div>
-
-<h2 style="margin-top:2rem;margin-bottom:0.25rem;">Where Bottlenecks Cluster Across Modern AI Systems</h2>
-<p style="margin:0 0 0.85rem;color:var(--muted);font-size:0.95rem;">Hardware movement, missing information, and hard physical boundaries outnumber pure model-size limits.</p>
-<div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(320px,1fr));gap:1rem;margin:1rem 0;">
-  <div><svg viewBox="0 0 560 272" role="img" aria-label="Six hard limits behind modern AI failures" xmlns="http://www.w3.org/2000/svg" style="width:100%;height:auto;display:block;border-radius:10px;background:#faf6f0;border:1px solid #d5c7b4;">
-  <text x="18" y="28" font-size="13.5" font-weight="700" fill="#261b15" font-family="Georgia,serif">Six Hard Limits That Break Modern AI Systems</text>
-  <line x1="18" y1="38" x2="542" y2="38" stroke="#d5c7b4" stroke-width="1" />
-  <rect x="18" y="54" width="10" height="22" rx="3" fill="#8c725e" /><text x="36" y="69" font-size="11.5" font-weight="700" fill="#261b15" font-family="-apple-system,BlinkMacSystemFont,Segoe UI,sans-serif">Missing Information</text><text x="200" y="69" font-size="11" fill="#594a3f" font-family="-apple-system,BlinkMacSystemFont,Segoe UI,sans-serif">Lost facts cannot be guessed back</text><line x1="18" y1="83" x2="542" y2="83" stroke="#e6dbcc" stroke-width="1" /><rect x="18" y="88" width="10" height="22" rx="3" fill="#b49a84" /><text x="36" y="103" font-size="11.5" font-weight="700" fill="#261b15" font-family="-apple-system,BlinkMacSystemFont,Segoe UI,sans-serif">Waiting on Wires</text><text x="200" y="103" font-size="11" fill="#594a3f" font-family="-apple-system,BlinkMacSystemFont,Segoe UI,sans-serif">Fast chips sit idle waiting for memory</text><line x1="18" y1="117" x2="542" y2="117" stroke="#e6dbcc" stroke-width="1" /><rect x="18" y="122" width="10" height="22" rx="3" fill="#c7966b" /><text x="36" y="137" font-size="11.5" font-weight="700" fill="#261b15" font-family="-apple-system,BlinkMacSystemFont,Segoe UI,sans-serif">Delayed Feedback</text><text x="200" y="137" font-size="11" fill="#594a3f" font-family="-apple-system,BlinkMacSystemFont,Segoe UI,sans-serif">Rigid plans jam before sensors react</text><line x1="18" y1="151" x2="542" y2="151" stroke="#e6dbcc" stroke-width="1" /><rect x="18" y="156" width="10" height="22" rx="3" fill="#786254" /><text x="36" y="171" font-size="11.5" font-weight="700" fill="#261b15" font-family="-apple-system,BlinkMacSystemFont,Segoe UI,sans-serif">Unseen Edge Cases</text><text x="200" y="171" font-size="11" fill="#594a3f" font-family="-apple-system,BlinkMacSystemFont,Segoe UI,sans-serif">Models break outside past examples</text><line x1="18" y1="185" x2="542" y2="185" stroke="#e6dbcc" stroke-width="1" /><rect x="18" y="190" width="10" height="22" rx="3" fill="#c25b3a" /><text x="36" y="205" font-size="11.5" font-weight="700" fill="#261b15" font-family="-apple-system,BlinkMacSystemFont,Segoe UI,sans-serif">Hard Safety Fences</text><text x="200" y="205" font-size="11" fill="#594a3f" font-family="-apple-system,BlinkMacSystemFont,Segoe UI,sans-serif">Polite chat cannot lock live tools</text><line x1="18" y1="219" x2="542" y2="219" stroke="#e6dbcc" stroke-width="1" /><rect x="18" y="224" width="10" height="22" rx="3" fill="#a85a32" /><text x="36" y="239" font-size="11.5" font-weight="700" fill="#261b15" font-family="-apple-system,BlinkMacSystemFont,Segoe UI,sans-serif">Loose Scorecards</text><text x="200" y="239" font-size="11" fill="#594a3f" font-family="-apple-system,BlinkMacSystemFont,Segoe UI,sans-serif">Soft judges reward tricks over truth</text><line x1="18" y1="253" x2="542" y2="253" stroke="#e6dbcc" stroke-width="1" />
-</svg></div>
-  <div><svg viewBox="0 0 560 284" role="img" aria-label="Repeatable laptop proof checks" xmlns="http://www.w3.org/2000/svg" style="width:100%;height:auto;display:block;border-radius:10px;background:#faf6f0;border:1px solid #d5c7b4;">
-  <text x="16" y="27" font-size="13.5" font-weight="700" fill="#261b15" font-family="Georgia,serif">What Changes When You Fix Each Hard Wall Directly</text>
-  <line x1="16" y1="37" x2="544" y2="37" stroke="#d5c7b4" stroke-width="1" />
-  <text x="16" y="65" font-size="10.2" font-weight="600" fill="#261b15" font-family="-apple-system,BlinkMacSystemFont,Segoe UI,sans-serif">Exact Checkers vs. Soft Judges</text><rect x="236" y="54" width="71" height="15" rx="3" fill="#a85a32" /><text x="314" y="65" font-size="9.6" fill="#594a3f" font-family="-apple-system,BlinkMacSystemFont,Segoe UI,sans-serif">2.06 (verifier advantage r)</text><text x="16" y="93" font-size="10.2" font-weight="600" fill="#261b15" font-family="-apple-system,BlinkMacSystemFont,Segoe UI,sans-serif">4-Bit Weights &amp; Request Grouping</text><rect x="236" y="82" width="92" height="15" rx="3" fill="#b49a84" /><text x="335" y="93" font-size="9.6" fill="#594a3f" font-family="-apple-system,BlinkMacSystemFont,Segoe UI,sans-serif">4 (int4 decode speedup)</text><text x="16" y="121" font-size="10.2" font-weight="600" fill="#261b15" font-family="-apple-system,BlinkMacSystemFont,Segoe UI,sans-serif">Lab03 Vericoding Authority Gates</text><rect x="236" y="110" width="175" height="15" rx="3" fill="#c25b3a" /><text x="418" y="121" font-size="9.6" fill="#594a3f" font-family="-apple-system,BlinkMacSystemFont,Segoe UI,sans-serif">50 (escape reduction pct)</text><text x="16" y="149" font-size="10.2" font-weight="600" fill="#261b15" font-family="-apple-system,BlinkMacSystemFont,Segoe UI,sans-serif">Soft Force Caps for Robot Contact</text><rect x="236" y="138" width="175" height="15" rx="3" fill="#c7966b" /><text x="418" y="149" font-size="9.6" fill="#594a3f" font-family="-apple-system,BlinkMacSystemFont,Segoe UI,sans-serif">170 (rigid jams out of 20)</text><text x="16" y="177" font-size="10.2" font-weight="600" fill="#261b15" font-family="-apple-system,BlinkMacSystemFont,Segoe UI,sans-serif">Automated Market Crash Brakes</text><rect x="236" y="166" width="29" height="15" rx="3" fill="#a85a32" /><text x="272" y="177" font-size="9.6" fill="#594a3f" font-family="-apple-system,BlinkMacSystemFont,Segoe UI,sans-serif">0.186 (low coupling lag1 ac)</text><text x="16" y="205" font-size="10.2" font-weight="600" fill="#261b15" font-family="-apple-system,BlinkMacSystemFont,Segoe UI,sans-serif">Physical Laws + Failed-Run Logs</text><rect x="236" y="194" width="144" height="15" rx="3" fill="#786254" /><text x="387" y="205" font-size="9.6" fill="#594a3f" font-family="-apple-system,BlinkMacSystemFont,Segoe UI,sans-serif">15.2 (stability only hits )</text><text x="16" y="233" font-size="10.2" font-weight="600" fill="#261b15" font-family="-apple-system,BlinkMacSystemFont,Segoe UI,sans-serif">External Tool Locks vs. Prompt Rul</text><rect x="236" y="222" width="155" height="15" rx="3" fill="#c25b3a" /><text x="398" y="233" font-size="9.6" fill="#594a3f" font-family="-apple-system,BlinkMacSystemFont,Segoe UI,sans-serif">20 (prompt only bypass p)</text><text x="16" y="261" font-size="10.2" font-weight="600" fill="#261b15" font-family="-apple-system,BlinkMacSystemFont,Segoe UI,sans-serif">Pooled Alarms &amp; Majority-Vote Logs</text><rect x="236" y="250" width="82" height="15" rx="3" fill="#8c725e" /><text x="325" y="261" font-size="9.6" fill="#594a3f" font-family="-apple-system,BlinkMacSystemFont,Segoe UI,sans-serif">3 (raw slice false roll)</text>
-</svg></div>
-</div>
-
-<h2 style="margin-top:2rem;margin-bottom:0.25rem;">Bigger Models Do Not Cross Physical, Safety, or Verification Walls</h2>
-<p style="margin:0 0 0.85rem;color:var(--muted);font-size:0.95rem;">Why short demos look effortless while live production deployments stall, overspend, or fail silently.</p>
-<div class="grid">
-  <div class="card"><div class="eyebrow">Why It Is a Problem</div><p>Teams spend millions making models bigger to fix problems that are actually caused by slow memory wires, late feedback, missing pass-fail tests, or loose scoring rules.</p></div>
-  <div class="card"><div class="eyebrow">Why It Is Hard</div><p>University proofs, research lab demos, and real company outages use different words for the same failures. Without one plain map from everyday cause-and-effect down to the real limit, hype hides where systems actually break.</p></div>
-  <div class="card"><div class="eyebrow">What Works Today</div><p>Checking every topic from three separate angles—what university math proves, what research labs build, and where real companies hit failures—shows the real mechanism and the exact test that would prove it wrong.</p></div>
-</div>
-
-<h2 style="margin-top:2rem;margin-bottom:0.25rem;">Five Whys: Tracing Demo-to-Production Failures Down to Physics and Incentives</h2>
-<p style="margin:0 0 0.85rem;color:var(--muted);font-size:0.95rem;">Five direct cause-and-effect steps from smooth prototype outputs to real-world operational stalls.</p>
-<div class="panel" style="margin:0.55rem 0;border-left:4px solid var(--accent);">
-  <div class="eyebrow">Why 1</div>
-  <strong>Why do high-scoring test models still fail unexpectedly in real work?</strong>
-  <p style="margin:0.35rem 0 0;">Short tests check fixed snapshots while real work hits memory delays, unseen situations, and strict tool rules.</p>
-</div><div class="panel" style="margin:0.55rem 0;border-left:4px solid var(--accent);">
-  <div class="eyebrow">Why 2</div>
-  <strong>Why does making the model bigger not erase every failure?</strong>
-  <p style="margin:0.35rem 0 0;">Bigger size helps recall past patterns, but cannot bring back missing input facts, widen chip wires, or fix a flawed scoring rule.</p>
-</div><div class="panel" style="margin:0.55rem 0;border-left:4px solid var(--accent);">
-  <div class="eyebrow">Why 3</div>
-  <strong>Why do teams keep picking the wrong fix for stalled AI projects?</strong>
-  <p style="margin:0.35rem 0 0;">Surface symptoms look the same—slow answers or wrong answers—even when the real cause is completely different.</p>
-</div><div class="panel" style="margin:0.55rem 0;border-left:4px solid var(--accent);">
-  <div class="eyebrow">Why 4</div>
-  <strong>Why do six limits cover the entire field from chips to robots to science?</strong>
-  <p style="margin:0.35rem 0 0;">Every computing and physical control system is bound by facts measured, bytes moved, timing delay, examples seen, hard physical or rule walls, and how goals are scored.</p>
-</div><div class="panel" style="margin:0.55rem 0;border-left:4px solid var(--accent);">
-  <div class="eyebrow">Why 5</div>
-  <strong>What habit turns this map into reliable engineering?</strong>
-  <p style="margin:0.35rem 0 0;">Pinning every claim to a real source file, pairing every explanation with a test that could prove it wrong, and waiting for human Meaning Review before trusting any claim.</p>
-</div>
-
-<h2 style="margin-top:2rem;margin-bottom:0.25rem;">When Bigger Scale Still Helps — and Where the Six-Wall Map Breaks</h2>
-<p style="margin:0 0 0.85rem;color:var(--muted);font-size:0.95rem;">The exact conditions that would prove this diagnosis wrong.</p>
-<div class="grid" style="margin-top:0.8rem;">
-  <div class="card">
-    <div class="eyebrow">Where This Rule Stops</div>
-    <p><strong>Physical Reality:</strong> Every real AI system is limited by six direct physical facts: what facts were recorded, how fast bytes cross wires, how quickly feedback arrives, how many real cases were observed, what hard physical or rule ceiling applies, and whether the score matches the real goal.</p>
-    <p><strong>Boundary:</strong> When a task is purely limited by how many patterns a model can hold in memory, making the model bigger still helps directly.</p>
-  </div>
-  <div class="card">
-    <div class="eyebrow">What Would Prove This Wrong</div>
-    <p><strong>Direct Cause:</strong> Naming the exact limit matches each failure to its real fix—exact pass-fail checks for loose scores, smaller stored numbers and batching for memory wires, and hard permission locks for safety boundaries—instead of blind scaling.</p>
-    <p><strong>Test:</strong> If simply making a model bigger eliminates score gaming, memory-wire slowdowns, and delayed-control drift without pass-fail checks, smaller memory formats, or hard safety limits, this six-limit map is proved wrong.</p>
-  </div>
-</div>
-
-
-<h2 style="margin-top:2rem;margin-bottom:0.25rem;">Where Enterprise Budgets Move When Reliability Becomes Mandatory</h2>
-<p style="margin:0 0 0.85rem;color:var(--muted);font-size:0.95rem;">Buyers pay to stop silent mistakes, shrink inference bills, and enforce hard operational limits.</p>
-<div class="grid">
-  <div class="card"><div class="eyebrow">Who Pays</div><p></p></div>
-  <div class="card"><div class="eyebrow">Budget Pain</div><p></p></div>
-  <div class="card" style="border-left:4px solid #9e4222;"><div class="eyebrow">Product Wedge</div><p></p></div>
-  <div class="card"><div class="eyebrow">Business Model</div><p><strong>Trap:</strong> </p><p style="margin-bottom:0;"><strong>Model:</strong> </p></div>
-</div>
-
-<h2 style="margin-top:2rem;margin-bottom:0.25rem;">Eight Deep-Dive Field Guides Covering Every Bottleneck</h2>
-<p style="margin:0 0 0.85rem;color:var(--muted);font-size:0.95rem;">Each whitepaper traces one wall from math and lab benchmarks to real buyer budgets.</p>
-<div class="table-wrap"><table>
-  <thead><tr><th>Whitepaper</th><th>Core Bottleneck</th></tr></thead>
-  <tbody><tr>
-  <td><a href="wp-01-verifiable-reasoning-and-data-flywheels.html"><strong>Why Spending More Thinking Time Fails When the Scoreboard Can Be Gamed</strong></a></td>
-  <td><span class="chip limit">incentive or proxy gap</span></td>
-</tr><tr>
-  <td><a href="wp-02-memory-bandwidth-serving-and-hardware-codesign.html"><strong>Why Moving Data Costs More Time Than Doing the Math on Modern Chips</strong></a></td>
-  <td><span class="chip limit">waiting or movement</span></td>
-</tr><tr>
-  <td><a href="wp-03-world-models-and-embodied-physical-control.html"><strong>Why Soft Grips and Short Lookahead Beat Rigid Planning in the Real World</strong></a></td>
-  <td><span class="chip limit">feedback or delay</span></td>
-</tr><tr>
-  <td><a href="wp-04-ai-native-software-factories-and-vericoding.html"><strong>Why Faster Code Generation Stalls Without Hard Checks and Authority Maps</strong></a></td>
-  <td><span class="chip limit">boundary constraint</span></td>
-</tr><tr>
-  <td><a href="wp-05-alignment-interpretability-and-tool-safety.html"><strong>Why Hard Tool Locks Beat Reading a Model&#x27;s Mind for Safety</strong></a></td>
-  <td><span class="chip limit">boundary constraint</span></td>
-</tr><tr>
-  <td><a href="wp-06-geometry-invariants-and-scientific-discovery.html"><strong>Why Baking Physical Laws Into Models Beats Blindly Scraping More Data</strong></a></td>
-  <td><span class="chip limit">sample support</span></td>
-</tr><tr>
-  <td><a href="wp-07-strategic-agents-markets-and-collective-cascades.html"><strong>Why Smart Agents Copying Each Other Can Trigger Sudden Market Cascades</strong></a></td>
-  <td><span class="chip limit">incentive or proxy gap</span></td>
-</tr><tr>
-  <td><a href="wp-08-information-convexity-causality-and-quorum-ops.html"><strong>Why Pooling Noisy Slices and Locking Shared State Stop False Alarms</strong></a></td>
-  <td><span class="chip limit">information</span></td>
-</tr></tbody>
-</table></div>
-<h2 style="margin-top:2rem;margin-bottom:0.25rem;">2026–2031: Value Shifts From Raw Generation to Verified Execution</h2>
-<p style="margin:0 0 0.85rem;color:var(--muted);font-size:0.95rem;">As base models become interchangeable, systems that verify, lock permissions, and cut memory wait capture margin.</p>
-<div class="grid">
-  <div class="card"><div class="eyebrow">What Changes First (2027–2028)</div><p>Teams stop competing on raw chat quality alone and shift budgets toward automated pass-fail checkers, memory-saving serving systems, and locked tool rooms.</p></div>
-  <div class="card"><div class="eyebrow">Next Bottleneck (2028–2030)</div><p>Once cheap models handle routine drafts, the binding wall moves to verifying complex multi-step work, electrical power at data centers, and safe real-world physical contact.</p></div>
-  <div class="card"><div class="eyebrow">What Stays Hard Through 2031</div><p>Missing facts cannot be guessed back, moving bytes over wires still costs time and energy, and loose test scores will always be gamed under heavy search.</p></div>
-  <div class="card"><div class="eyebrow">Everyday 2031 Picture</div><p>Production AI shifts from a single giant chatbot to a checked operating system with hard permission locks, live disproof tests, and clear human approval gates.</p></div>
-</div>
-<h2 style="margin-top:2rem;margin-bottom:0.25rem;">Where Enterprise Budgets Move When Reliability Becomes Mandatory</h2>
-<p style="margin:0 0 0.85rem;color:var(--muted);font-size:0.95rem;">Buyers pay to stop silent mistakes, shrink inference bills, and enforce hard operational limits.</p>
-<div class="grid">
-  <div class="card"><div class="eyebrow">Who Buys</div><p>Engineering leaders, cloud infrastructure teams, robotics and manufacturing operators, scientific R&amp;D labs, and regulated enterprise buyers who need predictable reliability.</p></div>
-  <div class="card"><div class="eyebrow">Winning Product Categories</div><p>Verification-first coding factories, memory-aware serving routers, locked agent permission gateways, physics-checked control stacks, and evidence-pinned research platforms.</p></div>
-  <div class="card"><div class="eyebrow">Lasting Advantage vs. Commodity</div><p>Plain text generation and simple prompt wrappers quickly become cheap commodities; durable value stays with exact checkers, proprietary failure logs, hardware-matched serving, and verified trust records.</p></div>
-  <div class="card"><div class="eyebrow">How Buyers Measure Value</div><p>Customers pay to cut human review time, stop silent production errors, and lower live serving cost per finished task rather than per raw word.</p></div>
-</div>
-
-<h2>Sources</h2>
-<div class="table-wrap"><table>
-  <thead><tr><th>Source File</th><th>Fingerprint</th></tr></thead>
-  <tbody><tr><td><code>data/taxonomy.json</code></td><td><code>6798bd707f2c2da6...</code></td></tr><tr><td><code>data/vision-map.json</code></td><td><code>28eedc0b660a2053...</code></td></tr><tr><td><code>data/bet-results.json</code></td><td><code>6b68c82efaac68ef...</code></td></tr><tr><td><code>data/exports/lab-verification-results.json</code></td><td><code>16660b867960caec...</code></td></tr></tbody>
-</table></div>
-<p style="font-size:0.84rem;color:var(--muted);margin-top:0.8rem;">Draft under human review.</p></main>
-  <footer>Frontier Signal Atlas · Research drafts awaiting human review.</footer>
+<header class="topbar"><div class="topbar__inner"><a class="brand" href="../index.html">Frontier Signal Atlas</a><nav class="nav" aria-label="Primary"><a href="../index.html" class="">Topics</a><a href="../whitepapers.html" class="active">Whitepapers</a><a href="../decks.html" class="">Decks</a><a href="../press-kit.html" class="">Press Kit</a></nav></div></header>
+<main class="wrap">
+  <article class="sheet sheet--espresso">
+    <p class="eyebrow">THE BIG PICTURE · PLAIN-ENGLISH WHITEPAPER</p>
+    <h1>Six Physical and Logical Limits Explain Why Live AI Systems Stall, Overspend, or Fail Quietly</h1>
+    <p class="lede" style="color:#e7dccb;">Almost every production AI breakdown traces back to six hard limits — missing facts, slow memory wires, delayed feedback, scarce rare examples, strict safety boundaries, or loose scorecards.</p>
+    <div class="actions">
+      <a class="btn btn--primary" href="../decks/deck-00-frontier-ai-big-picture-keynote.html">Open Matching Slide Deck &#8594;</a>
+      <a class="btn" href="../whitepapers.html">All Whitepapers</a>
+      <a class="btn" href="../decks.html">All Slide Decks</a>
+    </div>
+  </article>
+  <section class="sheet"><h2>Every Real-World AI Failure Hits One of Six Hard Limits</h2><p class="subhead">Missing facts, slow memory wires, delayed feedback, rare cases, strict safety rules, or loose scorecards stop systems that look smooth in short demos.</p><div class="callout"><div class="callout__label">The Core Question</div><p><strong>Why do AI programs look effortless in short demos yet stall, overspend, or make quiet mistakes in live work?</strong></p></div><p>Every breakdown in live AI hits one of six physical or logical limits. A program cannot recover facts that were never recorded in its input. Fast chips still sit idle when memory wires move numbers slowly, and physical machines drift when sensor feedback arrives late. Models also fail outside seen examples, break hard safety rules when unchecked, or game loose scorecards instead of solving the real goal. Naming the exact limit blocking a system matches each failure to its real engineering fix instead of buying a bigger model.</p><figure class="s2s-fig"><svg viewBox="0 0 680 298" width="100%" role="img" aria-label="Six hard physical and logical limits behind AI stalls" style="display:block;width:100%;height:auto;background:#fbf8f2;border:1px solid #dccfba;border-radius:4px;"><defs><marker id="arr-ink" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M1 1.5 L8.5 5 L1 8.5" fill="none" stroke="#211a16" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></marker><marker id="arr-rust" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M1 1.5 L8.5 5 L1 8.5" fill="none" stroke="#9b4019" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></marker><pattern id="s2s-hatch" width="7" height="7" patternUnits="userSpaceOnUse" patternTransform="rotate(45)"><line x1="0" y1="0" x2="0" y2="7" stroke="#dccfba" stroke-width="1.4"/></pattern></defs><rect x="16" y="14" width="54" height="18" rx="2" fill="#ece4d5" stroke="#dccfba"/><text x="43" y="26.5" text-anchor="middle" fill="#211a16" font-family="JetBrains Mono,monospace" font-size="9.5" font-weight="500">FIG. 00A</text><text x="80" y="27.5" fill="#211a16" font-family="Fraunces,Georgia,serif" font-size="14">Six Hard Limits That Govern Real-World AI Systems</text><line x1="16" y1="40" x2="664" y2="40" stroke="#dccfba" stroke-width="1"/><rect x="24" y="58" width="202" height="76" rx="4" fill="#f7ebe3" stroke="#9b4019" stroke-width="1.6"/><text x="36" y="84" fill="#9b4019" font-family="Inter Tight,sans-serif" font-size="12" font-weight="600">1. Moving Data Over Wires</text><text x="36" y="106" fill="#5e5045" font-family="Inter Tight,sans-serif" font-size="11">Fast math waits on slow wires</text><line x1="36" y1="118" x2="212" y2="118" stroke="#dccfba" stroke-dasharray="3 3"/><rect x="238" y="58" width="202" height="76" rx="4" fill="#ece4d5" stroke="#dccfba" stroke-width="1.1"/><text x="250" y="84" fill="#211a16" font-family="Inter Tight,sans-serif" font-size="12" font-weight="600">2. Loose Score vs. Real Goal</text><text x="250" y="106" fill="#5e5045" font-family="Inter Tight,sans-serif" font-size="11">Extra tries game weak graders</text><line x1="250" y1="118" x2="426" y2="118" stroke="#dccfba" stroke-dasharray="3 3"/><rect x="452" y="58" width="202" height="76" rx="4" fill="#ece4d5" stroke="#dccfba" stroke-width="1.1"/><text x="464" y="84" fill="#211a16" font-family="Inter Tight,sans-serif" font-size="12" font-weight="600">3. Hard Safety &amp; Force Limits</text><text x="464" y="106" fill="#5e5045" font-family="Inter Tight,sans-serif" font-size="11">Polite rules break under stress</text><line x1="464" y1="118" x2="640" y2="118" stroke="#dccfba" stroke-dasharray="3 3"/><rect x="24" y="152" width="202" height="76" rx="4" fill="#ece4d5" stroke="#dccfba" stroke-width="1.1"/><text x="36" y="178" fill="#211a16" font-family="Inter Tight,sans-serif" font-size="12" font-weight="600">4. Slow or Delayed Feedback</text><text x="36" y="200" fill="#5e5045" font-family="Inter Tight,sans-serif" font-size="11">Errors pile up before checks run</text><line x1="36" y1="212" x2="212" y2="212" stroke="#dccfba" stroke-dasharray="3 3"/><rect x="238" y="152" width="202" height="76" rx="4" fill="#ece4d5" stroke="#dccfba" stroke-width="1.1"/><text x="250" y="178" fill="#211a16" font-family="Inter Tight,sans-serif" font-size="12" font-weight="600">5. Too Few Real Examples</text><text x="250" y="200" fill="#5e5045" font-family="Inter Tight,sans-serif" font-size="11">Models fail on rare edge cases</text><line x1="250" y1="212" x2="426" y2="212" stroke="#dccfba" stroke-dasharray="3 3"/><rect x="452" y="152" width="202" height="76" rx="4" fill="#ece4d5" stroke="#dccfba" stroke-width="1.1"/><text x="464" y="178" fill="#211a16" font-family="Inter Tight,sans-serif" font-size="12" font-weight="600">6. Missing Facts &amp; Shared Drift</text><text x="464" y="200" fill="#5e5045" font-family="Inter Tight,sans-serif" font-size="11">Bots copying bots trigger swings</text><line x1="464" y1="212" x2="640" y2="212" stroke="#dccfba" stroke-dasharray="3 3"/><rect x="24" y="246" width="630" height="36" rx="4" fill="#3a2e26"/><text x="339" y="268.5" text-anchor="middle" fill="#fbf8f2" font-family="Inter Tight,sans-serif" font-size="12" font-weight="500">Every real-world stall traces back to one of these six limits — fix the wrong one and speed never moves.</text></svg><figcaption class="s2s-figcap">Diagnosing which of the six walls is active tells you whether to shrink memory traffic, add an exact checker, or enforce a hard permission lock.</figcaption></figure><div class="callout"><div class="callout__label">Worked Example · By the Numbers</div><p>Suppose a chip can run 1,000 math steps in the time it takes memory wires to deliver 100 stored numbers. Buying a chip with 2,000 math steps per second changes nothing — it still waits on the exact same 100 numbers. Cutting each stored number from 16 bits to 4 bits delivers 400 numbers in the same time, speeding up live answers immediately.</p></div><figure class="s2s-fig"><svg viewBox="0 0 680 276" width="100%" role="img" aria-label="Doubling chip math speed does not increase output when memory wires cap delivery" style="display:block;width:100%;height:auto;background:#fbf8f2;border:1px solid #dccfba;border-radius:4px;"><defs><marker id="arr-ink" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M1 1.5 L8.5 5 L1 8.5" fill="none" stroke="#211a16" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></marker><marker id="arr-rust" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M1 1.5 L8.5 5 L1 8.5" fill="none" stroke="#9b4019" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></marker><pattern id="s2s-hatch" width="7" height="7" patternUnits="userSpaceOnUse" patternTransform="rotate(45)"><line x1="0" y1="0" x2="0" y2="7" stroke="#dccfba" stroke-width="1.4"/></pattern></defs><rect x="16" y="14" width="54" height="18" rx="2" fill="#ece4d5" stroke="#dccfba"/><text x="43" y="26.5" text-anchor="middle" fill="#211a16" font-family="JetBrains Mono,monospace" font-size="9.5" font-weight="500">FIG. 00B</text><text x="80" y="27.5" fill="#211a16" font-family="Fraunces,Georgia,serif" font-size="14">Why Doubling Chip Math Gives Zero Speedup Under a Wire Limit</text><line x1="16" y1="40" x2="664" y2="40" stroke="#dccfba" stroke-width="1"/><text x="28" y="64" fill="#5e5045" font-family="JetBrains Mono,monospace" font-size="10">WORKED EXAMPLE · FINISHED OUTPUT PER SECOND WHEN WIRES DELIVER 100 NUMBERS</text><line x1="210" y1="80" x2="210" y2="230" stroke="#dccfba" stroke-width="1.3"/><text x="200" y="106" text-anchor="end" fill="#211a16" font-family="Inter Tight,sans-serif" font-size="12">Chip A math speed</text><rect x="210" y="92" width="180" height="20" rx="2" fill="#ece4d5" stroke="#dccfba"/><text x="398" y="106" fill="#5e5045" font-family="JetBrains Mono,monospace" font-size="10.5">1,000 steps/sec</text><text x="200" y="142" text-anchor="end" fill="#211a16" font-family="Inter Tight,sans-serif" font-size="12">Chip B math (2× faster)</text><rect x="210" y="128" width="360" height="20" rx="2" fill="url(#s2s-hatch)" stroke="#dccfba"/><text x="578" y="142" fill="#5e5045" font-family="JetBrains Mono,monospace" font-size="10.5">2,000 steps/sec</text><text x="200" y="178" text-anchor="end" fill="#9b4019" font-family="Inter Tight,sans-serif" font-size="12" font-weight="600">Memory wire delivery</text><rect x="210" y="164" width="60" height="20" rx="2" fill="#9b4019"/><text x="278" y="178" fill="#9b4019" font-family="JetBrains Mono,monospace" font-size="10.5" font-weight="500">100 numbers/sec (THE WALL)</text><text x="200" y="214" text-anchor="end" fill="#211a16" font-family="Inter Tight,sans-serif" font-size="12" font-weight="600">Actual output (A &amp; B)</text><rect x="210" y="200" width="60" height="20" rx="2" fill="#3a2e26"/><text x="278" y="214" fill="#211a16" font-family="JetBrains Mono,monospace" font-size="10.5">100 finished steps/sec — 0% gain from 2× math</text><line x1="270" y1="80" x2="270" y2="236" stroke="#9b4019" stroke-width="1.4" stroke-dasharray="4 3"/><text x="276" y="256" fill="#5e5045" font-family="Inter Tight,sans-serif" font-size="11">Buying faster math only adds idle time until wire delivery grows or bytes moved shrink.</text></svg><figcaption class="s2s-figcap">From the worked example: both Chip A and Chip B finish the exact same 100 steps per second because the memory wire caps input.</figcaption></figure><div class="callout callout--careful"><div class="callout__label">Careful · Where This Breaks</div><p>Buying a larger model still helps when a task is purely limited by how many patterns fit in memory. The mistake is using bigger size for a slowest step that sits in memory wires, missing facts, delayed feedback, or a gameable score.</p></div></section><section class="sheet"><h2>Bigger Models Do Not Cross Physical, Safety, or Verification Limits</h2><p class="subhead">Why teams waste millions scaling model size against problems capped by memory speed, timing delay, or weak checks.</p><div class="kv-grid"><div class="kv-card"><div class="kv-card__k">Why It Is a Problem</div><p class="kv-card__v">Teams spend millions making models larger against failures actually caused by slow memory wires, delayed feedback, missing pass-fail checks, or loose scoring rules.</p></div><div class="kv-card"><div class="kv-card__k">Why It Is Hard</div><p class="kv-card__v">University proofs, lab demos, and company outages use different words for the same failure. Without one plain-English guide from everyday cause to hard limit, hype hides where systems truly break.</p></div><div class="kv-card"><div class="kv-card__k">What Works Today</div><p class="kv-card__v">Checking every topic from three separate angles—university math, research lab builds, and live company failures—exposes the real mechanism and the exact test that can prove it wrong.</p></div></div></section><section class="sheet"><h2>Every Demo-to-Production Failure Bottoms Out in Arithmetic and Physics</h2><p class="subhead">Five direct cause-and-effect steps from smooth prototype outputs to real-world operational stalls.</p><div class="why-list"><div class="why-item"><div class="why-num">01</div><div><p class="why-q">Why do high-scoring test models still fail unexpectedly in live work?</p><p class="why-a">Short tests check fixed snapshots. Live work runs into slow memory wires, rare unseen inputs, delayed feedback, and strict tool rules.</p></div></div><div class="why-item"><div class="why-num">02</div><div><p class="why-q">Why does making the model ten times larger fail to erase those breakdowns?</p><p class="why-a">Larger models store more past patterns, but they cannot invent unrecorded facts or widen physical memory wires. If a chip spends 200 nanoseconds fetching weights and 4 nanoseconds multiplying them, more stored weights only lengthen the wait.</p></div></div><div class="why-item"><div class="why-num">03</div><div><p class="why-q">Why do engineering teams keep picking the wrong fix for stalled AI projects?</p><p class="why-a">Different physical limits produce the same surface symptom: slow answers or wrong answers. A slow reply caused by memory wires looks identical on screen to a slow reply caused by extra search steps.</p></div></div><div class="why-item"><div class="why-num">04</div><div><p class="why-q">Why do six limits cover the entire field from chips to robots to software?</p><p class="why-a">Every computing and physical system is bounded by recorded input facts, bytes moved over wires, feedback timing delay, seen examples, hard physical or permission boundaries, and how scores match the real goal. If only 3 of 8 checked runs pass a strict test (<code>3 / 8 = 0.375</code>), no soft wording score can turn the other 5 failures into working results.</p></div></div><div class="why-item"><div class="why-num">05</div><div><p class="why-q">What daily engineering habit turns these six limits into reliable systems?</p><p class="why-a">Pin every claim to an inspected source file, pair every explanation with a disproof test, and require human review before trusting any result.</p></div></div></div></section><section class="sheet"><h2>Bigger Scale Still Helps Until One of the Six Hard Limits Takes Over</h2><p class="subhead">The exact conditions that narrow this six-limit diagnosis and would prove it wrong.</p><div class="kv-grid"><div class="kv-card"><div class="kv-card__k">What Changed</div><p class="kv-card__v">Mapped live AI failures, research papers, university course proofs, and ordinary-chip verification checks under six plain physical and logical limits.</p></div><div class="kv-card"><div class="kv-card__k">Direct Cause</div><p class="kv-card__v">Naming the active limit matches each failure to its real fix: exact pass-fail checks for loose scores, compact stored numbers for slow wires, and hard permission locks for safety boundaries.</p></div><div class="kv-card"><div class="kv-card__k">Why That Matters</div><p class="kv-card__v">Teams stop wasting money on blind scaling and catch silent failures early by exposing the exact information, movement, delay, example, boundary, or scoring limit up front.</p></div><div class="kv-card"><div class="kv-card__k">Physical Reality</div><p class="kv-card__v">Every live AI system obeys six measurable constraints: recorded input facts, wire transfer speed, feedback delay, and observed cases. Hard physical or rule ceilings and whether the score matches the real goal govern the rest.</p></div><div class="kv-card"><div class="kv-card__k">Where This Rule Stops</div><p class="kv-card__v">When a task already has clean inputs, fast memory wires, and an exact pass-fail check, larger models still improve pattern recall across broad domains.</p></div><div class="kv-card"><div class="kv-card__k">What Would Prove This Wrong</div><p class="kv-card__v">If making a model larger removes score gaming, memory-wire slowdowns, and delayed-control drift without pass-fail checks, smaller number formats, or hard safety limits, this six-limit framework is wrong.</p></div></div></section><section class="sheet"><h2>Company Value Shifts From Raw Generation to Verified Execution Through 2031</h2><p class="subhead">As base text generation turns into a low-cost utility, verification engines, memory-saving routers, and permission locks capture the margin.</p><div class="kv-grid"><div class="kv-card"><div class="kv-card__k">What Changes First (2027–2028)</div><p class="kv-card__v">Teams stop competing on raw chat fluency alone and shift budgets toward automated pass-fail checkers, memory-saving serving systems, and isolated tool rooms.</p></div><div class="kv-card"><div class="kv-card__k">Next Slowest step (2028–2030)</div><p class="kv-card__v">Once cheap models handle routine drafts, the binding ceiling moves to verifying multi-step work, electrical power at data centers, and safe physical contact.</p></div><div class="kv-card"><div class="kv-card__k">What Stays Hard Through 2031</div><p class="kv-card__v">Missing facts cannot be guessed back, moving bytes over wires still costs time and energy, and loose scores will always be gamed under heavy search.</p></div><div class="kv-card"><div class="kv-card__k">Everyday 2031 Picture</div><p class="kv-card__v">Production AI runs as a checked operating layer with hard permission locks, live disproof tests, and explicit human sign-off gates.</p></div></div></section><section class="sheet"><h2>Company Buyers Pay to Stop Silent Errors and Shrink Live Serving Bills</h2><p class="subhead">Production budgets move toward measurable reliability, lower cost per finished task, and strict operational safety.</p><div class="kv-grid"><div class="kv-card"><div class="kv-card__k">Who Buys</div><p class="kv-card__v">Engineering leaders, cloud infrastructure teams, robotics and factory operators, scientific labs, and regulated large companies that require predictable reliability.</p></div><div class="kv-card"><div class="kv-card__k">Winning Product Categories</div><p class="kv-card__v">Verification-first coding workflows, memory-aware serving routers, permission-locked tool gateways, physics-checked control stacks, and source-pinned research platforms.</p></div><div class="kv-card"><div class="kv-card__k">Lasting Advantage vs. Commodity</div><p class="kv-card__v">Plain text generation and thin prompt wrappers quickly become cheap utilities. Lasting value stays with exact checkers, real failure logs, hardware-matched serving, and verified audit records.</p></div><div class="kv-card"><div class="kv-card__k">How Buyers Measure Value</div><p class="kv-card__v">Buyers pay to cut human review hours, prevent silent production errors, and lower live serving cost per finished task rather than per word.</p></div></div></section>
+  <footer class="footer">
+    <span>Source: content/canonical/00-master-six-walls.md</span>
+    <span>Draft under human review · Plain-English First-Principles Edition</span>
+  </footer>
+</main>
 </body>
 </html>

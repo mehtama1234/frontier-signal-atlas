@@ -1,0 +1,68 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 920 430" width="100%" height="auto" role="img" aria-label="Sense-to-Silicon 2.5D Modular Platform System Blueprint">
+  <defs>
+    <pattern id="hatch_pl01" width="8" height="8" patternUnits="userSpaceOnUse" patternTransform="rotate(45)">
+      <line x1="0" y1="0" x2="0" y2="8" stroke="#dccfba" stroke-width="1.4"/>
+    </pattern>
+  </defs>
+  <rect x="0" y="0" width="920" height="430" fill="#f4ede1"/>
+  <rect x="14" y="14" width="892" height="402" rx="4" fill="#fbf8f2" stroke="#dccfba" stroke-width="1.2"/>
+
+  <text x="34" y="42" font-family="'JetBrains Mono',monospace" font-size="10.5" font-weight="500" fill="#54493f" letter-spacing="0.1em">DWG PL-01 · SENSE-TO-SILICON MODULAR PLATFORM BLUEPRINT</text>
+  <text x="34" y="70" font-family="'Fraunces',Georgia,serif" font-size="22" font-weight="500" fill="#211a16">Four Reusable Building Blocks Replace One Brittle All-in-One App</text>
+  <line x1="34" y1="84" x2="886" y2="84" stroke="#dccfba" stroke-width="1"/>
+
+  <!-- L0: Brittle Monolith Ghost (45° Hatched) -->
+  <polygon points="235,260 385,325 235,390 85,325" fill="url(#hatch_pl01)" stroke="#b8ab96" stroke-width="1.2"/>
+  <polygon points="85,325 235,390 235,404 85,339" fill="#ece4d5" stroke="#b8ab96" stroke-width="1"/>
+  <polygon points="385,325 235,390 235,404 385,339" fill="#e2d7c5" stroke="#b8ab96" stroke-width="1"/>
+
+  <!-- L1: Block 4 Short-Lookahead Control & Failure Log -->
+  <polygon points="235,208 373,268 235,328 97,268" fill="#fbf8f2" stroke="#3a2e26" stroke-width="1.3"/>
+  <polygon points="97,268 235,328 235,342 97,282" fill="#ece4d5" stroke="#3a2e26" stroke-width="1.1"/>
+  <polygon points="373,268 235,328 235,342 373,282" fill="#dccfba" stroke="#3a2e26" stroke-width="1.1"/>
+
+  <!-- L2: SOLE FOCAL RUST LAYER: Block 3 Locked Tool Room & Contract Bus -->
+  <polygon points="235,148 361,204 235,260 109,204" fill="#f3e2d8" stroke="#9b4019" stroke-width="2"/>
+  <polygon points="109,204 235,260 235,276 109,220" fill="#e6c7b5" stroke="#9b4019" stroke-width="1.3"/>
+  <polygon points="361,204 235,260 235,276 361,220" fill="#d5a68c" stroke="#9b4019" stroke-width="1.3"/>
+
+  <!-- L3: Block 1 & 2 Evidence + Memory-First Speed Core (Deep Espresso) -->
+  <polygon points="235,104 320,140 235,176 150,140" fill="#3a2e26" stroke="#211a16" stroke-width="1.3"/>
+  <polygon points="150,140 235,176 235,192 150,156" fill="#211a16" stroke="#211a16" stroke-width="1.1"/>
+  <polygon points="320,140 235,176 235,192 320,156" fill="#4f4036" stroke="#211a16" stroke-width="1.1"/>
+  <text x="235" y="144" text-anchor="middle" font-family="'JetBrains Mono',monospace" font-size="9.5" font-weight="500" fill="#f4ede1">MODULAR CORE</text>
+
+  <!-- Right-Side Leader Callouts -->
+  <line x1="320" y1="140" x2="444" y2="140" stroke="#211a16" stroke-width="1.1"/>
+  <circle cx="320" cy="140" r="3" fill="#211a16"/>
+  <text x="456" y="135" font-family="'Fraunces',Georgia,serif" font-size="14" font-weight="500" fill="#211a16">Block 1 &amp; 2 · Evidence Gate + 4-Bit Speed Planner</text>
+  <text x="456" y="152" font-family="'Inter Tight',system-ui,sans-serif" font-size="12" fill="#54493f">Pins sources, holds human review, and cuts wire wait 3.8x.</text>
+
+  <line x1="361" y1="204" x2="444" y2="204" stroke="#9b4019" stroke-width="1.4"/>
+  <circle cx="361" cy="204" r="3.2" fill="#9b4019"/>
+  <text x="456" y="199" font-family="'Fraunces',Georgia,serif" font-size="14" font-weight="500" fill="#9b4019">Block 3 · Locked Tool Room &amp; Safe-Retry Book</text>
+  <text x="456" y="216" font-family="'Inter Tight',system-ui,sans-serif" font-size="12" fill="#211a16">Enforces dollar caps, narrow badges, and once-only commits.</text>
+
+  <line x1="373" y1="268" x2="444" y2="268" stroke="#3a2e26" stroke-width="1.1"/>
+  <circle cx="373" cy="268" r="3" fill="#3a2e26"/>
+  <text x="456" y="263" font-family="'Fraunces',Georgia,serif" font-size="14" font-weight="500" fill="#211a16">Block 4 · Short-Lookahead Control &amp; Failure Log</text>
+  <text x="456" y="280" font-family="'Inter Tight',system-ui,sans-serif" font-size="12" fill="#54493f">Caps robot force 8x lower and lifts real lab hits 4x.</text>
+
+  <line x1="385" y1="325" x2="444" y2="325" stroke="#8a7c6c" stroke-width="1.1" stroke-dasharray="3,3"/>
+  <circle cx="385" cy="325" r="2.8" fill="#8a7c6c"/>
+  <text x="456" y="320" font-family="'Fraunces',Georgia,serif" font-size="14" font-weight="500" fill="#54493f">Replaced · Unguarded All-in-One Chat App</text>
+  <text x="456" y="337" font-family="'Inter Tight',system-ui,sans-serif" font-size="12" fill="#54493f">Stalls on wires, gets tricked by outside text, leaks bugs.</text>
+
+  <rect x="34" y="356" width="320" height="44" rx="3" fill="#fbf8f2" stroke="#3a2e26" stroke-width="1.1"/>
+  <text x="46" y="374" font-family="'JetBrains Mono',monospace" font-size="10" font-weight="500" fill="#211a16">FIG. PL-01 · REUSABLE FOUR-BLOCK STACK</text>
+  <text x="46" y="390" font-family="'JetBrains Mono',monospace" font-size="9.2" fill="#54493f">SCALE: 2.5D · SWAP ANY BASE MODEL IN HOURS</text>
+
+  <rect x="456" y="352" width="430" height="52" rx="4" fill="#ece4d5" stroke="#dccfba" stroke-width="1"/>
+  <text x="470" y="368" font-family="'JetBrains Mono',monospace" font-size="9.5" font-weight="500" fill="#54493f">UNAUTHORIZED ACTIONS &amp; DOUBLE WRITES UNDER STRESS</text>
+  <text x="470" y="384" font-family="'Inter Tight',system-ui,sans-serif" font-size="10.5" fill="#54493f">Unguarded app</text>
+  <rect x="596" y="375" width="144" height="10" rx="2" fill="#8c7d6e"/>
+  <text x="748" y="384" font-family="'JetBrains Mono',monospace" font-size="10" fill="#211a16">32 failures</text>
+  <text x="470" y="399" font-family="'Inter Tight',system-ui,sans-serif" font-size="10.5" font-weight="600" fill="#211a16">Modular 4-block</text>
+  <rect x="596" y="390" width="10" height="10" rx="2" fill="#9b4019"/>
+  <text x="614" y="399" font-family="'JetBrains Mono',monospace" font-size="10" font-weight="600" fill="#9b4019">0 leaks / 0 doubles</text>
+</svg>

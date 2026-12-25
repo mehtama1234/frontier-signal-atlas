@@ -249,7 +249,7 @@ export default function Home() {
         </div>
         <div className="kpis" style={{ marginTop: "0.75rem" }}>
           <div className="card">
-            <div className="muted">Words (tokens) saved</div>
+            <div className="muted">Word pieces saved</div>
             <div className="big">{fw?.total_tokens_saved ?? "—"}</div>
           </div>
           <div className="card">
@@ -295,10 +295,10 @@ export default function Home() {
           </div>
         )}
         {flywheelError && <div className="error request-error" role="alert">
-          <span>Live flywheel telemetry unavailable: {flywheelError}</span>
-          <button type="button" onClick={retryFlywheel}>Retry flywheel telemetry</button>
+          <span>Compounding loop live readings unavailable: {flywheelError}</span>
+          <button type="button" onClick={retryFlywheel}>Retry live readings</button>
         </div>}
-        {!fw && !flywheelError && <p className="muted" role="status">Loading live flywheel telemetry…</p>}
+        {!fw && !flywheelError && <p className="muted" role="status">Loading compounding loop live readings…</p>}
       </section>
       <Link className="action" href="/labs">
         Explore hands-on test labs →

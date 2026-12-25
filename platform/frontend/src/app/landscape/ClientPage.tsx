@@ -57,8 +57,8 @@ export default function LandscapeClientPage({ data }: LandscapeClientPageProps) 
         kicker="Frontier Map · Everyday Problems, Design Changes & Real-World Limits"
         title={
           <>
-            {data.summary.total_topics} research topics, {data.summary.total_subtopics} subtopics —{" "}
-            <em>every problem paired with its fix and physical limit</em>
+            Why Modern AI, Chips, and Control Systems Break —{" "}
+            <em>and the physical limit behind every real fix</em>
           </>
         }
         dek="A plain-language map of modern AI, chips, and control systems. See what breaks, what changed, why the fix works, and what test proves it wrong."
@@ -66,7 +66,7 @@ export default function LandscapeClientPage({ data }: LandscapeClientPageProps) 
 
       <div style={{ margin: "14px 0" }}>
         <BoundaryNote>
-          Every subtopic is locked to a file fingerprint (SHA-256) and separates university theory, lab recipes, and real company results. Unreviewed entries stay drafts waiting for human approval (<code>claims_allowed: false</code>).
+          Every subtopic is locked to a verified source fingerprint and separates university theory, lab recipes, and real company results. Unreviewed entries stay Draft — awaiting human review (Draft only, awaiting human sign-off).
         </BoundaryNote>
       </div>
 
@@ -79,7 +79,7 @@ export default function LandscapeClientPage({ data }: LandscapeClientPageProps) 
             data-testid="landscape-limit-all"
             onClick={() => setSelectedLimit("all")}
           >
-            All Limits ({data.summary.total_subtopics})
+            All Limits
           </button>
           {Object.entries(LIMIT_LABELS).map(([key, label]) => (
             <button
@@ -89,7 +89,7 @@ export default function LandscapeClientPage({ data }: LandscapeClientPageProps) 
               data-testid={`landscape-limit-${key}`}
               onClick={() => setSelectedLimit(key)}
             >
-              {label} ({data.summary.limit_counts[key] ?? 0})
+              {label}
             </button>
           ))}
         </div>
@@ -112,16 +112,13 @@ export default function LandscapeClientPage({ data }: LandscapeClientPageProps) 
             value={selectedTopic}
             onChange={(e) => setSelectedTopic(e.target.value)}
           >
-            <option value="all">All {data.summary.total_topics} Frontier Topics</option>
+            <option value="all">All Frontier Topics</option>
             {data.topics.map((t) => (
               <option key={t.id} value={t.id}>
-                {t.title} ({t.subtopic_count})
+                {t.title}
               </option>
             ))}
           </select>
-          <Badge kind="count" label={`${matchingCount} matching subtopics`}>
-            {matchingCount}
-          </Badge>
         </div>
       </section>
 
@@ -129,13 +126,13 @@ export default function LandscapeClientPage({ data }: LandscapeClientPageProps) 
       <div className="courses-split">
         <aside className="courses-list panel" aria-label="Topics and subtopics" data-testid="landscape-tree">
           <div style={{ fontWeight: 700, marginBottom: "8px", fontSize: "13px" }}>
-            {filteredTopics.length} Topics · {matchingCount} Subtopics
+            Frontier Topics &amp; Mechanisms
           </div>
           <div className="courses-list-scroll" style={{ maxHeight: "76vh" }}>
             {filteredTopics.map((topic) => (
               <div key={topic.id} style={{ marginBottom: "10px" }}>
                 <div className="eyebrow" style={{ color: "var(--teal)", margin: "6px 2px 6px", fontWeight: 700 }}>
-                  {topic.title} ({topic.subtopics.length})
+                  {topic.title}
                 </div>
                 <div style={{ display: "flex", flexDirection: "column", gap: "5px" }}>
                   {topic.subtopics.map((sub) => {
@@ -175,8 +172,8 @@ export default function LandscapeClientPage({ data }: LandscapeClientPageProps) 
                   <div style={{ display: "flex", flexWrap: "wrap", gap: "6px", alignItems: "center" }}>
                     <StatusTag kind={activeSubtopic.claims_allowed ? "company" : "reading"}>
                       {activeSubtopic.claims_allowed
-                        ? "Human approved (claims_allowed: true)"
-                        : "Draft waiting for human approval (claims_allowed: false)"}
+                        ? "Human approved"
+                        : "Draft only (awaiting human sign-off)"}
                     </StatusTag>
                     <span className="palette-group">Readiness: {activeSubtopic.maturity}</span>
                     {activeSubtopic.anchor_repo && (
@@ -230,9 +227,9 @@ export default function LandscapeClientPage({ data }: LandscapeClientPageProps) 
                 </div>
               </div>
 
-              {/* 3-Lens Triangulation */}
+              {/* Three-View Triangulation */}
               <div style={{ marginBottom: "16px" }} data-testid="landscape-three-lenses">
-                <h3 style={{ margin: "0 0 8px" }}>3-View Reality Check (Universities vs. Research Labs vs. Real Companies)</h3>
+                <h3 style={{ margin: "0 0 8px" }}>Three-View Reality Check (Universities vs. Research Labs vs. Real Companies)</h3>
                 <div style={{ display: "grid", gridTemplateColumns: "repeat(auto-fit, minmax(220px, 1fr))", gap: "10px" }}>
                   <div className="why-rung-card" style={{ cursor: "default" }}>
                     <div className="eyebrow" style={{ color: "var(--teal)" }}>1. University Theory (Academia)</div>
@@ -270,11 +267,11 @@ export default function LandscapeClientPage({ data }: LandscapeClientPageProps) 
               {/* Pinned Source Governance */}
               <StateBanner
                 tone={activeSubtopic.claims_allowed ? "calm" : "hold"}
-                label={activeSubtopic.review_status}
+                label={activeSubtopic.review_status === "draft_awaiting_meaning_review" ? "Draft — awaiting human review" : activeSubtopic.review_status}
                 meaning={
                   activeSubtopic.claims_allowed
-                    ? "Human approved (claims_allowed: true)"
-                    : "Draft waiting for human approval (claims_allowed: false)"
+                    ? "Human approved"
+                    : "Draft only (awaiting human sign-off)"
                 }
                 head={formatPinnedSourceHead(activeSubtopic.anchor_repo, activeSubtopic.anchor_path)}
                 line={formatPinnedSourceLine(activeSubtopic.source_sha256, activeSubtopic.answer_changing_condition)}

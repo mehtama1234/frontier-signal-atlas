@@ -45,11 +45,11 @@ export function AtlasMeaningReviewPanel({
   const why = m?.why_ladder || {};
 
   return (
-    <section className="panel" aria-label="Meaning Review">
+    <section className="panel" aria-label="Human Review">
       <div className="row">
         <div>
           <div className="eyebrow">Human Gate</div>
-          <h2>Meaning Review</h2>
+          <h2>Human Review</h2>
         </div>
         <div className="row">
           <span
@@ -66,7 +66,7 @@ export function AtlasMeaningReviewPanel({
       </div>
       {error && (
         <div className="error request-error" role="alert">
-          <span>Meaning Review detail unavailable: {error}</span>
+          <span>Human Review detail unavailable: {error}</span>
           <button type="button" onClick={retryDetail}>
             Retry theme detail
           </button>
@@ -138,7 +138,7 @@ export function AtlasMeaningReviewPanel({
             <label>
               Decision
               <select
-                aria-label="Meaning review decision"
+                aria-label="Human review decision"
                 value={decision}
                 onChange={(e) =>
                   setDecision(e.target.value as "accept" | "revise" | "reject")
@@ -181,7 +181,7 @@ export function AtlasMeaningReviewPanel({
         </div>
         <div className="row">
           <button className="primary" disabled={busy || !rationale.trim()}>
-            {busy ? "Recording…" : "Submit meaning review"}
+            {busy ? "Recording…" : "Submit human review"}
           </button>
           {lastReview?.review_ledger_entry && (
             <span className="tag">
@@ -193,10 +193,10 @@ export function AtlasMeaningReviewPanel({
         </div>
       </form>
       {lastReview && (
-        <section aria-label="Meaning Review publication proposal">
+        <section aria-label="Human Review publication proposal">
           <p>
             Freeze the reviewed ledger at the current Git base and download a
-            deterministic proposal. It is validated in a disposable worktree;
+            repeatable proposal. It is validated in a disposable worktree;
             publication opens a draft PR and never merges it.
           </p>
           <button
@@ -277,7 +277,7 @@ export function AtlasDetailDrawer({ id, close }: { id: string; close: () => void
             "Analogy break point",
             m?.familiar_situation?.what_analogy_does_not_preserve,
           ],
-          ["Evidence SHA-256", m?.evidence?.source_sha256],
+          ["Evidence verified source fingerprint", m?.evidence?.source_sha256],
         ]}
       />
       {t?.labs.length === 0 && (
