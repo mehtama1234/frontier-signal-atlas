@@ -128,6 +128,8 @@ def main() -> int:
         ("data/decks.json", "decks.json"),
         ("data/prototype-results.json", "prototype-results.json"),
         ("data/exports/lab-verification-results.json", "lab-verification-results.json"),
+        ("data/fleet-launcher.json", "fleet-launcher.json"),
+        ("data/unified-knowledge-index.json", "unified-knowledge-index.json"),
     ]:
         src = ROOT / rel_src
         if src.exists():
