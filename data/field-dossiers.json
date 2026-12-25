@@ -378,7 +378,7 @@
         "whoPaysAndWhy": "Engineering VPs and CTOs whose shipping velocity is bottlenecked by code review queues, flaky tests, and production regressions—not typing speed.",
         "whereValueAccrues": "Value migrates from autocomplete plugins toward automated verification suites, comprehension-first review platforms, and continuous spec/architecture enforcement.",
         "startupOpenings": [
-          "Zero-noise merge verification platforms that combine locked behavioral tests, runtime replay checks, and 30-second plain-English impact summaries.",
+          "Zero-noise merge verification platforms that combine locked behavioral tests, runtime replay checks, and 30-second human impact summaries.",
           "Automated formal-contract and type-hardening tools for payments, healthcare, and access-control codebases."
         ],
         "incumbentAdvantages": "Code hosting platforms and cloud CI providers already sit directly in the merge path and control repository permissions.",
@@ -788,7 +788,7 @@
         "whatWorksNow": "Mechanical pass/fail checkers (compilers, math verifiers, unit tests) paired with parallel candidate generation and focused pruning.",
         "next3To5Years": "Models automatically match thinking budget to question difficulty—answering easy questions in milliseconds and spending minutes with real tools on hard engineering problems."
       },
-      "problemSolved": "Training ever-larger one-shot models costs hundreds of millions of dollars yet still struggles on novel math, code, and planning puzzles that require backtracking and checking. Spending compute dynamically at question time lets a smaller, cheaper model solve far harder tasks.",
+      "problemSolved": "Training ever-larger one-shot models costs hundreds of millions of dollars yet still struggles on unfamiliar math, code, and planning puzzles that require backtracking and checking. Spending compute dynamically at question time lets a smaller, cheaper model solve far harder tasks.",
       "whyHardFiveWhys": [
         {
           "ask": "1. Why can trying 16 different solution paths and checking them beat asking a much bigger model once?",
@@ -1781,7 +1781,7 @@
       "plainTitle": "Keeping Distributed AI Systems Consistent, Fast & Honest in Production",
       "oneLinePromise": "Why networks drop messages, parallel speedups hit hard ceilings, and live AI products silently decay unless systems enforce strict state rules and sliced live checks.",
       "thirtySecondGuide": {
-        "whatItIs": "The core distributed-systems and production-engineering guarantees—agreement across servers, safe retries, high-bandwidth memory (HBM) tiling, and live quality checks—that keep real software trustworthy.",
+        "whatItIs": "The core distributed-systems and production-engineering guarantees—agreement across servers, safe retries, fast chip memory tiling, and live quality checks—that keep real software trustworthy.",
         "whyItBreaksToday": "Retrying a timed-out payment or tool call twice charges twice without unique action keys; one serial bottleneck caps 1,000 parallel workers; and silent data drift breaks live models unnoticed.",
         "whatWorksNow": "Unique idempotency keys on every write, majority-vote server logs, chip cache tiling that avoids main-memory trips, and sliced production checks across user subgroups.",
         "next3To5Years": "Classic distributed-systems rigor merges permanently with AI engineering: every agent action carries signed idempotency keys and continuous slice-level drift alarms."
@@ -3484,7 +3484,7 @@
             "name": "Causal Internal Circuit Auditing",
             "howItWorks": "Decomposes overlapping internal activations into sparse readable features and tests them via causal edits to confirm which features truly drive unsafe outputs.",
             "whatItFixes": "Moves model auditing beyond black-box guesswork toward inspectable root causes.",
-            "whatItCostsOrBreaks": "Still expensive and requires specialized expertise; used mainly on flagship safety audits today.",
+            "whatItCostsOrBreaks": "Still expensive and requires specialized expertise; used mainly on high-stakes safety audits today.",
             "readiness": "Emerging in safety labs"
           }
         ]
@@ -3922,7 +3922,7 @@
             "name": "Manufacturability-Aware Generative Design",
             "howItWorks": "Constrains molecule and crystal generators to pathways with known chemical precursors, thermal stability, and realistic synthesis steps.",
             "whatItFixes": "Eliminates thousands of virtual fantasies that no chemist or factory can actually build.",
-            "whatItCostsOrBreaks": "Can occasionally filter out genuinely novel synthesis routes unless periodically relaxed.",
+            "whatItCostsOrBreaks": "Can occasionally filter out genuinely new synthesis routes unless periodically relaxed.",
             "readiness": "Rapidly maturing"
           },
           {

@@ -104,4 +104,4 @@ A stiff arm turns a tiny position mismatch into a huge crash force, while a soft
 | Pinned Source | SHA-256 (prefix) | Inspection Scope |
 |---|---|---|
 | `mml/world-models-and-embodied-physical-control.json` | `37219f81cd7549ea` | `complete_source_read` |
-| `research/deep-surveys/world-models-and-embodied-physical-control.md` | `7d475d92d66219c6` | `complete_source_read` |
+| `research/deep-surveys/world-models-and-embodied-physical-control.md` | `9da6c715d5c92c28` | `complete_source_read` |

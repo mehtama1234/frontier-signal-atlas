@@ -1,6 +1,6 @@
 # WP-02: Why Moving Data Costs More Time Than Doing the Math on Modern Chips
 
-> **Modern AI chips finish math far faster than memory wires can feed them, so shrinking bytes moved and splitting prompt reading from word writing enables real speed.**
+> **Modern AI chips finish math far faster than memory wires can feed them, so shrinking bytes moved and splitting prompt reading from word writing delivers real speed.**
 > **Review Gate:** `review_status: draft_awaiting_meaning_review` · `claims_allowed: false` · **Binding Limit:** `waiting_or_movement`
 
 ## Start Here: Zero-Background Primer
@@ -95,4 +95,4 @@ Doing math inside a chip is fast, while hauling stored numbers over wires from m
 | Pinned Source | SHA-256 (prefix) | Inspection Scope |
 |---|---|---|
 | `mml/memory-bandwidth-serving-and-hardware-codesign.json` | `5f54a4edd6044601` | `complete_source_read` |
-| `research/deep-surveys/memory-bandwidth-serving-and-hardware-codesign.md` | `563e2d566b33710c` | `complete_source_read` |
+| `research/deep-surveys/memory-bandwidth-serving-and-hardware-codesign.md` | `097f3a306b34bb63` | `complete_source_read` |

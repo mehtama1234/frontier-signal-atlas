@@ -4,13 +4,13 @@
       <path d="M 0 1 L 10 5 L 0 9 z" fill="#3a2e26"/>
     </marker>
     <marker id="arrRust" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
-      <path d="M 0 1 L 10 5 L 0 9 z" fill="#9a4a22"/>
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#9b4019"/>
     </marker>
   </defs>
 
   <!-- Page & Card Frame -->
-  <rect x="0" y="0" width="960" height="460" fill="#f3ede2"/>
-  <rect x="16" y="14" width="928" height="432" rx="10" fill="#fbf7f0" stroke="#8f7d69" stroke-width="1.2"/>
+  <rect x="0" y="0" width="960" height="460" fill="#f4ede1"/>
+  <rect x="16" y="14" width="928" height="432" rx="10" fill="#fbf8f2" stroke="#8f7d69" stroke-width="1.2"/>
 
   <!-- Header -->
   <rect x="16" y="14" width="928" height="62" rx="10" fill="#ece4d5"/>
@@ -18,20 +18,20 @@
   <line x1="16" y1="76" x2="944" y2="76" stroke="#8f7d69" stroke-width="1"/>
 
   <rect x="34" y="28" width="108" height="22" rx="4" fill="#3a2e26"/>
-  <text x="88" y="43" text-anchor="middle" font-family="'JetBrains Mono', ui-monospace, monospace" font-size="10.5" font-weight="700" fill="#f3ede2" letter-spacing="0.08em">AREA 06</text>
+  <text x="88" y="43" text-anchor="middle" font-family="'JetBrains Mono', ui-monospace, monospace" font-size="10.5" font-weight="700" fill="#f4ede1" letter-spacing="0.08em">AREA 06</text>
 
-  <text x="156" y="43" font-family="'Source Serif 4', Georgia, serif" font-size="20" font-weight="700" fill="#2b2622">Checked Software &amp; Safe Helpers</text>
-  <text x="156" y="62" font-family="Inter, 'Helvetica Neue', Arial, sans-serif" font-size="12.5" fill="#5a5047">Isolated edits pass automatic format, test, and rule checks plus a multi-checker gate before signed release</text>
+  <text x="156" y="43" font-family="'Fraunces', Georgia, serif" font-size="20" font-weight="700" fill="#211a16">Checked Software &amp; Safe Helpers</text>
+  <text x="156" y="62" font-family="'Inter Tight', system-ui, sans-serif" font-size="12.5" fill="#54493f">Isolated edits pass automatic format, test, and rule checks plus a multi-checker gate before signed release</text>
 
   <!-- Ground Plate -->
-  <rect x="34" y="92" width="892" height="298" rx="8" fill="#f3ede2" stroke="#ece4d5" stroke-width="1.2"/>
+  <rect x="34" y="92" width="892" height="298" rx="8" fill="#f4ede1" stroke="#ece4d5" stroke-width="1.2"/>
 
   <!-- STAGE 1: Isolated Edit -->
   <g transform="translate(50,126)">
     <polygon points="12,172 182,172 194,184 24,184" fill="#3a2e26" fill-opacity="0.14"/>
     <polygon points="4,16 178,16 186,8 12,8" fill="#ece4d5" stroke="#8f7d69" stroke-width="1.2"/>
     <polygon points="178,16 186,8 186,164 178,172" fill="#8f7d69" stroke="#8f7d69" stroke-width="1.2"/>
-    <rect x="4" y="16" width="174" height="156" rx="4" fill="#fbf7f0" stroke="#3a2e26" stroke-width="1.4"/>
+    <rect x="4" y="16" width="174" height="156" rx="4" fill="#fbf8f2" stroke="#3a2e26" stroke-width="1.4"/>
 
     <!-- Icon: Locked Box -->
     <rect x="20" y="32" width="142" height="42" rx="4" fill="#ece4d5" stroke="#8f7d69" stroke-width="1" stroke-dasharray="4 2"/>
@@ -39,35 +39,35 @@
     <text x="91" y="57" text-anchor="middle" font-family="'JetBrains Mono', ui-monospace, monospace" font-size="9.5" font-weight="700" fill="#e3b98f">EDIT</text>
 
     <text x="20" y="96" font-family="'JetBrains Mono', ui-monospace, monospace" font-size="9.5" font-weight="700" fill="#8f7d69">STEP 01 · ISOLATED</text>
-    <text x="20" y="114" font-family="'Source Serif 4', Georgia, serif" font-size="15" font-weight="700" fill="#2b2622">Isolated Edit</text>
-    <text x="20" y="134" font-family="Inter, 'Helvetica Neue', Arial, sans-serif" font-size="11.5" fill="#5a5047">Helper writes code inside a</text>
-    <text x="20" y="149" font-family="Inter, 'Helvetica Neue', Arial, sans-serif" font-size="11.5" fill="#5a5047">locked copy with zero live</text>
-    <text x="20" y="164" font-family="Inter, 'Helvetica Neue', Arial, sans-serif" font-size="11.5" fill="#5a5047">keys or live system access</text>
+    <text x="20" y="114" font-family="'Fraunces', Georgia, serif" font-size="15" font-weight="700" fill="#211a16">Isolated Edit</text>
+    <text x="20" y="134" font-family="'Inter Tight', system-ui, sans-serif" font-size="11.5" fill="#54493f">Helper writes code inside a</text>
+    <text x="20" y="149" font-family="'Inter Tight', system-ui, sans-serif" font-size="11.5" fill="#54493f">locked copy with zero live</text>
+    <text x="20" y="164" font-family="'Inter Tight', system-ui, sans-serif" font-size="11.5" fill="#54493f">keys or live system access</text>
   </g>
 
-  <line x1="242" y1="218" x2="270" y2="218" stroke="#9a4a22" stroke-width="2.4" marker-end="url(#arrRust)"/>
+  <line x1="242" y1="218" x2="270" y2="218" stroke="#9b4019" stroke-width="2.4" marker-end="url(#arrRust)"/>
 
   <!-- STAGE 2: Automatic Format, Test & Rule Check (FOCAL RUST 2.5D PLATE) -->
   <g transform="translate(274,126)">
     <polygon points="12,172 182,172 194,184 24,184" fill="#3a2e26" fill-opacity="0.20"/>
-    <polygon points="4,16 178,16 186,8 12,8" fill="#e3b98f" stroke="#9a4a22" stroke-width="1.3"/>
-    <polygon points="178,16 186,8 186,164 178,172" fill="#9a4a22" stroke="#3a2e26" stroke-width="1.2"/>
-    <rect x="4" y="16" width="174" height="156" rx="4" fill="#fbf7f0" stroke="#9a4a22" stroke-width="2"/>
+    <polygon points="4,16 178,16 186,8 12,8" fill="#e3b98f" stroke="#9b4019" stroke-width="1.3"/>
+    <polygon points="178,16 186,8 186,164 178,172" fill="#9b4019" stroke="#3a2e26" stroke-width="1.2"/>
+    <rect x="4" y="16" width="174" height="156" rx="4" fill="#fbf8f2" stroke="#9b4019" stroke-width="2"/>
 
     <!-- Icon: Triple Check (Format / Test / Rule) -->
-    <rect x="20" y="32" width="142" height="42" rx="4" fill="#ece4d5" stroke="#9a4a22" stroke-width="1"/>
-    <rect x="28" y="41" width="38" height="24" rx="3" fill="#9a4a22"/>
-    <text x="47" y="57" text-anchor="middle" font-family="'JetBrains Mono', ui-monospace, monospace" font-size="8" font-weight="700" fill="#fbf7f0">FORMAT</text>
+    <rect x="20" y="32" width="142" height="42" rx="4" fill="#ece4d5" stroke="#9b4019" stroke-width="1"/>
+    <rect x="28" y="41" width="38" height="24" rx="3" fill="#9b4019"/>
+    <text x="47" y="57" text-anchor="middle" font-family="'JetBrains Mono', ui-monospace, monospace" font-size="8" font-weight="700" fill="#fbf8f2">FORMAT</text>
     <rect x="72" y="41" width="38" height="24" rx="3" fill="#3a2e26"/>
-    <text x="91" y="57" text-anchor="middle" font-family="'JetBrains Mono', ui-monospace, monospace" font-size="8.5" font-weight="700" fill="#f3ede2">TEST</text>
+    <text x="91" y="57" text-anchor="middle" font-family="'JetBrains Mono', ui-monospace, monospace" font-size="8.5" font-weight="700" fill="#f4ede1">TEST</text>
     <rect x="116" y="41" width="38" height="24" rx="3" fill="#e3b98f" stroke="#3a2e26" stroke-width="1"/>
-    <text x="135" y="57" text-anchor="middle" font-family="'JetBrains Mono', ui-monospace, monospace" font-size="8.5" font-weight="700" fill="#2b2622">RULE</text>
+    <text x="135" y="57" text-anchor="middle" font-family="'JetBrains Mono', ui-monospace, monospace" font-size="8.5" font-weight="700" fill="#211a16">RULE</text>
 
-    <text x="20" y="96" font-family="'JetBrains Mono', ui-monospace, monospace" font-size="9.5" font-weight="700" fill="#9a4a22">STEP 02 · AUTO GATE</text>
-    <text x="20" y="114" font-family="'Source Serif 4', Georgia, serif" font-size="15" font-weight="700" fill="#2b2622">Auto Checks &amp; Rules</text>
-    <text x="20" y="134" font-family="Inter, 'Helvetica Neue', Arial, sans-serif" font-size="11.5" fill="#5a5047">Automatic checks verify</text>
-    <text x="20" y="149" font-family="Inter, 'Helvetica Neue', Arial, sans-serif" font-size="11.5" fill="#5a5047">behavior and safety rules</text>
-    <text x="20" y="164" font-family="Inter, 'Helvetica Neue', Arial, sans-serif" font-size="11.5" fill="#5a5047">before any human looks</text>
+    <text x="20" y="96" font-family="'JetBrains Mono', ui-monospace, monospace" font-size="9.5" font-weight="700" fill="#9b4019">STEP 02 · AUTO GATE</text>
+    <text x="20" y="114" font-family="'Fraunces', Georgia, serif" font-size="15" font-weight="700" fill="#211a16">Auto Checks &amp; Rules</text>
+    <text x="20" y="134" font-family="'Inter Tight', system-ui, sans-serif" font-size="11.5" fill="#54493f">Automatic checks verify</text>
+    <text x="20" y="149" font-family="'Inter Tight', system-ui, sans-serif" font-size="11.5" fill="#54493f">behavior and safety rules</text>
+    <text x="20" y="164" font-family="'Inter Tight', system-ui, sans-serif" font-size="11.5" fill="#54493f">before any human looks</text>
   </g>
 
   <line x1="466" y1="218" x2="494" y2="218" stroke="#3a2e26" stroke-width="2.2" marker-end="url(#arrEsp)"/>
@@ -77,7 +77,7 @@
     <polygon points="12,172 182,172 194,184 24,184" fill="#3a2e26" fill-opacity="0.16"/>
     <polygon points="4,16 178,16 186,8 12,8" fill="#e3b98f" stroke="#3a2e26" stroke-width="1.2"/>
     <polygon points="178,16 186,8 186,164 178,172" fill="#8f7d69" stroke="#3a2e26" stroke-width="1.2"/>
-    <rect x="4" y="16" width="174" height="156" rx="4" fill="#fbf7f0" stroke="#3a2e26" stroke-width="1.5"/>
+    <rect x="4" y="16" width="174" height="156" rx="4" fill="#fbf8f2" stroke="#3a2e26" stroke-width="1.5"/>
 
     <!-- Icon: 2-of-3 Signers -->
     <rect x="20" y="32" width="142" height="42" rx="4" fill="#ece4d5"/>
@@ -85,14 +85,14 @@
     <path d="M48,53 L51,56 L56,50" fill="none" stroke="#e3b98f" stroke-width="1.8" stroke-linecap="round"/>
     <circle cx="91" cy="53" r="10" fill="#3a2e26"/>
     <path d="M87,53 L90,56 L95,50" fill="none" stroke="#e3b98f" stroke-width="1.8" stroke-linecap="round"/>
-    <circle cx="130" cy="53" r="10" fill="#fbf7f0" stroke="#8f7d69" stroke-width="1.4"/>
-    <text x="130" y="57" text-anchor="middle" font-family="'JetBrains Mono', ui-monospace, monospace" font-size="10" fill="#5a5047">3</text>
+    <circle cx="130" cy="53" r="10" fill="#fbf8f2" stroke="#8f7d69" stroke-width="1.4"/>
+    <text x="130" y="57" text-anchor="middle" font-family="'JetBrains Mono', ui-monospace, monospace" font-size="10" fill="#54493f">3</text>
 
     <text x="20" y="96" font-family="'JetBrains Mono', ui-monospace, monospace" font-size="9.5" font-weight="700" fill="#8f7d69">STEP 03 · GROUP CHECK</text>
-    <text x="20" y="114" font-family="'Source Serif 4', Georgia, serif" font-size="15" font-weight="700" fill="#2b2622">Multi-Signer Gate</text>
-    <text x="20" y="134" font-family="Inter, 'Helvetica Neue', Arial, sans-serif" font-size="11.5" fill="#5a5047">Second checker plus policy</text>
-    <text x="20" y="149" font-family="Inter, 'Helvetica Neue', Arial, sans-serif" font-size="11.5" fill="#5a5047">or human sign-off blocks</text>
-    <text x="20" y="164" font-family="Inter, 'Helvetica Neue', Arial, sans-serif" font-size="11.5" fill="#5a5047">single-helper mistakes</text>
+    <text x="20" y="114" font-family="'Fraunces', Georgia, serif" font-size="15" font-weight="700" fill="#211a16">Multi-Signer Gate</text>
+    <text x="20" y="134" font-family="'Inter Tight', system-ui, sans-serif" font-size="11.5" fill="#54493f">Second checker plus policy</text>
+    <text x="20" y="149" font-family="'Inter Tight', system-ui, sans-serif" font-size="11.5" fill="#54493f">or human sign-off blocks</text>
+    <text x="20" y="164" font-family="'Inter Tight', system-ui, sans-serif" font-size="11.5" fill="#54493f">single-helper mistakes</text>
   </g>
 
   <line x1="690" y1="218" x2="718" y2="218" stroke="#3a2e26" stroke-width="2.4" marker-end="url(#arrEsp)"/>
@@ -100,34 +100,34 @@
   <!-- STAGE 4: Signed Release (ESPRESSO OUTPUT PLATE) -->
   <g transform="translate(722,126)">
     <polygon points="12,172 178,172 190,184 24,184" fill="#3a2e26" fill-opacity="0.22"/>
-    <polygon points="4,16 174,16 182,8 12,8" fill="#5a5047" stroke="#2b2622" stroke-width="1.2"/>
-    <polygon points="174,16 182,8 182,164 174,172" fill="#2b2622" stroke="#2b2622" stroke-width="1.2"/>
-    <rect x="4" y="16" width="170" height="156" rx="4" fill="#3a2e26" stroke="#2b2622" stroke-width="1.5"/>
+    <polygon points="4,16 174,16 182,8 12,8" fill="#54493f" stroke="#211a16" stroke-width="1.2"/>
+    <polygon points="174,16 182,8 182,164 174,172" fill="#211a16" stroke="#211a16" stroke-width="1.2"/>
+    <rect x="4" y="16" width="170" height="156" rx="4" fill="#3a2e26" stroke="#211a16" stroke-width="1.5"/>
 
     <!-- Icon: Wax Seal / Signed Receipt -->
-    <rect x="20" y="32" width="138" height="42" rx="4" fill="#2b2622" stroke="#e3b98f" stroke-width="1"/>
+    <rect x="20" y="32" width="138" height="42" rx="4" fill="#211a16" stroke="#e3b98f" stroke-width="1"/>
     <circle cx="44" cy="53" r="11" fill="#e3b98f"/>
-    <path d="M39,53 L43,57 L50,49" fill="none" stroke="#2b2622" stroke-width="2" stroke-linecap="round"/>
+    <path d="M39,53 L43,57 L50,49" fill="none" stroke="#211a16" stroke-width="2" stroke-linecap="round"/>
     <text x="64" y="49" font-family="'JetBrains Mono', ui-monospace, monospace" font-size="9.5" font-weight="700" fill="#e3b98f">LOCKED</text>
     <text x="64" y="62" font-family="'JetBrains Mono', ui-monospace, monospace" font-size="9" fill="#ece4d5">SIGNED RECEIPT</text>
 
     <text x="20" y="96" font-family="'JetBrains Mono', ui-monospace, monospace" font-size="9.5" font-weight="700" fill="#e3b98f">STEP 04 · SHIP</text>
-    <text x="20" y="114" font-family="'Source Serif 4', Georgia, serif" font-size="15" font-weight="700" fill="#f3ede2">Signed Release</text>
-    <text x="20" y="134" font-family="Inter, 'Helvetica Neue', Arial, sans-serif" font-size="11.5" fill="#ece4d5">Only checked fixes ship</text>
-    <text x="20" y="149" font-family="Inter, 'Helvetica Neue', Arial, sans-serif" font-size="11.5" fill="#ece4d5">with a tamper-proof record</text>
-    <text x="20" y="164" font-family="Inter, 'Helvetica Neue', Arial, sans-serif" font-size="11.5" fill="#ece4d5">attached</text>
+    <text x="20" y="114" font-family="'Fraunces', Georgia, serif" font-size="15" font-weight="700" fill="#f4ede1">Signed Release</text>
+    <text x="20" y="134" font-family="'Inter Tight', system-ui, sans-serif" font-size="11.5" fill="#ece4d5">Only checked fixes ship</text>
+    <text x="20" y="149" font-family="'Inter Tight', system-ui, sans-serif" font-size="11.5" fill="#ece4d5">with a tamper-proof record</text>
+    <text x="20" y="164" font-family="'Inter Tight', system-ui, sans-serif" font-size="11.5" fill="#ece4d5">attached</text>
   </g>
 
   <!-- Fail-Closed Rejection Loop -->
-  <path d="M365,314 L365,354 L140,354 L140,316" fill="none" stroke="#9a4a22" stroke-width="2" stroke-dasharray="5 4" marker-end="url(#arrRust)"/>
-  <rect x="170" y="342" width="168" height="22" rx="4" fill="#fbf7f0" stroke="#9a4a22" stroke-width="1.1"/>
-  <text x="254" y="357" text-anchor="middle" font-family="Inter, 'Helvetica Neue', Arial, sans-serif" font-size="11" font-weight="600" fill="#9a4a22">Retry inside locked copy</text>
+  <path d="M365,314 L365,354 L140,354 L140,316" fill="none" stroke="#9b4019" stroke-width="2" stroke-dasharray="5 4" marker-end="url(#arrRust)"/>
+  <rect x="170" y="342" width="168" height="22" rx="4" fill="#fbf8f2" stroke="#9b4019" stroke-width="1.1"/>
+  <text x="254" y="357" text-anchor="middle" font-family="'Inter Tight', system-ui, sans-serif" font-size="11" font-weight="600" fill="#9b4019">Retry inside locked copy</text>
 
   <rect x="520" y="342" width="380" height="22" rx="4" fill="#ece4d5" stroke="#8f7d69" stroke-width="1"/>
-  <text x="710" y="357" text-anchor="middle" font-family="Inter, 'Helvetica Neue', Arial, sans-serif" font-size="11" font-weight="600" fill="#2b2622">Smooth writing is never proof: failed checks block release</text>
+  <text x="710" y="357" text-anchor="middle" font-family="'Inter Tight', system-ui, sans-serif" font-size="11" font-weight="600" fill="#211a16">Smooth writing is never proof: failed checks block release</text>
 
   <!-- Footer -->
   <rect x="34" y="406" width="892" height="28" rx="5" fill="#3a2e26"/>
   <text x="48" y="424" font-family="'JetBrains Mono', ui-monospace, monospace" font-size="10.5" font-weight="700" fill="#e3b98f">CORE LIMIT</text>
-  <text x="142" y="424" font-family="Inter, 'Helvetica Neue', Arial, sans-serif" font-size="11.5" fill="#f3ede2">Shortcut gap — smooth-looking code hides subtle bugs unless strict automatic checks test every rule.</text>
+  <text x="142" y="424" font-family="'Inter Tight', system-ui, sans-serif" font-size="11.5" fill="#f4ede1">Shortcut gap — smooth-looking code hides subtle bugs unless strict automatic checks test every rule.</text>
 </svg>

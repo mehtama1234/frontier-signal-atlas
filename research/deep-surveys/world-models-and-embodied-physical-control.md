@@ -5,6 +5,14 @@
 - **Covered Themes:** `physical_ai_control_and_world_models`, `world_models_industrial_verticals`, `world_model_evaluation_and_economics`, `generative_flows_sdes_and_embodied_manipulation`
 - **Provenance:** Synthesized strictly from verified local files under `analysis/trends/`, `analysis/bets/`, and `data/bet-results.json`.
 
+## Why This Problem Exists (First-Principles Opening)
+
+**Why do AI video programs that draw convincing scenes still fail when asked to steer a real robot arm or predict real physical contact?**
+
+- **Why the problem exists:** Drawing smooth pixels only needs average visual plausibility, whereas moving in the physical world obeys strict solid contact, gravity, and force limits. Small prediction mistakes add up step by step and push a moving arm past a hard safety limit before a slow planner can react.
+- **Why naive fixes fail:** Averaging two valid paths around an obstacle sends a robot straight into the obstacle, stiff position commands convert tiny camera errors into destructive jamming forces, and long unchecked video predictions drift into impossible physics.
+- **What fundamental limit governs it:** **Late feedback** (`feedback_or_delay`) paired with **hard physical boundaries** (`boundary_constraint`). Safe physical control requires short lookahead, live camera and force feedback, and compliant wrist limits that absorb small bumps before they become crashes.
+
 ## 1. Covered Frontier Trends (3-Lens Triangulation)
 
 ### Theme: Physical AI, Control & World Models
@@ -71,7 +79,7 @@
 
 #### Scientific & Multi-Scale World Models (Weather, Climate & Cellular Simulators) (`analysis/trends/scientific-multiscale-world-simulators.json`)
 - **Maturity:** `deploying` | **Limit:** `boundary_constraint` | **Pinned Source:** `frontier-signal-atlas/data/sources/world-models/deepmind-gencast-2312.15796.txt` (`sha256:3ed64ec9cdd2`)
-- **Academia:** Computational physics and scientific ML formalize learned physical-flow equation and Earth-system emulators on spherical meshes and multi-scale graphs, proving that deterministic mean-squared-error rollouts blur fine turbulence over long horizons unless probabilistic ensemble sampling or conservation constraints are built into the transition operator.
+- **Academia:** Computational physics and scientific ML formalize learned partial differential equation (physical-flow equation) and Earth-system emulators on spherical meshes and multi-scale graphs, proving that deterministic average squared error rollouts blur fine turbulence over long horizons unless probabilistic ensemble sampling or conservation constraints are built into the transition operator.
 - **Industrial Lab:** Google DeepMind's GraphCast and diffusion-based GenCast generate 15-day global ensemble forecasts (0.25-degree resolution, >80 variables) in 8 minutes—beating ECMWF ENS on 97.4% of 1,320 evaluated targets—while GenBio AI's AIDO Cell Simulator extends multi-scale world modeling to cellular perturbation dynamics.
 - **Industry:** National meteorological agencies, renewable-grid operators, insurers, and biotech R&D teams adopt learned scientific world models for orders-of-magnitude faster ensemble risk sweeps, yet keep traditional physics solvers and wet-lab assays as ground-truth anchors whenever regimes drift outside historical reanalysis or assay distributions.
 - **Gap Diagnosis:** Data-driven scientific simulators slash inference time from supercomputer hours to minutes, but because they are trained on historical reanalysis rather than exact governing conservation laws, they can violate mass/energy balance or under-predict unprecedented climate or biological perturbations.
@@ -106,7 +114,7 @@
 
 #### World Foundation Model Data Flywheels, Video Curation & Compute Walls (`analysis/trends/world-foundation-model-data-compute-flywheels.json`)
 - **Maturity:** `inflecting` | **Limit:** `waiting_or_movement` | **Pinned Source:** `frontier-signal-atlas/data/sources/world-models/nvidia-cosmos-predict25-2511.00062.txt` (`sha256:a4be98c9b07a`)
-- **Academia:** Scaling and systems analyses show that naive scraped web video lacks four ingredients required for physical world modeling—action conditioning, counterfactual coverage, physically informative contact, and verified ground truth—while long-horizon spatiotemporal attention hits quadratic compute and saved conversation memory memory-movement walls.
+- **Academia:** Scaling and systems analyses show that naive scraped web video lacks four ingredients required for physical world modeling—action conditioning, counterfactual coverage, physically informative contact, and verified ground truth—while long-horizon spatiotemporal attention hits quadratic compute and saved-history (saved conversation memory) memory-movement walls.
 - **Industrial Lab:** NVIDIA's Cosmos platform (Cosmos-Predict1 -> Cosmos-Predict2.5 2B/14B trained on 200M curated video clips with RL post-training and Cosmos-Reason1 grounding, plus Cosmos-Transfer2.5 at 3.5x smaller size) exemplifies the industrial shift toward open-weight World Foundation Models (WFMs) built on massive video curation pipelines and Sim2Real/Real2Real translation.
 - **Industry:** Robotics and AV startups cannot afford to pretrain 14B-parameter video world models on 200M clips from scratch, so the commercial stack is bifurcating into hyperscaler/chip-vendor open-weight WFMs plus domain-specific post-training and compressed transfer models that fit operational latency and GPU budgets.
 - **Gap Diagnosis:** Massive video curation and open-weight WFM platforms lower the barrier to photorealistic simulation, yet raw video volume alone hits a hard ceiling without action-aligned telemetry, 3D geometry, and memory-bounded inference architectures.
@@ -125,11 +133,11 @@
 
 #### Multimodal Action-Chunk Policies for Dexterous Manipulation (`analysis/trends/diffusion-policy-multimodal-manipulation.json`)
 - **Maturity:** `inflecting` | **Limit:** `information` | **Pinned Source:** `mit-64210-robotic-manipulation-concepts-research/analysis/why-ladder/diffusion-policy-multimodal-actions.json` (`sha256:fee30753503f`)
-- **Academia:** MIT 6.4210 (Fall 2026) explains why standard MSE behavior cloning averages incompatible human demonstrations (going left vs. right around an obstacle) straight into collisions, while conditional diffusion/flow action chunks sample one coherent mode.
+- **Academia:** MIT 6.4210 (Fall 2026) explains why standard average-squared-error (MSE) behavior cloning averages incompatible human demonstrations (going left vs. right around an obstacle) straight into collisions, while conditional diffusion/flow action chunks sample one coherent mode.
 - **Industrial Lab:** Robotics foundation labs combine Vision-Language-Action (vision-to-action robot controller) backbones with flow-matching / diffusion action heads predicting 16–50 step chunks at 10–50 Hz.
 - **Industry:** Warehouse and kitchen manipulation pilots see major gains on deformable objects (folding cloth, pouring) from multimodal action chunks, yet still fail sharply outside camera viewpoints and demo support.
 - **Gap Diagnosis:** Demo videos show fluid bimanual dexterity in familiar lab kitchens, while first-principles analysis highlights that generative imitation still lacks out-of-distribution physics recovery and struggles when latency lags fast contact.
-- **Disproof Test:** Falsified if plain squared-error regression matches multimodal diffusion policy on a branching two-way obstacle task, or if generative sampling fails to outperform MSE on single-solution rail tasks.
+- **Disproof Test:** Falsified if plain squared-error regression matches multimodal diffusion policy on a branching two-way obstacle task, or if generative sampling fails to outperform average-squared-error (MSE) regression on single-solution rail tasks.
 
 #### Impedance Compliance & Friction-Cone Force Closure Under Contact (`analysis/trends/impedance-compliance-and-friction-closure.json`)
 - **Maturity:** `deploying` | **Limit:** `boundary_constraint` | **Pinned Source:** `mit-64210-robotic-manipulation-concepts-research/analysis/why-ladder/impedance-control-vs-stiff-position.json` (`sha256:4fa9bb3d8485`)

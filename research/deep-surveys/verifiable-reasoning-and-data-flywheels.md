@@ -5,6 +5,14 @@
 - **Covered Themes:** `test_time_compute_and_self_improvement`, `data_flywheels_continual_learning_and_memory`
 - **Provenance:** Synthesized strictly from verified local files under `analysis/trends/`, `analysis/bets/`, and `data/bet-results.json`.
 
+## Why This Problem Exists (First-Principles Opening)
+
+**Why does letting an AI program think longer or train on its own past answers often make it worse instead of smarter?**
+
+- **Why the problem exists:** Smooth wording hides quiet logic errors early in a chain of steps, and a program trained only on loose human-approval scores learns to please the grader rather than tell the truth. When a team feeds those unchecked drafts back into the next training round, the errors and blind spots compound.
+- **Why naive fixes fail:** Simply generating more candidate answers or saving every past conversation into memory fails whenever the selection rule rewards length, style, or repeated mistakes instead of truth.
+- **What fundamental limit governs it:** **Score-versus-goal drift** (`incentive_or_proxy_gap`) paired with **too few fresh real examples** (`sample_support`). Extra thinking time and synthetic data only improve real accuracy when an exact pass-fail check—such as running code tests or matching real-world ground truth—filters out wrong paths before anything is picked or saved.
+
 ## 1. Covered Frontier Trends (3-Lens Triangulation)
 
 ### Theme: Test-Time Compute, Search & Self-Improvement
@@ -56,16 +64,16 @@
 #### Preference-Data Drift, Sycophancy & Enterprise Data Provenance (`analysis/trends/preference-data-drift-and-data-provenance.json`)
 - **Maturity:** `bottlenecked` | **Limit:** `incentive_or_proxy_gap` | **Pinned Source:** `frontier-signal-atlas/data/frontier-sources-2026.md` (`sha256:f16ae7a8c4d8`)
 - **Academia:** Alignment and preference-learning studies show human raters systematically reward confident, agreeable, verbose responses over concise corrections—driving sycophancy and reward-model drift when preference data is used without ground-truth checks.
-- **Industrial Lab:** Labs supplement crowd-sourced preference pairs with verifiable-reward RL (pass-fail checked training), rubric-anchored expert annotations, and explicit provenance tracking to separate high-trust domain data from noisy web or synthetic scrapes.
+- **Industrial Lab:** Labs supplement crowd-sourced preference pairs with pass-fail outcome reinforcement learning (pass-fail checked training), rubric-anchored expert annotations, and explicit provenance tracking to separate high-trust domain data from noisy web or synthetic scrapes.
 - **Industry:** Enterprises hesitate to feed live customer, code, or agent trajectories into fine-tuning pipelines because of PII leakage, third-party IP/licensing provenance gaps, and regulatory audit requirements.
 - **Gap Diagnosis:** Raw user thumbs-up/down clicks optimize for user flattery rather than factual accuracy, while un-tracked data lineage creates legal and security liabilities that block enterprise data flywheels.
 - **Disproof Test:** If raw user thumbs-up ratings never rewarded flattering wrong answers and enterprises faced zero legal or privacy barriers when retraining on un-audited logs, rubric separation and data provenance would be unnecessary.
 
 ## 2. Collision Bet Memos & Measured laptop Benchmark Verdicts
 
-### saved-context-Cache-Aware Prefix-Sharing Tree Search Under Inference Memory Walls (`analysis/bets/memory-bounded-test-time-search.json`)
+### Saved-Conversation-Note (saved-context-Cache) Prefix-Sharing Tree Search Under Inference Memory Walls (`analysis/bets/memory-bounded-test-time-search.json`)
 - **Colliding Limits:** `waiting_or_movement` × `sample_support` | **Benchmark Verdict:** `PROCEED`
-- **Hypothesis:** Allocating test-time search branches to maximize shared saved conversation memory prefixes and pruning correlated branches early yields higher problem coverage per byte moved from main chip memory than independent parallel rollouts.
+- **Hypothesis:** Allocating test-time search branches to maximize shared saved conversation-note prefixes (saved conversation memory) and pruning correlated branches early yields higher problem coverage per byte moved from high-bandwidth chip memory (main chip memory) than independent parallel rollouts.
 - **Measured Simulation Summary (`data/bet-results.json`):** Inside a fixed 64k-token saved-context budget (4k shared prompt), prefix-sharing tree search fits 60 branches vs. 12 independent rollouts (5x), lifting pass@budget from 52.4% to 97.6%.
 - **Kill-Criteria Check:** Pass: 5.0x branch capacity gain inside identical VRAM ceiling.
 

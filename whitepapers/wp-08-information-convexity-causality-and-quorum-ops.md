@@ -87,4 +87,4 @@ A tiny test slice swings wildly from pure chance, so reacting to every dip cause
 | Pinned Source | SHA-256 (prefix) | Inspection Scope |
 |---|---|---|
 | `mml/information-convexity-causality-and-quorum-ops.json` | `dd7c48f7449fcc4e` | `complete_source_read` |
-| `research/deep-surveys/information-convexity-causality-and-quorum-ops.md` | `fe76263ae84d3c33` | `complete_source_read` |
+| `research/deep-surveys/information-convexity-causality-and-quorum-ops.md` | `f5cc34a4ba005b89` | `complete_source_read` |

@@ -262,7 +262,7 @@
     },
     {
       "path": "research/deep-surveys/information-convexity-causality-and-quorum-ops.md",
-      "sha256": "fe76263ae84d3c338475861e469d46502bfbe94a119a987fe60dd2b2314549bd",
+      "sha256": "f5cc34a4ba005b89ce368badecf70a3c629a09df6537ff03fbc6356cb7f1295d",
       "inspection_scope": "complete_source_read"
     }
   ]

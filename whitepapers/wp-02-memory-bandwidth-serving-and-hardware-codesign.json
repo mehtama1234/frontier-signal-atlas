@@ -4,7 +4,7 @@
   "slug": "wp-02-memory-bandwidth-serving-and-hardware-codesign",
   "pillar_slug": "memory-bandwidth-serving-and-hardware-codesign",
   "title": "Why Moving Data Costs More Time Than Doing the Math on Modern Chips",
-  "subtitle": "Modern AI chips finish math far faster than memory wires can feed them, so shrinking bytes moved and splitting prompt reading from word writing enables real speed.",
+  "subtitle": "Modern AI chips finish math far faster than memory wires can feed them, so shrinking bytes moved and splitting prompt reading from word writing delivers real speed.",
   "north_star_id": "fabric-os",
   "north_star_name": "FabricOS — Roofline-Native Serving, saved-context Fabric & Quorum State",
   "fundamental_limit": "waiting_or_movement",
@@ -375,7 +375,7 @@
     },
     {
       "path": "research/deep-surveys/memory-bandwidth-serving-and-hardware-codesign.md",
-      "sha256": "563e2d566b33710c2a106777ead145708d1d49e301c71bc03c16621e4b3412b4",
+      "sha256": "097f3a306b34bb63a01b1f907495c7acba1f9ca35a3eb8cf072c29e44f0442ef",
       "inspection_scope": "complete_source_read"
     }
   ]

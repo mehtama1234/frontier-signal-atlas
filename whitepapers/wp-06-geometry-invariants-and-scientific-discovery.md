@@ -89,4 +89,4 @@ A physical law does not change just because you turn a camera sideways or relabe
 | Pinned Source | SHA-256 (prefix) | Inspection Scope |
 |---|---|---|
 | `mml/geometry-invariants-and-scientific-discovery.json` | `c22b9497f22507dc` | `complete_source_read` |
-| `research/deep-surveys/geometry-invariants-and-scientific-discovery.md` | `99b5ab85e5e1627f` | `complete_source_read` |
+| `research/deep-surveys/geometry-invariants-and-scientific-discovery.md` | `be81e7f2f121bb76` | `complete_source_read` |

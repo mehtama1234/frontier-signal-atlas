@@ -89,4 +89,4 @@ Writing a fast draft is cheap, while proving that the draft does not break hidde
 | Pinned Source | SHA-256 (prefix) | Inspection Scope |
 |---|---|---|
 | `mml/ai-native-software-factories-and-vericoding.json` | `41bc035fe4700eee` | `complete_source_read` |
-| `research/deep-surveys/ai-native-software-factories-and-vericoding.md` | `5b9760a9493895c3` | `complete_source_read` |
+| `research/deep-surveys/ai-native-software-factories-and-vericoding.md` | `bcbfbef6d980b5a9` | `complete_source_read` |

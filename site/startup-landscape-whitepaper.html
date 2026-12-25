@@ -5,32 +5,48 @@
   <meta name="viewport" content="width=device-width, initial-scale=1" />
   <title>From Frontier Research to Lasting Companies (2026–2030) · Frontier Signal Atlas</title>
   <style>
+    @font-face { font-family: 'Fraunces'; font-style: normal; font-weight: 400; font-display: swap; src: url('guide/fonts/fraunces-latin-400-normal.woff2') format('woff2'); }
+    @font-face { font-family: 'Fraunces'; font-style: italic; font-weight: 400; font-display: swap; src: url('guide/fonts/fraunces-latin-400-italic.woff2') format('woff2'); }
+    @font-face { font-family: 'Inter Tight'; font-style: normal; font-weight: 400; font-display: swap; src: url('guide/fonts/inter-tight-latin-400-normal.woff2') format('woff2'); }
+    @font-face { font-family: 'Inter Tight'; font-style: normal; font-weight: 500 600; font-display: swap; src: url('guide/fonts/inter-tight-latin-500-normal.woff2') format('woff2'); }
+    @font-face { font-family: 'JetBrains Mono'; font-style: normal; font-weight: 400; font-display: swap; src: url('guide/fonts/jetbrains-mono-latin-400-normal.woff2') format('woff2'); }
+    @font-face { font-family: 'JetBrains Mono'; font-style: normal; font-weight: 500 600; font-display: swap; src: url('guide/fonts/jetbrains-mono-latin-500-normal.woff2') format('woff2'); }
+
     :root {
-      --cream: #f3ede2;
-      --sheet: #fbf7f0;
+      --font-display: 'Fraunces', Georgia, serif;
+      --font-body: 'Inter Tight', system-ui, sans-serif;
+      --font-mono: 'JetBrains Mono', ui-monospace, monospace;
+      --bg: #f4ede1;
+      --surface: #fbf8f2;
       --sand: #ece4d5;
-      --espresso: #2b2622;
-      --espresso-mid: #3a2e26;
-      --ink: #2b2622;
-      --muted: #5a5047;
-      --quiet: #8f7d69;
-      --rust: #9a4a22;
+      --line: #dccfba;
+      --ink: #211a16;
+      --muted: #54493f;
+      --control: #8f7d69;
+      --espresso: #3a2e26;
+      --peach: #e3b98f;
+      --rust: #9b4019;
+      /* Semantic aliases */
+      --cream: var(--bg);
+      --sheet: var(--surface);
+      --espresso-mid: var(--espresso);
+      --quiet: var(--control);
       --rust-wash: #f3e6d8;
-      --crema: #e3b98f;
-      --border: #d8ccb8;
-      --line-strong: #8f7d69;
+      --crema: var(--peach);
+      --border: var(--line);
+      --line-strong: var(--control);
     }
     * { box-sizing: border-box; }
     html, body {
       margin: 0; padding: 0;
-      background: var(--cream);
+      background: var(--bg);
       color: var(--ink);
-      font-family: Georgia, "Times New Roman", serif;
+      font-family: var(--font-body);
       line-height: 1.65;
     }
     .topbar {
       background: var(--espresso);
-      color: var(--cream);
+      color: var(--surface);
       padding: 12px 24px;
       display: flex;
       flex-wrap: wrap;
@@ -38,30 +54,31 @@
       justify-content: space-between;
       gap: 12px;
       border-bottom: 2px solid var(--rust);
-      font-family: "Segoe UI", system-ui, -apple-system, sans-serif;
+      font-family: var(--font-body);
       position: sticky;
       top: 0;
       z-index: 30;
     }
     .topbar nav { display: flex; flex-wrap: wrap; gap: 14px; font-size: 0.88rem; }
-    .topbar nav a { color: var(--crema); text-decoration: none; font-weight: 600; }
-    .topbar nav a:hover, .topbar nav a.active { color: var(--cream); text-decoration: underline; }
+    .topbar nav a { color: var(--peach); text-decoration: none; font-weight: 500; }
+    .topbar nav a:hover, .topbar nav a.active { color: var(--surface); text-decoration: underline; }
     .print-btn {
       background: var(--rust);
-      color: var(--sheet);
+      color: var(--surface);
       border: 1px solid var(--rust);
       border-radius: 6px;
       padding: 7px 14px;
+      font-family: var(--font-body);
       font-size: 0.84rem;
-      font-weight: 700;
+      font-weight: 500;
       cursor: pointer;
     }
-    .print-btn:hover { background: var(--espresso-mid); border-color: var(--crema); }
+    .print-btn:hover { background: var(--ink); border-color: var(--peach); }
 
     .wrap { max-width: 1080px; margin: 0 auto; padding: 28px 20px 64px; }
     .hero {
-      background: var(--sheet);
-      border: 1px solid var(--border);
+      background: var(--surface);
+      border: 1px solid var(--line);
       border-top: 6px solid var(--rust);
       border-radius: 12px;
       padding: 30px 34px;
@@ -69,73 +86,83 @@
       box-shadow: 6px 6px 0 var(--sand);
     }
     .eyebrow {
-      font-family: ui-monospace, monospace;
+      font-family: var(--font-mono);
       font-size: 0.78rem;
-      font-weight: 700;
+      font-weight: 500;
       text-transform: uppercase;
       letter-spacing: 0.08em;
       color: var(--rust);
       margin: 0 0 8px;
     }
     h1 {
+      font-family: var(--font-display);
+      font-weight: 400;
       margin: 0 0 12px;
       font-size: clamp(1.75rem, 3.2vw, 2.5rem);
-      color: var(--espresso);
-      line-height: 1.2;
+      color: var(--ink);
+      line-height: 1.15;
+      letter-spacing: -0.005em;
     }
+    h1 em, h2 em { font-style: italic; color: var(--rust); }
+    .num { font-variant-numeric: tabular-nums lining-nums; }
     .sec-head {
       display: flex;
       align-items: center;
       gap: 12px;
       margin: 34px 0 14px;
       padding-bottom: 8px;
-      border-bottom: 2px solid var(--border);
+      border-bottom: 2px solid var(--line);
     }
     .sec-head.compact {
       margin-top: 0;
-      border-bottom: 1px solid var(--border);
+      border-bottom: 1px solid var(--line);
     }
     .sec-icon {
       width: 34px;
       height: 34px;
       border-radius: 8px;
       background: var(--sand);
-      border: 1px solid var(--line-strong);
+      border: 1px solid var(--control);
       display: inline-flex;
       align-items: center;
       justify-content: center;
       flex: 0 0 34px;
     }
     .sec-head h2 {
+      font-family: var(--font-display);
+      font-weight: 400;
       font-size: 1.45rem;
-      color: var(--espresso);
+      color: var(--ink);
       margin: 0;
       border: none;
       padding: 0;
+      letter-spacing: -0.005em;
     }
     h3 {
+      font-family: var(--font-display);
+      font-weight: 400;
       font-size: 1.12rem;
-      color: var(--espresso);
+      color: var(--ink);
       margin: 18px 0 6px;
     }
     .lede { font-size: 1.08rem; color: var(--muted); margin: 0 0 16px; }
     .banner {
       background: var(--sand);
-      border: 1px solid var(--line-strong);
+      border: 1px solid var(--control);
       border-left: 4px solid var(--espresso);
       border-radius: 8px;
       padding: 12px 16px;
-      font-family: "Segoe UI", system-ui, sans-serif;
+      font-family: var(--font-body);
       font-size: 0.88rem;
       margin-bottom: 20px;
     }
     .toc {
-      background: var(--sheet);
-      border: 1px solid var(--border);
+      background: var(--surface);
+      border: 1px solid var(--line);
       border-radius: 10px;
       padding: 16px 22px;
       margin-bottom: 24px;
-      font-family: "Segoe UI", system-ui, sans-serif;
+      font-family: var(--font-body);
       font-size: 0.92rem;
     }
     .toc ul { margin: 8px 0 0; padding-left: 20px; columns: 2; }
@@ -149,11 +176,11 @@
       margin: 16px 0;
     }
     .card {
-      background: var(--sheet);
-      border: 1px solid var(--border);
+      background: var(--surface);
+      border: 1px solid var(--line);
       border-radius: 10px;
       padding: 16px 18px;
-      font-family: "Segoe UI", system-ui, sans-serif;
+      font-family: var(--font-body);
       font-size: 0.94rem;
     }
     .card.accent {
@@ -162,9 +189,9 @@
       border-left: 4px solid var(--rust);
     }
     .card-kicker {
-      font-family: ui-monospace, monospace;
+      font-family: var(--font-mono);
       font-size: 0.74rem;
-      font-weight: 700;
+      font-weight: 500;
       text-transform: uppercase;
       color: var(--rust);
       margin: 0 0 6px;
@@ -178,8 +205,8 @@
       margin: 18px 0;
     }
     .figure-25d {
-      background: var(--sheet);
-      border: 1px solid var(--line-strong);
+      background: var(--surface);
+      border: 1px solid var(--control);
       border-radius: 10px;
       padding: 14px;
       margin: 0;
@@ -190,26 +217,26 @@
       height: auto;
       display: block;
       border-radius: 6px;
-      border: 1px solid var(--border);
+      border: 1px solid var(--line);
     }
     .figure-25d figcaption {
-      font-family: ui-monospace, monospace;
+      font-family: var(--font-mono);
       font-size: 0.8rem;
       color: var(--muted);
       margin-top: 10px;
     }
     .plate-tag {
-      font-family: ui-monospace, monospace;
+      font-family: var(--font-mono);
       font-size: 0.74rem;
-      font-weight: 700;
+      font-weight: 500;
       text-transform: uppercase;
       letter-spacing: 0.06em;
       color: var(--rust);
       margin: 0 0 8px;
     }
     .chart-box {
-      background: var(--cream);
-      border: 1px solid var(--border);
+      background: var(--bg);
+      border: 1px solid var(--line);
       border-radius: 10px;
       padding: 12px 14px;
       margin: 16px 0;
@@ -221,39 +248,39 @@
     }
 
     .vertical-section {
-      background: var(--sheet);
-      border: 1px solid var(--border);
+      background: var(--surface);
+      border: 1px solid var(--line);
       border-top: 4px solid var(--espresso);
       border-radius: 12px;
       padding: 24px 26px;
       margin: 26px 0;
     }
     .disproof-box {
-      background: var(--cream);
+      background: var(--bg);
       border-left: 4px solid var(--rust);
       padding: 12px 16px;
       border-radius: 6px;
       margin-top: 14px;
-      font-family: "Segoe UI", system-ui, sans-serif;
+      font-family: var(--font-body);
       font-size: 0.92rem;
     }
     table {
       width: 100%;
       border-collapse: collapse;
-      background: var(--sheet);
-      border: 1px solid var(--border);
-      font-family: "Segoe UI", system-ui, sans-serif;
+      background: var(--surface);
+      border: 1px solid var(--line);
+      font-family: var(--font-body);
       font-size: 0.9rem;
       margin: 16px 0;
     }
-    th, td { padding: 11px 13px; border-bottom: 1px solid var(--border); text-align: left; vertical-align: top; }
-    th { background: var(--sand); color: var(--espresso); font-weight: 700; }
+    th, td { padding: 11px 13px; border-bottom: 1px solid var(--line); text-align: left; vertical-align: top; }
+    th { background: var(--sand); color: var(--ink); font-weight: 500; }
 
     .site-footer {
       background: var(--espresso);
-      color: var(--crema);
+      color: var(--peach);
       padding: 18px 24px;
-      font-family: "Segoe UI", system-ui, sans-serif;
+      font-family: var(--font-body);
       font-size: 0.84rem;
       display: flex;
       flex-wrap: wrap;
@@ -289,9 +316,9 @@
   <main class="wrap">
     <section class="hero">
       <p class="eyebrow">Executive Whitepaper · 2026–2030</p>
-      <h1>Simple AI Add-Ons Lose Pricing Power While Physical, Memory, and Safety Loops Compound</h1>
+      <h1>Simple AI Add-Ons Lose Pricing Power While Physical, Memory, and Safety Loops <em>Compound</em></h1>
       <p class="lede">Public model weights get cheaper every year, so lasting companies across six industries anchor their margins in chip-matched memory, hard safety fences, and private failure records.</p>
-      <div style="display:flex;flex-wrap:wrap;gap:10px;font-family:'Segoe UI',system-ui,sans-serif;">
+      <div style="display:flex;flex-wrap:wrap;gap:10px;font-family:var(--font-body);">
         <a href="startup-landscape-deck.html" style="background:var(--espresso);color:var(--cream);padding:8px 14px;border-radius:6px;text-decoration:none;font-weight:700;font-size:0.86rem;">Open Executive Deck &rarr;</a>
         <a href="opportunities-radar.html" style="background:var(--sand);color:var(--espresso);padding:8px 14px;border-radius:6px;text-decoration:none;font-weight:700;font-size:0.86rem;border:1px solid var(--line-strong);">Open 2027–2031 Opportunity Radar</a>
       </div>
@@ -317,9 +344,9 @@
     <section id="sec-guide">
       <div class="sec-head">
         <span class="sec-icon" aria-hidden="true">
-          <svg width="20" height="20" viewBox="0 0 24 24" fill="none"><circle cx="12" cy="12" r="9" stroke="#3a2e26" stroke-width="2"/><path d="M12 7v6l4 2" stroke="#9a4a22" stroke-width="2" stroke-linecap="round"/></svg>
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none"><circle cx="12" cy="12" r="9" stroke="#3a2e26" stroke-width="2"/><path d="M12 7v6l4 2" stroke="#9b4019" stroke-width="2" stroke-linecap="round"/></svg>
         </span>
-        <h2>1. Four Engineering Rules Decide Which Startups Survive Commodity AI</h2>
+        <h2>1. Four Engineering Rules Decide Which Startups <em>Survive</em> Commodity AI</h2>
       </div>
       <p>Because larger models cannot bypass missing sensor facts, slow memory wires, or hard safety bounds, every market in this paper is judged by four operational rules.</p>
       <div class="grid-2">
@@ -346,9 +373,9 @@
     <section id="sec-big-picture">
       <div class="sec-head">
         <span class="sec-icon" aria-hidden="true">
-          <svg width="20" height="20" viewBox="0 0 24 24" fill="none"><rect x="3" y="12" width="4" height="8" rx="1" fill="#8f7d69"/><rect x="10" y="7" width="4" height="13" rx="1" fill="#3a2e26"/><rect x="17" y="4" width="4" height="16" rx="1" fill="#9a4a22"/></svg>
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none"><rect x="3" y="12" width="4" height="8" rx="1" fill="#8f7d69"/><rect x="10" y="7" width="4" height="13" rx="1" fill="#3a2e26"/><rect x="17" y="4" width="4" height="16" rx="1" fill="#9b4019"/></svg>
         </span>
-        <h2>2. Across All Six Fields, Closed-Loop Proof Beats Unchecked Add-Ons by 2x to 6x</h2>
+        <h2>2. Across All Six Fields, Closed-Loop Proof Beats Unchecked Add-Ons by <em>2x to 6x</em></h2>
       </div>
       <p>Across power grids, edge sensors, automated labs, factory robots, chip memory, and enterprise software, durable margins form where hard rules and failure logs stay inside the loop.</p>
 
@@ -362,37 +389,37 @@
 
       <div class="chart-box">
         <svg viewBox="0 0 880 250" width="100%" height="auto" role="img" aria-label="Real-world gains of verified systems over unguarded baselines">
-          <rect x="0" y="0" width="880" height="250" rx="8" fill="#fbf7f0" stroke="#d8cbb8" stroke-width="1"/>
-          <text x="20" y="28" font-family="Georgia, serif" font-size="15" font-weight="700" fill="#2b2622">Real-World Gains: Unguarded Baseline vs. Verified System</text>
-          <text x="20" y="46" font-family="Inter, sans-serif" font-size="11.5" fill="#5a5047">Each bar pair compares a standard unguarded approach against a system with physical, memory, or rule checks.</text>
+          <rect x="0" y="0" width="880" height="250" rx="8" fill="#fbf8f2" stroke="#dccfba" stroke-width="1"/>
+          <text x="20" y="28" font-family="Georgia, serif" font-size="15" font-weight="700" fill="#211a16">Real-World Gains: Unguarded Baseline vs. Verified System</text>
+          <text x="20" y="46" font-family="Inter, sans-serif" font-size="11.5" fill="#54493f">Each bar pair compares a standard unguarded approach against a system with physical, memory, or rule checks.</text>
 
           <!-- Row 1: Robotics Contact Jams -->
-          <text x="20" y="78" font-family="Inter, sans-serif" font-size="11.5" font-weight="700" fill="#2b2622">1. Tight Robot Part Assembly</text>
+          <text x="20" y="78" font-family="Inter, sans-serif" font-size="11.5" font-weight="700" fill="#211a16">1. Tight Robot Part Assembly</text>
           <rect x="290" y="65" width="380" height="16" rx="3" fill="#8f7d69"/>
-          <text x="678" y="77" font-family="ui-monospace, monospace" font-size="11" fill="#5a5047">Frequent jams (stiff arm)</text>
-          <rect x="290" y="84" width="6" height="12" rx="2" fill="#9a4a22"/>
-          <text x="304" y="94" font-family="ui-monospace, monospace" font-size="11" font-weight="700" fill="#9a4a22">Zero-jam assembly (soft-touch limit)</text>
+          <text x="678" y="77" font-family="ui-monospace, monospace" font-size="11" fill="#54493f">Frequent jams (stiff arm)</text>
+          <rect x="290" y="84" width="6" height="12" rx="2" fill="#9b4019"/>
+          <text x="304" y="94" font-family="ui-monospace, monospace" font-size="11" font-weight="700" fill="#9b4019">Zero-jam assembly (soft-touch limit)</text>
 
           <!-- Row 2: Lab Hits -->
-          <text x="20" y="122" font-family="Inter, sans-serif" font-size="11.5" font-weight="700" fill="#2b2622">2. Automated Lab Discovery</text>
+          <text x="20" y="122" font-family="Inter, sans-serif" font-size="11.5" font-weight="700" fill="#211a16">2. Automated Lab Discovery</text>
           <rect x="290" y="110" width="140" height="14" rx="3" fill="#8f7d69"/>
-          <text x="438" y="121" font-family="ui-monospace, monospace" font-size="11" fill="#5a5047">1x baseline (open guessing)</text>
+          <text x="438" y="121" font-family="ui-monospace, monospace" font-size="11" fill="#54493f">1x baseline (open guessing)</text>
           <rect x="290" y="127" width="310" height="14" rx="3" fill="#3a2e26"/>
-          <text x="608" y="138" font-family="ui-monospace, monospace" font-size="11" font-weight="700" fill="#2b2622">2x+ lab hit rate (failure logs)</text>
+          <text x="608" y="138" font-family="ui-monospace, monospace" font-size="11" font-weight="700" fill="#211a16">2x+ lab hit rate (failure logs)</text>
 
           <!-- Row 3: AI Memory Branches -->
-          <text x="20" y="166" font-family="Inter, sans-serif" font-size="11.5" font-weight="700" fill="#2b2622">3. Parallel Tasks in Chip Memory</text>
+          <text x="20" y="166" font-family="Inter, sans-serif" font-size="11.5" font-weight="700" fill="#211a16">3. Parallel Tasks in Chip Memory</text>
           <rect x="290" y="154" width="76" height="14" rx="3" fill="#8f7d69"/>
-          <text x="374" y="165" font-family="ui-monospace, monospace" font-size="11" fill="#5a5047">1x baseline (unshared memory)</text>
+          <text x="374" y="165" font-family="ui-monospace, monospace" font-size="11" fill="#54493f">1x baseline (unshared memory)</text>
           <rect x="290" y="171" width="380" height="14" rx="3" fill="#3a2e26"/>
-          <text x="678" y="182" font-family="ui-monospace, monospace" font-size="11" font-weight="700" fill="#2b2622">5x parallel capacity (shared notes)</text>
+          <text x="678" y="182" font-family="ui-monospace, monospace" font-size="11" font-weight="700" fill="#211a16">5x parallel capacity (shared notes)</text>
 
           <!-- Row 4: Unauthorized Agent Actions -->
-          <text x="20" y="210" font-family="Inter, sans-serif" font-size="11.5" font-weight="700" fill="#2b2622">4. Enterprise Tool Safety</text>
+          <text x="20" y="210" font-family="Inter, sans-serif" font-size="11.5" font-weight="700" fill="#211a16">4. Enterprise Tool Safety</text>
           <rect x="290" y="198" width="184" height="14" rx="3" fill="#8f7d69"/>
-          <text x="482" y="209" font-family="ui-monospace, monospace" font-size="11" fill="#5a5047">Rule bypasses (written rules only)</text>
-          <rect x="290" y="215" width="6" height="12" rx="2" fill="#9a4a22"/>
-          <text x="304" y="225" font-family="ui-monospace, monospace" font-size="11" font-weight="700" fill="#9a4a22">Zero unauthorized runs (hard tool lock)</text>
+          <text x="482" y="209" font-family="ui-monospace, monospace" font-size="11" fill="#54493f">Rule bypasses (written rules only)</text>
+          <rect x="290" y="215" width="6" height="12" rx="2" fill="#9b4019"/>
+          <text x="304" y="225" font-family="ui-monospace, monospace" font-size="11" font-weight="700" fill="#9b4019">Zero unauthorized runs (hard tool lock)</text>
         </svg>
       </div>
     </section>
@@ -402,9 +429,9 @@
       <p class="eyebrow">Energy &amp; Infrastructure</p>
       <div class="sec-head compact">
         <span class="sec-icon" aria-hidden="true">
-          <svg width="20" height="20" viewBox="0 0 24 24" fill="none"><path d="M13 2L4 14h7l-1 8 9-12h-7l1-8z" fill="#e3b98f" stroke="#9a4a22" stroke-width="1.8" stroke-linejoin="round"/></svg>
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none"><path d="M13 2L4 14h7l-1 8 9-12h-7l1-8z" fill="#e3b98f" stroke="#9b4019" stroke-width="1.8" stroke-linejoin="round"/></svg>
         </span>
-        <h2>3. Multi-Year Grid Waits Stall Data Centers Until Live Battery Controls Guard Wire Limits</h2>
+        <h2>3. Multi-Year Grid Waits Stall Data Centers Until <em>Live Battery Controls</em> Guard Wire Limits</h2>
       </div>
       <p class="lede">Shortage-weighted forecasts and direct-current cooling cut build costs 15–20% while keeping peak heatwave outage risk below 1 in 1,000.</p>
 
@@ -423,19 +450,19 @@
 
       <div class="chart-box">
         <svg viewBox="0 0 880 120" width="100%" height="auto" role="img" aria-label="Power grid warning and cooling savings chart">
-          <rect x="0" y="0" width="880" height="120" rx="8" fill="#fbf7f0" stroke="#d8cbb8" stroke-width="1"/>
-          <text x="18" y="24" font-family="Georgia, serif" font-size="13.5" font-weight="700" fill="#2b2622">Power Grid &amp; Cooling Impact</text>
+          <rect x="0" y="0" width="880" height="120" rx="8" fill="#fbf8f2" stroke="#dccfba" stroke-width="1"/>
+          <text x="18" y="24" font-family="Georgia, serif" font-size="13.5" font-weight="700" fill="#211a16">Power Grid &amp; Cooling Impact</text>
           <rect x="18" y="40" width="260" height="62" rx="6" fill="#ece4d5" stroke="#8f7d69" stroke-width="1"/>
-          <text x="32" y="64" font-family="ui-monospace, monospace" font-size="18" font-weight="700" fill="#9a4a22">15% – 20%</text>
-          <text x="32" y="84" font-family="Inter, sans-serif" font-size="11.5" fill="#2b2622">Lower cooling build cost</text>
+          <text x="32" y="64" font-family="ui-monospace, monospace" font-size="18" font-weight="700" fill="#9b4019">15% – 20%</text>
+          <text x="32" y="84" font-family="Inter, sans-serif" font-size="11.5" fill="#211a16">Lower cooling build cost</text>
 
           <rect x="298" y="40" width="270" height="62" rx="6" fill="#ece4d5" stroke="#8f7d69" stroke-width="1"/>
           <text x="312" y="64" font-family="ui-monospace, monospace" font-size="18" font-weight="700" fill="#3a2e26">&lt; 1 in 1,000</text>
-          <text x="312" y="84" font-family="Inter, sans-serif" font-size="11.5" fill="#2b2622">Outage risk under peak heatwaves</text>
+          <text x="312" y="84" font-family="Inter, sans-serif" font-size="11.5" fill="#211a16">Outage risk under peak heatwaves</text>
 
-          <rect x="588" y="40" width="274" height="62" rx="6" fill="#f3e6d8" stroke="#9a4a22" stroke-width="1"/>
-          <text x="602" y="64" font-family="ui-monospace, monospace" font-size="16" font-weight="700" fill="#9a4a22">Shock Tuning</text>
-          <text x="602" y="84" font-family="Inter, sans-serif" font-size="11.5" fill="#2b2622">False alarms during sudden grid jumps</text>
+          <rect x="588" y="40" width="274" height="62" rx="6" fill="#f3e6d8" stroke="#9b4019" stroke-width="1"/>
+          <text x="602" y="64" font-family="ui-monospace, monospace" font-size="16" font-weight="700" fill="#9b4019">Shock Tuning</text>
+          <text x="602" y="84" font-family="Inter, sans-serif" font-size="11.5" fill="#211a16">False alarms during sudden grid jumps</text>
         </svg>
       </div>
 
@@ -455,9 +482,9 @@
       <p class="eyebrow">Industrial Sensing &amp; Edge Silicon</p>
       <div class="sec-head compact">
         <span class="sec-icon" aria-hidden="true">
-          <svg width="20" height="20" viewBox="0 0 24 24" fill="none"><rect x="6" y="6" width="12" height="12" rx="2" fill="#3a2e26"/><rect x="9" y="9" width="6" height="6" rx="1" fill="#e3b98f"/><path d="M9 3v3M15 3v3M9 18v3M15 18v3M3 9h3M3 15h3M18 9h3M18 15h3" stroke="#9a4a22" stroke-width="1.8"/></svg>
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none"><rect x="6" y="6" width="12" height="12" rx="2" fill="#3a2e26"/><rect x="9" y="9" width="6" height="6" rx="1" fill="#e3b98f"/><path d="M9 3v3M15 3v3M9 18v3M15 18v3M3 9h3M3 15h3M18 9h3M18 15h3" stroke="#9b4019" stroke-width="1.8"/></svg>
         </span>
-        <h2>4. Tiny 256-Kilobyte Factory Chips Crash on Full Video Until Patch Slicing Fits Live Memory</h2>
+        <h2>4. Tiny 256-Kilobyte Factory Chips Crash on Full Video Until <em>Patch Slicing</em> Fits Live Memory</h2>
       </div>
       <p class="lede">Pre-planned memory slices and symmetry-checked rule filters recover true machine physics despite 12%+ outdoor sensor noise.</p>
 
@@ -476,14 +503,14 @@
 
       <div class="chart-box">
         <svg viewBox="0 0 880 118" width="100%" height="auto" role="img" aria-label="On-chip memory fit and noisy sensor filtering">
-          <rect x="0" y="0" width="880" height="118" rx="8" fill="#fbf7f0" stroke="#d8cbb8" stroke-width="1"/>
-          <text x="18" y="24" font-family="Georgia, serif" font-size="13.5" font-weight="700" fill="#2b2622">Running Vision &amp; Physics Checks Inside 256-Kilobyte Chip Memory</text>
-          <text x="18" y="58" font-family="Inter, sans-serif" font-size="12" font-weight="700" fill="#5a5047">Standard Full-Image Runner</text>
+          <rect x="0" y="0" width="880" height="118" rx="8" fill="#fbf8f2" stroke="#dccfba" stroke-width="1"/>
+          <text x="18" y="24" font-family="Georgia, serif" font-size="13.5" font-weight="700" fill="#211a16">Running Vision &amp; Physics Checks Inside 256-Kilobyte Chip Memory</text>
+          <text x="18" y="58" font-family="Inter, sans-serif" font-size="12" font-weight="700" fill="#54493f">Standard Full-Image Runner</text>
           <rect x="230" y="44" width="320" height="18" rx="3" fill="#8f7d69"/>
-          <text x="560" y="58" font-family="ui-monospace, monospace" font-size="12" fill="#5a5047">Overflows 256 KB Chip Memory</text>
-          <text x="18" y="88" font-family="Inter, sans-serif" font-size="12" font-weight="700" fill="#2b2622">Patch-Sliced + Rule-Filtered</text>
-          <rect x="230" y="74" width="190" height="18" rx="3" fill="#9a4a22"/>
-          <text x="430" y="88" font-family="ui-monospace, monospace" font-size="12" font-weight="700" fill="#9a4a22">Fits &lt;256 KB · Tolerates 12%+ noise</text>
+          <text x="560" y="58" font-family="ui-monospace, monospace" font-size="12" fill="#54493f">Overflows 256 KB Chip Memory</text>
+          <text x="18" y="88" font-family="Inter, sans-serif" font-size="12" font-weight="700" fill="#211a16">Patch-Sliced + Rule-Filtered</text>
+          <rect x="230" y="74" width="190" height="18" rx="3" fill="#9b4019"/>
+          <text x="430" y="88" font-family="ui-monospace, monospace" font-size="12" font-weight="700" fill="#9b4019">Fits &lt;256 KB · Tolerates 12%+ noise</text>
         </svg>
       </div>
 
@@ -503,9 +530,9 @@
       <p class="eyebrow">Materials, Climate &amp; Bio Labs</p>
       <div class="sec-head compact">
         <span class="sec-icon" aria-hidden="true">
-          <svg width="20" height="20" viewBox="0 0 24 24" fill="none"><path d="M9 3h6v4l4 10a2 2 0 01-1.9 2.7H6.9A2 2 0 015 17L9 7V3z" fill="#e3b98f" stroke="#3a2e26" stroke-width="1.8"/><path d="M7 15h10" stroke="#9a4a22" stroke-width="2"/></svg>
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none"><path d="M9 3h6v4l4 10a2 2 0 01-1.9 2.7H6.9A2 2 0 015 17L9 7V3z" fill="#e3b98f" stroke="#3a2e26" stroke-width="1.8"/><path d="M7 15h10" stroke="#9b4019" stroke-width="2"/></svg>
         </span>
-        <h2>5. Computers Propose Crystals 10,000x Faster Than Ovens Bake Until Failure Logs Double Lab Hits</h2>
+        <h2>5. Computers Propose Crystals 10,000x Faster Than Ovens Bake Until <em>Failure Logs</em> Double Lab Hits</h2>
       </div>
       <p class="lede">Public science journals omit failed batches, so automated labs that record both passes and failures more than double usable material discoveries.</p>
 
@@ -524,14 +551,14 @@
 
       <div class="chart-box">
         <svg viewBox="0 0 880 118" width="100%" height="auto" role="img" aria-label="Lab discovery rate with pass and fail logs">
-          <rect x="0" y="0" width="880" height="118" rx="8" fill="#fbf7f0" stroke="#d8cbb8" stroke-width="1"/>
-          <text x="18" y="24" font-family="Georgia, serif" font-size="13.5" font-weight="700" fill="#2b2622">Usable Materials Discovered per Lab Campaign</text>
-          <text x="18" y="58" font-family="Inter, sans-serif" font-size="12" font-weight="700" fill="#5a5047">Public Data Only</text>
+          <rect x="0" y="0" width="880" height="118" rx="8" fill="#fbf8f2" stroke="#dccfba" stroke-width="1"/>
+          <text x="18" y="24" font-family="Georgia, serif" font-size="13.5" font-weight="700" fill="#211a16">Usable Materials Discovered per Lab Campaign</text>
+          <text x="18" y="58" font-family="Inter, sans-serif" font-size="12" font-weight="700" fill="#54493f">Public Data Only</text>
           <rect x="200" y="44" width="160" height="18" rx="3" fill="#8f7d69"/>
-          <text x="370" y="58" font-family="ui-monospace, monospace" font-size="12" fill="#5a5047">1x baseline (unscreened guessing)</text>
-          <text x="18" y="88" font-family="Inter, sans-serif" font-size="12" font-weight="700" fill="#2b2622">Pass + Fail Lab Loop</text>
-          <rect x="200" y="74" width="350" height="18" rx="3" fill="#9a4a22"/>
-          <text x="560" y="88" font-family="ui-monospace, monospace" font-size="12" font-weight="700" fill="#9a4a22">2x+ lab hit rate</text>
+          <text x="370" y="58" font-family="ui-monospace, monospace" font-size="12" fill="#54493f">1x baseline (unscreened guessing)</text>
+          <text x="18" y="88" font-family="Inter, sans-serif" font-size="12" font-weight="700" fill="#211a16">Pass + Fail Lab Loop</text>
+          <rect x="200" y="74" width="350" height="18" rx="3" fill="#9b4019"/>
+          <text x="560" y="88" font-family="ui-monospace, monospace" font-size="12" font-weight="700" fill="#9b4019">2x+ lab hit rate</text>
         </svg>
       </div>
 
@@ -551,9 +578,9 @@
       <p class="eyebrow">Industrial Robotics &amp; 3D World Models</p>
       <div class="sec-head compact">
         <span class="sec-icon" aria-hidden="true">
-          <svg width="20" height="20" viewBox="0 0 24 24" fill="none"><path d="M5 19h14M8 19v-5l4-5 5 3" stroke="#3a2e26" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/><circle cx="17" cy="12" r="2.5" fill="#9a4a22"/></svg>
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none"><path d="M5 19h14M8 19v-5l4-5 5 3" stroke="#3a2e26" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/><circle cx="17" cy="12" r="2.5" fill="#9b4019"/></svg>
         </span>
-        <h2>6. Stiff Factory Robots Jam on Tight Fits Until Soft-Touch Limits and 3D Anchors Hold</h2>
+        <h2>6. Stiff Factory Robots Jam on Tight Fits Until <em>Soft-Touch Limits</em> and 3D Anchors Hold</h2>
       </div>
       <p class="lede">Four-step motion planners and sub-200-millisecond force controls eliminate tight-fit jams while 3D point anchors stop spatial drift.</p>
 
@@ -572,20 +599,20 @@
 
       <div class="chart-box">
         <svg viewBox="0 0 880 124" width="100%" height="auto" role="img" aria-label="Factory robot reliability comparison">
-          <rect x="0" y="0" width="880" height="124" rx="8" fill="#fbf7f0" stroke="#d8cbb8" stroke-width="1"/>
-          <text x="18" y="24" font-family="Georgia, serif" font-size="13.5" font-weight="700" fill="#2b2622">Factory Robot Reliability: Stiff vs. Soft-Touch + 3D Control</text>
+          <rect x="0" y="0" width="880" height="124" rx="8" fill="#fbf8f2" stroke="#dccfba" stroke-width="1"/>
+          <text x="18" y="24" font-family="Georgia, serif" font-size="13.5" font-weight="700" fill="#211a16">Factory Robot Reliability: Stiff vs. Soft-Touch + 3D Control</text>
 
-          <text x="18" y="56" font-family="Inter, sans-serif" font-size="11.5" font-weight="700" fill="#2b2622">Tight Part Assembly</text>
+          <text x="18" y="56" font-family="Inter, sans-serif" font-size="11.5" font-weight="700" fill="#211a16">Tight Part Assembly</text>
           <rect x="240" y="44" width="260" height="14" rx="3" fill="#8f7d69"/>
-          <text x="508" y="55" font-family="ui-monospace, monospace" font-size="11" fill="#5a5047">Frequent jams (stiff arm)</text>
-          <rect x="240" y="61" width="6" height="12" rx="2" fill="#9a4a22"/>
-          <text x="254" y="71" font-family="ui-monospace, monospace" font-size="11" font-weight="700" fill="#9a4a22">Zero-jam assembly (soft-touch arm)</text>
+          <text x="508" y="55" font-family="ui-monospace, monospace" font-size="11" fill="#54493f">Frequent jams (stiff arm)</text>
+          <rect x="240" y="61" width="6" height="12" rx="2" fill="#9b4019"/>
+          <text x="254" y="71" font-family="ui-monospace, monospace" font-size="11" font-weight="700" fill="#9b4019">Zero-jam assembly (soft-touch arm)</text>
 
-          <text x="18" y="98" font-family="Inter, sans-serif" font-size="11.5" font-weight="700" fill="#2b2622">Spatial Tracking</text>
+          <text x="18" y="98" font-family="Inter, sans-serif" font-size="11.5" font-weight="700" fill="#211a16">Spatial Tracking</text>
           <rect x="240" y="86" width="192" height="14" rx="3" fill="#8f7d69"/>
-          <text x="440" y="97" font-family="ui-monospace, monospace" font-size="11" fill="#5a5047">Drifts off target (flat 2D video)</text>
+          <text x="440" y="97" font-family="ui-monospace, monospace" font-size="11" fill="#54493f">Drifts off target (flat 2D video)</text>
           <rect x="240" y="103" width="52" height="14" rx="3" fill="#3a2e26"/>
-          <text x="300" y="114" font-family="ui-monospace, monospace" font-size="11" font-weight="700" fill="#2b2622">Steady 3D point anchors (&lt;200 ms loop)</text>
+          <text x="300" y="114" font-family="ui-monospace, monospace" font-size="11" font-weight="700" fill="#211a16">Steady 3D point anchors (&lt;200 ms loop)</text>
         </svg>
       </div>
 
@@ -605,9 +632,9 @@
       <p class="eyebrow">AI Infrastructure &amp; Chip Memory</p>
       <div class="sec-head compact">
         <span class="sec-icon" aria-hidden="true">
-          <svg width="20" height="20" viewBox="0 0 24 24" fill="none"><rect x="3" y="4" width="18" height="5" rx="1.5" fill="#3a2e26"/><rect x="3" y="10.5" width="18" height="5" rx="1.5" fill="#e3b98f" stroke="#3a2e26" stroke-width="1.2"/><rect x="3" y="17" width="18" height="4" rx="1.5" fill="#9a4a22"/></svg>
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none"><rect x="3" y="4" width="18" height="5" rx="1.5" fill="#3a2e26"/><rect x="3" y="10.5" width="18" height="5" rx="1.5" fill="#e3b98f" stroke="#3a2e26" stroke-width="1.2"/><rect x="3" y="17" width="18" height="4" rx="1.5" fill="#9b4019"/></svg>
         </span>
-        <h2>7. Expensive AI Chips Sit Idle on Narrow Memory Wires Until Shared Note Trees Cut Costs 3x–6x</h2>
+        <h2>7. Expensive AI Chips Sit Idle on Narrow Memory Wires Until <em>Shared Note Trees</em> Cut Costs 3x–6x</h2>
       </div>
       <p class="lede">Keeping math on fast chip memory, shrinking numbers to 4 bits, and splitting reading from writing fits 5x more parallel tasks per chip.</p>
 
@@ -626,28 +653,28 @@
 
       <div class="chart-box">
         <svg viewBox="0 0 880 124" width="100%" height="auto" role="img" aria-label="Memory capacity and cost savings">
-          <rect x="0" y="0" width="880" height="124" rx="8" fill="#fbf7f0" stroke="#d8cbb8" stroke-width="1"/>
-          <text x="18" y="24" font-family="Georgia, serif" font-size="13.5" font-weight="700" fill="#2b2622">Chip Capacity &amp; Cost Savings With Memory-First Design</text>
+          <rect x="0" y="0" width="880" height="124" rx="8" fill="#fbf8f2" stroke="#dccfba" stroke-width="1"/>
+          <text x="18" y="24" font-family="Georgia, serif" font-size="13.5" font-weight="700" fill="#211a16">Chip Capacity &amp; Cost Savings With Memory-First Design</text>
 
-          <text x="18" y="56" font-family="Inter, sans-serif" font-size="11.5" font-weight="700" fill="#2b2622">Parallel Tasks in Memory</text>
+          <text x="18" y="56" font-family="Inter, sans-serif" font-size="11.5" font-weight="700" fill="#211a16">Parallel Tasks in Memory</text>
           <rect x="240" y="44" width="76" height="14" rx="3" fill="#8f7d69"/>
-          <text x="324" y="55" font-family="ui-monospace, monospace" font-size="11" fill="#5a5047">1x baseline (unshared memory)</text>
+          <text x="324" y="55" font-family="ui-monospace, monospace" font-size="11" fill="#54493f">1x baseline (unshared memory)</text>
           <rect x="240" y="61" width="380" height="14" rx="3" fill="#3a2e26"/>
-          <text x="628" y="72" font-family="ui-monospace, monospace" font-size="11" font-weight="700" fill="#2b2622">5x parallel tasks (shared note trees)</text>
+          <text x="628" y="72" font-family="ui-monospace, monospace" font-size="11" font-weight="700" fill="#211a16">5x parallel tasks (shared note trees)</text>
 
-          <text x="18" y="98" font-family="Inter, sans-serif" font-size="11.5" font-weight="700" fill="#2b2622">Cost per Completed Task</text>
+          <text x="18" y="98" font-family="Inter, sans-serif" font-size="11.5" font-weight="700" fill="#211a16">Cost per Completed Task</text>
           <rect x="240" y="86" width="380" height="14" rx="3" fill="#8f7d69"/>
-          <text x="628" y="97" font-family="ui-monospace, monospace" font-size="11" fill="#5a5047">1x baseline (re-reading)</text>
-          <rect x="240" y="103" width="84" height="14" rx="3" fill="#9a4a22"/>
-          <text x="332" y="114" font-family="ui-monospace, monospace" font-size="11" font-weight="700" fill="#9a4a22">3x–6x lower memory cost</text>
+          <text x="628" y="97" font-family="ui-monospace, monospace" font-size="11" fill="#54493f">1x baseline (re-reading)</text>
+          <rect x="240" y="103" width="84" height="14" rx="3" fill="#9b4019"/>
+          <text x="332" y="114" font-family="ui-monospace, monospace" font-size="11" font-weight="700" fill="#9b4019">3x–6x lower memory cost</text>
         </svg>
       </div>
 
       <div class="grid-2">
         <div class="card"><p class="card-kicker">Bottleneck: Narrow Memory Wires Starve Chips &amp; Spike Bills</p><p>Modern AI chips spend most of their time waiting for data to cross narrow memory wires rather than doing math, driving up cloud bills and multi-turn agent costs.</p></div>
         <div class="card"><p class="card-kicker">Working Fix: On-Chip Tiling, 4-Bit Storage &amp; Shared Note Trees</p><p>Keeping work in fast on-chip memory, shrinking numbers to 4 and 8 bits, <strong>sharing saved conversation notes</strong> (fitting <strong>5x more tasks</strong> in fixed memory), and splitting reading from writing so long prompts never stall live replies.</p></div>
-        <div class="card"><p class="card-kicker">Hard to Copy: Fused Memory Kernels &amp; Split Read-Write Fabrics</p><p>Fused memory routines that cut slow wire trips, separated training memory fabrics, shared prefix storage that slashes multi-turn re-reading costs, and fast traffic routers.</p></div>
-        <div class="card accent"><p class="card-kicker">Open Gap: Million-Word Histories Outgrow Chips &amp; Hurt Rare Code</p><p>Cuts cost per completed task <strong>3x–6x</strong> on existing chip clusters. <strong>Open Gaps:</strong> (1) Million-word histories outgrow one chip unless lookup and live reading stay separate without losing fine details; (2) guessing ahead stalls at high user concurrency; (3) rough number shrinking can silently hurt rare coding edge cases.</p></div>
+        <div class="card"><p class="card-kicker">Hard to Copy: Fused Memory Routines &amp; Split Read-Write Paths</p><p>Fused memory routines that cut slow wire trips, separated training memory paths, shared prefix storage that slashes multi-turn re-reading costs, and fast traffic routers.</p></div>
+        <div class="card accent"><p class="card-kicker">Open Gap: Million-Word Histories Outgrow Chips &amp; Hurt Rare Code</p><p>Cuts cost per completed task <strong>3x–6x</strong> on existing chip clusters. <strong>Open Gaps:</strong> (1) Million-word histories outgrow one chip unless lookup and live reading stay separate without losing fine details; (2) guessing ahead stalls at high parallel user counts; (3) rough number shrinking can silently hurt rare coding edge cases.</p></div>
       </div>
       <h3>Memory-First Serving Systems Capture Budgets From Simple Token Resellers</h3>
       <p>Simple token resellers face brutal price cuts. Memory-first software companies capture infrastructure budgets by turning idle memory wires into real throughput.</p>
@@ -659,11 +686,11 @@
       <p class="eyebrow">Enterprise Software &amp; Verifiable Agents</p>
       <div class="sec-head compact">
         <span class="sec-icon" aria-hidden="true">
-          <svg width="20" height="20" viewBox="0 0 24 24" fill="none"><path d="M12 3l7 3v6c0 4.5-3 7.5-7 9-4-1.5-7-4.5-7-9V6l7-3z" fill="#e3b98f" stroke="#3a2e26" stroke-width="1.8"/><path d="M9 12l2 2 4-4" stroke="#9a4a22" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none"><path d="M12 3l7 3v6c0 4.5-3 7.5-7 9-4-1.5-7-4.5-7-9V6l7-3z" fill="#e3b98f" stroke="#3a2e26" stroke-width="1.8"/><path d="M9 12l2 2 4-4" stroke="#9b4019" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg>
         </span>
-        <h2>8. Prompt-Only Software Helpers Break Rules Until Hard Tool Locks Cut Review Time in Half</h2>
+        <h2>8. Prompt-Only Software Helpers Break Rules Until <em>Hard Tool Locks</em> Cut Review Time in Half</h2>
       </div>
-      <p class="lede">Automated rule checkers, locked replay cages, and multi-server state logs stop unauthorized runs and duplicate payments.</p>
+      <p class="lede">Automated rule checkers, locked test cages, and multi-server state logs stop unauthorized runs and duplicate payments.</p>
 
       <div class="visual-plate-stack">
         <figure class="figure-25d">
@@ -680,20 +707,20 @@
 
       <div class="chart-box">
         <svg viewBox="0 0 880 124" width="100%" height="auto" role="img" aria-label="Agent safety and human review time savings">
-          <rect x="0" y="0" width="880" height="124" rx="8" fill="#fbf7f0" stroke="#d8cbb8" stroke-width="1"/>
-          <text x="18" y="24" font-family="Georgia, serif" font-size="13.5" font-weight="700" fill="#2b2622">Software Helper Safety &amp; Review Time</text>
+          <rect x="0" y="0" width="880" height="124" rx="8" fill="#fbf8f2" stroke="#dccfba" stroke-width="1"/>
+          <text x="18" y="24" font-family="Georgia, serif" font-size="13.5" font-weight="700" fill="#211a16">Software Helper Safety &amp; Review Time</text>
 
-          <text x="18" y="56" font-family="Inter, sans-serif" font-size="11.5" font-weight="700" fill="#2b2622">Unauthorized Tool Actions</text>
+          <text x="18" y="56" font-family="Inter, sans-serif" font-size="11.5" font-weight="700" fill="#211a16">Unauthorized Tool Actions</text>
           <rect x="240" y="44" width="184" height="14" rx="3" fill="#8f7d69"/>
-          <text x="432" y="55" font-family="ui-monospace, monospace" font-size="11" fill="#5a5047">Rule bypasses (written rules only)</text>
-          <rect x="240" y="61" width="6" height="12" rx="2" fill="#9a4a22"/>
-          <text x="254" y="71" font-family="ui-monospace, monospace" font-size="11" font-weight="700" fill="#9a4a22">Zero unauthorized runs (hard tool lock)</text>
+          <text x="432" y="55" font-family="ui-monospace, monospace" font-size="11" fill="#54493f">Rule bypasses (written rules only)</text>
+          <rect x="240" y="61" width="6" height="12" rx="2" fill="#9b4019"/>
+          <text x="254" y="71" font-family="ui-monospace, monospace" font-size="11" font-weight="700" fill="#9b4019">Zero unauthorized runs (hard tool lock)</text>
 
-          <text x="18" y="98" font-family="Inter, sans-serif" font-size="11.5" font-weight="700" fill="#2b2622">Human Review Time / Change</text>
+          <text x="18" y="98" font-family="Inter, sans-serif" font-size="11.5" font-weight="700" fill="#211a16">Human Review Time / Change</text>
           <rect x="240" y="86" width="304" height="14" rx="3" fill="#8f7d69"/>
-          <text x="552" y="97" font-family="ui-monospace, monospace" font-size="11" fill="#5a5047">1x baseline (unverified change)</text>
+          <text x="552" y="97" font-family="ui-monospace, monospace" font-size="11" fill="#54493f">1x baseline (unverified change)</text>
           <rect x="240" y="103" width="130" height="14" rx="3" fill="#3a2e26"/>
-          <text x="378" y="114" font-family="ui-monospace, monospace" font-size="11" font-weight="700" fill="#2b2622">50%+ faster review (auto-checked)</text>
+          <text x="378" y="114" font-family="ui-monospace, monospace" font-size="11" font-weight="700" fill="#211a16">50%+ faster review (auto-checked)</text>
         </svg>
       </div>
 
@@ -701,7 +728,7 @@
         <div class="card"><p class="card-kicker">Bottleneck: Written Rules Fail Under Network Drops &amp; Bad Inputs</p><p>Helpers guided only by written prompts ignore boundaries, repeat payments or writes when networks drop, and bury engineers in unchecked code changes.</p></div>
         <div class="card"><p class="card-kicker">Working Fix: Hard Tool Locks, Rule Checkers &amp; Multi-Server Logs</p><p><strong>Automatic rule checkers</strong> that cut human review time by <strong>more than half</strong>, <strong>hard tool locks</strong> that block unauthorized runs, <strong>multi-server state records</strong> that stop duplicate writes, and direct training loops.</p></div>
         <div class="card"><p class="card-kicker">Hard to Copy: Permission Scanners &amp; Exact-Replay Training Cages</p><p>Permission-map code scanners paired with locked replay cages, shared-history release gates that cut false rollbacks, and exact-replay training.</p></div>
-        <div class="card accent"><p class="card-kicker">Open Gap: Over-Strict Monitors Block Safe Tasks &amp; Slow Sandboxes Idle Chips</p><p>Makes software helpers safe enough for banks, clinics, and large teams. <strong>Open Gaps:</strong> (1) Internal safety monitors still block some harmless requests by mistake; (2) unranked instruction files confuse helpers when they disagree with newer team decisions; (3) waiting on slow test sandboxes leaves chips underused.</p></div>
+        <div class="card accent"><p class="card-kicker">Open Gap: Over-Strict Monitors Block Safe Tasks &amp; Slow Cages Idle Chips</p><p>Makes software helpers safe enough for banks, clinics, and large teams. <strong>Open Gaps:</strong> (1) Internal safety monitors still block some harmless requests by mistake; (2) unranked instruction files confuse helpers when they disagree with newer team decisions; (3) waiting on slow test cages leaves chips underused.</p></div>
       </div>
       <h3>Audits and Insurance Force Enterprise Buyers to Demand Hard Permission Cages</h3>
       <p>Unchecked coding helpers become cheap add-ons. Large buyers will require hard permission cages, automatic rule checkers, and tamper-proof digital receipts.</p>
@@ -712,9 +739,9 @@
     <section id="sec-ip">
       <div class="sec-head">
         <span class="sec-icon" aria-hidden="true">
-          <svg width="20" height="20" viewBox="0 0 24 24" fill="none"><rect x="5" y="11" width="14" height="9" rx="2" fill="#3a2e26"/><path d="M8 11V8a4 4 0 018 0v3" stroke="#9a4a22" stroke-width="2"/><circle cx="12" cy="15.5" r="1.5" fill="#e3b98f"/></svg>
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none"><rect x="5" y="11" width="14" height="9" rx="2" fill="#3a2e26"/><path d="M8 11V8a4 4 0 018 0v3" stroke="#9b4019" stroke-width="2"/><circle cx="12" cy="15.5" r="1.5" fill="#e3b98f"/></svg>
         </span>
-        <h2>9. Why Simple Add-Ons Lose Pricing Power While Hardware Fit, Fences, and Failure Logs Compound</h2>
+        <h2>9. Why Simple Add-Ons Lose Pricing Power While Hardware Fit, Fences, and Failure Logs <em>Compound</em></h2>
       </div>
       <p class="lede">Competitors copy prompt text in days, whereas chip schedules, physical safety fences, private failure logs, and signed audit trails compound with every cycle.</p>
       <table>
@@ -722,7 +749,7 @@
           <tr><th>Protected Advantage</th><th>How It Works</th><th>Fields Protected</th><th>Why Copycats Cannot Steal It</th></tr>
         </thead>
         <tbody>
-          <tr><td><strong>1. Chip-Matched Memory &amp; Code</strong></td><td>Patch-sliced memory plans, on-chip tiling, shared note trees</td><td>Sensors &amp; Chips, Fast Memory Paths</td><td>Requires deep chip and compiler co-design</td></tr>
+                              <tr><td><strong>1. Chip-Matched Memory &amp; Code</strong></td><td>Patch-sliced memory plans, on-chip tiling, shared note trees</td><td>Sensors &amp; Chips, Fast Memory Paths</td><td>Requires deep chip and compiler co-design</td></tr>
           <tr><td><strong>2. Hard Safety &amp; Force Guards</strong></td><td>Soft-touch limits, math safety fences, twice-per-second checks, tool locks</td><td>Power Grids, Robots, Checked Software</td><td>Enforced outside the AI weights in strict controllers</td></tr>
           <tr><td><strong>3. Pass + Fail Real-World Logs</strong></td><td>Oven failure logs, part-jam traces, hidden edge-case tests</td><td>Nature &amp; Materials, Robots, Software</td><td>Public web data never records failed lab runs or private bugs</td></tr>
           <tr><td><strong>4. Tamper-Proof State &amp; Receipts</strong></td><td>Multi-server state records, permission maps, signed audit trails</td><td>Checked Software, Regulated Teams</td><td>Gives legal and safety proof that buyers require</td></tr>
@@ -734,9 +761,9 @@
     <section id="sec-horizon">
       <div class="sec-head">
         <span class="sec-icon" aria-hidden="true">
-          <svg width="20" height="20" viewBox="0 0 24 24" fill="none"><circle cx="12" cy="12" r="9" stroke="#3a2e26" stroke-width="1.8"/><polygon points="12,6 15,12 12,18 9,12" fill="#9a4a22"/></svg>
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none"><circle cx="12" cy="12" r="9" stroke="#3a2e26" stroke-width="1.8"/><polygon points="12,6 15,12 12,18 9,12" fill="#9b4019"/></svg>
         </span>
-        <h2>10. By 2030, Base Models Converge While Physical Test Records and Safety Locks Double Value</h2>
+        <h2>10. By 2030, Base Models Converge While Physical Test Records and Safety Locks <em>Double Value</em></h2>
       </div>
       <p class="lede">Teams selling unguarded chat or video layers face falling margins, while closed-loop systems gain pricing power and pass strict audits.</p>
       <div class="grid-2">
@@ -746,7 +773,7 @@
         </div>
         <div class="card accent">
           <p class="card-kicker">Compounds in Value: Verified Loops, Chip Memory, and Safety Locks</p>
-          <p>Automatic test factories, pass-plus-fail physical datasets, memory-first chip fabrics, soft-touch 3D robot controllers, and tamper-proof software control planes.</p>
+          <p>Automatic test factories, pass-plus-fail physical datasets, memory-first chip structures, soft-touch 3D robot controllers, and tamper-proof software control planes.</p>
         </div>
       </div>
       <div class="card" style="margin-top:14px;">

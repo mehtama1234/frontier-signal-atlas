@@ -5,6 +5,14 @@
 - **Covered Themes:** `strategic_agents_and_market_mechanisms`, `collective_dynamics_and_phase_transitions`, `end_to_end_ai_agents_systems_safety_and_trust`
 - **Provenance:** Synthesized strictly from verified local files under `analysis/trends/`, `analysis/bets/`, and `data/bet-results.json`.
 
+## Why This Problem Exists (First-Principles Opening)
+
+**Why can a group of well-tested automated agents suddenly crash a market, jam a network, or quietly fix prices even when every single agent looks safe on its own?**
+
+- **Why the problem exists:** Each agent makes choices based on prices, wait times, or signals created by all the other agents—often with a delay. When thousands of agents share the same base model or chase the same short-term score, their reactions line up and amplify small local shocks.
+- **Why naive fixes fail:** Testing one agent alone in a quiet test room treats other agents as fixed background, so it misses group tipping points, delayed overcorrections, and loopholes in auction or ranking rules.
+- **What fundamental limit governs it:** **Score-versus-goal drift** (`incentive_or_proxy_gap`) paired with **late feedback** (`feedback_or_delay`). Group stability requires clear market rules, held deposits, speed limits, and multi-agent stress tests that expose runaway cascades before live traffic is at risk.
+
 ## 1. Covered Frontier Trends (3-Lens Triangulation)
 
 ### Theme: Strategic Agents, Markets & Incentive Design
@@ -58,7 +66,7 @@
 - **Academia:** Topology, game theory, and differential equations use fixed-point obstructions like Brouwer's theorem to prove that steady states or Nash equilibria must exist on closed convex domains without relying on any specific distance metric or update formula.
 - **Industrial Lab:** Multi-agent reinforcement learning and implicit-layer deep learning teams analyze whether continuous self-maps on bounded strategy or latent sets guarantee a stationary point, while confronting the gap between existence proofs and iterative convergence.
 - **Industry:** Automated market makers, routing optimizers, and multi-agent control stacks frequently deploy iterative best-response or fixed-point solvers assuming a steady point is both present and reachable, only to see cycles when domain holes or non-contractive updates appear.
-- **Gap Diagnosis:** Academia's topological obstruction guarantees existence on hole-free closed domains like a disk, but offers no constructive locator or convergence proof, leaving industrial labs and production solvers to supply separate numerical stability conditions.
+- **Gap Diagnosis:** Academia's topological obstruction guarantees existence on hole-free closed domains such as a solid disk, but offers no constructive locator or convergence proof, leaving industrial labs and production solvers to supply separate numerical stability conditions.
 - **Disproof Test:** If a continuous self-map on a closed, hole-free disk moves every single point away from its start without tearing—or if cutting a hole in the disk still prevents a rotation from moving every point—then the topological boundary obstruction explanation breaks.
 
 ### Theme: End-to-End AI Agents: RL Systems, Verticals, Safety & Trust

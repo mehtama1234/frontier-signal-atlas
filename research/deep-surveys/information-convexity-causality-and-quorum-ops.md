@@ -5,6 +5,14 @@
 - **Covered Themes:** `information_limits_convexity_and_causal_rigor`, `distributed_consensus_parallel_silicon_and_production_ai`
 - **Provenance:** Synthesized strictly from verified local files under `analysis/trends/`, `analysis/bets/`, and `data/bet-results.json`.
 
+## Why This Problem Exists (First-Principles Opening)
+
+**Why do teams with huge data logs and fast servers still mistake coincidence for cause, overreact to small groups, and corrupt shared records when a network link drops?**
+
+- **Why the problem exists:** Recorded logs mix real causes with hidden outside factors, small customer groups swing wildly by pure chance, and separate servers cannot tell a slow partner from a dead one when messages stop arriving.
+- **Why naive fixes fail:** Collecting more rows from the same biased logs only makes the wrong answer look more certain, treating every small-group average at face value triggers false alarms, and letting cut-off servers accept updates creates conflicting histories.
+- **What fundamental limit governs it:** **Missing information** (`information`). No extra computing power can recover causal proof that was never measured or shared agreement that never crossed a broken wire; teams must run controlled change tests, pool noisy slices toward the group average, and require a strict majority of servers to agree before saving any state.
+
 ## 1. Covered Frontier Trends (3-Lens Triangulation)
 
 ### Theme: Information Theory, Convex Duality & Causal-Bayesian Rigor
@@ -28,7 +36,7 @@
 
 #### Causal DAGs, Collider Bias Traps & Hierarchical Partial Pooling (`analysis/trends/causal-dags-collider-traps-and-partial-pooling.json`)
 - **Maturity:** `deploying` | **Limit:** `sample_support` | **Pinned Source:** `statistical-rethinking-2026-concepts-research/analysis/why-ladder/fork-pipe-collider-confounds.json` (`sha256:a074cbcf5f03`)
-- **Academia:** Statistical Rethinking (2026 Edition) demonstrates that throwing all available covariates into a model invents fake associations whenever a shared effect (collider) is conditioned on, and that hierarchical partial pooling cuts small-group MSE dramatically.
+- **Academia:** Statistical Rethinking (2026 Edition) demonstrates that throwing all available covariates into a model invents fake associations whenever a shared effect (collider) is conditioned on, and that hierarchical partial pooling cuts small-group squared prediction error (MSE) dramatically.
 - **Industrial Lab:** Experimentation, evaluation, and clinical-AI labs adopt explicit causal DAGs before model fitting and multilevel shrinkage for multi-site / multi-benchmark evaluation slices.
 - **Industry:** Data-science and product-analytics teams repeatedly ship broken rankings and flawed A/B post-mortems by filtering on post-treatment outcomes (colliders) and overreacting to small-sample extreme stores or user cohorts.
 - **Gap Diagnosis:** Standard ML pipelines treat feature selection purely as 'add every column that boosts correlation,' directly violating causal graph rules and causing severe bias on interventional decisions.
@@ -47,10 +55,10 @@
 
 #### IO-Aware Kernels, Cache Tiling & Operator Fusion at the Roofline (`analysis/trends/io-aware-kernels-and-roofline-tiling.json`)
 - **Maturity:** `deploying` | **Limit:** `waiting_or_movement` | **Pinned Source:** `stanford-cs336-lm-from-scratch-concepts-research/analysis/why-ladder/flash-attention-tiling.json` (`sha256:d1dae4cc4f0a`)
-- **Academia:** Stanford CS336 (Spring 2026), CMU 10-714 (Fall 2026), and Stanford CS149 show that arithmetic intensity—not peak FLOPs—governs modern AI kernel speed, motivating fast on-chip memory-tiled FlashAttention, cache-blocked GEMM, and elementwise operator fusion.
-- **Industrial Lab:** AI compiler and kernel teams (Triton, FlashAttention-3/4, torch.compile, Cutlass) co-design fused tiled kernels and zero-copy strided views to eliminate main chip memory round-trips.
+- **Academia:** Stanford CS336 (Spring 2026), CMU 10-714 (Fall 2026), and Stanford CS149 show that arithmetic intensity—not peak math operations per second (FLOPs)—governs modern AI kernel speed, motivating fast on-chip memory-tiled FlashAttention, cache-blocked GEMM, and elementwise operator fusion.
+- **Industrial Lab:** AI compiler and kernel teams (Triton, FlashAttention-3/4, torch.compile, Cutlass) co-design fused tiled kernels and zero-copy strided views to eliminate slow round-trips to off-chip chip memory (main chip memory).
 - **Industry:** Serving teams cut GPU cluster bills by 2x–5x simply by replacing unfused eager PyTorch ops and naive O(N^2) attention with IO-aware fused kernels—without changing a single weight.
-- **Gap Diagnosis:** Practitioners still optimize FLOP counts on paper while ignoring main chip memory bytes moved; a 'fewer-FLOP' layer that reads main chip memory twice often runs slower than a fused higher-FLOP kernel that stays in fast on-chip memory.
+- **Gap Diagnosis:** Practitioners still optimize raw math operation counts (FLOPs) on paper while ignoring off-chip memory (main chip memory) bytes moved; a layer with fewer math operations (FLOPs) that reads off-chip memory (main chip memory) twice often runs slower than a fused kernel that does more math inside fast on-chip fast on-chip memory.
 - **Disproof Test:** If a fused kernel overflows per-thread registers or fast on-chip memory tile size, values spill back to slow memory and erase the speedup.
 
 #### Sharded State Parallelism, Amdahl Ceilings & Surface-to-Volume Locality (`analysis/trends/sharded-training-and-surface-to-volume-locality.json`)
@@ -87,6 +95,6 @@
 
 ### Roofline-Fused Kernel Serving Paired With Idempotent Quorum State for Fleet Agents (`analysis/bets/roofline-fused-serving-with-idempotent-quorum-state.json`)
 - **Colliding Limits:** `waiting_or_movement` × `information` | **Benchmark Verdict:** `PROCEED`
-- **Hypothesis:** Co-designing IO-aware fused inference kernels (cutting GPU main chip memory waits) with an idempotent Raft-backed tool-execution ledger cuts end-to-end multi-step agent p99 latency by >35% while eliminating 100% of duplicate tool side effects under network retries.
+- **Hypothesis:** Co-designing IO-aware fused inference kernels (cutting off-chip memory, or main chip memory, waits) with an idempotent Raft-backed tool-execution ledger cuts end-to-end multi-step agent p99 latency by >35% while eliminating 100% of duplicate tool side effects under network retries.
 - **Measured Simulation Summary (`data/bet-results.json`):** Fused attention + idempotent Raft ledger cut step latency from 140 ms to 83 ms (40.7% faster) and eliminated all 17 duplicate external tool mutations under 15% packet drop.
 - **Kill-Criteria Check:** Pass: quorum commit overhead is 9.6% (<20% kill ceiling) with 0 duplicate side effects.

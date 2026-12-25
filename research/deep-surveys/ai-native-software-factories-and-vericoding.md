@@ -5,6 +5,14 @@
 - **Covered Themes:** `ai_native_software_engineering`, `autonomous_software_factories_and_ops`
 - **Provenance:** Synthesized strictly from verified local files under `analysis/trends/`, `analysis/bets/`, and `data/bet-results.json`.
 
+## Why This Problem Exists (First-Principles Opening)
+
+**Why does generating code ten times faster not ship working software ten times faster?**
+
+- **Why the problem exists:** Writing new lines of code was never the hardest part of building software. The hard part is making sure every change obeys the system's hidden rules across billing, permissions, and shared data—without breaking live users.
+- **Why naive fixes fail:** Asking a human reviewer to read huge automated code drops misses subtle rule breaks, while running a few simple example tests lets a program pass narrow checks while failing on edge cases. Worse, giving an automated coding tool broad access to host keys or live databases turns a single tricked text input into real damage.
+- **What fundamental limit governs it:** **Hard logic and permission boundaries** (`boundary_constraint`). Software safety and correctness cannot be hoped for through polite prompts or fast typing; they hold only when machine-checked rules, broad property tests, and locked execution rooms enforce what a change is allowed to do before it ever ships.
+
 ## 1. Covered Frontier Trends (3-Lens Triangulation)
 
 ### Theme: AI-Native Coding, Specs, Harnesses & Verification
@@ -79,7 +87,7 @@
 
 #### Coding-Agent Economics: Prompt Caching, Prefix Stability & Tiered Routing (`analysis/trends/coding-agent-inference-cache-speculative-economics.json`)
 - **Maturity:** `deploying` | **Limit:** `waiting_or_movement` | **Pinned Source:** `stanford-cs146s-modern-software-dev-concepts-research/analysis/why-ladder/coding-agent-inference-cache-speculative-economics.json` (`sha256:575267d74e1e`)
-- **Academia:** Inference-systems work shows multi-turn agent loops incur quadratic O(T^2) cumulative prefill traffic over growing context histories, making saved conversation memory reuse and speculative/parallel editing decisive for latency and cost.
+- **Academia:** Inference-systems work shows multi-turn agent loops incur quadratic O(T^2) cumulative prefill traffic over growing context histories, making reuse of saved earlier conversation notes (saved conversation memory) and speculative/parallel editing decisive for latency and cost.
 - **Industrial Lab:** Providers ship ~90% prompt-cache read discounts ($0.10/M -> $0.01/M on Haiku 5.5 & Inception Mercury 3; $5/M -> $0.50/M on frontier tiers) alongside parallel diffusion coders (Mercury 3) and fast-apply agents (Cursor Composer 2.5).
 - **Industry:** Teams running 50–200 turn coding loops see bills spike 5–10× when harnesses mutate early system prompts (breaking prefix cache hits) or send routine grep/edit turns to frontier reasoning models.
 - **Gap Diagnosis:** Prompt-level 'optimization' often ignores inference physics: Lab 5 demonstrates that over an 80-turn session (4.44M cumulative input tokens), keeping a byte-identical prefix plus 65% fast-model routing slashes cost by 89.7% ($22.88 -> $2.36).
@@ -109,6 +117,6 @@
 
 ### Zero-False-Positive Vericoding Oracles (Verus/Dafny/Property Checks) for High-Risk Agent Diffs (`analysis/bets/formal-property-oracles-for-coding-agents.json`)
 - **Colliding Limits:** `boundary_constraint` × `incentive_or_proxy_gap` | **Benchmark Verdict:** `PROCEED`
-- **Hypothesis:** Targeted formal/property-based oracles on critical invariants (auth, billing, state machines) eliminate the 82–86% false-positive alert fatigue of large language model security reviewers while giving coding agents an un-gameable pass-fail checked training/retry signal.
+- **Hypothesis:** Targeted formal/property-based oracles on critical invariants (auth, billing, state machines) eliminate the 82–86% false-positive alert fatigue of large language model security reviewers while giving coding agents an un-gameable pass-fail learning (pass-fail checked training) and retry signal.
 - **Measured Simulation Summary (`data/bet-results.json`):** Encoding 4 webhook idempotency invariants took 1.8 eng-days, agents auto-discharged 35/40 (88%) obligations, and human review dropped from 38 to 11 min/code change.
 - **Kill-Criteria Check:** Pass: 1.8 eng-days (<=3.0 ceiling) and 88% auto-discharge (>60% kill bar).
