@@ -540,7 +540,7 @@ def build_pillar_whitepaper(
         "why_it_is_challenging": normalize_plain_english(cfg["why_challenging"]),
         "why_sota_works": normalize_plain_english(cfg["why_works"]),
         "five_whys": [
-            {"step": i + 1, "question": normalize_plain_english(q), "answer": normalize_plain_english(a)}
+            {"step": i + 1, "question": _strip_why_prefix(normalize_plain_english(q)), "answer": normalize_plain_english(a)}
             for i, (q, a) in enumerate(cfg["five_whys"])
         ],
         "why_ladder": wl,
@@ -685,11 +685,22 @@ def build_master_whitepaper(
     }
 
 
+def _strip_why_prefix(q: str) -> str:
+    return re.sub(r"^Why\s+\d+:\s*", "", str(q or "").strip(), flags=re.IGNORECASE)
+
+
+def _strip_five_whys_prefix(heading: str) -> str:
+    return re.sub(r"^Five Whys:\s*", "", str(heading or "").strip(), flags=re.IGNORECASE)
+
+
 def render_whitepaper_md(wp: dict[str, Any]) -> str:
     from canonical_md import plain_english_sanitize
     from editorial_headers import get_wp_sections
 
-    sec = get_wp_sections(wp.get("pillar_slug", "master-six-walls"))
+    sec: dict[str, tuple[str, str]] = dict(get_wp_sections(wp.get("pillar_slug", "master-six-walls")))
+    for k, v in (wp.get("section_headers") or {}).items():
+        if isinstance(v, (list, tuple)) and len(v) == 2 and v[0]:
+            sec[k] = (str(v[0]), str(v[1]))
 
     def s(txt: str) -> str:
         s = plain_english_sanitize(str(txt or ""))
@@ -697,44 +708,43 @@ def render_whitepaper_md(wp: dict[str, Any]) -> str:
             s = s.replace(a, b)
         return s
 
+    def append_heading(lines_buf: list[str], num: int, key: str, *, strip_five_whys: bool = False) -> None:
+        title, sub = sec[key]
+        if strip_five_whys:
+            title = _strip_five_whys_prefix(title)
+        lines_buf.append(f"## {num}. {s(title)}")
+        if sub:
+            lines_buf.append(f"*{s(sub)}*")
+        lines_buf.append("")
+
     lines = [
         f"# {s(wp['title'])}",
         "",
         f"> {s(wp['subtitle'])}",
         "",
-        "## Before You Start",
-        "",
-        "- **What an AI program is:** A program storing billions of fixed numbers (weights) that multiply with your input to pick the next word, pixel, or action.",
-        "- **Why chips wait:** Pulling billions of stored numbers over wires from memory takes far longer than multiplying them.",
-        "- **Exact checks vs. loose scores:** Tasks with a strict pass-fail test (like code tests or math) can be checked directly; loose scores can be gamed.",
-        "",
-        f"## 1. {s(sec['core'][0])}",
-        f"*{s(sec['core'][1])}*",
-        "",
+    ]
+    append_heading(lines, 1, "core")
+    lines.extend([
         f"**The Question:** {s(wp['question_and_purpose'])}",
         "",
         s(wp["plain_language_brief"]),
         "",
-        f"## 2. {s(sec['diagnosis'][0])}",
-        f"*{s(sec['diagnosis'][1])}*",
-        "",
+    ])
+    append_heading(lines, 2, "diagnosis")
+    lines.extend([
         f"- **Why It Is a Problem:** {s(wp['why_it_is_a_problem'])}",
         f"- **Why It Is Hard:** {s(wp['why_it_is_challenging'])}",
         f"- **What Works Today:** {s(wp['why_sota_works'])}",
         "",
-        f"## 3. {s(sec['whys'][0])}",
-        f"*{s(sec['whys'][1])}*",
-        "",
-    ]
+    ])
+    append_heading(lines, 3, "whys", strip_five_whys=True)
     for item in wp["five_whys"]:
-        lines.append(f"{item['step']}. **{s(item['question'])}**")
+        lines.append(f"{item['step']}. **{s(_strip_why_prefix(item['question']))}**")
         lines.append(f"   {s(item['answer'])}")
     wl = wp["why_ladder"]
+    lines.append("")
+    append_heading(lines, 4, "boundary")
     lines.extend([
-        "",
-        f"## 4. {s(sec['boundary'][0])}",
-        f"*{s(sec['boundary'][1])}*",
-        "",
         f"- **What Changed:** {s(wl['what_changed'])}",
         f"- **Direct Cause:** {s(wl['why_it_helps'])}",
         f"- **Why That Matters:** {s(wl['why_that_matters'])}",
@@ -746,20 +756,16 @@ def render_whitepaper_md(wp: dict[str, Any]) -> str:
 
     if wp.get("lab_verification"):
         lab = wp["lab_verification"]
+        append_heading(lines, 5, "verification")
         lines.extend([
-            f"## 5. {s(sec['verification'][0])}",
-            f"*{s(sec['verification'][1])}*",
-            "",
             f"- **Takeaway:** {s(lab.get('takeaway', ''))}",
             f"- **Measured Results:** `{json.dumps(lab.get('metrics', {}), sort_keys=True)}`",
             "",
         ])
 
     if wp.get("trends"):
+        append_heading(lines, 6, "reality")
         lines.extend([
-            f"## 6. {s(sec['reality'][0])}",
-            f"*{s(sec['reality'][1])}*",
-            "",
             "| Topic | Academia | Research Lab | Real-World Deployment | Open Gap |",
             "|---|---|---|---|---|",
         ])
@@ -781,10 +787,8 @@ def render_whitepaper_md(wp: dict[str, Any]) -> str:
         lines.append("")
 
     if wp.get("pillar_summaries"):
+        append_heading(lines, 5, "reality")
         lines.extend([
-            f"## 5. {s(sec['reality'][0])}",
-            f"*{s(sec['reality'][1])}*",
-            "",
             "| Whitepaper | Core Bottleneck |",
             "|---|---|",
         ])
@@ -796,10 +800,8 @@ def render_whitepaper_md(wp: dict[str, Any]) -> str:
 
     outlook = wp.get("outlook_3_to_5_years")
     if outlook:
+        append_heading(lines, 7, "outlook")
         lines.extend([
-            f"## 7. {s(sec['outlook'][0])}",
-            f"*{s(sec['outlook'][1])}*",
-            "",
             f"- **What Changes First (2027–2028):** {s(outlook['what_changes_2027_2028'])}",
             f"- **Next Bottleneck (2028–2030):** {s(outlook['next_bottleneck_2028_2030'])}",
             f"- **What Stays Hard Through 2031:** {s(outlook['what_stays_hard_through_2031'])}",
@@ -809,10 +811,8 @@ def render_whitepaper_md(wp: dict[str, Any]) -> str:
 
     commercial = wp.get("commercial_opportunities")
     if commercial:
+        append_heading(lines, 8, "commercial")
         lines.extend([
-            f"## 8. {s(sec['commercial'][0])}",
-            f"*{s(sec['commercial'][1])}*",
-            "",
             f"- **Who Buys:** {s(commercial['who_buys'])}",
             f"- **Winning Product Categories:** {s(commercial['winning_products'])}",
             f"- **Lasting Advantage vs. Commodity:** {s(commercial['moat_vs_commodity'])}",
@@ -853,8 +853,16 @@ def _apply_canonical_ssot(wp: dict[str, Any], canonical_map: dict[str, dict[str,
     ):
         if rec.get(k):
             wp[k] = rec[k]
+    if rec.get("section_headers"):
+        wp["section_headers"] = {
+            k: [_strip_five_whys_prefix(v[0]) if k == "whys" else v[0], v[1]]
+            for k, v in rec["section_headers"].items()
+        }
     if len(rec.get("five_whys", [])) == 5:
-        wp["five_whys"] = rec["five_whys"]
+        wp["five_whys"] = [
+            {**item, "question": _strip_why_prefix(item.get("question", ""))}
+            for item in rec["five_whys"]
+        ]
     wl = wp.get("why_ladder", {})
     for k in ("what_changed", "why_it_helps", "why_that_matters", "simple_picture", "disproof_test"):
         if rec.get(k):

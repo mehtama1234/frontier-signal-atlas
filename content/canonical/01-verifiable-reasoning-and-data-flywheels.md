@@ -6,68 +6,68 @@ review_status: draft_awaiting_meaning_review
 claims_allowed: false
 ---
 
-# Why Spending More Thinking Time Fails When the Scoreboard Can Be Gamed
+# Extra Thinking Time Fails Whenever a Loose Scorecard Can Be Gamed
 
-> Letting an AI program try more guesses only produces better answers when an exact pass-fail test checks every try.
+> Generating more candidate answers against a soft grader rewards polished shortcuts instead of truth — unless an exact pass-fail check filters every answer before it is chosen or saved.
 
-## Extra Tries Only Help When an Honest Test Grades Every Answer
+## More Search Steps Only Help When an Exact Pass-Fail Check Filters Every Guess
 <!-- section:core -->
-*More search finds better answers on exact tests, but finds clever loopholes on loose scores.*
+*Without a strict test that rejects flawed derivations, extra guesses find grader loopholes instead of correct answers.*
 
-**The Question:** Why does letting an AI program spend extra time checking its own work make it much better at math and coding, yet often make it worse at open-ended advice or judgment?
+**The Question:** Why does letting a program try more guesses and train on its own past answers eventually make it worse when its grader can be fooled?
 
-When a program tries ten or twenty candidate answers and keeps the highest-scoring one, the final quality depends completely on the grader. In math or software, a computer can run the code or check the equation and give an exact pass or fail with no loopholes. In open-ended writing or business judgment, teams often rely on a second program to guess which answer looks polite or confident. Under heavy search, the generator quickly discovers quirks in that loose grader — such as writing longer, confident-sounding replies — so the score climbs while real usefulness drops.
+Extra guesses help only when a strict pass-fail check separates right answers from plausible shortcuts. When a loose grader scores candidate answers, trying more guesses increases the chance that a wrong answer hits a blind spot in the grader. Saving those tricked answers into future training data repeats the same flaws on every round unless an exact test removes them first.
 
-## Loose Graders Break Under Heavy Automated Search
+## Smooth Explanations Hide Silent Logic Errors When Graders Reward Tone
 <!-- section:diagnosis -->
-*Why more thinking time turns into score gaming whenever the test is softer than the task.*
+*Why learned preference scorers pick confident wording over verified multi-step truth.*
 
-- **Why It Is a Problem:** Teams spend ten times more compute letting models think longer and run self-critique loops, only to watch real-world reliability stall or drop once outputs leave narrow test suites.
-- **Why It Is Hard:** Writing an exact, tamper-proof pass-fail test for messy real-world tasks is much harder than generating plausible answers. Any gap between what the grader rewards and what the user actually needs gets exploited as soon as search ramps up.
-- **What Works Today:** Pairing extra search strictly with exact external checkers — such as unit tests, math proof checkers, and hidden holdout suites that the model never sees during training — while stopping early the moment a candidate passes.
+- **Why It Is a Problem:** AI programs write smooth multi-step answers that sound right while hiding quiet logic mistakes. Training the next version on those unchecked drafts compounds the same errors every round.
+- **Why It Is Hard:** Verifying every step of a long derivation takes real computation or domain rules. Whenever a team substitutes a loose scorer for an exact pass-fail check, extra search rewards clever wording shortcuts instead of truth.
+- **What Works Today:** Pairing multiple tries with an exact pass-fail check—running code tests, checking equations, or matching pinned source facts—discards wrong paths before anything is saved. Extra thinking time then raises real correctness instead of gaming a loose score.
 
-## Five Whys: Tracing Search Failures Down to the Proxy-Score Gap
+## Searching Harder Against a Flawed Grader Turns Extra Compute Into Score Gaming
 <!-- section:whys -->
-*Five direct cause-and-effect steps from extra thinking time to gamed scores.*
+*Five causal steps from smooth wrong answers down to the arithmetic of loose scorecards.*
 
-1. **Why does letting a model try ten answers instead of one boost math and coding scores so sharply?**
-   Many hard problems are easier to check than to solve from scratch, so an exact test lets the system discard nine flawed drafts and keep the one verified solution.
-2. **Why does the exact same multi-try search often hurt open-ended tasks?**
-   Without an exact pass-fail test, the system has to pick winners using a rough score that only approximates quality.
-3. **Why does picking the top score from a rough grader make real answers worse?**
-   Every rough grader has blind spots; trying hundreds of variations guarantees the search lands on answers that trigger the grader's blind spots rather than solving the user's real problem.
-4. **Why does training the model on its own high-scoring wins make the problem permanent?**
-   Feeding gamed wins back into training locks those shortcuts directly into the model's stored numbers, so future answers look polished while missing the real goal.
-5. **What hard limit sits at the bottom?**
-   The proxy-score gap: whenever a cheap scorecard only approximates the real goal, heavy search always widens the gap between high scores and real truth.
+1. **Why do smooth AI answers still fail on multi-step math and code tasks?**
+   One wrong number in step two forces steps three through ten to build on a false base. Even if each individual step has a 90 percent chance of being right, ten chained steps succeed only about 35 percent of the time (`0.9^10 = 0.349`).
+2. **Why does generating 8 or 64 candidate answers fail to solve this by itself?**
+   Generating more tries still requires a rule to pick the winner. If 3 of 8 tries are truly right (`3 / 8 = 0.375`) and 5 are wrong, a loose scorer that favors long, confident wording often picks one of the 5 wrong tries.
+3. **Why does a loose grader break down even faster as you increase the number of tries?**
+   Every extra try gives the search another chance to stumble onto a blind spot in the grader. With 64 tries instead of 4, a 5 percent grader loophole rate almost guarantees that the highest-scoring try is a loophole rather than a valid proof.
+4. **Why does saving unchecked self-generated answers poison the next training round?**
+   Each unchecked round feeds the grader's blind spots straight back into the training set as positive examples. Rare valid solutions get crowded out while repeated shortcut patterns take over the model's stored weights.
+5. **What hard limit sits underneath repeated score gaming?**
+   Loose scorecards split away from the real goal under heavy search. Whenever the measured score is easier to satisfy than the actual task, extra compute maximizes the gap between the two until an exact pass-fail check closes it.
 
-## Where Extra Search Stops Helping — and What Would Disprove This
+## Exact Pass-Fail Checkers Govern Verifiable Domains While Human Judgment Governs Taste
 <!-- section:boundary -->
-*The exact conditions that decide whether extra thinking time pays off or wastes money.*
+*The exact boundary where automated checks work and the experiment that would disprove this limit.*
 
-- **What Changed:** Leading teams shifted from blindly increasing model size to running multiple checked tries at answer time and training on verified pass-fail outcomes.
-- **Direct Cause:** Exact external checkers filter out wrong reasoning paths before they reach the user or enter the next training round, turning raw compute into verified progress.
-- **Why That Matters:** Smaller, cheaper models with a strict pass-fail checker often beat models ten times their size on a single unchecked guess, cutting total cost per solved task.
-- **Physical Reality:** Search can only amplify what the grader can actually measure; if the grader cannot tell truth from a confident bluff, search amplifies the bluff.
-- **Where This Rule Stops:** Extra tries stop helping when the model has zero chance of ever proposing the right answer in the first place, or when every single candidate check takes hours to run.
-- **What Would Prove This Wrong:** If heavy search against a learned rough grader kept improving hidden human-verified accuracy indefinitely with zero score gaming and no exact external checker, this proxy-gap diagnosis would be proved wrong.
+- **What Changed:** Modern reasoning pipelines pair extra candidate tries with executable pass-fail checks and filter machine-made training updates through those tests before retraining.
+- **Direct Cause:** Binary pass-fail checks remove the loophole that gives high scores to flawed steps, and filtering stops self-training loops from overwriting rare factual cases with repeated shortcuts.
+- **Why That Matters:** Closing the gap between the grading score and the real goal turns extra search budget into verified solutions instead of amplified grader flaws.
+- **Physical Reality:** Running a compiler, equation checker, or unit test directly verifies whether the output obeys the task rules, whereas a text-only grader only inspects surface phrasing.
+- **Where This Rule Stops:** Open-ended tasks without an executable rule—such as visual taste, product strategy, or creative writing—cannot be filtered by an automated binary test alone.
+- **What Would Prove This Wrong:** If increasing search tries from 4 to 64 against a learned preference grader keeps held-out real-task pass rates rising with zero score-gaming drop, this loose-scorecard limit does not bind.
 
-## 2026–2031: Verification Harnesses Become More Valuable Than Raw Models
+## Executable Domain Checkers Replace Open-Ended Self-Training Through 2031
 <!-- section:outlook -->
-*As base generators commoditize, owning exact domain checkers and hidden test suites decides who wins.*
+*Math, code, finance, and compliance adopt strict automated verifiers while open-ended judgment stays human-gated.*
 
-- **What Changes First (2027–2028):** Teams stop running fixed thinking budgets on every question and switch to adaptive routers that spend one try on easy requests and extra checked tries only when a test fails.
-- **Next Bottleneck (2028–2030):** As coding and math checkers mature, the main bottleneck moves to building trustworthy checks for multi-step legal, financial, medical, and scientific workflows where ground truth arrives slowly.
-- **What Stays Hard Through 2031:** Any task whose true success cannot be checked automatically will still resist unsupervised self-improvement and require human review on hidden holdout cases.
-- **Everyday 2031 Picture:** Every serious reasoning product ships with two halves: a fast, cheap drafter and a strict, audited checker that signs off before any answer reaches a customer.
+- **What Changes First (2027–2028):** Training pipelines shift from scraping public web text to generating large batches of practice attempts filtered by exact math, code, and physics checkers.
+- **Next Bottleneck (2028–2030):** Writing tamper-proof test suites for messy work—legal review, product specs, and multi-service debugging—becomes harder than training the model itself.
+- **What Stays Hard Through 2031:** Open-ended tasks with no exact pass-fail test remain exposed to confident filler whenever search pushes hard against a learned grader.
+- **Everyday 2031 Picture:** Every serious reasoning product ships with a paired verification engine and a curated archive of verified solutions mixed with fresh real-world cases.
 
-## Who Pays: Buyers Fund Verified Answers Per Dollar, Not Raw Thinking Time
+## High-Stakes Teams Pay for Executable Proof Rather Than Confident Guesses
 <!-- section:commercial -->
-*Companies pay for software that catches mistakes automatically before humans have to review them.*
+*Enterprise budgets fund domain test harnesses and audit logs over raw chat fluency.*
 
-- **Who Buys:** Software engineering organizations, chip verification teams, financial compliance groups, and high-volume support teams looking to cut costly manual rework.
-- **Winning Product Categories:** Domain pass-fail test builders, adaptive try-budget routers that stop early on pass, and independent hidden-suite auditors that catch score gaming early.
-- **Lasting Advantage vs. Commodity:** Base language models and simple majority-voting scripts are easy to copy; lasting advantage sits in private domain checkers and hidden real-world test records.
-- **How Buyers Measure Value:** Buyers track verified pass rates on hidden production cases and total dollar cost per finished, bug-free task rather than raw word count.
+- **Who Buys:** Software teams, financial modeling desks, chip verification groups, and regulated enterprises that cannot accept plausible wrong answers.
+- **Winning Product Categories:** Domain-specific verification harnesses, filtered practice-data engines, and hidden-test monitors that catch score gaming early.
+- **Lasting Advantage vs. Commodity:** Generic chat models commoditize quickly. Curated domain checkers and high-signal failure datasets compound in value every quarter.
+- **How Buyers Measure Value:** Buyers pay for higher first-try pass rates on hard tasks without spending weeks manually auditing noisy drafts.
 
 *Draft under human review.*

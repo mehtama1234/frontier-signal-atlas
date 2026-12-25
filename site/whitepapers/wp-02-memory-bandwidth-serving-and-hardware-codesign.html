@@ -3,7 +3,7 @@
 <head>
   <meta charset="utf-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1" />
-  <title>Why Moving Data Costs More Time Than Doing the Math on Modern Chips · Frontier Signal Atlas</title>
+  <title>Moving Stored Numbers Over Wires Costs More Time Than Multiplying Them on Modern Chips · Frontier Signal Atlas</title>
   <link rel="stylesheet" href="../style.css" />
   <link rel="stylesheet" href="../signal-desk-theme.css" />
   <script defer src="../cmd-palette.js"></script>
@@ -14,8 +14,8 @@
     <nav class="nav"><a href="../index.html" class="">Themes</a><a href="../world-models.html" class="">World Models Radar</a><a href="../matrix.html" class="">3-Lens Matrix</a><a href="../labs.html" class="">Zero-GPU Labs</a><a href="../workbench.html" class="">Review Workbench</a><a href="../watchlist.html" class="">Watchlist</a><a href="../opportunities.html" class="">Collision Bets</a><a href="../papers.html" class="">Papers</a><a href="../whitepapers.html" class="active">Whitepapers</a><a href="../decks.html" class="">Conference Decks</a><a href="../prototypes.html" class="">Prototypes</a><a href="../vision.html" class="">Vision</a><a href="../digest.html" class="">Digest</a><a href="../course-bridge.html" class="">27-Repo Portal</a><a href="../graph.html" class="">Concept Graph</a><a href="../search.html" class="">Master Search</a><a href="../fleet.html" class="">Fleet Launcher</a><a href="../opportunities-radar.html" class="">2027-2031 Radar</a><a href="../studio.html" class="">Studio</a><a href="../os/index.html" class="">OS Studio (39 Courses)</a></nav>
   </header>
   <section class="hero"><div class="hero-inner"><p class="eyebrow">Whitepaper · Waiting Or Movement</p>
-<h1>Why Moving Data Costs More Time Than Doing the Math on Modern Chips</h1>
-<p class="lede">Modern AI chips finish math far faster than memory wires can feed them, so shrinking bytes moved and splitting prompt reading from word writing drives real speed.</p>
+<h1>Moving Stored Numbers Over Wires Costs More Time Than Multiplying Them on Modern Chips</h1>
+<p class="lede">Modern AI chips finish math far faster than memory wires can feed them, so shrinking bytes moved, reusing saved prompt notes, and splitting prompt reading from word writing drive real speed.</p>
 <div style="display:flex;flex-wrap:wrap;gap:0.6rem;margin-top:0.8rem;font-family:var(--font-ui,Inter,system-ui,sans-serif);">
   <a class="pill" style="background:#9b4019;color:#fbf8f2;border-color:#9b4019;font-weight:700;" href="../pdf/whitepapers/wp-02-memory-bandwidth-serving-and-hardware-codesign.pdf" target="_blank" rel="noopener">Download PDF</a>
   <button class="pill" style="background:#fbf8f2;color:#211a16;border:1px solid #dccfba;cursor:pointer;" onclick="window.print()">Print Page</button>
@@ -25,8 +25,8 @@
   <main class="wrap"><h2 style="margin-top:2rem;margin-bottom:0.25rem;">Moving Stored Weights Over Wires Takes Longer Than Multiplying Them</h2>
 <p style="margin:0 0 0.85rem;color:var(--muted);font-size:0.95rem;">Modern chips sit idle waiting for memory transfers every time they write one word at a time.</p>
 <div class="panel">
-  <p style="margin-top:0;"><strong>The Question:</strong> Why do fast computer chips spend most of their time sitting idle when writing an answer one word at a time?</p>
-  <p style="margin-bottom:0;">Doing multiplication inside a modern chip is extraordinarily fast. Meanwhile, hauling billions of stored numbers over wires from main memory is slow and power-hungry. Every time an AI program picks a single next word, it has to pull its entire bank of stored numbers across those narrow wires just to multiply each number once. As a result, the math circuits spend almost every beat waiting for bytes to arrive. Shrinking how many bits each number uses, splitting long question reading from word writing, and grouping many users into one shared memory trip cuts that wasted waiting dramatically.</p>
+  <p style="margin-top:0;"><strong>The Question:</strong> Why do fast computer chips spend most of their time waiting when writing one word at a time?</p>
+  <p style="margin-bottom:0;">Multiplying numbers already inside a chip takes a few nanoseconds, while hauling stored numbers over wires from main memory takes much longer. When a chip writes one word at a time for one user, it fetches the entire set of stored weights just to run a brief burst of math. Shrinking each stored number to fewer digits, reusing shared prompt notes, and grouping many users together cuts the bytes hauled per word.</p>
 </div>
 
 <h2 style="margin-top:2rem;margin-bottom:0.25rem;">Why Fast Chips Stall on Memory Wires During Live Generation</h2>
@@ -168,33 +168,33 @@
 <h2 style="margin-top:2rem;margin-bottom:0.25rem;">Memory Bandwidth — Not Arithmetic Speed — Sets Live Inference Cost</h2>
 <p style="margin:0 0 0.85rem;color:var(--muted);font-size:0.95rem;">Why buying faster math units barely speeds up single-user generation until data movement shrinks.</p>
 <div class="grid">
-  <div class="card"><div class="eyebrow">Why It Is a Problem</div><p>Today&#x27;s chips can multiply trillions of numbers every second, yet answering one user still feels slow and burns expensive electricity because over 99% of the chip&#x27;s math units sit empty waiting on memory.</p></div>
-  <div class="card"><div class="eyebrow">Why It Is Hard</div><p>Each new word requires pulling both the model&#x27;s entire stored weight table and all saved notes from earlier in the conversation across finite physical wires. Making the calculator faster does nothing while the wires remain jammed.</p></div>
-  <div class="card"><div class="eyebrow">What Works Today</div><p>Packing stored numbers into 4 bits instead of 16 bits, protecting rare large spike numbers so rounding stays clean, sharing saved notes for common prompt openings, separating prompt reading from word writing onto dedicated chip pools, and grouping dozens of users into each memory trip.</p></div>
+  <div class="card"><div class="eyebrow">Why It Is a Problem</div><p>Modern chips can multiply billions of numbers in a split second, yet answering one user still feels slow and costly. Most of the chip&#x27;s math units sit idle waiting for stored numbers to arrive.</p></div>
+  <div class="card"><div class="eyebrow">Why It Is Hard</div><p>Generating each new word forces the chip to pull billions of stored weights and saved conversation notes across narrow wires from main memory. Adding faster math circuits does not help a chip stuck waiting on wire transfers.</p></div>
+  <div class="card"><div class="eyebrow">What Works Today</div><p>Storing weights with fewer binary digits, reusing saved prompt memory across repeated sessions, separating prompt reading from single-word writing, and grouping users together cuts bytes moved per word. Once fewer bytes cross the wire per math step, the math units stay busy.</p></div>
 </div>
 
 <h2 style="margin-top:2rem;margin-bottom:0.25rem;">Five Whys: From Slow Replies Down to Wire Bandwidth Physics</h2>
 <p style="margin:0 0 0.85rem;color:var(--muted);font-size:0.95rem;">Tracing single-token latency to the physical limit of pulling billions of weights per word.</p>
 <div class="panel" style="margin:0.55rem 0;border-left:4px solid var(--accent);">
   <div class="eyebrow">Why 1</div>
-  <strong>Why does writing one word at a time leave a super-fast chip mostly idle?</strong>
-  <p style="margin:0.35rem 0 0;">To pick just one next word, the chip must pull billions of stored numbers out of main memory, multiply each one briefly, and then pull the entire bank all over again for the next word.</p>
+  <strong>Why does writing one word at a time leave fast AI chips mostly idle?</strong>
+  <p style="margin:0.35rem 0 0;">To pick one next word, the chip must haul every stored weight from main memory across off-chip wires. Suppose the wire trip takes 200 nanoseconds while the multiplication inside the processor takes 4 nanoseconds; the math circuits sit idle 98 percent of the time.</p>
 </div><div class="panel" style="margin:0.55rem 0;border-left:4px solid var(--accent);">
   <div class="eyebrow">Why 2</div>
-  <strong>Why is pulling numbers from memory so much slower than multiplying them?</strong>
-  <p style="margin:0.35rem 0 0;">Pushing electrical signals across physical wires between separate memory stacks and the processor takes far more time and energy than flipping tiny switches already sitting inside the math core.</p>
+  <strong>Why does shrinking stored numbers from 16 binary digits to 4 binary digits cut wait time so sharply?</strong>
+  <p style="margin:0.35rem 0 0;">Each 4-digit number takes one quarter as many bytes as a 16-digit number (`4 / 16 = 0.25`). Cutting the bytes moved by four cuts wire transfer time by roughly four whenever the chip is waiting on memory.</p>
 </div><div class="panel" style="margin:0.55rem 0;border-left:4px solid var(--accent);">
   <div class="eyebrow">Why 3</div>
-  <strong>Why do long chats and big documents make the slowdown much worse?</strong>
-  <p style="margin:0.35rem 0 0;">Every earlier word leaves behind saved conversation notes in memory, so each new word has to haul a growing pile of past notes across the exact same narrow wires.</p>
+  <strong>Why do long multi-turn sessions inflate both wait time and dollar cost?</strong>
+  <p style="margin:0.35rem 0 0;">Every earlier word leaves saved notes in memory that must be read back on every new word, and rereading a long repeated prompt wastes wire bandwidth on every turn. In a long repeated session, recomputing the full prompt every turn can cost $22.88 while reusing saved prompt memory drops the same session to $2.36.</p>
 </div><div class="panel" style="margin:0.55rem 0;border-left:4px solid var(--accent);">
   <div class="eyebrow">Why 4</div>
-  <strong>Why does mixing long prompt reading and single-word writing on the same chip create sudden stalls?</strong>
-  <p style="margin:0.35rem 0 0;">Reading a huge incoming document floods the chip all at once, forcing every live user waiting on their next word to freeze in line behind it.</p>
+  <strong>Why does mixing long prompt reads and single-word replies on the same chip stall users?</strong>
+  <p style="margin:0.35rem 0 0;">Reading a 20,000-word prompt saturates the chip&#x27;s math and memory queues for hundreds of milliseconds. Single-word writers sharing that chip wait in line behind the heavy prompt read, causing choppy delays.</p>
 </div><div class="panel" style="margin:0.55rem 0;border-left:4px solid var(--accent);">
   <div class="eyebrow">Why 5</div>
-  <strong>What hard limit sits at the bottom?</strong>
-  <p style="margin:0.35rem 0 0;">Waiting on data movement: the physical speed of moving bytes over wires — not raw math speed — caps live answer speed until you shrink the bytes moved per word.</p>
+  <strong>What hard physical limit sits underneath live serving latency and cost?</strong>
+  <p style="margin:0.35rem 0 0;">Slow memory wires bound live replies long before arithmetic circuits run out of speed. Moving electrical signals across wires between memory and compute costs far more time and energy than multiplying numbers already on the chip.</p>
 </div>
 
 <h2 style="margin-top:2rem;margin-bottom:0.25rem;">Where Grouping Users Stops Helping — and When Math Speed Matters Again</h2>
@@ -202,13 +202,13 @@
 <div class="grid" style="margin-top:0.8rem;">
   <div class="card">
     <div class="eyebrow">Where This Rule Stops</div>
-    <p><strong>Physical Reality:</strong> On a modern server chip serving one person, hauling billions of numbers over memory wires consumes almost the entire wait time and most of the electrical energy, leaving math circuits idle.</p>
-    <p><strong>Boundary:</strong> Once a server groups very large batches of simultaneous users or reads massive prompts in parallel, the math circuits finally fill up first and further memory compression stops speeding up replies.</p>
+    <p><strong>Physical Reality:</strong> Hauling billions of stored numbers across wires from main memory takes far longer than multiplying them inside the processor, leaving fast math circuits idle on single-user replies.</p>
+    <p><strong>Boundary:</strong> When a server groups hundreds of users into one large batch or reads a massive dense prompt, arithmetic circuits saturate first and shrinking wire bytes stops speeding up execution.</p>
   </div>
   <div class="card">
     <div class="eyebrow">What Would Prove This Wrong</div>
-    <p><strong>Direct Cause:</strong> Fewer bits per number shrink every memory trip up to fourfold, fast on-chip scratch memory avoids round trips to main memory, and grouping users spreads one weight-loading trip across dozens of replies at once.</p>
-    <p><strong>Test:</strong> If doubling a chip&#x27;s raw multiplication speed while holding memory wire speed fixed cut single-user word wait time nearly in half, wire movement would not be the bottleneck.</p>
+    <p><strong>Direct Cause:</strong> Fused programs keep intermediate numbers inside fast on-chip memory, 4-digit storage cuts wire bytes by four, and shared prompt memory eliminates repeated reads of identical prefixes across concurrent users.</p>
+    <p><strong>Test:</strong> If doubling chip arithmetic speed while holding memory wire bandwidth fixed cuts single-user word wait time nearly in half, slow memory wires are not the binding limit.</p>
   </div>
 </div>
 
@@ -332,24 +332,24 @@
 <h2 style="margin-top:2rem;margin-bottom:0.25rem;">2026–2031: Memory-First Routing and Custom Inference Silicon Take Over</h2>
 <p style="margin:0 0 0.85rem;color:var(--muted);font-size:0.95rem;">Split prefill-decode clusters, low-bit weights, and on-chip SRAM reshape serving economics.</p>
 <div class="grid">
-  <div class="card"><div class="eyebrow">What Changes First (2027–2028)</div><p>Production clusters standardize on separate pools for prompt reading and word writing, shared saved-memory trees across users, and spike-protected 4-bit number formats by default.</p></div>
-  <div class="card"><div class="eyebrow">Next Bottleneck (2028–2030)</div><p>As single-chip math continues to race ahead, chip-to-chip cables, rack cooling, and local electrical grid power become the binding ceiling on total serving capacity.</p></div>
-  <div class="card"><div class="eyebrow">What Stays Hard Through 2031</div><p>Pulling billions of stored numbers across physical wires for one user at a time will always cost far more time and electricity than multiplying numbers already sitting inside the processor.</p></div>
-  <div class="card"><div class="eyebrow">Everyday 2031 Picture</div><p>Serving software automatically routes each request to the smallest, coolest chip pool that fits the task and reuses shared prompt memory across thousands of live users.</p></div>
+  <div class="card"><div class="eyebrow">What Changes First (2027–2028)</div><p>Serving clusters standardize on separating prompt reading from single-word writing, sharing saved prompt memory across users, and running compact 4-digit number formats by default.</p></div>
+  <div class="card"><div class="eyebrow">Next Bottleneck (2028–2030)</div><p>As chip math gets even faster, wire limits between chips, rack cooling capacity, and electrical grid power become the main ceiling on total serving output.</p></div>
+  <div class="card"><div class="eyebrow">What Stays Hard Through 2031</div><p>Fetching billions of numbers over physical wires for one user at a time will always cost far more time and energy than multiplying numbers already inside the processor.</p></div>
+  <div class="card"><div class="eyebrow">Everyday 2031 Picture</div><p>Serving routers send each request to the smallest matching chip pool and reuse shared prompt memory across thousands of live users at once.</p></div>
 </div>
 <h2 style="margin-top:2rem;margin-bottom:0.25rem;">Who Pays: Teams Cutting Cost Per Million Tokens Own the Serving Margin</h2>
 <p style="margin:0 0 0.85rem;color:var(--muted);font-size:0.95rem;">High-volume software platforms buy memory-aware routers and quantized serving stacks to protect gross margins.</p>
 <div class="grid">
-  <div class="card"><div class="eyebrow">Who Buys</div><p>Cloud hosting providers, high-traffic AI product companies, phone and edge-device makers, and enterprise platform teams working to cut monthly computing bills.</p></div>
-  <div class="card"><div class="eyebrow">Winning Product Categories</div><p>Memory-aware serving routers, shared prompt-memory fabrics, automated chip-program compilers for new hardware, and tiny on-device runtimes for laptops, cars, and sensors.</p></div>
-  <div class="card"><div class="eyebrow">Lasting Advantage vs. Commodity</div><p>Renting raw unoptimized server hours quickly becomes a thin-margin commodity; software that cuts bytes moved per finished answer creates immediate, measurable savings.</p></div>
-  <div class="card"><div class="eyebrow">How Buyers Measure Value</div><p>Buyers judge value directly by lower dollar cost per completed task, faster time to first word, and steady response times during peak traffic spikes.</p></div>
+  <div class="card"><div class="eyebrow">Who Buys</div><p>Cloud providers, high-traffic AI software companies, phone and laptop chipmakers, and enterprise platform teams trying to cut monthly server bills.</p></div>
+  <div class="card"><div class="eyebrow">Winning Product Categories</div><p>Memory-aware serving routers, shared prompt-memory networks, automated low-level compilers for new chips, and compact local runtimes for phones, cars, and laptops.</p></div>
+  <div class="card"><div class="eyebrow">Lasting Advantage vs. Commodity</div><p>Renting raw unoptimized chip hours turns into a thin-margin commodity. Software that cuts memory wire traffic per finished answer captures immediate gross-margin gains.</p></div>
+  <div class="card"><div class="eyebrow">How Buyers Measure Value</div><p>Buyers measure value directly in lower dollar cost per completed task and steady response times during peak traffic spikes.</p></div>
 </div>
 
 <h2>Sources</h2>
 <div class="table-wrap"><table>
   <thead><tr><th>Source File</th><th>Fingerprint</th></tr></thead>
-  <tbody><tr><td><code>content/canonical/02-memory-bandwidth-serving-and-hardware-codesign.md</code></td><td><code>1fd60202c77b5a36...</code></td></tr><tr><td><code>mml/memory-bandwidth-serving-and-hardware-codesign.json</code></td><td><code>5f54a4edd6044601...</code></td></tr><tr><td><code>research/deep-surveys/memory-bandwidth-serving-and-hardware-codesign.md</code></td><td><code>8b65d73375601831...</code></td></tr></tbody>
+  <tbody><tr><td><code>content/canonical/02-memory-bandwidth-serving-and-hardware-codesign.md</code></td><td><code>7f394df71f1a4bfc...</code></td></tr><tr><td><code>mml/memory-bandwidth-serving-and-hardware-codesign.json</code></td><td><code>5f54a4edd6044601...</code></td></tr><tr><td><code>research/deep-surveys/memory-bandwidth-serving-and-hardware-codesign.md</code></td><td><code>8b65d73375601831...</code></td></tr></tbody>
 </table></div>
 <p style="font-size:0.84rem;color:var(--muted);margin-top:0.8rem;">Draft under human review.</p></main>
   <footer>Frontier Signal Atlas · Research drafts awaiting human review.</footer>

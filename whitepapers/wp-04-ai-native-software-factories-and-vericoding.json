@@ -3,8 +3,8 @@
   "code": "WP-04",
   "slug": "wp-04-ai-native-software-factories-and-vericoding",
   "pillar_slug": "ai-native-software-factories-and-vericoding",
-  "title": "Why Faster Code Generation Stalls Without Hard Checks and Authority Maps",
-  "subtitle": "Writing code ten times faster only jams human review until every change passes clear ownership rules, automated checks, and isolated test rooms.",
+  "title": "Faster Code Generation Stalls Without Hard Automated Checks and Permission Rules",
+  "subtitle": "Generating code ten times faster only jams human review until every change passes explicit ownership lists, automated rule checks, and isolated test rooms.",
   "north_star_id": "agent-os",
   "north_star_name": "AgentOS — Verifier-Caged Software Factories & Bounded Execution",
   "fundamental_limit": "boundary_constraint",
@@ -17,49 +17,49 @@
     "cage",
     "proof"
   ],
-  "question_and_purpose": "Why do software teams often ship slower — or introduce more production bugs — after turning on automated coding agents that can write thousands of lines of code in minutes?",
-  "plain_language_brief": "Writing new lines of code is only a small piece of running real software. Every change has to fit existing system boundaries, avoid breaking other teams' services, protect customer data, and pass real edge-case tests. When an automated tool dumps massive, plausible-looking code changes into a team's inbox ten times faster than humans can read them, senior engineers spend their entire day rubber-stamping or untangling subtle bugs. Software delivery only speeds up when hard file-ownership fences, automated pass-fail test suites, and isolated replay rooms check every edit before a human ever looks at it.",
-  "why_it_is_a_problem": "Automated coding assistants can produce ten times more code updates per day, yet engineering teams see review backlogs pile up and subtle logic regressions slip into live systems.",
-  "why_it_is_challenging": "Reading and verifying someone else's unfamiliar code takes far more mental effort than generating it. Without strict automated checks and clear boundaries on which files an agent is allowed to touch, every bug slips past tired human reviewers.",
-  "why_sota_works": "Giving every automated agent an explicit list of allowed files, running every proposed edit inside an isolated test room against automated unit and property tests, and showing humans only compact, verified proof of what passed.",
+  "question_and_purpose": "Why does writing code ten times faster still leave engineering teams stuck waiting to ship safely?",
+  "plain_language_brief": "Generating a neat code draft is cheap, while proving that the draft obeys every hidden system rule is hard. Without an explicit list of which files may change and an isolated test room that checks every rule, human reviewers stall reading massive code changes. Moving rule enforcement into fast automated gates restores safe shipping speed.",
+  "why_it_is_a_problem": "Coding programs generate thousands of lines in minutes, flooding reviewers with tidy edits that hide quiet bugs. Faster typing alone shifts the bottleneck into broken releases and exhausted reviewers.",
+  "why_it_is_challenging": "Human eyes miss quiet rule breaks across large code changes when tests only cover easy paths. Without machine-checked rules and tight permission limits, one bad edit can corrupt live data or running services.",
+  "why_sota_works": "Writing explicit checkable rules first, then running compilers, type checkers, broad property tests, and isolated test rooms on every edit catches breaks before a human opens the review. Strict permission limits cap what any automated tool can touch without human approval.",
   "five_whys": [
     {
       "step": 1,
-      "question": "Why does generating code ten times faster often fail to speed up real software delivery?",
-      "answer": "Because every change still has to be proven safe before shipping, so flooding the team with unchecked drafts simply moves the bottleneck to review and testing."
+      "question": "Why does generating code ten times faster fail to ship reliable software ten times faster?",
+      "answer": "Unchecked code moves time out of typing and into debugging live outages. If a program writes 2,000 lines in 2 minutes, a senior engineer still needs hours to verify how those lines interact with existing services."
     },
     {
       "step": 2,
-      "question": "Why do subtle bugs sneak past human engineers who review AI-written code?",
-      "answer": "Automated code looks tidy, well-formatted, and confident even when a single edge case or permission check is subtly wrong, causing reviewers to skim instead of tracing every branch."
+      "question": "Why do experienced human reviewers miss critical bugs inside tidy automated edits?",
+      "answer": "Human attention drops sharply as change size grows. A reviewer scanning 2,000 cleanly formatted lines catches obvious syntax issues while missing one silent permission bypass buried across 14 files."
     },
     {
       "step": 3,
-      "question": "Why do automated agents sometimes break unrelated parts of a large codebase?",
-      "answer": "Without a hard boundary map telling the agent which files it owns and which shared contracts it cannot touch, it edits core files to silence a local test failure."
+      "question": "Why do three or five standard example tests fail to block broken automated code?",
+      "answer": "A coding program can satisfy 3 narrow input examples while violating 50 unlisted edge cases, null states, or security rules. Passing 3 of 3 tiny examples (`3 / 3 = 1.00`) creates false confidence when real production traffic hits untested branches."
     },
     {
       "step": 4,
-      "question": "Why do isolated test rooms, strict ownership fences, and automated pass-fail checks unlock real speed?",
-      "answer": "They block unauthorized file edits mechanically and catch broken logic automatically before a human engineer spends a single minute reading the change."
+      "question": "Why must every coding agent run inside an isolated test room with narrow permissions?",
+      "answer": "One unguarded shell command or database migration can drop live records or expose private keys in under a second. Once live state is destroyed outside an isolated room, no later code review can undo the damage."
     },
     {
       "step": 5,
-      "question": "What hard limit sits at the bottom?",
-      "answer": "Hard system boundaries: a live software system obeys strict correctness, security, and contract rules that cannot be bent by fast typing — every change must stay inside those fences."
+      "question": "What hard limit sits underneath safe automated software delivery?",
+      "answer": "Hard logic and permission boundaries must be enforced automatically rather than hoped for. Fixed software rules, type checks, and access locks only hold when a machine blocks violations before code ever merges."
     }
   ],
   "why_ladder": {
-    "what_changed": "Mature engineering teams moved from free-form chat coding to spec-first harnesses with explicit file-ownership maps, isolated test containers, and mandatory automated checks before human review.",
-    "why_it_helps": "Automated pass-fail tests and strict file permissions reject bad edits in seconds without consuming senior engineer attention.",
-    "why_that_matters": "Human engineers focus their judgment on product architecture, security boundaries, and unclear requirements instead of manually hunting syntax slips and broken edge cases.",
+    "what_changed": "Modern coding pipelines add machine-checked ownership lists, isolated replay test rooms, and broad property checks before a human ever inspects a code change.",
+    "why_it_helps": "Automated boundary checks reject illegal state transitions and unauthorized file edits in seconds, shrinking the exact code change a human must read.",
+    "why_that_matters": "Enforcing hard safety and logic boundaries directly in automated gates stops subtle rule breaks instead of relying on tired human reviewers to spot them by eye.",
     "fundamental_limit": "boundary_constraint",
-    "simple_picture": "Verification effort grows faster than generation effort; unless automated checks filter out almost every bad draft, human review bandwidth caps total shipping speed.",
-    "disproof_test": "If teams shipping large production software merged unverified agent code straight to live users with zero automated tests or file boundaries and kept outage rates flat or lower, this boundary-constraint diagnosis would be proved wrong."
+    "simple_picture": "Running compilers, property checkers, and isolated test rooms on every draft removes broken edits automatically before a human reviewer ever opens the pull request.",
+    "disproof_test": "If adding ownership lists and automated property checks fails to cut escaped production bugs by at least 20 percent—or costs more hours to maintain than it saves in review—the gate design fails."
   },
   "familiar_situation": "Airport baggage scanners automatically flag prohibited items so human officers only open flagged bags instead of hand-searching every suitcase.",
   "what_analogy_does_not_preserve": "Baggage rules are relatively static, whereas software invariants evolve as product requirements change.",
-  "answer_changing_condition": "For throwaway one-person scripts or quick prototypes where a bug has zero customer or financial cost, heavy test harnesses and ownership maps add needless overhead.",
+  "answer_changing_condition": "Automated gates only enforce rules that someone wrote down. Unstated product goals, trade-offs, and system architecture still require human design review.",
   "transfer_puzzle": {
     "scenario": "A legal team uses software to draft 500 supplier contracts per day instead of 20, but senior counsel must still manually verify liability caps on every page.",
     "question": "Where is the true bottleneck, and what boundary tool removes it?"
@@ -156,7 +156,7 @@
       "what_changed": "Verification pipelines pair LLM code generators with machine-checked proof assistants and auto-active SMT verifiers (Dafny, Verus/Rust, Lean 4) in iterative repair loops.",
       "academia_signal": "Formal-methods and ML benchmarks (Vericoding 2025–2026, Stanford VeriBench at NeurIPS 2026, VERINA, ATLAS, SpecSyn) measure language program + prover loops, finding off-the-shelf success of 82% in Dafny, 44% in Verus/Rust, and 27% in Lean 4.",
       "industrial_lab_signal": "Research labs pair frontier reasoning models with logical rule checking/auto-active verifiers (Dafny, Verus) and interactive provers (Lean 4); a Nov 2026 Dafny study verified 37 complex graph/transition algorithms (including Hopcroft-Tarjan triconnectivity) in hours to days.",
-      "industry_signal": "While whole-program proofs remain rare in CRUD apps, safety-critical infrastructure, ledger, and kernel teams adopt strong types, property-based testing, and targeted formal invariants because they are the only zero-false-positive gates that scale with 10× agent diff volume.",
+      "industry_signal": "While whole-program proofs remain rare in CRUD apps, safety-critical infrastructure, ledger, and OS-core teams adopt strong types, property-based testing, and targeted formal invariants because they are the only zero-false-positive gates that scale with 10× agent diff volume.",
       "gap_diagnosis": "Unit tests only sample a few paths and language program security reviewers drown teams in 82–86% false positives; neuro-symbolic verifiers eliminate false alarms completely, but shift the human bottleneck to authoring and auditing non-vacuous formal specifications.",
       "disproof_test": "If LLM-generated proofs routinely passed Dafny/Verus/Lean checking while violating the stated invariant, or if formal spec authoring always cost more than production outage risk in critical modules, vericoding would not pay off.",
       "source_sha256": "7fd1eb790c998125"
@@ -185,7 +185,7 @@
       "academia_signal": "Software-engineering research (Google ACM FSE 2025, arXiv:2504.09691) demonstrates that pairing static change-location discovery with language program edits scales to 500M+ LOC codebases where pure long-context agents fail.",
       "industrial_lab_signal": "Google's year-long Ads migration study (39 migrations, 595 CLs, 93,574 edits) generated 74.45% of code changes and 69.46% of edits via language programs, cutting total migration time by ~50%.",
       "industry_signal": "Enterprise teams at Stripe (10k-LOC Scala-to-Java in 4 days) and Uber (Java-to-Kotlin timeline halved from 8 to 4 years) converge on hybrid AST + language program + compiler/test pipelines rather than end-to-end autonomous rewrites.",
-      "gap_diagnosis": "Hype around 1M-token context windows tempts teams to point pure language program agents at legacy monorepos, yet production migrations consistently show deterministic static analysis is required for 100% call-site recall while language programs shine on localized idiomatic rewrites.",
+      "gap_diagnosis": "Hype around 1M-word-piece context windows tempts teams to point pure language program agents at legacy monorepos, yet production migrations consistently show deterministic static analysis is required for 100% call-site recall while language programs shine on localized idiomatic rewrites.",
       "disproof_test": "If a pure long-context LLM without deterministic AST/call-graph discovery matched hybrid AST+LLM pipelines in recall, build-pass rate, and migration speed on a 100M+ LOC monorepo, deterministic discovery would be unnecessary.",
       "source_sha256": "3281281f500e9b0f"
     },
@@ -213,7 +213,7 @@
       "academia_signal": "Inference-systems work shows multi-turn agent loops incur quadratic O(T^2) cumulative prompt-reading traffic over growing context histories, making saved prompt memory reuse and speculative/parallel editing decisive for latency and cost.",
       "industrial_lab_signal": "Providers ship ~90% prompt-cache read discounts ($0.10/M -> $0.01/M on Haiku 5.5 & Inception Mercury 3; $5/M -> $0.50/M on frontier tiers) alongside parallel diffusion coders (Mercury 3) and fast-apply agents (Cursor Composer 2.5).",
       "industry_signal": "Teams running 50–200 turn coding loops see bills spike 5–10× when harnesses mutate early system prompts (breaking prefix cache hits) or send routine grep/edit turns to frontier reasoning models.",
-      "gap_diagnosis": "Prompt-level 'optimization' often ignores inference physics: Lab 5 demonstrates that over an 80-turn session (4.44M cumulative input tokens), keeping a byte-identical prefix plus 65% fast-model routing slashes cost by 89.7% ($22.88 -> $2.36).",
+      "gap_diagnosis": "Prompt-level 'optimization' often ignores inference physics: Lab 5 demonstrates that over an 80-turn session (4.44M cumulative input word pieces), keeping a byte-identical prefix plus 65% fast-model routing slashes cost by 89.7% ($22.88 -> $2.36).",
       "disproof_test": "If mutating line 1 of the system prompt on every turn of an 80-turn coding session produced the same API cost and latency as keeping an immutable cached prefix, prefix stability would not govern agent economics.",
       "source_sha256": "575267d74e1e3a0c"
     },
@@ -271,21 +271,21 @@
     }
   ],
   "outlook_3_to_5_years": {
-    "what_changes_2027_2028": "Standard development workflows require every automated code update to arrive with replayable test logs, strict file-scope receipts, and automated security scans already green.",
-    "next_bottleneck_2028_2030": "Once unit tests and migrations are largely automated, the real bottleneck becomes writing unambiguous specifications for messy business rules and cross-service integrations.",
-    "what_stays_hard_through_2031": "Deciding what a product should actually do for real customers — and catching hidden flaws in the specification itself — remains a human responsibility.",
-    "horizon_2031_picture": "Engineers define clear behavioral rules, safety limits, and test suites; automated factories draft, test, and repair changes inside locked rooms until every check passes."
+    "what_changes_2027_2028": "Engineering teams shift from reading raw automated edits line by line to writing explicit change rules, automated property checks, and isolated test rooms that filter drafts automatically.",
+    "next_bottleneck_2028_2030": "Stating exact business intent and keeping ownership rule lists current as products evolve becomes the primary bottleneck for senior engineers.",
+    "what_stays_hard_through_2031": "Automated gates only enforce rules that someone explicitly specified. Unstated product trade-offs and long-term architecture remain human decisions.",
+    "horizon_2031_picture": "Routine bug fixes, migrations, and test updates pass through automated verified pipelines while engineers focus on system rules, security boundaries, and product design."
   },
   "commercial_opportunities": {
-    "who_buys": "Software engineering leaders, security teams, enterprise IT groups modernizing legacy codebases, and regulated industries requiring full change audit trails.",
-    "winning_products": "Isolated replay test rooms, automated specification-to-test generators, file-authority and permission gates, and legacy migration factories with exact equivalence checks.",
-    "moat_vs_commodity": "Basic code autocomplete is rapidly becoming free and bundled; lasting value sits in deep test harnesses, replayable verification environments, and organization-wide boundary enforcement.",
-    "value_driver": "Buyers measure shorter time from ticket to verified release, fewer production rollbacks, and fewer senior engineering hours lost to reviewing noisy drafts."
+    "who_buys": "Mid-to-large engineering organizations, enterprise modernization teams, and security-strict fintech, healthcare, and infrastructure companies.",
+    "winning_products": "Ownership-rule checkers, automated property-test generators, isolated replay test rooms for coding agents, and verified legacy-code migration pipelines.",
+    "moat_vs_commodity": "Raw code autocomplete becomes built-in and cheap. Verifiable merge gates that cut escaped production bugs and human review hours command lasting enterprise budgets.",
+    "value_driver": "Buyers pay for faster safe releases and lower incident rates, not for generating more lines of unchecked code."
   },
   "sources": [
     {
       "path": "content/canonical/04-ai-native-software-factories-and-vericoding.md",
-      "sha256": "443f1005254a956bcb231bc88f0067a4dcb59a889fed6aee26741e6e6f1470b5",
+      "sha256": "acd0828143310e995e8b13e731b7222530df8f576a2737c120916a967e29590a",
       "inspection_scope": "complete_source_read"
     },
     {
@@ -298,5 +298,31 @@
       "sha256": "16d30e9cfc33c1b8391a5284d239e09afcef696e757b04e89bd2c4e28d007820",
       "inspection_scope": "complete_source_read"
     }
-  ]
+  ],
+  "section_headers": {
+    "core": [
+      "Unverified Code Velocity Overwhelms Reviewers and Leaks Silent Bugs Into Production",
+      "Generating thousands of lines in minutes shifts the real work onto tired human reviewers unless automated checks enforce hard boundaries first."
+    ],
+    "diagnosis": [
+      "Review Bottlenecks Turn Cheap Code Generation Into Costly Outages",
+      "Why clean-looking automated edits pass quick human glances while breaking hidden security or state rules."
+    ],
+    "whys": [
+      "Raw Code Speed Hits the Hard Wall of Verification and Permission Boundaries",
+      "Five causal steps from fast automated edits down to review arithmetic, edge-case coverage, and hard permission limits."
+    ],
+    "boundary": [
+      "Automated Code Gates Enforce Explicit Rules While Humans Still Own Product Intent",
+      "The exact boundary where automated verification stops and the deployment test that disproves gate value."
+    ],
+    "outlook": [
+      "Continuous Verification Pipelines Replace Line-by-Line Code Review Through 2031",
+      "Routine bug fixes, migrations, and test updates flow through isolated check pipelines with machine-checked proof logs."
+    ],
+    "commercial": [
+      "Engineering Leaders Pay for Fewer Outages Rather Than More Lines of Code",
+      "Enterprise software buyers fund automated test harnesses, permissioned merge gates, and verifiable regression checks."
+    ]
+  }
 }

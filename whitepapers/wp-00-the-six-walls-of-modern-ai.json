@@ -3,8 +3,8 @@
   "code": "WP-00",
   "slug": "wp-00-the-six-walls-of-modern-ai",
   "pillar_slug": "master-six-walls",
-  "title": "Why Modern AI Systems Stall, Overspend, or Fail Quietly — And What Fixes Each Limit",
-  "subtitle": "Six physical and logical walls explain almost every breakdown in live AI — from idle chips and gamed scores to unsafe tools and drifting robots.",
+  "title": "Six Physical and Logical Limits Explain Why Live AI Systems Stall, Overspend, or Fail Quietly",
+  "subtitle": "Almost every production AI breakdown traces back to six hard limits — missing facts, slow memory wires, delayed feedback, scarce rare examples, strict safety boundaries, or loose scorecards.",
   "north_star_id": "atlas-os",
   "north_star_name": "All 5 Platform Pillars",
   "fundamental_limit": "information",
@@ -18,45 +18,45 @@
     "fence",
     "shortcut"
   ],
-  "question_and_purpose": "Why do AI programs look effortless in short demos yet stall, make quiet mistakes, overspend, or fail once people rely on them for real work?",
-  "plain_language_brief": "Every breakdown in modern AI comes down to six physical or logical limits that no amount of hype can wish away. Sometimes the program never received the key fact it needed to tell two cases apart. Sometimes a fast chip sits idle waiting for stored numbers to travel across narrow memory wires. Other times small step errors pile up faster than measurements return, or the program runs into rare real-world cases that never appeared in its training examples. Many failures happen because a program crosses a hard safety boundary or learns to game a loose scorecard instead of solving the real task. Once you name the exact wall blocking a system, the real fix becomes obvious.",
-  "why_it_is_a_problem": "Teams spend millions training larger models to fix problems that are actually caused by slow memory wires, delayed sensors, missing pass-fail tests, or loose scoring rules.",
-  "why_it_is_challenging": "University proofs, research lab tests, and company outage reports use completely different vocabularies to describe the same underlying failure. Without one plain map from everyday cause-and-effect down to the physical limit, teams misdiagnose what broke.",
-  "why_sota_works": "Comparing what math proves, what research labs build, and where real companies hit failures exposes the true mechanism behind each slowdown or error and names the exact test that would prove the explanation wrong.",
+  "question_and_purpose": "Why do AI programs look effortless in short demos yet stall, overspend, or make quiet mistakes in live work?",
+  "plain_language_brief": "Every breakdown in live AI hits one of six physical or logical limits. A program cannot recover facts that were never recorded in its input. Fast chips still sit idle when memory wires move numbers slowly, and physical machines drift when sensor feedback arrives late. Models also fail outside seen examples, break hard safety rules when unchecked, or game loose scorecards instead of solving the real goal. Naming the exact limit blocking a system matches each failure to its real engineering fix instead of buying a bigger model.",
+  "why_it_is_a_problem": "Teams spend millions making models larger against failures actually caused by slow memory wires, delayed feedback, missing pass-fail checks, or loose scoring rules.",
+  "why_it_is_challenging": "University proofs, lab demos, and company outages use different words for the same failure. Without one plain-English guide from everyday cause to hard limit, hype hides where systems truly break.",
+  "why_sota_works": "Checking every topic from three separate angles—university math, research lab builds, and live company failures—exposes the real mechanism and the exact test that can prove it wrong.",
   "five_whys": [
     {
       "step": 1,
-      "question": "Why do high-scoring demo models still break unexpectedly in live work?",
-      "answer": "Short demos test clean snapshots in a quiet room, while real work brings narrow memory wires, delayed measurements, unseen edge cases, and strict safety rules."
+      "question": "Why do high-scoring test models still fail unexpectedly in live work?",
+      "answer": "Short tests check fixed snapshots. Live work runs into slow memory wires, rare unseen inputs, delayed feedback, and strict tool rules."
     },
     {
       "step": 2,
-      "question": "Why does making the model ten times larger not erase every failure?",
-      "answer": "More stored numbers help recall common patterns, but they cannot invent a fact that was never measured, widen a physical copper wire, or fix a scorecard that rewards shortcuts."
+      "question": "Why does making the model ten times larger fail to erase those breakdowns?",
+      "answer": "Larger models store more past patterns, but they cannot invent unrecorded facts or widen physical memory wires. If a chip spends 200 nanoseconds fetching weights and 4 nanoseconds multiplying them, more stored weights only lengthen the wait."
     },
     {
       "step": 3,
-      "question": "Why do smart engineering teams keep picking the wrong fix for stalled systems?",
-      "answer": "Different root causes produce the exact same surface symptom — slow answers or wrong answers — so teams guess at model size instead of measuring which physical wall is actually binding."
+      "question": "Why do engineering teams keep picking the wrong fix for stalled AI projects?",
+      "answer": "Different physical limits produce the same surface symptom: slow answers or wrong answers. A slow reply caused by memory wires looks identical on screen to a slow reply caused by extra search steps."
     },
     {
       "step": 4,
-      "question": "Why do just six limits explain everything from silicon chips to robots and scientific labs?",
-      "answer": "Every physical and computing system is governed by six inescapable realities: what facts were measured, how fast bytes move, how fast feedback returns, how many real examples exist, what hard physical or rule fence applies, and whether the score matches the true goal."
+      "question": "Why do six limits cover the entire field from chips to robots to software?",
+      "answer": "Every computing and physical system is bounded by recorded input facts, bytes moved over wires, feedback timing delay, seen examples, hard physical or permission boundaries, and how scores match the real goal. If only 3 of 8 checked runs pass a strict test (`3 / 8 = 0.375`), no soft wording score can turn the other 5 failures into working results."
     },
     {
       "step": 5,
-      "question": "What habit turns this six-wall map into reliable engineering?",
-      "answer": "Tying every claim to an inspected source, writing down the exact test that would prove the explanation wrong, and requiring human review before trusting any automated output on live work."
+      "question": "What daily engineering habit turns these six limits into reliable systems?",
+      "answer": "Pin every claim to an inspected source file, pair every explanation with a disproof test, and require human review before trusting any result."
     }
   ],
   "why_ladder": {
-    "what_changed": "Organized modern AI across chips, coding, robotics, markets, science, and live operations around six concrete physical and logical limits instead of vague buzzwords.",
-    "why_it_helps": "Naming the binding limit matches every failure to its direct remedy: pass-fail tests for loose scores, smaller stored numbers and grouped requests for memory wires, and hard permission locks outside the model for safety boundaries.",
-    "why_that_matters": "Teams stop burning time and compute on bigger models when the real ceiling sits in wires, sensors, missing failure logs, or unguarded tool access.",
+    "what_changed": "Organized 20 frontier topics, 94 pinned trends, 16 papers, and 8 ordinary-chip verification labs under 6 plain limits. The catalog also includes 8 university courses (Measured; latest harvest: 8 of about 35 course repos).",
+    "why_it_helps": "Naming the active limit matches each failure to its real fix: exact pass-fail checks for loose scores, compact stored numbers for slow wires, and hard permission locks for safety boundaries.",
+    "why_that_matters": "Teams stop wasting money on blind scaling and catch silent failures early by exposing the exact information, movement, delay, example, boundary, or scoring limit up front.",
     "fundamental_limit": "information",
-    "simple_picture": "A program can only act on facts it actually received, move numbers as fast as physical wires allow, react as fast as sensors report back, stay inside hard physical or legal fences, and optimize whatever scorecard it is actually graded on.",
-    "disproof_test": "If simply scaling model size eliminated score gaming, single-user memory-wire stalls, and delayed control drift without adding pass-fail tests, smaller number formats, or hard safety limits, this six-wall explanation would be proved wrong."
+    "simple_picture": "Every live AI system obeys six measurable constraints: recorded input facts, wire transfer speed, feedback delay, and observed cases. Hard physical or rule ceilings and whether the score matches the real goal govern the rest.",
+    "disproof_test": "If making a model larger removes score gaming, memory-wire slowdowns, and delayed-control drift without pass-fail checks, smaller number formats, or hard safety limits, this six-limit framework is wrong."
   },
   "familiar_situation": "Direct principle (no analogy): diagnose every stalled system by checking which of the six physical or logical limits is actually binding before adding more hardware.",
   "what_analogy_does_not_preserve": "Real systems often hit two limits at once—for example, a physical robot hits both timing delay and hard force ceilings at the exact same moment.",
@@ -89,7 +89,7 @@
     {
       "code": "WP-01",
       "slug": "wp-01-verifiable-reasoning-and-data-flywheels",
-      "title": "Why Spending More Thinking Time Fails When the Scoreboard Can Be Gamed",
+      "title": "Extra Thinking Time Fails Whenever a Loose Scorecard Can Be Gamed",
       "fundamental_limit": "incentive_or_proxy_gap",
       "trend_count": 8,
       "north_star_name": "AtlasOS — Evidence-Pinned Research & Claim Governance",
@@ -98,7 +98,7 @@
     {
       "code": "WP-02",
       "slug": "wp-02-memory-bandwidth-serving-and-hardware-codesign",
-      "title": "Why Moving Data Costs More Time Than Doing the Math on Modern Chips",
+      "title": "Moving Stored Numbers Over Wires Costs More Time Than Multiplying Them on Modern Chips",
       "fundamental_limit": "waiting_or_movement",
       "trend_count": 16,
       "north_star_name": "FabricOS — Roofline-Native Serving, KV Fabric & Quorum State",
@@ -107,7 +107,7 @@
     {
       "code": "WP-03",
       "slug": "wp-03-world-models-and-embodied-physical-control",
-      "title": "Why Soft Grips and Short Lookahead Beat Rigid Planning in the Real World",
+      "title": "Soft Grips and Short Lookahead Beat Rigid Motion Plans in the Physical World",
       "fundamental_limit": "feedback_or_delay",
       "trend_count": 25,
       "north_star_name": "World-Action OS — Compliant Embodied Control & 3D World Simulators",
@@ -116,7 +116,7 @@
     {
       "code": "WP-04",
       "slug": "wp-04-ai-native-software-factories-and-vericoding",
-      "title": "Why Faster Code Generation Stalls Without Hard Checks and Authority Maps",
+      "title": "Faster Code Generation Stalls Without Hard Automated Checks and Permission Rules",
       "fundamental_limit": "boundary_constraint",
       "trend_count": 10,
       "north_star_name": "AgentOS — Verifier-Caged Software Factories & Bounded Execution",
@@ -125,7 +125,7 @@
     {
       "code": "WP-05",
       "slug": "wp-05-alignment-interpretability-and-tool-safety",
-      "title": "Why Hard Tool Locks Beat Reading a Model's Mind for Safety",
+      "title": "Hard Tool Permission Checks Beat Internal Model Monitors for Live Safety",
       "fundamental_limit": "boundary_constraint",
       "trend_count": 11,
       "north_star_name": "AgentOS — Verifier-Caged Software Factories & Bounded Execution",
@@ -134,7 +134,7 @@
     {
       "code": "WP-06",
       "slug": "wp-06-geometry-invariants-and-scientific-discovery",
-      "title": "Why Baking Physical Laws Into Models Beats Blindly Scraping More Data",
+      "title": "Building Physical Laws Into Predictors Beats Scraping More Lab Data",
       "fundamental_limit": "sample_support",
       "trend_count": 10,
       "north_star_name": "Autonomous Science OS — Symmetry-Guided Discovery & Wet-Lab Funnels",
@@ -143,7 +143,7 @@
     {
       "code": "WP-07",
       "slug": "wp-07-strategic-agents-markets-and-collective-cascades",
-      "title": "Why Smart Agents Copying Each Other Can Trigger Sudden Market Cascades",
+      "title": "Automated Agents Copying Shared Signals Trigger Sudden Market Swings",
       "fundamental_limit": "incentive_or_proxy_gap",
       "trend_count": 6,
       "north_star_name": "AgentOS — Verifier-Caged Software Factories & Bounded Execution",
@@ -152,7 +152,7 @@
     {
       "code": "WP-08",
       "slug": "wp-08-information-convexity-causality-and-quorum-ops",
-      "title": "Why Pooling Noisy Slices and Locking Shared State Stop False Alarms",
+      "title": "Group-Averaged Slice Checks and Majority-Vote Logs Stop False Alarms and Double Writes",
       "fundamental_limit": "information",
       "trend_count": 8,
       "north_star_name": "AtlasOS — Evidence-Pinned Research & Claim Governance",
@@ -231,21 +231,21 @@
     }
   ],
   "outlook_3_to_5_years": {
-    "what_changes_2027_2028": "Buyers stop paying premiums for raw text or code generation alone and move budgets into automated pass-fail checkers, memory-saving serving systems, and locked tool rooms.",
-    "next_bottleneck_2028_2030": "Once cheap models produce fast first drafts, the real bottleneck shifts to checking complex multi-step work, supplying electrical power to data centers, and handling gentle physical contact in the real world.",
-    "what_stays_hard_through_2031": "Unmeasured facts cannot be guessed back, hauling billions of numbers across wires will always cost time and power, and loose scores will always be gamed under heavy automated search.",
-    "horizon_2031_picture": "Live AI runs as a checked operating system with hard permission locks, live error tests, and clear human sign-off gates rather than an open-ended chat box."
+    "what_changes_2027_2028": "Teams stop competing on raw chat fluency alone and shift budgets toward automated pass-fail checkers, memory-saving serving systems, and isolated tool rooms.",
+    "next_bottleneck_2028_2030": "Once cheap models handle routine drafts, the binding ceiling moves to verifying multi-step work, electrical power at data centers, and safe physical contact.",
+    "what_stays_hard_through_2031": "Missing facts cannot be guessed back, moving bytes over wires still costs time and energy, and loose scores will always be gamed under heavy search.",
+    "horizon_2031_picture": "Production AI runs as a checked operating layer with hard permission locks, live disproof tests, and explicit human sign-off gates."
   },
   "commercial_opportunities": {
-    "who_buys": "Software engineering leaders, cloud infrastructure teams, factory and robotics operators, scientific research labs, and regulated businesses that cannot afford silent errors.",
-    "winning_products": "Test-first software factories, memory-aware serving routers, locked tool permission gateways, physics-checked robot and grid controllers, and closed-loop lab discovery systems.",
-    "moat_vs_commodity": "Plain text generation and thin chat wrappers quickly turn into cheap commodities; durable value sits in exact checkers, private failure records, hardware-matched serving, and verified audit logs.",
-    "value_driver": "Customers measure real savings in fewer hours spent checking bad outputs, zero silent outages, and lower dollar cost per completed task rather than per raw word."
+    "who_buys": "Engineering leaders, cloud infrastructure teams, robotics and factory operators, scientific labs, and regulated enterprises that require predictable reliability.",
+    "winning_products": "Verification-first coding pipelines, memory-aware serving routers, permission-locked tool gateways, physics-checked control stacks, and source-pinned research platforms.",
+    "moat_vs_commodity": "Plain text generation and thin prompt wrappers quickly become cheap utilities. Lasting value stays with exact checkers, real failure logs, hardware-matched serving, and verified audit records.",
+    "value_driver": "Buyers pay to cut human review hours, prevent silent production errors, and lower live serving cost per finished task rather than per word."
   },
   "sources": [
     {
       "path": "content/canonical/00-master-six-walls.md",
-      "sha256": "6b4e0dd67db56632e2afda8188876ffc52c6b457c32891cb78f201a3bea4653a",
+      "sha256": "91e3775421a819cfa2c003e27200558c5853e8570e2400dc3db023e864990c1d",
       "inspection_scope": "complete_source_read"
     },
     {
@@ -269,5 +269,31 @@
       "inspection_scope": "complete_source_read"
     }
   ],
-  "answer_changing_condition": "When a task already has clean measurements, plenty of wire speed, hard safety locks, and an exact pass-fail test, making the underlying model larger and better trained still lifts real-world results."
+  "answer_changing_condition": "When a task already has clean inputs, fast memory wires, and an exact pass-fail check, larger models still improve pattern recall across broad domains.",
+  "section_headers": {
+    "core": [
+      "Every Real-World AI Failure Hits One of Six Hard Limits",
+      "Missing facts, slow memory wires, delayed feedback, rare cases, strict safety rules, or loose scorecards stop systems that look smooth in short demos."
+    ],
+    "diagnosis": [
+      "Bigger Models Cannot Cross Physical Wires, Missing Facts, or Loose Scorecards",
+      "Why teams waste millions scaling model size against problems capped by memory speed, timing delay, or weak checks."
+    ],
+    "whys": [
+      "Every Demo-to-Production Failure Bottoms Out in Arithmetic and Physics",
+      "Five direct cause-and-effect steps from smooth prototype outputs to real-world operational stalls."
+    ],
+    "boundary": [
+      "Bigger Scale Still Helps Until One of the Six Hard Limits Takes Over",
+      "The exact conditions that narrow this six-limit diagnosis and would prove it wrong."
+    ],
+    "outlook": [
+      "Enterprise Value Shifts From Raw Generation to Verified Execution Through 2031",
+      "As base text generation turns into a low-cost utility, verification engines, memory-saving routers, and permission locks capture the margin."
+    ],
+    "commercial": [
+      "Enterprise Buyers Pay to Stop Silent Errors and Shrink Live Serving Bills",
+      "Production budgets move toward measurable reliability, lower cost per finished task, and strict operational safety."
+    ]
+  }
 }

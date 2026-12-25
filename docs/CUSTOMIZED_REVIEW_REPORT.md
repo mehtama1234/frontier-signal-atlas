@@ -6,15 +6,15 @@ Every whitepaper (`WP-00`–`WP-08`) and conference slide deck (`DECK-00`–`DEC
 
 | Code | Title | PDF Pages | Avg / Max Sent | 5-Whys | Clichés / Circular | Trends | Review Gate | Verdict |
 |---|---|---:|---:|---:|---:|---:|---|---|
-| **WP-00** | The Six Walls of Modern AI | 8 | 17.8 / 24 | 5/5 | 0 / 0 | 94 | `claims_allowed=false` | **PASS** |
-| **WP-01** | Why Spending More Thinking Time Fails When the | 13 | 21.0 / 27 | 5/5 | 0 / 0 | 8 | `claims_allowed=false` | **PASS** |
-| **WP-02** | Why Moving Data Costs More Time Than Doing the | 17 | 25.0 / 30 | 5/5 | 0 / 0 | 16 | `claims_allowed=false` | **PASS** |
-| **WP-03** | Why Soft Grips and Short Lookahead Beat Rigid  | 24 | 25.0 / 30 | 5/5 | 0 / 0 | 25 | `claims_allowed=false` | **PASS** |
-| **WP-04** | Why Faster Code Generation Stalls Without Hard | 16 | 24.3 / 30 | 5/5 | 0 / 0 | 10 | `claims_allowed=false` | **PASS** |
-| **WP-05** | Why Hard Tool Locks Beat Reading a Model's Min | 16 | 15.0 / 18 | 5/5 | 0 / 0 | 11 | `claims_allowed=false` | **PASS** |
-| **WP-06** | Why Baking Physical Laws Into Models Beats Bli | 15 | 23.0 / 34 | 5/5 | 0 / 0 | 10 | `claims_allowed=false` | **PASS** |
-| **WP-07** | Why Smart Agents Copying Each Other Can Trigge | 13 | 23.0 / 30 | 5/5 | 0 / 0 | 6 | `claims_allowed=false` | **PASS** |
-| **WP-08** | Why Pooling Noisy Slices and Locking Shared St | 13 | 24.2 / 35 | 5/5 | 0 / 0 | 8 | `claims_allowed=false` | **PASS** |
+| **WP-00** | Six Physical and Logical Limits Explain Why Li | 9 | 17.6 / 22 | 5/5 | 0 / 0 | 94 | `claims_allowed=false` | **PASS** |
+| **WP-01** | Extra Thinking Time Fails Whenever a Loose Sco | 14 | 20.3 / 24 | 5/5 | 0 / 0 | 8 | `claims_allowed=false` | **PASS** |
+| **WP-02** | Moving Stored Numbers Over Wires Costs More Ti | 18 | 24.0 / 28 | 5/5 | 0 / 0 | 16 | `claims_allowed=false` | **PASS** |
+| **WP-03** | Soft Grips and Short Lookahead Beat Rigid Moti | 24 | 20.3 / 25 | 5/5 | 0 / 0 | 25 | `claims_allowed=false` | **PASS** |
+| **WP-04** | Faster Code Generation Stalls Without Hard Aut | 16 | 18.3 / 25 | 5/5 | 0 / 0 | 10 | `claims_allowed=false` | **PASS** |
+| **WP-05** | Hard Tool Permission Checks Beat Internal Mode | 17 | 17.3 / 23 | 5/5 | 0 / 0 | 11 | `claims_allowed=false` | **PASS** |
+| **WP-06** | Building Physical Laws Into Predictors Beats S | 15 | 16.0 / 17 | 5/5 | 0 / 0 | 10 | `claims_allowed=false` | **PASS** |
+| **WP-07** | Automated Agents Copying Shared Signals Trigge | 13 | 16.0 / 26 | 5/5 | 0 / 0 | 6 | `claims_allowed=false` | **PASS** |
+| **WP-08** | Group-Averaged Slice Checks and Majority-Vote  | 13 | 16.3 / 20 | 5/5 | 0 / 0 | 8 | `claims_allowed=false` | **PASS** |
 
 ## 2. Conference & Investor Slide Decks — 16:9 Coffee & Cream PDFs (8/8 Audited · 99 Slides)
 

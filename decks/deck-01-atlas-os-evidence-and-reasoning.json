@@ -222,7 +222,7 @@
   "sources": [
     {
       "path": "content/canonical/01-verifiable-reasoning-and-data-flywheels.md",
-      "sha256": "7561ca24e6349926db26b8a0d3034e3eab19026221ee747868da879e64b536bf",
+      "sha256": "4beb4d0c221547f94d5cd9bc99783234ce92af68e3e81760938be3cb4cbcc08b",
       "inspection_scope": "complete_source_read"
     },
     {

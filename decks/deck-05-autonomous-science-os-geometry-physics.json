@@ -107,7 +107,7 @@
         "key": "geometry-invariants-and-scientific-discovery"
       },
       "timing_min": 3.0,
-      "speaker_notes": "Gap for long-context attention (`sha256:715a9984`). Direct links between all parts of the input stopped early words from fading and allowed parallel training. Inputs now grow to whole codebases and long agent logs. Moving the model's saved notes between memory levels then becomes the main wait. Gap for symmetry priors (`sha256:805b4054`). Exact symmetry cuts the data needed in 3D problems. But custom symmetry math often runs slower on standard chips than plain transformers, the common AI model design. So teams trade scarce data against chip speed."
+      "speaker_notes": "Gap for long-context attention (`sha256:715a9984`). Direct links between all parts of the input stopped early words from fading and allowed parallel training. Inputs now grow to whole codebases and long agent logs. Moving the model's saved notes between memory levels then becomes the main wait. Gap for symmetry priors (`sha256:805b4054`). Exact symmetry cuts the data needed in 3D problems. But custom symmetry math often runs slower on standard chips than standard attention-based AI models. So teams trade scarce data against chip speed."
     },
     {
       "number": 6,
@@ -222,7 +222,7 @@
   "sources": [
     {
       "path": "content/canonical/06-geometry-invariants-and-scientific-discovery.md",
-      "sha256": "a2312173e082edd262e7d6ab4314651102950d5e887843e5a23329d85fcbd7ce",
+      "sha256": "bed4a88656a9ea85d380543e1abd5dd7dad303631e90aa5d975453610e297f64",
       "inspection_scope": "complete_source_read"
     },
     {

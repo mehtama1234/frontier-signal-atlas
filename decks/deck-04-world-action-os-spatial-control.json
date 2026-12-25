@@ -101,7 +101,7 @@
         "Receding-Horizon Control with Learned World Models: plan a few steps ahead, act one step, then plan again. Status: in use at companies. Limit: late feedback.",
         "Generative Diffusion for Multimodal Robot & Media Control: making actions through many small clean-up steps that start from noise. Status: growing fast. Limit: what the data can tell.",
         "Compounding Error & Distribution Shift in Imitation Learning: a robot that copies people drifts into states it never saw. Status: held up by an unsolved problem. Limit: too few examples.",
-        "Compact-State Joint-Embedding Predictors (JEPA) vs. Pixel-Space World Models: predicting a short summary of the scene, not every pixel. Status: growing fast. Limit: score versus real goal."
+        "Compact-State Joint-Summary Predictors (JEPA) vs. Pixel-Space World Models: predicting a short summary of the scene, not every pixel. Status: growing fast. Limit: score versus real goal."
       ],
       "visual": {
         "kind": "three_lens",
@@ -227,7 +227,7 @@
   "sources": [
     {
       "path": "content/canonical/03-world-models-and-embodied-physical-control.md",
-      "sha256": "10f3b3b95c09b98b1805015c45801d18d06921e9e646412be4d9975fc4bcdfb9",
+      "sha256": "9efa02fb70287a1ce9c8b88d4aa3766bf1aeb0e1fa8fca842e9829c76dd7bceb",
       "inspection_scope": "complete_source_read"
     },
     {

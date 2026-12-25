@@ -212,15 +212,20 @@ def load_canonical_by_pillar() -> dict[str, dict[str, Any]]:
         sec_list = list(secs.items())
         # Map known sections by marker comments or order
         by_marker: dict[str, str] = {}
+        section_headers: dict[str, tuple[str, str]] = {}
         for h, content in sec_list:
             m = re.search(r"<!--\s*section:([a-z0-9_]+)\s*-->", content)
             if m:
+                sec_key = m.group(1)
                 cleaned = re.sub(r"<!--\s*section:[a-z0-9_]+\s*-->\s*", "", content).strip()
                 # Strip leading italic subheader line if present
                 cleaned_lines = cleaned.splitlines()
+                sub = ""
                 if cleaned_lines and cleaned_lines[0].startswith("*") and cleaned_lines[0].endswith("*"):
+                    sub = cleaned_lines[0].strip("*").strip()
                     cleaned = "\n".join(cleaned_lines[1:]).strip()
-                by_marker[m.group(1)] = cleaned
+                by_marker[sec_key] = cleaned
+                section_headers[sec_key] = (h.strip(), sub)
 
         diag = _extract_kv(by_marker.get("diagnosis", ""))
         bound = _extract_kv(by_marker.get("boundary", ""))
@@ -245,6 +250,7 @@ def load_canonical_by_pillar() -> dict[str, dict[str, Any]]:
             "fundamental_limit": meta.get("fundamental_limit", ""),
             "review_status": meta.get("review_status", "draft_awaiting_meaning_review"),
             "claims_allowed": bool(meta.get("claims_allowed", False)),
+            "section_headers": section_headers,
             "question_and_purpose": q_text,
             "plain_language_brief": " ".join(ans_lines).strip(),
             "why_it_is_a_problem": diag.get("Why It Is a Problem", ""),

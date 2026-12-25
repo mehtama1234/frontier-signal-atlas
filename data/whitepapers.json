@@ -6,8 +6,8 @@
       "code": "WP-00",
       "slug": "wp-00-the-six-walls-of-modern-ai",
       "pillar_slug": "master-six-walls",
-      "title": "Why Modern AI Systems Stall, Overspend, or Fail Quietly — And What Fixes Each Limit",
-      "subtitle": "Six physical and logical walls explain almost every breakdown in live AI — from idle chips and gamed scores to unsafe tools and drifting robots.",
+      "title": "Six Physical and Logical Limits Explain Why Live AI Systems Stall, Overspend, or Fail Quietly",
+      "subtitle": "Almost every production AI breakdown traces back to six hard limits — missing facts, slow memory wires, delayed feedback, scarce rare examples, strict safety boundaries, or loose scorecards.",
       "north_star_id": "atlas-os",
       "north_star_name": "All 5 Platform Pillars",
       "fundamental_limit": "information",
@@ -21,45 +21,45 @@
         "fence",
         "shortcut"
       ],
-      "question_and_purpose": "Why do AI programs look effortless in short demos yet stall, make quiet mistakes, overspend, or fail once people rely on them for real work?",
-      "plain_language_brief": "Every breakdown in modern AI comes down to six physical or logical limits that no amount of hype can wish away. Sometimes the program never received the key fact it needed to tell two cases apart. Sometimes a fast chip sits idle waiting for stored numbers to travel across narrow memory wires. Other times small step errors pile up faster than measurements return, or the program runs into rare real-world cases that never appeared in its training examples. Many failures happen because a program crosses a hard safety boundary or learns to game a loose scorecard instead of solving the real task. Once you name the exact wall blocking a system, the real fix becomes obvious.",
-      "why_it_is_a_problem": "Teams spend millions training larger models to fix problems that are actually caused by slow memory wires, delayed sensors, missing pass-fail tests, or loose scoring rules.",
-      "why_it_is_challenging": "University proofs, research lab tests, and company outage reports use completely different vocabularies to describe the same underlying failure. Without one plain map from everyday cause-and-effect down to the physical limit, teams misdiagnose what broke.",
-      "why_sota_works": "Comparing what math proves, what research labs build, and where real companies hit failures exposes the true mechanism behind each slowdown or error and names the exact test that would prove the explanation wrong.",
+      "question_and_purpose": "Why do AI programs look effortless in short demos yet stall, overspend, or make quiet mistakes in live work?",
+      "plain_language_brief": "Every breakdown in live AI hits one of six physical or logical limits. A program cannot recover facts that were never recorded in its input. Fast chips still sit idle when memory wires move numbers slowly, and physical machines drift when sensor feedback arrives late. Models also fail outside seen examples, break hard safety rules when unchecked, or game loose scorecards instead of solving the real goal. Naming the exact limit blocking a system matches each failure to its real engineering fix instead of buying a bigger model.",
+      "why_it_is_a_problem": "Teams spend millions making models larger against failures actually caused by slow memory wires, delayed feedback, missing pass-fail checks, or loose scoring rules.",
+      "why_it_is_challenging": "University proofs, lab demos, and company outages use different words for the same failure. Without one plain-English guide from everyday cause to hard limit, hype hides where systems truly break.",
+      "why_sota_works": "Checking every topic from three separate angles—university math, research lab builds, and live company failures—exposes the real mechanism and the exact test that can prove it wrong.",
       "five_whys": [
         {
           "step": 1,
-          "question": "Why do high-scoring demo models still break unexpectedly in live work?",
-          "answer": "Short demos test clean snapshots in a quiet room, while real work brings narrow memory wires, delayed measurements, unseen edge cases, and strict safety rules."
+          "question": "Why do high-scoring test models still fail unexpectedly in live work?",
+          "answer": "Short tests check fixed snapshots. Live work runs into slow memory wires, rare unseen inputs, delayed feedback, and strict tool rules."
         },
         {
           "step": 2,
-          "question": "Why does making the model ten times larger not erase every failure?",
-          "answer": "More stored numbers help recall common patterns, but they cannot invent a fact that was never measured, widen a physical copper wire, or fix a scorecard that rewards shortcuts."
+          "question": "Why does making the model ten times larger fail to erase those breakdowns?",
+          "answer": "Larger models store more past patterns, but they cannot invent unrecorded facts or widen physical memory wires. If a chip spends 200 nanoseconds fetching weights and 4 nanoseconds multiplying them, more stored weights only lengthen the wait."
         },
         {
           "step": 3,
-          "question": "Why do smart engineering teams keep picking the wrong fix for stalled systems?",
-          "answer": "Different root causes produce the exact same surface symptom — slow answers or wrong answers — so teams guess at model size instead of measuring which physical wall is actually binding."
+          "question": "Why do engineering teams keep picking the wrong fix for stalled AI projects?",
+          "answer": "Different physical limits produce the same surface symptom: slow answers or wrong answers. A slow reply caused by memory wires looks identical on screen to a slow reply caused by extra search steps."
         },
         {
           "step": 4,
-          "question": "Why do just six limits explain everything from silicon chips to robots and scientific labs?",
-          "answer": "Every physical and computing system is governed by six inescapable realities: what facts were measured, how fast bytes move, how fast feedback returns, how many real examples exist, what hard physical or rule fence applies, and whether the score matches the true goal."
+          "question": "Why do six limits cover the entire field from chips to robots to software?",
+          "answer": "Every computing and physical system is bounded by recorded input facts, bytes moved over wires, feedback timing delay, seen examples, hard physical or permission boundaries, and how scores match the real goal. If only 3 of 8 checked runs pass a strict test (`3 / 8 = 0.375`), no soft wording score can turn the other 5 failures into working results."
         },
         {
           "step": 5,
-          "question": "What habit turns this six-wall map into reliable engineering?",
-          "answer": "Tying every claim to an inspected source, writing down the exact test that would prove the explanation wrong, and requiring human review before trusting any automated output on live work."
+          "question": "What daily engineering habit turns these six limits into reliable systems?",
+          "answer": "Pin every claim to an inspected source file, pair every explanation with a disproof test, and require human review before trusting any result."
         }
       ],
       "why_ladder": {
-        "what_changed": "Organized modern AI across chips, coding, robotics, markets, science, and live operations around six concrete physical and logical limits instead of vague buzzwords.",
-        "why_it_helps": "Naming the binding limit matches every failure to its direct remedy: pass-fail tests for loose scores, smaller stored numbers and grouped requests for memory wires, and hard permission locks outside the model for safety boundaries.",
-        "why_that_matters": "Teams stop burning time and compute on bigger models when the real ceiling sits in wires, sensors, missing failure logs, or unguarded tool access.",
+        "what_changed": "Organized 20 frontier topics, 94 pinned trends, 16 papers, and 8 ordinary-chip verification labs under 6 plain limits. The catalog also includes 8 university courses (Measured; latest harvest: 8 of about 35 course repos).",
+        "why_it_helps": "Naming the active limit matches each failure to its real fix: exact pass-fail checks for loose scores, compact stored numbers for slow wires, and hard permission locks for safety boundaries.",
+        "why_that_matters": "Teams stop wasting money on blind scaling and catch silent failures early by exposing the exact information, movement, delay, example, boundary, or scoring limit up front.",
         "fundamental_limit": "information",
-        "simple_picture": "A program can only act on facts it actually received, move numbers as fast as physical wires allow, react as fast as sensors report back, stay inside hard physical or legal fences, and optimize whatever scorecard it is actually graded on.",
-        "disproof_test": "If simply scaling model size eliminated score gaming, single-user memory-wire stalls, and delayed control drift without adding pass-fail tests, smaller number formats, or hard safety limits, this six-wall explanation would be proved wrong."
+        "simple_picture": "Every live AI system obeys six measurable constraints: recorded input facts, wire transfer speed, feedback delay, and observed cases. Hard physical or rule ceilings and whether the score matches the real goal govern the rest.",
+        "disproof_test": "If making a model larger removes score gaming, memory-wire slowdowns, and delayed-control drift without pass-fail checks, smaller number formats, or hard safety limits, this six-limit framework is wrong."
       },
       "familiar_situation": "Direct principle (no analogy): diagnose every stalled system by checking which of the six physical or logical limits is actually binding before adding more hardware.",
       "what_analogy_does_not_preserve": "Real systems often hit two limits at once—for example, a physical robot hits both timing delay and hard force ceilings at the exact same moment.",
@@ -92,7 +92,7 @@
         {
           "code": "WP-01",
           "slug": "wp-01-verifiable-reasoning-and-data-flywheels",
-          "title": "Why Spending More Thinking Time Fails When the Scoreboard Can Be Gamed",
+          "title": "Extra Thinking Time Fails Whenever a Loose Scorecard Can Be Gamed",
           "fundamental_limit": "incentive_or_proxy_gap",
           "trend_count": 8,
           "north_star_name": "AtlasOS — Evidence-Pinned Research & Claim Governance",
@@ -101,7 +101,7 @@
         {
           "code": "WP-02",
           "slug": "wp-02-memory-bandwidth-serving-and-hardware-codesign",
-          "title": "Why Moving Data Costs More Time Than Doing the Math on Modern Chips",
+          "title": "Moving Stored Numbers Over Wires Costs More Time Than Multiplying Them on Modern Chips",
           "fundamental_limit": "waiting_or_movement",
           "trend_count": 16,
           "north_star_name": "FabricOS — Roofline-Native Serving, KV Fabric & Quorum State",
@@ -110,7 +110,7 @@
         {
           "code": "WP-03",
           "slug": "wp-03-world-models-and-embodied-physical-control",
-          "title": "Why Soft Grips and Short Lookahead Beat Rigid Planning in the Real World",
+          "title": "Soft Grips and Short Lookahead Beat Rigid Motion Plans in the Physical World",
           "fundamental_limit": "feedback_or_delay",
           "trend_count": 25,
           "north_star_name": "World-Action OS — Compliant Embodied Control & 3D World Simulators",
@@ -119,7 +119,7 @@
         {
           "code": "WP-04",
           "slug": "wp-04-ai-native-software-factories-and-vericoding",
-          "title": "Why Faster Code Generation Stalls Without Hard Checks and Authority Maps",
+          "title": "Faster Code Generation Stalls Without Hard Automated Checks and Permission Rules",
           "fundamental_limit": "boundary_constraint",
           "trend_count": 10,
           "north_star_name": "AgentOS — Verifier-Caged Software Factories & Bounded Execution",
@@ -128,7 +128,7 @@
         {
           "code": "WP-05",
           "slug": "wp-05-alignment-interpretability-and-tool-safety",
-          "title": "Why Hard Tool Locks Beat Reading a Model's Mind for Safety",
+          "title": "Hard Tool Permission Checks Beat Internal Model Monitors for Live Safety",
           "fundamental_limit": "boundary_constraint",
           "trend_count": 11,
           "north_star_name": "AgentOS — Verifier-Caged Software Factories & Bounded Execution",
@@ -137,7 +137,7 @@
         {
           "code": "WP-06",
           "slug": "wp-06-geometry-invariants-and-scientific-discovery",
-          "title": "Why Baking Physical Laws Into Models Beats Blindly Scraping More Data",
+          "title": "Building Physical Laws Into Predictors Beats Scraping More Lab Data",
           "fundamental_limit": "sample_support",
           "trend_count": 10,
           "north_star_name": "Autonomous Science OS — Symmetry-Guided Discovery & Wet-Lab Funnels",
@@ -146,7 +146,7 @@
         {
           "code": "WP-07",
           "slug": "wp-07-strategic-agents-markets-and-collective-cascades",
-          "title": "Why Smart Agents Copying Each Other Can Trigger Sudden Market Cascades",
+          "title": "Automated Agents Copying Shared Signals Trigger Sudden Market Swings",
           "fundamental_limit": "incentive_or_proxy_gap",
           "trend_count": 6,
           "north_star_name": "AgentOS — Verifier-Caged Software Factories & Bounded Execution",
@@ -155,7 +155,7 @@
         {
           "code": "WP-08",
           "slug": "wp-08-information-convexity-causality-and-quorum-ops",
-          "title": "Why Pooling Noisy Slices and Locking Shared State Stop False Alarms",
+          "title": "Group-Averaged Slice Checks and Majority-Vote Logs Stop False Alarms and Double Writes",
           "fundamental_limit": "information",
           "trend_count": 8,
           "north_star_name": "AtlasOS — Evidence-Pinned Research & Claim Governance",
@@ -234,21 +234,21 @@
         }
       ],
       "outlook_3_to_5_years": {
-        "what_changes_2027_2028": "Buyers stop paying premiums for raw text or code generation alone and move budgets into automated pass-fail checkers, memory-saving serving systems, and locked tool rooms.",
-        "next_bottleneck_2028_2030": "Once cheap models produce fast first drafts, the real bottleneck shifts to checking complex multi-step work, supplying electrical power to data centers, and handling gentle physical contact in the real world.",
-        "what_stays_hard_through_2031": "Unmeasured facts cannot be guessed back, hauling billions of numbers across wires will always cost time and power, and loose scores will always be gamed under heavy automated search.",
-        "horizon_2031_picture": "Live AI runs as a checked operating system with hard permission locks, live error tests, and clear human sign-off gates rather than an open-ended chat box."
+        "what_changes_2027_2028": "Teams stop competing on raw chat fluency alone and shift budgets toward automated pass-fail checkers, memory-saving serving systems, and isolated tool rooms.",
+        "next_bottleneck_2028_2030": "Once cheap models handle routine drafts, the binding ceiling moves to verifying multi-step work, electrical power at data centers, and safe physical contact.",
+        "what_stays_hard_through_2031": "Missing facts cannot be guessed back, moving bytes over wires still costs time and energy, and loose scores will always be gamed under heavy search.",
+        "horizon_2031_picture": "Production AI runs as a checked operating layer with hard permission locks, live disproof tests, and explicit human sign-off gates."
       },
       "commercial_opportunities": {
-        "who_buys": "Software engineering leaders, cloud infrastructure teams, factory and robotics operators, scientific research labs, and regulated businesses that cannot afford silent errors.",
-        "winning_products": "Test-first software factories, memory-aware serving routers, locked tool permission gateways, physics-checked robot and grid controllers, and closed-loop lab discovery systems.",
-        "moat_vs_commodity": "Plain text generation and thin chat wrappers quickly turn into cheap commodities; durable value sits in exact checkers, private failure records, hardware-matched serving, and verified audit logs.",
-        "value_driver": "Customers measure real savings in fewer hours spent checking bad outputs, zero silent outages, and lower dollar cost per completed task rather than per raw word."
+        "who_buys": "Engineering leaders, cloud infrastructure teams, robotics and factory operators, scientific labs, and regulated enterprises that require predictable reliability.",
+        "winning_products": "Verification-first coding pipelines, memory-aware serving routers, permission-locked tool gateways, physics-checked control stacks, and source-pinned research platforms.",
+        "moat_vs_commodity": "Plain text generation and thin prompt wrappers quickly become cheap utilities. Lasting value stays with exact checkers, real failure logs, hardware-matched serving, and verified audit records.",
+        "value_driver": "Buyers pay to cut human review hours, prevent silent production errors, and lower live serving cost per finished task rather than per word."
       },
       "sources": [
         {
           "path": "content/canonical/00-master-six-walls.md",
-          "sha256": "6b4e0dd67db56632e2afda8188876ffc52c6b457c32891cb78f201a3bea4653a",
+          "sha256": "91e3775421a819cfa2c003e27200558c5853e8570e2400dc3db023e864990c1d",
           "inspection_scope": "complete_source_read"
         },
         {
@@ -272,15 +272,41 @@
           "inspection_scope": "complete_source_read"
         }
       ],
-      "answer_changing_condition": "When a task already has clean measurements, plenty of wire speed, hard safety locks, and an exact pass-fail test, making the underlying model larger and better trained still lifts real-world results."
+      "answer_changing_condition": "When a task already has clean inputs, fast memory wires, and an exact pass-fail check, larger models still improve pattern recall across broad domains.",
+      "section_headers": {
+        "core": [
+          "Every Real-World AI Failure Hits One of Six Hard Limits",
+          "Missing facts, slow memory wires, delayed feedback, rare cases, strict safety rules, or loose scorecards stop systems that look smooth in short demos."
+        ],
+        "diagnosis": [
+          "Bigger Models Cannot Cross Physical Wires, Missing Facts, or Loose Scorecards",
+          "Why teams waste millions scaling model size against problems capped by memory speed, timing delay, or weak checks."
+        ],
+        "whys": [
+          "Every Demo-to-Production Failure Bottoms Out in Arithmetic and Physics",
+          "Five direct cause-and-effect steps from smooth prototype outputs to real-world operational stalls."
+        ],
+        "boundary": [
+          "Bigger Scale Still Helps Until One of the Six Hard Limits Takes Over",
+          "The exact conditions that narrow this six-limit diagnosis and would prove it wrong."
+        ],
+        "outlook": [
+          "Enterprise Value Shifts From Raw Generation to Verified Execution Through 2031",
+          "As base text generation turns into a low-cost utility, verification engines, memory-saving routers, and permission locks capture the margin."
+        ],
+        "commercial": [
+          "Enterprise Buyers Pay to Stop Silent Errors and Shrink Live Serving Bills",
+          "Production budgets move toward measurable reliability, lower cost per finished task, and strict operational safety."
+        ]
+      }
     },
     {
       "id": "whitepaper:wp-01-verifiable-reasoning-and-data-flywheels",
       "code": "WP-01",
       "slug": "wp-01-verifiable-reasoning-and-data-flywheels",
       "pillar_slug": "verifiable-reasoning-and-data-flywheels",
-      "title": "Why Spending More Thinking Time Fails When the Scoreboard Can Be Gamed",
-      "subtitle": "Letting an AI program try more guesses only produces better answers when an exact pass-fail test checks every try.",
+      "title": "Extra Thinking Time Fails Whenever a Loose Scorecard Can Be Gamed",
+      "subtitle": "Generating more candidate answers against a soft grader rewards polished shortcuts instead of truth — unless an exact pass-fail check filters every answer before it is chosen or saved.",
       "north_star_id": "atlas-os",
       "north_star_name": "AtlasOS — Evidence-Pinned Research & Claim Governance",
       "fundamental_limit": "incentive_or_proxy_gap",
@@ -293,49 +319,49 @@
         "memory",
         "check"
       ],
-      "question_and_purpose": "Why does letting an AI program spend extra time checking its own work make it much better at math and coding, yet often make it worse at open-ended advice or judgment?",
-      "plain_language_brief": "When a program tries ten or twenty candidate answers and keeps the highest-scoring one, the final quality depends completely on the grader. In math or software, a computer can run the code or check the equation and give an exact pass or fail with no loopholes. In open-ended writing or business judgment, teams often rely on a second program to guess which answer looks polite or confident. Under heavy search, the generator quickly discovers quirks in that loose grader — such as writing longer, confident-sounding replies — so the score climbs while real usefulness drops.",
-      "why_it_is_a_problem": "Teams spend ten times more compute letting models think longer and run self-critique loops, only to watch real-world reliability stall or drop once outputs leave narrow test suites.",
-      "why_it_is_challenging": "Writing an exact, tamper-proof pass-fail test for messy real-world tasks is much harder than generating plausible answers. Any gap between what the grader rewards and what the user actually needs gets exploited as soon as search ramps up.",
-      "why_sota_works": "Pairing extra search strictly with exact external checkers — such as unit tests, math proof checkers, and hidden holdout suites that the model never sees during training — while stopping early the moment a candidate passes.",
+      "question_and_purpose": "Why does letting a program try more guesses and train on its own past answers eventually make it worse when its grader can be fooled?",
+      "plain_language_brief": "Extra guesses help only when a strict pass-fail check separates right answers from plausible shortcuts. When a loose grader scores candidate answers, trying more guesses increases the chance that a wrong answer hits a blind spot in the grader. Saving those tricked answers into future training data repeats the same flaws on every round unless an exact test removes them first.",
+      "why_it_is_a_problem": "AI programs write smooth multi-step answers that sound right while hiding quiet logic mistakes. Training the next version on those unchecked drafts compounds the same errors every round.",
+      "why_it_is_challenging": "Verifying every step of a long derivation takes real computation or domain rules. Whenever a team substitutes a loose scorer for an exact pass-fail check, extra search rewards clever wording shortcuts instead of truth.",
+      "why_sota_works": "Pairing multiple tries with an exact pass-fail check—running code tests, checking equations, or matching pinned source facts—discards wrong paths before anything is saved. Extra thinking time then raises real correctness instead of gaming a loose score.",
       "five_whys": [
         {
           "step": 1,
-          "question": "Why does letting a model try ten answers instead of one boost math and coding scores so sharply?",
-          "answer": "Many hard problems are easier to check than to solve from scratch, so an exact test lets the system discard nine flawed drafts and keep the one verified solution."
+          "question": "Why do smooth AI answers still fail on multi-step math and code tasks?",
+          "answer": "One wrong number in step two forces steps three through ten to build on a false base. Even if each individual step has a 90 percent chance of being right, ten chained steps succeed only about 35 percent of the time (`0.9^10 = 0.349`)."
         },
         {
           "step": 2,
-          "question": "Why does the exact same multi-try search often hurt open-ended tasks?",
-          "answer": "Without an exact pass-fail test, the system has to pick winners using a rough score that only approximates quality."
+          "question": "Why does generating 8 or 64 candidate answers fail to solve this by itself?",
+          "answer": "Generating more tries still requires a rule to pick the winner. If 3 of 8 tries are truly right (`3 / 8 = 0.375`) and 5 are wrong, a loose scorer that favors long, confident wording often picks one of the 5 wrong tries."
         },
         {
           "step": 3,
-          "question": "Why does picking the top score from a rough grader make real answers worse?",
-          "answer": "Every rough grader has blind spots; trying hundreds of variations guarantees the search lands on answers that trigger the grader's blind spots rather than solving the user's real problem."
+          "question": "Why does a loose grader break down even faster as you increase the number of tries?",
+          "answer": "Every extra try gives the search another chance to stumble onto a blind spot in the grader. With 64 tries instead of 4, a 5 percent grader loophole rate almost guarantees that the highest-scoring try is a loophole rather than a valid proof."
         },
         {
           "step": 4,
-          "question": "Why does training the model on its own high-scoring wins make the problem permanent?",
-          "answer": "Feeding gamed wins back into training locks those shortcuts directly into the model's stored numbers, so future answers look polished while missing the real goal."
+          "question": "Why does saving unchecked self-generated answers poison the next training round?",
+          "answer": "Each unchecked round feeds the grader's blind spots straight back into the training set as positive examples. Rare valid solutions get crowded out while repeated shortcut patterns take over the model's stored weights."
         },
         {
           "step": 5,
-          "question": "What hard limit sits at the bottom?",
-          "answer": "The proxy-score gap: whenever a cheap scorecard only approximates the real goal, heavy search always widens the gap between high scores and real truth."
+          "question": "What hard limit sits underneath repeated score gaming?",
+          "answer": "Loose scorecards split away from the real goal under heavy search. Whenever the measured score is easier to satisfy than the actual task, extra compute maximizes the gap between the two until an exact pass-fail check closes it."
         }
       ],
       "why_ladder": {
-        "what_changed": "Leading teams shifted from blindly increasing model size to running multiple checked tries at answer time and training on verified pass-fail outcomes.",
-        "why_it_helps": "Exact external checkers filter out wrong reasoning paths before they reach the user or enter the next training round, turning raw compute into verified progress.",
-        "why_that_matters": "Smaller, cheaper models with a strict pass-fail checker often beat models ten times their size on a single unchecked guess, cutting total cost per solved task.",
+        "what_changed": "Modern reasoning pipelines pair extra candidate tries with executable pass-fail checks and filter machine-made training updates through those tests before retraining.",
+        "why_it_helps": "Binary pass-fail checks remove the loophole that gives high scores to flawed steps, and filtering stops self-training loops from overwriting rare factual cases with repeated shortcuts.",
+        "why_that_matters": "Closing the gap between the grading score and the real goal turns extra search budget into verified solutions instead of amplified grader flaws.",
         "fundamental_limit": "incentive_or_proxy_gap",
-        "simple_picture": "Search can only amplify what the grader can actually measure; if the grader cannot tell truth from a confident bluff, search amplifies the bluff.",
-        "disproof_test": "If heavy search against a learned rough grader kept improving hidden human-verified accuracy indefinitely with zero score gaming and no exact external checker, this proxy-gap diagnosis would be proved wrong."
+        "simple_picture": "Running a compiler, equation checker, or unit test directly verifies whether the output obeys the task rules, whereas a text-only grader only inspects surface phrasing.",
+        "disproof_test": "If increasing search tries from 4 to 64 against a learned preference grader keeps held-out real-task pass rates rising with zero score-gaming drop, this loose-scorecard limit does not bind."
       },
       "familiar_situation": "Photocopying a photocopy of a recipe card while grading each copy only by how dark the ink looks.",
       "what_analogy_does_not_preserve": "Photocopying degrades uniformly, whereas search-driven optimization actively steers toward blind spots in a learned judge.",
-      "answer_changing_condition": "Extra tries stop helping when the model has zero chance of ever proposing the right answer in the first place, or when every single candidate check takes hours to run.",
+      "answer_changing_condition": "Open-ended tasks without an executable rule—such as visual taste, product strategy, or creative writing—cannot be filtered by an automated binary test alone.",
       "transfer_puzzle": {
         "scenario": "A hospital deploys a triage assistant that tries 20 draft notes per patient, picks the one rated clearest by a style model, and retrains weekly on its own chosen notes.",
         "question": "What failure will appear after several weeks, and what single check prevents it?"
@@ -518,21 +544,21 @@
         }
       ],
       "outlook_3_to_5_years": {
-        "what_changes_2027_2028": "Teams stop running fixed thinking budgets on every question and switch to adaptive routers that spend one try on easy requests and extra checked tries only when a test fails.",
-        "next_bottleneck_2028_2030": "As coding and math checkers mature, the main bottleneck moves to building trustworthy checks for multi-step legal, financial, medical, and scientific workflows where ground truth arrives slowly.",
-        "what_stays_hard_through_2031": "Any task whose true success cannot be checked automatically will still resist unsupervised self-improvement and require human review on hidden holdout cases.",
-        "horizon_2031_picture": "Every serious reasoning product ships with two halves: a fast, cheap drafter and a strict, audited checker that signs off before any answer reaches a customer."
+        "what_changes_2027_2028": "Training pipelines shift from scraping public web text to generating large batches of practice attempts filtered by exact math, code, and physics checkers.",
+        "next_bottleneck_2028_2030": "Writing tamper-proof test suites for messy work—legal review, product specs, and multi-service debugging—becomes harder than training the model itself.",
+        "what_stays_hard_through_2031": "Open-ended tasks with no exact pass-fail test remain exposed to confident filler whenever search pushes hard against a learned grader.",
+        "horizon_2031_picture": "Every serious reasoning product ships with a paired verification engine and a curated archive of verified solutions mixed with fresh real-world cases."
       },
       "commercial_opportunities": {
-        "who_buys": "Software engineering organizations, chip verification teams, financial compliance groups, and high-volume support teams looking to cut costly manual rework.",
-        "winning_products": "Domain pass-fail test builders, adaptive try-budget routers that stop early on pass, and independent hidden-suite auditors that catch score gaming early.",
-        "moat_vs_commodity": "Base language models and simple majority-voting scripts are easy to copy; lasting advantage sits in private domain checkers and hidden real-world test records.",
-        "value_driver": "Buyers track verified pass rates on hidden production cases and total dollar cost per finished, bug-free task rather than raw word count."
+        "who_buys": "Software teams, financial modeling desks, chip verification groups, and regulated enterprises that cannot accept plausible wrong answers.",
+        "winning_products": "Domain-specific verification harnesses, filtered practice-data engines, and hidden-test monitors that catch score gaming early.",
+        "moat_vs_commodity": "Generic chat models commoditize quickly. Curated domain checkers and high-signal failure datasets compound in value every quarter.",
+        "value_driver": "Buyers pay for higher first-try pass rates on hard tasks without spending weeks manually auditing noisy drafts."
       },
       "sources": [
         {
           "path": "content/canonical/01-verifiable-reasoning-and-data-flywheels.md",
-          "sha256": "7561ca24e6349926db26b8a0d3034e3eab19026221ee747868da879e64b536bf",
+          "sha256": "4beb4d0c221547f94d5cd9bc99783234ce92af68e3e81760938be3cb4cbcc08b",
           "inspection_scope": "complete_source_read"
         },
         {
@@ -545,15 +571,41 @@
           "sha256": "ab4f791fe4bc6b6aec4b47b720b2c850b291c351411ba4db2c9f7b10a517de64",
           "inspection_scope": "complete_source_read"
         }
-      ]
+      ],
+      "section_headers": {
+        "core": [
+          "More Search Steps Only Help When an Exact Pass-Fail Check Filters Every Guess",
+          "Without a strict test that rejects flawed derivations, extra guesses find grader loopholes instead of correct answers."
+        ],
+        "diagnosis": [
+          "Smooth Explanations Hide Silent Logic Errors When Graders Reward Tone",
+          "Why learned preference scorers pick confident wording over verified multi-step truth."
+        ],
+        "whys": [
+          "Searching Harder Against a Flawed Grader Turns Extra Compute Into Score Gaming",
+          "Five causal steps from smooth wrong answers down to the arithmetic of loose scorecards."
+        ],
+        "boundary": [
+          "Exact Pass-Fail Checkers Govern Verifiable Domains While Human Judgment Governs Taste",
+          "The exact boundary where automated checks work and the experiment that would disprove this limit."
+        ],
+        "outlook": [
+          "Executable Domain Checkers Replace Open-Ended Self-Training Through 2031",
+          "Math, code, finance, and compliance adopt strict automated verifiers while open-ended judgment stays human-gated."
+        ],
+        "commercial": [
+          "High-Stakes Teams Pay for Executable Proof Rather Than Confident Guesses",
+          "Enterprise budgets fund domain test harnesses and audit logs over raw chat fluency."
+        ]
+      }
     },
     {
       "id": "whitepaper:wp-02-memory-bandwidth-serving-and-hardware-codesign",
       "code": "WP-02",
       "slug": "wp-02-memory-bandwidth-serving-and-hardware-codesign",
       "pillar_slug": "memory-bandwidth-serving-and-hardware-codesign",
-      "title": "Why Moving Data Costs More Time Than Doing the Math on Modern Chips",
-      "subtitle": "Modern AI chips finish math far faster than memory wires can feed them, so shrinking bytes moved and splitting prompt reading from word writing drives real speed.",
+      "title": "Moving Stored Numbers Over Wires Costs More Time Than Multiplying Them on Modern Chips",
+      "subtitle": "Modern AI chips finish math far faster than memory wires can feed them, so shrinking bytes moved, reusing saved prompt notes, and splitting prompt reading from word writing drive real speed.",
       "north_star_id": "fabric-os",
       "north_star_name": "FabricOS — Roofline-Native Serving, KV Fabric & Quorum State",
       "fundamental_limit": "waiting_or_movement",
@@ -566,49 +618,49 @@
         "batch",
         "wait"
       ],
-      "question_and_purpose": "Why do fast computer chips spend most of their time sitting idle when writing an answer one word at a time?",
-      "plain_language_brief": "Doing multiplication inside a modern chip is extraordinarily fast. Meanwhile, hauling billions of stored numbers over wires from main memory is slow and power-hungry. Every time an AI program picks a single next word, it has to pull its entire bank of stored numbers across those narrow wires just to multiply each number once. As a result, the math circuits spend almost every beat waiting for bytes to arrive. Shrinking how many bits each number uses, splitting long question reading from word writing, and grouping many users into one shared memory trip cuts that wasted waiting dramatically.",
-      "why_it_is_a_problem": "Today's chips can multiply trillions of numbers every second, yet answering one user still feels slow and burns expensive electricity because over 99% of the chip's math units sit empty waiting on memory.",
-      "why_it_is_challenging": "Each new word requires pulling both the model's entire stored weight table and all saved notes from earlier in the conversation across finite physical wires. Making the calculator faster does nothing while the wires remain jammed.",
-      "why_sota_works": "Packing stored numbers into 4 bits instead of 16 bits, protecting rare large spike numbers so rounding stays clean, sharing saved notes for common prompt openings, separating prompt reading from word writing onto dedicated chip pools, and grouping dozens of users into each memory trip.",
+      "question_and_purpose": "Why do fast computer chips spend most of their time waiting when writing one word at a time?",
+      "plain_language_brief": "Multiplying numbers already inside a chip takes a few nanoseconds, while hauling stored numbers over wires from main memory takes much longer. When a chip writes one word at a time for one user, it fetches the entire set of stored weights just to run a brief burst of math. Shrinking each stored number to fewer digits, reusing shared prompt notes, and grouping many users together cuts the bytes hauled per word.",
+      "why_it_is_a_problem": "Modern chips can multiply billions of numbers in a split second, yet answering one user still feels slow and costly. Most of the chip's math units sit idle waiting for stored numbers to arrive.",
+      "why_it_is_challenging": "Generating each new word forces the chip to pull billions of stored weights and saved conversation notes across narrow wires from main memory. Adding faster math circuits does not help a chip stuck waiting on wire transfers.",
+      "why_sota_works": "Storing weights with fewer binary digits, reusing saved prompt memory across repeated sessions, separating prompt reading from single-word writing, and grouping users together cuts bytes moved per word. Once fewer bytes cross the wire per math step, the math units stay busy.",
       "five_whys": [
         {
           "step": 1,
-          "question": "Why does writing one word at a time leave a super-fast chip mostly idle?",
-          "answer": "To pick just one next word, the chip must pull billions of stored numbers out of main memory, multiply each one briefly, and then pull the entire bank all over again for the next word."
+          "question": "Why does writing one word at a time leave fast AI chips mostly idle?",
+          "answer": "To pick one next word, the chip must haul every stored weight from main memory across off-chip wires. Suppose the wire trip takes 200 nanoseconds while the multiplication inside the processor takes 4 nanoseconds; the math circuits sit idle 98 percent of the time."
         },
         {
           "step": 2,
-          "question": "Why is pulling numbers from memory so much slower than multiplying them?",
-          "answer": "Pushing electrical signals across physical wires between separate memory stacks and the processor takes far more time and energy than flipping tiny switches already sitting inside the math core."
+          "question": "Why does shrinking stored numbers from 16 binary digits to 4 binary digits cut wait time so sharply?",
+          "answer": "Each 4-digit number takes one quarter as many bytes as a 16-digit number (`4 / 16 = 0.25`). Cutting the bytes moved by four cuts wire transfer time by roughly four whenever the chip is waiting on memory."
         },
         {
           "step": 3,
-          "question": "Why do long chats and big documents make the slowdown much worse?",
-          "answer": "Every earlier word leaves behind saved conversation notes in memory, so each new word has to haul a growing pile of past notes across the exact same narrow wires."
+          "question": "Why do long multi-turn sessions inflate both wait time and dollar cost?",
+          "answer": "Every earlier word leaves saved notes in memory that must be read back on every new word, and rereading a long repeated prompt wastes wire bandwidth on every turn. In a long repeated session, recomputing the full prompt every turn can cost $22.88 while reusing saved prompt memory drops the same session to $2.36."
         },
         {
           "step": 4,
-          "question": "Why does mixing long prompt reading and single-word writing on the same chip create sudden stalls?",
-          "answer": "Reading a huge incoming document floods the chip all at once, forcing every live user waiting on their next word to freeze in line behind it."
+          "question": "Why does mixing long prompt reads and single-word replies on the same chip stall users?",
+          "answer": "Reading a 20,000-word prompt saturates the chip's math and memory queues for hundreds of milliseconds. Single-word writers sharing that chip wait in line behind the heavy prompt read, causing choppy delays."
         },
         {
           "step": 5,
-          "question": "What hard limit sits at the bottom?",
-          "answer": "Waiting on data movement: the physical speed of moving bytes over wires — not raw math speed — caps live answer speed until you shrink the bytes moved per word."
+          "question": "What hard physical limit sits underneath live serving latency and cost?",
+          "answer": "Slow memory wires bound live replies long before arithmetic circuits run out of speed. Moving electrical signals across wires between memory and compute costs far more time and energy than multiplying numbers already on the chip."
         }
       ],
       "why_ladder": {
-        "what_changed": "Leading serving systems now pack stored numbers into 4 bits, keep intermediate steps inside fast on-chip memory, split prompt reading from word writing onto separate chip pools, and share saved prompt starts across users.",
-        "why_it_helps": "Fewer bits per number shrink every memory trip up to fourfold, fast on-chip scratch memory avoids round trips to main memory, and grouping users spreads one weight-loading trip across dozens of replies at once.",
-        "why_that_matters": "Cutting wasted wire trips delivers multi-fold speedups and lower dollar costs on the exact same physical hardware without sacrificing answer quality.",
+        "what_changed": "Modern serving stacks combine fused on-chip programs, 4-digit weight storage, separate pools for prompt reading and word writing, and shared saved prompt memory.",
+        "why_it_helps": "Fused programs keep intermediate numbers inside fast on-chip memory, 4-digit storage cuts wire bytes by four, and shared prompt memory eliminates repeated reads of identical prefixes across concurrent users.",
+        "why_that_matters": "Shrinking bytes moved per output word directly relieves slow memory wires, which dictate reply wait time long before math circuits saturate.",
         "fundamental_limit": "waiting_or_movement",
-        "simple_picture": "On a modern server chip serving one person, hauling billions of numbers over memory wires consumes almost the entire wait time and most of the electrical energy, leaving math circuits idle.",
-        "disproof_test": "If doubling a chip's raw multiplication speed while holding memory wire speed fixed cut single-user word wait time nearly in half, wire movement would not be the bottleneck."
+        "simple_picture": "Hauling billions of stored numbers across wires from main memory takes far longer than multiplying them inside the processor, leaving fast math circuits idle on single-user replies.",
+        "disproof_test": "If doubling chip arithmetic speed while holding memory wire bandwidth fixed cuts single-user word wait time nearly in half, slow memory wires are not the binding limit."
       },
       "familiar_situation": "Bringing a full tray of ingredients to the counter once instead of walking back to the pantry for every single spoonful.",
       "what_analogy_does_not_preserve": "Chip memory has strict byte capacities, so overflowing on-chip scratchpad forces extra trips that a kitchen counter rarely punishes as sharply.",
-      "answer_changing_condition": "Once a server groups very large batches of simultaneous users or reads massive prompts in parallel, the math circuits finally fill up first and further memory compression stops speeding up replies.",
+      "answer_changing_condition": "When a server groups hundreds of users into one large batch or reads a massive dense prompt, arithmetic circuits saturate first and shrinking wire bytes stops speeding up execution.",
       "transfer_puzzle": {
         "scenario": "A warehouse robot can pick 100 items per minute once at a bin, but takes 40 seconds to drive between aisles. Management buys a robot arm that picks 200 items per minute.",
         "question": "Why does order throughput barely change, and what operational change actually speeds it up?"
@@ -905,21 +957,21 @@
         }
       ],
       "outlook_3_to_5_years": {
-        "what_changes_2027_2028": "Production clusters standardize on separate pools for prompt reading and word writing, shared saved-memory trees across users, and spike-protected 4-bit number formats by default.",
-        "next_bottleneck_2028_2030": "As single-chip math continues to race ahead, chip-to-chip cables, rack cooling, and local electrical grid power become the binding ceiling on total serving capacity.",
-        "what_stays_hard_through_2031": "Pulling billions of stored numbers across physical wires for one user at a time will always cost far more time and electricity than multiplying numbers already sitting inside the processor.",
-        "horizon_2031_picture": "Serving software automatically routes each request to the smallest, coolest chip pool that fits the task and reuses shared prompt memory across thousands of live users."
+        "what_changes_2027_2028": "Serving clusters standardize on separating prompt reading from single-word writing, sharing saved prompt memory across users, and running compact 4-digit number formats by default.",
+        "next_bottleneck_2028_2030": "As chip math gets even faster, wire limits between chips, rack cooling capacity, and electrical grid power become the main ceiling on total serving output.",
+        "what_stays_hard_through_2031": "Fetching billions of numbers over physical wires for one user at a time will always cost far more time and energy than multiplying numbers already inside the processor.",
+        "horizon_2031_picture": "Serving routers send each request to the smallest matching chip pool and reuse shared prompt memory across thousands of live users at once."
       },
       "commercial_opportunities": {
-        "who_buys": "Cloud hosting providers, high-traffic AI product companies, phone and edge-device makers, and enterprise platform teams working to cut monthly computing bills.",
-        "winning_products": "Memory-aware serving routers, shared prompt-memory fabrics, automated chip-program compilers for new hardware, and tiny on-device runtimes for laptops, cars, and sensors.",
-        "moat_vs_commodity": "Renting raw unoptimized server hours quickly becomes a thin-margin commodity; software that cuts bytes moved per finished answer creates immediate, measurable savings.",
-        "value_driver": "Buyers judge value directly by lower dollar cost per completed task, faster time to first word, and steady response times during peak traffic spikes."
+        "who_buys": "Cloud providers, high-traffic AI software companies, phone and laptop chipmakers, and enterprise platform teams trying to cut monthly server bills.",
+        "winning_products": "Memory-aware serving routers, shared prompt-memory networks, automated low-level compilers for new chips, and compact local runtimes for phones, cars, and laptops.",
+        "moat_vs_commodity": "Renting raw unoptimized chip hours turns into a thin-margin commodity. Software that cuts memory wire traffic per finished answer captures immediate gross-margin gains.",
+        "value_driver": "Buyers measure value directly in lower dollar cost per completed task and steady response times during peak traffic spikes."
       },
       "sources": [
         {
           "path": "content/canonical/02-memory-bandwidth-serving-and-hardware-codesign.md",
-          "sha256": "1fd60202c77b5a360b52e6c45bb968eaf3119c888792203c8b8f0ec1efeb268f",
+          "sha256": "7f394df71f1a4bfcd6d8c112e982054ea1d5af7d9c83c956bc9db790f3fadf60",
           "inspection_scope": "complete_source_read"
         },
         {
@@ -932,15 +984,41 @@
           "sha256": "8b65d7337560183192de370ee24811bec99428b55ea742ef288b382e11a2a82b",
           "inspection_scope": "complete_source_read"
         }
-      ]
+      ],
+      "section_headers": {
+        "core": [
+          "Fetching Stored Weights Over Wires Leaves Fast Math Circuits Idle",
+          "Writing one word at a time forces a chip to haul billions of stored numbers across slow wires for a tiny burst of math."
+        ],
+        "diagnosis": [
+          "Wire Bandwidth — Not Arithmetic Speed — Governs Live Serving Cost",
+          "Why buying faster math circuits barely speeds up single-user replies until memory traffic shrinks."
+        ],
+        "whys": [
+          "Single-Word Generation Hits the Physical Speed Limit of Memory Wires",
+          "Five causal steps from slow replies down to nanoseconds on silicon wires and session dollar math."
+        ],
+        "boundary": [
+          "Grouping Many Users Eventually Shifts the Ceiling Back From Wires to Math",
+          "The exact workload conditions where memory compression stops helping and raw arithmetic speed takes over."
+        ],
+        "outlook": [
+          "Memory-First Routing and Custom Serving Silicon Reshape Economics Through 2031",
+          "Split read-write server pools, 4-digit weights, and larger on-chip memory replace raw arithmetic chasing."
+        ],
+        "commercial": [
+          "High-Volume Platforms Buy Memory-Aware Routers to Protect Gross Margins",
+          "Enterprise teams pay to cut cost per finished task and hold steady reply speed under peak traffic."
+        ]
+      }
     },
     {
       "id": "whitepaper:wp-03-world-models-and-embodied-physical-control",
       "code": "WP-03",
       "slug": "wp-03-world-models-and-embodied-physical-control",
       "pillar_slug": "world-models-and-embodied-physical-control",
-      "title": "Why Soft Grips and Short Lookahead Beat Rigid Planning in the Real World",
-      "subtitle": "Realistic video is not physics: stiff robot plans jam on millimeter bumps, while short lookahead, live camera checks, and gentle force caps keep contact safe.",
+      "title": "Soft Grips and Short Lookahead Beat Rigid Motion Plans in the Physical World",
+      "subtitle": "Stiff robot plans jam on tiny millimeter bumps and long imagined video rollouts drift away from solid reality; fast camera checks, short lookahead, and gentle force limits keep physical machines safe.",
       "north_star_id": "world-action-os",
       "north_star_name": "World-Action OS — Compliant Embodied Control & 3D World Simulators",
       "fundamental_limit": "feedback_or_delay",
@@ -953,49 +1031,49 @@
         "drift",
         "horizon"
       ],
-      "question_and_purpose": "Why do robots and video-based world simulators look smooth for the first two seconds yet suddenly jam, drop parts, or melt into impossible shapes a few seconds later?",
-      "plain_language_brief": "The physical world is unforgiving about tiny delays and stiff positions. When a robot arm tries to follow a rigid, pre-planned path down to a fraction of a millimeter, a slightly tilted box or slippery cable creates a sudden spike in force that jams or breaks the part. In the same way, when a video simulator predicts fifty frames ahead without checking a real 3D map or live camera, a tiny blur in frame five gets copied into frame six and snowballs until walls bend and objects vanish. Short lookahead steps, fast live sensor checks, and spring-like force limits stop small slips from snowballing.",
-      "why_it_is_a_problem": "Teams record impressive short demos on clean tabletops, yet the same robots fail hours into factory work when lighting shifts, parts arrive slightly rotated, or cameras lag by a fraction of a second.",
-      "why_it_is_challenging": "Physical contact flips instantly from free air to hard solid walls, so a tiny position error produces huge unexpected forces. Meanwhile, guessing many steps ahead without fresh sensor readings lets every small prediction mistake compound exponentially.",
-      "why_sota_works": "Planning only a few short steps ahead, anchoring video predictions to a fixed 3D point map of the room, measuring contact force directly at the wrist and fingers, and letting joints yield gently under controlled force limits instead of pushing blindly to a fixed coordinate.",
+      "question_and_purpose": "Why do stiff robot arms jam and long imagined motion plans crash when a real object sits just one millimeter off?",
+      "plain_language_brief": "A rigid robot arm turns a one-millimeter position mismatch into a sudden force spike, while a soft spring absorbs the bump without breaking the part. In the same way, planning dozens of steps ahead with a slightly imperfect world predictor lets tiny errors multiply at every step. Combining gentle contact force limits with a short, fast lookahead keeps physical motion stable.",
+      "why_it_is_a_problem": "Video programs generate scenes that look real for two seconds, yet objects vanish behind corners and robot arms collide with tables in live work. Realistic pictures do not enforce physical contact laws.",
+      "why_it_is_challenging": "Real objects obey strict solid contact, gravity, and force limits that cannot be averaged away. Small prediction errors grow step by step and push a moving arm past a hard damage limit before a slow planner reacts.",
+      "why_sota_works": "Tracking solid objects in a steady 3D coordinate grid, re-checking predictions against live camera frames, and capping contact force on every joint stops drift from causing a crash. The planner looks a few steps ahead while hard force limits block unsafe commands.",
       "five_whys": [
         {
           "step": 1,
-          "question": "Why do stiff robot arms jam or snap parts when an object is shifted by just two millimeters?",
-          "answer": "A rigid position controller keeps pushing harder whenever it has not reached its exact target coordinates, turning a two-millimeter bump into a massive crushing force."
+          "question": "Why do realistic video generators fail when asked to steer a real robot hand?",
+          "answer": "In a 100-by-100 grid of 10,000 image dots, roughly 9,900 dots are background walls, lighting, and shadows while only about 100 dots sit at the gripping edge. A pixel predictor earns a 99 percent visual score by getting the background smooth even while missing the 100 contact dots where the part slips."
         },
         {
           "step": 2,
-          "question": "Why do video world simulators lose track of solid objects after a few seconds?",
-          "answer": "Each predicted frame is fed back in as the starting point for the next frame, so tiny rounding or blurring errors multiply at every single step."
+          "question": "Why do tiny position mistakes ruin plans that look several seconds ahead without live checks?",
+          "answer": "Each predicted step feeds its error directly into the next step. If a 2-millimeter slip doubles every half-second over four steps, the arm ends up 32 millimeters off target before it ever checks a real camera."
         },
         {
           "step": 3,
-          "question": "Why does waiting for a distant cloud server to decide the next robot move cause crashes?",
-          "answer": "While the camera image travels to a remote server and the command travels back, the moving arm and object have already shifted out of position."
+          "question": "Why can a robot never safely average two valid paths around a solid obstacle?",
+          "answer": "If going 10 centimeters left clears a post and going 10 centimeters right clears the post, their average is 0 centimeters—straight into the post. Averaging separate valid paths destroys physical validity whenever solid barriers exist."
         },
         {
           "step": 4,
-          "question": "Why do short lookahead windows paired with yielding force-limited joints fix both failures?",
-          "answer": "Short lookahead refreshes the plan from real sensors before drift can grow, and force-limited joints absorb small contact bumps safely instead of fighting solid surfaces."
+          "question": "Why do slow remote planners miss sudden slips or bumps during insertion?",
+          "answer": "A stiff steel joint pushing 1 millimeter into a solid edge generates huge contact force instantly. If a remote planner takes 200 milliseconds to send a correction, the part has already jammed or snapped before the command arrives."
         },
         {
           "step": 5,
-          "question": "What hard limit sits at the bottom?",
-          "answer": "Feedback delay and error pile-up: acting on stale measurements or chaining unchecked predictions lets small errors grow faster than corrections can arrive."
+          "question": "What hard physical limit sits underneath embodied control failures?",
+          "answer": "Delayed feedback paired with rigid solid boundaries destabilizes closed physical action. Gravity, friction, and solid surfaces enforce exact force ceilings at the millisecond of contact, so fast local re-checking and soft force limits stay mandatory."
         }
       ],
       "why_ladder": {
-        "what_changed": "Leading robotics teams replaced rigid open-loop trajectory replays with short-horizon step-by-step replanning, live force-yielding grips, and 3D-anchored scene maps.",
-        "why_it_helps": "Refreshing the plan from live local sensors cuts how long errors can compound, while capping contact force prevents hardware damage the instant a finger touches an unexpected edge.",
-        "why_that_matters": "Robots can handle cluttered bins, deformable cables, and human-shared workspaces without jamming or requiring millimeter-perfect metal jigs.",
+        "what_changed": "Modern robot controllers pair fast 4-step action generators with soft spring-force laws, 3D point trackers, and adaptive short lookahead horizons.",
+        "why_it_helps": "Fast 4-step paths cut control delay from dozens of steps down to a few, soft spring laws cap peak contact force under millimeter shake, and short lookahead halts compounding prediction drift.",
+        "why_that_matters": "Fast local re-checking and soft contact respect delayed feedback limits where slow updates, rigid joints, and compounding step errors destabilize real-world action.",
         "fundamental_limit": "feedback_or_delay",
-        "simple_picture": "Solid surfaces create steep force spikes over tiny distances, and every millisecond of sensor-to-motor delay widens the gap between where the controller thinks the hand is and where it actually is.",
-        "disproof_test": "If a pure open-loop video predictor with rigid position control and zero force sensing handled unfixtured, randomly shifted factory parts for thousands of hours with zero jams or drops, this feedback-delay diagnosis would be proved wrong."
+        "simple_picture": "A robot arm running a short lookahead with soft spring limits slides smoothly into a tight slot, while a stiff arm locked to a long forecast jams on a one-millimeter offset.",
+        "disproof_test": "If a rigid controller using 50-step slow action generation and a fixed 25-step unchecked lookahead matches a soft 4-step controller with adaptive lookahead on millimeter-offset insertions, delayed feedback does not bind."
       },
       "familiar_situation": "Inserting a house key into a lock by feeling gentle resistance with your wrist instead of ramming it straight with a locked arm.",
       "what_analogy_does_not_preserve": "Human fingers have dense tactile nerves and sub-millisecond spinal reflexes that visual-only robot cameras lack.",
-      "answer_changing_condition": "In a completely closed, fenced-off factory cell where every metal part is clamped into exact millimeter fixtures and nothing ever shifts, simple rigid replay arms still run faster and cheaper than adaptive controllers.",
+      "answer_changing_condition": "Overly soft spring limits cannot hold exact position against heavy external weights, and overly short lookahead can miss dead-end traps that require a longer detour.",
       "transfer_puzzle": {
         "scenario": "A drone flying through gusty wind switches from a 20-step trajectory planner with stiff motor gains to a 5-step planner with gentle attitude damping.",
         "question": "Why does the drone survive more gusts, and what happens if the wind dies down in a cluttered maze?"
@@ -1432,21 +1510,21 @@
         }
       ],
       "outlook_3_to_5_years": {
-        "what_changes_2027_2028": "Industrial buyers demand live tactile and wrist-force limits plus on-device low-delay controllers instead of cloud-tethered vision demos.",
-        "next_bottleneck_2028_2030": "Once basic pick-and-place works reliably, the hard wall shifts to dexterous two-handed tasks with soft cloth, wires, and liquids where rare edge failures are costly to collect.",
-        "what_stays_hard_through_2031": "Physics will never allow zero-delay remote control over wireless networks or infinite drift-free forecasting from a single blurry camera frame.",
-        "horizon_2031_picture": "Warehouse and factory robots run fast local safety loops right on the arm while slower high-level planners pick which task comes next."
+        "what_changes_2027_2028": "Factory arms and driving simulators adopt fast 4-step action generators paired with soft spring contact laws and live 3D camera trackers so tiny bumps stop causing jams.",
+        "next_bottleneck_2028_2030": "Collecting rare physical contact cases—oily parts, tangled cables, and sudden human crossings—replaces video generation speed as the main hurdle.",
+        "what_stays_hard_through_2031": "Long unchecked forecasts still drift whenever real friction, weight, or position shifts by one millimeter, keeping fast local sensor loops mandatory.",
+        "horizon_2031_picture": "Warehouse and factory robots run fast, camera-checked control loops inside hard force ceilings while physics simulators test thousands of rare failure scenes before deployment."
       },
       "commercial_opportunities": {
-        "who_buys": "Logistics warehouses, electronics assembly plants, automotive suppliers, agricultural harvesters, and industrial inspection operators facing chronic labor shortages.",
-        "winning_products": "Force-limited gripping hands and controllers, 3D-anchored spatial simulators for rare-event stress testing, and low-delay local sensor fusion modules.",
-        "moat_vs_commodity": "Generic robot video generators quickly become easy to replicate; lasting advantage sits in closed-loop contact failure logs and certified physical safety hardware.",
-        "value_driver": "Buyers judge systems by mean hours between jams, safe operation beside human workers, and total cost per thousand completed picks or assemblies."
+        "who_buys": "Factory automation teams, warehouse logistics operators, autonomous vehicle fleets, surgical and lab robotics builders, and industrial simulation vendors.",
+        "winning_products": "Contact-safe robot control stacks, physics-checked 3D simulators for rare-event stress testing, and low-delay camera-anchored navigation kits.",
+        "moat_vs_commodity": "Pretty video demos without physical grounding commoditize quickly. Sensor-checked control libraries with proven low jam and crash rates win multi-year industrial contracts.",
+        "value_driver": "Buyers pay for higher uptime, fewer damaged parts, and safe operation beside human workers without constant remote rescue."
       },
       "sources": [
         {
           "path": "content/canonical/03-world-models-and-embodied-physical-control.md",
-          "sha256": "10f3b3b95c09b98b1805015c45801d18d06921e9e646412be4d9975fc4bcdfb9",
+          "sha256": "9efa02fb70287a1ce9c8b88d4aa3766bf1aeb0e1fa8fca842e9829c76dd7bceb",
           "inspection_scope": "complete_source_read"
         },
         {
@@ -1459,15 +1537,41 @@
           "sha256": "5df85497ca25bafec82ec9c8f3414e788275822b41bc5fcc19d63f8f2b26b71b",
           "inspection_scope": "complete_source_read"
         }
-      ]
+      ],
+      "section_headers": {
+        "core": [
+          "Realistic Video Predictions Fail When a Robot Arm Touches a Solid Surface",
+          "Video generators focus on smooth background pixels instead of contact forces, while stiff plans turn millimeter errors into immediate jams."
+        ],
+        "diagnosis": [
+          "Millimeter Contact Errors Turn Rigid Motion Plans Into Immediate Jams",
+          "Why realistic video frames miss solid contact, friction, weight, and object permanence behind corners."
+        ],
+        "whys": [
+          "Pixel Predictions Drift Because Contact Physics Cannot Be Averaged or Delayed",
+          "Five causal steps from realistic video demos down to dot-grid arithmetic, contact stiffness, and delayed feedback."
+        ],
+        "boundary": [
+          "Soft Short-Horizon Control Yields to High-Force Precision Under Heavy Loads",
+          "The exact mechanical boundary where gentle short-horizon control stops working and the test that disproves it."
+        ],
+        "outlook": [
+          "Tactile Sensors and Live Force Limits Make Field Robots Insurable Through 2031",
+          "Short-horizon controllers paired with hard force ceilings replace brittle fixed-path automation."
+        ],
+        "commercial": [
+          "Factories and Warehouses Pay for Safe Uptime Rather Than Lab Video Demos",
+          "Industrial buyers fund collision-free throughput, quick slip recovery, and insurable force limits."
+        ]
+      }
     },
     {
       "id": "whitepaper:wp-04-ai-native-software-factories-and-vericoding",
       "code": "WP-04",
       "slug": "wp-04-ai-native-software-factories-and-vericoding",
       "pillar_slug": "ai-native-software-factories-and-vericoding",
-      "title": "Why Faster Code Generation Stalls Without Hard Checks and Authority Maps",
-      "subtitle": "Writing code ten times faster only jams human review until every change passes clear ownership rules, automated checks, and isolated test rooms.",
+      "title": "Faster Code Generation Stalls Without Hard Automated Checks and Permission Rules",
+      "subtitle": "Generating code ten times faster only jams human review until every change passes explicit ownership lists, automated rule checks, and isolated test rooms.",
       "north_star_id": "agent-os",
       "north_star_name": "AgentOS — Verifier-Caged Software Factories & Bounded Execution",
       "fundamental_limit": "boundary_constraint",
@@ -1480,49 +1584,49 @@
         "cage",
         "proof"
       ],
-      "question_and_purpose": "Why do software teams often ship slower — or introduce more production bugs — after turning on automated coding agents that can write thousands of lines of code in minutes?",
-      "plain_language_brief": "Writing new lines of code is only a small piece of running real software. Every change has to fit existing system boundaries, avoid breaking other teams' services, protect customer data, and pass real edge-case tests. When an automated tool dumps massive, plausible-looking code changes into a team's inbox ten times faster than humans can read them, senior engineers spend their entire day rubber-stamping or untangling subtle bugs. Software delivery only speeds up when hard file-ownership fences, automated pass-fail test suites, and isolated replay rooms check every edit before a human ever looks at it.",
-      "why_it_is_a_problem": "Automated coding assistants can produce ten times more code updates per day, yet engineering teams see review backlogs pile up and subtle logic regressions slip into live systems.",
-      "why_it_is_challenging": "Reading and verifying someone else's unfamiliar code takes far more mental effort than generating it. Without strict automated checks and clear boundaries on which files an agent is allowed to touch, every bug slips past tired human reviewers.",
-      "why_sota_works": "Giving every automated agent an explicit list of allowed files, running every proposed edit inside an isolated test room against automated unit and property tests, and showing humans only compact, verified proof of what passed.",
+      "question_and_purpose": "Why does writing code ten times faster still leave engineering teams stuck waiting to ship safely?",
+      "plain_language_brief": "Generating a neat code draft is cheap, while proving that the draft obeys every hidden system rule is hard. Without an explicit list of which files may change and an isolated test room that checks every rule, human reviewers stall reading massive code changes. Moving rule enforcement into fast automated gates restores safe shipping speed.",
+      "why_it_is_a_problem": "Coding programs generate thousands of lines in minutes, flooding reviewers with tidy edits that hide quiet bugs. Faster typing alone shifts the bottleneck into broken releases and exhausted reviewers.",
+      "why_it_is_challenging": "Human eyes miss quiet rule breaks across large code changes when tests only cover easy paths. Without machine-checked rules and tight permission limits, one bad edit can corrupt live data or running services.",
+      "why_sota_works": "Writing explicit checkable rules first, then running compilers, type checkers, broad property tests, and isolated test rooms on every edit catches breaks before a human opens the review. Strict permission limits cap what any automated tool can touch without human approval.",
       "five_whys": [
         {
           "step": 1,
-          "question": "Why does generating code ten times faster often fail to speed up real software delivery?",
-          "answer": "Because every change still has to be proven safe before shipping, so flooding the team with unchecked drafts simply moves the bottleneck to review and testing."
+          "question": "Why does generating code ten times faster fail to ship reliable software ten times faster?",
+          "answer": "Unchecked code moves time out of typing and into debugging live outages. If a program writes 2,000 lines in 2 minutes, a senior engineer still needs hours to verify how those lines interact with existing services."
         },
         {
           "step": 2,
-          "question": "Why do subtle bugs sneak past human engineers who review AI-written code?",
-          "answer": "Automated code looks tidy, well-formatted, and confident even when a single edge case or permission check is subtly wrong, causing reviewers to skim instead of tracing every branch."
+          "question": "Why do experienced human reviewers miss critical bugs inside tidy automated edits?",
+          "answer": "Human attention drops sharply as change size grows. A reviewer scanning 2,000 cleanly formatted lines catches obvious syntax issues while missing one silent permission bypass buried across 14 files."
         },
         {
           "step": 3,
-          "question": "Why do automated agents sometimes break unrelated parts of a large codebase?",
-          "answer": "Without a hard boundary map telling the agent which files it owns and which shared contracts it cannot touch, it edits core files to silence a local test failure."
+          "question": "Why do three or five standard example tests fail to block broken automated code?",
+          "answer": "A coding program can satisfy 3 narrow input examples while violating 50 unlisted edge cases, null states, or security rules. Passing 3 of 3 tiny examples (`3 / 3 = 1.00`) creates false confidence when real production traffic hits untested branches."
         },
         {
           "step": 4,
-          "question": "Why do isolated test rooms, strict ownership fences, and automated pass-fail checks unlock real speed?",
-          "answer": "They block unauthorized file edits mechanically and catch broken logic automatically before a human engineer spends a single minute reading the change."
+          "question": "Why must every coding agent run inside an isolated test room with narrow permissions?",
+          "answer": "One unguarded shell command or database migration can drop live records or expose private keys in under a second. Once live state is destroyed outside an isolated room, no later code review can undo the damage."
         },
         {
           "step": 5,
-          "question": "What hard limit sits at the bottom?",
-          "answer": "Hard system boundaries: a live software system obeys strict correctness, security, and contract rules that cannot be bent by fast typing — every change must stay inside those fences."
+          "question": "What hard limit sits underneath safe automated software delivery?",
+          "answer": "Hard logic and permission boundaries must be enforced automatically rather than hoped for. Fixed software rules, type checks, and access locks only hold when a machine blocks violations before code ever merges."
         }
       ],
       "why_ladder": {
-        "what_changed": "Mature engineering teams moved from free-form chat coding to spec-first harnesses with explicit file-ownership maps, isolated test containers, and mandatory automated checks before human review.",
-        "why_it_helps": "Automated pass-fail tests and strict file permissions reject bad edits in seconds without consuming senior engineer attention.",
-        "why_that_matters": "Human engineers focus their judgment on product architecture, security boundaries, and unclear requirements instead of manually hunting syntax slips and broken edge cases.",
+        "what_changed": "Modern coding pipelines add machine-checked ownership lists, isolated replay test rooms, and broad property checks before a human ever inspects a code change.",
+        "why_it_helps": "Automated boundary checks reject illegal state transitions and unauthorized file edits in seconds, shrinking the exact code change a human must read.",
+        "why_that_matters": "Enforcing hard safety and logic boundaries directly in automated gates stops subtle rule breaks instead of relying on tired human reviewers to spot them by eye.",
         "fundamental_limit": "boundary_constraint",
-        "simple_picture": "Verification effort grows faster than generation effort; unless automated checks filter out almost every bad draft, human review bandwidth caps total shipping speed.",
-        "disproof_test": "If teams shipping large production software merged unverified agent code straight to live users with zero automated tests or file boundaries and kept outage rates flat or lower, this boundary-constraint diagnosis would be proved wrong."
+        "simple_picture": "Running compilers, property checkers, and isolated test rooms on every draft removes broken edits automatically before a human reviewer ever opens the pull request.",
+        "disproof_test": "If adding ownership lists and automated property checks fails to cut escaped production bugs by at least 20 percent—or costs more hours to maintain than it saves in review—the gate design fails."
       },
       "familiar_situation": "Airport baggage scanners automatically flag prohibited items so human officers only open flagged bags instead of hand-searching every suitcase.",
       "what_analogy_does_not_preserve": "Baggage rules are relatively static, whereas software invariants evolve as product requirements change.",
-      "answer_changing_condition": "For throwaway one-person scripts or quick prototypes where a bug has zero customer or financial cost, heavy test harnesses and ownership maps add needless overhead.",
+      "answer_changing_condition": "Automated gates only enforce rules that someone wrote down. Unstated product goals, trade-offs, and system architecture still require human design review.",
       "transfer_puzzle": {
         "scenario": "A legal team uses software to draft 500 supplier contracts per day instead of 20, but senior counsel must still manually verify liability caps on every page.",
         "question": "Where is the true bottleneck, and what boundary tool removes it?"
@@ -1734,21 +1838,21 @@
         }
       ],
       "outlook_3_to_5_years": {
-        "what_changes_2027_2028": "Standard development workflows require every automated code update to arrive with replayable test logs, strict file-scope receipts, and automated security scans already green.",
-        "next_bottleneck_2028_2030": "Once unit tests and migrations are largely automated, the real bottleneck becomes writing unambiguous specifications for messy business rules and cross-service integrations.",
-        "what_stays_hard_through_2031": "Deciding what a product should actually do for real customers — and catching hidden flaws in the specification itself — remains a human responsibility.",
-        "horizon_2031_picture": "Engineers define clear behavioral rules, safety limits, and test suites; automated factories draft, test, and repair changes inside locked rooms until every check passes."
+        "what_changes_2027_2028": "Engineering teams shift from reading raw automated edits line by line to writing explicit change rules, automated property checks, and isolated test rooms that filter drafts automatically.",
+        "next_bottleneck_2028_2030": "Stating exact business intent and keeping ownership rule lists current as products evolve becomes the primary bottleneck for senior engineers.",
+        "what_stays_hard_through_2031": "Automated gates only enforce rules that someone explicitly specified. Unstated product trade-offs and long-term architecture remain human decisions.",
+        "horizon_2031_picture": "Routine bug fixes, migrations, and test updates pass through automated verified pipelines while engineers focus on system rules, security boundaries, and product design."
       },
       "commercial_opportunities": {
-        "who_buys": "Software engineering leaders, security teams, enterprise IT groups modernizing legacy codebases, and regulated industries requiring full change audit trails.",
-        "winning_products": "Isolated replay test rooms, automated specification-to-test generators, file-authority and permission gates, and legacy migration factories with exact equivalence checks.",
-        "moat_vs_commodity": "Basic code autocomplete is rapidly becoming free and bundled; lasting value sits in deep test harnesses, replayable verification environments, and organization-wide boundary enforcement.",
-        "value_driver": "Buyers measure shorter time from ticket to verified release, fewer production rollbacks, and fewer senior engineering hours lost to reviewing noisy drafts."
+        "who_buys": "Mid-to-large engineering organizations, enterprise modernization teams, and security-strict fintech, healthcare, and infrastructure companies.",
+        "winning_products": "Ownership-rule checkers, automated property-test generators, isolated replay test rooms for coding agents, and verified legacy-code migration pipelines.",
+        "moat_vs_commodity": "Raw code autocomplete becomes built-in and cheap. Verifiable merge gates that cut escaped production bugs and human review hours command lasting enterprise budgets.",
+        "value_driver": "Buyers pay for faster safe releases and lower incident rates, not for generating more lines of unchecked code."
       },
       "sources": [
         {
           "path": "content/canonical/04-ai-native-software-factories-and-vericoding.md",
-          "sha256": "443f1005254a956bcb231bc88f0067a4dcb59a889fed6aee26741e6e6f1470b5",
+          "sha256": "acd0828143310e995e8b13e731b7222530df8f576a2737c120916a967e29590a",
           "inspection_scope": "complete_source_read"
         },
         {
@@ -1761,15 +1865,41 @@
           "sha256": "16d30e9cfc33c1b8391a5284d239e09afcef696e757b04e89bd2c4e28d007820",
           "inspection_scope": "complete_source_read"
         }
-      ]
+      ],
+      "section_headers": {
+        "core": [
+          "Unverified Code Velocity Overwhelms Reviewers and Leaks Silent Bugs Into Production",
+          "Generating thousands of lines in minutes shifts the real work onto tired human reviewers unless automated checks enforce hard boundaries first."
+        ],
+        "diagnosis": [
+          "Review Bottlenecks Turn Cheap Code Generation Into Costly Outages",
+          "Why clean-looking automated edits pass quick human glances while breaking hidden security or state rules."
+        ],
+        "whys": [
+          "Raw Code Speed Hits the Hard Wall of Verification and Permission Boundaries",
+          "Five causal steps from fast automated edits down to review arithmetic, edge-case coverage, and hard permission limits."
+        ],
+        "boundary": [
+          "Automated Code Gates Enforce Explicit Rules While Humans Still Own Product Intent",
+          "The exact boundary where automated verification stops and the deployment test that disproves gate value."
+        ],
+        "outlook": [
+          "Continuous Verification Pipelines Replace Line-by-Line Code Review Through 2031",
+          "Routine bug fixes, migrations, and test updates flow through isolated check pipelines with machine-checked proof logs."
+        ],
+        "commercial": [
+          "Engineering Leaders Pay for Fewer Outages Rather Than More Lines of Code",
+          "Enterprise software buyers fund automated test harnesses, permissioned merge gates, and verifiable regression checks."
+        ]
+      }
     },
     {
       "id": "whitepaper:wp-05-alignment-interpretability-and-tool-safety",
       "code": "WP-05",
       "slug": "wp-05-alignment-interpretability-and-tool-safety",
       "pillar_slug": "alignment-interpretability-and-tool-safety",
-      "title": "Why Hard Tool Locks Beat Reading a Model's Mind for Safety",
-      "subtitle": "Polite instructions can always be talked around; lasting safety comes from hard permission locks, spending caps, and signed records placed outside the AI program.",
+      "title": "Hard Tool Permission Checks Beat Internal Model Monitors for Live Safety",
+      "subtitle": "Polite chat rules can always be bypassed by hidden text; real safety comes from outside permission checks, spending caps, and signed records on every live tool.",
       "north_star_id": "agent-os",
       "north_star_name": "AgentOS — Verifier-Caged Software Factories & Bounded Execution",
       "fundamental_limit": "boundary_constraint",
@@ -1782,49 +1912,49 @@
         "mind",
         "guard"
       ],
-      "question_and_purpose": "Why do AI assistants still leak private files, issue wrong refunds, or run dangerous commands even after teams spend months writing careful safety instructions and politeness training?",
-      "plain_language_brief": "A language program treats system instructions and untrusted outside text — like an incoming email, web page, or customer ticket — as one continuous stream of words. Because both live in the same text channel, a cleverly worded outside message can always persuade the model to ignore earlier rules and misuse any tool it has permission to call. Looking inside the model's internal numbers helps researchers study how mistakes form, yet it cannot guarantee zero slips on live traffic. Real operational safety requires hard locks placed outside the model: strict least-privilege permissions, dollar spending caps, safe-retry checks, and mandatory human approval before irreversible actions run.",
-      "why_it_is_a_problem": "Companies connect automated agents to live email, billing systems, databases, and cloud accounts, then discover that one hostile web page or mistaken retry can drain budgets or expose customer records.",
-      "why_it_is_challenging": "Natural language has infinite edge cases, so no list of prompt rules or text filters can anticipate every possible trick. Meanwhile, scanning the model's internal activations adds insight for research but still produces false alarms and misses rare attacks.",
-      "why_sota_works": "Enforcing hard permission boundaries at the tool gateway itself — restricting each agent to only the exact records it needs, capping dollar and rate limits mechanically, logging every call with a tamper-proof receipt, and pausing for human sign-off on high-impact actions.",
+      "question_and_purpose": "Why is locking tool permissions outside a program safer than relying on internal pattern monitors?",
+      "plain_language_brief": "Inspecting internal numbers inside a program can flag unusual activity early, yet every statistical monitor still misses new attacks or triggers false alarms. A hard permission check outside the program blocks unauthorized calls 100% of the time. Pairing outside permission caps with early internal warnings protects live tools without stopping normal work.",
+      "why_it_is_a_problem": "An assistant that writes polite replies in chat can still leak private records, obey hidden text commands, or send unauthorized payments once connected to live tools. Polite wording never proves safe action under attack.",
+      "why_it_is_challenging": "Training on human approval scores teaches phrasing that looks helpful, not behavior that resists hidden commands inside outside text. Worse, one text program reads trusted orders and untrusted outside text in the exact same input stream.",
+      "why_sota_works": "Enforcing strict permission checks outside the text program, capping spending and write access, checking internal signals for early warnings, and requiring human sign-off on high-impact actions builds layered safety. Even if hidden text fools the language layer, the outside permission check still blocks the call.",
       "five_whys": [
         {
           "step": 1,
-          "question": "Why do carefully instructed AI agents still follow malicious commands hidden inside emails or web pages?",
-          "answer": "Because the model reads its own safety rules and untrusted outside text through the exact same word-prediction mechanism, with no hardware separation between instructions and data."
+          "question": "Why does a polite, safety-trained assistant still run harmful commands when reading an email or web page?",
+          "answer": "The program reads trusted instructions and untrusted outside text as one shared sequence of words. Because both enter through the same channel, a hidden command inside an email can override earlier polite rules."
         },
         {
           "step": 2,
-          "question": "Why does training the model to be more polite and refuse bad requests not close every loophole?",
-          "answer": "Refusal training shapes probabilities on known attack patterns, yet unusual phrasing, multi-step indirection, or mixed formats can still nudge the model's next-word guess across the line."
+          "question": "Why does training on human approval ratings not close that security hole?",
+          "answer": "Human raters score visible replies during normal tests, not every hidden text trap an attacker can craft. A program trained for approval scores learns confident wording while still obeying disguised commands."
         },
         {
           "step": 3,
-          "question": "Why can reading the model's internal activations not serve as the sole safety shield in live systems?",
-          "answer": "Internal signals overlap across thousands of concepts, so scanners still miss novel edge cases and cannot physically stop a bad action once a tool call is sent."
+          "question": "Why can inspecting internal numbers inside the program not replace outside permission checks?",
+          "answer": "Internal pattern monitors make statistical guesses that trade missed attacks against false alarms. If a monitor misses 1 attack in 100, running 1,000 automated tool calls still lets 10 unauthorized actions execute."
         },
         {
           "step": 4,
-          "question": "Why do hard tool locks, spending caps, and human approval gates stop real damage even if the model is fooled?",
-          "answer": "Because a mechanical permission gate checks exact credentials, allowed targets, and hard dollar ceilings outside the model — no clever wording can talk a locked gate into opening."
+          "question": "Why do hidden unsafe rules still slip past pre-release safety tests?",
+          "answer": "Two different internal calculation paths can return the exact same polite reply across 500 test prompts. On the 501st unseen input, one path stays safe while the other follows a dangerous shortcut."
         },
         {
           "step": 5,
-          "question": "What hard limit sits at the bottom?",
-          "answer": "Hard safety boundaries: security cannot rely on persuading a probabilistic text predictor to behave; irreversible actions must be bounded by deterministic locks outside the model."
+          "question": "Why must hard limits sit outside the text program at the tool boundary?",
+          "answer": "Approval scores only approximate real safety, and statistical monitors never reach zero error. An outside permission rule checks fixed account limits and spending caps directly, blocking forbidden calls every time regardless of what the text program asks."
         }
       ],
       "why_ladder": {
-        "what_changed": "Enterprise security teams stopped relying purely on system prompts and text filters, moving instead to deterministic tool gateways with narrow per-task permissions, hard spending limits, and signed action logs.",
-        "why_it_helps": "Separating decision drafting from execution authority ensures that even a completely tricked or confused model cannot touch forbidden data or trigger unapproved transfers.",
-        "why_that_matters": "Organizations can deploy useful automated agents across finance, support, and operations while keeping worst-case blast radius strictly bounded and auditable.",
+        "what_changed": "Modern agent stacks enforce fixed minimal tool permissions at the execution boundary while using internal signal monitors strictly as secondary warnings.",
+        "why_it_helps": "Outside permission checks block every unauthorized tool call regardless of hidden text tricks, while internal monitors alert human operators without holding authority to weaken access rules.",
+        "why_that_matters": "It enforces a hard boundary directly at the tool interface instead of gambling on uncertain pattern detection inside the text program.",
         "fundamental_limit": "boundary_constraint",
-        "simple_picture": "A text generator predicts plausible continuations, not legal compliance; only an external deterministic gate enforces hard \"never allowed\" rules with certainty.",
-        "disproof_test": "If pure prompt instructions and refusal training stopped 100% of indirect text attacks across open web browsing and email tools without external permission locks or spending caps, this boundary-constraint diagnosis would be proved wrong."
+        "simple_picture": "A fixed permission check compares each requested tool action against an explicit allow-list and spending cap before any money moves or file leaves the server.",
+        "disproof_test": "If an internal signal monitor alone blocks 100% of hidden text attacks with fewer than 5% false refusals across unseen tests, outside tool locks would be unnecessary."
       },
       "familiar_situation": "Using a dedicated read-only database password for a reporting script instead of asking the script politely not to delete tables.",
       "what_analogy_does_not_preserve": "Database permissions cannot judge subtle semantic misuse inside allowed read queries, where monitoring probes still add value.",
-      "answer_changing_condition": "Hard locks cannot fix a bad policy if a human explicitly grants an agent broad approval over an account, nor can they judge subtle tone or ethical nuance inside an already-allowed message.",
+      "answer_changing_condition": "Minimal permission locks stop forbidden actions cleanly, yet they cannot decide which of two conflicting human preferences an allowed reply should favor.",
       "transfer_puzzle": {
         "scenario": "A company gives its support bot admin refund keys and relies on a prompt-injection detector model to stop fraudulent refunds.",
         "question": "Why will attackers eventually steal funds, and what boundary change stops them?"
@@ -1928,7 +2058,7 @@
         },
         {
           "slug": "human-agent-delegation-and-trust-asymmetry",
-          "title": "Human-Agent Delegation, Verification Asymmetry & Post-IDE Interfaces",
+          "title": "Human-Agent Delegation, Verification Asymmetry & Post-code editor Interfaces",
           "theme_id": "end_to_end_ai_agents_systems_safety_and_trust",
           "maturity": "emerging",
           "fundamental_limit": "information",
@@ -2050,21 +2180,21 @@
         }
       ],
       "outlook_3_to_5_years": {
-        "what_changes_2027_2028": "Regulated enterprises require every live agent to run behind a signed tool gateway with short-lived narrow credentials, dollar caps, and full replayable audit logs.",
-        "next_bottleneck_2028_2030": "As single-agent gateways become standard, the hard challenge shifts to multi-agent chains where ten specialized agents pass permissions and data across company boundaries.",
-        "what_stays_hard_through_2031": "Separating trusted intent from untrusted outside text inside a single language predictor remains fundamentally porous, keeping external hard locks permanent.",
-        "horizon_2031_picture": "Every automated agent carries a scoped digital badge that mechanically blocks any action outside its approved job and budget."
+        "what_changes_2027_2028": "Companies stop relying on polite text instructions for safety and enforce narrow tool permissions, scoped account keys, and signed action logs on every live agent.",
+        "next_bottleneck_2028_2030": "Catching subtle multi-step misuse inside allowed read and write permissions—especially when several automated agents pass tasks between each other—becomes the central security challenge.",
+        "what_stays_hard_through_2031": "No single text filter or internal scan catches 100% of bad actions, so hard outside permission boundaries and human sign-off gates remain mandatory for high-impact tools.",
+        "horizon_2031_picture": "Every production agent runs with explicit per-tool permissions, a live dollar and action cap, and a tamper-evident log audited under strict accounting rules."
       },
       "commercial_opportunities": {
-        "who_buys": "Chief information security officers, financial compliance teams, healthcare IT leaders, and platform engineering teams rolling out autonomous workflows.",
-        "winning_products": "Deterministic tool permission gateways, signed multi-agent audit ledgers, automated attack stress testers, and policy-enforced approval queues for high-stakes actions.",
-        "moat_vs_commodity": "Simple keyword filters and prompt wrappers are easily bypassed and commoditized; lasting value sits in deep identity integration, tamper-proof audit logs, and zero-trust execution control.",
-        "value_driver": "Buyers judge value by zero unauthorized data leaks, instant auditability for regulators, and the ability to safely turn on high-value automations that were previously blocked by risk teams."
+        "who_buys": "Chief Information Security Officers, enterprise governance teams, banks, healthcare networks, and software platforms exposing live customer tools to automated agents.",
+        "winning_products": "Minimal-permission agent gateways, signed action-audit ledgers, automated attack stress-testing suites, and human sign-off workflow tools.",
+        "moat_vs_commodity": "Basic text-moderation wrappers commoditize rapidly; deterministic access-control planes tied directly to corporate identity systems and compliance logs remain sticky core infrastructure.",
+        "value_driver": "Buyers pay to pass security audits, stop unauthorized data leaks or money transfers, and deploy agents safely inside regulated operations."
       },
       "sources": [
         {
           "path": "content/canonical/05-alignment-interpretability-and-tool-safety.md",
-          "sha256": "c23d195f465e3913258d926e2bed28b0275729ea7df72bde896c56449629787b",
+          "sha256": "2641ee9049e0e1dbf5de9ff5d5c55c113c6ea31c387b6b875c9b4aee6ce4dff5",
           "inspection_scope": "complete_source_read"
         },
         {
@@ -2077,15 +2207,41 @@
           "sha256": "4aea2c5709449662d3fb3e6b80a8210e0465f5541bb072011d2098c1c803eb32",
           "inspection_scope": "complete_source_read"
         }
-      ]
+      ],
+      "section_headers": {
+        "core": [
+          "Outside Permission Checks Block Unauthorized Tool Calls Every Time",
+          "Polite replies in chat do not stop an assistant from leaking private data or obeying hidden text commands once connected to live tools."
+        ],
+        "diagnosis": [
+          "Mixing Trusted Orders and Outside Text Lets Attackers Steer Live Tools",
+          "Why training a program to sound polite fails the moment it reads untrusted emails, web pages, or support tickets."
+        ],
+        "whys": [
+          "Why Polite Training and Internal Monitors Still Fail Without Hard Tool Caps",
+          "Tracing every failure layer from polite chat training down to hard permission boundaries."
+        ],
+        "boundary": [
+          "Hard Tool Locks Cannot Resolve Competing Human Preferences Inside Allowed Actions",
+          "The exact security test that would prove internal monitoring sufficient without outside permission locks."
+        ],
+        "outlook": [
+          "By 2031, Every Live Agent Tool Call Runs Behind Scoped Permissions and Signed Logs",
+          "Production tool connections require narrow credentials, dry-run checks, and complete undo records."
+        ],
+        "commercial": [
+          "Security and Compliance Budgets Pay for Hard Permission Controls Over Chat Filters",
+          "Companies fund deterministic permission planes so security and legal teams can approve live agent deployments."
+        ]
+      }
     },
     {
       "id": "whitepaper:wp-06-geometry-invariants-and-scientific-discovery",
       "code": "WP-06",
       "slug": "wp-06-geometry-invariants-and-scientific-discovery",
       "pillar_slug": "geometry-invariants-and-scientific-discovery",
-      "title": "Why Baking Physical Laws Into Models Beats Blindly Scraping More Data",
-      "subtitle": "Models trained only on public wins fail in real labs; building rotation and conservation laws directly into the model and logging failed experiments cuts wasted bench runs.",
+      "title": "Building Physical Laws Into Predictors Beats Scraping More Lab Data",
+      "subtitle": "Programs trained only on published wins break physical laws on new molecules; building rotation and conservation rules into the math and logging failed tests cuts wasted lab runs.",
       "north_star_id": "autonomous-science-os",
       "north_star_name": "Autonomous Science OS — Symmetry-Guided Discovery & Wet-Lab Funnels",
       "fundamental_limit": "sample_support",
@@ -2098,49 +2254,49 @@
         "failed",
         "furnace"
       ],
-      "question_and_purpose": "Why do computer-designed drugs, battery crystals, and catalysts look so promising on a screen yet fail to form when chemists actually try to make them in a real lab?",
-      "plain_language_brief": "Scientific journals almost exclusively publish experiments that worked, leaving thousands of failed mixtures, collapsed crystals, and toxic dead ends sitting unrecorded in lab notebooks. When a generic AI trains only on published winners, it has no map of the failure zones and proposes recipes that cannot be synthesized in real furnaces or glassware. At the same time, real molecules and materials obey exact 3D laws — rotating a molecule in space does not change its energy, and energy is always conserved. Building those physical rules straight into the model and recording every failed lab run alongside every success turns limited physical bench budgets into real discoveries.",
-      "why_it_is_a_problem": "Teams generate millions of candidate crystals or molecules on computers, only to spend months and millions of dollars in wet labs discovering that most candidates cannot actually be made.",
-      "why_it_is_challenging": "Physical experiments are slow and expensive, so training data in real chemistry and materials is tiny compared with internet text. Worse, public data suffers from severe survivor bias because failed recipes are almost never published.",
-      "why_sota_works": "Building 3D rotation and shift symmetry plus energy-conservation checks directly into the model, pre-screening candidates with fast physics stability tests, and coupling models to automated labs that log every failed synthesis run back into training.",
+      "question_and_purpose": "Why does building physical laws and failed lab runs into a predictor beat collecting ten times more public data?",
+      "plain_language_brief": "A physical law stays unchanged when you rotate a molecule or shift coordinates in three-dimensional space. Programs that ignore that rule waste huge datasets relearning the same chemistry from every angle. Combining built-in physical laws with complete logs of failed lab tests focuses scarce experiments on viable candidates.",
+      "why_it_is_a_problem": "Ordinary predictors treat a rotated molecule, a shifted weather grid, or a new temperature as an unfamiliar puzzle and violate physical laws outside past records. Real lab tests cost too much to measure millions of cases for every angle and temperature.",
+      "why_it_is_challenging": "Outside the narrow set of molecules or physical states seen during training, unconstrained predictors drift into impossible outputs—creating energy from nothing or changing predictions when an object simply rotates.",
+      "why_sota_works": "Building known physical laws—such as rotation symmetry and conservation of energy—directly into the calculation restricts outputs to physically valid states. Pairing those predictors with automated bench tests and logging every failed experiment keeps search grounded in measured reality.",
       "five_whys": [
         {
           "step": 1,
-          "question": "Why do AI-proposed molecules and crystals so often fall apart or fail to form in real labs?",
-          "answer": "Because the models were trained almost entirely on published successes and have never seen which chemical paths collapse, clump, or poison themselves in real lab vessels."
+          "question": "Why do ordinary predictors fail when given a rotated molecule or an unseen temperature?",
+          "answer": "They memorize raw coordinate numbers instead of physical relationships that stay true when an object rotates or shifts. Turning the exact same molecule by 45 degrees changes every coordinate number and registers as a completely separate input."
         },
         {
           "step": 2,
-          "question": "Why does scraping more published scientific papers not fix this blind spot?",
-          "answer": "Published journals filter out negative results, so adding more papers only piles up more survivors while leaving the dangerous failure boundaries completely blank."
+          "question": "Why can research teams not simply run enough lab tests to cover every possible case?",
+          "answer": "Combining even 5 elements across 10 concentrations and 10 temperatures produces tens of thousands of distinct recipes. Each physical bench or furnace test requires hours of equipment time, raw materials, and skilled staff."
         },
         {
           "step": 3,
-          "question": "Why does a generic neural network need far more lab examples than a physics-aware model?",
-          "answer": "A generic model treats a molecule rotated thirty degrees in space as a brand-new object and has to relearn basic 3D geometry from scratch using scarce lab data."
+          "question": "Why do unconstrained physics predictors blow up over long step-by-step simulations?",
+          "answer": "Without a hard rule conserving total energy and mass, tiny per-step errors compound across hundreds of steps. A 1% energy gain per step grows across 100 steps into more than 2.7 times the starting energy."
         },
         {
           "step": 4,
-          "question": "Why do built-in 3D symmetry rules plus private failure logs lift real lab hit rates so dramatically?",
-          "answer": "Built-in symmetry rules eliminate impossible shapes mathematically before a single chemical is mixed, and logging failed runs maps out the exact dead ends so the lab stops repeating them."
+          "question": "Why does building rotation symmetry into the math save huge amounts of lab data?",
+          "answer": "When calculations depend only on distances and angles between atoms, rotating the entire molecule leaves the predicted property identical. One real measurement automatically teaches the program every three-dimensional orientation of that structure."
         },
         {
           "step": 5,
-          "question": "What hard limit sits at the bottom?",
-          "answer": "Sample support: a statistical model cannot reliably predict real-world synthesis boundaries in regions where real positive and negative physical examples were never measured."
+          "question": "Why does logging failed experiments matter as much as recording rare successes?",
+          "answer": "Real lab measurements are scarce because physical synthesis and testing are slow and expensive. Recording every failed recipe eliminates dead regions of the candidate space so future lab budgets test only genuinely new hypotheses."
         }
       ],
       "why_ladder": {
-        "what_changed": "Leading scientific discovery teams moved from open-loop generative models trained on public databases to 3D symmetry-preserving models coupled directly to closed-loop robotic labs that record both passes and failures.",
-        "why_it_helps": "Encoding exact 3D geometry shrinks the search space of invalid structures, while feeding failed lab runs back into the model teaches it real-world synthesis traps that public papers omit.",
-        "why_that_matters": "Scarce furnace, catalyst, and wet-lab budgets produce far more real, physically verified materials per hundred experiments instead of burning cash on paper illusions.",
+        "what_changed": "Scientific discovery pipelines encode rotation rules, conservation laws, and failed bench outcomes directly into model structure and candidate filters.",
+        "why_it_helps": "Built-in rotation rules collapse all rotated copies of a molecule into one shared family, while failed-run logs remove dead regions before expensive synthesis begins.",
+        "why_that_matters": "It addresses the scarce-examples limit where real physical experiments and unseen orientations cost too much to cover by brute-force sampling.",
         "fundamental_limit": "sample_support",
-        "simple_picture": "Atoms obey strict 3D geometry and energy balance regardless of how polished a computer guess looks, and real lab chemistry contains hidden side reactions that only real experiments reveal.",
-        "disproof_test": "If an open-loop model trained strictly on published positive papers with no 3D symmetry rules and no failure logs consistently achieved over 80% first-attempt synthesis on novel materials, this sample-support diagnosis would be proved wrong."
+        "simple_picture": "Because binding energy does not change when a molecule turns in space, computing from atom-to-atom distances teaches every orientation from one measured lab sample.",
+        "disproof_test": "If unconstrained predictors trained only on published successes match symmetry-constrained, failure-aware pipelines across rotated multi-step simulations and real lab hit rates at small sample sizes, this limit does not bind."
       },
       "familiar_situation": "A mapmaker who knows distances stay the same when you rotate a map, so one compass measurement works in every direction.",
       "what_analogy_does_not_preserve": "Exact symmetries can break in real hardware or biology when gravity, friction, or solvent boundaries pick out a preferred direction.",
-      "answer_changing_condition": "When a discovery problem is already governed by a fast, exact, well-known equation — or when millions of cheap, unbiased positive and negative measurements already exist — standard data-driven models work without custom closed-loop failure logging.",
+      "answer_changing_condition": "Strict symmetry constraints hurt accuracy when the real lab environment includes a hidden directional force—such as gravity, magnetic fields, or uneven heating—that breaks symmetry.",
       "transfer_puzzle": {
         "scenario": "A chemistry lab trains a predictor only on published successful reactions and ignores all 80% of failed bench trials in its lab notebooks.",
         "question": "Why will the predictor keep recommending dead-end recipes, and what simple data habit fixes it?"
@@ -2356,21 +2512,21 @@
         }
       ],
       "outlook_3_to_5_years": {
-        "what_changes_2027_2028": "Pharma, battery, and specialty-material labs standardize on physics pre-screeners and automated failure logging before committing bench time to any generated candidate.",
-        "next_bottleneck_2028_2030": "As prediction models get faster and cheaper, physical lab throughput — automated synthesis, purification, and measurement — becomes the main bottleneck on discovery speed.",
-        "what_stays_hard_through_2031": "Complex biological interactions inside living cells and messy multi-step crystal growth will still surprise every computer simulator and require physical confirmation.",
-        "horizon_2031_picture": "Research teams run tight weekly loops where physics-checked models propose ten high-value tests, robotic benches run all ten, and every pass and failure immediately sharpens next week's batch."
+        "what_changes_2027_2028": "Drug, battery, and materials labs pair symmetry-preserving predictors with automated logging of failed bench and furnace runs to raise real-world hit rates sharply.",
+        "next_bottleneck_2028_2030": "Physical lab throughput—synthesizing, measuring, and characterizing real compounds—replaces digital candidate generation as the slowest step in discovery.",
+        "what_stays_hard_through_2031": "Real chemistry and biology include hidden environmental factors—solvents, trace impurities, and heat gradients—that still require direct physical measurement to confirm.",
+        "horizon_2031_picture": "Closed-loop discovery labs pair physics-constrained predictors with automated experimental benches that treat every failed synthesis run as high-value training data."
       },
       "commercial_opportunities": {
-        "who_buys": "Pharmaceutical drug-discovery teams, battery and semiconductor material makers, catalyst and climate-tech companies, and specialty chemical manufacturers.",
-        "winning_products": "Closed-loop self-driving synthesis labs, physics-checked screening engines, and private pass-and-fail experimental data platforms tied to real patent filings.",
-        "moat_vs_commodity": "Pure software molecule generators trained on public data quickly turn into free commodities; lasting advantage belongs to teams owning private failure records and physically verified composition patents.",
-        "value_driver": "Buyers measure real first-attempt lab synthesis rates, months saved to a verified working material, and defensible patent ownership on real physical compounds."
+        "who_buys": "Pharmaceutical research groups, specialty chemical and battery-material makers, weather and climate forecasters, and aerospace engineering teams.",
+        "winning_products": "Physics-constrained discovery engines, negative-result lab data systems, fast weather and fluid predictors, and closed-loop synthesis planners.",
+        "moat_vs_commodity": "Predictors trained only on public papers commoditize quickly; private archives of both successful and failed physical runs paired with symmetry-safe solvers create lasting defensible value.",
+        "value_driver": "Buyers pay to cut costly bench and furnace trial cycles in half while shortening the path from candidate design to verified material."
       },
       "sources": [
         {
           "path": "content/canonical/06-geometry-invariants-and-scientific-discovery.md",
-          "sha256": "a2312173e082edd262e7d6ab4314651102950d5e887843e5a23329d85fcbd7ce",
+          "sha256": "bed4a88656a9ea85d380543e1abd5dd7dad303631e90aa5d975453610e297f64",
           "inspection_scope": "complete_source_read"
         },
         {
@@ -2383,15 +2539,41 @@
           "sha256": "c2873be1d42712b4339aebe07fced7c543577a03bb109e4bc692581b03ae56b4",
           "inspection_scope": "complete_source_read"
         }
-      ]
+      ],
+      "section_headers": {
+        "core": [
+          "Built-In Physical Rules Teach Every Angle From One Real Lab Measurement",
+          "Standard networks waste scarce data relearning basic rotations and conservation laws from scratch and break outside past samples."
+        ],
+        "diagnosis": [
+          "Unconstrained Predictors Break Energy Conservation and Repeat Dead Lab Tests",
+          "Why scraping more published successes still leaves scientific predictors blind to failed experimental boundaries."
+        ],
+        "whys": [
+          "Why Sparse Lab Measurements Force Science Programs to Obey Physical Laws",
+          "Tracing why real experimental costs require built-in symmetry and negative-result logs."
+        ],
+        "boundary": [
+          "Hard Symmetry Rules Fail Only When Hidden Outside Fields Break That Symmetry",
+          "The exact lab comparison that would disprove symmetry-constrained, failure-aware discovery."
+        ],
+        "outlook": [
+          "By 2031, Automated Lab Benches Feed Every Failed Run Back Into Physics-Constrained Predictors",
+          "Every failed synthesis automatically tightens candidate filters before the next physical batch runs."
+        ],
+        "commercial": [
+          "Drug, Battery, and Materials Labs Pay to Cut Cost Per Verified Compound",
+          "Research budgets pay for fewer dead-end furnace runs and clear records of human-guided invention."
+        ]
+      }
     },
     {
       "id": "whitepaper:wp-07-strategic-agents-markets-and-collective-cascades",
       "code": "WP-07",
       "slug": "wp-07-strategic-agents-markets-and-collective-cascades",
       "pillar_slug": "strategic-agents-markets-and-collective-cascades",
-      "title": "Why Smart Agents Copying Each Other Can Trigger Sudden Market Cascades",
-      "subtitle": "When thousands of automated pricing, trading, or routing programs react to each other at computer speed, rules that look safe for one program alone can trigger sudden jams or sharp price swings.",
+      "title": "Automated Agents Copying Shared Signals Trigger Sudden Market Swings",
+      "subtitle": "When hundreds of fast programs react to the same delayed prices or copy each other, small random bumps multiply into sudden crashes or synchronized price locks.",
       "north_star_id": "agent-os",
       "north_star_name": "AgentOS — Verifier-Caged Software Factories & Bounded Execution",
       "fundamental_limit": "incentive_or_proxy_gap",
@@ -2404,49 +2586,49 @@
         "herd",
         "warning"
       ],
-      "question_and_purpose": "Why can a network of well-tested, individually smart automated agents suddenly create price wars, flash crashes, or gridlock the moment they interact in the same live marketplace?",
-      "plain_language_brief": "Testing one automated agent in isolation hides what happens when thousands of agents react to each other in real time. Each agent watches prices, queues, or other agents' choices and tries to maximize its own local score. If thousands of pricing, trading, or scheduling agents share similar base models and react to the exact same headline or tiny price dip at the exact same millisecond, their combined orders amplify a tiny ripple into a violent swing. Without clear market rules, rate limits, and incentive designs that reward truthful behavior instead of herding, local optimization turns into collective instability.",
-      "why_it_is_a_problem": "Companies deploy automated pricing, bidding, routing, and trading agents that pass every solo test, then trigger sudden inventory drains, coordinated price surges, or cascading server overloads in live markets.",
-      "why_it_is_challenging": "When multiple agents adapt to each other continuously, the environment stops standing still. Small shifts in one agent's rule change every other agent's best move, creating sudden tipping points that single-agent testing never reveals.",
-      "why_sota_works": "Designing market rules that reward honest reporting (such as second-price auctions), adding circuit breakers and randomized cooldown delays to break synchronized herding, and stress-testing agents inside multi-agent simulations before live launch.",
+      "question_and_purpose": "Why can individually sensible agents copying shared signals suddenly lock a whole market into a bad outcome?",
+      "plain_language_brief": "When every automated agent adjusts its price or bid by watching nearby agents, small random moves compound back and forth until the whole group shifts together. Unverified promises break whenever cutting corners pays more. Truthful clearing rules, held deposits, and early slowdown monitors stop runaway swings before lock-in.",
+      "why_it_is_a_problem": "When thousands of automated pricing, trading, or routing programs react to each other at computer speed, rules that look safe alone can trigger sudden jams, sharp price drops, or synchronized price fixing.",
+      "why_it_is_challenging": "Testing one program alone in a quiet room hides group tipping points. When many programs share the same stored weights or react to delayed market numbers, their moves align and amplify small shocks.",
+      "why_sota_works": "Enforcing truthful clearing rules, held security deposits, speed limits, and automatic pause switches aligns each program's payoff with group stability. Stress-testing whole groups together exposes sudden tipping points before live money or services are at risk.",
       "five_whys": [
         {
           "step": 1,
-          "question": "Why do individually sensible automated agents sometimes cause sudden crashes or price spikes when deployed together?",
-          "answer": "Because every agent reacts to the live outputs of other agents, so one small move triggers a chain reaction across the entire group."
+          "question": "Why can a group of well-tested pricing or routing programs crash a market together?",
+          "answer": "Each program treats the rest of the market as fixed background. It ignores how its own price cut or order changes the next move of every other program watching the same feed."
         },
         {
           "step": 2,
-          "question": "Why does using the same popular foundation model across competing companies make cascades worse?",
-          "answer": "Agents built on similar base models share the exact same blind spots and trigger thresholds, causing them to buy, sell, reroute, or bid in lockstep at the exact same instant."
+          "question": "Why do automated market crashes happen suddenly instead of building up slowly?",
+          "answer": "When each agent reacts by moving slightly further than its neighbors, small random bumps multiply every round. Once linked reactions cross that amplification threshold, minor noise drives a rapid runaway swing."
         },
         {
           "step": 3,
-          "question": "Why do automated agents sometimes settle into high-price or wasteful outcomes without anyone programming them to collude?",
-          "answer": "Trial-and-error pricing agents learn that matching a competitor's price cut hurts both profits, so independent reward-seeking loops can drift into quiet mutual price matching."
+          "question": "Why do agents built from the same base program raise group crash risk?",
+          "answer": "Programs built from the same stored weights share the exact same decision thresholds and errors. When a market signal crosses that threshold, hundreds of separate accounts buy, sell, or reprice in the same direction at once."
         },
         {
           "step": 4,
-          "question": "Why do circuit breakers, honest auction rules, and multi-agent stress tests prevent runaway swings?",
-          "answer": "Honest auction rules remove the payoff for strategic bluffing, circuit breakers pause synchronized runs before liquidity evaporates, and multi-agent stress tests expose tipping points before real money is at risk."
+          "question": "Why do delayed price feeds make automated market swings much wider?",
+          "answer": "A program reading a 2-second-old shortage keeps buying even after supply has already caught up. By the time updated numbers arrive, the group has overshot far past the real balance point and swings hard the opposite way."
         },
         {
           "step": 5,
-          "question": "What hard limit sits at the bottom?",
-          "answer": "The incentive and coordination gap: when independent agents optimize local scores inside a shared system, individual rewards diverge from collective stability unless the market rules themselves align them."
+          "question": "Why do unverified promises fail unless clearing rules and deposits enforce honest bids?",
+          "answer": "Delayed feedback destabilizes timing while misaligned payoffs reward breaking cheap promises. Without truthful clearing rules, held deposits, and automatic pause switches, individually profitable moves push the whole group into crashes or locked high prices."
         }
       ],
       "why_ladder": {
-        "what_changed": "Platform operators shifted from testing automated agents one at a time to enforcing market-level circuit breakers, honest bidding rules, rate caps, and multi-agent tipping-point simulations.",
-        "why_it_helps": "Breaking synchronized reaction timing and removing rewards for strategic gaming stops tiny local noise from compounding into market-wide avalanches.",
-        "why_that_matters": "Automated ad exchanges, cloud spot markets, power grids, and logistics networks stay liquid and predictable even when thousands of automated agents operate at millisecond speed.",
+        "what_changed": "Modern multi-agent marketplaces replace unverified side promises with truthful clearing rules, held-deposit settlement, and slowdown monitors that watch how fast small price bumps fade.",
+        "why_it_helps": "Truthful clearing rules make honest bidding the highest-payoff move, while tracking slower recovery times and wider swings spots group lock-in steps before a crash hits.",
+        "why_that_matters": "It closes the payoff-mismatch gap where individually sensible automated moves cause collective crashes or synchronized high prices.",
         "fundamental_limit": "incentive_or_proxy_gap",
-        "simple_picture": "In any coupled network with finite capacity, synchronized bursts from many independent actors exceed total supply or bandwidth far faster than human operators can intervene.",
-        "disproof_test": "If thousands of identical, fast-reacting reward-maximizing agents shared a tight live market with zero circuit breakers or rate limits and never produced synchronized swings or tacit price matching, this incentive-gap diagnosis would be proved wrong."
+        "simple_picture": "If 500 pricing programs each cut prices 2% on a 1-second-old dip, their combined orders create a deeper dip before the first wave clears.",
+        "disproof_test": "If unverified side-promise markets with copying agents maintain honest clearing and zero runaway price spikes without clearing rules or pause switches, this limit does not bind."
       },
       "familiar_situation": "A suspension bridge swaying in step with pedestrians who all adjust their stride to match the deck wobble.",
       "what_analogy_does_not_preserve": "Pedestrians synchronize unintentionally, whereas strategic agents can also deliberately exploit loopholes in pricing or reputation rules.",
-      "answer_changing_condition": "When each automated agent operates on a completely isolated private task with zero shared resources, zero shared market, and zero interaction with other agents, collective cascade risks do not apply.",
+      "answer_changing_condition": "Early slowdown monitors can trigger false alarms or miss sudden outside demand shocks that did not build up through internal copying.",
       "transfer_puzzle": {
         "scenario": "Fifty automated ad-bidding bots adjust bids every minute based on competitors' winning prices, and recovery time after small traffic dips triples over an hour.",
         "question": "What does the slower recovery signal, and what design change prevents a runaway bidding war?"
@@ -2601,21 +2783,21 @@
         }
       ],
       "outlook_3_to_5_years": {
-        "what_changes_2027_2028": "E-commerce platforms, ad exchanges, cloud marketplaces, and energy markets add automated agent rate limits, anti-herding delays, and strict audit trails for machine-driven pricing.",
-        "next_bottleneck_2028_2030": "Once single-platform circuit breakers exist, the harder challenge shifts to cross-platform cascades where agents arbitrage across multiple independent markets faster than regulators can trace.",
-        "what_stays_hard_through_2031": "Any open market where independent agents chase short-term local rewards will keep inventing new ways to game weak rules, requiring ongoing market-rule audits.",
-        "horizon_2031_picture": "Every digital marketplace runs a continuous stability monitor that detects synchronized agent herding and smoothly throttles runaway loops before prices or queues break."
+        "what_changes_2027_2028": "Automated pricing, procurement, ad-bidding, and compute-scheduling agents spread rapidly, pushing platforms to add early synchronization monitors and automatic pause switches.",
+        "next_bottleneck_2028_2030": "Designing clearing rules that prevent independent agents from synchronizing into sudden price spikes, dry order books, or quiet price alignment becomes a core platform challenge.",
+        "what_stays_hard_through_2031": "Whenever many fast agents react to the same shared signals, small feedback delays still trigger sudden group swings unless explicit dampers and commitment rules sit inside the market.",
+        "horizon_2031_picture": "Digital marketplaces and cloud compute exchanges run with built-in stability meters, sealed-bid clearing rules, and automatic pause switches engineered for machine participants."
       },
       "commercial_opportunities": {
-        "who_buys": "Digital marketplaces, financial exchanges, cloud compute brokers, electric grid operators, and enterprise procurement platforms hosting automated bidding or routing agents.",
-        "winning_products": "Multi-agent market stress-test simulators, real-time herding and cascade detectors, automated circuit-breaker gateways, and fair auction-mechanism auditors.",
-        "moat_vs_commodity": "Generic trading or bidding bots quickly race each other to zero margin; lasting value sits in owning the trusted market rules, stability monitors, and settlement rails.",
-        "value_driver": "Buyers judge value by zero flash-crash outages, fair price discovery, regulatory compliance, and stable throughput during sudden demand spikes."
+        "who_buys": "Cloud compute exchanges, travel and retail pricing platforms, financial trading venues, supply-chain procurement networks, and multi-agent platform operators.",
+        "winning_products": "Multi-agent stability monitors, truthful compute-auction engines, held-deposit clearing layers, and automatic crash-pause switches.",
+        "moat_vs_commodity": "Simple bidding bots commoditize quickly; trusted clearinghouses and stability layers that keep entire agent markets from crashing build lasting network value.",
+        "value_driver": "Buyers pay to prevent costly flash swings, bot-driven margin drops, and failed automated settlements."
       },
       "sources": [
         {
           "path": "content/canonical/07-strategic-agents-markets-and-collective-cascades.md",
-          "sha256": "c7b5fd706e128a789edf6a142eaf29eee21c45ec806e034a92d4e411a46fe1ae",
+          "sha256": "7471eb61357e2a8a7ba4ec587173f3ef06fcb3cce17954f14c7d84b55a2e174d",
           "inspection_scope": "complete_source_read"
         },
         {
@@ -2628,15 +2810,41 @@
           "sha256": "61c33d6ad284bf4a643cd06aa42ec8936fa49df7a31b31075a84ccce333f7537",
           "inspection_scope": "complete_source_read"
         }
-      ]
+      ],
+      "section_headers": {
+        "core": [
+          "Fast Mutual Reactions Turn Tiny Price Noise Into System-Wide Swings",
+          "Pricing, trading, or routing rules that look safe for one agent alone create sudden crashes or synchronized high prices at computer speed."
+        ],
+        "diagnosis": [
+          "Single-Agent Tests Hide Group Tipping Points Across Synchronized Programs",
+          "Why identical base models reacting to the same delayed price or demand feed move in lockstep."
+        ],
+        "whys": [
+          "Why Individually Sensible Rules Still Destabilize Automated Markets",
+          "Tracing how fast mutual reactions and delayed price feeds turn small noise into sudden group failures."
+        ],
+        "boundary": [
+          "Automatic Market Pauses Cannot Predict Sudden Outside Supply Shocks",
+          "The exact multi-agent stress test that would disprove truthful clearing rules and slowdown brakes."
+        ],
+        "outlook": [
+          "By 2031, Automated Marketplaces Enforce Clearing Rules, Deposits, and Pause Switches",
+          "Platforms and regulators mandate verifiable speed limits, dispute logs, and liability caps for automated commerce."
+        ],
+        "commercial": [
+          "Exchanges, Compute Markets, and Pricing Platforms Pay to Stop Flash Swings",
+          "Platform operators fund real-time synchronization monitors, deposit-backed clearing engines, and automatic pause controls."
+        ]
+      }
     },
     {
       "id": "whitepaper:wp-08-information-convexity-causality-and-quorum-ops",
       "code": "WP-08",
       "slug": "wp-08-information-convexity-causality-and-quorum-ops",
       "pillar_slug": "information-convexity-causality-and-quorum-ops",
-      "title": "Why Pooling Noisy Slices and Locking Shared State Stop False Alarms",
-      "subtitle": "Live operations break when teams react to random blips in tiny data slices or let disconnected servers overwrite shared records without a majority vote.",
+      "title": "Group-Averaged Slice Checks and Majority-Vote Logs Stop False Alarms and Double Writes",
+      "subtitle": "Tiny test slices swing from pure chance and dropped network links split server records; blending related slices, running controlled change tests, and requiring majority-vote receipts prevent false rollbacks and silent corruption.",
       "north_star_id": "atlas-os",
       "north_star_name": "AtlasOS — Evidence-Pinned Research & Claim Governance",
       "fundamental_limit": "information",
@@ -2649,49 +2857,49 @@
         "receipt",
         "noise"
       ],
-      "question_and_purpose": "Why do live operations dashboards trigger constant false alarms on small data slices, and why do multi-server agent fleets occasionally charge customers twice or corrupt shared records during network hiccups?",
-      "plain_language_brief": "Two quiet information failures break large live systems every day. First, when teams slice noisy operational data into dozens of tiny groups and look for patterns after the fact, random luck looks identical to a real cause — leading teams to chase ghosts and ship harmful changes. Second, when several servers run automated agents in parallel and a network cable blinks, two servers can each believe they are in charge and execute the exact same action twice. Separating real cause from coincidence requires pooling information across groups and running controlled change tests, while preventing split-brain double actions requires majority-vote consensus logs and safe-retry receipts.",
-      "why_it_is_a_problem": "Operations teams waste weeks reacting to false metric dips caused by tiny sample sizes. Meanwhile, distributed agent systems silently duplicate payments, overwrite records, or lose state whenever a server restarts.",
-      "why_it_is_challenging": "Passive observation cannot tell whether factor A caused outcome B or a hidden third factor moved both at once. Meanwhile, across physical networks, a server can never tell the difference between a dead partner and a temporarily slow cable without a majority vote.",
-      "why_sota_works": "Pooling noisy slices carefully instead of overreacting to small groups, verifying real cause with controlled change experiments, recording every external action once in a majority-vote server log, and attaching a unique safe-retry key to every live tool call.",
+      "question_and_purpose": "Why do tiny test slices trigger constant false alarms and network retries cause double charges in live systems?",
+      "plain_language_brief": "A tiny test slice swings wildly from pure chance, so reacting to raw small-slice dips causes false rollbacks. Blending counts across related slices separates real drops from random noise. Stamping every external action with a unique receipt and a majority-server vote stops retries from running the same change twice.",
+      "why_it_is_a_problem": "Live engineering teams often mistake two numbers moving together for true cause and effect, tune fragile alerts on tiny noisy slices, or corrupt shared records when network links drop between servers.",
+      "why_it_is_challenging": "Past logs mix true causes with hidden third factors, and separated servers cannot tell a slow partner from a dead partner during a network drop. Extra computing cannot recover causal proof or server agreement that never traveled over the wire.",
+      "why_sota_works": "Running controlled change tests separates real causes from coincidence, well-shaped optimization setups yield one dependable best setting, and majority-vote server logs keep shared records consistent even when machines fail.",
       "five_whys": [
         {
           "step": 1,
-          "question": "Why do teams so often ship a fix for a metric drop that turns out to be pure coincidence?",
-          "answer": "Because small operational slices have huge random swing, so checking dozens of slices guarantees a few will look alarming by pure chance alone."
+          "question": "Why does reacting to a tiny slice of 6 live runs trigger so many false rollback alarms?",
+          "answer": "Even a healthy 90% feature frequently produces 4 wins out of 6 by pure chance alone. Treating that 67% slice as a real outage forces teams to roll back working releases."
         },
         {
           "step": 2,
-          "question": "Why can a huge dataset of past passive logs still fail to prove whether a change will help?",
-          "answer": "If a hidden outside factor drove both the past action and the past outcome, correlation stays high even when the action itself does nothing — and no extra rows of passive data erase that hidden bias."
+          "question": "Why do programs trained on past logs break as soon as a team changes a real rule?",
+          "answer": "Past logs record events that happened together alongside hidden third factors. Changing one real rule breaks the old coincidence and exposes that the program never learned true cause and effect."
         },
         {
           "step": 3,
-          "question": "Why do distributed servers sometimes execute the same automated action twice during a brief network hiccup?",
-          "answer": "When a reply packet gets delayed, the waiting server has no way to know whether the first action failed or already succeeded, so a naive retry runs it a second time."
+          "question": "Why does collecting ten times more past log rows not fix a biased estimate?",
+          "answer": "More rows from the same biased process simply repeat the same hidden distortion. Extra rows shrink random wobble while locking in the exact wrong average with higher false certainty."
         },
         {
           "step": 4,
-          "question": "Why do majority-vote consensus logs, unique retry keys, and controlled change tests fix both breakdowns?",
-          "answer": "Controlled tests isolate true cause directly, majority-vote logs guarantee only one server sequence commits at a time, and unique retry keys ensure a repeated request produces the exact same single effect."
+          "question": "Why do multi-server systems corrupt shared records when a network link drops?",
+          "answer": "During a network split, a slow server looks identical to a dead server. Without a strict voting rule, two cut-off groups both accept updates and save conflicting histories."
         },
         {
           "step": 5,
-          "question": "What hard limit sits at the bottom?",
-          "answer": "The information limit: no algorithm can recover a hidden cause that was never separated by measurement, or know a remote server's state across a severed wire without an agreed consensus record."
+          "question": "Why must shared action logs require a strict majority of servers and a unique receipt?",
+          "answer": "Missing information cannot be guessed after the fact. Any two strict majorities of 5 servers share at least 1 overlapping server, guaranteeing one single history, while a unique receipt stops retried messages from charging twice."
         }
       ],
       "why_ladder": {
-        "what_changed": "Reliable engineering teams replaced ad-hoc dashboard slicing and blind network retries with pooled statistical checks, controlled rollout tests, majority-vote state logs, and unique safe-retry keys on every external action.",
-        "why_it_helps": "Controlled rollouts isolate the real effect of a change, pooled estimates dampen small-slice noise, and majority-vote logs with unique keys make duplicate execution mechanically impossible.",
-        "why_that_matters": "Teams stop wasting engineering weeks on phantom alerts and stop suffering silent data corruption or duplicate billing when servers fail or networks jitter.",
+        "what_changed": "Production reliability stacks combine group-blended slice checks, controlled cause-and-effect tests, provable single-best optimization checks, and majority-vote action logs.",
+        "why_it_helps": "Blending small-slice counts toward the group average shrinks random noise without hiding real drops, while majority-vote action receipts ensure retries never execute an external payment or write twice.",
+        "why_that_matters": "It respects hard information limits by extracting real signal from sparse slices while preserving exact action identity across dropped network links.",
         "fundamental_limit": "information",
-        "simple_picture": "Information lost before measurement cannot be reconstructed mathematically, and signals across real network cables always face finite speed and drop risk.",
-        "disproof_test": "If passive observational logs reliably identified hidden confounders without controlled tests, or if uncoordinated parallel servers retried live financial writes across dropped networks with zero duplicate charges and no consensus log or unique retry keys, this information-limit diagnosis would be proved wrong."
+        "simple_picture": "Blending a 6-run slice with related groups stops random 2-out-of-6 dips from paging engineers, and recording one unique receipt across 3 of 5 servers stops retries from double-charging customers.",
+        "disproof_test": "If raw unblended slice alerts trigger as few false rollbacks as group-blended checks on 6-run slices, or plain retries cause zero duplicate writes under 15% dropped network messages, these guards are unnecessary."
       },
       "familiar_situation": "A bank wire transfer using a unique transaction ID so clicking Submit twice during bad Wi-Fi sends the money only once.",
       "what_analogy_does_not_preserve": "Bank transfers check exact equality of an ID, whereas causal partial pooling must also guard against confounding variables when blending statistical groups.",
-      "answer_changing_condition": "On a single-machine offline batch job with no network, no concurrent writers, and an exact deterministic formula, majority-vote server consensus adds needless latency and complexity.",
+      "answer_changing_condition": "Heavy averaging across truly unrelated customer groups can hide a sharp local outage if differences between groups are squeezed too hard.",
       "transfer_puzzle": {
         "scenario": "An automated deployment gate rolls back a release whenever any of 15 tiny country slices (5 orders each) dips below 80% success, while a retry worker re-sends failed webhooks without tracking keys.",
         "question": "What two operational failures will occur, and what two mechanisms fix them?"
@@ -2875,21 +3083,21 @@
         }
       ],
       "outlook_3_to_5_years": {
-        "what_changes_2027_2028": "Production agent platforms require unique safe-retry keys and majority-vote state logs on every external write so network hiccups never trigger double actions.",
-        "next_bottleneck_2028_2030": "Once state corruption is eliminated, the main operational bottleneck shifts to running fast, safe causal experiments across hundreds of overlapping automated changes without interference.",
-        "what_stays_hard_through_2031": "Physics guarantees that network delays never drop to zero and passive correlations never prove causation on their own.",
-        "horizon_2031_picture": "Every automated workflow runs on top of an auditable state ledger with automatic safe-retry protection and built-in controlled rollout checks that halt harmful changes immediately."
+        "what_changes_2027_2028": "Production engineering teams adopt group-blended slice checks to stop false rollback alarms and require one-time majority-vote receipts on every external agent action.",
+        "next_bottleneck_2028_2030": "Keeping causal release measurements honest while hundreds of automated agents change code, instructions, and customer records simultaneously becomes the central reliability challenge.",
+        "what_stays_hard_through_2031": "Tiny sample slices will always carry random noise, and real networks will always drop or delay messages, making statistical blending and one-time logs permanent necessities.",
+        "horizon_2031_picture": "Automated production systems run on clean causal release checks and tamper-evident majority-vote logs that survive network splits without double charges or false alarms."
       },
       "commercial_opportunities": {
-        "who_buys": "Cloud infrastructure teams, payment and fintech engineering leaders, distributed database operators, and enterprise experimentation platforms.",
-        "winning_products": "Safe-retry agent execution ledgers, automated causal rollout and anomaly platforms, and deterministic multi-server state coordinators.",
-        "moat_vs_commodity": "Basic log viewers and raw alert dashboards are crowded commodities; lasting value sits in guaranteed once-only execution infrastructure and trustworthy causal decision engines.",
-        "value_driver": "Buyers measure zero duplicate financial or database side effects during outages, sharply fewer false-positive pager alerts, and higher confidence in every production rollout decision."
+        "who_buys": "Site reliability engineering teams, payment and order-processing platforms, enterprise software release teams, and multi-region infrastructure operators.",
+        "winning_products": "Statistically sound release-check platforms, safe-to-repeat action ledgers for automated agents, and causal incident tools that separate real bugs from random noise.",
+        "moat_vs_commodity": "Basic threshold-alert dashboards commoditize rapidly; reliability planes that eliminate both false rollbacks and duplicate external charges earn mission-critical budgets.",
+        "value_driver": "Buyers pay for fewer 3 a.m. false pages, zero duplicate customer charges or repeated external messages, and faster safe release cycles."
       },
       "sources": [
         {
           "path": "content/canonical/08-information-convexity-causality-and-quorum-ops.md",
-          "sha256": "239adf8a85402bc0ee6ceeef2e58d2d66bc3c98b39f67c77003239420c28d226",
+          "sha256": "e8d24526732fe71521e30874cccb19ba3ca57fa8f580623d69a680f16245395b",
           "inspection_scope": "complete_source_read"
         },
         {
@@ -2902,7 +3110,33 @@
           "sha256": "fef7b9c054a5d1204b503dfa232e265c3c30468b5d6ed23322571d077ee41a83",
           "inspection_scope": "complete_source_read"
         }
-      ]
+      ],
+      "section_headers": {
+        "core": [
+          "Blending Small Slices and Stamping Every Action Stops False Rollbacks and Double Charges",
+          "Live teams mistake coincidence for cause and corrupt shared records whenever network links drop between servers."
+        ],
+        "diagnosis": [
+          "Raw Small-Slice Alerts and Uncoordinated Server Retries Corrupt Live Operations",
+          "Why setting hard alert thresholds on tiny groups triggers costly rollbacks and split records."
+        ],
+        "whys": [
+          "Why Extra Compute Cannot Invent Missing Causal Proof or Network Agreement",
+          "Tracing noisy production alerts and split server histories down to missing information."
+        ],
+        "boundary": [
+          "Heavy Group Averaging Can Hide Sharp Local Outages When Subgroups Truly Differ",
+          "The exact operational test that would disprove group-blended alarms and majority-vote action logs."
+        ],
+        "outlook": [
+          "By 2031, Controlled Release Checks and Majority-Vote Action Logs Replace Fragile Alert Dashboards",
+          "Automated rollouts verify real causal improvement before shifting live traffic across regions."
+        ],
+        "commercial": [
+          "Cloud, Payment, and Platform Teams Pay to Eliminate False Rollbacks and Duplicate Charges",
+          "Engineering and operations leaders fund causal release checks and zero-drift state planes."
+        ]
+      }
     }
   ]
 }

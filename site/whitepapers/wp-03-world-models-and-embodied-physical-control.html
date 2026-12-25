@@ -3,7 +3,7 @@
 <head>
   <meta charset="utf-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1" />
-  <title>Why Soft Grips and Short Lookahead Beat Rigid Planning in the Real World · Frontier Signal Atlas</title>
+  <title>Soft Grips and Short Lookahead Beat Rigid Motion Plans in the Physical World · Frontier Signal Atlas</title>
   <link rel="stylesheet" href="../style.css" />
   <link rel="stylesheet" href="../signal-desk-theme.css" />
   <script defer src="../cmd-palette.js"></script>
@@ -14,8 +14,8 @@
     <nav class="nav"><a href="../index.html" class="">Themes</a><a href="../world-models.html" class="">World Models Radar</a><a href="../matrix.html" class="">3-Lens Matrix</a><a href="../labs.html" class="">Zero-GPU Labs</a><a href="../workbench.html" class="">Review Workbench</a><a href="../watchlist.html" class="">Watchlist</a><a href="../opportunities.html" class="">Collision Bets</a><a href="../papers.html" class="">Papers</a><a href="../whitepapers.html" class="active">Whitepapers</a><a href="../decks.html" class="">Conference Decks</a><a href="../prototypes.html" class="">Prototypes</a><a href="../vision.html" class="">Vision</a><a href="../digest.html" class="">Digest</a><a href="../course-bridge.html" class="">27-Repo Portal</a><a href="../graph.html" class="">Concept Graph</a><a href="../search.html" class="">Master Search</a><a href="../fleet.html" class="">Fleet Launcher</a><a href="../opportunities-radar.html" class="">2027-2031 Radar</a><a href="../studio.html" class="">Studio</a><a href="../os/index.html" class="">OS Studio (39 Courses)</a></nav>
   </header>
   <section class="hero"><div class="hero-inner"><p class="eyebrow">Whitepaper · Feedback Or Delay</p>
-<h1>Why Soft Grips and Short Lookahead Beat Rigid Planning in the Real World</h1>
-<p class="lede">Realistic video is not physics: stiff robot plans jam on millimeter bumps, while short lookahead, live camera checks, and gentle force caps keep contact safe.</p>
+<h1>Soft Grips and Short Lookahead Beat Rigid Motion Plans in the Physical World</h1>
+<p class="lede">Stiff robot plans jam on tiny millimeter bumps and long imagined video rollouts drift away from solid reality; fast camera checks, short lookahead, and gentle force limits keep physical machines safe.</p>
 <div style="display:flex;flex-wrap:wrap;gap:0.6rem;margin-top:0.8rem;font-family:var(--font-ui,Inter,system-ui,sans-serif);">
   <a class="pill" style="background:#9b4019;color:#fbf8f2;border-color:#9b4019;font-weight:700;" href="../pdf/whitepapers/wp-03-world-models-and-embodied-physical-control.pdf" target="_blank" rel="noopener">Download PDF</a>
   <button class="pill" style="background:#fbf8f2;color:#211a16;border:1px solid #dccfba;cursor:pointer;" onclick="window.print()">Print Page</button>
@@ -25,8 +25,8 @@
   <main class="wrap"><h2 style="margin-top:2rem;margin-bottom:0.25rem;">Realistic Video Is Not Physics: Soft Grips and Short Lookahead Beat Rigid Plans</h2>
 <p style="margin:0 0 0.85rem;color:var(--muted);font-size:0.95rem;">Robots jam and break parts when they trust long imagined video rollouts instead of live contact force.</p>
 <div class="panel">
-  <p style="margin-top:0;"><strong>The Question:</strong> Why do robots and video-based world simulators look smooth for the first two seconds yet suddenly jam, drop parts, or melt into impossible shapes a few seconds later?</p>
-  <p style="margin-bottom:0;">The physical world is unforgiving about tiny delays and stiff positions. When a robot arm tries to follow a rigid, pre-planned path down to a fraction of a millimeter, a slightly tilted box or slippery cable creates a sudden spike in force that jams or breaks the part. In the same way, when a video simulator predicts fifty frames ahead without checking a real 3D map or live camera, a tiny blur in frame five gets copied into frame six and snowballs until walls bend and objects vanish. Short lookahead steps, fast live sensor checks, and spring-like force limits stop small slips from snowballing.</p>
+  <p style="margin-top:0;"><strong>The Question:</strong> Why do stiff robot arms jam and long imagined motion plans crash when a real object sits just one millimeter off?</p>
+  <p style="margin-bottom:0;">A rigid robot arm turns a one-millimeter position mismatch into a sudden force spike, while a soft spring absorbs the bump without breaking the part. In the same way, planning dozens of steps ahead with a slightly imperfect world predictor lets tiny errors multiply at every step. Combining gentle contact force limits with a short, fast lookahead keeps physical motion stable.</p>
 </div>
 
 <h2 style="margin-top:2rem;margin-bottom:0.25rem;">How Short Horizon Re-Planning and Force Limits Prevent Robot Crashes</h2>
@@ -163,33 +163,33 @@
 <h2 style="margin-top:2rem;margin-bottom:0.25rem;">Millimeter Contact Errors Turn Rigid Plans Into Immediate Jams</h2>
 <p style="margin:0 0 0.85rem;color:var(--muted);font-size:0.95rem;">Why video generators lose object permanence behind corners and miss friction, weight, and stiffness.</p>
 <div class="grid">
-  <div class="card"><div class="eyebrow">Why It Is a Problem</div><p>Teams record impressive short demos on clean tabletops, yet the same robots fail hours into factory work when lighting shifts, parts arrive slightly rotated, or cameras lag by a fraction of a second.</p></div>
-  <div class="card"><div class="eyebrow">Why It Is Hard</div><p>Physical contact flips instantly from free air to hard solid walls, so a tiny position error produces huge unexpected forces. Meanwhile, guessing many steps ahead without fresh sensor readings lets every small prediction mistake compound exponentially.</p></div>
-  <div class="card"><div class="eyebrow">What Works Today</div><p>Planning only a few short steps ahead, anchoring video predictions to a fixed 3D point map of the room, measuring contact force directly at the wrist and fingers, and letting joints yield gently under controlled force limits instead of pushing blindly to a fixed coordinate.</p></div>
+  <div class="card"><div class="eyebrow">Why It Is a Problem</div><p>Video programs generate scenes that look real for two seconds, yet objects vanish behind corners and robot arms collide with tables in live work. Realistic pictures do not enforce physical contact laws.</p></div>
+  <div class="card"><div class="eyebrow">Why It Is Hard</div><p>Real objects obey strict solid contact, gravity, and force limits that cannot be averaged away. Small prediction errors grow step by step and push a moving arm past a hard damage limit before a slow planner reacts.</p></div>
+  <div class="card"><div class="eyebrow">What Works Today</div><p>Tracking solid objects in a steady 3D coordinate grid, re-checking predictions against live camera frames, and capping contact force on every joint stops drift from causing a crash. The planner looks a few steps ahead while hard force limits block unsafe commands.</p></div>
 </div>
 
 <h2 style="margin-top:2rem;margin-bottom:0.25rem;">Five Whys: From Pretty Video Demos Down to Delayed Feedback and Contact Physics</h2>
 <p style="margin:0 0 0.85rem;color:var(--muted);font-size:0.95rem;">Tracing why open-loop robot trajectories fail the moment a gripper touches a real surface.</p>
 <div class="panel" style="margin:0.55rem 0;border-left:4px solid var(--accent);">
   <div class="eyebrow">Why 1</div>
-  <strong>Why do stiff robot arms jam or snap parts when an object is shifted by just two millimeters?</strong>
-  <p style="margin:0.35rem 0 0;">A rigid position controller keeps pushing harder whenever it has not reached its exact target coordinates, turning a two-millimeter bump into a massive crushing force.</p>
+  <strong>Why do realistic video generators fail when asked to steer a real robot hand?</strong>
+  <p style="margin:0.35rem 0 0;">In a 100-by-100 grid of 10,000 image dots, roughly 9,900 dots are background walls, lighting, and shadows while only about 100 dots sit at the gripping edge. A pixel predictor earns a 99 percent visual score by getting the background smooth even while missing the 100 contact dots where the part slips.</p>
 </div><div class="panel" style="margin:0.55rem 0;border-left:4px solid var(--accent);">
   <div class="eyebrow">Why 2</div>
-  <strong>Why do video world simulators lose track of solid objects after a few seconds?</strong>
-  <p style="margin:0.35rem 0 0;">Each predicted frame is fed back in as the starting point for the next frame, so tiny rounding or blurring errors multiply at every single step.</p>
+  <strong>Why do tiny position mistakes ruin plans that look several seconds ahead without live checks?</strong>
+  <p style="margin:0.35rem 0 0;">Each predicted step feeds its error directly into the next step. If a 2-millimeter slip doubles every half-second over four steps, the arm ends up 32 millimeters off target before it ever checks a real camera.</p>
 </div><div class="panel" style="margin:0.55rem 0;border-left:4px solid var(--accent);">
   <div class="eyebrow">Why 3</div>
-  <strong>Why does waiting for a distant cloud server to decide the next robot move cause crashes?</strong>
-  <p style="margin:0.35rem 0 0;">While the camera image travels to a remote server and the command travels back, the moving arm and object have already shifted out of position.</p>
+  <strong>Why can a robot never safely average two valid paths around a solid obstacle?</strong>
+  <p style="margin:0.35rem 0 0;">If going 10 centimeters left clears a post and going 10 centimeters right clears the post, their average is 0 centimeters—straight into the post. Averaging separate valid paths destroys physical validity whenever solid barriers exist.</p>
 </div><div class="panel" style="margin:0.55rem 0;border-left:4px solid var(--accent);">
   <div class="eyebrow">Why 4</div>
-  <strong>Why do short lookahead windows paired with yielding force-limited joints fix both failures?</strong>
-  <p style="margin:0.35rem 0 0;">Short lookahead refreshes the plan from real sensors before drift can grow, and force-limited joints absorb small contact bumps safely instead of fighting solid surfaces.</p>
+  <strong>Why do slow remote planners miss sudden slips or bumps during insertion?</strong>
+  <p style="margin:0.35rem 0 0;">A stiff steel joint pushing 1 millimeter into a solid edge generates huge contact force instantly. If a remote planner takes 200 milliseconds to send a correction, the part has already jammed or snapped before the command arrives.</p>
 </div><div class="panel" style="margin:0.55rem 0;border-left:4px solid var(--accent);">
   <div class="eyebrow">Why 5</div>
-  <strong>What hard limit sits at the bottom?</strong>
-  <p style="margin:0.35rem 0 0;">Feedback delay and error pile-up: acting on stale measurements or chaining unchecked predictions lets small errors grow faster than corrections can arrive.</p>
+  <strong>What hard physical limit sits underneath embodied control failures?</strong>
+  <p style="margin:0.35rem 0 0;">Delayed feedback paired with rigid solid boundaries destabilizes closed physical action. Gravity, friction, and solid surfaces enforce exact force ceilings at the millisecond of contact, so fast local re-checking and soft force limits stay mandatory.</p>
 </div>
 
 <h2 style="margin-top:2rem;margin-bottom:0.25rem;">Where Short-Horizon Soft Control Fails — and When High-Force Precision Wins</h2>
@@ -197,13 +197,13 @@
 <div class="grid" style="margin-top:0.8rem;">
   <div class="card">
     <div class="eyebrow">Where This Rule Stops</div>
-    <p><strong>Physical Reality:</strong> Solid surfaces create steep force spikes over tiny distances, and every millisecond of sensor-to-motor delay widens the gap between where the controller thinks the hand is and where it actually is.</p>
-    <p><strong>Boundary:</strong> In a completely closed, fenced-off factory cell where every metal part is clamped into exact millimeter fixtures and nothing ever shifts, simple rigid replay arms still run faster and cheaper than adaptive controllers.</p>
+    <p><strong>Physical Reality:</strong> A robot arm running a short lookahead with soft spring limits slides smoothly into a tight slot, while a stiff arm locked to a long forecast jams on a one-millimeter offset.</p>
+    <p><strong>Boundary:</strong> Overly soft spring limits cannot hold exact position against heavy external weights, and overly short lookahead can miss dead-end traps that require a longer detour.</p>
   </div>
   <div class="card">
     <div class="eyebrow">What Would Prove This Wrong</div>
-    <p><strong>Direct Cause:</strong> Refreshing the plan from live local sensors cuts how long errors can compound, while capping contact force prevents hardware damage the instant a finger touches an unexpected edge.</p>
-    <p><strong>Test:</strong> If a pure open-loop video predictor with rigid position control and zero force sensing handled unfixtured, randomly shifted factory parts for thousands of hours with zero jams or drops, this feedback-delay diagnosis would be proved wrong.</p>
+    <p><strong>Direct Cause:</strong> Fast 4-step paths cut control delay from dozens of steps down to a few, soft spring laws cap peak contact force under millimeter shake, and short lookahead halts compounding prediction drift.</p>
+    <p><strong>Test:</strong> If a rigid controller using 50-step slow action generation and a fixed 25-step unchecked lookahead matches a soft 4-step controller with adaptive lookahead on millimeter-offset insertions, delayed feedback does not bind.</p>
   </div>
 </div>
 
@@ -277,7 +277,7 @@
 </tr><tr>
   <td><strong><a href="../trends/autonomous-driving-neural-world-simulators.html">Autonomous Driving Neural Simulators &amp; Counterfactual Long-Tail Testing</a></strong></td>
   <td>Autonomous-driving surveys organize neural world models into future physical-world generation (image, BEV, occupancy, point-cloud), behavior planning, and coupled prediction-planning, showing that open-loop log replay fails whenever a new planner deviates from the recorded ego trajectory.</td>
-  <td>Frontier AV labs now post-train general-purpose video world models into multi-sensor driving simulators: the Waymo World Model (Feb 2026) adapts Google DeepMind&#x27;s Genie 3 to generate synchronized camera and 3D laser distance sensor outputs with driving-action, scene-layout, and language control, alongside Wayve GAIA-4, Waabi UniSim, and NVIDIA Cosmos-Drive.</td>
+  <td>Frontier AV labs now post-train general-purpose video world models into multi-sensor driving simulators: the Waymo World Model (Feb 2026) adapts Google DeepMind&#x27;s Genie 3 to generate synchronized camera and 3D LiDAR outputs with driving-action, scene-layout, and language control, alongside Wayve GAIA-4, Waabi UniSim, and NVIDIA Cosmos-Drive.</td>
   <td>Robotaxi and trucking fleets log hundreds of millions of real miles yet still cannot collect enough real-world crashes, wrong-way drivers, or extreme weather events on public roads, making controllable closed-loop counterfactual simulation a core pillar of safety validation before expanding to new cities.</td>
   <td>Transferring 2D internet video pretraining into 3D multi-sensor driving simulators dramatically widens long-tail scenario coverage, yet certifying that a generated rare event obeys exact sensor physics, occlusion, and multi-agent reaction rules remains an unsolved validation boundary.</td>
 </tr><tr>
@@ -381,24 +381,24 @@
 <h2 style="margin-top:2rem;margin-bottom:0.25rem;">2026–2031: Tactile Skins and Live Force Shields Make Field Robots Insurable</h2>
 <p style="margin:0 0 0.85rem;color:var(--muted);font-size:0.95rem;">Short-horizon flow policies paired with hard force envelopes replace brittle scripted automation.</p>
 <div class="grid">
-  <div class="card"><div class="eyebrow">What Changes First (2027–2028)</div><p>Industrial buyers demand live tactile and wrist-force limits plus on-device low-delay controllers instead of cloud-tethered vision demos.</p></div>
-  <div class="card"><div class="eyebrow">Next Bottleneck (2028–2030)</div><p>Once basic pick-and-place works reliably, the hard wall shifts to dexterous two-handed tasks with soft cloth, wires, and liquids where rare edge failures are costly to collect.</p></div>
-  <div class="card"><div class="eyebrow">What Stays Hard Through 2031</div><p>Physics will never allow zero-delay remote control over wireless networks or infinite drift-free forecasting from a single blurry camera frame.</p></div>
-  <div class="card"><div class="eyebrow">Everyday 2031 Picture</div><p>Warehouse and factory robots run fast local safety loops right on the arm while slower high-level planners pick which task comes next.</p></div>
+  <div class="card"><div class="eyebrow">What Changes First (2027–2028)</div><p>Factory arms and driving simulators adopt fast 4-step action generators paired with soft spring contact laws and live 3D camera trackers so tiny bumps stop causing jams.</p></div>
+  <div class="card"><div class="eyebrow">Next Bottleneck (2028–2030)</div><p>Collecting rare physical contact cases—oily parts, tangled cables, and sudden human crossings—replaces video generation speed as the main hurdle.</p></div>
+  <div class="card"><div class="eyebrow">What Stays Hard Through 2031</div><p>Long unchecked forecasts still drift whenever real friction, weight, or position shifts by one millimeter, keeping fast local sensor loops mandatory.</p></div>
+  <div class="card"><div class="eyebrow">Everyday 2031 Picture</div><p>Warehouse and factory robots run fast, camera-checked control loops inside hard force ceilings while physics simulators test thousands of rare failure scenes before deployment.</p></div>
 </div>
 <h2 style="margin-top:2rem;margin-bottom:0.25rem;">Who Pays: Warehouses and Factories Buying Safe Uptime Over Lab Agility</h2>
 <p style="margin:0 0 0.85rem;color:var(--muted);font-size:0.95rem;">Industrial buyers pay for collision-free throughput, fast recovery, and insurable safety envelopes.</p>
 <div class="grid">
-  <div class="card"><div class="eyebrow">Who Buys</div><p>Logistics warehouses, electronics assembly plants, automotive suppliers, agricultural harvesters, and industrial inspection operators facing chronic labor shortages.</p></div>
-  <div class="card"><div class="eyebrow">Winning Product Categories</div><p>Force-limited gripping hands and controllers, 3D-anchored spatial simulators for rare-event stress testing, and low-delay local sensor fusion modules.</p></div>
-  <div class="card"><div class="eyebrow">Lasting Advantage vs. Commodity</div><p>Generic robot video generators quickly become easy to replicate; lasting advantage sits in closed-loop contact failure logs and certified physical safety hardware.</p></div>
-  <div class="card"><div class="eyebrow">How Buyers Measure Value</div><p>Buyers judge systems by mean hours between jams, safe operation beside human workers, and total cost per thousand completed picks or assemblies.</p></div>
+  <div class="card"><div class="eyebrow">Who Buys</div><p>Factory automation teams, warehouse logistics operators, autonomous vehicle fleets, surgical and lab robotics builders, and industrial simulation vendors.</p></div>
+  <div class="card"><div class="eyebrow">Winning Product Categories</div><p>Contact-safe robot control stacks, physics-checked 3D simulators for rare-event stress testing, and low-delay camera-anchored navigation kits.</p></div>
+  <div class="card"><div class="eyebrow">Lasting Advantage vs. Commodity</div><p>Pretty video demos without physical grounding commoditize quickly. Sensor-checked control libraries with proven low jam and crash rates win multi-year industrial contracts.</p></div>
+  <div class="card"><div class="eyebrow">How Buyers Measure Value</div><p>Buyers pay for higher uptime, fewer damaged parts, and safe operation beside human workers without constant remote rescue.</p></div>
 </div>
 
 <h2>Sources</h2>
 <div class="table-wrap"><table>
   <thead><tr><th>Source File</th><th>Fingerprint</th></tr></thead>
-  <tbody><tr><td><code>content/canonical/03-world-models-and-embodied-physical-control.md</code></td><td><code>10f3b3b95c09b98b...</code></td></tr><tr><td><code>mml/world-models-and-embodied-physical-control.json</code></td><td><code>37219f81cd7549ea...</code></td></tr><tr><td><code>research/deep-surveys/world-models-and-embodied-physical-control.md</code></td><td><code>5df85497ca25bafe...</code></td></tr></tbody>
+  <tbody><tr><td><code>content/canonical/03-world-models-and-embodied-physical-control.md</code></td><td><code>9efa02fb70287a1c...</code></td></tr><tr><td><code>mml/world-models-and-embodied-physical-control.json</code></td><td><code>37219f81cd7549ea...</code></td></tr><tr><td><code>research/deep-surveys/world-models-and-embodied-physical-control.md</code></td><td><code>5df85497ca25bafe...</code></td></tr></tbody>
 </table></div>
 <p style="font-size:0.84rem;color:var(--muted);margin-top:0.8rem;">Draft under human review.</p></main>
   <footer>Frontier Signal Atlas · Research drafts awaiting human review.</footer>
