@@ -3,6 +3,8 @@
 > Realistic video pixels are not physics. Live camera checks and soft force limits stop robot crashes.
 >
 > This talk explains why robots and driving systems fail when small real-world bumps meet stiff plans. It is for robotics, self-driving, and physical control teams, with or without a control background. You will learn why soft force control and short lookahead plans stop crashes, where they stop helping, and which test would prove the idea wrong.
+>
+> **Review Gate:** `review_status: draft_awaiting_meaning_review` · `claims_allowed: false`
 
 ---
 ## 1. Realistic Video Predictions Fail Because Pixels Ignore Solid Contact
@@ -92,7 +94,7 @@
 - Failure avoided: running slow 50-step curved generators and rigid high-force stiffness in contact-heavy assembly tasks.
 - Near-term check (Planning estimate): verify 4-step straight-path generators, soft force control, and energy-balance probes at 2 Hz with zero GPU.
 
-> **Speaker Notes:** World-Action OS is this project's blueprint for robots and physical simulators. Rather than chasing longer video clips, it enforces physical grounding: 3D anchor points that do not vanish when occluded, soft force limits at the wrist, and short lookaheads that shrink whenever uncertainty rises.
+> **Speaker Notes:** World-Action OS is this project's plan for robots and physical simulators. Rather than chasing longer video clips, it enforces physical grounding: 3D anchor points that do not vanish when occluded, soft force limits at the wrist, and short lookaheads that shrink whenever uncertainty rises.
 
 ---
 ## 8. Soft Control Loses Precision Under Heavy Loads and Short Plans Miss Long Detours

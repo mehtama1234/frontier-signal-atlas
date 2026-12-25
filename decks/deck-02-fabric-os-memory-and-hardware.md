@@ -74,12 +74,12 @@ Each change reduces how many bytes must cross the slow memory wires for each mat
 
 **Why do low-bit rounding and paged memory still break on real production workloads?**
 
-Careless rounding quietly harms rare code and reasoning edge cases, while million-token agent histories still outgrow the fast memory of a single graphics chip.
+Careless rounding quietly harms rare code and reasoning edge cases, while million-word agent histories still outgrow the fast memory of a single graphics chip.
 
 - **Outlier-aware low-bit numbers:** Storing numbers with few bits while protecting rare large values is in company use, bounded by information lost in rounding.
-- **Paged saved prompt memory:** Storing conversation notes in small fixed blocks removes wasted slots, though million-token agent logs still hit memory movement limits.
+- **Paged saved prompt memory:** Storing conversation notes in small fixed blocks removes wasted slots, though million-word agent logs still hit memory movement limits.
 - **Hardware-software co-design for edge devices:** Designing software and chip memory together for small devices is in company use, bounded by fixed hardware limits.
-- **Kernel compilers and graph capture:** Tools that arrange chip steps to cut data movement are in company use, still bounded by memory wire speed.
+- **Chip-step compilers and graph capture:** Tools that arrange chip steps to cut data movement are in company use, still bounded by memory wire speed.
 
 > **Speaker Notes:** Point out the practical gaps. Low-bit numbers cut memory traffic, yet careless rounding quietly hurts reasoning unless rare large-value channels are handled carefully. Similarly, paged prompt memory removes empty-slot waste, yet huge agent histories still outgrow one GPU's fast memory.
 

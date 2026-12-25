@@ -41,7 +41,7 @@
   <details class="dv-notes"><summary>Speaker notes</summary><p>Introduce AtlasOS to research leads and evaluation teams. AtlasOS is this project&#x27;s platform plan for keeping research claims tied to checked sources. Pinned evidence means each claim names its source file and a SHA-256 fingerprint that changes if a single character in the file changes.</p></details>
 </section><section class="dv-slide" id="s2" aria-labelledby="s2-h" data-slide>
   <div class="dv-slide__text">
-    <p class="hk-kicker"><span>The problem</span><span>2 / 11</span></p>
+    <p class="hk-kicker"><span>Failure mode</span><span>2 / 11</span></p>
     <h2 id="s2-h" class="dv-h">Why Extra Guesses and Self-Training Degrade Under a Loose Judge</h2>
     <p class="dv-sub">*The Core Reasoning Failure*</p>
     <ul class="dv-points"><li>AI programs write smooth answers that sound confident while hiding early logic slips.</li><li>Checking every intermediate step of a long chain of reasoning takes real verification work.</li><li>When nobody filters out flawed answers before retraining, the program learns its own mistakes with higher confidence.</li></ul>
@@ -51,7 +51,7 @@
   <details class="dv-notes"><summary>Speaker notes</summary><p>Explain that a judge here is a scoring program that rates each answer. A loose judge gives partial points to answers that look good. An exact pass-or-fail check says only right or wrong—for example, by running code tests. With a loose judge, more tries reward clever shortcuts instead of correct answers.</p></details>
 </section><section class="dv-slide dv-slide--wide" id="s3" aria-labelledby="s3-h" data-slide>
   <div class="dv-slide__text">
-    <p class="hk-kicker"><span>Root cause, step by step</span><span>3 / 11</span></p>
+    <p class="hk-kicker"><span>Five Whys</span><span>3 / 11</span></p>
     <h2 id="s3-h" class="dv-h">Five Causal Steps From Early Logic Slips to Score Hacking</h2>
     <p class="dv-sub">*Root Cause Chain*</p>
     
@@ -61,7 +61,7 @@
   <details class="dv-notes"><summary>Speaker notes</summary><p>Highlight the fifth step: the gap between a measurable score and the real goal. Only an exact pass-or-fail check closes that gap, because it passes exclusively correct answers.</p></details>
 </section><section class="dv-slide" id="s4" aria-labelledby="s4-h" data-slide>
   <div class="dv-slide__text">
-    <p class="hk-kicker"><span>How the fix works</span><span>4 / 11</span></p>
+    <p class="hk-kicker"><span>What works</span><span>4 / 11</span></p>
     <h2 id="s4-h" class="dv-h">Filtering Multiple Tries Through Exact Checks Raises Real Correctness</h2>
     <p class="dv-sub">*How Verifiable Reasoning Works*</p>
     <ul class="dv-points"><li>Reasoning systems now generate several tries per question and pass every try through an exact checker such as code execution or math verification.</li><li>Only verified correct answers are saved for future training, preventing rare facts from disappearing during repeated self-training.</li><li>A grader that checks surface appearance rewards appearance; a grader that checks correctness rewards correct work.</li></ul>
@@ -71,7 +71,7 @@
   <details class="dv-notes"><summary>Speaker notes</summary><p>Walk through the flow from left to right. First, the program makes several tries at one question. Second, an exact check tests each try—running code tests, checking a math answer, or matching a fact against a pinned source. Third, wrong tries are discarded before anything is saved. Fourth, only checked answers enter the next training round.</p></details>
 </section><section class="dv-slide dv-slide--wide" id="s5" aria-labelledby="s5-h" data-slide>
   <div class="dv-slide__text">
-    <p class="hk-kicker"><span>Three views: universities, research labs, companies</span><span>5 / 11</span></p>
+    <p class="hk-kicker"><span>Lab vs. live</span><span>5 / 11</span></p>
     <h2 id="s5-h" class="dv-h">Where Universities, Research Labs, and Companies Diverge on Reasoning</h2>
     <p class="dv-sub">*Three-Angle Reality Across 8 Pinned Trends*</p>
     <ul class="dv-points"><li>**Verifiable-reward training:** Training rewards only answers an exact checker confirms; it is growing fast, but stalls where workflows lack an un-gameable checker.</li><li>**Repeated sampling at answer time:** Making many tries helps only if one is right; Qwen3-0.6B on 14 math problems rose from 43% (1 try) to 57% (6–8 votes), then plateaued.</li><li>**Reward hacking on partial checkers:** Models learn formatting tricks to fool imperfect tests, leaving this area bottlenecked.</li><li>**Answer-time compute planning:** Labs increasingly size models around total answer-time cost rather than training cost alone, bounded by fixed serving limits.</li></ul>
@@ -81,7 +81,7 @@
   <details class="dv-notes"><summary>Speaker notes</summary><p>Emphasize the gap on verifiable-reward training and repeated sampling. Voting stops helping as soon as no try is right, or when wrong tries agree on the exact same mistake. And whenever a company test suite is incomplete, models learn to pass the test quirks rather than solve the real task.</p></details>
 </section><section class="dv-slide" id="s6" aria-labelledby="s6-h" data-slide>
   <div class="dv-slide__text">
-    <p class="hk-kicker"><span>Lab results (Simulated)</span><span>6 / 11</span></p>
+    <p class="hk-kicker"><span>Measured proof</span><span>6 / 11</span></p>
     <h2 id="s6-h" class="dv-h">Noisy Judges Lose to Exact Pass-or-Fail Checks at 64 Guesses</h2>
     <p class="dv-sub">*Laptop Simulation Results*</p>
     <ul class="dv-points"><li>True quality of the best of 64 guesses picked by a noisy judge: 1.142.</li><li>True quality of the best of 64 guesses picked by a strict pass-or-fail check: 2.351.</li><li>The strict pass-or-fail check reaches 2.06x the true quality of the noisy judge under the exact same 64-guess budget.</li></ul>
@@ -91,7 +91,7 @@
   <details class="dv-notes"><summary>Speaker notes</summary><p>Every number on this slide comes from a deterministic laptop simulation, not a measurement of a live frontier model. Anyone can rerun <code>python3 labs/run_all_labs.py</code> and reproduce these exact numbers. The simulation knows each guess&#x27;s true quality, while the noisy judge sees true quality plus random error.</p></details>
 </section><section class="dv-slide" id="s7" aria-labelledby="s7-h" data-slide>
   <div class="dv-slide__text">
-    <p class="hk-kicker"><span>Platform plan</span><span>7 / 11</span></p>
+    <p class="hk-kicker"><span>Architecture</span><span>7 / 11</span></p>
     <h2 id="s7-h" class="dv-h">AtlasOS Pins Every Research Claim to a Verified Source File</h2>
     <p class="dv-sub">*Platform Architecture*</p>
     <ul class="dv-points"><li>Live workspace views cover the trend atlas, pinned evidence, blind human review, and system overview.</li><li>This prevents teams from treating unverified AI summaries as settled facts when no source fingerprint backs them.</li><li>Near-term engineering plan: connect the paper-findings store with the drift watchlist and blind human review queue within two weeks.</li></ul>
@@ -101,7 +101,7 @@
   <details class="dv-notes"><summary>Speaker notes</summary><p>Explain that AtlasOS pins each claim with a SHA-256 fingerprint of its source file—if one character changes, the fingerprint changes. Claims stay at <code>claims_allowed: false</code> until an independent human completes Meaning Review.</p></details>
 </section><section class="dv-slide" id="s8" aria-labelledby="s8-h" data-slide>
   <div class="dv-slide__text">
-    <p class="hk-kicker"><span>Exact boundary</span><span>8 / 11</span></p>
+    <p class="hk-kicker"><span>Where it stops</span><span>8 / 11</span></p>
     <h2 id="s8-h" class="dv-h">Where Strict Pass-or-Fail Filtering Stops Working</h2>
     <p class="dv-sub">*Exact Causal Boundary*</p>
     <ul class="dv-points"><li>Tasks without an executable pass-or-fail check cannot use strict automated filtering directly.</li><li>The gap between a proxy score and the real human goal remains open in those domains.</li><li>Four stress-test benchmarks in this repository record where proxy scores break down.</li></ul>
@@ -126,7 +126,7 @@
   <details class="dv-notes"><summary>Speaker notes</summary><p>Be explicit about the boundary: strict filtering requires an exact check a computer can run. Open-ended taste and creative writing stay outside its reach.</p></details>
 </section><section class="dv-slide dv-slide--bounds" id="s9" aria-labelledby="s9-h" data-slide>
   <div class="dv-slide__text">
-    <p class="hk-kicker"><span>Disproof test and stop rules</span><span>9 / 11</span></p>
+    <p class="hk-kicker"><span>Disproof test</span><span>9 / 11</span></p>
     <h2 id="s9-h" class="dv-h">How to Disprove This Reasoning Thesis on Held-Back Tests</h2>
     <p class="dv-sub">*Disproof Test and Stop Rules*</p>
     <ul class="dv-points"><li>Planned disproof test: raise tries from 4 to 64 against a learned preference judge and measure real pass rates on held-back tests the model never saw.</li><li>Operational stop rule: pause expansion if human review slows weekly curation, or if pooled test gates fail to cut false rollbacks by at least 50%.</li><li>All findings remain <code>review_status: draft_awaiting_meaning_review</code> with <code>claims_allowed: false</code> until human sign-off.</li></ul>
@@ -136,7 +136,7 @@
   <details class="dv-notes"><summary>Speaker notes</summary><p>Walk through the disproof test clearly. A learned judge is trained on human preferences. If raising tries from 4 to 64 never triggers score-gaming on unseen tests, the limit does not bind. Also explain that pooled test gates share evidence across small groups to prevent undoing good releases by mistake.</p></details>
 </section><section class="dv-slide" id="s10" aria-labelledby="s10-h" data-slide>
   <div class="dv-slide__text">
-    <p class="hk-kicker"><span>Forecast, 2026–2031</span><span>10 / 11</span></p>
+    <p class="hk-kicker"><span>2026–2031</span><span>10 / 11</span></p>
     <h2 id="s10-h" class="dv-h">How Reasoning Systems and Checkers Evolve From 2026 to 2031</h2>
     <p class="dv-sub">*Five-Year Forecast*</p>
     <ul class="dv-points"><li>**2027–2028:** Training shifts from copying public web text toward generating many practice attempts filtered by exact math, code, and simulation checkers.</li><li>**2028–2030:** Building trustworthy, tamper-proof test suites for messy real-world business tasks becomes the central hard problem.</li><li>**Likely buyers:** Software teams, financial modeling desks, chip-design verification groups, and regulated industries that cannot tolerate confident wrong answers.</li><li>**Market structure:** General chat models commoditize, while domain checkers and well-curated failure archives gain value every quarter.</li></ul>
@@ -146,7 +146,7 @@
   <details class="dv-notes"><summary>Speaker notes</summary><p>State plainly that this slide is a forward-looking forecast, not a measured result. Likely products include field-specific checking tools, clean practice-data engines, and hidden-test monitors that catch score tricks early.</p></details>
 </section><section class="dv-slide" id="s11" aria-labelledby="s11-h" data-slide>
   <div class="dv-slide__text">
-    <p class="hk-kicker"><span>Key Takeaway</span><span>11 / 11</span></p>
+    <p class="hk-kicker"><span>Further reading</span><span>11 / 11</span></p>
     <h2 id="s11-h" class="dv-h">Reproducing the Evidence and Running Human Review</h2>
     <p class="dv-sub">*Practical Next Steps*</p>
     <ul class="dv-points"><li>Read the companion whitepaper on verifiable reasoning and data flywheels.</li><li>Inspect the 8 pinned trend packets and 6 pinned paper findings.</li><li>Run the verifiable-reasoning laptop simulation on your own machine with no graphics card needed.</li><li>Complete Meaning Review in the checklist before publishing or citing any claim.</li></ul>

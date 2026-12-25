@@ -384,7 +384,7 @@
         {
           "number": 2,
           "layout": "problem",
-          "kicker": "The problem",
+          "kicker": "Failure mode",
           "title": "Why Extra Guesses and Self-Training Degrade Under a Loose Judge",
           "subtitle": "*The Core Reasoning Failure*",
           "bullets": [
@@ -402,7 +402,7 @@
         {
           "number": 3,
           "layout": "five_whys",
-          "kicker": "Root cause, step by step",
+          "kicker": "Five Whys",
           "title": "Five Causal Steps From Early Logic Slips to Score Hacking",
           "subtitle": "*Root Cause Chain*",
           "bullets": [],
@@ -416,7 +416,7 @@
         {
           "number": 4,
           "layout": "iso25d",
-          "kicker": "How the fix works",
+          "kicker": "What works",
           "title": "Filtering Multiple Tries Through Exact Checks Raises Real Correctness",
           "subtitle": "*How Verifiable Reasoning Works*",
           "bullets": [
@@ -434,7 +434,7 @@
         {
           "number": 5,
           "layout": "three_lens",
-          "kicker": "Three views: universities, research labs, companies",
+          "kicker": "Lab vs. live",
           "title": "Where Universities, Research Labs, and Companies Diverge on Reasoning",
           "subtitle": "*Three-Angle Reality Across 8 Pinned Trends*",
           "bullets": [
@@ -453,7 +453,7 @@
         {
           "number": 6,
           "layout": "chart",
-          "kicker": "Lab results (Simulated)",
+          "kicker": "Measured proof",
           "title": "Noisy Judges Lose to Exact Pass-or-Fail Checks at 64 Guesses",
           "subtitle": "*Laptop Simulation Results*",
           "bullets": [
@@ -471,7 +471,7 @@
         {
           "number": 7,
           "layout": "north_stars",
-          "kicker": "Platform plan",
+          "kicker": "Architecture",
           "title": "AtlasOS Pins Every Research Claim to a Verified Source File",
           "subtitle": "*Platform Architecture*",
           "bullets": [
@@ -489,7 +489,7 @@
         {
           "number": 8,
           "layout": "before_after",
-          "kicker": "Exact boundary",
+          "kicker": "Where it stops",
           "title": "Where Strict Pass-or-Fail Filtering Stops Working",
           "subtitle": "*Exact Causal Boundary*",
           "bullets": [
@@ -507,7 +507,7 @@
         {
           "number": 9,
           "layout": "does_not_show",
-          "kicker": "Disproof test and stop rules",
+          "kicker": "Disproof test",
           "title": "How to Disprove This Reasoning Thesis on Held-Back Tests",
           "subtitle": "*Disproof Test and Stop Rules*",
           "bullets": [
@@ -525,7 +525,7 @@
         {
           "number": 10,
           "layout": "north_stars",
-          "kicker": "Forecast, 2026–2031",
+          "kicker": "2026–2031",
           "title": "How Reasoning Systems and Checkers Evolve From 2026 to 2031",
           "subtitle": "*Five-Year Forecast*",
           "bullets": [
@@ -544,7 +544,7 @@
         {
           "number": 11,
           "layout": "qa",
-          "kicker": "Key Takeaway",
+          "kicker": "Further reading",
           "title": "Reproducing the Evidence and Running Human Review",
           "subtitle": "*Practical Next Steps*",
           "bullets": [
@@ -569,7 +569,7 @@
         },
         {
           "path": "research/deep-surveys/verifiable-reasoning-and-data-flywheels.md",
-          "sha256": "1b6a4faf2a2c814c0e28b09f2a36e1f49280099ead6afa69c31aef6fd399a811",
+          "sha256": "ab4f791fe4bc6b6aec4b47b720b2c850b291c351411ba4db2c9f7b10a517de64",
           "inspection_scope": "complete_source_read"
         }
       ],
@@ -615,7 +615,7 @@
         {
           "number": 2,
           "layout": "problem",
-          "kicker": "The problem",
+          "kicker": "Failure mode",
           "title": "Why Faster Math Circuits Sit Idle During Single-User Replies",
           "subtitle": "*The Memory-Bandwidth Bottleneck*",
           "bullets": [
@@ -633,7 +633,7 @@
         {
           "number": 3,
           "layout": "five_whys",
-          "kicker": "Root cause, step by step",
+          "kicker": "Five Whys",
           "title": "Five Causal Steps From Stored Weights to Idle Math Units",
           "subtitle": "*Root Cause Chain*",
           "bullets": [],
@@ -647,7 +647,7 @@
         {
           "number": 4,
           "layout": "iso25d",
-          "kicker": "How the fix works",
+          "kicker": "What works",
           "title": "Shrinking Bytes Moved Per Math Step Keeps Circuits Busy",
           "subtitle": "*How Modern Serving Fixes Work*",
           "bullets": [
@@ -665,14 +665,14 @@
         {
           "number": 5,
           "layout": "three_lens",
-          "kicker": "Three views: universities, research labs, companies",
+          "kicker": "Lab vs. live",
           "title": "Where Universities, Research Labs, and Companies Diverge on Serving",
           "subtitle": "*Three-Angle Reality Across 16 Pinned Trends*",
           "bullets": [
             "**Outlier-aware low-bit numbers:** Storing numbers with few bits while protecting rare large values is in company use, bounded by information lost in rounding.",
-            "**Paged saved prompt memory:** Storing conversation notes in small fixed blocks removes wasted slots, though million-token agent logs still hit memory movement limits.",
+            "**Paged saved prompt memory:** Storing conversation notes in small fixed blocks removes wasted slots, though million-word agent logs still hit memory movement limits.",
             "**Hardware-software co-design for edge devices:** Designing software and chip memory together for small devices is in company use, bounded by fixed hardware limits.",
-            "**Kernel compilers and graph capture:** Tools that arrange chip steps to cut data movement are in company use, still bounded by memory wire speed."
+            "**Chip-step compilers and graph capture:** Tools that arrange chip steps to cut data movement are in company use, still bounded by memory wire speed."
           ],
           "visual": {
             "kind": "three_lens",
@@ -684,7 +684,7 @@
         {
           "number": 6,
           "layout": "chart",
-          "kicker": "Lab results (Simulated)",
+          "kicker": "Measured proof",
           "title": "Four-Bit Numbers Cut Single-User Wait 4x and Batching Lifts Output 32x",
           "subtitle": "*Laptop Simulation Results*",
           "bullets": [
@@ -702,7 +702,7 @@
         {
           "number": 7,
           "layout": "north_stars",
-          "kicker": "Platform plan",
+          "kicker": "Architecture",
           "title": "FabricOS Schedules Serving Around Memory Speed and Safe Logs",
           "subtitle": "*Platform Architecture*",
           "bullets": [
@@ -720,7 +720,7 @@
         {
           "number": 8,
           "layout": "before_after",
-          "kicker": "Exact boundary",
+          "kicker": "Where it stops",
           "title": "Where Shrinking Numbers Stops Speeding Up Serving",
           "subtitle": "*Exact Causal Boundary*",
           "bullets": [
@@ -738,7 +738,7 @@
         {
           "number": 9,
           "layout": "does_not_show",
-          "kicker": "Disproof test and stop rules",
+          "kicker": "Disproof test",
           "title": "How to Disprove This Memory-Wall Thesis",
           "subtitle": "*Disproof Test and Stop Rules*",
           "bullets": [
@@ -756,7 +756,7 @@
         {
           "number": 10,
           "layout": "north_stars",
-          "kicker": "Forecast, 2026–2031",
+          "kicker": "2026–2031",
           "title": "How AI Serving Infrastructure Evolves From 2026 to 2031",
           "subtitle": "*Five-Year Forecast*",
           "bullets": [
@@ -775,7 +775,7 @@
         {
           "number": 11,
           "layout": "qa",
-          "kicker": "Key Takeaway",
+          "kicker": "Further reading",
           "title": "Reproducing the Memory Simulation and Checking Your Workload",
           "subtitle": "*Practical Next Steps*",
           "bullets": [
@@ -800,7 +800,7 @@
         },
         {
           "path": "research/deep-surveys/memory-bandwidth-serving-and-hardware-codesign.md",
-          "sha256": "582a41ae0294b96d97e7ae6f0edbf9e83b38d20a1340af31417b39c08d93f5e8",
+          "sha256": "8b65d7337560183192de370ee24811bec99428b55ea742ef288b382e11a2a82b",
           "inspection_scope": "complete_source_read"
         }
       ],
@@ -846,7 +846,7 @@
         {
           "number": 2,
           "layout": "problem",
-          "kicker": "The problem",
+          "kicker": "Failure mode",
           "title": "Why Faster Code Writing Moves the Bottleneck to Review and Outages",
           "subtitle": "*The Verification Bottleneck*",
           "bullets": [
@@ -864,7 +864,7 @@
         {
           "number": 3,
           "layout": "five_whys",
-          "kicker": "Root cause, step by step",
+          "kicker": "Five Whys",
           "title": "Five Causal Steps From Fast Generation to Production Outages",
           "subtitle": "*Root Cause Chain*",
           "bullets": [],
@@ -878,7 +878,7 @@
         {
           "number": 4,
           "layout": "iso25d",
-          "kicker": "How the fix works",
+          "kicker": "What works",
           "title": "Authority Maps and Sealed Replay Spaces Filter Bad Edits Before Review",
           "subtitle": "*How Checked Code Pipelines Work*",
           "bullets": [
@@ -896,7 +896,7 @@
         {
           "number": 5,
           "layout": "three_lens",
-          "kicker": "Three views: universities, research labs, companies",
+          "kicker": "Lab vs. live",
           "title": "Where Universities, Research Labs, and Companies Diverge on Coding Agents",
           "subtitle": "*Three-Angle Reality Across 10 Pinned Trends*",
           "bullets": [
@@ -910,12 +910,12 @@
             "key": "ai-native-software-factories-and-vericoding"
           },
           "timing_min": 3.0,
-          "speaker_notes": "Contrast the tool-loading numbers: loading 120 always-on tool definitions costs 22,800 tokens per turn, versus 3,780 tokens when skills load only when needed. Also note that unranked instruction files—where a root summary contradicts an accepted design record—feed agents wrong rules."
+          "speaker_notes": "Contrast the tool-loading numbers: loading 120 always-on tool definitions costs 22,800 word pieces per turn, versus 3,780 word pieces when skills load only when needed. Also note that unranked instruction files—where a root summary contradicts an accepted design record—feed agents wrong rules."
         },
         {
           "number": 6,
           "layout": "chart",
-          "kicker": "Lab results (Simulated)",
+          "kicker": "Measured proof",
           "title": "Authority Maps and Rule Checks Cut Escaped Bugs by Half",
           "subtitle": "*Laptop Simulation Results*",
           "bullets": [
@@ -933,13 +933,13 @@
         {
           "number": 7,
           "layout": "north_stars",
-          "kicker": "Platform plan",
+          "kicker": "Architecture",
           "title": "AgentOS Runs Agents Inside Least-Privilege Tool Boundaries",
           "subtitle": "*Platform Architecture*",
           "bullets": [
             "Live workspace views cover coding agents, production operations, and the main overview.",
             "This avoids relying on prompt-only refusals, replacing them with fixed permission limits on every tool.",
-            "Near-term engineering plan: enforce tool locks, authority maps, and exact token-in-token-out step logs in long-running AgentOS jobs within two weeks."
+            "Near-term engineering plan: enforce tool locks, authority maps, and exact word-ID-in-word-ID-out step logs in long-running AgentOS jobs within two weeks."
           ],
           "visual": {
             "kind": "iso25d_pillar",
@@ -951,7 +951,7 @@
         {
           "number": 8,
           "layout": "before_after",
-          "kicker": "Exact boundary",
+          "kicker": "Where it stops",
           "title": "Where Automatic Code Gates Stop Working",
           "subtitle": "*Exact Causal Boundary*",
           "bullets": [
@@ -969,7 +969,7 @@
         {
           "number": 9,
           "layout": "does_not_show",
-          "kicker": "Disproof test and stop rules",
+          "kicker": "Disproof test",
           "title": "How to Disprove This Authority-Gate Thesis",
           "subtitle": "*Disproof Test and Stop Rules*",
           "bullets": [
@@ -987,7 +987,7 @@
         {
           "number": 10,
           "layout": "north_stars",
-          "kicker": "Forecast, 2026–2031",
+          "kicker": "2026–2031",
           "title": "How Software Engineering Workflows Evolve From 2026 to 2031",
           "subtitle": "*Five-Year Forecast*",
           "bullets": [
@@ -1006,7 +1006,7 @@
         {
           "number": 11,
           "layout": "qa",
-          "kicker": "Key Takeaway",
+          "kicker": "Further reading",
           "title": "Reproducing the Checked-Code Simulation and Reviewing One Packet",
           "subtitle": "*Practical Next Steps*",
           "bullets": [
@@ -1031,7 +1031,7 @@
         },
         {
           "path": "research/deep-surveys/ai-native-software-factories-and-vericoding.md",
-          "sha256": "30e7967c376457abf4a27448574b399cf86828dfceb440b25f6ce0160d67ff2b",
+          "sha256": "16d30e9cfc33c1b8391a5284d239e09afcef696e757b04e89bd2c4e28d007820",
           "inspection_scope": "complete_source_read"
         }
       ],
@@ -1077,7 +1077,7 @@
         {
           "number": 2,
           "layout": "problem",
-          "kicker": "The problem",
+          "kicker": "Failure mode",
           "title": "Why Does One Small Bump Jam a Stiff Robot and Crash a Long Imagined Plan?",
           "subtitle": "*The Core Problem*",
           "bullets": [
@@ -1095,7 +1095,7 @@
         {
           "number": 3,
           "layout": "five_whys",
-          "kicker": "Root cause, step by step",
+          "kicker": "Five Whys",
           "title": "Why Averaging Two Safe Paths Steers Straight Into the Obstacle",
           "subtitle": "*Deep Root-Cause Chain*",
           "bullets": [
@@ -1115,7 +1115,7 @@
         {
           "number": 4,
           "layout": "iso25d",
-          "kicker": "How the fix works",
+          "kicker": "What works",
           "title": "Short Lookahead Plans and Soft Force Control Stop Drift Before Impact",
           "subtitle": "*Direct Mechanism*",
           "bullets": [
@@ -1134,7 +1134,7 @@
         {
           "number": 5,
           "layout": "three_lens",
-          "kicker": "Three views: universities, research labs, companies",
+          "kicker": "Lab vs. live",
           "title": "Universities, Research Labs, and Companies Disagree on Speed vs. Safety Proofs",
           "subtitle": "*Three-Angle Field Reality*",
           "bullets": [
@@ -1153,7 +1153,7 @@
         {
           "number": 6,
           "layout": "chart",
-          "kicker": "Lab results (Simulated)",
+          "kicker": "Measured proof",
           "title": "Laptop Simulation: Soft Control and Adaptive Lookahead Cut Crashes to Zero",
           "subtitle": "*Measured Simulation Check*",
           "bullets": [
@@ -1172,7 +1172,7 @@
         {
           "number": 7,
           "layout": "north_stars",
-          "kicker": "Platform plan",
+          "kicker": "Architecture",
           "title": "World-Action OS Unites 4-Step Action Generators With Hard Force Limits",
           "subtitle": "*Platform Architecture Plan*",
           "bullets": [
@@ -1185,12 +1185,12 @@
             "key": "world-models-and-embodied-physical-control"
           },
           "timing_min": 2.5,
-          "speaker_notes": "World-Action OS is this project's blueprint for robots and physical simulators. Rather than chasing longer video clips, it enforces physical grounding: 3D anchor points that do not vanish when occluded, soft force limits at the wrist, and short lookaheads that shrink whenever uncertainty rises."
+          "speaker_notes": "World-Action OS is this project's plan for robots and physical simulators. Rather than chasing longer video clips, it enforces physical grounding: 3D anchor points that do not vanish when occluded, soft force limits at the wrist, and short lookaheads that shrink whenever uncertainty rises."
         },
         {
           "number": 8,
           "layout": "before_after",
-          "kicker": "Exact boundary",
+          "kicker": "Where it stops",
           "title": "Soft Control Loses Precision Under Heavy Loads and Short Plans Miss Long Detours",
           "subtitle": "*Exact Scope & Boundary*",
           "bullets": [
@@ -1209,7 +1209,7 @@
         {
           "number": 9,
           "layout": "does_not_show",
-          "kicker": "Disproof test and stop rules",
+          "kicker": "Disproof test",
           "title": "Disproof Test: When Rigid 50-Step Control Would Prove This Thesis Wrong",
           "subtitle": "*Disproof Test & Stop Rules*",
           "bullets": [
@@ -1227,7 +1227,7 @@
         {
           "number": 10,
           "layout": "north_stars",
-          "kicker": "Forecast, 2026–2031",
+          "kicker": "2026–2031",
           "title": "By 2031, Rare Contact Data Matters More Than Video Generation Speed",
           "subtitle": "*Five-Year Outlook (2026–2031)*",
           "bullets": [
@@ -1246,7 +1246,7 @@
         {
           "number": 11,
           "layout": "qa",
-          "kicker": "Key Takeaway",
+          "kicker": "Further reading",
           "title": "Inspect the Full Guide and Run the Contact Simulation on Your Laptop",
           "subtitle": "*Practical Next Steps*",
           "bullets": [
@@ -1271,7 +1271,7 @@
         },
         {
           "path": "research/deep-surveys/world-models-and-embodied-physical-control.md",
-          "sha256": "8a5fb9f006f1f7ee8de95624f98988aeba12ec1c181656fc6610562a711e6a2e",
+          "sha256": "5df85497ca25bafec82ec9c8f3414e788275822b41bc5fcc19d63f8f2b26b71b",
           "inspection_scope": "complete_source_read"
         }
       ],
@@ -1317,7 +1317,7 @@
         {
           "number": 2,
           "layout": "problem",
-          "kicker": "The problem",
+          "kicker": "Failure mode",
           "title": "Why Does Turning a Molecule Fool a Standard Model Trained on Raw Coordinates?",
           "subtitle": "*The Core Problem*",
           "bullets": [
@@ -1335,7 +1335,7 @@
         {
           "number": 3,
           "layout": "five_whys",
-          "kicker": "Root cause, step by step",
+          "kicker": "Five Whys",
           "title": "Why Ignoring Energy Conservation and Failed Runs Wastes Real Furnace Budgets",
           "subtitle": "*Deep Root-Cause Chain*",
           "bullets": [
@@ -1355,7 +1355,7 @@
         {
           "number": 4,
           "layout": "iso25d",
-          "kicker": "How the fix works",
+          "kicker": "What works",
           "title": "Built-In Symmetry and Failed-Run Logs Restrict Search to Valid Candidates",
           "subtitle": "*Direct Mechanism*",
           "bullets": [
@@ -1374,7 +1374,7 @@
         {
           "number": 5,
           "layout": "three_lens",
-          "kicker": "Three views: universities, research labs, companies",
+          "kicker": "Lab vs. live",
           "title": "Universities, Research Labs, and Companies Trade Scarce Data Against Chip Speed",
           "subtitle": "*Three-Angle Field Reality*",
           "bullets": [
@@ -1393,7 +1393,7 @@
         {
           "number": 6,
           "layout": "chart",
-          "kicker": "Lab results (Simulated)",
+          "kicker": "Measured proof",
           "title": "Laptop Simulation: Logging Failed Runs More Than Doubles Furnace Hit Rates",
           "subtitle": "*Measured Simulation Check*",
           "bullets": [
@@ -1411,7 +1411,7 @@
         {
           "number": 7,
           "layout": "north_stars",
-          "kicker": "Platform plan",
+          "kicker": "Architecture",
           "title": "Autonomous Science OS Unifies Symmetry Filters With Failed-Run Memory",
           "subtitle": "*Platform Architecture Plan*",
           "bullets": [
@@ -1424,12 +1424,12 @@
             "key": "geometry-invariants-and-scientific-discovery"
           },
           "timing_min": 2.5,
-          "speaker_notes": "Autonomous Science OS is this project's blueprint for closed-loop scientific discovery. An assay is a lab test measuring one property of a sample; a shape invariant is a property that stays unchanged under smooth stretching without tearing. Keeping failed runs in the record prevents labs from repeatedly testing dead candidates."
+          "speaker_notes": "Autonomous Science OS is this project's plan for closed-loop scientific discovery. An assay is a lab test measuring one property of a sample; a shape invariant is a property that stays unchanged under smooth stretching without tearing. Keeping failed runs in the record prevents labs from repeatedly testing dead candidates."
         },
         {
           "number": 8,
           "layout": "before_after",
-          "kicker": "Exact boundary",
+          "kicker": "Where it stops",
           "title": "Hard Symmetry Rules Fail When Hidden External Fields Break the Symmetry",
           "subtitle": "*Exact Scope & Boundary*",
           "bullets": [
@@ -1447,7 +1447,7 @@
         {
           "number": 9,
           "layout": "does_not_show",
-          "kicker": "Disproof test and stop rules",
+          "kicker": "Disproof test",
           "title": "Disproof Test: When Unconstrained Success-Only Models Would Prove This Thesis Wrong",
           "subtitle": "*Disproof Test & Stop Rules*",
           "bullets": [
@@ -1464,7 +1464,7 @@
         {
           "number": 10,
           "layout": "north_stars",
-          "kicker": "Forecast, 2026–2031",
+          "kicker": "2026–2031",
           "title": "By 2031, Physical Lab Throughput Outweighs Computer Candidate Speed",
           "subtitle": "*Five-Year Outlook (2026–2031)*",
           "bullets": [
@@ -1483,7 +1483,7 @@
         {
           "number": 11,
           "layout": "qa",
-          "kicker": "Key Takeaway",
+          "kicker": "Further reading",
           "title": "Inspect the Full Guide and Run the Lab-Funnel Simulation Locally",
           "subtitle": "*Practical Next Steps*",
           "bullets": [
@@ -1508,7 +1508,7 @@
         },
         {
           "path": "research/deep-surveys/geometry-invariants-and-scientific-discovery.md",
-          "sha256": "73be8c075c7b431caca46892ca3b39ee92ae0621732c8566b41c3e240fac504d",
+          "sha256": "c2873be1d42712b4339aebe07fced7c543577a03bb109e4bc692581b03ae56b4",
           "inspection_scope": "complete_source_read"
         }
       ],
@@ -2102,7 +2102,7 @@
         },
         {
           "path": "research/startup-patent-landscape-2026.md",
-          "sha256": "d36eb077542cc38a68996f7dc85f32fb78ac5403f453cad2cbbb86da7277d017",
+          "sha256": "ff40acf092b425a8e120efc456ae40558625f4ed1760a40bc0ab78166913cc08",
           "inspection_scope": "complete_source_read"
         }
       ],

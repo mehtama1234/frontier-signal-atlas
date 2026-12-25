@@ -3,6 +3,8 @@
 > Built-in rotation rules, energy conservation, and failed-run logs extract far more discovery from small lab datasets.
 >
 > This talk explains why standard AI programs break basic laws of physics when real lab measurements are scarce. It is for science, biology, materials, and physics teams, with or without a machine-learning background. You will learn why built-in symmetry rules and failed-experiment logs help, where they stop helping, and which test would prove the idea wrong.
+>
+> **Review Gate:** `review_status: draft_awaiting_meaning_review` · `claims_allowed: false`
 
 ---
 ## 1. Unconstrained Models Break Physics Whenever Lab Data Is Scarce
@@ -91,7 +93,7 @@
 - Failure avoided: training discovery models only on published successes while discarding failed bench and furnace results.
 - Near-term check (Planning estimate): measure hit-rate lift from failure labels and test sparse equation recovery at 12% measurement noise.
 
-> **Speaker Notes:** Autonomous Science OS is this project's blueprint for closed-loop scientific discovery. An assay is a lab test measuring one property of a sample; a shape invariant is a property that stays unchanged under smooth stretching without tearing. Keeping failed runs in the record prevents labs from repeatedly testing dead candidates.
+> **Speaker Notes:** Autonomous Science OS is this project's plan for closed-loop scientific discovery. An assay is a lab test measuring one property of a sample; a shape invariant is a property that stays unchanged under smooth stretching without tearing. Keeping failed runs in the record prevents labs from repeatedly testing dead candidates.
 
 ---
 ## 8. Hard Symmetry Rules Fail When Hidden External Fields Break the Symmetry

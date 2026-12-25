@@ -38,7 +38,7 @@
     {
       "number": 2,
       "layout": "problem",
-      "kicker": "The problem",
+      "kicker": "Failure mode",
       "title": "Why Does Turning a Molecule Fool a Standard Model Trained on Raw Coordinates?",
       "subtitle": "*The Core Problem*",
       "bullets": [
@@ -56,7 +56,7 @@
     {
       "number": 3,
       "layout": "five_whys",
-      "kicker": "Root cause, step by step",
+      "kicker": "Five Whys",
       "title": "Why Ignoring Energy Conservation and Failed Runs Wastes Real Furnace Budgets",
       "subtitle": "*Deep Root-Cause Chain*",
       "bullets": [
@@ -76,7 +76,7 @@
     {
       "number": 4,
       "layout": "iso25d",
-      "kicker": "How the fix works",
+      "kicker": "What works",
       "title": "Built-In Symmetry and Failed-Run Logs Restrict Search to Valid Candidates",
       "subtitle": "*Direct Mechanism*",
       "bullets": [
@@ -95,7 +95,7 @@
     {
       "number": 5,
       "layout": "three_lens",
-      "kicker": "Three views: universities, research labs, companies",
+      "kicker": "Lab vs. live",
       "title": "Universities, Research Labs, and Companies Trade Scarce Data Against Chip Speed",
       "subtitle": "*Three-Angle Field Reality*",
       "bullets": [
@@ -114,7 +114,7 @@
     {
       "number": 6,
       "layout": "chart",
-      "kicker": "Lab results (Simulated)",
+      "kicker": "Measured proof",
       "title": "Laptop Simulation: Logging Failed Runs More Than Doubles Furnace Hit Rates",
       "subtitle": "*Measured Simulation Check*",
       "bullets": [
@@ -132,7 +132,7 @@
     {
       "number": 7,
       "layout": "north_stars",
-      "kicker": "Platform plan",
+      "kicker": "Architecture",
       "title": "Autonomous Science OS Unifies Symmetry Filters With Failed-Run Memory",
       "subtitle": "*Platform Architecture Plan*",
       "bullets": [
@@ -145,12 +145,12 @@
         "key": "geometry-invariants-and-scientific-discovery"
       },
       "timing_min": 2.5,
-      "speaker_notes": "Autonomous Science OS is this project's blueprint for closed-loop scientific discovery. An assay is a lab test measuring one property of a sample; a shape invariant is a property that stays unchanged under smooth stretching without tearing. Keeping failed runs in the record prevents labs from repeatedly testing dead candidates."
+      "speaker_notes": "Autonomous Science OS is this project's plan for closed-loop scientific discovery. An assay is a lab test measuring one property of a sample; a shape invariant is a property that stays unchanged under smooth stretching without tearing. Keeping failed runs in the record prevents labs from repeatedly testing dead candidates."
     },
     {
       "number": 8,
       "layout": "before_after",
-      "kicker": "Exact boundary",
+      "kicker": "Where it stops",
       "title": "Hard Symmetry Rules Fail When Hidden External Fields Break the Symmetry",
       "subtitle": "*Exact Scope & Boundary*",
       "bullets": [
@@ -168,7 +168,7 @@
     {
       "number": 9,
       "layout": "does_not_show",
-      "kicker": "Disproof test and stop rules",
+      "kicker": "Disproof test",
       "title": "Disproof Test: When Unconstrained Success-Only Models Would Prove This Thesis Wrong",
       "subtitle": "*Disproof Test & Stop Rules*",
       "bullets": [
@@ -185,7 +185,7 @@
     {
       "number": 10,
       "layout": "north_stars",
-      "kicker": "Forecast, 2026–2031",
+      "kicker": "2026–2031",
       "title": "By 2031, Physical Lab Throughput Outweighs Computer Candidate Speed",
       "subtitle": "*Five-Year Outlook (2026–2031)*",
       "bullets": [
@@ -204,7 +204,7 @@
     {
       "number": 11,
       "layout": "qa",
-      "kicker": "Key Takeaway",
+      "kicker": "Further reading",
       "title": "Inspect the Full Guide and Run the Lab-Funnel Simulation Locally",
       "subtitle": "*Practical Next Steps*",
       "bullets": [
@@ -229,7 +229,7 @@
     },
     {
       "path": "research/deep-surveys/geometry-invariants-and-scientific-discovery.md",
-      "sha256": "73be8c075c7b431caca46892ca3b39ee92ae0621732c8566b41c3e240fac504d",
+      "sha256": "c2873be1d42712b4339aebe07fced7c543577a03bb109e4bc692581b03ae56b4",
       "inspection_scope": "complete_source_read"
     }
   ],

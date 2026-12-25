@@ -41,7 +41,7 @@
   <details class="dv-notes"><summary>Speaker notes</summary><p>Introduce FabricOS to systems, hardware, and infrastructure teams. FabricOS is this project&#x27;s platform plan for serving AI answers around memory limits. Pinned evidence means each claim names its source file and a SHA-256 fingerprint that changes if the file changes.</p></details>
 </section><section class="dv-slide" id="s2" aria-labelledby="s2-h" data-slide>
   <div class="dv-slide__text">
-    <p class="hk-kicker"><span>The problem</span><span>2 / 11</span></p>
+    <p class="hk-kicker"><span>Failure mode</span><span>2 / 11</span></p>
     <h2 id="s2-h" class="dv-h">Why Faster Math Circuits Sit Idle During Single-User Replies</h2>
     <p class="dv-sub">*The Memory-Bandwidth Bottleneck*</p>
     <ul class="dv-points"><li>Most of the chip&#x27;s math circuits wait idle while numbers travel from main memory.</li><li>Buying faster math circuits does not help a chip whose bottleneck sits on the memory wires.</li><li>Shrinking the size of each stored number or sharing one memory trip across a group of users directly cuts the wait.</li></ul>
@@ -51,7 +51,7 @@
   <details class="dv-notes"><summary>Speaker notes</summary><p>Explain that to write each new word, the chip pulls billions of stored numbers from main memory plus the saved notes from the conversation so far. A batch is simply a group of users whose next words the chip computes in a single shared memory trip.</p></details>
 </section><section class="dv-slide dv-slide--wide" id="s3" aria-labelledby="s3-h" data-slide>
   <div class="dv-slide__text">
-    <p class="hk-kicker"><span>Root cause, step by step</span><span>3 / 11</span></p>
+    <p class="hk-kicker"><span>Five Whys</span><span>3 / 11</span></p>
     <h2 id="s3-h" class="dv-h">Five Causal Steps From Stored Weights to Idle Math Units</h2>
     <p class="dv-sub">*Root Cause Chain*</p>
     
@@ -61,7 +61,7 @@
   <details class="dv-notes"><summary>Speaker notes</summary><p>Highlight the fifth step: waiting on data movement. A byte is a small unit of stored data. That physical cap stays in place until you reduce the bytes moved for each word.</p></details>
 </section><section class="dv-slide" id="s4" aria-labelledby="s4-h" data-slide>
   <div class="dv-slide__text">
-    <p class="hk-kicker"><span>How the fix works</span><span>4 / 11</span></p>
+    <p class="hk-kicker"><span>What works</span><span>4 / 11</span></p>
     <h2 id="s4-h" class="dv-h">Shrinking Bytes Moved Per Math Step Keeps Circuits Busy</h2>
     <p class="dv-sub">*How Modern Serving Fixes Work*</p>
     <ul class="dv-points"><li>Serving software merges memory-heavy steps so intermediate results stay in fast on-chip memory instead of bouncing back to main memory.</li><li>Models store numbers using fewer bits while protecting the few channels that carry unusually large values.</li><li>Systems separate reading the initial question from writing words one by one, and reuse saved notes whenever prompts share the same opening.</li></ul>
@@ -71,17 +71,17 @@
   <details class="dv-notes"><summary>Speaker notes</summary><p>Walk through the four levers: store numbers with fewer digits, pack saved conversation notes tightly, separate question reading from word writing, and group many users into each step. Once fewer bytes cross the wire per math step, the math circuits stay busy.</p></details>
 </section><section class="dv-slide dv-slide--wide" id="s5" aria-labelledby="s5-h" data-slide>
   <div class="dv-slide__text">
-    <p class="hk-kicker"><span>Three views: universities, research labs, companies</span><span>5 / 11</span></p>
+    <p class="hk-kicker"><span>Lab vs. live</span><span>5 / 11</span></p>
     <h2 id="s5-h" class="dv-h">Where Universities, Research Labs, and Companies Diverge on Serving</h2>
     <p class="dv-sub">*Three-Angle Reality Across 16 Pinned Trends*</p>
-    <ul class="dv-points"><li>**Outlier-aware low-bit numbers:** Storing numbers with few bits while protecting rare large values is in company use, bounded by information lost in rounding.</li><li>**Paged saved prompt memory:** Storing conversation notes in small fixed blocks removes wasted slots, though million-token agent logs still hit memory movement limits.</li><li>**Hardware-software co-design for edge devices:** Designing software and chip memory together for small devices is in company use, bounded by fixed hardware limits.</li><li>**Kernel compilers and graph capture:** Tools that arrange chip steps to cut data movement are in company use, still bounded by memory wire speed.</li></ul>
+    <ul class="dv-points"><li>**Outlier-aware low-bit numbers:** Storing numbers with few bits while protecting rare large values is in company use, bounded by information lost in rounding.</li><li>**Paged saved prompt memory:** Storing conversation notes in small fixed blocks removes wasted slots, though million-word agent logs still hit memory movement limits.</li><li>**Hardware-software co-design for edge devices:** Designing software and chip memory together for small devices is in company use, bounded by fixed hardware limits.</li><li>**Chip-step compilers and graph capture:** Tools that arrange chip steps to cut data movement are in company use, still bounded by memory wire speed.</li></ul>
     
   </div>
   
   <details class="dv-notes"><summary>Speaker notes</summary><p>Point out the practical gaps. Low-bit numbers cut memory traffic, yet careless rounding quietly hurts reasoning unless rare large-value channels are handled carefully. Similarly, paged prompt memory removes empty-slot waste, yet huge agent histories still outgrow one GPU&#x27;s fast memory.</p></details>
 </section><section class="dv-slide" id="s6" aria-labelledby="s6-h" data-slide>
   <div class="dv-slide__text">
-    <p class="hk-kicker"><span>Lab results (Simulated)</span><span>6 / 11</span></p>
+    <p class="hk-kicker"><span>Measured proof</span><span>6 / 11</span></p>
     <h2 id="s6-h" class="dv-h">Four-Bit Numbers Cut Single-User Wait 4x and Batching Lifts Output 32x</h2>
     <p class="dv-sub">*Laptop Simulation Results*</p>
     <ul class="dv-points"><li>1 user with standard 16-bit numbers: 41.79 milliseconds per word.</li><li>1 user with compact 4-bit numbers: 10.45 milliseconds per word—a 4.0x speedup.</li><li>32 users served together with 16-bit numbers: 41.79 milliseconds per step, writing one word for every user in the group for 32.0x total output.</li></ul>
@@ -91,7 +91,7 @@
   <details class="dv-notes"><summary>Speaker notes</summary><p>State clearly that every number here comes from a small laptop simulation of a chip, not a measurement of live data-center hardware. Anyone can rerun <code>python3 labs/run_all_labs.py</code> to reproduce these exact numbers.</p></details>
 </section><section class="dv-slide" id="s7" aria-labelledby="s7-h" data-slide>
   <div class="dv-slide__text">
-    <p class="hk-kicker"><span>Platform plan</span><span>7 / 11</span></p>
+    <p class="hk-kicker"><span>Architecture</span><span>7 / 11</span></p>
     <h2 id="s7-h" class="dv-h">FabricOS Schedules Serving Around Memory Speed and Safe Logs</h2>
     <p class="dv-sub">*Platform Architecture*</p>
     <ul class="dv-points"><li>Live workspace views cover the fabric planner, laptop labs, and production operations.</li><li>This avoids buying faster math chips while single-user writing still stalls on memory wires.</li><li>Near-term engineering plan: test traffic-aware routing, shared prompt notes, and safe majority-vote handoffs in the Fabric planner within two weeks.</li></ul>
@@ -101,7 +101,7 @@
   <details class="dv-notes"><summary>Speaker notes</summary><p>Explain that traffic-aware routing picks the serving setup suited to the current workload, while Raft consensus lets multiple servers agree on shared records by majority vote so retried calls never execute twice.</p></details>
 </section><section class="dv-slide" id="s8" aria-labelledby="s8-h" data-slide>
   <div class="dv-slide__text">
-    <p class="hk-kicker"><span>Exact boundary</span><span>8 / 11</span></p>
+    <p class="hk-kicker"><span>Where it stops</span><span>8 / 11</span></p>
     <h2 id="s8-h" class="dv-h">Where Shrinking Numbers Stops Speeding Up Serving</h2>
     <p class="dv-sub">*Exact Causal Boundary*</p>
     <ul class="dv-points"><li>With large enough user groups or long questions read all at once, math units fill up first.</li><li>From that point on, raw math speed sets the pace rather than memory wire speed.</li><li>Four stress-test benchmarks in this repository record where this crossover happens.</li></ul>
@@ -126,7 +126,7 @@
   <details class="dv-notes"><summary>Speaker notes</summary><p>Be crisp on the crossover: compact numbers only speed up work while the chip is waiting on memory. Once the math circuits are 100% busy, shrinking numbers further stops helping speed.</p></details>
 </section><section class="dv-slide dv-slide--bounds" id="s9" aria-labelledby="s9-h" data-slide>
   <div class="dv-slide__text">
-    <p class="hk-kicker"><span>Disproof test and stop rules</span><span>9 / 11</span></p>
+    <p class="hk-kicker"><span>Disproof test</span><span>9 / 11</span></p>
     <h2 id="s9-h" class="dv-h">How to Disprove This Memory-Wall Thesis</h2>
     <p class="dv-sub">*Disproof Test and Stop Rules*</p>
     <ul class="dv-points"><li>Disproof test: double math speed while keeping memory speed fixed; if single-user time per word falls by nearly half, memory movement is not the bottleneck.</li><li>Operational stop rule: drop traffic-based switching if moving saved notes adds over 15 milliseconds, or fails to beat the best fixed setup by 20% within time targets.</li><li>All findings remain <code>review_status: draft_awaiting_meaning_review</code> with <code>claims_allowed: false</code> until human sign-off.</li></ul>
@@ -136,7 +136,7 @@
   <details class="dv-notes"><summary>Speaker notes</summary><p>Explain that the disproof test isolates math speed alone. If time per word falls by half when only math speeds up, this talk&#x27;s main claim is wrong. Also note that useful output counts only requests finishing within their latency targets.</p></details>
 </section><section class="dv-slide" id="s10" aria-labelledby="s10-h" data-slide>
   <div class="dv-slide__text">
-    <p class="hk-kicker"><span>Forecast, 2026–2031</span><span>10 / 11</span></p>
+    <p class="hk-kicker"><span>2026–2031</span><span>10 / 11</span></p>
     <h2 id="s10-h" class="dv-h">How AI Serving Infrastructure Evolves From 2026 to 2031</h2>
     <p class="dv-sub">*Five-Year Forecast*</p>
     <ul class="dv-points"><li>**2027–2028:** Splitting question reading from word writing, sharing saved prompt notes, and defaulting to compact 4-bit numbers become standard practice.</li><li>**2028–2030:** As single-chip math speeds up, wires between chips, rack cooling, and electrical grid power become the next capacity ceiling.</li><li>**Likely buyers:** Cloud providers, high-traffic AI app companies, device makers, and enterprise platform teams cutting monthly GPU bills.</li><li>**Market structure:** Untuned GPU rental commoditizes, while memory-aware routers, shared context engines, and chip compilers hold value.</li></ul>
@@ -146,7 +146,7 @@
   <details class="dv-notes"><summary>Speaker notes</summary><p>State plainly that this slide is a forecast and market view, not a measured result. Clarify that a GPU is the graphics chip most AI serving runs on today.</p></details>
 </section><section class="dv-slide" id="s11" aria-labelledby="s11-h" data-slide>
   <div class="dv-slide__text">
-    <p class="hk-kicker"><span>Key Takeaway</span><span>11 / 11</span></p>
+    <p class="hk-kicker"><span>Further reading</span><span>11 / 11</span></p>
     <h2 id="s11-h" class="dv-h">Reproducing the Memory Simulation and Checking Your Workload</h2>
     <p class="dv-sub">*Practical Next Steps*</p>
     <ul class="dv-points"><li>Read the companion whitepaper on memory bandwidth, serving, and hardware co-design.</li><li>Inspect the 16 pinned trend packets and 6 pinned paper findings.</li><li>Run the memory-traffic laptop simulation on your own machine with no graphics card needed.</li><li>Complete Meaning Review in the checklist before publishing or citing any claim.</li></ul>

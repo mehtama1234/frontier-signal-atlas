@@ -81,7 +81,7 @@ Handing an agent hundreds of always-on tool instructions floods its context wind
 - **AI code review and understanding limits:** Teams hit review overload when AI generates more changes than senior engineers can verify.
 - **Coding evaluations and test leakage:** Public test answers leaking into training data inflate scores, requiring private regression suites.
 
-> **Speaker Notes:** Contrast the tool-loading numbers: loading 120 always-on tool definitions costs 22,800 tokens per turn, versus 3,780 tokens when skills load only when needed. Also note that unranked instruction files—where a root summary contradicts an accepted design record—feed agents wrong rules.
+> **Speaker Notes:** Contrast the tool-loading numbers: loading 120 always-on tool definitions costs 22,800 word pieces per turn, versus 3,780 word pieces when skills load only when needed. Also note that unranked instruction files—where a root summary contradicts an accepted design record—feed agents wrong rules.
 
 ---
 ## 6. Authority Maps and Rule Checks Cut Escaped Bugs by Half
@@ -107,7 +107,7 @@ Because polite prompt instructions live in the same text stream as untrusted dat
 
 - Live workspace views cover coding agents, production operations, and the main overview.
 - This avoids relying on prompt-only refusals, replacing them with fixed permission limits on every tool.
-- Near-term engineering plan: enforce tool locks, authority maps, and exact token-in-token-out step logs in long-running AgentOS jobs within two weeks.
+- Near-term engineering plan: enforce tool locks, authority maps, and exact word-ID-in-word-ID-out step logs in long-running AgentOS jobs within two weeks.
 
 > **Speaker Notes:** Explain that least-privilege tool boundaries let an agent use only the exact actions its task requires. A sealed replay space records each run so it can be replayed identically, shifting review from reading every raw line to verifying that core rules still hold.
 

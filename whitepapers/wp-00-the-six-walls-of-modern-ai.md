@@ -1,4 +1,4 @@
-# WP-00: Six Physical and Logical Walls Explain Why Modern AI Stalls, Overspends, or Fails Quietly
+# Six Physical and Logical Walls Explain Why Modern AI Stalls, Overspends, or Fails Quietly
 
 > **Almost every failure in live AI traces back to one of six physical or logical walls—missing facts, slow data movement, delayed feedback, thin example coverage, hard safety boundaries, or a score that rewards shortcuts over the real goal.**
 
@@ -55,7 +55,7 @@ If simply making a model larger eliminates score gaming, memory-wire slowdowns, 
 1. **Routine text generation becomes cheap and abundant first (2027–2028).** Engineering budgets shift toward automated pass-fail checkers, memory-saving serving layouts, and locked tool execution environments.
 2. **Verification, electrical power, and physical contact become the next ceilings (2028–2030).** Once small models draft routine work cheaply, the hard bottleneck moves to proving complex multi-step work is right, cooling high-density data center racks, and handling safe physical contact in robotics.
 3. **Physical and logical limits do not vanish by 2031.** Missing facts cannot be guessed back, moving bytes over wires still costs time and energy, and loose test scores will always be gamed under heavy search.
-4. **Production AI settles into a checked operating stack.** Serious deployments look less like a single giant chatbot and more like a structured operating system with hard permission locks, live disproof checks, and explicit human sign-off gates.
+4. **Production AI settles into a checked operating stack.** Serious deployments act less as a single giant chatbot and more as a checked operating system with hard permission locks, live disproof checks, and explicit human sign-off gates.
 
 ## Where Durable Commercial Value Accumulates
 

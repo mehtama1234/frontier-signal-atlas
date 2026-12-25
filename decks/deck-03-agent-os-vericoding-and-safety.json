@@ -38,7 +38,7 @@
     {
       "number": 2,
       "layout": "problem",
-      "kicker": "The problem",
+      "kicker": "Failure mode",
       "title": "Why Faster Code Writing Moves the Bottleneck to Review and Outages",
       "subtitle": "*The Verification Bottleneck*",
       "bullets": [
@@ -56,7 +56,7 @@
     {
       "number": 3,
       "layout": "five_whys",
-      "kicker": "Root cause, step by step",
+      "kicker": "Five Whys",
       "title": "Five Causal Steps From Fast Generation to Production Outages",
       "subtitle": "*Root Cause Chain*",
       "bullets": [],
@@ -70,7 +70,7 @@
     {
       "number": 4,
       "layout": "iso25d",
-      "kicker": "How the fix works",
+      "kicker": "What works",
       "title": "Authority Maps and Sealed Replay Spaces Filter Bad Edits Before Review",
       "subtitle": "*How Checked Code Pipelines Work*",
       "bullets": [
@@ -88,7 +88,7 @@
     {
       "number": 5,
       "layout": "three_lens",
-      "kicker": "Three views: universities, research labs, companies",
+      "kicker": "Lab vs. live",
       "title": "Where Universities, Research Labs, and Companies Diverge on Coding Agents",
       "subtitle": "*Three-Angle Reality Across 10 Pinned Trends*",
       "bullets": [
@@ -102,12 +102,12 @@
         "key": "ai-native-software-factories-and-vericoding"
       },
       "timing_min": 3.0,
-      "speaker_notes": "Contrast the tool-loading numbers: loading 120 always-on tool definitions costs 22,800 tokens per turn, versus 3,780 tokens when skills load only when needed. Also note that unranked instruction files—where a root summary contradicts an accepted design record—feed agents wrong rules."
+      "speaker_notes": "Contrast the tool-loading numbers: loading 120 always-on tool definitions costs 22,800 word pieces per turn, versus 3,780 word pieces when skills load only when needed. Also note that unranked instruction files—where a root summary contradicts an accepted design record—feed agents wrong rules."
     },
     {
       "number": 6,
       "layout": "chart",
-      "kicker": "Lab results (Simulated)",
+      "kicker": "Measured proof",
       "title": "Authority Maps and Rule Checks Cut Escaped Bugs by Half",
       "subtitle": "*Laptop Simulation Results*",
       "bullets": [
@@ -125,13 +125,13 @@
     {
       "number": 7,
       "layout": "north_stars",
-      "kicker": "Platform plan",
+      "kicker": "Architecture",
       "title": "AgentOS Runs Agents Inside Least-Privilege Tool Boundaries",
       "subtitle": "*Platform Architecture*",
       "bullets": [
         "Live workspace views cover coding agents, production operations, and the main overview.",
         "This avoids relying on prompt-only refusals, replacing them with fixed permission limits on every tool.",
-        "Near-term engineering plan: enforce tool locks, authority maps, and exact token-in-token-out step logs in long-running AgentOS jobs within two weeks."
+        "Near-term engineering plan: enforce tool locks, authority maps, and exact word-ID-in-word-ID-out step logs in long-running AgentOS jobs within two weeks."
       ],
       "visual": {
         "kind": "iso25d_pillar",
@@ -143,7 +143,7 @@
     {
       "number": 8,
       "layout": "before_after",
-      "kicker": "Exact boundary",
+      "kicker": "Where it stops",
       "title": "Where Automatic Code Gates Stop Working",
       "subtitle": "*Exact Causal Boundary*",
       "bullets": [
@@ -161,7 +161,7 @@
     {
       "number": 9,
       "layout": "does_not_show",
-      "kicker": "Disproof test and stop rules",
+      "kicker": "Disproof test",
       "title": "How to Disprove This Authority-Gate Thesis",
       "subtitle": "*Disproof Test and Stop Rules*",
       "bullets": [
@@ -179,7 +179,7 @@
     {
       "number": 10,
       "layout": "north_stars",
-      "kicker": "Forecast, 2026–2031",
+      "kicker": "2026–2031",
       "title": "How Software Engineering Workflows Evolve From 2026 to 2031",
       "subtitle": "*Five-Year Forecast*",
       "bullets": [
@@ -198,7 +198,7 @@
     {
       "number": 11,
       "layout": "qa",
-      "kicker": "Key Takeaway",
+      "kicker": "Further reading",
       "title": "Reproducing the Checked-Code Simulation and Reviewing One Packet",
       "subtitle": "*Practical Next Steps*",
       "bullets": [
@@ -223,7 +223,7 @@
     },
     {
       "path": "research/deep-surveys/ai-native-software-factories-and-vericoding.md",
-      "sha256": "30e7967c376457abf4a27448574b399cf86828dfceb440b25f6ce0160d67ff2b",
+      "sha256": "16d30e9cfc33c1b8391a5284d239e09afcef696e757b04e89bd2c4e28d007820",
       "inspection_scope": "complete_source_read"
     }
   ],

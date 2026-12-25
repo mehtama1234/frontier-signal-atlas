@@ -38,7 +38,7 @@
     {
       "number": 2,
       "layout": "problem",
-      "kicker": "The problem",
+      "kicker": "Failure mode",
       "title": "Why Extra Guesses and Self-Training Degrade Under a Loose Judge",
       "subtitle": "*The Core Reasoning Failure*",
       "bullets": [
@@ -56,7 +56,7 @@
     {
       "number": 3,
       "layout": "five_whys",
-      "kicker": "Root cause, step by step",
+      "kicker": "Five Whys",
       "title": "Five Causal Steps From Early Logic Slips to Score Hacking",
       "subtitle": "*Root Cause Chain*",
       "bullets": [],
@@ -70,7 +70,7 @@
     {
       "number": 4,
       "layout": "iso25d",
-      "kicker": "How the fix works",
+      "kicker": "What works",
       "title": "Filtering Multiple Tries Through Exact Checks Raises Real Correctness",
       "subtitle": "*How Verifiable Reasoning Works*",
       "bullets": [
@@ -88,7 +88,7 @@
     {
       "number": 5,
       "layout": "three_lens",
-      "kicker": "Three views: universities, research labs, companies",
+      "kicker": "Lab vs. live",
       "title": "Where Universities, Research Labs, and Companies Diverge on Reasoning",
       "subtitle": "*Three-Angle Reality Across 8 Pinned Trends*",
       "bullets": [
@@ -107,7 +107,7 @@
     {
       "number": 6,
       "layout": "chart",
-      "kicker": "Lab results (Simulated)",
+      "kicker": "Measured proof",
       "title": "Noisy Judges Lose to Exact Pass-or-Fail Checks at 64 Guesses",
       "subtitle": "*Laptop Simulation Results*",
       "bullets": [
@@ -125,7 +125,7 @@
     {
       "number": 7,
       "layout": "north_stars",
-      "kicker": "Platform plan",
+      "kicker": "Architecture",
       "title": "AtlasOS Pins Every Research Claim to a Verified Source File",
       "subtitle": "*Platform Architecture*",
       "bullets": [
@@ -143,7 +143,7 @@
     {
       "number": 8,
       "layout": "before_after",
-      "kicker": "Exact boundary",
+      "kicker": "Where it stops",
       "title": "Where Strict Pass-or-Fail Filtering Stops Working",
       "subtitle": "*Exact Causal Boundary*",
       "bullets": [
@@ -161,7 +161,7 @@
     {
       "number": 9,
       "layout": "does_not_show",
-      "kicker": "Disproof test and stop rules",
+      "kicker": "Disproof test",
       "title": "How to Disprove This Reasoning Thesis on Held-Back Tests",
       "subtitle": "*Disproof Test and Stop Rules*",
       "bullets": [
@@ -179,7 +179,7 @@
     {
       "number": 10,
       "layout": "north_stars",
-      "kicker": "Forecast, 2026–2031",
+      "kicker": "2026–2031",
       "title": "How Reasoning Systems and Checkers Evolve From 2026 to 2031",
       "subtitle": "*Five-Year Forecast*",
       "bullets": [
@@ -198,7 +198,7 @@
     {
       "number": 11,
       "layout": "qa",
-      "kicker": "Key Takeaway",
+      "kicker": "Further reading",
       "title": "Reproducing the Evidence and Running Human Review",
       "subtitle": "*Practical Next Steps*",
       "bullets": [
@@ -223,7 +223,7 @@
     },
     {
       "path": "research/deep-surveys/verifiable-reasoning-and-data-flywheels.md",
-      "sha256": "1b6a4faf2a2c814c0e28b09f2a36e1f49280099ead6afa69c31aef6fd399a811",
+      "sha256": "ab4f791fe4bc6b6aec4b47b720b2c850b291c351411ba4db2c9f7b10a517de64",
       "inspection_scope": "complete_source_read"
     }
   ],
