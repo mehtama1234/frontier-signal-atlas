@@ -1,36 +1,27 @@
-# FabricOS: Cutting the Wait on Memory in Live AI
+# Why Fast AI Chips Spend Most of Their Time Waiting on Wires
 
-> Moving stored numbers takes more time than doing the math; smaller numbers and serving users in groups cut that wait.
->
-> **Review Gate:** `review_status: draft_awaiting_meaning_review` · `claims_allowed: false`
->
-> This talk explains why AI chips spend most of their time waiting for data when writing answers one word at a time. It is written for systems, hardware, and core servers and tools teams, with or without a chip-design background.
+> Moving stored numbers over memory wires takes far longer than multiplying them — cutting memory trips beats buying bigger chips.
 
 ---
-## 1. Smaller Numbers and Grouped Users Cut the Chip's Wait for Data
-*FabricOS Deep Dive*
+## 1. Why Fast AI Chips Spend Most of Their Time Waiting on Wires
 
-**Why does a computer chip that can multiply billions of numbers in a split second still answer one person slowly?**
+- Core wall: moving stored numbers from memory takes far longer than multiplying them.
+- Shrinking stored numbers and grouping users cuts wait time dramatically.
+- Splitting prompt reading from word-by-word writing removes hidden traffic jams.
+- All findings remain drafts awaiting independent human review.
 
-Because fetching stored numbers across wires from main memory takes far longer than multiplying them on the chip, so the math circuits sit idle waiting for data on every single word.
-
-- Binding limit: waiting for data to move across wires from memory to the math circuits.
-- This synthesis covers 2 core topics, 16 evidence-pinned trends, and 6 pinned research papers.
-- A repeatable laptop simulation tests 16-bit versus 4-bit numbers and single-user versus 32-user serving.
-- Every claim stays at `review_status: draft_awaiting_meaning_review` and `claims_allowed: false` until a human completes human check.
-
-> **Speaker Notes:** Introduce FabricOS to systems, hardware, and core servers and tools teams. FabricOS is this project's platform plan for serving AI answers around memory limits. Pinned evidence means each claim names its source file and a SHA-256 fingerprint that changes if the file changes.
+> **Speaker Notes:** Introduce Fast Memory & Chips to systems, hardware, and infrastructure teams. Fast Memory & Chips is this project's platform plan for serving AI answers around memory limits. Pinned evidence means each claim names its source file and a SHA-256 fingerprint that changes if the file changes.
 
 ---
 ## 2. Why Faster Math Circuits Sit Idle During Single-User Replies
-*The Memory-Wire speed Bottleneck*
+*The Memory-Bandwidth Bottleneck*
 
 **Why do faster math circuits fail to speed up single-user text generation?**
 
 When generating one word at a time for a single user, the chip spends almost all its time waiting for model numbers and conversation notes to cross the memory wires, leaving faster math units sitting idle.
 
 - Most of the chip's math circuits wait idle while numbers travel from main memory.
-- Buying faster math circuits does not help a chip whose slowest step sits on the memory wires.
+- Buying faster math circuits does not help a chip whose bottleneck sits on the memory wires.
 - Shrinking the size of each stored number or sharing one memory trip across a group of users directly cuts the wait.
 
 > **Speaker Notes:** Explain that to write each new word, the chip pulls billions of stored numbers from main memory plus the saved notes from the conversation so far. A batch is simply a group of users whose next words the chip computes in a single shared memory trip.
@@ -101,10 +92,10 @@ Because the chip spends that 41.79 milliseconds hauling the model's stored numbe
 > **Speaker Notes:** State clearly that every number here comes from a small laptop simulation of a chip, not a measurement of live data-center hardware. Anyone can rerun `python3 labs/run_all_labs.py` to reproduce these exact numbers.
 
 ---
-## 7. FabricOS Schedules Serving Around Memory Speed and Safe Logs
-*Platform Design*
+## 7. Fast Memory & Chips Schedules Serving Around Memory Speed and Safe Logs
+*Platform Architecture*
 
-**Why does FabricOS combine traffic-aware routing with majority-vote state logs?**
+**Why does Fast Memory & Chips combine traffic-aware routing with majority-vote state logs?**
 
 Splitting question reading from word writing, sharing prompt notes, and routing by traffic only hold up under load if shared routing records stay consistent via majority-vote consensus and one-time action IDs.
 
@@ -120,7 +111,7 @@ Splitting question reading from word writing, sharing prompt notes, and routing 
 
 **Why do 4-bit numbers stop making serving faster once user groups grow large enough?**
 
-When a batch of users or a long prompt gives the math circuits enough multiplications to stay completely busy, the math units—not the memory wires—become the slowest step, so shrinking stored numbers no longer helps.
+When a batch of users or a long prompt gives the math circuits enough multiplications to stay completely busy, the math units—not the memory wires—become the bottleneck, so shrinking stored numbers no longer helps.
 
 - With large enough user groups or long questions read all at once, math units fill up first.
 - From that point on, raw math speed sets the pace rather than memory wire speed.
@@ -132,27 +123,27 @@ When a batch of users or a long prompt gives the math circuits enough multiplica
 ## 9. How to Disprove This Memory-Wall Thesis
 *Disproof Test and Stop Rules*
 
-**Why would doubling math speed while holding memory speed fixed test whether memory is truly the slowest step?**
+**Why would doubling math speed while holding memory speed fixed test whether memory is truly the bottleneck?**
 
-If you double raw math speed without changing memory wire speed and single-user time per word still drops by nearly half, then the chip was waiting on math, not on memory—disproving the claim.
+If you double raw math speed without changing memory bandwidth and single-user time per word still drops by nearly half, then the chip was waiting on math, not on memory—disproving the claim.
 
 - Disproof test: double math speed while keeping memory speed fixed; if single-user time per word falls by nearly half, memory movement is not the bottleneck.
-- Practical stop rule: drop traffic-based switching if moving saved notes adds over 15 milliseconds, or fails to beat the best fixed setup by 20% within time targets.
+- Operational stop rule: drop traffic-based switching if moving saved notes adds over 15 milliseconds, or fails to beat the best fixed setup by 20% within time targets.
 - All findings remain `review_status: draft_awaiting_meaning_review` with `claims_allowed: false` until human sign-off.
 
-> **Speaker Notes:** Explain that the test that proves it wrong isolates math speed alone. If time per word falls by half when only math speeds up, this talk's main claim is wrong. Also note that useful output counts only requests finishing within their wait time targets.
+> **Speaker Notes:** Explain that the disproof test isolates math speed alone. If time per word falls by half when only math speeds up, this talk's main claim is wrong. Also note that useful output counts only requests finishing within their latency targets.
 
 ---
-## 10. How AI Serving Core servers and tools Evolves From 2026 to 2031
+## 10. How AI Serving Infrastructure Evolves From 2026 to 2031
 *Five-Year Forecast*
 
 **Why will raw GPU rental make cheap to copy while memory-aware routers and compilers gain lasting value?**
 
-As compact number formats and separated reading-and-writing pools become standard, the durable advantage shifts to software that packs memory tightly and routes each request to the smallest pool that meets its wait time target.
+As compact number formats and separated reading-and-writing pools become standard, the durable advantage shifts to software that packs memory tightly and routes each request to the smallest pool that meets its latency target.
 
 - **2027–2028:** Splitting question reading from word writing, sharing saved prompt notes, and defaulting to compact 4-bit numbers become standard practice.
 - **2028–2030:** As single-chip math speeds up, wires between chips, rack cooling, and electrical grid power become the next capacity ceiling.
-- **Likely buyers:** Cloud providers, high-traffic AI app companies, device makers, and company platform teams cutting monthly GPU bills.
+- **Likely buyers:** Cloud providers, high-traffic AI app companies, device makers, and enterprise platform teams cutting monthly GPU bills.
 - **Market structure:** Untuned GPU rental makes cheap to copy, while memory-aware routers, shared context engines, and chip compilers hold value.
 
 > **Speaker Notes:** State plainly that this slide is a forecast and market view, not a measured result. Clarify that a GPU is the graphics chip most AI serving runs on today.
@@ -161,16 +152,16 @@ As compact number formats and separated reading-and-writing pools become standar
 ## 11. Reproducing the Memory Simulation and Checking Your Workload
 *Practical Next Steps*
 
-**Why should core servers and tools teams test whether their own serving jobs are memory-bound or math-bound before buying hardware?**
+**Why should infrastructure teams test whether their own serving jobs are memory-bound or math-bound before buying hardware?**
 
-Running a quick chip speed ceiling check tells a team immediately whether it needs smaller number formats and batching—or more raw math capacity.
+Running a quick wire-speed ceiling check tells a team immediately whether it needs smaller number formats and batching—or more raw math capacity.
 
-- Read the companion whitepaper on memory wire speed, serving, and hardware co-design.
+- Read the companion whitepaper on memory bandwidth, serving, and hardware co-design.
 - Inspect the 16 pinned trend packets and 6 pinned paper findings.
 - Run the memory-traffic laptop simulation on your own machine with no graphics card needed.
-- Complete human check in the checklist before publishing or citing any claim.
+- Complete Meaning Review in the checklist before publishing or citing any claim.
 
-> **Speaker Notes:** Close with one concrete action: run `python3 labs/run_all_labs.py` to reproduce the exact simulation numbers, then complete human check on one trend packet in the Workbench.
+> **Speaker Notes:** Close with one concrete action: run `python3 labs/run_all_labs.py` to reproduce the exact simulation numbers, then complete Meaning Review on one trend packet in the Workbench.
 
 ---
 

@@ -11,12 +11,12 @@
 <body>
   <header class="topbar">
     <a class="brand" href="../index.html">Frontier Signal Atlas</a>
-    <nav class="nav"><a href="../index.html" class="active">Topics</a><a href="../world-models.html" class="">Robots & World</a><a href="../matrix.html" class="">Theory vs. Reality</a><a href="../labs.html" class="">Local Checks</a><a href="../workbench.html" class="">Review</a><a href="../watchlist.html" class="">Watchlist</a><a href="../opportunities.html" class="">Open Questions</a><a href="../papers.html" class="">Papers</a><a href="../whitepapers.html" class="">Whitepapers</a><a href="../decks.html" class="">Decks</a><a href="../prototypes.html" class="">Prototypes</a><a href="../vision.html" class="">Vision</a><a href="../digest.html" class="">Digest</a><a href="../course-bridge.html" class="">Course Portal</a><a href="../graph.html" class="">Concept Graph</a><a href="../search.html" class="">Master Search</a><a href="../fleet.html" class="">Course Hub</a><a href="../opportunities-radar.html" class="">2027-2031 Radar</a><a href="../studio.html" class="">Studio</a><a href="../os/index.html" class="">Interactive Studio</a></nav>
+    <nav class="nav"><a href="../index.html" class="active">Overview</a><a href="../world-models.html" class="">World Models</a><a href="../matrix.html" class="">Gap Matrix</a><a href="../labs.html" class="">Laptop Demos</a><a href="../workbench.html" class="">Human Review</a><a href="../watchlist.html" class="">Watchlist</a><a href="../opportunities.html" class="">Architecture Bets</a><a href="../papers.html" class="">Papers</a><a href="../whitepapers.html" class="">Whitepapers</a><a href="../decks.html" class="">Slide Decks</a><a href="../prototypes.html" class="">Prototypes</a><a href="../vision.html" class="">Vision</a><a href="../digest.html" class="">Digest</a><a href="../course-bridge.html" class="">Course Bridge</a><a href="../graph.html" class="">Concept Map</a><a href="../search.html" class="">Search</a><a href="../fleet.html" class="">Course Library</a><a href="../opportunities-radar.html" class="">2027-2031 Outlook</a><a href="../studio.html" class="">Explorer</a><a href="../os/index.html" class="">Courses</a></nav>
   </header>
-  <section class="hero"><div class="hero-inner"><p class="eyebrow">Physical AI, Control &amp; World Models · Waiting / Movement · emerging</p>
+  <section class="hero"><div class="hero-inner"><p class="eyebrow">Physical AI, Control &amp; World Models · Waiting on Wires · emerging</p>
 <h1>3D/4D Spatial Worlds &amp; Real-Time World-Action Models (WAMs)</h1>
 <p class="lede">How can a robot learn physics from watching videos without becoming too slow to catch a slipping object in real time?</p></div></section>
-  <main class="wrap"><div class="banner"><strong>Review Gate:</strong> <code>draft_awaiting_meaning_review</code> · <code>claims_allowed: false</code> · Pinned source: UPenn CIS 6280 — World Models · <code>analysis/why-ladder/l18-robotics-vla-world-action-models.json</code> (<code>sha256: e492d8921497…</code>, complete_source_read) · <a href="../workbench.html">Review in Workbench →</a></div>
+  <main class="wrap"><div class="banner"><strong>Review Gate:</strong> <code>draft_awaiting_meaning_review</code> · <code>claims_allowed: false</code> · Pinned source: <code>upenn-cis6280-world-models-concepts-research/analysis/why-ladder/l18-robotics-vla-world-action-models.json</code> (<code>sha256: e492d8921497…</code>, complete_source_read) · <a href="../workbench.html">Review in Workbench →</a></div>
 
 <section class="panel">
   <p class="eyebrow">Bespoke 2.5D Coffee &amp; Cream Architectural Plates</p>
@@ -177,8 +177,8 @@
 </section>
 
 <section class="panel">
-  <p class="eyebrow">5-Rung Why-Ladder</p>
-  <h2>Down to the Fundamental Limit (Waiting / Movement)</h2>
+  <p class="eyebrow">Root-Cause Analysis</p>
+  <h2>Five Steps Down to the Root Limit (Waiting on Wires)</h2>
   <ol>
     <li><strong>What changed:</strong> Instead of training a robot policy only on scarce teleoperated action labels (VLA) or waiting for a slow video simulator to imagine every future frame before moving, World-Action Models jointly train future 3D/video prediction and action generation—then skip or overlap visual generation during live execution.</li>
     <li><strong>Why it helps:</strong> Joint future-prediction training forces the shared backbone to learn object motion and contact geometry from broad video data, while direct or overlapped action decoding removes the hundreds of milliseconds of waiting time that would otherwise stall closed-loop physical control.</li>
@@ -189,32 +189,32 @@
 </section>
 
 <section class="panel">
-  <p class="eyebrow">MML 3-Layer Plain-Language Brief</p>
-  <h2>Layer 1 — Everyday Words First</h2>
+  <p class="eyebrow">Plain-Language Explanation</p>
+  <h2>The Core Answer in Everyday Words</h2>
   <div class="chips"><span class="chip">watch</span><span class="chip">move</span><span class="chip">delay</span><span class="chip">practice</span><span class="chip">react</span><span class="chip">scene</span></div>
   <p><strong>Plain answer:</strong> Robot action logs are scarce, while videos of how objects move are abundant. A robot can practice predicting how a scene changes next while learning how to move at the same time. That shared practice builds a strong feel for weight, shape, and push. But if the robot stops to simulate a full future video before every tiny hand move, the delay makes it react too late. Keeping the shared practice during training while letting the hand react directly during live work avoids that delay.</p>
   <p><strong>What flips the answer:</strong> Direct fast reaction stops being enough when a task needs multi-step lookahead around obstacles, where slow planning or a lightweight 3D map must step back in.</p>
-  <h3>Layer 2 — Familiar Analogy &amp; Transfer</h3>
+  <h3>Where This Applies — and Where It Stops</h3>
   <p><strong>Familiar situation:</strong> A carpenter who builds spatial intuition over years of measuring and cutting wood, then adjusts a saw cut in milliseconds by feel without stopping to draft a new scale drawing mid-stroke.</p>
-  <p><strong>What the analogy does not preserve:</strong> A human carpenter smoothly switches between fast reflex and deliberate mental simulation, whereas current WAM architectures must explicitly choose or overlap separate action and future-prediction compute paths at inference time.</p>
+  <p><strong>What the comparison does not preserve:</strong> A human carpenter smoothly switches between fast reflex and deliberate mental simulation, whereas current WAM architectures must explicitly choose or overlap separate action and future-prediction compute paths at inference time.</p>
   <p><strong>Transfer puzzle:</strong> A robotics team upgrades their grasping controller from a fast reactive policy to a joint video-and-action model. In offline benchmarks, accuracy rises sharply, yet on the real conveyor belt the gripper repeatedly misses moving packages because control latency jumped from 190 ms to 810 ms. Explain how to keep the physical understanding gained from future-prediction training without paying the live latency penalty.</p>
   <ul>
     <li><strong>Strong:</strong> Explains the training-vs-deployment latency split: keep joint future-frame/3D-flow prediction as a training objective so the shared backbone learns physical dynamics, but decode actions directly at inference (Fast-WAM) or overlap visual imagination asynchronously with execution (LingBot-VA) to restore sub-200 ms closed-loop control.</li>
     <li><strong>Partial:</strong> Recognizes that 810 ms is too slow for a moving conveyor belt and suggests using a smaller model, but misses decoupling training-time world prediction from test-time action execution.</li>
     <li><strong>Misconception:</strong> Assumes the team must either abandon world-model training entirely or buy faster GPUs while keeping synchronous imagine-then-act inside every control tick.</li>
   </ul>
-  <h3>Layer 3 — Precise Terms, Course Anchors &amp; Scope Limits</h3>
+  <h3>Technical Terms, Course Foundations &amp; Scope Limits</h3>
   <div class="table-wrap"><table><thead><tr><th>Term</th><th>Plain Anchor</th><th>Technical Role</th></tr></thead><tbody><tr><td><code>World-Action Model (WAM)</code></td><td>A model that practices predicting future scenes and robot moves together</td><td>Jointly models p(future_visual_or_3d, actions | history, instruction) as in DreamZero, UWM, and Fast-WAM so video data shapes motor representations.</td></tr><tr><td><code>Training-vs-Deployment Latency Split</code></td><td>Learning physics from imagined movies during practice, then reacting directly on the job</td><td>Demonstrated by Fast-WAM (190 ms direct action vs. 810 ms imagine-then-act) and asynchronous overlapped execution (LingBot-VA).</td></tr><tr><td><code>4D Persistent Point-Flow World Model (PointWorld)</code></td><td>Tracking real 3D points instead of re-guessing flat 2D pictures</td><td>Predicts future 3D point trajectories conditioned on robot forward kinematics, preserving multi-view geometry without full pixel video rendering.</td></tr></tbody></table></div>
-  <h4>Course Anchors</h4>
-  <ul><li><a href="https://github.com/mehtama1234/upenn-cis6280-world-models-concepts-research/blob/HEAD/analysis/why-ladder/l18-robotics-vla-world-action-models.json" target="_blank" rel="noopener">UPenn CIS 6280 — World Models · <code>analysis/why-ladder/l18-robotics-vla-world-action-models.json</code></a> — Compares VLAs (OpenVLA, pi_0) vs. WAMs (DreamZero, UWM, Fast-WAM, LingBot-VA) and documents the 190 ms vs. 810 ms latency split.</li><li><a href="https://github.com/mehtama1234/upenn-cis6280-world-models-concepts-research/blob/HEAD/analysis/why-ladder/l16-learning-3d-4d-pointworld.json" target="_blank" rel="noopener">UPenn CIS 6280 — World Models · <code>analysis/why-ladder/l16-learning-3d-4d-pointworld.json</code></a> — Covers 3D/4D spatial learning from DUSt3R/VGGT/3DGS to action-conditioned 3D point-flow prediction in PointWorld.</li></ul>
+  <h4>Course Foundations</h4>
+  <ul><li><a href="https://github.com/mehtama1234/upenn-cis6280-world-models-concepts-research/blob/HEAD/analysis/why-ladder/l18-robotics-vla-world-action-models.json" target="_blank" rel="noopener"><code>upenn-cis6280-world-models-concepts-research/analysis/why-ladder/l18-robotics-vla-world-action-models.json</code></a> — Compares VLAs (OpenVLA, pi_0) vs. WAMs (DreamZero, UWM, Fast-WAM, LingBot-VA) and documents the 190 ms vs. 810 ms latency split.</li><li><a href="https://github.com/mehtama1234/upenn-cis6280-world-models-concepts-research/blob/HEAD/analysis/why-ladder/l16-learning-3d-4d-pointworld.json" target="_blank" rel="noopener"><code>upenn-cis6280-world-models-concepts-research/analysis/why-ladder/l16-learning-3d-4d-pointworld.json</code></a> — Covers 3D/4D spatial learning from DUSt3R/VGGT/3DGS to action-conditioned 3D point-flow prediction in PointWorld.</li></ul>
   <p><strong>Scope limits:</strong> Anchor CIS 6280 Lectures 16 and 18 ground the 3D point-flow and Fast-WAM latency comparisons in cited benchmarks (RoboTwin 2.0, PointWorld), while noting that long-horizon multi-step contact planning still remains an open problem.</p>
 </section>
 
 <section class="panel">
   <p class="eyebrow">Signal Timeline</p>
   <h3>Pinned Evidence Signals</h3>
-  <ul><li><code>2026-11-29</code> · <strong>baseline</strong> (course_anchor) — Baseline mechanism pinned from UPenn CIS 6280 — World Models (waiting_or_movement).</li><li><code>2026-12-02</code> · <strong>strengthens</strong> (industry) — Mandred009/Cosmo_Small_WAM (MIT, 52M DiT WAM + 41M VAE + frozen DINOv2-small) achieves 81.4% on 36 LIBERO tasks and ~50% real SO-101 cube stacking at ~100 ms per 8-action chunk (10 DDIM steps, 15 Hz on RTX 3090), while 43 logged ablations confirm that offline action MSE and sharper imagined frames fail to predict real-robot grasping.</li></ul>
-  <p><a href="../watchlist.html">Open full Watchlist &amp; Source Checks →</a></p>
+  <ul><li><code>2026-11-29</code> · <strong>baseline</strong> (course_anchor) — Baseline mechanism pinned from upenn-cis6280-world-models-concepts-research (waiting_or_movement).</li><li><code>2026-12-02</code> · <strong>strengthens</strong> (industry) — Mandred009/Cosmo_Small_WAM (MIT, 52M DiT WAM + 41M VAE + frozen DINOv2-small) achieves 81.4% on 36 LIBERO tasks and ~50% real SO-101 cube stacking at ~100 ms per 8-action chunk (10 DDIM steps, 15 Hz on RTX 3090), while 43 logged ablations confirm that offline action MSE and sharper imagined frames fail to predict real-robot grasping.</li></ul>
+  <p><a href="../watchlist.html">Open full Watchlist &amp; Signal Ledger →</a></p>
 </section></main>
   <footer>Frontier Signal Atlas · Research drafts awaiting human review.</footer>
   <script src="../labs.js"></script>

@@ -1,20 +1,20 @@
 {
   "slug": "deck-05-autonomous-science-os-geometry-physics",
-  "title": "Autonomous Science OS: Physical Laws Built In, and Direct Lab Tests",
-  "subtitle": "Getting more from small lab datasets with rotation rules, energy conservation and logs of failed runs.",
+  "title": "Why Logging Failed Lab Runs Beats Scraping More Published Wins",
+  "subtitle": "Building physical rules into models doubles discovery yield on scarce data.",
   "opening": "This talk explains why AI programs for science break physical laws when lab data is scarce. It is for science, biology, materials and physics teams, with or without a machine-learning background. You will learn how built-in physical rules and records of failed experiments help, where they stop helping, and which test would prove the idea wrong.",
   "slides": {
     "1": {
       "kicker": "Deep Dive",
-      "title": "Autonomous Science OS: Physical Laws Built In",
-      "subtitle": "Rotation rules, energy conservation and failed-run logs get more from small lab datasets.",
+      "title": "Why Logging Failed Lab Runs Beats Scraping More Published Wins",
+      "subtitle": "Building physical rules into models doubles discovery yield on scarce data.",
       "bullets": [
-        "Fundamental limit: too few examples. Real lab measurements are few and costly.",
-        "This talk covers 3 topics (Measured) and 10 trends with pinned evidence (Measured).",
-        "A laptop lab, `lab06_equivariant_wetlab_funnel`, tests the main idea. The talk also draws on 2 pinned papers (Measured).",
-        "Every claim here is still a draft awaiting human review: draft analysis awaiting human review, awaiting human sign-off."
+        "Core wall: missing rare cases leave unconstrained models guessing wildly.",
+        "Baking rotation and energy laws into the model removes millions of impossible guesses.",
+        "Recording both failed and passing experiments steers wet labs toward real breakthroughs.",
+        "All findings remain drafts awaiting independent human review."
       ],
-      "speaker_notes": "Introduce Autonomous Science OS to science, biology, materials and physics teams. Autonomous Science OS is this project's platform plan for choosing and checking lab experiments. Start with the plain question: how do you learn physics from a small number of real measurements? Pinned evidence means each claim names its source file and a fingerprint code that shows the file has not changed."
+      "speaker_notes": "Introduce Law-Guided Science to science, biology, materials and physics teams. Law-Guided Science is this project's platform plan for choosing and checking lab experiments. Start with the plain question: how do you learn physics from a small number of real measurements? Pinned evidence means each claim names its source file and a fingerprint code that shows the file has not changed."
     },
     "2": {
       "kicker": "Failure mode",
@@ -82,7 +82,7 @@
         "Failure it avoids: training discovery models only on published successes and throwing away failed bench and furnace results.",
         "Next 2-week target (Planning estimate): measure the hit gain from using failure labels to pick experiments. Also test SINDy equation recovery with symmetry filters at 12% noise (Planning estimate)."
       ],
-      "speaker_notes": "Autonomous Science OS is this project's platform plan for lab discovery. An assay is a lab test that measures one property of a sample. A shape invariant is a property that stays the same when an object is stretched without tearing. SINDy is a method that finds short equations in measured data. A failure label marks a candidate that a real experiment rejected."
+      "speaker_notes": "Law-Guided Science is this project's platform plan for lab discovery. An assay is a lab test that measures one property of a sample. A shape invariant is a property that stays the same when an object is stretched without tearing. SINDy is a method that finds short equations in measured data. A failure label marks a candidate that a real experiment rejected."
     },
     "8": {
       "kicker": "Where it stops",

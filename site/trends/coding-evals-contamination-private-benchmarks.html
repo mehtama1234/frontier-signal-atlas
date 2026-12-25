@@ -11,12 +11,12 @@
 <body>
   <header class="topbar">
     <a class="brand" href="../index.html">Frontier Signal Atlas</a>
-    <nav class="nav"><a href="../index.html" class="active">Topics</a><a href="../world-models.html" class="">Robots & World</a><a href="../matrix.html" class="">Theory vs. Reality</a><a href="../labs.html" class="">Local Checks</a><a href="../workbench.html" class="">Review</a><a href="../watchlist.html" class="">Watchlist</a><a href="../opportunities.html" class="">Open Questions</a><a href="../papers.html" class="">Papers</a><a href="../whitepapers.html" class="">Whitepapers</a><a href="../decks.html" class="">Decks</a><a href="../prototypes.html" class="">Prototypes</a><a href="../vision.html" class="">Vision</a><a href="../digest.html" class="">Digest</a><a href="../course-bridge.html" class="">Course Portal</a><a href="../graph.html" class="">Concept Graph</a><a href="../search.html" class="">Master Search</a><a href="../fleet.html" class="">Course Hub</a><a href="../opportunities-radar.html" class="">2027-2031 Radar</a><a href="../studio.html" class="">Studio</a><a href="../os/index.html" class="">Interactive Studio</a></nav>
+    <nav class="nav"><a href="../index.html" class="active">Overview</a><a href="../world-models.html" class="">World Models</a><a href="../matrix.html" class="">Gap Matrix</a><a href="../labs.html" class="">Laptop Demos</a><a href="../workbench.html" class="">Human Review</a><a href="../watchlist.html" class="">Watchlist</a><a href="../opportunities.html" class="">Architecture Bets</a><a href="../papers.html" class="">Papers</a><a href="../whitepapers.html" class="">Whitepapers</a><a href="../decks.html" class="">Slide Decks</a><a href="../prototypes.html" class="">Prototypes</a><a href="../vision.html" class="">Vision</a><a href="../digest.html" class="">Digest</a><a href="../course-bridge.html" class="">Course Bridge</a><a href="../graph.html" class="">Concept Map</a><a href="../search.html" class="">Search</a><a href="../fleet.html" class="">Course Library</a><a href="../opportunities-radar.html" class="">2027-2031 Outlook</a><a href="../studio.html" class="">Explorer</a><a href="../os/index.html" class="">Courses</a></nav>
   </header>
-  <section class="hero"><div class="hero-inner"><p class="eyebrow">AI-Native Coding, Specs, Harnesses &amp; Verification · Incentive / Proxy Gap · bottlenecked</p>
+  <section class="hero"><div class="hero-inner"><p class="eyebrow">AI-Native Coding, Specs, Harnesses &amp; Verification · Wrong Scorecard · bottlenecked</p>
 <h1>Coding Evals, Benchmark Contamination &amp; Private Repo Regression Suites</h1>
 <p class="lede">Why can a coding agent top a famous public leaderboard yet fail half its real pull requests at work?</p></div></section>
-  <main class="wrap"><div class="banner"><strong>Review Gate:</strong> <code>draft_awaiting_meaning_review</code> · <code>claims_allowed: false</code> · Pinned source: Stanford Cs146S Modern Software Dev · <code>analysis/why-ladder/coding-evals-contamination-private-benchmarks.json</code> (<code>sha256: e6ba8d4cca15…</code>, complete_source_read) · <a href="../workbench.html">Review in Workbench →</a></div>
+  <main class="wrap"><div class="banner"><strong>Review Gate:</strong> <code>draft_awaiting_meaning_review</code> · <code>claims_allowed: false</code> · Pinned source: <code>stanford-cs146s-modern-software-dev-concepts-research/analysis/why-ladder/coding-evals-contamination-private-benchmarks.json</code> (<code>sha256: e6ba8d4cca15…</code>, complete_source_read) · <a href="../workbench.html">Review in Workbench →</a></div>
 
 <section class="panel">
   <p class="eyebrow">Bespoke 2.5D Coffee &amp; Cream Architectural Plates</p>
@@ -154,8 +154,8 @@
 </section>
 
 <section class="panel">
-  <p class="eyebrow">5-Rung Why-Ladder</p>
-  <h2>Down to the Fundamental Limit (Incentive / Proxy Gap)</h2>
+  <p class="eyebrow">Root-Cause Analysis</p>
+  <h2>Five Steps Down to the Root Limit (Wrong Scorecard)</h2>
   <ol>
     <li><strong>What changed:</strong> Coding evaluation shifted from static public issue benchmarks (SWE-bench Verified) to live refreshed tasks (SWE-bench-Live), history-sanitized offline containers (SWE-bench Pro V2), and private internal PR regression harnesses.</li>
     <li><strong>Why it helps:</strong> Removing leaked git commits, auditing test verifiers, and measuring on unindexed private repositories prevents memorized fixes and loose grading scripts from masking poor real-world mergeability.</li>
@@ -166,24 +166,24 @@
 </section>
 
 <section class="panel">
-  <p class="eyebrow">MML 3-Layer Plain-Language Brief</p>
-  <h2>Layer 1 — Everyday Words First</h2>
+  <p class="eyebrow">Plain-Language Explanation</p>
+  <h2>The Core Answer in Everyday Words</h2>
   <div class="chips"><span class="chip">leaked</span><span class="chip">broken</span><span class="chip">ruler</span><span class="chip">fresh</span><span class="chip">merge</span></div>
   <p><strong>Plain answer:</strong> Public tests get leaked into training data and often carry a broken ruler. When an agent recalls old fixes or slips past loose checks, its score climbs even though real teams would never merge the patch. Only fresh private tests with audited checks measure real skill.</p>
   <p><strong>What flips the answer:</strong> If a public benchmark continuously pulls brand-new issues, strips future history, and audits its grading checks, it stays trustworthy for tracking broad progress.</p>
-  <h3>Layer 2 — Familiar Analogy &amp; Transfer</h3>
+  <h3>Where This Applies — and Where It Stops</h3>
   <p><strong>Familiar situation:</strong> A spelling bee that reuses the same printed word list for five straight years stops measuring spelling skill because contestants simply memorize the sheet.</p>
-  <p><strong>What the analogy does not preserve:</strong> A spelling list has unambiguous right answers, whereas coding benchmarks also suffer from flawed test harnesses (20–32% scoring defects in 2026 audits) and leaked future git commits inside evaluation containers.</p>
+  <p><strong>What the comparison does not preserve:</strong> A spelling list has unambiguous right answers, whereas coding benchmarks also suffer from flawed test harnesses (20–32% scoring defects in 2026 audits) and leaked future git commits inside evaluation containers.</p>
   <p><strong>Transfer puzzle:</strong> An engineering org adopts the #1 model on a two-year-old public coding leaderboard, then sees maintainers reject 55% of its internal PRs. How should they redesign agent evaluation?</p>
   <ul>
     <li><strong>Strong:</strong> Diagnoses contamination and verifier/mergeability gaps, and builds a private, offline, history-sanitized regression harness from real internal PRs with audited acceptance tests.</li>
     <li><strong>Partial:</strong> Suggests piloting on a few internal tickets, but omits git-history sanitization and grading-harness audits.</li>
     <li><strong>Misconception:</strong> Assumes picking the top score on any public coding benchmark guarantees top internal merge rates.</li>
   </ul>
-  <h3>Layer 3 — Precise Terms, Course Anchors &amp; Scope Limits</h3>
+  <h3>Technical Terms, Course Foundations &amp; Scope Limits</h3>
   <div class="table-wrap"><table><thead><tr><th>Term</th><th>Plain Anchor</th><th>Technical Role</th></tr></thead><tbody><tr><td><code>Benchmark Contamination &amp; Git-History Leakage</code></td><td>Leaked answers or future commits inside the test box</td><td>Explains why OpenAI retired SWE-bench Verified (59.4% flawed tests) and Scale AI shipped sanitized SWE-bench Pro V2.</td></tr><tr><td><code>Maintainer Mergeability Gap</code></td><td>Passing a loose test yet failing a real team merge</td><td>Quantified by METR showing roughly half of SWE-bench-passing PRs would not be merged into main.</td></tr></tbody></table></div>
-  <h4>Course Anchors</h4>
-  <ul><li><a href="https://github.com/mehtama1234/stanford-cs146s-modern-software-dev-concepts-research/blob/HEAD/analysis/why-ladder/coding-evals-contamination-private-benchmarks.json" target="_blank" rel="noopener">Stanford Cs146S Modern Software Dev · <code>analysis/why-ladder/coding-evals-contamination-private-benchmarks.json</code></a> — Pins 2026 SWE-bench Verified/Pro audits, METR mergeability gap, and Lab 6 contamination model.</li><li><a href="https://github.com/mehtama1234/stanford-cs329a-self-improving-ai-agents-concepts-research/blob/HEAD/analysis/deep/verifier_selection_gap.json" target="_blank" rel="noopener">Stanford Cs329A Self Improving AI Agents · <code>analysis/deep/verifier_selection_gap.json</code></a> — Connects flawed benchmark verifiers to general grader proxy divergence.</li></ul>
+  <h4>Course Foundations</h4>
+  <ul><li><a href="https://github.com/mehtama1234/stanford-cs146s-modern-software-dev-concepts-research/blob/HEAD/analysis/why-ladder/coding-evals-contamination-private-benchmarks.json" target="_blank" rel="noopener"><code>stanford-cs146s-modern-software-dev-concepts-research/analysis/why-ladder/coding-evals-contamination-private-benchmarks.json</code></a> — Pins 2026 SWE-bench Verified/Pro audits, METR mergeability gap, and Lab 6 contamination model.</li><li><a href="https://github.com/mehtama1234/stanford-cs329a-self-improving-ai-agents-concepts-research/blob/HEAD/analysis/deep/verifier_selection_gap.json" target="_blank" rel="noopener"><code>stanford-cs329a-self-improving-ai-agents-concepts-research/analysis/deep/verifier_selection_gap.json</code></a> — Connects flawed benchmark verifiers to general grader proxy divergence.</li></ul>
   <p><strong>Scope limits:</strong> Audited figures (59.4% flawed tests, &gt;20% Epoch defects, 32% DeepSWE verifier error, ~50% METR non-mergeable) come from published 2026 audits of SWE-bench Verified and SWE-bench Pro v1.</p>
 </section>
 
@@ -191,7 +191,7 @@
   <p class="eyebrow">Signal Timeline</p>
   <h3>Pinned Evidence Signals</h3>
   <ul><li><code>2026-11-30</code> · <strong>baseline</strong> (course_anchor) — OpenAI retired SWE-bench Verified (Feb 2026, 59.4% flawed tests); Epoch (&gt;20%) &amp; DeepSWE (32%) found SWE-bench Pro verifier errors; METR showed ~50% passing PRs unmergeable.</li></ul>
-  <p><a href="../watchlist.html">Open full Watchlist &amp; Source Checks →</a></p>
+  <p><a href="../watchlist.html">Open full Watchlist &amp; Signal Ledger →</a></p>
 </section></main>
   <footer>Frontier Signal Atlas · Research drafts awaiting human review.</footer>
   <script src="../labs.js"></script>

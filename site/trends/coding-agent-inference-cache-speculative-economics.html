@@ -11,12 +11,12 @@
 <body>
   <header class="topbar">
     <a class="brand" href="../index.html">Frontier Signal Atlas</a>
-    <nav class="nav"><a href="../index.html" class="active">Topics</a><a href="../world-models.html" class="">Robots & World</a><a href="../matrix.html" class="">Theory vs. Reality</a><a href="../labs.html" class="">Local Checks</a><a href="../workbench.html" class="">Review</a><a href="../watchlist.html" class="">Watchlist</a><a href="../opportunities.html" class="">Open Questions</a><a href="../papers.html" class="">Papers</a><a href="../whitepapers.html" class="">Whitepapers</a><a href="../decks.html" class="">Decks</a><a href="../prototypes.html" class="">Prototypes</a><a href="../vision.html" class="">Vision</a><a href="../digest.html" class="">Digest</a><a href="../course-bridge.html" class="">Course Portal</a><a href="../graph.html" class="">Concept Graph</a><a href="../search.html" class="">Master Search</a><a href="../fleet.html" class="">Course Hub</a><a href="../opportunities-radar.html" class="">2027-2031 Radar</a><a href="../studio.html" class="">Studio</a><a href="../os/index.html" class="">Interactive Studio</a></nav>
+    <nav class="nav"><a href="../index.html" class="active">Overview</a><a href="../world-models.html" class="">World Models</a><a href="../matrix.html" class="">Gap Matrix</a><a href="../labs.html" class="">Laptop Demos</a><a href="../workbench.html" class="">Human Review</a><a href="../watchlist.html" class="">Watchlist</a><a href="../opportunities.html" class="">Architecture Bets</a><a href="../papers.html" class="">Papers</a><a href="../whitepapers.html" class="">Whitepapers</a><a href="../decks.html" class="">Slide Decks</a><a href="../prototypes.html" class="">Prototypes</a><a href="../vision.html" class="">Vision</a><a href="../digest.html" class="">Digest</a><a href="../course-bridge.html" class="">Course Bridge</a><a href="../graph.html" class="">Concept Map</a><a href="../search.html" class="">Search</a><a href="../fleet.html" class="">Course Library</a><a href="../opportunities-radar.html" class="">2027-2031 Outlook</a><a href="../studio.html" class="">Explorer</a><a href="../os/index.html" class="">Courses</a></nav>
   </header>
-  <section class="hero"><div class="hero-inner"><p class="eyebrow">Autonomous Software Factories, Operations &amp; Economics · Waiting / Movement · deploying</p>
+  <section class="hero"><div class="hero-inner"><p class="eyebrow">Autonomous Software Factories, Operations &amp; Economics · Waiting on Wires · deploying</p>
 <h1>Coding-Agent Economics: Prompt Caching, Prefix Stability &amp; Tiered Routing</h1>
 <p class="lede">Why can two coding agents running the same 80-step task differ by nearly ten times in cost and wait time?</p></div></section>
-  <main class="wrap"><div class="banner"><strong>Review Gate:</strong> <code>draft_awaiting_meaning_review</code> · <code>claims_allowed: false</code> · Pinned source: Stanford Cs146S Modern Software Dev · <code>analysis/why-ladder/coding-agent-inference-cache-speculative-economics.json</code> (<code>sha256: 67f79f998167…</code>, complete_source_read) · <a href="../workbench.html">Review in Workbench →</a></div>
+  <main class="wrap"><div class="banner"><strong>Review Gate:</strong> <code>draft_awaiting_meaning_review</code> · <code>claims_allowed: false</code> · Pinned source: <code>stanford-cs146s-modern-software-dev-concepts-research/analysis/why-ladder/coding-agent-inference-cache-speculative-economics.json</code> (<code>sha256: 67f79f998167…</code>, complete_source_read) · <a href="../workbench.html">Review in Workbench →</a></div>
 
 <section class="panel">
   <p class="eyebrow">Bespoke 2.5D Coffee &amp; Cream Architectural Plates</p>
@@ -164,8 +164,8 @@
 </section>
 
 <section class="panel">
-  <p class="eyebrow">5-Rung Why-Ladder</p>
-  <h2>Down to the Fundamental Limit (Waiting / Movement)</h2>
+  <p class="eyebrow">Root-Cause Analysis</p>
+  <h2>Five Steps Down to the Root Limit (Waiting on Wires)</h2>
   <ol>
     <li><strong>What changed:</strong> Production coding harnesses enforce byte-identical prompt prefixes to maximize ~90%-discounted KV prompt-cache hits and route routine search/apply turns to cheap fast or diffusion models while reserving frontier models for planning.</li>
     <li><strong>Why it helps:</strong> Avoiding full-price quadratic re-prefill of unchanged repository context eliminates wasted memory-bandwidth work on every turn and cuts both API spend and wall-clock wait time.</li>
@@ -176,24 +176,24 @@
 </section>
 
 <section class="panel">
-  <p class="eyebrow">MML 3-Layer Plain-Language Brief</p>
-  <h2>Layer 1 — Everyday Words First</h2>
+  <p class="eyebrow">Plain-Language Explanation</p>
+  <h2>The Core Answer in Everyday Words</h2>
   <div class="chips"><span class="chip">replay</span><span class="chip">warm</span><span class="chip">break</span><span class="chip">cheap</span><span class="chip">steps</span></div>
   <p><strong>Plain answer:</strong> On every step, an agent must replay the whole conversation so far. Keeping the opening notes steady keeps memory warm so those replayed words cost a tenth as much. Changing an early note breaks the warm cache and forces full-price replay, while routing routine steps to a cheap fast model saves even more.</p>
   <p><strong>What flips the answer:</strong> On a short two-step question, cache setup adds a small upfront fee and tiered routing complexity is not worth the effort.</p>
-  <h3>Layer 2 — Familiar Analogy &amp; Transfer</h3>
+  <h3>Where This Applies — and Where It Stops</h3>
   <p><strong>Familiar situation:</strong> A librarian keeps your stack of reference books open on the study table all afternoon instead of reshelving and fetching every volume from the basement before each paragraph you write.</p>
-  <p><strong>What the analogy does not preserve:</strong> A human reader can ignore a tiny timestamp added to page one without losing their place, whereas modern sequence network KV prompt caching is strictly prefix-based—mutating one early word piece invalidates the entire cached suffix.</p>
+  <p><strong>What the comparison does not preserve:</strong> A human reader can ignore a tiny timestamp added to page one without losing their place, whereas modern sequence network KV prompt caching is strictly prefix-based—mutating one early word piece invalidates the entire cached suffix.</p>
   <p><strong>Transfer puzzle:</strong> A custom coding agent injects `current_time` on line 1 of its system prompt every turn and uses a frontier model for every file read. Monthly bills jump 8x. What two fixes slash cost without hurting quality?</p>
   <ul>
     <li><strong>Strong:</strong> Moves dynamic metadata out of the opening prefix to restore ~90% prompt-cache hits, and routes routine search/apply turns to a cheaper fast/diffusion model while keeping frontier models for planning.</li>
     <li><strong>Partial:</strong> Routes routine turns to a cheaper model, but misses how line-1 timestamp mutation destroys prompt-cache prefix hits.</li>
     <li><strong>Misconception:</strong> Assumes prompt caching works regardless of where dynamic per-turn fields are inserted.</li>
   </ul>
-  <h3>Layer 3 — Precise Terms, Course Anchors &amp; Scope Limits</h3>
+  <h3>Technical Terms, Course Foundations &amp; Scope Limits</h3>
   <div class="table-wrap"><table><thead><tr><th>Term</th><th>Plain Anchor</th><th>Technical Role</th></tr></thead><tbody><tr><td><code>KV Prompt-Cache Prefix Stability</code></td><td>Keeping opening notes steady so memory stays warm</td><td>Preserves ~90% input word-piece discounts across 50–200 turn coding sessions.</td></tr><tr><td><code>Tiered &amp; Diffusion Code Routing</code></td><td>Sending routine steps to a cheap fast model</td><td>Pairs cheap parallel/diffusion coders (e.g., Mercury 3) or small models with frontier planners.</td></tr></tbody></table></div>
-  <h4>Course Anchors</h4>
-  <ul><li><a href="https://github.com/mehtama1234/stanford-cs146s-modern-software-dev-concepts-research/blob/HEAD/analysis/why-ladder/coding-agent-inference-cache-speculative-economics.json" target="_blank" rel="noopener">Stanford Cs146S Modern Software Dev · <code>analysis/why-ladder/coding-agent-inference-cache-speculative-economics.json</code></a> — Pins 2026 provider cache pricing, Mercury 3 / Haiku tiers, and Lab 5 ($22.88 -&gt; $2.36) calculation.</li><li><a href="https://github.com/mehtama1234/stanford-course-concepts-research/blob/HEAD/analysis/lectures/cme295-01.md" target="_blank" rel="noopener">Stanford Course · <code>analysis/lectures/cme295-01.md</code></a> — Grounds Saved Short-Term Memory reuse in modern sequence network memory-movement physics.</li></ul>
+  <h4>Course Foundations</h4>
+  <ul><li><a href="https://github.com/mehtama1234/stanford-cs146s-modern-software-dev-concepts-research/blob/HEAD/analysis/why-ladder/coding-agent-inference-cache-speculative-economics.json" target="_blank" rel="noopener"><code>stanford-cs146s-modern-software-dev-concepts-research/analysis/why-ladder/coding-agent-inference-cache-speculative-economics.json</code></a> — Pins 2026 provider cache pricing, Mercury 3 / Haiku tiers, and Lab 5 ($22.88 -&gt; $2.36) calculation.</li><li><a href="https://github.com/mehtama1234/stanford-course-concepts-research/blob/HEAD/analysis/lectures/cme295-01.md" target="_blank" rel="noopener"><code>stanford-course-concepts-research/analysis/lectures/cme295-01.md</code></a> — Grounds Saved Short-Term Memory reuse in modern sequence network memory-movement physics.</li></ul>
   <p><strong>Scope limits:</strong> Pricing reflects public Nov 2026 provider rates and deterministic Lab 5 / Lab 8; real savings depend on cache TTL windows and turn pacing.</p>
 </section>
 
@@ -201,7 +201,7 @@
   <p class="eyebrow">Signal Timeline</p>
   <h3>Pinned Evidence Signals</h3>
   <ul><li><code>2026-11-30</code> · <strong>baseline</strong> (course_anchor) — 2026 provider cache pricing (~90% read discount) + diffusion/fast models (Mercury 3 $0.10/$0.01/$0.35); Lab 5 shows 89.7% 80-turn cost reduction ($22.88 -&gt; $2.36).</li></ul>
-  <p><a href="../watchlist.html">Open full Watchlist &amp; Source Checks →</a></p>
+  <p><a href="../watchlist.html">Open full Watchlist &amp; Signal Ledger →</a></p>
 </section></main>
   <footer>Frontier Signal Atlas · Research drafts awaiting human review.</footer>
   <script src="../labs.js"></script>

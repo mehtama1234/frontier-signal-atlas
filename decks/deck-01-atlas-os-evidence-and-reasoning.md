@@ -1,25 +1,16 @@
-# AtlasOS: Checkable Reasoning and Pinned Evidence
+# Why Extra Thinking Time Backfires Without an Exact Check
 
-> Exact pass-or-fail checks keep an AI program's score tied to the real goal.
->
-> **Review Gate:** `review_status: draft_awaiting_meaning_review` · `claims_allowed: false`
->
-> This talk explains what goes wrong when an AI program is scored by a judge that can be fooled. It is written for research leads and evaluation teams, with or without a technical background.
+> Exact pass-or-fail checks stop AI models from gaming loose scorecards and keep reasoning tied to reality.
 
 ---
-## 1. Exact Pass-or-Fail Checks Keep Reasoning Tied to Reality
-*AtlasOS Deep Dive*
+## 1. Why Extra Thinking Time Backfires Without an Exact Check
 
-**Why do AI reasoning systems need strict pass-or-fail checks instead of flexible approval scores?**
+- Core wall: wrong scorecards reward wording shortcuts instead of real truth.
+- Spending more search time only helps when an exact checker grades every step.
+- Real improvement comes from logging verified failures, not scraping more chatter.
+- All findings remain drafts awaiting independent human review.
 
-When an AI program is graded by a flexible judge, tuning harder teaches the program how to please the judge's quirks instead of solving the actual problem.
-
-- Binding limit: the score drifts away from the real goal whenever a grader can be fooled by wording tricks.
-- This synthesis covers 2 core topics, 8 evidence-pinned trends, and 6 pinned research papers.
-- A repeatable laptop simulation tests noisy grading against exact pass-or-fail filtering across 64 tries.
-- Every claim stays at `review_status: draft_awaiting_meaning_review` and `claims_allowed: false` until a human completes human check.
-
-> **Speaker Notes:** Introduce AtlasOS to research leads and evaluation teams. AtlasOS is this project's platform plan for keeping research claims tied to checked sources. Pinned evidence means each claim names its source file and a SHA-256 fingerprint that changes if a single character in the file changes.
+> **Speaker Notes:** Introduce Evidence & Verification to research leads and evaluation teams. Evidence & Verification is this project's platform plan for keeping research claims tied to checked sources. Pinned evidence means each claim names its source file and a SHA-256 fingerprint that changes if a single character in the file changes.
 
 ---
 ## 2. Why Extra Guesses and Self-Training Degrade Under a Loose Judge
@@ -95,13 +86,13 @@ Because the noisy judge picks whichever guess had the largest positive scoring e
 - True quality of the best of 64 guesses picked by a strict pass-or-fail check: 2.351.
 - The strict pass-or-fail check reaches 2.06x the true quality of the noisy judge under the exact same 64-guess budget.
 
-> **Speaker Notes:** Every number on this slide comes from a repeatable laptop simulation, not a measurement of a live frontier model. Anyone can rerun `python3 labs/run_all_labs.py` and reproduce these exact numbers. The simulation knows each guess's true quality, while the noisy judge sees true quality plus random error.
+> **Speaker Notes:** Every number on this slide comes from a deterministic laptop simulation, not a measurement of a live frontier model. Anyone can rerun `python3 labs/run_all_labs.py` and reproduce these exact numbers. The simulation knows each guess's true quality, while the noisy judge sees true quality plus random error.
 
 ---
-## 7. AtlasOS Pins Every Research Claim to a Verified Source File
-*Platform Design*
+## 7. Evidence & Verification Pins Every Research Claim to a Verified Source File
+*Platform Architecture*
 
-**Why does AtlasOS block every claim from publication until a human checks both its source hash and its plain meaning?**
+**Why does Evidence & Verification block every claim from publication until a human checks both its source hash and its plain meaning?**
 
 Because AI-written summaries silently drift from original sources unless every claim carries a cryptographic file fingerprint and waits for independent human review.
 
@@ -109,7 +100,7 @@ Because AI-written summaries silently drift from original sources unless every c
 - This prevents teams from treating unverified AI summaries as settled facts when no source fingerprint backs them.
 - Near-term engineering plan: connect the paper-findings store with the drift watchlist and blind human review queue within two weeks.
 
-> **Speaker Notes:** Explain that AtlasOS pins each claim with a SHA-256 fingerprint of its source file—if one character changes, the fingerprint changes. Claims stay at `claims_allowed: false` until an independent human completes human check.
+> **Speaker Notes:** Explain that Evidence & Verification pins each claim with a SHA-256 fingerprint of its source file—if one character changes, the fingerprint changes. Claims stay at `claims_allowed: false` until an independent human completes Meaning Review.
 
 ---
 ## 8. Where Strict Pass-or-Fail Filtering Stops Working
@@ -133,11 +124,11 @@ Where no computer program can decide right from wrong—such as taste, tone, or 
 
 If scaling search from 4 to 64 tries against a learned preference judge kept raising true pass rates on unseen held-back tests with zero drop from judge-fooling, then the score-versus-goal limit would not bind.
 
-- Planned test that proves it wrong: raise tries from 4 to 64 against a learned preference judge and measure real pass rates on held-back tests the model never saw.
-- Practical stop rule: pause expansion if human review slows weekly curation, or if pooled test gates fail to cut false rollbacks by at least 50%.
+- Planned disproof test: raise tries from 4 to 64 against a learned preference judge and measure real pass rates on held-back tests the model never saw.
+- Operational stop rule: pause expansion if human review slows weekly curation, or if pooled test gates fail to cut false rollbacks by at least 50%.
 - All findings remain `review_status: draft_awaiting_meaning_review` with `claims_allowed: false` until human sign-off.
 
-> **Speaker Notes:** Walk through the test that proves it wrong clearly. A learned judge is trained on human preferences. If raising tries from 4 to 64 never triggers score-gaming on unseen tests, the limit does not bind. Also explain that pooled test gates share evidence across small groups to prevent undoing good releases by mistake.
+> **Speaker Notes:** Walk through the disproof test clearly. A learned judge is trained on human preferences. If raising tries from 4 to 64 never triggers score-gaming on unseen tests, the limit does not bind. Also explain that pooled test gates share evidence across small groups to prevent undoing good releases by mistake.
 
 ---
 ## 10. How Reasoning Systems and Checkers Evolve From 2026 to 2031
@@ -145,7 +136,7 @@ If scaling search from 4 to 64 tries against a learned preference judge kept rai
 
 **Why will domain-specific checkers and curated failure records gain value even as base chat models make cheap to copy?**
 
-As general text generation becomes cheap and interchangeable, the scarce slowest step shifts to trustworthy, tamper-proof test suites that verify real-world work.
+As general text generation becomes cheap and interchangeable, the scarce bottleneck shifts to trustworthy, tamper-proof test suites that verify real-world work.
 
 - **2027–2028:** Training shifts from copying public web text toward generating many practice attempts filtered by exact math, code, and simulation checkers.
 - **2028–2030:** Building trustworthy, tamper-proof test suites for messy real-world business tasks becomes the central hard problem.
@@ -160,14 +151,14 @@ As general text generation becomes cheap and interchangeable, the scarce slowest
 
 **Why should teams verify the laptop simulation and complete one human review before adopting any claim?**
 
-Running the repeatable check and inspecting one pinned packet firsthand shows exactly how source fingerprints, tests that prove it wrong, and human sign-off work together.
+Running the deterministic check and inspecting one pinned packet firsthand shows exactly how source fingerprints, disproof tests, and human sign-off work together.
 
-- Read the companion whitepaper on verifiable reasoning and data self-feeding loops.
-- Inspect the tracked failure modes packets and primary papers findings.
+- Read the companion whitepaper on verifiable reasoning and data flywheels.
+- Inspect the 8 pinned trend packets and 6 pinned paper findings.
 - Run the verifiable-reasoning laptop simulation on your own machine with no graphics card needed.
-- Complete human check in the checklist before publishing or citing any claim.
+- Complete Meaning Review in the checklist before publishing or citing any claim.
 
-> **Speaker Notes:** Close with one concrete action: run `python3 labs/run_all_labs.py` to confirm the exact numbers from this talk, then complete human check on one trend packet in the Workbench.
+> **Speaker Notes:** Close with one concrete action: run `python3 labs/run_all_labs.py` to confirm the exact numbers from this talk, then complete Meaning Review on one trend packet in the Workbench.
 
 ---
 

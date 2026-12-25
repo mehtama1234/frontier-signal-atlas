@@ -4,8 +4,8 @@
   "slug": "deck-02-fabric-os-memory-and-hardware",
   "north_star_id": "fabric-os",
   "pillar_slug": "memory-bandwidth-serving-and-hardware-codesign",
-  "title": "FabricOS: Cutting the Wait on Memory in Live AI",
-  "subtitle": "Moving stored numbers takes more time than doing the math; smaller numbers and serving users in groups cut that wait.",
+  "title": "Why Fast AI Chips Spend Most of Their Time Waiting on Wires",
+  "subtitle": "Moving stored numbers over memory wires takes far longer than multiplying them — cutting memory trips beats buying bigger chips.",
   "audience": "Systems, Hardware & Infrastructure Teams",
   "duration_min": 25,
   "slide_count": 11,
@@ -20,30 +20,30 @@
       "number": 1,
       "layout": "title",
       "kicker": "Deep Dive",
-      "title": "Smaller Numbers and Grouped Users Cut the Chip's Wait for Data",
-      "subtitle": "*FabricOS Deep Dive*",
+      "title": "Why Fast AI Chips Spend Most of Their Time Waiting on Wires",
+      "subtitle": "Cutting memory trips beats buying bigger chips for live user replies.",
       "bullets": [
-        "Binding limit: waiting for data to move across wires from memory to the math circuits.",
-        "This synthesis covers 2 core topics, 16 evidence-pinned trends, and 6 pinned research papers.",
-        "A repeatable laptop simulation tests 16-bit versus 4-bit numbers and single-user versus 32-user serving.",
-        "Every claim stays at `review_status: draft_awaiting_meaning_review` and `claims_allowed: false` until a human completes human check."
+        "Core wall: moving stored numbers from memory takes far longer than multiplying them.",
+        "Shrinking stored numbers and grouping users cuts wait time dramatically.",
+        "Splitting prompt reading from word-by-word writing removes hidden traffic jams.",
+        "All findings remain drafts awaiting independent human review."
       ],
       "visual": {
         "kind": "iso25d_pillar",
         "key": "memory-bandwidth-serving-and-hardware-codesign"
       },
       "timing_min": 2.0,
-      "speaker_notes": "Introduce FabricOS to systems, hardware, and core servers and tools teams. FabricOS is this project's platform plan for serving AI answers around memory limits. Pinned evidence means each claim names its source file and a SHA-256 fingerprint that changes if the file changes."
+      "speaker_notes": "Introduce Fast Memory & Chips to systems, hardware, and infrastructure teams. Fast Memory & Chips is this project's platform plan for serving AI answers around memory limits. Pinned evidence means each claim names its source file and a SHA-256 fingerprint that changes if the file changes."
     },
     {
       "number": 2,
       "layout": "problem",
       "kicker": "Failure mode",
       "title": "Why Faster Math Circuits Sit Idle During Single-User Replies",
-      "subtitle": "*The Memory-Wire speed Bottleneck*",
+      "subtitle": "*The Memory-Bandwidth Bottleneck*",
       "bullets": [
         "Most of the chip's math circuits wait idle while numbers travel from main memory.",
-        "Buying faster math circuits does not help a chip whose slowest step sits on the memory wires.",
+        "Buying faster math circuits does not help a chip whose bottleneck sits on the memory wires.",
         "Shrinking the size of each stored number or sharing one memory trip across a group of users directly cuts the wait."
       ],
       "visual": {
@@ -130,8 +130,8 @@
       "number": 7,
       "layout": "north_stars",
       "kicker": "Architecture",
-      "title": "FabricOS Schedules Serving Around Memory Speed and Safe Logs",
-      "subtitle": "*Platform Design*",
+      "title": "Fast Memory & Chips Schedules Serving Around Memory Speed and Safe Logs",
+      "subtitle": "*Platform Architecture*",
       "bullets": [
         "Live workspace views cover the fabric planner, laptop labs, and production operations.",
         "This avoids buying faster math chips while single-user writing still stalls on memory wires.",
@@ -170,7 +170,7 @@
       "subtitle": "*Disproof Test and Stop Rules*",
       "bullets": [
         "Disproof test: double math speed while keeping memory speed fixed; if single-user time per word falls by nearly half, memory movement is not the bottleneck.",
-        "Practical stop rule: drop traffic-based switching if moving saved notes adds over 15 milliseconds, or fails to beat the best fixed setup by 20% within time targets.",
+        "Operational stop rule: drop traffic-based switching if moving saved notes adds over 15 milliseconds, or fails to beat the best fixed setup by 20% within time targets.",
         "All findings remain `review_status: draft_awaiting_meaning_review` with `claims_allowed: false` until human sign-off."
       ],
       "visual": {
@@ -178,18 +178,18 @@
         "key": "memory-bandwidth-serving-and-hardware-codesign"
       },
       "timing_min": 2.5,
-      "speaker_notes": "Explain that the test that proves it wrong isolates math speed alone. If time per word falls by half when only math speeds up, this talk's main claim is wrong. Also note that useful output counts only requests finishing within their wait time targets."
+      "speaker_notes": "Explain that the disproof test isolates math speed alone. If time per word falls by half when only math speeds up, this talk's main claim is wrong. Also note that useful output counts only requests finishing within their latency targets."
     },
     {
       "number": 10,
       "layout": "north_stars",
       "kicker": "2026–2031",
-      "title": "How AI Serving Core servers and tools Evolves From 2026 to 2031",
+      "title": "How AI Serving Infrastructure Evolves From 2026 to 2031",
       "subtitle": "*Five-Year Forecast*",
       "bullets": [
         "**2027–2028:** Splitting question reading from word writing, sharing saved prompt notes, and defaulting to compact 4-bit numbers become standard practice.",
         "**2028–2030:** As single-chip math speeds up, wires between chips, rack cooling, and electrical grid power become the next capacity ceiling.",
-        "**Likely buyers:** Cloud providers, high-traffic AI app companies, device makers, and company platform teams cutting monthly GPU bills.",
+        "**Likely buyers:** Cloud providers, high-traffic AI app companies, device makers, and enterprise platform teams cutting monthly GPU bills.",
         "**Market structure:** Untuned GPU rental makes cheap to copy, while memory-aware routers, shared context engines, and chip compilers hold value."
       ],
       "visual": {
@@ -206,17 +206,17 @@
       "title": "Reproducing the Memory Simulation and Checking Your Workload",
       "subtitle": "*Practical Next Steps*",
       "bullets": [
-        "Read the companion whitepaper on memory wire speed, serving, and hardware co-design.",
+        "Read the companion whitepaper on memory bandwidth, serving, and hardware co-design.",
         "Inspect the 16 pinned trend packets and 6 pinned paper findings.",
         "Run the memory-traffic laptop simulation on your own machine with no graphics card needed.",
-        "Complete human check in the checklist before publishing or citing any claim."
+        "Complete Meaning Review in the checklist before publishing or citing any claim."
       ],
       "visual": {
         "kind": "iso25d_limit",
         "key": "waiting_or_movement"
       },
       "timing_min": 2.0,
-      "speaker_notes": "Close with one concrete action: run `python3 labs/run_all_labs.py` to reproduce the exact simulation numbers, then complete human check on one trend packet in the Workbench."
+      "speaker_notes": "Close with one concrete action: run `python3 labs/run_all_labs.py` to reproduce the exact simulation numbers, then complete Meaning Review on one trend packet in the Workbench."
     }
   ],
   "sources": [
@@ -231,5 +231,5 @@
       "inspection_scope": "complete_source_read"
     }
   ],
-  "opening": "**Review Gate:** `review_status: draft_awaiting_meaning_review` · `claims_allowed: false`"
+  "opening": "This talk explains why AI chips spend most of their time waiting for data when they write answers one word at a time. It is for systems, hardware and infrastructure teams, and for anyone who pays for AI serving. You will learn what the chip waits on, which changes cut the wait, and where those changes stop helping."
 }

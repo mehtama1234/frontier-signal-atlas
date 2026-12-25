@@ -53,9 +53,9 @@
     {
       "number": 3,
       "layout": "chart",
-      "kicker": "Map of all trends",
-      "title": "All Tracked Frontier Trends Map Onto Six Hard Limits",
-      "subtitle": "*Distribution Across the Field*",
+      "kicker": "Six hard walls",
+      "title": "Six Physical and Logical Walls Explain Why AI Stalls",
+      "subtitle": "*Every major failure traces back to one of six concrete limits*",
       "bullets": [
         "Missing facts and slow memory wires keep fast chips waiting and starve live user replies.",
         "Delayed feedback jams rigid robots and triggers sudden swings across coupled automated agents.",
@@ -247,10 +247,10 @@
       "title": "Five Platform Plans Turn the Six Limits Into Checkable Software",
       "subtitle": "*System Design*",
       "bullets": [
-        "AtlasOS links every paper and trend to its exact source file with a SHA-256 fingerprint and holds claims until human review.",
-        "FabricOS cuts memory waiting time using compact numbers, tight memory packing, and grouped serving.",
-        "AgentOS runs coding and operations agents behind hard permission limits and automatic checkers.",
-        "World-Action OS and Autonomous Science OS enforce 3D contact-force limits and physical symmetry laws across 7 passing Python reference prototypes."
+        "Evidence & Verification links every paper and trend to its exact source file with a SHA-256 fingerprint and holds claims until human review.",
+        "Fast Memory & Chips cuts memory waiting time using compact numbers, tight memory packing, and grouped serving.",
+        "Checked Code & Safe Tools runs coding and operations agents behind hard permission limits and automatic checkers.",
+        "Safe Robotics & 3D Physics and Law-Guided Science enforce 3D contact-force limits and physical symmetry laws across 7 passing Python reference prototypes."
       ],
       "visual": {
         "kind": "iso25d_pillar",

@@ -11,12 +11,12 @@
 <body>
   <header class="topbar">
     <a class="brand" href="../index.html">Frontier Signal Atlas</a>
-    <nav class="nav"><a href="../index.html" class="active">Topics</a><a href="../world-models.html" class="">Robots & World</a><a href="../matrix.html" class="">Theory vs. Reality</a><a href="../labs.html" class="">Local Checks</a><a href="../workbench.html" class="">Review</a><a href="../watchlist.html" class="">Watchlist</a><a href="../opportunities.html" class="">Open Questions</a><a href="../papers.html" class="">Papers</a><a href="../whitepapers.html" class="">Whitepapers</a><a href="../decks.html" class="">Decks</a><a href="../prototypes.html" class="">Prototypes</a><a href="../vision.html" class="">Vision</a><a href="../digest.html" class="">Digest</a><a href="../course-bridge.html" class="">Course Portal</a><a href="../graph.html" class="">Concept Graph</a><a href="../search.html" class="">Master Search</a><a href="../fleet.html" class="">Course Hub</a><a href="../opportunities-radar.html" class="">2027-2031 Radar</a><a href="../studio.html" class="">Studio</a><a href="../os/index.html" class="">Interactive Studio</a></nav>
+    <nav class="nav"><a href="../index.html" class="active">Overview</a><a href="../world-models.html" class="">World Models</a><a href="../matrix.html" class="">Gap Matrix</a><a href="../labs.html" class="">Laptop Demos</a><a href="../workbench.html" class="">Human Review</a><a href="../watchlist.html" class="">Watchlist</a><a href="../opportunities.html" class="">Architecture Bets</a><a href="../papers.html" class="">Papers</a><a href="../whitepapers.html" class="">Whitepapers</a><a href="../decks.html" class="">Slide Decks</a><a href="../prototypes.html" class="">Prototypes</a><a href="../vision.html" class="">Vision</a><a href="../digest.html" class="">Digest</a><a href="../course-bridge.html" class="">Course Bridge</a><a href="../graph.html" class="">Concept Map</a><a href="../search.html" class="">Search</a><a href="../fleet.html" class="">Course Library</a><a href="../opportunities-radar.html" class="">2027-2031 Outlook</a><a href="../studio.html" class="">Explorer</a><a href="../os/index.html" class="">Courses</a></nav>
   </header>
-  <section class="hero"><div class="hero-inner"><p class="eyebrow">AI Infrastructure, Distributed Training &amp; Inference Serving · Waiting / Movement · deploying</p>
+  <section class="hero"><div class="hero-inner"><p class="eyebrow">AI Infrastructure, Distributed Training &amp; Inference Serving · Waiting on Wires · deploying</p>
 <h1>Disaggregated Prefill/Decode Serving &amp; Saved Prompt Memory Fabrics</h1>
 <p class="lede">Why does one long prompt freeze replies for everyone else sharing the same AI server, and how does splitting the work fix it?</p></div></section>
-  <main class="wrap"><div class="banner"><strong>Review Gate:</strong> <code>draft_awaiting_meaning_review</code> · <code>claims_allowed: false</code> · Pinned source: Frontier Signal Atlas · <code>data/frontier-sources-2026.md</code> (<code>sha256: f16ae7a8c4d8…</code>, selected_sections_read) · <a href="../workbench.html">Review in Workbench →</a></div>
+  <main class="wrap"><div class="banner"><strong>Review Gate:</strong> <code>draft_awaiting_meaning_review</code> · <code>claims_allowed: false</code> · Pinned source: <code>frontier-signal-atlas/data/frontier-sources-2026.md</code> (<code>sha256: f16ae7a8c4d8…</code>, selected_sections_read) · <a href="../workbench.html">Review in Workbench →</a></div>
 
 <section class="panel">
   <p class="eyebrow">Bespoke 2.5D Coffee &amp; Cream Architectural Plates</p>
@@ -177,8 +177,8 @@
 </section>
 
 <section class="panel">
-  <p class="eyebrow">5-Rung Why-Ladder</p>
-  <h2>Down to the Fundamental Limit (Waiting / Movement)</h2>
+  <p class="eyebrow">Root-Cause Analysis</p>
+  <h2>Five Steps Down to the Root Limit (Waiting on Wires)</h2>
   <ol>
     <li><strong>What changed:</strong> LLM serving engines split prompt reading (prefill) and word piece generation (decode) onto dedicated GPU pools connected by a distributed saved prompt memory transfer fabric (Mooncake, LMCache, NVIDIA Dynamo).</li>
     <li><strong>Why it helps:</strong> Prefill saturates matrix-multiply compute while decode waits on high-bandwidth memory (HBM) bandwidth; putting them on separate GPUs stops one heavy prompt from freezing the word-piece generation pace of every active user on the same chip.</li>
@@ -189,24 +189,24 @@
 </section>
 
 <section class="panel">
-  <p class="eyebrow">MML 3-Layer Plain-Language Brief</p>
-  <h2>Layer 1 — Everyday Words First</h2>
+  <p class="eyebrow">Plain-Language Explanation</p>
+  <h2>The Core Answer in Everyday Words</h2>
   <div class="chips"><span class="chip">heavy</span><span class="chip">quick</span><span class="chip">split</span><span class="chip">wait</span><span class="chip">pipe</span></div>
   <p><strong>Plain answer:</strong> Reading a huge prompt is heavy math work, while typing each reply word is quick memory work. Running both on one chip makes quick replies wait behind every heavy read. Splitting them onto separate chips linked by a fast pipe keeps replies smooth.</p>
   <p><strong>What flips the answer:</strong> If prompts are short or the network pipe between chips is slow, copying saved memory across the pipe costs more time than keeping both steps on one chip.</p>
-  <h3>Layer 2 — Familiar Analogy &amp; Transfer</h3>
+  <h3>Where This Applies — and Where It Stops</h3>
   <p><strong>Familiar situation:</strong> A supermarket opens express lanes for basket shoppers so one customer with three overflowing carts does not freeze the entire checkout line.</p>
-  <p><strong>What the analogy does not preserve:</strong> Express checkout customers never hand off half-scanned carts between lanes, whereas disaggregated serving must stream gigabytes of Saved Short-Term Memory state from prefill GPUs to decode GPUs over RDMA/NVLink.</p>
+  <p><strong>What the comparison does not preserve:</strong> Express checkout customers never hand off half-scanned carts between lanes, whereas disaggregated serving must stream gigabytes of Saved Short-Term Memory state from prefill GPUs to decode GPUs over RDMA/NVLink.</p>
   <p><strong>Transfer puzzle:</strong> A SaaS startup runs 2 GPUs over standard 10Gbps Ethernet serving short 400-word-piece customer chats and plans to deploy disaggregated prefill/decode. Should they split or stay colocated, and when does the answer flip?</p>
   <ul>
     <li><strong>Strong:</strong> Recommends staying colocated on 2 GPUs with slow Ethernet and short prompts because KV-transfer latency would exceed any interference savings, and explains the flip happens at high concurrency, long prompts, and high-bandwidth RDMA/NVLink interconnects.</li>
     <li><strong>Partial:</strong> Advises staying colocated due to small scale, but omits the networking/KV-transfer bandwidth threshold.</li>
     <li><strong>Misconception:</strong> Assumes disaggregated prefill/decode is always faster regardless of prompt length or interconnect bandwidth.</li>
   </ul>
-  <h3>Layer 3 — Precise Terms, Course Anchors &amp; Scope Limits</h3>
+  <h3>Technical Terms, Course Foundations &amp; Scope Limits</h3>
   <div class="table-wrap"><table><thead><tr><th>Term</th><th>Plain Anchor</th><th>Technical Role</th></tr></thead><tbody><tr><td><code>Prefill-Decode Disaggregation (DistServe / Dynamo)</code></td><td>Splitting heavy prompt reading and quick word typing onto separate chips</td><td>Eliminates TTFT/TPOT interference (up to 7.4× higher goodput in DistServe).</td></tr><tr><td><code>KVCache Transfer Fabric (Mooncake / LMCache)</code></td><td>Fast pipe carrying saved prompt memory between chips</td><td>Streams attention KV number grids across pools and enables cross-request prefix reuse.</td></tr></tbody></table></div>
-  <h4>Course Anchors</h4>
-  <ul><li><a href="https://github.com/mehtama1234/frontier-signal-atlas/blob/HEAD/data/frontier-sources-2026.md" target="_blank" rel="noopener">Frontier Signal Atlas · <code>data/frontier-sources-2026.md</code></a> — Pins DistServe (7.4× requests / 12.6× tighter SLO) and Mooncake (FAST 2025 Best Paper).</li><li><a href="https://github.com/mehtama1234/stanford-course-concepts-research/blob/HEAD/analysis/lectures/cme295-01.md" target="_blank" rel="noopener">Stanford Course · <code>analysis/lectures/cme295-01.md</code></a> — Grounds prefill compute-bound vs. decode memory-bandwidth-bound physics.</li></ul>
+  <h4>Course Foundations</h4>
+  <ul><li><a href="https://github.com/mehtama1234/frontier-signal-atlas/blob/HEAD/data/frontier-sources-2026.md" target="_blank" rel="noopener"><code>frontier-signal-atlas/data/frontier-sources-2026.md</code></a> — Pins DistServe (7.4× requests / 12.6× tighter SLO) and Mooncake (FAST 2025 Best Paper).</li><li><a href="https://github.com/mehtama1234/stanford-course-concepts-research/blob/HEAD/analysis/lectures/cme295-01.md" target="_blank" rel="noopener"><code>stanford-course-concepts-research/analysis/lectures/cme295-01.md</code></a> — Grounds prefill compute-bound vs. decode memory-bandwidth-bound physics.</li></ul>
   <p><strong>Scope limits:</strong> DistServe 7.4× goodput numbers come from mixed long-prompt SLO benchmarks; benefits vanish on small clusters with slow interconnects.</p>
 </section>
 
@@ -214,7 +214,7 @@
   <p class="eyebrow">Signal Timeline</p>
   <h3>Pinned Evidence Signals</h3>
   <ul><li><code>2026-11-30</code> · <strong>baseline</strong> (academia) — Baseline 2024-2026 multi-lens signal for Disaggregated Prefill/Decode Serving &amp; KV-Cache Fabrics pinned to data/frontier-sources-2026.md.</li></ul>
-  <p><a href="../watchlist.html">Open full Watchlist &amp; Source Checks →</a></p>
+  <p><a href="../watchlist.html">Open full Watchlist &amp; Signal Ledger →</a></p>
 </section></main>
   <footer>Frontier Signal Atlas · Research drafts awaiting human review.</footer>
   <script src="../labs.js"></script>

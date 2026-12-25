@@ -29,7 +29,7 @@
       "speaker_notes": "Ask the audience how often their team added more chips or longer prompts to fix a failure. Then ask how often the gain stopped soon after. That happens when the fix does not act on the limit that actually holds the system back."
     },
     "3": {
-      "kicker": "Map of all trends",
+      "kicker": "Six hard walls",
       "title": "Six Surprising Ways Modern AI Breaks Outside Demos",
       "subtitle": "Each wall causes a distinct failure that bigger models alone cannot fix.",
       "bullets": [
@@ -151,7 +151,7 @@
     "13": {
       "kicker": "Architecture Blueprint",
       "title": "Five Architecture Shifts Built on the Six Walls",
-      "subtitle": "Turning first-principles limits into software that can be checked directly.",
+      "subtitle": "Turning root-cause limits into software that can be checked directly.",
       "bullets": [
         "Evidence-first reasoning: links every claim to a verified public source and waits for human review.",
         "Memory-aware serving: cuts the time chips spend waiting on memory using compact numbers, tight packing, and grouped users.",
@@ -162,15 +162,15 @@
     },
     "14": {
       "kicker": "How engineering work changes",
-      "title": "From Guesswork to First-Principles Systems",
+      "title": "From Guesswork to Root-Cause Systems",
       "subtitle": "What changes on Monday when a team uses the six-wall method.",
       "bullets": [
         "Before: guess that a bigger model will help, hope soft scores hold, and find the failure in production.",
         "After: name the limit that holds the system back. Add a hard checker, cut the data moved, or add a safety limit. Then run the test that could disprove the fix.",
         "Before: slides and blog claims with no sources. After: a record of verified public sources plus the human review step.",
-        "Before: university theory and shipping code kept apart. After: first-principles laws wired straight into live engineering tests."
+        "Before: university theory and shipping code kept apart. After: root-cause laws wired straight into live engineering tests."
       ],
-      "speaker_notes": "Walk through how teams move from prompt guesswork to verifiable, first-principles engineering."
+      "speaker_notes": "Walk through how teams move from prompt guesswork to verifiable, root-cause engineering."
     },
     "15": {
       "kicker": "Honest Limits",

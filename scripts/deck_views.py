@@ -25,14 +25,14 @@ LIMIT_ORDER = (
     "boundary_constraint",
     "incentive_or_proxy_gap",
 )
-# The repo's plain names for the six fundamental limits (as in scripts/build_conference_kit.py).
+# Plain everyday names for the six physical and logical walls.
 LIMIT_NAMES = {
-    "information": "Information limit",
-    "waiting_or_movement": "Waiting or movement limit",
-    "feedback_or_delay": "Feedback or delay limit",
-    "sample_support": "Sample support limit",
-    "boundary_constraint": "Boundary constraint",
-    "incentive_or_proxy_gap": "Incentive or proxy gap",
+    "information": "Missing Facts",
+    "waiting_or_movement": "Waiting on Wires",
+    "feedback_or_delay": "Slow Feedback",
+    "sample_support": "Missing Rare Cases",
+    "boundary_constraint": "Hard Safety & Physics Rules",
+    "incentive_or_proxy_gap": "Wrong Scorecard",
 }
 LIMIT_MEANINGS = {
     "information": "A fact that was never measured, or was lost, cannot be worked out later.",
@@ -517,21 +517,27 @@ def _bullets(items: list[str]) -> str:
 
 
 def inline(text: str) -> str:
-    """Escape a slide line and turn `code` spans into <code>."""
+    """Escape a slide line and turn `code`, **bold**, and *italic* into clean HTML."""
+    import re as _re
     parts = str(text or "").split("`")
     out = []
     for i, part in enumerate(parts):
-        out.append(f"<code>{esc(part)}</code>" if i % 2 else esc(part))
+        if i % 2:
+            out.append(f"<code>{esc(part)}</code>")
+        else:
+            s = esc(part)
+            s = _re.sub(r"\*\*([^*]+)\*\*", r"<strong>\1</strong>", s)
+            s = _re.sub(r"\*([^*]+)\*", r"<em>\1</em>", s)
+            out.append(s)
     return "".join(out)
 
 
 def next_step(deck: dict[str, Any], prefix: str) -> tuple[str, str]:
     """The one next move after a deck: (link, words)."""
     if deck.get("whitepaper_slug"):
-        return (f"{prefix}whitepapers/{deck['whitepaper_slug']}.html",
-                f"Read the full write-up, {deck.get('whitepaper_code', '')}")
+        return (f"{prefix}whitepapers/{deck['whitepaper_slug']}.html", "Read the full whitepaper")
     if deck.get("code") == "DECK-00":
-        return (f"{prefix}decks.html#tracks", "Pick one of the five track talks")
+        return (f"{prefix}decks.html#tracks", "Explore the deep-dive presentations")
     return (f"{prefix}workbench.html", "Explore interactive checks")
 
 

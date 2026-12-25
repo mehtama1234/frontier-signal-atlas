@@ -11,12 +11,12 @@
 <body>
   <header class="topbar">
     <a class="brand" href="../index.html">Frontier Signal Atlas</a>
-    <nav class="nav"><a href="../index.html" class="active">Topics</a><a href="../world-models.html" class="">Robots & World</a><a href="../matrix.html" class="">Theory vs. Reality</a><a href="../labs.html" class="">Local Checks</a><a href="../workbench.html" class="">Review</a><a href="../watchlist.html" class="">Watchlist</a><a href="../opportunities.html" class="">Open Questions</a><a href="../papers.html" class="">Papers</a><a href="../whitepapers.html" class="">Whitepapers</a><a href="../decks.html" class="">Decks</a><a href="../prototypes.html" class="">Prototypes</a><a href="../vision.html" class="">Vision</a><a href="../digest.html" class="">Digest</a><a href="../course-bridge.html" class="">Course Portal</a><a href="../graph.html" class="">Concept Graph</a><a href="../search.html" class="">Master Search</a><a href="../fleet.html" class="">Course Hub</a><a href="../opportunities-radar.html" class="">2027-2031 Radar</a><a href="../studio.html" class="">Studio</a><a href="../os/index.html" class="">Interactive Studio</a></nav>
+    <nav class="nav"><a href="../index.html" class="active">Overview</a><a href="../world-models.html" class="">World Models</a><a href="../matrix.html" class="">Gap Matrix</a><a href="../labs.html" class="">Laptop Demos</a><a href="../workbench.html" class="">Human Review</a><a href="../watchlist.html" class="">Watchlist</a><a href="../opportunities.html" class="">Architecture Bets</a><a href="../papers.html" class="">Papers</a><a href="../whitepapers.html" class="">Whitepapers</a><a href="../decks.html" class="">Slide Decks</a><a href="../prototypes.html" class="">Prototypes</a><a href="../vision.html" class="">Vision</a><a href="../digest.html" class="">Digest</a><a href="../course-bridge.html" class="">Course Bridge</a><a href="../graph.html" class="">Concept Map</a><a href="../search.html" class="">Search</a><a href="../fleet.html" class="">Course Library</a><a href="../opportunities-radar.html" class="">2027-2031 Outlook</a><a href="../studio.html" class="">Explorer</a><a href="../os/index.html" class="">Courses</a></nav>
   </header>
-  <section class="hero"><div class="hero-inner"><p class="eyebrow">Distributed Consensus, Parallel Silicon &amp; Production AI Assurance · Feedback / Delay · deploying</p>
+  <section class="hero"><div class="hero-inner"><p class="eyebrow">Distributed Consensus, Parallel Silicon &amp; Production AI Assurance · Slow Feedback · deploying</p>
 <h1>Production AI Assurance: Feature Parity, Sliced Evals &amp; Exploration Loops</h1>
 <p class="lede">Why do models that score 95% in offline testing fail silently in live production without crashing once?</p></div></section>
-  <main class="wrap"><div class="banner"><strong>Review Gate:</strong> <code>draft_awaiting_meaning_review</code> · <code>claims_allowed: false</code> · Pinned source: CMU Mlip AI Engineering · <code>analysis/why-ladder/training-serving-skew.json</code> (<code>sha256: a5030de55604…</code>, complete_source_read) · <a href="../workbench.html">Review in Workbench →</a></div>
+  <main class="wrap"><div class="banner"><strong>Review Gate:</strong> <code>draft_awaiting_meaning_review</code> · <code>claims_allowed: false</code> · Pinned source: <code>cmu-mlip-ai-engineering-concepts-research/analysis/why-ladder/training-serving-skew.json</code> (<code>sha256: a5030de55604…</code>, complete_source_read) · <a href="../workbench.html">Review in Workbench →</a></div>
 
 <section class="panel">
   <p class="eyebrow">Bespoke 2.5D Coffee &amp; Cream Architectural Plates</p>
@@ -174,8 +174,8 @@
 </section>
 
 <section class="panel">
-  <p class="eyebrow">5-Rung Why-Ladder</p>
-  <h2>Down to the Fundamental Limit (Feedback / Delay)</h2>
+  <p class="eyebrow">Root-Cause Analysis</p>
+  <h2>Five Steps Down to the Root Limit (Slow Feedback)</h2>
   <ol>
     <li><strong>What changed:</strong> Production AI engineering enforces shared training/serving transforms, sliced subgroup release gates, deterministic output guardrails, and bounded randomized exploration holdouts.</li>
     <li><strong>Why it helps:</strong> Shared transforms eliminate silent unit/null skew, sliced evals expose minority-group failures hidden by global averages, and 5% exploration breaks closed-loop blindness.</li>
@@ -186,24 +186,24 @@
 </section>
 
 <section class="panel">
-  <p class="eyebrow">MML 3-Layer Plain-Language Brief</p>
-  <h2>Layer 1 — Everyday Words First</h2>
+  <p class="eyebrow">Plain-Language Explanation</p>
+  <h2>The Core Answer in Everyday Words</h2>
   <div class="chips"><span class="chip">path</span><span class="chip">silent</span><span class="chip">slice</span><span class="chip">loop</span><span class="chip">guard</span></div>
   <p><strong>Plain answer:</strong> Separate offline and live data paths introduce silent unit mismatches that never trigger a crash. Global averages hide failing rare slices, and retraining only on past approvals creates a blind loop. Sharing one transform path, checking every critical slice, keeping a small exploration window, and wrapping outputs in hard guards keep live systems dependable.</p>
   <p><strong>What flips the answer:</strong> In a static offline batch job with one shared script and external ground-truth labels on every item, skew and closed-loop blindness do not arise.</p>
-  <h3>Layer 2 — Familiar Analogy &amp; Transfer</h3>
+  <h3>Where This Applies — and Where It Stops</h3>
   <p><strong>Familiar situation:</strong> A grocery chain stops stocking fresh fish after one rainy Monday and later concludes zero shoppers ever want fish, while its warehouse switches from kilograms to pounds without telling store managers.</p>
-  <p><strong>What the analogy does not preserve:</strong> In regulated domains like healthcare or lending, randomized exploration holdouts carry real human impact and must be tightly bounded and audited.</p>
+  <p><strong>What the comparison does not preserve:</strong> In regulated domains like healthcare or lending, randomized exploration holdouts carry real human impact and must be tightly bounded and audited.</p>
   <p><strong>Transfer puzzle:</strong> A deployed credit model has 96% offline accuracy, zero HTTP errors, and gets retrained monthly on approved loans. Six months later, defaults spike in one regional branch. Name three MLiP assurance checks that would have caught or prevented this.</p>
   <ul>
     <li><strong>Strong:</strong> Names (1) logged-feature parity replay against training code for skew, (2) sliced regional/subgroup evaluation &amp; drift telemetry, and (3) bounded exploration / external audits to break closed-loop censoring on rejected applicants.</li>
     <li><strong>Partial:</strong> Suggests retraining more often or monitoring global default rate without sliced evals, parity checks, or censored-feedback fixes.</li>
     <li><strong>Misconception:</strong> Assumes zero server errors and monthly retraining automatically maintain production accuracy.</li>
   </ul>
-  <h3>Layer 3 — Precise Terms, Course Anchors &amp; Scope Limits</h3>
+  <h3>Technical Terms, Course Foundations &amp; Scope Limits</h3>
   <div class="table-wrap"><table><thead><tr><th>Term</th><th>Plain Anchor</th><th>Technical Role</th></tr></thead><tbody><tr><td><code>Training-serving skew</code></td><td>Silent feature mismatch between offline training scripts and live serving pipelines</td><td>Cuts live accuracy with zero runtime exceptions.</td></tr><tr><td><code>Sliced evaluation &amp; censored loops</code></td><td>Checking rare subgroups separately and keeping a small exploration slice open</td><td>Prevents majority-masked failures and self-reinforcing blind spots.</td></tr></tbody></table></div>
-  <h4>Course Anchors</h4>
-  <ul><li><a href="https://github.com/mehtama1234/cmu-mlip-ai-engineering-concepts-research/blob/HEAD/analysis/why-ladder/training-serving-skew.json" target="_blank" rel="noopener">CMU Mlip AI Engineering · <code>analysis/why-ladder/training-serving-skew.json</code></a> — Pins CMU MLiP silent unit-skew lab (100% -&gt; 50.5% accuracy with 0 crashes).</li><li><a href="https://github.com/mehtama1234/cmu-mlip-ai-engineering-concepts-research/blob/HEAD/analysis/why-ladder/sliced-evaluation-and-fairness.json" target="_blank" rel="noopener">CMU Mlip AI Engineering · <code>analysis/why-ladder/sliced-evaluation-and-fairness.json</code></a> — Pins 95.5% global vs 30% minority-slice lab.</li></ul>
+  <h4>Course Foundations</h4>
+  <ul><li><a href="https://github.com/mehtama1234/cmu-mlip-ai-engineering-concepts-research/blob/HEAD/analysis/why-ladder/training-serving-skew.json" target="_blank" rel="noopener"><code>cmu-mlip-ai-engineering-concepts-research/analysis/why-ladder/training-serving-skew.json</code></a> — Pins CMU MLiP silent unit-skew lab (100% -&gt; 50.5% accuracy with 0 crashes).</li><li><a href="https://github.com/mehtama1234/cmu-mlip-ai-engineering-concepts-research/blob/HEAD/analysis/why-ladder/sliced-evaluation-and-fairness.json" target="_blank" rel="noopener"><code>cmu-mlip-ai-engineering-concepts-research/analysis/why-ladder/sliced-evaluation-and-fairness.json</code></a> — Pins 95.5% global vs 30% minority-slice lab.</li></ul>
   <p><strong>Scope limits:</strong> Grounded in CMU MLiP Spring 2026; exploration rates in high-stakes domains must balance learning value against safety/ethical bounds.</p>
 </section>
 
@@ -211,7 +211,7 @@
   <p class="eyebrow">Signal Timeline</p>
   <h3>Pinned Evidence Signals</h3>
   <ul><li><code>2026-11-30</code> · <strong>strengthens</strong> (academia) — CMU MLiP (Spring 2026) demonstrates that silent training-serving skew, majority-masked subgroup failures, and closed feedback loops break deployed models with zero software crashes—requiring system-level deterministic guardrails and bounded exploration.</li></ul>
-  <p><a href="../watchlist.html">Open full Watchlist &amp; Source Checks →</a></p>
+  <p><a href="../watchlist.html">Open full Watchlist &amp; Signal Ledger →</a></p>
 </section></main>
   <footer>Frontier Signal Atlas · Research drafts awaiting human review.</footer>
   <script src="../labs.js"></script>

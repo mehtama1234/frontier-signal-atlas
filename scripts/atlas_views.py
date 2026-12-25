@@ -13,12 +13,12 @@ from typing import Callable
 from course_counts import harvest_note_html
 
 LIMIT_LABELS = {
-    "information": "Information",
-    "waiting_or_movement": "Waiting / Movement",
-    "feedback_or_delay": "Feedback / Delay",
-    "sample_support": "Sample Support",
-    "boundary_constraint": "Boundary Constraint",
-    "incentive_or_proxy_gap": "Incentive / Proxy Gap",
+    "information": "Missing Facts",
+    "waiting_or_movement": "Waiting on Wires",
+    "feedback_or_delay": "Slow Feedback",
+    "sample_support": "Missing Rare Cases",
+    "boundary_constraint": "Hard Safety & Physics Rules",
+    "incentive_or_proxy_gap": "Wrong Scorecard",
 }
 
 

@@ -11,12 +11,12 @@
 <body>
   <header class="topbar">
     <a class="brand" href="../index.html">Frontier Signal Atlas</a>
-    <nav class="nav"><a href="../index.html" class="active">Topics</a><a href="../world-models.html" class="">Robots & World</a><a href="../matrix.html" class="">Theory vs. Reality</a><a href="../labs.html" class="">Local Checks</a><a href="../workbench.html" class="">Review</a><a href="../watchlist.html" class="">Watchlist</a><a href="../opportunities.html" class="">Open Questions</a><a href="../papers.html" class="">Papers</a><a href="../whitepapers.html" class="">Whitepapers</a><a href="../decks.html" class="">Decks</a><a href="../prototypes.html" class="">Prototypes</a><a href="../vision.html" class="">Vision</a><a href="../digest.html" class="">Digest</a><a href="../course-bridge.html" class="">Course Portal</a><a href="../graph.html" class="">Concept Graph</a><a href="../search.html" class="">Master Search</a><a href="../fleet.html" class="">Course Hub</a><a href="../opportunities-radar.html" class="">2027-2031 Radar</a><a href="../studio.html" class="">Studio</a><a href="../os/index.html" class="">Interactive Studio</a></nav>
+    <nav class="nav"><a href="../index.html" class="active">Overview</a><a href="../world-models.html" class="">World Models</a><a href="../matrix.html" class="">Gap Matrix</a><a href="../labs.html" class="">Laptop Demos</a><a href="../workbench.html" class="">Human Review</a><a href="../watchlist.html" class="">Watchlist</a><a href="../opportunities.html" class="">Architecture Bets</a><a href="../papers.html" class="">Papers</a><a href="../whitepapers.html" class="">Whitepapers</a><a href="../decks.html" class="">Slide Decks</a><a href="../prototypes.html" class="">Prototypes</a><a href="../vision.html" class="">Vision</a><a href="../digest.html" class="">Digest</a><a href="../course-bridge.html" class="">Course Bridge</a><a href="../graph.html" class="">Concept Map</a><a href="../search.html" class="">Search</a><a href="../fleet.html" class="">Course Library</a><a href="../opportunities-radar.html" class="">2027-2031 Outlook</a><a href="../studio.html" class="">Explorer</a><a href="../os/index.html" class="">Courses</a></nav>
   </header>
-  <section class="hero"><div class="hero-inner"><p class="eyebrow">Representation, Geometry &amp; Efficient Sequence/Field Models · Sample Support · inflecting</p>
+  <section class="hero"><div class="hero-inner"><p class="eyebrow">Representation, Geometry &amp; Efficient Sequence/Field Models · Missing Rare Cases · inflecting</p>
 <h1>Symmetry-Preserving &amp; Geometric Priors for Molecules, Graphs &amp; 3D Fields</h1>
 <p class="lede">How can a learner recognize a 3D shape or molecule from any angle without seeing thousands of rotated examples of every single one?</p></div></section>
-  <main class="wrap"><div class="banner"><strong>Review Gate:</strong> <code>draft_awaiting_meaning_review</code> · <code>claims_allowed: false</code> · Pinned source: Ammi Geometric Deep Learning 2022 · <code>analysis/lectures/session-03.md</code> (<code>sha256: b9121f631cad…</code>, complete_source_read) · <a href="../workbench.html">Review in Workbench →</a></div>
+  <main class="wrap"><div class="banner"><strong>Review Gate:</strong> <code>draft_awaiting_meaning_review</code> · <code>claims_allowed: false</code> · Pinned source: <code>ammi-geometric-deep-learning-2022/analysis/lectures/session-03.md</code> (<code>sha256: b9121f631cad…</code>, complete_source_read) · <a href="../workbench.html">Review in Workbench →</a></div>
 
 <section class="panel">
   <p class="eyebrow">Bespoke 2.5D Coffee &amp; Cream Architectural Plates</p>
@@ -160,8 +160,8 @@
 </section>
 
 <section class="panel">
-  <p class="eyebrow">5-Rung Why-Ladder</p>
-  <h2>Down to the Fundamental Limit (Sample Support)</h2>
+  <p class="eyebrow">Root-Cause Analysis</p>
+  <h2>Five Steps Down to the Root Limit (Missing Rare Cases)</h2>
   <ol>
     <li><strong>What changed:</strong> Instead of letting a neural network search over arbitrary functions and hope data augmentation teaches every rotation or node reordering, designers restrict every hidden layer to commute with the domain&#x27;s symmetry group before producing an invariant final answer.</li>
     <li><strong>Why it helps:</strong> Removing candidate functions that violate known domain symmetries shrinks the search space so far fewer labeled examples are needed to pin down the right rule, while keeping intermediate layers equivariant preserves how object parts sit relative to one another.</li>
@@ -172,24 +172,24 @@
 </section>
 
 <section class="panel">
-  <p class="eyebrow">MML 3-Layer Plain-Language Brief</p>
-  <h2>Layer 1 — Everyday Words First</h2>
+  <p class="eyebrow">Plain-Language Explanation</p>
+  <h2>The Core Answer in Everyday Words</h2>
   <div class="chips"><span class="chip">turn</span><span class="chip">rule</span><span class="chip">part</span><span class="chip">pose</span><span class="chip">shrink</span><span class="chip">data</span></div>
   <p><strong>Plain answer:</strong> Build the learner so every inner rule respects a known turn or shift of the world. Turning the input first and then running the rule must give the same answer as running the rule first and then turning the output. That choice shrinks the set of allowed rules without throwing away the true one, so much less data is needed. Keeping each part&#x27;s pose intact inside the middle layers stops a scrambled pile of parts from looking like the real whole.</p>
   <p><strong>What flips the answer:</strong> If the true task actually depends on orientation—like telling the letter b from the letter q—baking in full turn-blindness throws away the right answer.</p>
-  <h3>Layer 2 — Familiar Analogy &amp; Transfer</h3>
+  <h3>Where This Applies — and Where It Stops</h3>
   <p><strong>Familiar situation:</strong> Cutting paper snowflakes or checking a map with a compass: rotating the map rotates every road and landmark together while keeping their relative layout intact, so you do not need to re-learn the city from scratch every time you face a new direction.</p>
-  <p><strong>What the analogy does not preserve:</strong> A paper map is a single flat 2D rotation, whereas geometric deep learning applies one abstract symmetry group across many hidden channel spaces and curved surfaces where local coordinate frames can twist from point to point.</p>
+  <p><strong>What the comparison does not preserve:</strong> A paper map is a single flat 2D rotation, whereas geometric deep learning applies one abstract symmetry group across many hidden channel spaces and curved surfaces where local coordinate frames can twist from point to point.</p>
   <p><strong>Transfer puzzle:</strong> A materials team builds a crystal-property predictor where every hidden layer immediately averages all atom features into a single rotation-blind summary. The model recognizes which elements are present, yet fails to distinguish two isomers with the exact same atoms arranged in different 3D shapes. Explain why and how to fix the middle layers.</p>
   <ul>
     <li><strong>Strong:</strong> Explains that making intermediate layers fully invariant throws away the relative pose of atomic parts (just like scrambling facial features); recommends keeping hidden layers equivariant so relative geometry is preserved until the final invariant readout.</li>
     <li><strong>Partial:</strong> Notes that averaging too early loses 3D shape or relative positions, without distinguishing middle-layer equivariance from final-layer invariance.</li>
     <li><strong>Misconception:</strong> Suggests collecting more rotated copies of both isomers, missing that a rotation-blind middle layer maps both shapes to the same representation regardless of dataset size.</li>
   </ul>
-  <h3>Layer 3 — Precise Terms, Course Anchors &amp; Scope Limits</h3>
+  <h3>Technical Terms, Course Foundations &amp; Scope Limits</h3>
   <div class="table-wrap"><table><thead><tr><th>Term</th><th>Plain Anchor</th><th>Technical Role</th></tr></thead><tbody><tr><td><code>Group Equivariance</code></td><td>Turning the input before the layer equals turning the output after it</td><td>Condition f(rho_0(g) x) = rho_1(g) f(x) ensuring that symmetry transformations pass consistently through intermediate feature representations while preserving relative part pose.</td></tr><tr><td><code>Group Representation</code></td><td>How one symmetry rule moves the numbers inside each layer</td><td>A linear action rho(g) mapping each abstract group element to an invertible matrix on a signal space such that rho(gh) = rho(g)rho(h).</td></tr><tr><td><code>Invariance vs. Equivariance</code></td><td>Ignoring a turn at the final answer versus tracking it through the middle</td><td>Invariance is the special case where rho_1(g) = I; useful for final classification labels, but destructive in intermediate layers where relative pose distinguishes wholes from scrambled parts.</td></tr></tbody></table></div>
-  <h4>Course Anchors</h4>
-  <ul><li><a href="https://github.com/mehtama1234/ammi-geometric-deep-learning-2022/blob/HEAD/analysis/lectures/session-03.md" target="_blank" rel="noopener">Ammi Geometric Deep Learning 2022 · <code>analysis/lectures/session-03.md</code></a> — Establishes why symmetry shrinks statistical error without raising approximation error, defines groups, actions, and representations, and proves why middle layers must be equivariant rather than invariant.</li></ul>
+  <h4>Course Foundations</h4>
+  <ul><li><a href="https://github.com/mehtama1234/ammi-geometric-deep-learning-2022/blob/HEAD/analysis/lectures/session-03.md" target="_blank" rel="noopener"><code>ammi-geometric-deep-learning-2022/analysis/lectures/session-03.md</code></a> — Establishes why symmetry shrinks statistical error without raising approximation error, defines groups, actions, and representations, and proves why middle layers must be equivariant rather than invariant.</li></ul>
   <p><strong>Scope limits:</strong> Anchor AMMI Session 3 defines the symmetry, group representation, and equivariance conditions while deferring concrete equivariant convolution constructions, scale separation, and empirical comparisons against data augmentation to later sessions.</p>
 </section>
 
@@ -197,7 +197,7 @@
   <p class="eyebrow">Signal Timeline</p>
   <h3>Pinned Evidence Signals</h3>
   <ul><li><code>2026-11-29</code> · <strong>baseline</strong> (course_anchor) — Baseline mechanism pinned from ammi-geometric-deep-learning-2022 (sample_support).</li></ul>
-  <p><a href="../watchlist.html">Open full Watchlist &amp; Source Checks →</a></p>
+  <p><a href="../watchlist.html">Open full Watchlist &amp; Signal Ledger →</a></p>
 </section></main>
   <footer>Frontier Signal Atlas · Research drafts awaiting human review.</footer>
   <script src="../labs.js"></script>

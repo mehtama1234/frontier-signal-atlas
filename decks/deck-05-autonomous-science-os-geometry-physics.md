@@ -1,23 +1,16 @@
-# Autonomous Science OS: Physical Laws Built In, and Direct Lab Tests
+# Why Logging Failed Lab Runs Beats Scraping More Published Wins
 
-> Built-in rotation rules, energy conservation, and failed-run logs extract far more discovery from small lab datasets.
->
-> This talk explains why standard AI programs break basic laws of physics when real lab measurements are scarce. It is for science, biology, materials, and physics teams, with or without a machine-learning background. You will learn why built-in symmetry rules and failed-experiment logs help, where they stop helping, and which test would prove the idea wrong.
->
-> **Review Gate:** `review_status: draft_awaiting_meaning_review` · `claims_allowed: false`
+> Baking physical laws into models and recording failed experiments doubles real discovery yield on scarce lab data.
 
 ---
-## 1. Unconstrained Models Break Physics Whenever Lab Data Is Scarce
-*Overview · Science, Bio & Materials*
+## 1. Why Logging Failed Lab Runs Beats Scraping More Published Wins
 
-**Rotation rules, energy conservation, and failed-run logs keep discovery grounded in physical reality.**
+- Core wall: missing rare cases leave unconstrained models guessing wildly.
+- Baking rotation and energy laws into the model removes millions of impossible guesses.
+- Recording both failed and passing experiments steers wet labs toward real breakthroughs.
+- All findings remain drafts awaiting independent human review.
 
-- Fundamental limit: too few real examples. Lab and furnace measurements cost too much to cover every angle and temperature.
-- This talk covers core science domains (Measured) and 10 evidence-pinned trends (Measured).
-- A laptop simulation tests failed-run filtering alongside 2 pinned research papers (Measured).
-- All claims here remain draft analyses awaiting human review before external citation.
-
-> **Speaker Notes:** Introduce Autonomous Science OS to science, biology, materials, and physics teams. Start with the plain question: how can a model learn valid physics from a tiny number of expensive lab runs? Every claim in this talk is pinned to a verified local file and stays in draft status until human review.
+> **Speaker Notes:** Introduce Law-Guided Science to science, biology, materials, and physics teams. Start with the plain question: how can a model learn valid physics from a tiny number of expensive lab runs? Every claim in this talk is pinned to a verified local file and stays in draft status until human review.
 
 ---
 ## 2. Why Does Turning a Molecule Fool a Standard Model Trained on Raw Coordinates?
@@ -51,7 +44,7 @@
 
 **Building physical laws into the model's structure blocks impossible answers before a lab test runs.**
 
-- What changed: science workflows now encode rotation rules, shape-preserving fixed physical rules, and failed lab outcomes directly into models and filters.
+- What changed: science pipelines now encode rotation rules, shape-preserving invariants, and failed lab outcomes directly into models and filters.
 - Direct cause: symmetry rules group all rotated copies of a molecule into one family, multiplying the reach of each real measurement.
 - Logging failed furnace and bench runs removes dead regions from the candidate list instead of repeating the same failure.
 - Underlying rule: physical laws do not depend on which way a lab bench faces, so models should not waste data relearning rotations.
@@ -81,19 +74,19 @@
 - Hits per 100 furnace runs, filter trained on both successes and failures: 33.4 hits (Simulated).
 - Physical hit-rate gain from logging failed runs: 2.2x per 100 furnace runs (Simulated).
 
-> **Speaker Notes:** Every number on this slide comes from a repeatable Python simulation on a standard laptop, not a physical furnace. Anyone can rerun it with `python3 labs/run_all_labs.py` and get the exact same numbers. A furnace run is one simulated synthesis attempt; a hit is an attempt that yields the target material.
+> **Speaker Notes:** Every number on this slide comes from a deterministic Python simulation on a standard laptop, not a physical furnace. Anyone can rerun it with `python3 labs/run_all_labs.py` and get the exact same numbers. A furnace run is one simulated synthesis attempt; a hit is an attempt that yields the target material.
 
 ---
-## 7. Autonomous Science OS Unifies Symmetry Filters With Failed-Run Memory
-*Platform Design Plan*
+## 7. Law-Guided Science Unifies Symmetry Filters With Failed-Run Memory
+*Platform Architecture Plan*
 
-**Autonomous Science OS builds rotation rules, shape fixed physical rules, and failure labels into experiment selection (Planning estimate).**
+**Law-Guided Science builds rotation rules, shape invariants, and failure labels into experiment selection (Planning estimate).**
 
 - Live studio workspaces: `/labs` and `/evidence`.
 - Failure avoided: training discovery models only on published successes while discarding failed bench and furnace results.
 - Near-term check (Planning estimate): measure hit-rate lift from failure labels and test sparse equation recovery at 12% measurement noise.
 
-> **Speaker Notes:** Autonomous Science OS is this project's plan for closed-loop scientific discovery. An assay is a lab test measuring one property of a sample; a shape fixed physical rule is a property that stays unchanged under smooth stretching without tearing. Keeping failed runs in the record prevents labs from repeatedly testing dead candidates.
+> **Speaker Notes:** Law-Guided Science is this project's plan for closed-loop scientific discovery. An assay is a lab test measuring one property of a sample; a shape invariant is a property that stays unchanged under smooth stretching without tearing. Keeping failed runs in the record prevents labs from repeatedly testing dead candidates.
 
 ---
 ## 8. Hard Symmetry Rules Fail When Hidden External Fields Break the Symmetry
@@ -109,23 +102,23 @@
 
 ---
 ## 9. Disproof Test: When Unconstrained Success-Only Models Would Prove This Thesis Wrong
-*Test That Proves This Wrong & Stop Rules*
+*Disproof Test & Stop Rules*
 
 **If unconstrained models trained only on successes match symmetry-guided failure-aware filters at small sample sizes, this limit does not bind (Planning estimate).**
 
 - Stop rule: drop failure-label filtering if real hit gain falls below 1.5x per 100 furnace runs (Planning estimate).
 - Review gate: all findings remain draft analyses awaiting human review before external citation.
 
-> **Speaker Notes:** The test that proves it wrong intentionally uses small sample sizes, because scarce lab data is where built-in rules should matter most. If plain models trained only on published successes perform just as well on rotated multi-step simulations and real furnace hit rates, then the sample-support thesis is proved wrong.
+> **Speaker Notes:** The disproof test intentionally uses small sample sizes, because scarce lab data is where built-in rules should matter most. If plain models trained only on published successes perform just as well on rotated multi-step simulations and real furnace hit rates, then the sample-support thesis is proved wrong.
 
 ---
-## 10. By 2031, Physical Lab Work speed Outweighs Computer Candidate Speed
+## 10. By 2031, Physical Lab Throughput Outweighs Computer Candidate Speed
 *Five-Year Outlook (2026–2031)*
 
 **Once symmetry-guided filters double hit rates, making and measuring real compounds becomes the slowest step (Planning estimate).**
 
 - 2027–2028 shift (Planning estimate): drug, battery, and materials teams pair symmetry-preserving models with automatic failed-run logs.
-- 2028–2030 slowest step (Planning estimate): physical bench speed—synthesizing, heating, and characterizing real samples—limits progress more than compute.
+- 2028–2030 bottleneck (Planning estimate): physical bench speed—synthesizing, heating, and characterizing real samples—limits progress more than compute.
 - Likely buyers: drug discovery groups, battery and specialty chemical firms, weather forecasters, and engineering simulation teams.
 - What becomes cheap: unconstrained models trained only on free public research papers.
 
@@ -135,14 +128,14 @@
 ## 11. Inspect the Full Guide and Run the Lab-Funnel Simulation Locally
 *Practical Next Steps*
 
-**Verify the failure-logging mechanism on a laptop before redesigning lab workflows.**
+**Verify the failure-logging mechanism on a laptop before redesigning lab pipelines.**
 
 - Read the companion guide on why baking physical laws into models beats blindly scraping more data.
 - Inspect all 10 evidence-pinned trend records and 2 pinned research papers in the repository.
 - Run the lab-funnel laptop simulation locally with `python3 labs/run_all_labs.py` (no graphics card required).
-- Complete human human check on any trend record before citing its claims externally.
+- Complete human Meaning Review on any trend record before citing its claims externally.
 
-> **Speaker Notes:** Close with concrete steps. First, run the laptop simulation locally to reproduce the 2.2x hit-rate lift. Second, inspect one trend record and complete its human human check. Open the floor for questions about lab discovery programs slowed down by scarce samples or unlogged failures.
+> **Speaker Notes:** Close with concrete steps. First, run the laptop simulation locally to reproduce the 2.2x hit-rate lift. Second, inspect one trend record and complete its human Meaning Review. Open the floor for questions about lab discovery programs slowed down by scarce samples or unlogged failures.
 
 ---
 

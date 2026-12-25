@@ -11,12 +11,12 @@
 <body>
   <header class="topbar">
     <a class="brand" href="../index.html">Frontier Signal Atlas</a>
-    <nav class="nav"><a href="../index.html" class="active">Topics</a><a href="../world-models.html" class="">Robots & World</a><a href="../matrix.html" class="">Theory vs. Reality</a><a href="../labs.html" class="">Local Checks</a><a href="../workbench.html" class="">Review</a><a href="../watchlist.html" class="">Watchlist</a><a href="../opportunities.html" class="">Open Questions</a><a href="../papers.html" class="">Papers</a><a href="../whitepapers.html" class="">Whitepapers</a><a href="../decks.html" class="">Decks</a><a href="../prototypes.html" class="">Prototypes</a><a href="../vision.html" class="">Vision</a><a href="../digest.html" class="">Digest</a><a href="../course-bridge.html" class="">Course Portal</a><a href="../graph.html" class="">Concept Graph</a><a href="../search.html" class="">Master Search</a><a href="../fleet.html" class="">Course Hub</a><a href="../opportunities-radar.html" class="">2027-2031 Radar</a><a href="../studio.html" class="">Studio</a><a href="../os/index.html" class="">Interactive Studio</a></nav>
+    <nav class="nav"><a href="../index.html" class="active">Overview</a><a href="../world-models.html" class="">World Models</a><a href="../matrix.html" class="">Gap Matrix</a><a href="../labs.html" class="">Laptop Demos</a><a href="../workbench.html" class="">Human Review</a><a href="../watchlist.html" class="">Watchlist</a><a href="../opportunities.html" class="">Architecture Bets</a><a href="../papers.html" class="">Papers</a><a href="../whitepapers.html" class="">Whitepapers</a><a href="../decks.html" class="">Slide Decks</a><a href="../prototypes.html" class="">Prototypes</a><a href="../vision.html" class="">Vision</a><a href="../digest.html" class="">Digest</a><a href="../course-bridge.html" class="">Course Bridge</a><a href="../graph.html" class="">Concept Map</a><a href="../search.html" class="">Search</a><a href="../fleet.html" class="">Course Library</a><a href="../opportunities-radar.html" class="">2027-2031 Outlook</a><a href="../studio.html" class="">Explorer</a><a href="../os/index.html" class="">Courses</a></nav>
   </header>
-  <section class="hero"><div class="hero-inner"><p class="eyebrow">Flow Matching, SDEs &amp; Contact-Rich Embodied Robotics · Information · inflecting</p>
+  <section class="hero"><div class="hero-inner"><p class="eyebrow">Flow Matching, SDEs &amp; Contact-Rich Embodied Robotics · Missing Facts · inflecting</p>
 <h1>Multimodal Action-Chunk Policies for Dexterous Manipulation</h1>
 <p class="lede">Why does teaching a robot from diverse human demonstrations work better when it samples one full plan instead of predicting the average move?</p></div></section>
-  <main class="wrap"><div class="banner"><strong>Review Gate:</strong> <code>draft_awaiting_meaning_review</code> · <code>claims_allowed: false</code> · Pinned source: MIT 6.4210 Robotic Manipulation · <code>analysis/why-ladder/diffusion-policy-multimodal-actions.json</code> (<code>sha256: fee30753503f…</code>, complete_source_read) · <a href="../workbench.html">Review in Workbench →</a></div>
+  <main class="wrap"><div class="banner"><strong>Review Gate:</strong> <code>draft_awaiting_meaning_review</code> · <code>claims_allowed: false</code> · Pinned source: <code>mit-64210-robotic-manipulation-concepts-research/analysis/why-ladder/diffusion-policy-multimodal-actions.json</code> (<code>sha256: fee30753503f…</code>, complete_source_read) · <a href="../workbench.html">Review in Workbench →</a></div>
 
 <section class="panel">
   <p class="eyebrow">Bespoke 2.5D Coffee &amp; Cream Architectural Plates</p>
@@ -175,8 +175,8 @@
 </section>
 
 <section class="panel">
-  <p class="eyebrow">5-Rung Why-Ladder</p>
-  <h2>Down to the Fundamental Limit (Information)</h2>
+  <p class="eyebrow">Root-Cause Analysis</p>
+  <h2>Five Steps Down to the Root Limit (Missing Facts)</h2>
   <ol>
     <li><strong>What changed:</strong> Visuomotor policies generate multi-step action chunks from conditional diffusion/flow distributions instead of regressing one mean action per frame.</li>
     <li><strong>Why it helps:</strong> Sampling one coherent action sequence commits cleanly to either the left path or the right path instead of averaging both into the obstacle in between.</li>
@@ -187,24 +187,24 @@
 </section>
 
 <section class="panel">
-  <p class="eyebrow">MML 3-Layer Plain-Language Brief</p>
-  <h2>Layer 1 — Everyday Words First</h2>
+  <p class="eyebrow">Plain-Language Explanation</p>
+  <h2>The Core Answer in Everyday Words</h2>
   <div class="chips"><span class="chip">left</span><span class="chip">right</span><span class="chip">average</span><span class="chip">crash</span><span class="chip">plan</span></div>
   <p><strong>Plain answer:</strong> When half of human teachers go left around a post and half go right, predicting the average steering move points straight into the post and causes a crash. Generating one complete short plan from a set of distinct choices lets the robot commit cleanly to left or right.</p>
   <p><strong>What flips the answer:</strong> If a task only ever has one single valid path, predicting the plain average works cleanly and reacts faster.</p>
-  <h3>Layer 2 — Familiar Analogy &amp; Transfer</h3>
+  <h3>Where This Applies — and Where It Stops</h3>
   <p><strong>Familiar situation:</strong> Asking a chess coach for one coherent opening plan instead of averaging a kingside attack and a queenside defense into nonsense moves.</p>
-  <p><strong>What the analogy does not preserve:</strong> Chess is turn-based with zero latency pressure, whereas physical robots must replan action chunks fast enough to react to slipping objects.</p>
+  <p><strong>What the comparison does not preserve:</strong> Chess is turn-based with zero latency pressure, whereas physical robots must replan action chunks fast enough to react to slipping objects.</p>
   <p><strong>Transfer puzzle:</strong> A robot folding laundry is trained on 500 demos from two operators who fold sleeves in opposite orders. Under plain MSE cloning, the arms freeze in the middle. How does action-chunk flow/diffusion fix it?</p>
   <ul>
     <li><strong>Strong:</strong> Identifies multimodal mode-averaging under MSE and replaces it with conditional generative action chunks so each rollout commits to one consistent folding order.</li>
     <li><strong>Partial:</strong> Suggests collecting data from only one operator without explaining multimodal action generation.</li>
     <li><strong>Misconception:</strong> Thinks training a larger MSE neural network on the same mixed demos will stop the arms from averaging.</li>
   </ul>
-  <h3>Layer 3 — Precise Terms, Course Anchors &amp; Scope Limits</h3>
+  <h3>Technical Terms, Course Foundations &amp; Scope Limits</h3>
   <div class="table-wrap"><table><thead><tr><th>Term</th><th>Plain Anchor</th><th>Technical Role</th></tr></thead><tbody><tr><td><code>Diffusion / Flow Policy</code></td><td>Generating one coherent multi-step motion plan from a multi-choice distribution</td><td>Prevents mode-averaging collisions on multimodal human demonstrations.</td></tr><tr><td><code>Action chunking</code></td><td>Predicting a short sequence of future moves together to stay committed to one choice</td><td>Prevents frame-by-frame mode flipping between left and right trajectories.</td></tr></tbody></table></div>
-  <h4>Course Anchors</h4>
-  <ul><li><a href="https://github.com/mehtama1234/mit-64210-robotic-manipulation-concepts-research/blob/HEAD/analysis/why-ladder/diffusion-policy-multimodal-actions.json" target="_blank" rel="noopener">MIT 6.4210 Robotic Manipulation · <code>analysis/why-ladder/diffusion-policy-multimodal-actions.json</code></a> — Pins MIT 6.4210 Diffusion Policy analysis.</li><li><a href="https://github.com/mehtama1234/mit-6s184-flow-matching-diffusion-concepts-research/blob/HEAD/analysis/why-ladder/straight-paths-vs-curved-trajectories.json" target="_blank" rel="noopener">MIT 6S184 Flow Matching Diffusion · <code>analysis/why-ladder/straight-paths-vs-curved-trajectories.json</code></a> — Connects few-step straight flow sampling to real-time robot control frequencies.</li></ul>
+  <h4>Course Foundations</h4>
+  <ul><li><a href="https://github.com/mehtama1234/mit-64210-robotic-manipulation-concepts-research/blob/HEAD/analysis/why-ladder/diffusion-policy-multimodal-actions.json" target="_blank" rel="noopener"><code>mit-64210-robotic-manipulation-concepts-research/analysis/why-ladder/diffusion-policy-multimodal-actions.json</code></a> — Pins MIT 6.4210 Diffusion Policy analysis.</li><li><a href="https://github.com/mehtama1234/mit-6s184-flow-matching-diffusion-concepts-research/blob/HEAD/analysis/why-ladder/straight-paths-vs-curved-trajectories.json" target="_blank" rel="noopener"><code>mit-6s184-flow-matching-diffusion-concepts-research/analysis/why-ladder/straight-paths-vs-curved-trajectories.json</code></a> — Connects few-step straight flow sampling to real-time robot control frequencies.</li></ul>
   <p><strong>Scope limits:</strong> Grounded in MIT 6.4210 Fall 2026; generative imitation still depends on demonstration coverage and requires low-level compliance during stiff contact.</p>
 </section>
 
@@ -212,7 +212,7 @@
   <p class="eyebrow">Signal Timeline</p>
   <h3>Pinned Evidence Signals</h3>
   <ul><li><code>2026-11-30</code> · <strong>strengthens</strong> (academia) — MIT 6.4210 (Fall 2026) explains why standard MSE behavior cloning averages incompatible human demonstrations (going left vs. right around an obstacle) straight into collisions, while conditional diffusion/flow action chunks sample one coherent mode.</li></ul>
-  <p><a href="../watchlist.html">Open full Watchlist &amp; Source Checks →</a></p>
+  <p><a href="../watchlist.html">Open full Watchlist &amp; Signal Ledger →</a></p>
 </section></main>
   <footer>Frontier Signal Atlas · Research drafts awaiting human review.</footer>
   <script src="../labs.js"></script>

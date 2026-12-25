@@ -11,12 +11,12 @@
 <body>
   <header class="topbar">
     <a class="brand" href="../index.html">Frontier Signal Atlas</a>
-    <nav class="nav"><a href="../index.html" class="active">Topics</a><a href="../world-models.html" class="">Robots & World</a><a href="../matrix.html" class="">Theory vs. Reality</a><a href="../labs.html" class="">Local Checks</a><a href="../workbench.html" class="">Review</a><a href="../watchlist.html" class="">Watchlist</a><a href="../opportunities.html" class="">Open Questions</a><a href="../papers.html" class="">Papers</a><a href="../whitepapers.html" class="">Whitepapers</a><a href="../decks.html" class="">Decks</a><a href="../prototypes.html" class="">Prototypes</a><a href="../vision.html" class="">Vision</a><a href="../digest.html" class="">Digest</a><a href="../course-bridge.html" class="">Course Portal</a><a href="../graph.html" class="">Concept Graph</a><a href="../search.html" class="">Master Search</a><a href="../fleet.html" class="">Course Hub</a><a href="../opportunities-radar.html" class="">2027-2031 Radar</a><a href="../studio.html" class="">Studio</a><a href="../os/index.html" class="">Interactive Studio</a></nav>
+    <nav class="nav"><a href="../index.html" class="active">Overview</a><a href="../world-models.html" class="">World Models</a><a href="../matrix.html" class="">Gap Matrix</a><a href="../labs.html" class="">Laptop Demos</a><a href="../workbench.html" class="">Human Review</a><a href="../watchlist.html" class="">Watchlist</a><a href="../opportunities.html" class="">Architecture Bets</a><a href="../papers.html" class="">Papers</a><a href="../whitepapers.html" class="">Whitepapers</a><a href="../decks.html" class="">Slide Decks</a><a href="../prototypes.html" class="">Prototypes</a><a href="../vision.html" class="">Vision</a><a href="../digest.html" class="">Digest</a><a href="../course-bridge.html" class="">Course Bridge</a><a href="../graph.html" class="">Concept Map</a><a href="../search.html" class="">Search</a><a href="../fleet.html" class="">Course Library</a><a href="../opportunities-radar.html" class="">2027-2031 Outlook</a><a href="../studio.html" class="">Explorer</a><a href="../os/index.html" class="">Courses</a></nav>
   </header>
-  <section class="hero"><div class="hero-inner"><p class="eyebrow">Efficient AI Systems, Compression &amp; Hardware Co-Design · Waiting / Movement · inflecting</p>
+  <section class="hero"><div class="hero-inner"><p class="eyebrow">Efficient AI Systems, Compression &amp; Hardware Co-Design · Waiting on Wires · inflecting</p>
 <h1>Paged Saved Prompt Memory, Attention Sinks &amp; Unified Long-Context Serving</h1>
 <p class="lede">How can serving systems handle book-length chats for many users without running out of GPU memory room?</p></div></section>
-  <main class="wrap"><div class="banner"><strong>Review Gate:</strong> <code>draft_awaiting_meaning_review</code> · <code>claims_allowed: false</code> · Pinned source: MIT 6.5940 — Efficient AI · <code>analysis/why-ladder/long-context-sparse-attention-lserve.json</code> (<code>sha256: c05ddee7d521…</code>, complete_source_read) · <a href="../workbench.html">Review in Workbench →</a></div>
+  <main class="wrap"><div class="banner"><strong>Review Gate:</strong> <code>draft_awaiting_meaning_review</code> · <code>claims_allowed: false</code> · Pinned source: <code>mit-65940-efficient-ai-concepts-research/analysis/why-ladder/long-context-sparse-attention-lserve.json</code> (<code>sha256: c05ddee7d521…</code>, complete_source_read) · <a href="../workbench.html">Review in Workbench →</a></div>
 
 <section class="panel">
   <p class="eyebrow">Bespoke 2.5D Coffee &amp; Cream Architectural Plates</p>
@@ -177,8 +177,8 @@
 </section>
 
 <section class="panel">
-  <p class="eyebrow">5-Rung Why-Ladder</p>
-  <h2>Down to the Fundamental Limit (Waiting / Movement)</h2>
+  <p class="eyebrow">Root-Cause Analysis</p>
+  <h2>Five Steps Down to the Root Limit (Waiting on Wires)</h2>
   <ol>
     <li><strong>What changed:</strong> Replacing contiguous max-length KV buffers and dense all-head attention with non-contiguous paged KV blocks, copy-on-write prefix sharing, attention-sink retention, and retrieval-vs-streaming head separation (DuoAttention / LServe).</li>
     <li><strong>Why it helps:</strong> Block paging removes internal fragmentation from unknown output lengths, while restricting non-retrieval heads to opening sink pieces plus a recent window cuts KV bytes fetched per generated word piece.</li>
@@ -189,24 +189,24 @@
 </section>
 
 <section class="panel">
-  <p class="eyebrow">MML 3-Layer Plain-Language Brief</p>
-  <h2>Layer 1 — Everyday Words First</h2>
+  <p class="eyebrow">Plain-Language Explanation</p>
+  <h2>The Core Answer in Everyday Words</h2>
   <div class="chips"><span class="chip">block</span><span class="chip">room</span><span class="chip">cover</span><span class="chip">recent</span><span class="chip">share</span><span class="chip">skip</span></div>
   <p><strong>Plain answer:</strong> Reserving one giant empty strip per chat wastes most of the chip memory room. Breaking stored notes into small blocks lets you fill gaps and share common starts across users. In long texts, most heads only need the opening cover and recent lines, so they can skip old pages.</p>
   <p><strong>What flips the answer:</strong> If every chat is short, fixed-length, and demands all heads to cross-reference every word piece, static buffers work without paging or skipping.</p>
-  <h3>Layer 2 — Familiar Analogy &amp; Transfer</h3>
+  <h3>Where This Applies — and Where It Stops</h3>
   <p><strong>Familiar situation:</strong> Storing files on a disk in scattered 4 KB pages tracked by a table while keeping only the table of contents and current chapter open on your desk.</p>
-  <p><strong>What the analogy does not preserve:</strong> Disk pages are read sequentially by an OS, whereas GPU attention chip programs gather scattered KV blocks in parallel and learn per-head retrieval vs streaming gates on calibration data.</p>
+  <p><strong>What the comparison does not preserve:</strong> Disk pages are read sequentially by an OS, whereas GPU attention chip programs gather scattered KV blocks in parallel and learn per-head retrieval vs streaming gates on calibration data.</p>
   <p><strong>Transfer puzzle:</strong> A coding agent serves 500 developers sharing a 10k-word-piece repo header with variable replies, and HBM fills up at batch size 10. Later, a naive sliding window drops the opening word pieces and output turns to gibberish. Explain both failures and fixes.</p>
   <ul>
     <li><strong>Strong:</strong> Applies PagedAttention + prefix block sharing to stop max-length fragmentation and duplicate header storage, and explains score-to-probability attention sinks (keeping initial sink pieces + recent window as in StreamingLLM/DuoAttention).</li>
     <li><strong>Partial:</strong> Mentions prompt caching and keeping the system prompt, without explaining block paging or score-to-probability attention sinks.</li>
     <li><strong>Misconception:</strong> Assumes adding faster compute cores fixes the HBM capacity wall or blames sliding-window gibberish purely on positional encoding.</li>
   </ul>
-  <h3>Layer 3 — Precise Terms, Course Anchors &amp; Scope Limits</h3>
+  <h3>Technical Terms, Course Foundations &amp; Scope Limits</h3>
   <div class="table-wrap"><table><thead><tr><th>Term</th><th>Plain Anchor</th><th>Technical Role</th></tr></thead><tbody><tr><td><code>PagedAttention &amp; Prefix Sharing</code></td><td>Storing growing notes in small scattered blocks and sharing identical opening blocks</td><td>Eliminates contiguous max-length fragmentation and duplicates across parallel prompts.</td></tr><tr><td><code>Attention Sinks (StreamingLLM)</code></td><td>Keeping opening cover words permanently so attention has a stable anchor</td><td>Absorbs excess score-to-probability mass so infinite streaming stays numerically stable.</td></tr><tr><td><code>DuoAttention &amp; LServe</code></td><td>Letting local heads skip old pages while search heads keep full indexed blocks</td><td>Combines retrieval/streaming head separation with hierarchical paging for unified long-context serving.</td></tr></tbody></table></div>
-  <h4>Course Anchors</h4>
-  <ul><li><a href="https://github.com/mehtama1234/mit-65940-efficient-ai-concepts-research/blob/HEAD/analysis/why-ladder/long-context-sparse-attention-lserve.json" target="_blank" rel="noopener">MIT 6.5940 — Efficient AI · <code>analysis/why-ladder/long-context-sparse-attention-lserve.json</code></a> — Pins MIT 6.5940 Lectures 13 and 15 on PagedAttention, StreamingLLM, DuoAttention, and LServe.</li></ul>
+  <h4>Course Foundations</h4>
+  <ul><li><a href="https://github.com/mehtama1234/mit-65940-efficient-ai-concepts-research/blob/HEAD/analysis/why-ladder/long-context-sparse-attention-lserve.json" target="_blank" rel="noopener"><code>mit-65940-efficient-ai-concepts-research/analysis/why-ladder/long-context-sparse-attention-lserve.json</code></a> — Pins MIT 6.5940 Lectures 13 and 15 on PagedAttention, StreamingLLM, DuoAttention, and LServe.</li></ul>
   <p><strong>Scope limits:</strong> Anchored to MIT 6.5940 Fall 2026 Lectures 13 and 15 plus local KV paging simulation; exact retrieval-head fraction depends on model architecture and task.</p>
 </section>
 
@@ -214,7 +214,7 @@
   <p class="eyebrow">Signal Timeline</p>
   <h3>Pinned Evidence Signals</h3>
   <ul><li><code>2026-11-30</code> · <strong>baseline</strong> (course_anchor) — Baseline anchor from MIT 6.5940 Fall 2026 Lectures 13 &amp; 15 covering PagedAttention, StreamingLLM attention sinks, DuoAttention, and LServe.</li></ul>
-  <p><a href="../watchlist.html">Open full Watchlist &amp; Source Checks →</a></p>
+  <p><a href="../watchlist.html">Open full Watchlist &amp; Signal Ledger →</a></p>
 </section></main>
   <footer>Frontier Signal Atlas · Research drafts awaiting human review.</footer>
   <script src="../labs.js"></script>

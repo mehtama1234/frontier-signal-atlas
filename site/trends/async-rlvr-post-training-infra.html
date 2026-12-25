@@ -11,12 +11,12 @@
 <body>
   <header class="topbar">
     <a class="brand" href="../index.html">Frontier Signal Atlas</a>
-    <nav class="nav"><a href="../index.html" class="active">Topics</a><a href="../world-models.html" class="">Robots & World</a><a href="../matrix.html" class="">Theory vs. Reality</a><a href="../labs.html" class="">Local Checks</a><a href="../workbench.html" class="">Review</a><a href="../watchlist.html" class="">Watchlist</a><a href="../opportunities.html" class="">Open Questions</a><a href="../papers.html" class="">Papers</a><a href="../whitepapers.html" class="">Whitepapers</a><a href="../decks.html" class="">Decks</a><a href="../prototypes.html" class="">Prototypes</a><a href="../vision.html" class="">Vision</a><a href="../digest.html" class="">Digest</a><a href="../course-bridge.html" class="">Course Portal</a><a href="../graph.html" class="">Concept Graph</a><a href="../search.html" class="">Master Search</a><a href="../fleet.html" class="">Course Hub</a><a href="../opportunities-radar.html" class="">2027-2031 Radar</a><a href="../studio.html" class="">Studio</a><a href="../os/index.html" class="">Interactive Studio</a></nav>
+    <nav class="nav"><a href="../index.html" class="active">Overview</a><a href="../world-models.html" class="">World Models</a><a href="../matrix.html" class="">Gap Matrix</a><a href="../labs.html" class="">Laptop Demos</a><a href="../workbench.html" class="">Human Review</a><a href="../watchlist.html" class="">Watchlist</a><a href="../opportunities.html" class="">Architecture Bets</a><a href="../papers.html" class="">Papers</a><a href="../whitepapers.html" class="">Whitepapers</a><a href="../decks.html" class="">Slide Decks</a><a href="../prototypes.html" class="">Prototypes</a><a href="../vision.html" class="">Vision</a><a href="../digest.html" class="">Digest</a><a href="../course-bridge.html" class="">Course Bridge</a><a href="../graph.html" class="">Concept Map</a><a href="../search.html" class="">Search</a><a href="../fleet.html" class="">Course Library</a><a href="../opportunities-radar.html" class="">2027-2031 Outlook</a><a href="../studio.html" class="">Explorer</a><a href="../os/index.html" class="">Courses</a></nav>
   </header>
-  <section class="hero"><div class="hero-inner"><p class="eyebrow">AI Infrastructure, Distributed Training &amp; Inference Serving · Feedback / Delay · inflecting</p>
+  <section class="hero"><div class="hero-inner"><p class="eyebrow">AI Infrastructure, Distributed Training &amp; Inference Serving · Slow Feedback · inflecting</p>
 <h1>Asynchronous &amp; Disaggregated RLVR Post-Training Infrastructure</h1>
 <p class="lede">Why do training chips sit mostly idle during reasoning-model practice, and what goes wrong if you update too loosely?</p></div></section>
-  <main class="wrap"><div class="banner"><strong>Review Gate:</strong> <code>draft_awaiting_meaning_review</code> · <code>claims_allowed: false</code> · Pinned source: Frontier Signal Atlas · <code>data/frontier-sources-2026.md</code> (<code>sha256: f16ae7a8c4d8…</code>, selected_sections_read) · <a href="../workbench.html">Review in Workbench →</a></div>
+  <main class="wrap"><div class="banner"><strong>Review Gate:</strong> <code>draft_awaiting_meaning_review</code> · <code>claims_allowed: false</code> · Pinned source: <code>frontier-signal-atlas/data/frontier-sources-2026.md</code> (<code>sha256: f16ae7a8c4d8…</code>, selected_sections_read) · <a href="../workbench.html">Review in Workbench →</a></div>
 
 <section class="panel">
   <p class="eyebrow">Bespoke 2.5D Coffee &amp; Cream Architectural Plates</p>
@@ -172,8 +172,8 @@
 </section>
 
 <section class="panel">
-  <p class="eyebrow">5-Rung Why-Ladder</p>
-  <h2>Down to the Fundamental Limit (Feedback / Delay)</h2>
+  <p class="eyebrow">Root-Cause Analysis</p>
+  <h2>Five Steps Down to the Root Limit (Slow Feedback)</h2>
   <ol>
     <li><strong>What changed:</strong> RLVR training stacks decoupled step-by-step trial generation (running on serving-tuned engines + external verifiers) from policy gradient updates (running on training GPUs) via asynchronous queues and fast weight-broadcast channels.</li>
     <li><strong>Why it helps:</strong> Learner GPUs consume verified trajectories continuously instead of sitting idle while one slow 32K-word-piece coding step-by-step trial finishes running unit tests in a sandbox.</li>
@@ -184,24 +184,24 @@
 </section>
 
 <section class="panel">
-  <p class="eyebrow">MML 3-Layer Plain-Language Brief</p>
-  <h2>Layer 1 — Everyday Words First</h2>
+  <p class="eyebrow">Plain-Language Explanation</p>
+  <h2>The Core Answer in Everyday Words</h2>
   <div class="chips"><span class="chip">slowest</span><span class="chip">idle</span><span class="chip">queue</span><span class="chip">stale</span><span class="chip">drift</span></div>
   <p><strong>Plain answer:</strong> In lockstep practice, every chip sits idle waiting for the single slowest coding test to finish. Splitting practice workers from learning workers with a rolling queue removes that idle wait. Yet if the queue gets too stale, the learner trains on outdated habits and starts to drift.</p>
   <p><strong>What flips the answer:</strong> If every practice step-by-step trial finishes in nearly the same short time, lockstep training stays simple and avoids stale-update drift.</p>
-  <h3>Layer 2 — Familiar Analogy &amp; Transfer</h3>
+  <h3>Where This Applies — and Where It Stops</h3>
   <p><strong>Familiar situation:</strong> A newsroom stops holding the printing press for one late reporter, instead publishing rolling editions—while enforcing a strict deadline so yesterday&#x27;s outdated quotes do not contradict today&#x27;s facts.</p>
-  <p><strong>What the analogy does not preserve:</strong> Outdated news quotes are easy for an editor to spot, whereas off-policy staleness in RL subtly shifts gradient variance until training reward suddenly collapses.</p>
+  <p><strong>What the comparison does not preserve:</strong> Outdated news quotes are easy for an editor to spot, whereas off-policy staleness in RL subtly shifts gradient variance until training reward suddenly collapses.</p>
   <p><strong>Transfer puzzle:</strong> A lab trains a coding agent with synchronous GRPO; 10% of trajectories run slow Docker test suites taking 5 minutes while 90% finish in 15 seconds, dropping GPU utilization to 22%. How should they redesign the loop and guard stability?</p>
   <ul>
     <li><strong>Strong:</strong> Proposes asynchronous/disaggregated rollout-vs-learner pools with fast weight sync to remove the 5-minute straggler idle barrier, and enforces a strict staleness bound (max version lag) plus off-policy clipping to prevent RL drift.</li>
     <li><strong>Partial:</strong> Suggests asynchronous rollouts to fix idle GPUs, but omits bounding policy staleness.</li>
     <li><strong>Misconception:</strong> Assumes simply truncating every rollout at 15 seconds fixes the bottleneck without losing the hardest multi-step coding traces.</li>
   </ul>
-  <h3>Layer 3 — Precise Terms, Course Anchors &amp; Scope Limits</h3>
+  <h3>Technical Terms, Course Foundations &amp; Scope Limits</h3>
   <div class="table-wrap"><table><thead><tr><th>Term</th><th>Plain Anchor</th><th>Technical Role</th></tr></thead><tbody><tr><td><code>Asynchronous RLVR / Disaggregated Rollouts</code></td><td>Separating practice workers from learning workers with a rolling queue</td><td>Eliminates GPU straggler bubbles during long-horizon math and coding verification.</td></tr><tr><td><code>Bounded Off-Policy Staleness</code></td><td>Capping how old a practice trace can be before discarding it</td><td>Prevents policy-lag divergence when rollout weights lag behind learner weights.</td></tr></tbody></table></div>
-  <h4>Course Anchors</h4>
-  <ul><li><a href="https://github.com/mehtama1234/frontier-signal-atlas/blob/HEAD/data/frontier-sources-2026.md" target="_blank" rel="noopener">Frontier Signal Atlas · <code>data/frontier-sources-2026.md</code></a> — Pins GigaChat 4 (Nov 2026) and DeepSeek-V3/R1 asynchronous post-training systems.</li><li><a href="https://github.com/mehtama1234/rl-first-principles/blob/HEAD/source-passes/deepseek-r1.md" target="_blank" rel="noopener">Reinforcement Learning from First Principles · <code>source-passes/deepseek-r1.md</code></a> — Grounds GRPO and verifiable-reward RL optimization dynamics.</li></ul>
+  <h4>Course Foundations</h4>
+  <ul><li><a href="https://github.com/mehtama1234/frontier-signal-atlas/blob/HEAD/data/frontier-sources-2026.md" target="_blank" rel="noopener"><code>frontier-signal-atlas/data/frontier-sources-2026.md</code></a> — Pins GigaChat 4 (Nov 2026) and DeepSeek-V3/R1 asynchronous post-training systems.</li><li><a href="https://github.com/mehtama1234/rl-first-principles/blob/HEAD/source-passes/deepseek-r1.md" target="_blank" rel="noopener"><code>rl-first-principles/source-passes/deepseek-r1.md</code></a> — Grounds GRPO and verifiable-reward RL optimization dynamics.</li></ul>
   <p><strong>Scope limits:</strong> Straggler utilization losses depend on trajectory-length variance and sandbox execution speed; exact optimal staleness lag varies by RL algorithm.</p>
 </section>
 
@@ -209,7 +209,7 @@
   <p class="eyebrow">Signal Timeline</p>
   <h3>Pinned Evidence Signals</h3>
   <ul><li><code>2026-11-30</code> · <strong>baseline</strong> (academia) — Baseline 2024-2026 multi-lens signal for Asynchronous &amp; Disaggregated RLVR Post-Training Infrastructure pinned to data/frontier-sources-2026.md.</li></ul>
-  <p><a href="../watchlist.html">Open full Watchlist &amp; Source Checks →</a></p>
+  <p><a href="../watchlist.html">Open full Watchlist &amp; Signal Ledger →</a></p>
 </section></main>
   <footer>Frontier Signal Atlas · Research drafts awaiting human review.</footer>
   <script src="../labs.js"></script>

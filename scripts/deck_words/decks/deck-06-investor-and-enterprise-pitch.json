@@ -6,7 +6,7 @@
   "slides": {
     "1": {
       "kicker": "Product pitch",
-      "title": "Frontier Signal Atlas: A First-Principles Layer for Reliable AI",
+      "title": "Frontier Signal Atlas: A Root-Cause Layer for Reliable AI",
       "subtitle": "Trends, courses and working checks turned into a review platform for companies.",
       "bullets": [
         "Plain-English research plus working check software for teams that run AI in production. First principles means reasoning from basic causes up.",
@@ -45,10 +45,10 @@
       "title": "One Atlas and Five Working Platform Engines",
       "subtitle": "Each engine maps to one of the six limits that block company AI.",
       "bullets": [
-        "AtlasOS: a cause-and-effect test engine, a record of verified public sources and a queue for human review.",
-        "FabricOS: a serving planner that starts from memory use. In the lab model, 4-bit packing cut the wait for one user by 4x (Simulated).",
-        "AgentOS: a separate space with locked tool permissions and a holding step. It blocks unsafe actions before they run.",
-        "World-Action OS and Autonomous Science OS: hard force limits for robots, and lab selection tied to physical symmetry rules."
+        "Evidence & Verification: a cause-and-effect test engine, a record of verified public sources and a queue for human review.",
+        "Fast Memory & Chips: a serving planner that starts from memory use. In the lab model, 4-bit packing cut the wait for one user by 4x (Simulated).",
+        "Checked Code & Safe Tools: a separate space with locked tool permissions and a holding step. It blocks unsafe actions before they run.",
+        "Safe Robotics & 3D Physics and Law-Guided Science: hard force limits for robots, and lab selection tied to physical symmetry rules."
       ],
       "speaker_notes": "Show that these engines run today, not only on slides. The deck says all 5 engines run locally and through live FastAPI endpoints with SHA-256 receipts (Assumed: the source reports it, not checked here)."
     },
@@ -82,9 +82,9 @@
       "title": "Company Buyers With Urgent Budget Problems",
       "subtitle": "Start with checking and serving cost, then expand across the system.",
       "bullets": [
-        "Software and security (AgentOS): lock down tool permissions for technology and security chiefs. In the code-checking lab, automatic checks cut escaped bugs by 50% (Simulated).",
-        "Infrastructure (FabricOS): aims to cut serving bills by 3x–4x by fixing memory delays (Planning estimate). The lab shows the mechanism, not a customer bill.",
-        "Finance, law and health (AtlasOS): exact pass-fail checks and verified public source audit trails for regulated work.",
+        "Software and security (Checked Code & Safe Tools): lock down tool permissions for technology and security chiefs. In the code-checking lab, automatic checks cut escaped bugs by 50% (Simulated).",
+        "Infrastructure (Fast Memory & Chips): aims to cut serving bills by 3x–4x by fixing memory delays (Planning estimate). The lab shows the mechanism, not a customer bill.",
+        "Finance, law and health (Evidence & Verification): exact pass-fail checks and verified public source audit trails for regulated work.",
         "Robotics and science research: motion limits that keep contact safe, and lab selectors that learn from failed runs. In the lab model, lab hits about doubled (Simulated)."
       ],
       "speaker_notes": "The original deck says each first market pays for itself in Quarter 1 (Planning estimate). That depends on compute savings or prevented incidents, which no record here measures."
@@ -103,7 +103,7 @@
     },
     "9": {
       "kicker": "Defensibility",
-      "title": "Why a Pinned First-Principles Network Is Hard to Copy",
+      "title": "Why a Pinned Root-Cause Network Is Hard to Copy",
       "subtitle": "Trust grows each time a claim is pinned, tested or challenged.",
       "bullets": [
         "Verified source trail: every claim links to public files and repeatable checks.",
@@ -121,7 +121,7 @@
         "First, share: publish plain whitepapers and conference decks every week (Planning estimate).",
         "Second, engage: readers run Python labs of about 1 second (Assumed: the source reports it, not checked here). They file challenges in the review checklist.",
         "Third, convert: engineering leaders ask for private workspaces to audit their own AI systems.",
-        "Fourth, expand: the company deploys FabricOS, AgentOS and AtlasOS engines across its production pipelines."
+        "Fourth, expand: the company deploys Fast Memory & Chips, Checked Code & Safe Tools and Evidence & Verification engines across its production pipelines."
       ],
       "speaker_notes": "Show that the whitepapers and decks used for marketing are also the items that support company sales."
     },
@@ -131,7 +131,7 @@
       "subtitle": "Milestones tied to adoption and recurring revenue.",
       "bullets": [
         "Months 1–6 (Planning estimate): a hosted studio for many customers, sign-in through OAuth and single sign-on, and a public community human review launch.",
-        "Months 6–12 (Planning estimate): the first 10 company design partners use AgentOS permission limits and FabricOS serving planners.",
+        "Months 6–12 (Planning estimate): the first 10 company design partners use Checked Code & Safe Tools permission limits and Fast Memory & Chips serving planners.",
         "Years 2–3 (Planning estimate): self-serve Team Pro and company programming interfaces in finance, software and robotics.",
         "Years 4–5 (Planning estimate): a shared review record and compliance certification layer across all 8 fields."
       ],

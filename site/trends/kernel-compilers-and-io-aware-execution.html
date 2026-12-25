@@ -11,12 +11,12 @@
 <body>
   <header class="topbar">
     <a class="brand" href="../index.html">Frontier Signal Atlas</a>
-    <nav class="nav"><a href="../index.html" class="active">Topics</a><a href="../world-models.html" class="">Robots & World</a><a href="../matrix.html" class="">Theory vs. Reality</a><a href="../labs.html" class="">Local Checks</a><a href="../workbench.html" class="">Review</a><a href="../watchlist.html" class="">Watchlist</a><a href="../opportunities.html" class="">Open Questions</a><a href="../papers.html" class="">Papers</a><a href="../whitepapers.html" class="">Whitepapers</a><a href="../decks.html" class="">Decks</a><a href="../prototypes.html" class="">Prototypes</a><a href="../vision.html" class="">Vision</a><a href="../digest.html" class="">Digest</a><a href="../course-bridge.html" class="">Course Portal</a><a href="../graph.html" class="">Concept Graph</a><a href="../search.html" class="">Master Search</a><a href="../fleet.html" class="">Course Hub</a><a href="../opportunities-radar.html" class="">2027-2031 Radar</a><a href="../studio.html" class="">Studio</a><a href="../os/index.html" class="">Interactive Studio</a></nav>
+    <nav class="nav"><a href="../index.html" class="active">Overview</a><a href="../world-models.html" class="">World Models</a><a href="../matrix.html" class="">Gap Matrix</a><a href="../labs.html" class="">Laptop Demos</a><a href="../workbench.html" class="">Human Review</a><a href="../watchlist.html" class="">Watchlist</a><a href="../opportunities.html" class="">Architecture Bets</a><a href="../papers.html" class="">Papers</a><a href="../whitepapers.html" class="">Whitepapers</a><a href="../decks.html" class="">Slide Decks</a><a href="../prototypes.html" class="">Prototypes</a><a href="../vision.html" class="">Vision</a><a href="../digest.html" class="">Digest</a><a href="../course-bridge.html" class="">Course Bridge</a><a href="../graph.html" class="">Concept Map</a><a href="../search.html" class="">Search</a><a href="../fleet.html" class="">Course Library</a><a href="../opportunities-radar.html" class="">2027-2031 Outlook</a><a href="../studio.html" class="">Explorer</a><a href="../os/index.html" class="">Courses</a></nav>
   </header>
-  <section class="hero"><div class="hero-inner"><p class="eyebrow">Efficient AI Systems, Compression &amp; Hardware Co-Design · Waiting / Movement · deploying</p>
+  <section class="hero"><div class="hero-inner"><p class="eyebrow">Efficient AI Systems, Compression &amp; Hardware Co-Design · Waiting on Wires · deploying</p>
 <h1>Chip program Compilers, CUDA Graphs &amp; IO-Aware Hardware Execution</h1>
 <p class="lede">Why do two programs running the exact same math finish at totally different speeds on the same chip?</p></div></section>
-  <main class="wrap"><div class="banner"><strong>Review Gate:</strong> <code>draft_awaiting_meaning_review</code> · <code>claims_allowed: false</code> · Pinned source: MIT 6.5940 — Efficient AI · <code>analysis/why-ladder/gpu-profiling-cuda-graphs-flashattention.json</code> (<code>sha256: 28a9d5872971…</code>, complete_source_read) · <a href="../workbench.html">Review in Workbench →</a></div>
+  <main class="wrap"><div class="banner"><strong>Review Gate:</strong> <code>draft_awaiting_meaning_review</code> · <code>claims_allowed: false</code> · Pinned source: <code>mit-65940-efficient-ai-concepts-research/analysis/why-ladder/gpu-profiling-cuda-graphs-flashattention.json</code> (<code>sha256: 28a9d5872971…</code>, complete_source_read) · <a href="../workbench.html">Review in Workbench →</a></div>
 
 <section class="panel">
   <p class="eyebrow">Bespoke 2.5D Coffee &amp; Cream Architectural Plates</p>
@@ -177,8 +177,8 @@
 </section>
 
 <section class="panel">
-  <p class="eyebrow">5-Rung Why-Ladder</p>
-  <h2>Down to the Fundamental Limit (Waiting / Movement)</h2>
+  <p class="eyebrow">Root-Cause Analysis</p>
+  <h2>Five Steps Down to the Root Limit (Waiting on Wires)</h2>
   <ol>
     <li><strong>What changed:</strong> Replacing unfused eager chip program launches and HBM-materialized intermediate tables with SRAM-tiled fused chip programs (`FlashAttention`/Triton) and replayable CUDA Graphs.</li>
     <li><strong>Why it helps:</strong> Keeping intermediate blocks in on-chip SRAM eliminates redundant off-chip memory round-trips, while CUDA Graph capture removes repeated CPU-to-GPU launch pauses between tiny ops.</li>
@@ -189,24 +189,24 @@
 </section>
 
 <section class="panel">
-  <p class="eyebrow">MML 3-Layer Plain-Language Brief</p>
-  <h2>Layer 1 — Everyday Words First</h2>
+  <p class="eyebrow">Plain-Language Explanation</p>
+  <h2>The Core Answer in Everyday Words</h2>
   <div class="chips"><span class="chip">step</span><span class="chip">trip</span><span class="chip">desk</span><span class="chip">shed</span><span class="chip">pause</span><span class="chip">bundle</span></div>
   <p><strong>Plain answer:</strong> Running the exact same math crawls if the chip pauses before every tiny step and takes extra trips to a distant shed. Keeping small chunks on a fast local desk lets the chip finish a whole bundle before writing back. Cutting pauses and shed trips makes the same math fly.</p>
   <p><strong>What flips the answer:</strong> If every single math step is already huge enough to hide launch pauses and fits on the local desk, extra bundling and tiling add little speed.</p>
-  <h3>Layer 2 — Familiar Analogy &amp; Transfer</h3>
+  <h3>Where This Applies — and Where It Stops</h3>
   <p><strong>Familiar situation:</strong> Carrying groceries from checkout to the car one item per trip versus loading a full basket at the counter and walking out once.</p>
-  <p><strong>What the analogy does not preserve:</strong> A grocery basket flexes easily, whereas GPU on-chip SRAM has a strict fixed kilobyte budget that forces exact tile sizing and online rescaling of running sums.</p>
+  <p><strong>What the comparison does not preserve:</strong> A grocery basket flexes easily, whereas GPU on-chip SRAM has a strict fixed kilobyte budget that forces exact tile sizing and online rescaling of running sums.</p>
   <p><strong>Transfer puzzle:</strong> A team runs a four-step image filter as four separate GPU calls that each write the full image back to main memory; the profiler shows 40% GPU utilization. What two changes recover speed without changing the math?</p>
   <ul>
     <li><strong>Strong:</strong> Proposes fusing the four steps into one tiled on-chip chip program so intermediate pixels stay in registers/SRAM, plus capturing static launch sequences into a CUDA Graph to eliminate CPU dispatch gaps.</li>
     <li><strong>Partial:</strong> Recommends fusing chip programs to cut memory reads, without explaining on-chip SRAM vs off-chip HBM or launch gaps.</li>
     <li><strong>Misconception:</strong> Tries to shrink floating-point precision first while keeping four separate main-memory round-trips intact.</li>
   </ul>
-  <h3>Layer 3 — Precise Terms, Course Anchors &amp; Scope Limits</h3>
+  <h3>Technical Terms, Course Foundations &amp; Scope Limits</h3>
   <div class="table-wrap"><table><thead><tr><th>Term</th><th>Plain Anchor</th><th>Technical Role</th></tr></thead><tbody><tr><td><code>IO-Aware SRAM Tiling (Tiled On-Chip Attention)</code></td><td>Keeping small blocks on the fast local desk to avoid shed trips</td><td>Computes exact attention in fused on-chip passes without writing N x N tables to HBM.</td></tr><tr><td><code>CUDA Graph Capture</code></td><td>Recording a fixed sequence of tiny steps as one replayable bundle to remove pauses</td><td>Eliminates repeated host-side chip program dispatch overhead during low-latency decoding.</td></tr><tr><td><code>Roofline Ridge Point</code></td><td>The reuse threshold where memory waiting ends and raw math speed takes over</td><td>Ratio of peak FLOP/s to memory bandwidth (bytes/s) determining memory-bound vs compute-bound regimes.</td></tr></tbody></table></div>
-  <h4>Course Anchors</h4>
-  <ul><li><a href="https://github.com/mehtama1234/mit-65940-efficient-ai-concepts-research/blob/HEAD/analysis/why-ladder/gpu-profiling-cuda-graphs-flashattention.json" target="_blank" rel="noopener">MIT 6.5940 — Efficient AI · <code>analysis/why-ladder/gpu-profiling-cuda-graphs-flashattention.json</code></a> — Pins MIT 6.5940 Lecture 2 and Lab 1 on Roofline profiling, CUDA Graphs, and `FlashAttention`.</li></ul>
+  <h4>Course Foundations</h4>
+  <ul><li><a href="https://github.com/mehtama1234/mit-65940-efficient-ai-concepts-research/blob/HEAD/analysis/why-ladder/gpu-profiling-cuda-graphs-flashattention.json" target="_blank" rel="noopener"><code>mit-65940-efficient-ai-concepts-research/analysis/why-ladder/gpu-profiling-cuda-graphs-flashattention.json</code></a> — Pins MIT 6.5940 Lecture 2 and Lab 1 on Roofline profiling, CUDA Graphs, and `FlashAttention`.</li></ul>
   <p><strong>Scope limits:</strong> Anchored to MIT 6.5940 Fall 2026 Lecture 2, Lab 1, and local Roofline verification; compiler portability across non-NVIDIA accelerators remains actively evolving.</p>
 </section>
 
@@ -214,7 +214,7 @@
   <p class="eyebrow">Signal Timeline</p>
   <h3>Pinned Evidence Signals</h3>
   <ul><li><code>2026-11-30</code> · <strong>baseline</strong> (course_anchor) — Baseline anchor from MIT 6.5940 Fall 2026 Lecture 2 &amp; Lab 1 (Roofline, CUDA Graphs, FlashAttention IO-awareness).</li></ul>
-  <p><a href="../watchlist.html">Open full Watchlist &amp; Source Checks →</a></p>
+  <p><a href="../watchlist.html">Open full Watchlist &amp; Signal Ledger →</a></p>
 </section></main>
   <footer>Frontier Signal Atlas · Research drafts awaiting human review.</footer>
   <script src="../labs.js"></script>

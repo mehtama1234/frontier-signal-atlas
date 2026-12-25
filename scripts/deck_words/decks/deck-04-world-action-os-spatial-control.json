@@ -1,20 +1,20 @@
 {
   "slug": "deck-04-world-action-os-spatial-control",
-  "title": "World-Action OS: Steady 3D Maps and Safe Robot Contact",
-  "subtitle": "Realistic video is not physics. Camera checks and hard force limits stop crashes.",
+  "title": "Why Realistic Video Is Not Physics for Real Robots",
+  "subtitle": "Short lookahead and gentle force caps beat rigid motion plans.",
   "opening": "This talk explains why robots and driving simulators fail when their plans meet small bumps in the real world. It is for robotics, self-driving and physical control teams, with or without a control background. You will learn why soft force control and short lookahead plans help, where they stop helping, and which test would prove the idea wrong.",
   "slides": {
     "1": {
       "kicker": "Deep Dive",
-      "title": "World-Action OS: Steady 3D Maps and Safe Robot Contact",
-      "subtitle": "Realistic video is not physics. Camera checks and hard force limits stop crashes.",
+      "title": "Why Realistic Video Is Not Physics for Real Robots",
+      "subtitle": "Short lookahead and gentle force caps beat rigid motion plans.",
       "bullets": [
-        "Fundamental limit: late feedback. A correction that arrives too late cannot stop a motion already under way.",
-        "This talk covers 5 topics (Measured) and 25 trends with pinned evidence (Measured).",
-        "A laptop lab, `lab04_compliant_flow_mpc`, tests the main idea. The talk also draws on 3 pinned papers (Measured).",
-        "Every claim here is still a draft awaiting human review: draft analysis awaiting human review, awaiting human sign-off."
+        "Core wall: slow feedback turns tiny steering errors into sudden physical crashes.",
+        "A two-millimeter slip jams a stiff robot arm even when its video plan looks smooth.",
+        "Soft wrists, short planning windows, and hard force limits keep real contact safe.",
+        "All findings remain drafts awaiting independent human review."
       ],
-      "speaker_notes": "Introduce World-Action OS to robotics, self-driving and physical control teams. World-Action OS is this project's platform plan for robots and driving simulators. Start with the plain question: why does a small bump make a stiff robot jam? Pinned evidence means each claim names its source file and a fingerprint code that shows the file has not changed."
+      "speaker_notes": "Introduce Safe Robotics & 3D Physics to robotics, self-driving and physical control teams. Safe Robotics & 3D Physics is this project's platform plan for robots and driving simulators. Start with the plain question: why does a small bump make a stiff robot jam? Pinned evidence means each claim names its source file and a fingerprint code that shows the file has not changed."
     },
     "2": {
       "kicker": "Failure mode",
@@ -78,7 +78,7 @@
     "7": {
       "kicker": "Architecture",
       "title": "Fast Flow Policies With Force Shields",
-      "subtitle": "World-Action OS plans to combine 4-step straight-path action generators with soft force control (Planning estimate). It adds lasting 3D anchor points and short lookaheads that shrink when the model is unsure.",
+      "subtitle": "Safe Robotics & 3D Physics plans to combine 4-step straight-path action generators with soft force control (Planning estimate). It adds lasting 3D anchor points and short lookaheads that shrink when the model is unsure.",
       "bullets": [
         "Live workspaces: `/labs`, `/atlas`.",
         "Failure it avoids: running slow diffusion with many curved steps and rigid, high-force stiffness in tasks full of contact.",

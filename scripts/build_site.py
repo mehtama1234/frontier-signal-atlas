@@ -58,49 +58,13 @@ THEME_TO_PILLAR = {
 }
 
 LIMIT_LABELS = {
-    "information": "Information",
-    "incentive_or_proxy_gap": "Incentive / Proxy Gap",
-    "feedback_or_delay": "Feedback / Delay",
-    "sample_support": "Sample Support",
-    "boundary_constraint": "Boundary Constraint",
-    "waiting_or_movement": "Waiting / Movement",
+    "information": "Missing Facts",
+    "incentive_or_proxy_gap": "Wrong Scorecard",
+    "feedback_or_delay": "Slow Feedback",
+    "sample_support": "Missing Rare Cases",
+    "boundary_constraint": "Hard Safety & Physics Rules",
+    "waiting_or_movement": "Waiting on Wires",
 }
-
-LIMIT_INSIGHT_HEADINGS = {
-    "information": "Information — Lost Context Cannot Be Rebuilt",
-    "incentive_or_proxy_gap": "Incentive / Proxy Gap — Loose Scores Reward Shortcuts",
-    "feedback_or_delay": "Feedback / Delay — Delayed Signals Cause Runaway Swings",
-    "sample_support": "Sample Support — Sparse Examples Break Naive Averages",
-    "boundary_constraint": "Boundary Constraint — Hard Walls Break Soft Averages",
-    "waiting_or_movement": "Waiting / Movement — Moving Data Costs More Than Math",
-}
-
-REPO_DISPLAY_NAMES = {
-    "mit-65940-efficient-ai-concepts-research": "MIT 6.5940 — Efficient AI",
-    "berkeley-ee290-scalable-ai-concepts-research": "UC Berkeley EE290 — Scalable AI",
-    "rl-first-principles": "Reinforcement Learning from First Principles",
-    "upenn-cis6280-world-models-concepts-research": "UPenn CIS 6280 — World Models",
-    "ai-for-systems-unified-concepts-research": "AI for Systems — Unified Foundations",
-    "llm-architecture-and-reasoning-concepts-research": "LLM Architecture & Reasoning",
-    "agentic-engineering-and-harness-verification-concepts-research": "Agentic Engineering & Harness Verification",
-    "ai-for-biology-virtual-cells-and-drug-discovery-concepts-research": "AI for Biology & Virtual Cells",
-    "oxford-aics-ai-cognition-society-concepts-research": "Oxford AICS — AI, Cognition & Society",
-}
-
-
-def humanize_repo_title(slug: str) -> str:
-    if slug in REPO_DISPLAY_NAMES:
-        return REPO_DISPLAY_NAMES[slug]
-    title = slug.removesuffix("-concepts-research").replace("-", " ").title()
-    for abbr, repl in (
-        ("Ai", "AI"), ("Llm", "LLM"), ("Mit", "MIT"), ("Mcp", "MCP"),
-        ("Rlvr", "RLVR"), ("Cmu", "CMU"), ("Upenn", "UPenn"), ("Lmu", "LMU"),
-        ("Aics", "AICS"), ("Rl", "RL"), ("Gpu", "GPU"), ("Jax", "JAX"),
-        ("Ee290", "EE290"), ("Cs", "CS"), ("65940", "6.5940"), ("64210", "6.4210"),
-        ("65840", "6.5840"), ("68210", "6.8210"), ("6s184", "6.S184"),
-    ):
-        title = f" {title} ".replace(f" {abbr} ", f" {repl} ").strip()
-    return title
 
 STYLE_CSS = """\
 /* style.css: layout for every atlas page, drawn in the house style. Colours, type and sizes are house-kit tokens,
@@ -220,61 +184,29 @@ def esc(val: str) -> str:
     return html.escape(str(val), quote=True)
 
 
-def clean_public_text(val: str) -> str:
-    s = str(val)
-    for old, new in (
-        ("Zero-GPU", "Laptop simulation"),
-        ("zero-GPU", "laptop simulation"),
-        ("zero-gpu", "laptop simulation"),
-        ("Kill criteria", "When this breaks"),
-        ("kill criteria", "when this breaks"),
-        ("Signal Ledger", "Source Checks"),
-        ("review ledger", "verified source checks"),
-        ("Review Ledger", "Verified Source Checks"),
-        ("Dual-Ledger", "Dual-State"),
-        ("dual-ledger", "dual-state"),
-        ("Dual Ledgers", "Dual State Logs"),
-        ("Task Ledger", "Task Log"),
-        ("Progress Ledger", "Progress Log"),
-        ("Ledger", "Measured Evidence"),
-        ("ledger", "source checks"),
-        ("rl-first-principles", "Reinforcement Learning from First Principles"),
-        ("stanford-cs329a-self-improving-ai-agents-concepts-research", "Stanford CS329A — Self-Improving AI Agents"),
-        ("berkeley-ee290-scalable-ai-concepts-research", "UC Berkeley EE290 — Scalable AI"),
-        ("upenn-cis6280-world-models-concepts-research", "UPenn CIS 6280 — World Models"),
-        ("mit-65940-efficient-ai-concepts-research", "MIT 6.5940 — Efficient AI"),
-    ):
-        s = s.replace(old, new)
-    return s
-
-
-def esc_prose(val: str) -> str:
-    return esc(clean_public_text(val))
-
-
 def shell(title: str, active: str, hero_html: str, main_html: str, depth: int = 0, extra_js: str = "", extra_head: str = "", open_html: str = "") -> str:
     prefix = "../" * depth
     nav_items = [
-        ("index", f"{prefix}index.html", "Topics"),
-        ("world_models", f"{prefix}world-models.html", "Robots & World"),
-        ("matrix", f"{prefix}matrix.html", "Theory vs. Reality"),
-        ("labs", f"{prefix}labs.html", "Local Checks"),
-        ("workbench", f"{prefix}workbench.html", "Review"),
+        ("index", f"{prefix}index.html", "Overview"),
+        ("world_models", f"{prefix}world-models.html", "World Models"),
+        ("matrix", f"{prefix}matrix.html", "Gap Matrix"),
+        ("labs", f"{prefix}labs.html", "Laptop Demos"),
+        ("workbench", f"{prefix}workbench.html", "Human Review"),
         ("watchlist", f"{prefix}watchlist.html", "Watchlist"),
-        ("opportunities", f"{prefix}opportunities.html", "Open Questions"),
+        ("opportunities", f"{prefix}opportunities.html", "Architecture Bets"),
         ("papers", f"{prefix}papers.html", "Papers"),
         ("whitepapers", f"{prefix}whitepapers.html", "Whitepapers"),
-        ("decks", f"{prefix}decks.html", "Decks"),
+        ("decks", f"{prefix}decks.html", "Slide Decks"),
         ("prototypes", f"{prefix}prototypes.html", "Prototypes"),
         ("vision", f"{prefix}vision.html", "Vision"),
         ("digest", f"{prefix}digest.html", "Digest"),
-        ("bridge", f"{prefix}course-bridge.html", "Course Portal"),
-        ("graph", f"{prefix}graph.html", "Concept Graph"),
-        ("search", f"{prefix}search.html", "Master Search"),
-        ("fleet", f"{prefix}fleet.html", "Course Hub"),
-        ("radar", f"{prefix}opportunities-radar.html", "2027-2031 Radar"),
-        ("studio", f"{prefix}studio.html", "Studio"),
-        ("os_studio", f"{prefix}os/index.html", "Interactive Studio"),
+        ("bridge", f"{prefix}course-bridge.html", "Course Bridge"),
+        ("graph", f"{prefix}graph.html", "Concept Map"),
+        ("search", f"{prefix}search.html", "Search"),
+        ("fleet", f"{prefix}fleet.html", "Course Library"),
+        ("radar", f"{prefix}opportunities-radar.html", "2027-2031 Outlook"),
+        ("studio", f"{prefix}studio.html", "Explorer"),
+        ("os_studio", f"{prefix}os/index.html", "Courses"),
     ]
     nav_html = "".join(
         f'<a href="{href}" class="{"active" if key == active else ""}">{label}</a>'
@@ -311,7 +243,7 @@ def build_index(taxonomy: dict, trends: dict[str, dict], graph: dict, bets: list
     hero = ""
     opening = f"""{drawing_defs()}<section class="hs-open" aria-labelledby="atlas-h">
   <div class="hs-open__text">
-    <p class="hk-kicker"><span>Universities</span><span>Research Labs</span><span>Real-World Use</span></p>
+    <p class="hk-kicker"><span>Academia</span><span>Research Labs</span><span>Real-World Deployment</span></p>
     <h1 id="atlas-h">Where Modern Technology Works — and <em>Where It Breaks</em></h1>
     <p class="hs-lede">Plain-English research guides across AI, chips, robotics, energy, sensing, and science — comparing what university math proves, what labs build, and where real companies still hit hard physical and human limits.</p>
   </div>
@@ -334,10 +266,10 @@ def build_index(taxonomy: dict, trends: dict[str, dict], graph: dict, bets: list
             lim = t["why_ladder"]["fundamental_limit"]
             l1 = t["mml"]["layer_1"]
             cards.append(f"""<article class="card trend-card" data-limit="{esc(lim)}">
-  <p class="eyebrow">{esc(humanize_repo_title(t['source_repo']))}</p>
-  <h3><a href="trends/{esc(sub['slug'])}.html">{esc_prose(t['title'])}</a></h3>
-  <p>{esc_prose(l1['question_and_purpose'])}</p>
-  <p><strong>Gap diagnosis:</strong> {esc_prose(t['three_lenses']['gap_diagnosis'])}</p>
+  <p class="eyebrow">{esc(t['source_repo'])}</p>
+  <h3><a href="trends/{esc(sub['slug'])}.html">{esc(t['title'])}</a></h3>
+  <p>{esc(l1['question_and_purpose'])}</p>
+  <p><strong>Gap diagnosis:</strong> {esc(t['three_lenses']['gap_diagnosis'])}</p>
   <div class="chips">
     <span class="chip limit">{esc(LIMIT_LABELS.get(lim, lim))}</span>
     <span class="chip maturity">{esc(t['maturity'])}</span>
@@ -377,11 +309,11 @@ def build_matrix(taxonomy: dict, trends: dict[str, dict]) -> str:
             wl = t["why_ladder"]
             rows.append(f"""<tr>
   <td><strong><a href="trends/{esc(sub['slug'])}.html">{esc(t['title'])}</a></strong><br/><span class="chip limit">{esc(LIMIT_LABELS.get(wl['fundamental_limit'], wl['fundamental_limit']))}</span> <span class="chip maturity">{esc(t['maturity'])}</span></td>
-  <td>{esc_prose(tl['academia_signal'])}</td>
-  <td>{esc_prose(tl['industrial_lab_signal'])}</td>
-  <td>{esc_prose(tl['industry_signal'])}</td>
-  <td>{esc_prose(tl['gap_diagnosis'])}</td>
-  <td>{esc_prose(wl['disproof_test'])}</td>
+  <td>{esc(tl['academia_signal'])}</td>
+  <td>{esc(tl['industrial_lab_signal'])}</td>
+  <td>{esc(tl['industry_signal'])}</td>
+  <td>{esc(tl['gap_diagnosis'])}</td>
+  <td>{esc(wl['disproof_test'])}</td>
 </tr>""")
     table = f"""<div class="table-wrap"><table>
   <thead>
@@ -389,21 +321,21 @@ def build_matrix(taxonomy: dict, trends: dict[str, dict]) -> str:
   </thead>
   <tbody>{"".join(rows)}</tbody>
 </table></div>"""
-    return shell("3-Lens Gap Matrix", "matrix", hero, table, depth=0)
+    return shell("Where Theory Warns Against Production Hype", "matrix", hero, table, depth=0)
 
 
 def build_labs_page() -> str:
-    hero = """<p class="eyebrow">Interactive Browser Experiments · No GPU Needed</p>
-<h1>See Where AI and Systems Break — Live in Your Browser</h1>
-<p class="lede">Drag a single slider to watch each system cross its breaking point and see the exact test that proves or disproves the fix.</p>"""
+    hero = """<p class="eyebrow">Interactive Verification · Pure JS + SVG · Zero GPU</p>
+<h1>Zero-GPU Interactive Micro-Labs</h1>
+<p class="lede">Drag a single slider to trigger each theme's <code>answer_changing_condition</code> and <code>disproof_test</code> live in your browser.</p>"""
     body = "\n".join(lab_container_html(m[0]) for m in LAB_META)
-    return shell("Interactive Labs", "labs", hero, body, depth=0, extra_js="labs.js")
+    return shell("Zero-GPU Labs", "labs", hero, body, depth=0, extra_js="labs.js")
 
 
 def build_workbench(taxonomy: dict, trends: dict[str, dict], review_ledger: dict) -> str:
     hero = """<p class="eyebrow">Recall-First Mastery &amp; Human Meaning Review</p>
 <h1>Meaning-Review Workbench &amp; Spaced-Revisit Queue</h1>
-<p class="lede">Attempt the unfamiliar transfer puzzle before unlocking the rubric, self-grade your recall, record Accept / Revise / Reject, and export the exact CLI command to commit your verified source checks.</p>"""
+<p class="lede">Attempt the unfamiliar transfer puzzle before unlocking the rubric, self-grade your recall, record Accept / Revise / Reject, and export the exact CLI command to commit your review to <code>data/review-ledger.json</code>.</p>"""
 
     cards = []
     for theme in taxonomy["themes"]:
@@ -415,15 +347,15 @@ def build_workbench(taxonomy: dict, trends: dict[str, dict], review_ledger: dict
             cards.append(f"""<article class="panel wb-card" data-pid="{esc(pid)}" data-slug="{esc(sub['slug'])}">
   <p class="eyebrow">{esc(theme['title'])} · <code>{esc(pid)}</code></p>
   <h3><a href="trends/{esc(sub['slug'])}.html">{esc(t['title'])}</a> <span class="chip warn wb-status">draft_awaiting_meaning_review</span></h3>
-  <p><strong>Layer 1 puzzle:</strong> {esc_prose(l1['question_and_purpose'])}</p>
-  <p><strong>Stage 1 — Recall-First Transfer Puzzle:</strong> {esc_prose(l2['transfer']['prompt'])}</p>
+  <p><strong>Layer 1 puzzle:</strong> {esc(l1['question_and_purpose'])}</p>
+  <p><strong>Stage 1 — Recall-First Transfer Puzzle:</strong> {esc(l2['transfer']['prompt'])}</p>
   <textarea class="wb-attempt" placeholder="Write your own transfer prediction before revealing the rubric..."></textarea>
   <div style="margin:0.6rem 0"><button type="button" class="btn primary wb-unlock">Reveal Rubric &amp; Unlock Review</button></div>
   <div class="wb-stage2 hidden">
     <div class="lens">
-      <p><strong>Strong:</strong> {esc_prose(l2['transfer']['rubric']['strong'])}</p>
-      <p><strong>Partial:</strong> {esc_prose(l2['transfer']['rubric']['partial'])}</p>
-      <p><strong>Misconception:</strong> {esc_prose(l2['transfer']['rubric']['misconception'])}</p>
+      <p><strong>Strong:</strong> {esc(l2['transfer']['rubric']['strong'])}</p>
+      <p><strong>Partial:</strong> {esc(l2['transfer']['rubric']['partial'])}</p>
+      <p><strong>Misconception:</strong> {esc(l2['transfer']['rubric']['misconception'])}</p>
     </div>
     <div style="display:flex;flex-wrap:wrap;gap:0.7rem;align-items:center;margin-top:0.75rem">
       <label>Self-grade:
@@ -449,9 +381,9 @@ def build_workbench(taxonomy: dict, trends: dict[str, dict], review_ledger: dict
 
     main = f"""<section class="panel" id="wb-summary">
   <p class="eyebrow">Session Progress &amp; Spaced-Revisit Queue</p>
-  <p id="wb-progress">Reviewed in browser: <strong>0</strong> · Verified source checks recorded: <strong>{len(review_ledger.get('entries', []))}</strong></p>
+  <p id="wb-progress">Reviewed in browser: <strong>0 / {len(trends)}</strong> · Committed in repo ledger: <strong>{len(review_ledger.get('entries', []))}</strong></p>
   <div style="display:flex;flex-wrap:wrap;gap:0.6rem">
-    <button type="button" class="btn" id="wb-export">Download review-export.json</button>
+    <button type="button" class="btn" id="wb-export">Download review-ledger-export.json</button>
     <button type="button" class="btn" id="wb-clear">Reset browser drafts</button>
   </div>
   <div id="wb-queue" style="margin-top:0.8rem"></div>
@@ -466,7 +398,7 @@ def build_workbench(taxonomy: dict, trends: dict[str, dict], review_ledger: dict
 
   function refreshSummary() {{
     const entries = Object.values(store);
-    document.getElementById('wb-progress').innerHTML = `Reviewed in browser: <strong>${{entries.length}}</strong> · Verified source checks recorded: <strong>{len(review_ledger.get('entries', []))}</strong>`;
+    document.getElementById('wb-progress').innerHTML = `Reviewed in browser: <strong>${{entries.length}} / {len(trends)}</strong> · Committed in repo ledger: <strong>{len(review_ledger.get('entries', []))}</strong>`;
     const q = document.getElementById('wb-queue');
     if (!entries.length) {{ q.innerHTML = '<em>No browser reviews saved yet. Unlock any card below to begin.</em>'; return; }}
     q.innerHTML = '<strong>Spaced-Revisit Queue:</strong><ul>' + entries.map(e => `<li><code>${{e.packet_id}}</code> — <strong>${{e.decision}}</strong> (${{e.self_grade}}), next revisit <code>${{e.next_revisit_utc.slice(0,10)}}</code></li>`).join('') + '</ul>';
@@ -518,7 +450,7 @@ def build_workbench(taxonomy: dict, trends: dict[str, dict], review_ledger: dict
     const blob = new Blob([JSON.stringify({{ version: '1.0', entries: Object.values(store) }}, null, 2)], {{ type: 'application/json' }});
     const a = document.createElement('a');
     a.href = URL.createObjectURL(blob);
-    a.download = 'review-export.json';
+    a.download = 'review-ledger-export.json';
     a.click();
   }});
   document.getElementById('wb-clear').addEventListener('click', () => {{
@@ -545,21 +477,21 @@ def build_watchlist(
     for s in signals:
         by_slug[s["trend_slug"]].append(s)
 
-    hero = """<p class="eyebrow">Live Evidence &amp; Falsification Tracker</p>
-<h1>Watchlist &amp; Source Checks</h1>
-<p class="lede">Every frontier's append-only evidence timeline, drift status, and falsification trigger. Append new papers or production postmortems via <code>scripts/signal_cli.py add</code> or run <code>scripts/ingest_signals.py --fetch-live</code>.</p>"""
+    hero = f"""<p class="eyebrow">Live Evidence &amp; Falsification Tracker</p>
+<h1>Watchlist &amp; Signal Ledger ({len(signals)} Pinned Signals)</h1>
+<p class="lede">Every trend's append-only evidence timeline, drift status, and falsification trigger. Append new papers or production postmortems via <code>scripts/signal_cli.py add</code> or run <code>scripts/ingest_signals.py --fetch-live</code>.</p>"""
 
     triage_html = ""
     if drift_report:
         ds = drift_report.get("summary", {})
         watch_lis = "".join(
-            f'<li><a href="opportunities.html#{esc(a["slug"])}"><strong>{esc(a["slug"])}</strong></a> <span class="verdict-badge verdict-{esc(a["verdict"])}">{esc(a["verdict"])}</span> — {esc_prose(a["kill_check"])}</li>'
+            f'<li><a href="opportunities.html#{esc(a["slug"])}"><strong>{esc(a["slug"])}</strong></a> <span class="verdict-badge verdict-{esc(a["verdict"])}">{esc(a["verdict"])}</span> — {esc(a["kill_check"])}</li>'
             for a in drift_report.get("bet_watch_alerts", [])
         ) or "<li>No active WATCH/KILL bet escalations.</li>"
         bn_lis = "".join(
-            f'<li><a href="trends/{esc(b["slug"])}.html"><strong>{esc(b["title"])}</strong></a> (needs corroboration) — {esc_prose(b["gap_diagnosis"])}</li>'
+            f'<li><a href="trends/{esc(b["slug"])}.html"><strong>{esc(b["title"])}</strong></a> ({b["signal_count"]} signal) — {esc(b["gap_diagnosis"])}</li>'
             for b in drift_report.get("single_signal_bottlenecks", [])[:6]
-        ) or "<li>All bottlenecked frontiers have multi-source corroboration.</li>"
+        ) or "<li>All bottlenecked trends have multi-signal corroboration.</li>"
         cand_lis = "".join(
             f'<li><code>{esc(c.get("published") or "unverified")}</code> · <a href="{esc(c["url"])}" target="_blank" rel="noopener">{esc(c["title"])}</a> (<code>{esc(c["trend_slug"])}</code>, <code>claims_allowed: false</code>)</li>'
             for c in drift_report.get("candidate_signals", [])[:6]
@@ -568,14 +500,14 @@ def build_watchlist(
   <p class="eyebrow">Automated Frontier Drift &amp; Signal Triage · <code>scripts/ingest_signals.py</code></p>
   <h2>Signal Triage &amp; Drift Radar (Ref: {esc(drift_report.get('reference_signal_date', ''))})</h2>
   <div class="chips" style="margin-bottom:0.8rem">
-    <span class="chip">Early-evidence bottlenecks tracked</span>
-    <span class="chip">Freshness checks active (&ge;30d)</span>
+    <span class="chip"><strong>{ds.get('single_signal_bottlenecks', 0)}</strong> single-signal bottlenecks</span>
+    <span class="chip"><strong>{ds.get('stale_trend_count', 0)}</strong> stale trends (&ge;30d)</span>
     <span class="verdict-badge verdict-WATCH">Bet WATCH alerts: {ds.get('bet_watch_alerts', 0)}</span>
-    <span class="chip">Candidate papers awaiting review</span>
+    <span class="chip"><strong>{ds.get('candidate_signal_count', 0)}</strong> unverified arXiv candidates</span>
   </div>
   <div class="grid">
     <div class="card"><h3>Active Bet Escalations</h3><ul>{watch_lis}</ul></div>
-    <div class="card"><h3>Bottlenecks Needing Corroboration</h3><ul>{bn_lis}</ul></div>
+    <div class="card"><h3>Single-Signal Bottlenecks Needing Evidence</h3><ul>{bn_lis}</ul></div>
     <div class="card"><h3>Candidate Signals Awaiting Meaning Review</h3><ul>{cand_lis}</ul></div>
   </div>
 </section>"""
@@ -590,13 +522,13 @@ def build_watchlist(
             t = trends[slug]
             st = status_by_slug[slug]
             items = "".join(
-                f'<li><code>{esc(s["date"])}</code> · <strong>{esc(s["direction"])}</strong> ({esc(s["institution_type"])}) — {esc_prose(s["summary"])} <code>sha256:{esc(s["source_sha256"][:8])}</code></li>'
+                f'<li><code>{esc(s["date"])}</code> · <strong>{esc(s["direction"])}</strong> ({esc(s["institution_type"])}) — {esc(s["summary"])} <code>sha256:{esc(s["source_sha256"][:8])}</code></li>'
                 for s in by_slug[slug]
             )
             cards.append(f"""<article class="panel watch-card" data-mat="{esc(t['maturity'])}">
   <p class="eyebrow">{esc(theme['title'])} · Drift: <code>{esc(st['drift_status'])}</code> · Maturity: <code>{esc(t['maturity'])}</code></p>
   <h3><a href="trends/{esc(slug)}.html">{esc(t['title'])}</a></h3>
-  <p><strong>Disproof trigger to watch:</strong> {esc_prose(t['why_ladder']['disproof_test'])}</p>
+  <p><strong>Disproof trigger to watch:</strong> {esc(t['why_ladder']['disproof_test'])}</p>
   <ul>{items}</ul>
 </article>""")
 
@@ -674,7 +606,7 @@ document.querySelectorAll('#mat-filters .pill').forEach(btn => {
   <ul>{"".join(candidate_rows) or "<li>No published observation candidates.</li>"}</ul>
 </section>'''
     main = f'{triage_html}{observation_html}<div class="filters" id="mat-filters">{"".join(mat_pills)}</div>{cli_help}{"".join(cards)}{script}'
-    return shell("Watchlist & Source Checks", "watchlist", hero, main, depth=0)
+    return shell("Watchlist & Signal Ledger", "watchlist", hero, main, depth=0)
 
 
 def _render_bet_svg(bars: list[dict]) -> str:
@@ -684,7 +616,7 @@ def _render_bet_svg(bars: list[dict]) -> str:
     bar_max = 260
     height = pad_y * 2 + len(bars) * row_h
     max_val = max((float(b["value"]) for b in bars), default=1.0) or 1.0
-    parts = [f'<svg viewBox="0 0 640 {height}" role="img" aria-label="Laptop simulation benchmark comparison">']
+    parts = [f'<svg viewBox="0 0 640 {height}" role="img" aria-label="Zero-GPU prototype benchmark comparison">']
     for idx, b in enumerate(bars):
         y = pad_y + idx * row_h
         val = max(0.0, float(b["value"]))
@@ -711,9 +643,9 @@ def build_opportunities(bets: list[dict], trends: dict[str, dict], bet_results: 
     verdicts = bet_results.get("verdicts", {})
     bench_count = bet_results.get("benchmark_count", len(by_slug_res))
 
-    hero = """<p class="eyebrow">White-Space Collision Radar</p>
-<h1>Where Two Hard Limits Collide — Concrete Engineering Bets</h1>
-<p class="lede">When two physical or logical walls meet at once, single-field teams miss the interaction. Each memo pins the bounding course ideas, a two-week prototype, and the exact stop rule.</p>"""
+    hero = f"""<p class="eyebrow">White-Space Collision Radar</p>
+<h1>Where Two Hard Limits Collide — and Single-Field Teams Miss the Fix</h1>
+<p class="lede">When two physical or logical limits interact, fixing only one side stalls the whole system. Each memo names the real bottleneck, a fast laptop test, and the exact result that would kill the idea.</p>"""
 
     lim_keys = list(LIMIT_LABELS.keys())
     pair_map: dict[tuple[str, str], list[dict]] = defaultdict(list)
@@ -742,11 +674,11 @@ def build_opportunities(bets: list[dict], trends: dict[str, dict], bet_results: 
         n_watch = verdicts.get("WATCH", 0)
         n_kill = verdicts.get("KILL", 0)
         scoreboard_html = f"""<section class="panel" id="benchmark-scoreboard">
-  <p class="eyebrow">Reproducible Laptop Benchmarks</p>
-  <h2>How Each Engineering Bet Performs in Controlled Tests</h2>
-  <p>Standalone Python simulations stress-testing each engineering bet directly against its stop rule.</p>
+  <p class="eyebrow">Executable Prototype Verification · <code>experiments/run_bets.py</code></p>
+  <h2>Zero-GPU Prototype Benchmark Scoreboard</h2>
+  <p>Pure-Python deterministic simulations stress-testing {bench_count} of {len(bets)} Collision Bet Memos directly against their stated kill criteria.</p>
   <div class="chips">
-    <span class="chip">Controlled laptop benchmarks</span>
+    <span class="chip"><strong>{bench_count} / {len(bets)}</strong> bets benchmarked</span>
     <span class="verdict-badge verdict-PROCEED">PROCEED: {n_proceed}</span>
     <span class="verdict-badge verdict-WATCH">WATCH: {n_watch}</span>
     <span class="verdict-badge verdict-KILL">KILL: {n_kill}</span>
@@ -756,7 +688,7 @@ def build_opportunities(bets: list[dict], trends: dict[str, dict], bet_results: 
     bet_cards = []
     for b in bets:
         bounds = "".join(
-            f'<li><code>{esc(humanize_repo_title(m["repo"]))}</code> — <strong>{esc(m["mechanism"])}</strong>: {esc_prose(m["bound"])}</li>'
+            f'<li><code>{esc(m["repo"])}</code> — <strong>{esc(m["mechanism"])}</strong>: {esc(m["bound"])}</li>'
             for m in b["course_theorems_bounding_it"]
         )
         tlinks = "".join(
@@ -771,27 +703,27 @@ def build_opportunities(bets: list[dict], trends: dict[str, dict], bet_results: 
             svg = _render_bet_svg(res.get("bars", []))
             bench_html = f"""<div class="bet-bench verdict-card-{esc(v)}">
     <div class="bet-bench-head">
-      <strong>Controlled Mechanism Benchmark</strong>
+      <strong>Zero-GPU Prototype Benchmark</strong>
       <span class="verdict-badge verdict-{esc(v)}">{esc(v)}</span>
     </div>
-    <p style="margin:0.25rem 0">{esc_prose(res['summary'])}</p>
-    <p style="margin:0.25rem 0;font-size:0.88rem"><strong>Stop-rule check:</strong> {esc_prose(res['kill_check'])}</p>
+    <p style="margin:0.25rem 0">{esc(res['summary'])}</p>
+    <p style="margin:0.25rem 0;font-size:0.88rem"><strong>Kill-criteria check:</strong> {esc(res['kill_check'])}</p>
     {svg}
   </div>"""
         bet_cards.append(f"""<article class="panel" id="{esc(b['slug'])}">
-  <p class="eyebrow">Collision Bet · <code>{esc(LIMIT_LABELS.get(b['colliding_limits'][0], b['colliding_limits'][0]))}</code> × <code>{esc(LIMIT_LABELS.get(b['colliding_limits'][1], b['colliding_limits'][1]))}</code></p>
+  <p class="eyebrow">Collision Bet · <code>{esc(b['colliding_limits'][0])}</code> × <code>{esc(b['colliding_limits'][1])}</code> · <code>{esc(b['review_status'])}</code></p>
   <h3>{esc(b['title'])}</h3>
-  <p><strong>Hypothesis:</strong> {esc_prose(b['hypothesis'])}</p>
-  <p><strong>Why white space:</strong> {esc_prose(b['why_unexplored_white_space'])}</p>
+  <p><strong>Hypothesis:</strong> {esc(b['hypothesis'])}</p>
+  <p><strong>Why white space:</strong> {esc(b['why_unexplored_white_space'])}</p>
   <h4>Bounding Course Mechanisms</h4>
   <ul>{bounds}</ul>
-  <p><strong>2-Week Falsifiable Prototype:</strong> {esc_prose(b['two_week_prototype'])}</p>
-  <p><strong>Stop Rule:</strong> {esc_prose(b['kill_criteria'])}</p>
+  <p><strong>2-Week Falsifiable Prototype:</strong> {esc(b['two_week_prototype'])}</p>
+  <p><strong>Kill Criteria:</strong> {esc(b['kill_criteria'])}</p>
   {bench_html}
   <div class="chips">{tlinks}</div>
 </article>""")
 
-    main = f'{scoreboard_html}<h2>Where Limits Collide Across Fields</h2><div class="table-wrap"><table><thead>{header}</thead><tbody>{"".join(matrix_rows)}</tbody></table></div><h2>Engineering &amp; Product Bet Memos</h2>{"".join(bet_cards)}'
+    main = f'{scoreboard_html}<h2>6×6 Limit-Collision Matrix</h2><div class="table-wrap"><table><thead>{header}</thead><tbody>{"".join(matrix_rows)}</tbody></table></div><h2>Research &amp; Product Bet Memos</h2>{"".join(bet_cards)}'
     return shell("Collision Bets", "opportunities", hero, main, depth=0)
 
 
@@ -809,50 +741,36 @@ def build_digest(
     lim_counts = Counter(t["why_ladder"]["fundamental_limit"] for t in trends.values())
     hero = """<p class="eyebrow">Executive Snapshot</p>
 <h1>Signal Desk Digest</h1>
-<p class="lede">Portfolio-level view of maturity stages, fundamental-limit concentration, laptop simulation bet benchmark verdicts, review-gate completion, and active falsification bottlenecks.</p>"""
+<p class="lede">Portfolio-level view of maturity stages, fundamental-limit concentration, zero-GPU bet benchmark verdicts, review-gate completion, and active falsification bottlenecks.</p>"""
     bottlenecks = [t for t in trends.values() if t["maturity"] == "bottlenecked"]
     bn_lis = "".join(
-        f'<li><a href="trends/{esc(t["slug"])}.html"><strong>{esc(t["title"])}</strong></a> — {esc_prose(t["three_lenses"]["gap_diagnosis"])}</li>'
+        f'<li><a href="trends/{esc(t["slug"])}.html"><strong>{esc(t["title"])}</strong></a> — {esc(t["three_lenses"]["gap_diagnosis"])}</li>'
         for t in bottlenecks
     )
-    mat_descriptions = {
-        "emerging": "Early university proofs & initial lab prototypes",
-        "inflecting": "Crossing from research demos into production trials",
-        "deploying": "Live enterprise adoption with active operational trade-offs",
-        "bottlenecked": "Stalled by a hard physical, memory, or verification wall",
-    }
-    mat_lis = "".join(
-        f"<li><strong>{esc(k)}</strong> — {esc(mat_descriptions.get(k, 'Active frontier stage'))}</li>"
-        for k in sorted(mat_counts.keys())
-    )
-    lim_lis = "".join(
-        f"<li><strong>{esc(LIMIT_INSIGHT_HEADINGS.get(k, LIMIT_LABELS.get(k, k)))}</strong></li>"
-        for k, _ in lim_counts.most_common()
-    )
+    mat_lis = "".join(f"<li><strong>{esc(k)}</strong>: {v} trends</li>" for k, v in sorted(mat_counts.items()))
+    lim_lis = "".join(f"<li><strong>{esc(LIMIT_LABELS.get(k, k))}</strong>: {v} trends</li>" for k, v in lim_counts.most_common())
     main = f"""<div class="grid">
-  <section class="card"><h3>Maturity Stages</h3><ul>{mat_lis}</ul></section>
-  <section class="card"><h3>Six Binding Physical &amp; Logical Walls</h3><ul>{lim_lis}</ul></section>
-  <section class="card"><h3>Verification &amp; Evidence Discipline</h3><ul>
-    <li>Every brief pairs university theory, lab scaling, and live production reality</li>
-    <li>Primary source hashes and inspection scopes pinned before publication</li>
-    <li>Human meaning-review gate separates verified proofs from open drafts</li>
-    <li>Engineering bets tested via reproducible laptop simulations (<strong>{verdicts.get('PROCEED', 0)} PROCEED</strong>, <strong>{verdicts.get('WATCH', 0)} WATCH</strong>, <strong>{verdicts.get('KILL', 0)} KILL</strong>)</li>
+  <section class="card"><h3>Maturity Breakdown</h3><ul>{mat_lis}</ul></section>
+  <section class="card"><h3>Fundamental-Limit Concentration</h3><ul>{lim_lis}</ul></section>
+  <section class="card"><h3>What This Digest Tracks</h3><ul>
+    <li>Every claim is anchored to a verified source and an explicit disproof test.</li>
+    <li>Active bottlenecks highlight where real-world deployment still breaks despite lab demos.</li>
+    <li>All drafts remain under human review until independently verified.</li>
   </ul></section>
 </div>
 <section class="panel" style="margin-top:1.2rem">
-  <h2>Active Bottlenecked Frontiers</h2>
+  <h2>Where Production Systems Currently Stall</h2>
   <ul>{bn_lis}</ul>
 </section>"""
     return shell("Signal Digest", "digest", hero, main, depth=0)
 
 
 def build_course_bridge(graph: dict) -> str:
-    hero = f"""<p class="eyebrow">Cross-Course Foundations</p>
-<h1>How University Course Ideas Explain Modern AI Bottlenecks</h1>
-<p class="lede">Foundational proofs and mechanisms from leading university courses, organized by the six physical and logical limits they explain.</p>
-<p class="hs-note">{harvest_note_html(graph)}</p>"""
+    hero = """<p class="eyebrow">First-Principles Foundations</p>
+<h1>How Deep Course Principles Explain Why Modern AI Breaks</h1>
+<p class="lede">Every frontier engineering wall traces back to a classic mathematical, physical, or systems principle — organized by the exact hard limit it explains.</p>"""
     repo_cards = "".join(
-        f'<div class="card"><h3><a href="{esc(r["repo_url"])}" target="_blank" rel="noopener">{esc(humanize_repo_title(r["repo"]))}</a></h3><p>Foundational lessons · <a href="https://mehtama1234.github.io/{esc(r["repo"])}/" target="_blank" rel="noopener">Open Course Guide &rarr;</a></p></div>'
+        f'<div class="card"><h3><a href="{esc(r["repo_url"])}" target="_blank" rel="noopener">{esc(r["repo"])}</a></h3><p><a href="https://mehtama1234.github.io/{esc(r["repo"])}/" target="_blank" rel="noopener">Open First-Principles Study Guide &rarr;</a></p></div>'
         for r in graph["repos"]
     )
     by_limit: dict[str, list[dict]] = defaultdict(list)
@@ -863,15 +781,14 @@ def build_course_bridge(graph: dict) -> str:
     for lim, label in LIMIT_LABELS.items():
         items = by_limit.get(lim, [])
         lis = "".join(
-            f'<li><a href="{esc(e["packet_url"])}" target="_blank" rel="noopener"><strong>{esc(e["title"])}</strong></a> <span class="chip">{esc(humanize_repo_title(e["repo"]))}</span> — {esc_prose(e["question"][:160])}</li>'
+            f'<li><a href="{esc(e["packet_url"])}" target="_blank" rel="noopener"><strong>{esc(e["title"])}</strong></a> <code>{esc(e["repo"])}</code> — {esc(e["question"][:160])}</li>'
             for e in items[:30]
         )
-        more = "<p><em>Additional foundational lessons in this limit are indexed in Master Search.</em></p>" if len(items) > 30 else ""
-        heading = LIMIT_INSIGHT_HEADINGS.get(lim, label)
-        limit_sections.append(f'<section class="panel"><h2 id="limit-{esc(lim)}">{esc(heading)}</h2><ul>{lis}</ul>{more}</section>')
+        more = ""
+        limit_sections.append(f'<section class="panel"><h2 id="limit-{esc(lim)}">{esc(label)}</h2><ul>{lis}</ul>{more}</section>')
 
-    main = f'<h2>University Courses Behind the Atlas</h2><div class="grid">{repo_cards}</div><h2>Foundational Lessons Grouped by What Limits Them</h2>{"".join(limit_sections)}'
-    return shell("Course Foundations Portal", "bridge", hero, main, depth=0)
+    main = f'<h2>Connected First-Principles Courses</h2><div class="grid">{repo_cards}</div><h2>Concepts Grouped by Hard Limit</h2>{"".join(limit_sections)}'
+    return shell("Course Bridge", "bridge", hero, main, depth=0)
 
 
 def build_trend_page(theme: dict, t: dict, trend_signals: list[dict]) -> str:
@@ -885,20 +802,20 @@ def build_trend_page(theme: dict, t: dict, trend_signals: list[dict]) -> str:
     lab_html = lab_container_html(lab_id) if lab_id else ""
 
     hero = f"""<p class="eyebrow">{esc(theme['title'])} · {esc(LIMIT_LABELS.get(lim, lim))} · {esc(t['maturity'])}</p>
-<h1>{esc_prose(t['title'])}</h1>
-<p class="lede">{esc_prose(l1['question_and_purpose'])}</p>"""
+<h1>{esc(t['title'])}</h1>
+<p class="lede">{esc(l1['question_and_purpose'])}</p>"""
 
     everyday = "".join(f'<span class="chip">{esc(w)}</span>' for w in l1["everyday_words"])
     terms = "".join(
-        f'<tr><td><code>{esc(item["term"])}</code></td><td>{esc_prose(item["plain_anchor"])}</td><td>{esc_prose(item["role"])}</td></tr>'
+        f'<tr><td><code>{esc(item["term"])}</code></td><td>{esc(item["plain_anchor"])}</td><td>{esc(item["role"])}</td></tr>'
         for item in l3["precise_terms"]
     )
     anchors = "".join(
-        f'<li><a href="https://github.com/mehtama1234/{esc(a["repo"])}/blob/HEAD/{esc(a["path"])}" target="_blank" rel="noopener">{esc(humanize_repo_title(a["repo"]))} · <code>{esc(a["path"])}</code></a> — {esc_prose(a["why"])}</li>'
+        f'<li><a href="https://github.com/mehtama1234/{esc(a["repo"])}/blob/HEAD/{esc(a["path"])}" target="_blank" rel="noopener"><code>{esc(a["repo"])}/{esc(a["path"])}</code></a> — {esc(a["why"])}</li>'
         for a in l3["course_anchors"]
     )
     sig_rows = "".join(
-        f'<li><code>{esc(s["date"])}</code> · <strong>{esc(s["direction"])}</strong> ({esc(s["institution_type"])}) — {esc_prose(s["summary"])}</li>'
+        f'<li><code>{esc(s["date"])}</code> · <strong>{esc(s["direction"])}</strong> ({esc(s["institution_type"])}) — {esc(s["summary"])}</li>'
         for s in trend_signals
     )
 
@@ -912,7 +829,7 @@ def build_trend_page(theme: dict, t: dict, trend_signals: list[dict]) -> str:
   </div>
 </section>"""
 
-    main = f"""<div class="banner"><strong>Review Gate:</strong> <code>{esc(t['review_status'])}</code> · <code>claims_allowed: {str(t['claims_allowed']).lower()}</code> · Pinned source: {esc(humanize_repo_title(t['source_repo']))} · <code>{esc(t['source_path'])}</code> (<code>sha256: {esc(t['source_sha256'][:12])}…</code>, {esc(t['inspection_scope'])}) · <a href="../workbench.html">Review in Workbench →</a></div>
+    main = f"""<div class="banner"><strong>Review Gate:</strong> <code>{esc(t['review_status'])}</code> · <code>claims_allowed: {str(t['claims_allowed']).lower()}</code> · Pinned source: <code>{esc(t['source_repo'])}/{esc(t['source_path'])}</code> (<code>sha256: {esc(t['source_sha256'][:12])}…</code>, {esc(t['inspection_scope'])}) · <a href="../workbench.html">Review in Workbench →</a></div>
 
 {plates_html}
 
@@ -920,54 +837,54 @@ def build_trend_page(theme: dict, t: dict, trend_signals: list[dict]) -> str:
   <p class="eyebrow">Three-Lens Triangulation</p>
   <h2>Academia · Industrial Lab · Industry Reality</h2>
   <div class="lens-grid">
-    <div class="lens"><h3>Academia Signal</h3><p>{esc_prose(tl['academia_signal'])}</p></div>
-    <div class="lens"><h3>Industrial Lab Signal</h3><p>{esc_prose(tl['industrial_lab_signal'])}</p></div>
-    <div class="lens"><h3>Industry Deployment Signal</h3><p>{esc_prose(tl['industry_signal'])}</p></div>
+    <div class="lens"><h3>Academia Signal</h3><p>{esc(tl['academia_signal'])}</p></div>
+    <div class="lens"><h3>Industrial Lab Signal</h3><p>{esc(tl['industrial_lab_signal'])}</p></div>
+    <div class="lens"><h3>Industry Deployment Signal</h3><p>{esc(tl['industry_signal'])}</p></div>
   </div>
-  <p><strong>Gap diagnosis:</strong> {esc_prose(tl['gap_diagnosis'])}</p>
+  <p><strong>Gap diagnosis:</strong> {esc(tl['gap_diagnosis'])}</p>
 </section>
 
 {lab_html}
 
 <section class="panel">
-  <p class="eyebrow">5-Rung Why-Ladder</p>
-  <h2>Down to the Fundamental Limit ({esc(LIMIT_LABELS.get(lim, lim))})</h2>
+  <p class="eyebrow">Root-Cause Analysis</p>
+  <h2>Five Steps Down to the Root Limit ({esc(LIMIT_LABELS.get(lim, lim))})</h2>
   <ol>
-    <li><strong>What changed:</strong> {esc_prose(wl['what_changed'])}</li>
-    <li><strong>Why it helps:</strong> {esc_prose(wl['why_it_helps'])}</li>
-    <li><strong>Why that matters ({esc(lim)}):</strong> {esc_prose(wl['why_that_matters'])}</li>
-    <li><strong>Simple picture:</strong> {esc_prose(wl['simple_picture'])}</li>
-    <li><strong>Disproof / plateau test:</strong> {esc_prose(wl['disproof_test'])}</li>
+    <li><strong>What changed:</strong> {esc(wl['what_changed'])}</li>
+    <li><strong>Why it helps:</strong> {esc(wl['why_it_helps'])}</li>
+    <li><strong>Why that matters ({esc(lim)}):</strong> {esc(wl['why_that_matters'])}</li>
+    <li><strong>Simple picture:</strong> {esc(wl['simple_picture'])}</li>
+    <li><strong>Disproof / plateau test:</strong> {esc(wl['disproof_test'])}</li>
   </ol>
 </section>
 
 <section class="panel">
-  <p class="eyebrow">MML 3-Layer Plain-Language Brief</p>
-  <h2>Layer 1 — Everyday Words First</h2>
+  <p class="eyebrow">Plain-Language Explanation</p>
+  <h2>The Core Answer in Everyday Words</h2>
   <div class="chips">{everyday}</div>
-  <p><strong>Plain answer:</strong> {esc_prose(l1['layer_1_plain_answer'])}</p>
-  <p><strong>What flips the answer:</strong> {esc_prose(l1['answer_changing_condition'])}</p>
-  <h3>Layer 2 — Familiar Analogy &amp; Transfer</h3>
-  <p><strong>Familiar situation:</strong> {esc_prose(l2['familiar_situation'])}</p>
-  <p><strong>What the analogy does not preserve:</strong> {esc_prose(l2['what_analogy_does_not_preserve'])}</p>
-  <p><strong>Transfer puzzle:</strong> {esc_prose(l2['transfer']['prompt'])}</p>
+  <p><strong>Plain answer:</strong> {esc(l1['layer_1_plain_answer'])}</p>
+  <p><strong>What flips the answer:</strong> {esc(l1['answer_changing_condition'])}</p>
+  <h3>Where This Applies — and Where It Stops</h3>
+  <p><strong>Familiar situation:</strong> {esc(l2['familiar_situation'])}</p>
+  <p><strong>What the comparison does not preserve:</strong> {esc(l2['what_analogy_does_not_preserve'])}</p>
+  <p><strong>Transfer puzzle:</strong> {esc(l2['transfer']['prompt'])}</p>
   <ul>
-    <li><strong>Strong:</strong> {esc_prose(l2['transfer']['rubric']['strong'])}</li>
-    <li><strong>Partial:</strong> {esc_prose(l2['transfer']['rubric']['partial'])}</li>
-    <li><strong>Misconception:</strong> {esc_prose(l2['transfer']['rubric']['misconception'])}</li>
+    <li><strong>Strong:</strong> {esc(l2['transfer']['rubric']['strong'])}</li>
+    <li><strong>Partial:</strong> {esc(l2['transfer']['rubric']['partial'])}</li>
+    <li><strong>Misconception:</strong> {esc(l2['transfer']['rubric']['misconception'])}</li>
   </ul>
-  <h3>Layer 3 — Precise Terms, Course Anchors &amp; Scope Limits</h3>
+  <h3>Technical Terms, Course Foundations &amp; Scope Limits</h3>
   <div class="table-wrap"><table><thead><tr><th>Term</th><th>Plain Anchor</th><th>Technical Role</th></tr></thead><tbody>{terms}</tbody></table></div>
-  <h4>Course Anchors</h4>
+  <h4>Course Foundations</h4>
   <ul>{anchors}</ul>
-  <p><strong>Scope limits:</strong> {esc_prose(l3['evidence']['scope_limits'])}</p>
+  <p><strong>Scope limits:</strong> {esc(l3['evidence']['scope_limits'])}</p>
 </section>
 
 <section class="panel">
   <p class="eyebrow">Signal Timeline</p>
   <h3>Pinned Evidence Signals</h3>
   <ul>{sig_rows}</ul>
-  <p><a href="../watchlist.html">Open full Watchlist &amp; Source Checks →</a></p>
+  <p><a href="../watchlist.html">Open full Watchlist &amp; Signal Ledger →</a></p>
 </section>"""
     return shell(t["title"], "index", hero, main, depth=1, extra_js="labs.js")
 
@@ -987,18 +904,12 @@ def build_world_models_radar(
     wm_slugs = [sub["slug"] for th in wm_themes for sub in th["subthemes"]]
     wm_bets = [b for b in bets if any(tid in wm_theme_ids for tid in b.get("themes_bridged", []))]
 
-    hero = """<p class="eyebrow">End-to-End World Models Radar · Academia · Industrial Labs · Industry</p>
-<h1>World Models End-to-End: Mechanisms, Production Verticals &amp; Evaluation</h1>
-<p class="lede">Unifies core world-model mechanisms (UPenn CIS 6280, AA203, RL), industrial-lab &amp; production verticals (Waymo World Model / Genie 3, NVIDIA Cosmos, Wayve GAIA, DeepMind GenCast, AIDO Cell, CWM/WorldCoder), and physics/control evaluation (WorldMark, Physics-IQ Verified, WorldModelBench, WorldScore) into one living 3-lens radar.</p>
-<div class="stats">
-  <div class="stat"><strong>3 Lenses</strong><span>Academia · Labs · Industry</span></div>
-  <div class="stat"><strong>10 Hz → 500 Hz</strong><span>Control &amp; Physics Loop Gap</span></div>
-  <div class="stat"><strong>6 Limits</strong><span>Physical &amp; Verification Walls</span></div>
-  <div class="stat"><strong>Disproof Tests</strong><span>Falsifiable Engineering Bets</span></div>
-</div>"""
+    hero = """<p class="eyebrow">World Models Radar · Academia · Research Labs · Production</p>
+<h1>Why Realistic Video Is Not Physics — and What Actually Makes World Models Work</h1>
+<p class="lede">Connects first-principles control and world-model mechanisms with real industrial deployments (autonomous driving, robotics, weather, biology, and code) and the exact physical benchmarks that expose rollout drift.</p>"""
 
     sections = [
-        f'<div class="banner"><strong>Course Grounding:</strong> First-principles lecture derivations &amp; core syllabus resources live in <a href="https://github.com/mehtama1234/upenn-cis6280-world-models-concepts-research" target="_blank" rel="noopener">{esc(humanize_repo_title("upenn-cis6280-world-models-concepts-research"))}</a>; this Radar tracks cross-ecosystem Academia · Industrial Lab · Industry signals and falsification tests.</div>'
+        '<div class="banner"><strong>First-Principles Foundations:</strong> Detailed lecture derivations live in <a href="https://github.com/mehtama1234/upenn-cis6280-world-models-concepts-research" target="_blank" rel="noopener"><code>upenn-cis6280-world-models-concepts-research</code></a>; this Radar tracks research breakthroughs, industrial systems, and explicit disproof tests.</div>'
     ]
     for th in wm_themes:
         rows = []
@@ -1007,16 +918,18 @@ def build_world_models_radar(
             t = trends[slug]
             tl = t["three_lenses"]
             lim = t["why_ladder"]["fundamental_limit"]
+            n_sig = len(by_slug_sigs[slug])
             rows.append(f"""<tr>
   <td>
     <strong><a href="trends/{esc(slug)}.html">{esc(t['title'])}</a></strong><br/>
     <span class="chip limit">{esc(LIMIT_LABELS.get(lim, lim))}</span>
     <span class="chip maturity">{esc(t['maturity'])}</span>
+    <span class="chip">{n_sig} signals</span>
   </td>
-  <td>{esc_prose(tl['academia_signal'])}</td>
-  <td>{esc_prose(tl['industrial_lab_signal'])}</td>
-  <td>{esc_prose(tl['industry_signal'])}</td>
-  <td><strong>{esc_prose(tl['gap_diagnosis'])}</strong></td>
+  <td>{esc(tl['academia_signal'])}</td>
+  <td>{esc(tl['industrial_lab_signal'])}</td>
+  <td>{esc(tl['industry_signal'])}</td>
+  <td><strong>{esc(tl['gap_diagnosis'])}</strong></td>
 </tr>""")
         sections.append(f"""<section class="theme-block">
   <div class="theme-head">
@@ -1036,8 +949,8 @@ def build_world_models_radar(
         bet_cards.append(f"""<article class="card">
   <p class="eyebrow">{esc(b['colliding_limits'][0])} × {esc(b['colliding_limits'][1])}</p>
   <h3>{esc(b['title'])}</h3>
-  <p>{esc_prose(b['hypothesis'])}</p>
-  <p><strong>When this breaks:</strong> {esc_prose(b['kill_criteria'])}</p>
+  <p>{esc(b['hypothesis'])}</p>
+  <p><strong>Kill criteria:</strong> {esc(b['kill_criteria'])}</p>
   <p><a class="chip" href="opportunities.html">Open Collision Bets →</a></p>
 </article>""")
     sections.append(f"""<section class="theme-block">

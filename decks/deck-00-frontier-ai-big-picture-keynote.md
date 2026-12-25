@@ -33,8 +33,8 @@ Adding compute or instructions only helps if the system was actually short on ma
 > **Speaker Notes:** Ask the audience how often their team added more chips or longer prompts to fix a failure, and how often the gain stopped soon after. That happens whenever the chosen fix does not act on the limit that actually holds the system back.
 
 ---
-## 3. All Tracked Frontier Trends Map Onto Six Hard Limits
-*Distribution Across the Field*
+## 3. Six Physical and Logical Walls Explain Why AI Stalls
+*Every major failure traces back to one of six concrete limits*
 
 **Why can no single engineering fix solve every slowest step across modern AI?**
 
@@ -190,10 +190,10 @@ Causal scaling laws—memory wire speed ratios, noisy-grader selection bias, and
 
 Writing down limits only helps when software enforces them—by pinning evidence hashes, scheduling around memory speed, locking agent permissions, checking 3D contact forces, and encoding physical symmetries.
 
-- AtlasOS links every paper and trend to its exact source file with a SHA-256 fingerprint and holds claims until human review.
-- FabricOS cuts memory waiting time using compact numbers, tight memory packing, and grouped serving.
-- AgentOS runs coding and operations agents behind hard permission limits and automatic checkers.
-- World-Action OS and Autonomous Science OS enforce 3D contact-force limits and physical symmetry laws across 7 passing Python reference prototypes.
+- Evidence & Verification links every paper and trend to its exact source file with a SHA-256 fingerprint and holds claims until human review.
+- Fast Memory & Chips cuts memory waiting time using compact numbers, tight memory packing, and grouped serving.
+- Checked Code & Safe Tools runs coding and operations agents behind hard permission limits and automatic checkers.
+- Safe Robotics & 3D Physics and Law-Guided Science enforce 3D contact-force limits and physical symmetry laws across 7 passing Python reference prototypes.
 
 > **Speaker Notes:** Each of the five platform plans has a small working reference program in Python inside the prototypes folder, with all 7 reference programs passing their automated tests.
 

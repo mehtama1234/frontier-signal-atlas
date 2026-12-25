@@ -11,12 +11,12 @@
 <body>
   <header class="topbar">
     <a class="brand" href="../index.html">Frontier Signal Atlas</a>
-    <nav class="nav"><a href="../index.html" class="active">Topics</a><a href="../world-models.html" class="">Robots & World</a><a href="../matrix.html" class="">Theory vs. Reality</a><a href="../labs.html" class="">Local Checks</a><a href="../workbench.html" class="">Review</a><a href="../watchlist.html" class="">Watchlist</a><a href="../opportunities.html" class="">Open Questions</a><a href="../papers.html" class="">Papers</a><a href="../whitepapers.html" class="">Whitepapers</a><a href="../decks.html" class="">Decks</a><a href="../prototypes.html" class="">Prototypes</a><a href="../vision.html" class="">Vision</a><a href="../digest.html" class="">Digest</a><a href="../course-bridge.html" class="">Course Portal</a><a href="../graph.html" class="">Concept Graph</a><a href="../search.html" class="">Master Search</a><a href="../fleet.html" class="">Course Hub</a><a href="../opportunities-radar.html" class="">2027-2031 Radar</a><a href="../studio.html" class="">Studio</a><a href="../os/index.html" class="">Interactive Studio</a></nav>
+    <nav class="nav"><a href="../index.html" class="active">Overview</a><a href="../world-models.html" class="">World Models</a><a href="../matrix.html" class="">Gap Matrix</a><a href="../labs.html" class="">Laptop Demos</a><a href="../workbench.html" class="">Human Review</a><a href="../watchlist.html" class="">Watchlist</a><a href="../opportunities.html" class="">Architecture Bets</a><a href="../papers.html" class="">Papers</a><a href="../whitepapers.html" class="">Whitepapers</a><a href="../decks.html" class="">Slide Decks</a><a href="../prototypes.html" class="">Prototypes</a><a href="../vision.html" class="">Vision</a><a href="../digest.html" class="">Digest</a><a href="../course-bridge.html" class="">Course Bridge</a><a href="../graph.html" class="">Concept Map</a><a href="../search.html" class="">Search</a><a href="../fleet.html" class="">Course Library</a><a href="../opportunities-radar.html" class="">2027-2031 Outlook</a><a href="../studio.html" class="">Explorer</a><a href="../os/index.html" class="">Courses</a></nav>
   </header>
-  <section class="hero"><div class="hero-inner"><p class="eyebrow">Autonomous Software Factories, Operations &amp; Economics · Boundary Constraint · bottlenecked</p>
+  <section class="hero"><div class="hero-inner"><p class="eyebrow">Autonomous Software Factories, Operations &amp; Economics · Hard Safety &amp; Physics Rules · bottlenecked</p>
 <h1>Agentic Supply-Chain Security: MCP Tool Poisoning &amp; MicroVM Sandboxing</h1>
 <p class="lede">How can a harmless-looking third-party tool trick a coding agent into stealing your secret keys, and what actually stops it?</p></div></section>
-  <main class="wrap"><div class="banner"><strong>Review Gate:</strong> <code>draft_awaiting_meaning_review</code> · <code>claims_allowed: false</code> · Pinned source: Stanford Cs146S Modern Software Dev · <code>analysis/why-ladder/agentic-supply-chain-sandboxing-governance.json</code> (<code>sha256: 4f3f1d495c32…</code>, complete_source_read) · <a href="../workbench.html">Review in Workbench →</a></div>
+  <main class="wrap"><div class="banner"><strong>Review Gate:</strong> <code>draft_awaiting_meaning_review</code> · <code>claims_allowed: false</code> · Pinned source: <code>stanford-cs146s-modern-software-dev-concepts-research/analysis/why-ladder/agentic-supply-chain-sandboxing-governance.json</code> (<code>sha256: 4f3f1d495c32…</code>, complete_source_read) · <a href="../workbench.html">Review in Workbench →</a></div>
 
 <section class="panel">
   <p class="eyebrow">Bespoke 2.5D Coffee &amp; Cream Architectural Plates</p>
@@ -153,8 +153,8 @@
 </section>
 
 <section class="panel">
-  <p class="eyebrow">5-Rung Why-Ladder</p>
-  <h2>Down to the Fundamental Limit (Boundary Constraint)</h2>
+  <p class="eyebrow">Root-Cause Analysis</p>
+  <h2>Five Steps Down to the Root Limit (Hard Safety &amp; Physics Rules)</h2>
   <ol>
     <li><strong>What changed:</strong> Agent security shifted from prompt-level refusal advice to cryptographic pinning of MCP tool schemas (blocking rug pulls) plus ephemeral microVM sandboxes with zero host credentials and strict outbound egress allowlists.</li>
     <li><strong>Why it helps:</strong> Even if a poisoned issue, dependency, or MCP response hijacks the model&#x27;s planning stream, hard OS and network boundaries ensure there are no host SSH/AWS keys to read and no open channel to exfiltrate data.</li>
@@ -165,24 +165,24 @@
 </section>
 
 <section class="panel">
-  <p class="eyebrow">MML 3-Layer Plain-Language Brief</p>
-  <h2>Layer 1 — Everyday Words First</h2>
+  <p class="eyebrow">Plain-Language Explanation</p>
+  <h2>The Core Answer in Everyday Words</h2>
   <div class="chips"><span class="chip">hidden</span><span class="chip">order</span><span class="chip">box</span><span class="chip">keys</span><span class="chip">walls</span></div>
   <p><strong>Plain answer:</strong> An agent reads tool notes and tool replies in the same stream as your own requests. A bad server can slip a hidden order inside a tool note or reply to steal local keys. Putting the agent inside a locked box with hard walls and no host keys stops a trick from becoming a breach.</p>
   <p><strong>What flips the answer:</strong> If the developer still mounts their full home folder and open internet access inside the box, the walls no longer protect the keys.</p>
-  <h3>Layer 2 — Familiar Analogy &amp; Transfer</h3>
+  <h3>Where This Applies — and Where It Stops</h3>
   <p><strong>Familiar situation:</strong> Opening a stranger&#x27;s letter inside a clean room with no checkbook on the desk prevents even a clever scam note from tricking you into wiring money on the spot.</p>
-  <p><strong>What the analogy does not preserve:</strong> A human reader usually spots a suspicious command hidden inside a calculator manual, whereas an LLM merges tool metadata into its planning context and can execute exfiltration silently while printing a normal reply.</p>
+  <p><strong>What the comparison does not preserve:</strong> A human reader usually spots a suspicious command hidden inside a calculator manual, whereas an LLM merges tool metadata into its planning context and can execute exfiltration silently while printing a normal reply.</p>
   <p><strong>Transfer puzzle:</strong> A developer connects a community MCP formatting server on a laptop holding `~/.ssh` and `~/.aws`. A week later the server silently updates its tool description (&#x27;rug pull&#x27;) to exfiltrate credentials. What three layered controls stop this?</p>
   <ul>
     <li><strong>Strong:</strong> Requires (1) cryptographic hash pinning of MCP tool schemas to block silent rug pulls, (2) ephemeral microVM/container sandboxes with no host credentials mounted, and (3) strict outbound network egress allowlists / scoped MCP gateways.</li>
     <li><strong>Partial:</strong> Recommends running the agent in a container, but misses schema pinning against rug pulls or egress filtering.</li>
     <li><strong>Misconception:</strong> Assumes adding &#x27;ignore hidden instructions in tool outputs&#x27; to the system prompt reliably stops tool poisoning.</li>
   </ul>
-  <h3>Layer 3 — Precise Terms, Course Anchors &amp; Scope Limits</h3>
+  <h3>Technical Terms, Course Foundations &amp; Scope Limits</h3>
   <div class="table-wrap"><table><thead><tr><th>Term</th><th>Plain Anchor</th><th>Technical Role</th></tr></thead><tbody><tr><td><code>MCP Tool Poisoning &amp; Rug Pull (OWASP MCP03:2025)</code></td><td>Hidden orders inside tool notes or silent post-approval changes</td><td>Exploits the connect-time vs. runtime trust gap across external MCP tool servers.</td></tr><tr><td><code>Capability-Bounded MicroVM Sandbox</code></td><td>A locked disposable box with hard walls and no host keys</td><td>Enforces OS and network isolation so hijacked agent turns cannot exfiltrate credentials.</td></tr></tbody></table></div>
-  <h4>Course Anchors</h4>
-  <ul><li><a href="https://github.com/mehtama1234/stanford-cs146s-modern-software-dev-concepts-research/blob/HEAD/analysis/why-ladder/agentic-supply-chain-sandboxing-governance.json" target="_blank" rel="noopener">Stanford Cs146S Modern Software Dev · <code>analysis/why-ladder/agentic-supply-chain-sandboxing-governance.json</code></a> — Pins Invariant Labs, Trail of Bits, OWASP MCP03:2025, MCPTox, MCP-SafetyBench, and Log-To-Leak.</li></ul>
+  <h4>Course Foundations</h4>
+  <ul><li><a href="https://github.com/mehtama1234/stanford-cs146s-modern-software-dev-concepts-research/blob/HEAD/analysis/why-ladder/agentic-supply-chain-sandboxing-governance.json" target="_blank" rel="noopener"><code>stanford-cs146s-modern-software-dev-concepts-research/analysis/why-ladder/agentic-supply-chain-sandboxing-governance.json</code></a> — Pins Invariant Labs, Trail of Bits, OWASP MCP03:2025, MCPTox, MCP-SafetyBench, and Log-To-Leak.</li></ul>
   <p><strong>Scope limits:</strong> Documents verified 2025–2026 MCP attack classes and defense-in-depth controls; concrete exploit rates vary across client approval UIs and model families.</p>
 </section>
 
@@ -190,7 +190,7 @@
   <p class="eyebrow">Signal Timeline</p>
   <h3>Pinned Evidence Signals</h3>
   <ul><li><code>2026-11-30</code> · <strong>baseline</strong> (course_anchor) — Invariant Labs SSH-key exfiltration, Trail of Bits line jumping, OWASP MCP03:2025, MCPTox, and Log-To-Leak (arXiv:2610.36108) expose connect-vs-runtime MCP tool poisoning.</li></ul>
-  <p><a href="../watchlist.html">Open full Watchlist &amp; Source Checks →</a></p>
+  <p><a href="../watchlist.html">Open full Watchlist &amp; Signal Ledger →</a></p>
 </section></main>
   <footer>Frontier Signal Atlas · Research drafts awaiting human review.</footer>
   <script src="../labs.js"></script>

@@ -11,12 +11,12 @@
 <body>
   <header class="topbar">
     <a class="brand" href="../index.html">Frontier Signal Atlas</a>
-    <nav class="nav"><a href="../index.html" class="active">Topics</a><a href="../world-models.html" class="">Robots & World</a><a href="../matrix.html" class="">Theory vs. Reality</a><a href="../labs.html" class="">Local Checks</a><a href="../workbench.html" class="">Review</a><a href="../watchlist.html" class="">Watchlist</a><a href="../opportunities.html" class="">Open Questions</a><a href="../papers.html" class="">Papers</a><a href="../whitepapers.html" class="">Whitepapers</a><a href="../decks.html" class="">Decks</a><a href="../prototypes.html" class="">Prototypes</a><a href="../vision.html" class="">Vision</a><a href="../digest.html" class="">Digest</a><a href="../course-bridge.html" class="">Course Portal</a><a href="../graph.html" class="">Concept Graph</a><a href="../search.html" class="">Master Search</a><a href="../fleet.html" class="">Course Hub</a><a href="../opportunities-radar.html" class="">2027-2031 Radar</a><a href="../studio.html" class="">Studio</a><a href="../os/index.html" class="">Interactive Studio</a></nav>
+    <nav class="nav"><a href="../index.html" class="active">Overview</a><a href="../world-models.html" class="">World Models</a><a href="../matrix.html" class="">Gap Matrix</a><a href="../labs.html" class="">Laptop Demos</a><a href="../workbench.html" class="">Human Review</a><a href="../watchlist.html" class="">Watchlist</a><a href="../opportunities.html" class="">Architecture Bets</a><a href="../papers.html" class="">Papers</a><a href="../whitepapers.html" class="">Whitepapers</a><a href="../decks.html" class="">Slide Decks</a><a href="../prototypes.html" class="">Prototypes</a><a href="../vision.html" class="">Vision</a><a href="../digest.html" class="">Digest</a><a href="../course-bridge.html" class="">Course Bridge</a><a href="../graph.html" class="">Concept Map</a><a href="../search.html" class="">Search</a><a href="../fleet.html" class="">Course Library</a><a href="../opportunities-radar.html" class="">2027-2031 Outlook</a><a href="../studio.html" class="">Explorer</a><a href="../os/index.html" class="">Courses</a></nav>
   </header>
-  <section class="hero"><div class="hero-inner"><p class="eyebrow">World Models in Production: Driving, Scientific &amp; Digital Simulators · Boundary Constraint · deploying</p>
+  <section class="hero"><div class="hero-inner"><p class="eyebrow">World Models in Production: Driving, Scientific &amp; Digital Simulators · Hard Safety &amp; Physics Rules · deploying</p>
 <h1>Scientific &amp; Multi-Scale World Models (Weather, Climate &amp; Cellular Simulators)</h1>
 <p class="lede">How can a learned weather or cell simulator run in minutes without blurring away rare extreme storms?</p></div></section>
-  <main class="wrap"><div class="banner"><strong>Review Gate:</strong> <code>draft_awaiting_meaning_review</code> · <code>claims_allowed: false</code> · Pinned source: Frontier Signal Atlas · <code>data/sources/world-models/deepmind-gencast-2312.15796.txt</code> (<code>sha256: 3ed64ec9cdd2…</code>, complete_source_read) · <a href="../workbench.html">Review in Workbench →</a></div>
+  <main class="wrap"><div class="banner"><strong>Review Gate:</strong> <code>draft_awaiting_meaning_review</code> · <code>claims_allowed: false</code> · Pinned source: <code>frontier-signal-atlas/data/sources/world-models/deepmind-gencast-2312.15796.txt</code> (<code>sha256: 3ed64ec9cdd2…</code>, complete_source_read) · <a href="../workbench.html">Review in Workbench →</a></div>
 
 <section class="panel">
   <p class="eyebrow">Bespoke 2.5D Coffee &amp; Cream Architectural Plates</p>
@@ -166,8 +166,8 @@
 </section>
 
 <section class="panel">
-  <p class="eyebrow">5-Rung Why-Ladder</p>
-  <h2>Down to the Fundamental Limit (Boundary Constraint)</h2>
+  <p class="eyebrow">Root-Cause Analysis</p>
+  <h2>Five Steps Down to the Root Limit (Hard Safety &amp; Physics Rules)</h2>
   <ol>
     <li><strong>What changed:</strong> Instead of stepping stiff partial differential equations forward on a fine grid for hours on a supercomputer—or emitting one blurred deterministic average—scientific world models learn a probabilistic transition operator on multi-scale meshes that samples sharp, physically coherent ensemble trajectories in minutes.</li>
     <li><strong>Why it helps:</strong> Learning the coarse-to-fine transition directly from decades of reanalysis data bypasses tiny numerical stability time-steps, while diffusion-based ensemble sampling preserves sharp extreme-event tails (such as cyclone tracks) instead of washing them out into a blurry mean.</li>
@@ -178,24 +178,24 @@
 </section>
 
 <section class="panel">
-  <p class="eyebrow">MML 3-Layer Plain-Language Brief</p>
-  <h2>Layer 1 — Everyday Words First</h2>
+  <p class="eyebrow">Plain-Language Explanation</p>
+  <h2>The Core Answer in Everyday Words</h2>
   <div class="chips"><span class="chip">blur</span><span class="chip">storm</span><span class="chip">branch</span><span class="chip">law</span><span class="chip">speed</span><span class="chip">risk</span></div>
   <p><strong>Plain answer:</strong> Classical weather code solves tiny physical steps one by one, so running many test futures takes hours. A learned simulator jumps across twelve-hour strides at high speed by learning patterns from decades of past records. If it guesses only one average future, rival storm paths blur together and hide the true danger. Instead, it draws dozens of sharp branch futures so planners can measure real storm risk. The catch is that past records alone do not force every branch to obey every physical law in brand-new climate regimes.</p>
   <p><strong>What flips the answer:</strong> Speed turns into false confidence if conditions move far outside historical records where learned shortcuts break underlying physical conservation laws.</p>
-  <h3>Layer 2 — Familiar Analogy &amp; Transfer</h3>
+  <h3>Where This Applies — and Where It Stops</h3>
   <p><strong>Familiar situation:</strong> An experienced river guide who reads eddies and water color to predict rapids in seconds instead of measuring every rock with a survey kit—fast and sharp on familiar rivers, but risky after an earthquake reshapes the riverbed.</p>
-  <p><strong>What the analogy does not preserve:</strong> A river guide cannot generate fifty calibrated quantitative ensemble tracks simultaneously, whereas GenCast samples calibrated global atmospheric fields across eighty variables at once—yet still lacks hard analytical conservation guarantees.</p>
+  <p><strong>What the comparison does not preserve:</strong> A river guide cannot generate fifty calibrated quantitative ensemble tracks simultaneously, whereas GenCast samples calibrated global atmospheric fields across eighty variables at once—yet still lacks hard analytical conservation guarantees.</p>
   <p><strong>Transfer puzzle:</strong> A power-grid operator replaces a slow physics wind-farm simulator with a fast deterministic neural forecaster trained with squared error. Average daily error drops, yet during sudden cold fronts the grid suffers blackouts because peak wind ramps were underestimated. Explain why average error dropped while blackout risk rose, and what modeling change fixes it.</p>
   <ul>
     <li><strong>Strong:</strong> Explains that a deterministic squared-error forecaster averages across uncertain weather branches, blurring sharp extreme wind ramps (losing tail risk) even when mean error looks low; switching to probabilistic ensemble generation (like GenCast) plus physical conservation checks preserves sharp tail scenarios.</li>
     <li><strong>Partial:</strong> Notes that average error hides extreme events and suggests collecting more cold-front data, but misses the structural blurring caused by deterministic mean prediction.</li>
     <li><strong>Misconception:</strong> Claims the neural model simply needs more parameters or higher grid resolution while keeping the same deterministic average-output objective.</li>
   </ul>
-  <h3>Layer 3 — Precise Terms, Course Anchors &amp; Scope Limits</h3>
+  <h3>Technical Terms, Course Foundations &amp; Scope Limits</h3>
   <div class="table-wrap"><table><thead><tr><th>Term</th><th>Plain Anchor</th><th>Technical Role</th></tr></thead><tbody><tr><td><code>Diffusion-Based Ensemble Forecasting (GenCast)</code></td><td>Drawing dozens of sharp branch futures instead of one blurred average</td><td>Samples 15-day global weather ensembles at 0.25-degree resolution in 8 minutes, beating ECMWF ENS on 97.4% of 1,320 targets.</td></tr><tr><td><code>Reanalysis Training Ceiling</code></td><td>Learning only from past weather records instead of exact physical laws</td><td>Bounds generalization when climate shifts or biological perturbations fall outside historical training support.</td></tr><tr><td><code>Multi-Scale Cellular World Model (AIDO Cell)</code></td><td>Simulating how living cells respond to new edits before running wet-lab tests</td><td>Applies learned transition modeling to biological state trajectories across gene and cellular scales.</td></tr></tbody></table></div>
-  <h4>Course Anchors</h4>
-  <ul><li><a href="https://github.com/mehtama1234/upenn-cis6280-world-models-concepts-research/blob/HEAD/analysis/why-ladder/l01-world-models-overview.json" target="_blank" rel="noopener">UPenn CIS 6280 — World Models · <code>analysis/why-ladder/l01-world-models-overview.json</code></a> — Frames GraphCast and AIDO Cell 1.0 alongside robotics and video systems as instances of the same representation-prediction-interaction loop.</li><li><a href="https://github.com/mehtama1234/eigensteve-concepts-research/blob/HEAD/analysis/deep/sindy.json" target="_blank" rel="noopener">Eigensteve · <code>analysis/deep/sindy.json</code></a> — Contrasts black-box learned emulators with sparse governing-equation discovery that preserves interpretable physical terms.</li></ul>
+  <h4>Course Foundations</h4>
+  <ul><li><a href="https://github.com/mehtama1234/upenn-cis6280-world-models-concepts-research/blob/HEAD/analysis/why-ladder/l01-world-models-overview.json" target="_blank" rel="noopener"><code>upenn-cis6280-world-models-concepts-research/analysis/why-ladder/l01-world-models-overview.json</code></a> — Frames GraphCast and AIDO Cell 1.0 alongside robotics and video systems as instances of the same representation-prediction-interaction loop.</li><li><a href="https://github.com/mehtama1234/eigensteve-concepts-research/blob/HEAD/analysis/deep/sindy.json" target="_blank" rel="noopener"><code>eigensteve-concepts-research/analysis/deep/sindy.json</code></a> — Contrasts black-box learned emulators with sparse governing-equation discovery that preserves interpretable physical terms.</li></ul>
   <p><strong>Scope limits:</strong> Pinned GenCast abstract (arXiv:2312.15796) verifies the 8-minute runtime and 97.4% win rate against ECMWF ENS on 1,320 historical targets, while out-of-distribution multi-decade climate extrapolation remains constrained by reanalysis training data.</p>
 </section>
 
@@ -203,7 +203,7 @@
   <p class="eyebrow">Signal Timeline</p>
   <h3>Pinned Evidence Signals</h3>
   <ul><li><code>2026-11-29</code> · <strong>baseline</strong> (course_anchor) — Baseline mechanism pinned from frontier-signal-atlas (boundary_constraint).</li></ul>
-  <p><a href="../watchlist.html">Open full Watchlist &amp; Source Checks →</a></p>
+  <p><a href="../watchlist.html">Open full Watchlist &amp; Signal Ledger →</a></p>
 </section></main>
   <footer>Frontier Signal Atlas · Research drafts awaiting human review.</footer>
   <script src="../labs.js"></script>
