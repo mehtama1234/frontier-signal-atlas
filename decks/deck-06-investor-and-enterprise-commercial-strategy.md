@@ -2,20 +2,20 @@
 
 > Why raw text generation is getting cheap, which bottlenecks hold enterprise budgets, and how to separate durable technology from hype.
 >
-> This deck explains what Frontier Signal Atlas is and how it could become a business. It is for investors, company buyers and community members. You will see what exists today, what is only planned, and what the deck does not claim.
+> Why raw text generation is getting cheap, which bottlenecks hold enterprise budgets, and how to separate durable technology from hype.
 
 ---
-## 1. Frontier Signal Atlas: Checked Research for AI in Production
+## 1. Where Lasting Value Forms in Production AI
 *Enterprise & Investor Briefing*
 
-**Research and working tests turned into a decision tool.**
+**Research and working tests turned into a clear decision tool.**
 
-- 20 topics (Measured), tracked research across the field.
-- 8 laptop labs (Measured), all passing (Simulated), and 20 stress tests (Simulated).
-- Plain words, with each technical term explained. Each piece of evidence points to a source file and its verified public source, a code that changes whenever the file changes.
-- This deck is a draft: draft analysis awaiting human review and awaiting human sign-off.
+- Maps the six physical and logical bottlenecks that decide whether AI works in production.
+- Pairs every technical claim with public sources and repeatable local checks.
+- Shows where enterprise budgets flow as basic text generation becomes cheap.
+- Draft briefing awaiting human review before external citation.
 
-> **Speaker Notes:** Open with the main idea. Many teams spend money on AI changes that do not act on what actually limits their system. The Atlas maps each failure to the physical or logical limit behind it.
+> **Speaker Notes:** Open with the main idea: many teams spend money on bigger models that do not fix what actually limits their system.
 
 ---
 ## 2. Why AI Pilots Stall Before Production

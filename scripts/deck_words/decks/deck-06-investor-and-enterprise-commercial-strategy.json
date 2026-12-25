@@ -2,19 +2,19 @@
   "slug": "deck-06-investor-and-enterprise-commercial-strategy",
   "title": "Where Lasting Value Forms in Production AI",
   "subtitle": "Why raw text generation is getting cheap, which bottlenecks hold enterprise budgets, and how to separate durable technology from hype.",
-  "opening": "This deck explains what Frontier Signal Atlas is and how it could become a business. It is for investors, company buyers and community members. You will see what exists today, what is only planned, and what the deck does not claim.",
+  "opening": "Why raw text generation is getting cheap, which bottlenecks hold enterprise budgets, and how to separate durable technology from hype.",
   "slides": {
     "1": {
       "kicker": "Enterprise & Investor Briefing",
-      "title": "Frontier Signal Atlas: Checked Research for AI in Production",
-      "subtitle": "Research and working tests turned into a decision tool.",
+      "title": "Where Lasting Value Forms in Production AI",
+      "subtitle": "Research and working tests turned into a clear decision tool.",
       "bullets": [
-        "20 topics (Measured), tracked research across the field.",
-        "8 laptop labs (Measured), all passing (Simulated), and 20 stress tests (Simulated).",
-        "Plain words, with each technical term explained. Each piece of evidence points to a source file and its verified public source, a code that changes whenever the file changes.",
-        "This deck is a draft: draft analysis awaiting human review and awaiting human sign-off."
+        "Maps the six physical and logical bottlenecks that decide whether AI works in production.",
+        "Pairs every technical claim with public sources and repeatable local checks.",
+        "Shows where enterprise budgets flow as basic text generation becomes cheap.",
+        "Draft briefing awaiting human review before external citation."
       ],
-      "speaker_notes": "Open with the main idea. Many teams spend money on AI changes that do not act on what actually limits their system. The Atlas maps each failure to the physical or logical limit behind it."
+      "speaker_notes": "Open with the main idea: many teams spend money on bigger models that do not fix what actually limits their system."
     },
     "2": {
       "kicker": "The problem for buyers",
