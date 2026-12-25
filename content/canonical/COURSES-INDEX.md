@@ -1,0 +1,23 @@
+# Handcrafted Canonical Course Guides
+
+Every mounted course repository below now contains its own hand-written, zero-background, first-principles Markdown guide (`content/canonical/course-first-principles-guide.md`) written in simple everyday words with five explicit Why? questions, zero jargon, zero analogies, and zero clichés — plus clean re-rendered study sheets (`mml/*.md`).
+
+| Course Repository | Core Theme | Root Limit | Canonical Guide |
+|---|---|---|---|
+| `ammi-geometric-deep-learning-2022` | Geometric Deep Learning | Rare Cases & Sample Support | [course-first-principles-guide.md](https://github.com/mehtama1234/ammi-geometric-deep-learning-2022/blob/main/content/canonical/course-first-principles-guide.md) |
+| `cmu-11768-ai-agents-concepts-research` | CMU 11-768 AI Agents | Hard Boundary Constraints | [course-first-principles-guide.md](https://github.com/mehtama1234/cmu-11768-ai-agents-concepts-research/blob/main/content/canonical/course-first-principles-guide.md) |
+| `eigensteve-concepts-research` | Data-Driven Science, Signals & Control | Missing Information | [course-first-principles-guide.md](https://github.com/mehtama1234/eigensteve-concepts-research/blob/main/content/canonical/course-first-principles-guide.md) |
+| `gravity-light-course-concepts-research` | Gravity, Light & Curved Spacetime | Missing Information | [course-first-principles-guide.md](https://github.com/mehtama1234/gravity-light-course-concepts-research/blob/main/content/canonical/course-first-principles-guide.md) |
+| `lmu-physics-course-concepts-research` | Statistical Physics & Living Patterns | Hard Boundary Constraints | [course-first-principles-guide.md](https://github.com/mehtama1234/lmu-physics-course-concepts-research/blob/main/content/canonical/course-first-principles-guide.md) |
+| `mit-65940-efficient-ai-concepts-research` | MIT 6.5940 Efficient AI & Hardware Co-Design | Waiting & Data Movement | [course-first-principles-guide.md](https://github.com/mehtama1234/mit-65940-efficient-ai-concepts-research/blob/main/content/canonical/course-first-principles-guide.md) |
+| `mit-game-theory-concepts-research` | MIT Game Theory & Strategic Decisions | Loose Scorecards & Incentives | [course-first-principles-guide.md](https://github.com/mehtama1234/mit-game-theory-concepts-research/blob/main/content/canonical/course-first-principles-guide.md) |
+| `mit-mmai-concepts-research` | MIT Multimodal AI | Missing Information | [course-first-principles-guide.md](https://github.com/mehtama1234/mit-mmai-concepts-research/blob/main/content/canonical/course-first-principles-guide.md) |
+| `rl-first-principles` | Reinforcement Learning From First Principles | Feedback & Delay | [course-first-principles-guide.md](https://github.com/mehtama1234/rl-first-principles/blob/main/content/canonical/course-first-principles-guide.md) |
+| `stanford-aa203-optimal-learning-control-concepts-research` | Stanford AA203 Optimal & Learning Control | Hard Boundary Constraints | [course-first-principles-guide.md](https://github.com/mehtama1234/stanford-aa203-optimal-learning-control-concepts-research/blob/main/content/canonical/course-first-principles-guide.md) |
+| `stanford-course-concepts-research` | Stanford Foundation Models & Reasoning | Missing Information | [course-first-principles-guide.md](https://github.com/mehtama1234/stanford-course-concepts-research/blob/main/content/canonical/course-first-principles-guide.md) |
+| `stanford-cs146s-modern-software-dev-concepts-research` | Stanford CS146S Modern AI Software Dev | Hard Boundary Constraints | [course-first-principles-guide.md](https://github.com/mehtama1234/stanford-cs146s-modern-software-dev-concepts-research/blob/main/content/canonical/course-first-principles-guide.md) |
+| `stanford-cs329a-self-improving-ai-agents-concepts-research` | Stanford CS329A Self-Improving AI Agents | Loose Scorecards & Incentives | [course-first-principles-guide.md](https://github.com/mehtama1234/stanford-cs329a-self-improving-ai-agents-concepts-research/blob/main/content/canonical/course-first-principles-guide.md) |
+| `topology-geometry-course-concepts-research` | Topology & Geometry From First Principles | Hard Boundary Constraints | [course-first-principles-guide.md](https://github.com/mehtama1234/topology-geometry-course-concepts-research/blob/main/content/canonical/course-first-principles-guide.md) |
+| `upenn-cis6280-world-models-concepts-research` | UPenn CIS 6280 World Models | Missing Information | [course-first-principles-guide.md](https://github.com/mehtama1234/upenn-cis6280-world-models-concepts-research/blob/main/content/canonical/course-first-principles-guide.md) |
+
+*Drafts under human review.*
