@@ -5,35 +5,51 @@
   <meta name="viewport" content="width=device-width, initial-scale=1" />
   <title>Where Tech Startups Win (2026–2030) · Executive Briefing</title>
   <style>
+    @font-face { font-family: 'Fraunces'; font-style: normal; font-weight: 400; font-display: swap; src: url('guide/fonts/fraunces-latin-400-normal.woff2') format('woff2'); }
+    @font-face { font-family: 'Fraunces'; font-style: italic; font-weight: 400; font-display: swap; src: url('guide/fonts/fraunces-latin-400-italic.woff2') format('woff2'); }
+    @font-face { font-family: 'Inter Tight'; font-style: normal; font-weight: 400; font-display: swap; src: url('guide/fonts/inter-tight-latin-400-normal.woff2') format('woff2'); }
+    @font-face { font-family: 'Inter Tight'; font-style: normal; font-weight: 500 600; font-display: swap; src: url('guide/fonts/inter-tight-latin-500-normal.woff2') format('woff2'); }
+    @font-face { font-family: 'JetBrains Mono'; font-style: normal; font-weight: 400; font-display: swap; src: url('guide/fonts/jetbrains-mono-latin-400-normal.woff2') format('woff2'); }
+    @font-face { font-family: 'JetBrains Mono'; font-style: normal; font-weight: 500 600; font-display: swap; src: url('guide/fonts/jetbrains-mono-latin-500-normal.woff2') format('woff2'); }
+
     :root {
-      --cream: #f3ede2;
-      --sheet: #fbf7f0;
+      --font-display: 'Fraunces', Georgia, serif;
+      --font-body: 'Inter Tight', system-ui, sans-serif;
+      --font-mono: 'JetBrains Mono', ui-monospace, monospace;
+      --bg: #f4ede1;
+      --surface: #fbf8f2;
       --sand: #ece4d5;
-      --taupe: #8f7d69;
-      --crema: #e3b98f;
-      --espresso: #2b2622;
-      --espresso-mid: #3a2e26;
-      --ink: #2b2622;
-      --muted: #5a5047;
-      --quiet: #706356;
-      --rust: #9a4a22;
+      --line: #dccfba;
+      --ink: #211a16;
+      --muted: #54493f;
+      --control: #8f7d69;
+      --espresso: #3a2e26;
+      --peach: #e3b98f;
+      --rust: #9b4019;
+      /* Semantic aliases */
+      --cream: var(--bg);
+      --sheet: var(--surface);
+      --taupe: var(--control);
+      --crema: var(--peach);
+      --espresso-mid: var(--espresso);
+      --quiet: var(--muted);
       --rust-wash: #f5e9dc;
-      --border: #d8cbb8;
-      --line-strong: #b4a38d;
+      --border: var(--line);
+      --line-strong: var(--control);
     }
     * { box-sizing: border-box; }
     html, body {
       margin: 0;
       padding: 0;
-      background: var(--cream);
+      background: var(--bg);
       color: var(--ink);
-      font-family: "Segoe UI", system-ui, -apple-system, sans-serif;
+      font-family: var(--font-body);
       line-height: 1.44;
       height: 100%;
     }
     .topbar {
       background: var(--espresso);
-      color: var(--cream);
+      color: var(--surface);
       padding: 10px 20px;
       display: flex;
       flex-wrap: wrap;
@@ -46,28 +62,30 @@
       z-index: 40;
     }
     .topbar-left { display: flex; align-items: center; gap: 12px; flex-wrap: wrap; }
-    .topbar-left a { color: var(--crema); text-decoration: none; font-size: 0.85rem; font-weight: 600; }
-    .topbar-left a:hover { color: var(--cream); text-decoration: underline; }
-    .topbar-title { font-family: Georgia, serif; font-weight: 700; font-size: 0.98rem; color: var(--cream); }
+    .topbar-left a { color: var(--peach); text-decoration: none; font-size: 0.85rem; font-weight: 500; }
+    .topbar-left a:hover { color: var(--surface); text-decoration: underline; }
+    .topbar-title { font-family: var(--font-display); font-weight: 400; font-size: 0.98rem; color: var(--surface); }
     .controls { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; }
     .btn {
-      background: var(--espresso-mid);
-      color: var(--cream);
-      border: 1px solid var(--line-strong);
+      background: var(--ink);
+      color: var(--surface);
+      border: 1px solid var(--control);
       border-radius: 6px;
       padding: 6px 12px;
+      font-family: var(--font-body);
       font-size: 0.82rem;
-      font-weight: 600;
+      font-weight: 500;
       cursor: pointer;
     }
     .btn:hover { background: var(--rust); border-color: var(--rust); }
-    .btn-accent { background: var(--rust); border-color: var(--rust); color: var(--sheet); }
-    .btn-accent:hover { background: var(--espresso-mid); }
+    .btn-accent { background: var(--rust); border-color: var(--rust); color: var(--surface); }
+    .btn-accent:hover { background: var(--ink); }
     .pos {
-      font-family: ui-monospace, monospace;
+      font-family: var(--font-mono);
       font-size: 0.82rem;
-      color: var(--crema);
+      color: var(--peach);
       padding: 0 6px;
+      font-variant-numeric: tabular-nums lining-nums;
     }
 
     .stage {
@@ -122,33 +140,40 @@
       margin-bottom: 10px;
     }
     .kicker {
-      font-family: ui-monospace, monospace;
+      font-family: var(--font-mono);
       font-size: 0.74rem;
-      font-weight: 700;
+      font-weight: 500;
       text-transform: uppercase;
       letter-spacing: 0.07em;
       color: var(--rust);
       margin: 0;
     }
     .slide-num {
-      font-family: ui-monospace, monospace;
+      font-family: var(--font-mono);
       font-size: 0.76rem;
-      color: var(--quiet);
+      color: var(--muted);
+      font-variant-numeric: tabular-nums lining-nums;
     }
     h1 {
-      font-family: Georgia, serif;
+      font-family: var(--font-display);
+      font-weight: 400;
       font-size: clamp(1.5rem, 2.45vw, 2.05rem);
-      color: var(--espresso);
+      color: var(--ink);
       margin: 0 0 6px;
-      line-height: 1.18;
+      line-height: 1.16;
+      letter-spacing: -0.005em;
     }
     h2 {
-      font-family: Georgia, serif;
+      font-family: var(--font-display);
+      font-weight: 400;
       font-size: clamp(1.14rem, 1.72vw, 1.44rem);
-      color: var(--espresso);
+      color: var(--ink);
       margin: 0 0 6px;
-      line-height: 1.22;
+      line-height: 1.2;
+      letter-spacing: -0.005em;
     }
+    h1 em, h2 em { font-style: italic; color: var(--rust); }
+    .num { font-variant-numeric: tabular-nums lining-nums; }
     .lede { font-size: 0.9rem; color: var(--muted); margin: 0 0 9px; line-height: 1.38; }
 
     .cols-2 {
@@ -201,12 +226,12 @@
       display: flex;
       align-items: center;
       gap: 6px;
-      font-family: ui-monospace, monospace;
+      font-family: var(--font-mono);
       font-size: 0.7rem;
-      font-weight: 700;
+      font-weight: 500;
       text-transform: uppercase;
       letter-spacing: 0.04em;
-      color: var(--espresso-mid);
+      color: var(--espresso);
       margin: 0 0 4px;
     }
     .box.accent .box-label { color: var(--rust); }
@@ -229,7 +254,7 @@
     }
     .diagram-frame {
       background: var(--sand);
-      border: 1px solid var(--border);
+      border: 1px solid var(--line);
       border-radius: 8px;
       padding: 7px 9px;
       display: flex;
@@ -238,7 +263,7 @@
       min-height: 0;
     }
     .diagram-frame.light {
-      background: var(--sheet);
+      background: var(--surface);
     }
     .plate-head {
       display: flex;
@@ -250,24 +275,24 @@
       display: flex;
       align-items: center;
       gap: 5px;
-      font-family: ui-monospace, monospace;
+      font-family: var(--font-mono);
       font-size: 0.68rem;
-      font-weight: 700;
+      font-weight: 500;
       text-transform: uppercase;
       color: var(--rust);
       margin: 0;
     }
     .diagram-cap {
-      font-family: ui-monospace, monospace;
+      font-family: var(--font-mono);
       font-size: 0.68rem;
-      color: var(--quiet);
+      color: var(--muted);
       line-height: 1.25;
     }
     .visual-showcase .iso-img {
       width: 100%;
       height: 206px;
       object-fit: contain;
-      background: var(--cream);
+      background: var(--bg);
       border-radius: 6px;
       display: block;
     }
@@ -275,7 +300,7 @@
       width: 100%;
       height: 206px;
       object-fit: contain;
-      background: var(--sheet);
+      background: var(--surface);
       border-radius: 6px;
       display: block;
     }
@@ -301,14 +326,16 @@
       margin: 8px 0;
     }
     .stat {
-      background: var(--cream);
-      border: 1px solid var(--border);
+      background: var(--bg);
+      border: 1px solid var(--line);
       border-radius: 8px;
       padding: 9px 12px;
     }
     .stat b {
       display: block;
-      font-family: Georgia, serif;
+      font-family: var(--font-display);
+      font-weight: 400;
+      font-variant-numeric: tabular-nums lining-nums;
       font-size: 1.38rem;
       color: var(--rust);
       line-height: 1.15;
@@ -319,12 +346,12 @@
       display: flex;
       justify-content: space-between;
       align-items: center;
-      border-top: 1px solid var(--border);
+      border-top: 1px solid var(--line);
       padding-top: 6px;
       margin-top: 8px;
-      font-family: ui-monospace, monospace;
+      font-family: var(--font-mono);
       font-size: 0.7rem;
-      color: var(--quiet);
+      color: var(--muted);
     }
     .notes {
       display: none;
@@ -388,26 +415,26 @@
           <p class="kicker">Executive Summary · 2026–2030</p>
           <span class="slide-num">Slide 1 of 14</span>
         </div>
-        <h1>Simple AI Add-Ons Lose Pricing Power While Physical, Memory, and Safety Loops Compound</h1>
+        <h1>Simple AI Add-Ons Lose Pricing Power While Physical, Memory, and Safety Loops <em>Compound</em></h1>
         <p class="lede">Public model weights get cheaper every year, so durable margins shift to teams that own private failure logs, chip-matched memory layouts, and pass-or-fail safety locks.</p>
         <div class="stat-row">
-          <div class="stat"><b>15–20%</b><span>Lower cooling build cost (&lt;1 in 1,000 outage risk)</span></div>
-          <div class="stat"><b>2x+</b><span>Higher lab discovery rate with failure logs</span></div>
-          <div class="stat"><b>3x–6x</b><span>Lower memory cost per task on existing chips</span></div>
-          <div class="stat"><b>50%+</b><span>Faster code review with automated checks</span></div>
+          <div class="stat"><b class="num">15–20%</b><span>Lower cooling build cost (&lt;1 in 1,000 outage risk)</span></div>
+          <div class="stat"><b class="num">2x+</b><span>Higher lab discovery rate with failure logs</span></div>
+          <div class="stat"><b class="num">3x–6x</b><span>Lower memory cost per task on existing chips</span></div>
+          <div class="stat"><b class="num">50%+</b><span>Faster code review with automated checks</span></div>
         </div>
         <div class="cols-2">
           <div class="stack-col">
             <div class="box accent">
               <p class="box-label">
-                <svg class="ico" viewBox="0 0 24 24" fill="none" stroke="#3a2e26" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2" stroke="#9a4a22"/></svg>
+                <svg class="ico" viewBox="0 0 24 24" fill="none" stroke="#3a2e26" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2" stroke="#9b4019"/></svg>
                 Margin Holds Only When Hardware, Logs, or Locks Block Copycats
               </p>
               <p>Anyone can rent a public text or image model today. Companies keep high margins only when they own private failure records, match software to physical hardware, or run strict pass-or-fail safety checks.</p>
             </div>
             <div class="box">
               <p class="box-label">
-                <svg class="ico" viewBox="0 0 24 24" fill="none" stroke="#3a2e26" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M9 12l2 2 4-4" stroke="#9a4a22"/><rect x="4" y="4" width="16" height="16" rx="3"/></svg>
+                <svg class="ico" viewBox="0 0 24 24" fill="none" stroke="#3a2e26" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M9 12l2 2 4-4" stroke="#9b4019"/><rect x="4" y="4" width="16" height="16" rx="3"/></svg>
                 Rented Public Weights Drive Thin Chat Apps Toward Zero Margin
               </p>
               <p>As base model weights get cheaper every year, thin chat interfaces face a race to zero. Durable businesses anchor their advantage in physical loops, chip memory limits, and audit-grade verification.</p>
@@ -416,37 +443,37 @@
           <div class="diagram-frame light">
             <div class="plate-head">
               <p class="plate-label">
-                <svg class="ico" viewBox="0 0 24 24" fill="none" stroke="#3a2e26" stroke-width="1.8"><path d="M4 18h16M6 14l4-4 4 3 4-6" stroke="#9a4a22"/></svg>
+                <svg class="ico" viewBox="0 0 24 24" fill="none" stroke="#3a2e26" stroke-width="1.8"><path d="M4 18h16M6 14l4-4 4 3 4-6" stroke="#9b4019"/></svg>
                 2023–2025 Thin Wrappers vs. 2026–2030 Closed-Loop Systems
               </p>
             </div>
             <svg class="inline-graphic" viewBox="0 0 540 235" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Shift from thin add-on apps to hard-to-copy tested systems">
-              <rect x="4" y="4" width="532" height="227" rx="8" fill="#fbf7f0" stroke="#d8cbb8"/>
-              <text x="20" y="28" font-family="Georgia, serif" font-size="13" font-weight="700" fill="#2b2622">How Startup Advantage Shifts Over Time</text>
+              <rect x="4" y="4" width="532" height="227" rx="8" fill="#fbf8f2" stroke="#dccfba"/>
+              <text x="20" y="28" font-family="Georgia, serif" font-size="13" font-weight="700" fill="#211a16">How Startup Advantage Shifts Over Time</text>
               <!-- Left column: 2023-2025 -->
-              <rect x="20" y="42" width="225" height="118" rx="6" fill="#ece4d5" stroke="#b4a38d"/>
-              <text x="34" y="62" font-family="ui-monospace, monospace" font-size="11" font-weight="700" fill="#5a5047">2023–2025: EASY TO COPY</text>
-              <rect x="34" y="74" width="197" height="24" rx="4" fill="#f3ede2" stroke="#d8cbb8"/>
-              <text x="44" y="90" font-family="sans-serif" font-size="11" fill="#2b2622">Simple chat front-end</text>
-              <rect x="34" y="104" width="197" height="24" rx="4" fill="#f3ede2" stroke="#d8cbb8"/>
-              <text x="44" y="120" font-family="sans-serif" font-size="11" fill="#2b2622">Rented public AI service</text>
-              <text x="34" y="148" font-family="sans-serif" font-size="10.5" fill="#9a4a22" font-weight="700">Result: Competitors copy in weeks</text>
+              <rect x="20" y="42" width="225" height="118" rx="6" fill="#ece4d5" stroke="#8f7d69"/>
+              <text x="34" y="62" font-family="ui-monospace, monospace" font-size="11" font-weight="700" fill="#54493f">2023–2025: EASY TO COPY</text>
+              <rect x="34" y="74" width="197" height="24" rx="4" fill="#f4ede1" stroke="#dccfba"/>
+              <text x="44" y="90" font-family="sans-serif" font-size="11" fill="#211a16">Simple chat front-end</text>
+              <rect x="34" y="104" width="197" height="24" rx="4" fill="#f4ede1" stroke="#dccfba"/>
+              <text x="44" y="120" font-family="sans-serif" font-size="11" fill="#211a16">Rented public AI service</text>
+              <text x="34" y="148" font-family="sans-serif" font-size="10.5" fill="#9b4019" font-weight="700">Result: Competitors copy in weeks</text>
               <!-- Arrow -->
-              <path d="M254 101 L284 101" stroke="#9a4a22" stroke-width="2.5" stroke-linecap="round"/>
-              <path d="M278 95 L286 101 L278 107" fill="none" stroke="#9a4a22" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/>
+              <path d="M254 101 L284 101" stroke="#9b4019" stroke-width="2.5" stroke-linecap="round"/>
+              <path d="M278 95 L286 101 L278 107" fill="none" stroke="#9b4019" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/>
               <!-- Right column: 2026-2030 -->
-              <rect x="294" y="42" width="226" height="118" rx="6" fill="#f5e9dc" stroke="#9a4a22" stroke-width="1.5"/>
-              <text x="308" y="62" font-family="ui-monospace, monospace" font-size="11" font-weight="700" fill="#9a4a22">2026–2030: HARD TO COPY</text>
-              <rect x="308" y="74" width="198" height="24" rx="4" fill="#fbf7f0" stroke="#9a4a22"/>
-              <text x="318" y="90" font-family="sans-serif" font-size="11" fill="#2b2622">Hardware fit + safety fences</text>
-              <rect x="308" y="104" width="198" height="24" rx="4" fill="#fbf7f0" stroke="#9a4a22"/>
-              <text x="318" y="120" font-family="sans-serif" font-size="11" fill="#2b2622">Private pass &amp; fail test logs</text>
-              <text x="308" y="148" font-family="sans-serif" font-size="10.5" fill="#2b2622" font-weight="700">Result: Value compounds every cycle</text>
+              <rect x="294" y="42" width="226" height="118" rx="6" fill="#f5e9dc" stroke="#9b4019" stroke-width="1.5"/>
+              <text x="308" y="62" font-family="ui-monospace, monospace" font-size="11" font-weight="700" fill="#9b4019">2026–2030: HARD TO COPY</text>
+              <rect x="308" y="74" width="198" height="24" rx="4" fill="#fbf8f2" stroke="#9b4019"/>
+              <text x="318" y="90" font-family="sans-serif" font-size="11" fill="#211a16">Hardware fit + safety fences</text>
+              <rect x="308" y="104" width="198" height="24" rx="4" fill="#fbf8f2" stroke="#9b4019"/>
+              <text x="318" y="120" font-family="sans-serif" font-size="11" fill="#211a16">Private pass &amp; fail test logs</text>
+              <text x="308" y="148" font-family="sans-serif" font-size="10.5" fill="#211a16" font-weight="700">Result: Value compounds every cycle</text>
               <!-- Bottom bar -->
               <text x="20" y="184" font-family="ui-monospace, monospace" font-size="10.5" font-weight="700" fill="#3a2e26">SIX SECTORS: PHYSICAL LOOPS · CHIP MEMORY · SAFETY GATES</text>
               <rect x="20" y="194" width="500" height="18" rx="4" fill="#3a2e26"/>
-              <rect x="340" y="194" width="180" height="18" rx="4" fill="#9a4a22"/>
-              <text x="30" y="207" font-family="ui-monospace, monospace" font-size="10" fill="#fbf7f0">Where Margin Compounds (2026–2030)</text>
+              <rect x="340" y="194" width="180" height="18" rx="4" fill="#9b4019"/>
+              <text x="30" y="207" font-family="ui-monospace, monospace" font-size="10" fill="#fbf8f2">Where Margin Compounds (2026–2030)</text>
             </svg>
           </div>
         </div>
@@ -462,27 +489,27 @@
           <p class="kicker">Key Concepts</p>
           <span class="slide-num">Slide 2 of 14</span>
         </div>
-        <h2>Four Engineering Rules Decide Which Startups Survive Commodity AI</h2>
+        <h2>Four Engineering Rules Decide Which Startups <em>Survive</em> Commodity AI</h2>
         <p class="lede">Because larger models cannot bypass missing sensors, slow memory wires, or safety bounds, durable companies anchor on tested physical loops.</p>
         <div class="cols-2">
           <div class="stack-col">
             <div class="box">
               <p class="box-label">
-                <svg class="ico" viewBox="0 0 24 24" fill="none" stroke="#3a2e26" stroke-width="1.8"><path d="M12 3l2.5 5 5.5.8-4 3.9.9 5.5-4.9-2.6-4.9 2.6.9-5.5-4-3.9 5.5-.8z" stroke="#9a4a22"/></svg>
+                <svg class="ico" viewBox="0 0 24 24" fill="none" stroke="#3a2e26" stroke-width="1.8"><path d="M12 3l2.5 5 5.5.8-4 3.9.9 5.5-4.9-2.6-4.9 2.6.9-5.5-4-3.9 5.5-.8z" stroke="#9b4019"/></svg>
                 1. Production Methods Beat Lab Demos Before Becoming Commodity Code
               </p>
               <p>The strongest proven engineering method running in real operations today—before it becomes commodity software.</p>
             </div>
             <div class="box">
               <p class="box-label">
-                <svg class="ico" viewBox="0 0 24 24" fill="none" stroke="#3a2e26" stroke-width="1.8"><rect x="4" y="10" width="16" height="10" rx="2"/><path d="M8 10V7a4 4 0 018 0v3" stroke="#9a4a22"/></svg>
+                <svg class="ico" viewBox="0 0 24 24" fill="none" stroke="#3a2e26" stroke-width="1.8"><rect x="4" y="10" width="16" height="10" rx="2"/><path d="M8 10V7a4 4 0 018 0v3" stroke="#9b4019"/></svg>
                 2. Bigger Models Cannot Fix Missing Sensors, Slow Memory, or Safety Caps
               </p>
               <p>Real-world bottlenecks that a bigger computer model cannot fix: missing sensor facts, slow memory wires, delayed feedback, and physical safety bounds.</p>
             </div>
             <div class="box accent">
               <p class="box-label">
-                <svg class="ico" viewBox="0 0 24 24" fill="none" stroke="#3a2e26" stroke-width="1.8"><path d="M4 12h16M12 4v16" stroke="#9a4a22"/></svg>
+                <svg class="ico" viewBox="0 0 24 24" fill="none" stroke="#3a2e26" stroke-width="1.8"><path d="M4 12h16M12 4v16" stroke="#9b4019"/></svg>
                 3. Every Claim Names the Exact Real-World Test That Disproves It
               </p>
               <p>Every claim names the exact real-world test that would prove it wrong, separating working systems from hype.</p>
@@ -492,42 +519,42 @@
             <div class="diagram-frame light">
               <div class="plate-head">
                 <p class="plate-label">
-                  <svg class="ico" viewBox="0 0 24 24" fill="none" stroke="#3a2e26" stroke-width="1.8"><rect x="3" y="5" width="7" height="14" rx="1.5"/><rect x="14" y="5" width="7" height="14" rx="1.5" stroke="#9a4a22"/></svg>
+                  <svg class="ico" viewBox="0 0 24 24" fill="none" stroke="#3a2e26" stroke-width="1.8"><rect x="3" y="5" width="7" height="14" rx="1.5"/><rect x="14" y="5" width="7" height="14" rx="1.5" stroke="#9b4019"/></svg>
                   Thin Add-On vs. Lasting Business Edge
                 </p>
               </div>
               <svg class="inline-graphic" viewBox="0 0 540 205" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Comparing a thin add-on tool against a closed-loop tested business">
-                <rect x="4" y="4" width="532" height="197" rx="8" fill="#fbf7f0" stroke="#d8cbb8"/>
+                <rect x="4" y="4" width="532" height="197" rx="8" fill="#fbf8f2" stroke="#dccfba"/>
                 <!-- Row 1: Thin Add-On -->
-                <text x="18" y="28" font-family="ui-monospace, monospace" font-size="10.5" font-weight="700" fill="#5a5047">THIN ADD-ON (WEAK)</text>
-                <rect x="18" y="38" width="120" height="36" rx="5" fill="#ece4d5" stroke="#b4a38d"/>
-                <text x="78" y="60" text-anchor="middle" font-family="sans-serif" font-size="11" fill="#2b2622">User Request</text>
+                <text x="18" y="28" font-family="ui-monospace, monospace" font-size="10.5" font-weight="700" fill="#54493f">THIN ADD-ON (WEAK)</text>
+                <rect x="18" y="38" width="120" height="36" rx="5" fill="#ece4d5" stroke="#8f7d69"/>
+                <text x="78" y="60" text-anchor="middle" font-family="sans-serif" font-size="11" fill="#211a16">User Request</text>
                 <path d="M142 56 L172 56" stroke="#8f7d69" stroke-width="2"/>
-                <rect x="176" y="38" width="150" height="36" rx="5" fill="#ece4d5" stroke="#b4a38d"/>
-                <text x="251" y="60" text-anchor="middle" font-family="sans-serif" font-size="11" fill="#2b2622">Rented Public Model</text>
+                <rect x="176" y="38" width="150" height="36" rx="5" fill="#ece4d5" stroke="#8f7d69"/>
+                <text x="251" y="60" text-anchor="middle" font-family="sans-serif" font-size="11" fill="#211a16">Rented Public Model</text>
                 <path d="M330 56 L360 56" stroke="#8f7d69" stroke-width="2"/>
-                <rect x="364" y="38" width="156" height="36" rx="5" fill="#f3ede2" stroke="#b4a38d" stroke-dasharray="4 3"/>
-                <text x="442" y="60" text-anchor="middle" font-family="sans-serif" font-size="11" fill="#5a5047">Unchecked Guess</text>
+                <rect x="364" y="38" width="156" height="36" rx="5" fill="#f4ede1" stroke="#8f7d69" stroke-dasharray="4 3"/>
+                <text x="442" y="60" text-anchor="middle" font-family="sans-serif" font-size="11" fill="#54493f">Unchecked Guess</text>
 
                 <!-- Divider -->
-                <line x1="18" y1="94" x2="522" y2="94" stroke="#d8cbb8"/>
+                <line x1="18" y1="94" x2="522" y2="94" stroke="#dccfba"/>
 
                 <!-- Row 2: Lasting Business Edge -->
-                <text x="18" y="114" font-family="ui-monospace, monospace" font-size="10.5" font-weight="700" fill="#9a4a22">CLOSED-LOOP SYSTEM (HARD TO COPY)</text>
-                <rect x="18" y="124" width="108" height="42" rx="5" fill="#f5e9dc" stroke="#9a4a22"/>
-                <text x="72" y="143" text-anchor="middle" font-family="sans-serif" font-size="10.5" font-weight="700" fill="#2b2622">Real Sensors</text>
-                <text x="72" y="157" text-anchor="middle" font-family="sans-serif" font-size="9.5" fill="#5a5047">+ Live Limits</text>
-                <path d="M130 145 L154 145" stroke="#9a4a22" stroke-width="2"/>
+                <text x="18" y="114" font-family="ui-monospace, monospace" font-size="10.5" font-weight="700" fill="#9b4019">CLOSED-LOOP SYSTEM (HARD TO COPY)</text>
+                <rect x="18" y="124" width="108" height="42" rx="5" fill="#f5e9dc" stroke="#9b4019"/>
+                <text x="72" y="143" text-anchor="middle" font-family="sans-serif" font-size="10.5" font-weight="700" fill="#211a16">Real Sensors</text>
+                <text x="72" y="157" text-anchor="middle" font-family="sans-serif" font-size="9.5" fill="#54493f">+ Live Limits</text>
+                <path d="M130 145 L154 145" stroke="#9b4019" stroke-width="2"/>
                 <rect x="158" y="124" width="122" height="42" rx="5" fill="#3a2e26"/>
-                <text x="219" y="143" text-anchor="middle" font-family="sans-serif" font-size="10.5" font-weight="700" fill="#fbf7f0">Hardware-Matched</text>
+                <text x="219" y="143" text-anchor="middle" font-family="sans-serif" font-size="10.5" font-weight="700" fill="#fbf8f2">Hardware-Matched</text>
                 <text x="219" y="157" text-anchor="middle" font-family="sans-serif" font-size="9.5" fill="#e3b98f">Software</text>
-                <path d="M284 145 L308 145" stroke="#9a4a22" stroke-width="2"/>
-                <rect x="312" y="124" width="108" height="42" rx="5" fill="#f5e9dc" stroke="#9a4a22"/>
-                <text x="366" y="143" text-anchor="middle" font-family="sans-serif" font-size="10.5" font-weight="700" fill="#2b2622">Pass / Fail</text>
-                <text x="366" y="157" text-anchor="middle" font-family="sans-serif" font-size="9.5" fill="#5a5047">Safety Check</text>
-                <path d="M424 145 L446 145" stroke="#9a4a22" stroke-width="2"/>
-                <rect x="450" y="124" width="70" height="42" rx="5" fill="#9a4a22"/>
-                <text x="485" y="143" text-anchor="middle" font-family="sans-serif" font-size="10" font-weight="700" fill="#fbf7f0">Verified</text>
+                <path d="M284 145 L308 145" stroke="#9b4019" stroke-width="2"/>
+                <rect x="312" y="124" width="108" height="42" rx="5" fill="#f5e9dc" stroke="#9b4019"/>
+                <text x="366" y="143" text-anchor="middle" font-family="sans-serif" font-size="10.5" font-weight="700" fill="#211a16">Pass / Fail</text>
+                <text x="366" y="157" text-anchor="middle" font-family="sans-serif" font-size="9.5" fill="#54493f">Safety Check</text>
+                <path d="M424 145 L446 145" stroke="#9b4019" stroke-width="2"/>
+                <rect x="450" y="124" width="70" height="42" rx="5" fill="#9b4019"/>
+                <text x="485" y="143" text-anchor="middle" font-family="sans-serif" font-size="10" font-weight="700" fill="#fbf8f2">Verified</text>
                 <text x="485" y="157" text-anchor="middle" font-family="sans-serif" font-size="9.5" fill="#f5e9dc">Action</text>
                 <path d="M366 168 L366 184 L72 184 L72 170" fill="none" stroke="#3a2e26" stroke-width="1.6" stroke-dasharray="4 3"/>
                 <text x="219" y="196" text-anchor="middle" font-family="ui-monospace, monospace" font-size="9.5" fill="#3a2e26">Saves both passes &amp; failures to improve next cycle</text>
@@ -535,7 +562,7 @@
             </div>
             <div class="box">
               <p class="box-label">
-                <svg class="ico" viewBox="0 0 24 24" fill="none" stroke="#3a2e26" stroke-width="1.8"><path d="M12 2l7 4v6c0 5-3 8-7 10-4-2-7-5-7-10V6l7-4z"/><path d="M9 12l2 2 4-4" stroke="#9a4a22"/></svg>
+                <svg class="ico" viewBox="0 0 24 24" fill="none" stroke="#3a2e26" stroke-width="1.8"><path d="M12 2l7 4v6c0 5-3 8-7 10-4-2-7-5-7-10V6l7-4z"/><path d="M9 12l2 2 4-4" stroke="#9b4019"/></svg>
                 4. Patents Protect Chip Layouts and Failure Logs, Never Prompt Text
               </p>
               <p>Patents and trade secrets protect chip layouts, safety limits, and private failure logs—not prompt wording. Closed-loop proof checks every action against reality and records every win and mistake.</p>
@@ -554,7 +581,7 @@
           <p class="kicker">Market Overview</p>
           <span class="slide-num">Slide 3 of 14</span>
         </div>
-        <h2>Across All Six Fields, Closed-Loop Proof Beats Unchecked Add-Ons by 2x to 6x</h2>
+        <h2>Across All Six Fields, Closed-Loop Proof Beats Unchecked Add-Ons by <em>2x to 6x</em></h2>
         <p class="lede">Unguarded add-ons hit physical, memory, and safety ceilings; closed-loop systems remove them with hardware fit, failure records, and hard locks.</p>
         <div class="diagram-frame light" style="flex:1; justify-content:center;">
           <img class="full-chart" src="assets/diagrams/diag_startup_00_moat_vs_wrapper_chart.svg" alt="Chart comparing thin add-ons against closed-loop systems across six industries" />
@@ -572,21 +599,21 @@
           <p class="kicker">Power Grids, Data Centers &amp; Storage</p>
           <span class="slide-num">Slide 4 of 14</span>
         </div>
-        <h2>Multi-Year Grid Waits Stall Data Centers Until Live Battery Controls Guard Wire Limits</h2>
+        <h2>Multi-Year Grid Waits Stall Data Centers Until <em>Live Battery Controls</em> Guard Wire Limits</h2>
         <p class="lede">Shortage-weighted forecasts and direct-current cooling cut build costs 15–20% while keeping heatwave outage risk below 1 in 1,000.</p>
         <div class="cols-visual-wide">
           <div class="stack-col">
             <div class="cards-2x2">
               <div class="box">
                 <p class="box-label">
-                  <svg class="ico" viewBox="0 0 24 24" fill="none" stroke="#3a2e26" stroke-width="1.8"><path d="M13 2L4 14h7l-1 8 9-12h-7z" stroke="#9a4a22"/></svg>
+                  <svg class="ico" viewBox="0 0 24 24" fill="none" stroke="#3a2e26" stroke-width="1.8"><path d="M13 2L4 14h7l-1 8 9-12h-7z" stroke="#9b4019"/></svg>
                   Bottleneck: Average Forecasts Miss Heatwave Spikes
                 </p>
                 <p>Data centers and solar farms face multi-year power hookup waits and heatwave outages. Standard forecast averages treat rare shortages too lightly.</p>
               </div>
               <div class="box">
                 <p class="box-label">
-                  <svg class="ico" viewBox="0 0 24 24" fill="none" stroke="#3a2e26" stroke-width="1.8"><circle cx="12" cy="12" r="9"/><path d="M8 12l3 3 5-6" stroke="#9a4a22"/></svg>
+                  <svg class="ico" viewBox="0 0 24 24" fill="none" stroke="#3a2e26" stroke-width="1.8"><circle cx="12" cy="12" r="9"/><path d="M8 12l3 3 5-6" stroke="#9b4019"/></svg>
                   Working Fix: Shortage Penalties &amp; Early Monitors
                 </p>
                 <p>Shortage-weighted forecasts, direct-current power racks, and early-warning monitors that detect chain-reaction line trips well before blackout lock-in.</p>
@@ -600,7 +627,7 @@
               </div>
               <div class="box">
                 <p class="box-label">
-                  <svg class="ico" viewBox="0 0 24 24" fill="none" stroke="#3a2e26" stroke-width="1.8"><path d="M12 9v4m0 4h.01M10.3 3.9L2.6 17a2 2 0 001.7 3h15.4a2 2 0 001.7-3L13.7 3.9a2 2 0 00-3.4 0z" stroke="#9a4a22"/></svg>
+                  <svg class="ico" viewBox="0 0 24 24" fill="none" stroke="#3a2e26" stroke-width="1.8"><path d="M12 9v4m0 4h.01M10.3 3.9L2.6 17a2 2 0 001.7 3h15.4a2 2 0 001.7-3L13.7 3.9a2 2 0 00-3.4 0z" stroke="#9b4019"/></svg>
                   Open Gap: Demand Shocks Trigger False Alarms
                 </p>
                 <p>Sudden outside demand shocks still trigger false alarms, sparse lines lack live readings, and utility sign-offs move slowly.</p>
@@ -608,7 +635,7 @@
             </div>
             <div class="box accent">
               <p class="box-label">
-                <svg class="ico" viewBox="0 0 24 24" fill="none" stroke="#3a2e26" stroke-width="1.8"><path d="M4 17l6-6 4 4 6-8" stroke="#9a4a22"/></svg>
+                <svg class="ico" viewBox="0 0 24 24" fill="none" stroke="#3a2e26" stroke-width="1.8"><path d="M4 17l6-6 4 4 6-8" stroke="#9b4019"/></svg>
                 2026–2030 Shift: Live Battery &amp; Cooling Control Replaces Dashboards
               </p>
               <p>Cuts cooling build costs 15–20% while keeping outages below 1 in 1,000. Power operators move from passive dashboards to automatic battery and cooling control.</p>
@@ -643,21 +670,21 @@
           <p class="kicker">Industrial Sensors &amp; Edge Chips</p>
           <span class="slide-num">Slide 5 of 14</span>
         </div>
-        <h2>Tiny 256-Kilobyte Factory Chips Crash on Full Video Until Patch Slicing Fits Live Memory</h2>
+        <h2>Tiny 256-Kilobyte Factory Chips Crash on Full Video Until <em>Patch Slicing</em> Fits Live Memory</h2>
         <p class="lede">Pre-planned memory slices and symmetry-checked rule filters recover true machine physics despite 12%+ outdoor sensor noise.</p>
         <div class="cols-visual-wide">
           <div class="stack-col">
             <div class="cards-2x2">
               <div class="box">
                 <p class="box-label">
-                  <svg class="ico" viewBox="0 0 24 24" fill="none" stroke="#3a2e26" stroke-width="1.8"><rect x="6" y="6" width="12" height="12" rx="2"/><path d="M9 2v4M15 2v4M9 18v4M15 18v4M2 9h4M2 15h4M18 9h4M18 15h4" stroke="#9a4a22"/></svg>
+                  <svg class="ico" viewBox="0 0 24 24" fill="none" stroke="#3a2e26" stroke-width="1.8"><rect x="6" y="6" width="12" height="12" rx="2"/><path d="M9 2v4M15 2v4M9 18v4M15 18v4M2 9h4M2 15h4M18 9h4M18 15h4" stroke="#9b4019"/></svg>
                   Bottleneck: 256-Kilobyte Chip Memory Overflows
                 </p>
                 <p>Edge chips only hold 256 kilobytes of fast memory, and outdoor sensors carry 12%+ noise. Trimming model weights alone still overflows live working memory.</p>
               </div>
               <div class="box">
                 <p class="box-label">
-                  <svg class="ico" viewBox="0 0 24 24" fill="none" stroke="#3a2e26" stroke-width="1.8"><circle cx="12" cy="12" r="9"/><path d="M8 12l3 3 5-6" stroke="#9a4a22"/></svg>
+                  <svg class="ico" viewBox="0 0 24 24" fill="none" stroke="#3a2e26" stroke-width="1.8"><circle cx="12" cy="12" r="9"/><path d="M8 12l3 3 5-6" stroke="#9b4019"/></svg>
                   Working Fix: Patch Slicing &amp; Symmetry Filters
                 </p>
                 <p>Processing images in tiny slices to fit chip memory, paired with symmetry-checked rule discovery that recovers true physical laws despite heavy sensor noise.</p>
@@ -671,7 +698,7 @@
               </div>
               <div class="box">
                 <p class="box-label">
-                  <svg class="ico" viewBox="0 0 24 24" fill="none" stroke="#3a2e26" stroke-width="1.8"><path d="M12 9v4m0 4h.01M10.3 3.9L2.6 17a2 2 0 001.7 3h15.4a2 2 0 001.7-3L13.7 3.9a2 2 0 00-3.4 0z" stroke="#9a4a22"/></svg>
+                  <svg class="ico" viewBox="0 0 24 24" fill="none" stroke="#3a2e26" stroke-width="1.8"><path d="M12 9v4m0 4h.01M10.3 3.9L2.6 17a2 2 0 001.7 3h15.4a2 2 0 001.7-3L13.7 3.9a2 2 0 00-3.4 0z" stroke="#9b4019"/></svg>
                   Open Gap: Sensor Drift &amp; Unmeasured Forces
                 </p>
                 <p>Noisy speed readings, missing terms in candidate rule lists, unmeasured outside forces, and sensor drift over years outdoors.</p>
@@ -679,7 +706,7 @@
             </div>
             <div class="box accent">
               <p class="box-label">
-                <svg class="ico" viewBox="0 0 24 24" fill="none" stroke="#3a2e26" stroke-width="1.8"><path d="M4 17l6-6 4 4 6-8" stroke="#9a4a22"/></svg>
+                <svg class="ico" viewBox="0 0 24 24" fill="none" stroke="#3a2e26" stroke-width="1.8"><path d="M4 17l6-6 4 4 6-8" stroke="#9b4019"/></svg>
                 2026–2030 Shift: On-Chip Firmware Replaces Cloud Cameras
               </p>
               <p>Runs sharp vision and health checks right on the machine with zero internet wait. Custom-compiled chip firmware replaces cloud-connected cameras in factories.</p>
@@ -714,21 +741,21 @@
           <p class="kicker">Materials, Clean Tech &amp; Automated Labs</p>
           <span class="slide-num">Slide 6 of 14</span>
         </div>
-        <h2>Computers Propose Crystals 10,000x Faster Than Ovens Bake Until Failure Logs Double Lab Hits</h2>
+        <h2>Computers Propose Crystals 10,000x Faster Than Ovens Bake Until <em>Failure Logs</em> Double Lab Hits</h2>
         <p class="lede">Public journals omit failed batches, so automated labs that record both passes and failures more than double usable material discoveries.</p>
         <div class="cols-visual-wide">
           <div class="stack-col">
             <div class="cards-2x2">
               <div class="box">
                 <p class="box-label">
-                  <svg class="ico" viewBox="0 0 24 24" fill="none" stroke="#3a2e26" stroke-width="1.8"><path d="M9 3h6M10 3v5l-4 9a2 2 0 001.8 3h8.4a2 2 0 001.8-3l-4-9V3" stroke="#9a4a22"/></svg>
+                  <svg class="ico" viewBox="0 0 24 24" fill="none" stroke="#3a2e26" stroke-width="1.8"><path d="M9 3h6M10 3v5l-4 9a2 2 0 001.8 3h8.4a2 2 0 001.8-3l-4-9V3" stroke="#9b4019"/></svg>
                   Bottleneck: Unchecked AI Recipes Fail in Real Ovens
                 </p>
                 <p>Computers propose new crystals 10,000 times faster than lab furnaces can bake and test them. Most unverified AI recipes fail to form in real life.</p>
               </div>
               <div class="box">
                 <p class="box-label">
-                  <svg class="ico" viewBox="0 0 24 24" fill="none" stroke="#3a2e26" stroke-width="1.8"><circle cx="12" cy="12" r="9"/><path d="M8 12l3 3 5-6" stroke="#9a4a22"/></svg>
+                  <svg class="ico" viewBox="0 0 24 24" fill="none" stroke="#3a2e26" stroke-width="1.8"><circle cx="12" cy="12" r="9"/><path d="M8 12l3 3 5-6" stroke="#9b4019"/></svg>
                   Working Fix: Atom Pre-Screens &amp; Pass-Fail Loops
                 </p>
                 <p>3D rotation-aware crystal models, fast physics pre-screens, and closed-loop labs that record both wins and failures—doubling real lab hit rates.</p>
@@ -742,7 +769,7 @@
               </div>
               <div class="box">
                 <p class="box-label">
-                  <svg class="ico" viewBox="0 0 24 24" fill="none" stroke="#3a2e26" stroke-width="1.8"><path d="M12 9v4m0 4h.01M10.3 3.9L2.6 17a2 2 0 001.7 3h15.4a2 2 0 001.7-3L13.7 3.9a2 2 0 00-3.4 0z" stroke="#9a4a22"/></svg>
+                  <svg class="ico" viewBox="0 0 24 24" fill="none" stroke="#3a2e26" stroke-width="1.8"><path d="M12 9v4m0 4h.01M10.3 3.9L2.6 17a2 2 0 001.7 3h15.4a2 2 0 001.7-3L13.7 3.9a2 2 0 00-3.4 0z" stroke="#9b4019"/></svg>
                   Open Gap: Clumped Powders &amp; Extreme Storm Blind Spots
                 </p>
                 <p>Physical lab messiness (clumped powders, dirty pipettes, unclear X-ray scans) and fast weather simulators missing rare extreme storms.</p>
@@ -750,7 +777,7 @@
             </div>
             <div class="box accent">
               <p class="box-label">
-                <svg class="ico" viewBox="0 0 24 24" fill="none" stroke="#3a2e26" stroke-width="1.8"><path d="M4 17l6-6 4 4 6-8" stroke="#9a4a22"/></svg>
+                <svg class="ico" viewBox="0 0 24 24" fill="none" stroke="#3a2e26" stroke-width="1.8"><path d="M4 17l6-6 4 4 6-8" stroke="#9b4019"/></svg>
                 2026–2030 Shift: Recipe Generators Commoditize; Failure Logs Win
               </p>
               <p>More than doubles usable discoveries per lab run. Free recipe generators become common, while profits gather in automated labs that own failure records.</p>
@@ -785,21 +812,21 @@
           <p class="kicker">Factory Robotics &amp; 3D World Models</p>
           <span class="slide-num">Slide 7 of 14</span>
         </div>
-        <h2>Stiff Factory Robots Jam on Tight Fits Until Soft-Touch Limits and 3D Anchors Hold</h2>
+        <h2>Stiff Factory Robots Jam on Tight Fits Until <em>Soft-Touch Limits</em> and 3D Anchors Hold</h2>
         <p class="lede">Four-step motion planners and sub-200-millisecond force controls eliminate tight-fit jams while 3D point anchors stop spatial drift.</p>
         <div class="cols-visual-wide">
           <div class="stack-col">
             <div class="cards-2x2">
               <div class="box">
                 <p class="box-label">
-                  <svg class="ico" viewBox="0 0 24 24" fill="none" stroke="#3a2e26" stroke-width="1.8"><path d="M7 18h10M9 18v-5l4-5 3 2" stroke="#9a4a22"/><circle cx="17" cy="9" r="2"/></svg>
+                  <svg class="ico" viewBox="0 0 24 24" fill="none" stroke="#3a2e26" stroke-width="1.8"><path d="M7 18h10M9 18v-5l4-5 3 2" stroke="#9b4019"/><circle cx="17" cy="9" r="2"/></svg>
                   Bottleneck: Slow Planners Lag Touch &amp; 2D Video Drifts
                 </p>
                 <p>Slow multi-step motion planners lag behind live touch, stiff arms jam on tight fits, and flat 2D video predictors drift off target within seconds.</p>
               </div>
               <div class="box">
                 <p class="box-label">
-                  <svg class="ico" viewBox="0 0 24 24" fill="none" stroke="#3a2e26" stroke-width="1.8"><circle cx="12" cy="12" r="9"/><path d="M8 12l3 3 5-6" stroke="#9a4a22"/></svg>
+                  <svg class="ico" viewBox="0 0 24 24" fill="none" stroke="#3a2e26" stroke-width="1.8"><circle cx="12" cy="12" r="9"/><path d="M8 12l3 3 5-6" stroke="#9b4019"/></svg>
                   Working Fix: 4-Step Planners &amp; Soft-Touch Limits
                 </p>
                 <p>Fast 4-step planners, soft-touch force control that eliminates tight-fit jams, 3D spatial anchors, and look-ahead collision guards.</p>
@@ -813,7 +840,7 @@
               </div>
               <div class="box">
                 <p class="box-label">
-                  <svg class="ico" viewBox="0 0 24 24" fill="none" stroke="#3a2e26" stroke-width="1.8"><path d="M12 9v4m0 4h.01M10.3 3.9L2.6 17a2 2 0 001.7 3h15.4a2 2 0 001.7-3L13.7 3.9a2 2 0 00-3.4 0z" stroke="#9a4a22"/></svg>
+                  <svg class="ico" viewBox="0 0 24 24" fill="none" stroke="#3a2e26" stroke-width="1.8"><path d="M12 9v4m0 4h.01M10.3 3.9L2.6 17a2 2 0 001.7 3h15.4a2 2 0 001.7-3L13.7 3.9a2 2 0 00-3.4 0z" stroke="#9b4019"/></svg>
                   Open Gap: Payload Shifts &amp; Blurred Edges Hurt Precision
                 </p>
                 <p>Motion tables lose accuracy when payload weights change, compressed video loses fine edges, and touch sensors need re-tuning per tool.</p>
@@ -821,7 +848,7 @@
             </div>
             <div class="box accent">
               <p class="box-label">
-                <svg class="ico" viewBox="0 0 24 24" fill="none" stroke="#3a2e26" stroke-width="1.8"><path d="M4 17l6-6 4 4 6-8" stroke="#9a4a22"/></svg>
+                <svg class="ico" viewBox="0 0 24 24" fill="none" stroke="#3a2e26" stroke-width="1.8"><path d="M4 17l6-6 4 4 6-8" stroke="#9b4019"/></svg>
                 2026–2030 Shift: 3D Anchored Soft-Touch Arms Pass Safety Sign-Off
               </p>
               <p>Delivers zero-jam assembly inside 200-millisecond factory loops. Video-only simulators fail safety checks; winners pair 3D anchors with soft-touch controllers.</p>
@@ -856,21 +883,21 @@
           <p class="kicker">AI Infrastructure &amp; Chip Memory</p>
           <span class="slide-num">Slide 8 of 14</span>
         </div>
-        <h2>Expensive AI Chips Sit Idle on Narrow Memory Wires Until Shared Note Trees Cut Costs 3x–6x</h2>
+        <h2>Expensive AI Chips Sit Idle on Narrow Memory Wires Until <em>Shared Note Trees</em> Cut Costs 3x–6x</h2>
         <p class="lede">Keeping math on fast chip memory, shrinking numbers to 4 bits, and splitting reading from writing fits 5x more parallel tasks per chip.</p>
         <div class="cols-visual-wide">
           <div class="stack-col">
             <div class="cards-2x2">
               <div class="box">
                 <p class="box-label">
-                  <svg class="ico" viewBox="0 0 24 24" fill="none" stroke="#3a2e26" stroke-width="1.8"><rect x="3" y="5" width="18" height="6" rx="1.5"/><rect x="3" y="13" width="18" height="6" rx="1.5" stroke="#9a4a22"/></svg>
+                  <svg class="ico" viewBox="0 0 24 24" fill="none" stroke="#3a2e26" stroke-width="1.8"><rect x="3" y="5" width="18" height="6" rx="1.5"/><rect x="3" y="13" width="18" height="6" rx="1.5" stroke="#9b4019"/></svg>
                   Bottleneck: Narrow Memory Wires Starve Chips
                 </p>
                 <p>Graphics chips spend most of their time waiting for data to cross narrow memory wires, while multi-step agent loops repeat work and spike computing bills.</p>
               </div>
               <div class="box">
                 <p class="box-label">
-                  <svg class="ico" viewBox="0 0 24 24" fill="none" stroke="#3a2e26" stroke-width="1.8"><circle cx="12" cy="12" r="9"/><path d="M8 12l3 3 5-6" stroke="#9a4a22"/></svg>
+                  <svg class="ico" viewBox="0 0 24 24" fill="none" stroke="#3a2e26" stroke-width="1.8"><circle cx="12" cy="12" r="9"/><path d="M8 12l3 3 5-6" stroke="#9b4019"/></svg>
                   Working Fix: On-Chip Tiling &amp; Shared Note Trees
                 </p>
                 <p>Chip-matched tiling, 4-bit compact storage, shared memory trees fitting 5x more parallel tasks, and split read/write traffic routers.</p>
@@ -884,7 +911,7 @@
               </div>
               <div class="box">
                 <p class="box-label">
-                  <svg class="ico" viewBox="0 0 24 24" fill="none" stroke="#3a2e26" stroke-width="1.8"><path d="M12 9v4m0 4h.01M10.3 3.9L2.6 17a2 2 0 001.7 3h15.4a2 2 0 001.7-3L13.7 3.9a2 2 0 00-3.4 0z" stroke="#9a4a22"/></svg>
+                  <svg class="ico" viewBox="0 0 24 24" fill="none" stroke="#3a2e26" stroke-width="1.8"><path d="M12 9v4m0 4h.01M10.3 3.9L2.6 17a2 2 0 001.7 3h15.4a2 2 0 001.7-3L13.7 3.9a2 2 0 00-3.4 0z" stroke="#9b4019"/></svg>
                   Open Gap: Million-Word Histories &amp; 4-Bit Code Drift
                 </p>
                 <p>Dropping old notes in million-word chats without losing detail, guesswork speedups stalling at high user counts, and 4-bit math hurting coding precision.</p>
@@ -892,7 +919,7 @@
             </div>
             <div class="box accent">
               <p class="box-label">
-                <svg class="ico" viewBox="0 0 24 24" fill="none" stroke="#3a2e26" stroke-width="1.8"><path d="M4 17l6-6 4 4 6-8" stroke="#9a4a22"/></svg>
+                <svg class="ico" viewBox="0 0 24 24" fill="none" stroke="#3a2e26" stroke-width="1.8"><path d="M4 17l6-6 4 4 6-8" stroke="#9b4019"/></svg>
                 2026–2030 Shift: Memory-First Systems Capture Infra Budgets
               </p>
               <p>Cuts cost per completed task 3x–6x on existing chip clusters. Generic model renting gets cheaper, while memory-first systems capture infrastructure budgets.</p>
@@ -927,21 +954,21 @@
           <p class="kicker">Verifiable Software &amp; Enterprise Agents</p>
           <span class="slide-num">Slide 9 of 14</span>
         </div>
-        <h2>Prompt-Only Software Helpers Break Rules Until Hard Tool Locks Cut Review Time in Half</h2>
+        <h2>Prompt-Only Software Helpers Break Rules Until <em>Hard Tool Locks</em> Cut Review Time in Half</h2>
         <p class="lede">Automated rule checkers, locked replay cages, and multi-server state logs stop unauthorized runs and duplicate payments.</p>
         <div class="cols-visual-wide">
           <div class="stack-col">
             <div class="cards-2x2">
               <div class="box">
                 <p class="box-label">
-                  <svg class="ico" viewBox="0 0 24 24" fill="none" stroke="#3a2e26" stroke-width="1.8"><path d="M9 12l2 2 4-4" stroke="#9a4a22"/><path d="M12 2l7 4v6c0 5-3 8-7 10-4-2-7-5-7-10V6l7-4z"/></svg>
+                  <svg class="ico" viewBox="0 0 24 24" fill="none" stroke="#3a2e26" stroke-width="1.8"><path d="M9 12l2 2 4-4" stroke="#9b4019"/><path d="M12 2l7 4v6c0 5-3 8-7 10-4-2-7-5-7-10V6l7-4z"/></svg>
                   Bottleneck: Written Rules Fail Under Drops &amp; Attacks
                 </p>
                 <p>Helpers guided only by written prompts ignore boundaries, repeat payments or writes when networks drop, and bury engineers in unchecked code changes.</p>
               </div>
               <div class="box">
                 <p class="box-label">
-                  <svg class="ico" viewBox="0 0 24 24" fill="none" stroke="#3a2e26" stroke-width="1.8"><circle cx="12" cy="12" r="9"/><path d="M8 12l3 3 5-6" stroke="#9a4a22"/></svg>
+                  <svg class="ico" viewBox="0 0 24 24" fill="none" stroke="#3a2e26" stroke-width="1.8"><circle cx="12" cy="12" r="9"/><path d="M8 12l3 3 5-6" stroke="#9b4019"/></svg>
                   Working Fix: Hard Tool Locks &amp; Rule Checkers
                 </p>
                 <p>Automatic rule checkers that cut human review time by more than half, hard permission locks, and multi-server state logs that stop duplicate writes.</p>
@@ -955,7 +982,7 @@
               </div>
               <div class="box">
                 <p class="box-label">
-                  <svg class="ico" viewBox="0 0 24 24" fill="none" stroke="#3a2e26" stroke-width="1.8"><path d="M12 9v4m0 4h.01M10.3 3.9L2.6 17a2 2 0 001.7 3h15.4a2 2 0 001.7-3L13.7 3.9a2 2 0 00-3.4 0z" stroke="#9a4a22"/></svg>
+                  <svg class="ico" viewBox="0 0 24 24" fill="none" stroke="#3a2e26" stroke-width="1.8"><path d="M12 9v4m0 4h.01M10.3 3.9L2.6 17a2 2 0 001.7 3h15.4a2 2 0 001.7-3L13.7 3.9a2 2 0 00-3.4 0z" stroke="#9b4019"/></svg>
                   Open Gap: False Blocks &amp; Slow Test Sandboxes
                 </p>
                 <p>Smart monitors still block some harmless requests by mistake, stale rule files mislead helpers, and slow test sandboxes leave chips underused.</p>
@@ -963,7 +990,7 @@
             </div>
             <div class="box accent">
               <p class="box-label">
-                <svg class="ico" viewBox="0 0 24 24" fill="none" stroke="#3a2e26" stroke-width="1.8"><path d="M4 17l6-6 4 4 6-8" stroke="#9a4a22"/></svg>
+                <svg class="ico" viewBox="0 0 24 24" fill="none" stroke="#3a2e26" stroke-width="1.8"><path d="M4 17l6-6 4 4 6-8" stroke="#9b4019"/></svg>
                 2026–2030 Shift: Audits &amp; Insurance Require Hard Safety Cages
               </p>
               <p>Cuts code review time by 50%+ and stops duplicate actions. Company software budgets shift to strict safety controls required for audits and insurance.</p>
@@ -998,34 +1025,34 @@
           <p class="kicker">What Actually Protects Profits</p>
           <span class="slide-num">Slide 10 of 14</span>
         </div>
-        <h2>Why Simple Add-Ons Lose Pricing Power While Hardware Fit, Fences, and Failure Logs Compound</h2>
+        <h2>Why Simple Add-Ons Lose Pricing Power While Hardware Fit, Fences, and Failure Logs <em>Compound</em></h2>
         <p class="lede">Competitors copy prompt text in days, whereas chip schedules, safety fences, failure logs, and signed audit trails compound every cycle.</p>
         <div class="cols-2">
           <div class="stack-col">
             <div class="box accent">
               <p class="box-label">
-                <svg class="ico" viewBox="0 0 24 24" fill="none" stroke="#3a2e26" stroke-width="1.8"><rect x="5" y="5" width="14" height="14" rx="2"/><path d="M9 9h6v6H9z" stroke="#9a4a22"/></svg>
+                <svg class="ico" viewBox="0 0 24 24" fill="none" stroke="#3a2e26" stroke-width="1.8"><rect x="5" y="5" width="14" height="14" rx="2"/><path d="M9 9h6v6H9z" stroke="#9b4019"/></svg>
                 1. Chip-Matched Memory Schedules Cut Costs 3x–6x
               </p>
               <p>Patents and trade secrets on chip memory schedules, tiny-device slicing, and shared work trees that cut computing costs 3x–6x on existing chips.</p>
             </div>
             <div class="box accent">
               <p class="box-label">
-                <svg class="ico" viewBox="0 0 24 24" fill="none" stroke="#3a2e26" stroke-width="1.8"><path d="M12 2l7 4v6c0 5-3 8-7 10-4-2-7-5-7-10V6l7-4z"/><path d="M9 12l2 2 4-4" stroke="#9a4a22"/></svg>
+                <svg class="ico" viewBox="0 0 24 24" fill="none" stroke="#3a2e26" stroke-width="1.8"><path d="M12 2l7 4v6c0 5-3 8-7 10-4-2-7-5-7-10V6l7-4z"/><path d="M9 12l2 2 4-4" stroke="#9b4019"/></svg>
                 2. Hard Fences Block Bad Actions Outside the Model
               </p>
               <p>Built-in safety bounds: soft-touch robot force limits, proven power-grid zones, twice-per-second physics checks, and strict tool locks.</p>
             </div>
             <div class="box">
               <p class="box-label">
-                <svg class="ico" viewBox="0 0 24 24" fill="none" stroke="#3a2e26" stroke-width="1.8"><path d="M4 6h16M4 12h16M4 18h10" stroke="#9a4a22"/></svg>
+                <svg class="ico" viewBox="0 0 24 24" fill="none" stroke="#3a2e26" stroke-width="1.8"><path d="M4 6h16M4 12h16M4 18h10" stroke="#9b4019"/></svg>
                 3. Private Failure Logs Capture Data Absent From Web Crawls
               </p>
               <p>Owned logs of what failed—un-bakeable crystal mixes, robot jam traces, and stress-test edge cases—that public web crawls never contain.</p>
             </div>
             <div class="box">
               <p class="box-label">
-                <svg class="ico" viewBox="0 0 24 24" fill="none" stroke="#3a2e26" stroke-width="1.8"><rect x="4" y="4" width="16" height="16" rx="2"/><path d="M8 12h8M8 8h5M8 16h6" stroke="#9a4a22"/></svg>
+                <svg class="ico" viewBox="0 0 24 24" fill="none" stroke="#3a2e26" stroke-width="1.8"><rect x="4" y="4" width="16" height="16" rx="2"/><path d="M8 12h8M8 8h5M8 16h6" stroke="#9b4019"/></svg>
                 4. Tamper-Proof Action Logs Satisfy Audits &amp; Insurance
               </p>
               <p>Single-execution ledgers, permission maps, and digital-fingerprint receipts that satisfy corporate compliance and insurance rules.</p>
@@ -1036,24 +1063,24 @@
               <p class="plate-label">How the Four Layers Lock Together</p>
             </div>
             <svg class="inline-graphic" viewBox="0 0 540 360" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Four-layer startup protection architecture">
-              <rect x="6" y="6" width="528" height="348" rx="10" fill="#fbf7f0" stroke="#d8cbb8"/>
-              <text x="270" y="34" text-anchor="middle" font-family="Georgia, serif" font-size="14" font-weight="700" fill="#2b2622">Four-Layer Protection Stack (Hard to Copy)</text>
+              <rect x="6" y="6" width="528" height="348" rx="10" fill="#fbf8f2" stroke="#dccfba"/>
+              <text x="270" y="34" text-anchor="middle" font-family="Georgia, serif" font-size="14" font-weight="700" fill="#211a16">Four-Layer Protection Stack (Hard to Copy)</text>
               <!-- Layer 4 top -->
-              <rect x="48" y="54" width="444" height="58" rx="7" fill="#ece4d5" stroke="#b4a38d"/>
+              <rect x="48" y="54" width="444" height="58" rx="7" fill="#ece4d5" stroke="#8f7d69"/>
               <text x="68" y="79" font-family="ui-monospace, monospace" font-size="11" font-weight="700" fill="#3a2e26">LAYER 4 · TAMPER-PROOF AUDIT RECEIPTS</text>
-              <text x="68" y="99" font-family="sans-serif" font-size="11.5" fill="#5a5047">Zero duplicate writes · Replayable proof for regulators &amp; insurers</text>
+              <text x="68" y="99" font-family="sans-serif" font-size="11.5" fill="#54493f">Zero duplicate writes · Replayable proof for regulators &amp; insurers</text>
               <!-- Layer 3 -->
-              <rect x="48" y="126" width="444" height="58" rx="7" fill="#f3ede2" stroke="#b4a38d"/>
+              <rect x="48" y="126" width="444" height="58" rx="7" fill="#f4ede1" stroke="#8f7d69"/>
               <text x="68" y="151" font-family="ui-monospace, monospace" font-size="11" font-weight="700" fill="#3a2e26">LAYER 3 · PRIVATE PASS + FAIL TEST DATASETS</text>
-              <text x="68" y="171" font-family="sans-serif" font-size="11.5" fill="#5a5047">Lab failures, contact jams &amp; edge bugs absent from public data</text>
+              <text x="68" y="171" font-family="sans-serif" font-size="11.5" fill="#54493f">Lab failures, contact jams &amp; edge bugs absent from public data</text>
               <!-- Layer 2 -->
-              <rect x="48" y="198" width="444" height="58" rx="7" fill="#f5e9dc" stroke="#9a4a22" stroke-width="1.5"/>
-              <text x="68" y="223" font-family="ui-monospace, monospace" font-size="11" font-weight="700" fill="#9a4a22">LAYER 2 · HARD PHYSICAL &amp; PERMISSION FENCES</text>
-              <text x="68" y="243" font-family="sans-serif" font-size="11.5" fill="#2b2622">Force limits, tool locks &amp; physics checks stop bad actions</text>
+              <rect x="48" y="198" width="444" height="58" rx="7" fill="#f5e9dc" stroke="#9b4019" stroke-width="1.5"/>
+              <text x="68" y="223" font-family="ui-monospace, monospace" font-size="11" font-weight="700" fill="#9b4019">LAYER 2 · HARD PHYSICAL &amp; PERMISSION FENCES</text>
+              <text x="68" y="243" font-family="sans-serif" font-size="11.5" fill="#211a16">Force limits, tool locks &amp; physics checks stop bad actions</text>
               <!-- Layer 1 bottom -->
               <rect x="48" y="270" width="444" height="58" rx="7" fill="#3a2e26"/>
               <text x="68" y="295" font-family="ui-monospace, monospace" font-size="11" font-weight="700" fill="#e3b98f">LAYER 1 · HARDWARE-MATCHED MEMORY &amp; CODE</text>
-              <text x="68" y="315" font-family="sans-serif" font-size="11.5" fill="#fbf7f0">3x–6x lower cost · Runs inside 256 KB chips &amp; fixed chip memory</text>
+              <text x="68" y="315" font-family="sans-serif" font-size="11.5" fill="#fbf8f2">3x–6x lower cost · Runs inside 256 KB chips &amp; fixed chip memory</text>
             </svg>
           </div>
         </div>
@@ -1069,44 +1096,44 @@
           <p class="kicker">Root Causes</p>
           <span class="slide-num">Slide 11 of 14</span>
         </div>
-        <h2>Larger AI Models Cannot Remove Six Physical, Memory, Delay, and Score Ceilings</h2>
+        <h2>Larger AI Models Cannot Remove <em>Six Physical, Memory, Delay, and Score Ceilings</em></h2>
         <p class="lede">Every production failure across these six industries traces to missing sensor facts, slow memory wires, delayed feedback, hard safety caps, gamed scores, or scarce real examples.</p>
         <div class="cols-visual-wide">
           <div class="diagram-frame light" style="justify-content:center;">
             <div class="plate-head">
               <p class="plate-label">
-                <svg class="ico" viewBox="0 0 24 24" fill="none" stroke="#3a2e26" stroke-width="1.8"><path d="M4 20h16M6 16V8M12 16V4M18 16v-5" stroke="#9a4a22"/></svg>
+                <svg class="ico" viewBox="0 0 24 24" fill="none" stroke="#3a2e26" stroke-width="1.8"><path d="M4 20h16M6 16V8M12 16V4M18 16v-5" stroke="#9b4019"/></svg>
                 Six Real-World Bottlenecks
               </p>
             </div>
             <svg class="inline-graphic" viewBox="0 0 540 340" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Diagram showing the six real-world bottlenecks across industries">
-              <rect x="4" y="4" width="532" height="332" rx="8" fill="#fbf7f0" stroke="#d8cbb8"/>
-              <text x="20" y="30" font-family="Georgia, serif" font-size="13" font-weight="700" fill="#2b2622">Where Unchecked AI Breaks in Production</text>
+              <rect x="4" y="4" width="532" height="332" rx="8" fill="#fbf8f2" stroke="#dccfba"/>
+              <text x="20" y="30" font-family="Georgia, serif" font-size="13" font-weight="700" fill="#211a16">Where Unchecked AI Breaks in Production</text>
               <!-- Bar 1 -->
-              <text x="20" y="64" font-family="sans-serif" font-size="11.5" font-weight="700" fill="#2b2622">1. Missing Information</text>
+              <text x="20" y="64" font-family="sans-serif" font-size="11.5" font-weight="700" fill="#211a16">1. Missing Information</text>
               <rect x="200" y="49" width="290" height="22" rx="4" fill="#3a2e26"/>
-              <text x="212" y="64" font-family="sans-serif" font-size="10.5" fill="#fbf7f0">Noisy sensors &amp; blind spots</text>
+              <text x="212" y="64" font-family="sans-serif" font-size="10.5" fill="#fbf8f2">Noisy sensors &amp; blind spots</text>
               <!-- Bar 2 -->
-              <text x="20" y="110" font-family="sans-serif" font-size="11.5" font-weight="700" fill="#2b2622">2. Slow Data Movement</text>
+              <text x="20" y="110" font-family="sans-serif" font-size="11.5" font-weight="700" fill="#211a16">2. Slow Data Movement</text>
               <rect x="200" y="95" width="290" height="22" rx="4" fill="#3a2e26"/>
-              <text x="212" y="110" font-family="sans-serif" font-size="10.5" fill="#fbf7f0">Chips waiting on memory wires</text>
+              <text x="212" y="110" font-family="sans-serif" font-size="10.5" fill="#fbf8f2">Chips waiting on memory wires</text>
               <!-- Bar 3 -->
-              <text x="20" y="156" font-family="sans-serif" font-size="11.5" font-weight="700" fill="#2b2622">3. Delayed Feedback</text>
+              <text x="20" y="156" font-family="sans-serif" font-size="11.5" font-weight="700" fill="#211a16">3. Delayed Feedback</text>
               <rect x="200" y="141" width="265" height="22" rx="4" fill="#8f7d69"/>
-              <text x="212" y="156" font-family="sans-serif" font-size="10.5" fill="#fbf7f0">Grid, robot &amp; lab loop lag</text>
+              <text x="212" y="156" font-family="sans-serif" font-size="10.5" fill="#fbf8f2">Grid, robot &amp; lab loop lag</text>
               <!-- Bar 4 -->
-              <text x="20" y="202" font-family="sans-serif" font-size="11.5" font-weight="700" fill="#2b2622">4. Hard Safety &amp; Size Bounds</text>
+              <text x="20" y="202" font-family="sans-serif" font-size="11.5" font-weight="700" fill="#211a16">4. Hard Safety &amp; Size Bounds</text>
               <rect x="200" y="187" width="265" height="22" rx="4" fill="#8f7d69"/>
-              <text x="212" y="202" font-family="sans-serif" font-size="10.5" fill="#fbf7f0">256 KB caps &amp; force limits</text>
+              <text x="212" y="202" font-family="sans-serif" font-size="10.5" fill="#fbf8f2">256 KB caps &amp; force limits</text>
               <!-- Bar 5 -->
-              <text x="20" y="248" font-family="sans-serif" font-size="11.5" font-weight="700" fill="#2b2622">5. Wrong Score Targets</text>
-              <rect x="200" y="233" width="240" height="22" rx="4" fill="#9a4a22"/>
-              <text x="212" y="248" font-family="sans-serif" font-size="10.5" fill="#fbf7f0">Proxy metrics gamed by models</text>
+              <text x="20" y="248" font-family="sans-serif" font-size="11.5" font-weight="700" fill="#211a16">5. Wrong Score Targets</text>
+              <rect x="200" y="233" width="240" height="22" rx="4" fill="#9b4019"/>
+              <text x="212" y="248" font-family="sans-serif" font-size="10.5" fill="#fbf8f2">Proxy metrics gamed by models</text>
               <!-- Bar 6 -->
-              <text x="20" y="294" font-family="sans-serif" font-size="11.5" font-weight="700" fill="#2b2622">6. Too Few Real Examples</text>
+              <text x="20" y="294" font-family="sans-serif" font-size="11.5" font-weight="700" fill="#211a16">6. Too Few Real Examples</text>
               <rect x="200" y="279" width="195" height="22" rx="4" fill="#e3b98f" stroke="#8f7d69"/>
-              <text x="212" y="294" font-family="sans-serif" font-size="10.5" fill="#2b2622">Rare storms &amp; new materials</text>
-              <text x="20" y="324" font-family="ui-monospace, monospace" font-size="10" fill="#706356">Bigger models alone cannot remove any of these six physical or operational ceilings</text>
+              <text x="212" y="294" font-family="sans-serif" font-size="10.5" fill="#211a16">Rare storms &amp; new materials</text>
+              <text x="20" y="324" font-family="ui-monospace, monospace" font-size="10" fill="#54493f">Bigger models alone cannot remove any of these six physical or operational ceilings</text>
             </svg>
           </div>
           <div class="stack-col">
@@ -1134,13 +1161,13 @@
           <p class="kicker">2027–2030 Outlook</p>
           <span class="slide-num">Slide 12 of 14</span>
         </div>
-        <h2>By 2030, Base Models Converge While Physical Test Records and Safety Locks Double Value</h2>
+        <h2>By 2030, Base Models Converge While Physical Test Records and Safety Locks <em>Double Value</em></h2>
         <p class="lede">Teams selling unguarded chat or video layers face falling margins, while closed-loop systems gain pricing power every cycle.</p>
         <div class="cols-visual-wide">
           <div class="stack-col">
             <div class="box">
               <p class="box-label">
-                <svg class="ico" viewBox="0 0 24 24" fill="none" stroke="#3a2e26" stroke-width="1.8"><path d="M4 7l6 6 4-4 6 8" stroke="#9a4a22"/></svg>
+                <svg class="ico" viewBox="0 0 24 24" fill="none" stroke="#3a2e26" stroke-width="1.8"><path d="M4 7l6 6 4-4 6 8" stroke="#9b4019"/></svg>
                 Drops Toward Zero Profit
               </p>
               <ul>
@@ -1153,7 +1180,7 @@
             </div>
             <div class="box accent">
               <p class="box-label">
-                <svg class="ico" viewBox="0 0 24 24" fill="none" stroke="#3a2e26" stroke-width="1.8"><path d="M4 17l6-6 4 4 6-8" stroke="#9a4a22"/></svg>
+                <svg class="ico" viewBox="0 0 24 24" fill="none" stroke="#3a2e26" stroke-width="1.8"><path d="M4 17l6-6 4 4 6-8" stroke="#9b4019"/></svg>
                 Compounds Into Lasting Advantage
               </p>
               <ul>
@@ -1170,8 +1197,8 @@
               <p class="plate-label">Profit Margin Path (2026–2030)</p>
             </div>
             <svg class="inline-graphic" viewBox="0 0 540 330" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Chart showing thin add-on margins falling while closed-loop systems compound">
-              <rect x="4" y="4" width="532" height="322" rx="8" fill="#fbf7f0" stroke="#d8cbb8"/>
-              <text x="24" y="32" font-family="Georgia, serif" font-size="13.5" font-weight="700" fill="#2b2622">2026–2030 Value Split</text>
+              <rect x="4" y="4" width="532" height="322" rx="8" fill="#fbf8f2" stroke="#dccfba"/>
+              <text x="24" y="32" font-family="Georgia, serif" font-size="13.5" font-weight="700" fill="#211a16">2026–2030 Value Split</text>
               <!-- Axes -->
               <line x1="56" y1="270" x2="500" y2="270" stroke="#3a2e26" stroke-width="1.8"/>
               <line x1="56" y1="58" x2="56" y2="270" stroke="#3a2e26" stroke-width="1.8"/>
@@ -1180,21 +1207,21 @@
               <line x1="56" y1="165" x2="500" y2="165" stroke="#ece4d5" stroke-width="1"/>
               <line x1="56" y1="220" x2="500" y2="220" stroke="#ece4d5" stroke-width="1"/>
               <!-- Years -->
-              <text x="72" y="290" font-family="ui-monospace, monospace" font-size="11" fill="#5a5047">2026</text>
-              <text x="176" y="290" font-family="ui-monospace, monospace" font-size="11" fill="#5a5047">2027</text>
-              <text x="280" y="290" font-family="ui-monospace, monospace" font-size="11" fill="#5a5047">2028</text>
-              <text x="384" y="290" font-family="ui-monospace, monospace" font-size="11" fill="#5a5047">2029</text>
-              <text x="476" y="290" font-family="ui-monospace, monospace" font-size="11" fill="#5a5047">2030</text>
-              <text x="16" y="165" font-family="ui-monospace, monospace" font-size="10" fill="#5a5047" transform="rotate(-90 16 165)">PRICING POWER</text>
+              <text x="72" y="290" font-family="ui-monospace, monospace" font-size="11" fill="#54493f">2026</text>
+              <text x="176" y="290" font-family="ui-monospace, monospace" font-size="11" fill="#54493f">2027</text>
+              <text x="280" y="290" font-family="ui-monospace, monospace" font-size="11" fill="#54493f">2028</text>
+              <text x="384" y="290" font-family="ui-monospace, monospace" font-size="11" fill="#54493f">2029</text>
+              <text x="476" y="290" font-family="ui-monospace, monospace" font-size="11" fill="#54493f">2030</text>
+              <text x="16" y="165" font-family="ui-monospace, monospace" font-size="10" fill="#54493f" transform="rotate(-90 16 165)">PRICING POWER</text>
               <!-- Rising curve: Compounding Systems -->
-              <path d="M74 205 C 170 180, 290 130, 488 74" fill="none" stroke="#9a4a22" stroke-width="4" stroke-linecap="round"/>
-              <circle cx="488" cy="74" r="5" fill="#9a4a22"/>
-              <text x="260" y="88" font-family="sans-serif" font-size="12" font-weight="700" fill="#9a4a22">Closed-Loop Tested Systems</text>
-              <text x="260" y="104" font-family="sans-serif" font-size="10.5" fill="#5a5047">Private failure logs + safety locks compound</text>
+              <path d="M74 205 C 170 180, 290 130, 488 74" fill="none" stroke="#9b4019" stroke-width="4" stroke-linecap="round"/>
+              <circle cx="488" cy="74" r="5" fill="#9b4019"/>
+              <text x="260" y="88" font-family="sans-serif" font-size="12" font-weight="700" fill="#9b4019">Closed-Loop Tested Systems</text>
+              <text x="260" y="104" font-family="sans-serif" font-size="10.5" fill="#54493f">Private failure logs + safety locks compound</text>
               <!-- Falling curve: Thin Add-ons -->
               <path d="M74 135 C 180 175, 310 232, 488 256" fill="none" stroke="#8f7d69" stroke-width="3.5" stroke-dasharray="7 5" stroke-linecap="round"/>
               <circle cx="488" cy="256" r="4.5" fill="#8f7d69"/>
-              <text x="225" y="242" font-family="sans-serif" font-size="11.5" font-weight="700" fill="#5a5047">Thin Add-On Tools (Easy to Copy)</text>
+              <text x="225" y="242" font-family="sans-serif" font-size="11.5" font-weight="700" fill="#54493f">Thin Add-On Tools (Easy to Copy)</text>
             </svg>
           </div>
         </div>
@@ -1210,27 +1237,27 @@
           <p class="kicker">Research Methodology</p>
           <span class="slide-num">Slide 13 of 14</span>
         </div>
-        <h2>Separating Theory, Lab Recipes, and Operations Exposes Hype Through Explicit Disproof Tests</h2>
+        <h2>Separating Theory, Lab Recipes, and Operations Exposes Hype Through <em>Explicit Disproof Tests</em></h2>
         <p class="lede">Every market claim pins its primary source, measures gains against an unguarded baseline, and names the exact test that would prove it wrong.</p>
         <div class="cols-2">
           <div class="stack-col">
             <div class="box">
               <p class="box-label">
-                <svg class="ico" viewBox="0 0 24 24" fill="none" stroke="#3a2e26" stroke-width="1.8"><circle cx="12" cy="12" r="9"/><path d="M8 12h8M12 8v8" stroke="#9a4a22"/></svg>
+                <svg class="ico" viewBox="0 0 24 24" fill="none" stroke="#3a2e26" stroke-width="1.8"><circle cx="12" cy="12" r="9"/><path d="M8 12h8M12 8v8" stroke="#9b4019"/></svg>
                 1. Three Checks Expose Where Prototypes Break in Production
               </p>
               <p>Every market separates <strong>University Theory</strong> (hard limits), <strong>Research Lab Recipes</strong> (what scales), and <strong>Real-World Operations</strong> (cost, delays, outages).</p>
             </div>
             <div class="box accent">
               <p class="box-label">
-                <svg class="ico" viewBox="0 0 24 24" fill="none" stroke="#3a2e26" stroke-width="1.8"><path d="M9 12l2 2 4-4" stroke="#9a4a22"/><rect x="4" y="4" width="16" height="16" rx="3"/></svg>
+                <svg class="ico" viewBox="0 0 24 24" fill="none" stroke="#3a2e26" stroke-width="1.8"><path d="M9 12l2 2 4-4" stroke="#9b4019"/><rect x="4" y="4" width="16" height="16" rx="3"/></svg>
                 2. Pinned Sources &amp; Disproof Tests Prevent Unchecked Claims
               </p>
               <p>Every claim pins its exact primary source and names a concrete condition that would prove it wrong.</p>
             </div>
             <div class="box">
               <p class="box-label">
-                <svg class="ico" viewBox="0 0 24 24" fill="none" stroke="#3a2e26" stroke-width="1.8"><path d="M5 12h14M13 6l6 6-6 6" stroke="#9a4a22"/></svg>
+                <svg class="ico" viewBox="0 0 24 24" fill="none" stroke="#3a2e26" stroke-width="1.8"><path d="M5 12h14M13 6l6 6-6 6" stroke="#9b4019"/></svg>
                 3. Unguarded Baselines Separate Real Gains From Marketing
               </p>
               <p>Every engineering claim is measured against a standard unguarded baseline so buyers can separate real gains from marketing.</p>
@@ -1241,35 +1268,35 @@
               <p class="plate-label">Evidence &amp; Verification Loop</p>
             </div>
             <svg class="inline-graphic" viewBox="0 0 540 315" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Three-lens evidence and verification loop diagram">
-              <rect x="4" y="4" width="532" height="307" rx="8" fill="#fbf7f0" stroke="#d8cbb8"/>
+              <rect x="4" y="4" width="532" height="307" rx="8" fill="#fbf8f2" stroke="#dccfba"/>
               <!-- 3 Inputs -->
-              <rect x="22" y="24" width="150" height="58" rx="6" fill="#ece4d5" stroke="#b4a38d"/>
-              <text x="97" y="48" text-anchor="middle" font-family="sans-serif" font-size="11.5" font-weight="700" fill="#2b2622">University Theory</text>
-              <text x="97" y="66" text-anchor="middle" font-family="sans-serif" font-size="10" fill="#5a5047">Hard math &amp; safety bounds</text>
+              <rect x="22" y="24" width="150" height="58" rx="6" fill="#ece4d5" stroke="#8f7d69"/>
+              <text x="97" y="48" text-anchor="middle" font-family="sans-serif" font-size="11.5" font-weight="700" fill="#211a16">University Theory</text>
+              <text x="97" y="66" text-anchor="middle" font-family="sans-serif" font-size="10" fill="#54493f">Hard math &amp; safety bounds</text>
 
-              <rect x="195" y="24" width="150" height="58" rx="6" fill="#ece4d5" stroke="#b4a38d"/>
-              <text x="270" y="48" text-anchor="middle" font-family="sans-serif" font-size="11.5" font-weight="700" fill="#2b2622">Research Labs</text>
-              <text x="270" y="66" text-anchor="middle" font-family="sans-serif" font-size="10" fill="#5a5047">What works in prototypes</text>
+              <rect x="195" y="24" width="150" height="58" rx="6" fill="#ece4d5" stroke="#8f7d69"/>
+              <text x="270" y="48" text-anchor="middle" font-family="sans-serif" font-size="11.5" font-weight="700" fill="#211a16">Research Labs</text>
+              <text x="270" y="66" text-anchor="middle" font-family="sans-serif" font-size="10" fill="#54493f">What works in prototypes</text>
 
-              <rect x="368" y="24" width="150" height="58" rx="6" fill="#ece4d5" stroke="#b4a38d"/>
-              <text x="443" y="48" text-anchor="middle" font-family="sans-serif" font-size="11.5" font-weight="700" fill="#2b2622">Real Operations</text>
-              <text x="443" y="66" text-anchor="middle" font-family="sans-serif" font-size="10" fill="#5a5047">Cost, outages &amp; delays</text>
+              <rect x="368" y="24" width="150" height="58" rx="6" fill="#ece4d5" stroke="#8f7d69"/>
+              <text x="443" y="48" text-anchor="middle" font-family="sans-serif" font-size="11.5" font-weight="700" fill="#211a16">Real Operations</text>
+              <text x="443" y="66" text-anchor="middle" font-family="sans-serif" font-size="10" fill="#54493f">Cost, outages &amp; delays</text>
 
               <!-- Arrows down -->
               <path d="M97 82 L270 124 M270 82 L270 124 M443 82 L270 124" stroke="#8f7d69" stroke-width="1.8"/>
 
               <!-- Middle box -->
-              <rect x="95" y="124" width="350" height="62" rx="7" fill="#f5e9dc" stroke="#9a4a22" stroke-width="1.6"/>
-              <text x="270" y="150" text-anchor="middle" font-family="Georgia, serif" font-size="13" font-weight="700" fill="#9a4a22">Gap Check + Disproof Test</text>
-              <text x="270" y="170" text-anchor="middle" font-family="sans-serif" font-size="11" fill="#2b2622">Where lab claims break against real-world limits</text>
+              <rect x="95" y="124" width="350" height="62" rx="7" fill="#f5e9dc" stroke="#9b4019" stroke-width="1.6"/>
+              <text x="270" y="150" text-anchor="middle" font-family="Georgia, serif" font-size="13" font-weight="700" fill="#9b4019">Gap Check + Disproof Test</text>
+              <text x="270" y="170" text-anchor="middle" font-family="sans-serif" font-size="11" fill="#211a16">Where lab claims break against real-world limits</text>
 
               <!-- Arrow down -->
-              <path d="M270 186 L270 218" stroke="#9a4a22" stroke-width="2.2"/>
-              <path d="M264 212 L270 220 L276 212" fill="none" stroke="#9a4a22" stroke-width="2.2"/>
+              <path d="M270 186 L270 218" stroke="#9b4019" stroke-width="2.2"/>
+              <path d="M264 212 L270 220 L276 212" fill="none" stroke="#9b4019" stroke-width="2.2"/>
 
               <!-- Bottom box -->
               <rect x="75" y="220" width="390" height="68" rx="7" fill="#3a2e26"/>
-              <text x="270" y="246" text-anchor="middle" font-family="Georgia, serif" font-size="13" font-weight="700" fill="#fbf7f0">Executive Brief + Falsifiable Criteria</text>
+              <text x="270" y="246" text-anchor="middle" font-family="Georgia, serif" font-size="13" font-weight="700" fill="#fbf8f2">Executive Brief + Falsifiable Criteria</text>
               <text x="270" y="268" text-anchor="middle" font-family="ui-monospace, monospace" font-size="10.5" fill="#e3b98f">Three-Lens Analysis · Primary Sources · Clear Disproof Tests</text>
             </svg>
           </div>
@@ -1286,26 +1313,26 @@
           <p class="kicker">Next Steps</p>
           <span class="slide-num">Slide 14 of 14</span>
         </div>
-        <h2>Check Every Pitch and Deployment Against Real Bottlenecks, Hard Fences, and Disproof Tests</h2>
+        <h2>Check Every Pitch and Deployment Against Real Bottlenecks, Hard Fences, and <em>Disproof Tests</em></h2>
         <p class="lede">Before funding or scaling any automated system, verify which physical limit it removes and demand pass-or-fail baseline numbers.</p>
         <div class="cols-3">
           <div class="box accent">
             <p class="box-label">
-              <svg class="ico" viewBox="0 0 24 24" fill="none" stroke="#3a2e26" stroke-width="1.8"><path d="M12 2v20M17 6H9.5a3.5 3.5 0 000 7h5a3.5 3.5 0 010 7H7" stroke="#9a4a22"/></svg>
+              <svg class="ico" viewBox="0 0 24 24" fill="none" stroke="#3a2e26" stroke-width="1.8"><path d="M12 2v20M17 6H9.5a3.5 3.5 0 000 7h5a3.5 3.5 0 010 7H7" stroke="#9b4019"/></svg>
               Investors: Demand Failure Logs &amp; Disproof Tests
             </p>
             <p>Check every startup pitch against the 6 bottlenecks and 4 protection layers. Ask for their disproof test and private failure-log loop before investing.</p>
           </div>
           <div class="box">
             <p class="box-label">
-              <svg class="ico" viewBox="0 0 24 24" fill="none" stroke="#3a2e26" stroke-width="1.8"><rect x="3" y="4" width="18" height="14" rx="2"/><path d="M8 20h8M12 18v2" stroke="#9a4a22"/></svg>
+              <svg class="ico" viewBox="0 0 24 24" fill="none" stroke="#3a2e26" stroke-width="1.8"><rect x="3" y="4" width="18" height="14" rx="2"/><path d="M8 20h8M12 18v2" stroke="#9b4019"/></svg>
               Tech Leaders: Enforce Tool Locks Before Scaling
             </p>
             <p>Put hard permission locks, shared-memory routing, and automatic rule checks in place before scaling automated software spending.</p>
           </div>
           <div class="box">
             <p class="box-label">
-              <svg class="ico" viewBox="0 0 24 24" fill="none" stroke="#3a2e26" stroke-width="1.8"><path d="M14 4l6 6-10 10H4v-6L14 4z" stroke="#9a4a22"/></svg>
+              <svg class="ico" viewBox="0 0 24 24" fill="none" stroke="#3a2e26" stroke-width="1.8"><path d="M14 4l6 6-10 10H4v-6L14 4z" stroke="#9b4019"/></svg>
               Founders: Anchor Products in Physical Proof
             </p>
             <p>Read the <a href="startup-landscape-whitepaper.html" style="color:var(--rust);font-weight:700;">Full Whitepaper</a> and explore the <a href="opportunities-radar.html" style="color:var(--rust);font-weight:700;">2027–2031 Opportunity Radar</a>.</p>
@@ -1313,24 +1340,24 @@
         </div>
         <div class="diagram-frame light" style="margin-top:8px;">
           <svg class="inline-graphic" viewBox="0 0 1120 140" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Three-step due diligence checklist">
-            <rect x="4" y="4" width="1112" height="132" rx="8" fill="#fbf7f0" stroke="#d8cbb8"/>
-            <text x="24" y="30" font-family="Georgia, serif" font-size="13.5" font-weight="700" fill="#2b2622">3-Step Pre-Decision Checklist</text>
+            <rect x="4" y="4" width="1112" height="132" rx="8" fill="#fbf8f2" stroke="#dccfba"/>
+            <text x="24" y="30" font-family="Georgia, serif" font-size="13.5" font-weight="700" fill="#211a16">3-Step Pre-Decision Checklist</text>
             <!-- Step 1 -->
-            <rect x="24" y="44" width="330" height="76" rx="6" fill="#ece4d5" stroke="#b4a38d"/>
-            <circle cx="48" cy="68" r="12" fill="#3a2e26"/><text x="48" y="72" text-anchor="middle" font-family="ui-monospace, monospace" font-size="11" font-weight="700" fill="#fbf7f0">1</text>
-            <text x="70" y="72" font-family="sans-serif" font-size="12" font-weight="700" fill="#2b2622">Name the Real-World Limit</text>
-            <text x="40" y="98" font-family="sans-serif" font-size="11" fill="#5a5047">Memory, delay, missing data, or safety bound?</text>
-            <path d="M362 82 L386 82" stroke="#9a4a22" stroke-width="2.2"/>
+            <rect x="24" y="44" width="330" height="76" rx="6" fill="#ece4d5" stroke="#8f7d69"/>
+            <circle cx="48" cy="68" r="12" fill="#3a2e26"/><text x="48" y="72" text-anchor="middle" font-family="ui-monospace, monospace" font-size="11" font-weight="700" fill="#fbf8f2">1</text>
+            <text x="70" y="72" font-family="sans-serif" font-size="12" font-weight="700" fill="#211a16">Name the Real-World Limit</text>
+            <text x="40" y="98" font-family="sans-serif" font-size="11" fill="#54493f">Memory, delay, missing data, or safety bound?</text>
+            <path d="M362 82 L386 82" stroke="#9b4019" stroke-width="2.2"/>
             <!-- Step 2 -->
-            <rect x="392" y="44" width="330" height="76" rx="6" fill="#f5e9dc" stroke="#9a4a22"/>
-            <circle cx="416" cy="68" r="12" fill="#9a4a22"/><text x="416" y="72" text-anchor="middle" font-family="ui-monospace, monospace" font-size="11" font-weight="700" fill="#fbf7f0">2</text>
-            <text x="438" y="72" font-family="sans-serif" font-size="12" font-weight="700" fill="#2b2622">Verify the Protection Layer</text>
-            <text x="408" y="98" font-family="sans-serif" font-size="11" fill="#5a5047">Hardware fit, safety fence, failure log, or audit log?</text>
-            <path d="M730 82 L754 82" stroke="#9a4a22" stroke-width="2.2"/>
+            <rect x="392" y="44" width="330" height="76" rx="6" fill="#f5e9dc" stroke="#9b4019"/>
+            <circle cx="416" cy="68" r="12" fill="#9b4019"/><text x="416" y="72" text-anchor="middle" font-family="ui-monospace, monospace" font-size="11" font-weight="700" fill="#fbf8f2">2</text>
+            <text x="438" y="72" font-family="sans-serif" font-size="12" font-weight="700" fill="#211a16">Verify the Protection Layer</text>
+            <text x="408" y="98" font-family="sans-serif" font-size="11" fill="#54493f">Hardware fit, safety fence, failure log, or audit log?</text>
+            <path d="M730 82 L754 82" stroke="#9b4019" stroke-width="2.2"/>
             <!-- Step 3 -->
             <rect x="760" y="44" width="336" height="76" rx="6" fill="#3a2e26"/>
-            <circle cx="784" cy="68" r="12" fill="#e3b98f"/><text x="784" y="72" text-anchor="middle" font-family="ui-monospace, monospace" font-size="11" font-weight="700" fill="#2b2622">3</text>
-            <text x="806" y="72" font-family="sans-serif" font-size="12" font-weight="700" fill="#fbf7f0">Run the Disproof Test</text>
+            <circle cx="784" cy="68" r="12" fill="#e3b98f"/><text x="784" y="72" text-anchor="middle" font-family="ui-monospace, monospace" font-size="11" font-weight="700" fill="#211a16">3</text>
+            <text x="806" y="72" font-family="sans-serif" font-size="12" font-weight="700" fill="#fbf8f2">Run the Disproof Test</text>
             <text x="776" y="98" font-family="sans-serif" font-size="11" fill="#e3b98f">Check real pass/fail numbers before scaling.</text>
           </svg>
         </div>
