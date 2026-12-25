@@ -18,7 +18,7 @@
     },
     "2": {
       "kicker": "The problem",
-      "title": "Why This Matters Today",
+      "title": "Faster Code Generation Floods Review and Tool Risk",
       "subtitle": "Why does writing code ten times faster still leave teams stuck waiting to ship safely?",
       "bullets": [
         "Problem: faster code writing moves the wait to broken releases and tired reviewers.",
@@ -29,7 +29,7 @@
     },
     "3": {
       "kicker": "Root cause, step by step",
-      "title": "Five Whys: Tracing the Failure to Its Root Limit",
+      "title": "Five Whys: Why Human Review Alone Misses Automated Bugs",
       "subtitle": "Five cause-and-effect steps, each one leading to the next.",
       "bullets": [
         "First cause: unchecked code moves the time cost from writing code to finding bugs and fixing outages.",
@@ -41,7 +41,7 @@
     },
     "4": {
       "kicker": "How the fix works",
-      "title": "Why the Current Fix Works",
+      "title": "Checks and Locks Catch Bugs",
       "subtitle": "Strict permission limits cap what any automated tool can touch without human approval.",
       "bullets": [
         "What changed: coding-agent pipelines now run checks before a human sees a change. They use authority maps, sealed replay spaces and formal rule checks.",
@@ -52,7 +52,7 @@
     },
     "5": {
       "kicker": "Three views: universities, research labs, companies",
-      "title": "What Universities, Research Labs and Companies Each See",
+      "title": "Agents: Theory vs. Live Use",
       "subtitle": "Main gaps across the 10 pinned trends in this area (Measured).",
       "bullets": [
         "Agent Harnesses, Tool Ergonomics & Progressive-Disclosure Skills: the software around an agent, and tool instructions loaded only when needed. Status: growing fast. Limit: waiting for data to move.",
@@ -64,7 +64,7 @@
     },
     "6": {
       "kicker": "Lab results (Simulated)",
-      "title": "Laptop Lab Result: lab03_vericoding_authority_gates",
+      "title": "Simulated Check: Automatic Gates Cut Escaped Code Bugs in Half",
       "subtitle": "Authority maps and rule checks catch boundary bugs before human review (Simulated). They cut the bugs that slip through.",
       "bullets": [
         "Test bugs planted in the code: 25 (Simulated).",
@@ -108,7 +108,7 @@
     },
     "10": {
       "kicker": "Forecast, 2026–2031",
-      "title": "Where the Field May Head",
+      "title": "Software Factories Outlook (2026–2031)",
       "subtitle": "Forecast: by 2031, routine bug fixes, code moves and test updates may run through automatic checked pipelines. Engineers would focus on system rules, security boundaries and product design.",
       "bullets": [
         "Forecast for 2027–2028: teams may stop reading raw AI changes line by line. They would write change rules, automatic rule checks and locked test spaces that filter drafts.",
@@ -120,7 +120,7 @@
     },
     "11": {
       "kicker": "Next steps",
-      "title": "Next Steps and Questions (WP-04)",
+      "title": "Practical Checks Before Adopting Coding and Tool Agents",
       "subtitle": "Full whitepaper: `whitepapers/wp-04-ai-native-software-factories-and-vericoding.md`.",
       "bullets": [
         "Read WP-04: Why Faster Code Generation Stalls Without Hard Checks and Authority Maps.",

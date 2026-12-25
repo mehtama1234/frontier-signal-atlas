@@ -1,12 +1,14 @@
-# AgentOS: Checked Code Changes and Safe Tool Use
+# DECK-03: AgentOS: Checked Code Changes and Safe Tool Use
 
-> Hard permission locks, automatic tests and honest rules for groups of AI agents.
+> **Hard permission locks, automatic tests and honest rules for groups of AI agents.**
 >
 > This talk explains why AI programs that write code fast still leave teams waiting to ship safely. It is for software, agent platform and security teams, with or without a background in formal methods. You will learn which automatic checks and permission limits catch bad changes, where they stop, and which test would prove the idea wrong.
+>
+> **For:** Software Engineering, Agent Platform & Security Teams · **Length:** about 25 minutes, 11 slides · `review_status: draft_awaiting_meaning_review` · `claims_allowed: false` (no claim is approved until a person finishes the Meaning Review)
 
 ---
-## 1. AgentOS: Checked Code Changes and Safe Tool Use
-*Track talk · DECK-03*
+## Slide 1: AgentOS: Checked Code Changes and Safe Tool Use
+*Track talk · DECK-03 · about 2.0 minutes*
 
 **Hard permission locks, automatic tests and honest rules for groups of AI agents.**
 
@@ -18,8 +20,8 @@
 > **Speaker Notes:** Introduce AgentOS to software engineering, agent platform and security teams. AgentOS is this project's platform plan for AI coding agents. A coding agent is an AI program that writes and changes code, and runs tools, on its own. Start with the plain question: why does faster code writing not mean faster safe releases? Pinned evidence means each claim names its source file and a fingerprint code that shows the file has not changed.
 
 ---
-## 2. Why This Matters Today
-*The problem*
+## Slide 2: Faster Code Generation Floods Review and Tool Risk
+*The problem · about 2.5 minutes*
 
 **Why does writing code ten times faster still leave teams stuck waiting to ship safely?**
 
@@ -30,8 +32,8 @@
 > **Speaker Notes:** Coding programs can write thousands of lines in minutes. Human reviewers then face piles of neat-looking edits with quiet bugs inside. Faster typing alone moves the wait to broken releases and tired reviewers. Without automatic checks and tight permission limits, one bad edit can damage live data or running services.
 
 ---
-## 3. Five Whys: Tracing the Failure to Its Root Limit
-*Root cause, step by step*
+## Slide 3: Five Whys: Why Human Review Alone Misses Automated Bugs
+*Root cause, step by step · about 3.0 minutes*
 
 **Five cause-and-effect steps, each one leading to the next.**
 
@@ -43,8 +45,8 @@
 > **Speaker Notes:** The fifth why names the limit at the bottom: hard boundaries in logic and permissions. Software rules, type checks and permission locks must be enforced by machines, not hoped for. A type check is an automatic test that each value has the expected kind, such as a number or text.
 
 ---
-## 4. Why the Current Fix Works
-*How the fix works*
+## Slide 4: Checks and Locks Catch Bugs
+*How the fix works · about 3.0 minutes*
 
 **Strict permission limits cap what any automated tool can touch without human approval.**
 
@@ -55,8 +57,8 @@
 > **Speaker Notes:** Walk across the diagram from left to right. First, write clear rules that a machine can check. An authority map records which parts of the code each change may touch. Second, run compilers, type checks, broad tests and sealed test spaces on every edit. A sealed test space runs the code away from real data and live services. Third, a human reads only the edits that pass. Strict permission limits cap what any automated tool can touch without human approval.
 
 ---
-## 5. What Universities, Research Labs and Companies Each See
-*Three views: universities, research labs, companies*
+## Slide 5: Agents: Theory vs. Live Use
+*Three views: universities, research labs, companies · about 3.0 minutes*
 
 **Main gaps across the 10 pinned trends in this area (Measured).**
 
@@ -68,8 +70,8 @@
 > **Speaker Notes:** Gap for agent harnesses (`sha256:0f343391`). Companies first handed every raw tool to the agent at once through MCP, a standard for connecting tools to AI agents. The CS146S course and this project's lab show the cost. Loading 120 always-on tool descriptions used 22,800 tokens per turn (Simulated). Loading skills only when needed used 3,780 tokens per turn (Simulated). A token is a word piece the model reads. Gap for context engineering (`sha256:59a95f9e`). Teams assume an `AGENTS.md` file fixes context errors. The Switchyard codebase from the CS146S course shows the opposite. There, `AGENTS.md` said 'at-most-once' and 'API assigns IDs'. Accepted design records `ADR-0009/0008` required 'at-least-once' and 'router assigns IDs'. An unranked root file then feeds the agent wrong instructions.
 
 ---
-## 6. Laptop Lab Result: lab03_vericoding_authority_gates
-*Lab results (Simulated)*
+## Slide 6: Simulated Check: Automatic Gates Cut Escaped Code Bugs in Half
+*Lab results (Simulated) · about 2.5 minutes*
 
 **Authority maps and rule checks catch boundary bugs before human review (Simulated). They cut the bugs that slip through.**
 
@@ -81,8 +83,8 @@
 > **Speaker Notes:** Every number on this slide comes from a small laptop simulation. It is not a measurement of a real engineering team. Rerun it with `python3 labs/run_all_labs.py`; it gives the same numbers each time. Planted bugs are known mistakes put in on purpose. Because the lab knows every planted bug, it can count how many each method misses.
 
 ---
-## 7. AgentOS: Agents Inside Checks and Limited Permissions
-*Platform plan*
+## Slide 7: AgentOS: Agents Inside Checks and Limited Permissions
+*Platform plan · about 2.5 minutes*
 
 **AgentOS runs coding and operations agents inside tool locks with the fewest permissions needed. It adds authority maps, sealed replay spaces that cannot be changed, and formal rule checks.**
 
@@ -93,8 +95,8 @@
 > **Speaker Notes:** AgentOS is this project's platform plan for coding agents. A tool lock with the fewest permissions lets an agent use only the actions its task needs. A sealed replay space records each run so that it can be replayed and checked later. A formal rule check proves that a stated rule still holds after a change. The plan changes review from reading raw changes line by line to checking that stated rules still hold.
 
 ---
-## 8. Where This Rule Holds, and Where It Stops
-*Exact boundary*
+## Slide 8: Where This Rule Holds, and Where It Stops
+*Exact boundary · about 2.0 minutes*
 
 **The direct cause and its limits, with no shortcuts.**
 
@@ -105,8 +107,8 @@
 > **Speaker Notes:** Automatic gates check only the rules someone has written down. What the product should do, when nobody has stated it, stays outside their reach. People still need to review the design for that.
 
 ---
-## 9. What Would Prove This Wrong?
-*Disproof test and stop rules*
+## Slide 9: What Would Prove This Wrong?
+*Disproof test and stop rules · about 2.5 minutes*
 
 **The gate design fails if authority maps and rule checks cut slipped bugs by less than 20% (Planning estimate). It also fails if their upkeep costs more time than review saves.**
 
@@ -116,8 +118,8 @@
 > **Speaker Notes:** The disproof test counts the bugs that slip past review, with and without the gates. It also counts the hours spent keeping the gates up to date. If the gates cost more time than they save, the design fails. A module is one separate part of a codebase.
 
 ---
-## 10. Where the Field May Head
-*Forecast, 2026–2031*
+## Slide 10: Software Factories Outlook (2026–2031)
+*Forecast, 2026–2031 · about 2.5 minutes*
 
 **Forecast: by 2031, routine bug fixes, code moves and test updates may run through automatic checked pipelines. Engineers would focus on system rules, security boundaries and product design.**
 
@@ -129,8 +131,8 @@
 > **Speaker Notes:** Say plainly that this slide is a forecast and a market view, not a result. Possible products are change-authority mapping tools, automatic rule-test generators, sealed replay spaces for coding agents, and pipelines that move old code to new systems.
 
 ---
-## 11. Next Steps and Questions (WP-04)
-*Next steps*
+## Slide 11: Practical Checks Before Adopting Coding and Tool Agents
+*Next steps · about 2.0 minutes*
 
 **Full whitepaper: `whitepapers/wp-04-ai-native-software-factories-and-vericoding.md`.**
 
@@ -140,7 +142,3 @@
 - Before anyone publishes a claim, complete human Meaning Review in the Workbench.
 
 > **Speaker Notes:** Close with one concrete step. First, run `python3 labs/run_all_labs.py` and check that the lab numbers from this talk come back. Then pick one trend packet and complete its Meaning Review in the Workbench. Meaning Review is a person checking what a claim means before anyone may publish it. Take questions about real release problems where unchecked agent changes caused harm.
-
----
-
-*Draft under human review.*

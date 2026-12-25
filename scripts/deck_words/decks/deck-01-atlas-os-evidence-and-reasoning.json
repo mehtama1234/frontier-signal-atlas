@@ -18,7 +18,7 @@
     },
     "2": {
       "kicker": "The problem",
-      "title": "Why This Matters Today",
+      "title": "Fluent Answers Hide Quiet Mistakes",
       "subtitle": "Why do extra guesses and saved old answers make a program worse when its judge can be fooled?",
       "bullets": [
         "Problem: AI programs write smooth answers that sound right. Some of these answers hide quiet mistakes in their logic.",
@@ -29,7 +29,7 @@
     },
     "3": {
       "kicker": "Root cause, step by step",
-      "title": "Five Whys: Tracing the Failure to Its Root Limit",
+      "title": "Five Whys: Why Loose Scores Break Multi-Step Reasoning",
       "subtitle": "Five cause-and-effect steps, each one leading to the next.",
       "bullets": [
         "First cause: one quiet mistake happens early in a chain of steps. Every later step then builds on a wrong base.",
@@ -41,7 +41,7 @@
     },
     "4": {
       "kicker": "How the fix works",
-      "title": "Why the Current Fix Works",
+      "title": "Exact Checks Turn Extra Tries Into Real Correctness",
       "subtitle": "Extra thinking time raises real correctness once an exact check filters the answers.",
       "bullets": [
         "What changed: reasoning systems now make several tries per question. An exact pass-fail check filters the tries. Only tested answers are saved for retraining.",
@@ -52,7 +52,7 @@
     },
     "5": {
       "kicker": "Three views: universities, research labs, companies",
-      "title": "What Universities, Research Labs and Companies Each See",
+      "title": "Reasoning: Theory vs. Live Use",
       "subtitle": "Main gaps across the 8 pinned trends in this area (Measured).",
       "bullets": [
         "Verifiable-Reward RL for Reasoning Models: training that rewards only answers a checker can confirm. Status: growing fast. Limit: score versus real goal.",
@@ -64,7 +64,7 @@
     },
     "6": {
       "kicker": "Lab results (Simulated)",
-      "title": "Laptop Lab Result: lab01_verifiable_reasoning_flywheels",
+      "title": "Simulated Check: Exact Pass-Fail Tests Reach 2.06x Higher Quality",
       "subtitle": "At 64 guesses per question, a noisy judge keeps true quality low (Simulated). The search finds and uses the judge's errors.",
       "bullets": [
         "True quality of the best of 64 guesses, picked by a noisy judge: 1.142 (Simulated).",
@@ -107,7 +107,7 @@
     },
     "10": {
       "kicker": "Forecast, 2026–2031",
-      "title": "Where the Field May Head",
+      "title": "Where Checkable Reasoning Is Headed (2026–2031)",
       "subtitle": "Forecast: by 2031, every reasoning system may ship with its own checking engine. It may also keep a growing store of checked solutions mixed with fresh real cases.",
       "bullets": [
         "Forecast for 2027–2028: training may move from copying public web text to making many practice attempts. Exact math, code and simulation checkers would filter those attempts.",
@@ -119,7 +119,7 @@
     },
     "11": {
       "kicker": "Next steps",
-      "title": "Next Steps and Questions (WP-01)",
+      "title": "Practical Checks Before Adopting Reasoning Tools",
       "subtitle": "Full whitepaper: `whitepapers/wp-01-verifiable-reasoning-and-data-flywheels.md`.",
       "bullets": [
         "Read WP-01: Why Spending More Thinking Time Fails When the Scoreboard Can Be Gamed.",

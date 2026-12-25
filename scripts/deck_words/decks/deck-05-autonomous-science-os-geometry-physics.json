@@ -18,7 +18,7 @@
     },
     "2": {
       "kicker": "The problem",
-      "title": "Why This Matters Today",
+      "title": "Lab Data Is Too Scarce",
       "subtitle": "Why can building known physical symmetries and lab failures into a model beat collecting ten times more data?",
       "bullets": [
         "Problem: real lab experiments cost too much to measure millions of cases for every angle and temperature.",
@@ -29,7 +29,7 @@
     },
     "3": {
       "kicker": "Root cause, step by step",
-      "title": "Five Whys: Tracing the Failure to Its Root Limit",
+      "title": "Five Whys: Why Unconstrained Models Fail on New Molecules",
       "subtitle": "Five cause-and-effect steps, each one leading to the next.",
       "bullets": [
         "First cause: such programs memorize raw positions. They miss the physical rules that stay true when an object turns or shifts.",
@@ -41,7 +41,7 @@
     },
     "4": {
       "kicker": "How the fix works",
-      "title": "Why the Current Fix Works",
+      "title": "Physical Laws Cut Data Needs",
       "subtitle": "Building known physical rules into the program's structure limits its answers to physically valid ones.",
       "bullets": [
         "What changed: science AI pipelines now build rotation rules, shape-conservation rules and failed lab outcomes into the model and into experiment filters.",
@@ -52,7 +52,7 @@
     },
     "5": {
       "kicker": "Three views: universities, research labs, companies",
-      "title": "What Universities, Research Labs and Companies Each See",
+      "title": "Science: Theory vs. Live Use",
       "subtitle": "Main gaps across the 10 pinned trends in this area (Measured).",
       "bullets": [
         "Long-Context Attention & Hardware Memory-Movement Walls: models that read long inputs, and the cost of moving their saved notes. Status: in use at companies. Limit: waiting for data to move.",
@@ -64,7 +64,7 @@
     },
     "6": {
       "kicker": "Lab results (Simulated)",
-      "title": "Laptop Lab Result: lab06_equivariant_wetlab_funnel",
+      "title": "Failed-Run Logs Double Hit Rate",
       "subtitle": "Logging failed lab trials together with symmetry rules more than doubled hits per 100 furnace runs (Simulated).",
       "bullets": [
         "Hits per 100 furnace runs, filter trained only on successes: 15.2 (Simulated).",
@@ -107,7 +107,7 @@
     },
     "10": {
       "kicker": "Forecast, 2026–2031",
-      "title": "Where the Field May Head",
+      "title": "Where Scientific AI Is Headed (2026–2031)",
       "subtitle": "Forecast: by 2031, discovery labs may run closed loops. Predictors bound by physics would pair with automated lab benches that treat every failed run as useful training data.",
       "bullets": [
         "Forecast for 2027–2028: drug, battery and materials labs may combine symmetry-preserving models with automatic logs of failed experiments. The forecast says this would double real hit rates.",
@@ -119,7 +119,7 @@
     },
     "11": {
       "kicker": "Next steps",
-      "title": "Next Steps and Questions (WP-06)",
+      "title": "Practical Checks Before Adopting Scientific Discovery Models",
       "subtitle": "Full whitepaper: `whitepapers/wp-06-geometry-invariants-and-scientific-discovery.md`.",
       "bullets": [
         "Read WP-06: Why Baking Physical Laws Into Models Beats Blindly Scraping More Data.",

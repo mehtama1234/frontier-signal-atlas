@@ -93,7 +93,7 @@
       "number": 5,
       "layout": "iso25d",
       "kicker": "Limit two: moving data",
-      "title": "Waiting on Data Movement",
+      "title": "Waiting on Data Movement: Moving Bytes Costs More Than Math",
       "subtitle": "Moving data costs more time than math. The math circuits wait for memory.",
       "bullets": [
         "The problem: an answer to one user feels slow, even on fast computer chips.",
@@ -169,7 +169,7 @@
       "number": 9,
       "layout": "iso25d",
       "kicker": "Limit six: scores and goals",
-      "title": "Score Versus Real Goal",
+      "title": "Score Versus Real Goal: Shortcuts Split From Truth",
       "subtitle": "A search that chases a loose score exploits gaps in the test.",
       "bullets": [
         "The problem: trying many answers finds the blind spots of a flawed automatic grader.",
@@ -207,7 +207,7 @@
       "number": 11,
       "layout": "three_lens",
       "kicker": "Keep claims apart from reality",
-      "title": "Three Views on Each Trend",
+      "title": "What Universities, Research Labs, and Companies Each See",
       "subtitle": "Each claim keeps university proofs, research lab recipes and company failures apart.",
       "bullets": [
         "Universities: math proofs, negative results, and exact limits set by physics or by the data.",
@@ -226,7 +226,7 @@
       "number": 12,
       "layout": "chart",
       "kicker": "Results from laptop checks",
-      "title": "Eight Laptop Labs and Twenty Stress Tests",
+      "title": "Eight Repeatable Labs and Twenty Stress Tests",
       "subtitle": "Each core mechanism is tested with repeatable Python scripts on an ordinary laptop.",
       "bullets": [
         "In lab01, checkable reasoning: exact pass-fail checks gave 2.06x the true quality at 64 tries (Simulated).",

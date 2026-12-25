@@ -18,7 +18,7 @@
     },
     "2": {
       "kicker": "The problem",
-      "title": "Why This Matters Today",
+      "title": "Chips Wait on Memory",
       "subtitle": "Why do fast computer chips spend most of their time waiting when they write one word at a time?",
       "bullets": [
         "Problem: most of the chip's math circuits sit idle. They wait for numbers to arrive from memory.",
@@ -29,7 +29,7 @@
     },
     "3": {
       "kicker": "Root cause, step by step",
-      "title": "Five Whys: Tracing the Failure to Its Root Limit",
+      "title": "Five Whys: Why Moving Bytes Caps Live Answer Speed",
       "subtitle": "Five cause-and-effect steps, each one leading to the next.",
       "bullets": [
         "First cause: to pick one word, the chip must haul the full set of stored numbers from main memory.",
@@ -41,7 +41,7 @@
     },
     "4": {
       "kicker": "How the fix works",
-      "title": "Why the Current Fix Works",
+      "title": "Smaller Numbers Cut Memory Traffic",
       "subtitle": "Once fewer bytes cross the wire for each math step, the math circuits stay busy.",
       "bullets": [
         "What changed: serving software now merges memory-heavy steps and stores the model's numbers with fewer bits.",
@@ -53,7 +53,7 @@
     },
     "5": {
       "kicker": "Three views: universities, research labs, companies",
-      "title": "What Universities, Research Labs and Companies Each See",
+      "title": "Memory: Theory vs. Live Use",
       "subtitle": "Main gaps across the 16 pinned trends in this area (Measured).",
       "bullets": [
         "Outlier-Aware Low-Bit Quantization (AWQ, SmoothQuant & SVDQuant): storing numbers with few bits while protecting rare large values. Status: in use at companies. Limit: information lost in rounding.",
@@ -65,7 +65,7 @@
     },
     "6": {
       "kicker": "Lab results (Simulated)",
-      "title": "Laptop Lab Result: lab02_memory_bandwidth_roofline",
+      "title": "Simulated Check: 4-Bit Numbers Cut Single-User Wait Time 4.0x",
       "subtitle": "Writing for one user waits on memory (Simulated). Compact 4-bit numbers cut the wait about 4x, and serving 32 users together gives about 32x the output (Simulated).",
       "bullets": [
         "1 user, standard 16-bit numbers: 41.79 milliseconds per word (Simulated).",
@@ -110,7 +110,7 @@
     },
     "10": {
       "kicker": "Forecast, 2026–2031",
-      "title": "Where the Field May Head",
+      "title": "Memory Hardware Outlook (2026–2031)",
       "subtitle": "Forecast: by 2031, AI serving may route each request to the smallest, fastest pool of chips. It may also reuse shared context across thousands of users at once.",
       "bullets": [
         "Forecast for 2027–2028: serving clusters may make three habits standard. They would split question reading from word writing, share saved prompt notes, and use compact 4-bit numbers by default (Planning estimate).",
@@ -122,7 +122,7 @@
     },
     "11": {
       "kicker": "Next steps",
-      "title": "Next Steps and Questions (WP-02)",
+      "title": "Practical Checks Before Adopting Serving and Hardware Systems",
       "subtitle": "Full whitepaper: `whitepapers/wp-02-memory-bandwidth-serving-and-hardware-codesign.md`.",
       "bullets": [
         "Read WP-02: Why Moving Data Costs More Time Than Doing the Math on Modern Chips.",
