@@ -7,13 +7,12 @@
     "1": {
       "kicker": "Keynote Overview",
       "title": "Where Modern AI Breaks — And What Actually Fixes It",
-      "subtitle": "Six basic limits, twenty themes and five platform plans.",
+      "subtitle": "Why fast chips sit idle, loose scorecards get gamed, and rigid robots jam.",
       "bullets": [
-        "The topic map lists tracked research across the field. Each trend is checked from three sides: universities, research labs and companies.",
-        "The talk draws on {count:course_graph_courses} first-principles courses with {count:course_graph_packets} study notes, called packets (Measured, counted on {count:counted_on}).",
-        "It also uses 16 pinned paper findings (Measured).",
-        "The repo holds 8 small labs that run on an ordinary laptop (Measured). All 8 labs passed, and so did 20 stress tests (Simulated). None of them needs a graphics chip.",
-        "Every draft keeps the status awaiting human sign-off. It stays that way until a person reads it and marks it Accept, Revise or Reject. This step is called human review."
+        "Fast AI chips sit idle most of the time because hauling stored weights over memory wires takes longer than doing the math.",
+        "Trying more guesses makes answers worse whenever a loose grader can be fooled — only an exact pass-fail test turns search into truth.",
+        "Rigid robot arms jam on 3-millimeter bumps, and polite text rules fail when hidden commands sit inside outside emails or files.",
+        "Once you name which of six physical or logical limits is holding a system back, the right fix becomes obvious."
       ],
       "speaker_notes": "Open by saying what the talk is for. Most problems in modern AI trace back to six concrete limits. Some limits are physical, and some come from how people set goals and scores. Every number on screen comes from a file in this repo. Each number carries a label that says how it was obtained."
     },

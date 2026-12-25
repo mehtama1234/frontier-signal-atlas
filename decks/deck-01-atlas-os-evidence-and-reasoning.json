@@ -186,7 +186,7 @@
         "**2027–2028:** Training shifts from copying public web text toward generating many practice attempts filtered by exact math, code, and simulation checkers.",
         "**2028–2030:** Building trustworthy, tamper-proof test suites for messy real-world business tasks becomes the central hard problem.",
         "**Likely buyers:** Software teams, financial modeling desks, chip-design verification groups, and regulated industries that cannot tolerate confident wrong answers.",
-        "**Market structure:** General chat models commoditize, while domain checkers and well-curated failure archives gain value every quarter."
+        "**Market structure:** General chat models make cheap to copy, while domain checkers and well-curated failure archives gain value every quarter."
       ],
       "visual": {
         "kind": "iso25d_pillar",
