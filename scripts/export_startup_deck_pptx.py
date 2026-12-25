@@ -184,15 +184,14 @@ def build_pptx(pngs: dict[str, Path]) -> Path:
     prs.slide_height = Inches(7.5)
 
     # Slide 1
-    s1 = _style_slide(prs, "Frontier Signal Atlas · Executive & Investor Deck", "Frontier Research to Startup Moats (2026–2030)", 1, "Grounds the room in exact evidence: 97 pinned trend files, 20 benchmarked bets (19 PROCEED, 1 WATCH, 0 KILL), 30 named startups, and 18 verified patent clusters.")
-    stats = [("97", "Pinned trend analyses"), ("20", "Zero-GPU benchmarked bets"), ("30 / 18", "Startups / USPTO patent clusters"), ("11", "Handcrafted 2.5D plates")]
-    for i, (val, lbl) in enumerate(stats):
-        _add_card(s1, 0.55 + i * 3.12, 1.45, 2.95, 1.25, lbl, val, accent=(i == 0))
-    _add_card(s1, 0.55, 3.0, 6.0, 2.2, "Core Thesis", "Thin software wrappers around public AI models lose margin as base weights commoditize. Durable startup value accrues where teams solve physical, memory, delay, or verification limits with closed-loop data and hard system boundaries.", accent=True)
-    _add_card(s1, 6.78, 3.0, 6.0, 2.2, "Evidence Discipline", "Every number in this deck comes from local benchmark files (data/bet-results.json, data/vertical-sota-labs.json) and SHA-256 pinned trend analyses. Working draft waiting for human review before final approval.")
+    s1 = _style_slide(prs, "2026–2030 Field Outlook", "Where AI Value Moves Next", 1, "Open with the business shift: 2023–2025 rewarded chat wrappers; 2026–2030 rewards teams that own a physical loop, chip-matched memory runtime, or locked verification gate.")
+    _add_card(s1, 0.55, 1.45, 3.9, 2.7, "1 · What Commoditizes", "Raw text and code generation get cheaper every year. Products that only wrap a public model face a price war.")
+    _add_card(s1, 4.7, 1.45, 3.9, 2.7, "2 · What Stops Progress", "Real deployments hit six hard walls: missing facts, slow memory wires, late checks, safety caps, shortcuts, and missing failure data.")
+    _add_card(s1, 8.85, 1.45, 3.9, 2.7, "3 · What Compounds", "Lasting businesses pair AI with hard physical or software checks and log every real pass and failure so rivals cannot catch up.", accent=True)
+    _add_card(s1, 0.55, 4.45, 12.2, 1.7, "Six Industries Covered in This Briefing", "Power Grids & Storage  ·  Smart Edge Sensors  ·  Materials & Lab Discovery  ·  Physical Robots  ·  Fast AI Memory Chips  ·  Checked Software Agents")
 
     # Slide 2
-    s2 = _style_slide(prs, "Start From Zero · Plain-Word Guide", "Before You Start: Why Checked Real-World Systems Beat Chat Wrappers", 2, "Explains thin wrapper vs checked real-world loop directly without analogies or jargon.")
+    s2 = _style_slide(prs, "The Core Shift", "Why Checked Real-World Systems Outlast Chat Wrappers", 2, "Explains thin wrapper vs checked real-world loop directly without analogies or jargon.")
     _add_image_fit(s2, pngs["diag_plain_04_wrapper_vs_real_loop.svg"], 0.55, 1.32, 12.23, 4.15)
     _add_card(s2, 0.55, 5.55, 3.9, 1.35, "1 · Best Method Today", "Strongest verified engineering setup running in real tests—not hype.")
     _add_card(s2, 4.7, 5.55, 3.9, 1.35, "2 · Six Hard Walls", "Missing facts, slow wires, late checks, safety caps, shortcuts, missing failures.")

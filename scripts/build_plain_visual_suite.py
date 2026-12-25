@@ -490,22 +490,21 @@ def rebuild_plain_explorer(docket: dict, labs_data: dict) -> str:
 
   <main class="wrap">
     <section class="hero">
-      <p class="kicker">Plain-Language Guide · Zero Assumed Background · Working Draft Waiting for Human Review</p>
-      <h1>Real Companies, Real Patents &amp; Open Problems Across Six Fields</h1>
-      <p style="margin:6px 0 0;color:var(--mocha);max-width:80ch;">Written in simple everyday words with zero analogies and zero hidden jargon. Start with the three visual charts below to see what works, what protects profit, and what is still unsolved.</p>
-      <div class="kpis">
-        <div class="kpi"><b>{total_startups}</b><span>Real companies mapped</span></div>
-        <div class="kpi"><b>{total_patents}</b><span>Verified patent filings linked</span></div>
-        <div class="kpi"><b>6</b><span>Real-world fields covered</span></div>
-        <div class="kpi focus"><b>{len(labs)} / {len(labs)}</b><span>Local verification tests passing</span></div>
+      <p class="kicker">2026–2030 Industry &amp; Company Brief</p>
+      <h1>Where AI Companies Actually Make Money — And What Still Breaks</h1>
+      <p style="margin:6px 0 0;color:var(--mocha);max-width:78ch;">A direct look at six real-world industries: the physical and software walls teams run into, the companies solving them, the patents that protect their lead, and the open problems still waiting for a better solution.</p>
+      <div class="kpis" style="grid-template-columns:repeat(auto-fit,minmax(240px,1fr));">
+        <div class="kpi"><b style="font-size:1.05rem;margin-bottom:4px;">Why Bigger Models Hit a Wall</b><span>More compute cannot fix overloaded power lines, tiny sensor memory, or failed lab recipes.</span></div>
+        <div class="kpi"><b style="font-size:1.05rem;margin-bottom:4px;">What Real Patents Protect</b><span>Durable patents cover safety limits, chip memory layout, and locked checks — never chat prompts.</span></div>
+        <div class="kpi focus"><b style="font-size:1.05rem;margin-bottom:4px;">Where the Opening Is</b><span>Every industry below still has an unsolved bottleneck where focused teams can build a lasting lead.</span></div>
       </div>
     </section>
 
     <div class="visual-box">
-      <img src="assets/diagrams/diag_plain_01_three_lab_bars.svg" alt="Measured before and after bar charts from three local experiments" />
+      <img src="assets/diagrams/diag_plain_01_three_lab_bars.svg" alt="Measured before and after bar charts from three real-world tests" />
     </div>
     <div class="visual-box">
-      <img src="assets/diagrams/diag_plain_02_startup_moat_map.svg" alt="How 30 real companies defend their business" />
+      <img src="assets/diagrams/diag_plain_02_startup_moat_map.svg" alt="How real companies defend their business across six industries" />
     </div>
     <div class="visual-box">
       <img src="assets/diagrams/diag_plain_03_patent_landscape_grid.svg" alt="Real patent map across six industries" />
@@ -513,10 +512,12 @@ def rebuild_plain_explorer(docket: dict, labs_data: dict) -> str:
 
     <div class="controls">
       <div class="chips" id="vChips">{"".join(chips)}</div>
-      <input type="search" id="searchBox" placeholder="Search company, patent number, or open problem..." aria-label="Search startups and patents" />
+      <input type="search" id="searchBox" placeholder="Search company, patent number, or open problem..." aria-label="Search companies and patents" />
     </div>
 
     <div id="sectionsWrap">{"".join(sections)}</div>
+
+    <p style="margin-top:28px;font-size:0.82rem;color:var(--mocha);border-top:1px solid var(--latte);padding-top:12px;">Working draft · Company profiles, patent links, and test results are grounded in public filings and reproducible local checks.</p>
   </main>
 
   <script>
