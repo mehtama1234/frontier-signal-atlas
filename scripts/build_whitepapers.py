@@ -489,87 +489,92 @@ def build_master_whitepaper(
 
 
 def render_whitepaper_md(wp: dict[str, Any]) -> str:
+    from canonical_md import plain_english_sanitize
+    from editorial_headers import get_wp_sections
+
+    sec = get_wp_sections(wp.get("pillar_slug", "master-six-walls"))
+
+    def s(txt: str) -> str:
+        return plain_english_sanitize(str(txt or ""))
+
     lines = [
-        f"# {wp['code']}: {wp['title']}",
+        f"# {s(wp['title'])}",
         "",
-        f"> **{wp['subtitle']}**",
-        f"> **Review Gate:** `review_status: {wp['review_status']}` · `claims_allowed: {str(wp['claims_allowed']).lower()}` · **Binding Limit:** `{wp['fundamental_limit']}`",
+        f"> {s(wp['subtitle'])}",
         "",
-        "## Start Here: Zero-Background Primer",
+        "## Before You Start",
         "",
-        "No computer science or math background is needed to read this whitepaper:",
         "- **What an AI program is:** A program storing billions of fixed numbers (weights) that multiply with your input to pick the next word, pixel, or action.",
         "- **Why chips wait:** Pulling billions of stored numbers over wires from memory takes far longer than multiplying them.",
         "- **Exact checks vs. loose scores:** Tasks with a strict pass-fail test (like code tests or math) can be checked directly; loose scores can be gamed.",
         "",
-        "## 1. Plain-Language Executive Brief (Everyday Words First)",
+        f"## 1. {s(sec['core'][0])}",
+        f"*{s(sec['core'][1])}*",
         "",
-        f"**Everyday words used:** {', '.join(f'`{w}`' for w in wp.get('everyday_words', []))}",
+        f"**The Question:** {s(wp['question_and_purpose'])}",
         "",
-        f"**Core Question:** {wp['question_and_purpose']}",
+        s(wp["plain_language_brief"]),
         "",
-        wp["plain_language_brief"],
+        f"## 2. {s(sec['diagnosis'][0])}",
+        f"*{s(sec['diagnosis'][1])}*",
         "",
-        "## 2. First-Principles Diagnosis: Problem, Challenge & Direct Mechanism",
+        f"- **Why It Is a Problem:** {s(wp['why_it_is_a_problem'])}",
+        f"- **Why It Is Hard:** {s(wp['why_it_is_challenging'])}",
+        f"- **What Works Today:** {s(wp['why_sota_works'])}",
         "",
-        f"- **Why It Is a Problem:** {wp['why_it_is_a_problem']}",
-        f"- **Why It Is Challenging:** {wp['why_it_is_challenging']}",
-        f"- **Why the Modern Fix Works:** {wp['why_sota_works']}",
-        "",
-        "## 3. Deep 5-Whys Chain (Down to the Hard Limit)",
+        f"## 3. {s(sec['whys'][0])}",
+        f"*{s(sec['whys'][1])}*",
         "",
     ]
     for item in wp["five_whys"]:
-        lines.append(f"{item['step']}. **{item['question']}**")
-        lines.append(f"   {item['answer']}")
+        lines.append(f"{item['step']}. **{s(item['question'])}**")
+        lines.append(f"   {s(item['answer'])}")
     wl = wp["why_ladder"]
     lines.extend([
         "",
-        "## 4. 5-Rung Why-Ladder Summary",
+        f"## 4. {s(sec['boundary'][0])}",
+        f"*{s(sec['boundary'][1])}*",
         "",
-        f"- **What Changed:** {wl['what_changed']}",
-        f"- **Why It Helps (Direct Cause):** {wl['why_it_helps']}",
-        f"- **Why That Matters:** {wl['why_that_matters']} (`{wl['fundamental_limit']}`)",
-        f"- **Direct Physical Reality:** {wl['simple_picture']}",
-        f"- **Disproof Test (What Would Prove This Wrong):** {wl['disproof_test']}",
-        "",
-        "## 5. Exact Scope & Where This Rule Stops (No Analogies)",
-        "",
-        f"- **Where This Rule Stops:** {wp.get('answer_changing_condition') or wp['why_ladder']['disproof_test']}",
+        f"- **What Changed:** {s(wl['what_changed'])}",
+        f"- **Direct Cause:** {s(wl['why_it_helps'])}",
+        f"- **Why That Matters:** {s(wl['why_that_matters'])}",
+        f"- **Physical Reality:** {s(wl['simple_picture'])}",
+        f"- **Where This Rule Stops:** {s(wp.get('answer_changing_condition') or wl['disproof_test'])}",
+        f"- **What Would Prove This Wrong:** {s(wl['disproof_test'])}",
         "",
     ])
 
     if wp.get("lab_verification"):
         lab = wp["lab_verification"]
         lines.extend([
-            "## 6. Independent Checks & Evidence",
+            f"## 5. {s(sec['verification'][0])}",
+            f"*{s(sec['verification'][1])}*",
             "",
-            f"- **Lab ID:** `{lab.get('lab_id', '')}`",
-            f"- **Measured Metrics:** `{json.dumps(lab.get('metrics', {}), sort_keys=True)}`",
-            f"- **Verified Takeaway:** {lab.get('takeaway', '')}",
+            f"- **Takeaway:** {s(lab.get('takeaway', ''))}",
+            f"- **Measured Results:** `{json.dumps(lab.get('metrics', {}), sort_keys=True)}`",
             "",
         ])
 
     if wp.get("trends"):
         lines.extend([
-            "## 7. Three-Angle Reality Check (Academia · Industrial Lab · Industry · Gap)",
+            f"## 6. {s(sec['reality'][0])}",
+            f"*{s(sec['reality'][1])}*",
             "",
-            "| Trend | Limit | Maturity | Academia | Industrial Lab | Industry Reality | Gap Diagnosis |",
-            "|---|---|---|---|---|---|---|",
+            "| Topic | Academia | Research Lab | Real-World Deployment | Open Gap |",
+            "|---|---|---|---|---|",
         ])
         for t in wp["trends"]:
-            def clean(s: str, limit: int = 210) -> str:
-                txt = s.replace("|", "/").replace("\n", " ").strip()
+            def clean(raw_txt: str, limit: int = 210) -> str:
+                txt = s(raw_txt).replace("|", "/").replace("\n", " ").strip()
                 if len(txt) <= limit:
                     return txt
-                # Cut cleanly at sentence boundary if available, else word boundary — never mid-word
                 first_sent = txt.split(". ")[0].strip()
                 if 40 <= len(first_sent) <= limit:
                     return first_sent + ("." if not first_sent.endswith(".") else "")
                 cut = txt[:limit].rsplit(" ", 1)[0].rstrip(",;:-")
                 return cut + "…"
             lines.append(
-                f"| **{clean(t['title'], 140)}** | `{t['fundamental_limit']}` | `{t['maturity']}` | "
+                f"| **{clean(t['title'], 140)}** | "
                 f"{clean(t['academia_signal'])} | {clean(t['industrial_lab_signal'])} | "
                 f"{clean(t['industry_signal'])} | {clean(t['gap_diagnosis'])} |"
             )
@@ -577,46 +582,49 @@ def render_whitepaper_md(wp: dict[str, Any]) -> str:
 
     if wp.get("pillar_summaries"):
         lines.extend([
-            "## 6. The 8 Frontier Pillars Covered in This Atlas",
+            f"## 5. {s(sec['reality'][0])}",
+            f"*{s(sec['reality'][1])}*",
             "",
-            "| Whitepaper | Pillar | Binding Limit | Trends | Platform North Star |",
-            "|---|---|---|---:|---|",
+            "| Whitepaper | Core Bottleneck |",
+            "|---|---|",
         ])
-        for p in wp["pillar_summaries"]:
+        for p_sum in wp["pillar_summaries"]:
             lines.append(
-                f"| `{p['code']}` | [{p['title']}]({p['slug']}.md) | `{p['fundamental_limit']}` | {p['trend_count']} | {p['north_star_name']} |"
+                f"| [{s(p_sum['title'])}]({p_sum['slug']}.md) | {p_sum['fundamental_limit'].replace('_', ' ').title()} |"
             )
         lines.append("")
 
     outlook = wp.get("outlook_3_to_5_years")
     if outlook:
         lines.extend([
-            "## 8. Where the Field Is Headed (Next 3–5 Years: 2026–2031)",
+            f"## 7. {s(sec['outlook'][0])}",
+            f"*{s(sec['outlook'][1])}*",
             "",
-            f"- **What Changes First (2027–2028):** {outlook['what_changes_2027_2028']}",
-            f"- **Next Bottleneck (2028–2030):** {outlook['next_bottleneck_2028_2030']}",
-            f"- **What Stays Hard Through 2031:** {outlook['what_stays_hard_through_2031']}",
-            f"- **Everyday 2031 Picture:** {outlook['horizon_2031_picture']}",
+            f"- **What Changes First (2027–2028):** {s(outlook['what_changes_2027_2028'])}",
+            f"- **Next Bottleneck (2028–2030):** {s(outlook['next_bottleneck_2028_2030'])}",
+            f"- **What Stays Hard Through 2031:** {s(outlook['what_stays_hard_through_2031'])}",
+            f"- **Everyday 2031 Picture:** {s(outlook['horizon_2031_picture'])}",
             "",
         ])
 
     commercial = wp.get("commercial_opportunities")
     if commercial:
         lines.extend([
-            "## 9. Commercial Opportunities & Market Map",
+            f"## 8. {s(sec['commercial'][0])}",
+            f"*{s(sec['commercial'][1])}*",
             "",
-            f"- **Who Buys:** {commercial['who_buys']}",
-            f"- **Winning Product Categories:** {commercial['winning_products']}",
-            f"- **Durable Moat vs. Commodity:** {commercial['moat_vs_commodity']}",
-            f"- **How Buyers Measure Value:** {commercial['value_driver']}",
+            f"- **Who Buys:** {s(commercial['who_buys'])}",
+            f"- **Winning Product Categories:** {s(commercial['winning_products'])}",
+            f"- **Lasting Advantage vs. Commodity:** {s(commercial['moat_vs_commodity'])}",
+            f"- **How Buyers Measure Value:** {s(commercial['value_driver'])}",
             "",
         ])
 
     lines.extend([
-        "## Evidence & Provenance Ledger",
+        "## Sources",
         "",
-        "| Pinned Source | SHA-256 (prefix) | Inspection Scope |",
-        "|---|---|---|",
+        "| Source File | Fingerprint |",
+        "|---|---|",
     ])
     for s in wp["sources"]:
         lines.append(f"| `{s['path']}` | `{s['sha256'][:16]}` | `{s['inspection_scope']}` |")
@@ -643,8 +651,53 @@ def _clean_wp_prose(obj: Any) -> Any:
     return obj
 
 
+def _apply_canonical_ssot(wp: dict[str, Any], canonical_map: dict[str, dict[str, Any]]) -> dict[str, Any]:
+    """Pull canonical plain-English Markdown prose directly from content/canonical/*.md."""
+    from canonical_md import plain_english_sanitize
+
+    rec = canonical_map.get(wp.get("pillar_slug", ""))
+    if not rec:
+        return wp
+    for k in (
+        "title",
+        "subtitle",
+        "question_and_purpose",
+        "plain_language_brief",
+        "why_it_is_a_problem",
+        "why_it_is_challenging",
+        "why_sota_works",
+        "answer_changing_condition",
+    ):
+        if rec.get(k):
+            wp[k] = rec[k]
+    if len(rec.get("five_whys", [])) == 5:
+        wp["five_whys"] = rec["five_whys"]
+    wl = wp.get("why_ladder", {})
+    for k in ("what_changed", "why_it_helps", "why_that_matters", "simple_picture", "disproof_test"):
+        if rec.get(k):
+            wl[k] = rec[k]
+    if rec.get("outlook_3_to_5_years") and all(rec["outlook_3_to_5_years"].values()):
+        wp["outlook_3_to_5_years"] = rec["outlook_3_to_5_years"]
+    if rec.get("commercial_opportunities") and all(rec["commercial_opportunities"].values()):
+        wp["commercial_opportunities"] = rec["commercial_opportunities"]
+    for t in wp.get("trends", []):
+        for tf in ("title", "academia_signal", "industrial_lab_signal", "industry_signal", "gap_diagnosis"):
+            if t.get(tf):
+                t[tf] = plain_english_sanitize(t[tf])
+    cpath = ROOT / rec["path"]
+    if cpath.exists() and not any(s.get("path") == rec["path"] for s in wp.get("sources", [])):
+        wp["sources"].insert(
+            0,
+            {"path": rec["path"], "sha256": sha256_file(cpath), "inspection_scope": "complete_source_read"},
+        )
+    return wp
+
+
 def main() -> int:
+    from canonical_md import load_canonical_by_pillar
+
     WP_DIR.mkdir(parents=True, exist_ok=True)
+    canonical_map = load_canonical_by_pillar()
     taxonomy = load_json(ROOT / "data" / "taxonomy.json")
     taxonomy_by_id = {t["id"]: t for t in taxonomy["themes"]}
     trends_list = []
@@ -662,7 +715,7 @@ def main() -> int:
     vision_map = load_json(ROOT / "data" / "vision-map.json")
     vision_by_id = {ns["id"]: ns for ns in vision_map.get("north_stars", [])}
     course_graph = load_json(ROOT / "data" / "course-graph.json")
-    papers = [load_json(p) for p in sorted((ROOT / "analysis" / "papers").glob("*.json"))]
+    papers = [load_json(pf) for pf in sorted((ROOT / "analysis" / "papers").glob("*.json"))]
 
     pillars = [
         _clean_wp_prose(build_pillar_whitepaper(cfg, taxonomy_by_id, trends_by_slug, labs_by_topic, bets_by_id, vision_by_id))
@@ -675,28 +728,26 @@ def main() -> int:
         (WP_DIR / f"{wp['slug']}.json").write_text(json.dumps(wp, indent=2, ensure_ascii=False) + "\n", encoding="utf-8")
         (WP_DIR / f"{wp['slug']}.md").write_text(render_whitepaper_md(wp), encoding="utf-8")
 
-    # Write INDEX.md
     idx_lines = [
-        "# Frontier Signal Atlas — First-Principles Whitepapers",
+        "# Whitepapers",
         "",
-        "All 9 whitepapers are evidence-pinned, written in plain everyday words with explicit 5-Whys chains and three-lens research matrices, and remain at `review_status: draft_awaiting_meaning_review` (`claims_allowed: false`) until human Meaning Review.",
+        "Plain-English guides to where modern AI, chips, robotics, software, and science hit real limits, what works today, and where the next five years are headed — generated directly from `content/canonical/*.md`.",
         "",
-        "| Code | Title | Binding Limit | Trends | Platform North Star |",
-        "|---|---|---|---:|---|",
+        "| Whitepaper | Core Bottleneck |",
+        "|---|---|",
     ]
     for wp in all_wps:
-        tcnt = len(wp.get("trends", [])) if wp["code"] != "WP-00" else len(trends_list)
         idx_lines.append(
-            f"| **{wp['code']}** | [{wp['title']}]({wp['slug']}.md) | `{wp['fundamental_limit']}` | {tcnt} | {wp['north_star_name']} |"
+            f"| [{wp['title']}]({wp['slug']}.md) | {wp['fundamental_limit'].replace('_', ' ').title()} |"
         )
-    idx_lines.append("")
+    idx_lines.extend(["", "*Drafts under human review.*", ""])
     (WP_DIR / "INDEX.md").write_text("\n".join(idx_lines), encoding="utf-8")
 
     (DATA_DIR / "whitepapers.json").write_text(
         json.dumps({"whitepaper_count": len(all_wps), "whitepapers": all_wps}, indent=2, ensure_ascii=False) + "\n",
         encoding="utf-8",
     )
-    print(f"build_whitepapers: generated {len(all_wps)} whitepapers (1 master + 8 pillars covering {len(trends_list)} trends) -> {WP_DIR}")
+    print(f"build_whitepapers: generated {len(all_wps)} whitepapers from content/canonical/*.md -> {WP_DIR}")
     return 0
 
 

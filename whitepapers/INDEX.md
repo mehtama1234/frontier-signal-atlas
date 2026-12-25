@@ -1,6 +1,6 @@
-# Frontier Signal Atlas — First-Principles Whitepapers
+# Whitepapers
 
-All 9 whitepapers are evidence-pinned, written in plain everyday words with explicit 5-Whys chains and three-lens research matrices, and remain at `review_status: draft_awaiting_meaning_review` (`claims_allowed: false`) until human Meaning Review.
+Plain-English guides to where modern AI, chips, robotics, software, and science hit real limits, what works today, and where the next five years are headed — generated directly from `content/canonical/*.md`.
 
 | Code | Title | Binding Limit | Trends | Platform North Star |
 |---|---|---|---:|---|

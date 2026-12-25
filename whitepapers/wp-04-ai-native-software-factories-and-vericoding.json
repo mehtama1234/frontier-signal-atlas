@@ -219,7 +219,7 @@
     },
     {
       "slug": "agentic-supply-chain-sandboxing-governance",
-      "title": "Agentic Supply-Chain Security: MCP Tool Poisoning & MicroVM Sandboxing",
+      "title": "Agentic Supply-Chain Security: tool-connection links Tool Poisoning & MicroVM Sandboxing",
       "theme_id": "autonomous_software_factories_and_ops",
       "maturity": "bottlenecked",
       "fundamental_limit": "boundary_constraint",
@@ -283,6 +283,11 @@
     "value_driver": "Buyers pay for faster safe shipping speed and lower incident rates, not for generating more lines of unchecked code."
   },
   "sources": [
+    {
+      "path": "content/canonical/04-ai-native-software-factories-and-vericoding.md",
+      "sha256": "cc9b439d75ee13bcb5600bf3027b5968f5a77b7212e7b3681cbcf1c331db635d",
+      "inspection_scope": "complete_source_read"
+    },
     {
       "path": "mml/ai-native-software-factories-and-vericoding.json",
       "sha256": "41bc035fe4700eee4a6502424d374838c44f633e2a11407e1920fd9de36da0b8",

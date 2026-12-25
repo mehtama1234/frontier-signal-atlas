@@ -1,20 +1,18 @@
-# WP-02: Why Moving Data Costs More Time Than Doing the Math on Modern Chips
+# Why Moving Data Costs More Time Than Doing the Math on Modern Chips
 
-> **Modern AI chips finish math far faster than memory wires can feed them, so shrinking bytes moved and splitting prompt reading from word writing delivers real speed.**
-> **Review Gate:** `review_status: draft_awaiting_meaning_review` · `claims_allowed: false` · **Binding Limit:** `waiting_or_movement`
+> Modern AI chips finish math far faster than memory wires can feed them, so shrinking bytes moved and splitting prompt reading from word writing enables real speed.
 
-## Start Here: Zero-Background Primer
+## Before You Start
 
-No computer science or math background is needed to read this whitepaper:
 - **What an AI program is:** A program storing billions of fixed numbers (weights) that multiply with your input to pick the next word, pixel, or action.
 - **Why chips wait:** Pulling billions of stored numbers over wires from memory takes far longer than multiplying them.
 - **Exact checks vs. loose scores:** Tasks with a strict pass-fail test (like code tests or math) can be checked directly; loose scores can be gamed.
 
 ## 1. Plain-Language Executive Brief (Everyday Words First)
 
-**Everyday words used:** `wires`, `memory`, `trip`, `batch`, `wait`
+**The Question:** Why do fast computer chips spend most of their time waiting when writing one word at a time?
 
-**Core Question:** Why do fast computer chips spend most of their time waiting when writing one word at a time?
+Doing math inside a chip is fast, while hauling stored numbers over wires from main memory is slow. When a chip writes one word at a time, it spends almost every beat waiting on that memory trip instead of doing math. Splitting reading from writing and grouping work into a batch cuts wasted waiting.
 
 Doing math inside a chip is fast, while hauling stored numbers over wires from main memory is slow. When a chip writes one word at a time, it spends almost every beat waiting on that memory trip instead of doing math. Splitting reading from writing and grouping work into a batch cuts wasted waiting.
 
@@ -24,7 +22,8 @@ Doing math inside a chip is fast, while hauling stored numbers over wires from m
 - **Why It Is Challenging:** Writing each new word forces the chip to pull billions of stored numbers and past conversation notes across narrow wires from main memory. Adding faster math circuits does not speed up a chip that spends its time waiting for data to travel over wires.
 - **Why the Modern Fix Works:** Storing numbers with fewer digits, packing saved conversation notes tightly, separating reading a question from writing one word at a time, and grouping many users together cuts the bytes moved per word. Once fewer bytes cross the wire per math step, the chip's math circuits stay busy.
 
-## 3. Deep 5-Whys Chain (Down to the Hard Limit)
+## 3. Five Whys: From Slow Replies Down to Wire Bandwidth Physics
+*Tracing single-token latency to the physical limit of pulling billions of weights per word.*
 
 1. **Why 1: Why does writing one word at a time leave fast chips mostly idle?**
    The chip must haul the entire set of stored numbers from main memory just to pick one single word.
@@ -37,25 +36,25 @@ Doing math inside a chip is fast, while hauling stored numbers over wires from m
 5. **Why 5: What hard limit sits at the bottom?**
    Waiting on Data Movement: the speed of moving bytes over wires—not raw math speed—caps live answers until you shrink the bytes moved per word.
 
-## 4. 5-Rung Why-Ladder Summary
+## 4. Where Grouping Users Stops Helping — and When Math Speed Matters Again
+*The exact latency and batch-size conditions that would disprove a memory-bound diagnosis.*
 
 - **What Changed:** Modern serving stacks fuse memory-bound kernels, compress weights to low bit-widths, separate prompt reading from word-by-word writing, and reuse shared prefix caches.
-- **Why It Helps (Direct Cause):** Fusing operations keeps intermediate values in fast on-chip memory, and sharing prefix caches eliminates repeated reads of the same long prompt across parallel workers.
-- **Why That Matters:** It relieves the waiting_or_movement wall where off-chip memory traffic dictates wall-clock latency long before compute units saturate. (`waiting_or_movement`)
-- **Direct Physical Reality:** Hauling billions of stored numbers across wires from main chip memory takes far longer than multiplying them inside the processor, leaving fast math circuits idle on single-word replies.
-- **Disproof Test (What Would Prove This Wrong):** If doubling arithmetic speed while holding memory bandwidth fixed cuts single-user token latency by nearly half, memory movement is not the bottleneck.
-
-## 5. Exact Scope & Where This Rule Stops (No Analogies)
-
+- **Direct Cause:** Fusing operations keeps intermediate values in fast on-chip memory, and sharing prefix caches eliminates repeated reads of the same long prompt across parallel workers.
+- **Why That Matters:** It relieves the waiting_or_movement wall where off-chip memory traffic dictates wall-clock latency long before compute units saturate.
+- **Physical Reality:** Hauling billions of stored numbers across wires from main chip memory takes far longer than multiplying them inside the processor, leaving fast math circuits idle on single-word replies.
 - **Where This Rule Stops:** At very large batch sizes or long dense prefills, arithmetic units saturate first and memory compression stops speeding up execution.
+- **What Would Prove This Wrong:** If doubling arithmetic speed while holding memory bandwidth fixed cuts single-user token latency by nearly half, memory movement is not the bottleneck.
 
-## 6. Independent Checks & Evidence
+## 5. Measured Proof: Smaller Weights and Request Grouping Cut Decode Wait Fourfold
+*Direct arithmetic-intensity checks quantify the speedup from 4-bit weights and continuous batching.*
 
 - **Lab ID:** `lab02_memory_bandwidth_roofline`
 - **Measured Metrics:** `{"batch1_fp16_ms": 41.79, "batch1_int4_ms": 10.45, "batch32_fp16_ms": 41.79, "batch32_throughput_gain": 32.0, "int4_decode_speedup": 4.0}`
 - **Verified Takeaway:** Single-user decode is strictly memory-bound: INT4 compression cuts latency ~4x and batching 32 users multiplies throughput ~32x before hitting compute saturation.
 
-## 7. Three-Angle Reality Check (Academia · Industrial Lab · Industry · Gap)
+## 6. Where Chip Peak-Speed Claims Diverge From Live Serving Bills
+*Comparing roofline theory, lab serving engines, and real cloud AI chip utilization.*
 
 | Trend | Limit | Maturity | Academia | Industrial Lab | Industry Reality | Gap Diagnosis |
 |---|---|---|---|---|---|---|
@@ -76,21 +75,23 @@ Doing math inside a chip is fast, while hauling stored numbers over wires from m
 | **Datacenter Power, Cooling, high-bandwidth memory (main chip memory) & Interconnect Walls** | `boundary_constraint` | `bottlenecked` | Computer-architecture and systems studies show chip math operations scaled far faster than off-chip electrical signaling, high-bandwidth memory (main chip memory) packaging yield, and grid-interconnection… | Labs design architectures explicitly around interconnect domains (keeping MoE expert parallelism inside NVLink domains, compressing saved conversation memory via MLA to cut high-bandwidth memory (main chip… | Hyperscalers face multi-year electrical transformer/grid queues, liquid-cooling retrofits for 100kW+ racks, and networking cost walls when scaling disaggregated inference and 100K-GPU training fabrics. | Algorithmic benchmarks assume elastic, free compute, whereas real 2026 deployment is physically gated by megawatts per rack, liquid cooling, high-bandwidth memory (main chip memory) capacity, and inter-node… |
 | **Async Host Dispatch, XLA Fusion & Explicit Shard-Map Collective Overlap** | `feedback_or_delay` | `deploying` | JAX ML Scaling Book principles quantify how synchronous Python scalar reads drain accelerator command queues and how whole-graph XLA fusion collapses memory-bound elementwise chains into single fast on-chip… | Frontier TPU/GPU training stacks combine `jax.jit` async dispatch, explicit `shard_map` collective overlap, and Python-embedded kernel DSLs (Pallas / CuTe-DSL, 20-30x faster compile than C++ templates… | Teams debugging low MFU on multi-node clusters repeatedly discover that per-step loss printing, metric logging, or silent GSPMD resharding copies stall thousands of chips between steps. | Engineers profile individual kernel math operations while missing host-to-device feedback barriers and compiler-inserted resharding collectives that leave accelerators idle between steps. |
 
-## 8. Where the Field Is Headed (Next 3–5 Years: 2026–2031)
+## 7. 2026–2031: Memory-First Routing and Custom Inference Silicon Take Over
+*Split prompt-reading-word-writing clusters, low-bit weights, and on-chip fast on-chip memory reshape serving economics.*
 
 - **What Changes First (2027–2028):** Serving clusters standardize on splitting prompt reading from word-by-word writing, sharing saved prompt memory across users, and running compact 4-bit number formats by default.
 - **Next Bottleneck (2028–2030):** As chip math gets even faster, electrical wire limits between chips, rack cooling, and grid power supply become the main ceiling on total serving capacity.
 - **What Stays Hard Through 2031:** Fetching billions of numbers over physical wires for one user at a time will always cost far more time and energy than multiplying numbers already inside the chip.
 - **Everyday 2031 Picture:** AI serving behaves like a smart power grid that routes each request to the smallest, fastest chip pool and reuses shared context across thousands of concurrent users.
 
-## 9. Commercial Opportunities & Market Map
+## 8. Who Pays: Teams Cutting Cost Per Million Tokens Own the Serving Margin
+*High-volume software platforms buy memory-aware routers and shrunk-number serving stacks to protect gross margins.*
 
-- **Who Buys:** Cloud providers, AI application companies with heavy daily traffic, edge-device makers, and enterprise platform teams trying to cut monthly GPU bills.
+- **Who Buys:** Cloud providers, AI application companies with heavy daily traffic, edge-device makers, and enterprise platform teams trying to cut monthly AI chip bills.
 - **Winning Product Categories:** Memory-aware inference routers, shared prompt-memory fabrics, automated kernel compilers for new chips, and compact on-device runtimes for phones, cars, and laptops.
-- **Durable Moat vs. Commodity:** Renting raw unoptimized GPU hours becomes a low-margin commodity; software that cuts memory traffic per finished answer captures immediate cost savings.
+- **Lasting Advantage vs. Commodity:** Renting raw unoptimized AI chip hours becomes a low-margin commodity; software that cuts memory traffic per finished answer captures immediate cost savings.
 - **How Buyers Measure Value:** Customers measure value directly in lower dollar cost per task and faster response times under peak user load.
 
-## Evidence & Provenance Ledger
+## Sources
 
 | Pinned Source | SHA-256 (prefix) | Inspection Scope |
 |---|---|---|

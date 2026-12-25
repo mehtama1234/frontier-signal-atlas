@@ -127,7 +127,7 @@
       "fundamental_limit": "feedback_or_delay",
       "what_changed": "Agents move from isolated one-shot encounters to infinitely or indefinitely repeated interactions with memory of past moves, allowing contingent strategies (like grim-trigger or Tit-for-Tat) to punish betrayal in later rounds.",
       "academia_signal": "Repeated-game theory (the Folk Theorem) proves that when players value future rounds enough and can monitor past actions, credible punishment threats can sustain a wide set of outcomes—from mutual cooperation to tacit price collusion—without naming which one will emerge.",
-      "industrial_lab_signal": "Multi-agent RL and economic AI labs test autonomous pricing and trading agents in repeated environments, observing that adaptive agents can spontaneously learn retaliatory strategies that sustain supra-competitive prices or fragile trust without explicit communication.",
+      "industrial_lab_signal": "Multi-agent trial-and-error learning and economic AI labs test autonomous pricing and trading agents in repeated environments, observing that adaptive agents can spontaneously learn retaliatory strategies that sustain supra-competitive prices or fragile trust without explicit communication.",
       "industry_signal": "E-commerce marketplaces, dynamic pricing software, and automated agent ecosystems face a dual challenge: building reputation systems that deter one-shot cheating while monitoring for unintended tacit collusion among automated repricers.",
       "gap_diagnosis": "Engineers often assume repeated interaction automatically produces healthy cooperation, ignoring that the exact same future-punishment mechanism sustains cartels and that noisy monitoring or short-term impatience collapses trust back to one-shot defection.",
       "disproof_test": "If the discount factor drops below the critical patience threshold (0.50 in the standard Prisoner's Dilemma model in folk_theorem.json) or players cannot observe who cheated, cooperation breaks down and defection returns as the dominant response.",
@@ -226,6 +226,11 @@
     "value_driver": "Buyers pay to prevent costly flash swings, bot-driven margin erosion, and failed automated trades."
   },
   "sources": [
+    {
+      "path": "content/canonical/07-strategic-agents-markets-and-collective-cascades.md",
+      "sha256": "955657624f9a3600f90d9c0a8be00b02a1007d6cbc29ab7537c6902d29294205",
+      "inspection_scope": "complete_source_read"
+    },
     {
       "path": "mml/strategic-agents-markets-and-collective-cascades.json",
       "sha256": "8ca8c5d257e9a6d28349831f29b076443df0e132f6f6009d8f6671de1e0aeab2",

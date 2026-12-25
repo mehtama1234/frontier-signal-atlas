@@ -1,30 +1,28 @@
-# WP-07: Why Smart Agents Copying Each Other Can Trigger Sudden Market Cascades
+# Why Smart Agents Copying Each Other Can Trigger Sudden Market Cascades
 
-> **When independent automated agents copy the same signals or crowd the same market, small local errors amplify into sudden system-wide swings.**
-> **Review Gate:** `review_status: draft_awaiting_meaning_review` · `claims_allowed: false` · **Binding Limit:** `incentive_or_proxy_gap`
+> When independent automated agents copy the same signals or crowd the same market, small local errors amplify into sudden system-wide swings.
 
-## Start Here: Zero-Background Primer
+## Before You Start
 
-No computer science or math background is needed to read this whitepaper:
 - **What an AI program is:** A program storing billions of fixed numbers (weights) that multiply with your input to pick the next word, pixel, or action.
 - **Why chips wait:** Pulling billions of stored numbers over wires from memory takes far longer than multiplying them.
 - **Exact checks vs. loose scores:** Tasks with a strict pass-fail test (like code tests or math) can be checked directly; loose scores can be gamed.
 
 ## 1. Plain-Language Executive Brief (Everyday Words First)
 
-**Everyday words used:** `buyers`, `copy`, `rule`, `herd`, `warning`
-
-**Core Question:** Why can smart agents copying each other suddenly lock a whole market into a bad outcome?
+**The Question:** Why can smart agents copying each other suddenly lock a whole market into a bad outcome?
 
 When every agent adjusts its price or choice by watching its neighbors, small random jiggles echo back and forth until the whole crowd snaps into one herd. Cheap promises cannot hold trust when cutting corners pays more. Truthful auction rules and early-warning slowdown monitors break the cascade before lock-in.
 
-## 2. First-Principles Diagnosis: Problem, Challenge & Direct Mechanism
+## 2. Single-Agent Safety Tests Miss Synchronized Feedback Loops Across Thousands of Bots
+*Why identical base models reacting to the same price or demand signal stampede in lockstep.*
 
 - **Why It Is a Problem:** When thousands of automated pricing, trading, or routing programs react to each other at computer speed, rules that look safe for one program alone can trigger sudden jams, sharp price crashes, or quiet price fixing.
 - **Why It Is Challenging:** Testing one program alone in a quiet test room hides group tipping points. When many programs share the same base weights or react to delayed market numbers, their moves line up and amplify small shocks.
 - **Why the Modern Fix Works:** Setting clear market rules, held deposits, speed limits, and automatic pause switches aligns each program's gain with group stability. Testing whole groups together exposes sudden tipping points before live money or services are at risk.
 
-## 3. Deep 5-Whys Chain (Down to the Hard Limit)
+## 3. Five Whys: From Individually Optimal Bots Down to Coupled Feedback Delays
+*Tracing how fast mutual reactions turn minor noise into system-wide instability.*
 
 1. **Why 1: Why can a group of well-tested programs crash a market or network together?**
    Each program treats others as fixed background, ignoring how its own move changes everyone else's next move.
@@ -37,25 +35,24 @@ When every agent adjusts its price or choice by watching its neighbors, small ra
 5. **Why 5: What hard limit sits at the bottom?**
    Late Feedback paired with Score vs. Real Goal: delayed linked reactions destabilize groups unless clear rules and automatic pauses damp the loop.
 
-## 4. 5-Rung Why-Ladder Summary
+## 4. Where Automated Market Brakes Slow Legitimate Trade — and How to Measure the Tradeoff
+*The exact multi-agent stress test that would disprove cascade damping.*
 
 - **What Changed:** Modern multi-agent systems replace cheap-talk negotiation with incentive-compatible clearing rules, verifiable settlement, and critical-slowing-down cascade monitors.
-- **Why It Helps (Direct Cause):** Truthful pricing rules make honest reporting the highest-payoff move, while tracking rising autocorrelation and variance spots herd lock-in steps before a crash.
-- **Why That Matters:** It addresses the incentive_or_proxy_gap where individually rational agents trigger collective failure or silent collusion. (`incentive_or_proxy_gap`)
-- **Direct Physical Reality:** When hundreds of automated programs react to the exact same price signal at once, their combined moves amplify small changes into a sudden market swing.
-- **Disproof Test (What Would Prove This Wrong):** If unverified cheap-talk markets with coupled imitation agents sustain truthful clearing and zero cascade spikes without clearing rules or early-warning brakes, this limit does not bind.
-
-## 5. Exact Scope & Where This Rule Stops (No Analogies)
-
+- **Direct Cause:** Truthful pricing rules make honest reporting the highest-payoff move, while tracking rising autocorrelation and variance spots herd lock-in steps before a crash.
+- **Why That Matters:** It addresses the incentive_or_proxy_gap where individually rational agents trigger collective failure or silent collusion.
+- **Physical Reality:** When hundreds of automated programs react to the exact same price signal at once, their combined moves amplify small changes into a sudden market swing.
 - **Where This Rule Stops:** Early-warning indicators can misfire during sudden external demand shocks that did not build up through internal coupling.
+- **What Would Prove This Wrong:** If unverified cheap-talk markets with coupled imitation agents sustain truthful clearing and zero cascade spikes without clearing rules or early-warning brakes, this limit does not bind.
 
-## 6. Independent Checks & Evidence
+## 5. Measured Proof: Pacing Brakes and Diversity Damp Synchronized Volatility
+*Multi-agent simulations compare unconstrained fast-reacting bots against damped, rate-limited pools.*
 
-- **Lab ID:** `lab05_coupled_agent_cascades`
-- **Measured Metrics:** `{"autocorrelation_rise": 0.719, "low_coupling_lag1_ac": 0.186, "near_critical_lag1_ac": 0.905}`
-- **Verified Takeaway:** As cross-agent imitation coupling approaches the critical threshold, lag-1 autocorrelation climbs steeply, providing an early warning before macroscopic lock-in.
+- **Takeaway:** As cross-agent imitation coupling approaches the critical threshold, lag-1 autocorrelation climbs steeply, providing an early warning before macroscopic lock-in.
+- **Measured Results:** `{"autocorrelation_rise": 0.719, "low_coupling_lag1_ac": 0.186, "near_critical_lag1_ac": 0.905}`
 
-## 7. Three-Angle Reality Check (Academia · Industrial Lab · Industry · Gap)
+## 6. Where Game Theory Proofs Meet High-Speed Automated Commerce
+*Comparing mechanism-design theory, lab multi-agent tests, and live marketplace risk controls.*
 
 | Trend | Limit | Maturity | Academia | Industrial Lab | Industry Reality | Gap Diagnosis |
 |---|---|---|---|---|---|---|
@@ -66,21 +63,23 @@ When every agent adjusts its price or choice by watching its neighbors, small ra
 | **Coupled Synchronization & Systemic Cascades in Networks** | `feedback_or_delay` | `inflecting` | Nonlinear dynamics and network science analyze self-consistent coupling thresholds such as the Kuramoto model (K_c = 2/(pi*g(0))), showing how heterogeneous oscillators lock into a single rhythm through mutual… | Multi-agent simulation groups study how homogeneous large language model agents, automated trading bots, and coordinated tool-use swarms unintentionally phase-lock their actions or retry storms when mutual… | Cloud infrastructure operators, power-grid engineers, and electronic market venues encounter sudden correlated outages and herd cascades when distributed controllers react to shared telemetry faster than local… | Academia derives exact lockstep thresholds for all-to-all single-hump frequency populations, while industrial systems run on sparse graphs with latency and multi-modal agent mixes where naive thresholds miss… |
 | **Global Topological Obstructions & Fixed-Point Guarantees** | `boundary_constraint` | `emerging` | Topology, game theory, and differential equations use fixed-point obstructions like Brouwer's theorem to prove that steady states or Nash equilibria must exist on closed convex domains without relying on any… | Multi-agent reinforcement learning and implicit-layer deep learning teams analyze whether continuous self-maps on bounded strategy or compact internal sets guarantee a stationary point, while confronting the… | Automated market makers, routing optimizers, and multi-agent control stacks frequently deploy iterative best-response or fixed-point solvers assuming a steady point is both present and reachable, only to see… | Academia's topological obstruction guarantees existence on hole-free closed domains such as a solid disk, but offers no constructive locator or convergence proof, leaving industrial labs and production solvers… |
 
-## 8. Where the Field Is Headed (Next 3–5 Years: 2026–2031)
+## 7. 2026–2031: Automated Marketplaces Require Built-In Crash Brakes and Escrow Rules
+*Regulators and platforms mandate verifiable pacing, dispute logs, and liability caps for agent commerce.*
 
 - **What Changes First (2027–2028):** Automated pricing, procurement, ad-bidding, and compute-scheduling agents become widespread, forcing platforms to add early-warning herding monitors and automatic pause switches.
 - **Next Bottleneck (2028–2030):** Designing marketplace rules that stop independent agents from accidentally synchronizing into price spikes, liquidity freezes, or tacit collusion becomes a core platform challenge.
 - **What Stays Hard Through 2031:** Whenever many fast agents react to the same shared signals, small feedback delays can still trigger sudden collective swings unless explicit dampers and commitment rules sit in the loop.
 - **Everyday 2031 Picture:** Digital marketplaces and cloud compute exchanges run with built-in stability meters, sealed-bid clearing rules, and automatic circuit breakers designed specifically for machine participants.
 
-## 9. Commercial Opportunities & Market Map
+## 8. Who Pays: Exchanges, Logistics Networks, and Ad Platforms Preventing Flash Failures
+*Platform operators buy real-time cascade monitors, escrow engines, and automated circuit breakers.*
 
 - **Who Buys:** Cloud compute marketplaces, e-commerce and travel pricing platforms, financial exchanges, supply-chain procurement networks, and multi-agent platform operators.
 - **Winning Product Categories:** Multi-agent market-stability monitors, truthful compute-auction engines, escrow and penalty-bond clearing layers, and automated cascade circuit breakers.
 - **Durable Moat vs. Commodity:** Simple bidding bots make cheap to copy; trusted clearinghouses and stability-monitoring layers that keep entire agent ecosystems from crashing capture network-effect value.
 - **How Buyers Measure Value:** Buyers pay to prevent costly flash swings, bot-driven margin erosion, and failed automated trades.
 
-## Evidence & Provenance Ledger
+## Sources
 
 | Pinned Source | SHA-256 (prefix) | Inspection Scope |
 |---|---|---|

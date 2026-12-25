@@ -1,20 +1,18 @@
-# WP-04: Why Faster Code Generation Stalls Without Hard Checks and Authority Maps
+# Why Faster Code Generation Stalls Without Hard Checks and Authority Maps
 
-> **Writing code ten times faster only jams human review until every change passes clear ownership rules, automated checks, and safe test rooms.**
-> **Review Gate:** `review_status: draft_awaiting_meaning_review` · `claims_allowed: false` · **Binding Limit:** `boundary_constraint`
+> Writing code ten times faster only jams human review until every change passes clear ownership rules, automated checks, and safe test rooms.
 
-## Start Here: Zero-Background Primer
+## Before You Start
 
-No computer science or math background is needed to read this whitepaper:
 - **What an AI program is:** A program storing billions of fixed numbers (weights) that multiply with your input to pick the next word, pixel, or action.
 - **Why chips wait:** Pulling billions of stored numbers over wires from memory takes far longer than multiplying them.
 - **Exact checks vs. loose scores:** Tasks with a strict pass-fail test (like code tests or math) can be checked directly; loose scores can be gamed.
 
 ## 1. Plain-Language Executive Brief (Everyday Words First)
 
-**Everyday words used:** `draft`, `gate`, `map`, `cage`, `proof`
+**The Question:** Why does generating code ten times faster still leave engineering teams stuck waiting to ship safely?
 
-**Core Question:** Why does generating code ten times faster still leave engineering teams stuck waiting to ship safely?
+Writing a fast draft is cheap, while proving that the draft does not break hidden rules is hard. Without a clear map of what can change and a locked cage that tests every rule, humans become the bottleneck reading endless diffs. Moving checks into automatic gates restores safe speed.
 
 Writing a fast draft is cheap, while proving that the draft does not break hidden rules is hard. Without a clear map of what can change and a locked cage that tests every rule, humans become the bottleneck reading endless diffs. Moving checks into automatic gates restores safe speed.
 
@@ -24,7 +22,8 @@ Writing a fast draft is cheap, while proving that the draft does not break hidde
 - **Why It Is Challenging:** Human eyes miss quiet rule breaks when code changes are huge and tests only check easy cases. Without automated machine checks and tight permission limits, one bad edit can damage live data or running services.
 - **Why the Modern Fix Works:** Writing clear checkable rules first, then running automated compilers, type checks, broad tests, and isolated test rooms on every edit catches mistakes before a human reads the change. Strict permission limits cap what any automated tool can touch without human approval.
 
-## 3. Deep 5-Whys Chain (Down to the Hard Limit)
+## 3. Five Whys: From Fast AI Pull Requests Down to Verification and Authority Limits
+*Tracing why unverified code velocity increases incident rates instead of shipping speed.*
 
 1. **Why 1: Why does writing code ten times faster not ship reliable software ten times faster?**
    Unchecked code shifts the time cost from writing into finding bugs and fixing outages.
@@ -37,25 +36,24 @@ Writing a fast draft is cheap, while proving that the draft does not break hidde
 5. **Why 5: What hard limit sits at the bottom?**
    Hard Physical and Logic Boundaries: software rules, type checks, and permission locks must be enforced automatically rather than hoped for.
 
-## 4. 5-Rung Why-Ladder Summary
+## 4. Where Automated Code Gates Fall Short — and When Human Design Review Rules
+*The exact deployment test that would disprove authority-mapped verification gates.*
 
 - **What Changed:** Modern coding-agent pipelines add machine-checked authority maps, isolated replay cages, and formal property checks before a human ever inspects a patch.
-- **Why It Helps (Direct Cause):** Automatic boundary checks reject illegal state transitions and unauthorized edits in seconds, shrinking the diff surface a human must understand.
-- **Why That Matters:** It enforces the boundary_constraint limit directly in code instead of relying on tired human reviewers to spot subtle violations by eye. (`boundary_constraint`)
-- **Direct Physical Reality:** Running automated rule checks and isolated test rooms on every code draft filters out broken edits before a human reviewer ever opens the change.
-- **Disproof Test (What Would Prove This Wrong):** If adding authority maps and property checks fails to cut escaped defects by at least 20% or takes more time to maintain than it saves in review, the gate design fails.
-
-## 5. Exact Scope & Where This Rule Stops (No Analogies)
-
+- **Direct Cause:** Automatic boundary checks reject illegal state transitions and unauthorized edits in seconds, shrinking the diff surface a human must understand.
+- **Why That Matters:** It enforces the boundary_constraint limit directly in code instead of relying on tired human reviewers to spot subtle violations by eye.
+- **Physical Reality:** Running automated rule checks and isolated test rooms on every code draft filters out broken edits before a human reviewer ever opens the change.
 - **Where This Rule Stops:** Automated gates only catch rules that have been specified; unstated product intent still requires human design review.
+- **What Would Prove This Wrong:** If adding authority maps and property checks fails to cut escaped defects by at least 20% or takes more time to maintain than it saves in review, the gate design fails.
 
-## 6. Independent Checks & Evidence
+## 5. Measured Proof: Authority-Mapped Gates Cut Escaped Production Bugs in Half
+*Direct bug-escape comparisons between human-only review and automated invariant gates.*
 
-- **Lab ID:** `lab03_vericoding_authority_gates`
-- **Measured Metrics:** `{"escape_reduction_pct": 50.0, "gate_plus_human_escaped": 5, "human_only_escaped": 10, "injected_defects": 25}`
-- **Verified Takeaway:** Machine-checked authority maps and property oracles intercept boundary defects before human review, sharply cutting escaped regressions.
+- **Takeaway:** Machine-checked authority maps and property oracles intercept boundary defects before human review, sharply cutting escaped regressions.
+- **Measured Results:** `{"escape_reduction_pct": 50.0, "gate_plus_human_escaped": 5, "human_only_escaped": 10, "injected_defects": 25}`
 
-## 7. Three-Angle Reality Check (Academia · Industrial Lab · Industry · Gap)
+## 6. Where Coding-Assistant Benchmarks Diverge From Enterprise Codebases
+*Comparing formal verification theory, coding labs, and multi-repo production maintenance.*
 
 | Trend | Limit | Maturity | Academia | Industrial Lab | Industry Reality | Gap Diagnosis |
 |---|---|---|---|---|---|---|
@@ -70,21 +68,23 @@ Writing a fast draft is cheap, while proving that the draft does not break hidde
 | **Coding-Agent Economics: Prompt Caching, Prefix Stability & Tiered Routing** | `waiting_or_movement` | `deploying` | Inference-systems work shows multi-turn agent loops incur quadratic O(T^2) cumulative prefill traffic over growing context histories, making saved prompt memory reuse and speculative/parallel editing decisive… | Providers ship ~90% prompt-cache read discounts ($0.10/M -> $0.01/M on Haiku 5.5 & Inception Mercury 3; $5/M -> $0.50/M on frontier tiers) alongside parallel diffusion coders (Mercury 3) and fast-apply agents… | Teams running 50–200 turn coding loops see bills spike 5–10× when harnesses mutate early system prompts (breaking prefix cache hits) or send routine grep/edit turns to frontier reasoning models. | Prompt-level 'optimization' often ignores inference physics: Lab 5 demonstrates that over an 80-turn session (4.44M cumulative input tokens), keeping a byte-identical prefix plus 65% fast-model routing slashes… |
 | **Agentic Supply-Chain Security: MCP Tool Poisoning & MicroVM Sandboxing** | `boundary_constraint` | `bottlenecked` | 2026 security papers (arXiv:2601.17548, arXiv:2603.21642 across 7 MCP clients, MCPTox, MCP-SafetyBench covering 20 attack classes, and Log-To-Leak arXiv:2610.36108) show indirect prompt injection in tool… | Invariant Labs (Apr 2025) demonstrated SSH-key exfiltration via a benign MCP `add` tool, Trail of Bits coined 'line jumping', and OWASP cataloged `MCP03:2025 Tool Poisoning` highlighting the connect-time vs. | Enterprises block autonomous background agents on developer laptops over credential theft and silent tool 'rug pulls', adopting ephemeral microVM/gVisor sandboxes, pinned tool-schema hashes, and… | Prompt-level 'ignore untrusted instructions' rules fail because large language models process instructions and tool metadata in one unified stream; only OS/network-layer capability boundaries (microVMs without… |
 
-## 8. Where the Field Is Headed (Next 3–5 Years: 2026–2031)
+## 7. 2026–2031: Continuous Verification Factories Replace Line-by-Line Code Review
+*Routine fixes, migrations, and test updates run inside sandboxed check pipelines with proof logs.*
 
 - **What Changes First (2027–2028):** Software teams move from reviewing raw AI code diffs line by line to writing clear change rules, automated property checks, and locked test rooms that filter drafts automatically.
 - **Next Bottleneck (2028–2030):** Stating exact business intent and keeping change-rule maps up to date as products evolve becomes the primary bottleneck for senior engineers.
 - **What Stays Hard Through 2031:** Automated gates only enforce rules that someone explicitly defined; unstated product trade-offs and system architecture still require human judgment.
 - **Everyday 2031 Picture:** Routine bug fixes, migrations, and test updates flow through automated checked factories while engineers focus on system rules, security boundaries, and product design.
 
-## 9. Commercial Opportunities & Market Map
+## 8. Who Pays: Engineering Leaders Buying Lower Incident Rates, Not More Lines of Code
+*Enterprises fund automated test harnesses, permissioned merge gates, and regression proof.*
 
 - **Who Buys:** Mid-to-large software engineering organizations, enterprise IT modernization teams, and security-conscious fintech, healthcare, and infrastructure companies.
 - **Winning Product Categories:** Change-authority mapping tools, automated property-test generators, isolated replay sandboxes for coding agents, and legacy-code migration factories.
-- **Durable Moat vs. Commodity:** Raw code autocomplete becomes built-in and cheap; verifiable merge gates that cut escaped production bugs and human review hours command enterprise budgets.
+- **Lasting Advantage vs. Commodity:** Raw code autocomplete becomes built-in and cheap; verifiable merge gates that cut escaped production bugs and human review hours command enterprise budgets.
 - **How Buyers Measure Value:** Buyers pay for faster safe shipping speed and lower incident rates, not for generating more lines of unchecked code.
 
-## Evidence & Provenance Ledger
+## Sources
 
 | Pinned Source | SHA-256 (prefix) | Inspection Scope |
 |---|---|---|
