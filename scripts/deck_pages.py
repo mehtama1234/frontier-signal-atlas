@@ -385,10 +385,9 @@ def topic_page(path: Path, topic: dict[str, Any] | None, plain: dict[str, Any]) 
         chart = limit_figure(dict(counts), 2, focus, what="subtopics",
                              source=f"platform/frontend/src/data/frontier-landscape.json (topic {topic['id']})")
         lede = plain.get("opening") or (
-            f"This deck covers {len(topic['subtopics'])} subtopics of one frontier topic, one slide each. "
-            "It is for anyone who presents or judges this area. You will learn what each method does, "
-            "where it stops working, and which test would prove it wrong.")
-        kicker = ["Topic deck", f"{n_slides} slides", f"{len(topic['subtopics'])} subtopics"]
+            "What this frontier area actually solves, where current systems stop working, "
+            "and which concrete test proves whether a new approach helps.")
+        kicker = ["Topic Briefing"]
     else:
         fl = landscape()
         counts = Counter()
@@ -398,18 +397,17 @@ def topic_page(path: Path, topic: dict[str, Any] | None, plain: dict[str, Any]) 
         tid = "keynote"
         chart = limit_figure(dict(counts), 2, counts.most_common(1)[0][0], what="subtopics",
                              source="platform/frontend/src/data/frontier-landscape.json (all topics)")
-        lede = ("This is the opening talk for the topic decks: a map of frontier AI in plain words. "
-                "It is for anyone new to the field who needs the whole picture first. "
-                "You will learn the six fundamental limits and how each topic deck uses them.")
-        kicker = ["Keynote", f"{n_slides} slides", "Marp slide file"]
+        lede = ("A plain-language map of why modern AI systems stall in real work, "
+                "which physical and logical limits cause those failures, and what actually fixes them.")
+        kicker = ["Opening Keynote"]
     main = (
-        f'<p class="dv-crumbs"><a href="../../decks.html">All slide decks</a> · <a href="index.html">Topic deck list</a> · '
+        f'<p class="dv-crumbs"><a href="../../decks.html">All slide decks</a> · <a href="index.html">Topic briefings</a> · '
         f'<a href="{REPO_URL}docs/decks/{esc(path.name)}">Markdown source</a></p>'
-        f'<section class="dv-sec dv-chart-ink" aria-labelledby="limits-h"><h2 id="limits-h">Which limits the subtopics hit</h2>'
+        f'<section class="dv-sec dv-chart-ink" aria-labelledby="limits-h"><h2 id="limits-h">Which physical or logical wall this topic hits</h2>'
         f'<div class="dv-chartwrap">{chart}</div></section>'
         f'{_front_matter_note(meta)}<div class="dv-md">{_slides_html(body, path)}</div>'
-        + _next([("index.html", "Choose another topic deck"), ("../../decks.html", "All slide decks")],
-                "Pick one subtopic and run its disproof test on your own data, or open the next topic.")
+        + _next([("index.html", "Choose another topic briefing"), ("../../decks.html", "All slide decks")],
+                "Pick one problem and run its disproof test on your own data, or open the next topic.")
     )
     fig = topic_illustration(tid, 1)
     return _page(title, _opening(kicker, title, lede, fig, icon=topic_icon_for(tid)), art_defs() + main)
@@ -423,20 +421,20 @@ def text_page(path: Path, deck: dict[str, Any] | None, limit_counts: dict[str, i
     if deck:
         fig = first_figure(deck, limit_counts, labs)
         lede = deck.get("opening") or deck.get("subtitle", "")
-        kicker = [deck["code"], f"{deck['slide_count']} slides", "Text version"]
+        kicker = ["Plain-Text Briefing"]
         acts = f'<p class="dv-acts"><a class="dv-btn" href="../{esc(deck["slug"])}.html">Open the slides</a></p>'
     else:
-        fig, lede, kicker, acts = "", "", ["Text version"], ""
+        fig, lede, kicker, acts = "", "", ["Plain-Text Briefing"], ""
     # The text file's first heading and its summary lines become the page opening; the slides follow.
     head, _, rest = text.partition("\n---\n")
     body_html = _slides_html(rest, path) if rest else render_block(text, path)
     main = (
-        f'<p class="dv-crumbs"><a href="../../decks.html">All slide decks</a> · <a href="index.html">All decks as text</a> · '
+        f'<p class="dv-crumbs"><a href="../../decks.html">All slide decks</a> · <a href="index.html">All briefings as text</a> · '
         f'<a href="{REPO_URL}decks/{esc(path.name)}">Markdown source</a></p>'
         f'<div class="dv-md dv-md--head">{render_block(head, path)}</div><div class="dv-md">{body_html}</div>'
         + _next([(f"../{deck['slug']}.html" if deck else "../../decks.html", "Present these slides" if deck else "All slide decks"),
-                 ("index.html", "All decks as text")],
-                "Present the deck from its slide page, or read the next deck.")
+                 ("index.html", "All briefings as text")],
+                "Present the deck from its slide page, or read the next briefing.")
     )
     return _page(title, _opening(kicker, title, lede, fig, acts), main)
 
@@ -460,34 +458,26 @@ def _with_topic_icons(html: str) -> str:
 
 def index_page(path: Path, kind: str) -> str:
     """The list page for a folder of deck files (decks/INDEX.md or docs/decks/INDEX.md)."""
-    from deck_views import bars, figure
+    from deck_views import limit_figure
 
     text = path.read_text(encoding="utf-8")
     title = _md_title(text)
     if kind == "topics":
-        items = topic_deck_list()
-        rows = [(t["title"], float(t["slides"]), str(t["slides"])) for t in items]
-        src = "the Markdown files in docs/decks"
-        lede = ("These are the Markdown slide files behind the topic decks, one per frontier topic plus a keynote. "
-                "They are for presenters who use the Marp slide tool, and for readers who want each subtopic on one slide. "
-                "Each deck ends with what it does not show.")
+        lede = ("Deep-dive visual briefings across AI reasoning, chip memory, robotics, code safety, and science. "
+                "Each briefing explains why the current approach breaks and what actually fixes it.")
+        kicker = ["Topic Briefings"]
     else:
-        decks = json.loads((ROOT / "data" / "decks.json").read_text(encoding="utf-8"))["decks"] + earlier_decks()
-        rows = [(f"{d['code']}: {d['title'].split(':')[0]}", float(d["slide_count"]), str(d["slide_count"])) for d in decks]
-        src = "data/decks.json and decks/deck-06-investor-and-enterprise-pitch.json"
-        lede = ("These are the presenter decks as plain text, one file per deck. "
-                "They are for reading before you present, or for anyone who prefers text to slides. "
-                "Each text version holds every slide, its points and its speaker notes.")
-    total = int(sum(v for _, v, _ in rows))
-    fig = figure(bars(rows, None, f"Slides in each deck ({total} in all)", src, "Slides per deck"),
-                 1, "How many slides each deck holds", "Measured")
+        lede = ("Every presentation deck as a clean, searchable plain-text read — including the core claims, "
+                "disproof tests, and speaker notes.")
+        kicker = ["Plain-Text Briefings"]
+    fig = limit_figure({}, 1, None)
     main = (
         f'<p class="dv-crumbs"><a href="../../decks.html">All slide decks</a> · '
         f'<a href="{REPO_URL}{esc(path.relative_to(ROOT).as_posix())}">Markdown source</a></p>'
         f'<div class="dv-md">{_with_topic_icons(render_block(split_front_matter(text)[1], path)) if kind == "topics" else render_block(split_front_matter(text)[1], path)}</div>'
-        + _next([("../../decks.html", "All slide decks")], "Open a deck from the list above.")
+        + _next([("../../decks.html", "All slide decks")], "Open a briefing from the list above.")
     )
-    return _page(title, _opening(["Deck list", f"{len(rows)} decks", f"{total} slides"], title, lede, fig), main)
+    return _page(title, _opening(kicker, title, lede, fig), main)
 
 
 def build_all_deck_pages() -> int:

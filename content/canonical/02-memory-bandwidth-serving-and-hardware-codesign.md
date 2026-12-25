@@ -18,7 +18,7 @@ claims_allowed: false
 
 Multiplying numbers already inside a chip takes a few nanoseconds, while hauling stored numbers over wires from main memory takes much longer. When a chip writes one word at a time for one user, it fetches the entire set of stored weights just to run a brief burst of math. Shrinking each stored number to fewer digits, reusing shared prompt notes, and grouping many users together cuts the bytes hauled per word.
 
-**Worked Example:** A 70-billion-parameter model stored in 16-bit numbers takes 140 gigabytes of memory. On a chip whose memory wires move 3,500 gigabytes per second, hauling 140 gigabytes just to write 1 word takes 40 milliseconds — capping output at 25 words per second even if the math itself takes less than 1 millisecond. Storing those same numbers in 4-bit format shrinks the load to 35 gigabytes, cutting wire wait to 10 milliseconds and lifting speed to 100 words per second.
+**Worked Example:** A 70-billion-setting model stored in 16-bit numbers takes 140 gigabytes of memory. On a chip whose memory wires move 3,500 gigabytes per second, hauling 140 gigabytes just to write 1 word takes 40 milliseconds — capping output at 25 words per second even if the math itself takes less than 1 millisecond. Storing those same numbers in 4-bit format shrinks the load to 35 gigabytes, cutting wire wait to 10 milliseconds and lifting speed to 100 words per second.
 
 **Careful:** Shrinking numbers too far on delicate math or multi-step code can introduce rounding mistakes, so teams test accuracy directly before locking in 4-bit serving.
 
@@ -61,15 +61,15 @@ Multiplying numbers already inside a chip takes a few nanoseconds, while hauling
 *Split read-write server pools, 4-digit weights, and larger on-chip memory replace raw arithmetic chasing.*
 
 - **What Changes First (2027–2028):** Serving clusters standardize on separating prompt reading from single-word writing, sharing saved prompt memory across users, and running compact 4-digit number formats by default.
-- **Next Bottleneck (2028–2030):** As chip math gets even faster, wire limits between chips, rack cooling capacity, and electrical grid power become the main ceiling on total serving output.
+- **Next Slowest step (2028–2030):** As chip math gets even faster, wire limits between chips, rack cooling capacity, and electrical grid power become the main ceiling on total serving output.
 - **What Stays Hard Through 2031:** Fetching billions of numbers over physical wires for one user at a time will always cost far more time and energy than multiplying numbers already inside the processor.
 - **Everyday 2031 Picture:** Serving routers send each request to the smallest matching chip pool and reuse shared prompt memory across thousands of live users at once.
 
 ## High-Volume Platforms Buy Memory-Aware Routers to Protect Gross Margins
 <!-- section:commercial -->
-*Enterprise teams pay to cut cost per finished task and hold steady reply speed under peak traffic.*
+*Company teams pay to cut cost per finished task and hold steady reply speed under peak traffic.*
 
-- **Who Buys:** Cloud providers, high-traffic AI software companies, phone and laptop chipmakers, and enterprise platform teams trying to cut monthly server bills.
+- **Who Buys:** Cloud providers, high-traffic AI software companies, phone and laptop chipmakers, and company platform teams trying to cut monthly server bills.
 - **Winning Product Categories:** Memory-aware serving routers, shared prompt-memory networks, automated low-level compilers for new chips, and compact local runtimes for phones, cars, and laptops.
 - **Lasting Advantage vs. Commodity:** Renting raw unoptimized chip hours turns into a thin-margin commodity. Software that cuts memory wire traffic per finished answer captures immediate gross-margin gains.
 - **How Buyers Measure Value:** Buyers measure value directly in lower dollar cost per completed task and steady response times during peak traffic spikes.

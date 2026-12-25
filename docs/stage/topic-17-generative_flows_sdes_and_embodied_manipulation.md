@@ -89,10 +89,10 @@ review_status: draft_awaiting_meaning_review
 - **Concrete Math:** A 4 N·m motor stalls against 10 N·m gravity statically, yet 3 timed swings add 4 + 4 + 4 = 12 N·m to reach the top.
 - **Why It Works:** Pumping momentum bypasses torque caps, joint path solving stops step-by-step drift, and energy bounds prove recovery across continuous states.
 - **Hard Limit:** `boundary_constraint` (`deploying`) — motor torque ceilings and battery limits block brute-force static control.
-- **Disproof Test:** If real friction or payload mass differs sharply from the equations, the certified safe zone shrinks and trajectories escape.
+- **Disproof Test:** If real friction or payload mass differs sharply from the equations, the certified safe zone shrinks and motion paths escape.
 - **Evidence Pin:** `mit-68210-underactuated-robotics-concepts-research` · `sha256: f237a3f1559fc0cfac8c6cdbd2d58a0debb975a8222cfbe519ab5e2eae1be6b8`
 
-*Visual Cue: 2.5D Isometric Cutaway — Underactuated Swing-Up Trajectory Inside a Certified Safe Recovery Boundary.*
+*Visual Cue: 2.5D Isometric Cutaway — Underactuated Swing-Up Motion path Inside a Certified Safe Recovery Boundary.*
 
 <!-- Speaker Notes: Brute-force motors waste battery and still hit torque limits. Pumping natural swings lets lighter hardware move dynamically. Energy-bound checks certify infinitely many disturbed starting states inside one safe zone, until a gust pushes past motor limits. -->
 
@@ -117,7 +117,7 @@ review_status: draft_awaiting_meaning_review
 - **Who Pays:** Warehouses, electronics assembly plants, food-packaging lines, media studios, and industrial equipment makers needing fast, jam-free handling.
 - **Plain Unit Economics:** Suppose 1 assembly jam halts a line for 15 minutes at $400 per minute ($6,000 lost). Soft force control that avoids 10 jams pays back $60,000.
 - **Where Durable Value Sits:** Open straight-path model weights make raw image and motion generation cheap. Durable value sits in force-calibrated gripper stacks, real-world contact datasets, and certified recovery controllers.
-- **Build vs. Buy:** Most factories should buy integrated force-limited workcells and standard straight-path models, while keeping proprietary task data and calibration recipes in-house.
+- **Build vs. Buy:** Most factories should buy integrated force-limited workcells and standard straight-path models, while keeping proprietary task data and accuracy check recipes in-house.
 - **Concrete Product Wedges:** Plug-and-play force-limited peg-insertion modules, real-time 4-step media renderers, and certified safe-recovery firmware for warehouse mobile arms.
 
 *Visual Cue: 2.5D Isometric Cutaway — Factory Workcell Preventing $6,000 Line Jams Through Force-Limited Grippers and Certified Recovery Firmware.*
@@ -126,13 +126,13 @@ review_status: draft_awaiting_meaning_review
 
 ---
 
-# Evidence Boundary: Draft Claims Require Human Review and Live Hardware Calibration
+# Evidence Boundary: Draft Claims Require Human Review and Live Hardware Accuracy check
 
 - **No Human-Approved Production Claims (`claims_allowed: false`):** All four subtopics remain `draft_awaiting_meaning_review` until human review completes.
-- **No Uncalibrated Hardware Guarantees:** Certified recovery zones and contact force bounds depend on accurate physical friction and mass parameters.
+- **No Uncalibrated Hardware Guarantees:** Certified recovery zones and contact force bounds depend on accurate physical friction and mass stored numbers.
 - **No Unpinned Numbers:** Every claim traces to real anchor repositories in Frontier Signal Atlas:
   - `mit-6s184-flow-matching-diffusion-concepts-research`
   - `mit-64210-robotic-manipulation-concepts-research`
   - `mit-68210-underactuated-robotics-concepts-research`
 
-<!-- Speaker Notes: Keep the evidence boundary clear. These mechanisms capture straight paths, full action plans, soft contact, and safe-zone recovery. Live physical calibration and human meaning review remain mandatory before production sign-off. Thank you. -->
+<!-- Speaker Notes: Keep the evidence boundary clear. These mechanisms capture straight paths, full action plans, soft contact, and safe-zone recovery. Live physical accuracy check and human meaning review remain mandatory before production sign-off. Thank you. -->

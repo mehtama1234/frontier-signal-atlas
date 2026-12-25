@@ -1,16 +1,17 @@
-# Frontier Signal Desk v2 (`frontier-signal-atlas`)
+# Frontier Signal Atlas
 
-Cross-domain **Themes, Subthemes & Frontier Trends Decision Engine** connecting **Academia**, **Industrial Research Labs**, and **Industry Practice** back to first-principles foundations across 6 harvested course repositories (Measured, counted on 2026-12-24 by `scripts/repo_counts.py`; see `data/repo-counts.json`).
+**Why impressive AI demos stall in real work — and the six physical, mathematical, and human walls that actually fix them.**
 
-## What Is Inside (v2)
+Frontier Signal Atlas connects **academic theory**, **research lab breakthroughs**, and **real-world deployment failures** back to first-principles university foundations. Every briefing is written in plain everyday words, cites verified primary sources, and names the exact disproof test that would falsify its core claim.
 
-- **First-Principles Course Graph** (`data/course-graph.json`): 67 harvested Why-Ladder & MML packets across 6 sibling course repos, indexed by the **6 fundamental limits** (Measured, counted on 2026-12-24; latest harvest: 6 of about 35 course repos). An older harvest (2026-12-13, commit 5f36358) counted 709 packets across 31 repos, including UPenn CIS 6280: World Models.
-- **20 Cross-Cutting Themes × 94 3-Lens Trend Briefs** (`data/taxonomy.json`, `analysis/trends/`; Measured, counted on 2026-12-24).: Validated by `scripts/trend_gate.py` (Academia · Industrial Lab · Industry · Gap Diagnosis + 5-Rung Why-Ladder + 3-Layer MML + SHA-256 provenance), including **12 end-to-end World Models & Control trends** spanning mechanisms, production verticals (Waymo World Model / Genie 3, NVIDIA Cosmos, Wayve GAIA, DeepMind GenCast, AIDO Cell, CWM/WorldCoder), and physics/control evaluation (WorldMark, Physics-IQ Verified, WorldModelBench, WorldScore). `analysis/trends/` also holds 3 draft notes that the taxonomy does not list, so the trend gate does not check them (2 of the 3 would fail it today).
-- **End-to-End World Models Radar** (`site/world-models.html`): Single cockpit view unifying all 3 World-Model themes, 12 3-lens trends, live evidence signals, and World-Model collision bets.
-- **Module 1 — Meaning-Review & Recall-First Workbench** (`site/workbench.html`, `scripts/review_ledger.py`, `data/review-ledger.json`): Hidden-rubric transfer puzzle attempts, `Accept / Revise / Reject` review decisions, spaced-revisit queue (`+3d / +14d / +45d`), and CLI export.
-- **Module 2 — Live Evidence & Falsification Watchlist** (`site/watchlist.html`, `site/digest.html`, `scripts/signal_cli.py`, `data/signal-ledger.json`): 114 append-only pinned signals (`baseline | strengthens | weakens | triggers_disproof`) and executive digest.
-- **Module 3 — 20 Zero-GPU Interactive Micro-Labs** (`site/labs.html`, `site/labs.js`, embedded in `site/trends/*.html`): Pure JS + SVG live simulators demonstrating each theme's `answer_changing_condition` and `disproof_test`.
-- **Module 4 — 6×6 Limit-Collision Radar & Bet Memos** (`site/opportunities.html`, `analysis/bets/`, `scripts/bet_gate.py`): 23 structured Research/Product Bet Memos crossing colliding fundamental limits with bounding course theorems, 2-week prototypes, and explicit kill criteria.
+## What You Can Explore
+
+- **Six-Wall Whitepapers & Conference Decks** (`whitepapers/`, `decks/`, `site/whitepapers.html`, `site/decks.html`): Plain-language deep dives explaining why chips stall on memory wires, why extra thinking time backfires without exact checks, why polite assistants leak data without hard tool locks, why realistic video is not physics, and why logging failed lab runs beats scraping more published wins.
+- **First-Principles Course Library** (`site/course-bridge.html`, `site/graph.html`): Trace any modern AI failure mode straight back to the underlying mathematics, physics, control theory, or systems law that explains it.
+- **World Models & Physical AI Radar** (`site/world-models.html`): Separates smooth video demos from real 3D contact control, weather, biology, and autonomous driving deployments.
+- **Reproducible Laptop Proof Demos** (`site/labs.html`, `site/prototypes.html`): Pure Python and browser experiments anyone can run without a GPU to watch each failure mode — and its fix — happen live.
+- **Startups, Patents & Collision Bets** (`site/startup-landscape.html`, `site/opportunities.html`): Maps where two hard limits collide, where patent walls are dense versus open, and which architecture shifts create durable products.
+- **Human Review Workbench & Live Signal Watchlist** (`site/workbench.html`, `site/watchlist.html`): Every draft stays at `claims_allowed: false` until an independent human reviewer verifies the reasoning and disproof criteria.
 
 ## Workflow & Validation
 

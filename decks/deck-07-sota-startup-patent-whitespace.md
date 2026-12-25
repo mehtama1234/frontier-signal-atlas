@@ -14,7 +14,7 @@
 - Maps where patents are already crowded versus where new inventions remain open
 - Highlights the biggest unsolved gaps across software and the physical world
 
-> **Speaker Notes:** Open by framing the whole landscape: every bottleneck across software, chips, robots, power grids, and science comes down to a handful of concrete physical or logical limits.
+> **Speaker Notes:** Open by framing the whole landscape: every slowest step across software, chips, robots, power grids, and science comes down to a handful of concrete physical or logical limits.
 
 ---
 ## Where Competitors Crowd Together vs. Where Open Problems Remain
@@ -79,7 +79,7 @@
 - Open patent room: Exact pass-fail audit logs for tax, legal, and medical rules that record every checked step.
 - Unsolved opportunity: Exact pass-fail checking tools for regulated industries where one hidden mistake costs real money.
 
-> **Speaker Notes:** Bottleneck: Loose Score vs. Real Goal. Direct fix: Build exact pass-fail rule checkers for each industry before saving answers. Patents held today: Large labs hold patents on step-scoring methods; exact industry rule checkers remain mostly open.
+> **Speaker Notes:** Slowest step: Loose Score vs. Real Goal. Direct fix: Build exact pass-fail rule checkers for each industry before saving answers. Patents held today: Large labs hold patents on step-scoring methods; exact industry rule checkers remain mostly open.
 
 ---
 ## Faster Chip Memory & Lower Running Costs
@@ -92,7 +92,7 @@
 - Open patent room: Smart routing software that picks the cheapest chip, number size, and user batch automatically.
 - Unsolved opportunity: Chip-neutral routing software that cuts live running bills 3x to 4x without locking a company into one chip maker.
 
-> **Speaker Notes:** Bottleneck: Waiting on Memory Wires. Direct fix: Pack stored numbers tightly and route traffic to keep math units busy. Patents held today: NVIDIA, Cerebras, Groq, AMD, and TSMC hold dense patents on chip layout, stacking, and fast interconnects.
+> **Speaker Notes:** Slowest step: Waiting on Memory Wires. Direct fix: Pack stored numbers tightly and route traffic to keep math units busy. Patents held today: NVIDIA, Cerebras, Groq, AMD, and TSMC hold dense patents on chip layout, stacking, and fast interconnects.
 
 ---
 ## 3D Physical Maps & Contact-Safe Robots
@@ -105,7 +105,7 @@
 - Open patent room: Live force-limit safety shields that check and block unsafe commands before motors move.
 - Unsolved opportunity: Independent safety software that proves a robot cannot exceed safe force limits so insurers can cover live fleets.
 
-> **Speaker Notes:** Bottleneck: Hard Physical Limits. Direct fix: Add hard force ceilings and live camera checks before every motor move. Patents held today: Boston Dynamics, Tesla, Fanuc, and ABB hold mechanical joint patents; new startups are filing sensor-to-action patents fast.
+> **Speaker Notes:** Slowest step: Hard Physical Limits. Direct fix: Add hard force ceilings and live camera checks before every motor move. Patents held today: Boston Dynamics, Tesla, Fanuc, and ABB hold mechanical joint patents; new startups are filing sensor-to-action patents fast.
 
 ---
 ## Checked Code Factories & Bug Gates
@@ -118,7 +118,7 @@
 - Open patent room: Automated rule-checking gates that prove a code edit cannot break billing, data, or access rules.
 - Unsolved opportunity: Automated verification rooms that prove every AI code change obeys real business rules before a human spends time reading it.
 
-> **Speaker Notes:** Bottleneck: Hard Logic & Rule Limits. Direct fix: Run automated tests, permission rules, and proof gates before humans review code. Patents held today: Microsoft/GitHub, Snyk, and Checkmarx hold pattern-scanning patents; rule-proof gates for AI edits remain open.
+> **Speaker Notes:** Slowest step: Hard Logic & Rule Limits. Direct fix: Run automated tests, permission rules, and proof gates before humans review code. Patents held today: Microsoft/GitHub, Snyk, and Checkmarx hold pattern-scanning patents; rule-proof gates for AI edits remain open.
 
 ---
 ## Tool Permission Locks & Program Identity
@@ -131,7 +131,7 @@
 - Open patent room: Strict action vaults that hold risky money or data writes until policy checks and undo records are sealed.
 - Unsolved opportunity: Action-lock and instant-undo control planes that let security leaders approve live automated payments and database updates.
 
-> **Speaker Notes:** Bottleneck: Loose Score vs. Real Goal. Direct fix: Lock tool permissions outside the text program with instant undo switches. Patents held today: Okta, Microsoft, Cisco, and CyberArk hold human login patents; action-escrow locks for automated tools are still wide open.
+> **Speaker Notes:** Slowest step: Loose Score vs. Real Goal. Direct fix: Lock tool permissions outside the text program with instant undo switches. Patents held today: Okta, Microsoft, Cisco, and CyberArk hold human login patents; action-escrow locks for automated tools are still wide open.
 
 ---
 ## Virtual Cells, New Drugs & Automated Labs
@@ -144,7 +144,7 @@
 - Open patent room: Failed-test learning loops and human-inventor audit logs that meet court patent rules.
 - Unsolved opportunity: Shared failed-experiment logs and lab-ready synthesis checks that double real wet-lab success rates.
 
-> **Speaker Notes:** Bottleneck: Too Few Real Examples. Direct fix: Build physical laws into models and record every failed lab test. Patents held today: Drug companies, Isomorphic, Recursion, and IBM/Google hold molecule and expert-guided materials patents (US12135927B2, US12347530B2).
+> **Speaker Notes:** Slowest step: Too Few Real Examples. Direct fix: Build physical laws into models and record every failed lab test. Patents held today: Drug companies, Isomorphic, Recursion, and IBM/Google hold molecule and expert-guided materials patents (US12135927B2, US12347530B2).
 
 ---
 ## Automated Markets, Deposits & Crash Brakes
@@ -157,7 +157,7 @@
 - Open patent room: Early-warning swing detectors and automated deposit clearinghouses for program-to-program trade.
 - Unsolved opportunity: Group stress-testing and deposit clearing software for online marketplaces, ad exchanges, and automated buying.
 
-> **Speaker Notes:** Bottleneck: Late Feedback & Swings. Direct fix: Require held deposits, speed caps, and automatic market pause switches. Patents held today: Stock exchanges hold old trading-halt patents; multi-program crash detection and deposit vaults are wide open.
+> **Speaker Notes:** Slowest step: Late Feedback & Swings. Direct fix: Require held deposits, speed caps, and automatic market pause switches. Patents held today: Stock exchanges hold old trading-halt patents; multi-program crash detection and deposit vaults are wide open.
 
 ---
 ## Cause-and-Effect Proof & Majority-Vote Logs
@@ -170,7 +170,7 @@
 - Open patent room: Automated hidden-bias detectors and exact-once majority-vote logs built for automated tool actions.
 - Unsolved opportunity: Cause-checking and exact-once action logs that prevent automated assistants from double-charging or acting on false trends.
 
-> **Speaker Notes:** Bottleneck: Missing Information. Direct fix: Run controlled change tests and save shared state only on a strict majority vote. Patents held today: Cloud giants hold core server-consensus patents; cause-and-effect checkers for automated assistants remain open.
+> **Speaker Notes:** Slowest step: Missing Information. Direct fix: Run controlled change tests and save shared state only on a strict majority vote. Patents held today: Cloud giants hold core server-consensus patents; cause-and-effect checkers for automated assistants remain open.
 
 ---
 ## High-Voltage Data-Center Power & Grid Control
@@ -183,7 +183,7 @@
 - Open patent room: Weather-aware software that coordinates computing bursts with on-site battery buffers and local grid frequency.
 - Unsolved opportunity: Unified power-and-computing schedulers that turn giant data centers from grid hazards into grid stabilizers.
 
-> **Speaker Notes:** Bottleneck: Hard Physical Limits. Direct fix: Link computing schedules directly to 800-volt battery buffers and grid-steadying controls. Patents held today: GE Vernova, TMEIC, ABB, Vestas, and Siemens Gamesa hold the largest share of grid-steadying inverter patents (PatSnap 2026).
+> **Speaker Notes:** Slowest step: Hard Physical Limits. Direct fix: Link computing schedules directly to 800-volt battery buffers and grid-steadying controls. Patents held today: GE Vernova, TMEIC, ABB, Vestas, and Siemens Gamesa hold the largest share of grid-steadying inverter patents (PatSnap 2026).
 
 ---
 ## Touch Skin, Light Wires & 4D Radar Sensing
@@ -194,9 +194,9 @@
 - What still breaks: Camera-only robots cannot feel when an object slips or cracks; early touch skins wear out quickly on factory grippers.
 - Active companies: Proception / GelSight, Tesla Robotics (Touch Patents), Ayar Labs / Lightmatter / Celestial AI — e.g., Proception / GelSight: High-detail soft touch sensors and nimble hands that feel exact grip force.
 - Open patent room: Tough, self-calibrating touch skins fused with fast slip-reflex chips for factories and surgery.
-- Unsolved opportunity: Snap-on, wear-resistant touch fingertips with instant force calibration that any robot arm can plug in.
+- Unsolved opportunity: Snap-on, wear-resistant touch fingertips with instant force accuracy check that any robot arm can plug in.
 
-> **Speaker Notes:** Bottleneck: Missing Information. Direct fix: Pair tough, replaceable touch pads with millisecond slip detection. Patents held today: Auto suppliers and chip foundries hold 4D radar, solid-state laser, and light-chip patents (KnowMade & PatSnap 2026).
+> **Speaker Notes:** Slowest step: Missing Information. Direct fix: Pair tough, replaceable touch pads with millisecond slip detection. Patents held today: Auto suppliers and chip foundries hold 4D radar, solid-state laser, and light-chip patents (KnowMade & PatSnap 2026).
 
 ---
 ## Earth Weather Models, Satellites & Risk Alerts
@@ -209,7 +209,7 @@
 - Open patent room: Physics-checked extreme-event forecasts wired directly into automatic utility shutoffs and storm insurance.
 - Unsolved opportunity: Verified neighborhood-level wildfire, flood, and crop-risk alerts trusted by insurers, utilities, and food suppliers.
 
-> **Speaker Notes:** Bottleneck: Too Few Real Examples. Direct fix: Lock physical conservation laws into local storm, wildfire, and leak alerts. Patents held today: Weather firms, satellite makers, and cloud labs hold weather-model patents (PatSnap 2026: 26% long-range climate, 18% hazard tracking).
+> **Speaker Notes:** Slowest step: Too Few Real Examples. Direct fix: Lock physical conservation laws into local storm, wildfire, and leak alerts. Patents held today: Weather firms, satellite makers, and cloud labs hold weather-model patents (PatSnap 2026: 26% long-range climate, 18% hazard tracking).
 
 ---
 ## Five Wide-Open Opportunities With Strong Patent Room

@@ -20,7 +20,7 @@
 
 <section class="panel">
   <p class="eyebrow">Bespoke 2.5D Coffee &amp; Cream Architectural Plates</p>
-  <h2>System Architecture &amp; Binding Fundamental Limit</h2>
+  <h2>System System design &amp; Binding Fundamental Limit</h2>
   <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(310px,1fr));gap:1rem;">
     <div><svg viewBox="0 0 560 330" role="img" aria-label="Split Prompt Reader / Word Writer + 4-Bit Memory Highway" class="iso25d-svg" xmlns="http://www.w3.org/2000/svg" style="width:100%;height:auto;display:block;border-radius:10px;background:linear-gradient(155deg,#fffdf9 0%,#faf6f0 55%,#f2e8da 100%);border:1px solid #d5c7b4;">
   <defs>
@@ -153,23 +153,23 @@
     <div class="lens"><h3>Industrial Lab Signal</h3><p>Edge labs combine two-stage memory-aware search (TinyNAS), patch-based spatial scheduling (MCUNetV2), and ahead-of-time model-specific codegen (TinyEngine) with joint neural-accelerator search (NAAS).</p></div>
     <div class="lens"><h3>Industry Deployment Signal</h3><p>Wearables, smart cameras, robotics controllers, and automotive edge chips deploy compiled static runtimes and quantized subnetworks to hit millisecond budgets under tight watt and kilobyte caps.</p></div>
   </div>
-  <p><strong>Gap diagnosis:</strong> Many edge teams still prune static weight count while ignoring peak live activation buffers and runtime interpreter overhead, causing models that fit in storage to crash or miss latency targets on-device.</p>
+  <p><strong>Gap diagnosis:</strong> Many edge teams still prune static weight count while ignoring peak live activation buffers and runtime interpreter overhead, causing models that fit in storage to crash or miss wait time targets on-device.</p>
 </section>
 
 <section class="panel lab-box" id="lab-quant-compression" data-lab="lab-quant-compression">
   <p class="eyebrow">Interactive Browser Experiment</p>
   <h3>Quantization Bit-Width vs. HBM Speedup & Outlier Error</h3>
-  <p>Dial weight/activation precision bits b and outlier-channel ratio o. Watch HBM bandwidth speedup jump at 4-bit while unmitigated outlier channels spike perplexity unless isolated in block scaling.</p>
+  <p>Dial weight/activation precision bits b and outlier-channel ratio o. Watch HBM wire speed speedup jump at 4-bit while unmitigated outlier channels spike perplexity unless isolated in block scaling.</p>
   <div class="lab-controls"></div>
   <div class="lab-stage"></div>
   <p class="lab-readout"></p>
 </section>
 
 <section class="panel">
-  <p class="eyebrow">5-Rung Why-Ladder</p>
-  <h2>Down to the Fundamental Limit (Boundary Constraint)</h2>
+  <p class="eyebrow">Root-Cause Analysis</p>
+  <h2>Five Steps Down to the Root Limit (Boundary Constraint)</h2>
   <ol>
-    <li><strong>What changed:</strong> Co-designing weight-sharing architecture search (OFA / TinyNAS), patch-based early-layer inference (MCUNetV2), and ahead-of-time model-specific codegen with in-place buffers (TinyEngine).</li>
+    <li><strong>What changed:</strong> Co-designing weight-sharing system design search (OFA / TinyNAS), patch-based early-layer live answering (MCUNetV2), and ahead-of-time model-specific codegen with in-place buffers (TinyEngine).</li>
     <li><strong>Why it helps:</strong> Slicing early high-resolution feature maps into patches cuts peak live SRAM by 4x to 8x, while ahead-of-time codegen strips generic interpreter metadata and eliminates duplicate activation buffers.</li>
     <li><strong>Why that matters (boundary_constraint):</strong> Microcontrollers and tight edge chips have fixed on-chip SRAM walls with no DRAM swap; exceeding the ceiling on even one layer crashes execution completely.</li>
     <li><strong>Simple picture:</strong> Picture painting a giant mural on a tiny desk by unrolling one small square patch at a time with custom stencils instead of spreading the whole canvas and a 200-page generic manual across the floor.</li>
@@ -178,22 +178,22 @@
 </section>
 
 <section class="panel">
-  <p class="eyebrow">MML 3-Layer Plain-Language Brief</p>
-  <h2>Layer 1 — Everyday Words First</h2>
+  <p class="eyebrow">Plain-Language Explanation</p>
+  <h2>The Core Answer in Everyday Words</h2>
   <div class="chips"><span class="chip">shelf</span><span class="chip">desk</span><span class="chip">peak</span><span class="chip">patch</span><span class="chip">custom</span><span class="chip">fit</span></div>
   <p><strong>Plain answer:</strong> A tiny chip has a larger storage shelf for weights but a tiny working desk for live sketches. Early image layers draw huge temporary sketches that overflow the desk and crash the run. Running one small patch at a time with custom compiled code shrinks the peak sketch so it can fit.</p>
   <p><strong>What flips the answer:</strong> If the chip has megabytes of spare working memory or processes tiny low-resolution inputs, standard layer-by-layer execution fits without patch slicing.</p>
-  <h3>Layer 2 — Familiar Analogy &amp; Transfer</h3>
+  <h3>Where This Applies — and Where It Stops</h3>
   <p><strong>Familiar situation:</strong> Editing a huge panoramic photo on an old phone by filtering one cropped strip at a time instead of loading the entire uncompressed canvas into RAM.</p>
-  <p><strong>What the analogy does not preserve:</strong> Convolutional chip programs overlap across patch borders, so patch-based inference must either recompute border pixels or redistribute receptive fields during architecture search.</p>
+  <p><strong>What the analogy does not preserve:</strong> Convolutional chip programs overlap across patch borders, so patch-based live answering must either recompute border pixels or redistribute receptive fields during system design search.</p>
   <p><strong>Transfer puzzle:</strong> An IoT camera chip has 1 MB Flash and 256 KB SRAM. A quantized model takes 280 KB in Flash yet crashes on layer 2. Why did shrinking weights further not fix it, and what two co-design changes make it run?</p>
   <ul>
-    <li><strong>Strong:</strong> Separates Flash (weights) from SRAM (peak live activations), identifies early-layer activation overflow, and recommends patch-based inference (MCUNetV2) plus ahead-of-time codegen with in-place buffers (TinyEngine) / memory-aware TinyNAS.</li>
+    <li><strong>Strong:</strong> Separates Flash (weights) from SRAM (peak live activations), identifies early-layer activation overflow, and recommends patch-based live answering (MCUNetV2) plus ahead-of-time codegen with in-place buffers (TinyEngine) / memory-aware TinyNAS.</li>
     <li><strong>Partial:</strong> Notes that intermediate activations exceed SRAM even though weights fit in Flash, without naming patch-based execution or compiler codegen.</li>
     <li><strong>Misconception:</strong> Tries to quantize or prune weights below 200 KB assuming Flash weight size controls the layer-2 SRAM crash.</li>
   </ul>
   <h3>Layer 3 — Precise Terms, Course Anchors &amp; Scope Limits</h3>
-  <div class="table-wrap"><table><thead><tr><th>Term</th><th>Plain Anchor</th><th>Technical Role</th></tr></thead><tbody><tr><td><code>Peak Activation SRAM Wall</code></td><td>The largest live temporary sketch that must fit on the chip working desk at once</td><td>Hard feasibility ceiling on microcontrollers without external DRAM.</td></tr><tr><td><code>MCUNetV2 Patch-Based Inference</code></td><td>Running early layers on one small spatial patch at a time to shrink the peak sketch</td><td>Cuts early-layer peak SRAM footprint by 4x to 8x while preserving input resolution.</td></tr><tr><td><code>TinyEngine Ahead-of-Time Codegen</code></td><td>Compiling custom model-specific code that removes the generic runtime rulebook</td><td>Eliminates runtime graph interpreter overhead and enables in-place depthwise buffer reuse.</td></tr></tbody></table></div>
+  <div class="table-wrap"><table><thead><tr><th>Term</th><th>Plain Anchor</th><th>Technical Role</th></tr></thead><tbody><tr><td><code>Peak Activation SRAM Wall</code></td><td>The largest live temporary sketch that must fit on the chip working desk at once</td><td>Hard feasibility ceiling on microcontrollers without external DRAM.</td></tr><tr><td><code>MCUNetV2 Patch-Based Live answering</code></td><td>Running early layers on one small spatial patch at a time to shrink the peak sketch</td><td>Cuts early-layer peak SRAM footprint by 4x to 8x while preserving input resolution.</td></tr><tr><td><code>TinyEngine Ahead-of-Time Codegen</code></td><td>Compiling custom model-specific code that removes the generic runtime rulebook</td><td>Eliminates runtime graph interpreter overhead and enables in-place depthwise buffer reuse.</td></tr></tbody></table></div>
   <h4>Course-Repo Anchors</h4>
   <ul><li><a href="https://github.com/mehtama1234/mit-65940-efficient-ai-concepts-research/blob/HEAD/analysis/why-ladder/mcunet-sram-peak-activation-budgeting.json" target="_blank" rel="noopener"><code>mit-65940-efficient-ai-concepts-research/analysis/why-ladder/mcunet-sram-peak-activation-budgeting.json</code></a> — Pins MIT 6.5940 Lectures 8, 10, and 11 on OFA, TinyNAS, MCUNetV2, and TinyEngine.</li></ul>
   <p><strong>Scope limits:</strong> Anchored to MIT 6.5940 Fall 2026 Lectures 8, 10, and 11; exact SRAM savings depend on chip program receptive field and MCU instruction set.</p>
@@ -203,7 +203,7 @@
   <p class="eyebrow">Signal Timeline</p>
   <h3>Pinned Evidence Signals</h3>
   <ul><li><code>2026-11-30</code> · <strong>baseline</strong> (course_anchor) — Baseline anchor from MIT 6.5940 Fall 2026 Lectures 8, 10 &amp; 11 covering OFA, TinyNAS, MCUNetV2 patch SRAM budgeting, and TinyEngine codegen.</li></ul>
-  <p><a href="../watchlist.html">Open full Watchlist &amp; Signal Ledger →</a></p>
+  <p><a href="../watchlist.html">Open full Watchlist &amp; Signal Signed record book →</a></p>
 </section></main>
   <footer>Frontier Signal Atlas · Research drafts awaiting human review.</footer>
   <script src="../labs.js"></script>

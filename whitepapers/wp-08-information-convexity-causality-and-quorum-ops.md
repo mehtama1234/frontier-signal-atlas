@@ -41,7 +41,7 @@ A tiny test slice swings wildly from pure chance, so reacting to raw small-slice
 - **What Would Prove This Wrong:** If raw unblended slice alerts trigger as few false rollbacks as group-blended checks on 6-run slices, or plain retries cause zero duplicate writes under 15% dropped network messages, these guards are unnecessary.
 
 ## 5. Measured Proof: Partial Pooling Eliminates False Rollbacks on Noisy Slices
-*Controlled telemetry checks compare raw slice triggers against hierarchical shrinkage.*
+*Controlled live readings checks compare raw slice triggers against hierarchical shrinkage.*
 
 - **Takeaway:** Hierarchical partial pooling suppresses small-slice false rollbacks while one-time majority-vote receipts eliminate duplicate side effects under packet drops.
 - **Measured Results:** `{"idempotent_quorum_duplicate_writes": 0, "naive_retry_duplicate_writes": 17, "pooled_false_rollbacks_of_20": 0, "raw_slice_false_rollbacks_of_20": 3}`
@@ -64,7 +64,7 @@ A tiny test slice swings wildly from pure chance, so reacting to raw small-slice
 *Automated rollouts verify real causal improvement before shifting live traffic across regions.*
 
 - **What Changes First (2027–2028):** Production engineering teams adopt group-blended slice checks to stop false rollback alarms and require one-time majority-vote receipts on every external agent action.
-- **Next Bottleneck (2028–2030):** Keeping causal release measurements honest while hundreds of automated agents change code, instructions, and customer records simultaneously becomes the central reliability challenge.
+- **Next Slowest step (2028–2030):** Keeping causal release measurements honest while hundreds of automated agents change code, instructions, and customer records simultaneously becomes the central reliability challenge.
 - **What Stays Hard Through 2031:** Tiny sample slices will always carry random noise, and real networks will always drop or delay messages, making statistical blending and one-time logs permanent necessities.
 - **Everyday 2031 Picture:** Automated production systems run on clean causal release checks and tamper-evident majority-vote logs that survive network splits without double charges or false alarms.
 

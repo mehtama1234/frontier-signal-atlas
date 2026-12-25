@@ -62,7 +62,7 @@
 
 **Each figure here is generated repeatably from local files.**
 
-- 94 trend records in the topic map (Measured), the full guide series (Measured) and 7 slide decks (Measured). The site holds 8 deck PDFs and 9 whitepaper PDFs (Measured, counted on 2026-12-24).
+- tracked failure modes records in the topic map (Measured), the full guide series (Measured) and briefings (Measured). The site holds briefings PDFs and field guides PDFs (Measured, counted on 2026-12-24).
 - 8 laptop labs that need no graphics chip (Measured), all passing (Simulated). Also stress checks (Simulated).
 - 7 standalone prototypes covering all five platform plans (Measured), all passing (Simulated), with a FastAPI backend.
 - A Next.js studio with interactive views (Measured, counted on 2026-12-24).

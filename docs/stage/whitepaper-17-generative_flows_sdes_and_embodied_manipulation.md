@@ -54,7 +54,7 @@ Modern generative robotics addresses these physical limits by straightening gene
 
 **Hard Limit:** `boundary_constraint`. Solid surfaces impose hard physical walls where tiny position errors cannot be absorbed by stiff tracking.
 
-**What Proves It Wrong:** This explanation fails if raising stiff position gain lowers jamming force under 2 mm alignment error, or if squeezing an oiled tapered object outside its friction angle stops slipping. In open air far from solid surfaces, stiff position tracking moves faster without contact spikes.
+**What Proves It Wrong:** This explanation fails if raising stiff position gain lowers jamming force under 2 mm staying true to human goals error, or if squeezing an oiled tapered object outside its friction angle stops slipping. In open air far from solid surfaces, stiff position tracking moves faster without contact spikes.
 
 **Pinned Source:** `mit-64210-robotic-manipulation-concepts-research` (`analysis/why-ladder/impedance-control-vs-stiff-position.json`) | SHA-256: `4fa9bb3d84857f682f90c0d29b0158e38cacc0413f60a8ca7d2196d82b4b1c59`
 
@@ -64,11 +64,11 @@ Modern generative robotics addresses these physical limits by straightening gene
 
 **Why It Is a Problem:** Agile robots have strict motor torque and battery limits, so they cannot overpower gravity statically. If gravity pulls a pendulum down with 10 N·m of torque and the motor only delivers 4 N·m, a direct lift stalls immediately. Planning long motions by forward guessing amplifies tiny early errors exponentially. Also, random test runs can never prove safety across every push.
 
-**What Physically Changes & Why It Works:** Control engineers pump energy into the robot's natural swing instead of fighting gravity statically. Applying 4 N·m in rhythm over 3 swings adds 4 + 4 + 4 = 12 N·m of swing energy to reach the top. Engineers optimize all 100 path points simultaneously to stop step-by-step drift. Also, compute strict downward energy bounds to prove recovery across infinitely many disturbed starting states at once.
+**What Physically Changes & Why It Works:** Control engineers pump energy into the robot's natural swing instead of fighting gravity statically. Applying 4 N·m in rhythm over 3 swings adds 4 + 4 + 4 = 12 N·m of swing energy to reach the top. Engineers tune all 100 path points simultaneously to stop step-by-step drift. Also, compute strict downward energy bounds to prove recovery across infinitely many disturbed starting states at once.
 
 **Hard Limit:** `boundary_constraint`. Motor torque ceilings and physical stability boundaries define strict zones beyond which recovery becomes physically impossible.
 
-**What Proves It Wrong:** If real hardware friction or payload mass differs sharply from the equations, the certified safe zone shrinks and real trajectories escape. When a strong gust or heavy load pushes the robot outside the zone where motors max out, the recovery proof no longer holds.
+**What Proves It Wrong:** If real hardware friction or payload mass differs sharply from the equations, the certified safe zone shrinks and real motion paths escape. When a strong gust or heavy load pushes the robot outside the zone where motors max out, the recovery proof no longer holds.
 
 **Pinned Source:** `mit-68210-underactuated-robotics-concepts-research` (`analysis/why-ladder/energy-shaping-pendulum-swingup.json`) | SHA-256: `f237a3f1559fc0cfac8c6cdbd2d58a0debb975a8222cfbe519ab5e2eae1be6b8`
 
@@ -89,7 +89,7 @@ Over the next 3 to 5 years, generative motion planning and physical robotics mer
 
 1. **Who Pays:** Electronics assembly plants, warehouse fulfillment centers, food and medical packaging lines, and interactive design studios needing fast, reliable physical or visual generation.
 2. **Unit Economics in Plain Numbers:** Suppose 1 jammed part halts a factory line for 15 minutes at $400 per minute, costing $6,000 per incident. A soft force-limited gripper module that prevents 10 jams per quarter saves $60,000 against a typical $25,000 hardware upgrade.
-3. **Where Durable Value Sits (Build vs. Buy, Open vs. Proprietary):** Open straight-path model weights are making raw generation cheap. Durable commercial value sits in force-calibrated gripper hardware, private contact-failure datasets. Also, certified recovery firmware. Manufacturers should buy turnkey compliant workcells and open straight-path models while retaining private part-handling calibration logs.
+3. **Where Durable Value Sits (Build vs. Buy, Open vs. Proprietary):** Open straight-path model weights are making raw generation cheap. Durable commercial value sits in force-calibrated gripper hardware, private contact-failure datasets. Also, certified recovery firmware. Manufacturers should buy turnkey compliant workcells and open straight-path models while retaining private part-handling accuracy check logs.
 4. **Concrete Product Wedges:**
    - **Compliant Insertion Workcells:** Turnkey robot wrists combining 4-step action sampling with programmable soft force caps for cable, connector, and peg assembly.
    - **Certified Recovery Controllers:** Embedded motor firmware that monitors live payload mass and enforces verified safe-recovery stability bounds on legged and wheeled arms.
@@ -97,8 +97,8 @@ Over the next 3 to 5 years, generative motion planning and physical robotics mer
 
 ---
 
-## 5. Evidence Boundary: Draft Claims Require Human Review and Real Hardware Calibration
+## 5. Evidence Boundary: Draft Claims Require Human Review and Real Hardware Accuracy check
 
 1. **No Human-Approved Claims Yet (`claims_allowed: false`):** All four subtopics remain in `draft_awaiting_meaning_review` status until an independent human reviewer completes Meaning Review.
-2. **No Live Hardware Telemetry:** Force ratios, step reductions, and stability boundaries come from pinned course analyses rather than newly measured laboratory robot runs.
+2. **No Live Hardware Live readings:** Force ratios, step reductions, and stability boundaries come from pinned course analyses rather than newly measured laboratory robot runs.
 3. **Pinned Anchor Repositories:** All four sections trace directly to `mit-6s184-flow-matching-diffusion-concepts-research`, `mit-64210-robotic-manipulation-concepts-research`, and `mit-68210-underactuated-robotics-concepts-research`.

@@ -61,7 +61,7 @@ A tiny test slice swings wildly from pure chance, so reacting to raw small-slice
 *Automated rollouts verify real causal improvement before shifting live traffic across regions.*
 
 - **What Changes First (2027–2028):** Production engineering teams adopt group-blended slice checks to stop false rollback alarms and require one-time majority-vote receipts on every external agent action.
-- **Next Bottleneck (2028–2030):** Keeping causal release measurements honest while hundreds of automated agents change code, instructions, and customer records simultaneously becomes the central reliability challenge.
+- **Next Slowest step (2028–2030):** Keeping causal release measurements honest while hundreds of automated agents change code, instructions, and customer records simultaneously becomes the central reliability challenge.
 - **What Stays Hard Through 2031:** Tiny sample slices will always carry random noise, and real networks will always drop or delay messages, making statistical blending and one-time logs permanent necessities.
 - **Everyday 2031 Picture:** Automated production systems run on clean causal release checks and tamper-evident majority-vote logs that survive network splits without double charges or false alarms.
 

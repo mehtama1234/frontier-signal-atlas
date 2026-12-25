@@ -59,13 +59,13 @@ Over the next three to five years, software agents will transact directly across
 
 ---
 
-## Durable Value Sits in Clearinghouse Rules, Escrow Ledgers, and Multi-Round Settlement Logs
+## Durable Value Sits in Clearinghouse Rules, Escrow Signed record books, and Multi-Round Settlement Logs
 
 In multi-agent markets, durable value sits in the clearinghouse rules, escrow enforcement, and settlement records rather than in isolated bidding scripts.
 
-- **Who Pays:** Cloud compute brokers, programmatic ad exchanges, automated procurement teams, B2B marketplaces, and enterprise risk officers.
+- **Who Pays:** Cloud compute brokers, programmatic ad exchanges, automated procurement teams, B2B marketplaces, and company risk officers.
 - **Unit Economics in Plain Numbers:** Suppose an automated procurement desk spends `$500,000` per month across compute and ad auctions. Cutting `4%` overpayment and bid-shading waste saves `$20,000` per month (`$240,000` per year). Suppose a marketplace handles `10,000` automated vendor jobs monthly where defect bonds cut `300` failed jobs costing `$50` each. that saves `$15,000` per month (`$180,000` per year).
-- **Where Durable Value Sits (Build vs. Buy, Open vs. Proprietary):** Textbook auction math is open and easy to implement. Durable moats sit in multi-party escrow ledgers, verified defect-rate histories across rounds. Also, cross-vendor settlement rules.
+- **Where Durable Value Sits (Build vs. Buy, Open vs. Proprietary):** Textbook auction math is open and easy to implement. Durable moats sit in multi-party escrow signed record books, verified defect-rate histories across rounds. Also, cross-vendor settlement rules.
 - **Concrete Product Wedges:**
   1. **Escrow-Backed Agent Clearinghouses:** Payment rails that hold type-dependent defect bonds and release bonuses only after pass-fail delivery checks.
   2. **Budget-Paced Auction Routers:** Bidding software built for hard daily cash caps across multiple cloud and ad venues.
@@ -76,5 +76,5 @@ In multi-agent markets, durable value sits in the clearinghouse rules, escrow en
 ## What These Incentive Proofs Do Not Cover — And Why Live Market Data and Human Review Stay Gated
 
 1. **No Human-Approved Claims (`claims_allowed: false`):** All three subtopics remain in `review_status: draft_awaiting_meaning_review` until an independent human reviewer completes review.
-2. **No Live Marketplace Audits:** This brief analyzes structural incentive mechanisms from pinned game-theory sources rather than live commercial ad-exchange or pricing-bot telemetry.
+2. **No Live Marketplace Audits:** This brief analyzes structural incentive mechanisms from pinned game-theory sources rather than live commercial ad-exchange or pricing-bot live readings.
 3. **Pinned Anchor Repository Only:** All claims and proofs are anchored strictly in `mit-game-theory-concepts-research` (`auctions.json`, `concept-atlas.json`, and `folk_theorem.json`).

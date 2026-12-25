@@ -37,7 +37,7 @@ When an automated program decides its next move, it usually treats the market or
 **Why do collective crashes happen suddenly rather than giving a gradual warning?**
 
 - **What Changed:** Leading multi-agent platforms shift from testing single agents in isolation to running population-level stress tests, setting explicit speed limits, and installing automatic circuit-breaker pauses.
-- **Direct Cause:** Speed caps and pause switches break the timing alignment that lets delayed reactions amplify each other, while aligned rules remove the payoff for gaming the system.
+- **Direct Cause:** Speed caps and pause switches break the timing staying true to human goals that lets delayed reactions amplify each other, while aligned rules remove the payoff for gaming the system.
 - **Why That Matters:** Prevents sudden flash crashes, routing storms, and unintended price spirals before automated agents control live budgets.
 - **Physical Reality:** In any coupled feedback loop with reporting delay, increasing reaction gain past the stability threshold mathematically guarantees wild back-and-forth swings or runaway runaway drift.
 - **Where This Rule Stops:** Rules and pause switches only protect the channels they govern; if agents interact through unmonitored side channels or shared external data feeds, hidden coupling can still build up.
@@ -65,7 +65,7 @@ When an automated program decides its next move, it usually treats the market or
 **Why can a slowdown monitor misfire during a real-world market shock?**
 
 - **What Changes First (2027–2028):** Exchanges, ad markets, and cloud schedulers add explicit rate limits, anomaly pauses, and population simulators before letting autonomous agents transact at scale.
-- **Next Bottleneck (2028–2030):** Detecting subtle emergent coordination and proving stability when agents from different vendors interact across shared markets becomes the main challenge.
+- **Next Slowest step (2028–2030):** Detecting subtle emergent coordination and proving stability when agents from different vendors interact across shared markets becomes the main challenge.
 - **What Stays Hard Through 2031:** Delayed information and misaligned local incentives will always create tipping-point risks whenever fast automated actors share limited resources.
 - **Everyday 2031 Picture:** Every automated marketplace or routing grid runs continuous population stress tests and automatic pause switches alongside strict per-agent rate caps.
 

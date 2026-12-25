@@ -70,7 +70,7 @@ review_status: draft_awaiting_meaning_review
 - **Disproof Test:** Expanding the lifted list fails to cut multi-step rollout error or causes flat updates to blow up.
 - **Evidence Pin:** `eigensteve-concepts-research :: analysis/deep/koopman-operator.json` · SHA-256 `cc62eb7ebcab8ab18919d8955397e2e8d3848fcbdb8879c2a590ce486e889936` · Maturity: `emerging`
 
-*Visual Cue: 2.5D Isometric Cutaway — Curved Raw State Trajectory → Lifted Measurement Vector → Fixed Linear Matrix Step.*
+*Visual Cue: 2.5D Isometric Cutaway — Curved Raw State Motion path → Lifted Measurement Vector → Fixed Linear Matrix Step.*
 
 <!-- Speaker Notes: Operator lifting replaces tiny local straight-line guesses with global flat updates on a richer list of numbers. Real computers must always pick a finite cutoff, and missing higher terms leak error whenever motion leaves that finite list. -->
 
@@ -90,7 +90,7 @@ review_status: draft_awaiting_meaning_review
 
 # Better Number Layouts Cut Four-Million-Dollar Wet-Lab Bills and Long-Document Server Costs
 
-- **Who Pays:** Enterprise legal and code-search platforms running `100,000`-word files, pharma and battery labs modeling 3D molecules, and aerospace or grid control teams.
+- **Who Pays:** Company legal and code-search platforms running `100,000`-word files, pharma and battery labs modeling 3D molecules, and aerospace or grid control teams.
 - **Plain Unit Economics:** Suppose a pharma lab pays `$5,000` per wet-lab molecule test across `1,000` tests (`$5,000,000`). Symmetry-locked 3D models that reach target accuracy with `5x` fewer tests save `$4,000,000` in lab costs.
 - **Build vs. Buy:** Standard text lookup layers are open; durable value sits in domain-specific 3D symmetry layers, compressed history servers, and verified physics tables.
 - **Open vs. Proprietary Moats:** Open math formulas are public; proprietary moats hold in curated 3D molecular datasets, fast chip implementations, and validated rollout bounds.

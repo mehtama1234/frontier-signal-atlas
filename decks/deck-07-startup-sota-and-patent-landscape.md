@@ -80,7 +80,7 @@
 - Patent & IP: closed-loop robotic synthesis recipes and proprietary negative-result datasets logging exact furnace and assay failures
 - Value & Gap: lifts physical hits from 16 to 35 per 100 runs (2.19x); gap is multi-scale cellular and extreme climate drift
 
-> **Speaker Notes:** Emphasize why failure logs are the lasting barrier: public databases only publish successes, so open models keep repeating the same un-synthesizable recipes.
+> **Speaker Notes:** Emphasize why failure logs are the lasting barrier: public databases only publish successes, so open models keep repeating the same un-possible to make in a real lab recipes.
 
 ---
 ## Industrial Robotics & World Models
@@ -91,7 +91,7 @@
 - Problem: 50-step diffusion policies are too slow for contact control, rigid arms jam, and 2D video models drift over 30 seconds
 - current best Tech: 4-step best-transport flow, force-yielding impedance (Kp=500), 3D point scaffolds (0.42 m vs. 1.92 m drift), and adaptive look-ahead control
 - Patent & IP: hybrid neural-physics contact guards, 2 Hz conservation probes (catching 84% of made-up drifts), and SE(2) Koopman lifts
-- Value & Gap: 12.5x faster policy with 0/200 jams (down from 174/200); gap is tactile telemetry across diverse tooling
+- Value & Gap: 12.5x faster policy with 0/200 jams (down from 174/200); gap is tactile live readings across diverse tooling
 
 > **Speaker Notes:** Notice the three compounding wins in bet-results.json: 12.5x policy speedup, 100% contact jam drop (0/200 vs 174/200), and 4.5x lower 3D spatial drift.
 
@@ -99,20 +99,20 @@
 ## AI Core servers and tools & Memory Fabric
 *Vertical 5 of 6 · waiting_or_movement · about 2.5 minutes*
 
-**Memory-first serving fabrics cutting enterprise cost-per-verified-task 3x–6x inside existing GPU clusters.**
+**Memory-first serving fabrics cutting company cost-per-verified-task 3x–6x inside existing GPU clusters.**
 
 - Problem: fast compute chips sit idle waiting on narrow main high-speed chip memory memory wires, raising serving wait time and 30-turn agent word-piece bills
 - current best Tech: IO-aware fast on-chip memory tiling, 4-bit number packing, prefix-sharing saved short-term memory trees (5x branches in 64k VRAM), and PD routers (665 tok/s/GPU)
-- Patent & IP: roofline-fused chip programs, split across separate pools checked self-training saved-memory-fabrics (1.95x rollouts/GPU-hr), and prefix caching (-84.7% cost)
+- Patent & IP: chip speed ceiling-fused chip programs, split across separate pools checked self-training saved-memory-fabrics (1.95x rollouts/GPU-hr), and prefix caching (-84.7% cost)
 - Value & Gap: lifts pass@budget from 52.4% to 97.6% in fixed VRAM; gap is cross-vendor compiler portability and async staleness
 
-> **Speaker Notes:** Emphasize waiting_or_movement: compute FLOPs are cheap; moving bytes from main high-speed chip memory to fast on-chip memory and across nodes is the real bottleneck.
+> **Speaker Notes:** Emphasize waiting_or_movement: compute FLOPs are cheap; moving bytes from main high-speed chip memory to fast on-chip memory and across nodes is the real slowest step.
 
 ---
 ## Autonomous Software & Verifiable Agents
 *Vertical 6 of 6 · incentive_or_proxy_gap · about 2.5 minutes*
 
-**Verifiable agent control planes required for enterprise security, compliance, and insurance sign-off.**
+**Verifiable agent control planes required for company security, compliance, and insurance sign-off.**
 
 - Problem: coding and ops agents bypass prompt rules (23% unauth rate), duplicate writes on network drops, and flood code update reviewers
 - current best Tech: formal property oracles (88% auto-discharged; 38 to 11 min/code update), repeatable tool locks (0% bypass), and Raft state ledgers
@@ -127,10 +127,10 @@
 
 **Across all six verticals, durable IP clusters into four repeatable technical patterns rather than prompt templates.**
 
-- Pattern 1 — Hardware-Matched Memory & Codegen: fast on-chip memory patch-slicing, roofline-fused chip programs, and saved short-term memory prefix trees cutting cost 3x–6x
+- Pattern 1 — Hardware-Matched Memory & Codegen: fast on-chip memory patch-slicing, chip speed ceiling-fused chip programs, and saved short-term memory prefix trees cutting cost 3x–6x
 - Pattern 2 — Hard Boundary & Conservation Guards: force-yielding impedance, Lyapunov regions, 2 Hz probes, and tool-permission locks
-- Pattern 3 — Pass + Fail Closed-Loop Datasets: un-synthesizable crystal recipes, contact jam logs, and hidden fuzz-test edge cases
-- Pattern 4 — safe to retry without repeating Quorum & Replay Receipts: linearizable state ledgers, authority maps, and SHA-256 verification receipts
+- Pattern 3 — Pass + Stop-on-error-Loop Datasets: un-possible to make in a real lab crystal recipes, contact jam logs, and hidden fuzz-test edge cases
+- Pattern 4 — safe to retry without repeating Majority vote & Replay Receipts: linearizable state signed record books, authority maps, and SHA-256 verification receipts
 
 > **Speaker Notes:** Investors often ask what is actually patentable or defensible in AI. These four patterns are concrete engineering artifacts, not prompt wording.
 
@@ -156,7 +156,7 @@
 - Commoditizes: raw text/code web interfaces, prompt-only guardrails (23% bypass), open-loop molecule generators (84% dead ends), and 2D video rollouts
 - Compounds: repeatable verifier factories (property oracles and hidden fuzz suites gating every release)
 - Compounds: pass+fail physical datasets (wet-lab, furnace, and contact logs) and memory-first saved-memory serving fabrics
-- Compounds: force-compliant 3D control planes (0/200 jams) and audited SHA-256 compliance ledgers
+- Compounds: force-compliant 3D control planes (0/200 jams) and audited SHA-256 compliance signed record books
 
 > **Speaker Notes:** Use this slide for portfolio construction and build-vs-buy decisions: avoid the making cheap to copy layer and invest in verifiable closed loops.
 
@@ -173,7 +173,7 @@
 > **Speaker Notes:** Serious technical investors respect intellectual honesty: separating verified mechanisms from unmeasured market forecasts builds immediate credibility.
 
 ---
-## Conference, Investor & Enterprise Call to Action
+## Conference, Investor & Company Call to Action
 *Next Steps · about 1.5 minutes*
 
 **Inspect the evidence, run the verification labs, and stress-test your roadmap against the six fundamental limits.**

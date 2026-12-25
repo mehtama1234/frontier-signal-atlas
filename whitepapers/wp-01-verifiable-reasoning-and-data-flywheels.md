@@ -36,7 +36,7 @@ Extra guesses help only when a strict test separates true answers from clever sh
 5. **What hard limit sits at the bottom?**
    Score vs. Real Goal: tuning hard against a loose score pulls behavior away from the real task until an exact pass-fail test closes the gap.
 
-## Why Academic Proofs, Lab Flywheels, and Production Teams Disagree on Self-Improvement
+## Why Academic Proofs, Lab Self-feeding loops, and Production Teams Disagree on Self-Improvement
 
 - **What Changed:** Modern reasoning systems pair extra search tries with exact binary pass-fail tests and filter every saved training example through those tests before retraining.
 - **Direct Cause:** Binary pass-fail checks close the loophole that lets flawed answers earn high scores, and strict filtering prevents self-training from overwriting rare true facts with repeated mistakes.
@@ -69,7 +69,7 @@ Extra guesses help only when a strict test separates true answers from clever sh
 *Math, code, finance, and compliance adopt strict automated checkers while open-ended tasks stay human-gated.*
 
 - **What Changes First (2027–2028):** Training shifts away from scraping public web text toward generating large batches of candidate solutions filtered by exact math, code, and simulation checkers.
-- **Next Bottleneck (2028–2030):** Building trustworthy, tamper-proof test suites for messy real-world work — such as legal review, financial audits, and multi-system debugging — becomes harder than training the base model itself.
+- **Next Slowest step (2028–2030):** Building trustworthy, tamper-proof test suites for messy real-world work — such as legal review, financial audits, and multi-system debugging — becomes harder than training the base model itself.
 - **What Stays Hard Through 2031:** Open-ended tasks without an exact pass-fail test remain open to confident filler whenever search pushes hard against a learned grader.
 - **Everyday 2031 Picture:** Every serious reasoning system ships with a paired verification engine and a living archive of checked solutions mixed with fresh real-world cases.
 

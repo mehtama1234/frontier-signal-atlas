@@ -125,7 +125,7 @@
 **Once symmetry-guided filters double hit rates, making and measuring real compounds becomes the slowest step (Planning estimate).**
 
 - 2027–2028 shift (Planning estimate): drug, battery, and materials teams pair symmetry-preserving models with automatic failed-run logs.
-- 2028–2030 bottleneck (Planning estimate): physical bench speed—synthesizing, heating, and characterizing real samples—limits progress more than compute.
+- 2028–2030 slowest step (Planning estimate): physical bench speed—synthesizing, heating, and characterizing real samples—limits progress more than compute.
 - Likely buyers: drug discovery groups, battery and specialty chemical firms, weather forecasters, and engineering simulation teams.
 - What becomes cheap: unconstrained models trained only on free public research papers.
 

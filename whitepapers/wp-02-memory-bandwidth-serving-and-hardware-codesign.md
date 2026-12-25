@@ -47,7 +47,7 @@ Multiplying numbers already inside a chip takes a few nanoseconds, while hauling
 - **Measured Results:** `{"batch1_fp16_ms": 41.79, "batch1_int4_ms": 10.45, "batch32_fp16_ms": 41.79, "batch32_throughput_gain": 32.0, "int4_decode_speedup": 4.0}`
 
 ## 6. Where Chip Peak-Speed Claims Diverge From Live Serving Bills
-*Comparing roofline theory, lab serving engines, and real cloud AI chip utilization.*
+*Comparing chip speed ceiling theory, lab serving engines, and real cloud AI chip utilization.*
 
 | Topic | Academia | Research Lab | Real-World Use | Open Gap |
 |---|---|---|---|---|
@@ -72,14 +72,14 @@ Multiplying numbers already inside a chip takes a few nanoseconds, while hauling
 *Split read-write server pools, 4-digit weights, and larger on-chip memory replace raw arithmetic chasing.*
 
 - **What Changes First (2027–2028):** Serving clusters standardize on separating prompt reading from single-word writing, sharing saved prompt memory across users, and running compact 4-digit number formats by default.
-- **Next Bottleneck (2028–2030):** As chip math gets even faster, wire limits between chips, rack cooling capacity, and electrical grid power become the main ceiling on total serving output.
+- **Next Slowest step (2028–2030):** As chip math gets even faster, wire limits between chips, rack cooling capacity, and electrical grid power become the main ceiling on total serving output.
 - **What Stays Hard Through 2031:** Fetching billions of numbers over physical wires for one user at a time will always cost far more time and energy than multiplying numbers already inside the processor.
 - **Everyday 2031 Picture:** Serving routers send each request to the smallest matching chip pool and reuse shared prompt memory across thousands of live users at once.
 
 ## 8. High-Volume Platforms Buy Memory-Aware Routers to Protect Gross Margins
-*Enterprise teams pay to cut cost per finished task and hold steady reply speed under peak traffic.*
+*Company teams pay to cut cost per finished task and hold steady reply speed under peak traffic.*
 
-- **Who Buys:** Cloud providers, high-traffic AI software companies, phone and laptop chipmakers, and enterprise platform teams trying to cut monthly server bills.
+- **Who Buys:** Cloud providers, high-traffic AI software companies, phone and laptop chipmakers, and company platform teams trying to cut monthly server bills.
 - **Winning Product Categories:** Memory-aware serving routers, shared prompt-memory networks, automated low-level compilers for new chips, and compact local runtimes for phones, cars, and laptops.
 - **Lasting Advantage vs. Commodity:** Renting raw unoptimized chip hours turns into a thin-margin commodity. Software that cuts memory wire traffic per finished answer captures immediate gross-margin gains.
 - **How Buyers Measure Value:** Buyers measure value directly in lower dollar cost per completed task and steady response times during peak traffic spikes.

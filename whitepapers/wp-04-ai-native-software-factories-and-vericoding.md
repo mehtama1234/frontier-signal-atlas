@@ -9,10 +9,10 @@
 
 Generating a neat code draft is cheap, while proving that the draft obeys every hidden system rule is hard. Without an explicit list of which files may change and an isolated test room that checks every rule, human reviewers stall reading massive code changes. Moving rule enforcement into fast automated gates restores safe shipping speed.
 
-## 2. Review Bottlenecks Turn Cheap Code Generation Into Costly Outages
+## 2. Review Choke points Turn Cheap Code Generation Into Costly Outages
 *Why clean-looking automated edits pass quick human glances while breaking hidden security or state rules.*
 
-- **Why It Is a Problem:** Coding programs generate thousands of lines in minutes, flooding reviewers with tidy edits that hide quiet bugs. Faster typing alone shifts the bottleneck into broken releases and exhausted reviewers.
+- **Why It Is a Problem:** Coding programs generate thousands of lines in minutes, flooding reviewers with tidy edits that hide quiet bugs. Faster typing alone shifts the slowest step into broken releases and exhausted reviewers.
 - **Why It Is Hard:** Human eyes miss quiet rule breaks across large code changes when tests only cover easy paths. Without machine-checked rules and tight permission limits, one bad edit can corrupt live data or running services.
 - **What Works Today:** Writing explicit checkable rules first, then running compilers, type checkers, broad property tests, and isolated test rooms on every edit catches breaks before a human opens the review. Strict permission limits cap what any automated tool can touch without human approval.
 
@@ -46,7 +46,7 @@ Generating a neat code draft is cheap, while proving that the draft obeys every 
 - **Takeaway:** Machine-checked authority maps and property oracles intercept boundary defects before human review, sharply cutting escaped regressions.
 - **Measured Results:** `{"escape_reduction_pct": 50.0, "gate_plus_human_escaped": 5, "human_only_escaped": 10, "injected_defects": 25}`
 
-## 6. Where Coding-Assistant Benchmarks Diverge From Enterprise Codebases
+## 6. Where Coding-Assistant Benchmarks Diverge From Company Codebases
 *Comparing formal verification theory, coding labs, and multi-repo production maintenance.*
 
 | Topic | Academia | Research Lab | Real-World Use | Open Gap |

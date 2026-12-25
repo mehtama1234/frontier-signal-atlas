@@ -22,8 +22,8 @@ Because generating code is only half the job; without automatic rule checks and 
 > **Speaker Notes:** Introduce AgentOS to software engineering, agent platform, and security teams. AgentOS is this project's platform plan for AI coding agents—programs that write code and run tools on their own. Pinned evidence means each claim names its source file and a SHA-256 fingerprint that changes if the file changes.
 
 ---
-## 2. Why Faster Code Writing Moves the Bottleneck to Review and Outages
-*The Verification Bottleneck*
+## 2. Why Faster Code Writing Moves the Slowest step to Review and Outages
+*The Verification Slowest step*
 
 **Why does writing code ten times faster still leave teams stuck waiting to ship safely?**
 
@@ -160,7 +160,7 @@ As raw code generation becomes cheap and built-in, the scarce engineering work m
 Inspecting how automatic gates cut escaped bugs and reviewing one pinned trend packet establishes a concrete baseline before giving agents live repository access.
 
 - Read the companion whitepaper on AI-native software factories and checked code.
-- Inspect the 10 pinned trend packets and 8 pinned paper findings.
+- Inspect the tracked failure modes packets and primary papers findings.
 - Run the checked-code laptop simulation on your own machine with no graphics card needed.
 - Complete human check in the checklist before publishing or citing any claim.
 

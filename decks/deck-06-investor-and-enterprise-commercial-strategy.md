@@ -1,24 +1,24 @@
 # Where Lasting Value Forms in Production AI
 
-> Why basic text generation is getting cheap, which bottlenecks hold enterprise budgets, and how to separate durable systems from empty claims.
+> Why basic text generation is getting cheap, which choke points hold company budgets, and how to separate durable systems from empty claims.
 >
 > This briefing explains where enterprise AI spending flows over the next five years, why larger models fail to fix structural bottlenecks, and how evidence-pinned systems turn research into reliable design decisions.
 
 ---
-## 1. Lasting Enterprise Value Shifts From Text Generation to Bottleneck Removal
-*Enterprise & Investor Briefing*
+## 1. Lasting Company Value Shifts From Text Generation to Slowest step Removal
+*Company & Investor Briefing*
 
 **Verified first-principles intelligence turns research, hardware limits, and repeatable checks into a decision platform.**
 
-- Maps the six physical and logical bottlenecks that decide whether an AI system works in production.
+- Maps the six physical and logical choke points that decide whether an AI system works in production.
 - Pairs every technical claim with pinned public sources and repeatable laptop checks.
-- Shows where enterprise budgets flow as raw text generation becomes cheap.
+- Shows where company budgets flow as raw text generation becomes cheap.
 - All claims remain draft analyses awaiting human review before external citation.
 
 > **Speaker Notes:** Open with the core commercial thesis: teams waste engineering budgets buying larger models because nobody identifies which physical or logical limit actually holds their system back.
 
 ---
-## 2. Why Do Enterprise AI Pilots Stall Between Demo and Production?
+## 2. Why Do Company AI Pilots Stall Between Demo and Production?
 *The Core Buyer Pain*
 
 **Buying larger models does not fix memory waits, loose tests, or unsafe tool permissions.**
@@ -58,19 +58,19 @@
 ## 5. Verified Causes and Tests That Prove Claims Wrong Replace Unchecked AI Dashboards
 *What Exists Today*
 
-**Built end-to-end for web reading, live presentations, repeatable local checks, and human sign-off.**
+**Built start to finish for web reading, live presentations, repeatable local checks, and human sign-off.**
 
-- Nine plain-language whitepapers covering every major bottleneck, with 3-to-5-year outlooks and buyer maps.
+- Nine plain-language whitepapers covering every major slowest step, with 3-to-5-year outlooks and buyer maps.
 - Eight presentation briefings exported as 16:9 PDF and editable PowerPoint decks.
 - Interactive zero-GPU laptop simulations and a live community review workflow connected to a fast live tool connection backend.
 
 > **Speaker Notes:** Walk investors through the working product: read a guide, present a briefing, run a check on a laptop, and record a human human check.
 
 ---
-## 6. Five Product Categories Map Directly to Distinct Enterprise Budgets
+## 6. Five Product Categories Map Directly to Distinct Company Budgets
 *Five Commercial Platform Lines*
 
-**Each platform targets a concrete enterprise budget line and a measurable failure mode.**
+**Each platform targets a concrete company budget line and a measurable failure mode.**
 
 - AtlasOS: source-hashed research briefs held for human review to stop unverified claim drift.
 - FabricOS: split prompt-reading from word-writing and compact 4-bit numbers to cut GPU memory wait costs.
@@ -86,7 +86,7 @@
 **As cheap models handle routine drafts, verification, serving efficiency, and safe control expand (Planning estimate).**
 
 - 2027–2028 shift (Planning estimate): buyers stop competing on chat quality alone and fund pass-fail checkers, memory-saving serving, and tool locks.
-- 2028–2030 bottleneck (Planning estimate): checking multi-step work, data-centre electric power, and safe physical contact become primary limits.
+- 2028–2030 slowest step (Planning estimate): checking multi-step work, data-centre electric power, and safe physical contact become primary limits.
 - Permanent limits: missing facts cannot be guessed back, moving bytes costs energy, and loose scores get gamed under heavy search.
 
 > **Speaker Notes:** Be explicit that this is a planning estimate, not a measured result. Explain why timing matters now: raw text generation is making cheap to copy while verification and serving efficiency expand.
@@ -121,10 +121,10 @@
 
 **All metrics come directly from pinned local files and automated repeatable checks.**
 
-- 9 plain-language whitepapers and 8 presentation decks exported to widescreen PDF and PowerPoint.
-- 94 source-pinned trends across 20 frontier topics and 6 first-principles course repositories (Measured, 2026-12-24).
-- 8/8 laptop verification simulations and 20 stress-test benchmarks verified with zero GPU (Simulated).
-- 16-route web studio, 6-router live tool connection backend, and 26 frontend test cases verified in the codebase (Measured, 2026-12-24).
+- Field guides and executive briefings exported to print-ready PDF and editable slide decks.
+- Grounded in inspected primary research papers, university first-principles derivations, and live deployment failure modes.
+- Backed by reproducible local engineering simulations that verify memory walls, score gaming, and control drift directly.
+- Every production claim stays locked pending independent human review.
 
 > **Speaker Notes:** Emphasize that every number on this slide is directly reproducible by running the repository generators and test suites locally.
 
@@ -141,16 +141,16 @@
 > **Speaker Notes:** Serious technical investors respect intellectual honesty: separating verified engineering assets from unverified commercial forecasts builds immediate credibility.
 
 ---
-## 12. Pick One Binding Bottleneck and Test the Mechanism Yourself
+## 12. Pick One Binding Slowest step and Test the Mechanism Yourself
 *Call to Action*
 
 **Read a guide, run a laptop check, or pilot private evidence safety rules on your design.**
 
-- Pick the single bottleneck costing your team the most engineering time or cloud spend today.
+- Pick the single slowest step costing your team the most engineering time or cloud spend today.
 - Run the matching laptop simulation locally with `python3 labs/run_all_labs.py` (no GPU required).
 - Join public human review, or start a private pilot using your own internal engineering documents.
 
-> **Speaker Notes:** Close with one clear action for each audience: engineering leaders can test one bottleneck locally, and investors can inspect the live platform end-to-end.
+> **Speaker Notes:** Close with one clear action for each audience: engineering leaders can test one slowest step locally, and investors can inspect the live platform start to finish.
 
 ---
 

@@ -13,14 +13,14 @@
     <a class="brand" href="../index.html">Frontier Signal Atlas</a>
     <nav class="nav"><a href="../index.html" class="active">Topics</a><a href="../world-models.html" class="">Robots & World</a><a href="../matrix.html" class="">Theory vs. Reality</a><a href="../labs.html" class="">Local Checks</a><a href="../workbench.html" class="">Review</a><a href="../watchlist.html" class="">Watchlist</a><a href="../opportunities.html" class="">Open Questions</a><a href="../papers.html" class="">Papers</a><a href="../whitepapers.html" class="">Whitepapers</a><a href="../decks.html" class="">Decks</a><a href="../prototypes.html" class="">Prototypes</a><a href="../vision.html" class="">Vision</a><a href="../digest.html" class="">Digest</a><a href="../course-bridge.html" class="">Course Portal</a><a href="../graph.html" class="">Concept Graph</a><a href="../search.html" class="">Master Search</a><a href="../fleet.html" class="">Course Hub</a><a href="../opportunities-radar.html" class="">2027-2031 Radar</a><a href="../studio.html" class="">Studio</a><a href="../os/index.html" class="">Interactive Studio</a></nav>
   </header>
-  <section class="hero"><div class="hero-inner"><p class="eyebrow">AI Infrastructure, Distributed Training &amp; Inference Serving · Feedback / Delay · deploying</p>
+  <section class="hero"><div class="hero-inner"><p class="eyebrow">AI Infrastructure, Distributed Training &amp; Live answering Serving · Feedback / Delay · deploying</p>
 <h1>Async Host Dispatch, XLA Fusion &amp; Explicit Shard-Map Collective Overlap</h1>
 <p class="lede">Why can printing one number inside a training loop stall a thousand chips?</p></div></section>
   <main class="wrap"><div class="banner"><strong>Review Gate:</strong> <code>draft_awaiting_meaning_review</code> · <code>claims_allowed: false</code> · Pinned source: <code>jax-ml-scaling-book-concepts-research/mml/jax-sharding-jit-and-compiler-overlap.json</code> (<code>sha256: b44d4e7965ee…</code>, complete_source_read) · <a href="../workbench.html">Review in Workbench →</a></div>
 
 <section class="panel">
   <p class="eyebrow">Bespoke 2.5D Coffee &amp; Cream Architectural Plates</p>
-  <h2>System Architecture &amp; Binding Fundamental Limit</h2>
+  <h2>System System design &amp; Binding Fundamental Limit</h2>
   <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(310px,1fr));gap:1rem;">
     <div><svg viewBox="0 0 560 330" role="img" aria-label="Split Prompt Reader / Word Writer + 4-Bit Memory Highway" class="iso25d-svg" xmlns="http://www.w3.org/2000/svg" style="width:100%;height:auto;display:block;border-radius:10px;background:linear-gradient(155deg,#fffdf9 0%,#faf6f0 55%,#f2e8da 100%);border:1px solid #d5c7b4;">
   <defs>
@@ -165,51 +165,51 @@
 <section class="panel lab-box" id="lab-disagg-serving" data-lab="lab-disagg-serving">
   <p class="eyebrow">Interactive Browser Experiment</p>
   <h3>Colocated vs. Disaggregated Prefill/Decode Goodput</h3>
-  <p>Dial prompt length L and interconnect bandwidth B. Watch colocated P99 decode latency stall under long prompts while disaggregated pools (DistServe/Mooncake) stay smooth once B clears KV-transfer cost.</p>
+  <p>Dial prompt length L and interconnect wire speed B. Watch colocated P99 decode wait time stall under long prompts while disaggregated pools (DistServe/Mooncake) stay smooth once B clears KV-transfer cost.</p>
   <div class="lab-controls"></div>
   <div class="lab-stage"></div>
   <p class="lab-readout"></p>
 </section>
 
 <section class="panel">
-  <p class="eyebrow">5-Rung Why-Ladder</p>
-  <h2>Down to the Fundamental Limit (Feedback / Delay)</h2>
+  <p class="eyebrow">Root-Cause Analysis</p>
+  <h2>Five Steps Down to the Root Limit (Feedback / Delay)</h2>
   <ol>
     <li><strong>What changed:</strong> Whole-graph compilation (`jax.jit`), asynchronous host-device dispatch, operator fusion, and explicit `shard_map` collective placement replace eager un-fused ops and per-step host sync.</li>
     <li><strong>Why it helps:</strong> Enqueuing future compiled steps ahead of time keeps hardware streams full, while explicit `shard_map` collectives overlap network transfers with math instead of triggering silent resharding stalls.</li>
-    <li><strong>Why that matters (feedback_or_delay):</strong> Synchronous host feedback barriers and un-overlapped collectives drain the execution queue, wasting huge fractions of cluster throughput.</li>
+    <li><strong>Why that matters (feedback_or_delay):</strong> Synchronous host feedback barriers and un-overlapped collectives drain the execution queue, wasting huge fractions of cluster output speed.</li>
     <li><strong>Simple picture:</strong> A shop dispatcher who hands the machine floor ten work tickets in advance so the cutters never stop running, versus a dispatcher who waits for a signed completion slip from each part before issuing the next ticket.</li>
     <li><strong>Disproof / plateau test:</strong> Simulate a 100-step loop comparing eager un-fused ops plus per-step host sync against JIT-fused async dispatch (logging every 50 steps) with 80% collective overlap; if stall time does not drop sharply, the dispatch-delay explanation is falsified.</li>
   </ol>
 </section>
 
 <section class="panel">
-  <p class="eyebrow">MML 3-Layer Plain-Language Brief</p>
-  <h2>Layer 1 — Everyday Words First</h2>
+  <p class="eyebrow">Plain-Language Explanation</p>
+  <h2>The Core Answer in Everyday Words</h2>
   <div class="chips"><span class="chip">ticket</span><span class="chip">workshop</span><span class="chip">receipt</span><span class="chip">bundle</span><span class="chip">wait</span></div>
   <p><strong>Plain answer:</strong> Fast frameworks drop work tickets ahead of time so the chip workshop never runs dry, while compiling bundles small steps into one pass. Printing a loss number forces the host to stop and wait for a receipt before sending the next ticket. Moving logging out of the loop keeps queues full.</p>
   <p><strong>What flips the answer:</strong> If each compiled step already takes many seconds of heavy math, a one-millisecond wait per step barely matters.</p>
-  <h3>Layer 2 — Familiar Analogy &amp; Transfer</h3>
+  <h3>Where This Applies — and Where It Stops</h3>
   <p><strong>Familiar situation:</strong> A factory supervisor who pauses an automated assembly line after every single car to read a clipboard total instead of reading the counter once per hour while the line keeps moving.</p>
-  <p><strong>What the analogy does not preserve:</strong> A physical assembly line has fixed stations, whereas XLA also rewrites the stations themselves—fusing consecutive memory-bound layers into one on-chip register pass.</p>
+  <p><strong>What the comparison does not preserve:</strong> A physical assembly line has fixed stations, whereas XLA also rewrites the stations themselves—fusing consecutive memory-bound layers into one on-chip register pass.</p>
   <p><strong>Transfer puzzle:</strong> A cloud video-rendering farm finishes each frame in 15 ms, but the orchestrator waits for a 10 ms HTTP confirmation webhook after every frame before dispatching the next. How much utilization is lost, and what fixes it?</p>
   <ul>
     <li><strong>Strong:</strong> Calculates 40% idle loss (10 / 25 ms) from synchronous host-barrier feedback and prescribes asynchronous pipelined dispatch with batched status reporting every N frames.</li>
-    <li><strong>Partial:</strong> Spots that the webhook slows throughput without quantifying the queue-drain mechanism or proposing async pipelining.</li>
+    <li><strong>Partial:</strong> Spots that the webhook slows output speed without quantifying the queue-drain mechanism or proposing async pipelining.</li>
     <li><strong>Misconception:</strong> Claims faster GPU rendering cores will eliminate the 10 ms webhook wait.</li>
   </ul>
-  <h3>Layer 3 — Precise Terms, Course Anchors &amp; Scope Limits</h3>
+  <h3>Technical Terms, Course Foundations &amp; Scope Limits</h3>
   <div class="table-wrap"><table><thead><tr><th>Term</th><th>Plain Anchor</th><th>Technical Role</th></tr></thead><tbody><tr><td><code>Asynchronous Host-Device Dispatch</code></td><td>dropping future step tickets into the accelerator queue without waiting for receipts</td><td>Eliminates Python host-barrier stalls across multi-chip pods.</td></tr><tr><td><code>GSPMD vs. Explicit `shard_map`</code></td><td>automatic compiler sharding propagation versus explicit per-chip collective control</td><td>Prevents unintended resharding copies and enables overlapped collectives.</td></tr></tbody></table></div>
-  <h4>Course-Repo Anchors</h4>
+  <h4>Course Foundations</h4>
   <ul><li><a href="https://github.com/mehtama1234/jax-ml-scaling-book-concepts-research/blob/HEAD/mml/jax-sharding-jit-and-compiler-overlap.json" target="_blank" rel="noopener"><code>jax-ml-scaling-book-concepts-research/mml/jax-sharding-jit-and-compiler-overlap.json</code></a> — Pins JAX Scaling Book async dispatch, XLA fusion, shard_map, and CuTe-DSL analysis.</li></ul>
-  <p><strong>Scope limits:</strong> Grounded in jax-ml-scaling-book-concepts-research (complete_source_read); async dispatch removes host-sync and fusion waste, not fundamental memory-bandwidth or physical interconnect limits.</p>
+  <p><strong>Scope limits:</strong> Grounded in jax-ml-scaling-book-concepts-research (complete_source_read); async dispatch removes host-sync and fusion waste, not fundamental memory-wire speed or physical interconnect limits.</p>
 </section>
 
 <section class="panel">
   <p class="eyebrow">Signal Timeline</p>
   <h3>Pinned Evidence Signals</h3>
   <ul><li><code>2026-12-03</code> · <strong>baseline</strong> (course_anchor) — Baseline mechanism pinned from jax-ml-scaling-book-concepts-research (feedback_or_delay): jax.jit async host dispatch, XLA fusion, and explicit shard_map collective overlap.</li></ul>
-  <p><a href="../watchlist.html">Open full Watchlist &amp; Signal Ledger →</a></p>
+  <p><a href="../watchlist.html">Open full Watchlist &amp; Signal Signed record book →</a></p>
 </section></main>
   <footer>Frontier Signal Atlas · Research drafts awaiting human review.</footer>
   <script src="../labs.js"></script>

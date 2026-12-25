@@ -145,7 +145,7 @@ If scaling search from 4 to 64 tries against a learned preference judge kept rai
 
 **Why will domain-specific checkers and curated failure records gain value even as base chat models make cheap to copy?**
 
-As general text generation becomes cheap and interchangeable, the scarce bottleneck shifts to trustworthy, tamper-proof test suites that verify real-world work.
+As general text generation becomes cheap and interchangeable, the scarce slowest step shifts to trustworthy, tamper-proof test suites that verify real-world work.
 
 - **2027–2028:** Training shifts from copying public web text toward generating many practice attempts filtered by exact math, code, and simulation checkers.
 - **2028–2030:** Building trustworthy, tamper-proof test suites for messy real-world business tasks becomes the central hard problem.
@@ -162,8 +162,8 @@ As general text generation becomes cheap and interchangeable, the scarce bottlen
 
 Running the repeatable check and inspecting one pinned packet firsthand shows exactly how source fingerprints, tests that prove it wrong, and human sign-off work together.
 
-- Read the companion whitepaper on verifiable reasoning and data flywheels.
-- Inspect the 8 pinned trend packets and 6 pinned paper findings.
+- Read the companion whitepaper on verifiable reasoning and data self-feeding loops.
+- Inspect the tracked failure modes packets and primary papers findings.
 - Run the verifiable-reasoning laptop simulation on your own machine with no graphics card needed.
 - Complete human check in the checklist before publishing or citing any claim.
 

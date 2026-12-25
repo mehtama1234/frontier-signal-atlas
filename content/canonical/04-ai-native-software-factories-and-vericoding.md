@@ -26,7 +26,7 @@ Generating a neat code draft is cheap, while proving that the draft obeys every 
 <!-- section:diagnosis -->
 *Why clean-looking automated edits pass quick human glances while breaking hidden security or state rules.*
 
-- **Why It Is a Problem:** Coding programs generate thousands of lines in minutes, flooding reviewers with tidy edits that hide quiet bugs. Faster typing alone shifts the bottleneck into broken releases and exhausted reviewers.
+- **Why It Is a Problem:** Coding programs generate thousands of lines in minutes, flooding reviewers with tidy edits that hide quiet bugs. Faster typing alone shifts the slowest step into broken releases and exhausted reviewers.
 - **Why It Is Hard:** Human eyes miss quiet rule breaks across large code changes when tests only cover easy paths. Without machine-checked rules and tight permission limits, one bad edit can corrupt live data or running services.
 - **What Works Today:** Writing explicit checkable rules first, then running compilers, type checkers, broad property tests, and isolated test rooms on every edit catches breaks before a human opens the review. Strict permission limits cap what any automated tool can touch without human approval.
 

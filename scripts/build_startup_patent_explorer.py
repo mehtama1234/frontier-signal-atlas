@@ -246,7 +246,7 @@ def build_handout(docket: dict, labs_data: dict) -> str:
       <p class="kicker">Frontier Signal Atlas · Boardroom &amp; Investor 2-Page Handout (2026–2030)</p>
       <h1>Frontier Research to Startup Moats: SOTA, Patents &amp; White Space</h1>
     </div>
-    <div class="mono" style="text-align:right;">97 Pinned Trends · 20 Benchmarked Bets<br>30 Startups · 18 Verified Patent Clusters</div>
+    <div class="mono" style="text-align:right;">First-Principles Startup &amp; Patent Map<br>Open Whitespace · Patent Walls · Disproof Tests</div>
   </div>
 
   <div class="box">

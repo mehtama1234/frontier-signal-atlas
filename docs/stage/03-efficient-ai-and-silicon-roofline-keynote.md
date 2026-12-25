@@ -7,12 +7,12 @@ review_status: draft_awaiting_meaning_review
 ---
 
 # Fast AI Calculators Sit Idle Because Moving Stored Numbers Takes Longer Than Math
-## Concrete silicon arithmetic across six chips, five system fixes, and fail-closed hardware safety
+## Concrete silicon arithmetic across six chips, five system fixes, and stop-on-error hardware safety
 
 - Why fast calculators sit idle while wires haul billions of stored numbers.
 - Real hardware arithmetic across six chips and five silicon families.
 - Five engineering fixes for live serving, smaller numbers, edge chips, clusters, and video.
-- Fail-closed safety checks before any software changes live hardware settings.
+- Stop-on-error safety checks before any software changes live hardware settings.
 
 <!-- Speaker Notes: Welcome to the hardware systems track. Most people assume AI is slow because multiplying billions of numbers is hard. In reality, multiplying is the fast part. Today we trace what physically happens inside real silicon using basic arithmetic. -->
 
@@ -44,7 +44,7 @@ review_status: draft_awaiting_meaning_review
 - On `h100_sxm_80gb`, wires deliver `3.35` trillion bytes per second while math needs `295` operations per byte to stay full.
 - For 1 user, the calculator sits empty **99.66%** of the time; serving **64** users together reuses each wire trip `64x`.
 
-<!-- Speaker Notes: These are deterministic catalog calculations from RooflineOS, not fabricated benchmarks. On H100, single-word writing uses 0.34 percent of peak math speed. On tiny Cortex-M7, math is tiny and the 256 KB working memory cap is the real wall. -->
+<!-- Speaker Notes: These are exact, repeatable catalog calculations from RooflineOS, not fabricated benchmarks. On H100, single-word writing uses 0.34 percent of peak math speed. On tiny Cortex-M7, math is tiny and the 256 KB working memory cap is the real wall. -->
 
 ---
 
@@ -108,10 +108,10 @@ review_status: draft_awaiting_meaning_review
 
 ---
 
-# Seven Fail-Closed Preflight Gates and Automatic Canary Rollback Protect Live Hardware
+# Seven Stop-on-error Pre-launch Gates and Automatic Small-test undo Protect Live Hardware
 
-- **Fail-Closed Preflight:** Checks 7 governance gates before authorizing production execution; any missing gate returns `BLOCKED_FOR_PRODUCTION_ACCEPTANCE`.
-- **Governed Canary Rollout:** Snapshots live serving state, applies candidate thresholds, and probes real wait time.
+- **Stop-on-error Pre-launch:** Checks 7 safety oversight gates before authorizing production execution; any missing gate returns `BLOCKED_FOR_PRODUCTION_ACCEPTANCE`.
+- **Governed Small live tests:** Snapshots live serving state, applies candidate thresholds, and probes real wait time.
 - **Automatic Rollback:** If wait time breaches the cap, RooflineOS immediately restores the prior policy and logs a SHA-256 receipt.
 - **Cross-Plane Loop:** Atlas sends `?handoff_b64=` plans to RooflineOS; RooflineOS sends `?drift_b64=` breach proposals back to Atlas `/blind`.
 
@@ -133,10 +133,10 @@ review_status: draft_awaiting_meaning_review
 
 # Hardware Compilers That Cut Serving Fleets 3x Pay Back Software Fees in Weeks
 
-- **Who Pays:** Cloud serving fleets, private enterprise clusters, consumer GPU developers, and battery-powered industrial sensor makers.
+- **Who Pays:** Cloud serving fleets, private company clusters, consumer GPU developers, and battery-powered industrial sensor makers.
 - **Plain Unit Economics:** Suppose a `100`-chip cluster rents at `$3` per chip-hour (`$300` per hour, or `$216,000` per month). Cutting wire data `4x` and separating prompt pools can serve `3x` more users per chip, saving `$144,000` monthly.
-- **Build vs. Buy:** Buying raw chips is table stakes; durable value sits in placement compilers, safe canary rollbacks, and outlier-protected 4-bit pipelines.
-- **Open vs. Proprietary Moats:** Open chip specs are public; proprietary moats hold in cross-chip telemetry, verified preflight gates, and automated rollback logs.
+- **Build vs. Buy:** Buying raw chips is table stakes; durable value sits in placement compilers, safe small live test rollbacks, and outlier-protected 4-bit pipelines.
+- **Open vs. Proprietary Moats:** Open chip specs are public; proprietary moats hold in cross-chip live readings, verified pre-launch gates, and automated rollback logs.
 - **Concrete Product Wedges:** Hardware-aware serving routers (`ElasticServe`), 4-bit conversion kits (`BitSmith`), `256 KB` edge compilers (`TinyForge`), and multi-server cluster planners (`ClusterCoPilot`).
 
 <!-- Speaker Notes: Hardware teams pay directly for measurable chip savings. Any tool that turns a 100-chip serving bill into a 35-chip serving bill with automated wait-time rollback pays for itself in weeks. -->
@@ -145,8 +145,8 @@ review_status: draft_awaiting_meaning_review
 
 # What This Hardware Track Does Not Prove Yet — And Which Live Gates Stay on Hold
 
-- **No Live GPU Cluster Acceptance Yet (`claims_allowed: false`):** All catalog math and canary rollouts are verified in local local laptop rehearsal; live NVIDIA hardware calibration remains on `HOLD`.
+- **No Live GPU Cluster Acceptance Yet (`claims_allowed: false`):** All catalog math and small live tests are verified in local local laptop rehearsal; live NVIDIA hardware accuracy check remains on `HOLD`.
 - **No Production OIDC Identity Provider Connected:** External operator/reviewer sign-in remains on `HOLD` (ready via `verify_oidc_readiness.py`).
 - **No Auto-Promoted Claims:** Only independent human review in `/blind` may flip `claims_allowed` to `true`.
 
-<!-- Speaker Notes: Everything in software—the physics models, SQLite WAL ledger, security headers, Prometheus metrics, and live Chromium E2E—is verified. Live external silicon, identity, and human sign-off stay honestly marked HOLD until attached. Thank you. -->
+<!-- Speaker Notes: Everything in software—the physics models, SQLite WAL signed record book, security headers, Prometheus metrics, and live Chromium E2E—is verified. Live external silicon, identity, and human sign-off stay honestly marked HOLD until attached. Thank you. -->

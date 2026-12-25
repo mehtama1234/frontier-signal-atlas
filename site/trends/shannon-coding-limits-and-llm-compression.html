@@ -20,7 +20,7 @@
 
 <section class="panel">
   <p class="eyebrow">Bespoke 2.5D Coffee &amp; Cream Architectural Plates</p>
-  <h2>System Architecture &amp; Binding Fundamental Limit</h2>
+  <h2>System System design &amp; Binding Fundamental Limit</h2>
   <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(310px,1fr));gap:1rem;">
     <div><svg viewBox="0 0 560 330" role="img" aria-label="Cause-and-Effect Filter -&gt; Clean Balance -&gt; Majority-Vote Ring" class="iso25d-svg" xmlns="http://www.w3.org/2000/svg" style="width:100%;height:auto;display:block;border-radius:10px;background:linear-gradient(155deg,#fffdf9 0%,#faf6f0 55%,#f2e8da 100%);border:1px solid #d5c7b4;">
   <defs>
@@ -106,9 +106,9 @@
   </defs>
   <rect x="0" y="0" width="560" height="330" fill="url(#isoGlow-53d0946d)" />
   <rect x="16" y="12" width="140" height="21" rx="10.5" fill="#efe7dc" stroke="#69574a" stroke-opacity="0.65" stroke-width="0.9" />
-  <text x="86.0" y="25.8" text-anchor="middle" font-size="8.8" font-weight="700" letter-spacing="0.05em" fill="#69574a" font-family="-apple-system,BlinkMacSystemFont,Segoe UI,sans-serif">FUNDAMENTAL LIMIT 1</text>
-  <text x="544" y="25.5" text-anchor="end" font-size="8.8" fill="#66584f" font-family="ui-monospace,SFMono-Regular,monospace">2.5D DIAGRAM</text>
-  <text x="18" y="51" font-size="13" font-weight="700" fill="#2c221e" font-family="Georgia,serif">Information Bottleneck — Signal Loss Across a Narrow Wire</text>
+  <text x="86.0" y="25.8" text-anchor="middle" font-size="8.8" font-weight="700" letter-spacing="0.05em" fill="#69574a" font-family="'Inter Tight',system-ui,sans-serif">FUNDAMENTAL LIMIT 1</text>
+  <text x="544" y="25.5" text-anchor="end" font-size="8.8" fill="#66584f" font-family="'JetBrains Mono',monospace">2.5D DIAGRAM</text>
+  <text x="18" y="51" font-size="13" font-weight="700" fill="#2c221e" font-family="'Fraunces',Georgia,serif">Information Slowest step — Signal Loss Across a Narrow Wire</text>
   <line x1="16" y1="60" x2="544" y2="60" stroke="#e4d8c8" stroke-width="0.8" />
   <polygon points="265.3,164.0 397.8,240.5 294.7,300.0 162.2,223.5" fill="#f3eadc" stroke="#cbbba6" stroke-width="1" />
   <line x1="280.0" y1="172.5" x2="176.9" y2="232.0" stroke="rgba(44,34,30,0.10)" stroke-width="0.75" />
@@ -162,7 +162,7 @@
   <div class="lens-grid">
     <div class="lens"><h3>Academia Signal</h3><p>David MacKay&#x27;s ITILA and Stanford CS336 (Spring 2026) prove that next-piece cross-entropy loss is literally average compressed message length: Shannon entropy sets the unbreakable floor and KL divergence measures exact extra bits wasted by model mismatch.</p></div>
     <div class="lens"><h3>Industrial Lab Signal</h3><p>Pretraining labs evaluate tokenizers by bytes-per-piece fertility and treat frontier language modeling as universal lossless compression across text, code, and multimodal streams.</p></div>
-    <div class="lens"><h3>Industry Deployment Signal</h3><p>Production LLM teams routinely overlook tokenizer mismatch on non-English languages, JSON, and domain logs—paying 2x–4x extra inference word pieces and latency purely from poor coding efficiency.</p></div>
+    <div class="lens"><h3>Industry Deployment Signal</h3><p>Production LLM teams routinely overlook tokenizer mismatch on non-English languages, JSON, and domain logs—paying 2x–4x extra live answering word pieces and wait time purely from poor coding efficiency.</p></div>
   </div>
   <p><strong>Gap diagnosis:</strong> Teams treat cross-entropy as an abstract ML score and tokenization as a minor preprocessing detail, whereas MacKay&#x27;s coding theorem proves every extra bit of mismatch translates directly into sequence length, memory, and dollar cost.</p>
 </section>
@@ -177,8 +177,8 @@
 </section>
 
 <section class="panel">
-  <p class="eyebrow">5-Rung Why-Ladder</p>
-  <h2>Down to the Fundamental Limit (Information)</h2>
+  <p class="eyebrow">Root-Cause Analysis</p>
+  <h2>Five Steps Down to the Root Limit (Information)</h2>
   <ol>
     <li><strong>What changed:</strong> Information-theoretic analysis unifies BPE tokenization and cross-entropy pretraining as optimal variable-length coding approaching the source entropy floor.</li>
     <li><strong>Why it helps:</strong> Matching symbol lengths and predicted probabilities to true stream frequencies minimizes both sequence length (quadratic attention cost) and wasted mismatch bits.</li>
@@ -189,22 +189,22 @@
 </section>
 
 <section class="panel">
-  <p class="eyebrow">MML 3-Layer Plain-Language Brief</p>
-  <h2>Layer 1 — Everyday Words First</h2>
+  <p class="eyebrow">Plain-Language Explanation</p>
+  <h2>The Core Answer in Everyday Words</h2>
   <div class="chips"><span class="chip">common</span><span class="chip">short</span><span class="chip">guess</span><span class="chip">extra</span><span class="chip">floor</span></div>
   <p><strong>Plain answer:</strong> Giving common patterns short labels and rare patterns longer labels packs messages down toward an unbreakable surprise floor. Whenever your model&#x27;s guess disagrees with true reality, you pay an exact extra bit tax on every symbol. Better prediction literally means shorter messages and lower compute bills.</p>
   <p><strong>What flips the answer:</strong> If a stream is pure uniform random noise with zero repeating structure, no code or model can shrink it below raw length.</p>
-  <h3>Layer 2 — Familiar Analogy &amp; Transfer</h3>
+  <h3>Where This Applies — and Where It Stops</h3>
   <p><strong>Familiar situation:</strong> Shorthand stenography giving common courtroom phrases a single stroke while spelling rare names letter by letter.</p>
   <p><strong>What the analogy does not preserve:</strong> Human shorthand is static across trials, whereas one-step-at-a-time neural compressors dynamically update symbol probabilities at every single word piece based on full context.</p>
-  <p><strong>Transfer puzzle:</strong> A Japanese fintech company switches from an English-heavy tokenizer to a domain-matched tokenizer and sees LLM API latency and bill drop 45% with identical model quality. Why?</p>
+  <p><strong>Transfer puzzle:</strong> A Japanese fintech company switches from an English-heavy tokenizer to a domain-matched tokenizer and sees LLM API wait time and bill drop 45% with identical model quality. Why?</p>
   <ul>
     <li><strong>Strong:</strong> Explains that the English-heavy codebook suffered high KL/coding mismatch on Japanese and financial JSON, inflating sequence length and quadratic attention cost.</li>
     <li><strong>Partial:</strong> Notes the old tokenizer split Japanese words into more pieces without linking to coding mismatch and attention cost.</li>
     <li><strong>Misconception:</strong> Thinks fewer word pieces means the model is throwing away information lossily.</li>
   </ul>
   <h3>Layer 3 — Precise Terms, Course Anchors &amp; Scope Limits</h3>
-  <div class="table-wrap"><table><thead><tr><th>Term</th><th>Plain Anchor</th><th>Technical Role</th></tr></thead><tbody><tr><td><code>Shannon entropy &amp; KL divergence</code></td><td>The unbreakable compression floor plus the exact extra bits paid when your guess misses truth</td><td>Equates cross-entropy pretraining loss directly to lossless coding efficiency.</td></tr><tr><td><code>BPE fertility</code></td><td>Average number of subword chunks needed per word or byte</td><td>Directly multiplies LLM inference latency and context-window consumption.</td></tr></tbody></table></div>
+  <div class="table-wrap"><table><thead><tr><th>Term</th><th>Plain Anchor</th><th>Technical Role</th></tr></thead><tbody><tr><td><code>Shannon entropy &amp; KL divergence</code></td><td>The unbreakable compression floor plus the exact extra bits paid when your guess misses truth</td><td>Equates cross-entropy pretraining loss directly to lossless coding efficiency.</td></tr><tr><td><code>BPE fertility</code></td><td>Average number of subword chunks needed per word or byte</td><td>Directly multiplies LLM live answering wait time and context-window consumption.</td></tr></tbody></table></div>
   <h4>Course-Repo Anchors</h4>
   <ul><li><a href="https://github.com/mehtama1234/david-mackay-information-theory-concepts-research/blob/HEAD/analysis/why-ladder/shannon-source-coding-limit.json" target="_blank" rel="noopener"><code>david-mackay-information-theory-concepts-research/analysis/why-ladder/shannon-source-coding-limit.json</code></a> — Pins Shannon floor vs Huffman vs mismatched-guess lab.</li><li><a href="https://github.com/mehtama1234/stanford-cs336-lm-from-scratch-concepts-research/blob/HEAD/analysis/why-ladder/bpe-subword-compression.json" target="_blank" rel="noopener"><code>stanford-cs336-lm-from-scratch-concepts-research/analysis/why-ladder/bpe-subword-compression.json</code></a> — Pins CS336 BPE merge compression lab.</li></ul>
   <p><strong>Scope limits:</strong> Grounded in MacKay Ch. 4 and CS336 Lecture 1; lossy semantic compression (rate-distortion) allows lower bitrates by accepting controlled distortion.</p>
@@ -214,7 +214,7 @@
   <p class="eyebrow">Signal Timeline</p>
   <h3>Pinned Evidence Signals</h3>
   <ul><li><code>2026-11-30</code> · <strong>strengthens</strong> (academia) — David MacKay&#x27;s ITILA and Stanford CS336 (Spring 2026) prove that next-token cross-entropy loss is literally average compressed message length: Shannon entropy sets the unbreakable floor and KL divergence measures exact extra bits wasted by model mismatch.</li></ul>
-  <p><a href="../watchlist.html">Open full Watchlist &amp; Signal Ledger →</a></p>
+  <p><a href="../watchlist.html">Open full Watchlist &amp; Signal Signed record book →</a></p>
 </section></main>
   <footer>Frontier Signal Atlas · Research drafts awaiting human review.</footer>
   <script src="../labs.js"></script>

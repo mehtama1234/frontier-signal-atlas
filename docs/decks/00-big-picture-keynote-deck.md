@@ -149,8 +149,8 @@ Every one of our **95** frontier subtopics separates three distinct viewpoints:
 
 # Five Governed Layers Connect Pinned Research Evidence to Fail-Closed Hardware Execution
 
-1. **Signal-Desk Studio:** Pins 582 course briefs and 95 frontier subtopics to exact SHA-256 hashes.
-2. **local laptop Labs (378 labs):** Fast CPU scripts test each arithmetic mechanism deterministically.
+1. **Evidence-Pinned Studio:** Anchors every course principle and frontier briefing to verified primary sources.
+2. **Reproducible Laptop Experiments:** Fast CPU scripts test each arithmetic and physical mechanism deterministically.
 3. **RooflineOS Hardware Plane:** Compiles plans against real chip limits (`?handoff_b64=`) with fail-closed preflight checks.
 4. **Canary Rollback:** Automatically restores the prior serving policy if live wait time breaches its cap.
 5. **Human Review Gate (`/blind`):** Runtime drift (`?drift_b64=`) routes back to an independent human reviewer.

@@ -23,7 +23,7 @@ Every AI system has to measure facts, haul numbers across wires, wait for feedba
 
 **Why does adding more computer chips or longer instructions often fail to fix a broken AI system?**
 
-Adding compute or instructions only helps if the system was actually short on math or wording; when the real bottleneck is memory traffic, delayed feedback, or a gameable score, extra compute hits the exact same wall.
+Adding compute or instructions only helps if the system was actually short on math or wording; when the real slowest step is memory traffic, delayed feedback, or a gameable score, extra compute hits the exact same wall.
 
 - A fluent answer can hide a small logic error that compounds across every later step in a multi-step task.
 - Fast chips sit idle much of the time waiting for stored numbers to arrive from memory outside the chip.
@@ -36,7 +36,7 @@ Adding compute or instructions only helps if the system was actually short on ma
 ## 3. All Tracked Frontier Trends Map Onto Six Hard Limits
 *Distribution Across the Field*
 
-**Why can no single engineering fix solve every bottleneck across modern AI?**
+**Why can no single engineering fix solve every slowest step across modern AI?**
 
 Because tracked frontier trends spread evenly across all six limits, solving one limit only exposes whichever of the other five limits binds next.
 
@@ -171,7 +171,7 @@ Each group measures a different slice of reality: universities prove mathematica
 ## 12. Eight Laptop Simulations and Twenty Stress Tests Verify the Mechanisms
 *Reproducible Checks*
 
-**Why can core AI bottlenecks be tested cleanly on an ordinary laptop without a graphics cluster?**
+**Why can core AI choke points be tested cleanly on an ordinary laptop without a graphics cluster?**
 
 Causal scaling laws—memory wire speed ratios, noisy-grader selection bias, and bug-escape rates—depend on mathematical structure that runs deterministically in Python in seconds.
 
@@ -203,7 +203,7 @@ Writing down limits only helps when software enforces them—by pinning evidence
 
 **Why does identifying the binding limit replace guesswork with predictable engineering?**
 
-When engineers name the exact bottleneck first, they stop buying larger models for memory or permission problems and instead apply the specific check, format, or boundary that relieves it.
+When engineers name the exact slowest step first, they stop buying larger models for memory or permission problems and instead apply the specific check, format, or boundary that relieves it.
 
 - Before: guess that a larger model will help, trust loose scores, and discover failures in live production.
 - After: name the binding limit, add an exact checker, shrink bytes moved, or lock permissions, and run the test that proves it wrong.
@@ -235,8 +235,8 @@ Small-scale simulations verify causal mechanisms, not full data-center speed ben
 
 Picking the wrong fix wastes budget and time; asking which of the six limits actually binds points directly to the right engineering mechanism.
 
-- Name the real bottleneck: missing facts, memory speed, feedback delay, sample gaps, hard safety rules, or loose graders.
-- Match the fix directly to that bottleneck instead of defaulting to a larger base model.
+- Name the real slowest step: missing facts, memory speed, feedback delay, sample gaps, hard safety rules, or loose graders.
+- Match the fix directly to that slowest step instead of defaulting to a larger base model.
 - Require an exact pass-or-fail test and a hard tool permission boundary before touching live systems.
 - Log every failed run so real-world mistakes strengthen the next version.
 

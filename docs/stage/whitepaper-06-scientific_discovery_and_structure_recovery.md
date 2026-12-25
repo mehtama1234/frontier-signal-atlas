@@ -85,6 +85,6 @@ Every method in this topic replaces blind curve fitting with explicit arithmetic
 
 ## 5. Scope Boundary: Draft Rules Need Clean Menus and Prove Defects Exist Without Coordinates
 
-1. **No Human-Approved Claims Yet (`claims_allowed: false`):** All 3 subtopics remain in `draft_awaiting_meaning_review` status until an independent human reviewer completes review.
+1. **No Human-Approved Claims Yet (`claims_allowed: false`):** Tracked areas remain in `draft_awaiting_meaning_review` status until an independent human reviewer completes review.
 2. **No Universal Discovery Guarantee:** Sparse term selection cannot invent terms outside its menu, and global counts prove defects exist without giving their exact coordinates.
 3. **Pinned Course Anchors:** Every subtopic above is anchored to `eigensteve-concepts-research`, `gravity-light-course-concepts-research`, and `topology-geometry-course-concepts-research`.

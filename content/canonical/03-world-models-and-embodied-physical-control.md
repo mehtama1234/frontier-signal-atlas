@@ -61,7 +61,7 @@ A rigid robot arm turns a one-millimeter position mismatch into a sudden force s
 *Short-horizon controllers paired with hard force ceilings replace brittle fixed-path automation.*
 
 - **What Changes First (2027–2028):** Factory arms and driving simulators adopt fast 4-step action generators paired with soft spring contact laws and live 3D camera trackers so tiny bumps stop causing jams.
-- **Next Bottleneck (2028–2030):** Collecting rare physical contact cases—oily parts, tangled cables, and sudden human crossings—replaces video generation speed as the main hurdle.
+- **Next Slowest step (2028–2030):** Collecting rare physical contact cases—oily parts, tangled cables, and sudden human crossings—replaces video generation speed as the main hurdle.
 - **What Stays Hard Through 2031:** Long unchecked forecasts still drift whenever real friction, weight, or position shifts by one millimeter, keeping fast local sensor loops mandatory.
 - **Everyday 2031 Picture:** Warehouse and factory robots run fast, camera-checked control loops inside hard force ceilings while physics simulators test thousands of rare failure scenes before live rollout.
 
