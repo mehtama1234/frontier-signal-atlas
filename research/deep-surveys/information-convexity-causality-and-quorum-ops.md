@@ -39,7 +39,7 @@
 - **Academia:** Statistical Rethinking (2026 Edition) demonstrates that throwing all available covariates into a model invents fake associations whenever a shared effect (collider) is conditioned on, and that hierarchical partial pooling cuts small-group squared prediction error dramatically.
 - **Industrial Lab:** Experimentation, evaluation, and clinical-AI labs adopt explicit causal graphs before model fitting and multilevel shrinkage for multi-site and multi-benchmark evaluation slices.
 - **Industry:** Data-science and product-analytics teams repeatedly ship broken rankings and flawed A/B post-mortems by filtering on post-treatment outcomes (colliders) and overreacting to small-sample extreme stores or user cohorts.
-- **Gap Diagnosis:** Standard ML pipelines treat feature selection purely as "add every column that boosts correlation," directly violating causal graph rules and causing severe bias on interventional decisions.
+- **Gap Diagnosis:** Standard ML workflows treat feature selection purely as "add every column that boosts correlation," directly violating causal graph rules and causing severe bias on interventional decisions.
 - **Disproof Test:** Randomizing treatment breaks observational confounding, and giving every group thousands of samples makes raw averages converge to partial pooling.
 
 #### Marginal-Evidence Occam's Razor & Sensor Attenuation Correction (`analysis/trends/bayesian-occams-razor-and-measurement-error.json`)
@@ -73,14 +73,14 @@
 - **Maturity:** `inflecting` | **Limit:** `information` | **Pinned Source:** `mit-65840-distributed-systems-concepts-research/analysis/why-ladder/raft-majority-quorum-split-brain.json` (`sha256:311e8eda33b8`)
 - **Academia:** MIT 6.5840 (6.824) proves that unreliable networks make dropped requests indistinguishable from dropped replies—requiring majority quorums for split-brain safety, safe-retry keys for exact-once retries, and two-phase commit / Raft for atomic multi-shard commits.
 - **Industrial Lab:** Agent-runtime teams (durable execution engines, MCP tool gateways) adopt safe-retry tool-call keys and replicated state logs so long-running multi-step agents survive crashes without double-charging or corrupting state.
-- **Industry:** Production AI agents retrying timed-out billing, email, or ticket APIs without safe-retry keys routinely execute duplicate side effects—repeating classic 1990s distributed-systems failures inside modern language-model loops.
+- **Industry:** Production AI agents retrying timed-out billing, email, or ticket software connections without safe-retry keys routinely execute duplicate side effects—repeating classic 1990s distributed-systems failures inside modern language-model loops.
 - **Gap Diagnosis:** Agent frameworks treat tool calls as reliable local Python functions and add naive retry loops, violating MIT 6.5840 at-most-once semantics and triggering duplicate external actions under network timeouts.
 - **Disproof Test:** If a server wipes its deduplication table after a crash before clients finish retrying, duplicate charges execute a second time.
 
 #### Production AI Assurance: Feature Parity, Sliced Evals & Exploration Loops (`analysis/trends/production-ai-assurance-skew-and-closed-loops.json`)
 - **Maturity:** `deploying` | **Limit:** `feedback_or_delay` | **Pinned Source:** `cmu-mlip-ai-engineering-concepts-research/analysis/why-ladder/training-serving-skew.json` (`sha256:a5030de55604`)
 - **Academia:** CMU MLiP (Spring 2026) demonstrates that silent training-serving skew, majority-masked subgroup failures, and closed feedback loops break deployed models with zero software crashes—requiring system-level deterministic guardrails and bounded exploration.
-- **Industrial Lab:** AI-engineering and eval-ops teams pair unified feature pipelines with sliced canary gates, shadow replay parity checks, and cascaded model routing (fast cheap model + heavy fallback).
+- **Industrial Lab:** AI-engineering and eval-ops teams pair unified feature workflows with sliced canary gates, shadow replay parity checks, and cascaded model routing (fast cheap model + heavy fallback).
 - **Industry:** Organizations launching ML and language-model features still over-invest in offline leaderboard tuning while under-investing in logged-feature parity, p99 latency budgets, and post-launch drift telemetry.
 - **Gap Diagnosis:** Offline test sets are frozen snapshots with zero software-pipeline skew and zero closed-loop censoring; production systems fail silently whenever feature code diverges or the model stops exploring rejected options.
 - **Disproof Test:** Replaying live logged inputs through the offline training pipeline immediately catches feature skew if any transformed column disagrees.

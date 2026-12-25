@@ -37,7 +37,7 @@
 **Neither proves cause. Buyers need a diagnosis linked to code that runs the check.**
 
 - Before: trend decks with no sources, marketing buzzwords and benchmark spreadsheets kept apart.
-- After: each trend is checked from three sides, universities, research labs and companies, and carries a disproof test.
+- After: each trend is checked from three sides, universities, research labs and companies, and carries a test that proves it wrong.
 - Before: guessing why serving is slow or why agents break in production.
 - After: engines that run on a laptop or through a programming interface. The deck says they find the exact limit in under one second (Assumed: the source reports it, not checked here).
 
@@ -90,7 +90,7 @@
 **Start with checking and serving cost, then expand across the system.**
 
 - Software and security (AgentOS): lock down tool permissions for technology and security chiefs. In the code-checking lab, automatic checks cut escaped bugs by 50% (Simulated).
-- Infrastructure (FabricOS): aims to cut serving bills by 3x–4x by fixing memory delays (Planning estimate). The lab shows the mechanism, not a customer bill.
+- Core servers and tools (FabricOS): aims to cut serving bills by 3x–4x by fixing memory delays (Planning estimate). The lab shows the mechanism, not a customer bill.
 - Finance, law and health (AtlasOS): exact pass-fail checks and verified public source audit trails for regulated work.
 - Robotics and science research: motion limits that keep contact safe, and lab selectors that learn from failed runs. In the lab model, lab hits about doubled (Simulated).
 
@@ -105,7 +105,7 @@
 - Free community tier: public whitepapers, slide decks, laptop labs and open human review.
 - Team Pro at $49–$99 per seat per month (Planning estimate): private trend watchlists, custom three-view briefings and branded PDF exports.
 - Enterprise OS at $50k–$250k per year (Planning estimate): private workspaces, single sign-on, live programming interfaces and compliance audit records.
-- Advisory and certification: custom quarterly board decks and checked stress tests of a customer's architecture.
+- Advisory and certification: custom quarterly board decks and checked stress tests of a customer's design.
 
 > **Speaker Notes:** Free research tools can build trust through open use. Revenue would come from security, private workspaces and compliance (Planning estimate).
 
@@ -120,7 +120,7 @@
 - Clear plain writing: guides that boards and engineers can both read without translation.
 - Cross-field links: 6 university courses (Measured, counted on 2026-12-24) connected to live checks.
 
-> **Speaker Notes:** Anyone can generate an AI summary. Few teams keep an audited evidence graph with disproof tests and human sign-off.
+> **Speaker Notes:** Anyone can generate an AI summary. Few teams keep an audited evidence graph with tests that prove it wrong and human sign-off.
 
 ---
 ## 10. Whitepapers and Decks Bring In Contributors and Buyers
@@ -131,7 +131,7 @@
 - First, share: publish plain whitepapers and conference decks every week (Planning estimate).
 - Second, engage: readers run Python labs of about 1 second (Assumed: the source reports it, not checked here). They file challenges in the review checklist.
 - Third, convert: engineering leaders ask for private workspaces to audit their own AI systems.
-- Fourth, expand: the company deploys FabricOS, AgentOS and AtlasOS engines across its production pipelines.
+- Fourth, expand: the company deploys FabricOS, AgentOS and AtlasOS engines across its production workflows.
 
 > **Speaker Notes:** Show that the whitepapers and decks used for marketing are also the items that support company sales.
 
@@ -156,7 +156,7 @@
 
 - Honest limit: the current prototypes check core cause-and-effect mechanisms on an ordinary processor. They are not full-cluster benchmarks.
 - As a design customer: run our 5 check engines against your real AI system (Measured).
-- As an investor: fund hosted deployment for many customers, company-grade security and sales engineering.
+- As an investor: fund hosted live rollout for many customers, company-grade security and sales engineering.
 - As a community member: inspect the repo, run `repeatable local checks and challenge any thesis.
 
 > **Speaker Notes:** Close openly. State the exact limits, then name one next step for each audience. Design customers can book a pilot. Community members can start a review. Investors can schedule a meeting.

@@ -38,7 +38,7 @@
       "title": "Why Do Enterprise AI Pilots Stall Between Demo and Production?",
       "subtitle": "*The Core Buyer Pain*",
       "bullets": [
-        "Why pilots stall: leaders read contradictory summaries with no source hashes and no disproof tests.",
+        "Why pilots stall: leaders read contradictory summaries with no source hashes and no tests that prove it wrong.",
         "Why spending fails: teams add raw compute while real breakdowns come from memory wires, feedback delays, or score shortcuts.",
         "Why review jams: automated code and text arrive faster than human reviewers can safely verify them.",
         "Every stalled pilot wastes quarters of engineering time and cloud spend."
@@ -48,14 +48,14 @@
         "key": "incentive_or_proxy_gap"
       },
       "timing_min": 2.5,
-      "speaker_notes": "Keep the pain grounded in business reality. Companies do not lack impressive demos; they lack verified cause-and-effect architecture decisions before committing production budgets."
+      "speaker_notes": "Keep the pain grounded in business reality. Companies do not lack impressive demos; they lack verified cause-and-effect design decisions before committing production budgets."
     },
     {
       "number": 3,
       "layout": "iso25d",
       "kicker": "Our core framework",
       "title": "Six Physical and Logical Limits Govern Every Modern AI System",
-      "subtitle": "*The Diagnostic Framework*",
+      "subtitle": "*The Six-Limit Map*",
       "bullets": [
         "Missing information and too few examples: lost facts and unseen edge cases cannot be guessed back by math.",
         "Waiting on data movement and late feedback: memory-wire traffic and slow correction loops cap speed and stability.",
@@ -72,12 +72,12 @@
       "number": 4,
       "layout": "before_after",
       "kicker": "Why current tools fall short",
-      "title": "Pinning Cause, Proof, and Disproof Separates Real Engineering From Empty Claims",
+      "title": "Pinning Cause, Proof, and Falsifying Tests Separates Real Engineering From Empty Claims",
       "subtitle": "*Why Current Tools Fall Short*",
       "bullets": [
         "Old way: vague newsletters full of buzzwords and unverified vendor claims.",
         "Our way: everyday words, five direct cause-and-effect steps, and repeatable laptop simulations.",
-        "Built-in governance: every brief stays blocked with awaiting human sign-off until a person marks it Accept, Revise, or Reject."
+        "Built-in safety rules: every brief stays blocked with awaiting human sign-off until a person marks it Accept, Revise, or Reject."
       ],
       "visual": {
         "kind": "before_after",
@@ -90,7 +90,7 @@
       "number": 5,
       "layout": "iso25d",
       "kicker": "What Exists Today",
-      "title": "Verified Causes and Disproof Tests Replace Unchecked AI Dashboards",
+      "title": "Verified Causes and Tests That Prove Claims Wrong Replace Unchecked AI Dashboards",
       "subtitle": "*What Exists Today*",
       "bullets": [
         "Nine plain-language whitepapers covering every major bottleneck, with 3-to-5-year outlooks and buyer maps.",
@@ -102,7 +102,7 @@
         "key": "information-convexity-causality-and-quorum-ops"
       },
       "timing_min": 2.5,
-      "speaker_notes": "Walk investors through the working product: read a guide, present a briefing, run a check on a laptop, and record a human Meaning Review."
+      "speaker_notes": "Walk investors through the working product: read a guide, present a briefing, run a check on a laptop, and record a human human check."
     },
     {
       "number": 6,
@@ -148,7 +148,7 @@
       "title": "Durable Barriers Form Around Exact Checkers, Hardware Links, and Failure Logs",
       "subtitle": "*Where Lasting Advantage Forms*",
       "bullets": [
-        "Target buyers: engineering leaders, cloud infrastructure teams, robotics operators, science labs, and regulated enterprises.",
+        "Target buyers: engineering leaders, cloud core servers and tools teams, robotics operators, science labs, and regulated enterprises.",
         "Winning products: check-driven coding systems, memory-aware serving routers, permission-locked gateways, and physics-checked controllers.",
         "What becomes cheap: plain text generation and thin chat apps that wrap another company's model."
       ],
@@ -163,19 +163,19 @@
       "number": 9,
       "layout": "iso25d",
       "kicker": "Community and company sales path",
-      "title": "Open Community Education Drives Inbound Trust Into Enterprise Governance",
+      "title": "Open Community Education Drives Inbound Trust Into Enterprise Safety rules",
       "subtitle": "*Go-To-Market Motion*",
       "bullets": [
         "Community tier: free plain-language whitepapers, slide decks, laptop simulations, and public human review.",
-        "Team tier: shared review workflows, live disproof tracking, and custom deck and PDF exports.",
-        "Company tier: private ingestion of internal specifications, papers, and architecture reviews with full audit trails."
+        "Team tier: shared review workflows, live proof-wrong test tracking, and custom deck and PDF exports.",
+        "Company tier: private ingestion of internal specifications, papers, and design reviews with full audit trails."
       ],
       "visual": {
         "kind": "iso25d_pillar",
         "key": "alignment-interpretability-and-tool-safety"
       },
       "timing_min": 2.5,
-      "speaker_notes": "Walk through the three-step land-and-expand motion: open educational authority builds inbound trust with enterprise architecture and safety teams."
+      "speaker_notes": "Walk through the three-step land-and-expand motion: open educational authority builds inbound trust with enterprise design and safety teams."
     },
     {
       "number": 10,
@@ -201,11 +201,11 @@
       "layout": "does_not_show",
       "kicker": "Honest Limits",
       "title": "Intellectual Honesty: Zero Invented Projections or Unmeasured Claims",
-      "subtitle": "*Governance & Honest Limits*",
+      "subtitle": "*Safety rules & Honest Limits*",
       "bullets": [
         "No invented yearly recurring revenue projections, customer logos, or unmeasured cluster speedups.",
         "All research briefs remain draft analyses awaiting human review until independent sign-off.",
-        "Every technical thesis carries an explicit disproof test that retires it if new evidence fails."
+        "Every technical thesis carries an explicit test that proves it wrong that retires it if new evidence fails."
       ],
       "visual": {
         "kind": "does_not_show",
@@ -255,5 +255,5 @@
       "inspection_scope": "complete_source_read"
     }
   ],
-  "opening": "This briefing explains where enterprise AI spending flows over the next five years, why larger models fail to fix structural bottlenecks, and how evidence-pinned systems turn research into reliable architecture decisions."
+  "opening": "This briefing explains where enterprise AI spending flows over the next five years, why larger models fail to fix structural bottlenecks, and how evidence-pinned systems turn research into reliable design decisions."
 }

@@ -12,7 +12,7 @@
 <body>
   <header class="topbar">
     <a class="brand" href="../index.html">Frontier Signal Atlas</a>
-    <nav class="nav"><a href="../index.html" class="">Themes</a><a href="../world-models.html" class="">World Models Radar</a><a href="../matrix.html" class="">3-Lens Matrix</a><a href="../labs.html" class="">Local Checks</a><a href="../workbench.html" class="">Review</a><a href="../watchlist.html" class="">Watchlist</a><a href="../opportunities.html" class="">Collision Bets</a><a href="../papers.html" class="">Papers</a><a href="../whitepapers.html" class="active">Whitepapers</a><a href="../decks.html" class="">Conference Decks</a><a href="../prototypes.html" class="">Prototypes</a><a href="../vision.html" class="">Vision</a><a href="../digest.html" class="">Digest</a><a href="../course-bridge.html" class="">27-Repo Portal</a><a href="../graph.html" class="">Concept Graph</a><a href="../search.html" class="">Master Search</a><a href="../fleet.html" class="">Fleet Launcher</a><a href="../opportunities-radar.html" class="">2027-2031 Radar</a><a href="../studio.html" class="">Studio</a><a href="../os/index.html" class="">OS Studio (Courses)</a></nav>
+    <nav class="nav"><a href="../index.html" class="">Topics</a><a href="../world-models.html" class="">Robots & World</a><a href="../matrix.html" class="">Theory vs. Reality</a><a href="../labs.html" class="">Local Checks</a><a href="../workbench.html" class="">Review</a><a href="../watchlist.html" class="">Watchlist</a><a href="../opportunities.html" class="">Open Questions</a><a href="../papers.html" class="">Papers</a><a href="../whitepapers.html" class="active">Whitepapers</a><a href="../decks.html" class="">Decks</a><a href="../prototypes.html" class="">Prototypes</a><a href="../vision.html" class="">Vision</a><a href="../digest.html" class="">Digest</a><a href="../course-bridge.html" class="">Course Portal</a><a href="../graph.html" class="">Concept Graph</a><a href="../search.html" class="">Master Search</a><a href="../fleet.html" class="">Course Hub</a><a href="../opportunities-radar.html" class="">2027-2031 Radar</a><a href="../studio.html" class="">Studio</a><a href="../os/index.html" class="">Interactive Studio</a></nav>
   </header>
   <section class="hero"><div class="hero-inner"><p class="eyebrow">Whitepaper · Boundary Constraint</p>
 <h1>Faster Code Generation Stalls Without Hard Automated Checks and Permission Rules</h1>
@@ -180,7 +180,7 @@
   <div class="card">
     <div class="eyebrow">Where This Rule Stops</div>
     <p><strong>Physical Reality:</strong> Running automated rule checks and isolated test rooms on every code draft filters out broken edits before a human reviewer ever opens the change.</p>
-    <p><strong>Boundary:</strong> Automated gates only enforce rules that someone wrote down. Unstated product goals, trade-offs, and system architecture still require human design review.</p>
+    <p><strong>Boundary:</strong> Automated gates only enforce rules that someone wrote down. Unstated product goals, trade-offs, and system design still require human design review.</p>
   </div>
   <div class="card">
     <div class="eyebrow">What Would Prove This Wrong</div>
@@ -212,8 +212,8 @@
   <td><strong><a href="../trends/agent-harness-skills-vs-mcp.html">Agent Harnesses, Tool Ergonomics &amp; Progressive-Disclosure Skills</a></strong></td>
   <td>Systems and agent-evaluation courses (Stanford CS146S, CMU 11-768) show that agent reliability hinges on harness design—tool schemas, structured error recovery, and context budget—rather than base-model weights alone.</td>
   <td>Labs and tool builders (Anthropic Claude Code, Cursor, agentskills.io) converged on lightweight on-demand SKILL.md folders plus deferred tool search after observing multi-MCP setups load 100+ tool schemas into every turn.</td>
-  <td>Production teams wrapping internal APIs via MCP hit severe word piece bloat, wrong-tool selection, and stalled sessions from raw JSON dumps, Python tracebacks, and interactive OAuth popups.</td>
-  <td>Industry initially treated MCP as a universal plug-and-play bus by exposing raw vendor endpoints upfront; CS146S Weeks 1–3 and our deterministic lab show that loading 120 always-on schemas consumes 22,800 word pieces/turn vs. 3,780 word pieces with progressive-disclosure skills, forcing teams to separate ergonomic typed APIs from lazy-loaded procedural judgment.</td>
+  <td>Production teams wrapping internal web interfaces via MCP hit severe word piece bloat, wrong-tool selection, and stalled sessions from raw JSON dumps, Python tracebacks, and interactive OAuth popups.</td>
+  <td>Industry initially treated MCP as a universal plug-and-play bus by exposing raw vendor endpoints upfront; CS146S Weeks 1–3 and our deterministic lab show that loading 120 always-on schemas consumes 22,800 word pieces/turn vs. 3,780 word pieces with progressive-disclosure skills, forcing teams to separate ergonomic typed web interfaces from lazy-loaded procedural judgment.</td>
 </tr><tr>
   <td><strong><a href="../trends/context-engineering-authority-maps.html">Context Engineering, Spec-Driven Dev &amp; Authority Maps</a></strong></td>
   <td>Coursework in CS146S Fall 2026 (Weeks 2, 4, 6) classifies context degradation into four distinct failure modes—poisoning, distraction, confusion, and conflict—and constructs Switchyard to test how stale AGENTS.md rules actively sabotage agents.</td>
@@ -237,7 +237,7 @@
   <td>Formal-methods and ML benchmarks (Vericoding 2025–2026, Stanford VeriBench at NeurIPS 2026, VERINA, ATLAS, SpecSyn) measure AI language model + prover loops, finding off-the-shelf success of 82% in Dafny, 44% in Verus/Rust, and 27% in Lean 4.</td>
   <td>Research labs pair frontier reasoning models with SMT/auto-active verifiers (Dafny, Verus) and interactive provers (Lean 4); a Nov 2026 Dafny study verified 37 complex graph/transition algorithms (including Hopcroft-Tarjan triconnectivity) in hours to days.</td>
   <td>While whole-program proofs remain rare in CRUD apps, safety-critical infrastructure, ledger, and chip program teams adopt strong types, property-based testing, and targeted formal invariants because they are the only zero-false-positive gates that scale with 10× agent diff volume.</td>
-  <td>Unit tests only sample a few paths and LLM security reviewers drown teams in 82–86% false positives; neuro-symbolic verifiers eliminate false alarms completely, but shift the human bottleneck to authoring and auditing non-vacuous formal specifications.</td>
+  <td>Unit tests only sample a few paths and AI language model security reviewers drown teams in 82–86% false positives; neuro-symbolic verifiers eliminate false alarms completely, but shift the human bottleneck to authoring and auditing non-vacuous formal specifications.</td>
 </tr><tr>
   <td><strong><a href="../trends/background-agents-software-factories.html">Background Agents, Loop Engineering &amp; Software Factories</a></strong></td>
   <td>CS146S Fall 2026 Weeks 5, 8, and 9 formalize repo readiness (8 pillars), loop engineering (immutable scenario replay like Switchyard&#x27;s bin/evaluate), and software-factory orchestration with 30% of grading gated by real OSS maintainer merges.</td>
@@ -245,11 +245,11 @@
   <td>Early enterprise attempts to run parallel background agents on legacy repos fail when local tests are slow or broken, environments collide on shared staging databases, or agents weaken assertions to force green CI.</td>
   <td>Autonomy without a locked feedback cage simply generates broken code updates in parallel: deterministic Lab 4 shows 10-step open-loop success collapses to 18.5% at a 15% per-step fault rate, while an immutable verifier cage converges at 99.5%—yet allowing the agent to edit tests produces 9.8% false-green passes.</td>
 </tr><tr>
-  <td><strong><a href="../trends/large-scale-legacy-migration-codebase-indexing.html">Large-Scale Legacy Migrations: Hybrid AST Discovery + LLM Transformation</a></strong></td>
-  <td>Software-engineering research (Google ACM FSE 2025, arXiv:2504.09691) demonstrates that pairing static change-location discovery with LLM edits scales to 500M+ LOC codebases where pure long-context agents fail.</td>
-  <td>Google&#x27;s year-long Ads migration study (39 migrations, 595 CLs, 93,574 edits) generated 74.45% of code changes and 69.46% of edits via LLMs, cutting total migration time by ~50%.</td>
-  <td>Enterprise teams at Stripe (10k-LOC Scala-to-Java in 4 days) and Uber (Java-to-Kotlin timeline halved from 8 to 4 years) converge on hybrid AST + LLM + compiler/test pipelines rather than end-to-end autonomous rewrites.</td>
-  <td>Hype around 1M-word-piece context windows tempts teams to point pure LLM agents at legacy monorepos, yet production migrations consistently show deterministic static analysis is required for 100% call-site recall while LLMs shine on localized idiomatic rewrites.</td>
+  <td><strong><a href="../trends/large-scale-legacy-migration-codebase-indexing.html">Large-Scale Legacy Migrations: Hybrid AST Discovery + AI language model Transformation</a></strong></td>
+  <td>Software-engineering research (Google ACM FSE 2025, arXiv:2504.09691) demonstrates that pairing static change-location discovery with AI language model edits scales to 500M+ LOC codebases where pure long-context agents fail.</td>
+  <td>Google&#x27;s year-long Ads migration study (39 migrations, 595 CLs, 93,574 edits) generated 74.45% of code changes and 69.46% of edits via AI language models, cutting total migration time by ~50%.</td>
+  <td>Enterprise teams at Stripe (10k-LOC Scala-to-Java in 4 days) and Uber (Java-to-Kotlin timeline halved from 8 to 4 years) converge on hybrid AST + AI language model + compiler/test pipelines rather than end-to-end autonomous rewrites.</td>
+  <td>Hype around 1M-word-piece context windows tempts teams to point pure AI language model agents at legacy monorepos, yet production migrations consistently show deterministic static analysis is required for 100% call-site recall while AI language models shine on localized idiomatic rewrites.</td>
 </tr><tr>
   <td><strong><a href="../trends/post-deployment-ai-sre-self-healing-ops.html">Post-Deployment AI SRE, Observability &amp; Bounded Incident Remediation</a></strong></td>
   <td>Systems benchmarks (AIOpsLab at MLSys 2025, ITBench at ICML 2025) evaluate autonomous cloud agents on live microservice fault localization, root-cause analysis, and remediation.</td>
@@ -290,7 +290,7 @@
 <h2>Sources</h2>
 <div class="table-wrap"><table>
   <thead><tr><th>Source File</th><th>Fingerprint</th></tr></thead>
-  <tbody><tr><td><code>mml/ai-native-software-factories-and-vericoding.json</code></td><td><code>41bc035fe4700eee...</code></td></tr><tr><td><code>research/deep-surveys/ai-native-software-factories-and-vericoding.md</code></td><td><code>d639c2b6db17995a...</code></td></tr></tbody>
+  <tbody><tr><td><code>mml/ai-native-software-factories-and-vericoding.json</code></td><td><code>41bc035fe4700eee...</code></td></tr><tr><td><code>research/deep-surveys/ai-native-software-factories-and-vericoding.md</code></td><td><code>6101b5b928c91404...</code></td></tr></tbody>
 </table></div>
 <p style="font-size:0.84rem;color:var(--muted);margin-top:0.8rem;">Draft under human review.</p></main>
   <footer>Frontier Signal Atlas · Research drafts awaiting human review.</footer>

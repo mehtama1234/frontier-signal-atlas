@@ -63,17 +63,17 @@ def atlas_system_figure(n: int = 1) -> str:
     S.halo((13, 7, .5), 4.6, key=29)
     # the human Meaning Review gate: not run yet, drawn as a ghost
     S.ghost(19, 4, .5, 3.5, 6, 4, key=6)
-    S.callout((2, 1.75, 3.7), -30, -56, "A", "Academia", side="above")
-    S.callout((2, 6.75, 4.3), -96, -14, "B", "Industrial Labs", side="left")
-    S.callout((2, 11.75, 3.3), -40, 52, "C", "Industry", side="below")
-    S.callout((13, 7, 2.7), 96, -40, "1", "3-lens trend", state="focus", side="right")
-    S.callout((14.5, 14.5, 1.1), 30, 50, "D", "Fundamental limits", side="below")
-    S.callout((20.7, 7, 4.5), 20, -120, "E", "Meaning Review", "Not run", state="notrun", side="above")
+    S.callout((2, 1.75, 3.7), -30, -56, "A", "University proof", side="above")
+    S.callout((2, 6.75, 4.3), -96, -14, "B", "Research labs", side="left")
+    S.callout((2, 11.75, 3.3), -40, 52, "C", "Real companies", side="below")
+    S.callout((13, 7, 2.7), 96, -40, "1", "One real problem", state="focus", side="right")
+    S.callout((14.5, 14.5, 1.1), 30, 50, "D", "Six hard limits", side="below")
+    S.callout((20.7, 7, 4.5), 20, -120, "E", "Human check", "Pending", state="notrun", side="above")
     return S.figure(
-        "Three lenses feed one trend brief, which rests on the fundamental limits; the human review after it has not run",
+        "University proof, research labs, and real companies feed one clear brief anchored in six hard limits, followed by a human check",
         "Illustrative",
         n=n,
-        caption="How one trend is built: three lenses, one brief, the limits under it, then human review",
+        caption="How each insight is checked: university proof, lab build, real-world use, and the hard limit underneath",
         labels_ok=LABELS_OK,
     )
 

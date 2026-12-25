@@ -223,16 +223,16 @@ def esc(val: str) -> str:
 def shell(title: str, active: str, hero_html: str, main_html: str, depth: int = 0, extra_js: str = "", extra_head: str = "", open_html: str = "") -> str:
     prefix = "../" * depth
     nav_items = [
-        ("index", f"{prefix}index.html", "Themes"),
-        ("world_models", f"{prefix}world-models.html", "World Models Radar"),
-        ("matrix", f"{prefix}matrix.html", "3-Lens Matrix"),
+        ("index", f"{prefix}index.html", "Topics"),
+        ("world_models", f"{prefix}world-models.html", "Robots & World"),
+        ("matrix", f"{prefix}matrix.html", "Theory vs. Reality"),
         ("labs", f"{prefix}labs.html", "Local Checks"),
         ("workbench", f"{prefix}workbench.html", "Review"),
         ("watchlist", f"{prefix}watchlist.html", "Watchlist"),
-        ("opportunities", f"{prefix}opportunities.html", "Collision Bets"),
+        ("opportunities", f"{prefix}opportunities.html", "Open Questions"),
         ("papers", f"{prefix}papers.html", "Papers"),
         ("whitepapers", f"{prefix}whitepapers.html", "Whitepapers"),
-        ("decks", f"{prefix}decks.html", "Conference Decks"),
+        ("decks", f"{prefix}decks.html", "Decks"),
         ("prototypes", f"{prefix}prototypes.html", "Prototypes"),
         ("vision", f"{prefix}vision.html", "Vision"),
         ("digest", f"{prefix}digest.html", "Digest"),
@@ -279,7 +279,7 @@ def build_index(taxonomy: dict, trends: dict[str, dict], graph: dict, bets: list
     hero = ""
     opening = f"""{drawing_defs()}<section class="hs-open" aria-labelledby="atlas-h">
   <div class="hs-open__text">
-    <p class="hk-kicker"><span>Academia</span><span>Research Labs</span><span>Real-World Deployment</span></p>
+    <p class="hk-kicker"><span>Universities</span><span>Research Labs</span><span>Real-World Use</span></p>
     <h1 id="atlas-h">Where Modern Technology Works — and <em>Where It Breaks</em></h1>
     <p class="hs-lede">Plain-English research guides across AI, chips, robotics, energy, sensing, and science — comparing what university math proves, what labs build, and where real companies still hit hard physical and human limits.</p>
   </div>

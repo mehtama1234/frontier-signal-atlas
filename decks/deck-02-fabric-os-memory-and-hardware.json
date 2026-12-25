@@ -25,22 +25,22 @@
       "bullets": [
         "Binding limit: waiting for data to move across wires from memory to the math circuits.",
         "This synthesis covers 2 core topics, 16 evidence-pinned trends, and 6 pinned research papers.",
-        "A deterministic laptop simulation tests 16-bit versus 4-bit numbers and single-user versus 32-user serving.",
-        "Every claim stays at `review_status: draft_awaiting_meaning_review` and `claims_allowed: false` until a human completes Meaning Review."
+        "A repeatable laptop simulation tests 16-bit versus 4-bit numbers and single-user versus 32-user serving.",
+        "Every claim stays at `review_status: draft_awaiting_meaning_review` and `claims_allowed: false` until a human completes human check."
       ],
       "visual": {
         "kind": "iso25d_pillar",
         "key": "memory-bandwidth-serving-and-hardware-codesign"
       },
       "timing_min": 2.0,
-      "speaker_notes": "Introduce FabricOS to systems, hardware, and infrastructure teams. FabricOS is this project's platform plan for serving AI answers around memory limits. Pinned evidence means each claim names its source file and a SHA-256 fingerprint that changes if the file changes."
+      "speaker_notes": "Introduce FabricOS to systems, hardware, and core servers and tools teams. FabricOS is this project's platform plan for serving AI answers around memory limits. Pinned evidence means each claim names its source file and a SHA-256 fingerprint that changes if the file changes."
     },
     {
       "number": 2,
       "layout": "problem",
       "kicker": "Failure mode",
       "title": "Why Faster Math Circuits Sit Idle During Single-User Replies",
-      "subtitle": "*The Memory-Bandwidth Bottleneck*",
+      "subtitle": "*The Memory-Wire speed Bottleneck*",
       "bullets": [
         "Most of the chip's math circuits wait idle while numbers travel from main memory.",
         "Buying faster math circuits does not help a chip whose bottleneck sits on the memory wires.",
@@ -131,7 +131,7 @@
       "layout": "north_stars",
       "kicker": "Architecture",
       "title": "FabricOS Schedules Serving Around Memory Speed and Safe Logs",
-      "subtitle": "*Platform Architecture*",
+      "subtitle": "*Platform Design*",
       "bullets": [
         "Live workspace views cover the fabric planner, laptop labs, and production operations.",
         "This avoids buying faster math chips while single-user writing still stalls on memory wires.",
@@ -170,7 +170,7 @@
       "subtitle": "*Disproof Test and Stop Rules*",
       "bullets": [
         "Disproof test: double math speed while keeping memory speed fixed; if single-user time per word falls by nearly half, memory movement is not the bottleneck.",
-        "Operational stop rule: drop traffic-based switching if moving saved notes adds over 15 milliseconds, or fails to beat the best fixed setup by 20% within time targets.",
+        "Practical stop rule: drop traffic-based switching if moving saved notes adds over 15 milliseconds, or fails to beat the best fixed setup by 20% within time targets.",
         "All findings remain `review_status: draft_awaiting_meaning_review` with `claims_allowed: false` until human sign-off."
       ],
       "visual": {
@@ -178,13 +178,13 @@
         "key": "memory-bandwidth-serving-and-hardware-codesign"
       },
       "timing_min": 2.5,
-      "speaker_notes": "Explain that the disproof test isolates math speed alone. If time per word falls by half when only math speeds up, this talk's main claim is wrong. Also note that useful output counts only requests finishing within their latency targets."
+      "speaker_notes": "Explain that the test that proves it wrong isolates math speed alone. If time per word falls by half when only math speeds up, this talk's main claim is wrong. Also note that useful output counts only requests finishing within their wait time targets."
     },
     {
       "number": 10,
       "layout": "north_stars",
       "kicker": "2026–2031",
-      "title": "How AI Serving Infrastructure Evolves From 2026 to 2031",
+      "title": "How AI Serving Core servers and tools Evolves From 2026 to 2031",
       "subtitle": "*Five-Year Forecast*",
       "bullets": [
         "**2027–2028:** Splitting question reading from word writing, sharing saved prompt notes, and defaulting to compact 4-bit numbers become standard practice.",
@@ -206,17 +206,17 @@
       "title": "Reproducing the Memory Simulation and Checking Your Workload",
       "subtitle": "*Practical Next Steps*",
       "bullets": [
-        "Read the companion whitepaper on memory bandwidth, serving, and hardware co-design.",
+        "Read the companion whitepaper on memory wire speed, serving, and hardware co-design.",
         "Inspect the 16 pinned trend packets and 6 pinned paper findings.",
         "Run the memory-traffic laptop simulation on your own machine with no graphics card needed.",
-        "Complete Meaning Review in the checklist before publishing or citing any claim."
+        "Complete human check in the checklist before publishing or citing any claim."
       ],
       "visual": {
         "kind": "iso25d_limit",
         "key": "waiting_or_movement"
       },
       "timing_min": 2.0,
-      "speaker_notes": "Close with one concrete action: run `python3 labs/run_all_labs.py` to reproduce the exact simulation numbers, then complete Meaning Review on one trend packet in the Workbench."
+      "speaker_notes": "Close with one concrete action: run `python3 labs/run_all_labs.py` to reproduce the exact simulation numbers, then complete human check on one trend packet in the Workbench."
     }
   ],
   "sources": [
@@ -227,7 +227,7 @@
     },
     {
       "path": "research/deep-surveys/memory-bandwidth-serving-and-hardware-codesign.md",
-      "sha256": "9f4c931a0fab0557425c8805f0f8196a63a96f0a991cc1090c75c75ae5ae3dcb",
+      "sha256": "16a5920d72b7b3306c000876abf1eaf25366c85bde0d1d85d31c30f41a2a40c8",
       "inspection_scope": "complete_source_read"
     }
   ],

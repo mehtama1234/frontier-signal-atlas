@@ -32,7 +32,7 @@ Every breakdown in live AI hits one of six physical or logical limits. A program
 
 ## Every Demo-to-Production Failure Bottoms Out in Arithmetic and Physics
 <!-- section:whys -->
-*Five direct cause-and-effect steps from smooth prototype outputs to real-world operational stalls.*
+*Five direct cause-and-effect steps from smooth prototype outputs to real-world day-to-day stalls.*
 
 1. **Why do high-scoring test models still fail unexpectedly in live work?**
    Short tests check fixed snapshots. Live work runs into slow memory wires, rare unseen inputs, delayed feedback, and strict tool rules.
@@ -43,7 +43,7 @@ Every breakdown in live AI hits one of six physical or logical limits. A program
 4. **Why do six limits cover the entire field from chips to robots to software?**
    Every computing and physical system is bounded by recorded input facts, bytes moved over wires, feedback timing delay, seen examples, hard physical or permission boundaries, and how scores match the real goal. If only 3 of 8 checked runs pass a strict test (`3 / 8 = 0.375`), no soft wording score can turn the other 5 failures into working results.
 5. **What daily engineering habit turns these six limits into reliable systems?**
-   Pin every claim to an inspected source file, pair every explanation with a disproof test, and require human review before trusting any result.
+   Pin every claim to an inspected source file, pair every explanation with a test that proves it wrong, and require human review before trusting any result.
 
 ## Bigger Scale Still Helps Until One of the Six Hard Limits Takes Over
 <!-- section:boundary -->
@@ -54,7 +54,7 @@ Every breakdown in live AI hits one of six physical or logical limits. A program
 - **Why That Matters:** Teams stop wasting money on blind scaling and catch silent failures early by exposing the exact information, movement, delay, example, boundary, or scoring limit up front.
 - **Physical Reality:** Every live AI system obeys six measurable constraints: recorded input facts, wire transfer speed, feedback delay, and observed cases. Hard physical or rule ceilings and whether the score matches the real goal govern the rest.
 - **Where This Rule Stops:** When a task already has clean inputs, fast memory wires, and an exact pass-fail check, larger models still improve pattern recall across broad domains.
-- **What Would Prove This Wrong:** If making a model larger removes score gaming, memory-wire slowdowns, and delayed-control drift without pass-fail checks, smaller number formats, or hard safety limits, this six-limit framework is wrong.
+- **What Would Prove This Wrong:** If making a model larger removes score gaming, memory-wire slowdowns, and delayed-control drift without pass-fail checks, smaller number formats, or hard safety limits, this six-limit method is wrong.
 
 ## Enterprise Value Shifts From Raw Generation to Verified Execution Through 2031
 <!-- section:outlook -->
@@ -63,15 +63,15 @@ Every breakdown in live AI hits one of six physical or logical limits. A program
 - **What Changes First (2027–2028):** Teams stop competing on raw chat fluency alone and shift budgets toward automated pass-fail checkers, memory-saving serving systems, and isolated tool rooms.
 - **Next Bottleneck (2028–2030):** Once cheap models handle routine drafts, the binding ceiling moves to verifying multi-step work, electrical power at data centers, and safe physical contact.
 - **What Stays Hard Through 2031:** Missing facts cannot be guessed back, moving bytes over wires still costs time and energy, and loose scores will always be gamed under heavy search.
-- **Everyday 2031 Picture:** Production AI runs as a checked operating layer with hard permission locks, live disproof tests, and explicit human sign-off gates.
+- **Everyday 2031 Picture:** Production AI runs as a checked operating layer with hard permission locks, live tests that prove it wrong, and explicit human sign-off gates.
 
 ## Enterprise Buyers Pay to Stop Silent Errors and Shrink Live Serving Bills
 <!-- section:commercial -->
-*Production budgets move toward measurable reliability, lower cost per finished task, and strict operational safety.*
+*Production budgets move toward measurable reliability, lower cost per finished task, and strict day-to-day safety.*
 
-- **Who Buys:** Engineering leaders, cloud infrastructure teams, robotics and factory operators, scientific labs, and regulated enterprises that require predictable reliability.
-- **Winning Product Categories:** Verification-first coding pipelines, memory-aware serving routers, permission-locked tool gateways, physics-checked control stacks, and source-pinned research platforms.
-- **Lasting Advantage vs. Commodity:** Plain text generation and thin prompt wrappers quickly become cheap utilities. Lasting value stays with exact checkers, real failure logs, hardware-matched serving, and verified audit records.
+- **Who Buys:** Engineering leaders, cloud core servers and tools teams, robotics and factory operators, scientific labs, and regulated enterprises that require predictable reliability.
+- **Winning Product Categories:** Verification-first coding workflows, memory-aware serving routers, permission-locked tool gateways, physics-checked control stacks, and source-pinned research platforms.
+- **Lasting Advantage vs. Commodity:** Plain text generation and thin prompt thin outer layers quickly become cheap utilities. Lasting value stays with exact checkers, real failure logs, hardware-matched serving, and verified audit records.
 - **How Buyers Measure Value:** Buyers pay to cut human review hours, prevent silent production errors, and lower live serving cost per finished task rather than per word.
 
 *Draft under human review.*

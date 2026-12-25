@@ -82,11 +82,11 @@
 - Crashes with a long 25-step forecast: 106 out of 200 runs (Simulated).
 - Crashes with a short adaptive 6-step forecast: 0 out of 200 runs (Simulated).
 
-> **Speaker Notes:** Every number on this slide comes from a small deterministic Python simulation on a standard laptop, not a physical robot test. Anyone can rerun it with `python3 labs/run_all_labs.py` and get the exact same counts. It isolates two causes: stiff position control jams on millimetre errors, and long unchecked forecasts crash when model drift accumulates.
+> **Speaker Notes:** Every number on this slide comes from a small repeatable Python simulation on a standard laptop, not a physical robot test. Anyone can rerun it with `python3 labs/run_all_labs.py` and get the exact same counts. It isolates two causes: stiff position control jams on millimetre errors, and long unchecked forecasts crash when model drift accumulates.
 
 ---
 ## 7. World-Action OS Unites 4-Step Action Generators With Hard Force Limits
-*Platform Architecture Plan*
+*Platform Design Plan*
 
 **World-Action OS pairs 4-step straight-path action generators with soft contact control and steady 3D anchors (Planning estimate).**
 
@@ -111,7 +111,7 @@
 
 ---
 ## 9. Disproof Test: When Rigid 50-Step Control Would Prove This Thesis Wrong
-*Disproof Test & Stop Rules*
+*Test That Proves This Wrong & Stop Rules*
 
 **If rigid high-force control with a 25-step fixed lookahead matches soft 4-step adaptive control on jittery insertions, this limit does not bind (Planning estimate).**
 
@@ -132,7 +132,7 @@
 - Likely buyers: factory automation teams, warehouse operators, self-driving fleets, surgical robot builders, and simulation vendors.
 - What becomes cheap: realistic video demos that have no grounding in solid contact physics.
 
-> **Speaker Notes:** Be explicit that this slide is a 3-to-5-year planning estimate, not a measured result. As generating smooth pixels becomes cheap and common, lasting value moves to contact-safe controllers and simulators that test thousands of rare physical failure scenes before deployment.
+> **Speaker Notes:** Be explicit that this slide is a 3-to-5-year planning estimate, not a measured result. As generating smooth pixels becomes cheap and common, lasting value moves to contact-safe controllers and simulators that test thousands of rare physical failure scenes before live rollout.
 
 ---
 ## 11. Inspect the Full Guide and Run the Contact Simulation on Your Laptop
@@ -143,9 +143,9 @@
 - Read the companion guide on why soft grips and short lookahead beat rigid planning in the real world.
 - Inspect all 25 evidence-pinned trend records and 3 pinned research papers in the repository.
 - Run the compliant-control laptop simulation locally with `python3 labs/run_all_labs.py` (no graphics card required).
-- Complete human Meaning Review on any trend record before citing its claims externally.
+- Complete human human check on any trend record before citing its claims externally.
 
-> **Speaker Notes:** Close with concrete actions for the audience. First, run the laptop simulation locally to verify the numbers yourself. Second, inspect one trend record and complete its human Meaning Review. Open the floor for questions about real robot jams or simulator crashes caused by late feedback.
+> **Speaker Notes:** Close with concrete actions for the audience. First, run the laptop simulation locally to verify the numbers yourself. Second, inspect one trend record and complete its human human check. Open the floor for questions about real robot jams or simulator crashes caused by late feedback.
 
 ---
 

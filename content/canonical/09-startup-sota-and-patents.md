@@ -52,7 +52,7 @@ When a startup's main product is a thin interface over a rented public text mode
 <!-- section:boundary -->
 *Verified patent filings protect physical limits, chip layouts, and closed-loop verification — never generic chat prompts.*
 
-- **What Patents Actually Cover:** Across all six industries, granted patents protect hard electrical amp caps, change-only sensor circuits, compute-inside-memory layouts, failure-logged lab screening, force-yielding robot joints, shared memory trees, and isolated execution sandboxes.
+- **What Patents Actually Cover:** Across all six industries, granted patents protect hard electrical amp caps, change-only sensor circuits, compute-inside-memory layouts, failure-logged lab screening, force-yielding robot joints, shared memory trees, and isolated execution locked test rooms.
 - **Where This Rule Stops:** In pure consumer entertainment or quick one-off writing tools where brand, distribution, or habit drives retention more than technical reliability, thin interfaces can still earn strong revenue without deep hardware or verification barriers.
 - **What Would Prove This Wrong:** If simple rented-model chat apps with zero private failure data, zero hardware integration, and zero verification gates maintained high gross margins and low churn across enterprise buyers for three straight years, this barrier diagnosis would be proved wrong.
 

@@ -128,14 +128,14 @@
         "key": "labs"
       },
       "timing_min": 2.5,
-      "speaker_notes": "Every number on this slide comes from a small deterministic Python simulation on a standard laptop, not a physical robot test. Anyone can rerun it with `python3 labs/run_all_labs.py` and get the exact same counts. It isolates two causes: stiff position control jams on millimetre errors, and long unchecked forecasts crash when model drift accumulates."
+      "speaker_notes": "Every number on this slide comes from a small repeatable Python simulation on a standard laptop, not a physical robot test. Anyone can rerun it with `python3 labs/run_all_labs.py` and get the exact same counts. It isolates two causes: stiff position control jams on millimetre errors, and long unchecked forecasts crash when model drift accumulates."
     },
     {
       "number": 7,
       "layout": "north_stars",
       "kicker": "Architecture",
       "title": "World-Action OS Unites 4-Step Action Generators With Hard Force Limits",
-      "subtitle": "*Platform Architecture Plan*",
+      "subtitle": "*Platform Design Plan*",
       "bullets": [
         "Live studio workspaces: `/labs` and `/atlas`.",
         "Failure avoided: running slow 50-step curved generators and rigid high-force stiffness in contact-heavy assembly tasks.",
@@ -172,7 +172,7 @@
       "layout": "does_not_show",
       "kicker": "Disproof test",
       "title": "Disproof Test: When Rigid 50-Step Control Would Prove This Thesis Wrong",
-      "subtitle": "*Disproof Test & Stop Rules*",
+      "subtitle": "*Test That Proves This Wrong & Stop Rules*",
       "bullets": [
         "Stop rule 1: drop the 3D anchor method if it cuts map mismatch at loop closure by less than 3x (Planning estimate).",
         "Stop rule 2: drop the simulator if rare failure scenes collapse to mere replays of recorded logs.",
@@ -202,7 +202,7 @@
         "key": "world-models-and-embodied-physical-control"
       },
       "timing_min": 2.5,
-      "speaker_notes": "Be explicit that this slide is a 3-to-5-year planning estimate, not a measured result. As generating smooth pixels becomes cheap and common, lasting value moves to contact-safe controllers and simulators that test thousands of rare physical failure scenes before deployment."
+      "speaker_notes": "Be explicit that this slide is a 3-to-5-year planning estimate, not a measured result. As generating smooth pixels becomes cheap and common, lasting value moves to contact-safe controllers and simulators that test thousands of rare physical failure scenes before live rollout."
     },
     {
       "number": 11,
@@ -214,14 +214,14 @@
         "Read the companion guide on why soft grips and short lookahead beat rigid planning in the real world.",
         "Inspect all 25 evidence-pinned trend records and 3 pinned research papers in the repository.",
         "Run the compliant-control laptop simulation locally with `python3 labs/run_all_labs.py` (no graphics card required).",
-        "Complete human Meaning Review on any trend record before citing its claims externally."
+        "Complete human human check on any trend record before citing its claims externally."
       ],
       "visual": {
         "kind": "iso25d_limit",
         "key": "feedback_or_delay"
       },
       "timing_min": 2.0,
-      "speaker_notes": "Close with concrete actions for the audience. First, run the laptop simulation locally to verify the numbers yourself. Second, inspect one trend record and complete its human Meaning Review. Open the floor for questions about real robot jams or simulator crashes caused by late feedback."
+      "speaker_notes": "Close with concrete actions for the audience. First, run the laptop simulation locally to verify the numbers yourself. Second, inspect one trend record and complete its human human check. Open the floor for questions about real robot jams or simulator crashes caused by late feedback."
     }
   ],
   "sources": [
@@ -232,7 +232,7 @@
     },
     {
       "path": "research/deep-surveys/world-models-and-embodied-physical-control.md",
-      "sha256": "27898e2897a1fb23de76d8523a54959620a4ca6462359a70184038e452e9b6b7",
+      "sha256": "e528b14c6a5ffa3209c847d859afcf964f2f4ec60a5a00fcc58dac1f6ab0e489",
       "inspection_scope": "complete_source_read"
     }
   ],

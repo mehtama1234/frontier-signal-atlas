@@ -1,11 +1,11 @@
 # Where Modern Technology Is Headed (2026–2031): Startups, Patents & Open Gaps
 
-> **Plain-English Visual Field Guide · Software, Chips, Robots, Energy, Sensing & Science**
+> **Plain-English Visual Plain Guide · Software, Chips, Robots, Energy, Sensing & Science**
 > **Audience:** Conferences, Investors, Founders, Patent Teams & Company Leaders · **Slides:** 18 · `review_status: draft_awaiting_meaning_review` · `claims_allowed: false`
 
 ---
 ## Where Modern Technology Is Headed: What Works, Who Is Building It, and What Is Still Unsolved
-*Field Guide · 2026–2031*
+*Plain Guide · 2026–2031*
 
 **Software, Chips, Robots, Energy Grids, Physical Sensing, Science Labs, and Weather Systems**
 
@@ -48,7 +48,7 @@
 
 **Base language programs face rapid price drops; durable profit builds up in checking, safety, power, and real-world sensor layers.**
 
-- Shrinking-margin layers: Thin chat wrappers, unchecked base programs, and plain chip rentals
+- Shrinking-margin layers: Thin chat thin outer layers, unchecked base programs, and plain chip rentals
 - Lasting layer: Exact pass-fail checks and tool permission locks that prevent costly errors
 - Lasting layer: Memory-first routing and 800-volt power control cutting bills 3x to 4x right away
 - Lasting layer: Physical robot safety shields, touch sensors, and automated lab data loops
@@ -75,7 +75,7 @@
 **Programs that try several answers and check each one with an exact pass-fail test now beat much larger programs on math and code.**
 
 - What still breaks: Work in law, medicine, and finance rarely has an automatic pass-fail test, so programs chase smooth wording instead of true facts.
-- Active companies: OpenAI / Anthropic / DeepMind, Scale AI / Surge / Mercor, Harmonic / Lean Ecosystem — e.g., OpenAI / Anthropic / DeepMind: Programs that think through extra steps and run built-in math and code checks.
+- Active companies: OpenAI / Anthropic / DeepMind, Scale AI / Surge / Mercor, Harmonic / Lean Community — e.g., OpenAI / Anthropic / DeepMind: Programs that think through extra steps and run built-in math and code checks.
 - Open patent room: Exact pass-fail audit logs for tax, legal, and medical rules that record every checked step.
 - Unsolved opportunity: Exact pass-fail checking tools for regulated industries where one hidden mistake costs real money.
 

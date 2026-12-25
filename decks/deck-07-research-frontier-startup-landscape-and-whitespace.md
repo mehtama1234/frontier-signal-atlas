@@ -73,7 +73,7 @@
 **Fast chips sit waiting on memory wires while data centers hit cooling and electricity limits.**
 
 - What customers pay for: splitting prompt reading from word writing, packing 4-bit numbers, and lowering watts per answer.
-- What gets cheap to copy: renting plain, untuned GPU servers with no memory optimization.
+- What gets cheap to copy: renting plain, untuned GPU servers with no memory tuning.
 - Open gap: shared prompt-memory pools, automatic chip compilers, and power-aware workload routers.
 
 > **Speaker Notes:** Cutting memory-wire traffic and watts per finished answer lowers monthly cloud bills immediately.
@@ -100,7 +100,7 @@
 - What gets cheap to copy: simple text-blocking filters that only inspect surface wording.
 - Open gap: shared permission locks across teams of helpers and live misuse alerts inside allowed tools.
 
-> **Speaker Notes:** Security teams treat live tool permissions like bank controls—hard locks and signed logs become permanent company infrastructure.
+> **Speaker Notes:** Security teams treat live tool permissions like bank controls—hard locks and signed logs become permanent company core servers and tools.
 
 ---
 ## 9. Why Do Physical AI Startups Win With Soft-Touch Control Over Pretty Video?

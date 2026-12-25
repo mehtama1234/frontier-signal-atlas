@@ -4,7 +4,7 @@
 >
 > **Review Gate:** `review_status: draft_awaiting_meaning_review` · `claims_allowed: false`
 >
-> This talk explains why AI chips spend most of their time waiting for data when writing answers one word at a time. It is written for systems, hardware, and infrastructure teams, with or without a chip-design background.
+> This talk explains why AI chips spend most of their time waiting for data when writing answers one word at a time. It is written for systems, hardware, and core servers and tools teams, with or without a chip-design background.
 
 ---
 ## 1. Smaller Numbers and Grouped Users Cut the Chip's Wait for Data
@@ -16,14 +16,14 @@ Because fetching stored numbers across wires from main memory takes far longer t
 
 - Binding limit: waiting for data to move across wires from memory to the math circuits.
 - This synthesis covers 2 core topics, 16 evidence-pinned trends, and 6 pinned research papers.
-- A deterministic laptop simulation tests 16-bit versus 4-bit numbers and single-user versus 32-user serving.
-- Every claim stays at `review_status: draft_awaiting_meaning_review` and `claims_allowed: false` until a human completes Meaning Review.
+- A repeatable laptop simulation tests 16-bit versus 4-bit numbers and single-user versus 32-user serving.
+- Every claim stays at `review_status: draft_awaiting_meaning_review` and `claims_allowed: false` until a human completes human check.
 
-> **Speaker Notes:** Introduce FabricOS to systems, hardware, and infrastructure teams. FabricOS is this project's platform plan for serving AI answers around memory limits. Pinned evidence means each claim names its source file and a SHA-256 fingerprint that changes if the file changes.
+> **Speaker Notes:** Introduce FabricOS to systems, hardware, and core servers and tools teams. FabricOS is this project's platform plan for serving AI answers around memory limits. Pinned evidence means each claim names its source file and a SHA-256 fingerprint that changes if the file changes.
 
 ---
 ## 2. Why Faster Math Circuits Sit Idle During Single-User Replies
-*The Memory-Bandwidth Bottleneck*
+*The Memory-Wire speed Bottleneck*
 
 **Why do faster math circuits fail to speed up single-user text generation?**
 
@@ -102,7 +102,7 @@ Because the chip spends that 41.79 milliseconds hauling the model's stored numbe
 
 ---
 ## 7. FabricOS Schedules Serving Around Memory Speed and Safe Logs
-*Platform Architecture*
+*Platform Design*
 
 **Why does FabricOS combine traffic-aware routing with majority-vote state logs?**
 
@@ -134,21 +134,21 @@ When a batch of users or a long prompt gives the math circuits enough multiplica
 
 **Why would doubling math speed while holding memory speed fixed test whether memory is truly the bottleneck?**
 
-If you double raw math speed without changing memory bandwidth and single-user time per word still drops by nearly half, then the chip was waiting on math, not on memory—disproving the claim.
+If you double raw math speed without changing memory wire speed and single-user time per word still drops by nearly half, then the chip was waiting on math, not on memory—disproving the claim.
 
 - Disproof test: double math speed while keeping memory speed fixed; if single-user time per word falls by nearly half, memory movement is not the bottleneck.
-- Operational stop rule: drop traffic-based switching if moving saved notes adds over 15 milliseconds, or fails to beat the best fixed setup by 20% within time targets.
+- Practical stop rule: drop traffic-based switching if moving saved notes adds over 15 milliseconds, or fails to beat the best fixed setup by 20% within time targets.
 - All findings remain `review_status: draft_awaiting_meaning_review` with `claims_allowed: false` until human sign-off.
 
-> **Speaker Notes:** Explain that the disproof test isolates math speed alone. If time per word falls by half when only math speeds up, this talk's main claim is wrong. Also note that useful output counts only requests finishing within their latency targets.
+> **Speaker Notes:** Explain that the test that proves it wrong isolates math speed alone. If time per word falls by half when only math speeds up, this talk's main claim is wrong. Also note that useful output counts only requests finishing within their wait time targets.
 
 ---
-## 10. How AI Serving Infrastructure Evolves From 2026 to 2031
+## 10. How AI Serving Core servers and tools Evolves From 2026 to 2031
 *Five-Year Forecast*
 
 **Why will raw GPU rental make cheap to copy while memory-aware routers and compilers gain lasting value?**
 
-As compact number formats and separated reading-and-writing pools become standard, the durable advantage shifts to software that packs memory tightly and routes each request to the smallest pool that meets its latency target.
+As compact number formats and separated reading-and-writing pools become standard, the durable advantage shifts to software that packs memory tightly and routes each request to the smallest pool that meets its wait time target.
 
 - **2027–2028:** Splitting question reading from word writing, sharing saved prompt notes, and defaulting to compact 4-bit numbers become standard practice.
 - **2028–2030:** As single-chip math speeds up, wires between chips, rack cooling, and electrical grid power become the next capacity ceiling.
@@ -161,16 +161,16 @@ As compact number formats and separated reading-and-writing pools become standar
 ## 11. Reproducing the Memory Simulation and Checking Your Workload
 *Practical Next Steps*
 
-**Why should infrastructure teams test whether their own serving jobs are memory-bound or math-bound before buying hardware?**
+**Why should core servers and tools teams test whether their own serving jobs are memory-bound or math-bound before buying hardware?**
 
 Running a quick roofline check tells a team immediately whether it needs smaller number formats and batching—or more raw math capacity.
 
-- Read the companion whitepaper on memory bandwidth, serving, and hardware co-design.
+- Read the companion whitepaper on memory wire speed, serving, and hardware co-design.
 - Inspect the 16 pinned trend packets and 6 pinned paper findings.
 - Run the memory-traffic laptop simulation on your own machine with no graphics card needed.
-- Complete Meaning Review in the checklist before publishing or citing any claim.
+- Complete human check in the checklist before publishing or citing any claim.
 
-> **Speaker Notes:** Close with one concrete action: run `python3 labs/run_all_labs.py` to reproduce the exact simulation numbers, then complete Meaning Review on one trend packet in the Workbench.
+> **Speaker Notes:** Close with one concrete action: run `python3 labs/run_all_labs.py` to reproduce the exact simulation numbers, then complete human check on one trend packet in the Workbench.
 
 ---
 

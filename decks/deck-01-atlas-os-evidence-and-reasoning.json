@@ -25,8 +25,8 @@
       "bullets": [
         "Binding limit: the score drifts away from the real goal whenever a grader can be fooled by wording tricks.",
         "This synthesis covers 2 core topics, 8 evidence-pinned trends, and 6 pinned research papers.",
-        "A deterministic laptop simulation tests noisy grading against exact pass-or-fail filtering across 64 tries.",
-        "Every claim stays at `review_status: draft_awaiting_meaning_review` and `claims_allowed: false` until a human completes Meaning Review."
+        "A repeatable laptop simulation tests noisy grading against exact pass-or-fail filtering across 64 tries.",
+        "Every claim stays at `review_status: draft_awaiting_meaning_review` and `claims_allowed: false` until a human completes human check."
       ],
       "visual": {
         "kind": "iso25d_pillar",
@@ -120,14 +120,14 @@
         "key": "labs"
       },
       "timing_min": 2.5,
-      "speaker_notes": "Every number on this slide comes from a deterministic laptop simulation, not a measurement of a live frontier model. Anyone can rerun `python3 labs/run_all_labs.py` and reproduce these exact numbers. The simulation knows each guess's true quality, while the noisy judge sees true quality plus random error."
+      "speaker_notes": "Every number on this slide comes from a repeatable laptop simulation, not a measurement of a live frontier model. Anyone can rerun `python3 labs/run_all_labs.py` and reproduce these exact numbers. The simulation knows each guess's true quality, while the noisy judge sees true quality plus random error."
     },
     {
       "number": 7,
       "layout": "north_stars",
       "kicker": "Architecture",
       "title": "AtlasOS Pins Every Research Claim to a Verified Source File",
-      "subtitle": "*Platform Architecture*",
+      "subtitle": "*Platform Design*",
       "bullets": [
         "Live workspace views cover the trend atlas, pinned evidence, blind human review, and system overview.",
         "This prevents teams from treating unverified AI summaries as settled facts when no source fingerprint backs them.",
@@ -138,7 +138,7 @@
         "key": "verifiable-reasoning-and-data-flywheels"
       },
       "timing_min": 2.5,
-      "speaker_notes": "Explain that AtlasOS pins each claim with a SHA-256 fingerprint of its source file—if one character changes, the fingerprint changes. Claims stay at `claims_allowed: false` until an independent human completes Meaning Review."
+      "speaker_notes": "Explain that AtlasOS pins each claim with a SHA-256 fingerprint of its source file—if one character changes, the fingerprint changes. Claims stay at `claims_allowed: false` until an independent human completes human check."
     },
     {
       "number": 8,
@@ -165,8 +165,8 @@
       "title": "How to Disprove This Reasoning Thesis on Held-Back Tests",
       "subtitle": "*Disproof Test and Stop Rules*",
       "bullets": [
-        "Planned disproof test: raise tries from 4 to 64 against a learned preference judge and measure real pass rates on held-back tests the model never saw.",
-        "Operational stop rule: pause expansion if human review slows weekly curation, or if pooled test gates fail to cut false rollbacks by at least 50%.",
+        "Planned test that proves it wrong: raise tries from 4 to 64 against a learned preference judge and measure real pass rates on held-back tests the model never saw.",
+        "Practical stop rule: pause expansion if human review slows weekly curation, or if pooled test gates fail to cut false rollbacks by at least 50%.",
         "All findings remain `review_status: draft_awaiting_meaning_review` with `claims_allowed: false` until human sign-off."
       ],
       "visual": {
@@ -174,7 +174,7 @@
         "key": "verifiable-reasoning-and-data-flywheels"
       },
       "timing_min": 2.5,
-      "speaker_notes": "Walk through the disproof test clearly. A learned judge is trained on human preferences. If raising tries from 4 to 64 never triggers score-gaming on unseen tests, the limit does not bind. Also explain that pooled test gates share evidence across small groups to prevent undoing good releases by mistake."
+      "speaker_notes": "Walk through the test that proves it wrong clearly. A learned judge is trained on human preferences. If raising tries from 4 to 64 never triggers score-gaming on unseen tests, the limit does not bind. Also explain that pooled test gates share evidence across small groups to prevent undoing good releases by mistake."
     },
     {
       "number": 10,
@@ -205,14 +205,14 @@
         "Read the companion whitepaper on verifiable reasoning and data flywheels.",
         "Inspect the 8 pinned trend packets and 6 pinned paper findings.",
         "Run the verifiable-reasoning laptop simulation on your own machine with no graphics card needed.",
-        "Complete Meaning Review in the checklist before publishing or citing any claim."
+        "Complete human check in the checklist before publishing or citing any claim."
       ],
       "visual": {
         "kind": "iso25d_limit",
         "key": "incentive_or_proxy_gap"
       },
       "timing_min": 2.0,
-      "speaker_notes": "Close with one concrete action: run `python3 labs/run_all_labs.py` to confirm the exact numbers from this talk, then complete Meaning Review on one trend packet in the Workbench."
+      "speaker_notes": "Close with one concrete action: run `python3 labs/run_all_labs.py` to confirm the exact numbers from this talk, then complete human check on one trend packet in the Workbench."
     }
   ],
   "sources": [
@@ -223,7 +223,7 @@
     },
     {
       "path": "research/deep-surveys/verifiable-reasoning-and-data-flywheels.md",
-      "sha256": "43a44bd34544df4d48cfd409d2cf2e1a72c8120c4d1e1bd7c0d2f20f738b1908",
+      "sha256": "56c9d6fb4c64d7051767c00c78a1182d32a7e8ecb71b42dc6e1e9c7b06e1b8e3",
       "inspection_scope": "complete_source_read"
     }
   ],

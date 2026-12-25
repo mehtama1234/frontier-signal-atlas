@@ -49,19 +49,19 @@ A physical law stays unchanged when you rotate a molecule or shift coordinates i
 <!-- section:boundary -->
 *The exact lab comparison that would disprove symmetry-constrained, failure-aware discovery.*
 
-- **What Changed:** Scientific discovery pipelines encode rotation rules, conservation laws, and failed bench outcomes directly into model structure and candidate filters.
+- **What Changed:** Scientific discovery workflows encode rotation rules, conservation laws, and failed bench outcomes directly into model structure and candidate filters.
 - **Direct Cause:** Built-in rotation rules collapse all rotated copies of a molecule into one shared family, while failed-run logs remove dead regions before expensive synthesis begins.
 - **Why That Matters:** It addresses the scarce-examples limit where real physical experiments and unseen orientations cost too much to cover by brute-force sampling.
 - **Physical Reality:** Because binding energy does not change when a molecule turns in space, computing from atom-to-atom distances teaches every orientation from one measured lab sample.
 - **Where This Rule Stops:** Strict symmetry constraints hurt accuracy when the real lab environment includes a hidden directional force—such as gravity, magnetic fields, or uneven heating—that breaks symmetry.
-- **What Would Prove This Wrong:** If unconstrained predictors trained only on published successes match symmetry-constrained, failure-aware pipelines across rotated multi-step simulations and real lab hit rates at small sample sizes, this limit does not bind.
+- **What Would Prove This Wrong:** If unconstrained predictors trained only on published successes match symmetry-constrained, failure-aware workflows across rotated multi-step simulations and real lab hit rates at small sample sizes, this limit does not bind.
 
 ## By 2031, Automated Lab Benches Feed Every Failed Run Back Into Physics-Constrained Predictors
 <!-- section:outlook -->
 *Every failed synthesis automatically tightens candidate filters before the next physical batch runs.*
 
 - **What Changes First (2027–2028):** Drug, battery, and materials labs pair symmetry-preserving predictors with automated logging of failed bench and furnace runs to raise real-world hit rates sharply.
-- **Next Bottleneck (2028–2030):** Physical lab throughput—synthesizing, measuring, and characterizing real compounds—replaces digital candidate generation as the slowest step in discovery.
+- **Next Bottleneck (2028–2030):** Physical lab work speed—synthesizing, measuring, and characterizing real compounds—replaces digital candidate generation as the slowest step in discovery.
 - **What Stays Hard Through 2031:** Real chemistry and biology include hidden environmental factors—solvents, trace impurities, and heat gradients—that still require direct physical measurement to confirm.
 - **Everyday 2031 Picture:** Closed-loop discovery labs pair physics-constrained predictors with automated experimental benches that treat every failed synthesis run as high-value training data.
 
@@ -71,7 +71,7 @@ A physical law stays unchanged when you rotate a molecule or shift coordinates i
 
 - **Who Buys:** Pharmaceutical research groups, specialty chemical and battery-material makers, weather and climate forecasters, and aerospace engineering teams.
 - **Winning Product Categories:** Physics-constrained discovery engines, negative-result lab data systems, fast weather and fluid predictors, and closed-loop synthesis planners.
-- **Lasting Advantage vs. Commodity:** Predictors trained only on public papers commoditize quickly; private archives of both successful and failed physical runs paired with symmetry-safe solvers create lasting defensible value.
+- **Lasting Advantage vs. Commodity:** Predictors trained only on public papers turn into cheap everyday tools quickly; private archives of both successful and failed physical runs paired with symmetry-safe solvers create lasting defensible value.
 - **How Buyers Measure Value:** Buyers pay to cut costly bench and furnace trial cycles in half while shortening the path from candidate design to verified material.
 
 *Draft under human review.*

@@ -39,10 +39,10 @@ Multiplying numbers already inside a chip takes a few nanoseconds, while hauling
 2. **Why does shrinking stored numbers from 16 binary digits to 4 binary digits cut wait time so sharply?**
    Each 4-digit number takes one quarter as many bytes as a 16-digit number (`4 / 16 = 0.25`). Cutting the bytes moved by four cuts wire transfer time by roughly four whenever the chip is waiting on memory.
 3. **Why do long multi-turn sessions inflate both wait time and dollar cost?**
-   Every earlier word leaves saved notes in memory that must be read back on every new word, and rereading a long repeated prompt wastes wire bandwidth on every turn. In a long repeated session, recomputing the full prompt every turn can cost $22.88 while reusing saved prompt memory drops the same session to $2.36.
+   Every earlier word leaves saved notes in memory that must be read back on every new word, and rereading a long repeated prompt wastes wire wire speed on every turn. In a long repeated session, recomputing the full prompt every turn can cost $22.88 while reusing saved prompt memory drops the same session to $2.36.
 4. **Why does mixing long prompt reads and single-word replies on the same chip stall users?**
    Reading a 20,000-word prompt saturates the chip's math and memory queues for hundreds of milliseconds. Single-word writers sharing that chip wait in line behind the heavy prompt read, causing choppy delays.
-5. **What hard physical limit sits underneath live serving latency and cost?**
+5. **What hard physical limit sits underneath live serving wait time and cost?**
    Slow memory wires bound live replies long before arithmetic circuits run out of speed. Moving electrical signals across wires between memory and compute costs far more time and energy than multiplying numbers already on the chip.
 
 ## Grouping Many Users Eventually Shifts the Ceiling Back From Wires to Math
@@ -54,7 +54,7 @@ Multiplying numbers already inside a chip takes a few nanoseconds, while hauling
 - **Why That Matters:** Shrinking bytes moved per output word directly relieves slow memory wires, which dictate reply wait time long before math circuits saturate.
 - **Physical Reality:** Hauling billions of stored numbers across wires from main memory takes far longer than multiplying them inside the processor, leaving fast math circuits idle on single-user replies.
 - **Where This Rule Stops:** When a server groups hundreds of users into one large batch or reads a massive dense prompt, arithmetic circuits saturate first and shrinking wire bytes stops speeding up execution.
-- **What Would Prove This Wrong:** If doubling chip arithmetic speed while holding memory wire bandwidth fixed cuts single-user word wait time nearly in half, slow memory wires are not the binding limit.
+- **What Would Prove This Wrong:** If doubling chip arithmetic speed while holding memory wire wire speed fixed cuts single-user word wait time nearly in half, slow memory wires are not the binding limit.
 
 ## Memory-First Routing and Custom Serving Silicon Reshape Economics Through 2031
 <!-- section:outlook -->

@@ -106,7 +106,7 @@
 - **Academia:** Systems research on human-preference and pass-fail outcome post-training shows synchronous on-policy rollouts leave learner GPUs idle waiting for the single longest multi-turn coding or math trajectory (straggler tail).
 - **Industrial Lab:** 2025–2026 frontier reports (`DeepSeek-R1/V3`, `GigaChat 4` Nov 2026) adopt asynchronous post-training separating inference rollout fleets, sandboxed code/math verifiers, and update workers with periodic weight sync.
 - **Industry:** Teams running group-scored pass-fail outcome training over tool-using coding agents hit a dual bottleneck: long-tail sandbox execution latency stalls GPU utilization, while excessive staleness between rollout weights and learner weights destabilizes RL updates.
-- **Gap Diagnosis:** Synchronous RL wastes 40–70% of cluster hours on straggler rollouts, yet naive asynchronous pipelines introduce off-policy lag drift unless importance-ratio clipping and bounded staleness are tightly enforced.
+- **Gap Diagnosis:** Synchronous RL wastes 40–70% of cluster hours on straggler rollouts, yet naive asynchronous workflows introduce off-policy lag drift unless importance-ratio clipping and bounded staleness are tightly enforced.
 - **Disproof Test:** If all pass-fail outcome rollouts had identical short lengths with zero external verifier latency, or if bounded-staleness async updates diverged on group-scored policy training even at 1-step lag, asynchronous RL infra would fail to beat synchronous loops.
 
 #### 8-Bit / 4-Bit Mixed-Precision & 3D/4D Specialist-Router Parallel Training (`analysis/trends/fp8-fp4-parallel-training-stability.json`)
