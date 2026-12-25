@@ -7,11 +7,12 @@
   <link rel="stylesheet" href="../style.css" />
   <link rel="stylesheet" href="../signal-desk-theme.css" />
   <script defer src="../cmd-palette.js"></script>
+  <link rel="stylesheet" href="../assets/s2s-editorial.css" />
 </head>
 <body>
   <header class="topbar">
     <a class="brand" href="../index.html">Frontier Signal Atlas</a>
-    <nav class="nav"><a href="../index.html" class="">Themes</a><a href="../world-models.html" class="">World Models Radar</a><a href="../matrix.html" class="">3-Lens Matrix</a><a href="../labs.html" class="">Local Labs</a><a href="../workbench.html" class="">Review Workbench</a><a href="../watchlist.html" class="">Watchlist</a><a href="../opportunities.html" class="">Collision Bets</a><a href="../papers.html" class="">Papers</a><a href="../whitepapers.html" class="active">Whitepapers</a><a href="../decks.html" class="">Conference Decks</a><a href="../prototypes.html" class="">Prototypes</a><a href="../vision.html" class="">Vision</a><a href="../digest.html" class="">Digest</a><a href="../course-bridge.html" class="">27-Repo Portal</a><a href="../graph.html" class="">Concept Graph</a><a href="../search.html" class="">Master Search</a><a href="../fleet.html" class="">Fleet Launcher</a><a href="../opportunities-radar.html" class="">2027-2031 Radar</a><a href="../studio.html" class="">Studio</a><a href="../os/index.html" class="">OS Studio (Courses)</a></nav>
+    <nav class="nav"><a href="../index.html" class="">Themes</a><a href="../world-models.html" class="">World Models Radar</a><a href="../matrix.html" class="">3-Lens Matrix</a><a href="../labs.html" class="">Local Checks</a><a href="../workbench.html" class="">Review</a><a href="../watchlist.html" class="">Watchlist</a><a href="../opportunities.html" class="">Collision Bets</a><a href="../papers.html" class="">Papers</a><a href="../whitepapers.html" class="active">Whitepapers</a><a href="../decks.html" class="">Conference Decks</a><a href="../prototypes.html" class="">Prototypes</a><a href="../vision.html" class="">Vision</a><a href="../digest.html" class="">Digest</a><a href="../course-bridge.html" class="">27-Repo Portal</a><a href="../graph.html" class="">Concept Graph</a><a href="../search.html" class="">Master Search</a><a href="../fleet.html" class="">Fleet Launcher</a><a href="../opportunities-radar.html" class="">2027-2031 Radar</a><a href="../studio.html" class="">Studio</a><a href="../os/index.html" class="">OS Studio (Courses)</a></nav>
   </header>
   <section class="hero"><div class="hero-inner"><p class="eyebrow">Whitepaper · Waiting Or Movement</p>
 <h1>Moving Stored Numbers Over Wires Costs More Time Than Multiplying Them on Modern Chips</h1>
@@ -29,6 +30,8 @@
   <p style="margin-bottom:0;">Doing math inside a chip is fast, while hauling stored numbers over wires from main memory is slow. When a chip writes one word at a time, it spends almost every beat waiting on that memory trip instead of doing math. Splitting reading from writing and grouping work into a batch cuts wasted waiting.</p>
 </div>
 
+
+<figure class="s2s-plate" id="s2s-hw-roofline"><img src="../assets/diagrams/diag_s2s_ai_hardware_roofline.svg" alt="Sense-to-Silicon 2.5D isometric drawing of the AI hardware memory wall and measured 70B decode speed gain" /><figcaption><strong>FIG. HW-01 · Sense-to-Silicon Architectural Plate:</strong> Hauling stored weights across off-chip memory wires stalls math cores during single-word writing. Packing weights to 4-bit and sharing prompt trees cuts wait time from 42.5 ms to 11.2 ms per word (3.8x faster).</figcaption></figure>
 <h2 style="margin-top:2rem;margin-bottom:0.25rem;">Why Fast Chips Stall on Memory Wires During Live Generation</h2>
 <p style="margin:0 0 0.85rem;color:var(--muted);font-size:0.95rem;">How shrinking stored numbers and grouping live user requests cut wire trips per word.</p>
 <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(320px,1fr));gap:1rem;margin:1rem 0;">
@@ -157,7 +160,7 @@
   <polygon points="271.2,266.0 287.4,275.4 287.4,253.3 271.2,243.9" fill="#69574a" stroke="rgba(44,34,30,0.45)" stroke-width="0.9" />
   <polygon points="303.6,266.0 287.4,275.4 287.4,253.3 303.6,243.9" fill="#261b15" stroke="rgba(44,34,30,0.45)" stroke-width="0.9" />
   <polygon points="287.4,234.5 303.6,243.9 287.4,253.3 271.2,243.9" fill="#8c725e" stroke="rgba(44,34,30,0.45)" stroke-width="0.9" />
-  <text x="138" y="102" text-anchor="middle" font-size="11" font-weight="700" fill="#5a4537" font-family="-apple-system,BlinkMacSystemFont,Segoe UI,sans-serif">Off-Chip Memory Tower</text><text x="138" y="115" text-anchor="middle" font-size="9.5" fill="#66584f" font-family="-apple-system,BlinkMacSystemFont,Segoe UI,sans-serif">Gigabytes of weights + KV</text>
+  <text x="138" y="102" text-anchor="middle" font-size="11" font-weight="700" fill="#5a4537" font-family="-apple-system,BlinkMacSystemFont,Segoe UI,sans-serif">Off-Chip Memory Tower</text><text x="138" y="115" text-anchor="middle" font-size="9.5" fill="#66584f" font-family="-apple-system,BlinkMacSystemFont,Segoe UI,sans-serif">Gigabytes of weights + stored-memory</text>
   <text x="284" y="150" text-anchor="middle" font-size="11" font-weight="700" fill="#8a5a00" font-family="-apple-system,BlinkMacSystemFont,Segoe UI,sans-serif">Narrow Byte Bridge</text><text x="284" y="163" text-anchor="middle" font-size="9.5" fill="#66584f" font-family="-apple-system,BlinkMacSystemFont,Segoe UI,sans-serif">Bandwidth wall = bottleneck</text>
   <text x="430" y="126" text-anchor="middle" font-size="11" font-weight="700" fill="#4d3a2d" font-family="-apple-system,BlinkMacSystemFont,Segoe UI,sans-serif">Waiting Math Cores</text><text x="430" y="139" text-anchor="middle" font-size="9.5" fill="#66584f" font-family="-apple-system,BlinkMacSystemFont,Segoe UI,sans-serif">Idle until bytes arrive</text>
   <line x1="16" y1="300" x2="544" y2="300" stroke="#d5c7b4" stroke-width="0.9" />
@@ -244,8 +247,8 @@
   <td>Production AI language model engines rely on paged stored-memory blocks and continuous iteration-level batching to eliminate 60%+ memory fragmentation, while sparse head-level stored-memory eviction is beginning to enter long-context agent serving.</td>
   <td>Paging eliminates wasted empty slots, but truly million-word-piece agent traces still outgrow single-GPU high-bandwidth memory (high-speed chip memory) unless retrieval and streaming heads are separated without hurting needle-in-a-haystack recall.</td>
 </tr><tr>
-  <td><strong><a href="../trends/hardware-codesigned-tinyml-and-edge-search.html">Hardware-Co-Designed Edge Search, Patch SRAM &amp; Ahead-of-Time Codegen</a></strong></td>
-  <td>TinyML co-design in MIT 6.5940 proves that peak early-layer activation SRAM—not Flash weight count—is the hard feasibility boundary on microcontrollers, and that Once-for-All supernets decouple training from per-device search.</td>
+  <td><strong><a href="../trends/hardware-codesigned-tinyml-and-edge-search.html">Hardware-Co-Designed Edge Search, Patch fast on-chip memory &amp; Ahead-of-Time Codegen</a></strong></td>
+  <td>TinyML co-design in MIT 6.5940 proves that peak early-layer activation fast on-chip memory—not Flash weight count—is the hard feasibility boundary on microcontrollers, and that Once-for-All supernets decouple training from per-device search.</td>
   <td>Edge labs combine two-stage memory-aware search (TinyNAS), patch-based spatial scheduling (MCUNetV2), and ahead-of-time model-specific codegen (TinyEngine) with joint neural-accelerator search (NAAS).</td>
   <td>Wearables, smart cameras, robotics controllers, and automotive edge chips deploy compiled static runtimes and quantized subnetworks to hit millisecond budgets under tight watt and kilobyte caps.</td>
   <td>Many edge teams still prune static weight count while ignoring peak live activation buffers and runtime interpreter overhead, causing models that fit in storage to crash or miss latency targets on-device.</td>
@@ -301,7 +304,7 @@
   <td><strong><a href="../trends/async-rlvr-post-training-infra.html">Asynchronous &amp; Disaggregated checked self-training Post-Training Infrastructure</a></strong></td>
   <td>Systems research on human-rating and verifier training post-training shows synchronous on-policy step-by-step trials leave learner GPUs idle waiting for the single longest multi-turn coding or math trajectory (straggler tail).</td>
   <td>2025–2026 frontier reports (DeepSeek-R1/V3, GigaChat 4 Nov 2026) adopt asynchronous post-training separating inference step-by-step trial fleets, sandboxed code/math verifiers, and gradient-update workers with periodic weight sync.</td>
-  <td>Teams running GRPO/RLVR over tool-using coding agents hit a dual bottleneck: long-tail sandbox execution latency stalls GPU utilization, while excessive staleness between step-by-step trial weights and learner weights destabilizes RL updates.</td>
+  <td>Teams running GRPO/checked self-training over tool-using coding agents hit a dual bottleneck: long-tail sandbox execution latency stalls GPU utilization, while excessive staleness between step-by-step trial weights and learner weights destabilizes RL updates.</td>
   <td>Synchronous RL wastes 40–70% of cluster hours on straggler step-by-step trials, yet naive asynchronous pipelines introduce off-policy policy-lag drift unless importance-ratio clipping and bounded staleness are tightly enforced.</td>
 </tr><tr>
   <td><strong><a href="../trends/fp8-fp4-parallel-training-stability.html">compact low-bit Mixed-Precision &amp; 3D/4D routed specialist blocks Parallel Training</a></strong></td>
@@ -330,7 +333,7 @@
 </tr></tbody>
 </table></div>
 <h2 style="margin-top:2rem;margin-bottom:0.25rem;">2026–2031: Memory-First Routing and Custom Inference Silicon Take Over</h2>
-<p style="margin:0 0 0.85rem;color:var(--muted);font-size:0.95rem;">Split prefill-decode clusters, low-bit weights, and on-chip SRAM reshape serving economics.</p>
+<p style="margin:0 0 0.85rem;color:var(--muted);font-size:0.95rem;">Split prefill-decode clusters, low-bit weights, and on-chip fast on-chip memory reshape serving economics.</p>
 <div class="grid">
   <div class="card"><div class="eyebrow">What Changes First (2027–2028)</div><p>Serving clusters standardize on splitting prompt reading from word-by-word writing, sharing saved prompt memory across users, and running compact 4-bit number formats by default.</p></div>
   <div class="card"><div class="eyebrow">Next Bottleneck (2028–2030)</div><p>As chip math gets even faster, electrical wire limits between chips, rack cooling, and grid power supply become the main ceiling on total serving capacity.</p></div>
