@@ -66,6 +66,8 @@ def parse_canonical_md() -> tuple[str, str, list[dict]]:
         title = m_num.group(2).strip() if m_num else head_raw
         sub = ""
         fields = {}
+        paragraphs = []
+        in_expl = False
         for ln in lines[1:]:
             if ln.startswith("> "):
                 sub = ln[2:].strip()
@@ -471,6 +473,7 @@ def render_derived_markdown(doc_title, doc_meta, sections, slug):
             "",
             f"**Deep Why-Question:** {f.get('Why-Question', '')}",
             "",
+            *[p + "\n" for p in s.get("paragraphs", [])],
             f"- **What happens:** {f.get('What happens', '')}",
             f"- **Why it works:** {f.get('Why it works', '')}",
             f"- **Why it breaks:** {f.get('Why it breaks', '')}",
@@ -519,7 +522,7 @@ def render_derived_markdown(doc_title, doc_meta, sections, slug):
             f"- **Verified proof:** {f.get('Verified proof', '')}",
             f"- **Takeaway:** {f.get('Takeaway', '')}",
             "",
-            f"<!-- Speaker Notes: Emphasize the takeaway: {f.get('Takeaway', '')} -->",
+            f"<!-- Speaker Notes: {f.get('Speaker note', f.get('Takeaway', ''))} -->",
             "",
         ])
     sl_out = sl_dir / f"{slug}-keynote-deck.md"

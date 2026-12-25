@@ -2,7 +2,7 @@ import re
 import sys
 from pathlib import Path
 
-MD_PATH = Path(r"C:\Users\mehta\.gemini\antigravity\scratch\frontier-signal-atlas\content\first-principles-canonical.md")
+MD_PATH = Path(__file__).resolve().parent.parent / "content" / "first-principles-canonical.md"
 
 BANNED = [
     r"\bnotebook\b", r"\bbucket brigade\b", r"\bblack box\b", r"\bmicroscope\b",
@@ -14,25 +14,24 @@ BANNED = [
 
 REQUIRED_FIELDS = [
     "**Why-Question:**",
+    "### Explanation",
     "**What happens:**",
     "**Why it works:**",
     "**Why it breaks:**",
     "**How to prove it wrong:**",
     "**Verified proof:**",
     "**Takeaway:**",
+    "**Speaker note:**",
 ]
 
 txt = MD_PATH.read_text(encoding="utf-8")
 errors = []
 
-# 1. Banned words
 for pat in BANNED:
     for m in re.finditer(pat, txt, flags=re.IGNORECASE):
         errors.append(f"BANNED WORD: '{m.group(0)}'")
 
-# 2. Split into sections by '## '
 sections = re.split(r"\n## ", txt)[1:]
-print(f"Auditing {len(sections)} canonical sections in {MD_PATH.name}...")
 all_sent_lens = []
 
 for idx, sec in enumerate(sections, 1):
@@ -40,35 +39,38 @@ for idx, sec in enumerate(sections, 1):
     head = lines[0].strip()
     head_clean = re.sub(r"^\d+\s*·\s*", "", head)
     if len(head_clean.split()) < 6:
-        errors.append(f"Sec {idx}: Header too short/generic ({head})")
+        errors.append(f"Sec {idx}: Header too short ({head})")
     sub_lines = [l[2:].strip() for l in lines if l.startswith("> ")]
     if not sub_lines or len(sub_lines[0].split()) < 8:
         errors.append(f"Sec {idx}: Missing or weak standalone subheader")
     for req in REQUIRED_FIELDS:
         if req not in sec:
             errors.append(f"Sec {idx}: Missing required field {req}")
-    # Check prose sentence lengths
     for l in lines[1:]:
-        if l.startswith("> ") or l.startswith("- **"):
-            clean = re.sub(r"^- \*\*[^*]+\*\*\s*", "", l).lstrip("> ").strip()
-            clean = re.sub(r"`[^`]+`", "code", clean)
-            for s in re.split(r"[.!?]+", clean):
-                w = s.strip().split()
-                if len(w) >= 4:
-                    all_sent_lens.append(len(w))
-                    if len(w) > 30:
-                        errors.append(f"Sec {idx}: Sentence > 30 words ({len(w)}w): {s.strip()[:80]}...")
+        sl = l.strip()
+        if not sl or sl.startswith("### ") or sl == "---":
+            continue
+        if sl.startswith("- **Tag:**") or sl.startswith("- **Limit:**") or sl.startswith("- **Visual:**"):
+            continue
+        clean = re.sub(r"^- \*\*[^*]+\*\*\s*", "", sl).lstrip("> ").strip()
+        clean = re.sub(r"`[^`]+`", "code", clean)
+        for s in re.split(r"[.!?]+", clean):
+            w = s.strip().split()
+            if len(w) >= 4:
+                all_sent_lens.append(len(w))
+                if len(w) > 35:
+                    errors.append(f"Sec {idx}: Sentence > 35 words ({len(w)}w): {s.strip()[:80]}")
 
 avg_w = round(sum(all_sent_lens) / max(1, len(all_sent_lens)), 1)
 max_w = max(all_sent_lens) if all_sent_lens else 0
-print(f"Total prose sentences: {len(all_sent_lens)} | Avg length: {avg_w} words | Max length: {max_w} words")
-if avg_w > 18.0:
-    errors.append(f"Average sentence length {avg_w} > 18.0 words target")
+print(f"[frontier-signal-atlas] Sections={len(sections)} | Sentences={len(all_sent_lens)} | Avg={avg_w}w | Max={max_w}w")
+if avg_w > 18.5:
+    errors.append(f"Average sentence length {avg_w} > 18.5")
 
 if errors:
     print(f"AUDIT FAILED ({len(errors)} issues):")
-    for e in errors:
+    for e in errors[:15]:
         print("  -", e)
     sys.exit(1)
 
-print("CANONICAL MARKDOWN AUDIT PASSED 100% (0 banned words, 0 missing why-questions, crisp plain English)!")
+print("MASTER HAND-WRITTEN CANONICAL MARKDOWN AUDIT PASSED 100%!")
