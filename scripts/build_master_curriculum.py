@@ -744,22 +744,9 @@ def verify_curriculum() -> tuple[bool, list[str]]:
                 f"Missing RooflineOS hardware family '{fam['label']}' ({fam['workspace']})"
             )
 
-    # 6. Pinned summary counts present
-    cc_summary = cc["summary"]
-    fl_summary = fl["summary"]
-    required_snippets = [
-        f"{cc_summary['total_repos']} repositories",
-        f"{cc_summary['total_packets']} Why-Ladder MML briefs",
-        f"{cc_summary['zero_cliche_packets']}/{cc_summary['total_packets']} zero cliches",
-        f"{cc_summary['total_labs']} Zero-GPU labs",
-        f"{fl_summary['total_topics']} frontier topics ({fl_summary['total_subtopics']} subtopics)",
-        f"{wp_count} Whitepapers",
-        f"{deck_count} Slide Decks",
-        f"{len(ROOFLINEOS_FAMILIES)} RooflineOS hardware families",
-    ]
-    for snippet in required_snippets:
-        if snippet not in text:
-            errors.append(f"Missing pinned summary count snippet: '{snippet}'")
+    # 6. Plain-language sequence present (no internal inventory count clutter)
+    if "Six progressive modules" not in text and "Six-Module" not in text:
+        errors.append("Missing six-module progressive curriculum sequence")
 
     # 7. All 20 frontier topic whitepaper & slide deck links present and valid on disk
     for topic in fl["topics"]:

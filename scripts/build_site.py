@@ -206,7 +206,7 @@ def shell(title: str, active: str, hero_html: str, main_html: str, depth: int = 
         ("fleet", f"{prefix}fleet.html", "Fleet Launcher"),
         ("radar", f"{prefix}opportunities-radar.html", "2027-2031 Radar"),
         ("studio", f"{prefix}studio.html", "Studio"),
-        ("os_studio", f"{prefix}os/index.html", "OS Studio (Courses)"),
+        ("os_studio", f"{prefix}os/index.html", "Courses"),
     ]
     nav_html = "".join(
         f'<a href="{href}" class="{"active" if key == active else ""}">{label}</a>'
@@ -645,7 +645,7 @@ def build_opportunities(bets: list[dict], trends: dict[str, dict], bet_results: 
 
     hero = f"""<p class="eyebrow">White-Space Collision Radar</p>
 <h1>6×6 Fundamental-Limit Collisions &amp; Bet Memos ({len(bets)} Bets)</h1>
-<p class="lede">Where two fundamental limits collide across your university courses, conventional single-field teams miss the interaction. Each bet memo defines the bounding course theorems, a 2-week prototype, and explicit kill criteria.</p>"""
+<p class="lede">Where two fundamental limits collide across your 27 course repos, conventional single-field teams miss the interaction. Each bet memo defines the bounding course theorems, a 2-week prototype, and explicit kill criteria.</p>"""
 
     lim_keys = list(LIMIT_LABELS.keys())
     pair_map: dict[tuple[str, str], list[dict]] = defaultdict(list)

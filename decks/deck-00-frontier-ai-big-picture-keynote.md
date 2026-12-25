@@ -40,9 +40,9 @@ Adding compute or instructions only helps if the system was actually short on ma
 
 Because tracked frontier trends spread evenly across all six limits, solving one limit only exposes whichever of the other five limits binds next.
 
-- Missing information accounts for 18 tracked trends, and waiting on data movement accounts for 18 tracked trends.
-- Late feedback accounts for 17 tracked trends, and hard boundaries that must not be crossed account for 17 tracked trends.
-- Score-versus-real-goal gaps account for 15 tracked trends, and too few real-world examples account for 9 tracked trends.
+- Missing facts and slow memory wires keep fast chips waiting and starve live user replies.
+- Delayed feedback jams rigid robots and triggers sudden swings across coupled automated agents.
+- Loose scorecards turn extra thinking time into shortcut gaming, while scarce lab data breaks unconstrained models.
 - Once a team identifies which limit holds its system back, it can pick a mechanism that directly relieves that limit.
 
 > **Speaker Notes:** Walk through the distribution. No single limit covers a majority of the trends. Systems fail across all six limits, so no single fix can solve every failure.
