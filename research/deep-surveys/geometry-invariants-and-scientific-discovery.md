@@ -72,17 +72,17 @@
 - **Gap Diagnosis:** Predicting a static 3D crystal-like pose became cheap, yet real drug discovery lives in dynamic water-filled cells where off-target toxicity, expression yield, and sparse experimental binding data limit transfer.
 - **Disproof Test:** If in-silico structure confidence scores predicted real wet-lab binding affinity, expression, and human toxicity with >95% precision without physical assays, wet-lab screening bottlenecks would disappear.
 
-#### Generative Materials Discovery & DFT/Synthesizability Bottlenecks (`analysis/trends/generative-materials-discovery-and-dft-bottlenecks.json`)
+#### Generative Materials Discovery & atomic-scale physics solver/Synthesizability Bottlenecks (`analysis/trends/generative-materials-discovery-and-dft-bottlenecks.json`)
 - **Maturity:** `bottlenecked` | **Limit:** `feedback_or_delay` | **Pinned Source:** `frontier-signal-atlas/data/frontier-sources-2026.md` (`sha256:f16ae7a8c4d8`)
-- **Academia:** Materials-informatics audits emphasize that thermodynamic stability on a 0-Kelvin convex hull (DFT) is only a necessary filter—not proof that a crystal can actually be synthesized at realistic temperatures and pressures.
+- **Academia:** Materials-informatics audits emphasize that thermodynamic stability on a 0-Kelvin convex hull (atomic-scale physics solver) is only a necessary filter—not proof that a crystal can actually be synthesized at realistic temperatures and pressures.
 - **Industrial Lab:** Google DeepMind's GNoME predicted 2.4 million candidate crystal structures, while target-conditioned diffusion models (MatterGen) generate crystals with desired magnetic, electronic, or mechanical properties.
-- **Industry:** Battery, semiconductor, and catalyst R&D teams drown in millions of virtual crystal candidates while expensive DFT calculations, synthesis-recipe planning, and physical furnace runs validate only dozens per month.
-- **Gap Diagnosis:** Candidate generation scaled 10,000× faster than verification: without synthesizability-aware scoring and fast physical validation, generating millions of virtual crystals moves the bottleneck straight into DFT queues and wet-lab furnaces.
-- **Disproof Test:** If >80% of AI-proposed inorganic crystals synthesized cleanly on the first furnace attempt without DFT filtering or recipe iteration, verification and synthesizability would not be the bottleneck.
+- **Industry:** Battery, semiconductor, and catalyst R&D teams drown in millions of virtual crystal candidates while expensive atomic-scale physics solver calculations, synthesis-recipe planning, and physical furnace runs validate only dozens per month.
+- **Gap Diagnosis:** Candidate generation scaled 10,000× faster than verification: without synthesizability-aware scoring and fast physical validation, generating millions of virtual crystals moves the bottleneck straight into atomic-scale physics solver queues and wet-lab furnaces.
+- **Disproof Test:** If >80% of AI-proposed inorganic crystals synthesized cleanly on the first furnace attempt without atomic-scale physics solver filtering or recipe iteration, verification and synthesizability would not be the bottleneck.
 
-#### Neural Weather, Climate & Physics PDE Surrogates (`analysis/trends/neural-weather-climate-and-pde-surrogates.json`)
+#### Neural Weather, Climate & Physics physical-flow equation Surrogates (`analysis/trends/neural-weather-climate-and-pde-surrogates.json`)
 - **Maturity:** `deploying` | **Limit:** `boundary_constraint` | **Pinned Source:** `frontier-signal-atlas/data/frontier-sources-2026.md` (`sha256:f16ae7a8c4d8`)
-- **Academia:** Scientific-ML work contrasts learned neural operators and graph/diffusion weather models against classical numerical PDE solvers, focusing on spectral bias, long-rollout drift, and conservation-law violations.
+- **Academia:** Scientific-ML work contrasts learned neural operators and graph/diffusion weather models against classical numerical physical-flow equation solvers, focusing on spectral bias, long-rollout drift, and conservation-law violations.
 - **Industrial Lab:** DeepMind (GraphCast, GenCast) and Microsoft (Aurora) run 10–15 day global weather ensembles orders of magnitude faster and cheaper than supercomputer numerical weather prediction (NWP) models.
 - **Industry:** Meteorological agencies, energy grid operators, and aerospace/CFD engineers deploy neural surrogates for rapid ensemble screening while retaining classical physics solvers for extreme out-of-distribution events and regulatory certification.
 - **Gap Diagnosis:** Neural surrogates excel inside historical reanalysis data distributions (like ERA5), yet break down on unprecedented climate extremes or unmodeled boundary conditions where exact conservation laws matter.
@@ -90,17 +90,17 @@
 
 #### Self-Driving Wet Labs & Closed-Loop Robotic Synthesis (`analysis/trends/self-driving-wet-labs-closed-loop-synthesis.json`)
 - **Maturity:** `emerging` | **Limit:** `feedback_or_delay` | **Pinned Source:** `frontier-signal-atlas/data/frontier-sources-2026.md` (`sha256:f16ae7a8c4d8`)
-- **Academia:** Autonomous-science groups (e.g., Lawrence Berkeley National Lab's autonomous materials labs / Genesis Mission) integrate Bayesian/LLM experiment planners with robotic powder-handling, furnaces, and automated X-ray/spectroscopy characterization.
+- **Academia:** Autonomous-science groups (e.g., Lawrence Berkeley National Lab's autonomous materials labs / Genesis Mission) integrate Bayesian/large language model experiment planners with robotic powder-handling, furnaces, and automated X-ray/spectroscopy characterization.
 - **Industrial Lab:** Closed-loop lab platforms feed real failure and yield outcomes directly back into experiment-selection models, discovering workable synthesis recipes that static literature mining misses.
 - **Industry:** Real robotic wet labs hit physical friction—powder clumping, contaminated pipettes, ambiguous XRD spectra, and hardware maintenance—making hardware reliability and negative-result logging the true throughput limit.
 - **Gap Diagnosis:** Virtual AI proposals scale effortlessly, yet physical discovery only accelerates when robotic assays return clean, structured pass/fail measurements fast enough to update the planner every cycle.
 - **Disproof Test:** If robotic synthesis setups spent more hours clearing jammed hardware and misreading noisy spectra than running valid assays compared with human chemists, closed-loop labs would not accelerate discovery.
 
-## 2. Collision Bet Memos & Measured Zero-GPU Benchmark Verdicts
+## 2. Collision Bet Memos & Measured laptop Benchmark Verdicts
 
 ### Synthesizability-Gated Active-Learning Funnel for Generative Materials & Protein Design (`analysis/bets/closed-loop-dft-wetlab-active-verifiers.json`)
 - **Colliding Limits:** `feedback_or_delay` × `sample_support` | **Benchmark Verdict:** `PROCEED`
-- **Hypothesis:** Inserting a cheap synthesizability + precursor-cost filter trained on logged negative wet-lab failures between generative crystal/protein proposals and DFT/bench assays triples realized lab hit rate per furnace-week.
+- **Hypothesis:** Inserting a cheap synthesizability + precursor-cost filter trained on logged negative wet-lab failures between generative crystal/protein proposals and atomic-scale physics solver/bench assays triples realized lab hit rate per furnace-week.
 - **Measured Simulation Summary (`data/bet-results.json`):** Logging both pass and fail furnace outcomes lifted realized physical hits per 100 runs from 16 (stability-only ranking) to 35 (2.19x lift).
 - **Kill-Criteria Check:** Pass: realized physical hit lift 2.19x (>=1.5x kill threshold).
 

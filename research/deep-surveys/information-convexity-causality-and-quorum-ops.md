@@ -14,7 +14,7 @@
 - **Maturity:** `deploying` | **Limit:** `information` | **Pinned Source:** `david-mackay-information-theory-concepts-research/analysis/why-ladder/shannon-source-coding-limit.json` (`sha256:8e304f73bfae`)
 - **Academia:** David MacKay's ITILA and Stanford CS336 (Spring 2026) prove that next-token cross-entropy loss is literally average compressed message length: Shannon entropy sets the unbreakable floor and KL divergence measures exact extra bits wasted by model mismatch.
 - **Industrial Lab:** Pretraining labs evaluate tokenizers by bytes-per-token fertility and treat frontier language modeling as universal lossless compression across text, code, and multimodal streams.
-- **Industry:** Production LLM teams routinely overlook tokenizer mismatch on non-English languages, JSON, and domain logs—paying 2x–4x extra inference tokens and latency purely from poor coding efficiency.
+- **Industry:** Production large language model teams routinely overlook tokenizer mismatch on non-English languages, JSON, and domain logs—paying 2x–4x extra inference tokens and latency purely from poor coding efficiency.
 - **Gap Diagnosis:** Teams treat cross-entropy as an abstract ML score and tokenization as a minor preprocessing detail, whereas MacKay's coding theorem proves every extra bit of mismatch translates directly into sequence length, memory, and dollar cost.
 - **Disproof Test:** Falsified if any lossless tokenizer or language model compresses uniformly random bytes below raw fixed-width length without collisions.
 
@@ -47,11 +47,11 @@
 
 #### IO-Aware Kernels, Cache Tiling & Operator Fusion at the Roofline (`analysis/trends/io-aware-kernels-and-roofline-tiling.json`)
 - **Maturity:** `deploying` | **Limit:** `waiting_or_movement` | **Pinned Source:** `stanford-cs336-lm-from-scratch-concepts-research/analysis/why-ladder/flash-attention-tiling.json` (`sha256:d1dae4cc4f0a`)
-- **Academia:** Stanford CS336 (Spring 2026), CMU 10-714 (Fall 2026), and Stanford CS149 show that arithmetic intensity—not peak FLOPs—governs modern AI kernel speed, motivating SRAM-tiled FlashAttention, cache-blocked GEMM, and elementwise operator fusion.
-- **Industrial Lab:** AI compiler and kernel teams (Triton, FlashAttention-3/4, torch.compile, Cutlass) co-design fused tiled kernels and zero-copy strided views to eliminate HBM round-trips.
+- **Academia:** Stanford CS336 (Spring 2026), CMU 10-714 (Fall 2026), and Stanford CS149 show that arithmetic intensity—not peak FLOPs—governs modern AI kernel speed, motivating fast on-chip memory-tiled FlashAttention, cache-blocked GEMM, and elementwise operator fusion.
+- **Industrial Lab:** AI compiler and kernel teams (Triton, FlashAttention-3/4, torch.compile, Cutlass) co-design fused tiled kernels and zero-copy strided views to eliminate main chip memory round-trips.
 - **Industry:** Serving teams cut GPU cluster bills by 2x–5x simply by replacing unfused eager PyTorch ops and naive O(N^2) attention with IO-aware fused kernels—without changing a single weight.
-- **Gap Diagnosis:** Practitioners still optimize FLOP counts on paper while ignoring HBM bytes moved; a 'fewer-FLOP' layer that reads HBM twice often runs slower than a fused higher-FLOP kernel that stays in SRAM.
-- **Disproof Test:** If a fused kernel overflows per-thread registers or SRAM tile size, values spill back to slow memory and erase the speedup.
+- **Gap Diagnosis:** Practitioners still optimize FLOP counts on paper while ignoring main chip memory bytes moved; a 'fewer-FLOP' layer that reads main chip memory twice often runs slower than a fused higher-FLOP kernel that stays in fast on-chip memory.
+- **Disproof Test:** If a fused kernel overflows per-thread registers or fast on-chip memory tile size, values spill back to slow memory and erase the speedup.
 
 #### Sharded State Parallelism, Amdahl Ceilings & Surface-to-Volume Locality (`analysis/trends/sharded-training-and-surface-to-volume-locality.json`)
 - **Maturity:** `deploying` | **Limit:** `waiting_or_movement` | **Pinned Source:** `stanford-cs149-parallel-computing-concepts-research/analysis/why-ladder/amdahls-law-serial-bottleneck.json` (`sha256:a0ef5e5f89b6`)
@@ -65,7 +65,7 @@
 - **Maturity:** `inflecting` | **Limit:** `information` | **Pinned Source:** `mit-65840-distributed-systems-concepts-research/analysis/why-ladder/raft-majority-quorum-split-brain.json` (`sha256:311e8eda33b8`)
 - **Academia:** MIT 6.5840 (6.824) proves that unreliable networks make dropped requests indistinguishable from dropped replies—requiring majority quorums for split-brain safety, idempotency keys for safe retries, and 2PC/Raft for atomic multi-shard commits.
 - **Industrial Lab:** Agent-runtime teams (durable execution engines, MCP tool gateways) adopt idempotent tool-call keys and replicated state logs so long-running multi-step agents survive crashes without double-charging or corrupting state.
-- **Industry:** Production AI agents retrying timed-out billing, email, or ticket APIs without idempotency keys routinely execute duplicate side effects—repeating classic 1990s distributed-systems failures inside modern LLM loops.
+- **Industry:** Production AI agents retrying timed-out billing, email, or ticket live tool connections without idempotency keys routinely execute duplicate side effects—repeating classic 1990s distributed-systems failures inside modern large language model loops.
 - **Gap Diagnosis:** Agent frameworks treat tool calls like reliable local Python functions and add naive retry loops, violating MIT 6.5840 at-most-once semantics and triggering duplicate external actions under network timeouts.
 - **Disproof Test:** If a server wipes its deduplication table after a crash before clients finish retrying, duplicate charges execute a second time.
 
@@ -73,11 +73,11 @@
 - **Maturity:** `deploying` | **Limit:** `feedback_or_delay` | **Pinned Source:** `cmu-mlip-ai-engineering-concepts-research/analysis/why-ladder/training-serving-skew.json` (`sha256:a5030de55604`)
 - **Academia:** CMU MLiP (Spring 2026) demonstrates that silent training-serving skew, majority-masked subgroup failures, and closed feedback loops break deployed models with zero software crashes—requiring system-level deterministic guardrails and bounded exploration.
 - **Industrial Lab:** AI-engineering and eval-ops teams pair unified feature pipelines with sliced canary gates, shadow replay parity checks, and cascaded model routing (fast cheap model + heavy fallback).
-- **Industry:** Organizations launching ML and LLM features still over-invest in offline leaderboard tuning while under-investing in logged-feature parity, p99 latency budgets, and post-launch drift telemetry.
+- **Industry:** Organizations launching ML and large language model features still over-invest in offline leaderboard tuning while under-investing in logged-feature parity, p99 latency budgets, and post-launch drift telemetry.
 - **Gap Diagnosis:** Offline test sets are frozen snapshots with zero software-pipeline skew and zero closed-loop censoring; production systems fail silently whenever feature code diverges or the model stops exploring rejected options.
 - **Disproof Test:** Replaying live logged inputs through the offline training pipeline immediately catches feature skew if any transformed column disagrees.
 
-## 2. Collision Bet Memos & Measured Zero-GPU Benchmark Verdicts
+## 2. Collision Bet Memos & Measured laptop Benchmark Verdicts
 
 ### Causal-DAG + Hierarchical Partial-Pooling Evaluation Engine for Noisy Small-Slice Benchmarks (`analysis/bets/causal-dag-and-partial-pooling-eval-engine.json`)
 - **Colliding Limits:** `sample_support` × `information` | **Benchmark Verdict:** `PROCEED`
@@ -87,6 +87,6 @@
 
 ### Roofline-Fused Kernel Serving Paired With Idempotent Quorum State for Fleet Agents (`analysis/bets/roofline-fused-serving-with-idempotent-quorum-state.json`)
 - **Colliding Limits:** `waiting_or_movement` × `information` | **Benchmark Verdict:** `PROCEED`
-- **Hypothesis:** Co-designing IO-aware fused inference kernels (cutting GPU HBM waits) with an idempotent Raft-backed tool-execution ledger cuts end-to-end multi-step agent p99 latency by >35% while eliminating 100% of duplicate tool side effects under network retries.
+- **Hypothesis:** Co-designing IO-aware fused inference kernels (cutting GPU main chip memory waits) with an idempotent Raft-backed tool-execution ledger cuts end-to-end multi-step agent p99 latency by >35% while eliminating 100% of duplicate tool side effects under network retries.
 - **Measured Simulation Summary (`data/bet-results.json`):** Fused attention + idempotent Raft ledger cut step latency from 140 ms to 83 ms (40.7% faster) and eliminated all 17 duplicate external tool mutations under 15% packet drop.
 - **Kill-Criteria Check:** Pass: quorum commit overhead is 9.6% (<20% kill ceiling) with 0 duplicate side effects.

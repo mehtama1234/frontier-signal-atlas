@@ -101,7 +101,7 @@
       "title": "Why Moving Data Costs More Time Than Doing the Math on Modern Chips",
       "fundamental_limit": "waiting_or_movement",
       "trend_count": 16,
-      "north_star_name": "FabricOS — Roofline-Native Serving, KV Fabric & Quorum State",
+      "north_star_name": "FabricOS — Roofline-Native Serving, saved-context Fabric & Quorum State",
       "lab_takeaway": "Single-user decode is strictly memory-bound: INT4 compression cuts latency ~4x and batching 32 users multiplies throughput ~32x before hitting compute saturation."
     },
     {
@@ -177,12 +177,12 @@
     },
     {
       "id": "fabric-os",
-      "name": "FabricOS — Roofline-Native Serving, KV Fabric & Quorum State",
+      "name": "FabricOS — Roofline-Native Serving, saved-context Fabric & Quorum State",
       "binding_limits": [
         "waiting_or_movement",
         "information"
       ],
-      "thesis": "Co-designs memory-bandwidth-aware serving (disaggregated prefill/decode, shared prefix KV fabric, low-bit quantization, regime-aware routing) with idempotent Raft state so agent fleets scale without stalling or duplicating side effects.",
+      "thesis": "Co-designs memory-bandwidth-aware serving (disaggregated prefill/decode, shared prefix saved-context fabric, low-bit quantization, regime-aware routing) with idempotent Raft state so agent fleets scale without stalling or duplicating side effects.",
       "studio_routes": [
         "/fabric",
         "/labs",
@@ -210,7 +210,7 @@
         "feedback_or_delay",
         "boundary_constraint"
       ],
-      "thesis": "Combines 4-step straight optimal-transport flow policies, soft impedance compliance, 3D persistent point scaffolds, and uncertainty-gated short MPC horizons so physical robots and driving simulators stay safe under contact jitter and rollout drift.",
+      "thesis": "Combines 4-step straight optimal-transport flow policies, soft impedance compliance, 3D persistent point scaffolds, and uncertainty-gated short short-horizon step planner horizons so physical robots and driving simulators stay safe under contact jitter and rollout drift.",
       "studio_routes": [
         "/labs",
         "/atlas"
@@ -239,7 +239,7 @@
   "commercial_opportunities": {
     "who_buys": "Engineering leaders, cloud infrastructure teams, robotics and manufacturing operators, scientific R&D labs, and regulated enterprise buyers who need predictable reliability.",
     "winning_products": "Verification-first coding factories, memory-aware serving routers, locked agent permission gateways, physics-checked control stacks, and evidence-pinned research platforms.",
-    "moat_vs_commodity": "Plain text generation and simple prompt wrappers quickly become cheap commodities; durable value stays with exact checkers, proprietary failure logs, hardware-matched serving, and verified trust records.",
+    "moat_vs_commodity": "Plain text generation and simple prompt thin chat apps quickly become cheap easy-to-copy tools; durable value stays with exact checkers, proprietary failure logs, hardware-matched serving, and verified trust records.",
     "value_driver": "Customers pay to cut human review time, stop silent production errors, and lower live serving cost per finished task rather than per raw word."
   },
   "sources": [

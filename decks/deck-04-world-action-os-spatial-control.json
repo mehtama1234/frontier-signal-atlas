@@ -145,7 +145,7 @@
         "key": "world-models-and-embodied-physical-control"
       },
       "timing_min": 2.5,
-      "speaker_notes": "World-Action OS is this project's platform plan for robots and driving simulators. The goal is that they stay safe under contact jitter and drift. A flow policy is an action generator that turns random noise into a motion along a straight path, in few steps. Soft force control, also called impedance control, lets the arm give way by a set amount under force. MPC means planning a few steps ahead, acting one step, then planning again. A conservation probe checks that the simulation keeps quantities such as energy in balance."
+      "speaker_notes": "World-Action OS is this project's platform plan for robots and driving simulators. The goal is that they stay safe under contact jitter and drift. A flow policy is an action generator that turns random noise into a motion along a straight path, in few steps. Soft force control, also called impedance control, lets the arm give way by a set amount under force. short-horizon step planner means planning a few steps ahead, acting one step, then planning again. A conservation probe checks that the simulation keeps quantities such as energy in balance."
     },
     {
       "number": 8,
@@ -232,7 +232,7 @@
     },
     {
       "path": "research/deep-surveys/world-models-and-embodied-physical-control.md",
-      "sha256": "19360e50a5c3691ed8d2f0145f3a4fa329e30772afe428ec61177e3da53605e4",
+      "sha256": "7d475d92d66219c67a18dde8bf20afe68bd32cdbc032cc628955e4480b29d23e",
       "inspection_scope": "complete_source_read"
     }
   ],

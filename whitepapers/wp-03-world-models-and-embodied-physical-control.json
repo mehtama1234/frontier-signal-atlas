@@ -74,7 +74,7 @@
       "plain_anchor": "Acting like a tuned spring on contact instead of an immovable steel rod."
     },
     {
-      "term": "Horizon-Adaptive MPC",
+      "term": "Horizon-Adaptive short-horizon step planner",
       "plain_anchor": "Shortening how far ahead you plan whenever your mental map gets blurry."
     }
   ],
@@ -170,7 +170,7 @@
       "fundamental_limit": "feedback_or_delay",
       "what_changed": "Instead of training a video generator only on clean ground-truth past frames and running fifty denoising steps per frame, interactive world models train on their own autoregressively rolled-out frames (Self Forcing / Self-Forcing++) while distilling multi-step trajectories into few-step flow maps or distribution-matched generators.",
       "academia_signal": "Formal analysis of autoregressive video generation isolates two coupled bottlenecks: exposure bias under teacher forcing (where feeding clean ground-truth prefixes during training leaves the model uncalibrated to its own noisy step-by-step trial errors) and multi-step ODE/SDE sampling latency, driving Diffusion Forcing, Self Forcing, Causal Forcing, MeanFlow, and distribution-matching distillation (DMD/Drifting).",
-      "industrial_lab_signal": "Interactive video world models such as Genie, GAIA-4, and Self-Forcing++ combine causal KV-cached chunk generation with few-step flow maps and rolling self-generated step-by-step trial supervision so generated worlds respond to user or robot actions in real time over long horizons.",
+      "industrial_lab_signal": "Interactive video world models such as Genie, GAIA-4, and Self-Forcing++ combine causal saved-context-cached chunk generation with few-step flow maps and rolling self-generated step-by-step trial supervision so generated worlds respond to user or robot actions in real time over long horizons.",
       "industry_signal": "Simulation and gaming studios want sub-100 ms interactive frame generation that remains visually coherent for minutes, yet production step-by-step trials still degrade in fine physics, memory persistence, and rare corner cases once the step-by-step trial exceeds the training horizon.",
       "gap_diagnosis": "Self Forcing and few-step flow distillation narrow the training-test step-by-step trial gap and cut sampling latency by an order of magnitude, but distribution-matching teachers still bound physical accuracy to whatever short-horizon dynamics the teacher captured.",
       "disproof_test": "If a video world model trained with Self Forcing and few-step flow distillation still drifts into unrecognizable frames at the exact same step-by-step trial step as a teacher-forced baseline of equal size, then exposure bias was not the main cause of step-by-step trial collapse.",
@@ -182,21 +182,21 @@
       "theme_id": "physical_ai_control_and_world_models",
       "maturity": "emerging",
       "fundamental_limit": "waiting_or_movement",
-      "what_changed": "Instead of training a robot policy only on scarce teleoperated action labels (VLA) or waiting for a slow video simulator to imagine every future frame before moving, World-Action Models jointly train future 3D/video prediction and action generation—then skip or overlap visual generation during live execution.",
-      "academia_signal": "Spatial world modeling separates explicit 3D/4D physical state (pointmaps, 3D Gaussian splats, persistent point tracks as in PointWorld) from 2D rendering, while robotics research distinguishes Vision-Language-Action (VLA) policies from joint World-Action Models (WAMs) that co-train future visual/spatial prediction with motor actions—highlighting the sharp training-vs-deployment latency split (e.g., Fast-WAM 190 ms direct action vs. 810 ms imagine-then-act).",
+      "what_changed": "Instead of training a robot policy only on scarce teleoperated action labels (vision-to-action robot controller) or waiting for a slow video simulator to imagine every future frame before moving, World-Action Models jointly train future 3D/video prediction and action generation—then skip or overlap visual generation during live execution.",
+      "academia_signal": "Spatial world modeling separates explicit 3D/4D physical state (pointmaps, 3D Gaussian splats, persistent point tracks as in PointWorld) from 2D rendering, while robotics research distinguishes Vision-Language-Action (vision-to-action robot controller) policies from joint World-Action Models (WAMs) that co-train future visual/spatial prediction with motor actions—highlighting the sharp training-vs-deployment latency split (e.g., Fast-WAM 190 ms direct action vs. 810 ms imagine-then-act).",
       "industrial_lab_signal": "Labs are rapidly converging on joint World-Action Models (DreamZero, UWM, DreamDojo, Fast-WAM, LingBot-VA) and native 3D spatial generators (World Labs Marble, PointWorld) so robots learn physics from abundant video while still emitting closed-loop actions at 7 Hz or faster.",
       "industry_signal": "Warehouse and manipulation teams hit a hard deployment wall when multi-step video imagination adds hundreds of milliseconds of control lag, pushing production stacks toward joint world-action training with overlapped or direct action decoding at runtime.",
       "gap_diagnosis": "Joint world-action pretraining transfers rich physical dynamics from unlabeled video, but imagining full high-resolution future frames inside the live robot control loop violates real-time latency budgets unless visual imagination is decoupled, overlapped, or compressed into lightweight 3D point flows.",
-      "disproof_test": "If a World-Action Model that skips visual step-by-step trial at test time drops to the exact same success rate as a pure action-only VLA on novel objects, or if imagine-then-act at 810 ms beats direct 190 ms control on fast dynamic catches, then decoupling test-time imagination is not preserving the physical gain.",
+      "disproof_test": "If a World-Action Model that skips visual step-by-step trial at test time drops to the exact same success rate as a pure action-only vision-to-action robot controller on novel objects, or if imagine-then-act at 810 ms beats direct 190 ms control on fast dynamic catches, then decoupling test-time imagination is not preserving the physical gain.",
       "source_sha256": "1e317a6eae024332"
     },
     {
       "slug": "online-render-and-compare-3d-kv-compression",
-      "title": "Online Feed-Forward 3D Reconstruction via Render-and-Compare & KV Compression (ReCoSplat)",
+      "title": "Online Feed-Forward 3D Reconstruction via Render-and-Compare & saved-context Compression (ReCoSplat)",
       "theme_id": "physical_ai_control_and_world_models",
       "maturity": "emerging",
       "fundamental_limit": "feedback_or_delay",
-      "what_changed": "ReCoSplat replaces open-loop feed-forward 3D Gaussian prediction and full-history KV attention with a causal online loop that renders the accumulated explicit Gaussian scene at the estimated assembly pose, compares that render against the incoming observation, and shrinks attention history by >90% through early-layer truncation plus chunk-level selective retention.",
+      "what_changed": "ReCoSplat replaces open-loop feed-forward 3D Gaussian prediction and full-history saved-context attention with a causal online loop that renders the accumulated explicit Gaussian scene at the estimated assembly pose, compares that render against the incoming observation, and shrinks attention history by >90% through early-layer truncation plus chunk-level selective retention.",
       "academia_signal": "ReCoSplat (arXiv:2603.09968, Cheng et al., 2026) formulates causal, anytime online feed-forward 3D Gaussian Splatting for posed or unposed image streams by rendering the accumulated explicit Gaussian scene at the estimated assembly pose and comparing it directly against each incoming observation to fix train/inference pose distribution mismatch.",
       "industrial_lab_signal": "Combining render-and-compare conditioning with hybrid saved prompt memory compression (early-layer truncation plus chunk-level selective retention, cutting saved prompt memory size by >90% for 100+ frame streams) sustains 45.1 FPS average across 256 views (41.1 FPS at the end of 256 views) and <12 GiB average peak memory at 600 views on an RTX 6000 Ada at 224x224 (chunk size 8), reaching DL3DV unposed-uncalibrated PSNR of 22.097 / 21.774 / 21.284 / 20.220 dB at 32 / 64 / 128 / 256 views versus 21.705 / 21.302 / 20.784 / 19.819 dB for the saved prompt memory baseline while AnySplat exceeds 48 GB at 256 views.",
       "industry_signal": "Robotics, AR/VR, and spatial-mapping teams deploying live 3D capture on single-GPU hardware face two hard walls simultaneously: unbounded attention-cache growth that blows past 48 GB memory budgets on long streams and open-loop pose drift that smears unposed reconstructions unless bounded-memory scene updates run above 40 FPS.",
@@ -224,12 +224,12 @@
       "theme_id": "world_models_industrial_verticals",
       "maturity": "deploying",
       "fundamental_limit": "sample_support",
-      "what_changed": "Instead of replaying fixed recorded road logs or training a driving simulator strictly from fleet-only road data, AV teams post-train a broad general-purpose world model to synthesize synchronized multi-sensor (camera and LiDAR) step-by-step trials controlled by driving actions, road layouts, and language prompts.",
+      "what_changed": "Instead of replaying fixed recorded road logs or training a driving simulator strictly from fleet-only road data, AV teams post-train a broad general-purpose world model to synthesize synchronized multi-sensor (camera and laser depth sensor) step-by-step trials controlled by driving actions, road layouts, and language prompts.",
       "academia_signal": "Autonomous-driving surveys organize neural world models into future physical-world generation (image, BEV, occupancy, point-cloud), behavior planning, and coupled prediction-planning, showing that open-loop log replay fails whenever a new planner deviates from the recorded ego trajectory.",
-      "industrial_lab_signal": "Frontier AV labs now post-train general-purpose video world models into multi-sensor driving simulators: the Waymo World Model (Feb 2026) adapts Google DeepMind's Genie 3 to generate synchronized camera and 3D LiDAR outputs with driving-action, scene-layout, and language control, alongside Wayve GAIA-4, Waabi UniSim, and NVIDIA Cosmos-Drive.",
+      "industrial_lab_signal": "Frontier AV labs now post-train general-purpose video world models into multi-sensor driving simulators: the Waymo World Model (Feb 2026) adapts Google DeepMind's Genie 3 to generate synchronized camera and 3D laser depth sensor outputs with driving-action, scene-layout, and language control, alongside Wayve GAIA-4, Waabi UniSim, and NVIDIA Cosmos-Drive.",
       "industry_signal": "Robotaxi and trucking fleets log hundreds of millions of real miles yet still cannot collect enough real-world crashes, wrong-way drivers, or extreme weather events on public roads, making controllable closed-loop counterfactual simulation a core pillar of safety validation before expanding to new cities.",
       "gap_diagnosis": "Transferring 2D internet video pretraining into 3D multi-sensor driving simulators dramatically widens long-tail scenario coverage, yet certifying that a generated rare event obeys exact sensor physics, occlusion, and multi-agent reaction rules remains an unsolved validation boundary.",
-      "disproof_test": "If a planner validated on synthetic rare-event step-by-step trials fails at the same rate on real closed-track staged hazards as a planner tested only on historical log replay—or if generated LiDAR returns contradict physical occlusion geometry—then the neural simulator is not closing the long-tail validation gap.",
+      "disproof_test": "If a planner validated on synthetic rare-event step-by-step trials fails at the same rate on real closed-track staged hazards as a planner tested only on historical log replay—or if generated laser depth sensor returns contradict physical occlusion geometry—then the neural simulator is not closing the long-tail validation gap.",
       "source_sha256": "5a7a4954b1a595a5"
     },
     {
@@ -239,7 +239,7 @@
       "maturity": "deploying",
       "fundamental_limit": "boundary_constraint",
       "what_changed": "Instead of stepping stiff partial differential equations forward on a fine grid for hours on a supercomputer—or emitting one blurred deterministic average—scientific world models learn a probabilistic transition operator on multi-scale meshes that samples sharp, physically coherent ensemble trajectories in minutes.",
-      "academia_signal": "Computational physics and scientific ML formalize learned PDE and Earth-system emulators on spherical meshes and multi-scale graphs, proving that deterministic mean-squared-error step-by-step trials blur fine turbulence over long horizons unless probabilistic ensemble sampling or conservation constraints are built into the transition operator.",
+      "academia_signal": "Computational physics and scientific ML formalize learned physical-flow equation and Earth-system emulators on spherical meshes and multi-scale graphs, proving that deterministic mean-squared-error step-by-step trials blur fine turbulence over long horizons unless probabilistic ensemble sampling or conservation constraints are built into the transition operator.",
       "industrial_lab_signal": "Google DeepMind's GraphCast and diffusion-based GenCast generate 15-day global ensemble forecasts (0.25-degree resolution, >80 variables) in 8 minutes—beating ECMWF ENS on 97.4% of 1,320 evaluated targets—while GenBio AI's AIDO Cell Simulator extends multi-scale world modeling to cellular perturbation dynamics.",
       "industry_signal": "National meteorological agencies, renewable-grid operators, insurers, and biotech R&D teams adopt learned scientific world models for orders-of-magnitude faster ensemble risk sweeps, yet keep traditional physics solvers and wet-lab assays as ground-truth anchors whenever regimes drift outside historical reanalysis or assay distributions.",
       "gap_diagnosis": "Data-driven scientific simulators slash inference time from supercomputer hours to minutes, but because they are trained on historical reanalysis rather than exact governing conservation laws, they can violate mass/energy balance or under-predict unprecedented climate or biological perturbations.",
@@ -253,10 +253,10 @@
       "maturity": "emerging",
       "fundamental_limit": "incentive_or_proxy_gap",
       "what_changed": "Instead of letting a language agent hallucinate future environment outcomes in free-form text or grade its own plans, executable world-model systems synthesize explicit code transitions (or train on execution traces) and revise the model whenever real environment feedback produces a counterexample.",
-      "academia_signal": "Recent LLM-agent research decomposes language models across four world-model roles—state inference, policy, transition prediction, and reward evaluation—showing that verbal chain-of-thought self-evaluation suffers from systematic blind spots unless grounded in executable code or external counterexample checks (WorldCoder, RAP, CWM).",
-      "industrial_lab_signal": "Labs train execution-trace models (such as CWM 32B) and code-synthesizing world models that write explicit Python transition simulators, revise them on observed counterexamples, and run tree search inside deterministic sandboxes before touching real software or robot APIs.",
+      "academia_signal": "Recent large language model-agent research decomposes language models across four world-model roles—state inference, policy, transition prediction, and reward evaluation—showing that verbal chain-of-thought self-evaluation suffers from systematic blind spots unless grounded in executable code or external counterexample checks (WorldCoder, RAP, CWM).",
+      "industrial_lab_signal": "Labs train execution-trace models (such as CWM 32B) and code-synthesizing world models that write explicit Python transition simulators, revise them on observed counterexamples, and run tree search inside deterministic sandboxes before touching real software or robot live tool connections.",
       "industry_signal": "Coding, browser, and enterprise workflow agents achieve high reliability in reversible, test-verifiable software sandboxes (git repos, containers, unit tests), yet break down in open-ended enterprise workflows where internal state transitions are undocumented and self-judging agents hallucinate task completion.",
-      "gap_diagnosis": "Asking an LLM to simulate complex state transitions purely in prose turns every step-by-step trial into an unchecked proxy guess, whereas compiling the agent's beliefs into executable code exposes exact counterexamples—but only in domains whose rules can be cleanly formalized.",
+      "gap_diagnosis": "Asking an large language model to simulate complex state transitions purely in prose turns every step-by-step trial into an unchecked proxy guess, whereas compiling the agent's beliefs into executable code exposes exact counterexamples—but only in domains whose rules can be cleanly formalized.",
       "disproof_test": "If an agent that compiles and revises executable world-model code fails to catch state-transition bugs more often than a pure prose chain-of-thought planner on multi-step puzzle or software tasks, then executable grounding is not closing the self-evaluation gap.",
       "source_sha256": "81a2757840a207f8"
     },
@@ -311,7 +311,7 @@
       "what_changed": "Generative training replaces curved stochastic diffusion schedules with linear conditional flow matching (optimal-transport paths) run inside compressed compact internal grids.",
       "academia_signal": "MIT 6.S184 (IAP 2026) proves that conditional flow matching recovers the exact marginal velocity field via single-pair squared error and that straighter optimal-transport paths slash ODE discretization error.",
       "industrial_lab_signal": "Image, video, and audio foundation models (Flux, SD3, Sora-class compact internal flows) migrated from curved variance-preserving diffusion schedules to rectified/optimal-transport flow matching in compressed compact internal spaces.",
-      "industry_signal": "Production creative and simulation APIs cut inference latency by 5x–10x by pairing straight flow paths with compact internal autoencoders, hitting new ceilings only where autoencoder bottlenecks erase fine text or geometry.",
+      "industry_signal": "Production creative and simulation live tool connections cut inference latency by 5x–10x by pairing straight flow paths with compact internal autoencoders, hitting new ceilings only where autoencoder bottlenecks erase fine text or geometry.",
       "gap_diagnosis": "Marketing claims '1-step generation' everywhere, while MIT 6.S184 shows that path crossings still create local curvature unless straightened by reflow/distillation, and autoencoder compression permanently caps fine detail.",
       "disproof_test": "Falsified if a 4-step straight-path Euler solver shows higher endpoint error than a 50-step curved schedule on non-crossing paths, or plateaus when random pair crossings remain un-reflowed.",
       "source_sha256": "195b38f24488405d"
@@ -324,7 +324,7 @@
       "fundamental_limit": "information",
       "what_changed": "Visuomotor policies generate multi-step action chunks from conditional diffusion/flow distributions instead of regressing one mean action per frame.",
       "academia_signal": "MIT 6.4210 (Fall 2026) explains why standard MSE behavior cloning averages incompatible human demonstrations (going left vs. right around an obstacle) straight into collisions, while conditional diffusion/flow action chunks sample one coherent mode.",
-      "industrial_lab_signal": "Robotics foundation labs combine Vision-Language-Action (VLA) backbones with flow-matching / diffusion action heads predicting 16–50 step chunks at 10–50 Hz.",
+      "industrial_lab_signal": "Robotics foundation labs combine Vision-Language-Action (vision-to-action robot controller) backbones with flow-matching / diffusion action heads predicting 16–50 step chunks at 10–50 Hz.",
       "industry_signal": "Warehouse and kitchen manipulation pilots see major gains on deformable objects (folding cloth, pouring) from multimodal action chunks, yet still fail sharply outside camera viewpoints and demo support.",
       "gap_diagnosis": "Demo videos show fluid bimanual dexterity in familiar lab kitchens, while first-principles analysis highlights that generative imitation still lacks out-of-distribution physics recovery and struggles when latency lags fast contact.",
       "disproof_test": "Falsified if plain squared-error regression matches multimodal diffusion policy on a branching two-way obstacle task, or if generative sampling fails to outperform MSE on single-solution rail tasks.",
@@ -395,7 +395,7 @@
       "what_changed": "Replace dense frozen-encoder late adapters with native early-fusion patch projection into sparse modality-agnostic Mixture-of-Experts, paired with LoRA/quantization/linear-attention serving and OGR modality rebalancing.",
       "academia_signal": "Scaling-law studies (Shukor et al., ICCV 2025 Oral, arXiv:2504.07951; Multimodal Data Mixtures, arXiv:2610.14423) establish that native early-fusion models follow text-like power laws (L proportional to C^-0.049) and modality-agnostic MoE outperforms modality-aware MoE, while OGR theory explains why faster modalities starve slower ones.",
       "industrial_lab_signal": "Frontier labs (Meta Llama 4 herd, Apple MLR, Chameleon, MoMa) are moving from bolted-on frozen vision encoders toward native early-fusion sparse MoE transformers paired with low-bit quantization and chunked linear attention for long-context multimodal serving.",
-      "industry_signal": "Mid-size enterprise teams still overwhelmingly ship adapter-bolted frozen LLMs (LoRA + CLIP/SigLIP) because training native early-fusion models from scratch demands massive balanced multimodal mixtures and specialized MoE serving infrastructure.",
+      "industry_signal": "Mid-size enterprise teams still overwhelmingly ship adapter-bolted frozen large language models (LoRA + CLIP/SigLIP) because training native early-fusion models from scratch demands massive balanced multimodal mixtures and specialized MoE serving infrastructure.",
       "gap_diagnosis": "Labs prove native early fusion eliminates separate image encoders at massive pretraining budgets, while production teams with modest data budgets still see severe modality starvation and serving memory bottlenecks unless they use adapters, quantization, or adaptive rebalancing.",
       "disproof_test": "If modality-aware fixed-silo MoE consistently beat modality-agnostic unified MoE at matched active math operations, or if dense full-precision models matched sparse quantized serving throughput at long multimodal context lengths, this architecture shift would fail.",
       "source_sha256": "a50fd163829fd174"
@@ -416,16 +416,16 @@
     },
     {
       "slug": "multimodal-rlvr-explainability-safety",
-      "title": "Multimodal RLVR, Grounded Explainability & Cross-Modal Jailbreaks",
+      "title": "Multimodal pass-fail checked training, Grounded Explainability & Cross-Modal Jailbreaks",
       "theme_id": "multimodal_grounding_fusion_and_new_senses",
       "maturity": "inflecting",
       "fundamental_limit": "incentive_or_proxy_gap",
       "what_changed": "Augment outcome-only multimodal GRPO with explicit visual-grounding rewards (bounding-box IoU, constrained semantic grounding), domain-scarcity reweighting, retrieval-cited explanations (xHAIM), and indirect human-debugging tests (MultiViz).",
-      "academia_signal": "2025–2026 multimodal RL research exposes 'visual bypass' and 'reward-oracle mismatch' in RLVR (EMNLP 2026 Findings, arXiv:2607.09492: 4.7x format-reward gain for only 1.1x accuracy gain on Chart VQA), prompting Faithful GRPO (arXiv:2604.08476), Domain-Aware GRPO (QoQ-Med), and indirect human-task quantification (MultiViz).",
+      "academia_signal": "2025–2026 multimodal RL research exposes 'visual bypass' and 'reward-oracle mismatch' in pass-fail checked training (EMNLP 2026 Findings, arXiv:2607.09492: 4.7x format-reward gain for only 1.1x accuracy gain on Chart VQA), prompting Faithful GRPO (arXiv:2604.08476), Domain-Aware GRPO (QoQ-Med), and indirect human-task quantification (MultiViz).",
       "industrial_lab_signal": "Labs extend DeepSeek-R1 style GRPO into vision-language reasoning with composite accuracy, spatial IoU grounding, and rubric-based perception rewards (QoQ-Med, RuCL ICML 2026), while discovering that ASCII/visual jailbreaks (ArtPrompt) bypass text-only safety alignment.",
-      "industry_signal": "Clinical and regulated enterprises find that zero-shot LLMs collapse on prospective quantitative tasks (44.7% AUC on ICU Length-of-Stay >7d in MIMIC-IV) and require retrieval-grounded citation pipelines like xHAIM (96.7–98.6% pathology AUC) before clinicians will act on explanations.",
-      "gap_diagnosis": "Labs celebrate higher multimodal RLVR benchmark scores, while 2026 EMNLP reward-hacking audits and clinical xHAIM results prove that outcome-only rewards let models bypass visual evidence and produce plausible-sounding but unfaithful rationales.",
-      "disproof_test": "If outcome-only multimodal RLVR never exhibited visual bypass or reward-oracle divergence at scale, and if ungrounded explanations matched retrieval-cited xHAIM/MultiViz debugging lift, explicit visual-grounding rewards and indirect human audits would be unnecessary.",
+      "industry_signal": "Clinical and regulated enterprises find that zero-shot large language models collapse on prospective quantitative tasks (44.7% AUC on ICU Length-of-Stay >7d in MIMIC-IV) and require retrieval-grounded citation pipelines like xHAIM (96.7–98.6% pathology AUC) before clinicians will act on explanations.",
+      "gap_diagnosis": "Labs celebrate higher multimodal pass-fail checked training benchmark scores, while 2026 EMNLP reward-hacking audits and clinical xHAIM results prove that outcome-only rewards let models bypass visual evidence and produce plausible-sounding but unfaithful rationales.",
+      "disproof_test": "If outcome-only multimodal pass-fail checked training never exhibited visual bypass or reward-oracle divergence at scale, and if ungrounded explanations matched retrieval-cited xHAIM/MultiViz debugging lift, explicit visual-grounding rewards and indirect human audits would be unnecessary.",
       "source_sha256": "137b083e4bdf7af3"
     },
     {
@@ -504,7 +504,7 @@
   "commercial_opportunities": {
     "who_buys": "Factory automation teams, warehouse logistics operators, autonomous vehicle fleets, surgical and lab robotics builders, and industrial simulation vendors.",
     "winning_products": "Contact-safe robot control stacks, physics-verified 3D world simulators for rare-event stress testing, and low-delay camera-anchored navigation kits.",
-    "moat_vs_commodity": "Pretty video demos with no physical grounding commoditize; closed-loop control libraries with proven low jam and crash rates win long-term industrial contracts.",
+    "moat_vs_commodity": "Pretty video demos with no physical grounding make cheap to copy; closed-loop control libraries with proven low jam and crash rates win long-term industrial contracts.",
     "value_driver": "Buyers pay for higher uptime, fewer damaged parts, and safe operation alongside human workers without constant remote rescue."
   },
   "sources": [
@@ -515,7 +515,7 @@
     },
     {
       "path": "research/deep-surveys/world-models-and-embodied-physical-control.md",
-      "sha256": "19360e50a5c3691ed8d2f0145f3a4fa329e30772afe428ec61177e3da53605e4",
+      "sha256": "7d475d92d66219c67a18dde8bf20afe68bd32cdbc032cc628955e4480b29d23e",
       "inspection_scope": "complete_source_read"
     }
   ]

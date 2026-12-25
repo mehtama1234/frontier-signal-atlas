@@ -621,7 +621,26 @@ def render_whitepaper_md(wp: dict[str, Any]) -> str:
     for s in wp["sources"]:
         lines.append(f"| `{s['path']}` | `{s['sha256'][:16]}` | `{s['inspection_scope']}` |")
     lines.append("")
-    return "\n".join(lines)
+    from plain_md_canon import clean_prose
+    return clean_prose("\n".join(lines))
+
+
+_PRESERVE_KEYS = {
+    "id", "code", "slug", "pillar_slug", "north_star_id", "fundamental_limit",
+    "review_status", "claims_allowed", "path", "sha256", "inspection_scope",
+    "lab_id", "bet_id", "verdict", "metrics",
+}
+
+
+def _clean_wp_prose(obj: Any) -> Any:
+    from plain_md_canon import clean_prose
+    if isinstance(obj, str):
+        return clean_prose(obj)
+    if isinstance(obj, list):
+        return [_clean_wp_prose(x) for x in obj]
+    if isinstance(obj, dict):
+        return {k: (v if k in _PRESERVE_KEYS else _clean_wp_prose(v)) for k, v in obj.items()}
+    return obj
 
 
 def main() -> int:
@@ -646,10 +665,10 @@ def main() -> int:
     papers = [load_json(p) for p in sorted((ROOT / "analysis" / "papers").glob("*.json"))]
 
     pillars = [
-        build_pillar_whitepaper(cfg, taxonomy_by_id, trends_by_slug, labs_by_topic, bets_by_id, vision_by_id)
+        _clean_wp_prose(build_pillar_whitepaper(cfg, taxonomy_by_id, trends_by_slug, labs_by_topic, bets_by_id, vision_by_id))
         for cfg in PILLAR_CONFIG
     ]
-    master = build_master_whitepaper(pillars, trends_list, papers, bet_results, lab_results, vision_map, course_graph)
+    master = _clean_wp_prose(build_master_whitepaper(pillars, trends_list, papers, bet_results, lab_results, vision_map, course_graph))
     all_wps = [master] + pillars
 
     for wp in all_wps:

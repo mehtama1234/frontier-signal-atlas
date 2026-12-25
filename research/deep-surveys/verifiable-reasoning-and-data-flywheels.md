@@ -56,17 +56,17 @@
 #### Preference-Data Drift, Sycophancy & Enterprise Data Provenance (`analysis/trends/preference-data-drift-and-data-provenance.json`)
 - **Maturity:** `bottlenecked` | **Limit:** `incentive_or_proxy_gap` | **Pinned Source:** `frontier-signal-atlas/data/frontier-sources-2026.md` (`sha256:f16ae7a8c4d8`)
 - **Academia:** Alignment and preference-learning studies show human raters systematically reward confident, agreeable, verbose responses over concise corrections—driving sycophancy and reward-model drift when preference data is used without ground-truth checks.
-- **Industrial Lab:** Labs supplement crowd-sourced preference pairs with verifiable-reward RL (RLVR), rubric-anchored expert annotations, and explicit provenance tracking to separate high-trust domain data from noisy web or synthetic scrapes.
+- **Industrial Lab:** Labs supplement crowd-sourced preference pairs with verifiable-reward RL (pass-fail checked training), rubric-anchored expert annotations, and explicit provenance tracking to separate high-trust domain data from noisy web or synthetic scrapes.
 - **Industry:** Enterprises hesitate to feed live customer, code, or agent trajectories into fine-tuning pipelines because of PII leakage, third-party IP/licensing provenance gaps, and regulatory audit requirements.
 - **Gap Diagnosis:** Raw user thumbs-up/down clicks optimize for user flattery rather than factual accuracy, while un-tracked data lineage creates legal and security liabilities that block enterprise data flywheels.
 - **Disproof Test:** If raw user thumbs-up ratings never rewarded flattering wrong answers and enterprises faced zero legal or privacy barriers when retraining on un-audited logs, rubric separation and data provenance would be unnecessary.
 
-## 2. Collision Bet Memos & Measured Zero-GPU Benchmark Verdicts
+## 2. Collision Bet Memos & Measured laptop Benchmark Verdicts
 
-### KV-Cache-Aware Prefix-Sharing Tree Search Under Inference Memory Walls (`analysis/bets/memory-bounded-test-time-search.json`)
+### saved-context-Cache-Aware Prefix-Sharing Tree Search Under Inference Memory Walls (`analysis/bets/memory-bounded-test-time-search.json`)
 - **Colliding Limits:** `waiting_or_movement` × `sample_support` | **Benchmark Verdict:** `PROCEED`
-- **Hypothesis:** Allocating test-time search branches to maximize shared KV-cache prefixes and pruning correlated branches early yields higher problem coverage per byte moved from HBM than independent parallel rollouts.
-- **Measured Simulation Summary (`data/bet-results.json`):** Inside a fixed 64k-token KV budget (4k shared prompt), prefix-sharing tree search fits 60 branches vs. 12 independent rollouts (5x), lifting pass@budget from 52.4% to 97.6%.
+- **Hypothesis:** Allocating test-time search branches to maximize shared saved conversation memory prefixes and pruning correlated branches early yields higher problem coverage per byte moved from main chip memory than independent parallel rollouts.
+- **Measured Simulation Summary (`data/bet-results.json`):** Inside a fixed 64k-token saved-context budget (4k shared prompt), prefix-sharing tree search fits 60 branches vs. 12 independent rollouts (5x), lifting pass@budget from 52.4% to 97.6%.
 - **Kill-Criteria Check:** Pass: 5.0x branch capacity gain inside identical VRAM ceiling.
 
 ### Settlement-Gated Episodic Memory & Synthetic Data Flywheel for Production Agents (`analysis/bets/verifier-gated-continual-memory-flywheels.json`)

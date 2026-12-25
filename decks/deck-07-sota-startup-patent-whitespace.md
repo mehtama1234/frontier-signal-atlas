@@ -48,7 +48,7 @@
 
 **Base language programs face rapid price drops; durable profit builds up in checking, safety, power, and real-world sensor layers.**
 
-- Shrinking-margin layers: Thin chat wrappers, unchecked base programs, and plain chip rentals
+- Shrinking-margin layers: Thin chat thin chat apps, unchecked base programs, and plain chip rentals
 - Lasting layer: Exact pass-fail checks and tool permission locks that prevent costly errors
 - Lasting layer: Memory-first routing and 800-volt power control cutting bills 3x to 4x right away
 - Lasting layer: Physical robot safety shields, touch sensors, and automated lab data loops
