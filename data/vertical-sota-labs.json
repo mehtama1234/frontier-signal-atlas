@@ -1,0 +1,50 @@
+{
+  "schema_version": "vertical-sota-labs.v1",
+  "review_status": "draft_awaiting_meaning_review",
+  "claims_allowed": false,
+  "labs_passed": 3,
+  "labs": [
+    {
+      "lab_id": "lab_sota_energy_grid",
+      "vertical": "Energy, Grid & Storage Control",
+      "topic": "Hard-capped look-ahead battery dispatch vs. naive threshold dispatch",
+      "fundamental_limit": "boundary_constraint",
+      "metrics": {
+        "transformer_cap_mw": 10.0,
+        "naive_cap_violations": 4,
+        "safe_cap_violations": 0,
+        "naive_peak_mw": 10.35,
+        "safe_peak_mw": 10.0
+      },
+      "takeaway": "Naive threshold dispatch violated the 10 MW transformer cap 4 times (peak 10.35 MW), while look-ahead constrained dispatch pre-charged within headroom and held violations to 0 (peak 10.00 MW)."
+    },
+    {
+      "lab_id": "lab_sota_sensing_edge",
+      "vertical": "Physical Sensing & Edge AI",
+      "topic": "Event-driven sparse sensing + SRAM patch slicing vs. dense full-frame edge processing",
+      "fundamental_limit": "waiting_or_movement",
+      "metrics": {
+        "sram_ceiling_kb": 256.0,
+        "dense_peak_sram_kb": 512.0,
+        "sliced_peak_sram_kb": 64.0,
+        "event_compute_reduction_x": 15.41,
+        "uncalibrated_mean_drift": 0.999,
+        "recalibrated_mean_drift": 0.049
+      },
+      "takeaway": "Patch-sliced low-bit scheduling cut peak memory from 512.0 KB (overflows 256 KB SRAM) to 64.0 KB, event-driven sensing reduced pixel work 15.41x, and periodic drift recalibration cut mean sensor error from 0.999 to 0.049."
+    },
+    {
+      "lab_id": "lab_sota_nature_bio",
+      "vertical": "Nature, Climate, Bio & Materials",
+      "topic": "Closed-loop physics pre-screen + pass/fail wet-lab selection vs. open-loop generative ranking",
+      "fundamental_limit": "sample_support",
+      "metrics": {
+        "wet_lab_runs_budget": 100,
+        "open_loop_realized_hits": 25,
+        "closed_loop_realized_hits": 100,
+        "hit_rate_lift_x": 4.0
+      },
+      "takeaway": "Open-loop ranking on positive-only literature yielded 25/100 real lab hits, while physics pre-screening plus failure-logged selection reached 100/100 hits (4.0x lift)."
+    }
+  ]
+}
