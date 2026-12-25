@@ -270,7 +270,7 @@ def whitespace_quadrant_figure(n: int) -> str:
   <circle cx="114" cy="226" r="5.5" fill="#8b7d72"/><text x="126" y="230" font-size="11" fill="#4f433b" font-family="-apple-system,sans-serif">Generic Chat Wrappers</text>
   <circle cx="136" cy="254" r="5.5" fill="#8b7d72"/><text x="148" y="258" font-size="11" fill="#4f433b" font-family="-apple-system,sans-serif">Basic Prompt Filters</text>
   <circle cx="122" cy="282" r="5.5" fill="#8b7d72"/><text x="134" y="286" font-size="11" fill="#4f433b" font-family="-apple-system,sans-serif">Raw GPU Rental &amp; Autocomplete</text>
-  <circle cx="354" cy="58" r="5.5" fill="#246a62"/><text x="366" y="62" font-size="10.5" font-weight="700" fill="#2c221e" font-family="-apple-system,sans-serif">Failed-Run Lab Loops</text>
+  <circle cx="354" cy="58" r="5.5" fill="#2c221e"/><text x="366" y="62" font-size="10.5" font-weight="700" fill="#2c221e" font-family="-apple-system,sans-serif">Failed-Run Lab Loops</text>
   <circle cx="354" cy="82" r="5.5" fill="#b85d3b"/><text x="366" y="86" font-size="10.5" font-weight="700" fill="#2c221e" font-family="-apple-system,sans-serif">Domain Pass-Fail Checkers</text>
   <circle cx="354" cy="106" r="5.5" fill="#b85d3b"/><text x="366" y="110" font-size="10.5" font-weight="700" fill="#2c221e" font-family="-apple-system,sans-serif">Change-Authority Maps</text>
   <circle cx="354" cy="130" r="5.5" fill="#b85d3b"/><text x="366" y="134" font-size="10.5" font-weight="700" fill="#2c221e" font-family="-apple-system,sans-serif">Contact-Safe Robots</text>
@@ -306,17 +306,17 @@ def horizon_timeline_figure(n: int) -> str:
   <text x="442" y="120" font-size="11.5" fill="#2c221e" font-family="-apple-system,sans-serif">routing per watt &amp; task</text>
 
   <rect x="20" y="148" width="190" height="68" rx="6" fill="#fffdf9" stroke="#d5c7b4"/>
-  <text x="32" y="168" font-size="10.5" font-weight="700" fill="#246a62" font-family="-apple-system,sans-serif">VERIFICATION &amp; AGENTS</text>
+  <text x="32" y="168" font-size="10.5" font-weight="700" fill="#4f433b" font-family="-apple-system,sans-serif">VERIFICATION &amp; AGENTS</text>
   <text x="32" y="186" font-size="11.5" fill="#2c221e" font-family="-apple-system,sans-serif">Exact pass-fail checks</text>
   <text x="32" y="202" font-size="11.5" fill="#2c221e" font-family="-apple-system,sans-serif">&amp; locked tool badges</text>
 
   <rect x="225" y="148" width="190" height="68" rx="6" fill="#fffdf9" stroke="#b85d3b"/>
-  <text x="237" y="168" font-size="10.5" font-weight="700" fill="#246a62" font-family="-apple-system,sans-serif">VERIFICATION &amp; AGENTS</text>
+  <text x="237" y="168" font-size="10.5" font-weight="700" fill="#4f433b" font-family="-apple-system,sans-serif">VERIFICATION &amp; AGENTS</text>
   <text x="237" y="186" font-size="11.5" fill="#2c221e" font-family="-apple-system,sans-serif">Multi-agent handoffs &amp;</text>
   <text x="237" y="202" font-size="11.5" fill="#2c221e" font-family="-apple-system,sans-serif">tamper-proof test specs</text>
 
   <rect x="430" y="148" width="190" height="68" rx="6" fill="#fffdf9" stroke="#d5c7b4"/>
-  <text x="442" y="168" font-size="10.5" font-weight="700" fill="#246a62" font-family="-apple-system,sans-serif">VERIFICATION &amp; AGENTS</text>
+  <text x="442" y="168" font-size="10.5" font-weight="700" fill="#4f433b" font-family="-apple-system,sans-serif">VERIFICATION &amp; AGENTS</text>
   <text x="442" y="186" font-size="11.5" fill="#2c221e" font-family="-apple-system,sans-serif">Checked software OS &amp;</text>
   <text x="442" y="202" font-size="11.5" fill="#2c221e" font-family="-apple-system,sans-serif">signed financial-grade logs</text>
 
@@ -355,7 +355,7 @@ def moat_matrix_figure(n: int) -> str:
         dots = []
         for col_i, score in enumerate((v1, v2, v3, v4)):
             cx = 272 + col_i * 96
-            fill = "#b85d3b" if score == 3 else ("#246a62" if score == 2 else "#d5c7b4")
+            fill = "#b85d3b" if score == 3 else ("#4f433b" if score == 2 else "#d5c7b4")
             lbl = "Primary" if score == 3 else ("Support" if score == 2 else "Low")
             dots.append(f'<rect x="{cx - 34}" y="{y - 12}" width="68" height="22" rx="11" fill="{fill}" fill-opacity="0.18" stroke="{fill}"/><text x="{cx}" y="{y + 3}" text-anchor="middle" font-size="10.5" font-weight="700" fill="#2c221e" font-family="-apple-system,sans-serif">{lbl}</text>')
         y_rows.append(f'<rect x="16" y="{y - 20}" width="608" height="36" rx="4" fill="{bg}"/><text x="28" y="{y + 4}" font-size="11.5" font-weight="700" fill="#2c221e" font-family="-apple-system,sans-serif">{name}</text>{"".join(dots)}')
@@ -383,7 +383,7 @@ def diligence_flow_figure(n: int) -> str:
     nodes = []
     for i, (num, title, desc) in enumerate(steps):
         y = 22 + i * 58
-        accent = "#b85d3b" if i in (0, 3) else "#246a62"
+        accent = "#b85d3b" if i in (0, 3) else "#4f433b"
         conn = f'<line x1="42" y1="{y + 38}" x2="42" y2="{y + 56}" stroke="#8b7d72" stroke-width="1.5" stroke-dasharray="3 2"/>' if i < 4 else ""
         nodes.append(
             f'<circle cx="42" cy="{y + 20}" r="16" fill="{accent}" fill-opacity="0.14" stroke="{accent}" stroke-width="1.5"/>'

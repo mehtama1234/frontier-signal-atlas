@@ -95,7 +95,7 @@ function WhitespaceQuadrantChart() {
       <circle cx="372" cy="116" r="7" fill="#b85d3b" /><text x="384" y="120" fontSize="11.5" fontWeight="700" fill="#2c221e">Change-Authority Maps</text>
       <circle cx="486" cy="138" r="7" fill="#b85d3b" /><text x="498" y="142" fontSize="11.5" fontWeight="700" fill="#2c221e">Tool Locks &amp; Audits</text>
       <circle cx="376" cy="148" r="7" fill="#b85d3b" /><text x="388" y="152" fontSize="11.5" fontWeight="700" fill="#2c221e">Contact-Safe Robots</text>
-      <circle cx="458" cy="64" r="7" fill="#246a62" /><text x="470" y="68" fontSize="11.5" fontWeight="700" fill="#2c221e">Failed-Run Lab Loops</text>
+      <circle cx="458" cy="64" r="7" fill="#2c221e" /><text x="470" y="68" fontSize="11.5" fontWeight="700" fill="#2c221e">Failed-Run Lab Loops</text>
     </svg>
   );
 }
@@ -154,7 +154,7 @@ function MoatMatrixChart() {
               <td style={{ padding: "6px 4px", fontWeight: 700 }}>{r.name}</td>
               {r.scores.map((s, idx) => (
                 <td key={idx} style={{ textAlign: "center", padding: "6px 4px" }}>
-                  <span style={{ padding: "2px 7px", borderRadius: "999px", fontSize: "10.5px", fontWeight: 700, background: s === "Primary" ? "rgba(184,93,59,0.18)" : s === "Support" ? "rgba(36,106,98,0.15)" : "#efe7dc", color: s === "Primary" ? "#a64b2a" : "#2c221e" }}>
+                  <span style={{ padding: "2px 7px", borderRadius: "999px", fontSize: "10.5px", fontWeight: 700, background: s === "Primary" ? "rgba(184,93,59,0.18)" : s === "Support" ? "rgba(79,67,59,0.14)" : "#efe7dc", color: s === "Primary" ? "#a64b2a" : "#2c221e" }}>
                     {s}
                   </span>
                 </td>
@@ -182,8 +182,8 @@ function EnergySensingDiagram() {
       <text x="290" y="128" textAnchor="middle" fontSize="11" fill="#2c221e">3D cameras, tactile,</text>
       <text x="290" y="146" textAnchor="middle" fontSize="11" fill="#2c221e">neural &amp; bio assays</text>
       <line x1="368" y1="136" x2="403" y2="136" stroke="#2c221e" strokeWidth="1.8" />
-      <rect x="405" y="76" width="155" height="120" rx="8" fill="#faf6f0" stroke="#246a62" strokeWidth="1.4" />
-      <text x="482" y="106" textAnchor="middle" fontSize="12" fontWeight="700" fill="#246a62">B. Closed-Loop Check</text>
+      <rect x="405" y="76" width="155" height="120" rx="8" fill="#faf6f0" stroke="#4f433b" strokeWidth="1.4" />
+      <text x="482" y="106" textAnchor="middle" fontSize="12" fontWeight="700" fill="#2c221e">B. Closed-Loop Check</text>
       <text x="482" y="128" textAnchor="middle" fontSize="11" fill="#5c4e45">Logs both pass &amp; fail</text>
       <text x="482" y="146" textAnchor="middle" fontSize="11" fill="#5c4e45">runs into training data</text>
       <path d="M 482 196 L 482 228 L 97 228 L 97 196" fill="none" stroke="#8b7d72" strokeWidth="1.3" strokeDasharray="5 4" />
