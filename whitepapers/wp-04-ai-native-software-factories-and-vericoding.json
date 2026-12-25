@@ -290,7 +290,7 @@
     },
     {
       "path": "research/deep-surveys/ai-native-software-factories-and-vericoding.md",
-      "sha256": "9c05add4f6ce3e657c5e24f02cb1801972c221b13bc4336885ae602e21de2108",
+      "sha256": "30e7967c376457abf4a27448574b399cf86828dfceb440b25f6ce0160d67ff2b",
       "inspection_scope": "complete_source_read"
     }
   ]

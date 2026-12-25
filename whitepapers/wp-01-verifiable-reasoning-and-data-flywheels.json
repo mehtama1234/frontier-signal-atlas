@@ -261,7 +261,7 @@
     },
     {
       "path": "research/deep-surveys/verifiable-reasoning-and-data-flywheels.md",
-      "sha256": "41d796132ca95a4ad5ad216b8f561af14cbea6cc8650b8b526bae4484332f6ce",
+      "sha256": "1b6a4faf2a2c814c0e28b09f2a36e1f49280099ead6afa69c31aef6fd399a811",
       "inspection_scope": "complete_source_read"
     }
   ]

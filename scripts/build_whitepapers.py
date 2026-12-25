@@ -324,7 +324,7 @@ def build_pillar_whitepaper(
 
     pillar_subtitles = {
         "verifiable-reasoning-and-data-flywheels": "When a system tries more guesses against a loose grader, it learns to game the score instead of solving the task — unless an exact pass-fail test checks every answer.",
-        "memory-bandwidth-serving-and-hardware-codesign": "Modern AI chips finish math far faster than memory wires can feed them, so shrinking bytes moved and splitting prompt reading from word writing unlocks real speed.",
+        "memory-bandwidth-serving-and-hardware-codesign": "Modern AI chips finish math far faster than memory wires can feed them, so shrinking bytes moved and splitting prompt reading from word writing delivers real speed.",
         "world-models-and-embodied-physical-control": "Stiff motion plans jam on tiny real-world bumps and long unchecked video guesses drift; short lookahead, live camera checks, and gentle force limits keep robots safe.",
         "ai-native-software-factories-and-vericoding": "Writing code ten times faster only jams human review until every change passes clear ownership rules, automated checks, and safe test rooms.",
         "alignment-interpretability-and-tool-safety": "Polite instructions can always be talked around; lasting safety comes from hard permission locks, spending caps, and signed records on every live tool.",

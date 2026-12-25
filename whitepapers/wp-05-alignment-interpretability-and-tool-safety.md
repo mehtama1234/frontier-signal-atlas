@@ -90,4 +90,4 @@ Reading hidden patterns inside a model can spot strange behavior early, yet it s
 | Pinned Source | SHA-256 (prefix) | Inspection Scope |
 |---|---|---|
 | `mml/alignment-interpretability-and-tool-safety.json` | `886e7d324d40206c` | `complete_source_read` |
-| `research/deep-surveys/alignment-interpretability-and-tool-safety.md` | `6cde99c799e15f48` | `complete_source_read` |
+| `research/deep-surveys/alignment-interpretability-and-tool-safety.md` | `a5911cd1852a414c` | `complete_source_read` |

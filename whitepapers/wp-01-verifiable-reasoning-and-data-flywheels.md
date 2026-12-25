@@ -87,4 +87,4 @@ Extra guesses help only when a strict check separates right answers from clever 
 | Pinned Source | SHA-256 (prefix) | Inspection Scope |
 |---|---|---|
 | `mml/verifiable-reasoning-and-data-flywheels.json` | `4d38e8092a838be2` | `complete_source_read` |
-| `research/deep-surveys/verifiable-reasoning-and-data-flywheels.md` | `41d796132ca95a4a` | `complete_source_read` |
+| `research/deep-surveys/verifiable-reasoning-and-data-flywheels.md` | `1b6a4faf2a2c814c` | `complete_source_read` |

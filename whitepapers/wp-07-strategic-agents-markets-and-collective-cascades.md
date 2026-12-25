@@ -85,4 +85,4 @@ When every agent adjusts its price or choice by watching its neighbors, small ra
 | Pinned Source | SHA-256 (prefix) | Inspection Scope |
 |---|---|---|
 | `mml/strategic-agents-markets-and-collective-cascades.json` | `8ca8c5d257e9a6d2` | `complete_source_read` |
-| `research/deep-surveys/strategic-agents-markets-and-collective-cascades.md` | `bc233cdad9be7375` | `complete_source_read` |
+| `research/deep-surveys/strategic-agents-markets-and-collective-cascades.md` | `491168332a6db29a` | `complete_source_read` |

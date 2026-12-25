@@ -574,7 +574,7 @@
         },
         {
           "path": "research/deep-surveys/verifiable-reasoning-and-data-flywheels.md",
-          "sha256": "41d796132ca95a4ad5ad216b8f561af14cbea6cc8650b8b526bae4484332f6ce",
+          "sha256": "1b6a4faf2a2c814c0e28b09f2a36e1f49280099ead6afa69c31aef6fd399a811",
           "inspection_scope": "complete_source_read"
         }
       ],
@@ -812,7 +812,7 @@
         },
         {
           "path": "research/deep-surveys/memory-bandwidth-serving-and-hardware-codesign.md",
-          "sha256": "d0c3ef5d9b9350be4615c14366c2af54bd0c3fc12a7433337c29fbc4dfd25eeb",
+          "sha256": "582a41ae0294b96d97e7ae6f0edbf9e83b38d20a1340af31417b39c08d93f5e8",
           "inspection_scope": "complete_source_read"
         }
       ],
@@ -1048,7 +1048,7 @@
         },
         {
           "path": "research/deep-surveys/ai-native-software-factories-and-vericoding.md",
-          "sha256": "9c05add4f6ce3e657c5e24f02cb1801972c221b13bc4336885ae602e21de2108",
+          "sha256": "30e7967c376457abf4a27448574b399cf86828dfceb440b25f6ce0160d67ff2b",
           "inspection_scope": "complete_source_read"
         }
       ],
@@ -1288,7 +1288,7 @@
         },
         {
           "path": "research/deep-surveys/world-models-and-embodied-physical-control.md",
-          "sha256": "19360e50a5c3691ed8d2f0145f3a4fa329e30772afe428ec61177e3da53605e4",
+          "sha256": "8a5fb9f006f1f7ee8de95624f98988aeba12ec1c181656fc6610562a711e6a2e",
           "inspection_scope": "complete_source_read"
         }
       ],
@@ -1523,7 +1523,7 @@
         },
         {
           "path": "research/deep-surveys/geometry-invariants-and-scientific-discovery.md",
-          "sha256": "05e1c3685eb2ae60512f820a5dea76b42e93f0025b538f31571f608611cdc320",
+          "sha256": "73be8c075c7b431caca46892ca3b39ee92ae0621732c8566b41c3e240fac504d",
           "inspection_scope": "complete_source_read"
         }
       ],
