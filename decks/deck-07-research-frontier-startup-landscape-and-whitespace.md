@@ -201,4 +201,4 @@
 
 ---
 
-*Draft under human review (`review_status: draft_awaiting_meaning_review` · `claims_allowed: false`).*
+*Draft under human review (draft awaiting human review (`claims_allowed: false`)).*

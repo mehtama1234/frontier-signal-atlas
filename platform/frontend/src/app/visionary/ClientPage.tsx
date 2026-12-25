@@ -71,12 +71,12 @@ export default function VisionaryClientPage() {
           Cross-Course Platform Visionary · AbPortfolio &amp; AbKillSwitch
         </div>
         <h1 style={{ margin: "0 0 8px", fontSize: "1.75rem", fontWeight: 600, color: "#f8fafc" }}>
-          Unified Product North-Star Portfolio
+          Unified Core Product Goals Portfolio
         </h1>
         <p style={{ margin: 0, color: "#e0e7ff", maxWidth: "76ch", fontSize: "0.92rem", lineHeight: 1.5 }}>
-          Every Product North Star below is derived directly from SHA-256 pinned course findings, colliding pairs of the
+          Every Product Goal below is derived directly from course findings backed by a verified source fingerprint, colliding pairs of the
           6 fundamental limits, and reproducible laptop lab proofs—strictly gated at{" "}
-          <code>draft_awaiting_meaning_review</code> until human sign-off.
+          <strong>Draft — awaiting human review</strong> until human sign-off.
         </p>
       </div>
 
@@ -185,9 +185,9 @@ export default function VisionaryClientPage() {
       >
         <ShieldAlert size={18} color="#fbbf24" />
         <span>
-          <strong>Meaning Review Contract:</strong> Every Product North Star stays at{" "}
-          <code>draft_awaiting_meaning_review</code> (<code>claims_allowed: false</code>) until verified by{" "}
-          <code>vision/verify_claims_gate.py</code> and human Meaning Review.
+          <strong>Human Review Contract:</strong> Every Product Goal stays at{" "}
+          <strong>Draft — awaiting human review</strong> (Draft only, awaiting human sign-off) until verified by{" "}
+          <code>vision/verify_claims_gate.py</code> and Human Review.
         </span>
       </div>
     </div>

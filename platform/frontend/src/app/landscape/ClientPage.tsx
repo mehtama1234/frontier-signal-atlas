@@ -66,7 +66,7 @@ export default function LandscapeClientPage({ data }: LandscapeClientPageProps) 
 
       <div style={{ margin: "14px 0" }}>
         <BoundaryNote>
-          Every subtopic is locked to a file fingerprint (SHA-256) and separates university theory, lab recipes, and real company results. Unreviewed entries stay drafts waiting for human approval (<code>claims_allowed: false</code>).
+          Every subtopic is locked to a verified source fingerprint and separates university theory, lab recipes, and real company results. Unreviewed entries stay Draft — awaiting human review (Draft only, awaiting human sign-off).
         </BoundaryNote>
       </div>
 
@@ -172,8 +172,8 @@ export default function LandscapeClientPage({ data }: LandscapeClientPageProps) 
                   <div style={{ display: "flex", flexWrap: "wrap", gap: "6px", alignItems: "center" }}>
                     <StatusTag kind={activeSubtopic.claims_allowed ? "company" : "reading"}>
                       {activeSubtopic.claims_allowed
-                        ? "Human approved (claims_allowed: true)"
-                        : "Draft waiting for human approval (claims_allowed: false)"}
+                        ? "Human approved"
+                        : "Draft only (awaiting human sign-off)"}
                     </StatusTag>
                     <span className="palette-group">Readiness: {activeSubtopic.maturity}</span>
                     {activeSubtopic.anchor_repo && (
@@ -227,9 +227,9 @@ export default function LandscapeClientPage({ data }: LandscapeClientPageProps) 
                 </div>
               </div>
 
-              {/* 3-Lens Triangulation */}
+              {/* Three-View Triangulation */}
               <div style={{ marginBottom: "16px" }} data-testid="landscape-three-lenses">
-                <h3 style={{ margin: "0 0 8px" }}>3-View Reality Check (Universities vs. Research Labs vs. Real Companies)</h3>
+                <h3 style={{ margin: "0 0 8px" }}>Three-View Reality Check (Universities vs. Research Labs vs. Real Companies)</h3>
                 <div style={{ display: "grid", gridTemplateColumns: "repeat(auto-fit, minmax(220px, 1fr))", gap: "10px" }}>
                   <div className="why-rung-card" style={{ cursor: "default" }}>
                     <div className="eyebrow" style={{ color: "var(--teal)" }}>1. University Theory (Academia)</div>
@@ -267,11 +267,11 @@ export default function LandscapeClientPage({ data }: LandscapeClientPageProps) 
               {/* Pinned Source Governance */}
               <StateBanner
                 tone={activeSubtopic.claims_allowed ? "calm" : "hold"}
-                label={activeSubtopic.review_status}
+                label={activeSubtopic.review_status === "draft_awaiting_meaning_review" ? "Draft — awaiting human review" : activeSubtopic.review_status}
                 meaning={
                   activeSubtopic.claims_allowed
-                    ? "Human approved (claims_allowed: true)"
-                    : "Draft waiting for human approval (claims_allowed: false)"
+                    ? "Human approved"
+                    : "Draft only (awaiting human sign-off)"
                 }
                 head={formatPinnedSourceHead(activeSubtopic.anchor_repo, activeSubtopic.anchor_path)}
                 line={formatPinnedSourceLine(activeSubtopic.source_sha256, activeSubtopic.answer_changing_condition)}

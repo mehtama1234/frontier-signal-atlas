@@ -98,7 +98,7 @@ export default function DecksClientPage({
         <strong>New Here? Zero Background Needed:</strong> Start with the <strong>Big-Picture Keynote</strong> or{" "}
         <strong>Investor &amp; Enterprise Commercial Strategy</strong>. Shortcuts: <code>←</code> /{" "}
         <code>→</code> navigate slides, <code>F</code> full-screen presenter mode, <code>N</code> speaker notes,{" "}
-        <code>G</code> slide grid, <code>P</code> print 16:9 PDF. All decks remain <code>claims_allowed: false</code> until Human Meaning Review.
+        <code>G</code> slide grid, <code>P</code> print 16:9 PDF. All decks remain Draft only (awaiting human sign-off) until Human Review.
       </BoundaryNote>
 
       <section className="panel" style={{ padding: "12px 16px" }}>
@@ -236,11 +236,11 @@ export default function DecksClientPage({
                 <DoesNotShowSlide
                   heading="Honest Scope & Review Gate"
                   points={[
-                    "Zero-GPU labs verify causal mechanisms, not full cluster wall-clock benchmarks.",
-                    "All drafts stay at claims_allowed: false until Human Meaning Review.",
+                    "Interactive labs that run on any laptop verify causal mechanisms, not full cluster wall-clock benchmarks.",
+                    "All drafts stay Draft only (awaiting human sign-off) until Human Review.",
                     "Every thesis ships with an explicit disproof test.",
                   ]}
-                  status="draft_awaiting_meaning_review"
+                  status="Draft — awaiting human review"
                 />
               ) : slide.visual.kind === "before_after" ? (
                 <CnBeforeAfterBoard />

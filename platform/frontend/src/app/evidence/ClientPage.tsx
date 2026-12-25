@@ -79,7 +79,7 @@ export default function HardwareEvidencePage() {
         void perform("upload", () => uploadArchive(file), `Bundle submitted: ${file.name}`);
         event.currentTarget.value = "";
       }} />
-      <span className="muted evidence-inline">Sign in with a reviewer token that has evidence.submit.</span>
+      <span className="muted evidence-inline">Sign in with a reviewer key that has evidence.submit.</span>
     </section>
 
     <section className="panel">
@@ -102,7 +102,7 @@ export default function HardwareEvidencePage() {
         <div className="row"><h3>Bundle details</h3><button disabled={Boolean(busy)} onClick={() => void perform("download", async () => {
           const blob = await downloadArchive(selected.id); const href = URL.createObjectURL(blob); const anchor = document.createElement("a"); anchor.href = href; anchor.download = `${selected.archive_sha256}.zip`; anchor.click(); URL.revokeObjectURL(href);
         }, "Verified archive downloaded.")}>Download archive</button></div>
-        <Digest label="Bundle SHA-256" value={selected.bundle_sha256}/><Digest label="Archive SHA-256" value={selected.archive_sha256}/><Digest label="Verification report SHA-256" value={selected.verification_report_sha256}/>
+        <Digest label="Bundle verified source fingerprint" value={selected.bundle_sha256}/><Digest label="Archive verified source fingerprint" value={selected.archive_sha256}/><Digest label="Verification report fingerprint" value={selected.verification_report_sha256}/>
         <div className="row evidence-tags"><span className="pill">Verification: {String(selected.verification_report.verification_status ?? "unknown")}</span><span className="pill">Evidence class: {selected.evidence_class}</span><span className="pill">Submitted by: {selected.uploaded_by}</span></div>
         <details><summary>Verification report</summary><pre>{JSON.stringify(selected.verification_report, null, 2)}</pre></details>
         <h3>Independent review history</h3>

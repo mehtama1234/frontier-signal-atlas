@@ -38,10 +38,10 @@ const DEMO_DISPROOFS: DisproofSubmission[] = [
   {
     disproof_id: "disp_demo_001",
     topic_slug: "attention-memory-movement-wall",
-    title: "SRAM-resident micro-model decode stays compute-bound at 8k context",
-    claim_challenged: "Every autoregressive decoder is HBM bandwidth bound beyond 4k tokens.",
+    title: "SRAM-resident micro-model word-by-word writing stays compute-bound at 8k context",
+    claim_challenged: "Every step-by-step writer is HBM memory wire speed bound beyond 4k word pieces.",
     disproof_observation:
-      "When weights and KV fit entirely inside on-chip SRAM, doubling context from 4k to 8k keeps per-token decode latency within 2%.",
+      "When weights and KV fit entirely inside on-chip SRAM, doubling context from 4k to 8k keeps per-step word-by-word writing wait time within 2%.",
     source_url: "https://example.org/evidence/sram-decode-boundary",
     source_sha256: "715a9984f5decbb8c64dc4384d484aad26edb825f5707fa9be5b11fe9c9e3b5c",
     submitted_by: "community_researcher_01",
@@ -58,7 +58,7 @@ const DEMO_QUEUE: ReviewQueueItem[] = [
     title: "Long-Context Attention & Hardware Memory-Movement Walls",
     fundamental_limit: "waiting_or_movement",
     disproof_test:
-      "If doubling context length leaves per-token decode latency flat while arithmetic utilization stays near hardware peak, memory movement is not the limiting wall.",
+      "If doubling context length leaves per-step word-by-word writing wait time flat while arithmetic utilization stays near hardware peak, memory movement is not the limiting wall.",
     source_repo: "stanford-course-concepts-research",
     source_path: "analysis/lectures/cme295-01.md",
     source_sha256: "715a9984f5decbb8c64dc4384d484aad26edb825f5707fa9be5b11fe9c9e3b5c",
@@ -74,10 +74,10 @@ const DEMO_QUEUE: ReviewQueueItem[] = [
     item_id: "disp_demo_001",
     item_type: "community_disproof",
     topic_slug: "attention-memory-movement-wall",
-    title: "SRAM-resident micro-model decode stays compute-bound at 8k context",
+    title: "SRAM-resident micro-model word-by-word writing stays compute-bound at 8k context",
     fundamental_limit: "community_evidence_pin",
     disproof_test:
-      "When weights and KV fit entirely inside on-chip SRAM, doubling context from 4k to 8k keeps per-token decode latency within 2%.",
+      "When weights and KV fit entirely inside on-chip SRAM, doubling context from 4k to 8k keeps per-step word-by-word writing wait time within 2%.",
     source_repo: "community",
     source_path: "https://example.org/evidence/sram-decode-boundary",
     source_sha256: "715a9984f5decbb8c64dc4384d484aad26edb825f5707fa9be5b11fe9c9e3b5c",
@@ -337,8 +337,7 @@ export default function CommunityReviewPortal() {
           Community Review Portal
         </h1>
         <p style={{ margin: "8px 0 0", opacity: 0.82, maxWidth: 700 }}>
-          Submit SHA-256-pinned disproof tests and participate in blind human Meaning
-          Review. Claims remain gated (<code>claims_allowed: false</code>) until at least
+          Submit disproof tests backed by a verified source fingerprint and participate in blind Human Review. Claims remain Draft only (awaiting human sign-off) until at least
           2 distinct reviewers accept with 0 rejects.
         </p>
 
@@ -472,10 +471,10 @@ export default function CommunityReviewPortal() {
             </label>
             <div style={{ display: "grid", gridTemplateColumns: "1fr 1fr", gap: 10 }}>
               <label style={{ display: "grid", gap: 4, fontSize: 13 }}>
-                <span>Source SHA-256</span>
+                <span>Verified source fingerprint</span>
                 <input
                   type="text"
-                  placeholder="64-char SHA-256 digest"
+                  placeholder="64-char verified source fingerprint"
                   value={sourceSha256}
                   onChange={(e) => setSourceSha256(e.target.value)}
                   required
@@ -610,11 +609,10 @@ export default function CommunityReviewPortal() {
         >
           <div>
             <h2 style={{ fontSize: 16, fontWeight: 700, margin: 0 }}>
-              Blind Meaning Review Queue ({queue.length})
+              Blind Human Review Queue ({queue.length})
             </h2>
             <p style={{ fontSize: 12, opacity: 0.78, margin: "4px 0 0" }}>
-              Quorum requires 2 distinct accepts and 0 rejects before{" "}
-              <code>claims_allowed</code> becomes <code>true</code>.
+              Majority agreement requires 2 distinct accepts and 0 rejects before claims are approved for sharing.
             </p>
           </div>
           <label style={{ display: "flex", alignItems: "center", gap: 8, fontSize: 13 }}>
@@ -673,7 +671,7 @@ export default function CommunityReviewPortal() {
                           : "rgba(245, 158, 11, 0.16)",
                       }}
                     >
-                      claims_allowed: {String(item.claims_allowed)}
+                      {item.claims_allowed ? "Approved for sharing" : "Draft only (awaiting human sign-off)"}
                     </span>
                     <span
                       style={{
@@ -684,7 +682,7 @@ export default function CommunityReviewPortal() {
                         border: "1px solid var(--border, rgba(148,163,184,0.3))",
                       }}
                     >
-                      {acceptCount}/{item.quorum_required} quorum
+                      {acceptCount}/{item.quorum_required} majority agreement
                     </span>
                   </div>
                 </div>
@@ -695,10 +693,10 @@ export default function CommunityReviewPortal() {
                   </p>
                 )}
 
-                {/* Quorum progress bar */}
+                {/* Majority agreement progress bar */}
                 <div
                   role="progressbar"
-                  aria-label={`Quorum progress for ${item.title}`}
+                  aria-label={`Majority agreement progress for ${item.title}`}
                   aria-valuenow={acceptCount}
                   aria-valuemin={0}
                   aria-valuemax={item.quorum_required}

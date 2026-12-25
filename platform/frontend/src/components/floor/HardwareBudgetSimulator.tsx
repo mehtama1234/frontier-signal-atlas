@@ -40,7 +40,7 @@ export function HardwareBudgetSimulator({ state, onChange }: HardwareBudgetSimul
       <div className="guide-sheet-head">
         <div>
           <div className="eyebrow" style={{ color: "var(--teal)" }}>
-            Sheet 02 · Interactive Roofline &amp; Hardware Budget Simulator (Browser Physics Kernel)
+            Sheet 02 · Interactive Hardware Speed Ceiling &amp; Budget Simulator (Browser Physics Kernel)
           </div>
           <h2 style={{ margin: "4px 0 6px" }}>Test memory ceilings &amp; hand off directly to RooflineOS</h2>
           <p className="muted" style={{ margin: 0, fontSize: "13px" }}>
@@ -100,7 +100,7 @@ export function HardwareBudgetSimulator({ state, onChange }: HardwareBudgetSimul
           </select>
         </label>
         <label style={{ display: "grid", gap: "4px", fontSize: "12px" }}>
-          <span>Context: <strong>{simContextK}K tokens</strong> (Batch {simBatch})</span>
+          <span>Context: <strong>{simContextK}K word pieces</strong> (Batch {simBatch})</span>
           <input
             type="range"
             min={4}
@@ -122,9 +122,9 @@ export function HardwareBudgetSimulator({ state, onChange }: HardwareBudgetSimul
           <div className="muted" style={{ fontSize: "11.5px" }}>{simCalc.weightGb} GB weights · {simCalc.kvGb} GB KV</div>
         </div>
         <div className="why-rung-card" style={{ cursor: "default" }}>
-          <div className="eyebrow" style={{ color: "var(--teal)" }}>Roofline Ridge Point</div>
+          <div className="eyebrow" style={{ color: "var(--teal)" }}>Hardware Speed Ceiling Ridge Point</div>
           <div style={{ fontSize: "20px", fontWeight: 700, marginTop: "4px" }}>{simCalc.ridgeFlopsPerByte} FLOP/B</div>
-          <div className="muted" style={{ fontSize: "11.5px" }}>Decode intensity ~{simCalc.decodeIntensity} FLOP/B</div>
+          <div className="muted" style={{ fontSize: "11.5px" }}>Word-by-word writing intensity ~{simCalc.decodeIntensity} FLOP/B</div>
         </div>
         <div className="why-rung-card" style={{ cursor: "default" }}>
           <div className="eyebrow" style={{ color: "var(--teal)" }}>Active Bottleneck</div>
@@ -136,12 +136,12 @@ export function HardwareBudgetSimulator({ state, onChange }: HardwareBudgetSimul
           <div style={{ fontSize: "16px", fontWeight: 700, marginTop: "4px" }}>
             {simCalc.fits ? `FITS 1× (${simSpec.memGb} GB)` : `NEEDS ${simCalc.minDevices}× DEVICES`}
           </div>
-          <div className="muted" style={{ fontSize: "11.5px" }}>Simulated physics · claims_allowed: false</div>
+          <div className="muted" style={{ fontSize: "11.5px" }}>Simulated physics · Draft only (awaiting human sign-off)</div>
         </div>
       </div>
 
       <div className="guide-title-block">
-        <span>FIG. 3 — Zero-GPU roofline budget calculator wired directly to RooflineOS Mission Control via ?handoff_b64=.</span>
+        <span>FIG. 3 — Interactive hardware speed ceiling budget calculator wired directly to RooflineOS Mission Control via ?handoff_b64=.</span>
         <span className="mono">FSA-002 HARDWARE SIMULATOR · DRAFT · REV A</span>
       </div>
     </section>

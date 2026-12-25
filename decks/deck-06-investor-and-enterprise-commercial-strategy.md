@@ -64,7 +64,7 @@
 - Eight presentation briefings exported as 16:9 PDF and editable PowerPoint decks.
 - Interactive zero-GPU laptop simulations and a live community review workflow connected to a fast API backend.
 
-> **Speaker Notes:** Walk investors through the working product: read a guide, present a briefing, run a check on a laptop, and record a human Meaning Review.
+> **Speaker Notes:** Walk investors through the working product: read a guide, present a briefing, run a check on a laptop, and record a human review.
 
 ---
 ## 6. Five Product Categories Map Directly to Distinct Enterprise Budgets
@@ -119,11 +119,11 @@
 ## 10. Every Asset Is Built, Tested, and Reproducible Offline Today
 *Verified Asset Footprint*
 
-**All metrics come directly from pinned local files and automated deterministic checks.**
+**All metrics come directly from pinned local files and automated repeatable checks.**
 
 - Plain-language whitepapers and widescreen presentation decks exported cleanly to PDF and PowerPoint.
 - Source-pinned research briefs anchored directly to university course proofs and real production failure modes.
-- Deterministic laptop simulations and stress tests that reproduce core scaling laws with zero GPU.
+- Repeatable laptop simulations and stress tests that reproduce core scaling laws with zero GPU.
 - Full interactive web studio and API backend with automated end-to-end verification checks.
 
 > **Speaker Notes:** Emphasize that every number on this slide is directly reproducible by running the repository generators and test suites locally.
@@ -154,4 +154,4 @@
 
 ---
 
-*Draft under human review (`review_status: draft_awaiting_meaning_review` · `claims_allowed: false`).*
+*Draft under human review (draft awaiting human review (`claims_allowed: false`)).*

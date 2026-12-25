@@ -65,8 +65,8 @@ export function StudioAnalyticsPanel({
           kind: "reading",
           title: `${inLimit.length} MML briefs across ${new Set(inLimit.map((p) => p.repo)).size} courses`,
           href: `#limit-${k}`,
-          figure: `${pinned}/${inLimit.length} SHA-256 pinned`,
-          note: "Draft evidence awaiting independent human Meaning Review",
+          figure: `${pinned}/${inLimit.length} verified source fingerprints`,
+          note: "Draft evidence awaiting independent Human Review",
         });
       }
       if (promoted > 0) {
@@ -102,7 +102,7 @@ export function StudioAnalyticsPanel({
         label: r.label.slice(0, 26),
         x: 520,
         y: 45 + idx * 52,
-        about: `${r.label}: ${r.packet_count} Why-Ladder briefs and ${r.labs_count} Zero-GPU labs.`,
+        about: `${r.label}: ${r.packet_count} Why-Ladder briefs and ${r.labs_count} interactive labs (runs on any laptop).`,
         labelAt: "right" as const,
       })),
     ];
@@ -131,7 +131,7 @@ export function StudioAnalyticsPanel({
     return [
       {
         id: "sha-pinning",
-        label: "SHA-256 source pinning < 95%",
+        label: "Verified source fingerprint pinning < 95%",
         source: "Constellation manifest",
         op: "<",
         threshold: 95,
@@ -153,7 +153,7 @@ export function StudioAnalyticsPanel({
       },
       {
         id: "meaning-review",
-        label: "Independent Meaning Review sign-off < 50%",
+        label: "Independent Human Review sign-off < 50%",
         source: "Human review gate (claims_allowed)",
         op: "<",
         threshold: 50,

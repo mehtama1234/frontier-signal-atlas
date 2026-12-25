@@ -24,11 +24,11 @@ review_status: draft_awaiting_meaning_review
 - Every tool manual loaded upfront fills limited working prompt space on every single turn.
 - Writing 20 code changes instead of 10 does not double shipping speed if humans must check every line.
 - Five concrete questions govern reliable coding assistants:
-  1. How do you cut prompt bloat from 22,800 word units down to 3,780 per turn?
-  2. Which file wins when 1 stale guide disagrees with 2 newer decisions?
-  3. Why do 85% false-alarm AI security scanners slow human reviewers down?
-  4. Why did a 77.9% public leaderboard winner drop to 22.4% on private code?
-  5. How do proof checkers verify 100% of valid inputs with 0% false alarms?
+ 1. How do you cut prompt bloat from 22,800 word units down to 3,780 per turn?
+ 2. Which file wins when 1 stale guide disagrees with 2 newer decisions?
+ 3. Why do 85% false-alarm AI security scanners slow human reviewers down?
+ 4. Why did a 77.9% public leaderboard winner drop to 22.4% on private code?
+ 5. How do proof checkers verify 100% of valid inputs with 0% false alarms?
 
 <!-- Speaker Notes: Start from zero. A coding assistant loops through reading files, calling tools, writing edits, and running checks. When code writing speeds up, every flaw in prompt loading, documentation, and verification becomes the main wall. -->
 
@@ -41,7 +41,7 @@ review_status: draft_awaiting_meaning_review
 - **Why It Works:** Lazy loading cuts overhead from 22,800 to 3,780 word units per turn (6x less), saving 380,400 units over 20 turns.
 - **Hard Limit (`waiting_or_movement`):** Every always-loaded manual pays a repeated reading and wait tax on every turn inside a fixed prompt budget.
 - **Disproof Test:** Load 100+ raw tool manuals every turn; if wait time, cost, and wrong-tool picks stay flat, lazy loading adds no value.
-- **Source Pin:** `stanford-cs146s-modern-software-dev-concepts-research` · `analysis/why-ladder/agent-skills-vs-mcp-progressive-disclosure.json` · SHA-256 `0f343391a961fc7ad6289a89d27aae60a579fd497cb60edba785f76c4395edf5`
+- **Source Pin:** `stanford-cs146s-modern-software-dev-concepts-research` · `analysis/why-ladder/agent-skills-vs-mcp-progressive-disclosure.json` · verified source fingerprint `0f343391a961fc7ad6289a89d27aae60a579fd497cb60edba785f76c4395edf5`
 
 *Visual Cue: 2.5D Isometric Cutaway — 120 Loaded Manuals (22,800 Units) vs. Compact Triggered Loader (3,780 Units).*
 
@@ -56,7 +56,7 @@ review_status: draft_awaiting_meaning_review
 - **Why It Works:** Explicit rank resolves 50/50 document clashes automatically, while 1-page specs lock non-goals before multi-file edits start.
 - **Hard Limit (`information`):** Without a clear ranking rule, contradictory text leaves the assistant guessing which rule matches real system behavior.
 - **Disproof Test:** If assistants ignore stale `AGENTS.md` files and follow newer decisions without an Authority Map, ranking rules are unnecessary.
-- **Source Pin:** `stanford-cs146s-modern-software-dev-concepts-research` · `analysis/why-ladder/authority-maps-and-stale-doc-conflicts.json` · SHA-256 `59a95f9eb00f81f79d72fceb0db185f8c8760e90654e419bdaa6fca95e621820`
+- **Source Pin:** `stanford-cs146s-modern-software-dev-concepts-research` · `analysis/why-ladder/authority-maps-and-stale-doc-conflicts.json` · verified source fingerprint `59a95f9eb00f81f79d72fceb0db185f8c8760e90654e419bdaa6fca95e621820`
 
 *Visual Cue: 2.5D Isometric Cutaway — Conflicting Stale Guide vs. 3-Tier Authority Stack (Tests → Decisions → Docs).*
 
@@ -71,9 +71,9 @@ review_status: draft_awaiting_meaning_review
 - **Why It Works:** Cutting 85% false-alarm noise stops alert fatigue, smaller diffs shorten queues, and walkthroughs catch uncomprehended side effects.
 - **Hard Limit (`incentive_or_proxy_gap`):** Neat syntax and noisy scanners look safe on dashboards while real defects slip past tired reviewers.
 - **Disproof Test:** If uncalibrated AI scanners drop below 5% false alarms and doubled change volume adds zero review delay, noise is not the wall.
-- **Source Pin:** `stanford-cs146s-modern-software-dev-concepts-research` · `analysis/why-ladder/ai-security-scanning-false-positive-trap.json` · SHA-256 `47f2d39a4ff38f17bc8fb959a9b5b3b2e32cd71fccb50d5b2acb95f3d1098440`
+- **Source Pin:** `stanford-cs146s-modern-software-dev-concepts-research` · `analysis/why-ladder/ai-security-scanning-false-positive-trap.json` · verified source fingerprint `47f2d39a4ff38f17bc8fb959a9b5b3b2e32cd71fccb50d5b2acb95f3d1098440`
 
-*Visual Cue: 2.5D Isometric Cutaway — Flooded Review Queue (85/100 False Alarms) vs. Locked Deterministic Gate.*
+*Visual Cue: 2.5D Isometric Cutaway — Flooded Review Queue (85/100 False Alarms) vs. Locked Repeatable Gate.*
 
 <!-- Speaker Notes: Many teams buy coding assistants expecting instant shipping speed, then flood senior engineers. Putting an 85% false-alarm scanner in the blocking path trains reviewers to click approve blindly. Keep exact rule checks blocking and verify real human understanding. -->
 
@@ -86,7 +86,7 @@ review_status: draft_awaiting_meaning_review
 - **Why It Works:** Stripping leaked git history and auditing test scripts stops memorized fixes from beating stronger generalists (38.2% private merge).
 - **Hard Limit (`incentive_or_proxy_gap`):** Static public scores reward recall of leaked history, creating a 55.5-point gap between public score and private merges.
 - **Disproof Test:** If static public ranks reliably predict private merge rates without history cleaning, private regression suites are redundant.
-- **Source Pin:** `stanford-cs146s-modern-software-dev-concepts-research` · `analysis/why-ladder/coding-evals-contamination-private-benchmarks.json` · SHA-256 `77d1f394b6bfc37a9390b8b2905293ef9877b9648fee4ed62d89be9207fa38a4`
+- **Source Pin:** `stanford-cs146s-modern-software-dev-concepts-research` · `analysis/why-ladder/coding-evals-contamination-private-benchmarks.json` · verified source fingerprint `77d1f394b6bfc37a9390b8b2905293ef9877b9648fee4ed62d89be9207fa38a4`
 
 *Visual Cue: 2.5D Isometric Cutaway — Public Score (77.9%) vs. Private Merge Gate (22.4%).*
 
@@ -101,7 +101,7 @@ review_status: draft_awaiting_meaning_review
 - **Why It Works:** A mathematical proof checker rejects every invalid proof with 0% false alarms, turning 10 cheap retries into guarantees over 100% of valid inputs.
 - **Hard Limit (`boundary_constraint`):** The machine checker never tires, though humans must still write specifications that match real business intent.
 - **Disproof Test:** If invalid code passes `Dafny`, `Verus`, or `Lean 4` while breaking its stated rule, or spec cost beats outage cost, proof-backed coding fails.
-- **Source Pin:** `stanford-cs146s-modern-software-dev-concepts-research` · `analysis/why-ladder/formal-verification-types-neuro-symbolic-code.json` · SHA-256 `7fd1eb790c998125192ac2835db9f36578bcae556fd52b1b17b956d63401d7a6`
+- **Source Pin:** `stanford-cs146s-modern-software-dev-concepts-research` · `analysis/why-ladder/formal-verification-types-neuro-symbolic-code.json` · verified source fingerprint `7fd1eb790c998125192ac2835db9f36578bcae556fd52b1b17b956d63401d7a6`
 
 *Visual Cue: 2.5D Isometric Cutaway — AI Code Writer → Mathematical Proof Gate (0% False Alarms) → Verified Module.*
 
@@ -131,16 +131,16 @@ review_status: draft_awaiting_meaning_review
 
 *Visual Cue: 2.5D Isometric Cutaway — 50 Engineers' Review Queue → Low-Noise Verification Product ($150k/yr) → $1M Saved Review Time.*
 
-<!-- Speaker Notes: Code generation models are rapidly becoming interchangeable commodities. Buyers pay real budgets to remove the human review bottleneck and prove that changes are safe. Durable products own the private test harness, authority ranking, and proof-checking pipeline rather than the chat box alone. -->
+<!-- Speaker Notes: Code generation models are rapidly becoming interchangeable commodities. Buyers pay real budgets to remove the human review bottleneck and prove that changes are safe. Durable products own the private test harness, authority ranking, and proof-checking workflow rather than the chat box alone. -->
 
 ---
 
 # Scope Boundary: Draft Lab Numbers Require Human Specs Because Proof Checkers Only Verify Written Rules
 
-- **No Human-Approved Production Claims (`claims_allowed: false`):** All sections stay in `draft_awaiting_meaning_review` until human sign-off.
-- **No Live Company Rollout Telemetry:** Word-unit counts (22,800 vs. 3,780) and test splits (77.9% vs. 22.4%) come from pinned CS146S deterministic labs.
+- **No Human-Approved Production Claims (`claims_allowed: false`):** All sections stay in draft awaiting human review until human sign-off.
+- **No Live Company Rollout Measurements:** Word-unit counts (22,800 vs. 3,780) and test splits (77.9% vs. 22.4%) come from pinned CS146S repeatable labs.
 - **No Automated Spec Truthfulness:** Proof checkers confirm code matches a written rule, not that the human wrote the right rule.
 - **Pinned Anchor Repository:**
-  - `stanford-cs146s-modern-software-dev-concepts-research` (5 pinned Why-Ladder briefs)
+ - `stanford-cs146s-modern-software-dev-concepts-research` (5 pinned Why-Ladder briefs)
 
 <!-- Speaker Notes: To close honestly: these numbers come from pinned course labs and case studies, not an unverified vendor survey. Every subtopic remains at claims_allowed: false until a human reviewer verifies the claims and boundaries. Thank you. -->

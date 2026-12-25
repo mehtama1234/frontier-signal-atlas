@@ -87,6 +87,6 @@ Each arena hits a different hard limit. Rare road events lack real recordings. R
 
 ## 5. Scope Boundary: Draft Simulators Expand Coverage Without Replacing Closed-Track Safety or Conservation Laws
 
-1. **No Human-Approved Claims Yet (`claims_allowed: false`):** All sections remain in `draft_awaiting_meaning_review` status until an independent human reviewer completes review.
+1. **No Human-Approved Claims Yet (`claims_allowed: false`):** All sections remain in draft awaiting human review status until an independent human reviewer completes review.
 2. **No Blanket Replacement for Real Testing:** Driving predictors, weather grids, and code simulators still require closed-track physical tests, conservation checks, and real environment feedback.
 3. **Pinned Course Anchors:** All sections above are anchored to `frontier-signal-atlas` and `upenn-cis6280-world-models-concepts-research`.

@@ -24,15 +24,15 @@
           "bullets": [
             "Every breakdown is checked from three separate angles: university proofs, research lab recipes, and real company deployments.",
             "First-principles course proofs and published paper findings anchor each diagnosis to measurable physical or logical causes.",
-            "Deterministic Python checks verify the core scaling laws on an ordinary laptop without needing a graphics chip.",
-            "Every draft keeps `review_status: draft_awaiting_meaning_review` and `claims_allowed: false` until a human reads it and marks it Accept, Revise, or Reject."
+            "Repeatable Python checks verify the core scaling laws on an ordinary laptop without needing a graphics chip.",
+            "Every draft keeps draft awaiting human review and `claims_allowed: false` until a human reads it and marks it Accept, Revise, or Reject."
           ],
           "visual": {
             "kind": "iso25d_pillar",
             "key": "verifiable-reasoning-and-data-flywheels"
           },
           "timing_min": 2.0,
-          "speaker_notes": "Open by stating what the talk is for. Most problems in modern AI trace back to six concrete limits. Some limits are physical, and some come from how people set goals and scores. Every number on screen comes from a file in this repository and awaits human meaning review before external citation."
+          "speaker_notes": "Open by stating what the talk is for. Most problems in modern AI trace back to six concrete limits. Some limits are physical, and some come from how people set goals and scores. Every number on screen comes from a file in this repository and awaits human review before external citation."
         },
         {
           "number": 2,
@@ -228,13 +228,13 @@
           "number": 12,
           "layout": "chart",
           "kicker": "Results from laptop checks",
-          "title": "Deterministic Laptop Checks Verify Core AI Scaling Laws in Seconds",
+          "title": "Repeatable Laptop Checks Verify Core AI Scaling Laws in Seconds",
           "subtitle": "*Reproducible Checks*",
           "bullets": [
             "Checkable reasoning simulation: exact pass-or-fail checks delivered 2.06x the true quality of a noisy grader at 64 tries.",
             "Memory-traffic simulation: 4-bit numbers cut single-user wait by 4.0x, and serving 32 users together raised total output by 32.0x.",
             "Checked-code simulation: automatic permission and compiler checks cut escaped software bugs by 50.0%.",
-            "Every mechanism and stress test runs deterministically from scratch in under 5 seconds on an ordinary CPU."
+            "Every mechanism and stress test runs repeatably from scratch in under 5 seconds on an ordinary CPU."
           ],
           "visual": {
             "kind": "lab_chart",
@@ -250,7 +250,7 @@
           "title": "Five Platform Plans Turn the Six Limits Into Checkable Software",
           "subtitle": "*System Architecture*",
           "bullets": [
-            "Evidence & Verification links every paper and trend to its exact source file with a SHA-256 fingerprint and holds claims until human review.",
+            "Evidence & Verification links every paper and trend to its exact source file with a verified source fingerprint and holds claims until human review.",
             "Fast Memory & Chips cuts memory waiting time using compact numbers, tight memory packing, and grouped serving.",
             "Checked Code & Safe Tools runs coding and operations agents behind hard permission limits and automatic checkers.",
             "Safe Robotics & 3D Physics and Law-Guided Science enforce 3D contact-force limits and physical symmetry laws across 7 passing Python reference prototypes."
@@ -271,7 +271,7 @@
           "bullets": [
             "Before: guess that a larger model will help, trust loose scores, and discover failures in live production.",
             "After: name the binding limit, add an exact checker, shrink bytes moved, or lock permissions, and run the disproof test.",
-            "Before: unverified slides and blog claims. After: pinned public sources paired with `review_status: draft_awaiting_meaning_review` and `claims_allowed: false` until human sign-off.",
+            "Before: unverified slides and blog claims. After: pinned public sources paired with draft awaiting human review and `claims_allowed: false` until human sign-off.",
             "One atlas links all 6 foundational courses to working system designs."
           ],
           "visual": {
@@ -288,8 +288,8 @@
           "title": "Explicit Scope Limits Keep Every Claim Honest",
           "subtitle": "*What This Keynote Does Not Claim*",
           "bullets": [
-            "Laptop simulations test cause-and-effect mechanisms, not production cluster throughput.",
-            "All findings keep `review_status: draft_awaiting_meaning_review` and `claims_allowed: false` until human review.",
+            "Laptop simulations test cause-and-effect mechanisms, not production cluster work done per second.",
+            "All findings keep draft awaiting human review and `claims_allowed: false` until human review.",
             "No private model weights, customer logs, or unverified future dates are claimed.",
             "Every explanation includes a concrete disproof test that can overturn it on new evidence."
           ],
@@ -342,7 +342,7 @@
           "inspection_scope": "complete_source_read"
         }
       ],
-      "opening": "**Review Gate:** `review_status: draft_awaiting_meaning_review` · `claims_allowed: false`"
+      "opening": "**Review Gate:** draft awaiting human review (`claims_allowed: false`)"
     },
     {
       "id": "deck:deck-01-atlas-os-evidence-and-reasoning",
@@ -379,7 +379,7 @@
             "key": "verifiable-reasoning-and-data-flywheels"
           },
           "timing_min": 2.0,
-          "speaker_notes": "Introduce AtlasOS to research leads and evaluation teams. AtlasOS is this project's platform plan for keeping research claims tied to checked sources. Pinned evidence means each claim names its source file and a SHA-256 fingerprint that changes if a single character in the file changes."
+          "speaker_notes": "Introduce Evidence & Verification to research leads and evaluation teams. Evidence & Verification is this project's platform plan for keeping research claims tied to checked sources. Pinned evidence means each claim names its source file and a verified source fingerprint that changes if a single character in the file changes."
         },
         {
           "number": 2,
@@ -466,7 +466,7 @@
             "key": "labs"
           },
           "timing_min": 2.5,
-          "speaker_notes": "Every number on this slide comes from a exact, repeatable laptop simulation, not a measurement of a live frontier model. Anyone can rerun `python3 labs/run_all_labs.py` and reproduce these exact numbers. The simulation knows each guess's true quality, while the noisy judge sees true quality plus random error."
+          "speaker_notes": "Every number on this slide comes from a repeatable laptop simulation, not a measurement of a live frontier model. Anyone can rerun `python3 labs/run_all_labs.py` and reproduce these exact numbers. The simulation knows each guess's true quality, while the noisy judge sees true quality plus random error."
         },
         {
           "number": 7,
@@ -484,7 +484,7 @@
             "key": "verifiable-reasoning-and-data-flywheels"
           },
           "timing_min": 2.5,
-          "speaker_notes": "Explain that AtlasOS pins each claim with a SHA-256 fingerprint of its source file—if one character changes, the fingerprint changes. Claims stay at `claims_allowed: false` until an independent human completes Meaning Review."
+          "speaker_notes": "Explain that Evidence & Verification pins each claim with a verified source fingerprint of its source file—if one character changes, the fingerprint changes. Claims stay at `claims_allowed: false` until an independent human completes human review."
         },
         {
           "number": 8,
@@ -513,7 +513,7 @@
           "bullets": [
             "Planned disproof test: raise tries from 4 to 64 against a learned preference judge and measure real pass rates on held-back tests the model never saw.",
             "Operational stop rule: pause expansion if human review slows weekly curation, or if pooled test gates fail to cut false rollbacks by at least 50%.",
-            "All findings remain `review_status: draft_awaiting_meaning_review` with `claims_allowed: false` until human sign-off."
+            "All findings remain draft awaiting human review with `claims_allowed: false` until human sign-off."
           ],
           "visual": {
             "kind": "does_not_show",
@@ -551,14 +551,14 @@
             "Read the companion whitepaper on verifiable reasoning and data self-feeding loops.",
             "Inspect the tracked failure modes packets and primary papers findings.",
             "Run the verifiable-reasoning laptop simulation on your own machine with no graphics card needed.",
-            "Complete Meaning Review in the checklist before publishing or citing any claim."
+            "Complete human review in the checklist before publishing or citing any claim."
           ],
           "visual": {
             "kind": "iso25d_limit",
             "key": "incentive_or_proxy_gap"
           },
           "timing_min": 2.0,
-          "speaker_notes": "Close with one concrete action: run `python3 labs/run_all_labs.py` to confirm the exact numbers from this talk, then complete Meaning Review on one trend packet in the Workbench."
+          "speaker_notes": "Close with one concrete action: run `python3 labs/run_all_labs.py` to confirm the exact numbers from this talk, then complete human review on one trend packet in the Workbench."
         }
       ],
       "sources": [
@@ -610,14 +610,14 @@
             "key": "memory-bandwidth-serving-and-hardware-codesign"
           },
           "timing_min": 2.0,
-          "speaker_notes": "Introduce FabricOS to systems, hardware, and infrastructure teams. FabricOS is this project's platform plan for serving AI answers around memory limits. Pinned evidence means each claim names its source file and a SHA-256 fingerprint that changes if the file changes."
+          "speaker_notes": "Introduce Fast Memory & Chips to systems, hardware, and infrastructure teams. Fast Memory & Chips is this project's platform plan for serving AI answers around memory limits. Pinned evidence means each claim names its source file and a verified source fingerprint that changes if the file changes."
         },
         {
           "number": 2,
           "layout": "problem",
           "kicker": "Failure mode",
           "title": "Why Faster Math Circuits Sit Idle During Single-User Replies",
-          "subtitle": "*The Memory-Wire speed Slowest step*",
+          "subtitle": "*The Memory-Transfer-Speed Bottleneck*",
           "bullets": [
             "Most of the chip's math circuits wait idle while numbers travel from main memory.",
             "Buying faster math circuits does not help a chip whose slowest step sits on the memory wires.",
@@ -748,7 +748,7 @@
           "bullets": [
             "Disproof test: double math speed while keeping memory speed fixed; if single-user time per word falls by nearly half, memory movement is not the slowest step.",
             "Operational stop rule: drop traffic-based switching if moving saved notes adds over 15 milliseconds, or fails to beat the best fixed setup by 20% within time targets.",
-            "All findings remain `review_status: draft_awaiting_meaning_review` with `claims_allowed: false` until human sign-off."
+            "All findings remain draft awaiting human review with `claims_allowed: false` until human sign-off."
           ],
           "visual": {
             "kind": "does_not_show",
@@ -783,17 +783,17 @@
           "title": "Reproducing the Memory Simulation and Checking Your Workload",
           "subtitle": "*Practical Next Steps*",
           "bullets": [
-            "Read the companion whitepaper on memory wire speed, serving, and hardware co-design.",
-            "Inspect the tracked failure modes packets and primary papers findings.",
+            "Read the companion whitepaper on memory transfer speed, serving, and hardware co-design.",
+            "Inspect the 16 pinned trend packets and 6 pinned paper findings.",
             "Run the memory-traffic laptop simulation on your own machine with no graphics card needed.",
-            "Complete Meaning Review in the checklist before publishing or citing any claim."
+            "Complete human review in the checklist before publishing or citing any claim."
           ],
           "visual": {
             "kind": "iso25d_limit",
             "key": "waiting_or_movement"
           },
           "timing_min": 2.0,
-          "speaker_notes": "Close with one concrete action: run `python3 labs/run_all_labs.py` to reproduce the exact simulation numbers, then complete Meaning Review on one trend packet in the Workbench."
+          "speaker_notes": "Close with one concrete action: run `python3 labs/run_all_labs.py` to reproduce the exact simulation numbers, then complete human review on one trend packet in the Workbench."
         }
       ],
       "sources": [
@@ -845,7 +845,7 @@
             "key": "ai-native-software-factories-and-vericoding"
           },
           "timing_min": 2.0,
-          "speaker_notes": "Introduce AgentOS to software engineering, agent platform, and security teams. AgentOS is this project's platform plan for AI coding agents—programs that write code and run tools on their own. Pinned evidence means each claim names its source file and a SHA-256 fingerprint that changes if the file changes."
+          "speaker_notes": "Introduce Checked Code & Safe Tools to software engineering, agent platform, and security teams. Checked Code & Safe Tools is this project's platform plan for AI coding agents—programs that write code and run tools on their own. Pinned evidence means each claim names its source file and a verified source fingerprint that changes if the file changes."
         },
         {
           "number": 2,
@@ -884,9 +884,9 @@
           "layout": "iso25d",
           "kicker": "What works",
           "title": "Authority Maps and Sealed Replay Spaces Filter Bad Edits Before Review",
-          "subtitle": "*How Checked Code Pipelines Work*",
+          "subtitle": "*How Checked Code Workflows Work*",
           "bullets": [
-            "Modern coding-agent pipelines check every draft using authority maps (rules stating which files each change may touch), sealed replay spaces, and formal rule checks.",
+            "Modern coding-agent workflows check every draft using authority maps (rules stating which files each change may touch), sealed replay spaces, and formal rule checks.",
             "Automatic boundary checks reject forbidden changes before a human ever opens the review screen.",
             "Running rule checks and isolated tests on every draft removes broken edits early, cutting the surface a human must inspect."
           ],
@@ -927,7 +927,7 @@
             "key": "labs"
           },
           "timing_min": 2.5,
-          "speaker_notes": "State clearly that every number here comes from a small exact, repeatable laptop simulation, not a measurement of a live engineering team. Anyone can rerun `python3 labs/run_all_labs.py` to reproduce these exact counts."
+          "speaker_notes": "State clearly that every number here comes from a small repeatable laptop simulation, not a measurement of a live engineering team. Anyone can rerun `python3 labs/run_all_labs.py` to reproduce these exact counts."
         },
         {
           "number": 7,
@@ -977,7 +977,7 @@
           "bullets": [
             "Disproof test: measure bugs escaping past review and total upkeep time; the design fails if escaped bugs drop by less than 20% or upkeep exceeds time saved.",
             "Operational stop rule: stop writing formal rule checks if upkeep takes more than 3 engineer-days per module, or if fewer than 60% of rules can be proved automatically.",
-            "All findings remain `review_status: draft_awaiting_meaning_review` with `claims_allowed: false` until human sign-off."
+            "All findings remain draft awaiting human review with `claims_allowed: false` until human sign-off."
           ],
           "visual": {
             "kind": "does_not_show",
@@ -1003,7 +1003,7 @@
             "key": "ai-native-software-factories-and-vericoding"
           },
           "timing_min": 2.5,
-          "speaker_notes": "State plainly that this slide is a forecast and market view, not a measured result. Highlight that routine fixes, code migrations, and test updates will flow through checked pipelines while engineers focus on system design and boundaries."
+          "speaker_notes": "State plainly that this slide is a forecast and market view, not a measured result. Highlight that routine fixes, code migrations, and test updates will flow through checked workflows while engineers focus on architecture and boundaries."
         },
         {
           "number": 11,
@@ -1015,14 +1015,14 @@
             "Read the companion whitepaper on AI-native software factories and checked code.",
             "Inspect the tracked failure modes packets and primary papers findings.",
             "Run the checked-code laptop simulation on your own machine with no graphics card needed.",
-            "Complete Meaning Review in the checklist before publishing or citing any claim."
+            "Complete human review in the checklist before publishing or citing any claim."
           ],
           "visual": {
             "kind": "iso25d_limit",
             "key": "boundary_constraint"
           },
           "timing_min": 2.0,
-          "speaker_notes": "Close with one concrete action: run `python3 labs/run_all_labs.py` to reproduce the exact simulation numbers, then complete Meaning Review on one trend packet in the Workbench."
+          "speaker_notes": "Close with one concrete action: run `python3 labs/run_all_labs.py` to reproduce the exact simulation numbers, then complete human review on one trend packet in the Workbench."
         }
       ],
       "sources": [
@@ -1070,7 +1070,7 @@
             "All findings remain drafts awaiting independent human review.",
             "Fundamental limit: late feedback paired with hard physical ceilings. A correction that arrives late cannot stop motion already under way.",
             "Covers forward physics models, real-time camera checks, soft joint force limits, and short-horizon motion planning.",
-            "Deterministic laptop checks test soft contact control and short lookahead plans directly against published physical control findings.",
+            "Repeatable laptop checks test soft contact control and short lookahead plans directly against published physical control findings.",
             "All claims here remain draft analyses awaiting human review before external citation."
           ],
           "visual": {
@@ -1173,7 +1173,7 @@
             "key": "labs"
           },
           "timing_min": 2.5,
-          "speaker_notes": "Every number on this slide comes from a small deterministic Python simulation on a standard laptop, not a physical robot test. Anyone can rerun it with `python3 labs/run_all_labs.py` and get the exact same counts. It isolates two causes: stiff position control jams on millimetre errors, and long unchecked forecasts crash when model drift accumulates."
+          "speaker_notes": "Every number on this slide comes from a small repeatable Python simulation on a standard laptop, not a physical robot test. Anyone can rerun it with `python3 labs/run_all_labs.py` and get the exact same counts. It isolates two causes: stiff position control jams on millimetre errors, and long unchecked forecasts crash when model drift accumulates."
         },
         {
           "number": 7,
@@ -1259,14 +1259,14 @@
             "Read the companion guide on why soft grips and short lookahead beat rigid planning in the real world.",
             "Inspect all 25 evidence-pinned trend records and 3 pinned research papers in the repository.",
             "Run the compliant-control laptop simulation locally with `python3 labs/run_all_labs.py` (no graphics card required).",
-            "Complete human Meaning Review on any trend record before citing its claims externally."
+            "Complete human review on any trend record before citing its claims externally."
           ],
           "visual": {
             "kind": "iso25d_limit",
             "key": "feedback_or_delay"
           },
           "timing_min": 2.0,
-          "speaker_notes": "Close with concrete actions for the audience. First, run the laptop simulation locally to verify the numbers yourself. Second, inspect one trend record and complete its human Meaning Review. Open the floor for questions about real robot jams or simulator crashes caused by late feedback."
+          "speaker_notes": "Close with concrete actions for the audience. First, run the laptop simulation locally to verify the numbers yourself. Second, inspect one trend record and complete its human review. Open the floor for questions about real robot jams or simulator crashes caused by late feedback."
         }
       ],
       "sources": [
@@ -1314,7 +1314,7 @@
             "All findings remain drafts awaiting independent human review.",
             "Fundamental limit: too few real examples. Lab and furnace measurements cost too much to cover every angle and temperature.",
             "Covers built-in rotation and energy-conservation rules, physics-guided screening, and failed-experiment memory.",
-            "Deterministic laptop checks test failed-run filtering directly against published scientific discovery findings.",
+            "Repeatable laptop checks test failed-run filtering directly against published scientific discovery findings.",
             "All claims here remain draft analyses awaiting human review before external citation."
           ],
           "visual": {
@@ -1369,7 +1369,7 @@
           "title": "Built-In Symmetry and Failed-Run Logs Restrict Search to Valid Candidates",
           "subtitle": "*Direct Mechanism*",
           "bullets": [
-            "What changed: science pipelines now encode rotation rules, shape-preserving invariants, and failed lab outcomes directly into models and filters.",
+            "What changed: science workflows now encode rotation rules, shape-preserving invariants, and failed lab outcomes directly into models and filters.",
             "Direct cause: symmetry rules group all rotated copies of a molecule into one family, multiplying the reach of each real measurement.",
             "Logging failed furnace and bench runs removes dead regions from the candidate list instead of repeating the same failure.",
             "Underlying rule: physical laws do not depend on which way a lab bench faces, so models should not waste data relearning rotations."
@@ -1416,7 +1416,7 @@
             "key": "labs"
           },
           "timing_min": 2.5,
-          "speaker_notes": "Every number on this slide comes from a deterministic Python simulation on a standard laptop, not a physical furnace. Anyone can rerun it with `python3 labs/run_all_labs.py` and get the exact same numbers. A furnace run is one simulated synthesis attempt; a hit is an attempt that yields the target material."
+          "speaker_notes": "Every number on this slide comes from a repeatable Python simulation on a standard laptop, not a physical furnace. Anyone can rerun it with `python3 labs/run_all_labs.py` and get the exact same numbers. A furnace run is one simulated synthesis attempt; a hit is an attempt that yields the target material."
         },
         {
           "number": 7,
@@ -1475,7 +1475,7 @@
           "number": 10,
           "layout": "north_stars",
           "kicker": "2026–2031",
-          "title": "By 2031, Physical Lab Throughput Outweighs Computer Candidate Speed",
+          "title": "By 2031, Physical Lab Speed Outweighs Computer Candidate Speed",
           "subtitle": "*Five-Year Outlook (2026–2031)*",
           "bullets": [
             "2027–2028 shift (Planning estimate): drug, battery, and materials teams pair symmetry-preserving models with automatic failed-run logs.",
@@ -1500,14 +1500,14 @@
             "Read the companion guide on why baking physical laws into models beats blindly scraping more data.",
             "Inspect all 10 evidence-pinned trend records and 2 pinned research papers in the repository.",
             "Run the lab-funnel laptop simulation locally with `python3 labs/run_all_labs.py` (no graphics card required).",
-            "Complete human Meaning Review on any trend record before citing its claims externally."
+            "Complete human review on any trend record before citing its claims externally."
           ],
           "visual": {
             "kind": "iso25d_limit",
             "key": "sample_support"
           },
           "timing_min": 2.0,
-          "speaker_notes": "Close with concrete steps. First, run the laptop simulation locally to reproduce the 2.2x hit-rate lift. Second, inspect one trend record and complete its human Meaning Review. Open the floor for questions about lab discovery programs slowed down by scarce samples or unlogged failures."
+          "speaker_notes": "Close with concrete steps. First, run the laptop simulation locally to reproduce the 2.2x hit-rate lift. Second, inspect one trend record and complete its human review. Open the floor for questions about lab discovery programs slowed down by scarce samples or unlogged failures."
         }
       ],
       "sources": [
@@ -1628,7 +1628,7 @@
             "key": "information-convexity-causality-and-quorum-ops"
           },
           "timing_min": 2.5,
-          "speaker_notes": "Walk investors through the working product: read a guide, present a briefing, run a check on a laptop, and record a human Meaning Review."
+          "speaker_notes": "Walk investors through the working product: read a guide, present a briefing, run a check on a laptop, and record a human review."
         },
         {
           "number": 6,
@@ -1712,7 +1712,7 @@
           "bullets": [
             "Plain-language whitepapers and widescreen presentation decks exported cleanly to PDF and PowerPoint.",
             "Source-pinned research briefs anchored directly to university course proofs and real production failure modes.",
-            "Deterministic laptop simulations and stress tests that reproduce core scaling laws with zero GPU.",
+            "Repeatable laptop simulations and stress tests that reproduce core scaling laws with zero GPU.",
             "Full interactive web studio and API backend with automated end-to-end verification checks."
           ],
           "visual": {

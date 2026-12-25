@@ -114,7 +114,7 @@ export function OperationsLabAuditPacketsSection({
       {auditPackets.data?.map((packet) => <article className="card" id={`lab-audit-packet-${packet.id}`} key={packet.id} style={{ marginTop: "0.7rem" }}>
         <div className="row"><strong>{packet.id.slice(0, 12)}</strong><span className="tag">{packet.report.valid ? "digest verified" : "invalid"}</span>
           <span className="tag">{packet.evidence_class}</span><span>{packet.entry_count} attempts{packet.truncated ? " · truncated" : ""}</span></div>
-        <p className="muted">Payload SHA-256 · {packet.payload_sha256}<br />Manifest SHA-256 · {packet.manifest_sha256}<br />Uploaded by {packet.uploaded_by} · {new Date(packet.created_at).toLocaleString()}</p>
+        <p className="muted">Payload fingerprint · {packet.payload_sha256}<br />Manifest fingerprint · {packet.manifest_sha256}<br />Uploaded by {packet.uploaded_by} · {new Date(packet.created_at).toLocaleString()}</p>
         <button className="action" disabled={auditPacketBusy} onClick={() => void downloadStoredLabAudit(packet.id)}>Download retained archive</button>
         <p>{packet.latest_review ? `Latest decision: ${packet.latest_review.decision} by ${packet.latest_review.reviewer}` : "Awaiting independent review"}</p>
         {packet.latest_review?.rationale ? <p className="muted">{packet.latest_review.rationale}</p> : null}
@@ -128,7 +128,7 @@ export function OperationsLabAuditPacketsSection({
         {packet.review_history.map((review) => <p className="muted" key={review.id}>{review.decision} · {review.reviewer} · {new Date(review.created_at).toLocaleString()} · {review.rationale}</p>)}
         {packet.linked_dispositions.map((link) => <div className="card" key={link.link_id}>
           <p>Linked resolution {link.source_execution_id} → {link.replay_execution_id} · {link.outcome ?? "unknown"}</p>
-          <p className="muted">Integrity {link.integrity_valid ? "verified" : "failed"} · disposition SHA-256 {link.disposition_sha256} · link SHA-256 {link.link_sha256}</p>
+          <p className="muted">Integrity {link.integrity_valid ? "verified" : "failed"} · disposition fingerprint {link.disposition_sha256} · link fingerprint {link.link_sha256}</p>
         </div>)}
         {packet.latest_review?.decision === "accept_for_internal_review" && canManageLabQueue ? <div className="row">
           <label>Recorded tenant replay disposition<select value={auditPacketDispositionSelection[packet.id] ?? ""}

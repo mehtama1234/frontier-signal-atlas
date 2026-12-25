@@ -82,19 +82,19 @@ review_status: draft_awaiting_meaning_review
 ---
 
 # 4. Shared Code and Subgroup Release Gates Catch Silent Production Drops
-## Single Transform Pipelines and Five-Percent Holdouts Expose Unit Skew Before Customers Notice
+## Single Transform Workflows and Five-Percent Holdouts Expose Unit Skew Before Customers Notice
 
 - **Problem:** Models scoring high in offline tests fail silently in live traffic when input units shift or rare subgroups collapse.
 - **What Changes:** Share one transform codebase for training and live serving, gate releases on subgroup slices, add hard output checks, and keep 5% randomized holdouts.
 - **Concrete Math:** Scoring 96% on 950 common cases and 50% on 50 rare cases averages (912 + 25) / 1,000 = 93.7%, hiding a 50% subgroup failure.
 - **Why It Works:** Shared code stops unit skew, sliced gates expose minority drops, and 5% holdouts measure outcomes on rejected choices.
 - **Hard Limit:** `feedback_or_delay` (`deploying`) — statistical programs never throw crash errors; they emit confident wrong outputs until audited.
-- **Disproof Test:** Replaying live logged inputs through the offline training pipeline immediately exposes skew whenever any transformed column disagrees.
+- **Disproof Test:** Replaying live logged inputs through the offline training workflow immediately exposes skew whenever any transformed column disagrees.
 - **Evidence Pin:** `cmu-mlip-ai-engineering-concepts-research` · `sha256: a5030de55604d54dbd5846c6649f75e26578ad81d2ef87a35bd31b6646217de5`
 
-*Visual Cue: 2.5D Isometric Cutaway — Shared Transform Pipeline Feeding Subgroup Gate Checks and a 5% Exploration Audit Lane.*
+*Visual Cue: 2.5D Isometric Cutaway — Shared Transform Workflow Feeding Subgroup Gate Checks and a 5% Exploration Audit Lane.*
 
-<!-- Speaker Notes: Overall averages hide broken subgroups, and live serving pipelines drift quietly away from training scripts. Shared transforms, sliced release gates, and 5% randomized holdouts catch silent failures before they compound. -->
+<!-- Speaker Notes: Overall averages hide broken subgroups, and live serving workflows drift quietly away from training scripts. Shared transforms, sliced release gates, and 5% randomized holdouts catch silent failures before they compound. -->
 
 ---
 
@@ -115,25 +115,25 @@ review_status: draft_awaiting_meaning_review
 # Commercial Value Sits in Durable Action Signed record books and Train-Serve Parity Monitors
 
 - **Who Pays:** Payment processors, cloud infrastructure teams, e-commerce platforms, banks, and software companies running high-volume live AI services.
-- **Plain Unit Economics:** Suppose silent unit skew breaks 5% of orders on a $20,000,000 monthly checkout pipeline ($1,000,000 lost). A $60,000 shared-transform and slice-gate stack pays back in 2 days.
-- **Where Durable Value Sits:** Basic retry wrappers and simple dashboards are free and open. Durable value sits in durable-execution agent runtimes, shared train-serve pipelines, and automated subgroup release gates.
+- **Plain Unit Economics:** Suppose silent unit skew breaks 5% of orders on a $20,000,000 monthly checkout workflow ($1,000,000 lost). A $60,000 shared-transform and slice-gate stack pays back in 2 days.
+- **Where Durable Value Sits:** Basic retry wrappers and simple dashboards are free and open. Durable value sits in durable-execution agent runtimes, shared train-serve workflows, and automated subgroup release gates.
 - **Build vs. Buy:** Most product teams should buy durable request-ID signed record books and sliced release-gate tools, while owning their own business-critical subgroup definitions internally.
 - **Concrete Product Wedges:** Durable majority-vote agent action signed record books, automated training-versus-serving parity checkers, and 5% live randomized holdout monitors.
 
-*Visual Cue: 2.5D Isometric Cutaway — Shared Train-Serve Pipeline Catching Silent Unit Skew Before a $1,000,000 Monthly Checkout Failure.*
+*Visual Cue: 2.5D Isometric Cutaway — Shared Train-Serve Workflow Catching Silent Unit Skew Before a $1,000,000 Monthly Checkout Failure.*
 
-<!-- Speaker Notes: Buyers do not pay extra for raw retry scripts. They pay for durable action signed record books that prevent double charges and shared transform pipelines with sliced release gates that catch silent unit skew before revenue disappears. -->
+<!-- Speaker Notes: Buyers do not pay extra for raw retry scripts. They pay for durable action signed record books that prevent double charges and shared transform workflows with sliced release gates that catch silent unit skew before revenue disappears. -->
 
 ---
 
 # Evidence Boundary: Draft Claims Require Human Review and Live Fault Drills
 
-- **No Human-Approved Production Claims (`claims_allowed: false`):** All four subtopics remain `draft_awaiting_meaning_review` until human review completes.
+- **No Human-Approved Production Claims (`claims_allowed: false`):** All four subtopics remain draft awaiting human review until human review completes.
 - **No Live Cluster Live readings:** Chip speedups, cluster overlap ratios, and majority failover times depend on real hardware wiring and network load.
 - **No Unpinned Numbers:** Every claim traces to real anchor repositories in Frontier Signal Atlas:
-  - `stanford-cs336-lm-from-scratch-concepts-research`
-  - `stanford-cs149-parallel-computing-concepts-research`
-  - `mit-65840-distributed-systems-concepts-research`
-  - `cmu-mlip-ai-engineering-concepts-research`
+ - `stanford-cs336-lm-from-scratch-concepts-research`
+ - `stanford-cs149-parallel-computing-concepts-research`
+ - `mit-65840-distributed-systems-concepts-research`
+ - `cmu-mlip-ai-engineering-concepts-research`
 
-<!-- Speaker Notes: These four mechanisms define the systems foundation for reliable AI. Live hardware measurements, fault-injection drills, and human meaning review remain mandatory before production sign-off. Thank you. -->
+<!-- Speaker Notes: These four mechanisms define the systems foundation for reliable AI. Live hardware measurements, fault-injection drills, and human review remain mandatory before production sign-off. Thank you. -->

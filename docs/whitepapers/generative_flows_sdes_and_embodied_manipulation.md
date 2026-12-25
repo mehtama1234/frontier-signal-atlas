@@ -91,14 +91,14 @@ Over the next 3 to 5 years, generative motion planning and physical robotics mer
 2. **Unit Economics in Plain Numbers:** Suppose 1 jammed part halts a factory line for 15 minutes at $400 per minute, costing $6,000 per incident. A soft force-limited gripper module that prevents 10 jams per quarter saves $60,000 against a typical $25,000 hardware upgrade.
 3. **Where Durable Value Sits (Build vs. Buy, Open vs. Proprietary):** Open straight-path model weights are making raw generation cheap. Durable commercial value sits in force-calibrated gripper hardware, private contact-failure datasets. Also, certified recovery firmware. Manufacturers should buy turnkey compliant workcells and open straight-path models while retaining private part-handling accuracy check logs.
 4. **Concrete Product Wedges:**
-   - **Compliant Insertion Workcells:** Turnkey robot wrists combining 4-step action sampling with programmable soft force caps for cable, connector, and peg assembly.
-   - **Certified Recovery Controllers:** Embedded motor firmware that monitors live payload mass and enforces verified safe-recovery stability bounds on legged and wheeled arms.
-   - **Low-Step Media Render Engines:** Real-time 4-step visual and audio generators for interactive product design and industrial simulation.
+ - **Compliant Insertion Workcells:** Turnkey robot wrists combining 4-step action sampling with programmable soft force caps for cable, connector, and peg assembly.
+ - **Certified Recovery Controllers:** Embedded motor firmware that monitors live payload mass and enforces verified safe-recovery stability bounds on legged and wheeled arms.
+ - **Low-Step Media Render Engines:** Real-time 4-step visual and audio generators for interactive product design and industrial simulation.
 
 ---
 
 ## 5. Evidence Boundary: Draft Claims Require Human Review and Real Hardware Accuracy check
 
-1. **No Human-Approved Claims Yet (`claims_allowed: false`):** All four subtopics remain in `draft_awaiting_meaning_review` status until an independent human reviewer completes Meaning Review.
+1. **No Human-Approved Claims Yet (`claims_allowed: false`):** All four subtopics remain in draft awaiting human review status until an independent human reviewer completes human review.
 2. **No Live Hardware Live readings:** Force ratios, step reductions, and stability boundaries come from pinned course analyses rather than newly measured laboratory robot runs.
 3. **Pinned Anchor Repositories:** All four sections trace directly to `mit-6s184-flow-matching-diffusion-concepts-research`, `mit-64210-robotic-manipulation-concepts-research`, and `mit-68210-underactuated-robotics-concepts-research`.

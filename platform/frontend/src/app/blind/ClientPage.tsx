@@ -172,7 +172,7 @@ export default function BlindReview() {
         <StateBanner
           tone="hold"
           label={incomingDrift.status}
-          meaning="claims_allowed: false"
+          meaning="Draft only (awaiting human sign-off)"
           head={formatDriftBannerHead(incomingDrift)}
           line={formatDriftBannerLine(incomingDrift)}
         />

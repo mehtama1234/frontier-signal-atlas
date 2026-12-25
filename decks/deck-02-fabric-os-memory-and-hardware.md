@@ -12,18 +12,11 @@
 
 **Why does a computer chip that can multiply billions of numbers in a split second still answer one person slowly?**
 
-Because fetching stored numbers across wires from main memory takes far longer than multiplying them on the chip, so the math circuits sit idle waiting for data on every single word.
-
-- Binding limit: waiting for data to move across wires from memory to the math circuits.
-- This synthesis covers 2 core topics, 16 evidence-pinned trends, and 6 pinned research papers.
-- A exact, repeatable laptop simulation tests 16-bit versus 4-bit numbers and single-user versus 32-user serving.
-- Every claim stays at `review_status: draft_awaiting_meaning_review` and `claims_allowed: false` until a human completes Meaning Review.
-
-> **Speaker Notes:** Introduce FabricOS to systems, hardware, and infrastructure teams. FabricOS is this project's platform plan for serving AI answers around memory limits. Pinned evidence means each claim names its source file and a SHA-256 fingerprint that changes if the file changes.
+> **Speaker Notes:** Introduce Fast Memory & Chips to systems, hardware, and infrastructure teams. Fast Memory & Chips is this project's platform plan for serving AI answers around memory limits. Pinned evidence means each claim names its source file and a verified source fingerprint that changes if the file changes.
 
 ---
 ## 2. Why Faster Math Circuits Sit Idle During Single-User Replies
-*The Memory-Wire speed Slowest step*
+*The Memory-Transfer-Speed Bottleneck*
 
 **Why do faster math circuits fail to speed up single-user text generation?**
 
@@ -42,15 +35,15 @@ When generating one word at a time for a single user, the chip spends almost all
 **Why does writing one word at a time force a chip to reread billions of numbers over and over?**
 
 1. **Why must the chip read the whole model just to pick one word?**
-   Picking a single next word multiplies the current conversation state against every layer's stored numbers.
+ Picking a single next word multiplies the current conversation state against every layer's stored numbers.
 2. **Why does reading those numbers take longer than multiplying them?**
-   Sending electrical signals across wires between main memory and the processor takes far more time and energy than multiplying numbers already inside the processor.
+ Sending electrical signals across wires between main memory and the processor takes far more time and energy than multiplying numbers already inside the processor.
 3. **Why does a longer conversation slow every new word further?**
-   Each earlier word leaves saved notes in memory that the chip must also fetch again for every new word.
+ Each earlier word leaves saved notes in memory that the chip must also fetch again for every new word.
 4. **Why does one user's long prompt delay other users?**
-   Reading a long question ties up the chip's memory wires, forcing other users waiting for their next word to queue behind it.
+ Reading a long question ties up the chip's memory wires, forcing other users waiting for their next word to queue behind it.
 5. **Why does this hit a hard physical limit?**
-   The speed of moving bytes over wires caps live answer speed, not raw math speed, until you shrink the bytes moved per word.
+ The speed of moving bytes over wires caps live answer speed, not raw math speed, until you shrink the bytes moved per word.
 
 > **Speaker Notes:** Highlight the fifth step: waiting on data movement. A byte is a small unit of stored data. That physical cap stays in place until you reduce the bytes moved for each word.
 
@@ -134,11 +127,11 @@ When a batch of users or a long prompt gives the math circuits enough multiplica
 
 **Why would doubling math speed while holding memory speed fixed test whether memory is truly the slowest step?**
 
-If you double raw math speed without changing memory wire speed and single-user time per word still drops by nearly half, then the chip was waiting on math, not on memory—disproving the claim.
+If you double raw math speed without changing memory transfer speed and single-user time per word still drops by nearly half, then the chip was waiting on math, not on memory—disproving the claim.
 
 - Disproof test: double math speed while keeping memory speed fixed; if single-user time per word falls by nearly half, memory movement is not the slowest step.
 - Operational stop rule: drop traffic-based switching if moving saved notes adds over 15 milliseconds, or fails to beat the best fixed setup by 20% within time targets.
-- All findings remain `review_status: draft_awaiting_meaning_review` with `claims_allowed: false` until human sign-off.
+- All findings remain draft awaiting human review with `claims_allowed: false` until human sign-off.
 
 > **Speaker Notes:** Explain that the disproof test isolates math speed alone. If time per word falls by half when only math speeds up, this talk's main claim is wrong. Also note that useful output counts only requests finishing within their wait time targets.
 
@@ -165,13 +158,13 @@ As compact number formats and separated reading-and-writing pools become standar
 
 Running a quick chip speed ceiling check tells a team immediately whether it needs smaller number formats and batching—or more raw math capacity.
 
-- Read the companion whitepaper on memory wire speed, serving, and hardware co-design.
-- Inspect the tracked failure modes packets and primary papers findings.
+- Read the companion whitepaper on memory transfer speed, serving, and hardware co-design.
+- Inspect the 16 pinned trend packets and 6 pinned paper findings.
 - Run the memory-traffic laptop simulation on your own machine with no graphics card needed.
-- Complete Meaning Review in the checklist before publishing or citing any claim.
+- Complete human review in the checklist before publishing or citing any claim.
 
-> **Speaker Notes:** Close with one concrete action: run `python3 labs/run_all_labs.py` to reproduce the exact simulation numbers, then complete Meaning Review on one trend packet in the Workbench.
+> **Speaker Notes:** Close with one concrete action: run `python3 labs/run_all_labs.py` to reproduce the exact simulation numbers, then complete human review on one trend packet in the Workbench.
 
 ---
 
-*Draft under human review (`review_status: draft_awaiting_meaning_review`, `claims_allowed: false`).*
+*Draft under human review (draft awaiting human review, `claims_allowed: false`).*

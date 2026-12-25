@@ -28,7 +28,7 @@ Every subtopic below maps one real failure in this loop to its exact physical or
 
 **What Physically Changes & Why It Works:** New training stacks send exact word-piece IDs (`TITO`) straight from practice servers to training chips. They stitch multi-turn histories into one shared starting sequence and group shared starts into prefix trees. Practice workers and training chips run in parallel with bounded delay. Exact IDs stop round-trip mismatch, stitched starts cut 12-turn work by 5.63x. Also, parallel queues lift chip use from 29.0% to 92.4% in the pinned CMU 11-768 lab.
 
-**Hard Limit:** Waiting or Movement (`waiting_or_movement`). Slow straggler runs and repeated start reads waste chip bandwidth unless transport and updates overlap.
+**Hard Limit:** Waiting or Movement (`waiting_or_movement`). Slow straggler runs and repeated start reads waste memory transfer speed unless transport and updates overlap.
 
 **What Proves It Wrong:** If multi-step runs always finished in equal time and text round-trips always gave identical word-piece IDs, synchronous text training would match parallel exact-ID speed and stability.
 
@@ -146,7 +146,7 @@ Every subtopic below maps one real failure in this loop to its exact physical or
 
 ## 3. Over Three to Five Years, Zero-Key Boxes and Five-for-Five Gates Become Production Baselines
 
-**Concrete Engineering Milestones:** Over the next 3 to 5 years, production agent stacks will converge on four engineering defaults. Training pipelines will run parallel exact-ID queues to keep chip use above 90% instead of 29%. Runtime platforms will isolate every agent inside disposable OS boxes holding 0 host keys behind strict key proxies. Multi-agent workflows will standardize parallel read-only scouts feeding 1 single writer and 1 clean reviewer. Meanwhile, procurement gates will require 4-tuple benchmarks reporting every-time `pass^k` consistency.
+**Concrete Engineering Milestones:** Over the next 3 to 5 years, production agent stacks will converge on four engineering defaults. Training workflows will run parallel exact-ID queues to keep chip use above 90% instead of 29%. Runtime platforms will isolate every agent inside disposable OS boxes holding 0 host keys behind strict key proxies. Multi-agent workflows will standardize parallel read-only scouts feeding 1 single writer and 1 clean reviewer. Meanwhile, procurement gates will require 4-tuple benchmarks reporting every-time `pass^k` consistency.
 
 **Which Limits Move Next:** Parallel queues and trace-guided prompt editing (`GEPA`) ease `waiting_or_movement` and 100-run `sample_support` limits. Thin outer control code that folds recurring 15-minute fixes into 3-week weight cycles manages `feedback_or_delay`. Once execution and tuning get cheaper, the binding limits shift to `boundary_constraint` runtime security and human review time (`information`). Checking 1,000 generated lines still takes 45 minutes without proof-backed diffs.
 
@@ -173,6 +173,6 @@ Every subtopic below maps one real failure in this loop to its exact physical or
 
 ## 5. All Ten Agent Briefs Remain Unapproved Drafts Pinned to Repository Hashes Without Live Guarantees
 
-1. **No Human-Approved Claims Yet (`claims_allowed: false`):** All sections remain in `draft_awaiting_meaning_review` status until independent human review completes.
+1. **No Human-Approved Claims Yet (`claims_allowed: false`):** All sections remain in draft awaiting human review status until independent human review completes.
 2. **No Live Production Service Guarantees:** Cited utilization and compression figures come from pinned course labs and source documents, not your specific production cluster.
 3. **Anchor Repositories:** Primary evidence is pinned to `cmu-11768-ai-agents-concepts-research`, `agent-os-platform`, and `frontier-signal-atlas`.

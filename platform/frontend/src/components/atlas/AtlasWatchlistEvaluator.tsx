@@ -108,16 +108,16 @@ export function AtlasWatchlistEvaluator({
                   ["Evaluator", observation.evaluator || "operator supplied"],
                   ["Recorded at", observation.created_at],
                   [
-                    "Decision receipt SHA-256",
+                    "Decision receipt fingerprint",
                     observation.agentos_run_link?.decision_receipt_sha256,
                   ],
                   [
-                    "Replay comparison SHA-256",
+                    "Replay comparison fingerprint",
                     observation.agentos_run_link?.replay_comparison_sha256 || undefined,
                   ],
                   ["Mapped reviewer ID", observation.meaning_review_link?.reviewer_id],
-                  ["Meaning Review decision", observation.meaning_review_link?.decision],
-                  ["Reviewed source SHA-256", observation.meaning_review_link?.source_sha256],
+                  ["Human Review decision", observation.meaning_review_link?.decision],
+                  ["Reviewed verified source fingerprint", observation.meaning_review_link?.source_sha256],
                 ]}
               />
               {observation.agentos_run_link ? (
@@ -140,20 +140,20 @@ export function AtlasWatchlistEvaluator({
                   )}
                 </p>
               ) : (
-                <p className="muted">AgentOS provenance not linked</p>
+                <p className="muted">AgentOS source record not linked</p>
               )}
               {observation.meaning_review_link ? (
                 <p>
                   <a
                     href={`/atlas?theme=${encodeURIComponent(observation.meaning_review_link.theme_id)}`}
                   >
-                    Inspect accepted Meaning Review
+                    Inspect accepted Human Review
                   </a>{" "}
                   · review {observation.meaning_review_link.review_id}
                 </p>
               ) : (
                 <p className="muted">
-                  Meaning Review not linked; candidate remains unverified
+                  Human Review not linked; candidate remains unverified
                 </p>
               )}
               {observation.source_url && (
@@ -318,9 +318,9 @@ export function AtlasWatchlistEvaluator({
               />
             </label>
             <label>
-              Accepted Meaning Review ID (requires an AgentOS run link)
+              Accepted Human Review ID (requires an AgentOS run link)
               <input
-                aria-label="Meaning Review ID"
+                aria-label="Human Review ID"
                 placeholder="Review ID from /atlas"
                 value={meaningReviewId}
                 onChange={(e) => setMeaningReviewId(e.target.value)}
@@ -331,8 +331,8 @@ export function AtlasWatchlistEvaluator({
         <p className="muted">
           This stores an operator-supplied candidate observation. It does not change the
           signal’s published status. When provided, AgentOS run IDs must identify a completed
-          plan review and a matching replay; their contract hashes are retained as provenance.
-          An optional accepted Meaning Review ID can bind the candidate to a reviewed source
+          plan review and a matching replay; their contract hashes are retained as source record.
+          An optional accepted Human Review ID can bind the candidate to a reviewed source
           claim.
         </p>
         <button

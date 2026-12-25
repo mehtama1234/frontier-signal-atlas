@@ -41,7 +41,7 @@ Four hard walls decide whether extra checking time actually works:
 ### Weak Selectors Promote Polished Wrong Answers Even When the Right Answer Sits Inside Ten Tries
 
 - **Why It Is a Problem:** Having a right answer inside a pile of `10` tries does not guarantee the user receives it. A weak selector often returns a polished wrong answer and discards the right one.
-- **What Physically Changes & Why It Works:** Pipelines split work into a writer that proposes many tries and a separate checker that picks the winner. That split captures wider coverage without retraining the writer first. However, suppose a loose checker adds `+1` point for every extra paragraph. A wrong 5-paragraph reply scores `5`, beating a right 1-paragraph reply scoring `1`. In the pinned course lab, four grading rules scored the exact same `25` math traces at `0%`, `64%`, `40%`. Also, `44%`.
+- **What Physically Changes & Why It Works:** Workflows split work into a writer that proposes many tries and a separate checker that picks the winner. That split captures wider coverage without retraining the writer first. However, suppose a loose checker adds `+1` point for every extra paragraph. A wrong 5-paragraph reply scores `5`, beating a right 1-paragraph reply scoring `1`. In the pinned course lab, four grading rules scored the exact same `25` math traces at `0%`, `64%`, `40%`. Also, `44%`.
 - **Hard Limit:** **Incentive or Proxy Gap (`incentive_or_proxy_gap`).** Any gap between a loose score and true correctness grows sharper when you pick the top score. Rewarding surface traits promotes long filler over short right answers.
 - **What Proves It Wrong:** If swapping a loose grader for an audited strict rule causes top-ranked outputs to drop sharply in true validity, the selector was tracking surface cues.
 - **Evidence Pin:** `stanford-cs329a-self-improving-ai-agents-concepts-research` — `analysis/deep/verifier_selection_gap.json` | SHA-256: `09ce80892d3b1cddf24f973f58789395addfc15d3f3028b58bf4bc38898dbbf5`
@@ -82,16 +82,16 @@ Customers pay for verified answers per dollar, not for raw extra computer time. 
 
 - **Who Pays:** Software engineering organizations automating code reviews, semiconductor verification groups, financial compliance teams, and support centers cutting manual rework.
 - **Unit Economics in Plain Numbers:** Suppose a `7`-billion-number program costs `$0.001` per try while a `70`-billion-number program costs `$0.010` per try. Running `8` checked tries on the smaller program costs `$0.008`—`20%` cheaper than `1` giant pass while catching arithmetic slips before delivery. Across `5,000,000` monthly tasks, saving `$0.002` per task cuts `$10,000` monthly (`$120,000` yearly) before counting avoided bug costs.
-- **Where Durable Value Sits (Build vs. Buy, Open vs. Proprietary):** Open base programs and simple majority-voting scripts are easy to copy. Durable moats sit in private domain test suites, audited hidden-check benchmarks. Also, adaptive try-budget routers that stop early on pass.
+- **Where Durable Value Sits (Build vs. Buy, Open vs. Proprietary):** Open base programs and simple majority-voting scripts are easy to copy. Durable edges sit in private domain test suites, audited hidden-check benchmarks. Also, adaptive try-budget routers that stop early on pass.
 - **Concrete Product Wedges:**
-  1. **Domain Test-Suite Builders:** Tools that convert company code, compliance rules, and spreadsheets into strict pass-fail checkers.
-  2. **Adaptive Try Routers:** Software that runs `1` try on easy inputs and `8` to `16` checked tries only when a check fails.
-  3. **Anti-Gaming Checker Auditors:** Independent hidden test suites that flag when a training loop starts exploiting length or formatting cues.
+ 1. **Domain Test-Suite Builders:** Tools that convert company code, compliance rules, and spreadsheets into strict pass-fail checkers.
+ 2. **Adaptive Try Routers:** Software that runs `1` try on easy inputs and `8` to `16` checked tries only when a check fails.
+ 3. **Anti-Gaming Checker Auditors:** Independent hidden test suites that flag when a training loop starts exploiting length or formatting cues.
 
 ---
 
-## What This Brief Does Not Guarantee — And Why Human Meaning Review Gates Every Claim
+## What This Brief Does Not Guarantee — And Why Human Review Gates Every Claim
 
-1. **No Human-Approved Claims (`claims_allowed: false`):** All five subtopics remain in `review_status: draft_awaiting_meaning_review` until an independent human reviewer verifies meaning and boundaries.
+1. **No Human-Approved Claims (`claims_allowed: false`):** All five subtopics remain in draft awaiting human review until an independent human reviewer verifies meaning and boundaries.
 2. **No Universal Self-Improvement Guarantee:** Extra test-time compute fails whenever automated checkers have loopholes, right answers have `0%` sample support, or slow feedback traps agents in local reruns.
 3. **Pinned Anchor Repositories Only:** All evidence is restricted to `rl-first-principles`, `stanford-cs329a-self-improving-ai-agents-concepts-research`, `berkeley-ee290-large-scale-ai-concepts-research`, and `frontier-signal-atlas`. No live GPU benchmarks were executed for this brief.

@@ -1,4 +1,4 @@
-# Autonomous Software Pipelines Succeed Only Behind Locked Tests, Frozen Caches, and Zero-Key Boxes
+# Autonomous Software Workflows Succeed Only Behind Locked Tests, Frozen Caches, and Zero-Key Boxes
 ## Moving coding loops off laptops turns repeat reads, hidden callers, and live writes into limits
 
 ---
@@ -37,11 +37,11 @@ Every subtopic below maps one operational limit to its exact mechanism and test.
 
 **Why It Is a Problem:** Suppose a company runs 500,000,000 lines of old code and 1,200 files call one outdated billing function. No AI input window can hold 500,000,000 lines at once. Plain text search misses indirect callers and cross-repo links, leaving broken builds behind.
 
-**What Physically Changes & Why It Works:** Hybrid migration pipelines split target finding from local file rewriting. Exact code-tree (`AST`) and call-graph scanners list all 1,200 affected callers across the whole codebase with 0 missed files. AI models then rewrite only the messy local code patterns that rigid scripts cannot handle, followed by strict compiler and test checks.
+**What Physically Changes & Why It Works:** Hybrid migration workflows split target finding from local file rewriting. Exact code-tree (`AST`) and call-graph scanners list all 1,200 affected callers across the whole codebase with 0 missed files. AI models then rewrite only the messy local code patterns that rigid scripts cannot handle, followed by strict compiler and test checks.
 
 **Hard Limit:** Information (`information`). Guessing with text search cannot reliably surface hidden cross-file dependencies across 500-million-line codebases.
 
-**What Proves It Wrong:** Suppose a pure long-context model runs without exact code-tree or call-graph scanners. If it matched hybrid pipelines in recall, build-pass rate. Also, speed on a 100-million-line repo, exact discovery would be unnecessary.
+**What Proves It Wrong:** Suppose a pure long-context model runs without exact code-tree or call-graph scanners. If it matched hybrid workflows in recall, build-pass rate. Also, speed on a 100-million-line repo, exact discovery would be unnecessary.
 
 **Pinned Source:** `stanford-cs146s-modern-software-dev-concepts-research` (`analysis/why-ladder/large-scale-legacy-migration-codebase-indexing.json`, SHA-256 `3281281f500e9b0fe3297a029e3c609284066a19f5b94186a044ffaae8156f45`).
 
@@ -112,6 +112,6 @@ Every subtopic below maps one operational limit to its exact mechanism and test.
 
 ## 5. All Five Software-Factory Briefs Remain Unapproved Drafts Pinned to Repository Hashes Without Billing Guarantees
 
-1. **No Human-Approved Claims Yet (`claims_allowed: false`):** All sections remain in `draft_awaiting_meaning_review` status until independent human review completes.
+1. **No Human-Approved Claims Yet (`claims_allowed: false`):** All sections remain in draft awaiting human review status until independent human review completes.
 2. **No Universal Cost Forecast:** Prompt-cache discounts and routing savings depend on turn count, prefix stability, and provider pricing rules.
 3. **Anchor Repository:** Primary evidence is pinned to `stanford-cs146s-modern-software-dev-concepts-research`.

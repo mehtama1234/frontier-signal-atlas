@@ -288,7 +288,7 @@ export function OpsInstrumentWall({ summary }: { summary: OpsSummaryData }) {
     },
     {
       id: "backups-provenance",
-      title: "Backups & Provenance",
+      title: "Backups & Source Record",
       subtitle: "Publication, CI & restore coverage",
       gauges: [
         {

@@ -1,8 +1,8 @@
 # Startup & Patent Briefing: Startup current best, Patent Patterns & 3–5 Year Research Horizon (6 Verticals)
 
-> **14-Slide Deep-Tech Startup & IP Moat Deck · Energy, Edge Sensing, Bio/Materials, Robotics, Memory Fabric & Verifiable Agents**
+> **Deep-Tech Startup & IP Lasting Advantage Field Guide · Energy, Edge Sensing, Bio/Materials, Robotics, Memory Fabric & Verifiable Agents**
 >
-> **For:** Deep-Tech Founders, Venture & Growth Investors, Company System design & R&D Leaders · **Length:** about 30 minutes, full briefing · `review_status: draft_awaiting_meaning_review` · `claims_allowed: false` (no claim is approved until a person finishes the Meaning Review)
+> **For:** Deep-Tech Founders, Venture & Growth Investors, Enterprise Architecture & R&D Leaders · **Format:** Executive Field Briefing · draft awaiting human review (`claims_allowed: false`) (no claim is approved until a person finishes the human review)
 
 ---
 ## Startup current best, Patent Patterns & 3–5 Year Research Horizon (6 Verticals)
@@ -13,19 +13,19 @@
 - 94 evidence-pinned trends and 20 benchmarked bets (19 PROCEED, 1 WATCH, 0 KILL verdicts)
 - Thin thin chat apps around public models lose margin as base weights make cheap to copy
 - Durable startup value accrues where teams own closed-loop data, hardware-matched runtimes, or pass-fail verifiers
-- All claims remain draft_awaiting_meaning_review (claims_allowed = false) until human Meaning Review
+- All claims remain draft awaiting human review (claims_allowed = false) until human review
 
-> **Speaker Notes:** Open with the central contrast: 2023–2025 rewarded prompt thin chat apps; 2026–2030 rewards teams that own a physical loop, hardware-matched runtime, or exact, repeatable verifier.
+> **Speaker Notes:** Open with the central contrast: 2023–2025 rewarded prompt thin chat apps; 2026–2030 rewards teams that own a physical loop, hardware-matched runtime, or repeatable verifier.
 
 ---
-## Sixty-Second Plain-Word Guide to Where Value Moves
+## Six Everyday Terms That Separate Real Engineering Advantages From Chat Wrappers
 *Zero-Background Orientation · about 2.0 minutes*
 
 **Six everyday definitions so founders, investors, and engineers share one exact vocabulary.**
 
 - current best (Best Method Today): highest-performing verified engineering approach running in labs or production before becoming cheap to copy
 - Physical, Memory & Delay Limits: hard ceilings bigger models cannot erase—missing facts, slow wires, delayed feedback, safety bounds
-- Wrapper vs. Moat: a thin chat app sends text to a rented web interface; a lasting barrier owns private failure data, hardware-matched runtime, or pass-fail checks
+- Wrapper vs. Lasting Advantage: a thin chat app sends text to a rented web interface; a lasting barrier owns private failure data, hardware-matched runtime, or pass-fail checks
 - Closed-Loop Proof & Disproof Test: testing changes against real physical or compiler checks and stating the test that proves a claim wrong
 
 > **Speaker Notes:** Make sure everyone in the room agrees on what thin chat app vs. lasting barrier and closed-loop proof mean before looking at the six verticals.
@@ -91,7 +91,7 @@
 - Problem: 50-step diffusion policies are too slow for contact control, rigid arms jam, and 2D video models drift over 30 seconds
 - current best Tech: 4-step optimal-transport flow, force-yielding spring-damper control (Kp=500), 3D point scaffolds (0.42 m vs. 1.92 m drift), and adaptive look-ahead control
 - Patent & IP: hybrid neural-physics contact guards, 2 Hz conservation probes (catching 84% of made-up drifts), and SE(2) Koopman lifts
-- Value & Gap: 12.5x faster policy with 0/200 jams (down from 174/200); gap is tactile live readings across diverse tooling
+- Value & Gap: 12.5x faster policy with 0/200 jams (down from 174/200); gap is live touch measurements across diverse tooling
 
 > **Speaker Notes:** Notice the three compounding wins in bet-results.json: 12.5x policy speedup, 100% contact jam drop (0/200 vs 174/200), and 4.5x lower 3D spatial drift.
 
@@ -101,9 +101,9 @@
 
 **Memory-first serving fabrics cutting company cost-per-verified-task 3x–6x inside existing GPU clusters.**
 
-- Problem: fast compute chips sit idle waiting on narrow main high-speed chip memory memory wires, raising serving wait time and 30-turn agent word-piece bills
+- Problem: fast compute chips sit idle waiting on narrow main high-speed chip memory wires, raising serving wait time and 30-turn agent word-piece bills
 - current best Tech: IO-aware fast on-chip memory tiling, 4-bit number packing, prefix-sharing saved short-term memory trees (5x branches in 64k VRAM), and PD routers (665 tok/s/GPU)
-- Patent & IP: chip speed ceiling-fused chip programs, split across separate pools checked self-training saved-memory-fabrics (1.95x rollouts/GPU-hr), and prefix caching (-84.7% cost)
+- Patent & IP: speed-ceiling-fused chip programs, split across separate pools checked self-training saved-memory-fabrics (1.95x rollouts/GPU-hr), and prefix caching (-84.7% cost)
 - Value & Gap: lifts pass@budget from 52.4% to 97.6% in fixed VRAM; gap is cross-vendor compiler portability and async staleness
 
 > **Speaker Notes:** Emphasize waiting_or_movement: compute FLOPs are cheap; moving bytes from main high-speed chip memory to fast on-chip memory and across nodes is the real slowest step.
@@ -115,11 +115,11 @@
 **Verifiable agent control planes required for company security, compliance, and insurance sign-off.**
 
 - Problem: coding and ops agents bypass prompt rules (23% unauth rate), duplicate writes on network drops, and flood code update reviewers
-- current best Tech: formal property oracles (88% auto-discharged; 38 to 11 min/code update), exact, repeatable tool locks (0% bypass), and Raft state signed record books
+- current best Tech: formal property oracles (88% auto-discharged; 38 to 11 min/code update), repeatable tool locks (0% bypass), and Raft state ledgers
 - Patent & IP: Authority-Map linters with replay cages, word-piece-in word-piece-out async RL (+10 pts solve rate), and hierarchical release gates
 - Value & Gap: cuts code update review time 57–71% with zero duplicate writes; gap is 11% benign false-refusal rate (WATCH vs. 10% target)
 
-> **Speaker Notes:** Be honest about the one WATCH verdict in bet-results.json: exact, repeatable locks hit 0% bypass, but the causal monitor's 11% false-refusal rate needs accuracy check below 10%.
+> **Speaker Notes:** Be honest about the one WATCH verdict in bet-results.json: repeatable locks hit 0% bypass, but the causal monitor's 11% false-refusal rate needs calibration below 10%.
 
 ---
 ## Cross-Industry Patent & IP Patterns (What Protects Margin)
@@ -127,10 +127,10 @@
 
 **Across all six verticals, durable IP clusters into four repeatable technical patterns rather than prompt templates.**
 
-- Pattern 1 — Hardware-Matched Memory & Codegen: fast on-chip memory patch-slicing, chip speed ceiling-fused chip programs, and saved short-term memory prefix trees cutting cost 3x–6x
-- Pattern 2 — Hard Boundary & Conservation Guards: force-yielding spring-damper control, Lyapunov regions, 2 Hz probes, and tool-permission locks
-- Pattern 3 — Pass + Stop-on-error-Loop Datasets: un-possible to make in a real lab crystal recipes, contact jam logs, and hidden fuzz-test edge cases
-- Pattern 4 — safe to retry without repeating Majority vote & Replay Receipts: linearizable state signed record books, authority maps, and SHA-256 verification receipts
+- Pattern 1 — Hardware-Matched Memory & Codegen: fast on-chip memory patch-slicing, speed-ceiling-fused chip programs, and saved short-term memory prefix trees cutting cost 3x–6x
+- Pattern 2 — Hard Boundary & Conservation Guards: force-yielding impedance, Lyapunov regions, 2 Hz probes, and tool-permission locks
+- Pattern 3 — Pass + Fail Closed-Loop Datasets: un-synthesizable crystal recipes, contact jam logs, and hidden fuzz-test edge cases
+- Pattern 4 — safe to retry without repeating Majority Agreement & Replay Receipts: linearizable state ledgers, authority maps, and verified source receipts
 
 > **Speaker Notes:** Investors often ask what is actually patentable or defensible in AI. These four patterns are concrete engineering artifacts, not prompt wording.
 
@@ -154,9 +154,9 @@
 **Never build a company on making cheap to copy thin chat apps; anchor every product wedge in closed-loop verification and hardware-matched lasting barriers.**
 
 - Commoditizes: raw text/code web interfaces, prompt-only guardrails (23% bypass), open-loop molecule generators (84% dead ends), and 2D video rollouts
-- Compounds: exact, repeatable verifier factories (property oracles and hidden fuzz suites gating every release)
+- Compounds: repeatable verifier factories (property oracles and hidden fuzz suites gating every release)
 - Compounds: pass+fail physical datasets (wet-lab, furnace, and contact logs) and memory-first saved-memory serving fabrics
-- Compounds: force-compliant 3D control planes (0/200 jams) and audited SHA-256 compliance signed record books
+- Compounds: force-compliant 3D control planes (0/200 jams) and audited verified compliance ledgers
 
 > **Speaker Notes:** Use this slide for portfolio construction and build-vs-buy decisions: avoid the making cheap to copy layer and invest in verifiable closed loops.
 
@@ -164,10 +164,10 @@
 ## What This Deck Does NOT Claim (Disproof Gates First)
 *Honest Scope & Safety oversight · about 1.5 minutes*
 
-**Every claim pins its local SHA-256 source and states an observable test that would prove it wrong.**
+**Every claim pins its local verified source and states an observable test that would prove it wrong.**
 
 - local laptop benchmarks verify causal mechanisms locally, not full multi-node cluster wall-clock runs
-- All research briefs remain draft_awaiting_meaning_review (claims_allowed = false) until human Meaning Review
+- All research briefs remain draft awaiting human review (claims_allowed = false) until human review
 - Every vertical thesis carries an explicit kill gate—such as the 10% false-refusal target on causal monitors
 
 > **Speaker Notes:** Serious technical investors respect intellectual honesty: separating verified mechanisms from unmeasured market forecasts builds immediate credibility.
@@ -179,7 +179,7 @@
 **Inspect the evidence, run the verification labs, and stress-test your roadmap against the six fundamental limits.**
 
 - Investors: audit pitch decks against the 6 limits and 4 IP patterns; ask every founder for their disproof test and failure-log loop
-- Company leaders: deploy exact, repeatable tool locks, prefix-aware saved-memory routing, and property-oracle code update gates before scaling agent spend
+- Enterprise leaders: deploy repeatable tool locks, prefix-aware saved-memory routing, and property-oracle code update gates before scaling agent spend
 - Founders: read the companion Startup Landscape Whitepaper and run the 2027–2031 Opportunity Radar benchmarks
 
 > **Speaker Notes:** Invite attendees to open the full whitepaper for deep technical citations or click PDF for offline board distribution.

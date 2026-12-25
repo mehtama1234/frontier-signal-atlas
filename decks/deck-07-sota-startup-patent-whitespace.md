@@ -1,7 +1,7 @@
 # Where Modern Technology Is Headed (2026–2031): Startups, Patents & Open Gaps
 
 > **Plain-English Visual Field Guide · Software, Chips, Robots, Energy, Sensing & Science**
-> **Audience:** Conferences, Investors, Founders, Patent Teams & Company Leaders · `review_status: draft_awaiting_meaning_review` · `claims_allowed: false`
+> **Audience:** Conferences, Investors, Founders, Patent Teams & Company Leaders · draft awaiting human review (`claims_allowed: false`)
 
 ---
 ## Where Modern Technology Is Headed: What Works, Who Is Building It, and What Is Still Unsolved

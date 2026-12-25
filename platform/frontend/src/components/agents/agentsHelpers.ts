@@ -498,7 +498,7 @@ export function formatLedgerEventSummary(event: RunEvent): string {
 export function formatLedgerEventMetadata(
   entry: Pick<LedgerEvent, "created_at" | "sequence" | "event_sha256" | "previous_sha256">,
 ): string {
-  return `Recorded ${entry.created_at} · ledger sequence ${entry.sequence} · event SHA-256 ${entry.event_sha256} · previous SHA-256 ${entry.previous_sha256}`;
+  return `Recorded ${entry.created_at} · ledger sequence ${entry.sequence} · event fingerprint ${entry.event_sha256} · previous fingerprint ${entry.previous_sha256}`;
 }
 
 export function formatWorkerBudgetSummary(job: AgentJob): string {

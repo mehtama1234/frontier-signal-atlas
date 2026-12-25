@@ -151,7 +151,7 @@ export function formatDriftBannerHead(proposal: IncomingDriftProposal): string {
 
 export function formatDriftBannerLine(proposal: IncomingDriftProposal): string {
   const target = proposal.target_atlas_slug || "unspecified";
-  return `${proposal.reason} (Source Run #${proposal.source_run_id} · ${proposal.source_module} on ${proposal.hardware_id} · Signal: ${proposal.disproof_signal} · Target: ${target} · SHA-256: ${proposal.proposal_sha256})`;
+  return `${proposal.reason} (Source Run #${proposal.source_run_id} · ${proposal.source_module} on ${proposal.hardware_id} · Signal: ${proposal.disproof_signal} · Target: ${target} · Fingerprint: ${proposal.proposal_sha256})`;
 }
 
 export function buildRooflineRunHref(origin: string, sourceRunId: number): string {

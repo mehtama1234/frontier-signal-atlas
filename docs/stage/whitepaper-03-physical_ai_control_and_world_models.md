@@ -108,17 +108,17 @@ Industrial and vehicle buyers pay for uptime, cycle speed, and hard safety caps 
 
 - **Who Pays:** Warehouse fulfillment centers, automotive assembly lines, semiconductor handling fabs, and autonomous vehicle validation teams.
 - **Unit Economics in Plain Numbers:** Suppose `1` automated factory workcell stops `2` hours per week from dropped or misaligned parts at `$2,500` per downtime hour (`$260,000` per year). Cutting reaction delay from `810 ms` to `190 ms` and adding off-path recovery training that cuts downtime in half saves `$130,000` per year per cell. Across `20` cells, that equals `$2,600,000` per year.
-- **Where Durable Value Sits (Build vs. Buy, Open vs. Proprietary):** Open video generators and base control code spread rapidly. Durable moats sit in real contact-force logs, off-track recovery human remote control datasets. Also, certified force-capped safety envelopes.
+- **Where Durable Value Sits (Build vs. Buy, Open vs. Proprietary):** Open video generators and base control code spread rapidly. Durable edges sit in real contact-force logs, off-track recovery human remote control datasets. Also, certified force-capped safety envelopes.
 - **Concrete Product Wedges:**
-  1. **Fast Direct Workcell Controllers:** Sub-`200 ms` motor controllers trained on shared video physics with hard joint-force caps.
-  2. **Off-Path Recovery Capture Rigs:** Hardware and software that systematically record human steering-back moves `10 cm` off center.
-  3. **Online 3D Pose-Drift Monitors:** Live render-and-compare modules that alert mobile robots before pose drift crosses safety walls.
-  4. **Zero-Delay Train-Only Vision Kits:** Offline 3D supervision pipelines that lift vehicle planning scores without adding `1 ms` on the car.
+ 1. **Fast Direct Workcell Controllers:** Sub-`200 ms` motor controllers trained on shared video physics with hard joint-force caps.
+ 2. **Off-Path Recovery Capture Rigs:** Hardware and software that systematically record human steering-back moves `10 cm` off center.
+ 3. **Online 3D Pose-Drift Monitors:** Live render-and-compare modules that alert mobile robots before pose drift crosses safety walls.
+ 4. **Zero-Delay Train-Only Vision Kits:** Offline 3D supervision workflows that lift vehicle planning scores without adding `1 ms` on the car.
 
 ---
 
 ## What These Physical Control Briefs Do Not Certify — And Why Human Review Remains Required
 
-1. **No Human-Approved Claims (`claims_allowed: false`):** All eight subtopics remain in `review_status: draft_awaiting_meaning_review` until an independent human reviewer verifies meaning and evidence boundaries.
+1. **No Human-Approved Claims (`claims_allowed: false`):** All eight subtopics remain in draft awaiting human review until an independent human reviewer verifies meaning and evidence boundaries.
 2. **No Physical Safety Certification:** Learned world models and train-only visual experts do not provide formal closed-loop safety certificates for autonomous vehicles or industrial robots.
 3. **Pinned Anchor Repositories Only:** All technical claims trace strictly to `stanford-aa203-optimal-learning-control-concepts-research`, `stanford-course-concepts-research`, `upenn-cis6280-world-models-concepts-research`, and `frontier-signal-atlas`. No live robot or GPU benchmarks were run.

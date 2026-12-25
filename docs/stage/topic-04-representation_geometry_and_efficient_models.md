@@ -93,7 +93,7 @@ review_status: draft_awaiting_meaning_review
 - **Who Pays:** Company legal and code-search platforms running `100,000`-word files, pharma and battery labs modeling 3D molecules, and aerospace or grid control teams.
 - **Plain Unit Economics:** Suppose a pharma lab pays `$5,000` per wet-lab molecule test across `1,000` tests (`$5,000,000`). Symmetry-locked 3D models that reach target accuracy with `5x` fewer tests save `$4,000,000` in lab costs.
 - **Build vs. Buy:** Standard text lookup layers are open; durable value sits in domain-specific 3D symmetry layers, compressed history servers, and verified physics tables.
-- **Open vs. Proprietary Moats:** Open math formulas are public; proprietary moats hold in curated 3D molecular datasets, fast chip implementations, and validated rollout bounds.
+- **Open vs. Proprietary Lasting Advantages:** Open math formulas are public; proprietary lasting advantages hold in curated 3D molecular datasets, fast chip implementations, and validated rollout bounds.
 - **Concrete Product Wedges:** Long-document serving engines with shared lookup memory, low-data 3D molecular screening tools, and fast lifted-state industrial controllers.
 
 <!-- Speaker Notes: Number layout directly moves the customer's biggest bill. In long-document search, it cuts chip wire costs; in chemistry and materials, it cuts multi-million-dollar wet-lab testing bills. -->
@@ -102,7 +102,7 @@ review_status: draft_awaiting_meaning_review
 
 # What These Representation Trade-Offs Do Not Guarantee — And Where Angle Sensitivity Flips Results
 
-- **No Human-Approved Production Claims (`claims_allowed: false`):** All three subtopics stay in `draft_awaiting_meaning_review` until human sign-off.
+- **No Human-Approved Production Claims (`claims_allowed: false`):** All three subtopics stay in draft awaiting human review until human sign-off.
 - **No Live Hardware Chip Program Benchmarks:** Memory-movement and lookup trade-offs come from pinned lecture analyses, not custom GPU profiling runs.
 - **No Universal Symmetry or Closure Guarantee:** Rotation blindness fails on angle-sensitive tasks (`b` vs. `q`), and finite lifted lists fail when physics shifts.
 - **Pinned Anchor Repositories:** `stanford-course-concepts-research`, `ammi-geometric-deep-learning-2022`, and `eigensteve-concepts-research`.

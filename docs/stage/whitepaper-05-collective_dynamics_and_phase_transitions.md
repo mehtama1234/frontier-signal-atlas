@@ -51,7 +51,7 @@ Three hard walls govern collective behavior in large systems:
 
 Over the next three to five years, collective physics will move from research papers into live cloud and multi-agent monitoring tools. As fleets grow from `100` to `10,000` interacting agents, sudden lockstep events will become routine operational risks.
 
-- **Live Synchronization Telemetry:** Cloud and trading operators will monitor real-time group alignment `r` against the `1 / sqrt(N)` random floor. This catches retry storms before fleets lock onto `1` second.
+- **Live Synchronization Measurements:** Cloud and trading operators will monitor real-time group alignment `r` against the `1 / sqrt(N)` random floor. This catches retry storms before fleets lock onto `1` second.
 - **Multi-Size Scaling Audits:** Model teams will test behavior across multiple grid and model sizes instead of extending small pilots in a straight line. This separates true threshold jumps from grading cutoffs.
 - **Pre-Launch Shape & Stability Checks:** Multi-agent clearinghouses will inspect whether their rule boundaries allow fixed points or endless update loops before going live.
 - **What Stalls:** Exact date forecasts for real-world market crashes stall when network links rewire daily. Fast general search for fixed points also stalls in large multi-player games.
@@ -65,16 +65,16 @@ Enterprises do not buy physics textbooks; they pay to stop sudden six-figure loc
 
 - **Who Pays:** Large cloud infrastructure operators, payment-processing networks, electric grid controllers, automated trading risk desks, and multi-agent platform operators.
 - **Unit Economics in Plain Numbers:** Suppose `1` synchronized retry storm takes a payment cluster offline for `30` minutes at `$10,000` per minute (`$300,000` loss). An automated alignment monitor and jitter breaker costing `$50,000` per year pays back `6x` by preventing a single outage. In power grids or trading desks, preventing `1` cascade event avoids millions in regulatory and settlement losses.
-- **Where Durable Value Sits (Build vs. Buy, Open vs. Proprietary):** Simple random retry timers are trivial to build. Durable edge sits in cross-service coupling telemetry, live network-link change detectors. Also, tested automated circuit breakers.
+- **Where Durable Value Sits (Build vs. Buy, Open vs. Proprietary):** Simple random retry timers are trivial to build. Durable edge sits in cross-service coupling live measurements, live network-link change detectors. Also, tested automated circuit breakers.
 - **Concrete Product Wedges:**
-  1. **Fleet Synchronization Alarms:** Real-time dashboards tracking group alignment `r` above `1 / sqrt(N)` across connected services and agent fleets.
-  2. **Automated Retry-Storm Breakers:** Controllers that inject randomized pacing and shed shared-signal coupling before lockstep hits `100%`.
-  3. **Multi-Agent Stability Simulators:** Pre-launch stress tools that test pricing and routing protocols for endless loops and sudden cliffs.
+ 1. **Fleet Synchronization Alarms:** Real-time dashboards tracking group alignment `r` above `1 / sqrt(N)` across connected services and agent fleets.
+ 2. **Automated Retry-Storm Breakers:** Controllers that inject randomized pacing and shed shared-signal coupling before lockstep hits `100%`.
+ 3. **Multi-Agent Stability Simulators:** Pre-launch stress tools that test pricing and routing protocols for endless loops and sudden cliffs.
 
 ---
 
 ## 5. Scope Boundary: Draft Math Proves Thresholds Exist Without Predicting Crash Dates or Fast Searches
 
-1. **No Human-Approved Claims (`claims_allowed: false`):** All sections remain in `draft_awaiting_meaning_review` status until an independent human reviewer verifies meaning and boundaries.
+1. **No Human-Approved Claims (`claims_allowed: false`):** All sections remain in draft awaiting human review status until an independent human reviewer verifies meaning and boundaries.
 2. **No Fast Search Guarantee:** Proving a threshold or fixed point exists on an ideal grid or circle does not guarantee fast convergence in live networks.
 3. **Pinned Anchor Repositories Only:** All evidence traces strictly to `lmu-physics-course-concepts-research` and `topology-geometry-course-concepts-research`.

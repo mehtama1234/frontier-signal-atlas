@@ -36,7 +36,7 @@ export function PlatformFloorSheet({ data, onExportSpecJson }: PlatformFloorShee
             <em>one human approval gate.</em>
           </h1>
           <p className="muted" style={{ margin: 0, maxWidth: "68ch" }}>
-            Trace how source-pinned research feeds into hardware chip-family budgets, laptop-reproducible verification labs, memory-wire roofline ceilings, and tamper-proof SHA-256 disproof tests.
+            Trace how source-pinned research feeds into hardware chip-family budgets, laptop-reproducible verification labs, memory-wire hardware speed ceilings, and tamper-proof verified source fingerprint disproof tests.
           </p>
         </div>
         <div className="guide-controls">
@@ -242,7 +242,7 @@ export function PlatformFloorSheet({ data, onExportSpecJson }: PlatformFloorShee
       </div>
 
       <div className="guide-title-block">
-        <span>FIG. 1 — Full Signal-Desk Studio and chip speed limit (RooflineOS) pipeline. Rust: Human Approval Gate. Dashed: Optional external graphics chip step.</span>
+        <span>FIG. 1 — Full Signal-Desk Studio and chip speed limit (RooflineOS) workflow. Rust: Human Approval Gate. Dashed: Optional external graphics chip step.</span>
         <span className="mono">FSA-000 PLATFORM MAP · DRAFT WAITING FOR HUMAN APPROVAL</span>
       </div>
     </section>

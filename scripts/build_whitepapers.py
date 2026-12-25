@@ -489,11 +489,12 @@ def build_master_whitepaper(
 
 
 def render_whitepaper_md(wp: dict[str, Any]) -> str:
+    status_label = "Reviewed" if wp.get("claims_allowed") else "Draft — awaiting human review"
     lines = [
         f"# {wp['code']}: {wp['title']}",
         "",
         f"> **{wp['subtitle']}**",
-        f"> **Review Gate:** `review_status: {wp['review_status']}` · `claims_allowed: {str(wp['claims_allowed']).lower()}` · **Binding Limit:** `{wp['fundamental_limit']}`",
+        f"> **Status:** {status_label} · **Main Limit:** `{wp['fundamental_limit']}`",
         "",
         "## Start Here: Zero-Background Primer",
         "",
@@ -531,7 +532,7 @@ def render_whitepaper_md(wp: dict[str, Any]) -> str:
         f"- **Why It Helps (Direct Cause):** {wl['why_it_helps']}",
         f"- **Why That Matters:** {wl['why_that_matters']} (`{wl['fundamental_limit']}`)",
         f"- **Direct Physical Reality:** {wl['simple_picture']}",
-        f"- **Disproof Test (What Would Prove This Wrong):** {wl['disproof_test']}",
+        f"- **What Would Prove This Wrong:** {wl['disproof_test']}",
         "",
         "## 5. Exact Scope & Where This Rule Stops (No Analogies)",
         "",
@@ -544,7 +545,7 @@ def render_whitepaper_md(wp: dict[str, Any]) -> str:
         lines.extend([
             "## 6. Independent Checks & Evidence",
             "",
-            f"- **Lab ID:** `{lab.get('lab_id', '')}`",
+            f"- **Demo ID:** `{lab.get('lab_id', '')}`",
             f"- **Measured Metrics:** `{json.dumps(lab.get('metrics', {}), sort_keys=True)}`",
             f"- **Verified Takeaway:** {lab.get('takeaway', '')}",
             "",
@@ -552,9 +553,9 @@ def render_whitepaper_md(wp: dict[str, Any]) -> str:
 
     if wp.get("trends"):
         lines.extend([
-            "## 7. Three-Angle Reality Check (Academia · Industrial Lab · Industry · Gap)",
+            "## 7. Compare Three Views (University Research · Research Labs · Real-World Companies)",
             "",
-            "| Trend | Limit | Maturity | Academia | Industrial Lab | Industry Reality | Gap Diagnosis |",
+            "| Topic | Limit | Stage | University Research | Research Labs | Real-World Companies | Where It Breaks in Real Use |",
             "|---|---|---|---|---|---|---|",
         ])
         for t in wp["trends"]:
@@ -577,9 +578,9 @@ def render_whitepaper_md(wp: dict[str, Any]) -> str:
 
     if wp.get("pillar_summaries"):
         lines.extend([
-            "## 6. The 8 Frontier Pillars Covered in This Atlas",
+            "## 6. Frontier Areas Covered in This Atlas",
             "",
-            "| Whitepaper | Pillar | Binding Limit | Trends | Platform North Star |",
+            "| Whitepaper | Area | Main Limit | Topics | Product Goal |",
             "|---|---|---|---:|---|",
         ])
         for p in wp["pillar_summaries"]:
@@ -607,15 +608,15 @@ def render_whitepaper_md(wp: dict[str, Any]) -> str:
             "",
             f"- **Who Buys:** {commercial['who_buys']}",
             f"- **Winning Product Categories:** {commercial['winning_products']}",
-            f"- **Durable Moat vs. Commodity:** {commercial['moat_vs_commodity']}",
+            f"- **Lasting Edge vs. Commodity:** {commercial['moat_vs_commodity']}",
             f"- **How Buyers Measure Value:** {commercial['value_driver']}",
             "",
         ])
 
     lines.extend([
-        "## Evidence & Provenance Ledger",
+        "## Evidence & Source Record",
         "",
-        "| Pinned Source | SHA-256 (prefix) | Inspection Scope |",
+        "| Checked Source | Source Fingerprint (prefix) | Reading Scope |",
         "|---|---|---|",
     ])
     for s in wp["sources"]:
@@ -755,9 +756,9 @@ def main() -> int:
     idx_lines = [
         "# Frontier Signal Atlas — First-Principles Whitepapers",
         "",
-        "Evidence-pinned field guides written in plain everyday words with explicit 5-Whys chains and three-lens research matrices, held at `review_status: draft_awaiting_meaning_review` (`claims_allowed: false`) until human Meaning Review.",
+        "Source-checked field guides written in plain everyday words. Status: Draft — awaiting human review.",
         "",
-        "| Whitepaper | Binding Limit | Platform North Star |",
+        "| Whitepaper | Main Limit | Product Goal |",
         "|---|---|---|",
     ]
     for wp in all_wps:

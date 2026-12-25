@@ -33,14 +33,14 @@
         "key": "memory-bandwidth-serving-and-hardware-codesign"
       },
       "timing_min": 2.0,
-      "speaker_notes": "Introduce FabricOS to systems, hardware, and infrastructure teams. FabricOS is this project's platform plan for serving AI answers around memory limits. Pinned evidence means each claim names its source file and a SHA-256 fingerprint that changes if the file changes."
+      "speaker_notes": "Introduce Fast Memory & Chips to systems, hardware, and infrastructure teams. Fast Memory & Chips is this project's platform plan for serving AI answers around memory limits. Pinned evidence means each claim names its source file and a verified source fingerprint that changes if the file changes."
     },
     {
       "number": 2,
       "layout": "problem",
       "kicker": "Failure mode",
       "title": "Why Faster Math Circuits Sit Idle During Single-User Replies",
-      "subtitle": "*The Memory-Wire speed Slowest step*",
+      "subtitle": "*The Memory-Transfer-Speed Bottleneck*",
       "bullets": [
         "Most of the chip's math circuits wait idle while numbers travel from main memory.",
         "Buying faster math circuits does not help a chip whose slowest step sits on the memory wires.",
@@ -171,7 +171,7 @@
       "bullets": [
         "Disproof test: double math speed while keeping memory speed fixed; if single-user time per word falls by nearly half, memory movement is not the slowest step.",
         "Operational stop rule: drop traffic-based switching if moving saved notes adds over 15 milliseconds, or fails to beat the best fixed setup by 20% within time targets.",
-        "All findings remain `review_status: draft_awaiting_meaning_review` with `claims_allowed: false` until human sign-off."
+        "All findings remain draft awaiting human review with `claims_allowed: false` until human sign-off."
       ],
       "visual": {
         "kind": "does_not_show",
@@ -206,17 +206,17 @@
       "title": "Reproducing the Memory Simulation and Checking Your Workload",
       "subtitle": "*Practical Next Steps*",
       "bullets": [
-        "Read the companion whitepaper on memory wire speed, serving, and hardware co-design.",
-        "Inspect the tracked failure modes packets and primary papers findings.",
+        "Read the companion whitepaper on memory transfer speed, serving, and hardware co-design.",
+        "Inspect the 16 pinned trend packets and 6 pinned paper findings.",
         "Run the memory-traffic laptop simulation on your own machine with no graphics card needed.",
-        "Complete Meaning Review in the checklist before publishing or citing any claim."
+        "Complete human review in the checklist before publishing or citing any claim."
       ],
       "visual": {
         "kind": "iso25d_limit",
         "key": "waiting_or_movement"
       },
       "timing_min": 2.0,
-      "speaker_notes": "Close with one concrete action: run `python3 labs/run_all_labs.py` to reproduce the exact simulation numbers, then complete Meaning Review on one trend packet in the Workbench."
+      "speaker_notes": "Close with one concrete action: run `python3 labs/run_all_labs.py` to reproduce the exact simulation numbers, then complete human review on one trend packet in the Workbench."
     }
   ],
   "sources": [

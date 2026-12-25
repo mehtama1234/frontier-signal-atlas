@@ -12,7 +12,7 @@
 
 - Fundamental limit: late feedback paired with hard physical ceilings. A correction that arrives late cannot stop motion already under way.
 - Covers forward physics models, real-time camera checks, soft joint force limits, and short-horizon motion planning.
-- Deterministic laptop checks test soft contact control and short lookahead plans directly against published physical control findings.
+- Repeatable laptop checks test soft contact control and short lookahead plans directly against published physical control findings.
 - All claims here remain draft analyses awaiting human review before external citation.
 
 > **Speaker Notes:** Introduce World-Action OS to robotics, self-driving, and physical control teams. Start with the plain question: why does a one-millimetre bump make a stiff robot arm jam, even when a video model draws smooth motion? Every claim in this talk is pinned to a verified source file and stays in draft status until human review.
@@ -80,7 +80,7 @@
 - Crashes with a long 25-step forecast: 106 out of 200 runs (Simulated).
 - Crashes with a short adaptive 6-step forecast: 0 out of 200 runs (Simulated).
 
-> **Speaker Notes:** Every number on this slide comes from a small deterministic Python simulation on a standard laptop, not a physical robot test. Anyone can rerun it with `python3 labs/run_all_labs.py` and get the exact same counts. It isolates two causes: stiff position control jams on millimetre errors, and long unchecked forecasts crash when model drift accumulates.
+> **Speaker Notes:** Every number on this slide comes from a small repeatable Python simulation on a standard laptop, not a physical robot test. Anyone can rerun it with `python3 labs/run_all_labs.py` and get the exact same counts. It isolates two causes: stiff position control jams on millimetre errors, and long unchecked forecasts crash when model drift accumulates.
 
 ---
 ## 7. World-Action OS Unites 4-Step Action Generators With Hard Force Limits
@@ -141,10 +141,10 @@
 - Read the companion guide on why soft grips and short lookahead beat rigid planning in the real world.
 - Inspect all 25 evidence-pinned trend records and 3 pinned research papers in the repository.
 - Run the compliant-control laptop simulation locally with `python3 labs/run_all_labs.py` (no graphics card required).
-- Complete human Meaning Review on any trend record before citing its claims externally.
+- Complete human review on any trend record before citing its claims externally.
 
-> **Speaker Notes:** Close with concrete actions for the audience. First, run the laptop simulation locally to verify the numbers yourself. Second, inspect one trend record and complete its human Meaning Review. Open the floor for questions about real robot jams or simulator crashes caused by late feedback.
+> **Speaker Notes:** Close with concrete actions for the audience. First, run the laptop simulation locally to verify the numbers yourself. Second, inspect one trend record and complete its human review. Open the floor for questions about real robot jams or simulator crashes caused by late feedback.
 
 ---
 
-*Draft under human review (`review_status: draft_awaiting_meaning_review`, `claims_allowed: false`).*
+*Draft under human review (`claims_allowed: false`).*

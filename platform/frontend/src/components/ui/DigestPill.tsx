@@ -27,7 +27,7 @@ export function truncateDigest(
 
 export function DigestPill({
   digest,
-  label = "SHA-256",
+  label = "Fingerprint",
   prefixLength = 8,
   suffixLength = 6,
   onInspect,

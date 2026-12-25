@@ -129,7 +129,7 @@ export default function PaperFindingsPage() {
           <ShieldAlert size={16} />
           <span>
             <strong>Review Gate:</strong> All paper finding records remain{" "}
-            <code>draft_awaiting_meaning_review</code> (<code>claims_allowed: false</code>) until authorized human Meaning Review.
+            <strong>Draft — awaiting human review</strong> (Draft only, awaiting human sign-off) until authorized Human Review.
           </span>
         </div>
       </header>

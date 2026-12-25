@@ -14,7 +14,7 @@ review_status: draft_awaiting_meaning_review
 - Where learned video simulators break contact physics and real-time wait time budgets.
 - Commercial openings in warehouse robotics, driving validation, and 3D world models.
 
-<!-- Speaker Notes: Welcome to Physical AI, Control, and World Models. Here we use concrete arithmetic to trace what changes when an AI program controls real motors, vehicles, or interactive 3D worlds. Every slide preserves real SHA-256 pins and clear disproof tests. -->
+<!-- Speaker Notes: Welcome to Physical AI, Control, and World Models. Here we use concrete arithmetic to trace what changes when an AI program controls real motors, vehicles, or interactive 3D worlds. Every slide preserves real verified source fingerprint pins and clear disproof tests. -->
 
 ---
 
@@ -52,7 +52,7 @@ review_status: draft_awaiting_meaning_review
 - **What Changes:** Training adds known noise levels and learns to peel noise away step by step, starting from random static.
 - **Why It Works:** Passing a pillar at `-1 m` (left) or `+1 m` (right) averages to `(-1 + 1) / 2 = 0` (crash); step-by-step noise removal commits cleanly to `-1` or `+1`.
 - **Hard Limit:** `information` — Gradual noise removal preserves separate valid peaks instead of collapsing them into one bad average.
-- **Disproof Test:** A exact, repeatable sampler still blurs valid choices into averages even with more steps, showing missing input signal.
+- **Disproof Test:** An exact, repeatable sampler still blurs valid choices into averages even with more steps, showing missing input signal.
 - **Evidence Pin:** `stanford-course-concepts-research :: analysis/lectures/cme296-01.md` · SHA-256 `7cf681d006e9026c001419d800df765869b7587717ee7c32f8fffa0789bcf084` · Maturity: `inflecting`
 
 *Visual Cue: 2.5D Isometric Cutaway — Pure Static Block → Sequential Noise-Removal Gates → Distinct Sharp Action Branches.*
@@ -138,7 +138,7 @@ review_status: draft_awaiting_meaning_review
 - **Who Pays:** Warehouse logistics operators, automotive assembly plants, semiconductor fab handlers, and autonomous vehicle validation teams.
 - **Plain Unit Economics:** Suppose `1` factory workcell stops `2` hours per week from dropped parts at `$2,500` per downtime hour (`$260,000` per year). Cutting reaction delay from `810 ms` to `190 ms` and logging off-path recoveries pays back hardware cost in months.
 - **Build vs. Buy:** Generic video models turn into cheap look-alikes; durable value sits in force-capped controllers, off-track recovery datasets, and `0 ms` train-only 3D experts.
-- **Open vs. Proprietary Moats:** Open video models are widely shared; proprietary moats hold in real contact-force logs, recovery human remote control runs, and certified safety envelopes.
+- **Open vs. Proprietary Lasting Advantages:** Open video models are widely shared; proprietary lasting advantages hold in real contact-force logs, recovery human remote control runs, and certified safety envelopes.
 - **Concrete Product Wedges:** Fast-reaction workcell controllers, off-path recovery recording rigs, `80 ms` interactive operator simulators, and online 3D pose-drift monitors.
 
 <!-- Speaker Notes: Factory and fleet buyers pay for uptime and safety, not pretty rendered videos. The durable commercial wedges sit in fast direct controllers, off-path recovery data capture, and strict safety envelopes. -->
@@ -147,7 +147,7 @@ review_status: draft_awaiting_meaning_review
 
 # What These Physical Control Briefs Do Not Certify — And Where Hidden-Object Memory Still Fails
 
-- **No Human-Approved Production Claims (`claims_allowed: false`):** All six subtopics stay in `draft_awaiting_meaning_review` until human sign-off.
+- **No Human-Approved Production Claims (`claims_allowed: false`):** All six subtopics stay in draft awaiting human review until human sign-off.
 - **No Live Robot Fleet Safety Certification:** Timing figures such as `190 ms` vs. `810 ms` come from pinned literature summaries, not attached hardware.
 - **No Long-Horizon Memory Guarantee:** Fast frame models still fail when key objects leave the camera view for extended periods.
 - **Pinned Anchor Repositories:** `stanford-aa203-optimal-learning-control-concepts-research`, `stanford-course-concepts-research`, and `upenn-cis6280-world-models-concepts-research`.

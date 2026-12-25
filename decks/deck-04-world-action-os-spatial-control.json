@@ -29,7 +29,7 @@
         "All findings remain drafts awaiting independent human review.",
         "Fundamental limit: late feedback paired with hard physical ceilings. A correction that arrives late cannot stop motion already under way.",
         "Covers forward physics models, real-time camera checks, soft joint force limits, and short-horizon motion planning.",
-        "Deterministic laptop checks test soft contact control and short lookahead plans directly against published physical control findings.",
+        "Repeatable laptop checks test soft contact control and short lookahead plans directly against published physical control findings.",
         "All claims here remain draft analyses awaiting human review before external citation."
       ],
       "visual": {
@@ -132,7 +132,7 @@
         "key": "labs"
       },
       "timing_min": 2.5,
-      "speaker_notes": "Every number on this slide comes from a small deterministic Python simulation on a standard laptop, not a physical robot test. Anyone can rerun it with `python3 labs/run_all_labs.py` and get the exact same counts. It isolates two causes: stiff position control jams on millimetre errors, and long unchecked forecasts crash when model drift accumulates."
+      "speaker_notes": "Every number on this slide comes from a small repeatable Python simulation on a standard laptop, not a physical robot test. Anyone can rerun it with `python3 labs/run_all_labs.py` and get the exact same counts. It isolates two causes: stiff position control jams on millimetre errors, and long unchecked forecasts crash when model drift accumulates."
     },
     {
       "number": 7,
@@ -218,14 +218,14 @@
         "Read the companion guide on why soft grips and short lookahead beat rigid planning in the real world.",
         "Inspect all 25 evidence-pinned trend records and 3 pinned research papers in the repository.",
         "Run the compliant-control laptop simulation locally with `python3 labs/run_all_labs.py` (no graphics card required).",
-        "Complete human Meaning Review on any trend record before citing its claims externally."
+        "Complete human review on any trend record before citing its claims externally."
       ],
       "visual": {
         "kind": "iso25d_limit",
         "key": "feedback_or_delay"
       },
       "timing_min": 2.0,
-      "speaker_notes": "Close with concrete actions for the audience. First, run the laptop simulation locally to verify the numbers yourself. Second, inspect one trend record and complete its human Meaning Review. Open the floor for questions about real robot jams or simulator crashes caused by late feedback."
+      "speaker_notes": "Close with concrete actions for the audience. First, run the laptop simulation locally to verify the numbers yourself. Second, inspect one trend record and complete its human review. Open the floor for questions about real robot jams or simulator crashes caused by late feedback."
     }
   ],
   "sources": [

@@ -196,7 +196,7 @@ export default function LineageDrawer() {
         if (!cancelled) {
           setVerification({
             status: "unavailable",
-            reason: error instanceof Error ? error.message : "SHA-256 verification failed.",
+            reason: error instanceof Error ? error.message : "Verified source fingerprint check failed.",
           });
         }
       }
@@ -229,7 +229,7 @@ export default function LineageDrawer() {
         <header className="lineage-drawer-header">
           <div className="lineage-drawer-heading">
             <span className="eyebrow">
-              <GitBranch size={13} /> PROVENANCE &amp; DIGEST LINEAGE
+              <GitBranch size={13} /> SOURCE RECORD &amp; FINGERPRINT LINEAGE
             </span>
             <h2 id={titleId}>{detail.title}</h2>
           </div>
@@ -263,13 +263,13 @@ export default function LineageDrawer() {
                 aria-live="polite"
               >
                 {verification.status === "verifying" && (
-                  <span>Verifying payload SHA-256 via WebCrypto…</span>
+                  <span>Checking verified source fingerprint in browser…</span>
                 )}
                 {verification.status === "verified" && (
                   <>
                     <ShieldCheck size={16} />
                     <div>
-                      <strong>SHA-256 digest verified</strong>
+                      <strong>Verified source fingerprint matched</strong>
                       <div className="mono">{verification.digest}</div>
                     </div>
                   </>
@@ -278,7 +278,7 @@ export default function LineageDrawer() {
                   <>
                     <ShieldAlert size={16} />
                     <div>
-                      <strong>SHA-256 digest mismatch</strong>
+                      <strong>Verified source fingerprint mismatch</strong>
                       <div className="mono">Expected: {detail.sha256}</div>
                       <div className="mono">Computed: {verification.digest}</div>
                     </div>

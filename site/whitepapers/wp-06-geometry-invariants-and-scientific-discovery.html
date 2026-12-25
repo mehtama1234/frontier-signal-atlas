@@ -11,7 +11,7 @@
 <body>
   <header class="topbar">
     <a class="brand" href="../index.html">Frontier Signal Atlas</a>
-    <nav class="nav"><a href="../index.html" class="">Themes</a><a href="../world-models.html" class="">World Models Radar</a><a href="../matrix.html" class="">3-Lens Matrix</a><a href="../labs.html" class="">Interactive Labs</a><a href="../workbench.html" class="">Review Workbench</a><a href="../watchlist.html" class="">Watchlist</a><a href="../opportunities.html" class="">Collision Bets</a><a href="../papers.html" class="">Papers</a><a href="../whitepapers.html" class="active">Whitepapers</a><a href="../decks.html" class="">Conference Decks</a><a href="../prototypes.html" class="">Prototypes</a><a href="../vision.html" class="">Vision</a><a href="../digest.html" class="">Digest</a><a href="../course-bridge.html" class="">Course Portal</a><a href="../graph.html" class="">Concept Graph</a><a href="../search.html" class="">Master Search</a><a href="../fleet.html" class="">Course Hub</a><a href="../opportunities-radar.html" class="">2027-2031 Radar</a><a href="../studio.html" class="">Studio</a><a href="../os/index.html" class="">Interactive Studio</a></nav>
+    <nav class="nav"><a href="../index.html" class="">Themes</a><a href="../world-models.html" class="">World Models</a><a href="../matrix.html" class="">Compare Views</a><a href="../labs.html" class="">Interactive Demos</a><a href="../workbench.html" class="">Review Desk</a><a href="../watchlist.html" class="">Open Risks</a><a href="../opportunities.html" class="">Stress Tests</a><a href="../papers.html" class="">Papers</a><a href="../whitepapers.html" class="active">Whitepapers</a><a href="../decks.html" class="">Slide Decks</a><a href="../prototypes.html" class="">Live Demos</a><a href="../vision.html" class="">Vision</a><a href="../digest.html" class="">Summary</a><a href="../course-bridge.html" class="">Course Guides</a><a href="../graph.html" class="">Topic Map</a><a href="../search.html" class="">Search</a><a href="../fleet.html" class="">Course Library</a><a href="../opportunities-radar.html" class="">2027–2031 Outlook</a><a href="../studio.html" class="">Practice Studio</a><a href="../os/index.html" class="">Workspace</a></nav>
   </header>
   <section class="hero"><div class="hero-inner"><p class="eyebrow">Whitepaper · Sample Support</p>
 <h1>Why Baking Physical Laws Into Models Beats Scraping More Data</h1>
@@ -218,14 +218,14 @@
   <td><strong><a href="../trends/attention-memory-movement-wall.html">Long-Context Attention &amp; Hardware Memory-Movement Walls</a></strong></td>
   <td>Sequence-modeling foundations show that self-attention removes the vanishing-gradient chain of recurrent summaries by letting every word piece compare its query directly against every key in one hop, yet that all-pairs score table grows quadratically with word piece count.</td>
   <td>Systems and architecture labs attack the quadratic score table and growing key-value cache with IO-aware tiled attention chip programs, grouped-query sharing, and hybrid recurrent-attention blocks so accelerators spend cycles computing rather than hauling data from main memory.</td>
-  <td>Cloud inference providers deploy paged key-value caches, prefix caching, and low-bit packed context windows to serve long-document coding and agent workloads, where time-to-first-word-piece and per-word-piece decode latency are dominated by memory bandwidth rather than raw arithmetic throughput.</td>
+  <td>Cloud running a trained model providers deploy paged key-value caches, prefix caching, and quantized context windows to serve long-document coding and agent workloads, where time-to-first-word-piece and per-word-piece writing one word at a time wait time are dominated by memory wire speed rather than raw arithmetic work per second.</td>
   <td>Direct all-to-all links solved sequential fading and enabled parallel training, but as context windows stretch across whole codebases and multi-turn agent logs, moving stored keys and values across chip memory tiers becomes the primary bottleneck.</td>
 </tr><tr>
   <td><strong><a href="../trends/geometric-symmetry-inductive-priors.html">Symmetry-Preserving &amp; Geometric Priors for Molecules, Graphs &amp; 3D Fields</a></strong></td>
   <td>Geometric deep learning formalizes domain symmetries as group representations and proves that restricting layers to be equivariant—so transforming input before a layer matches transforming output after it—shrinks the hypothesis space without discarding the true function while preserving relative part pose.</td>
   <td>Scientific AI labs debate hard-wired rotational and permutation symmetry-preserving rules against scale-heavy data augmentation and canonicalized modern sequence networks, finding that exact geometric priors shine when labeled 3D data is scarce while unconstrained architectures catch up when massive simulation corpora exist.</td>
   <td>Drug-discovery, materials-screening, and molecular-dynamics teams deploy equivariant graph and 3D-field networks because lab assays and quantum-chemistry labels are too costly to cover every 3D orientation by brute-force sampling.</td>
-  <td>Enforcing exact symmetry slashes sample requirements in high-dimensional 3D domains, yet custom equivariant number grid operations often run slower on standard matrix-multiply hardware than plain modern sequence networks, creating an ongoing trade-off between data scarcity and hardware throughput.</td>
+  <td>Enforcing exact symmetry slashes sample requirements in high-dimensional 3D domains, yet custom equivariant number grid operations often run slower on standard matrix-multiply hardware than plain modern sequence networks, creating an ongoing trade-off between data scarcity and hardware work per second.</td>
 </tr><tr>
   <td><strong><a href="../trends/linear-operator-koopman-models.html">Operator Lifting &amp; State-Space Linearization of Nonlinear Systems</a></strong></td>
   <td>Koopman operator theory proves that nonlinear state dynamics act linearly on an infinite-dimensional space of measured observable functions, motivating dynamic mode decomposition and learned lifting dictionaries so global linear control tools can replace brittle local tangent approximations.</td>
@@ -237,24 +237,24 @@
   <td>Data-driven dynamical systems research pairs fixed candidate function libraries with sparsity-promoting regression (Sparse equation search), control extensions (SINDYc), and weak-form integral formulations to recover compact governing equations from measured trajectories without black-box neural weights.</td>
   <td>Scientific ML and control labs benchmark sparse symbolic discovery alongside physics-informed neural networks (PINNs), testing whether integral weak forms and ensembled thresholding can survive sensor noise, slow sampling, and unobserved actuation.</td>
   <td>Engineering teams in fluid dynamics, chemical reactors, structural vibration, and model-based control deploy compact discovered equations where human-readable dynamics are required for safety inspection, parameter studies, and trajectory optimization.</td>
-  <td>Clean simulated runs like the Lorenz system recover exact equations, yet real industrial telemetry suffers from noisy numerical differentiation, missing library terms, and unmeasured external controls that easily inject false terms into the sparse fit.</td>
+  <td>Clean simulated runs like the Lorenz system recover exact equations, yet real industrial live readings suffers from noisy numerical differentiation, missing library terms, and unmeasured external controls that easily inject false terms into the sparse fit.</td>
 </tr><tr>
   <td><strong><a href="../trends/curvature-invariants-physical-models.html">Coordinate-Free Geometric Invariants in Physics &amp; Scientific ML</a></strong></td>
   <td>Differential geometry and general relativity measure intrinsic curvature directly through geodesic deviation (D^2 X / dt^2 = -K X), showing that tidal relative acceleration between neighboring free-fall paths is coordinate-free and observable without leaving the space.</td>
   <td>Scientific ML and geometric deep learning researchers increasingly encode coordinate-free invariants and relative-separation observables into learned physical simulators so models do not confuse arbitrary coordinate grids with real physical fields.</td>
   <td>Precision sensing systems—from gravitational-wave interferometers measuring tiny changes in mirror separation to satellite gradiometry and autonomous navigation—rely on differential measurements across separated baselines because a single local point looks flat.</td>
-  <td>Physics formalizes coordinate-free curvature cleanly via Riemann tidal components, while many scientific ML pipelines still train on raw coordinate charts that conflate uniform frame acceleration with intrinsic curvature.</td>
+  <td>Physics formalizes coordinate-free curvature cleanly via Riemann tidal components, while many scientific ML workflows still train on raw coordinate charts that conflate uniform frame acceleration with intrinsic curvature.</td>
 </tr><tr>
   <td><strong><a href="../trends/automated-conjecture-verification.html">Topological Bookkeeping &amp; Formal Invariant Verification</a></strong></td>
   <td>Algebraic and differential topology use integer conservation laws like the Poincare-Hopf theorem to lock global sums of local defect indices to a surface&#x27;s Euler characteristic (2 for a sphere, 0 for a torus), giving exact impossibility proofs invariant under smooth deformation.</td>
   <td>Formal verification and AI-for-math groups pair symbolic provers with invariant bookkeeping checks so automated conjecture generators must satisfy global integer constraints before spending search compute on impossible constructions.</td>
-  <td>Mesh generation, graphics shading, fluid simulation, and liquid-crystal modeling pipelines use topological defect counting as an automated sanity audit to catch non-physical singularities or broken boundary conditions without inspecting every cell.</td>
+  <td>Mesh generation, graphics shading, fluid simulation, and liquid-crystal modeling workflows use topological defect counting as an automated sanity audit to catch non-physical singularities or broken boundary conditions without inspecting every cell.</td>
   <td>Global topological invariants provide ironclad impossibility and total-count checks, yet they never locate where a defect sits or validate messy real-world measurements that violate idealized smooth-field assumptions.</td>
 </tr><tr>
   <td><strong><a href="../trends/biomolecular-structure-and-de-novo-protein-design.html">Biomolecular Structure Prediction &amp; De Novo Protein Design</a></strong></td>
   <td>Structural-biology models progressed from single-chain folding (AlphaFold 2) to all-atom biomolecular complexes (AlphaFold 3, RoseTTAFold All-Atom, open-source Boltz-1/2), modeling proteins, DNA/RNA, and small-molecule ligands together.</td>
   <td>Labs combine diffusion structure generators (RFdiffusion, AlphaFold 3) with inverse-folding models to propose thousands of de novo binders in silico, while open weights (Boltz-1/2) democratize academic and biotech iteration.</td>
-  <td>Pharma and biotech pipelines discover that high in-silico structure confidence does not guarantee real wet-lab binding affinity, solubility, immunogenicity, or clinical safety—keeping physical assays and clinical trials as the true gate.</td>
+  <td>Pharma and biotech workflows discover that high in-silico structure confidence does not guarantee real wet-lab binding affinity, solubility, immunogenicity, or clinical safety—keeping physical assays and clinical trials as the true gate.</td>
   <td>Predicting a static 3D crystal-like pose became cheap, yet real drug discovery lives in dynamic water-filled cells where off-target toxicity, expression yield, and sparse experimental binding data limit transfer.</td>
 </tr><tr>
   <td><strong><a href="../trends/generative-materials-discovery-and-dft-bottlenecks.html">Generative Materials Discovery &amp; DFT/Synthesizability Bottlenecks</a></strong></td>
@@ -272,7 +272,7 @@
   <td><strong><a href="../trends/self-driving-wet-labs-closed-loop-synthesis.html">Self-Driving Wet Labs &amp; Closed-Loop Robotic Synthesis</a></strong></td>
   <td>Autonomous-science groups (e.g., Lawrence Berkeley National Lab&#x27;s autonomous materials labs / Genesis Mission) integrate Bayesian/LLM experiment planners with robotic powder-handling, furnaces, and automated X-ray/spectroscopy characterization.</td>
   <td>Closed-loop lab platforms feed real failure and yield outcomes directly back into experiment-selection models, discovering workable synthesis recipes that static literature mining misses.</td>
-  <td>Real robotic wet labs hit physical friction—powder clumping, contaminated pipettes, ambiguous XRD spectra, and hardware maintenance—making hardware reliability and negative-result logging the true throughput limit.</td>
+  <td>Real robotic wet labs hit physical friction—powder clumping, contaminated pipettes, ambiguous XRD spectra, and hardware maintenance—making hardware reliability and negative-result logging the true work per second limit.</td>
   <td>Virtual AI proposals scale effortlessly, yet physical discovery only accelerates when robotic assays return clean, structured pass/fail measurements fast enough to update the planner every cycle.</td>
 </tr></tbody>
 </table></div>
@@ -280,7 +280,7 @@
 <p style="margin:0 0 0.85rem;color:var(--muted);font-size:0.95rem;">Every failed assay automatically tightens the model before the next synthesis batch runs.</p>
 <div class="grid">
   <div class="card"><div class="eyebrow">What Changes First (2027–2028)</div><p>Drug, battery, and materials labs combine symmetry-preserving models with automated logging of failed bench and furnace experiments to double real-world hit rates.</p></div>
-  <div class="card"><div class="eyebrow">Next Bottleneck (2028–2030)</div><p>Physical lab throughput—synthesizing, measuring, and characterizing real compounds—replaces digital candidate generation as the slowest step in discovery.</p></div>
+  <div class="card"><div class="eyebrow">Next Bottleneck (2028–2030)</div><p>Physical lab work per second—synthesizing, measuring, and characterizing real compounds—replaces digital candidate generation as the slowest step in discovery.</p></div>
   <div class="card"><div class="eyebrow">What Stays Hard Through 2031</div><p>Real chemistry and biology contain hidden environmental effects (solvents, impurities, heat gradients) that still require direct physical testing to confirm.</p></div>
   <div class="card"><div class="eyebrow">Everyday 2031 Picture</div><p>Closed-loop discovery labs pair physics-constrained predictors with automated experimental benches that treat every failed synthesis run as high-value training data.</p></div>
 </div>
@@ -289,7 +289,7 @@
 <div class="grid">
   <div class="card"><div class="eyebrow">Who Buys</div><p>Pharmaceutical R&amp;D groups, specialty chemicals and battery-materials companies, climate and weather forecasters, and aerospace/engineering simulation teams.</p></div>
   <div class="card"><div class="eyebrow">Winning Product Categories</div><p>Physics-constrained discovery engines, negative-result lab data platforms, fast weather and fluid surrogates, and closed-loop synthesis planners.</p></div>
-  <div class="card"><div class="eyebrow">Lasting Advantage vs. Commodity</div><p>Models trained only on public papers commoditize; proprietary archives of both successful and failed physical experiments paired with symmetry-safe solvers form a lasting moat.</p></div>
+  <div class="card"><div class="eyebrow">Lasting Advantage vs. Commodity</div><p>Models trained only on public papers commoditize; proprietary archives of both successful and failed physical experiments paired with symmetry-safe solvers form a lasting lasting edge.</p></div>
   <div class="card"><div class="eyebrow">How Buyers Measure Value</div><p>Buyers pay to cut expensive wet-lab and furnace trial cycles by 2x or more while shrinking time from candidate idea to verified material.</p></div>
 </div>
 
@@ -299,6 +299,6 @@
   <tbody><tr><td><code>mml/geometry-invariants-and-scientific-discovery.json</code></td><td><code>c22b9497f22507dc...</code></td></tr><tr><td><code>research/deep-surveys/geometry-invariants-and-scientific-discovery.md</code></td><td><code>71d6f6fe9b8e0947...</code></td></tr></tbody>
 </table></div>
 <p style="font-size:0.84rem;color:var(--muted);margin-top:0.8rem;">Draft under human review.</p></main>
-  <footer>Frontier Signal Atlas · Research drafts awaiting human review.</footer>
+  <footer>Frontier Signal Atlas · Draft — awaiting human review.</footer>
 </body>
 </html>

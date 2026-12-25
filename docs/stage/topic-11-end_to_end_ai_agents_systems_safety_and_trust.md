@@ -208,9 +208,9 @@ review_status: draft_awaiting_meaning_review
 
 # All Ten Agent Briefs Remain Unapproved Drafts Pinned to Repository Hashes Without Live Audits
 
-- **No Human-Approved Production Claims Yet (`claims_allowed: false`):** All sections remain in `draft_awaiting_meaning_review` until independent human sign-off.
+- **No Human-Approved Production Claims Yet (`claims_allowed: false`):** All sections remain in draft awaiting human review until independent human sign-off.
 - **No Unverified Live Deployment Guarantees:** Sandbox, verifier, and reliability numbers reflect pinned research briefs, not a live customer audit.
 - **Pinned Anchor Repositories:** `cmu-11768-ai-agents-concepts-research`, `agent-os-platform`, and `frontier-signal-atlas`.
-- **Full Provenance:** Every subtopic maps directly to `platform/frontend/src/data/frontier-landscape.json` and its recorded SHA-256 hash.
+- **Full Source Record:** Every subtopic maps directly to `platform/frontend/src/data/frontier-landscape.json` and its recorded verified source fingerprint.
 
 <!-- Speaker Notes: We close by stating the exact boundary of this deck. All ten subtopics are pinned to real repository hashes and stay at claims_allowed: false until a human reviewer verifies them. Thank you. -->

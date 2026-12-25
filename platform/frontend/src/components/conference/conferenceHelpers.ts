@@ -496,7 +496,7 @@ const LIMIT_SLIDE_NARRATIVES: Record<FundamentalLimitKey, LimitSlideNarrative> =
     disproofTest:
       "If stand-in scores climb while separate hidden tests stall or fall, score gaming is already happening.",
     speakerNotes:
-      "Connect game theory, automatic pass-fail tests, and real product checks. Remind the room why claims_allowed stays false until human Meaning Review.",
+      "Connect game theory, automatic pass-fail tests, and real product checks. Remind the room why drafts stay Draft only (awaiting human sign-off) until Human Review.",
   },
 };
 
@@ -517,7 +517,7 @@ export function buildConferenceSlides(data: ConferencePageData): ConferenceSlide
     bullets: [
       `${totalCourses} course folders pinned to exact source files (${totalPackets} briefs and ${totalLabs} small Python tests that need no special AI chips)`,
       `${totalTopics} active AI and computing topics split into ${totalSubtopics} specific subtopics`,
-      `${visionNorthStars.length} product directions backed by file fingerprints (SHA-256) and concrete tests that could prove each claim wrong`,
+      `${visionNorthStars.length} product directions backed by a verified source fingerprint and concrete tests that could prove each claim wrong`,
     ],
     limit: "information",
     speakerNotes:
@@ -535,7 +535,7 @@ export function buildConferenceSlides(data: ConferencePageData): ConferenceSlide
       `Course Library: ${totalPackets} checked briefs (${cs.zeroClichePackets} with zero hype clichés and ${cs.zeroCircularWhyPackets} with zero circular answers)`,
       `Active Research Map: ${totalTopics} topics and ${totalSubtopics} subtopics compared across universities, research labs, and real-world products`,
       "6 Fundamental Limits: Waiting or Movement, Information, Boundary Constraint, Feedback or Delay, Sample Support, and Incentive or Proxy Gap",
-      "Every brief names a concrete test that could prove it wrong and stays claims_allowed: false until a human reviewer checks its meaning",
+      "Every brief names a concrete test that could prove it wrong and stays Draft only (awaiting human sign-off) until Human Review",
     ],
     limit: "boundary_constraint",
     speakerNotes:
@@ -585,8 +585,8 @@ export function buildConferenceSlides(data: ConferencePageData): ConferenceSlide
   const slide9: ConferenceSlide = {
     id: "slide-09-three-lens",
     kind: "three-lens",
-    kicker: "3-Lens Reality Check",
-    title: "3-Lens Reality Check: Academia vs. Industrial Lab vs. Industry Gap",
+    kicker: "Three-View Reality Check",
+    title: "Three-View Reality Check: Academia vs. Industrial Lab vs. Industry Gap",
     plainSummary:
       "Separating math proofs, lab experiments, and real-world product failures stops teams from mistaking a clean demo for a reliable tool.",
     bullets: [
@@ -604,20 +604,20 @@ export function buildConferenceSlides(data: ConferencePageData): ConferenceSlide
     id: "slide-10-does-not-show",
     kind: "does-not-show",
     kicker: "Governance & Honest Boundaries",
-    title: "What This Deck Does Not Show (claims_allowed: false)",
+    title: "What This Deck Does Not Show (Draft only — awaiting human sign-off)",
     plainSummary:
       "Every brief in this studio stays a source-pinned working draft until an independent human reviewer checks its meaning.",
     bullets: [
-      "Review gate: review_status = draft_awaiting_meaning_review · claims_allowed: false",
+      "Review gate: Draft — awaiting human review · Draft only (awaiting human sign-off)",
       "Zero invented test numbers, unverified citations, or unchecked guesses",
       "Short summaries state direct cause and effect with clear limits, not full formal math proofs",
     ],
     limit: "sample_support",
     speakerNotes:
-      "Close with clear boundaries. Walk through the export checklist and remind reviewers that no external claim ships until human Meaning Review passes.",
+      "Close with clear boundaries. Walk through the export checklist and remind reviewers that no external claim ships until Human Review passes.",
     doesNotShow: [
-      "Final human-approved external claims (claims_allowed: false until human Meaning Review).",
-      "Unverified vendor speed claims or chip projections without pinned file fingerprints (SHA-256).",
+      "Final human-approved external claims (Draft only, awaiting human sign-off until Human Review).",
+      "Unverified vendor speed claims or chip projections without a verified source fingerprint.",
       "Promises that a short summary covers every corner case of a formal proof or live system.",
       "Live system monitoring data — every number reflects the saved repository snapshots indexed at build time.",
     ],
@@ -660,7 +660,7 @@ export function buildTopicDeckSlides(
     bullets: [
       `Primary fundamental limit: ${limitLabel} · Stage: ${topic.maturity}`,
       `Subtopics covered: ${subtopicEntries.length} · Pinned source: ${anchorLabel}`,
-      `Governance gate: review_status = ${topic.reviewStatus} · claims_allowed: false`,
+      `Governance gate: Draft — awaiting human review · Draft only (awaiting human sign-off)`,
     ],
     limit: topic.primaryLimit,
     speakerNotes: `Introduce ${topic.title} in everyday words before showing equations. Anchor the talk on ${limitLabel} and note that every slide points back to ${anchorLabel}.`,
@@ -752,18 +752,18 @@ export function buildTopicDeckSlides(
     id: `topic-slide-${finalNum}-does-not-show`,
     kind: "does-not-show",
     kicker: "Governance & Honest Boundaries",
-    title: `What This Topic Deck Does Not Show (claims_allowed: false)`,
+    title: `What This Topic Deck Does Not Show (Draft only — awaiting human sign-off)`,
     plainSummary: `Every slide for ${topic.title} stays a source-pinned working draft until an independent human reviewer checks its meaning.`,
     bullets: [
-      `Review gate: review_status = ${topic.reviewStatus} · claims_allowed: false`,
-      `Pinned source: ${anchorLabel} · File fingerprint (SHA-256): ${shaPin}`,
+      `Review gate: Draft — awaiting human review · Draft only (awaiting human sign-off)`,
+      `Pinned source: ${anchorLabel} · Verified source fingerprint: ${shaPin}`,
       `Indexed alongside ${data.constellationSummary.totalRepos} course folders (${data.constellationSummary.totalPackets} briefs and ${data.constellationSummary.totalLabs} small Python tests that need no special AI chips)`,
     ],
     limit: topic.primaryLimit,
-    speakerNotes: `Close ${topic.title} with the export checklist. Remind reviewers that claims_allowed stays false until human Meaning Review passes and point attendees to RooflineOS for local speed-and-memory checks.`,
+    speakerNotes: `Close ${topic.title} with the export checklist. Remind reviewers that drafts stay Draft only (awaiting human sign-off) until Human Review passes and point attendees to RooflineOS for local speed-and-memory checks.`,
     doesNotShow: [
-      "Final human-approved external claims (claims_allowed: false until human Meaning Review).",
-      "Unverified vendor speed claims or chip projections without pinned file fingerprints (SHA-256).",
+      "Final human-approved external claims (Draft only, awaiting human sign-off until Human Review).",
+      "Unverified vendor speed claims or chip projections without a verified source fingerprint.",
       "Promises that a short summary covers every corner case of a formal proof or live system.",
       "Live system monitoring data — every number reflects the saved repository snapshots indexed at build time.",
     ],
@@ -894,7 +894,7 @@ export function renderKeynoteMarkdown(
     `# ${deckTitle}`,
     "",
     `> Governance Status: \`review_status: ${data.reviewStatus}\` · \`claims_allowed: ${String(data.claimsAllowed)}\``,
-    `> Coverage: ${data.constellationSummary.totalRepos} courses · ${data.constellationSummary.totalPackets} briefs · ${data.constellationSummary.totalLabs} Zero-GPU labs · ${data.landscapeSummary.totalTopics} frontier topics (${data.landscapeSummary.totalSubtopics} subtopics)`,
+    `> Coverage: ${data.constellationSummary.totalRepos} courses · ${data.constellationSummary.totalPackets} briefs · ${data.constellationSummary.totalLabs} interactive labs · ${data.landscapeSummary.totalTopics} frontier topics (${data.landscapeSummary.totalSubtopics} subtopics)`,
     "",
     "---",
     "",
@@ -962,9 +962,9 @@ export function renderTopicWhitepaperMarkdown(
   const lines: string[] = [
     `# ${topic.title} — Plain-Language Frontier Whitepaper`,
     "",
-    `> Governance Status: \`review_status: ${topic.reviewStatus}\` · \`claims_allowed: ${String(topic.claimsAllowed)}\``,
+    `> Governance Status: ${topic.claimsAllowed ? "Human approved" : "Draft — awaiting human review · Draft only (awaiting human sign-off)"}`,
     `> Primary Fundamental Limit: **${limitLabel}** · Maturity: **${topic.maturity}** · Subtopics Covered: **${topic.subtopicCount}**`,
-    `> Source Pin: \`${topic.anchorRepo}/${topic.anchorPath}\` · SHA-256: \`${shaShort}\``,
+    `> Source Pin: \`${topic.anchorRepo}/${topic.anchorPath}\` · Verified source fingerprint: \`${shaShort}\``,
     "",
     "## 1. Plain-Language Big Picture",
     "",
@@ -982,7 +982,7 @@ export function renderTopicWhitepaperMarkdown(
     `4. **When the Answer Flips:** ${topic.answerChangingCondition || "Not recorded."}`,
     `5. **What Test Proves It Wrong:** ${topic.disproofTest || "Not recorded."}`,
     "",
-    "## 3. Three-Lens Triangulation",
+    "## 3. Three-View Reality Check",
     "",
     `- **Academia Signal:** ${topic.threeLenses.academia_signal || "Not recorded."}`,
     `- **Industrial Lab Signal:** ${topic.threeLenses.industrial_lab_signal || "Not recorded."}`,
@@ -997,9 +997,9 @@ export function renderTopicWhitepaperMarkdown(
     "",
     "## 5. Evidence & Review Boundary",
     "",
-    `- Indexed alongside ${data.constellationSummary.totalRepos} course repositories (${data.constellationSummary.totalPackets} briefs, ${data.constellationSummary.totalLabs} Zero-GPU labs).`,
+    `- Indexed alongside ${data.constellationSummary.totalRepos} course repositories (${data.constellationSummary.totalPackets} briefs, ${data.constellationSummary.totalLabs} interactive labs).`,
     `- Plain-language gate audit: ${topic.plainLanguageAudit.cliche_count} clichés, ${topic.plainLanguageAudit.circular_why_count} circular why words, ${topic.plainLanguageAudit.avg_sentence_words} avg words/sentence.`,
-    `- Status remains \`claims_allowed: ${String(topic.claimsAllowed)}\` until independent human Meaning Review is completed.`,
+    `- Status remains ${topic.claimsAllowed ? "Human approved" : "Draft only (awaiting human sign-off)"} until independent Human Review is completed.`,
     "",
   ];
 

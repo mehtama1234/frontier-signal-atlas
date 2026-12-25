@@ -137,7 +137,7 @@ Every frontier AI breakdown separates three distinct viewpoints:
 
 1. **Academia:** What proof or negative result sets the hard ceiling?
 2. **Industrial Labs:** What model, chip, or checker recipe is moving the frontier?
-3. **Industry:** Where does it break on latency, cost, drift, or missing tests?
+3. **Industry:** Where does it break on wait time, cost, drift, or missing tests?
 4. **Gap Diagnosis:** Exact mismatch between lab demos and real-world limits.
 
 **Maturity Progression Tracked Per Domain:**
@@ -149,8 +149,8 @@ Every frontier AI breakdown separates three distinct viewpoints:
 
 # Five Governed Layers Connect Pinned Research Evidence to Fail-Closed Hardware Execution
 
-1. **Signal-Desk Studio:** Pins every course brief and frontier analysis to exact SHA-256 hashes.
-2. **Deterministic Laptop Labs:** Fast CPU scripts test each arithmetic mechanism without needing a GPU.
+1. **Signal-Desk Studio:** Pins every course brief and frontier analysis to exact verified source fingerprints.
+2. **Repeatable Laptop Labs:** Fast CPU scripts test each arithmetic mechanism without needing a GPU.
 3. **RooflineOS Hardware Plane:** Compiles plans against real chip limits (`?handoff_b64=`) with fail-closed preflight checks.
 4. **Canary Rollback:** Automatically restores the prior serving policy if live wait time breaches its cap.
 5. **Human Review Gate (`/blind`):** Runtime drift (`?drift_b64=`) routes back to an independent human reviewer.
@@ -176,8 +176,8 @@ Every frontier AI breakdown separates three distinct viewpoints:
 - **Who Pays:** Cloud chip fleets, software engineering teams, industrial robotics cells, and regulated firms needing auditable proof.
 - **Plain Unit Economics:** Suppose a team runs `10` million requests monthly at `$0.02` each (`$200,000` per month); cutting wire data `4x` saves up to `$150,000` monthly.
 - **Build vs. Buy:** Commodity text models become cheap utilities; durable value sits in strict domain checkers, failure logs, and permission locks.
-- **Open vs. Proprietary Moats:** Open stored numbers spread quickly; proprietary moats hold in private edge-case recovery data and verified test harnesses.
-- **Concrete Product Wedges:** Automated test-suite builders, chip placement compilers, force-capped workcell controllers, and SHA-256 audit ledgers.
+- **Open vs. Proprietary Lasting Advantages:** Open stored numbers spread quickly; proprietary lasting advantages hold in private edge-case recovery data and verified test harnesses.
+- **Concrete Product Wedges:** Automated test-suite builders, chip placement compilers, force-capped workcell controllers, and verified source fingerprint audit ledgers.
 
 <!-- Speaker Notes: Durable commercial value does not sit in wrapping generic chat models. It sits wherever a buyer pays to cross one of the six walls: cutting serving wire cost, building strict domain checkers, or logging rare recovery data. -->
 
@@ -190,4 +190,4 @@ Every frontier AI breakdown separates three distinct viewpoints:
 - **No Production Identity Provider Connected:** External OIDC/JWKS sign-in remains on explicit `HOLD`.
 - **Every Number Is Auditable:** Pinned to `frontier-landscape.json`, `course-constellation.json`, and `vision-map.json`.
 
-<!-- Speaker Notes: Always end a technical talk by stating clearly what the evidence does not prove. Software readiness, deterministic math, and clear everyday briefs are complete; live external hardware, identity, and human sign-off stay honestly marked HOLD until attached. Thank you. -->
+<!-- Speaker Notes: Always end a technical talk by stating clearly what the evidence does not prove. Software readiness, repeatable math, and clear everyday briefs are complete; live external hardware, identity, and human sign-off stay honestly marked HOLD until attached. Thank you. -->

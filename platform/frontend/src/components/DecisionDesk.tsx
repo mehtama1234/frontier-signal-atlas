@@ -319,8 +319,8 @@ export default function DecisionDesk() {
           {e.factorial_control && <details><summary>Preregistered controls and evidence</summary>
             <p>Reference control · {e.factorial_control.reference_sufficient}/{e.factorial_control.reference_answerable} answerable questions · {e.factorial_control.reference_model}</p>
             <ul>{Object.entries(e.quality_gates || {}).map(([key,passed])=><li key={key}>{key.replaceAll("_"," ")} · {passed ? "Pass" : "Fail"}</li>)}</ul>
-            <p>Plan SHA-256 · {e.factorial_control.plan_sha256}</p>
-            <p>Results SHA-256 · {e.factorial_control.results_sha256}</p>
+            <p>Plan verified source fingerprint · {e.factorial_control.plan_sha256}</p>
+            <p>Results verified source fingerprint · {e.factorial_control.results_sha256}</p>
           </details>}
           <p>Answerable: {candidate.n - candidate.count("insufficient")}/{answerable.length} passed · Correct abstentions: {candidate.count("insufficient")}/{e.rows.length - answerable.length}</p>
           {answerable.length > 0 && answerable.every(r => r.baseline.text === "ABSENT") && <strong>Abstention collapse warning: the baseline abstained on every answerable question.</strong>}
@@ -594,7 +594,7 @@ export default function DecisionDesk() {
                 <details>
                   <summary>Evidence pin &amp; check</summary>
                   <pre>
-                    Note SHA-256 {row.passage_sha256}
+                    Note verified source fingerprint {row.passage_sha256}
                     {"\n"}
                     {row.span_key
                       ? "Expected selection · " +

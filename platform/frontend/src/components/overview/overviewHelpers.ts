@@ -465,7 +465,7 @@ export function buildExternalGateStatuses(): ExternalGateStatus[] {
       summary:
         "No external multi-GPU cluster measurement bundle is attached to this environment yet.",
       requiredEvidence:
-        "Signed hardware benchmark archive with pinned SHA-256 and raw latency percentiles.",
+        "Signed hardware benchmark archive with a verified source fingerprint and raw wait time percentiles.",
     },
     {
       id: "production-oidc-jwks",
@@ -473,13 +473,13 @@ export function buildExternalGateStatuses(): ExternalGateStatus[] {
       status: "HOLD",
       claims_allowed: false,
       summary:
-        "Workspace uses local reviewer tokens rather than a live production OIDC/JWKS identity provider.",
+        "Workspace uses local reviewer access keys rather than a live production OIDC/JWKS identity provider.",
       requiredEvidence:
         "Verified production issuer discovery document, rotating JWKS keys, and tenant RBAC audit.",
     },
     {
       id: "independent-human-meaning-review",
-      name: "Independent Human Meaning Review",
+      name: "Independent Human Review",
       status: "HOLD",
       claims_allowed: false,
       summary:

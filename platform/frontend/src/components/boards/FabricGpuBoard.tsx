@@ -78,7 +78,7 @@ export function FabricGpuBoard({
           <div className="mono text-[11px] uppercase tracking-wider text-[#78e4c1]">
             ScGpu · Simulated physics kernel
           </div>
-          <h2 className="mt-0.5">HBM Bandwidth vs Compute Ridge-Point &amp; KV Footprint</h2>
+          <h2 className="mt-0.5">HBM Memory Wire Speed vs Compute Ridge-Point &amp; KV Footprint</h2>
         </div>
         <div className="flex flex-wrap items-center gap-2">
           <span className="rounded border border-[#78e4c1]/40 bg-[#78e4c1]/10 px-2 py-0.5 text-xs font-medium text-[#78e4c1]">
@@ -92,7 +92,7 @@ export function FabricGpuBoard({
 
       {!roof ? (
         <p className="muted text-sm" role="status">
-          Waiting for simulated physics kernel telemetry…
+          Waiting for simulated physics kernel live readings…
         </p>
       ) : (
         <div className="mt-3 grid grid-cols-1 gap-4 lg:grid-cols-2">
@@ -100,7 +100,7 @@ export function FabricGpuBoard({
           <div className="rounded-md border border-[#293341] bg-[#0e141f] p-3.5">
             <div className="mb-2 flex flex-wrap items-center justify-between gap-2">
               <span className="text-xs font-semibold uppercase tracking-wide text-[#e6edf5]">
-                HBM Bandwidth vs Compute Ridge-Point
+                HBM Memory Wire Speed vs Compute Ridge-Point
               </span>
               <span
                 className="rounded border px-2 py-0.5 text-[11px] font-medium"
@@ -114,7 +114,7 @@ export function FabricGpuBoard({
                     : "rgba(239, 201, 141, 0.12)",
                 }}
               >
-                {isComputeBound ? "Compute-bound" : "HBM-bandwidth-bound"}
+                {isComputeBound ? "Compute-bound" : "HBM memory wire speed bound"}
               </span>
             </div>
 
@@ -150,7 +150,7 @@ export function FabricGpuBoard({
             </div>
 
             <div className="flex items-center justify-between text-[11px] text-[#a2afbe]">
-              <span>HBM Bandwidth Bound</span>
+              <span>HBM Memory Wire Speed Bound</span>
               <span className="mono text-[#e6edf5]">
                 Ridge: {roof.ridge_point.toFixed(1)} FLOP/B
               </span>
@@ -165,7 +165,7 @@ export function FabricGpuBoard({
                 </div>
               </div>
               <div className="rounded border border-[#293341] bg-[#131a26] p-2">
-                <div className="text-[11px] text-[#a2afbe]">Throughput</div>
+                <div className="text-[11px] text-[#a2afbe]">Work Per Second</div>
                 <div className="mono mt-0.5 font-semibold text-[#78e4c1]">
                   {roof.tokens_per_sec.toFixed(1)} tok/s
                 </div>

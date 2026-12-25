@@ -89,7 +89,7 @@ export function PlanReviewInputSection({
               <div key={source.source_ref}>
                 {source.source_ref} · {source.revision_kind} · {source.revision}
                 <br />
-                SHA-256: {source.sha256}
+                Verified source fingerprint: {source.sha256}
               </div>
             ))}
             {atlasEvidence.claims.map((claim, index) => (

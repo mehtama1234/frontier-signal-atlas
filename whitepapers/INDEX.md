@@ -1,8 +1,8 @@
 # Frontier Signal Atlas — First-Principles Whitepapers
 
-Evidence-pinned field guides written in plain everyday words with explicit 5-Whys chains and three-lens research matrices, held at `review_status: draft_awaiting_meaning_review` (`claims_allowed: false`) until human Meaning Review.
+Source-checked field guides written in plain everyday words. Status: Draft — awaiting human review.
 
-| Whitepaper | Binding Limit | Platform North Star |
+| Whitepaper | Main Limit | Product Goal |
 |---|---|---|
 | [Six Physical and Logical Walls Explain Why Modern AI Stalls, Overspends, or Fails Quietly](wp-00-the-six-walls-of-modern-ai.md) | `information` | All 5 Platform Pillars |
 | [Why Spending More Thinking Time Fails When the Scoreboard Can Be Gamed](wp-01-verifiable-reasoning-and-data-flywheels.md) | `incentive_or_proxy_gap` | AtlasOS — Evidence-Pinned Research & Claim Governance |

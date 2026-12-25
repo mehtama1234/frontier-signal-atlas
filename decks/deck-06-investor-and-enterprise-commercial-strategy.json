@@ -102,7 +102,7 @@
         "key": "information-convexity-causality-and-quorum-ops"
       },
       "timing_min": 2.5,
-      "speaker_notes": "Walk investors through the working product: read a guide, present a briefing, run a check on a laptop, and record a human Meaning Review."
+      "speaker_notes": "Walk investors through the working product: read a guide, present a briefing, run a check on a laptop, and record a human review."
     },
     {
       "number": 6,
@@ -186,7 +186,7 @@
       "bullets": [
         "Plain-language whitepapers and widescreen presentation decks exported cleanly to PDF and PowerPoint.",
         "Source-pinned research briefs anchored directly to university course proofs and real production failure modes.",
-        "Deterministic laptop simulations and stress tests that reproduce core scaling laws with zero GPU.",
+        "Repeatable laptop simulations and stress tests that reproduce core scaling laws with zero GPU.",
         "Full interactive web studio and API backend with automated end-to-end verification checks."
       ],
       "visual": {

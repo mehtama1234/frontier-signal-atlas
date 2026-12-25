@@ -44,7 +44,7 @@ export default function CoursesClientPage() {
 
   const [pinnedIds, setPinnedIds] = useState<string[]>([]);
   const [notesById, setNotesById] = useState<Record<string, string>>({});
-  const [exportAlt, setExportAlt] = useState<string>("Course concept summary figure with 6-limit provenance.");
+  const [exportAlt, setExportAlt] = useState<string>("Course concept summary figure with 6-limit source record.");
   const [exportHand, setExportHand] = useState<[boolean, boolean, boolean]>([false, false, false]);
   const [exportReceipt, setExportReceipt] = useState<string>("");
 
@@ -182,7 +182,7 @@ export default function CoursesClientPage() {
       <div style={{ margin: "14px 0" }}>
         <BoundaryNote>
           Every brief below is indexed directly from its source-pinned record. Draft items remain{" "}
-          <code>claims_allowed: false</code> until independent human Meaning Review is recorded.
+          Draft only (awaiting human sign-off) until independent Human Review is recorded.
         </BoundaryNote>
       </div>
 

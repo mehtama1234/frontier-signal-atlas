@@ -70,7 +70,7 @@ Every breakdown in live AI hits one of six physical or logical limits. A program
 *Production budgets move toward measurable reliability, lower cost per finished task, and strict operational safety.*
 
 - **Who Buys:** Engineering leaders, cloud infrastructure teams, robotics and factory operators, scientific labs, and regulated enterprises that require predictable reliability.
-- **Winning Product Categories:** Verification-first coding pipelines, memory-aware serving routers, permission-locked tool gateways, physics-checked control stacks, and source-pinned research platforms.
+- **Winning Product Categories:** Verification-first coding workflows, memory-aware serving routers, permission-locked tool gateways, physics-checked control stacks, and source-pinned research platforms.
 - **Lasting Advantage vs. Commodity:** Plain text generation and thin prompt wrappers quickly become cheap utilities. Lasting value stays with exact checkers, real failure logs, hardware-matched serving, and verified audit records.
 - **How Buyers Measure Value:** Buyers pay to cut human review hours, prevent silent production errors, and lower live serving cost per finished task rather than per word.
 

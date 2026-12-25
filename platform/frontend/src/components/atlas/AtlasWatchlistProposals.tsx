@@ -119,7 +119,7 @@ export function AtlasWatchlistProposals({
             </p>
             <p className="muted">
               Proposal {proposal.id} · {proposal.source_observation_ids.length} observations ·
-              SHA-256 {proposal.snapshot_sha256.slice(0, 16)}…
+              Fingerprint {proposal.snapshot_sha256.slice(0, 16)}…
             </p>
           </article>
         ))}
@@ -132,8 +132,8 @@ export function AtlasWatchlistProposals({
             {activeProposal.created_by || "unknown legacy actor"}
           </p>
           <p className="muted">
-            Snapshot SHA-256 {activeProposal.snapshot_sha256} · payload SHA-256{" "}
-            {activeProposal.payload_sha256} · record SHA-256 {activeProposal.record_sha256}
+            Snapshot fingerprint {activeProposal.snapshot_sha256} · payload fingerprint{" "}
+            {activeProposal.payload_sha256} · record fingerprint {activeProposal.record_sha256}
           </p>
           <ol>
             {activeProposal.payload.entries.map((entry) => (
@@ -141,9 +141,9 @@ export function AtlasWatchlistProposals({
                 <a href={`/atlas?observation=${encodeURIComponent(entry.observation_id)}`}>
                   Inspect observation {entry.observation_id}
                 </a>
-                {` · ${entry.signal_id} · ${words(entry.proposed_status)} · ${entry.observed_value} ${entry.unit} · ${entry.review_status} · ${entry.evidence_class} · evidence SHA-256 ${entry.evidence_sha256.slice(0, 16)}…`}
+                {` · ${entry.signal_id} · ${words(entry.proposed_status)} · ${entry.observed_value} ${entry.unit} · ${entry.review_status} · ${entry.evidence_class} · evidence fingerprint ${entry.evidence_sha256.slice(0, 16)}…`}
                 {entry.meaning_review_link &&
-                  ` · Meaning Review ${entry.meaning_review_link.review_id} by ${entry.meaning_review_link.reviewer_id}`}
+                  ` · Human Review ${entry.meaning_review_link.review_id} by ${entry.meaning_review_link.reviewer_id}`}
                 {entry.agentos_run_link && (
                   <>
                     {" "}
@@ -210,7 +210,7 @@ export function AtlasWatchlistProposals({
                       Changed paths · {delivery.event.changed_paths.join(", ")}
                     </div>
                   )}
-                  <div className="muted">Append-only event SHA-256 {delivery.event_sha256}</div>
+                  <div className="muted">Append-only event fingerprint {delivery.event_sha256}</div>
                   <div className="muted">
                     Report source ·{" "}
                     {delivery.event.source === "github_signed_webhook"

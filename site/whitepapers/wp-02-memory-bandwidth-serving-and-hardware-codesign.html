@@ -11,7 +11,7 @@
 <body>
   <header class="topbar">
     <a class="brand" href="../index.html">Frontier Signal Atlas</a>
-    <nav class="nav"><a href="../index.html" class="">Themes</a><a href="../world-models.html" class="">World Models Radar</a><a href="../matrix.html" class="">3-Lens Matrix</a><a href="../labs.html" class="">Interactive Labs</a><a href="../workbench.html" class="">Review Workbench</a><a href="../watchlist.html" class="">Watchlist</a><a href="../opportunities.html" class="">Collision Bets</a><a href="../papers.html" class="">Papers</a><a href="../whitepapers.html" class="active">Whitepapers</a><a href="../decks.html" class="">Conference Decks</a><a href="../prototypes.html" class="">Prototypes</a><a href="../vision.html" class="">Vision</a><a href="../digest.html" class="">Digest</a><a href="../course-bridge.html" class="">Course Portal</a><a href="../graph.html" class="">Concept Graph</a><a href="../search.html" class="">Master Search</a><a href="../fleet.html" class="">Course Hub</a><a href="../opportunities-radar.html" class="">2027-2031 Radar</a><a href="../studio.html" class="">Studio</a><a href="../os/index.html" class="">Interactive Studio</a></nav>
+    <nav class="nav"><a href="../index.html" class="">Themes</a><a href="../world-models.html" class="">World Models</a><a href="../matrix.html" class="">Compare Views</a><a href="../labs.html" class="">Interactive Demos</a><a href="../workbench.html" class="">Review Desk</a><a href="../watchlist.html" class="">Open Risks</a><a href="../opportunities.html" class="">Stress Tests</a><a href="../papers.html" class="">Papers</a><a href="../whitepapers.html" class="active">Whitepapers</a><a href="../decks.html" class="">Slide Decks</a><a href="../prototypes.html" class="">Live Demos</a><a href="../vision.html" class="">Vision</a><a href="../digest.html" class="">Summary</a><a href="../course-bridge.html" class="">Course Guides</a><a href="../graph.html" class="">Topic Map</a><a href="../search.html" class="">Search</a><a href="../fleet.html" class="">Course Library</a><a href="../opportunities-radar.html" class="">2027–2031 Outlook</a><a href="../studio.html" class="">Practice Studio</a><a href="../os/index.html" class="">Workspace</a></nav>
   </header>
   <section class="hero"><div class="hero-inner"><p class="eyebrow">Whitepaper · Waiting Or Movement</p>
 <h1>Moving Stored Numbers Over Wires Costs More Time Than Multiplying Them on Modern Chips</h1>
@@ -208,7 +208,7 @@
   <div class="card">
     <div class="eyebrow">What Would Prove This Wrong</div>
     <p><strong>Direct Cause:</strong> Fusing operations keeps intermediate values in fast on-chip memory, and sharing prefix caches eliminates repeated reads of the same long prompt across parallel workers.</p>
-    <p><strong>Test:</strong> If doubling arithmetic speed while holding memory bandwidth fixed cuts single-user word piece latency by nearly half, memory movement is not the bottleneck.</p>
+    <p><strong>Test:</strong> If doubling arithmetic speed while holding memory wire speed fixed cuts single-user token wait time by nearly half, memory movement is not the bottleneck.</p>
   </div>
 </div>
 
@@ -224,7 +224,7 @@
 <h2 style="margin-top:2rem;margin-bottom:0.25rem;">Measured Proof: Smaller Weights and Request Grouping Cut Decode Wait Fourfold</h2>
 <p style="margin:0 0 0.85rem;color:var(--muted);font-size:0.95rem;">Direct arithmetic-intensity checks quantify the speedup from 4-bit weights and continuous batching.</p>
 <div class="panel">
-  <p><strong>Takeaway:</strong> Single-user decode is strictly memory-bound: INT4 compression cuts latency ~4x and batching 32 users multiplies throughput ~32x before hitting compute saturation.</p>
+  <p><strong>Takeaway:</strong> Single-user writing one word at a time is strictly memory-bound: INT4 compression cuts wait time ~4x and batching 32 users multiplies work per second ~32x before hitting compute saturation.</p>
   <div class="table-wrap"><table><thead><tr><th>Metric</th><th>Result</th></tr></thead><tbody><tr><td><code>batch1_fp16_ms</code></td><td><strong>41.79</strong></td></tr><tr><td><code>batch1_int4_ms</code></td><td><strong>10.45</strong></td></tr><tr><td><code>batch32_fp16_ms</code></td><td><strong>41.79</strong></td></tr><tr><td><code>int4_decode_speedup</code></td><td><strong>4.0</strong></td></tr><tr><td><code>batch32_throughput_gain</code></td><td><strong>32.0</strong></td></tr></tbody></table></div>
 </div>
 <h2 style="margin-top:2rem;margin-bottom:0.25rem;">Where Chip Peak-Speed Claims Diverge From Live Serving Bills</h2>
@@ -234,26 +234,26 @@
   <tbody><tr>
   <td><strong><a href="../trends/outlier-aware-low-bit-quantization.html">Outlier-Aware Low-Bit Number Packing (AWQ, Scale-balancing rounding &amp; SVDQuant)</a></strong></td>
   <td>Low-bit number packing theory and MIT 6.5940 analyses show that large language and diffusion models concentrate 50x to 100x magnitude outliers in a tiny fixed subset of activation channels, causing uniform low-bit scales to waste nearly all integer levels.</td>
-  <td>Research labs migrate scale difficulty across mathematically equivalent transforms (Scale-balancing rounding), protect the 1% activation-salient weight channels (AWQ), and absorb extreme diffusion spikes into a 16-bit low-rank branch (SVDQuant W4A4).</td>
-  <td>Production serving stacks ship W4A16, W4A8KV4 (QServe), and FP8/INT4 chip programs on cloud GPUs and laptops, cutting memory-bandwidth demand by 2x to 4x during one-step-at-a-time decoding.</td>
+  <td>Research labs migrate scale difficulty across mathematically equivalent transforms (SmoothQuant), protect the 1% activation-salient weight channels (AWQ), and absorb extreme diffusion spikes into a 16-bit low-rank branch (SVDQuant W4A4).</td>
+  <td>Production serving stacks ship W4A16, W4A8KV4 (QServe), and FP8/INT4 chip programs on cloud GPUs and laptops, cutting memory wire speed demand by 2x to 4x during one-step-at-a-time decoding.</td>
   <td>Low-bit weights slash memory traffic, but uncalibrated rounding or naive activation clipping silently degrades reasoning and long-tail code fidelity unless outlier channels are smoothed or absorbed.</td>
 </tr><tr>
   <td><strong><a href="../trends/paged-kv-and-sparse-long-context-serving.html">Paged Saved Prompt Memory, Attention Sinks &amp; Unified Long-Context Serving</a></strong></td>
   <td>Long-context systems studies in MIT 6.5940 show that score-to-probability attention dumps unused probability mass onto opening sink pieces (StreamingLLM) and separates into a small set of retrieval heads plus many local streaming heads (DuoAttention).</td>
-  <td>Labs pair PagedAttention block tables and prefix sharing with hierarchical sparse SAVED PROMPT MEMORY paging (LServe) to cut both prefill and decode memory traffic across 100k+ word-piece windows.</td>
-  <td>Production LLM engines rely on paged SAVED PROMPT MEMORY blocks and continuous iteration-level batching to eliminate 60%+ memory fragmentation, while sparse head-level SAVED PROMPT MEMORY eviction is beginning to enter long-context agent serving.</td>
-  <td>Paging eliminates wasted empty slots, but truly million-word-piece agent traces still outgrow single-GPU high-speed stacked memory unless retrieval and streaming heads are separated without hurting needle-in-a-haystack recall.</td>
+  <td>Labs pair PagedAttention block tables and prefix sharing with hierarchical sparse KV paging (LServe) to cut both reading the prompt and writing one word at a time memory traffic across 100k+ word-piece windows.</td>
+  <td>Production LLM engines rely on paged KV blocks and continuous iteration-level batching to eliminate 60%+ memory fragmentation, while sparse head-level KV eviction is beginning to enter long-context agent serving.</td>
+  <td>Paging eliminates wasted empty slots, but truly million-word-piece agent traces still outgrow single-GPU main chip memory unless retrieval and streaming heads are separated without hurting needle-in-a-haystack recall.</td>
 </tr><tr>
-  <td><strong><a href="../trends/hardware-codesigned-tinyml-and-edge-search.html">Hardware-Co-Designed Edge Search, Patch FAST ON-CHIP MEMORY &amp; Ahead-of-Time Codegen</a></strong></td>
-  <td>TinyML co-design in MIT 6.5940 proves that peak early-layer activation FAST ON-CHIP MEMORY—not Flash weight count—is the hard feasibility boundary on microcontrollers, and that Once-for-All supernets decouple training from per-device search.</td>
+  <td><strong><a href="../trends/hardware-codesigned-tinyml-and-edge-search.html">Hardware-Co-Designed Edge Search, Patch on-chip scratchpad &amp; Ahead-of-Time Codegen</a></strong></td>
+  <td>TinyML co-design in MIT 6.5940 proves that peak early-layer activation on-chip scratchpad—not Flash weight count—is the hard feasibility boundary on microcontrollers, and that Once-for-All supernets decouple training from per-device search.</td>
   <td>Edge labs combine two-stage memory-aware search (TinyNAS), patch-based spatial scheduling (MCUNetV2), and ahead-of-time model-specific codegen (TinyEngine) with joint neural-accelerator search (NAAS).</td>
-  <td>Wearables, smart cameras, robotics controllers, and automotive edge chips deploy compiled static runtimes and low-bit packed subnetworks to hit millisecond budgets under tight watt and kilobyte caps.</td>
-  <td>Many edge teams still prune static weight count while ignoring peak live activation buffers and runtime interpreter overhead, causing models that fit in storage to crash or miss latency targets on-device.</td>
+  <td>Wearables, smart cameras, robotics controllers, and automotive edge chips deploy compiled static runtimes and quantized subnetworks to hit millisecond budgets under tight watt and kilobyte caps.</td>
+  <td>Many edge teams still prune static weight count while ignoring peak live activation buffers and runtime interpreter overhead, causing models that fit in storage to crash or miss wait time targets on-device.</td>
 </tr><tr>
   <td><strong><a href="../trends/kernel-compilers-and-io-aware-execution.html">Chip program Compilers, CUDA Graphs &amp; IO-Aware Hardware Execution</a></strong></td>
-  <td>Roofline analysis and IO-aware algorithms (`Tiled fast-memory attention`, MIT 6.5940 Lab 1) prove that off-chip high-speed stacked memory transfers and host chip program launch gaps—not arithmetic math operations—dominate runtime whenever operations per byte sit below the hardware ridge point.</td>
-  <td>Labs build warp-specialized FAST ON-CHIP MEMORY-tiled chip programs (`Tiled fast-memory attention-3`, CUTLASS/CuTe, DeepSeek TileKernels) and compiler stacks (Triton, TorchInductor) to fuse elementwise ops and keep intermediate tiles inside fast on-chip FAST ON-CHIP MEMORY.</td>
-  <td>Production inference servers capture static decode steps into CUDA Graphs and ship fused low-bit number packing-plus-attention chip programs so GPUs spend cycles computing instead of stalling on Python/CPU dispatch or high-speed stacked memory round-trips.</td>
+  <td>Speed ceiling analysis and IO-aware algorithms (`FlashAttention`, MIT 6.5940 Lab 1) prove that off-chip main chip memory transfers and host chip program launch gaps—not arithmetic math operations—dominate runtime whenever operations per byte sit below the hardware ridge point.</td>
+  <td>Labs build warp-specialized on-chip scratchpad-tiled chip programs (`FlashAttention-3`, CUTLASS/CuTe, DeepSeek TileKernels) and compiler stacks (Triton, TorchInductor) to fuse elementwise ops and keep intermediate tiles inside fast on-chip scratchpad.</td>
+  <td>Production running a trained model servers capture static writing one word at a time steps into CUDA Graphs and ship fused low-bit number packing-plus-attention chip programs so GPUs spend cycles computing instead of stalling on Python/CPU dispatch or main chip memory round-trips.</td>
   <td>Every new chip generation widens the gap between Number grid Core compute and chip memory speed, so handwritten or compiler-fused IO-aware chip programs matter more than shaving raw parameter counts.</td>
 </tr><tr>
   <td><strong><a href="../trends/structured-nm-sparsity-and-hardware-pruning.html">Structured 2:4 N:M Sparsity &amp; Hardware-Aligned Pruning</a></strong></td>
@@ -264,21 +264,21 @@
 </tr><tr>
   <td><strong><a href="../trends/sparse-moe-routing-and-expert-parallelism.html">Sparse Mixture-of-Experts Routing &amp; All-to-All Expert Parallelism</a></strong></td>
   <td>Conditional computation theory shows that activating only top-k experts per word piece decouples total parameter capacity from per-piece math operations, yet imbalanced routing collapses capacity onto a few hot experts.</td>
-  <td>Frontier labs (DeepSeek-V3/V4, `Qwen3-Routed-specialist`, Llama-4, gpt-oss-120b) pair auxiliary-loss-free load balancing with dedicated All-to-All Expert Parallelism chip programs (DeepEP) and native FP8/MXFP4 expert weights.</td>
-  <td>Large-scale serving stacks (SGLang DP+EP on 96 H100s, vLLM, TensorRT-LLM) achieve massive word-piece throughput on routed-specialist models, but small single-user batches still suffer because all expert weights must sit in high-speed stacked memory even when few are active.</td>
-  <td>Routed specialist blocks cut active math per word piece dramatically, yet shifts the bottleneck directly into high-speed stacked memory capacity for dormant experts and cross-GPU All-to-All dispatch/combine network traffic.</td>
+  <td>Frontier labs (DeepSeek-V3/V4, `Qwen3-MoE`, Llama-4, gpt-oss-120b) pair auxiliary-loss-free load balancing with dedicated All-to-All Expert Parallelism chip programs (DeepEP) and native FP8/MXFP4 expert weights.</td>
+  <td>Large-scale serving stacks (SGLang DP+EP on 96 H100s, vLLM, TensorRT-LLM) achieve massive word-piece work per second on routed-specialist models, but small single-user batches still suffer because all expert weights must sit in main chip memory even when few are active.</td>
+  <td>Routed specialist blocks cut active math per word piece dramatically, yet shifts the bottleneck directly into main chip memory capacity for dormant experts and cross-GPU All-to-All dispatch/combine network traffic.</td>
 </tr><tr>
   <td><strong><a href="../trends/distributed-parallelism-and-low-precision-training.html">3D/4D Distributed Parallelism &amp; Native FP8/FP4 Pretraining</a></strong></td>
-  <td>MIT 6.5940 Lecture 19 and microscaling research show how 3D parallelism (DP/TP/PP + ZeRO/FSDP) bounds pipeline bubble fraction (p-1)/(m+p-1) and why block-level scaling + random-step rounding are required to prevent gradient bias in 4-bit training.</td>
+  <td>MIT 6.5940 Lecture 19 and microscaling research show how 3D parallelism (DP/TP/PP + ZeRO/FSDP) bounds workflow bubble fraction (p-1)/(m+p-1) and why block-level scaling + random-step rounding are required to prevent gradient bias in 4-bit training.</td>
   <td>DeepSeek-V3 proved selective FP8 pretraining (128x128 weight blocks, 128x1 activation tiles, high-precision norms/gating/optimizer), while NVIDIA Blackwell pushes microscaling NVFP4 (16-element blocks + FP8 scales, ~1.5% loss gap vs 2.5% for MXFP4).</td>
   <td>Frontier clusters run FP8 training with ZeRO/FSDP and intra-node NVLink Number grid Parallelism in production, while native FP4 pretraining remains research-grade in 2026 because tiny numerical instability wastes millions of dollars in extra word pieces.</td>
-  <td>Halving numeric bit-width doubles raw Number grid Core math operations, which makes inter-node network delay, pipeline bubbles, and subtle backward-pass rounding bias the true scaling walls.</td>
+  <td>Halving numeric bit-width doubles raw Number grid Core math operations, which makes inter-node network delay, workflow bubbles, and subtle backward-pass rounding bias the true scaling walls.</td>
 </tr><tr>
-  <td><strong><a href="../trends/speculative-decoding-and-disaggregated-serving.html">Draft-and-Verify Decoding, Prefill/Decode Disaggregation &amp; Serving Goodput</a></strong></td>
-  <td>DistServe (OSDI 2024), DuetServe (ICML 2026), EAGLE-3 (NeurIPS 2025), and DFlash (ICML 2026) formalize why co-locating compute-bound prefill with memory-bound decode causes severe tail-latency interference, and prove lossless draft-and-verify acceleration.</td>
+  <td><strong><a href="../trends/speculative-decoding-and-disaggregated-serving.html">Draft-and-Verify Decoding, Prompt-reading and word-writing Disaggregation &amp; Serving Goodput</a></strong></td>
+  <td>DistServe (OSDI 2024), DuetServe (ICML 2026), EAGLE-3 (NeurIPS 2025), and DFlash (ICML 2026) formalize why co-locating compute-bound reading the prompt with memory-bound writing one word at a time causes severe tail-wait time interference, and prove lossless draft-and-verify acceleration.</td>
   <td>Labs ship native multi-piece prediction (MTP) heads (DeepSeek, Qwen3), EAGLE-3 feature drafters, block-diffusion drafters (DFlash), and disaggregated serving stacks (NVIDIA Dynamo, DeepSeek PD architecture).</td>
   <td>Production engines (SGLang, vLLM, TensorRT-LLM, llama.cpp) deploy PD disaggregation and MTP/EAGLE-3 to hit strict TTFT and TPOT SLOs—while honestly disabling speculation at high concurrency (batch &gt;= 32) where verification waste drops speed below 1x.</td>
-  <td>Optimizing raw word-pieces-per-second hides P99 latency spikes and goodput collapse; splitting prefill from decode and drafting word pieces only win inside specific traffic and batch regimes.</td>
+  <td>Optimizing raw word-pieces-per-second hides P99 wait time spikes and goodput collapse; splitting reading the prompt from writing one word at a time and drafting word pieces only win inside specific traffic and batch regimes.</td>
 </tr><tr>
   <td><strong><a href="../trends/efficient-multimodal-video-and-diffusion.html">Efficient Multimodal, Video &amp; Diffusion Generation (DC-AE, SANA &amp; Radial Attention)</a></strong></td>
   <td>MIT 6.5940 Lectures 16-18 show that high-resolution images and long videos explode dense quadratic attention across dozens of denoising steps unless spatial word pieces are aggressively compressed (DC-AE 32x-64x) and attention is linearized or localized.</td>
@@ -292,38 +292,38 @@
   <td>Production pretraining stacks adopting Muon still keep AdamW for 1D norms/compact number summaries and must carefully shard momentum states so Newton-Schulz all-gathers do not stall multi-node clusters.</td>
   <td>Teams treat optimizers as drop-in scalar rules and overlook how matrix orthogonalization trades extra local matmul math operations and collective traffic for half the total training steps.</td>
 </tr><tr>
-  <td><strong><a href="../trends/disaggregated-prefill-decode-kv-fabrics.html">Disaggregated Prefill/Decode Serving &amp; Saved Prompt Memory Fabrics</a></strong></td>
-  <td>DistServe (Zhong et al., 2024) proved that separating compute-bound prefill from memory-bandwidth-bound decode serves up to 7.4× more requests or meets 12.6× tighter SLOs while keeping &gt;90% of requests inside latency targets.</td>
+  <td><strong><a href="../trends/disaggregated-prefill-decode-kv-fabrics.html">Disaggregated Prompt-reading and word-writing Serving &amp; Saved Prompt Memory Fabrics</a></strong></td>
+  <td>DistServe (Zhong et al., 2024) proved that separating compute-bound reading the prompt from memory wire speed-bound writing one word at a time serves up to 7.4× more requests or meets 12.6× tighter SLOs while keeping &gt;90% of requests inside wait time targets.</td>
   <td>Mooncake (FAST 2025 Best Paper, arXiv:2407.00079) turned saved prompt memory pooling into a first-class fabric for Kimi, and DeepSeek deployed large-scale PD disaggregation across SGLang and custom transfer engines.</td>
-  <td>By 2026 NVIDIA Dynamo, vLLM, SGLang, llm-d, and Ray Serve ship disaggregated prefill/decode with Mooncake/LMCache stores—yet small clusters find SAVED PROMPT MEMORY-transfer networking overhead outweighs gains below high-concurrency long-prompt thresholds.</td>
-  <td>Colocating prefill and decode causes long prompts to stall every concurrent user&#x27;s word piece stream; disaggregation eliminates interference but trades GPU contention for high-speed RDMA/NVLink SAVED PROMPT MEMORY-transfer bandwidth.</td>
+  <td>By 2026 NVIDIA Dynamo, vLLM, SGLang, llm-d, and Ray Serve ship disaggregated prompt-reading and word-writing with Mooncake/LMCache stores—yet small clusters find KV-transfer networking overhead outweighs gains below high-concurrency long-prompt thresholds.</td>
+  <td>Colocating reading the prompt and writing one word at a time causes long prompts to stall every concurrent user&#x27;s word piece stream; disaggregation eliminates interference but trades GPU contention for high-speed RDMA/NVLink KV-transfer memory wire speed.</td>
 </tr><tr>
-  <td><strong><a href="../trends/async-rlvr-post-training-infra.html">Asynchronous &amp; Disaggregated CHECK-BASED TRIAL LEARNING Post-Training Infrastructure</a></strong></td>
+  <td><strong><a href="../trends/async-rlvr-post-training-infra.html">Asynchronous &amp; Disaggregated self-checking practice Post-Training Infrastructure</a></strong></td>
   <td>Systems research on human-rating and verifier training post-training shows synchronous on-policy step-by-step trials leave learner GPUs idle waiting for the single longest multi-turn coding or math trajectory (straggler tail).</td>
-  <td>2025–2026 frontier reports (DeepSeek-R1/V3, GigaChat 4 Nov 2026) adopt asynchronous post-training separating inference step-by-step trial fleets, sandboxed code/math verifiers, and gradient-update workers with periodic weight sync.</td>
-  <td>Teams running GROUP-SCORED TRIAL LEARNING/CHECK-BASED TRIAL LEARNING over tool-using coding agents hit a dual bottleneck: long-tail sandbox execution latency stalls GPU utilization, while excessive staleness between step-by-step trial weights and learner weights destabilizes RL updates.</td>
-  <td>Synchronous RL wastes 40–70% of cluster hours on straggler step-by-step trials, yet naive asynchronous pipelines introduce off-policy policy-lag drift unless importance-ratio clipping and bounded staleness are tightly enforced.</td>
+  <td>2025–2026 frontier reports (DeepSeek-R1/V3, GigaChat 4 Nov 2026) adopt asynchronous post-training separating running a trained model step-by-step trial fleets, sandboxed code/math verifiers, and gradient-update workers with periodic weight sync.</td>
+  <td>Teams running GRPO/self-checking practice over tool-using coding agents hit a dual bottleneck: long-tail sandbox execution wait time stalls GPU utilization, while excessive staleness between step-by-step trial weights and learner weights destabilizes RL updates.</td>
+  <td>Synchronous RL wastes 40–70% of cluster hours on straggler step-by-step trials, yet naive asynchronous workflows introduce off-policy policy-lag drift unless importance-ratio clipping and bounded staleness are tightly enforced.</td>
 </tr><tr>
   <td><strong><a href="../trends/fp8-fp4-parallel-training-stability.html">FP8/FP4 Mixed-Precision &amp; 3D/4D routed specialist blocks Parallel Training</a></strong></td>
-  <td>Distributed-training systems work (Zero Bubble, DualPipe, blockwise FP8 scaling) targets pipeline bubbles and cross-node routed specialist blocks all-to-all communication that otherwise sit directly on the training critical path.</td>
+  <td>Distributed-training systems work (Zero Bubble, DualPipe, blockwise FP8 scaling) targets workflow bubbles and cross-node routed specialist blocks all-to-all communication that otherwise sit directly on the training critical path.</td>
   <td>DeepSeek-V3 (arXiv:2412.19437) trained a 671B/37B routed specialist blocks on 14.8T word pieces in 2.664M H800 GPU hours ($5.576M official run) using fine-grained 128×128 weight / 1×128 activation FP8 scaling, DualPipe bidirectional overlap, and auxiliary-loss-free balancing; GigaChat 4 (Nov 2026) replicated this FP8 recipe at 708B.</td>
   <td>Enterprises adopting FP8/FP4 training find that naive per-array scaling triggers loss spikes and expert-routing collapse, requiring fine-grained block scaling while keeping numerically sensitive norms and master weights in BF16/FP32.</td>
   <td>Hardware FP8/FP4 number grid cores promise 2–4× peak math operations, yet real training speedup depends equally on hiding cross-node routed specialist blocks all-to-all communication (DualPipe/DeepEP) and preventing low-bit number packing outliers from destabilizing late-stage convergence.</td>
 </tr><tr>
   <td><strong><a href="../trends/gpu-kernel-engineering-and-ml-compilers.html">Hardware-Aware GPU Chip programs &amp; ML Compiler Stacks</a></strong></td>
-  <td>Compiler and chip program research (Triton, ThunderKittens, `Tiled fast-memory attention`, MLIR) shows naive PyTorch graphs spend most time shuttling intermediate number grids to and from high-speed stacked memory rather than executing matrix-unit math.</td>
-  <td>Frontier labs open-source bespoke architecture-tuned chip programs (DeepSeek FlashMLA, DeepGEMM, DeepEP) that fuse attention, low-bit number packing, and all-to-all communication directly into FAST ON-CHIP MEMORY/register tiles, even dropping older GPU generations for new FP8/FP4 paths.</td>
+  <td>Compiler and chip program research (Triton, ThunderKittens, `FlashAttention`, MLIR) shows naive PyTorch graphs spend most time shuttling intermediate number grids to and from main chip memory rather than executing matrix-unit math.</td>
+  <td>Frontier labs open-source bespoke architecture-tuned chip programs (DeepSeek FlashMLA, DeepGEMM, DeepEP) that fuse attention, low-bit number packing, and all-to-all communication directly into on-chip scratchpad/register tiles, even dropping older GPU generations for new FP8/FP4 paths.</td>
   <td>Most enterprises rely on TorchInductor/Triton compilers for portability while paying a 1.3–2× gap on new attention/routed specialist blocks ops until vendor or open-source custom chip programs catch up on each new chip generation.</td>
   <td>Every new GPU generation (Hopper → Blackwell → upcoming chips) changes matrix-unit shapes, async copy engines, and FP4/FP8 units faster than general compilers adapt, creating a recurring tension between portable compiler code and hand-tuned chip programs.</td>
 </tr><tr>
-  <td><strong><a href="../trends/datacenter-power-hbm-optical-walls.html">Datacenter Power, Cooling, high-speed stacked memory &amp; Interconnect Walls</a></strong></td>
-  <td>Computer-architecture and systems studies show chip math operations scaled far faster than off-chip electrical signaling, high-speed stacked memory packaging yield, and grid-interconnection power capacity.</td>
-  <td>Labs design architectures explicitly around interconnect domains (keeping routed-specialist parallelism inside NVLink domains, compressing Saved prompt memories via MLA to cut high-speed stacked memory footprint, and co-locating clusters near dedicated power).</td>
-  <td>Hyperscalers face multi-year electrical modern sequence network/grid queues, liquid-cooling retrofits for 100kW+ racks, and networking cost walls when scaling disaggregated inference and 100K-GPU training fabrics.</td>
-  <td>Algorithmic benchmarks assume elastic, free compute, whereas real 2026 deployment is physically gated by megawatts per rack, liquid cooling, high-speed stacked memory capacity, and inter-node optical bandwidth.</td>
+  <td><strong><a href="../trends/datacenter-power-hbm-optical-walls.html">Datacenter Power, Cooling, main chip memory &amp; Interconnect Walls</a></strong></td>
+  <td>Computer-architecture and systems studies show chip math operations scaled far faster than off-chip electrical signaling, main chip memory packaging yield, and grid-interconnection power capacity.</td>
+  <td>Labs design architectures explicitly around interconnect domains (keeping routed-specialist parallelism inside NVLink domains, compressing KV caches via MLA to cut main chip memory footprint, and co-locating clusters near dedicated power).</td>
+  <td>Hyperscalers face multi-year electrical modern sequence network/grid queues, liquid-cooling retrofits for 100kW+ racks, and networking cost walls when scaling disaggregated running a trained model and 100K-GPU training fabrics.</td>
+  <td>Algorithmic benchmarks assume elastic, free compute, whereas real 2026 deployment is physically gated by megawatts per rack, liquid cooling, main chip memory capacity, and inter-node optical memory wire speed.</td>
 </tr><tr>
   <td><strong><a href="../trends/async-host-dispatch-and-shard-map-overlap.html">Async Host Dispatch, XLA Fusion &amp; Explicit Shard-Map Collective Overlap</a></strong></td>
-  <td>JAX ML Scaling Book principles quantify how synchronous Python scalar reads drain accelerator command queues and how whole-graph XLA fusion collapses memory-bound elementwise chains into single FAST ON-CHIP MEMORY passes.</td>
+  <td>JAX ML Scaling Book principles quantify how synchronous Python scalar reads drain accelerator command queues and how whole-graph XLA fusion collapses memory-bound elementwise chains into single on-chip scratchpad passes.</td>
   <td>Frontier TPU/GPU training stacks combine `jax.jit` async dispatch, explicit `shard_map` collective overlap, and Python-embedded chip program DSLs (Pallas / CuTe-DSL, 20-30x faster compile than C++ templates, arXiv:2603.05451).</td>
   <td>Teams debugging low CHIP-MATH UTILIZATION on multi-node clusters repeatedly discover that per-step loss printing, metric logging, or silent GSPMD resharding copies stall thousands of chips between steps.</td>
   <td>Engineers profile individual chip program math operations while missing host-to-device feedback barriers and compiler-inserted resharding collectives that leave accelerators idle between steps.</td>
@@ -352,6 +352,6 @@
   <tbody><tr><td><code>mml/memory-bandwidth-serving-and-hardware-codesign.json</code></td><td><code>5f54a4edd6044601...</code></td></tr><tr><td><code>research/deep-surveys/memory-bandwidth-serving-and-hardware-codesign.md</code></td><td><code>fa68b5bd1fbf3a2c...</code></td></tr></tbody>
 </table></div>
 <p style="font-size:0.84rem;color:var(--muted);margin-top:0.8rem;">Draft under human review.</p></main>
-  <footer>Frontier Signal Atlas · Research drafts awaiting human review.</footer>
+  <footer>Frontier Signal Atlas · Draft — awaiting human review.</footer>
 </body>
 </html>

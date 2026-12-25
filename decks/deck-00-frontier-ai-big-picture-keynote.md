@@ -2,7 +2,7 @@
 
 > Six physical and logical bottlenecks explain almost every failure in live AI systems, from stalled chips to unsafe tools and broken robots.
 >
-> **Review Gate:** `review_status: draft_awaiting_meaning_review` · `claims_allowed: false`
+> **Review Gate:** draft awaiting human review (`claims_allowed: false`)
 >
 > This keynote maps the basic limits that hold back modern AI systems. It is written for researchers, engineers, and leaders, with or without a technical background.
 
@@ -16,10 +16,10 @@ Because every AI system must gather facts, move numbers across wires, wait for f
 
 - Every breakdown is checked from three separate angles: university proofs, research lab recipes, and real company deployments.
 - First-principles course proofs and published paper findings anchor each diagnosis to measurable physical or logical causes.
-- Deterministic Python checks verify the core scaling laws on an ordinary laptop without needing a graphics chip.
-- Every draft keeps `review_status: draft_awaiting_meaning_review` and `claims_allowed: false` until a human reads it and marks it Accept, Revise, or Reject.
+- Repeatable Python checks verify the core scaling laws on an ordinary laptop without needing a graphics chip.
+- Every draft keeps draft awaiting human review and `claims_allowed: false` until a human reads it and marks it Accept, Revise, or Reject.
 
-> **Speaker Notes:** Open by stating what the talk is for. Most problems in modern AI trace back to six concrete limits. Some limits are physical, and some come from how people set goals and scores. Every number on screen comes from a file in this repository and awaits human meaning review before external citation.
+> **Speaker Notes:** Open by stating what the talk is for. Most problems in modern AI trace back to six concrete limits. Some limits are physical, and some come from how people set goals and scores. Every number on screen comes from a file in this repository and awaits human review before external citation.
 
 ---
 ## 2. Why Polished Demos Fail When Moved Into Live Work
@@ -162,7 +162,7 @@ Stopping at surface symptoms like "the model is wrong" leads to random tuning, w
 
 **Why do teams misjudge AI readiness when they mix academic proofs, lab demos, and production reports together?**
 
-Each group measures a different slice of reality: universities prove mathematical boundaries, labs optimize training recipes on clean benchmarks, and companies hit cost, latency, and security walls.
+Each group measures a different slice of reality: universities prove mathematical boundaries, labs optimize training recipes on clean benchmarks, and companies hit cost, wait time, and security walls.
 
 - Universities contribute math proofs, negative results, and exact limits set by physics or data.
 - Research labs contribute training recipes, pass-or-fail checks, compact number formats, and verified training loops.
@@ -172,17 +172,17 @@ Each group measures a different slice of reality: universities prove mathematica
 > **Speaker Notes:** Show why keeping the three views apart helps leaders and engineers discuss one layer at a time instead of mistaking a lab benchmark for production readiness.
 
 ---
-## 12. Deterministic Laptop Checks Verify Core AI Scaling Laws in Seconds
+## 12. Repeatable Laptop Checks Verify Core AI Scaling Laws in Seconds
 *Reproducible Checks*
 
 **Why can core AI bottlenecks be tested cleanly on an ordinary laptop without a graphics cluster?**
 
-Causal scaling laws—memory bandwidth ratios, noisy-grader selection bias, and bug-escape rates—depend on mathematical structure that runs deterministically in Python in seconds.
+Causal scaling laws—memory transfer speed ratios, noisy-grader selection bias, and bug-escape rates—depend on mathematical structure that runs repeatably in Python in seconds.
 
 - Checkable reasoning simulation: exact pass-or-fail checks delivered 2.06x the true quality of a noisy grader at 64 tries.
 - Memory-traffic simulation: 4-bit numbers cut single-user wait by 4.0x, and serving 32 users together raised total output by 32.0x.
 - Checked-code simulation: automatic permission and compiler checks cut escaped software bugs by 50.0%.
-- Every mechanism and stress test runs deterministically from scratch in under 5 seconds on an ordinary CPU.
+- Every mechanism and stress test runs repeatably from scratch in under 5 seconds on an ordinary CPU.
 
 > **Speaker Notes:** Anyone in the room can run `python3 labs/run_all_labs.py` and `python3 experiments/run_bets.py` on a laptop in under 5 seconds to reproduce these exact simulation numbers.
 
@@ -194,7 +194,7 @@ Causal scaling laws—memory bandwidth ratios, noisy-grader selection bias, and 
 
 Writing down limits only helps when software enforces them—by pinning evidence hashes, scheduling around memory speed, locking agent permissions, checking 3D contact forces, and encoding physical symmetries.
 
-- Evidence & Verification links every paper and trend to its exact source file with a SHA-256 fingerprint and holds claims until human review.
+- Evidence & Verification links every paper and trend to its exact source file with a verified source fingerprint and holds claims until human review.
 - Fast Memory & Chips cuts memory waiting time using compact numbers, tight memory packing, and grouped serving.
 - Checked Code & Safe Tools runs coding and operations agents behind hard permission limits and automatic checkers.
 - Safe Robotics & 3D Physics and Law-Guided Science enforce 3D contact-force limits and physical symmetry laws across 7 passing Python reference prototypes.
@@ -211,7 +211,7 @@ When engineers name the exact bottleneck first, they stop buying larger models f
 
 - Before: guess that a larger model will help, trust loose scores, and discover failures in live production.
 - After: name the binding limit, add an exact checker, shrink bytes moved, or lock permissions, and run the disproof test.
-- Before: unverified slides and blog claims. After: pinned public sources paired with `review_status: draft_awaiting_meaning_review` and `claims_allowed: false` until human sign-off.
+- Before: unverified slides and blog claims. After: pinned public sources paired with draft awaiting human review and `claims_allowed: false` until human sign-off.
 - One atlas links all 6 foundational courses to working system designs.
 
 > **Speaker Notes:** Walk through the before-and-after contrast shown in the interactive presenter. Every change starts with naming the binding limit and its disproof test.
@@ -224,8 +224,8 @@ When engineers name the exact bottleneck first, they stop buying larger models f
 
 Small-scale simulations verify causal mechanisms, not full data-center speed benchmarks, so marking boundaries and draft status prevents teams from over-extrapolating early findings.
 
-- Laptop simulations test cause-and-effect mechanisms, not production cluster throughput.
-- All findings keep `review_status: draft_awaiting_meaning_review` and `claims_allowed: false` until human review.
+- Laptop simulations test cause-and-effect mechanisms, not production cluster work done per second.
+- All findings keep draft awaiting human review and `claims_allowed: false` until human review.
 - No private model weights, customer logs, or unverified future dates are claimed.
 - Every explanation includes a concrete disproof test that can overturn it on new evidence.
 
@@ -248,4 +248,4 @@ Picking the wrong fix wastes budget and time; asking which of the six limits act
 
 ---
 
-*Draft under human review (`review_status: draft_awaiting_meaning_review`, `claims_allowed: false`).*
+*Draft under human review (draft awaiting human review, `claims_allowed: false`).*

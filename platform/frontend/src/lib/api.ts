@@ -45,7 +45,7 @@ function explainApiFailure(status: number, responseBody: string) {
     // Keep plain-text gateway and proxy errors readable.
   }
   detail = detail.slice(0, 350);
-  if (status === 401) return "Reviewer session required. Connect a valid reviewer token in the workspace header, then retry.";
+  if (status === 401) return "Reviewer session required. Connect a valid reviewer sign-in key in the workspace header, then retry.";
   if (status === 403) {
     return `This action is not allowed for the connected reviewer.${detail ? ` ${detail}` : ""} Check the required permission and reviewer-independence rules.`;
   }

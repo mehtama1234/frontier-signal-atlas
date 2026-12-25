@@ -12,14 +12,7 @@
 
 **Why does generating code ten times faster still fail to speed up safe software releases?**
 
-Because generating code is only half the job; without automatic rule checks and strict permission limits, human reviewers get buried in huge changes while subtle bugs and unsafe tool commands slip into live systems.
-
-- Binding limit: hard boundaries in software rules and tool permissions that machines must enforce automatically.
-- This synthesis covers 2 core topics, 10 evidence-pinned trends, and 8 pinned research papers.
-- A exact, repeatable laptop simulation tests human review alone against automatic rule checks and authority maps on 25 planted bugs.
-- Every claim stays at `review_status: draft_awaiting_meaning_review` and `claims_allowed: false` until a human completes Meaning Review.
-
-> **Speaker Notes:** Introduce AgentOS to software engineering, agent platform, and security teams. AgentOS is this project's platform plan for AI coding agents—programs that write code and run tools on their own. Pinned evidence means each claim names its source file and a SHA-256 fingerprint that changes if the file changes.
+> **Speaker Notes:** Introduce Checked Code & Safe Tools to software engineering, agent platform, and security teams. Checked Code & Safe Tools is this project's platform plan for AI coding agents—programs that write code and run tools on their own. Pinned evidence means each claim names its source file and a verified source fingerprint that changes if the file changes.
 
 ---
 ## 2. Why Faster Code Writing Moves the Slowest step to Review and Outages
@@ -42,27 +35,27 @@ When an AI program produces thousands of lines of clean-looking code in minutes,
 **Why do neat-looking AI code changes still cause silent outages after passing basic tests?**
 
 1. **Why does unchecked speed create more rework later?**
-   Unverified edits shift time cost from initial writing to debugging broken releases.
+ Unverified edits shift time cost from initial writing to debugging broken releases.
 2. **Why do human reviewers miss bugs in AI-written code?**
-   Clean formatting hides broken cross-file rules, and human attention drops across huge changes.
+ Clean formatting hides broken cross-file rules, and human attention drops across huge changes.
 3. **Why do basic unit tests fail to catch those bugs?**
-   A program can pass three narrow examples while breaking unlisted edge cases or security boundaries.
+ A program can pass three narrow examples while breaking unlisted edge cases or security boundaries.
 4. **Why can one mistake cause irreversible harm?**
-   An agent with broad tool permissions can run a stray delete or database edit that cannot be undone.
+ An agent with broad tool permissions can run a stray delete or database edit that cannot be undone.
 5. **Why does this hit a hard boundary limit?**
-   Software rules, type checks, and permission limits must be enforced mechanically by machines, not hoped for from polite instructions.
+ Software rules, type checks, and permission limits must be enforced mechanically by machines, not hoped for from polite instructions.
 
 > **Speaker Notes:** Highlight the fifth step: hard boundaries in logic and permissions. A type check is an automatic test confirming each value has the expected kind, such as a number or text. Machines must enforce these boundaries at every step.
 
 ---
 ## 4. Authority Maps and Sealed Replay Spaces Filter Bad Edits Before Review
-*How Checked Code Pipelines Work*
+*How Checked Code Workflows Work*
 
 **Why do strict permission limits and pre-review checks shrink the burden on human reviewers?**
 
 Running compilers, type checks, authority maps, and sealed tests on every edit rejects broken changes in seconds, so humans only read edits that already satisfy the system's core rules.
 
-- Modern coding-agent pipelines check every draft using authority maps (rules stating which files each change may touch), sealed replay spaces, and formal rule checks.
+- Modern coding-agent workflows check every draft using authority maps (rules stating which files each change may touch), sealed replay spaces, and formal rule checks.
 - Automatic boundary checks reject forbidden changes before a human ever opens the review screen.
 - Running rule checks and isolated tests on every draft removes broken edits early, cutting the surface a human must inspect.
 
@@ -84,13 +77,13 @@ Handing an agent hundreds of always-on tool instructions floods its context wind
 
 **Why do automatic boundary checks cut escaped bugs by 50% compared with human review alone?**
 
-Because exact, repeatable rule checks catch structural and permission violations consistently across every line, leaving human reviewers to focus on unstated product logic.
+Because repeatable rule checks catch structural and permission violations consistently across every line, leaving human reviewers to focus on unstated product logic.
 
 - Known test bugs planted in the code: 25.
 - Bugs missed by human review alone: 10.
 - Bugs missed when combining automatic checks with human review: 5—a 50.0% drop in escaped bugs.
 
-> **Speaker Notes:** State clearly that every number here comes from a small exact, repeatable laptop simulation, not a measurement of a live engineering team. Anyone can rerun `python3 labs/run_all_labs.py` to reproduce these exact counts.
+> **Speaker Notes:** State clearly that every number here comes from a small repeatable laptop simulation, not a measurement of a live engineering team. Anyone can rerun `python3 labs/run_all_labs.py` to reproduce these exact counts.
 
 ---
 ## 7. AgentOS Runs Agents Inside Least-Privilege Tool Boundaries
@@ -132,7 +125,7 @@ If authority maps and rule checks cut escaped bugs by less than 20%, or if keepi
 
 - Disproof test: measure bugs escaping past review and total upkeep time; the design fails if escaped bugs drop by less than 20% or upkeep exceeds time saved.
 - Operational stop rule: stop writing formal rule checks if upkeep takes more than 3 engineer-days per module, or if fewer than 60% of rules can be proved automatically.
-- All findings remain `review_status: draft_awaiting_meaning_review` with `claims_allowed: false` until human sign-off.
+- All findings remain draft awaiting human review with `claims_allowed: false` until human sign-off.
 
 > **Speaker Notes:** Walk through the disproof test: count slipped bugs with and without the gates alongside the hours spent maintaining the rules. If upkeep costs more than it saves, stop using heavy formal gates on that module.
 
@@ -149,7 +142,7 @@ As raw code generation becomes cheap and built-in, the scarce engineering work m
 - **Likely buyers:** Mid-size and large software teams, company modernization groups, and security-sensitive finance, health, and infrastructure companies.
 - **Market structure:** Raw code autocomplete becomes a built-in commodity, while authority-mapping tools, rule-test generators, and sealed replay spaces hold lasting value.
 
-> **Speaker Notes:** State plainly that this slide is a forecast and market view, not a measured result. Highlight that routine fixes, code migrations, and test updates will flow through checked pipelines while engineers focus on system design and boundaries.
+> **Speaker Notes:** State plainly that this slide is a forecast and market view, not a measured result. Highlight that routine fixes, code migrations, and test updates will flow through checked workflows while engineers focus on architecture and boundaries.
 
 ---
 ## 11. Reproducing the Checked-Code Simulation and Reviewing One Packet
@@ -162,10 +155,10 @@ Inspecting how automatic gates cut escaped bugs and reviewing one pinned trend p
 - Read the companion whitepaper on AI-native software factories and checked code.
 - Inspect the tracked failure modes packets and primary papers findings.
 - Run the checked-code laptop simulation on your own machine with no graphics card needed.
-- Complete Meaning Review in the checklist before publishing or citing any claim.
+- Complete human review in the checklist before publishing or citing any claim.
 
-> **Speaker Notes:** Close with one concrete action: run `python3 labs/run_all_labs.py` to reproduce the exact simulation numbers, then complete Meaning Review on one trend packet in the Workbench.
+> **Speaker Notes:** Close with one concrete action: run `python3 labs/run_all_labs.py` to reproduce the exact simulation numbers, then complete human review on one trend packet in the Workbench.
 
 ---
 
-*Draft under human review (`review_status: draft_awaiting_meaning_review` · `claims_allowed: false`).*
+*Draft under human review (draft awaiting human review (`claims_allowed: false`)).*

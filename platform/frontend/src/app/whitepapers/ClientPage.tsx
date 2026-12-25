@@ -93,7 +93,7 @@ export default function WhitepapersClientPage({
   limitCounts: Record<string, number>;
 }) {
   const [selectedSlug, setSelectedSlug] = useState<string>(whitepapers[0]?.slug ?? "");
-  const [exportAlt, setExportAlt] = useState("First-principles SOTA whitepaper with 2.5D plates and SHA-256 ledger");
+  const [exportAlt, setExportAlt] = useState("First-principles whitepaper with 2.5D plates and verified source fingerprint ledger");
   const [exportHand, setExportHand] = useState<[boolean, boolean, boolean]>([true, true, false]);
   const active = useMemo(
     () => whitepapers.find((w) => w.slug === selectedSlug) ?? whitepapers[0],
@@ -113,8 +113,8 @@ export default function WhitepapersClientPage({
       <BoundaryNote>
         <strong>New Here? Zero Background Needed:</strong> Every whitepaper starts with an everyday puzzle, a 2.5D
         visual diagram, and five plain <em>Why?</em> steps before any technical table. All whitepapers stay at{" "}
-        <code>review_status: draft_awaiting_meaning_review</code> (<code>claims_allowed: false</code>) until Human
-        Meaning Review in <Link href="/blind">/blind</Link>. Use <strong>Print / PDF</strong> for handouts.
+        <strong>Draft — awaiting human review</strong> (Draft only, awaiting human sign-off) until Human Review in{" "}
+        <Link href="/blind">/blind</Link>. Use <strong>Print / PDF</strong> for handouts.
       </BoundaryNote>
 
       <section className="panel" style={{ padding: "14px 16px" }}>
@@ -287,7 +287,7 @@ export default function WhitepapersClientPage({
 
         {active.lab_verification ? (
           <section className="panel" style={{ padding: "14px 16px" }}>
-            <div className="eyebrow">Deterministic Zero-GPU Verification Lab · {active.lab_verification.lab_id}</div>
+            <div className="eyebrow">Repeatable Interactive Verification Lab · {active.lab_verification.lab_id}</div>
             <p style={{ margin: "6px 0 10px" }}>{active.lab_verification.takeaway}</p>
             <div style={{ display: "flex", flexWrap: "wrap", gap: "8px" }}>
               {Object.entries(active.lab_verification.metrics).map(([k, v]) => (
@@ -371,7 +371,7 @@ export default function WhitepapersClientPage({
                 <p className="muted" style={{ margin: "4px 0 0", fontSize: "13.5px" }}>{active.commercial_opportunities.winning_products}</p>
               </div>
               <div>
-                <strong>Durable Moat vs. Commodity</strong>
+                <strong>Lasting Edge vs. Commodity</strong>
                 <p className="muted" style={{ margin: "4px 0 0", fontSize: "13.5px" }}>{active.commercial_opportunities.moat_vs_commodity}</p>
               </div>
               <div>
@@ -425,7 +425,7 @@ function CommunityReviewPanel({ wpCode, wpSlug }: { wpCode: string; wpSlug: stri
         }),
       });
       if (res.ok) {
-        setStatus("Submitted to the live FastAPI Meaning-Review queue.");
+        setStatus("Submitted to the live Human Review queue.");
         setNote("");
       } else {
         setStatus("Saved locally for this session (start FastAPI backend to persist to the shared queue).");
@@ -439,9 +439,9 @@ function CommunityReviewPanel({ wpCode, wpSlug }: { wpCode: string; wpSlug: stri
 
   return (
     <section id="community-review" className="panel" style={{ padding: "16px 18px" }}>
-      <div className="eyebrow">Community Meaning Review &amp; Disproof Challenge (Live Backend)</div>
+      <div className="eyebrow">Community Human Review &amp; Disproof Challenge (Live Backend)</div>
       <p className="muted" style={{ margin: "6px 0 12px", fontSize: "13.5px" }}>
-        Every whitepaper stays at <code>claims_allowed: false</code> until human Meaning Review. Log an approval, plain-language edit, or disproof challenge below.
+        Every whitepaper stays Draft only (awaiting human sign-off) until Human Review. Log an approval, plain-language edit, or disproof challenge below.
       </p>
       <form onSubmit={onSubmit} style={{ display: "flex", flexDirection: "column", gap: "10px" }}>
         <div style={{ display: "flex", flexWrap: "wrap", gap: "8px" }}>

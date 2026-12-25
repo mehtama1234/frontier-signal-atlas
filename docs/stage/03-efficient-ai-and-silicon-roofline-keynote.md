@@ -112,7 +112,7 @@ review_status: draft_awaiting_meaning_review
 
 - **Stop-on-error Pre-launch:** Checks 7 safety oversight gates before authorizing production execution; any missing gate returns `BLOCKED_FOR_PRODUCTION_ACCEPTANCE`.
 - **Governed Small live tests:** Snapshots live serving state, applies candidate thresholds, and probes real wait time.
-- **Automatic Rollback:** If wait time breaches the cap, RooflineOS immediately restores the prior policy and logs a SHA-256 receipt.
+- **Automatic Rollback:** If wait time breaches the cap, RooflineOS immediately restores the prior policy and logs a verified source fingerprint receipt.
 - **Cross-Plane Loop:** Atlas sends `?handoff_b64=` plans to RooflineOS; RooflineOS sends `?drift_b64=` breach proposals back to Atlas `/blind`.
 
 <!-- Speaker Notes: Planning math is never allowed to silently modify production traffic. Every policy change snapshots first, probes wait time, rolls back automatically on breach, and routes drift to a human reviewer. -->
@@ -135,8 +135,8 @@ review_status: draft_awaiting_meaning_review
 
 - **Who Pays:** Cloud serving fleets, private company clusters, consumer GPU developers, and battery-powered industrial sensor makers.
 - **Plain Unit Economics:** Suppose a `100`-chip cluster rents at `$3` per chip-hour (`$300` per hour, or `$216,000` per month). Cutting wire data `4x` and separating prompt pools can serve `3x` more users per chip, saving `$144,000` monthly.
-- **Build vs. Buy:** Buying raw chips is table stakes; durable value sits in placement compilers, safe small live test rollbacks, and outlier-protected 4-bit pipelines.
-- **Open vs. Proprietary Moats:** Open chip specs are public; proprietary moats hold in cross-chip live readings, verified pre-launch gates, and automated rollback logs.
+- **Build vs. Buy:** Buying raw chips is table stakes; durable value sits in placement compilers, safe small live test rollbacks, and outlier-protected 4-bit workflows.
+- **Open vs. Proprietary Lasting Advantages:** Open chip specs are public; proprietary lasting advantages hold in cross-chip live readings, verified pre-launch gates, and automated rollback logs.
 - **Concrete Product Wedges:** Hardware-aware serving routers (`ElasticServe`), 4-bit conversion kits (`BitSmith`), `256 KB` edge compilers (`TinyForge`), and multi-server cluster planners (`ClusterCoPilot`).
 
 <!-- Speaker Notes: Hardware teams pay directly for measurable chip savings. Any tool that turns a 100-chip serving bill into a 35-chip serving bill with automated wait-time rollback pays for itself in weeks. -->

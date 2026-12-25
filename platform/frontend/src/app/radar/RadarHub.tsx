@@ -615,7 +615,7 @@ export default function RadarHub({
                       color: "#2a1f19",
                     }}
                   >
-                    Zero-GPU Labs
+                    Interactive Labs (Runs on Any Laptop)
                   </span>
                   <span
                     className="pill"
@@ -680,7 +680,7 @@ export default function RadarHub({
           color: "#6b5f54",
         }}
       >
-        Draft awaiting human review · claims_allowed: false
+        Draft — awaiting human review · Draft only (awaiting human sign-off)
       </footer>
     </div>
   );

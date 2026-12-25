@@ -12,7 +12,7 @@ review_status: draft_awaiting_meaning_review
 - Why sharp-looking video clips still hide broken gravity, mass, and contact rules.
 - How reversible two-way models score rare physical failures honestly.
 - Why raw video curation and compute bills decide which world models can scale.
-- Commercial tools for physics probing, uncertainty audits, and curated training pipelines.
+- Commercial tools for physics probing, uncertainty audits, and curated training workflows.
 
 <!-- Speaker Notes: Welcome to this session on evaluating, verifying, and funding world models. Pretty video clips do not prove physical accuracy, sharp samples do not tell a planner when a future is impossible, and most robotics teams cannot afford to train a giant video model from scratch. All slides remain at claims_allowed: false until human review. -->
 
@@ -23,9 +23,9 @@ review_status: draft_awaiting_meaning_review
 - Suppose a video predictor draws a 10 cm steel block sliding across a table.
 - The picture can look sharp while the block shrinks to 7 cm or passes through a wall.
 - Safe planning needs three things beyond clean pictures:
-  1. Direct tests of object size, command response, and off-camera room memory.
-  2. Exact plausibility scores that flag impossible 0.01% futures before a planner acts.
-  3. Shared pretrained bases and 3.5x smaller transfer models to split 200-million-clip bills.
+ 1. Direct tests of object size, command response, and off-camera room memory.
+ 2. Exact plausibility scores that flag impossible 0.01% futures before a planner acts.
+ 3. Shared pretrained bases and 3.5x smaller transfer models to split 200-million-clip bills.
 
 <!-- Speaker Notes: Start from zero. Building a useful world model is not just a graphics problem. You need honest physical tests, exact plausibility scores, and a running cost that fits real hardware budgets. -->
 
@@ -38,7 +38,7 @@ review_status: draft_awaiting_meaning_review
 - **Why It Works:** Testing motion and memory apart from picture polish catches exact control bugs that visual charts hide.
 - **Hard Limit (`incentive_or_proxy_gap`):** Chasing visual polish rewards crisp pixels even when basic motion laws break.
 - **Disproof Test:** If top visual-polish models also rank first on real physics probes and robot control tasks, separate physics tests are unnecessary.
-- **Source Pin:** `frontier-signal-atlas` · `data/sources/world-models/worldmark-2604.21686.txt` · SHA-256 `7e12f9cb3e2ff54c89c610a42d4875c00246b7727d904579c9baac324bca8803`
+- **Source Pin:** `frontier-signal-atlas` · `data/sources/world-models/worldmark-2604.21686.txt` · verified source fingerprint `7e12f9cb3e2ff54c89c610a42d4875c00246b7727d904579c9baac324bca8803`
 
 *Visual Cue: 2.5D Isometric Cutaway — High Visual Score vs. Failing Conservation, Command Lag, and Room Memory Probes.*
 
@@ -53,7 +53,7 @@ review_status: draft_awaiting_meaning_review
 - **Why It Works:** One forward pass draws separate left or right branches and scores exact state plausibility, flagging 0.01% wall-passes without blurring outcomes.
 - **Hard Limit (`information`):** Safe planning requires knowing how much past data supports a predicted branch versus an invented event.
 - **Disproof Test:** Compare equal-size reversible-layer and noise-cleaning world models on crash detection; if reversible layers do not win, exact scoring adds no gain.
-- **Source Pin:** `upenn-cis6280-world-models-concepts-research` · `analysis/why-ladder/st-normalizing-flows-world-models.json` · SHA-256 `717427433a29a52c9f9d3fee139045672a1dcf1dc00bbe980cf4ffd3d196f145`
+- **Source Pin:** `upenn-cis6280-world-models-concepts-research` · `analysis/why-ladder/st-normalizing-flows-world-models.json` · verified source fingerprint `717427433a29a52c9f9d3fee139045672a1dcf1dc00bbe980cf4ffd3d196f145`
 
 *Visual Cue: 2.5D Isometric Cutaway — Reversible Two-Way Map Scoring Branch Probability and Flagging Impossible States.*
 
@@ -68,9 +68,9 @@ review_status: draft_awaiting_meaning_review
 - **Why It Works:** One shared filtering run splits the 200M-clip bill across teams, while a 3.5x smaller model moves 3.5x fewer weights per frame during live tests.
 - **Hard Limit (`waiting_or_movement`):** Raw video wastes training chips on scene cuts, while unpruned models clog memory pipes inside live robot loops.
 - **Disproof Test:** If tiny predictors trained only on local robot logs match 200M-clip base models at lower total compute, broad pretraining fails.
-- **Source Pin:** `frontier-signal-atlas` · `data/sources/world-models/nvidia-cosmos-predict25-2511.00062.txt` · SHA-256 `a4be98c9b07a80f09ae2ff11d9677755d6321a4613292b9b798ab96609eeabfe`
+- **Source Pin:** `frontier-signal-atlas` · `data/sources/world-models/nvidia-cosmos-predict25-2511.00062.txt` · verified source fingerprint `a4be98c9b07a80f09ae2ff11d9677755d6321a4613292b9b798ab96609eeabfe`
 
-*Visual Cue: 2.5D Isometric Cutaway — 200M Filtered Clip Pipeline → Shared Base Model → 3.5x Smaller Transfer Engine.*
+*Visual Cue: 2.5D Isometric Cutaway — 200M Filtered Clip Workflow → Shared Base Model → 3.5x Smaller Transfer Engine.*
 
 <!-- Speaker Notes: Most startups cannot afford to clean 200 million video clips and train a 14B world model alone. The stack is splitting into shared open-weight bases plus 3.5x smaller transfer models, though passive video still lacks exact touch forces and action logs. -->
 
@@ -104,11 +104,11 @@ review_status: draft_awaiting_meaning_review
 
 # Scope Boundary: Draft Physics Probes Remain Early and Passive Video Cannot Replace Touch-Force Logs
 
-- **No Human-Approved Production Claims (`claims_allowed: false`):** All three subtopics remain in `draft_awaiting_meaning_review` pending independent human verification.
+- **No Human-Approved Production Claims (`claims_allowed: false`):** All three subtopics remain in draft awaiting human review pending independent human verification.
 - **No Universal Physics Benchmark Coverage:** Standardized command-matched physical probes remain costly and still trail fast-changing simulator interfaces.
 - **No Passive-Video Contact Force Substitute:** Even 200M filtered clips cannot supply exact touch forces or rare machine quirks absent from camera logs.
 - **Pinned Anchor Repositories:**
-  - `frontier-signal-atlas` (`data/sources/world-models/worldmark-2604.21686.txt`, `nvidia-cosmos-predict25-2511.00062.txt`)
-  - `upenn-cis6280-world-models-concepts-research` (`analysis/why-ladder/st-normalizing-flows-world-models.json`)
+ - `frontier-signal-atlas` (`data/sources/world-models/worldmark-2604.21686.txt`, `nvidia-cosmos-predict25-2511.00062.txt`)
+ - `upenn-cis6280-world-models-concepts-research` (`analysis/why-ladder/st-normalizing-flows-world-models.json`)
 
 <!-- Speaker Notes: Honesty first: visual polish is not physics, reversible-layer models are still maturing for large 3D robots, and raw video volume cannot replace exact force logs. All drafts remain at claims_allowed: false until human sign-off. Thank you. -->

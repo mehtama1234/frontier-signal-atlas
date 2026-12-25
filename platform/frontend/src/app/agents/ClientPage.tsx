@@ -375,7 +375,7 @@ export default function Agents() {
             <p>Run created by · {run.created_by || "unknown legacy actor"}</p>
             <p>Job status · {words(run.agent_job.status)}</p>
             <p>Attempts · {run.agent_job.attempts}</p>
-            <p className="muted">Execution context SHA-256 · {run.agent_job.context_sha256}</p>
+            <p className="muted">Execution context verified source fingerprint · {run.agent_job.context_sha256}</p>
             <p className="muted">Event history integrity · verified</p>
             <p>
               {run.event_ledger?.length || 0} verified events · ordered from run start through current state

@@ -87,7 +87,7 @@ export default function CurriculumClientPage({ data }: { data: CurriculumPageDat
 
       <div style={{ margin: "14px 0" }}>
         <BoundaryNote>
-          Every brief, lab, and topic stays a draft waiting for human approval (<code>claims_allowed: false</code>). Each item is locked to a source file fingerprint until independent human review is recorded in{" "}
+          Every brief, lab, and topic stays a Draft — awaiting human review (Draft only, awaiting human sign-off). Each item is locked to a source file fingerprint until independent human review is recorded in{" "}
           <Link href="/blind">/blind</Link>.
         </BoundaryNote>
       </div>
@@ -122,7 +122,7 @@ export default function CurriculumClientPage({ data }: { data: CurriculumPageDat
           </div>
 
           <div style={{ display: "flex", flexWrap: "wrap", gap: "8px", alignItems: "center" }}>
-            <StatusTag kind="reading">Draft waiting for human approval (claims_allowed: false)</StatusTag>
+            <StatusTag kind="reading">Draft — awaiting human review</StatusTag>
             <button
               type="button"
               className="btn primary"
@@ -349,8 +349,8 @@ export default function CurriculumClientPage({ data }: { data: CurriculumPageDat
       {/* Honesty & Governance Footer */}
       <StateBanner
         tone="hold"
-        label={data.reviewStatus}
-        meaning="Draft waiting for human approval (claims_allowed: false)"
+        label={data.reviewStatus === "draft_awaiting_meaning_review" ? "Draft — awaiting human review" : data.reviewStatus}
+        meaning="Draft only (awaiting human sign-off)"
         head="Human Review Required Before Making Claims"
         line="All 6 study units stay source-locked drafts waiting for human approval until independent review is recorded in /blind."
       />

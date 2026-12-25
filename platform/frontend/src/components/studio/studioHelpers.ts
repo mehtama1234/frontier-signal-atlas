@@ -129,7 +129,7 @@ export const LIMIT_LABELS: Record<string, string> = {
 export const READER_TABS: readonly [ReaderTab, string][] = [
   ["layer1", "Layer 1 · Everyday Words"],
   ["layer2", "Layer 2 · Analogy & Transfer Puzzle"],
-  ["layer3", "Layer 3 · Precise Terms & Provenance"],
+  ["layer3", "Layer 3 · Precise Terms & Source Record"],
   ["ladder", "5-Rung Why-Ladder"],
   ["deep", "Deep Writeup & Labs"],
   ["story", "Guided Storyboard"],
@@ -140,26 +140,26 @@ export const VALID_READER_TABS: ReadonlySet<string> = new Set(READER_TABS.map(([
 
 export const PLATFORM_ARCH_BLOCKS: ArchBlock[] = [
   { id: "courses", name: "Foundational Courses", kind: "outside", does: "Primary lecture notes, papers, and source-pinned first-principles briefs.", x: 40, y: 60 },
-  { id: "atlas", name: "Frontier Signal Atlas", kind: "service", does: "3-Lens triangulation, Decision Desk, and AgentOS planning.", x: 300, y: 60 },
+  { id: "atlas", name: "Frontier Signal Atlas", kind: "service", does: "Three-View triangulation, Decision Desk, and AgentOS planning.", x: 300, y: 60 },
   { id: "roofline", name: "RooflineOS Compiler", kind: "service", does: "Compiles MissionSpec into hardware-bounded serving, quant, and edge plans.", x: 580, y: 60 },
-  { id: "router", name: "ElasticServe Fleet", kind: "service", does: "Executes governed canary rollouts with automatic latency rollback.", x: 580, y: 240 },
-  { id: "ledger", name: "SQLite Audit Ledger", kind: "store", does: "Append-only run history, metric diffs, and SHA-256 drift proposals.", x: 300, y: 240 },
-  { id: "reviewer", name: "Independent Reviewer", kind: "role", does: "Completes Blinded Meaning Review before any claim is promoted.", x: 40, y: 240 },
+  { id: "router", name: "ElasticServe Fleet", kind: "service", does: "Executes governed canary rollouts with automatic wait time rollback.", x: 580, y: 240 },
+  { id: "ledger", name: "SQLite Audit Ledger", kind: "store", does: "Append-only run history, metric diffs, and verified source fingerprint drift proposals.", x: 300, y: 240 },
+  { id: "reviewer", name: "Independent Reviewer", kind: "role", does: "Completes Blinded Human Review before any claim is promoted.", x: 40, y: 240 },
 ];
 
 export const PLATFORM_ARCH_FLOWS: ArchFlow[] = [
-  { from: "courses", to: "atlas", what: "SHA-256 pinned MML briefs" },
+  { from: "courses", to: "atlas", what: "Verified source fingerprint MML briefs" },
   { from: "atlas", to: "roofline", what: "?handoff_b64= MissionSpec" },
   { from: "roofline", to: "router", what: "Governed canary policy" },
   { from: "router", to: "ledger", what: "Kill-gate & rollback receipts" },
   { from: "ledger", to: "reviewer", what: "?drift_b64= draft proposal" },
-  { from: "reviewer", to: "atlas", what: "Signed Meaning Review verdict" },
+  { from: "reviewer", to: "atlas", what: "Signed Human Review verdict" },
 ];
 
 export const PLATFORM_ARCH_ZONES: TrustZone[] = [
   { id: "z-ext", name: "External Sources", trust: "untrusted", blocks: ["courses"] },
   { id: "z-staff", name: "Draft & Rehearsal Control Plane", trust: "staff", blocks: ["atlas", "roofline", "router", "ledger"] },
-  { id: "z-pub", name: "Human Meaning Review Gate", trust: "published", blocks: ["reviewer"] },
+  { id: "z-pub", name: "Human Review Gate", trust: "published", blocks: ["reviewer"] },
 ];
 
 export function getLimitLabel(limit: string): string {

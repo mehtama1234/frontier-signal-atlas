@@ -84,7 +84,7 @@ review_status: draft_awaiting_meaning_review
 - **What Stalls:** Exact jump dates in open markets remain hard to predict when links shift daily. Fast fixed-point search also stalls in high-dimension games.
 - **Settling Test:** Add random timing jitter or widen speed spread in a `100`-server fleet. If alignment score `r` drops back near `0.10`, mutual coupling caused the storm.
 
-<!-- Speaker Notes: Over the next three to five years, collective physics moves from academic chalkboards into live fleet telemetry. Measuring group alignment scores and testing multi-size thresholds prevents sudden lockstep outages. -->
+<!-- Speaker Notes: Over the next three to five years, collective physics moves from academic chalkboards into live live fleet measurements. Measuring group alignment scores and testing multi-size thresholds prevents sudden lockstep outages. -->
 
 ---
 
@@ -93,7 +93,7 @@ review_status: draft_awaiting_meaning_review
 - **Who Pays:** Large cloud infrastructure teams, power-grid operators, automated trading risk desks, and multi-agent platform operators.
 - **Plain Unit Economics:** Suppose `1` synchronized retry storm knocks a payment cluster offline for `30` minutes at `$10,000` per minute (`$300,000` per incident). Automated jitter and alignment alarms costing `$50,000` per year prevent a single outage and pay back `6x`.
 - **Build vs. Buy:** Basic random-delay timers are simple to build; durable value sits in real-time coupling detectors, multi-fleet cascade simulators, and boundary-checked controllers.
-- **Open vs. Proprietary Moats:** Open physics equations are public; durable edge sits in cross-service incident logs, live network-link records, and verified kill-switches.
+- **Open vs. Proprietary Lasting Advantages:** Open physics equations are public; durable edge sits in cross-service incident logs, live network-link records, and verified kill-switches.
 - **Concrete Product Wedges:** Real-time fleet synchronization alarms, automated retry-storm circuit breakers, and pre-launch multi-agent stability stress testers.
 
 <!-- Speaker Notes: Operators do not buy phase-transition theory for its own sake. They buy protection against sudden six-figure outages caused by hundred-server lockstep cascades and unstable automated feedback loops. -->
@@ -102,7 +102,7 @@ review_status: draft_awaiting_meaning_review
 
 # Scope Boundary: Draft Math Proves Thresholds Exist Without Predicting Crash Dates or Fast Searches
 
-- **No Human-Approved Production Claims (`claims_allowed: false`):** All sections stay in `draft_awaiting_meaning_review` until human sign-off.
+- **No Human-Approved Production Claims (`claims_allowed: false`):** All sections stay in draft awaiting human review until human sign-off.
 - **No Proof That Every AI Jump Is a Phase Transition:** Sharp jumps on test scores can also come from pass-fail grading cutoffs.
 - **No Fast Search Rule for Fixed Points:** Shape theorems prove a fixed point exists without giving a fast way to compute it.
 - **Pinned Anchor Repositories:** `lmu-physics-course-concepts-research` and `topology-geometry-course-concepts-research`.

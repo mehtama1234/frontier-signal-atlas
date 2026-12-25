@@ -109,17 +109,17 @@ Buying decisions in AI follow plain arithmetic rather than hype. Durable busines
 
 - **Who Pays:** Cloud serving operators paying for idle chips, software teams paying for bug fixes, factory operators running robot cells, and regulated enterprises needing signed audit trails.
 - **Unit Economics in Plain Numbers:** Suppose an enterprise serves `10,000,000` live requests per month at `$0.02` each (`$200,000` per month). Shrinking stored numbers `4x` and batching `64` users on shared memory trips can cut hardware bills by `50%` to `75%` (`$100,000` to `$150,000` saved monthly). Suppose a team spends `20` engineer-hours per week fixing agent errors at `$100` per hour (`$104,000` per year). strict permission locks and pass-fail checks pay for themselves immediately.
-- **Where Durable Value Sits (Build vs. Buy, Open vs. Proprietary):** Raw base models are rapidly commoditizing across open releases. Durable moats sit in four places: private pass-fail verification suites, logged rare failure and recovery datasets, hardware-aware serving compilers. Also, tamper-evident audit ledgers.
+- **Where Durable Value Sits (Build vs. Buy, Open vs. Proprietary):** Raw base models are rapidly commoditizing across open releases. Durable edges sit in four places: private pass-fail verification suites, logged rare failure and recovery datasets, hardware-aware serving compilers. Also, tamper-evident audit ledgers.
 - **Concrete Product Wedges:**
-  1. **Serving Cost Compilers:** Software that pairs 4-bit rounding, prompt-memory splitting, and safe traffic cutoffs to cut chip bills.
-  2. **Domain Checker Suites:** Automated pass-fail test harnesses for finance rules, legal clauses, chip verification, and code merges.
-  3. **Recovery Data Systems:** Tools that capture off-track robot errors and failed lab runs instead of discarding negative results.
-  4. **Governed Audit Planes:** Systems that pin every claim and serving change to SHA-256 hashes with human sign-off before release.
+ 1. **Serving Cost Compilers:** Software that pairs 4-bit rounding, prompt-memory splitting, and safe traffic cutoffs to cut chip bills.
+ 2. **Domain Checker Suites:** Automated pass-fail test harnesses for finance rules, legal clauses, chip verification, and code merges.
+ 3. **Recovery Data Systems:** Tools that capture off-track robot errors and failed lab runs instead of discarding negative results.
+ 4. **Governed Audit Planes:** Systems that pin every claim and serving change to verified source fingerprints with human sign-off before release.
 
 ---
 
 ## What This Whitepaper Does Not Prove Yet — And Why Human Review Remains Required
 
-1. **No Human-Approved Claims Yet (`claims_allowed: false`):** All frontier analyses and course briefs remain in `review_status: draft_awaiting_meaning_review` until an independent human reviewer completes review in `/blind`.
-2. **No Measured Live GPU Benchmarks:** All chip figures come from pinned catalog specs and deterministic math, not an attached live GPU cluster.
+1. **No Human-Approved Claims Yet (`claims_allowed: false`):** All frontier analyses and course briefs remain in draft awaiting human review until an independent human reviewer completes review in `/blind`.
+2. **No Measured Live GPU Benchmarks:** All chip figures come from pinned catalog specs and repeatable math, not an attached live GPU cluster.
 3. **No Universal Fix:** Every engineering method carries an explicit condition where the answer flips and a concrete test that proves it wrong.

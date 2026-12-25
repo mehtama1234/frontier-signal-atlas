@@ -12,14 +12,7 @@
 
 **Why do AI reasoning systems need strict pass-or-fail checks instead of flexible approval scores?**
 
-When an AI program is graded by a flexible judge, tuning harder teaches the program how to please the judge's quirks instead of solving the actual problem.
-
-- Binding limit: the score drifts away from the real goal whenever a grader can be fooled by wording tricks.
-- This synthesis covers 2 core topics, 8 evidence-pinned trends, and 6 pinned research papers.
-- A exact, repeatable laptop simulation tests noisy grading against exact pass-or-fail filtering across 64 tries.
-- Every claim stays at `review_status: draft_awaiting_meaning_review` and `claims_allowed: false` until a human completes Meaning Review.
-
-> **Speaker Notes:** Introduce AtlasOS to research leads and evaluation teams. AtlasOS is this project's platform plan for keeping research claims tied to checked sources. Pinned evidence means each claim names its source file and a SHA-256 fingerprint that changes if a single character in the file changes.
+> **Speaker Notes:** Introduce Evidence & Verification to research leads and evaluation teams. Evidence & Verification is this project's platform plan for keeping research claims tied to checked sources. Pinned evidence means each claim names its source file and a verified source fingerprint that changes if a single character in the file changes.
 
 ---
 ## 2. Why Extra Guesses and Self-Training Degrade Under a Loose Judge
@@ -42,15 +35,15 @@ A loose judge gives high marks to answers that sound fluent even when they conta
 **Why does a small logic mistake early in a chain of thought end up corrupting future model versions?**
 
 1. **Why does one early error break a long answer?**
-   Every later reasoning step builds on top of the wrong intermediate result.
+ Every later reasoning step builds on top of the wrong intermediate result.
 2. **Why does a loose judge pick the wrong answer?**
-   Without an exact checker, the scoring rule rewards smooth wording and lucky surface patterns.
+ Without an exact checker, the scoring rule rewards smooth wording and lucky surface patterns.
 3. **Why do more tries make a noisy judge less reliable?**
-   Generating more guesses raises the odds that a wrong answer hits a blind spot where the judge's error is unusually high.
+ Generating more guesses raises the odds that a wrong answer hits a blind spot where the judge's error is unusually high.
 4. **Why does retraining on saved answers lock in those blind spots?**
-   Unchecked answers feed the judge's blind spots directly into the next round of training data.
+ Unchecked answers feed the judge's blind spots directly into the next round of training data.
 5. **Why does this hit a hard limit that wording tweaks cannot fix?**
-   A score is only an approximation of the real goal; whenever you push hard on a loose score, the score and the real goal split apart.
+ A score is only an approximation of the real goal; whenever you push hard on a loose score, the score and the real goal split apart.
 
 > **Speaker Notes:** Highlight the fifth step: the gap between a measurable score and the real goal. Only an exact pass-or-fail check closes that gap, because it passes exclusively correct answers.
 
@@ -95,7 +88,7 @@ Because the noisy judge picks whichever guess had the largest positive scoring e
 - True quality of the best of 64 guesses picked by a strict pass-or-fail check: 2.351.
 - The strict pass-or-fail check reaches 2.06x the true quality of the noisy judge under the exact same 64-guess budget.
 
-> **Speaker Notes:** Every number on this slide comes from a exact, repeatable laptop simulation, not a measurement of a live frontier model. Anyone can rerun `python3 labs/run_all_labs.py` and reproduce these exact numbers. The simulation knows each guess's true quality, while the noisy judge sees true quality plus random error.
+> **Speaker Notes:** Every number on this slide comes from a repeatable laptop simulation, not a measurement of a live frontier model. Anyone can rerun `python3 labs/run_all_labs.py` and reproduce these exact numbers. The simulation knows each guess's true quality, while the noisy judge sees true quality plus random error.
 
 ---
 ## 7. AtlasOS Pins Every Research Claim to a Verified Source File
@@ -109,7 +102,7 @@ Because AI-written summaries silently drift from original sources unless every c
 - This prevents teams from treating unverified AI summaries as settled facts when no source fingerprint backs them.
 - Near-term engineering plan: connect the paper-findings store with the drift watchlist and blind human review queue within two weeks.
 
-> **Speaker Notes:** Explain that AtlasOS pins each claim with a SHA-256 fingerprint of its source file—if one character changes, the fingerprint changes. Claims stay at `claims_allowed: false` until an independent human completes Meaning Review.
+> **Speaker Notes:** Explain that Evidence & Verification pins each claim with a verified source fingerprint of its source file—if one character changes, the fingerprint changes. Claims stay at `claims_allowed: false` until an independent human completes human review.
 
 ---
 ## 8. Where Strict Pass-or-Fail Filtering Stops Working
@@ -135,7 +128,7 @@ If scaling search from 4 to 64 tries against a learned preference judge kept rai
 
 - Planned disproof test: raise tries from 4 to 64 against a learned preference judge and measure real pass rates on held-back tests the model never saw.
 - Operational stop rule: pause expansion if human review slows weekly curation, or if pooled test gates fail to cut false rollbacks by at least 50%.
-- All findings remain `review_status: draft_awaiting_meaning_review` with `claims_allowed: false` until human sign-off.
+- All findings remain draft awaiting human review with `claims_allowed: false` until human sign-off.
 
 > **Speaker Notes:** Walk through the disproof test clearly. A learned judge is trained on human preferences. If raising tries from 4 to 64 never triggers score-gaming on unseen tests, the limit does not bind. Also explain that pooled test gates share evidence across small groups to prevent undoing good releases by mistake.
 
@@ -160,15 +153,15 @@ As general text generation becomes cheap and interchangeable, the scarce slowest
 
 **Why should teams verify the laptop simulation and complete one human review before adopting any claim?**
 
-Running the exact, repeatable check and inspecting one pinned packet firsthand shows exactly how source fingerprints, disproof tests, and human sign-off work together.
+Running the repeatable check and inspecting one pinned packet firsthand shows exactly how source fingerprints, disproof tests, and human sign-off work together.
 
 - Read the companion whitepaper on verifiable reasoning and data self-feeding loops.
 - Inspect the tracked failure modes packets and primary papers findings.
 - Run the verifiable-reasoning laptop simulation on your own machine with no graphics card needed.
-- Complete Meaning Review in the checklist before publishing or citing any claim.
+- Complete human review in the checklist before publishing or citing any claim.
 
-> **Speaker Notes:** Close with one concrete action: run `python3 labs/run_all_labs.py` to confirm the exact numbers from this talk, then complete Meaning Review on one trend packet in the Workbench.
+> **Speaker Notes:** Close with one concrete action: run `python3 labs/run_all_labs.py` to confirm the exact numbers from this talk, then complete human review on one trend packet in the Workbench.
 
 ---
 
-*Draft under human review (`review_status: draft_awaiting_meaning_review`, `claims_allowed: false`).*
+*Draft under human review (draft awaiting human review, `claims_allowed: false`).*

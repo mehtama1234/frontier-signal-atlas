@@ -49,7 +49,7 @@ function BetMiniBarChart({ bars }: { bars: BetBar[] }) {
       viewBox={`0 0 560 ${layout.height}`}
       className="sd-bench-svg"
       role="img"
-      aria-label="Zero-GPU prototype benchmark comparison"
+      aria-label="Interactive prototype benchmark comparison"
     >
       {layout.items.map((item) => (
         <g key={item.label}>
@@ -129,14 +129,14 @@ export default function VisionClientPage({ data }: { data: VisionPageData }) {
         <div className="sd-kpi-row">
           <div className="sd-kpi">
             <strong>Memory Wire</strong>
-            <span>Bandwidth sets decode speed</span>
+            <span>Memory wire speed sets word-by-word writing speed</span>
           </div>
           <div className="sd-kpi">
             <strong>Hard Limits</strong>
             <span>Every claim bottoms out in physics</span>
           </div>
           <div className="sd-kpi">
-            <strong>SHA-256 Pinned</strong>
+            <strong>Verified Source Fingerprint</strong>
             <span>Primary sources, never unverified quotes</span>
           </div>
           <div className="sd-kpi">
@@ -155,7 +155,7 @@ export default function VisionClientPage({ data }: { data: VisionPageData }) {
           onClick={() => setViewTab("platform")}
           data-testid="vision-tab-platform"
         >
-          <Compass size={14} /> Platform OS North Stars &amp; Benchmarks
+          <Compass size={14} /> Platform OS Core Product Goals &amp; Benchmarks
         </button>
         <button
           type="button"
@@ -175,7 +175,7 @@ export default function VisionClientPage({ data }: { data: VisionPageData }) {
           onClick={() => setViewTab("course-products")}
           data-testid="vision-tab-course-products"
         >
-          <Sparkles size={14} /> Domain Product North Stars
+          <Sparkles size={14} /> Domain Core Product Goals
         </button>
       </div>
 
@@ -186,7 +186,7 @@ export default function VisionClientPage({ data }: { data: VisionPageData }) {
           <div className="sd-card-head">
             <div>
               <div className="eyebrow">CROSS-COURSE PRODUCT CONSTELLATION</div>
-              <h2 className="sd-h2">First-Principles Product North Stars</h2>
+              <h2 className="sd-h2">First-Principles Core Product Goals</h2>
             </div>
             <input
               type="search"
@@ -242,13 +242,13 @@ export default function VisionClientPage({ data }: { data: VisionPageData }) {
       ) : (
         <>
           {/* Interactive 3-Tier Dependency Flow Canvas */}
-          <section className="sd-card" aria-label="Interactive North-Star dependency flow">
+          <section className="sd-card" aria-label="Interactive Core Product Goal dependency flow">
             <div className="sd-card-head">
               <div>
                 <div className="eyebrow">INTERACTIVE ARCHITECTURE LINEAGE</div>
                 <h2 className="sd-h2">Course Foundations → Hard Physical Limits → Platform Systems</h2>
               </div>
-              <div className="sd-pill-row" role="tablist" aria-label="Select Product North Star">
+              <div className="sd-pill-row" role="tablist" aria-label="Select Core Product Goal">
                 {northStars.map((ns) => {
                   const short = getNorthStarShortName(ns.name);
                   const isAct = ns.id === active?.id;
@@ -273,7 +273,7 @@ export default function VisionClientPage({ data }: { data: VisionPageData }) {
               viewBox="0 0 980 340"
               className="sd-flow-svg"
               role="img"
-              aria-label="Flow graph connecting fundamental limits to Product North Stars"
+              aria-label="Flow graph connecting fundamental limits to Core Product Goals"
             >
               <text
                 x={120}
@@ -306,7 +306,7 @@ export default function VisionClientPage({ data }: { data: VisionPageData }) {
                 fill="currentColor"
                 opacity={0.65}
               >
-                PLATFORM NORTH STARS (CLICK)
+                CORE PRODUCT GOALS (CLICK)
               </text>
 
               {/* Left Foundation Block */}
@@ -366,7 +366,7 @@ export default function VisionClientPage({ data }: { data: VisionPageData }) {
                 </g>
               ))}
 
-              {/* Right 5 Product North Stars */}
+              {/* Right 5 Core Product Goals */}
               {northStarNodes.map((node) => (
                 <g
                   key={node.id}
@@ -420,13 +420,13 @@ export default function VisionClientPage({ data }: { data: VisionPageData }) {
             </svg>
           </section>
 
-          {/* Active North-Star Executive Deck */}
+          {/* Active Product Goal Executive Deck */}
           {active && (
             <section className="sd-card" data-testid="vision-active-deck">
               <div className="sd-card-head">
                 <div>
                   <div className="eyebrow">
-                    {active.category.toUpperCase()} · PLATFORM NORTH STAR
+                    {active.category.toUpperCase()} · PLATFORM PRODUCT GOAL
                   </div>
                   <h2 className="sd-h2">{active.name}</h2>
                 </div>
@@ -477,7 +477,7 @@ export default function VisionClientPage({ data }: { data: VisionPageData }) {
                       <strong>Next (90 Days):</strong> {active.roadmap.next_90d}
                     </li>
                     <li>
-                      <strong>North Star (12 Months):</strong> {active.roadmap.north_star_12m}
+                      <strong>Product Goal (12 Months):</strong> {active.roadmap.north_star_12m}
                     </li>
                   </ul>
                   <div className="sd-kill-box">
@@ -504,9 +504,9 @@ export default function VisionClientPage({ data }: { data: VisionPageData }) {
                 </div>
               </div>
 
-              {/* Live Benchmarked Collision Bets */}
+              {/* Live Benchmarked Stress Tests */}
               <div style={{ marginTop: 22 }}>
-                <div className="eyebrow">EXECUTABLE ZERO-GPU COLLISION BET BENCHMARKS ({active.bets.length})</div>
+                <div className="eyebrow">EXECUTABLE INTERACTIVE STRESS TEST BENCHMARKS ({active.bets.length})</div>
                 <div className="sd-grid-2">
                   {active.bets.map((b) => {
                     const res = betBySlug[b.slug];

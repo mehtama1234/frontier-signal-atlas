@@ -13,7 +13,7 @@
 - Plain-English research plus working check software for teams that run AI in production. First principles means reasoning from basic causes up.
 - Working Python prototypes and first-principles university course proofs verify each diagnosis offline.
 - Every claim points to a local source file by its verified public source, a code that changes when the file changes. Every claim waits for human review.
-- A free community edition brings people in. Paid company workspaces and programming interfaces would earn revenue (Planning estimate).
+- A free community tier brings people in. Paid company workspaces and programming interfaces would earn revenue (Planning estimate).
 
 > **Speaker Notes:** Open with the product category in one sentence. Companies have AI demos. What they lack is an honest, checkable layer that stops silent errors, wasted memory time and unsafe tool actions.
 
@@ -41,7 +41,7 @@
 - Before: guessing why serving is slow or why agents break in production.
 - After: engines that run on a laptop or through a programming interface. The deck says they find the exact limit in under one second (Assumed: the source reports it, not checked here).
 
-> **Speaker Notes:** Set static analyst reports and newsletters against a platform whose checks run and whose sources are pinned by SHA-256 hash.
+> **Speaker Notes:** Set static analyst reports and newsletters against a platform whose checks run and whose sources are pinned by verified source fingerprint.
 
 ---
 ## 4. One Atlas and Five Working Platform Engines
@@ -54,7 +54,7 @@
 - AgentOS: a separate space with locked tool permissions and a holding step. It blocks unsafe actions before they run.
 - World-Action OS and Autonomous Science OS: hard force limits for robots, and lab selection tied to physical symmetry rules.
 
-> **Speaker Notes:** Show that these engines run today, not only on slides. The deck says all 5 engines run locally and through live FastAPI endpoints with SHA-256 receipts (Assumed: the source reports it, not checked here).
+> **Speaker Notes:** Show that these engines run today, not only on slides. The deck says all 5 engines run locally and through live FastAPI endpoints with verified source receipts (Assumed: the source reports it, not checked here).
 
 ---
 ## 5. Already Built, Checked and Reproducible Offline
@@ -63,7 +63,7 @@
 **Each figure here is generated repeatably from local files.**
 
 - Evidence-pinned trend briefs, plain-language whitepapers, and presentation decks exported cleanly to PDF.
-- Deterministic laptop simulations and stress tests that run without a graphics chip.
+- Repeatable laptop simulations and stress tests that run without a graphics chip.
 - Standalone Python prototypes covering all five platform plans behind a live FastAPI backend.
 - An interactive Next.js studio paired with a static web archive and automated interface checks.
 
@@ -130,7 +130,7 @@
 - First, share: publish plain whitepapers and conference decks every week (Planning estimate).
 - Second, engage: readers run Python labs of about 1 second (Assumed: the source reports it, not checked here). They file challenges in the review checklist.
 - Third, convert: engineering leaders ask for private workspaces to audit their own AI systems.
-- Fourth, expand: the company deploys FabricOS, AgentOS and AtlasOS engines across its production pipelines.
+- Fourth, expand: the company deploys FabricOS, AgentOS and AtlasOS engines across its production workflows.
 
 > **Speaker Notes:** Show that the whitepapers and decks used for marketing are also the items that support company sales.
 
@@ -162,4 +162,4 @@
 
 ---
 
-*Draft under human review (`review_status: draft_awaiting_meaning_review` · `claims_allowed: false`).*
+*Draft under human review (draft awaiting human review (`claims_allowed: false`)).*

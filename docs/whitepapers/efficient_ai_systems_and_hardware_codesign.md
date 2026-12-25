@@ -73,7 +73,7 @@ Hardware co-design attacks these physical limits directly. Engineers shrink numb
 
 **What Physically Changes & Why It Works:** Structured 2:4 pruning forces exactly 2 zeros inside every block of 4 adjacent numbers, or deletes whole rows and channels. Sparse chip instructions pack the 2 nonzero numbers with tiny 2-bit position tags and stream clean rows at up to 2x math speed.
 
-**Hard Limit (`waiting_or_movement`):** Standard GPUs require regular memory alignment for full wire throughput. Random unstructured zeros pay off only with custom sparse hardware or extreme pruning above 90%.
+**Hard Limit (`waiting_or_movement`):** Standard GPUs require regular memory alignment for full wire speed. Random unstructured zeros pay off only with custom sparse hardware or extreme pruning above 90%.
 
 **What Proves It Wrong:** Time a 50% randomly zeroed table against a 2:4 structured table of equal size on a standard GPU without custom sparse hardware. If random pruning runs faster, irregular indexing is not the bottleneck.
 
@@ -169,13 +169,13 @@ Hardware co-design attacks these physical limits directly. Engineers shrink numb
 
 **Concrete Product Wedges:**
 1. **Smoothness-First Serving Router:** Software that splits prompt-reading and reply-writing pools dynamically and turns 4-word drafting off automatically above 32 concurrent users.
-2. **Automated 4-Digit Rounding Auditor:** A drop-in pipeline that applies spike-safe 4-digit rounding and verifies answer quality before deployment.
+2. **Automated 4-Digit Rounding Auditor:** A drop-in workflow that applies spike-safe 4-digit rounding and verifies answer quality before deployment.
 3. **256 KB Edge Patch Compiler:** An ahead-of-time code generator for factory and camera makers that guarantees zero memory-overflow crashes on fixed-memory microcontrollers.
 
 ---
 
 ## 5. Scope Boundary: Draft Hardware Ratios Hold Only Inside Strict Load, Memory, and Detail Regimes
 
-1. **No Human-Approved Claims Yet (`claims_allowed: false`):** All sections remain in `draft_awaiting_meaning_review` status until an independent human reviewer completes review.
+1. **No Human-Approved Claims Yet (`claims_allowed: false`):** All sections remain in draft awaiting human review status until an independent human reviewer completes review.
 2. **No Live Cluster Benchmarks:** Speedup mechanics come from pinned first-principles analysis and hardware limits, not live multi-node GPU runs.
 3. **Pinned Course Anchors:** All sections above are anchored to `mit-65940-efficient-ai-concepts-research` and `d2l-dive-into-deep-learning-concepts-research`.

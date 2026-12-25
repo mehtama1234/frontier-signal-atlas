@@ -42,7 +42,7 @@ export function OperationsLocalKpiSection({
     <section className="panel" id="local-kpi-rules" style={{ marginTop: "1rem" }}>
       <h2>Tenant local KPI rules and outcomes</h2>
       <p className="muted">
-        Review a rule that maps measured Fabric plan-calculation latency to local operational thresholds.
+        Review a rule that maps measured Fabric plan-calculation wait time to local operational thresholds.
         It cannot change public Atlas watchlist status.
       </p>
       {localKpiError && <p className="error" role="alert">Local KPI action failed: {localKpiError}</p>}
@@ -72,7 +72,7 @@ export function OperationsLocalKpiSection({
             }}
           >
             <fieldset disabled={localKpiBusy}>
-              <legend>Propose a plan-latency KPI rule</legend>
+              <legend>Propose a plan wait-time KPI rule</legend>
               <label>
                 Rule name <input name="local_kpi_name" required minLength={3} maxLength={120} />
               </label>
@@ -121,7 +121,7 @@ export function OperationsLocalKpiSection({
                         "POST",
                         {
                           decision: "accept",
-                          rationale: "The thresholds are suitable for this local planner-latency metric.",
+                          rationale: "The thresholds are suitable for this local planner wait-time metric.",
                         },
                       )
                     }
@@ -221,10 +221,10 @@ export function OperationsLocalKpiSection({
                     <Link href={`#proposal-${outcome.follow_up_resolution.preceding_proposal_ref}`}>
                       Inspect reviewed follow-up proposal
                     </Link>{" "}
-                    · SHA-256 {shortenDigest(outcome.follow_up_resolution.preceding_proposal_sha256)}
+                    · Fingerprint {shortenDigest(outcome.follow_up_resolution.preceding_proposal_sha256)}
                   </p>
                   <p>
-                    Repeat measurement · {outcome.follow_up_resolution.repeat_measurement_ref} · SHA-256{" "}
+                    Repeat measurement · {outcome.follow_up_resolution.repeat_measurement_ref} · Fingerprint{" "}
                     {shortenDigest(outcome.follow_up_resolution.repeat_measurement_sha256)}
                   </p>
                   <p>
@@ -251,7 +251,7 @@ export function OperationsLocalKpiSection({
                           ? ` at sequence ${formatCount(outcome.follow_up_resolution_agentos_run.latest_event_sequence)}`
                           : ""}
                         {outcome.follow_up_resolution_agentos_run.latest_event_sha256
-                          ? ` · SHA-256 ${shortenDigest(outcome.follow_up_resolution_agentos_run.latest_event_sha256)}`
+                          ? ` · Fingerprint ${shortenDigest(outcome.follow_up_resolution_agentos_run.latest_event_sha256)}`
                           : ""}
                       </span>
                     </p>
@@ -261,7 +261,7 @@ export function OperationsLocalKpiSection({
                     <Link href={`#benchmark-${outcome.follow_up_resolution.repeat_benchmark_ref}`}>
                       Inspect pinned local benchmark
                     </Link>{" "}
-                    · SHA-256 {shortenDigest(outcome.follow_up_resolution.repeat_benchmark_sha256)}
+                    · Fingerprint {shortenDigest(outcome.follow_up_resolution.repeat_benchmark_sha256)}
                   </p>
                   {outcome.follow_up_resolution.continuation_proposal_ref && (
                     <p>Continuation proposal · {outcome.follow_up_resolution.continuation_proposal_ref}</p>
@@ -293,7 +293,7 @@ export function OperationsLocalKpiSection({
               </p>
               {outcome.lab_provenance_links?.map((link) => (
                 <p className="muted" key={link.id}>
-                  Lab provenance ·{" "}
+                  Lab source record ·{" "}
                   <Link href={`#lab-audit-packet-${link.packet_id}`}>inspect accepted lab packet</Link> · lab
                   evidence {link.lab_evidence_class} · KPI evidence {link.kpi_evidence_class} · packet{" "}
                   {shortenDigest(link.packet_sha256)} · packet review{" "}
@@ -320,7 +320,7 @@ export function OperationsLocalKpiSection({
                     }}
                   >
                     <label>
-                      Attach accepted lab provenance
+                      Attach accepted lab source record
                       <select
                         value={kpiLabPacketSelection[outcome.id] || ""}
                         onChange={(event) =>
@@ -339,7 +339,7 @@ export function OperationsLocalKpiSection({
                       </select>
                     </label>
                     <button className="action" disabled={localKpiBusy || !kpiLabPacketSelection[outcome.id]}>
-                      Link provenance
+                      Link source record
                     </button>
                   </form>
                 )}
@@ -358,7 +358,7 @@ export function OperationsLocalKpiSection({
                       ? ` at sequence ${formatCount(outcome.source_agentos_run.latest_event_sequence)}`
                       : ""}
                     {outcome.source_agentos_run.latest_event_sha256
-                      ? ` · SHA-256 ${shortenDigest(outcome.source_agentos_run.latest_event_sha256)}`
+                      ? ` · Fingerprint ${shortenDigest(outcome.source_agentos_run.latest_event_sha256)}`
                       : ""}
                   </span>
                 </p>
@@ -454,7 +454,7 @@ export function OperationsLocalKpiSection({
                 </Link>
               </p>
               <p className="muted">
-                Benchmark {benchmark.id} · SHA-256 {shortenDigest(benchmark.sha256)} · recorded{" "}
+                Benchmark {benchmark.id} · Fingerprint {shortenDigest(benchmark.sha256)} · recorded{" "}
                 {benchmark.created_at ? new Date(benchmark.created_at).toLocaleString() : "unknown time"}
               </p>
             </article>
@@ -648,7 +648,7 @@ export function OperationsLocalKpiSection({
                       <input name="fabric_batch_size" type="number" min="1" max="8192" defaultValue="8" required />
                     </label>
                     <label>
-                      Output tokens{" "}
+                      Output word pieces{" "}
                       <input name="fabric_output_tokens" type="number" min="1" max="32768" defaultValue="128" required />
                     </label>
                     <label>
@@ -673,7 +673,7 @@ export function OperationsLocalKpiSection({
                     Fabric PlanBundle · {proposal.replan_fabric_plan.candidates.length} simulated candidates
                   </strong>
                   <p className="muted">
-                    Plan {proposal.replan_fabric_plan.id} · SHA-256{" "}
+                    Plan {proposal.replan_fabric_plan.id} · Fingerprint{" "}
                     {shortenDigest(proposal.replan_fabric_plan_sha256, 20)} · no candidate selected; public
                     claims and simulation authorization remain disabled.
                   </p>
@@ -687,7 +687,7 @@ export function OperationsLocalKpiSection({
                   ))}
                   {proposal.replan_fabric_plan_review ? (
                     <p>
-                      Plan Meaning Review · {formatTokenLabel(proposal.replan_fabric_plan_review.decision)} ·
+                      Plan Human Review · {formatTokenLabel(proposal.replan_fabric_plan_review.decision)} ·
                       authenticated actor{" "}
                       {proposal.replan_fabric_plan_review_authenticated_reviewer_id ?? "unknown"} · simulation
                       authorization remains false.
@@ -709,7 +709,7 @@ export function OperationsLocalKpiSection({
                     >
                       <fieldset disabled={localKpiBusy}>
                         <label>
-                          Independent Plan Meaning Review{" "}
+                          Independent Plan Human Review{" "}
                           <select name="fabric_meaning_decision">
                             <option value="accept_plan_meaning">Accept plan meaning</option>
                             <option value="request_revision">Request revision</option>
@@ -765,7 +765,7 @@ export function OperationsLocalKpiSection({
                               required
                               minLength={10}
                               maxLength={2000}
-                              defaultValue="Authorize one bounded deterministic local simulation of the independently reviewed candidate."
+                              defaultValue="Authorize one bounded repeatable local simulation of the independently reviewed candidate."
                             />
                           </label>
                           <button className="action" type="submit">Authorize and run local simulation</button>
@@ -785,7 +785,7 @@ export function OperationsLocalKpiSection({
                           .join(" · ")}
                       </p>
                       <p className="muted">
-                        ExperimentRun {proposal.replan_experiment.id} · result SHA-256{" "}
+                        ExperimentRun {proposal.replan_experiment.id} · result fingerprint{" "}
                         {shortenDigest(proposal.replan_experiment.artifacts[0]?.sha256, 20)} · local simulation
                         only; measurement and claims remain separately gated.
                       </p>

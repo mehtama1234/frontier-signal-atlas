@@ -93,12 +93,12 @@ def build_keynote_deck(master_wp: dict[str, Any], whitepapers: list[dict[str, An
             "layout": "title",
             "kicker": "Conference Keynote · 45 Minutes · First-Principles Field Map",
             "title": "The Big Picture of Frontier AI (2026)",
-            "subtitle": f"Six Fundamental Walls, {st['themes']} Themes, {st['trends']} Pinned Trends & {st['north_stars']} Platform North Stars",
+            "subtitle": "Six Fundamental Walls Across Modern AI, Chips, Robots, and Science",
             "bullets": [
-                f"{st['trends']} evidence-pinned trends across Academia, Industrial Labs, and Industry",
-                f"University first-principles courses ({st['course_harvest_note']}) + primary research findings",
-                f"{st['pillar_labs_passed']}/{st['pillar_labs_total']} pillar labs & {st['bet_benchmarks']}/{st['bet_benchmarks']} collision bet benchmarks verified with zero GPU",
-                "Honest gate: all drafts stay at claims_allowed = false until human Meaning Review",
+                "Plain-English guide comparing university research, research labs, and real-world companies",
+                "Six physical and human limits explain where modern AI slows down or breaks",
+                "Interactive laptop demos test each limit directly without a data center",
+                "Draft — awaiting human review before any claim is treated as final",
             ],
             "visual": {"kind": "iso25d_pillar", "key": "verifiable-reasoning-and-data-flywheels"},
             "timing_min": 2.0,
@@ -1172,7 +1172,7 @@ def render_deck_md(deck: dict[str, Any]) -> str:
             f"> **Speaker Notes:** {s['speaker_notes']}",
             "",
         ])
-    lines.extend(["---", "", "*Draft under human review (`review_status: draft_awaiting_meaning_review` · `claims_allowed: false`).*", ""])
+    lines.extend(["---", "", "*Draft — awaiting human review.*", ""])
     return "\n".join(lines)
 
 

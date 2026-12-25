@@ -55,7 +55,7 @@ review_status: draft_awaiting_meaning_review
 
 *Visual Plate: whitespace_matrix*
 
-- **High Crowding / Thin Moat:** Camera-only driving stacks, editor chat wrappers, standard cold plates, generic video world-model demos, and sequence-only protein studios.
+- **High Crowding / Thin Lasting Advantage:** Camera-only driving stacks, editor chat wrappers, standard cold plates, generic video world-model demos, and sequence-only protein studios.
 - **Medium Crowding / Capital Heavy:** Custom AI silicon, 4D radar hardware, hosted cloud coding containers, and humanoid hardware fleets.
 - **Low Crowding / High Unit-Economics Open market:** Leak live readings across `195,636` liquid joints, field sensor re-accuracy check. Also, closed-loop negative-assay wet labs. Add cryptographic agent capability brokers, hybrid robot slip recovery. Also, independent third-party trust audits.
 - **Core Rule:** Base models turn into cheap look-alikes quickly; verification suites, failure logs, and hardware-aware compilers compound.
@@ -155,7 +155,7 @@ review_status: draft_awaiting_meaning_review
 - **Primary Wall:** `waiting_or_movement` (a `70B`-number model holds `140 GB`; writing `1` word hauls all `140 GB`, leaving an H100 calculator idle `99.66%` of the time for one user).
 - **Verified Standards & Reports:** `IETF draft-das-heterogeneous-ai-state-continuation-00` (Dec 2026), defensive disclosure `TDCommons 12645` (Aug 2026, tiered short-memory compression), and Stanford HAI local checks saturation.
 - **Course & Patent Grounding:** Grounded in `mit-65940-efficient-ai-concepts-research`; incumbent filings cluster in `G06F 9/50` (resource allocation) and `G06N 20/00`.
-- **Open market:** Cross-chip serving compilers and independent third-party audit bureaus running private unrotated test suites with signed SHA-256 receipts.
+- **Open market:** Cross-chip serving compilers and independent third-party audit bureaus running private unrotated test suites with signed verified source receipts.
 - **Plain Arithmetic:** On a `100`-chip cluster at `$3` per chip-hour (`$216,000`/month), `4`-bit rounding plus prompt splitting serves `3x` more users, saving `$144,000` monthly.
 
 <!-- Speaker Notes: Buying faster math chips changes nothing while memory wires stay full. Open standards for cross-chip state handoff and defensive disclosures on short-memory compression clear the path for hardware-aware compilers and independent audit bureaus. -->
@@ -210,7 +210,7 @@ review_status: draft_awaiting_meaning_review
 
 *Visual Plate: architecture_two_plane*
 
-- **Plane 1 — Frontier Signal Atlas:** Pins every claim, patent class, funding figure, and `582` course briefs to exact `64`-character SHA-256 hashes.
+- **Plane 1 — Frontier Signal Atlas:** Pins every claim, patent class, funding figure, and `582` course briefs to exact `64`-character verified source fingerprints.
 - **Three-Lens Discipline:** Separates Academia proofs, Industrial Lab recipes, and Industry breaks before any team commits capital.
 - **Plane 2 — RooflineOS:** Compiles serving, `4`-bit rounding, and hardware plans against pinned chip wire specs (`3.35` to `8.00 TB/s`) with `7` stop-on-error pre-launch gates.
 - **Closed Drift Loop:** Atlas sends signed plans (`?handoff_b64=`) to RooflineOS; any live small live test breach returns a `?drift_b64=` alert straight to the `/blind` human queue.
@@ -255,7 +255,7 @@ review_status: draft_awaiting_meaning_review
 
 - **Not Legal Patent Advice:** Verified patent classes (`H05K 7/20`, `G01S 13/931`, `G16B 15/00`, `G06F 21/53`, `B25J 9/16`, `G06F 9/50`) and public filings (`US11994615`, `WO2020016579A2`, `US12293272B1`, `TDCommons 12645`) are research inputs. They are not formal freedom-to-operate opinions.
 - **No Fabricated Customer Revenue:** Funding deals (`Decart $300M`, `Odyssey $310M`, `Eaton/Boyd $9.55B`, `Schneider/Motivair $850M`, `Modine $4.0B`, `UW/Allen/Fred Hutch $95M`) are pinned; unit-economics numbers are transparent arithmetic examples.
-- **No Unreviewed Publication Claims:** Every file stays locked at `claims_allowed: false` and `review_status: draft_awaiting_meaning_review` until an independent human reviewer signs off.
-- **Next Step:** Complete human Meaning Review, run RooflineOS pre-launch checks, and test one open market wedge against live operator budgets.
+- **No Unreviewed Publication Claims:** Every file stays locked at `claims_allowed: false` and draft awaiting human review until an independent human reviewer signs off.
+- **Next Step:** Complete human review, run RooflineOS pre-launch checks, and test one open market wedge against live operator budgets.
 
-<!-- Speaker Notes: Honest boundaries build durable credibility with founders, investors, and company risk teams. Thank you for joining, and please route any feedback through the Meaning Review queue. -->
+<!-- Speaker Notes: Honest boundaries build durable credibility with founders, investors, and company risk teams. Thank you for joining, and please route any feedback through the human review queue. -->

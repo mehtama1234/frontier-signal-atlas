@@ -22,22 +22,22 @@ Every hard failure in modern AI hits one of six physical or logical limits. Some
 - **Why It Is Hard:** Academic papers, research demos, and real company outages use different words for the exact same failure. Without one plain map from everyday cause and effect down to the physical limit, surface hype hides why systems break.
 - **What Works Today:** Tracing every failure from what broke on the surface down to its underlying limit shows both the direct fix and the exact test that would prove that fix wrong.
 
-1. **Each group measures a different slice of reality.** University researchers prove where a method fails in principle; research labs optimize headline benchmarks with massive compute; production teams pay the bill when latency, edge cases, and security bugs hit live users.
+1. **Each group measures a different slice of reality.** University researchers prove where a method fails in principle; research labs optimize headline benchmarks with massive compute; production teams pay the bill when wait time, edge cases, and security bugs hit live users.
 2. **Single benchmarks hide what breaks at scale.** A model can top a public leaderboard while blowing past memory budgets, leaking secrets through tool descriptions, or failing whenever an input shifts slightly.
 3. **Comparing all three views reveals the exact gap.** Placing formal limits side by side with lab recipes and production failures shows where a technique truly works and where it relies on fragile conditions.
 4. **Every claim requires an observable disproof condition.** An explanation only holds engineering value if you can state in advance what measurement would prove it wrong.
 5. **Evidence pinning keeps claims honest.** Separating verified measurements from unreviewed drafts across research papers, university course proofs, and independent simulation checks prevents teams from building on illusions.
 
 1. **Why do high-scoring test models still fail unexpectedly in real work?**
-   Short tests check fixed snapshots, while live work hits memory delays, unseen situations, and strict tool or safety rules.
+ Short tests check fixed snapshots, while live work hits memory delays, unseen situations, and strict tool or safety rules.
 2. **Why does making the model bigger not erase every failure?**
-   More stored numbers help recall past patterns, but bigger size cannot bring back missing input facts, widen chip wires, or repair a flawed scoring rule.
+ More stored numbers help recall past patterns, but bigger size cannot bring back missing input facts, widen chip wires, or repair a flawed scoring rule.
 3. **Why do teams keep picking the wrong fix for stalled AI projects?**
-   Different root causes produce the same surface symptom — slow answers or wrong answers — so teams buy bigger models instead of fixing the true bottleneck.
+ Different root causes produce the same surface symptom — slow answers or wrong answers — so teams buy bigger models instead of fixing the true bottleneck.
 4. **Why do six limits cover the entire field from chips to robots to science?**
-   Every computing and physical system is bounded by the same six realities: what facts were measured, how fast bytes cross wires, how quickly feedback returns, how many real cases were observed, what hard physical or safety ceiling applies, and whether the score matches the real goal.
+ Every computing and physical system is bounded by the same six realities: what facts were measured, how fast bytes cross wires, how quickly feedback returns, how many real cases were observed, what hard physical or safety ceiling applies, and whether the score matches the real goal.
 5. **What turns this map into reliable engineering?**
-   Naming the exact limit before building, pairing every fix with a direct pass-fail check, and defining up front what test would prove the design wrong.
+ Naming the exact limit before building, pairing every fix with a direct pass-fail check, and defining up front what test would prove the design wrong.
 
 If simply making a model larger eliminates score gaming, memory-wire slowdowns, and delayed-control drift without adding exact pass-fail checks, smaller number formats, or hard safety boundaries, then this six-wall map is wrong.
 
@@ -75,7 +75,7 @@ If simply making a model larger eliminates score gaming, memory-wire slowdowns, 
 - **Lasting Advantage vs. Commodity:** Plain text generation and thin chat apps quickly become cheap to copy; lasting value stays with exact checkers, private failure records, hardware-matched serving, and verified audit trails.
 - **How Buyers Measure Value:** Customers pay to cut human review hours, prevent silent outages, and lower the real cost per finished task rather than the cost per raw word.
 
-## Evidence & Provenance Ledger
+## Evidence & Source Record Ledger
 
 | Source File | Fingerprint |
 |---|---|
@@ -88,4 +88,4 @@ If simply making a model larger eliminates score gaming, memory-wire slowdowns, 
 *Draft under human review.*
 
 
-> Draft awaiting human review (`review_status: draft_awaiting_meaning_review` · `claims_allowed: false`).
+> Draft awaiting human review (draft awaiting human review (`claims_allowed: false`)).

@@ -545,9 +545,9 @@ def render_standalone_deck_html(edition: dict[str, Any]) -> str:
     total = len(slides)
     category_label = _deck_category_label(slug)
     draft_footer = (
-        "Draft awaiting human review · claims_allowed: false"
+        "Draft — awaiting human review"
         if not edition["claimsAllowed"]
-        else "Reviewed · claims_allowed: true"
+        else "Reviewed"
     )
 
     slide_sections: list[str] = []
@@ -1193,9 +1193,9 @@ def render_standalone_whitepaper_html(edition: dict[str, Any]) -> str:
     title_esc = html.escape(edition["title"])
     subtitle_esc = html.escape(edition["subtitle"])
     draft_footer = (
-        "Draft awaiting human review · claims_allowed: false"
+        "Draft — awaiting human review"
         if not edition["claimsAllowed"]
-        else "Reviewed · claims_allowed: true"
+        else "Reviewed"
     )
     pin_count = len(edition["evidencePins"])
     section_plates: list[str] = list(edition.get("sectionPlates") or [])
@@ -1776,9 +1776,9 @@ def _build_slide_xml(slide: dict[str, Any], edition: dict[str, Any], idx: int, t
 
     # Quiet 9pt footer note
     draft_note = (
-        "Draft awaiting human review · claims_allowed: false"
+        "Draft — awaiting human review"
         if not edition["claimsAllowed"]
-        else "Reviewed · claims_allowed: true"
+        else "Reviewed"
     )
     footer_text = f"{draft_note}   ·   Slide {idx + 1} / {total}"
     shapes.append(

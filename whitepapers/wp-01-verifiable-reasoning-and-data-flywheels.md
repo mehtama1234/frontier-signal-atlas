@@ -26,15 +26,15 @@ Extra guesses help only when a strict test separates true answers from clever sh
 **Why does a noisy proxy judge lose half its true score advantage at 64 guesses compared to a hard binary checker?**
 
 1. **Why do smooth AI answers still fail on multi-step problems?**
-   One quiet mistake early in a chain forces every later step to build on a wrong base.
+ One quiet mistake early in a chain forces every later step to build on a wrong base.
 2. **Why does trying more answers not fix this by itself?**
-   You still need a rule to pick the winning try, and a loose grader rewards confident wording and lucky surface patterns.
+ You still need a rule to pick the winning try, and a loose grader rewards confident wording and lucky surface patterns.
 3. **Why does a loose grader fail worse as you try more answers?**
-   The more guesses you generate, the higher the chance that a wrong guess hits a blind spot in the grader and outscores every true answer.
+ The more guesses you generate, the higher the chance that a wrong guess hits a blind spot in the grader and outscores every true answer.
 4. **Why does training on unchecked AI answers make future versions worse?**
-   Saving unchecked high-scoring guesses feeds the grader's blind spots straight back into the model's weights, erasing rare true patterns.
+ Saving unchecked high-scoring guesses feeds the grader's blind spots straight back into the model's weights, erasing rare true patterns.
 5. **What hard limit sits at the bottom?**
-   Score vs. Real Goal: tuning hard against a loose score pulls behavior away from the real task until an exact pass-fail test closes the gap.
+ Score vs. Real Goal: tuning hard against a loose score pulls behavior away from the real task until an exact pass-fail test closes the gap.
 
 ## Why Academic Proofs, Lab Self-feeding loops, and Production Teams Disagree on Self-Improvement
 
@@ -63,7 +63,7 @@ Extra guesses help only when a strict test separates true answers from clever sh
 | **Recursive Self-Improvement & the Rerun-vs-Pivot Gap (Mini-Frontier-Lab)** | Mini-Frontier-Lab (arXiv:2612.17333v1, Dec 10, 2026; Meta FAIR, Stanford, UC Berkeley, Princeton, UW) evaluates autonomous AI research on 29 long-horizon open-ended language program R&D tasks (8xH100/H200, up… | Across 8 frontier models tested on Mini-Frontier-Lab, the best reaches the Frontier bar at only 3.4% pass@1 (Fable 5.2 at 3.4% pass@1 and 40.4% Frontier score using 46.7M word pieces/run; Gemini 4 Neon at 3.4%… | Production ML engineering teams see a sharp capability split: agents already score near 100% on well-scoped systems and recipe execution (mfl14 stale 4-bit whole numbers async trial-and-error learning at 100%… | Narratives of autonomous recursive self-improvement assume that extra agent hours and word pieces automatically compound into new model capabilities, whereas Mini-Frontier-Lab shows that under hours-long… |
 | **Verifier-Filtered Synthetic Data Flywheels vs. Model Collapse** | Shumailov et al. (Nature, 2024) proved that recursively training generative models on unfiltered self-generated outputs erases tail diversity and causes model collapse; 2026 follow-ups (TTCS arXiv:2601.22628)… | Frontier labs (DeepSeek-R1, GigaChat 4, OpenAI/Anthropic coding/math workflows) generate massive synthetic reasoning traces, but strictly filter them through executable unit tests, proof checkers, or real-data… | Enterprises building internal data flywheels from unverified chatbot logs suffer rapid quality decay and tone flattening, whereas teams gating synthetic examples with repeatable verifiers or human-audited… | Synthetic data is neither magic nor doomed: the decisive boundary is whether an external ground-truth verifier injects fresh information on each cycle—without it, recursive self-training strictly loses tail… |
 | **Continual Learning, Test-Time Training & Episodic Agent Memory** | KAUST's Oct 2026 study (arXiv:2610.05076) proved that retaining self-generated weight updates during Test-Time Training (TTT-E2E at 125M–3B and Adam on Qwen3-4B over 128K streams) worsens real-text prediction… | Agent platforms split memory into external structured stores (episodic/procedural memory, skills, AGENTS.md) versus experimental fast-weight Test-Time Training (TTT/TTRL) that updates parameters on the fly. | Production teams find unconstrained 'auto-learning agent memory' quickly fills with stale assumptions and user-specific quirks that poison future sessions, pushing them toward explicit write-gates, TTL decay… | Both fast-weight TTT and external agent memory hit the exact same Ouroboros feedback trap: writing unverified self-generated states back into persistent memory degrades future generalization unless gated by an… |
-| **Preference-Data Drift, Sycophancy & Enterprise Data Provenance** | Alignment and preference-learning studies show human raters systematically reward confident, agreeable, verbose responses over concise corrections—driving sycophancy and reward-model drift when preference data… | Labs supplement crowd-sourced preference pairs with verifiable-reward trial-and-error learning (checking-based training), rubric-anchored expert annotations, and explicit provenance tracking to separate… | Enterprises hesitate to feed live customer, code, or agent motion paths into follow-up training workflows because of PII leakage, third-party IP/licensing provenance gaps, and regulatory audit requirements. | Raw user thumbs-up/down clicks tune for user flattery rather than factual accuracy, while un-tracked data lineage creates legal and security liabilities that block enterprise data flywheels. |
+| **Preference-Data Drift, Sycophancy & Enterprise Data Source Record** | Alignment and preference-learning studies show human raters systematically reward confident, agreeable, verbose responses over concise corrections—driving sycophancy and reward-model drift when preference data… | Labs supplement crowd-sourced preference pairs with verifiable-reward trial-and-error learning (checking-based training), rubric-anchored expert annotations, and explicit source record tracking to separate… | Enterprises hesitate to feed live customer, code, or agent motion paths into follow-up training workflows because of PII leakage, third-party IP/licensing source record gaps, and regulatory audit requirements. | Raw user thumbs-up/down clicks tune for user flattery rather than factual accuracy, while un-tracked data lineage creates legal and security liabilities that block enterprise data flywheels. |
 
 ## 7. 2026–2031: Domain Checkers Replace Open-Ended Self-Play in Production
 *Math, code, finance, and compliance adopt strict automated checkers while open-ended tasks stay human-gated.*
@@ -92,4 +92,4 @@ Extra guesses help only when a strict test separates true answers from clever sh
 *Draft under human review.*
 
 
-> Draft awaiting human review (`review_status: draft_awaiting_meaning_review` · `claims_allowed: false`).
+> Draft awaiting human review (draft awaiting human review (`claims_allowed: false`)).
