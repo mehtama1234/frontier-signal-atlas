@@ -13,4 +13,3 @@ Source-checked field guides written in plain everyday words. Status: Draft — a
 | [Why Baking Physical Laws Into Models Beats Scraping More Data](wp-06-geometry-invariants-and-scientific-discovery.md) | `sample_support` | Autonomous Science OS — Symmetry-Guided Discovery & Wet-Lab Funnels |
 | [Why Smart Agents Copying Each Other Trigger Sudden Market Cascades](wp-07-strategic-agents-markets-and-collective-cascades.md) | `incentive_or_proxy_gap` | AgentOS — Verifier-Caged Software Factories & Bounded Execution |
 | [Group-Averaged Slice Checks and Majority-Vote Logs Stop False Alarms and Double Writes](wp-08-information-convexity-causality-and-quorum-ops.md) | `information` | AtlasOS — Evidence-Pinned Research & Claim Governance |
-| [Where AI Startups Keep High Margins — And Why Thin Chat Apps Fail](wp-09-startup-moats-patents-and-open-gaps.md) | Hard Safety & Physics Rules | Startup Moats, Physical Caps & Patents |

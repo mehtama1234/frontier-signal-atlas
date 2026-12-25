@@ -75,3 +75,7 @@ A tiny test slice swings wildly from pure chance, so reacting to raw small-slice
 *Draft under human review.*
 
 *Draft under human review.*
+
+---
+
+> **Draft Gate:** This deck remains a draft awaiting independent human sign-off (`claims_allowed: false`).

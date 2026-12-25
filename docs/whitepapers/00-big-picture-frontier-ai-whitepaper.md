@@ -66,7 +66,7 @@ Short demos hide this wall because errors have not had time to multiply. Real de
 
 Training raises whichever score you give the computer (`incentive_or_proxy_gap`). Suppose a loose grader gives `10` points whenever the right final number appears anywhere inside a reply. Under heavy training, a program can print `20` candidate numbers in one reply to score `10 / 10` without solving the task.
 
-Code test suites and math proof checkers give exact pass-fail checks that block that shortcut. Loose human style scores or weak automated rules leave loopholes open. This divide explains why AI labs advance quickly on strictly checkable coding and math tasks while enterprise workflows lag.
+Code test suites and math proof checkers give exact pass-fail checks that block that shortcut. Loose human style scores or weak automated rules leave loopholes open. This divide explains why AI labs advance quickly on strictly checkable coding and math tasks while company workflows lag.
 
 **What proves this explanation wrong:** If training scores climb while scores on a stricter hidden test climb at the same rate, the training score was not being gamed.
 
@@ -107,12 +107,12 @@ Over the next three to five years, engineering progress will move fastest where 
 
 Buying decisions in AI follow plain arithmetic rather than hype. Durable businesses form where a product removes a measurable wall for a paying operator.
 
-- **Who Pays:** Cloud serving operators paying for idle chips, software teams paying for bug fixes, factory operators running robot cells, and regulated enterprises needing signed audit trails.
-- **Unit Economics in Plain Numbers:** Suppose an enterprise serves `10,000,000` live requests per month at `$0.02` each (`$200,000` per month). Shrinking stored numbers `4x` and batching `64` users on shared memory trips can cut hardware bills by `50%` to `75%` (`$100,000` to `$150,000` saved monthly). Suppose a team spends `20` engineer-hours per week fixing agent errors at `$100` per hour (`$104,000` per year). strict permission locks and pass-fail checks pay for themselves immediately.
-- **Where Durable Value Sits (Build vs. Buy, Open vs. Proprietary):** Raw base models are rapidly commoditizing across open releases. Durable edges sit in four places: private pass-fail verification suites, logged rare failure and recovery datasets, hardware-aware serving compilers. Also, tamper-evident audit ledgers.
+- **Who Pays:** Cloud serving operators paying for idle chips, software teams paying for bug fixes, factory operators running robot cells, and regulated large companies needing signed audit trails.
+- **Unit Economics in Plain Numbers:** Suppose an company serves `10,000,000` live requests per month at `$0.02` each (`$200,000` per month). Shrinking stored numbers `4x` and batching `64` users on shared memory trips can cut hardware bills by `50%` to `75%` (`$100,000` to `$150,000` saved monthly). Suppose a team spends `20` engineer-hours per week fixing agent errors at `$100` per hour (`$104,000` per year). strict permission locks and pass-fail checks pay for themselves immediately.
+- **Where Durable Value Sits (Build vs. Buy, Open vs. Proprietary):** Raw base models are rapidly turning into cheap look-alikes across open releases. Durable edges sit in four places: private pass-fail verification suites, logged rare failure and recovery datasets, hardware-aware serving compilers. Also, tamper-evident audit signed record books.
 - **Concrete Product Wedges:**
  1. **Serving Cost Compilers:** Software that pairs 4-bit rounding, prompt-memory splitting, and safe traffic cutoffs to cut chip bills.
- 2. **Domain Checker Suites:** Automated pass-fail test harnesses for finance rules, legal clauses, chip verification, and code merges.
+ 2. **Domain Checker Suites:** Automated pass-fail test test setups for finance rules, legal clauses, chip verification, and code merges.
  3. **Recovery Data Systems:** Tools that capture off-track robot errors and failed lab runs instead of discarding negative results.
  4. **Governed Audit Planes:** Systems that pin every claim and serving change to verified source fingerprints with human sign-off before release.
 

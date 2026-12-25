@@ -12,7 +12,6 @@
   <link rel="stylesheet" href="../../house-kit/drawkit/drawkit.css" />
   <link rel="stylesheet" href="../../house-site/decks.css" />
   <script src="../../house-kit/premium.js" defer></script>
-  <link rel="stylesheet" href="../../assets/s2s-editorial.css" />
 </head>
 <body>
   <header class="topbar">
@@ -23,7 +22,7 @@
   <div class="hs-open__text">
     <p class="hk-kicker"><span>Plain-Text Briefing</span></p>
     <h1 id="page-h">FabricOS: Cutting the Wait on Memory in Live AI</h1>
-    <p class="hs-lede">**Review Gate:** `review_status: draft_awaiting_meaning_review` · `claims_allowed: false`</p><p class="dv-acts"><a class="dv-btn" href="../deck-02-fabric-os-memory-and-hardware.html">Open the slides</a></p>
+    <p class="hs-lede">This talk explains why AI chips spend most of their time waiting for data when writing answers one word at a time. It is written for systems, hardware, and infrastructure teams, with or without a chip-design background.</p><p class="dv-acts"><a class="dv-btn" href="../deck-02-fabric-os-memory-and-hardware.html">Open the slides</a></p>
   </div>
   <figure class="hk-figure dv-fig"><div class="dv-bars" role="group" aria-label="Cutting memory trips on chips: two runs compared"><p class="dv-bars__u">milliseconds to write each word (lower is better)</p><ul><li><span class="dv-bars__k">1 user, numbers stored with 16 bits</span><svg class="dv-bars__b" viewBox="0 0 100 10" preserveAspectRatio="none" aria-hidden="true"><rect class="dv-track" x="0" y="0" width="100" height="10"/><rect class="dv-bar" x="0" y="0" width="100.0" height="10"/></svg><b class="dv-bars__n">41.79 ms</b></li><li><span class="dv-bars__k">1 user, numbers stored with 4 bits</span><svg class="dv-bars__b" viewBox="0 0 100 10" preserveAspectRatio="none" aria-hidden="true"><rect class="dv-track" x="0" y="0" width="100" height="10"/><rect class="dv-bar dv-bar--focus" x="0" y="0" width="25.01" height="10"/></svg><b class="dv-bars__n">10.45 ms</b></li></ul><p class="dv-bars__src">Source: Reproducible laptop experiment</p></div><figcaption class="hk-figplate"><b class="hk-figplate__n">FIG. 1</b><span class="hk-figplate__t">Cutting memory trips on chips: the usual way against the fixed way</span><span class="hk-pill hk-label" data-hk-label>Simulated</span></figcaption></figure>
 </section>

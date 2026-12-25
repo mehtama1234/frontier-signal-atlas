@@ -4,7 +4,7 @@
   "slug": "deck-00-frontier-ai-big-picture-keynote",
   "north_star_id": "atlas-os",
   "title": "Where Modern AI Breaks — And What Actually Fixes It",
-  "subtitle": "Six physical and logical bottlenecks explain almost every failure in live AI systems, from stalled chips to unsafe tools and broken robots.",
+  "subtitle": "Six physical and logical choke points explain almost every failure in live AI systems, from stalled chips to unsafe tools and broken robots.",
   "audience": "AI Researchers, Systems Architects, Engineering Leaders & Conference Audiences",
   "duration_min": 45,
   "slide_count": 16,
@@ -245,7 +245,7 @@
       "layout": "north_stars",
       "kicker": "Platform plan map",
       "title": "Five Platform Plans Turn the Six Limits Into Checkable Software",
-      "subtitle": "*System Architecture*",
+      "subtitle": "*System System design*",
       "bullets": [
         "Evidence & Verification links every paper and trend to its exact source file with a verified source fingerprint and holds claims until human review.",
         "Fast Memory & Chips cuts memory waiting time using compact numbers, tight memory packing, and grouped serving.",
@@ -304,8 +304,8 @@
       "title": "Six Questions to Diagnose Any AI Plan Before Building",
       "subtitle": "*Key Takeaway*",
       "bullets": [
-        "Name the real bottleneck: missing facts, memory speed, feedback delay, sample gaps, hard safety rules, or loose graders.",
-        "Match the fix directly to that bottleneck instead of defaulting to a larger base model.",
+        "Name the real slowest step: missing facts, memory speed, feedback delay, sample gaps, hard safety rules, or loose graders.",
+        "Match the fix directly to that slowest step instead of defaulting to a larger base model.",
         "Require an exact pass-or-fail test and a hard tool permission boundary before touching live systems.",
         "Log every failed run so real-world mistakes strengthen the next version."
       ],
@@ -339,5 +339,5 @@
       "inspection_scope": "complete_source_read"
     }
   ],
-  "opening": "**Review Gate:** draft awaiting human review (`claims_allowed: false`)"
+  "opening": "This keynote maps the basic limits that hold back modern AI systems. It is written for researchers, engineers, and leaders, with or without a technical background."
 }

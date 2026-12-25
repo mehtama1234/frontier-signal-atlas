@@ -139,7 +139,7 @@
       "layout": "north_stars",
       "kicker": "Architecture",
       "title": "World-Action OS Unites 4-Step Action Generators With Hard Force Limits",
-      "subtitle": "*Platform Architecture Plan*",
+      "subtitle": "*Platform System design Plan*",
       "bullets": [
         "Live studio workspaces: `/labs` and `/atlas`.",
         "Failure avoided: running slow 50-step curved generators and rigid high-force stiffness in contact-heavy assembly tasks.",
@@ -169,7 +169,7 @@
         "key": "world-models-and-embodied-physical-control"
       },
       "timing_min": 2.0,
-      "speaker_notes": "State the boundary plainly so engineers know how to tune the system. Softness and short lookaheads are not free: teams must set stiffness high enough to carry the payload while staying soft enough to survive millimetre alignment jitter, and pair short local plans with a coarser long-range map."
+      "speaker_notes": "State the boundary plainly so engineers know how to tune the system. Softness and short lookaheads are not free: teams must set stiffness high enough to carry the payload while staying soft enough to survive millimetre staying true to human goals jitter, and pair short local plans with a coarser long-range map."
     },
     {
       "number": 9,
@@ -197,7 +197,7 @@
       "subtitle": "*Five-Year Outlook (2026–2031)*",
       "bullets": [
         "2027–2028 shift (Planning estimate): factory and driving teams adopt fast 4-step action generators with soft contact control and 3D camera anchors.",
-        "2028–2030 bottleneck (Planning estimate): collecting rare failure data—slippery parts, bendable cables, sudden human moves—outweighs raw video speed.",
+        "2028–2030 slowest step (Planning estimate): collecting rare failure data—slippery parts, bendable cables, sudden human moves—outweighs raw video speed.",
         "Likely buyers: factory automation teams, warehouse operators, self-driving fleets, surgical robot builders, and simulation vendors.",
         "What becomes cheap: realistic video demos that have no grounding in solid contact physics."
       ],

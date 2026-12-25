@@ -547,7 +547,26 @@ def build_presenter(deck: dict[str, Any], limit_counts: dict[str, int], labs: li
     prefix = "../"
     fig_n = 1
     first = slides[0]
-    opening = deck.get("opening") or deck.get("subtitle", "")
+    raw_opening = str(deck.get("opening") or deck.get("subtitle", "")).strip()
+    is_review_gate_line = (
+        raw_opening.startswith("**Review Gate:**")
+        or "review_status:" in raw_opening
+        or "Draft — awaiting human review" in raw_opening
+    )
+    if is_review_gate_line:
+        clean_sub = str(deck.get("subtitle") or "").strip()
+        sub_is_gate = (
+            not clean_sub
+            or clean_sub.startswith("**Review Gate:**")
+            or "review_status:" in clean_sub
+            or "Draft — awaiting human review" in clean_sub
+        )
+        opening_html = (
+            (f'<p class="dv-opening">{inline(clean_sub)}</p>\n    ' if not sub_is_gate else "")
+            + '<p class="dv-opening"><span class="hk-pill">Draft — awaiting human review</span></p>'
+        )
+    else:
+        opening_html = f'<p class="dv-opening">{inline(raw_opening)}</p>'
     link, words = next_step(deck, prefix)
     minutes = deck.get("duration_min")
     meta = [f"{total} slides", f"about {minutes} minutes" if minutes else "", f"For: {deck.get('audience', '')}"]
@@ -562,7 +581,7 @@ def build_presenter(deck: dict[str, Any], limit_counts: dict[str, int], labs: li
   <div class="dv-slide__text">
     <p class="hk-kicker"><span>1 / {total}</span></p>
     <h1 id="s1-h" class="dv-title">{inline(deck['title'])}</h1>
-    <p class="dv-opening">{inline(opening)}</p>
+    {opening_html}
     {_bullets(first.get('bullets', []))}
     <p class="dv-acts"><a class="dv-btn" href="#s2">Next slide</a><button class="dv-btn dv-btn--line" type="button" data-present hidden>Present full screen</button></p>
   </div>

@@ -112,7 +112,7 @@ review_status: draft_awaiting_meaning_review
 
 - **Who Pays:** Drug makers, battery and semiconductor manufacturers, energy grids, insurers, and agricultural firms exposed to extreme weather.
 - **Plain Unit Economics:** Suppose 1 failed late-stage drug trial costs $200,000,000. Catching 1 bad candidate early via cell assays saves $200,000,000 against a $2,000,000 screen.
-- **Where Durable Value Sits:** Open shape predictors commoditize virtual screening. Durable value sits in proprietary failed-batch datasets, calibrated robotic wet labs, and certified physics-checked forecasts.
+- **Where Durable Value Sits:** Open shape predictors turn into cheap look-alikes virtual screening. Durable value sits in proprietary failed-batch datasets, calibrated robotic wet labs, and certified physics-checked forecasts.
 - **Build vs. Buy:** Mid-size labs should buy cloud weather and shape tools, while building private wet-lab assay data tied to their own target molecules.
 - **Concrete Product Wedges:** Automated furnace recipe planners, physics-guarded extreme storm risk feeds for insurers, and closed-loop contract wet-lab testing services.
 

@@ -698,6 +698,152 @@ def _v09_chart() -> str:
     )
 
 
+# ---------------------------------------------------------------------------
+# 10 · Overall Platform System Design & Six Reusable Modular Building Blocks
+# ---------------------------------------------------------------------------
+def _v10_diagram() -> str:
+    # End-to-end 6-block modular architecture diagram in exact Sense-to-Silicon drafting style
+    blocks = [
+        (22, 62, "BLOCK 01", "Pinned Source Library", "Exact file + SHA-256", SAND, LINE, INK),
+        (238, 62, "BLOCK 02", "Memory-Aware Router", "4-bit + shared prompt pool", SAND, LINE, INK),
+        (454, 62, "BLOCK 03", "Exact Pass-Fail Checker", "Code / math / rule test", ESPRESSO, ESPRESSO, PAPER),
+        (22, 166, "BLOCK 04", "Outside Permission Lock", "Blocks unsafe actions", RUST_BG, RUST, RUST),
+        (238, 166, "BLOCK 05", "Live Sensor & Fail Log", "Force caps + dead-end log", SAND, LINE, INK),
+        (454, 166, "BLOCK 06", "Majority-Vote & Slices", "0 double writes / false alarms", ESPRESSO, ESPRESSO, PAPER),
+    ]
+    parts = []
+    for x, y, code, title, sub, bg, bd, fg in blocks:
+        sub_c = "#e3b98f" if bg == ESPRESSO else SOFT
+        code_c = "#e3b98f" if bg == ESPRESSO else (RUST if bg == RUST_BG else SOFT)
+        parts.append(
+            f'<rect x="{x}" y="{y}" width="204" height="76" rx="4" fill="{bg}" stroke="{bd}" stroke-width="1.5"/>'
+            f'<text x="{x+12}" y="{y+20}" fill="{code_c}" font-family="JetBrains Mono,monospace" font-size="9.5" font-weight="500">{code}</text>'
+            f'<text x="{x+12}" y="{y+40}" fill="{fg}" font-family="Inter Tight,sans-serif" font-size="12.5" font-weight="600">{_html.escape(title)}</text>'
+            f'<text x="{x+12}" y="{y+58}" fill="{sub_c}" font-family="Inter Tight,sans-serif" font-size="10.5">{_html.escape(sub)}</text>'
+        )
+    # Arrows connecting top row 1 -> 2 -> 3, then down to 4 -> 5 -> 6
+    parts.extend([
+        f'<line x1="226" y1="100" x2="234" y2="100" stroke="{INK}" stroke-width="1.6" marker-end="url(#arr-ink)"/>',
+        f'<line x1="442" y1="100" x2="450" y2="100" stroke="{INK}" stroke-width="1.6" marker-end="url(#arr-ink)"/>',
+        f'<path d="M556 138 L556 152 L124 152 L124 162" fill="none" stroke="{RUST}" stroke-width="1.6" marker-end="url(#arr-rust)"/>',
+        f'<line x1="226" y1="204" x2="234" y2="204" stroke="{INK}" stroke-width="1.6" marker-end="url(#arr-ink)"/>',
+        f'<line x1="442" y1="204" x2="450" y2="204" stroke="{INK}" stroke-width="1.6" marker-end="url(#arr-ink)"/>',
+        f'<rect x="22" y="256" width="636" height="32" rx="4" fill="{SAND}" stroke="{LINE}"/>',
+        f'<text x="340" y="276" text-anchor="middle" fill="{INK}" font-family="Inter Tight,sans-serif" font-size="11.5" font-weight="500">'
+        f'Every connected product (Support · Coding · Finance · Lab · Ops) plugs into all 6 blocks via clean boundaries.</text>',
+    ])
+    return _svg_wrap(
+        "Six reusable modular platform building blocks wired end to end",
+        "FIG. 10A",
+        "End-to-End Platform System Design: Six Reusable Modular Blocks",
+        "Each block solves one of the six physical or logical limits once, so new products inherit verified speed, safety, and state integrity on day one.",
+        "".join(parts),
+        h=302,
+    )
+
+
+def _v10_chart() -> str:
+    # Worked example: 5 separate AI apps built from scratch (100 engineer-weeks, 3 apps leaking) vs shared 6-block platform (39 weeks, 0 leaks)
+    parts = [
+        f'<text x="24" y="64" fill="{SOFT}" font-family="JetBrains Mono,monospace" font-size="10">WORKED EXAMPLE · LAUNCHING 5 LIVE AI PRODUCTS (ENGINEER-WEEKS &amp; TOOL LEAKS)</text>',
+        f'<line x1="224" y1="80" x2="224" y2="220" stroke="{LINE}" stroke-width="1.3"/>',
+        # Row 1: 5 separate apps
+        f'<text x="214" y="106" text-anchor="end" fill="{RUST}" font-family="Inter Tight,sans-serif" font-size="11.5" font-weight="600">5 one-off stacks (20 wks each)</text>',
+        f'<rect x="224" y="90" width="320" height="24" rx="2" fill="{RUST}"/>',
+        f'<text x="552" y="106" fill="{RUST}" font-family="JetBrains Mono,monospace" font-size="10.5" font-weight="600">100 weeks</text>',
+        f'<text x="234" y="128" fill="{SOFT}" font-family="Inter Tight,sans-serif" font-size="10.5">Result: 3 of 5 apps still leak 1% of untrusted tool calls</text>',
+        # Row 2: Shared 6-block platform
+        f'<text x="214" y="168" text-anchor="end" fill="{INK}" font-family="Inter Tight,sans-serif" font-size="11.5" font-weight="600">Shared 6-block platform</text>',
+        f'<rect x="224" y="152" width="77" height="24" rx="2" fill="{ESPRESSO}"/>',
+        f'<rect x="301" y="152" width="48" height="24" rx="2" fill="{SAND}" stroke="{ESPRESSO}"/>',
+        f'<text x="357" y="168" fill="{INK}" font-family="JetBrains Mono,monospace" font-size="10.5" font-weight="600">39 weeks (24 core + 5×3 wiring · 61% less work)</text>',
+        f'<text x="234" y="190" fill="{ESPRESSO}" font-family="Inter Tight,sans-serif" font-size="10.5" font-weight="500">Result: 0 unauthorized tool calls across all 5 apps + shared prompt reuse</text>',
+    ]
+    return _svg_wrap(
+        "Comparison of engineering weeks and safety leaks across 5 one-off stacks versus one shared six-block platform",
+        "FIG. 10B",
+        "Worked Example: 61% Less Engineering Work and Zero Tool Leaks Across 5 Apps",
+        "Building six shared modular blocks once (24 weeks) and wiring five apps (3 weeks each) beats rebuilding five separate stacks (100 weeks).",
+        "".join(parts),
+        h=232,
+    )
+
+
+# ---------------------------------------------------------------------------
+# 11 · State of the Field, Major Trends, Subtrends & 2026-2031 Keynote
+# ---------------------------------------------------------------------------
+def _v11_diagram() -> str:
+    # 6 Major Trends & Subtrends Conference Map
+    rows = [
+        ("1. Verifiable Reasoning", "Exact code/math test rooms · Discard bad paths before saving", True),
+        ("2. Memory-First Silicon", "4-bit weights · Shared prompt pools · Split read/write chips", True),
+        ("3. Soft Physical Control", "Compliant grips · 20–50 Hz camera re-checks · Force caps", False),
+        ("4. Checked Code & Locks", "Auto-test gates before review · Hard outside tool locks", True),
+        ("5. Law-Guided Science", "Built-in rotation & energy laws · Private failed-run logs", False),
+        ("6. Stable Agent Markets", "Staggered timers · Slice checks · Majority-vote logs", False),
+    ]
+    parts = [
+        f'<text x="24" y="60" fill="{SOFT}" font-family="JetBrains Mono,monospace" font-size="9.5">MAJOR FIELD TREND</text>',
+        f'<text x="228" y="60" fill="{SOFT}" font-family="JetBrains Mono,monospace" font-size="9.5">ACTIVE SUBTRENDS SHIPPING NOW</text>',
+        f'<line x1="24" y1="68" x2="656" y2="68" stroke="{LINE}"/>',
+    ]
+    y = 78
+    for trend, subs, focal in rows:
+        bg = RUST_BG if focal else SAND
+        bd = RUST if focal else LINE
+        tc = RUST if focal else INK
+        parts.append(
+            f'<rect x="24" y="{y}" width="192" height="28" rx="3" fill="{bg}" stroke="{bd}"/>'
+            f'<text x="34" y="{y+18}" fill="{tc}" font-family="Inter Tight,sans-serif" font-size="11.5" font-weight="600">{_html.escape(trend)}</text>'
+            f'<rect x="224" y="{y}" width="432" height="28" rx="3" fill="{PAPER}" stroke="{LINE}"/>'
+            f'<text x="236" y="{y+18}" fill="{INK}" font-family="Inter Tight,sans-serif" font-size="11">{_html.escape(subs)}</text>'
+        )
+        y += 34
+    return _svg_wrap(
+        "Map of six major AI trends and concrete subtrends reshaping the field",
+        "FIG. 11A",
+        "State of the Field: Six Major Trends and Their Active Subtrends",
+        "Rust highlights the three fastest-shipping commercial shifts today (exact checkers, memory-first serving, and outside tool locks).",
+        "".join(parts),
+        h=292,
+    )
+
+
+def _v11_chart() -> str:
+    # Worked example: $10M spent on slightly larger raw model (71% -> 74%, 2x cost) vs $10M on 4-bit + checkers + locks (71% -> 92%, 4-9x lower cost)
+    parts = [
+        f'<text x="24" y="62" fill="{SOFT}" font-family="JetBrains Mono,monospace" font-size="10">WORKED EXAMPLE · HOW $10M SPEND MOVES VERIFIED PASS RATE &amp; UNIT COST</text>',
+        f'<line x1="236" y1="78" x2="236" y2="218" stroke="{LINE}" stroke-width="1.3"/>',
+        # Baseline
+        f'<text x="226" y="104" text-anchor="end" fill="{INK}" font-family="Inter Tight,sans-serif" font-size="11.5">2026 baseline (unchecked)</text>',
+        f'<rect x="236" y="90" width="178" height="22" rx="2" fill="{SAND}" stroke="{LINE}"/>',
+        f'<text x="422" y="105" fill="{SOFT}" font-family="JetBrains Mono,monospace" font-size="10.5">71% pass · 1.0× cost</text>',
+        # Spend $10M on bigger raw model
+        f'<text x="226" y="148" text-anchor="end" fill="{RUST}" font-family="Inter Tight,sans-serif" font-size="11.5" font-weight="600">$10M on bigger raw model</text>',
+        f'<rect x="236" y="134" width="186" height="22" rx="2" fill="{RUST}"/>',
+        f'<text x="430" y="149" fill="{RUST}" font-family="JetBrains Mono,monospace" font-size="10.5" font-weight="600">74% pass · 2.0× cost</text>',
+        # Spend $10M on checkers + memory-first + locks
+        f'<text x="226" y="192" text-anchor="end" fill="{INK}" font-family="Inter Tight,sans-serif" font-size="11.5" font-weight="600">$10M on checkers + 4-bit + locks</text>',
+        f'<rect x="236" y="178" width="232" height="22" rx="2" fill="{ESPRESSO}"/>',
+        f'<text x="476" y="193" fill="{ESPRESSO}" font-family="JetBrains Mono,monospace" font-size="10.5" font-weight="600">92% pass · 4–9× less</text>',
+        # Bottom roadmap bar
+        f'<rect x="24" y="230" width="204" height="32" rx="3" fill="{SAND}" stroke="{LINE}"/>'
+        f'<text x="126" y="250" text-anchor="middle" fill="{INK}" font-family="JetBrains Mono,monospace" font-size="9.5">2026–27: Memory &amp; Checkers</text>',
+        f'<rect x="238" y="230" width="204" height="32" rx="3" fill="{RUST_BG}" stroke="{RUST}"/>'
+        f'<text x="340" y="250" text-anchor="middle" fill="{RUST}" font-family="JetBrains Mono,monospace" font-size="9.5" font-weight="600">2028–29: Power &amp; Tool Locks</text>',
+        f'<rect x="452" y="230" width="204" height="32" rx="3" fill="{ESPRESSO}"/>'
+        f'<text x="554" y="250" text-anchor="middle" fill="{PAPER}" font-family="JetBrains Mono,monospace" font-size="9.5">2030–31: Closed-Loop Labs</text>',
+    ]
+    return _svg_wrap(
+        "Comparison of $10M spent on larger raw models versus memory-first serving, exact checkers, and outside locks, plus 2026-2031 roadmap",
+        "FIG. 11B",
+        "Where $10M Delivers Real Gains — and the 2026–2031 Shift Roadmap",
+        "Investing in exact checkers, 4-bit memory reuse, and outside permission locks lifts verified pass rate to 92% while cutting cost 4–9×.",
+        "".join(parts),
+        h=278,
+    )
+
+
 VISUALS_BY_CODE: dict[str, tuple[str, str]] = {
     "WP-00": (_v00_diagram(), _v00_chart()),
     "WP-01": (_v01_diagram(), _v01_chart()),
@@ -709,6 +855,8 @@ VISUALS_BY_CODE: dict[str, tuple[str, str]] = {
     "WP-07": (_v07_diagram(), _v07_chart()),
     "WP-08": (_v08_diagram(), _v08_chart()),
     "WP-09": (_v09_diagram(), _v09_chart()),
+    "WP-10": (_v10_diagram(), _v10_chart()),
+    "WP-11": (_v11_diagram(), _v11_chart()),
 }
 
 

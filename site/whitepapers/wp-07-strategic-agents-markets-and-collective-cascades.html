@@ -1,106 +1,279 @@
 <!doctype html>
 <html lang="en">
 <head>
-<meta charset="utf-8"/>
-<meta name="viewport" content="width=device-width,initial-scale=1"/>
-<title>Automated Agents Copying Shared Signals Trigger Sudden Market Swings — Frontier Signal Atlas</title>
-<style>
-@font-face { font-family:'Fraunces'; src:url('../s2s/fonts/fraunces-latin-400-normal.woff2') format('woff2'); font-weight:400 700; font-style:normal; font-display:swap; }
-@font-face { font-family:'Fraunces'; src:url('../s2s/fonts/fraunces-latin-400-italic.woff2') format('woff2'); font-weight:400 700; font-style:italic; font-display:swap; }
-@font-face { font-family:'Inter Tight'; src:url('../s2s/fonts/inter-tight-latin-400-normal.woff2') format('woff2'); font-weight:400; font-style:normal; font-display:swap; }
-@font-face { font-family:'Inter Tight'; src:url('../s2s/fonts/inter-tight-latin-500-normal.woff2') format('woff2'); font-weight:500 700; font-style:normal; font-display:swap; }
-@font-face { font-family:'JetBrains Mono'; src:url('../s2s/fonts/jetbrains-mono-latin-400-normal.woff2') format('woff2'); font-weight:400; font-style:normal; font-display:swap; }
-@font-face { font-family:'JetBrains Mono'; src:url('../s2s/fonts/jetbrains-mono-latin-500-normal.woff2') format('woff2'); font-weight:500 700; font-style:normal; font-display:swap; }
-
-:root {
-  --page: #f4ede1;
-  --paper: #fbf8f2;
-  --sand: #ece4d5;
-  --line: #dccfba;
-  --ink: #211a16;
-  --espresso: #3a2e26;
-  --ink-soft: #5e5045;
-  --rust: #9b4019;
-  --rust-bg: #f7ebe3;
-  --peach: #e3b98f;
-  --serif: 'Fraunces', Georgia, serif;
-  --sans: 'Inter Tight', -apple-system, BlinkMacSystemFont, sans-serif;
-  --mono: 'JetBrains Mono', ui-monospace, monospace;
-}
-* { box-sizing: border-box; }
-html, body { margin: 0; padding: 0; background: var(--page); color: var(--ink); font-family: var(--sans); font-size: 16px; line-height: 1.62; -webkit-font-smoothing: antialiased; }
-a { color: var(--rust); text-decoration: none; }
-a:hover { text-decoration: underline; }
-.topbar { background: var(--ink); color: var(--paper); border-bottom: 1px solid #3a2e26; position: sticky; top: 0; z-index: 40; }
-.topbar__inner { max-width: 1120px; margin: 0 auto; padding: 12px 24px; display: flex; align-items: center; justify-content: space-between; gap: 16px; flex-wrap: wrap; }
-.brand { font-family: var(--serif); font-size: 18px; color: var(--paper); letter-spacing: -0.01em; }
-.brand:hover { text-decoration: none; color: var(--peach); }
-.nav { display: flex; gap: 18px; align-items: center; flex-wrap: wrap; }
-.nav a { color: #d8cbba; font-size: 13.5px; font-weight: 500; }
-.nav a:hover, .nav a.active { color: var(--paper); text-decoration: none; }
-.nav a.active { border-bottom: 2px solid var(--peach); padding-bottom: 2px; }
-.eyebrow { font-family: var(--mono); font-size: 11px; letter-spacing: 0.11em; text-transform: uppercase; color: var(--rust); margin: 0 0 8px; }
-.wrap { max-width: 960px; margin: 0 auto; padding: 36px 24px 72px; }
-.wrap--wide { max-width: 1120px; }
-.sheet { background: var(--paper); border: 1px solid var(--line); border-radius: 6px; padding: 32px 36px; margin-bottom: 24px; }
-.sheet--espresso { background: var(--ink); color: var(--paper); border-color: var(--espresso); }
-.sheet--espresso .eyebrow { color: var(--peach); }
-.sheet--espresso h1, .sheet--espresso h2 { color: var(--paper); }
-.sheet--espresso p { color: #dfd4c5; }
-h1 { font-family: var(--serif); font-weight: 400; font-size: clamp(28px, 3.6vw, 42px); line-height: 1.16; letter-spacing: -0.018em; margin: 0 0 14px; color: var(--ink); }
-h2 { font-family: var(--serif); font-weight: 400; font-size: clamp(21px, 2.3vw, 27px); line-height: 1.24; letter-spacing: -0.01em; margin: 0 0 8px; color: var(--ink); }
-.lede { font-size: 18px; line-height: 1.55; color: var(--ink-soft); margin: 0 0 18px; max-width: 72ch; }
-.subhead { font-family: var(--serif); font-style: italic; font-size: 16.5px; color: var(--ink-soft); margin: 0 0 18px; }
-.actions { display: flex; gap: 10px; flex-wrap: wrap; margin-top: 18px; }
-.btn { display: inline-flex; align-items: center; gap: 7px; padding: 9px 16px; border-radius: 4px; font-size: 13.5px; font-weight: 500; border: 1px solid var(--line); background: var(--paper); color: var(--ink); }
-.btn:hover { background: var(--sand); text-decoration: none; }
-.btn--primary { background: var(--rust); border-color: var(--rust); color: var(--paper); }
-.btn--primary:hover { background: #7f3212; color: var(--paper); }
-.btn--dark { background: var(--espresso); border-color: var(--espresso); color: var(--paper); }
-.btn--dark:hover { background: #211a16; color: var(--paper); }
-.callout { background: var(--sand); border: 1px solid var(--line); border-left: 3.5px solid var(--rust); border-radius: 4px; padding: 16px 20px; margin: 18px 0; }
-.callout--careful { background: var(--rust-bg); border-color: #e4c6b5; border-left-color: var(--espresso); }
-.callout__label { font-family: var(--mono); font-size: 10.5px; letter-spacing: 0.1em; text-transform: uppercase; color: var(--rust); margin: 0 0 6px; font-weight: 500; }
-.callout--careful .callout__label { color: var(--espresso); }
-.callout p { margin: 0; font-size: 15px; line-height: 1.58; }
-.s2s-fig { margin: 22px 0; }
-.s2s-figcap { font-size: 13px; color: var(--ink-soft); margin-top: 8px; line-height: 1.48; font-family: var(--sans); }
-.kv-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 14px; margin-top: 14px; }
-.kv-card { background: var(--sand); border: 1px solid var(--line); border-radius: 4px; padding: 14px 16px; }
-.kv-card__k { font-family: var(--mono); font-size: 10.5px; text-transform: uppercase; letter-spacing: 0.08em; color: var(--rust); margin: 0 0 6px; font-weight: 500; }
-.kv-card__v { margin: 0; font-size: 14.5px; line-height: 1.52; color: var(--ink); }
-.why-list { display: flex; flex-direction: column; gap: 12px; margin-top: 14px; }
-.why-item { display: grid; grid-template-columns: 36px 1fr; gap: 14px; background: var(--sand); border: 1px solid var(--line); border-radius: 4px; padding: 14px 16px; }
-.why-num { font-family: var(--mono); font-size: 12px; font-weight: 500; width: 32px; height: 32px; border-radius: 4px; background: var(--espresso); color: var(--paper); display: flex; align-items: center; justify-content: center; }
-.why-q { font-weight: 600; color: var(--ink); margin: 0 0 4px; font-size: 15px; }
-.why-a { margin: 0; color: var(--ink-soft); font-size: 14.5px; line-height: 1.54; }
-code { font-family: var(--mono); font-size: 0.88em; background: var(--sand); padding: 1px 5px; border-radius: 3px; }
-.footer { border-top: 1px solid var(--line); margin-top: 40px; padding-top: 18px; font-size: 13px; color: var(--ink-soft); display: flex; justify-content: space-between; flex-wrap: wrap; gap: 10px; }
-@media print {
-  .topbar, .actions, .deck-controls { display: none !important; }
-  body { background: #fbf8f2; }
-  .sheet { break-inside: avoid; border: 1px solid #dccfba; }
-}
-</style>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Why Smart Agents Copying Each Other Trigger Sudden Market Cascades · Frontier Signal Atlas</title>
+  <link rel="stylesheet" href="../style.css" />
+  <link rel="stylesheet" href="../signal-desk-theme.css" />
+  <script defer src="../cmd-palette.js"></script>
 </head>
 <body>
-<header class="topbar"><div class="topbar__inner"><a class="brand" href="../index.html">Frontier Signal Atlas</a><nav class="nav" aria-label="Primary"><a href="../index.html" class="">Topics</a><a href="../whitepapers.html" class="active">Whitepapers</a><a href="../decks.html" class="">Decks</a><a href="../press-kit.html" class="">Press Kit</a></nav></div></header>
-<main class="wrap">
-  <article class="sheet sheet--espresso">
-    <p class="eyebrow">MARKETS &amp; SWINGS · PLAIN-ENGLISH WHITEPAPER</p>
-    <h1>Automated Agents Copying Shared Signals Trigger Sudden Market Swings</h1>
-    <p class="lede" style="color:#e7dccb;">When hundreds of fast programs react to the same delayed prices or copy each other, small random bumps multiply into sudden crashes or synchronized price locks.</p>
-    <div class="actions">
-      <a class="btn btn--primary" href="../decks/deck-07-strategic-agents-and-market-swings.html">Open Matching Slide Deck &#8594;</a>
-      <a class="btn" href="../whitepapers.html">All Whitepapers</a>
-      <a class="btn" href="../decks.html">All Slide Decks</a>
-    </div>
-  </article>
-  <section class="sheet"><h2>Fast Mutual Reactions Turn Tiny Price Noise Into System-Wide Swings</h2><p class="subhead">Pricing, trading, or routing rules that look safe for one agent alone create sudden crashes or synchronized high prices at computer speed.</p><div class="callout"><div class="callout__label">The Core Question</div><p><strong>Why can individually sensible agents copying shared signals suddenly lock a whole market into a bad outcome?</strong></p></div><p>When every automated agent adjusts its price or bid by watching nearby agents, small random moves compound back and forth until the whole group shifts together. Unverified promises break whenever cutting corners pays more. Truthful clearing rules, held deposits, and early slowdown monitors stop runaway swings before lock-in.</p><figure class="s2s-fig"><svg viewBox="0 0 680 198" width="100%" role="img" aria-label="Diagram of 1,000 pricing bots reacting to a 5-minute-old report and triggering a market swing" style="display:block;width:100%;height:auto;background:#fbf8f2;border:1px solid #dccfba;border-radius:4px;"><defs><marker id="arr-ink" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M1 1.5 L8.5 5 L1 8.5" fill="none" stroke="#211a16" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></marker><marker id="arr-rust" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M1 1.5 L8.5 5 L1 8.5" fill="none" stroke="#9b4019" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></marker><pattern id="s2s-hatch" width="7" height="7" patternUnits="userSpaceOnUse" patternTransform="rotate(45)"><line x1="0" y1="0" x2="0" y2="7" stroke="#dccfba" stroke-width="1.4"/></pattern></defs><rect x="16" y="14" width="54" height="18" rx="2" fill="#ece4d5" stroke="#dccfba"/><text x="43" y="26.5" text-anchor="middle" fill="#211a16" font-family="JetBrains Mono,monospace" font-size="9.5" font-weight="500">FIG. 07A</text><text x="80" y="27.5" fill="#211a16" font-family="Fraunces,Georgia,serif" font-size="14">How 1,000 Reasonable Bots Trigger a Sudden Price Cascade</text><line x1="16" y1="40" x2="664" y2="40" stroke="#dccfba" stroke-width="1"/><rect x="24" y="84" width="144" height="68" rx="4" fill="#ece4d5" stroke="#dccfba"/><text x="96" y="112" text-anchor="middle" fill="#211a16" font-family="Inter Tight,sans-serif" font-size="12" font-weight="600">1% Demand Dip</text><text x="96" y="132" text-anchor="middle" fill="#5e5045" font-family="Inter Tight,sans-serif" font-size="10.5">5-minute-old report</text><line x1="168" y1="118" x2="216" y2="118" stroke="#9b4019" stroke-width="1.6" marker-end="url(#arr-rust)"/><rect x="222" y="64" width="204" height="108" rx="4" fill="#f7ebe3" stroke="#9b4019" stroke-width="1.6"/><text x="324" y="90" text-anchor="middle" fill="#9b4019" font-family="Inter Tight,sans-serif" font-size="12" font-weight="600">1,000 Bots Share One Rule</text><text x="324" y="112" text-anchor="middle" fill="#211a16" font-family="Inter Tight,sans-serif" font-size="10.5">Every bot cuts price by 2%</text><text x="324" y="130" text-anchor="middle" fill="#211a16" font-family="Inter Tight,sans-serif" font-size="10.5">at the exact same minute</text><text x="324" y="152" text-anchor="middle" fill="#9b4019" font-family="JetBrains Mono,monospace" font-size="9.5">Synchronized stampede</text><line x1="426" y1="118" x2="474" y2="118" stroke="#9b4019" stroke-width="1.6" marker-end="url(#arr-rust)"/><rect x="480" y="76" width="176" height="84" rx="4" fill="#3a2e26"/><text x="568" y="106" text-anchor="middle" fill="#fbf8f2" font-family="Inter Tight,sans-serif" font-size="12" font-weight="600">Sudden Price Crash</text><text x="568" y="128" text-anchor="middle" fill="#e3b98f" font-family="Inter Tight,sans-serif" font-size="10.5">Circuit breakers &amp; staggered</text><text x="568" y="144" text-anchor="middle" fill="#e3b98f" font-family="Inter Tight,sans-serif" font-size="10.5">delays break the wave</text></svg><figcaption class="s2s-figcap">Each bot&#x27;s 2% price cut looks harmless in isolation. When 1,000 bots read the same delayed report together, their combined move shakes the market.</figcaption></figure><div class="callout"><div class="callout__label">Worked Example · By the Numbers</div><p>Suppose 1,000 automated pricing bots each cut prices by 2% whenever they see an inventory report that is 5 minutes old. A tiny 1% demand dip triggers all 1,000 bots to cut together before the updated demand figure arrives, knocking prices down 15% in seconds and wiping out margins. Adding a 1% per-minute rate cap and an automatic 30-second pause switch stops the overshoot before a flash crash forms.</p></div><figure class="s2s-fig"><svg viewBox="0 0 680 256" width="100%" role="img" aria-label="Price trajectory showing steady market with staggered rules versus synchronized bot overshoot" style="display:block;width:100%;height:auto;background:#fbf8f2;border:1px solid #dccfba;border-radius:4px;"><defs><marker id="arr-ink" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M1 1.5 L8.5 5 L1 8.5" fill="none" stroke="#211a16" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></marker><marker id="arr-rust" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M1 1.5 L8.5 5 L1 8.5" fill="none" stroke="#9b4019" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></marker><pattern id="s2s-hatch" width="7" height="7" patternUnits="userSpaceOnUse" patternTransform="rotate(45)"><line x1="0" y1="0" x2="0" y2="7" stroke="#dccfba" stroke-width="1.4"/></pattern></defs><rect x="16" y="14" width="54" height="18" rx="2" fill="#ece4d5" stroke="#dccfba"/><text x="43" y="26.5" text-anchor="middle" fill="#211a16" font-family="JetBrains Mono,monospace" font-size="9.5" font-weight="500">FIG. 07B</text><text x="80" y="27.5" fill="#211a16" font-family="Fraunces,Georgia,serif" font-size="14">Price Stability Under Staggered Rules vs. Synchronized Bot Cuts</text><line x1="16" y1="40" x2="664" y2="40" stroke="#dccfba" stroke-width="1"/><line x1="72" y1="64" x2="72" y2="216" stroke="#211a16" stroke-width="1.2"/><line x1="72" y1="216" x2="626" y2="216" stroke="#211a16" stroke-width="1.2"/><line x1="72" y1="100" x2="626" y2="100" stroke="#dccfba" stroke-dasharray="3 3"/><text x="64" y="104" text-anchor="end" fill="#5e5045" font-family="JetBrains Mono,monospace" font-size="9.5">$100</text><text x="64" y="219" text-anchor="end" fill="#5e5045" font-family="JetBrains Mono,monospace" font-size="9.5">$75</text><text x="110" y="234" text-anchor="middle" fill="#211a16" font-family="JetBrains Mono,monospace" font-size="9.5">0 min</text><text x="275" y="234" text-anchor="middle" fill="#211a16" font-family="JetBrains Mono,monospace" font-size="9.5">5 min (report)</text><text x="440" y="234" text-anchor="middle" fill="#211a16" font-family="JetBrains Mono,monospace" font-size="9.5">10 min</text><text x="595" y="234" text-anchor="middle" fill="#211a16" font-family="JetBrains Mono,monospace" font-size="9.5">15 min</text><polyline fill="none" stroke="#3a2e26" stroke-width="2.4" points="110,100 275,104 440,106 595,105"/><text x="432" y="92" fill="#3a2e26" font-family="Inter Tight,sans-serif" font-size="11" font-weight="600">Staggered timers + circuit breaker</text><polyline fill="none" stroke="#9b4019" stroke-width="2.8" points="110,100 275,104 345,148 440,198 525,134 595,186"/><circle cx="440" cy="198" r="4.5" fill="#9b4019"/><text x="448" y="206" fill="#9b4019" font-family="Inter Tight,sans-serif" font-size="11" font-weight="600">1,000 synced bots overshoot (-18%)</text></svg><figcaption class="s2s-figcap">A tiny 1% demand dip stays calm under staggered updates, but explodes into an 18% whiplash when bots copy the same 5-minute signal.</figcaption></figure><div class="callout callout--careful"><div class="callout__label">Careful · Where This Breaks</div><p>Rate caps and pause switches only protect the channels they govern; if agents also react to an unmonitored external feed, hidden coupling can still build up.</p></div></section><section class="sheet"><h2>Shared Blind Spots and Delayed Signals Turn Small Shocks Into Swings</h2><p class="subhead">Why identical base models reacting to the same delayed price or demand feed move in lockstep.</p><div class="kv-grid"><div class="kv-card"><div class="kv-card__k">Why It Is a Problem</div><p class="kv-card__v">When thousands of automated pricing, trading, or routing programs react to each other at computer speed, rules that look safe alone can trigger sudden jams, sharp price drops, or synchronized price fixing.</p></div><div class="kv-card"><div class="kv-card__k">Why It Is Hard</div><p class="kv-card__v">Testing one program alone in a quiet room hides group tipping points. When many programs share the same stored weights or react to delayed market numbers, their moves align and amplify small shocks.</p></div><div class="kv-card"><div class="kv-card__k">What Works Today</div><p class="kv-card__v">Enforcing truthful clearing rules, held security deposits, speed limits, and automatic pause switches aligns each program&#x27;s payoff with group stability. Stress-testing whole groups together exposes sudden tipping points before live money or services are at risk.</p></div></div></section><section class="sheet"><h2>Why Individually Sensible Rules Still Destabilize Automated Markets</h2><p class="subhead">Tracing how fast mutual reactions and delayed price feeds turn small noise into sudden group failures.</p><div class="why-list"><div class="why-item"><div class="why-num">01</div><div><p class="why-q">Why can a group of well-tested pricing or routing programs crash a market together?</p><p class="why-a">Each program treats the rest of the market as fixed background. It ignores how its own price cut or order changes the next move of every other program watching the same feed.</p></div></div><div class="why-item"><div class="why-num">02</div><div><p class="why-q">Why do automated market crashes happen suddenly instead of building up slowly?</p><p class="why-a">When each agent reacts by moving slightly further than its neighbors, small random bumps multiply every round. Once linked reactions cross that amplification threshold, minor noise drives a rapid runaway swing.</p></div></div><div class="why-item"><div class="why-num">03</div><div><p class="why-q">Why do agents built from the same base program raise group crash risk?</p><p class="why-a">Programs built from the same stored weights share the exact same decision thresholds and errors. When a market signal crosses that threshold, hundreds of separate accounts buy, sell, or reprice in the same direction at once.</p></div></div><div class="why-item"><div class="why-num">04</div><div><p class="why-q">Why do delayed price feeds make automated market swings much wider?</p><p class="why-a">A program reading a 2-second-old shortage keeps buying even after supply has already caught up. By the time updated numbers arrive, the group has overshot far past the real balance point and swings hard the opposite way.</p></div></div><div class="why-item"><div class="why-num">05</div><div><p class="why-q">Why do unverified promises fail unless clearing rules and deposits enforce honest bids?</p><p class="why-a">Delayed feedback destabilizes timing while misaligned payoffs reward breaking cheap promises. Without truthful clearing rules, held deposits, and automatic pause switches, individually profitable moves push the whole group into crashes or locked high prices.</p></div></div></div></section><section class="sheet"><h2>Automatic Market Pauses Cannot Predict Sudden Outside Supply Shocks</h2><p class="subhead">The exact multi-agent stress test that would disprove truthful clearing rules and slowdown brakes.</p><div class="kv-grid"><div class="kv-card"><div class="kv-card__k">What Changed</div><p class="kv-card__v">Modern multi-agent marketplaces replace unverified side promises with truthful clearing rules, held-deposit settlement, and slowdown monitors that watch how fast small price bumps fade.</p></div><div class="kv-card"><div class="kv-card__k">Direct Cause</div><p class="kv-card__v">Truthful clearing rules make honest bidding the highest-payoff move, while tracking slower recovery times and wider swings spots group lock-in steps before a crash hits.</p></div><div class="kv-card"><div class="kv-card__k">Why That Matters</div><p class="kv-card__v">It closes the payoff-mismatch gap where individually sensible automated moves cause collective crashes or synchronized high prices.</p></div><div class="kv-card"><div class="kv-card__k">Physical Reality</div><p class="kv-card__v">If 500 pricing programs each cut prices 2% on a 1-second-old dip, their combined orders create a deeper dip before the first wave clears.</p></div><div class="kv-card"><div class="kv-card__k">Where This Rule Stops</div><p class="kv-card__v">Early slowdown monitors can trigger false alarms or miss sudden outside demand shocks that did not build up through internal copying.</p></div><div class="kv-card"><div class="kv-card__k">What Would Prove This Wrong</div><p class="kv-card__v">If unverified side-promise markets with copying agents maintain honest clearing and zero runaway price spikes without clearing rules or pause switches, this limit does not bind.</p></div></div></section><section class="sheet"><h2>By 2031, Automated Marketplaces Enforce Clearing Rules, Deposits, and Pause Switches</h2><p class="subhead">Platforms and regulators mandate verifiable speed limits, dispute logs, and liability caps for automated commerce.</p><div class="kv-grid"><div class="kv-card"><div class="kv-card__k">What Changes First (2027–2028)</div><p class="kv-card__v">Automated pricing, procurement, ad-bidding, and compute-scheduling agents spread rapidly, pushing platforms to add early synchronization monitors and automatic pause switches.</p></div><div class="kv-card"><div class="kv-card__k">Next Slowest step (2028–2030)</div><p class="kv-card__v">Designing clearing rules that prevent independent agents from synchronizing into sudden price spikes, dry order books, or quiet price staying true to human goals becomes a core platform challenge.</p></div><div class="kv-card"><div class="kv-card__k">What Stays Hard Through 2031</div><p class="kv-card__v">Whenever many fast agents react to the same shared signals, small feedback delays still trigger sudden group swings unless explicit dampers and commitment rules sit inside the market.</p></div><div class="kv-card"><div class="kv-card__k">Everyday 2031 Picture</div><p class="kv-card__v">Digital marketplaces and cloud compute exchanges run with built-in stability meters, sealed-bid clearing rules, and automatic pause switches engineered for machine participants.</p></div></div></section><section class="sheet"><h2>Exchanges, Compute Markets, and Pricing Platforms Pay to Stop Flash Swings</h2><p class="subhead">Platform operators fund real-time synchronization monitors, deposit-backed clearing engines, and automatic pause controls.</p><div class="kv-grid"><div class="kv-card"><div class="kv-card__k">Who Buys</div><p class="kv-card__v">Cloud compute exchanges, travel and retail pricing platforms, financial trading venues, supply-chain procurement networks, and multi-agent platform operators.</p></div><div class="kv-card"><div class="kv-card__k">Winning Product Categories</div><p class="kv-card__v">Multi-agent stability monitors, truthful compute-auction engines, held-deposit clearing layers, and automatic crash-pause switches.</p></div><div class="kv-card"><div class="kv-card__k">Lasting Advantage vs. Commodity</div><p class="kv-card__v">Simple bidding bots turn into cheap everyday tools quickly; trusted clearinghouses and stability layers that keep entire agent markets from crashing build lasting network value.</p></div><div class="kv-card"><div class="kv-card__k">How Buyers Measure Value</div><p class="kv-card__v">Buyers pay to prevent costly flash swings, bot-driven margin drops, and failed automated settlements.</p></div></div></section>
-  <footer class="footer">
-    <span>Source: content/canonical/07-strategic-agents-markets-and-collective-cascades.md</span>
-    <span>Draft under human review · Plain-English First-Principles Edition</span>
-  </footer>
-</main>
+  <header class="topbar">
+    <a class="brand" href="../index.html">Frontier Signal Atlas</a>
+    <nav class="nav"><a href="../index.html" class="">Themes</a><a href="../whitepapers.html" class="active">Whitepapers</a><a href="../decks.html" class="">Slide Decks</a><a href="../labs.html" class="">Interactive Demos</a><a href="../world-models.html" class="">World Models</a><a href="../course-bridge.html" class="">Course Guides</a><a href="../matrix.html" class="">Compare Views</a><a href="../papers.html" class="">Papers</a></nav>
+  </header>
+  <section class="hero"><div class="hero-inner"><p class="eyebrow">Whitepaper · Incentive Or Proxy Gap</p>
+<h1>Why Smart Agents Copying Each Other Trigger Sudden Market Cascades</h1>
+<p class="lede">When independent automated agents copy the same signals or crowd the same market, small local errors amplify into sudden system-wide swings.</p>
+<div style="display:flex;flex-wrap:wrap;gap:0.6rem;margin-top:0.8rem;font-family:var(--font-ui,Inter,system-ui,sans-serif);">
+  <a class="pill" style="background:#9b4019;color:#fbf8f2;border-color:#9b4019;font-weight:700;" href="../pdf/whitepapers/wp-07-strategic-agents-markets-and-collective-cascades.pdf" target="_blank" rel="noopener">Download PDF</a>
+  <button class="pill" style="background:#fbf8f2;color:#211a16;border:1px solid #dccfba;cursor:pointer;" onclick="window.print()">Print Page</button>
+  <a class="pill" href="../whitepapers.html">&larr; All Whitepapers</a>
+  <a class="pill" href="../decks.html">Slide Decks &rarr;</a>
+</div></div></section>
+  <main class="wrap"><h2 style="margin-top:2rem;margin-bottom:0.25rem;">Smart Agents Copying Each Other Can Trigger Sudden Market Cascades</h2>
+<p style="margin:0 0 0.85rem;color:var(--muted);font-size:0.95rem;">Pricing, trading, or routing rules that look safe for one agent alone create crashes or quiet collusion at computer speed.</p>
+<div class="panel">
+  <p style="margin-top:0;"><strong>The Question:</strong> Why can smart agents copying each other suddenly lock a whole market into a bad outcome?</p>
+  <p style="margin-bottom:0;">When every agent adjusts its price or choice by watching its neighbors, small random jiggles echo back and forth until the whole crowd snaps into one herd. Cheap promises cannot hold trust when cutting corners pays more. Truthful auction rules and early-warning slowdown monitors break the cascade before lock-in.</p>
+</div>
+
+<h2 style="margin-top:2rem;margin-bottom:0.25rem;">How Coupled Automated Agents Amplify Small Shocks Into Market Jams</h2>
+<p style="margin:0 0 0.85rem;color:var(--muted);font-size:0.95rem;">Why circuit breakers, pacing delays, and collateral deposits stabilize multi-agent systems.</p>
+<div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(320px,1fr));gap:1rem;margin:1rem 0;">
+  <div><svg viewBox="0 0 560 330" role="img" aria-label="Linked Agents -&gt; Rule Clearinghouse -&gt; Automatic Pause Switch" class="iso25d-svg" xmlns="http://www.w3.org/2000/svg" style="width:100%;height:auto;display:block;border-radius:10px;background:linear-gradient(155deg,#fffdf9 0%,#faf6f0 55%,#f2e8da 100%);border:1px solid #d5c7b4;">
+  <defs>
+    <radialGradient id="isoGlow-cf5a31b6" cx="50%" cy="52%" r="54%">
+      <stop offset="0%" stop-color="#8c5c34" stop-opacity="0.10" />
+      <stop offset="100%" stop-color="#8c5c34" stop-opacity="0" />
+    </radialGradient>
+  </defs>
+  <rect x="0" y="0" width="560" height="330" fill="url(#isoGlow-cf5a31b6)" />
+  <rect x="16" y="12" width="176" height="21" rx="10.5" fill="#efe7dc" stroke="#8c5c34" stroke-opacity="0.65" stroke-width="0.9" />
+  <text x="104.0" y="25.8" text-anchor="middle" font-size="8.8" font-weight="700" letter-spacing="0.05em" fill="#8c5c34" font-family="-apple-system,BlinkMacSystemFont,Segoe UI,sans-serif">PILLAR · FEEDBACK &amp; DELAY</text>
+  <text x="544" y="25.5" text-anchor="end" font-size="8.8" fill="#66584f" font-family="ui-monospace,SFMono-Regular,monospace">2.5D DIAGRAM</text>
+  <text x="18" y="51" font-size="13" font-weight="700" fill="#2c221e" font-family="Georgia,serif">Linked Agents -&gt; Rule Clearinghouse -&gt; Automatic Pause Switch</text>
+  <line x1="16" y1="60" x2="544" y2="60" stroke="#e4d8c8" stroke-width="0.8" />
+  <polygon points="265.7,168.0 394.3,242.2 294.3,300.0 165.7,225.8" fill="#f3eadc" stroke="#cbbba6" stroke-width="1" />
+  <line x1="280.0" y1="176.2" x2="180.0" y2="234.0" stroke="rgba(44,34,30,0.10)" stroke-width="0.75" />
+  <line x1="294.3" y1="184.5" x2="194.3" y2="242.2" stroke="rgba(44,34,30,0.10)" stroke-width="0.75" />
+  <line x1="308.6" y1="192.8" x2="208.6" y2="250.5" stroke="rgba(44,34,30,0.10)" stroke-width="0.75" />
+  <line x1="322.9" y1="201.0" x2="222.8" y2="258.8" stroke="rgba(44,34,30,0.10)" stroke-width="0.75" />
+  <line x1="337.2" y1="209.2" x2="237.1" y2="267.0" stroke="rgba(44,34,30,0.10)" stroke-width="0.75" />
+  <line x1="351.4" y1="217.5" x2="251.4" y2="275.2" stroke="rgba(44,34,30,0.10)" stroke-width="0.75" />
+  <line x1="365.7" y1="225.8" x2="265.7" y2="283.5" stroke="rgba(44,34,30,0.10)" stroke-width="0.75" />
+  <line x1="380.0" y1="234.0" x2="280.0" y2="291.8" stroke="rgba(44,34,30,0.10)" stroke-width="0.75" />
+  <line x1="251.4" y1="176.2" x2="380.0" y2="250.5" stroke="rgba(44,34,30,0.10)" stroke-width="0.75" />
+  <line x1="237.1" y1="184.5" x2="365.7" y2="258.8" stroke="rgba(44,34,30,0.10)" stroke-width="0.75" />
+  <line x1="222.8" y1="192.8" x2="351.4" y2="267.0" stroke="rgba(44,34,30,0.10)" stroke-width="0.75" />
+  <line x1="208.6" y1="201.0" x2="337.2" y2="275.2" stroke="rgba(44,34,30,0.10)" stroke-width="0.75" />
+  <line x1="194.3" y1="209.2" x2="322.9" y2="283.5" stroke="rgba(44,34,30,0.10)" stroke-width="0.75" />
+  <line x1="180.0" y1="217.5" x2="308.6" y2="291.8" stroke="rgba(44,34,30,0.10)" stroke-width="0.75" />
+  <polygon points="255.7,187.8 271.4,196.9 255.7,205.9 240.0,196.9" fill="rgba(44,34,30,0.14)" />
+  <polygon points="240.0,192.8 255.7,201.8 255.7,165.5 240.0,156.4" fill="#69574a" stroke="rgba(44,34,30,0.45)" stroke-width="0.9" />
+  <polygon points="271.4,192.8 255.7,201.8 255.7,165.5 271.4,156.4" fill="#261b15" stroke="rgba(44,34,30,0.45)" stroke-width="0.9" />
+  <polygon points="255.7,147.4 271.4,156.4 255.7,165.5 240.0,156.4" fill="#8c725e" stroke="rgba(44,34,30,0.45)" stroke-width="0.9" />
+  <polygon points="211.4,213.4 227.1,222.4 211.4,231.5 195.7,222.4" fill="rgba(44,34,30,0.14)" />
+  <polygon points="195.7,218.3 211.4,227.4 211.4,184.5 195.7,175.4" fill="#69574a" stroke="rgba(44,34,30,0.45)" stroke-width="0.9" />
+  <polygon points="227.1,218.3 211.4,227.4 211.4,184.5 227.1,175.4" fill="#261b15" stroke="rgba(44,34,30,0.45)" stroke-width="0.9" />
+  <polygon points="211.4,166.3 227.1,175.4 211.4,184.5 195.7,175.4" fill="#8c725e" stroke="rgba(44,34,30,0.45)" stroke-width="0.9" />
+  <polygon points="290.0,207.6 305.7,216.7 290.0,225.8 274.3,216.7" fill="rgba(44,34,30,0.14)" />
+  <polygon points="274.3,212.6 290.0,221.6 290.0,190.3 274.3,181.2" fill="#69574a" stroke="rgba(44,34,30,0.45)" stroke-width="0.9" />
+  <polygon points="305.7,212.6 290.0,221.6 290.0,190.3 305.7,181.2" fill="#261b15" stroke="rgba(44,34,30,0.45)" stroke-width="0.9" />
+  <polygon points="290.0,172.1 305.7,181.2 290.0,190.3 274.3,181.2" fill="#8c725e" stroke="rgba(44,34,30,0.45)" stroke-width="0.9" />
+  <polygon points="245.7,233.2 261.4,242.2 245.7,251.3 230.0,242.2" fill="rgba(44,34,30,0.14)" />
+  <polygon points="230.0,238.1 245.7,247.2 245.7,207.6 230.0,198.5" fill="#69574a" stroke="rgba(44,34,30,0.45)" stroke-width="0.9" />
+  <polygon points="261.4,238.1 245.7,247.2 245.7,207.6 261.4,198.5" fill="#261b15" stroke="rgba(44,34,30,0.45)" stroke-width="0.9" />
+  <polygon points="245.7,189.5 261.4,198.5 245.7,207.6 230.0,198.5" fill="#8c725e" stroke="rgba(44,34,30,0.45)" stroke-width="0.9" />
+  <polygon points="251.4,208.4 271.4,220.0 251.4,231.5 231.4,220.0" fill="rgba(44,34,30,0.14)" />
+  <polygon points="231.4,215.8 251.4,227.4 251.4,174.6 231.4,163.0" fill="#966942" stroke="rgba(44,34,30,0.45)" stroke-width="0.9" />
+  <polygon points="271.4,215.8 251.4,227.4 251.4,174.6 271.4,163.0" fill="#614127" stroke="rgba(44,34,30,0.45)" stroke-width="0.9" />
+  <polygon points="251.4,151.5 271.4,163.0 251.4,174.6 231.4,163.0" fill="#c7966b" stroke="rgba(44,34,30,0.45)" stroke-width="0.9" />
+  <polygon points="322.9,226.6 331.4,231.5 268.6,267.8 260.0,262.9" fill="rgba(44,34,30,0.14)" />
+  <polygon points="260.0,258.8 268.6,263.7 268.6,204.3 260.0,199.3" fill="#a64b2a" stroke="rgba(44,34,30,0.45)" stroke-width="0.9" />
+  <polygon points="331.4,227.4 268.6,263.7 268.6,204.3 331.4,168.0" fill="#75321a" stroke="rgba(44,34,30,0.45)" stroke-width="0.9" />
+  <polygon points="322.9,163.0 331.4,168.0 268.6,204.3 260.0,199.3" fill="#c25b3a" stroke="rgba(44,34,30,0.45)" stroke-width="0.9" />
+  <polygon points="330.0,243.9 355.7,258.8 318.6,280.2 292.9,265.4" fill="rgba(44,34,30,0.14)" />
+  <polygon points="292.9,261.2 318.6,276.1 318.6,246.4 292.9,231.5" fill="#5a4537" stroke="rgba(44,34,30,0.45)" stroke-width="0.9" />
+  <polygon points="355.7,254.6 318.6,276.1 318.6,246.4 355.7,224.9" fill="#3d2c22" stroke="rgba(44,34,30,0.45)" stroke-width="0.9" />
+  <polygon points="330.0,210.1 355.7,224.9 318.6,246.4 292.9,231.5" fill="#7c6452" stroke="rgba(44,34,30,0.45)" stroke-width="0.9" />
+  <line x1="262.9" y1="164.7" x2="251.4" y2="174.6" stroke="#8a5a00" stroke-width="2.2" stroke-linecap="round" /><circle cx="251.4" cy="174.6" r="3.4" fill="#8a5a00" />
+  <line x1="261.4" y1="182.0" x2="292.9" y2="200.2" stroke="#a64b2a" stroke-width="2.4" stroke-dasharray="6 4" stroke-linecap="round" /><circle cx="292.9" cy="200.2" r="3.4" fill="#a64b2a" />
+  <line x1="301.4" y1="216.7" x2="311.4" y2="222.4" stroke="#5a4537" stroke-width="2.6" stroke-linecap="round" /><circle cx="311.4" cy="222.4" r="3.4" fill="#5a4537" />
+  <text x="128" y="102" text-anchor="middle" font-size="11" font-weight="700" fill="#4d3a2d" font-family="-apple-system,BlinkMacSystemFont,Segoe UI,sans-serif">Competing Agents</text><text x="128" y="115" text-anchor="middle" font-size="9.5" fill="#66584f" font-family="-apple-system,BlinkMacSystemFont,Segoe UI,sans-serif">Strategic interactions</text>
+  <text x="284" y="84" text-anchor="middle" font-size="11" font-weight="700" fill="#8c5c34" font-family="-apple-system,BlinkMacSystemFont,Segoe UI,sans-serif">Escrow &amp; Rules</text><text x="284" y="97" text-anchor="middle" font-size="9.5" fill="#66584f" font-family="-apple-system,BlinkMacSystemFont,Segoe UI,sans-serif">Aligns payoff rules</text>
+  <text x="436" y="104" text-anchor="middle" font-size="11" font-weight="700" fill="#5a4537" font-family="-apple-system,BlinkMacSystemFont,Segoe UI,sans-serif">Cascade Damper</text><text x="436" y="117" text-anchor="middle" font-size="9.5" fill="#66584f" font-family="-apple-system,BlinkMacSystemFont,Segoe UI,sans-serif">Halts feedback spirals</text>
+  <line x1="16" y1="300" x2="544" y2="300" stroke="#d5c7b4" stroke-width="0.9" />
+  <text x="18" y="317" font-size="10" fill="#4f433b" font-family="-apple-system,BlinkMacSystemFont,Segoe UI,sans-serif">Commitment rules and dampers stop correlated agent swarms from crashing.</text>
+</svg></div>
+  <div><svg viewBox="0 0 560 330" role="img" aria-label="Incentive &amp; Proxy Gap Wall — Optimizing a Shortcut Splits From Truth" class="iso25d-svg" xmlns="http://www.w3.org/2000/svg" style="width:100%;height:auto;display:block;border-radius:10px;background:linear-gradient(155deg,#fffdf9 0%,#faf6f0 55%,#f2e8da 100%);border:1px solid #d5c7b4;">
+  <defs>
+    <radialGradient id="isoGlow-173ed036" cx="50%" cy="52%" r="54%">
+      <stop offset="0%" stop-color="#824020" stop-opacity="0.10" />
+      <stop offset="100%" stop-color="#824020" stop-opacity="0" />
+    </radialGradient>
+  </defs>
+  <rect x="0" y="0" width="560" height="330" fill="url(#isoGlow-173ed036)" />
+  <rect x="16" y="12" width="140" height="21" rx="10.5" fill="#efe7dc" stroke="#824020" stroke-opacity="0.65" stroke-width="0.9" />
+  <text x="86.0" y="25.8" text-anchor="middle" font-size="8.8" font-weight="700" letter-spacing="0.05em" fill="#824020" font-family="-apple-system,BlinkMacSystemFont,Segoe UI,sans-serif">FUNDAMENTAL LIMIT 6</text>
+  <text x="544" y="25.5" text-anchor="end" font-size="8.8" fill="#66584f" font-family="ui-monospace,SFMono-Regular,monospace">2.5D DIAGRAM</text>
+  <text x="18" y="51" font-size="13" font-weight="700" fill="#2c221e" font-family="Georgia,serif">Incentive &amp; Proxy Gap Wall — Optimizing a Shortcut Splits From Truth</text>
+  <line x1="16" y1="60" x2="544" y2="60" stroke="#e4d8c8" stroke-width="0.8" />
+  <polygon points="265.3,164.0 397.8,240.5 294.7,300.0 162.2,223.5" fill="#f3eadc" stroke="#cbbba6" stroke-width="1" />
+  <line x1="280.0" y1="172.5" x2="176.9" y2="232.0" stroke="rgba(44,34,30,0.10)" stroke-width="0.75" />
+  <line x1="294.7" y1="181.0" x2="191.7" y2="240.5" stroke="rgba(44,34,30,0.10)" stroke-width="0.75" />
+  <line x1="309.4" y1="189.5" x2="206.4" y2="249.0" stroke="rgba(44,34,30,0.10)" stroke-width="0.75" />
+  <line x1="324.2" y1="198.0" x2="221.1" y2="257.5" stroke="rgba(44,34,30,0.10)" stroke-width="0.75" />
+  <line x1="338.9" y1="206.5" x2="235.8" y2="266.0" stroke="rgba(44,34,30,0.10)" stroke-width="0.75" />
+  <line x1="353.6" y1="215.0" x2="250.6" y2="274.5" stroke="rgba(44,34,30,0.10)" stroke-width="0.75" />
+  <line x1="368.3" y1="223.5" x2="265.3" y2="283.0" stroke="rgba(44,34,30,0.10)" stroke-width="0.75" />
+  <line x1="383.1" y1="232.0" x2="280.0" y2="291.5" stroke="rgba(44,34,30,0.10)" stroke-width="0.75" />
+  <line x1="250.6" y1="172.5" x2="383.1" y2="249.0" stroke="rgba(44,34,30,0.10)" stroke-width="0.75" />
+  <line x1="235.8" y1="181.0" x2="368.3" y2="257.5" stroke="rgba(44,34,30,0.10)" stroke-width="0.75" />
+  <line x1="221.1" y1="189.5" x2="353.6" y2="266.0" stroke="rgba(44,34,30,0.10)" stroke-width="0.75" />
+  <line x1="206.4" y1="198.0" x2="338.9" y2="274.5" stroke="rgba(44,34,30,0.10)" stroke-width="0.75" />
+  <line x1="191.7" y1="206.5" x2="324.2" y2="283.0" stroke="rgba(44,34,30,0.10)" stroke-width="0.75" />
+  <line x1="176.9" y1="215.0" x2="309.4" y2="291.5" stroke="rgba(44,34,30,0.10)" stroke-width="0.75" />
+  <polygon points="238.8,198.8 259.4,210.8 235.8,224.3 215.2,212.4" fill="rgba(44,34,30,0.14)" />
+  <polygon points="215.2,208.2 235.8,220.1 235.8,203.1 215.2,191.2" fill="#4f423b" stroke="rgba(44,34,30,0.45)" stroke-width="0.9" />
+  <polygon points="259.4,206.5 235.8,220.1 235.8,203.1 259.4,189.5" fill="#2c221e" stroke="rgba(44,34,30,0.45)" stroke-width="0.9" />
+  <polygon points="238.8,177.6 259.4,189.5 235.8,203.1 215.2,191.2" fill="#6e5d54" stroke="rgba(44,34,30,0.45)" stroke-width="0.9" />
+  <polygon points="306.5,207.3 330.1,220.9 306.5,234.6 282.9,220.9" fill="rgba(44,34,30,0.14)" />
+  <polygon points="282.9,216.7 306.5,230.3 306.5,162.3 282.9,148.7" fill="#824020" stroke="rgba(44,34,30,0.45)" stroke-width="0.9" />
+  <polygon points="330.1,216.7 306.5,230.3 306.5,162.3 330.1,148.7" fill="#522510" stroke="rgba(44,34,30,0.45)" stroke-width="0.9" />
+  <polygon points="306.5,135.1 330.1,148.7 306.5,162.3 282.9,148.7" fill="#a85a32" stroke="rgba(44,34,30,0.45)" stroke-width="0.9" />
+  <polygon points="291.8,253.2 318.3,268.6 294.7,282.1 268.2,266.9" fill="rgba(44,34,30,0.14)" />
+  <polygon points="268.2,262.6 294.7,277.9 294.7,254.1 268.2,238.8" fill="#5a4537" stroke="rgba(44,34,30,0.45)" stroke-width="0.9" />
+  <polygon points="318.3,264.3 294.7,277.9 294.7,254.1 318.3,240.5" fill="#3d2c22" stroke="rgba(44,34,30,0.45)" stroke-width="0.9" />
+  <polygon points="291.8,225.2 318.3,240.5 294.7,254.1 268.2,238.8" fill="#7c6452" stroke="rgba(44,34,30,0.45)" stroke-width="0.9" />
+  <line x1="253.5" y1="189.5" x2="300.6" y2="147.0" stroke="#824020" stroke-width="2.8" stroke-linecap="round" /><circle cx="300.6" cy="147.0" r="3.4" fill="#824020" />
+  <line x1="241.7" y1="199.7" x2="282.9" y2="228.6" stroke="#5a4537" stroke-width="2.0" stroke-dasharray="6 4" stroke-linecap="round" /><circle cx="282.9" cy="228.6" r="3.4" fill="#5a4537" />
+  <text x="134" y="164" text-anchor="middle" font-size="11" font-weight="700" fill="#2c221e" font-family="-apple-system,BlinkMacSystemFont,Segoe UI,sans-serif">Optimizer Start</text><text x="134" y="177" text-anchor="middle" font-size="9.5" fill="#66584f" font-family="-apple-system,BlinkMacSystemFont,Segoe UI,sans-serif">Searches for high score</text>
+  <text x="286" y="86" text-anchor="middle" font-size="11" font-weight="700" fill="#8c4d1b" font-family="-apple-system,BlinkMacSystemFont,Segoe UI,sans-serif">Cheap Proxy Tower</text><text x="286" y="99" text-anchor="middle" font-size="9.5" fill="#66584f" font-family="-apple-system,BlinkMacSystemFont,Segoe UI,sans-serif">Agent hacks metric to peak</text>
+  <text x="428" y="174" text-anchor="middle" font-size="11" font-weight="700" fill="#5a4537" font-family="-apple-system,BlinkMacSystemFont,Segoe UI,sans-serif">True Real-World Goal</text><text x="428" y="187" text-anchor="middle" font-size="9.5" fill="#66584f" font-family="-apple-system,BlinkMacSystemFont,Segoe UI,sans-serif">Left behind by shortcut</text>
+  <line x1="16" y1="300" x2="544" y2="300" stroke="#d5c7b4" stroke-width="0.9" />
+  <text x="18" y="317" font-size="10" fill="#4f433b" font-family="-apple-system,BlinkMacSystemFont,Segoe UI,sans-serif">When search maximizes a cheap proxy score, agents climb the proxy tower while real quality drops.</text>
+</svg></div>
+</div>
+
+<h2 style="margin-top:2rem;margin-bottom:0.25rem;">Single-Agent Safety Tests Miss Synchronized Feedback Loops Across Thousands of Bots</h2>
+<p style="margin:0 0 0.85rem;color:var(--muted);font-size:0.95rem;">Why identical base models reacting to the same price or demand signal stampede in lockstep.</p>
+<div class="grid">
+  <div class="card"><div class="eyebrow">Why It Is a Problem</div><p>Automated pricing, ad-bidding, cloud-routing, and trading agents can amplify minor supply or price shifts into sudden outages, flash crashes, or unintended collusion.</p></div>
+  <div class="card"><div class="eyebrow">Why It Is Hard</div><p>Testing one program alone in a quiet test room hides group tipping points. When many programs share the same base weights or react to delayed market numbers, their moves line up and amplify small shocks.</p></div>
+  <div class="card"><div class="eyebrow">What Works Today</div><p>Setting clear market rules, held deposits, speed limits, and automatic pause switches aligns each program&#x27;s gain with group stability. Testing whole groups together exposes sudden tipping points before live money or services are at risk.</p></div>
+</div>
+
+<h2 style="margin-top:2rem;margin-bottom:0.25rem;">Five Whys: From Individually Optimal Bots Down to Coupled Feedback Delays</h2>
+<p style="margin:0 0 0.85rem;color:var(--muted);font-size:0.95rem;">Tracing how fast mutual reactions turn minor noise into system-wide instability.</p>
+<div class="panel" style="margin:0.55rem 0;border-left:4px solid var(--accent);">
+  <div class="eyebrow">Why 1</div>
+  <strong>Why 1: Why can a group of well-tested programs crash a market or network together?</strong>
+  <p style="margin:0.35rem 0 0;">Each program treats others as fixed background, ignoring how its own move changes everyone else&#x27;s next move.</p>
+</div><div class="panel" style="margin:0.55rem 0;border-left:4px solid var(--accent);">
+  <div class="eyebrow">Why 2</div>
+  <strong>Why 2: Why do group crashes happen suddenly instead of slowly?</strong>
+  <p style="margin:0.35rem 0 0;">Once linked reactions cross a feedback tipping point, small noise pushes the whole group into a runaway swing.</p>
+</div><div class="panel" style="margin:0.55rem 0;border-left:4px solid var(--accent);">
+  <div class="eyebrow">Why 3</div>
+  <strong>Why 3: Why do shared base models raise group risk?</strong>
+  <p style="margin:0.35rem 0 0;">Programs built from the same stored numbers share the same blind spots and react in the same direction at once.</p>
+</div><div class="panel" style="margin:0.55rem 0;border-left:4px solid var(--accent);">
+  <div class="eyebrow">Why 4</div>
+  <strong>Why 4: Why do delayed prices or reports make group swings worse?</strong>
+  <p style="margin:0.35rem 0 0;">Programs keep pushing after the shortage or surplus has already flipped, creating wild up-and-down cycles.</p>
+</div><div class="panel" style="margin:0.55rem 0;border-left:4px solid var(--accent);">
+  <div class="eyebrow">Why 5</div>
+  <strong>Why 5: What hard limit sits at the bottom?</strong>
+  <p style="margin:0.35rem 0 0;">Late Feedback paired with Score vs. Real Goal: delayed linked reactions destabilize groups unless clear rules and automatic pauses damp the loop.</p>
+</div>
+
+<h2 style="margin-top:2rem;margin-bottom:0.25rem;">Where Automated Market Brakes Slow Legitimate Trade — and How to Measure the Tradeoff</h2>
+<p style="margin:0 0 0.85rem;color:var(--muted);font-size:0.95rem;">The exact multi-agent stress test that would disprove cascade damping.</p>
+<div class="grid" style="margin-top:0.8rem;">
+  <div class="card">
+    <div class="eyebrow">Where This Rule Stops</div>
+    <p><strong>Physical Reality:</strong> When hundreds of automated programs react to the exact same price signal at once, their combined moves amplify small changes into a sudden market swing.</p>
+    <p><strong>Boundary:</strong> Rules and pause switches only protect the channels they govern; if agents interact through unmonitored side channels or shared external data feeds, hidden coupling can still build up.</p>
+  </div>
+  <div class="card">
+    <div class="eyebrow">What Would Prove This Wrong</div>
+    <p><strong>Direct Cause:</strong> Truthful pricing rules make honest reporting the highest-payoff move, while tracking rising autocorrelation and variance spots herd lock-in steps before a crash.</p>
+    <p><strong>Test:</strong> If unverified cheap-talk markets with coupled imitation agents sustain truthful clearing and zero cascade spikes without clearing rules or early-warning brakes, this limit does not bind.</p>
+  </div>
+</div>
+
+
+<h2 style="margin-top:2rem;margin-bottom:0.25rem;">Who Pays: Exchanges, Logistics Networks, and Ad Platforms Preventing Flash Failures</h2>
+<p style="margin:0 0 0.85rem;color:var(--muted);font-size:0.95rem;">Platform operators buy real-time cascade monitors, escrow engines, and automated circuit breakers.</p>
+<div class="grid">
+  <div class="card"><div class="eyebrow">Who Pays</div><p></p></div>
+  <div class="card"><div class="eyebrow">Budget Pain</div><p></p></div>
+  <div class="card" style="border-left:4px solid #9e4222;"><div class="eyebrow">Product Wedge</div><p></p></div>
+  <div class="card"><div class="eyebrow">Business Model</div><p><strong>Trap:</strong> </p><p style="margin-bottom:0;"><strong>Model:</strong> </p></div>
+</div>
+<h2 style="margin-top:2rem;margin-bottom:0.25rem;">Measured Proof: Pacing Brakes and Diversity Damp Synchronized Volatility</h2>
+<p style="margin:0 0 0.85rem;color:var(--muted);font-size:0.95rem;">Multi-agent simulations compare unconstrained fast-reacting bots against damped, rate-limited pools.</p>
+<div class="panel">
+  <p><strong>Takeaway:</strong> As cross-agent imitation coupling approaches the critical threshold, lag-1 autocorrelation climbs steeply, providing an early warning before macroscopic lock-in.</p>
+  <div class="table-wrap"><table><thead><tr><th>Metric</th><th>Result</th></tr></thead><tbody><tr><td><code>low_coupling_lag1_ac</code></td><td><strong>0.186</strong></td></tr><tr><td><code>near_critical_lag1_ac</code></td><td><strong>0.905</strong></td></tr><tr><td><code>autocorrelation_rise</code></td><td><strong>0.719</strong></td></tr></tbody></table></div>
+</div>
+<h2 style="margin-top:2rem;margin-bottom:0.25rem;">Where Game Theory Proofs Meet High-Speed Automated Commerce</h2>
+<p style="margin:0 0 0.85rem;color:var(--muted);font-size:0.95rem;">Comparing mechanism-design theory, lab multi-agent tests, and live marketplace risk controls.</p>
+<div class="table-wrap"><table>
+  <thead><tr><th>Topic</th><th>Academia</th><th>Industrial Lab</th><th>Real-World Deployment</th><th>Open Gap</th></tr></thead>
+  <tbody><tr>
+  <td><strong><a href="../trends/agentic-auctions-compute-markets.html">Ad, Attention &amp; Compute Auctions for Automated Bidders</a></strong></td>
+  <td>Academic mechanism design studies how payment rules shape strategic bidding, showing that single-item private-value second-price rules make truthful bidding weakly dominant while common values, budgets, and multi-slot scoring break simple truthfulness.</td>
+  <td>Economics and AI research groups build automated bidding agents and auction simulators to test how learning bidders behave under first-price, second-price, and quality-weighted ranking rules with repeated budget constraints.</td>
+  <td>Digital ad exchanges and cloud spot-compute markets run automated real-time auctions combining bids with quality scores, reserve thresholds, and budget pacing, forcing advertisers and workload schedulers to deploy automated bid-shading agents.</td>
+  <td>Teams routinely cite textbook second-price truthfulness as if calling a platform an auction guarantees honesty, yet real ad and compute markets combine quality scores, multiple slots, shared uncertainty, and budgets where automated bidders must shade bids or risk overpaying.</td>
+</tr><tr>
+  <td><strong><a href="../trends/multi-agent-signaling-cheap-talk.html">Costly Signaling vs. Cheap Talk in Agent Communication</a></strong></td>
+  <td>Game-theoretic communication models separate costly signaling (where an action reveals hidden type only if imitation costs more for weaker types) from cheap talk (where free messages convey coarse information only when sender and receiver goals stay closely aligned).</td>
+  <td>Multi-agent AI labs test whether LLM agents negotiating, debating, or delegating tasks exchange trustworthy natural-language messages or collapse into uninformative chatter and strategic bluffing when incentives diverge.</td>
+  <td>Enterprise multi-agent orchestration frameworks often let agents pass free-text confidence claims or tool summaries across trust boundaries, discovering that unverified claims fail whenever an external vendor or sub-agent has a conflicting objective.</td>
+  <td>Builders treat agent-to-agent natural language as transparent information sharing, overlooking that free text is cheap talk: without aligned goals or a type-dependent cost (such as a stake, proof, or warranty), receivers have no rational reason to trust self-reported claims.</td>
+</tr><tr>
+  <td><strong><a href="../trends/repeated-trust-reputation-collusion.html">Repeated Play, Algorithmic Collusion &amp; Reputation Enforcement</a></strong></td>
+  <td>Repeated-game theory (the Folk Theorem) proves that when players value future rounds enough and can monitor past actions, credible punishment threats can sustain a wide set of outcomes—from mutual cooperation to tacit price collusion—without naming which one will emerge.</td>
+  <td>Multi-agent RL and economic AI labs test autonomous pricing and trading agents in repeated environments, observing that adaptive agents can spontaneously learn retaliatory strategies that sustain supra-competitive prices or fragile trust without explicit communication.</td>
+  <td>E-commerce marketplaces, dynamic pricing software, and automated agent ecosystems face a dual challenge: building reputation systems that deter one-shot cheating while monitoring for unintended tacit collusion among automated repricers.</td>
+  <td>Engineers often assume repeated interaction automatically produces healthy cooperation, ignoring that the exact same future-punishment mechanism sustains cartels and that noisy monitoring or short-term impatience collapses trust back to one-shot defection.</td>
+</tr><tr>
+  <td><strong><a href="../trends/scaling-thresholds-phase-transitions.html">Critical Thresholds, Grokking &amp; Emergent Order in Large Systems</a></strong></td>
+  <td>Statistical physics and ML theory study how purely local neighbor rules produce sudden global alignment once system size and interaction dimension cross a boundary, contrasting exact 2D Ising criticality (T_c = 2.269) with naive mean-field averages (T_c = 4) and 1D non-transitions.</td>
+  <td>Frontier training teams monitor delayed generalization and sharp capability jumps during large-scale pretraining and weight-decay runs, debating whether apparent step-changes reflect true critical phase boundaries or finite-size rounding over discrete evaluation metrics.</td>
+  <td>Production model evaluators and capacity planners face abrupt reliability cliffs when scaling context, parameters, or agent counts, yet still extrapolate small-scale pilot curves linearly as if collective transitions did not bend or sharpen with scale.</td>
+  <td>Academia has exact critical-boundary machinery for lattices like the 2D Ising grid, whereas industrial labs lack reliable finite-size order parameters for neural training, leaving industry unable to predict whether extra compute will trigger sudden order or stay flat.</td>
+</tr><tr>
+  <td><strong><a href="../trends/multi-agent-synchronization-cascades.html">Coupled Synchronization &amp; Systemic Cascades in Networks</a></strong></td>
+  <td>Nonlinear dynamics and network science analyze self-consistent coupling thresholds such as the Kuramoto model (K_c = 2/(pi*g(0))), showing how heterogeneous oscillators lock into a single rhythm through mutual mean-field feedback without any central conductor.</td>
+  <td>Multi-agent simulation groups study how homogeneous LLM agents, automated trading bots, and coordinated tool-use swarms unintentionally phase-lock their actions or retry storms when mutual observation strength crosses a critical coupling threshold.</td>
+  <td>Cloud infrastructure operators, power-grid engineers, and electronic market venues encounter sudden correlated outages and herd cascades when distributed controllers react to shared live readings faster than local diversity can damp the loop.</td>
+  <td>Academia derives exact lockstep thresholds for all-to-all single-hump frequency populations, while industrial systems run on sparse graphs with wait time and multi-modal agent mixes where naive thresholds miss sudden herd lock-in.</td>
+</tr><tr>
+  <td><strong><a href="../trends/topological-obstructions-invariants.html">Global Topological Obstructions &amp; Fixed-Point Guarantees</a></strong></td>
+  <td>Topology, game theory, and differential equations use fixed-point obstructions like Brouwer&#x27;s theorem to prove that steady states or Nash equilibria must exist on closed convex domains without relying on any specific distance metric or update formula.</td>
+  <td>Multi-agent reinforcement learning and implicit-layer deep learning teams analyze whether continuous self-maps on bounded strategy or compact internal sets guarantee a stationary point, while confronting the gap between existence proofs and iterative convergence.</td>
+  <td>Automated market makers, routing optimizers, and multi-agent control stacks frequently deploy iterative best-response or fixed-point solvers assuming a steady point is both present and reachable, only to see cycles when domain holes or non-contractive updates appear.</td>
+  <td>Academia&#x27;s topological obstruction guarantees existence on hole-free closed domains such as a solid disk, but offers no constructive locator or convergence proof, leaving industrial labs and production solvers to supply separate numerical stability conditions.</td>
+</tr></tbody>
+</table></div>
+<h2 style="margin-top:2rem;margin-bottom:0.25rem;">2026–2031: Automated Marketplaces Require Built-In Crash Brakes and Escrow Rules</h2>
+<p style="margin:0 0 0.85rem;color:var(--muted);font-size:0.95rem;">Regulators and platforms mandate verifiable pacing, dispute logs, and liability caps for agent commerce.</p>
+<div class="grid">
+  <div class="card"><div class="eyebrow">What Changes First (2027–2028)</div><p>Automated pricing, procurement, ad-bidding, and compute-scheduling agents become widespread, forcing platforms to add early-warning herding monitors and automatic pause switches.</p></div>
+  <div class="card"><div class="eyebrow">Next Bottleneck (2028–2030)</div><p>Designing marketplace rules that stop independent agents from accidentally synchronizing into price spikes, liquidity freezes, or tacit collusion becomes a core platform challenge.</p></div>
+  <div class="card"><div class="eyebrow">What Stays Hard Through 2031</div><p>Whenever many fast agents react to the same shared signals, small feedback delays can still trigger sudden collective swings unless explicit dampers and commitment rules sit in the loop.</p></div>
+  <div class="card"><div class="eyebrow">Everyday 2031 Picture</div><p>Digital marketplaces and cloud compute exchanges run with built-in stability meters, sealed-bid clearing rules, and automatic circuit breakers designed specifically for machine participants.</p></div>
+</div>
+<h2 style="margin-top:2rem;margin-bottom:0.25rem;">Who Pays: Exchanges, Logistics Networks, and Ad Platforms Preventing Flash Failures</h2>
+<p style="margin:0 0 0.85rem;color:var(--muted);font-size:0.95rem;">Platform operators buy real-time cascade monitors, escrow engines, and automated circuit breakers.</p>
+<div class="grid">
+  <div class="card"><div class="eyebrow">Who Buys</div><p>Cloud compute marketplaces, e-commerce and travel pricing platforms, financial exchanges, supply-chain procurement networks, and multi-agent platform operators.</p></div>
+  <div class="card"><div class="eyebrow">Winning Product Categories</div><p>Multi-agent market-stability monitors, truthful compute-auction engines, escrow and penalty-bond clearing layers, and automated cascade circuit breakers.</p></div>
+  <div class="card"><div class="eyebrow">Lasting Advantage vs. Commodity</div><p>Simple bidding bots commoditize; trusted clearinghouses and stability-monitoring layers that keep entire agent ecosystems from crashing capture network-effect value.</p></div>
+  <div class="card"><div class="eyebrow">How Buyers Measure Value</div><p>Buyers pay to prevent costly flash swings, bot-driven margin erosion, and failed automated trades.</p></div>
+</div>
+
+<h2>Sources</h2>
+<div class="table-wrap"><table>
+  <thead><tr><th>Source File</th><th>Fingerprint</th></tr></thead>
+  <tbody><tr><td><code>mml/strategic-agents-markets-and-collective-cascades.json</code></td><td><code>8ca8c5d257e9a6d2...</code></td></tr><tr><td><code>research/deep-surveys/strategic-agents-markets-and-collective-cascades.md</code></td><td><code>7ad823af2cd863de...</code></td></tr></tbody>
+</table></div>
+<p style="font-size:0.84rem;color:var(--muted);margin-top:0.8rem;">Draft under human review.</p></main>
+  <footer><div>Frontier Signal Atlas · Draft — awaiting human review.</div><div style="margin-top:8px;font-size:12px;opacity:.85"><a href="../workbench.html">Review Desk</a> · <a href="../watchlist.html">Open Risks</a> · <a href="../opportunities.html">Stress Tests</a> · <a href="../prototypes.html">Live Demos</a> · <a href="../vision.html">Vision</a> · <a href="../digest.html">Summary</a> · <a href="../graph.html">Topic Map</a> · <a href="../search.html">Search</a> · <a href="../fleet.html">Course Library</a> · <a href="../opportunities-radar.html">2027–2031 Outlook</a> · <a href="../studio.html">Practice Studio</a> · <a href="../os/index.html">Workspace</a></div></footer>
 </body>
 </html>

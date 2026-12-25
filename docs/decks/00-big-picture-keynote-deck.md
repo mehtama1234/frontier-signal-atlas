@@ -147,12 +147,12 @@ Every frontier AI breakdown separates three distinct viewpoints:
 
 ---
 
-# Five Governed Layers Connect Pinned Research Evidence to Fail-Closed Hardware Execution
+# Five Governed Layers Connect Pinned Research Evidence to Stop-on-error Hardware Execution
 
 1. **Signal-Desk Studio:** Pins every course brief and frontier analysis to exact verified source fingerprints.
 2. **Repeatable Laptop Labs:** Fast CPU scripts test each arithmetic mechanism without needing a GPU.
-3. **RooflineOS Hardware Plane:** Compiles plans against real chip limits (`?handoff_b64=`) with fail-closed preflight checks.
-4. **Canary Rollback:** Automatically restores the prior serving policy if live wait time breaches its cap.
+3. **RooflineOS Hardware Plane:** Compiles plans against real chip limits (`?handoff_b64=`) with stop-on-error pre-launch checks.
+4. **Small-test undo:** Automatically restores the prior serving policy if live wait time breaches its cap.
 5. **Human Review Gate (`/blind`):** Runtime drift (`?drift_b64=`) routes back to an independent human reviewer.
 
 <!-- Speaker Notes: The research atlas connects directly to the hardware compiler and back to the blind human review queue over signed, inspectable contracts. -->
@@ -176,8 +176,8 @@ Every frontier AI breakdown separates three distinct viewpoints:
 - **Who Pays:** Cloud chip fleets, software engineering teams, industrial robotics cells, and regulated firms needing auditable proof.
 - **Plain Unit Economics:** Suppose a team runs `10` million requests monthly at `$0.02` each (`$200,000` per month); cutting wire data `4x` saves up to `$150,000` monthly.
 - **Build vs. Buy:** Commodity text models become cheap utilities; durable value sits in strict domain checkers, failure logs, and permission locks.
-- **Open vs. Proprietary Lasting Advantages:** Open stored numbers spread quickly; proprietary lasting advantages hold in private edge-case recovery data and verified test harnesses.
-- **Concrete Product Wedges:** Automated test-suite builders, chip placement compilers, force-capped workcell controllers, and verified source fingerprint audit ledgers.
+- **Open vs. Proprietary Lasting Advantages:** Open stored numbers spread quickly; proprietary lasting advantages hold in private edge-case recovery data and verified test test setups.
+- **Concrete Product Wedges:** Automated test-suite builders, chip placement compilers, force-capped workcell controllers, and verified source fingerprint audit signed record books.
 
 <!-- Speaker Notes: Durable commercial value does not sit in wrapping generic chat models. It sits wherever a buyer pays to cross one of the six walls: cutting serving wire cost, building strict domain checkers, or logging rare recovery data. -->
 
