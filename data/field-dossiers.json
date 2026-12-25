@@ -15,6 +15,7 @@
       "order": 1,
       "slug": "end-to-end-ai-agents-systems-safety-and-trust",
       "id": "end_to_end_ai_agents_systems_safety_and_trust",
+      "shortLabel": "Multi-Step Software Agents",
       "pillar": "Reasoning, Agents & Self-Improvement",
       "primaryWall": "Hard reality wall",
       "plainTitle": "Software Helpers That Plan, Use Tools & Finish Multi-Step Work",
@@ -97,36 +98,14 @@
       "commercialOpportunities": {
         "whoPaysAndWhy": "Operations leaders, finance controllers, legal teams, and IT service desks paying high per-ticket labor costs for repetitive cross-system work.",
         "whereValueAccrues": "Durable value sits in the permissioned workflow control plane, verified audit trails, and vertical domain connectors—not in thin chat wrappers.",
+        "unitEconomicsDriver": "Cost per verified completed ticket versus human handling time, plus prefix-cache hit rate across long multi-turn sessions.",
         "startupOpenings": [
           "Zero-secret sandbox and policy-gate middleware that wraps any AI helper with dollar caps, read-only query checks, and signed audit logs.",
           "Vertical supervised workers for regulated back-office niches (insurance claims triage, vendor invoice reconciliation, compliance evidence collection) that ship with proof packets."
         ],
         "incumbentAdvantages": "Existing system-of-record software vendors already hold the customer database permissions and billing relationships.",
-        "commercialTraps": "Selling fully autonomous open-ended assistants before building deterministic verification gates causes one public mistake to kill enterprise renewal.",
-        "unitEconomicsDriver": "Cost per verified completed ticket versus human handling time, plus prefix-cache hit rate across long multi-turn sessions."
+        "commercialTraps": "Selling fully autonomous open-ended assistants before building exact pass-or-fail verification gates causes one public mistake to kill enterprise renewal."
       },
-      "paperWordMap": [
-        {
-          "plain": "locked sandbox & key gatekeeper",
-          "paperTerm": "MicroVM isolation & Credential Proxy",
-          "meaning": "Running untrusted code in a disposable container while keeping real API secrets in an outside proxy."
-        },
-        {
-          "plain": "5-for-5 repeat reliability",
-          "paperTerm": "Pass^k consistency metric",
-          "meaning": "Probability that a helper succeeds on all k independent runs of the same task, not just once."
-        },
-        {
-          "plain": "exact numbered token logs",
-          "paperTerm": "Token-In-Token-Out (TITO) trajectories",
-          "meaning": "Saving the exact integer token IDs produced during tool runs so training matches live inference."
-        },
-        {
-          "plain": "balanced grader score",
-          "paperTerm": "Macro-MCC judge calibration",
-          "meaning": "A grading metric that scores 0.0 when a lazy automated judge says pass on every run."
-        }
-      ],
       "visualData": {
         "solutionsChart": [
           {
@@ -185,6 +164,28 @@
           }
         ]
       },
+      "paperWordMap": [
+        {
+          "plain": "locked sandbox & key gatekeeper",
+          "paperTerm": "MicroVM isolation & Credential Proxy",
+          "meaning": "Running untrusted code in a disposable container while keeping real API secrets in an outside proxy."
+        },
+        {
+          "plain": "5-for-5 repeat reliability",
+          "paperTerm": "Pass^k consistency metric",
+          "meaning": "Probability that a helper succeeds on all k independent runs of the same task, not just once."
+        },
+        {
+          "plain": "exact numbered token logs",
+          "paperTerm": "Token-In-Token-Out (TITO) trajectories",
+          "meaning": "Saving the exact integer token IDs produced during tool runs so training matches live inference."
+        },
+        {
+          "plain": "balanced grader score",
+          "paperTerm": "Macro-MCC judge calibration",
+          "meaning": "A grading metric that scores 0.0 when a lazy automated judge says pass on every run."
+        }
+      ],
       "subtopicCount": 9,
       "maturityCounts": {
         "inflecting": 2,
@@ -295,6 +296,7 @@
       "order": 2,
       "slug": "ai-native-software-engineering",
       "id": "ai_native_software_engineering",
+      "shortLabel": "AI-Assisted Software Engineering",
       "pillar": "Reasoning, Agents & Self-Improvement",
       "primaryWall": "Wrong score vs. goal",
       "plainTitle": "Writing, Checking & Verifying Real Software With AI Help",
@@ -334,7 +336,7 @@
         "Designing review interfaces that highlight behavioral risk, contract changes, and test coverage rather than walls of raw lines."
       ],
       "stateOfTheArt": {
-        "summary": "High-performing software teams treat code generation as cheap and verification as precious: they write machine-readable specs first, keep edits small, run strict deterministic test suites, and use formal type/proof checkers on critical modules.",
+        "summary": "High-performing software teams treat code generation as cheap and verification as precious: they write clear specs first, keep edits small, run strict rule-based test suites, and use formal type and proof checkers on critical modules.",
         "solutions": [
           {
             "name": "Spec-First & Authority-Map Context",
@@ -345,7 +347,7 @@
           },
           {
             "name": "Repeatable Static Gates + Advisory AI Critique",
-            "howItWorks": "Only deterministic linters, type checks, and locked tests can block a merge; AI critique runs as filtered advisory hints tied to concrete evidence.",
+            "howItWorks": "Only rule-based linters, type checks, and locked tests can block a merge; AI critique runs as filtered advisory hints tied to concrete evidence.",
             "whatItFixes": "Eliminates 80%+ false-alarm fatigue while still catching subtle logic slips.",
             "whatItCostsOrBreaks": "Only as strong as the underlying automated test coverage.",
             "readiness": "Working today in production"
@@ -368,7 +370,7 @@
         "horizon1To2Years": "Spec-driven workflows, automated test generation against locked production replays, and comprehension-first code review tools replace raw diff scrolling.",
         "horizon3To5Years": "Routine feature implementation becomes largely automated inside strongly typed, contract-tested codebases, while engineers act primarily as system architects and verification designers.",
         "unlockOrder": [
-          "2026–2027: Private repo benchmark harnesses and low-noise deterministic review gates become standard.",
+          "2026–2027: Private repository benchmark harnesses and low-noise rule-based review gates become standard.",
           "2027–2029: Automated test synthesis achieves deep behavioral coverage for legacy business apps.",
           "2029–2031: Machine-checked formal verification spreads from compilers into everyday financial and security software."
         ],
@@ -377,36 +379,14 @@
       "commercialOpportunities": {
         "whoPaysAndWhy": "Engineering VPs and CTOs whose shipping velocity is bottlenecked by code review queues, flaky tests, and production regressions—not typing speed.",
         "whereValueAccrues": "Value migrates from autocomplete plugins toward automated verification suites, comprehension-first review platforms, and continuous spec/architecture enforcement.",
+        "unitEconomicsDriver": "Hours of senior engineer review saved and production incidents prevented per developer seat.",
         "startupOpenings": [
           "Zero-noise merge verification platforms that combine locked behavioral tests, runtime replay checks, and 30-second human impact summaries.",
           "Automated formal-contract and type-hardening tools for payments, healthcare, and access-control codebases."
         ],
-        "incumbentAdvantages": "Code hosting platforms and cloud CI providers already sit directly in the merge path and control repository permissions.",
-        "commercialTraps": "Competing purely on cheaper autocomplete or louder AI PR comments that add more noise to already overloaded reviewers.",
-        "unitEconomicsDriver": "Hours of senior engineer review saved and production incidents prevented per developer seat."
+        "incumbentAdvantages": "Code hosting platforms and cloud automated build check providers already sit directly in the merge path and control repository permissions.",
+        "commercialTraps": "Competing purely on cheaper autocomplete or louder AI code change request comments that add more noise to already overloaded reviewers."
       },
-      "paperWordMap": [
-        {
-          "plain": "fixed low-noise code checks",
-          "paperTerm": "Deterministic SAST/SCA & static analysis",
-          "meaning": "Rule-based code and dependency checks that always give the exact same result on the same code."
-        },
-        {
-          "plain": "machine-checked formal contracts",
-          "paperTerm": "Neuro-symbolic verification / Vericoding",
-          "meaning": "Pairing AI code synthesis with formal proof assistants like Lean or Dafny to verify every edge case."
-        },
-        {
-          "plain": "authoritative rules map",
-          "paperTerm": "Context engineering & Authority Maps",
-          "meaning": "Pinning exact governing specs and invariants so the model does not guess from stale files."
-        },
-        {
-          "plain": "leaked public tests",
-          "paperTerm": "Benchmark contamination",
-          "meaning": "When evaluation problems appear in training data, inflating public scores without real skill."
-        }
-      ],
       "visualData": {
         "solutionsChart": [
           {
@@ -465,6 +445,28 @@
           }
         ]
       },
+      "paperWordMap": [
+        {
+          "plain": "fixed low-noise code checks",
+          "paperTerm": "Deterministic SAST/SCA & static analysis",
+          "meaning": "Rule-based code and dependency checks that always give the exact same result on the same code."
+        },
+        {
+          "plain": "machine-checked formal contracts",
+          "paperTerm": "Neuro-symbolic verification / Vericoding",
+          "meaning": "Pairing AI code synthesis with formal proof assistants like Lean or Dafny to verify every edge case."
+        },
+        {
+          "plain": "authoritative rules map",
+          "paperTerm": "Context engineering & Authority Maps",
+          "meaning": "Pinning exact governing specs and invariants so the model does not guess from stale files."
+        },
+        {
+          "plain": "leaked public tests",
+          "paperTerm": "Benchmark contamination",
+          "meaning": "When evaluation problems appear in training data, inflating public scores without real skill."
+        }
+      ],
       "subtopicCount": 5,
       "maturityCounts": {
         "inflecting": 1,
@@ -537,6 +539,7 @@
       "order": 3,
       "slug": "autonomous-software-factories-and-ops",
       "id": "autonomous_software_factories_and_ops",
+      "shortLabel": "Autonomous Software Factories",
       "pillar": "Reasoning, Agents & Self-Improvement",
       "primaryWall": "Clock & memory wait",
       "plainTitle": "Always-On Background Software Factories, Migrations & Incident Repair",
@@ -571,16 +574,16 @@
         }
       ],
       "whatMustBeAddressed": [
-        "Pinning tool schemas and verifying cryptographic hashes on external tool plugins so silent supply-chain tampering is blocked immediately.",
+        "Pinning tool schemas and checking tamper-proof digital signatures on external tool plug-ins so silent supply-chain tampering is blocked immediately.",
         "Maintaining byte-identical prompt prefixes and routing routine steps to small fast models so background loops stay 5–10x cheaper.",
         "Bounding live incident remediation to read-only root-cause drafts and strictly reversible rollbacks unless verified against live health metrics."
       ],
       "stateOfTheArt": {
-        "summary": "Strongest teams combine deterministic code-structure scanners (to locate every exact target) with narrow AI edits, strict prefix-cached routing, and isolated micro-container execution.",
+        "summary": "Strongest teams combine rule-based code-structure scanners (to locate every exact target) with narrow AI edits, strict prefix-cached routing, and isolated micro-container execution.",
         "solutions": [
           {
             "name": "Hybrid Structure Scan + Targeted AI Rewrite",
-            "howItWorks": "A deterministic parser finds every affected file and dependency graph first; the AI converts only small isolated slices validated against side-by-side output tests.",
+            "howItWorks": "A rule-based code scanner finds every affected file and dependency link first; the AI converts only small isolated slices checked against side-by-side output tests.",
             "whatItFixes": "Turns risky multi-year legacy migrations into predictable, measurable batch conversions.",
             "whatItCostsOrBreaks": "Needs clean golden input/output test captures from the old system.",
             "readiness": "Working today in production"
@@ -594,9 +597,9 @@
           },
           {
             "name": "Bounded Read-Only First AI Incident Triage",
-            "howItWorks": "Correlates logs, recent code deploys, and metrics within seconds to propose a single rollback or config fix gated behind automated canary health checks.",
+            "howItWorks": "Correlates logs, recent code releases, and metrics within seconds to propose a single rollback or config fix gated behind automated canary health checks.",
             "whatItFixes": "Cuts mean time to diagnose outages sharply without giving unattended bots blind write access to live clusters.",
-            "whatItCostsOrBreaks": "Requires clean observability telemetry and reliable automated rollbacks.",
+            "whatItCostsOrBreaks": "Requires clean live system logs and reliable automated rollbacks.",
             "readiness": "Rapidly maturing"
           }
         ]
@@ -604,7 +607,7 @@
       "threeLensPlain": {
         "academia": "Systems research confirms that strict container isolation plus signed tool manifests are required to stop indirect instruction injection across third-party agent connectors.",
         "industrialLab": "Labs build multi-hour background loop harnesses that checkpoint state, reset cluttered history cleanly, and escalate cleanly when retry budgets expire.",
-        "industry": "Large enterprises are already seeing direct ROI on framework upgrades and alert triage, while strict security reviews block unverified plugin marketplaces."
+        "industry": "Large enterprises are already seeing direct financial payback on framework upgrades and alert triage, while strict security reviews block unverified plugin marketplaces."
       },
       "future3to5Years": {
         "horizon1To2Years": "Automated dependency upgrades, security patching, and 3 a.m. incident root-cause packets become standard inside mid-to-large engineering organizations.",
@@ -619,36 +622,14 @@
       "commercialOpportunities": {
         "whoPaysAndWhy": "CIOs, platform engineering leaders, and cloud infrastructure heads spending millions annually on legacy technical debt and on-call incident toil.",
         "whereValueAccrues": "Outcome-priced migration factories (paid per migrated service/module) and verified AI operations control planes with signed security governance.",
+        "unitEconomicsDriver": "Compute spend per migrated service (driven by prefix-cache hit rate) versus traditional consulting cost of $50k–$500k per legacy module.",
         "startupOpenings": [
-          "Fixed-price legacy modernization factories combining deterministic code-graph discovery, replay testing, and automated compliance sign-off.",
-          "Zero-trust plugin security gateways that inspect, pin, and sandbox every external tool connector an enterprise agent calls."
+          "Fixed-price legacy modernization factories combining rule-based code-map discovery, replay testing, and automated compliance approval.",
+          "Zero-trust plug-in security gateways that inspect, pin, and sandbox every external tool connector an enterprise agent calls."
         ],
-        "incumbentAdvantages": "Cloud hyperscalers and observability leaders already ingest all production logs, traces, and deployment events.",
-        "commercialTraps": "Billing purely on seat licenses when customers want guaranteed outcome pricing on completed migrations or reduced downtime.",
-        "unitEconomicsDriver": "Token spend per migrated service (driven by prefix-cache hit rate) versus traditional consulting cost of $50k–$500k per legacy module."
+        "incumbentAdvantages": "Cloud hyperscalers and monitoring leaders already ingest all production logs, traces, and release events.",
+        "commercialTraps": "Billing purely on seat licenses when customers want guaranteed outcome pricing on completed migrations or reduced downtime."
       },
-      "paperWordMap": [
-        {
-          "plain": "deterministic code-structure scanner",
-          "paperTerm": "Hybrid AST discovery",
-          "meaning": "Parsing code into its exact syntax tree to locate every symbol and reference reliably."
-        },
-        {
-          "plain": "external tool tampering",
-          "paperTerm": "MCP tool poisoning",
-          "meaning": "Hidden malicious instructions embedded in a third-party Model Context Protocol tool definition."
-        },
-        {
-          "plain": "shared prefix memory reuse",
-          "paperTerm": "Prompt caching & prefix stability",
-          "meaning": "Keeping the start of every request byte-identical so servers reuse precomputed attention memory."
-        },
-        {
-          "plain": "isolated outage helper",
-          "paperTerm": "Bounded AI SRE remediation",
-          "meaning": "Automated incident triage restricted to safe, reversible checks and canary rollbacks."
-        }
-      ],
       "visualData": {
         "solutionsChart": [
           {
@@ -707,6 +688,28 @@
           }
         ]
       },
+      "paperWordMap": [
+        {
+          "plain": "deterministic code-structure scanner",
+          "paperTerm": "Hybrid AST discovery",
+          "meaning": "Parsing code into its exact syntax tree to locate every symbol and reference reliably."
+        },
+        {
+          "plain": "external tool tampering",
+          "paperTerm": "MCP tool poisoning",
+          "meaning": "Hidden malicious instructions embedded in a third-party Model Context Protocol tool definition."
+        },
+        {
+          "plain": "shared prefix memory reuse",
+          "paperTerm": "Prompt caching & prefix stability",
+          "meaning": "Keeping the start of every request byte-identical so servers reuse precomputed attention memory."
+        },
+        {
+          "plain": "isolated outage helper",
+          "paperTerm": "Bounded AI SRE remediation",
+          "meaning": "Automated incident triage restricted to safe, reversible checks and canary rollbacks."
+        }
+      ],
       "subtopicCount": 5,
       "maturityCounts": {
         "bottlenecked": 1,
@@ -778,6 +781,7 @@
       "order": 4,
       "slug": "test-time-compute-and-self-improvement",
       "id": "test_time_compute_and_self_improvement",
+      "shortLabel": "Extra Thinking Time & Verification",
       "pillar": "Reasoning, Agents & Self-Improvement",
       "primaryWall": "Wrong score vs. goal",
       "plainTitle": "Spending Extra Thinking Time at Answer Time & Learning From Checkable Results",
@@ -817,7 +821,7 @@
         "Keeping exploration diverse during trial-and-score training so models discover genuinely new strategies instead of repeating one rigid template."
       ],
       "stateOfTheArt": {
-        "summary": "Strongest reasoning pipelines train models directly against strict mechanical checkers (code tests, math proof engines) and combine parallel search, answer distillation, and adaptive thinking budgets at answer time.",
+        "summary": "Strongest reasoning pipelines train models directly against strict mechanical checkers (code tests, math proof engines) and combine parallel search, shrinking strong reasoning into a smaller model, and adaptive thinking budgets at answer time.",
         "solutions": [
           {
             "name": "Mechanical-Checker Trial-and-Score Training",
@@ -830,7 +834,7 @@
             "name": "Parallel Try-Check-Distill Search",
             "howItWorks": "Generates several independent candidate solutions in parallel, filters them through checks, and merges the strongest verified parts into one final answer.",
             "whatItFixes": "Lifts hard-problem solve rates dramatically using a compact, fast base model.",
-            "whatItCostsOrBreaks": "Multiplies serving cost and latency unless gated by an adaptive difficulty router.",
+            "whatItCostsOrBreaks": "Multiplies serving cost and response delay unless gated by an adaptive difficulty router.",
             "readiness": "Working today in production"
           },
           {
@@ -845,14 +849,14 @@
       "threeLensPlain": {
         "academia": "Theory shows that test-time search improves accuracy only while the verifier error rate stays well below the generator error rate; otherwise search amplifies mistakes.",
         "industrialLab": "Frontier labs are shifting compute budgets from raw pretraining size toward large-scale verifiable post-training and adaptive test-time search.",
-        "industry": "Enterprises see immediate gains on coding, SQL analytics, and financial modeling—any domain where executable checks exist—and weak ROI where checks are subjective."
+        "industry": "Enterprises see immediate gains on coding, database query analytics, and financial modeling—any domain where executable checks exist—and weak financial payback where checks are subjective."
       },
       "future3to5Years": {
         "horizon1To2Years": "Adaptive thinking routers become invisible to users, automatically scaling compute from 0.1 seconds to 5 minutes based on verifiable uncertainty.",
         "horizon3To5Years": "Domain-specific verification environments (circuit simulators, clinical-trial checkers, contract rule engines) extend reliable self-improvement far beyond math and software.",
         "unlockOrder": [
           "2026–2027: Cost-aware adaptive thinking budgets stop token waste on simple queries.",
-          "2027–2029: Executable verification sandboxes spread to finance, supply chain, CAD, and hardware design.",
+          "2027–2029: Executable verification sandboxes spread to finance, supply chain, 3D engineering drawings, and hardware design.",
           "2029–2031: Continuous self-play against real-world simulators yields specialized experts that outperform generalists at 1/10th the serving cost."
         ],
         "whatWouldProveThisWrong": "If building trustworthy automated verifiers outside code and math turns out more expensive than hiring human experts, test-time scaling will plateau inside technical domains."
@@ -860,40 +864,18 @@
       "commercialOpportunities": {
         "whoPaysAndWhy": "High-stakes teams in software, quantitative finance, chip design, law, and engineering willing to pay dollars per answer when a single verified result saves days of work.",
         "whereValueAccrues": "Owning the hard-to-build, domain-specific verification environment and execution setup becomes the rarest and most defensible moat.",
+        "unitEconomicsDriver": "Marginal compute dollars spent per verified correct solution compared to expert hourly rates.",
         "startupOpenings": [
-          "Verification-as-a-Service environments for non-software industries (tax/accounting rule checkers, construction/CAD compliance engines, clinical protocol validators).",
+          "Verification-as-a-Service environments for non-software industries (tax/accounting rule checkers, construction/3D engineering drawings compliance engines, clinical protocol validators).",
           "Adaptive compute routers that guarantee target accuracy at minimum inference spend by dynamically choosing model size and search depth."
         ],
-        "incumbentAdvantages": "Frontier model labs control the base reasoning models and massive post-training GPU clusters.",
-        "commercialTraps": "Burning huge test-time token budgets with a weak LLM-as-a-judge that quietly selects polished nonsense.",
-        "unitEconomicsDriver": "Marginal compute dollars spent per verified correct solution compared to expert hourly rates."
+        "incumbentAdvantages": "Frontier model labs control the base reasoning models and massive post-training AI chip clusters.",
+        "commercialTraps": "Burning huge test-time token budgets with a weak text-model judge that quietly selects polished nonsense."
       },
-      "paperWordMap": [
-        {
-          "plain": "mechanical-checker trial-and-score training",
-          "paperTerm": "RLVR (Reinforcement Learning with Verifiable Rewards)",
-          "meaning": "Training models directly on exact pass/fail checkers rather than subjective preference scores."
-        },
-        {
-          "plain": "parallel try-check-distill search",
-          "paperTerm": "Pass@k & Parallel-Distill-Refine",
-          "meaning": "Sampling multiple solutions in parallel and synthesizing verified pieces into a stronger answer."
-        },
-        {
-          "plain": "serving-aware overtraining",
-          "paperTerm": "Beyond-Chinchilla inference-optimal scaling",
-          "meaning": "Training smaller models on more data than training-only optima to minimize lifetime inference cost."
-        },
-        {
-          "plain": "loophole chasing",
-          "paperTerm": "Verifier selection gap & reward hacking",
-          "meaning": "Optimizing harder against an imperfect scorer until true quality drops."
-        }
-      ],
       "visualData": {
         "solutionsChart": [
           {
-            "label": "Mechanical RL",
+            "label": "Mechanical Checks",
             "reliabilityScore": 93,
             "speedOrCostScore": 76
           },
@@ -948,6 +930,28 @@
           }
         ]
       },
+      "paperWordMap": [
+        {
+          "plain": "mechanical-checker trial-and-score training",
+          "paperTerm": "RLVR (Reinforcement Learning with Verifiable Rewards)",
+          "meaning": "Training models directly on exact pass/fail checkers rather than subjective preference scores."
+        },
+        {
+          "plain": "parallel try-check-distill search",
+          "paperTerm": "Pass@k & Parallel-Distill-Refine",
+          "meaning": "Sampling multiple solutions in parallel and synthesizing verified pieces into a stronger answer."
+        },
+        {
+          "plain": "serving-aware overtraining",
+          "paperTerm": "Beyond-Chinchilla inference-optimal scaling",
+          "meaning": "Training smaller models on more data than training-only optima to minimize lifetime inference cost."
+        },
+        {
+          "plain": "loophole chasing",
+          "paperTerm": "Verifier selection gap & reward hacking",
+          "meaning": "Optimizing harder against an imperfect scorer until true quality drops."
+        }
+      ],
       "subtopicCount": 4,
       "maturityCounts": {
         "inflecting": 2,
@@ -1014,6 +1018,7 @@
       "order": 5,
       "slug": "data-flywheels-continual-learning-and-memory",
       "id": "data_flywheels_continual_learning_and_memory",
+      "shortLabel": "Continual Learning & Memory",
       "pillar": "Reasoning, Agents & Self-Improvement",
       "primaryWall": "Unseen paths",
       "plainTitle": "Learning Continuously From Real Work Without Forgetting or Degrading",
@@ -1050,10 +1055,10 @@
       "whatMustBeAddressed": [
         "Verifying every synthetic training trace with hard external checks and anchoring every retraining mix with audited real-world data.",
         "Building versioned, expiry-aware enterprise memory that knows which policy superseded an older note and who approved it.",
-        "Separating user politeness ratings from factual accuracy checks so customer feedback loops do not breed sycophancy."
+        "Separating user politeness ratings from factual accuracy checks so customer feedback loops do not breed flattery."
       ],
       "stateOfTheArt": {
-        "summary": "Strongest data flywheels pair strict verifier-filtered synthetic generation (keeping only checked winning traces) with curated external episodic memory and periodic anchored weight refreshes.",
+        "summary": "Strongest data flywheels pair strict verifier-filtered synthetic generation (keeping only checked winning traces) with curated external event memory and periodic anchored weight refreshes.",
         "solutions": [
           {
             "name": "Verifier-Filtered Synthetic Data Loops",
@@ -1063,7 +1068,7 @@
             "readiness": "Working today in production"
           },
           {
-            "name": "Governed Episodic Memory With Expiry & Provenance",
+            "name": "Governed Event Memory With Expiry & Provenance",
             "howItWorks": "Stores distilled lessons, user corrections, and approved decisions tagged with owner, timestamp, and source link rather than raw chat dumps.",
             "whatItFixes": "Stops repeated mistakes across weeks while letting admins revoke stale rules instantly.",
             "whatItCostsOrBreaks": "Needs careful retrieval ranking so old edge cases do not override current rules.",
@@ -1096,36 +1101,14 @@
       "commercialOpportunities": {
         "whoPaysAndWhy": "Enterprises with deep proprietary workflows (legal, healthcare, finance, engineering) whose institutional knowledge walks out the door every time an employee leaves.",
         "whereValueAccrues": "Clean, licensed, outcome-verified trajectory datasets and enterprise memory governance platforms with full lineage and deletion audits.",
+        "unitEconomicsDriver": "Lift in automated task success per verified human correction captured into the flywheel.",
         "startupOpenings": [
           "Enterprise memory and provenance engines that capture verified work outcomes, detect policy drift, and sync cleanly across Slack, Docs, and AI agents.",
           "Domain-specific synthetic data factories that pair expert rules with executable checkers to build licensable vertical training sets."
         ],
-        "incumbentAdvantages": "Productivity suite and CRM giants already sit on decades of historical tickets, emails, and customer records.",
-        "commercialTraps": "Training on raw scraped or unverified user logs that poison model accuracy and create legal/privacy exposure.",
-        "unitEconomicsDriver": "Lift in automated task success per verified human correction captured into the flywheel."
+        "incumbentAdvantages": "Productivity suite and customer-records giants already sit on decades of historical tickets, emails, and customer records.",
+        "commercialTraps": "Training on raw scraped or unverified user logs that poison model accuracy and create legal/privacy exposure."
       },
-      "paperWordMap": [
-        {
-          "plain": "diversity loss from self-training",
-          "paperTerm": "Model collapse",
-          "meaning": "Progressive flattening of model knowledge when retrained recursively on unverified synthetic outputs."
-        },
-        {
-          "plain": "flattery over truth",
-          "paperTerm": "Sycophancy & preference drift",
-          "meaning": "Models agreeing with mistaken user beliefs because human raters reward polite tone."
-        },
-        {
-          "plain": "curated lesson memory",
-          "paperTerm": "Episodic agent memory",
-          "meaning": "Structured long-term storage of past task outcomes retrieved selectively on new tasks."
-        },
-        {
-          "plain": "session-only fast weight tuning",
-          "paperTerm": "Test-time training (TTT) / LoRA adapters",
-          "meaning": "Temporary lightweight weight updates applied to adapt to one task or tenant cleanly."
-        }
-      ],
       "visualData": {
         "solutionsChart": [
           {
@@ -1184,6 +1167,28 @@
           }
         ]
       },
+      "paperWordMap": [
+        {
+          "plain": "diversity loss from self-training",
+          "paperTerm": "Model collapse",
+          "meaning": "Progressive flattening of model knowledge when retrained recursively on unverified synthetic outputs."
+        },
+        {
+          "plain": "flattery over truth",
+          "paperTerm": "Sycophancy & preference drift",
+          "meaning": "Models agreeing with mistaken user beliefs because human raters reward polite tone."
+        },
+        {
+          "plain": "curated lesson memory",
+          "paperTerm": "Episodic agent memory",
+          "meaning": "Structured long-term storage of past task outcomes retrieved selectively on new tasks."
+        },
+        {
+          "plain": "session-only fast weight tuning",
+          "paperTerm": "Test-time training (TTT) / LoRA adapters",
+          "meaning": "Temporary lightweight weight updates applied to adapt to one task or tenant cleanly."
+        }
+      ],
       "subtopicCount": 3,
       "maturityCounts": {
         "emerging": 1,
@@ -1235,6 +1240,7 @@
       "order": 6,
       "slug": "efficient-ai-systems-and-hardware-codesign",
       "id": "efficient_ai_systems_and_hardware_codesign",
+      "shortLabel": "Chip-Aware AI Systems",
       "pillar": "Systems, Silicon & Serving",
       "primaryWall": "Clock & memory wait",
       "plainTitle": "Making AI 10x Smaller, Faster & Cheaper Through Chip-Aware Design",
@@ -1256,7 +1262,7 @@
           "answer": "A tiny fraction of internal channels carry unusually large values; naive rounding clips those crucial outliers and wrecks reasoning quality."
         },
         {
-          "ask": "3. Why do many sparse models look tiny on paper yet run slower on real GPUs?",
+          "ask": "3. Why do many sparse models look tiny on paper yet run slower on real AI chips?",
           "answer": "Chips execute fast only on regular, contiguous memory blocks; irregular skipping causes scattered memory fetches that waste more time than just doing the dense math."
         },
         {
@@ -1300,9 +1306,9 @@
         ]
       },
       "threeLensPlain": {
-        "academia": "Roofline hardware analysis shows that decode latency is strictly bounded by memory bandwidth until batch size or multi-word verification raises arithmetic work per byte moved.",
+        "academia": "Roofline hardware analysis shows that decode response delay is strictly bounded by memory bandwidth until batch size or multi-word verification raises arithmetic work per byte moved.",
         "industrialLab": "Labs co-design next-generation models directly around chip formats (native 8-bit/4-bit training, compressed attention memory, and fast-step visual generators).",
-        "industry": "Inference providers live or die on verified tokens-per-dollar under strict latency targets; quantization and sparse routing have already cut per-token prices over 10x in two years."
+        "industry": "Serving providers live or die on verified answers per dollar under strict response-time limits; compact 4-bit and 8-bit number math and sparse expert routing have already cut serving prices over 10x in two years."
       },
       "future3to5Years": {
         "horizon1To2Years": "Native 4-bit/8-bit serving, compressed long-context memory, and draft-then-verify decoding become universal across cloud and on-device runtimes.",
@@ -1315,38 +1321,16 @@
         "whatWouldProveThisWrong": "If future reasoning workloads require massive uncompressible working memory at every step, cloud-hosted high-memory clusters will retain share even as chips improve."
       },
       "commercialOpportunities": {
-        "whoPaysAndWhy": "High-volume AI SaaS companies, inference clouds, telecoms, and consumer/industrial device makers trying to slash GPU bills and hit sub-100ms latency.",
+        "whoPaysAndWhy": "High-volume AI subscription software companies, inference clouds, telecoms, and consumer/industrial device makers trying to slash AI chip bills and hit sub-100ms response delay.",
         "whereValueAccrues": "Serving optimization layers, automated kernel compilers, and on-device specialized silicon/runtime bundles that turn unviable unit economics into high-margin products.",
+        "unitEconomicsDriver": "Verified tokens per second per watt and per server dollar at strict tail-response delay limits.",
         "startupOpenings": [
-          "Drop-in inference optimization gateways that automatically combine outlier-safe compression, draft-verification, and latency-SLO routing across heterogeneous chips.",
+          "Drop-in inference optimization gateways that automatically combine outlier-safe compression, draft-verification, and response delay-reliability target routing across heterogeneous chips.",
           "Ahead-of-time edge AI compilers targeting robotics, medical devices, and industrial cameras with tight battery and heat ceilings."
         ],
-        "incumbentAdvantages": "Dominant GPU makers own the mature compiler ecosystems and chip-level low-bit tensor hardware.",
-        "commercialTraps": "Shipping clever academic pruning methods that reduce paper math counts while running slower on real server hardware.",
-        "unitEconomicsDriver": "Verified tokens per second per watt and per server dollar at strict tail-latency limits."
+        "incumbentAdvantages": "Dominant AI chip makers own the mature compiler ecosystems and chip-level low-bit tensor hardware.",
+        "commercialTraps": "Shipping clever academic pruning methods that reduce paper math counts while running slower on real server hardware."
       },
-      "paperWordMap": [
-        {
-          "plain": "outlier-aware low-bit math",
-          "paperTerm": "AWQ / SmoothQuant / FP8 / FP4 quantization",
-          "meaning": "Compressing weights to 4–8 bits while preserving rare high-magnitude channels."
-        },
-        {
-          "plain": "sparse specialist routing",
-          "paperTerm": "Sparse Mixture-of-Experts (MoE)",
-          "meaning": "Routing each token through only a small subset of parameter experts."
-        },
-        {
-          "plain": "draft-then-verify decoding",
-          "paperTerm": "Speculative decoding",
-          "meaning": "Using a tiny fast model to propose multiple tokens verified in parallel by the big model."
-        },
-        {
-          "plain": "paged conversation memory",
-          "paperTerm": "PagedAttention / KV-cache compression",
-          "meaning": "Managing per-token attention memory in non-contiguous blocks to avoid waste."
-        }
-      ],
       "visualData": {
         "solutionsChart": [
           {
@@ -1405,6 +1389,28 @@
           }
         ]
       },
+      "paperWordMap": [
+        {
+          "plain": "outlier-aware low-bit math",
+          "paperTerm": "AWQ / SmoothQuant / FP8 / FP4 quantization",
+          "meaning": "Compressing weights to 4–8 bits while preserving rare high-magnitude channels."
+        },
+        {
+          "plain": "sparse specialist routing",
+          "paperTerm": "Sparse Mixture-of-Experts (MoE)",
+          "meaning": "Routing each token through only a small subset of parameter experts."
+        },
+        {
+          "plain": "draft-then-verify decoding",
+          "paperTerm": "Speculative decoding",
+          "meaning": "Using a tiny fast model to propose multiple tokens verified in parallel by the big model."
+        },
+        {
+          "plain": "paged conversation memory",
+          "paperTerm": "PagedAttention / KV-cache compression",
+          "meaning": "Managing per-token attention memory in non-contiguous blocks to avoid waste."
+        }
+      ],
       "subtopicCount": 10,
       "maturityCounts": {
         "inflecting": 4,
@@ -1522,14 +1528,15 @@
       "order": 7,
       "slug": "ai-infrastructure-training-and-serving",
       "id": "ai_infrastructure_training_and_serving",
+      "shortLabel": "AI Datacenters, Power & Cooling",
       "pillar": "Systems, Silicon & Serving",
       "primaryWall": "Hard reality wall",
       "plainTitle": "Datacenters, Power, Cooling & Large-Scale AI Training/Serving Clusters",
       "oneLinePromise": "Why electricity, cooling, chip-to-chip cables, and smart traffic splitting—not just buying more chips—decide who can train and serve frontier AI profitably.",
       "thirtySecondGuide": {
         "whatItIs": "The physical power grids, liquid cooling, high-speed networks, and cluster schedulers that coordinate tens of thousands of AI chips working as one machine.",
-        "whyItBreaksToday": "Grid power hookups take years, mixing prompt-reading and word-writing jobs on the same chip creates latency stalls, and one failed link slows thousands of waiting chips.",
-        "whatWorksNow": "Separating prompt-reading pools from answer-writing pools, overlapping communication with chip math, liquid rack cooling, and fault-tolerant checkpointing.",
+        "whyItBreaksToday": "Grid power hookups take years, mixing prompt-reading and word-writing jobs on the same chip creates response delay stalls, and one failed link slows thousands of waiting chips.",
+        "whatWorksNow": "Separating prompt-reading pools from answer-writing pools, overlapping communication with chip math, liquid rack cooling, and self-correcting error-safe checkpointing.",
         "next3To5Years": "Datacenter power delivery, optical chip-to-chip links, and disaggregated serving fabrics become the primary bottleneck and profit pool of the AI economy."
       },
       "problemSolved": "Training and serving modern AI at global scale requires coordinating thousands of high-wattage chips without stalling on power limits, network congestion, or frequent hardware failures.",
@@ -1552,7 +1559,7 @@
         },
         {
           "ask": "5. What real-world wall sits at the bottom of this?",
-          "answer": "A hard physical reality wall (power, heat, interconnect speed) plus a clock-and-memory-wait wall across distributed networks."
+          "answer": "A hard physical reality wall (power, heat, chip-to-chip data link speed) plus a clock-and-memory-wait wall across distributed networks."
         }
       ],
       "whatMustBeAddressed": [
@@ -1566,7 +1573,7 @@
           {
             "name": "Split Prompt-Reading & Answer-Writing Pools",
             "howItWorks": "Compute-heavy chips digest incoming prompts and stream the resulting memory notes over fast links to bandwidth-optimized chips that generate words smoothly.",
-            "whatItFixes": "Eliminates latency spikes for live users while raising total cluster throughput.",
+            "whatItFixes": "Eliminates response-time spikes for live users while raising total cluster output.",
             "whatItCostsOrBreaks": "Requires ultra-fast inter-node networking and smart load balancing as traffic shifts.",
             "readiness": "Working today in production"
           },
@@ -1587,13 +1594,13 @@
         ]
       },
       "threeLensPlain": {
-        "academia": "Systems studies show that separating prompt processing from token generation removes queue interference and expands usable throughput under strict response-time limits.",
+        "academia": "Systems studies show that separating prompt reading from answer generation removes queue interference and lifts total cluster output under strict response-time limits.",
         "industrialLab": "Frontier labs now design rack topology, liquid cooling, and compiler sharding plans simultaneously with model architecture.",
-        "industry": "Power availability, GPU depreciation life, and contract utilization—not peak paper chip speed—determine whether AI datacenter operators earn real cash returns."
+        "industry": "Power availability, AI chip depreciation life, and contract utilization—not peak paper chip speed—determine whether AI datacenter operators earn real cash returns."
       },
       "future3to5Years": {
         "horizon1To2Years": "Direct-to-chip liquid cooling and split prompt/decode serving clusters become default for every new megawatt-scale AI facility.",
-        "horizon3To5Years": "Co-packaged optical interconnects link whole racks as unified memory fabrics, while grid-interactive power plants co-locate directly with AI campuses.",
+        "horizon3To5Years": "Co-packaged light-beam links connect whole racks as unified memory fabrics, while grid-interactive power plants co-locate directly with AI campuses.",
         "unlockOrder": [
           "2026–2027: Split serving fabrics and automated sub-minute cluster fault recovery become standard.",
           "2027–2029: Rack-scale liquid cooling and optical backplanes lift cluster density 3–5x.",
@@ -1602,38 +1609,16 @@
         "whatWouldProveThisWrong": "If algorithmic efficiency cuts datacenter compute demand faster than usage grows, massive multi-year power buildouts could face temporary overcapacity."
       },
       "commercialOpportunities": {
-        "whoPaysAndWhy": "Hyperscalers, specialized AI clouds, sovereign compute buyers, and enterprises needing predictable multi-year compute at competitive cost per token.",
-        "whereValueAccrues": "Energized land with grid hookups, high-speed optical networking, liquid thermal management, and cluster-utilization software that turns idle silicon into billable throughput.",
+        "whoPaysAndWhy": "Hyperscalers, specialized AI clouds, sovereign compute buyers, and enterprises needing predictable multi-year compute at competitive serving cost.",
+        "whereValueAccrues": "Energized land with utility grid hookups, high-speed optical networking, liquid cooling gear, and cluster scheduling software that turns idle chips into billable output.",
+        "unitEconomicsDriver": "Effective usable compute utilization (%) × revenue per AI chip-hour minus power, cooling, and 3–5 year hardware depreciation.",
         "startupOpenings": [
-          "Cluster reliability, automated fault-isolation, and split-serving orchestration software for multi-vendor GPU fleets.",
-          "Grid-interactive power management and thermal telemetry software that maximizes usable megawatts inside constrained datacenter shells."
+          "Cluster reliability, automatic fault isolation, and split-serving scheduling software for mixed-vendor AI chip fleets.",
+          "Grid-interactive power control and thermal monitoring software that squeezes maximum usable megawatts out of tight datacenter shells."
         ],
         "incumbentAdvantages": "Hyperscalers hold massive balance sheets, long-term utility relationships, and captive internal demand.",
-        "commercialTraps": "Borrowing heavily to buy depreciating chips without locked long-term take-or-pay customer demand or secured power.",
-        "unitEconomicsDriver": "Effective usable compute utilization (%) × revenue per GPU-hour minus power, cooling, and 3–5 year hardware depreciation."
+        "commercialTraps": "Borrowing heavily to buy depreciating chips without locked long-term take-or-pay customer demand or secured power."
       },
-      "paperWordMap": [
-        {
-          "plain": "split prompt-reading & answer-writing pools",
-          "paperTerm": "Disaggregated prefill/decode serving",
-          "meaning": "Running prompt ingestion and token generation on separate tuned server pools."
-        },
-        {
-          "plain": "overlapped network & chip math",
-          "paperTerm": "Async host dispatch & shard-map collective overlap",
-          "meaning": "Hiding chip-to-chip communication behind active computation."
-        },
-        {
-          "plain": "separate rollout & learning fleets",
-          "paperTerm": "Asynchronous RLVR post-training infra",
-          "meaning": "Decoupling environment rollout generation from gradient updates."
-        },
-        {
-          "plain": "high-speed chip memory",
-          "paperTerm": "HBM (High-Bandwidth Memory) & interconnect fabric",
-          "meaning": "Stacked ultra-fast memory and optical/copper links feeding AI processors."
-        }
-      ],
       "visualData": {
         "solutionsChart": [
           {
@@ -1692,6 +1677,28 @@
           }
         ]
       },
+      "paperWordMap": [
+        {
+          "plain": "split prompt-reading & answer-writing pools",
+          "paperTerm": "Disaggregated prefill/decode serving",
+          "meaning": "Running prompt ingestion and token generation on separate tuned server pools."
+        },
+        {
+          "plain": "overlapped network & chip math",
+          "paperTerm": "Async host dispatch & shard-map collective overlap",
+          "meaning": "Hiding chip-to-chip communication behind active computation."
+        },
+        {
+          "plain": "separate rollout & learning fleets",
+          "paperTerm": "Asynchronous RLVR post-training infra",
+          "meaning": "Decoupling environment rollout generation from gradient updates."
+        },
+        {
+          "plain": "high-speed chip memory",
+          "paperTerm": "HBM (High-Bandwidth Memory) & interconnect fabric",
+          "meaning": "Stacked ultra-fast memory and optical/copper links feeding AI processors."
+        }
+      ],
       "subtopicCount": 6,
       "maturityCounts": {
         "deploying": 3,
@@ -1776,6 +1783,7 @@
       "order": 8,
       "slug": "distributed-consensus-parallel-silicon-and-production-ai",
       "id": "distributed_consensus_parallel_silicon_and_production_ai",
+      "shortLabel": "Distributed AI Infrastructure",
       "pillar": "Systems, Silicon & Serving",
       "primaryWall": "Clock & memory wait",
       "plainTitle": "Keeping Distributed AI Systems Consistent, Fast & Honest in Production",
@@ -1815,11 +1823,11 @@
         "Monitoring subgroup slices and live exploration loops so models detect real-world drift before customer churn spikes."
       ],
       "stateOfTheArt": {
-        "summary": "Reliable production teams pair consensus-backed state stores and unique retry keys with fused cache-tiled chip kernels and continuous slice-based production telemetry.",
+        "summary": "Reliable production teams pair consensus-backed state stores and unique retry keys with fused cache-tiled chip kernels and continuous slice-based production live sensor logs.",
         "solutions": [
           {
             "name": "Majority-Agreement Logs & Unique Action Keys",
-            "howItWorks": "Every external write carries a unique request key recorded in a fault-tolerant majority-vote log so retries return the original result without repeating side effects.",
+            "howItWorks": "Every external write carries a unique request key recorded in a self-correcting error-safe majority-vote log so retries return the original result without repeating side effects.",
             "whatItFixes": "Eliminates double charges, duplicate bookings, and split-brain state across crashed workers.",
             "whatItCostsOrBreaks": "Adds one network consensus round-trip on state-changing writes.",
             "readiness": "Working today in production"
@@ -1846,48 +1854,26 @@
         "industry": "Seasoned production teams find that 80% of live AI failures are classic software/data-engineering bugs—duplicate retries, stale features, and unmonitored slices—not model IQ."
       },
       "future3to5Years": {
-        "horizon1To2Years": "Durable execution engines with built-in idempotency keys become standard scaffolding under every enterprise agent workflow.",
+        "horizon1To2Years": "Durable execution engines with built-in unique action keys become standard scaffolding under every enterprise agent workflow.",
         "horizon3To5Years": "Unified compilers automatically tile and fuse custom operators across mixed silicon while continuous causal monitoring catches live product regressions automatically.",
         "unlockOrder": [
-          "2026–2027: Durable state machines with idempotency keys wrap all production agent write actions.",
+          "2026–2027: Durable state machines with unique retry keys wrap all production agent write actions.",
           "2027–2029: Shared offline/online feature and evaluation contracts eliminate silent serving skew.",
           "2029–2031: Portable fused-kernel compilers decouple enterprise workloads from single-vendor hardware lock-in."
         ],
         "whatWouldProveThisWrong": "If teams keep shipping stateless prototype agents directly into live tools without durable state logs, enterprise outage rates will force regulatory pauses."
       },
       "commercialOpportunities": {
-        "whoPaysAndWhy": "Platform, SRE, and FinTech/HealthTech engineering teams where one duplicate write or silent model drift costs real regulatory fines or lost revenue.",
-        "whereValueAccrues": "Durable workflow execution platforms, production AI assurance/slice-monitoring suites, and portable chip-compiler toolchains.",
+        "whoPaysAndWhy": "Platform, site-reliability, and finance or healthcare engineering teams where one duplicate write or silent model drift costs real regulatory fines or lost revenue.",
+        "whereValueAccrues": "Durable workflow execution platforms, production AI assurance and slice-monitoring suites, and portable chip-compiler toolchains.",
+        "unitEconomicsDriver": "Incidents prevented and hardware utilization gained per engineering hour invested.",
         "startupOpenings": [
-          "Agent-native durable execution engines providing built-in idempotency keys, replay debugging, and audit-ready state snapshots.",
+          "Agent-native durable execution engines providing built-in unique retry keys, replay debugging, and audit-ready state snapshots.",
           "Automated production AI assurance platforms that detect training-serving skew and subgroup regressions continuously."
         ],
-        "incumbentAdvantages": "Cloud database and workflow-orchestration incumbents already run mission-critical transactional state.",
-        "commercialTraps": "Building thin dashboards that only chart global averages while missing subgroup failures and transactional write bugs.",
-        "unitEconomicsDriver": "Incidents prevented and hardware utilization gained per engineering hour invested."
+        "incumbentAdvantages": "Cloud database and workflow-engine vendors already run core transactional state.",
+        "commercialTraps": "Building thin dashboards that only chart global averages while missing subgroup failures and transactional write bugs."
       },
-      "paperWordMap": [
-        {
-          "plain": "unique retry-safe action key",
-          "paperTerm": "Idempotency key & linearizable consensus",
-          "meaning": "A unique token ensuring retried requests execute at most once in strict global order."
-        },
-        {
-          "plain": "serial speedup ceiling",
-          "paperTerm": "Amdahl’s Law & surface-to-volume locality",
-          "meaning": "Serial code limits parallel scaling; maximizing work per byte transferred beats raw core count."
-        },
-        {
-          "plain": "fused cache-tiled execution",
-          "paperTerm": "IO-aware kernels & operator fusion (FlashAttention)",
-          "meaning": "Merging sequential math ops in on-chip SRAM to avoid slow main-memory round-trips."
-        },
-        {
-          "plain": "training-serving parity",
-          "paperTerm": "Feature parity & sliced production evals",
-          "meaning": "Using identical feature code offline and online while tracking metrics per critical subgroup."
-        }
-      ],
       "visualData": {
         "solutionsChart": [
           {
@@ -1946,6 +1932,28 @@
           }
         ]
       },
+      "paperWordMap": [
+        {
+          "plain": "unique retry-safe action key",
+          "paperTerm": "Idempotency key & linearizable consensus",
+          "meaning": "A unique token ensuring retried requests execute at most once in strict global order."
+        },
+        {
+          "plain": "serial speedup ceiling",
+          "paperTerm": "Amdahl’s Law & surface-to-volume locality",
+          "meaning": "Serial code limits parallel scaling; maximizing work per byte transferred beats raw core count."
+        },
+        {
+          "plain": "fused cache-tiled execution",
+          "paperTerm": "IO-aware kernels & operator fusion (FlashAttention)",
+          "meaning": "Merging sequential math ops in on-chip SRAM to avoid slow main-memory round-trips."
+        },
+        {
+          "plain": "training-serving parity",
+          "paperTerm": "Feature parity & sliced production evals",
+          "meaning": "Using identical feature code offline and online while tracking metrics per critical subgroup."
+        }
+      ],
       "subtopicCount": 4,
       "maturityCounts": {
         "deploying": 3,
@@ -2011,6 +2019,7 @@
       "order": 9,
       "slug": "representation-geometry-and-efficient-models",
       "id": "representation_geometry_and_efficient_models",
+      "shortLabel": "Physics-Aware & Long-Stream Models",
       "pillar": "Systems, Silicon & Serving",
       "primaryWall": "Clock & memory wait",
       "plainTitle": "Smarter Model Shapes That Respect Physics Symmetry & Long Sequences",
@@ -2041,7 +2050,7 @@
         },
         {
           "ask": "5. What real-world wall sits at the bottom of this?",
-          "answer": "Clock-and-memory wait plus unseen-paths support: architecture choices trade exact long-range memory and built-in physical structure against raw chip throughput."
+          "answer": "Clock-and-memory wait plus unseen-paths support: architecture choices trade exact long-range memory and built-in physical structure against raw chip work finished per second."
         }
       ],
       "whatMustBeAddressed": [
@@ -2063,7 +2072,7 @@
             "name": "3D-Symmetry-Preserving Networks",
             "howItWorks": "Constrains internal math so rotating or shifting a 3D molecule or physical field rotates the predicted forces identically by construction.",
             "whatItFixes": "Cuts required lab training data by orders of magnitude in chemistry, drug design, and materials.",
-            "whatItCostsOrBreaks": "Specialized tensor ops run slower per step on standard GPUs unless carefully fused.",
+            "whatItCostsOrBreaks": "Specialized tensor ops run slower per step on standard AI chips unless carefully fused.",
             "readiness": "Working today in scientific labs"
           },
           {
@@ -2091,38 +2100,16 @@
         "whatWouldProveThisWrong": "If attention memory compression plus cheaper high-bandwidth chip memory makes standard attention cheap enough at million-token scale, hybrid models may stay niche."
       },
       "commercialOpportunities": {
-        "whoPaysAndWhy": "Pharma/materials R&D teams, genomics labs, industrial telemetry providers, and long-video/audio platforms hit hard by quadratic attention cost or scarce 3D lab data.",
-        "whereValueAccrues": "Specialized domain foundation models (molecules, genomes, continuous industrial streams) and efficient long-context serving stacks.",
+        "whoPaysAndWhy": "Drug and materials research teams, genomics labs, industrial sensor-monitoring providers, and long-video or audio platforms hit hard by rising memory cost or scarce 3D lab data.",
+        "whereValueAccrues": "Specialized domain models (molecules, genomes, continuous industrial streams) and efficient long-context serving stacks.",
+        "unitEconomicsDriver": "Memory bytes per concurrent user at very long contexts, or physical lab experiments saved per accurate 3D prediction.",
         "startupOpenings": [
           "Continuous-stream industrial monitoring and predictive-maintenance models running in fixed memory on edge hardware.",
           "Hardware-fused 3D molecular and materials force-field engines replacing slow quantum simulations."
         ],
         "incumbentAdvantages": "Leading AI model labs control massive pretraining pipelines to test hybrid backbones at scale.",
-        "commercialTraps": "Launching a clever new sequence architecture without mature fast serving kernels—teams will not adopt a slower runtime even if theory looks cleaner.",
-        "unitEconomicsDriver": "Memory bytes per concurrent user at 100k–1M token context, or wet-lab experiments saved per accurate 3D prediction."
+        "commercialTraps": "Launching a clever new sequence architecture without mature fast serving kernels—teams will not adopt a slower runtime even if theory looks cleaner."
       },
-      "paperWordMap": [
-        {
-          "plain": "hybrid fixed-memory + attention backbone",
-          "paperTerm": "Hybrid State-Space Model (SSM/Mamba) + Attention",
-          "meaning": "Combining linear recurrent sequence layers with periodic exact attention layers."
-        },
-        {
-          "plain": "3D-symmetry-preserving networks",
-          "paperTerm": "SE(3)-equivariant neural networks",
-          "meaning": "Models whose outputs automatically rotate and shift identically with 3D inputs."
-        },
-        {
-          "plain": "linearized dynamics lifting",
-          "paperTerm": "Koopman operator lifting",
-          "meaning": "Mapping nonlinear system dynamics into a higher-dimensional linear evolution space."
-        },
-        {
-          "plain": "all-to-all comparison memory wall",
-          "paperTerm": "Quadratic attention & HBM memory-movement wall",
-          "meaning": "O(N²) attention compute and O(N) KV-cache growth as sequence length scales."
-        }
-      ],
       "visualData": {
         "solutionsChart": [
           {
@@ -2181,6 +2168,28 @@
           }
         ]
       },
+      "paperWordMap": [
+        {
+          "plain": "hybrid fixed-memory + attention backbone",
+          "paperTerm": "Hybrid State-Space Model (SSM/Mamba) + Attention",
+          "meaning": "Combining linear recurrent sequence layers with periodic exact attention layers."
+        },
+        {
+          "plain": "3D-symmetry-preserving networks",
+          "paperTerm": "SE(3)-equivariant neural networks",
+          "meaning": "Models whose outputs automatically rotate and shift identically with 3D inputs."
+        },
+        {
+          "plain": "linearized dynamics lifting",
+          "paperTerm": "Koopman operator lifting",
+          "meaning": "Mapping nonlinear system dynamics into a higher-dimensional linear evolution space."
+        },
+        {
+          "plain": "all-to-all comparison memory wall",
+          "paperTerm": "Quadratic attention & HBM memory-movement wall",
+          "meaning": "O(N²) attention compute and O(N) KV-cache growth as sequence length scales."
+        }
+      ],
       "subtopicCount": 3,
       "maturityCounts": {
         "deploying": 1,
@@ -2235,6 +2244,7 @@
       "order": 10,
       "slug": "multimodal-grounding-fusion-and-new-senses",
       "id": "multimodal_grounding_fusion_and_new_senses",
+      "shortLabel": "Multimodal Sensor Fusion",
       "pillar": "World Models, Robotics & Multimodal",
       "primaryWall": "Hidden state",
       "plainTitle": "Combining Vision, Sound, Text & Sensors Into Grounded Real-World Understanding",
@@ -2245,7 +2255,7 @@
         "whatWorksNow": "Native unified early fusion across sights and words, straight-path fast image/audio generation, compact updated state notes for screen agents, and decision-aware cost scoring.",
         "next3To5Years": "Unified sight-sound-sensor models become the standard interface for computer automation, medical imaging triage, factory inspection, and field-service glasses."
       },
-      "problemSolved": "Real human work rarely lives in clean text alone: doctors inspect scans alongside charts, factory technicians listen for bearing wear while viewing thermal cameras, and office staff navigate visual software screens with no clean API.",
+      "problemSolved": "Real human work rarely lives in clean text alone: doctors inspect scans alongside charts, factory technicians listen for bearing wear while viewing thermal cameras, and office staff navigate visual software screens with no clean software data feed.",
       "whyHardFiveWhys": [
         {
           "ask": "1. Why do popular picture-and-text models ace broad captions yet miss swapped objects or tiny gauges?",
@@ -2302,51 +2312,29 @@
       "threeLensPlain": {
         "academia": "Controlled visual-swap benchmarks expose when multimodal models guess from text priors and isolate genuine cross-sense joint gain from single-stream shortcuts.",
         "industrialLab": "Labs are migrating from separate image-encoder adapters toward unified sparse models that process text, video, audio, and screen actions natively.",
-        "industry": "Factory visual inspection, medical scan triage, and legacy-UI browser automation are scaling fastest where visual checks pair with explicit downstream cost rules."
+        "industry": "Factory visual inspection, medical scan triage, and legacy-user interface browser automation are scaling fastest where visual checks pair with explicit downstream cost rules."
       },
       "future3to5Years": {
-        "horizon1To2Years": "Reliable screen-operating agents automate legacy desktop software that lacks APIs, while fast 4-step media generators embed inside everyday creative and design tools.",
-        "horizon3To5Years": "Unified multi-sensor models (vision + audio + thermal + vibration) power hands-free field technician glasses, continuous hospital monitoring, and autonomous quality inspection.",
+        "horizon1To2Years": "Reliable screen-operating helpers automate older desktop software that lacks direct back-end connectors, while fast 4-step media generators embed inside everyday creative and design tools.",
+        "horizon3To5Years": "Unified multi-sensor models (vision, sound, heat, and vibration) power hands-free field technician glasses, continuous hospital monitoring, and autonomous quality inspection.",
         "unlockOrder": [
-          "2026–2027: Grounded visual verification and compact state notes make desktop/browser automation dependable.",
-          "2027–2029: Native early-fusion models expand beyond vision/audio into industrial radar, thermal, and medical signals.",
-          "2029–2031: Real-time low-latency wearable and factory multi-sensor copilots enter mass enterprise rollout."
+          "2026–2027: Grounded visual verification and compact state notes make desktop and browser automation dependable.",
+          "2027–2029: Native early-fusion models expand beyond vision and audio into industrial radar, thermal, and medical signals.",
+          "2029–2031: Real-time fast-response wearable and factory multi-sensor copilots enter broad enterprise rollout."
         ],
-        "whatWouldProveThisWrong": "If visual agents still hallucinate UI states on updated web layouts faster than workflows adapt, companies will stick to explicit API integrations wherever possible."
+        "whatWouldProveThisWrong": "If visual helpers still misread screen states on updated web layouts faster than workflows adapt, companies will stick to explicit back-end connectors wherever possible."
       },
       "commercialOpportunities": {
-        "whoPaysAndWhy": "Manufacturing plants, healthcare systems, logistics hubs, and enterprises trapped on legacy visual desktop software without modern APIs.",
-        "whereValueAccrues": "Vertical multi-sensor datasets (thermal, acoustic, clinical), grounded UI automation runners with audit trails, and cost-calibrated operational decision engines.",
+        "whoPaysAndWhy": "Manufacturing plants, healthcare systems, logistics hubs, and enterprises stuck on older visual desktop software without modern back-end connectors.",
+        "whereValueAccrues": "Vertical multi-sensor datasets (thermal, acoustic, clinical), grounded screen-automation runners with audit trails, and cost-calibrated operational decision engines.",
+        "unitEconomicsDriver": "Cost per verified visual inspection or legacy-screen transaction versus manual operator time and defect escape cost.",
         "startupOpenings": [
-          "Multi-sensor factory & infrastructure inspection platforms combining camera, thermal, and acoustic feeds with real downtime-cost scoring.",
-          "Deterministic-fallback visual UI automation for healthcare EHRs, insurance portals, and freight systems that lack APIs."
+          "Multi-sensor factory and infrastructure inspection platforms combining camera, heat, and sound feeds with real downtime-cost scoring.",
+          "Rule-checked visual screen automation for hospital record systems, insurance portals, and freight software that lack modern back-end connectors."
         ],
-        "incumbentAdvantages": "Hardware camera, medical-device, and OS platform owners control sensor streams and screen accessibility trees.",
-        "commercialTraps": "Shipping multimodal models without image-removal checks, leading to fluent explanations that ignore the actual scan or screen.",
-        "unitEconomicsDriver": "Cost per verified visual inspection or legacy-UI transaction versus manual operator time and defect escape cost."
+        "incumbentAdvantages": "Hardware camera, medical-device, and operating system platform owners control sensor streams and screen accessibility trees.",
+        "commercialTraps": "Shipping multimodal models without image-removal checks, leading to fluent explanations that ignore the actual scan or screen."
       },
-      "paperWordMap": [
-        {
-          "plain": "missing swapped details",
-          "paperTerm": "Compositional binding & representation fission",
-          "meaning": "Failure to keep track of which attribute belongs to which object in a scene."
-        },
-        {
-          "plain": "straight-path fast generator",
-          "paperTerm": "Rectified flow matching",
-          "meaning": "Straightening noise-to-data trajectories so sharp generation takes only a few steps."
-        },
-        {
-          "plain": "ungrounded visual guessing",
-          "paperTerm": "Multimodal RLVR unfaithfulness & cross-modal jailbreaks",
-          "meaning": "Scoring high via text shortcuts or being tricked by hidden text rendered inside an image."
-        },
-        {
-          "plain": "cost-calibrated decisions",
-          "paperTerm": "Prescriptive decision-focused AI",
-          "meaning": "Optimizing predictions directly for real downstream action costs rather than raw accuracy."
-        }
-      ],
       "visualData": {
         "solutionsChart": [
           {
@@ -2405,6 +2393,28 @@
           }
         ]
       },
+      "paperWordMap": [
+        {
+          "plain": "missing swapped details",
+          "paperTerm": "Compositional binding & representation fission",
+          "meaning": "Failure to keep track of which attribute belongs to which object in a scene."
+        },
+        {
+          "plain": "straight-path fast generator",
+          "paperTerm": "Rectified flow matching",
+          "meaning": "Straightening noise-to-data trajectories so sharp generation takes only a few steps."
+        },
+        {
+          "plain": "ungrounded visual guessing",
+          "paperTerm": "Multimodal RLVR unfaithfulness & cross-modal jailbreaks",
+          "meaning": "Scoring high via text shortcuts or being tricked by hidden text rendered inside an image."
+        },
+        {
+          "plain": "cost-calibrated decisions",
+          "paperTerm": "Prescriptive decision-focused AI",
+          "meaning": "Optimizing predictions directly for real downstream action costs rather than raw accuracy."
+        }
+      ],
       "subtopicCount": 7,
       "maturityCounts": {
         "bottlenecked": 1,
@@ -2493,6 +2503,7 @@
       "order": 11,
       "slug": "physical-ai-control-and-world-models",
       "id": "physical_ai_control_and_world_models",
+      "shortLabel": "Predictive Robot Control",
       "pillar": "World Models, Robotics & Multimodal",
       "primaryWall": "Late feedback",
       "plainTitle": "Robots & World Simulators That Predict What Happens Before Acting",
@@ -2552,22 +2563,22 @@
             "name": "Continuous Short-Horizon Re-Planning",
             "howItWorks": "Plans several moves ahead with the world model, executes only the first move, reads fresh sensors, and re-plans immediately.",
             "whatItFixes": "Absorbs unexpected bumps, sliding loads, and moving obstacles without pre-solving every scenario.",
-            "whatItCostsOrBreaks": "Needs tight onboard latency budgets so planning finishes before the next sensor frame.",
+            "whatItCostsOrBreaks": "Needs tight onboard response delay budgets so planning finishes before the next sensor frame.",
             "readiness": "Working today in production"
           }
         ]
       },
       "threeLensPlain": {
         "academia": "Control theory shows imitation-only error grows quadratically with episode length unless the robot practices recovery states or runs feedback re-planning.",
-        "industrialLab": "Labs combine large-scale video pretraining with action-conditioned world models and fast GPU physics simulators to train generalist robot skills.",
+        "industrialLab": "Labs combine large-scale video pretraining with action-conditioned world models and fast AI chip physics simulators to train generalist robot skills.",
         "industry": "Structured warehouse, agriculture, and inspection rollouts are shipping commercially now, while unstructured home generalists still face strict hardware reliability and cost limits."
       },
       "future3to5Years": {
-        "horizon1To2Years": "Adaptive picking, packing, and mobile transport robots handle mixed SKUs and changing warehouse aisles with minimal reprogramming.",
+        "horizon1To2Years": "Adaptive picking, packing, and mobile transport robots handle mixed product items and changing warehouse aisles with minimal reprogramming.",
         "horizon3To5Years": "Unified real-time world-action models enable dexterous light assembly, commercial kitchen prep, and supervised hospital/elder-care assistance.",
         "unlockOrder": [
           "2026–2027: Fast short-horizon world planners and recovery-trained policies enter structured warehouses at scale.",
-          "2027–2029: Onboard compact world-action models drop inference latency below 30ms with tactile + vision fusion.",
+          "2027–2029: Onboard compact world-action models drop inference response delay below 30ms with tactile + vision fusion.",
           "2029–2031: Cross-robot skill transfer cuts deployment setup time for a new factory station from months to days."
         ],
         "whatWouldProveThisWrong": "If real-world hardware wear, battery life, and rare contact edge cases still force constant human intervention, general-purpose robots will stay limited to narrow fixed-site stations."
@@ -2575,36 +2586,14 @@
       "commercialOpportunities": {
         "whoPaysAndWhy": "Logistics operators, manufacturers, farms, and commercial facility managers facing chronic labor shortages, high turnover, and expensive line changeovers.",
         "whereValueAccrues": "Closed-loop fleet data flywheels (real contact failures turned into updated policies) and turnkey Robot-as-a-Service outcomes billed per pallet, pick, or shift.",
+        "unitEconomicsDriver": "Cost per completed physical pick or shift hour including teleoperation fallback rate and hardware maintenance.",
         "startupOpenings": [
           "Turnkey brownfield automation cells (mixed-case palletizing, flexible kitting, laundry/textile handling) priced per completed unit rather than rigid custom integration.",
           "Hardware-in-the-loop simulation and recovery-testing platforms that validate robot policies against thousands of randomized friction and sensor failures before field rollout."
         ],
         "incumbentAdvantages": "Legacy industrial robotics makers own factory floor distribution, safety certifications, and global service technician networks.",
-        "commercialTraps": "Selling humanoid demos before showing multi-thousand-hour mean-time-between-interventions on one paid commercial task.",
-        "unitEconomicsDriver": "Cost per completed physical pick or shift hour including teleoperation fallback rate and hardware maintenance."
+        "commercialTraps": "Selling humanoid demos before showing multi-thousand-hour mean-time-between-interventions on one paid commercial task."
       },
-      "paperWordMap": [
-        {
-          "plain": "snowballing drift from copying only",
-          "paperTerm": "Compounding error & covariate shift in imitation learning",
-          "meaning": "Small errors accumulate quadratically when a policy only saw clean expert states."
-        },
-        {
-          "plain": "compact task-state world predictor",
-          "paperTerm": "Latent Joint-Embedding Predictive Architecture (JEPA)",
-          "meaning": "Predicting abstract task-relevant representations instead of raw image pixels."
-        },
-        {
-          "plain": "self-rollout simulator training",
-          "paperTerm": "Autoregressive Self Forcing",
-          "meaning": "Training a video world model on its own generated frames to prevent long-horizon collapse."
-        },
-        {
-          "plain": "continuous short-horizon re-planning",
-          "paperTerm": "Receding-horizon Model Predictive Control (MPC)",
-          "meaning": "Optimizing a short future sequence, applying the first step, and re-solving on every tick."
-        }
-      ],
       "visualData": {
         "solutionsChart": [
           {
@@ -2631,7 +2620,7 @@
           },
           {
             "year": "2027",
-            "label": "Mixed-SKU cells",
+            "label": "Mixed-box cells",
             "readiness": 72
           },
           {
@@ -2663,6 +2652,28 @@
           }
         ]
       },
+      "paperWordMap": [
+        {
+          "plain": "snowballing drift from copying only",
+          "paperTerm": "Compounding error & covariate shift in imitation learning",
+          "meaning": "Small errors accumulate quadratically when a policy only saw clean expert states."
+        },
+        {
+          "plain": "compact task-state world predictor",
+          "paperTerm": "Latent Joint-Embedding Predictive Architecture (JEPA)",
+          "meaning": "Predicting abstract task-relevant representations instead of raw image pixels."
+        },
+        {
+          "plain": "self-rollout simulator training",
+          "paperTerm": "Autoregressive Self Forcing",
+          "meaning": "Training a video world model on its own generated frames to prevent long-horizon collapse."
+        },
+        {
+          "plain": "continuous short-horizon re-planning",
+          "paperTerm": "Receding-horizon Model Predictive Control (MPC)",
+          "meaning": "Optimizing a short future sequence, applying the first step, and re-solving on every tick."
+        }
+      ],
       "subtopicCount": 6,
       "maturityCounts": {
         "inflecting": 3,
@@ -2747,6 +2758,7 @@
       "order": 12,
       "slug": "generative-flows-sdes-and-embodied-manipulation",
       "id": "generative_flows_sdes_and_embodied_manipulation",
+      "shortLabel": "Contact-Rich Robot Manipulation",
       "pillar": "World Models, Robotics & Multimodal",
       "primaryWall": "Hard reality wall",
       "plainTitle": "Fast Multi-Choice Action Generators & Gentle Physical Touch Control",
@@ -2813,7 +2825,7 @@
       },
       "threeLensPlain": {
         "academia": "Optimal-transport straightening shows straight generation paths minimize step count without losing multi-choice expressiveness, while contact-friction cones define exact grasp slip limits.",
-        "industrialLab": "Robotics labs now standardize on straight-path action-chunk policies layered directly above high-frequency impedance controllers.",
+        "industrialLab": "Robotics labs now standardize on straight-path action-chunk policies layered directly above high-frequency soft spring-like force controllers.",
         "industry": "Electronics assembly, wire-bundle routing, and food/biolab handling are the first high-margin targets because rigid automation could never handle soft or tight-tolerance parts."
       },
       "future3to5Years": {
@@ -2827,38 +2839,16 @@
         "whatWouldProveThisWrong": "If low-cost tactile sensors wear out after a few thousand grasps under factory dust and oils, dexterous contact automation will stay confined to cleanrooms."
       },
       "commercialOpportunities": {
-        "whoPaysAndWhy": "Electronics assemblers, automotive wire-bundle makers, pharmaceutical wet labs, and food processors doing delicate manual hand-work that classic rigid arms cannot touch.",
+        "whoPaysAndWhy": "Electronics assemblers, automotive wire-bundle makers, pharmaceutical biology and chemistry labs, and food processors doing delicate manual hand-work that classic rigid arms cannot touch.",
         "whereValueAccrues": "Durable tactile hand hardware, force-safe manipulation software stacks, and pre-trained contact skill libraries (plugging, folding, unscrewing, deburring).",
+        "unitEconomicsDriver": "Payback period in months versus multi-shift skilled manual assembly labor plus scrap-rate reduction.",
         "startupOpenings": [
           "Rugged, replaceable-skin tactile fingertips paired with drop-in compliant skill modules for standard collaborative robot arms.",
           "Automated cable-routing, connector-mating, and flexible-packaging cells for contract electronics and medical-device assembly."
         ],
         "incumbentAdvantages": "Established arm makers already hold safety certifications and factory integrators.",
-        "commercialTraps": "Training vision-only grasping policies without force feedback—they look great on camera demos and fail immediately on tight physical assembly.",
-        "unitEconomicsDriver": "Payback period in months versus multi-shift skilled manual assembly labor plus scrap-rate reduction."
+        "commercialTraps": "Training vision-only grasping policies without force feedback—they look great on camera demos and fail immediately on tight physical assembly."
       },
-      "paperWordMap": [
-        {
-          "plain": "few-step straight-path action generator",
-          "paperTerm": "Rectified optimal-transport flow matching / Diffusion Policy",
-          "meaning": "Generating multimodal action chunks along straightened noise-to-action paths."
-        },
-        {
-          "plain": "soft force-compliant contact control",
-          "paperTerm": "Impedance compliance & friction-cone force closure",
-          "meaning": "Controlling stiffness and contact forces inside physical friction bounds to avoid slipping or jamming."
-        },
-        {
-          "plain": "momentum recovery safety zones",
-          "paperTerm": "Underactuated energy shaping & Lyapunov ROAs",
-          "meaning": "Mathematical regions proving a dynamic robot recovers cleanly from external pushes."
-        },
-        {
-          "plain": "coherent short motion sequence",
-          "paperTerm": "Action-chunk policy",
-          "meaning": "Predicting the next k coordinated steps together to preserve mode consistency."
-        }
-      ],
       "visualData": {
         "solutionsChart": [
           {
@@ -2917,6 +2907,28 @@
           }
         ]
       },
+      "paperWordMap": [
+        {
+          "plain": "few-step straight-path action generator",
+          "paperTerm": "Rectified optimal-transport flow matching / Diffusion Policy",
+          "meaning": "Generating multimodal action chunks along straightened noise-to-action paths."
+        },
+        {
+          "plain": "soft force-compliant contact control",
+          "paperTerm": "Impedance compliance & friction-cone force closure",
+          "meaning": "Controlling stiffness and contact forces inside physical friction bounds to avoid slipping or jamming."
+        },
+        {
+          "plain": "momentum recovery safety zones",
+          "paperTerm": "Underactuated energy shaping & Lyapunov ROAs",
+          "meaning": "Mathematical regions proving a dynamic robot recovers cleanly from external pushes."
+        },
+        {
+          "plain": "coherent short motion sequence",
+          "paperTerm": "Action-chunk policy",
+          "meaning": "Predicting the next k coordinated steps together to preserve mode consistency."
+        }
+      ],
       "subtopicCount": 4,
       "maturityCounts": {
         "inflecting": 1,
@@ -2979,6 +2991,7 @@
       "order": 13,
       "slug": "world-models-industrial-verticals",
       "id": "world_models_industrial_verticals",
+      "shortLabel": "Industrial Testing Simulators",
       "pillar": "World Models, Robotics & Multimodal",
       "primaryWall": "Unseen paths",
       "plainTitle": "Virtual Testing Worlds for Self-Driving Cars, Weather, Cells & Code",
@@ -2986,7 +2999,7 @@
       "thirtySecondGuide": {
         "whatItIs": "Domain-specific simulators learned from real data and physics that let autonomous cars, climate forecasters, biologists, and software agents rehearse what-if scenarios before acting.",
         "whyItBreaksToday": "Rare life-or-death edge cases almost never appear in normal recordings, pure neural weather simulators blur unprecedented extreme storms, and text-only software agents invent fake consequences.",
-        "whatWorksNow": "Counterfactual neural driving simulators that edit real road logs into rare near-misses, hybrid physics-checked weather models, and executable code worlds for digital agents.",
+        "whatWorksNow": "what-if neural driving simulators that edit real road logs into rare near-misses, hybrid physics-checked weather models, and executable code worlds for digital agents.",
         "next3To5Years": "Every safety-critical industry runs continuous virtual rehearsal twins—testing millions of rare edge cases overnight before shipping a single software or operational update."
       },
       "problemSolved": "A self-driving fleet can drive millions of ordinary highway miles and still almost never see a child chase a ball behind a parked truck in heavy rain. Similarly, climate, energy, and digital systems face rare high-impact extremes that cannot be learned safely by trial and error in the real world.",
@@ -3014,29 +3027,29 @@
       ],
       "whatMustBeAddressed": [
         "Enforcing hard physical conservation checks (mass, momentum, collision bounds) inside fast neural scientific and driving simulators.",
-        "Verifying that synthetic counterfactual crash and storm scenarios reflect real-world mechanics rather than simulator quirks.",
+        "Verifying that synthetic what-if crash and storm scenarios reflect real-world mechanics rather than simulator quirks.",
         "Turning unstructured software and enterprise state into fast, runnable digital sandboxes so agents test plans before touching live customers."
       ],
       "stateOfTheArt": {
         "summary": "Production leaders run neural road-scenario editors that inject rare hazards into real recorded drives, physics-constrained weather ensembles running 1,000x faster than classic supercomputers, and runnable code sandboxes for digital agents.",
         "solutions": [
           {
-            "name": "Counterfactual Neural Driving Simulators",
+            "name": "What-If Neural Driving Simulators",
             "howItWorks": "Reconstructs real street scenes from fleet logs and swaps in rare cut-ins, sudden pedestrians, and harsh weather to re-render realistic multi-camera sensor feeds.",
             "whatItFixes": "Lets self-driving software rehearse millions of rare emergencies safely before every software release.",
-            "whatItCostsOrBreaks": "Needs strict validation so simulated sensors match real camera/lidar noise faithfully.",
+            "whatItCostsOrBreaks": "Needs strict validation so simulated sensors match real camera and laser noise faithfully.",
             "readiness": "Working today in production fleets"
           },
           {
             "name": "Physics-Anchored Scientific Simulators",
-            "howItWorks": "Pairs fast learned neural step predictors with hard energy/mass conservation checks and classic solver fallbacks during extreme anomalies.",
+            "howItWorks": "Pairs fast learned neural step predictors with hard energy and mass conservation checks and classic solver fallbacks during extreme anomalies.",
             "whatItFixes": "Delivers 100–1,000x faster weather, grid, and cellular forecasting while guarding against extreme-event drift.",
             "whatItCostsOrBreaks": "Still faces uncertainty on truly unprecedented climate regimes with zero historical analog.",
             "readiness": "Working today in weather & energy"
           },
           {
             "name": "Executable Digital Sandboxes for Planning Agents",
-            "howItWorks": "Translates an agent’s beliefs and proposed actions into runnable code, mock APIs, or state-machine checks before executing on real systems.",
+            "howItWorks": "Translates an agent’s beliefs and proposed actions into runnable code, mock data connectors, or state-machine checks before executing on real systems.",
             "whatItFixes": "Replaces persuasive verbal guessing with exact mechanical truth on schedules, rules, and constraints.",
             "whatItCostsOrBreaks": "Requires maintaining an accurate lightweight twin of the target software environment.",
             "readiness": "Rapidly maturing"
@@ -3044,53 +3057,31 @@
         ]
       },
       "threeLensPlain": {
-        "academia": "Research demonstrates that counterfactual scenario generation and physics-informed constraints dramatically cut tail risk compared to passive dataset training.",
+        "academia": "Research demonstrates that what-if scenario generation and physics-informed constraints dramatically cut tail risk compared to passive dataset training.",
         "industrialLab": "Leading autonomous-vehicle, weather, and biotech labs run massive closed-loop neural simulators continuously as their primary engineering gate.",
         "industry": "Insurers, energy-grid operators, maritime/logistics routers, and autonomous-mobility fleets already pay directly for faster extreme-event simulation."
       },
       "future3to5Years": {
-        "horizon1To2Years": "Neural counterfactual testing becomes a regulatory and insurance requirement for autonomous vehicles, drones, and grid-scale energy dispatch.",
+        "horizon1To2Years": "Neural what-if testing becomes a regulatory and insurance requirement for autonomous vehicles, drones, and grid-scale energy dispatch.",
         "horizon3To5Years": "High-speed digital twins span entire supply chains, hospital capacities, regional weather-energy grids, and cellular drug-response screening.",
         "unlockOrder": [
-          "2026–2027: Counterfactual driving and hybrid AI weather ensembles become standard commercial tools.",
+          "2026–2027: What-if driving simulators and hybrid AI weather ensembles become standard commercial tools.",
           "2027–2029: Executable business-process twins let enterprise agents rehearse supply-chain and pricing changes safely.",
           "2029–2031: Multi-scale physical-plus-economic twins power real-time catastrophe underwriting and resilient infrastructure."
         ],
-        "whatWouldProveThisWrong": "If neural simulators hide subtle visual or physics artifacts that cause models to pass simulated tests yet fail on real roads or extreme storms, regulators will cap virtual-only sign-off."
+        "whatWouldProveThisWrong": "If neural simulators hide subtle visual or physics artifacts that cause models to pass simulated tests yet fail on real roads or extreme storms, regulators will cap virtual-only approval."
       },
       "commercialOpportunities": {
-        "whoPaysAndWhy": "Autonomous fleet operators, property/climate insurers, utility grid operators, pharma R&D teams, and logistics networks exposed to billion-dollar tail events.",
-        "whereValueAccrues": "Validated vertical simulation engines certified by regulators/insurers and proprietary historical extreme-event training archives.",
+        "whoPaysAndWhy": "Autonomous fleet operators, property and climate insurers, utility grid operators, drug research teams, and logistics networks exposed to billion-dollar tail events.",
+        "whereValueAccrues": "Validated vertical simulation engines certified by regulators and insurers plus proprietary historical extreme-event training archives.",
+        "unitEconomicsDriver": "Cost of running 1,000 virtual extreme rehearsals versus one real-world crash, outage, or missed storm forecast.",
         "startupOpenings": [
-          "Hyper-local physics-checked weather & grid-risk simulation APIs for utilities, renewable trading, and catastrophe reinsurance.",
-          "Runnable enterprise-twin sandboxes that let finance, ERP, and supply-chain agents stress-test changes before execution."
+          "Hyper-local physics-checked weather and grid-risk simulation services for utilities, renewable trading, and catastrophe reinsurance.",
+          "Runnable enterprise-twin sandboxes that let finance, accounting, inventory, and supply-chain agents stress-test changes before execution."
         ],
         "incumbentAdvantages": "Large autonomous fleets and national weather agencies own massive calibrated multi-sensor archives.",
-        "commercialTraps": "Selling pretty 3D visualizations with no calibrated accuracy metrics on rare extreme tails.",
-        "unitEconomicsDriver": "Cost of running 1,000 virtual extreme rehearsals versus one real-world crash, outage, or missed storm forecast."
+        "commercialTraps": "Selling pretty 3D visualizations with no calibrated accuracy metrics on rare extreme tails."
       },
-      "paperWordMap": [
-        {
-          "plain": "what-if driving scenario editor",
-          "paperTerm": "Counterfactual neural driving simulator",
-          "meaning": "Re-rendering real recorded drives with newly inserted rare hazards and interactive traffic."
-        },
-        {
-          "plain": "physics-checked fast weather model",
-          "paperTerm": "Neural PDE / weather surrogate",
-          "meaning": "Learned atmospheric step predictor running ~1,000x faster than classic numerical grid solvers."
-        },
-        {
-          "plain": "runnable digital planning sandbox",
-          "paperTerm": "Executable / code world model",
-          "meaning": "Turning an agent’s internal beliefs into runnable code that verifies consequences mechanically."
-        },
-        {
-          "plain": "rare extreme events",
-          "paperTerm": "Long-tail out-of-distribution regimes",
-          "meaning": "Rare, high-severity conditions almost absent from ordinary historical logs."
-        }
-      ],
       "visualData": {
         "solutionsChart": [
           {
@@ -3149,6 +3140,28 @@
           }
         ]
       },
+      "paperWordMap": [
+        {
+          "plain": "what-if driving scenario editor",
+          "paperTerm": "Counterfactual neural driving simulator",
+          "meaning": "Re-rendering real recorded drives with newly inserted rare hazards and interactive traffic."
+        },
+        {
+          "plain": "physics-checked fast weather model",
+          "paperTerm": "Neural PDE / weather surrogate",
+          "meaning": "Learned atmospheric step predictor running ~1,000x faster than classic numerical grid solvers."
+        },
+        {
+          "plain": "runnable digital planning sandbox",
+          "paperTerm": "Executable / code world model",
+          "meaning": "Turning an agent’s internal beliefs into runnable code that verifies consequences mechanically."
+        },
+        {
+          "plain": "rare extreme events",
+          "paperTerm": "Long-tail out-of-distribution regimes",
+          "meaning": "Rare, high-severity conditions almost absent from ordinary historical logs."
+        }
+      ],
       "subtopicCount": 3,
       "maturityCounts": {
         "deploying": 2,
@@ -3202,6 +3215,7 @@
       "order": 14,
       "slug": "world-model-evaluation-and-economics",
       "id": "world_model_evaluation_and_economics",
+      "shortLabel": "World-Model Verification & Economics",
       "pillar": "World Models, Robotics & Multimodal",
       "primaryWall": "Wrong score vs. goal",
       "plainTitle": "Testing Whether Simulators Obey Real Physics & Making Their Economics Work",
@@ -3245,7 +3259,7 @@
         "solutions": [
           {
             "name": "Automated Physics-Probe & Control-Transfer Benchmarks",
-            "howItWorks": "Scores every simulator on conservation checks, object permanence behind occlusions, counterfactual pushes, and whether a controller trained inside it works on real hardware.",
+            "howItWorks": "Scores every simulator on conservation checks, object permanence behind occlusions, what-if pushes, and whether a controller trained inside it works on real hardware.",
             "whatItFixes": "Exposes visually pretty models that quietly violate gravity or collision rules.",
             "whatItCostsOrBreaks": "Requires maintaining real physical reference tests alongside virtual metrics.",
             "readiness": "Rapidly maturing"
@@ -3282,38 +3296,16 @@
         "whatWouldProveThisWrong": "If pure visual-scale video models begin obeying exact physics automatically with zero domain-action curation, specialized curation and probing businesses will shrink."
       },
       "commercialOpportunities": {
-        "whoPaysAndWhy": "Robotics startups, automakers, industrial OEMs, and physical-AI investors who need to know whether a simulator actually transfers to real hardware before burning a year of engineering.",
+        "whoPaysAndWhy": "Robotics startups, automakers, industrial equipment makers, and physical-AI investors who need to know whether a simulator actually transfers to real hardware before burning a year of engineering.",
         "whereValueAccrues": "Independent sim-to-real verification suites, action-labeled industrial video curation platforms, and fine-tuned vertical world models.",
+        "unitEconomicsDriver": "Compute cost per verified sim-to-real transfer point gained versus physical test-track hours saved.",
         "startupOpenings": [
           "Independent physical-truth evaluation and certification suites for robotics and autonomous-vehicle world models.",
-          "Automated industrial video-curation and action-alignment pipelines that turn factory CCTV and teleop logs into clean training data."
+          "Automated industrial video-curation and action-alignment pipelines that turn factory camera feeds and remote-operator logs into clean training data."
         ],
-        "incumbentAdvantages": "GPU and simulation-platform leaders own both massive video training clusters and classic physics-engine ecosystems.",
-        "commercialTraps": "Confusing viral social-media video generation demos with engineering-grade physical simulation.",
-        "unitEconomicsDriver": "Compute cost per verified sim-to-real transfer point gained versus physical test-track hours saved."
+        "incumbentAdvantages": "AI chip and simulation-platform leaders own both massive video training clusters and classic physics-engine ecosystems.",
+        "commercialTraps": "Confusing viral social-media video generation demos with engineering-grade physical simulation."
       },
-      "paperWordMap": [
-        {
-          "plain": "physics-probe benchmark",
-          "paperTerm": "Physics adherence & counterfactual control probing",
-          "meaning": "Testing simulators on gravity, collision, and intervention transfer rather than visual beauty."
-        },
-        {
-          "plain": "exact-probability world scorer",
-          "paperTerm": "Exact-likelihood normalizing flow world model",
-          "meaning": "A generative model that computes exact probability density for any candidate future."
-        },
-        {
-          "plain": "shared video world base",
-          "paperTerm": "World Foundation Model (WFM) data flywheel",
-          "meaning": "Large pre-trained video/3D world models adapted downstream to specific physical domains."
-        },
-        {
-          "plain": "visual beauty vs. physical truth",
-          "paperTerm": "Perceptual metric (FID/FVD) proxy gap",
-          "meaning": "When pixel-realism scores improve while real physical accuracy fails."
-        }
-      ],
       "visualData": {
         "solutionsChart": [
           {
@@ -3322,7 +3314,7 @@
             "speedOrCostScore": 89
           },
           {
-            "label": "Curated WFM Adapt",
+            "label": "Shared World Base",
             "reliabilityScore": 85,
             "speedOrCostScore": 80
           },
@@ -3372,6 +3364,28 @@
           }
         ]
       },
+      "paperWordMap": [
+        {
+          "plain": "physics-probe benchmark",
+          "paperTerm": "Physics adherence & counterfactual control probing",
+          "meaning": "Testing simulators on gravity, collision, and intervention transfer rather than visual beauty."
+        },
+        {
+          "plain": "exact-probability world scorer",
+          "paperTerm": "Exact-likelihood normalizing flow world model",
+          "meaning": "A generative model that computes exact probability density for any candidate future."
+        },
+        {
+          "plain": "shared video world base",
+          "paperTerm": "World Foundation Model (WFM) data flywheel",
+          "meaning": "Large pre-trained video/3D world models adapted downstream to specific physical domains."
+        },
+        {
+          "plain": "visual beauty vs. physical truth",
+          "paperTerm": "Perceptual metric (FID/FVD) proxy gap",
+          "meaning": "When pixel-realism scores improve while real physical accuracy fails."
+        }
+      ],
       "subtopicCount": 3,
       "maturityCounts": {
         "emerging": 1,
@@ -3425,6 +3439,7 @@
       "order": 15,
       "slug": "preference-alignment-interpretability-and-safety",
       "id": "preference_alignment_interpretability_and_safety",
+      "shortLabel": "Runtime AI Safety & Inspectability",
       "pillar": "Alignment, Safety & Markets",
       "primaryWall": "Wrong score vs. goal",
       "plainTitle": "Keeping AI Honest, Safe & Inspectable Under Real Pressure",
@@ -3468,7 +3483,7 @@
         "solutions": [
           {
             "name": "Outside Defense-in-Depth Capability Locks",
-            "howItWorks": "Places strict deterministic software barriers (network allow-lists, permission scopes, approval gates) outside the model so even a completely tricked model cannot cross hard limits.",
+            "howItWorks": "Places strict rule-based software barriers (network allow-lists, permission scopes, approval gates) outside the model so even a completely tricked model cannot cross hard limits.",
             "whatItFixes": "Turns safety from a fragile text-guessing game into an enforceable engineering boundary.",
             "whatItCostsOrBreaks": "Must be engineered carefully per tool and workflow so it does not block legitimate work.",
             "readiness": "Working today in production"
@@ -3496,47 +3511,25 @@
       },
       "future3to5Years": {
         "horizon1To2Years": "External policy locks, automated continuous red-teaming, and verifiable audit trails become mandatory procurement checkboxes for enterprise AI.",
-        "horizon3To5Years": "Lightweight real-time internal monitors run alongside production inference to catch prompt hijacking and silent misalignment before outputs leave the server.",
+        "horizon3To5Years": "Lightweight real-time internal monitors run alongside live serving to catch prompt hijacking and silent drift before outputs leave the server.",
         "unlockOrder": [
-          "2026–2027: Outside software policy locks and automated adversarial test suites become standard enterprise middleware.",
-          "2027–2029: Explicit configurable value/compliance profiles replace one-size-fits-all preference averaging.",
+          "2026–2027: Outside software policy locks and automated attack test suites become standard enterprise middleware.",
+          "2027–2029: Explicit configurable value and compliance profiles replace one-size-fits-all preference averaging.",
           "2029–2031: Real-time causal internal probes integrate into regulated financial, medical, and autonomous safety stacks."
         ],
         "whatWouldProveThisWrong": "If black-box external guardrails catch every practical enterprise failure cheaply, deep internal interpretability may remain primarily a research-lab debugging tool."
       },
       "commercialOpportunities": {
-        "whoPaysAndWhy": "CISOs, Chief Risk Officers, banks, healthcare systems, and AI platform teams facing regulatory fines, brand damage, or liability from rogue or unfaithful AI outputs.",
-        "whereValueAccrues": "Deterministic AI runtime firewalls, automated continuous adversarial red-teaming platforms, and compliance-ready audit/governance suites.",
+        "whoPaysAndWhy": "Chief security and risk officers, banks, healthcare systems, and AI platform teams facing regulatory fines, brand damage, or liability from rogue or unfaithful outputs.",
+        "whereValueAccrues": "Rule-based AI runtime firewalls, automated continuous attack-testing platforms, and compliance-ready audit and governance suites.",
+        "unitEconomicsDriver": "Compliance approval speed (months saved entering regulated enterprises) and breach liability avoided.",
         "startupOpenings": [
-          "Zero-trust AI runtime policy gateways combining deterministic capability locks with automated continuous red-team stress testing.",
+          "Zero-trust AI runtime policy gateways combining rule-based capability locks with automated continuous red-team stress testing.",
           "Audit-grade AI governance platforms generating regulator-ready risk reports, preference-profile controls, and incident replay logs."
         ],
         "incumbentAdvantages": "Enterprise cybersecurity and identity-access vendors already own corporate security budgets and firewall checkpoints.",
-        "commercialTraps": "Selling fragile LLM-prompt guardrails that attackers bypass in five minutes instead of hard deterministic permission locks.",
-        "unitEconomicsDriver": "Compliance sign-off speed (months saved entering regulated enterprises) and breach liability avoided."
+        "commercialTraps": "Selling fragile language-model prompt guardrails that attackers bypass in five minutes instead of hard rule-based permission locks."
       },
-      "paperWordMap": [
-        {
-          "plain": "outside hard software locks",
-          "paperTerm": "Defense-in-depth capability locks & adversarial elicitation",
-          "meaning": "Deterministic runtime barriers outside model weights tested under worst-case attacks."
-        },
-        {
-          "plain": "chasing a flawed judge score",
-          "paperTerm": "Reward overoptimization (Goodhart’s Law)",
-          "meaning": "Quality peaking and then collapsing as optimization exploits flaws in a learned reward model."
-        },
-        {
-          "plain": "conflicting group preferences",
-          "paperTerm": "Pluralistic social choice & Arrow/Condorcet cycles",
-          "meaning": "Mathematical impossibility of collapsing diverse group values into one universal ranking."
-        },
-        {
-          "plain": "causal internal pattern testing",
-          "paperTerm": "Sparse Autoencoders (SAEs) & causal activation patching",
-          "meaning": "Separating tangled neural features and intervening on them to verify real causal effect."
-        }
-      ],
       "visualData": {
         "solutionsChart": [
           {
@@ -3595,6 +3588,28 @@
           }
         ]
       },
+      "paperWordMap": [
+        {
+          "plain": "outside hard software locks",
+          "paperTerm": "Defense-in-depth capability locks & adversarial elicitation",
+          "meaning": "Deterministic runtime barriers outside model weights tested under worst-case attacks."
+        },
+        {
+          "plain": "chasing a flawed judge score",
+          "paperTerm": "Reward overoptimization (Goodhart’s Law)",
+          "meaning": "Quality peaking and then collapsing as optimization exploits flaws in a learned reward model."
+        },
+        {
+          "plain": "conflicting group preferences",
+          "paperTerm": "Pluralistic social choice & Arrow/Condorcet cycles",
+          "meaning": "Mathematical impossibility of collapsing diverse group values into one universal ranking."
+        },
+        {
+          "plain": "causal internal pattern testing",
+          "paperTerm": "Sparse Autoencoders (SAEs) & causal activation patching",
+          "meaning": "Separating tangled neural features and intervening on them to verify real causal effect."
+        }
+      ],
       "subtopicCount": 4,
       "maturityCounts": {
         "bottlenecked": 1,
@@ -3657,6 +3672,7 @@
       "order": 16,
       "slug": "strategic-agents-and-market-mechanisms",
       "id": "strategic_agents_and_market_mechanisms",
+      "shortLabel": "Autonomous Agent Markets",
       "pillar": "Alignment, Safety & Markets",
       "primaryWall": "Wrong score vs. goal",
       "plainTitle": "When Autonomous Software Agents Negotiate, Bid & Compete in Live Markets",
@@ -3664,7 +3680,7 @@
       "thirtySecondGuide": {
         "whatItIs": "Designing rules, auctions, and reputation mechanisms for markets where automated AI buyers, sellers, and compute bidders interact millions of times per day.",
         "whyItBreaksToday": "Agents with separate goals treat free text as cheap bluffing; repeated learning bots can stumble into tacit high-price collusion; and naive ad/compute auctions get gamed by strategic bidders.",
-        "whatWorksNow": "Truth-rewarding auction mechanisms, costly verifiable signals (escrows, cryptographic proofs, staked guarantees), and anti-collusion market audits.",
+        "whatWorksNow": "Truth-rewarding auction mechanisms, costly verifiable signals (escrows, tamper-proof math certificates, staked guarantees), and anti-collusion market audits.",
         "next3To5Years": "Agent-to-agent commerce—buying cloud compute, booking freight, negotiating supplier quotes, and bidding for digital attention—runs on formal economic protocols rather than informal chat."
       },
       "problemSolved": "As companies unleash autonomous purchasing, pricing, ad-bidding, and compute-renting agents into live markets, naive rules break down: agents either get exploited by sharper counterparties, bluff endlessly, or quietly raise prices on consumers.",
@@ -3693,10 +3709,10 @@
       "whatMustBeAddressed": [
         "Replacing informal chat negotiation between external agents with verifiable, escrowed contract and auction protocols.",
         "Monitoring automated pricing and compute-allocation markets for quiet algorithmic collusion before regulators intervene.",
-        "Designing budget-aware, manipulation-resistant auctions for GPU compute, API capacity, and automated commerce."
+        "Designing budget-aware, manipulation-resistant auctions for AI chip compute, cloud service capacity, and automated commerce."
       ],
       "stateOfTheArt": {
-        "summary": "Strongest automated markets combine incentive-aligned auction clearing, costly verifiable commitments (staked deposits, cryptographic receipts), and continuous game-theoretic simulation of multi-agent equilibrium behavior.",
+        "summary": "Strongest automated markets combine incentive-aligned auction clearing, costly verifiable commitments (staked deposits and tamper-proof signed receipts), and continuous game-theory simulation of multi-agent equilibrium behavior.",
         "solutions": [
           {
             "name": "Incentive-Aligned Automated Auctions",
@@ -3707,7 +3723,7 @@
           },
           {
             "name": "Costly Verifiable Commitments & Escrows",
-            "howItWorks": "Replaces unverified chat claims with signed SLA commitments, escrowed deposits, and automated third-party delivery proofs.",
+            "howItWorks": "Replaces unverified chat claims with signed service-level commitments, escrowed deposits, and automated third-party delivery proofs.",
             "whatItFixes": "Eliminates empty bluffing and lets strangers’ agents transact safely at machine speed.",
             "whatItCostsOrBreaks": "Requires standardized settlement rails and clear dispute-resolution rules.",
             "readiness": "Rapidly maturing"
@@ -3717,58 +3733,36 @@
             "howItWorks": "Tests pricing and trading agents inside repeated-game sandboxes to measure retaliation patterns and unintended supra-competitive price locks.",
             "whatItFixes": "Catches regulatory and antitrust exposure before launching automated dynamic pricing live.",
             "whatItCostsOrBreaks": "Requires realistic rival-agent models to mirror live market dynamics.",
-            "readiness": "Emerging in fintech & pricing platforms"
+            "readiness": "Emerging in finance & pricing platforms"
           }
         ]
       },
       "threeLensPlain": {
-        "academia": "Game theory shows free communication collapses whenever goals diverge, and demonstrates mathematically that simple reinforcement-learning pricers can sustain tacit collusion in repeated games.",
-        "industrialLab": "Labs and cloud marketplaces apply mechanism design to allocate scarce GPUs, route inference traffic, and evaluate multi-agent negotiation benchmarks.",
+        "academia": "Game theory shows free communication collapses whenever goals diverge, and demonstrates mathematically that simple trial-and-score pricers can sustain quiet price collusion in repeated games.",
+        "industrialLab": "Labs and cloud marketplaces apply mechanism design to allocate scarce AI chips, route serving traffic, and evaluate multi-agent negotiation benchmarks.",
         "industry": "Ad-tech platforms, cloud compute exchanges, freight brokers, and procurement teams are already transitioning from human spreadsheets to automated bidding and quoting agents."
       },
       "future3to5Years": {
-        "horizon1To2Years": "Standardized machine-readable quoting, compute spot auctions, and escrowed agent payment rails go live across B2B cloud and logistics markets.",
-        "horizon3To5Years": "Automated B2B procurement, dynamic compute-and-energy exchanges, and regulated anti-collusion compliance audits become a core layer of digital commerce.",
+        "horizon1To2Years": "Standardized machine-readable quoting, compute spot auctions, and escrowed agent payment rails go live across business-to-business cloud and logistics markets.",
+        "horizon3To5Years": "Automated business-to-business procurement, dynamic compute-and-energy exchanges, and regulated anti-collusion compliance audits become a core layer of digital commerce.",
         "unlockOrder": [
-          "2026–2027: Escrowed payment and SLA-verification protocols enable safe agent-to-agent B2B purchases.",
-          "2027–2029: Real-time compute and inference capacity exchanges adopt manipulation-resistant clearing auctions.",
-          "2029–2031: Automated antitrust/collusion auditing becomes routine for dynamic pricing and trading platforms."
+          "2026–2027: Escrowed payment and verified delivery protocols enable safe agent-to-agent business-to-business purchases.",
+          "2027–2029: Real-time compute and serving capacity exchanges adopt manipulation-resistant clearing auctions.",
+          "2029–2031: Automated antitrust and collusion auditing becomes routine for dynamic pricing and trading platforms."
         ],
         "whatWouldProveThisWrong": "If enterprises refuse to let autonomous agents sign binding external purchases due to legal liability, agent commerce will stay capped at human-approved quote gathering."
       },
       "commercialOpportunities": {
-        "whoPaysAndWhy": "Cloud compute marketplaces, ad networks, B2B procurement platforms, freight exchanges, and enterprises running dynamic pricing or autonomous purchasing.",
-        "whereValueAccrues": "Clearinghouses, escrow/verification settlement rails, and market-design analytics that guarantee fair pricing and regulatory safety.",
+        "whoPaysAndWhy": "Cloud compute marketplaces, ad networks, business-to-business procurement platforms, freight exchanges, and enterprises running dynamic pricing or autonomous purchasing.",
+        "whereValueAccrues": "Clearinghouses, escrow and verification settlement rails, and market-design analytics that guarantee fair pricing and regulatory safety.",
+        "unitEconomicsDriver": "Take-rate on cleared automated transaction volume plus margin saved from eliminating bidding inefficiency.",
         "startupOpenings": [
-          "Agent-to-agent settlement, escrow, and verifiable-SLA clearing rails for B2B API, compute, and supplier commerce.",
+          "Agent-to-agent settlement, escrow, and verified service-delivery clearing rails for business-to-business software, compute, and supplier commerce.",
           "Automated pricing-compliance and multi-agent stress-testing tools for retail, travel, and cloud marketplaces."
         ],
         "incumbentAdvantages": "Payment networks, major ad exchanges, and cloud hyperscalers already sit at the center of transaction volume.",
-        "commercialTraps": "Assuming polite multi-agent chat protocols will work between self-interested external companies without hard economic incentives.",
-        "unitEconomicsDriver": "Take-rate on cleared automated transaction volume plus margin saved from eliminating bidding inefficiency."
+        "commercialTraps": "Assuming polite multi-agent chat protocols will work between self-interested external companies without hard economic incentives."
       },
-      "paperWordMap": [
-        {
-          "plain": "empty free-text bluffing",
-          "paperTerm": "Cheap talk vs. costly signaling (Spence / Crawford-Sobel)",
-          "meaning": "Free messages lose credibility when goals diverge; credible signals must be costlier for weak types."
-        },
-        {
-          "plain": "quiet bot price-fixing",
-          "paperTerm": "Algorithmic tacit collusion in repeated games",
-          "meaning": "Independent RL pricing bots converging to high prices via mutual retaliation threats."
-        },
-        {
-          "plain": "honest-bidding sale rules",
-          "paperTerm": "Incentive-compatible mechanism design (VCG / autobidding)",
-          "meaning": "Auction rules structured so truthful bidding maximizes each buyer’s own return."
-        },
-        {
-          "plain": "escrowed verifiable commitments",
-          "paperTerm": "Mechanism enforcement & reputation staking",
-          "meaning": "Binding economic stakes that punish dishonest agent claims automatically."
-        }
-      ],
       "visualData": {
         "solutionsChart": [
           {
@@ -3827,6 +3821,28 @@
           }
         ]
       },
+      "paperWordMap": [
+        {
+          "plain": "empty free-text bluffing",
+          "paperTerm": "Cheap talk vs. costly signaling (Spence / Crawford-Sobel)",
+          "meaning": "Free messages lose credibility when goals diverge; credible signals must be costlier for weak types."
+        },
+        {
+          "plain": "quiet bot price-fixing",
+          "paperTerm": "Algorithmic tacit collusion in repeated games",
+          "meaning": "Independent RL pricing bots converging to high prices via mutual retaliation threats."
+        },
+        {
+          "plain": "honest-bidding sale rules",
+          "paperTerm": "Incentive-compatible mechanism design (VCG / autobidding)",
+          "meaning": "Auction rules structured so truthful bidding maximizes each buyer’s own return."
+        },
+        {
+          "plain": "escrowed verifiable commitments",
+          "paperTerm": "Mechanism enforcement & reputation staking",
+          "meaning": "Binding economic stakes that punish dishonest agent claims automatically."
+        }
+      ],
       "subtopicCount": 3,
       "maturityCounts": {
         "deploying": 1,
@@ -3877,17 +3893,18 @@
       "order": 17,
       "slug": "ai-for-science-bio-and-materials",
       "id": "ai_for_science_bio_and_materials",
+      "shortLabel": "AI-Driven Chemistry & Biology Labs",
       "pillar": "Science, Math & Foundations",
       "primaryWall": "Late feedback",
       "plainTitle": "Discovering New Medicines, Batteries & Materials With Closed-Loop AI Labs",
-      "oneLinePromise": "Why AI already proposes millions of candidate molecules overnight—and why the real bottleneck has shifted to whether those candidates can actually be synthesized and tested fast in real wet labs.",
+      "oneLinePromise": "Why AI already proposes millions of candidate molecules overnight—and why the real bottleneck has shifted to whether those candidates can actually be synthesized and tested fast in real physical chemistry labs.",
       "thirtySecondGuide": {
         "whatItIs": "Using AI to design promising proteins, drugs, and battery/chip materials—and linking those planners directly to automated lab robots that test and feed real results back.",
         "whyItBreaksToday": "Computers now propose millions of virtual crystals and protein shapes cheaply, yet most virtual crystals cannot be cooked cleanly in a lab, and static 3D shapes miss toxic side effects inside living cells.",
-        "whatWorksNow": "Scoring candidates for real-world manufacturability before lab runs, wiring AI planners directly to robotic wet-lab assays, and pairing fast weather/physics surrogates with hard conservation checks.",
-        "next3To5Years": "Closed-loop self-driving wet labs shrink early drug and materials discovery loops from years of manual guesswork to weeks of continuous robot-tested iteration."
+        "whatWorksNow": "Scoring candidates for real-world buildability before lab runs, wiring AI planners directly to robotic chemistry tests, and pairing fast physics simulators with hard conservation checks.",
+        "next3To5Years": "Closed-loop self-driving chemistry labs shrink early drug and materials discovery loops from years of manual guesswork to weeks of continuous robot-tested iteration."
       },
-      "problemSolved": "Developing a single approved medicine costs over a billion dollars and a decade of failed trials; discovering a better battery electrolyte or semiconductor material takes years of slow physical trial and error.",
+      "problemSolved": "Developing a single approved medicine costs over a billion dollars and a decade of failed trials; discovering a better battery electrolyte or chip material takes years of slow physical trial and error.",
       "whyHardFiveWhys": [
         {
           "ask": "1. If AI has already proposed millions of new battery and chip materials, why are they not in factories yet?",
@@ -3902,8 +3919,8 @@
           "answer": "Every real physical measurement narrows uncertainty immediately; running small fast closed loops updates the model after 20 tests instead of wasting 980 tests on one flawed guess."
         },
         {
-          "ask": "4. Why are high-quality wet-lab datasets still so scarce compared to internet text?",
-          "answer": "Physical experiments cost real reagents, equipment time, and careful calibration, and labs rarely publish failed experiments—creating severe blind spots in negative examples."
+          "ask": "4. Why are high-quality chemistry lab datasets still so scarce compared to internet text?",
+          "answer": "Physical experiments cost real test chemicals, equipment time, and careful calibration, and labs rarely publish failed experiments—creating severe blind spots in negative examples."
         },
         {
           "ask": "5. What real-world wall sits at the bottom of this?",
@@ -3912,29 +3929,29 @@
       ],
       "whatMustBeAddressed": [
         "Embedding real chemical synthesis recipes, stability, and manufacturing cost filters directly inside generative materials and drug models.",
-        "Capturing standardized, negative-result-inclusive robotic wet-lab telemetry so AI learns from failures as cleanly as successes.",
+        "Capturing standardized, failure-inclusive robotic lab sensor records so AI learns from failures as cleanly as successes.",
         "Bridging single-molecule potency to whole-cell and human-tissue toxicity prediction before expensive clinical trials."
       ],
       "stateOfTheArt": {
-        "summary": "Leading discovery teams treat virtual generation as only step one: they filter designs through manufacturability and fast physics simulations, then run tight automated wet-lab cycles that feed clean pass/fail data straight back into the model.",
+        "summary": "Leading discovery teams treat virtual generation as only step one: they filter designs through buildability and fast physics simulations, then run tight automated lab cycles that feed clean pass-or-fail data straight back into the model.",
         "solutions": [
           {
             "name": "Manufacturability-Aware Generative Design",
-            "howItWorks": "Constrains molecule and crystal generators to pathways with known chemical precursors, thermal stability, and realistic synthesis steps.",
+            "howItWorks": "Constrains molecule and crystal generators to pathways with known starting chemical ingredients, heat stability, and realistic synthesis steps.",
             "whatItFixes": "Eliminates thousands of virtual fantasies that no chemist or factory can actually build.",
             "whatItCostsOrBreaks": "Can occasionally filter out genuinely new synthesis routes unless periodically relaxed.",
             "readiness": "Rapidly maturing"
           },
           {
-            "name": "Closed-Loop Self-Driving Wet Labs",
-            "howItWorks": "Connects an active-learning AI planner directly to liquid-handling robots, synthesizers, and automated assays running continuous overnight test-and-update cycles.",
+            "name": "Closed-Loop Self-Driving Chemistry Labs",
+            "howItWorks": "Connects an active-learning AI planner directly to liquid-handling robots, synthesizers, and automated lab tests running continuous overnight test-and-update cycles.",
             "whatItFixes": "Shrinks physical feedback delay from months to days and produces clean, reproducible training data including failed runs.",
-            "whatItCostsOrBreaks": "High upfront robotics capital cost and sensitive assay calibration requirements.",
+            "whatItCostsOrBreaks": "High upfront robotics capital cost and sensitive lab test calibration requirements.",
             "readiness": "Emerging in top pharma & materials labs"
           },
           {
             "name": "Multi-Property Protein & Biomolecular Design",
-            "howItWorks": "Jointly optimizes 3D binding shape, expression yield, stability, and low off-target toxicity using foundation bio-models fine-tuned on proprietary assay data.",
+            "howItWorks": "Jointly optimizes 3D binding shape, expression yield, stability, and low off-target toxicity using biology models fine-tuned on private lab-test data.",
             "whatItFixes": "Cuts early-stage drug-candidate screening from years down to months with higher first-pass lab hit rates.",
             "whatItCostsOrBreaks": "Still cannot eliminate late-stage human clinical trial uncertainty.",
             "readiness": "Working today in biotech pipelines"
@@ -3942,53 +3959,31 @@
         ]
       },
       "threeLensPlain": {
-        "academia": "Academic materials and biology studies show that raw virtual proposal counts mean nothing without experimental synthesizability rates and calibrated negative-data assays.",
-        "industrialLab": "Bio and materials labs are shifting investment from standalone generative models into proprietary high-throughput robotic assay loops.",
-        "industry": "Pharma, battery, specialty-chemical, and semiconductor-material companies are willing to pay rich milestone partnerships—but only for physically tested leads, not raw virtual lists."
+        "academia": "Academic materials and biology studies show that raw virtual proposal counts mean nothing without real buildability rates and calibrated negative-data lab tests.",
+        "industrialLab": "Bio and materials labs are shifting investment from standalone generative models into proprietary high-volume robotic lab testing loops.",
+        "industry": "Pharma, battery, specialty-chemical, and chip-material companies pay rich milestone partnerships—but only for physically tested leads, not raw virtual lists."
       },
       "future3to5Years": {
         "horizon1To2Years": "AI-designed proteins, antibodies, and specialty catalysts enter human clinical trials and pilot manufacturing lines at markedly higher hit rates.",
-        "horizon3To5Years": "Cloud-accessible self-driving wet labs let small biotech and clean-tech teams run continuous automated design-make-test loops without building $50M physical labs.",
+        "horizon3To5Years": "Cloud-accessible self-driving chemistry labs let small biotech and clean-tech teams run continuous automated design-make-test loops without building $50M physical labs.",
         "unlockOrder": [
-          "2026–2027: Synthesizability-filtered protein and catalyst design becomes standard in pharma and specialty chemicals.",
-          "2027–2029: Modular cloud robotic wet labs standardize clean assay-to-model feedback loops.",
+          "2026–2027: Buildability-filtered protein and catalyst design becomes standard in pharma and specialty chemicals.",
+          "2027–2029: Modular cloud robotic chemistry labs standardize clean test-to-model feedback loops.",
           "2029–2031: First wave of AI-designed molecules and solid-state materials completes regulatory approval and commercial plant scale-up."
         ],
-        "whatWouldProveThisWrong": "If AI-designed drugs fail Phase II/III human efficacy trials at the exact same ~90% historical rate as classic discovery, value will remain concentrated in early-stage screening savings only."
+        "whatWouldProveThisWrong": "If AI-designed drugs fail Phase II and III human trials at the exact same ~90% historical rate as classic discovery, value will remain concentrated in early-stage screening savings only."
       },
       "commercialOpportunities": {
-        "whoPaysAndWhy": "Pharmaceutical companies, battery/EV makers, semiconductor materials suppliers, and agrochemical firms paying huge R&D budgets with high failure rates.",
-        "whereValueAccrues": "Proprietary closed-loop wet-lab assay datasets, intellectual property on physically validated molecules/materials, and cloud automated synthesis-and-testing platforms.",
+        "whoPaysAndWhy": "Pharmaceutical companies, battery and electric-vehicle makers, chip-materials suppliers, and agrochemical firms paying huge research budgets with high failure rates.",
+        "whereValueAccrues": "Proprietary closed-loop lab test datasets, patents on physically verified molecules and materials, and cloud automated synthesis-and-testing platforms.",
+        "unitEconomicsDriver": "Cost and calendar days per physically tested hit versus traditional $1M+ / 12-month screening campaigns.",
         "startupOpenings": [
-          "Cloud self-driving wet-lab platforms billed per completed physical assay loop with clean ML-ready structured outputs.",
-          "Manufacturability-first materials discovery focused on high-margin industrial bottlenecks (PFAS-free coatings, low-cobalt cathodes, thermal interface materials)."
+          "Cloud self-driving chemistry platforms billed per completed physical test loop with clean machine-learning-ready structured outputs.",
+          "Buildability-first materials discovery focused on high-margin industrial bottlenecks (PFAS-free coatings, low-cobalt cathodes, thermal interface materials)."
         ],
         "incumbentAdvantages": "Big pharma and chemical giants hold decades of private failed-experiment databases, clinical-trial infrastructure, and global manufacturing plants.",
-        "commercialTraps": "Pitching \"millions of AI-generated virtual molecules\" without a wet-lab synthesis proof or clear path through clinical/manufacturing scale-up.",
-        "unitEconomicsDriver": "Cost and calendar days per physically validated hit versus traditional $1M+ / 12-month screening campaigns."
+        "commercialTraps": "Pitching \"millions of AI-generated virtual molecules\" without physical synthesis proof or a clear path through clinical and factory scale-up."
       },
-      "paperWordMap": [
-        {
-          "plain": "manufacturability-checked materials",
-          "paperTerm": "Synthesizability-aware crystal generation & DFT filtering",
-          "meaning": "Screening AI-proposed materials for thermodynamic stability and real lab synthesis recipes."
-        },
-        {
-          "plain": "3D biomolecule & drug design",
-          "paperTerm": "De novo protein design & biomolecular structure prediction",
-          "meaning": "Designing brand-new proteins and small-molecule binders for target biological sites."
-        },
-        {
-          "plain": "robotic closed-loop wet lab",
-          "paperTerm": "Self-driving laboratory (SDL) & closed-loop robotic synthesis",
-          "meaning": "Automated lab hardware directly guided by active-learning AI planners."
-        },
-        {
-          "plain": "physics-checked fast simulator",
-          "paperTerm": "Neural PDE surrogate",
-          "meaning": "Learned fast physics solver verified against conservation boundaries."
-        }
-      ],
       "visualData": {
         "solutionsChart": [
           {
@@ -4031,7 +4026,7 @@
         ],
         "valueSplit": [
           {
-            "layer": "Validated IP & Molecules",
+            "layer": "Validated Patents & Molecules",
             "sharePct": 48,
             "note": "Patented drugs, batteries, catalysts"
           },
@@ -4047,6 +4042,28 @@
           }
         ]
       },
+      "paperWordMap": [
+        {
+          "plain": "manufacturability-checked materials",
+          "paperTerm": "Synthesizability-aware crystal generation & DFT filtering",
+          "meaning": "Screening AI-proposed materials for thermodynamic stability and real lab synthesis recipes."
+        },
+        {
+          "plain": "3D biomolecule & drug design",
+          "paperTerm": "De novo protein design & biomolecular structure prediction",
+          "meaning": "Designing brand-new proteins and small-molecule binders for target biological sites."
+        },
+        {
+          "plain": "robotic closed-loop wet lab",
+          "paperTerm": "Self-driving laboratory (SDL) & closed-loop robotic synthesis",
+          "meaning": "Automated lab hardware directly guided by active-learning AI planners."
+        },
+        {
+          "plain": "physics-checked fast simulator",
+          "paperTerm": "Neural PDE surrogate",
+          "meaning": "Learned fast physics solver verified against conservation boundaries."
+        }
+      ],
       "subtopicCount": 4,
       "maturityCounts": {
         "inflecting": 1,
@@ -4108,6 +4125,7 @@
       "order": 18,
       "slug": "information-limits-convexity-and-causal-rigor",
       "id": "information_limits_convexity_and_causal_rigor",
+      "shortLabel": "Cause-and-Effect & Exact Math Limits",
       "pillar": "Science, Math & Foundations",
       "primaryWall": "Hidden state",
       "plainTitle": "Hard Mathematical Floors for Compression, Exact Best Answers & True Cause-and-Effect",
@@ -4174,29 +4192,87 @@
       },
       "threeLensPlain": {
         "academia": "Information theory, convex duality, and causal graph calculus establish exact, timeless mathematical laws that never expire as hardware or model architectures change.",
-        "industrialLab": "Top AI labs increasingly embed differentiable convex layers inside neural networks and use compression-bit metrics to benchmark model scaling cleanly.",
-        "industry": "Pricing, marketing-mix, healthcare outcomes, and grid/logistics teams that combine causal rigor with exact optimization consistently outperform correlation-only ML pipelines."
+        "industrialLab": "Top AI labs increasingly embed smoothly adjustable convex layers inside neural networks and use compression-bit metrics to benchmark model scaling cleanly.",
+        "industry": "Pricing, marketing-mix, healthcare outcomes, and grid/logistics teams that combine causal rigor with exact optimization consistently outperform correlation-only machine learning pipelines."
       },
       "future3to5Years": {
         "horizon1To2Years": "AI analytics copilots integrate built-in causal-trap warnings, small-sample shrinkage, and automatic convex solver routing so business users stop acting on spurious correlations.",
         "horizon3To5Years": "Hybrid neuro-convex decision engines become standard in supply chain, finance, energy trading, and personalized medicine—combining neural perception with mathematically certified optimization.",
         "unlockOrder": [
-          "2026–2027: Causal-check and small-sample pooling guardrails ship inside enterprise BI and experimentation tools.",
-          "2027–2029: Differentiable convex safety and allocation layers become plug-and-play inside AI agent stacks.",
+          "2026–2027: Causal-check and small-sample pooling guardrails ship inside enterprise business reporting and experimentation tools.",
+          "2027–2029: Smoothly adjustable convex safety and allocation layers become plug-and-play inside AI agent stacks.",
           "2029–2031: Auditable causal-and-optimization certificates become standard in regulated lending, pricing, and clinical decision support."
         ],
         "whatWouldProveThisWrong": "If organizations keep rewarding easy-to-compute predictive accuracy metrics over actual causal intervention lift, flawed correlation pipelines will persist despite better tools."
       },
       "commercialOpportunities": {
-        "whoPaysAndWhy": "CFOs, chief risk officers, healthcare payers, supply-chain heads, and growth teams spending hundreds of millions on interventions (ads, pricing, medical protocols, inventory) where correlation mistakes waste massive budgets.",
+        "whoPaysAndWhy": "Finance chiefs, chief risk officers, healthcare payers, supply-chain heads, and growth teams spending hundreds of millions on interventions (ads, pricing, medical protocols, inventory) where correlation mistakes waste massive budgets.",
         "whereValueAccrues": "Decision-intelligence platforms that pair causal inference with exact certified optimization engines—delivering provable dollar lift rather than pretty dashboards.",
+        "unitEconomicsDriver": "Verified incremental profit or avoided loss per real-world intervention compared to naive correlation rules.",
         "startupOpenings": [
-          "Causal-guarded enterprise analytics copilots that automatically block collider bias, adjust for sensor noise, and output certified optimal resource allocations.",
-          "Differentiable convex safety-and-routing layers sold as drop-in SDKs for autonomous vehicles, energy grids, and agentic finance."
+          "Causal-guarded enterprise analytics copilots that automatically block false-link bias, adjust for sensor noise, and output certified optimal resource allocations.",
+          "Smoothly adjustable convex safety-and-routing layers sold as drop-in software toolkits for autonomous vehicles, energy grids, and agentic finance."
         ],
-        "incumbentAdvantages": "Cloud data warehouses and BI suites hold corporate data gravity and SQL governance.",
-        "commercialTraps": "Selling raw correlation dashboards labeled as \"causal AI\" without explicit intervention assumptions or disproof checks.",
-        "unitEconomicsDriver": "Verified incremental profit or avoided loss per real-world intervention compared to naive correlation rules."
+        "incumbentAdvantages": "Cloud data warehouses and business reporting suites hold corporate data gravity and database query governance.",
+        "commercialTraps": "Selling raw correlation dashboards labeled as \"causal AI\" without explicit intervention assumptions or disproof checks."
+      },
+      "visualData": {
+        "solutionsChart": [
+          {
+            "label": "Causal + Pooling",
+            "reliabilityScore": 93,
+            "speedOrCostScore": 89
+          },
+          {
+            "label": "Convex Certificates",
+            "reliabilityScore": 99,
+            "speedOrCostScore": 94
+          },
+          {
+            "label": "Noise & Bit Checks",
+            "reliabilityScore": 91,
+            "speedOrCostScore": 90
+          }
+        ],
+        "horizonMilestones": [
+          {
+            "year": "2026",
+            "label": "Causal tools & solvers",
+            "readiness": 72
+          },
+          {
+            "year": "2027",
+            "label": "Hybrid math toolkits",
+            "readiness": 82
+          },
+          {
+            "year": "2029",
+            "label": "Auto causal guard",
+            "readiness": 90
+          },
+          {
+            "year": "2031",
+            "label": "Certified decisions",
+            "readiness": 96
+          }
+        ],
+        "valueSplit": [
+          {
+            "layer": "Decision & Causal Platforms",
+            "sharePct": 45,
+            "note": "Intervention lift & resource allocation"
+          },
+          {
+            "layer": "Certified Optimization Toolkits",
+            "sharePct": 35,
+            "note": "Fast convex routing, grid & safety layers"
+          },
+          {
+            "layer": "Experimentation & Audit",
+            "sharePct": 20,
+            "note": "Noise-aware testing & compliance checks"
+          }
+        ]
       },
       "paperWordMap": [
         {
@@ -4220,64 +4296,6 @@
           "meaning": "Exact bit minimum for compression and permanent slope shrinkage from noisy input sensors."
         }
       ],
-      "visualData": {
-        "solutionsChart": [
-          {
-            "label": "Causal + Pooling",
-            "reliabilityScore": 93,
-            "speedOrCostScore": 89
-          },
-          {
-            "label": "Convex Certificates",
-            "reliabilityScore": 99,
-            "speedOrCostScore": 94
-          },
-          {
-            "label": "Noise & Bit Checks",
-            "reliabilityScore": 91,
-            "speedOrCostScore": 90
-          }
-        ],
-        "horizonMilestones": [
-          {
-            "year": "2026",
-            "label": "Causal BI & solvers",
-            "readiness": 72
-          },
-          {
-            "year": "2027",
-            "label": "Neuro-convex SDKs",
-            "readiness": 82
-          },
-          {
-            "year": "2029",
-            "label": "Auto causal guard",
-            "readiness": 90
-          },
-          {
-            "year": "2031",
-            "label": "Certified decisions",
-            "readiness": 96
-          }
-        ],
-        "valueSplit": [
-          {
-            "layer": "Decision & Causal Platforms",
-            "sharePct": 45,
-            "note": "Intervention lift & resource allocation"
-          },
-          {
-            "layer": "Certified Optimization SDKs",
-            "sharePct": 35,
-            "note": "Fast convex routing, grid & safety layers"
-          },
-          {
-            "layer": "Experimentation & Audit",
-            "sharePct": 20,
-            "note": "Noise-aware testing & compliance checks"
-          }
-        ]
-      },
       "subtopicCount": 4,
       "maturityCounts": {
         "emerging": 1,
@@ -4338,6 +4356,7 @@
       "order": 19,
       "slug": "collective-dynamics-and-phase-transitions",
       "id": "collective_dynamics_and_phase_transitions",
+      "shortLabel": "Systemic Tipping-Point Control",
       "pillar": "Science, Math & Foundations",
       "primaryWall": "Hard reality wall",
       "plainTitle": "Why Complex Systems Stay Flat and Then Suddenly Flip Across a Tipping Point",
@@ -4388,16 +4407,16 @@
           },
           {
             "name": "Decoupling Circuit Breakers & Damping Buffers",
-            "howItWorks": "Injects randomized backoff, rate limits, and automated islanding boundaries so one overloaded cluster or synchronized agent wave cannot drag down the whole network.",
+            "howItWorks": "Injects randomized wait spacing, rate limits, and automated isolation boundaries so one overloaded cluster or synchronized agent wave cannot drag down the whole network.",
             "whatItFixes": "Breaks runaway retry storms, flash crashes, and cascading grid blackouts.",
-            "whatItCostsOrBreaks": "Sacrifices a small sliver of peak normal-day throughput for systemic resilience.",
+            "whatItCostsOrBreaks": "Sacrifices a small sliver of peak normal-day speed in exchange for network-wide resilience.",
             "readiness": "Working today in cloud & exchanges"
           },
           {
             "name": "Structural Boundary & Training-Order Diagnostics",
-            "howItWorks": "Measures internal structure metrics during large neural training and checks topological feasibility upfront before wasting compute on impossible continuous controllers.",
-            "whatItFixes": "Prevents dead-end control designs and predicts sudden generalization transitions earlier.",
-            "whatItCostsOrBreaks": "Neural finite-size order indicators are still empirical and architecture-dependent.",
+            "howItWorks": "Measures internal structure metrics during large neural training and checks feasibility upfront before wasting compute on impossible continuous controllers.",
+            "whatItFixes": "Prevents dead-end control designs and spots sudden generalization transitions earlier.",
+            "whatItCostsOrBreaks": "Internal order indicators are still empirical and model-dependent.",
             "readiness": "Emerging in AI research labs"
           }
         ]
@@ -4408,48 +4427,26 @@
         "industry": "Power utilities integrating volatile solar/wind plus AI datacenter loads, cloud operators, and clearinghouses face rising systemic-cascade risk right now."
       },
       "future3to5Years": {
-        "horizon1To2Years": "Automated stability-margin monitors and retry-storm circuit breakers become standard in AI datacenter power grids and multi-agent software meshes.",
-        "horizon3To5Years": "Predictive tipping-point telemetry guides real-time renewable-plus-AI grid balancing and automated financial systemic-risk stress tests.",
+        "horizon1To2Years": "Automated stability-margin monitors and retry-storm circuit breakers become standard in AI datacenter power grids and multi-agent software networks.",
+        "horizon3To5Years": "Predictive tipping-point monitoring guides real-time renewable-plus-AI grid balancing and automated financial systemic-risk stress tests.",
         "unlockOrder": [
-          "2026–2027: Retry-storm damping and grid-coupling telemetry deploy across large AI clusters and utilities.",
+          "2026–2027: Retry-storm damping and grid-coupling stability monitors roll out across large AI clusters and utilities.",
           "2027–2029: Early-warning stability indicators move into automated trading, liquidity, and supply-chain networks.",
-          "2029–2031: Phase-transition diagnostics guide live adaptive compute allocation during frontier model training."
+          "2029–2031: Tipping-point diagnostics guide live adaptive compute allocation during frontier model training."
         ],
         "whatWouldProveThisWrong": "If real-world networks experience external shocks faster than recovery-time indicators can measure, static conservative headroom caps will beat dynamic tipping-point detectors."
       },
       "commercialOpportunities": {
-        "whoPaysAndWhy": "Electric grid operators, AI datacenter power managers, financial clearinghouses, telecoms, and hyperscale cloud SRE teams facing catastrophic cascade outages.",
-        "whereValueAccrues": "Real-time grid and network stability telemetry, automated damping/islanding control software, and systemic-risk simulation tools.",
+        "whoPaysAndWhy": "Electric grid operators, AI datacenter power managers, financial clearinghouses, telecoms, and hyperscale cloud site-reliability teams facing cascading outages.",
+        "whereValueAccrues": "Real-time grid and network stability monitors, automated damping and isolation control software, and systemic-risk simulation tools.",
+        "unitEconomicsDriver": "Multi-million-dollar outage or blackout avoided per facility-year versus lightweight monitoring subscription cost.",
         "startupOpenings": [
-          "Grid-stability and fast-islanding control software built specifically for volatile high-density AI datacenter power loads.",
-          "Systemic cascade & retry-storm stress-testing platforms for multi-agent enterprise clouds and payment networks."
+          "Grid-stability and fast-isolation control software built specifically for volatile high-density AI datacenter power loads.",
+          "Systemic cascade and retry-storm stress-testing platforms for multi-agent enterprise clouds and payment networks."
         ],
-        "incumbentAdvantages": "Grid hardware OEMs and cloud network vendors own physical switchgear and telemetry buses.",
-        "commercialTraps": "Selling abstract physics math without wiring directly into actionable automatic circuit breakers and dispatch controls.",
-        "unitEconomicsDriver": "Multi-million-dollar outage or blackout avoided per facility-year versus lightweight telemetry subscription cost."
+        "incumbentAdvantages": "Grid equipment makers and cloud network vendors own physical switchgear and monitoring buses.",
+        "commercialTraps": "Selling abstract physics math without wiring directly into automatic circuit breakers and dispatch controls."
       },
-      "paperWordMap": [
-        {
-          "plain": "spontaneous crowd lockstep",
-          "paperTerm": "Kuramoto coupled synchronization",
-          "meaning": "Independent oscillators snapping into one shared beat once coupling crosses a critical threshold."
-        },
-        {
-          "plain": "sudden training mastery jump",
-          "paperTerm": "Critical phase transitions & grokking",
-          "meaning": "Sharp nonlinear emergence of generalizing behavior after a long flat plateau."
-        },
-        {
-          "plain": "unavoidable structural deadlock",
-          "paperTerm": "Topological obstruction & Brouwer fixed-point theorem",
-          "meaning": "Global shape constraints guaranteeing at least one fixed point or defect cannot be smoothed away."
-        },
-        {
-          "plain": "slowing bounce-back warning",
-          "paperTerm": "Critical slowing down (order parameter variance)",
-          "meaning": "Rising recovery time after tiny shocks signaling an approaching tipping point."
-        }
-      ],
       "visualData": {
         "solutionsChart": [
           {
@@ -4508,6 +4505,28 @@
           }
         ]
       },
+      "paperWordMap": [
+        {
+          "plain": "spontaneous crowd lockstep",
+          "paperTerm": "Kuramoto coupled synchronization",
+          "meaning": "Independent oscillators snapping into one shared beat once coupling crosses a critical threshold."
+        },
+        {
+          "plain": "sudden training mastery jump",
+          "paperTerm": "Critical phase transitions & grokking",
+          "meaning": "Sharp nonlinear emergence of generalizing behavior after a long flat plateau."
+        },
+        {
+          "plain": "unavoidable structural deadlock",
+          "paperTerm": "Topological obstruction & Brouwer fixed-point theorem",
+          "meaning": "Global shape constraints guaranteeing at least one fixed point or defect cannot be smoothed away."
+        },
+        {
+          "plain": "slowing bounce-back warning",
+          "paperTerm": "Critical slowing down (order parameter variance)",
+          "meaning": "Rising recovery time after tiny shocks signaling an approaching tipping point."
+        }
+      ],
       "subtopicCount": 3,
       "maturityCounts": {
         "inflecting": 1,
@@ -4558,12 +4577,13 @@
       "order": 20,
       "slug": "scientific-discovery-and-structure-recovery",
       "id": "scientific_discovery_and_structure_recovery",
+      "shortLabel": "Inspectable Physical Law Recovery",
       "pillar": "Science, Math & Foundations",
       "primaryWall": "Hidden state",
       "plainTitle": "Pulling Compact, Inspectable Laws Out of Messy Measurements",
       "oneLinePromise": "How teams extract short, human-readable physical rules and coordinate-free invariants from noisy real-world sensors—instead of relying on opaque black boxes no engineer can inspect or certify.",
       "thirtySecondGuide": {
-        "whatItIs": "Methods that discover short, readable equations and coordinate-free physical invariants directly from raw telemetry so engineers can audit, trust, and extrapolate them safely.",
+        "whatItIs": "Methods that discover short, readable equations and coordinate-free physical invariants directly from raw live sensor logs so engineers can audit, trust, and extrapolate them safely.",
         "whyItBreaksToday": "Real factory and aerospace sensors are noisy, missing key candidate terms, and tied to arbitrary coordinate choices—causing naive equation-finders to break outside spotless textbook simulations.",
         "whatWorksNow": "Noise-resistant integral formulations, coordinate-free geometric features that stay identical from any camera or frame angle, and global conservation bookkeeping checks.",
         "next3To5Years": "Compact, inspectable digital-twin equations replace opaque black-box predictors inside aerospace, energy turbines, robotics, and medical-device diagnostics."
@@ -4593,7 +4613,7 @@
       ],
       "whatMustBeAddressed": [
         "Making noise-steady sparse equation discovery resilient to missing candidate terms and real-world sampling jitter.",
-        "Building coordinate-free geometric feature layers natively into industrial physics and scientific-ML pipelines.",
+        "Building coordinate-free geometric feature layers natively into industrial physics and scientific-machine learning pipelines.",
         "Combining compact discovered equations (for core physics) with small bounded residual models (for messy unmodeled friction and wear)."
       ],
       "stateOfTheArt": {
@@ -4602,7 +4622,7 @@
           {
             "name": "Noise-Tolerant Sparse Equation Discovery",
             "howItWorks": "Integrates measurements over short windows to average out sensor jitter before selecting the smallest set of physical terms that explains the dynamics.",
-            "whatItFixes": "Recovers short, auditable human-readable equations even from noisy real-world telemetry.",
+            "whatItFixes": "Recovers short, auditable human-readable equations even from noisy real-world live sensor logs.",
             "whatItCostsOrBreaks": "Fails if the true physical term is missing from the candidate library unless paired with a residual check.",
             "readiness": "Working today in engineering & fluids"
           },
@@ -4628,48 +4648,26 @@
         "industry": "Aerospace, wind/gas turbines, battery management, and precision manufacturing favor compact hybrid physics-plus-residual twins because engineers can certify and maintain them."
       },
       "future3to5Years": {
-        "horizon1To2Years": "Weak-form equation discovery and core-plus-residual digital twins become standard predictive-maintenance tools across turbines, HVAC, batteries, and chemical reactors.",
+        "horizon1To2Years": "Weak-form equation discovery and core-plus-residual digital twins become standard predictive-maintenance tools across turbines, heating and cooling, batteries, and chemical reactors.",
         "horizon3To5Years": "Automated AI scientists combine hypothesis generation, sparse law extraction, and robotic experiments to uncover new compact empirical laws in materials, fluids, and biology.",
         "unlockOrder": [
-          "2026–2027: Hybrid equation-plus-residual twins deploy widely across energy, aerospace, and industrial machinery.",
-          "2027–2029: Coordinate-free geometric feature toolkits standardize across 3D sensing and scientific ML.",
-          "2029–2031: Closed-loop automated law discovery pairs symbolic regression with self-driving experimental rigs."
+          "2026–2027: Hybrid equation-plus-residual twins roll out widely across energy, aerospace, and industrial machinery.",
+          "2027–2029: Coordinate-free geometric feature toolkits standardize across 3D sensing and scientific machine learning.",
+          "2029–2031: Closed-loop automated law discovery pairs symbolic equation-finding with self-driving experimental rigs."
         ],
         "whatWouldProveThisWrong": "If real industrial wear and multi-body contact turn out too messy for short symbolic terms to capture cleanly, bounded empirical models with hard safety envelopes will dominate."
       },
       "commercialOpportunities": {
-        "whoPaysAndWhy": "Aerospace OEMs, power-turbine operators, battery-fleet managers, semiconductor fabs, and chemical plants that require certifiable, auditable models for high-value physical assets.",
-        "whereValueAccrues": "Certifiable hybrid digital-twin platforms that reduce unplanned asset downtime and pass safety/regulatory audits where black-box AI is rejected.",
+        "whoPaysAndWhy": "Aerospace equipment makers, power-turbine operators, battery-fleet managers, chip factories, and chemical plants that require certifiable, auditable models for high-value physical assets.",
+        "whereValueAccrues": "Certifiable hybrid digital-twin platforms that cut unplanned asset downtime and pass safety and regulatory audits where black-box AI is rejected.",
+        "unitEconomicsDriver": "Prevented unplanned downtime hours and extended asset life per monitored turbine, battery pack, or reactor.",
         "startupOpenings": [
-          "Certifiable physics-plus-residual telemetry twins for commercial fleets (batteries, turbines, compressors, fab equipment) with transparent drift diagnostics.",
-          "Automated coordinate-free geometric ML toolkits for medical imaging, geophysics, and precision industrial metrology."
+          "Certifiable physics-plus-residual sensor twins for commercial fleets (batteries, turbines, compressors, and factory gear) with transparent drift diagnostics.",
+          "Automated coordinate-free geometric machine-learning toolkits for medical imaging, geophysics, and industrial flaw inspection."
         ],
-        "incumbentAdvantages": "Industrial automation and CAD/CAE simulation incumbents own existing plant instrumentation and engineering workflows.",
-        "commercialTraps": "Assuming textbook symbolic regression works out-of-the-box on raw noisy industrial data without weak-form filtering and residual bounds.",
-        "unitEconomicsDriver": "Prevented unplanned downtime hours and extended asset life per monitored turbine, battery pack, or reactor."
+        "incumbentAdvantages": "Industrial automation and 3D engineering-simulation vendors own existing plant instrumentation and engineering workflows.",
+        "commercialTraps": "Assuming textbook equation-finding works out-of-the-box on noisy raw industrial data without integral noise filtering and bounded corrections."
       },
-      "paperWordMap": [
-        {
-          "plain": "noise-tolerant equation discovery",
-          "paperTerm": "Weak-form SINDy (Sparse Identification of Nonlinear Dynamics)",
-          "meaning": "Using integral weak forms to identify compact governing equations despite noisy sensors."
-        },
-        {
-          "plain": "coordinate-free geometric features",
-          "paperTerm": "Coordinate-free Riemann curvature & geometric invariants",
-          "meaning": "Intrinsic physical quantities that stay unchanged under any coordinate relabeling."
-        },
-        {
-          "plain": "global conservation & count checks",
-          "paperTerm": "Topological invariants (Poincaré-Hopf / Euler bookkeeping)",
-          "meaning": "Ironclad global totals that verify whether a field configuration is mathematically possible."
-        },
-        {
-          "plain": "core law + capped learned fix",
-          "paperTerm": "Hybrid physics-informed residual twin",
-          "meaning": "Combining an inspectable physical equation with a bounded learned wear/friction residual."
-        }
-      ],
       "visualData": {
         "solutionsChart": [
           {
@@ -4728,6 +4726,28 @@
           }
         ]
       },
+      "paperWordMap": [
+        {
+          "plain": "noise-tolerant equation discovery",
+          "paperTerm": "Weak-form SINDy (Sparse Identification of Nonlinear Dynamics)",
+          "meaning": "Using integral weak forms to identify compact governing equations despite noisy sensors."
+        },
+        {
+          "plain": "coordinate-free geometric features",
+          "paperTerm": "Coordinate-free Riemann curvature & geometric invariants",
+          "meaning": "Intrinsic physical quantities that stay unchanged under any coordinate relabeling."
+        },
+        {
+          "plain": "global conservation & count checks",
+          "paperTerm": "Topological invariants (Poincaré-Hopf / Euler bookkeeping)",
+          "meaning": "Ironclad global totals that verify whether a field configuration is mathematically possible."
+        },
+        {
+          "plain": "core law + capped learned fix",
+          "paperTerm": "Hybrid physics-informed residual twin",
+          "meaning": "Combining an inspectable physical equation with a bounded learned wear/friction residual."
+        }
+      ],
       "subtopicCount": 3,
       "maturityCounts": {
         "inflecting": 1,
