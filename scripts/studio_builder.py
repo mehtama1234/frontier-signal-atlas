@@ -49,25 +49,25 @@ def build_studio_page(taxonomy: dict, trends: dict[str, dict], graph: dict, shel
 
     payload = json.dumps({"trends": trend_items, "courses": course_items}, ensure_ascii=False).replace("</", "<\\/")
 
-    hero = f"""<p class="eyebrow">Active Learning · Zero-CDN Local-First Studio</p>
-<h1>Transfer-Puzzle Dojo &amp; Meaning-Review Studio</h1>
-<p class="lede">Practice blind transfer puzzles across all <strong>{len(trend_items)} frontier trends</strong>, record human Meaning Review decisions (<code>Accept / Revise / Reject</code>), track recall-first revisits, and search all <strong>{len(course_items)} course packets</strong> across <strong>{graph['repo_count']} repositories</strong>.</p>
+    hero = f"""<p class="eyebrow">Active Learning · Local-First Study Studio</p>
+<h1>Practice Transfer Puzzles &amp; Explore Course Foundations</h1>
+<p class="lede">Test your intuition on unfamiliar transfer puzzles, compare your reasoning against plain-language rubrics, and explore foundational lessons across {graph['repo_count']} university courses.</p>
 <p class="hs-note">{harvest_note_html(graph)}</p>"""
 
     main = f"""<style>
 .st-tabs {{ display:flex; gap:0.5rem; flex-wrap:wrap; margin-bottom:1.1rem; }}
-.st-tab {{ padding:0.5rem 1rem; border-radius:8px; border:1px solid var(--rule, #d6ccc2); background:var(--surface, #fff); cursor:pointer; font-weight:600; color:inherit; }}
-.st-tab.active {{ background:#b54524; color:#fff; border-color:#b54524; }}
+.st-tab {{ padding:0.5rem 1rem; border-radius:8px; border:1px solid var(--rule, #d6ccc2); background:var(--surface, #fbf8f2); cursor:pointer; font-weight:600; color:inherit; }}
+.st-tab.active {{ background:#b54524; color:#f4ede1; border-color:#b54524; }}
 .st-bar {{ display:flex; gap:0.75rem; flex-wrap:wrap; align-items:center; margin-bottom:1rem; }}
-.st-bar select, .st-bar input {{ padding:0.45rem 0.7rem; border-radius:6px; border:1px solid var(--rule, #cfc4b8); background:var(--surface, #fff); color:inherit; font-size:0.92rem; }}
+.st-bar select, .st-bar input {{ padding:0.45rem 0.7rem; border-radius:6px; border:1px solid var(--rule, #cfc4b8); background:var(--surface, #fbf8f2); color:inherit; font-size:0.92rem; }}
 .st-metrics {{ display:grid; grid-template-columns:repeat(auto-fit, minmax(150px, 1fr)); gap:0.75rem; margin-bottom:1.2rem; }}
-.st-metric {{ padding:0.75rem 0.9rem; border-radius:8px; border:1px solid var(--rule, #d6ccc2); background:var(--surface, #fffdf9); }}
+.st-metric {{ padding:0.75rem 0.9rem; border-radius:8px; border:1px solid var(--rule, #d6ccc2); background:var(--surface, #fbf8f2); }}
 .st-metric strong {{ display:block; font-size:1.45rem; color:#b54524; }}
-.st-card {{ padding:1.25rem; border-radius:10px; border:1px solid var(--rule, #d6ccc2); background:var(--surface, #fffdf9); margin-bottom:1rem; }}
-.st-btn {{ padding:0.45rem 0.9rem; border-radius:6px; border:1px solid var(--rule, #cfc4b8); background:var(--surface, #fff); color:inherit; cursor:pointer; font-weight:600; margin-right:0.4rem; margin-top:0.4rem; }}
-.st-btn.primary {{ background:#1f5f5b; color:#fff; border-color:#1f5f5b; }}
-.st-btn.warn {{ background:#b87a24; color:#fff; border-color:#b87a24; }}
-.st-btn.danger {{ background:#a64b2a; color:#fff; border-color:#a64b2a; }}
+.st-card {{ padding:1.25rem; border-radius:10px; border:1px solid var(--rule, #d6ccc2); background:var(--surface, #fbf8f2); margin-bottom:1rem; }}
+.st-btn {{ padding:0.45rem 0.9rem; border-radius:6px; border:1px solid var(--rule, #cfc4b8); background:var(--surface, #fbf8f2); color:inherit; cursor:pointer; font-weight:600; margin-right:0.4rem; margin-top:0.4rem; }}
+.st-btn.primary {{ background:#1f5f5b; color:#f4ede1; border-color:#1f5f5b; }}
+.st-btn.warn {{ background:#b87a24; color:#f4ede1; border-color:#b87a24; }}
+.st-btn.danger {{ background:#a64b2a; color:#f4ede1; border-color:#a64b2a; }}
 .st-textarea {{ width:100%; min-height:78px; padding:0.6rem; border-radius:6px; border:1px solid var(--rule, #cfc4b8); background:var(--bg, #faf6ef); color:inherit; font-family:inherit; margin:0.5rem 0; box-sizing:border-box; }}
 .st-hidden {{ display:none; }}
 .st-code {{ width:100%; min-height:110px; font-family:monospace; font-size:0.84rem; padding:0.65rem; border-radius:6px; border:1px solid var(--rule, #cfc4b8); background:#1d1916; color:#f2e8dc; box-sizing:border-box; }}
@@ -78,10 +78,10 @@ def build_studio_page(taxonomy: dict, trends: dict[str, dict], graph: dict, shel
 <div class="st-metrics" id="studioMetrics"></div>
 
 <div class="st-tabs" role="tablist">
-  <button class="st-tab active" data-tab="dojo" type="button">1. Transfer-Puzzle Dojo ({len(trend_items)})</button>
+  <button class="st-tab active" data-tab="dojo" type="button">1. Transfer-Puzzle Practice</button>
   <button class="st-tab" data-tab="review" type="button">2. Meaning-Review Workbench</button>
   <button class="st-tab" data-tab="revisit" type="button">3. Recall-First Revisit Queue</button>
-  <button class="st-tab" data-tab="explorer" type="button">4. Course Explorer ({len(course_items)})</button>
+  <button class="st-tab" data-tab="explorer" type="button">4. Course Foundations Explorer</button>
 </div>
 
 <section id="pane-dojo">
@@ -117,7 +117,7 @@ def build_studio_page(taxonomy: dict, trends: dict[str, dict], graph: dict, shel
 
 <section id="pane-revisit" class="st-hidden">
   <div class="st-card">
-    <h3>409 Recall-First Revisit Queue</h3>
+    <h3>Recall-First Revisit Queue</h3>
     <p>Puzzles graded <strong>Partial</strong> or <strong>Needs Revisit</strong> appear here automatically for delayed recall practice.</p>
     <ul class="st-list" id="revisitList"></ul>
   </div>
@@ -125,9 +125,9 @@ def build_studio_page(taxonomy: dict, trends: dict[str, dict], graph: dict, shel
 
 <section id="pane-explorer" class="st-hidden">
   <div class="st-bar">
-    <input id="expQuery" type="search" placeholder="Search 487 course packets..." style="min-width:240px;">
+    <input id="expQuery" type="search" placeholder="Search course lessons and proofs..." style="min-width:240px;">
     <select id="expLimit"><option value="">All 6 Fundamental Limits</option></select>
-    <select id="expRepo"><option value="">All 27 Repositories</option></select>
+    <select id="expRepo"><option value="">All Courses</option></select>
     <span id="expCount" style="font-size:0.9rem;opacity:0.8;"></span>
   </div>
   <div class="st-card">
@@ -168,11 +168,11 @@ def build_studio_page(taxonomy: dict, trends: dict[str, dict], graph: dict, shel
     const due = gvals.filter(g => g === 'partial' || g === 'revisit').length;
     const revDone = Object.keys(state.reviews).length;
     document.getElementById('studioMetrics').innerHTML = `
-      <div class="st-metric"><strong>${{DATA.trends.length}}</strong><span>Frontier Transfer Puzzles</span></div>
+      <div class="st-metric"><strong>${{DATA.trends.length}}</strong><span>Transfer Puzzles</span></div>
       <div class="st-metric"><strong>${{strong}}</strong><span>Mastered (Strong)</span></div>
       <div class="st-metric"><strong>${{due}}</strong><span>Due for Recall Revisit</span></div>
       <div class="st-metric"><strong>${{revDone}}</strong><span>Local Meaning Reviews</span></div>
-      <div class="st-metric"><strong>${{DATA.courses.length}}</strong><span>Course Packets Indexed</span></div>`;
+      <div class="st-metric"><strong>${{DATA.courses.length}}</strong><span>Course Lessons</span></div>`;
   }}
 
   // Tabs

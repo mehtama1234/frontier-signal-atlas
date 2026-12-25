@@ -82,7 +82,7 @@ export default function CurriculumClientPage({ data }: { data: CurriculumPageDat
             Six Real-World Limits: <em>Step-by-Step Study Path</em>
           </>
         }
-        dek={`Groups ${data.totalRepos} courses, ${data.totalPackets} 5-step plain-language proofs (Why-Ladder), ${data.totalLabs} laptop-ready labs (Zero-GPU), and ${data.totalTopics} topics into six ordered units. Start with basic data limits and build up to self-checking software.`}
+        dek={`Groups ${data.totalRepos} courses, ${data.totalPackets} 5-step plain-language proofs (Why-Ladder), ${data.totalLabs} interactive laptop labs, and ${data.totalTopics} topics into six ordered units. Start with basic data limits and build up to self-checking software.`}
       />
 
       <div style={{ margin: "14px 0" }}>

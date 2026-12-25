@@ -176,7 +176,7 @@ export default function CoursesClientPage() {
             </>
           )
         }
-        dek={`Explore every first-principles course writeup, Zero-GPU verification lab (${data.summary.total_labs} scripts), and cross-repo system architecture in one interactive reader powered by @mehtama1234/signal-desk-ui.`}
+        dek={`Explore every first-principles course writeup, interactive verification lab, and cross-repo system architecture in one interactive reader powered by @mehtama1234/signal-desk-ui.`}
       />
 
       <div style={{ margin: "14px 0" }}>
@@ -296,7 +296,7 @@ export default function CoursesClientPage() {
       {showArch && (
         <section className="panel" data-testid="platform-architecture-canvas" style={{ marginBottom: "16px", overflowX: "auto" }}>
           <ArchitectureDiagram
-            title="Research-to-Execution Constellation Architecture (41 Course Repos → Atlas → RooflineOS → Blinded Review)"
+            title="How Course Foundations Flow Into Hardware Plans and Verified Runs"
             system="Signal-Desk & RooflineOS Platform"
             blocks={PLATFORM_ARCH_BLOCKS}
             flows={PLATFORM_ARCH_FLOWS}

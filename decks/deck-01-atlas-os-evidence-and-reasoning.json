@@ -90,7 +90,7 @@
       "layout": "three_lens",
       "kicker": "Lab vs. live",
       "title": "Where Universities, Research Labs, and Companies Diverge on Reasoning",
-      "subtitle": "*Three-Angle Reality Across 8 Pinned Trends*",
+      "subtitle": "*Three-Angle Reality Across field findings*",
       "bullets": [
         "**Verifiable-reward training:** Training rewards only answers an exact checker confirms; it is growing fast, but stalls where workflows lack an un-gameable checker.",
         "**Repeated sampling at answer time:** Making many tries helps only if one is right; Qwen3-0.6B on 14 math problems rose from 43% (1 try) to 57% (6–8 votes), then plateaued.",
@@ -186,7 +186,7 @@
         "**2027–2028:** Training shifts from copying public web text toward generating many practice attempts filtered by exact math, code, and simulation checkers.",
         "**2028–2030:** Building trustworthy, tamper-proof test suites for messy real-world business tasks becomes the central hard problem.",
         "**Likely buyers:** Software teams, financial modeling desks, chip-design verification groups, and regulated industries that cannot tolerate confident wrong answers.",
-        "**Market structure:** General chat models commoditize, while domain checkers and well-curated failure archives gain value every quarter."
+        "**Market structure:** General chat models make cheap to copy, while domain checkers and well-curated failure archives gain value every quarter."
       ],
       "visual": {
         "kind": "iso25d_pillar",

@@ -6,7 +6,7 @@
 
 - **Trend ID**: `trend:geometric-symmetry-inductive-priors`
 - **Theme**: `representation_geometry_and_efficient_models`
-- **Primary Anchor Source**: `ammi-geometric-deep-learning-2022/analysis/lectures/session-03.md` (`sha256: 805b40547d5a278c...`, `complete_source_read`)
+- **Primary Anchor Source**: `ammi-geometric-deep-learning-2022/analysis/lectures/session-03.md` (`sha256: b9121f631cad202b...`, `complete_source_read`)
 
 ## Three-Lens Triangulation (Academia · Industrial Lab · Industry)
 

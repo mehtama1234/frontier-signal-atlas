@@ -82,24 +82,26 @@ def build_explorer(docket: dict, labs_data: dict) -> str:
   <meta charset="utf-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1" />
   <title>Startup, Patent &amp; Vertical SOTA Explorer · Frontier Signal Atlas</title>
+  <link rel="stylesheet" href="house-kit/fonts.css" />
+  <link rel="stylesheet" href="house-kit/tokens.css" />
   <style>
     :root {{
-      --cream:#f3ede2; --sheet:#fbf7f0; --sand:#ece4d5; --ink:#2b2622; --espresso:#3a2e26;
-      --muted:#5a5047; --rust:#9a4a22; --border:#d5c7b4;
+      --cream:#f4ede1; --sheet:#fbf8f2; --sand:#ece4d5; --ink:#211a16; --espresso:#2a1f19;
+      --muted:#54493f; --rust:#9b4019; --border:#dccfba;
     }}
     * {{ box-sizing:border-box; }}
-    body {{ margin:0; background:var(--cream); color:var(--ink); font:15.5px/1.6 -apple-system,BlinkMacSystemFont,"Segoe UI",Inter,sans-serif; }}
+    body {{ margin:0; background:var(--cream); color:var(--ink); font:15.5px/1.6 "Inter Tight",Inter,-apple-system,BlinkMacSystemFont,sans-serif; }}
     .topbar {{ background:var(--espresso); color:var(--cream); padding:12px 24px; display:flex; flex-wrap:wrap; align-items:center; justify-content:space-between; gap:12px; position:sticky; top:0; z-index:20; }}
     .topbar a {{ color:#e3b98f; text-decoration:none; font-size:0.86rem; font-weight:600; }}
     .topbar a:hover {{ text-decoration:underline; }}
     .nav-links {{ display:flex; flex-wrap:wrap; gap:14px; align-items:center; }}
-    .btn {{ background:var(--rust); color:#fff; padding:7px 13px; border-radius:6px; text-decoration:none; font-size:0.84rem; font-weight:600; }}
+    .btn {{ background:var(--rust); color:#fbf8f2; padding:7px 13px; border-radius:6px; text-decoration:none; font-size:0.84rem; font-weight:600; }}
     .wrap {{ max-width:1240px; margin:0 auto; padding:28px 20px 60px; }}
-    h1,h2,h3 {{ font-family:Georgia,"Times New Roman",serif; color:var(--ink); margin:0 0 8px; }}
+    h1,h2,h3 {{ font-family:"Fraunces",Georgia,"Times New Roman",serif; color:var(--ink); margin:0 0 8px; }}
     h1 {{ font-size:clamp(1.75rem,3vw,2.45rem); line-height:1.15; }}
     h2 {{ font-size:1.45rem; }}
     h3 {{ font-size:1.05rem; margin-top:12px; }}
-    .kicker {{ font:700 0.72rem/1.3 ui-monospace,monospace; letter-spacing:0.08em; text-transform:uppercase; color:var(--rust); margin:0 0 6px; }}
+    .kicker {{ font:700 0.72rem/1.3 "JetBrains Mono",ui-monospace,monospace; letter-spacing:0.08em; text-transform:uppercase; color:var(--rust); margin:0 0 6px; }}
     .hero {{ background:var(--sheet); border:1px solid var(--border); border-top:4px solid var(--rust); border-radius:10px; padding:24px; margin-bottom:22px; }}
     .kpis {{ display:grid; grid-template-columns:repeat(auto-fit,minmax(180px,1fr)); gap:12px; margin-top:16px; }}
     .kpi {{ background:var(--cream); border:1px solid var(--border); border-radius:8px; padding:12px; }}
@@ -215,25 +217,27 @@ def build_handout(docket: dict, labs_data: dict) -> str:
 <head>
   <meta charset="utf-8" />
   <title>Boardroom 2-Page Handout · Frontier Research to Startup Moats (2026–2030)</title>
+  <link rel="stylesheet" href="house-kit/fonts.css" />
+  <link rel="stylesheet" href="house-kit/tokens.css" />
   <style>
     @page {{ size: letter portrait; margin: 0.45in; }}
     * {{ box-sizing: border-box; }}
-    body {{ margin:0; background:#fbf7f0; color:#2b2622; font:11px/1.45 -apple-system,BlinkMacSystemFont,"Segoe UI",Inter,sans-serif; }}
-    .hdr {{ border-bottom:3px solid #9a4a22; padding-bottom:8px; margin-bottom:12px; display:flex; justify-content:space-between; align-items:flex-end; }}
-    h1 {{ font-family:Georgia,serif; font-size:20px; margin:0; color:#2b2622; }}
-    h2 {{ font-family:Georgia,serif; font-size:13.5px; margin:12px 0 6px; color:#9a4a22; border-bottom:1px solid #d5c7b4; padding-bottom:3px; }}
-    .kicker {{ font:700 9px ui-monospace,monospace; letter-spacing:0.08em; text-transform:uppercase; color:#9a4a22; margin:0 0 3px; }}
-    .box {{ background:#f3ede2; border:1px solid #d5c7b4; border-left:4px solid #9a4a22; border-radius:6px; padding:9px 12px; margin-bottom:10px; }}
+    body {{ margin:0; background:#fbf8f2; color:#211a16; font:11px/1.45 "Inter Tight",Inter,-apple-system,BlinkMacSystemFont,sans-serif; }}
+    .hdr {{ border-bottom:3px solid #9b4019; padding-bottom:8px; margin-bottom:12px; display:flex; justify-content:space-between; align-items:flex-end; }}
+    h1 {{ font-family:"Fraunces",Georgia,serif; font-size:20px; margin:0; color:#211a16; }}
+    h2 {{ font-family:"Fraunces",Georgia,serif; font-size:13.5px; margin:12px 0 6px; color:#9b4019; border-bottom:1px solid #dccfba; padding-bottom:3px; }}
+    .kicker {{ font:700 9px "JetBrains Mono",ui-monospace,monospace; letter-spacing:0.08em; text-transform:uppercase; color:#9b4019; margin:0 0 3px; }}
+    .box {{ background:#f4ede1; border:1px solid #dccfba; border-left:4px solid #9b4019; border-radius:6px; padding:9px 12px; margin-bottom:10px; }}
     table {{ width:100%; border-collapse:collapse; font-size:10px; margin-top:4px; }}
-    th {{ background:#ece4d5; text-align:left; padding:5px 7px; border:1px solid #d5c7b4; font:700 9px ui-monospace,monospace; text-transform:uppercase; }}
-    td {{ padding:5px 7px; border:1px solid #d5c7b4; vertical-align:top; }}
-    .mono {{ font-family:ui-monospace,monospace; font-size:9px; }}
+    th {{ background:#ece3d3; text-align:left; padding:5px 7px; border:1px solid #dccfba; font:700 9px "JetBrains Mono",ui-monospace,monospace; text-transform:uppercase; }}
+    td {{ padding:5px 7px; border:1px solid #dccfba; vertical-align:top; }}
+    .mono {{ font-family:"JetBrains Mono",ui-monospace,monospace; font-size:9px; }}
     .img-grid {{ display:grid; grid-template-columns:1fr 1fr; gap:10px; margin:8px 0; }}
-    .img-grid img {{ width:100%; height:auto; border:1px solid #d5c7b4; border-radius:6px; }}
+    .img-grid img {{ width:100%; height:auto; border:1px solid #dccfba; border-radius:6px; }}
     ul {{ margin:4px 0; padding-left:16px; }}
     li {{ margin-bottom:4px; }}
     .page-break {{ page-break-before: always; }}
-    .foot {{ margin-top:10px; padding-top:6px; border-top:1px solid #d5c7b4; font:9px ui-monospace,monospace; color:#5a5047; display:flex; justify-content:space-between; }}
+    .foot {{ margin-top:10px; padding-top:6px; border-top:1px solid #dccfba; font:9px "JetBrains Mono",ui-monospace,monospace; color:#54493f; display:flex; justify-content:space-between; }}
   </style>
 </head>
 <body>

@@ -307,7 +307,7 @@ export default function CourseLibraryPage() {
         </p>
         <div style={{ marginTop: "0.65rem", display: "flex", flexWrap: "wrap", gap: "0.5rem", fontSize: "0.78rem" }}>
           <Link href="/landscape" style={{ padding: "0.22rem 0.6rem", borderRadius: "999px", border: "1px solid var(--border, #333)", textDecoration: "none" }}>
-            Full Topic Map (20 Topics · 95 Subtopics) ↗
+            Full Topic Map (Core Topics · 95 Subtopics) ↗
           </Link>
           <Link href="/studio" style={{ padding: "0.22rem 0.6rem", borderRadius: "999px", border: "1px solid var(--border, #333)", textDecoration: "none" }}>
             Fleet Studio (/studio) ↗
@@ -596,7 +596,7 @@ export default function CourseLibraryPage() {
                 {matchingLab && (
                   <div style={{ padding: "0.75rem 0.9rem", borderRadius: "6px", border: "1px solid var(--border, #333)", fontSize: "0.86rem" }}>
                     <CheckCircle2 size={15} style={{ display: "inline", marginRight: "6px" }} />
-                    <strong>Verified Zero-GPU Lab (<code>{matchingLab.lab_id}</code> · {matchingLab.passed ? "PASS" : "FAIL"}):</strong>{" "}
+                    <strong>Verified Laptop Lab (<code>{matchingLab.lab_id}</code> · {matchingLab.passed ? "PASS" : "FAIL"}):</strong>{" "}
                     {matchingLab.takeaway}
                   </div>
                 )}

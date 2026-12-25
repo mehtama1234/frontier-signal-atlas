@@ -6,7 +6,7 @@
   "maturity": "emerging",
   "source_repo": "upenn-cis6280-world-models-concepts-research",
   "source_path": "analysis/why-ladder/l18-robotics-vla-world-action-models.json",
-  "source_sha256": "1e317a6eae024332808b7164b64729a3b1e9be9b8a24c0fdea7aab609cc12e3f",
+  "source_sha256": "e492d89214975b1cb0376012a032c2cce4e09fbc9b78ae5a9f8761cfd9d2d319",
   "inspection_scope": "complete_source_read",
   "review_status": "draft_awaiting_meaning_review",
   "claims_allowed": false,

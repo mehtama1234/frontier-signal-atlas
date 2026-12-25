@@ -55,7 +55,7 @@
 > **Speaker Notes:** Contrast disposable AI newsletters with an auditable decision platform built for technical buyers and regulated teams.
 
 ---
-## 5. One Live Platform: Whitepapers, 16:9 Decks, Laptop Labs, and Human Review
+## 5. Verified Causes and Disproof Tests Replace Unchecked AI Dashboards
 *What Exists Today*
 
 **Built end-to-end for web reading, live presentations, repeatable local checks, and human sign-off.**
@@ -116,7 +116,7 @@
 > **Speaker Notes:** Walk through the three-step land-and-expand motion: open educational authority builds inbound trust with enterprise architecture and safety teams.
 
 ---
-## 10. Every Asset Is Built, Tested, and Reproducible Offline Today
+## 10. Reproducible Checks Ground Every Claim in Measured Behavior
 *Verified Asset Footprint*
 
 **All metrics come directly from pinned local files and automated deterministic checks.**

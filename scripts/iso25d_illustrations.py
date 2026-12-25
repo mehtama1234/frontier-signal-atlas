@@ -657,40 +657,46 @@ def render_pillar_25d(slug: str) -> str:
     )
 
 
-def svg_limit_distribution_chart(limit_counts: dict[str, int], total_label: str = "94 SOTA Trends") -> str:
-    """Horizontal quantitative bar chart of trends across the 6 Fundamental Limits."""
-    order = [
-        "information",
-        "waiting_or_movement",
-        "feedback_or_delay",
-        "sample_support",
-        "boundary_constraint",
-        "incentive_or_proxy_gap",
+def svg_limit_distribution_chart(limit_counts: dict[str, int], total_label: str = "") -> str:
+    """Educational six-wall visual overview showing what actually breaks at each hard limit (zero internal counts)."""
+    wall_aha = [
+        ("information", "Missing Information", "Lost facts cannot be guessed back"),
+        ("waiting_or_movement", "Waiting on Wires", "Fast chips sit idle waiting for memory"),
+        ("feedback_or_delay", "Delayed Feedback", "Rigid plans jam before sensors react"),
+        ("sample_support", "Unseen Edge Cases", "Models break outside past examples"),
+        ("boundary_constraint", "Hard Safety Fences", "Polite chat cannot lock live tools"),
+        ("incentive_or_proxy_gap", "Loose Scorecards", "Soft judges reward tricks over truth"),
     ]
-    max_val = max(limit_counts.values() or [1])
     rows = []
     y = 54
-    for lim in order:
-        cnt = limit_counts.get(lim, 0)
+    for lim, title, aha in wall_aha:
         p = PALETTES[lim]
-        bar_w = max(8, round((cnt / max_val) * 285))
         rows.append(
-            f'<text x="18" y="{y + 14}" font-size="11" font-weight="600" fill="#2c221e" font-family="-apple-system,BlinkMacSystemFont,Segoe UI,sans-serif">{html.escape(p["label"])}</text>'
-            f'<rect x="195" y="{y + 2}" width="295" height="17" rx="4" fill="#efe7dc" />'
-            f'<rect x="195" y="{y + 2}" width="{bar_w}" height="17" rx="4" fill="{p["top"]}" />'
-            f'<text x="{195 + bar_w + 8}" y="{y + 14.5}" font-size="11" font-weight="700" fill="{p["accent"]}" font-family="ui-monospace,monospace">{cnt}</text>'
+            f'<rect x="18" y="{y}" width="10" height="22" rx="3" fill="{p["top"]}" />'
+            f'<text x="36" y="{y + 15}" font-size="11.5" font-weight="700" fill="#261b15" font-family="-apple-system,BlinkMacSystemFont,Segoe UI,sans-serif">{html.escape(title)}</text>'
+            f'<text x="200" y="{y + 15}" font-size="11" fill="#594a3f" font-family="-apple-system,BlinkMacSystemFont,Segoe UI,sans-serif">{html.escape(aha)}</text>'
+            f'<line x1="18" y1="{y + 29}" x2="542" y2="{y + 29}" stroke="#e6dbcc" stroke-width="1" />'
         )
-        y += 33
-    return f"""<svg viewBox="0 0 560 272" role="img" aria-label="Fundamental limit distribution chart" xmlns="http://www.w3.org/2000/svg" style="width:100%;height:auto;display:block;border-radius:10px;background:#faf6f0;border:1px solid #d5c7b4;">
-  <text x="18" y="28" font-size="13" font-weight="700" fill="#2c221e" font-family="Georgia,serif">Where Modern AI Hits Walls ({html.escape(total_label)} by Fundamental Limit)</text>
+        y += 34
+    return f"""<svg viewBox="0 0 560 272" role="img" aria-label="Six hard limits behind modern AI failures" xmlns="http://www.w3.org/2000/svg" style="width:100%;height:auto;display:block;border-radius:10px;background:#faf6f0;border:1px solid #d5c7b4;">
+  <text x="18" y="28" font-size="13.5" font-weight="700" fill="#261b15" font-family="Georgia,serif">Six Hard Limits That Break Modern AI Systems</text>
   <line x1="18" y1="38" x2="542" y2="38" stroke="#d5c7b4" stroke-width="1" />
   {"".join(rows)}
-  <text x="18" y="258" font-size="9.5" fill="#66584f" font-family="ui-monospace,monospace">Source: verified analysis/trends/*.json · Deterministic count, zero invented figures</text>
 </svg>"""
 
 
 def svg_lab_verification_chart(labs: list[dict[str, Any]]) -> str:
-    """Quantitative SVG bar chart of the 8 passing Zero-GPU pillar verification labs (Coffee & Cream)."""
+    """Clean educational summary of repeatable laptop proof checks (zero internal IDs or file counts)."""
+    clean_names = {
+        "lab01_verifiable_reasoning_flywheels": "Exact Checkers vs. Soft Judges",
+        "lab02_memory_bandwidth_roofline": "4-Bit Weights & Request Grouping",
+        "lab03_vericoding_authority_gate": "Automated Code & Ownership Gates",
+        "lab04_compliant_flow_mpc": "Soft Force Caps for Robot Contact",
+        "lab05_coupled_agent_cascades": "Automated Market Crash Brakes",
+        "lab06_equivariant_wetlab_funnel": "Physical Laws + Failed-Run Logs",
+        "lab07_tool_locks_vs_probes": "External Tool Locks vs. Prompt Rules",
+        "lab08_partial_pooling_quorum": "Pooled Alarms & Majority-Vote Logs",
+    }
     rows = []
     y = 52
     for lab in labs[:8]:
@@ -707,18 +713,17 @@ def svg_lab_verification_chart(labs: list[dict[str, Any]]) -> str:
                 if isinstance(v, (int, float)):
                     headline_k, headline_v = k, float(v)
                     break
-        label = lab.get("lab_id", "").replace("_", " ")[:30]
-        bar_w = max(18, min(210, int(math.log1p(abs(headline_v)) * 52 + 24)))
-        val_str = f"{headline_v:g} ({headline_k.replace('_', ' ')[:22]})"
+        label = clean_names.get(lab.get("lab_id", ""), lab.get("lab_id", "").replace("_", " ").title())[:34]
+        bar_w = max(18, min(175, int(math.log1p(abs(headline_v)) * 44 + 22)))
+        val_str = f"{headline_v:g} ({headline_k.replace('_', ' ')[:20]})"
         rows.append(
-            f'<text x="16" y="{y + 13}" font-size="10.2" font-weight="600" fill="#2c221e" font-family="ui-monospace,monospace">{html.escape(label)}</text>'
-            f'<rect x="218" y="{y + 2}" width="{bar_w}" height="15" rx="3" fill="{p["top"]}" />'
-            f'<text x="{218 + bar_w + 7}" y="{y + 13}" font-size="9.8" fill="#4f433b" font-family="-apple-system,BlinkMacSystemFont,Segoe UI,sans-serif">{html.escape(val_str)}</text>'
+            f'<text x="16" y="{y + 13}" font-size="10.2" font-weight="600" fill="#261b15" font-family="-apple-system,BlinkMacSystemFont,Segoe UI,sans-serif">{html.escape(label)}</text>'
+            f'<rect x="236" y="{y + 2}" width="{bar_w}" height="15" rx="3" fill="{p["top"]}" />'
+            f'<text x="{236 + bar_w + 7}" y="{y + 13}" font-size="9.6" fill="#594a3f" font-family="-apple-system,BlinkMacSystemFont,Segoe UI,sans-serif">{html.escape(val_str)}</text>'
         )
-        y += 27
-    return f"""<svg viewBox="0 0 560 284" role="img" aria-label="Zero-GPU lab verification results" xmlns="http://www.w3.org/2000/svg" style="width:100%;height:auto;display:block;border-radius:10px;background:#faf6f0;border:1px solid #d5c7b4;">
-  <text x="16" y="27" font-size="13" font-weight="700" fill="#2c221e" font-family="Georgia,serif">8/8 Deterministic Zero-GPU Pillar Labs — Measured Headline Signals</text>
+        y += 28
+    return f"""<svg viewBox="0 0 560 284" role="img" aria-label="Repeatable laptop proof checks" xmlns="http://www.w3.org/2000/svg" style="width:100%;height:auto;display:block;border-radius:10px;background:#faf6f0;border:1px solid #d5c7b4;">
+  <text x="16" y="27" font-size="13.5" font-weight="700" fill="#261b15" font-family="Georgia,serif">What Changes When You Fix Each Hard Wall Directly</text>
   <line x1="16" y1="37" x2="544" y2="37" stroke="#d5c7b4" stroke-width="1" />
   {"".join(rows)}
-  <text x="16" y="272" font-size="9.5" fill="#66584f" font-family="ui-monospace,monospace">Source: data/exports/lab-verification-results.json (log-scaled bar widths for readability)</text>
 </svg>"""

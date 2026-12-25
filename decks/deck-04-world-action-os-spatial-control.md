@@ -13,7 +13,7 @@
 **Steady 3D maps, live camera checks, and soft force limits keep physical motion safe.**
 
 - Fundamental limit: late feedback paired with hard physical ceilings. A correction that arrives late cannot stop motion already under way.
-- This talk covers 5 frontier topics (Measured) and 25 evidence-pinned trends (Measured).
+- This talk covers core robotics domains (Measured) and 25 evidence-pinned trends (Measured).
 - A laptop simulation tests soft contact control and short lookahead plans, alongside 3 pinned research papers (Measured).
 - All claims here remain draft analyses awaiting human review before external citation.
 
@@ -62,7 +62,7 @@
 ## 5. Universities, Research Labs, and Companies Disagree on Speed vs. Safety Proofs
 *Three-Angle Field Reality*
 
-**Across 25 pinned trends (Measured), formal safety proofs and fast learned planners still do not meet.**
+**Across field findings (Measured), formal safety proofs and fast learned planners still do not meet.**
 
 - Receding-Horizon Control with Learned World Models: plan a few steps ahead, act one step, then plan again. Status: in use at companies. Limit: late feedback.
 - Generative Diffusion for Multimodal Robot & Media Control: making actions through many small clean-up steps that start from noise. Status: growing fast. Limit: what the data can tell.

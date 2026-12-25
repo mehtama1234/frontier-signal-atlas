@@ -285,7 +285,7 @@ export function AtlasDetailDrawer({ id, close }: { id: string; close: () => void
       )}
       {t?.labs.map((l) => (
         <div key={l.id}>
-          <h3>Zero-GPU lab metrics</h3>
+          <h3>Verified lab metrics</h3>
           <p>
             <a
               href={`/labs?repo=${encodeURIComponent(l.repo_id)}&lab=${encodeURIComponent(l.lab_id)}#repository-lab-${encodeURIComponent(l.repo_id)}-${encodeURIComponent(l.lab_id)}`}

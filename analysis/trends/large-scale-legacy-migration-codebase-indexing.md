@@ -6,7 +6,7 @@
 
 - **Trend ID**: `trend:large-scale-legacy-migration-codebase-indexing`
 - **Theme**: `autonomous_software_factories_and_ops`
-- **Primary Anchor Source**: `stanford-cs146s-modern-software-dev-concepts-research/analysis/why-ladder/large-scale-legacy-migration-codebase-indexing.json` (`sha256: 3281281f500e9b0f...`, `complete_source_read`)
+- **Primary Anchor Source**: `stanford-cs146s-modern-software-dev-concepts-research/analysis/why-ladder/large-scale-legacy-migration-codebase-indexing.json` (`sha256: 7683845d6be0f077...`, `complete_source_read`)
 
 ## Three-Lens Triangulation (Academia · Industrial Lab · Industry)
 

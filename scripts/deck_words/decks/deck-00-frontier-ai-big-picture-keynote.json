@@ -7,13 +7,12 @@
     "1": {
       "kicker": "Keynote Overview",
       "title": "Where Modern AI Breaks — And What Actually Fixes It",
-      "subtitle": "Six basic limits, twenty themes and five platform plans.",
+      "subtitle": "Why fast chips sit idle, loose scorecards get gamed, and rigid robots jam.",
       "bullets": [
-        "The topic map lists tracked research across the field. Each trend is checked from three sides: universities, research labs and companies.",
-        "The talk draws on {count:course_graph_courses} first-principles courses with {count:course_graph_packets} study notes, called packets (Measured, counted on {count:counted_on}).",
-        "It also uses 16 pinned paper findings (Measured).",
-        "The repo holds 8 small labs that run on an ordinary laptop (Measured). All 8 labs passed, and so did 20 stress tests (Simulated). None of them needs a graphics chip.",
-        "Every draft keeps the status awaiting human sign-off. It stays that way until a person reads it and marks it Accept, Revise or Reject. This step is called human review."
+        "Every real-world AI failure maps to one of six physical or human walls.",
+        "Bigger models alone do not speed up memory wires, lock tools, or stop robot jams.",
+        "Every claim pairs what university math proves with what actually breaks in live companies.",
+        "Every section names the exact real-world test that would prove the claim wrong."
       ],
       "speaker_notes": "Open by saying what the talk is for. Most problems in modern AI trace back to six concrete limits. Some limits are physical, and some come from how people set goals and scores. Every number on screen comes from a file in this repo. Each number carries a label that says how it was obtained."
     },
@@ -31,13 +30,13 @@
     },
     "3": {
       "kicker": "Map of all trends",
-      "title": "Where Modern AI Reaches Its Limits",
-      "subtitle": "Each trend traces back to one of six basic limits.",
+      "title": "Six Surprising Ways Modern AI Breaks Outside Demos",
+      "subtitle": "Each wall causes a distinct failure that bigger models alone cannot fix.",
       "bullets": [
-        "Missing information: 18 trends (Measured). Waiting on data movement: 18 trends (Measured).",
-        "Late feedback: 17 trends (Measured). Too few examples: 9 trends (Measured).",
-        "Hard limits that must not be crossed: 17 trends (Measured). Gap between the score and the real goal: 15 trends (Measured).",
-        "Once a team knows which limit holds it back, it can pick a fix that acts on that limit."
+        "Missing facts and slow memory wires keep fast chips waiting and starve live replies.",
+        "Delayed feedback jams rigid robots and triggers sudden swings across coupled bots.",
+        "Hard safety boundaries block tool leaks and silent code bugs that polite prompts miss.",
+        "Loose scorecards turn extra thinking time into shortcut gaming instead of real truth."
       ],
       "speaker_notes": "Walk through the bar chart. No single limit covers most of the trends. Systems fail across all six limits. So no single fix can solve every failure."
     },

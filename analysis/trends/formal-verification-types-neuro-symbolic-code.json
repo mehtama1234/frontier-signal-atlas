@@ -6,7 +6,7 @@
   "maturity": "emerging",
   "source_repo": "stanford-cs146s-modern-software-dev-concepts-research",
   "source_path": "analysis/why-ladder/formal-verification-types-neuro-symbolic-code.json",
-  "source_sha256": "7fd1eb790c998125192ac2835db9f36578bcae556fd52b1b17b956d63401d7a6",
+  "source_sha256": "5cccc2c5222aa0689af46c1b37a7ce5f5d151083eca92246f2bfaba2e0181ac3",
   "inspection_scope": "complete_source_read",
   "review_status": "draft_awaiting_meaning_review",
   "claims_allowed": false,

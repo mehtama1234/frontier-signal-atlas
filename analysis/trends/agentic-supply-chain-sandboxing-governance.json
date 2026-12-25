@@ -6,7 +6,7 @@
   "maturity": "bottlenecked",
   "source_repo": "stanford-cs146s-modern-software-dev-concepts-research",
   "source_path": "analysis/why-ladder/agentic-supply-chain-sandboxing-governance.json",
-  "source_sha256": "6655f055d1b0236c0b9fb0afcc403cefcce5c0a218f2aacdda5b67d73ba32e2c",
+  "source_sha256": "4f3f1d495c3299c4b8a348e69cd663138d233dab9543feb1f0ca56efae93f827",
   "inspection_scope": "complete_source_read",
   "review_status": "draft_awaiting_meaning_review",
   "claims_allowed": false,

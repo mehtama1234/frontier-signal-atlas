@@ -11,7 +11,7 @@
 <body>
   <header class="topbar">
     <a class="brand" href="../index.html">Frontier Signal Atlas</a>
-    <nav class="nav"><a href="../index.html" class="">Themes</a><a href="../world-models.html" class="">World Models Radar</a><a href="../matrix.html" class="">3-Lens Matrix</a><a href="../labs.html" class="">Zero-GPU Labs</a><a href="../workbench.html" class="">Review Workbench</a><a href="../watchlist.html" class="">Watchlist</a><a href="../opportunities.html" class="">Collision Bets</a><a href="../papers.html" class="">Papers</a><a href="../whitepapers.html" class="active">Whitepapers</a><a href="../decks.html" class="">Conference Decks</a><a href="../prototypes.html" class="">Prototypes</a><a href="../vision.html" class="">Vision</a><a href="../digest.html" class="">Digest</a><a href="../course-bridge.html" class="">27-Repo Portal</a><a href="../graph.html" class="">Concept Graph</a><a href="../search.html" class="">Master Search</a><a href="../fleet.html" class="">Fleet Launcher</a><a href="../opportunities-radar.html" class="">2027-2031 Radar</a><a href="../studio.html" class="">Studio</a><a href="../os/index.html" class="">OS Studio (39 Courses)</a></nav>
+    <nav class="nav"><a href="../index.html" class="">Themes</a><a href="../world-models.html" class="">World Models Radar</a><a href="../matrix.html" class="">3-Lens Matrix</a><a href="../labs.html" class="">Interactive Labs</a><a href="../workbench.html" class="">Review Workbench</a><a href="../watchlist.html" class="">Watchlist</a><a href="../opportunities.html" class="">Collision Bets</a><a href="../papers.html" class="">Papers</a><a href="../whitepapers.html" class="active">Whitepapers</a><a href="../decks.html" class="">Conference Decks</a><a href="../prototypes.html" class="">Prototypes</a><a href="../vision.html" class="">Vision</a><a href="../digest.html" class="">Digest</a><a href="../course-bridge.html" class="">Course Portal</a><a href="../graph.html" class="">Concept Graph</a><a href="../search.html" class="">Master Search</a><a href="../fleet.html" class="">Course Hub</a><a href="../opportunities-radar.html" class="">2027-2031 Radar</a><a href="../studio.html" class="">Studio</a><a href="../os/index.html" class="">Interactive Studio</a></nav>
   </header>
   <section class="hero"><div class="hero-inner"><p class="eyebrow">Whitepaper · Boundary Constraint</p>
 <h1>Faster Code Generation Stalls Without Hard Automated Checks and Permission Rules</h1>
@@ -144,7 +144,7 @@
 <h2 style="margin-top:2rem;margin-bottom:0.25rem;">Review Bottlenecks Turn Cheap Code Generation Into Expensive Outages</h2>
 <p style="margin:0 0 0.85rem;color:var(--muted);font-size:0.95rem;">Why plausible diffs pass quick human glances while violating hidden security or state invariants.</p>
 <div class="grid">
-  <div class="card"><div class="eyebrow">Why It Is a Problem</div><p>AI coding tools flood repositories with plausible edits faster than senior engineers can read them, shifting effort from writing code into debugging outages and cleaning up regressions.</p></div>
+  <div class="card"><div class="eyebrow">Why It Is a Problem</div><p>Coding programs generate thousands of lines in minutes, flooding reviewers with tidy edits that hide quiet bugs. Faster typing alone shifts the bottleneck into broken releases and exhausted reviewers.</p></div>
   <div class="card"><div class="eyebrow">Why It Is Hard</div><p>Human eyes miss quiet rule breaks when code changes are huge and tests only check easy cases. Without automated machine checks and tight permission limits, one bad edit can damage live data or running services.</p></div>
   <div class="card"><div class="eyebrow">What Works Today</div><p>Writing clear checkable rules first, then running automated compilers, type checks, broad tests, and isolated test rooms on every edit catches mistakes before a human reads the change. Strict permission limits cap what any automated tool can touch without human approval.</p></div>
 </div>
@@ -179,7 +179,7 @@
   <div class="card">
     <div class="eyebrow">Where This Rule Stops</div>
     <p><strong>Physical Reality:</strong> Running automated rule checks and isolated test rooms on every code draft filters out broken edits before a human reviewer ever opens the change.</p>
-    <p><strong>Boundary:</strong> Automated checks only enforce rules that have been written down clearly; deciding what product behavior customers actually want still requires human judgment.</p>
+    <p><strong>Boundary:</strong> Automated gates only enforce rules that someone wrote down. Unstated product goals, trade-offs, and system architecture still require human design review.</p>
   </div>
   <div class="card">
     <div class="eyebrow">What Would Prove This Wrong</div>
@@ -211,8 +211,8 @@
   <td><strong><a href="../trends/agent-harness-skills-vs-mcp.html">Agent Harnesses, Tool Ergonomics &amp; Progressive-Disclosure Skills</a></strong></td>
   <td>Systems and agent-evaluation courses (Stanford CS146S, CMU 11-768) show that agent reliability hinges on harness design—tool schemas, structured error recovery, and context budget—rather than base-model weights alone.</td>
   <td>Labs and tool builders (Anthropic Claude Code, Cursor, agentskills.io) converged on lightweight on-demand SKILL.md folders plus deferred tool search after observing multi-MCP setups load 100+ tool schemas into every turn.</td>
-  <td>Production teams wrapping internal APIs via MCP hit severe token bloat, wrong-tool selection, and stalled sessions from raw JSON dumps, Python tracebacks, and interactive OAuth popups.</td>
-  <td>Industry initially treated MCP as a universal plug-and-play bus by exposing raw vendor endpoints upfront; CS146S Weeks 1–3 and our deterministic lab show that loading 120 always-on schemas consumes 22,800 tokens/turn vs. 3,780 tokens with progressive-disclosure skills, forcing teams to separate ergonomic typed APIs from lazy-loaded procedural judgment.</td>
+  <td>Production teams wrapping internal APIs via MCP hit severe word piece bloat, wrong-tool selection, and stalled sessions from raw JSON dumps, Python tracebacks, and interactive OAuth popups.</td>
+  <td>Industry initially treated MCP as a universal plug-and-play bus by exposing raw vendor endpoints upfront; CS146S Weeks 1–3 and our deterministic lab show that loading 120 always-on schemas consumes 22,800 word pieces/turn vs. 3,780 word pieces with progressive-disclosure skills, forcing teams to separate ergonomic typed APIs from lazy-loaded procedural judgment.</td>
 </tr><tr>
   <td><strong><a href="../trends/context-engineering-authority-maps.html">Context Engineering, Spec-Driven Dev &amp; Authority Maps</a></strong></td>
   <td>Coursework in CS146S Fall 2026 (Weeks 2, 4, 6) classifies context degradation into four distinct failure modes—poisoning, distraction, confusion, and conflict—and constructs Switchyard to test how stale AGENTS.md rules actively sabotage agents.</td>
@@ -289,7 +289,7 @@
 <h2>Sources</h2>
 <div class="table-wrap"><table>
   <thead><tr><th>Source File</th><th>Fingerprint</th></tr></thead>
-  <tbody><tr><td><code>mml/ai-native-software-factories-and-vericoding.json</code></td><td><code>41bc035fe4700eee...</code></td></tr><tr><td><code>research/deep-surveys/ai-native-software-factories-and-vericoding.md</code></td><td><code>16d30e9cfc33c1b8...</code></td></tr></tbody>
+  <tbody><tr><td><code>mml/ai-native-software-factories-and-vericoding.json</code></td><td><code>41bc035fe4700eee...</code></td></tr><tr><td><code>research/deep-surveys/ai-native-software-factories-and-vericoding.md</code></td><td><code>d639c2b6db17995a...</code></td></tr></tbody>
 </table></div>
 <p style="font-size:0.84rem;color:var(--muted);margin-top:0.8rem;">Draft under human review.</p></main>
   <footer>Frontier Signal Atlas · Research drafts awaiting human review.</footer>

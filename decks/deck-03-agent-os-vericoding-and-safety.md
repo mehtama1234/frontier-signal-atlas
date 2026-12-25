@@ -70,7 +70,7 @@ Running compilers, type checks, authority maps, and sealed tests on every edit r
 
 ---
 ## 5. Where Universities, Research Labs, and Companies Diverge on Coding Agents
-*Three-Angle Reality Across 10 Pinned Trends*
+*Three-Angle Reality Across field findings*
 
 **Why do coding agents that look great in short demos still stumble on large company codebases?**
 

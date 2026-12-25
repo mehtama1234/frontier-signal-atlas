@@ -613,7 +613,7 @@ def render_whitepaper_md(wp: dict[str, Any]) -> str:
         ])
 
     lines.extend([
-        "## Evidence & Provenance Ledger",
+        "## What Real Measurements and Source Checks Show",
         "",
         "| Pinned Source | SHA-256 (prefix) | Inspection Scope |",
         "|---|---|---|",

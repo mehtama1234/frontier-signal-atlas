@@ -13,14 +13,14 @@
     @font-face { font-family:'JetBrains Mono'; src:url('s2s/fonts/jetbrains-mono-latin-400-normal.woff2') format('woff2'); font-weight:400; font-style:normal; font-display:swap; }
     @font-face { font-family:'JetBrains Mono'; src:url('s2s/fonts/jetbrains-mono-latin-500-normal.woff2') format('woff2'); font-weight:500 700; font-style:normal; font-display:swap; }
 
-    body.projector-mode { --s2s-page:#ffffff; --s2s-paper:#ffffff; --s2s-sand:#f4f4f4; --s2s-ink:#000000; --s2s-espresso:#000000; --s2s-muted:#222222; --s2s-line:#111111; }
+    body.projector-mode { --s2s-page:#fbf8f2; --s2s-paper:#fbf8f2; --s2s-sand:#f4f4f4; --s2s-ink:#000000; --s2s-espresso:#000000; --s2s-muted:#222222; --s2s-line:#111111; }
     * { box-sizing:border-box; }
     html, body { margin:0; padding:0; background:var(--s2s-page); color:var(--s2s-ink); font-family:var(--s2s-sans); overflow-x:hidden; }
     .topbar { background:var(--s2s-espresso); color:#f4ede1; height:48px; padding:0 16px; display:flex; align-items:center; justify-content:space-between; gap:10px; white-space:nowrap; overflow-x:auto; }
     .topbar .brand { font-family:var(--s2s-serif); font-size:1rem; letter-spacing:0.01em; }
     .ctrls { display:flex; align-items:center; gap:6px; }
     .ctrls a, .ctrls button, .ctrls select { font-family:var(--s2s-mono); color:#f4ede1; background:transparent; border:1px solid #6b5b4f; border-radius:var(--s2s-radius); padding:4px 8px; font-size:0.75rem; text-decoration:none; cursor:pointer; }
-    .ctrls button.on { background:var(--s2s-rust); border-color:var(--s2s-rust); color:#fff; }
+    .ctrls button.on { background:var(--s2s-rust); border-color:var(--s2s-rust); color:#fbf8f2; }
     .ctrls select { background:var(--s2s-espresso); max-width:170px; }
     .prog-track { height:3px; background:#473d35; width:100%; }
     .prog-fill { height:3px; background:var(--s2s-rust); width:5%; transition:width 0.2s var(--s2s-ease); }
@@ -61,6 +61,7 @@
     @media (max-width:640px) { .slide { padding:16px; } .clean-tbl { display:block; overflow-x:auto; } }
     @media print { .topbar, .prog-track { display:none; } .slide { display:block !important; page-break-after:always; min-height:auto; box-shadow:none; } }
   </style>
+  <link rel="stylesheet" href="assets/s2s-editorial.css" />
 </head>
 <body>
   <header class="topbar">

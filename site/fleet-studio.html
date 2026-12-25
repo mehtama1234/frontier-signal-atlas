@@ -4,26 +4,26 @@
   <meta charset="utf-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1" />
   <title>Signal Desk Fleet Studio · Six Fundamental Limits &amp; Cross-Course Atlas</title>
-
-
+  <link rel="stylesheet" href="house-kit/fonts.css" />
+  <link rel="stylesheet" href="house-kit/tokens.css" />
 <style>
     :root {
-      --ink: #1d1815;
-      --paper: #f7f4ee;
-      --surface: #fbf7f0;
-      --sand: #ece4d5;
-      --rust: #c8522a;
+      --ink: #211a16;
+      --paper: #f4ede1;
+      --surface: #fbf8f2;
+      --sand: #ece3d3;
+      --rust: #9b4019;
       --rust-dark: #94391a;
       --green: #456657;
-      --rule: #c9c0b1;
-      --muted: #635c53;
-      --espresso: #28201b;
+      --rule: #dccfba;
+      --muted: #54493f;
+      --espresso: #2a1f19;
       --peach-soft: #f5e6d3;
       --hold-wash: #f4e1d8;
       --shadow-float: 0 12px 32px -8px rgba(29, 24, 21, 0.24);
-      --font-serif: "Source Serif 4", Georgia, "Times New Roman", serif;
-      --font-sans: "Source Sans 3", -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
-      --font-cond: "Barlow Condensed", "Arial Narrow", sans-serif;
+      --font-serif: "Fraunces", "Source Serif 4", Georgia, "Times New Roman", serif;
+      --font-sans: "Inter Tight", Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+      --font-cond: "JetBrains Mono", "Barlow Condensed", "Arial Narrow", sans-serif;
     }
     *, *::before, *::after { box-sizing: border-box; }
     html { overflow-x: clip; scroll-behavior: smooth; }
@@ -142,7 +142,7 @@
     .action-btn.primary:hover { background: var(--ink); }
     .count-pill {
       background: var(--rust);
-      color: #fff;
+      color: #fbf8f2;
       font-family: var(--font-cond);
       font-weight: 700;
       font-size: 0.78rem;
@@ -542,7 +542,7 @@
       background: var(--paper);
       color: var(--ink);
     }
-    .chip.limit { color: #fff; border-color: transparent; }
+    .chip.limit { color: #fbf8f2; border-color: transparent; }
     .chip.draft { background: var(--hold-wash); color: var(--rust-dark); border-color: #d7b2a4; }
     .chip.green { background: #e3ede8; color: var(--green); border-color: #b7cec2; }
     .card-footer {
@@ -573,7 +573,7 @@
     }
     .pin-btn.pinned {
       background: var(--green);
-      color: #fff;
+      color: #fbf8f2;
       border-color: var(--green);
     }
 
@@ -871,11 +871,12 @@
 
     @media print {
       .topbar, .toolbar, .cmd-modal, .scrim, .load-more-wrap, .pin-btn, .action-btn { display: none !important; }
-      body { background: #fff; color: #000; font-size: 11pt; }
-      .brief-card, .repo-card, .limit-card, .kpi { break-inside: avoid; border-color: #999; background: #fff; }
+      body { background: #fbf8f2; color: #000; font-size: 11pt; }
+      .brief-card, .repo-card, .limit-card, .kpi { break-inside: avoid; border-color: #999; background: #fbf8f2; }
       .drawer.open { position: static; width: 100%; transform: none; border: none; box-shadow: none; }
     }
   </style>
+  <link rel="stylesheet" href="assets/s2s-editorial.css" />
 </head>
 <body>
   <header class="topbar">

@@ -86,21 +86,30 @@ export default function DecksClientPage({
 
   if (!deck || !slide) return null;
 
-  const totalSlides = decks.reduce((acc, d) => acc + d.slide_count, 0);
+  const shortLabel = (code: string, title: string) => {
+    const map: Record<string, string> = {
+      "DECK-00": "Where AI Breaks",
+      "DECK-01": "Exact Checkers",
+      "DECK-02": "Chips & Memory",
+      "DECK-03": "Checked Code & Safety",
+      "DECK-04": "Robots & Contact",
+      "DECK-05": "Physics & Labs",
+      "DECK-06": "Enterprise Value",
+      "DECK-07": "Patents & Startups",
+    };
+    return map[code] ?? title.split(":")[0];
+  };
 
   return (
     <div style={{ display: "flex", flexDirection: "column", gap: "18px" }}>
       <OpeningBand
-        kicker={`Conference & Investor Presentation Studio · ${decks.length} Decks · ${totalSlides} Slides`}
-        title="Plain-Language Conference & Investor Slide Decks (Keynote + 5 Tracks + Investor Strategy)"
-        dek="Present directly in full-screen 16:9 mode or distribute editable PowerPoint (.pptx) and 16:9 Vector PDF decks. Every slide pairs zero-jargon 5-Whys analysis, 3–5 year outlooks, commercial moats, 2.5D diagrams, and speaker notes."
+        kicker="Visual Briefings · Cause, Proof & Real Limits"
+        title="Why Modern AI Stalls in the Real World — And What Actually Fixes It"
+        dek="Each briefing traces one real-world breakdown — idle chips, gamed scorecards, unsafe tools, jamming robots, or failed lab runs — down to the exact physical or logical limit behind it."
       />
 
       <BoundaryNote>
-        <strong>New Here? Zero Background Needed:</strong> Start with <strong>DECK-00 (Big-Picture Keynote)</strong> or{" "}
-        <strong>DECK-06 (Investor &amp; Enterprise Commercial Strategy)</strong>. Shortcuts: <code>←</code> /{" "}
-        <code>→</code> navigate slides, <code>F</code> full-screen presenter mode, <code>N</code> speaker notes,{" "}
-        <code>G</code> slide grid, <code>P</code> print 16:9 PDF. All decks remain <code>claims_allowed: false</code> until Human Meaning Review.
+        <strong>How to Navigate:</strong> Use <code>←</code> / <code>→</code> to move between slides, <code>F</code> for full-screen presenting, <code>N</code> for speaker notes, <code>G</code> for the slide overview, and <code>P</code> to print PDF. Working drafts awaiting final human review.
       </BoundaryNote>
 
       <section className="panel" style={{ padding: "12px 16px" }}>
@@ -114,13 +123,13 @@ export default function DecksClientPage({
                 className={d.slug === deck.slug ? "btn primary" : "btn"}
                 style={{ fontSize: "12px", padding: "6px 11px" }}
               >
-                <strong>{d.code}</strong> · {d.slide_count}s ({d.duration_min}m)
+                {shortLabel(d.code, d.title)}
               </button>
             ))}
           </div>
           <Link href="/whitepapers" className="btn" style={{ fontSize: "12px" }}>
             <BookOpen size={14} style={{ marginRight: "5px", verticalAlign: "-2px" }} />
-            Read Companion Whitepapers
+            Read Deep Guides
           </Link>
         </div>
       </section>
@@ -238,7 +247,7 @@ export default function DecksClientPage({
                 <DoesNotShowSlide
                   heading="Honest Scope & Review Gate"
                   points={[
-                    "Zero-GPU labs verify causal mechanisms, not full cluster wall-clock benchmarks.",
+                    "Laptop labs verify causal mechanisms, not full cluster wall-clock benchmarks.",
                     "All drafts stay at claims_allowed: false until Human Meaning Review.",
                     "Every thesis ships with an explicit disproof test.",
                   ]}

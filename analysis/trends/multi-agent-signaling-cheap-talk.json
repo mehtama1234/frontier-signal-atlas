@@ -6,7 +6,7 @@
   "maturity": "emerging",
   "source_repo": "mit-game-theory-concepts-research",
   "source_path": "analysis/concepts/concept-atlas.json",
-  "source_sha256": "5ab4d99bd0a616b7a562bde88db7ea2d57e03f9b8c3026e8025376c38fefb199",
+  "source_sha256": "50167d81a5dc40f31cefdbaf367c82183bdf87ae1de18e16cad23fdddccb1bb3",
   "inspection_scope": "selected_sections_read",
   "review_status": "draft_awaiting_meaning_review",
   "claims_allowed": false,

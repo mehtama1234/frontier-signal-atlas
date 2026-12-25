@@ -1,4 +1,4 @@
-# Handcrafted Canonical Course Guides (All 44 Courses)
+# First-Principles Course Guides
 
 Every course repository below contains its own hand-written, zero-background, first-principles Markdown guide (`content/canonical/course-first-principles-guide.md`) written in simple everyday words with five explicit Why? questions, zero jargon, zero analogies, and zero clichés — alongside cleanly re-rendered `mml/*.md` study sheets and rebuilt `site/learn.html` workbenches.
 

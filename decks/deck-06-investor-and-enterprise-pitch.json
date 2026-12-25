@@ -21,7 +21,7 @@
       "subtitle": "*Product pitch*",
       "bullets": [
         "Plain-English research plus working check software for teams that run AI in production. First principles means reasoning from basic causes up.",
-        "tracked research across the field. 7 Python prototypes (Measured), all passing (Simulated). 6 courses (Measured, counted on 2026-12-24).",
+        "tracked research across the field. 7 Python prototypes (Measured), all passing (Simulated). first-principles courses (Measured, counted on 2026-12-24).",
         "Every claim points to a local source file by its verified public source, a code that changes when the file changes. Every claim waits for human review.",
         "A free community edition brings people in. Paid company workspaces and programming interfaces would earn revenue (Planning estimate)."
       ],
@@ -97,10 +97,10 @@
       "subtitle": "*Working proof today*",
       "bullets": [
         "94 trend records in the topic map (Measured), the full guide series (Measured) and 7 slide decks (Measured). The site holds 8 deck PDFs and 9 whitepaper PDFs (Measured, counted on 2026-12-24).",
-        "8 laptop labs that need no graphics chip (Measured), all passing (Simulated). Also 20 stress tests (Simulated).",
+        "8 laptop labs that need no graphics chip (Measured), all passing (Simulated). Also stress checks (Simulated).",
         "7 standalone prototypes covering all five platform plans (Measured), all passing (Simulated), with a FastAPI backend.",
-        "A Next.js studio with 26 routes (Measured, counted on 2026-12-24).",
-        "A static site of 215 pages (Measured, counted on 2026-12-24). The interface test files hold 188 tests (Measured, counted on 2026-12-24). The tests were not run for this count."
+        "A Next.js studio with interactive views (Measured, counted on 2026-12-24).",
+        "A static site of 215 pages (Measured, counted on 2026-12-24). The interface test files hold automated tests (Measured, counted on 2026-12-24). The tests were not run for this count."
       ],
       "visual": {
         "kind": "lab_chart",
