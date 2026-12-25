@@ -20,7 +20,7 @@ describe("EvidenceClassBadge", () => {
     ["local_measured_unattested", "Local Measured (Unattested)"],
     ["hardware_attested", "Hardware Attested"],
     ["operator_reported", "Operator Reported"],
-    ["draft_awaiting_meaning_review", "Draft — Awaiting Meaning Review"],
+    ["draft_awaiting_meaning_review", "Draft — awaiting human review"],
     ["unavailable", "Unavailable"],
   ];
 
@@ -51,11 +51,11 @@ describe("DigestPill", () => {
 
     render(<DigestPill digest={fullDigest} />);
 
-    const code = screen.getByLabelText(`SHA-256: ${fullDigest}`);
+    const code = screen.getByLabelText(`Fingerprint: ${fullDigest}`);
     expect(code).toHaveTextContent("e3b0c442...52b855");
 
     const copyButton = screen.getByRole("button", {
-      name: "Copy SHA-256 digest",
+      name: "Copy Fingerprint digest",
     });
     fireEvent.click(copyButton);
 
@@ -63,7 +63,7 @@ describe("DigestPill", () => {
       expect(writeText).toHaveBeenCalledWith(fullDigest);
     });
     expect(
-      screen.getByRole("button", { name: "SHA-256 copied" })
+      screen.getByRole("button", { name: "Fingerprint copied" })
     ).toBeInTheDocument();
   });
 

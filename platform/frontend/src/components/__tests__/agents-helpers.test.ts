@@ -420,7 +420,7 @@ describe("agentsHelpers event log and telemetry formatting", () => {
         previous_sha256: "bbbb",
       }),
     ).toBe(
-      "Recorded 2026-12-13T18:00:00Z · ledger sequence 7 · event SHA-256 aaaa · previous SHA-256 bbbb",
+      "Recorded 2026-12-13T18:00:00Z · ledger sequence 7 · event fingerprint aaaa · previous fingerprint bbbb",
     );
   });
 

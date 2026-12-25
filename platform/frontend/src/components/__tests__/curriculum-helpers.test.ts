@@ -246,7 +246,7 @@ describe("renderCurriculumMarkdown", () => {
     expect(md).toContain("draft_awaiting_meaning_review");
     expect(md).toContain("44 course repositories");
     expect(md).toContain("582 Why-Ladder briefs");
-    expect(md).toContain("378 Zero-GPU labs");
+    expect(md).toContain("378 interactive labs");
     expect(md).toContain("20 frontier topics (97 subtopics)");
 
     for (const mod of data.modules) {
