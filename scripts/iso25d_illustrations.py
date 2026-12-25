@@ -421,6 +421,30 @@ PILLAR_SCENE_META: dict[str, dict[str, str]] = {
         "b2": ("Clean Balance Solver", "Finds single best point"),
         "b3": ("Majority-Vote Ring", "Blocks double actions"),
     },
+    "energy-grid-and-power-control": {
+        "limit": "boundary_constraint",
+        "title": "800 VDC Power Rack -> Fast Step-Down -> Grid-Forming Buffer",
+        "subtitle": "High-voltage DC sidecars and battery buffers feed megawatt AI racks without tripping the grid.",
+        "b1": ("800 VDC Power Rack", "Cuts copper heat loss"),
+        "b2": ("Fast Step-Down Bus", "400-900 kW delivery"),
+        "b3": ("Grid-Forming Buffer", "Stabilizes frequency"),
+    },
+    "physical-sensing-and-new-senses": {
+        "limit": "information",
+        "title": "Tactile Skin & 4D Radar -> Sensor Fusion -> Contact Reflex",
+        "subtitle": "Direct touch, light, and radar measurements give robots real force feedback cameras miss.",
+        "b1": ("Tactile & Radar Array", "Measures force & depth"),
+        "b2": ("Live Sensor Fusion", "Combines light + touch"),
+        "b3": ("Contact Reflex Core", "Stops slips in ms"),
+    },
+    "nature-climate-and-earth-systems": {
+        "limit": "sample_support",
+        "title": "Satellites & Sensors -> Earth Digital Twin -> Early Warning",
+        "subtitle": "Physics-checked Earth models forecast extreme weather and leaks 1,000x faster.",
+        "b1": ("Satellite & Ground Feed", "Live planet telemetry"),
+        "b2": ("Earth Digital Twin", "Physics-locked forecast"),
+        "b3": ("Grid & Risk Dispatch", "Wildfire & storm alerts"),
+    },
 }
 
 
@@ -556,6 +580,45 @@ def render_pillar_25d(slug: str) -> str:
             iso_pipe((-2.8, -1.6, 2.0), (-2.1, -0.1, 2.5), "#8a5a00", ox=ox, oy=oy, scale=sc, width=2.2),
             iso_pipe((-1.4, -0.1, 2.4), (0.8, -0.1, 2.4), "#a64b2a", ox=ox, oy=oy, scale=sc, dashed=True, width=2.4),
             iso_pipe((1.4, -0.1, 1.7), (2.1, -0.1, 1.7), "#1f5f5b", ox=ox, oy=oy, scale=sc, width=2.6),
+        ]
+    elif slug == "energy-grid-and-power-control":
+        shapes = [
+            iso_box(-4.2, -1.8, 0, 1.5, 3.2, 3.6, "#c78624", "#9b6412", "#6e4408", ox=ox, oy=oy, scale=sc),
+            iso_box(-2.2, -1.2, 0.8, 2.8, 0.7, 0.4, p["top"], p["left"], p["right"], ox=ox, oy=oy, scale=sc),
+            iso_box(-2.2, 0.3, 0.8, 2.8, 0.7, 0.4, p["top"], p["left"], p["right"], ox=ox, oy=oy, scale=sc),
+            iso_box(1.1, -2.0, 0, 1.3, 1.6, 2.8, "#2d7a74", "#1f5f5b", "#15423f", ox=ox, oy=oy, scale=sc),
+            iso_box(2.7, -1.6, 0, 1.3, 2.8, 2.2, "#4c7296", "#345270", "#22384e", ox=ox, oy=oy, scale=sc),
+            iso_pipe((-2.7, -0.8, 1.5), (1.1, -0.8, 1.5), "#8a5a00", ox=ox, oy=oy, scale=sc, width=2.8),
+            iso_pipe((2.4, -0.4, 1.6), (2.8, -0.4, 1.6), "#1f5f5b", ox=ox, oy=oy, scale=sc, width=2.6),
+        ]
+    elif slug == "physical-sensing-and-new-senses":
+        shapes = [
+            # Multi-pixel deformable tactile pad on left
+            iso_box(-4.1, -2.0, 0, 0.9, 0.9, 1.0, "#2d7a74", "#1f5f5b", "#15423f", ox=ox, oy=oy, scale=sc),
+            iso_box(-3.0, -2.0, 0, 0.9, 0.9, 1.6, "#4c7296", "#345270", "#22384e", ox=ox, oy=oy, scale=sc),
+            iso_box(-4.1, -0.8, 0, 0.9, 0.9, 1.8, "#4c7296", "#345270", "#22384e", ox=ox, oy=oy, scale=sc),
+            iso_box(-3.0, -0.8, 0, 0.9, 0.9, 1.2, "#c78624", "#9b6412", "#6e4408", ox=ox, oy=oy, scale=sc),
+            # Fusion prism in center
+            iso_box(-0.9, -1.6, 0, 1.8, 2.8, 2.4, p["top"], p["left"], p["right"], ox=ox, oy=oy, scale=sc),
+            # Contact reflex actuator on right
+            iso_box(1.9, -1.4, 0, 1.8, 2.4, 1.5, "#5c4a42", "#3b2e28", "#261e1a", ox=ox, oy=oy, scale=sc),
+            iso_box(2.3, -0.8, 1.5, 1.0, 1.2, 1.6, "#c25b3a", "#a64b2a", "#75321a", ox=ox, oy=oy, scale=sc, shadow=False),
+            iso_pipe((-2.1, -1.2, 1.4), (-0.9, -0.4, 1.6), "#1f5f5b", ox=ox, oy=oy, scale=sc, width=2.4),
+            iso_pipe((0.9, -0.2, 1.5), (1.9, -0.2, 1.5), "#2b4d6e", ox=ox, oy=oy, scale=sc, width=2.8),
+        ]
+    elif slug == "nature-climate-and-earth-systems":
+        shapes = [
+            # Elevated satellite sensors on left
+            iso_box(-3.9, -1.6, 2.2, 1.1, 1.1, 0.7, "#4c7296", "#345270", "#22384e", ox=ox, oy=oy, scale=sc),
+            iso_box(-3.5, 0.5, 1.7, 1.1, 1.1, 0.7, "#2d7a74", "#1f5f5b", "#15423f", ox=ox, oy=oy, scale=sc),
+            # Layered Earth digital twin cube in center
+            iso_box(-1.3, -1.8, 0, 2.4, 3.2, 0.9, "#2d7a74", "#1f5f5b", "#15423f", ox=ox, oy=oy, scale=sc),
+            iso_box(-1.1, -1.5, 0.9, 2.0, 2.6, 0.9, "#4c7296", "#345270", "#22384e", ox=ox, oy=oy, scale=sc, shadow=False),
+            iso_box(-0.9, -1.2, 1.8, 1.6, 2.0, 0.8, p["top"], p["left"], p["right"], ox=ox, oy=oy, scale=sc, shadow=False),
+            # Early warning & dispatch tower on right
+            iso_box(2.0, -1.4, 0, 1.7, 2.6, 2.8, "#c78624", "#9b6412", "#6e4408", ox=ox, oy=oy, scale=sc),
+            iso_pipe((-2.8, -1.0, 2.3), (-0.8, -0.6, 2.1), "#2b4d6e", ox=ox, oy=oy, scale=sc, dashed=True, width=2.2),
+            iso_pipe((1.1, -0.2, 1.6), (2.0, -0.2, 1.8), "#1f5f5b", ox=ox, oy=oy, scale=sc, width=2.6),
         ]
     else:
         # information-convexity-causality-and-quorum-ops: Causal Fork -> Stepped Convex Bowl -> 3-of-5 Quorum Ring
