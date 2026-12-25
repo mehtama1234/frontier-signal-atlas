@@ -18,10 +18,10 @@
   <line x1="16" y1="76" x2="944" y2="76" stroke="#8f7d69" stroke-width="1"/>
 
   <rect x="34" y="28" width="108" height="22" rx="4" fill="#3a2e26"/>
-  <text x="88" y="43" text-anchor="middle" font-family="'JetBrains Mono', ui-monospace, monospace" font-size="10.5" font-weight="700" fill="#f3ede2" letter-spacing="0.08em">VERTICAL 05</text>
+  <text x="88" y="43" text-anchor="middle" font-family="'JetBrains Mono', ui-monospace, monospace" font-size="10.5" font-weight="700" fill="#f3ede2" letter-spacing="0.08em">AREA 05</text>
 
-  <text x="156" y="43" font-family="'Source Serif 4', Georgia, serif" font-size="20" font-weight="700" fill="#2b2622">AI Infrastructure &amp; Memory Fabric</text>
-  <text x="156" y="62" font-family="Inter, 'Helvetica Neue', Arial, sans-serif" font-size="12.5" fill="#5a5047">Overcoming the memory-wire wall via split prefill/decode, compact cache, and balanced sparse routing</text>
+  <text x="156" y="43" font-family="'Source Serif 4', Georgia, serif" font-size="20" font-weight="700" fill="#2b2622">Chips &amp; Fast Memory Paths</text>
+  <text x="156" y="62" font-family="Inter, 'Helvetica Neue', Arial, sans-serif" font-size="12.5" fill="#5a5047">Fixing the slow memory-wire bottleneck by splitting reading from writing, shrinking saved notes, and balancing work</text>
 
   <!-- Ground Plate -->
   <rect x="34" y="92" width="892" height="298" rx="8" fill="#f3ede2" stroke="#ece4d5" stroke-width="1.2"/>
@@ -38,21 +38,21 @@
 
     <!-- Visual: Fast Compute vs Narrow Wire vs Big Memory -->
     <rect x="20" y="80" width="190" height="36" rx="4" fill="#3a2e26"/>
-    <text x="115" y="102" text-anchor="middle" font-family="Inter, 'Helvetica Neue', Arial, sans-serif" font-size="11.5" font-weight="700" fill="#f3ede2">Fast Compute Cores (Idle)</text>
+    <text x="115" y="102" text-anchor="middle" font-family="Inter, 'Helvetica Neue', Arial, sans-serif" font-size="11.5" font-weight="700" fill="#f3ede2">Fast Math Cores (Waiting)</text>
 
     <!-- Narrow bottleneck wires -->
     <rect x="102" y="116" width="26" height="32" fill="#9a4a22"/>
     <line x1="109" y1="118" x2="109" y2="146" stroke="#fbf7f0" stroke-width="1.5" stroke-dasharray="3 2"/>
     <line x1="115" y1="118" x2="115" y2="146" stroke="#fbf7f0" stroke-width="1.5" stroke-dasharray="3 2"/>
     <line x1="121" y1="118" x2="121" y2="146" stroke="#fbf7f0" stroke-width="1.5" stroke-dasharray="3 2"/>
-    <text x="136" y="136" font-family="'JetBrains Mono', ui-monospace, monospace" font-size="9.5" font-weight="700" fill="#9a4a22">SLOW BUS</text>
+    <text x="136" y="136" font-family="'JetBrains Mono', ui-monospace, monospace" font-size="9.5" font-weight="700" fill="#9a4a22">SLOW WIRE</text>
 
     <rect x="20" y="148" width="190" height="38" rx="4" fill="#fbf7f0" stroke="#8f7d69" stroke-width="1.3"/>
-    <text x="115" y="171" text-anchor="middle" font-family="Inter, 'Helvetica Neue', Arial, sans-serif" font-size="11.5" font-weight="700" fill="#2b2622">Model Weights &amp; History</text>
+    <text x="115" y="171" text-anchor="middle" font-family="Inter, 'Helvetica Neue', Arial, sans-serif" font-size="11.5" font-weight="700" fill="#2b2622">Stored Knowledge &amp; History</text>
 
     <text x="20" y="208" font-family="Inter, 'Helvetica Neue', Arial, sans-serif" font-size="11" fill="#5a5047">Chips spend most of their time</text>
     <text x="20" y="223" font-family="Inter, 'Helvetica Neue', Arial, sans-serif" font-size="11" fill="#5a5047">waiting for data to cross wires,</text>
-    <text x="20" y="238" font-family="Inter, 'Helvetica Neue', Arial, sans-serif" font-size="11" fill="#5a5047">not doing arithmetic.</text>
+    <text x="20" y="238" font-family="Inter, 'Helvetica Neue', Arial, sans-serif" font-size="11" fill="#5a5047">not doing math.</text>
   </g>
 
   <!-- Branching Arrows to 3 Solutions -->
@@ -60,22 +60,22 @@
   <line x1="294" y1="242" x2="344" y2="242" stroke="#9a4a22" stroke-width="2.4" marker-end="url(#arrRust)"/>
   <path d="M294,246 L320,246 L320,332 L344,332" fill="none" stroke="#3a2e26" stroke-width="2" marker-end="url(#arrEsp)"/>
 
-  <!-- SOLUTION 1: Split Prefill vs. Decode (Top 2.5D Plate) -->
+  <!-- SOLUTION 1: Split Reading vs. Writing (Top 2.5D Plate) -->
   <g transform="translate(350,108)">
     <polygon points="10,76 550,76 558,84 18,84" fill="#3a2e26" fill-opacity="0.13"/>
     <rect x="4" y="4" width="544" height="72" rx="6" fill="#fbf7f0" stroke="#3a2e26" stroke-width="1.4"/>
     <!-- Icon: Split Lanes -->
     <rect x="18" y="16" width="66" height="20" rx="3" fill="#e3b98f" stroke="#3a2e26" stroke-width="1.1"/>
-    <text x="51" y="30" text-anchor="middle" font-family="'JetBrains Mono', ui-monospace, monospace" font-size="9" font-weight="700" fill="#2b2622">PREFILL</text>
+    <text x="51" y="30" text-anchor="middle" font-family="'JetBrains Mono', ui-monospace, monospace" font-size="9" font-weight="700" fill="#2b2622">READ</text>
     <rect x="18" y="42" width="66" height="20" rx="3" fill="#3a2e26"/>
-    <text x="51" y="56" text-anchor="middle" font-family="'JetBrains Mono', ui-monospace, monospace" font-size="9" font-weight="700" fill="#f3ede2">DECODE</text>
+    <text x="51" y="56" text-anchor="middle" font-family="'JetBrains Mono', ui-monospace, monospace" font-size="9" font-weight="700" fill="#f3ede2">WRITE</text>
 
-    <text x="100" y="28" font-family="'Source Serif 4', Georgia, serif" font-size="15" font-weight="700" fill="#2b2622">1. Split Prefill vs. Decode</text>
-    <text x="100" y="46" font-family="Inter, 'Helvetica Neue', Arial, sans-serif" font-size="11.5" fill="#5a5047">Separates heavy prompt reading from word-by-word reply generation on dedicated</text>
+    <text x="100" y="28" font-family="'Source Serif 4', Georgia, serif" font-size="15" font-weight="700" fill="#2b2622">1. Split Reading vs. Writing</text>
+    <text x="100" y="46" font-family="Inter, 'Helvetica Neue', Arial, sans-serif" font-size="11.5" fill="#5a5047">Separates heavy prompt reading from word-by-word reply writing on dedicated</text>
     <text x="100" y="61" font-family="Inter, 'Helvetica Neue', Arial, sans-serif" font-size="11.5" fill="#5a5047">machines so long inputs never stall live user replies.</text>
   </g>
 
-  <!-- SOLUTION 2: Compact Cache (Middle FOCAL RUST 2.5D Plate) -->
+  <!-- SOLUTION 2: Shrunk & Organized Notes (Middle FOCAL RUST 2.5D Plate) -->
   <g transform="translate(350,198)">
     <polygon points="10,76 550,76 558,84 18,84" fill="#3a2e26" fill-opacity="0.18"/>
     <rect x="4" y="4" width="544" height="72" rx="6" fill="#fbf7f0" stroke="#9a4a22" stroke-width="2"/>
@@ -83,14 +83,14 @@
     <rect x="18" y="18" width="20" height="44" rx="2" fill="#9a4a22"/>
     <rect x="41" y="18" width="20" height="44" rx="2" fill="#e3b98f" stroke="#9a4a22" stroke-width="1"/>
     <rect x="64" y="18" width="20" height="44" rx="2" fill="#ece4d5" stroke="#9a4a22" stroke-width="1"/>
-    <text x="51" y="44" text-anchor="middle" font-family="'JetBrains Mono', ui-monospace, monospace" font-size="9" font-weight="700" fill="#2b2622">KV</text>
+    <text x="51" y="44" text-anchor="middle" font-family="'JetBrains Mono', ui-monospace, monospace" font-size="8.5" font-weight="700" fill="#2b2622">NOTES</text>
 
-    <text x="100" y="28" font-family="'Source Serif 4', Georgia, serif" font-size="15" font-weight="700" fill="#9a4a22">2. Compact &amp; Paged Cache</text>
-    <text x="100" y="46" font-family="Inter, 'Helvetica Neue', Arial, sans-serif" font-size="11.5" fill="#2b2622">Compresses conversation memory into fixed pages so 4x more context fits in fast</text>
+    <text x="100" y="28" font-family="'Source Serif 4', Georgia, serif" font-size="15" font-weight="700" fill="#9a4a22">2. Shrunk &amp; Organized Notes</text>
+    <text x="100" y="46" font-family="Inter, 'Helvetica Neue', Arial, sans-serif" font-size="11.5" fill="#2b2622">Compresses conversation memory into tidy pages so 5x more context fits in fast</text>
     <text x="100" y="61" font-family="Inter, 'Helvetica Neue', Arial, sans-serif" font-size="11.5" fill="#2b2622">chip memory without re-fetching over slow wires.</text>
   </g>
 
-  <!-- SOLUTION 3: Balanced Sparse Routing (Bottom ESPRESSO 2.5D Plate) -->
+  <!-- SOLUTION 3: Balanced Specialist Routing (Bottom ESPRESSO 2.5D Plate) -->
   <g transform="translate(350,288)">
     <polygon points="10,76 550,76 558,84 18,84" fill="#3a2e26" fill-opacity="0.20"/>
     <rect x="4" y="4" width="544" height="72" rx="6" fill="#3a2e26" stroke="#2b2622" stroke-width="1.5"/>
@@ -103,13 +103,13 @@
     <rect x="54" y="34" width="28" height="12" rx="2" fill="#5a5047"/>
     <rect x="54" y="51" width="28" height="12" rx="2" fill="#e3b98f"/>
 
-    <text x="100" y="28" font-family="'Source Serif 4', Georgia, serif" font-size="15" font-weight="700" fill="#f3ede2">3. Balanced Sparse Routing</text>
-    <text x="100" y="46" font-family="Inter, 'Helvetica Neue', Arial, sans-serif" font-size="11.5" fill="#ece4d5">Wakes only the few specialist sub-networks needed per word while keeping every</text>
-    <text x="100" y="61" font-family="Inter, 'Helvetica Neue', Arial, sans-serif" font-size="11.5" fill="#ece4d5">chip evenly busy so no rack sits idle.</text>
+    <text x="100" y="28" font-family="'Source Serif 4', Georgia, serif" font-size="15" font-weight="700" fill="#f3ede2">3. Balanced Specialist Routing</text>
+    <text x="100" y="46" font-family="Inter, 'Helvetica Neue', Arial, sans-serif" font-size="11.5" fill="#ece4d5">Wakes only the few specialist parts needed per word while keeping every chip</text>
+    <text x="100" y="61" font-family="Inter, 'Helvetica Neue', Arial, sans-serif" font-size="11.5" fill="#ece4d5">evenly busy so no machine sits idle.</text>
   </g>
 
   <!-- Footer -->
   <rect x="34" y="406" width="892" height="28" rx="5" fill="#3a2e26"/>
-  <text x="48" y="424" font-family="'JetBrains Mono', ui-monospace, monospace" font-size="10.5" font-weight="700" fill="#e3b98f">FUNDAMENTAL LIMIT</text>
-  <text x="184" y="424" font-family="Inter, 'Helvetica Neue', Arial, sans-serif" font-size="11.5" fill="#f3ede2">Waiting or movement — moving bytes across wires costs far more time and power than math operations.</text>
+  <text x="48" y="424" font-family="'JetBrains Mono', ui-monospace, monospace" font-size="10.5" font-weight="700" fill="#e3b98f">CORE LIMIT</text>
+  <text x="142" y="424" font-family="Inter, 'Helvetica Neue', Arial, sans-serif" font-size="11.5" fill="#f3ede2">Waiting &amp; data movement — moving bytes across wires costs far more time and power than math operations.</text>
 </svg>
