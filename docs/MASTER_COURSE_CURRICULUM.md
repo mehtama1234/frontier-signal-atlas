@@ -4,7 +4,7 @@
 > **Atlas Scale:** 44 repositories (37 with Why-Ladder packets) | 582 Why-Ladder MML briefs (582/582 zero cliches) | 378 Zero-GPU labs | 20 frontier topics (97 subtopics) | 21 Whitepapers | 21 Slide Decks | 5 RooflineOS hardware families.
 > **Pinned Sources (SHA-256):**
 > - `platform/frontend/src/data/course-constellation.json`: `fa85d27c33da33fa12be9e10d08ad9302c8944c21828b8ab27ae3e9c97ca4188`
-> - `platform/frontend/src/data/frontier-landscape.json`: `22bdcbe6939f3132248f463fafdaa3b7fbdff744eba01b2487d701e0d823cf90`
+> - `platform/frontend/src/data/frontier-landscape.json`: `fc28aebe61e1019b8262d5c7411a3bad8bd84677d87404e3a625f6736eb3c413`
 
 ## 1. Plain-Language Curriculum Overview
 

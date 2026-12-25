@@ -7,7 +7,7 @@
       "slug": "wp-00-the-six-walls-of-modern-ai",
       "pillar_slug": "master-six-walls",
       "title": "The Six Walls of Modern AI: A Big-Picture First-Principles Field Guide",
-      "subtitle": "Plain-Language Map of 20 Frontier Topics, 94 Pinned Trends, 16 Papers, 8 CPU Verification Labs, 20 Stress Tests & 6 Courses (Measured; latest harvest: 6 of about 35 course repos)",
+      "subtitle": "Plain-Language Map of 20 Frontier Topics, 94 Pinned Trends, 16 Papers, 8 CPU Verification Labs, 20 Stress Tests & 8 Courses (Measured; latest harvest: 8 of about 35 course repos)",
       "north_star_id": "atlas-os",
       "north_star_name": "All 5 Platform Pillars",
       "fundamental_limit": "information",
@@ -54,7 +54,7 @@
         }
       ],
       "why_ladder": {
-        "what_changed": "Mapped all 20 frontier topics, 94 pinned trends, 16 papers, 8 CPU verification labs, and 6 university courses (Measured; latest harvest: 6 of about 35 course repos) onto 6 plain physical and logical limits.",
+        "what_changed": "Mapped all 20 frontier topics, 94 pinned trends, 16 papers, 8 CPU verification labs, and 8 university courses (Measured; latest harvest: 8 of about 35 course repos) onto 6 plain physical and logical limits.",
         "why_it_helps": "Naming the exact limit matches each failure to its real fix—exact pass-fail checks for loose scores, smaller stored numbers and batching for memory wires, and hard permission locks for safety boundaries—instead of blind scaling.",
         "why_that_matters": "Prevents wasted spending and silent failures by exposing the exact information, movement, delay, data, boundary, or scoring limit up front.",
         "fundamental_limit": "information",
@@ -84,9 +84,9 @@
           "KILL": 0
         },
         "north_stars": 5,
-        "course_repos": 6,
-        "course_packets": 67,
-        "course_harvest_note": "Measured; latest harvest: 6 of about 35 course repos"
+        "course_repos": 8,
+        "course_packets": 107,
+        "course_harvest_note": "Measured; latest harvest: 8 of about 35 course repos"
       },
       "pillar_summaries": [
         {
@@ -1290,7 +1290,7 @@
           "industry_signal": "Production healthcare, manufacturing, and search teams combine tabular, clinical text, X-ray, and sensor streams (such as HAIM across 7 Hartford HealthCare hospitals), yet frequently discover that black-box joint models collapse onto one fast shortcut modality when sensors drift or drop out.",
           "gap_diagnosis": "Labs celebrate native early-fusion scale, while first-principles diagnostics (EMAP and OGR) warn that joint training still lets fast-converging streams starve slower modalities unless interaction structure and per-modality overfitting rates are explicitly audited.",
           "disproof_test": "If a purely additive late-fusion baseline (or EMAP projection of the trained network) matches early-fusion accuracy on a task requiring joint cross-modal logic, or if joint training never underperforms the best single stream under modality dropout, early interaction and rebalancing add no lift.",
-          "source_sha256": "217bef7b67698ee2"
+          "source_sha256": "75517ed34664c48b"
         },
         {
           "slug": "cross-modal-alignment-fission-grounding",

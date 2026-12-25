@@ -1,6 +1,6 @@
 # WP-00: The Six Walls of Modern AI: A Big-Picture First-Principles Field Guide
 
-> **Plain-Language Map of 20 Frontier Topics, 94 Pinned Trends, 16 Papers, 8 CPU Verification Labs, 20 Stress Tests & 6 Courses (Measured; latest harvest: 6 of about 35 course repos)**
+> **Plain-Language Map of 20 Frontier Topics, 94 Pinned Trends, 16 Papers, 8 CPU Verification Labs, 20 Stress Tests & 8 Courses (Measured; latest harvest: 8 of about 35 course repos)**
 > **Review Gate:** `review_status: draft_awaiting_meaning_review` · `claims_allowed: false` · **Binding Limit:** `information`
 
 ## Start Here: Zero-Background Primer
@@ -39,7 +39,7 @@ Every hard problem in modern AI hits one of six real walls. Some systems lose mi
 
 ## 4. 5-Rung Why-Ladder Summary
 
-- **What Changed:** Mapped all 20 frontier topics, 94 pinned trends, 16 papers, 8 CPU verification labs, and 6 university courses (Measured; latest harvest: 6 of about 35 course repos) onto 6 plain physical and logical limits.
+- **What Changed:** Mapped all 20 frontier topics, 94 pinned trends, 16 papers, 8 CPU verification labs, and 8 university courses (Measured; latest harvest: 8 of about 35 course repos) onto 6 plain physical and logical limits.
 - **Why It Helps (Direct Cause):** Naming the exact limit matches each failure to its real fix—exact pass-fail checks for loose scores, smaller stored numbers and batching for memory wires, and hard permission locks for safety boundaries—instead of blind scaling.
 - **Why That Matters:** Prevents wasted spending and silent failures by exposing the exact information, movement, delay, data, boundary, or scoring limit up front. (`information`)
 - **Direct Physical Reality:** Every real AI system is limited by six direct physical facts: what facts were recorded, how fast bytes cross wires, how quickly feedback arrives, how many real cases were observed, what hard physical or rule ceiling applies, and whether the score matches the real goal.

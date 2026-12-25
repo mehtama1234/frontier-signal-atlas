@@ -6,27 +6,27 @@ Every whitepaper (`WP-00`–`WP-08`) and conference slide deck (`DECK-00`–`DEC
 
 | Code | Title | PDF Pages | Avg / Max Sent | 5-Whys | Clichés / Circular | Trends | Review Gate | Verdict |
 |---|---|---:|---:|---:|---:|---:|---|---|
-| **WP-00** | The Six Walls of Modern AI: A Big-Picture Firs | 7 | 15.8 / 22 | 5/5 | 0 / 0 | 94 | `claims_allowed=false` | **PASS** |
+| **WP-00** | The Six Walls of Modern AI: A Big-Picture Firs | 8 | 15.8 / 22 | 5/5 | 0 / 0 | 94 | `claims_allowed=false` | **PASS** |
 | **WP-01** | Why Spending More Thinking Time Fails When the | 11 | 16.3 / 19 | 5/5 | 0 / 0 | 8 | `claims_allowed=false` | **PASS** |
 | **WP-02** | Why Moving Data Costs More Time Than Doing the | 14 | 18.0 / 23 | 5/5 | 0 / 0 | 16 | `claims_allowed=false` | **PASS** |
-| **WP-03** | Why Soft Grips and Short Lookahead Beat Rigid  | 23 | 18.0 / 23 | 5/5 | 0 / 0 | 25 | `claims_allowed=false` | **PASS** |
-| **WP-04** | Why Faster Code Generation Stalls Without Hard | 12 | 16.3 / 23 | 5/5 | 0 / 0 | 10 | `claims_allowed=false` | **PASS** |
+| **WP-03** | Why Soft Grips and Short Lookahead Beat Rigid  | 22 | 18.0 / 23 | 5/5 | 0 / 0 | 25 | `claims_allowed=false` | **PASS** |
+| **WP-04** | Why Faster Code Generation Stalls Without Hard | 13 | 16.3 / 23 | 5/5 | 0 / 0 | 10 | `claims_allowed=false` | **PASS** |
 | **WP-05** | Why Hard Tool Locks Beat Reading a Model's Min | 14 | 15.7 / 21 | 5/5 | 0 / 0 | 11 | `claims_allowed=false` | **PASS** |
-| **WP-06** | Why Baking Physical Laws Into Models Beats Bli | 11 | 15.7 / 18 | 5/5 | 0 / 0 | 10 | `claims_allowed=false` | **PASS** |
-| **WP-07** | Why Smart Agents Copying Each Other Can Trigge | 9 | 16.3 / 27 | 5/5 | 0 / 0 | 6 | `claims_allowed=false` | **PASS** |
-| **WP-08** | Why Pooling Noisy Slices and Locking Shared St | 10 | 17.0 / 24 | 5/5 | 0 / 0 | 8 | `claims_allowed=false` | **PASS** |
+| **WP-06** | Why Baking Physical Laws Into Models Beats Bli | 12 | 15.7 / 18 | 5/5 | 0 / 0 | 10 | `claims_allowed=false` | **PASS** |
+| **WP-07** | Why Smart Agents Copying Each Other Can Trigge | 10 | 16.3 / 27 | 5/5 | 0 / 0 | 6 | `claims_allowed=false` | **PASS** |
+| **WP-08** | Why Pooling Noisy Slices and Locking Shared St | 11 | 17.0 / 24 | 5/5 | 0 / 0 | 8 | `claims_allowed=false` | **PASS** |
 
 ## 2. Conference & Investor Slide Decks — 16:9 Coffee & Cream PDFs (7/7 Audited · 83 Slides)
 
 | Code | Deck Title | Slides | PDF Pages | Max Bullet Words | Truncations | Speaker Notes | Clichés | Verdict |
 |---|---|---:|---:|---:|---:|---:|---:|---|
-| **DECK-00** | The Big Picture of Frontier AI (2026): Six Wal | 16 | 16 (1:1) | 20w | 0 | 16/16 | 0 | **PASS** |
-| **DECK-01** | AtlasOS: Checkable Reasoning, Cause-and-Effect | 11 | 11 (1:1) | 30w | 0 | 11/11 | 0 | **PASS** |
-| **DECK-02** | FabricOS: Breaking the Memory-Wire Slowdown in | 11 | 11 (1:1) | 30w | 0 | 11/11 | 0 | **PASS** |
-| **DECK-03** | AgentOS: Checked Code Changes & Safe Tool Exec | 11 | 11 (1:1) | 26w | 0 | 11/11 | 0 | **PASS** |
-| **DECK-04** | World-Action OS: Steady 3D Maps & Contact-Safe | 11 | 11 (1:1) | 31w | 0 | 11/11 | 0 | **PASS** |
-| **DECK-05** | Autonomous Science OS: Built-In Physical Laws  | 11 | 11 (1:1) | 29w | 0 | 11/11 | 0 | **PASS** |
-| **DECK-06** | Frontier Signal Atlas: Investor & Enterprise P | 12 | 12 (1:1) | 17w | 0 | 12/12 | 0 | **PASS** |
+| **DECK-00** | The Big Picture of Frontier AI (2026): Six Lim | 16 | 16 (1:1) | 31w | 0 | 16/16 | 0 | **PASS** |
+| **DECK-01** | AtlasOS: Checkable Reasoning and Pinned Eviden | 11 | 11 (1:1) | 32w | 0 | 11/11 | 0 | **PASS** |
+| **DECK-02** | FabricOS: Cutting the Wait on Memory in Live A | 11 | 11 (1:1) | 31w | 0 | 11/11 | 0 | **PASS** |
+| **DECK-03** | AgentOS: Checked Code Changes and Safe Tool Us | 11 | 11 (1:1) | 32w | 0 | 11/11 | 0 | **PASS** |
+| **DECK-04** | World-Action OS: Steady 3D Maps and Safe Robot | 11 | 11 (1:1) | 30w | 0 | 11/11 | 0 | **PASS** |
+| **DECK-05** | Autonomous Science OS: Physical Laws Built In, | 11 | 11 (1:1) | 30w | 0 | 11/11 | 0 | **PASS** |
+| **DECK-06** | Frontier Signal Atlas: Plan for Investors and  | 12 | 12 (1:1) | 30w | 0 | 12/12 | 0 | **PASS** |
 
 ## 3. Customized Visual & Editorial Improvements Completed
 

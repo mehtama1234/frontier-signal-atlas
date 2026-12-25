@@ -27,7 +27,7 @@ window.FSA = {
   },
   {
    "id": "N-04",
-   "v": "67",
+   "v": "107",
    "what": "Course packets in the graph",
    "ev": "sourced",
    "src": "data/course-graph.json:3",
@@ -35,19 +35,27 @@ window.FSA = {
   },
   {
    "id": "N-05",
-   "v": "6",
+   "v": "8",
    "what": "Course repositories in the graph",
    "ev": "sourced",
    "src": "data/course-graph.json:2",
    "note": ""
   },
   {
-   "id": "N-07",
-   "v": "31",
-   "what": "Course repositories AGENTS.md names",
+   "id": "N-06",
+   "v": "67 · 6",
+   "what": "Packets and repositories the README states",
    "ev": "conflict",
+   "src": "README.md:7",
+   "note": "The graph file says 107 packets across 8 repos (N-04, N-05)."
+  },
+  {
+   "id": "N-07",
+   "v": "—",
+   "what": "Course repositories AGENTS.md names",
+   "ev": "unknown",
    "src": "AGENTS.md:26",
-   "note": "The graph file says 6 (N-05)."
+   "note": "The graph file says 8 (N-05)."
   },
   {
    "id": "N-08",
@@ -99,7 +107,7 @@ window.FSA = {
   },
   {
    "id": "N-15",
-   "v": "11",
+   "v": "19",
    "what": "Packets that bottom out in information",
    "ev": "sourced",
    "src": "data/course-graph.json:8",
@@ -107,7 +115,7 @@ window.FSA = {
   },
   {
    "id": "N-16",
-   "v": "9",
+   "v": "15",
    "what": "Packets that bottom out in boundary_constraint",
    "ev": "sourced",
    "src": "data/course-graph.json:5",
@@ -115,7 +123,7 @@ window.FSA = {
   },
   {
    "id": "N-17",
-   "v": "18",
+   "v": "23",
    "what": "Packets that bottom out in waiting_or_movement",
    "ev": "sourced",
    "src": "data/course-graph.json:10",
@@ -123,7 +131,7 @@ window.FSA = {
   },
   {
    "id": "N-18",
-   "v": "10",
+   "v": "19",
    "what": "Packets that bottom out in feedback_or_delay",
    "ev": "sourced",
    "src": "data/course-graph.json:6",
@@ -131,7 +139,7 @@ window.FSA = {
   },
   {
    "id": "N-19",
-   "v": "11",
+   "v": "15",
    "what": "Packets that bottom out in sample_support",
    "ev": "sourced",
    "src": "data/course-graph.json:9",
@@ -139,11 +147,11 @@ window.FSA = {
   },
   {
    "id": "N-20",
-   "v": "8",
+   "v": "16",
    "what": "Packets that bottom out in incentive_or_proxy_gap",
    "ev": "sourced",
    "src": "data/course-graph.json:7",
-   "note": "The six counts add up to 67."
+   "note": "The six counts add up to 107."
   },
   {
    "id": "N-21",
@@ -198,7 +206,7 @@ window.FSA = {
   {
    "tag": "01",
    "name": "Course packets",
-   "repo": "67",
+   "repo": "107",
    "readme": "67",
    "href": "evidence.html?n=N-04"
   },
@@ -242,33 +250,33 @@ window.FSA = {
  "limits": [
   [
    "waiting_or_movement",
-   18,
+   23,
    "data/course-graph.json:10"
   ],
   [
-   "information",
-   11,
-   "data/course-graph.json:8"
-  ],
-  [
-   "sample_support",
-   11,
-   "data/course-graph.json:9"
-  ],
-  [
    "feedback_or_delay",
-   10,
+   19,
    "data/course-graph.json:6"
   ],
   [
-   "boundary_constraint",
-   9,
-   "data/course-graph.json:5"
+   "information",
+   19,
+   "data/course-graph.json:8"
   ],
   [
    "incentive_or_proxy_gap",
-   8,
+   16,
    "data/course-graph.json:7"
+  ],
+  [
+   "boundary_constraint",
+   15,
+   "data/course-graph.json:5"
+  ],
+  [
+   "sample_support",
+   15,
+   "data/course-graph.json:9"
   ]
  ],
  "revisit": {
@@ -296,7 +304,7 @@ window.FSA = {
  "pairs": [
   [
    67,
-   67,
+   107,
    false
   ],
   [
