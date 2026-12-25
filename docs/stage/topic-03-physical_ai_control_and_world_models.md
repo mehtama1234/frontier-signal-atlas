@@ -6,11 +6,11 @@ claims_allowed: false
 review_status: draft_awaiting_meaning_review
 ---
 
-# Physical AI, Control & World Models
-## How robots, cars, and simulators predict motion and stay safe under physical delay
+# Physical AI Survives Only When Short Replanning and Fast Motor Loops Beat Compounding Drift
+## How robots, cars, and simulators predict motion and stay safe under millisecond physical clocks
 
 - Why small prediction mistakes snowball faster in physical motion than in text.
-- How short planning loops, multi-path action sampling, and latent predictors cut drift.
+- How short planning loops, multi-path action sampling, and compact predictors cut drift.
 - Where learned video simulators break contact physics and real-time latency budgets.
 - Commercial openings in warehouse robotics, driving validation, and 3D world models.
 
@@ -18,7 +18,7 @@ review_status: draft_awaiting_meaning_review
 
 ---
 
-# Acting Inside a Moving Physical World
+# Millisecond Clocks and Solid Contact Turn Two-Centimeter Slips Into Immediate Failures
 
 - A robot arm or vehicle must predict what happens next before moving a motor.
 - Every physical move permanently changes the position the system faces on the next tick.
@@ -31,7 +31,7 @@ review_status: draft_awaiting_meaning_review
 
 ---
 
-# 1. Receding-Horizon Control with Learned World Models
+# Short Ten-Step Replanning Every Tenth of a Second Caps Wind Drift Without Trillion-Entry Tables
 
 - **Problem:** How can a robot react to live disturbances without precomputing every possible state in advance?
 - **What Changes:** Instead of precomputing `100^6 = 1` trillion table entries, the controller measures state every `0.1` seconds, plans `10` steps, and runs only step `1`.
@@ -46,7 +46,7 @@ review_status: draft_awaiting_meaning_review
 
 ---
 
-# 2. Generative Diffusion for Multimodal Robot & Media Control
+# Step-by-Step Noise Removal Picks Left or Right Around a Pillar Instead of Averaging Into Zero
 
 - **Problem:** How can a program pick a crisp move without averaging two valid choices into one crash?
 - **What Changes:** Training adds known noise levels and learns to peel noise away step by step, starting from random static.
@@ -61,7 +61,7 @@ review_status: draft_awaiting_meaning_review
 
 ---
 
-# 3. Compounding Error & Distribution Shift in Imitation Learning
+# Flawless Center-Line Runs Leave Robots Blind Ten Centimeters Off Track Until Recovery Data Arrives
 
 - **Problem:** Why does a robot copying flawless human runs still drift off track and crash when left alone?
 - **What Changes:** Engineers record human recovery moves on drifted states (`10 cm` off-center) instead of flawless center-line runs alone.
@@ -76,7 +76,7 @@ review_status: draft_awaiting_meaning_review
 
 ---
 
-# 4. Latent Joint-Embedding Predictors (JEPA) vs. Pixel-Space World Models
+# Compact 64-Number Scene Summaries Stop Pixel Predictors From Wasting 99% of Math on Shadows
 
 - **Problem:** Why does predicting every raw camera dot often make a robot worse at planning its next move?
 - **What Changes:** The program compresses each camera frame into a `64`-number summary and predicts the next `64` numbers instead of raw image dots.
@@ -91,7 +91,7 @@ review_status: draft_awaiting_meaning_review
 
 ---
 
-# 5. Autoregressive Video World Models: Self Forcing & Fast Flow Sampling
+# Self-Forcing Training and Four-Step Jumps Cut Video Simulator Wait Time From 1,000 ms to 80 ms
 
 - **Problem:** Why do video simulators that look sharp for `1` second dissolve into blurry chaos under live steering?
 - **What Changes:** Training feeds the program its own flawed past frames (Self Forcing) and shrinks `50` slow noise-removal passes into `4` fast jumps.
@@ -106,7 +106,7 @@ review_status: draft_awaiting_meaning_review
 
 ---
 
-# 6. 3D/4D Spatial Worlds & Real-Time World-Action Models (WAMs)
+# Skipping Live Video Rendering Cuts Robot Reaction Time From 810 ms to 190 ms Before Cups Drop
 
 - **Problem:** How can a robot learn physics from abundant video without becoming too slow to catch slipping objects?
 - **What Changes:** World-Action Models train future 3D/video prediction together with motor outputs, then skip video rendering during live runs.
@@ -121,7 +121,7 @@ review_status: draft_awaiting_meaning_review
 
 ---
 
-# Next 3–5 Year Horizon: Where Physical AI Is Headed
+# Over 2027–2031, Sub-200 ms Direct Policies Advance in Factories While Unstructured Homes Stall
 
 - **Sub-200 ms Direct Control:** World-Action Models train on broad video physics, then drop live rendering to hit `190 ms` or faster motor reaction loops.
 - **Self-Forcing Simulators:** Interactive simulators compress `50` slow passes (`1,000 ms`) into `4` fast jumps (`80 ms`) while practicing drift repair on their own flawed frames.
@@ -133,7 +133,7 @@ review_status: draft_awaiting_meaning_review
 
 ---
 
-# Commercial & Product Opportunities
+# Factory Buyers Pay for Uptime, Force-Capped Controllers, and Recovery Data — Not Video Demos
 
 - **Who Pays:** Warehouse logistics operators, automotive assembly plants, semiconductor fab handlers, and autonomous vehicle validation teams.
 - **Plain Unit Economics:** Suppose `1` factory workcell stops `2` hours per week from dropped parts at `$2,500` per downtime hour (`$260,000` per year). Cutting reaction delay from `810 ms` to `190 ms` and logging off-path recoveries pays back hardware cost in months.
@@ -145,7 +145,7 @@ review_status: draft_awaiting_meaning_review
 
 ---
 
-# Limits of This Talk
+# What These Physical Control Briefs Do Not Certify — And Where Hidden-Object Memory Still Fails
 
 - **No Human-Approved Production Claims (`claims_allowed: false`):** All six subtopics stay in `draft_awaiting_meaning_review` until human sign-off.
 - **No Live Robot Fleet Safety Certification:** Timing figures such as `190 ms` vs. `810 ms` come from pinned literature summaries, not attached hardware.

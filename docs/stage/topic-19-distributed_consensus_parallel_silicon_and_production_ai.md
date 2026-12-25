@@ -6,19 +6,19 @@ claims_allowed: false
 review_status: draft_awaiting_meaning_review
 ---
 
-# Distributed Consensus, Parallel Silicon & Production AI Assurance
-## Why real multi-machine AI systems stall, double-charge, or fail silently in production
+# Why Multi-Machine AI Systems Stall, Double-Charge, and Fail Silently
+## Memory Wires, Serial Steps, Dropped Packets, and Unit Skew Break Production Services
 
 - How on-chip memory tiling cuts slow wire trips without changing the math.
 - Why serial coordination sets a hard speedup ceiling even with a thousand chips.
-- How majority-vote logs and idempotency keys stop double charges during retries.
-- How slice monitoring catches silent quality drops before customers notice.
+- How majority-vote logs and unique request tags stop double charges during retries.
+- How subgroup monitoring catches silent quality drops before customers notice.
 
 <!-- Speaker Notes: Welcome to Topic 19. Today we trace what happens when AI programs leave a single laptop and run across fast chips, multi-server clusters, real networks, and live customer traffic. Every slide starts from zero background. -->
 
 ---
 
-# Why Real Systems Stall or Fail Silently
+# Four Physical Systems Limits That Break Working Lab Models in Production
 
 - Modern AI chips multiply 1,000 numbers per nanosecond, while main memory wires deliver only 10 numbers per nanosecond.
 - Adding 1,000 chips stalls whenever even 10% of the job runs serially on one machine.
@@ -26,12 +26,12 @@ review_status: draft_awaiting_meaning_review
 - Live models never throw crash errors when input units shift or rare subgroup scores drop to 50%.
 - Reliable production AI uses tiled on-chip blocks, overlapped cable traffic, majority-vote logs, and shared live checks.
 
-<!-- Speaker Notes: Four systems walls turn working lab notebooks into broken production services: slow memory wires, serial cluster barriers, network ambiguity, and silent data skew. Let us walk through each mechanism with concrete numbers. -->
+<!-- Speaker Notes: Four systems limits turn working lab notebooks into broken production services: slow memory wires, serial cluster barriers, network ambiguity, and silent data skew. Let us walk through each mechanism with concrete numbers. -->
 
 ---
 
-# 1. Reusing Fast On-Chip Memory Without Rewriting Math
-## IO-Aware Kernels, Cache Tiling & Operator Fusion at the Roofline
+# 1. Reusing Small On-Chip Memory Blocks Cuts Slow Wire Traffic Thirtyfold
+## Combining Chained Math Steps Stops Idle Chips From Waiting on Main Memory
 
 - **Problem:** Writing huge intermediate score tables back to slow main chip memory leaves fast math units sitting idle.
 - **What Changes:** Combine chained math steps and slice matrix and attention work into small tiles held inside fast on-chip memory.
@@ -47,8 +47,8 @@ review_status: draft_awaiting_meaning_review
 
 ---
 
-# 2. Why Adding 1,000 Chips Hits a Hard Ceiling
-## Sharded State Parallelism, Amdahl Ceilings & Surface-to-Volume Locality
+# 2. Adding a Thousand Chips Stalls Whenever Serial Steps Remain Uncut
+## Splitting State Tables and Overlapping Cable Traffic Keeps Cluster Calculators Busy
 
 - **Problem:** Duplicating training state fills each chip's memory, while serial setup steps and slow cross-server cables stall large clusters.
 - **What Changes:** Split stored training tables across chips, overlap cable transfers with local math, and shrink cross-server boundary traffic.
@@ -64,8 +64,8 @@ review_status: draft_awaiting_meaning_review
 
 ---
 
-# 3. Stopping Double Charges & Split-Brain Servers
-## Quorum Consensus, Idempotency Keys & Linearizable Agent State
+# 3. Unique Request Tags and Majority Logs Stop Duplicate Network Charges
+## Overlapping Three-of-Five Server Majorities Prevent Rival Leaders and Double Payments
 
 - **Problem:** Because a dropped reply looks identical to a dropped request, simple retry loops run payments and tool calls twice.
 - **What Changes:** Attach a unique request ID to every action and commit shared state through a strict majority-vote server log.
@@ -81,8 +81,8 @@ review_status: draft_awaiting_meaning_review
 
 ---
 
-# 4. Catching Silent Production Failures Before Users Do
-## Production AI Assurance: Feature Parity, Sliced Evals & Exploration Loops
+# 4. Shared Code and Subgroup Release Gates Catch Silent Production Drops
+## Single Transform Pipelines and Five-Percent Holdouts Expose Unit Skew Before Customers Notice
 
 - **Problem:** Models scoring high in offline tests fail silently in live traffic when input units shift or rare subgroups collapse.
 - **What Changes:** Share one transform codebase for training and live serving, gate releases on subgroup slices, add hard output checks, and keep 5% randomized holdouts.
@@ -98,10 +98,10 @@ review_status: draft_awaiting_meaning_review
 
 ---
 
-# Next 3–5 Year Horizon: Where the Field Is Headed
+# Next 3 to 5 Years: Compilers Tile Chips While Ledgers Guard Agents
 
 - **Milestones:** Compilers auto-generate tiled on-chip math loops, while durable request IDs and majority-vote state logs become standard inside production agent platforms.
-- **Walls That Move Next:** Automated tiling eases memory-wire stalls (`waiting_or_movement`), while network ambiguity (`information`) and silent production skew (`feedback_or_delay`) remain permanent engineering walls.
+- **Walls That Move Next:** Automated tiling eases memory-wire stalls (`waiting_or_movement`), while network ambiguity (`information`) and silent production skew (`feedback_or_delay`) remain permanent engineering limits.
 - **Concrete Math:** Suppose 1% of 100,000 daily agent payments retry over flaky links. Durable request IDs block 1,000 duplicate $50 charges ($50,000 daily error).
 - **What Settles the Debate:** Run live fault-injection drills that drop packets, kill 2 of 5 servers, and shift input units while measuring zero double-charges and flat subgroup scores.
 - **What Stalls:** Multi-agent tools built on stateless retry loops without request IDs, and teams monitoring only single overall averages instead of rare-group slices.
@@ -112,7 +112,7 @@ review_status: draft_awaiting_meaning_review
 
 ---
 
-# Commercial & Product Opportunities
+# Commercial Value Sits in Durable Action Ledgers and Train-Serve Parity Monitors
 
 - **Who Pays:** Payment processors, cloud infrastructure teams, e-commerce platforms, banks, and software companies running high-volume live AI services.
 - **Plain Unit Economics:** Suppose silent unit skew breaks 5% of orders on a $20,000,000 monthly checkout pipeline ($1,000,000 lost). A $60,000 shared-transform and slice-gate stack pays back in 2 days.
@@ -126,7 +126,7 @@ review_status: draft_awaiting_meaning_review
 
 ---
 
-# Limits of This Talk
+# Evidence Boundary: Draft Claims Require Human Review and Live Fault Drills
 
 - **No Human-Approved Production Claims (`claims_allowed: false`):** All four subtopics remain `draft_awaiting_meaning_review` until human review completes.
 - **No Live Cluster Telemetry:** Chip speedups, cluster overlap ratios, and majority failover times depend on real hardware wiring and network load.

@@ -64,6 +64,10 @@ function matchesFilter(sec: StageSection, filter: QuickFilterKey): boolean {
   return true;
 }
 
+const EDITORIAL_SERIF = "'Iowan Old Style', 'Palatino Linotype', Georgia, serif";
+const EDITORIAL_SANS =
+  "-apple-system, BlinkMacSystemFont, 'Segoe UI', Inter, Helvetica, Arial, sans-serif";
+
 function formatPlateLabel(plateId: string): string {
   return plateId.replace(/[_-]+/g, " ").toUpperCase();
 }
@@ -200,17 +204,19 @@ export default function StageWhitepaperReader({
     plateId: string,
     svg: string,
     testId: string,
-    figureLabel: string
+    figureLabel: string,
+    figureNum: number
   ) => (
     <figure
       data-testid={testId}
       style={{
-        margin: "0 0 18px",
-        borderRadius: "12px",
+        margin: "8px 0 24px",
+        borderRadius: "10px",
         overflow: "hidden",
-        background: "#F4EDE1",
+        background: "#FBF8F2",
         border: "1px solid #DCCFBA",
-        boxShadow: "0 10px 26px rgba(36, 28, 23, 0.1)",
+        borderTop: "2px solid #9B4019",
+        boxShadow: "0 10px 28px rgba(36, 28, 23, 0.08)",
       }}
     >
       <div
@@ -219,17 +225,17 @@ export default function StageWhitepaperReader({
           alignItems: "center",
           justifyContent: "space-between",
           gap: "10px",
-          padding: "9px 14px",
-          background: "#EFE6D7",
-          borderBottom: "1px solid #DCCFBA",
+          padding: "10px 16px",
+          background: "#FBF8F2",
+          borderBottom: "1px solid #E6DAC6",
         }}
       >
         <span
           style={{
             fontFamily: "ui-monospace, monospace",
-            fontSize: "11px",
+            fontSize: "10.5px",
             fontWeight: 700,
-            letterSpacing: "0.08em",
+            letterSpacing: "0.09em",
             color: "#7A6352",
             textTransform: "uppercase",
           }}
@@ -246,7 +252,7 @@ export default function StageWhitepaperReader({
             display: "inline-flex",
             alignItems: "center",
             gap: "5px",
-            background: "#FBF8F2",
+            background: "#EFE6D7",
             borderColor: "#DCCFBA",
             color: "#3A2E26",
           }}
@@ -257,19 +263,40 @@ export default function StageWhitepaperReader({
       </div>
       <div
         style={{
-          padding: "16px",
+          padding: "18px 20px",
           display: "flex",
           justifyContent: "center",
           alignItems: "center",
-          background: "#F4EDE1",
+          background: "#FBF8F2",
         }}
         dangerouslySetInnerHTML={{ __html: svg }}
       />
+      <figcaption
+        style={{
+          padding: "10px 18px 13px",
+          borderTop: "1px solid #E6DAC6",
+          fontSize: "12.5px",
+          fontStyle: "italic",
+          color: "#5E5045",
+          lineHeight: 1.48,
+        }}
+      >
+        Figure {figureNum} — {formatPlateLabel(plateId)}
+      </figcaption>
     </figure>
   );
 
   return (
-    <div style={{ display: "flex", flexDirection: "column", gap: "18px", color: "#241C17" }}>
+    <div
+      style={{
+        display: "flex",
+        flexDirection: "column",
+        gap: "18px",
+        color: "#241C17",
+        fontFamily: EDITORIAL_SANS,
+        fontVariantNumeric: "tabular-nums",
+      }}
+    >
       {/* Top sticky reading progress bar */}
       <div
         aria-label="Reading progress"
@@ -301,6 +328,7 @@ export default function StageWhitepaperReader({
           background: "#3A2E26",
           border: "1px solid #241C17",
           borderRadius: "12px",
+          boxShadow: "0 10px 28px rgba(36, 28, 23, 0.08)",
           display: "flex",
           flexWrap: "wrap",
           alignItems: "center",
@@ -308,11 +336,20 @@ export default function StageWhitepaperReader({
           gap: "14px",
         }}
       >
-        <div style={{ maxWidth: "66ch" }}>
-          <div style={{ fontSize: "17px", fontWeight: 700, color: "#FBF8F2", lineHeight: 1.25 }}>
+        <div style={{ maxWidth: "68ch" }}>
+          <div
+            style={{
+              fontFamily: EDITORIAL_SERIF,
+              fontSize: "19px",
+              fontWeight: 700,
+              letterSpacing: "-0.015em",
+              color: "#FBF8F2",
+              lineHeight: 1.24,
+            }}
+          >
             {active.title}
           </div>
-          <div style={{ fontSize: "13px", color: "#E3B98F", marginTop: "3px", lineHeight: 1.45 }}>
+          <div style={{ fontSize: "13px", color: "#E3B98F", marginTop: "4px", lineHeight: 1.48 }}>
             {active.subtitle}
           </div>
         </div>
@@ -499,10 +536,11 @@ export default function StageWhitepaperReader({
           style={{
             position: "sticky",
             top: "18px",
-            padding: "16px",
+            padding: "18px",
             background: "#FBF8F2",
             border: "1px solid #DCCFBA",
             borderRadius: "12px",
+            boxShadow: "0 10px 28px rgba(36, 28, 23, 0.08)",
             display: "flex",
             flexDirection: "column",
             gap: "12px",
@@ -515,6 +553,8 @@ export default function StageWhitepaperReader({
               letterSpacing: "0.09em",
               color: "#7A6352",
               fontWeight: 700,
+              paddingBottom: "8px",
+              borderBottom: "1px solid #DCCFBA",
             }}
           >
             Chapters ({active.sections.length})
@@ -583,25 +623,53 @@ export default function StageWhitepaperReader({
         <article
           className="panel"
           style={{
-            padding: "26px 30px",
+            padding: "30px 34px",
             background: "#FBF8F2",
             border: "1px solid #DCCFBA",
             borderRadius: "12px",
+            boxShadow: "0 10px 28px rgba(36, 28, 23, 0.08)",
             display: "flex",
             flexDirection: "column",
-            gap: "22px",
+            gap: "24px",
           }}
         >
           <header
             style={{
               borderBottom: "1px solid #DCCFBA",
-              paddingBottom: "18px",
+              paddingBottom: "20px",
             }}
           >
-            <h1 style={{ margin: "0 0 8px", fontSize: "28px", lineHeight: 1.18, color: "#241C17" }}>
+            <div
+              aria-hidden="true"
+              style={{
+                width: "48px",
+                height: "2px",
+                background: "#9B4019",
+                marginBottom: "12px",
+              }}
+            />
+            <h1
+              style={{
+                margin: "0 0 10px",
+                fontFamily: EDITORIAL_SERIF,
+                fontWeight: 700,
+                fontSize: "30px",
+                lineHeight: 1.15,
+                letterSpacing: "-0.02em",
+                color: "#241C17",
+              }}
+            >
               {active.title}
             </h1>
-            <p style={{ margin: 0, fontSize: "15.5px", color: "#5E5045", lineHeight: 1.55 }}>
+            <p
+              style={{
+                margin: 0,
+                fontSize: "15.5px",
+                color: "#5E5045",
+                lineHeight: 1.56,
+                maxWidth: "68ch",
+              }}
+            >
               {active.subtitle}
             </p>
           </header>
@@ -613,7 +681,8 @@ export default function StageWhitepaperReader({
                 heroPlateId,
                 heroPlateSvg,
                 "whitepaper-visual-plate",
-                "FIGURE 01 · VISUAL PLATE"
+                "FIGURE 01 · VISUAL PLATE",
+                1
               )
             ) : (
               <IsometricTopicIllustration
@@ -629,6 +698,7 @@ export default function StageWhitepaperReader({
             const inlinePlateSvg = inlinePlateId
               ? visualPlates?.[inlinePlateId]
               : undefined;
+            const figureNum = inlinePlateId === inlinePlate1Id ? 2 : 3;
             const figureNumber =
               inlinePlateId === inlinePlate1Id ? "FIGURE 02" : "FIGURE 03";
 
@@ -640,7 +710,8 @@ export default function StageWhitepaperReader({
                       inlinePlateId,
                       inlinePlateSvg,
                       `whitepaper-inline-plate-${inlinePlateId}`,
-                      `${figureNumber} · INLINE PLATE`
+                      `${figureNumber} · INLINE PLATE`,
+                      figureNum
                     )}
                   </div>
                 )}
@@ -648,8 +719,8 @@ export default function StageWhitepaperReader({
                 <section
                   id={`stage-sec-${sec.id}`}
                   style={{
-                    paddingTop: "14px",
-                    borderTop: "1px solid #E6DAC6",
+                    paddingTop: "18px",
+                    borderTop: "1px solid #DCCFBA",
                   }}
                 >
                   <div
@@ -659,10 +730,20 @@ export default function StageWhitepaperReader({
                       alignItems: "center",
                       justifyContent: "space-between",
                       gap: "8px",
-                      marginBottom: "10px",
+                      marginBottom: "12px",
                     }}
                   >
-                    <h2 style={{ margin: 0, fontSize: "21px", lineHeight: 1.25, color: "#241C17" }}>
+                    <h2
+                      style={{
+                        margin: 0,
+                        fontFamily: EDITORIAL_SERIF,
+                        fontWeight: 700,
+                        fontSize: "23px",
+                        lineHeight: 1.22,
+                        letterSpacing: "-0.015em",
+                        color: "#241C17",
+                      }}
+                    >
                       {sec.heading}
                     </h2>
                     <div style={{ display: "flex", gap: "6px" }}>
@@ -704,15 +785,19 @@ export default function StageWhitepaperReader({
                     </div>
                   </div>
 
-                  {sec.body && <StageMarkdown content={sec.body} />}
+                  {sec.body && (
+                    <div style={{ maxWidth: "68ch" }}>
+                      <StageMarkdown content={sec.body} />
+                    </div>
+                  )}
 
                   {sec.subsections.map((sub) => (
                     <div
                       key={sub.id}
                       id={`stage-sub-${sub.id}`}
                       style={{
-                        marginTop: "16px",
-                        padding: "14px 16px",
+                        marginTop: "18px",
+                        padding: "16px 18px",
                         borderRadius: "10px",
                         background: "#F4EDE1",
                         border: "1px solid #DCCFBA",
@@ -721,13 +806,18 @@ export default function StageWhitepaperReader({
                       <h3
                         style={{
                           margin: "0 0 8px",
-                          fontSize: "16.5px",
+                          fontFamily: EDITORIAL_SERIF,
+                          fontWeight: 700,
+                          fontSize: "18px",
+                          lineHeight: 1.28,
                           color: "#3A2E26",
                         }}
                       >
                         {sub.heading}
                       </h3>
-                      <StageMarkdown content={sub.body} />
+                      <div style={{ maxWidth: "68ch" }}>
+                        <StageMarkdown content={sub.body} />
+                      </div>
                     </div>
                   ))}
                 </section>
@@ -853,7 +943,14 @@ export default function StageWhitepaperReader({
                 >
                   VISUAL PLATE · {formatPlateLabel(lightboxPlate.plateId)}
                 </div>
-                <div style={{ fontSize: "14px", fontWeight: 700, color: "#241C17" }}>
+                <div
+                  style={{
+                    fontFamily: EDITORIAL_SERIF,
+                    fontSize: "16px",
+                    fontWeight: 700,
+                    color: "#241C17",
+                  }}
+                >
                   {active.title}
                 </div>
               </div>
@@ -883,7 +980,7 @@ export default function StageWhitepaperReader({
                 display: "flex",
                 alignItems: "center",
                 justifyContent: "center",
-                background: "#F4EDE1",
+                background: "#FBF8F2",
               }}
               dangerouslySetInnerHTML={{ __html: lightboxPlate.svg }}
             />

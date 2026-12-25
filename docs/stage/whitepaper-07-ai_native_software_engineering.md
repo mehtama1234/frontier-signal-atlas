@@ -1,9 +1,9 @@
-# AI-Native Coding, Specs, Harnesses & Verification
-## Why fast code generation breaks without strict specs, harnesses, and automated checks
+# Fast Code Generation Stalls Until Harnesses, Authority Rules, and Proof Gates Replace Typing Speed
+## On-demand tool loading, ranked specs, low-noise review, private tests, and proof checkers remove real bottlenecks
 
 ---
 
-## 1. How It Works
+## 1. Five Operational Walls Replace Raw Typing Speed Once Coding Assistants Edit Real Projects
 
 An AI coding assistant is a program that reads software files, runs terminal commands, and writes code edits. Typing code lines is now cheap and fast. Shipping reliable software has not sped up at the same rate.
 
@@ -13,9 +13,9 @@ AI-native software engineering focuses on the checks around the model rather tha
 
 ---
 
-## 2. What Works Today and Where It Breaks
+## 2. On-Demand Loading, Ranked Docs, Low-Noise Gates, Private Tests, and Proofs Govern Reliability
 
-### 2.1 Agent Harnesses, Tool Ergonomics & Progressive-Disclosure Skills
+### 2.1 On-Demand Skill Loading Cuts Per-Turn Prompt Bloat 6x From 22,800 to 3,780 Word Units
 
 **Why It Is a Problem:** Many coding wrappers load every tool manual and full checklist into every prompt upfront. In the pinned CS146S lab, 120 always-loaded manuals average 190 word units each, burning `120 * 190 = 22,800` word units on every single turn. Reading thousands of unused instructions slows replies, raises cost, and causes wrong tool picks.
 
@@ -28,7 +28,7 @@ AI-native software engineering focuses on the checks around the model rather tha
 - **Anchor Repo:** `stanford-cs146s-modern-software-dev-concepts-research` (`analysis/why-ladder/agent-skills-vs-mcp-progressive-disclosure.json`)
 - **Pinned SHA-256:** `0f343391a961fc7ad6289a89d27aae60a579fd497cb60edba785f76c4395edf5`
 
-### 2.2 Context Engineering, Spec-Driven Dev & Authority Maps
+### 2.2 Three-Tier Authority Maps Rank Passing Tests Above Stale Guides to Stop 50/50 Rule Guesses
 
 **Why It Is a Problem:** Real codebases collect old guides, outdated notes, and newer architecture decisions that contradict one another. In one case study, 1 stale root file (`AGENTS.md`) disagreed with 2 newer accepted decisions on delivery guarantees and ID rules. Without a clear tie-breaker, the coding assistant guesses 50/50 and writes code against stale rules.
 
@@ -41,7 +41,7 @@ AI-native software engineering focuses on the checks around the model rather tha
 - **Anchor Repo:** `stanford-cs146s-modern-software-dev-concepts-research` (`analysis/why-ladder/authority-maps-and-stale-doc-conflicts.json`)
 - **Pinned SHA-256:** `59a95f9eb00f81f79d72fceb0db185f8c8760e90654e419bdaa6fca95e621820`
 
-### 2.3 Agentic Code Review, Security Noise & The Understanding Bottleneck
+### 2.3 Replacing 85% False-Alarm Scanners With Locked Tests and Diff Walkthroughs Clears Review Queues
 
 **Why It Is a Problem:** AI assistants can double weekly code changes from 10 to 20, yet human review queues grow slower and still miss bugs. Blocking merges with an uncalibrated AI security scanner raises roughly 85 false alarms out of every 100 alerts (85% noise), causing alert fatigue and blind approvals.
 
@@ -54,7 +54,7 @@ AI-native software engineering focuses on the checks around the model rather tha
 - **Anchor Repo:** `stanford-cs146s-modern-software-dev-concepts-research` (`analysis/why-ladder/ai-security-scanning-false-positive-trap.json`)
 - **Pinned SHA-256:** `47f2d39a4ff38f17bc8fb959a9b5b3b2e32cd71fccb50d5b2acb95f3d1098440`
 
-### 2.4 Coding Evals, Benchmark Contamination & Private Repo Regression Suites
+### 2.4 Leaked Public History Inflates Scores to 77.9% While Private Company Merges Drop to 22.4%
 
 **Why It Is a Problem:** A coding assistant can top a public scoreboard and still fail most real changes inside a private company codebase. In the pinned CS146S Lab 6 test, a contaminated specialist beat a generalist 77.9% to 64.2% publicly. On private merges, that same specialist dropped 55.5 points to 22.4%, losing to the generalist's 38.2%.
 
@@ -67,24 +67,24 @@ AI-native software engineering focuses on the checks around the model rather tha
 - **Anchor Repo:** `stanford-cs146s-modern-software-dev-concepts-research` (`analysis/why-ladder/coding-evals-contamination-private-benchmarks.json`)
 - **Pinned SHA-256:** `77d1f394b6bfc37a9390b8b2905293ef9877b9648fee4ed62d89be9207fa38a4`
 
-### 2.5 Formal Verification, Strong Types & Neuro-Symbolic Synthesis (Vericoding)
+### 2.5 Pairing Code Writers With Zero-False-Alarm Proof Checkers Verifies 100% of Valid Program Inputs
 
 **Why It Is a Problem:** When assistants write code 10 times faster, humans and sampled unit tests (checking say 50 cases out of billions) cannot catch every rare bug. Meanwhile, AI code reviewers produce 82% to 86% false alarms on critical logic.
 
-**What Physically Changes & Why It Works:** Vericoding pairs AI code writers with mathematical proof checkers such as Dafny, Verus for Rust, and Lean 4. The checker rejects every invalid proof with 0% false alarms. Even if the AI needs 10 cheap retries to pass, the accepted proof holds across 100% of valid inputs.
+**What Physically Changes & Why It Works:** Proof-backed coding pairs AI code writers with mathematical proof checkers such as `Dafny`, `Verus` for Rust, and `Lean 4`. The checker rejects every invalid proof with 0% false alarms. Even if the AI needs 10 cheap retries to pass, the accepted proof holds across 100% of valid inputs.
 
-**Hard Limit (`boundary_constraint`):** The formal checker enforces an exact mathematical boundary and never tires. However, if a human writes an incomplete rule or misses a real requirement, a valid proof still certifies the wrong program behavior.
+**Hard Limit (`boundary_constraint`):** The machine checker enforces an exact mathematical boundary and never tires. However, if a human writes an incomplete rule or misses a real requirement, a valid proof still certifies the wrong program behavior.
 
-**What Proves It Wrong:** Run AI-generated proofs through Dafny, Verus, or Lean on critical modules. If invalid code routinely passes while breaking its stated rule, or writing specs always costs more than outage risk, vericoding does not pay off.
+**What Proves It Wrong:** Run AI-generated proofs through `Dafny`, `Verus`, or `Lean 4` on critical modules. If invalid code routinely passes while breaking its stated rule, or writing specs always costs more than outage risk, proof-backed coding does not pay off.
 
 - **Anchor Repo:** `stanford-cs146s-modern-software-dev-concepts-research` (`analysis/why-ladder/formal-verification-types-neuro-symbolic-code.json`)
 - **Pinned SHA-256:** `7fd1eb790c998125192ac2835db9f36578bcae556fd52b1b17b956d63401d7a6`
 
 ---
 
-## 3. Next 3–5 Year Horizon
+## 3. Next 3–5 Years: Private Rolling Test Suites and Proof-Checked Core Modules Replace Public Scoreboards
 
-**Concrete Engineering Milestones:** Over the next 3 to 5 years, coding harnesses will standardize compact on-demand tool loading so routine sessions stay near 3,780 word units instead of 22,800. Repositories will run automated checks that flag stale guides whenever a new decision record or passing test contradicts old prose. High-stakes code modules—such as billing, permissions, and file parsers—will increasingly pair AI writers with Dafny, Verus, or Lean proof checkers inside standard build pipelines.
+**Concrete Engineering Milestones:** Over the next 3 to 5 years, coding harnesses will standardize compact on-demand tool loading so routine sessions stay near 3,780 word units instead of 22,800. Repositories will run automated checks that flag stale guides whenever a new decision record or passing test contradicts old prose. High-stakes modules—such as billing, permissions, and file parsers—will increasingly pair AI writers with `Dafny`, `Verus`, or `Lean 4` proof checkers inside standard build pipelines.
 
 **Which Walls Move Next:** On-demand tool loading and automatic authority checks ease the `waiting_or_movement` and `information` walls inside daily coding loops. Once typing and tool loading get cheap, the dominant bottleneck moves to the `incentive_or_proxy_gap` in private testing and the `boundary_constraint` of human specification writing. Checking whether a written rule matches true business intent remains a human responsibility.
 
@@ -94,7 +94,7 @@ AI-native software engineering focuses on the checks around the model rather tha
 
 ---
 
-## 4. Commercial & Product Opportunities
+## 4. Cutting Four Review Hours Weekly Across 50 Engineers Returns 6.7x on $150,000 Verification Software
 
 **Who Pays:** Software engineering leaders, security officers, and regulated enterprises (finance, healthcare, cloud infrastructure) pay for safe merge velocity. They do not pay just for more lines of code; they pay to shrink review queues and prevent costly outages.
 
@@ -105,11 +105,11 @@ AI-native software engineering focuses on the checks around the model rather tha
 **Concrete Product Wedges:**
 1. **Private Repo Eval & Regression Suite:** Automated offline containers that score coding assistants on a company's own past commits instead of leaked public scoreboards.
 2. **Low-Noise Merge Gate & Diff Explainer:** A blocking merge tool that pairs exact rule checks with short behavioral walkthroughs so reviewers verify side effects in minutes.
-3. **Proof-Checked Critical Module Studio:** A focused tool that uses retry loops against Verus, Dafny, or Lean to produce mathematically verified billing, access-control, and parser libraries.
+3. **Proof-Checked Critical Module Studio:** A focused tool that uses retry loops against `Verus`, `Dafny`, or `Lean 4` to produce mathematically verified billing, access-control, and parser libraries.
 
 ---
 
-## 5. Scope and Limits
+## 5. Scope Boundary: Draft Lab Numbers Require Human Specs Because Proof Checkers Only Verify Written Rules
 
 1. **No Human-Approved Claims Yet (`claims_allowed: false`):** All 5 subtopics remain in `draft_awaiting_meaning_review` status until an independent human reviewer completes review.
 2. **No Universal Harness Formula:** Every safeguard depends on clean human specifications, active deletion of stale rules, and audited pass-fail tests.

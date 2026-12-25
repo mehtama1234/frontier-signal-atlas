@@ -1,9 +1,9 @@
-# Distributed Consensus, Parallel Silicon & Production AI Assurance
-## Why real multi-machine AI systems stall, double-charge, or fail silently in production
+# Why Multi-Machine AI Systems Stall, Double-Charge, and Fail Silently
+## Memory Wires, Serial Steps, Dropped Packets, and Unit Skew Break Production Services
 
 ---
 
-## 1. How It Works
+## 1. Four Physical Systems Limits That Break Working Lab Models in Production
 
 Running an AI program in production is a physical systems problem, not just a math problem. Even when a program's equations are fixed, four hardware and software realities decide whether a live service runs fast, stays consistent, and avoids silent failures:
 
@@ -16,9 +16,9 @@ Reliable production AI combines memory-aware chip tiling, overlapped cluster tra
 
 ---
 
-## 2. What Works Today and Where It Breaks
+## 2. Where Chip Tiling, Cluster Overlap, Majority Logs, and Slice Gates Hold or Break
 
-### 2.1 IO-Aware Kernels, Cache Tiling & Operator Fusion at the Roofline
+### 2.1 Reusing Small On-Chip Memory Blocks Cuts Slow Wire Traffic Thirtyfold
 
 **Why It Is a Problem:** Chip calculator speed has grown far faster than main chip memory wire speed. Suppose a chip computes 1,000 math operations per nanosecond, while main memory wires deliver only 10 numbers per nanosecond. When software runs each math step separately and writes a huge 4,096 × 4,096 intermediate score table back to main memory, calculators sit idle waiting for bytes to move.
 
@@ -32,7 +32,7 @@ Reliable production AI combines memory-aware chip tiling, overlapped cluster tra
 
 ---
 
-### 2.2 Sharded State Parallelism, Amdahl Ceilings & Surface-to-Volume Locality
+### 2.2 Splitting State Tables and Overlapping Cable Traffic Overcomes Serial Cluster Ceilings
 
 **Why It Is a Problem:** Scaling training from 8 chips to 1,000 chips rarely delivers a proportional speedup. Suppose 10% of a job must run serially on one machine and 90% runs across 1,000 chips. Total time drops only from 1.00 to 0.10 + 0.90/1000 = 0.1009, capping speedup under 10x. Storing duplicate copies of training state also fills chip memory while slow network barriers leave cores waiting.
 
@@ -46,7 +46,7 @@ Reliable production AI combines memory-aware chip tiling, overlapped cluster tra
 
 ---
 
-### 2.3 Majority-Vote Consensus, Idempotency Keys & Linearizable Agent State
+### 2.3 Unique Request Tags and Majority-Vote Logs Stop Duplicate Charges and Split Leaders
 
 **Why It Is a Problem:** When an automated agent calls an external payment service and the network drops the reply, the agent cannot tell whether the $50 charge succeeded. Simple retry loops send the request again and charge $100. Across server clusters, a cut cable can cause two isolated groups to elect rival leaders and corrupt shared records.
 
@@ -60,7 +60,7 @@ Reliable production AI combines memory-aware chip tiling, overlapped cluster tra
 
 ---
 
-### 2.4 Production AI Assurance: Feature Parity, Sliced Evals & Exploration Loops
+### 2.4 Shared Transform Code, Subgroup Gates, and Holdouts Catch Silent Production Failures
 
 **Why It Is a Problem:** Models that score high in offline tests routinely fail in live production without throwing a single software crash. Suppose a model scores 96% on 950 common cases and 50% on 50 rare cases. The overall average is (912 + 25) / 1,000 = 93.7%, hiding a 50% subgroup failure. Live pipelines also drift away from offline scripts (such as mixing meters and centimeters), and acting only on model choices blocks observing outcomes for rejected options.
 
@@ -74,18 +74,18 @@ Reliable production AI combines memory-aware chip tiling, overlapped cluster tra
 
 ---
 
-## 3. Next 3–5 Year Horizon
+## 3. Next 3 to 5 Years: Automated Tiling Shifts Reliability Work to Agent State
 
 Over the next 3 to 5 years, production AI systems shift from fragile notebook prototypes to hardware-tiled, majority-replicated, and continuously audited services.
 
 1. **Concrete Engineering Milestones:** Compilers will auto-generate tiled on-chip math loops and cross-server transfer overlap for most common model shapes. Enterprise agent platforms will embed durable request-ID tables and majority-vote state logs directly into every external tool call.
-2. **Walls That Move vs. Walls That Hold:** Automated on-chip tiling eases memory-wire waits (`waiting_or_movement`) for standard workloads. Network message ambiguity (`information`) and silent closed-loop data drift (`feedback_or_delay`) remain permanent engineering walls.
+2. **Walls That Move vs. Walls That Hold:** Automated on-chip tiling eases memory-wire waits (`waiting_or_movement`) for standard workloads. Network message ambiguity (`information`) and silent closed-loop data drift (`feedback_or_delay`) remain permanent engineering limits.
 3. **Measurable Test That Settles the Debate:** Run live fault-injection drills that drop network packets, reboot 2 of 5 servers, and shift 1 input unit. Suppose 1% of 100,000 daily $50 agent actions retry over flaky links, risking $50,000 per day in double charges. A production stack passes only when duplicate actions stay at 0 and subgroup release gates catch every unit shift.
 4. **What Stalls:** Multi-agent workflows built on simple retry loops without durable request IDs, and deployment pipelines that track only 1 global average score while rare groups collapse.
 
 ---
 
-## 4. Commercial & Product Opportunities
+## 4. Commercial Value Sits in Durable Action Ledgers and Shared Parity Pipelines
 
 1. **Who Pays:** Payment networks, online retailers, banks, cloud operators, and enterprise software teams running live AI decisions across thousands of concurrent users.
 2. **Unit Economics in Plain Numbers:** Suppose silent input skew breaks 5% of orders on a $20,000,000 monthly transaction stream, costing $1,000,000 per month. Deploying a $60,000 shared-transform and subgroup-gate platform pays for itself in 2 days of avoided losses.
@@ -97,7 +97,7 @@ Over the next 3 to 5 years, production AI systems shift from fragile notebook pr
 
 ---
 
-## 5. Scope and Limits
+## 5. Evidence Boundary: Draft Claims Require Human Review and Live Cluster Fault Drills
 
 1. **No Human-Approved Claims Yet (`claims_allowed: false`):** All four subtopics remain in `draft_awaiting_meaning_review` status until an independent human reviewer completes Meaning Review.
 2. **No Live Cluster Benchmarks:** Speedup ranges and wire-speed ratios reflect pinned course analyses rather than newly executed cluster runs.

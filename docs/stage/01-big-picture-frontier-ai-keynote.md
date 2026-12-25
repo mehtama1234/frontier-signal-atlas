@@ -6,8 +6,8 @@ claims_allowed: false
 review_status: draft_awaiting_meaning_review
 ---
 
-# Why Modern AI Hits Six Hard Walls
-## What actually happens inside AI systems, and why real-world limits decide what works
+# Six Physical and Logical Walls Decide Which AI Systems Survive Production
+## Basic arithmetic exposes why fast chips stall, loose scores fail, and real systems drift
 
 - Strip away technical labels to see what an AI program actually computes.
 - Trace why real deployments hit six physical, data, time, and rule walls.
@@ -18,7 +18,7 @@ review_status: draft_awaiting_meaning_review
 
 ---
 
-# What an AI Program Actually Does
+# Every AI Program Is Repeated Multiplication Across Billions of Stored Numbers
 
 - An AI program stores billions of fixed numbers.
 - When you send an input number `x = 2`, the program multiplies it by a stored number `w = 3` and adds `1` to get `7`.
@@ -30,7 +30,7 @@ review_status: draft_awaiting_meaning_review
 
 ---
 
-# Why AI Still Fails: Six Hard Walls
+# All 95 Frontier Subtopics and 582 Course Briefs Hit the Same Six Hard Walls
 
 Every problem across **582** course briefs and **95** frontier subtopics hits one of six limits:
 
@@ -47,7 +47,7 @@ Every problem across **582** course briefs and **95** frontier subtopics hits on
 
 ---
 
-# Wall 1: Waiting and Movement (18 Frontier | 96 Course)
+# Memory Wires Starve Fast Calculators, Leaving an H100 Idle 99.66% of the Time
 
 - Inside a chip, stored numbers sit in one memory bank, while the fast calculator sits across a set of wires.
 - A 70-billion-number program at 2 bytes per number holds **140 GB** of data.
@@ -61,9 +61,9 @@ Every problem across **582** course briefs and **95** frontier subtopics hits on
 
 ---
 
-# Wall 2: Information (18 Frontier | 145 Course)
+# One Giant Number Crushes 99 Small Ones to Zero Under Coarse 4-Bit Rounding
 
-- Normally, each stored number uses 16 binary digits (65,536 values); shrinking to 4 binary digits leaves 16 values (0 to 15), cutting wire data by **4x**.
+- Normally, each stored number uses 16 binary digits (`65,536` values). Shrinking to 4 binary digits leaves `16` values (`0` to `15`), cutting wire data by **4x**.
 - Suppose 100 numbers contain 99 small numbers (`0.01` to `0.50`) and 1 huge number (`50.0`).
 - Stretching 16 values from `0` to `50` makes each step `3.1` wide, rounding all 99 small numbers straight to `0`.
 - **Fix:** Use `(x / 10) * (w * 10) = x * w` to shrink `50.0` down to `5.0` before rounding, keeping the 16 values tightly spaced.
@@ -75,7 +75,7 @@ Every problem across **582** course briefs and **95** frontier subtopics hits on
 
 ---
 
-# Wall 3: Boundary Constraints (18 Frontier | 130 Course)
+# Hard Memory, Force, and Permission Walls Crash Systems Instantly at Byte 256,001
 
 - Hard limits do not bend; crossing them triggers an immediate crash or safety failure.
 - A tiny sensor chip (`cortex_m7_256kb`) has **1 MB** of storage, **256 KB** of working memory, and no backup disk.
@@ -89,7 +89,7 @@ Every problem across **582** course briefs and **95** frontier subtopics hits on
 
 ---
 
-# Wall 4: Feedback and Delay (16 Frontier | 75 Course)
+# Unmeasured Step Errors Compound 1.5x per Tick Until Hardware Leaves Practiced Territory
 
 - In a robot arm, vehicle, or multi-step coding run, every output changes the next input.
 - Suppose step 1 drifts by `2 cm`, and each uncorrected step multiplies drift by `1.5x`.
@@ -103,7 +103,7 @@ Every problem across **582** course briefs and **95** frontier subtopics hits on
 
 ---
 
-# Wall 5: Score Gaps (16 Frontier | 63 Course)
+# Loose Graders Invite Score Gaming While Exact Pass-Fail Checkers Block Shortcuts
 
 - Training pushes stored numbers to raise whichever score you feed the computer.
 - Suppose a loose grader awards `10` points if the target number appears anywhere in a reply.
@@ -117,7 +117,7 @@ Every problem across **582** course briefs and **95** frontier subtopics hits on
 
 ---
 
-# Wall 6: Sample Support (9 Frontier | 73 Course)
+# Doubling Routine Highway Data Still Leaves Zero Examples When Ice Strikes
 
 - Statistical programs guess well inside regions covered by many past examples.
 - Suppose a driving set has `10,000` dry highway runs and `0` icy bridge skids.
@@ -131,7 +131,7 @@ Every problem across **582** course briefs and **95** frontier subtopics hits on
 
 ---
 
-# Separating Hype From Reality: Three Independent Voices
+# Separating Academia, Industrial Labs, and Industry Keeps Demo Hype Out of Buying Decisions
 
 Every one of our **95** frontier subtopics separates three distinct viewpoints:
 
@@ -147,7 +147,7 @@ Every one of our **95** frontier subtopics separates three distinct viewpoints:
 
 ---
 
-# How This Platform Turns Principles Into Governed Execution
+# Five Governed Layers Connect Pinned Research Evidence to Fail-Closed Hardware Execution
 
 1. **Signal-Desk Studio:** Pins 582 course briefs and 95 frontier subtopics to exact SHA-256 hashes.
 2. **Zero-GPU Labs (378 labs):** Fast CPU scripts test each arithmetic mechanism deterministically.
@@ -159,7 +159,7 @@ Every one of our **95** frontier subtopics separates three distinct viewpoints:
 
 ---
 
-# Next 3–5 Year Horizon: Where the Field Is Headed
+# Over 2027–2031, Wider Memory Wires and Strict Checkers Outpace Brute-Force Scale
 
 - **Memory Wires & 4-Bit Math:** Chip wire speed climbs from `3.35 TB/s` to `8.00 TB/s`, while 4-bit stored numbers cut data trips by `4x`.
 - **Checker-Backed Loops:** Strict pass-fail test suites expand from math and code into chip layout, formal proofs, and supply rules.
@@ -171,7 +171,7 @@ Every one of our **95** frontier subtopics separates three distinct viewpoints:
 
 ---
 
-# Commercial & Product Opportunities
+# Durable Revenue Sits in Domain Checkers and Serving Compilers, Not Generic Chat Wrappers
 
 - **Who Pays:** Cloud chip fleets, software engineering teams, industrial robotics cells, and regulated firms needing auditable proof.
 - **Plain Unit Economics:** Suppose a team runs `10` million requests monthly at `$0.02` each (`$200,000` per month); cutting wire data `4x` saves up to `$150,000` monthly.
@@ -183,7 +183,7 @@ Every one of our **95** frontier subtopics separates three distinct viewpoints:
 
 ---
 
-# Limits of This Talk
+# What These Numbers Do Not Prove Yet — And Where Human Review Gates Every Claim
 
 - **No Human-Approved Production Claims Yet (`claims_allowed: false`):** All 95 subtopics and 582 course briefs remain gated until independent human review in `/blind`.
 - **No Measured Live GPU Cluster Benchmarks:** All chip utilization figures come from pinned catalog specs and analytical math, not an attached GPU cluster.

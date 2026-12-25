@@ -17,6 +17,10 @@ import {
   X,
 } from "lucide-react";
 
+const EDITORIAL_SERIF = "'Iowan Old Style', 'Palatino Linotype', Georgia, serif";
+const EDITORIAL_SANS =
+  "-apple-system, BlinkMacSystemFont, 'Segoe UI', Inter, Helvetica, Arial, sans-serif";
+
 export type CrowdingLevel = "low" | "medium" | "high";
 
 export interface StartupArchetype {
@@ -194,15 +198,25 @@ export default function StartupPatentLandscape({
     : undefined;
 
   return (
-    <div style={{ display: "flex", flexDirection: "column", gap: "18px", color: "#241C17" }}>
+    <div
+      style={{
+        display: "flex",
+        flexDirection: "column",
+        gap: "18px",
+        color: "#241C17",
+        fontFamily: EDITORIAL_SANS,
+        fontVariantNumeric: "tabular-nums",
+      }}
+    >
       {/* Executive Header & Export Bar */}
       <section
         className="panel"
         style={{
-          padding: "22px 24px",
+          padding: "24px 26px",
           background: "#3A2E26",
           border: "1px solid #241C17",
           borderRadius: "14px",
+          boxShadow: "0 10px 28px rgba(36, 28, 23, 0.08)",
           color: "#F4EDE1",
           display: "flex",
           flexDirection: "column",
@@ -219,16 +233,35 @@ export default function StartupPatentLandscape({
               fontWeight: 600,
               letterSpacing: "0.04em",
               color: "#E3B98F",
-              marginBottom: "6px",
+              marginBottom: "10px",
             }}
           >
             <Compass size={13} />
             Industry &amp; Startup Outlook
           </div>
-          <h1 style={{ margin: "0 0 6px", fontSize: "26px", lineHeight: 1.18, color: "#FBF8F2" }}>
+          <div
+            aria-hidden="true"
+            style={{
+              width: "48px",
+              height: "2px",
+              background: "#9B4019",
+              marginBottom: "10px",
+            }}
+          />
+          <h1
+            style={{
+              margin: "0 0 8px",
+              fontFamily: EDITORIAL_SERIF,
+              fontWeight: 700,
+              fontSize: "28px",
+              lineHeight: 1.15,
+              letterSpacing: "-0.02em",
+              color: "#FBF8F2",
+            }}
+          >
             Where AI Breaks — And Where Real Companies Win
           </h1>
-          <p style={{ margin: 0, fontSize: "14.5px", lineHeight: 1.56, color: "#F4EDE1" }}>
+          <p style={{ margin: 0, fontSize: "14.5px", lineHeight: 1.58, color: "#F4EDE1", maxWidth: "68ch" }}>
             A plain-English look at six industries: what works today, where startups are crowded,
             where open room remains, and what incumbents have already patented.
           </p>
@@ -325,13 +358,14 @@ export default function StartupPatentLandscape({
           className="panel"
           aria-label="Visual Intelligence Gallery"
           style={{
-            padding: "18px 20px",
+            padding: "20px 22px",
             background: "#FBF8F2",
             border: "1px solid #DCCFBA",
             borderRadius: "12px",
+            boxShadow: "0 10px 28px rgba(36, 28, 23, 0.08)",
             display: "flex",
             flexDirection: "column",
-            gap: "12px",
+            gap: "14px",
           }}
         >
           <div
@@ -397,10 +431,11 @@ export default function StartupPatentLandscape({
           <div
             data-testid={`gallery-plate-${activeGalleryMeta.id}`}
             style={{
-              borderRadius: "12px",
+              borderRadius: "10px",
               overflow: "hidden",
-              background: "#F4EDE1",
+              background: "#FBF8F2",
               border: "1px solid #DCCFBA",
+              boxShadow: "0 10px 28px rgba(36, 28, 23, 0.08)",
             }}
           >
             <div
@@ -409,9 +444,9 @@ export default function StartupPatentLandscape({
                 alignItems: "center",
                 justifyContent: "space-between",
                 gap: "10px",
-                padding: "8px 14px",
-                background: "#EFE6D7",
-                borderBottom: "1px solid #DCCFBA",
+                padding: "9px 14px",
+                background: "#FBF8F2",
+                borderBottom: "1px solid #E6DAC6",
               }}
             >
               <span
@@ -442,7 +477,7 @@ export default function StartupPatentLandscape({
                   display: "inline-flex",
                   alignItems: "center",
                   gap: "5px",
-                  background: "#FBF8F2",
+                  background: "#EFE6D7",
                   borderColor: "#DCCFBA",
                   color: "#3A2E26",
                 }}
@@ -453,12 +488,12 @@ export default function StartupPatentLandscape({
             </div>
             <div
               style={{
-                padding: "16px",
+                padding: "18px",
                 display: "flex",
                 justifyContent: "center",
                 alignItems: "center",
                 overflowX: "auto",
-                background: "#F4EDE1",
+                background: "#FBF8F2",
               }}
               dangerouslySetInnerHTML={{ __html: activeGallerySvg }}
             />
@@ -500,10 +535,11 @@ export default function StartupPatentLandscape({
         <section
           className="panel"
           style={{
-            padding: "14px 16px",
+            padding: "16px 18px",
             background: "#FBF8F2",
             border: "1px solid #DCCFBA",
             borderRadius: "12px",
+            boxShadow: "0 10px 28px rgba(36, 28, 23, 0.08)",
             display: "flex",
             flexDirection: "column",
             gap: "12px",
@@ -625,11 +661,12 @@ export default function StartupPatentLandscape({
               data-testid={`vertical-card-${vertical.id}`}
               className="panel"
               style={{
-                padding: "20px 22px",
+                padding: "22px 24px",
                 background: "#FBF8F2",
                 border: "1px solid #DCCFBA",
                 borderTop: "3px solid #3A2E26",
                 borderRadius: "12px",
+                boxShadow: "0 10px 28px rgba(36, 28, 23, 0.08)",
                 display: "flex",
                 flexDirection: "column",
                 gap: "16px",
@@ -643,14 +680,33 @@ export default function StartupPatentLandscape({
                   justifyContent: "space-between",
                   alignItems: "flex-start",
                   gap: "10px",
-                  paddingBottom: "12px",
+                  paddingBottom: "14px",
                   borderBottom: "1px solid #DCCFBA",
                 }}
               >
                 <div>
-                  <h2 style={{ margin: "0 0 6px", fontSize: "20px", lineHeight: 1.25, color: "#241C17" }}>
+                  <h2
+                    style={{
+                      margin: "0 0 8px",
+                      fontFamily: EDITORIAL_SERIF,
+                      fontWeight: 700,
+                      fontSize: "22px",
+                      lineHeight: 1.2,
+                      letterSpacing: "-0.015em",
+                      color: "#241C17",
+                    }}
+                  >
                     {vertical.name}
                   </h2>
+                  <div
+                    aria-hidden="true"
+                    style={{
+                      width: "48px",
+                      height: "2px",
+                      background: "#9B4019",
+                      marginBottom: "10px",
+                    }}
+                  />
                   <div style={{ display: "flex", flexWrap: "wrap", gap: "8px" }}>
                     <span
                       style={{
@@ -1193,7 +1249,14 @@ export default function StartupPatentLandscape({
                 >
                   VISUAL PLATE · {lightboxPlate.plateId.replace(/[_-]+/g, " ")}
                 </div>
-                <div style={{ fontSize: "14px", fontWeight: 700, color: "#241C17" }}>
+                <div
+                  style={{
+                    fontFamily: EDITORIAL_SERIF,
+                    fontSize: "16px",
+                    fontWeight: 700,
+                    color: "#241C17",
+                  }}
+                >
                   {lightboxPlate.title}
                 </div>
               </div>
@@ -1223,7 +1286,7 @@ export default function StartupPatentLandscape({
                 display: "flex",
                 alignItems: "center",
                 justifyContent: "center",
-                background: "#F4EDE1",
+                background: "#FBF8F2",
               }}
               dangerouslySetInnerHTML={{ __html: lightboxPlate.svg }}
             />

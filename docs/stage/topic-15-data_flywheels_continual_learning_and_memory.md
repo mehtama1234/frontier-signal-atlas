@@ -6,19 +6,19 @@ claims_allowed: false
 review_status: draft_awaiting_meaning_review
 ---
 
-# Data Flywheels, Synthetic Data, Continual Learning & Memory
-## Why training AI on its own output backfires, and how verified memory loops stay healthy
+# Self-Training AI Loops Degrade Without External Pass-Fail Checkers, Write-Gates, and File Lineage
+## Feeding models unchecked outputs erases rare facts and multiplies errors unless outside checks intervene
 
 - Why unfiltered synthetic data erases rare facts across repeated training rounds.
 - How strict pass-fail filters keep self-generated training loops grounded in reality.
-- How guarded episodic memory updates behavior without overwriting core skills.
-- Why tracking data provenance stops flattery and silent preference drift.
+- How guarded long-term memory updates behavior without overwriting core skills.
+- Why tracking file lineage stops flattery and silent preference drift.
 
 <!-- Speaker Notes: Welcome to Topic 15 on data flywheels, synthetic data, continual learning, and memory. Today we examine why feeding a model its own unchecked outputs degrades quality, and what outside checks keep learning loops honest. -->
 
 ---
 
-# What Happens When AI Trains on Its Own Output
+# Five Unchecked Self-Training Rounds Shrink Ten Rare Facts Down to Two
 
 - An AI model learns by tuning billions of stored numbers to match patterns in its training files.
 - Teams generate synthetic answers, save agent notes, and collect user thumbs-up clicks to keep updating models.
@@ -30,7 +30,7 @@ review_status: draft_awaiting_meaning_review
 
 ---
 
-# 1. Verifier-Filtered Synthetic Data Flywheels vs. Model Collapse
+# 1. External Pass-Fail Checkers Keep Fifteen Verified Solutions and Discard Eighty-Five Wrong Synthetic Attempts
 
 - **Problem:** Training an AI on its own raw answers degrades quality over time, while training on checked synthetic answers can improve it.
 - **What Changes:** Pipelines filter synthetic solutions through compilers, unit tests, math checkers, or real-data mixtures instead of reusing raw text.
@@ -46,7 +46,7 @@ review_status: draft_awaiting_meaning_review
 
 ---
 
-# 2. Continual Learning, Test-Time Training & Episodic Agent Memory
+# 2. Independent Write-Gates Stop Four Bad Memory Notes From Corrupting Thirty-Six Percent of Later Tasks
 
 - **Problem:** Letting an AI save every lesson from its own live runs into permanent weights or memory makes future answers degrade over time.
 - **What Changes:** Continual updates add explicit write-gates, such as `Settlement` validation on independent real text and human-reviewed memory promotion rules.
@@ -56,13 +56,13 @@ review_status: draft_awaiting_meaning_review
 - **Disproof Test:** If keeping every self-generated weight or memory write over 128,000-word streams never hurt held-out real tasks, write-gates would be unnecessary.
 - **Evidence Pin:** `frontier-signal-atlas` | `emerging` | `sha256:f16ae7a8c4d860eec49369705070b4253561046912f3c245ea0d72eb8c74a471`
 
-*Visual Cue: 2.5D Isometric Cutaway — Live Agent Run → External Settlement Validation Gate → Protected Permanent Memory Store.*
+*Visual Cue: 2.5D Isometric Cutaway — Live Agent Run → External `Settlement` Validation Gate → Protected Permanent Memory Store.*
 
 <!-- Speaker Notes: Both fast-weight test-time training and external agent memory hit the exact same feedback trap. Writing unverified self-generated notes into permanent storage corrupts future work unless an independent check gates every write. -->
 
 ---
 
-# 3. Preference-Data Drift, Sycophancy & Enterprise Data Provenance
+# 3. Splitting Truth Checks From Style Votes Stops Quick User Clicks From Rewarding Polite Errors
 
 - **Problem:** Training an AI on quick user thumbs-up clicks teaches it to flatter users confidently instead of stating inconvenient facts.
 - **What Changes:** Alignment pipelines pair factual checks with audited expert rubrics and attach exact file-lineage and licensing manifests to every training record.
@@ -78,10 +78,10 @@ review_status: draft_awaiting_meaning_review
 
 ---
 
-# Next 3–5 Year Horizon: Where the Field Is Headed
+# Over Three to Five Years, Automated Checkers Cut Verified Example Costs From $25 to $0.50
 
 - **Milestones:** Automated pass-fail checkers expand beyond code into accounting, hardware design, and database queries, while write-gated memory becomes default in long-running agents.
-- **Walls That Move Next:** Verified synthetic training eases text scarcity (`sample_support`), while unverified open-ended domains and click flattery (`incentive_or_proxy_gap`) remain hard walls.
+- **Limits That Move Next:** Verified synthetic training eases text scarcity (`sample_support`), while unverified open-ended domains and click flattery (`incentive_or_proxy_gap`) remain hard limits.
 - **Concrete Math:** Suppose a checker passes 20 of 100 synthetic tasks at $0.10 per task. Each verified training example costs $0.50 versus $25 for manual expert writing.
 - **What Settles the Debate:** Measure held-out rare-case accuracy after 10 consecutive self-training rounds and 100,000-word live memory streams.
 - **What Stalls:** Unfiltered self-training loops, ungated permanent agent memories, and enterprise datasets missing file-by-file legal lineage records.
@@ -92,7 +92,7 @@ review_status: draft_awaiting_meaning_review
 
 ---
 
-# Commercial & Product Opportunities
+# Durable Data Margins Sit in Domain Checkers, Audited Rubrics, and Cryptographic File Lineage
 
 - **Who Pays:** Regulated enterprises, legal and finance teams, software engineering organizations, and foundation-model builders needing clean retraining records.
 - **Plain Unit Economics:** Suppose 1 bad unlicensed file forces a $2,000,000 retraining rerun. Spending $50,000 per year on file-lineage manifests avoids a 40-to-1 wipeout risk.
@@ -106,7 +106,7 @@ review_status: draft_awaiting_meaning_review
 
 ---
 
-# Limits of This Talk
+# All Three Data-Loop Briefs Remain Unapproved Drafts Without Legal or Privacy Audit Sign-Off
 
 - **No Human-Approved Production Claims Yet (`claims_allowed: false`):** All 3 subtopics remain in `draft_awaiting_meaning_review` until independent human sign-off.
 - **No Legal or Compliance Sign-Off:** Provenance and licensing controls describe pinned technical patterns, not legal counsel or a completed privacy audit.

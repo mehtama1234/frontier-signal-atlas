@@ -6,19 +6,19 @@ claims_allowed: false
 review_status: draft_awaiting_meaning_review
 ---
 
-# Scientific Discovery & Structure Recovery
-## Finding exact equations, coordinate-free physics, and unbreakable counts in raw data
+# Short Physical Laws, Paired-Path Checks, and Surface Totals Beat Unreadable Curve Fitting
+## Explicit term cutoffs, two-path gap drift, and locked integer sums expose structure noise hides
 
-- How sparse regression pulls clean physical equations out of noisy sensor readings.
-- Why coordinate-free geometry stops models from breaking when frames rotate or stretch.
-- How topological counts verify global structure that local checks miss.
-- Where exact structure recovery beats black-box curve fitting in science and engineering.
+- How sparse term selection pulls clean physical equations out of noisy sensor readings.
+- Why paired-path geometry stops models from breaking when measuring frames rotate or accelerate.
+- How global shape totals verify structure that local checks miss.
+- Where exact structure recovery beats unreadable curve fitting in science and engineering.
 
 <!-- Speaker Notes: Welcome to Topic 6 on scientific discovery and structure recovery. Instead of settling for unreadable tables of millions of numbers, these three methods recover short physical formulas, true surface bending, and exact global counts. Every slide is pinned to a real source hash and stays at claims_allowed: false until human review. -->
 
 ---
 
-# Finding Structure Inside Raw Data
+# Millions of Stored Numbers Hide Physical Laws That Three Structural Checks Expose Directly
 
 - Sensors record streams of numbers from motion, wind, or gravity.
 - A large prediction program can guess the next reading using millions of stored numbers without showing the rule.
@@ -32,7 +32,7 @@ review_status: draft_awaiting_meaning_review
 
 ---
 
-# 1. Sparse Symbolic & Equation Discovery from Noisy Measurements
+# 1. Dropping Weak Candidate Terms Recovers Three-Term Laws Until Slope Noise Multiplies 100x
 
 - **Problem:** Fitting 20 candidate math terms to noisy sensor readings assigns tiny fake weights (like `0.004 * x*x*x`) to all 20 terms.
 - **What Changes:** Sparse discovery tests a finite menu of simple terms and zeros out every coefficient below a cutoff (such as 0.05).
@@ -47,7 +47,7 @@ review_status: draft_awaiting_meaning_review
 
 ---
 
-# 2. Coordinate-Free Geometric Invariants in Physics & Scientific ML
+# 2. Shrinking Gaps Between Two Straight Paths Separate True Bending From Room Acceleration
 
 - **Problem:** Inside a room accelerating upward at 10 meters per second squared, 1 falling ball looks curved even in flat space.
 - **What Changes:** Track the changing gap between 2 neighboring straight paths instead of watching 1 lone path on a grid.
@@ -62,13 +62,13 @@ review_status: draft_awaiting_meaning_review
 
 ---
 
-# 3. Topological Bookkeeping & Formal Invariant Verification
+# 3. Closed Surfaces Lock Calm-Spot Totals to Exact Integers That Local Edits Cannot Break
 
 - **Problem:** Searching by trial and error for a smooth wind pattern on a globe with 0 calm spots wastes work when shape forbids it.
 - **What Changes:** Count full arrow turns around each calm spot (+1 for a swirl, -1 for a saddle) and check their sum against the surface total.
 - **Why It Works:** Every smooth local edit preserves the total sum, so a sphere stays locked at `1 + 1 = 2` (or `1 + 1 + 1 - 1 = 2`).
 - **Hard Limit (`boundary_constraint`):** A closed sphere locks the signed total to 2, while a donut ring locks it to 0, so no local edit can erase the last sphere calm spot.
-- **Disproof Test:** Draw a smooth arrow field on a closed sphere with 0 calm spots; doing so refutes the Poincare-Hopf rule.
+- **Disproof Test:** Draw a smooth arrow field on a closed sphere with 0 calm spots; doing so refutes the locked surface-sum rule.
 - **Source Pin:** `topology-geometry-course-concepts-research` · `analysis/deep/poincare-hopf.json` · SHA-256 `e7cdb820926e3bcd4aed4390abdd0b99aaad040990dc8b99b0070d5fdbcb526a`
 
 *Visual Cue: 2.5D Isometric Cutaway — Closed Sphere Flow → Locked Calm Points Summing to +2.*
@@ -77,12 +77,12 @@ review_status: draft_awaiting_meaning_review
 
 ---
 
-# Next 3–5 Year Horizon: Where the Field Is Headed
+# Next 3–5 Years: Summed Time Windows Cut 100x Slope Noise and Shift Focus to Term Menus
 
 - **Engineering Milestones:** Equation finders will pair noisy sensor filtering with automatic term expansion, while geometry checks run inside live physics simulators.
 - **Walls That Move Next:** Summed time-window equations cut the 100x slope-noise blowup, shifting the main `information` limit from raw jitter to missing candidate terms.
 - **Measurable Debate Test:** Feed raw factory sensor streams into an equation finder with 1 hidden term; exact recovery without manual cleaning settles the debate.
-- **What Stalls:** Pure black-box curve fitters stall on out-of-range physics, and global shape counts still cannot point to the exact coordinates of a defect.
+- **What Stalls:** Unreadable curve fitters stall on out-of-range physics, and global shape counts still cannot point to the exact coordinates of a defect.
 
 *Visual Cue: 2.5D Isometric Cutaway — Summed-Window Noise Filter → Expanding Term Menu → Verified 3-Term Physical Law.*
 
@@ -90,7 +90,7 @@ review_status: draft_awaiting_meaning_review
 
 ---
 
-# Commercial & Product Opportunities
+# Auditable Three-Term Plant Rules Return 4x by Preventing One $200,000 Shutdown Day
 
 - **Who Pays:** Chemical plants, aerospace test labs, grid operators, and medical-device makers pay to replace opaque models with auditable 3-term rules.
 - **Plain Unit Economics:** Suppose 1 plant outage costs $200,000 per day and a sensor-rule audit software license costs $50,000 per year. Preventing 1 outage pays back 4x in year one.
@@ -99,11 +99,11 @@ review_status: draft_awaiting_meaning_review
 
 *Visual Cue: 2.5D Isometric Cutaway — Plant Sensor Logs → Paid Rule-Audit Layer → $200,000 Outage Prevention Gate.*
 
-<!-- Speaker Notes: Regulated industries cannot certify a black-box table of millions of numbers. Buyers pay for short, auditable formulas that engineers can inspect by hand. Open math code is easy to copy, so durable business value sits in clean domain term menus, noisy sensor connectors, and compliance audit trails. -->
+<!-- Speaker Notes: Regulated industries cannot certify an unreadable table of millions of numbers. Buyers pay for short, auditable formulas that engineers can inspect by hand. Open math code is easy to copy, so durable business value sits in clean domain term menus, noisy sensor connectors, and compliance audit trails. -->
 
 ---
 
-# Limits of This Talk
+# Scope Boundary: Draft Rules Need Clean Menus and Prove Defects Exist Without Coordinates
 
 - **No Human-Approved Production Claims (`claims_allowed: false`):** All 3 subtopics remain in `draft_awaiting_meaning_review` pending independent human verification.
 - **No Unfiltered Factory Sensor Benchmarks:** Sparse recovery works cleanly on simulated data; noisy factory sensors still need custom filtering and domain menus.

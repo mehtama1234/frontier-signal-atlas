@@ -6,19 +6,19 @@ claims_allowed: false
 review_status: draft_awaiting_meaning_review
 ---
 
-# World-Model Evaluation, Physics Verification & Deployment Economics
-## Measuring true physics, scoring uncertainty, and managing world-model data costs
+# Sharp Video Clips Hide Broken Physics Until Command Probes, Exact Crash Scores, and Shared Bases Land
+## Direct motion checks, reversible plausibility scoring, and 3.5x smaller transfer models govern safe deployment
 
 - Why sharp-looking video clips still hide broken gravity, mass, and contact rules.
-- How exact-likelihood models score rare physical failures honestly.
+- How reversible two-way models score rare physical failures honestly.
 - Why raw video curation and compute bills decide which world models can scale.
-- Commercial tools for physics probing, uncertainty audits, and curated training flywheels.
+- Commercial tools for physics probing, uncertainty audits, and curated training pipelines.
 
 <!-- Speaker Notes: Welcome to Topic 10 on evaluating, verifying, and funding world models. Pretty video clips do not prove physical accuracy, sharp samples do not tell a planner when a future is impossible, and most robotics teams cannot afford to train a giant video model from scratch. All slides remain at claims_allowed: false until human review. -->
 
 ---
 
-# Judging and Paying for a World Model
+# Safe Robot Planning Requires Constant Object Size, Exact Crash Odds, and Shared Pretraining Bills
 
 - Suppose a video predictor draws a 10 cm steel block sliding across a table.
 - The picture can look sharp while the block shrinks to 7 cm or passes through a wall.
@@ -31,7 +31,7 @@ review_status: draft_awaiting_meaning_review
 
 ---
 
-# 1. Physics Adherence, Control-Systems Probing & Counterfactual Evaluation
+# 1. Command-Matched Physics Probes Catch Shrinking Cups and Four-Frame Lag Behind 95/100 Visual Scores
 
 - **Problem:** A robot orders "move right 10 cm," yet a predictor shrinks the cup to 7 cm or lags 4 frames. Visual sharpness still scores 95 out of 100.
 - **What Changes:** Suites map models to one shared command list (`WorldMark`) and grade size conservation, command lag, and room memory against real video.
@@ -46,7 +46,7 @@ review_status: draft_awaiting_meaning_review
 
 ---
 
-# 2. Exact-Likelihood Normalizing Flows as Probabilistic World Models
+# 2. Reversible Two-Way Layers Output Exact 0.01% Wall-Pass Scores Without Blurring Split Branches
 
 - **Problem:** A ball can bounce left (50%) or right (50%), while passing through a wall has 0.01% chance. Noise-cleaning video models cannot output that exact 0.01% score.
 - **What Changes:** Stack reversible two-way math layers shaped by real frame-to-frame actions so every state maps cleanly to simple random numbers and back.
@@ -61,7 +61,7 @@ review_status: draft_awaiting_meaning_review
 
 ---
 
-# 3. World Foundation Model Data Flywheels, Video Curation & Compute Walls
+# 3. Shared 200-Million-Clip Bases and 3.5x Smaller Transfer Models Cut Pretraining and Live Loop Costs
 
 - **Problem:** Training a 14B-weight predictor on 200M filtered clips exceeds most budgets. Raw web clips jump scenes every 3 seconds, and giant models stall live loops.
 - **What Changes:** Share open-weight base predictors trained on filtered clips (`Cosmos-Predict2.5`, 2B–14B) paired with 3.5x smaller transfer models (`Cosmos-Transfer2.5`).
@@ -76,10 +76,10 @@ review_status: draft_awaiting_meaning_review
 
 ---
 
-# Next 3–5 Year Horizon: Where the Field Is Headed
+# Next 3–5 Years: Command-Matched Physics Probes and Touch-Force Logs Replace Visual-Sharpness Charts
 
-- **Engineering Milestones:** Shared command-matched physics suites will replace visual-polish charts, reversible-layer scorers will reach 3D robot arms, and 3.5x smaller transfer models will hit live 10-frame-per-second loops.
-- **Walls That Move Next:** Shared open bases ease the 200-million-clip `waiting_or_movement` bill, shifting the main limit to missing touch-force logs (`information`) and private non-leaked physics probes (`incentive_or_proxy_gap`).
+- **Engineering Milestones:** Shared command-matched physics suites will replace visual-polish charts. Reversible-layer scorers will reach 3D robot arms, and 3.5x smaller transfer models will hit live 10-frame-per-second loops.
+- **Walls That Move Next:** Shared open bases ease the 200-million-clip `waiting_or_movement` bill. The main limit shifts to missing touch-force logs (`information`) and private non-leaked physics probes (`incentive_or_proxy_gap`).
 - **Measurable Debate Test:** Grade simulators on unseen physical push-and-grasp tasks with 0.01% crash scoring; matching real robot failure ranks settles the debate.
 - **What Stalls:** Visual-sharpness leaderboards lose buyer trust, and passive web-video scaling alone stalls on tight contact tasks that require exact force and torque readings.
 
@@ -89,7 +89,7 @@ review_status: draft_awaiting_meaning_review
 
 ---
 
-# Commercial & Product Opportunities
+# Adapting an Open Base for $250,000 Saves $4,750,000 Over $5,000,000 Scratch Video Pretraining
 
 - **Who Pays:** Warehouse robotics firms, factory automation builders, self-driving teams, and defense simulation buyers pay for safe simulator screening before hardware runs.
 - **Plain Unit Economics:** Suppose pretraining a 14B predictor from scratch costs $5,000,000 in chips and curation. Adapting an open base with a 3.5x smaller transfer model for $250,000 saves $4,750,000 (20x less).
@@ -102,7 +102,7 @@ review_status: draft_awaiting_meaning_review
 
 ---
 
-# Limits of This Talk
+# Scope Boundary: Draft Physics Probes Remain Early and Passive Video Cannot Replace Touch-Force Logs
 
 - **No Human-Approved Production Claims (`claims_allowed: false`):** All three subtopics remain in `draft_awaiting_meaning_review` pending independent human verification.
 - **No Universal Physics Benchmark Coverage:** Standardized command-matched physical probes remain costly and still trail fast-changing simulator interfaces.

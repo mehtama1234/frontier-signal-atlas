@@ -6,19 +6,19 @@ claims_allowed: false
 review_status: draft_awaiting_meaning_review
 ---
 
-# World Models in Production: Driving, Scientific & Digital Simulators
-## Where learned simulators help in driving, weather, and code—and where physics pushes back
+# Learned Simulators Speed Up Driving, Weather, and Code Tests Until Physics and Rules Push Back
+## Steering-reactive road scenes, 12-hour storm branches, and runnable code checkers hit strict real-world walls
 
 - How driving simulators test rare edge cases without putting test fleets at risk.
-- Where neural weather and cell models speed up forecasts while hitting conservation walls.
-- How executable code worlds give reasoning agents exact pass-fail feedback.
+- Where learned weather and cell models speed up forecasts while hitting conservation walls.
+- How runnable code worlds give reasoning agents exact pass-fail feedback.
 - Real deployment economics across automotive, climate, and enterprise software.
 
 <!-- Speaker Notes: Welcome to Topic 9 on production world models across driving, weather, and software tasks. Learned predictors are moving into real engineering stacks, yet each field hits a hard limit. All slides remain at claims_allowed: false until human review. -->
 
 ---
 
-# What a World Model Does
+# Virtual Trials Cut Ten-Million-Mile Road Risk Only When Predictors Obey Geometry, Energy, and Rules
 
 - A world model is a program that predicts what happens next after an action or over time.
 - Teams run thousands of virtual trials first instead of risking real cars or waiting hours for supercomputers.
@@ -33,7 +33,7 @@ review_status: draft_awaiting_meaning_review
 
 ---
 
-# 1. Autonomous Driving Neural Simulators & Counterfactual Long-Tail Testing
+# 1. Steering-Reactive Camera and Laser Simulators Stage Rare Hazards Without Ten Million Road Miles
 
 - **Problem:** A rare hazard occurring 1 time in 100,000 miles needs 10,000,000 miles for 100 logs. Replaying fixed video breaks if the car steers 3 meters left.
 - **What Changes:** Teams adapt a broad visual predictor to draw matched camera and 3D laser views controlled by steering, road maps, and text.
@@ -48,7 +48,7 @@ review_status: draft_awaiting_meaning_review
 
 ---
 
-# 2. Scientific & Multi-Scale World Models (Weather, Climate & Cellular Simulators)
+# 2. Stepping Twelve Hours Ahead and Sampling Separate Paths Keeps 120-mph Storms Sharp
 
 - **Problem:** A fine-grid solver stepping every 1 minute needs 14,400 steps for 10 days. Simple predictors average two 120 mph storm tracks into one 60 mph breeze.
 - **What Changes:** Teams train a multi-scale predictor on decades of weather records to step 12 hours at once (20 steps for 10 days) and draw separate paths.
@@ -63,7 +63,7 @@ review_status: draft_awaiting_meaning_review
 
 ---
 
-# 3. Digital, Code & Executable World Models for Reasoning Agents
+# 3. Running Five-Line Rule Code Catches Counting Slips That Smooth Prose Plans Hide
 
 - **Problem:** Suppose 4 boxes sit in room A and 3 move out. A text-only planner can write "2 remain" in smooth prose and build 9 broken steps on top.
 - **What Changes:** The agent writes runnable code for the domain rules and updates that code whenever real execution disagrees.
@@ -78,9 +78,9 @@ review_status: draft_awaiting_meaning_review
 
 ---
 
-# Next 3–5 Year Horizon: Where the Field Is Headed
+# Next 3–5 Years: Hybrid Predictors Pair Learned Speed With Hard Braking, Conservation, and Code Gates
 
-- **Engineering Milestones:** Driving simulators will link matched camera and 3D laser views to real brake physics, weather tools will add hard energy-balance layers, and software agents will auto-build runnable rule testers.
+- **Engineering Milestones:** Driving simulators will link matched camera and 3D laser views to real brake physics. Weather tools will add hard energy-balance layers, and software agents will auto-build runnable rule testers.
 - **Walls That Move Next:** Steering-controlled video eases rare-event `sample_support` gaps, shifting the wall to 3D contact accuracy and conservation checks (`boundary_constraint`).
 - **Measurable Debate Test:** Grade synthetic-trained driving planners on staged closed-track hazards and check multi-week weather runs for energy drift; beating replay-only baselines settles the debate.
 - **What Stalls:** Pure visual predictors without 3D laser checks stall on close-range crashes, and pure text planners without runnable code keep dropping basic counts over 10+ steps.
@@ -91,20 +91,20 @@ review_status: draft_awaiting_meaning_review
 
 ---
 
-# Commercial & Product Opportunities
+# Replacing 80% of Ten-Million-Mile Hazard Screening With a $500,000 Simulator Saves $7,500,000
 
 - **Who Pays:** Self-driving fleets, maritime and energy weather desks, logistics insurers, and enterprise software-testing teams pay to cut real-world trial costs and avoid rare disasters.
 - **Plain Unit Economics:** Suppose 10,000,000 test miles at $1 per mile cost $10,000,000. Replacing 80% of rare-hazard discovery with a $500,000 simulator saves $7,500,000 while keeping 2,000,000 track miles.
 - **Where Durable Value Sits:** Base video models commoditize; durable advantage sits in proprietary multi-sensor logs, verified physical rule engines, and regulator-accepted safety reports.
 - **Concrete Product Wedges:** Teams buy weather ensemble feeds and automated code-rule test harnesses, while top autonomous fleets build closed-loop driving simulators tied to their own vehicle logs.
 
-*Visual Cue: 2.5D Isometric Cutaway — $10M Road-Mile Cost vs. $500k Counterfactual Simulator + Focused Track Verification.*
+*Visual Cue: 2.5D Isometric Cutaway — $10M Road-Mile Cost vs. $500k Steering-Reactive Simulator + Focused Track Verification.*
 
 <!-- Speaker Notes: Vertical buyers pay for avoided physical risk and faster test cycles, not pretty videos. A ten-million-mile road campaign is far slower and costlier than targeted virtual hazards paired with closed-track checks. Durable companies own the rare-event logs, multi-sensor calibration, and hard rule verifiers. -->
 
 ---
 
-# Limits of This Talk
+# Scope Boundary: Draft Simulators Expand Coverage Without Replacing Closed-Track Safety or Conservation Laws
 
 - **No Human-Approved Production Claims (`claims_allowed: false`):** All three vertical subtopics remain in `draft_awaiting_meaning_review` pending independent human review.
 - **No Closed-Track Safety Certification:** Visual driving predictors expand test coverage but do not replace physical 3D sensor checks or real track tests.

@@ -6,8 +6,8 @@ claims_allowed: false
 review_status: draft_awaiting_meaning_review
 ---
 
-# Why Fast Chips Still Wait
-## Memory movement, power limits, and how modern hardware runs AI
+# Fast AI Calculators Sit Idle Because Moving Stored Numbers Takes Longer Than Math
+## Concrete silicon arithmetic across six chips, five system fixes, and fail-closed hardware safety
 
 - Why fast calculators sit idle while wires haul billions of stored numbers.
 - Real hardware arithmetic across six chips and five silicon families.
@@ -18,7 +18,7 @@ review_status: draft_awaiting_meaning_review
 
 ---
 
-# What Physically Happens When AI Writes One Word
+# Writing One Word Forces a Full 140 GB Wire Trip Across Chip Memory
 
 - An AI text program stores billions of fixed numbers.
 - A 70-billion-number program at 2 bytes per number holds **140 GB** in a large memory bank.
@@ -30,7 +30,7 @@ review_status: draft_awaiting_meaning_review
 
 ---
 
-# Real Catalog Numbers: Why the Calculator Sits Idle
+# Catalog Arithmetic Shows Single-User Word Writing Uses Just 0.34% of an H100 Calculator
 
 | Chip | Peak Math (TFLOP/s) | Wire Speed (TB/s) | Balance Point (Ops/Byte) | Single-Word Use |
 | --- | ---: | ---: | ---: | ---: |
@@ -48,9 +48,9 @@ review_status: draft_awaiting_meaning_review
 
 ---
 
-# Fix 1: Serving Live Users (`ElasticServe`)
+# Block Memory, Split Pools, and Traffic Cutoffs Stop Live Serving Queues From Stalling
 
-- **Problem:** Reserving `2,048` word slots for a `50`-word chat wastes `1,998` slots (**97%**); long prompts stall other users.
+- **Problem:** Reserving `2,048` word slots for a `50`-word chat wastes `1,998` slots (**97%**); long prompts stall other users (`ElasticServe`).
 - **Physical Fix 1:** Split saved chat notes into small `16`-word blocks; a `50`-word chat uses `4` blocks (`64` slots), cutting waste to `14` slots.
 - **Physical Fix 2:** Put long prompt reading and one-word writing on separate chip pools.
 - **Physical Fix 3:** Guess extra words ahead only during low traffic; turn guessing off at `24` users on H100 (`28` on B200) before queues build.
@@ -60,9 +60,9 @@ review_status: draft_awaiting_meaning_review
 
 ---
 
-# Fix 2: Shrinking Stored Numbers (`BitSmith`)
+# Outlier-Protected 4-Bit Rounding Cuts Chip Wire Traffic 4x Without Crushing Small Numbers
 
-- **Problem:** Normally each stored number uses 16 binary digits (`65,536` values); shrinking to 4 binary digits (`16` values, `0` to `15`) cuts wire data by **4x**.
+- **Problem:** Normally each stored number uses 16 binary digits (`65,536` values). Shrinking to 4 binary digits (`16` values) cuts wire data **4x** (`BitSmith`).
 - **Why It Is Hard:** Suppose 99 numbers sit in `0.01..0.50` and 1 spike hits `50.0`. Stretching `16` values across `0..50` makes steps `3.1` wide, rounding all 99 to `0`.
 - **Physical Fix 1:** Use `(x / 10) * (w * 10) = x * w` to shrink `50.0` down to `5.0` before rounding (`SmoothQuant` / `AWQ`).
 - **Physical Fix 2:** Move the worst spikes into a tiny 16-bit side list (`SVDQuant`) or scale every `16` numbers separately (`NVFP4`).
@@ -72,9 +72,9 @@ review_status: draft_awaiting_meaning_review
 
 ---
 
-# Fix 3: Tiny Edge & Sensor Chips (`TinyForge`)
+# Tiling Images Into 4x4 Squares Keeps Sensor Vision Inside 256 KB Without Crashing
 
-- **Problem:** A sensor chip (`cortex_m7_256kb`) has **1 MB** storage, only **256 KB** working memory, and no backup disk.
+- **Problem:** A sensor chip (`cortex_m7_256kb`) has **1 MB** storage, only **256 KB** working memory, and no backup disk (`TinyForge`).
 - **Why It Is Hard:** One early `128 x 128` image layer with `16` channels needs `128 * 128 * 16 = 262,144` bytes and crashes at byte `256,001`.
 - **Physical Fix 1:** Process early image layers in `4 x 4` pixel squares (`4 * 4 * 16 = 256` bytes at a time) instead of the whole image.
 - **Physical Fix 2:** Compile fixed machine code that reuses the same small scratch memory in place.
@@ -84,9 +84,9 @@ review_status: draft_awaiting_meaning_review
 
 ---
 
-# Fix 4: Multi-Chip Training Clusters (`ClusterCoPilot`)
+# Fast 900 GB/s Intra-Server Wires Must Hold Layer Sums While Slow Cables Carry Stage Handoffs
 
-- **Problem:** Training stores each fixed number, its step correction, and update history (~`16` bytes per number, or `16 GB` per billion numbers), overflowing one chip.
+- **Problem:** Training stores each fixed number, its step correction, and update history (~`16` bytes per number, or `16 GB` per billion numbers), overflowing one chip (`ClusterCoPilot`).
 - **Why It Is Hard:** Wires inside one server (`900 GB/s` on H100, `1800 GB/s` on B200) run **18x–36x faster** than cables between servers (`50 GB/s`).
 - **Physical Fix 1:** Keep frequent layer-by-layer sums strictly inside one server's fast `900 GB/s` wires.
 - **Physical Fix 2:** Send only slower stage handoffs and split update tables across `50 GB/s` inter-server cables.
@@ -96,9 +96,9 @@ review_status: draft_awaiting_meaning_review
 
 ---
 
-# Fix 5: Fast Image & Video Generation (`FastGen`)
+# Higher Frame Compression Cuts All-Pairs Image Checks 256x to Fit 32 GB Consumer GPUs
 
-- **Problem:** Comparing every piece of an image to every other piece grows as `N * N`; `4,096` pieces require `16,777,216` pair checks.
+- **Problem:** Comparing every piece of an image to every other piece grows as `N * N`; `4,096` pieces require `16,777,216` pair checks (`FastGen`).
 - **Why It Is Hard:** Simply shrinking resolution or dropping frames blurs sharp edges and creates video flicker.
 - **Physical Fix 1:** Compress each frame `32x` instead of `8x` before running the generator, cutting `4,096` pieces down to `256` and pairs to `65,536` (**256x** fewer).
 - **Physical Fix 2:** Replace all-pairs checks with linear-time or distance-decaying sparse checks.
@@ -108,7 +108,7 @@ review_status: draft_awaiting_meaning_review
 
 ---
 
-# Safety Before Actuation: Fail-Closed Preflight & Rollback
+# Seven Fail-Closed Preflight Gates and Automatic Canary Rollback Protect Live Hardware
 
 - **Fail-Closed Preflight:** Checks 7 governance gates before authorizing production execution; any missing gate returns `BLOCKED_FOR_PRODUCTION_ACCEPTANCE`.
 - **Governed Canary Rollout:** Snapshots live serving state, applies candidate thresholds, and probes real wait time.
@@ -119,7 +119,7 @@ review_status: draft_awaiting_meaning_review
 
 ---
 
-# Next 3–5 Year Horizon: Where Silicon & Serving Are Headed
+# Over 2027–2031, Wider 8 TB/s Wires and Block 4-Bit Silicon Outpace Raw Calculator Gains
 
 - **Wire Speed & 4-Bit Native Chips:** Memory wires jump from `3.35 TB/s` (`h100_sxm_80gb`) to `8.00 TB/s` (`b200_192gb`), pairing with native 4-bit scaling per `16` numbers.
 - **Inter-Server Links:** Fast intra-server buses (`1,800 GB/s`) outpace cross-server cables (`50 GB/s`), forcing multi-chip placement compilers to become mandatory.
@@ -131,7 +131,7 @@ review_status: draft_awaiting_meaning_review
 
 ---
 
-# Commercial & Product Opportunities
+# Hardware Compilers That Cut Serving Fleets 3x Pay Back Software Fees in Weeks
 
 - **Who Pays:** Cloud serving fleets, private enterprise clusters, consumer GPU developers, and battery-powered industrial sensor makers.
 - **Plain Unit Economics:** Suppose a `100`-chip cluster rents at `$3` per chip-hour (`$300` per hour, or `$216,000` per month). Cutting wire data `4x` and separating prompt pools can serve `3x` more users per chip, saving `$144,000` monthly.
@@ -143,7 +143,7 @@ review_status: draft_awaiting_meaning_review
 
 ---
 
-# Limits of This Talk
+# What This Hardware Track Does Not Prove Yet — And Which Live Gates Stay on Hold
 
 - **No Live GPU Cluster Acceptance Yet (`claims_allowed: false`):** All catalog math and canary rollouts are verified in local Zero-GPU rehearsal; live NVIDIA hardware calibration remains on `HOLD`.
 - **No Production OIDC Identity Provider Connected:** External operator/reviewer sign-in remains on `HOLD` (ready via `verify_oidc_readiness.py`).
