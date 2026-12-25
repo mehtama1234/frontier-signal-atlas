@@ -259,23 +259,23 @@ def capital_rotation_figure(n: int) -> str:
 
 def whitespace_quadrant_figure(n: int) -> str:
     """Handcrafted 2x2 Whitespace Map in house Coffee & Cream ink + rust style."""
-    svg = """<svg viewBox="0 0 640 340" role="img" aria-label="2x2 Startup Whitespace Quadrant Map" xmlns="http://www.w3.org/2000/svg" style="width:100%;height:auto;display:block;border-radius:8px;background:#faf6f0;border:1px solid #d5c7b4;">
-  <rect x="330" y="28" width="286" height="132" rx="6" fill="#b85d3b" fill-opacity="0.11" stroke="#b85d3b" stroke-width="1.4" stroke-dasharray="5 4"/>
-  <text x="473" y="47" text-anchor="middle" font-size="11" font-weight="700" fill="#a64b2a" font-family="-apple-system,BlinkMacSystemFont,Segoe UI,sans-serif">UNCLAIMED WHITESPACE (HIGH MOAT · LOW CROWDING)</text>
-  <line x1="64" y1="168" x2="616" y2="168" stroke="#8b7d72" stroke-width="1.2"/>
-  <line x1="330" y1="24" x2="330" y2="304" stroke="#8b7d72" stroke-width="1.2"/>
-  <text x="330" y="328" text-anchor="middle" font-size="11" font-weight="700" fill="#2c221e" font-family="-apple-system,BlinkMacSystemFont,Segoe UI,sans-serif">Thin Model Wrapper  ←   Hard Physical / Logical Wall Solved   →  Deep Technical Moat</text>
-  <text x="20" y="168" text-anchor="middle" font-size="11" font-weight="700" fill="#2c221e" transform="rotate(-90 20 168)" font-family="-apple-system,BlinkMacSystemFont,Segoe UI,sans-serif">Crowded  →  Unclaimed</text>
-  <text x="195" y="192" text-anchor="middle" font-size="10.5" fill="#66584f" font-family="-apple-system,BlinkMacSystemFont,Segoe UI,sans-serif">CROWDED COMMODITIES</text>
-  <circle cx="128" cy="224" r="6" fill="#8b7d72"/><text x="140" y="228" font-size="11.5" fill="#4f433b" font-family="-apple-system,sans-serif">Generic Chat Wrappers</text>
-  <circle cx="152" cy="252" r="6" fill="#8b7d72"/><text x="164" y="256" font-size="11.5" fill="#4f433b" font-family="-apple-system,sans-serif">Basic Prompt Filters</text>
-  <circle cx="136" cy="280" r="6" fill="#8b7d72"/><text x="148" y="284" font-size="11.5" fill="#4f433b" font-family="-apple-system,sans-serif">Raw GPU Rental &amp; Autocomplete</text>
-  <circle cx="382" cy="74" r="7" fill="#b85d3b"/><text x="394" y="78" font-size="11.5" font-weight="700" fill="#2c221e" font-family="-apple-system,sans-serif">Domain Pass-Fail Checkers</text>
-  <circle cx="496" cy="96" r="7" fill="#b85d3b"/><text x="508" y="100" font-size="11.5" font-weight="700" fill="#2c221e" font-family="-apple-system,sans-serif">Memory Routers</text>
-  <circle cx="372" cy="116" r="7" fill="#b85d3b"/><text x="384" y="120" font-size="11.5" font-weight="700" fill="#2c221e" font-family="-apple-system,sans-serif">Change-Authority Maps</text>
-  <circle cx="486" cy="138" r="7" fill="#b85d3b"/><text x="498" y="142" font-size="11.5" font-weight="700" fill="#2c221e" font-family="-apple-system,sans-serif">Tool Locks &amp; Audits</text>
-  <circle cx="376" cy="148" r="7" fill="#b85d3b"/><text x="388" y="152" font-size="11.5" font-weight="700" fill="#2c221e" font-family="-apple-system,sans-serif">Contact-Safe Robots</text>
-  <circle cx="458" cy="64" r="7" fill="#246a62"/><text x="470" y="68" font-size="11.5" font-weight="700" fill="#2c221e" font-family="-apple-system,sans-serif">Failed-Run Lab Loops</text>
+    svg = """<svg viewBox="0 0 640 345" role="img" aria-label="2x2 Startup Whitespace Quadrant Map" xmlns="http://www.w3.org/2000/svg" style="width:100%;height:auto;display:block;border-radius:8px;background:#faf6f0;border:1px solid #d5c7b4;">
+  <rect x="336" y="20" width="286" height="142" rx="6" fill="#b85d3b" fill-opacity="0.10" stroke="#b85d3b" stroke-width="1.4" stroke-dasharray="5 4"/>
+  <text x="479" y="37" text-anchor="middle" font-size="9.5" font-weight="700" fill="#a64b2a" font-family="-apple-system,BlinkMacSystemFont,Segoe UI,sans-serif">UNCLAIMED WHITESPACE (HIGH MOAT)</text>
+  <line x1="60" y1="172" x2="622" y2="172" stroke="#8b7d72" stroke-width="1.2"/>
+  <line x1="330" y1="20" x2="330" y2="306" stroke="#8b7d72" stroke-width="1.2"/>
+  <text x="330" y="330" text-anchor="middle" font-size="10.5" font-weight="700" fill="#2c221e" font-family="-apple-system,BlinkMacSystemFont,Segoe UI,sans-serif">Thin Model Wrapper  ←   Hard Physical / Logical Wall Solved   →  Deep Technical Moat</text>
+  <text x="20" y="172" text-anchor="middle" font-size="10.5" font-weight="700" fill="#2c221e" transform="rotate(-90 20 172)" font-family="-apple-system,BlinkMacSystemFont,Segoe UI,sans-serif">Crowded  →  Unclaimed</text>
+  <text x="192" y="196" text-anchor="middle" font-size="10" fill="#66584f" font-family="-apple-system,BlinkMacSystemFont,Segoe UI,sans-serif">CROWDED COMMODITIES</text>
+  <circle cx="114" cy="226" r="5.5" fill="#8b7d72"/><text x="126" y="230" font-size="11" fill="#4f433b" font-family="-apple-system,sans-serif">Generic Chat Wrappers</text>
+  <circle cx="136" cy="254" r="5.5" fill="#8b7d72"/><text x="148" y="258" font-size="11" fill="#4f433b" font-family="-apple-system,sans-serif">Basic Prompt Filters</text>
+  <circle cx="122" cy="282" r="5.5" fill="#8b7d72"/><text x="134" y="286" font-size="11" fill="#4f433b" font-family="-apple-system,sans-serif">Raw GPU Rental &amp; Autocomplete</text>
+  <circle cx="354" cy="58" r="5.5" fill="#246a62"/><text x="366" y="62" font-size="10.5" font-weight="700" fill="#2c221e" font-family="-apple-system,sans-serif">Failed-Run Lab Loops</text>
+  <circle cx="354" cy="82" r="5.5" fill="#b85d3b"/><text x="366" y="86" font-size="10.5" font-weight="700" fill="#2c221e" font-family="-apple-system,sans-serif">Domain Pass-Fail Checkers</text>
+  <circle cx="354" cy="106" r="5.5" fill="#b85d3b"/><text x="366" y="110" font-size="10.5" font-weight="700" fill="#2c221e" font-family="-apple-system,sans-serif">Change-Authority Maps</text>
+  <circle cx="354" cy="130" r="5.5" fill="#b85d3b"/><text x="366" y="134" font-size="10.5" font-weight="700" fill="#2c221e" font-family="-apple-system,sans-serif">Contact-Safe Robots</text>
+  <circle cx="498" cy="106" r="5.5" fill="#b85d3b"/><text x="510" y="110" font-size="10.5" font-weight="700" fill="#2c221e" font-family="-apple-system,sans-serif">Memory Routers</text>
+  <circle cx="498" cy="144" r="5.5" fill="#b85d3b"/><text x="510" y="148" font-size="10.5" font-weight="700" fill="#2c221e" font-family="-apple-system,sans-serif">Tool Locks &amp; Audits</text>
 </svg>"""
     return figure(svg, n, "Startup Whitespace Map: crowded commodities vs. unclaimed hard-wall moats", "Illustrative")
 
@@ -354,17 +354,17 @@ def moat_matrix_figure(n: int) -> str:
         bg = "#fffdf9" if idx % 2 == 0 else "#f6efe5"
         dots = []
         for col_i, score in enumerate((v1, v2, v3, v4)):
-            cx = 265 + col_i * 95
+            cx = 272 + col_i * 96
             fill = "#b85d3b" if score == 3 else ("#246a62" if score == 2 else "#d5c7b4")
             lbl = "Primary" if score == 3 else ("Support" if score == 2 else "Low")
             dots.append(f'<rect x="{cx - 34}" y="{y - 12}" width="68" height="22" rx="11" fill="{fill}" fill-opacity="0.18" stroke="{fill}"/><text x="{cx}" y="{y + 3}" text-anchor="middle" font-size="10.5" font-weight="700" fill="#2c221e" font-family="-apple-system,sans-serif">{lbl}</text>')
         y_rows.append(f'<rect x="16" y="{y - 20}" width="608" height="36" rx="4" fill="{bg}"/><text x="28" y="{y + 4}" font-size="11.5" font-weight="700" fill="#2c221e" font-family="-apple-system,sans-serif">{name}</text>{"".join(dots)}')
     svg = f"""<svg viewBox="0 0 640 315" role="img" aria-label="6-Category Moat and Patent Defensibility Matrix" xmlns="http://www.w3.org/2000/svg" style="width:100%;height:auto;display:block;border-radius:8px;background:#faf6f0;border:1px solid #d5c7b4;">
-  <text x="28" y="34" font-size="11" font-weight="700" fill="#66584f" font-family="-apple-system,sans-serif">STARTUP CATEGORY</text>
-  <text x="265" y="34" text-anchor="middle" font-size="10.5" font-weight="700" fill="#66584f" font-family="-apple-system,sans-serif">EXACT CHECKER</text>
-  <text x="360" y="34" text-anchor="middle" font-size="10.5" font-weight="700" fill="#66584f" font-family="-apple-system,sans-serif">HARDWARE/ENERGY</text>
-  <text x="455" y="34" text-anchor="middle" font-size="10.5" font-weight="700" fill="#66584f" font-family="-apple-system,sans-serif">FAILURE DATA</text>
-  <text x="550" y="34" text-anchor="middle" font-size="10.5" font-weight="700" fill="#66584f" font-family="-apple-system,sans-serif">PATENT / IP</text>
+  <text x="28" y="34" font-size="10.5" font-weight="700" fill="#66584f" font-family="-apple-system,sans-serif">STARTUP CATEGORY</text>
+  <text x="272" y="34" text-anchor="middle" font-size="10" font-weight="700" fill="#66584f" font-family="-apple-system,sans-serif">CHECKER</text>
+  <text x="368" y="34" text-anchor="middle" font-size="10" font-weight="700" fill="#66584f" font-family="-apple-system,sans-serif">HARDWARE</text>
+  <text x="464" y="34" text-anchor="middle" font-size="10" font-weight="700" fill="#66584f" font-family="-apple-system,sans-serif">FAIL DATA</text>
+  <text x="560" y="34" text-anchor="middle" font-size="10" font-weight="700" fill="#66584f" font-family="-apple-system,sans-serif">PATENT / IP</text>
   <line x1="16" y1="46" x2="624" y2="46" stroke="#d5c7b4" stroke-width="1"/>
   {"".join(y_rows)}
 </svg>"""
