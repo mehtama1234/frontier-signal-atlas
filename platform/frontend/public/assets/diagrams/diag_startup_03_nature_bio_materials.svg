@@ -1,0 +1,129 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 460" width="100%" height="auto">
+  <defs>
+    <marker id="arrEsp" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#3a2e26"/>
+    </marker>
+    <marker id="arrRust" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#9a4a22"/>
+    </marker>
+  </defs>
+
+  <!-- Page & Card Frame -->
+  <rect x="0" y="0" width="960" height="460" fill="#f3ede2"/>
+  <rect x="16" y="14" width="928" height="432" rx="10" fill="#fbf7f0" stroke="#8f7d69" stroke-width="1.2"/>
+
+  <!-- Header -->
+  <rect x="16" y="14" width="928" height="62" rx="10" fill="#ece4d5"/>
+  <rect x="16" y="64" width="928" height="12" fill="#ece4d5"/>
+  <line x1="16" y1="76" x2="944" y2="76" stroke="#8f7d69" stroke-width="1"/>
+
+  <rect x="34" y="28" width="108" height="22" rx="4" fill="#9a4a22"/>
+  <text x="88" y="43" text-anchor="middle" font-family="'JetBrains Mono', ui-monospace, monospace" font-size="10.5" font-weight="700" fill="#fbf7f0" letter-spacing="0.08em">VERTICAL 03</text>
+
+  <text x="156" y="43" font-family="'Source Serif 4', Georgia, serif" font-size="20" font-weight="700" fill="#2b2622">Nature, Climate, Bio &amp; Materials</text>
+  <text x="156" y="62" font-family="Inter, 'Helvetica Neue', Arial, sans-serif" font-size="12.5" fill="#5a5047">Built-in physics laws guide a fast surrogate screen into automated wet-lab tests and closed-loop learning</text>
+
+  <!-- Ground Plate -->
+  <rect x="34" y="92" width="892" height="298" rx="8" fill="#f3ede2" stroke="#ece4d5" stroke-width="1.2"/>
+
+  <!-- STAGE 1: Physics Laws Built In -->
+  <g transform="translate(50,126)">
+    <polygon points="12,172 182,172 194,184 24,184" fill="#3a2e26" fill-opacity="0.14"/>
+    <polygon points="4,16 178,16 186,8 12,8" fill="#ece4d5" stroke="#8f7d69" stroke-width="1.2"/>
+    <polygon points="178,16 186,8 186,164 178,172" fill="#8f7d69" stroke="#8f7d69" stroke-width="1.2"/>
+    <rect x="4" y="16" width="174" height="156" rx="4" fill="#fbf7f0" stroke="#3a2e26" stroke-width="1.4"/>
+
+    <!-- Icon: Crystal Lattice / Conservation -->
+    <rect x="20" y="32" width="142" height="42" rx="4" fill="#ece4d5"/>
+    <polygon points="91,37 107,46 107,60 91,69 75,60 75,46" fill="none" stroke="#3a2e26" stroke-width="1.8"/>
+    <circle cx="91" cy="37" r="3" fill="#9a4a22"/>
+    <circle cx="107" cy="46" r="3" fill="#3a2e26"/>
+    <circle cx="107" cy="60" r="3" fill="#3a2e26"/>
+    <circle cx="91" cy="69" r="3" fill="#9a4a22"/>
+    <circle cx="75" cy="60" r="3" fill="#3a2e26"/>
+    <circle cx="75" cy="46" r="3" fill="#3a2e26"/>
+
+    <text x="20" y="96" font-family="'JetBrains Mono', ui-monospace, monospace" font-size="9.5" font-weight="700" fill="#8f7d69">STEP 01 · PRIORS</text>
+    <text x="20" y="114" font-family="'Source Serif 4', Georgia, serif" font-size="15" font-weight="700" fill="#2b2622">Physics Laws Built In</text>
+    <text x="20" y="134" font-family="Inter, 'Helvetica Neue', Arial, sans-serif" font-size="11.5" fill="#5a5047">Mass balance, energy &amp;</text>
+    <text x="20" y="149" font-family="Inter, 'Helvetica Neue', Arial, sans-serif" font-size="11.5" fill="#5a5047">symmetry rules block</text>
+    <text x="20" y="164" font-family="Inter, 'Helvetica Neue', Arial, sans-serif" font-size="11.5" fill="#5a5047">impossible designs</text>
+  </g>
+
+  <line x1="242" y1="218" x2="270" y2="218" stroke="#3a2e26" stroke-width="2.2" marker-end="url(#arrEsp)"/>
+
+  <!-- STAGE 2: Fast Surrogate Screen -->
+  <g transform="translate(274,126)">
+    <polygon points="12,172 182,172 194,184 24,184" fill="#3a2e26" fill-opacity="0.16"/>
+    <polygon points="4,16 178,16 186,8 12,8" fill="#e3b98f" stroke="#3a2e26" stroke-width="1.2"/>
+    <polygon points="178,16 186,8 186,164 178,172" fill="#8f7d69" stroke="#3a2e26" stroke-width="1.2"/>
+    <rect x="4" y="16" width="174" height="156" rx="4" fill="#fbf7f0" stroke="#3a2e26" stroke-width="1.5"/>
+
+    <!-- Icon: Funnel / Sieve -->
+    <rect x="20" y="32" width="142" height="42" rx="4" fill="#ece4d5"/>
+    <polygon points="62,38 120,38 99,55 99,68 83,68 83,55" fill="#e3b98f" stroke="#3a2e26" stroke-width="1.5"/>
+    <circle cx="76" cy="43" r="2" fill="#3a2e26"/>
+    <circle cx="91" cy="45" r="2" fill="#9a4a22"/>
+    <circle cx="105" cy="42" r="2" fill="#3a2e26"/>
+
+    <text x="20" y="96" font-family="'JetBrains Mono', ui-monospace, monospace" font-size="9.5" font-weight="700" fill="#8f7d69">STEP 02 · SCREEN</text>
+    <text x="20" y="114" font-family="'Source Serif 4', Georgia, serif" font-size="15" font-weight="700" fill="#2b2622">Fast Surrogate Screen</text>
+    <text x="20" y="134" font-family="Inter, 'Helvetica Neue', Arial, sans-serif" font-size="11.5" fill="#5a5047">Scores millions of</text>
+    <text x="20" y="149" font-family="Inter, 'Helvetica Neue', Arial, sans-serif" font-size="11.5" fill="#5a5047">candidates in minutes</text>
+    <text x="20" y="164" font-family="Inter, 'Helvetica Neue', Arial, sans-serif" font-size="11.5" fill="#5a5047">to pick top test batch</text>
+  </g>
+
+  <line x1="466" y1="218" x2="494" y2="218" stroke="#9a4a22" stroke-width="2.4" marker-end="url(#arrRust)"/>
+
+  <!-- STAGE 3: Automated Wet-Lab Test (FOCAL RUST 2.5D PLATE) -->
+  <g transform="translate(498,126)">
+    <polygon points="12,172 182,172 194,184 24,184" fill="#3a2e26" fill-opacity="0.20"/>
+    <polygon points="4,16 178,16 186,8 12,8" fill="#e3b98f" stroke="#9a4a22" stroke-width="1.3"/>
+    <polygon points="178,16 186,8 186,164 178,172" fill="#9a4a22" stroke="#3a2e26" stroke-width="1.2"/>
+    <rect x="4" y="16" width="174" height="156" rx="4" fill="#fbf7f0" stroke="#9a4a22" stroke-width="2"/>
+
+    <!-- Icon: Wet-Lab Flask + Assay Plate -->
+    <rect x="20" y="32" width="142" height="42" rx="4" fill="#ece4d5" stroke="#9a4a22" stroke-width="1"/>
+    <path d="M84,37 L98,37 L98,46 L108,65 L74,65 L84,46 Z" fill="#fbf7f0" stroke="#3a2e26" stroke-width="1.5"/>
+    <path d="M78,57 L104,57 L107,64 L75,64 Z" fill="#9a4a22"/>
+    <circle cx="88" cy="53" r="1.8" fill="#9a4a22"/>
+    <circle cx="94" cy="49" r="1.5" fill="#9a4a22"/>
+
+    <text x="20" y="96" font-family="'JetBrains Mono', ui-monospace, monospace" font-size="9.5" font-weight="700" fill="#9a4a22">STEP 03 · GROUND TRUTH</text>
+    <text x="20" y="114" font-family="'Source Serif 4', Georgia, serif" font-size="15" font-weight="700" fill="#2b2622">Automated Wet-Lab</text>
+    <text x="20" y="134" font-family="Inter, 'Helvetica Neue', Arial, sans-serif" font-size="11.5" fill="#5a5047">Robotic synthesis &amp; real</text>
+    <text x="20" y="149" font-family="Inter, 'Helvetica Neue', Arial, sans-serif" font-size="11.5" fill="#5a5047">assays verify yield, safety,</text>
+    <text x="20" y="164" font-family="Inter, 'Helvetica Neue', Arial, sans-serif" font-size="11.5" fill="#5a5047">&amp; stability in reality</text>
+  </g>
+
+  <line x1="690" y1="218" x2="718" y2="218" stroke="#3a2e26" stroke-width="2.4" marker-end="url(#arrEsp)"/>
+
+  <!-- STAGE 4: Closed-Loop Update (ESPRESSO OUTPUT PLATE) -->
+  <g transform="translate(722,126)">
+    <polygon points="12,172 178,172 190,184 24,184" fill="#3a2e26" fill-opacity="0.22"/>
+    <polygon points="4,16 174,16 182,8 12,8" fill="#5a5047" stroke="#2b2622" stroke-width="1.2"/>
+    <polygon points="174,16 182,8 182,164 174,172" fill="#2b2622" stroke="#2b2622" stroke-width="1.2"/>
+    <rect x="4" y="16" width="170" height="156" rx="4" fill="#3a2e26" stroke="#2b2622" stroke-width="1.5"/>
+
+    <!-- Icon: Closed Loop Cycle -->
+    <rect x="20" y="32" width="138" height="42" rx="4" fill="#2b2622" stroke="#e3b98f" stroke-width="1"/>
+    <path d="M76,53 A13,13 0 1,1 96,63" fill="none" stroke="#e3b98f" stroke-width="2.2" stroke-linecap="round"/>
+    <polygon points="94,58 101,64 93,67" fill="#e3b98f"/>
+
+    <text x="20" y="96" font-family="'JetBrains Mono', ui-monospace, monospace" font-size="9.5" font-weight="700" fill="#e3b98f">STEP 04 · LEARN</text>
+    <text x="20" y="114" font-family="'Source Serif 4', Georgia, serif" font-size="15" font-weight="700" fill="#f3ede2">Closed-Loop Update</text>
+    <text x="20" y="134" font-family="Inter, 'Helvetica Neue', Arial, sans-serif" font-size="11.5" fill="#ece4d5">Real lab hits &amp; failures</text>
+    <text x="20" y="149" font-family="Inter, 'Helvetica Neue', Arial, sans-serif" font-size="11.5" fill="#ece4d5">retrain the surrogate for</text>
+    <text x="20" y="164" font-family="Inter, 'Helvetica Neue', Arial, sans-serif" font-size="11.5" fill="#ece4d5">the next discovery cycle</text>
+  </g>
+
+  <!-- Return Loop -->
+  <path d="M810,312 L810,354 L365,354 L365,314" fill="none" stroke="#9a4a22" stroke-width="2" stroke-dasharray="5 4" marker-end="url(#arrRust)"/>
+  <rect x="470" y="342" width="236" height="22" rx="4" fill="#fbf7f0" stroke="#9a4a22" stroke-width="1.1"/>
+  <text x="588" y="357" text-anchor="middle" font-family="Inter, 'Helvetica Neue', Arial, sans-serif" font-size="11" font-weight="600" fill="#9a4a22">Active learning picks next batch</text>
+
+  <!-- Footer -->
+  <rect x="34" y="406" width="892" height="28" rx="5" fill="#3a2e26"/>
+  <text x="48" y="424" font-family="'JetBrains Mono', ui-monospace, monospace" font-size="10.5" font-weight="700" fill="#e3b98f">FUNDAMENTAL LIMIT</text>
+  <text x="184" y="424" font-family="Inter, 'Helvetica Neue', Arial, sans-serif" font-size="11.5" fill="#f3ede2">Sample support — physical lab tests are slow and costly, so physics rules &amp; active loops stretch every assay.</text>
+</svg>

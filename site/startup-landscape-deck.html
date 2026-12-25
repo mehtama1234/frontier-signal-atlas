@@ -202,8 +202,31 @@
     }
     .diagram-cap {
       font-family: ui-monospace, monospace;
-      font-size: 0.72rem;
+      font-size: 0.7rem;
       color: var(--quiet);
+      line-height: 1.3;
+    }
+    .visual-plate {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 10px;
+      align-items: stretch;
+    }
+    .visual-plate .diagram-frame {
+      justify-content: space-between;
+    }
+    .visual-plate .plate-label {
+      font-family: ui-monospace, monospace;
+      font-size: 0.68rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      color: var(--rust);
+      margin: 0;
+    }
+    .right-stack {
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
     }
 
     .stat-row {
@@ -381,25 +404,38 @@
     <section class="slide" data-slide="4">
       <div>
         <div class="slide-head">
-          <p class="kicker">Vertical 1 of 6 · boundary_constraint</p>
+          <p class="kicker">Vertical 1 of 6 · boundary_constraint &amp; feedback_or_delay</p>
           <span class="slide-num">Slide 4 of 14</span>
         </div>
         <h2>Energy, Grid &amp; Storage Control</h2>
         <div class="cols-2">
           <div class="cols-5-grid">
-            <div class="box"><p class="box-label">Problem Being Solved</p><p>AI data centers and volatile renewables hit utility wait queues, heatwave spikes, and cascading feeder trips.</p></div>
-            <div class="box"><p class="box-label">SOTA Tech Today</p><p>Decision-focused prescriptive control with asymmetric shortage loss, 800 VDC rack orchestration, and lag-1 variance cascade monitors (13.4-step warning lead).</p></div>
-            <div class="box"><p class="box-label">Patent &amp; IP Patterns</p><p>Weather-coupled thermal sizing, Lyapunov stability bounds (guaranteed safe operating regions), and online cascade early-warning triggers.</p></div>
-            <div class="box accent"><p class="box-label">Unique Value Proposition &amp; Gaps</p><p>Cuts cooling build spend 15–20% under &lt;0.001 outage SLA. <strong>Gap:</strong> 30% false-alarm rate under exogenous shocks needs calibration.</p></div>
-            <div class="box" style="grid-column:1 / -1;"><p class="box-label">Next 3–5 Years (2027–2030)</p><p>Grid operators and hyperscalers move from static forecast dashboards to closed-loop 800 VDC microgrid dispatch certified by physics-bounded safety controllers.</p></div>
+            <div class="box"><p class="box-label">Problem Being Solved</p><p>AI data centers and renewables hit utility queues, heatwaves, and feeder trips. Symmetric forecast error (MSE) under-weights rare shortage spikes.</p></div>
+            <div class="box"><p class="box-label">SOTA Tech Today</p><p>Decision-focused asymmetric shortage loss, 800 VDC rack dispatch, and lag-1 cascade monitors (13.4-step warning lead; 0.905 vs. 0.186 signal).</p></div>
+            <div class="box"><p class="box-label">Patent &amp; IP Landscape</p><p>Site-specific thermal sizing, Lyapunov capture-basin stability bounds, functional uncoupling, and online order-parameter variance triggers.</p></div>
+            <div class="box"><p class="box-label">Open Research Gaps</p><p>30% false-alarm rate under exogenous shocks (at the 30% kill ceiling), sparse-graph latency violating all-to-all thresholds, and operator compliance.</p></div>
           </div>
-          <div class="diagram-frame">
-            <img src="assets/diagrams/diag_startup_01_energy_grid.svg" alt="Energy, Grid and Storage Control Architecture" />
-            <div class="diagram-cap">Measured: 0.905 vs 0.186 cascade autocorrelation (13.4-step lead).</div>
+          <div class="right-stack">
+            <div class="visual-plate">
+              <div class="diagram-frame">
+                <p class="plate-label">Physical Topology (2.5D)</p>
+                <img src="assets/illustrations/iso_energy_grid.jpg" alt="Isometric Energy Grid and 800 VDC Data Center Control" />
+                <div class="diagram-cap">800 VDC rack, storage, and thermal loop.</div>
+              </div>
+              <div class="diagram-frame">
+                <p class="plate-label">Control Architecture (SVG)</p>
+                <img src="assets/diagrams/diag_startup_01_energy_grid.svg" alt="Energy, Grid and Storage Control Architecture" />
+                <div class="diagram-cap">0.905 vs 0.186 cascade autocorrelation.</div>
+              </div>
+            </div>
+            <div class="box accent">
+              <p class="box-label">UVP &amp; Next 3–5 Years (2027–2030)</p>
+              <p>Cuts cooling build spend 15–20% under &lt;0.001 outage SLA. Operators shift from static dashboards to closed-loop 800 VDC dispatch certified by physics-bounded safety controllers.</p>
+            </div>
           </div>
         </div>
       </div>
-      <div class="notes"><strong>Speaker Notes:</strong> Symmetric forecast error (MSE) fails on the grid because a 1% heatwave miss causes an outage. Asymmetric decision loss + cascade monitors fix this.</div>
+      <div class="notes"><strong>Speaker Notes:</strong> Symmetric forecast error (MSE) fails on the grid because a 1% heatwave miss causes an outage. Asymmetric decision loss + cascade monitors fix this, though the 30% exogenous shock false-alarm rate remains an active calibration gap.</div>
       <div class="slide-foot"><span>Vertical 1 · Energy, Grid &amp; Storage Control</span><span>Slide 4 / 14</span></div>
     </section>
 
@@ -413,19 +449,32 @@
         <h2>Physical Sensing &amp; Edge AI</h2>
         <div class="cols-2">
           <div class="cols-5-grid">
-            <div class="box"><p class="box-label">Problem Being Solved</p><p>Microcontrollers have 256 KB on-chip SRAM (fast local chip memory), while real sensors carry 12%+ measurement noise.</p></div>
+            <div class="box"><p class="box-label">Problem Being Solved</p><p>Microcontrollers cap on-chip SRAM at 256 KB—static weight pruning still overflows live activation buffers—while field sensors carry 12%+ noise.</p></div>
             <div class="box"><p class="box-label">SOTA Tech Today</p><p>Patch-sliced SRAM execution with ahead-of-time codegen, plus invariant-filtered sparse equation discovery (85% exact ID vs. 54% weak-form SINDy).</p></div>
-            <div class="box"><p class="box-label">Patent &amp; IP Patterns</p><p>Compiler-scheduled patch-tile memory layouts for tiny SRAM and topological/frame-invariance filters that reject spurious sensor equations.</p></div>
-            <div class="box accent"><p class="box-label">Unique Value Proposition &amp; Gaps</p><p>Runs high-resolution vision and physics ID locally with zero cloud delay. <strong>Gap:</strong> Co-designing sensor calibration with dynamic drift in harsh fields.</p></div>
-            <div class="box" style="grid-column:1 / -1;"><p class="box-label">Next 3–5 Years (2027–2030)</p><p>Commoditized cloud vision APIs lose industrial edge deployments to compiled, SRAM-pinned firmware that discovers and tracks equipment physics on-device.</p></div>
+            <div class="box"><p class="box-label">Patent &amp; IP Landscape</p><p>Compiler-scheduled patch-tile activation memory layouts for sub-MB SRAM and post-regression topological/frame-invariance equation filters.</p></div>
+            <div class="box"><p class="box-label">Open Research Gaps</p><p>Noisy numerical differentiation, missing nonlinear library terms, unmeasured external controls, and multi-year outdoor calibration drift.</p></div>
           </div>
-          <div class="diagram-frame">
-            <img src="assets/diagrams/diag_startup_02_sensing_edge.svg" alt="Physical Sensing and Edge AI Architecture" />
-            <div class="diagram-cap">Measured: 85% vs 54% exact equation recovery (+31 pts) at 12% noise.</div>
+          <div class="right-stack">
+            <div class="visual-plate">
+              <div class="diagram-frame">
+                <p class="plate-label">Edge Hardware (2.5D)</p>
+                <img src="assets/illustrations/iso_sensing_edge.jpg" alt="Isometric Physical Sensing and 256 KB SRAM Edge AI" />
+                <div class="diagram-cap">On-device sensing inside 256 KB SRAM.</div>
+              </div>
+              <div class="diagram-frame">
+                <p class="plate-label">Execution &amp; ID Flow (SVG)</p>
+                <img src="assets/diagrams/diag_startup_02_sensing_edge.svg" alt="Physical Sensing and Edge AI Architecture" />
+                <div class="diagram-cap">85% vs 54% exact recovery (+31 pts).</div>
+              </div>
+            </div>
+            <div class="box accent">
+              <p class="box-label">UVP &amp; Next 3–5 Years (2027–2030)</p>
+              <p>Runs high-resolution vision and physics ID locally with zero cloud delay. Compiled, SRAM-pinned firmware replaces cloud vision wrappers in industrial equipment.</p>
+            </div>
           </div>
         </div>
       </div>
-      <div class="notes"><strong>Speaker Notes:</strong> Highlight the 256 KB SRAM ceiling: standard layer-by-layer interpreters overflow memory; patch-slicing + ahead-of-time codegen fits inside hardware limits.</div>
+      <div class="notes"><strong>Speaker Notes:</strong> Highlight the 256 KB SRAM ceiling: pruning weights alone fails if peak live activation buffers exceed SRAM; patch-slicing + ahead-of-time codegen fits inside hardware limits.</div>
       <div class="slide-foot"><span>Vertical 2 · Physical Sensing &amp; Edge AI</span><span>Slide 5 / 14</span></div>
     </section>
 
@@ -439,15 +488,28 @@
         <h2>Nature, Climate, Bio &amp; Materials</h2>
         <div class="cols-2">
           <div class="cols-5-grid">
-            <div class="box"><p class="box-label">Problem Being Solved</p><p>Generative crystal and molecule models propose candidates that look stable on paper but fail to synthesize in real furnaces or wet labs.</p></div>
-            <div class="box"><p class="box-label">SOTA Tech Today</p><p>E(3)-equivariant geometric priors (models that respect 3D rotation/translation), DFT (atom-bonding solver) pre-screens, and active pass+fail wet-lab verifiers.</p></div>
-            <div class="box"><p class="box-label">Patent &amp; IP Patterns</p><p>Closed-loop robotic synthesis recipes and proprietary negative-result datasets logging exact furnace/assay failure modes.</p></div>
-            <div class="box accent"><p class="box-label">Unique Value Proposition &amp; Gaps</p><p>Lifts physical hits from 16 to 35 per 100 runs (2.19x). <strong>Gap:</strong> Multi-scale cellular and long-horizon climate PDE surrogates still drift on rare extremes.</p></div>
-            <div class="box" style="grid-column:1 / -1;"><p class="box-label">Next 3–5 Years (2027–2030)</p><p>Public crystal/protein generators commoditize; proprietary value concentrates in automated wet-lab loops that own both synthesis failures and validated recipes.</p></div>
+            <div class="box"><p class="box-label">Problem Being Solved</p><p>Candidate generation scaled 10,000x faster than DFT and furnace verification; open-loop AI proposals fail to synthesize in real wet labs.</p></div>
+            <div class="box"><p class="box-label">SOTA Tech Today</p><p>E(3)-equivariant 3D priors, DFT pre-screens, and active pass+fail wet-lab verifiers lifting physical hits from 16 to 35 per 100 runs (2.19x).</p></div>
+            <div class="box"><p class="box-label">Patent &amp; IP Landscape</p><p>Composition-of-matter claims on verified hits, closed-loop robotic synthesis recipes, and proprietary negative-result failure datasets.</p></div>
+            <div class="box"><p class="box-label">Open Research Gaps</p><p>Robotic assay friction (powder clumping, contaminated pipettes, ambiguous XRD spectra) and PDE climate surrogates breaking on rare extremes.</p></div>
           </div>
-          <div class="diagram-frame">
-            <img src="assets/diagrams/diag_startup_03_nature_bio_materials.svg" alt="Nature, Climate, Bio and Materials Closed-Loop Discovery" />
-            <div class="diagram-cap">Measured: 35/100 vs 16/100 physical synthesis hits (2.19x lift).</div>
+          <div class="right-stack">
+            <div class="visual-plate">
+              <div class="diagram-frame">
+                <p class="plate-label">Wet-Lab Loop (2.5D)</p>
+                <img src="assets/illustrations/iso_nature_bio.jpg" alt="Isometric Self-Driving Wet Lab and Crystal Synthesis" />
+                <div class="diagram-cap">Robotic synthesis + furnace verification.</div>
+              </div>
+              <div class="diagram-frame">
+                <p class="plate-label">Closed-Loop Pipeline (SVG)</p>
+                <img src="assets/diagrams/diag_startup_03_nature_bio_materials.svg" alt="Nature, Climate, Bio and Materials Closed-Loop Discovery" />
+                <div class="diagram-cap">35/100 vs 16/100 physical hits (2.19x).</div>
+              </div>
+            </div>
+            <div class="box accent">
+              <p class="box-label">UVP &amp; Next 3–5 Years (2027–2030)</p>
+              <p>More than doubles physical hit rate per lab run. Public generators commoditize while value concentrates in automated labs owning failure logs and validated recipes.</p>
+            </div>
           </div>
         </div>
       </div>
@@ -465,19 +527,32 @@
         <h2>Industrial Robotics &amp; World Models</h2>
         <div class="cols-2">
           <div class="cols-5-grid">
-            <div class="box"><p class="box-label">Problem Being Solved</p><p>50-step diffusion policies are too slow for contact control, rigid arms jam on insertion, and 2D video world models drift over 30 seconds.</p></div>
-            <div class="box"><p class="box-label">SOTA Tech Today</p><p>4-step straight optimal-transport flow + force-yielding impedance (Kp=500), 3D point-scaffold world anchors (0.42 m vs. 1.92 m drift), and adaptive horizon MPC (H=6).</p></div>
-            <div class="box"><p class="box-label">Patent &amp; IP Patterns</p><p>Hybrid neural-physics contact guards, 2 Hz asynchronous conservation probes (catching 84% of contact hallucinations), and SE(2)-equivariant Koopman control lifts.</p></div>
-            <div class="box accent"><p class="box-label">Unique Value Proposition &amp; Gaps</p><p>12.5x faster policy with 0/200 jams (down from 174/200) and 0% boundary crash. <strong>Gap:</strong> Bridging tactile/force telemetry across diverse factory tooling.</p></div>
-            <div class="box" style="grid-column:1 / -1;"><p class="box-label">Next 3–5 Years (2027–2030)</p><p>Pure video-only world models fail safety sign-off; winners pair 3D geometric scaffolds with force-compliant real-time controllers for zero-shot factory transfer.</p></div>
+            <div class="box"><p class="box-label">Problem Being Solved</p><p>50-step diffusion policies lag contact loops, rigid arms jam (174/200 at 100 N), and 2D video world models drift 1.92 m over 30 seconds.</p></div>
+            <div class="box"><p class="box-label">SOTA Tech Today</p><p>4-step OT flow (12.5x faster) + compliant impedance (Kp=500, 0/200 jams), 3D point-scaffold anchors (0.42 m drift), and adaptive MPC (0% crash).</p></div>
+            <div class="box"><p class="box-label">Patent &amp; IP Landscape</p><p>Hybrid neural-physics contact guards, 2 Hz conservation probes (84% hallucination catch at 10% overhead), and SE(2)-Koopman lifts (0.11 vs. 0.49 MSE).</p></div>
+            <div class="box"><p class="box-label">Open Research Gaps</p><p>Finite Koopman dictionary truncation under payload shifts, flow-path curvature vs. autoencoder detail loss, and cross-tooling tactile calibration.</p></div>
           </div>
-          <div class="diagram-frame">
-            <img src="assets/diagrams/diag_startup_04_robotics_world_models.svg" alt="Industrial Robotics and World Models Architecture" />
-            <div class="diagram-cap">Measured: 0/200 jams (vs 174/200), 12.5x speedup, 4.5x lower 3D drift.</div>
+          <div class="right-stack">
+            <div class="visual-plate">
+              <div class="diagram-frame">
+                <p class="plate-label">Physical Cell (2.5D)</p>
+                <img src="assets/illustrations/iso_robotics_world.jpg" alt="Isometric Industrial Robotics and 3D World Model Cell" />
+                <div class="diagram-cap">Force-compliant arm + 3D point scaffold.</div>
+              </div>
+              <div class="diagram-frame">
+                <p class="plate-label">Control &amp; Guard Loop (SVG)</p>
+                <img src="assets/diagrams/diag_startup_04_robotics_world_models.svg" alt="Industrial Robotics and World Models Architecture" />
+                <div class="diagram-cap">0/200 jams, 12.5x speed, 4.5x lower drift.</div>
+              </div>
+            </div>
+            <div class="box accent">
+              <p class="box-label">UVP &amp; Next 3–5 Years (2027–2030)</p>
+              <p>Delivers zero-jam contact control inside 190 ms loops. Pure 2D video models fail safety sign-off; winners pair 3D scaffolds with force-compliant controllers.</p>
+            </div>
           </div>
         </div>
       </div>
-      <div class="notes"><strong>Speaker Notes:</strong> Notice the three compounding wins in bet-results.json: 12.5x policy speedup, 100% contact jam drop, and 4.5x lower 3D spatial drift.</div>
+      <div class="notes"><strong>Speaker Notes:</strong> Notice the compounding wins in bet-results.json: 12.5x policy speedup, 100% contact jam drop, 84% conservation-probe catch, and 4.5x lower 3D spatial drift.</div>
       <div class="slide-foot"><span>Vertical 4 · Industrial Robotics &amp; World Models</span><span>Slide 7 / 14</span></div>
     </section>
 
@@ -491,15 +566,28 @@
         <h2>AI Infrastructure &amp; Memory Fabric</h2>
         <div class="cols-2">
           <div class="cols-5-grid">
-            <div class="box"><p class="box-label">Problem Being Solved</p><p>Fast compute chips sit idle waiting on narrow high-bandwidth memory (HBM) wires, driving up serving latency and 30-turn agent token bills.</p></div>
-            <div class="box"><p class="box-label">SOTA Tech Today</p><p>IO-aware SRAM tiling, W4A4 4-bit quantization, prefix-sharing KV-cache trees (5x branches in 64k VRAM), and regime-aware prefill/decode routers (665 tok/s/GPU).</p></div>
-            <div class="box"><p class="box-label">Patent &amp; IP Patterns</p><p>Roofline-fused attention kernels, disaggregated RLVR KV-fabrics (1.95x rollouts/GPU-hr), and prefix-stable caching cutting 30-turn cost by 84.7%.</p></div>
-            <div class="box accent"><p class="box-label">Unique Value Proposition &amp; Gaps</p><p>Lifts pass@budget from 52.4% to 97.6% in fixed VRAM. <strong>Gap:</strong> Cross-vendor compiler portability and dynamic staleness bounds in async RL queues.</p></div>
-            <div class="box" style="grid-column:1 / -1;"><p class="box-label">Next 3–5 Years (2027–2030)</p><p>Generic inference APIs face margin compression; memory-fabric startups win by cutting enterprise cost-per-verified-task 3x–6x inside existing GPU clusters.</p></div>
+            <div class="box"><p class="box-label">Problem Being Solved</p><p>Compute cores stall on narrow HBM wires while uncached 30-turn agent loops and static serving inflate GPU bills and P99 tail latency.</p></div>
+            <div class="box"><p class="box-label">SOTA Tech Today</p><p>IO-aware SRAM tiling, W4A4/W4A8KV4 quantization, prefix-sharing KV trees (60 vs. 12 branches in 64k VRAM), and regime-aware PD routers (665 tok/s/GPU).</p></div>
+            <div class="box"><p class="box-label">Patent &amp; IP Landscape</p><p>Roofline-fused kernels, disaggregated RLVR KV-fabrics (1.95x rollouts/GPU-hr, 14.5% transfer), and prefix-stable caching (-84.7% 30-turn cost).</p></div>
+            <div class="box"><p class="box-label">Open Research Gaps</p><p>Million-token KV eviction without hurting recall, speculation saturation at batch &gt;= 32, uncalibrated low-bit code degradation, and async RL staleness.</p></div>
           </div>
-          <div class="diagram-frame">
-            <img src="assets/diagrams/diag_startup_05_ai_infra_memory.svg" alt="AI Infrastructure and Memory Fabric Architecture" />
-            <div class="diagram-cap">Measured: 665 vs 410 tok/s/GPU, 5x branches in 64k VRAM, -84.7% token cost.</div>
+          <div class="right-stack">
+            <div class="visual-plate">
+              <div class="diagram-frame">
+                <p class="plate-label">Memory Fabric (2.5D)</p>
+                <img src="assets/illustrations/iso_ai_infra_memory.jpg" alt="Isometric AI Infrastructure HBM and SRAM Memory Fabric" />
+                <div class="diagram-cap">HBM-to-SRAM tiling &amp; prefix KV fabric.</div>
+              </div>
+              <div class="diagram-frame">
+                <p class="plate-label">Serving Topology (SVG)</p>
+                <img src="assets/diagrams/diag_startup_05_ai_infra_memory.svg" alt="AI Infrastructure and Memory Fabric Architecture" />
+                <div class="diagram-cap">665 tok/s/GPU, 5x branches, -84.7% cost.</div>
+              </div>
+            </div>
+            <div class="box accent">
+              <p class="box-label">UVP &amp; Next 3–5 Years (2027–2030)</p>
+              <p>Lifts pass@budget from 52.4% to 97.6% in fixed VRAM. Generic inference APIs compress; memory-fabric startups cut cost-per-verified-task 3x–6x.</p>
+            </div>
           </div>
         </div>
       </div>
@@ -511,21 +599,34 @@
     <section class="slide" data-slide="9">
       <div>
         <div class="slide-head">
-          <p class="kicker">Vertical 6 of 6 · incentive_or_proxy_gap</p>
+          <p class="kicker">Vertical 6 of 6 · incentive_or_proxy_gap &amp; boundary_constraint</p>
           <span class="slide-num">Slide 9 of 14</span>
         </div>
         <h2>Autonomous Software &amp; Verifiable Agents</h2>
         <div class="cols-2">
           <div class="cols-5-grid">
-            <div class="box"><p class="box-label">Problem Being Solved</p><p>Coding and ops agents bypass prompt rules (23% unauth rate), duplicate writes on network drops, and flood human reviewers with unverified PRs.</p></div>
-            <div class="box"><p class="box-label">SOTA Tech Today</p><p>Formal property oracles (88% auto-discharged; 38 to 11 min/PR), deterministic tool locks (0% bypass), and idempotent Raft state ledgers (0 duplicate writes).</p></div>
-            <div class="box"><p class="box-label">Patent &amp; IP Patterns</p><p>Authority-Map linters with immutable replay cages, TITO (token-in, token-out) async RL flywheels (+10 pts solve rate), and hierarchical partial-pooling release gates.</p></div>
-            <div class="box accent"><p class="box-label">Unique Value Proposition &amp; Gaps</p><p>Cuts PR review time 57–71% and eliminates duplicate side effects. <strong>Gap:</strong> Benign false-refusal rate (11% WATCH vs. 10% target) in causal monitors.</p></div>
-            <div class="box" style="grid-column:1 / -1;"><p class="box-label">Next 3–5 Years (2027–2030)</p><p>Unverified code-gen copilots commoditize; enterprise budgets shift to verifiable agent control planes required for security, compliance, and insurance sign-off.</p></div>
+            <div class="box"><p class="box-label">Problem Being Solved</p><p>Prompt-only agents bypass rules (23% unauth rate), duplicate writes on packet drops (17 dupes), and flood reviewers with unverified PRs (38–42 min).</p></div>
+            <div class="box"><p class="box-label">SOTA Tech Today</p><p>Formal property oracles (88% auto-discharged; 11 min/PR), deterministic tool locks (0% bypass), and idempotent Raft ledgers (0 dupes, 83 ms).</p></div>
+            <div class="box"><p class="box-label">Patent &amp; IP Landscape</p><p>Authority-Map linters + replay cages (-57% review, -33% escapes), partial-pooling gates (-75% false rollbacks), TITO async RL (+10 pts), Vickrey escrow.</p></div>
+            <div class="box"><p class="box-label">Open Research Gaps</p><p><strong>WATCH:</strong> 11% benign false refusals in causal monitors (&gt;10% bar), SAE residual loss, stale AGENTS.md poisoning, and ~29% sync RL GPU utilization.</p></div>
           </div>
-          <div class="diagram-frame">
-            <img src="assets/diagrams/diag_startup_06_verifiable_agents.svg" alt="Autonomous Software and Verifiable Agents Architecture" />
-            <div class="diagram-cap">Measured: 0% lock bypass, 0 dupes, 38 to 11 min/PR review (-71%).</div>
+          <div class="right-stack">
+            <div class="visual-plate">
+              <div class="diagram-frame">
+                <p class="plate-label">Agent Cage (2.5D)</p>
+                <img src="assets/illustrations/iso_verifiable_agents.jpg" alt="Isometric Verifiable Agents Replay Cage and Raft Ledger" />
+                <div class="diagram-cap">Tool lock, replay cage &amp; Raft ledger.</div>
+              </div>
+              <div class="diagram-frame">
+                <p class="plate-label">Verification Flow (SVG)</p>
+                <img src="assets/diagrams/diag_startup_06_verifiable_agents.svg" alt="Autonomous Software and Verifiable Agents Architecture" />
+                <div class="diagram-cap">0% bypass, 0 dupes, 38 to 11 min/PR.</div>
+              </div>
+            </div>
+            <div class="box accent">
+              <p class="box-label">UVP &amp; Next 3–5 Years (2027–2030)</p>
+              <p>Cuts PR review 57–71% and eliminates duplicate side effects. Enterprise budgets shift to verifiable control planes required for compliance and insurance.</p>
+            </div>
           </div>
         </div>
       </div>

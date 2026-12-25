@@ -16,7 +16,7 @@ Every whitepaper (`WP-00`–`WP-08`) and conference slide deck (`DECK-00`–`DEC
 | **WP-07** | Why Smart Agents Copying Each Other Can Trigge | 10 | 16.3 / 27 | 5/5 | 0 / 0 | 6 | `claims_allowed=false` | **PASS** |
 | **WP-08** | Why Pooling Noisy Slices and Locking Shared St | 11 | 17.0 / 24 | 5/5 | 0 / 0 | 8 | `claims_allowed=false` | **PASS** |
 
-## 2. Conference & Investor Slide Decks — 16:9 Coffee & Cream PDFs (7/7 Audited · 83 Slides)
+## 2. Conference & Investor Slide Decks — 16:9 Coffee & Cream PDFs (8/8 Audited · 97 Slides)
 
 | Code | Deck Title | Slides | PDF Pages | Max Bullet Words | Truncations | Speaker Notes | Clichés | Verdict |
 |---|---|---:|---:|---:|---:|---:|---:|---|
@@ -27,6 +27,7 @@ Every whitepaper (`WP-00`–`WP-08`) and conference slide deck (`DECK-00`–`DEC
 | **DECK-04** | World-Action OS: Steady 3D Maps and Safe Robot | 11 | 11 (1:1) | 30w | 0 | 11/11 | 0 | **PASS** |
 | **DECK-05** | Autonomous Science OS: Physical Laws Built In, | 11 | 11 (1:1) | 30w | 0 | 11/11 | 0 | **PASS** |
 | **DECK-06** | Frontier Signal Atlas: Plan for Investors and  | 12 | 12 (1:1) | 30w | 0 | 12/12 | 0 | **PASS** |
+| **DECK-07** | Startup SOTA, Patent Patterns & 3–5 Year Resea | 14 | 14 (1:1) | 22w | 0 | 14/14 | 0 | **PASS** |
 
 ## 3. Customized Visual & Editorial Improvements Completed
 
