@@ -145,7 +145,7 @@ def main() -> int:
     wp_data = json.loads((ROOT / "data" / "whitepapers.json").read_text(encoding="utf-8"))
     dk_data = json.loads((ROOT / "data" / "decks.json").read_text(encoding="utf-8"))
     total_slides = sum(d["slide_count"] for d in dk_data["decks"])
-    print(f"whitepaper_gate: all {len(wp_data['whitepapers'])}/9 whitepapers & {len(dk_data['decks'])}/6 conference decks ({total_slides} slides) passed (0 cliches, 0 circular whys, 100% SHA-256 pinned)")
+    print(f"whitepaper_gate: all {len(wp_data['whitepapers'])}/9 whitepapers & {len(dk_data['decks'])}/7 conference/investor decks ({total_slides} slides) passed (0 cliches, 0 circular whys, 100% SHA-256 pinned)")
     return 0
 
 
