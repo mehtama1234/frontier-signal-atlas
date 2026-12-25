@@ -1,16 +1,17 @@
 #!/usr/bin/env python3
-"""Strict public-facing editorial audit for flagship decks, whitepapers, handouts, and explorers.
+"""Strict public-facing editorial audit across ALL 24 flagship decks, pitch decks, whitepapers,
+handouts, and explorers in frontier-signal-atlas.
 
-Fails if ANY internal workflow cliché, raw filename, unexplained technical acronym, or
-generic non-standalone section header appears in visible HTML text.
+Fails if ANY internal workflow cliché, raw repo filename, or unexplained technical acronym
+appears in visible public HTML prose.
 """
 from __future__ import annotations
 
 import re
-import sys
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[1]
+SITE = ROOT / "site"
 
 INTERNAL_CLICHES = (
     "zero assumed background",
@@ -40,12 +41,17 @@ BANNED_ACRONYMS = re.compile(
     r"\b(?:SOTA|UVP|PRs|PR|KV|HBM|SRAM|W4A4|FP8|FP4|RLVR|TITO|MPC|DFT|PDE|SLA|API|VPP|CPC|LLM|MLSoC|LiDAR|CMOS|VLA|SKU|PLC|LPU|CUDA|IDE|VMs)\b"
 )
 
-TARGETS = [
-    ROOT / "site" / "startup-landscape-deck.html",
-    ROOT / "site" / "startup-landscape-whitepaper.html",
-    ROOT / "site" / "startup-patent-explorer.html",
-    ROOT / "site" / "startup-landscape-handout.html",
-]
+
+def get_targets() -> list[Path]:
+    targets = [
+        SITE / "startup-landscape-deck.html",
+        SITE / "startup-landscape-whitepaper.html",
+        SITE / "startup-patent-explorer.html",
+        SITE / "startup-landscape-handout.html",
+    ]
+    targets.extend(sorted((SITE / "whitepapers").glob("wp-*.html")))
+    targets.extend(sorted((SITE / "decks").glob("deck-*.html")))
+    return [p for p in targets if p.is_file()]
 
 
 def audit_file(path: Path) -> list[str]:
@@ -64,18 +70,20 @@ def audit_file(path: Path) -> list[str]:
 
 
 def main() -> int:
+    targets = get_targets()
     total_issues = 0
-    for p in TARGETS:
+    for p in targets:
         issues = audit_file(p)
         status = "PASS" if not issues else f"FAIL ({len(issues)})"
-        print(f"{p.name:40s} {status}")
+        rel = str(p.relative_to(SITE))
+        print(f"{rel:62s} {status}")
         for i in issues:
             print(f"  - {i}")
         total_issues += len(issues)
     if total_issues:
-        print(f"\nAUDIT FAILED: {total_issues} total issues across {len(TARGETS)} flagship writeups.")
+        print(f"\nAUDIT FAILED: {total_issues} total issues across {len(targets)} public writeups.")
         return 1
-    print(f"\nAUDIT PASSED: 4/4 flagship writeups clean (0 internal clichés, 0 unexplained acronyms).")
+    print(f"\nAUDIT PASSED: {len(targets)}/{len(targets)} public decks, pitch decks, whitepapers & guides clean (0 clichés, 0 acronyms).")
     return 0
 
 
