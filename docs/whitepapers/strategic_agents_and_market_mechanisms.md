@@ -3,9 +3,9 @@
 > **Topic ID:** `strategic_agents_and_market_mechanisms` | **Subtopics:** 3 | **Review Gate:** `claims_allowed: false` | `review_status: draft_awaiting_meaning_review`
 > **Pinned Source:** `platform/frontend/src/data/frontier-landscape.json` (`fc28aebe61e1019b8262d5c7411a3bad8bd84677d87404e3a625f6736eb3c413`)
 
-## 1. Plain-Language Big Picture
+## 1. Every Production AI Failure Hits One of Six Real Limits
 
-### Plain-English Topic Primer (Zero Background Needed)
+### What You Need to Know First
 
 When multiple automated programs bid for ad space, computing time, or shared resources, each program changes its move based on what the other programs do. This topic studies how to write market rules and message rules so programs cannot gain an edge by hiding facts, faking signals, or secretly raising prices together. Simple averages fail here because one player's rule change shifts every other player's best move. The core design goal is making honest behavior the most profitable move for every participant.
 
@@ -14,7 +14,7 @@ Each subtopic names the real problem, why simple fixes fail, what changes, which
 Across this topic, the binding limits are: `information` (1), `feedback_or_delay` (1), `incentive_or_proxy_gap` (1).
 Current maturity mix: `deploying`: 1, `emerging`: 1, `inflecting`: 1.
 
-### Plain-English Words Defined Before You Read
+### Key Terms Used in This Guide
 
 | Word or Term | Plain-English Meaning |
 | --- | --- |
@@ -23,7 +23,7 @@ Current maturity mix: `deploying`: 1, `emerging`: 1, `inflecting`: 1.
 | `costly signaling` | An observable action whose real cost differs by hidden sender quality, allowing trustworthy senders to separate themselves from bluffers. |
 | `grim-trigger` | A repeated-game rule that cooperates until any partner cheats once, then switches permanently to non-cooperation. |
 
-### Subtopic Overview
+### Core Problems and Solutions in This Area
 
 | # | Subtopic | Maturity | Fundamental Limit | Course Anchor Repo | SHA-256 Pin |
 | ---: | --- | --- | --- | --- | --- |
@@ -31,7 +31,7 @@ Current maturity mix: `deploying`: 1, `emerging`: 1, `inflecting`: 1.
 | 2 | Costly Signaling vs. Cheap Talk in Agent Communication | `emerging` | `information` | `mit-game-theory-concepts-research` | `5ab4d99bd0a6` |
 | 3 | Repeated Play, Algorithmic Collusion & Reputation Enforcement | `inflecting` | `feedback_or_delay` | `mit-game-theory-concepts-research` | `33a5a55d3cb9` |
 
-## 2. Deep 5-Whys Breakdown & 3-Lens Triangulation
+## 2. Root Causes and Research-to-Production Reality
 
 ### 2.1 Ad, Attention & Compute Auctions for Automated Bidders
 
@@ -39,7 +39,7 @@ Current maturity mix: `deploying`: 1, `emerging`: 1, `inflecting`: 1.
 - **Course Anchor:** `mit-game-theory-concepts-research` -> `analysis/deep/auctions.json`
 - **Source SHA-256:** `60cfb440e55e35f324d62411e5bd2bc7d57352991850a920786d4febc44d66d1`
 
-#### 5-Whys First-Principles Breakdown
+#### Five Whys: Tracing the Failure Down to the Hard Limit
 
 1. **Why This Is a Real Problem:** Can a seller write simple sale rules so selfish buyers tell the truth about what an item is worth to them, and when do those rules break? When you pay your own winning bid, telling the truth leaves you no bargain. So smart buyers shade their bid lower and try to guess what rivals will offer. Flip one rule: the highest bid still wins, but the winner pays the runner-up price instead. Now your bid only decides whether you win, not the price you pay if you win. Under private values, honesty becomes the safest move because shading only risks losing a good deal.
 2. **When This Answer Flips:** Honesty stops being the safest move as soon as the item has one shared uncertain value. Buyers face tight budgets, or the platform mixes bids with hidden quality scores.
@@ -47,7 +47,7 @@ Current maturity mix: `deploying`: 1, `emerging`: 1, `inflecting`: 1.
 4. **The Hard Limit It Hits (`incentive_or_proxy_gap` — Incentive or Proxy Gap):** When a cheap score only approximates the real goal, chasing the score creates shortcuts that fail in real use. It directly addresses the incentive_or_proxy_gap between a bidder's private valuation and their reported bid. At the same time, proving that any change to the payment rule, value structure, or budget constraint reopens strategic shading.
 5. **What Test Proves It Wrong (Disproof Test):** If bidders share a common uncertain value (such as an oil lease) or face tight multi-round budgets and quality multipliers. Truthful bidding will fail by losing money to the winner's curse or exhausting budgets early. Disproving the claim that second-price wording alone enforces honesty.
 
-#### 3-Lens Triangulation
+#### Research vs. Lab vs. Real-World Deployment
 
 - **Academia:** Academic mechanism design studies how payment rules shape strategic bidding. This shows that single-item private-value second-price rules make truthful bidding weakly dominant while common values, budgets, and multi-slot scoring break simple truthfulness.
 - **Industrial Lab:** Economics and AI research groups build automated bidding agents and auction simulators to test how learning bidders behave under first-price, second-price. In addition, quality-weighted ranking rules with repeated budget constraints.
@@ -60,7 +60,7 @@ Current maturity mix: `deploying`: 1, `emerging`: 1, `inflecting`: 1.
 - **Course Anchor:** `mit-game-theory-concepts-research` -> `analysis/concepts/concept-atlas.json`
 - **Source SHA-256:** `5ab4d99bd0a616b7a562bde88db7ea2d57e03f9b8c3026e8025376c38fefb199`
 
-#### 5-Whys First-Principles Breakdown
+#### Five Whys: Tracing the Failure Down to the Hard Limit
 
 1. **Why This Is a Real Problem:** When can one agent trust what another agent says, and when are free words just empty noise? An agent who holds a secret can always make a free claim about it. Free words earn trust only when the speaker and listener want closely matching outcomes. Once their goals pull apart, a weak agent will simply copy the strong agent's claim. To prove a secret under conflicting goals, the sender must take an action that is much harder for a faker to copy. A high cost alone is not enough if every type pays it equally.
 2. **When This Answer Flips:** Free talk flips from informative to useless as soon as the speaker's hidden bias grows large enough. That they want to push the listener regardless of the true state.
@@ -68,7 +68,7 @@ Current maturity mix: `deploying`: 1, `emerging`: 1, `inflecting`: 1.
 4. **The Hard Limit It Hits (`information` — Information Limit):** A system cannot recover a hidden fact that was never measured, or that was lost before the decision. It hits the fundamental information limit: private facts cannot cross from sender to receiver by mere assertion; information transfers only when incentives separate honest senders from imitators.
 5. **What Test Proves It Wrong (Disproof Test):** If a required costly action (such as a flat fee or certificate) costs low-quality. It also high-quality agents the exact same amount relative to their gain. Both types will pool on paying it and the receiver will fail to separate them.
 
-#### 3-Lens Triangulation
+#### Research vs. Lab vs. Real-World Deployment
 
 - **Academia:** Game-theoretic communication models separate costly signaling (where an action reveals hidden type only if imitation costs more for weaker types) from cheap talk. Details: where free messages convey coarse information only when sender and receiver goals stay closely aligned.
 - **Industrial Lab:** Multi-agent AI labs test whether LLM agents negotiating, debating, or delegating tasks exchange trustworthy natural-language messages or collapse into uninformative chatter and strategic bluffing when incentives diverge.
@@ -81,7 +81,7 @@ Current maturity mix: `deploying`: 1, `emerging`: 1, `inflecting`: 1.
 - **Course Anchor:** `mit-game-theory-concepts-research` -> `analysis/deep/folk_theorem.json`
 - **Source SHA-256:** `33a5a55d3cb992af1b2e33f451911a56474163525655a731baceaa32a49a669d`
 
-#### 5-Whys First-Principles Breakdown
+#### Five Whys: Tracing the Failure Down to the Hard Limit
 
 1. **Why This Is a Real Problem:** How can repeating the same encounter turn selfish cheaters into steady partners—or into quiet price-fixers—without any signed contract? In a single meeting, cheating pays more today and ends the story. Repeat the meeting with memory, and tomorrow enters the deal. If your partner promises to hit back after a betrayal, a one-day temptation loses its shine. With enough patience, the threat of future punishment keeps both sides in line without any referee. Yet that same patience can lock in either helpful teamwork or unfair price-fixing, because repetition opens many stable patterns.
 2. **When This Answer Flips:** Cooperation flips back to immediate cheating whenever patience drops too low, tomorrow feels too far away, or players cannot tell who broke the rule.
@@ -89,14 +89,14 @@ Current maturity mix: `deploying`: 1, `emerging`: 1, `inflecting`: 1.
 4. **The Hard Limit It Hits (`feedback_or_delay` — Feedback or Delay Limit):** Acting on old measurements or letting small step errors pile up pushes a system off course before fixes arrive. It is governed by the feedback_or_delay limit. Punishment arrives only in future rounds. As a result, cooperation or collusion holds only when agents discount future feedback slowly enough and observe deviations clearly enough for the delayed penalty to outweigh today's temptation.
 5. **What Test Proves It Wrong (Disproof Test):** If the discount factor drops below the critical patience threshold or players cannot observe who cheated. Cooperation breaks down and defection returns as the dominant response. Details: 0.50 in the standard Prisoner's Dilemma model in folk_theorem.json.
 
-#### 3-Lens Triangulation
+#### Research vs. Lab vs. Real-World Deployment
 
 - **Academia:** Repeated-game theory (the Folk Theorem) proves that when players value future rounds enough and can monitor past actions, credible punishment threats can sustain a wide set of outcomes. From mutual cooperation to tacit price collusion—without naming which one will emerge.
 - **Industrial Lab:** Multi-agent RL and economic AI labs test autonomous pricing and trading agents in repeated environments. Observing that adaptive agents can spontaneously learn retaliatory strategies that sustain supra-competitive prices or fragile trust without explicit communication.
 - **Industry:** E-commerce marketplaces, dynamic pricing software, and automated agent ecosystems face a dual challenge. Building reputation systems that deter one-shot cheating while monitoring for unintended tacit collusion among automated repricers.
 - **Gap Diagnosis:** Engineers often assume repeated interaction automatically produces healthy cooperation. Ignoring that the exact same future-punishment mechanism sustains cartels and that noisy monitoring or short-term impatience collapses trust back to one-shot defection.
 
-## 3. Course Anchors & SHA-256 Source Pins
+## 3. University Course Foundations & Source Files
 
 | Subtopic | Anchor Repository | Anchor Path | SHA-256 Hash |
 | --- | --- | --- | --- |

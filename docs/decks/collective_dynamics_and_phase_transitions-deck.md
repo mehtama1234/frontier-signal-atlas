@@ -7,7 +7,7 @@ review_status: draft_awaiting_meaning_review
 ---
 
 # Collective Dynamics, Emergence & Phase Transitions
-## A plain-words slide deck on one frontier topic (`collective_dynamics_and_phase_transitions`)
+## What works today, where it breaks, and the hard limit underneath
 
 This deck explains why large systems of many connected parts sometimes change all at once instead of step by step. It is for anyone who runs or plans such systems, with or without a technical background. You will learn three causes of sudden change, and the test that would prove each one wrong.
 
@@ -25,9 +25,9 @@ This deck explains why large systems of many connected parts sometimes change al
 
 ---
 
-# Plain-Language Big Picture: Collective Dynamics, Emergence & Phase Transitions
+# Collective Dynamics, Emergence & Phase Transitions: The Core Problem and What Works Today
 
-### Plain-English Topic Primer (Zero Background Needed)
+### What You Need to Know First
 
 Some large systems are made of many parts that act on each other. Examples are AI training runs, power grids and groups of connected software agents. Such systems do not always change smoothly. A small shift in one setting can cause a sudden jump in behaviour. It can also start a failure that spreads across the whole network. Or it can leave the system stuck in a state that no small local change can fix. This topic studies why these sharp thresholds happen. It also studies when the overall shape of a system rules out any smooth fix. Spotting these thresholds early stops teams from assuming that gradual tuning always gives gradual results.
 
@@ -39,7 +39,7 @@ Some large systems are made of many parts that act on each other. Examples are A
 | 2 | Coupled Synchronization & Systemic Cascades in Networks | `inflecting` | Feedback or Delay Limit (`feedback_or_delay`) |
 | 3 | Global Topological Obstructions & Fixed-Point Guarantees | `emerging` | Boundary Constraint (`boundary_constraint`) |
 
-### 2.5D Isometric Cutaway Specification
+### System Architecture Diagram
 
 This is the plan for the topic's drawing. It is drawn as a cut-away block in four layers, from the bottom up.
 
@@ -52,7 +52,7 @@ This is the plan for the topic's drawing. It is drawn as a cut-away block in fou
 
 ---
 
-# Words Defined Before You Read
+# Key Terms Used Here
 ## The technical words this deck uses, in plain English (1 terms)
 
 | Word or term | What it means |
@@ -63,7 +63,7 @@ This is the plan for the topic's drawing. It is drawn as a cut-away block in fou
 
 ---
 
-# Subtopic 1 of 3: Critical Thresholds, Grokking & Emergent Order in Large Systems
+# Critical Thresholds, Grokking & Emergent Order in Large Systems
 **How far it has come:** `emerging` (an active research area with open failures) | **Fundamental limit:** Boundary Constraint (`boundary_constraint`) | **Course source:** `lmu-physics-course-concepts-research` | `claims_allowed: false`
 
 - **What this is:** This subtopic studies how a large group of simple parts can switch suddenly from disorder to order. Each part copies its close neighbours, while random noise pushes it to change. The standard test case is the Ising model: a flat grid of tiny magnets that each point up or down.
@@ -84,7 +84,7 @@ This is the plan for the topic's drawing. It is drawn as a cut-away block in fou
 
 ---
 
-# Subtopic 2 of 3: Coupled Synchronization & Systemic Cascades in Networks
+# Coupled Synchronization & Systemic Cascades in Networks
 **How far it has come:** `inflecting` (moving from lab tests into early real use) | **Fundamental limit:** Feedback or Delay Limit (`feedback_or_delay`) | **Course source:** `lmu-physics-course-concepts-research` | `claims_allowed: false`
 
 - **What this is:** This subtopic studies how many independent units fall into one shared rhythm with no leader. Each unit has its own natural pace. Each one also feels a pull toward the group's average rhythm. The standard model is the Kuramoto model, a set of equations for such linked repeating units, called oscillators.
@@ -105,7 +105,7 @@ This is the plan for the topic's drawing. It is drawn as a cut-away block in fou
 
 ---
 
-# Subtopic 3 of 3: Global Topological Obstructions & Fixed-Point Guarantees
+# Global Topological Obstructions & Fixed-Point Guarantees
 **How far it has come:** `emerging` (an active research area with open failures) | **Fundamental limit:** Boundary Constraint (`boundary_constraint`) | **Course source:** `topology-geometry-course-concepts-research` | `claims_allowed: false`
 
 - **What this is:** This subtopic uses topology, the maths of shape that ignores exact distances. It asks whether a smooth rule can move every point inside a closed area. For a solid disk the answer is no: at least one point must stay put. That point is called a fixed point.

@@ -7,7 +7,7 @@ review_status: draft_awaiting_meaning_review
 ---
 
 # World Models in Production: Driving, Scientific & Digital Simulators
-## A plain-words slide deck on one frontier topic (`world_models_industrial_verticals`)
+## What works today, where it breaks, and the hard limit underneath
 
 This deck explains how companies use learned simulators for driving, weather, living cells and computer code. It is for anyone who decides whether to trust such a simulator, with or without a technical background. You will learn what each simulator does, where it fails, and which test would show that it fails.
 
@@ -26,9 +26,9 @@ This deck explains how companies use learned simulators for driving, weather, li
 
 ---
 
-# Plain-Language Big Picture: World Models in Production: Driving, Scientific & Digital Simulators
+# World Models in Production: Driving, Scientific & Digital Simulators: The Core Problem and What Works Today
 
-### Plain-English Topic Primer (Zero Background Needed)
+### What You Need to Know First
 
 A learned simulator is a computer program trained on recorded data to predict what happens next. Companies use them to test self-driving cars on rare road hazards. They also use them to forecast weather, to model living cells and to check computer code before it runs for real. This topic asks what goes wrong when such a simulator leaves tidy lab tests and meets real company work. Rare dangerous events are scarce in recorded data. So a simulator often guesses badly exactly where safety matters most. The useful ones pair their predictions with real physical measurements and strict tests.
 
@@ -40,7 +40,7 @@ A learned simulator is a computer program trained on recorded data to predict wh
 | 2 | Scientific & Multi-Scale World Models (Weather, Climate & Cellular Simulators) | `deploying` | Boundary Constraint (`boundary_constraint`) |
 | 3 | Digital, Code & Executable World Models for Reasoning Agents | `emerging` | Incentive or Proxy Gap (`incentive_or_proxy_gap`) |
 
-### 2.5D Isometric Cutaway Specification
+### System Architecture Diagram
 
 This is the plan for the topic's drawing. It is drawn as a cut-away block in four layers, from the bottom up.
 
@@ -53,7 +53,7 @@ This is the plan for the topic's drawing. It is drawn as a cut-away block in fou
 
 ---
 
-# Words Defined Before You Read
+# Key Terms Used Here
 ## The technical words this deck uses, in plain English (1 terms)
 
 | Word or term | What it means |
@@ -64,7 +64,7 @@ This is the plan for the topic's drawing. It is drawn as a cut-away block in fou
 
 ---
 
-# Subtopic 1 of 3: Autonomous Driving Neural Simulators & Counterfactual Long-Tail Testing
+# Autonomous Driving Neural Simulators & Counterfactual Long-Tail Testing
 **How far it has come:** `deploying` (in use in real company systems) | **Fundamental limit:** Sample Support Limit (`sample_support`) | **Course source:** `frontier-signal-atlas` | `claims_allowed: false`
 
 - **What this is:** A learned driving simulator is a program that makes fresh camera and depth-sensor views of a street. The views change when the test car steers or brakes. Engineers use it to practise rare road emergencies before a car meets them.
@@ -85,7 +85,7 @@ This is the plan for the topic's drawing. It is drawn as a cut-away block in fou
 
 ---
 
-# Subtopic 2 of 3: Scientific & Multi-Scale World Models (Weather, Climate & Cellular Simulators)
+# Scientific & Multi-Scale World Models (Weather, Climate & Cellular Simulators)
 **How far it has come:** `deploying` (in use in real company systems) | **Fundamental limit:** Boundary Constraint (`boundary_constraint`) | **Course source:** `frontier-signal-atlas` | `claims_allowed: false`
 
 - **What this is:** A learned weather or cell simulator is a program trained on decades of past records. It predicts the next state of the weather, or of a living cell, much faster than classic physics code.
@@ -106,7 +106,7 @@ This is the plan for the topic's drawing. It is drawn as a cut-away block in fou
 
 ---
 
-# Subtopic 3 of 3: Digital, Code & Executable World Models for Reasoning Agents
+# Digital, Code & Executable World Models for Reasoning Agents
 **How far it has come:** `emerging` (an active research area with open failures) | **Fundamental limit:** Incentive or Proxy Gap (`incentive_or_proxy_gap`) | **Course source:** `upenn-cis6280-world-models-concepts-research` | `claims_allowed: false`
 
 - **What this is:** An executable world model is a short computer program that an AI agent writes to describe how its task works. The agent runs that program to test a plan before it acts. An AI agent is a program that takes actions, such as editing files or using a browser, to finish a task.

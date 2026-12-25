@@ -189,40 +189,42 @@ def make_scaffold(packet_id: str, title: str, source: str, kind: str = "research
 
 
 def render_markdown(packet: dict[str, Any]) -> str:
-    """Render a validated packet into a clean 3-Layer + 5-Rung Markdown study sheet."""
+    """Render a validated packet into a clean, publication-grade Markdown study brief."""
     wl = packet["why_ladder"]
+    limit_plain = wl["fundamental_limit"].replace("_", " ").title()
     terms = ", ".join(f"**{t['term']}** ({t['plain_anchor']})" for t in packet["precise_terms"])
     ev = packet["evidence"]
     lines = [
         f"# {packet.get('title', packet['id'])}",
         "",
-        f"> **Status:** `{packet['revision_data']['review_status']}` · `claims_allowed: {str(packet['revision_data']['claims_allowed']).lower()}` · **Everyday words:** {', '.join(packet['everyday_words'])}",
+        f"> {packet['question_and_purpose']}",
         "",
-        "## Layer 1 — Everyday Puzzle & Plain Answer",
-        f"**Puzzle:** {packet['question_and_purpose']}",
+        "## The Core Answer",
         "",
         packet["layer_1_plain_answer"],
         "",
-        f"## 5-Rung Why-Ladder (Fundamental Limit: `{wl['fundamental_limit']}`)",
+        f"## Five Steps Down to the Root Limit ({limit_plain})",
         f"1. **What changed:** {wl['what_changed']}",
         f"2. **Why it helps:** {wl['why_it_helps']}",
         f"3. **Why that matters:** {wl['why_that_matters']}",
-        f"4. **Simple picture:** {wl['simple_picture']}",
+        f"4. **Concrete picture:** {wl['simple_picture']}",
         f"5. **What would disprove it:** {wl['disproof_test']}",
         "",
-        "## Layer 2 — Familiar Example, Break Point & Transfer Check",
+        "## Where This Applies — and Where It Stops",
         f"- **Familiar situation:** {packet['familiar_situation']['example']}",
         f"- **Where this stops matching:** {packet['familiar_situation']['what_analogy_does_not_preserve']}",
         f"- **Boundary / counterexample:** {packet['boundary']}",
-        f"- **Transfer puzzle:** {packet['transfer']['scenario']} *{packet['transfer']['question']}*",
+        f"- **Transfer check:** {packet['transfer']['scenario']} *{packet['transfer']['question']}*",
         f"  - *Strong answer:* {packet['rubric']['strong']}",
         f"  - *Common misconception:* {packet['rubric']['misconception']}",
         "",
-        "## Layer 3 — Technical Names & Provenance",
-        f"- **Technical names:** {terms}",
+        "## Technical Terms & Sources",
+        f"- **Technical terms:** {terms}",
         f"- **Source:** `{ev.get('source', ev.get('experiment_path', 'see record'))}`"
         + (f" (SHA-256: `{ev['source_sha256'][:16]}…`)" if ev.get("source_sha256") else ""),
-        f"- **What proof does not establish:** {ev.get('what_proof_does_not_establish', ev.get('zero_gpu_limit', ''))}",
+        f"- **Scope limits:** {ev.get('what_proof_does_not_establish', ev.get('zero_gpu_limit', ''))}",
+        "",
+        "*Draft under human review.*",
         "",
     ]
     return "\n".join(lines)

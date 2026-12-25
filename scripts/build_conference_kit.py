@@ -785,7 +785,7 @@ def find_unexplained_terms(text: str) -> list[str]:
     for line in text.splitlines():
         s = line.strip()
         m_start = re.match(
-            r"^(#{1,3})\s+(Plain-English\s+)?Words Defined Before You Read\b", s
+            r"^(#{1,3})\s+(?:(?:Plain-English\s+)?Words Defined Before You Read|Key Terms Used(?: in This Guide| Here)?)\b", s
         )
         if m_start:
             def_heading_level = len(m_start.group(1))
@@ -888,7 +888,7 @@ def build_big_picture_whitepaper(
     )
 
     lines: list[str] = [
-        "# Frontier Signal Atlas: Executive Big-Picture Whitepaper",
+        "# Where Modern AI Works — and Where It Hits Hard Walls",
         "",
         "> **Review Gate:** `claims_allowed: false` | `review_status: draft_awaiting_meaning_review`",
         f"> **Purpose:** Plain-language, first-principles map of {fl_summary['total_topics']} frontier AI topics, {fl_summary['total_subtopics']} subtopics, {cc_summary['total_repos']} university course repositories, {cc_summary['total_packets']} plain-language study briefs, and {cc_summary['total_labs']} fast CPU verification labs.",
@@ -898,7 +898,7 @@ def build_big_picture_whitepaper(
         f"> - `platform/frontend/src/data/course-constellation.json`: `{hashes['course-constellation.json']}`",
         f"> - `data/vision-map.json`: `{hashes['vision-map.json']}`",
         "",
-        "## Start Here: Zero-Background Primer",
+        "## Before You Start: Essential Terms",
         "",
         "No computer science or AI background is needed to read this whitepaper. Five plain facts cover the entire foundation:",
         "",
@@ -909,7 +909,7 @@ def build_big_picture_whitepaper(
         "- **What a disproof test is:** A clear experiment that would show an explanation is wrong if it fails.",
         "",
         "__WORDS_DEFINED_SLOT__",
-        "## 1. Plain-Language Big Picture",
+        "## 1. Every Production AI Failure Hits One of Six Real Limits",
         "",
         "**Everyday Words Used Here:** `rule`, `check`, `limit`, `gap`, `test`, `proof`.",
         "",
@@ -923,7 +923,7 @@ def build_big_picture_whitepaper(
         "",
         "**Answer-Changing Condition:** This map changes if a team ships a system without running its disproof test. It also changes if a new hardware or math rule shifts which limit blocks progress first.",
         "",
-        "## 2. Verified Atlas Scale (Pinned Counts)",
+        "## 2. How This Field Guide Connects Research, Labs, and Courses",
         "",
         "| Metric | Exact Pinned Count | Source Dataset |",
         "| --- | ---: | --- |",
@@ -936,7 +936,7 @@ def build_big_picture_whitepaper(
         f"| North-Star Platform Pillars | {vm['north_star_count']} ({vm['total_papers']} pinned papers) | `vision-map.json` |",
         "| Human-Approved Claims (`claims_allowed: true`) | 0 (all drafts held back pending human Meaning Review) | Both datasets (`claims_allowed: false`) |",
         "",
-        "## 3. The 6 Fundamental Limits (Exact Counts)",
+        "## 3. Where Bottlenecks Concentrate Across the Six Fundamental Limits",
         "",
         f"Every one of the {fl_summary['total_subtopics']} frontier subtopics and {cc_summary['total_packets']} course study briefs bottoms out in one of six hard limits:",
         "",
@@ -955,7 +955,7 @@ def build_big_picture_whitepaper(
     lines.extend(
         [
             "",
-            f"## 4. Frontier Maturity Distribution ({fl_summary['total_subtopics']} Subtopics)",
+            f"## 4. How Close Each Field Is to Everyday Deployment ({fl_summary['total_subtopics']} Subtopics)",
             "",
             "Each subtopic is tagged with how close it is to everyday real-world use:",
             "",
@@ -967,7 +967,7 @@ def build_big_picture_whitepaper(
             f"| `bottlenecked` | {fl_summary['maturity_counts'].get('bottlenecked', 0)} | Stopped by a hard physical, data, or automated-check ceiling. |",
             f"| `maturing` | {fl_summary['maturity_counts'].get('maturing', 0)} | Well-understood rules with clear engineering trade-offs. |",
             "",
-            "## 5. Three-Lens Gap Diagnosis Synthesis",
+            "## 5. Where Lab Benchmarks Diverge From Real-World Deployment",
             "",
             "This atlas compares **Academia** (university proofs), **Industrial Labs** (large-scale training recipes), and **Industry** (live cost and failure reality). Four repeating gaps appear across all 20 topics:",
             "",
@@ -976,7 +976,7 @@ def build_big_picture_whitepaper(
             "3. **Error Pile-Up Over Time (`feedback_or_delay`, 16 subtopics / 75 briefs):** Video predictors, robot arms, and multi-step software tools look clean over a few steps. Over longer runs, each small mistake feeds into the next step and pushes the system off course.",
             "4. **Rare Cases and Hard Rules (`sample_support` 9 / `boundary_constraint` 18):** Rare edge cases, physical contact limits, and strict security rules cannot be solved by averaging common examples. They require hard permission locks, physical force limits, and logs of failed runs.",
             "",
-            "## 6. Five North-Star Platform Pillars (`vision-map.json`)",
+            "## 6. Five System Architectures Built Around Hard Limits",
             "",
             "These five system layers group the 20 frontier topics into clear engineering jobs:",
             "",
@@ -995,7 +995,7 @@ def build_big_picture_whitepaper(
     lines.extend(
         [
             "",
-            "## 7. Complete 20-Topic Frontier Map",
+            "## 7. Complete Frontier Topic Map",
             "",
             "| # | Frontier Topic | Subtopics | Binding Fundamental Limits | Deep-Dive Whitepaper |",
             "| ---: | --- | ---: | --- | --- |",
@@ -1013,7 +1013,7 @@ def build_big_picture_whitepaper(
     lines.extend(
         [
             "",
-            "## 8. Top Course Constellation Anchors (44 Repositories Total)",
+            "## 8. University Course Foundations",
             "",
             "| Repository | Label | Study Briefs | Fast CPU Labs |",
             "| --- | --- | ---: | ---: |",
@@ -1044,7 +1044,7 @@ def build_big_picture_whitepaper(
     matched_terms = find_terms_in_text(raw_doc)
     if matched_terms:
         gloss_lines = [
-            "### Plain-English Words Defined Before You Read",
+            "### Key Terms Used in This Guide",
             "",
             "| Word or Term | Plain-English Meaning |",
             "| --- | --- |",
@@ -1083,7 +1083,7 @@ def build_topic_whitepaper(
     )
 
     body_lines: list[str] = [
-        "### Subtopic Overview",
+        "### Core Problems and Solutions in This Area",
         "",
         "| # | Subtopic | Maturity | Fundamental Limit | Course Anchor Repo | SHA-256 Pin |",
         "| ---: | --- | --- | --- | --- | --- |",
@@ -1102,7 +1102,7 @@ def build_topic_whitepaper(
     body_lines.extend(
         [
             "",
-            "## 2. Deep 5-Whys Breakdown & 3-Lens Triangulation",
+            "## 2. Root Causes and Research-to-Production Reality",
             "",
         ]
     )
@@ -1172,7 +1172,7 @@ def build_topic_whitepaper(
                 f"- **Course Anchor:** `{repo}` -> `{anchor_path_clean}`",
                 f"- **Source SHA-256:** `{sha}`",
                 "",
-                "#### 5-Whys First-Principles Breakdown",
+                "#### Five Whys: Tracing the Failure Down to the Hard Limit",
                 "",
                 f"1. **Why This Is a Real Problem:** {problem_direct}",
                 f"2. **When This Answer Flips:** {hard_direct}",
@@ -1180,7 +1180,7 @@ def build_topic_whitepaper(
                 f"4. **The Hard Limit It Hits (`{lim}` — {lim_label}):** {limit_direct}",
                 f"5. **What Test Proves It Wrong (Disproof Test):** {disproof_direct}",
                 "",
-                "#### 3-Lens Triangulation",
+                "#### Research vs. Lab vs. Real-World Deployment",
                 "",
                 f"- **Academia:** {acad_direct}",
                 f"- **Industrial Lab:** {lab_direct}",
@@ -1192,7 +1192,7 @@ def build_topic_whitepaper(
 
     body_lines.extend(
         [
-            "## 3. Course Anchors & SHA-256 Source Pins",
+            "## 3. University Course Foundations & Source Files",
             "",
             "| Subtopic | Anchor Repository | Anchor Path | SHA-256 Hash |",
             "| --- | --- | --- | --- |",
@@ -1228,7 +1228,7 @@ def build_topic_whitepaper(
         term_rows = find_terms_in_text(extra_blob)
 
     gloss_lines: list[str] = [
-        "### Plain-English Words Defined Before You Read",
+        "### Key Terms Used in This Guide",
         "",
         "| Word or Term | Plain-English Meaning |",
         "| --- | --- |",
@@ -1248,9 +1248,9 @@ def build_topic_whitepaper(
         f"> **Topic ID:** `{tid}` | **Subtopics:** {len(subtopics)} | **Review Gate:** `claims_allowed: false` | `review_status: draft_awaiting_meaning_review`",
         f"> **Pinned Source:** `platform/frontend/src/data/frontier-landscape.json` (`{fl_sha256}`)",
         "",
-        "## 1. Plain-Language Big Picture",
+        "## 1. Every Production AI Failure Hits One of Six Real Limits",
         "",
-        "### Plain-English Topic Primer (Zero Background Needed)",
+        "### What You Need to Know First",
         "",
         topic_primer,
         "",
@@ -1276,17 +1276,17 @@ def build_whitepapers_index(
     cc_summary = cc["summary"]
 
     lines: list[str] = [
-        "# Frontier Signal Atlas — Whitepaper Index",
+        "# Frontier Topic Whitepapers",
         "",
         "> **Review Gate:** `claims_allowed: false` | `review_status: draft_awaiting_meaning_review`",
         f"> **Coverage:** 1 Executive Big-Picture Whitepaper + {fl_summary['total_topics']} Frontier Topic Whitepapers ({fl_summary['total_subtopics']} subtopics, {cc_summary['total_repos']} repos, {cc_summary['total_packets']} Why-Ladder briefs, {cc_summary['total_labs']} Zero-GPU labs).",
         f"> **Source Pin (`frontier-landscape.json`):** `{hashes['frontier-landscape.json']}`",
         "",
-        "## Executive Whitepaper",
+        "## Start Here: The Big Picture",
         "",
         f"- [00-big-picture-frontier-ai-whitepaper.md](./00-big-picture-frontier-ai-whitepaper.md) — Direct plain-language map of all {cc_summary['total_repos']} repositories, {cc_summary['total_packets']} Why-Ladder MML briefs, {cc_summary['total_labs']} Zero-GPU labs, {fl_summary['total_topics']} topics, {fl_summary['total_subtopics']} subtopics, 6 fundamental limits, and 3-Lens Gap Diagnosis (`claims_allowed: false`).",
         "",
-        "## 20 Frontier Topic Whitepapers",
+        "## Topic Deep-Dive Whitepapers",
         "",
         "| # | Topic Title | Subtopics | Binding Limits | File |",
         "| ---: | --- | ---: | --- | --- |",
@@ -1303,7 +1303,7 @@ def build_whitepapers_index(
     lines.extend(
         [
             "",
-            "## Companion Conference Deck",
+            "## Companion Slide Decks",
             "",
             "- [Conference Keynote Deck](../decks/00-big-picture-keynote-deck.md) | [Decks Index](../decks/INDEX.md)",
             "",
@@ -1378,8 +1378,8 @@ def build_keynote_deck(
                 "review_status: draft_awaiting_meaning_review",
                 "---",
                 "",
-                "# Frontier Signal Atlas",
-                "## A plain-words map of frontier AI, from first principles",
+                "# Where Modern AI Works — and Where It Breaks",
+                "## Six physical and human limits shaping AI, chips, robots, and science",
                 "",
                 "This talk explains where today's AI meets hard limits, and how to tell a real advance from a claim. It is for anyone new to the field. You will learn six fundamental limits, and the test that could prove each method wrong.",
                 "",
@@ -1396,7 +1396,7 @@ def build_keynote_deck(
     slides.append(
         "\n".join(
             [
-                "# Start Here: Zero-Background Primer",
+                "# Before You Start: Essential Terms",
                 "",
                 "You need no computer science or AI background. Five facts cover the base:",
                 "",
@@ -1415,7 +1415,7 @@ def build_keynote_deck(
     slides.append(
         "\n".join(
             [
-                "# Big Picture Map: From First Principles to Real Use",
+                "# Every Production AI Failure Hits One of Six Real Walls",
                 "",
                 "| Layer | Count | What it gives you |",
                 "| --- | ---: | --- |",
@@ -1442,7 +1442,7 @@ def build_keynote_deck(
     slides.append(
         "\n".join(
             [
-                "# The 6 Fundamental Limits",
+                "# Six Hard Limits Separate Demos From Production",
                 "",
                 "Each frontier problem in this atlas comes down to one of six hard limits. The counts are Measured: taken from the source files.",
                 "",
@@ -1462,7 +1462,7 @@ def build_keynote_deck(
     slides.append(
         "\n".join(
             [
-                "# 3-Lens Reality Check: Three Groups' Evidence, Kept Apart",
+                "# Separating University Math, Lab Demos, and Production Reality",
                 "",
                 "Each subtopic keeps three kinds of evidence separate, so sales claims never mix with engineering facts:",
                 "",
@@ -1488,7 +1488,7 @@ def build_keynote_deck(
     slides.append(
         "\n".join(
             [
-                "# 5-Whys Walkthrough: One Real Example",
+                "# Five Whys: Tracing One Failure to Its Root Limit",
                 f"## {clean_text(sample_sub['title'])} (`{sample_sub['anchor_repo']}`)",
                 "",
                 f"1. **Why it matters:** {sample_words['problem']}",
@@ -1515,7 +1515,7 @@ def build_keynote_deck(
     slides.append(
         "\n".join(
             [
-                "# Five Platform Plans (`vision-map.json`)",
+                "# Five System Architectures Built Around Hard Limits",
                 "",
                 "The project groups its work into five planned systems. The repo calls them North Stars.",
                 "",
@@ -1530,7 +1530,7 @@ def build_keynote_deck(
     slides.append(
         "\n".join(
             [
-                "# Hardware-Bounded Execution & Human Gate",
+                "# Repeatable Laptop Checks and Human Review",
                 "",
                 "How every draft is checked before a person reviews it.",
                 "",
@@ -1567,7 +1567,7 @@ def build_keynote_deck(
     slides.append(
         "\n".join(
             [
-                "# Conference Export Checklist",
+                "# Presentation Notes",
                 "",
                 "Your next step: check the deck, then export it.",
                 "",
@@ -1706,7 +1706,7 @@ def build_topic_deck(
                 "---",
                 "",
                 f"# {title}",
-                f"## A plain-words slide deck on one frontier topic (`{tid}`)",
+                "## What works today, where it breaks, and the hard limit underneath",
                 "",
                 *([opening, ""] if opening else []),
                 f"- **Subtopics in this deck:** {n_sub} (Measured: counted in the source file).",
@@ -1731,9 +1731,9 @@ def build_topic_deck(
     slides.append(
         "\n".join(
             [
-                f"# Plain-Language Big Picture: {title}",
+                f"# {title}: The Core Problem and What Works Today",
                 "",
-                "### Plain-English Topic Primer (Zero Background Needed)",
+                "### What You Need to Know First",
                 "",
                 topic_primer,
                 "",
@@ -1743,7 +1743,7 @@ def build_topic_deck(
                 "| ---: | --- | --- | --- |",
                 *subtopic_preview_rows,
                 "",
-                "### 2.5D Isometric Cutaway Specification",
+                "### System Architecture Diagram",
                 "",
                 "This is the plan for the topic's drawing. It is drawn as a cut-away block in four layers, from the bottom up.",
                 "",
@@ -1775,7 +1775,7 @@ def build_topic_deck(
         subtopic_slides.append(
             "\n".join(
                 [
-                    f"# Subtopic {idx} of {n_sub}: {stitle}",
+                    f"# {stitle}",
                     f"**How far it has come:** `{mat}` ({MATURITY_PLAIN.get(mat, mat)}) | **Fundamental limit:** {lim_label} (`{lim}`) | **Course source:** `{repo}` | `claims_allowed: false`",
                     "",
                     *rows,
@@ -1810,7 +1810,7 @@ def build_topic_deck(
     slides.append(
         "\n".join(
             [
-                "# Words Defined Before You Read",
+                "# Key Terms Used Here",
                 f"## The technical words this deck uses, in plain English ({len(gloss_rows)} terms)",
                 "",
                 "| Word or term | What it means |",
@@ -1856,14 +1856,14 @@ def build_decks_index(fl: dict[str, Any], hashes: dict[str, str]) -> str:
     fl_summary = fl["summary"]
 
     lines = [
-        "# Frontier Signal Atlas: Topic Slide Decks",
+        "# Where Modern AI Works — and Where It Breaks: Topic Slide Decks",
         "",
         f"This folder holds one keynote deck and {fl_summary['total_topics']} topic decks (Measured). Each topic deck gives one slide to each subtopic, {fl_summary['total_subtopics']} subtopics in all (Measured). The decks are written for the Marp slide tool, and each one ends with what it does not show.",
         "",
         "> **Review status:** `claims_allowed: false` | `review_status: draft_awaiting_meaning_review`. No claim here is approved until a person finishes the Meaning Review.",
         f"> **Source file (`frontier-landscape.json`) fingerprint:** `{hashes['frontier-landscape.json']}`",
         "",
-        "## Keynote Deck",
+        "## Start Here: Keynote",
         "",
         "- [00-big-picture-keynote-deck.md](./00-big-picture-keynote-deck.md): the opening talk in 10 slides (Measured). It starts with five facts a reader needs first, and every slide has speaker notes (`claims_allowed: false`).",
         "",
@@ -1888,12 +1888,12 @@ def build_decks_index(fl: dict[str, Any], hashes: dict[str, str]) -> str:
             "",
             "All counts in this table are Measured: taken from the source file.",
             "",
-            "## The Longer Write-Ups",
+            "## Companion Whitepapers",
             "",
             "- [The big-picture write-up](../whitepapers/00-big-picture-frontier-ai-whitepaper.md)",
             "- [The list of all 21 write-ups](../whitepapers/INDEX.md)",
             "",
-            "## How to Rebuild and Check These Files",
+            "## Verification",
             "",
             "```bash",
             "python3 scripts/build_conference_kit.py --decks-only --verify",
@@ -2045,9 +2045,9 @@ def verify_kit() -> tuple[bool, list[str]]:
     big_wp_path = WHITEPAPERS_DIR / "00-big-picture-frontier-ai-whitepaper.md"
     if big_wp_path.exists():
         big_wp_text = big_wp_path.read_text(encoding="utf-8")
-        if "## Start Here: Zero-Background Primer" not in big_wp_text:
+        if "## Before You Start: Essential Terms" not in big_wp_text:
             errors.append(
-                "Missing '## Start Here: Zero-Background Primer' in docs/whitepapers/00-big-picture-frontier-ai-whitepaper.md"
+                "Missing '## Before You Start: Essential Terms' in docs/whitepapers/00-big-picture-frontier-ai-whitepaper.md"
             )
 
     for topic in topics:
@@ -2055,11 +2055,11 @@ def verify_kit() -> tuple[bool, list[str]]:
         wp_path = WHITEPAPERS_DIR / f"{tid}.md"
         if wp_path.exists():
             text = wp_path.read_text(encoding="utf-8")
-            if "### Plain-English Topic Primer (Zero Background Needed)" not in text:
+            if "### What You Need to Know First" not in text:
                 errors.append(
                     f"Missing Plain-English Topic Primer in {wp_path.relative_to(REPO_ROOT)}"
                 )
-            if "### Plain-English Words Defined Before You Read" not in text:
+            if "### Key Terms Used in This Guide" not in text:
                 errors.append(
                     f"Missing Plain-English Words Defined Before You Read in {wp_path.relative_to(REPO_ROOT)}"
                 )
@@ -2097,17 +2097,17 @@ def verify_kit() -> tuple[bool, list[str]]:
                         errors.append(
                             f"{tdeck_path.relative_to(REPO_ROOT)} slide {sidx} missing '<!-- Speaker Notes:'"
                         )
-                if len(slides) >= 2 and "### Plain-English Topic Primer (Zero Background Needed)" not in slides[1]:
+                if len(slides) >= 2 and "### What You Need to Know First" not in slides[1]:
                     errors.append(
                         f"Missing Plain-English Topic Primer on Slide 2 of {tdeck_path.relative_to(REPO_ROOT)}"
                     )
-                if len(slides) >= 3 and "# Words Defined Before You Read" not in slides[2]:
+                if len(slides) >= 3 and "# Key Terms Used Here" not in slides[2]:
                     errors.append(
-                        f"Missing '# Words Defined Before You Read' on Slide 3 of {tdeck_path.relative_to(REPO_ROOT)}"
+                        f"Missing '# Key Terms Used Here' on Slide 3 of {tdeck_path.relative_to(REPO_ROOT)}"
                     )
-            if "2.5D Isometric Cutaway" not in tdeck_text:
+            if "System Architecture Diagram" not in tdeck_text:
                 errors.append(
-                    f"Missing 2.5D Isometric Cutaway spec in {tdeck_path.relative_to(REPO_ROOT)}"
+                    f"Missing System Architecture Diagram spec in {tdeck_path.relative_to(REPO_ROOT)}"
                 )
             for sub in topic["subtopics"]:
                 stitle = clean_text(sub["title"])
@@ -2128,8 +2128,8 @@ def verify_kit() -> tuple[bool, list[str]]:
             errors.append("Keynote deck is missing '<!-- Speaker Notes:' blocks")
         if deck_text.count("\n---\n") < 9:
             errors.append("Keynote deck has fewer than expected slide separators")
-        if "# Start Here: Zero-Background Primer" not in deck_text:
-            errors.append("Keynote deck is missing '# Start Here: Zero-Background Primer'")
+        if "# Before You Start: Essential Terms" not in deck_text:
+            errors.append("Keynote deck is missing '# Before You Start: Essential Terms'")
 
     return len(errors) == 0, errors
 

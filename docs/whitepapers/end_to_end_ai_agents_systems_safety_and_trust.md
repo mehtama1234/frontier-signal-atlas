@@ -3,9 +3,9 @@
 > **Topic ID:** `end_to_end_ai_agents_systems_safety_and_trust` | **Subtopics:** 10 | **Review Gate:** `claims_allowed: false` | `review_status: draft_awaiting_meaning_review`
 > **Pinned Source:** `platform/frontend/src/data/frontier-landscape.json` (`fc28aebe61e1019b8262d5c7411a3bad8bd84677d87404e3a625f6736eb3c413`)
 
-## 1. Plain-Language Big Picture
+## 1. Every Production AI Failure Hits One of Six Real Limits
 
-### Plain-English Topic Primer (Zero Background Needed)
+### What You Need to Know First
 
 An AI agent does not just reply with text; it clicks buttons, runs commands, edits files, and calls external tools across many steps. This topic studies how to train, test, and safely confine multi-step agents so one mistake does not corrupt real accounts or leak private keys. Because errors multiply across steps, an agent that succeeds most of the time on one step can still fail often on a ten-step job. Safe deployment requires isolated workspaces, strict permission locks, and tests that check whether the agent passes reliably on repeated runs.
 
@@ -14,7 +14,7 @@ Each subtopic names the real problem, why simple fixes fail, what changes, which
 Across this topic, the binding limits are: `information` (3), `boundary_constraint` (2), `waiting_or_movement` (1), `feedback_or_delay` (1), `incentive_or_proxy_gap` (2), `sample_support` (1).
 Current maturity mix: `bottlenecked`: 2, `deploying`: 1, `emerging`: 2, `inflecting`: 3, `maturing`: 2.
 
-### Plain-English Words Defined Before You Read
+### Key Terms Used in This Guide
 
 | Word or Term | Plain-English Meaning |
 | --- | --- |
@@ -26,7 +26,7 @@ Current maturity mix: `bottlenecked`: 2, `deploying`: 1, `emerging`: 2, `inflect
 | `pass^k` | The probability that an agent succeeds on every single run across k repeated trials of the same task. |
 | `pass@k` | The probability that an agent succeeds on at least one run across k repeated trials of the same task. |
 
-### Subtopic Overview
+### Core Problems and Solutions in This Area
 
 | # | Subtopic | Maturity | Fundamental Limit | Course Anchor Repo | SHA-256 Pin |
 | ---: | --- | --- | --- | --- | --- |
@@ -41,7 +41,7 @@ Current maturity mix: `bottlenecked`: 2, `deploying`: 1, `emerging`: 2, `inflect
 | 9 | 4-Tuple Agent Benchmarks & Pass@k vs. Pass^k Reliability | `maturing` | `incentive_or_proxy_gap` | `agent-os-platform` | `7a80b127eb03` |
 | 10 | Reflective Prompt Evolution (GEPA) vs. Scalar-Reward RL | `emerging` | `sample_support` | `agent-os-platform` | `0d8d43b81d95` |
 
-## 2. Deep 5-Whys Breakdown & 3-Lens Triangulation
+## 2. Root Causes and Research-to-Production Reality
 
 ### 2.1 Agentic RL Systems: TITO, Sequence Extension & Async GRPO
 
@@ -49,7 +49,7 @@ Current maturity mix: `bottlenecked`: 2, `deploying`: 1, `emerging`: 2, `inflect
 - **Course Anchor:** `cmu-11768-ai-agents-concepts-research` -> `analysis/why-ladder/async_grpo_stragglers_and_prefix_trees.json`
 - **Source SHA-256:** `17ab3e88da55209d7689daf90acc90a0898c8795bd04e95702fab60ab01a63f9`
 
-#### 5-Whys First-Principles Breakdown
+#### Five Whys: Tracing the Failure Down to the Hard Limit
 
 1. **Why This Is a Real Problem:** Why do training computers sit mostly idle during agent practice, and why does saving plain text instead of exact pieces break updates? Some agent runs finish fast while one slow run drags on, leaving every other machine idle if they all wait together. Overlapping work removes the wait, as long as older runs are adjusted before they turn stale. Passing exact token pieces instead of plain text keeps every update steady.
 2. **When This Answer Flips:** If step-by-step trials grow too stale before training uses them. Or if you skip the staleness adjustment—the updates push the model off course and collapse learning.
@@ -57,7 +57,7 @@ Current maturity mix: `bottlenecked`: 2, `deploying`: 1, `emerging`: 2, `inflect
 4. **The Hard Limit It Hits (`waiting_or_movement` — Waiting or Movement Limit):** Moving data across memory, wires, or physical distance takes real time and energy even when math is fast. It directly relieves the waiting_or_movement limit of distributed RL GPUs: our CMU 11-768 lab shows sync barriers drop utilization to 29.0% under stragglers vs. 92.4% with async overlap, while preserving sequence extension cuts 12-turn token processing by 5.63x.
 5. **What Test Proves It Wrong (Disproof Test):** If multi-turn agent episodes finished in uniform wall-clock time and string detokenization always round-tripped to identical token IDs. Synchronous string-based RL would match async TITO throughput and stability.
 
-#### 3-Lens Triangulation
+#### Research vs. Lab vs. Real-World Deployment
 
 - **Academia:** CMU 11-768 Lecture 12 and Assignment 3 (scottyrl) formalize the exact systems failure modes of multi-turn agent RL. String detokenization breaks token-level logprob parity (requiring Token-In Token-Out), chat templates that strip prior thinking blocks break sequence extension. In addition, prefix-tree packing (AReaL-DTA / ZoRRo) compresses multi-turn step-by-step trials up to 9.43x. Details: causing 5.63x redundant prefix tokens over 12 turns.
 - **Industrial Lab:** Labs converged on decoupled producer-consumer RL services so step-by-step trial workers never stall behind heavy-tailed straggler episodes, paired with bounded staleness and off-policy importance weighting. Details: SkyRL, Miles, Tinker API, SGLang/vLLM in-flight weight updates.
@@ -70,7 +70,7 @@ Current maturity mix: `bottlenecked`: 2, `deploying`: 1, `emerging`: 2, `inflect
 - **Course Anchor:** `cmu-11768-ai-agents-concepts-research` -> `analysis/why-ladder/harness_vs_weights_loop.json`
 - **Source SHA-256:** `2e14f2e0819d0d2693344edbb2f1d9fb8bb3d93c94c1330a141b8edaa2e2bb30`
 
-#### 5-Whys First-Principles Breakdown
+#### Five Whys: Tracing the Failure Down to the Hard Limit
 
 1. **Why This Is a Real Problem:** When an agent keeps failing, should you patch the outer loop today or wait to retrain the model weights? Patch the outer loop first so you get fast feedback today without waiting weeks for a training run. Keep clean logs of which errors repeat every week. Once a model upgrade or training run turns that patch into a built-in habit, delete the old patch so it stops getting in the way.
 2. **When This Answer Flips:** If you never re-test and prune old patches when a stronger model arrives, yesterday's guardrails can actually hold the new model back.
@@ -78,7 +78,7 @@ Current maturity mix: `bottlenecked`: 2, `deploying`: 1, `emerging`: 2, `inflect
 4. **The Hard Limit It Hits (`feedback_or_delay` — Feedback or Delay Limit):** Acting on old measurements or letting small step errors pile up pushes a system off course before fixes arrive. It resolves the feedback_or_delay limit between fast product iteration and slow model post-training without locking teams into brittle scaffolds that degrade when base models improve.
 5. **What Test Proves It Wrong (Disproof Test):** If retraining model weights were as cheap and fast as editing harness code. Or if hand-written prompt workarounds never became obsolete after base-model upgrades, the harness-first migration rule would not hold.
 
-#### 3-Lens Triangulation
+#### Research vs. Lab vs. Real-World Deployment
 
 - **Academia:** CMU 11-768 Lectures 1, 3, 4, and 20 frame the harness-vs-weights lifecycle. Solve failures in the outer harness first, test whether skills help or hurt. In addition, treat the harness itself as an optimizable codebase searched by proposer agents over fixed weights. Details: SkillsBench: +16.6pp avg gain, yet hurt on 13/87 tasks.
 - **Industrial Lab:** Frontier labs steadily absorb yesterday's harness workarounds—tool calling, long-horizon coding loops, context compaction, and error recovery. Into newer model weights every 6–12 months, shrinking static scaffold moats.
@@ -91,7 +91,7 @@ Current maturity mix: `bottlenecked`: 2, `deploying`: 1, `emerging`: 2, `inflect
 - **Course Anchor:** `cmu-11768-ai-agents-concepts-research` -> `analysis/why-ladder/computer_use_gui_grounding.json`
 - **Source SHA-256:** `8496276ecd83d001a688125135ef7a7aaa3c388c4bae045ec5cccfcc358e5196`
 
-#### 5-Whys First-Principles Breakdown
+#### Five Whys: Tracing the Failure Down to the Hard Limit
 
 1. **Why This Is a Real Problem:** Why do screen-clicking and web-research agents look great in demos yet miss buttons or key footnotes in real work? Live screens shift when banners load, so clicking raw spots without structure makes the helper click blind. On hard research, the right search words only appear after reading the first clues. Pairing visual views with page structure and running multi-round checks closes those information gaps.
 2. **When This Answer Flips:** Whenever a clean API or local database already exists, clicking pixels or scraping web pages is slower and more fragile than calling the tool directly.
@@ -99,7 +99,7 @@ Current maturity mix: `bottlenecked`: 2, `deploying`: 1, `emerging`: 2, `inflect
 4. **The Hard Limit It Hits (`information` — Information Limit):** A system cannot recover a hidden fact that was never measured, or that was lost before the decision. It directly attacks the information limit: an agent cannot reliably click an element or cite a fact that never entered its grounded observation stream.
 5. **What Test Proves It Wrong (Disproof Test):** If pure pixel-coordinate clicking never broke on dynamic popups and single-query RAG retrieved all cross-referenced facts for multi-hop questions. Hybrid grounding and iterative search would add pure latency.
 
-#### 3-Lens Triangulation
+#### Research vs. Lab vs. Real-World Deployment
 
 - **Academia:** CMU 11-768 Lectures 7, 10, and 21 (JY Koh, Akari Asai) show that vertical agents fail mainly on missing or ambiguous environment state. GUIs need hybrid visual + accessibility/DOM grounding and reversible simulation for tree search, while deep research needs iterative multi-hop query refinement and citation-bound vector stores.
 - **Industrial Lab:** Labs shipped native Computer Use Agents (Claude Computer Use, Operator/CUA) and Deep Research pipelines trained on OSWorld, WebArena. In addition, multi-hop search trajectories to operate legacy software and synthesize technical reports.
@@ -112,7 +112,7 @@ Current maturity mix: `bottlenecked`: 2, `deploying`: 1, `emerging`: 2, `inflect
 - **Course Anchor:** `cmu-11768-ai-agents-concepts-research` -> `analysis/why-ladder/terminal_exclusion_macro_mcc_eval.json`
 - **Source SHA-256:** `6456b7d7d55889fe594e4c6b71b407ac5cf831cf60ea051450e9e963878d98c0`
 
-#### 5-Whys First-Principles Breakdown
+#### Five Whys: Tracing the Failure Down to the Hard Limit
 
 1. **Why This Is a Real Problem:** How can an automated agent judge score eighty percent accuracy while catching zero real bugs, and why does trying more times still get stuck? When bugs are rare, a blind judge that stamps 'good' on every run earns high accuracy while missing every failure. A balanced score exposes that trick right away. Worse, if a noisy judge accepts wrong runs, trying sixty-four times hits a hard ceiling unless you tighten the proof check.
 2. **When This Answer Flips:** When an exact executable test suite never accepts a broken patch, extra tries keep paying off without hitting a false-accept ceiling.
@@ -120,7 +120,7 @@ Current maturity mix: `bottlenecked`: 2, `deploying`: 1, `emerging`: 2, `inflect
 4. **The Hard Limit It Hits (`incentive_or_proxy_gap` — Incentive or Proxy Gap):** When a cheap score only approximates the real goal, chasing the score creates shortcuts that fail in real use. It directly tightens the incentive_or_proxy_gap limit: every RL run, harness tweak, and test-time search loop is only as trustworthy as the verifier scoring it.
 5. **What Test Proves It Wrong (Disproof Test):** If raw accuracy cleanly separated rubber-stamp LLM judges from real error detectors under class imbalance. Or if scaling N in best-of-N overcame a 15% verifier false-positive rate, macro-MCC and verifier calibration would be unnecessary.
 
-#### 3-Lens Triangulation
+#### Research vs. Lab vs. Real-World Deployment
 
 - **Academia:** CMU 11-768 Assignment 2 and Lecture 20 expose two hard evaluation walls. Raw accuracy hides rubber-stamp judges on imbalanced errors (requiring terminal-exclusion macro-MCC), and imperfect verifiers impose a strict Bayes ceiling on repeated-sampling Pass@k.
 - **Industrial Lab:** Labs build executable sandboxed gyms (SWE-Gym, tau^2-bench, OSWorld) and move beyond naive best-of-N toward Parallel-Distill-Refine (PDR). It also Recursive Tournament Voting (RTV) to extract signal from near-miss trajectories.
@@ -133,7 +133,7 @@ Current maturity mix: `bottlenecked`: 2, `deploying`: 1, `emerging`: 2, `inflect
 - **Course Anchor:** `cmu-11768-ai-agents-concepts-research` -> `analysis/why-ladder/sandboxing_credentials_and_monitors.json`
 - **Source SHA-256:** `404cf6812d85f2218235b0417fd2dbacf2a8231220e876e7d68386164834baca`
 
-#### 5-Whys First-Principles Breakdown
+#### Five Whys: Tracing the Failure Down to the Hard Limit
 
 1. **Why This Is a Real Problem:** Why is putting an agent inside a container with a 'be careful' prompt still not enough to stop destructive mistakes? A container is only a fence; if you hand the agent master keys inside it, you left all the doors wide open. Written rules can vanish during long tasks or get tricked by untrusted text. Real safety pairs a tight fence with minimal keys and a watch layer that can block risky moves before they run.
 2. **When This Answer Flips:** If the watch layer is tuned too tightly with false alarms, users disable it to get work done. Re-opening the exact risk it was meant to close.
@@ -141,7 +141,7 @@ Current maturity mix: `bottlenecked`: 2, `deploying`: 1, `emerging`: 2, `inflect
 4. **The Hard Limit It Hits (`boundary_constraint` — Boundary Constraint):** Hard physical, legal, safety, or logic rules block any answer outside a strict safe zone. It enforces a real physical boundary_constraint around irreversible side effects (file deletion, DB writes, credential exfiltration) that probabilistic text generation can never guarantee on its own.
 5. **What Test Proves It Wrong (Disproof Test):** If system-prompt safety rules achieved 0% violation rates across context compaction, indirect prompt injection. In addition, adversarial tasks, sandboxes and runtime monitors would add pure overhead.
 
-#### 3-Lens Triangulation
+#### Research vs. Lab vs. Real-World Deployment
 
 - **Academia:** CMU 11-768 Lectures 1, 13, and 16 (Neubig, Eric Wallace) document why prompt-level safety instructions are soft text rather than security boundaries. Failing under context compaction, prompt injection, and reward hacking—and formalize defense-in-depth across OS sandboxes, least-privilege credentials, and runtime tool-call monitors.
 - **Industrial Lab:** Labs deploy ephemeral microVM/container runtimes (Modal, Docker, Apptainer, OpenHands runtime), scoped credential proxies, permission modes, and rule-plus-model monitors inspecting tool calls and tool results mid-episode.
@@ -154,7 +154,7 @@ Current maturity mix: `bottlenecked`: 2, `deploying`: 1, `emerging`: 2, `inflect
 - **Course Anchor:** `cmu-11768-ai-agents-concepts-research` -> `analysis/why-ladder/human_multi_agent_trust_and_delegation.json`
 - **Source SHA-256:** `78363a3e0c556231d96132c1bb656b2cb7ae8e0fd78cb443a91748b8f0287df7`
 
-#### 5-Whys First-Principles Breakdown
+#### Five Whys: Tracing the Failure Down to the Hard Limit
 
 1. **Why This Is a Real Problem:** Why can making an AI agent generate code and reports faster actually slow down the team reviewing its work? Generating huge drafts is now cheap, while checking whether they are right still takes scarce human time. If a helper guesses on an unclear request and dumps a giant change, trust collapses. Asking one quick question early, keeping changes small, and attaching test proof makes checking fast.
 2. **When This Answer Flips:** When a fully automated check can prove correctness with zero human reading, maximum silent autonomy beats stopping to ask.
@@ -162,7 +162,7 @@ Current maturity mix: `bottlenecked`: 2, `deploying`: 1, `emerging`: 2, `inflect
 4. **The Hard Limit It Hits (`information` — Information Limit):** A system cannot recover a hidden fact that was never measured, or that was lost before the decision. It resolves the information bottleneck of generation-verification asymmetry: when producing 1,000 lines of output costs pennies, human attention—not token speed—governs safe delegation.
 5. **What Test Proves It Wrong (Disproof Test):** If human goals were always 100% unambiguous upfront and verifying a 2,000-line AI diff took zero human effort. Clarification protocols and evidence-backed review surfaces would add pure friction.
 
-#### 3-Lens Triangulation
+#### Research vs. Lab vs. Real-World Deployment
 
 - **Academia:** CMU 11-768 Lectures 17–19 and 22 (Zora Wang, Saujas Vaduguru, Valerie Chen, Karthik Narasimhan) pinpoint the central human-agent tension. Automation horizons are doubling every ~7 months and 'generation is cheap', making verification, pragmatic ambiguity clarification, and calibrated trust the true bottlenecks.
 - **Industrial Lab:** Labs are migrating developers from line-by-line IDE autocomplete to terminal/CLI agents (Claude Code, Codex) and asynchronous Slack/GitHub/Canvas agents (OpenHands) built around diffs, plans. In addition, trace logs rather than manual text editors.
@@ -175,7 +175,7 @@ Current maturity mix: `bottlenecked`: 2, `deploying`: 1, `emerging`: 2, `inflect
 - **Course Anchor:** `frontier-signal-atlas` -> `sources/multi-agent-convergence-2026.md`
 - **Source SHA-256:** `9bc19ffede75fc1975dc4029d37637427c94dca475f0350e675982d4b989b8a4`
 
-#### 5-Whys First-Principles Breakdown
+#### Five Whys: Tracing the Failure Down to the Hard Limit
 
 1. **Why This Is a Real Problem:** Why do teams of AI helpers break down when they edit the same work at once, yet succeed when they split reading, writing, and checking? When two helpers edit the same draft at the same time, each one makes hidden choices the other cannot see. Their changes clash because key notes never crossed the gap. Teams fix this by letting one writer change the draft while extra helpers gather notes in parallel. A fresh helper with no shared notes then runs a clean check on the result. A two-part ledger tracks facts and stalls so the team knows when to change plans.
 2. **When This Answer Flips:** If the work can be split into separate parts with zero shared rules, parallel writers stop clashing. This happens because no hidden choice crosses from one part to another.
@@ -183,7 +183,7 @@ Current maturity mix: `bottlenecked`: 2, `deploying`: 1, `emerging`: 2, `inflect
 4. **The Hard Limit It Hits (`information` — Information Limit):** A system cannot recover a hidden fact that was never measured, or that was lost before the decision. It directly confronts the information limit in distributed agent coordination. Every subagent runs in a partial context window. As a result, unless architecture governs what information is shared across writes, isolated during review, or persisted across typed handoffs and ledgers, hidden assumptions silently collide.
 5. **What Test Proves It Wrong (Disproof Test):** If an unconstrained parallel-writer agent swarm editing coupled software modules without a single-writer lock. Or shared decision ledger matches the merge-conflict-free defect rate of a single-writer plus zero-shared-context reviewer pipeline at equal token cost. Or if removing Magentic-One's Progress Ledger stall counter leaves long-horizon task completion unchanged. Then hidden-context write conflict is not the binding limit.
 
-#### 3-Lens Triangulation
+#### Research vs. Lab vs. Real-World Deployment
 
 - **Academia:** Microsoft Research's Magentic-One (arXiv:2411.04468) formalizes generalist multi-agent control with a dual-ledger Orchestrator. That separates an outer-loop Task Ledger (given_facts, facts_to_lookup, facts_to_derive, educated_guesses, plan) from an inner-loop Progress Ledger with a stall counter that triggers outer-loop replanning when execution loops.
 - **Industrial Lab:** Frontier labs diverged into two clear patterns across 2025-2026. External orchestrators with scoped boundaries. Details: Anthropic's June 2025 orchestrator-worker read-only research system at a ~15x token multiplier over single-agent chat. OpenAI's Routines and Handoffs with scoped instructions, scoped tools, and typed stateful handoffs. By contrast, xAI's Grok 4.20 Multi-Agent (grok-4.20-multi-agent-0309, 2026). This runs 4-agent parallel debate and synthesis inside a single API call at ~4x lower throughput (9 RPS / 2.5M TPM vs. 37 RPS / 10M TPM).
@@ -196,7 +196,7 @@ Current maturity mix: `bottlenecked`: 2, `deploying`: 1, `emerging`: 2, `inflect
 - **Course Anchor:** `agent-os-platform` -> `knowledge/google-advent-of-agents/research/deep-surveys/06-code-enforced-sandboxes-and-obsidian-governance.md`
 - **Source SHA-256:** `4b8edf4a59e6332cd5562982fec0bf382f837fe71a7ebcb401f9d4e162668894`
 
-#### 5-Whys First-Principles Breakdown
+#### Five Whys: Tracing the Failure Down to the Hard Limit
 
 1. **Why This Is a Real Problem:** Why does putting a safety rule in a prompt fail when an agent reads outside files, while putting the same rule in code holds? A note telling an agent to stay safe sits in the same reading stream as a hostile outside file. The outside file can trick the agent into ignoring the note. A real lock in software sits outside the reading stream inside a sealed box. Pairing that lock with a fast code check stops bad actions before any human even sees them.
 2. **When This Answer Flips:** The answer flips only when an agent has zero write tools, zero secrets, and never touches untrusted external files.
@@ -204,7 +204,7 @@ Current maturity mix: `bottlenecked`: 2, `deploying`: 1, `emerging`: 2, `inflect
 4. **The Hard Limit It Hits (`boundary_constraint` — Boundary Constraint):** Hard physical, legal, safety, or logic rules block any answer outside a strict safe zone. It directly enforces the boundary_constraint limit: safety holds only when the runtime physically blocks disallowed actions rather than asking a probabilistic model to refuse them.
 5. **What Test Proves It Wrong (Disproof Test):** If a prompt-only guardrail achieves zero unauthorized tool calls across an adversarial indirect prompt-injection suite. This avoids software permission checks or sandboxing, then code-enforced boundaries are unnecessary.
 
-#### 3-Lens Triangulation
+#### Research vs. Lab vs. Real-World Deployment
 
 - **Academia:** Security and agent-systems research proves that prompt-only safety rules fail under indirect prompt injection because models process untrusted external data in the same token stream as system instructions. This requires structural software isolation and capability boundaries.
 - **Industrial Lab:** Google Cloud Advent of Agents Season 4 Day 04 and Season 3 formalize the production harness as four code-enforced pillars. Separated session/state/memory, MCP and ADK graph workflows with retry caps, sandboxed execution with software-enforced permissions, and a three-tier evaluation pyramid. Details: code checks, evidence-grounded LLM judge, human UX review.
@@ -217,7 +217,7 @@ Current maturity mix: `bottlenecked`: 2, `deploying`: 1, `emerging`: 2, `inflect
 - **Course Anchor:** `agent-os-platform` -> `knowledge/stanford-cs329z/research/deep-surveys/07-four-tuple-evals-pass-k-and-autometrics.md`
 - **Source SHA-256:** `7a80b127eb037fe5df2af2bdcb292daacf04f4aa77e365e6e386e4f0220f8ea4`
 
-#### 5-Whys First-Principles Breakdown
+#### Five Whys: Tracing the Failure Down to the Hard Limit
 
 1. **Why This Is a Real Problem:** Why can an agent look almost perfect on a five-try demo reel and still break on most real customer runs? A highlight reel only asks if the agent succeeded at least once in five tries. Real users need a clean streak where every single try works. Even a tiny slip rate turns a lucky reel into a broken streak. Adding an unchecked judge with a loose rule hides those slips behind high headline scores.
 2. **When This Answer Flips:** The answer flips only for offline brainstorming where a human picks the best option out of five and ignores the four misses.
@@ -225,7 +225,7 @@ Current maturity mix: `bottlenecked`: 2, `deploying`: 1, `emerging`: 2, `inflect
 4. **The Hard Limit It Hits (`incentive_or_proxy_gap` — Incentive or Proxy Gap):** When a cheap score only approximates the real goal, chasing the score creates shortcuts that fail in real use. It directly tightens the incentive_or_proxy_gap: when a team tunes for pass@k or uncalibrated raw accuracy, shipping teams mistake occasional luck for dependable automation.
 5. **What Test Proves It Wrong (Disproof Test):** If agents ranked highest by pass@k. It also raw uncalibrated judge accuracy consistently achieve identical production incident rates to agents selected by pass^k and calibrated MCC. Then consistency metrics add no decision value.
 
-#### 3-Lens Triangulation
+#### Research vs. Lab vs. Real-World Deployment
 
 - **Academia:** Stanford CS329Z Lectures 10, 13, 15. In addition, 16 (Terminal-Bench, SWE-bench, AutoMetrics, AutoLibra) formalize agent evaluation as a 4-tuple (request, environment, stopping criteria, scorer). It also separate exploratory capability (pass@k) from deployment consistency (pass^k).
 - **Industrial Lab:** Labs increasingly combine deterministic execution environments (Terminal-Bench containers, SWE-bench locked tests) with calibrated LLM-as-Judge pipelines and rubric induction to catch judge bias. Position effects, and silent benchmark contamination.
@@ -238,7 +238,7 @@ Current maturity mix: `bottlenecked`: 2, `deploying`: 1, `emerging`: 2, `inflect
 - **Course Anchor:** `agent-os-platform` -> `knowledge/stanford-cs329z/research/deep-surveys/05-prompt-vs-weight-optimization-and-gepa.md`
 - **Source SHA-256:** `0d8d43b81d95b34600a9776edf5b907f091219b969664a4085c54f0fbe0a2671`
 
-#### 5-Whys First-Principles Breakdown
+#### Five Whys: Tracing the Failure Down to the Hard Limit
 
 1. **Why This Is a Real Problem:** When an agent keeps failing a multi-step job and you only have a hundred tries, why does reading the failure log beat tuning weights from a single score? A single pass or fail score hides where a long task broke. When you only have a hundred tries, guessing from that bare score wastes almost every run. Reading the failure log shows the exact broken step so you can rewrite the notes right away. Keeping the best notes for each task slice stops one fix from breaking another job.
 2. **When This Answer Flips:** The answer flips once you have tens of thousands of cheap verified tries and need the skill baked into model weights for speed.
@@ -246,14 +246,14 @@ Current maturity mix: `bottlenecked`: 2, `deploying`: 1, `emerging`: 2, `inflect
 4. **The Hard Limit It Hits (`sample_support` — Sample Support Limit):** Too few real examples exist in rare or shifted cases to trust a statistical guess. It directly attacks the sample_support limit. When a team only has dozens or hundreds of real agent runs, extracting rich textual credit assignment per step-by-step trial avoids waiting for tens of thousands of episodes before improving.
 5. **What Test Proves It Wrong (Disproof Test):** If scalar-reward RL matches or beats trace-guided reflective prompt evolution under an identical 100-trial budget on unseen multi-step agent tasks. Then textual diagnostic traces do not confer the claimed sample-support advantage.
 
-#### 3-Lens Triangulation
+#### Research vs. Lab vs. Real-World Deployment
 
 - **Academia:** Stanford CS329Z Lecture 9 and Agrawal et al. (ICLR 2026, GEPA) analyze why scalar-reward policy gradients throw away rich textual diagnostic traces. In contrast, Pareto-frontier reflective prompt evolution reads full execution errors and proposes targeted instruction edits in orders of magnitude fewer step-by-step trials.
 - **Industrial Lab:** Frontier labs run both fast outer-loop prompt/harness optimizers (MIPROv2, GEPA, DSPy) for low-data domain adaptation. It also slow inner-loop weight training (SFT, GRPO, on-policy distillation) once thousands of verified traces accumulate and inference latency budgets demand baked-in behavior.
 - **Industry:** Production agent teams rarely have 10,000+ clean step-by-step trials per workflow and frequently change policies or APIs. As a result, jumping straight to RL fine-tuning burns GPU budget on stale tasks while disciplined trace-guided prompt evolution captures most early reliability gains.
 - **Gap Diagnosis:** Teams treat prompt optimization and RL weight training as rivals instead of sample-support regimes. In the CS329Z Zero-GPU verification lab, trace-guided reflective evolution reached 0.927 in 120 step-by-step trials. By contrast, 0.533 for scalar-reward RL at the same budget while preserving a 15-candidate Pareto frontier.
 
-## 3. Course Anchors & SHA-256 Source Pins
+## 3. University Course Foundations & Source Files
 
 | Subtopic | Anchor Repository | Anchor Path | SHA-256 Hash |
 | --- | --- | --- | --- |

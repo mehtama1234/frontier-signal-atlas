@@ -7,7 +7,7 @@ review_status: draft_awaiting_meaning_review
 ---
 
 # Strategic Agents, Markets & Incentive Design
-## A plain-words slide deck on one frontier topic (`strategic_agents_and_market_mechanisms`)
+## What works today, where it breaks, and the hard limit underneath
 
 This deck explains how to write rules for markets and messages where automated programs act for different owners. It is for anyone who designs, uses or oversees such a market, with or without a technical background. Across 3 subtopics (Measured), you will learn which rules make honesty pay, when they break, and which test would show it.
 
@@ -27,9 +27,9 @@ This deck explains how to write rules for markets and messages where automated p
 
 ---
 
-# Plain-Language Big Picture: Strategic Agents, Markets & Incentive Design
+# Strategic Agents, Markets & Incentive Design: The Core Problem and What Works Today
 
-### Plain-English Topic Primer (Zero Background Needed)
+### What You Need to Know First
 
 Automated programs now bid for ad space, computing time and other shared resources. Each program changes its move based on what the other programs do. This topic studies how to write market rules and message rules for them. The aim is that no program gains by hiding facts, faking signals or quietly raising prices together. Simple averages fail here. When one player's rule changes, every other player's best move shifts. The core design goal is to make honest behaviour the most profitable move for every participant.
 
@@ -41,7 +41,7 @@ Automated programs now bid for ad space, computing time and other shared resourc
 | 2 | Costly Signaling vs. Cheap Talk in Agent Communication | `emerging` | Information Limit (`information`) |
 | 3 | Repeated Play, Algorithmic Collusion & Reputation Enforcement | `inflecting` | Feedback or Delay Limit (`feedback_or_delay`) |
 
-### 2.5D Isometric Cutaway Specification
+### System Architecture Diagram
 
 This is the plan for the topic's drawing. It is drawn as a cut-away block in four layers, from the bottom up.
 
@@ -54,7 +54,7 @@ This is the plan for the topic's drawing. It is drawn as a cut-away block in fou
 
 ---
 
-# Words Defined Before You Read
+# Key Terms Used Here
 ## The technical words this deck uses, in plain English (4 terms)
 
 | Word or term | What it means |
@@ -68,7 +68,7 @@ This is the plan for the topic's drawing. It is drawn as a cut-away block in fou
 
 ---
 
-# Subtopic 1 of 3: Ad, Attention & Compute Auctions for Automated Bidders
+# Ad, Attention & Compute Auctions for Automated Bidders
 **How far it has come:** `deploying` (in use in real company systems) | **Fundamental limit:** Incentive or Proxy Gap (`incentive_or_proxy_gap`) | **Course source:** `mit-game-theory-concepts-research` | `claims_allowed: false`
 
 - **What this is:** An auction is a set of rules for selling something to the highest bidder. This subtopic covers auctions where automated programs bid for ad space, user attention or computing time. It asks which rules make honest bids the safest choice.
@@ -89,7 +89,7 @@ This is the plan for the topic's drawing. It is drawn as a cut-away block in fou
 
 ---
 
-# Subtopic 2 of 3: Costly Signaling vs. Cheap Talk in Agent Communication
+# Costly Signaling vs. Cheap Talk in Agent Communication
 **How far it has come:** `emerging` (an active research area with open failures) | **Fundamental limit:** Information Limit (`information`) | **Course source:** `mit-game-theory-concepts-research` | `claims_allowed: false`
 
 - **What this is:** Agents here are AI programs that act for different owners and send each other messages. Cheap talk means free messages that cost nothing to send. Costly signaling means an action whose cost differs between honest and dishonest senders. This subtopic asks when a message can be trusted.
@@ -110,7 +110,7 @@ This is the plan for the topic's drawing. It is drawn as a cut-away block in fou
 
 ---
 
-# Subtopic 3 of 3: Repeated Play, Algorithmic Collusion & Reputation Enforcement
+# Repeated Play, Algorithmic Collusion & Reputation Enforcement
 **How far it has come:** `inflecting` (moving from lab tests into early real use) | **Fundamental limit:** Feedback or Delay Limit (`feedback_or_delay`) | **Course source:** `mit-game-theory-concepts-research` | `claims_allowed: false`
 
 - **What this is:** This subtopic covers agents that meet again and again and remember past moves. Repetition can make selfish agents cooperate. Collusion means competitors keeping prices high together. Repetition can also let pricing programs collude without any agreement. A reputation system records past behaviour so others can see it.

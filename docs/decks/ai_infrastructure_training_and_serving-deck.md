@@ -7,7 +7,7 @@ review_status: draft_awaiting_meaning_review
 ---
 
 # AI Infrastructure, Distributed Training & Inference Serving
-## A plain-words slide deck on one frontier topic (`ai_infrastructure_training_and_serving`)
+## What works today, where it breaks, and the hard limit underneath
 
 This deck explains how large AI programs are trained and served on thousands of linked computer chips. It is for anyone who plans, pays for or runs such systems, with or without a technical background. You will learn where chips sit idle and waiting, what teams change to keep them busy, and which test would show that each change fails.
 
@@ -27,9 +27,9 @@ This deck explains how large AI programs are trained and served on thousands of 
 
 ---
 
-# Plain-Language Big Picture: AI Infrastructure, Distributed Training & Inference Serving
+# AI Infrastructure, Distributed Training & Inference Serving: The Core Problem and What Works Today
 
-### Plain-English Topic Primer (Zero Background Needed)
+### What You Need to Know First
 
 Large AI programs are trained and run on thousands of linked computer chips. They also need fast network cables, cooling systems and carefully timed data transfers. This topic studies how to split the work across machines. It also covers sending data over the network while the chips keep calculating. A third question is how to separate reading a long input from writing the reply one word-piece at a time. A word-piece is a short chunk of text, often part of a word. Chips often sit idle while they wait for power, cooling, memory reads or slow network links. Then extra raw calculating speed does not help. Good infrastructure keeps every chip supplied with work. It also stops one stalled machine from holding up the whole group of machines.
 
@@ -44,7 +44,7 @@ Large AI programs are trained and run on thousands of linked computer chips. The
 | 5 | Datacenter Power, Cooling, high-bandwidth memory (HBM) & Interconnect Walls | `bottlenecked` | Boundary Constraint (`boundary_constraint`) |
 | 6 | Async Host Dispatch, XLA Fusion & Explicit Shard-Map Collective Overlap | `deploying` | Feedback or Delay Limit (`feedback_or_delay`) |
 
-### 2.5D Isometric Cutaway Specification
+### System Architecture Diagram
 
 This is the plan for the topic's drawing. It is drawn as a cut-away block in four layers, from the bottom up.
 
@@ -57,7 +57,7 @@ This is the plan for the topic's drawing. It is drawn as a cut-away block in fou
 
 ---
 
-# Words Defined Before You Read
+# Key Terms Used Here
 ## The technical words this deck uses, in plain English (12 terms)
 
 | Word or term | What it means |
@@ -79,7 +79,7 @@ This is the plan for the topic's drawing. It is drawn as a cut-away block in fou
 
 ---
 
-# Subtopic 1 of 6: Disaggregated Prefill/Decode Serving & Saved Prompt Memory Fabrics
+# Disaggregated Prefill/Decode Serving & Saved Prompt Memory Fabrics
 **How far it has come:** `deploying` (in use in real company systems) | **Fundamental limit:** Waiting or Movement Limit (`waiting_or_movement`) | **Course source:** `frontier-signal-atlas` | `claims_allowed: false`
 
 - **What this is:** An AI server does two kinds of work for each request. First it reads the whole prompt, which is called prefill. Then it writes the reply one word-piece at a time, which is called decode. Split serving runs these two jobs on separate groups of chips.
@@ -100,7 +100,7 @@ This is the plan for the topic's drawing. It is drawn as a cut-away block in fou
 
 ---
 
-# Subtopic 2 of 6: Asynchronous & Disaggregated RLVR Post-Training Infrastructure
+# Asynchronous & Disaggregated RLVR Post-Training Infrastructure
 **How far it has come:** `inflecting` (moving from lab tests into early real use) | **Fundamental limit:** Feedback or Delay Limit (`feedback_or_delay`) | **Course source:** `frontier-signal-atlas` | `claims_allowed: false`
 
 - **What this is:** Reasoning models get extra training after their first training run. In one common method, the model makes many practice attempts and a program checks each answer automatically. This is called reinforcement learning with verifiable rewards (RLVR). This subtopic is about the computer setup that runs that practice loop.
@@ -121,7 +121,7 @@ This is the plan for the topic's drawing. It is drawn as a cut-away block in fou
 
 ---
 
-# Subtopic 3 of 6: FP8/FP4 Mixed-Precision & 3D/4D MoE Parallel Training
+# FP8/FP4 Mixed-Precision & 3D/4D MoE Parallel Training
 **How far it has come:** `deploying` (in use in real company systems) | **Fundamental limit:** Waiting or Movement Limit (`waiting_or_movement`) | **Course source:** `frontier-signal-atlas` | `claims_allowed: false`
 
 - **What this is:** Training a giant model means huge numbers of multiplications spread across thousands of chips. FP8 and FP4 are number formats that store each value in fewer bits than the usual BF16 or FP32 formats. A bit is the smallest unit of computer storage. This subtopic covers using these small formats safely while the model is split across many chips.
@@ -142,7 +142,7 @@ This is the plan for the topic's drawing. It is drawn as a cut-away block in fou
 
 ---
 
-# Subtopic 4 of 6: Hardware-Aware GPU Kernels & ML Compiler Stacks
+# Hardware-Aware GPU Kernels & ML Compiler Stacks
 **How far it has come:** `inflecting` (moving from lab tests into early real use) | **Fundamental limit:** Waiting or Movement Limit (`waiting_or_movement`) | **Course source:** `frontier-signal-atlas` | `claims_allowed: false`
 
 - **What this is:** A kernel is a small program that runs one step of AI math on a GPU, the chip most AI work runs on. A machine-learning compiler is a tool that turns model code into such kernels automatically. This subtopic asks why two programs doing the same math can run at different speeds on one chip.
@@ -163,7 +163,7 @@ This is the plan for the topic's drawing. It is drawn as a cut-away block in fou
 
 ---
 
-# Subtopic 5 of 6: Datacenter Power, Cooling, high-bandwidth memory (HBM) & Interconnect Walls
+# Datacenter Power, Cooling, high-bandwidth memory (HBM) & Interconnect Walls
 **How far it has come:** `bottlenecked` (stopped by a hard physical, data or checking limit) | **Fundamental limit:** Boundary Constraint (`boundary_constraint`) | **Course source:** `frontier-signal-atlas` | `claims_allowed: false`
 
 - **What this is:** A datacenter is a building full of computers. This subtopic covers its physical limits for AI: electrical power, cooling, chip memory and the cables between machines. When these run out, extra chips cannot run at full speed.
@@ -184,7 +184,7 @@ This is the plan for the topic's drawing. It is drawn as a cut-away block in fou
 
 ---
 
-# Subtopic 6 of 6: Async Host Dispatch, XLA Fusion & Explicit Shard-Map Collective Overlap
+# Async Host Dispatch, XLA Fusion & Explicit Shard-Map Collective Overlap
 **How far it has come:** `deploying` (in use in real company systems) | **Fundamental limit:** Feedback or Delay Limit (`feedback_or_delay`) | **Course source:** `jax-ml-scaling-book-concepts-research` | `claims_allowed: false`
 
 - **What this is:** In AI training, a host processor sends work orders to accelerator chips, the chips that do the math. Sending orders ahead without waiting for each to finish is called asynchronous dispatch. This subtopic also covers compiling many small steps into one. It covers placing network transfers so they run during the math.

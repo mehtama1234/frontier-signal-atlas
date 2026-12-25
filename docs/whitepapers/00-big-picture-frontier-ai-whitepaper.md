@@ -1,4 +1,4 @@
-# Frontier Signal Atlas: Executive Big-Picture Whitepaper
+# Where Modern AI Works — and Where It Hits Hard Walls
 
 > **Review Gate:** `claims_allowed: false` | `review_status: draft_awaiting_meaning_review`
 > **Purpose:** Plain-language, first-principles map of 20 frontier AI topics, 97 subtopics, 44 university course repositories, 582 plain-language study briefs, and 378 fast CPU verification labs.
@@ -8,7 +8,7 @@
 > - `platform/frontend/src/data/course-constellation.json`: `fa85d27c33da33fa12be9e10d08ad9302c8944c21828b8ab27ae3e9c97ca4188`
 > - `data/vision-map.json`: `9622a0e0e092addc0e59cbf8d66cd6178012bfe673dfcb97ec93547188699967`
 
-## Start Here: Zero-Background Primer
+## Before You Start: Essential Terms
 
 No computer science or AI background is needed to read this whitepaper. Five plain facts cover the entire foundation:
 
@@ -18,7 +18,7 @@ No computer science or AI background is needed to read this whitepaper. Five pla
 - **Checks vs. guesses:** Some tasks have an exact pass-fail test (such as whether code runs or math equals the right number). Other tasks only have a loose score, which the program can game without solving the real goal.
 - **What a disproof test is:** A clear experiment that would show an explanation is wrong if it fails.
 
-### Plain-English Words Defined Before You Read
+### Key Terms Used in This Guide
 
 | Word or Term | Plain-English Meaning |
 | --- | --- |
@@ -26,7 +26,7 @@ No computer science or AI background is needed to read this whitepaper. Five pla
 | `convex duality` | A math pairing that turns a hard constrained optimization problem into a companion problem whose value certifies how close any answer is to optimal. |
 | `bayesian` | A probability framework that updates beliefs systematically whenever new data arrives and tracks uncertainty instead of a single point guess. |
 
-## 1. Plain-Language Big Picture
+## 1. Every Production AI Failure Hits One of Six Real Limits
 
 **Everyday Words Used Here:** `rule`, `check`, `limit`, `gap`, `test`, `proof`.
 
@@ -40,7 +40,7 @@ No claim counts as approved truth until a human finishes an independent Meaning 
 
 **Answer-Changing Condition:** This map changes if a team ships a system without running its disproof test. It also changes if a new hardware or math rule shifts which limit blocks progress first.
 
-## 2. Verified Atlas Scale (Pinned Counts)
+## 2. How This Field Guide Connects Research, Labs, and Courses
 
 | Metric | Exact Pinned Count | Source Dataset |
 | --- | ---: | --- |
@@ -53,7 +53,7 @@ No claim counts as approved truth until a human finishes an independent Meaning 
 | North-Star Platform Pillars | 5 (16 pinned papers) | `vision-map.json` |
 | Human-Approved Claims (`claims_allowed: true`) | 0 (all drafts held back pending human Meaning Review) | Both datasets (`claims_allowed: false`) |
 
-## 3. The 6 Fundamental Limits (Exact Counts)
+## 3. Where Bottlenecks Concentrate Across the Six Fundamental Limits
 
 Every one of the 97 frontier subtopics and 582 course study briefs bottoms out in one of six hard limits:
 
@@ -66,7 +66,7 @@ Every one of the 97 frontier subtopics and 582 course study briefs bottoms out i
 | `incentive_or_proxy_gap` (Incentive or Proxy Gap) | When a cheap score only approximates the real goal, chasing the score creates shortcuts that fail in real use. | 16 | 63 |
 | `sample_support` (Sample Support Limit) | Too few real examples exist in rare or shifted cases to trust a statistical guess. | 10 | 73 |
 
-## 4. Frontier Maturity Distribution (97 Subtopics)
+## 4. How Close Each Field Is to Everyday Deployment (97 Subtopics)
 
 Each subtopic is tagged with how close it is to everyday real-world use:
 
@@ -78,7 +78,7 @@ Each subtopic is tagged with how close it is to everyday real-world use:
 | `bottlenecked` | 15 | Stopped by a hard physical, data, or automated-check ceiling. |
 | `maturing` | 2 | Well-understood rules with clear engineering trade-offs. |
 
-## 5. Three-Lens Gap Diagnosis Synthesis
+## 5. Where Lab Benchmarks Diverge From Real-World Deployment
 
 This atlas compares **Academia** (university proofs), **Industrial Labs** (large-scale training recipes), and **Industry** (live cost and failure reality). Four repeating gaps appear across all 20 topics:
 
@@ -87,7 +87,7 @@ This atlas compares **Academia** (university proofs), **Industrial Labs** (large
 3. **Error Pile-Up Over Time (`feedback_or_delay`, 16 subtopics / 75 briefs):** Video predictors, robot arms, and multi-step software tools look clean over a few steps. Over longer runs, each small mistake feeds into the next step and pushes the system off course.
 4. **Rare Cases and Hard Rules (`sample_support` 9 / `boundary_constraint` 18):** Rare edge cases, physical contact limits, and strict security rules cannot be solved by averaging common examples. They require hard permission locks, physical force limits, and logs of failed runs.
 
-## 6. Five North-Star Platform Pillars (`vision-map.json`)
+## 6. Five System Architectures Built Around Hard Limits
 
 These five system layers group the 20 frontier topics into clear engineering jobs:
 
@@ -99,7 +99,7 @@ These five system layers group the 20 frontier topics into clear engineering job
 | **World-Action OS — Safe Robot Control and 3D World Simulators** | Domain Vertical North Star | `feedback_or_delay`, `boundary_constraint` | Pairs fast 4-step action plans with force-limiting soft robot joints, fixed 3D scene point maps, and shorter planning steps when predictions grow uncertain. Robots and driving simulators avoid jamming on contact and stop drifting off course. |
 | **Autonomous Science OS — Physics-Guided Discovery and Lab Testing** | Domain Vertical North Star | `sample_support`, `information` | Builds rotation rules and energy-conservation checks directly into scientific models, and logs every failed lab run next to every success. Limited physical test budgets spend fewer runs on impossible candidates and find more working materials. |
 
-## 7. Complete 20-Topic Frontier Map
+## 7. Complete Frontier Topic Map
 
 | # | Frontier Topic | Subtopics | Binding Fundamental Limits | Deep-Dive Whitepaper |
 | ---: | --- | ---: | --- | --- |
@@ -124,7 +124,7 @@ These five system layers group the 20 frontier topics into clear engineering job
 | 19 | Distributed Consensus, Parallel Silicon & Production AI Assurance | 4 | `feedback_or_delay`, `information`, `waiting_or_movement` | [distributed_consensus_parallel_silicon_and_production_ai.md](./distributed_consensus_parallel_silicon_and_production_ai.md) |
 | 20 | Multimodal Grounding, Fusion & New-Sense Intelligence | 7 | `feedback_or_delay`, `incentive_or_proxy_gap`, `information`, `waiting_or_movement` | [multimodal_grounding_fusion_and_new_senses.md](./multimodal_grounding_fusion_and_new_senses.md) |
 
-## 8. Top Course Constellation Anchors (44 Repositories Total)
+## 8. University Course Foundations
 
 | Repository | Label | Study Briefs | Fast CPU Labs |
 | --- | --- | ---: | ---: |

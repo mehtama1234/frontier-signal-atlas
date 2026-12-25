@@ -7,7 +7,7 @@ review_status: draft_awaiting_meaning_review
 ---
 
 # AI for Science, Bio/Drug Discovery & Materials Automation
-## A plain-words slide deck on one frontier topic (`ai_for_science_bio_and_materials`)
+## What works today, where it breaks, and the hard limit underneath
 
 This deck explains how AI helps design proteins, medicines, new materials and weather forecasts, and where real labs must still check its work. It is for anyone who funds, plans or judges such research, with or without a science background. You will learn what each AI method does, where it fails, and which test would show that it fails.
 
@@ -28,9 +28,9 @@ This deck explains how AI helps design proteins, medicines, new materials and we
 
 ---
 
-# Plain-Language Big Picture: AI for Science, Bio/Drug Discovery & Materials Automation
+# AI for Science, Bio/Drug Discovery & Materials Automation: The Core Problem and What Works Today
 
-### Plain-English Topic Primer (Zero Background Needed)
+### What You Need to Know First
 
 Designing a new medicine, protein or battery material means finding a molecule that works on paper. It must also be possible to build in a real lab. This topic studies how AI programs narrow millions of possible structures down to a small set. That set is worth testing with real chemicals and robots. Computer predictions can miss subtle physical forces. They can also suggest compounds that cannot be manufactured. Closing the loop means logging every failed lab experiment alongside every success. Then the next search round avoids paths that already failed.
 
@@ -43,7 +43,7 @@ Designing a new medicine, protein or battery material means finding a molecule t
 | 3 | Neural Weather, Climate & Physics PDE Surrogates | `deploying` | Boundary Constraint (`boundary_constraint`) |
 | 4 | Self-Driving Wet Labs & Closed-Loop Robotic Synthesis | `emerging` | Feedback or Delay Limit (`feedback_or_delay`) |
 
-### 2.5D Isometric Cutaway Specification
+### System Architecture Diagram
 
 This is the plan for the topic's drawing. It is drawn as a cut-away block in four layers, from the bottom up.
 
@@ -56,7 +56,7 @@ This is the plan for the topic's drawing. It is drawn as a cut-away block in fou
 
 ---
 
-# Words Defined Before You Read
+# Key Terms Used Here
 ## The technical words this deck uses, in plain English (2 terms)
 
 | Word or term | What it means |
@@ -68,7 +68,7 @@ This is the plan for the topic's drawing. It is drawn as a cut-away block in fou
 
 ---
 
-# Subtopic 1 of 4: Biomolecular Structure Prediction & De Novo Protein Design
+# Biomolecular Structure Prediction & De Novo Protein Design
 **How far it has come:** `inflecting` (moving from lab tests into early real use) | **Fundamental limit:** Sample Support Limit (`sample_support`) | **Course source:** `frontier-signal-atlas` | `claims_allowed: false`
 
 - **What this is:** Proteins are the molecules that do most of the work in living cells. Their 3D shape decides what they bind to, such as a drug molecule. Structure prediction models guess that shape from the chain of building blocks. De novo protein design means creating new proteins that do not exist in nature.
@@ -89,7 +89,7 @@ This is the plan for the topic's drawing. It is drawn as a cut-away block in fou
 
 ---
 
-# Subtopic 2 of 4: Generative Materials Discovery & DFT/Synthesizability Bottlenecks
+# Generative Materials Discovery & DFT/Synthesizability Bottlenecks
 **How far it has come:** `bottlenecked` (stopped by a hard physical, data or checking limit) | **Fundamental limit:** Feedback or Delay Limit (`feedback_or_delay`) | **Course source:** `frontier-signal-atlas` | `claims_allowed: false`
 
 - **What this is:** Generative materials discovery uses AI to propose new crystals for batteries, chips and catalysts. A crystal is a solid whose atoms repeat in a regular pattern. Each idea must then be checked with physics calculations and in real lab furnaces.
@@ -110,7 +110,7 @@ This is the plan for the topic's drawing. It is drawn as a cut-away block in fou
 
 ---
 
-# Subtopic 3 of 4: Neural Weather, Climate & Physics PDE Surrogates
+# Neural Weather, Climate & Physics PDE Surrogates
 **How far it has come:** `deploying` (in use in real company systems) | **Fundamental limit:** Boundary Constraint (`boundary_constraint`) | **Course source:** `frontier-signal-atlas` | `claims_allowed: false`
 
 - **What this is:** A neural weather model is an AI program trained on decades of past weather records. It predicts the next state of the global weather in seconds. Learned programs that stand in for slow physics simulations are called surrogates.
@@ -131,7 +131,7 @@ This is the plan for the topic's drawing. It is drawn as a cut-away block in fou
 
 ---
 
-# Subtopic 4 of 4: Self-Driving Wet Labs & Closed-Loop Robotic Synthesis
+# Self-Driving Wet Labs & Closed-Loop Robotic Synthesis
 **How far it has come:** `emerging` (an active research area with open failures) | **Fundamental limit:** Feedback or Delay Limit (`feedback_or_delay`) | **Course source:** `frontier-signal-atlas` | `claims_allowed: false`
 
 - **What this is:** A self-driving lab connects an AI planner directly to lab robots. The robots make each sample and measure it. The results go straight back to the planner, which chooses the next experiment.

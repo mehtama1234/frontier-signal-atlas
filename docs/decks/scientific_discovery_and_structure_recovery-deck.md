@@ -7,7 +7,7 @@ review_status: draft_awaiting_meaning_review
 ---
 
 # Scientific Discovery & Structure Recovery
-## A plain-words slide deck on one frontier topic (`scientific_discovery_and_structure_recovery`)
+## What works today, where it breaks, and the hard limit underneath
 
 This deck explains how computer programs recover exact laws and hidden structure from scientific measurements. It is for anyone who wants to judge such a claimed discovery, with or without a math background. You will learn what each method finds, when it fails, and which test would show that it fails.
 
@@ -26,9 +26,9 @@ This deck explains how computer programs recover exact laws and hidden structure
 
 ---
 
-# Plain-Language Big Picture: Scientific Discovery & Structure Recovery
+# Scientific Discovery & Structure Recovery: The Core Problem and What Works Today
 
-### Plain-English Topic Primer (Zero Background Needed)
+### What You Need to Know First
 
 Scientists want more than a guess from a program whose workings they cannot see. They want short, exact equations that hold in new experiments and in different units of measurement. This topic studies how programs pull clean physical laws out of noisy sensor readings. The laws must respect rules that stay true however you rotate or measure the system. A program can check that a proposed formula stays the same when the coordinates change. This stops it from memorizing sensor noise. Every proposed law still needs an experiment that could prove it wrong.
 
@@ -40,7 +40,7 @@ Scientists want more than a guess from a program whose workings they cannot see.
 | 2 | Coordinate-Free Geometric Invariants in Physics & Scientific ML | `emerging` | Information Limit (`information`) |
 | 3 | Topological Bookkeeping & Formal Invariant Verification | `inflecting` | Boundary Constraint (`boundary_constraint`) |
 
-### 2.5D Isometric Cutaway Specification
+### System Architecture Diagram
 
 This is the plan for the topic's drawing. It is drawn as a cut-away block in four layers, from the bottom up.
 
@@ -53,7 +53,7 @@ This is the plan for the topic's drawing. It is drawn as a cut-away block in fou
 
 ---
 
-# Words Defined Before You Read
+# Key Terms Used Here
 ## The technical words this deck uses, in plain English (1 terms)
 
 | Word or term | What it means |
@@ -64,7 +64,7 @@ This is the plan for the topic's drawing. It is drawn as a cut-away block in fou
 
 ---
 
-# Subtopic 1 of 3: Sparse Symbolic & Equation Discovery from Noisy Measurements
+# Sparse Symbolic & Equation Discovery from Noisy Measurements
 **How far it has come:** `deploying` (in use in real company systems) | **Fundamental limit:** Information Limit (`information`) | **Course source:** `eigensteve-concepts-research` | `claims_allowed: false`
 
 - **What this is:** Sparse equation discovery finds a short, readable equation for how a system changes over time. The best-known method is called SINDy. It picks a few terms from a fixed list of simple candidate terms and drops the rest.
@@ -85,7 +85,7 @@ This is the plan for the topic's drawing. It is drawn as a cut-away block in fou
 
 ---
 
-# Subtopic 2 of 3: Coordinate-Free Geometric Invariants in Physics & Scientific ML
+# Coordinate-Free Geometric Invariants in Physics & Scientific ML
 **How far it has come:** `emerging` (an active research area with open failures) | **Fundamental limit:** Information Limit (`information`) | **Course source:** `gravity-light-course-concepts-research` | `claims_allowed: false`
 
 - **What this is:** Curvature describes how a surface or a space bends. A coordinate-free invariant is a measurement that gives the same answer whatever grid of coordinates you use. This subtopic covers measuring curvature from inside a space, and building such measures into scientific AI models.
@@ -106,7 +106,7 @@ This is the plan for the topic's drawing. It is drawn as a cut-away block in fou
 
 ---
 
-# Subtopic 3 of 3: Topological Bookkeeping & Formal Invariant Verification
+# Topological Bookkeeping & Formal Invariant Verification
 **How far it has come:** `inflecting` (moving from lab tests into early real use) | **Fundamental limit:** Boundary Constraint (`boundary_constraint`) | **Course source:** `topology-geometry-course-concepts-research` | `claims_allowed: false`
 
 - **What this is:** A topological invariant is a whole number fixed by a shape's overall form, such as whether it has holes. This subtopic uses such numbers as automatic checks. They can prove that some patterns are impossible before anyone searches for them.

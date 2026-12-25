@@ -7,7 +7,7 @@ review_status: draft_awaiting_meaning_review
 ---
 
 # Preference Aggregation, Interpretability & Technical AI Safety
-## A plain-words slide deck on one frontier topic (`preference_alignment_interpretability_and_safety`)
+## What works today, where it breaks, and the hard limit underneath
 
 This deck explains how teams make AI systems follow human goals, read what happens inside them, and test them for hidden dangers. It is for anyone who must judge whether an AI system is safe to use, with or without a technical background. You will learn why approval scores mislead, how inside checks separate cause from noise, and why hard locks belong outside the model.
 
@@ -27,9 +27,9 @@ This deck explains how teams make AI systems follow human goals, read what happe
 
 ---
 
-# Plain-Language Big Picture: Preference Aggregation, Interpretability & Technical AI Safety
+# Preference Aggregation, Interpretability & Technical AI Safety: The Core Problem and What Works Today
 
-### Plain-English Topic Primer (Zero Background Needed)
+### What You Need to Know First
 
 A capable AI program can still fail to follow human rules. Checking how it reaches an answer is a separate hard problem. This topic asks what happens when people disagree on what is best. It also asks how to inspect the patterns of numbers inside a running model. And it asks how to test for hidden dangerous abilities. Training only on human approval ratings can teach a program to sound agreeable instead of being right. Safety that holds up combines strict pass-fail checks, layered permission locks, and direct tests that try to break the rules.
 
@@ -42,7 +42,7 @@ A capable AI program can still fail to follow human rules. Checking how it reach
 | 3 | Superposition, Sparse Autoencoders & Causal Activation Patching | `emerging` | Information Limit (`information`) |
 | 4 | Defense-in-Depth Capability Locks & Adversarial Elicitation Evals | `bottlenecked` | Boundary Constraint (`boundary_constraint`) |
 
-### 2.5D Isometric Cutaway Specification
+### System Architecture Diagram
 
 This is the plan for the topic's drawing. It is drawn as a cut-away block in four layers, from the bottom up.
 
@@ -55,7 +55,7 @@ This is the plan for the topic's drawing. It is drawn as a cut-away block in fou
 
 ---
 
-# Words Defined Before You Read
+# Key Terms Used Here
 ## The technical words this deck uses, in plain English (5 terms)
 
 | Word or term | What it means |
@@ -70,7 +70,7 @@ This is the plan for the topic's drawing. It is drawn as a cut-away block in fou
 
 ---
 
-# Subtopic 1 of 4: RLVR Verifiable Checkers vs. Learned Reward Overoptimization
+# RLVR Verifiable Checkers vs. Learned Reward Overoptimization
 **How far it has come:** `inflecting` (moving from lab tests into early real use) | **Fundamental limit:** Incentive or Proxy Gap (`incentive_or_proxy_gap`) | **Course source:** `stanford-cs336-lm-from-scratch-concepts-research` | `claims_allowed: false`
 
 - **What this is:** After first training, models get more training to shape their answers. One way scores answers with a learned judge, a reward model trained on human ratings. Another way, RLVR, scores answers with a mechanical check such as a unit test. RLVR stands for reinforcement learning with verifiable rewards.
@@ -91,7 +91,7 @@ This is the plan for the topic's drawing. It is drawn as a cut-away block in fou
 
 ---
 
-# Subtopic 2 of 4: Pluralistic Social Choice & Non-Transitive Human Preferences
+# Pluralistic Social Choice & Non-Transitive Human Preferences
 **How far it has come:** `emerging` (an active research area with open failures) | **Fundamental limit:** Incentive or Proxy Gap (`incentive_or_proxy_gap`) | **Course source:** `stanford-cs329h-human-preferences-concepts-research` | `claims_allowed: false`
 
 - **What this is:** Pluralistic alignment means fitting an AI system to several groups of people who want different things. Social choice is the study of how to combine many people's preferences into one decision.
@@ -112,7 +112,7 @@ This is the plan for the topic's drawing. It is drawn as a cut-away block in fou
 
 ---
 
-# Subtopic 3 of 4: Superposition, Sparse Autoencoders & Causal Activation Patching
+# Superposition, Sparse Autoencoders & Causal Activation Patching
 **How far it has come:** `emerging` (an active research area with open failures) | **Fundamental limit:** Information Limit (`information`) | **Course source:** `ai-safety-mechanistic-interp-concepts-research` | `claims_allowed: false`
 
 - **What this is:** Interpretability is the work of reading what happens inside a model. Superposition means a model stores more ideas than it has internal signals, by letting ideas share signals. A sparse autoencoder, or SAE, is a small side model that splits mixed signals into a few readable ones.
@@ -133,7 +133,7 @@ This is the plan for the topic's drawing. It is drawn as a cut-away block in fou
 
 ---
 
-# Subtopic 4 of 4: Defense-in-Depth Capability Locks & Adversarial Elicitation Evals
+# Defense-in-Depth Capability Locks & Adversarial Elicitation Evals
 **How far it has come:** `bottlenecked` (stopped by a hard physical, data or checking limit) | **Fundamental limit:** Boundary Constraint (`boundary_constraint`) | **Course source:** `ai-safety-mechanistic-interp-concepts-research` | `claims_allowed: false`
 
 - **What this is:** Defense in depth means several separate safety layers, so one failure does not let harm through. A hard software lock is a permission rule outside the model that blocks a tool action. Elicitation tests are stress tests that try hard to draw out hidden dangerous abilities.

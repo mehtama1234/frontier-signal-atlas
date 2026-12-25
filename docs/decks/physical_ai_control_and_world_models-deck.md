@@ -7,7 +7,7 @@ review_status: draft_awaiting_meaning_review
 ---
 
 # Physical AI, Control & World Models
-## A plain-words slide deck on one frontier topic (`physical_ai_control_and_world_models`)
+## What works today, where it breaks, and the hard limit underneath
 
 This deck explains how robots, self-driving cars and 3D simulators predict the physical world before they move. It is for anyone who must judge whether such a system is safe to trust, with or without a technical background. You will learn how each method works, where it breaks, and which test would show that it breaks.
 
@@ -30,9 +30,9 @@ This deck explains how robots, self-driving cars and 3D simulators predict the p
 
 ---
 
-# Plain-Language Big Picture: Physical AI, Control & World Models
+# Physical AI, Control & World Models: The Core Problem and What Works Today
 
-### Plain-English Topic Primer (Zero Background Needed)
+### What You Need to Know First
 
 A robot arm, a self-driving car or a 3D simulator must predict what happens next before it chooses a motor command. This topic studies how programs learn these physics predictors. It also studies how they turn predictions into step-by-step movement plans. Small prediction errors matter more here than in a text chat. One slightly wrong move puts the robot in a new physical state it never practised. Safe control needs fast plan updates and limits on contact force. It also needs short predictions when uncertainty grows.
 
@@ -49,7 +49,7 @@ A robot arm, a self-driving car or a 3D simulator must predict what happens next
 | 7 | Online Feed-Forward 3D Reconstruction via Render-and-Compare & KV Compression (ReCoSplat) | `emerging` | Feedback or Delay Limit (`feedback_or_delay`) |
 | 8 | Train-Only Plug-in Visual Experts for Driving World-Action Models (DriveMoT) | `emerging` | Sample Support Limit (`sample_support`) |
 
-### 2.5D Isometric Cutaway Specification
+### System Architecture Diagram
 
 This is the plan for the topic's drawing. It is drawn as a cut-away block in four layers, from the bottom up.
 
@@ -62,7 +62,7 @@ This is the plan for the topic's drawing. It is drawn as a cut-away block in fou
 
 ---
 
-# Words Defined Before You Read
+# Key Terms Used Here
 ## The technical words this deck uses, in plain English (3 terms)
 
 | Word or term | What it means |
@@ -75,7 +75,7 @@ This is the plan for the topic's drawing. It is drawn as a cut-away block in fou
 
 ---
 
-# Subtopic 1 of 8: Receding-Horizon Control with Learned World Models
+# Receding-Horizon Control with Learned World Models
 **How far it has come:** `deploying` (in use in real company systems) | **Fundamental limit:** Feedback or Delay Limit (`feedback_or_delay`) | **Course source:** `stanford-aa203-optimal-learning-control-concepts-research` | `claims_allowed: false`
 
 - **What this is:** Receding-horizon control, also called model predictive control, is a way to steer a machine. The controller plans a few steps ahead, takes only the first step, then plans again from where it landed. Here the predictions come from a learned world model: a program trained on data to predict the next physical state.
@@ -96,7 +96,7 @@ This is the plan for the topic's drawing. It is drawn as a cut-away block in fou
 
 ---
 
-# Subtopic 2 of 8: Generative Diffusion for Multimodal Robot & Media Control
+# Generative Diffusion for Multimodal Robot & Media Control
 **How far it has come:** `inflecting` (moving from lab tests into early real use) | **Fundamental limit:** Information Limit (`information`) | **Course source:** `stanford-course-concepts-research` | `claims_allowed: false`
 
 - **What this is:** A diffusion model is a program that makes new pictures or robot movements by removing noise step by step. It starts from pure random static. At each step it guesses which noise to remove, until a clean result is left.
@@ -117,7 +117,7 @@ This is the plan for the topic's drawing. It is drawn as a cut-away block in fou
 
 ---
 
-# Subtopic 3 of 8: Compounding Error & Distribution Shift in Imitation Learning
+# Compounding Error & Distribution Shift in Imitation Learning
 **How far it has come:** `bottlenecked` (stopped by a hard physical, data or checking limit) | **Fundamental limit:** Sample Support Limit (`sample_support`) | **Course source:** `stanford-aa203-optimal-learning-control-concepts-research` | `claims_allowed: false`
 
 - **What this is:** Imitation learning trains a robot to copy recorded expert actions. Behaviour cloning is its plainest form: fit the robot's actions to the expert's, example by example. This subtopic is about why small copying errors grow over a run.
@@ -138,7 +138,7 @@ This is the plan for the topic's drawing. It is drawn as a cut-away block in fou
 
 ---
 
-# Subtopic 4 of 8: Compact-State Joint-Embedding Predictors (JEPA) vs. Pixel-Space World Models
+# Compact-State Joint-Embedding Predictors (JEPA) vs. Pixel-Space World Models
 **How far it has come:** `inflecting` (moving from lab tests into early real use) | **Fundamental limit:** Incentive or Proxy Gap (`incentive_or_proxy_gap`) | **Course source:** `upenn-cis6280-world-models-concepts-research` | `claims_allowed: false`
 
 - **What this is:** A world model predicts what a robot will see after an action. A pixel world model predicts every dot of the next camera frame. A joint-embedding predictor, or JEPA, predicts a short summary of the next scene instead.
@@ -159,7 +159,7 @@ This is the plan for the topic's drawing. It is drawn as a cut-away block in fou
 
 ---
 
-# Subtopic 5 of 8: Autoregressive Video World Models: Self Forcing & Fast Flow Sampling
+# Autoregressive Video World Models: Self Forcing & Fast Flow Sampling
 **How far it has come:** `inflecting` (moving from lab tests into early real use) | **Fundamental limit:** Feedback or Delay Limit (`feedback_or_delay`) | **Course source:** `upenn-cis6280-world-models-concepts-research` | `claims_allowed: false`
 
 - **What this is:** An autoregressive video world model makes a video one frame at a time. Each new frame is built from the frames it made before. A user or a robot can steer it live with actions.
@@ -180,7 +180,7 @@ This is the plan for the topic's drawing. It is drawn as a cut-away block in fou
 
 ---
 
-# Subtopic 6 of 8: 3D/4D Spatial Worlds & Real-Time World-Action Models (WAMs)
+# 3D/4D Spatial Worlds & Real-Time World-Action Models (WAMs)
 **How far it has come:** `emerging` (an active research area with open failures) | **Fundamental limit:** Waiting or Movement Limit (`waiting_or_movement`) | **Course source:** `upenn-cis6280-world-models-concepts-research` | `claims_allowed: false`
 
 - **What this is:** A World-Action Model, or WAM, is one robot model trained on two jobs at once. It predicts how the scene will change, in video or in 3D, and it chooses motor actions. 4D here means 3D space plus time.
@@ -201,7 +201,7 @@ This is the plan for the topic's drawing. It is drawn as a cut-away block in fou
 
 ---
 
-# Subtopic 7 of 8: Online Feed-Forward 3D Reconstruction via Render-and-Compare & KV Compression (ReCoSplat)
+# Online Feed-Forward 3D Reconstruction via Render-and-Compare & KV Compression (ReCoSplat)
 **How far it has come:** `emerging` (an active research area with open failures) | **Fundamental limit:** Feedback or Delay Limit (`feedback_or_delay`) | **Course source:** `frontier-signal-atlas` | `claims_allowed: false`
 
 - **What this is:** ReCoSplat is a method that builds a 3D map from a live camera stream, frame by frame. It stores the scene as 3D Gaussians: many small soft blobs of colour placed in space. It checks its map against each new camera picture and keeps its memory small.
@@ -222,7 +222,7 @@ This is the plan for the topic's drawing. It is drawn as a cut-away block in fou
 
 ---
 
-# Subtopic 8 of 8: Train-Only Plug-in Visual Experts for Driving World-Action Models (DriveMoT)
+# Train-Only Plug-in Visual Experts for Driving World-Action Models (DriveMoT)
 **How far it has come:** `emerging` (an active research area with open failures) | **Fundamental limit:** Sample Support Limit (`sample_support`) | **Course source:** `frontier-signal-atlas` | `claims_allowed: false`
 
 - **What this is:** DriveMoT is a driving World Action Model: it predicts future road video and the car's own path together. During training only, a side network checks its internal picture of the future road. This side network is called a plug-in visual expert. It is removed when the car drives, so it adds no delay.

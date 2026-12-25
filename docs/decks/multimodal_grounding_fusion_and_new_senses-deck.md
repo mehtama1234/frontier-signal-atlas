@@ -7,7 +7,7 @@ review_status: draft_awaiting_meaning_review
 ---
 
 # Multimodal Grounding, Fusion & New-Sense Intelligence
-## A plain-words slide deck on one frontier topic (`multimodal_grounding_fusion_and_new_senses`)
+## What works today, where it breaks, and the hard limit underneath
 
 This deck explains how AI models combine text, images, sound, touch and other sensor data. It is for anyone who must judge such a model before it acts on screens or in the physical world. You will learn how each method works, where it breaks, and which test would show that it breaks.
 
@@ -29,9 +29,9 @@ This deck explains how AI models combine text, images, sound, touch and other se
 
 ---
 
-# Plain-Language Big Picture: Multimodal Grounding, Fusion & New-Sense Intelligence
+# Multimodal Grounding, Fusion & New-Sense Intelligence: The Core Problem and What Works Today
 
-### Plain-English Topic Primer (Zero Background Needed)
+### What You Need to Know First
 
 Real tasks mix text, images, sound, touch and physical sensor readings, not text alone. This topic studies how to combine several input types inside one model. One signal must not take over and hide another. A hidden trick inside an image must not get past the text safety rules. Keeping memory use fixed during long visual or robot tasks stops the program from running out of space. Checking decisions against real sensor readings keeps the resulting actions safe, on screen or in the physical world.
 
@@ -47,7 +47,7 @@ Real tasks mix text, images, sound, touch and physical sensor readings, not text
 | 6 | Constant-Memory GUI/Embodied Agents & New-Sense Grounding | `emerging` | Feedback or Delay Limit (`feedback_or_delay`) |
 | 7 | Prescriptive Decision-Focused AI & Grounded Cyber-Physical Control | `deploying` | Incentive or Proxy Gap (`incentive_or_proxy_gap`) |
 
-### 2.5D Isometric Cutaway Specification
+### System Architecture Diagram
 
 This is the plan for the topic's drawing. It is drawn as a cut-away block in four layers, from the bottom up.
 
@@ -60,7 +60,7 @@ This is the plan for the topic's drawing. It is drawn as a cut-away block in fou
 
 ---
 
-# Words Defined Before You Read
+# Key Terms Used Here
 ## The technical words this deck uses, in plain English (4 terms)
 
 | Word or term | What it means |
@@ -74,7 +74,7 @@ This is the plan for the topic's drawing. It is drawn as a cut-away block in fou
 
 ---
 
-# Subtopic 1 of 7: Cross-Modal Interaction Decomposition & Native Early Fusion
+# Cross-Modal Interaction Decomposition & Native Early Fusion
 **How far it has come:** `inflecting` (moving from lab tests into early real use) | **Fundamental limit:** Information Limit (`information`) | **Course source:** `mit-mmai-concepts-research` | `claims_allowed: false`
 
 - **What this is:** A multimodal model takes in more than one type of input, such as images and text. Early fusion mixes these input streams from the first layers of the model. Late fusion scores each stream on its own and adds the scores at the end.
@@ -95,7 +95,7 @@ This is the plan for the topic's drawing. It is drawn as a cut-away block in fou
 
 ---
 
-# Subtopic 2 of 7: Cross-Modal Alignment, Representation Fission & Compositional Binding
+# Cross-Modal Alignment, Representation Fission & Compositional Binding
 **How far it has come:** `bottlenecked` (stopped by a hard physical, data or checking limit) | **Fundamental limit:** Information Limit (`information`) | **Course source:** `mit-mmai-concepts-research` | `claims_allowed: false`
 
 - **What this is:** Cross-modal alignment trains a model to match pictures with their text captions. Matching pairs are pulled together, and wrong pairs are pushed apart. This is called contrastive learning. CLIP and SigLIP are widely used models of this kind.
@@ -116,7 +116,7 @@ This is the plan for the topic's drawing. It is drawn as a cut-away block in fou
 
 ---
 
-# Subtopic 3 of 7: Native Multimodal Scaling, Modality-Agnostic MoE & Optimization Rebalancing
+# Native Multimodal Scaling, Modality-Agnostic MoE & Optimization Rebalancing
 **How far it has come:** `inflecting` (moving from lab tests into early real use) | **Fundamental limit:** Waiting or Movement Limit (`waiting_or_movement`) | **Course source:** `mit-mmai-concepts-research` | `claims_allowed: false`
 
 - **What this is:** This subtopic asks when one sparse model can take in raw image pieces directly, with no separate image reader. Sparse means that only a few specialist parts of the model run for each input piece. This design is called a Mixture-of-Experts, or MoE.
@@ -137,7 +137,7 @@ This is the plan for the topic's drawing. It is drawn as a cut-away block in fou
 
 ---
 
-# Subtopic 4 of 7: Rectified Flow Matching & Unified Multimodal Generation
+# Rectified Flow Matching & Unified Multimodal Generation
 **How far it has come:** `deploying` (in use in real company systems) | **Fundamental limit:** Waiting or Movement Limit (`waiting_or_movement`) | **Course source:** `mit-mmai-concepts-research` | `claims_allowed: false`
 
 - **What this is:** Flow matching is a way to generate pictures, sound or motion. The model learns which direction to move at each point between random noise and a finished output. Rectified flow trains those paths to be nearly straight. Then a few large steps reach the target.
@@ -158,7 +158,7 @@ This is the plan for the topic's drawing. It is drawn as a cut-away block in fou
 
 ---
 
-# Subtopic 5 of 7: Multimodal RLVR, Grounded Explainability & Cross-Modal Jailbreaks
+# Multimodal RLVR, Grounded Explainability & Cross-Modal Jailbreaks
 **How far it has come:** `inflecting` (moving from lab tests into early real use) | **Fundamental limit:** Incentive or Proxy Gap (`incentive_or_proxy_gap`) | **Course source:** `mit-mmai-concepts-research` | `claims_allowed: false`
 
 - **What this is:** RLVR means reinforcement learning with verifiable rewards. A model practises tasks and gets a reward only when a checker confirms its answer. This subtopic applies it to models that read pictures and text. It also covers whether their explanations are honest, and attacks hidden in images.
@@ -179,7 +179,7 @@ This is the plan for the topic's drawing. It is drawn as a cut-away block in fou
 
 ---
 
-# Subtopic 6 of 7: Constant-Memory GUI/Embodied Agents & New-Sense Grounding
+# Constant-Memory GUI/Embodied Agents & New-Sense Grounding
 **How far it has come:** `emerging` (an active research area with open failures) | **Fundamental limit:** Feedback or Delay Limit (`feedback_or_delay`) | **Course source:** `mit-mmai-concepts-research` | `claims_allowed: false`
 
 - **What this is:** A GUI agent is a program that uses a screen, by clicking and typing, to finish tasks. An embodied agent acts in the physical world through sensors and motors. New senses include smell and full-hand touch. This subtopic is about keeping such agents on track over long tasks with fixed memory.
@@ -200,7 +200,7 @@ This is the plan for the topic's drawing. It is drawn as a cut-away block in fou
 
 ---
 
-# Subtopic 7 of 7: Prescriptive Decision-Focused AI & Grounded Cyber-Physical Control
+# Prescriptive Decision-Focused AI & Grounded Cyber-Physical Control
 **How far it has come:** `deploying` (in use in real company systems) | **Fundamental limit:** Incentive or Proxy Gap (`incentive_or_proxy_gap`) | **Course source:** `mit-mmai-concepts-research` | `claims_allowed: false`
 
 - **What this is:** Prescriptive, decision-focused AI trains a model on the cost of the actions it recommends. A plain forecast model is trained only to predict a number accurately. Cyber-physical control means software that steers real machines, hospitals or transit systems.

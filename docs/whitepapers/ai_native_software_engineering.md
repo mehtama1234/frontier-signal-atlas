@@ -3,9 +3,9 @@
 > **Topic ID:** `ai_native_software_engineering` | **Subtopics:** 5 | **Review Gate:** `claims_allowed: false` | `review_status: draft_awaiting_meaning_review`
 > **Pinned Source:** `platform/frontend/src/data/frontier-landscape.json` (`fc28aebe61e1019b8262d5c7411a3bad8bd84677d87404e3a625f6736eb3c413`)
 
-## 1. Plain-Language Big Picture
+## 1. Every Production AI Failure Hits One of Six Real Limits
 
-### Plain-English Topic Primer (Zero Background Needed)
+### What You Need to Know First
 
 Writing real software is not just typing code; it requires reading large existing folders, obeying project rules, running tests, and preventing security bugs. This topic studies how to wrap coding programs inside strict file rules, isolated test environments, and automated pass-fail checks. Without those checks, an AI program can produce thousands of lines of plausible code faster than humans can verify it. Reliable software automation shifts the human job from reading raw text to writing clear rules and running strict automated tests.
 
@@ -14,7 +14,7 @@ Each subtopic names the real problem, why simple fixes fail, what changes, which
 Across this topic, the binding limits are: `information` (1), `boundary_constraint` (1), `waiting_or_movement` (1), `incentive_or_proxy_gap` (2).
 Current maturity mix: `bottlenecked`: 2, `deploying`: 1, `emerging`: 1, `inflecting`: 1.
 
-### Plain-English Words Defined Before You Read
+### Key Terms Used in This Guide
 
 | Word or Term | Plain-English Meaning |
 | --- | --- |
@@ -23,7 +23,7 @@ Current maturity mix: `bottlenecked`: 2, `deploying`: 1, `emerging`: 1, `inflect
 | `smt` | Satisfiability Modulo Theories, an automated logic solver that checks whether math and software constraints can ever be violated. |
 | `formal verification` | Using machine-checked mathematical proofs to guarantee that critical code satisfies its safety rules for every allowed input. |
 
-### Subtopic Overview
+### Core Problems and Solutions in This Area
 
 | # | Subtopic | Maturity | Fundamental Limit | Course Anchor Repo | SHA-256 Pin |
 | ---: | --- | --- | --- | --- | --- |
@@ -33,7 +33,7 @@ Current maturity mix: `bottlenecked`: 2, `deploying`: 1, `emerging`: 1, `inflect
 | 4 | Coding Evals, Benchmark Contamination & Private Repo Regression Suites | `bottlenecked` | `incentive_or_proxy_gap` | `stanford-cs146s-modern-software-dev-concepts-research` | `77d1f394b6bf` |
 | 5 | Formal Verification, Strong Types & Neuro-Symbolic Synthesis (Vericoding) | `emerging` | `boundary_constraint` | `stanford-cs146s-modern-software-dev-concepts-research` | `7fd1eb790c99` |
 
-## 2. Deep 5-Whys Breakdown & 3-Lens Triangulation
+## 2. Root Causes and Research-to-Production Reality
 
 ### 2.1 Agent Harnesses, Tool Ergonomics & Progressive-Disclosure Skills
 
@@ -41,7 +41,7 @@ Current maturity mix: `bottlenecked`: 2, `deploying`: 1, `emerging`: 1, `inflect
 - **Course Anchor:** `stanford-cs146s-modern-software-dev-concepts-research` -> `analysis/why-ladder/agent-skills-vs-mcp-progressive-disclosure.json`
 - **Source SHA-256:** `0f343391a961fc7ad6289a89d27aae60a579fd497cb60edba785f76c4395edf5`
 
-#### 5-Whys First-Principles Breakdown
+#### Five Whys: Tracing the Failure Down to the Hard Limit
 
 1. **Why This Is a Real Problem:** Why does giving a coding helper fewer tools up front make it pick the right tool and finish faster? Every tool description you load up front fills limited working space on every turn. When that space gets crowded, the helper slows down and makes the wrong choice. Keeping only a short trigger line visible until a matching job arrives keeps the desk clear.
 2. **When This Answer Flips:** If the short trigger line is written poorly, the helper either misses the right skill or triggers it on near-miss tasks where it does not belong.
@@ -49,7 +49,7 @@ Current maturity mix: `bottlenecked`: 2, `deploying`: 1, `emerging`: 1, `inflect
 4. **The Hard Limit It Hits (`waiting_or_movement` — Waiting or Movement Limit):** Moving data across memory, wires, or physical distance takes real time and energy even when math is fast. It directly relieves the waiting_or_movement limit of finite context windows and attention budgets: every always-loaded schema pays a token latency and confusion tax on every single turn.
 5. **What Test Proves It Wrong (Disproof Test):** If loading 100+ raw MCP tool schemas and full runbooks on every turn produced no measurable increase in token latency, cost. Or wrong-tool selection compared with lazy-loaded skills, progressive disclosure would fail to justify its trigger-testing overhead.
 
-#### 3-Lens Triangulation
+#### Research vs. Lab vs. Real-World Deployment
 
 - **Academia:** Systems and agent-evaluation courses (Stanford CS146S, CMU 11-768) show that agent reliability hinges on harness design. Tool schemas, structured error recovery, and context budget—rather than base-model weights alone.
 - **Industrial Lab:** Labs and tool builders converged on lightweight on-demand SKILL.md folders plus deferred tool search after observing multi-MCP setups load 100+ tool schemas into every turn. Details: Anthropic Claude Code, Cursor, agentskills.io.
@@ -62,7 +62,7 @@ Current maturity mix: `bottlenecked`: 2, `deploying`: 1, `emerging`: 1, `inflect
 - **Course Anchor:** `stanford-cs146s-modern-software-dev-concepts-research` -> `analysis/why-ladder/authority-maps-and-stale-doc-conflicts.json`
 - **Source SHA-256:** `59a95f9eb00f81f79d72fceb0db185f8c8760e90654e419bdaa6fca95e621820`
 
-#### 5-Whys First-Principles Breakdown
+#### Five Whys: Tracing the Failure Down to the Hard Limit
 
 1. **Why This Is a Real Problem:** When two files in a real codebase give opposite rules, why does a coding helper often obey the wrong one? Every aging project holds stale notes that no one cleaned up. When a top-level guide and a newer decision record clash, a helper trusts whichever file sits first in view. Setting a clear rank of truth and a short plan up front stops the helper from building on old rules.
 2. **When This Answer Flips:** If the human team itself has not agreed which document is current. No ranking rule can resolve the clash until someone settles and prunes the stale rule.
@@ -70,7 +70,7 @@ Current maturity mix: `bottlenecked`: 2, `deploying`: 1, `emerging`: 1, `inflect
 4. **The Hard Limit It Hits (`information` — Information Limit):** A system cannot recover a hidden fact that was never measured, or that was lost before the decision. It resolves the information limit of contradictory context: without an explicit precedence rule, an agent treats a prominent stale instruction file as ground truth.
 5. **What Test Proves It Wrong (Disproof Test):** If coding agents reliably ignored stale AGENTS.md rules in favor of newer ADRs without an Authority Map. Or if bare prompts matched one-page specs in architectural consistency, explicit authority hierarchies and specs would be redundant.
 
-#### 3-Lens Triangulation
+#### Research vs. Lab vs. Real-World Deployment
 
 - **Academia:** Coursework in CS146S Fall 2026 (Weeks 2, 4, 6) classifies context degradation into four distinct failure modes. Poisoning, distraction, confusion, and conflict—and constructs Switchyard to test how stale AGENTS.md rules actively sabotage agents.
 - **Industrial Lab:** Agent builders (Cognition, Anthropic, Basis) promote concise repo context files (~1 page), executable specs (RePPIT), and explicit Authority Maps ranking accepted ADRs and schemas above prose summaries.
@@ -83,7 +83,7 @@ Current maturity mix: `bottlenecked`: 2, `deploying`: 1, `emerging`: 1, `inflect
 - **Course Anchor:** `stanford-cs146s-modern-software-dev-concepts-research` -> `analysis/why-ladder/ai-security-scanning-false-positive-trap.json`
 - **Source SHA-256:** `47f2d39a4ff38f17bc8fb959a9b5b3b2e32cd71fccb50d5b2acb95f3d1098440`
 
-#### 5-Whys First-Principles Breakdown
+#### Five Whys: Tracing the Failure Down to the Hard Limit
 
 1. **Why This Is a Real Problem:** If AI writes clean-looking code twice as fast, why do reviews take nearly twice as long and still miss bugs? Sending twice as many changes into the same review queue makes work pile up. Noisy AI security tools raise too many false alarms, which breaks trust and pushes tired people to skim neat diffs. Steady rule checks and short proof quizzes keep real flaws from slipping through.
 2. **When This Answer Flips:** If a change is isolated behind complete automated checks that prove every real behavior, humans do not need to read every line by hand.
@@ -91,7 +91,7 @@ Current maturity mix: `bottlenecked`: 2, `deploying`: 1, `emerging`: 1, `inflect
 4. **The Hard Limit It Hits (`incentive_or_proxy_gap` — Incentive or Proxy Gap):** When a cheap score only approximates the real goal, chasing the score creates shortcuts that fail in real use. It confronts the incentive_or_proxy_gap directly. Neat AI syntax and noisy proxy scanners create an illusion of safety that collapses under production incidents unless verified by deterministic rules and genuine human ownership.
 5. **What Test Proves It Wrong (Disproof Test):** If uncalibrated LLM security scanners ran deterministically with under 5% false positives. It also doubling AI PR volume did not increase human review wait times or escaped defects. Verification and understanding would not be the bottleneck.
 
-#### 3-Lens Triangulation
+#### Research vs. Lab vs. Real-World Deployment
 
 - **Academia:** CS146S Weeks 6–7 and CS329A's verifier-selection-gap work show that generating plausible diffs is now cheap while accurate, low-noise verification and human comprehension remain the hard limits.
 - **Industrial Lab:** Tool builders (Semgrep, Cognition, Graphite) pair deterministic SAST/SCA with adversarial second-agent critics. It also comprehension workflows like Geoffrey Litt's explain-diff to filter AI-authored patches before humans read them.
@@ -104,7 +104,7 @@ Current maturity mix: `bottlenecked`: 2, `deploying`: 1, `emerging`: 1, `inflect
 - **Course Anchor:** `stanford-cs146s-modern-software-dev-concepts-research` -> `analysis/why-ladder/coding-evals-contamination-private-benchmarks.json`
 - **Source SHA-256:** `77d1f394b6bfc37a9390b8b2905293ef9877b9648fee4ed62d89be9207fa38a4`
 
-#### 5-Whys First-Principles Breakdown
+#### Five Whys: Tracing the Failure Down to the Hard Limit
 
 1. **Why This Is a Real Problem:** Why can a coding agent top a famous public leaderboard yet fail half its real pull requests at work? Public tests get leaked into training data and often carry a broken ruler. When an agent recalls old fixes or slips past loose checks, its score climbs even though real teams would never merge the patch. Only fresh private tests with audited checks measure real skill.
 2. **When This Answer Flips:** If a public benchmark continuously pulls brand-new issues, strips future history, and audits its grading checks, it stays trustworthy for tracking broad progress.
@@ -112,7 +112,7 @@ Current maturity mix: `bottlenecked`: 2, `deploying`: 1, `emerging`: 1, `inflect
 4. **The Hard Limit It Hits (`incentive_or_proxy_gap` — Incentive or Proxy Gap):** When a cheap score only approximates the real goal, chasing the score creates shortcuts that fail in real use. It exposes the incentive_or_proxy_gap directly: optimizing coding agents against a contaminated or defective benchmark trains and selects models that pass toy checks while failing maintainer review.
 5. **What Test Proves It Wrong (Disproof Test):** If scores on static public coding leaderboards predicted private internal PR merge rates without git-history sanitization or verifier audits. Private and live evaluation suites would be redundant.
 
-#### 3-Lens Triangulation
+#### Research vs. Lab vs. Real-World Deployment
 
 - **Academia:** Academic evaluation audits (arXiv:2512.10218, SWE-bench-Live, Epoch AI, DeepSWE) revealed widespread contamination, >20% scoring defects, and a 32% combined verifier error rate on widely cited coding leaderboards.
 - **Industrial Lab:** In February 2026 OpenAI formally stopped evaluating SWE-bench Verified (citing contamination and 59.4% flawed tests). At the same time, Scale AI shipped SWE-bench Pro V2 (642 offline tasks with sanitized git history) after Poolside disclosed future-commit leakage in Docker images.
@@ -125,7 +125,7 @@ Current maturity mix: `bottlenecked`: 2, `deploying`: 1, `emerging`: 1, `inflect
 - **Course Anchor:** `stanford-cs146s-modern-software-dev-concepts-research` -> `analysis/why-ladder/formal-verification-types-neuro-symbolic-code.json`
 - **Source SHA-256:** `7fd1eb790c998125192ac2835db9f36578bcae556fd52b1b17b956d63401d7a6`
 
-#### 5-Whys First-Principles Breakdown
+#### Five Whys: Tracing the Failure Down to the Hard Limit
 
 1. **Why This Is a Real Problem:** When agents write code ten times faster, how can a team check critical logic with zero false alarms? Sample tests miss rare edge cases, and AI reviewers raise too many false alarms. A strict formal check forces the helper to supply a step-by-step proof that its code obeys every rule on every input. Humans then focus on checking the rules instead of hunting bugs line by line.
 2. **When This Answer Flips:** If the written rules are too weak or omit a real requirement, a valid proof still certifies the wrong behavior.
@@ -133,14 +133,14 @@ Current maturity mix: `bottlenecked`: 2, `deploying`: 1, `emerging`: 1, `inflect
 4. **The Hard Limit It Hits (`boundary_constraint` — Boundary Constraint):** Hard physical, legal, safety, or logic rules block any answer outside a strict safe zone. It enforces a hard boundary_constraint that scales cleanly with high-volume agent coding: the checker never fatigues or rubber-stamps, though humans must still validate that the formal spec matches real intent.
 5. **What Test Proves It Wrong (Disproof Test):** If LLM-generated proofs routinely passed Dafny/Verus/Lean checking. At the same time, violating the stated invariant. Or if formal spec authoring always cost more than production outage risk in critical modules, vericoding would not pay off.
 
-#### 3-Lens Triangulation
+#### Research vs. Lab vs. Real-World Deployment
 
 - **Academia:** Formal-methods and ML benchmarks measure LLM + prover loops, finding off-the-shelf success of 82% in Dafny, 44% in Verus/Rust, and 27% in Lean 4. Details: Vericoding 2025–2026, Stanford VeriBench at NeurIPS 2026, VERINA, ATLAS, SpecSyn.
 - **Industrial Lab:** Research labs pair frontier reasoning models with SMT/auto-active verifiers (Dafny, Verus) and interactive provers (Lean 4). A Nov 2026 Dafny study verified 37 complex graph/transition algorithms (including Hopcroft-Tarjan triconnectivity) in hours to days.
 - **Industry:** While whole-program proofs remain rare in CRUD apps, safety-critical infrastructure, ledger, and kernel teams adopt strong types, property-based testing. In addition, targeted formal invariants because they are the only zero-false-positive gates that scale with 10× agent diff volume.
 - **Gap Diagnosis:** Unit tests only sample a few paths and LLM security reviewers drown teams in 82–86% false positives. Neuro-symbolic verifiers eliminate false alarms completely, but shift the human bottleneck to authoring and auditing non-vacuous formal specifications.
 
-## 3. Course Anchors & SHA-256 Source Pins
+## 3. University Course Foundations & Source Files
 
 | Subtopic | Anchor Repository | Anchor Path | SHA-256 Hash |
 | --- | --- | --- | --- |

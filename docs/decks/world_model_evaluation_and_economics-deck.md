@@ -7,7 +7,7 @@ review_status: draft_awaiting_meaning_review
 ---
 
 # World-Model Evaluation, Physics Verification & Deployment Economics
-## A plain-words slide deck on one frontier topic (`world_model_evaluation_and_economics`)
+## What works today, where it breaks, and the hard limit underneath
 
 This deck explains how to test learned video simulators and what they cost to build and run. It is for anyone who decides whether to trust or pay for such a simulator, with or without a technical background. You will learn which tests catch broken physics, why exact likelihood scores matter for planning, and where shared base models stop helping.
 
@@ -27,9 +27,9 @@ This deck explains how to test learned video simulators and what they cost to bu
 
 ---
 
-# Plain-Language Big Picture: World-Model Evaluation, Physics Verification & Deployment Economics
+# World-Model Evaluation, Physics Verification & Deployment Economics: The Core Problem and What Works Today
 
-### Plain-English Topic Primer (Zero Background Needed)
+### What You Need to Know First
 
 A video simulator is a program that makes the next video frames of a scene. It can look sharp to the eye and still break basic laws of motion, contact, or cause and effect. This topic asks how to test whether a learned simulator obeys physics, not only whether its frames look good. It also tracks the real computing cost of collecting video, filtering out bad clips and running long simulations. Without hard physics checks and clear cost limits, teams can spend large budgets on simulators. Those simulators then fail the first time a controller relies on them.
 
@@ -41,7 +41,7 @@ A video simulator is a program that makes the next video frames of a scene. It c
 | 2 | Exact-Likelihood Normalizing Flows as Probabilistic World Models | `emerging` | Information Limit (`information`) |
 | 3 | World Foundation Model Data Flywheels, Video Curation & Compute Walls | `inflecting` | Waiting or Movement Limit (`waiting_or_movement`) |
 
-### 2.5D Isometric Cutaway Specification
+### System Architecture Diagram
 
 This is the plan for the topic's drawing. It is drawn as a cut-away block in four layers, from the bottom up.
 
@@ -54,7 +54,7 @@ This is the plan for the topic's drawing. It is drawn as a cut-away block in fou
 
 ---
 
-# Words Defined Before You Read
+# Key Terms Used Here
 ## The technical words this deck uses, in plain English (1 terms)
 
 | Word or term | What it means |
@@ -65,7 +65,7 @@ This is the plan for the topic's drawing. It is drawn as a cut-away block in fou
 
 ---
 
-# Subtopic 1 of 3: Physics Adherence, Control-Systems Probing & Counterfactual Evaluation
+# Physics Adherence, Control-Systems Probing & Counterfactual Evaluation
 **How far it has come:** `bottlenecked` (stopped by a hard physical, data or checking limit) | **Fundamental limit:** Incentive or Proxy Gap (`incentive_or_proxy_gap`) | **Course source:** `frontier-signal-atlas` | `claims_allowed: false`
 
 - **What this is:** A world-model test checks whether a learned video simulator obeys physical rules. A learned video simulator is a program that makes the next video frames after it gets a command. The test looks at more than how sharp or smooth the clip looks.
@@ -86,7 +86,7 @@ This is the plan for the topic's drawing. It is drawn as a cut-away block in fou
 
 ---
 
-# Subtopic 2 of 3: Exact-Likelihood Normalizing Flows as Probabilistic World Models
+# Exact-Likelihood Normalizing Flows as Probabilistic World Models
 **How far it has come:** `emerging` (an active research area with open failures) | **Fundamental limit:** Information Limit (`information`) | **Course source:** `upenn-cis6280-world-models-concepts-research` | `claims_allowed: false`
 
 - **What this is:** A normalizing flow is a type of model that links each scene to simple random noise by a two-way map. Every step of the map can run backwards. So the model can draw possible futures and also give an exact score for how likely any given future is.
@@ -107,7 +107,7 @@ This is the plan for the topic's drawing. It is drawn as a cut-away block in fou
 
 ---
 
-# Subtopic 3 of 3: World Foundation Model Data Flywheels, Video Curation & Compute Walls
+# World Foundation Model Data Flywheels, Video Curation & Compute Walls
 **How far it has come:** `inflecting` (moving from lab tests into early real use) | **Fundamental limit:** Waiting or Movement Limit (`waiting_or_movement`) | **Course source:** `frontier-signal-atlas` | `claims_allowed: false`
 
 - **What this is:** A world foundation model is one large shared video simulator trained on a huge set of video clips. Robot and driving teams adapt it to their own machines. This saves each team from training its own simulator from nothing.

@@ -3,9 +3,9 @@
 > **Topic ID:** `collective_dynamics_and_phase_transitions` | **Subtopics:** 3 | **Review Gate:** `claims_allowed: false` | `review_status: draft_awaiting_meaning_review`
 > **Pinned Source:** `platform/frontend/src/data/frontier-landscape.json` (`fc28aebe61e1019b8262d5c7411a3bad8bd84677d87404e3a625f6736eb3c413`)
 
-## 1. Plain-Language Big Picture
+## 1. Every Production AI Failure Hits One of Six Real Limits
 
-### Plain-English Topic Primer (Zero Background Needed)
+### What You Need to Know First
 
 Large systems made of many interacting parts—such as training runs, power grids, or connected software agents—do not always change smoothly. Small shifts in a single setting can trigger a sudden jump in behavior, a network-wide failure cascade, or a locked state that no local nudge can fix. This topic studies why those sharp thresholds happen and when global shape rules block any smooth continuous fix. Recognizing these tipping points early keeps teams from assuming that gradual tuning will always produce gradual results.
 
@@ -14,13 +14,13 @@ Each subtopic names the real problem, why simple fixes fail, what changes, which
 Across this topic, the binding limits are: `boundary_constraint` (2), `feedback_or_delay` (1).
 Current maturity mix: `emerging`: 2, `inflecting`: 1.
 
-### Plain-English Words Defined Before You Read
+### Key Terms Used in This Guide
 
 | Word or Term | Plain-English Meaning |
 | --- | --- |
 | `topological` | Describing global shape properties—such as holes or disconnected loops—that stay unchanged even when you stretch or bend coordinates smoothly. |
 
-### Subtopic Overview
+### Core Problems and Solutions in This Area
 
 | # | Subtopic | Maturity | Fundamental Limit | Course Anchor Repo | SHA-256 Pin |
 | ---: | --- | --- | --- | --- | --- |
@@ -28,7 +28,7 @@ Current maturity mix: `emerging`: 2, `inflecting`: 1.
 | 2 | Coupled Synchronization & Systemic Cascades in Networks | `inflecting` | `feedback_or_delay` | `lmu-physics-course-concepts-research` | `f6de47f15442` |
 | 3 | Global Topological Obstructions & Fixed-Point Guarantees | `emerging` | `boundary_constraint` | `topology-geometry-course-concepts-research` | `62b25d127535` |
 
-## 2. Deep 5-Whys Breakdown & 3-Lens Triangulation
+## 2. Root Causes and Research-to-Production Reality
 
 ### 2.1 Critical Thresholds, Grokking & Emergent Order in Large Systems
 
@@ -36,7 +36,7 @@ Current maturity mix: `emerging`: 2, `inflecting`: 1.
 - **Course Anchor:** `lmu-physics-course-concepts-research` -> `analysis/deep/ising-phase-transition.json`
 - **Source SHA-256:** `ce913bbc587856c0c75c8664f8c01ed6dbc3f3d731326541c6c4d2d6a683088a`
 
-#### 5-Whys First-Principles Breakdown
+#### Five Whys: Tracing the Failure Down to the Hard Limit
 
 1. **Why This Is a Real Problem:** Why can a huge group stay messy for a long time and then snap into order all at once? Each piece only copies its close neighbors while random noise tries to shake it loose. When noise is strong, agreement dies out after a few steps. Once noise drops past a tipping point on a wide grid, neighbor agreement reinforces itself and global order snaps into place.
 2. **When This Answer Flips:** If pieces sit on a single line instead of a two-way grid, one break splits the chain and lasting order never forms while noise remains. On a small finite grid, the tipping switch also blurs into a gentle slope.
@@ -44,7 +44,7 @@ Current maturity mix: `emerging`: 2, `inflecting`: 1.
 4. **The Hard Limit It Hits (`boundary_constraint` — Boundary Constraint):** Hard physical, legal, safety, or logic rules block any answer outside a strict safe zone. It directly addresses a boundary_constraint limit. Global order cannot form below the required interaction dimension (1D never transitions above zero temperature) or above the critical noise boundary, and finite grids inevitably blur the sharp corner.
 5. **What Test Proves It Wrong (Disproof Test):** If increasing grid size from 40 by 40 upward fails to sharpen the magnetization drop around T_c = 2.269. Or if a 1D chain develops lasting nonzero alignment at positive temperature—then the dimensional and critical-boundary mechanism is falsified.
 
-#### 3-Lens Triangulation
+#### Research vs. Lab vs. Real-World Deployment
 
 - **Academia:** Statistical physics and ML theory study how purely local neighbor rules produce sudden global alignment once system size and interaction dimension cross a boundary. Contrasting exact 2D Ising criticality (T_c = 2.269) with naive mean-field averages (T_c = 4) and 1D non-transitions.
 - **Industrial Lab:** Frontier training teams monitor delayed generalization and sharp capability jumps during large-scale pretraining and weight-decay runs. Debating whether apparent step-changes reflect true critical phase boundaries or finite-size rounding over discrete evaluation metrics.
@@ -57,7 +57,7 @@ Current maturity mix: `emerging`: 2, `inflecting`: 1.
 - **Course Anchor:** `lmu-physics-course-concepts-research` -> `analysis/deep/kuramoto-synchronization.json`
 - **Source SHA-256:** `f6de47f1544241f68c2c22982406ed095cc94ca2b8be476515c2a4f41b791607`
 
-#### 5-Whys First-Principles Breakdown
+#### Five Whys: Tracing the Failure Down to the Hard Limit
 
 1. **Why This Is a Real Problem:** How can a crowd of independent players with different natural paces suddenly lock into one shared beat without a leader? Each player starts at its own pace and feels a gentle pull toward the crowd average. When that pull is weak, everyone drifts apart. Past a threshold, players with close paces lock together, making the crowd pull stronger in a loop that grabs still more players.
 2. **When This Answer Flips:** If players only hear a few distant neighbors, or if the crowd splits into two very different pace groups. One shared lock may fail or break into rival beats.
@@ -65,7 +65,7 @@ Current maturity mix: `emerging`: 2, `inflecting`: 1.
 4. **The Hard Limit It Hits (`feedback_or_delay` — Feedback or Delay Limit):** Acting on old measurements or letting small step errors pile up pushes a system off course before fixes arrive. It exposes a feedback_or_delay limit. Mutual feedback amplifies small shared alignments into a self-sustaining cascade once coupling beats natural diversity, and finite populations always carry a residual 1/sqrt(N) coherence floor that seeds the loop.
 5. **What Test Proves It Wrong (Disproof Test):** If raising coupling K past 2/(pi*g(0)) in a dense. Single-peaked population fails to lift order parameter r above the 1/sqrt(N) finite-size noise floor. Or if r grows linearly from zero instead of jumping above threshold—then the self-consistent feedback loop fails.
 
-#### 3-Lens Triangulation
+#### Research vs. Lab vs. Real-World Deployment
 
 - **Academia:** Nonlinear dynamics and network science analyze self-consistent coupling thresholds such as the Kuramoto model (K_c = 2/(pi*g(0))). This shows how heterogeneous oscillators lock into a single rhythm through mutual mean-field feedback without any central conductor.
 - **Industrial Lab:** Multi-agent simulation groups study how homogeneous LLM agents, automated trading bots. In addition, coordinated tool-use swarms unintentionally phase-lock their actions or retry storms when mutual observation strength crosses a critical coupling threshold.
@@ -78,7 +78,7 @@ Current maturity mix: `emerging`: 2, `inflecting`: 1.
 - **Course Anchor:** `topology-geometry-course-concepts-research` -> `analysis/deep/brouwer-fixed-point.json`
 - **Source SHA-256:** `62b25d127535469ece9fbdfe91138938f857a454574ac541f697fb7fbaa4875c`
 
-#### 5-Whys First-Principles Breakdown
+#### Five Whys: Tracing the Failure Down to the Hard Limit
 
 1. **Why This Is a Real Problem:** Can you smoothly stir every spot inside a closed boundary so that nothing ends up back where it began? On a solid disk with no hole, you cannot smoothly stir every spot away from its start without a tear. Any smooth rule that keeps every spot inside the shape gets trapped by the rim and must leave at least one spot still.
 2. **When This Answer Flips:** If the shape has a hole in the middle, such as a flat ring, you can spin the whole ring smoothly and leave no spot still. Also, knowing a still spot exists does not tell you where to find it.
@@ -86,14 +86,14 @@ Current maturity mix: `emerging`: 2, `inflecting`: 1.
 4. **The Hard Limit It Hits (`boundary_constraint` — Boundary Constraint):** Hard physical, legal, safety, or logic rules block any answer outside a strict safe zone. It isolates a boundary_constraint limit. The closed, hole-free domain boundary forbids escaping a fixed point, whereas punching a hole (turning a disk into a ring) removes the obstruction and lets every point move endlessly.
 5. **What Test Proves It Wrong (Disproof Test):** If a continuous self-map on a closed, hole-free disk moves every single point away from its start without tearing. Or if cutting a hole in the disk still prevents a rotation from moving every point. Then the topological boundary obstruction explanation breaks.
 
-#### 3-Lens Triangulation
+#### Research vs. Lab vs. Real-World Deployment
 
 - **Academia:** Topology, game theory, and differential equations use fixed-point obstructions like Brouwer's theorem to prove that steady states. Or Nash equilibria must exist on closed convex domains without relying on any specific distance metric or update formula.
 - **Industrial Lab:** Multi-agent reinforcement learning and implicit-layer deep learning teams analyze whether continuous self-maps on bounded strategy or compact internal sets guarantee a stationary point. At the same time, confronting the gap between existence proofs and iterative convergence.
 - **Industry:** Automated market makers, routing optimizers, and multi-agent control stacks frequently deploy iterative best-response or fixed-point solvers assuming a steady point is both present and reachable. Only to see cycles when domain holes or non-contractive updates appear.
 - **Gap Diagnosis:** Academia's topological obstruction guarantees existence on hole-free closed domains such as a solid disk. However, offers no constructive locator or convergence proof, leaving industrial labs and production solvers to supply separate numerical stability conditions.
 
-## 3. Course Anchors & SHA-256 Source Pins
+## 3. University Course Foundations & Source Files
 
 | Subtopic | Anchor Repository | Anchor Path | SHA-256 Hash |
 | --- | --- | --- | --- |

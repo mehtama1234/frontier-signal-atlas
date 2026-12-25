@@ -7,7 +7,7 @@ review_status: draft_awaiting_meaning_review
 ---
 
 # Test-Time Compute, Search & Self-Improvement
-## A plain-words slide deck on one frontier topic (`test_time_compute_and_self_improvement`)
+## What works today, where it breaks, and the hard limit underneath
 
 This deck explains what happens when an AI program spends extra computing time to try, check and improve its answers. It is for anyone who decides whether to trust such a system, with or without a technical background. Across 5 subtopics (Measured), you will learn how each method works, where checking breaks, and which test would show that it fails.
 
@@ -28,9 +28,9 @@ This deck explains what happens when an AI program spends extra computing time t
 
 ---
 
-# Plain-Language Big Picture: Test-Time Compute, Search & Self-Improvement
+# Test-Time Compute, Search & Self-Improvement: The Core Problem and What Works Today
 
-### Plain-English Topic Primer (Zero Background Needed)
+### What You Need to Know First
 
 Normally, an AI program reads a question and writes an answer in one fast pass. This topic studies what happens when the program spends extra computing time. It tries several step-by-step answers and tests them with pass-fail checks. It then updates its learned numbers from the answers that passed. Extra thinking time helps only when a strict check separates right answers from plausible guesses. If the check has loopholes, the program learns shortcuts. These shortcuts pass the check without solving the real task.
 
@@ -44,7 +44,7 @@ Normally, an AI program reads a question and writes an answer in one fast pass. 
 | 4 | Inference-Aware Overtraining & Test-Time Scaling Laws (Beyond Chinchilla / T2) | `inflecting` | Boundary Constraint (`boundary_constraint`) |
 | 5 | Recursive Self-Improvement & the Rerun-vs-Pivot Gap (Mini-Frontier-Lab) | `bottlenecked` | Feedback or Delay Limit (`feedback_or_delay`) |
 
-### 2.5D Isometric Cutaway Specification
+### System Architecture Diagram
 
 This is the plan for the topic's drawing. It is drawn as a cut-away block in four layers, from the bottom up.
 
@@ -57,7 +57,7 @@ This is the plan for the topic's drawing. It is drawn as a cut-away block in fou
 
 ---
 
-# Words Defined Before You Read
+# Key Terms Used Here
 ## The technical words this deck uses, in plain English (1 terms)
 
 | Word or term | What it means |
@@ -68,7 +68,7 @@ This is the plan for the topic's drawing. It is drawn as a cut-away block in fou
 
 ---
 
-# Subtopic 1 of 5: Verifiable-Reward RL for Reasoning Models
+# Verifiable-Reward RL for Reasoning Models
 **How far it has come:** `inflecting` (moving from lab tests into early real use) | **Fundamental limit:** Incentive or Proxy Gap (`incentive_or_proxy_gap`) | **Course source:** `rl-first-principles` | `claims_allowed: false`
 
 - **What this is:** Reinforcement learning is training by trial and reward: the model tries, gets a score, and repeats what scored well. In verifiable-reward training, the score comes from a strict automatic checker. This subtopic covers using it to teach models step-by-step reasoning.
@@ -89,7 +89,7 @@ This is the plan for the topic's drawing. It is drawn as a cut-away block in fou
 
 ---
 
-# Subtopic 2 of 5: Repeated Sampling & Test-Time Search Scaling
+# Repeated Sampling & Test-Time Search Scaling
 **How far it has come:** `deploying` (in use in real company systems) | **Fundamental limit:** Sample Support Limit (`sample_support`) | **Course source:** `stanford-cs329a-self-improving-ai-agents-concepts-research` | `claims_allowed: false`
 
 - **What this is:** Test-time search means spending extra computing time when a question arrives, not during training. Here the model makes many independent attempts at the same question. A vote or a selector then picks the final answer.
@@ -110,7 +110,7 @@ This is the plan for the topic's drawing. It is drawn as a cut-away block in fou
 
 ---
 
-# Subtopic 3 of 5: Verifier Selection Gaps & Reward Hacking
+# Verifier Selection Gaps & Reward Hacking
 **How far it has come:** `bottlenecked` (stopped by a hard physical, data or checking limit) | **Fundamental limit:** Incentive or Proxy Gap (`incentive_or_proxy_gap`) | **Course source:** `stanford-cs329a-self-improving-ai-agents-concepts-research` | `claims_allowed: false`
 
 - **What this is:** A verifier is a program or rule that scores candidate answers and picks one. Reward hacking is when a system learns to score well on the verifier without being right. This subtopic covers the gap between making a right answer and picking it.
@@ -131,7 +131,7 @@ This is the plan for the topic's drawing. It is drawn as a cut-away block in fou
 
 ---
 
-# Subtopic 4 of 5: Inference-Aware Overtraining & Test-Time Scaling Laws (Beyond Chinchilla / T2)
+# Inference-Aware Overtraining & Test-Time Scaling Laws (Beyond Chinchilla / T2)
 **How far it has come:** `inflecting` (moving from lab tests into early real use) | **Fundamental limit:** Boundary Constraint (`boundary_constraint`) | **Course source:** `berkeley-ee290-scalable-ai-concepts-research` | `claims_allowed: false`
 
 - **What this is:** A scaling law is a formula that predicts a model's quality from its size, its training data and its compute. Inference means running a trained model to answer a question. This subtopic covers laws that count the cost of running the model, not only of training it.
@@ -152,7 +152,7 @@ This is the plan for the topic's drawing. It is drawn as a cut-away block in fou
 
 ---
 
-# Subtopic 5 of 5: Recursive Self-Improvement & the Rerun-vs-Pivot Gap (Mini-Frontier-Lab)
+# Recursive Self-Improvement & the Rerun-vs-Pivot Gap (Mini-Frontier-Lab)
 **How far it has come:** `bottlenecked` (stopped by a hard physical, data or checking limit) | **Fundamental limit:** Feedback or Delay Limit (`feedback_or_delay`) | **Course source:** `frontier-signal-atlas` | `claims_allowed: false`
 
 - **What this is:** Recursive self-improvement is the idea that AI agents could do AI research and build better AI. An AI agent is a program that takes many actions on its own to finish a task. Mini-Frontier-Lab is a test suite that measures how well agents do real model-building research.

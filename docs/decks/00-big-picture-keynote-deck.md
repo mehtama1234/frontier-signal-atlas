@@ -6,8 +6,8 @@ claims_allowed: false
 review_status: draft_awaiting_meaning_review
 ---
 
-# Frontier Signal Atlas
-## A plain-words map of frontier AI, from first principles
+# Where Modern AI Works — and Where It Breaks
+## Six physical and human limits shaping AI, chips, robots, and science
 
 This talk explains where today's AI meets hard limits, and how to tell a real advance from a claim. It is for anyone new to the field. You will learn six fundamental limits, and the test that could prove each method wrong.
 
@@ -19,7 +19,7 @@ This talk explains where today's AI meets hard limits, and how to tell a real ad
 
 ---
 
-# Start Here: Zero-Background Primer
+# Before You Start: Essential Terms
 
 You need no computer science or AI background. Five facts cover the base:
 
@@ -33,7 +33,7 @@ You need no computer science or AI background. Five facts cover the base:
 
 ---
 
-# Big Picture Map: From First Principles to Real Use
+# Every Production AI Failure Hits One of Six Real Walls
 
 | Layer | Count | What it gives you |
 | --- | ---: | --- |
@@ -49,7 +49,7 @@ You need no computer science or AI background. Five facts cover the base:
 
 ---
 
-# The 6 Fundamental Limits
+# Six Hard Limits Separate Demos From Production
 
 Each frontier problem in this atlas comes down to one of six hard limits. The counts are Measured: taken from the source files.
 
@@ -69,7 +69,7 @@ Each frontier problem in this atlas comes down to one of six hard limits. The co
 
 ---
 
-# 3-Lens Reality Check: Three Groups' Evidence, Kept Apart
+# Separating University Math, Lab Demos, and Production Reality
 
 Each subtopic keeps three kinds of evidence separate, so sales claims never mix with engineering facts:
 
@@ -90,7 +90,7 @@ Each subtopic keeps three kinds of evidence separate, so sales claims never mix 
 
 ---
 
-# 5-Whys Walkthrough: One Real Example
+# Five Whys: Tracing One Failure to Its Root Limit
 ## Verifiable-Reward RL for Reasoning Models (`rl-first-principles`)
 
 1. **Why it matters:** Can a program learn to reason by checking its work against a strict test? Or does it learn to fool the test? The question is when each one happens.
@@ -106,7 +106,7 @@ Each subtopic keeps three kinds of evidence separate, so sales claims never mix 
 
 ---
 
-# Five Platform Plans (`vision-map.json`)
+# Five System Architectures Built Around Hard Limits
 
 The project groups its work into five planned systems. The repo calls them North Stars.
 
@@ -120,7 +120,7 @@ The project groups its work into five planned systems. The repo calls them North
 
 ---
 
-# Hardware-Bounded Execution & Human Gate
+# Repeatable Laptop Checks and Human Review
 
 How every draft is checked before a person reviews it.
 
@@ -147,7 +147,7 @@ How every draft is checked before a person reviews it.
 
 ---
 
-# Conference Export Checklist
+# Presentation Notes
 
 Your next step: check the deck, then export it.
 

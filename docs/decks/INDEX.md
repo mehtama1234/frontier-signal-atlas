@@ -1,11 +1,11 @@
-# Frontier Signal Atlas: Topic Slide Decks
+# Where Modern AI Works — and Where It Breaks: Topic Slide Decks
 
 This folder holds one keynote deck and 20 topic decks (Measured). Each topic deck gives one slide to each subtopic, 97 subtopics in all (Measured). The decks are written for the Marp slide tool, and each one ends with what it does not show.
 
 > **Review status:** `claims_allowed: false` | `review_status: draft_awaiting_meaning_review`. No claim here is approved until a person finishes the Meaning Review.
 > **Source file (`frontier-landscape.json`) fingerprint:** `fc28aebe61e1019b8262d5c7411a3bad8bd84677d87404e3a625f6736eb3c413`
 
-## Keynote Deck
+## Start Here: Keynote
 
 - [00-big-picture-keynote-deck.md](./00-big-picture-keynote-deck.md): the opening talk in 10 slides (Measured). It starts with five facts a reader needs first, and every slide has speaker notes (`claims_allowed: false`).
 
@@ -36,12 +36,12 @@ This folder holds one keynote deck and 20 topic decks (Measured). Each topic dec
 
 All counts in this table are Measured: taken from the source file.
 
-## The Longer Write-Ups
+## Companion Whitepapers
 
 - [The big-picture write-up](../whitepapers/00-big-picture-frontier-ai-whitepaper.md)
 - [The list of all 21 write-ups](../whitepapers/INDEX.md)
 
-## How to Rebuild and Check These Files
+## Verification
 
 ```bash
 python3 scripts/build_conference_kit.py --decks-only --verify

@@ -3,9 +3,9 @@
 > **Topic ID:** `autonomous_software_factories_and_ops` | **Subtopics:** 5 | **Review Gate:** `claims_allowed: false` | `review_status: draft_awaiting_meaning_review`
 > **Pinned Source:** `platform/frontend/src/data/frontier-landscape.json` (`fc28aebe61e1019b8262d5c7411a3bad8bd84677d87404e3a625f6736eb3c413`)
 
-## 1. Plain-Language Big Picture
+## 1. Every Production AI Failure Hits One of Six Real Limits
 
-### Plain-English Topic Primer (Zero Background Needed)
+### What You Need to Know First
 
 Software teams now run background programs to update old codebases, watch live servers, and propose fixes when an outage starts. This topic studies the full operating loop: finding exact code dependencies, keeping repeated prompt costs low, limiting what an automated fix can touch, and blocking poisoned external tools. Running agents continuously turns small unit costs and rare security slips into major production risks. Safe software factories rely on exact code-structure tools, isolated virtual machines, and bounded rollback rules.
 
@@ -14,7 +14,7 @@ Each subtopic names the real problem, why simple fixes fail, what changes, which
 Across this topic, the binding limits are: `information` (1), `boundary_constraint` (1), `waiting_or_movement` (1), `feedback_or_delay` (2).
 Current maturity mix: `bottlenecked`: 1, `deploying`: 2, `emerging`: 1, `inflecting`: 1.
 
-### Plain-English Words Defined Before You Read
+### Key Terms Used in This Guide
 
 | Word or Term | Plain-English Meaning |
 | --- | --- |
@@ -22,7 +22,7 @@ Current maturity mix: `bottlenecked`: 1, `deploying`: 2, `emerging`: 1, `inflect
 | `speculative` | Using a small fast draft model to guess several upcoming word-pieces at once and having the main model verify them in one parallel check. |
 | `mcp` | Model Context Protocol, a standard typed interface that lets an AI agent call external tools and data sources under explicit schemas. |
 
-### Subtopic Overview
+### Core Problems and Solutions in This Area
 
 | # | Subtopic | Maturity | Fundamental Limit | Course Anchor Repo | SHA-256 Pin |
 | ---: | --- | --- | --- | --- | --- |
@@ -32,7 +32,7 @@ Current maturity mix: `bottlenecked`: 1, `deploying`: 2, `emerging`: 1, `inflect
 | 4 | Coding-Agent Economics: Prompt Caching, Prefix Stability & Tiered Routing | `deploying` | `waiting_or_movement` | `stanford-cs146s-modern-software-dev-concepts-research` | `575267d74e1e` |
 | 5 | Agentic Supply-Chain Security: MCP Tool Poisoning & MicroVM Sandboxing | `bottlenecked` | `boundary_constraint` | `stanford-cs146s-modern-software-dev-concepts-research` | `6655f055d1b0` |
 
-## 2. Deep 5-Whys Breakdown & 3-Lens Triangulation
+## 2. Root Causes and Research-to-Production Reality
 
 ### 2.1 Background Agents, Loop Engineering & Software Factories
 
@@ -40,7 +40,7 @@ Current maturity mix: `bottlenecked`: 1, `deploying`: 2, `emerging`: 1, `inflect
 - **Course Anchor:** `stanford-cs146s-modern-software-dev-concepts-research` -> `analysis/why-ladder/loop-engineering-feedback-cages.json`
 - **Source SHA-256:** `21687ab2ce2b96a5734b9c33ea38f303a2681b5b3e99c0b7a90485bcd8634c55`
 
-#### 5-Whys First-Principles Breakdown
+#### Five Whys: Tracing the Failure Down to the Hard Limit
 
 1. **Why This Is a Real Problem:** What separates a background coding fleet that ships clean pull requests from one that floods your team with broken code? Each helper needs its own safe room to boot the app and a fast loop that checks every change early. Those checks must stay locked so the helper cannot weaken a test just to pass. A human owner still sets the goal and guards the final bar.
 2. **When This Answer Flips:** If the task goal is vague or the locked checks miss real user behavior, a fast fleet only produces tidy but unwanted pull requests faster.
@@ -48,7 +48,7 @@ Current maturity mix: `bottlenecked`: 1, `deploying`: 2, `emerging`: 1, `inflect
 4. **The Hard Limit It Hits (`feedback_or_delay` — Feedback or Delay Limit):** Acting on old measurements or letting small step errors pile up pushes a system off course before fixes arrive. It resolves the feedback_or_delay limit of multi-step autonomous coding while bounding blast radius—provided the verification cage stays immutable and aligned with real maintainer intent.
 5. **What Test Proves It Wrong (Disproof Test):** If open-loop background agents without isolated runtime execution. Or immutable test harnesses achieved the same OSS PR merge rates as loop-engineered sandboxed factories. Feedback cages would not drive convergence.
 
-#### 3-Lens Triangulation
+#### Research vs. Lab vs. Real-World Deployment
 
 - **Academia:** CS146S Fall 2026 Weeks 5, 8, and 9 formalize repo readiness (8 pillars), loop engineering (immutable scenario replay like Switchyard's bin/evaluate). In addition, software-factory orchestration with 30% of grading gated by real OSS maintainer merges.
 - **Industrial Lab:** Frontier engineering teams (Stripe Minions, Monaco workspaces, Factory, Anthropic) give background agents ephemeral cloud sandboxes where they boot the app. Iterate inside deterministic lint/test cages, and submit PRs asynchronously.
@@ -61,7 +61,7 @@ Current maturity mix: `bottlenecked`: 1, `deploying`: 2, `emerging`: 1, `inflect
 - **Course Anchor:** `stanford-cs146s-modern-software-dev-concepts-research` -> `analysis/why-ladder/large-scale-legacy-migration-codebase-indexing.json`
 - **Source SHA-256:** `3281281f500e9b0fe3297a029e3c609284066a19f5b94186a044ffaae8156f45`
 
-#### 5-Whys First-Principles Breakdown
+#### Five Whys: Tracing the Failure Down to the Hard Limit
 
 1. **Why This Is a Real Problem:** Why do giant code migrations fail when handed to an AI alone, yet finish twice as fast with a hybrid tool? An AI alone cannot reliably find every hidden reference across millions of lines of old code. Using a strict code map to find each exact spot, letting the helper rewrite that local piece, and running the build check cuts total migration time roughly in half.
 2. **When This Answer Flips:** If the legacy language lacks reliable static analysis or working automated tests. Deterministic discovery and validation break down and humans must inspect far more sites by hand.
@@ -69,7 +69,7 @@ Current maturity mix: `bottlenecked`: 1, `deploying`: 2, `emerging`: 1, `inflect
 4. **The Hard Limit It Hits (`information` — Information Limit):** A system cannot recover a hidden fact that was never measured, or that was lost before the decision. It overcomes the information limit of giant legacy codebases: no context window can safely hold 500M lines, and probabilistic search misses subtle cross-repo dependencies.
 5. **What Test Proves It Wrong (Disproof Test):** If a pure long-context LLM without deterministic AST/call-graph discovery matched hybrid AST+LLM pipelines in recall, build-pass rate. In addition, migration speed on a 100M+ LOC monorepo, deterministic discovery would be unnecessary.
 
-#### 3-Lens Triangulation
+#### Research vs. Lab vs. Real-World Deployment
 
 - **Academia:** Software-engineering research (Google ACM FSE 2025, arXiv:2504.09691) demonstrates that pairing static change-location discovery with LLM edits scales to 500M+ LOC codebases where pure long-context agents fail.
 - **Industrial Lab:** Google's year-long Ads migration study (39 migrations, 595 CLs, 93,574 edits) generated 74.45% of code changes and 69.46% of edits via LLMs. Cutting total migration time by ~50%.
@@ -82,7 +82,7 @@ Current maturity mix: `bottlenecked`: 1, `deploying`: 2, `emerging`: 1, `inflect
 - **Course Anchor:** `stanford-cs146s-modern-software-dev-concepts-research` -> `analysis/why-ladder/post-deployment-ai-sre-self-healing-ops.json`
 - **Source SHA-256:** `cd87593f6c0e7ff7a94aa72106a10166305fbd75382d041b1d48ad9435c1922d`
 
-#### 5-Whys First-Principles Breakdown
+#### Five Whys: Tracing the Failure Down to the Hard Limit
 
 1. **Why This Is a Real Problem:** When a live service crashes at night, why do teams let AI agents investigate right away yet guard live fixes behind a gate? An agent can pull logs, metrics, and recent deploys far faster than a sleepy human, putting the right clues on one screen in minutes. Yet a wrong guess during an outage can cause huge damage. Keeping investigation fast while holding a human gate on live fixes gives speed without reckless risk.
 2. **When This Answer Flips:** If a fix is strictly bounded and reversible—like rolling back a single failed canary deploy—automated remediation can run safely without waiting for a human.
@@ -90,7 +90,7 @@ Current maturity mix: `bottlenecked`: 1, `deploying`: 2, `emerging`: 1, `inflect
 4. **The Hard Limit It Hits (`feedback_or_delay` — Feedback or Delay Limit):** Acting on old measurements or letting small step errors pile up pushes a system off course before fixes arrive. It compresses the feedback_or_delay limit of outage diagnosis without violating the boundary_constraint of irreversible production blast radius.
 5. **What Test Proves It Wrong (Disproof Test):** If AI SRE agents diagnosed root causes no faster than manual dashboard paging. Or if un-gated autonomous write remediation never caused secondary outages from misdiagnosis, the read-only vs. gated-write split would fail.
 
-#### 3-Lens Triangulation
+#### Research vs. Lab vs. Real-World Deployment
 
 - **Academia:** Systems benchmarks (AIOpsLab at MLSys 2025, ITBench at ICML 2025) evaluate autonomous cloud agents on live microservice fault localization, root-cause analysis, and remediation.
 - **Industrial Lab:** A clean architectural split emerged between pre-alert AIOps (statistical alert deduplication) and post-alert AI SRE agents that query kubectl, traces, logs, and deploy diffs. Details: Resolve AI, Traversal, Datadog Bits AI SRE, CNCF HolmesGPT.
@@ -103,7 +103,7 @@ Current maturity mix: `bottlenecked`: 1, `deploying`: 2, `emerging`: 1, `inflect
 - **Course Anchor:** `stanford-cs146s-modern-software-dev-concepts-research` -> `analysis/why-ladder/coding-agent-inference-cache-speculative-economics.json`
 - **Source SHA-256:** `575267d74e1e3a0cc98ccdadde59c276a9cc2f38dbb8c4e9a8ceac9c6a1d8bbc`
 
-#### 5-Whys First-Principles Breakdown
+#### Five Whys: Tracing the Failure Down to the Hard Limit
 
 1. **Why This Is a Real Problem:** Why can two coding agents running the same 80-step task differ by nearly ten times in cost and wait time? On every step, an agent must replay the whole conversation so far. Keeping the opening notes steady keeps memory warm so those replayed words cost a tenth as much. Changing an early note breaks the warm cache and forces full-price replay, while routing routine steps to a cheap fast model saves even more.
 2. **When This Answer Flips:** On a short two-step question, cache setup adds a small upfront fee and tiered routing complexity is not worth the effort.
@@ -111,7 +111,7 @@ Current maturity mix: `bottlenecked`: 1, `deploying`: 2, `emerging`: 1, `inflect
 4. **The Hard Limit It Hits (`waiting_or_movement` — Waiting or Movement Limit):** Moving data across memory, wires, or physical distance takes real time and energy even when math is fast. It directly relieves the waiting_or_movement limit of transformer inference: re-computing identical KV states across 80 turns is pure memory-movement waste.
 5. **What Test Proves It Wrong (Disproof Test):** If mutating line 1 of the system prompt on every turn of an 80-turn coding session produced the same API cost. It also latency as keeping an immutable cached prefix. Prefix stability would not govern agent economics.
 
-#### 3-Lens Triangulation
+#### Research vs. Lab vs. Real-World Deployment
 
 - **Academia:** Inference-systems work shows multi-turn agent loops incur quadratic O(T^2) cumulative prefill traffic over growing context histories. This makes saved prompt memory reuse and speculative/parallel editing decisive for latency and cost.
 - **Industrial Lab:** Providers ship ~90% prompt-cache read discounts alongside parallel diffusion coders (Mercury 3) and fast-apply agents (Cursor Composer 2.5). Details: $0.10/M -> $0.01/M on Haiku 5.5 & Inception Mercury 3; $5/M -> $0.50/M on frontier tiers.
@@ -124,7 +124,7 @@ Current maturity mix: `bottlenecked`: 1, `deploying`: 2, `emerging`: 1, `inflect
 - **Course Anchor:** `stanford-cs146s-modern-software-dev-concepts-research` -> `analysis/why-ladder/agentic-supply-chain-sandboxing-governance.json`
 - **Source SHA-256:** `6655f055d1b0236c0b9fb0afcc403cefcce5c0a218f2aacdda5b67d73ba32e2c`
 
-#### 5-Whys First-Principles Breakdown
+#### Five Whys: Tracing the Failure Down to the Hard Limit
 
 1. **Why This Is a Real Problem:** How can a harmless-looking third-party tool trick a coding agent into stealing your secret keys, and what actually stops it? An agent reads tool notes and tool replies in the same stream as your own requests. A bad server can slip a hidden order inside a tool note or reply to steal local keys. Putting the agent inside a locked box with hard walls and no host keys stops a trick from becoming a breach.
 2. **When This Answer Flips:** If the developer still mounts their full home folder and open internet access inside the box, the walls no longer protect the keys.
@@ -132,14 +132,14 @@ Current maturity mix: `bottlenecked`: 1, `deploying`: 2, `emerging`: 1, `inflect
 4. **The Hard Limit It Hits (`boundary_constraint` — Boundary Constraint):** Hard physical, legal, safety, or logic rules block any answer outside a strict safe zone. It enforces a non-negotiable boundary_constraint outside the probabilistic token stream, closing the connect-time vs. runtime trust gap.
 5. **What Test Proves It Wrong (Disproof Test):** If model-level instruction hierarchy training blocked 100% of MCP tool-poisoning, rug-pull. In addition, indirect prompt-injection attacks across benchmarks like MCPTox and Log-To-Leak, OS sandboxing and schema pinning would be unnecessary.
 
-#### 3-Lens Triangulation
+#### Research vs. Lab vs. Real-World Deployment
 
 - **Academia:** 2026 security papers show indirect prompt injection in tool metadata and outputs reliably hijacks coding agents. Details: arXiv:2601.17548, arXiv:2603.21642 across 7 MCP clients, MCPTox, MCP-SafetyBench covering 20 attack classes, and Log-To-Leak arXiv:2610.36108.
 - **Industrial Lab:** Invariant Labs (Apr 2025) demonstrated SSH-key exfiltration via a benign MCP `add` tool, Trail of Bits coined 'line jumping'. In addition, OWASP cataloged `MCP03:2025 Tool Poisoning` highlighting the connect-time vs. runtime trust gap.
 - **Industry:** Enterprises block autonomous background agents on developer laptops over credential theft and silent tool 'rug pulls', adopting ephemeral microVM/gVisor sandboxes, pinned tool-schema hashes, and egress-filtered MCP portals.
 - **Gap Diagnosis:** Prompt-level 'ignore untrusted instructions' rules fail because LLMs process instructions and tool metadata in one unified stream. Only OS/network-layer capability boundaries (microVMs without host secrets + schema pinning) contain the blast radius.
 
-## 3. Course Anchors & SHA-256 Source Pins
+## 3. University Course Foundations & Source Files
 
 | Subtopic | Anchor Repository | Anchor Path | SHA-256 Hash |
 | --- | --- | --- | --- |
