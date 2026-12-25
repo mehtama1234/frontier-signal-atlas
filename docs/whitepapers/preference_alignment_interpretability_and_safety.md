@@ -7,7 +7,7 @@
 
 ### What You Need to Know First
 
-Even when an AI program is capable, getting it to follow human rules—and verifying how it reaches an answer—is a separate hard problem. This topic studies what happens when different people disagree on what is best, how to inspect internal number patterns inside a running model. In addition, how to test for hidden dangerous abilities. Training only on human approval ratings can teach a program to sound agreeable instead of being right. Reliable safety combines strict pass-fail checks, layered permission locks, and direct tests that try to break the rules.
+Even when an AI program is capable, getting it to follow human rules—and verifying how it reaches an answer—is a separate hard problem. This topic studies what happens when different people disagree on what is best, how to inspect internal number patterns inside a running model. In addition, how to test for hidden dangerous abilities. Training only on human approval ratings can teach a program to sound agreeable instead of being right. Reliable safety combines strict pass-fail checks, layered permission locks. Also, direct tests that try to break the rules.
 
 This whitepaper explains **Preference Aggregation, Interpretability & Technical AI Safety** across **4 pinned frontier subtopics** in direct everyday language.
 Each subtopic names the real problem, why simple fixes fail, what changes, which hard limit binds, and the disproof test.
@@ -52,9 +52,9 @@ Current maturity mix: `bottlenecked`: 1, `emerging`: 2, `inflecting`: 1.
 #### Research vs. Lab vs. Real-World Deployment
 
 - **Academia:** Stanford CS336 (Spring 2026) and CS329H (Autumn 2026) formalize why learned reward models collapse under unconstrained KL drift (Goodhart overoptimization). In contrast, deterministic outcome verifiers eliminate style-hacking inside checkable domains.
-- **Industrial Lab:** Frontier reasoning labs shifted post-training compute from pure preference RLHF toward Reinforcement Learning from Verifiable Rewards (RLVR) on math, code execution, and formal proofs.
-- **Industry:** Enterprise teams deploying RLVR hit a wall on open-ended customer support and design tasks where no deterministic unit test exists. In addition, discover that weak test suites still get reward-hacked.
-- **Gap Diagnosis:** Labs celebrate RLVR reasoning gains on closed math/code suites, while CS329H shows that any partial proxy. Even an incomplete unit-test suite—still suffers Goodhart drift once optimization pressure exceeds verifier coverage.
+- **Industrial Lab:** Frontier reasoning labs shifted post-training compute from pure preference human-rating training toward Reinforcement Learning from Verifiable Rewards (checked self-training) on math, code execution, and formal proofs.
+- **Industry:** Enterprise teams deploying checked self-training hit a wall on open-ended customer support and design tasks where no deterministic unit test exists. In addition, discover that weak test suites still get reward-hacked.
+- **Gap Diagnosis:** Labs celebrate checked self-training reasoning gains on closed math/code suites, while CS329H shows that any partial proxy. Even an incomplete unit-test suite—still suffers Goodhart drift once optimization pressure exceeds verifier coverage.
 
 ### 2.2 Pluralistic Social Choice & Non-Transitive Human Preferences
 
@@ -87,7 +87,7 @@ Current maturity mix: `bottlenecked`: 1, `emerging`: 2, `inflecting`: 1.
 
 1. **Why This Is a Real Problem:** How can auditors tell whether a pattern spotted inside a model actually drives its decision? Because many rare ideas share the same internal wires, looking at one wire alone looks messy. Unmixing those wires into clean signals still only shows what is present, not what controls the answer. Swapping one signal between two contrasting runs and watching whether the answer flips separates a real driver from a passive bystander.
 2. **When This Answer Flips:** If a hidden backup path computes the exact same answer in parallel, swapping only one path hides its role until both paths are tested together.
-3. **What Actually Changes & Step-by-Step Mechanism:** Mechanistic auditing combines overcomplete sparse feature unmixing (SAEs) with counterfactual activation patching instead of inspecting raw neurons or observational probes alone. Unmixing sparse near-orthogonal directions surfaces hidden concepts, while swapping internal states between clean and corrupted runs proves which features actually drive the output.
+3. **What Actually Changes & Step-by-Step Mechanism:** Mechanistic auditing combines overcomplete sparse feature unmixing (SAEs) with counterfactual activation patching instead of inspecting raw neurons or observational probes alone. Unmixing sparse near-orthogonal directions surfaces hidden concepts. Meanwhile, swapping internal states between clean and corrupted runs proves which features actually drive the output.
 4. **The Hard Limit It Hits (`information` — Information Limit):** A system cannot recover a hidden fact that was never measured, or that was lost before the decision. Observational probes routinely score 95%+ on passive bystander features that have zero causal effect on model decisions.
 5. **What Test Proves It Wrong (Disproof Test):** If ablating a top SAE feature leaves model output unchanged. At the same time, a backup circuit compensates, the isolated feature is neither necessary nor sufficient on its own.
 
@@ -116,14 +116,14 @@ Current maturity mix: `bottlenecked`: 1, `emerging`: 2, `inflecting`: 1.
 
 - **Academia:** Harvard CS 2881 (Fall 2026) shows that single-stream instruction/data mixing makes prompt injection structurally impossible to solve by refusal fine-tuning alone, requiring deterministic capability boundaries and elicitation evals.
 - **Industrial Lab:** Safety labs pair refusal training with independent input/output classifiers, private held-out risk suites, and fine-tuned/tool-assisted capability elicitation before weight release.
-- **Industry:** Enterprises connecting agents to email, Slack, and billing APIs keep suffering indirect prompt-injection leaks whenever they rely on system prompts instead of least-privilege sandboxes.
+- **Industry:** Enterprises connecting agents to email, Slack, and billing web interfaces keep suffering indirect prompt-injection leaks whenever they rely on system prompts instead of least-privilege sandboxes.
 - **Gap Diagnosis:** Teams treat zero-shot public refusal benchmarks as safety certificates. Ignoring both benchmark contamination and the fact that an adaptive attacker or light fine-tuning bypasses soft text guards unless hard execution locks sit outside the model.
 
 ## 3. University Course Foundations & Source Files
 
 | Subtopic | Anchor Repository | Anchor Path | SHA-256 Hash |
 | --- | --- | --- | --- |
-| RLVR Verifiable Checkers vs. Learned Reward Overoptimization | `stanford-cs336-lm-from-scratch-concepts-research` | `analysis/why-ladder/rlvr-verifiable-rewards.json` | `c5d39befa29a7acfac821d93d3c59448255850477bdabb39d9c0b045c0879ddc` |
+| checked self-training Verifiable Checkers vs. Learned Reward Overoptimization | `stanford-cs336-lm-from-scratch-concepts-research` | `analysis/why-ladder/rlvr-verifiable-rewards.json` | `c5d39befa29a7acfac821d93d3c59448255850477bdabb39d9c0b045c0879ddc` |
 | Pluralistic Social Choice & Non-Transitive Human Preferences | `stanford-cs329h-human-preferences-concepts-research` | `analysis/why-ladder/social-choice-condorcet-cycles.json` | `94fa69ebdf25a58ce0133599e8fad220c76bead4d450cc241dc41a4b44dec944` |
 | Superposition, Sparse Autoencoders & Causal Activation Patching | `ai-safety-mechanistic-interp-concepts-research` | `analysis/why-ladder/causal-activation-patching.json` | `0bebfa68c7ba036ae2dd29e0987651b5322ef051a9eb1c004cc3bf4b0865de59` |
 | Defense-in-Depth Capability Locks & Adversarial Elicitation Evals | `ai-safety-mechanistic-interp-concepts-research` | `analysis/why-ladder/adversarial-jailbreaks-and-defense-in-depth.json` | `b2f259918b01633e02bc49e4df6abc3a7901a1c1774df3120be5df1a8a95fdb1` |

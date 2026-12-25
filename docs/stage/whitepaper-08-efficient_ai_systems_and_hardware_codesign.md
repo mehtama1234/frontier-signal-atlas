@@ -7,9 +7,9 @@
 
 Running an AI program is mostly a wire-traffic problem, not a calculator problem. An AI program stores billions of numbers inside large main chip memory. Fast math units sit in another part of the chip connected by narrow wires.
 
-Suppose a chip multiplies 1,000 numbers in 1 nanosecond, while carrying those 1,000 numbers across wires takes 50 nanoseconds. Every time a language model writes 1 new word, it hauls billions of stored numbers across wires, multiplies them once, and picks a word. The math units sit idle waiting for data, crash against strict 256 KB local memory walls, or wait on slower cables between machines.
+Suppose a chip multiplies 1,000 numbers in 1 nanosecond. Meanwhile, carrying those 1,000 numbers across wires takes 50 nanoseconds. Every time a language model writes 1 new word, it hauls billions of stored numbers across wires, multiplies them once. Also, picks a word. The math units sit idle waiting for data, crash against strict 256 KB local memory walls, or wait on slower cables between machines.
 
-Hardware co-design attacks these physical limits directly. Engineers shrink numbers from 16 binary digits to 4 without erasing small values and pack saved chat history into 4 MB blocks. They also fuse steps inside local chip memory, align zeros in 2-in-4 groups, and match workloads to real wire speeds.
+Hardware co-design attacks these physical limits directly. Engineers shrink numbers from 16 binary digits to 4 without erasing small values and pack saved chat history into 4 MB blocks. They also fuse steps inside local chip memory, align zeros in 2-in-4 groups. Also, match workloads to real wire speeds.
 
 ---
 
@@ -19,7 +19,7 @@ Hardware co-design attacks these physical limits directly. Engineers shrink numb
 
 **Why It Is a Problem:** An AI program stores billions of numbers. Normally, each number uses 16 binary digits (0s and 1s), which can hold 65,536 different values. Shrinking each number to 4 binary digits leaves only 16 allowed values (0 through 15), cutting wire data by 4x. Suppose 100 numbers include 99 small values between 0.01 and 0.50 plus 1 spike of 50.0. Stretching 16 values from 0 to 50 makes each step 3.1 wide, rounding all 99 small numbers straight to 0.
 
-**What Physically Changes & Why It Works:** Inside the program, each input number `x` is multiplied by a stored number `w`: `x * w`. Dividing `x` by 10 and multiplying `w` by 10 gives the exact same answer: `(x / 10) * (w * 10) = x * w`. That rule (`SmoothQuant`) shrinks the 50.0 input down to 5.0 before rounding, keeping the 16 allowed values tight so the 99 small numbers survive. `AWQ` protects the 1% most active stored numbers, and `SVDQuant` places extreme spikes in a tiny 16-digit side table.
+**What Physically Changes & Why It Works:** Inside the program, each input number `x` is multiplied by a stored number `w`: `x * w`. Dividing `x` by 10 and multiplying `w` by 10 gives the exact same answer: `(x / 10) * (w * 10) = x * w`. That rule (`SmoothQuant`) shrinks the 50.0 input down to 5.0 before rounding, keeping the 16 allowed values tight so the 99 small numbers survive. `AWQ` protects the 1% most active stored numbers. Also, `SVDQuant` places extreme spikes in a tiny 16-digit side table.
 
 **Hard Limit (`information`):** Four binary digits hold only 16 distinct values. Once uniform rounding turns 99 small numbers into 0, later layers cannot recover them. If a layer has no large spikes, plain uniform rounding works without scale shifts.
 
@@ -30,7 +30,7 @@ Hardware co-design attacks these physical limits directly. Engineers shrink numb
 
 ### 2.2 Packing Chat History Into 4 MB Blocks and Trimming 24 Reading Heads Cuts Reads 19x
 
-**Why It Is a Problem:** Writing each new word requires reading saved history from every earlier word. Suppose a server reserves a 100 MB contiguous block per user for maximum chat length, but an average chat uses only 15 MB. That wastes 85 MB per user (85% empty), and reading 10,000 saved words on every reply clogs chip wires.
+**Why It Is a Problem:** Writing each new word requires reading saved history from every earlier word. Suppose a server reserves a 100 MB contiguous block per user for maximum chat length, but an average chat uses only 15 MB. That wastes 85 MB per user (85% empty). Also, reading 10,000 saved words on every reply clogs chip wires.
 
 **What Physically Changes & Why It Works:** Paged memory stores saved word history in small 4 MB blocks and shares identical starting instructions across users without copying, eliminating the 85% empty gap. `DuoAttention` and `LServe` split 32 reading heads into 8 full-scan heads and 24 streaming heads. Streaming heads keep only the first 4 opening words plus the last 512 words (516 words instead of 10,000—a 19x cut for those 24 heads).
 
@@ -56,7 +56,7 @@ Hardware co-design attacks these physical limits directly. Engineers shrink numb
 
 ### 2.4 Keeping Temporary Math Inside Fast Local Chip Memory Cuts Wire Waits Fourfold
 
-**Why It Is a Problem:** Two programs doing the exact same arithmetic can finish at very different speeds on the same chip. Suppose 4 math steps take 1 nanosecond each, while writing temporary tables to main memory and reading them back takes 50 nanoseconds per step. Unfused code burns `4 * 50 = 200` nanoseconds on wires for 4 nanoseconds of math, plus repeated CPU launch pauses.
+**Why It Is a Problem:** Two programs doing the exact same arithmetic can finish at very different speeds on the same chip. Suppose 4 math steps take 1 nanosecond each. Meanwhile, writing temporary tables to main memory and reading them back takes 50 nanoseconds per step. Unfused code burns `4 * 50 = 200` nanoseconds on wires for 4 nanoseconds of math, plus repeated CPU launch pauses.
 
 **What Physically Changes & Why It Works:** Fused programs such as `FlashAttention` and `Triton` keep working blocks inside fast local chip memory. That cuts 4 main-wire trips down to 1 (200 ns down to 50 ns). Static `CUDA Graphs` record 100 small chip steps once and replay them directly without 100 separate CPU start pauses.
 
@@ -95,9 +95,9 @@ Hardware co-design attacks these physical limits directly. Engineers shrink numb
 
 ### 2.7 Matching Layer Splits to 900 GB/s Links and Block Scaling Prevents 18x Cluster Stalls
 
-**Why It Is a Problem:** Training across thousands of chips stalls when tight layer splits cross slow cables. Fast intra-machine links move 900 GB per second, while cross-machine Ethernet moves roughly 50 GB per second (18x slower). Meanwhile, shrinking training numbers to 8 or 4 binary digits introduces rounding bias that corrupts small updates.
+**Why It Is a Problem:** Training across thousands of chips stalls when tight layer splits cross slow cables. Fast intra-machine links move 900 GB per second. Meanwhile, cross-machine Ethernet moves roughly 50 GB per second (18x slower). Meanwhile, shrinking training numbers to 8 or 4 binary digits introduces rounding bias that corrupts small updates.
 
-**What Physically Changes & Why It Works:** Multi-axis splitting keeps tight layer traffic on 900 GB/s intra-machine wires, overlaps staged batches across machines, and spreads training state across nodes. Native 8-digit and 4-digit training scale small blocks separately (128x128 blocks in 8-digit, 16-number blocks in 4-digit) to keep updates accurate at 2x to 4x fewer binary digits.
+**What Physically Changes & Why It Works:** Multi-axis splitting keeps tight layer traffic on 900 GB/s intra-machine wires, overlaps staged batches across machines. Also, spreads training state across nodes. Native 8-digit and 4-digit training scale small blocks separately (128x128 blocks in 8-digit, 16-number blocks in 4-digit) to keep updates accurate at 2x to 4x fewer binary digits.
 
 **Hard Limit (`feedback_or_delay`):** Sync waits across 18x slower cables and biased rounding waste cluster hours and force extra training steps. When a full model fits on 1 GPU, multi-chip splitting adds pure cable wait with zero gain.
 
@@ -108,7 +108,7 @@ Hardware co-design attacks these physical limits directly. Engineers shrink numb
 
 ### 2.8 Splitting Prompt-Reading and Reply-Writing Pools Stops Two-Second Freezes While Drafting Speeds Low Load
 
-**Why It Is a Problem:** A serving cluster can report high average words per second while feeling laggy to real users. Suppose 1 user sends a 4,000-word prompt while 20 users read replies at 20 words per second. Mixing both jobs on the same chips freezes all 20 readers for 2 seconds, while low-load word writing leaves chip math units idle.
+**Why It Is a Problem:** A serving cluster can report high average words per second while feeling laggy to real users. Suppose 1 user sends a 4,000-word prompt while 20 users read replies at 20 words per second. Mixing both jobs on the same chips freezes all 20 readers for 2 seconds. Meanwhile, low-load word writing leaves chip math units idle.
 
 **What Physically Changes & Why It Works:** Splitting prompt-reading chips from reply-writing chips stops long prompts from freezing active readers. Four-word drafting (`MTP`, `EAGLE-3`, `DFlash`) uses a tiny helper to guess 4 next words and checks all 4 in 1 main pass. That turns idle low-load math into up to 4 verified words per memory trip.
 
@@ -123,7 +123,7 @@ Hardware co-design attacks these physical limits directly. Engineers shrink numb
 
 **Why It Is a Problem:** Generating crisp images and video multiplies huge grids of squares across dozens of refinement steps. Compressing a 1024 by 1024 image 8x per side leaves `128 * 128 = 16,384` squares. Comparing every square to every other square takes `16,384 * 16,384 = 268 million` comparisons per step across 30 steps.
 
-**What Physically Changes & Why It Works:** Deep image compressors (`DC-AE`) shrink each side 32x (`32 * 32 = 1,024` squares) instead of 8x. That cuts squares 16x and pairwise comparisons `16 * 16 = 256x`, while 64x shrinking (`256` squares) cuts comparisons 4,096x. `SANA` and `Radial Attention` skip distant pixel pairs, while `SVDQuant` runs 4-digit math plus a tiny 16-digit side table to keep sharp edges.
+**What Physically Changes & Why It Works:** Deep image compressors (`DC-AE`) shrink each side 32x (`32 * 32 = 1,024` squares) instead of 8x. That cuts squares 16x and pairwise comparisons `16 * 16 = 256x`. Meanwhile, 64x shrinking (`256` squares) cuts comparisons 4,096x. `SANA` and `Radial Attention` skip distant pixel pairs. Meanwhile, `SVDQuant` runs 4-digit math plus a tiny 16-digit side table to keep sharp edges.
 
 **Hard Limit (`information`):** Heavy 32x to 64x compression removes redundant sky or wall pixels cleanly, yet discards fine detail. In scenes packed with tiny 8-pixel text or thin wiring across the frame, heavy shrinking blurs small features permanently.
 
@@ -151,21 +151,21 @@ Hardware co-design attacks these physical limits directly. Engineers shrink numb
 
 **Concrete Engineering Milestones:** Over the next 3 to 5 years, AI hardware and software will co-design around native 4-digit block-scaled arithmetic (16-number blocks) for both training and live serving. Split prompt-reading and reply-writing chip pools will become standard for interactive apps, paired with automated compilers that fuse local chip steps without hand tuning. On edge microcontrollers, patch-sliced memory planners will run vision and audio models reliably inside fixed 256 KB budgets.
 
-**Which Walls Move Next:** Four-digit rounding, 4 MB memory blocks, and fused local chip steps relax single-chip wire pressure (`waiting_or_movement`). As single-chip math gets faster, the primary wall moves outward to cross-machine cable links (where 50 GB/s lags 900 GB/s by 18x), rack power limits, and cooling (`boundary_constraint`). In serving, measuring true user smoothness rather than average speed fixes the `incentive_or_proxy_gap`.
+**Which Walls Move Next:** Four-digit rounding, 4 MB memory blocks. Also, fused local chip steps relax single-chip wire pressure (`waiting_or_movement`). As single-chip math gets faster, the primary wall moves outward to cross-machine cable links (where 50 GB/s lags 900 GB/s by 18x), rack power limits. Also, cooling (`boundary_constraint`). In serving, measuring true user smoothness rather than average speed fixes the `incentive_or_proxy_gap`.
 
 **Measurable Test That Settles the Debate:** Benchmark full serving clusters on cost per million live words while enforcing strict caps on first-word wait time and 20-word-per-second steady delivery. If a hardware-software stack cuts dollar cost by 3x without violating smoothness caps at peak traffic, the co-design gain is real.
 
-**What Stalls:** Random unstructured pruning will continue to stall on standard GPUs because scattered zeros break clean memory reads. Fixed 4-word drafting will continue to lose speed at 32 or more concurrent users, and 64x image shrinking will keep blurring small 8-pixel text unless paired with high-detail side paths.
+**What Stalls:** Random unstructured pruning will continue to stall on standard GPUs because scattered zeros break clean memory reads. Fixed 4-word drafting will continue to lose speed at 32 or more concurrent users. Also, 64x image shrinking will keep blurring small 8-pixel text unless paired with high-detail side paths.
 
 ---
 
 ## 4. Cutting Wire Traffic 2.5x Saves $1,200,000 Annually on a $2,000,000 Serving Chip Fleet
 
-**Who Pays:** Cloud serving operators, high-volume AI software companies, chip vendors, and embedded electronics makers (cameras, drones, factory sensors, vehicles) pay directly for memory and wire savings. Every avoided chip reduces monthly cloud bills or lets a $5 microcontroller run locally without network fees.
+**Who Pays:** Cloud serving operators, high-volume AI software companies, chip vendors. Also, embedded electronics makers (cameras, drones, factory sensors, vehicles) pay directly for memory and wire savings. Every avoided chip reduces monthly cloud bills or lets a $5 microcontroller run locally without network fees.
 
-**Unit Economics in Plain Numbers:** Suppose an AI software company spends $2,000,000 per year renting serving GPUs. Moving from 16-digit weights and reserved 100 MB user slots to 4-digit spike-safe weights, 4 MB memory blocks, and split pools cuts required chips by 2.5x. That lowers annual GPU spend to $800,000, saving $1,200,000 every year.
+**Unit Economics in Plain Numbers:** Suppose an AI software company spends $2,000,000 per year renting serving GPUs. Moving from 16-digit weights and reserved 100 MB user slots to 4-digit spike-safe weights, 4 MB memory blocks. Also, split pools cuts required chips by 2.5x. That lowers annual GPU spend to $800,000, saving $1,200,000 every year.
 
-**Where Durable Value Sits (Build vs. Buy & Proprietary Edge):** Open-source serving engines already give away baseline 4 MB block paging and common 4-digit formats. Durable commercial advantage sits in hardware-portable compilers that target new chips fast, cluster-wide smoothness schedulers that avoid 2-second freezes, and certified edge compilers for 256 KB chips. Application companies should buy managed serving engines rather than build custom chip code. Chipmakers and large cloud fleets must own their compiler and scheduling layers.
+**Where Durable Value Sits (Build vs. Buy & Proprietary Edge):** Open-source serving engines already give away baseline 4 MB block paging and common 4-digit formats. Durable commercial advantage sits in hardware-portable compilers that target new chips fast, cluster-wide smoothness schedulers that avoid 2-second freezes. Also, certified edge compilers for 256 KB chips. Application companies should buy managed serving engines rather than build custom chip code. Chipmakers and large cloud fleets must own their compiler and scheduling layers.
 
 **Concrete Product Wedges:**
 1. **Smoothness-First Serving Router:** Software that splits prompt-reading and reply-writing pools dynamically and turns 4-word drafting off automatically above 32 concurrent users.

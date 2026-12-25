@@ -25,7 +25,7 @@ Every subtopic below connects one scientific limit to its concrete arithmetic an
 
 **Why It Is a Problem:** Even when an AI predicts the 3D shape of a protein and drug pair in minutes, real drug discovery still takes years. Suppose an AI screens 1,000,000 compounds in 2 hours and shortlists 100 top binders. If 10 bind in a dish and 1 passes human safety trials, wet-lab and clinical work still dominate the timeline.
 
-**What Physically Changes & Why It Works:** Biology teams moved from rigid single-protein folding to unified all-atom models (`AlphaFold 3`, `Boltz-1/2`) that predict proteins, nucleic acids, and drugs together. Joint all-atom modeling cuts early virtual screening from years down to hours by removing poor shapes before lab work begins. Physical wet-lab assays still verify living-cell behavior and human safety.
+**What Physically Changes & Why It Works:** Biology teams moved from rigid single-protein folding to unified all-atom models (`AlphaFold 3`, `Boltz-1/2`) that predict proteins, nucleic acids. Also, drugs together. Joint all-atom modeling cuts early virtual screening from years down to hours by removing poor shapes before lab work begins. Physical wet-lab assays still verify living-cell behavior and human safety.
 
 **Hard Limit:** Sample Support (`sample_support`). Public structural datasets over-represent crystallized static proteins and under-represent moving living biology and human toxicity.
 
@@ -61,7 +61,7 @@ Every subtopic below connects one scientific limit to its concrete arithmetic an
 
 **Why It Is a Problem:** Having an AI print a list of 1,000 experiments for humans to run months later breaks the learning loop. Without prompt physical measurements, the planner keeps chasing virtual scores that disagree with real lab yields.
 
-**What Physically Changes & Why It Works:** Self-driving labs connect AI planners directly to robotic mixers, furnaces, and sensors in one closed loop: propose, build, measure, and update. Suppose a manual bench runs 10 batches a month and logs only 2 winners. A robotic loop runs 20 batches a week and logs all 80 pass-fail yields per month. Logging every real success and failure gives the planner 40 times more real feedback, though hardware jams and noisy sensors can still mislead it.
+**What Physically Changes & Why It Works:** Self-driving labs connect AI planners directly to robotic mixers, furnaces. Also, sensors in one closed loop: propose, build, measure. Also, update. Suppose a manual bench runs 10 batches a month and logs only 2 winners. A robotic loop runs 20 batches a week and logs all 80 pass-fail yields per month. Logging every real success and failure gives the planner 40 times more real feedback, though hardware jams and noisy sensors can still mislead it.
 
 **Hard Limit:** Feedback or Delay (`feedback_or_delay`). Without rapid real-world measurements returning to the planner, scientific models stay trapped chasing imperfect virtual scores.
 
@@ -75,8 +75,8 @@ Every subtopic below connects one scientific limit to its concrete arithmetic an
 
 Over the next 3 to 5 years, scientific AI shifts from generating millions of unverified screen candidates to closing the physical feedback loop in wet labs and weather centers.
 
-1. **Concrete Engineering Milestones:** All-atom biomolecular models will expand from static crystal shapes into moving cell-assay records. Robotic synthesis benches will log every failed powder mix and furnace run automatically, and weather centers will pair fast learned forecasts with hard mass-and-energy conservation checks.
-2. **Limits That Move vs. Limits That Hold:** Virtual search time shrinks to minutes, while physical synthesis delay (`feedback_or_delay`) and sparse human-cell data (`sample_support`) stay binding. Extreme-weather physics conservation (`boundary_constraint`) will remain a strict safety limit.
+1. **Concrete Engineering Milestones:** All-atom biomolecular models will expand from static crystal shapes into moving cell-assay records. Robotic synthesis benches will log every failed powder mix and furnace run automatically. Also, weather centers will pair fast learned forecasts with hard mass-and-energy conservation checks.
+2. **Limits That Move vs. Limits That Hold:** Virtual search time shrinks to minutes. Meanwhile, physical synthesis delay (`feedback_or_delay`) and sparse human-cell data (`sample_support`) stay binding. Extreme-weather physics conservation (`boundary_constraint`) will remain a strict safety limit.
 3. **Measurable Test That Settles the Debate:** Track physical first-try synthesis yield and real lab binding rates rather than virtual screen scores. Suppose a robotic bench cuts one experiment cycle from 14 days to 2 days, raising learning rounds from 3 per year to 26 per year. Progress is real only when real lab hit rates rise across those rounds.
 4. **What Stalls:** Purely virtual crystal catalogs lacking physical furnace recipes, and unchecked data-only weather shortcuts that drift outside historical storm records.
 
@@ -85,8 +85,8 @@ Over the next 3 to 5 years, scientific AI shifts from generating millions of unv
 ## 4. Durable Scientific Margins Sit in Private Pass-Fail Lab Datasets and Physics-Checked Storm Feeds
 
 1. **Who Pays:** Pharmaceutical companies, battery and chip material suppliers, electric utilities, crop firms, and property insurers pricing extreme storm risk.
-2. **Unit Economics in Plain Numbers:** Suppose 1 failed late-stage drug trial costs $200,000,000, while an automated early cell-and-binding screen costs $2,000,000. Eliminating just 1 doomed candidate before human trials yields a 100-to-1 cost avoidance.
-3. **Where Durable Value Sits (Build vs. Buy, Open vs. Proprietary):** Open protein and crystal models make virtual candidate generation widely available. Durable commercial value sits in private pass-fail wet-lab datasets, jam-resistant robotic benches, and physics-verified forecast engines. Most R&D groups should buy open or hosted prediction tools and invest internal budgets in clean experimental data capture.
+2. **Unit Economics in Plain Numbers:** Suppose 1 failed late-stage drug trial costs $200,000,000. Meanwhile, an automated early cell-and-binding screen costs $2,000,000. Eliminating just 1 doomed candidate before human trials yields a 100-to-1 cost avoidance.
+3. **Where Durable Value Sits (Build vs. Buy, Open vs. Proprietary):** Open protein and crystal models make virtual candidate generation widely available. Durable commercial value sits in private pass-fail wet-lab datasets, jam-resistant robotic benches. Also, physics-verified forecast engines. Most R&D groups should buy open or hosted prediction tools and invest internal budgets in clean experimental data capture.
 4. **Concrete Product Wedges:**
    - **Closed-Loop Contract Wet Labs:** Pay-per-assay robotic benches that return both raw failed measurements and passing yields directly to client planners.
    - **Furnace Recipe Planners:** Software that pairs crystal stability checks with tested temperature, pressure, and precursor-powder paths.

@@ -10,7 +10,7 @@ A generative program builds a new image, video, or robot plan by starting from r
 When those same programs control physical robots, two harder physical realities appear immediately:
 
 1. **Multiple Valid Paths:** A robot arm moving around a post can go left (-10 cm) or go right (+10 cm). Averaging those two valid choices gives 0 cm, aiming straight into the post.
-2. **Hard Contact and Weak Motors:** Cameras always carry millimeter measurement errors, and robot motors have strict torque limits. Stiff position commands turn tiny camera errors into jammed parts, while static brute-force control stalls weak motors.
+2. **Hard Contact and Weak Motors:** Cameras always carry millimeter measurement errors. Also, robot motors have strict torque limits. Stiff position commands turn tiny camera errors into jammed parts. Meanwhile, static brute-force control stalls weak motors.
 
 Modern generative robotics addresses these physical limits by straightening generation paths, sampling full movement plans, capping contact forces, and cooperating with natural momentum.
 
@@ -62,9 +62,9 @@ Modern generative robotics addresses these physical limits by straightening gene
 
 ### 2.4 Pumping Natural Swing Momentum and Certifying Safe Recovery Zones Overcomes Weak Motors
 
-**Why It Is a Problem:** Agile robots have strict motor torque and battery limits, so they cannot overpower gravity statically. If gravity pulls a pendulum down with 10 N·m of torque and the motor only delivers 4 N·m, a direct lift stalls immediately. Planning long motions by forward guessing amplifies tiny early errors exponentially, and random test runs can never prove safety across every push.
+**Why It Is a Problem:** Agile robots have strict motor torque and battery limits, so they cannot overpower gravity statically. If gravity pulls a pendulum down with 10 N·m of torque and the motor only delivers 4 N·m, a direct lift stalls immediately. Planning long motions by forward guessing amplifies tiny early errors exponentially. Also, random test runs can never prove safety across every push.
 
-**What Physically Changes & Why It Works:** Control engineers pump energy into the robot's natural swing instead of fighting gravity statically. Applying 4 N·m in rhythm over 3 swings adds 4 + 4 + 4 = 12 N·m of swing energy to reach the top. Engineers optimize all 100 path points simultaneously to stop step-by-step drift, and compute strict downward energy bounds to prove recovery across infinitely many disturbed starting states at once.
+**What Physically Changes & Why It Works:** Control engineers pump energy into the robot's natural swing instead of fighting gravity statically. Applying 4 N·m in rhythm over 3 swings adds 4 + 4 + 4 = 12 N·m of swing energy to reach the top. Engineers optimize all 100 path points simultaneously to stop step-by-step drift. Also, compute strict downward energy bounds to prove recovery across infinitely many disturbed starting states at once.
 
 **Hard Limit:** `boundary_constraint`. Motor torque ceilings and physical stability boundaries define strict zones beyond which recovery becomes physically impossible.
 
@@ -79,7 +79,7 @@ Modern generative robotics addresses these physical limits by straightening gene
 Over the next 3 to 5 years, generative motion planning and physical robotics merge into fast, force-limited workcells that handle messy contact without jamming.
 
 1. **Concrete Engineering Milestones:** Straight 4-step generators will become standard inside real-time media renderers and robot motion planners. Industrial arms will pair multi-step action sampling directly with soft spring-damper force limits and online friction estimation.
-2. **Walls That Move vs. Walls That Hold:** Sequential compute delay (`waiting_or_movement`) drops sharply as straight paths cut steps from 40 down to 4. Solid-surface contact stiffness, unknown oil or dust friction, and motor torque ceilings (`boundary_constraint`) stay hard physical limits.
+2. **Walls That Move vs. Walls That Hold:** Sequential compute delay (`waiting_or_movement`) drops sharply as straight paths cut steps from 40 down to 4. Solid-surface contact stiffness, unknown oil or dust friction. Also, motor torque ceilings (`boundary_constraint`) stay hard physical limits.
 3. **Measurable Test That Settles the Debate:** Suppose shrinking a robot planner from 40 steps to 4 steps cuts planning delay from 400 milliseconds to 40 milliseconds, supporting 25 live updates per second. A stack proves field readiness only by completing 1,000 continuous real-world insertions under 2 mm camera noise without a single jamming fault.
 4. **What Stalls:** Vision-only robot arms lacking force caps, plain-average action predictors on two-way branching obstacles, and rigid recovery proofs that fail when payload mass shifts.
 
@@ -89,7 +89,7 @@ Over the next 3 to 5 years, generative motion planning and physical robotics mer
 
 1. **Who Pays:** Electronics assembly plants, warehouse fulfillment centers, food and medical packaging lines, and interactive design studios needing fast, reliable physical or visual generation.
 2. **Unit Economics in Plain Numbers:** Suppose 1 jammed part halts a factory line for 15 minutes at $400 per minute, costing $6,000 per incident. A soft force-limited gripper module that prevents 10 jams per quarter saves $60,000 against a typical $25,000 hardware upgrade.
-3. **Where Durable Value Sits (Build vs. Buy, Open vs. Proprietary):** Open straight-path model weights are making raw generation cheap. Durable commercial value sits in force-calibrated gripper hardware, private contact-failure datasets, and certified recovery firmware. Manufacturers should buy turnkey compliant workcells and open straight-path models while retaining private part-handling calibration logs.
+3. **Where Durable Value Sits (Build vs. Buy, Open vs. Proprietary):** Open straight-path model weights are making raw generation cheap. Durable commercial value sits in force-calibrated gripper hardware, private contact-failure datasets. Also, certified recovery firmware. Manufacturers should buy turnkey compliant workcells and open straight-path models while retaining private part-handling calibration logs.
 4. **Concrete Product Wedges:**
    - **Compliant Insertion Workcells:** Turnkey robot wrists combining 4-step action sampling with programmable soft force caps for cable, connector, and peg assembly.
    - **Certified Recovery Controllers:** Embedded motor firmware that monitors live payload mass and enforces verified safe-recovery stability bounds on legged and wheeled arms.

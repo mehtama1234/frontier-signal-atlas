@@ -65,7 +65,7 @@ Enterprises do not buy physics textbooks; they pay to stop sudden six-figure loc
 
 - **Who Pays:** Large cloud infrastructure operators, payment-processing networks, electric grid controllers, automated trading risk desks, and multi-agent platform operators.
 - **Unit Economics in Plain Numbers:** Suppose `1` synchronized retry storm takes a payment cluster offline for `30` minutes at `$10,000` per minute (`$300,000` loss). An automated alignment monitor and jitter breaker costing `$50,000` per year pays back `6x` by preventing a single outage. In power grids or trading desks, preventing `1` cascade event avoids millions in regulatory and settlement losses.
-- **Where Durable Value Sits (Build vs. Buy, Open vs. Proprietary):** Simple random retry timers are trivial to build. Durable edge sits in cross-service coupling telemetry, live network-link change detectors, and tested automated circuit breakers.
+- **Where Durable Value Sits (Build vs. Buy, Open vs. Proprietary):** Simple random retry timers are trivial to build. Durable edge sits in cross-service coupling telemetry, live network-link change detectors. Also, tested automated circuit breakers.
 - **Concrete Product Wedges:**
   1. **Fleet Synchronization Alarms:** Real-time dashboards tracking group alignment `r` above `1 / sqrt(N)` across connected services and agent fleets.
   2. **Automated Retry-Storm Breakers:** Controllers that inject randomized pacing and shed shared-signal coupling before lockstep hits `100%`.

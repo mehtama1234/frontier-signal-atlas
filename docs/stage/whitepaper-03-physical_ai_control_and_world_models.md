@@ -5,7 +5,7 @@
 
 ## Millisecond Clocks and Solid Contact Make Physical AI Far Less Forgiving Than Text Chat
 
-A text program writes words on a screen and stops. A **physical AI system**—such as a robot arm, drone, or car—sends motor commands into a real world where gravity, mass, and solid objects push back.
+A text program writes words on a screen and stops. A **physical AI system**—such as a robot arm, drone, or car—sends motor commands into a real world where gravity, mass. Also, solid objects push back.
 
 To pick safe moves, the system uses a **world model** to predict how the scene changes after an action, plus a **controller** to turn live sensor numbers into motor commands.
 
@@ -26,7 +26,7 @@ Five hard walls govern every physical AI system:
 ### Short Ten-Step Replanning Every Tenth of a Second Caps Wind Drift Without Trillion-Entry Tables
 
 - **Why It Is a Problem:** Precomputing a lookup table over `6` state numbers with `100` bins each requires `100^6 = 1` trillion entries—impossible to store. Conversely, running `1` long unmeasured plan fails as soon as wind or slip nudges the hardware.
-- **What Physically Changes & Why It Works:** The controller reads live sensors every `0.1` seconds, solves a short `10`-step plan, runs only step `1`, and discards steps `2` through `10`. If a gust pushes a drone `5 cm` sideways, the next `0.1`-second tick measures that `5 cm` offset and replans inside a safe end zone. Learned world models now supply the physics step inside this fast loop.
+- **What Physically Changes & Why It Works:** The controller reads live sensors every `0.1` seconds, solves a short `10`-step plan, runs only step `1`. Also, discards steps `2` through `10`. If a gust pushes a drone `5 cm` sideways, the next `0.1`-second tick measures that `5 cm` offset and replans inside a safe end zone. Learned world models now supply the physics step inside this fast loop.
 - **Hard Limit:** **Feedback or Delay (`feedback_or_delay`).** Frequent replanning bounds how far hardware drifts between ticks. The loop breaks whenever solving `1` short plan takes longer than the safe drift window.
 - **What Proves It Wrong:** Suppose we double the replanning rate and tighten the safe end zone. If the controller still hits illegal states, physics model error—not delay—is the binding wall.
 - **Evidence Pin:** `stanford-aa203-optimal-learning-control-concepts-research` — `analysis/lectures/11.md` | SHA-256: `2dfd4cf2bd1406959d3a32f26db6e3c6acd49d35afb56f492ee2abe6acf00bfd`
@@ -35,14 +35,14 @@ Five hard walls govern every physical AI system:
 
 - **Why It Is a Problem:** Suppose a robot can pass a pillar at `-1 m` (left) or `+1 m` (right). A plain single-pass predictor averages both valid examples and outputs `(-1 + 1) / 2 = 0 m`, driving straight into the pillar.
 - **What Physically Changes & Why It Works:** Step-by-step noise removal adds scheduled random noise to clean moves during training and learns to peel that noise away over small steps. At run time, the program starts from pure static and refines one move at a time. Different random starts land cleanly on `-1 m` or `+1 m` instead of `0 m`. Step-skipping samplers and short action chunks cut runtime passes for live workcells.
-- **Hard Limit:** **Information (`information`).** Gradual noise removal preserves separate valid peaks without collapsing them into one bad average. However, every extra refinement pass adds wait time, and skipping too many steps hurts fast reactions.
+- **Hard Limit:** **Information (`information`).** Gradual noise removal preserves separate valid peaks without collapsing them into one bad average. However, every extra refinement pass adds wait time. Also, skipping too many steps hurts fast reactions.
 - **What Proves It Wrong:** Suppose a few-step sampler still blurs distinct valid moves into `0 m` averages even as step count grows. Then the input signal lacks the facts needed to separate choices.
 - **Evidence Pin:** `stanford-course-concepts-research` — `analysis/lectures/cme296-01.md` | SHA-256: `7cf681d006e9026c001419d800df765869b7587717ee7c32f8fffa0789bcf084`
 
 ### Flawless Center-Line Runs Leave Robots Blind Ten Centimeters Off Track Until Recovery Data Arrives
 
 - **Why It Is a Problem:** A robot trained only on flawless human runs never leaves the center line during training. Suppose center-line error is `1%` per step, but slipping `10 cm` off track jumps error to `20%`. Over `100` steps, tiny slips multiply quadratically (`steps * steps`) into a crash.
-- **What Physically Changes & Why It Works:** Engineers stop cloning center-line runs alone. Instead, they collect human recovery labels on the drifted states the robot actually visits (interactive `DAgger` rounds or off-center cameras). Recording steering-back moves `10 cm` left and right puts recovery directly into the training set, while multi-choice action models block left-right averaging crashes.
+- **What Physically Changes & Why It Works:** Engineers stop cloning center-line runs alone. Instead, they collect human recovery labels on the drifted states the robot actually visits (interactive `DAgger` rounds or off-center cameras). Recording steering-back moves `10 cm` left and right puts recovery directly into the training set. Meanwhile, multi-choice action models block left-right averaging crashes.
 - **Hard Limit:** **Sample Support (`sample_support`).** A statistical controller cannot invent recovery moves in empty corners of its data. Adding `10x` more flawless center-line runs leaves the `10 cm` drifted zone just as empty.
 - **What Proves It Wrong:** Suppose adding more flawless center-line runs cuts drift crashes as fast as interactive recovery labels on drifted states. Then missing off-path support is not the main wall.
 - **Evidence Pin:** `stanford-aa203-optimal-learning-control-concepts-research` — `analysis/lectures/15.md` | SHA-256: `2674bf29e29aadcb71f74b0615c181920980fb3d1470f68a5504fe1c1a91603b`
@@ -57,7 +57,7 @@ Five hard walls govern every physical AI system:
 
 ### Self-Forcing Training and Four-Step Jumps Cut Video Simulator Wait Time From 1,000 ms to 80 ms
 
-- **Why It Is a Problem:** Video simulators trained only on spotless recorded past frames hit two walls during live steering. Running `50` noise-removal passes at `20 ms` each takes `50 * 20 = 1,000 ms` (`1` full second per frame), and tiny flaws compound into blurry collapse.
+- **Why It Is a Problem:** Video simulators trained only on spotless recorded past frames hit two walls during live steering. Running `50` noise-removal passes at `20 ms` each takes `50 * 20 = 1,000 ms` (`1` full second per frame). Also, tiny flaws compound into blurry collapse.
 - **What Physically Changes & Why It Works:** Interactive world models switch to Self Forcing during training, feeding the program its own slightly flawed past frames so it learns early drift repair. Simultaneously, step compression collapses `50` slow passes into `4` direct jumps, cutting frame wait time from `1,000 ms` down to `80 ms` for live steering.
 - **Hard Limit:** **Feedback or Delay (`feedback_or_delay`).** Every generated frame feeds directly into the next step's input. Even a fast `80 ms` model fails when it lacks 3D memory for objects that left the camera view seconds earlier.
 - **What Proves It Wrong:** Suppose a Self Forcing model collapses at the exact same rollout frame as an equal clean-history baseline. Then self-generated error pile-up was not the main cause of collapse.
@@ -66,14 +66,14 @@ Five hard walls govern every physical AI system:
 ### Skipping Live Video Rendering Cuts Robot Reaction Time From 810 ms to 190 ms Before Cups Drop
 
 - **Why It Is a Problem:** Pure action-only programs need costly human teleoperation. Conversely, full video simulators wait `810 ms` to render future frames before each joint move—longer than the `140 ms` it takes a slipping mug to drop `10 cm`.
-- **What Physically Changes & Why It Works:** World-Action Models co-train future 3D/video prediction and motor outputs on one shared set of stored numbers. During live execution, they skip visual rendering and output motor moves directly. Shared video training transfers object motion and contact physics into the stored numbers, while skipping live rendering cuts wait time from `810 ms` down to `190 ms`.
+- **What Physically Changes & Why It Works:** World-Action Models co-train future 3D/video prediction and motor outputs on one shared set of stored numbers. During live execution, they skip visual rendering and output motor moves directly. Shared video training transfers object motion and contact physics into the stored numbers. Meanwhile, skipping live rendering cuts wait time from `810 ms` down to `190 ms`.
 - **Hard Limit:** **Waiting or Movement (`waiting_or_movement`).** Physical robots run on strict millisecond clocks. Waiting `810 ms` breaks timing caps, yet skipping visual lookahead fails when multi-step obstacle planning is required.
 - **What Proves It Wrong:** Suppose skipping live visual rollout drops success to an action-only baseline on novel objects, or `810 ms` planning beats `190 ms` control on fast catches. Then decoupling fails.
 - **Evidence Pin:** `upenn-cis6280-world-models-concepts-research` — `analysis/why-ladder/l18-robotics-vla-world-action-models.json` | SHA-256: `1e317a6eae024332808b7164b64729a3b1e9be9b8a24c0fdea7aab609cc12e3f`
 
 ### Online Render-and-Compare Updates Cap 3D Pose Drift While Cutting Lookup Memory Below 12 GiB
 
-- **Why It Is a Problem:** Suppose an unposed camera drifts `0.5` degrees per frame; after `200` unmeasured frames, the 3D map skews by `100` degrees. Meanwhile, saving full past lookup tables overflows `48 GB` of chip memory by `256` views.
+- **Why It Is a Problem:** Suppose an unposed camera drifts `0.5` degrees per frame. after `200` unmeasured frames, the 3D map skews by `100` degrees. Meanwhile, saving full past lookup tables overflows `48 GB` of chip memory by `256` views.
 - **What Physically Changes & Why It Works:** `ReCoSplat` updates a 3D scene online by rendering its current map at the estimated camera pose and subtracting the live incoming frame. That visual difference fixes pose drift before errors pile up across chunks. Dropping early-layer tables and keeping only selected chunks cuts lookup memory by over `90%`, staying below `12 GiB` at `600` views.
 - **Hard Limit:** **Feedback or Delay (`feedback_or_delay`).** Without live render-and-compare checks on each chunk, pose errors compound unchecked. Long unposed streams still decay gradually (`22.097 dB` at `32` views down to `20.220 dB` at `256` views). The check also fails if the camera jumps to an unseen room with zero overlap.
 - **What Proves It Wrong:** Suppose removing render-and-compare feedback while keeping memory cuts causes zero quality drop across `32` to `256` views. Then render-and-compare is not closing the pose-drift gap.
@@ -108,7 +108,7 @@ Industrial and vehicle buyers pay for uptime, cycle speed, and hard safety caps 
 
 - **Who Pays:** Warehouse fulfillment centers, automotive assembly lines, semiconductor handling fabs, and autonomous vehicle validation teams.
 - **Unit Economics in Plain Numbers:** Suppose `1` automated factory workcell stops `2` hours per week from dropped or misaligned parts at `$2,500` per downtime hour (`$260,000` per year). Cutting reaction delay from `810 ms` to `190 ms` and adding off-path recovery training that cuts downtime in half saves `$130,000` per year per cell. Across `20` cells, that equals `$2,600,000` per year.
-- **Where Durable Value Sits (Build vs. Buy, Open vs. Proprietary):** Open video generators and base control code spread rapidly. Durable moats sit in real contact-force logs, off-track recovery teleoperation datasets, and certified force-capped safety envelopes.
+- **Where Durable Value Sits (Build vs. Buy, Open vs. Proprietary):** Open video generators and base control code spread rapidly. Durable moats sit in real contact-force logs, off-track recovery teleoperation datasets. Also, certified force-capped safety envelopes.
 - **Concrete Product Wedges:**
   1. **Fast Direct Workcell Controllers:** Sub-`200 ms` motor controllers trained on shared video physics with hard joint-force caps.
   2. **Off-Path Recovery Capture Rigs:** Hardware and software that systematically record human steering-back moves `10 cm` off center.

@@ -58,7 +58,7 @@ review_status: draft_awaiting_meaning_review
 
 | Plane | Primary Job | Signed Contract |
 | --- | --- | --- |
-| **Frontier Signal Atlas** | Pins research claims, 3-lens splits, plain-language briefs, and human review | Sends `?handoff_b64=` plans out; receives `?drift_b64=` alerts |
+| **Frontier Signal Atlas** | Pins research claims, 3-lens splits, clear everyday briefs, and human review | Sends `?handoff_b64=` plans out; receives `?drift_b64=` alerts |
 | **RooflineOS** | Compiles serving, 4-bit rounding, edge, and cluster plans against `6` pinned chips | Enforces `7` fail-closed preflight gates and canary rollback |
 
 - **Closed Governance Loop:** Atlas plans hardware changes; RooflineOS tests wait time and rolls back automatically on any cap breach.
@@ -70,10 +70,10 @@ review_status: draft_awaiting_meaning_review
 
 # Plain Arithmetic Across 582 Course Briefs and 378 CPU Labs Aligns Engineers and Executives
 
-- **Structured Coverage:** **20** frontier fields, **95** source-pinned subtopics, **44** course repositories, and **582** plain-language briefs.
+- **Structured Coverage:** **20** frontier fields, **95** source-pinned subtopics, **44** course repositories, and **582** clear everyday briefs.
 - **Six Hard Limits:** Every brief bottoms out in `information`, `waiting_or_movement`, `feedback_or_delay`, `sample_support`, `boundary_constraint`, or `incentive_or_proxy_gap`.
 - **Three Independent Lenses:** Separates Academia proofs, Industrial Lab recipes, and Industry deployment breaks on every subtopic.
-- **Plain-Language Standard:** Zero analogies, zero buzzwords, concrete arithmetic, and short sentences so non-specialists and engineers share one vocabulary.
+- **Clear Everyday Standard:** Zero analogies, zero buzzwords, concrete arithmetic, and short sentences so non-specialists and engineers share one vocabulary.
 - **Executable Proof:** **378** fast CPU labs let teams verify core math mechanisms without renting a GPU cluster.
 
 <!-- Speaker Notes: Technical teams and executives often fail to align because they speak different languages. Our editorial system forces every topic into plain arithmetic and one of six hard limits, backed by 378 fast CPU labs. -->
@@ -88,7 +88,7 @@ review_status: draft_awaiting_meaning_review
 - **Rehearsed Canary Rollback:** Local rehearsal verifies live state snapshots, wait-time probes, automatic policy restoration, and SQLite WAL receipts.
 - **Explicit Claim Lock:** Every unreviewed file stays locked at `claims_allowed: false` until human sign-off.
 
-<!-- Speaker Notes: We do not ask buyers or investors to trust marketing claims. Automated scripts verify provenance hashes, plain-language rules, and fail-closed hardware gates on every single build. -->
+<!-- Speaker Notes: We do not ask buyers or investors to trust marketing claims. Automated scripts verify provenance hashes, clear everyday rules, and fail-closed hardware gates on every single build. -->
 
 ---
 
@@ -98,7 +98,7 @@ review_status: draft_awaiting_meaning_review
 | --- | --- | --- | --- |
 | **Community** | Individual engineers, educators, researchers | Public Atlas briefs, `378` CPU labs, catalog roofline calculator | Open access |
 | **Team** | AI engineering & serving teams (`5`–`50` seats) | Private repo pinning, RooflineOS compilers (`ElasticServe`, `BitSmith`), CI gates | Per-seat + active cluster tier |
-| **Enterprise** | Regulated firms & large GPU fleets | Dedicated OIDC/JWKS sign-in, `/blind` audit queues, canary rollback, SLA support | Annual platform license + fleet scale |
+| **Enterprise** | Regulated firms & large GPU fleets | Dedicated OIDC/JWKS sign-in, `/blind` audit queues, canary rollback, uptime promise support | Annual platform license + fleet scale |
 
 - **Clear Wedge:** Start with serving-cost and preflight audits that pay back from saved chip hours, then expand into full governance.
 
@@ -134,7 +134,7 @@ review_status: draft_awaiting_meaning_review
 
 Three external integration gates remain explicitly marked `HOLD` until real external systems attach:
 
-1. **Gate 1 — Live GPU Cluster Acceptance (`HOLD`):** All catalog math and canary rollouts are verified in Zero-GPU rehearsal; live NVIDIA hardware calibration awaits an attached GPU cluster.
+1. **Gate 1 — Live GPU Cluster Acceptance (`HOLD`):** All catalog math and canary rollouts are verified in local laptop rehearsal; live NVIDIA hardware calibration awaits an attached GPU cluster.
 2. **Gate 2 — Live OIDC / JWKS Identity Provider (`HOLD`):** Role checks and `verify_oidc_readiness.py` are complete; production enterprise SSO awaits a live identity tenant.
 3. **Gate 3 — Independent Human Meaning Review (`HOLD`):** The `/blind` review workflow is live in software; promoting any brief from `claims_allowed: false` to `true` requires independent human sign-off.
 

@@ -154,7 +154,7 @@ review_status: draft_awaiting_meaning_review
 
 - **Problem:** Compressing a 1024x1024 image 8x per side leaves `128 * 128 = 16,384` squares, requiring `16,384 * 16,384 = 268 million` pairwise checks per step across 30 steps.
 - **What Changes:** Compress 32x per side (`32 * 32 = 1,024` squares) or 64x per side (`256` squares) with `DC-AE`, skip distant pairs (`SANA`, `Radial Attention`), and use 4-digit `SVDQuant`.
-- **Why It Works:** Moving from 8x to 32x compression gives 16x fewer squares and `16 * 16 = 256x` fewer pairwise comparisons; 64x cuts comparisons 4,096x, while a 16-digit side table keeps sharp edges.
+- **Why It Works:** Moving from 8x to 32x compression gives 16x fewer squares and `16 * 16 = 256x` fewer pairwise comparisons. 64x cuts comparisons 4,096x. Meanwhile, a 16-digit side table keeps sharp edges.
 - **Hard Limit (`information`):** Heavy 32x–64x spatial shrinking drops redundant background pixels cleanly, yet can blur tiny 8-pixel text or thin wires across frames.
 - **Disproof Test:** Compare 32x–64x shrinking and local-window checks against dense 8x baselines on small text; if tiny letters blur, too much spatial detail was discarded.
 - **Source Pin:** `mit-65940-efficient-ai-concepts-research` · `analysis/why-ladder/efficient-vit-and-diffusion-acceleration.json` · SHA-256 `03ea66e1f07a414d1ed47c3f632b97b2412ccb3f274b2a445346139ac7e69160`
