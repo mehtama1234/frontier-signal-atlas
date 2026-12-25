@@ -197,6 +197,8 @@ def main() -> int:
       <a href="index.html">Atlas Home</a>
       <a href="fleet.html" class="active">Fleet Launcher</a>
       <a href="search.html">Master Search</a>
+      <a href="master-keynote.html">Master Investor Deck</a>
+      <a href="master-whitepaper.html">Master Whitepaper</a>
       <a href="opportunities-radar.html">2027-2031 Opportunity Radar</a>
     </nav>
   </header>
