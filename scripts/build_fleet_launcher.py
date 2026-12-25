@@ -44,7 +44,7 @@ def scan_repo(repo_dir: Path) -> dict[str, Any]:
         lab_count = len(lab_res.get("labs") or lab_res.get("results") or [])
 
     li_posts = int(li_idx.get("post_count") or len(li_idx.get("posts") or []))
-    frontier_briefs = len(fs_idx.get("frontier_sources") or [])
+    frontier_briefs = len(fs_idx.get("frontier_sources") or []) if isinstance(fs_idx, dict) else (len(fs_idx) if isinstance(fs_idx, list) else 0)
     nb_kits = len(list((repo_dir / "data" / "exports" / "notebooklm").glob("*"))) if (repo_dir / "data" / "exports" / "notebooklm").is_dir() else 0
 
     site_dir = repo_dir / "site"
@@ -153,15 +153,17 @@ def main() -> int:
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Signal-Desk OS · Unified Course Fleet Launcher</title>
+  <link rel="stylesheet" href="house-kit/fonts.css">
+  <link rel="stylesheet" href="house-kit/tokens.css">
   <style>
-    :root {{ --cream:#f4ede1; --sheet:#fbf8f2; --espresso:#3a2e26; --ink:#241c17; --muted:#5e5045; --rust:#9b4019; --crema:#e3b98f; --forest:#266541; --border:#dccfba; }}
+    :root {{ --cream:#f4ede1; --sheet:#fbf8f2; --espresso:#2a1f19; --ink:#211a16; --muted:#54493f; --rust:#9b4019; --crema:#e3b98f; --forest:#266541; --border:#dccfba; }}
     * {{ box-sizing:border-box; }}
-    html, body {{ margin:0; padding:0; background:var(--cream); color:var(--ink); font-family:"Segoe UI",system-ui,-apple-system,sans-serif; line-height:1.55; overflow-x:hidden; }}
+    html, body {{ margin:0; padding:0; background:var(--cream); color:var(--ink); font-family:"Inter Tight",Inter,system-ui,-apple-system,sans-serif; line-height:1.55; overflow-x:hidden; }}
     .topbar {{ background:var(--espresso); color:var(--cream); padding:14px 24px; display:flex; flex-wrap:wrap; align-items:center; justify-content:space-between; gap:12px; }}
-    .topbar .brand {{ font-weight:700; font-size:1.08rem; }}
+    .topbar .brand {{ font-family:"Fraunces",Georgia,serif; font-weight:700; font-size:1.08rem; }}
     .topbar nav {{ display:flex; flex-wrap:wrap; gap:14px; font-size:0.9rem; }}
     .topbar nav a {{ color:var(--crema); text-decoration:none; font-weight:600; }}
-    .topbar nav a.active {{ color:#fff; text-decoration:underline; }}
+    .topbar nav a.active {{ color:#fbf8f2; text-decoration:underline; }}
     .wrap {{ max-width:1160px; margin:0 auto; padding:28px 20px 64px; }}
     .hero {{ background:var(--sheet); border:1px solid var(--border); border-top:5px solid var(--rust); border-radius:10px; padding:26px; margin-bottom:24px; }}
     .eyebrow {{ text-transform:uppercase; letter-spacing:0.08em; font-size:0.78rem; font-weight:700; color:var(--rust); margin:0 0 6px; }}

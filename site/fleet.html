@@ -4,15 +4,17 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Signal-Desk OS · Unified Course Fleet Launcher</title>
+  <link rel="stylesheet" href="house-kit/fonts.css">
+  <link rel="stylesheet" href="house-kit/tokens.css">
   <style>
-    :root { --cream:#f4ede1; --sheet:#fbf8f2; --espresso:#3a2e26; --ink:#241c17; --muted:#5e5045; --rust:#9b4019; --crema:#e3b98f; --forest:#9b4019; --border:#dccfba; }
+    :root { --cream:#f4ede1; --sheet:#fbf8f2; --espresso:#2a1f19; --ink:#211a16; --muted:#54493f; --rust:#9b4019; --crema:#e3b98f; --forest:#266541; --border:#dccfba; }
     * { box-sizing:border-box; }
-    html, body { margin:0; padding:0; background:var(--cream); color:var(--ink); font-family:"Segoe UI",system-ui,-apple-system,sans-serif; line-height:1.55; overflow-x:hidden; }
+    html, body { margin:0; padding:0; background:var(--cream); color:var(--ink); font-family:"Inter Tight",Inter,system-ui,-apple-system,sans-serif; line-height:1.55; overflow-x:hidden; }
     .topbar { background:var(--espresso); color:var(--cream); padding:14px 24px; display:flex; flex-wrap:wrap; align-items:center; justify-content:space-between; gap:12px; }
-    .topbar .brand { font-weight:700; font-size:1.08rem; }
+    .topbar .brand { font-family:"Fraunces",Georgia,serif; font-weight:700; font-size:1.08rem; }
     .topbar nav { display:flex; flex-wrap:wrap; gap:14px; font-size:0.9rem; }
     .topbar nav a { color:var(--crema); text-decoration:none; font-weight:600; }
-    .topbar nav a.active { color:#fff; text-decoration:underline; }
+    .topbar nav a.active { color:#fbf8f2; text-decoration:underline; }
     .wrap { max-width:1160px; margin:0 auto; padding:28px 20px 64px; }
     .hero { background:var(--sheet); border:1px solid var(--border); border-top:5px solid var(--rust); border-radius:10px; padding:26px; margin-bottom:24px; }
     .eyebrow { text-transform:uppercase; letter-spacing:0.08em; font-size:0.78rem; font-weight:700; color:var(--rust); margin:0 0 6px; }
@@ -40,13 +42,6 @@
     .btn.ghost { background:transparent; }
     .site-footer { background:var(--espresso); color:var(--crema); padding:18px 24px; font-size:0.84rem; display:flex; flex-wrap:wrap; justify-content:space-between; gap:10px; }
   </style>
-  <link rel="stylesheet" href="s2s/kit/s2s-tokens.css"/>
-  <style>
-  body { background: var(--s2s-page, #f4ede1) !important; color: var(--s2s-ink, #211a16) !important; font-family: "Inter Tight", system-ui, sans-serif !important; }
-  h1, h2, h3 { font-family: "Fraunces", Georgia, serif !important; color: var(--s2s-espresso, #3a2e26); }
-  code, pre, .mono { font-family: "JetBrains Mono", monospace !important; }
-</style>
-  <link rel="stylesheet" href="assets/s2s-editorial.css" />
 </head>
 <body>
   <header class="topbar">
@@ -64,19 +59,19 @@
     <section class="hero">
       <p class="eyebrow">Cross-Domain First-Principles Hub · Auto-Discovered Fleet</p>
       <h1>One Entry Point Across Every Course Portal, Whitepaper, Deck, and Lab</h1>
-      <p>Every course repository below shares the same SHA-256 provenance contract, 5-Rung Why-Ladder MML validator, deterministic Zero-GPU lab runner, and ScrapeCreators LinkedIn signal miner. Updated 2026-12-24 23:05 UTC.</p>
+      <p>Every course repository below shares the same SHA-256 provenance contract, 5-Rung Why-Ladder MML validator, deterministic Zero-GPU lab runner, and ScrapeCreators LinkedIn signal miner. Updated 2026-12-25 08:15 UTC.</p>
       <div class="stats">
-        <div class="stat"><div class="val">8</div><div class="lbl">Mounted Course Repos</div></div>
-        <div class="stat"><div class="val">464</div><div class="lbl">Pinned LinkedIn Posts</div></div>
-        <div class="stat"><div class="val">70</div><div class="lbl">Verified Zero-GPU Labs</div></div>
-        <div class="stat"><div class="val">68</div><div class="lbl">Validated MML Packets</div></div>
-        <div class="stat"><div class="val">53</div><div class="lbl">Frontier Paper Briefs</div></div>
+        <div class="stat"><div class="val">41</div><div class="lbl">Mounted Course Repos</div></div>
+        <div class="stat"><div class="val">222</div><div class="lbl">Pinned LinkedIn Posts</div></div>
+        <div class="stat"><div class="val">362</div><div class="lbl">Verified Zero-GPU Labs</div></div>
+        <div class="stat"><div class="val">353</div><div class="lbl">Validated MML Packets</div></div>
+        <div class="stat"><div class="val">56</div><div class="lbl">Frontier Paper Briefs</div></div>
       </div>
     </section>
 
     <div class="controls">
       <input id="searchBox" type="search" placeholder="Search courses by domain or repo slug..." aria-label="Search courses">
-      <button class="pill" type="button" data-mode="all" aria-pressed="true">All Repos (8)</button>
+      <button class="pill" type="button" data-mode="all" aria-pressed="true">All Repos (41)</button>
       <button class="pill" type="button" data-mode="li" aria-pressed="false">With 2026 LinkedIn Harvest</button>
     </div>
 
@@ -87,39 +82,103 @@
           <code>mit-65940-efficient-ai-concepts-research</code>
         </div>
         <div class="badge-row"><span class="badge green">12 Labs</span> <span class="badge">12 MMLs</span> <span class="badge rust">76 LinkedIn Posts</span> <span class="badge">3 Briefs</span></div>
-        <div class="btn-row"><a class="btn primary" href="https://mehtama1234.github.io/mit-65940-efficient-ai-concepts-research/">Portal</a> <a class="btn" href="https://mehtama1234.github.io/mit-65940-efficient-ai-concepts-research/deck.html">Deck</a> <a class="btn" href="https://mehtama1234.github.io/mit-65940-efficient-ai-concepts-research/handout.html">2-Page Handout</a> <a class="btn" href="https://mehtama1234.github.io/mit-65940-efficient-ai-concepts-research/learn.html">Workbench</a> <a class="btn ghost" href="https://github.com/mehtama1234/mit-65940-efficient-ai-concepts-research" target="_blank" rel="noopener">GitHub</a></div>
+        <div class="btn-row"><a class="btn primary" href="https://mehtama1234.github.io/mit-65940-efficient-ai-concepts-research/index.html">Portal</a> <a class="btn" href="https://mehtama1234.github.io/mit-65940-efficient-ai-concepts-research/whitepaper.html">Whitepaper</a> <a class="btn" href="https://mehtama1234.github.io/mit-65940-efficient-ai-concepts-research/deck.html">Deck</a> <a class="btn" href="https://mehtama1234.github.io/mit-65940-efficient-ai-concepts-research/handout.html">2-Page Handout</a> <a class="btn" href="https://mehtama1234.github.io/mit-65940-efficient-ai-concepts-research/learn.html">Workbench</a> <a class="btn ghost" href="https://github.com/mehtama1234/mit-65940-efficient-ai-concepts-research" target="_blank" rel="noopener">GitHub</a></div>
       </article>
       <article class="card" data-search="ai for systems unified ai-for-systems-unified-concepts-research" data-has-li="1">
         <div class="card-head">
           <h3>AI For Systems Unified</h3>
           <code>ai-for-systems-unified-concepts-research</code>
         </div>
-        <div class="badge-row"><span class="badge green">8 Labs</span> <span class="badge">8 MMLs</span> <span class="badge rust">127 LinkedIn Posts</span> <span class="badge">15 Briefs</span> <span class="badge">3 2.5D Plates</span></div>
-        <div class="btn-row"><a class="btn primary" href="https://mehtama1234.github.io/ai-for-systems-unified-concepts-research/">Portal</a> <a class="btn" href="https://mehtama1234.github.io/ai-for-systems-unified-concepts-research/partha-series.html">Day-by-Day Guide</a> <a class="btn" href="https://mehtama1234.github.io/ai-for-systems-unified-concepts-research/papers-companion.html">5-Track Papers</a> <a class="btn" href="https://mehtama1234.github.io/ai-for-systems-unified-concepts-research/whitepaper.html">Whitepaper</a> <a class="btn" href="https://mehtama1234.github.io/ai-for-systems-unified-concepts-research/deck.html">Deck</a> <a class="btn" href="https://mehtama1234.github.io/ai-for-systems-unified-concepts-research/handout.html">2-Page Handout</a> <a class="btn" href="https://mehtama1234.github.io/ai-for-systems-unified-concepts-research/learn.html">Workbench</a> <a class="btn ghost" href="https://github.com/mehtama1234/ai-for-systems-unified-concepts-research" target="_blank" rel="noopener">GitHub</a></div>
+        <div class="badge-row"><span class="badge green">8 Labs</span> <span class="badge">8 MMLs</span> <span class="badge rust">127 LinkedIn Posts</span> <span class="badge">15 Briefs</span> <span class="badge">8 2.5D Plates</span></div>
+        <div class="btn-row"><a class="btn primary" href="https://mehtama1234.github.io/ai-for-systems-unified-concepts-research/index.html">Portal</a> <a class="btn" href="https://mehtama1234.github.io/ai-for-systems-unified-concepts-research/partha-series.html">Day-by-Day Guide</a> <a class="btn" href="https://mehtama1234.github.io/ai-for-systems-unified-concepts-research/papers-companion.html">5-Track Papers</a> <a class="btn" href="https://mehtama1234.github.io/ai-for-systems-unified-concepts-research/whitepaper.html">Whitepaper</a> <a class="btn" href="https://mehtama1234.github.io/ai-for-systems-unified-concepts-research/deck.html">Deck</a> <a class="btn" href="https://mehtama1234.github.io/ai-for-systems-unified-concepts-research/atlas.html">Trends Atlas</a> <a class="btn" href="https://mehtama1234.github.io/ai-for-systems-unified-concepts-research/learn.html">Workbench</a> <a class="btn ghost" href="https://github.com/mehtama1234/ai-for-systems-unified-concepts-research" target="_blank" rel="noopener">GitHub</a></div>
       </article>
-      <article class="card" data-search="ai for biology virtual cells and drug discovery ai-for-biology-virtual-cells-and-drug-discovery-concepts-research" data-has-li="1">
+      <article class="card" data-search="apmonitor interactive control engineering apmonitor-interactive-control-engineering-concepts-research" data-has-li="0">
         <div class="card-head">
-          <h3>AI For Biology Virtual Cells And Drug Discovery</h3>
-          <code>ai-for-biology-virtual-cells-and-drug-discovery-concepts-research</code>
+          <h3>Apmonitor Interactive Control Engineering</h3>
+          <code>apmonitor-interactive-control-engineering-concepts-research</code>
         </div>
-        <div class="badge-row"><span class="badge green">8 Labs</span> <span class="badge">8 MMLs</span> <span class="badge rust">94 LinkedIn Posts</span> <span class="badge">8 Briefs</span> <span class="badge">3 2.5D Plates</span></div>
-        <div class="btn-row"><a class="btn primary" href="https://mehtama1234.github.io/ai-for-biology-virtual-cells-and-drug-discovery-concepts-research/">Portal</a> <a class="btn" href="https://mehtama1234.github.io/ai-for-biology-virtual-cells-and-drug-discovery-concepts-research/whitepaper.html">Whitepaper</a> <a class="btn" href="https://mehtama1234.github.io/ai-for-biology-virtual-cells-and-drug-discovery-concepts-research/deck.html">Deck</a> <a class="btn" href="https://mehtama1234.github.io/ai-for-biology-virtual-cells-and-drug-discovery-concepts-research/handout.html">2-Page Handout</a> <a class="btn" href="https://mehtama1234.github.io/ai-for-biology-virtual-cells-and-drug-discovery-concepts-research/learn.html">Workbench</a> <a class="btn ghost" href="https://github.com/mehtama1234/ai-for-biology-virtual-cells-and-drug-discovery-concepts-research" target="_blank" rel="noopener">GitHub</a></div>
+        <div class="badge-row"><span class="badge green">16 Labs</span> <span class="badge">16 MMLs</span></div>
+        <div class="btn-row"><a class="btn primary" href="https://mehtama1234.github.io/apmonitor-interactive-control-engineering-concepts-research/index.html">Portal</a> <a class="btn" href="https://mehtama1234.github.io/apmonitor-interactive-control-engineering-concepts-research/learn.html">Workbench</a> <a class="btn ghost" href="https://github.com/mehtama1234/apmonitor-interactive-control-engineering-concepts-research" target="_blank" rel="noopener">GitHub</a></div>
       </article>
-      <article class="card" data-search="agentic engineering and harness verification agentic-engineering-and-harness-verification-concepts-research" data-has-li="1">
+      <article class="card" data-search="eigensteve eigensteve-concepts-research" data-has-li="0">
         <div class="card-head">
-          <h3>Agentic Engineering And Harness Verification</h3>
-          <code>agentic-engineering-and-harness-verification-concepts-research</code>
+          <h3>Eigensteve</h3>
+          <code>eigensteve-concepts-research</code>
         </div>
-        <div class="badge-row"><span class="badge green">8 Labs</span> <span class="badge">8 MMLs</span> <span class="badge rust">90 LinkedIn Posts</span> <span class="badge">8 Briefs</span> <span class="badge">3 2.5D Plates</span></div>
-        <div class="btn-row"><a class="btn primary" href="https://mehtama1234.github.io/agentic-engineering-and-harness-verification-concepts-research/">Portal</a> <a class="btn" href="https://mehtama1234.github.io/agentic-engineering-and-harness-verification-concepts-research/whitepaper.html">Whitepaper</a> <a class="btn" href="https://mehtama1234.github.io/agentic-engineering-and-harness-verification-concepts-research/deck.html">Deck</a> <a class="btn" href="https://mehtama1234.github.io/agentic-engineering-and-harness-verification-concepts-research/handout.html">2-Page Handout</a> <a class="btn" href="https://mehtama1234.github.io/agentic-engineering-and-harness-verification-concepts-research/learn.html">Workbench</a> <a class="btn ghost" href="https://github.com/mehtama1234/agentic-engineering-and-harness-verification-concepts-research" target="_blank" rel="noopener">GitHub</a></div>
+        <div class="badge-row"><span class="badge green">15 Labs</span> <span class="badge">9 MMLs</span></div>
+        <div class="btn-row"><a class="btn primary" href="https://mehtama1234.github.io/eigensteve-concepts-research/index.html">Portal</a> <a class="btn" href="https://mehtama1234.github.io/eigensteve-concepts-research/whitepaper.html">Whitepaper</a> <a class="btn" href="https://mehtama1234.github.io/eigensteve-concepts-research/deck.html">Deck</a> <a class="btn" href="https://mehtama1234.github.io/eigensteve-concepts-research/learn.html">Workbench</a> <a class="btn ghost" href="https://github.com/mehtama1234/eigensteve-concepts-research" target="_blank" rel="noopener">GitHub</a></div>
       </article>
-      <article class="card" data-search="llm architecture and reasoning llm-architecture-and-reasoning-concepts-research" data-has-li="1">
+      <article class="card" data-search="berkeley ee290 scalable ai berkeley-ee290-scalable-ai-concepts-research" data-has-li="0">
         <div class="card-head">
-          <h3>LLM Architecture And Reasoning</h3>
-          <code>llm-architecture-and-reasoning-concepts-research</code>
+          <h3>Berkeley Ee290 Scalable Ai</h3>
+          <code>berkeley-ee290-scalable-ai-concepts-research</code>
         </div>
-        <div class="badge-row"><span class="badge green">8 Labs</span> <span class="badge">8 MMLs</span> <span class="badge rust">58 LinkedIn Posts</span> <span class="badge">8 Briefs</span> <span class="badge">3 2.5D Plates</span></div>
-        <div class="btn-row"><a class="btn primary" href="https://mehtama1234.github.io/llm-architecture-and-reasoning-concepts-research/">Portal</a> <a class="btn" href="https://mehtama1234.github.io/llm-architecture-and-reasoning-concepts-research/whitepaper.html">Whitepaper</a> <a class="btn" href="https://mehtama1234.github.io/llm-architecture-and-reasoning-concepts-research/deck.html">Deck</a> <a class="btn" href="https://mehtama1234.github.io/llm-architecture-and-reasoning-concepts-research/handout.html">2-Page Handout</a> <a class="btn" href="https://mehtama1234.github.io/llm-architecture-and-reasoning-concepts-research/learn.html">Workbench</a> <a class="btn ghost" href="https://github.com/mehtama1234/llm-architecture-and-reasoning-concepts-research" target="_blank" rel="noopener">GitHub</a></div>
+        <div class="badge-row"><span class="badge green">13 Labs</span> <span class="badge">12 MMLs</span> <span class="badge">8 Briefs</span></div>
+        <div class="btn-row"><a class="btn primary" href="https://mehtama1234.github.io/berkeley-ee290-scalable-ai-concepts-research/index.html">Portal</a> <a class="btn" href="https://mehtama1234.github.io/berkeley-ee290-scalable-ai-concepts-research/learn.html">Workbench</a> <a class="btn ghost" href="https://github.com/mehtama1234/berkeley-ee290-scalable-ai-concepts-research" target="_blank" rel="noopener">GitHub</a></div>
+      </article>
+      <article class="card" data-search="mit mmai mit-mmai-concepts-research" data-has-li="0">
+        <div class="card-head">
+          <h3>MIT Mmai</h3>
+          <code>mit-mmai-concepts-research</code>
+        </div>
+        <div class="badge-row"><span class="badge green">13 Labs</span> <span class="badge">12 MMLs</span></div>
+        <div class="btn-row"><a class="btn primary" href="https://mehtama1234.github.io/mit-mmai-concepts-research/index.html">Portal</a> <a class="btn" href="https://mehtama1234.github.io/mit-mmai-concepts-research/learn.html">Workbench</a> <a class="btn ghost" href="https://github.com/mehtama1234/mit-mmai-concepts-research" target="_blank" rel="noopener">GitHub</a></div>
+      </article>
+      <article class="card" data-search="gpu compute financing neoclouds gpu-compute-financing-neoclouds-concepts-research" data-has-li="0">
+        <div class="card-head">
+          <h3>Gpu Compute Financing Neoclouds</h3>
+          <code>gpu-compute-financing-neoclouds-concepts-research</code>
+        </div>
+        <div class="badge-row"><span class="badge green">12 Labs</span> <span class="badge">12 MMLs</span> <span class="badge">8 Briefs</span></div>
+        <div class="btn-row"><a class="btn primary" href="https://mehtama1234.github.io/gpu-compute-financing-neoclouds-concepts-research/index.html">Portal</a> <a class="btn" href="https://mehtama1234.github.io/gpu-compute-financing-neoclouds-concepts-research/whitepaper.html">Whitepaper</a> <a class="btn" href="https://mehtama1234.github.io/gpu-compute-financing-neoclouds-concepts-research/deck.html">Deck</a> <a class="btn" href="https://mehtama1234.github.io/gpu-compute-financing-neoclouds-concepts-research/learn.html">Workbench</a> <a class="btn ghost" href="https://github.com/mehtama1234/gpu-compute-financing-neoclouds-concepts-research" target="_blank" rel="noopener">GitHub</a></div>
+      </article>
+      <article class="card" data-search="jax ml scaling book jax-ml-scaling-book-concepts-research" data-has-li="0">
+        <div class="card-head">
+          <h3>Jax Ml Scaling Book</h3>
+          <code>jax-ml-scaling-book-concepts-research</code>
+        </div>
+        <div class="badge-row"><span class="badge green">12 Labs</span> <span class="badge">12 MMLs</span></div>
+        <div class="btn-row"><a class="btn" href="https://mehtama1234.github.io/jax-ml-scaling-book-concepts-research/learn.html">Workbench</a> <a class="btn ghost" href="https://github.com/mehtama1234/jax-ml-scaling-book-concepts-research" target="_blank" rel="noopener">GitHub</a></div>
+      </article>
+      <article class="card" data-search="mechanistic interpretability unified mechanistic-interpretability-unified-concepts-research" data-has-li="0">
+        <div class="card-head">
+          <h3>Mechanistic Interpretability Unified</h3>
+          <code>mechanistic-interpretability-unified-concepts-research</code>
+        </div>
+        <div class="badge-row"><span class="badge green">12 Labs</span> <span class="badge">12 MMLs</span></div>
+        <div class="btn-row"><a class="btn primary" href="https://mehtama1234.github.io/mechanistic-interpretability-unified-concepts-research/index.html">Portal</a> <a class="btn" href="https://mehtama1234.github.io/mechanistic-interpretability-unified-concepts-research/whitepaper.html">Whitepaper</a> <a class="btn" href="https://mehtama1234.github.io/mechanistic-interpretability-unified-concepts-research/deck.html">Deck</a> <a class="btn" href="https://mehtama1234.github.io/mechanistic-interpretability-unified-concepts-research/learn.html">Workbench</a> <a class="btn ghost" href="https://github.com/mehtama1234/mechanistic-interpretability-unified-concepts-research" target="_blank" rel="noopener">GitHub</a></div>
+      </article>
+      <article class="card" data-search="mlsys 2026 systems mlsys-2026-systems-concepts-research" data-has-li="0">
+        <div class="card-head">
+          <h3>Mlsys 2026 Systems</h3>
+          <code>mlsys-2026-systems-concepts-research</code>
+        </div>
+        <div class="badge-row"><span class="badge green">12 Labs</span> <span class="badge">12 MMLs</span> <span class="badge">6 Briefs</span></div>
+        <div class="btn-row"><a class="btn primary" href="https://mehtama1234.github.io/mlsys-2026-systems-concepts-research/index.html">Portal</a> <a class="btn" href="https://mehtama1234.github.io/mlsys-2026-systems-concepts-research/learn.html">Workbench</a> <a class="btn ghost" href="https://github.com/mehtama1234/mlsys-2026-systems-concepts-research" target="_blank" rel="noopener">GitHub</a></div>
+      </article>
+      <article class="card" data-search="princeton warren powell sda princeton-warren-powell-sda-concepts-research" data-has-li="0">
+        <div class="card-head">
+          <h3>Princeton Warren Powell Sda</h3>
+          <code>princeton-warren-powell-sda-concepts-research</code>
+        </div>
+        <div class="badge-row"><span class="badge green">12 Labs</span> <span class="badge">12 MMLs</span></div>
+        <div class="btn-row"><a class="btn primary" href="https://mehtama1234.github.io/princeton-warren-powell-sda-concepts-research/index.html">Portal</a> <a class="btn" href="https://mehtama1234.github.io/princeton-warren-powell-sda-concepts-research/whitepaper.html">Whitepaper</a> <a class="btn" href="https://mehtama1234.github.io/princeton-warren-powell-sda-concepts-research/deck.html">Deck</a> <a class="btn" href="https://mehtama1234.github.io/princeton-warren-powell-sda-concepts-research/learn.html">Workbench</a> <a class="btn ghost" href="https://github.com/mehtama1234/princeton-warren-powell-sda-concepts-research" target="_blank" rel="noopener">GitHub</a></div>
+      </article>
+      <article class="card" data-search="topology geometry course topology-geometry-course-concepts-research" data-has-li="0">
+        <div class="card-head">
+          <h3>Topology Geometry Course</h3>
+          <code>topology-geometry-course-concepts-research</code>
+        </div>
+        <div class="badge-row"><span class="badge green">14 Labs</span> <span class="badge">8 MMLs</span></div>
+        <div class="btn-row"><a class="btn primary" href="https://mehtama1234.github.io/topology-geometry-course-concepts-research/index.html">Portal</a> <a class="btn" href="https://mehtama1234.github.io/topology-geometry-course-concepts-research/whitepaper.html">Whitepaper</a> <a class="btn" href="https://mehtama1234.github.io/topology-geometry-course-concepts-research/deck.html">Deck</a> <a class="btn" href="https://mehtama1234.github.io/topology-geometry-course-concepts-research/learn.html">Workbench</a> <a class="btn ghost" href="https://github.com/mehtama1234/topology-geometry-course-concepts-research" target="_blank" rel="noopener">GitHub</a></div>
+      </article>
+      <article class="card" data-search="umar jamil distributed training umar-jamil-distributed-training-concepts-research" data-has-li="0">
+        <div class="card-head">
+          <h3>Umar Jamil Distributed Training</h3>
+          <code>umar-jamil-distributed-training-concepts-research</code>
+        </div>
+        <div class="badge-row"><span class="badge green">12 Labs</span> <span class="badge">12 MMLs</span></div>
+        <div class="btn-row"><a class="btn primary" href="https://mehtama1234.github.io/umar-jamil-distributed-training-concepts-research/index.html">Portal</a> <a class="btn" href="https://mehtama1234.github.io/umar-jamil-distributed-training-concepts-research/whitepaper.html">Whitepaper</a> <a class="btn" href="https://mehtama1234.github.io/umar-jamil-distributed-training-concepts-research/deck.html">Deck</a> <a class="btn" href="https://mehtama1234.github.io/umar-jamil-distributed-training-concepts-research/learn.html">Workbench</a> <a class="btn ghost" href="https://github.com/mehtama1234/umar-jamil-distributed-training-concepts-research" target="_blank" rel="noopener">GitHub</a></div>
       </article>
       <article class="card" data-search="reinforcement learning first principles (silver, cs 285, grpo, rlvr) rl-first-principles" data-has-li="0">
         <div class="card-head">
@@ -127,7 +186,7 @@
           <code>rl-first-principles</code>
         </div>
         <div class="badge-row"><span class="badge green">10 Labs</span> <span class="badge">8 MMLs</span> <span class="badge">1 Briefs</span> <span class="badge">3 2.5D Plates</span></div>
-        <div class="btn-row"><a class="btn primary" href="https://mehtama1234.github.io/rl-first-principles/">Portal</a> <a class="btn" href="https://mehtama1234.github.io/rl-first-principles/whitepaper.html">Whitepaper</a> <a class="btn" href="https://mehtama1234.github.io/rl-first-principles/deck.html">Deck</a> <a class="btn" href="https://mehtama1234.github.io/rl-first-principles/atlas.html">Trends Atlas</a> <a class="btn" href="https://mehtama1234.github.io/rl-first-principles/handout.html">2-Page Handout</a> <a class="btn" href="https://mehtama1234.github.io/rl-first-principles/learn.html">Workbench</a> <a class="btn ghost" href="https://github.com/mehtama1234/rl-first-principles" target="_blank" rel="noopener">GitHub</a></div>
+        <div class="btn-row"><a class="btn primary" href="https://mehtama1234.github.io/rl-first-principles/index.html">Portal</a> <a class="btn" href="https://mehtama1234.github.io/rl-first-principles/whitepaper.html">Whitepaper</a> <a class="btn" href="https://mehtama1234.github.io/rl-first-principles/deck.html">Deck</a> <a class="btn" href="https://mehtama1234.github.io/rl-first-principles/atlas.html">Trends Atlas</a> <a class="btn" href="https://mehtama1234.github.io/rl-first-principles/handout.html">2-Page Handout</a> <a class="btn" href="https://mehtama1234.github.io/rl-first-principles/learn.html">Workbench</a> <a class="btn ghost" href="https://github.com/mehtama1234/rl-first-principles" target="_blank" rel="noopener">GitHub</a></div>
       </article>
       <article class="card" data-search="upenn cis6280 world models upenn-cis6280-world-models-concepts-research" data-has-li="1">
         <div class="card-head">
@@ -135,15 +194,215 @@
           <code>upenn-cis6280-world-models-concepts-research</code>
         </div>
         <div class="badge-row"><span class="badge green">8 Labs</span> <span class="badge">8 MMLs</span> <span class="badge rust">19 LinkedIn Posts</span> <span class="badge">1 Briefs</span> <span class="badge">6 2.5D Plates</span></div>
-        <div class="btn-row"><a class="btn primary" href="https://mehtama1234.github.io/upenn-cis6280-world-models-concepts-research/">Portal</a> <a class="btn" href="https://mehtama1234.github.io/upenn-cis6280-world-models-concepts-research/whitepaper.html">Whitepaper</a> <a class="btn" href="https://mehtama1234.github.io/upenn-cis6280-world-models-concepts-research/deck.html">Deck</a> <a class="btn" href="https://mehtama1234.github.io/upenn-cis6280-world-models-concepts-research/atlas.html">Trends Atlas</a> <a class="btn" href="https://mehtama1234.github.io/upenn-cis6280-world-models-concepts-research/handout.html">2-Page Handout</a> <a class="btn" href="https://mehtama1234.github.io/upenn-cis6280-world-models-concepts-research/learn.html">Workbench</a> <a class="btn ghost" href="https://github.com/mehtama1234/upenn-cis6280-world-models-concepts-research" target="_blank" rel="noopener">GitHub</a></div>
+        <div class="btn-row"><a class="btn primary" href="https://mehtama1234.github.io/upenn-cis6280-world-models-concepts-research/index.html">Portal</a> <a class="btn" href="https://mehtama1234.github.io/upenn-cis6280-world-models-concepts-research/whitepaper.html">Whitepaper</a> <a class="btn" href="https://mehtama1234.github.io/upenn-cis6280-world-models-concepts-research/deck.html">Deck</a> <a class="btn" href="https://mehtama1234.github.io/upenn-cis6280-world-models-concepts-research/atlas.html">Trends Atlas</a> <a class="btn" href="https://mehtama1234.github.io/upenn-cis6280-world-models-concepts-research/handout.html">2-Page Handout</a> <a class="btn" href="https://mehtama1234.github.io/upenn-cis6280-world-models-concepts-research/learn.html">Workbench</a> <a class="btn ghost" href="https://github.com/mehtama1234/upenn-cis6280-world-models-concepts-research" target="_blank" rel="noopener">GitHub</a></div>
       </article>
-      <article class="card" data-search="oxford ai, cognition and society (aics) oxford-aics-ai-cognition-society-concepts-research" data-has-li="0">
+      <article class="card" data-search="salp letter 5 q3 2026 salp-letter-5-q3-2026-concepts-research" data-has-li="0">
         <div class="card-head">
-          <h3>Oxford AI, Cognition and Society (AICS)</h3>
-          <code>oxford-aics-ai-cognition-society-concepts-research</code>
+          <h3>Salp Letter 5 Q3 2026</h3>
+          <code>salp-letter-5-q3-2026-concepts-research</code>
         </div>
-        <div class="badge-row"><span class="badge green">8 Labs</span> <span class="badge">8 MMLs</span> <span class="badge">9 Briefs</span> <span class="badge">3 2.5D Plates</span></div>
-        <div class="btn-row"><a class="btn primary" href="https://mehtama1234.github.io/oxford-aics-ai-cognition-society-concepts-research/">Portal</a> <a class="btn" href="https://mehtama1234.github.io/oxford-aics-ai-cognition-society-concepts-research/whitepaper.html">Whitepaper</a> <a class="btn" href="https://mehtama1234.github.io/oxford-aics-ai-cognition-society-concepts-research/deck.html">Deck</a> <a class="btn" href="https://mehtama1234.github.io/oxford-aics-ai-cognition-society-concepts-research/atlas.html">Trends Atlas</a> <a class="btn" href="https://mehtama1234.github.io/oxford-aics-ai-cognition-society-concepts-research/handout.html">2-Page Handout</a> <a class="btn" href="https://mehtama1234.github.io/oxford-aics-ai-cognition-society-concepts-research/learn.html">Workbench</a> <a class="btn ghost" href="https://github.com/mehtama1234/oxford-aics-ai-cognition-society-concepts-research" target="_blank" rel="noopener">GitHub</a></div>
+        <div class="badge-row"><span class="badge green">9 Labs</span> <span class="badge">8 MMLs</span></div>
+        <div class="btn-row"><a class="btn" href="https://mehtama1234.github.io/salp-letter-5-q3-2026-concepts-research/learn.html">Workbench</a> <a class="btn ghost" href="https://github.com/mehtama1234/salp-letter-5-q3-2026-concepts-research" target="_blank" rel="noopener">GitHub</a></div>
+      </article>
+      <article class="card" data-search="cmu 11768 ai agents cmu-11768-ai-agents-concepts-research" data-has-li="0">
+        <div class="card-head">
+          <h3>CMU 11768 AI Agents</h3>
+          <code>cmu-11768-ai-agents-concepts-research</code>
+        </div>
+        <div class="badge-row"><span class="badge green">8 Labs</span> <span class="badge">8 MMLs</span></div>
+        <div class="btn-row"><a class="btn primary" href="https://mehtama1234.github.io/cmu-11768-ai-agents-concepts-research/index.html">Portal</a> <a class="btn" href="https://mehtama1234.github.io/cmu-11768-ai-agents-concepts-research/learn.html">Workbench</a> <a class="btn ghost" href="https://github.com/mehtama1234/cmu-11768-ai-agents-concepts-research" target="_blank" rel="noopener">GitHub</a></div>
+      </article>
+      <article class="card" data-search="d2l dive into deep learning d2l-dive-into-deep-learning-concepts-research" data-has-li="0">
+        <div class="card-head">
+          <h3>D2L Dive Into Deep Learning</h3>
+          <code>d2l-dive-into-deep-learning-concepts-research</code>
+        </div>
+        <div class="badge-row"><span class="badge green">8 Labs</span> <span class="badge">8 MMLs</span></div>
+        <div class="btn-row"><a class="btn primary" href="https://mehtama1234.github.io/d2l-dive-into-deep-learning-concepts-research/index.html">Portal</a> <a class="btn" href="https://mehtama1234.github.io/d2l-dive-into-deep-learning-concepts-research/learn.html">Workbench</a> <a class="btn ghost" href="https://github.com/mehtama1234/d2l-dive-into-deep-learning-concepts-research" target="_blank" rel="noopener">GitHub</a></div>
+      </article>
+      <article class="card" data-search="nvidia rl for real nvidia-rl-for-real-concepts-research" data-has-li="0">
+        <div class="card-head">
+          <h3>Nvidia Rl For Real</h3>
+          <code>nvidia-rl-for-real-concepts-research</code>
+        </div>
+        <div class="badge-row"><span class="badge green">8 Labs</span> <span class="badge">8 MMLs</span> <span class="badge">6 Briefs</span></div>
+        <div class="btn-row"><a class="btn primary" href="https://mehtama1234.github.io/nvidia-rl-for-real-concepts-research/index.html">Portal</a> <a class="btn" href="https://mehtama1234.github.io/nvidia-rl-for-real-concepts-research/learn.html">Workbench</a> <a class="btn ghost" href="https://github.com/mehtama1234/nvidia-rl-for-real-concepts-research" target="_blank" rel="noopener">GitHub</a></div>
+      </article>
+      <article class="card" data-search="stanford aa203 optimal learning control stanford-aa203-optimal-learning-control-concepts-research" data-has-li="0">
+        <div class="card-head">
+          <h3>Stanford Aa203 Optimal Learning Control</h3>
+          <code>stanford-aa203-optimal-learning-control-concepts-research</code>
+        </div>
+        <div class="badge-row"><span class="badge green">8 Labs</span> <span class="badge">8 MMLs</span></div>
+        <div class="btn-row"><a class="btn primary" href="https://mehtama1234.github.io/stanford-aa203-optimal-learning-control-concepts-research/index.html">Portal</a> <a class="btn" href="https://mehtama1234.github.io/stanford-aa203-optimal-learning-control-concepts-research/whitepaper.html">Whitepaper</a> <a class="btn" href="https://mehtama1234.github.io/stanford-aa203-optimal-learning-control-concepts-research/deck.html">Deck</a> <a class="btn" href="https://mehtama1234.github.io/stanford-aa203-optimal-learning-control-concepts-research/learn.html">Workbench</a> <a class="btn ghost" href="https://github.com/mehtama1234/stanford-aa203-optimal-learning-control-concepts-research" target="_blank" rel="noopener">GitHub</a></div>
+      </article>
+      <article class="card" data-search="stanford course stanford-course-concepts-research" data-has-li="0">
+        <div class="card-head">
+          <h3>Stanford Course</h3>
+          <code>stanford-course-concepts-research</code>
+        </div>
+        <div class="badge-row"><span class="badge green">8 Labs</span> <span class="badge">8 MMLs</span></div>
+        <div class="btn-row"><a class="btn primary" href="https://mehtama1234.github.io/stanford-course-concepts-research/index.html">Portal</a> <a class="btn" href="https://mehtama1234.github.io/stanford-course-concepts-research/whitepaper.html">Whitepaper</a> <a class="btn" href="https://mehtama1234.github.io/stanford-course-concepts-research/deck.html">Deck</a> <a class="btn" href="https://mehtama1234.github.io/stanford-course-concepts-research/atlas.html">Trends Atlas</a> <a class="btn" href="https://mehtama1234.github.io/stanford-course-concepts-research/learn.html">Workbench</a> <a class="btn ghost" href="https://github.com/mehtama1234/stanford-course-concepts-research" target="_blank" rel="noopener">GitHub</a></div>
+      </article>
+      <article class="card" data-search="stanford cs144 computer networking stanford-cs144-computer-networking-concepts-research" data-has-li="0">
+        <div class="card-head">
+          <h3>Stanford Cs144 Computer Networking</h3>
+          <code>stanford-cs144-computer-networking-concepts-research</code>
+        </div>
+        <div class="badge-row"><span class="badge green">8 Labs</span> <span class="badge">8 MMLs</span> <span class="badge">8 Briefs</span></div>
+        <div class="btn-row"><a class="btn primary" href="https://mehtama1234.github.io/stanford-cs144-computer-networking-concepts-research/index.html">Portal</a> <a class="btn" href="https://mehtama1234.github.io/stanford-cs144-computer-networking-concepts-research/learn.html">Workbench</a> <a class="btn ghost" href="https://github.com/mehtama1234/stanford-cs144-computer-networking-concepts-research" target="_blank" rel="noopener">GitHub</a></div>
+      </article>
+      <article class="card" data-search="stanford cs146s modern software dev stanford-cs146s-modern-software-dev-concepts-research" data-has-li="0">
+        <div class="card-head">
+          <h3>Stanford Cs146S Modern Software Dev</h3>
+          <code>stanford-cs146s-modern-software-dev-concepts-research</code>
+        </div>
+        <div class="badge-row"><span class="badge green">8 Labs</span> <span class="badge">8 MMLs</span></div>
+        <div class="btn-row"><a class="btn primary" href="https://mehtama1234.github.io/stanford-cs146s-modern-software-dev-concepts-research/index.html">Portal</a> <a class="btn" href="https://mehtama1234.github.io/stanford-cs146s-modern-software-dev-concepts-research/learn.html">Workbench</a> <a class="btn ghost" href="https://github.com/mehtama1234/stanford-cs146s-modern-software-dev-concepts-research" target="_blank" rel="noopener">GitHub</a></div>
+      </article>
+      <article class="card" data-search="stanford cs329a self improving ai agents stanford-cs329a-self-improving-ai-agents-concepts-research" data-has-li="0">
+        <div class="card-head">
+          <h3>Stanford Cs329A Self Improving AI Agents</h3>
+          <code>stanford-cs329a-self-improving-ai-agents-concepts-research</code>
+        </div>
+        <div class="badge-row"><span class="badge green">8 Labs</span> <span class="badge">8 MMLs</span></div>
+        <div class="btn-row"><a class="btn primary" href="https://mehtama1234.github.io/stanford-cs329a-self-improving-ai-agents-concepts-research/index.html">Portal</a> <a class="btn" href="https://mehtama1234.github.io/stanford-cs329a-self-improving-ai-agents-concepts-research/whitepaper.html">Whitepaper</a> <a class="btn" href="https://mehtama1234.github.io/stanford-cs329a-self-improving-ai-agents-concepts-research/deck.html">Deck</a> <a class="btn" href="https://mehtama1234.github.io/stanford-cs329a-self-improving-ai-agents-concepts-research/learn.html">Workbench</a> <a class="btn ghost" href="https://github.com/mehtama1234/stanford-cs329a-self-improving-ai-agents-concepts-research" target="_blank" rel="noopener">GitHub</a></div>
+      </article>
+      <article class="card" data-search="stanford cs329h human preferences stanford-cs329h-human-preferences-concepts-research" data-has-li="0">
+        <div class="card-head">
+          <h3>Stanford Cs329H Human Preferences</h3>
+          <code>stanford-cs329h-human-preferences-concepts-research</code>
+        </div>
+        <div class="badge-row"><span class="badge green">8 Labs</span> <span class="badge">8 MMLs</span></div>
+        <div class="btn-row"><a class="btn primary" href="https://mehtama1234.github.io/stanford-cs329h-human-preferences-concepts-research/index.html">Portal</a> <a class="btn" href="https://mehtama1234.github.io/stanford-cs329h-human-preferences-concepts-research/learn.html">Workbench</a> <a class="btn ghost" href="https://github.com/mehtama1234/stanford-cs329h-human-preferences-concepts-research" target="_blank" rel="noopener">GitHub</a></div>
+      </article>
+      <article class="card" data-search="stanford cs336 lm from scratch stanford-cs336-lm-from-scratch-concepts-research" data-has-li="0">
+        <div class="card-head">
+          <h3>Stanford Cs336 Lm From Scratch</h3>
+          <code>stanford-cs336-lm-from-scratch-concepts-research</code>
+        </div>
+        <div class="badge-row"><span class="badge green">8 Labs</span> <span class="badge">8 MMLs</span></div>
+        <div class="btn-row"><a class="btn primary" href="https://mehtama1234.github.io/stanford-cs336-lm-from-scratch-concepts-research/index.html">Portal</a> <a class="btn" href="https://mehtama1234.github.io/stanford-cs336-lm-from-scratch-concepts-research/learn.html">Workbench</a> <a class="btn ghost" href="https://github.com/mehtama1234/stanford-cs336-lm-from-scratch-concepts-research" target="_blank" rel="noopener">GitHub</a></div>
+      </article>
+      <article class="card" data-search="stanford ee364a convex optimization stanford-ee364a-convex-optimization-concepts-research" data-has-li="0">
+        <div class="card-head">
+          <h3>Stanford Ee364A Convex Optimization</h3>
+          <code>stanford-ee364a-convex-optimization-concepts-research</code>
+        </div>
+        <div class="badge-row"><span class="badge green">8 Labs</span> <span class="badge">8 MMLs</span></div>
+        <div class="btn-row"><a class="btn primary" href="https://mehtama1234.github.io/stanford-ee364a-convex-optimization-concepts-research/index.html">Portal</a> <a class="btn" href="https://mehtama1234.github.io/stanford-ee364a-convex-optimization-concepts-research/learn.html">Workbench</a> <a class="btn ghost" href="https://github.com/mehtama1234/stanford-ee364a-convex-optimization-concepts-research" target="_blank" rel="noopener">GitHub</a></div>
+      </article>
+      <article class="card" data-search="ammi geometric deep learning 2022 ammi-geometric-deep-learning-2022" data-has-li="0">
+        <div class="card-head">
+          <h3>Ammi Geometric Deep Learning 2022</h3>
+          <code>ammi-geometric-deep-learning-2022</code>
+        </div>
+        <div class="badge-row"><span class="badge green">6 Labs</span> <span class="badge">8 MMLs</span></div>
+        <div class="btn-row"><a class="btn primary" href="https://mehtama1234.github.io/ammi-geometric-deep-learning-2022/index.html">Portal</a> <a class="btn" href="https://mehtama1234.github.io/ammi-geometric-deep-learning-2022/whitepaper.html">Whitepaper</a> <a class="btn" href="https://mehtama1234.github.io/ammi-geometric-deep-learning-2022/deck.html">Deck</a> <a class="btn" href="https://mehtama1234.github.io/ammi-geometric-deep-learning-2022/learn.html">Workbench</a> <a class="btn ghost" href="https://github.com/mehtama1234/ammi-geometric-deep-learning-2022" target="_blank" rel="noopener">GitHub</a></div>
+      </article>
+      <article class="card" data-search="gravity light course gravity-light-course-concepts-research" data-has-li="0">
+        <div class="card-head">
+          <h3>Gravity Light Course</h3>
+          <code>gravity-light-course-concepts-research</code>
+        </div>
+        <div class="badge-row"><span class="badge green">6 Labs</span> <span class="badge">8 MMLs</span></div>
+        <div class="btn-row"><a class="btn primary" href="https://mehtama1234.github.io/gravity-light-course-concepts-research/index.html">Portal</a> <a class="btn" href="https://mehtama1234.github.io/gravity-light-course-concepts-research/whitepaper.html">Whitepaper</a> <a class="btn" href="https://mehtama1234.github.io/gravity-light-course-concepts-research/deck.html">Deck</a> <a class="btn" href="https://mehtama1234.github.io/gravity-light-course-concepts-research/learn.html">Workbench</a> <a class="btn ghost" href="https://github.com/mehtama1234/gravity-light-course-concepts-research" target="_blank" rel="noopener">GitHub</a></div>
+      </article>
+      <article class="card" data-search="lmu physics course lmu-physics-course-concepts-research" data-has-li="0">
+        <div class="card-head">
+          <h3>Lmu Physics Course</h3>
+          <code>lmu-physics-course-concepts-research</code>
+        </div>
+        <div class="badge-row"><span class="badge green">6 Labs</span> <span class="badge">8 MMLs</span></div>
+        <div class="btn-row"><a class="btn primary" href="https://mehtama1234.github.io/lmu-physics-course-concepts-research/index.html">Portal</a> <a class="btn" href="https://mehtama1234.github.io/lmu-physics-course-concepts-research/whitepaper.html">Whitepaper</a> <a class="btn" href="https://mehtama1234.github.io/lmu-physics-course-concepts-research/deck.html">Deck</a> <a class="btn" href="https://mehtama1234.github.io/lmu-physics-course-concepts-research/learn.html">Workbench</a> <a class="btn ghost" href="https://github.com/mehtama1234/lmu-physics-course-concepts-research" target="_blank" rel="noopener">GitHub</a></div>
+      </article>
+      <article class="card" data-search="mit game theory mit-game-theory-concepts-research" data-has-li="0">
+        <div class="card-head">
+          <h3>MIT Game Theory</h3>
+          <code>mit-game-theory-concepts-research</code>
+        </div>
+        <div class="badge-row"><span class="badge green">6 Labs</span> <span class="badge">8 MMLs</span></div>
+        <div class="btn-row"><a class="btn primary" href="https://mehtama1234.github.io/mit-game-theory-concepts-research/index.html">Portal</a> <a class="btn" href="https://mehtama1234.github.io/mit-game-theory-concepts-research/whitepaper.html">Whitepaper</a> <a class="btn" href="https://mehtama1234.github.io/mit-game-theory-concepts-research/deck.html">Deck</a> <a class="btn" href="https://mehtama1234.github.io/mit-game-theory-concepts-research/learn.html">Workbench</a> <a class="btn ghost" href="https://github.com/mehtama1234/mit-game-theory-concepts-research" target="_blank" rel="noopener">GitHub</a></div>
+      </article>
+      <article class="card" data-search="ai safety mechanistic interp ai-safety-mechanistic-interp-concepts-research" data-has-li="0">
+        <div class="card-head">
+          <h3>AI Safety Mechanistic Interp</h3>
+          <code>ai-safety-mechanistic-interp-concepts-research</code>
+        </div>
+        <div class="badge-row"><span class="badge green">6 Labs</span> <span class="badge">6 MMLs</span></div>
+        <div class="btn-row"><a class="btn primary" href="https://mehtama1234.github.io/ai-safety-mechanistic-interp-concepts-research/index.html">Portal</a> <a class="btn" href="https://mehtama1234.github.io/ai-safety-mechanistic-interp-concepts-research/learn.html">Workbench</a> <a class="btn ghost" href="https://github.com/mehtama1234/ai-safety-mechanistic-interp-concepts-research" target="_blank" rel="noopener">GitHub</a></div>
+      </article>
+      <article class="card" data-search="cmu 10714 deep learning systems cmu-10714-deep-learning-systems-concepts-research" data-has-li="0">
+        <div class="card-head">
+          <h3>CMU 10714 Deep Learning Systems</h3>
+          <code>cmu-10714-deep-learning-systems-concepts-research</code>
+        </div>
+        <div class="badge-row"><span class="badge green">6 Labs</span> <span class="badge">6 MMLs</span></div>
+        <div class="btn-row"><a class="btn primary" href="https://mehtama1234.github.io/cmu-10714-deep-learning-systems-concepts-research/index.html">Portal</a> <a class="btn" href="https://mehtama1234.github.io/cmu-10714-deep-learning-systems-concepts-research/learn.html">Workbench</a> <a class="btn ghost" href="https://github.com/mehtama1234/cmu-10714-deep-learning-systems-concepts-research" target="_blank" rel="noopener">GitHub</a></div>
+      </article>
+      <article class="card" data-search="cmu mlip ai engineering cmu-mlip-ai-engineering-concepts-research" data-has-li="0">
+        <div class="card-head">
+          <h3>CMU Mlip AI Engineering</h3>
+          <code>cmu-mlip-ai-engineering-concepts-research</code>
+        </div>
+        <div class="badge-row"><span class="badge green">6 Labs</span> <span class="badge">6 MMLs</span></div>
+        <div class="btn-row"><a class="btn primary" href="https://mehtama1234.github.io/cmu-mlip-ai-engineering-concepts-research/index.html">Portal</a> <a class="btn" href="https://mehtama1234.github.io/cmu-mlip-ai-engineering-concepts-research/learn.html">Workbench</a> <a class="btn ghost" href="https://github.com/mehtama1234/cmu-mlip-ai-engineering-concepts-research" target="_blank" rel="noopener">GitHub</a></div>
+      </article>
+      <article class="card" data-search="david mackay information theory david-mackay-information-theory-concepts-research" data-has-li="0">
+        <div class="card-head">
+          <h3>David Mackay Information Theory</h3>
+          <code>david-mackay-information-theory-concepts-research</code>
+        </div>
+        <div class="badge-row"><span class="badge green">6 Labs</span> <span class="badge">6 MMLs</span></div>
+        <div class="btn-row"><a class="btn primary" href="https://mehtama1234.github.io/david-mackay-information-theory-concepts-research/index.html">Portal</a> <a class="btn" href="https://mehtama1234.github.io/david-mackay-information-theory-concepts-research/learn.html">Workbench</a> <a class="btn ghost" href="https://github.com/mehtama1234/david-mackay-information-theory-concepts-research" target="_blank" rel="noopener">GitHub</a></div>
+      </article>
+      <article class="card" data-search="mit 64210 robotic manipulation mit-64210-robotic-manipulation-concepts-research" data-has-li="0">
+        <div class="card-head">
+          <h3>MIT 64210 Robotic Manipulation</h3>
+          <code>mit-64210-robotic-manipulation-concepts-research</code>
+        </div>
+        <div class="badge-row"><span class="badge green">6 Labs</span> <span class="badge">6 MMLs</span></div>
+        <div class="btn-row"><a class="btn primary" href="https://mehtama1234.github.io/mit-64210-robotic-manipulation-concepts-research/index.html">Portal</a> <a class="btn" href="https://mehtama1234.github.io/mit-64210-robotic-manipulation-concepts-research/learn.html">Workbench</a> <a class="btn ghost" href="https://github.com/mehtama1234/mit-64210-robotic-manipulation-concepts-research" target="_blank" rel="noopener">GitHub</a></div>
+      </article>
+      <article class="card" data-search="mit 65840 distributed systems mit-65840-distributed-systems-concepts-research" data-has-li="0">
+        <div class="card-head">
+          <h3>MIT 65840 Distributed Systems</h3>
+          <code>mit-65840-distributed-systems-concepts-research</code>
+        </div>
+        <div class="badge-row"><span class="badge green">6 Labs</span> <span class="badge">6 MMLs</span></div>
+        <div class="btn-row"><a class="btn primary" href="https://mehtama1234.github.io/mit-65840-distributed-systems-concepts-research/index.html">Portal</a> <a class="btn" href="https://mehtama1234.github.io/mit-65840-distributed-systems-concepts-research/learn.html">Workbench</a> <a class="btn ghost" href="https://github.com/mehtama1234/mit-65840-distributed-systems-concepts-research" target="_blank" rel="noopener">GitHub</a></div>
+      </article>
+      <article class="card" data-search="mit 68210 underactuated robotics mit-68210-underactuated-robotics-concepts-research" data-has-li="0">
+        <div class="card-head">
+          <h3>MIT 68210 Underactuated Robotics</h3>
+          <code>mit-68210-underactuated-robotics-concepts-research</code>
+        </div>
+        <div class="badge-row"><span class="badge green">6 Labs</span> <span class="badge">6 MMLs</span></div>
+        <div class="btn-row"><a class="btn primary" href="https://mehtama1234.github.io/mit-68210-underactuated-robotics-concepts-research/index.html">Portal</a> <a class="btn" href="https://mehtama1234.github.io/mit-68210-underactuated-robotics-concepts-research/learn.html">Workbench</a> <a class="btn ghost" href="https://github.com/mehtama1234/mit-68210-underactuated-robotics-concepts-research" target="_blank" rel="noopener">GitHub</a></div>
+      </article>
+      <article class="card" data-search="mit 6s184 flow matching diffusion mit-6s184-flow-matching-diffusion-concepts-research" data-has-li="0">
+        <div class="card-head">
+          <h3>MIT 6S184 Flow Matching Diffusion</h3>
+          <code>mit-6s184-flow-matching-diffusion-concepts-research</code>
+        </div>
+        <div class="badge-row"><span class="badge green">6 Labs</span> <span class="badge">6 MMLs</span></div>
+        <div class="btn-row"><a class="btn primary" href="https://mehtama1234.github.io/mit-6s184-flow-matching-diffusion-concepts-research/index.html">Portal</a> <a class="btn" href="https://mehtama1234.github.io/mit-6s184-flow-matching-diffusion-concepts-research/learn.html">Workbench</a> <a class="btn ghost" href="https://github.com/mehtama1234/mit-6s184-flow-matching-diffusion-concepts-research" target="_blank" rel="noopener">GitHub</a></div>
+      </article>
+      <article class="card" data-search="stanford cs149 parallel computing stanford-cs149-parallel-computing-concepts-research" data-has-li="0">
+        <div class="card-head">
+          <h3>Stanford Cs149 Parallel Computing</h3>
+          <code>stanford-cs149-parallel-computing-concepts-research</code>
+        </div>
+        <div class="badge-row"><span class="badge green">6 Labs</span> <span class="badge">6 MMLs</span></div>
+        <div class="btn-row"><a class="btn primary" href="https://mehtama1234.github.io/stanford-cs149-parallel-computing-concepts-research/index.html">Portal</a> <a class="btn" href="https://mehtama1234.github.io/stanford-cs149-parallel-computing-concepts-research/learn.html">Workbench</a> <a class="btn ghost" href="https://github.com/mehtama1234/stanford-cs149-parallel-computing-concepts-research" target="_blank" rel="noopener">GitHub</a></div>
+      </article>
+      <article class="card" data-search="statistical rethinking 2026 statistical-rethinking-2026-concepts-research" data-has-li="0">
+        <div class="card-head">
+          <h3>Statistical Rethinking 2026</h3>
+          <code>statistical-rethinking-2026-concepts-research</code>
+        </div>
+        <div class="badge-row"><span class="badge green">6 Labs</span> <span class="badge">6 MMLs</span></div>
+        <div class="btn-row"><a class="btn primary" href="https://mehtama1234.github.io/statistical-rethinking-2026-concepts-research/index.html">Portal</a> <a class="btn" href="https://mehtama1234.github.io/statistical-rethinking-2026-concepts-research/learn.html">Workbench</a> <a class="btn ghost" href="https://github.com/mehtama1234/statistical-rethinking-2026-concepts-research" target="_blank" rel="noopener">GitHub</a></div>
       </article>
     </div>
   </main>

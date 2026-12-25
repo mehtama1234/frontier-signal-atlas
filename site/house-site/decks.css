@@ -154,7 +154,7 @@
   .dv-page,body{background:var(--paper)}
   .dv-deck{padding:0;margin:0;max-width:none;gap:0}
   .dv-slide{break-after:page;page-break-after:always;border:0;border-radius:0;box-shadow:none;
-    margin:0;padding:.35in .5in;min-height:0;overflow:hidden}
+    margin:0;padding:.35in .5in;max-height:7.45in;min-height:0;overflow:hidden}
   .dv-slide:last-of-type{break-after:auto;page-break-after:auto}
   .dv-slide h1{font-size:2.4rem}
   .dv-slide h2{font-size:1.8rem}

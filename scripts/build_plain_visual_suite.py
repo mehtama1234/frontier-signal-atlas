@@ -440,9 +440,9 @@ def rebuild_plain_explorer(docket: dict, labs_data: dict) -> str:
     body {{ margin:0; background:var(--cream); color:var(--ink); font:15.5px/1.62 -apple-system,BlinkMacSystemFont,"Segoe UI",Inter,sans-serif; }}
     .topbar {{ background:var(--espresso); color:var(--cream); padding:12px 24px; display:flex; flex-wrap:wrap; align-items:center; justify-content:space-between; gap:12px; position:sticky; top:0; z-index:20; border-bottom:1px solid #463930; }}
     .topbar a {{ color:#e8d8c4; text-decoration:none; font-size:0.86rem; font-weight:600; }}
-    .topbar a:hover {{ color:#ffffff; text-decoration:underline; }}
+    .topbar a:hover {{ color:#fbf8f2; text-decoration:underline; }}
     .nav-links {{ display:flex; flex-wrap:wrap; gap:14px; align-items:center; }}
-    .btn {{ background:var(--rust); color:#fff; padding:7px 13px; border-radius:6px; text-decoration:none; font-size:0.84rem; font-weight:600; }}
+    .btn {{ background:var(--rust); color:#fbf8f2; padding:7px 13px; border-radius:6px; text-decoration:none; font-size:0.84rem; font-weight:600; }}
     .btn.subtle {{ background:#463930; color:var(--cream); }}
     .wrap {{ max-width:1240px; margin:0 auto; padding:28px 20px 64px; }}
     h1,h2,h3 {{ font-family:Georgia,"Times New Roman",serif; color:var(--ink); margin:0 0 8px; }}

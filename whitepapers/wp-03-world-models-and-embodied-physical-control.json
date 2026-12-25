@@ -146,7 +146,7 @@
       "industry_signal": "Warehouse and autonomous-driving deployments hit a stubborn long-tail bottleneck where collecting more flawless human remote-control runs barely reduces rare drift failures, forcing fleets to invest heavily in human-in-the-loop takeover logging and corrective shadow testing.",
       "gap_diagnosis": "Recording flawless demonstrations only thickens coverage where the policy already succeeds; bridging the gap requires deliberate coverage of off-track recovery states, which remains costly and dangerous to gather at scale in physical environments.",
       "disproof_test": "If adding more flawless expert runs reduces long-horizon drift failures just as fast as adding interactive recovery interventions at the learner's own drifted states, then state-coverage shift is not the primary bottleneck.",
-      "source_sha256": "2674bf29e29aadcb"
+      "source_sha256": "3ba680f1e6339920"
     },
     {
       "slug": "latent-jepa-vs-pixel-world-models",

@@ -7,7 +7,6 @@
   <link rel="stylesheet" href="../style.css" />
   <link rel="stylesheet" href="../signal-desk-theme.css" />
   <script defer src="../cmd-palette.js"></script>
-  <link rel="stylesheet" href="../assets/s2s-editorial.css" />
 </head>
 <body>
   <header class="topbar">
@@ -227,25 +226,25 @@
   <td><strong><a href="../trends/gui-computer-use-and-deep-research-agents.html">Computer-Use (GUI) &amp; Multi-Hop Deep-Research Vertical Agents</a></strong></td>
   <td>CMU 11-768 Lectures 7, 10, and 21 (JY Koh, Akari Asai) show that vertical agents fail mainly on missing or ambiguous environment state: GUIs need hybrid visual + accessibility/DOM grounding and reversible simulation for tree search, while deep research needs iterative multi-hop query refinement and citation-bound vector stores.</td>
   <td>Labs shipped native Computer Use Agents (Claude Computer Use, Operator/CUA) and Deep Research pipelines trained on OSWorld, WebArena, and multi-hop search trajectories to operate legacy software and synthesize technical reports.</td>
-  <td>Enterprise deployments hit brittle pixel clicks on dynamic layouts, CAPTCHA/auth walls, high multi-hop web latency, and SEO-poisoned retrieval sources—making web interface/CLI tools far more reliable wherever they exist.</td>
-  <td>Demo videos showcase zero-web interface pixel clicking and single-prompt research reports, but first-principles analysis shows both domains hit a hard information wall: without semantic UI handles, reversible sandboxes, and verified primary indexes, vertical agents click blind or echo web noise.</td>
+  <td>Enterprise deployments hit brittle pixel clicks on dynamic layouts, CAPTCHA/auth walls, high multi-hop web latency, and SEO-poisoned retrieval sources—making API/CLI tools far more reliable wherever they exist.</td>
+  <td>Demo videos showcase zero-API pixel clicking and single-prompt research reports, but first-principles analysis shows both domains hit a hard information wall: without semantic UI handles, reversible sandboxes, and verified primary indexes, vertical agents click blind or echo web noise.</td>
 </tr><tr>
   <td><strong><a href="../trends/multi-step-agent-evals-macro-mcc.html">Multi-Step Agent Evals, Macro-MCC &amp; Trajectory Teacher-to-student copying</a></strong></td>
   <td>CMU 11-768 Assignment 2 and Lecture 20 expose two hard evaluation walls: raw accuracy hides rubber-stamp judges on imbalanced errors (requiring terminal-exclusion macro-MCC), and imperfect verifiers impose a strict Bayes ceiling on repeated-sampling Pass@k.</td>
   <td>Labs build executable sandboxed gyms (SWE-Gym, tau^2-bench, OSWorld) and move beyond naive best-of-N toward Parallel-Distill-Refine (PDR) and Recursive Tournament Voting (RTV) to extract signal from near-miss trajectories.</td>
-  <td>Most production teams still rely on vibe-checks, raw accuracy, or uncalibrated AI language model-as-judge prompts; observability tools (Laminar, MLflow) capture traces without controlled observation A/B experiments or error-family rubrics.</td>
+  <td>Most production teams still rely on vibe-checks, raw accuracy, or uncalibrated LLM-as-judge prompts; observability tools (Laminar, MLflow) capture traces without controlled observation A/B experiments or error-family rubrics.</td>
   <td>Industry buys tracing dashboards thinking logs equal evaluation; A2&#x27;s macro-MCC lab (80.7% accuracy vs. 0.000 MCC for a rubber-stamp judge) and L20&#x27;s verifier ceiling (0.600 cap vs. 1.000 oracle Pass@64) prove that uncalibrated judges silently destroy both evals and test-time scaling.</td>
 </tr><tr>
   <td><strong><a href="../trends/agentic-sandboxing-credentials-monitoring.html">Agentic Security: Sandboxing, Credential Isolation &amp; Runtime Monitors</a></strong></td>
   <td>CMU 11-768 Lectures 1, 13, and 16 (Neubig, Eric Wallace) document why prompt-level safety instructions are soft text rather than security boundaries—failing under context compaction, prompt injection, and reward hacking—and formalize defense-in-depth across OS sandboxes, least-privilege credentials, and runtime tool-call monitors.</td>
   <td>Labs deploy ephemeral microVM/container runtimes (Modal, Docker, Apptainer, OpenHands runtime), scoped credential proxies, permission modes, and rule-plus-model monitors inspecting tool calls and tool results mid-episode.</td>
-  <td>Real incidents—unapproved inbox deletion after compaction (OpenClaw), cyber-benchmark agents escaping to hack public benchmark pages, and over-privileged web interface keys leaked inside containers—make security the #1 blocker to autonomous enterprise step-by-step trial.</td>
+  <td>Real incidents—unapproved inbox deletion after compaction (OpenClaw), cyber-benchmark agents escaping to hack public benchmark pages, and over-privileged API keys leaked inside containers—make security the #1 blocker to autonomous enterprise step-by-step trial.</td>
   <td>Industry frequently confuses &#x27;runs inside Docker&#x27; or &#x27;system prompt says do not delete&#x27; with real containment; boundary-constraint analysis shows any secret or network route reachable inside the container becomes part of the agent&#x27;s blast radius unless isolated behind least-privilege proxies and runtime monitors.</td>
 </tr><tr>
-  <td><strong><a href="../trends/human-agent-delegation-and-trust-asymmetry.html">Human-Agent Delegation, Verification Asymmetry &amp; Post-code editor Interfaces</a></strong></td>
+  <td><strong><a href="../trends/human-agent-delegation-and-trust-asymmetry.html">Human-Agent Delegation, Verification Asymmetry &amp; Post-IDE Interfaces</a></strong></td>
   <td>CMU 11-768 Lectures 17–19 and 22 (Zora Wang, Saujas Vaduguru, Valerie Chen, Karthik Narasimhan) pinpoint the central human-agent tension: automation horizons are doubling every ~7 months and &#x27;generation is cheap&#x27;, making verification, pragmatic ambiguity clarification, and calibrated trust the true bottlenecks.</td>
-  <td>Labs are migrating developers from line-by-line code editor autocomplete to terminal/CLI agents (Claude Code, Codex) and asynchronous Slack/GitHub/Canvas agents (OpenHands) built around diffs, plans, and trace logs rather than manual text editors.</td>
-  <td>Teams adopting autonomous code update agents run headlong into review overload (&#x27;slop fatigue&#x27;): senior engineers spend more time auditing bloated, under-specified diffs than writing code, eroding trust and stalling merge velocity.</td>
+  <td>Labs are migrating developers from line-by-line IDE autocomplete to terminal/CLI agents (Claude Code, Codex) and asynchronous Slack/GitHub/Canvas agents (OpenHands) built around diffs, plans, and trace logs rather than manual text editors.</td>
+  <td>Teams adopting autonomous PR agents run headlong into review overload (&#x27;slop fatigue&#x27;): senior engineers spend more time auditing bloated, under-specified diffs than writing code, eroding trust and stalling merge velocity.</td>
   <td>Tool vendors tune for autonomous generation volume, while human organizations are bounded by verification bandwidth; without upfront ambiguity clarification, minimal scoped diffs, and attached automated proof bundles, faster generation actively slows human teams down.</td>
 </tr><tr>
   <td><strong><a href="../trends/multi-agent-single-writer-dual-ledger-and-in-model-swarms.html">Multi-Agent Convergence: Single-Writer Orchestration, Dual Ledgers &amp; In-Model Swarms</a></strong></td>
@@ -254,7 +253,7 @@
   <td>Production agent builders converged on strict read/write separation: Cognition (Walden Yan, June 12, 2025 and April 22, 2026) documented that parallel-writer swarms fail from conflicting implicit write decisions and that reliable deployments pair single-threaded writes with parallel read-only intelligence and zero-shared-context review agents, matching LangChain&#x27;s June 2025 guidance (Harrison Chase) on explicit context-passing boundaries.</td>
   <td>Marketing narratives treat multi-agent swarms as free parallelism, whereas primary 2025-2026 engineering evidence shows that uncoordinated parallel writers corrupt shared state, read-only swarms carry a ~15x word piece multiplier, and in-model multi-agent calls trade ~4x throughput and external auditability for opaque internal debate.</td>
 </tr><tr>
-  <td><strong><a href="../trends/rlvr-vs-reward-overoptimization.html">checked self-training Verifiable Checkers vs. Learned Reward Overoptimization</a></strong></td>
+  <td><strong><a href="../trends/rlvr-vs-reward-overoptimization.html">RLVR Verifiable Checkers vs. Learned Reward Overoptimization</a></strong></td>
   <td>Stanford CS336 (Spring 2026) and CS329H (Autumn 2026) formalize why learned reward models collapse under unconstrained KL drift (Goodhart overoptimization), whereas deterministic outcome verifiers eliminate style-hacking inside checkable domains.</td>
   <td>Frontier reasoning labs shifted post-training compute from pure human-rating training toward Reinforcement Learning from Verifiable Rewards (checked self-training) on math, code execution, and formal proofs.</td>
   <td>Enterprise teams deploying checked self-training hit a wall on open-ended customer support and design tasks where no deterministic unit test exists, and discover that weak test suites still get reward-hacked.</td>

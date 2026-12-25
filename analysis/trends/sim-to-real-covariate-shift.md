@@ -6,7 +6,7 @@
 
 - **Trend ID**: `trend:sim-to-real-covariate-shift`
 - **Theme**: `physical_ai_control_and_world_models`
-- **Primary Anchor Source**: `stanford-aa203-optimal-learning-control-concepts-research/analysis/lectures/15.md` (`sha256: 2674bf29e29aadcb...`, `complete_source_read`)
+- **Primary Anchor Source**: `stanford-aa203-optimal-learning-control-concepts-research/analysis/lectures/15.md` (`sha256: 3ba680f1e6339920...`, `complete_source_read`)
 
 ## Three-Lens Triangulation (Academia · Industrial Lab · Industry)
 

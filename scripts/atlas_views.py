@@ -149,7 +149,7 @@ def build_search_page(
     main = f"""<section class="panel" id="search-controls">
   <div style="display:flex;flex-wrap:wrap;gap:0.6rem;align-items:center;margin-bottom:0.85rem">
     <input id="atlasSearchInput" type="search" placeholder="Search theorems, trends, bets, signals, or repos (e.g. roofline, Koopman, RLVR, Raft, Goodhart)..."
-      style="flex:1 1 320px;padding:0.65rem 0.9rem;border:1px solid var(--border);border-radius:6px;font-size:0.95rem;background:#fff;color:var(--ink)" />
+      style="flex:1 1 320px;padding:0.65rem 0.9rem;border:1px solid var(--border);border-radius:6px;font-size:0.95rem;background:#fbf8f2;color:var(--ink)" />
     <span id="atlasSearchCount" class="chip" style="font-size:0.82rem;padding:0.35rem 0.7rem">{len(records)} / {len(records)} items</span>
   </div>
   <div class="filters" id="kind-filters" style="margin-bottom:0.6rem">
@@ -337,7 +337,7 @@ def build_graph_page(
         # Left box (Repos + packets)
         svg_parts.append(
             f'<g class="g-node" data-lim="{lim}" style="cursor:pointer">'
-            f'<rect x="20" y="{y}" width="200" height="44" rx="6" fill="#fff" stroke="#d8cfc2" stroke-width="1.5"/>'
+            f'<rect x="20" y="{y}" width="200" height="44" rx="6" fill="#fbf8f2" stroke="#d8cfc2" stroke-width="1.5"/>'
             f'<text x="120" y="{y+19}" text-anchor="middle" font-size="11.5" font-weight="600" fill="#2c241e" font-family="-apple-system,sans-serif">{n_repos} Course Repos</text>'
             f'<text x="120" y="{y+35}" text-anchor="middle" font-size="10.5" fill="#6b5b4b" font-family="-apple-system,sans-serif">{n_pkts} first-principles packets</text>'
             f'</g>'
@@ -352,7 +352,7 @@ def build_graph_page(
         # Right box (Trends + Collision Bets)
         svg_parts.append(
             f'<g class="g-node" data-lim="{lim}" style="cursor:pointer">'
-            f'<rect x="750" y="{y}" width="210" height="44" rx="6" fill="#fff" stroke="#d8cfc2" stroke-width="1.5"/>'
+            f'<rect x="750" y="{y}" width="210" height="44" rx="6" fill="#fbf8f2" stroke="#d8cfc2" stroke-width="1.5"/>'
             f'<text x="855" y="{y+19}" text-anchor="middle" font-size="11.5" font-weight="600" fill="#2c241e" font-family="-apple-system,sans-serif">{n_trends} Frontier Trends</text>'
             f'<text x="855" y="{y+35}" text-anchor="middle" font-size="10.5" fill="#b54524" font-family="-apple-system,sans-serif">{n_bets} Collision Bet edges</text>'
             f'</g>'
@@ -393,7 +393,7 @@ def build_graph_page(
   <h2>Minimal Reading Order From Course Foundations to Any Frontier Trend</h2>
   <div style="display:flex;flex-wrap:wrap;gap:0.7rem;align-items:center;margin-bottom:1rem">
     <label for="pathTrendSelect" style="font-family:-apple-system,sans-serif;font-size:0.88rem;font-weight:600">Target Frontier Trend:</label>
-    <select id="pathTrendSelect" style="flex:1 1 320px;padding:0.55rem 0.8rem;border:1px solid var(--border);border-radius:6px;background:#fff;color:var(--ink);font-size:0.92rem">
+    <select id="pathTrendSelect" style="flex:1 1 320px;padding:0.55rem 0.8rem;border:1px solid var(--border);border-radius:6px;background:#fbf8f2;color:var(--ink);font-size:0.92rem">
       {trend_options}
     </select>
   </div>
@@ -422,7 +422,7 @@ const TREND_PATHS = {_safe_json(trend_paths)};
     }});
     document.querySelectorAll('#conceptFlowSvg .g-hub text').forEach(el => {{
       const active = el.parentElement.dataset.lim === lim;
-      el.setAttribute('fill', active ? '#ffffff' : '#1f5f5b');
+      el.setAttribute('fill', active ? '#fbf8f2' : '#1f5f5b');
     }});
 
     const repoChips = d.repos.map(r => '<span class="chip">' + escHtml(r) + '</span>').join('');
