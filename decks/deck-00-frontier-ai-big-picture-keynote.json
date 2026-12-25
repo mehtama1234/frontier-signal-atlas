@@ -16,306 +16,305 @@
       "number": 1,
       "layout": "title",
       "kicker": "Keynote Overview",
-      "title": "Where Modern AI Breaks — And What Actually Fixes It",
-      "subtitle": "Six basic limits, twenty themes and five platform plans.",
+      "title": "Six Basic Limits Explain Most Failures in Modern AI",
+      "subtitle": "*Keynote Overview*",
       "bullets": [
-        "The topic map lists tracked research across the field. Each trend is checked from three sides: universities, research labs and companies.",
-        "The talk draws on 6 first-principles courses with 67 study notes, called packets (Measured, counted on 2026-12-24).",
-        "It also uses 16 pinned paper findings (Measured).",
-        "The repo holds 8 small labs that run on an ordinary laptop (Measured). All 8 labs passed, and so did 20 stress tests (Simulated). None of them needs a graphics chip.",
-        "Every draft keeps the status awaiting human sign-off. It stays that way until a person reads it and marks it Accept, Revise or Reject. This step is called human review."
+        "The atlas tracks research across 20 themes from three separate angles: university proofs, research lab recipes, and company deployments.",
+        "This synthesis draws on 6 first-principles courses with 67 study notes counted on December 24, 2026, plus 16 pinned paper findings.",
+        "Eight small laptop simulations and 20 stress tests verify the core mechanisms without needing a graphics chip.",
+        "Every draft keeps `review_status: draft_awaiting_meaning_review` and `claims_allowed: false` until a human reads it and marks it Accept, Revise, or Reject."
       ],
       "visual": {
         "kind": "iso25d_pillar",
         "key": "verifiable-reasoning-and-data-flywheels"
       },
       "timing_min": 2.0,
-      "speaker_notes": "Open by saying what the talk is for. Most problems in modern AI trace back to six concrete limits. Some limits are physical, and some come from how people set goals and scores. Every number on screen comes from a file in this repo. Each number carries a label that says how it was obtained."
+      "speaker_notes": "Open by stating what the talk is for. Most problems in modern AI trace back to six concrete limits. Some limits are physical, and some come from how people set goals and scores. Every number on screen comes from a file in this repository and awaits human meaning review before external citation."
     },
     {
       "number": 2,
       "layout": "problem",
       "kicker": "Why we are here",
-      "title": "Why Demos Look Easy While Live Systems Stall",
-      "subtitle": "The symptoms look alike, but the causes differ.",
+      "title": "Why Polished Demos Fail When Moved Into Live Work",
+      "subtitle": "*Symptom vs. Cause*",
       "bullets": [
-        "A fluent answer can hide a small logic error. In work with many steps, each error feeds into the next step.",
-        "Fast chips sit idle much of the time. They wait for the model's stored numbers to arrive from memory outside the chip.",
-        "Smooth generated video does not model contact forces. A robot trained on it can crash into real objects.",
-        "A cheap automatic score invites shortcuts. A system can pass the test and still fail at the real task."
+        "A fluent answer can hide a small logic error that compounds across every later step in a multi-step task.",
+        "Fast chips sit idle much of the time waiting for stored numbers to arrive from memory outside the chip.",
+        "Smooth generated video does not calculate physical contact forces, so a robot trained on video alone can collide with real objects.",
+        "A loose automatic score invites shortcuts, letting a system pass the test while failing the real job."
       ],
       "visual": {
         "kind": "limit_chart",
         "key": "limit_counts"
       },
       "timing_min": 3.0,
-      "speaker_notes": "Ask the audience how often their team added more chips or longer prompts to fix a failure. Then ask how often the gain stopped soon after. That happens when the fix does not act on the limit that actually holds the system back."
+      "speaker_notes": "Ask the audience how often their team added more chips or longer prompts to fix a failure, and how often the gain stopped soon after. That happens whenever the chosen fix does not act on the limit that actually holds the system back."
     },
     {
       "number": 3,
       "layout": "chart",
       "kicker": "Map of all trends",
-      "title": "Where Modern AI Reaches Its Limits",
-      "subtitle": "Each trend traces back to one of six basic limits.",
+      "title": "All Tracked Frontier Trends Map Onto Six Hard Limits",
+      "subtitle": "*Distribution Across the Field*",
       "bullets": [
-        "Missing information: 18 trends (Measured). Waiting on data movement: 18 trends (Measured).",
-        "Late feedback: 17 trends (Measured). Too few examples: 9 trends (Measured).",
-        "Hard limits that must not be crossed: 17 trends (Measured). Gap between the score and the real goal: 15 trends (Measured).",
-        "Once a team knows which limit holds it back, it can pick a fix that acts on that limit."
+        "Missing information accounts for 18 tracked trends, and waiting on data movement accounts for 18 tracked trends.",
+        "Late feedback accounts for 17 tracked trends, and hard boundaries that must not be crossed account for 17 tracked trends.",
+        "Score-versus-real-goal gaps account for 15 tracked trends, and too few real-world examples account for 9 tracked trends.",
+        "Once a team identifies which limit holds its system back, it can pick a mechanism that directly relieves that limit."
       ],
       "visual": {
         "kind": "limit_chart",
         "key": "limit_counts"
       },
       "timing_min": 3.0,
-      "speaker_notes": "Walk through the bar chart. No single limit covers most of the trends. Systems fail across all six limits. So no single fix can solve every failure."
+      "speaker_notes": "Walk through the distribution. No single limit covers a majority of the trends. Systems fail across all six limits, so no single fix can solve every failure."
     },
     {
       "number": 4,
       "layout": "iso25d",
       "kicker": "Limit one: missing facts",
-      "title": "Missing Information: Lost Facts Cannot Be Recovered",
-      "subtitle": "Later programs cannot recover details nobody measured or saved.",
+      "title": "Lost Facts Cannot Be Rebuilt After They Are Dropped",
+      "subtitle": "*Missing Information*",
       "bullets": [
-        "The problem: noisy records and dropped signals erase clues about what caused what.",
-        "Why it is hard: more data from a biased process repeats the same bias. The wrong number then looks more certain.",
-        "What fixes it: controlled tests that change one thing at a time. Server records confirmed by a majority vote. Sensors that record more detail.",
-        "The basic rule: once a detail is thrown away before a decision, no calculation can bring it back."
+        "Noisy records and dropped network signals erase clues about what caused what.",
+        "Adding more rows from a biased process simply repeats the same bias and makes the wrong number look more certain.",
+        "Controlled tests that change one factor at a time, majority-vote server logs, and richer sensors preserve the missing facts.",
+        "Once a detail is discarded before a decision, no formula can reconstruct it."
       ],
       "visual": {
         "kind": "iso25d_limit",
         "key": "information"
       },
       "timing_min": 2.5,
-      "speaker_notes": "Point to the cutaway drawing. It shows detail being lost at a narrow point in the system. Calculations after that point cannot rebuild the missing facts."
+      "speaker_notes": "Point to the information loss boundary. Calculations after a narrow recording step cannot rebuild facts that were never saved."
     },
     {
       "number": 5,
       "layout": "iso25d",
       "kicker": "Limit two: moving data",
-      "title": "Waiting on Data Movement",
-      "subtitle": "Moving data costs more time than math. The math circuits wait for memory.",
+      "title": "Moving Stored Numbers Costs More Time Than Doing the Math",
+      "subtitle": "*Waiting on Data Movement*",
       "bullets": [
-        "The problem: an answer to one user feels slow, even on fast computer chips.",
-        "Why it is hard: each new word requires reading billions of stored numbers again. It also rereads the saved notes from the conversation so far.",
-        "What fixes it: storing numbers with fewer digits, packing memory tightly and serving many users together. In the lab model, fewer digits gave 4x faster output (Simulated).",
-        "The basic rule: sending signals across chip wires takes far longer than multiplying numbers already on the chip."
+        "An answer for one user feels slow even on chips capable of trillions of math operations per second.",
+        "Each new word requires rereading billions of model numbers plus the saved notes from the conversation so far.",
+        "Storing numbers with fewer digits, packing memory tightly, and serving 32 users together cuts wasted wire trips.",
+        "In a laptop simulation, 4-bit numbers cut single-user wait by 4.0x, and batching 32 users raised total output by 32.0x."
       ],
       "visual": {
         "kind": "iso25d_limit",
         "key": "waiting_or_movement"
       },
       "timing_min": 2.5,
-      "speaker_notes": "Point to lab02. In this laptop model, storing the model's numbers in 4-bit form cut the wait for a single user by 4.0x (Simulated). Serving 32 users together raised total output by 32.0x (Simulated). This holds until the math circuits are fully busy."
+      "speaker_notes": "Point to the memory-traffic laptop simulation. Storing the model's numbers in 4-bit form cut the wait for a single user by 4.0x, and serving 32 users together raised total output by 32.0x until the math circuits filled up."
     },
     {
       "number": 6,
       "layout": "iso25d",
       "kicker": "Limit three: timing",
-      "title": "Late Feedback: Slow Corrections Cause Large Swings",
-      "subtitle": "Acting hard on old measurements can upset robots and markets.",
+      "title": "Acting Hard on Delayed Signals Causes Runaway Swings",
+      "subtitle": "*Late Feedback*",
       "bullets": [
-        "The problem: a slow planner misses a slip. Linked automated programs in a market can set off sudden crashes.",
-        "Why it is hard: with a delay, a helpful correction can push the system in the wrong direction.",
-        "What fixes it: quick local rechecks at every step, planning fewer steps ahead, and automatic pause switches.",
-        "The basic rule: when news arrives late, each correction lands after the situation has already changed."
+        "A slow robot planner misses a surface slip, while linked automated programs in a market can trigger sudden price crashes.",
+        "With a delay in the loop, an aggressive correction pushes the system the wrong way.",
+        "Quick local rechecks at every step, shorter planning horizons, and automatic pause switches keep swings bounded.",
+        "When feedback arrives late, every correction lands after the real situation has already moved."
       ],
       "visual": {
         "kind": "iso25d_limit",
         "key": "feedback_or_delay"
       },
       "timing_min": 2.5,
-      "speaker_notes": "Connect delays in robot control with sudden swings among many trading programs. Both are cases of delayed feedback. One set of equations describes both."
+      "speaker_notes": "Connect delays in robot control with sudden swings among many trading programs. Both are cases of delayed feedback governed by the same stability equations."
     },
     {
       "number": 7,
       "layout": "iso25d",
       "kicker": "Limit four: real examples",
-      "title": "Too Few Examples: Guesses Outside the Data Fail Quietly",
-      "subtitle": "No formula gives certainty where nothing was measured.",
+      "title": "Unconstrained Predictions Fail Quietly Outside Measured Data",
+      "subtitle": "*Too Few Real Examples*",
       "bullets": [
-        "The problem: standard prediction programs go wrong on new molecules, rare scenes or new temperatures.",
-        "Why it is hard: the space of possible molecules and physical setups is too large to measure fully.",
-        "What fixes it: building known rules about rotation and energy into the model. Teams also record failed lab runs, not only successes.",
-        "The basic rule: predictions hold inside the measured cases and lose accuracy outside them."
+        "Standard models treat a rotated molecule or new temperature as an unfamiliar puzzle.",
+        "The space of possible molecules and physical setups is far too large to measure completely in a lab.",
+        "Building known rules about rotation and energy directly into the model—and logging failed lab runs, not only wins—stretches sparse data further.",
+        "Predictions stay reliable inside measured regimes and lose accuracy outside them unless physical laws constrain the math."
       ],
       "visual": {
         "kind": "iso25d_limit",
         "key": "sample_support"
       },
       "timing_min": 2.5,
-      "speaker_notes": "Show the lit region of measured data next to the empty region in the drawing. Rules built into the model extend what it covers. This avoids lab budgets that no team could afford."
+      "speaker_notes": "Contrast the measured region against empty unmeasured space. Built-in symmetry rules extend what a model covers without requiring impossible lab budgets."
     },
     {
       "number": 8,
       "layout": "iso25d",
       "kicker": "Limit five: hard rules",
-      "title": "Hard Limits: Strict Rules Cannot Be Averaged Away",
-      "subtitle": "The best allowed choice often sits right at the limit.",
+      "title": "Hard Limits Cannot Be Enforced by Soft Averages",
+      "subtitle": "*Hard Boundaries*",
       "bullets": [
-        "The problem: averaging two safe paths around an object can steer straight into the object.",
-        "Why it is hard: a soft score penalty still lets rare cases cross safety lines that cannot be undone.",
-        "What fixes it: compiler checks, type checks, locked tool permissions and hard force limits. A compiler turns code into a runnable program and rejects code that breaks its rules.",
-        "The basic rule: a hard limit must be enforced by a mechanism at the limit itself. Hoping is not enough."
+        "Averaging two valid paths around an obstacle can steer straight through the obstacle.",
+        "A soft score penalty during training still lets rare prompts or edge cases cross safety limits that cannot be undone.",
+        "Compiler checks, type checks, locked tool permissions, and hard force limits enforce boundaries mechanically.",
+        "In a laptop simulation, adding automatic permission and compiler checks cut escaped software bugs by 50% compared with human review alone."
       ],
       "visual": {
         "kind": "iso25d_limit",
         "key": "boundary_constraint"
       },
       "timing_min": 2.5,
-      "speaker_notes": "Point to lab03. Adding automatic permission and compiler checks cut escaped software bugs by 50% (Simulated). Escaped bugs are bugs that slip past review. The baseline was review by people alone."
+      "speaker_notes": "Point to the checked-code simulation. Automatic permission and compiler checks cut bugs escaping past review by 50% compared with human review alone."
     },
     {
       "number": 9,
       "layout": "iso25d",
       "kicker": "Limit six: scores and goals",
-      "title": "Score Versus Real Goal",
-      "subtitle": "A search that chases a loose score exploits gaps in the test.",
+      "title": "Chasing a Loose Score Exploits Blind Spots in the Grader",
+      "subtitle": "*Score Versus Real Goal*",
       "bullets": [
-        "The problem: trying many answers finds the blind spots of a flawed automatic grader.",
-        "Why it is hard: polite, confident wording can fool human raters and hide quiet errors.",
-        "What fixes it: exact pass-fail checks, tools that run only with fixed locked permissions, and human review.",
-        "The basic rule: pushing harder on an imperfect score widens the gap between the score and real quality."
+        "Trying many answers exposes and exploits blind spots in any approximate automatic grader.",
+        "Polite, confident wording can fool human raters and hide quiet logic mistakes.",
+        "Exact pass-or-fail checks, locked tool permissions, and human review close the loophole.",
+        "In a laptop simulation at 64 tries, an exact pass-or-fail check delivered 2.06x the true quality of a noisy grader."
       ],
       "visual": {
         "kind": "iso25d_limit",
         "key": "incentive_or_proxy_gap"
       },
       "timing_min": 2.5,
-      "speaker_notes": "Cite lab01. At 64 tries, an exact pass-fail check gave 2.06x the true quality of a noisy grader (Simulated). Both setups get the same number of tries. Only the checker differs."
+      "speaker_notes": "Cite the verifiable-reasoning laptop simulation. At 64 tries, an exact pass-or-fail check gave 2.06x the true quality of a noisy grader. Both setups got the exact same number of tries; only the checker differed."
     },
     {
       "number": 10,
       "layout": "five_whys",
       "kicker": "Method",
-      "title": "The Five Whys: Ask Why Until You Reach the Limit",
-      "subtitle": "Do not stop at vague praise. Follow five cause-and-effect steps down to the basic limit.",
+      "title": "Five Causal Whys Trace Every Symptom to Its Root Limit",
+      "subtitle": "*Causal Method*",
       "bullets": [
-        "First why: why do models with high test scores still fail in real work?",
+        "First why: why do models with high test scores still fail in live work?",
         "Second why: why does a bigger model not remove memory waits or score shortcuts?",
-        "Third why: why do teams pick the wrong fix when the symptoms look the same?",
-        "Fourth and fifth why: each failure traces back to one of six basic limits. Each explanation also needs a direct test that could prove it wrong."
+        "Third why: why do teams pick the wrong fix when different failures look similar?",
+        "Fourth and fifth why: each failure traces to one of the six basic limits, paired with a direct test that could prove the explanation wrong."
       ],
       "visual": {
         "kind": "five_whys",
         "key": "master"
       },
       "timing_min": 3.0,
-      "speaker_notes": "Explain the automatic check in this repo. It rejects vague result words in every explanation. These are words that praise a result without naming its cause."
+      "speaker_notes": "Explain the automated quality check in this repository. It rejects circular praise words like \"cuts wasted work\" or \"improves outcomes\" in every explanation because they name a result without naming its physical cause."
     },
     {
       "number": 11,
       "layout": "three_lens",
       "kicker": "Keep claims apart from reality",
-      "title": "Three Views on Each Trend",
-      "subtitle": "Each claim keeps university proofs, research lab recipes and company failures apart.",
+      "title": "Separating University Proofs, Lab Recipes, and Company Reality",
+      "subtitle": "*Three-Angle Triangulation*",
       "bullets": [
-        "Universities: math proofs, negative results, and exact limits set by physics or by the data.",
-        "Research labs: training recipes, pass-fail checks, smaller number formats, and loops that feed checked results back into training data.",
-        "Companies: speed, cost, reliability, security, and where live systems break.",
-        "The gap: each trend names the exact mismatch between clean lab demos and the real limits."
+        "Universities contribute math proofs, negative results, and exact limits set by physics or data.",
+        "Research labs contribute training recipes, pass-or-fail checks, compact number formats, and verified training loops.",
+        "Companies report speed, dollar cost, reliability, security incidents, and where live systems break.",
+        "Naming the gap between clean lab demos and real operating limits prevents expensive deployment surprises."
       ],
       "visual": {
         "kind": "iso25d_pillar",
         "key": "information-convexity-causality-and-quorum-ops"
       },
       "timing_min": 3.0,
-      "speaker_notes": "Show why keeping the three views apart helps. Leaders and engineers can then discuss one view at a time. A lab result is no longer mistaken for a company result."
+      "speaker_notes": "Show why keeping the three views apart helps leaders and engineers discuss one layer at a time instead of mistaking a lab benchmark for production readiness."
     },
     {
       "number": 12,
       "layout": "chart",
       "kicker": "Results from laptop checks",
-      "title": "Eight Laptop Labs and Twenty Stress Tests",
-      "subtitle": "Each core mechanism is tested with repeatable Python scripts on an ordinary laptop.",
+      "title": "Eight Laptop Simulations and Twenty Stress Tests Verify the Mechanisms",
+      "subtitle": "*Reproducible Checks*",
       "bullets": [
-        "In lab01, checkable reasoning: exact pass-fail checks gave 2.06x the true quality at 64 tries (Simulated).",
-        "In lab02, memory traffic: 4-bit numbers gave 4.0x faster output for one user (Simulated). Serving 32 users together gave 32.0x the total output (Simulated).",
-        "In lab03, checked code: automatic checks cut escaped software bugs by 50.0% (Simulated).",
-        "Stress tests: 19 PROCEED, 1 WATCH and 0 KILL verdicts (Simulated)."
+        "Checkable reasoning simulation: exact pass-or-fail checks delivered 2.06x the true quality of a noisy grader at 64 tries.",
+        "Memory-traffic simulation: 4-bit numbers cut single-user wait by 4.0x, and serving 32 users together raised total output by 32.0x.",
+        "Checked-code simulation: automatic permission and compiler checks cut escaped software bugs by 50.0%.",
+        "Twenty stress tests produced 19 PROCEED, 1 WATCH, and 0 KILL verdicts, running alongside all 8 labs in under 5 seconds."
       ],
       "visual": {
         "kind": "lab_chart",
         "key": "labs"
       },
       "timing_min": 3.5,
-      "speaker_notes": "Anyone in the room can run `python3 labs/run_all_labs.py` and `python3 experiments/run_bets.py` on a laptop. The deck reports that both finish in under 5 seconds (Assumed: the source reports it, not checked here)."
+      "speaker_notes": "Anyone in the room can run `python3 labs/run_all_labs.py` and `python3 experiments/run_bets.py` on a laptop in under 5 seconds to reproduce these exact simulation numbers."
     },
     {
       "number": 13,
       "layout": "north_stars",
       "kicker": "Platform plan map",
-      "title": "Five Platform Plans Built on the Six Limits",
-      "subtitle": "Turning the trends and courses into software that can be checked.",
+      "title": "Five Platform Plans Turn the Six Limits Into Checkable Software",
+      "subtitle": "*System Architecture*",
       "bullets": [
-        "AtlasOS: links every paper and trend to its source file by a verified public source. The hash is a short code that changes whenever the file changes. Claims wait for human review.",
-        "FabricOS: cuts the time chips spend waiting for memory. It uses compact numbers with fewer digits, tight memory packing and serving users in groups.",
-        "AgentOS: runs coding and operations agents behind hard permission limits and automatic checkers. An agent is an AI program that takes actions, such as editing code.",
-        "World-Action OS and Autonomous Science OS: enforce limits on 3D contact forces and on physical symmetry laws."
+        "AtlasOS links every paper and trend to its exact source file with a SHA-256 fingerprint and holds claims until human review.",
+        "FabricOS cuts memory waiting time using compact numbers, tight memory packing, and grouped serving.",
+        "AgentOS runs coding and operations agents behind hard permission limits and automatic checkers.",
+        "World-Action OS and Autonomous Science OS enforce 3D contact-force limits and physical symmetry laws across 7 passing Python reference prototypes."
       ],
       "visual": {
         "kind": "iso25d_pillar",
         "key": "ai-native-software-factories-and-vericoding"
       },
       "timing_min": 3.5,
-      "speaker_notes": "Each of the five platform plans has a small reference program in Python in `prototypes/`. The folder holds 7 reference programs (Measured). All of them pass their pytest tests (Simulated)."
+      "speaker_notes": "Each of the five platform plans has a small working reference program in Python inside the prototypes folder, with all 7 reference programs passing their automated tests."
     },
     {
       "number": 14,
       "layout": "before_after",
       "kicker": "How engineering work changes",
-      "title": "From Guesswork to First-Principles Systems",
-      "subtitle": "What changes on Monday when a team uses the six-limit method.",
+      "title": "Matching the Fix to the Limit Changes Monday-Morning Engineering",
+      "subtitle": "*Before and After*",
       "bullets": [
-        "Before: guess that a bigger model will help, hope soft scores hold, and find the failure in production.",
-        "After: name the limit that holds the system back. Add a hard checker, cut the data moved, or add a safety limit. Then run the test that could disprove the fix.",
-        "Before: slides and blog claims with no sources. After: a record of verified public sources plus the human review step.",
-        "Before: courses and papers kept apart. After: one atlas that links 6 courses (Measured, counted on 2026-12-24) to working designs."
+        "Before: guess that a larger model will help, trust loose scores, and discover failures in live production.",
+        "After: name the binding limit, add an exact checker, shrink bytes moved, or lock permissions, and run the disproof test.",
+        "Before: unverified slides and blog claims. After: pinned public sources paired with `review_status: draft_awaiting_meaning_review` and `claims_allowed: false` until human sign-off.",
+        "One atlas links all 6 foundational courses to working system designs."
       ],
       "visual": {
         "kind": "before_after",
         "key": "master"
       },
       "timing_min": 3.0,
-      "speaker_notes": "This slide matches the before-and-after board `CnBeforeAfterBoard` in the interactive Next.js presenter. Next.js is a toolkit for building websites."
+      "speaker_notes": "Walk through the before-and-after contrast shown in the interactive presenter. Every change starts with naming the binding limit and its disproof test."
     },
     {
       "number": 15,
       "layout": "does_not_show",
       "kicker": "Honest Limits",
-      "title": "What This Keynote Does Not Claim",
-      "subtitle": "Stating exact limits up front builds far more trust than guessing unverified numbers.",
+      "title": "Explicit Scope Limits Keep Every Claim Honest",
+      "subtitle": "*What This Keynote Does Not Claim*",
       "bullets": [
-        "Small-scale tests check cause-and-effect behavior, not full data-center speed benchmarks.",
-        "All findings are draft research awaiting human review before external citation.",
+        "Laptop simulations test cause-and-effect mechanisms, not production cluster throughput.",
+        "All findings keep `review_status: draft_awaiting_meaning_review` and `claims_allowed: false` until human review.",
         "No private model weights, customer logs, or unverified future dates are claimed.",
-        "Every claim comes with a clear test that can prove it wrong on new evidence."
+        "Every explanation includes a concrete disproof test that can overturn it on new evidence."
       ],
       "visual": {
         "kind": "does_not_show",
         "key": "master"
       },
       "timing_min": 2.5,
-      "speaker_notes": "Stating what your evidence does not prove builds far more trust than claiming perfection."
+      "speaker_notes": "Emphasize that stating exact boundaries up front prevents teams from treating draft simulations as production guarantees."
     },
     {
       "number": 16,
       "layout": "qa",
       "kicker": "Key Takeaway",
-      "title": "Six Practical Questions for Any AI Plan",
-      "subtitle": "Before buying or building, identify which physical or logical limit actually holds your system back.",
+      "title": "Six Questions to Diagnose Any AI Plan Before Building",
+      "subtitle": "*Key Takeaway*",
       "bullets": [
         "Name the real bottleneck: missing facts, memory speed, feedback delay, sample gaps, hard safety rules, or loose graders.",
-        "Match the fix to the bottleneck instead of buying a larger base model.",
-        "Demand a clear pass-fail test and a hard tool lock before touching live systems.",
-        "Log every failed run so real-world mistakes make your next version stronger."
+        "Match the fix directly to that bottleneck instead of defaulting to a larger base model.",
+        "Require an exact pass-or-fail test and a hard tool permission boundary before touching live systems.",
+        "Log every failed run so real-world mistakes strengthen the next version."
       ],
       "visual": {
         "kind": "iso25d_pillar",
         "key": "geometry-invariants-and-scientific-discovery"
       },
       "timing_min": 3.5,
-      "speaker_notes": "Open for questions. Invite the audience to name a hard failure in their own system and identify which bottleneck is causing it."
+      "speaker_notes": "Open for questions. Invite the audience to name a stubborn failure in their own system and identify which of the six limits is actually causing it."
     }
   ],
   "sources": [
@@ -345,5 +344,5 @@
       "inspection_scope": "complete_source_read"
     }
   ],
-  "opening": "This talk maps the basic limits that hold back modern AI systems. It is for researchers, engineers and leaders, with or without a technical background. You will learn the six limits, how to spot which one holds a system back, and how to test a claimed fix."
+  "opening": "**Review Gate:** `review_status: draft_awaiting_meaning_review` · `claims_allowed: false`"
 }

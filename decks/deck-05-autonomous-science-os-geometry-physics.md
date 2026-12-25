@@ -1,145 +1,147 @@
 # Autonomous Science OS: Physical Laws Built In, and Direct Lab Tests
 
-> Getting more from small lab datasets with rotation rules, energy conservation and logs of failed runs.
+> Built-in rotation rules, energy conservation, and failed-run logs extract far more discovery from small lab datasets.
 >
-> This talk explains why AI programs for science break physical laws when lab data is scarce. It is for science, biology, materials and physics teams, with or without a machine-learning background. You will learn how built-in physical rules and records of failed experiments help, where they stop helping, and which test would prove the idea wrong.
+> This talk explains why standard AI programs break basic laws of physics when real lab measurements are scarce. It is for science, biology, materials, and physics teams, with or without a machine-learning background. You will learn why built-in symmetry rules and failed-experiment logs help, where they stop helping, and which test would prove the idea wrong.
 
 ---
-## 1. Autonomous Science OS: Physical Laws Built In
-*Deep Dive*
+## 1. Unconstrained Models Break Physics Whenever Lab Data Is Scarce
+*Overview · Science, Bio & Materials*
 
-**Rotation rules, energy conservation and failed-run logs get more from small lab datasets.**
+**Rotation rules, energy conservation, and failed-run logs keep discovery grounded in physical reality.**
 
-- Fundamental limit: too few examples. Real lab measurements are few and costly.
-- This talk covers 3 topics (Measured) and 10 trends with pinned evidence (Measured).
-- A laptop lab, `lab06_equivariant_wetlab_funnel`, tests the main idea. The talk also draws on 2 pinned papers (Measured).
-- Every claim here is still a draft awaiting human review: draft analysis awaiting human review, awaiting human sign-off.
+- Fundamental limit: too few real examples. Lab and furnace measurements cost too much to cover every angle and temperature.
+- This talk covers 3 frontier topics (Measured) and 10 evidence-pinned trends (Measured).
+- A laptop simulation tests failed-run filtering alongside 2 pinned research papers (Measured).
+- All claims here remain draft analyses awaiting human review before external citation.
 
-> **Speaker Notes:** Introduce Autonomous Science OS to science, biology, materials and physics teams. Autonomous Science OS is this project's platform plan for choosing and checking lab experiments. Start with the plain question: how do you learn physics from a small number of real measurements? Pinned evidence means each claim names its source file and a fingerprint code that shows the file has not changed.
-
----
-## 2. Unconstrained Models Break Basic Physics
-*Failure mode*
-
-**Why can building known physical symmetries and lab failures into a model beat collecting ten times more data?**
-
-- Problem: real lab experiments cost too much to measure millions of cases for every angle and temperature.
-- Why it is hard: outside the small set of molecules or states seen in training, unconstrained programs drift into impossible predictions.
-- Everyday words in the record: shape, turn, law, failed, furnace.
-
-> **Speaker Notes:** Standard AI programs treat a rotated molecule, a shifted weather map or a new temperature as a brand-new puzzle. They can break basic physical laws when they predict beyond past data. For example, they may create energy from nothing. They may also change their answer when an object only turns. A symmetry is a change, such as turning an object, that leaves the physics the same.
+> **Speaker Notes:** Introduce Autonomous Science OS to science, biology, materials, and physics teams. Start with the plain question: how can a model learn valid physics from a tiny number of expensive lab runs? Every claim in this talk is pinned to a verified local file and stays in draft status until human review.
 
 ---
-## 3. From Data-Hungry Models to Scarce Samples
-*Five Whys*
+## 2. Why Does Turning a Molecule Fool a Standard Model Trained on Raw Coordinates?
+*The Core Problem*
 
-**Five cause-and-effect steps, each one leading to the next.**
+**Unconstrained models treat a rotated molecule or a new temperature as a brand-new puzzle.**
 
-- First cause: such programs memorize raw positions. They miss the physical rules that stay true when an object turns or shifts.
-- Second cause: possible combinations of atoms and conditions grow explosively. Real lab tests take time and money.
-- Third cause: tiny breaks of energy or mass conservation add up each step until the numbers blow up.
-- Fourth cause: a built-in symmetry rule lets one real measurement teach every turned or shifted copy of the same object.
+- Why it fails: memorizing raw coordinates causes predictions to change when an object simply rotates or shifts in space.
+- Why it is hard: possible combinations of atoms and lab conditions grow explosively, while real lab tests take time and money.
+- Everyday words for this talk: shape, turn, law, failed, furnace.
 
-> **Speaker Notes:** The fifth why names the limit at the bottom: too few examples. Real lab measurements are sparse. So built-in physical rules and direct lab tests must guide the search. Conservation means a quantity, such as energy or mass, cannot appear or vanish.
-
----
-## 4. Built-In Symmetry Shrinks Data Needs
-*What works*
-
-**Building known physical rules into the program's structure limits its answers to physically valid ones.**
-
-- What changed: science AI pipelines now build rotation rules, shape-conservation rules and failed lab outcomes into the model and into experiment filters.
-- Direct cause: symmetry rules group all turned copies of a problem into one family. Logging failed lab attempts removes dead regions from the list of candidates.
-- Underlying rule: physical laws stay the same when a molecule turns. So a rotation rule built into the program teaches every angle from one real measurement.
-
-> **Speaker Notes:** Walk across the diagram from left to right. First, build known rules, such as rotation symmetry and energy conservation, into the program's structure. Rotation symmetry means the prediction turns exactly when the molecule turns. Energy conservation means energy cannot appear or vanish. Second, pair predictions with automated lab checks. Third, log every failed experiment along with the successes. This keeps the search tied to what real experiments show.
+> **Speaker Notes:** Standard AI models see a rotated molecule as an unfamiliar set of numbers unless they were shown every angle in training. Outside the small region of measured lab data, they drift into impossible predictions—creating energy from nothing or breaking mass balance. A symmetry is a change, such as turning an object, that leaves the underlying physical law unchanged.
 
 ---
-## 5. Benchmark Scores vs. Wet-Lab Synthesis
-*Lab vs. live*
+## 3. Why Ignoring Energy Conservation and Failed Runs Wastes Real Furnace Budgets
+*Deep Root-Cause Chain*
 
-**Main gaps across the 10 pinned trends in this area (Measured).**
+**Five direct cause-and-effect steps trace scientific drift to sparse lab examples.**
 
-- Long-Context Attention & Hardware Memory-Movement Walls: models that read long inputs, and the cost of moving their saved notes. Status: in use at companies. Limit: waiting for data to move.
-- Symmetry-Preserving & Geometric Priors for Molecules, Graphs & 3D Fields: building shape rules into models. Status: growing fast. Limit: too few examples.
-- Operator Lifting & State-Space Linearization of Nonlinear Systems: describing tangled system behaviour with straight-line rules in a larger space. Status: early. Limit: hard boundaries.
-- Sparse Symbolic & Equation Discovery from Noisy Measurements: finding short equations in noisy data. Status: in use at companies. Limit: what the data can tell.
+- Why 1: Why do standard predictors fail on new molecules? Because they memorize raw positions instead of rules that stay true under rotation.
+- Why 2: Why can teams not just run more lab tests? Because atomic combinations grow explosively while each real test costs time and money.
+- Why 3: Why do unconstrained simulations blow up over long runs? Because tiny errors in energy or mass add up every step until numbers explode.
+- Why 4: Why does building symmetry in save huge lab budgets? Because one real measurement teaches every rotated or shifted copy at once.
+- Why 5: Lab measurements are sparse, so built-in physical laws and direct pass-fail bench tests must guide every search.
 
-> **Speaker Notes:** Gap for long-context attention (`sha256:715a9984`). Direct links between all parts of the input stopped early words from fading and allowed parallel training. Inputs now grow to whole codebases and long agent logs. Moving the model's saved notes between memory levels then becomes the main wait. Gap for symmetry priors (`sha256:805b4054`). Exact symmetry cuts the data needed in 3D problems. But custom symmetry math often runs slower on standard chips than standard attention-based AI models. So teams trade scarce data against chip speed.
-
----
-## 6. Failed-Run Logs Double Discovery Yield
-*Measured proof*
-
-**Logging failed lab trials together with symmetry rules more than doubled hits per 100 furnace runs (Simulated).**
-
-- Hits per 100 furnace runs, filter trained only on successes: 15.2 (Simulated).
-- Hits per 100 furnace runs, filter trained on successes and failures: 33.4 (Simulated).
-- Gain in hits: 2.2x (Simulated).
-
-> **Speaker Notes:** Every number on this slide comes from a small laptop simulation. No real furnace was run. A furnace run is one attempt to make a new material by heating it. A hit is a run that gives the wanted material. The filter picks which candidates go to the furnace. Rerun it with `python3 labs/run_all_labs.py`; it gives the same numbers each time.
+> **Speaker Notes:** Walk through all five Whys. Notice how each step connects back to the scarcity of real measurements. Conservation means a quantity like total energy or total mass cannot appear out of nowhere or vanish during a simulated step.
 
 ---
-## 7. Closed-Loop Labs Tighten Predictors
-*Architecture*
+## 4. Built-In Symmetry and Failed-Run Logs Restrict Search to Valid Candidates
+*Direct Mechanism*
 
-**The plan builds rotation rules, shape invariants and failed lab results into how it picks experiments. The target is more than 2x the hits from scarce furnace and assay runs (Planning estimate).**
+**Building physical laws into the model's structure blocks impossible answers before a lab test runs.**
 
-- Live workspaces: `/labs`, `/evidence`.
-- Failure it avoids: training discovery models only on published successes and throwing away failed bench and furnace results.
-- Next 2-week target (Planning estimate): measure the hit gain from using failure labels to pick experiments. Also test SINDy equation recovery with symmetry filters at 12% noise (Planning estimate).
+- What changed: science pipelines now encode rotation rules, shape-preserving invariants, and failed lab outcomes directly into models and filters.
+- Direct cause: symmetry rules group all rotated copies of a molecule into one family, multiplying the reach of each real measurement.
+- Logging failed furnace and bench runs removes dead regions from the candidate list instead of repeating the same failure.
+- Underlying rule: physical laws do not depend on which way a lab bench faces, so models should not waste data relearning rotations.
 
-> **Speaker Notes:** Autonomous Science OS is this project's platform plan for lab discovery. An assay is a lab test that measures one property of a sample. A shape invariant is a property that stays the same when an object is stretched without tearing. SINDy is a method that finds short equations in measured data. A failure label marks a candidate that a real experiment rejected.
-
----
-## 8. When Hard Symmetry Constrains Too Much
-*Where it stops*
-
-**The direct cause and its limits, with no shortcuts.**
-
-- Where the rule stops: hard symmetry rules hurt when the real setting has hidden fields that break the symmetry. The model was not allowed to represent those fields.
-- Limit behind this boundary: too few examples.
-- Linked stress tests: 4 benchmarks recorded in this repo (Measured).
-
-> **Speaker Notes:** A built-in symmetry rule forbids the model from seeing anything that breaks the symmetry. If a hidden field in the real setting does break it, the model cannot learn that. Its predictions then go wrong in a fixed direction.
+> **Speaker Notes:** Walk through the mechanism step by step. First, encode rotation symmetry and energy conservation directly into the model structure. Second, pair predictions with automated lab checks. Third, record every failed experiment alongside every success so the filter learns which regions fail in the real furnace.
 
 ---
-## 9. When Unconstrained Models Win in Labs
-*Disproof test*
+## 5. Universities, Research Labs, and Companies Trade Scarce Data Against Chip Speed
+*Three-Angle Field Reality*
 
-**Test unconstrained models trained only on successes against symmetry-guided filters that also use failures. If they match on turned multi-step simulations and on real lab hit rates with small samples, this limit does not bind.**
+**Across 10 pinned trends (Measured), custom symmetry math saves lab data but runs slower on standard chips.**
 
-- Stop rule: drop failure-label filtering if the real hit gain is below 1.5x per 100 furnace runs (Planning estimate).
-- Review status: draft analysis awaiting human review. No claim here is approved yet.
+- Long-Context Attention and Memory-Movement Walls: models reading long sequences hit memory-wire waits. Status: in use at companies. Limit: waiting on data movement.
+- Symmetry-Preserving and Geometric Priors: building 3D shape rules into models. Status: growing fast. Limit: too few examples.
+- Operator Lifting and State-Space Linearization: expressing nonlinear dynamics in a larger linear space. Status: early. Limit: hard boundaries.
+- Sparse Equation Discovery from Noisy Measurements: finding short equations in noisy lab data. Status: in use at companies. Limit: missing information.
 
-> **Speaker Notes:** The disproof test uses small samples on purpose, because that is where the claim says built-in rules matter. If plain models trained only on successes do as well there, the claim is wrong. An unconstrained model has no physical rules built in.
-
----
-## 10. Closed-Loop Labs Cut Candidate Costs
-*2026–2031*
-
-**Forecast: by 2031, discovery labs may run closed loops. Predictors bound by physics would pair with automated lab benches that treat every failed run as useful training data.**
-
-- Forecast for 2027–2028: drug, battery and materials labs may combine symmetry-preserving models with automatic logs of failed experiments. The forecast says this would double real hit rates.
-- Forecast for 2028–2030, the next limit: physical lab speed may become the slowest step. That means making, measuring and describing real compounds, not generating candidates on computers.
-- Likely buyers: drug research groups, specialty chemical and battery-material companies, climate and weather forecasters, and aerospace and engineering simulation teams.
-- Market view: models trained only on public papers may become cheap and common.
-
-> **Speaker Notes:** Say plainly that this slide is a forecast and a market view, not a result. Possible products are discovery engines bound by physics, platforms for negative lab results, fast stand-in models for weather and fluids, and closed-loop synthesis planners. A closed loop means the results of each experiment choose the next experiment.
+> **Speaker Notes:** Universities prove that exact 3D symmetry cuts the number of training molecules needed. However, custom symmetry operations run slower on standard graphics chips than plain sequence models. Companies and research labs therefore trade scarce lab data against hardware speed depending on how costly each real experiment is.
 
 ---
-## 11. Full Scientific Discovery Whitepaper
-*Further reading*
+## 6. Laptop Simulation: Logging Failed Runs More Than Doubles Furnace Hit Rates
+*Measured Simulation Check*
 
-**Read the companion whitepaper on physical laws, symmetry, and automated labs.**
+**In our repeatable laptop simulation, training candidate filters on both passes and failures raised hits 2.2x (Simulated).**
 
-- Read the full guide: Why Baking Physical Laws Into Models Beats Blindly Scraping More Data.
-- Open all 10 trend packets (Measured) and the 2 pinned papers (Measured). A trend packet is the record file for one trend.
-- Run the laptop lab `lab06_equivariant_wetlab_funnel` on your own machine. It needs no graphics card.
-- Before anyone publishes a claim, complete human review in the review checklist.
+- Hits per 100 furnace runs, filter trained only on successes: 15.2 hits (Simulated).
+- Hits per 100 furnace runs, filter trained on both successes and failures: 33.4 hits (Simulated).
+- Physical hit-rate gain from logging failed runs: 2.2x per 100 furnace runs (Simulated).
 
-> **Speaker Notes:** Close with one concrete step. First, run `python3 labs/run_all_labs.py` and check that the lab numbers from this talk come back. Then pick one trend packet and complete its Meaning Review in the Workbench. Meaning Review is a person checking what a claim means before anyone may publish it. Take questions about real lab programs where scarce data or discarded failures slowed discovery.
+> **Speaker Notes:** Every number on this slide comes from a deterministic Python simulation on a standard laptop, not a physical furnace. Anyone can rerun it with `python3 labs/run_all_labs.py` and get the exact same numbers. A furnace run is one simulated synthesis attempt; a hit is an attempt that yields the target material.
+
+---
+## 7. Autonomous Science OS Unifies Symmetry Filters With Failed-Run Memory
+*Platform Architecture Plan*
+
+**Autonomous Science OS builds rotation rules, shape invariants, and failure labels into experiment selection (Planning estimate).**
+
+- Live studio workspaces: `/labs` and `/evidence`.
+- Failure avoided: training discovery models only on published successes while discarding failed bench and furnace results.
+- Near-term check (Planning estimate): measure hit-rate lift from failure labels and test sparse equation recovery at 12% measurement noise.
+
+> **Speaker Notes:** Autonomous Science OS is this project's blueprint for closed-loop scientific discovery. An assay is a lab test measuring one property of a sample; a shape invariant is a property that stays unchanged under smooth stretching without tearing. Keeping failed runs in the record prevents labs from repeatedly testing dead candidates.
+
+---
+## 8. Hard Symmetry Rules Fail When Hidden External Fields Break the Symmetry
+*Exact Scope & Boundary*
+
+**Built-in physical rules hurt accuracy whenever a real experiment breaks the assumed symmetry.**
+
+- Where the rule stops: if a real sample sits in an unmodeled magnetic field or directional flow, strict rotation symmetry blocks the model from learning it.
+- Binding limit behind this boundary: too few real examples to separate symmetric laws from hidden external fields.
+- Linked stress tests: 4 measured benchmarks recorded in this repository (Measured).
+
+> **Speaker Notes:** State the boundary clearly. A symmetry constraint forbids the model from representing any directional bias. When the real lab setup includes a hidden directional force or field that was omitted from the inputs, the constrained model will miss that effect in a systematic way.
+
+---
+## 9. Disproof Test: When Unconstrained Success-Only Models Would Prove This Thesis Wrong
+*Disproof Test & Stop Rules*
+
+**If unconstrained models trained only on successes match symmetry-guided failure-aware filters at small sample sizes, this limit does not bind (Planning estimate).**
+
+- Stop rule: drop failure-label filtering if real hit gain falls below 1.5x per 100 furnace runs (Planning estimate).
+- Review gate: all findings remain draft analyses awaiting human review before external citation.
+
+> **Speaker Notes:** The disproof test intentionally uses small sample sizes, because scarce lab data is where built-in rules should matter most. If plain models trained only on published successes perform just as well on rotated multi-step simulations and real furnace hit rates, then the sample-support thesis is proved wrong.
+
+---
+## 10. By 2031, Physical Lab Throughput Outweighs Computer Candidate Speed
+*Five-Year Outlook (2026–2031)*
+
+**Once symmetry-guided filters double hit rates, making and measuring real compounds becomes the slowest step (Planning estimate).**
+
+- 2027–2028 shift (Planning estimate): drug, battery, and materials teams pair symmetry-preserving models with automatic failed-run logs.
+- 2028–2030 bottleneck (Planning estimate): physical bench speed—synthesizing, heating, and characterizing real samples—limits progress more than compute.
+- Likely buyers: drug discovery groups, battery and specialty chemical firms, weather forecasters, and engineering simulation teams.
+- What becomes cheap: unconstrained models trained only on free public research papers.
+
+> **Speaker Notes:** Be clear that this is a 3-to-5-year planning estimate, not a measured result. Closed-loop discovery means each physical experiment's pass or fail result directly updates which candidate runs next, making private failed-run data a durable advantage.
+
+---
+## 11. Inspect the Full Guide and Run the Lab-Funnel Simulation Locally
+*Practical Next Steps*
+
+**Verify the failure-logging mechanism on a laptop before redesigning lab pipelines.**
+
+- Read the companion guide on why baking physical laws into models beats blindly scraping more data.
+- Inspect all 10 evidence-pinned trend records and 2 pinned research papers in the repository.
+- Run the lab-funnel laptop simulation locally with `python3 labs/run_all_labs.py` (no graphics card required).
+- Complete human Meaning Review on any trend record before citing its claims externally.
+
+> **Speaker Notes:** Close with concrete steps. First, run the laptop simulation locally to reproduce the 2.2x hit-rate lift. Second, inspect one trend record and complete its human Meaning Review. Open the floor for questions about lab discovery programs slowed down by scarce samples or unlogged failures.
 
 ---
 
-*Draft under human review (`review_status: draft_awaiting_meaning_review` · `claims_allowed: false`).*
+*Draft under human review.*

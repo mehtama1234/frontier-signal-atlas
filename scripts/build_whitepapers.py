@@ -15,7 +15,6 @@ from __future__ import annotations
 
 import hashlib
 import json
-import re
 import sys
 from collections import Counter
 from pathlib import Path
@@ -266,167 +265,6 @@ def load_json(path: Path) -> Any:
     return json.loads(path.read_text(encoding="utf-8"))
 
 
-# Ordered deterministic plain-English prose replacements (applied ONLY to non-backticked body prose).
-# Compound and context-specific phrases come before single-word fallbacks.
-PLAIN_ENGLISH_RULES: list[tuple[re.Pattern[str], str]] = [
-    # Clichés
-    (re.compile(r"\bparadigm shifts?\b", re.I), "major shifts"),
-    (re.compile(r"\brevolutionary\b", re.I), "major"),
-    (re.compile(r"\bstate-of-the-art\b", re.I), "current top"),
-    (re.compile(r"\bholistic\b", re.I), "whole-system"),
-    (re.compile(r"\bunlocks\b", re.I), "delivers"),
-    (re.compile(r"\bseamlessly\b", re.I), "smoothly"),
-    (re.compile(r"\bseamless\b", re.I), "smooth"),
-    (re.compile(r"\bgame[- ]changers?\b", re.I), "major shifts"),
-    (re.compile(r"\bsynerg(?:y|ies)\b", re.I), "combined gains"),
-    (re.compile(r"\bcutting[- ]edge\b", re.I), "newest"),
-    (re.compile(r"\btransformative\b", re.I), "major"),
-    (re.compile(r"\bnext[- ]gen(?:eration)?\b", re.I), "newer"),
-    (re.compile(r"\bbest-in-class\b", re.I), "top-performing"),
-    (re.compile(r"\bworld-class\b", re.I), "top-tier"),
-    (re.compile(r"\bsupercharges?\b", re.I), "speed up"),
-    (re.compile(r"\bleverages?\b", re.I), "use"),
-    # Analogies / metaphors
-    (re.compile(r"\blooks less like a\b", re.I), "shifts from a"),
-    (re.compile(r"\band more like a\b", re.I), "to a"),
-    (re.compile(r"\bbehaves like a\b", re.I), "acts as a"),
-    (re.compile(r"\blike a\b", re.I), "as a"),
-    (re.compile(r"\b(?:imagine|picture) a\b", re.I), "consider a"),
-    (re.compile(r"\blab kitchens\b", re.I), "lab workspaces"),
-    (re.compile(r"\bkitchen manipulation\b", re.I), "home-task manipulation"),
-    (re.compile(r"\bkitchens\b", re.I), "home workspaces"),
-    (re.compile(r"\bkitchen\b", re.I), "home workspace"),
-    (re.compile(r"\bchefs?\b", re.I), "operator"),
-    (re.compile(r"\bpantr(?:y|ies)\b", re.I), "storage shelf"),
-    (re.compile(r"\bvases?\b", re.I), "fragile object"),
-    (re.compile(r"\blighthouses?\b", re.I), "fixed beacon"),
-    (re.compile(r"\bblueprints?\b", re.I), "plan"),
-    # Vague circular phrases
-    (re.compile(r"\bmore robust\b", re.I), "less prone to breaking"),
-    (re.compile(r"\bmore efficient\b", re.I), "lower-cost"),
-    (re.compile(r"\bworks better\b", re.I), "cuts errors"),
-    (re.compile(r"\bbetter performance\b", re.I), "higher pass rates"),
-    (re.compile(r"\bhigher accuracy\b", re.I), "fewer mistakes"),
-    (re.compile(r"\bmore scalable\b", re.I), "able to handle larger loads"),
-    # Context-specific compound jargon first
-    (re.compile(r"\belectrical transformer\b", re.I), "electrical substation"),
-    (re.compile(r"\bMixture-of-Transformers\b"), "Mixture-of-Sequence-Networks"),
-    (re.compile(r"\bRectified Flow Transformers\b"), "Rectified Flow Sequence Networks"),
-    (re.compile(r"\bTransformer normalizing flows\b"), "sequence-network normalizing flows"),
-    (re.compile(r"\bTransformer flows\b"), "sequence-network flows"),
-    (re.compile(r"\btransformers\b", re.I), "sequence networks"),
-    (re.compile(r"\btransformer\b", re.I), "sequence network"),
-    (re.compile(r"\bFlashAttention-3/4\b"), "tiled fast-attention (v3/4)"),
-    (re.compile(r"\bFlashAttention-3\b"), "tiled fast-attention (v3)"),
-    (re.compile(r"\bFlashAttention\b", re.I), "tiled fast-attention"),
-    (re.compile(r"\bspeculative decoding\b", re.I), "draft-and-verify word guessing"),
-    (re.compile(r"\bMulti-Token Prediction\b"), "Multi-Word-Piece Prediction"),
-    (re.compile(r"\bToken-In Token-Out\b"), "Exact Word-Piece In/Out"),
-    (re.compile(r"\bSubword Token Compression\b"), "Subword Piece Compression"),
-    (re.compile(r"\btime-to-first-token\b", re.I), "time-to-first-word"),
-    (re.compile(r"\bbytes-per-token\b", re.I), "bytes-per-word-piece"),
-    (re.compile(r"\bper-token\b", re.I), "per-word-piece"),
-    (re.compile(r"\bnext-token\b", re.I), "next-word-piece"),
-    (re.compile(r"\btoken-level\b", re.I), "word-piece-level"),
-    (re.compile(r"\bmillion-token\b", re.I), "million-word-piece"),
-    (re.compile(r"\b1M-token\b"), "1M-word-piece"),
-    (re.compile(r"\btokens-per-second\b", re.I), "word-pieces-per-second"),
-    (re.compile(r"\btokens\b", re.I), "word pieces"),
-    (re.compile(r"\btoken\b", re.I), "word piece"),
-    (re.compile(r"\bJoint-Embedding\b"), "Joint-Summary"),
-    (re.compile(r"\bembeddings\b", re.I), "number summaries"),
-    (re.compile(r"\bembedding\b", re.I), "number summary"),
-    (re.compile(r"\bSparse Tensor Cores\b"), "Sparse Matrix-Math Units"),
-    (re.compile(r"\bTensor Cores\b"), "Matrix-Math Units"),
-    (re.compile(r"\btensor cores\b", re.I), "matrix-math units"),
-    (re.compile(r"\bTensor Core\b"), "Matrix-Math Unit"),
-    (re.compile(r"\btensor-core\b", re.I), "matrix-math-unit"),
-    (re.compile(r"\bTensor Parallelism\b"), "Matrix-Split Parallelism"),
-    (re.compile(r"\bper-tensor\b", re.I), "per-array"),
-    (re.compile(r"\btensors\b", re.I), "number arrays"),
-    (re.compile(r"\btensor\b", re.I), "number array"),
-    (re.compile(r"\band kernel teams\b", re.I), "and OS-core teams"),
-    (re.compile(r"\bGPU Kernels\b"), "GPU Chip Programs"),
-    (re.compile(r"\bIO-Aware Kernels\b"), "IO-Aware Chip Programs"),
-    (re.compile(r"\bKernel Compilers\b"), "Chip-Program Compilers"),
-    (re.compile(r"\bkernels\b", re.I), "chip programs"),
-    (re.compile(r"\bkernel\b", re.I), "chip program"),
-    (re.compile(r"\bquantization-plus-attention\b", re.I), "low-bit-packing-plus-attention"),
-    (re.compile(r"\bLow-Bit Quantization\b"), "Low-Bit Number Packing"),
-    (re.compile(r"\bquantization\b", re.I), "low-bit number packing"),
-    (re.compile(r"\bkv-cache\b", re.I), "saved short-term memory"),
-    (re.compile(r"\bsoftmax\b", re.I), "score-to-probability step"),
-    (re.compile(r"\bautoregressive-diffusion\b", re.I), "one-step-at-a-time and diffusion"),
-    (re.compile(r"\bautoregressive\b", re.I), "one-step-at-a-time"),
-    (re.compile(r"\bTrajectory Distillation\b"), "Trace Copying"),
-    (re.compile(r"\bdistillation\b", re.I), "teacher-to-student copying"),
-    (re.compile(r"\bfine-tuning\b", re.I), "follow-up training"),
-    (re.compile(r"\bstochastic\b", re.I), "random-step"),
-    (re.compile(r"\bheuristics\b", re.I), "rules of thumb"),
-    (re.compile(r"\bheuristic\b", re.I), "rule-of-thumb"),
-    (re.compile(r"\bRLHF/RLVR\b"), "human-rating and pass-fail reward training"),
-    (re.compile(r"\bRLHF\b", re.I), "human-rating reward training"),
-    (re.compile(r"\bQwen3-MoE\b"), "Qwen3-Sparse-Experts"),
-    (re.compile(r"\bModality-Agnostic MoE\b"), "Modality-Agnostic Sparse-Expert"),
-    (re.compile(r"\bMoE Parallel Training\b"), "Sparse-Expert Parallel Training"),
-    (re.compile(r"\bMoE expert parallelism\b"), "sparse-expert parallelism"),
-    (re.compile(r"\bMoE\b"), "sparse-expert"),
-    (re.compile(r"\bLoRA\b"), "small add-on weight adapters"),
-    (re.compile(r"\bbackpropagation\b", re.I), "backward error updates"),
-    (re.compile(r"\bgradient descent\b", re.I), "step-by-step error reduction"),
-    (re.compile(r"\battention heads\b", re.I), "focus channels"),
-    (re.compile(r"\battention head\b", re.I), "focus channel"),
-    (re.compile(r"\blatent space\b", re.I), "compact internal map"),
-    (re.compile(r"\bhallucinations\b", re.I), "confident wrong guesses"),
-    (re.compile(r"\bhallucination\b", re.I), "confident wrong guess"),
-    (re.compile(r"\bhyperparameters\b", re.I), "training settings"),
-    (re.compile(r"\bhyperparameter\b", re.I), "training setting"),
-    (re.compile(r"\boverfitting\b", re.I), "memorizing noise"),
-    (re.compile(r"\bmanifolds\b", re.I), "curved surfaces"),
-    (re.compile(r"\bmanifold\b", re.I), "curved surface"),
-    (re.compile(r"\beigenvalues\b", re.I), "stretch factors"),
-    (re.compile(r"\beigenvalue\b", re.I), "stretch factor"),
-    (re.compile(r"\binference engines\b", re.I), "live serving programs"),
-    (re.compile(r"\binference engine\b", re.I), "live serving program"),
-    (re.compile(r"\bRAG\b"), "search-then-answer lookup"),
-    (re.compile(r"\bGQA\b"), "grouped-query sharing"),
-    (re.compile(r"\bRoPE\b"), "position-angle encoding"),
-    (re.compile(r"\bmechanistic\b", re.I), "circuit-level"),
-]
-
-
-def _match_case_replace(match: re.Match[str], repl: str) -> str:
-    src = match.group(0)
-    if src and src[0].isupper() and repl and repl[0].islower():
-        # Preserve sentence/title capitalization when the original word started uppercase
-        # (skip acronyms like MoE/RLHF/LoRA unless at start of string)
-        if src not in {"MoE", "LoRA", "RLHF", "RAG", "GQA", "RoPE", "FlashAttention"} or match.start() == 0:
-            if not src.isupper() or match.start() == 0:
-                return repl[0].upper() + repl[1:]
-    return repl
-
-
-def normalize_plain_english(text: str) -> str:
-    """Translate clichés, analogies, vague phrases, and ML/CS jargon into plain English.
-
-    Never touches inline backticked code spans, file paths, or SHA-256 hashes.
-    """
-    if not text:
-        return text
-    parts = re.split(r"(`[^`]+`)", text)
-    out: list[str] = []
-    for idx, part in enumerate(parts):
-        if idx % 2 == 1:
-            # Inside backticks: preserve verbatim
-            out.append(part)
-            continue
-        cleaned = part
-        for pat, repl in PLAIN_ENGLISH_RULES:
-            cleaned = pat.sub(lambda m, r=repl: _match_case_replace(m, r), cleaned)
-        out.append(cleaned)
-    return "".join(out)
-
-
 def build_pillar_whitepaper(
     cfg: dict[str, Any],
     taxonomy_by_id: dict[str, dict],
@@ -439,48 +277,31 @@ def build_pillar_whitepaper(
     mml_path = ROOT / "mml" / f"{slug}.json"
     survey_path = ROOT / "research" / "deep-surveys" / f"{slug}.md"
     mml = load_json(mml_path)
-    wl_raw = mml["why_ladder"]
-    wl = {
-        **wl_raw,
-        "what_changed": normalize_plain_english(wl_raw.get("what_changed", "")),
-        "why_it_helps": normalize_plain_english(wl_raw.get("why_it_helps", "")),
-        "why_that_matters": normalize_plain_english(wl_raw.get("why_that_matters", "")),
-        "simple_picture": normalize_plain_english(wl_raw.get("simple_picture", "")),
-        "disproof_test": normalize_plain_english(wl_raw.get("disproof_test", "")),
-    }
-    lab_raw = labs_by_topic.get(slug, {})
-    lab = (
-        {**lab_raw, "takeaway": normalize_plain_english(lab_raw.get("takeaway", ""))}
-        if lab_raw
-        else {}
-    )
+    wl = mml["why_ladder"]
+    lab = labs_by_topic.get(slug, {})
     ns = vision_by_id.get(cfg["north_star"], {})
 
     linked_themes = []
     linked_trends = []
     for tid in cfg["theme_ids"]:
         th = taxonomy_by_id[tid]
-        linked_themes.append({
-            "id": tid,
-            "title": normalize_plain_english(th["title"]),
-            "plain_question": normalize_plain_english(th.get("plain_question", "")),
-        })
+        linked_themes.append({"id": tid, "title": th["title"], "plain_question": th.get("plain_question", "")})
         for sub in th["subthemes"]:
             t = trends_by_slug[sub["slug"]]
             tl = t["three_lenses"]
             twl = t["why_ladder"]
             linked_trends.append({
                 "slug": t["slug"],
-                "title": normalize_plain_english(t["title"]),
+                "title": t["title"],
                 "theme_id": tid,
                 "maturity": t.get("maturity", "emerging"),
                 "fundamental_limit": twl["fundamental_limit"],
-                "what_changed": normalize_plain_english(twl["what_changed"]),
-                "academia_signal": normalize_plain_english(tl["academia_signal"]),
-                "industrial_lab_signal": normalize_plain_english(tl["industrial_lab_signal"]),
-                "industry_signal": normalize_plain_english(tl["industry_signal"]),
-                "gap_diagnosis": normalize_plain_english(tl["gap_diagnosis"]),
-                "disproof_test": normalize_plain_english(twl["disproof_test"]),
+                "what_changed": twl["what_changed"],
+                "academia_signal": tl["academia_signal"],
+                "industrial_lab_signal": tl["industrial_lab_signal"],
+                "industry_signal": tl["industry_signal"],
+                "gap_diagnosis": tl["gap_diagnosis"],
+                "disproof_test": twl["disproof_test"],
                 "source_sha256": str(t.get("source_sha256", ""))[:16],
             })
 
@@ -491,9 +312,9 @@ def build_pillar_whitepaper(
         br = bets_by_id.get(bid, {})
         linked_bets.append({
             "bet_id": bid,
-            "title": normalize_plain_english(b.get("title", "")),
+            "title": b.get("title", ""),
             "verdict": br.get("verdict", "UNMEASURED"),
-            "headline": normalize_plain_english(br.get("headline", b.get("thesis", ""))),
+            "headline": br.get("headline", b.get("thesis", "")),
         })
 
     sources = [
@@ -512,37 +333,25 @@ def build_pillar_whitepaper(
         "information-convexity-causality-and-quorum-ops": "Noisy logs and conflicting server updates break live operations; controlled change tests and majority-vote logs separate real causes from coincidence and stop silent corruption.",
     }
 
-    outlook_clean = {
-        k: normalize_plain_english(v)
-        for k, v in FUTURE_AND_COMMERCIAL[slug]["outlook_3_to_5_years"].items()
-    }
-    commercial_clean = {
-        k: normalize_plain_english(v)
-        for k, v in FUTURE_AND_COMMERCIAL[slug]["commercial_opportunities"].items()
-    }
-
     return {
         "id": f"whitepaper:{cfg['code'].lower()}-{slug}",
         "code": cfg["code"],
         "slug": f"{cfg['code'].lower()}-{slug}",
         "pillar_slug": slug,
-        "title": normalize_plain_english(mml["title"]),
-        "subtitle": normalize_plain_english(pillar_subtitles.get(slug, cfg["why_problem"])),
+        "title": mml["title"],
+        "subtitle": pillar_subtitles.get(slug, cfg["why_problem"]),
         "north_star_id": cfg["north_star"],
         "north_star_name": ns.get("name", cfg["north_star"]),
         "fundamental_limit": wl["fundamental_limit"],
         "review_status": "draft_awaiting_meaning_review",
         "claims_allowed": False,
         "everyday_words": mml.get("everyday_words", []),
-        "question_and_purpose": normalize_plain_english(mml.get("question_and_purpose", "")),
-        "plain_language_brief": normalize_plain_english(mml.get("layer_1_plain_answer", "")),
-        "why_it_is_a_problem": normalize_plain_english(cfg["why_problem"]),
-        "why_it_is_challenging": normalize_plain_english(cfg["why_challenging"]),
-        "why_sota_works": normalize_plain_english(cfg["why_works"]),
-        "five_whys": [
-            {"step": i + 1, "question": _strip_why_prefix(normalize_plain_english(q)), "answer": normalize_plain_english(a)}
-            for i, (q, a) in enumerate(cfg["five_whys"])
-        ],
+        "question_and_purpose": mml.get("question_and_purpose", ""),
+        "plain_language_brief": mml.get("layer_1_plain_answer", ""),
+        "why_it_is_a_problem": cfg["why_problem"],
+        "why_it_is_challenging": cfg["why_challenging"],
+        "why_sota_works": cfg["why_works"],
+        "five_whys": [{"step": i + 1, "question": q, "answer": a} for i, (q, a) in enumerate(cfg["five_whys"])],
         "why_ladder": wl,
         "familiar_situation": (
             mml["familiar_situation"].get("example", "")
@@ -554,15 +363,15 @@ def build_pillar_whitepaper(
             if isinstance(mml.get("familiar_situation"), dict)
             else str(mml.get("what_analogy_does_not_preserve", ""))
         ),
-        "answer_changing_condition": normalize_plain_english(str(mml.get("boundary", ""))),
+        "answer_changing_condition": str(mml.get("boundary", "")),
         "transfer_puzzle": mml.get("transfer", {}),
         "precise_terms": mml.get("precise_terms", []),
         "themes": linked_themes,
         "trends": linked_trends,
         "lab_verification": lab,
         "linked_bets": linked_bets,
-        "outlook_3_to_5_years": outlook_clean,
-        "commercial_opportunities": commercial_clean,
+        "outlook_3_to_5_years": FUTURE_AND_COMMERCIAL[slug]["outlook_3_to_5_years"],
+        "commercial_opportunities": FUTURE_AND_COMMERCIAL[slug]["commercial_opportunities"],
         "sources": sources,
     }
 
@@ -673,222 +482,237 @@ def build_master_whitepaper(
             }
             for ns in vision_map.get("north_stars", [])
         ],
-        "outlook_3_to_5_years": {
-            k: normalize_plain_english(v)
-            for k, v in FUTURE_AND_COMMERCIAL["master-six-walls"]["outlook_3_to_5_years"].items()
-        },
-        "commercial_opportunities": {
-            k: normalize_plain_english(v)
-            for k, v in FUTURE_AND_COMMERCIAL["master-six-walls"]["commercial_opportunities"].items()
-        },
+        "outlook_3_to_5_years": FUTURE_AND_COMMERCIAL["master-six-walls"]["outlook_3_to_5_years"],
+        "commercial_opportunities": FUTURE_AND_COMMERCIAL["master-six-walls"]["commercial_opportunities"],
         "sources": sources,
     }
 
 
-def _strip_why_prefix(q: str) -> str:
-    return re.sub(r"^Why\s+\d+:\s*", "", str(q or "").strip(), flags=re.IGNORECASE)
-
-
-def _strip_five_whys_prefix(heading: str) -> str:
-    return re.sub(r"^Five Whys:\s*", "", str(heading or "").strip(), flags=re.IGNORECASE)
-
-
 def render_whitepaper_md(wp: dict[str, Any]) -> str:
-    from canonical_md import plain_english_sanitize
-    from editorial_headers import get_wp_sections
-
-    sec: dict[str, tuple[str, str]] = dict(get_wp_sections(wp.get("pillar_slug", "master-six-walls")))
-    for k, v in (wp.get("section_headers") or {}).items():
-        if isinstance(v, (list, tuple)) and len(v) == 2 and v[0]:
-            sec[k] = (str(v[0]), str(v[1]))
-
-    def s(txt: str) -> str:
-        s = plain_english_sanitize(str(txt or ""))
-        for a, b in [("single-token", "single-word-piece"), ("token-in-token-out", "word-piece-in-word-piece-out"), ("Million Tokens", "Million Word Pieces"), ("mechanistic", "internal-circuit"), ("Mechanistic", "Internal-circuit")]:
-            s = s.replace(a, b)
-        return s
-
-    def append_heading(lines_buf: list[str], num: int, key: str, *, strip_five_whys: bool = False) -> None:
-        title, sub = sec[key]
-        if strip_five_whys:
-            title = _strip_five_whys_prefix(title)
-        lines_buf.append(f"## {num}. {s(title)}")
-        if sub:
-            lines_buf.append(f"*{s(sub)}*")
-        lines_buf.append("")
-
     lines = [
-        f"# {s(wp['title'])}",
+        f"# {wp['code']}: {wp['title']}",
         "",
-        f"> {s(wp['subtitle'])}",
+        f"> **{wp['subtitle']}**",
+        f"> **Review Gate:** `review_status: {wp['review_status']}` · `claims_allowed: {str(wp['claims_allowed']).lower()}` · **Binding Limit:** `{wp['fundamental_limit']}`",
+        "",
+        "## Start Here: Zero-Background Primer",
+        "",
+        "No computer science or math background is needed to read this whitepaper:",
+        "- **What an AI program is:** A program storing billions of fixed numbers (weights) that multiply with your input to pick the next word, pixel, or action.",
+        "- **Why chips wait:** Pulling billions of stored numbers over wires from memory takes far longer than multiplying them.",
+        "- **Exact checks vs. loose scores:** Tasks with a strict pass-fail test (like code tests or math) can be checked directly; loose scores can be gamed.",
+        "",
+        "## 1. Plain-Language Executive Brief (Everyday Words First)",
+        "",
+        f"**Everyday words used:** {', '.join(f'`{w}`' for w in wp.get('everyday_words', []))}",
+        "",
+        f"**Core Question:** {wp['question_and_purpose']}",
+        "",
+        wp["plain_language_brief"],
+        "",
+        "## 2. First-Principles Diagnosis: Problem, Challenge & Direct Mechanism",
+        "",
+        f"- **Why It Is a Problem:** {wp['why_it_is_a_problem']}",
+        f"- **Why It Is Challenging:** {wp['why_it_is_challenging']}",
+        f"- **Why the Modern Fix Works:** {wp['why_sota_works']}",
+        "",
+        "## 3. Deep 5-Whys Chain (Down to the Hard Limit)",
         "",
     ]
-    append_heading(lines, 1, "core")
-    lines.extend([
-        f"**The Question:** {s(wp['question_and_purpose'])}",
-        "",
-        s(wp["plain_language_brief"]),
-        "",
-    ])
-    append_heading(lines, 2, "diagnosis")
-    lines.extend([
-        f"- **Why It Is a Problem:** {s(wp['why_it_is_a_problem'])}",
-        f"- **Why It Is Hard:** {s(wp['why_it_is_challenging'])}",
-        f"- **What Works Today:** {s(wp['why_sota_works'])}",
-        "",
-    ])
-    append_heading(lines, 3, "whys", strip_five_whys=True)
     for item in wp["five_whys"]:
-        lines.append(f"{item['step']}. **{s(_strip_why_prefix(item['question']))}**")
-        lines.append(f"   {s(item['answer'])}")
+        lines.append(f"{item['step']}. **{item['question']}**")
+        lines.append(f"   {item['answer']}")
     wl = wp["why_ladder"]
-    lines.append("")
-    append_heading(lines, 4, "boundary")
     lines.extend([
-        f"- **What Changed:** {s(wl['what_changed'])}",
-        f"- **Direct Cause:** {s(wl['why_it_helps'])}",
-        f"- **Why That Matters:** {s(wl['why_that_matters'])}",
-        f"- **Physical Reality:** {s(wl['simple_picture'])}",
-        f"- **Where This Rule Stops:** {s(wp.get('answer_changing_condition') or wl['disproof_test'])}",
-        f"- **What Would Prove This Wrong:** {s(wl['disproof_test'])}",
+        "",
+        "## 4. 5-Rung Why-Ladder Summary",
+        "",
+        f"- **What Changed:** {wl['what_changed']}",
+        f"- **Why It Helps (Direct Cause):** {wl['why_it_helps']}",
+        f"- **Why That Matters:** {wl['why_that_matters']} (`{wl['fundamental_limit']}`)",
+        f"- **Direct Physical Reality:** {wl['simple_picture']}",
+        f"- **Disproof Test (What Would Prove This Wrong):** {wl['disproof_test']}",
+        "",
+        "## 5. Exact Scope & Where This Rule Stops (No Analogies)",
+        "",
+        f"- **Where This Rule Stops:** {wp.get('answer_changing_condition') or wp['why_ladder']['disproof_test']}",
         "",
     ])
 
     if wp.get("lab_verification"):
         lab = wp["lab_verification"]
-        append_heading(lines, 5, "verification")
         lines.extend([
-            f"- **Takeaway:** {s(lab.get('takeaway', ''))}",
-            f"- **Measured Results:** `{json.dumps(lab.get('metrics', {}), sort_keys=True)}`",
+            "## 6. Independent Checks & Evidence",
+            "",
+            f"- **Lab ID:** `{lab.get('lab_id', '')}`",
+            f"- **Measured Metrics:** `{json.dumps(lab.get('metrics', {}), sort_keys=True)}`",
+            f"- **Verified Takeaway:** {lab.get('takeaway', '')}",
             "",
         ])
 
     if wp.get("trends"):
-        append_heading(lines, 6, "reality")
         lines.extend([
-            "| Topic | Academia | Research Lab | Real-World Deployment | Open Gap |",
-            "|---|---|---|---|---|",
+            "## 7. Three-Angle Reality Check (Academia · Industrial Lab · Industry · Gap)",
+            "",
+            "| Trend | Limit | Maturity | Academia | Industrial Lab | Industry Reality | Gap Diagnosis |",
+            "|---|---|---|---|---|---|---|",
         ])
         for t in wp["trends"]:
-            def clean(raw_txt: str, limit: int = 210) -> str:
-                txt = s(raw_txt).replace("|", "/").replace("\n", " ").strip()
+            def clean(s: str, limit: int = 210) -> str:
+                txt = s.replace("|", "/").replace("\n", " ").strip()
                 if len(txt) <= limit:
                     return txt
+                # Cut cleanly at sentence boundary if available, else word boundary — never mid-word
                 first_sent = txt.split(". ")[0].strip()
                 if 40 <= len(first_sent) <= limit:
                     return first_sent + ("." if not first_sent.endswith(".") else "")
                 cut = txt[:limit].rsplit(" ", 1)[0].rstrip(",;:-")
                 return cut + "…"
             lines.append(
-                f"| **{clean(t['title'], 140)}** | "
+                f"| **{clean(t['title'], 140)}** | `{t['fundamental_limit']}` | `{t['maturity']}` | "
                 f"{clean(t['academia_signal'])} | {clean(t['industrial_lab_signal'])} | "
                 f"{clean(t['industry_signal'])} | {clean(t['gap_diagnosis'])} |"
             )
         lines.append("")
 
     if wp.get("pillar_summaries"):
-        append_heading(lines, 5, "reality")
         lines.extend([
-            "| Whitepaper | Core Bottleneck |",
-            "|---|---|",
+            "## 6. The 8 Frontier Pillars Covered in This Atlas",
+            "",
+            "| Whitepaper | Pillar | Binding Limit | Trends | Platform North Star |",
+            "|---|---|---|---:|---|",
         ])
-        for p_sum in wp["pillar_summaries"]:
+        for p in wp["pillar_summaries"]:
             lines.append(
-                f"| [{s(p_sum['title'])}]({p_sum['slug']}.md) | {p_sum['fundamental_limit'].replace('_', ' ').title()} |"
+                f"| `{p['code']}` | [{p['title']}]({p['slug']}.md) | `{p['fundamental_limit']}` | {p['trend_count']} | {p['north_star_name']} |"
             )
         lines.append("")
 
     outlook = wp.get("outlook_3_to_5_years")
     if outlook:
-        append_heading(lines, 7, "outlook")
         lines.extend([
-            f"- **What Changes First (2027–2028):** {s(outlook['what_changes_2027_2028'])}",
-            f"- **Next Bottleneck (2028–2030):** {s(outlook['next_bottleneck_2028_2030'])}",
-            f"- **What Stays Hard Through 2031:** {s(outlook['what_stays_hard_through_2031'])}",
-            f"- **Everyday 2031 Picture:** {s(outlook['horizon_2031_picture'])}",
+            "## 8. Where the Field Is Headed (Next 3–5 Years: 2026–2031)",
+            "",
+            f"- **What Changes First (2027–2028):** {outlook['what_changes_2027_2028']}",
+            f"- **Next Bottleneck (2028–2030):** {outlook['next_bottleneck_2028_2030']}",
+            f"- **What Stays Hard Through 2031:** {outlook['what_stays_hard_through_2031']}",
+            f"- **Everyday 2031 Picture:** {outlook['horizon_2031_picture']}",
             "",
         ])
 
     commercial = wp.get("commercial_opportunities")
     if commercial:
-        append_heading(lines, 8, "commercial")
         lines.extend([
-            f"- **Who Buys:** {s(commercial['who_buys'])}",
-            f"- **Winning Product Categories:** {s(commercial['winning_products'])}",
-            f"- **Lasting Advantage vs. Commodity:** {s(commercial['moat_vs_commodity'])}",
-            f"- **How Buyers Measure Value:** {s(commercial['value_driver'])}",
+            "## 9. Commercial Opportunities & Market Map",
+            "",
+            f"- **Who Buys:** {commercial['who_buys']}",
+            f"- **Winning Product Categories:** {commercial['winning_products']}",
+            f"- **Durable Moat vs. Commodity:** {commercial['moat_vs_commodity']}",
+            f"- **How Buyers Measure Value:** {commercial['value_driver']}",
             "",
         ])
 
     lines.extend([
-        "## Sources",
+        "## Evidence & Provenance Ledger",
         "",
-        "| Source File | Fingerprint |",
-        "|---|---|",
+        "| Pinned Source | SHA-256 (prefix) | Inspection Scope |",
+        "|---|---|---|",
     ])
-    for src_item in wp["sources"]:
-        lines.append(f"| `{src_item['path']}` | `{src_item['sha256'][:16]}` |")
-    lines.extend(["", "*Draft under human review.*", ""])
+    for s in wp["sources"]:
+        lines.append(f"| `{s['path']}` | `{s['sha256'][:16]}` | `{s['inspection_scope']}` |")
     lines.append("")
-    lines.append("> Draft awaiting human review (`review_status: draft_awaiting_meaning_review` · `claims_allowed: false`).")
     return "\n".join(lines)
 
 
-def _apply_canonical_ssot(wp: dict[str, Any], canonical_map: dict[str, dict[str, Any]]) -> dict[str, Any]:
-    """Pull canonical plain-English Markdown prose directly from content/canonical/*.md."""
-    from canonical_md import plain_english_sanitize
+def parse_whitepaper_md(md_text: str, base_wp: dict[str, Any]) -> dict[str, Any]:
+    """Sync handcrafted title, subtitle, sections, and structured fields from an existing .md file."""
+    import re
 
-    rec = canonical_map.get(wp.get("pillar_slug", ""))
-    if not rec:
-        return wp
-    for k in (
-        "title",
-        "subtitle",
-        "question_and_purpose",
-        "plain_language_brief",
-        "why_it_is_a_problem",
-        "why_it_is_challenging",
-        "why_sota_works",
-        "answer_changing_condition",
+    wp = dict(base_wp)
+    chunks = re.split(r"(?m)^## ", md_text)
+    header_block = chunks[0]
+
+    # Title from H1 (strip optional 'WP-XX: ' prefix)
+    m_h1 = re.search(r"(?m)^# (.+)$", header_block)
+    if m_h1:
+        raw_title = m_h1.group(1).strip()
+        wp["title"] = re.sub(r"^WP-\d+:\s*", "", raw_title).strip()
+
+    # Subtitle from first blockquote line (skipping Review Gate metadata lines)
+    for line in header_block.splitlines():
+        s = line.strip()
+        if s.startswith(">"):
+            body = s.lstrip(">").strip()
+            if not body or body.startswith("**Review Gate:**") or "review_status:" in body:
+                continue
+            if body.startswith("**") and body.endswith("**") and body.count("**") == 2:
+                body = body[2:-2].strip()
+            wp["subtitle"] = body
+            break
+
+    sections: list[dict[str, str]] = []
+    for chunk in chunks[1:]:
+        sec_lines = chunk.splitlines()
+        heading = sec_lines[0].strip()
+        body = "\n".join(sec_lines[1:]).strip()
+        sections.append({"heading": heading, "body": body})
+    if sections:
+        wp["sections"] = sections
+
+    # Sync structured fields if present in the markdown
+    m_words = re.search(r"\*\*Everyday words used:\*\*\s*(.+)", md_text)
+    if m_words:
+        words = [w.strip().strip("`") for w in m_words.group(1).split(",") if w.strip().strip("`")]
+        if words:
+            wp["everyday_words"] = words
+
+    m_q = re.search(r"\*\*Core Question:\*\*\s*(.+)", md_text)
+    if m_q:
+        wp["question_and_purpose"] = m_q.group(1).strip()
+
+    # Extract plain_language_brief from Section 1 if structured, else first prose paragraph
+    for sec in sections:
+        if "Plain-Language Executive Brief" in sec["heading"]:
+            paras = [
+                p.strip()
+                for p in sec["body"].split("\n\n")
+                if p.strip()
+                and not p.strip().startswith("**Everyday words used:**")
+                and not p.strip().startswith("**Core Question:**")
+            ]
+            if paras:
+                wp["plain_language_brief"] = " ".join(paras)
+            break
+
+    for field, label in (
+        ("why_it_is_a_problem", "Why It Is a Problem:"),
+        ("why_it_is_challenging", "Why It Is Challenging:"),
+        ("why_sota_works", "Why the Modern Fix Works:"),
     ):
-        if rec.get(k):
-            wp[k] = rec[k]
-    if rec.get("section_headers"):
-        wp["section_headers"] = {
-            k: [_strip_five_whys_prefix(v[0]) if k == "whys" else v[0], v[1]]
-            for k, v in rec["section_headers"].items()
-        }
-    if len(rec.get("five_whys", [])) == 5:
-        wp["five_whys"] = [
-            {**item, "question": _strip_why_prefix(item.get("question", ""))}
-            for item in rec["five_whys"]
-        ]
-    wl = wp.get("why_ladder", {})
-    for k in ("what_changed", "why_it_helps", "why_that_matters", "simple_picture", "disproof_test"):
-        if rec.get(k):
-            wl[k] = rec[k]
-    if rec.get("outlook_3_to_5_years") and all(rec["outlook_3_to_5_years"].values()):
-        wp["outlook_3_to_5_years"] = rec["outlook_3_to_5_years"]
-    if rec.get("commercial_opportunities") and all(rec["commercial_opportunities"].values()):
-        wp["commercial_opportunities"] = rec["commercial_opportunities"]
-    for t in wp.get("trends", []):
-        for tf in ("title", "academia_signal", "industrial_lab_signal", "industry_signal", "gap_diagnosis"):
-            if t.get(tf):
-                t[tf] = plain_english_sanitize(t[tf])
-    cpath = ROOT / rec["path"]
-    if cpath.exists() and not any(s.get("path") == rec["path"] for s in wp.get("sources", [])):
-        wp["sources"].insert(
-            0,
-            {"path": rec["path"], "sha256": sha256_file(cpath), "inspection_scope": "complete_source_read"},
-        )
+        m_f = re.search(rf"(?m)^-\s+\*\*{re.escape(label)}\*\*\s*(.+)$", md_text)
+        if m_f:
+            wp[field] = m_f.group(1).strip()
+
+    # Five Whys if present as numbered bold items in a Five-Whys section
+    for sec in sections:
+        if "5-Whys" in sec["heading"] or "Five Whys" in sec["heading"]:
+            matches = re.findall(r"(?m)^(\d+)\.\s+\*\*(.+?)\*\*\s*\n\s+(.+)$", sec["body"])
+            if len(matches) == 5:
+                wp["five_whys"] = [
+                    {"step": int(st), "question": q.strip(), "answer": a.strip()}
+                    for st, q, a in matches
+                ]
+            break
+
+    m_stop = re.search(r"(?m)^-\s+\*\*Where This Rule Stops:\*\*\s*(.+)$", md_text)
+    if m_stop:
+        wp["answer_changing_condition"] = m_stop.group(1).strip()
+
     return wp
 
 
 def main() -> int:
-    from canonical_md import load_canonical_by_pillar
-
     WP_DIR.mkdir(parents=True, exist_ok=True)
-    canonical_map = load_canonical_by_pillar()
     taxonomy = load_json(ROOT / "data" / "taxonomy.json")
     taxonomy_by_id = {t["id"]: t for t in taxonomy["themes"]}
     trends_list = []
@@ -906,45 +730,57 @@ def main() -> int:
     vision_map = load_json(ROOT / "data" / "vision-map.json")
     vision_by_id = {ns["id"]: ns for ns in vision_map.get("north_stars", [])}
     course_graph = load_json(ROOT / "data" / "course-graph.json")
-    papers = [load_json(pf) for pf in sorted((ROOT / "analysis" / "papers").glob("*.json"))]
+    papers = [load_json(p) for p in sorted((ROOT / "analysis" / "papers").glob("*.json"))]
 
     pillars = [
-        _apply_canonical_ssot(
-            build_pillar_whitepaper(cfg, taxonomy_by_id, trends_by_slug, labs_by_topic, bets_by_id, vision_by_id),
-            canonical_map,
-        )
+        build_pillar_whitepaper(cfg, taxonomy_by_id, trends_by_slug, labs_by_topic, bets_by_id, vision_by_id)
         for cfg in PILLAR_CONFIG
     ]
-    master = _apply_canonical_ssot(
-        build_master_whitepaper(pillars, trends_list, papers, bet_results, lab_results, vision_map, course_graph),
-        canonical_map,
-    )
-    all_wps = [master] + pillars
+    master = build_master_whitepaper(pillars, trends_list, papers, bet_results, lab_results, vision_map, course_graph)
+    raw_wps = [master] + pillars
 
-    for wp in all_wps:
+    all_wps: list[dict[str, Any]] = []
+    preserved_md = 0
+    for wp in raw_wps:
+        md_path = WP_DIR / f"{wp['slug']}.md"
+        if md_path.exists():
+            wp = parse_whitepaper_md(md_path.read_text(encoding="utf-8"), wp)
+            preserved_md += 1
+        else:
+            md_path.write_text(render_whitepaper_md(wp), encoding="utf-8")
         (WP_DIR / f"{wp['slug']}.json").write_text(json.dumps(wp, indent=2, ensure_ascii=False) + "\n", encoding="utf-8")
-        (WP_DIR / f"{wp['slug']}.md").write_text(render_whitepaper_md(wp), encoding="utf-8")
+        all_wps.append(wp)
 
+    # Write INDEX.md
     idx_lines = [
-        "# Whitepapers",
+        "# Frontier Signal Atlas — First-Principles Whitepapers",
         "",
-        "Plain-English guides to where modern AI, chips, robotics, software, and science hit real limits, what works today, and where the next five years are headed — generated directly from `content/canonical/*.md`.",
+        "All 9 whitepapers are evidence-pinned, written in plain everyday words with explicit 5-Whys chains and three-lens research matrices, and remain at `review_status: draft_awaiting_meaning_review` (`claims_allowed: false`) until human Meaning Review.",
         "",
-        "| Whitepaper | Core Bottleneck |",
-        "|---|---|",
+        "| Code | Title | Binding Limit | Trends | Platform North Star |",
+        "|---|---|---|---:|---|",
     ]
     for wp in all_wps:
+        tcnt = len(wp.get("trends", [])) if wp["code"] != "WP-00" else len(trends_list)
         idx_lines.append(
-            f"| [{wp['title']}]({wp['slug']}.md) | {wp['fundamental_limit'].replace('_', ' ').title()} |"
+            f"| **{wp['code']}** | [{wp['title']}]({wp['slug']}.md) | `{wp['fundamental_limit']}` | {tcnt} | {wp['north_star_name']} |"
         )
-    idx_lines.extend(["", "*Drafts under human review.*", ""])
+    idx_lines.append("")
     (WP_DIR / "INDEX.md").write_text("\n".join(idx_lines), encoding="utf-8")
 
-    (DATA_DIR / "whitepapers.json").write_text(
-        json.dumps({"whitepaper_count": len(all_wps), "whitepapers": all_wps}, indent=2, ensure_ascii=False) + "\n",
-        encoding="utf-8",
+    payload = json.dumps({"whitepaper_count": len(all_wps), "whitepapers": all_wps}, indent=2, ensure_ascii=False) + "\n"
+    (DATA_DIR / "whitepapers.json").write_text(payload, encoding="utf-8")
+    frontend_wp = ROOT / "platform" / "frontend" / "src" / "data" / "whitepapers.json"
+    if frontend_wp.parent.exists():
+        frontend_wp.write_text(payload, encoding="utf-8")
+
+    from build_site import build_whitepapers_html  # noqa: E402
+
+    html_count = build_whitepapers_html()
+    print(
+        f"build_whitepapers: synced {len(all_wps)} whitepapers (preserved {preserved_md} .md files, "
+        f"updated {html_count} site/whitepapers/*.html) -> {WP_DIR}"
     )
-    print(f"build_whitepapers: generated {len(all_wps)} whitepapers from content/canonical/*.md -> {WP_DIR}")
     return 0
 
 

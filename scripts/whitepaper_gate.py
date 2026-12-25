@@ -134,10 +134,54 @@ def validate_decks() -> list[str]:
     return errors
 
 
+def validate_markdown_sources() -> list[str]:
+    """Validate handcrafted whitepapers/*.md and decks/*.md without requiring procedural boilerplate headings."""
+    errors: list[str] = []
+    wp_data = json.loads((ROOT / "data" / "whitepapers.json").read_text(encoding="utf-8"))
+    for wp in wp_data.get("whitepapers", []):
+        slug = wp.get("slug", "")
+        code = wp.get("code", slug)
+        md_path = ROOT / "whitepapers" / f"{slug}.md"
+        if not md_path.exists():
+            errors.append(f"{code}: missing markdown source whitepapers/{slug}.md")
+            continue
+        text = md_path.read_text(encoding="utf-8")
+        if not re.search(r"(?m)^#\s+\S+", text):
+            errors.append(f"{code}: whitepapers/{slug}.md missing H1 title")
+        h2_count = len(re.findall(r"(?m)^##\s+\S+", text))
+        if h2_count < 3:
+            errors.append(f"{code}: whitepapers/{slug}.md expected >= 3 H2 sections, found {h2_count}")
+        check_text(f"{code}.md", text, errors, check_circular=False)
+
+    dk_data = json.loads((ROOT / "data" / "decks.json").read_text(encoding="utf-8"))
+    for dk in dk_data.get("decks", []):
+        slug = dk.get("slug", "")
+        code = dk.get("code", slug)
+        md_path = ROOT / "decks" / f"{slug}.md"
+        if not md_path.exists():
+            errors.append(f"{code}: missing markdown source decks/{slug}.md")
+            continue
+        text = md_path.read_text(encoding="utf-8")
+        if not re.search(r"(?m)^#\s+\S+", text):
+            errors.append(f"{code}: decks/{slug}.md missing H1 title")
+        h2_count = len(re.findall(r"(?m)^##\s+\S+", text))
+        if h2_count < 10:
+            errors.append(f"{code}: decks/{slug}.md expected >= 10 H2 slides, found {h2_count}")
+        check_text(f"{code}.md", text, errors, check_circular=False)
+        for line in text.splitlines():
+            s = line.strip()
+            if s.startswith("- ") and (s.endswith("...") or s.endswith("…")):
+                errors.append(f"{code}.md: truncated bullet '{s[:50]}'")
+            if "0/0" in s:
+                errors.append(f"{code}.md: broken 0/0 count in '{s[:50]}'")
+    return errors
+
+
 def main() -> int:
     wp_errors = validate_whitepapers()
     dk_errors = validate_decks()
-    all_errors = wp_errors + dk_errors
+    md_errors = validate_markdown_sources()
+    all_errors = wp_errors + dk_errors + md_errors
     if all_errors:
         for e in all_errors:
             print("ERROR:", e, file=sys.stderr)

@@ -18,7 +18,7 @@
       "layout": "title",
       "kicker": "Product pitch",
       "title": "Frontier Signal Atlas: A First-Principles Layer for Reliable AI",
-      "subtitle": "Trends, courses and working checks turned into a review platform for companies.",
+      "subtitle": "*Product pitch*",
       "bullets": [
         "Plain-English research plus working check software for teams that run AI in production. First principles means reasoning from basic causes up.",
         "tracked research across the field. 7 Python prototypes (Measured), all passing (Simulated). 6 courses (Measured, counted on 2026-12-24).",
@@ -37,7 +37,7 @@
       "layout": "problem",
       "kicker": "The problem for companies",
       "title": "Why AI Spending Stalls Between Demo and Production",
-      "subtitle": "Teams buy bigger models for problems caused by six concrete limits.",
+      "subtitle": "*The problem for companies*",
       "bullets": [
         "Quiet errors in multi-step work force costly manual review. They also block launches in regulated fields.",
         "Serving bills grow because fast chips sit idle, waiting on narrow memory connections.",
@@ -56,7 +56,7 @@
       "layout": "before_after",
       "kicker": "Why current tools fail",
       "title": "Newsletters Give Opinions, Dashboards Give Noisy Scores",
-      "subtitle": "Neither proves cause. Buyers need a diagnosis linked to code that runs the check.",
+      "subtitle": "*Why current tools fail*",
       "bullets": [
         "Before: trend decks with no sources, marketing buzzwords and benchmark spreadsheets kept apart.",
         "After: each trend is checked from three sides, universities, research labs and companies, and carries a disproof test.",
@@ -75,7 +75,7 @@
       "layout": "north_stars",
       "kicker": "The product platform",
       "title": "One Atlas and Five Working Platform Engines",
-      "subtitle": "Each engine maps to one of the six limits that block company AI.",
+      "subtitle": "*The product platform*",
       "bullets": [
         "AtlasOS: a cause-and-effect test engine, a record of verified public sources and a queue for human review.",
         "FabricOS: a serving planner that starts from memory use. In the lab model, 4-bit packing cut the wait for one user by 4x (Simulated).",
@@ -94,7 +94,7 @@
       "layout": "chart",
       "kicker": "Working proof today",
       "title": "Already Built, Checked and Reproducible Offline",
-      "subtitle": "Each figure here is generated repeatably from local files.",
+      "subtitle": "*Working proof today*",
       "bullets": [
         "94 trend records in the topic map (Measured), the full guide series (Measured) and 7 slide decks (Measured). The site holds 8 deck PDFs and 9 whitepaper PDFs (Measured, counted on 2026-12-24).",
         "8 laptop labs that need no graphics chip (Measured), all passing (Simulated). Also 20 stress tests (Simulated).",
@@ -114,7 +114,7 @@
       "layout": "three_lens",
       "kicker": "Why now (2026–2031)",
       "title": "Value May Move to Checking and Review",
-      "subtitle": "As base models become interchangeable, value may move to reliability.",
+      "subtitle": "*Why now (2026–2031)*",
       "bullets": [
         "Year 1 (Planning estimate): regulated companies may require exact pass-fail checks, 4-bit serving plans and firewalls for tools.",
         "Year 3 (Planning estimate): checking steps, memory-first routers and physical safety limits may become standard parts of the system.",
@@ -133,7 +133,7 @@
       "layout": "iso25d",
       "kicker": "First markets across the fields",
       "title": "Company Buyers With Urgent Budget Problems",
-      "subtitle": "Start with checking and serving cost, then expand across the system.",
+      "subtitle": "*First markets across the fields*",
       "bullets": [
         "Software and security (AgentOS): lock down tool permissions for technology and security chiefs. In the code-checking lab, automatic checks cut escaped bugs by 50% (Simulated).",
         "Infrastructure (FabricOS): aims to cut serving bills by 3x–4x by fixing memory delays (Planning estimate). The lab shows the mechanism, not a customer bill.",
@@ -152,7 +152,7 @@
       "layout": "three_lens",
       "kicker": "Business model",
       "title": "Free Community Tier and Paid Company Tiers",
-      "subtitle": "Free research brings in users; companies pay for private review and programming interfaces.",
+      "subtitle": "*Business model*",
       "bullets": [
         "Free community tier: public whitepapers, slide decks, laptop labs and open human review.",
         "Team Pro at $49–$99 per seat per month (Planning estimate): private trend watchlists, custom three-view briefings and branded PDF exports.",
@@ -171,7 +171,7 @@
       "layout": "iso25d",
       "kicker": "Defensibility",
       "title": "Why a Pinned First-Principles Network Is Hard to Copy",
-      "subtitle": "Trust grows each time a claim is pinned, tested or challenged.",
+      "subtitle": "*Defensibility*",
       "bullets": [
         "Verified source trail: every claim links to public files and repeatable checks.",
         "Human review record: a public history of Accept, Revise, and Reject decisions builds trust over time.",
@@ -190,7 +190,7 @@
       "layout": "before_after",
       "kicker": "Sales and community path",
       "title": "Whitepapers and Decks Bring In Contributors and Buyers",
-      "subtitle": "Each talk, whitepaper and lab draws in engineers and leaders.",
+      "subtitle": "*Sales and community path*",
       "bullets": [
         "First, share: publish plain whitepapers and conference decks every week (Planning estimate).",
         "Second, engage: readers run Python labs of about 1 second (Assumed: the source reports it, not checked here). They file challenges in the review checklist.",
@@ -209,7 +209,7 @@
       "layout": "north_stars",
       "kicker": "Three-to-five-year plan",
       "title": "From Open Research Studio to a Company AI Checking Service",
-      "subtitle": "Milestones tied to adoption and recurring revenue.",
+      "subtitle": "*Three-to-five-year plan*",
       "bullets": [
         "Months 1–6 (Planning estimate): a hosted studio for many customers, sign-in through OAuth and single sign-on, and a public community human review launch.",
         "Months 6–12 (Planning estimate): the first 10 company design partners use AgentOS permission limits and FabricOS serving planners.",
@@ -228,7 +228,7 @@
       "layout": "does_not_show",
       "kicker": "Honest limits and partnership request",
       "title": "Limits Today and How to Partner",
-      "subtitle": "Every draft stays at `claims_allowed = false` until a person reviews it.",
+      "subtitle": "*Honest limits and partnership request*",
       "bullets": [
         "Honest limit: the current prototypes check core cause-and-effect mechanisms on an ordinary processor. They are not full-cluster benchmarks.",
         "As a design customer: run our 5 check engines against your real AI system (Measured).",

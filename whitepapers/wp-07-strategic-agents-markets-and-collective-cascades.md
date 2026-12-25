@@ -1,88 +1,103 @@
-# Automated Agents Copying Shared Signals Trigger Sudden Market Swings
+# WP-07: Why Smart Agents Copying Each Other Trigger Sudden Market Cascades
 
-> When hundreds of fast programs react to the same delayed prices or copy each other, small random bumps multiply into sudden crashes or synchronized price locks.
+> **When independent automated agents copy the same signals or crowd the same market, small local errors amplify into sudden system-wide swings.**
+> **Review Gate:** `review_status: draft_awaiting_meaning_review` · `claims_allowed: false` · **Binding Limit:** Gap between individual score and group goal
 
-## 1. Fast Mutual Reactions Turn Tiny Price Noise Into System-Wide Swings
-*Pricing, trading, or routing rules that look safe for one agent alone create sudden crashes or synchronized high prices at computer speed.*
+## How Automated Market Agents Interact at Computer Speed
 
-**The Question:** Why can individually sensible agents copying shared signals suddenly lock a whole market into a bad outcome?
+**Why can a group of individually sensible automated programs still break a shared market or network?**
 
-When every automated agent adjusts its price or bid by watching nearby agents, small random moves compound back and forth until the whole group shifts together. Unverified promises break whenever cutting corners pays more. Truthful clearing rules, held deposits, and early slowdown monitors stop runaway swings before lock-in.
+An AI program stores billions of fixed numbers that multiply with incoming signals to choose a price, bid, or routing decision. Moving those numbers from memory across chip wires takes far longer than multiplying them.
 
-## 2. Single-Agent Tests Hide Group Tipping Points Across Synchronized Programs
-*Why identical base models reacting to the same delayed price or demand feed move in lockstep.*
+When one program operates alone, a clear pass-or-fail test can check whether it chose well. When thousands of automated pricing, trading, or routing programs react to each other's outputs at computer speed, each program's choice changes the environment for every other program. Testing one program in isolation hides group tipping points that only appear when many agents act together.
 
-- **Why It Is a Problem:** When thousands of automated pricing, trading, or routing programs react to each other at computer speed, rules that look safe alone can trigger sudden jams, sharp price drops, or synchronized price fixing.
-- **Why It Is Hard:** Testing one program alone in a quiet room hides group tipping points. When many programs share the same stored weights or react to delayed market numbers, their moves align and amplify small shocks.
-- **What Works Today:** Enforcing truthful clearing rules, held security deposits, speed limits, and automatic pause switches aligns each program's payoff with group stability. Stress-testing whole groups together exposes sudden tipping points before live money or services are at risk.
+## Why Imitation Coupling and Unverified Claims Cause Collective Lock-In
 
-## 3. Why Individually Sensible Rules Still Destabilize Automated Markets
-*Tracing how fast mutual reactions and delayed price feeds turn small noise into sudden group failures.*
+**Why can smart agents watching each other suddenly lock an entire market into a bad outcome?**
 
-1. **Why can a group of well-tested pricing or routing programs crash a market together?**
-   Each program treats the rest of the market as fixed background. It ignores how its own price cut or order changes the next move of every other program watching the same feed.
-2. **Why do automated market crashes happen suddenly instead of building up slowly?**
-   When each agent reacts by moving slightly further than its neighbors, small random bumps multiply every round. Once linked reactions cross that amplification threshold, minor noise drives a rapid runaway swing.
-3. **Why do agents built from the same base program raise group crash risk?**
-   Programs built from the same stored weights share the exact same decision thresholds and errors. When a market signal crosses that threshold, hundreds of separate accounts buy, sell, or reprice in the same direction at once.
-4. **Why do delayed price feeds make automated market swings much wider?**
-   A program reading a 2-second-old shortage keeps buying even after supply has already caught up. By the time updated numbers arrive, the group has overshot far past the real balance point and swings hard the opposite way.
-5. **Why do unverified promises fail unless clearing rules and deposits enforce honest bids?**
-   Delayed feedback destabilizes timing while misaligned payoffs reward breaking cheap promises. Without truthful clearing rules, held deposits, and automatic pause switches, individually profitable moves push the whole group into crashes or locked high prices.
+When every agent adjusts its price or choice by watching its neighbors, small random fluctuations echo back and forth until the entire group snaps into lockstep. Free promises without financial stakes cannot hold trust when cutting corners pays more. Truthful auction clearing rules and early-warning slowdown monitors break the cascade before lock-in occurs.
 
-## 4. Automatic Market Pauses Cannot Predict Sudden Outside Supply Shocks
-*The exact multi-agent stress test that would disprove truthful clearing rules and slowdown brakes.*
+- **What goes wrong in practice:** Rules that look safe for one automated program alone trigger sudden traffic jams, sharp price crashes, or unintended price fixing when thousands of programs react together.
+- **Why single-agent testing misses it:** Testing one program in a quiet sandbox hides group tipping points, especially when many deployed agents share the same base model weights or read delayed market reports.
+- **How market rules and monitors fix it:** Clear clearing rules, held deposits, speed limits, and automatic pause switches align each program's payoff with group stability, while group simulations expose tipping points before live money is at risk.
 
-- **What Changed:** Modern multi-agent marketplaces replace unverified side promises with truthful clearing rules, held-deposit settlement, and slowdown monitors that watch how fast small price bumps fade.
-- **Direct Cause:** Truthful clearing rules make honest bidding the highest-payoff move, while tracking slower recovery times and wider swings spots group lock-in steps before a crash hits.
-- **Why That Matters:** It closes the payoff-mismatch gap where individually sensible automated moves cause collective crashes or synchronized high prices.
-- **Physical Reality:** If 500 pricing programs each cut prices 2% on a 1-second-old dip, their combined orders create a deeper dip before the first wave clears.
-- **Where This Rule Stops:** Early slowdown monitors can trigger false alarms or miss sudden outside demand shocks that did not build up through internal copying.
-- **What Would Prove This Wrong:** If unverified side-promise markets with copying agents maintain honest clearing and zero runaway price spikes without clearing rules or pause switches, this limit does not bind.
+## Five Causal Steps From Local Copying to Market-Wide Swings
 
-## 5. Measured Proof: Pacing Brakes and Diversity Damp Synchronized Volatility
-*Multi-agent simulations compare unconstrained fast-reacting bots against damped, rate-limited pools.*
+**Why do collective crashes happen suddenly rather than giving a gradual warning?**
 
-- **Takeaway:** As cross-agent imitation coupling approaches the critical threshold, lag-1 autocorrelation climbs steeply, providing an early warning before macroscopic lock-in.
-- **Measured Results:** `{"autocorrelation_rise": 0.719, "low_coupling_lag1_ac": 0.186, "near_critical_lag1_ac": 0.905}`
+1. **Why can a group of well-tested programs crash a market or network together?**
+   Each program treats other participants as fixed background, ignoring how its own move changes everyone else's next move.
+2. **Why do group crashes happen suddenly instead of slowly?**
+   Once linked reactions cross a feedback tipping point, small random noise pushes the whole group into a runaway swing.
+3. **Why do shared base models raise group risk?**
+   Programs built from the same stored numbers share the same blind spots and react in the exact same direction at once.
+4. **Why do delayed prices or reports make group swings worse?**
+   Programs keep pushing in the old direction after a shortage or surplus has already flipped, creating wild up-and-down cycles.
+5. **Why does this problem hit a hard limit that smarter individual bots cannot solve?**
+   Late feedback combined with a gap between individual payoff and group health destabilizes the crowd unless explicit clearing rules and automatic pauses damp the loop.
 
-## 6. Where Game Theory Proofs Meet High-Speed Automated Commerce
-*Comparing mechanism-design theory, lab multi-agent tests, and live marketplace risk controls.*
+## How Truthful Clearing Rules and Slowdown Monitors Prevent Cascades
 
-| Topic | Academia | Research Lab | Real-World Deployment | Open Gap |
-|---|---|---|---|---|
-| **Ad, Attention & Compute Auctions for Automated Bidders** | Academic mechanism design studies how payment rules shape strategic bidding, showing that single-item private-value second-price rules make truthful bidding weakly dominant while common values, budgets, and… | Economics and AI research groups build automated bidding agents and auction simulators to test how learning bidders behave under first-price, second-price, and quality-weighted ranking rules with repeated… | Digital ad exchanges and cloud spot-compute markets run automated real-time auctions combining bids with quality scores, reserve thresholds, and budget pacing, forcing advertisers and workload schedulers to… | Teams routinely cite textbook second-price truthfulness as if calling a platform an auction guarantees honesty, yet real ad and compute markets combine quality scores, multiple slots, shared uncertainty, and… |
-| **Costly Signaling vs. Cheap Talk in Agent Communication** | Game-theoretic communication models separate costly signaling (where an action reveals hidden type only if imitation costs more for weaker types) from cheap talk (where free messages convey coarse information… | Multi-agent AI labs test whether language program agents negotiating, debating, or delegating tasks exchange trustworthy natural-language messages or collapse into uninformative chatter and strategic bluffing… | Enterprise multi-agent orchestration frameworks often let agents pass free-text confidence claims or tool summaries across trust boundaries, discovering that unverified claims fail whenever an external vendor… | Builders treat agent-to-agent natural language as transparent information sharing, overlooking that free text is cheap talk: without aligned goals or a type-dependent cost (such as a stake, proof, or… |
-| **Repeated Play, Algorithmic Collusion & Reputation Enforcement** | Repeated-game theory (the Folk Theorem) proves that when players value future rounds enough and can monitor past actions, credible punishment threats can sustain a wide set of outcomes—from mutual cooperation… | Multi-agent trial-and-error learning and economic AI labs test autonomous pricing and trading agents in repeated environments, observing that adaptive agents can spontaneously learn retaliatory strategies that… | E-commerce marketplaces, dynamic pricing software, and automated agent ecosystems face a dual challenge: building reputation systems that deter one-shot cheating while monitoring for unintended tacit collusion… | Engineers often assume repeated interaction automatically produces healthy cooperation, ignoring that the exact same future-punishment mechanism sustains cartels and that noisy monitoring or short-term… |
-| **Critical Thresholds, Grokking & Emergent Order in Large Systems** | Statistical physics and ML theory study how purely local neighbor rules produce sudden global alignment once system size and interaction dimension cross a boundary, contrasting exact 2D Ising criticality (T_c… | Frontier training teams monitor delayed generalization and sharp capability jumps during large-scale pretraining and weight-decay runs, debating whether apparent step-changes reflect true critical phase… | Production model evaluators and capacity planners face abrupt reliability cliffs when scaling context, parameters, or agent counts, yet still extrapolate small-scale pilot curves linearly as if collective… | Academia has exact critical-boundary machinery for lattices like the 2D Ising grid, whereas industrial labs lack reliable finite-size order parameters for neural training, leaving industry unable to predict… |
-| **Coupled Synchronization & Systemic Cascades in Networks** | Nonlinear dynamics and network science analyze self-consistent coupling thresholds such as the Kuramoto model (K_c = 2/(pi*g(0))), showing how heterogeneous oscillators lock into a single rhythm through mutual… | Multi-agent simulation groups study how homogeneous language program agents, automated trading bots, and coordinated tool-use swarms unintentionally phase-lock their actions or retry storms when mutual… | Cloud infrastructure operators, power-grid engineers, and electronic market venues encounter sudden correlated outages and herd cascades when distributed controllers react to shared telemetry faster than local… | Academia derives exact lockstep thresholds for all-to-all single-hump frequency populations, while industrial systems run on sparse graphs with latency and multi-modal agent mixes where naive thresholds miss… |
-| **Global Topological Obstructions & Fixed-Point Guarantees** | Topology, game theory, and differential equations use fixed-point obstructions like Brouwer's theorem to prove that steady states or Nash equilibria must exist on closed convex domains without relying on any… | Multi-agent reinforcement learning and implicit-layer deep learning teams analyze whether continuous self-maps on bounded strategy or compact internal sets guarantee a stationary point, while confronting the… | Automated market makers, routing optimizers, and multi-agent control stacks frequently deploy iterative best-response or fixed-point solvers assuming a steady point is both present and reachable, only to see… | Academia's topological obstruction guarantees existence on hole-free closed domains such as a solid disk, but offers no constructive locator or convergence proof, leaving industrial labs and production solvers… |
+**Why does tracking step-to-step correlation warn operators before a synchronized swing hits?**
 
-## 7. By 2031, Automated Marketplaces Enforce Clearing Rules, Deposits, and Pause Switches
-*Platforms and regulators mandate verifiable speed limits, dispute logs, and liability caps for automated commerce.*
+- **What changed:** Multi-agent market systems replace unverified free-text negotiation with truthful clearing rules, verified settlement, and early-warning slowdown monitors.
+- **Direct causal mechanism:** Truthful pricing rules make honest reporting the highest-payoff move for each participant, while tracking rising step-to-step correlation and variance detects lockstep buildup several steps before a crash.
+- **Which hard limit this addresses:** It closes the gap between individual score-chasing and group stability where individually rational agents trigger collective failure or silent collusion.
+- **Concrete physical reality:** When hundreds of automated programs react to the exact same price signal at once, their combined orders amplify small changes into a sudden market swing unless slowed or cleared truthfully.
+- **What would prove this wrong:** If unverified free-text markets with coupled imitation agents sustained truthful clearing and zero cascade spikes without clearing rules or early-warning brakes, this limit would not bind.
 
-- **What Changes First (2027–2028):** Automated pricing, procurement, ad-bidding, and compute-scheduling agents spread rapidly, pushing platforms to add early synchronization monitors and automatic pause switches.
-- **Next Bottleneck (2028–2030):** Designing clearing rules that prevent independent agents from synchronizing into sudden price spikes, dry order books, or quiet price alignment becomes a core platform challenge.
-- **What Stays Hard Through 2031:** Whenever many fast agents react to the same shared signals, small feedback delays still trigger sudden group swings unless explicit dampers and commitment rules sit inside the market.
-- **Everyday 2031 Picture:** Digital marketplaces and cloud compute exchanges run with built-in stability meters, sealed-bid clearing rules, and automatic pause switches engineered for machine participants.
+## Where Early-Warning Cascade Monitors Stop Working
 
-## 8. Exchanges, Compute Markets, and Pricing Platforms Pay to Stop Flash Swings
-*Platform operators fund real-time synchronization monitors, deposit-backed clearing engines, and automatic pause controls.*
+**Why can a slowdown monitor misfire during a real-world market shock?**
 
-- **Who Buys:** Cloud compute exchanges, travel and retail pricing platforms, financial trading venues, supply-chain procurement networks, and multi-agent platform operators.
-- **Winning Product Categories:** Multi-agent stability monitors, truthful compute-auction engines, held-deposit clearing layers, and automatic crash-pause switches.
-- **Lasting Advantage vs. Commodity:** Simple bidding bots commoditize quickly; trusted clearinghouses and stability layers that keep entire agent markets from crashing build lasting network value.
-- **How Buyers Measure Value:** Buyers pay to prevent costly flash swings, bot-driven margin drops, and failed automated settlements.
+Early-warning indicators detect internal coupling building up over repeated rounds, so they can misfire or arrive too late during sudden external demand shocks that did not build up through agent-to-agent copying.
 
-## Sources
+## Evidence From Coupled-Agent Cascade Simulation
 
-| Source File | Fingerprint |
-|---|---|
-| `content/canonical/07-strategic-agents-markets-and-collective-cascades.md` | `7471eb61357e2a8a` |
-| `mml/strategic-agents-markets-and-collective-cascades.json` | `8ca8c5d257e9a6d2` |
-| `research/deep-surveys/strategic-agents-markets-and-collective-cascades.md` | `61c33d6ad284bf4a` |
+**Why does step-to-step correlation spike right before an agent group locks into a cascade?**
 
-*Draft under human review.*
+In a deterministic laptop simulation tracking coupled imitation agents as coupling strength approaches the critical threshold:
+- At low coupling, lag-1 autocorrelation (how strongly one step predicts the next) stayed low at 0.186.
+- Near the critical tipping point, lag-1 autocorrelation climbed to 0.905—a rise of 0.719—providing an observable early warning before macroscopic lock-in.
 
+## Where Game Theory, Research Labs, and Market Operators Disagree
 
-> Draft awaiting human review (`review_status: draft_awaiting_meaning_review` · `claims_allowed: false`).
+**Why do textbook auction and equilibrium proofs break down in live automated marketplaces?**
+
+| Area | Hard Limit | Current Stage | University Findings | Research Lab Practice | Company Reality | Where the Gap Sits |
+|---|---|---|---|---|---|---|
+| **Automated ad and compute auctions** | Score vs. real goal | Deploying | Single-item private-value second-price rules make honest bidding best, but shared uncertainty, budgets, and multiple slots break that guarantee. | Economics and AI groups build bidding simulators to test how learning bots behave under first-price, second-price, and quality-weighted rules. | Ad exchanges and cloud spot-compute markets run real-time auctions with quality scores, reserve floors, and budget pacing. | Teams cite textbook second-price honesty as if any auction guarantees truthfulness, ignoring that multi-slot quality weights and budgets invite strategic gaming. |
+| **Costly signals vs. unverified free text** | Missing information | Emerging | Game theory separates costly signals (where faking costs more for weak players) from unverified free text (which carries no reliable proof when goals conflict). | Multi-agent labs test whether negotiating AI agents share honest facts or slip into bluffing when payoffs diverge. | Enterprise frameworks let agents pass free-text confidence claims across trust boundaries, failing whenever an external vendor bot has opposing incentives. | Builders treat agent-to-agent chat as transparent sharing, forgetting that free text without a stake, proof, or penalty carries no guarantee of truth. |
+| **Repeated play and accidental price fixing** | Late feedback | Inflecting | Repeated-game theory proves that when players value future rounds and observe past moves, punishment threats can sustain either cooperation or cartels. | Multi-agent labs watch autonomous pricing bots in repeated games and find they spontaneously learn retaliatory strategies that hold prices high. | E-commerce marketplaces and dynamic pricing tools must deter one-shot cheating while monitoring for unintended tacit collusion among bots. | Engineers assume repeated play automatically produces healthy competition, ignoring that the exact same future-punishment logic sustains price-fixing cartels. |
+| **Sudden capability and order thresholds** | Hard boundary | Emerging | Physics theory shows how purely local neighbor rules produce sudden global alignment once interaction strength crosses a sharp boundary. | Training teams watch delayed generalization and sudden capability jumps during large runs, debating whether they reflect true phase transitions. | Evaluators and planners hit abrupt reliability cliffs when scaling context or agent counts after extrapolating small-pilot curves linearly. | Theory has exact threshold math for simple regular grids, whereas labs lack reliable early order metrics for complex neural systems. |
+| **Synchronized outages in coupled networks** | Late feedback | Inflecting | Network dynamics derives exact synchronization thresholds showing when diverse oscillators lock into a single rhythm through mutual observation. | Simulation groups study how homogeneous AI agents and trading bots unintentionally phase-lock their retries or orders when watching shared signals. | Cloud operators, power grids, and exchanges suffer sudden correlated outages and retry storms when distributed controllers react faster than local recovery. | Theory solves uniform all-to-all populations cleanly, while real systems run on sparse graphs with uneven delays where naive thresholds miss cascades. |
+| **Existence vs. finding steady states** | Hard boundary | Emerging | Fixed-point theorems prove that steady states or equilibrium strategies must exist on closed hole-free domains without giving a way to compute them. | Multi-agent learning teams test whether iterative solvers actually reach a steady point or cycle endlessly. | Automated market makers and routing optimizers deploy best-response loops assuming a steady state is reachable, only to see persistent cycling. | Mathematical existence guarantees on ideal closed sets offer no recipe to find the equilibrium or guarantee convergence in live software. |
+
+## How Multi-Agent Markets Evolve From 2026 to 2031
+
+**Why will digital exchanges add machine-specific circuit breakers over the next five years?**
+
+- **First shift (2027–2028):** Automated pricing, procurement, ad-bidding, and compute-scheduling agents become widespread, forcing platforms to add early-warning herding monitors and automatic pause switches.
+- **Next bottleneck (2028–2030):** Designing marketplace rules that stop independent agents from accidentally synchronizing into price spikes, liquidity freezes, or tacit collusion becomes a central platform challenge.
+- **What stays hard through 2031:** Whenever many fast agents react to the same shared signals, small feedback delays can still trigger sudden collective swings unless explicit dampers and commitment rules sit in the loop.
+- **Everyday 2031 operation:** Digital marketplaces and cloud compute exchanges run with built-in stability meters, sealed-bid clearing rules, and automatic circuit breakers designed specifically for machine participants.
+
+## Commercial Infrastructure for Multi-Agent Market Stability
+
+**Why do trusted clearinghouses and stability monitors capture lasting value over individual bidding bots?**
+
+- **Who buys:** Cloud compute marketplaces, e-commerce and travel pricing platforms, financial exchanges, supply-chain procurement networks, and multi-agent platform operators.
+- **Winning product categories:** Multi-agent market-stability monitors, truthful compute-auction engines, escrow and penalty-bond clearing layers, and automated cascade circuit breakers.
+- **Durable moat vs. commodity:** Simple bidding bots are easy to build and commoditize quickly; trusted clearinghouses and stability-monitoring layers that keep entire agent ecosystems from crashing capture network-effect value.
+- **How buyers measure value:** Buyers pay to prevent costly flash swings, bot-driven margin erosion, and failed automated trades.
+
+## Pinned Multi-Agent Market Sources and Draft Review Gate
+
+**Why are market-cascade findings held in draft status with source hashes attached?**
+
+Because multi-agent market claims involve fast-moving simulations and game-theoretic assumptions, pinning SHA-256 source fingerprints and keeping `claims_allowed: false` ensures human reviewers verify the exact mechanism before external use.
+
+| Pinned Source | SHA-256 (prefix) | Inspection Scope |
+|---|---|---|
+| `mml/strategic-agents-markets-and-collective-cascades.json` | `8ca8c5d257e9a6d2` | `complete_source_read` |
+| `research/deep-surveys/strategic-agents-markets-and-collective-cascades.md` | `491168332a6db29a` | `complete_source_read` |

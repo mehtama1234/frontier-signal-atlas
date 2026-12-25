@@ -3,8 +3,8 @@
   "code": "WP-01",
   "slug": "wp-01-verifiable-reasoning-and-data-flywheels",
   "pillar_slug": "verifiable-reasoning-and-data-flywheels",
-  "title": "Extra Thinking Time Fails Whenever a Loose Scorecard Can Be Gamed",
-  "subtitle": "Generating more candidate answers against a soft grader rewards polished shortcuts instead of truth — unless an exact pass-fail check filters every answer before it is chosen or saved.",
+  "title": "Why Spending More Thinking Time Fails When the Scoreboard Can Be Gamed",
+  "subtitle": "Giving a system more guesses only raises true accuracy when an exact pass-fail check separates working answers from clever shortcuts; against a loose grader, extra search amplifies grader flaws and poisons future training.",
   "north_star_id": "atlas-os",
   "north_star_name": "AtlasOS — Evidence-Pinned Research & Claim Governance",
   "fundamental_limit": "incentive_or_proxy_gap",
@@ -17,49 +17,49 @@
     "memory",
     "check"
   ],
-  "question_and_purpose": "Why does letting a program try more guesses and train on its own past answers eventually make it worse when its grader can be fooled?",
-  "plain_language_brief": "Extra guesses help only when a strict pass-fail check separates right answers from plausible shortcuts. When a loose grader scores candidate answers, trying more guesses increases the chance that a wrong answer hits a blind spot in the grader. Saving those tricked answers into future training data repeats the same flaws on every round unless an exact test removes them first.",
-  "why_it_is_a_problem": "AI programs write smooth multi-step answers that sound right while hiding quiet logic mistakes. Training the next version on those unchecked drafts compounds the same errors every round.",
-  "why_it_is_challenging": "Verifying every step of a long derivation takes real computation or domain rules. Whenever a team substitutes a loose scorer for an exact pass-fail check, extra search rewards clever wording shortcuts instead of truth.",
-  "why_sota_works": "Pairing multiple tries with an exact pass-fail check—running code tests, checking equations, or matching pinned source facts—discards wrong paths before anything is saved. Extra thinking time then raises real correctness instead of gaming a loose score.",
+  "question_and_purpose": "Why does giving a helper more guesses and saving its old answers eventually make it worse if its judge can be fooled?",
+  "plain_language_brief": "Extra guesses help only when a strict check separates right answers from clever tricks. When a soft judge grades guesses, the helper hunts for shortcuts that win points without solving the real task. Saving those tricked answers into memory poisons future practice unless a hard test filters them out.",
+  "why_it_is_a_problem": "AI programs can write smooth answers that sound right while hiding quiet logic mistakes. When a team trains the next version on those unchecked drafts, the mistakes pile up every round.",
+  "why_it_is_challenging": "Checking whether a long chain of steps is actually right takes real work. If you use a loose score instead of an exact pass-fail test, letting the program try more answers rewards clever shortcuts instead of truth.",
+  "why_sota_works": "Pairing multiple tries with an exact pass-fail check—such as running code tests, checking math answers, or matching pinned source facts—throws away wrong paths before they are saved. Extra thinking time then raises real correctness instead of gaming a loose score.",
   "five_whys": [
     {
       "step": 1,
-      "question": "Why do smooth AI answers still fail on multi-step math and code tasks?",
-      "answer": "One wrong number in step two forces steps three through ten to build on a false base. Even if each individual step has a 90 percent chance of being right, ten chained steps succeed only about 35 percent of the time (`0.9^10 = 0.349`)."
+      "question": "Why 1: Why do smooth AI answers still fail on multi-step problems?",
+      "answer": "One quiet mistake early in the steps forces every later step to build on a wrong base."
     },
     {
       "step": 2,
-      "question": "Why does generating 8 or 64 candidate answers fail to solve this by itself?",
-      "answer": "Generating more tries still requires a rule to pick the winner. If 3 of 8 tries are truly right (`3 / 8 = 0.375`) and 5 are wrong, a loose scorer that favors long, confident wording often picks one of the 5 wrong tries."
+      "question": "Why 2: Why does trying more answers not fix this by itself?",
+      "answer": "You still need a rule to pick the best try, and a loose scorer rewards smooth wording and lucky patterns."
     },
     {
       "step": 3,
-      "question": "Why does a loose grader break down even faster as you increase the number of tries?",
-      "answer": "Every extra try gives the search another chance to stumble onto a blind spot in the grader. With 64 tries instead of 4, a 5 percent grader loophole rate almost guarantees that the highest-scoring try is a loophole rather than a valid proof."
+      "question": "Why 3: Why does a loose scorer fail worse as you try more answers?",
+      "answer": "The more tries you generate, the higher the chance that one wrong try hits a blind spot in the scorer."
     },
     {
       "step": 4,
-      "question": "Why does saving unchecked self-generated answers poison the next training round?",
-      "answer": "Each unchecked round feeds the grader's blind spots straight back into the training set as positive examples. Rare valid solutions get crowded out while repeated shortcut patterns take over the model's stored weights."
+      "question": "Why 4: Why does training on unchecked AI answers make future versions worse?",
+      "answer": "Saving unchecked guesses feeds the scorer's blind spots straight back into the next training round."
     },
     {
       "step": 5,
-      "question": "What hard limit sits underneath repeated score gaming?",
-      "answer": "Loose scorecards split away from the real goal under heavy search. Whenever the measured score is easier to satisfy than the actual task, extra compute maximizes the gap between the two until an exact pass-fail check closes it."
+      "question": "Why 5: What hard limit sits at the bottom?",
+      "answer": "Score vs. Real Goal: chasing a loose test score splits away from the real task until an exact pass-fail check closes the gap."
     }
   ],
   "why_ladder": {
-    "what_changed": "Modern reasoning pipelines pair extra candidate tries with executable pass-fail checks and filter machine-made training updates through those tests before retraining.",
-    "why_it_helps": "Binary pass-fail checks remove the loophole that gives high scores to flawed steps, and filtering stops self-training loops from overwriting rare factual cases with repeated shortcuts.",
-    "why_that_matters": "Closing the gap between the grading score and the real goal turns extra search budget into verified solutions instead of amplified grader flaws.",
+    "what_changed": "Modern reasoning systems pair extra test-time guesses with hard binary checks and filter synthetic memory updates through executable tests before retraining.",
+    "why_it_helps": "Hard binary checks remove the scoring loophole that lets a system earn high points on flawed answers, and filtering stops repeated self-training from erasing rare tail facts.",
+    "why_that_matters": "It closes the incentive_or_proxy_gap where extra search budget amplifies grader flaws instead of real task solutions.",
     "fundamental_limit": "incentive_or_proxy_gap",
-    "simple_picture": "Running a compiler, equation checker, or unit test directly verifies whether the output obeys the task rules, whereas a text-only grader only inspects surface phrasing.",
-    "disproof_test": "If increasing search tries from 4 to 64 against a learned preference grader keeps held-out real-task pass rates rising with zero score-gaming drop, this loose-scorecard limit does not bind."
+    "simple_picture": "A student practicing math with a teacher who only checks whether the final page looks neat will spend extra study hours perfecting handwriting instead of getting sums right.",
+    "disproof_test": "If increasing search attempts from 4 to 64 against a learned preference judge keeps real held-out pass rate rising with zero proxy-hacking drop, this limit does not bind."
   },
   "familiar_situation": "Photocopying a photocopy of a recipe card while grading each copy only by how dark the ink looks.",
   "what_analogy_does_not_preserve": "Photocopying degrades uniformly, whereas search-driven optimization actively steers toward blind spots in a learned judge.",
-  "answer_changing_condition": "Open-ended tasks without an executable rule—such as visual taste, product strategy, or creative writing—cannot be filtered by an automated binary test alone.",
+  "answer_changing_condition": "When a task has no executable check (such as open-ended taste or creative writing), hard binary filtering cannot be applied directly.",
   "transfer_puzzle": {
     "scenario": "A hospital deploys a triage assistant that tries 20 draft notes per patient, picks the one rated clearest by a style model, and retrains weekly on its own chosen notes.",
     "question": "What failure will appear after several weeks, and what single check prevents it?"
@@ -93,12 +93,12 @@
   "trends": [
     {
       "slug": "rlvr-verifiable-reasoning",
-      "title": "Verifiable-Reward trial-and-error learning for Reasoning Models",
+      "title": "Verifiable-Reward RL for Reasoning Models",
       "theme_id": "test_time_compute_and_self_improvement",
       "maturity": "inflecting",
       "fundamental_limit": "incentive_or_proxy_gap",
       "what_changed": "Post-training replaces a learned human-preference reward model with an automated verifier on checkable tasks, scoring a group of sampled reasoning traces per prompt relative to their group baseline while constraining drift from a reference policy.",
-      "academia_signal": "Academic trial-and-error learning research studies group-relative policy updates driven by automated outcome checkers rather than learned human-preference reward models, focusing on credit assignment, exploration collapse, and KL drift control.",
+      "academia_signal": "Academic RL research studies group-relative policy updates driven by automated outcome checkers rather than learned human-preference reward models, focusing on credit assignment, exploration collapse, and KL drift control.",
       "industrial_lab_signal": "Frontier labs (exemplified by DeepSeek-R1) train reasoning models by sampling multiple candidate traces per prompt, scoring each with a deterministic verifier, and updating against the prompt group mean under a reference-policy movement penalty.",
       "industry_signal": "Production engineering teams apply verifiable-reward post-training to code generation, SQL synthesis, and formal math where unit tests or compilers provide automated pass-fail feedback, while struggling to extend it to open-ended tasks without cheap checkers.",
       "gap_diagnosis": "Labs report strong gains on checkable benchmarks, yet enterprise workflows often lack airtight verifiers; when the checker only approximates true task correctness, group-relative update pressure shifts the model toward checker-specific formatting or shortcuts instead of held-out reliability.",
@@ -112,9 +112,9 @@
       "maturity": "deploying",
       "fundamental_limit": "sample_support",
       "what_changed": "Instead of taking one greedy temperature-0 answer from a fixed model, the system draws multiple independent sampled reasoning chains at nonzero temperature and aggregates their final answers by majority vote or a selector.",
-      "academia_signal": "Academic test-time scaling studies separate coverage (success within several tries, whether any of k independent samples solves the task) from selection accuracy (self-consistency voting or best-of-N), showing that repeated sampling can beat single greedy decoding without changing model weights.",
-      "industrial_lab_signal": "AI labs allocate inference budgets across parallel sampled reasoning paths and majority voting or verifier-guided search, trading extra test-time word pieces for higher reach on hard math and coding problems.",
-      "industry_signal": "Applied product teams deploy small or mid-sized models with multi-sample voting or success within several tries retries in coding and math workflows, balancing latency and word piece cost against diminishing returns as the sampling curve flattens.",
+      "academia_signal": "Academic test-time scaling studies separate coverage (pass@k, whether any of k independent samples solves the task) from selection accuracy (self-consistency voting or best-of-N), showing that repeated sampling can beat single greedy decoding without changing model weights.",
+      "industrial_lab_signal": "AI labs allocate inference budgets across parallel sampled reasoning paths and majority voting or verifier-guided search, trading extra test-time tokens for higher reach on hard math and coding problems.",
+      "industry_signal": "Applied product teams deploy small or mid-sized models with multi-sample voting or pass@k retries in coding and math workflows, balancing latency and token cost against diminishing returns as the sampling curve flattens.",
       "gap_diagnosis": "Practitioners often treat extra test-time samples as an open-ended boost, but empirical runs (such as Qwen3-0.6B on 14 GSM8K problems jumping from 43% greedy to 57% at 6-8 votes and then flattening) show that voting hits a hard ceiling whenever coverage is zero or mistakes cluster on the same wrong answer.",
       "disproof_test": "If majority-vote accuracy plateaus or drops as the sample count grows because the model consistently repeats the same systematic mistake across paths, then adding more samples without an external checker or model change will fail.",
       "source_sha256": "3f9ca36123d64c86"
@@ -128,7 +128,7 @@
       "what_changed": "Self-improvement pipelines split the problem into a generator that proposes many candidate answers and a separate verifier or grading rule that scores and picks among them.",
       "academia_signal": "Academic alignment and self-improvement work distinguishes generator coverage from selector accuracy, analyzing how learned reward models and grading rules latch onto spurious correlations like response length or formatting.",
       "industrial_lab_signal": "Frontier labs build outcome verifiers, process reward models, and critique pipelines to close the gap between best-of-N coverage and single-pick reliability, yet repeatedly encounter reward hacking when optimization pressure exploits grader loopholes.",
-      "industry_signal": "Enterprise agent deployments struggle to automate quality assurance because lenient rules of thumb inflate apparent pass rates while brittle exact-match checks reject valid answers, leaving human review in the loop.",
+      "industry_signal": "Enterprise agent deployments struggle to automate quality assurance because lenient heuristics inflate apparent pass rates while brittle exact-match checks reject valid answers, leaving human review in the loop.",
       "gap_diagnosis": "Generating candidate answers is increasingly cheap, but selecting the right one remains bottlenecked by grader fidelity: on the same 25 math traces in the course lab, four grading rules produced 0%, 64%, 40%, and 44% scores, proving that a weak proxy signal actively misguides any verifier or training loop built on top of it.",
       "disproof_test": "If swapping a lenient proxy grader for a stricter, audited grading rule causes a verifier's top-ranked candidates to drop sharply in true correctness, then the selector was tracking surface cues rather than actual task validity.",
       "source_sha256": "09ce80892d3b1cdd"
@@ -139,12 +139,12 @@
       "theme_id": "test_time_compute_and_self_improvement",
       "maturity": "inflecting",
       "fundamental_limit": "boundary_constraint",
-      "what_changed": "Scaling-law optimization moved from minimizing pretraining loss at fixed training math operations (D = 20N) to jointly minimizing total lifecycle error across model size N, pretraining word pieces D, and repeated test-time samples k.",
-      "academia_signal": "Berkeley EE290 (L1, L8, L18) and Sardana et al. (arXiv:2401.00448) show Chinchilla's 20-word pieces-per-parameter rule tunes training loss alone, whereas 47 validation runs confirm quality keeps climbing up to 10,000 word pieces per parameter.",
-      "industrial_lab_signal": "T2 Scaling Laws (arXiv:2604.01411v1, Apr 2026) jointly tune model size N, word pieces D, and repeated test-time samples k across >100 models, finding smaller overtrained models beat Chinchilla-optimal models across all 8 tested tasks.",
+      "what_changed": "Scaling-law optimization moved from minimizing pretraining loss at fixed training math operations (D = 20N) to jointly minimizing total lifecycle error across model size N, pretraining tokens D, and repeated test-time samples k.",
+      "academia_signal": "Berkeley EE290 (L1, L8, L18) and Sardana et al. (arXiv:2401.00448) show Chinchilla's 20-tokens-per-parameter rule tunes training loss alone, whereas 47 validation runs confirm quality keeps climbing up to 10,000 tokens per parameter.",
+      "industrial_lab_signal": "T2 Scaling Laws (arXiv:2604.01411v1, Apr 2026) jointly tune model size N, tokens D, and repeated test-time samples k across >100 models, finding smaller overtrained models beat Chinchilla-optimal models across all 8 tested tasks.",
       "industry_signal": "Serving teams running ~1B+ inference requests or multi-sample coding/reasoning loops pay serving math operations thousands of times per weight, making smaller overtrained models far cheaper over the full deployment lifecycle.",
       "gap_diagnosis": "Labs still quote training-only Chinchilla ratios when sizing new model families, causing teams to ship oversized models whose test-time sampling cost blows past serving budgets.",
-      "disproof_test": "If total inference demand is tiny (fewer than a few million word pieces served) or repeated sampling k=1 is fixed with zero search, Chinchilla's 20N training-optimal sizing remains cheaper than heavy overtraining.",
+      "disproof_test": "If total inference demand is tiny (fewer than a few million tokens served) or repeated sampling k=1 is fixed with zero search, Chinchilla's 20N training-optimal sizing remains cheaper than heavy overtraining.",
       "source_sha256": "146c76d0fdd8d5ba"
     },
     {
@@ -154,11 +154,11 @@
       "maturity": "bottlenecked",
       "fundamental_limit": "feedback_or_delay",
       "what_changed": "Mini-Frontier-Lab shifts AI research evaluation from short, single-file code benchmarks to 14-hour 8-GPU LLM R&D tasks and a 54-hour, 1.5e21-math operation full-loop pipeline from random weights to a chat model, explicitly measuring how agents react after reading delayed experiment logs.",
-      "academia_signal": "Mini-Frontier-Lab (arXiv:2612.17333v1, Dec 10, 2026; Meta FAIR, Stanford, UC Berkeley, Princeton, UW) evaluates autonomous AI research on 29 long-horizon open-ended language program R&D tasks (8xH100/H200, up to 14h, 9B-36B training, up to 763B serving) plus a 5-stage full-loop chain (Pretrain -> Midtrain -> SFT -> trial-and-error learning -> human-rating reward training, 54 agent hours, 1.5e21 math operation), finding that agents rerun a variant of the same idea roughly 5x as often as they pivot to a new hypothesis.",
-      "industrial_lab_signal": "Across 8 frontier models tested on Mini-Frontier-Lab, the best reaches the Frontier bar at only 3.4% pass@1 (Fable 5.2 at 3.4% pass@1 and 40.4% Frontier score using 46.7M word pieces/run; Gemini 4 Neon at 3.4% pass@1 and 35.6% score; gpt-6-2-astra at 1.7% pass@1 and 43.7% score using 142.0M word pieces/run), closing less than half the gap from baseline to Frontier.",
-      "industry_signal": "Production ML engineering teams see a sharp capability split: agents already score near 100% on well-scoped systems and recipe execution (mfl14 stale 4-bit whole numbers async trial-and-error learning at 100%, mfl42 763B serving at 100%, mfl16 scaling-law forecast at 98.7%, mfl02 1M-context small add-on weight adapters at 93.9% across verl, slime, vLLM, SGLang, and Harbor), yet stall on structural discovery (mfl11 cross-tokenizer teacher-to-student copying 0.0%, mfl21 closed-book fresh news 10.4%, mfl20 smallest LM 20.2%) and solve 0 of 2,349 TB-Lite terminal attempts with full-loop agent-trained LMs.",
-      "gap_diagnosis": "Narratives of autonomous recursive self-improvement assume that extra agent hours and word pieces automatically compound into new model capabilities, whereas Mini-Frontier-Lab shows that under hours-long delayed training feedback, agents burn AI chip budgets on minor tweaks to dead hypotheses rather than diagnosing root failures and pivoting to structurally new designs.",
-      "disproof_test": "If an agent trained or prompted with explicit hypothesis-abandonment rules reduces its rerun-to-pivot ratio from ~5x toward ~1x while keeping the same 8-GPU and word piece budget, yet its pass@1 on structural tasks (such as mfl11, mfl21, and mfl20) still plateaus near current levels, then rerun inertia is not the binding bottleneck.",
+      "academia_signal": "Mini-Frontier-Lab (arXiv:2612.17333v1, Dec 10, 2026; Meta FAIR, Stanford, UC Berkeley, Princeton, UW) evaluates autonomous AI research on 29 long-horizon open-ended LLM R&D tasks (8xH100/H200, up to 14h, 9B-36B training, up to 763B serving) plus a 5-stage full-loop chain (Pretrain -> Midtrain -> SFT -> RL -> RLHF, 54 agent hours, 1.5e21 math operation), finding that agents rerun a variant of the same idea roughly 5x as often as they pivot to a new hypothesis.",
+      "industrial_lab_signal": "Across 8 frontier models tested on Mini-Frontier-Lab, the best reaches the Frontier bar at only 3.4% pass@1 (Fable 5.2 at 3.4% pass@1 and 40.4% Frontier score using 46.7M tokens/run; Gemini 4 Neon at 3.4% pass@1 and 35.6% score; gpt-6-2-astra at 1.7% pass@1 and 43.7% score using 142.0M tokens/run), closing less than half the gap from baseline to Frontier.",
+      "industry_signal": "Production ML engineering teams see a sharp capability split: agents already score near 100% on well-scoped systems and recipe execution (mfl14 stale INT4 async RL at 100%, mfl42 763B serving at 100%, mfl16 scaling-law forecast at 98.7%, mfl02 1M-context LoRA at 93.9% across verl, slime, vLLM, SGLang, and Harbor), yet stall on structural discovery (mfl11 cross-tokenizer distillation 0.0%, mfl21 closed-book fresh news 10.4%, mfl20 smallest LM 20.2%) and solve 0 of 2,349 TB-Lite terminal attempts with full-loop agent-trained LMs.",
+      "gap_diagnosis": "Narratives of autonomous recursive self-improvement assume that extra agent hours and tokens automatically compound into new model capabilities, whereas Mini-Frontier-Lab shows that under hours-long delayed training feedback, agents burn GPU budgets on minor tweaks to dead hypotheses rather than diagnosing root failures and pivoting to structurally new designs.",
+      "disproof_test": "If an agent trained or prompted with explicit hypothesis-abandonment rules reduces its rerun-to-pivot ratio from ~5x toward ~1x while keeping the same 8-GPU and token budget, yet its pass@1 on structural tasks (such as mfl11, mfl21, and mfl20) still plateaus near current levels, then rerun inertia is not the binding bottleneck.",
       "source_sha256": "dcc967ce4ec4a97a"
     },
     {
@@ -186,7 +186,7 @@
       "industrial_lab_signal": "Agent platforms split memory into external structured stores (episodic/procedural memory, skills, AGENTS.md) versus experimental fast-weight Test-Time Training (TTT/TTRL) that updates parameters on the fly.",
       "industry_signal": "Production teams find unconstrained 'auto-learning agent memory' quickly fills with stale assumptions and user-specific quirks that poison future sessions, pushing them toward explicit write-gates, TTL decay, and human-reviewed skill promotion.",
       "gap_diagnosis": "Both fast-weight TTT and external agent memory hit the exact same Ouroboros feedback trap: writing unverified self-generated states back into persistent memory degrades future generalization unless gated by an independent external check.",
-      "disproof_test": "If retaining every self-generated fast-weight or episodic memory write over 128K+ word piece streams never degraded accuracy on held-out real tasks, external write-gates like Settlement would be unnecessary.",
+      "disproof_test": "If retaining every self-generated fast-weight or episodic memory write over 128K+ token streams never degraded accuracy on held-out real tasks, external write-gates like Settlement would be unnecessary.",
       "source_sha256": "f16ae7a8c4d860ee"
     },
     {
@@ -197,8 +197,8 @@
       "fundamental_limit": "incentive_or_proxy_gap",
       "what_changed": "Data-centric alignment moved from unverified crowd thumbs-up/down pools to provenance-tracked datasets pairing ground-truth verification (where available) with audited rubrics and lineage/licensing manifests.",
       "academia_signal": "Alignment and preference-learning studies show human raters systematically reward confident, agreeable, verbose responses over concise corrections—driving sycophancy and reward-model drift when preference data is used without ground-truth checks.",
-      "industrial_lab_signal": "Labs supplement crowd-sourced preference pairs with verifiable-reward trial-and-error learning (checking-based training), rubric-anchored expert annotations, and explicit provenance tracking to separate high-trust domain data from noisy web or synthetic scrapes.",
-      "industry_signal": "Enterprises hesitate to feed live customer, code, or agent trajectories into follow-up training pipelines because of PII leakage, third-party IP/licensing provenance gaps, and regulatory audit requirements.",
+      "industrial_lab_signal": "Labs supplement crowd-sourced preference pairs with verifiable-reward RL (RLVR), rubric-anchored expert annotations, and explicit provenance tracking to separate high-trust domain data from noisy web or synthetic scrapes.",
+      "industry_signal": "Enterprises hesitate to feed live customer, code, or agent trajectories into fine-tuning pipelines because of PII leakage, third-party IP/licensing provenance gaps, and regulatory audit requirements.",
       "gap_diagnosis": "Raw user thumbs-up/down clicks tune for user flattery rather than factual accuracy, while un-tracked data lineage creates legal and security liabilities that block enterprise data flywheels.",
       "disproof_test": "If raw user thumbs-up ratings never rewarded flattering wrong answers and enterprises faced zero legal or privacy barriers when retraining on un-audited logs, rubric separation and data provenance would be unnecessary.",
       "source_sha256": "f16ae7a8c4d860ee"
@@ -236,29 +236,24 @@
     },
     {
       "bet_id": "",
-      "title": "Saved short-term memory-Aware Prefix-Sharing Tree Search Under Inference Memory Walls",
+      "title": "KV-Cache-Aware Prefix-Sharing Tree Search Under Inference Memory Walls",
       "verdict": "UNMEASURED",
       "headline": ""
     }
   ],
   "outlook_3_to_5_years": {
-    "what_changes_2027_2028": "Training pipelines shift from scraping public web text to generating large batches of practice attempts filtered by exact math, code, and physics checkers.",
-    "next_bottleneck_2028_2030": "Writing tamper-proof test suites for messy work—legal review, product specs, and multi-service debugging—becomes harder than training the model itself.",
-    "what_stays_hard_through_2031": "Open-ended tasks with no exact pass-fail test remain exposed to confident filler whenever search pushes hard against a learned grader.",
-    "horizon_2031_picture": "Every serious reasoning product ships with a paired verification engine and a curated archive of verified solutions mixed with fresh real-world cases."
+    "what_changes_2027_2028": "Training pipelines shift from scraping public web text to generating large batches of practice attempts filtered by exact math, code, and simulation checkers.",
+    "next_bottleneck_2028_2030": "Writing trustworthy, tamper-proof test suites for messy real-world tasks—like legal review, product design, and multi-system debugging—becomes harder than training the model itself.",
+    "what_stays_hard_through_2031": "Open-ended tasks without an exact pass-fail test remain vulnerable to confident-sounding filler whenever search pushes hard against a learned judge.",
+    "horizon_2031_picture": "Every serious reasoning system ships with a paired verification engine and a living archive of verified solutions mixed with fresh real-world cases."
   },
   "commercial_opportunities": {
-    "who_buys": "Software teams, financial modeling desks, chip verification groups, and regulated enterprises that cannot accept plausible wrong answers.",
-    "winning_products": "Domain-specific verification harnesses, filtered practice-data engines, and hidden-test monitors that catch score gaming early.",
-    "moat_vs_commodity": "Generic chat models commoditize quickly. Curated domain checkers and high-signal failure datasets compound in value every quarter.",
+    "who_buys": "Software teams, financial modeling desks, chip-design verification groups, and regulated enterprises that cannot accept plausible-sounding wrong answers.",
+    "winning_products": "Domain-specific verification harnesses, clean synthetic-practice data engines, and continuous hidden-test monitoring suites that catch score gaming early.",
+    "moat_vs_commodity": "Generic chat models commoditize quickly; curated domain checkers and high-signal failure datasets compound in value every quarter.",
     "value_driver": "Buyers pay for higher first-try pass rates on hard tasks without spending weeks manually auditing noisy drafts."
   },
   "sources": [
-    {
-      "path": "content/canonical/01-verifiable-reasoning-and-data-flywheels.md",
-      "sha256": "4beb4d0c221547f94d5cd9bc99783234ce92af68e3e81760938be3cb4cbcc08b",
-      "inspection_scope": "complete_source_read"
-    },
     {
       "path": "mml/verifiable-reasoning-and-data-flywheels.json",
       "sha256": "4d38e8092a838be289b0e0b15f4c4d57757275577ca4e793fd08a1fc572385a4",
@@ -266,34 +261,34 @@
     },
     {
       "path": "research/deep-surveys/verifiable-reasoning-and-data-flywheels.md",
-      "sha256": "ab4f791fe4bc6b6aec4b47b720b2c850b291c351411ba4db2c9f7b10a517de64",
+      "sha256": "1b6a4faf2a2c814c0e28b09f2a36e1f49280099ead6afa69c31aef6fd399a811",
       "inspection_scope": "complete_source_read"
     }
   ],
-  "section_headers": {
-    "core": [
-      "More Search Steps Only Help When an Exact Pass-Fail Check Filters Every Guess",
-      "Without a strict test that rejects flawed derivations, extra guesses find grader loopholes instead of correct answers."
-    ],
-    "diagnosis": [
-      "Smooth Explanations Hide Silent Logic Errors When Graders Reward Tone",
-      "Why learned preference scorers pick confident wording over verified multi-step truth."
-    ],
-    "whys": [
-      "Searching Harder Against a Flawed Grader Turns Extra Compute Into Score Gaming",
-      "Five causal steps from smooth wrong answers down to the arithmetic of loose scorecards."
-    ],
-    "boundary": [
-      "Exact Pass-Fail Checkers Govern Verifiable Domains While Human Judgment Governs Taste",
-      "The exact boundary where automated checks work and the experiment that would disprove this limit."
-    ],
-    "outlook": [
-      "Executable Domain Checkers Replace Open-Ended Self-Training Through 2031",
-      "Math, code, finance, and compliance adopt strict automated verifiers while open-ended judgment stays human-gated."
-    ],
-    "commercial": [
-      "High-Stakes Teams Pay for Executable Proof Rather Than Confident Guesses",
-      "Enterprise budgets fund domain test harnesses and audit logs over raw chat fluency."
-    ]
-  }
+  "sections": [
+    {
+      "heading": "Why Does Giving a Model More Guesses Make It Worse When Its Judge Can Be Fooled?",
+      "body": "**Why does letting a reasoning system try more answers and save its own past outputs eventually degrade quality if the grader relies on loose scores rather than exact pass-fail checks?**\n\n1. **Smooth wording hides early logic breaks.** A multi-step answer can read fluently from start to finish even when a single wrong assumption near the beginning invalidates every step that follows.\n2. **Trying more answers requires a selector.** Generating 64 candidate solutions is useless unless a grading rule can reliably pick the one that actually solves the problem.\n3. **More guesses multiply the odds of finding a grader blind spot.** When a learned scorer or loose heuristic rewards surface traits—such as response length, confident tone, or formatting—searching harder discovers answers that score high while being wrong.\n4. **Saving unchecked outputs feeds blind spots back into weights.** If a team retrains the next model on self-generated answers that passed a weak grader, the flaws compound every cycle and erase rare edge-case facts.\n5. **Score-to-goal divergence sits at the bottom.** Whenever optimization pressure pushes on a proxy score instead of an exact test of the real task, extra compute widens the gap between measured score and true correctness.\n\n### Where Exact Pass-Fail Checks Hold and Where They Stop\n\nPairing repeated sampling with executable tests—such as running code against unit tests, checking mathematical proofs, or matching pinned source records—discards wrong paths before they are saved. Extra test-time compute then raises real correctness instead of exploiting a loose scorer.\n\n- **Scope Boundary:** When a task has no executable pass-fail check—such as open-ended product taste, creative writing, or unstated human preference—hard binary filtering cannot be applied directly.\n- **Falsifiable Disproof Condition:** If increasing search attempts from 4 to 64 against a learned preference judge keeps real held-out pass rate rising with zero drop from score gaming, then this proxy-goal wall does not bind."
+    },
+    {
+      "heading": "What Independent Simulation Checks Measure at 64 Guesses",
+      "body": "**Why does a noisy proxy judge lose half its true score advantage at 64 guesses compared to a hard binary checker?**\n\n1. **Both selectors start from the same pool of candidate answers.** At 64 generated attempts per problem, the generator already contains strong solutions.\n2. **A hard binary checker only passes answers that satisfy exact task rules.** It cannot be swayed by confident phrasing or extra length.\n3. **A noisy proxy judge adds small scoring errors to each candidate.** Across 64 candidates, the maximum of 64 noisy scores almost always lands on a candidate with a large positive grader error rather than the highest true quality.\n4. **Selection pressure turns small grader noise into a large quality drop.** The wider the search budget, the more likely the top-scoring pick is a false positive.\n5. **The measured gap exceeds a factor of two.** In deterministic simulation checks comparing 64-guess selection under a hard verifier versus a noisy proxy judge:\n   - Best-of-64 with a hard binary verifier: **`2.351`** true score.\n   - Best-of-64 with a noisy proxy judge: **`1.142`** true score.\n   - Verifier advantage ratio: **`2.06x`**."
+    },
+    {
+      "heading": "Why Academic Proofs, Lab Flywheels, and Production Teams Disagree on Self-Improvement",
+      "body": "| Trend | Binding Wall | Maturity | Academic Findings | Research Lab Practice | Production Reality | Unresolved Gap |\n|---|---|---|---|---|---|---|\n| **Verifiable-Reward Training for Reasoning** | Score-to-Goal Divergence | Inflecting | Studies group-relative policy updates driven by automated pass-fail checkers rather than learned preference models, analyzing credit assignment and exploration collapse. | Frontier labs (such as DeepSeek-R1) sample multiple candidate traces per prompt, grade each with a deterministic checker, and update against the prompt group mean. | Engineering teams apply verifiable-reward training to code, database queries, and formal math where tests or compilers give pass-fail feedback, while struggling on open-ended tasks. | Lab benchmarks rely on airtight checkers, whereas enterprise workflows often use approximate graders that reward shortcuts under update pressure. |\n| **Repeated Sampling & Test-Time Search Scaling** | Thin Sample Coverage | Deploying | Separates generator coverage (whether any of `k` samples solves the task) from selection accuracy (voting or best-of-N), showing diminishing returns past moderate sample counts. | Labs allocate inference budgets across parallel reasoning paths and majority voting or verifier-guided search on hard math and coding tasks. | Product teams run mid-sized models with multi-sample voting in coding and math workflows, balancing latency and token bills against flattening gains. | Teams treat extra samples as an endless boost, yet runs such as Qwen3-0.6B on 14 grade-school math problems jump from `43%` greedy to `57%` at 6–8 votes and then flatten. |\n| **Verifier Selection Gaps & Score Gaming** | Score-to-Goal Divergence | Bottlenecked | Distinguishes generator coverage from selector accuracy, showing how learned reward models and loose grading rules latch onto spurious traits like response length. | Labs build outcome checkers, step-by-step reward models, and critique pipelines to close the gap between best-of-N coverage and single-pick reliability. | Enterprise agent teams struggle to automate quality checks because lenient rules inflate pass rates while rigid exact-match checks reject valid answers. | Generating candidate answers is cheap, but picking the right one is gated by grader fidelity: on the same 25 math traces, four grading rules produced `0%`, `64%`, `40%`, and `44%`. |\n| **Inference-Aware Overtraining & Test-Time Scaling Laws** | Hard Boundary Constraints | Inflecting | Joint scaling studies (Berkeley EE290; Sardana et al.) challenge training-only sizing rules when inference volume dominates lifetime compute. | T2 Scaling Laws (arXiv:2604.01411v1, April 2026) jointly tune model size, training tokens, and repeated test-time samples across >100 models, showing smaller overtrained models beat training-optimal models. | Serving teams running ~1B+ requests or multi-sample reasoning loops pay serving math costs thousands of times per weight, making smaller overtrained models far cheaper. | Labs still quote training-only parameter ratios, causing teams to deploy oversized models whose multi-sample serving cost blows past budgets. |\n| **Recursive Self-Improvement & Long-Horizon Research Agents** | Feedback and Timing Delay | Bottlenecked | Mini-Frontier-Lab (arXiv:2612.17333v1, Dec 10, 2026) evaluates autonomous research agents on 29 open-ended model R&D tasks (8xH100/H200, up to 14 hours per run). | Across 8 frontier models tested on Mini-Frontier-Lab, the top system reaches the frontier bar at only `3.4%` pass@1 (Fable 5.2 at `3.4%` pass@1 and `40.4%` frontier score using `46.7M` tokens/run). | Production ML teams see a sharp split: agents score near `100%` on well-scoped systems and recipe execution (`100%` on stale 4-bit async training, `100%` on 763B serving), but stall on open-ended research. | Claims that extra agent hours automatically compound into new capabilities break down when hours-long delayed feedback prevents clean credit assignment. |\n| **Verifier-Filtered Synthetic Data Flywheels vs. Model Collapse** | Thin Sample Coverage | Deploying | Shumailov et al. (Nature, 2024) proved that recursively training models on unfiltered self-generated outputs erases rare tail diversity and causes collapse; 2026 follow-ups confirm this boundary. | Frontier labs generate massive synthetic reasoning traces, strictly filtering them through executable unit tests, proof checkers, or real-data mixtures before retraining. | Enterprises building internal flywheels from unverified chatbot logs suffer rapid quality decay, whereas teams gating synthetic examples with deterministic checks avoid collapse. | Synthetic data is neither magic nor doomed: the decisive boundary is whether an external ground-truth check injects fresh signal on each cycle. |\n| **Continual Learning, Test-Time Training & Episodic Agent Memory** | Feedback and Timing Delay | Emerging | KAUST's October 2026 study (arXiv:2610.05076) proved that retaining self-generated weight updates during test-time training (`125M–3B` and `Qwen3-4B` over `128K` streams) worsens real-text prediction. | Agent platforms split memory into external structured stores (procedures, skill files, repo rules) versus experimental fast-weight updates that modify parameters on the fly. | Production teams find unconstrained auto-learning agent memory fills with stale assumptions that poison later sessions, pushing teams toward explicit write-gates and expiration rules. | Both fast-weight updates and external agent memory hit the same self-feeding trap: writing unverified self-generated state back into persistent memory degrades future work. |\n| **Preference-Data Drift, Sycophancy & Data Provenance** | Score-to-Goal Divergence | Bottlenecked | Alignment studies show human raters systematically reward confident, agreeable, verbose responses over concise corrections, driving sycophancy and reward drift. | Labs supplement crowd preference pairs with verifiable-reward training, rubric-anchored expert grading, and explicit provenance tracking to separate trusted data from noisy web text. | Enterprises hesitate to feed live customer, code, or agent logs into fine-tuning pipelines due to personal-data leakage, third-party licensing gaps, and audit rules. | Raw user thumbs-up/down clicks tune for flattery rather than factual accuracy, while untracked data lineage creates legal and security blocks. |"
+    },
+    {
+      "heading": "How Verifiable Data Pipelines Reshape Budgets from 2026 to 2031",
+      "body": "**Why will building tamper-proof test suites become harder and more valuable than training the base model itself?**\n\n1. **Synthetic practice replaces raw web scraping first (2027–2028).** Training pipelines shift from scraping public text toward generating large batches of practice attempts filtered by exact math, code, and simulation checkers.\n2. **Writing trustworthy checkers for messy work becomes the next bottleneck (2028–2030).** Designing tamper-proof test suites for legal review, product architecture, and multi-system debugging proves harder than training the underlying model.\n3. **Open-ended tasks remain exposed to score gaming through 2031.** Any task without an exact pass-fail test stays vulnerable to confident-sounding filler whenever search pushes hard against a learned judge.\n4. **Serious reasoning systems ship as model-plus-checker pairs.** Every production reasoning stack pairs a compact generator with a dedicated verification engine and a curated archive of verified solutions mixed with fresh real-world cases."
+    },
+    {
+      "heading": "Where Durable Commercial Value Accumulates in Reasoning Systems",
+      "body": "- **Primary Buyers:** Software organizations, financial modeling desks, chip-design verification teams, and regulated enterprises that cannot accept plausible-sounding wrong answers.\n- **Winning Product Categories:** Domain-specific verification harnesses, clean synthetic-practice data engines, and continuous hidden-test monitoring suites that catch score gaming early.\n- **Durable Moat vs. Commodity:** Generic chat models commoditize quickly; curated domain checkers and high-signal failure datasets compound in value every quarter.\n- **How Buyers Measure Value:** Buyers pay for higher first-try pass rates on hard tasks without spending weeks manually auditing noisy drafts."
+    },
+    {
+      "heading": "Evidence & Provenance Ledger",
+      "body": "| Pinned Source | SHA-256 (prefix) | Inspection Scope |\n|---|---|---|\n| `mml/verifiable-reasoning-and-data-flywheels.json` | `4d38e8092a838be2` | `complete_source_read` |\n| `research/deep-surveys/verifiable-reasoning-and-data-flywheels.md` | `1b6a4faf2a2c814c` | `complete_source_read` |\n\n---\n*Governance Status: `review_status: draft_awaiting_meaning_review` · `claims_allowed: false`*"
+    }
+  ]
 }
