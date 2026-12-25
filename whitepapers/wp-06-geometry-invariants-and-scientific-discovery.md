@@ -1,64 +1,62 @@
-# Why Baking Physical Laws Into Models Beats Blindly Scraping More Data
+# Why Baking Physical Laws Into Models Beats Scraping More Data
 
-> Models trained only on public wins fail in real labs; building physical laws into the model and logging failed experiments cuts wasted furnace and bench runs.
+> **Models trained only on public wins fail in real laboratories; building physical laws into the model and logging failed experiments cuts wasted furnace and bench runs.**
+> **Review Gate:** `review_status: draft_awaiting_meaning_review` · `claims_allowed: false` · **Binding Limit:** Too few real-world examples
 
-## Before You Start
+## How Scientific AI Programs Process Molecules and Measurements
 
-- **What an AI program is:** A program storing billions of fixed numbers (weights) that multiply with your input to pick the next word, pixel, or action.
-- **Why chips wait:** Pulling billions of stored numbers over wires from memory takes far longer than multiplying them.
-- **Exact checks vs. loose scores:** Tasks with a strict pass-fail test (like code tests or math) can be checked directly; loose scores can be gamed.
+**Why do general prediction programs struggle when asked to forecast physical experiments?**
 
-## 1. Baking Physical Laws Into Models Beats Blindly Scraping More Lab Data
-*Standard networks waste data re-learning rotations and conservation laws from scratch and fail outside past samples.*
+An AI program stores billions of fixed numbers that multiply with your input to predict a number, shape, or outcome. Moving those stored numbers from memory across chip wires takes far longer than multiplying them.
 
-**The Question:** Why does building known physical symmetries and lab failures into a model beat scraping ten times more data?
+**The Question:** Why do general AI models trained on millions of research papers still propose materials and drugs that fail when tested in a real furnace or wet lab?
 
-A physical law does not change just because you turn a camera sideways or relabel coordinates. Models that ignore that shape must waste huge amounts of data relearning the same rule from every angle. Recording failed lab runs alongside symmetries focuses sparse experiments on real physical hits.
+The number of possible molecular shapes, crystal structures, and temperatures is astronomically larger than the experiments humanity has ever run. Worse, published papers report mostly successful experiments while hiding thousands of failed lab runs. Standard models memorize raw coordinates and only see past wins, so they break basic conservation laws and repeat dead-end recipes. Building known physical laws — such as rotation symmetry and conservation of energy — directly into the model and logging every failed lab run cuts wasted experiments dramatically. **Worked Example:** Suppose a lab has budget for 100 furnace runs. A model trained only on public wins proposes 100 recipes, 85 of which fail for known instability reasons that were never published — yielding 15 working materials. When the lab logs every failed run and enforces rotation and energy laws inside the model, dead-end regions are ruled out early, lifting real working materials from 15 to over 35 in the exact same 100 furnace runs. **Careful:** Built-in physical symmetry never replaces wet-lab testing; real impurities, container effects, and side reactions still have to be verified on real hardware.
 
-## 2. Unconstrained Predictors Break Conservation Laws on Novel Molecules and Materials
-*Why scraping more published successes still leaves models blind to negative experimental boundaries.*
+**Why does building known physical symmetries and failed lab outcomes into a model beat scraping ten times more public data?**
 
-- **Why It Is a Problem:** Standard AI programs treat a rotated molecule, a shifted weather map, or a new temperature as a brand-new puzzle and break basic laws of physics when predicting outside past data. Real lab experiments cost too much to measure millions of cases for every angle and temperature.
-- **Why It Is Hard:** Outside the small set of molecules or physical states seen during training, unconstrained programs drift into impossible predictions—creating energy from nothing or changing answers when an object simply rotates.
-- **What Works Today:** Building known physical rules—such as rotation symmetry and conservation of energy—directly into the program's structure restricts answers to physically valid ones. Pairing predictions with automated lab checks and logging every failed experiment keeps discovery grounded in reality.
+- **Why It Is a Problem:** Models that ignore physical symmetry and lack records of failed experiments send expensive wet labs and furnaces chasing impossible or unstable candidates.
+- **Why It Is Hard:** Real physical experiments take hours, chemicals, and costly instruments, so teams can never run enough lab trials to teach a model every angle, shift, and temperature by brute force.
+- **What Works Today:** Encoding exact 3D rotation symmetry and energy conservation directly into the model architecture, pairing predictions with automated lab benches, and saving every failed run turns sparse measurements into reliable discovery.
 
-## 3. Five Whys: From Data-Hungry Science Models Down to Sample-Support Limits
-*Tracing why physical invariants and failed-experiment logs unlock real discovery speed.*
+- **What goes wrong in practice:** Standard AI programs treat a rotated molecule, a shifted weather map, or a new temperature as an unrelated problem and break basic laws of physics—such as energy conservation—when predicting outside past data.
+- **Why data collection alone cannot fix it:** Possible combinations of atoms and operating conditions grow explosively, while real lab benches and furnaces can only test a tiny fraction of them.
+- **How built-in physical rules work:** Encoding rotation symmetry and conservation laws directly into the program's math restricts outputs to physically valid answers, while logging every failed synthesis run steers automated planners away from dead ends.
 
-1. **Why 1: Why do standard predictors fail on new molecules or unseen physical conditions?**
-   They memorize raw coordinates instead of the physical rules that stay true when an object rotates or shifts.
-2. **Why 2: Why can teams not simply run enough lab tests to cover every possible case?**
-   Possible combinations of atoms and conditions grow explosively while real lab tests take time and money.
-3. **Why 3: Why do unconstrained physics predictors blow up over long simulations?**
-   Tiny violations of energy or mass conservation add up every step until the numbers explode.
-4. **Why 4: Why does building symmetry directly into the program save huge amounts of lab data?**
-   One real measurement automatically teaches the program every rotated or shifted version of the same object.
-5. **Why 5: What hard limit sits at the bottom?**
-   Too Few Examples: real-world lab measurements are sparse, so built-in physical rules and direct lab tests must guide the search.
+1. **Why do standard AI predictors fail on new molecules or unseen physical conditions?**
+   They memorize raw coordinates instead of the physical laws that stay identical when an object rotates or moves in space.
+2. **Why can teams not simply run enough lab tests to cover every possible case?**
+   Possible combinations of atoms, pressures, and temperatures grow explosively while real lab tests cost real time and money.
+3. **Why do unconstrained physics predictors blow up over long simulations?**
+   Tiny violations of energy or mass conservation accumulate at every step until the predicted numbers diverge into nonsense.
+4. **Why does building symmetry directly into the model save huge amounts of lab data?**
+   One real measurement automatically teaches the model every rotated and shifted version of that exact same physical object.
+5. **What hard limit sits at the bottom?**
+   Too Few Examples: real-world laboratory measurements are scarce, so built-in physical laws and logged failed runs must guide every new experiment.
 
-## 4. Where Built-In Symmetry Constrains Too Much — and How to Test It Directly
-*The exact wet-lab comparison that would disprove symmetry-guided discovery.*
+**Why do unconstrained predictors break down outside their training measurements?**
 
-- **What Changed:** Scientific AI pipelines build rotation rules, shape-conservation rules, and failed lab outcomes directly into model structure and experiment filters.
-- **Direct Cause:** Built-in symmetry rules collapse all rotated copies of a problem into one shared family, and logging failed lab attempts prunes dead regions of candidate space.
-- **Why That Matters:** It overcomes the sample_support limit where real physical experiments and rare unseen angles are too costly to cover by brute-force sampling.
-- **Physical Reality:** Because physical laws stay the same when a molecule rotates, building that rotation rule directly into the program teaches every angle from a single real lab measurement.
-- **Where This Rule Stops:** Hard symmetry constraints hurt performance if the real environment contains hidden symmetry-breaking fields that the model was forbidden to represent.
-- **What Would Prove This Wrong:** If unconstrained models trained only on positive hits match symmetry-guided, failure-aware filters across rotated multi-step simulations and real lab hit rates at small sample sizes, this limit does not bind.
+- **What Changed:** Leading science and biology models bake 3D physical symmetries and conservation laws directly into their structure and train continuously on both successful and failed lab experiments.
+- **Direct Cause:** Built-in symmetry prevents the model from wasting capacity re-learning rotated copies of the same molecule, and failed-run logs mark exact regions of chemistry that do not work in real hardware.
+- **Why That Matters:** Labs spend far fewer furnace cycles and chemical batches per real working discovery.
+- **Physical Reality:** Physical laws such as rotational invariance and energy conservation hold identically everywhere in 3D space; violating them guarantees errors outside the training set.
+- **Where This Rule Stops:** Symmetry and conservation alone do not capture messy real-world impurities, synthesis equipment quirks, or unexpected side reactions — direct wet-lab validation remains mandatory.
+- **What Would Prove This Wrong:** If an unconstrained model trained only on public papers matched the real-world lab hit rate of a symmetry-constrained, failed-run-trained model across 1,000 novel syntheses, this limit would not bind.
 
-## 5. Measured Proof: Logging Failed Trials With Symmetry Rules Doubles Discovery Yield
-*Controlled candidate-ranking tests compare success-only models against invariant, failure-aware funnels.*
+## How Symmetry-Guided, Failure-Aware Discovery Pipelines Work
 
-- **Takeaway:** Logging failed physical synthesis trials alongside symmetry priors lifts realized physical hits per 100 furnace runs by >2x.
-- **Measured Results:** `{"pass_fail_active_hits_per_100": 33.4, "physical_hit_lift": 2.2, "stability_only_hits_per_100": 15.2}`
+**Why does combining rotation invariance with negative-result logging double real-world synthesis yield?**
 
-## 6. Where Benchmark Leaderboards Diverge From Wet-Lab Synthesis Reality
-*Comparing geometric deep learning theory, bio-AI labs, and actual pharma synthesis rates.*
+- **What changed:** Scientific AI pipelines build rotation rules, conservation laws, and failed laboratory outcomes directly into model structure and experiment filters.
+- **Direct causal mechanism:** Built-in symmetry rules collapse all rotated copies of a problem into one shared mathematical family, while logging failed lab attempts prunes unworkable regions of candidate space before scheduling new bench runs.
+- **Which hard limit this addresses:** It overcomes the scarcity of real-world examples where physical experiments and unseen orientations are too costly to cover by brute-force sampling.
+- **Concrete physical reality:** Because physical laws stay identical when a molecule turns in three-dimensional space, encoding that rotation rule directly into the model teaches every orientation from a single real laboratory measurement.
+- **What would prove this wrong:** If unconstrained models trained only on positive hits matched symmetry-guided, failure-aware filters across rotated multi-step simulations and real laboratory hit rates at small sample sizes, this limit would not bind.
 
 | Topic | Academia | Research Lab | Real-World Deployment | Open Gap |
 |---|---|---|---|---|
-| **Long-Context Attention & Hardware Memory-Movement Walls** | Sequence-modeling foundations show that self-attention removes the vanishing-gradient chain of recurrent summaries by letting every word piece compare its query directly against every key in one hop, yet that… | Systems and architecture labs attack the quadratic score table and growing key-value cache with IO-aware tiled attention chip programs, grouped-query sharing, and hybrid recurrent-attention blocks so… | Cloud inference providers deploy paged key-value caches, prefix caching, and shrunk-number context windows to serve long-document coding and agent workloads, where time-to-first-word and per-word-piece… | Direct all-to-all links solved sequential fading and enabled parallel training, but as context windows stretch across whole codebases and multi-turn agent logs, moving stored keys and values across chip memory… |
-| **Symmetry-Preserving & Geometric Priors for Molecules, Graphs & 3D Fields** | Geometric deep learning formalizes domain symmetries as group representations and proves that restricting layers to be rotation-safe—so transforming input before a layer matches transforming output after… | Scientific AI labs debate hard-wired rotational and permutation symmetry-preserving rules against scale-heavy data augmentation and canonicalized sequence networks, finding that exact geometric priors shine… | Drug-discovery, materials-screening, and molecular-dynamics teams deploy rotation-safe graph and 3D-field networks because lab assays and quantum-chemistry labels are too costly to cover every 3D orientation… | Enforcing exact symmetry slashes sample requirements in high-dimensional 3D domains, yet custom rotation-safe number array operations often run slower on standard matrix-multiply hardware than plain sequence… |
+| **Long-Context Attention & Hardware Memory-Movement Walls** | Sequence-modeling foundations show that self-attention removes the vanishing-gradient chain of recurrent summaries by letting every word piece compare its query directly against every key in one hop, yet that… | Systems and architecture labs attack the quadratic score table and growing key-value cache with IO-aware tiled attention chip programs, grouped-query sharing, and hybrid recurrent-attention blocks so… | Cloud inference providers deploy paged key-value caches, prefix caching, and shrunk-number context windows to serve long-document coding and agent workloads, where time-to-first-word-piece and per-word-piece… | Direct all-to-all links solved sequential fading and enabled parallel training, but as context windows stretch across whole codebases and multi-turn agent logs, moving stored keys and values across chip memory… |
+| **Symmetry-Preserving & Geometric Priors for Molecules, Graphs & 3D Fields** | Geometric deep learning formalizes domain symmetries as group representations and proves that restricting layers to be rotation-safe—so transforming input before a layer matches transforming output after… | Scientific AI labs debate hard-wired rotational and permutation symmetry-preserving rules against scale-heavy data augmentation and canonicalized modern sequence networks, finding that exact geometric priors… | Drug-discovery, materials-screening, and molecular-dynamics teams deploy rotation-safe graph and 3D-field networks because lab assays and quantum-chemistry labels are too costly to cover every 3D orientation… | Enforcing exact symmetry slashes sample requirements in high-dimensional 3D domains, yet custom rotation-safe number grid operations often run slower on standard matrix-multiply hardware than plain modern… |
 | **Operator Lifting & State-Space Linearization of Nonlinear Systems** | straight-line lifted operator theory proves that nonlinear state dynamics act linearly on an infinite-dimensional space of measured observable functions, motivating dynamic mode decomposition and learned… | Control and scientific-ML labs train neural autoencoders and structured state-space lifts to discover compact finite-dimensional coordinates where nonlinear fluid flows, soft robots, and physical simulators… | Real-world adoption remains exploratory in robotics and fluid-control pilots because engineers must verify that a finite dictionary stays closed and stable across operating regimes rather than blowing up when… | The exact linear operator lives in an infinite-dimensional function space, whereas computers must truncate to a finite list of observables; finding a small finite dictionary that closes accurately across the… |
 | **Sparse Symbolic & Equation Discovery from Noisy Measurements** | Data-driven dynamical systems research pairs fixed candidate function libraries with sparsity-promoting regression (SINDy), control extensions (SINDYc), and weak-form integral formulations to recover compact… | Scientific ML and control labs benchmark sparse symbolic discovery alongside physics-informed neural networks (PINNs), testing whether integral weak forms and ensembled thresholding can survive sensor noise… | Engineering teams in fluid dynamics, chemical reactors, structural vibration, and model-based control deploy compact discovered equations where human-readable dynamics are required for safety inspection… | Clean simulated runs like the Lorenz system recover exact equations, yet real industrial telemetry suffers from noisy numerical differentiation, missing library terms, and unmeasured external controls that… |
 | **Coordinate-Free Geometric Invariants in Physics & Scientific ML** | Differential geometry and general relativity measure intrinsic curvature directly through geodesic deviation (D^2 X / dt^2 = -K X), showing that tidal relative acceleration between neighboring free-fall paths… | Scientific ML and geometric deep learning researchers increasingly encode coordinate-free invariants and relative-separation observables into learned physical simulators so models do not confuse arbitrary… | Precision sensing systems—from gravitational-wave interferometers measuring tiny changes in mirror separation to satellite gradiometry and autonomous navigation—rely on differential measurements across… | Physics formalizes coordinate-free curvature cleanly via Riemann tidal components, while many scientific ML pipelines still train on raw coordinate charts that conflate uniform frame acceleration with… |
@@ -68,29 +66,29 @@ A physical law does not change just because you turn a camera sideways or relabe
 | **Neural Weather, Climate & Physics physical field equation Surrogates** | Scientific-ML work contrasts learned neural operators and graph/diffusion weather models against classical numerical physical field equation solvers, focusing on spectral bias, long step-by-step trial drift… | DeepMind (GraphCast, GenCast) and Microsoft (Aurora) run 10–15 day global weather ensembles orders of magnitude faster and cheaper than supercomputer numerical weather prediction (NWP) models. | Meteorological agencies, energy grid operators, and aerospace/CFD engineers deploy neural surrogates for rapid ensemble screening while retaining classical physics solvers for extreme out-of-distribution… | Neural surrogates excel inside historical reanalysis data distributions (like ERA5), yet break down on unprecedented climate extremes or unmodeled boundary conditions where exact conservation laws matter. |
 | **Self-Driving Wet Labs & Closed-Loop Robotic Synthesis** | Autonomous-science groups (e.g., Lawrence Berkeley National Lab's autonomous materials labs / Genesis Mission) integrate Bayesian/language program experiment planners with robotic powder-handling, furnaces… | Closed-loop lab platforms feed real failure and yield outcomes directly back into experiment-selection models, discovering workable synthesis recipes that static literature mining misses. | Real robotic wet labs hit physical friction—powder clumping, contaminated pipettes, ambiguous XRD spectra, and hardware maintenance—making hardware reliability and negative-result logging the true throughput… | Virtual AI proposals scale effortlessly, yet physical discovery only accelerates when robotic assays return clean, structured pass/fail measurements fast enough to update the planner every cycle. |
 
-## 7. 2026–2031: Closed-Loop Wet Labs Pair Physical Predictors With Automated Verification
-*Every failed assay automatically tightens the model before the next synthesis batch runs.*
+**Why can forcing strict symmetry into a model ever hurt prediction accuracy?**
 
-- **What Changes First (2027–2028):** Drug, battery, and materials labs combine symmetry-preserving models with automated logging of failed bench and furnace experiments to double real-world hit rates.
-- **Next Bottleneck (2028–2030):** Physical lab throughput—synthesizing, measuring, and characterizing real compounds—replaces digital candidate generation as the slowest step in discovery.
-- **What Stays Hard Through 2031:** Real chemistry and biology contain hidden environmental effects (solvents, impurities, heat gradients) that still require direct physical testing to confirm.
-- **Everyday 2031 Picture:** Closed-loop discovery labs pair physics-constrained predictors with automated experimental benches that treat every failed synthesis run as high-value training data.
+- **What Changes First (2027–2028):** Rotation-safe molecular and crystal predictors become standard tools across pharmaceutical, battery, and catalyst research teams.
+- **Next Bottleneck (2028–2030):** Wet-lab bench throughput, automated sample handling, and clean capture of failed synthesis conditions become the primary bottlenecks.
+- **What Stays Hard Through 2031:** Physical chemistry and biology still require real-world testing under real impurities, temperatures, and biological complexity.
+- **Everyday 2031 Picture:** Discovery labs run tight automated loops where physics-grounded models propose candidates, robotic benches test them, and every pass and failure feeds directly back into the next round.
 
-## 8. Who Pays: Pharma, Materials, and Energy Labs Cutting Cost Per Validated Candidate
-*R&D budgets pay for fewer dead-end lab runs and documented human-guided patentability.*
+## Evidence From Wet-Lab Funnel Simulation
 
-- **Who Buys:** Pharmaceutical R&D groups, specialty chemicals and battery-materials companies, climate and weather forecasters, and aerospace/engineering simulation teams.
-- **Winning Product Categories:** Physics-constrained discovery engines, negative-result lab data platforms, fast weather and fluid surrogates, and closed-loop synthesis planners.
-- **Lasting Advantage vs. Commodity:** Models trained only on public papers commoditize; proprietary archives of both successful and failed physical experiments paired with symmetry-safe solvers form a lasting moat.
-- **How Buyers Measure Value:** Buyers pay to cut expensive wet-lab and furnace trial cycles by 2x or more while shrinking time from candidate idea to verified material.
+- **Who Buys:** Drug discovery teams, battery and semiconductor materials labs, specialty chemical makers, and energy-catalyst researchers.
+- **Winning Product Categories:** Physics-grounded molecular and materials predictors, closed-loop automated bench software, and structured failed-experiment data platforms.
+- **Lasting Advantage vs. Commodity:** Models trained only on free public papers are easy to copy; private databases of failed physical experiments and patented sensor-lab loops compound in value every month.
+- **How Buyers Measure Value:** Measured directly in real working molecules or materials found per 100 physical bench or furnace runs and months shaved off discovery cycles.
 
-## Sources
+In a deterministic laptop simulation comparing stability-only candidate screening against a pass-or-fail filter that records failed physical synthesis trials alongside symmetry rules:
+- Screening on theoretical stability alone produced 15.2 active physical hits per 100 furnace runs.
+- Recording failed physical synthesis trials alongside symmetry rules raised active physical hits to 33.4 per 100 furnace runs—a 2.2x lift in realized physical hits.
 
 | Source File | Fingerprint |
 |---|---|
-| `content/canonical/06-geometry-invariants-and-scientific-discovery.md` | `7f6aafa5a2e492a4` |
+| `content/canonical/06-geometry-invariants-and-scientific-discovery.md` | `32ab2dac871b2131` |
 | `mml/geometry-invariants-and-scientific-discovery.json` | `c22b9497f22507dc` |
-| `research/deep-surveys/geometry-invariants-and-scientific-discovery.md` | `be81e7f2f121bb76` |
+| `research/deep-surveys/geometry-invariants-and-scientific-discovery.md` | `d584cd8ad44f6461` |
 
 *Draft under human review.*
 

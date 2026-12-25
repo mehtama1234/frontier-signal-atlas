@@ -93,8 +93,41 @@ JARGON_TO_PLAIN: list[tuple[str, str]] = [
     (r"\bseamless\b", "smooth"),
     (r"\bgame-changer\b", "turning point"),
     (r"\bdisruptive\b", "fast-changing"),
+    (r"\bCUDA\b", "chip-level math code"),
+    (r"\bW4A4\b", "4-bit weights and activations"),
+    (r"\bKV\b", "saved-context"),
+    (r"\bVLAs\b", "vision-to-action robot controllers"),
+    (r"\bVLA\b", "vision-to-action robot controller"),
+    (r"\bAPIs\b", "live tool connections"),
+    (r"\bAPI\b", "live tool connection"),
+    (r"\bIDEs\b", "code editors"),
+    (r"\bIDE\b", "code editor"),
+    (r"\bPRs\b", "code changes"),
+    (r"\bPR\b", "code change"),
+    (r"\bcommoditization\b", "becoming cheap to copy"),
+    (r"\bcommoditizing\b", "making cheap to copy"),
+    (r"\bcommoditizes\b", "makes cheap to copy"),
+    (r"\bcommoditize\b", "make cheap to copy"),
+    (r"\bmoats\b", "lasting barriers"),
+    (r"\bmoat\b", "lasting barrier"),
+    (r"\bwrappers\b", "thin chat apps"),
+    (r"\bwrapper\b", "thin chat app"),
     (r"\bnext-gen\b", "newer"),
     (r"\bcutting-edge\b", "newest"),
+    (r"\bW4A8KV4\b", "compact 4-bit weight and memory"),
+    (r"\bW4A16\b", "compact 4-bit stored numbers"),
+    (r"\bW4A4\b", "compact 4-bit"),
+    (r"\bNVFP4\b", "block-scaled 4-bit"),
+    (r"\bAWQ\b", "spike-protecting rounding"),
+    (r"\bSVDQuant\b", "side-list spike rounding"),
+    (r"\bCUDA\b", "vendor chip code"),
+    (r"\bMLA\b", "compressed-memory attention"),
+    (r"\bKV\b", "saved-memory"),
+    (r"\bVLA\b", "vision-and-action"),
+    (r"\bAPIs\b", "web interfaces"),
+    (r"\bAPI\b", "web interface"),
+    (r"\bIDE\b", "code editor"),
+    (r"\breceding-horizon\b", "step-by-step look-ahead"),
 ]
 
 
@@ -198,15 +231,20 @@ def load_canonical_by_pillar() -> dict[str, dict[str, Any]]:
         sec_list = list(secs.items())
         # Map known sections by marker comments or order
         by_marker: dict[str, str] = {}
+        section_headers: dict[str, tuple[str, str]] = {}
         for h, content in sec_list:
             m = re.search(r"<!--\s*section:([a-z0-9_]+)\s*-->", content)
             if m:
+                sec_key = m.group(1)
                 cleaned = re.sub(r"<!--\s*section:[a-z0-9_]+\s*-->\s*", "", content).strip()
                 # Strip leading italic subheader line if present
                 cleaned_lines = cleaned.splitlines()
+                sub = ""
                 if cleaned_lines and cleaned_lines[0].startswith("*") and cleaned_lines[0].endswith("*"):
+                    sub = cleaned_lines[0].strip("*").strip()
                     cleaned = "\n".join(cleaned_lines[1:]).strip()
-                by_marker[m.group(1)] = cleaned
+                by_marker[sec_key] = cleaned
+                section_headers[sec_key] = (h.strip(), sub)
 
         diag = _extract_kv(by_marker.get("diagnosis", ""))
         bound = _extract_kv(by_marker.get("boundary", ""))
@@ -231,6 +269,7 @@ def load_canonical_by_pillar() -> dict[str, dict[str, Any]]:
             "fundamental_limit": meta.get("fundamental_limit", ""),
             "review_status": meta.get("review_status", "draft_awaiting_meaning_review"),
             "claims_allowed": bool(meta.get("claims_allowed", False)),
+            "section_headers": section_headers,
             "question_and_purpose": q_text,
             "plain_language_brief": " ".join(ans_lines).strip(),
             "why_it_is_a_problem": diag.get("Why It Is a Problem", ""),
@@ -252,7 +291,7 @@ def load_canonical_by_pillar() -> dict[str, dict[str, Any]]:
             "commercial_opportunities": {
                 "who_buys": comm.get("Who Buys", ""),
                 "winning_products": comm.get("Winning Product Categories", ""),
-                "moat_vs_commodity": comm.get("Lasting Advantage vs. Commodity", ""),
+                "moat_vs_commodity": comm.get("Lasting Advantage vs. Easy-to-Copy Tools") or comm.get("Lasting Advantage vs. Commodity", ""),
                 "value_driver": comm.get("How Buyers Measure Value", ""),
             },
         }

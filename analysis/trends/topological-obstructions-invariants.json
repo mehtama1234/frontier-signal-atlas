@@ -75,7 +75,7 @@
         }
       ],
       "evidence": {
-        "scope_limits": "Brouwer's theorem is strictly non-constructive and requires compactness, continuity, and a topological disk/ball domain; it does not imply that gradient descent, best-response dynamics, or RL updates will converge to the guaranteed fixed point."
+        "scope_limits": "Brouwer's theorem is strictly non-constructive and requires compactness, continuity, and a topological disk/ball domain; it does not imply that downhill weight stepping, best-response dynamics, or RL updates will converge to the guaranteed fixed point."
       }
     }
   }

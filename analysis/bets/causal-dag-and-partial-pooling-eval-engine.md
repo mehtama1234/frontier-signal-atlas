@@ -8,7 +8,7 @@
 
 **Course mechanisms bounding the bet**:
 - `statistical-rethinking-2026-concepts-research` — **Collider bias & hierarchical partial pooling MSE reduction**: Conditioning on downstream outcomes invents spurious links, while unpooled small-group estimates suffer extreme variance.
-- `david-mackay-information-theory-concepts-research` — **Marginal-evidence Occam's razor**: Judging models by peak in-sample score without integrating parameter uncertainty systematically crowns overfit models.
+- `david-mackay-information-theory-concepts-research` — **Marginal-evidence Occam's razor**: Judging models by peak in-sample score without integrating parameter uncertainty systematically crowns sample-memorizing models.
 
 **2-Week Falsifiable Prototype**: Replay 12 months of sliced model-eval runs (mix of 5-item rare slices and 1,000-item majority slices) comparing raw slice gating vs. hierarchical partially-pooled credible intervals + DAG collider linting; measure false promotion and false rollback rates.
 

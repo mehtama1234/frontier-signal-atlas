@@ -1,11 +1,11 @@
-# Paper Finding: Uncertainty-Gated Horizon-Adaptive MPC & 3D Persistent Point Scaffolds
+# Uncertainty-Gated Horizon-Adaptive MPC & 3D Persistent Point Scaffolds
 
 - **Slug:** `horizon-adaptive-world-model-mpc` | **Year:** `2026` | **Lens:** `academia` | **Venue / Source:** UPenn CIS 6280 World Models & Stanford AA203 Control Literature
 - **Fundamental Limit:** `feedback_or_delay` | **North-Star OS:** `world-action-os`
 - **Pinned Provenance:** `stanford-aa203-optimal-learning-control-concepts-research/analysis/lectures/11.md` (`sha256:2dfd4cf2bd14`, `complete_source_read`)
 - **Review Gate:** `draft_awaiting_meaning_review` (`claims_allowed: false`)
 
-## 5-Part Finding Kernel
+## 5-Part Core Finding
 1. **Core Claim:** Shrinking planning lookahead dynamically when world-model uncertainty rises and anchoring 3D point geometry prevents compounding rollout crashes.
 2. **Mechanism Delta:** Couples uncertainty-gated short MPC horizons with asynchronous 2 Hz conservation probes and 3D persistent scene scaffolds.
 3. **What It Establishes:** Establishes sharp reductions in boundary crashes and 30-second loop-closure drift compared to fixed long-horizon 2D video rollouts.

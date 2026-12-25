@@ -58,4 +58,4 @@
 **Course-Repo Anchors**:
 - `topology-geometry-course-concepts-research` — `analysis/deep/brouwer-fixed-point.json`: Demonstrates the retraction contradiction on a disk, contrasts it with a hole-bearing annulus, runs x_{n+1} = cos(x_n) converging to 0.739085, and highlights the Nash equilibrium existence vs. numerical convergence boundary.
 
-**Scope limits**: Brouwer's theorem is strictly non-constructive and requires compactness, continuity, and a topological disk/ball domain; it does not imply that gradient descent, best-response dynamics, or RL updates will converge to the guaranteed fixed point.
+**Scope limits**: Brouwer's theorem is strictly non-constructive and requires compactness, continuity, and a topological disk/ball domain; it does not imply that downhill weight stepping, best-response dynamics, or RL updates will converge to the guaranteed fixed point.

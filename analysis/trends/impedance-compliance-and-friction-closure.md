@@ -51,7 +51,7 @@
 
 | Term | Plain Anchor | Technical Role |
 | --- | --- | --- |
-| `Impedance control` | Making a robot arm respond like a programmable spring and damper on contact | Caps peak jamming forces under inevitable millimeter perception error. |
+| `Impedance control` | Making a robot arm act as a programmable spring and damper on contact | Caps peak jamming forces under inevitable millimeter perception error. |
 | `Coulomb friction cone` | The safe range of contact angles where squeezing locks an object instead of shooting it out | Governs grasp stability independently of raw motor torque. |
 
 **Course-Repo Anchors**:

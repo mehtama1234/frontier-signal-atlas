@@ -5,7 +5,7 @@
 ## Deep Why-Questions (Tracing Value to Hard Limits)
 1. **Why do simple chat add-ons lose pricing power while hardware, lab. Also, safety companies keep high margins?** Because anyone can rent the same public text model within days, driving simple interfaces into a price war.
 2. **Why are chip makers, power utilities. Also, industrial manufacturers now filing the fastest-growing AI patents?** Because durable legal protection covers physical wire limits, electrical safety caps. Also, closed-loop hardware verification — not generic text prompts.
-3. **What hard limits separate lasting businesses from easy-to-copy wrappers?** The six physical and logical limits: missing measurements (`information`), wire waits (`waiting_or_movement`), hard safety caps (`boundary_constraint`), delayed error pile-up (`feedback_or_delay`), missing failure logs (`sample_support`). Also, weak proxy scores (`incentive_or_proxy_gap`).
+3. **What hard limits separate lasting businesses from easy-to-copy thin chat apps?** The six physical and logical limits: missing measurements (`information`), wire waits (`waiting_or_movement`), hard safety caps (`boundary_constraint`), delayed error pile-up (`feedback_or_delay`), missing failure logs (`sample_support`). Also, weak proxy scores (`incentive_or_proxy_gap`).
 
 ## 1. Global Patent Activity (WIPO SPARK Report, July 2026)
 

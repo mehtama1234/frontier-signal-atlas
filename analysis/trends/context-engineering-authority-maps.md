@@ -37,7 +37,7 @@
 
 ### Layer 2 — Familiar Analogy & Transfer
 
-**Familiar situation**: A construction crew checks the dated change order signed this morning before cutting beams, rather than trusting the original blueprint printed months earlier.
+**Familiar situation**: A construction crew checks the dated change order signed this morning before cutting beams, rather than trusting the original floor plan printed months earlier.
 
 **What the analogy does not preserve**: Experienced builders know instinctively to check dated change orders first, whereas a coding agent loads root AGENTS.md automatically and treats its imperative rules as binding unless told how to verify conflicts.
 

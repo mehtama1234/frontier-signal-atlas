@@ -787,7 +787,7 @@ def build_investor_deck(
             ],
             "visual": {"kind": "iso25d_pillar", "key": "ai-native-software-factories-and-vericoding"},
             "timing_min": 2.5,
-            "speaker_notes": "Show investors clearly why prompt wrappers lose margin while exact verification harnesses, failure logs, and evidence-pinned operating systems keep pricing power.",
+            "speaker_notes": "Show investors clearly why thin chat apps lose margin while exact verification harnesses, failure logs, and evidence-pinned operating systems keep pricing power.",
         },
         {
             "number": 9,
@@ -945,7 +945,7 @@ def build_startup_landscape_deck(
             ],
             "visual": {"kind": "capital_rotation", "key": "crunchbase-2026"},
             "timing_min": 2.5,
-            "speaker_notes": "Cite Crunchbase Dec 9 & Dec 14, 2026 data. Investors are moving away from thin chat wrappers and funding teams that solve real hardware, power, and safety limits.",
+            "speaker_notes": "Cite Crunchbase Dec 9 & Dec 14, 2026 data. Investors are moving away from thin thin chat apps and funding teams that solve real hardware, power, and safety limits.",
         },
         {
             "number": 5,
@@ -1226,13 +1226,131 @@ def build_all_decks() -> tuple[list[dict[str, Any]], list[dict[str, Any]]]:
     return decks, earlier
 
 
+def parse_deck_md(md_text: str, base_deck: dict[str, Any]) -> dict[str, Any]:
+    """Sync handcrafted title, subtitle, opening, and slides from an existing decks/<slug>.md file."""
+    import re
+
+    out = dict(base_deck)
+    base_slides = base_deck.get("slides") or []
+    base_by_num = {int(s["number"]): s for s in base_slides if "number" in s}
+
+    # Split on horizontal rule slide separators '---'
+    chunks = re.split(r"(?m)^---\s*$", md_text)
+    header_block = chunks[0].strip()
+
+    m_h1 = re.search(r"(?m)^#\s+(.+)$", header_block)
+    if m_h1:
+        out["title"] = m_h1.group(1).strip()
+
+    # Extract blockquote paragraphs in header_block: first is subtitle, second (if any) is opening
+    bq_paras: list[list[str]] = [[]]
+    for line in header_block.splitlines():
+        s = line.strip()
+        if s.startswith(">"):
+            body = s[1:].strip()
+            if body:
+                bq_paras[-1].append(body)
+            elif bq_paras[-1]:
+                bq_paras.append([])
+    bq_texts = [" ".join(p).strip() for p in bq_paras if p]
+    if bq_texts:
+        out["subtitle"] = bq_texts[0]
+    if len(bq_texts) > 1:
+        out["opening"] = bq_texts[1]
+
+    parsed_slides: list[dict[str, Any]] = []
+    for chunk in chunks[1:]:
+        block = chunk.strip()
+        if not block:
+            continue
+        m_h2 = re.search(r"(?m)^##\s+(.+)$", block)
+        if not m_h2:
+            continue  # trailing footer such as "*Draft under human review.*"
+
+        raw_heading = m_h2.group(1).strip()
+        m_num = re.match(r"^(\d+)\.\s*(.+)$", raw_heading)
+        if m_num:
+            num = int(m_num.group(1))
+            slide_title = m_num.group(2).strip()
+        else:
+            num = len(parsed_slides) + 1
+            slide_title = raw_heading
+
+        # Match base slide metadata (layout, visual, timing_min) by number or positional index
+        base_slide = base_by_num.get(num)
+        if base_slide is None and len(parsed_slides) < len(base_slides):
+            base_slide = base_slides[len(parsed_slides)]
+        if base_slide is None:
+            base_slide = {}
+
+        after_h2 = block[m_h2.end():].strip().splitlines()
+        kicker = base_slide.get("kicker", "")
+        subtitle = ""
+        bullets: list[str] = []
+        notes_lines: list[str] = []
+        in_notes = False
+
+        for raw_line in after_h2:
+            s = raw_line.strip()
+            if not s:
+                continue
+            if s.startswith(">"):
+                note_part = s[1:].strip()
+                m_sn = re.match(r"^\*\*Speaker Notes:\*\*\s*(.*)$", note_part)
+                if m_sn:
+                    in_notes = True
+                    if m_sn.group(1).strip():
+                        notes_lines.append(m_sn.group(1).strip())
+                elif in_notes and note_part:
+                    notes_lines.append(note_part)
+                continue
+            in_notes = False
+            if s.startswith("- ") or s.startswith("* "):
+                bullets.append(s[2:].strip())
+            elif not kicker and s.startswith("*") and s.endswith("*") and not s.startswith("**"):
+                kicker = s[1:-1].strip()
+            elif not subtitle and s.startswith("**") and s.endswith("**") and len(s) > 4:
+                subtitle = s[2:-2].strip()
+            elif not subtitle:
+                subtitle = s
+
+        speaker_notes = " ".join(notes_lines).strip() or base_slide.get("speaker_notes", "")
+        parsed_slides.append({
+            "number": num,
+            "layout": base_slide.get("layout", "iso25d"),
+            "kicker": kicker,
+            "title": slide_title,
+            "subtitle": subtitle or base_slide.get("subtitle", ""),
+            "bullets": bullets,
+            "visual": base_slide.get("visual", {"kind": "iso25d_pillar", "key": base_deck.get("pillar_slug", "master")}),
+            "timing_min": base_slide.get("timing_min", 2.5),
+            "speaker_notes": speaker_notes,
+        })
+
+    if parsed_slides:
+        out["slides"] = parsed_slides
+        out["slide_count"] = len(parsed_slides)
+    return out
+
+
 def main() -> int:
     DECKS_DIR.mkdir(parents=True, exist_ok=True)
-    decks, earlier = build_all_decks()
+    raw_decks, raw_earlier = build_all_decks()
 
-    for d in decks + earlier:
-        (DECKS_DIR / f"{d['slug']}.json").write_text(json.dumps(d, indent=2, ensure_ascii=False) + "\n", encoding="utf-8")
-        (DECKS_DIR / f"{d['slug']}.md").write_text(render_deck_md(d), encoding="utf-8")
+    decks: list[dict[str, Any]] = []
+    earlier: list[dict[str, Any]] = []
+    preserved_md = 0
+
+    for bucket, target in ((raw_decks, decks), (raw_earlier, earlier)):
+        for d in bucket:
+            md_path = DECKS_DIR / f"{d['slug']}.md"
+            if md_path.exists():
+                d = parse_deck_md(md_path.read_text(encoding="utf-8"), d)
+                preserved_md += 1
+            else:
+                md_path.write_text(render_deck_md(d), encoding="utf-8")
+            (DECKS_DIR / f"{d['slug']}.json").write_text(json.dumps(d, indent=2, ensure_ascii=False) + "\n", encoding="utf-8")
+            target.append(d)
 
     idx_lines = [
         "# Slide Decks",
@@ -1257,15 +1375,22 @@ def main() -> int:
     ])
     (DECKS_DIR / "INDEX.md").write_text("\n".join(idx_lines), encoding="utf-8")
 
-    (DATA_DIR / "decks.json").write_text(
-        json.dumps({"deck_count": len(decks), "decks": decks}, indent=2, ensure_ascii=False) + "\n",
-        encoding="utf-8",
-    )
+    payload = json.dumps({"deck_count": len(decks), "decks": decks}, indent=2, ensure_ascii=False) + "\n"
+    (DATA_DIR / "decks.json").write_text(payload, encoding="utf-8")
+    frontend_dk = ROOT / "platform" / "frontend" / "src" / "data" / "decks.json"
+    if frontend_dk.parent.exists():
+        frontend_dk.write_text(payload, encoding="utf-8")
+
     from deck_pages import build_all_deck_pages
+    from build_site import build_decks_html
 
     build_all_deck_pages()
+    html_count = build_decks_html()
     total_slides = sum(d["slide_count"] for d in decks)
-    print(f"build_decks: generated {len(decks)} conference decks ({total_slides} total slides) -> {DECKS_DIR}")
+    print(
+        f"build_decks: synced {len(decks)} conference decks ({total_slides} total slides, "
+        f"preserved {preserved_md} .md files, updated {html_count} site/decks/*.html) -> {DECKS_DIR}"
+    )
     return 0
 
 

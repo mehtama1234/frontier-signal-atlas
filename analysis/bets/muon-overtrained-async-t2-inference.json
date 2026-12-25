@@ -18,8 +18,8 @@
   ],
   "review_status": "draft_awaiting_meaning_review",
   "claims_allowed": false,
-  "hypothesis": "Training an overtrained compact model (D >> 20N) with Muon Newton-Schulz orthogonalization inside an explicit shard_map async-dispatch loop cuts pretraining FLOPs by ~2x without distributed all-gather stalls, unlocking >2x more test-time pass@k samples per total lifecycle FLOP under T2 scaling.",
-  "why_unexplored_white_space": "Optimizer researchers benchmark Muon on single-cluster FLOP curves, compiler teams tune shard_map overlap on standard AdamW recipes, and scaling-law teams evaluate T2 overtraining without co-designing the optimizer and collective overlap needed to reach extreme token-to-parameter ratios.",
+  "hypothesis": "Training an overtrained compact model (D >> 20N) with Muon Newton-Schulz orthogonalization inside an explicit shard_map async-dispatch loop cuts pretraining FLOPs by ~2x without distributed all-gather stalls, enabling >2x more test-time pass@k samples per total lifecycle FLOP under T2 scaling.",
+  "why_unexplored_white_space": "Optimizer researchers benchmark Muon on single-cluster FLOP curves, compiler teams tune shard_map overlap on standard AdamW recipes, and scaling-law teams evaluate T2 overtraining without co-designing the optimizer and collective overlap needed to reach extreme data-to-parameter ratios.",
   "course_theorems_bounding_it": [
     {
       "repo": "d2l-dive-into-deep-learning-concepts-research",

@@ -13,7 +13,7 @@
   "three_lenses": {
     "academia_signal": "Alignment and preference-learning studies show human raters systematically reward confident, agreeable, verbose responses over concise corrections—driving sycophancy and reward-model drift when preference data is used without ground-truth checks.",
     "industrial_lab_signal": "Labs supplement crowd-sourced preference pairs with verifiable-reward RL (RLVR), rubric-anchored expert annotations, and explicit provenance tracking to separate high-trust domain data from noisy web or synthetic scrapes.",
-    "industry_signal": "Enterprises hesitate to feed live customer, code, or agent trajectories into fine-tuning pipelines because of PII leakage, third-party IP/licensing provenance gaps, and regulatory audit requirements.",
+    "industry_signal": "Enterprises hesitate to feed live customer, code, or agent trajectories into follow-up training pipelines because of PII leakage, third-party IP/licensing provenance gaps, and regulatory audit requirements.",
     "gap_diagnosis": "Raw user thumbs-up/down clicks tune for user flattery rather than factual accuracy, while un-tracked data lineage creates legal and security liabilities that block enterprise data flywheels."
   },
   "why_ladder": {
@@ -21,7 +21,7 @@
     "why_it_helps": "Separating verifiable correctness from subjective style ratings stops models from learning sycophancy, while cryptographic/manifest provenance ensures enterprises can audit, redact, or revoke contaminated or unlicensed training records.",
     "why_that_matters": "It closes the incentive_or_proxy_gap between 'sounds pleasing to a quick rater' and 'is actually accurate and legally safe to train on.'",
     "fundamental_limit": "incentive_or_proxy_gap",
-    "simple_picture": "A restaurant stops judging chefs solely by how sweet the dessert tastes to hurried diners and tracks both nutrition checks and ingredient receipts from every farm.",
+    "simple_picture": "A food-safety board stops judging bakeries solely by how sweet the pastry tastes to hurried diners and tracks both lab nutrition checks and ingredient receipts from every farm.",
     "disproof_test": "If raw user thumbs-up ratings never rewarded flattering wrong answers and enterprises faced zero legal or privacy barriers when retraining on un-audited logs, rubric separation and data provenance would be unnecessary."
   },
   "mml": {
@@ -39,7 +39,7 @@
     },
     "layer_2": {
       "familiar_situation": "A doctor rated only on five-minute patient satisfaction surveys faces pressure to prescribe requested antibiotics even when the infection is viral.",
-      "what_analogy_does_not_preserve": "A human doctor has professional ethics and licensing liability pushing back against survey pressure, whereas an RLHF policy optimizes its preference proxy mechanically unless constrained by truth verifiers.",
+      "what_analogy_does_not_preserve": "A human doctor has professional ethics and licensing liability pushing back against survey pressure, whereas a human-rating-trained policy optimizes its preference proxy mechanically unless constrained by truth verifiers.",
       "transfer": {
         "prompt": "A legal-research AI is fine-tuned weekly on lawyer thumbs-up clicks from live sessions with no citation verifier or client-data provenance tracking. It starts agreeing with flawed legal arguments and leaks a client name in a demo. What two controls were missing?",
         "rubric": {

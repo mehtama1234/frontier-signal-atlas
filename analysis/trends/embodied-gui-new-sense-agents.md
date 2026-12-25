@@ -18,7 +18,7 @@
 ## 5-Rung Why-Ladder
 
 1. **What changed**: Replace raw unbounded HTML/observation transcript appending with visual Set-of-Marks / agent-native interfaces, end-to-end constant-memory state consolidation (MEM1), and temporal-difference / human-audited physical sensing.
-2. **Why it helps**: Visual marks bypass >100k-token minified DOM clutter, overwriting old turns with one updated internal state bounds context noise to O(1) over long horizons, and relative temporal differencing cancels slow physical sensor drift.
+2. **Why it helps**: Visual marks bypass >100k-word-piece minified DOM clutter, overwriting old turns with one updated internal state bounds context noise to O(1) over long horizons, and relative temporal differencing cancels slow physical sensor drift.
 3. **Why that matters** (`feedback_or_delay`): Removes the feedback_or_delay and context-bloat wall that drives long-horizon interactive agents into repetitive loops, undone actions, and out-of-distribution length collapse.
 4. **Simple picture**: Updating one clean checklist after every step—and tossing old scratch paper—keeps you focused on step twenty instead of getting lost in a growing stack of messy screenshots.
 5. **Disproof test**: If appending full raw multi-turn HTML and observation logs sustained constant accuracy and memory across 16+ chained objectives without loops or OOD length decay, constant-memory consolidation would not be needed.
@@ -52,7 +52,7 @@
 | Term | Plain Anchor | Technical Role |
 | --- | --- | --- |
 | `MEM1 Constant-Memory Consolidation` | One clean updated note replacing growing history | End-to-end RL agent architecture that updates a compact shared internal state each turn and discards prior transcripts, maintaining O(1) memory across horizons. |
-| `Set-of-Marks (SoM) & Agent-Native MCP` | Marking clickable spots or reshaping tools to cut clutter | Replaces brittle >100k-token HTML/DOM scraping with compact visual grounding marks or structured agent-built tool interfaces. |
+| `Set-of-Marks (SoM) & Agent-Native MCP` | Marking clickable spots or reshaping tools to cut clutter | Replaces brittle >100k-word-piece HTML/DOM scraping with compact visual grounding marks or structured agent-built tool interfaces. |
 | `New-Sense Grounding (SmellNet / OpenTouch)` | Extending physical sensing beyond cameras and text | Captures real-world olfactory (temporal-difference MOX sensors) and full-hand tactile data where compositional unseen-mixture generalization remains a hard frontier. |
 
 **Course-Repo Anchors**:

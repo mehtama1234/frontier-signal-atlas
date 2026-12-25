@@ -192,7 +192,7 @@
   <p><strong>Plain answer:</strong> Separate offline and live data paths introduce silent unit mismatches that never trigger a crash. Global averages hide failing rare slices, and retraining only on past approvals creates a blind loop. Sharing one transform path, checking every critical slice, keeping a small exploration window, and wrapping outputs in hard guards keep live systems dependable.</p>
   <p><strong>What flips the answer:</strong> In a static offline batch job with one shared script and external ground-truth labels on every item, skew and closed-loop blindness do not arise.</p>
   <h3>Layer 2 — Familiar Analogy &amp; Transfer</h3>
-  <p><strong>Familiar situation:</strong> A restaurant that stops ordering fish after one rainy Monday and later concludes zero customers ever want fish, while its kitchen switches from metric to US cups without telling the chef.</p>
+  <p><strong>Familiar situation:</strong> A grocery chain stops stocking fresh fish after one rainy Monday and later concludes zero shoppers ever want fish, while its warehouse switches from kilograms to pounds without telling store managers.</p>
   <p><strong>What the analogy does not preserve:</strong> In regulated domains like healthcare or lending, randomized exploration holdouts carry real human impact and must be tightly bounded and audited.</p>
   <p><strong>Transfer puzzle:</strong> A deployed credit model has 96% offline accuracy, zero HTTP errors, and gets retrained monthly on approved loans. Six months later, defaults spike in one regional branch. Name three MLiP assurance checks that would have caught or prevented this.</p>
   <ul>

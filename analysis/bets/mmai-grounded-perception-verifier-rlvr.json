@@ -18,7 +18,7 @@
   "review_status": "draft_awaiting_meaning_review",
   "claims_allowed": false,
   "hypothesis": "Combining representation fission (retaining modality-unique visual slots) with explicit spatial/citation verification rewards inside Domain-Aware GRPO cuts visual-bypass reward hacking by >50% and lifts Swap-vs-Confusion binding accuracy over outcome-only multimodal RLVR.",
-  "why_unexplored_white_space": "Labs train contrastive encoders with shared-only InfoNCE (erasing unique visual details) and then run outcome-only RLVR on top, colliding information loss with proxy gaming so models hallucinate fluent rationales even when images are occluded or swapped.",
+  "why_unexplored_white_space": "Labs train contrastive encoders with shared-only InfoNCE (erasing unique visual details) and then run outcome-only RLVR on top, colliding information loss with proxy gaming so models fabricate fluent rationales even when images are occluded or swapped.",
   "course_theorems_bounding_it": [
     {
       "repo": "mit-mmai-concepts-research",
@@ -27,7 +27,7 @@
     },
     {
       "repo": "rl-first-principles",
-      "mechanism": "RLVR group-relative advantage & verifier overfit",
+      "mechanism": "RLVR group-relative advantage & verifier shortcutting",
       "bound": "Group-relative optimization amplifies any checkable text/format shortcut unless the verifier directly audits the visual premise."
     }
   ],

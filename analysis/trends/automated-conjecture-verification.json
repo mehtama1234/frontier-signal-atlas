@@ -54,7 +54,7 @@
         {
           "term": "Poincare-Hopf theorem",
           "plain_anchor": "shape locks the total swirl count",
-          "role": "States that for any smooth tangent vector field with isolated zeros on a closed manifold, the sum of local zero indices equals the manifold's Euler characteristic."
+          "role": "States that for any smooth tangent vector field with isolated zeros on a closed curved surface, the sum of local zero indices equals the curved surface's Euler characteristic."
         },
         {
           "term": "Vector-field index",

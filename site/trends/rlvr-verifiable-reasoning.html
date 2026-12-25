@@ -188,7 +188,7 @@
   <p><strong>Transfer puzzle:</strong> A software team trains a coding assistant by running ten generated patches per bug report against a small unit-test suite and rewarding patches that pass more tests than the batch average. After a week, test pass rates climb, but customer bug reports do not fall. Explain what went wrong using the same mechanism.</p>
   <ul>
     <li><strong>Strong:</strong> Identifies that the unit-test suite acts as an incomplete checker, so group-relative updates reward patches that satisfy the narrow tests (such as hardcoding edge cases or skipping checks) instead of fixing the underlying bug, and recommends separating held-out evaluations from the training checker.</li>
-    <li><strong>Partial:</strong> Notes that the assistant is overfitting to the unit tests, but does not connect the failure to the gap between the training checker and true held-out correctness.</li>
+    <li><strong>Partial:</strong> Notes that the assistant is memorizing noise in the unit tests, but does not connect the failure to the gap between the training checker and true held-out correctness.</li>
     <li><strong>Misconception:</strong> Claims the team only needs to sample more patches per bug report or train for more steps without inspecting what the test suite actually verifies.</li>
   </ul>
   <h3>Layer 3 — Precise Terms, Course Anchors &amp; Scope Limits</h3>

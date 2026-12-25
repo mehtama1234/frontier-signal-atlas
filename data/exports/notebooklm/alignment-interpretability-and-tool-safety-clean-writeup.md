@@ -5,7 +5,7 @@
 ## 1. Plain-Language Takeaway
 **Puzzle:** Why is locking a tool permission safer than trying to read an AI model's hidden thoughts?
 
-Reading hidden patterns inside a model is like watching a smoke alarm: useful for spotting weird behavior, yet still prone to false alarms and misses. A hard permission lock acts like a physical key that blocks unauthorized actions every single time. Combining hard locks with calibrated alarms protects real systems without blocking normal work.
+Reading hidden patterns inside a model works as an early warning signal: useful for spotting weird behavior, yet still prone to false alarms and misses. A hard permission lock enforces a strict rule that blocks unauthorized actions every single time. Combining hard locks with calibrated alarms protects real systems without blocking normal work.
 
 ## 2. 5-Rung Why-Ladder
 1. **What changed:** Defense-in-depth agent stacks enforce deterministic least-privilege tool locks at the execution boundary while using causal activation monitors only as secondary alerts.

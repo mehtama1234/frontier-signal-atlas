@@ -17,11 +17,11 @@
     "gap_diagnosis": "Labs showcase dramatic human-readable SAE feature dashboards, while causal patching theory warns that high probe correlation proves presence rather than causal use—and backup circuits can hide true drivers."
   },
   "why_ladder": {
-    "what_changed": "Mechanistic auditing combines overcomplete sparse feature unmixing (SAEs) with counterfactual activation patching instead of inspecting raw neurons or observational probes alone.",
+    "what_changed": "Internal-circuit auditing combines overcomplete sparse feature unmixing (SAEs) with counterfactual activation patching instead of inspecting raw neurons or observational probes alone.",
     "why_it_helps": "Unmixing sparse near-orthogonal directions surfaces hidden concepts, while swapping internal states between clean and corrupted runs proves which features actually drive the output.",
     "why_that_matters": "Observational probes routinely score 95%+ on passive bystander features that have zero causal effect on model decisions.",
     "fundamental_limit": "information",
-    "simple_picture": "Flipping individual circuit breakers to prove which switch actually turns off the kitchen light instead of merely checking which breakers feel warm.",
+    "simple_picture": "Flipping individual circuit breakers to prove which switch actually turns off the hallway light instead of merely checking which breakers feel warm.",
     "disproof_test": "If ablating a top SAE feature leaves model output unchanged while a backup circuit compensates, the isolated feature is neither necessary nor sufficient on its own."
   },
   "mml": {

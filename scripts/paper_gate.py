@@ -136,14 +136,14 @@ def validate_paper(path: Path, theme_ids: set[str], trend_slugs: set[str], bet_s
 def render_paper_md(p: dict) -> str:
     vvu = p["verified_vs_unverified"]
     lines = [
-        f"# Paper Finding: {p['title']}",
+        f"# {p['title']}",
         "",
         f"- **Slug:** `{p['slug']}` | **Year:** `{p.get('year', '')}` | **Lens:** `{p['lens']}` | **Venue / Source:** {p['venue_or_source']}",
         f"- **Fundamental Limit:** `{p['fundamental_limit']}` | **North-Star OS:** {', '.join(f'`{x}`' for x in p['north_star_ids'])}",
         f"- **Pinned Provenance:** `{p['source_ref']}` (`sha256:{p['source_sha256'][:12]}`, `{p['inspection_scope']}`)",
         f"- **Review Gate:** `{p['review_status']}` (`claims_allowed: {str(p['claims_allowed']).lower()}`)",
         "",
-        "## 5-Part Finding Kernel",
+        "## 5-Part Core Finding",
         f"1. **Core Claim:** {p['core_claim']}",
         f"2. **Mechanism Delta:** {p['mechanism_delta']}",
         f"3. **What It Establishes:** {vvu['establishes']}",

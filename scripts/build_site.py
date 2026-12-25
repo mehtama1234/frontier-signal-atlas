@@ -1074,5 +1074,48 @@ def main() -> int:
     return 0
 
 
+def _load_limit_counts_and_labs() -> tuple[dict[str, int], list[dict]]:
+    taxonomy = json.loads((ROOT / "data" / "taxonomy.json").read_text(encoding="utf-8"))
+    trends: dict[str, dict] = {}
+    for theme in taxonomy["themes"]:
+        for sub in theme["subthemes"]:
+            p = TRENDS_DIR / f"{sub['slug']}.json"
+            trends[sub["slug"]] = json.loads(p.read_text(encoding="utf-8"))
+    limit_counts = dict(Counter(t["why_ladder"]["fundamental_limit"] for t in trends.values()))
+    lab_res_path = ROOT / "data" / "exports" / "lab-verification-results.json"
+    lab_list = json.loads(lab_res_path.read_text(encoding="utf-8")).get("labs", []) if lab_res_path.exists() else []
+    return limit_counts, lab_list
+
+
+def build_whitepapers_html() -> int:
+    wp_path = ROOT / "data" / "whitepapers.json"
+    if not wp_path.exists():
+        return 0
+    limit_counts, lab_list = _load_limit_counts_and_labs()
+    wps = json.loads(wp_path.read_text(encoding="utf-8")).get("whitepapers", [])
+    (SITE / "whitepapers").mkdir(parents=True, exist_ok=True)
+    (SITE / "whitepapers.html").write_text(build_whitepapers_index(wps, limit_counts, lab_list, shell), encoding="utf-8")
+    for wp in wps:
+        (SITE / "whitepapers" / f"{wp['slug']}.html").write_text(
+            build_whitepaper_detail(wp, limit_counts, lab_list, shell), encoding="utf-8"
+        )
+    return len(wps)
+
+
+def build_decks_html() -> int:
+    dk_path = ROOT / "data" / "decks.json"
+    if not dk_path.exists():
+        return 0
+    limit_counts, lab_list = _load_limit_counts_and_labs()
+    dks = json.loads(dk_path.read_text(encoding="utf-8")).get("decks", [])
+    (SITE / "decks").mkdir(parents=True, exist_ok=True)
+    (SITE / "decks.html").write_text(build_decks_index(dks, limit_counts, shell), encoding="utf-8")
+    for dk in dks:
+        (SITE / "decks" / f"{dk['slug']}.html").write_text(
+            build_deck_presenter(dk, limit_counts, lab_list), encoding="utf-8"
+        )
+    return len(dks)
+
+
 if __name__ == "__main__":
     raise SystemExit(main())

@@ -66,26 +66,26 @@
   <td><strong>Recording flawless demonstrations only thickens coverage where the policy already succeeds; bridging the gap requires deliberate coverage of off-track recovery states, which remains costly and dangerous to gather at scale in physical environments.</strong></td>
 </tr><tr>
   <td>
-    <strong><a href="trends/latent-jepa-vs-pixel-world-models.html">Compact-State Joint-Embedding Predictors (JEPA) vs. Pixel-Space World Models</a></strong><br/>
+    <strong><a href="trends/latent-jepa-vs-pixel-world-models.html">Compact-State Joint-Summary Predictors (JEPA) vs. Pixel-Space World Models</a></strong><br/>
     <span class="chip limit">Incentive / Proxy Gap</span>
     <span class="chip maturity">inflecting</span>
     <span class="chip">1 signals</span>
   </td>
-  <td>Representation-learning theory shows that pixel-space squared error weights high-variance background clutter far more heavily than small contact changes (up to roughly 90x in manipulation tasks), motivating joint-embedding predictive architectures (JEPA) paired with explicit anti-collapse regularizers such as EMA teachers, VICReg, and SIGReg 1D Gaussian projections.</td>
+  <td>Representation-learning theory shows that pixel-space squared error weights high-variance background clutter far more heavily than small contact changes (up to roughly 90x in manipulation tasks), motivating joint-summary predictive architectures (JEPA) paired with explicit anti-collapse regularizers such as EMA teachers, VICReg, and SIGReg 1D Gaussian projections.</td>
   <td>Frontier labs split between pixel-generative video simulators and compact internal-space predictors such as V-JEPA 2, DINO-WM, and LeWorldModel, demonstrating that action-conditioned planning in frozen or jointly regularized feature spaces avoids wasting capacity on leaves, shadows, and texture flicker.</td>
   <td>Embodied-AI and robotics teams favor compact internal predictors for fast receding-horizon planning on edge hardware, yet still need pixel-level or 3D renderers when human operators must inspect imagined step-by-step trials or verify subtle object contacts visually.</td>
   <td><strong>Compact-State prediction eliminates the pixel-reconstruction proxy mismatch, but introduces its own collapse and planner-exploitation risk whenever an uncalibrated feature space hides a physically fatal contact event behind a smooth compact internal vector.</strong></td>
 </tr><tr>
   <td>
-    <strong><a href="trends/autoregressive-video-rollout-forcing.html">Autoregressive Video World Models: Self Forcing &amp; Fast Flow Sampling</a></strong><br/>
+    <strong><a href="trends/autoregressive-video-rollout-forcing.html">One-step-at-a-time Video World Models: Self Forcing &amp; Fast Flow Sampling</a></strong><br/>
     <span class="chip limit">Feedback / Delay</span>
     <span class="chip maturity">inflecting</span>
     <span class="chip">1 signals</span>
   </td>
-  <td>Formal analysis of autoregressive video generation isolates two coupled bottlenecks: exposure bias under teacher forcing (where feeding clean ground-truth prefixes during training leaves the model uncalibrated to its own noisy step-by-step trial errors) and multi-step ODE/SDE sampling latency, driving Diffusion Forcing, Self Forcing, Causal Forcing, MeanFlow, and distribution-matching distillation (DMD/Drifting).</td>
+  <td>Formal analysis of one-step-at-a-time video generation isolates two coupled bottlenecks: exposure bias under teacher forcing (where feeding clean ground-truth prefixes during training leaves the model uncalibrated to its own noisy step-by-step trial errors) and multi-step ODE/SDE sampling latency, driving Diffusion Forcing, Self Forcing, Causal Forcing, MeanFlow, and distribution-matching teacher-to-student copying (DMD/Drifting).</td>
   <td>Interactive video world models such as Genie, GAIA-4, and Self-Forcing++ combine causal KV-cached chunk generation with few-step flow maps and rolling self-generated step-by-step trial supervision so generated worlds respond to user or robot actions in real time over long horizons.</td>
   <td>Simulation and gaming studios want sub-100 ms interactive frame generation that remains visually coherent for minutes, yet production step-by-step trials still degrade in fine physics, memory persistence, and rare corner cases once the step-by-step trial exceeds the training horizon.</td>
-  <td><strong>Self Forcing and few-step flow distillation narrow the training-test step-by-step trial gap and cut sampling latency by an order of magnitude, but distribution-matching teachers still bound physical accuracy to whatever short-horizon dynamics the teacher captured.</strong></td>
+  <td><strong>Self Forcing and few-step flow teacher-to-student copying narrow the training-test step-by-step trial gap and cut sampling latency by an order of magnitude, but distribution-matching teachers still bound physical accuracy to whatever short-horizon dynamics the teacher captured.</strong></td>
 </tr><tr>
   <td>
     <strong><a href="trends/spatial-4d-and-world-action-models.html">3D/4D Spatial Worlds &amp; Real-Time World-Action Models (WAMs)</a></strong><br/>
@@ -115,7 +115,7 @@
     <span class="chip maturity">emerging</span>
     <span class="chip">1 signals</span>
   </td>
-  <td>DriveMoT (arXiv:2612.12541, Dec 2026) pairs a Mixture-of-Transformers (MoT) driving World Action Model that jointly denoises future video latents and ego trajectories with a train-only plug-in visual expert supervised by a frozen teacher (DINOv3 features or metric depth), shaping future planning representations without the backbone ever reading the expert.</td>
+  <td>DriveMoT (arXiv:2612.12541, Dec 2026) pairs a Mixture-of-Sequence-Networks (MoT) driving World Action Model that jointly denoises future video latents and ego trajectories with a train-only plug-in visual expert supervised by a frozen teacher (DINOv3 features or metric depth), shaping future planning representations without the backbone ever reading the expert.</td>
   <td>On NAVSIM navhard, DriveMoT-DINO reaches 41.0 EPDMS (+7.6% above the strongest compared driving WAM), and scaling to 1,000 additional hours of driving videos without human annotations or trajectory supervision raises navhard EPDMS by +7.1% to 43.9 while omitting the visual expert at inference for zero added planning latency; the work also evaluates zero-shot planning on nuScenes, closed-loop HUGSIM driving, and steady reliability under visual corruptions.</td>
   <td>Autonomous driving teams face scarce labeled trajectory logs alongside strict onboard planning latency budgets, creating a sharp design split between train-only representation supervision (DriveMoT, which drops the visual expert at inference) and live inference-time geometric checks (such as ReCoSplat in online-render-and-compare-3d-kv-compression, which pays continuous closed-loop render-and-compare compute to correct unposed drift).</td>
   <td><strong>Train-only visual experts absorb semantic and depth priors into weights at zero test-time cost and scale with unlabeled driving video, but unlike inference-time geometric loops such as ReCoSplat (online-render-and-compare-3d-kv-compression), dropping the expert at inference leaves no live external geometric verifier when closed-loop driving encounters severe distribution shift or novel visual corruptions.</strong></td>
@@ -194,10 +194,10 @@
     <span class="chip maturity">emerging</span>
     <span class="chip">1 signals</span>
   </td>
-  <td>Recent autoregressive Transformer normalizing flows (TARFlow, STARFlow, STARFlow-V, STARFlow2) revive exact continuous log-likelihood modeling via triangular Jacobians and noise-augmented Tweedie denoising, while Normalizing Flow World Models (NFWM) show that inverse-dynamics geometry shaping lifts Push-T success from 34% to 86% and enables exact 6-step collision readout (0.97 vs. 0.05–0.07) on multimodal branching tasks.</td>
-  <td>While most frontier labs default to compact internal diffusion or flow matching for video generation, specialized research groups are testing large-scale Transformer flows (STARFlow FID 2.40, STARFlow-V VBench 78.67/79.70) because invertible mappings provide exact density evaluation, zero-cost out-of-distribution scoring, and exact multimodal branching likelihoods.</td>
+  <td>Recent one-step-at-a-time Modern sequence network normalizing flows (TARFlow, STARFlow, STARFlow-V, STARFlow2) revive exact continuous log-likelihood modeling via triangular Jacobians and noise-augmented Tweedie denoising, while Normalizing Flow World Models (NFWM) show that inverse-dynamics geometry shaping lifts Push-T success from 34% to 86% and enables exact 6-step collision readout (0.97 vs. 0.05–0.07) on multimodal branching tasks.</td>
+  <td>While most frontier labs default to compact internal diffusion or flow matching for video generation, specialized research groups are testing large-scale Modern sequence network flows (STARFlow FID 2.40, STARFlow-V VBench 78.67/79.70) because invertible mappings provide exact density evaluation, zero-cost out-of-distribution scoring, and exact multimodal branching likelihoods.</td>
   <td>Production robotics and safety-critical planning teams need calibrated uncertainty—knowing when an imagined state is impossible or out-of-distribution—yet normalizing flows still face adoption hurdles around invertible-block compute overhead and mature tooling compared to diffusion DiTs.</td>
-  <td><strong>Diffusion and flow-matching world models generate crisp samples but cannot cheaply evaluate exact state likelihoods for uncertainty-aware planning, whereas Transformer normalizing flows restore exact likelihoods at competitive visual fidelity yet remain early in large-scale 3D and robotics deployment.</strong></td>
+  <td><strong>Diffusion and flow-matching world models generate crisp samples but cannot cheaply evaluate exact state likelihoods for uncertainty-aware planning, whereas Modern sequence network normalizing flows restore exact likelihoods at competitive visual fidelity yet remain early in large-scale 3D and robotics deployment.</strong></td>
 </tr><tr>
   <td>
     <strong><a href="trends/world-foundation-model-data-compute-flywheels.html">World Foundation Model Data Flywheels, Video Curation &amp; Compute Walls</a></strong><br/>
@@ -221,7 +221,7 @@
   <div class="grid"><article class="card">
   <p class="eyebrow">incentive_or_proxy_gap × waiting_or_movement</p>
   <h3>Asynchronous Physics-Conservation Probes for Real-Time World-Action Models</h3>
-  <p>Pairing a direct-action World-Action Model (running under 200 ms) with an asynchronous lightweight physics-conservation and exact-likelihood verifier (checking object permanence, mass consistency, and out-of-distribution drift on sampled keyframes) will catch hallucinated contact plans before execution without re-introducing 800 ms synchronous video-imagination lag.</p>
+  <p>Pairing a direct-action World-Action Model (running under 200 ms) with an asynchronous lightweight physics-conservation and exact-likelihood verifier (checking object permanence, mass consistency, and out-of-distribution drift on sampled keyframes) will catch invented contact plans before execution without re-introducing 800 ms synchronous video-imagination lag.</p>
   <p><strong>Kill criteria:</strong> Kill if the asynchronous probe catches fewer than 70% of injected contact/permanence violations before collision, or if false-positive fallback triggers degrade nominal task throughput by more than 15%.</p>
   <p><a class="chip" href="opportunities.html">Open Collision Bets →</a></p>
 </article><article class="card">
@@ -233,7 +233,7 @@
 </article><article class="card">
   <p class="eyebrow">feedback_or_delay × sample_support</p>
   <h3>Uncertainty-Gated Receding-Horizon Control Over Learned Diffusion World Models</h3>
-  <p>Dynamically shortening the MPC rollout horizon and falling back to a conservative invariant safe set whenever ensemble disagreement rises prevents learned world models from hallucinating unsafe actions out of distribution.</p>
+  <p>Dynamically shortening the MPC rollout horizon and falling back to a conservative invariant safe set whenever ensemble disagreement rises prevents learned world models from inventing unsafe actions out of distribution.</p>
   <p><strong>Kill criteria:</strong> Kill the bet if adaptive horizon gating either triggers overly conservative stops (&gt;40% timeouts) or fails to cut off-distribution collisions by at least half compared to fixed-horizon MPC.</p>
   <p><a class="chip" href="opportunities.html">Open Collision Bets →</a></p>
 </article><article class="card">
@@ -244,14 +244,14 @@
   <p><a class="chip" href="opportunities.html">Open Collision Bets →</a></p>
 </article><article class="card">
   <p class="eyebrow">waiting_or_movement × boundary_constraint</p>
-  <h3>4-Step Optimal-Transport Flow Policies Wrapped in 1 kHz Impedance + Lyapunov Safety Filters</h3>
-  <p>Replacing 50-step curved diffusion action heads with 4-step straight optimal-transport flow chunks wrapped in a 1 kHz impedance/friction-cone safety filter cuts manipulation cycle latency by &gt;4x and cuts contact-jamming failures by &gt;70% on tight-tolerance assembly.</p>
+  <h3>4-Step Optimal-Transport Flow Policies Wrapped in 1 kHz Soft Spring-Force + Lyapunov Safety Filters</h3>
+  <p>Replacing 50-step curved diffusion action heads with 4-step straight optimal-transport flow chunks wrapped in a 1 kHz soft spring-force/friction-cone safety filter cuts manipulation cycle latency by &gt;4x and cuts contact-jamming failures by &gt;70% on tight-tolerance assembly.</p>
   <p><strong>Kill criteria:</strong> Kill if 4-step OT flow loses &gt;5% multimodal grasp success on branching obstacles compared to 50-step diffusion, or if compliance softens tracking too much for high-speed free-space placement.</p>
   <p><a class="chip" href="opportunities.html">Open Collision Bets →</a></p>
 </article><article class="card">
   <p class="eyebrow">sample_support × boundary_constraint</p>
   <h3>Equivariant Koopman Lifting for Sample-Lean Nonlinear Control</h3>
-  <p>Constraining learned Koopman observable dictionaries to respect the physical system&#x27;s known rotation/translation symmetries shrinks the data needed for accurate linear-operator prediction and keeps rollouts inside invariant manifolds.</p>
+  <p>Constraining learned Koopman observable dictionaries to respect the physical system&#x27;s known rotation/translation symmetries shrinks the data needed for accurate linear-operator prediction and keeps rollouts inside invariant state surfaces.</p>
   <p><strong>Kill criteria:</strong> Kill the bet if equivariant observables show no multi-step rollout advantage over standard data-augmented Koopman models once training trajectories exceed 200 episodes.</p>
   <p><a class="chip" href="opportunities.html">Open Collision Bets →</a></p>
 </article></div>

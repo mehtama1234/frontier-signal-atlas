@@ -1,11 +1,11 @@
-# Paper Finding: Causal DAG Collider Guards & Hierarchical Partial Pooling for Release Evals
+# Causal DAG Collider Guards & Hierarchical Partial Pooling for Release Evals
 
 - **Slug:** `causal-dags-and-partial-pooling-evals` | **Year:** `2026` | **Lens:** `academia` | **Venue / Source:** Statistical Rethinking 2026 & CMU MLIP Production AI Assurance
 - **Fundamental Limit:** `sample_support` | **North-Star OS:** `atlas-os`
 - **Pinned Provenance:** `statistical-rethinking-2026-concepts-research/analysis/why-ladder/fork-pipe-collider-confounds.json` (`sha256:a074cbcf5f03`, `complete_source_read`)
 - **Review Gate:** `draft_awaiting_meaning_review` (`claims_allowed: false`)
 
-## 5-Part Finding Kernel
+## 5-Part Core Finding
 1. **Core Claim:** Pooling information across small evaluation slices and checking causal DAGs prevents noisy subgroups from triggering false production rollbacks.
 2. **Mechanism Delta:** Replaces independent hard cutoffs on tiny slices (n=6) with hierarchical shrinkage estimators guarded against collider bias.
 3. **What It Establishes:** Establishes 75% fewer false rollbacks on small slices without masking genuine global regressions.

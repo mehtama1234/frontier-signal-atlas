@@ -3,7 +3,7 @@
   "slug": "four-tuple-evals-and-pass-power-k-reliability",
   "theme_id": "end_to_end_ai_agents_systems_safety_and_trust",
   "title": "4-Tuple Agent Benchmarks & Pass@k vs. Pass^k Reliability",
-  "maturity": "maturing",
+  "maturity": "deploying",
   "source_repo": "agent-os-platform",
   "source_path": "knowledge/stanford-cs329z/research/deep-surveys/07-four-tuple-evals-pass-k-and-autometrics.md",
   "source_sha256": "7a80b127eb037fe5df2af2bdcb292daacf04f4aa77e365e6e386e4f0220f8ea4",

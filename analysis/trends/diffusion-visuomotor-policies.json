@@ -21,7 +21,7 @@
     "why_it_helps": "Breaking a complex high-dimensional generation problem into many small local noise-removal steps turns an intractable global density calculation into a simple regression at each noise level, preserving distinct valid modes instead of blurring them together.",
     "why_that_matters": "Real images and physical demonstrations contain rich, multi-peaked structure with no simple closed-form formula; gradual noise removal recovers the fine detail encoded in the training data without forcing a single average answer.",
     "fundamental_limit": "information",
-    "simple_picture": "Picture a sculptor chipping away a rough block of stone in small passes: each pass removes a thin layer of unwanted rock based on how rough the block still looks, gradually revealing one clear statue rather than mushing ten statues into one lump.",
+    "simple_picture": "A sculptor chips away a rough block of stone in small passes: each pass removes a thin layer of unwanted rock based on how rough the block still looks, gradually revealing one clear statue rather than mushing ten statues into one lump.",
     "disproof_test": "If a deterministic few-step sampler collapses distinct valid modes into blurry blends or fails to match full-chain quality even as the step budget increases, then the training noise schedule or conditioning signal lacks the information needed to separate those modes."
   },
   "mml": {
@@ -40,7 +40,7 @@
     },
     "layer_2": {
       "familiar_situation": "Developing a blurry photograph in reverse by repeatedly sharpening small smudges, or carving a statue from a rough rock where every strike removes a small layer of excess stone.",
-      "what_analogy_does_not_preserve": "A real sculptor sees a single finished statue in mind from the beginning, whereas a diffusion model has no fixed target blueprint at generation time and relies on the random starting static to decide which valid outcome emerges.",
+      "what_analogy_does_not_preserve": "A real sculptor sees a single finished statue in mind from the beginning, whereas a diffusion model has no fixed target plan at generation time and relies on the random starting static to decide which valid outcome emerges.",
       "transfer": {
         "prompt": "A robotics team replaces a single-step steering predictor with a denoising policy that starts from random static and runs 50 refinement passes to pick an arm path around an obstacle. It stops crashing into the obstacle, but the robot now pauses awkwardly between moves. What causes the pause, and what two design changes keep the multi-path benefit while removing the pause?",
         "rubric": {

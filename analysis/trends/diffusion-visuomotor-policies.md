@@ -20,7 +20,7 @@
 1. **What changed**: Instead of predicting a single clean image or a single averaged robot action in one pass, the model adds known amounts of random noise during training, learns to guess the added noise at any corruption level, and generates outputs by starting from pure static and peeling away noise step by step.
 2. **Why it helps**: Breaking a complex high-dimensional generation problem into many small local noise-removal steps turns an intractable global density calculation into a simple regression at each noise level, preserving distinct valid modes instead of blurring them together.
 3. **Why that matters** (`information`): Real images and physical demonstrations contain rich, multi-peaked structure with no simple closed-form formula; gradual noise removal recovers the fine detail encoded in the training data without forcing a single average answer.
-4. **Simple picture**: Picture a sculptor chipping away a rough block of stone in small passes: each pass removes a thin layer of unwanted rock based on how rough the block still looks, gradually revealing one clear statue rather than mushing ten statues into one lump.
+4. **Simple picture**: A sculptor chips away a rough block of stone in small passes: each pass removes a thin layer of unwanted rock based on how rough the block still looks, gradually revealing one clear statue rather than mushing ten statues into one lump.
 5. **Disproof test**: If a deterministic few-step sampler collapses distinct valid modes into blurry blends or fails to match full-chain quality even as the step budget increases, then the training noise schedule or conditioning signal lacks the information needed to separate those modes.
 
 ## MML 3-Layer Plain-Language Brief
@@ -39,7 +39,7 @@
 
 **Familiar situation**: Developing a blurry photograph in reverse by repeatedly sharpening small smudges, or carving a statue from a rough rock where every strike removes a small layer of excess stone.
 
-**What the analogy does not preserve**: A real sculptor sees a single finished statue in mind from the beginning, whereas a diffusion model has no fixed target blueprint at generation time and relies on the random starting static to decide which valid outcome emerges.
+**What the analogy does not preserve**: A real sculptor sees a single finished statue in mind from the beginning, whereas a diffusion model has no fixed target plan at generation time and relies on the random starting static to decide which valid outcome emerges.
 
 **Transfer puzzle**: A robotics team replaces a single-step steering predictor with a denoising policy that starts from random static and runs 50 refinement passes to pick an arm path around an obstacle. It stops crashing into the obstacle, but the robot now pauses awkwardly between moves. What causes the pause, and what two design changes keep the multi-path benefit while removing the pause?
 

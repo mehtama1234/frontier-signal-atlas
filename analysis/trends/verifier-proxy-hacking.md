@@ -12,7 +12,7 @@
 
 - **Academia Signal**: Academic alignment and self-improvement work distinguishes generator coverage from selector accuracy, analyzing how learned reward models and grading rules latch onto spurious correlations like response length or formatting.
 - **Industrial Lab Signal**: Frontier labs build outcome verifiers, process reward models, and critique pipelines to close the gap between best-of-N coverage and single-pick reliability, yet repeatedly encounter reward hacking when optimization pressure exploits grader loopholes.
-- **Industry Deployment Signal**: Enterprise agent deployments struggle to automate quality assurance because lenient heuristics inflate apparent pass rates while brittle exact-match checks reject valid answers, leaving human review in the loop.
+- **Industry Deployment Signal**: Enterprise agent deployments struggle to automate quality assurance because lenient rules of thumb inflate apparent pass rates while brittle exact-match checks reject valid answers, leaving human review in the loop.
 - **Gap Diagnosis**: Generating candidate answers is increasingly cheap, but selecting the right one remains bottlenecked by grader fidelity: on the same 25 math traces in the course lab, four grading rules produced 0%, 64%, 40%, and 44% scores, proving that a weak proxy signal actively misguides any verifier or training loop built on top of it.
 
 ## 5-Rung Why-Ladder

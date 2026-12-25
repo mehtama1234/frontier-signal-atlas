@@ -11,7 +11,7 @@ Writing a fast draft is cheap, while proving that the draft does not break hidde
 1. **What changed:** Modern coding-agent pipelines add machine-checked authority maps, isolated replay cages, and formal property checks before a human ever inspects a patch.
 2. **Why it helps:** Automatic boundary checks reject illegal state transitions and unauthorized edits in seconds, shrinking the diff surface a human must understand.
 3. **Why that matters:** It enforces the boundary_constraint limit directly in code instead of relying on tired human reviewers to spot subtle violations by eye.
-4. **Simple picture:** A bridge builder does not let inspectors eyeball ten times more blueprints; they run load equations and reject any span that fails the weight rule before review.
+4. **Simple picture:** Running automated rule checks and isolated test rooms on every code draft filters out broken edits before a human reviewer ever opens the change.
 5. **What would disprove it:** If adding authority maps and property checks fails to cut escaped defects by at least 20% or takes more time to maintain than it saves in review, the gate design fails.
 
 ## 3. Analogy & Where It Breaks
