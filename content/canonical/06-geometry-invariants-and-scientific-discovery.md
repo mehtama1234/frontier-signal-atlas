@@ -10,64 +10,64 @@ claims_allowed: false
 
 > Models trained only on public wins fail in real labs; building physical laws into the model and logging failed experiments cuts wasted furnace and bench runs.
 
-## Real Lab Measurements Are Too Scarce to Learn Physics by Brute Force
+## Public Papers Hide Failures — And Physical Laws Never Change
 <!-- section:core -->
-*Standard predictors treat a rotated molecule as a brand-new puzzle and drift into physically impossible answers outside past data.*
+*Real lab discovery fails when models guess outside seen recipes and ignore 3D symmetry and energy balance.*
 
-**The Question:** Why do general AI models trained on millions of research papers still propose materials and drugs that fail when tested in a real furnace or wet lab?
+**The Question:** Why do computer-designed drugs, battery crystals, and catalysts look so promising on a screen yet fail to form when chemists actually try to make them in a real lab?
 
-The number of possible molecular shapes, crystal structures, and temperatures is astronomically larger than the experiments humanity has ever run. Worse, published papers report mostly successful experiments while hiding thousands of failed lab runs. Standard models memorize raw coordinates and only see past wins, so they break basic conservation laws and repeat dead-end recipes. Building known physical laws — such as rotation symmetry and conservation of energy — directly into the model and logging every failed lab run cuts wasted experiments dramatically.
+Scientific journals almost exclusively publish experiments that worked, leaving thousands of failed mixtures, collapsed crystals, and toxic dead ends sitting unrecorded in lab notebooks. When a generic AI trains only on published winners, it has no map of the failure zones and proposes recipes that cannot be synthesized in real furnaces or glassware. At the same time, real molecules and materials obey exact 3D laws — rotating a molecule in space does not change its energy, and energy is always conserved. Building those physical rules straight into the model and recording every failed lab run alongside every success turns limited physical bench budgets into real discoveries.
 
-## Unconstrained Predictors Violate Basic Conservation Laws Outside Seen Data
+## Survivor Bias and Broken Physics Waste Expensive Lab Runs
 <!-- section:diagnosis -->
-*Why scraping public papers alone hits a hard wall at the real laboratory bench.*
+*Why scraping more public papers cannot substitute for physical laws and private failure logs.*
 
-- **Why It Is a Problem:** Models that ignore physical symmetry and lack records of failed experiments send expensive wet labs and furnaces chasing impossible or unstable candidates.
-- **Why It Is Hard:** Real physical experiments take hours, chemicals, and costly instruments, so teams can never run enough lab trials to teach a model every angle, shift, and temperature by brute force.
-- **What Works Today:** Encoding exact 3D rotation symmetry and energy conservation directly into the model architecture, pairing predictions with automated lab benches, and saving every failed run turns sparse measurements into reliable discovery.
+- **Why It Is a Problem:** Teams generate millions of candidate crystals or molecules on computers, only to spend months and millions of dollars in wet labs discovering that most candidates cannot actually be made.
+- **Why It Is Hard:** Physical experiments are slow and expensive, so training data in real chemistry and materials is tiny compared with internet text. Worse, public data suffers from severe survivor bias because failed recipes are almost never published.
+- **What Works Today:** Building 3D rotation and shift symmetry plus energy-conservation checks directly into the model, pre-screening candidates with fast physics stability tests, and coupling models to automated labs that log every failed synthesis run back into training.
 
-## Five Whys: From Failed Lab Recipes Down to Sparse Physical Examples
+## Five Whys: Tracing Lab Discovery Stalls Down to Missing Sample Support
 <!-- section:whys -->
-*Five direct steps showing why built-in physical laws and failed-run records outperform blind data scraping.*
+*Five direct cause-and-effect steps from glowing screen predictions to failed lab syntheses.*
 
-1. **Why do standard AI predictors fail on new molecules or unseen physical conditions?**
-   They memorize raw coordinates instead of the physical laws that stay identical when an object rotates or moves in space.
-2. **Why can teams not simply run enough lab tests to cover every possible case?**
-   Possible combinations of atoms, pressures, and temperatures grow explosively while real lab tests cost real time and money.
-3. **Why do unconstrained physics predictors blow up over long simulations?**
-   Tiny violations of energy or mass conservation accumulate at every step until the predicted numbers diverge into nonsense.
-4. **Why does building symmetry directly into the model save huge amounts of lab data?**
-   One real measurement automatically teaches the model every rotated and shifted version of that exact same physical object.
+1. **Why do AI-proposed molecules and crystals so often fall apart or fail to form in real labs?**
+   Because the models were trained almost entirely on published successes and have never seen which chemical paths collapse, clump, or poison themselves in real lab vessels.
+2. **Why does scraping more published scientific papers not fix this blind spot?**
+   Published journals filter out negative results, so adding more papers only piles up more survivors while leaving the dangerous failure boundaries completely blank.
+3. **Why does a generic neural network need far more lab examples than a physics-aware model?**
+   A generic model treats a molecule rotated thirty degrees in space as a brand-new object and has to relearn basic 3D geometry from scratch using scarce lab data.
+4. **Why do built-in 3D symmetry rules plus private failure logs lift real lab hit rates so dramatically?**
+   Built-in symmetry rules eliminate impossible shapes mathematically before a single chemical is mixed, and logging failed runs maps out the exact dead ends so the lab stops repeating them.
 5. **What hard limit sits at the bottom?**
-   Too Few Examples: real-world laboratory measurements are scarce, so built-in physical laws and logged failed runs must guide every new experiment.
+   Sample support: a statistical model cannot reliably predict real-world synthesis boundaries in regions where real positive and negative physical examples were never measured.
 
-## Where Built-In Physics Wins — and Where Real Lab Benches Remain Essential
+## Where Built-In Physics Stops Helping — and What Would Disprove This
 <!-- section:boundary -->
-*The exact test that would prove symmetry rules and failed-run logs unnecessary.*
+*The exact boundary between physics-guided pre-screening and unavoidable real-world experimentation.*
 
-- **What Changed:** Leading science and biology models bake 3D physical symmetries and conservation laws directly into their structure and train continuously on both successful and failed lab experiments.
-- **Direct Cause:** Built-in symmetry prevents the model from wasting capacity re-learning rotated copies of the same molecule, and failed-run logs mark exact regions of chemistry that do not work in real hardware.
-- **Why That Matters:** Labs spend far fewer furnace cycles and chemical batches per real working discovery.
-- **Physical Reality:** Physical laws such as rotational invariance and energy conservation hold identically everywhere in 3D space; violating them guarantees errors outside the training set.
-- **Where This Rule Stops:** Symmetry and conservation alone do not capture messy real-world impurities, synthesis equipment quirks, or unexpected side reactions — direct wet-lab validation remains mandatory.
-- **What Would Prove This Wrong:** If an unconstrained model trained only on public papers matched the real-world lab hit rate of a symmetry-constrained, failed-run-trained model across 1,000 novel syntheses, this limit would not bind.
+- **What Changed:** Leading scientific discovery teams moved from open-loop generative models trained on public databases to 3D symmetry-preserving models coupled directly to closed-loop robotic labs that record both passes and failures.
+- **Direct Cause:** Encoding exact 3D geometry shrinks the search space of invalid structures, while feeding failed lab runs back into the model teaches it real-world synthesis traps that public papers omit.
+- **Why That Matters:** Scarce furnace, catalyst, and wet-lab budgets produce far more real, physically verified materials per hundred experiments instead of burning cash on paper illusions.
+- **Physical Reality:** Atoms obey strict 3D geometry and energy balance regardless of how polished a computer guess looks, and real lab chemistry contains hidden side reactions that only real experiments reveal.
+- **Where This Rule Stops:** When a discovery problem is already governed by a fast, exact, well-known equation — or when millions of cheap, unbiased positive and negative measurements already exist — standard data-driven models work without custom closed-loop failure logging.
+- **What Would Prove This Wrong:** If an open-loop model trained strictly on published positive papers with no 3D symmetry rules and no failure logs consistently achieved over 80% first-attempt synthesis on novel materials, this sample-support diagnosis would be proved wrong.
 
-## 2026–2031: From Paper-Trained Predictors to Closed-Loop Discovery Labs
+## 2026–2031: Closed-Loop Self-Driving Labs Own the Real Scientific Moat
 <!-- section:outlook -->
-*Automated synthesis benches and private failed-run databases become the decisive advantage in bio and materials.*
+*Open-weight molecule generators commoditize while automated labs owning private pass-and-fail data pull ahead.*
 
-- **What Changes First (2027–2028):** Rotation-safe molecular and crystal predictors become standard tools across pharmaceutical, battery, and catalyst research teams.
-- **Next Bottleneck (2028–2030):** Wet-lab bench throughput, automated sample handling, and clean capture of failed synthesis conditions become the primary bottlenecks.
-- **What Stays Hard Through 2031:** Physical chemistry and biology still require real-world testing under real impurities, temperatures, and biological complexity.
-- **Everyday 2031 Picture:** Discovery labs run tight automated loops where physics-grounded models propose candidates, robotic benches test them, and every pass and failure feeds directly back into the next round.
+- **What Changes First (2027–2028):** Pharma, battery, and specialty-material labs standardize on physics pre-screeners and automated failure logging before committing bench time to any generated candidate.
+- **Next Bottleneck (2028–2030):** As prediction models get faster and cheaper, physical lab throughput — automated synthesis, purification, and measurement — becomes the main bottleneck on discovery speed.
+- **What Stays Hard Through 2031:** Complex biological interactions inside living cells and messy multi-step crystal growth will still surprise every computer simulator and require physical confirmation.
+- **Everyday 2031 Picture:** Research teams run tight weekly loops where physics-checked models propose ten high-value tests, robotic benches run all ten, and every pass and failure immediately sharpens next week's batch.
 
-## Who Pays: Pharma, Materials, Battery, and Chemical R&D Leaders
+## Who Pays: Industrial R&D Teams Pay for Verified Hits, Not Screen Candidates
 <!-- section:commercial -->
-*Science teams pay for higher real-world hit rates per 100 lab runs, not glossy paper benchmarks.*
+*Chemical, pharma, and energy companies pay to cut years off real physical development cycles.*
 
-- **Who Buys:** Drug discovery teams, battery and semiconductor materials labs, specialty chemical makers, and energy-catalyst researchers.
-- **Winning Product Categories:** Physics-grounded molecular and materials predictors, closed-loop automated bench software, and structured failed-experiment data platforms.
-- **Lasting Advantage vs. Easy-to-Copy Tools:** Models trained only on free public papers are easy to copy; private databases of failed physical experiments and patented sensor-lab loops compound in value every month.
-- **How Buyers Measure Value:** Measured directly in real working molecules or materials found per 100 physical bench or furnace runs and months shaved off discovery cycles.
+- **Who Buys:** Pharmaceutical drug-discovery teams, battery and semiconductor material makers, catalyst and climate-tech companies, and specialty chemical manufacturers.
+- **Winning Product Categories:** Closed-loop self-driving synthesis labs, physics-checked screening engines, and private pass-and-fail experimental data platforms tied to real patent filings.
+- **Lasting Advantage vs. Commodity:** Pure software molecule generators trained on public data quickly turn into free commodities; lasting advantage belongs to teams owning private failure records and physically verified composition patents.
+- **How Buyers Measure Value:** Buyers measure real first-attempt lab synthesis rates, months saved to a verified working material, and defensible patent ownership on real physical compounds.
 
 *Draft under human review.*

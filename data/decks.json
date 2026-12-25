@@ -323,6 +323,11 @@
       ],
       "sources": [
         {
+          "path": "content/canonical/00-master-six-walls.md",
+          "sha256": "6b4e0dd67db56632e2afda8188876ffc52c6b457c32891cb78f201a3bea4653a",
+          "inspection_scope": "complete_source_read"
+        },
+        {
           "path": "data/taxonomy.json",
           "sha256": "6798bd707f2c2da69c1a17b863fdecb155cb2ca64d7792b343495808abd5c9db",
           "inspection_scope": "complete_source_read"
@@ -568,13 +573,18 @@
       ],
       "sources": [
         {
+          "path": "content/canonical/01-verifiable-reasoning-and-data-flywheels.md",
+          "sha256": "7561ca24e6349926db26b8a0d3034e3eab19026221ee747868da879e64b536bf",
+          "inspection_scope": "complete_source_read"
+        },
+        {
           "path": "mml/verifiable-reasoning-and-data-flywheels.json",
           "sha256": "4d38e8092a838be289b0e0b15f4c4d57757275577ca4e793fd08a1fc572385a4",
           "inspection_scope": "complete_source_read"
         },
         {
           "path": "research/deep-surveys/verifiable-reasoning-and-data-flywheels.md",
-          "sha256": "b5228c9f14adee71e390632342720b2732b859de5be820e45f869f821d68e06b",
+          "sha256": "ab4f791fe4bc6b6aec4b47b720b2c850b291c351411ba4db2c9f7b10a517de64",
           "inspection_scope": "complete_source_read"
         }
       ],
@@ -680,17 +690,17 @@
           "title": "Peak Chip Math vs. Cloud Serving Bills",
           "subtitle": "Main gaps across the 16 pinned trends in this area (Measured).",
           "bullets": [
-            "Outlier-Aware Low-Bit Quantization (AWQ, SmoothQuant & SVDQuant): storing numbers with few bits while protecting rare large values. Status: in use at companies. Limit: information lost in rounding.",
+            "Outlier-Aware Low-Bit Number Packing (AWQ, SmoothQuant & SVDQuant): storing numbers with few bits while protecting rare large values. Status: in use at companies. Limit: information lost in rounding.",
             "Paged Saved Prompt Memory, Attention Sinks & Unified Long-Context Serving: storing conversation notes in small fixed blocks. Status: growing fast. Limit: waiting for data to move.",
             "Hardware-Co-Designed Edge Search, Patch fast on-chip memory & Ahead-of-Time Codegen: designing software and chip hardware together for small devices. Status: in use at companies. Limit: fixed hardware boundaries.",
-            "Kernel Compilers, chip-level math code Graphs & IO-Aware Hardware Execution: tools that arrange chip steps to cut data movement. Status: in use at companies. Limit: waiting for data to move."
+            "Chip-Program Compilers, CUDA Graphs & IO-Aware Hardware Execution: tools that arrange chip steps to cut data movement. Status: in use at companies. Limit: waiting for data to move."
           ],
           "visual": {
             "kind": "three_lens",
             "key": "memory-bandwidth-serving-and-hardware-codesign"
           },
           "timing_min": 3.0,
-          "speaker_notes": "Gap for low-bit shrinking stored numbers (`sha256:54ab8998`). Storing weights with few bits cuts memory traffic. Weights are the model's stored numbers. But careless rounding can quietly harm reasoning and rare code cases. This happens unless the few channels with large values are smoothed or handled apart. Gap for paged prompt memory (`sha256:c05ddee7`). Paging stores notes in small blocks and removes wasted empty slots. But agent records of a million tokens still outgrow the fast memory of one AI chip. A token is a word piece, and a AI chip is the graphics chip most AI runs on. Fixing that needs separate retrieval, without losing recall of single facts in long text."
+          "speaker_notes": "Gap for low-bit shrinking stored numbers (`sha256:54ab8998`). Storing weights with few bits cuts memory traffic. Weights are the model's stored numbers. But careless rounding can quietly harm reasoning and rare code cases. This happens unless the few channels with large values are smoothed or handled apart. Gap for paged prompt memory (`sha256:c05ddee7`). Paging stores notes in small blocks and removes wasted empty slots. But agent records of a million word pieces still outgrow the fast memory of one AI chip. Fixing that needs separate retrieval, without losing recall of single facts in long text."
         },
         {
           "number": 6,
@@ -806,13 +816,18 @@
       ],
       "sources": [
         {
+          "path": "content/canonical/02-memory-bandwidth-serving-and-hardware-codesign.md",
+          "sha256": "1fd60202c77b5a360b52e6c45bb968eaf3119c888792203c8b8f0ec1efeb268f",
+          "inspection_scope": "complete_source_read"
+        },
+        {
           "path": "mml/memory-bandwidth-serving-and-hardware-codesign.json",
           "sha256": "5f54a4edd6044601197817369cacc6afb2d3477520777aa6c4fa5272ff0cfdfb",
           "inspection_scope": "complete_source_read"
         },
         {
           "path": "research/deep-surveys/memory-bandwidth-serving-and-hardware-codesign.md",
-          "sha256": "097f3a306b34bb63a01b1f907495c7acba1f9ca35a3eb8cf072c29e44f0442ef",
+          "sha256": "8b65d7337560183192de370ee24811bec99428b55ea742ef288b382e11a2a82b",
           "inspection_scope": "complete_source_read"
         }
       ],
@@ -927,7 +942,7 @@
             "key": "ai-native-software-factories-and-vericoding"
           },
           "timing_min": 3.0,
-          "speaker_notes": "Gap for agent harnesses (`sha256:0f343391`). Companies first handed every raw tool to the agent at once through tool-connection links, a standard for connecting tools to AI agents. The CS146S course and this project's lab show the cost. Loading 120 always-on tool descriptions used 22,800 tokens per turn (Simulated). Loading skills only when needed used 3,780 tokens per turn (Simulated). A token is a word piece the model reads. Gap for context engineering (`sha256:59a95f9e`). Teams assume an `AGENTS.md` file fixes context errors. The Switchyard codebase from the CS146S course shows the opposite. There, `AGENTS.md` said 'at-most-once' and 'live tool connection assigns IDs'. Accepted design records `ADR-0009/0008` required 'at-least-once' and 'router assigns IDs'. An unranked root file then feeds the agent wrong instructions."
+          "speaker_notes": "Gap for agent harnesses (`sha256:0f343391`). Companies first handed every raw tool to the agent at once through tool-connection links, a standard for connecting tools to AI agents. The CS146S course and this project's lab show the cost. Loading 120 always-on tool descriptions used 22,800 word pieces per turn (Simulated). Loading skills only when needed used 3,780 word pieces per turn (Simulated). Gap for context engineering (`sha256:59a95f9e`). Teams assume an `AGENTS.md` file fixes context errors. The Switchyard codebase from the CS146S course shows the opposite. There, `AGENTS.md` said 'at-most-once' and 'API assigns IDs'. Accepted design records `ADR-0009/0008` required 'at-least-once' and 'router assigns IDs'. An unranked root file then feeds the agent wrong instructions."
         },
         {
           "number": 6,
@@ -957,7 +972,7 @@
           "bullets": [
             "Live workspaces: `/agents`, `/operations`, `/`.",
             "Failure it avoids: relying on prompts that ask the model to refuse risky actions. A fixed tool lock blocks the same actions every time.",
-            "Next 2-week target (Planning estimate): enforce tool locks, authority maps and exact token-in-token-out tracking checked step logs in long-running AgentOS jobs."
+            "Next 2-week target (Planning estimate): enforce tool locks, authority maps and exact word-piece-in-word-piece-out tracking checked step logs in long-running AgentOS jobs."
           ],
           "visual": {
             "kind": "iso25d_pillar",
@@ -1042,13 +1057,18 @@
       ],
       "sources": [
         {
+          "path": "content/canonical/04-ai-native-software-factories-and-vericoding.md",
+          "sha256": "443f1005254a956bcb231bc88f0067a4dcb59a889fed6aee26741e6e6f1470b5",
+          "inspection_scope": "complete_source_read"
+        },
+        {
           "path": "mml/ai-native-software-factories-and-vericoding.json",
           "sha256": "41bc035fe4700eee4a6502424d374838c44f633e2a11407e1920fd9de36da0b8",
           "inspection_scope": "complete_source_read"
         },
         {
           "path": "research/deep-surveys/ai-native-software-factories-and-vericoding.md",
-          "sha256": "bcbfbef6d980b5a9ab5b5a2920b894fc2f5d06484b5e16f5646e12940e561cc1",
+          "sha256": "16d30e9cfc33c1b8391a5284d239e09afcef696e757b04e89bd2c4e28d007820",
           "inspection_scope": "complete_source_read"
         }
       ],
@@ -1157,7 +1177,7 @@
             "Receding-Horizon Control with Learned World Models: plan a few steps ahead, act one step, then plan again. Status: in use at companies. Limit: late feedback.",
             "Generative Diffusion for Multimodal Robot & Media Control: making actions through many small clean-up steps that start from noise. Status: growing fast. Limit: what the data can tell.",
             "Compounding Error & Distribution Shift in Imitation Learning: a robot that copies people drifts into states it never saw. Status: held up by an unsolved problem. Limit: too few examples.",
-            "Compact-State Joint-Embedding Predictors (JEPA) vs. Pixel-Space World Models: predicting a short summary of the scene, not every pixel. Status: growing fast. Limit: score versus real goal."
+            "Compact-State Joint-Summary Predictors (JEPA) vs. Pixel-Space World Models: predicting a short summary of the scene, not every pixel. Status: growing fast. Limit: score versus real goal."
           ],
           "visual": {
             "kind": "three_lens",
@@ -1282,13 +1302,18 @@
       ],
       "sources": [
         {
+          "path": "content/canonical/03-world-models-and-embodied-physical-control.md",
+          "sha256": "10f3b3b95c09b98b1805015c45801d18d06921e9e646412be4d9975fc4bcdfb9",
+          "inspection_scope": "complete_source_read"
+        },
+        {
           "path": "mml/world-models-and-embodied-physical-control.json",
           "sha256": "37219f81cd7549ea321561468fb46934fa3c31e3ed76ad791ea3c51131392f8c",
           "inspection_scope": "complete_source_read"
         },
         {
           "path": "research/deep-surveys/world-models-and-embodied-physical-control.md",
-          "sha256": "9da6c715d5c92c28207f7f652875aa3cc817b7f461d3d64dbc341a3a7ab9c23b",
+          "sha256": "5df85497ca25bafec82ec9c8f3414e788275822b41bc5fcc19d63f8f2b26b71b",
           "inspection_scope": "complete_source_read"
         }
       ],
@@ -1403,7 +1428,7 @@
             "key": "geometry-invariants-and-scientific-discovery"
           },
           "timing_min": 3.0,
-          "speaker_notes": "Gap for long-context attention (`sha256:715a9984`). Direct links between all parts of the input stopped early words from fading and allowed parallel training. Inputs now grow to whole codebases and long agent logs. Moving the model's saved notes between memory levels then becomes the main wait. Gap for symmetry priors (`sha256:805b4054`). Exact symmetry cuts the data needed in 3D problems. But custom symmetry math often runs slower on standard chips than plain transformers, the common AI model design. So teams trade scarce data against chip speed."
+          "speaker_notes": "Gap for long-context attention (`sha256:715a9984`). Direct links between all parts of the input stopped early words from fading and allowed parallel training. Inputs now grow to whole codebases and long agent logs. Moving the model's saved notes between memory levels then becomes the main wait. Gap for symmetry priors (`sha256:805b4054`). Exact symmetry cuts the data needed in 3D problems. But custom symmetry math often runs slower on standard chips than standard attention-based AI models. So teams trade scarce data against chip speed."
         },
         {
           "number": 6,
@@ -1517,13 +1542,18 @@
       ],
       "sources": [
         {
+          "path": "content/canonical/06-geometry-invariants-and-scientific-discovery.md",
+          "sha256": "a2312173e082edd262e7d6ab4314651102950d5e887843e5a23329d85fcbd7ce",
+          "inspection_scope": "complete_source_read"
+        },
+        {
           "path": "mml/geometry-invariants-and-scientific-discovery.json",
           "sha256": "c22b9497f22507dc4b27cbedb9b41285783cbaac2d098d0f347c4267f4e7bbcf",
           "inspection_scope": "complete_source_read"
         },
         {
           "path": "research/deep-surveys/geometry-invariants-and-scientific-discovery.md",
-          "sha256": "be81e7f2f121bb765780ca2d30dc2e874091644b87cc4d45871942537f3666ff",
+          "sha256": "c2873be1d42712b4339aebe07fced7c543577a03bb109e4bc692581b03ae56b4",
           "inspection_scope": "complete_source_read"
         }
       ],
@@ -1766,6 +1796,11 @@
       ],
       "sources": [
         {
+          "path": "content/canonical/00-master-six-walls.md",
+          "sha256": "6b4e0dd67db56632e2afda8188876ffc52c6b457c32891cb78f201a3bea4653a",
+          "inspection_scope": "complete_source_read"
+        },
+        {
           "path": "data/taxonomy.json",
           "sha256": "6798bd707f2c2da69c1a17b863fdecb155cb2ca64d7792b343495808abd5c9db",
           "inspection_scope": "complete_source_read"
@@ -1874,7 +1909,7 @@
             "key": "crunchbase-2026"
           },
           "timing_min": 2.5,
-          "speaker_notes": "Cite Crunchbase Dec 9 & Dec 14, 2026 data. Investors are moving away from thin chat thin chat apps and funding teams that solve real hardware, power, and safety limits."
+          "speaker_notes": "Cite Crunchbase Dec 9 & Dec 14, 2026 data. Investors are moving away from thin chat wrappers and funding teams that solve real hardware, power, and safety limits."
         },
         {
           "number": 5,
@@ -2096,6 +2131,11 @@
       ],
       "sources": [
         {
+          "path": "content/canonical/00-master-six-walls.md",
+          "sha256": "6b4e0dd67db56632e2afda8188876ffc52c6b457c32891cb78f201a3bea4653a",
+          "inspection_scope": "complete_source_read"
+        },
+        {
           "path": "data/taxonomy.json",
           "sha256": "6798bd707f2c2da69c1a17b863fdecb155cb2ca64d7792b343495808abd5c9db",
           "inspection_scope": "complete_source_read"
@@ -2117,7 +2157,7 @@
         },
         {
           "path": "research/startup-patent-landscape-2026.md",
-          "sha256": "10bfb7c008daeff6534958f3766d525bd92efd9431c390465ce7d3fc01c83f4a",
+          "sha256": "ff40acf092b425a8e120efc456ae40558625f4ed1760a40bc0ab78166913cc08",
           "inspection_scope": "complete_source_read"
         }
       ]

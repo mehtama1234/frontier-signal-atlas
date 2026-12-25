@@ -243,6 +243,9 @@ def _is_kit_subtopic_index_line(raw: str, path: Path) -> bool:
 
 
 def clean_markdown_text(text: str, path: Path) -> str:
+    # Handcrafted master canonical files are audited strictly but NEVER mechanically rewritten
+    if path.parent.name == "canonical" and path.parent.parent.name == "content":
+        return text
     lines = text.splitlines(keepends=True)
     out: list[str] = []
     in_frontmatter = False

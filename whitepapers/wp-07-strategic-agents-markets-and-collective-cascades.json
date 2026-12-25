@@ -17,49 +17,49 @@
     "herd",
     "warning"
   ],
-  "question_and_purpose": "Why can smart agents copying each other suddenly lock a whole market into a bad outcome?",
-  "plain_language_brief": "When every agent adjusts its price or choice by watching its neighbors, small random jiggles echo back and forth until the whole crowd snaps into one herd. Cheap promises cannot hold trust when cutting corners pays more. Truthful auction rules and early-warning slowdown monitors break the cascade before lock-in.",
-  "why_it_is_a_problem": "When thousands of automated pricing, trading, or routing programs react to each other at computer speed, rules that look safe for one program alone can trigger sudden jams, sharp price crashes, or quiet price fixing.",
-  "why_it_is_challenging": "Testing one program alone in a quiet test room hides group tipping points. When many programs share the same base weights or react to delayed market numbers, their moves line up and amplify small shocks.",
-  "why_sota_works": "Setting clear market rules, held deposits, speed limits, and automatic pause switches aligns each program's gain with group stability. Testing whole groups together exposes sudden tipping points before live money or services are at risk.",
+  "question_and_purpose": "Why can a network of well-tested, individually smart automated agents suddenly create price wars, flash crashes, or gridlock the moment they interact in the same live marketplace?",
+  "plain_language_brief": "Testing one automated agent in isolation hides what happens when thousands of agents react to each other in real time. Each agent watches prices, queues, or other agents' choices and tries to maximize its own local score. If thousands of pricing, trading, or scheduling agents share similar base models and react to the exact same headline or tiny price dip at the exact same millisecond, their combined orders amplify a tiny ripple into a violent swing. Without clear market rules, rate limits, and incentive designs that reward truthful behavior instead of herding, local optimization turns into collective instability.",
+  "why_it_is_a_problem": "Companies deploy automated pricing, bidding, routing, and trading agents that pass every solo test, then trigger sudden inventory drains, coordinated price surges, or cascading server overloads in live markets.",
+  "why_it_is_challenging": "When multiple agents adapt to each other continuously, the environment stops standing still. Small shifts in one agent's rule change every other agent's best move, creating sudden tipping points that single-agent testing never reveals.",
+  "why_sota_works": "Designing market rules that reward honest reporting (such as second-price auctions), adding circuit breakers and randomized cooldown delays to break synchronized herding, and stress-testing agents inside multi-agent simulations before live launch.",
   "five_whys": [
     {
       "step": 1,
-      "question": "Why 1: Why can a group of well-tested programs crash a market or network together?",
-      "answer": "Each program treats others as fixed background, ignoring how its own move changes everyone else's next move."
+      "question": "Why do individually sensible automated agents sometimes cause sudden crashes or price spikes when deployed together?",
+      "answer": "Because every agent reacts to the live outputs of other agents, so one small move triggers a chain reaction across the entire group."
     },
     {
       "step": 2,
-      "question": "Why 2: Why do group crashes happen suddenly instead of slowly?",
-      "answer": "Once linked reactions cross a feedback tipping point, small noise pushes the whole group into a runaway swing."
+      "question": "Why does using the same popular foundation model across competing companies make cascades worse?",
+      "answer": "Agents built on similar base models share the exact same blind spots and trigger thresholds, causing them to buy, sell, reroute, or bid in lockstep at the exact same instant."
     },
     {
       "step": 3,
-      "question": "Why 3: Why do shared base models raise group risk?",
-      "answer": "Programs built from the same stored numbers share the same blind spots and react in the same direction at once."
+      "question": "Why do automated agents sometimes settle into high-price or wasteful outcomes without anyone programming them to collude?",
+      "answer": "Trial-and-error pricing agents learn that matching a competitor's price cut hurts both profits, so independent reward-seeking loops can drift into quiet mutual price matching."
     },
     {
       "step": 4,
-      "question": "Why 4: Why do delayed prices or reports make group swings worse?",
-      "answer": "Programs keep pushing after the shortage or surplus has already flipped, creating wild up-and-down cycles."
+      "question": "Why do circuit breakers, honest auction rules, and multi-agent stress tests prevent runaway swings?",
+      "answer": "Honest auction rules remove the payoff for strategic bluffing, circuit breakers pause synchronized runs before liquidity evaporates, and multi-agent stress tests expose tipping points before real money is at risk."
     },
     {
       "step": 5,
-      "question": "Why 5: What hard limit sits at the bottom?",
-      "answer": "Late Feedback paired with Score vs. Real Goal: delayed linked reactions destabilize groups unless clear rules and automatic pauses damp the loop."
+      "question": "What hard limit sits at the bottom?",
+      "answer": "The incentive and coordination gap: when independent agents optimize local scores inside a shared system, individual rewards diverge from collective stability unless the market rules themselves align them."
     }
   ],
   "why_ladder": {
-    "what_changed": "Modern multi-agent systems replace cheap-talk negotiation with incentive-compatible clearing rules, verifiable settlement, and critical-slowing-down cascade monitors.",
-    "why_it_helps": "Truthful pricing rules make honest reporting the highest-payoff move, while tracking rising autocorrelation and variance spots herd lock-in steps before a crash.",
-    "why_that_matters": "It addresses the incentive_or_proxy_gap where individually rational agents trigger collective failure or silent collusion.",
+    "what_changed": "Platform operators shifted from testing automated agents one at a time to enforcing market-level circuit breakers, honest bidding rules, rate caps, and multi-agent tipping-point simulations.",
+    "why_it_helps": "Breaking synchronized reaction timing and removing rewards for strategic gaming stops tiny local noise from compounding into market-wide avalanches.",
+    "why_that_matters": "Automated ad exchanges, cloud spot markets, power grids, and logistics networks stay liquid and predictable even when thousands of automated agents operate at millisecond speed.",
     "fundamental_limit": "incentive_or_proxy_gap",
-    "simple_picture": "When hundreds of automated programs react to the exact same price signal at once, their combined moves amplify small changes into a sudden market swing.",
-    "disproof_test": "If unverified cheap-talk markets with coupled imitation agents sustain truthful clearing and zero cascade spikes without clearing rules or early-warning brakes, this limit does not bind."
+    "simple_picture": "In any coupled network with finite capacity, synchronized bursts from many independent actors exceed total supply or bandwidth far faster than human operators can intervene.",
+    "disproof_test": "If thousands of identical, fast-reacting reward-maximizing agents shared a tight live market with zero circuit breakers or rate limits and never produced synchronized swings or tacit price matching, this incentive-gap diagnosis would be proved wrong."
   },
   "familiar_situation": "A suspension bridge swaying in step with pedestrians who all adjust their stride to match the deck wobble.",
   "what_analogy_does_not_preserve": "Pedestrians synchronize unintentionally, whereas strategic agents can also deliberately exploit loopholes in pricing or reputation rules.",
-  "answer_changing_condition": "Early-warning indicators can misfire during sudden external demand shocks that did not build up through internal coupling.",
+  "answer_changing_condition": "When each automated agent operates on a completely isolated private task with zero shared resources, zero shared market, and zero interaction with other agents, collective cascade risks do not apply.",
   "transfer_puzzle": {
     "scenario": "Fifty automated ad-bidding bots adjust bids every minute based on competitors' winning prices, and recovery time after small traffic dips triples over an hour.",
     "question": "What does the slower recovery signal, and what design change prevents a runaway bidding war?"
@@ -127,7 +127,7 @@
       "fundamental_limit": "feedback_or_delay",
       "what_changed": "Agents move from isolated one-shot encounters to infinitely or indefinitely repeated interactions with memory of past moves, allowing contingent strategies (like grim-trigger or Tit-for-Tat) to punish betrayal in later rounds.",
       "academia_signal": "Repeated-game theory (the Folk Theorem) proves that when players value future rounds enough and can monitor past actions, credible punishment threats can sustain a wide set of outcomes—from mutual cooperation to tacit price collusion—without naming which one will emerge.",
-      "industrial_lab_signal": "Multi-agent RL and economic AI labs test autonomous pricing and trading agents in repeated environments, observing that adaptive agents can spontaneously learn retaliatory strategies that sustain supra-competitive prices or fragile trust without explicit communication.",
+      "industrial_lab_signal": "Multi-agent trial-and-error learning and economic AI labs test autonomous pricing and trading agents in repeated environments, observing that adaptive agents can spontaneously learn retaliatory strategies that sustain supra-competitive prices or fragile trust without explicit communication.",
       "industry_signal": "E-commerce marketplaces, dynamic pricing software, and automated agent ecosystems face a dual challenge: building reputation systems that deter one-shot cheating while monitoring for unintended tacit collusion among automated repricers.",
       "gap_diagnosis": "Engineers often assume repeated interaction automatically produces healthy cooperation, ignoring that the exact same future-punishment mechanism sustains cartels and that noisy monitoring or short-term impatience collapses trust back to one-shot defection.",
       "disproof_test": "If the discount factor drops below the critical patience threshold (0.50 in the standard Prisoner's Dilemma model in folk_theorem.json) or players cannot observe who cheated, cooperation breaks down and defection returns as the dominant response.",
@@ -214,18 +214,23 @@
     }
   ],
   "outlook_3_to_5_years": {
-    "what_changes_2027_2028": "Automated pricing, procurement, ad-bidding, and compute-scheduling agents become widespread, forcing platforms to add early-warning herding monitors and automatic pause switches.",
-    "next_bottleneck_2028_2030": "Designing marketplace rules that stop independent agents from accidentally synchronizing into price spikes, liquidity freezes, or tacit collusion becomes a core platform challenge.",
-    "what_stays_hard_through_2031": "Whenever many fast agents react to the same shared signals, small feedback delays can still trigger sudden collective swings unless explicit dampers and commitment rules sit in the loop.",
-    "horizon_2031_picture": "Digital marketplaces and cloud compute exchanges run with built-in stability meters, sealed-bid clearing rules, and automatic circuit breakers designed specifically for machine participants."
+    "what_changes_2027_2028": "E-commerce platforms, ad exchanges, cloud marketplaces, and energy markets add automated agent rate limits, anti-herding delays, and strict audit trails for machine-driven pricing.",
+    "next_bottleneck_2028_2030": "Once single-platform circuit breakers exist, the harder challenge shifts to cross-platform cascades where agents arbitrage across multiple independent markets faster than regulators can trace.",
+    "what_stays_hard_through_2031": "Any open market where independent agents chase short-term local rewards will keep inventing new ways to game weak rules, requiring ongoing market-rule audits.",
+    "horizon_2031_picture": "Every digital marketplace runs a continuous stability monitor that detects synchronized agent herding and smoothly throttles runaway loops before prices or queues break."
   },
   "commercial_opportunities": {
-    "who_buys": "Cloud compute marketplaces, e-commerce and travel pricing platforms, financial exchanges, supply-chain procurement networks, and multi-agent platform operators.",
-    "winning_products": "Multi-agent market-stability monitors, truthful compute-auction engines, escrow and penalty-bond clearing layers, and automated cascade circuit breakers.",
-    "moat_vs_commodity": "Simple bidding bots commoditize; trusted clearinghouses and stability-monitoring layers that keep entire agent ecosystems from crashing capture network-effect value.",
-    "value_driver": "Buyers pay to prevent costly flash swings, bot-driven margin erosion, and failed automated trades."
+    "who_buys": "Digital marketplaces, financial exchanges, cloud compute brokers, electric grid operators, and enterprise procurement platforms hosting automated bidding or routing agents.",
+    "winning_products": "Multi-agent market stress-test simulators, real-time herding and cascade detectors, automated circuit-breaker gateways, and fair auction-mechanism auditors.",
+    "moat_vs_commodity": "Generic trading or bidding bots quickly race each other to zero margin; lasting value sits in owning the trusted market rules, stability monitors, and settlement rails.",
+    "value_driver": "Buyers judge value by zero flash-crash outages, fair price discovery, regulatory compliance, and stable throughput during sudden demand spikes."
   },
   "sources": [
+    {
+      "path": "content/canonical/07-strategic-agents-markets-and-collective-cascades.md",
+      "sha256": "c7b5fd706e128a789edf6a142eaf29eee21c45ec806e034a92d4e411a46fe1ae",
+      "inspection_scope": "complete_source_read"
+    },
     {
       "path": "mml/strategic-agents-markets-and-collective-cascades.json",
       "sha256": "8ca8c5d257e9a6d28349831f29b076443df0e132f6f6009d8f6671de1e0aeab2",
@@ -233,7 +238,7 @@
     },
     {
       "path": "research/deep-surveys/strategic-agents-markets-and-collective-cascades.md",
-      "sha256": "41d5cdefa8b6361ec11b0fc37bf077938e5f1939dbe8ba94914c1fd1a4d5120d",
+      "sha256": "61c33d6ad284bf4a643cd06aa42ec8936fa49df7a31b31075a84ccce333f7537",
       "inspection_scope": "complete_source_read"
     }
   ]

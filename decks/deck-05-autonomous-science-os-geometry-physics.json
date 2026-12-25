@@ -221,13 +221,18 @@
   ],
   "sources": [
     {
+      "path": "content/canonical/06-geometry-invariants-and-scientific-discovery.md",
+      "sha256": "a2312173e082edd262e7d6ab4314651102950d5e887843e5a23329d85fcbd7ce",
+      "inspection_scope": "complete_source_read"
+    },
+    {
       "path": "mml/geometry-invariants-and-scientific-discovery.json",
       "sha256": "c22b9497f22507dc4b27cbedb9b41285783cbaac2d098d0f347c4267f4e7bbcf",
       "inspection_scope": "complete_source_read"
     },
     {
       "path": "research/deep-surveys/geometry-invariants-and-scientific-discovery.md",
-      "sha256": "be81e7f2f121bb765780ca2d30dc2e874091644b87cc4d45871942537f3666ff",
+      "sha256": "c2873be1d42712b4339aebe07fced7c543577a03bb109e4bc692581b03ae56b4",
       "inspection_scope": "complete_source_read"
     }
   ],

@@ -226,13 +226,18 @@
   ],
   "sources": [
     {
+      "path": "content/canonical/03-world-models-and-embodied-physical-control.md",
+      "sha256": "10f3b3b95c09b98b1805015c45801d18d06921e9e646412be4d9975fc4bcdfb9",
+      "inspection_scope": "complete_source_read"
+    },
+    {
       "path": "mml/world-models-and-embodied-physical-control.json",
       "sha256": "37219f81cd7549ea321561468fb46934fa3c31e3ed76ad791ea3c51131392f8c",
       "inspection_scope": "complete_source_read"
     },
     {
       "path": "research/deep-surveys/world-models-and-embodied-physical-control.md",
-      "sha256": "9da6c715d5c92c28207f7f652875aa3cc817b7f461d3d64dbc341a3a7ab9c23b",
+      "sha256": "5df85497ca25bafec82ec9c8f3414e788275822b41bc5fcc19d63f8f2b26b71b",
       "inspection_scope": "complete_source_read"
     }
   ],

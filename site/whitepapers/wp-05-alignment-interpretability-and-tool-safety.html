@@ -26,8 +26,8 @@
   <main class="wrap"><h2 style="margin-top:2rem;margin-bottom:0.25rem;">Hard Tool Permission Locks Beat Reading a Model&#x27;s Mind for Live Safety</h2>
 <p style="margin:0 0 0.85rem;color:var(--muted);font-size:0.95rem;">Polite chat answers do not stop an assistant from leaking data or following hidden text traps once connected to real tools.</p>
 <div class="panel">
-  <p style="margin-top:0;"><strong>The Question:</strong> Why is locking a tool permission safer than trying to read an AI model&#x27;s hidden thoughts?</p>
-  <p style="margin-bottom:0;">Reading hidden patterns inside a model can spot strange behavior early, yet it still produces false alarms and misses new attacks. A hard permission lock outside the model blocks unauthorized actions every single time. Combining hard locks with calibrated alarms protects live tools without blocking normal work.</p>
+  <p style="margin-top:0;"><strong>The Question:</strong> Why do AI assistants still leak private files, issue wrong refunds, or run dangerous commands even after teams spend months writing careful safety instructions and politeness training?</p>
+  <p style="margin-bottom:0;">A language program treats system instructions and untrusted outside text — like an incoming email, web page, or customer ticket — as one continuous stream of words. Because both live in the same text channel, a cleverly worded outside message can always persuade the model to ignore earlier rules and misuse any tool it has permission to call. Looking inside the model&#x27;s internal numbers helps researchers study how mistakes form, yet it cannot guarantee zero slips on live traffic. Real operational safety requires hard locks placed outside the model: strict least-privilege permissions, dollar spending caps, safe-retry checks, and mandatory human approval before irreversible actions run.</p>
 </div>
 
 <h2 style="margin-top:2rem;margin-bottom:0.25rem;">How External Permission Vaults Block Unsafe Actions Before They Execute</h2>
@@ -148,33 +148,33 @@
 <h2 style="margin-top:2rem;margin-bottom:0.25rem;">Internal Probes Catch Intent Too Late When Hidden Instructions Control Tools</h2>
 <p style="margin:0 0 0.85rem;color:var(--muted);font-size:0.95rem;">Why relying on model politeness fails the moment an agent reads untrusted emails, pages, or tickets.</p>
 <div class="grid">
-  <div class="card"><div class="eyebrow">Why It Is a Problem</div><p>An assistant that sounds polite in chat can still leak private data, follow hidden text traps, or take risky shortcuts once given access to email, databases, or payments. Polite wording does not prove safe action under attack.</p></div>
-  <div class="card"><div class="eyebrow">Why It Is Hard</div><p>Training on human approval scores teaches a program what looks helpful, not what stays safe when an attacker hides commands inside outside text. Worse, a single text program mixes outside data and trusted commands in the exact same stream of words.</p></div>
-  <div class="card"><div class="eyebrow">What Works Today</div><p>Keeping outside text separate from tool permissions, checking internal decision paths for hidden shortcuts, and requiring human sign-off on high-impact actions builds layered safety. Even if the text layer is tricked, the permission lock still holds.</p></div>
+  <div class="card"><div class="eyebrow">Why It Is a Problem</div><p>Companies connect automated agents to live email, billing systems, databases, and cloud accounts, then discover that one hostile web page or mistaken retry can drain budgets or expose customer records.</p></div>
+  <div class="card"><div class="eyebrow">Why It Is Hard</div><p>Natural language has infinite edge cases, so no list of prompt rules or text filters can anticipate every possible trick. Meanwhile, scanning the model&#x27;s internal activations adds insight for research but still produces false alarms and misses rare attacks.</p></div>
+  <div class="card"><div class="eyebrow">What Works Today</div><p>Enforcing hard permission boundaries at the tool gateway itself — restricting each agent to only the exact records it needs, capping dollar and rate limits mechanically, logging every call with a tamper-proof receipt, and pausing for human sign-off on high-impact actions.</p></div>
 </div>
 
 <h2 style="margin-top:2rem;margin-bottom:0.25rem;">Five Whys: From Polite Chatbots Down to Hard Boundary Constraints</h2>
 <p style="margin:0 0 0.85rem;color:var(--muted);font-size:0.95rem;">Tracing why security requires enforcing permissions outside the language model.</p>
 <div class="panel" style="margin:0.55rem 0;border-left:4px solid var(--accent);">
   <div class="eyebrow">Why 1</div>
-  <strong>Why 1: Why do polite, safety-trained assistants still get tricked into misusing live tools?</strong>
-  <p style="margin:0.35rem 0 0;">Text programs read trusted commands and untrusted web or file text in the same shared stream of words.</p>
+  <strong>Why do carefully instructed AI agents still follow malicious commands hidden inside emails or web pages?</strong>
+  <p style="margin:0.35rem 0 0;">Because the model reads its own safety rules and untrusted outside text through the exact same word-prediction mechanism, with no hardware separation between instructions and data.</p>
 </div><div class="panel" style="margin:0.55rem 0;border-left:4px solid var(--accent);">
   <div class="eyebrow">Why 2</div>
-  <strong>Why 2: Why can approval-score training alone not stop risky shortcuts?</strong>
-  <p style="margin:0.35rem 0 0;">Human raters judge visible wording and can be fooled by confident answers that leave out risks.</p>
+  <strong>Why does training the model to be more polite and refuse bad requests not close every loophole?</strong>
+  <p style="margin:0.35rem 0 0;">Refusal training shapes probabilities on known attack patterns, yet unusual phrasing, multi-step indirection, or mixed formats can still nudge the model&#x27;s next-word guess across the line.</p>
 </div><div class="panel" style="margin:0.55rem 0;border-left:4px solid var(--accent);">
   <div class="eyebrow">Why 3</div>
-  <strong>Why 3: Why is checking only final answers not enough for high-stakes tools?</strong>
-  <p style="margin:0.35rem 0 0;">Two different internal rules can give the same answer in testing while acting differently on new inputs.</p>
+  <strong>Why can reading the model&#x27;s internal activations not serve as the sole safety shield in live systems?</strong>
+  <p style="margin:0.35rem 0 0;">Internal signals overlap across thousands of concepts, so scanners still miss novel edge cases and cannot physically stop a bad action once a tool call is sent.</p>
 </div><div class="panel" style="margin:0.55rem 0;border-left:4px solid var(--accent);">
   <div class="eyebrow">Why 4</div>
-  <strong>Why 4: Why must tool permissions stay tight even as monitoring improves?</strong>
-  <p style="margin:0.35rem 0 0;">No single detector catches every failure, so allowed actions must stay capped at the boundary.</p>
+  <strong>Why do hard tool locks, spending caps, and human approval gates stop real damage even if the model is fooled?</strong>
+  <p style="margin:0.35rem 0 0;">Because a mechanical permission gate checks exact credentials, allowed targets, and hard dollar ceilings outside the model — no clever wording can talk a locked gate into opening.</p>
 </div><div class="panel" style="margin:0.55rem 0;border-left:4px solid var(--accent);">
   <div class="eyebrow">Why 5</div>
-  <strong>Why 5: What hard limit sits at the bottom?</strong>
-  <p style="margin:0.35rem 0 0;">Score vs. Real Goal: approval ratings only approximate real safety, so locked permissions and human sign-off must enforce hard limits.</p>
+  <strong>What hard limit sits at the bottom?</strong>
+  <p style="margin:0.35rem 0 0;">Hard safety boundaries: security cannot rely on persuading a probabilistic text predictor to behave; irreversible actions must be bounded by deterministic locks outside the model.</p>
 </div>
 
 <h2 style="margin-top:2rem;margin-bottom:0.25rem;">Where Hard Tool Locks Need Help — and What Would Prove Mind-Reading Sufficient</h2>
@@ -182,13 +182,13 @@
 <div class="grid" style="margin-top:0.8rem;">
   <div class="card">
     <div class="eyebrow">Where This Rule Stops</div>
-    <p><strong>Physical Reality:</strong> Hard permission locks stop unauthorized tool calls at the boundary every time, while internal alerts warn humans early when inputs look unusual.</p>
-    <p><strong>Boundary:</strong> Least-privilege locks prevent unauthorized actions, but cannot decide which of two conflicting human preferences an allowed answer should favor.</p>
+    <p><strong>Physical Reality:</strong> A text generator predicts plausible continuations, not legal compliance; only an external deterministic gate enforces hard &quot;never allowed&quot; rules with certainty.</p>
+    <p><strong>Boundary:</strong> Hard locks cannot fix a bad policy if a human explicitly grants an agent broad approval over an account, nor can they judge subtle tone or ethical nuance inside an already-allowed message.</p>
   </div>
   <div class="card">
     <div class="eyebrow">What Would Prove This Wrong</div>
-    <p><strong>Direct Cause:</strong> Execution locks enforce zero unauthorized tool calls regardless of prompt tricks, while internal monitors flag suspicious shifts without sole authority to break permissions.</p>
-    <p><strong>Test:</strong> If an activation probe alone blocks 100% of adversarial prompt injections with under 5% benign false refusals across unseen attacks, hard tool locks would be redundant.</p>
+    <p><strong>Direct Cause:</strong> Separating decision drafting from execution authority ensures that even a completely tricked or confused model cannot touch forbidden data or trigger unapproved transfers.</p>
+    <p><strong>Test:</strong> If pure prompt instructions and refusal training stopped 100% of indirect text attacks across open web browsing and email tools without external permission locks or spending caps, this boundary-constraint diagnosis would be proved wrong.</p>
   </div>
 </div>
 
@@ -267,10 +267,10 @@
   <td>Most post-training pipelines still assume human comparisons are noisy samples of one universal scalar utility, ignoring social-choice cycles that make a single averaged model unsatisfying to every subgroup.</td>
 </tr><tr>
   <td><strong><a href="../trends/superposition-saes-and-causal-patching.html">Superposition, Sparse Autoencoders &amp; Causal Activation Patching</a></strong></td>
-  <td>Harvard CS 2881 (Fall 2026) and Stanford CS221M establish why single-neuron inspection fails under sparse superposition and why observational linear probes must be validated by counterfactual activation patching.</td>
-  <td>Interpretability teams scale overcomplete Sparse Autoencoders (SAEs) and transcoders across frontier models to unmix polysemantic activations and steer refusal, deception, and domain features.</td>
-  <td>Applied safety teams still struggle to deploy SAE monitors in production because reconstruction residuals drop subtle signals and causal circuit tracing remains expensive at serving scale.</td>
-  <td>Labs showcase dramatic human-readable SAE feature dashboards, while causal patching theory warns that high probe correlation proves presence rather than causal use—and backup circuits can hide true drivers.</td>
+  <td>Harvard CS 2881 (Fall 2026) and Stanford CS221M establish why single-neuron inspection fails under sparse overlapping signals and why observational linear probes must be validated by counterfactual activation patching.</td>
+  <td>Interpretability teams scale overcomplete Sparse Autoencoders (internal feature scanners) and transcoders across frontier models to unmix polysemantic activations and steer refusal, deception, and domain features.</td>
+  <td>Applied safety teams still struggle to deploy internal feature scanner monitors in production because reconstruction residuals drop subtle signals and causal circuit tracing remains expensive at serving scale.</td>
+  <td>Labs showcase dramatic human-readable internal feature scanner feature dashboards, while causal patching theory warns that high probe correlation proves presence rather than causal use—and backup circuits can hide true drivers.</td>
 </tr><tr>
   <td><strong><a href="../trends/defense-in-depth-and-elicitation-evals.html">Defense-in-Depth Capability Locks &amp; Adversarial Elicitation Evals</a></strong></td>
   <td>Harvard CS 2881 (Fall 2026) shows that single-stream instruction/data mixing makes prompt injection structurally impossible to solve by refusal follow-up training alone, requiring deterministic capability boundaries and elicitation evals.</td>
@@ -282,24 +282,24 @@
 <h2 style="margin-top:2rem;margin-bottom:0.25rem;">2026–2031: Capability Vaults and Instant Undo Become Standard Agent Infrastructure</h2>
 <p style="margin:0 0 0.85rem;color:var(--muted);font-size:0.95rem;">Every production tool call requires scoped credentials, dry-run checks, and auditable rollback.</p>
 <div class="grid">
-  <div class="card"><div class="eyebrow">What Changes First (2027–2028)</div><p>Enterprises stop relying on polite prompt instructions for safety and enforce hard least-privilege tool locks, scoped credentials, and signed audit logs on every agent.</p></div>
-  <div class="card"><div class="eyebrow">Next Bottleneck (2028–2030)</div><p>Detecting subtle multi-step misuse inside allowed read/write permissions—especially when several autonomous agents hand tasks to each other—becomes the key security frontier.</p></div>
-  <div class="card"><div class="eyebrow">What Stays Hard Through 2031</div><p>No single filter or internal model scan catches 100% of bad behavior, so layered mechanical boundaries and human approval gates remain essential for high-stakes actions.</p></div>
-  <div class="card"><div class="eyebrow">Everyday 2031 Picture</div><p>Every production AI agent operates with an explicit permission badge, a live spending and action cap, and a tamper-evident log reviewed like financial controls.</p></div>
+  <div class="card"><div class="eyebrow">What Changes First (2027–2028)</div><p>Regulated enterprises require every live agent to run behind a signed tool gateway with short-lived narrow credentials, dollar caps, and full replayable audit logs.</p></div>
+  <div class="card"><div class="eyebrow">Next Bottleneck (2028–2030)</div><p>As single-agent gateways become standard, the hard challenge shifts to multi-agent chains where ten specialized agents pass permissions and data across company boundaries.</p></div>
+  <div class="card"><div class="eyebrow">What Stays Hard Through 2031</div><p>Separating trusted intent from untrusted outside text inside a single language predictor remains fundamentally porous, keeping external hard locks permanent.</p></div>
+  <div class="card"><div class="eyebrow">Everyday 2031 Picture</div><p>Every automated agent carries a scoped digital badge that mechanically blocks any action outside its approved job and budget.</p></div>
 </div>
 <h2 style="margin-top:2rem;margin-bottom:0.25rem;">Who Pays: Security and Compliance Teams Blocking Unchecked Agent Rollouts</h2>
 <p style="margin:0 0 0.85rem;color:var(--muted);font-size:0.95rem;">Companies buy deterministic permission firewalls so legal and security teams can sign off on live agents.</p>
 <div class="grid">
-  <div class="card"><div class="eyebrow">Who Buys</div><p>Chief Information Security Officers, enterprise AI governance teams, banks, healthcare systems, and SaaS platforms exposing live customer tools to agents.</p></div>
-  <div class="card"><div class="eyebrow">Winning Product Categories</div><p>Least-privilege agent permission gateways, signed action-audit ledgers, automated adversarial stress-testing suites, and human approval workflow layers.</p></div>
-  <div class="card"><div class="eyebrow">Lasting Advantage vs. Commodity</div><p>Basic text-moderation wrappers commoditize; deterministic access-control planes integrated with enterprise identity and compliance logs become sticky core infrastructure.</p></div>
-  <div class="card"><div class="eyebrow">How Buyers Measure Value</div><p>Buyers pay to pass security audits, prevent unauthorized data leaks or money movement, and safely deploy agents in regulated workflows.</p></div>
+  <div class="card"><div class="eyebrow">Who Buys</div><p>Chief information security officers, financial compliance teams, healthcare IT leaders, and platform engineering teams rolling out autonomous workflows.</p></div>
+  <div class="card"><div class="eyebrow">Winning Product Categories</div><p>Deterministic tool permission gateways, signed multi-agent audit ledgers, automated attack stress testers, and policy-enforced approval queues for high-stakes actions.</p></div>
+  <div class="card"><div class="eyebrow">Lasting Advantage vs. Commodity</div><p>Simple keyword filters and prompt wrappers are easily bypassed and commoditized; lasting value sits in deep identity integration, tamper-proof audit logs, and zero-trust execution control.</p></div>
+  <div class="card"><div class="eyebrow">How Buyers Measure Value</div><p>Buyers judge value by zero unauthorized data leaks, instant auditability for regulators, and the ability to safely turn on high-value automations that were previously blocked by risk teams.</p></div>
 </div>
 
 <h2>Sources</h2>
 <div class="table-wrap"><table>
   <thead><tr><th>Source File</th><th>Fingerprint</th></tr></thead>
-  <tbody><tr><td><code>content/canonical/05-alignment-interpretability-and-tool-safety.md</code></td><td><code>d19cdd094aaa3763...</code></td></tr><tr><td><code>mml/alignment-interpretability-and-tool-safety.json</code></td><td><code>886e7d324d40206c...</code></td></tr><tr><td><code>research/deep-surveys/alignment-interpretability-and-tool-safety.md</code></td><td><code>69051e6d8d824189...</code></td></tr></tbody>
+  <tbody><tr><td><code>content/canonical/05-alignment-interpretability-and-tool-safety.md</code></td><td><code>c23d195f465e3913...</code></td></tr><tr><td><code>mml/alignment-interpretability-and-tool-safety.json</code></td><td><code>886e7d324d40206c...</code></td></tr><tr><td><code>research/deep-surveys/alignment-interpretability-and-tool-safety.md</code></td><td><code>4aea2c5709449662...</code></td></tr></tbody>
 </table></div>
 <p style="font-size:0.84rem;color:var(--muted);margin-top:0.8rem;">Draft under human review.</p></main>
   <footer>Frontier Signal Atlas · Research drafts awaiting human review.</footer>

@@ -95,6 +95,20 @@ JARGON_TO_PLAIN: list[tuple[str, str]] = [
     (r"\bdisruptive\b", "fast-changing"),
     (r"\bnext-gen\b", "newer"),
     (r"\bcutting-edge\b", "newest"),
+    (r"\bW4A8KV4\b", "compact 4-bit weight and memory"),
+    (r"\bW4A16\b", "compact 4-bit stored numbers"),
+    (r"\bW4A4\b", "compact 4-bit"),
+    (r"\bNVFP4\b", "block-scaled 4-bit"),
+    (r"\bAWQ\b", "spike-protecting rounding"),
+    (r"\bSVDQuant\b", "side-list spike rounding"),
+    (r"\bCUDA\b", "vendor chip code"),
+    (r"\bMLA\b", "compressed-memory attention"),
+    (r"\bKV\b", "saved-memory"),
+    (r"\bVLA\b", "vision-and-action"),
+    (r"\bAPIs\b", "web interfaces"),
+    (r"\bAPI\b", "web interface"),
+    (r"\bIDE\b", "code editor"),
+    (r"\breceding-horizon\b", "step-by-step look-ahead"),
 ]
 
 
