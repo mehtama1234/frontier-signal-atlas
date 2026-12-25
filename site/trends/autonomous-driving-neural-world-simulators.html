@@ -12,10 +12,10 @@
 <body>
   <header class="topbar">
     <a class="brand" href="../index.html">Frontier Signal Atlas</a>
-    <nav class="nav"><a href="../index.html" class="active">Themes</a><a href="../world-models.html" class="">World Models</a><a href="../matrix.html" class="">Compare Views</a><a href="../labs.html" class="">Interactive Demos</a><a href="../workbench.html" class="">Review Desk</a><a href="../watchlist.html" class="">Open Risks</a><a href="../opportunities.html" class="">Stress Tests</a><a href="../papers.html" class="">Papers</a><a href="../whitepapers.html" class="">Whitepapers</a><a href="../decks.html" class="">Slide Decks</a><a href="../prototypes.html" class="">Live Demos</a><a href="../vision.html" class="">Vision</a><a href="../digest.html" class="">Summary</a><a href="../course-bridge.html" class="">Course Guides</a><a href="../graph.html" class="">Topic Map</a><a href="../search.html" class="">Search</a><a href="../fleet.html" class="">Course Library</a><a href="../opportunities-radar.html" class="">2027–2031 Outlook</a><a href="../studio.html" class="">Practice Studio</a><a href="../os/index.html" class="">Workspace</a></nav>
+    <nav class="nav"><a href="../index.html" class="active">Themes</a><a href="../whitepapers.html" class="">Whitepapers</a><a href="../decks.html" class="">Slide Decks</a><a href="../labs.html" class="">Interactive Demos</a><a href="../world-models.html" class="">World Models</a><a href="../course-bridge.html" class="">Course Guides</a><a href="../matrix.html" class="">Compare Views</a><a href="../papers.html" class="">Papers</a></nav>
   </header>
-  <section class="hero"><div class="hero-inner"><p class="eyebrow">World Models in Production: Driving, Scientific &amp; Digital Simulators · Missing Rare Cases · Used in products</p>
-<h1>Autonomous Driving Neural Simulators &amp; What-if Long-Tail Testing</h1>
+  <section class="hero"><div class="hero-inner"><p class="eyebrow">World Models in Production: Driving, Scientific &amp; Digital Simulators · Sample Support · Used in products</p>
+<h1>Autonomous Driving Neural Simulators &amp; Counterfactual Long-Tail Testing</h1>
 <p class="lede">How can a self-driving car practice rare road emergencies that almost never happen during normal fleet driving?</p></div></section>
   <main class="wrap"><div class="banner"><strong>Status:</strong> Draft — awaiting human review · Source: <strong>Frontier Signal Atlas</strong> (full source read) · <a href="../workbench.html">Review in Review Desk →</a></div>
 
@@ -172,11 +172,11 @@
 
 <section class="panel">
   <p class="eyebrow">Root-Cause Breakdown</p>
-  <h2>Five Steps Down to the Root Limit (Missing Rare Cases)</h2>
+  <h2>Five Steps Down to the Root Limit (Sample Support)</h2>
   <ol>
     <li><strong>What changed:</strong> Instead of replaying fixed recorded road logs or training a driving simulator strictly from fleet-only road data, AV teams post-train a broad general-purpose world model to synthesize synchronized multi-sensor (camera and LiDAR) step-by-step trials controlled by driving actions, road layouts, and language prompts.</li>
     <li><strong>Why it helps:</strong> Broad pretraining supplies visual and physical priors for rare hazards never captured by the fleet, while action and layout conditioning lets the simulator react dynamically when the planner takes a different steering or braking path than the original recording.</li>
-    <li><strong>Why that matters (Missing Rare Cases):</strong> Rare road hazards occur too infrequently in physical fleet logs to test every safety-critical reaction on public streets, creating a severe sample-support gap in the tail of real-world driving.</li>
+    <li><strong>Why that matters (Sample Support):</strong> Rare road hazards occur too infrequently in physical fleet logs to test every safety-critical reaction on public streets, creating a severe sample-support gap in the tail of real-world driving.</li>
     <li><strong>Simple picture:</strong> Consider a flight simulator for pilots: you cannot wait for real engine fires or rare crosswinds to happen on passenger flights, so you build a responsive virtual cockpit that lets pilots rehearse rare emergencies thousands of times safely.</li>
     <li><strong>What would prove this wrong:</strong> If a planner validated on synthetic rare-event step-by-step trials fails at the same rate on real closed-track staged hazards as a planner tested only on historical log replay—or if generated LiDAR returns contradict physical occlusion geometry—then the neural simulator is not closing the long-tail validation gap.</li>
   </ol>
@@ -210,7 +210,7 @@
   <ul><li><code>2026-11-29</code> · <strong>Baseline</strong> (Course Anchor) — Baseline mechanism pinned from Frontier Signal Atlas (sample_support).</li><li><code>2026-02-24</code> · <strong>Supports</strong> (Research labs) — NVIDIA Cosmos-Predict2.5 (arXiv:2511.00062) scales flow-based WFM pretraining to 200M curated clips with RL post-training and 3.5x smaller Cosmos-Transfer2.5 for Sim2Real driving and robotics.</li></ul>
   <p><a href="../watchlist.html">Open all Open Risks &amp; Evidence Notes →</a></p>
 </section></main>
-  <footer>Frontier Signal Atlas · Draft — awaiting human review.</footer>
+  <footer><div>Frontier Signal Atlas · Draft — awaiting human review.</div><div style="margin-top:8px;font-size:12px;opacity:.85"><a href="../workbench.html">Review Desk</a> · <a href="../watchlist.html">Open Risks</a> · <a href="../opportunities.html">Stress Tests</a> · <a href="../prototypes.html">Live Demos</a> · <a href="../vision.html">Vision</a> · <a href="../digest.html">Summary</a> · <a href="../graph.html">Topic Map</a> · <a href="../search.html">Search</a> · <a href="../fleet.html">Course Library</a> · <a href="../opportunities-radar.html">2027–2031 Outlook</a> · <a href="../studio.html">Practice Studio</a> · <a href="../os/index.html">Workspace</a></div></footer>
   <script src="../labs.js"></script>
 </body>
 </html>

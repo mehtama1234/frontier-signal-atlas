@@ -12,7 +12,7 @@
 <body>
   <header class="topbar">
     <a class="brand" href="../index.html">Frontier Signal Atlas</a>
-    <nav class="nav"><a href="../index.html" class="">Themes</a><a href="../world-models.html" class="">World Models</a><a href="../matrix.html" class="">Compare Views</a><a href="../labs.html" class="">Interactive Demos</a><a href="../workbench.html" class="">Review Desk</a><a href="../watchlist.html" class="">Open Risks</a><a href="../opportunities.html" class="">Stress Tests</a><a href="../papers.html" class="">Papers</a><a href="../whitepapers.html" class="active">Whitepapers</a><a href="../decks.html" class="">Slide Decks</a><a href="../prototypes.html" class="">Live Demos</a><a href="../vision.html" class="">Vision</a><a href="../digest.html" class="">Summary</a><a href="../course-bridge.html" class="">Course Guides</a><a href="../graph.html" class="">Topic Map</a><a href="../search.html" class="">Search</a><a href="../fleet.html" class="">Course Library</a><a href="../opportunities-radar.html" class="">2027–2031 Outlook</a><a href="../studio.html" class="">Practice Studio</a><a href="../os/index.html" class="">Workspace</a></nav>
+    <nav class="nav"><a href="../index.html" class="">Themes</a><a href="../whitepapers.html" class="active">Whitepapers</a><a href="../decks.html" class="">Slide Decks</a><a href="../labs.html" class="">Interactive Demos</a><a href="../world-models.html" class="">World Models</a><a href="../course-bridge.html" class="">Course Guides</a><a href="../matrix.html" class="">Compare Views</a><a href="../papers.html" class="">Papers</a></nav>
   </header>
   <section class="hero"><div class="hero-inner"><p class="eyebrow">Whitepaper · Information</p>
 <h1>Group-Averaged Slice Checks and Majority-Vote Logs Stop False Alarms and Double Writes</h1>
@@ -238,8 +238,8 @@
   <td><strong><a href="../trends/shannon-coding-limits-and-llm-compression.html">Shannon Coding Floors, DISTRIBUTION-DRIFT Mismatch &amp; Subword Piece Compression</a></strong></td>
   <td>David MacKay&#x27;s ITILA and Stanford CS336 (Spring 2026) prove that next-piece cross-entropy loss is literally average compressed message length: Shannon entropy sets the unbreakable floor and DISTRIBUTION-DRIFT divergence measures exact extra bits wasted by model mismatch.</td>
   <td>Pretraining labs evaluate tokenizers by bytes-per-piece fertility and treat frontier language modeling as universal lossless compression across text, code, and multimodal streams.</td>
-  <td>Production AI language model teams routinely overlook tokenizer mismatch on non-English languages, JSON, and domain logs—paying 2x–4x extra running a trained model word pieces and wait time purely from poor coding efficiency.</td>
-  <td>Teams treat cross-entropy as an abstract ML score and tokenization as a minor preprocessing detail, whereas MacKay&#x27;s coding theorem proves every extra bit of mismatch translates directly into sequence length, memory, and dollar cost.</td>
+  <td>Production LLM teams routinely overlook word-piece splitter mismatch on non-English languages, JSON, and domain logs—paying 2x–4x extra running a trained model word pieces and wait time purely from poor coding efficiency.</td>
+  <td>Teams treat cross-entropy as an abstract ML score and splitting text into word pieces as a minor preprocessing detail, whereas MacKay&#x27;s coding theorem proves every extra bit of mismatch translates directly into sequence length, memory, and dollar cost.</td>
 </tr><tr>
   <td><strong><a href="../trends/convex-duality-certificates-and-interior-point.html">Convex Duality Certificates, KKT Slackness &amp; Log-Barrier Paths</a></strong></td>
   <td>Stanford EE364A (Boyd &amp; Vandenberghe) proves that convex formulations eliminate non-global local traps, produce exact primal-dual optimality certificates under Slater&#x27;s condition, and solve hard constraints in polynomial time via log-barrier paths.</td>
@@ -260,14 +260,14 @@
   <td>Teams assume &#x27;more rows fix noisy sensors&#x27; and &#x27;cross-validation alone picks complexity,&#x27; missing that predictor measurement error attenuates slopes permanently at infinite N unless modeled explicitly.</td>
 </tr><tr>
   <td><strong><a href="../trends/io-aware-kernels-and-roofline-tiling.html">IO-Aware Chip programs, Cache Tiling &amp; Operator Fusion at the Speed ceiling</a></strong></td>
-  <td>Stanford CS336 (Spring 2026), CMU 10-714 (Fall 2026), and Stanford CS149 show that arithmetic intensity—not peak math operations—governs modern AI chip program speed, motivating on-chip scratchpad-tiled `FlashAttention`, cache-blocked GEMM, and elementwise operator fusion.</td>
-  <td>AI compiler and chip program teams (Triton, `FlashAttention-3/4`, torch.compile, Cutlass) co-design fused tiled chip programs and zero-copy strided views to eliminate main chip memory round-trips.</td>
+  <td>Stanford CS336 (Spring 2026), CMU 10-714 (Fall 2026), and Stanford CS149 show that arithmetic intensity—not peak math operations—governs modern AI chip program speed, motivating on-chip scratchpad-tiled `Tiled fast-memory attention`, cache-blocked GEMM, and elementwise operator fusion.</td>
+  <td>AI compiler and chip program teams (Triton, `Tiled fast-memory attention-3/4`, torch.compile, Cutlass) co-design fused tiled chip programs and zero-copy strided views to eliminate main chip memory round-trips.</td>
   <td>Serving teams cut GPU cluster bills by 2x–5x simply by replacing unfused eager PyTorch ops and naive O(N^2) attention with IO-aware fused chip programs—without changing a single weight.</td>
   <td>Practitioners still tune math operation counts on paper while ignoring main chip memory bytes moved; a layer with &#x27;fewer math operations&#x27; that reads main chip memory twice often runs slower than a fused chip program with more math operations that stays in on-chip scratchpad.</td>
 </tr><tr>
   <td><strong><a href="../trends/sharded-training-and-surface-to-volume-locality.html">Sharded State Parallelism, Amdahl Ceilings &amp; Surface-to-Volume Locality</a></strong></td>
   <td>Stanford CS149 and CS336 (Spring 2026) quantify the hard laws of multi-node scaling: Amdahl&#x27;s serial ceiling, FSDP/ZeRO state sharding, SIMD warp coherence, and 2D/3D surface-to-volume communication ratios.</td>
-  <td>Frontier training stacks orchestrate 3D parallelism (FSDP + weight-slice + workflow + context parallelism) with overlapped all-gather/reduce-scatter collectives to keep 10,000+ GPUs above 40% MFU.</td>
+  <td>Frontier training stacks orchestrate 3D parallelism (FSDP + weight-slice + workflow + context parallelism) with overlapped all-gather/reduce-scatter collectives to keep 10,000+ GPUs above 40% CHIP-MATH UTILIZATION.</td>
   <td>Companies scaling training from 1 node to 16 nodes frequently hit 3x speedups instead of 16x because single-threaded CPU data loaders, un-overlapped collectives, or straggler GPUs trigger Amdahl&#x27;s cap.</td>
   <td>Teams buy bigger GPU clusters before profiling serial fractions and network-to-compute ratios, hitting Amdahl&#x27;s 10% serial wall (9.9x ceiling on 1,000 cores) immediately.</td>
 </tr><tr>
@@ -307,6 +307,6 @@
   <tbody><tr><td><code>mml/information-convexity-causality-and-majority vote-ops.json</code></td><td><code>dd7c48f7449fcc4e...</code></td></tr><tr><td><code>research/deep-surveys/information-convexity-causality-and-majority vote-ops.md</code></td><td><code>3557617d855fc9d2...</code></td></tr></tbody>
 </table></div>
 <p style="font-size:0.84rem;color:var(--muted);margin-top:0.8rem;">Draft under human review.</p></main>
-  <footer>Frontier Signal Atlas · Draft — awaiting human review.</footer>
+  <footer><div>Frontier Signal Atlas · Draft — awaiting human review.</div><div style="margin-top:8px;font-size:12px;opacity:.85"><a href="../workbench.html">Review Desk</a> · <a href="../watchlist.html">Open Risks</a> · <a href="../opportunities.html">Stress Tests</a> · <a href="../prototypes.html">Live Demos</a> · <a href="../vision.html">Vision</a> · <a href="../digest.html">Summary</a> · <a href="../graph.html">Topic Map</a> · <a href="../search.html">Search</a> · <a href="../fleet.html">Course Library</a> · <a href="../opportunities-radar.html">2027–2031 Outlook</a> · <a href="../studio.html">Practice Studio</a> · <a href="../os/index.html">Workspace</a></div></footer>
 </body>
 </html>

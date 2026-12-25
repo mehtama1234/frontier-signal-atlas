@@ -6,7 +6,7 @@
   "maturity": "deploying",
   "source_repo": "mit-65940-efficient-ai-concepts-research",
   "source_path": "analysis/why-ladder/paged-kv-cache-and-serving-memory.json",
-  "source_sha256": "a5c11e9e5b33f0f0d0278f0344cfc3d61dcca7477a343c30411152c718d32120",
+  "source_sha256": "ef9bf9292b18dfcaa7c2556d28ce5e8fdee4f23bf9043a0cc72a82ad3767f267",
   "inspection_scope": "complete_source_read",
   "review_status": "draft_awaiting_meaning_review",
   "claims_allowed": false,

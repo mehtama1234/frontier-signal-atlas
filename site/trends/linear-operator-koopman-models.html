@@ -12,9 +12,9 @@
 <body>
   <header class="topbar">
     <a class="brand" href="../index.html">Frontier Signal Atlas</a>
-    <nav class="nav"><a href="../index.html" class="active">Themes</a><a href="../world-models.html" class="">World Models</a><a href="../matrix.html" class="">Compare Views</a><a href="../labs.html" class="">Interactive Demos</a><a href="../workbench.html" class="">Review Desk</a><a href="../watchlist.html" class="">Open Risks</a><a href="../opportunities.html" class="">Stress Tests</a><a href="../papers.html" class="">Papers</a><a href="../whitepapers.html" class="">Whitepapers</a><a href="../decks.html" class="">Slide Decks</a><a href="../prototypes.html" class="">Live Demos</a><a href="../vision.html" class="">Vision</a><a href="../digest.html" class="">Summary</a><a href="../course-bridge.html" class="">Course Guides</a><a href="../graph.html" class="">Topic Map</a><a href="../search.html" class="">Search</a><a href="../fleet.html" class="">Course Library</a><a href="../opportunities-radar.html" class="">2027–2031 Outlook</a><a href="../studio.html" class="">Practice Studio</a><a href="../os/index.html" class="">Workspace</a></nav>
+    <nav class="nav"><a href="../index.html" class="active">Themes</a><a href="../whitepapers.html" class="">Whitepapers</a><a href="../decks.html" class="">Slide Decks</a><a href="../labs.html" class="">Interactive Demos</a><a href="../world-models.html" class="">World Models</a><a href="../course-bridge.html" class="">Course Guides</a><a href="../matrix.html" class="">Compare Views</a><a href="../papers.html" class="">Papers</a></nav>
   </header>
-  <section class="hero"><div class="hero-inner"><p class="eyebrow">Representation, Geometry &amp; Efficient Sequence/Field Models · Hard Safety &amp; Physics Rules · Early research</p>
+  <section class="hero"><div class="hero-inner"><p class="eyebrow">Representation, Geometry &amp; Efficient Sequence/Field Models · Boundary Constraint · Early research</p>
 <h1>Operator Lifting &amp; State-Space Linearization of Nonlinear Systems</h1>
 <p class="lede">Can you turn a bending, hard-to-predict system into a simple straight-line rule just by tracking a smarter list of measurements?</p></div></section>
   <main class="wrap"><div class="banner"><strong>Status:</strong> Draft — awaiting human review · Source: <strong>Dynamical Systems</strong> (full source read) · <a href="../workbench.html">Review in Review Desk →</a></div>
@@ -158,13 +158,13 @@
 
 <section class="panel">
   <p class="eyebrow">Root-Cause Breakdown</p>
-  <h2>Five Steps Down to the Root Limit (Hard Safety &amp; Physics Rules)</h2>
+  <h2>Five Steps Down to the Root Limit (Boundary Constraint)</h2>
   <ol>
     <li><strong>What changed:</strong> Instead of linearizing a bending nonlinear system only near one operating point, the model lifts the raw state into a richer list of derived measurements—such as squares, products, or learned features—and fits a fixed linear step-ahead rule on that lifted list.</li>
     <li><strong>Why it helps:</strong> Tracking derived combinations alongside raw variables absorbs the bending interaction terms into the lifted coordinates, allowing global linear prediction, filtering, and control tools to operate across a wide region rather than failing the moment the state moves away from one point.</li>
-    <li><strong>Why that matters (Hard Safety &amp; Physics Rules):</strong> Exact closure of the linear operator requires an infinite function space, so any finite computer model faces a hard truncation boundary where missing observables leak approximation error or instability back into long-horizon step-by-step trials.</li>
-    <li><strong>Simple picture:</strong> Lifting a curved physical motion path into a higher-dimensional feature list lets a single linear matrix step predict the motion forward, provided the feature list captures every active mode.</li>
-    <li><strong>What would prove this wrong:</strong> If expanding the lifted coordinate dictionary fails to reduce multi-step trial error or causes fitted linear updates to diverge outside the narrow training motion path, then the chosen finite subspace does not approximately close under the dynamics.</li>
+    <li><strong>Why that matters (Boundary Constraint):</strong> Exact closure of the linear operator requires an infinite function space, so any finite computer model faces a hard truncation boundary where missing observables leak approximation error or instability back into long-horizon step-by-step trials.</li>
+    <li><strong>Simple picture:</strong> Lifting a curved physical trajectory into a higher-dimensional feature list lets a single linear matrix step predict the motion forward, provided the feature list captures every active mode.</li>
+    <li><strong>What would prove this wrong:</strong> If expanding the lifted coordinate dictionary fails to reduce multi-step trial error or causes fitted linear updates to diverge outside the narrow training trajectory, then the chosen finite subspace does not approximately close under the dynamics.</li>
   </ol>
 </section>
 
@@ -196,7 +196,7 @@
   <ul><li><code>2026-11-29</code> · <strong>Baseline</strong> (Course Anchor) — Baseline mechanism pinned from Dynamical Systems (boundary_constraint).</li></ul>
   <p><a href="../watchlist.html">Open all Open Risks &amp; Evidence Notes →</a></p>
 </section></main>
-  <footer>Frontier Signal Atlas · Draft — awaiting human review.</footer>
+  <footer><div>Frontier Signal Atlas · Draft — awaiting human review.</div><div style="margin-top:8px;font-size:12px;opacity:.85"><a href="../workbench.html">Review Desk</a> · <a href="../watchlist.html">Open Risks</a> · <a href="../opportunities.html">Stress Tests</a> · <a href="../prototypes.html">Live Demos</a> · <a href="../vision.html">Vision</a> · <a href="../digest.html">Summary</a> · <a href="../graph.html">Topic Map</a> · <a href="../search.html">Search</a> · <a href="../fleet.html">Course Library</a> · <a href="../opportunities-radar.html">2027–2031 Outlook</a> · <a href="../studio.html">Practice Studio</a> · <a href="../os/index.html">Workspace</a></div></footer>
   <script src="../labs.js"></script>
 </body>
 </html>

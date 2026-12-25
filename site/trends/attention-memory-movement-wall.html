@@ -12,9 +12,9 @@
 <body>
   <header class="topbar">
     <a class="brand" href="../index.html">Frontier Signal Atlas</a>
-    <nav class="nav"><a href="../index.html" class="active">Themes</a><a href="../world-models.html" class="">World Models</a><a href="../matrix.html" class="">Compare Views</a><a href="../labs.html" class="">Interactive Demos</a><a href="../workbench.html" class="">Review Desk</a><a href="../watchlist.html" class="">Open Risks</a><a href="../opportunities.html" class="">Stress Tests</a><a href="../papers.html" class="">Papers</a><a href="../whitepapers.html" class="">Whitepapers</a><a href="../decks.html" class="">Slide Decks</a><a href="../prototypes.html" class="">Live Demos</a><a href="../vision.html" class="">Vision</a><a href="../digest.html" class="">Summary</a><a href="../course-bridge.html" class="">Course Guides</a><a href="../graph.html" class="">Topic Map</a><a href="../search.html" class="">Search</a><a href="../fleet.html" class="">Course Library</a><a href="../opportunities-radar.html" class="">2027–2031 Outlook</a><a href="../studio.html" class="">Practice Studio</a><a href="../os/index.html" class="">Workspace</a></nav>
+    <nav class="nav"><a href="../index.html" class="active">Themes</a><a href="../whitepapers.html" class="">Whitepapers</a><a href="../decks.html" class="">Slide Decks</a><a href="../labs.html" class="">Interactive Demos</a><a href="../world-models.html" class="">World Models</a><a href="../course-bridge.html" class="">Course Guides</a><a href="../matrix.html" class="">Compare Views</a><a href="../papers.html" class="">Papers</a></nav>
   </header>
-  <section class="hero"><div class="hero-inner"><p class="eyebrow">Representation, Geometry &amp; Efficient Sequence/Field Models · Waiting on Wires · Used in products</p>
+  <section class="hero"><div class="hero-inner"><p class="eyebrow">Representation, Geometry &amp; Efficient Sequence/Field Models · Waiting / Movement · Used in products</p>
 <h1>Long-Context Attention &amp; Hardware Memory-Movement Walls</h1>
 <p class="lede">Why did letting every word look directly at every other word fix fading memory, yet make very long documents slow to serve?</p></div></section>
   <main class="wrap"><div class="banner"><strong>Status:</strong> Draft — awaiting human review · Source: <strong>Stanford AI Foundations</strong> (full source read) · <a href="../workbench.html">Review in Review Desk →</a></div>
@@ -152,8 +152,8 @@
   <h2>University Research · Research Labs · Real-World Companies</h2>
   <div class="lens-grid">
     <div class="lens"><h3>University Research</h3><p>Sequence-modeling foundations show that self-attention removes the vanishing-gradient chain of recurrent summaries by letting every word piece compare its query directly against every key in one hop, yet that all-pairs score table grows quadratically with word piece count.</p></div>
-    <div class="lens"><h3>Research Labs</h3><p>Systems and system design labs attack the quadratic score table and growing key-value cache with IO-aware tiled attention chip programs, grouped-query sharing, and hybrid recurrent-attention blocks so accelerators spend cycles computing rather than hauling data from main memory.</p></div>
-    <div class="lens"><h3>Real-World Companies</h3><p>Cloud running a trained model providers deploy paged key-value caches, prefix caching, and quantized context windows to serve long-document coding and agent workloads, where time-to-first-word-piece and per-word-piece writing one word at a time wait time are dominated by memory wire speed rather than raw arithmetic work per second.</p></div>
+    <div class="lens"><h3>Research Labs</h3><p>Systems and architecture labs attack the quadratic score table and growing key-value cache with IO-aware tiled attention chip programs, grouped-query sharing, and hybrid recurrent-attention blocks so accelerators spend cycles computing rather than hauling data from main memory.</p></div>
+    <div class="lens"><h3>Real-World Companies</h3><p>Cloud running a trained model providers deploy paged key-value caches, prefix caching, and low-bit packed context windows to serve long-document coding and agent workloads, where time-to-first-word-piece and per-word-piece writing one word at a time wait time are dominated by memory wire speed rather than raw arithmetic work per second.</p></div>
   </div>
   <p><strong>Where it breaks in real use:</strong> Direct all-to-all links solved sequential fading and enabled parallel training, but as context windows stretch across whole codebases and multi-turn agent logs, moving stored keys and values across chip memory tiers becomes the primary slowest step.</p>
 </section>
@@ -169,11 +169,11 @@
 
 <section class="panel">
   <p class="eyebrow">Root-Cause Breakdown</p>
-  <h2>Five Steps Down to the Root Limit (Waiting on Wires)</h2>
+  <h2>Five Steps Down to the Root Limit (Waiting / Movement)</h2>
   <ol>
     <li><strong>What changed:</strong> Modern sequence networks replaced sequential one-summary-at-a-time recurrent reading with direct all-pairs self-attention using query, key, and value tables, and modern long-context stacks now tile, compress, or share those key-value tables to keep them inside fast on-chip memory.</li>
     <li><strong>Why it helps:</strong> Direct links let any word piece pull information from any earlier word piece in a single hop without fading through dozens of sequential hand-offs, while tiling and key-value sharing cut the number of bytes shuttled between slow main memory and fast compute units.</li>
-    <li><strong>Why that matters (Waiting on Wires):</strong> Every extra word piece multiplies the pairwise lookup table and expands the stored history that must be fetched at every generated word, so compute units sit idle waiting on data movement once context grows long.</li>
+    <li><strong>Why that matters (Waiting / Movement):</strong> Every extra word piece multiplies the pairwise lookup table and expands the stored history that must be fetched at every generated word, so compute units sit idle waiting on data movement once context grows long.</li>
     <li><strong>Simple picture:</strong> A librarian answers a question by pulling every single book from a distant warehouse onto a tiny desk for each new sentence: having direct access to every book prevents telephone-game memory loss, but walking back and forth to the warehouse eats all the time.</li>
     <li><strong>What would prove this wrong:</strong> If doubling the context length of a decoder model leaves per-word-piece writing one word at a time wait time flat while arithmetic utilization stays near hardware peak, then memory movement of the stored history is no longer the limiting wall.</li>
   </ol>
@@ -197,8 +197,8 @@
   <h3>Key Terms, Course Foundations &amp; Limits</h3>
   <div class="table-wrap"><table><thead><tr><th>Term</th><th>Plain-English Meaning</th><th>Role in This Topic</th></tr></thead><tbody><tr><td><strong>Scaled Dot-Product Self-Attention</strong></td><td>Direct all-pairs word lookup scored by matching queries to keys</td><td>Computes `softmax(Q K^T / sqrt(d_k)) V` so every word piece aggregates values directly from all other word pieces in one hop, avoiding recurrent vanishing gradients.</td></tr><tr><td><strong>Recurrent Hidden-State Slowest step</strong></td><td>Passing a whole sentence through one running summary chain</td><td>Forces information and gradient corrections through sequential products across all intervening steps, causing early word pieces to fade and preventing parallel training.</td></tr><tr><td><strong>Saved Short-Term Memory Memory wire speed Wall</strong></td><td>Hauling the growing pile of old notes from slow storage at every new word</td><td>During one-step-at-a-time decoding, each generated word piece attends over all prior keys and values, making step wait time proportional to memory bytes transferred rather than FLOPs.</td></tr></tbody></table></div>
   <h4>Related Course Guides</h4>
-  <ul><li><a href="https://github.com/mehtama1234/stanford-course-concepts-research/blob/HEAD/analysis/lectures/cme295-01.md" target="_blank" rel="noopener"><strong>Stanford AI Foundations</strong></a> — Builds tokenization, compact number summaries, RNN sequential choke points, and the Q/K/V self-attention table formulation from first principles, noting how word piece length scales model work.</li></ul>
-  <p><strong>Where this evidence stops:</strong> Anchor CME295 Lecture 1 establishes the core RNN-to-sequence-network shift, tokenization length costs, and matrix Q/K/V formulation; hardware-specific tiling chip programs and Saved Short-Term Memory compression belong to the systems layer built directly on top of that quadratic attention table.</p>
+  <ul><li><a href="https://github.com/mehtama1234/stanford-course-concepts-research/blob/HEAD/analysis/lectures/cme295-01.md" target="_blank" rel="noopener"><strong>Stanford AI Foundations</strong></a> — Builds splitting text into word pieces, compact number summaries, RNN sequential bottlenecks, and the Q/K/V self-attention table formulation from first principles, noting how word piece length scales model work.</li></ul>
+  <p><strong>Where this evidence stops:</strong> Anchor CME295 Lecture 1 establishes the core RNN-to-sequence-network shift, splitting text into word pieces length costs, and matrix Q/K/V formulation; hardware-specific tiling chip programs and Saved Short-Term Memory compression belong to the systems layer built directly on top of that quadratic attention table.</p>
 </section>
 
 <section class="panel">
@@ -207,7 +207,7 @@
   <ul><li><code>2026-11-29</code> · <strong>Baseline</strong> (Course Anchor) — Baseline mechanism pinned from Stanford AI Foundations (waiting_or_movement).</li></ul>
   <p><a href="../watchlist.html">Open all Open Risks &amp; Evidence Notes →</a></p>
 </section></main>
-  <footer>Frontier Signal Atlas · Draft — awaiting human review.</footer>
+  <footer><div>Frontier Signal Atlas · Draft — awaiting human review.</div><div style="margin-top:8px;font-size:12px;opacity:.85"><a href="../workbench.html">Review Desk</a> · <a href="../watchlist.html">Open Risks</a> · <a href="../opportunities.html">Stress Tests</a> · <a href="../prototypes.html">Live Demos</a> · <a href="../vision.html">Vision</a> · <a href="../digest.html">Summary</a> · <a href="../graph.html">Topic Map</a> · <a href="../search.html">Search</a> · <a href="../fleet.html">Course Library</a> · <a href="../opportunities-radar.html">2027–2031 Outlook</a> · <a href="../studio.html">Practice Studio</a> · <a href="../os/index.html">Workspace</a></div></footer>
   <script src="../labs.js"></script>
 </body>
 </html>

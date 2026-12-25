@@ -6,7 +6,7 @@
 
 - **Trend ID**: `trend:structured-nm-sparsity-and-hardware-pruning`
 - **Theme**: `efficient_ai_systems_and_hardware_codesign`
-- **Primary Anchor Source**: `mit-65940-efficient-ai-concepts-research/analysis/why-ladder/structured-nm-pruning-sparse-hardware.json` (`sha256: 6f0a7fbce0280706...`, `complete_source_read`)
+- **Primary Anchor Source**: `mit-65940-efficient-ai-concepts-research/analysis/why-ladder/structured-nm-pruning-sparse-hardware.json` (`sha256: 49d45d0a82fbba59...`, `complete_source_read`)
 
 ## Three-Lens Triangulation (Academia · Industrial Lab · Industry)
 

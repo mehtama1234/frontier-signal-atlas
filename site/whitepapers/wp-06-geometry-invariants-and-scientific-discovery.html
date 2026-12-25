@@ -12,7 +12,7 @@
 <body>
   <header class="topbar">
     <a class="brand" href="../index.html">Frontier Signal Atlas</a>
-    <nav class="nav"><a href="../index.html" class="">Themes</a><a href="../world-models.html" class="">World Models</a><a href="../matrix.html" class="">Compare Views</a><a href="../labs.html" class="">Interactive Demos</a><a href="../workbench.html" class="">Review Desk</a><a href="../watchlist.html" class="">Open Risks</a><a href="../opportunities.html" class="">Stress Tests</a><a href="../papers.html" class="">Papers</a><a href="../whitepapers.html" class="active">Whitepapers</a><a href="../decks.html" class="">Slide Decks</a><a href="../prototypes.html" class="">Live Demos</a><a href="../vision.html" class="">Vision</a><a href="../digest.html" class="">Summary</a><a href="../course-bridge.html" class="">Course Guides</a><a href="../graph.html" class="">Topic Map</a><a href="../search.html" class="">Search</a><a href="../fleet.html" class="">Course Library</a><a href="../opportunities-radar.html" class="">2027–2031 Outlook</a><a href="../studio.html" class="">Practice Studio</a><a href="../os/index.html" class="">Workspace</a></nav>
+    <nav class="nav"><a href="../index.html" class="">Themes</a><a href="../whitepapers.html" class="active">Whitepapers</a><a href="../decks.html" class="">Slide Decks</a><a href="../labs.html" class="">Interactive Demos</a><a href="../world-models.html" class="">World Models</a><a href="../course-bridge.html" class="">Course Guides</a><a href="../matrix.html" class="">Compare Views</a><a href="../papers.html" class="">Papers</a></nav>
   </header>
   <section class="hero"><div class="hero-inner"><p class="eyebrow">Whitepaper · Sample Support</p>
 <h1>Why Baking Physical Laws Into Models Beats Scraping More Data</h1>
@@ -220,9 +220,9 @@
   <tbody><tr>
   <td><strong><a href="../trends/attention-memory-movement-wall.html">Long-Context Attention &amp; Hardware Memory-Movement Walls</a></strong></td>
   <td>Sequence-modeling foundations show that self-attention removes the vanishing-gradient chain of recurrent summaries by letting every word piece compare its query directly against every key in one hop, yet that all-pairs score table grows quadratically with word piece count.</td>
-  <td>Systems and system design labs attack the quadratic score table and growing key-value cache with IO-aware tiled attention chip programs, grouped-query sharing, and hybrid recurrent-attention blocks so accelerators spend cycles computing rather than hauling data from main memory.</td>
-  <td>Cloud running a trained model providers deploy paged key-value caches, prefix caching, and quantized context windows to serve long-document coding and agent workloads, where time-to-first-word-piece and per-word-piece writing one word at a time wait time are dominated by memory wire speed rather than raw arithmetic work per second.</td>
-  <td>Direct all-to-all links solved sequential fading and enabled parallel training, but as context windows stretch across whole codebases and multi-turn agent logs, moving stored keys and values across chip memory tiers becomes the primary slowest step.</td>
+  <td>Systems and architecture labs attack the quadratic score table and growing key-value cache with IO-aware tiled attention chip programs, grouped-query sharing, and hybrid recurrent-attention blocks so accelerators spend cycles computing rather than hauling data from main memory.</td>
+  <td>Cloud running a trained model providers deploy paged key-value caches, prefix caching, and low-bit packed context windows to serve long-document coding and agent workloads, where time-to-first-word-piece and per-word-piece writing one word at a time wait time are dominated by memory wire speed rather than raw arithmetic work per second.</td>
+  <td>Direct all-to-all links solved sequential fading and enabled parallel training, but as context windows stretch across whole codebases and multi-turn agent logs, moving stored keys and values across chip memory tiers becomes the primary bottleneck.</td>
 </tr><tr>
   <td><strong><a href="../trends/geometric-symmetry-inductive-priors.html">Symmetry-Preserving &amp; Geometric Priors for Molecules, Graphs &amp; 3D Fields</a></strong></td>
   <td>Geometric deep learning formalizes domain symmetries as group representations and proves that restricting layers to be equivariant—so transforming input before a layer matches transforming output after it—shrinks the hypothesis space without discarding the true function while preserving relative part pose.</td>
@@ -302,6 +302,6 @@
   <tbody><tr><td><code>mml/geometry-unchanging physical rules-and-scientific-discovery.json</code></td><td><code>c22b9497f22507dc...</code></td></tr><tr><td><code>research/deep-surveys/geometry-unchanging physical rules-and-scientific-discovery.md</code></td><td><code>71d6f6fe9b8e0947...</code></td></tr></tbody>
 </table></div>
 <p style="font-size:0.84rem;color:var(--muted);margin-top:0.8rem;">Draft under human review.</p></main>
-  <footer>Frontier Signal Atlas · Draft — awaiting human review.</footer>
+  <footer><div>Frontier Signal Atlas · Draft — awaiting human review.</div><div style="margin-top:8px;font-size:12px;opacity:.85"><a href="../workbench.html">Review Desk</a> · <a href="../watchlist.html">Open Risks</a> · <a href="../opportunities.html">Stress Tests</a> · <a href="../prototypes.html">Live Demos</a> · <a href="../vision.html">Vision</a> · <a href="../digest.html">Summary</a> · <a href="../graph.html">Topic Map</a> · <a href="../search.html">Search</a> · <a href="../fleet.html">Course Library</a> · <a href="../opportunities-radar.html">2027–2031 Outlook</a> · <a href="../studio.html">Practice Studio</a> · <a href="../os/index.html">Workspace</a></div></footer>
 </body>
 </html>

@@ -22,12 +22,7 @@
       "kicker": "Deep Dive",
       "title": "Exact Pass-or-Fail Checks Keep Reasoning Tied to Reality",
       "subtitle": "*AtlasOS Architecture Brief*",
-      "bullets": [
-        "Binding limit: the score drifts away from the real goal whenever a grader can be fooled by wording tricks.",
-        "This synthesis covers 2 core topics, 8 evidence-pinned trends, and 6 pinned research papers.",
-        "A exact, repeatable laptop simulation tests noisy grading against exact pass-or-fail filtering across 64 tries.",
-        "Every claim stays at `review_status: draft_awaiting_meaning_review` and `claims_allowed: false` until a human completes Meaning Review."
-      ],
+      "bullets": [],
       "visual": {
         "kind": "iso25d_pillar",
         "key": "verifiable-reasoning-and-data-flywheels"

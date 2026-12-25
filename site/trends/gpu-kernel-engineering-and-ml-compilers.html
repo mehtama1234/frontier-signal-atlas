@@ -12,9 +12,9 @@
 <body>
   <header class="topbar">
     <a class="brand" href="../index.html">Frontier Signal Atlas</a>
-    <nav class="nav"><a href="../index.html" class="active">Themes</a><a href="../world-models.html" class="">World Models</a><a href="../matrix.html" class="">Compare Views</a><a href="../labs.html" class="">Interactive Demos</a><a href="../workbench.html" class="">Review Desk</a><a href="../watchlist.html" class="">Open Risks</a><a href="../opportunities.html" class="">Stress Tests</a><a href="../papers.html" class="">Papers</a><a href="../whitepapers.html" class="">Whitepapers</a><a href="../decks.html" class="">Slide Decks</a><a href="../prototypes.html" class="">Live Demos</a><a href="../vision.html" class="">Vision</a><a href="../digest.html" class="">Summary</a><a href="../course-bridge.html" class="">Course Guides</a><a href="../graph.html" class="">Topic Map</a><a href="../search.html" class="">Search</a><a href="../fleet.html" class="">Course Library</a><a href="../opportunities-radar.html" class="">2027–2031 Outlook</a><a href="../studio.html" class="">Practice Studio</a><a href="../os/index.html" class="">Workspace</a></nav>
+    <nav class="nav"><a href="../index.html" class="active">Themes</a><a href="../whitepapers.html" class="">Whitepapers</a><a href="../decks.html" class="">Slide Decks</a><a href="../labs.html" class="">Interactive Demos</a><a href="../world-models.html" class="">World Models</a><a href="../course-bridge.html" class="">Course Guides</a><a href="../matrix.html" class="">Compare Views</a><a href="../papers.html" class="">Papers</a></nav>
   </header>
-  <section class="hero"><div class="hero-inner"><p class="eyebrow">AI Infrastructure, Distributed Training &amp; Running a trained model Serving · Waiting on Wires · Growing fast</p>
+  <section class="hero"><div class="hero-inner"><p class="eyebrow">AI Infrastructure, Distributed Training &amp; Running a trained model Serving · Waiting / Movement · Growing fast</p>
 <h1>Hardware-Aware GPU Chip programs &amp; ML Compiler Stacks</h1>
 <p class="lede">Why can two programs doing the exact same AI math run at totally different speeds on the exact same chip?</p></div></section>
   <main class="wrap"><div class="banner"><strong>Status:</strong> Draft — awaiting human review · Source: <strong>Frontier Signal Atlas</strong> (key sections read) · <a href="../workbench.html">Review in Review Desk →</a></div>
@@ -161,9 +161,9 @@
   <p class="eyebrow">Compare Three Views</p>
   <h2>University Research · Research Labs · Real-World Companies</h2>
   <div class="lens-grid">
-    <div class="lens"><h3>University Research</h3><p>Compiler and chip program research (Triton, ThunderKittens, `FlashAttention`, MLIR) shows naive PyTorch graphs spend most time shuttling intermediate number grids to and from main chip memory rather than executing matrix-unit math.</p></div>
-    <div class="lens"><h3>Research Labs</h3><p>Frontier labs open-source bespoke system design-tuned chip programs (DeepSeek FlashMLA, DeepGEMM, DeepEP) that fuse attention, low-bit number packing, and all-to-all communication directly into on-chip scratchpad/register tiles, even dropping older GPU generations for new FP8/FP4 paths.</p></div>
-    <div class="lens"><h3>Real-World Companies</h3><p>Most large companies rely on TorchInductor/Triton compilers for portability while paying a 1.3–2× gap on new attention/routed specialist blocks ops until vendor or open-source custom chip programs catch up on each new chip generation.</p></div>
+    <div class="lens"><h3>University Research</h3><p>Compiler and chip program research (Triton, ThunderKittens, `Tiled fast-memory attention`, MLIR) shows naive PyTorch graphs spend most time shuttling intermediate number grids to and from main chip memory rather than executing matrix-unit math.</p></div>
+    <div class="lens"><h3>Research Labs</h3><p>Frontier labs open-source bespoke architecture-tuned chip programs (DeepSeek FlashMLA, DeepGEMM, DeepEP) that fuse attention, low-bit number packing, and all-to-all communication directly into on-chip scratchpad/register tiles, even dropping older GPU generations for new FP8/FP4 paths.</p></div>
+    <div class="lens"><h3>Real-World Companies</h3><p>Most enterprises rely on TorchInductor/Triton compilers for portability while paying a 1.3–2× gap on new attention/routed specialist blocks ops until vendor or open-source custom chip programs catch up on each new chip generation.</p></div>
   </div>
   <p><strong>Where it breaks in real use:</strong> Every new GPU generation (Hopper → Blackwell → upcoming chips) changes matrix-unit shapes, async copy engines, and FP4/FP8 units faster than general compilers adapt, creating a recurring tension between portable compiler code and hand-tuned chip programs.</p>
 </section>
@@ -179,11 +179,11 @@
 
 <section class="panel">
   <p class="eyebrow">Root-Cause Breakdown</p>
-  <h2>Five Steps Down to the Root Limit (Waiting on Wires)</h2>
+  <h2>Five Steps Down to the Root Limit (Waiting / Movement)</h2>
   <ol>
     <li><strong>What changed:</strong> Core Modern sequence network and routed specialist blocks operators moved from unfused high-level number grid ops to fused, tile-scheduled chip programs (FlashMLA, DeepGEMM, Triton, ThunderKittens) that keep intermediate values inside fast on-chip scratchpad instead of writing back to main chip memory.</li>
     <li><strong>Why it helps:</strong> Fusing operations eliminates redundant main chip memory round-trips and saturates asynchronous matrix-unit workflows, turning memory-bound steps into compute-bound work per second.</li>
-    <li><strong>Why that matters (Waiting on Wires):</strong> It directly attacks the waiting_or_movement limit inside a single chip: main chip memory wire speed grows far slower than matrix-unit math operations, so avoiding off-chip reads is the primary lever for real speedup.</li>
+    <li><strong>Why that matters (Waiting / Movement):</strong> It directly attacks the waiting_or_movement limit inside a single chip: main chip memory wire speed grows far slower than matrix-unit math operations, so avoiding off-chip reads is the primary lever for real speedup.</li>
     <li><strong>Simple picture:</strong> A carpenter keeps nails, saw, and measuring tape on the workbench right beside the board instead of walking back to the garage shelf after every single cut.</li>
     <li><strong>What would prove this wrong:</strong> If unfused eager PyTorch ops achieved the same word pieces/sec and main chip memory utilization as fused on-chip scratchpad-tiled chip programs (FlashMLA/Triton) on long-context running a trained model, custom chip program fusion would not matter.</li>
   </ol>
@@ -198,9 +198,9 @@
   <h3>Familiar Analogy &amp; Practice Puzzle</h3>
   <p><strong>Familiar situation:</strong> Washing, peeling, and chopping carrots right at the sink in one batch takes half the time of carrying each single carrot back and forth to the fridge between steps.</p>
   <p><strong>Where the analogy stops working:</strong> Workshop benches have plenty of room, whereas GPU on-chip scratchpad is tiny (kilobytes per streaming multiprocessor), forcing chip programs to tile matrices precisely so registers never spill back to slow memory.</p>
-  <p><strong>Try it in a new setting:</strong> A startup implements a custom sparse-attention variant in eager Python ops. Even though it skips 70% of multiplications, it runs slower than dense `FlashAttention`. Why did that happen, and what fixes it?</p>
+  <p><strong>Try it in a new setting:</strong> A startup implements a custom sparse-attention variant in eager Python ops. Even though it skips 70% of multiplications, it runs slower than dense `Tiled fast-memory attention`. Why did that happen, and what fixes it?</p>
   <ul>
-    <li><strong>Strong answer:</strong> Explains that unfused eager ops materialize large intermediate number grids in slow main chip memory (memory-movement bound), whereas `FlashAttention` fuses steps in fast on-chip scratchpad; recommends writing a fused Triton/custom tiled chip program or using compiler fusion.</li>
+    <li><strong>Strong answer:</strong> Explains that unfused eager ops materialize large intermediate number grids in slow main chip memory (memory-movement bound), whereas `Tiled fast-memory attention` fuses steps in fast on-chip scratchpad; recommends writing a fused Triton/custom tiled chip program or using compiler fusion.</li>
     <li><strong>Partial answer:</strong> Notes Python overhead and suggests compiling with torch.compile, but misses the main chip memory vs. on-chip scratchpad memory-movement mechanism.</li>
     <li><strong>Common trap:</strong> Assumes cutting FLOPs by 70% automatically yields a 3× wall-clock speedup on a GPU.</li>
   </ul>
@@ -217,7 +217,7 @@
   <ul><li><code>2026-11-30</code> · <strong>Baseline</strong> (University research) — Baseline 2024-2026 multi-lens signal for Hardware-Aware GPU Kernels &amp; ML Compiler Stacks pinned to data/frontier-sources-2026.md.</li></ul>
   <p><a href="../watchlist.html">Open all Open Risks &amp; Evidence Notes →</a></p>
 </section></main>
-  <footer>Frontier Signal Atlas · Draft — awaiting human review.</footer>
+  <footer><div>Frontier Signal Atlas · Draft — awaiting human review.</div><div style="margin-top:8px;font-size:12px;opacity:.85"><a href="../workbench.html">Review Desk</a> · <a href="../watchlist.html">Open Risks</a> · <a href="../opportunities.html">Stress Tests</a> · <a href="../prototypes.html">Live Demos</a> · <a href="../vision.html">Vision</a> · <a href="../digest.html">Summary</a> · <a href="../graph.html">Topic Map</a> · <a href="../search.html">Search</a> · <a href="../fleet.html">Course Library</a> · <a href="../opportunities-radar.html">2027–2031 Outlook</a> · <a href="../studio.html">Practice Studio</a> · <a href="../os/index.html">Workspace</a></div></footer>
   <script src="../labs.js"></script>
 </body>
 </html>

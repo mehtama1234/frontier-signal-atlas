@@ -12,9 +12,9 @@
 <body>
   <header class="topbar">
     <a class="brand" href="../index.html">Frontier Signal Atlas</a>
-    <nav class="nav"><a href="../index.html" class="active">Themes</a><a href="../world-models.html" class="">World Models</a><a href="../matrix.html" class="">Compare Views</a><a href="../labs.html" class="">Interactive Demos</a><a href="../workbench.html" class="">Review Desk</a><a href="../watchlist.html" class="">Open Risks</a><a href="../opportunities.html" class="">Stress Tests</a><a href="../papers.html" class="">Papers</a><a href="../whitepapers.html" class="">Whitepapers</a><a href="../decks.html" class="">Slide Decks</a><a href="../prototypes.html" class="">Live Demos</a><a href="../vision.html" class="">Vision</a><a href="../digest.html" class="">Summary</a><a href="../course-bridge.html" class="">Course Guides</a><a href="../graph.html" class="">Topic Map</a><a href="../search.html" class="">Search</a><a href="../fleet.html" class="">Course Library</a><a href="../opportunities-radar.html" class="">2027–2031 Outlook</a><a href="../studio.html" class="">Practice Studio</a><a href="../os/index.html" class="">Workspace</a></nav>
+    <nav class="nav"><a href="../index.html" class="active">Themes</a><a href="../whitepapers.html" class="">Whitepapers</a><a href="../decks.html" class="">Slide Decks</a><a href="../labs.html" class="">Interactive Demos</a><a href="../world-models.html" class="">World Models</a><a href="../course-bridge.html" class="">Course Guides</a><a href="../matrix.html" class="">Compare Views</a><a href="../papers.html" class="">Papers</a></nav>
   </header>
-  <section class="hero"><div class="hero-inner"><p class="eyebrow">Efficient AI Systems, Compression &amp; Hardware Co-Design · Waiting on Wires · Used in products</p>
+  <section class="hero"><div class="hero-inner"><p class="eyebrow">Efficient AI Systems, Compression &amp; Hardware Co-Design · Waiting / Movement · Used in products</p>
 <h1>Sparse Mixture-of-Experts Routing &amp; All-to-All Expert Parallelism</h1>
 <p class="lede">How can a model hold hundreds of billions of weights while doing the math of a much smaller model, and what slows it down?</p></div></section>
   <main class="wrap"><div class="banner"><strong>Status:</strong> Draft — awaiting human review · Source: <strong>Efficient AI</strong> (full source read) · <a href="../workbench.html">Review in Review Desk →</a></div>
@@ -161,8 +161,8 @@
   <p class="eyebrow">Compare Three Views</p>
   <h2>University Research · Research Labs · Real-World Companies</h2>
   <div class="lens-grid">
-    <div class="lens"><h3>University Research</h3><p>Conditional computation theory shows that activating only top-k experts per word piece decouples total setting capacity from per-piece math operations, yet imbalanced routing collapses capacity onto a few hot experts.</p></div>
-    <div class="lens"><h3>Research Labs</h3><p>Frontier labs (DeepSeek-V3/V4, `Qwen3-MoE`, Llama-4, gpt-oss-120b) pair auxiliary-loss-free load balancing with dedicated All-to-All Expert Parallelism chip programs (DeepEP) and native FP8/MXFP4 expert weights.</p></div>
+    <div class="lens"><h3>University Research</h3><p>Conditional computation theory shows that activating only top-k experts per word piece decouples total parameter capacity from per-piece math operations, yet imbalanced routing collapses capacity onto a few hot experts.</p></div>
+    <div class="lens"><h3>Research Labs</h3><p>Frontier labs (DeepSeek-V3/V4, `Qwen3-Routed-specialist`, Llama-4, gpt-oss-120b) pair auxiliary-loss-free load balancing with dedicated All-to-All Expert Parallelism chip programs (DeepEP) and native FP8/MXFP4 expert weights.</p></div>
     <div class="lens"><h3>Real-World Companies</h3><p>Large-scale serving stacks (SGLang DP+EP on 96 H100s, vLLM, TensorRT-LLM) achieve massive word-piece work per second on routed-specialist models, but small single-user batches still suffer because all expert weights must sit in main chip memory even when few are active.</p></div>
   </div>
   <p><strong>Where it breaks in real use:</strong> Routed specialist blocks cut active math per word piece dramatically, yet shifts the slowest step directly into main chip memory capacity for dormant experts and cross-GPU All-to-All dispatch/combine network traffic.</p>
@@ -179,11 +179,11 @@
 
 <section class="panel">
   <p class="eyebrow">Root-Cause Breakdown</p>
-  <h2>Five Steps Down to the Root Limit (Waiting on Wires)</h2>
+  <h2>Five Steps Down to the Root Limit (Waiting / Movement)</h2>
   <ol>
     <li><strong>What changed:</strong> Replacing dense feed-forward layers (where every word piece uses 100% of weights) with routed Sparse Mixture-of-Experts sharded across GPUs via Expert Parallelism and overlapped All-to-All communication (DeepEP).</li>
     <li><strong>Why it helps:</strong> Routing each word piece to a tiny subset of specialist experts slashes active arithmetic per piece while keeping total stored knowledge huge, and dedicated All-to-All chip programs overlap piece dispatch with local expert math.</li>
-    <li><strong>Why that matters (Waiting on Wires):</strong> Even though active math shrinks, every GPU must still hold large dormant expert weights in main chip memory and shuffle word pieces across interconnects whenever experts live on different chips.</li>
+    <li><strong>Why that matters (Waiting / Movement):</strong> Even though active math shrinks, every GPU must still hold large dormant expert weights in main chip memory and shuffle word pieces across interconnects whenever experts live on different chips.</li>
     <li><strong>Simple picture:</strong> A giant clinic with sixty specialist doctors where each patient only sees two doctors: each visit is fast, unless everyone lines up at one overloaded doctor or wastes twenty minutes walking between buildings.</li>
     <li><strong>What would prove this wrong:</strong> If doubling the number of routed experts across nodes leaves All-to-All dispatch time negligible and single-user main chip memory footprint flat, then expert movement and capacity walls are not binding.</li>
   </ol>
@@ -214,10 +214,10 @@
 <section class="panel">
   <p class="eyebrow">Evidence Timeline</p>
   <h3>Source-Checked Evidence Notes</h3>
-  <ul><li><code>2026-11-30</code> · <strong>Baseline</strong> (Course Anchor) — Baseline anchor from MIT 6.5940 Fall 2026 Lecture 19 distributed communication &amp; sharding foundations.</li><li><code>2025-02-24</code> · <strong>Supports</strong> (Research labs) — DeepSeek open-sources DeepEP (and 2026 DeepEP V2) low-wait time All-to-All communication library for large-scale MoE Expert Parallelism.</li></ul>
+  <ul><li><code>2026-11-30</code> · <strong>Baseline</strong> (Course Anchor) — Baseline anchor from MIT 6.5940 Fall 2026 Lecture 19 distributed communication &amp; sharding foundations.</li><li><code>2025-02-24</code> · <strong>Supports</strong> (Research labs) — DeepSeek open-sources DeepEP (and 2026 DeepEP V2) low-wait time All-to-All communication library for large-scale Routed-specialist Expert Parallelism.</li></ul>
   <p><a href="../watchlist.html">Open all Open Risks &amp; Evidence Notes →</a></p>
 </section></main>
-  <footer>Frontier Signal Atlas · Draft — awaiting human review.</footer>
+  <footer><div>Frontier Signal Atlas · Draft — awaiting human review.</div><div style="margin-top:8px;font-size:12px;opacity:.85"><a href="../workbench.html">Review Desk</a> · <a href="../watchlist.html">Open Risks</a> · <a href="../opportunities.html">Stress Tests</a> · <a href="../prototypes.html">Live Demos</a> · <a href="../vision.html">Vision</a> · <a href="../digest.html">Summary</a> · <a href="../graph.html">Topic Map</a> · <a href="../search.html">Search</a> · <a href="../fleet.html">Course Library</a> · <a href="../opportunities-radar.html">2027–2031 Outlook</a> · <a href="../studio.html">Practice Studio</a> · <a href="../os/index.html">Workspace</a></div></footer>
   <script src="../labs.js"></script>
 </body>
 </html>

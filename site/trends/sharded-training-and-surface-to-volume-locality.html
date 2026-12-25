@@ -12,9 +12,9 @@
 <body>
   <header class="topbar">
     <a class="brand" href="../index.html">Frontier Signal Atlas</a>
-    <nav class="nav"><a href="../index.html" class="active">Themes</a><a href="../world-models.html" class="">World Models</a><a href="../matrix.html" class="">Compare Views</a><a href="../labs.html" class="">Interactive Demos</a><a href="../workbench.html" class="">Review Desk</a><a href="../watchlist.html" class="">Open Risks</a><a href="../opportunities.html" class="">Stress Tests</a><a href="../papers.html" class="">Papers</a><a href="../whitepapers.html" class="">Whitepapers</a><a href="../decks.html" class="">Slide Decks</a><a href="../prototypes.html" class="">Live Demos</a><a href="../vision.html" class="">Vision</a><a href="../digest.html" class="">Summary</a><a href="../course-bridge.html" class="">Course Guides</a><a href="../graph.html" class="">Topic Map</a><a href="../search.html" class="">Search</a><a href="../fleet.html" class="">Course Library</a><a href="../opportunities-radar.html" class="">2027–2031 Outlook</a><a href="../studio.html" class="">Practice Studio</a><a href="../os/index.html" class="">Workspace</a></nav>
+    <nav class="nav"><a href="../index.html" class="active">Themes</a><a href="../whitepapers.html" class="">Whitepapers</a><a href="../decks.html" class="">Slide Decks</a><a href="../labs.html" class="">Interactive Demos</a><a href="../world-models.html" class="">World Models</a><a href="../course-bridge.html" class="">Course Guides</a><a href="../matrix.html" class="">Compare Views</a><a href="../papers.html" class="">Papers</a></nav>
   </header>
-  <section class="hero"><div class="hero-inner"><p class="eyebrow">Distributed Consensus, Parallel Silicon &amp; Production AI Assurance · Waiting on Wires · Used in products</p>
+  <section class="hero"><div class="hero-inner"><p class="eyebrow">Distributed Consensus, Parallel Silicon &amp; Production AI Assurance · Waiting / Movement · Used in products</p>
 <h1>Sharded State Parallelism, Amdahl Ceilings &amp; Surface-to-Volume Locality</h1>
 <p class="lede">Why does scaling a job from 8 chips to 1,000 chips often hit a frustrating ceiling?</p></div></section>
   <main class="wrap"><div class="banner"><strong>Status:</strong> Draft — awaiting human review · Source: <strong>Parallel Computing</strong> (full source read) · <a href="../workbench.html">Review in Review Desk →</a></div>
@@ -164,7 +164,7 @@
   <h2>University Research · Research Labs · Real-World Companies</h2>
   <div class="lens-grid">
     <div class="lens"><h3>University Research</h3><p>Stanford CS149 and CS336 (Spring 2026) quantify the hard laws of multi-node scaling: Amdahl&#x27;s serial ceiling, FSDP/ZeRO state sharding, SIMD warp coherence, and 2D/3D surface-to-volume communication ratios.</p></div>
-    <div class="lens"><h3>Research Labs</h3><p>Frontier training stacks orchestrate 3D parallelism (FSDP + weight-slice + workflow + context parallelism) with overlapped all-gather/reduce-scatter collectives to keep 10,000+ GPUs above 40% MFU.</p></div>
+    <div class="lens"><h3>Research Labs</h3><p>Frontier training stacks orchestrate 3D parallelism (FSDP + weight-slice + workflow + context parallelism) with overlapped all-gather/reduce-scatter collectives to keep 10,000+ GPUs above 40% CHIP-MATH UTILIZATION.</p></div>
     <div class="lens"><h3>Real-World Companies</h3><p>Companies scaling training from 1 node to 16 nodes frequently hit 3x speedups instead of 16x because single-threaded CPU data loaders, un-overlapped collectives, or straggler GPUs trigger Amdahl&#x27;s cap.</p></div>
   </div>
   <p><strong>Where it breaks in real use:</strong> Teams buy bigger GPU clusters before profiling serial fractions and network-to-compute ratios, hitting Amdahl&#x27;s 10% serial wall (9.9x ceiling on 1,000 cores) immediately.</p>
@@ -181,11 +181,11 @@
 
 <section class="panel">
   <p class="eyebrow">Root-Cause Breakdown</p>
-  <h2>Five Steps Down to the Root Limit (Waiting on Wires)</h2>
+  <h2>Five Steps Down to the Root Limit (Waiting / Movement)</h2>
   <ol>
     <li><strong>What changed:</strong> Distributed training partitions optimizer states across GPUs (FSDP/ZeRO), overlaps communication with compute, and structures multi-dimensional decompositions to minimize boundary-to-interior traffic.</li>
     <li><strong>Why it helps:</strong> Sharding removes redundant memory copies per GPU while overlapping collectives and compact partitioning keeps slow inter-node wires from stalling fast compute cores.</li>
-    <li><strong>Why that matters (Waiting on Wires):</strong> Any un-parallelized serial step or slow communication barrier caps cluster-wide utilization regardless of how many GPUs you add.</li>
+    <li><strong>Why that matters (Waiting / Movement):</strong> Any un-parallelized serial step or slow communication barrier caps cluster-wide utilization regardless of how many GPUs you add.</li>
     <li><strong>Simple picture:</strong> Opening 100 airport check-in desks while still funneling every passenger through one single metal detector—or fencing square pastures instead of long skinny strips.</li>
     <li><strong>What would prove this wrong:</strong> If inter-node memory wire speed drops below the layer&#x27;s communication-to-compute ratio, overlapping fails and every GPU stalls waiting on all-gather packets.</li>
   </ol>
@@ -219,7 +219,7 @@
   <ul><li><code>2026-11-30</code> · <strong>Supports</strong> (University research) — Stanford CS149 and CS336 (Spring 2026) quantify the hard laws of multi-node scaling: Amdahl&#x27;s serial ceiling, FSDP/ZeRO state sharding, SIMD warp coherence, and 2D/3D surface-to-volume communication ratios.</li></ul>
   <p><a href="../watchlist.html">Open all Open Risks &amp; Evidence Notes →</a></p>
 </section></main>
-  <footer>Frontier Signal Atlas · Draft — awaiting human review.</footer>
+  <footer><div>Frontier Signal Atlas · Draft — awaiting human review.</div><div style="margin-top:8px;font-size:12px;opacity:.85"><a href="../workbench.html">Review Desk</a> · <a href="../watchlist.html">Open Risks</a> · <a href="../opportunities.html">Stress Tests</a> · <a href="../prototypes.html">Live Demos</a> · <a href="../vision.html">Vision</a> · <a href="../digest.html">Summary</a> · <a href="../graph.html">Topic Map</a> · <a href="../search.html">Search</a> · <a href="../fleet.html">Course Library</a> · <a href="../opportunities-radar.html">2027–2031 Outlook</a> · <a href="../studio.html">Practice Studio</a> · <a href="../os/index.html">Workspace</a></div></footer>
   <script src="../labs.js"></script>
 </body>
 </html>

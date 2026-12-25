@@ -6,7 +6,7 @@
 
 - **Trend ID**: `trend:speculative-decoding-and-disaggregated-serving`
 - **Theme**: `efficient_ai_systems_and_hardware_codesign`
-- **Primary Anchor Source**: `mit-65940-efficient-ai-concepts-research/analysis/why-ladder/paged-kv-cache-and-serving-memory.json` (`sha256: a5c11e9e5b33f0f0...`, `complete_source_read`)
+- **Primary Anchor Source**: `mit-65940-efficient-ai-concepts-research/analysis/why-ladder/paged-kv-cache-and-serving-memory.json` (`sha256: ef9bf9292b18dfca...`, `complete_source_read`)
 
 ## Three-Lens Triangulation (Academia · Industrial Lab · Industry)
 

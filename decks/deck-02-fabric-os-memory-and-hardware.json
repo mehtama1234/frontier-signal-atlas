@@ -22,12 +22,7 @@
       "kicker": "Deep Dive",
       "title": "Smaller Numbers and Grouped Users Cut the Chip's Wait for Data",
       "subtitle": "*FabricOS Architecture Brief*",
-      "bullets": [
-        "Binding limit: waiting for data to move across wires from memory to the math circuits.",
-        "This synthesis covers 2 core topics, 16 evidence-pinned trends, and 6 pinned research papers.",
-        "A exact, repeatable laptop simulation tests 16-bit versus 4-bit numbers and single-user versus 32-user serving.",
-        "Every claim stays at `review_status: draft_awaiting_meaning_review` and `claims_allowed: false` until a human completes Meaning Review."
-      ],
+      "bullets": [],
       "visual": {
         "kind": "iso25d_pillar",
         "key": "memory-bandwidth-serving-and-hardware-codesign"

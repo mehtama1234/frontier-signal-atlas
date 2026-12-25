@@ -6,7 +6,7 @@
   "maturity": "inflecting",
   "source_repo": "mit-65940-efficient-ai-concepts-research",
   "source_path": "analysis/why-ladder/long-context-sparse-attention-lserve.json",
-  "source_sha256": "a29c8a25a8b44e8bbc150f3a9ff687d5764c945e3dc9f1551a0ab37fbe107da1",
+  "source_sha256": "c05ddee7d5215fc0e036bd130733b2af802a7db4b401920101a4e3d575692507",
   "inspection_scope": "complete_source_read",
   "review_status": "draft_awaiting_meaning_review",
   "claims_allowed": false,

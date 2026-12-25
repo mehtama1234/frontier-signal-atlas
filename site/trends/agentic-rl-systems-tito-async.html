@@ -3,7 +3,7 @@
 <head>
   <meta charset="utf-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1" />
-  <title>Multi-step automated RL Systems: TITO, Sequence Extension &amp; Async GRPO · Frontier Signal Atlas</title>
+  <title>Multi-step automated RL Systems: TITO, Sequence Extension &amp; Async GROUP-SCORED TRIAL LEARNING · Frontier Signal Atlas</title>
   <link rel="stylesheet" href="../style.css" />
   <link rel="stylesheet" href="../signal-desk-theme.css" />
   <script defer src="../cmd-palette.js"></script>
@@ -12,10 +12,10 @@
 <body>
   <header class="topbar">
     <a class="brand" href="../index.html">Frontier Signal Atlas</a>
-    <nav class="nav"><a href="../index.html" class="active">Themes</a><a href="../world-models.html" class="">World Models</a><a href="../matrix.html" class="">Compare Views</a><a href="../labs.html" class="">Interactive Demos</a><a href="../workbench.html" class="">Review Desk</a><a href="../watchlist.html" class="">Open Risks</a><a href="../opportunities.html" class="">Stress Tests</a><a href="../papers.html" class="">Papers</a><a href="../whitepapers.html" class="">Whitepapers</a><a href="../decks.html" class="">Slide Decks</a><a href="../prototypes.html" class="">Live Demos</a><a href="../vision.html" class="">Vision</a><a href="../digest.html" class="">Summary</a><a href="../course-bridge.html" class="">Course Guides</a><a href="../graph.html" class="">Topic Map</a><a href="../search.html" class="">Search</a><a href="../fleet.html" class="">Course Library</a><a href="../opportunities-radar.html" class="">2027–2031 Outlook</a><a href="../studio.html" class="">Practice Studio</a><a href="../os/index.html" class="">Workspace</a></nav>
+    <nav class="nav"><a href="../index.html" class="active">Themes</a><a href="../whitepapers.html" class="">Whitepapers</a><a href="../decks.html" class="">Slide Decks</a><a href="../labs.html" class="">Interactive Demos</a><a href="../world-models.html" class="">World Models</a><a href="../course-bridge.html" class="">Course Guides</a><a href="../matrix.html" class="">Compare Views</a><a href="../papers.html" class="">Papers</a></nav>
   </header>
-  <section class="hero"><div class="hero-inner"><p class="eyebrow">Start to finish AI Agents: RL Systems, Verticals, Safety &amp; Trust · Waiting on Wires · Growing fast</p>
-<h1>Multi-step automated RL Systems: TITO, Sequence Extension &amp; Async GRPO</h1>
+  <section class="hero"><div class="hero-inner"><p class="eyebrow">Full-loop AI Agents: RL Systems, Verticals, Safety &amp; Trust · Waiting / Movement · Growing fast</p>
+<h1>Multi-step automated RL Systems: TITO, Sequence Extension &amp; Async GROUP-SCORED TRIAL LEARNING</h1>
 <p class="lede">Why do training computers sit mostly idle during agent practice, and why does saving plain text instead of exact pieces break updates?</p></div></section>
   <main class="wrap"><div class="banner"><strong>Status:</strong> Draft — awaiting human review · Source: <strong>AI Agents</strong> (full source read) · <a href="../workbench.html">Review in Review Desk →</a></div>
 
@@ -155,7 +155,7 @@
     <div class="lens"><h3>Research Labs</h3><p>Labs converged on decoupled producer-consumer RL services (SkyRL, Miles, Tinker API, SGLang/vLLM in-flight weight updates) so step-by-step trial workers never stall behind heavy-tailed straggler episodes, paired with bounded staleness and off-policy importance weighting.</p></div>
     <div class="lens"><h3>Real-World Companies</h3><p>Outside frontier labs, almost no production engineering teams run multi-turn multi-step automated RL yet; locked test room flakes, straggler GPU idle time (~29% utilization under sync barriers), and subtle chat-template mismatches keep teams stuck on prompt and test setup patches.</p></div>
   </div>
-  <p><strong>Where it breaks in real use:</strong> Labs treat agent RL as a distributed systems problem (TITO + async overlap + prefix trees), while industry still treats it as a single-turn follow-up training job—colliding GPU wait walls with silent off-policy drift whenever staleness or tokenization parity is ignored.</p>
+  <p><strong>Where it breaks in real use:</strong> Labs treat agent RL as a distributed systems problem (TITO + async overlap + prefix trees), while industry still treats it as a single-turn follow-up training job—colliding GPU wait walls with silent off-policy drift whenever staleness or splitting text into word pieces parity is ignored.</p>
 </section>
 
 <section class="panel lab-box" id="lab-agent-trust" data-lab="lab-agent-trust">
@@ -169,11 +169,11 @@
 
 <section class="panel">
   <p class="eyebrow">Root-Cause Breakdown</p>
-  <h2>Five Steps Down to the Root Limit (Waiting on Wires)</h2>
+  <h2>Five Steps Down to the Root Limit (Waiting / Movement)</h2>
   <ol>
-    <li><strong>What changed:</strong> Multi-step automated RL stacks replaced synchronous string-logged training loops with Word-Piece-In Word-Piece-Out (TITO) motion path transport, single-sequence prefix stitching, prefix-tree batching, and asynchronous producer-consumer GRPO with bounded staleness.</li>
+    <li><strong>What changed:</strong> Multi-step automated RL stacks replaced synchronous string-logged training loops with Word-Piece-In Word-Piece-Out (TITO) trajectory transport, single-sequence prefix stitching, prefix-tree batching, and asynchronous producer-consumer GROUP-SCORED TRIAL LEARNING with bounded staleness.</li>
     <li><strong>Why it helps:</strong> Transporting exact word piece IDs prevents retokenization logprob drift, stitching avoids recomputing shared prefixes per turn, and overlapping step-by-step trials with weight updates eliminates GPU barrier idle time caused by slow straggler episodes.</li>
-    <li><strong>Why that matters (Waiting on Wires):</strong> It directly relieves the waiting_or_movement limit of distributed RL GPUs: our CMU 11-reproducible local checks shows sync barriers drop utilization to 29.0% under stragglers vs. 92.4% with async overlap, while preserving sequence extension cuts 12-turn word piece processing by 5.63x.</li>
+    <li><strong>Why that matters (Waiting / Movement):</strong> It directly relieves the waiting_or_movement limit of distributed RL GPUs: our CMU 11-768 lab shows sync barriers drop utilization to 29.0% under stragglers vs. 92.4% with async overlap, while preserving sequence extension cuts 12-turn word piece processing by 5.63x.</li>
     <li><strong>Simple picture:</strong> A busy print shop ships each finished book box as soon as it is bound instead of holding seven completed orders on the dock for one slow press run, while handing the press operator exact numbered job sheets instead of re-typing orders from phone notes.</li>
     <li><strong>What would prove this wrong:</strong> If multi-turn agent episodes finished in uniform wall-clock time and string detokenization always round-tripped to identical word piece IDs, synchronous string-based RL would match async TITO work per second and stability.</li>
   </ol>
@@ -188,26 +188,26 @@
   <h3>Familiar Analogy &amp; Practice Puzzle</h3>
   <p><strong>Familiar situation:</strong> An assembly line with a small buffer between stations so one slow weld does not freeze the whole floor, paired with an expiration stamp that discards outdated parts.</p>
   <p><strong>Where the analogy stops working:</strong> Physical parts do not change their own probabilities when a machine adjusts, whereas in RL a stale rollout was sampled from an older policy and biases gradients unless importance-weighted or dropped.</p>
-  <p><strong>Try it in a new setting:</strong> An ML team switches from synchronous to asynchronous GRPO on a 15-turn coding environment. GPU utilization jumps from 30% to 90%, but reward collapses after 80 steps with max staleness 16 and thinking-history stripping enabled. What two systems bugs must they fix?</p>
+  <p><strong>Try it in a new setting:</strong> An ML team switches from synchronous to asynchronous GROUP-SCORED TRIAL LEARNING on a 15-turn coding environment. GPU utilization jumps from 30% to 90%, but reward collapses after 80 steps with max staleness 16 and thinking-history stripping enabled. What two systems bugs must they fix?</p>
   <ul>
-    <li><strong>Strong answer:</strong> Tightens the staleness bound and enables off-policy importance weighting to stop policy-lag collapse, and enables TITO plus sequence-extension preservation (keeping thinking history) to eliminate prefix recomputation and tokenization mismatch.</li>
+    <li><strong>Strong answer:</strong> Tightens the staleness bound and enables off-policy importance weighting to stop policy-lag collapse, and enables TITO plus sequence-extension preservation (keeping thinking history) to eliminate prefix recomputation and splitting text into word pieces mismatch.</li>
     <li><strong>Partial answer:</strong> Identifies stale rollouts or chat-template overhead, but misses either importance weighting or TITO parity.</li>
     <li><strong>Common trap:</strong> Assumes lowering the learning rate alone fixes unbounded staleness and retokenization drift.</li>
   </ul>
   <h3>Key Terms, Course Foundations &amp; Limits</h3>
-  <div class="table-wrap"><table><thead><tr><th>Term</th><th>Plain-English Meaning</th><th>Role in This Topic</th></tr></thead><tbody><tr><td><strong>Word-Piece-In, Word-Piece-Out (TITO)</strong></td><td>Passing exact word piece pieces instead of plain text between sampler and trainer</td><td>Prevents many-to-one detokenization mismatches from corrupting off-policy importance ratios.</td></tr><tr><td><strong>Async Producer-Consumer GRPO &amp; Prefix Trees</strong></td><td>Overlapping fast runs with updates while sharing common prompt stems</td><td>Removes straggler GPU barriers (SkyRL/Tinker) and compresses shared multi-turn prefixes (AReaL-DTA/ZoRRo).</td></tr></tbody></table></div>
+  <div class="table-wrap"><table><thead><tr><th>Term</th><th>Plain-English Meaning</th><th>Role in This Topic</th></tr></thead><tbody><tr><td><strong>Word-Piece-In, Word-Piece-Out (TITO)</strong></td><td>Passing exact word piece pieces instead of plain text between sampler and trainer</td><td>Prevents many-to-one detokenization mismatches from corrupting off-policy importance ratios.</td></tr><tr><td><strong>Async Producer-Consumer GROUP-SCORED TRIAL LEARNING &amp; Prefix Trees</strong></td><td>Overlapping fast runs with updates while sharing common prompt stems</td><td>Removes straggler GPU barriers (SkyRL/Tinker) and compresses shared multi-turn prefixes (AReaL-DTA/ZoRRo).</td></tr></tbody></table></div>
   <h4>Related Course Guides</h4>
-  <ul><li><a href="https://github.com/mehtama1234/cmu-11768-ai-agents-concepts-research/blob/HEAD/analysis/why-ladder/async_grpo_stragglers_and_prefix_trees.json" target="_blank" rel="noopener"><strong>AI Agents</strong></a> — Pins CMU 11-768 Lecture 12 RL Systems and Assignment 3 async GRPO staleness ablations.</li><li><a href="https://github.com/mehtama1234/cmu-11768-ai-agents-concepts-research/blob/HEAD/analysis/why-ladder/tito_and_sequence_extension.json" target="_blank" rel="noopener"><strong>AI Agents</strong></a> — Pins TITO tokenization parity and Qwen3.5 sequence-extension stitching.</li></ul>
-  <p><strong>Where this evidence stops:</strong> Grounded in CMU 11-768 Lecture concise steps, Assignment 3 (scottyrl) specs, and repeatable Lab 4 (29.0% sync vs. 92.4% async utilization; 5.63x stitching speedup); real cluster work per second also depends on weight-sync memory wire speed.</p>
+  <ul><li><a href="https://github.com/mehtama1234/cmu-11768-ai-agents-concepts-research/blob/HEAD/analysis/why-ladder/async_grpo_stragglers_and_prefix_trees.json" target="_blank" rel="noopener"><strong>AI Agents</strong></a> — Pins CMU 11-768 Lecture 12 RL Systems and Assignment 3 async GROUP-SCORED TRIAL LEARNING staleness ablations.</li><li><a href="https://github.com/mehtama1234/cmu-11768-ai-agents-concepts-research/blob/HEAD/analysis/why-ladder/tito_and_sequence_extension.json" target="_blank" rel="noopener"><strong>AI Agents</strong></a> — Pins TITO splitting text into word pieces parity and Qwen3.5 sequence-extension stitching.</li></ul>
+  <p><strong>Where this evidence stops:</strong> Grounded in CMU 11-768 Lecture 12 slides, Assignment 3 (scottyrl) specs, and repeatable Lab 4 (29.0% sync vs. 92.4% async utilization; 5.63x stitching speedup); real cluster work per second also depends on weight-sync memory wire speed.</p>
 </section>
 
 <section class="panel">
   <p class="eyebrow">Evidence Timeline</p>
   <h3>Source-Checked Evidence Notes</h3>
-  <ul><li><code>2026-11-30</code> · <strong>Baseline</strong> (Course Anchor) — Baseline anchor from CMU 11-768 Fall 2026 covering Multi-step automated RL Systems: TITO, Sequence Extension &amp; Async GRPO.</li></ul>
+  <ul><li><code>2026-11-30</code> · <strong>Baseline</strong> (Course Anchor) — Baseline anchor from CMU 11-768 Fall 2026 covering Multi-step automated RL Systems: TITO, Sequence Extension &amp; Async GROUP-SCORED TRIAL LEARNING.</li></ul>
   <p><a href="../watchlist.html">Open all Open Risks &amp; Evidence Notes →</a></p>
 </section></main>
-  <footer>Frontier Signal Atlas · Draft — awaiting human review.</footer>
+  <footer><div>Frontier Signal Atlas · Draft — awaiting human review.</div><div style="margin-top:8px;font-size:12px;opacity:.85"><a href="../workbench.html">Review Desk</a> · <a href="../watchlist.html">Open Risks</a> · <a href="../opportunities.html">Stress Tests</a> · <a href="../prototypes.html">Live Demos</a> · <a href="../vision.html">Vision</a> · <a href="../digest.html">Summary</a> · <a href="../graph.html">Topic Map</a> · <a href="../search.html">Search</a> · <a href="../fleet.html">Course Library</a> · <a href="../opportunities-radar.html">2027–2031 Outlook</a> · <a href="../studio.html">Practice Studio</a> · <a href="../os/index.html">Workspace</a></div></footer>
   <script src="../labs.js"></script>
 </body>
 </html>

@@ -12,10 +12,10 @@
 <body>
   <header class="topbar">
     <a class="brand" href="../index.html">Frontier Signal Atlas</a>
-    <nav class="nav"><a href="../index.html" class="active">Themes</a><a href="../world-models.html" class="">World Models</a><a href="../matrix.html" class="">Compare Views</a><a href="../labs.html" class="">Interactive Demos</a><a href="../workbench.html" class="">Review Desk</a><a href="../watchlist.html" class="">Open Risks</a><a href="../opportunities.html" class="">Stress Tests</a><a href="../papers.html" class="">Papers</a><a href="../whitepapers.html" class="">Whitepapers</a><a href="../decks.html" class="">Slide Decks</a><a href="../prototypes.html" class="">Live Demos</a><a href="../vision.html" class="">Vision</a><a href="../digest.html" class="">Summary</a><a href="../course-bridge.html" class="">Course Guides</a><a href="../graph.html" class="">Topic Map</a><a href="../search.html" class="">Search</a><a href="../fleet.html" class="">Course Library</a><a href="../opportunities-radar.html" class="">2027–2031 Outlook</a><a href="../studio.html" class="">Practice Studio</a><a href="../os/index.html" class="">Workspace</a></nav>
+    <nav class="nav"><a href="../index.html" class="active">Themes</a><a href="../whitepapers.html" class="">Whitepapers</a><a href="../decks.html" class="">Slide Decks</a><a href="../labs.html" class="">Interactive Demos</a><a href="../world-models.html" class="">World Models</a><a href="../course-bridge.html" class="">Course Guides</a><a href="../matrix.html" class="">Compare Views</a><a href="../papers.html" class="">Papers</a></nav>
   </header>
-  <section class="hero"><div class="hero-inner"><p class="eyebrow">Physical AI, Control &amp; World Models · Wrong Scorecard · Growing fast</p>
-<h1>Compact-State Joint-Summary Predictors (JEPA) vs. Pixel-Space World Models</h1>
+  <section class="hero"><div class="hero-inner"><p class="eyebrow">Physical AI, Control &amp; World Models · Incentive / Proxy Gap · Growing fast</p>
+<h1>Compact-State Joint-Summary Predictors (JOINT-SUMMARY PREDICTOR) vs. Pixel-Space World Models</h1>
 <p class="lede">Why does trying to predict every tiny pixel of a video often make a robot worse at planning its next move?</p></div></section>
   <main class="wrap"><div class="banner"><strong>Status:</strong> Draft — awaiting human review · Source: <strong>World Models</strong> (full source read) · <a href="../workbench.html">Review in Review Desk →</a></div>
 
@@ -151,8 +151,8 @@
   <p class="eyebrow">Compare Three Views</p>
   <h2>University Research · Research Labs · Real-World Companies</h2>
   <div class="lens-grid">
-    <div class="lens"><h3>University Research</h3><p>Representation-learning theory shows that pixel-space squared error weights high-variance background clutter far more heavily than small contact changes (up to roughly 90x in manipulation tasks), motivating joint-summary predictive system designs (JEPA) paired with explicit anti-collapse regularizers such as EMA teachers, VICReg, and SIGReg 1D Gaussian projections.</p></div>
-    <div class="lens"><h3>Research Labs</h3><p>Frontier labs split between pixel-generative video simulators and compact internal-space predictors such as V-JEPA 2, DINO-WM, and LeWorldModel, demonstrating that action-conditioned planning in frozen or jointly regularized feature spaces avoids wasting capacity on leaves, shadows, and texture flicker.</p></div>
+    <div class="lens"><h3>University Research</h3><p>Representation-learning theory shows that pixel-space squared error weights high-variance background clutter far more heavily than small contact changes (up to roughly 90x in manipulation tasks), motivating joint-summary predictive architectures (JOINT-SUMMARY PREDICTOR) paired with explicit anti-collapse regularizers such as EMA teachers, VICReg, and SIGReg 1D Gaussian projections.</p></div>
+    <div class="lens"><h3>Research Labs</h3><p>Frontier labs split between pixel-generative video simulators and compact internal-space predictors such as V-JOINT-SUMMARY PREDICTOR 2, DINO-WM, and LeWorldModel, demonstrating that action-conditioned planning in frozen or jointly regularized feature spaces avoids wasting capacity on leaves, shadows, and texture flicker.</p></div>
     <div class="lens"><h3>Real-World Companies</h3><p>Embodied-AI and robotics teams favor compact internal predictors for fast receding-horizon planning on edge hardware, yet still need pixel-level or 3D renderers when human operators must inspect imagined step-by-step trials or verify subtle object contacts visually.</p></div>
   </div>
   <p><strong>Where it breaks in real use:</strong> Compact-State prediction eliminates the pixel-reconstruction proxy mismatch, but introduces its own collapse and planner-exploitation risk whenever an uncalibrated feature space hides a physically fatal contact event behind a smooth compact internal vector.</p>
@@ -169,11 +169,11 @@
 
 <section class="panel">
   <p class="eyebrow">Root-Cause Breakdown</p>
-  <h2>Five Steps Down to the Root Limit (Wrong Scorecard)</h2>
+  <h2>Five Steps Down to the Root Limit (Incentive / Proxy Gap)</h2>
   <ol>
     <li><strong>What changed:</strong> Instead of decoding every predicted future frame back into raw pixels, the world model encodes both current and future observations into a compact feature summary and predicts the future summary directly, using an exponential-moving-average target encoder or distributional regularizer to stop the encoder from outputting a constant.</li>
     <li><strong>Why it helps:</strong> Predicting in feature space drops unpredictable surface noise like shifting shadows or background foliage so model capacity concentrates on the controllable object motion and contact states that actually change task outcomes.</li>
-    <li><strong>Why that matters (Wrong Scorecard):</strong> Pixel-level reconstruction is a misaligned proxy for control: spending almost all loss weight on irrelevant background variance starves the small spatial regions where actions and contacts actually happen.</li>
+    <li><strong>Why that matters (Incentive / Proxy Gap):</strong> Pixel-level reconstruction is a misaligned proxy for control: spending almost all loss weight on irrelevant background variance starves the small spatial regions where actions and contacts actually happen.</li>
     <li><strong>Simple picture:</strong> A coach sketches a soccer play on a whiteboard with moving magnets instead of painting every blade of grass and every fan in the stadium: keeping only player positions lets the team test ten plays in a minute.</li>
     <li><strong>What would prove this wrong:</strong> If adding high-variance random background textures causes a compact internal joint-summary planner&#x27;s success rate to drop just as sharply as a pixel-reconstruction planner of equal capacity, then the compact internal objective is not filtering out irrelevant pixel variance.</li>
   </ol>
@@ -195,10 +195,10 @@
     <li><strong>Common trap:</strong> Claims full pixel reconstruction is always safer because it keeps all information, ignoring that finite-capacity models spend their error budget on high-variance lighting changes rather than small contact geometry.</li>
   </ul>
   <h3>Key Terms, Course Foundations &amp; Limits</h3>
-  <div class="table-wrap"><table><thead><tr><th>Term</th><th>Plain-English Meaning</th><th>Role in This Topic</th></tr></thead><tbody><tr><td><strong>Joint-Summary Predictive System design (JEPA)</strong></td><td>Predicting a compact scene summary instead of raw pixels</td><td>Maps context and target views through encoders and predicts target representations from context representations plus optional action conditioning.</td></tr><tr><td><strong>Representation Collapse</strong></td><td>The lazy blank-summary shortcut where every input maps to the same output</td><td>Trivial zero-loss solution in non-contrastive latent prediction prevented by stop-gradient EMA teachers, variance-covariance penalties (VICReg), or 1D Gaussian projections (SIGReg).</td></tr><tr><td><strong>Action-Conditioned Latent Planning</strong></td><td>Testing candidate moves directly inside the compact summary space</td><td>Used in V-JEPA 2-AC, DINO-WM, and LeWorldModel to run MPC/CEM over short latent horizons without decoding pixels at every step.</td></tr></tbody></table></div>
+  <div class="table-wrap"><table><thead><tr><th>Term</th><th>Plain-English Meaning</th><th>Role in This Topic</th></tr></thead><tbody><tr><td><strong>Joint-Summary Predictive Architecture (JOINT-SUMMARY PREDICTOR)</strong></td><td>Predicting a compact scene summary instead of raw pixels</td><td>Maps context and target views through encoders and predicts target representations from context representations plus optional action conditioning.</td></tr><tr><td><strong>Representation Collapse</strong></td><td>The lazy blank-summary shortcut where every input maps to the same output</td><td>Trivial zero-loss solution in non-contrastive latent prediction prevented by stop-gradient EMA teachers, variance-covariance penalties (VICReg), or 1D Gaussian projections (SIGReg).</td></tr><tr><td><strong>Action-Conditioned Latent Planning</strong></td><td>Testing candidate moves directly inside the compact summary space</td><td>Used in V-JOINT-SUMMARY PREDICTOR 2-AC, DINO-WM, and LeWorldModel to run MPC/CEM over short latent horizons without decoding pixels at every step.</td></tr></tbody></table></div>
   <h4>Related Course Guides</h4>
-  <ul><li><a href="https://github.com/mehtama1234/upenn-cis6280-world-models-concepts-research/blob/HEAD/analysis/why-ladder/l06-jepa-masked-latent-prediction.json" target="_blank" rel="noopener"><strong>World Models</strong></a> — Derives the 90x pixel-MSE background-vs-contact mismatch, JEPA system design, DINO/BYOL/V-JEPA 2.1, VICReg outlier failure, and SIGReg/LeWorldModel.</li></ul>
-  <p><strong>Where this evidence stops:</strong> Anchor CIS 6280 Lecture 6 establishes the proxy mismatch and anti-collapse mechanisms across PushT, I-JEPA, V-JEPA 2.1, and LeWorldModel, while noting that latent predictors cannot directly render human-auditable video without a separate decoder.</p>
+  <ul><li><a href="https://github.com/mehtama1234/upenn-cis6280-world-models-concepts-research/blob/HEAD/analysis/why-ladder/l06-jepa-masked-latent-prediction.json" target="_blank" rel="noopener"><strong>World Models</strong></a> — Derives the 90x pixel-MSE background-vs-contact mismatch, JOINT-SUMMARY PREDICTOR architecture, DINO/BYOL/V-JOINT-SUMMARY PREDICTOR 2.1, VICReg outlier failure, and SIGReg/LeWorldModel.</li></ul>
+  <p><strong>Where this evidence stops:</strong> Anchor CIS 6280 Lecture 6 establishes the proxy mismatch and anti-collapse mechanisms across PushT, I-JOINT-SUMMARY PREDICTOR, V-JOINT-SUMMARY PREDICTOR 2.1, and LeWorldModel, while noting that latent predictors cannot directly render human-auditable video without a separate decoder.</p>
 </section>
 
 <section class="panel">
@@ -207,7 +207,7 @@
   <ul><li><code>2026-11-29</code> · <strong>Baseline</strong> (Course Anchor) — Baseline mechanism pinned from World Models (incentive_or_proxy_gap).</li></ul>
   <p><a href="../watchlist.html">Open all Open Risks &amp; Evidence Notes →</a></p>
 </section></main>
-  <footer>Frontier Signal Atlas · Draft — awaiting human review.</footer>
+  <footer><div>Frontier Signal Atlas · Draft — awaiting human review.</div><div style="margin-top:8px;font-size:12px;opacity:.85"><a href="../workbench.html">Review Desk</a> · <a href="../watchlist.html">Open Risks</a> · <a href="../opportunities.html">Stress Tests</a> · <a href="../prototypes.html">Live Demos</a> · <a href="../vision.html">Vision</a> · <a href="../digest.html">Summary</a> · <a href="../graph.html">Topic Map</a> · <a href="../search.html">Search</a> · <a href="../fleet.html">Course Library</a> · <a href="../opportunities-radar.html">2027–2031 Outlook</a> · <a href="../studio.html">Practice Studio</a> · <a href="../os/index.html">Workspace</a></div></footer>
   <script src="../labs.js"></script>
 </body>
 </html>

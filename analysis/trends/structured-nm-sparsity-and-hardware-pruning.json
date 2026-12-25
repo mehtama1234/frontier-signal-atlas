@@ -6,7 +6,7 @@
   "maturity": "bottlenecked",
   "source_repo": "mit-65940-efficient-ai-concepts-research",
   "source_path": "analysis/why-ladder/structured-nm-pruning-sparse-hardware.json",
-  "source_sha256": "6f0a7fbce0280706153428003cb6cf80eaaf543e3bccf28d5f4945869f0551a2",
+  "source_sha256": "49d45d0a82fbba59ccc95a753ab84b67dfb50394a26232d471d4859cc143dd73",
   "inspection_scope": "complete_source_read",
   "review_status": "draft_awaiting_meaning_review",
   "claims_allowed": false,

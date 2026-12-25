@@ -6,7 +6,7 @@
   "maturity": "inflecting",
   "source_repo": "mit-65940-efficient-ai-concepts-research",
   "source_path": "analysis/why-ladder/efficient-vit-and-diffusion-acceleration.json",
-  "source_sha256": "028e40e23d8925574f3900ab14b876f2013e909e0a5e21867ef6c63e5260e8c7",
+  "source_sha256": "03ea66e1f07a414d1ed47c3f632b97b2412ccb3f274b2a445346139ac7e69160",
   "inspection_scope": "complete_source_read",
   "review_status": "draft_awaiting_meaning_review",
   "claims_allowed": false,

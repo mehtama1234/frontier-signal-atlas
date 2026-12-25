@@ -61,7 +61,7 @@
         "Hardware-Co-Designed Edge Search, Patch fast on-chip memory & Ahead-of-Time Codegen: designing software and chip hardware together for small devices. Status: in use at companies. Limit: fixed hardware boundaries.",
         "Chip-Program Compilers, chip-level math code Graphs & IO-Aware Hardware Execution: tools that arrange chip steps to cut data movement. Status: in use at companies. Limit: waiting for data to move."
       ],
-      "speaker_notes": "Gap for low-bit shrinking stored numbers (`sha256:8b532890`). Storing weights with few bits cuts memory traffic. Weights are the model's stored numbers. But careless rounding can quietly harm reasoning and rare code cases. This happens unless the few channels with large values are smoothed or handled apart. Gap for paged prompt memory (`sha256:a29c8a25`). Paging stores notes in small blocks and removes wasted empty slots. But agent records of a million word pieces still outgrow the fast memory of one AI chip. Fixing that needs separate retrieval, without losing recall of single facts in long text."
+      "speaker_notes": "Gap for low-bit shrinking stored numbers (`sha256:54ab8998`). Storing weights with few bits cuts memory traffic. Weights are the model's stored numbers. But careless rounding can quietly harm reasoning and rare code cases. This happens unless the few channels with large values are smoothed or handled apart. Gap for paged prompt memory (`sha256:c05ddee7`). Paging stores notes in small blocks and removes wasted empty slots. But agent records of a million word pieces still outgrow the fast memory of one AI chip. Fixing that needs separate retrieval, without losing recall of single facts in long text."
     },
     "6": {
       "kicker": "Measured proof",

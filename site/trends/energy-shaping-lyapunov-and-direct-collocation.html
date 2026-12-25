@@ -12,9 +12,9 @@
 <body>
   <header class="topbar">
     <a class="brand" href="../index.html">Frontier Signal Atlas</a>
-    <nav class="nav"><a href="../index.html" class="active">Themes</a><a href="../world-models.html" class="">World Models</a><a href="../matrix.html" class="">Compare Views</a><a href="../labs.html" class="">Interactive Demos</a><a href="../workbench.html" class="">Review Desk</a><a href="../watchlist.html" class="">Open Risks</a><a href="../opportunities.html" class="">Stress Tests</a><a href="../papers.html" class="">Papers</a><a href="../whitepapers.html" class="">Whitepapers</a><a href="../decks.html" class="">Slide Decks</a><a href="../prototypes.html" class="">Live Demos</a><a href="../vision.html" class="">Vision</a><a href="../digest.html" class="">Summary</a><a href="../course-bridge.html" class="">Course Guides</a><a href="../graph.html" class="">Topic Map</a><a href="../search.html" class="">Search</a><a href="../fleet.html" class="">Course Library</a><a href="../opportunities-radar.html" class="">2027–2031 Outlook</a><a href="../studio.html" class="">Practice Studio</a><a href="../os/index.html" class="">Workspace</a></nav>
+    <nav class="nav"><a href="../index.html" class="active">Themes</a><a href="../whitepapers.html" class="">Whitepapers</a><a href="../decks.html" class="">Slide Decks</a><a href="../labs.html" class="">Interactive Demos</a><a href="../world-models.html" class="">World Models</a><a href="../course-bridge.html" class="">Course Guides</a><a href="../matrix.html" class="">Compare Views</a><a href="../papers.html" class="">Papers</a></nav>
   </header>
-  <section class="hero"><div class="hero-inner"><p class="eyebrow">Flow Matching, SDEs &amp; Contact-Rich Embodied Robotics · Hard Safety &amp; Physics Rules · Used in products</p>
+  <section class="hero"><div class="hero-inner"><p class="eyebrow">Flow Matching, SDEs &amp; Contact-Rich Embodied Robotics · Boundary Constraint · Used in products</p>
 <h1>Underactuated Energy Shaping, Lyapunov ROAs &amp; Direct Collocation</h1>
 <p class="lede">How can agile robots with weak motors move dynamically and prove they will recover from unexpected pushes?</p></div></section>
   <main class="wrap"><div class="banner"><strong>Status:</strong> Draft — awaiting human review · Source: <strong>Robotics &amp; Motion Control</strong> (full source read) · <a href="../workbench.html">Review in Review Desk →</a></div>
@@ -168,11 +168,11 @@
 
 <section class="panel">
   <p class="eyebrow">Root-Cause Breakdown</p>
-  <h2>Five Steps Down to the Root Limit (Hard Safety &amp; Physics Rules)</h2>
+  <h2>Five Steps Down to the Root Limit (Boundary Constraint)</h2>
   <ol>
-    <li><strong>What changed:</strong> Control design cooperates with natural momentum (energy shaping, passive limit cycles), transcribes motion paths via direct collocation, and verifies safe recovery via Lyapunov level sets.</li>
-    <li><strong>Why it helps:</strong> Pumping natural dynamics overcomes motor torque ceilings, collocation eliminates exponential shooting sensitivity, and Lyapunov bowls certify infinitely many initial states at once.</li>
-    <li><strong>Why that matters (Hard Safety &amp; Physics Rules):</strong> Brute-force static control hits motor/battery ceilings, and finite random test flights can never prove safety across a continuous disturbance region.</li>
+    <li><strong>What changed:</strong> Control design cooperates with natural momentum (energy shaping, passive limit cycles), transcribes trajectories via direct collocation, and verifies safe recovery via Lyapunov level sets.</li>
+    <li><strong>Why it helps:</strong> Pumping natural dynamics overcomes actuator torque ceilings, collocation eliminates exponential shooting sensitivity, and Lyapunov bowls certify infinitely many initial states at once.</li>
+    <li><strong>Why that matters (Boundary Constraint):</strong> Brute-force static control hits actuator/battery ceilings, and finite random test flights can never prove safety across a continuous disturbance region.</li>
     <li><strong>Simple picture:</strong> Pumping a playground swing in rhythm with gravity to climb higher than a weak push ever could, while checking that a smooth funnel catches every wobble near the top.</li>
     <li><strong>What would prove this wrong:</strong> If real hardware friction or payload mass differs sharply from the equations, the certified Lyapunov basin shrinks and motion paths can escape the safe rim.</li>
   </ol>
@@ -197,7 +197,7 @@
   <div class="table-wrap"><table><thead><tr><th>Term</th><th>Plain-English Meaning</th><th>Role in This Topic</th></tr></thead><tbody><tr><td><strong>Energy-shaping &amp; limit cycles</strong></td><td>Pumping natural swing and repeating motion loops instead of fighting gravity statically</td><td>Overcomes motor torque ceilings and slashes locomotion energy cost.</td></tr><tr><td><strong>Lyapunov Region of Attraction</strong></td><td>Certified safe rim of starting states guaranteed to drain back to balance</td><td>Replaces incomplete random simulation with continuous safety certificates.</td></tr></tbody></table></div>
   <h4>Related Course Guides</h4>
   <ul><li><a href="https://github.com/mehtama1234/mit-68210-underactuated-robotics-concepts-research/blob/HEAD/analysis/why-ladder/energy-shaping-pendulum-swingup.json" target="_blank" rel="noopener"><strong>Robotics &amp; Motion Control</strong></a> — Pins torque-limited pendulum swing-up lab (31% gravity motor reaches full top).</li><li><a href="https://github.com/mehtama1234/mit-68210-underactuated-robotics-concepts-research/blob/HEAD/analysis/why-ladder/lyapunov-region-of-attraction.json" target="_blank" rel="noopener"><strong>Robotics &amp; Motion Control</strong></a> — Pins monotonic Lyapunov bowl decay lab.</li></ul>
-  <p><strong>Where this evidence stops:</strong> Grounded in MIT 6.8210; model mismatch between idealized equations and real hardware requires reliable under stress margins or online adaptation.</p>
+  <p><strong>Where this evidence stops:</strong> Grounded in MIT 6.8210; model mismatch between idealized equations and real hardware requires dependable margins or online adaptation.</p>
 </section>
 
 <section class="panel">
@@ -206,7 +206,7 @@
   <ul><li><code>2026-11-30</code> · <strong>Supports</strong> (University research) — MIT 6.8210 and Stanford AA203 show how torque-limited systems exploit natural dynamics via energy shaping, plan long motion paths via sparse direct collocation, and certify whole regions of attraction with Lyapunov bowls.</li></ul>
   <p><a href="../watchlist.html">Open all Open Risks &amp; Evidence Notes →</a></p>
 </section></main>
-  <footer>Frontier Signal Atlas · Draft — awaiting human review.</footer>
+  <footer><div>Frontier Signal Atlas · Draft — awaiting human review.</div><div style="margin-top:8px;font-size:12px;opacity:.85"><a href="../workbench.html">Review Desk</a> · <a href="../watchlist.html">Open Risks</a> · <a href="../opportunities.html">Stress Tests</a> · <a href="../prototypes.html">Live Demos</a> · <a href="../vision.html">Vision</a> · <a href="../digest.html">Summary</a> · <a href="../graph.html">Topic Map</a> · <a href="../search.html">Search</a> · <a href="../fleet.html">Course Library</a> · <a href="../opportunities-radar.html">2027–2031 Outlook</a> · <a href="../studio.html">Practice Studio</a> · <a href="../os/index.html">Workspace</a></div></footer>
   <script src="../labs.js"></script>
 </body>
 </html>

@@ -12,9 +12,9 @@
 <body>
   <header class="topbar">
     <a class="brand" href="../index.html">Frontier Signal Atlas</a>
-    <nav class="nav"><a href="../index.html" class="active">Themes</a><a href="../world-models.html" class="">World Models</a><a href="../matrix.html" class="">Compare Views</a><a href="../labs.html" class="">Interactive Demos</a><a href="../workbench.html" class="">Review Desk</a><a href="../watchlist.html" class="">Open Risks</a><a href="../opportunities.html" class="">Stress Tests</a><a href="../papers.html" class="">Papers</a><a href="../whitepapers.html" class="">Whitepapers</a><a href="../decks.html" class="">Slide Decks</a><a href="../prototypes.html" class="">Live Demos</a><a href="../vision.html" class="">Vision</a><a href="../digest.html" class="">Summary</a><a href="../course-bridge.html" class="">Course Guides</a><a href="../graph.html" class="">Topic Map</a><a href="../search.html" class="">Search</a><a href="../fleet.html" class="">Course Library</a><a href="../opportunities-radar.html" class="">2027–2031 Outlook</a><a href="../studio.html" class="">Practice Studio</a><a href="../os/index.html" class="">Workspace</a></nav>
+    <nav class="nav"><a href="../index.html" class="active">Themes</a><a href="../whitepapers.html" class="">Whitepapers</a><a href="../decks.html" class="">Slide Decks</a><a href="../labs.html" class="">Interactive Demos</a><a href="../world-models.html" class="">World Models</a><a href="../course-bridge.html" class="">Course Guides</a><a href="../matrix.html" class="">Compare Views</a><a href="../papers.html" class="">Papers</a></nav>
   </header>
-  <section class="hero"><div class="hero-inner"><p class="eyebrow">Autonomous Software Factories, Operations &amp; Economics · Waiting on Wires · Used in products</p>
+  <section class="hero"><div class="hero-inner"><p class="eyebrow">Autonomous Software Factories, Operations &amp; Economics · Waiting / Movement · Used in products</p>
 <h1>Coding-Agent Economics: Prompt Caching, Prefix Stability &amp; Tiered Routing</h1>
 <p class="lede">Why can two coding agents running the same 80-step task differ by nearly ten times in cost and wait time?</p></div></section>
   <main class="wrap"><div class="banner"><strong>Status:</strong> Draft — awaiting human review · Source: <strong>Modern Software Engineering</strong> (full source read) · <a href="../workbench.html">Review in Review Desk →</a></div>
@@ -166,11 +166,11 @@
 
 <section class="panel">
   <p class="eyebrow">Root-Cause Breakdown</p>
-  <h2>Five Steps Down to the Root Limit (Waiting on Wires)</h2>
+  <h2>Five Steps Down to the Root Limit (Waiting / Movement)</h2>
   <ol>
-    <li><strong>What changed:</strong> Production coding test setups enforce byte-identical prompt prefixes to maximize ~90%-discounted KV prompt-cache hits and route routine search/apply turns to cheap fast or diffusion models while reserving frontier models for planning.</li>
+    <li><strong>What changed:</strong> Production coding harnesses enforce byte-identical prompt prefixes to maximize ~90%-discounted SAVED PROMPT MEMORY prompt-cache hits and route routine search/apply turns to cheap fast or diffusion models while reserving frontier models for planning.</li>
     <li><strong>Why it helps:</strong> Avoiding full-price quadratic re-reading the prompt of unchanged repository context eliminates wasted memory wire speed work on every turn and cuts both API spend and wall-clock wait time.</li>
-    <li><strong>Why that matters (Waiting on Wires):</strong> It directly relieves the waiting_or_movement limit of modern sequence network running a trained model: re-computing identical KV states across 80 turns is pure memory-movement waste.</li>
+    <li><strong>Why that matters (Waiting / Movement):</strong> It directly relieves the waiting_or_movement limit of modern sequence network running a trained model: re-computing identical SAVED PROMPT MEMORY states across 80 turns is pure memory-movement waste.</li>
     <li><strong>Simple picture:</strong> A baker who keeps an oven preheated bakes 50 trays cheaply and fast, whereas turning the oven off and reheating from cold before every single cookie triples the gas bill and wait time.</li>
     <li><strong>What would prove this wrong:</strong> If mutating line 1 of the system prompt on every turn of an 80-turn coding session produced the same API cost and wait time as keeping an immutable cached prefix, prefix stability would not govern agent economics.</li>
   </ol>
@@ -184,7 +184,7 @@
   <p><strong>What flips the answer:</strong> On a short two-step question, cache setup adds a small upfront fee and tiered routing complexity is not worth the effort.</p>
   <h3>Familiar Analogy &amp; Practice Puzzle</h3>
   <p><strong>Familiar situation:</strong> A librarian keeps your stack of reference books open on the study table all afternoon instead of reshelving and fetching every volume from the basement before each paragraph you write.</p>
-  <p><strong>Where the analogy stops working:</strong> A human reader can ignore a tiny timestamp added to page one without losing their place, whereas modern sequence network KV prompt caching is strictly prefix-based—mutating one early word piece invalidates the entire cached suffix.</p>
+  <p><strong>Where the analogy stops working:</strong> A human reader can ignore a tiny timestamp added to page one without losing their place, whereas modern sequence network SAVED PROMPT MEMORY prompt caching is strictly prefix-based—mutating one early word piece invalidates the entire cached suffix.</p>
   <p><strong>Try it in a new setting:</strong> A custom coding agent injects `current_time` on line 1 of its system prompt every turn and uses a frontier model for every file read. Monthly bills jump 8x. What two fixes slash cost without hurting quality?</p>
   <ul>
     <li><strong>Strong answer:</strong> Moves dynamic metadata out of the opening prefix to restore ~90% prompt-cache hits, and routes routine search/apply turns to a cheaper fast/diffusion model while keeping frontier models for planning.</li>
@@ -192,7 +192,7 @@
     <li><strong>Common trap:</strong> Assumes prompt caching works regardless of where dynamic per-turn fields are inserted.</li>
   </ul>
   <h3>Key Terms, Course Foundations &amp; Limits</h3>
-  <div class="table-wrap"><table><thead><tr><th>Term</th><th>Plain-English Meaning</th><th>Role in This Topic</th></tr></thead><tbody><tr><td><strong>KV Prompt-Cache Prefix Stability</strong></td><td>Keeping opening notes steady so memory stays warm</td><td>Preserves ~90% input word-piece discounts across 50–200 turn coding sessions.</td></tr><tr><td><strong>Tiered &amp; Diffusion Code Routing</strong></td><td>Sending routine steps to a cheap fast model</td><td>Pairs cheap parallel/diffusion coders (e.g., Mercury 3) or small models with frontier planners.</td></tr></tbody></table></div>
+  <div class="table-wrap"><table><thead><tr><th>Term</th><th>Plain-English Meaning</th><th>Role in This Topic</th></tr></thead><tbody><tr><td><strong>SAVED PROMPT MEMORY Prompt-Cache Prefix Stability</strong></td><td>Keeping opening notes steady so memory stays warm</td><td>Preserves ~90% input word-piece discounts across 50–200 turn coding sessions.</td></tr><tr><td><strong>Tiered &amp; Diffusion Code Routing</strong></td><td>Sending routine steps to a cheap fast model</td><td>Pairs cheap parallel/diffusion coders (e.g., Mercury 3) or small models with frontier planners.</td></tr></tbody></table></div>
   <h4>Related Course Guides</h4>
   <ul><li><a href="https://github.com/mehtama1234/stanford-cs146s-modern-software-dev-concepts-research/blob/HEAD/analysis/why-ladder/coding-agent-inference-cache-speculative-economics.json" target="_blank" rel="noopener"><strong>Modern Software Engineering</strong></a> — Pins 2026 provider cache pricing, Mercury 3 / Haiku tiers, and Lab 5 ($22.88 -&gt; $2.36) calculation.</li><li><a href="https://github.com/mehtama1234/stanford-course-concepts-research/blob/HEAD/analysis/lectures/cme295-01.md" target="_blank" rel="noopener"><strong>Stanford AI Foundations</strong></a> — Grounds Saved Short-Term Memory reuse in modern sequence network memory-movement physics.</li></ul>
   <p><strong>Where this evidence stops:</strong> Pricing reflects public Nov 2026 provider rates and repeatable Lab 5 / Lab 8; real savings depend on cache TTL windows and turn pacing.</p>
@@ -204,7 +204,7 @@
   <ul><li><code>2026-11-30</code> · <strong>Baseline</strong> (Course Anchor) — 2026 provider cache pricing (~90% read discount) + diffusion/fast models (Mercury 3 $0.10/$0.01/$0.35); Lab 5 shows 89.7% 80-turn cost reduction ($22.88 -&gt; $2.36).</li></ul>
   <p><a href="../watchlist.html">Open all Open Risks &amp; Evidence Notes →</a></p>
 </section></main>
-  <footer>Frontier Signal Atlas · Draft — awaiting human review.</footer>
+  <footer><div>Frontier Signal Atlas · Draft — awaiting human review.</div><div style="margin-top:8px;font-size:12px;opacity:.85"><a href="../workbench.html">Review Desk</a> · <a href="../watchlist.html">Open Risks</a> · <a href="../opportunities.html">Stress Tests</a> · <a href="../prototypes.html">Live Demos</a> · <a href="../vision.html">Vision</a> · <a href="../digest.html">Summary</a> · <a href="../graph.html">Topic Map</a> · <a href="../search.html">Search</a> · <a href="../fleet.html">Course Library</a> · <a href="../opportunities-radar.html">2027–2031 Outlook</a> · <a href="../studio.html">Practice Studio</a> · <a href="../os/index.html">Workspace</a></div></footer>
   <script src="../labs.js"></script>
 </body>
 </html>

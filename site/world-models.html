@@ -12,7 +12,7 @@
 <body>
   <header class="topbar">
     <a class="brand" href="index.html">Frontier Signal Atlas</a>
-    <nav class="nav"><a href="index.html" class="">Themes</a><a href="world-models.html" class="active">World Models</a><a href="matrix.html" class="">Compare Views</a><a href="labs.html" class="">Interactive Demos</a><a href="workbench.html" class="">Review Desk</a><a href="watchlist.html" class="">Open Risks</a><a href="opportunities.html" class="">Stress Tests</a><a href="papers.html" class="">Papers</a><a href="whitepapers.html" class="">Whitepapers</a><a href="decks.html" class="">Slide Decks</a><a href="prototypes.html" class="">Live Demos</a><a href="vision.html" class="">Vision</a><a href="digest.html" class="">Summary</a><a href="course-bridge.html" class="">Course Guides</a><a href="graph.html" class="">Topic Map</a><a href="search.html" class="">Search</a><a href="fleet.html" class="">Course Library</a><a href="opportunities-radar.html" class="">2027–2031 Outlook</a><a href="studio.html" class="">Practice Studio</a><a href="os/index.html" class="">Workspace</a></nav>
+    <nav class="nav"><a href="index.html" class="">Themes</a><a href="whitepapers.html" class="">Whitepapers</a><a href="decks.html" class="">Slide Decks</a><a href="labs.html" class="">Interactive Demos</a><a href="world-models.html" class="active">World Models</a><a href="course-bridge.html" class="">Course Guides</a><a href="matrix.html" class="">Compare Views</a><a href="papers.html" class="">Papers</a></nav>
   </header>
   <section class="hero"><div class="hero-inner"><p class="eyebrow">World Models · University Research · Research Labs · Real-World Companies</p>
 <h1>Why Realistic Video Generators Still Crash Robots and Planners</h1>
@@ -35,7 +35,7 @@
       <tbody><tr>
   <td>
     <strong><a href="trends/mpc-learned-dynamics-safety.html">Receding-Horizon Control with Learned World Models</a></strong><br/>
-    <span class="chip limit">Slow Feedback</span>
+    <span class="chip limit">Feedback / Delay</span>
     <span class="chip maturity">Used in products</span>
   </td>
   <td>Control theory formalizes model predictive control as repeated short-horizon open-loop tuning with terminal costs and control-unchanging physical rule sets that guarantee persistent feasibility and stability, alongside backward reachable tubes that score the worst safety margin along an entire path rather than only its endpoint.</td>
@@ -45,7 +45,7 @@
 </tr><tr>
   <td>
     <strong><a href="trends/diffusion-visuomotor-policies.html">Generative Diffusion for Multimodal Robot &amp; Media Control</a></strong><br/>
-    <span class="chip limit">Missing Facts</span>
+    <span class="chip limit">Information</span>
     <span class="chip maturity">Growing fast</span>
   </td>
   <td>Generative modeling theory shows that corrupting clean samples with scheduled Gaussian noise allows a single-jump closed-form forward step, reducing an intractable path-sum likelihood bound into a simple squared-error noise-prediction objective and repeatable step-skipping samplers like DDIM.</td>
@@ -55,7 +55,7 @@
 </tr><tr>
   <td>
     <strong><a href="trends/sim-to-real-covariate-shift.html">Compounding Error &amp; Distribution Shift in Imitation Learning</a></strong><br/>
-    <span class="chip limit">Missing Rare Cases</span>
+    <span class="chip limit">Sample Support</span>
     <span class="chip maturity">Blocked by a hard limit</span>
   </td>
   <td>Imitation-learning theory proves that plain behavior cloning violates independent-data assumptions because each small action error shifts the next visited state off the expert curved surface, causing cumulative errors to grow quadratically with horizon length unless interactive corrective labeling like DAgger supplies on-policy recovery data.</td>
@@ -64,8 +64,8 @@
   <td><strong>Recording flawless demonstrations only thickens coverage where the policy already succeeds; bridging the gap requires deliberate coverage of off-track recovery states, which remains costly and dangerous to gather at scale in physical environments.</strong></td>
 </tr><tr>
   <td>
-    <strong><a href="trends/latent-jepa-vs-pixel-world-models.html">Compact-State Joint-Summary Predictors (JEPA) vs. Pixel-Space World Models</a></strong><br/>
-    <span class="chip limit">Wrong Scorecard</span>
+    <strong><a href="trends/latent-jepa-vs-pixel-world-models.html">Compact-State Joint-Summary Predictors (JOINT-SUMMARY PREDICTOR) vs. Pixel-Space World Models</a></strong><br/>
+    <span class="chip limit">Incentive / Proxy Gap</span>
     <span class="chip maturity">Growing fast</span>
   </td>
   <td>Representation-learning theory shows that pixel-space squared error weights high-variance background clutter far more heavily than small contact changes (up to roughly 90x in manipulation tasks), motivating joint-summary predictive system designs (JOINT-SUMMARY PREDICTOR) paired with explicit anti-collapse regularizers such as EMA teachers, VICReg, and SIGReg 1D Gaussian projections.</td>
@@ -75,17 +75,17 @@
 </tr><tr>
   <td>
     <strong><a href="trends/autoregressive-video-rollout-forcing.html">One-step-at-a-time Video World Models: Self Forcing &amp; Fast Flow Sampling</a></strong><br/>
-    <span class="chip limit">Slow Feedback</span>
+    <span class="chip limit">Feedback / Delay</span>
     <span class="chip maturity">Growing fast</span>
   </td>
-  <td>Formal analysis of one-step-at-a-time video generation isolates two coupled choke points: exposure bias under teacher forcing (where feeding clean ground-truth prefixes during training leaves the model uncalibrated to its own noisy step-by-step trial errors) and multi-step ODE/SDE sampling wait time, driving Diffusion Forcing, Self Forcing, Causal Forcing, MeanFlow, and distribution-matching teacher-to-student copying (DMD/Drifting).</td>
-  <td>Interactive video world models such as Genie, GAIA-4, and Self-Forcing++ combine causal KV-cached chunk generation with few-step flow maps and rolling self-generated step-by-step trial supervision so generated worlds respond to user or robot actions in real time over long horizons.</td>
+  <td>Formal analysis of one-step-at-a-time video generation isolates two coupled bottlenecks: exposure bias under teacher forcing (where feeding clean ground-truth prefixes during training leaves the model uncalibrated to its own noisy step-by-step trial errors) and multi-step ODE/SDE sampling wait time, driving Diffusion Forcing, Self Forcing, Causal Forcing, MeanFlow, and distribution-matching teacher-to-student copying (DMD/Drifting).</td>
+  <td>Interactive video world models such as Genie, GAIA-4, and Self-Forcing++ combine causal SAVED PROMPT MEMORY-cached chunk generation with few-step flow maps and rolling self-generated step-by-step trial supervision so generated worlds respond to user or robot actions in real time over long horizons.</td>
   <td>Simulation and gaming studios want sub-100 ms interactive frame generation that remains visually coherent for minutes, yet production step-by-step trials still degrade in fine physics, memory persistence, and rare corner cases once the step-by-step trial exceeds the training horizon.</td>
   <td><strong>Self Forcing and few-step flow teacher-to-student copying narrow the training-test step-by-step trial gap and cut sampling wait time by an order of magnitude, but distribution-matching teachers still bound physical accuracy to whatever short-horizon dynamics the teacher captured.</strong></td>
 </tr><tr>
   <td>
     <strong><a href="trends/spatial-4d-and-world-action-models.html">3D/4D Spatial Worlds &amp; Real-Time World-Action Models (WAMs)</a></strong><br/>
-    <span class="chip limit">Waiting on Wires</span>
+    <span class="chip limit">Waiting / Movement</span>
     <span class="chip maturity">Early research</span>
   </td>
   <td>Spatial world modeling separates explicit 3D/4D physical state (pointmaps, 3D Gaussian splats, persistent point tracks as in PointWorld) from 2D rendering, while robotics research distinguishes Vision-Language-Action (VLA) policies from joint World-Action Models (WAMs) that co-train future visual/spatial prediction with motor actions—highlighting the sharp training-vs-deployment wait time split (e.g., Fast-WAM 190 ms direct action vs. 810 ms imagine-then-act).</td>
@@ -94,8 +94,8 @@
   <td><strong>Joint world-action pretraining transfers rich physical dynamics from unlabeled video, but imagining full high-resolution future frames inside the live robot control loop violates real-time wait time budgets unless visual imagination is decoupled, overlapped, or compressed into lightweight 3D point flows.</strong></td>
 </tr><tr>
   <td>
-    <strong><a href="trends/online-render-and-compare-3d-kv-compression.html">Online Feed-Forward 3D Reconstruction via Render-and-Compare &amp; KV Compression (ReCoSplat)</a></strong><br/>
-    <span class="chip limit">Slow Feedback</span>
+    <strong><a href="trends/online-render-and-compare-3d-kv-compression.html">Online Feed-Forward 3D Reconstruction via Render-and-Compare &amp; SAVED PROMPT MEMORY Compression (ReCoSplat)</a></strong><br/>
+    <span class="chip limit">Feedback / Delay</span>
     <span class="chip maturity">Early research</span>
   </td>
   <td>ReCoSplat (arXiv:2603.09968, Cheng et al., 2026) formulates causal, anytime online feed-forward 3D Gaussian Splatting for posed or unposed image streams by rendering the accumulated explicit Gaussian scene at the estimated assembly pose and comparing it directly against each incoming observation to fix train/running a trained model pose distribution mismatch.</td>
@@ -105,7 +105,7 @@
 </tr><tr>
   <td>
     <strong><a href="trends/train-only-plugin-visual-experts-wam.html">Train-Only Plug-in Visual Experts for Driving World-Action Models (DriveMoT)</a></strong><br/>
-    <span class="chip limit">Missing Rare Cases</span>
+    <span class="chip limit">Sample Support</span>
     <span class="chip maturity">Early research</span>
   </td>
   <td>DriveMoT (arXiv:2612.12541, Dec 2026) pairs a Mixture-of-Sequence-Networks (MoT) driving World Action Model that jointly denoises future video latents and ego motion paths with a train-only plug-in visual expert supervised by a frozen teacher (DINOv3 features or metric depth), shaping future planning representations without the backbone ever reading the expert.</td>
@@ -126,8 +126,8 @@
       <thead><tr><th>Topic</th><th>University Research</th><th>Research Labs</th><th>Real-World Companies</th><th>Where It Breaks in Real Use</th></tr></thead>
       <tbody><tr>
   <td>
-    <strong><a href="trends/autonomous-driving-neural-world-simulators.html">Autonomous Driving Neural Simulators &amp; What-if Long-Tail Testing</a></strong><br/>
-    <span class="chip limit">Missing Rare Cases</span>
+    <strong><a href="trends/autonomous-driving-neural-world-simulators.html">Autonomous Driving Neural Simulators &amp; Counterfactual Long-Tail Testing</a></strong><br/>
+    <span class="chip limit">Sample Support</span>
     <span class="chip maturity">Used in products</span>
   </td>
   <td>Autonomous-driving surveys organize neural world models into future physical-world generation (image, BEV, occupancy, point-cloud), behavior planning, and coupled prediction-planning, showing that open-loop log replay fails whenever a new planner deviates from the recorded ego motion path.</td>
@@ -137,7 +137,7 @@
 </tr><tr>
   <td>
     <strong><a href="trends/scientific-multiscale-world-simulators.html">Scientific &amp; Multi-Scale World Models (Weather, Climate &amp; Cellular Simulators)</a></strong><br/>
-    <span class="chip limit">Hard Safety &amp; Physics Rules</span>
+    <span class="chip limit">Boundary Constraint</span>
     <span class="chip maturity">Used in products</span>
   </td>
   <td>Computational physics and scientific ML formalize learned PDE and Earth-system emulators on spherical meshes and multi-scale graphs, proving that repeatable mean-squared-error step-by-step trials blur fine turbulence over long horizons unless guess-based ensemble sampling or conservation constraints are built into the transition operator.</td>
@@ -147,7 +147,7 @@
 </tr><tr>
   <td>
     <strong><a href="trends/digital-code-and-agentic-world-models.html">Digital, Code &amp; Executable World Models for Reasoning Agents</a></strong><br/>
-    <span class="chip limit">Wrong Scorecard</span>
+    <span class="chip limit">Incentive / Proxy Gap</span>
     <span class="chip maturity">Early research</span>
   </td>
   <td>Recent LLM-agent research decomposes language models across four world-model roles—state running a trained model, policy, transition prediction, and reward evaluation—showing that verbal chain-of-thought self-evaluation suffers from systematic blind spots unless grounded in executable code or external counterexample checks (WorldCoder, RAP, CWM).</td>
@@ -168,8 +168,8 @@
       <thead><tr><th>Topic</th><th>University Research</th><th>Research Labs</th><th>Real-World Companies</th><th>Where It Breaks in Real Use</th></tr></thead>
       <tbody><tr>
   <td>
-    <strong><a href="trends/physics-and-counterfactual-wm-evaluation.html">Physics Adherence, Control-Systems Probing &amp; What-if Evaluation</a></strong><br/>
-    <span class="chip limit">Wrong Scorecard</span>
+    <strong><a href="trends/physics-and-counterfactual-wm-evaluation.html">Physics Adherence, Control-Systems Probing &amp; Counterfactual Evaluation</a></strong><br/>
+    <span class="chip limit">Incentive / Proxy Gap</span>
     <span class="chip maturity">Blocked by a hard limit</span>
   </td>
   <td>New 2025–2026 evaluation suites expose a sharp split between visual realism and physical understanding: WorldModelBench (67K human labels across 14 models) flags mass-conservation violations missed by video-quality scores, WorldScore (3,000 test cases) unifies 3D/4D/video controllability, Physics-IQ Verified (refining 57.6% of samples) shifts model rankings (Kendall&#x27;s tau = 0.46), and WorldMark (500 standardized cases across 10 models) probes interactive response wait time, direction purity, and world memory through a control-systems lens.</td>
@@ -178,8 +178,8 @@
   <td><strong>Visual fidelity scores act as a weak and easily gamed proxy for world-model competence, while building standardized, action-adapted, human-verified physical benchmarks remains expensive and slow to keep pace with heterogeneous model interfaces.</strong></td>
 </tr><tr>
   <td>
-    <strong><a href="trends/exact-likelihood-normalizing-flow-world-models.html">Exact-Likelihood Normalizing Flows as Guess-based World Models</a></strong><br/>
-    <span class="chip limit">Missing Facts</span>
+    <strong><a href="trends/exact-likelihood-normalizing-flow-world-models.html">Exact-Likelihood Normalizing Flows as Probabilistic World Models</a></strong><br/>
+    <span class="chip limit">Information</span>
     <span class="chip maturity">Early research</span>
   </td>
   <td>Recent one-step-at-a-time Modern sequence network normalizing flows (TARFlow, STARFlow, STARFlow-V, STARFlow2) revive exact continuous log-likelihood modeling via triangular Jacobians and noise-augmented Tweedie denoising, while Normalizing Flow World Models (NFWM) show that inverse-dynamics geometry shaping lifts Push-T success from 34% to 86% and enables exact 6-step collision readout (0.97 vs. 0.05–0.07) on multimodal branching tasks.</td>
@@ -188,8 +188,8 @@
   <td><strong>Diffusion and flow-matching world models generate crisp samples but cannot cheaply evaluate exact state likelihoods for uncertainty-aware planning, whereas Modern sequence network normalizing flows restore exact likelihoods at competitive visual fidelity yet remain early in large-scale 3D and robotics deployment.</strong></td>
 </tr><tr>
   <td>
-    <strong><a href="trends/world-foundation-model-data-compute-flywheels.html">World Foundation Model Data Self-feeding loops, Video Curation &amp; Compute Walls</a></strong><br/>
-    <span class="chip limit">Waiting on Wires</span>
+    <strong><a href="trends/world-foundation-model-data-compute-flywheels.html">World Foundation Model Data Flywheels, Video Curation &amp; Compute Walls</a></strong><br/>
+    <span class="chip limit">Waiting / Movement</span>
     <span class="chip maturity">Growing fast</span>
   </td>
   <td>Scaling and systems analyses show that naive scraped web video lacks four ingredients required for physical world modeling—action conditioning, what-if coverage, physically informative contact, and verified ground truth—while long-horizon spatiotemporal attention hits quadratic compute and saved prompt memory and memory-movement walls.</td>
@@ -206,43 +206,43 @@
     <p>Where two fundamental limits collide across robots, simulators, and testing.</p>
   </div>
   <div class="grid"><article class="card">
-  <p class="eyebrow">Wrong Scorecard × Waiting on Wires</p>
+  <p class="eyebrow">Incentive / Proxy Gap × Waiting / Movement</p>
   <h3>Asynchronous Physics-Conservation Probes for Real-Time World-Action Models</h3>
   <p>Pairing a direct-action World-Action Model (running under 200 ms) with an asynchronous lightweight physics-conservation and exact-likelihood verifier (checking object permanence, mass consistency, and out-of-distribution drift on sampled keyframes) will catch invented contact plans before execution without re-introducing 800 ms synchronous video-imagination lag.</p>
   <p><strong>When to stop:</strong> Kill if the asynchronous probe catches fewer than 70% of injected contact/permanence violations before collision, or if false-positive fallback triggers degrade nominal task work per second by more than 15%.</p>
   <p><a class="chip" href="opportunities.html">Open Stress Tests →</a></p>
 </article><article class="card">
-  <p class="eyebrow">Missing Rare Cases × Hard Safety &amp; Physics Rules</p>
+  <p class="eyebrow">Sample Support × Boundary Constraint</p>
   <h3>3D Persistent Point-Anchor Hybridization Inside Generative Multi-Sensor Driving Simulators</h3>
   <p>Anchoring a generative driving world model (Genie/Cosmos-style camera + LiDAR synthesis) to an explicit persistent 3D point/Gaussian scene scaffold will preserve rare long-tail visual diversity while enforcing geometric loop closure and LiDAR-camera occlusion consistency across 30+ second what-if maneuvers.</p>
   <p><strong>When to stop:</strong> Kill if adding the 3D point scaffold fails to cut 30-second loop-closure and LiDAR-RGB mismatch by at least 3x, or if enforcing 3D anchors collapses rare-event diversity to static log-replay quality.</p>
   <p><a class="chip" href="opportunities.html">Open Stress Tests →</a></p>
 </article><article class="card">
-  <p class="eyebrow">Slow Feedback × Missing Rare Cases</p>
+  <p class="eyebrow">Feedback / Delay × Sample Support</p>
   <h3>Uncertainty-Gated Receding-Horizon Control Over Learned Diffusion World Models</h3>
   <p>Dynamically shortening the MPC rollout horizon and falling back to a conservative unchanging physical rule safe set whenever ensemble disagreement rises prevents learned world models from inventing unsafe actions out of distribution.</p>
   <p><strong>When to stop:</strong> Kill the bet if adaptive horizon gating either triggers overly conservative stops (&gt;40% timeouts) or fails to cut off-distribution collisions by at least half compared to fixed-horizon MPC.</p>
   <p><a class="chip" href="opportunities.html">Open Stress Tests →</a></p>
 </article><article class="card">
-  <p class="eyebrow">Slow Feedback × Wrong Scorecard</p>
+  <p class="eyebrow">Feedback / Delay × Incentive / Proxy Gap</p>
   <h3>Constant-Memory Multimodal Ops Agents with Mirrored-Tree Prescriptive Guardrails</h3>
   <p>Pairing MEM1-style O(1) internal state consolidation with Mirrored Optimal Classification Tree prescriptive rules cuts long-horizon operational cost by &gt;25% while keeping human-operator override rates below 20% in multi-step transit, factory, and clinical workflows.</p>
   <p><strong>When to stop:</strong> Kill the bet if depth-4 Mirrored OCT loses more than 10% of the PNN cost reduction or if constant-memory pruning drops rare multi-step root-cause clues more than 5% of episodes.</p>
   <p><a class="chip" href="opportunities.html">Open Stress Tests →</a></p>
 </article><article class="card">
-  <p class="eyebrow">Waiting on Wires × Hard Safety &amp; Physics Rules</p>
+  <p class="eyebrow">Waiting / Movement × Boundary Constraint</p>
   <h3>4-Step Optimal-Transport Flow Policies Wrapped in 1 kHz Soft Spring-Force + Lyapunov Safety Filters</h3>
   <p>Replacing 50-step curved diffusion action heads with 4-step straight optimal-transport flow chunks wrapped in a 1 kHz soft spring-force/friction-cone safety filter cuts manipulation cycle wait time by &gt;4x and cuts contact-jamming failures by &gt;70% on tight-tolerance assembly.</p>
   <p><strong>When to stop:</strong> Kill if 4-step OT flow loses &gt;5% multimodal grasp success on branching obstacles compared to 50-step diffusion, or if compliance softens tracking too much for high-speed free-space placement.</p>
   <p><a class="chip" href="opportunities.html">Open Stress Tests →</a></p>
 </article><article class="card">
-  <p class="eyebrow">Missing Rare Cases × Hard Safety &amp; Physics Rules</p>
+  <p class="eyebrow">Sample Support × Boundary Constraint</p>
   <h3>Equivariant Koopman Lifting for Sample-Lean Nonlinear Control</h3>
   <p>Constraining learned Koopman observable dictionaries to respect the physical system&#x27;s known rotation/translation symmetries shrinks the data needed for accurate linear-operator prediction and keeps rollouts inside unchanging physical rule state surfaces.</p>
   <p><strong>When to stop:</strong> Kill the bet if equivariant observables show no multi-step rollout advantage over standard data-augmented Koopman models once training motion paths exceed 200 episodes.</p>
   <p><a class="chip" href="opportunities.html">Open Stress Tests →</a></p>
 </article></div>
 </section></main>
-  <footer>Frontier Signal Atlas · Draft — awaiting human review.</footer>
+  <footer><div>Frontier Signal Atlas · Draft — awaiting human review.</div><div style="margin-top:8px;font-size:12px;opacity:.85"><a href="workbench.html">Review Desk</a> · <a href="watchlist.html">Open Risks</a> · <a href="opportunities.html">Stress Tests</a> · <a href="prototypes.html">Live Demos</a> · <a href="vision.html">Vision</a> · <a href="digest.html">Summary</a> · <a href="graph.html">Topic Map</a> · <a href="search.html">Search</a> · <a href="fleet.html">Course Library</a> · <a href="opportunities-radar.html">2027–2031 Outlook</a> · <a href="studio.html">Practice Studio</a> · <a href="os/index.html">Workspace</a></div></footer>
 </body>
 </html>

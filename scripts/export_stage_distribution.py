@@ -935,6 +935,10 @@ def render_standalone_deck_html(edition: dict[str, Any]) -> str:
     }}
     .plate-viewport {{
       width: 100%;
+      max-width: 100%;
+      min-width: 0;
+      box-sizing: border-box;
+      overflow: hidden;
       background: var(--card);
       border: 1px solid var(--line);
       border-radius: 10px;

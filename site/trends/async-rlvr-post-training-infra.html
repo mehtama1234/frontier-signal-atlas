@@ -12,9 +12,9 @@
 <body>
   <header class="topbar">
     <a class="brand" href="../index.html">Frontier Signal Atlas</a>
-    <nav class="nav"><a href="../index.html" class="active">Themes</a><a href="../world-models.html" class="">World Models</a><a href="../matrix.html" class="">Compare Views</a><a href="../labs.html" class="">Interactive Demos</a><a href="../workbench.html" class="">Review Desk</a><a href="../watchlist.html" class="">Open Risks</a><a href="../opportunities.html" class="">Stress Tests</a><a href="../papers.html" class="">Papers</a><a href="../whitepapers.html" class="">Whitepapers</a><a href="../decks.html" class="">Slide Decks</a><a href="../prototypes.html" class="">Live Demos</a><a href="../vision.html" class="">Vision</a><a href="../digest.html" class="">Summary</a><a href="../course-bridge.html" class="">Course Guides</a><a href="../graph.html" class="">Topic Map</a><a href="../search.html" class="">Search</a><a href="../fleet.html" class="">Course Library</a><a href="../opportunities-radar.html" class="">2027–2031 Outlook</a><a href="../studio.html" class="">Practice Studio</a><a href="../os/index.html" class="">Workspace</a></nav>
+    <nav class="nav"><a href="../index.html" class="active">Themes</a><a href="../whitepapers.html" class="">Whitepapers</a><a href="../decks.html" class="">Slide Decks</a><a href="../labs.html" class="">Interactive Demos</a><a href="../world-models.html" class="">World Models</a><a href="../course-bridge.html" class="">Course Guides</a><a href="../matrix.html" class="">Compare Views</a><a href="../papers.html" class="">Papers</a></nav>
   </header>
-  <section class="hero"><div class="hero-inner"><p class="eyebrow">AI Infrastructure, Distributed Training &amp; Running a trained model Serving · Slow Feedback · Growing fast</p>
+  <section class="hero"><div class="hero-inner"><p class="eyebrow">AI Infrastructure, Distributed Training &amp; Running a trained model Serving · Feedback / Delay · Growing fast</p>
 <h1>Asynchronous &amp; Disaggregated self-checking practice Post-Training Infrastructure</h1>
 <p class="lede">Why do training chips sit mostly idle during reasoning-model practice, and what goes wrong if you update too loosely?</p></div></section>
   <main class="wrap"><div class="banner"><strong>Status:</strong> Draft — awaiting human review · Source: <strong>Frontier Signal Atlas</strong> (key sections read) · <a href="../workbench.html">Review in Review Desk →</a></div>
@@ -158,7 +158,7 @@
   <div class="lens-grid">
     <div class="lens"><h3>University Research</h3><p>Systems research on human-rating and verifier training post-training shows synchronous on-policy step-by-step trials leave learner GPUs idle waiting for the single longest multi-turn coding or math motion path (straggler tail).</p></div>
     <div class="lens"><h3>Research Labs</h3><p>2025–2026 frontier reports (DeepSeek-R1/V3, GigaChat 4 Nov 2026) adopt asynchronous post-training separating running a trained model step-by-step trial fleets, sandboxed code/math verifiers, and gradient-update workers with periodic weight sync.</p></div>
-    <div class="lens"><h3>Real-World Companies</h3><p>Teams running GRPO/self-checking practice over tool-using coding agents hit a dual slowest step: long-tail locked test room execution wait time stalls GPU utilization, while excessive staleness between step-by-step trial weights and learner weights destabilizes RL updates.</p></div>
+    <div class="lens"><h3>Real-World Companies</h3><p>Teams running GROUP-SCORED TRIAL LEARNING/self-checking practice over tool-using coding agents hit a dual bottleneck: long-tail sandbox execution wait time stalls GPU utilization, while excessive staleness between step-by-step trial weights and learner weights destabilizes RL updates.</p></div>
   </div>
   <p><strong>Where it breaks in real use:</strong> Synchronous RL wastes 40–70% of cluster hours on straggler step-by-step trials, yet naive asynchronous workflows introduce off-policy policy-lag drift unless importance-ratio clipping and bounded staleness are tightly enforced.</p>
 </section>
@@ -174,13 +174,13 @@
 
 <section class="panel">
   <p class="eyebrow">Root-Cause Breakdown</p>
-  <h2>Five Steps Down to the Root Limit (Slow Feedback)</h2>
+  <h2>Five Steps Down to the Root Limit (Feedback / Delay)</h2>
   <ol>
     <li><strong>What changed:</strong> self-checking practice training stacks decoupled step-by-step trial generation (running on serving-tuned engines + external verifiers) from policy gradient updates (running on training GPUs) via asynchronous queues and fast weight-broadcast channels.</li>
-    <li><strong>Why it helps:</strong> Learner GPUs consume verified motion paths continuously instead of sitting idle while one slow 32K-word-piece coding step-by-step trial finishes running unit tests in a locked test room.</li>
-    <li><strong>Why that matters (Slow Feedback):</strong> It breaks the feedback_or_delay straggler slowest step of synchronous multi-turn RL without sacrificing cluster utilization, provided weight staleness stays bounded.</li>
+    <li><strong>Why it helps:</strong> Learner GPUs consume verified trajectories continuously instead of sitting idle while one slow 32K-word-piece coding step-by-step trial finishes running unit tests in a sandbox.</li>
+    <li><strong>Why that matters (Feedback / Delay):</strong> It breaks the feedback_or_delay straggler bottleneck of synchronous multi-turn RL without sacrificing cluster utilization, provided weight staleness stays bounded.</li>
     <li><strong>Simple picture:</strong> A relay coach stops forcing 20 runners to wait for the slowest sprinter before starting the next drill, letting runners feed times into a rolling scoreboard while updating technique every few minutes.</li>
-    <li><strong>What would prove this wrong:</strong> If all self-checking practice step-by-step trials had identical short lengths with zero external verifier wait time, or if bounded-staleness async updates diverged on GRPO even at 1-step lag, asynchronous RL infra would fail to beat synchronous loops.</li>
+    <li><strong>What would prove this wrong:</strong> If all self-checking practice step-by-step trials had identical short lengths with zero external verifier wait time, or if bounded-staleness async updates diverged on GROUP-SCORED TRIAL LEARNING even at 1-step lag, asynchronous RL infra would fail to beat synchronous loops.</li>
   </ol>
 </section>
 
@@ -193,7 +193,7 @@
   <h3>Familiar Analogy &amp; Practice Puzzle</h3>
   <p><strong>Familiar situation:</strong> A newsroom stops holding the printing press for one late reporter, instead publishing rolling editions—while enforcing a strict deadline so yesterday&#x27;s outdated quotes do not contradict today&#x27;s facts.</p>
   <p><strong>Where the analogy stops working:</strong> Outdated news quotes are easy for an editor to spot, whereas off-policy staleness in RL subtly shifts gradient variance until training reward suddenly collapses.</p>
-  <p><strong>Try it in a new setting:</strong> A lab trains a coding agent with synchronous GRPO; 10% of motion paths run slow Docker test suites taking 5 minutes while 90% finish in 15 seconds, dropping GPU utilization to 22%. How should they redesign the loop and guard stability?</p>
+  <p><strong>Try it in a new setting:</strong> A lab trains a coding agent with synchronous GROUP-SCORED TRIAL LEARNING; 10% of trajectories run slow Docker test suites taking 5 minutes while 90% finish in 15 seconds, dropping GPU utilization to 22%. How should they redesign the loop and guard stability?</p>
   <ul>
     <li><strong>Strong answer:</strong> Proposes asynchronous/disaggregated rollout-vs-learner pools with fast weight sync to remove the 5-minute straggler idle barrier, and enforces a strict staleness bound (max version lag) plus off-policy clipping to prevent RL drift.</li>
     <li><strong>Partial answer:</strong> Suggests asynchronous rollouts to fix idle GPUs, but omits bounding policy staleness.</li>
@@ -202,8 +202,8 @@
   <h3>Key Terms, Course Foundations &amp; Limits</h3>
   <div class="table-wrap"><table><thead><tr><th>Term</th><th>Plain-English Meaning</th><th>Role in This Topic</th></tr></thead><tbody><tr><td><strong>Asynchronous self-checking practice / Disaggregated Rollouts</strong></td><td>Separating practice workers from learning workers with a rolling queue</td><td>Eliminates GPU straggler bubbles during long-horizon math and coding verification.</td></tr><tr><td><strong>Bounded Off-Policy Staleness</strong></td><td>Capping how old a practice trace can be before discarding it</td><td>Prevents policy-lag divergence when rollout weights lag behind learner weights.</td></tr></tbody></table></div>
   <h4>Related Course Guides</h4>
-  <ul><li><a href="https://github.com/mehtama1234/frontier-signal-atlas/blob/HEAD/data/frontier-sources-2026.md" target="_blank" rel="noopener"><strong>Frontier Signal Atlas</strong></a> — Pins GigaChat 4 (Nov 2026) and DeepSeek-V3/R1 asynchronous post-training systems.</li><li><a href="https://github.com/mehtama1234/rl-first-principles/blob/HEAD/source-passes/deepseek-r1.md" target="_blank" rel="noopener"><strong>Reinforcement Learning</strong></a> — Grounds GRPO and verifiable-reward RL tuning dynamics.</li></ul>
-  <p><strong>Where this evidence stops:</strong> Straggler utilization losses depend on motion path-length variance and locked test room execution speed; exact optimal staleness lag varies by RL step-by-step rule.</p>
+  <ul><li><a href="https://github.com/mehtama1234/frontier-signal-atlas/blob/HEAD/data/frontier-sources-2026.md" target="_blank" rel="noopener"><strong>Frontier Signal Atlas</strong></a> — Pins GigaChat 4 (Nov 2026) and DeepSeek-V3/R1 asynchronous post-training systems.</li><li><a href="https://github.com/mehtama1234/rl-first-principles/blob/HEAD/source-passes/deepseek-r1.md" target="_blank" rel="noopener"><strong>Reinforcement Learning</strong></a> — Grounds GROUP-SCORED TRIAL LEARNING and verifiable-reward RL optimization dynamics.</li></ul>
+  <p><strong>Where this evidence stops:</strong> Straggler utilization losses depend on trajectory-length variance and sandbox execution speed; exact optimal staleness lag varies by RL algorithm.</p>
 </section>
 
 <section class="panel">
@@ -212,7 +212,7 @@
   <ul><li><code>2026-11-30</code> · <strong>Baseline</strong> (University research) — Baseline 2024-2026 multi-lens signal for Asynchronous &amp; Disaggregated self-checking practice Post-Training Infrastructure pinned to data/frontier-sources-2026.md.</li></ul>
   <p><a href="../watchlist.html">Open all Open Risks &amp; Evidence Notes →</a></p>
 </section></main>
-  <footer>Frontier Signal Atlas · Draft — awaiting human review.</footer>
+  <footer><div>Frontier Signal Atlas · Draft — awaiting human review.</div><div style="margin-top:8px;font-size:12px;opacity:.85"><a href="../workbench.html">Review Desk</a> · <a href="../watchlist.html">Open Risks</a> · <a href="../opportunities.html">Stress Tests</a> · <a href="../prototypes.html">Live Demos</a> · <a href="../vision.html">Vision</a> · <a href="../digest.html">Summary</a> · <a href="../graph.html">Topic Map</a> · <a href="../search.html">Search</a> · <a href="../fleet.html">Course Library</a> · <a href="../opportunities-radar.html">2027–2031 Outlook</a> · <a href="../studio.html">Practice Studio</a> · <a href="../os/index.html">Workspace</a></div></footer>
   <script src="../labs.js"></script>
 </body>
 </html>

@@ -12,12 +12,12 @@
 <body>
   <header class="topbar">
     <a class="brand" href="../index.html">Frontier Signal Atlas</a>
-    <nav class="nav"><a href="../index.html" class="active">Themes</a><a href="../world-models.html" class="">World Models</a><a href="../matrix.html" class="">Compare Views</a><a href="../labs.html" class="">Interactive Demos</a><a href="../workbench.html" class="">Review Desk</a><a href="../watchlist.html" class="">Open Risks</a><a href="../opportunities.html" class="">Stress Tests</a><a href="../papers.html" class="">Papers</a><a href="../whitepapers.html" class="">Whitepapers</a><a href="../decks.html" class="">Slide Decks</a><a href="../prototypes.html" class="">Live Demos</a><a href="../vision.html" class="">Vision</a><a href="../digest.html" class="">Summary</a><a href="../course-bridge.html" class="">Course Guides</a><a href="../graph.html" class="">Topic Map</a><a href="../search.html" class="">Search</a><a href="../fleet.html" class="">Course Library</a><a href="../opportunities-radar.html" class="">2027–2031 Outlook</a><a href="../studio.html" class="">Practice Studio</a><a href="../os/index.html" class="">Workspace</a></nav>
+    <nav class="nav"><a href="../index.html" class="active">Themes</a><a href="../whitepapers.html" class="">Whitepapers</a><a href="../decks.html" class="">Slide Decks</a><a href="../labs.html" class="">Interactive Demos</a><a href="../world-models.html" class="">World Models</a><a href="../course-bridge.html" class="">Course Guides</a><a href="../matrix.html" class="">Compare Views</a><a href="../papers.html" class="">Papers</a></nav>
   </header>
-  <section class="hero"><div class="hero-inner"><p class="eyebrow">Test-Time Compute, Search &amp; Self-Improvement · Hard Safety &amp; Physics Rules · Growing fast</p>
+  <section class="hero"><div class="hero-inner"><p class="eyebrow">Test-Time Compute, Search &amp; Self-Improvement · Boundary Constraint · Growing fast</p>
 <h1>Running a trained model-Aware Overtraining &amp; Test-Time Scaling Laws (Beyond Chinchilla / T2)</h1>
 <p class="lede">Why does a smaller model trained much longer beat a bigger model when you pay to run it millions of times?</p></div></section>
-  <main class="wrap"><div class="banner"><strong>Status:</strong> Draft — awaiting human review · Source: <strong>Scalable AI Systems</strong> (key sections read) · <a href="../workbench.html">Review in Review Desk →</a></div>
+  <main class="wrap"><div class="banner"><strong>Status:</strong> Draft — awaiting human review · Source: <strong>Large-scale AI Systems</strong> (key sections read) · <a href="../workbench.html">Review in Review Desk →</a></div>
 
 <section class="panel">
   <p class="eyebrow">System Diagrams</p>
@@ -166,11 +166,11 @@
 
 <section class="panel">
   <p class="eyebrow">Root-Cause Breakdown</p>
-  <h2>Five Steps Down to the Root Limit (Hard Safety &amp; Physics Rules)</h2>
+  <h2>Five Steps Down to the Root Limit (Boundary Constraint)</h2>
   <ol>
     <li><strong>What changed:</strong> Scaling-law tuning moved from minimizing pretraining loss at fixed training math operations (D = 20N) to jointly minimizing total lifecycle error across model size N, pretraining word pieces D, and repeated test-time samples k.</li>
     <li><strong>Why it helps:</strong> Packing more training experience into a smaller model shrinks the per-word-piece cost of every future running a trained model pass and allows more test-time tries within the same fixed serving compute budget.</li>
-    <li><strong>Why that matters (Hard Safety &amp; Physics Rules):</strong> Every real deployment faces a hard combined compute budget across training and serving, so over-sizing weights starves repeated test-time search.</li>
+    <li><strong>Why that matters (Boundary Constraint):</strong> Every real deployment faces a hard combined compute budget across training and serving, so over-sizing weights starves repeated test-time search.</li>
     <li><strong>Simple picture:</strong> Hiring a compact, deeply practiced sprinter who can run ten fast heats on race day instead of a giant heavy runner who burns the entire travel budget getting to the stadium.</li>
     <li><strong>What would prove this wrong:</strong> If total running a trained model demand is tiny (fewer than a few million word pieces served) or repeated sampling k=1 is fixed with zero search, Chinchilla&#x27;s 20N training-optimal sizing remains cheaper than heavy overtraining.</li>
   </ol>
@@ -194,17 +194,17 @@
   <h3>Key Terms, Course Foundations &amp; Limits</h3>
   <div class="table-wrap"><table><thead><tr><th>Term</th><th>Plain-English Meaning</th><th>Role in This Topic</th></tr></thead><tbody><tr><td><strong>Chinchilla Compute-Optimal Ratio (D = 20N)</strong></td><td>balancing model size and study word pieces only for a single training run</td><td>Baseline training-only optimum that ignores post-training serving FLOPs.</td></tr><tr><td><strong>T2 Joint Scaling (N, D, k)</strong></td><td>picking size, study length, and test-time tries together under one total budget</td><td>Extends running a trained model-aware overtraining to test-time pass@k search.</td></tr></tbody></table></div>
   <h4>Related Course Guides</h4>
-  <ul><li><a href="https://github.com/mehtama1234/berkeley-ee290-scalable-ai-concepts-research/blob/HEAD/raw-material/frontier-sources/03-beyond-chinchilla-t2-scaling.md" target="_blank" rel="noopener"><strong>Scalable AI Systems</strong></a> — Pins Sardana et al. 10,000 word pieces/param validation runs and T2 Scaling (arXiv:2604.01411v1).</li></ul>
+  <ul><li><a href="https://github.com/mehtama1234/berkeley-ee290-scalable-ai-concepts-research/blob/HEAD/raw-material/frontier-sources/03-beyond-chinchilla-t2-scaling.md" target="_blank" rel="noopener"><strong>Large-scale AI Systems</strong></a> — Pins Sardana et al. 10,000 word pieces/param validation runs and T2 Scaling (arXiv:2604.01411v1).</li></ul>
   <p><strong>Where this evidence stops:</strong> Grounded in Berkeley EE290 Frontier Source 03 (selected_sections_read); extreme overtraining (&gt;10,000 word pieces/param) saturates faster than naive power-law extrapolation predicts.</p>
 </section>
 
 <section class="panel">
   <p class="eyebrow">Evidence Timeline</p>
   <h3>Source-Checked Evidence Notes</h3>
-  <ul><li><code>2026-12-03</code> · <strong>Baseline</strong> (Course Anchor) — Baseline mechanism pinned from Scalable AI Systems (boundary_constraint): Sardana et al. 10,000 tokens/param overtraining and T2 joint (N, D, k) scaling (arXiv:2604.01411v1).</li></ul>
+  <ul><li><code>2026-12-03</code> · <strong>Baseline</strong> (Course Anchor) — Baseline mechanism pinned from Large-scale AI Systems (boundary_constraint): Sardana et al. 10,000 word pieces/param overtraining and T2 joint (N, D, k) scaling (arXiv:2604.01411v1).</li></ul>
   <p><a href="../watchlist.html">Open all Open Risks &amp; Evidence Notes →</a></p>
 </section></main>
-  <footer>Frontier Signal Atlas · Draft — awaiting human review.</footer>
+  <footer><div>Frontier Signal Atlas · Draft — awaiting human review.</div><div style="margin-top:8px;font-size:12px;opacity:.85"><a href="../workbench.html">Review Desk</a> · <a href="../watchlist.html">Open Risks</a> · <a href="../opportunities.html">Stress Tests</a> · <a href="../prototypes.html">Live Demos</a> · <a href="../vision.html">Vision</a> · <a href="../digest.html">Summary</a> · <a href="../graph.html">Topic Map</a> · <a href="../search.html">Search</a> · <a href="../fleet.html">Course Library</a> · <a href="../opportunities-radar.html">2027–2031 Outlook</a> · <a href="../studio.html">Practice Studio</a> · <a href="../os/index.html">Workspace</a></div></footer>
   <script src="../labs.js"></script>
 </body>
 </html>

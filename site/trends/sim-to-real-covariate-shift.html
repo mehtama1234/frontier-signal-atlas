@@ -12,9 +12,9 @@
 <body>
   <header class="topbar">
     <a class="brand" href="../index.html">Frontier Signal Atlas</a>
-    <nav class="nav"><a href="../index.html" class="active">Themes</a><a href="../world-models.html" class="">World Models</a><a href="../matrix.html" class="">Compare Views</a><a href="../labs.html" class="">Interactive Demos</a><a href="../workbench.html" class="">Review Desk</a><a href="../watchlist.html" class="">Open Risks</a><a href="../opportunities.html" class="">Stress Tests</a><a href="../papers.html" class="">Papers</a><a href="../whitepapers.html" class="">Whitepapers</a><a href="../decks.html" class="">Slide Decks</a><a href="../prototypes.html" class="">Live Demos</a><a href="../vision.html" class="">Vision</a><a href="../digest.html" class="">Summary</a><a href="../course-bridge.html" class="">Course Guides</a><a href="../graph.html" class="">Topic Map</a><a href="../search.html" class="">Search</a><a href="../fleet.html" class="">Course Library</a><a href="../opportunities-radar.html" class="">2027–2031 Outlook</a><a href="../studio.html" class="">Practice Studio</a><a href="../os/index.html" class="">Workspace</a></nav>
+    <nav class="nav"><a href="../index.html" class="active">Themes</a><a href="../whitepapers.html" class="">Whitepapers</a><a href="../decks.html" class="">Slide Decks</a><a href="../labs.html" class="">Interactive Demos</a><a href="../world-models.html" class="">World Models</a><a href="../course-bridge.html" class="">Course Guides</a><a href="../matrix.html" class="">Compare Views</a><a href="../papers.html" class="">Papers</a></nav>
   </header>
-  <section class="hero"><div class="hero-inner"><p class="eyebrow">Physical AI, Control &amp; World Models · Missing Rare Cases · Blocked by a hard limit</p>
+  <section class="hero"><div class="hero-inner"><p class="eyebrow">Physical AI, Control &amp; World Models · Sample Support · Blocked by a hard limit</p>
 <h1>Compounding Error &amp; Distribution Shift in Imitation Learning</h1>
 <p class="lede">Why does a robot that copies an expert almost perfectly on recorded examples still drift off course and crash when left on its own?</p></div></section>
   <main class="wrap"><div class="banner"><strong>Status:</strong> Draft — awaiting human review · Source: <strong>Optimal Control</strong> (full source read) · <a href="../workbench.html">Review in Review Desk →</a></div>
@@ -172,11 +172,11 @@
 
 <section class="panel">
   <p class="eyebrow">Root-Cause Breakdown</p>
-  <h2>Five Steps Down to the Root Limit (Missing Rare Cases)</h2>
+  <h2>Five Steps Down to the Root Limit (Sample Support)</h2>
   <ol>
     <li><strong>What changed:</strong> Instead of training a cloned controller solely on flawless expert runs with a single squared-error fit, engineers collect corrective labels on states the learner itself visits (via DAgger or off-center camera shifts) and switch to multi-peaked action models.</li>
-    <li><strong>Why it helps:</strong> Labeling states along the learner&#x27;s own drifted motion paths puts recovery actions directly into the training set so small slips get steered back toward familiar ground instead of snowballing into unseen territory.</li>
-    <li><strong>Why that matters (Missing Rare Cases):</strong> A learner cannot infer how to recover from off-track states that never appeared in the demonstrations; without sample coverage around the edges of the expert path, errors compound quadratically with run length.</li>
+    <li><strong>Why it helps:</strong> Labeling states along the learner&#x27;s own drifted trajectories puts recovery actions directly into the training set so small slips get steered back toward familiar ground instead of snowballing into unseen territory.</li>
+    <li><strong>Why that matters (Sample Support):</strong> A learner cannot infer how to recover from off-track states that never appeared in the demonstrations; without sample coverage around the edges of the expert path, errors compound quadratically with run length.</li>
     <li><strong>Simple picture:</strong> Picture learning to ride a bicycle by watching a pro ride in a dead-straight line: the first tiny wobble leans you sideways into a tilt the pro never showed, so you have no idea how to steer back upright unless someone teaches you how to recover from wobbles.</li>
     <li><strong>What would prove this wrong:</strong> If adding more flawless expert runs reduces long-horizon drift failures just as fast as adding interactive recovery interventions at the learner&#x27;s own drifted states, then state-coverage shift is not the primary slowest step.</li>
   </ol>
@@ -210,7 +210,7 @@
   <ul><li><code>2026-11-29</code> · <strong>Baseline</strong> (Course Anchor) — Baseline mechanism pinned from Optimal Control (sample_support).</li></ul>
   <p><a href="../watchlist.html">Open all Open Risks &amp; Evidence Notes →</a></p>
 </section></main>
-  <footer>Frontier Signal Atlas · Draft — awaiting human review.</footer>
+  <footer><div>Frontier Signal Atlas · Draft — awaiting human review.</div><div style="margin-top:8px;font-size:12px;opacity:.85"><a href="../workbench.html">Review Desk</a> · <a href="../watchlist.html">Open Risks</a> · <a href="../opportunities.html">Stress Tests</a> · <a href="../prototypes.html">Live Demos</a> · <a href="../vision.html">Vision</a> · <a href="../digest.html">Summary</a> · <a href="../graph.html">Topic Map</a> · <a href="../search.html">Search</a> · <a href="../fleet.html">Course Library</a> · <a href="../opportunities-radar.html">2027–2031 Outlook</a> · <a href="../studio.html">Practice Studio</a> · <a href="../os/index.html">Workspace</a></div></footer>
   <script src="../labs.js"></script>
 </body>
 </html>

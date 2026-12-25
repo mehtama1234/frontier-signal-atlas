@@ -12,9 +12,9 @@
 <body>
   <header class="topbar">
     <a class="brand" href="../index.html">Frontier Signal Atlas</a>
-    <nav class="nav"><a href="../index.html" class="active">Themes</a><a href="../world-models.html" class="">World Models</a><a href="../matrix.html" class="">Compare Views</a><a href="../labs.html" class="">Interactive Demos</a><a href="../workbench.html" class="">Review Desk</a><a href="../watchlist.html" class="">Open Risks</a><a href="../opportunities.html" class="">Stress Tests</a><a href="../papers.html" class="">Papers</a><a href="../whitepapers.html" class="">Whitepapers</a><a href="../decks.html" class="">Slide Decks</a><a href="../prototypes.html" class="">Live Demos</a><a href="../vision.html" class="">Vision</a><a href="../digest.html" class="">Summary</a><a href="../course-bridge.html" class="">Course Guides</a><a href="../graph.html" class="">Topic Map</a><a href="../search.html" class="">Search</a><a href="../fleet.html" class="">Course Library</a><a href="../opportunities-radar.html" class="">2027–2031 Outlook</a><a href="../studio.html" class="">Practice Studio</a><a href="../os/index.html" class="">Workspace</a></nav>
+    <nav class="nav"><a href="../index.html" class="active">Themes</a><a href="../whitepapers.html" class="">Whitepapers</a><a href="../decks.html" class="">Slide Decks</a><a href="../labs.html" class="">Interactive Demos</a><a href="../world-models.html" class="">World Models</a><a href="../course-bridge.html" class="">Course Guides</a><a href="../matrix.html" class="">Compare Views</a><a href="../papers.html" class="">Papers</a></nav>
   </header>
-  <section class="hero"><div class="hero-inner"><p class="eyebrow">Scientific Discovery &amp; Structure Recovery · Missing Facts · Used in products</p>
+  <section class="hero"><div class="hero-inner"><p class="eyebrow">Scientific Discovery &amp; Structure Recovery · Information · Used in products</p>
 <h1>Sparse Symbolic &amp; Equation Discovery from Noisy Measurements</h1>
 <p class="lede">How can you pull a short, readable physical rule out of raw measurements instead of a black box you cannot inspect?</p></div></section>
   <main class="wrap"><div class="banner"><strong>Status:</strong> Draft — awaiting human review · Source: <strong>Dynamical Systems</strong> (full source read) · <a href="../workbench.html">Review in Review Desk →</a></div>
@@ -149,7 +149,7 @@
   <p class="eyebrow">Compare Three Views</p>
   <h2>University Research · Research Labs · Real-World Companies</h2>
   <div class="lens-grid">
-    <div class="lens"><h3>University Research</h3><p>Data-driven dynamical systems research pairs fixed candidate function libraries with sparsity-promoting regression (SINDy), control extensions (SINDYc), and weak-form integral formulations to recover compact governing equations from measured motion paths without black-box neural weights.</p></div>
+    <div class="lens"><h3>University Research</h3><p>Data-driven dynamical systems research pairs fixed candidate function libraries with sparsity-promoting regression (Sparse equation search), control extensions (SINDYc), and weak-form integral formulations to recover compact governing equations from measured trajectories without black-box neural weights.</p></div>
     <div class="lens"><h3>Research Labs</h3><p>Scientific ML and control labs benchmark sparse symbolic discovery alongside physics-informed neural networks (PINNs), testing whether integral weak forms and ensembled thresholding can survive sensor noise, slow sampling, and unobserved actuation.</p></div>
     <div class="lens"><h3>Real-World Companies</h3><p>Engineering teams in fluid dynamics, chemical reactors, structural vibration, and model-based control deploy compact discovered equations where human-readable dynamics are required for safety inspection, setting studies, and motion path tuning.</p></div>
   </div>
@@ -167,11 +167,11 @@
 
 <section class="panel">
   <p class="eyebrow">Root-Cause Breakdown</p>
-  <h2>Five Steps Down to the Root Limit (Missing Facts)</h2>
+  <h2>Five Steps Down to the Root Limit (Information)</h2>
   <ol>
     <li><strong>What changed:</strong> Replace dense black-box next-step predictors with sparse regression over a curated menu of candidate basis terms, charging a penalty for every nonzero term kept in the rate-of-change equation.</li>
     <li><strong>Why it helps:</strong> Penalizing extra candidate terms prevents the fit from absorbing measurement noise into spurious coefficients, leaving only the small set of active terms that actually drive each state&#x27;s rate of change.</li>
-    <li><strong>Why that matters (Missing Facts):</strong> It confronts an information limit: raw motion paths carry finite signal-to-noise information, so estimating rates of change from noisy or slow samples—or omitting the true basis function from the menu—destroys identifiability of the underlying law.</li>
+    <li><strong>Why that matters (Information):</strong> It confronts an information limit: raw trajectories carry finite signal-to-noise information, so estimating rates of change from noisy or slow samples—or omitting the true basis function from the menu—destroys identifiability of the underlying law.</li>
     <li><strong>Simple picture:</strong> A chemist identifies an unknown syrup by tasting samples over time: instead of writing a ten-page essay about every trace, she keeps a rack of candidate extracts and charges herself a fee for each extract until only the three real ingredients remain.</li>
     <li><strong>What would prove this wrong:</strong> If adding realistic sensor noise or omitting a required nonlinear term from the candidate library causes sparse regression to drop true terms or select fake ones—even when training error stays small—then sparse library recovery fails without cleaner rates or a better library.</li>
   </ol>
@@ -193,10 +193,10 @@
     <li><strong>Common trap:</strong> Assumes a sparse equation that fits past measurements tightly must be the true physical law, or suggests just raising the sparsity penalty without checking sampling rate and library coverage.</li>
   </ul>
   <h3>Key Terms, Course Foundations &amp; Limits</h3>
-  <div class="table-wrap"><table><thead><tr><th>Term</th><th>Plain-English Meaning</th><th>Role in This Topic</th></tr></thead><tbody><tr><td><strong>SINDy (Sparse Identification of Nonlinear Dynamics)</strong></td><td>menu of blocks with a charge per block</td><td>Matches estimated state derivatives dX/dt to a candidate function library Theta(X) via sparsity-promoting regression (e.g., sequential thresholded least squares or L1 penalty).</td></tr><tr><td><strong>Weak-form SINDy</strong></td><td>averaging over windows instead of raw noisy slopes</td><td>Replaces pointwise numerical derivatives with integral weak-form calculations so high-frequency measurement noise does not corrupt sparse PDE/ODE recovery.</td></tr><tr><td><strong>SINDYc (with control)</strong></td><td>adding outside nudges to the menu</td><td>Extends the candidate library with external actuation and feedback inputs to test whether omitted forcing explains an apparent autonomous equation.</td></tr></tbody></table></div>
+  <div class="table-wrap"><table><thead><tr><th>Term</th><th>Plain-English Meaning</th><th>Role in This Topic</th></tr></thead><tbody><tr><td><strong>Sparse equation search (Sparse Identification of Nonlinear Dynamics)</strong></td><td>menu of blocks with a charge per block</td><td>Matches estimated state derivatives dX/dt to a candidate function library Theta(X) via sparsity-promoting regression (e.g., sequential thresholded least squares or L1 penalty).</td></tr><tr><td><strong>Weak-form Sparse equation search</strong></td><td>averaging over windows instead of raw noisy slopes</td><td>Replaces pointwise numerical derivatives with integral weak-form calculations so high-frequency measurement noise does not corrupt sparse PDE/ODE recovery.</td></tr><tr><td><strong>SINDYc (with control)</strong></td><td>adding outside nudges to the menu</td><td>Extends the candidate library with external actuation and feedback inputs to test whether omitted forcing explains an apparent autonomous equation.</td></tr></tbody></table></div>
   <h4>Related Course Guides</h4>
-  <ul><li><a href="https://github.com/mehtama1234/eigensteve-concepts-research/blob/HEAD/analysis/deep/sindy.json" target="_blank" rel="noopener"><strong>Dynamical Systems</strong></a> — Documents the controlled Lorenz motion path recovery, explicit library/noise/derivative failure modes, weak-form SINDy and SINDYc citations, and the contrast with PINNs.</li></ul>
-  <p><strong>Where this evidence stops:</strong> Anchor demonstrates exact Lorenz recovery on a clean simulated motion path; real-world discovery remains bounded by library completeness, derivative noise, steady-system assumptions, and mandatory held-out motion path validation.</p>
+  <ul><li><a href="https://github.com/mehtama1234/eigensteve-concepts-research/blob/HEAD/analysis/deep/sindy.json" target="_blank" rel="noopener"><strong>Dynamical Systems</strong></a> — Documents the controlled Lorenz trajectory recovery, explicit library/noise/derivative failure modes, weak-form Sparse equation search and SINDYc citations, and the contrast with PINNs.</li></ul>
+  <p><strong>Where this evidence stops:</strong> Anchor demonstrates exact Lorenz recovery on a clean simulated trajectory; real-world discovery remains bounded by library completeness, derivative noise, steady-system assumptions, and mandatory held-out trajectory validation.</p>
 </section>
 
 <section class="panel">
@@ -205,7 +205,7 @@
   <ul><li><code>2026-11-29</code> · <strong>Baseline</strong> (Course Anchor) — Baseline mechanism pinned from Dynamical Systems (information).</li></ul>
   <p><a href="../watchlist.html">Open all Open Risks &amp; Evidence Notes →</a></p>
 </section></main>
-  <footer>Frontier Signal Atlas · Draft — awaiting human review.</footer>
+  <footer><div>Frontier Signal Atlas · Draft — awaiting human review.</div><div style="margin-top:8px;font-size:12px;opacity:.85"><a href="../workbench.html">Review Desk</a> · <a href="../watchlist.html">Open Risks</a> · <a href="../opportunities.html">Stress Tests</a> · <a href="../prototypes.html">Live Demos</a> · <a href="../vision.html">Vision</a> · <a href="../digest.html">Summary</a> · <a href="../graph.html">Topic Map</a> · <a href="../search.html">Search</a> · <a href="../fleet.html">Course Library</a> · <a href="../opportunities-radar.html">2027–2031 Outlook</a> · <a href="../studio.html">Practice Studio</a> · <a href="../os/index.html">Workspace</a></div></footer>
   <script src="../labs.js"></script>
 </body>
 </html>

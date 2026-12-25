@@ -6,7 +6,7 @@
 
 - **Trend ID**: `trend:efficient-multimodal-video-and-diffusion`
 - **Theme**: `efficient_ai_systems_and_hardware_codesign`
-- **Primary Anchor Source**: `mit-65940-efficient-ai-concepts-research/analysis/why-ladder/efficient-vit-and-diffusion-acceleration.json` (`sha256: 028e40e23d892557...`, `complete_source_read`)
+- **Primary Anchor Source**: `mit-65940-efficient-ai-concepts-research/analysis/why-ladder/efficient-vit-and-diffusion-acceleration.json` (`sha256: 03ea66e1f07a414d...`, `complete_source_read`)
 
 ## Three-Lens Triangulation (Academia · Industrial Lab · Industry)
 

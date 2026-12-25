@@ -21,9 +21,9 @@ Every whitepaper (`WP-00`–`WP-08`) and conference slide deck (`DECK-00`–`DEC
 | Code | Deck Title | Slides | PDF Pages | Max Bullet Words | Truncations | Speaker Notes | Clichés | Verdict |
 |---|---|---:|---:|---:|---:|---:|---:|---|
 | **DECK-00** | Where Modern AI Breaks — And What Actually Fix | 16 | 16 (1:1) | 25w | 0 | 16/16 | 0 | **PASS** |
-| **DECK-01** | Why Extra Thinking Time Backfires Without an E | 11 | 11 (1:1) | 30w | 0 | 11/11 | 0 | **PASS** |
-| **DECK-02** | Why Fast AI Chips Spend Most of Their Time Wai | 11 | 11 (1:1) | 30w | 0 | 11/11 | 0 | **PASS** |
-| **DECK-03** | Why Faster Code Writing Slows Shipping Without | 11 | 11 (1:1) | 28w | 0 | 11/11 | 0 | **PASS** |
+| **DECK-01** | AtlasOS: Checkable Reasoning and Pinned Eviden | 11 | 11 (1:1) | 30w | 0 | 11/11 | 0 | **PASS** |
+| **DECK-02** | FabricOS: Cutting the Wait on Memory in Live A | 11 | 11 (1:1) | 30w | 0 | 11/11 | 0 | **PASS** |
+| **DECK-03** | AgentOS: Checked Code Changes and Safe Tool Us | 11 | 11 (1:1) | 28w | 0 | 11/11 | 0 | **PASS** |
 | **DECK-04** | Why Realistic Video Is Not Physics for Real Ro | 11 | 11 (1:1) | 30w | 0 | 11/11 | 0 | **PASS** |
 | **DECK-05** | Why Logging Failed Lab Runs Beats Scraping Mor | 11 | 11 (1:1) | 26w | 0 | 11/11 | 0 | **PASS** |
 | **DECK-06** | Why Profits Move From Base Models to Verificat | 12 | 12 (1:1) | 20w | 0 | 12/12 | 0 | **PASS** |

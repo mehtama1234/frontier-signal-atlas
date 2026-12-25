@@ -368,12 +368,7 @@
           "kicker": "Deep Dive",
           "title": "Exact Pass-or-Fail Checks Keep Reasoning Tied to Reality",
           "subtitle": "*AtlasOS Architecture Brief*",
-          "bullets": [
-            "Binding limit: the score drifts away from the real goal whenever a grader can be fooled by wording tricks.",
-            "This synthesis covers 2 core topics, 8 evidence-pinned trends, and 6 pinned research papers.",
-            "A exact, repeatable laptop simulation tests noisy grading against exact pass-or-fail filtering across 64 tries.",
-            "Every claim stays at `review_status: draft_awaiting_meaning_review` and `claims_allowed: false` until a human completes Meaning Review."
-          ],
+          "bullets": [],
           "visual": {
             "kind": "iso25d_pillar",
             "key": "verifiable-reasoning-and-data-flywheels"
@@ -599,12 +594,7 @@
           "kicker": "Deep Dive",
           "title": "Smaller Numbers and Grouped Users Cut the Chip's Wait for Data",
           "subtitle": "*FabricOS Architecture Brief*",
-          "bullets": [
-            "Binding limit: waiting for data to move across wires from memory to the math circuits.",
-            "This synthesis covers 2 core topics, 16 evidence-pinned trends, and 6 pinned research papers.",
-            "A exact, repeatable laptop simulation tests 16-bit versus 4-bit numbers and single-user versus 32-user serving.",
-            "Every claim stays at `review_status: draft_awaiting_meaning_review` and `claims_allowed: false` until a human completes Meaning Review."
-          ],
+          "bullets": [],
           "visual": {
             "kind": "iso25d_pillar",
             "key": "memory-bandwidth-serving-and-hardware-codesign"
@@ -834,12 +824,7 @@
           "kicker": "Deep Dive",
           "title": "Hard Permission Limits and Automatic Checks Keep Coding Agents Safe",
           "subtitle": "*AgentOS Architecture Brief*",
-          "bullets": [
-            "Binding limit: hard boundaries in software rules and tool permissions that machines must enforce automatically.",
-            "This synthesis covers 2 core topics, 10 evidence-pinned trends, and 8 pinned research papers.",
-            "A exact, repeatable laptop simulation tests human review alone against automatic rule checks and authority maps on 25 planted bugs.",
-            "Every claim stays at `review_status: draft_awaiting_meaning_review` and `claims_allowed: false` until a human completes Meaning Review."
-          ],
+          "bullets": [],
           "visual": {
             "kind": "iso25d_pillar",
             "key": "ai-native-software-factories-and-vericoding"

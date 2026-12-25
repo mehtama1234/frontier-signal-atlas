@@ -12,9 +12,9 @@
 <body>
   <header class="topbar">
     <a class="brand" href="../index.html">Frontier Signal Atlas</a>
-    <nav class="nav"><a href="../index.html" class="active">Themes</a><a href="../world-models.html" class="">World Models</a><a href="../matrix.html" class="">Compare Views</a><a href="../labs.html" class="">Interactive Demos</a><a href="../workbench.html" class="">Review Desk</a><a href="../watchlist.html" class="">Open Risks</a><a href="../opportunities.html" class="">Stress Tests</a><a href="../papers.html" class="">Papers</a><a href="../whitepapers.html" class="">Whitepapers</a><a href="../decks.html" class="">Slide Decks</a><a href="../prototypes.html" class="">Live Demos</a><a href="../vision.html" class="">Vision</a><a href="../digest.html" class="">Summary</a><a href="../course-bridge.html" class="">Course Guides</a><a href="../graph.html" class="">Topic Map</a><a href="../search.html" class="">Search</a><a href="../fleet.html" class="">Course Library</a><a href="../opportunities-radar.html" class="">2027–2031 Outlook</a><a href="../studio.html" class="">Practice Studio</a><a href="../os/index.html" class="">Workspace</a></nav>
+    <nav class="nav"><a href="../index.html" class="active">Themes</a><a href="../whitepapers.html" class="">Whitepapers</a><a href="../decks.html" class="">Slide Decks</a><a href="../labs.html" class="">Interactive Demos</a><a href="../world-models.html" class="">World Models</a><a href="../course-bridge.html" class="">Course Guides</a><a href="../matrix.html" class="">Compare Views</a><a href="../papers.html" class="">Papers</a></nav>
   </header>
-  <section class="hero"><div class="hero-inner"><p class="eyebrow">Physical AI, Control &amp; World Models · Missing Rare Cases · Early research</p>
+  <section class="hero"><div class="hero-inner"><p class="eyebrow">Physical AI, Control &amp; World Models · Sample Support · Early research</p>
 <h1>Train-Only Plug-in Visual Experts for Driving World-Action Models (DriveMoT)</h1>
 <p class="lede">How can a driving planner learn sharper road sense from raw video without adding extra delay on the road?</p></div></section>
   <main class="wrap"><div class="banner"><strong>Status:</strong> Draft — awaiting human review · Source: <strong>Frontier Signal Atlas</strong> (key sections read) · <a href="../workbench.html">Review in Review Desk →</a></div>
@@ -172,11 +172,11 @@
 
 <section class="panel">
   <p class="eyebrow">Root-Cause Breakdown</p>
-  <h2>Five Steps Down to the Root Limit (Missing Rare Cases)</h2>
+  <h2>Five Steps Down to the Root Limit (Sample Support)</h2>
   <ol>
-    <li><strong>What changed:</strong> DriveMoT adds a plug-in visual expert alongside a Mixture-of-Sequence-Networks (MoT) driving World Action Model that jointly denoises future video latents and ego motion paths; the expert aligns future planning representations with a frozen DINOv3 or metric-depth teacher during training and is removed at running a trained model because the backbone never reads it.</li>
-    <li><strong>Why it helps:</strong> Supervising future planning pieces against frozen DINOv3 semantics or metric depth injects dense geometric and object structure directly into the MoT backbone weights, letting 1,000 additional hours of unlabeled driving video without motion path labels lift NAVSIM navhard EPDMS from 41.0 to 43.9 (+7.1%) while keeping test-time planning wait time unchanged because the visual expert is omitted at deployment.</li>
-    <li><strong>Why that matters (Missing Rare Cases):</strong> It loosens the sample_support limit in driving World Action Models: labeled ego-motion path demonstrations are costly to collect and cover only a narrow slice of road scenes, whereas train-only frozen-teacher supervision converts raw unlabeled driving video into structured future planning representations without paying an running a trained model-time compute penalty.</li>
+    <li><strong>What changed:</strong> DriveMoT adds a plug-in visual expert alongside a Mixture-of-Sequence-Networks (MoT) driving World Action Model that jointly denoises future video latents and ego trajectories; the expert aligns future planning representations with a frozen DINOv3 or metric-depth teacher during training and is removed at running a trained model because the backbone never reads it.</li>
+    <li><strong>Why it helps:</strong> Supervising future planning pieces against frozen DINOv3 semantics or metric depth injects dense geometric and object structure directly into the MoT backbone weights, letting 1,000 additional hours of unlabeled driving video without trajectory labels lift NAVSIM navhard EPDMS from 41.0 to 43.9 (+7.1%) while keeping test-time planning wait time unchanged because the visual expert is omitted at deployment.</li>
+    <li><strong>Why that matters (Sample Support):</strong> It loosens the sample_support limit in driving World Action Models: labeled ego-trajectory demonstrations are costly to collect and cover only a narrow slice of road scenes, whereas train-only frozen-teacher supervision converts raw unlabeled driving video into structured future planning representations without paying an running a trained model-time compute penalty.</li>
     <li><strong>Simple picture:</strong> Extra visual prediction heads guide the robot network during training so it learns 3D object structure, then get removed at deployment so the robot reacts directly with zero extra delay.</li>
     <li><strong>What would prove this wrong:</strong> If removing the train-only plug-in visual expert while keeping the same MoT backbone and 1,000 additional hours of unlabeled driving video still raises NAVSIM navhard EPDMS from 41.0 to 43.9, or if zero-shot nuScenes and closed-loop HUGSIM planning fail to hold up under visual corruptions without keeping an running a trained model-time geometric checker like ReCoSplat active, then train-only visual supervision is not the active mechanism.</li>
   </ol>
@@ -210,7 +210,7 @@
   <ul><li><code>2026-12-13</code> · <strong>Baseline</strong> (University research) — Baseline mechanism pinned from DriveMoT (arXiv:2612.12541, Dec 2026): MoT driving WAM with train-only plug-in visual expert (DINOv3 or metric depth) omitted at running a trained model for zero added planning wait time; DriveMoT-DINO reaches 41.0 EPDMS (+7.6%) on NAVSIM navhard and 43.9 (+7.1%) with 1,000 additional hours of unlabeled driving video (sample_support).</li></ul>
   <p><a href="../watchlist.html">Open all Open Risks &amp; Evidence Notes →</a></p>
 </section></main>
-  <footer>Frontier Signal Atlas · Draft — awaiting human review.</footer>
+  <footer><div>Frontier Signal Atlas · Draft — awaiting human review.</div><div style="margin-top:8px;font-size:12px;opacity:.85"><a href="../workbench.html">Review Desk</a> · <a href="../watchlist.html">Open Risks</a> · <a href="../opportunities.html">Stress Tests</a> · <a href="../prototypes.html">Live Demos</a> · <a href="../vision.html">Vision</a> · <a href="../digest.html">Summary</a> · <a href="../graph.html">Topic Map</a> · <a href="../search.html">Search</a> · <a href="../fleet.html">Course Library</a> · <a href="../opportunities-radar.html">2027–2031 Outlook</a> · <a href="../studio.html">Practice Studio</a> · <a href="../os/index.html">Workspace</a></div></footer>
   <script src="../labs.js"></script>
 </body>
 </html>
