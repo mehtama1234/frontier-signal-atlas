@@ -100,7 +100,7 @@
 - What gets cheap to copy: simple text-blocking filters that only inspect surface wording.
 - Open gap: shared permission locks across teams of helpers and live misuse alerts inside allowed tools.
 
-> **Speaker Notes:** Security teams treat live tool permissions like bank controls—hard locks and signed logs become permanent company infrastructure.
+> **Speaker Notes:** Security teams treat live tool permissions like bank controls—hard locks and signed logs become permanent company core servers and tools.
 
 ---
 ## 9. Why Do Physical AI Startups Win With Soft-Touch Control Over Pretty Video?

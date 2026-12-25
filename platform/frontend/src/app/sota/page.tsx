@@ -158,7 +158,7 @@ export default function SotaLandscapePage() {
         <h1 style={{ margin: 0, fontSize: "1.65rem", fontFamily: "'Fraunces', Georgia, serif" }}>
           {loadingData
             ? "State-of-the-Art Research Map (Loading…)"
-            : `State-of-the-Art Research Map (${data.summary.total_themes} Themes · ${data.summary.total_subtopics} Subtopics)`}
+            : "Where Theory and Practice Clash — and the Mechanisms That Close the Gap"}
         </h1>
         <p style={{ margin: 0, maxWidth: "80ch", lineHeight: 1.55, opacity: 0.88 }}>
           Every topic below lays out the exact <strong>research problem</strong> (where theory and practice clash),
@@ -171,7 +171,7 @@ export default function SotaLandscapePage() {
             Course Library (Deep Dives) →
           </Link>
           <Link href="/constellation" className="sd-board-chip" style={{ textDecoration: "none" }}>
-            4-Layer Constellation →
+            Causal Connection Map →
           </Link>
           <Link href="/studio" className="sd-board-chip" style={{ textDecoration: "none" }}>
             Signal Desk Studio →
@@ -204,7 +204,7 @@ export default function SotaLandscapePage() {
                 aria-pressed={limitFilter === lim}
                 onClick={() => setLimitFilter(lim)}
               >
-                {lim === "all" ? "All 6 limits" : lim.replaceAll("_", " ")}
+                {lim === "all" ? "All limits" : lim.replaceAll("_", " ")}
               </button>
             ))}
           </div>
@@ -219,30 +219,28 @@ export default function SotaLandscapePage() {
                 aria-pressed={maturityFilter === mat}
                 onClick={() => setMaturityFilter(mat)}
               >
-                {mat === "all"
-                  ? `All (${data.summary.total_subtopics})`
-                  : `${mat} (${data.summary.maturity_counts[mat] ?? 0})`}
+                {mat === "all" ? "All stages" : mat}
               </button>
             ))}
           </div>
         </div>
       </header>
 
-      <section aria-label="20 SOTA Themes" style={{ display: "grid", gap: "0.65rem" }}>
+      <section aria-label="Frontier Research Themes" style={{ display: "grid", gap: "0.65rem" }}>
         <div style={{ display: "flex", justifyContent: "space-between", alignItems: "center", flexWrap: "wrap", gap: "0.5rem" }}>
-          <h2 style={{ margin: 0, fontSize: "1.05rem" }}>1. Choose a Theme ({data.themes.length} Topics)</h2>
+          <h2 style={{ margin: 0, fontSize: "1.05rem" }}>Choose a Frontier Theme</h2>
           <button
             type="button"
             className="sd-board-chip"
             aria-pressed={selectedThemeId === "all"}
             onClick={() => setSelectedThemeId("all")}
           >
-            Show all core themes ({visibleCount} subtopics)
+            Show all themes
           </button>
         </div>
 
         <div style={{ display: "grid", gridTemplateColumns: "repeat(auto-fit, minmax(230px, 1fr))", gap: "0.6rem" }}>
-          {data.themes.map((th, idx) => {
+          {data.themes.map((th) => {
             const active = selectedThemeId === th.id;
             return (
               <button
@@ -260,12 +258,6 @@ export default function SotaLandscapePage() {
                   gap: "0.35rem",
                 }}
               >
-                <div style={{ display: "flex", justifyContent: "space-between", alignItems: "baseline", gap: "0.4rem" }}>
-                  <span style={{ fontSize: "0.72rem", fontFamily: "var(--font-mono, monospace)", opacity: 0.7 }}>
-                    THEME {String(idx + 1).padStart(2, "0")}
-                  </span>
-                  <span style={{ fontSize: "0.72rem", opacity: 0.78 }}>{th.subtopics.length} subtopics</span>
-                </div>
                 <strong style={{ fontSize: "0.94rem", lineHeight: 1.3 }}>{th.title}</strong>
                 <span style={{ fontSize: "0.78rem", opacity: 0.78, lineHeight: 1.4 }}>{th.plain_question}</span>
               </button>
@@ -282,7 +274,7 @@ export default function SotaLandscapePage() {
         ) : (
           filteredThemes.length === 0 && (
             <div className="panel" style={{ padding: "1.25rem" }}>
-              No subtopics match the current filter. Try clearing the search box or switching to &ldquo;Show all core themes&rdquo;.
+              No subtopics match the current filter. Try clearing the search box or switching to &ldquo;Show all themes&rdquo;.
             </div>
           )
         )}
@@ -291,7 +283,7 @@ export default function SotaLandscapePage() {
           <div key={th.id} style={{ display: "grid", gap: "0.9rem" }}>
             <div className="panel" style={{ padding: "1rem 1.25rem", borderLeft: "4px solid var(--teal, #2dd4bf)" }}>
               <div style={{ fontSize: "0.74rem", textTransform: "uppercase", letterSpacing: "0.08em", opacity: 0.72 }}>
-                Theme · {th.subtopics.length} Subtopics Shown
+                Frontier Theme
               </div>
               <h2 style={{ margin: "0.2rem 0 0.35rem", fontSize: "1.35rem", fontFamily: "'Fraunces', Georgia, serif" }}>
                 {th.title}

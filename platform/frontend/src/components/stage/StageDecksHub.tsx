@@ -41,7 +41,7 @@ export default function StageDecksHub({
             style={{ fontSize: "12.5px", display: "inline-flex", alignItems: "center", gap: "6px" }}
           >
             <Presentation size={14} />
-            Distributable Stage Keynotes &amp; Pitch Deck ({stageDecks.length})
+            Distributable Stage Keynotes &amp; Pitch Deck
           </button>
           <button
             type="button"
@@ -50,7 +50,7 @@ export default function StageDecksHub({
             style={{ fontSize: "12.5px", display: "inline-flex", alignItems: "center", gap: "6px" }}
           >
             <Layers size={14} />
-            Conference Platform Tracks ({legacyDecks.length})
+            Conference Platform Tracks
           </button>
         </div>
 

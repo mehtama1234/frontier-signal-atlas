@@ -1,18 +1,18 @@
 {
   "slug": "deck-06-investor-and-enterprise-commercial-strategy",
-  "title": "Where Lasting Value Forms in Production AI",
-  "subtitle": "Why raw text generation is getting cheap, which bottlenecks hold enterprise budgets, and how to separate durable technology from hype.",
+  "title": "Why Profits Move From Base Models to Verification and Safety",
+  "subtitle": "Where lasting value forms as raw text generation becomes a commodity.",
   "opening": "Why raw text generation is getting cheap, which bottlenecks hold enterprise budgets, and how to separate durable technology from hype.",
   "slides": {
     "1": {
       "kicker": "Enterprise & Investor Briefing",
-      "title": "Where Lasting Value Forms in Production AI",
-      "subtitle": "Research and working tests turned into a clear decision tool.",
+      "title": "Why Profits Move From Base Models to Verification and Safety",
+      "subtitle": "Where lasting value forms as raw text generation becomes a commodity.",
       "bullets": [
-        "Maps the six physical and logical bottlenecks that decide whether AI works in production.",
-        "Pairs every technical claim with public sources and repeatable local checks.",
-        "Shows where enterprise budgets flow as basic text generation becomes cheap.",
-        "Draft briefing awaiting human review before external citation."
+        "Core shift: buyers stop paying for fluent demos and pay for checked, reliable results.",
+        "Every stalled production rollout traces back to one of six physical or logical walls.",
+        "Durable teams own the exact checker, memory layout, or safety vault — not just prompts.",
+        "All findings remain drafts awaiting independent human review."
       ],
       "speaker_notes": "Open with the main idea: many teams spend money on bigger models that do not fix what actually limits their system."
     },
@@ -66,12 +66,12 @@
       "title": "Five Product Lines Built on the Six Limits",
       "subtitle": "Each line targets a specific company budget and a failure it aims to reduce.",
       "bullets": [
-        "AtlasOS: research briefs tied to verified public sources and held for human review so claims stay accurate.",
-        "FabricOS: separates reading the prompt from writing the answer, and stores numbers in a compact form with fewer digits. Both cut the cost of chips waiting on memory.",
-        "AgentOS: locked tool permissions and automatic property checks to block unsafe code changes. A property check tests that code always keeps a stated rule.",
-        "World-Action OS and Autonomous Science OS: robot control checked against physics, and lab discovery guided by symmetry rules."
+        "Evidence & Verification: research briefs tied to verified public sources and held for human review so claims stay accurate.",
+        "Fast Memory & Chips: separates reading the prompt from writing the answer, and stores numbers in a compact form with fewer digits. Both cut the cost of chips waiting on memory.",
+        "Checked Code & Safe Tools: locked tool permissions and automatic property checks to block unsafe code changes. A property check tests that code always keeps a stated rule.",
+        "Safe Robotics & 3D Physics and Law-Guided Science: robot control checked against physics, and lab discovery guided by symmetry rules."
       ],
-      "speaker_notes": "Name all five platform plans: AtlasOS, FabricOS, AgentOS, World-Action OS and Autonomous Science OS. Show how each one maps to a different buyer's budget."
+      "speaker_notes": "Name all five platform plans: Evidence & Verification, Fast Memory & Chips, Checked Code & Safe Tools, Safe Robotics & 3D Physics and Law-Guided Science. Show how each one maps to a different buyer's budget."
     },
     "7": {
       "kicker": "Next three to five years (2026–2031)",
@@ -116,7 +116,7 @@
         "Interactive laptop simulations that test each bottleneck directly without needing a data center.",
         "Live review workflow that logs every objection and keeps unverified claims clearly separated."
       ],
-      "speaker_notes": "Show investors that the platform is already running end-to-end and every check can be reproduced locally."
+      "speaker_notes": "Show investors that the platform is already running full and every check can be reproduced locally."
     },
     "11": {
       "kicker": "Honest Limits",

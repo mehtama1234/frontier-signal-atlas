@@ -41,7 +41,7 @@ Every subtopic below connects one scientific limit to its concrete arithmetic an
 
 **Hard Limit:** Feedback or Delay (`feedback_or_delay`). Virtual generation takes milliseconds, quantum energy checks take hours, and physical furnace validation takes weeks.
 
-**What Proves It Wrong:** If over 80% of AI-proposed inorganic crystals baked cleanly on the first furnace try without quantum filtering or recipe tuning, synthesis would not be the slowest step.
+**What Proves It Wrong:** If over 80% of AI-proposed inorganic crystals baked cleanly on the first furnace try without quantum filtering or recipe tuning, synthesis would not be the bottleneck.
 
 **Pinned Source:** `frontier-signal-atlas` (`data/frontier-sources-2026.md`, SHA-256 `f16ae7a8c4d860eec49369705070b4253561046912f3c245ea0d72eb8c74a471`).
 
@@ -96,6 +96,6 @@ Over the next 3 to 5 years, scientific AI shifts from generating millions of unv
 
 ## 5. All Four Scientific AI Briefs Remain Unapproved Drafts Without Executed Wet-Lab or Clinical Trials
 
-1. **No Human-Approved Claims Yet (`claims_allowed: false`):** Tracked areas remain in `draft_awaiting_meaning_review` status until independent human review completes.
+1. **No Human-Approved Claims Yet (`claims_allowed: false`):** All sections remain in `draft_awaiting_meaning_review` status until independent human review completes.
 2. **No Clinical or Lab Safety Certification:** Computational shortlists and fast neural weather models do not replace wet-lab assays, clinical trials, or certified engineering solvers.
 3. **Anchor Repository:** Primary evidence is pinned to `frontier-signal-atlas`.

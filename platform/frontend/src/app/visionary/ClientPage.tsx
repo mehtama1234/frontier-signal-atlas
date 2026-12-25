@@ -95,7 +95,7 @@ export default function VisionaryClientPage() {
             cursor: "pointer",
           }}
         >
-          All Platforms ({visionaryCourses.reduce((a, c) => a + c.products.length, 0)} Products)
+          All Domains
         </button>
         {visionaryCourses.map((c) => {
           const active = platformFilter === c.repo;
@@ -115,7 +115,7 @@ export default function VisionaryClientPage() {
                 cursor: "pointer",
               }}
             >
-              {c.repo} ({c.products.length})
+              {c.repo}
             </button>
           );
         })}
@@ -143,9 +143,6 @@ export default function VisionaryClientPage() {
             }}
           >
             <div style={{ display: "flex", flexWrap: "wrap", gap: "6px", alignItems: "center" }}>
-              <span style={{ fontSize: "0.73rem", padding: "2px 8px", borderRadius: "999px", background: "#312e81", color: "#c7d2fe", fontWeight: 700 }}>
-                {p.code}
-              </span>
               <span style={{ fontSize: "0.73rem", padding: "2px 8px", borderRadius: "999px", background: "#1e293b", color: "#94a3b8", fontFamily: "monospace" }}>
                 {p.repo}
               </span>
@@ -165,7 +162,7 @@ export default function VisionaryClientPage() {
               </a>
               {p.hasStudio && (
                 <a href={`${p.pagesUrl}studio.html`} target="_blank" rel="noopener noreferrer" style={{ color: "#5eead4", textDecoration: "none", fontWeight: 600 }}>
-                  Open 5-Tab Studio ↗
+                  Open Interactive Studio ↗
                 </a>
               )}
             </div>

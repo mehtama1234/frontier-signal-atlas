@@ -1,4 +1,3 @@
-import { REPO_COUNTS } from "../../lib/repoCounts";
 import { ROOFLINEOS_ORIGIN } from "../CommandPalette";
 
 export type CountMode = "data" | "docs";
@@ -202,13 +201,14 @@ export function buildMissionSpecHandoffUrl(
 }
 
 export function buildPlatformPlanes(data: FloorPageData = DEFAULT_FLOOR_DATA): PlatformPlane[] {
+  void data;
   return [
     {
       id: "signal-desk-studio",
       name: "Signal-Desk Studio",
       repo: "frontier-signal-atlas",
       role: "Research, 3-Lens Triangulation & Human Meaning Review Control Plane",
-      metrics: `${data.constellationSummary.total_repos} repos · ${data.constellationSummary.total_packets} MML briefs · ${data.landscapeSummary.total_subtopics} subtopics`,
+      metrics: "Source-pinned proofs · 3-Lens map · Human review gate",
       href: "/studio",
       external: false,
     },
@@ -217,7 +217,7 @@ export function buildPlatformPlanes(data: FloorPageData = DEFAULT_FLOOR_DATA): P
       name: "RooflineOS",
       repo: "mit-65940-efficient-ai-concepts-research",
       role: "Hardware-Bounded Compilation, Preflight Gate & Governed Canary Rollout",
-      metrics: "5 hardware families · SQLite WAL audit ledger · ?handoff_b64= / ?drift_b64=",
+      metrics: "Hardware families · SQLite WAL audit ledger · ?handoff_b64= / ?drift_b64=",
       href: `${ROOFLINEOS_ORIGIN}/`,
       external: true,
     },
@@ -283,20 +283,21 @@ export function buildEvidenceRegister(data: FloorPageData = DEFAULT_FLOOR_DATA):
 }
 
 export function buildFloorStations(data: FloorPageData = DEFAULT_FLOOR_DATA): Station[] {
+  void data;
   return [
     {
       id: "constellation",
       num: "01",
       name: "Research Constellation",
       short: "Constellation",
-      repo: `${REPO_COUNTS.courseRepos} sibling repos`,
-      dataCount: `${data.constellationSummary.total_packets} MML briefs · ${data.constellationSummary.total_labs} labs`,
-      docsCount: `${REPO_COUNTS.courseRepos} course & systems repos`,
+      repo: "Foundational courses",
+      dataCount: "Plain-language proofs & CPU labs",
+      docsCount: "Course & systems foundations",
       fileRef: "scripts/build_course_constellation.py",
       href: "/studio",
       x: 34,
       y: 120,
-      summary: "Source-pinned 3-layer MML briefs, 6-limit SVG mental models, 5-rung Why-Ladders, and Zero-GPU verification labs.",
+      summary: "Source-pinned 3-layer MML briefs, physical-limit SVG mental models, 5-rung Why-Ladders, and Zero-GPU verification labs.",
     },
     {
       id: "landscape",
@@ -304,8 +305,8 @@ export function buildFloorStations(data: FloorPageData = DEFAULT_FLOOR_DATA): St
       name: "Frontier Landscape & AtlasOS",
       short: "Landscape",
       repo: "frontier-signal-atlas",
-      dataCount: `${data.landscapeSummary.total_topics} topics · ${data.landscapeSummary.total_subtopics} subtopics`,
-      docsCount: `${REPO_COUNTS.topics} topics · ${REPO_COUNTS.trends} trends`,
+      dataCount: "Problems, fixes & physical limits",
+      docsCount: "3-Lens frontier triangulation",
       fileRef: "data/taxonomy.json",
       href: "/landscape",
       x: 174,
@@ -332,7 +333,7 @@ export function buildFloorStations(data: FloorPageData = DEFAULT_FLOOR_DATA): St
       name: "RooflineOS Hardware Plane",
       short: "RooflineOS",
       repo: "mit-65940-efficient-ai",
-      dataCount: "5 hardware families · Preflight",
+      dataCount: "Hardware families · Preflight",
       docsCount: "Serving · Quant · Edge · Cluster · Visual",
       fileRef: "platform/backend/app/services/production_preflight.py",
       href: `${ROOFLINEOS_ORIGIN}/`,
@@ -362,7 +363,7 @@ export function buildFloorStations(data: FloorPageData = DEFAULT_FLOOR_DATA): St
       name: "Human Meaning Review Gate",
       short: "Human Gate",
       repo: "frontier-signal-atlas",
-      dataCount: `0 reviewed · ${REPO_COUNTS.trends} waiting`,
+      dataCount: "Drafts held for human review",
       docsCount: "Accept / Revise / Reject",
       fileRef: "platform/frontend/src/app/blind/ClientPage.tsx",
       href: "/blind",

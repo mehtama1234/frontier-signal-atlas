@@ -123,13 +123,13 @@ def build_keynote_deck(master_wp: dict[str, Any], whitepapers: list[dict[str, An
         {
             "number": 3,
             "layout": "chart",
-            "kicker": "Empirical Map · 94 Verified Trends",
+            "kicker": "Empirical Map · Six Enduring Walls",
             "title": "Where Modern AI Actually Hits Walls",
-            "subtitle": "Every one of our 94 trends bottoms out in one of six fundamental limits.",
+            "subtitle": "Every frontier bottleneck bottoms out in one of six fundamental physical or human limits.",
             "bullets": [
-                f"Information Bottleneck: {lc.get('information', 0)} trends · Waiting & Movement: {lc.get('waiting_or_movement', 0)} trends",
-                f"Feedback & Delay: {lc.get('feedback_or_delay', 0)} trends · Sample Support: {lc.get('sample_support', 0)} trends",
-                f"Hard Boundary Constraint: {lc.get('boundary_constraint', 0)} trends · Incentive / Proxy Gap: {lc.get('incentive_or_proxy_gap', 0)} trends",
+                "Information & Waiting: missing measurements and slow memory wires throttle compute",
+                "Feedback Delay & Sample Support: compounding errors and rare edge cases break rollouts",
+                "Boundary & Proxy Gaps: physical safety caps and gamed scores defeat blind scaling",
                 "Once you identify the wall, the right engineering mechanism becomes clear",
             ],
             "visual": {"kind": "limit_chart", "key": "limit_counts"},
@@ -252,7 +252,7 @@ def build_keynote_deck(master_wp: dict[str, Any], whitepapers: list[dict[str, An
             "number": 11,
             "layout": "three_lens",
             "kicker": "No Mixing Hype With Reality",
-            "title": "Three-Angle Reality Check Across All 94 Frontier Trends",
+            "title": "Three-Angle Reality Check: Proofs, Lab Recipes, and Live Failures",
             "subtitle": "Every claim separates university math proofs, research lab recipes, and live company failures.",
             "bullets": [
                 "Academia: math proofs, negative results, and exact physical or data limits",

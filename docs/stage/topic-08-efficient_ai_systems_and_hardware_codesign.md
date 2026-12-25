@@ -14,7 +14,7 @@ review_status: draft_awaiting_meaning_review
 - How hardware-aware compilers and edge patch search fit models onto tight chips.
 - Where split prompt-and-reply pools and 4-word drafting lower live serving bills.
 
-<!-- Speaker Notes: Welcome to Topic 8 on AI systems and hardware co-design. Across ten pinned subtopics, we examine why real chips stall on wire transfers, 256 KB working-memory walls, network wait times, and misleading speed averages. Every draft stays at claims_allowed: false until human review. -->
+<!-- Speaker Notes: Welcome to this session on AI systems and hardware co-design. Across these core mechanisms, we examine why real chips stall on wire transfers, 256 KB working-memory walls, network wait times, and misleading speed averages. Every draft stays at claims_allowed: false until human review. -->
 
 ---
 
@@ -180,7 +180,7 @@ review_status: draft_awaiting_meaning_review
 
 ---
 
-# Next 3–5 Years: Native Four-Digit Block Silicon Shifts the Slowest step to Cross-Rack Cables and Power
+# Next 3–5 Years: Native Four-Digit Block Silicon Shifts the Bottleneck to Cross-Rack Cables and Power
 
 - **Engineering Milestones:** Native 4-digit block-scaled training, split prompt-and-reply serving pools, fused chip compilers, and 2D matrix balancing will become standard defaults across AI clusters.
 - **Walls That Move Next:** Four-digit math and fused local blocks ease raw wire transfers (`waiting_or_movement`), shifting the main limit to cross-machine cable speed, power, and cooling (`boundary_constraint`).
@@ -202,17 +202,17 @@ review_status: draft_awaiting_meaning_review
 
 *Visual Cue: 2.5D Isometric Cutaway — $2M Annual GPU Fleet → 4-Digit + Split-Pool Optimizer → $1.2M Yearly Savings.*
 
-<!-- Speaker Notes: Every two-to-four-times reduction in wire traffic translates straight into fewer rented chips or battery-powered edge devices that previously could not run at all. Open serving stacks turn into cheap look-alikes basic setups, so durable value sits in automated hardware compilers, multi-node smoothness schedulers, and tight edge memory toolchains. -->
+<!-- Speaker Notes: Every two-to-four-times reduction in wire traffic translates straight into fewer rented chips or battery-powered edge devices that previously could not run at all. Open serving stacks commoditize basic setups, so durable value sits in automated hardware compilers, multi-node smoothness schedulers, and tight edge memory toolchains. -->
 
 ---
 
 # Scope Boundary: Draft Hardware Ratios Hold Only Inside Strict Load, Memory, and Detail Regimes
 
-- **No Human-Approved Production Claims (`claims_allowed: false`):** Tracked areas remain in `draft_awaiting_meaning_review` pending independent human verification.
+- **No Human-Approved Production Claims (`claims_allowed: false`):** All sections remain in `draft_awaiting_meaning_review` pending independent human verification.
 - **No Attached Live Cluster Runs:** Speedup ratios, the 256 KB working-memory wall, and step savings come from pinned course analyses and cited papers, not live runs here.
 - **No Universal Win Across All Loads:** Four-word drafting slows down at high load (`32+` users), and `Muon` requires careful multi-machine sharding.
 - **Pinned Anchor Repositories:**
   - `mit-65940-efficient-ai-concepts-research` (9 pinned Why-Ladder briefs)
   - `d2l-dive-into-deep-learning-concepts-research` (`mml/modern-optimization-from-sgd-to-muon.json`)
 
-<!-- Speaker Notes: Every tuning has a strict operating regime. Drafting loses at 32 or more users, random pruning loses on standard GPUs, and heavy 64x compression blurs tiny text. All ten subtopics remain gated at claims_allowed: false until human sign-off. Thank you. -->
+<!-- Speaker Notes: Every optimization has a strict operating regime. Drafting loses at 32 or more users, random pruning loses on standard GPUs, and heavy 64x compression blurs tiny text. All ten subtopics remain gated at claims_allowed: false until human sign-off. Thank you. -->

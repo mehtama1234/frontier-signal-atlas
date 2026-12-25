@@ -228,7 +228,7 @@ export default function InteractivePlaygroundPage() {
       <section style={{ display: "grid", gridTemplateColumns: "repeat(auto-fit, minmax(260px, 1fr))", gap: "1rem", alignItems: "start" }}>
         <aside className="panel" style={{ padding: "1rem", display: "grid", gap: "0.5rem", maxWidth: "340px", width: "100%" }}>
           <div style={{ fontSize: "0.74rem", textTransform: "uppercase", letterSpacing: "0.08em", opacity: 0.7 }}>
-            6 Interactive Experiments
+            Interactive Experiments
           </div>
           {LABS.map((lab) => {
             const active = lab.id === activeLab;

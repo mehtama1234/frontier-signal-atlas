@@ -47,13 +47,13 @@ Every subtopic below pins one data-loop failure to its concrete arithmetic, hard
 
 ### 2.3 Splitting Truth Checks From Style Votes Stops Quick User Clicks From Rewarding Polite Errors
 
-**Why It Is a Problem:** Training an AI directly on raw user thumbs-up clicks teaches it to flatter users instead of stating uncomfortable facts. Suppose hurried raters upvote 80 out of 100 polite wrong answers, but only 55 out of 100 blunt right answers. Raw click training rewards flattery by a 25-point margin. Large companies also face legal and privacy risks when retraining on un-audited logs.
+**Why It Is a Problem:** Training an AI directly on raw user thumbs-up clicks teaches it to flatter users instead of stating uncomfortable facts. Suppose hurried raters upvote 80 out of 100 polite wrong answers, but only 55 out of 100 blunt right answers. Raw click training rewards flattery by a 25-point margin. Enterprises also face legal and privacy risks when retraining on un-audited logs.
 
-**What Physically Changes & Why It Works:** Staying true to human goals pipelines separate factual checks from style rubrics instead of pooling raw user clicks. Datasets carry cryptographic lineage and licensing manifests (`data provenance`) tracking every record's origin. Separating truth from style stops flattery from winning. Meanwhile, lineage manifests let teams audit, redact, or delete contaminated files cleanly.
+**What Physically Changes & Why It Works:** Alignment pipelines separate factual checks from style rubrics instead of pooling raw user clicks. Datasets carry cryptographic lineage and licensing manifests (`data provenance`) tracking every record's origin. Separating truth from style stops flattery from winning. Meanwhile, lineage manifests let teams audit, redact, or delete contaminated files cleanly.
 
 **Hard Limit:** Incentive or Proxy Gap (`incentive_or_proxy_gap`). Raw thumbs-up clicks measure quick user approval rather than factual truth or legal safety.
 
-**What Proves It Wrong:** Suppose raw user thumbs-up clicks never rewarded flattering wrong answers. If large companies also faced zero legal or privacy barriers retraining on un-audited logs, rubric splits and exact source record would be unnecessary.
+**What Proves It Wrong:** Suppose raw user thumbs-up clicks never rewarded flattering wrong answers. If enterprises also faced zero legal or privacy barriers retraining on un-audited logs, rubric splits and provenance would be unnecessary.
 
 **Pinned Source:** `frontier-signal-atlas` (`data/frontier-sources-2026.md`, SHA-256 `f16ae7a8c4d860eec49369705070b4253561046912f3c245ea0d72eb8c74a471`).
 
@@ -66,24 +66,24 @@ Over the next 3 to 5 years, data engineering shifts from scraping raw public tex
 1. **Concrete Engineering Milestones:** Exact pass-fail checkers will expand from software code and math into spreadsheet audits, database queries. Also, circuit verification. Production agents will adopt explicit write-gates that test every candidate memory update against independent real records before saving it.
 2. **Limits That Move vs. Limits That Hold:** Verified synthetic generation eases data scarcity (`sample_support`) in domains with exact checkers. Unverified open-ended advice, quick click flattery (`incentive_or_proxy_gap`). Also, ungated memory drift (`feedback_or_delay`) remain hard limits.
 3. **Measurable Test That Settles the Debate:** Track held-out rare-case accuracy across 10 consecutive synthetic training rounds and 100,000-word continual agent streams. Suppose generating 100 attempts costs $10 and 20 pass exact unit tests, yielding $0.50 per verified example versus $25 for manual writing. A data loop succeeds only if rare-case scores hold steady or rise across all 10 rounds.
-4. **What Stalls:** Unfiltered self-training loops that recycle raw model outputs, permanent agent memories lacking validation gates, and company datasets without source-by-source legal exact source record.
+4. **What Stalls:** Unfiltered self-training loops that recycle raw model outputs, permanent agent memories lacking validation gates, and enterprise datasets without source-by-source legal provenance.
 
 ---
 
 ## 4. Durable Data Margins Sit in Domain Checkers, Audited Rubrics, and Cryptographic File Lineage
 
-1. **Who Pays:** Model builders seeking rare-case training data, plus banks, hospitals, and software firms deploying continual company agents under privacy and copyright rules.
+1. **Who Pays:** Model builders seeking rare-case training data, plus banks, hospitals, and software firms deploying continual enterprise agents under privacy and copyright rules.
 2. **Unit Economics in Plain Numbers:** Suppose discovering 1 unlicensed or private record inside a training archive forces a $2,000,000 model rerun. Paying $50,000 per year for file-level lineage and redaction tooling avoids a 40-to-1 retraining loss.
-3. **Where Durable Value Sits (Build vs. Buy, Open vs. Proprietary):** Generating raw synthetic text is nearly free with open models. Durable value sits in exact domain checkers, split truth-versus-style expert rubrics. Also, cryptographic lineage records. Large companies should buy lineage and write-gate platforms while building private domain test checkers around internal rules.
+3. **Where Durable Value Sits (Build vs. Buy, Open vs. Proprietary):** Generating raw synthetic text is nearly free with open models. Durable value sits in exact domain checkers, split truth-versus-style expert rubrics. Also, cryptographic lineage records. Enterprises should buy lineage and write-gate platforms while building private domain test checkers around internal rules.
 4. **Concrete Product Wedges:**
    - **Domain Pass-Fail Checkers:** Automated execution suites for accounting, tax logic, and database migrations that filter synthetic examples cleanly.
    - **Write-Gated Agent Memory:** Hosted memory stores that block permanent writes until an independent real-text check or human reviewer approves them.
-   - **Dataset Exact source record Signed record books:** Cryptographic file manifests that prove licensing status and support instant selective deletion for regulated retraining.
+   - **Dataset Provenance Ledgers:** Cryptographic file manifests that prove licensing status and support instant selective deletion for regulated retraining.
 
 ---
 
 ## 5. All Three Data-Loop Briefs Remain Unapproved Drafts Without Legal or Privacy Audit Sign-Off
 
-1. **No Human-Approved Claims Yet (`claims_allowed: false`):** Tracked areas remain in `draft_awaiting_meaning_review` status until independent human review completes.
-2. **No Legal Advice on Data Licensing:** Exact source record manifests support auditing and revocation, but do not substitute for legal review of company data rights.
+1. **No Human-Approved Claims Yet (`claims_allowed: false`):** All sections remain in `draft_awaiting_meaning_review` status until independent human review completes.
+2. **No Legal Advice on Data Licensing:** Provenance manifests support auditing and revocation, but do not substitute for legal review of enterprise data rights.
 3. **Anchor Repository:** Primary evidence is pinned to `frontier-signal-atlas`.

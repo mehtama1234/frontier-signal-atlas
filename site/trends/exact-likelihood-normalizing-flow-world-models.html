@@ -11,12 +11,12 @@
 <body>
   <header class="topbar">
     <a class="brand" href="../index.html">Frontier Signal Atlas</a>
-    <nav class="nav"><a href="../index.html" class="active">Themes</a><a href="../world-models.html" class="">World Models Radar</a><a href="../matrix.html" class="">3-Lens Matrix</a><a href="../labs.html" class="">Interactive Labs</a><a href="../workbench.html" class="">Review Workbench</a><a href="../watchlist.html" class="">Watchlist</a><a href="../opportunities.html" class="">Collision Bets</a><a href="../papers.html" class="">Papers</a><a href="../whitepapers.html" class="">Whitepapers</a><a href="../decks.html" class="">Conference Decks</a><a href="../prototypes.html" class="">Prototypes</a><a href="../vision.html" class="">Vision</a><a href="../digest.html" class="">Digest</a><a href="../course-bridge.html" class="">Course Portal</a><a href="../graph.html" class="">Concept Graph</a><a href="../search.html" class="">Master Search</a><a href="../fleet.html" class="">Course Hub</a><a href="../opportunities-radar.html" class="">2027-2031 Radar</a><a href="../studio.html" class="">Studio</a><a href="../os/index.html" class="">Interactive Studio</a></nav>
+    <nav class="nav"><a href="../index.html" class="active">Themes</a><a href="../world-models.html" class="">World Models Radar</a><a href="../matrix.html" class="">3-Lens Matrix</a><a href="../labs.html" class="">Zero-GPU Labs</a><a href="../workbench.html" class="">Review Workbench</a><a href="../watchlist.html" class="">Watchlist</a><a href="../opportunities.html" class="">Collision Bets</a><a href="../papers.html" class="">Papers</a><a href="../whitepapers.html" class="">Whitepapers</a><a href="../decks.html" class="">Conference Decks</a><a href="../prototypes.html" class="">Prototypes</a><a href="../vision.html" class="">Vision</a><a href="../digest.html" class="">Digest</a><a href="../course-bridge.html" class="">Course Bridge</a><a href="../graph.html" class="">Concept Graph</a><a href="../search.html" class="">Master Search</a><a href="../fleet.html" class="">Fleet Launcher</a><a href="../opportunities-radar.html" class="">2027-2031 Radar</a><a href="../studio.html" class="">Studio</a><a href="../os/index.html" class="">OS Studio</a></nav>
   </header>
-  <section class="hero"><div class="hero-inner"><p class="eyebrow">World-Model Evaluation, Physics Verification &amp; Deployment Economics · Information · emerging</p>
+  <section class="hero"><div class="hero-inner"><p class="eyebrow">World-Model Evaluation, Physics Verification &amp; Deployment Economics · Missing Facts · emerging</p>
 <h1>Exact-Likelihood Normalizing Flows as Probabilistic World Models</h1>
 <p class="lede">Why does being able to score how believable a predicted future is—not just draw one—matter for safe planning?</p></div></section>
-  <main class="wrap"><div class="banner"><strong>Review Gate:</strong> <code>draft_awaiting_meaning_review</code> · <code>claims_allowed: false</code> · Pinned source: UPenn CIS 6280 — World Models · <code>analysis/why-ladder/st-normalizing-flows-world-models.json</code> (<code>sha256: 717427433a29…</code>, complete_source_read) · <a href="../workbench.html">Review in Workbench →</a></div>
+  <main class="wrap"><div class="banner"><strong>Review Gate:</strong> <code>draft_awaiting_meaning_review</code> · <code>claims_allowed: false</code> · Pinned source: <code>upenn-cis6280-world-models-concepts-research/analysis/why-ladder/st-normalizing-flows-world-models.json</code> (<code>sha256: 717427433a29…</code>, complete_source_read) · <a href="../workbench.html">Review in Workbench →</a></div>
 
 <section class="panel">
   <p class="eyebrow">Bespoke 2.5D Coffee &amp; Cream Architectural Plates</p>
@@ -175,8 +175,8 @@
 </section>
 
 <section class="panel">
-  <p class="eyebrow">5-Rung Why-Ladder</p>
-  <h2>Down to the Fundamental Limit (Information)</h2>
+  <p class="eyebrow">Root-Cause Analysis</p>
+  <h2>Five Steps Down to the Root Limit (Missing Facts)</h2>
   <ol>
     <li><strong>What changed:</strong> Instead of approximating log-likelihood with variational bounds (VAEs) or giving up exact densities altogether (diffusion/GANs), Modern sequence network normalizing-flow world models stack invertible one-step-at-a-time blocks with triangular Jacobians and inverse-dynamics geometry shaping so every continuous state maps reversibly to a simple base noise space with an exact probability density.</li>
     <li><strong>Why it helps:</strong> Exact invertibility lets the world model both sample sharp multimodal future branches and compute the exact likelihood of any candidate next state in one pass, flagging out-of-distribution confident wrong guesses and preserving distinct physical branches without mode averaging.</li>
@@ -187,32 +187,32 @@
 </section>
 
 <section class="panel">
-  <p class="eyebrow">MML 3-Layer Plain-Language Brief</p>
-  <h2>Layer 1 — Everyday Words First</h2>
+  <p class="eyebrow">Plain-Language Explanation</p>
+  <h2>The Core Answer in Everyday Words</h2>
   <div class="chips"><span class="chip">draw</span><span class="chip">score</span><span class="chip">reverse</span><span class="chip">real</span><span class="chip">branch</span><span class="chip">check</span></div>
   <p><strong>Plain answer:</strong> Most video models can draw a crisp next frame, but they cannot easily score how believable a given future state really is. That blind spot lets a planner chase fake dream states that look neat yet could never happen. A reversible flow model solves this by linking every scene and simple random noise through a clean two-way map. Because every step can run in reverse, the model can both draw distinct branch futures and compute an exact belief score to check whether a planned state stays real.</p>
   <p><strong>What flips the answer:</strong> Exact scoring stops helping if the reversible layers are too rigid to represent sharp contact jumps or too slow to run inside a tight real-time control loop.</p>
-  <h3>Layer 2 — Familiar Analogy &amp; Transfer</h3>
+  <h3>Where This Applies — and Where It Stops</h3>
   <p><strong>Familiar situation:</strong> A bank-note inspector who can both print a security pattern and run any bill back through the exact optical scanner to verify it is genuine, rather than an artist who can only sketch bills by eye.</p>
-  <p><strong>What the analogy does not preserve:</strong> A bank-note scanner checks against one fixed template, whereas a normalizing flow learns a continuous density over high-dimensional multimodal futures whose exact log-likelihood still depends on training-data coverage and noise augmentation.</p>
+  <p><strong>What the comparison does not preserve:</strong> A bank-note scanner checks against one fixed template, whereas a normalizing flow learns a continuous density over high-dimensional multimodal futures whose exact log-likelihood still depends on training-data coverage and noise augmentation.</p>
   <p><strong>Transfer puzzle:</strong> A robotic manipulation planner uses a learned simulator to search for push trajectories. Sometimes the search finds a bizarre action sequence where the simulator hallucinates the block teleporting into the goal. Explain how an exact-likelihood reversible world model helps catch this exploit compared to a sample-only generator.</p>
   <ul>
     <li><strong>Strong:</strong> Explains that sample-only generators cannot cheaply evaluate the exact density of a candidate state transition, allowing optimizers to exploit unsupported confident wrong guesses; an invertible normalizing-flow world model computes exact transition likelihoods in one pass so low-density teleportation states are flagged and rejected.</li>
     <li><strong>Partial:</strong> Notes that reversible models give an exact score for how plausible a state is, but does not connect that score to preventing planner model-exploitation.</li>
     <li><strong>Misconception:</strong> Claims any generative model with lower visual FID will automatically stop planners from exploiting physically impossible transitions.</li>
   </ul>
-  <h3>Layer 3 — Precise Terms, Course Anchors &amp; Scope Limits</h3>
+  <h3>Technical Terms, Course Foundations &amp; Scope Limits</h3>
   <div class="table-wrap"><table><thead><tr><th>Term</th><th>Plain Anchor</th><th>Technical Role</th></tr></thead><tbody><tr><td><code>Normalizing Flow (Exact Change of Variables)</code></td><td>A clean two-way map that can both draw futures and compute an exact belief score</td><td>Uses invertible transformations with tractable triangular Jacobians (TARFlow, STARFlow, STARFlow-V) to compute exact continuous log-likelihoods.</td></tr><tr><td><code>Noise-Augmented Likelihood &amp; Tweedie Denoising</code></td><td>Adding tiny blur during training and cleaning it cleanly at output so exact scoring works on real images</td><td>Stabilizes continuous flow training on high-dimensional visual curved surfaces, achieving FID 2.40 (STARFlow) and VBench 78.67/79.70 (STARFlow-V).</td></tr><tr><td><code>Normalizing Flow World Model (NFWM)</code></td><td>Shaping the reversible map with action rules so planning avoids fake states</td><td>Adds inverse-dynamics geometry shaping, raising Push-T success from 34% to 86% and Flappy Bird 6-step collision readout to 0.97 vs. 0.05–0.07.</td></tr></tbody></table></div>
-  <h4>Course Anchors</h4>
-  <ul><li><a href="https://github.com/mehtama1234/upenn-cis6280-world-models-concepts-research/blob/HEAD/analysis/why-ladder/st-normalizing-flows-world-models.json" target="_blank" rel="noopener">UPenn CIS 6280 — World Models · <code>analysis/why-ladder/st-normalizing-flows-world-models.json</code></a> — Covers the full 90-slide CIS 6280 special topic on TARFlow, STARFlow, STARFlow-V, STARFlow2, and NFWM benchmarks.</li></ul>
+  <h4>Course-Repo Anchors</h4>
+  <ul><li><a href="https://github.com/mehtama1234/upenn-cis6280-world-models-concepts-research/blob/HEAD/analysis/why-ladder/st-normalizing-flows-world-models.json" target="_blank" rel="noopener"><code>upenn-cis6280-world-models-concepts-research/analysis/why-ladder/st-normalizing-flows-world-models.json</code></a> — Covers the full 90-slide CIS 6280 special topic on TARFlow, STARFlow, STARFlow-V, STARFlow2, and NFWM benchmarks.</li></ul>
   <p><strong>Scope limits:</strong> Anchor CIS 6280 Special Topic slides ground STARFlow (FID 2.40), STARFlow-V (VBench 78.67/79.70), and NFWM (Push-T 34%-&gt;86%, Flappy Bird 0.97) numbers, while large-scale 3D/4D and physical-robot deployment of normalizing flows remains early.</p>
 </section>
 
 <section class="panel">
   <p class="eyebrow">Signal Timeline</p>
   <h3>Pinned Evidence Signals</h3>
-  <ul><li><code>2026-11-29</code> · <strong>baseline</strong> (course_anchor) — Baseline mechanism pinned from UPenn CIS 6280 — World Models (information).</li></ul>
-  <p><a href="../watchlist.html">Open full Watchlist &amp; Source Checks →</a></p>
+  <ul><li><code>2026-11-29</code> · <strong>baseline</strong> (course_anchor) — Baseline mechanism pinned from upenn-cis6280-world-models-concepts-research (information).</li></ul>
+  <p><a href="../watchlist.html">Open full Watchlist &amp; Signal Ledger →</a></p>
 </section></main>
   <footer>Frontier Signal Atlas · Research drafts awaiting human review.</footer>
   <script src="../labs.js"></script>

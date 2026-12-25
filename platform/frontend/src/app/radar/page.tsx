@@ -5,7 +5,7 @@ import RadarHub, { type FleetRepo, type RadarOpportunity, type UnifiedRecord } f
 export const metadata = {
   title: "2027–2031 Opportunity Radar & Cross-Course Master Search · Frontier Signal Atlas",
   description:
-    "Explore 10 cross-domain 2027–2031 commercial bets anchored to hard limits and disproof tests, search 316 records across 8 flagship courses, and launch any sibling course site.",
+    "Explore cross-domain 2027–2031 commercial bets anchored to hard physical limits and disproof tests, search across flagship courses, and launch any sibling course site.",
 };
 
 const OPPORTUNITIES: RadarOpportunity[] = [

@@ -43,7 +43,7 @@ export default function StageWhitepapersHub({
             style={{ fontSize: "12.5px", display: "inline-flex", alignItems: "center", gap: "6px" }}
           >
             <BookOpen size={14} />
-            Zero-Background Stage Whitepapers ({stageWhitepapers.length})
+            Zero-Background Stage Whitepapers
           </button>
           <button
             type="button"
@@ -52,7 +52,7 @@ export default function StageWhitepapersHub({
             style={{ fontSize: "12.5px", display: "inline-flex", alignItems: "center", gap: "6px" }}
           >
             <Layers size={14} />
-            5-Whys Pillar Compendium ({legacyWhitepapers.length})
+            First-Principles Pillar Compendium
           </button>
         </div>
 

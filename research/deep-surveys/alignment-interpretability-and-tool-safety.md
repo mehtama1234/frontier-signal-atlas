@@ -31,7 +31,7 @@
 - **Academia:** Stanford CS329H (Autumn 2026) and MIT 14.12 Game Theory prove that aggregating conflicting voter rankings into one scalar utility runs directly into Condorcet majority cycles and Arrow's impossibility limits.
 - **Industrial Lab:** Alignment labs are moving beyond single scalar Bradley-Terry reward models toward steerable system prompts, constitutional multi-objective specs, and preference-conditioned policies.
 - **Industry:** Global enterprise deployments hit friction when one default assistant tone satisfies neither terse developers, cautious legal teams, nor exploratory students.
-- **Gap Diagnosis:** Most post-training pipelines still assume human comparisons are noisy samples of one universal scalar utility, ignoring social-choice cycles that make a single averaged model unsatisfying to every subgroup.
+- **Gap Diagnosis:** Most post-training workflows still assume human comparisons are noisy samples of one universal scalar utility, ignoring social-choice cycles that make a single averaged model unsatisfying to every subgroup.
 - **Disproof Test:** When all users share single-peaked preferences along one shared axis (such as lower latency), a unique Condorcet winner exists and scalar ranking works cleanly.
 
 #### Feature Superposition, Sparse Autoencoders & Causal Activation Patching (`analysis/trends/superposition-saes-and-causal-patching.json`)
@@ -46,7 +46,7 @@
 - **Maturity:** `bottlenecked` | **Limit:** `boundary_constraint` | **Pinned Source:** `ai-safety-mechanistic-interp-concepts-research/analysis/why-ladder/adversarial-jailbreaks-and-defense-in-depth.json` (`sha256:b2f259918b01`)
 - **Academia:** Harvard CS 2881 (Fall 2026) shows that single-stream instruction/data mixing makes prompt injection structurally impossible to solve by refusal follow-up training alone, requiring deterministic capability boundaries and elicitation evals.
 - **Industrial Lab:** Safety labs pair refusal training with independent input/output classifiers, private held-out risk suites, and follow-up-trained or tool-assisted capability elicitation before weight release.
-- **Industry:** Enterprises connecting agents to email, Slack, and billing APIs keep suffering indirect prompt-injection leaks whenever they rely on system prompts instead of least-privilege sandboxes.
+- **Industry:** Enterprises connecting agents to email, Slack, and billing software connections keep suffering indirect prompt-injection leaks whenever they rely on system prompts instead of least-privilege sandboxes.
 - **Gap Diagnosis:** Teams treat zero-shot public refusal benchmarks as safety certificates, ignoring both benchmark contamination and the fact that an adaptive attacker or light follow-up training bypasses soft text guards unless hard execution locks sit outside the model.
 - **Disproof Test:** If all safety layers rely on the exact same base model without deterministic tool boundaries, one shared adversarial string bypasses every layer together.
 

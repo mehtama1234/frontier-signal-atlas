@@ -47,7 +47,7 @@ A tiny test slice swings wildly from pure chance, so reacting to raw small-slice
 
 ## Heavy Group Averaging Can Hide Sharp Local Outages When Subgroups Truly Differ
 <!-- section:boundary -->
-*The exact operational test that would disprove group-blended alarms and majority-vote action logs.*
+*The exact day-to-day test that would disprove group-blended alarms and majority-vote action logs.*
 
 - **What Changed:** Production reliability stacks combine group-blended slice checks, controlled cause-and-effect tests, provable single-best tuning checks, and majority-vote action logs.
 - **Direct Cause:** Blending small-slice counts toward the group average shrinks random noise without hiding real drops, while majority-vote action receipts ensure retries never execute an external payment or write twice.
@@ -69,9 +69,9 @@ A tiny test slice swings wildly from pure chance, so reacting to raw small-slice
 <!-- section:commercial -->
 *Engineering and operations leaders fund causal release checks and zero-drift state planes.*
 
-- **Who Buys:** Site reliability engineering teams, payment and order-processing platforms, company software release teams, and multi-region infrastructure operators.
-- **Winning Product Categories:** Statistically sound release-check platforms, safe-to-repeat action signed record books for automated agents, and causal incident tools that separate real bugs from random noise.
-- **Lasting Advantage vs. Commodity:** Basic threshold-alert dashboards turn into cheap look-alikes rapidly; reliability planes that eliminate both false rollbacks and duplicate external charges earn mission-critical budgets.
+- **Who Buys:** Site reliability engineering teams, payment and order-processing platforms, enterprise software release teams, and multi-region core servers and tools operators.
+- **Winning Product Categories:** Statistically sound release-check platforms, safe-to-repeat action ledgers for automated agents, and causal incident tools that separate real bugs from random noise.
+- **Lasting Advantage vs. Commodity:** Basic threshold-alert dashboards turn into cheap everyday tools rapidly; reliability planes that eliminate both false rollbacks and duplicate external charges earn mission-critical budgets.
 - **How Buyers Measure Value:** Buyers pay for fewer 3 a.m. false pages, zero duplicate customer charges or repeated external messages, and faster safe release cycles.
 
 *Draft under human review.*

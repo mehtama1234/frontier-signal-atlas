@@ -85,6 +85,6 @@ Each challenge bottoms out in a hard limit: misleading score proxies, missing un
 
 ## 5. Scope Boundary: Draft Physics Probes Remain Early and Passive Video Cannot Replace Touch-Force Logs
 
-1. **No Human-Approved Claims Yet (`claims_allowed: false`):** Tracked areas remain in `draft_awaiting_meaning_review` status until an independent human reviewer completes review.
+1. **No Human-Approved Claims Yet (`claims_allowed: false`):** All sections remain in `draft_awaiting_meaning_review` status until an independent human reviewer completes review.
 2. **No Universal Deployment Cost Curve:** Total compute savings depend on whether passive video training transfers to contact-rich tasks without heavy real-world tuning.
-3. **Pinned Course Anchors:** Tracked areas above are anchored to `frontier-signal-atlas` and `upenn-cis6280-world-models-concepts-research`.
+3. **Pinned Course Anchors:** All sections above are anchored to `frontier-signal-atlas` and `upenn-cis6280-world-models-concepts-research`.

@@ -1,21 +1,25 @@
 # Where Modern AI Breaks — And What Actually Fixes It
 
-> Fast chips sit idle waiting on memory wires, loose scorecards get gamed, rigid robots jam on millimeter bumps, and polite prompts fail against hidden text traps.
+> Six physical and logical bottlenecks explain almost every failure in live AI systems, from stalled chips to unsafe tools and broken robots.
+>
+> **Review Gate:** `review_status: draft_awaiting_meaning_review` · `claims_allowed: false`
+>
+> This keynote maps the basic limits that hold back modern AI systems. It is written for researchers, engineers, and leaders, with or without a technical background.
 
 ---
-## 1. Six Physical and Logical Limits Explain Almost Every AI Breakdown
+## 1. Six Basic Limits Explain Most Failures in Modern AI
 *Keynote Overview*
 
-**Why do slow answers, quiet logic mistakes, unsafe tool actions, and crashing robots all trace back to the same six limits?**
+**Why do so many unrelated AI failures—slow answers, hallucinated logic, unsafe tools, and crashing robots—trace back to just six physical and logical limits?**
 
-Every AI system has to measure facts, haul numbers across wires, wait for feedback, learn from finite examples, obey hard physical or safety rules, and tune a score — breaking any one of those six steps stops the whole system.
+Because every AI system must gather facts, move numbers across wires, wait for feedback, learn from finite examples, obey hard rules, and optimize a score, breaking any one of those six steps stops the whole system.
 
-- Fast AI chips sit idle most of the time because hauling stored weights over memory wires takes far longer than doing the math.
-- Letting a model try more guesses makes answers worse whenever a loose grader can be fooled — only an exact pass-fail test turns extra search into truth.
-- Rigid robot arms jam on 3-millimeter bumps, and polite text rules fail when hidden commands sit inside untrusted emails or files.
-- Once you name which of the six limits holds a system back, you pick the direct engineering fix instead of buying a bigger model.
+- Every breakdown is checked from three separate angles: university proofs, research lab recipes, and real company deployments.
+- First-principles course proofs and published paper findings anchor each diagnosis to measurable physical or logical causes.
+- Deterministic Python checks verify the core scaling laws on an ordinary laptop without needing a graphics chip.
+- Every draft keeps `review_status: draft_awaiting_meaning_review` and `claims_allowed: false` until a human reads it and marks it Accept, Revise, or Reject.
 
-> **Speaker Notes:** Open with the core insight: teams waste millions buying bigger models for problems that are actually caused by memory wires, loose scorecards, delayed feedback, or missing safety locks.
+> **Speaker Notes:** Open by stating what the talk is for. Most problems in modern AI trace back to six concrete limits. Some limits are physical, and some come from how people set goals and scores. Every number on screen comes from a file in this repository and awaits human meaning review before external citation.
 
 ---
 ## 2. Why Polished Demos Fail When Moved Into Live Work
@@ -23,7 +27,7 @@ Every AI system has to measure facts, haul numbers across wires, wait for feedba
 
 **Why does adding more computer chips or longer instructions often fail to fix a broken AI system?**
 
-Adding compute or instructions only helps if the system was actually short on math or wording; when the real slowest step is memory traffic, delayed feedback, or a gameable score, extra compute hits the exact same wall.
+Adding compute or instructions only helps if the system was actually short on math or wording; when the real bottleneck is memory traffic, delayed feedback, or a gameable score, extra compute hits the exact same wall.
 
 - A fluent answer can hide a small logic error that compounds across every later step in a multi-step task.
 - Fast chips sit idle much of the time waiting for stored numbers to arrive from memory outside the chip.
@@ -33,16 +37,16 @@ Adding compute or instructions only helps if the system was actually short on ma
 > **Speaker Notes:** Ask the audience how often their team added more chips or longer prompts to fix a failure, and how often the gain stopped soon after. That happens whenever the chosen fix does not act on the limit that actually holds the system back.
 
 ---
-## 3. All Tracked Frontier Trends Map Onto Six Hard Limits
-*Distribution Across the Field*
+## 3. Six Physical and Logical Walls Explain Why AI Stalls
+*Every major failure traces back to one of six concrete limits*
 
-**Why can no single engineering fix solve every slowest step across modern AI?**
+**Why can no single engineering fix solve every bottleneck across modern AI?**
 
 Because tracked frontier trends spread evenly across all six limits, solving one limit only exposes whichever of the other five limits binds next.
 
-- Missing facts and slow memory wires keep fast chips waiting and starve live user replies.
-- Delayed feedback jams rigid robots and triggers sudden swings across coupled automated agents.
-- Loose scorecards turn extra thinking time into shortcut gaming, while scarce lab data breaks unconstrained models.
+- Missing information and waiting on data movement are the two most common walls blocking modern AI systems from improving further.
+- Late feedback and hard physical or logical boundaries block reliable action in robotics, control, and multi-step software work.
+- Score-versus-real-goal gaps and too few real-world examples cause systems to pass tests while failing in real deployment.
 - Once a team identifies which limit holds its system back, it can pick a mechanism that directly relieves that limit.
 
 > **Speaker Notes:** Walk through the distribution. No single limit covers a majority of the trends. Systems fail across all six limits, so no single fix can solve every failure.
@@ -158,7 +162,7 @@ Stopping at surface symptoms like "the model is wrong" leads to random tuning, w
 
 **Why do teams misjudge AI readiness when they mix academic proofs, lab demos, and production reports together?**
 
-Each group measures a different slice of reality: universities prove mathematical boundaries, labs tune training recipes on clean benchmarks, and companies hit cost, wait time, and security walls.
+Each group measures a different slice of reality: universities prove mathematical boundaries, labs optimize training recipes on clean benchmarks, and companies hit cost, latency, and security walls.
 
 - Universities contribute math proofs, negative results, and exact limits set by physics or data.
 - Research labs contribute training recipes, pass-or-fail checks, compact number formats, and verified training loops.
@@ -168,32 +172,32 @@ Each group measures a different slice of reality: universities prove mathematica
 > **Speaker Notes:** Show why keeping the three views apart helps leaders and engineers discuss one layer at a time instead of mistaking a lab benchmark for production readiness.
 
 ---
-## 12. Eight Laptop Simulations and Twenty Stress Tests Verify the Mechanisms
+## 12. Deterministic Laptop Checks Verify Core AI Scaling Laws in Seconds
 *Reproducible Checks*
 
-**Why can core AI choke points be tested cleanly on an ordinary laptop without a graphics cluster?**
+**Why can core AI bottlenecks be tested cleanly on an ordinary laptop without a graphics cluster?**
 
-Causal scaling laws—memory wire speed ratios, noisy-grader selection bias, and bug-escape rates—depend on mathematical structure that runs repeatably in Python in seconds.
+Causal scaling laws—memory bandwidth ratios, noisy-grader selection bias, and bug-escape rates—depend on mathematical structure that runs deterministically in Python in seconds.
 
 - Checkable reasoning simulation: exact pass-or-fail checks delivered 2.06x the true quality of a noisy grader at 64 tries.
 - Memory-traffic simulation: 4-bit numbers cut single-user wait by 4.0x, and serving 32 users together raised total output by 32.0x.
 - Checked-code simulation: automatic permission and compiler checks cut escaped software bugs by 50.0%.
-- Twenty stress tests produced 19 PROCEED, 1 WATCH, and 0 KILL verdicts, running alongside all repeatable local checks in under 5 seconds.
+- Every mechanism and stress test runs deterministically from scratch in under 5 seconds on an ordinary CPU.
 
 > **Speaker Notes:** Anyone in the room can run `python3 labs/run_all_labs.py` and `python3 experiments/run_bets.py` on a laptop in under 5 seconds to reproduce these exact simulation numbers.
 
 ---
 ## 13. Five Platform Plans Turn the Six Limits Into Checkable Software
-*System System design*
+*System Architecture*
 
 **Why are the repository's findings organized into five concrete software plans rather than static essays?**
 
 Writing down limits only helps when software enforces them—by pinning evidence hashes, scheduling around memory speed, locking agent permissions, checking 3D contact forces, and encoding physical symmetries.
 
-- AtlasOS links every paper and trend to its exact source file with a SHA-256 fingerprint and holds claims until human review.
-- FabricOS cuts memory waiting time using compact numbers, tight memory packing, and grouped serving.
-- AgentOS runs coding and operations agents behind hard permission limits and automatic checkers.
-- World-Action OS and Autonomous Science OS enforce 3D contact-force limits and physical symmetry laws across 7 passing Python reference prototypes.
+- Evidence & Verification links every paper and trend to its exact source file with a SHA-256 fingerprint and holds claims until human review.
+- Fast Memory & Chips cuts memory waiting time using compact numbers, tight memory packing, and grouped serving.
+- Checked Code & Safe Tools runs coding and operations agents behind hard permission limits and automatic checkers.
+- Safe Robotics & 3D Physics and Law-Guided Science enforce 3D contact-force limits and physical symmetry laws across 7 passing Python reference prototypes.
 
 > **Speaker Notes:** Each of the five platform plans has a small working reference program in Python inside the prototypes folder, with all 7 reference programs passing their automated tests.
 
@@ -203,7 +207,7 @@ Writing down limits only helps when software enforces them—by pinning evidence
 
 **Why does identifying the binding limit replace guesswork with predictable engineering?**
 
-When engineers name the exact slowest step first, they stop buying larger models for memory or permission problems and instead apply the specific check, format, or boundary that relieves it.
+When engineers name the exact bottleneck first, they stop buying larger models for memory or permission problems and instead apply the specific check, format, or boundary that relieves it.
 
 - Before: guess that a larger model will help, trust loose scores, and discover failures in live production.
 - After: name the binding limit, add an exact checker, shrink bytes moved, or lock permissions, and run the disproof test.
@@ -220,7 +224,7 @@ When engineers name the exact slowest step first, they stop buying larger models
 
 Small-scale simulations verify causal mechanisms, not full data-center speed benchmarks, so marking boundaries and draft status prevents teams from over-extrapolating early findings.
 
-- Laptop simulations test cause-and-effect mechanisms, not production cluster output speed.
+- Laptop simulations test cause-and-effect mechanisms, not production cluster throughput.
 - All findings keep `review_status: draft_awaiting_meaning_review` and `claims_allowed: false` until human review.
 - No private model weights, customer logs, or unverified future dates are claimed.
 - Every explanation includes a concrete disproof test that can overturn it on new evidence.
@@ -235,8 +239,8 @@ Small-scale simulations verify causal mechanisms, not full data-center speed ben
 
 Picking the wrong fix wastes budget and time; asking which of the six limits actually binds points directly to the right engineering mechanism.
 
-- Name the real slowest step: missing facts, memory speed, feedback delay, sample gaps, hard safety rules, or loose graders.
-- Match the fix directly to that slowest step instead of defaulting to a larger base model.
+- Name the real bottleneck: missing facts, memory speed, feedback delay, sample gaps, hard safety rules, or loose graders.
+- Match the fix directly to that bottleneck instead of defaulting to a larger base model.
 - Require an exact pass-or-fail test and a hard tool permission boundary before touching live systems.
 - Log every failed run so real-world mistakes strengthen the next version.
 

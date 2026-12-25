@@ -14,7 +14,7 @@ review_status: draft_awaiting_meaning_review
 - Why bad control variables and tiny sample groups create false causal stories.
 - How automatic complexity penalties protect forecasts under noisy measurements.
 
-<!-- Speaker Notes: Welcome to Topic 18. Today we examine four mathematical laws that govern every AI program: lossless compression floors, provable best-answer bounds, cause-and-effect traps, and noisy measurement correction. Every slide starts from zero background. -->
+<!-- Speaker Notes: Welcome. Today we examine four mathematical laws that govern every AI program: lossless compression floors, provable best-answer bounds, cause-and-effect traps, and noisy measurement correction. Every slide starts from zero background. -->
 
 ---
 

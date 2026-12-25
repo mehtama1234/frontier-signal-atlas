@@ -14,7 +14,7 @@ review_status: draft_awaiting_meaning_review
 - How majority-vote logs and unique request tags stop double charges during retries.
 - How subgroup monitoring catches silent quality drops before customers notice.
 
-<!-- Speaker Notes: Welcome to Topic 19. Today we trace what happens when AI programs leave a single laptop and run across fast chips, multi-server clusters, real networks, and live customer traffic. Every slide starts from zero background. -->
+<!-- Speaker Notes: Welcome. Today we trace what happens when AI programs leave a single laptop and run across fast chips, multi-server clusters, real networks, and live customer traffic. Every slide starts from zero background. -->
 
 ---
 

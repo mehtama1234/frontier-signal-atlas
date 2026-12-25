@@ -156,7 +156,7 @@
         "key": "alignment-interpretability-and-tool-safety"
       },
       "timing_min": 2.5,
-      "speaker_notes": "Security teams treat live tool permissions like bank controls—hard locks and signed logs become permanent company infrastructure."
+      "speaker_notes": "Security teams treat live tool permissions like bank controls—hard locks and signed logs become permanent company core servers and tools."
     },
     {
       "number": 9,

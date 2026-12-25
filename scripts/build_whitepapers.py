@@ -437,7 +437,7 @@ def build_master_whitepaper(
             {"step": 5, "question": "What habit turns this map into reliable engineering?", "answer": "Pinning every claim to a real source file, pairing every explanation with a test that could prove it wrong, and waiting for human Meaning Review before trusting any claim."},
         ],
         "why_ladder": {
-            "what_changed": "Mapped frontier research, primary papers, university course proofs, and laptop verification experiments onto 6 plain physical and logical limits.",
+            "what_changed": "Mapped frontier AI, chip, robotics, software, and scientific systems — along with their underlying university proofs and CPU verification labs — onto six plain physical and logical limits.",
             "why_it_helps": "Naming the exact limit matches each failure to its real fix—exact pass-fail checks for loose scores, smaller stored numbers and batching for memory wires, and hard permission locks for safety boundaries—instead of blind scaling.",
             "why_that_matters": "Prevents wasted spending and silent failures by exposing the exact information, movement, delay, data, boundary, or scoring limit up front.",
             "fundamental_limit": "information",
@@ -613,7 +613,7 @@ def render_whitepaper_md(wp: dict[str, Any]) -> str:
         ])
 
     lines.extend([
-        "## What Real Measurements and Source Checks Show",
+        "## Evidence & Provenance Ledger",
         "",
         "| Pinned Source | SHA-256 (prefix) | Inspection Scope |",
         "|---|---|---|",
@@ -755,23 +755,14 @@ def main() -> int:
     idx_lines = [
         "# Frontier Signal Atlas — First-Principles Whitepapers",
         "",
-        "Every whitepaper below explains one major bottleneck in modern AI using plain everyday words, five-step root-cause analysis, and reproducible laptop tests. All drafts remain under human review (`claims_allowed: false`) until verified.",
+        "Evidence-pinned field guides written in plain everyday words with explicit 5-Whys chains and three-lens research matrices, held at `review_status: draft_awaiting_meaning_review` (`claims_allowed: false`) until human Meaning Review.",
         "",
-        "| Whitepaper | Root Wall | Architecture Focus |",
+        "| Whitepaper | Binding Limit | Platform North Star |",
         "|---|---|---|",
     ]
-    wall_names = {
-        "information": "Missing Facts & Checks",
-        "waiting_or_movement": "Waiting on Data Wires",
-        "feedback_or_delay": "Slow or Broken Feedback",
-        "sample_support": "Missing Rare Cases",
-        "boundary_constraint": "Hard Safety & Physical Rules",
-        "incentive_or_proxy_gap": "Wrong Scorecard",
-    }
     for wp in all_wps:
-        lim_human = wall_names.get(wp["fundamental_limit"], wp["fundamental_limit"])
         idx_lines.append(
-            f"| [{wp['title']}]({wp['slug']}.md) | {lim_human} | {wp['north_star_name']} |"
+            f"| [{wp['title']}]({wp['slug']}.md) | `{wp['fundamental_limit']}` | {wp['north_star_name']} |"
         )
     idx_lines.append("")
     (WP_DIR / "INDEX.md").write_text("\n".join(idx_lines), encoding="utf-8")

@@ -57,8 +57,8 @@ export default function LandscapeClientPage({ data }: LandscapeClientPageProps) 
         kicker="Frontier Map · Everyday Problems, Design Changes & Real-World Limits"
         title={
           <>
-            {data.summary.total_topics} research topics, {data.summary.total_subtopics} subtopics —{" "}
-            <em>every problem paired with its fix and physical limit</em>
+            Why Modern AI, Chips, and Control Systems Break —{" "}
+            <em>and the physical limit behind every real fix</em>
           </>
         }
         dek="A plain-language map of modern AI, chips, and control systems. See what breaks, what changed, why the fix works, and what test proves it wrong."
@@ -79,7 +79,7 @@ export default function LandscapeClientPage({ data }: LandscapeClientPageProps) 
             data-testid="landscape-limit-all"
             onClick={() => setSelectedLimit("all")}
           >
-            All Limits ({data.summary.total_subtopics})
+            All Limits
           </button>
           {Object.entries(LIMIT_LABELS).map(([key, label]) => (
             <button
@@ -89,7 +89,7 @@ export default function LandscapeClientPage({ data }: LandscapeClientPageProps) 
               data-testid={`landscape-limit-${key}`}
               onClick={() => setSelectedLimit(key)}
             >
-              {label} ({data.summary.limit_counts[key] ?? 0})
+              {label}
             </button>
           ))}
         </div>
@@ -112,16 +112,13 @@ export default function LandscapeClientPage({ data }: LandscapeClientPageProps) 
             value={selectedTopic}
             onChange={(e) => setSelectedTopic(e.target.value)}
           >
-            <option value="all">All {data.summary.total_topics} Frontier Topics</option>
+            <option value="all">All Frontier Topics</option>
             {data.topics.map((t) => (
               <option key={t.id} value={t.id}>
-                {t.title} ({t.subtopic_count})
+                {t.title}
               </option>
             ))}
           </select>
-          <Badge kind="count" label={`${matchingCount} matching subtopics`}>
-            {matchingCount}
-          </Badge>
         </div>
       </section>
 
@@ -129,13 +126,13 @@ export default function LandscapeClientPage({ data }: LandscapeClientPageProps) 
       <div className="courses-split">
         <aside className="courses-list panel" aria-label="Topics and subtopics" data-testid="landscape-tree">
           <div style={{ fontWeight: 700, marginBottom: "8px", fontSize: "13px" }}>
-            {filteredTopics.length} Topics · {matchingCount} Subtopics
+            Frontier Topics &amp; Mechanisms
           </div>
           <div className="courses-list-scroll" style={{ maxHeight: "76vh" }}>
             {filteredTopics.map((topic) => (
               <div key={topic.id} style={{ marginBottom: "10px" }}>
                 <div className="eyebrow" style={{ color: "var(--teal)", margin: "6px 2px 6px", fontWeight: 700 }}>
-                  {topic.title} ({topic.subtopics.length})
+                  {topic.title}
                 </div>
                 <div style={{ display: "flex", flexDirection: "column", gap: "5px" }}>
                   {topic.subtopics.map((sub) => {

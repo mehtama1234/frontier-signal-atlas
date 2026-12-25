@@ -14,7 +14,7 @@ review_status: draft_awaiting_meaning_review
 - Where learned video simulators break contact physics and real-time wait time budgets.
 - Commercial openings in warehouse robotics, driving validation, and 3D world models.
 
-<!-- Speaker Notes: Welcome to Topic 3: Physical AI, Control, and World Models. Here we use concrete arithmetic to trace what changes when an AI program controls real motors, vehicles, or interactive 3D worlds. Every slide preserves real SHA-256 pins and clear disproof tests. -->
+<!-- Speaker Notes: Welcome to Physical AI, Control, and World Models. Here we use concrete arithmetic to trace what changes when an AI program controls real motors, vehicles, or interactive 3D worlds. Every slide preserves real SHA-256 pins and clear disproof tests. -->
 
 ---
 

@@ -82,7 +82,7 @@ export default function CurriculumClientPage({ data }: { data: CurriculumPageDat
             Six Real-World Limits: <em>Step-by-Step Study Path</em>
           </>
         }
-        dek={`Groups ${data.totalRepos} courses, ${data.totalPackets} 5-step plain-language proofs (Why-Ladder), ${data.totalLabs} interactive laptop labs, and ${data.totalTopics} topics into six ordered units. Start with basic data limits and build up to self-checking software.`}
+        dek="Organizes foundational courses, plain-language proofs, laptop-ready verification labs, and frontier problems into six ordered units. Start with basic information limits and build up to self-checking software."
       />
 
       <div style={{ margin: "14px 0" }}>
@@ -113,11 +113,10 @@ export default function CurriculumClientPage({ data }: { data: CurriculumPageDat
             </span>
             <div style={{ display: "flex", flexWrap: "wrap", alignItems: "baseline", gap: "10px" }}>
               <strong style={{ fontSize: "1.15rem" }}>
-                {progress.completed} / {progress.total} Modules Reviewed ({progress.pct}%)
+                {progress.completed} / {progress.total} Units Reviewed ({progress.pct}%)
               </strong>
               <span className="mono muted" style={{ fontSize: "0.82rem" }}>
-                {data.totalRepos} courses · {data.totalPackets} proofs · {data.totalLabs} labs ·{" "}
-                {data.totalTopics} topics ({data.totalSubtopics} subtopics)
+                Ordered from fundamental data limits to closed-loop control
               </span>
             </div>
           </div>
@@ -251,10 +250,8 @@ export default function CurriculumClientPage({ data }: { data: CurriculumPageDat
                   fontSize: "0.8rem",
                 }}
               >
-                <span className="tag">{mod.packetCount} plain-language proofs</span>
-                <span className="tag">
-                  {mod.topics.length} research topics ({totalModuleSubtopics} subtopics)
-                </span>
+                <span className="tag">Plain-language proofs</span>
+                <span className="tag">Frontier mechanisms</span>
                 <span className="tag">{mod.rooflineFamily}</span>
               </div>
 
@@ -262,7 +259,7 @@ export default function CurriculumClientPage({ data }: { data: CurriculumPageDat
               {mod.repoNames.length > 0 && (
                 <div style={{ display: "grid", gap: "4px" }}>
                   <span className="mono muted" style={{ fontSize: "0.75rem", textTransform: "uppercase" }}>
-                    Linked Course Repositories
+                    Linked Courses
                   </span>
                   <div style={{ display: "flex", flexWrap: "wrap", gap: "6px" }}>
                     {mod.repoNames.map((repo) => (
@@ -290,8 +287,7 @@ export default function CurriculumClientPage({ data }: { data: CurriculumPageDat
                       <li key={topic.id}>
                         <Link href={`/conference?topic=${encodeURIComponent(topic.id)}`}>
                           {topic.title}
-                        </Link>{" "}
-                        <span className="mono muted">({topic.subtopicCount} subtopics)</span>
+                        </Link>
                       </li>
                     ))}
                   </ul>

@@ -132,7 +132,7 @@ export function StudioAnalyticsPanel({
       {
         id: "sha-pinning",
         label: "SHA-256 source pinning < 95%",
-        source: `Constellation manifest (${packets.length} briefs)`,
+        source: "Constellation manifest",
         op: "<",
         threshold: 95,
         latest: Math.round((withSha / total) * 100),
@@ -143,7 +143,7 @@ export function StudioAnalyticsPanel({
       {
         id: "disproof-coverage",
         label: "Explicit disproof test < 90%",
-        source: `Constellation manifest (${packets.length} briefs)`,
+        source: "Constellation manifest",
         op: "<",
         threshold: 90,
         latest: Math.round((withDisproof / total) * 100),

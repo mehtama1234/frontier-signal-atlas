@@ -11,7 +11,7 @@
 **Trends, courses and working checks turned into a review platform for companies.**
 
 - Plain-English research plus working check software for teams that run AI in production. First principles means reasoning from basic causes up.
-- tracked research across the field. 7 Python prototypes (Measured), all passing (Simulated). first-principles courses (Measured, counted on 2026-12-24).
+- Working Python prototypes and first-principles university course proofs verify each diagnosis offline.
 - Every claim points to a local source file by its verified public source, a code that changes when the file changes. Every claim waits for human review.
 - A free community edition brings people in. Paid company workspaces and programming interfaces would earn revenue (Planning estimate).
 
@@ -62,11 +62,10 @@
 
 **Each figure here is generated repeatably from local files.**
 
-- Source-pinned frontier analyses, university course foundations, and executive whitepapers paired with reproducible local verification experiments.
-- Reproducible laptop verification experiments and stress checks (Simulated).
-- Standalone system prototypes covering all five architecture plans (Simulated), with a local backend.
-- A Next.js studio with interactive views (Measured, counted on 2026-12-24).
-- A static site of 215 pages (Measured, counted on 2026-12-24). The interface test files hold automated tests (Measured, counted on 2026-12-24). The tests were not run for this count.
+- Evidence-pinned trend briefs, plain-language whitepapers, and presentation decks exported cleanly to PDF.
+- Deterministic laptop simulations and stress tests that run without a graphics chip.
+- Standalone Python prototypes covering all five platform plans behind a live FastAPI backend.
+- An interactive Next.js studio paired with a static web archive and automated interface checks.
 
 > **Speaker Notes:** Working proof carries more weight with investors than promises. Each item is in the repo and can be inspected now. Items labelled Assumed still need a fresh count.
 

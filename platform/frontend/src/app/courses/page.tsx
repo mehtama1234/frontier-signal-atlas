@@ -300,29 +300,29 @@ export default function CourseLibraryPage() {
         <h1 style={{ margin: "0.35rem 0 0.45rem", fontSize: "1.6rem" }}>
           {loadingData
             ? "Loading First-Principles Course Library…"
-            : `First-Principles Course Library (${knowledgeData.total_course_repos} Courses · ${corpus.length || knowledgeData.total_harvested_packets} Lessons)`}
+            : "Every Core Idea, Traced Down to the Physical Limit It Solves"}
         </h1>
         <p style={{ margin: 0, opacity: 0.85, maxWidth: "78ch", lineHeight: 1.5 }}>
           Direct cause-and-effect explanations in everyday words — no clichés, no jargon, no analogies. Keys: <code>1/2/3/4</code> switch views · <code>Space</code> reveals grading guide · <code>J/K</code> next/prev lesson.
         </p>
         <div style={{ marginTop: "0.65rem", display: "flex", flexWrap: "wrap", gap: "0.5rem", fontSize: "0.78rem" }}>
           <Link href="/landscape" style={{ padding: "0.22rem 0.6rem", borderRadius: "999px", border: "1px solid var(--border, #333)", textDecoration: "none" }}>
-            Full Topic Map (Core Topics · 95 Subtopics) ↗
+            Full Frontier Topic Map ↗
           </Link>
           <Link href="/studio" style={{ padding: "0.22rem 0.6rem", borderRadius: "999px", border: "1px solid var(--border, #333)", textDecoration: "none" }}>
-            Fleet Studio (/studio) ↗
+            Fleet Studio ↗
           </Link>
           <Link href="/visionary" style={{ padding: "0.22rem 0.6rem", borderRadius: "999px", border: "1px solid var(--border, #333)", textDecoration: "none" }}>
             Platform Visionary ↗
           </Link>
           <Link href="/constellation" style={{ padding: "0.22rem 0.6rem", borderRadius: "999px", border: "1px solid var(--border, #333)", textDecoration: "none" }}>
-            Bézier Constellation ↗
+            Causal Connection Map ↗
           </Link>
           <Link href="/playground" style={{ padding: "0.22rem 0.6rem", borderRadius: "999px", border: "1px solid var(--border, #333)", textDecoration: "none" }}>
-            6 SVG Simulators ↗
+            Interactive Limit Simulators ↗
           </Link>
           <Link href="/blind" style={{ padding: "0.22rem 0.6rem", borderRadius: "999px", border: "1px solid var(--border, #333)", textDecoration: "none" }}>
-            Human Meaning Review (/blind) ↗
+            Human Meaning Review ↗
           </Link>
         </div>
 
@@ -336,15 +336,15 @@ export default function CourseLibraryPage() {
               onChange={(e) => setCorpusQuery(e.target.value)}
               placeholder={
                 loadingData
-                  ? "Loading course corpus index…"
-                  : `Search all ${corpus.length} harvested packets across ${knowledgeData.total_course_repos} course repos (e.g. minimax, bellman, kuramoto, mpc)...`
+                  ? "Loading course index…"
+                  : "Search mechanisms, physical limits, or concepts (e.g. minimax, bellman, kuramoto, mpc)..."
               }
               style={{ width: "100%", padding: "0.45rem 0.7rem", borderRadius: "6px" }}
             />
           </div>
           {corpusMatches.length > 0 && (
             <div data-testid="corpus-search-results" style={{ padding: "0.65rem 0.85rem", borderRadius: "6px", border: "1px solid var(--border, #333)", display: "grid", gap: "0.35rem", fontSize: "0.82rem" }}>
-              <div style={{ opacity: 0.72 }}>Top {corpusMatches.length} matches across full {corpus.length}-packet corpus:</div>
+              <div style={{ opacity: 0.72 }}>Matching concepts across the course library:</div>
               {corpusMatches.map((m) => (
                 <a key={m.id} href={m.packet_url} target="_blank" rel="noopener noreferrer" style={{ display: "flex", flexWrap: "wrap", gap: "0.45rem", alignItems: "center" }}>
                   <strong>{m.title}</strong>
@@ -365,7 +365,7 @@ export default function CourseLibraryPage() {
               <div key={lim} style={{ padding: "0.5rem 0.65rem", borderRadius: "6px", border: "1px solid var(--border, #333)", fontSize: "0.75rem" }}>
                 <div style={{ fontWeight: 600, textTransform: "capitalize" }}>{lim.replaceAll("_", " ")}</div>
                 <div style={{ opacity: 0.75, marginTop: "2px" }}>
-                  Mastery: <strong>{pct}%</strong> ({b.strong}S/{b.partial}P/{b.misconception}M of {b.total})
+                  Mastery: <strong>{pct}%</strong>
                 </div>
               </div>
             );
@@ -375,7 +375,7 @@ export default function CourseLibraryPage() {
 
       {loadingData && (
         <section className="panel" data-testid="courses-loading" style={{ padding: "1.25rem 1.5rem", opacity: 0.8 }}>
-          Loading course repositories and 3-layer MML packets…
+          Loading course explanations and source proofs…
         </section>
       )}
 
@@ -393,7 +393,6 @@ export default function CourseLibraryPage() {
               >
                 <div style={{ display: "flex", justifyContent: "space-between", alignItems: "baseline", gap: "0.4rem" }}>
                   <strong style={{ fontSize: "0.92rem" }}>{c.title}</strong>
-                  <span style={{ fontSize: "0.74rem", opacity: 0.7 }}>{c.featured_count} pillars</span>
                 </div>
                 <div style={{ fontSize: "0.78rem", opacity: 0.78, marginTop: "0.2rem" }}>{c.subtitle}</div>
               </button>
@@ -596,7 +595,7 @@ export default function CourseLibraryPage() {
                 {matchingLab && (
                   <div style={{ padding: "0.75rem 0.9rem", borderRadius: "6px", border: "1px solid var(--border, #333)", fontSize: "0.86rem" }}>
                     <CheckCircle2 size={15} style={{ display: "inline", marginRight: "6px" }} />
-                    <strong>Verified Laptop Lab (<code>{matchingLab.lab_id}</code> · {matchingLab.passed ? "PASS" : "FAIL"}):</strong>{" "}
+                    <strong>Verified Zero-GPU Lab (<code>{matchingLab.lab_id}</code> · {matchingLab.passed ? "PASS" : "FAIL"}):</strong>{" "}
                     {matchingLab.takeaway}
                   </div>
                 )}

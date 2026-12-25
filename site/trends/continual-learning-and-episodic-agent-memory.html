@@ -11,12 +11,12 @@
 <body>
   <header class="topbar">
     <a class="brand" href="../index.html">Frontier Signal Atlas</a>
-    <nav class="nav"><a href="../index.html" class="active">Themes</a><a href="../world-models.html" class="">World Models Radar</a><a href="../matrix.html" class="">3-Lens Matrix</a><a href="../labs.html" class="">Interactive Labs</a><a href="../workbench.html" class="">Review Workbench</a><a href="../watchlist.html" class="">Watchlist</a><a href="../opportunities.html" class="">Collision Bets</a><a href="../papers.html" class="">Papers</a><a href="../whitepapers.html" class="">Whitepapers</a><a href="../decks.html" class="">Conference Decks</a><a href="../prototypes.html" class="">Prototypes</a><a href="../vision.html" class="">Vision</a><a href="../digest.html" class="">Digest</a><a href="../course-bridge.html" class="">Course Portal</a><a href="../graph.html" class="">Concept Graph</a><a href="../search.html" class="">Master Search</a><a href="../fleet.html" class="">Course Hub</a><a href="../opportunities-radar.html" class="">2027-2031 Radar</a><a href="../studio.html" class="">Studio</a><a href="../os/index.html" class="">Interactive Studio</a></nav>
+    <nav class="nav"><a href="../index.html" class="active">Themes</a><a href="../world-models.html" class="">World Models Radar</a><a href="../matrix.html" class="">3-Lens Matrix</a><a href="../labs.html" class="">Zero-GPU Labs</a><a href="../workbench.html" class="">Review Workbench</a><a href="../watchlist.html" class="">Watchlist</a><a href="../opportunities.html" class="">Collision Bets</a><a href="../papers.html" class="">Papers</a><a href="../whitepapers.html" class="">Whitepapers</a><a href="../decks.html" class="">Conference Decks</a><a href="../prototypes.html" class="">Prototypes</a><a href="../vision.html" class="">Vision</a><a href="../digest.html" class="">Digest</a><a href="../course-bridge.html" class="">Course Bridge</a><a href="../graph.html" class="">Concept Graph</a><a href="../search.html" class="">Master Search</a><a href="../fleet.html" class="">Fleet Launcher</a><a href="../opportunities-radar.html" class="">2027-2031 Radar</a><a href="../studio.html" class="">Studio</a><a href="../os/index.html" class="">OS Studio</a></nav>
   </header>
-  <section class="hero"><div class="hero-inner"><p class="eyebrow">Data Flywheels, Synthetic Data, Continual Learning &amp; Memory · Feedback / Delay · emerging</p>
+  <section class="hero"><div class="hero-inner"><p class="eyebrow">Data Flywheels, Synthetic Data, Continual Learning &amp; Memory · Slow Feedback · emerging</p>
 <h1>Continual Learning, Test-Time Training &amp; Episodic Agent Memory</h1>
 <p class="lede">Why can letting an AI save every lesson from its own work into permanent memory make it get worse over time?</p></div></section>
-  <main class="wrap"><div class="banner"><strong>Review Gate:</strong> <code>draft_awaiting_meaning_review</code> · <code>claims_allowed: false</code> · Pinned source: Frontier Signal Atlas · <code>data/frontier-sources-2026.md</code> (<code>sha256: f16ae7a8c4d8…</code>, selected_sections_read) · <a href="../workbench.html">Review in Workbench →</a></div>
+  <main class="wrap"><div class="banner"><strong>Review Gate:</strong> <code>draft_awaiting_meaning_review</code> · <code>claims_allowed: false</code> · Pinned source: <code>frontier-signal-atlas/data/frontier-sources-2026.md</code> (<code>sha256: f16ae7a8c4d8…</code>, selected_sections_read) · <a href="../workbench.html">Review in Workbench →</a></div>
 
 <section class="panel">
   <p class="eyebrow">Bespoke 2.5D Coffee &amp; Cream Architectural Plates</p>
@@ -170,8 +170,8 @@
 </section>
 
 <section class="panel">
-  <p class="eyebrow">5-Rung Why-Ladder</p>
-  <h2>Down to the Fundamental Limit (Feedback / Delay)</h2>
+  <p class="eyebrow">Root-Cause Analysis</p>
+  <h2>Five Steps Down to the Root Limit (Slow Feedback)</h2>
   <ol>
     <li><strong>What changed:</strong> Continual agent adaptation introduced explicit write-gates (such as the Settlement validation rule in TTT and review-gated episodic memory stores) instead of blindly persisting every self-generated update into weights or long-term memory.</li>
     <li><strong>Why it helps:</strong> Testing each candidate weight or memory write against independent ground truth prevents one noisy trajectory from corrupting every subsequent prediction or session.</li>
@@ -182,24 +182,24 @@
 </section>
 
 <section class="panel">
-  <p class="eyebrow">MML 3-Layer Plain-Language Brief</p>
-  <h2>Layer 1 — Everyday Words First</h2>
+  <p class="eyebrow">Plain-Language Explanation</p>
+  <h2>The Core Answer in Everyday Words</h2>
   <div class="chips"><span class="chip">notes</span><span class="chip">bad</span><span class="chip">loop</span><span class="chip">outside</span><span class="chip">save</span></div>
   <p><strong>Plain answer:</strong> When a helper writes its own guesses into permanent notes or weights, one bad guess feeds the next turn in a tight loop. Lower error on its own words hides real damage. Checking each update against an outside real test before you save it keeps memory clean.</p>
   <p><strong>What flips the answer:</strong> If memory only stores verified facts from external tools or human-approved rules, persistent memory stays helpful without self-poisoning.</p>
-  <h3>Layer 2 — Familiar Analogy &amp; Transfer</h3>
+  <h3>Where This Applies — and Where It Stops</h3>
   <p><strong>Familiar situation:</strong> A student who memorizes their own ungraded practice essays starts repeating the same grammar mistakes with growing confidence until a teacher marks them against a real rubric.</p>
-  <p><strong>What the analogy does not preserve:</strong> In fast-weight Test-Time Training, each retained weight update literally alters the neural parameters generating the very next word piece chunk, creating nonlinear drift across a single 128K stream.</p>
+  <p><strong>What the comparison does not preserve:</strong> In fast-weight Test-Time Training, each retained weight update literally alters the neural parameters generating the very next word piece chunk, creating nonlinear drift across a single 128K stream.</p>
   <p><strong>Transfer puzzle:</strong> A coding assistant automatically appends &#x27;lessons learned&#x27; from every chat session into a shared team memory file. After three months, agents start giving broken advice based on old half-baked workarounds. What write-gate rule fixes this?</p>
   <ul>
     <li><strong>Strong:</strong> Diagnoses closed-loop self-generated memory poisoning (analogous to TTT Ouroboros drift), and introduces a Settlement-style external write-gate: only persist memories verified by passing tests, independent benchmarks, or human review, with expiration/pruning of stale entries.</li>
     <li><strong>Partial:</strong> Suggests periodically deleting old memory entries, but omits an external validation gate before writing.</li>
     <li><strong>Misconception:</strong> Assumes more stored episodic memories automatically make the agent smarter over time.</li>
   </ul>
-  <h3>Layer 3 — Precise Terms, Course Anchors &amp; Scope Limits</h3>
+  <h3>Technical Terms, Course Foundations &amp; Scope Limits</h3>
   <div class="table-wrap"><table><thead><tr><th>Term</th><th>Plain Anchor</th><th>Technical Role</th></tr></thead><tbody><tr><td><code>Self-Generated TTT Feedback Drift (arXiv:2610.05076)</code></td><td>Tight loop where self-written weights degrade real-world accuracy</td><td>Measured up to 3.01 nats endpoint gap over 128K streams across 125M–4B models.</td></tr><tr><td><code>Settlement Validation Write-Gate</code></td><td>Testing a candidate update on an outside real check before saving it</td><td>Reduces TTT endpoint gap to &lt;= 0.07 nats (&gt;98% damage removed) while preserving real adaptation.</td></tr></tbody></table></div>
-  <h4>Course Anchors</h4>
-  <ul><li><a href="https://github.com/mehtama1234/frontier-signal-atlas/blob/HEAD/data/frontier-sources-2026.md" target="_blank" rel="noopener">Frontier Signal Atlas · <code>data/frontier-sources-2026.md</code></a> — Pins KAUST Oct 2026 TTT feedback study (arXiv:2610.05076) and Settlement rule.</li></ul>
+  <h4>Course-Repo Anchors</h4>
+  <ul><li><a href="https://github.com/mehtama1234/frontier-signal-atlas/blob/HEAD/data/frontier-sources-2026.md" target="_blank" rel="noopener"><code>frontier-signal-atlas/data/frontier-sources-2026.md</code></a> — Pins KAUST Oct 2026 TTT feedback study (arXiv:2610.05076) and Settlement rule.</li></ul>
   <p><strong>Scope limits:</strong> Measured on 125M–4B models over 128K-word-piece streams; production episodic memory systems face the same structural write-gate requirement at the text-store layer.</p>
 </section>
 
@@ -207,7 +207,7 @@
   <p class="eyebrow">Signal Timeline</p>
   <h3>Pinned Evidence Signals</h3>
   <ul><li><code>2026-11-30</code> · <strong>baseline</strong> (academia) — Baseline 2024-2026 multi-lens signal for Continual Learning, Test-Time Training &amp; Episodic Agent Memory pinned to data/frontier-sources-2026.md.</li></ul>
-  <p><a href="../watchlist.html">Open full Watchlist &amp; Source Checks →</a></p>
+  <p><a href="../watchlist.html">Open full Watchlist &amp; Signal Ledger →</a></p>
 </section></main>
   <footer>Frontier Signal Atlas · Research drafts awaiting human review.</footer>
   <script src="../labs.js"></script>

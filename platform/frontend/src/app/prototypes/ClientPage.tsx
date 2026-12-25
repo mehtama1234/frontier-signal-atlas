@@ -184,9 +184,9 @@ export default function PrototypesClientPage({ payload }: { payload: PrototypePa
   return (
     <div style={{ display: "flex", flexDirection: "column", gap: "18px" }}>
       <OpeningBand
-        kicker={`Full-Stack Executable Platform OS Workbench · ${payload.passed}/${payload.prototype_count} PASS · 5/5 North Stars`}
-        title="Platform OS Reference Prototypes & Live 5-OS Execution Sandbox"
-        dek="Test all 5 Platform OS North Star engines interactively in your browser or execute them live against the FastAPI `/api/v1/prototypes/*` backend for fresh SHA-256 receipts."
+        kicker="Full-Stack Executable Platform OS Workbench · Live Browser & API Verification"
+        title="Stress-Test Every Physical Limit Live in Your Browser"
+        dek="Move sliders to see causal bias, chip memory bandwidth ceilings, tool permission escrows, robot safety barriers, and physical conservation laws break or hold in real time."
       />
 
       <BoundaryNote>
@@ -200,7 +200,7 @@ export default function PrototypesClientPage({ payload }: { payload: PrototypePa
         <div style={{ display: "flex", flexWrap: "wrap", justifyContent: "space-between", alignItems: "center", gap: "10px" }}>
           <div style={{ display: "flex", alignItems: "center", gap: "8px" }}>
             <Cpu size={17} />
-            <strong>Interactive 5-North-Star Live Workbench</strong>
+            <strong>Interactive Platform OS Live Workbench</strong>
           </div>
           <button type="button" className="btn primary" onClick={runLiveBackend} disabled={apiBusy} style={{ fontSize: "12.5px" }}>
             <Play size={13} style={{ marginRight: "5px", verticalAlign: "-2px" }} />

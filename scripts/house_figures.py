@@ -55,7 +55,7 @@ def atlas_system_figure(n: int = 1) -> str:
         S.line((x, 11.5, 1.6), (x, 14.5, 1.6), "ln", key=21)
         S.line((x, 14.501, .5), (x, 14.501, 1.6), "ln", key=21)
     S.line((13, 7.6, .5), (13, 11.4, .5), "dash", key=19)
-    # the 3-lens trend brief: the one thing in focus
+    # the Verified finding brief: the one thing in focus
     S.sub("trend brief")
     S.box(10, 4, .5, 6, 6, 2.2, cls="focus", key=30)
     for j in range(4):
@@ -66,14 +66,14 @@ def atlas_system_figure(n: int = 1) -> str:
     S.callout((2, 1.75, 3.7), -30, -56, "A", "Academia", side="above")
     S.callout((2, 6.75, 4.3), -96, -14, "B", "Industrial Labs", side="left")
     S.callout((2, 11.75, 3.3), -40, 52, "C", "Industry", side="below")
-    S.callout((13, 7, 2.7), 96, -40, "1", "3-lens trend", state="focus", side="right")
+    S.callout((13, 7, 2.7), 96, -40, "1", "Verified finding", state="focus", side="right")
     S.callout((14.5, 14.5, 1.1), 30, 50, "D", "Fundamental limits", side="below")
     S.callout((20.7, 7, 4.5), 20, -120, "E", "Meaning Review", "Not run", state="notrun", side="above")
     return S.figure(
         "Three lenses feed one trend brief, which rests on the fundamental limits; the human review after it has not run",
         "Illustrative",
         n=n,
-        caption="How one trend is built: three lenses, one brief, the limits under it, then human review",
+        caption="How every finding is checked: theory, labs, real deployments, and human review",
         labels_ok=LABELS_OK,
     )
 

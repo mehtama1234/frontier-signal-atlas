@@ -11,12 +11,12 @@
 <body>
   <header class="topbar">
     <a class="brand" href="../index.html">Frontier Signal Atlas</a>
-    <nav class="nav"><a href="../index.html" class="active">Themes</a><a href="../world-models.html" class="">World Models Radar</a><a href="../matrix.html" class="">3-Lens Matrix</a><a href="../labs.html" class="">Interactive Labs</a><a href="../workbench.html" class="">Review Workbench</a><a href="../watchlist.html" class="">Watchlist</a><a href="../opportunities.html" class="">Collision Bets</a><a href="../papers.html" class="">Papers</a><a href="../whitepapers.html" class="">Whitepapers</a><a href="../decks.html" class="">Conference Decks</a><a href="../prototypes.html" class="">Prototypes</a><a href="../vision.html" class="">Vision</a><a href="../digest.html" class="">Digest</a><a href="../course-bridge.html" class="">Course Portal</a><a href="../graph.html" class="">Concept Graph</a><a href="../search.html" class="">Master Search</a><a href="../fleet.html" class="">Course Hub</a><a href="../opportunities-radar.html" class="">2027-2031 Radar</a><a href="../studio.html" class="">Studio</a><a href="../os/index.html" class="">Interactive Studio</a></nav>
+    <nav class="nav"><a href="../index.html" class="active">Themes</a><a href="../world-models.html" class="">World Models Radar</a><a href="../matrix.html" class="">3-Lens Matrix</a><a href="../labs.html" class="">Zero-GPU Labs</a><a href="../workbench.html" class="">Review Workbench</a><a href="../watchlist.html" class="">Watchlist</a><a href="../opportunities.html" class="">Collision Bets</a><a href="../papers.html" class="">Papers</a><a href="../whitepapers.html" class="">Whitepapers</a><a href="../decks.html" class="">Conference Decks</a><a href="../prototypes.html" class="">Prototypes</a><a href="../vision.html" class="">Vision</a><a href="../digest.html" class="">Digest</a><a href="../course-bridge.html" class="">Course Bridge</a><a href="../graph.html" class="">Concept Graph</a><a href="../search.html" class="">Master Search</a><a href="../fleet.html" class="">Fleet Launcher</a><a href="../opportunities-radar.html" class="">2027-2031 Radar</a><a href="../studio.html" class="">Studio</a><a href="../os/index.html" class="">OS Studio</a></nav>
   </header>
-  <section class="hero"><div class="hero-inner"><p class="eyebrow">World Models in Production: Driving, Scientific &amp; Digital Simulators · Sample Support · deploying</p>
+  <section class="hero"><div class="hero-inner"><p class="eyebrow">World Models in Production: Driving, Scientific &amp; Digital Simulators · Missing Rare Cases · deploying</p>
 <h1>Autonomous Driving Neural Simulators &amp; Counterfactual Long-Tail Testing</h1>
 <p class="lede">How can a self-driving car practice rare road emergencies that almost never happen during normal fleet driving?</p></div></section>
-  <main class="wrap"><div class="banner"><strong>Review Gate:</strong> <code>draft_awaiting_meaning_review</code> · <code>claims_allowed: false</code> · Pinned source: Frontier Signal Atlas · <code>data/sources/world-models/waymo-world-model-2026.txt</code> (<code>sha256: 5a7a4954b1a5…</code>, complete_source_read) · <a href="../workbench.html">Review in Workbench →</a></div>
+  <main class="wrap"><div class="banner"><strong>Review Gate:</strong> <code>draft_awaiting_meaning_review</code> · <code>claims_allowed: false</code> · Pinned source: <code>frontier-signal-atlas/data/sources/world-models/waymo-world-model-2026.txt</code> (<code>sha256: 5a7a4954b1a5…</code>, complete_source_read) · <a href="../workbench.html">Review in Workbench →</a></div>
 
 <section class="panel">
   <p class="eyebrow">Bespoke 2.5D Coffee &amp; Cream Architectural Plates</p>
@@ -170,8 +170,8 @@
 </section>
 
 <section class="panel">
-  <p class="eyebrow">5-Rung Why-Ladder</p>
-  <h2>Down to the Fundamental Limit (Sample Support)</h2>
+  <p class="eyebrow">Root-Cause Analysis</p>
+  <h2>Five Steps Down to the Root Limit (Missing Rare Cases)</h2>
   <ol>
     <li><strong>What changed:</strong> Instead of replaying fixed recorded road logs or training a driving simulator strictly from fleet-only road data, AV teams post-train a broad general-purpose world model to synthesize synchronized multi-sensor (camera and LiDAR) step-by-step trials controlled by driving actions, road layouts, and language prompts.</li>
     <li><strong>Why it helps:</strong> Broad pretraining supplies visual and physical priors for rare hazards never captured by the fleet, while action and layout conditioning lets the simulator react dynamically when the planner takes a different steering or braking path than the original recording.</li>
@@ -182,24 +182,24 @@
 </section>
 
 <section class="panel">
-  <p class="eyebrow">MML 3-Layer Plain-Language Brief</p>
-  <h2>Layer 1 — Everyday Words First</h2>
+  <p class="eyebrow">Plain-Language Explanation</p>
+  <h2>The Core Answer in Everyday Words</h2>
   <div class="chips"><span class="chip">rare</span><span class="chip">replay</span><span class="chip">steer</span><span class="chip">react</span><span class="chip">sensor</span><span class="chip">practice</span></div>
   <p><strong>Plain answer:</strong> Normal road logs hold millions of routine trips but very few rare hazards like wrong-way cars or sudden storms. Plain replay breaks the moment a car chooses to steer differently, because the recorded street cannot react to the new path. A learned driving simulator fixes this by generating fresh camera and depth sensor views that react live to every turn or brake. Starting from broad video knowledge lets engineers stage rare events for safe practice before the car ever faces them on public roads.</p>
   <p><strong>What flips the answer:</strong> This virtual practice stops protecting real riders if the generated street reacts unrealistically to sudden brakes or fakes depth sensor readings that no real car would see.</p>
-  <h3>Layer 2 — Familiar Analogy &amp; Transfer</h3>
+  <h3>Where This Applies — and Where It Stops</h3>
   <p><strong>Familiar situation:</strong> Rehearsing a fire drill in a responsive theater simulator where smoke and exits change as you open doors, rather than watching a fixed training video that never responds to where you walk.</p>
-  <p><strong>What the analogy does not preserve:</strong> A fire-drill simulator runs on hand-authored rules for smoke and doors, whereas a neural driving world model learns sensor rendering and traffic reactions from data and can quietly hallucinate physically impossible reflections or disappearing pedestrians.</p>
+  <p><strong>What the comparison does not preserve:</strong> A fire-drill simulator runs on hand-authored rules for smoke and doors, whereas a neural driving world model learns sensor rendering and traffic reactions from data and can quietly hallucinate physically impossible reflections or disappearing pedestrians.</p>
   <p><strong>Transfer puzzle:</strong> A surgical-robotics team wants to test a new suturing controller on rare arterial-bleeding events. They have thousands of hours of routine surgeries recorded on video, so they replay those clips to score the new controller. Explain why log replay fails and what properties a learned surgical world simulator needs to test the rare event safely.</p>
   <ul>
     <li><strong>Strong:</strong> Explains that fixed log replay cannot react when the new controller moves differently from the recorded surgeon, and routine logs lack rare bleeding coverage (sample_support); a useful simulator must condition on live tool actions and stage counterfactual bleeding events while preserving physically faithful tissue and camera feedback.</li>
     <li><strong>Partial:</strong> Notes that routine recordings lack rare bleeding cases and that static playback is not interactive, but misses checking whether synthetic tissue reactions match real physical laws.</li>
     <li><strong>Misconception:</strong> Assumes recording more routine surgeries or replaying existing videos at higher resolution will eventually test how the controller handles rare emergencies.</li>
   </ul>
-  <h3>Layer 3 — Precise Terms, Course Anchors &amp; Scope Limits</h3>
+  <h3>Technical Terms, Course Foundations &amp; Scope Limits</h3>
   <div class="table-wrap"><table><thead><tr><th>Term</th><th>Plain Anchor</th><th>Technical Role</th></tr></thead><tbody><tr><td><code>Counterfactual Closed-Loop Simulation</code></td><td>Testing what happens when the car steers differently than in the original recording</td><td>Conditions future multi-sensor observations on live ego actions rather than replaying recorded open-loop logs.</td></tr><tr><td><code>Multi-Sensor World Model (Camera + LiDAR)</code></td><td>Generating matching camera views and depth sensor sweeps together</td><td>Post-trains a general video world model (e.g., Genie 3 in the Waymo World Model) to output synchronized RGB and 3D LiDAR sweeps.</td></tr><tr><td><code>Long-Tail Scenario Conditioning</code></td><td>Using layout and text controls to stage rare emergencies on demand</td><td>Combines driving-action, scene-layout, and language prompts to synthesize hazards underrepresented in fleet data.</td></tr></tbody></table></div>
-  <h4>Course Anchors</h4>
-  <ul><li><a href="https://github.com/mehtama1234/upenn-cis6280-world-models-concepts-research/blob/HEAD/analysis/why-ladder/l03-environments-simulators-rollouts.json" target="_blank" rel="noopener">UPenn CIS 6280 — World Models · <code>analysis/why-ladder/l03-environments-simulators-rollouts.json</code></a> — Diagnoses simulator interfaces and the five sources of the sim-to-real gap in contact and sensing.</li><li><a href="https://github.com/mehtama1234/stanford-aa203-optimal-learning-control-concepts-research/blob/HEAD/analysis/lectures/15.md" target="_blank" rel="noopener">Stanford Aa203 Optimal Learning Control · <code>analysis/lectures/15.md</code></a> — Formalizes distribution shift and closed-loop compounding error when deployed policies diverge from recorded trajectories.</li></ul>
+  <h4>Course-Repo Anchors</h4>
+  <ul><li><a href="https://github.com/mehtama1234/upenn-cis6280-world-models-concepts-research/blob/HEAD/analysis/why-ladder/l03-environments-simulators-rollouts.json" target="_blank" rel="noopener"><code>upenn-cis6280-world-models-concepts-research/analysis/why-ladder/l03-environments-simulators-rollouts.json</code></a> — Diagnoses simulator interfaces and the five sources of the sim-to-real gap in contact and sensing.</li><li><a href="https://github.com/mehtama1234/stanford-aa203-optimal-learning-control-concepts-research/blob/HEAD/analysis/lectures/15.md" target="_blank" rel="noopener"><code>stanford-aa203-optimal-learning-control-concepts-research/analysis/lectures/15.md</code></a> — Formalizes distribution shift and closed-loop compounding error when deployed policies diverge from recorded trajectories.</li></ul>
   <p><strong>Scope limits:</strong> Pinned Waymo World Model blog (Feb 2026) and arXiv:2501.11260 survey establish controllability mechanisms and multi-sensor transfer from Genie 3, while independent third-party safety certification metrics for neural sensor simulators remain unpublished.</p>
 </section>
 
@@ -207,7 +207,7 @@
   <p class="eyebrow">Signal Timeline</p>
   <h3>Pinned Evidence Signals</h3>
   <ul><li><code>2026-11-29</code> · <strong>baseline</strong> (course_anchor) — Baseline mechanism pinned from frontier-signal-atlas (sample_support).</li><li><code>2026-02-24</code> · <strong>strengthens</strong> (industrial_lab) — NVIDIA Cosmos-Predict2.5 (arXiv:2511.00062) scales flow-based WFM pretraining to 200M curated clips with RL post-training and 3.5x smaller Cosmos-Transfer2.5 for Sim2Real driving and robotics.</li></ul>
-  <p><a href="../watchlist.html">Open full Watchlist &amp; Source Checks →</a></p>
+  <p><a href="../watchlist.html">Open full Watchlist &amp; Signal Ledger →</a></p>
 </section></main>
   <footer>Frontier Signal Atlas · Research drafts awaiting human review.</footer>
   <script src="../labs.js"></script>

@@ -1,20 +1,20 @@
 {
   "slug": "deck-02-fabric-os-memory-and-hardware",
-  "title": "FabricOS: Cutting the Wait on Memory in Live AI",
-  "subtitle": "Moving stored numbers takes more time than the math. Smaller numbers and serving users in groups cut that wait.",
+  "title": "Why Fast AI Chips Spend Most of Their Time Waiting on Wires",
+  "subtitle": "Cutting memory trips beats buying bigger chips for live user replies.",
   "opening": "This talk explains why AI chips spend most of their time waiting for data when they write answers one word at a time. It is for systems, hardware and infrastructure teams, and for anyone who pays for AI serving. You will learn what the chip waits on, which changes cut the wait, and where those changes stop helping.",
   "slides": {
     "1": {
       "kicker": "Deep Dive",
-      "title": "FabricOS: Cutting the Wait on Memory in Live AI",
-      "subtitle": "Smaller numbers and grouped users cut the chip's wait for data.",
+      "title": "Why Fast AI Chips Spend Most of Their Time Waiting on Wires",
+      "subtitle": "Cutting memory trips beats buying bigger chips for live user replies.",
       "bullets": [
-        "Fundamental limit: waiting for data to move. The chip must wait for numbers to travel from memory before it can do the math.",
-        "This talk covers 2 topics (Measured) and 16 trends with pinned evidence (Measured).",
-        "A laptop lab, `lab02_memory_bandwidth_roofline`, tests the main idea. The talk also draws on 6 pinned papers (Measured).",
-        "Every claim here is still a draft awaiting human review: draft analysis awaiting human review, awaiting human sign-off."
+        "Core wall: moving stored numbers from memory takes far longer than multiplying them.",
+        "Shrinking stored numbers and grouping users cuts wait time dramatically.",
+        "Splitting prompt reading from word-by-word writing removes hidden traffic jams.",
+        "All findings remain drafts awaiting independent human review."
       ],
-      "speaker_notes": "Introduce FabricOS to systems, hardware and infrastructure teams. FabricOS is this project's platform plan for serving AI answers. Start with the plain question: why does a fast chip still answer one person slowly? Pinned evidence means each claim names its source file and a fingerprint code. The code shows that the file has not changed since someone read it."
+      "speaker_notes": "Introduce Fast Memory & Chips to systems, hardware and infrastructure teams. Fast Memory & Chips is this project's platform plan for serving AI answers. Start with the plain question: why does a fast chip still answer one person slowly? Pinned evidence means each claim names its source file and a fingerprint code. The code shows that the file has not changed since someone read it."
     },
     "2": {
       "kicker": "Failure mode",
@@ -78,7 +78,7 @@
     "7": {
       "kicker": "Architecture",
       "title": "Memory-First Routing Splits Read and Write",
-      "subtitle": "FabricOS plans AI serving around memory speed. It splits question reading from word writing, shares prompt notes, stores small numbers and routes each request by traffic. It keeps shared records with majority-vote server, so agent fleets grow without stalls or repeated actions.",
+      "subtitle": "Fast Memory & Chips plans AI serving around memory speed. It splits question reading from word writing, shares prompt notes, stores small numbers and routes each request by traffic. It keeps shared records with majority-vote server, so agent fleets grow without stalls or repeated actions.",
       "bullets": [
         "Live workspaces: `/fabric`, `/labs`, `/operations`.",
         "Failure it avoids: buying faster math while single-user writing still waits on the wires to memory off the chip.",

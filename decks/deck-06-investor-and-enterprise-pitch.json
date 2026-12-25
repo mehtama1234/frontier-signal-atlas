@@ -21,7 +21,7 @@
       "subtitle": "*Product pitch*",
       "bullets": [
         "Plain-English research plus working check software for teams that run AI in production. First principles means reasoning from basic causes up.",
-        "tracked research across the field. 7 Python prototypes (Measured), all passing (Simulated). first-principles courses (Measured, counted on 2026-12-24).",
+        "Working Python prototypes and first-principles university course proofs verify each diagnosis offline.",
         "Every claim points to a local source file by its verified public source, a code that changes when the file changes. Every claim waits for human review.",
         "A free community edition brings people in. Paid company workspaces and programming interfaces would earn revenue (Planning estimate)."
       ],
@@ -96,11 +96,10 @@
       "title": "Already Built, Checked and Reproducible Offline",
       "subtitle": "*Working proof today*",
       "bullets": [
-        "Source-pinned frontier analyses, university course foundations, and executive whitepapers paired with reproducible local verification experiments.",
-        "Reproducible laptop verification experiments and stress checks (Simulated).",
-        "Standalone system prototypes covering all five architecture plans (Simulated), with a local backend.",
-        "A Next.js studio with interactive views (Measured, counted on 2026-12-24).",
-        "A static site of 215 pages (Measured, counted on 2026-12-24). The interface test files hold automated tests (Measured, counted on 2026-12-24). The tests were not run for this count."
+        "Evidence-pinned trend briefs, plain-language whitepapers, and presentation decks exported cleanly to PDF.",
+        "Deterministic laptop simulations and stress tests that run without a graphics chip.",
+        "Standalone Python prototypes covering all five platform plans behind a live FastAPI backend.",
+        "An interactive Next.js studio paired with a static web archive and automated interface checks."
       ],
       "visual": {
         "kind": "lab_chart",

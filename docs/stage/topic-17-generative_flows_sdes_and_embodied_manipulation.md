@@ -14,7 +14,7 @@ review_status: draft_awaiting_meaning_review
 - How soft force-limiting control prevents jamming during tight physical contact.
 - Why working with natural momentum and verified recovery zones keeps robots stable.
 
-<!-- Speaker Notes: Welcome to Topic 17. Today we trace how modern generators build sharp media in few steps and how real robots grab, push, and balance without jamming or falling. Every explanation starts from zero background. -->
+<!-- Speaker Notes: Welcome. Today we trace how modern generators build sharp media in few steps and how real robots grab, push, and balance without jamming or falling. Every explanation starts from zero background. -->
 
 ---
 

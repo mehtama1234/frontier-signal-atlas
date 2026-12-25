@@ -4,7 +4,7 @@
   "slug": "deck-00-frontier-ai-big-picture-keynote",
   "north_star_id": "atlas-os",
   "title": "Where Modern AI Breaks — And What Actually Fixes It",
-  "subtitle": "Fast chips sit idle waiting on memory wires, loose scorecards get gamed, rigid robots jam on millimeter bumps, and polite prompts fail against hidden text traps.",
+  "subtitle": "Six physical and logical bottlenecks explain almost every failure in live AI systems, from stalled chips to unsafe tools and broken robots.",
   "audience": "AI Researchers, Systems Architects, Engineering Leaders & Conference Audiences",
   "duration_min": 45,
   "slide_count": 16,
@@ -16,20 +16,20 @@
       "number": 1,
       "layout": "title",
       "kicker": "Keynote Overview",
-      "title": "Six Physical and Logical Limits Explain Almost Every AI Breakdown",
+      "title": "Six Basic Limits Explain Most Failures in Modern AI",
       "subtitle": "*Keynote Overview*",
       "bullets": [
-        "Fast AI chips sit idle most of the time because hauling stored weights over memory wires takes far longer than doing the math.",
-        "Letting a model try more guesses makes answers worse whenever a loose grader can be fooled — only an exact pass-fail test turns extra search into truth.",
-        "Rigid robot arms jam on 3-millimeter bumps, and polite text rules fail when hidden commands sit inside untrusted emails or files.",
-        "Once you name which of the six limits holds a system back, you pick the direct engineering fix instead of buying a bigger model."
+        "Every breakdown is checked from three separate angles: university proofs, research lab recipes, and real company deployments.",
+        "First-principles course proofs and published paper findings anchor each diagnosis to measurable physical or logical causes.",
+        "Deterministic Python checks verify the core scaling laws on an ordinary laptop without needing a graphics chip.",
+        "Every draft keeps `review_status: draft_awaiting_meaning_review` and `claims_allowed: false` until a human reads it and marks it Accept, Revise, or Reject."
       ],
       "visual": {
         "kind": "iso25d_pillar",
         "key": "verifiable-reasoning-and-data-flywheels"
       },
       "timing_min": 2.0,
-      "speaker_notes": "Open with the core insight: teams waste millions buying bigger models for problems that are actually caused by memory wires, loose scorecards, delayed feedback, or missing safety locks."
+      "speaker_notes": "Open by stating what the talk is for. Most problems in modern AI trace back to six concrete limits. Some limits are physical, and some come from how people set goals and scores. Every number on screen comes from a file in this repository and awaits human meaning review before external citation."
     },
     {
       "number": 2,
@@ -53,13 +53,13 @@
     {
       "number": 3,
       "layout": "chart",
-      "kicker": "Map of all trends",
-      "title": "All Tracked Frontier Trends Map Onto Six Hard Limits",
-      "subtitle": "*Distribution Across the Field*",
+      "kicker": "Six hard walls",
+      "title": "Six Physical and Logical Walls Explain Why AI Stalls",
+      "subtitle": "*Every major failure traces back to one of six concrete limits*",
       "bullets": [
-        "Missing facts and slow memory wires keep fast chips waiting and starve live user replies.",
-        "Delayed feedback jams rigid robots and triggers sudden swings across coupled automated agents.",
-        "Loose scorecards turn extra thinking time into shortcut gaming, while scarce lab data breaks unconstrained models.",
+        "Missing information and waiting on data movement are the two most common walls blocking modern AI systems from improving further.",
+        "Late feedback and hard physical or logical boundaries block reliable action in robotics, control, and multi-step software work.",
+        "Score-versus-real-goal gaps and too few real-world examples cause systems to pass tests while failing in real deployment.",
         "Once a team identifies which limit holds its system back, it can pick a mechanism that directly relieves that limit."
       ],
       "visual": {
@@ -225,13 +225,13 @@
       "number": 12,
       "layout": "chart",
       "kicker": "Results from laptop checks",
-      "title": "Eight Laptop Simulations and Twenty Stress Tests Verify the Mechanisms",
+      "title": "Deterministic Laptop Checks Verify Core AI Scaling Laws in Seconds",
       "subtitle": "*Reproducible Checks*",
       "bullets": [
         "Checkable reasoning simulation: exact pass-or-fail checks delivered 2.06x the true quality of a noisy grader at 64 tries.",
         "Memory-traffic simulation: 4-bit numbers cut single-user wait by 4.0x, and serving 32 users together raised total output by 32.0x.",
         "Checked-code simulation: automatic permission and compiler checks cut escaped software bugs by 50.0%.",
-        "Twenty stress tests produced 19 PROCEED, 1 WATCH, and 0 KILL verdicts, running alongside all repeatable local checks in under 5 seconds."
+        "Every mechanism and stress test runs deterministically from scratch in under 5 seconds on an ordinary CPU."
       ],
       "visual": {
         "kind": "lab_chart",
@@ -243,14 +243,14 @@
     {
       "number": 13,
       "layout": "north_stars",
-      "kicker": "Architecture Blueprint",
+      "kicker": "Platform plan map",
       "title": "Five Platform Plans Turn the Six Limits Into Checkable Software",
-      "subtitle": "*System System design*",
+      "subtitle": "*System Architecture*",
       "bullets": [
-        "AtlasOS links every paper and trend to its exact source file with a SHA-256 fingerprint and holds claims until human review.",
-        "FabricOS cuts memory waiting time using compact numbers, tight memory packing, and grouped serving.",
-        "AgentOS runs coding and operations agents behind hard permission limits and automatic checkers.",
-        "World-Action OS and Autonomous Science OS enforce 3D contact-force limits and physical symmetry laws across 7 passing Python reference prototypes."
+        "Evidence & Verification links every paper and trend to its exact source file with a SHA-256 fingerprint and holds claims until human review.",
+        "Fast Memory & Chips cuts memory waiting time using compact numbers, tight memory packing, and grouped serving.",
+        "Checked Code & Safe Tools runs coding and operations agents behind hard permission limits and automatic checkers.",
+        "Safe Robotics & 3D Physics and Law-Guided Science enforce 3D contact-force limits and physical symmetry laws across 7 passing Python reference prototypes."
       ],
       "visual": {
         "kind": "iso25d_pillar",
@@ -285,7 +285,7 @@
       "title": "Explicit Scope Limits Keep Every Claim Honest",
       "subtitle": "*What This Keynote Does Not Claim*",
       "bullets": [
-        "Laptop simulations test cause-and-effect mechanisms, not production cluster output speed.",
+        "Laptop simulations test cause-and-effect mechanisms, not production cluster throughput.",
         "All findings keep `review_status: draft_awaiting_meaning_review` and `claims_allowed: false` until human review.",
         "No private model weights, customer logs, or unverified future dates are claimed.",
         "Every explanation includes a concrete disproof test that can overturn it on new evidence."
@@ -304,8 +304,8 @@
       "title": "Six Questions to Diagnose Any AI Plan Before Building",
       "subtitle": "*Key Takeaway*",
       "bullets": [
-        "Name the real slowest step: missing facts, memory speed, feedback delay, sample gaps, hard safety rules, or loose graders.",
-        "Match the fix directly to that slowest step instead of defaulting to a larger base model.",
+        "Name the real bottleneck: missing facts, memory speed, feedback delay, sample gaps, hard safety rules, or loose graders.",
+        "Match the fix directly to that bottleneck instead of defaulting to a larger base model.",
         "Require an exact pass-or-fail test and a hard tool permission boundary before touching live systems.",
         "Log every failed run so real-world mistakes strengthen the next version."
       ],
@@ -339,5 +339,5 @@
       "inspection_scope": "complete_source_read"
     }
   ],
-  "opening": "This talk maps the basic limits that hold back modern AI systems. It is for researchers, engineers and leaders, with or without a technical background. You will learn the six limits, how to spot which one holds a system back, and how to test a claimed fix."
+  "opening": "**Review Gate:** `review_status: draft_awaiting_meaning_review` · `claims_allowed: false`"
 }

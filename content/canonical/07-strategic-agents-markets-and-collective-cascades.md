@@ -71,7 +71,7 @@ When every automated agent adjusts its price or bid by watching nearby agents, s
 
 - **Who Buys:** Cloud compute exchanges, travel and retail pricing platforms, financial trading venues, supply-chain procurement networks, and multi-agent platform operators.
 - **Winning Product Categories:** Multi-agent stability monitors, truthful compute-auction engines, held-deposit clearing layers, and automatic crash-pause switches.
-- **Lasting Advantage vs. Commodity:** Simple bidding bots turn into cheap look-alikes quickly; trusted clearinghouses and stability layers that keep entire agent markets from crashing build lasting network value.
+- **Lasting Advantage vs. Commodity:** Simple bidding bots turn into cheap everyday tools quickly; trusted clearinghouses and stability layers that keep entire agent markets from crashing build lasting network value.
 - **How Buyers Measure Value:** Buyers pay to prevent costly flash swings, bot-driven margin drops, and failed automated settlements.
 
 *Draft under human review.*
