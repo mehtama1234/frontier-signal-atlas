@@ -20,6 +20,7 @@ export interface StageSlide {
   bullets: string[];
   table?: string[][];
   visualCue: string;
+  visualPlateId?: string;
   speakerNotes: string;
 }
 
@@ -30,6 +31,7 @@ export interface StageEdition {
   subtitle: string;
   topicNumber: string | null;
   primaryLimit: string;
+  visualPlateId?: string;
   reviewStatus: string;
   claimsAllowed: boolean;
   sections: StageSection[];
@@ -52,5 +54,8 @@ export interface StageEditionsPayload {
     whitepapers: number;
     pdfs: number;
   };
+  visualPlates?: Record<string, string>;
   editions: StageEdition[];
 }
+
+export type StageEditionsBundle = StageEditionsPayload;

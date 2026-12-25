@@ -18,9 +18,11 @@ export default function WhitepapersPage() {
 
   const stagePath = path.join(dataDir, "stage-editions.json");
   let stageWhitepapers: StageEdition[] = [];
+  let visualPlates: Record<string, string> | undefined;
   if (fs.existsSync(stagePath)) {
     const stageJson: StageEditionsPayload = JSON.parse(fs.readFileSync(stagePath, "utf-8"));
     stageWhitepapers = (stageJson.editions ?? []).filter((e) => e.kind === "whitepaper");
+    visualPlates = stageJson.visualPlates;
   }
 
   return (
@@ -28,6 +30,7 @@ export default function WhitepapersPage() {
       stageWhitepapers={stageWhitepapers}
       legacyWhitepapers={legacyWhitepapers}
       limitCounts={limitCounts}
+      visualPlates={visualPlates}
     />
   );
 }

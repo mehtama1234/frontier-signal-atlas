@@ -32,6 +32,12 @@ from typing import Any
 from xml.sax.saxutils import escape as xml_escape
 
 ROOT = Path(__file__).resolve().parents[1]
+_SCRIPTS_DIR = str(Path(__file__).resolve().parent)
+if _SCRIPTS_DIR not in sys.path:
+    sys.path.insert(0, _SCRIPTS_DIR)
+
+import stage_visuals  # noqa: E402
+
 STAGE_DOCS_DIR = ROOT / "docs" / "stage"
 FRONTEND_DATA_OUT = ROOT / "platform" / "frontend" / "src" / "data" / "stage-editions.json"
 PUBLIC_STAGE_DIR = ROOT / "platform" / "frontend" / "public" / "stage"
@@ -42,6 +48,7 @@ TOPIC_NUM_RE = re.compile(r"^(?:topic|whitepaper)-(\d{2})-")
 FRONTMATTER_RE = re.compile(r"^---\s*\n(.*?)\n---\s*\n?", re.DOTALL)
 SPEAKER_NOTES_RE = re.compile(r"<!--\s*Speaker Notes:\s*(.*?)\s*-->", re.DOTALL | re.IGNORECASE)
 VISUAL_CUE_RE = re.compile(r"^\*?Visual Cue:\s*(.*?)\*?$", re.IGNORECASE)
+VISUAL_PLATE_RE = re.compile(r"^\*?Visual\s+Plate:\s*([a-z0-9_]+)\*?$", re.IGNORECASE)
 
 HORIZON_HEADING_RE = re.compile(
     r"(3\s*[\-–—to]+\s*5\s*year|next\s+3|horizon|outlook|trajectory|roadmap|future\s+of|where\s+this\s+goes)",
@@ -276,8 +283,8 @@ def parse_markdown_table(lines: list[str]) -> list[list[str]]:
     return rows
 
 
-def parse_keynote_slides(body: str) -> tuple[str, str, list[dict[str, Any]]]:
-    """Parse Marp slide deck markdown into structured slide objects."""
+def parse_keynote_slides(body: str, topic_slug: str = "") -> tuple[str, str, list[dict[str, Any]]]:
+    """Parse Marp slide deck markdown into structured slide objects with visual plates."""
     raw_chunks = re.split(r"(?m)^\s*---\s*$", body.strip())
     slides: list[dict[str, Any]] = []
     doc_title = ""
@@ -296,6 +303,7 @@ def parse_keynote_slides(body: str) -> tuple[str, str, list[dict[str, Any]]]:
         subtitle = ""
         bullets: list[str] = []
         visual_cue = ""
+        visual_plate_tag = ""
         table_lines: list[str] = []
         body_paragraphs: list[str] = []
 
@@ -308,6 +316,10 @@ def parse_keynote_slides(body: str) -> tuple[str, str, list[dict[str, Any]]]:
                 continue
             if s.startswith("## ") and not subtitle:
                 subtitle = strip_md_inline(s[3:].strip())
+                continue
+            vp_match = VISUAL_PLATE_RE.match(s)
+            if vp_match:
+                visual_plate_tag = vp_match.group(1).strip().lower()
                 continue
             vc_match = VISUAL_CUE_RE.match(s)
             if vc_match:
@@ -333,14 +345,28 @@ def parse_keynote_slides(body: str) -> tuple[str, str, list[dict[str, Any]]]:
         if not doc_subtitle and subtitle:
             doc_subtitle = subtitle
 
+        slide_title = title or f"Slide {len(slides) + 1}"
+        cue_for_infer = f"Visual Plate: {visual_plate_tag} {visual_cue}".strip() if visual_plate_tag else visual_cue
+        slide_text_blob = " ".join([subtitle, *bullets, *body_paragraphs, speaker_notes])
+        plate_id = stage_visuals.infer_plate_id(
+            slide_title=slide_title,
+            slide_text=slide_text_blob,
+            topic_slug=topic_slug,
+            visual_cue=cue_for_infer,
+        )
+        plate_meta = stage_visuals.get_plate_meta(plate_id)
+        visual_caption = visual_cue or plate_meta["title"]
+
         slides.append(
             {
                 "index": len(slides) + 1,
-                "title": title or f"Slide {len(slides) + 1}",
+                "title": slide_title,
                 "subtitle": subtitle,
                 "bullets": bullets,
                 "table": table,
                 "visualCue": visual_cue,
+                "visualPlateId": plate_id,
+                "visualCaption": visual_caption,
                 "speakerNotes": speaker_notes,
             }
         )
@@ -444,15 +470,26 @@ def parse_stage_file(md_path: Path) -> dict[str, Any]:
     primary_limit = detect_primary_limit(raw)
 
     if kind == "keynote":
-        title, subtitle, slides = parse_keynote_slides(body)
+        title, subtitle, slides = parse_keynote_slides(body, topic_slug=slug)
         sections: list[dict[str, Any]] = []
         html_url = f"/stage/decks/{slug}.html"
         pptx_url: str | None = f"/stage/pptx/{slug}.pptx"
+        edition_plate_id = (
+            slides[0]["visualPlateId"]
+            if slides
+            else stage_visuals.infer_plate_id(title or slug, subtitle, slug)
+        )
     else:
         title, subtitle, sections = parse_whitepaper_sections(body)
         slides = []
         html_url = f"/stage/whitepapers/{slug}.html"
         pptx_url = None
+        sec_text = " ".join(s["heading"] for s in sections)
+        edition_plate_id = stage_visuals.infer_plate_id(
+            title or slug,
+            f"{subtitle} {sec_text}",
+            slug,
+        )
 
     return {
         "slug": slug,
@@ -461,6 +498,7 @@ def parse_stage_file(md_path: Path) -> dict[str, Any]:
         "subtitle": subtitle or "A Zero-Background, First-Principles Stage Edition",
         "topicNumber": topic_number,
         "primaryLimit": primary_limit,
+        "visualPlateId": edition_plate_id,
         "reviewStatus": review_status,
         "claimsAllowed": claims_allowed,
         "sections": sections,
@@ -493,15 +531,26 @@ def render_standalone_deck_html(edition: dict[str, Any]) -> str:
     slug = edition["slug"]
     slides = edition["slides"]
     total = len(slides)
-    gate_label = "claims_allowed: false · draft_awaiting_meaning_review" if not edition["claimsAllowed"] else "claims_allowed: true · verified"
+    gate_label = (
+        "claims_allowed: false · draft_awaiting_meaning_review"
+        if not edition["claimsAllowed"]
+        else "claims_allowed: true · verified"
+    )
     pin_count = len(edition["evidencePins"])
+    primary_limit = html.escape(edition.get("primaryLimit", "waiting_or_movement"))
 
     slide_sections: list[str] = []
     for idx, sl in enumerate(slides):
         is_cover = idx == 0
+        plate_id = sl.get("visualPlateId") or edition.get("visualPlateId") or "architecture_two_plane"
+        plate_meta = stage_visuals.get_plate_meta(plate_id)
+        plate_svg = stage_visuals.get_plate_svg(plate_id)
+        icon_svg = stage_visuals.get_vertical_icon_svg(plate_id)
+        caption_text = sl.get("visualCaption") or plate_meta["title"]
+
         bullets_html = ""
         if sl["bullets"]:
-            items = "".join(f"<li>{render_inline_html(b)}</li>" for b in sl["bullets"])
+            items = "".join(f'<li class="bullet-card">{render_inline_html(b)}</li>' for b in sl["bullets"])
             bullets_html = f'<ul class="slide-bullets">{items}</ul>'
 
         table_html = ""
@@ -514,22 +563,61 @@ def render_standalone_deck_html(edition: dict[str, Any]) -> str:
             )
             table_html = f'<div class="table-wrap"><table><thead><tr>{thead}</tr></thead><tbody>{tbody}</tbody></table></div>'
 
-        cue_html = ""
-        if sl.get("visualCue"):
-            cue_html = (
-                f'<div class="visual-cue">'
-                f'<span class="cue-tag">2.5D VISUAL CUE</span>'
-                f'<span>{html.escape(sl["visualCue"])}</span>'
-                f"</div>"
-            )
-
         notes_html = html.escape(sl.get("speakerNotes") or "No speaker notes for this slide.")
         sub_html = f'<p class="slide-subtitle">{html.escape(sl["subtitle"])}</p>' if sl.get("subtitle") else ""
         cover_cls = " slide-cover" if is_cover else ""
         active_cls = " active" if idx == 0 else ""
 
+        plate_viewport = (
+            f'<div class="plate-viewport">'
+            f'  <div class="plate-chrome">'
+            f'    <span class="plate-cat">{html.escape(plate_meta["category"].upper())}</span>'
+            f'    <span class="plate-metric">{html.escape(plate_meta["metric"])}</span>'
+            f"  </div>"
+            f'  <div class="plate-svg-wrap">{plate_svg}</div>'
+            f'  <div class="plate-caption">{html.escape(caption_text)}</div>'
+            f"</div>"
+        )
+
+        if is_cover:
+            cover_pills = (
+                f'<div class="cover-pills">'
+                f'  <span class="metric-pill pill-cyan">{total} Stage Slides</span>'
+                f'  <span class="metric-pill pill-emerald">{pin_count} SHA-256 Pins</span>'
+                f'  <span class="metric-pill pill-amber">Limit: {primary_limit}</span>'
+                f"</div>"
+            )
+            body_inner = (
+                f'<div class="cover-grid">'
+                f'  <div class="cover-left">'
+                f'    <div class="cover-kicker-row">{icon_svg}<span class="cover-kicker">ZERO-BACKGROUND STAGE KEYNOTE · {html.escape(plate_meta["category"].upper())}</span></div>'
+                f'    <h1 class="slide-title">{html.escape(sl["title"])}</h1>'
+                f"    {sub_html}"
+                f"    {cover_pills}"
+                f"    {bullets_html}"
+                f"  </div>"
+                f'  <div class="cover-right">'
+                f"    {plate_viewport}"
+                f"  </div>"
+                f"</div>"
+            )
+        else:
+            body_inner = (
+                f'<div class="stage-grid">'
+                f'  <div class="stage-left">'
+                f'    <div class="title-row">{icon_svg}<h1 class="slide-title">{html.escape(sl["title"])}</h1></div>'
+                f"    {sub_html}"
+                f"    {bullets_html}"
+                f"    {table_html}"
+                f"  </div>"
+                f'  <div class="stage-right">'
+                f"    {plate_viewport}"
+                f"  </div>"
+                f"</div>"
+            )
+
         slide_sections.append(
-            f'<section class="slide{cover_cls}{active_cls}" data-index="{idx}" data-notes="{notes_html}">'
+            f'<section class="slide{cover_cls}{active_cls}" data-index="{idx}" data-plate="{html.escape(plate_id)}" data-notes="{notes_html}">'
             f'  <header class="slide-header">'
             f'    <div class="brand">{HEADER_SVG_MARK}<span>FRONTIER SIGNAL ATLAS · STAGE EDITION</span></div>'
             f'    <div class="header-meta">'
@@ -538,15 +626,11 @@ def render_standalone_deck_html(edition: dict[str, Any]) -> str:
             f"    </div>"
             f"  </header>"
             f'  <div class="slide-body">'
-            f'    <h1 class="slide-title">{html.escape(sl["title"])}</h1>'
-            f"    {sub_html}"
-            f"    {bullets_html}"
-            f"    {table_html}"
-            f"    {cue_html}"
+            f"    {body_inner}"
             f"  </div>"
             f'  <footer class="slide-footer">'
             f'    <span>Source: {html.escape(edition["sourceFile"])}</span>'
-            f'    <span class="pin-badge">{pin_count} SHA-256 evidence pins</span>'
+            f'    <span class="pin-badge">Plate: {html.escape(plate_id)} · {pin_count} SHA-256 evidence pins</span>'
             f"  </footer>"
             f"</section>"
         )
@@ -568,13 +652,14 @@ def render_standalone_deck_html(edition: dict[str, Any]) -> str:
   <style>
     :root {{
       --canvas: #0B1020;
-      --surface: #11182C;
-      --surface-alt: #162038;
+      --surface: #111827;
+      --surface-alt: #1E293B;
       --ink: #F8FAFC;
       --muted: #94A3B8;
       --cyan: #0EA5E9;
       --emerald: #10B981;
       --amber: #F59E0B;
+      --rose: #F43F5E;
       --border: rgba(148, 163, 184, 0.22);
     }}
     * {{ box-sizing: border-box; }}
@@ -591,40 +676,43 @@ def render_standalone_deck_html(edition: dict[str, Any]) -> str:
       flex-direction: column;
       align-items: center;
       justify-content: center;
-      padding: 20px 24px 72px;
+      padding: 18px 24px 72px;
       gap: 14px;
     }}
     .stage-wrap {{
-      width: min(1240px, 96vw);
+      width: min(1260px, 96vw);
       aspect-ratio: 16 / 9;
       position: relative;
       border-radius: 14px;
       overflow: hidden;
       border: 1px solid var(--border);
-      box-shadow: 0 28px 64px rgba(0,0,0,0.55);
+      box-shadow: 0 28px 64px rgba(0,0,0,0.6);
       background: var(--canvas);
     }}
     .slide {{
       display: none;
       width: 100%;
       height: 100%;
-      padding: 28px 44px 22px;
-      background: radial-gradient(circle at 88% 12%, rgba(14,165,233,0.14), transparent 45%), var(--canvas);
+      padding: 22px 36px 18px;
+      background:
+        radial-gradient(circle at 88% 12%, rgba(14,165,233,0.14), transparent 45%),
+        linear-gradient(180deg, rgba(17,24,39,0.5) 0%, rgba(11,16,32,1) 100%);
       flex-direction: column;
       justify-content: space-between;
     }}
     .slide.active {{ display: flex; }}
     .slide.slide-cover {{
-      background: radial-gradient(circle at 85% 20%, rgba(14,165,233,0.22), transparent 48%),
-                  radial-gradient(circle at 15% 85%, rgba(16,185,129,0.12), transparent 44%),
-                  var(--canvas);
+      background:
+        radial-gradient(circle at 85% 18%, rgba(14,165,233,0.22), transparent 48%),
+        radial-gradient(circle at 12% 88%, rgba(16,185,129,0.14), transparent 44%),
+        var(--canvas);
     }}
     .slide-header {{
       display: flex;
       justify-content: space-between;
       align-items: center;
       gap: 12px;
-      padding-bottom: 12px;
+      padding-bottom: 10px;
       border-bottom: 1px solid var(--border);
     }}
     .brand {{
@@ -640,7 +728,7 @@ def render_standalone_deck_html(edition: dict[str, Any]) -> str:
     .header-meta {{ display: flex; align-items: center; gap: 10px; }}
     .gate-badge {{
       font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
-      font-size: 11px;
+      font-size: 10.5px;
       padding: 3px 9px;
       border-radius: 999px;
       background: rgba(245,158,11,0.14);
@@ -657,35 +745,95 @@ def render_standalone_deck_html(edition: dict[str, Any]) -> str:
       display: flex;
       flex-direction: column;
       justify-content: center;
-      gap: 14px;
       padding: 12px 0;
       overflow: hidden;
     }}
+    .stage-grid, .cover-grid {{
+      display: grid;
+      grid-template-columns: 54% 46%;
+      gap: 22px;
+      align-items: center;
+      height: 100%;
+    }}
+    .stage-left, .cover-left {{
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+      min-width: 0;
+      max-height: 100%;
+      overflow: hidden;
+    }}
+    .stage-right, .cover-right {{
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      min-width: 0;
+      height: 100%;
+    }}
+    .title-row, .cover-kicker-row {{
+      display: flex;
+      align-items: center;
+      gap: 11px;
+    }}
+    .title-row svg, .cover-kicker-row svg {{ flex-shrink: 0; }}
+    .cover-kicker {{
+      font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+      font-size: 10.5px;
+      font-weight: 700;
+      letter-spacing: 0.1em;
+      color: #38BDF8;
+    }}
     .slide-title {{
       margin: 0;
-      font-size: clamp(24px, 2.8vw, 38px);
+      font-size: clamp(20px, 2.15vw, 30px);
       line-height: 1.15;
       letter-spacing: -0.02em;
       color: var(--ink);
     }}
     .slide-cover .slide-title {{
-      font-size: clamp(30px, 3.6vw, 48px);
+      font-size: clamp(24px, 2.7vw, 38px);
+      line-height: 1.1;
     }}
     .slide-subtitle {{
       margin: 0;
-      font-size: clamp(15px, 1.5vw, 20px);
-      color: var(--cyan);
+      font-size: clamp(13px, 1.2vw, 16px);
+      color: #7DD3FC;
       font-weight: 500;
+      line-height: 1.35;
     }}
+    .cover-pills {{
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin: 2px 0;
+    }}
+    .metric-pill {{
+      font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+      font-size: 10.5px;
+      font-weight: 700;
+      padding: 4px 10px;
+      border-radius: 999px;
+    }}
+    .pill-cyan {{ background: rgba(14,165,233,0.16); border: 1px solid rgba(14,165,233,0.45); color: #7DD3FC; }}
+    .pill-emerald {{ background: rgba(16,185,129,0.16); border: 1px solid rgba(16,185,129,0.45); color: #6EE7B7; }}
+    .pill-amber {{ background: rgba(245,158,11,0.16); border: 1px solid rgba(245,158,11,0.45); color: #FCD34D; }}
     .slide-bullets {{
-      margin: 4px 0 0;
-      padding-left: 22px;
+      margin: 2px 0 0;
+      padding: 0;
+      list-style: none;
       display: flex;
       flex-direction: column;
-      gap: 10px;
-      font-size: clamp(14px, 1.35vw, 18px);
-      line-height: 1.48;
+      gap: 7px;
+      font-size: clamp(12px, 1.08vw, 14.5px);
+      line-height: 1.42;
       color: #E2E8F0;
+    }}
+    .bullet-card {{
+      background: rgba(17, 24, 39, 0.78);
+      border: 1px solid rgba(148, 163, 184, 0.18);
+      border-left: 3px solid var(--cyan);
+      border-radius: 7px;
+      padding: 7px 11px;
     }}
     .slide-bullets li strong {{ color: var(--ink); }}
     .slide-bullets code, table code {{
@@ -697,55 +845,84 @@ def render_standalone_deck_html(edition: dict[str, Any]) -> str:
       border-radius: 4px;
       color: #7DD3FC;
     }}
+    .plate-viewport {{
+      width: 100%;
+      background: linear-gradient(180deg, rgba(17,24,39,0.92), rgba(11,16,32,0.96));
+      border: 1px solid rgba(14,165,233,0.32);
+      border-radius: 12px;
+      padding: 10px 12px;
+      box-shadow: 0 14px 34px rgba(0,0,0,0.45), inset 0 1px 0 rgba(255,255,255,0.06);
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }}
+    .plate-chrome {{
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 8px;
+    }}
+    .plate-cat {{
+      font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+      font-size: 9.5px;
+      font-weight: 700;
+      letter-spacing: 0.1em;
+      color: #38BDF8;
+    }}
+    .plate-metric {{
+      font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+      font-size: 9.5px;
+      font-weight: 700;
+      padding: 2px 8px;
+      border-radius: 999px;
+      background: rgba(16,185,129,0.14);
+      border: 1px solid rgba(16,185,129,0.35);
+      color: #34D399;
+    }}
+    .plate-svg-wrap {{
+      width: 100%;
+      border-radius: 8px;
+      overflow: hidden;
+      background: #0B1020;
+    }}
+    .plate-svg-wrap svg {{
+      display: block;
+      width: 100%;
+      height: auto;
+    }}
+    .plate-caption {{
+      font-size: 11px;
+      line-height: 1.35;
+      color: var(--muted);
+      border-top: 1px solid rgba(148,163,184,0.14);
+      padding-top: 6px;
+    }}
     .table-wrap {{ overflow-x: auto; }}
     table {{
       width: 100%;
       border-collapse: collapse;
-      font-size: 13px;
+      font-size: 11.5px;
     }}
     th, td {{
-      padding: 7px 10px;
+      padding: 5px 8px;
       border-bottom: 1px solid var(--border);
       text-align: left;
     }}
     th {{
       color: var(--cyan);
-      font-size: 11px;
+      font-size: 10px;
       text-transform: uppercase;
       letter-spacing: 0.06em;
       background: rgba(14,165,233,0.08);
-    }}
-    .visual-cue {{
-      margin-top: 6px;
-      padding: 10px 14px;
-      border-radius: 8px;
-      background: rgba(16,185,129,0.10);
-      border: 1px solid rgba(16,185,129,0.35);
-      display: flex;
-      align-items: center;
-      gap: 10px;
-      font-size: 13px;
-      color: #D1FAE5;
-    }}
-    .cue-tag {{
-      font-family: ui-monospace, monospace;
-      font-size: 10px;
-      font-weight: 700;
-      letter-spacing: 0.08em;
-      padding: 2px 7px;
-      border-radius: 4px;
-      background: rgba(16,185,129,0.22);
-      color: #34D399;
-      white-space: nowrap;
     }}
     .slide-footer {{
       display: flex;
       justify-content: space-between;
       align-items: center;
       font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
-      font-size: 11px;
+      font-size: 10.5px;
       color: var(--muted);
-      padding-top: 10px;
+      padding-top: 8px;
       border-top: 1px solid var(--border);
     }}
     .pin-badge {{ color: var(--emerald); }}
@@ -789,7 +966,7 @@ def render_standalone_deck_html(edition: dict[str, Any]) -> str:
     }}
     .controls button:hover {{ border-color: var(--cyan); color: #7DD3FC; }}
     .notes-drawer {{
-      width: min(1240px, 96vw);
+      width: min(1260px, 96vw);
       background: var(--surface);
       border: 1px solid var(--border);
       border-radius: 10px;
@@ -895,14 +1072,34 @@ def render_standalone_deck_html(edition: dict[str, Any]) -> str:
 # Standalone Editorial HTML Whitepaper Generator (Zero CDN)
 # ---------------------------------------------------------------------------
 
+def _render_wp_plate_figure(plate_id: str, figure_label: str) -> str:
+    meta = stage_visuals.get_plate_meta(plate_id)
+    svg = stage_visuals.get_plate_svg(plate_id)
+    return (
+        f'<figure class="wp-plate-figure" data-plate="{html.escape(plate_id)}">'
+        f'  <div class="wp-plate-head">'
+        f'    <span class="wp-plate-kicker">{html.escape(figure_label)} · {html.escape(meta["category"].upper())}</span>'
+        f'    <span class="wp-plate-metric">{html.escape(meta["metric"])}</span>'
+        f"  </div>"
+        f'  <div class="wp-plate-svg">{svg}</div>'
+        f'  <figcaption>{html.escape(meta["title"])} — {html.escape(meta["summary"])}</figcaption>'
+        f"</figure>"
+    )
+
+
 def render_standalone_whitepaper_html(edition: dict[str, Any]) -> str:
     title_esc = html.escape(edition["title"])
     subtitle_esc = html.escape(edition["subtitle"])
     gate_label = "claims_allowed: false · draft_awaiting_meaning_review" if not edition["claimsAllowed"] else "claims_allowed: true · verified"
     pin_count = len(edition["evidencePins"])
+    hero_plate_id = edition.get("visualPlateId") or "architecture_two_plane"
+    horizon_plate_id = "horizon_roadmap" if hero_plate_id != "horizon_roadmap" else "whitespace_matrix"
 
     toc_items: list[str] = []
-    section_blocks: list[str] = []
+    section_blocks: list[str] = [
+        _render_wp_plate_figure(hero_plate_id, "FIGURE 1 · EXECUTIVE VISUAL PLATE")
+    ]
+    horizon_inserted = False
 
     for sec in edition["sections"]:
         sec_id = html.escape(sec["id"])
@@ -910,6 +1107,11 @@ def render_standalone_whitepaper_html(edition: dict[str, Any]) -> str:
         badges = []
         if sec.get("hasHorizon"):
             badges.append('<span class="pill pill-cyan">3–5 Yr Horizon</span>')
+            if not horizon_inserted:
+                section_blocks.append(
+                    _render_wp_plate_figure(horizon_plate_id, "FIGURE 2 · 3–5 YEAR HORIZON PLATE")
+                )
+                horizon_inserted = True
         if sec.get("hasCommercial"):
             badges.append('<span class="pill pill-emerald">Commercial</span>')
         badge_str = "".join(badges)
@@ -1072,19 +1274,45 @@ def render_standalone_whitepaper_html(edition: dict[str, Any]) -> str:
       border: 1px solid rgba(14,165,233,0.25); padding: 1px 5px; border-radius: 4px; color: #7DD3FC;
     }}
     .pin-list {{ list-style: none; padding: 0; margin: 0; display: flex; flex-direction: column; gap: 6px; }}
+    .wp-plate-figure {{
+      margin: 0;
+      background: linear-gradient(180deg, rgba(17,24,39,0.95), rgba(11,16,32,0.98));
+      border: 1px solid rgba(14,165,233,0.34);
+      border-radius: 12px;
+      padding: 16px 20px;
+      box-shadow: 0 14px 32px rgba(0,0,0,0.38);
+    }}
+    .wp-plate-head {{
+      display: flex; justify-content: space-between; align-items: center; gap: 10px;
+      margin-bottom: 10px;
+    }}
+    .wp-plate-kicker {{
+      font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+      font-size: 10.5px; font-weight: 700; letter-spacing: 0.1em; color: #38BDF8;
+    }}
+    .wp-plate-metric {{
+      font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+      font-size: 10.5px; font-weight: 700; padding: 2px 9px; border-radius: 999px;
+      background: rgba(16,185,129,0.14); border: 1px solid rgba(16,185,129,0.38); color: #34D399;
+    }}
+    .wp-plate-svg svg {{ display: block; width: 100%; height: auto; border-radius: 8px; }}
+    .wp-plate-figure figcaption {{
+      margin-top: 10px; font-size: 12.5px; color: var(--muted); line-height: 1.45;
+    }}
     @media (max-width: 840px) {{
       .layout {{ grid-template-columns: 1fr; }}
       .toc {{ position: static; }}
     }}
     @media print {{
       @page {{ size: Letter portrait; margin: 0.55in; }}
-      body {{ background: #FFFFFF; color: #0F172A; font-size: 11pt; }}
+      body {{ background: #FFFFFF; color: #0F172A; font-size: 11pt; -webkit-print-color-adjust: exact; print-color-adjust: exact; }}
       .read-progress, .toc, .print-btn {{ display: none !important; }}
       .hero {{ background: #F8FAFC; color: #0F172A; border-bottom: 2px solid #0B1020; padding: 16px 0; }}
       .hero h1 {{ color: #0B1020; }}
       .hero-sub {{ color: #334155; }}
       .layout {{ display: block; padding: 16px 0; }}
-      .wp-section {{ background: #FFFFFF; border: 1px solid #CBD5E1; break-inside: avoid-page; margin-bottom: 14px; }}
+      .wp-section, .wp-plate-figure {{ break-inside: avoid-page; margin-bottom: 14px; }}
+      .wp-section {{ background: #FFFFFF; border: 1px solid #CBD5E1; }}
       .wp-section h2, .wp-sub h3 {{ color: #0B1020; }}
       code {{ background: #F1F5F9; color: #0F172A; border-color: #CBD5E1; }}
     }}
@@ -1217,6 +1445,10 @@ def _build_slide_xml(slide: dict[str, Any], edition: dict[str, Any], idx: int, t
     sub_hex = "38BDF8" if is_cover else "0284C7"
     footer_hex = "94A3B8" if is_cover else "475569"
 
+    plate_id = slide.get("visualPlateId") or edition.get("visualPlateId") or "architecture_two_plane"
+    plate_meta = stage_visuals.get_plate_meta(plate_id)
+    visual_cue = slide.get("visualCue") or plate_meta["summary"]
+
     shapes: list[str] = []
     # Top accent bar
     shapes.append(_pptx_rect_shape(2, "TopAccent", 0, 0, SLIDE_WIDTH_EMU, 114300, "0EA5E9"))
@@ -1225,14 +1457,19 @@ def _build_slide_xml(slide: dict[str, Any], edition: dict[str, Any], idx: int, t
         # Kicker
         shapes.append(
             _pptx_textbox(
-                3, "Kicker", 685800, 520000, 10820400, 420000,
-                _pptx_paragraphs_xml(["FRONTIER SIGNAL ATLAS · ZERO-BACKGROUND STAGE EDITION"], 12, "38BDF8", bold=True),
+                3, "Kicker", 685800, 480000, 10820400, 400000,
+                _pptx_paragraphs_xml(
+                    [f"FRONTIER SIGNAL ATLAS · ZERO-BACKGROUND STAGE EDITION · {plate_meta['category'].upper()}"],
+                    12,
+                    "38BDF8",
+                    bold=True,
+                ),
             )
         )
         # Cover Title
         shapes.append(
             _pptx_textbox(
-                4, "Title", 685800, 1050000, 10820400, 1450000,
+                4, "Title", 685800, 960000, 10820400, 1400000,
                 _pptx_paragraphs_xml([slide["title"]], 36, title_hex, bold=True),
             )
         )
@@ -1240,16 +1477,28 @@ def _build_slide_xml(slide: dict[str, Any], edition: dict[str, Any], idx: int, t
         if slide.get("subtitle"):
             shapes.append(
                 _pptx_textbox(
-                    5, "Subtitle", 685800, 2450000, 10820400, 600000,
-                    _pptx_paragraphs_xml([slide["subtitle"]], 20, sub_hex, bold=False),
+                    5, "Subtitle", 685800, 2360000, 10820400, 560000,
+                    _pptx_paragraphs_xml([slide["subtitle"]], 19, sub_hex, bold=False),
                 )
             )
+        # Cover Metric Strip
+        metric_line = (
+            f"SLIDES: {total}   |   SHA-256 PINS: {len(edition['evidencePins'])}   |   "
+            f"LIMIT: {edition.get('primaryLimit', 'waiting_or_movement')}   |   PLATE: {plate_meta['metric']}"
+        )
+        shapes.append(
+            _pptx_textbox(
+                6, "CoverMetrics", 685800, 3020000, 10820400, 460000,
+                _pptx_paragraphs_xml([metric_line], 11, "34D399", bold=True),
+                fill_hex="111827",
+            )
+        )
         # Cover Bullets
         if slide["bullets"]:
             shapes.append(
                 _pptx_textbox(
-                    6, "CoverBullets", 685800, 3200000, 10820400, 2500000,
-                    _pptx_paragraphs_xml(slide["bullets"][:6], 16, body_hex, bullet=True),
+                    9, "CoverBullets", 685800, 3620000, 10820400, 2300000,
+                    _pptx_paragraphs_xml(slide["bullets"][:6], 15, body_hex, bullet=True),
                 )
             )
     else:
@@ -1258,34 +1507,63 @@ def _build_slide_xml(slide: dict[str, Any], edition: dict[str, Any], idx: int, t
         shapes.append(
             _pptx_textbox(
                 4, "SlideTitle", 685800, 240000, 10820400, 820000,
-                _pptx_paragraphs_xml([slide["title"]], 24, "F8FAFC", bold=True),
+                _pptx_paragraphs_xml([slide["title"]], 23, "F8FAFC", bold=True),
             )
         )
 
-        # Body content: bullets + optional table rows flattened cleanly
+        # Left column (54%): bullets + optional table rows flattened cleanly
         body_lines = list(slide["bullets"])
         if slide.get("table"):
             for r_idx, row in enumerate(slide["table"][:8]):
                 prefix = "TABLE: " if r_idx == 0 else ""
                 body_lines.append(prefix + " | ".join(row))
 
-        body_cy = 3950000 if slide.get("visualCue") else 4650000
-        font_pt = 15 if len(body_lines) <= 6 else 13
+        font_pt = 14 if len(body_lines) <= 6 else 12
         shapes.append(
             _pptx_textbox(
-                5, "SlideBody", 685800, 1380000, 10820400, body_cy,
+                5, "SlideBodyLeft", 685800, 1380000, 6200000, 4680000,
                 _pptx_paragraphs_xml(body_lines[:10], font_pt, body_hex, bullet=True),
             )
         )
 
-        if slide.get("visualCue"):
-            shapes.append(
-                _pptx_textbox(
-                    6, "VisualCue", 685800, 5420000, 10820400, 640000,
-                    _pptx_paragraphs_xml([f"2.5D VISUAL CUE: {slide['visualCue']}"], 12, "065F46", bold=True),
-                    fill_hex="D1FAE5",
-                )
+        # Right column (40%): structured executive visual summary card
+        card_x = 7160000
+        card_y = 1380000
+        card_w = 4346200
+        card_h = 4680000
+        shapes.append(_pptx_rect_shape(10, "VisualCardBg", card_x, card_y, card_w, card_h, "0F172A"))
+        shapes.append(_pptx_rect_shape(11, "VisualCardTop", card_x, card_y, card_w, 72000, "0EA5E9"))
+        shapes.append(
+            _pptx_textbox(
+                12, "VisualCardKicker", card_x + 220000, card_y + 200000, card_w - 440000, 360000,
+                _pptx_paragraphs_xml([f"VISUAL PLATE · {plate_meta['category'].upper()}"], 10, "38BDF8", bold=True),
             )
+        )
+        shapes.append(
+            _pptx_textbox(
+                13, "VisualCardTitle", card_x + 220000, card_y + 580000, card_w - 440000, 880000,
+                _pptx_paragraphs_xml([plate_meta["title"]], 16, "F8FAFC", bold=True),
+            )
+        )
+        shapes.append(
+            _pptx_textbox(
+                14, "VisualCardMetric", card_x + 220000, card_y + 1540000, card_w - 440000, 560000,
+                _pptx_paragraphs_xml([f"KEY METRIC: {plate_meta['metric']}"], 12, "34D399", bold=True),
+                fill_hex="064E3B",
+            )
+        )
+        shapes.append(
+            _pptx_textbox(
+                15, "VisualCardCue", card_x + 220000, card_y + 2260000, card_w - 440000, 2140000,
+                _pptx_paragraphs_xml(
+                    [f"2.5D VISUAL CUE: {visual_cue}", f"PLATE ID: {plate_id}"],
+                    11,
+                    "CBD5E1",
+                    bold=False,
+                ),
+                fill_hex="1E293B",
+            )
+        )
 
     # Footer bar + gate badge
     gate_text = (
@@ -1563,7 +1841,7 @@ def validate_pptx(pptx_path: Path) -> None:
 # ---------------------------------------------------------------------------
 
 def render_flagship_pdfs(editions: list[dict[str, Any]], out_dirs: list[Path]) -> list[str]:
-    """Render 16:9 PDFs for flagship decks (01, 03, 04*) and Letter PDF for flagship whitepaper (02)."""
+    """Render 16:9 PDFs for flagship decks and Letter PDFs for flagship whitepapers (01-*..05-*)."""
     try:
         from playwright.sync_api import sync_playwright  # type: ignore
     except ImportError:
@@ -1581,7 +1859,7 @@ def render_flagship_pdfs(editions: list[dict[str, Any]], out_dirs: list[Path]) -
 
     targets = [
         e for e in editions
-        if e["slug"].startswith(("01-", "02-", "03-", "04-"))
+        if e["slug"].startswith(("01-", "02-", "03-", "04-", "05-"))
     ]
     generated: list[str] = []
 
@@ -1693,8 +1971,9 @@ def export_stage_distribution(
     for ed in editions:
         ed["pdfUrl"] = f"/stage/pdf/{ed['slug']}.pdf" if ed["slug"] in pdf_set else None
 
+    visual_plates = stage_visuals.get_all_plates_svg()
     payload = {
-        "schemaVersion": "1.0.0",
+        "schemaVersion": "1.1.0",
         "sourceDir": "docs/stage",
         "sourceDigest": hasher.hexdigest(),
         "counts": {
@@ -1702,7 +1981,9 @@ def export_stage_distribution(
             "keynotes": keynote_count,
             "whitepapers": whitepaper_count,
             "pdfs": len(pdf_slugs),
+            "visualPlates": len(visual_plates),
         },
+        "visualPlates": visual_plates,
         "editions": editions,
     }
 
@@ -1722,6 +2003,7 @@ def export_stage_distribution(
                 "subtitle": e["subtitle"],
                 "topicNumber": e["topicNumber"],
                 "primaryLimit": e["primaryLimit"],
+                "visualPlateId": e["visualPlateId"],
                 "reviewStatus": e["reviewStatus"],
                 "claimsAllowed": e["claimsAllowed"],
                 "wordCount": e["wordCount"],

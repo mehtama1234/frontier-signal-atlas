@@ -19,9 +19,11 @@ export default function DecksPage() {
 
   const stagePath = path.join(dataDir, "stage-editions.json");
   let stageDecks: StageEdition[] = [];
+  let visualPlates: Record<string, string> | undefined;
   if (fs.existsSync(stagePath)) {
     const stageJson: StageEditionsPayload = JSON.parse(fs.readFileSync(stagePath, "utf-8"));
     stageDecks = (stageJson.editions ?? []).filter((e) => e.kind === "keynote");
+    visualPlates = stageJson.visualPlates;
   }
 
   return (
@@ -29,6 +31,7 @@ export default function DecksPage() {
       stageDecks={stageDecks}
       legacyDecks={legacyDecks}
       limitCounts={limitCounts}
+      visualPlates={visualPlates}
     />
   );
 }
