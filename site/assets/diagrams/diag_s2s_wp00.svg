@@ -55,16 +55,16 @@
 
   <!-- Bottom-Left Plate Tag -->
   <rect x="34" y="356" width="320" height="44" rx="3" fill="#fbf8f2" stroke="#3a2e26" stroke-width="1.1"/>
-  <text x="46" y="374" font-family="'JetBrains Mono',monospace" font-size="10" font-weight="500" fill="#211a16">FIG. 00 · SIX FUNDAMENTAL LIMITS</text>
+  <text x="46" y="374" font-family="'JetBrains Mono',monospace" font-size="10" font-weight="500" fill="#211a16">FIG. 00 · SIX PHYSICAL &amp; LOGICAL LIMITS</text>
   <text x="46" y="390" font-family="'JetBrains Mono',monospace" font-size="9.2" fill="#54493f">SCALE: 2.5D · SOURCE: VERIFIED LOCAL CHECK</text>
 
   <!-- Bottom-Right Quantitative Bar Chart -->
   <rect x="462" y="352" width="424" height="52" rx="4" fill="#ece4d5" stroke="#dccfba" stroke-width="1"/>
-  <text x="476" y="368" font-family="'JetBrains Mono',monospace" font-size="9.5" font-weight="500" fill="#54493f">TRACKED FRONTIER BOTTLENECKS (94 TRENDS)</text>
-  <text x="476" y="384" font-family="'Inter Tight',system-ui,sans-serif" font-size="10.5" fill="#54493f">Wire / Info / Safety</text>
-  <rect x="608" y="375" width="148" height="10" rx="2" fill="#8c7d6e"/>
-  <text x="764" y="384" font-family="'JetBrains Mono',monospace" font-size="10" fill="#211a16">53 trends</text>
-  <text x="476" y="399" font-family="'Inter Tight',system-ui,sans-serif" font-size="10.5" font-weight="600" fill="#211a16">Delay / Proxy / Data</text>
-  <rect x="608" y="390" width="130" height="10" rx="2" fill="#9b4019"/>
-  <text x="746" y="399" font-family="'JetBrains Mono',monospace" font-size="10" font-weight="600" fill="#9b4019">41 trends (100% mapped)</text>
+  <text x="476" y="368" font-family="'JetBrains Mono',monospace" font-size="9.5" font-weight="500" fill="#54493f">WHERE ENERGY GOES ON MODERN AI CHIPS</text>
+  <text x="476" y="384" font-family="'Inter Tight',system-ui,sans-serif" font-size="10.5" fill="#54493f">Doing the math</text>
+  <rect x="608" y="375" width="56" height="10" rx="2" fill="#8c7d6e"/>
+  <text x="672" y="384" font-family="'JetBrains Mono',monospace" font-size="10" fill="#211a16">20–38%</text>
+  <text x="476" y="399" font-family="'Inter Tight',system-ui,sans-serif" font-size="10.5" font-weight="600" fill="#211a16">Moving bytes (wires)</text>
+  <rect x="608" y="390" width="140" height="10" rx="2" fill="#9b4019"/>
+  <text x="756" y="399" font-family="'JetBrains Mono',monospace" font-size="10" font-weight="600" fill="#9b4019">62–80% (the wall)</text>
 </svg>
