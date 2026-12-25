@@ -45,7 +45,7 @@ export function CoverageMatrixSheet({ data }: CoverageMatrixSheetProps) {
           </div>
           <h2 style={{ margin: "4px 0 6px" }}>20 Frontier Topics × 5 RooflineOS Hardware Families</h2>
           <p className="muted" style={{ margin: 0, fontSize: "13px" }}>
-            Every row maps topic breadth (subtopics + SHA-256 pinning) to execution depth (Zero-GPU labs + RooflineOS hardware family + clickable subtopic drilldown).
+            Every row maps topic breadth (subtopics + SHA-256 pinning) to execution depth (Interactive labs + RooflineOS hardware family + clickable subtopic drilldown).
           </p>
         </div>
         <div style={{ display: "flex", flexWrap: "wrap", gap: "6px" }} role="group" aria-label="Filter by hardware family">
@@ -77,7 +77,7 @@ export function CoverageMatrixSheet({ data }: CoverageMatrixSheetProps) {
             <tr>
               <th>Frontier Topic (Breadth)</th>
               <th>Subtopics</th>
-              <th>Zero-GPU Labs (Depth)</th>
+              <th>Interactive Labs (Depth)</th>
               <th>RooflineOS Family</th>
               <th>SHA-256 Pinned</th>
               <th>Human Review</th>

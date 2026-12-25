@@ -247,7 +247,7 @@ export default function DecksClientPage({
                 <DoesNotShowSlide
                   heading="Honest Scope & Review Gate"
                   points={[
-                    "Zero-GPU labs verify causal mechanisms, not full cluster wall-clock benchmarks.",
+                    "Laptop labs verify causal mechanisms, not full cluster wall-clock benchmarks.",
                     "All drafts stay at claims_allowed: false until Human Meaning Review.",
                     "Every thesis ships with an explicit disproof test.",
                   ]}

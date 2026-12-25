@@ -64,10 +64,14 @@ def scan_repo(repo_dir: Path) -> dict[str, Any]:
 
     plates = sorted((site_dir / "assets").glob("*.jpg")) if (site_dir / "assets").is_dir() else []
     title = manifest.get("title") or slug.replace("-concepts-research", "").replace("-", " ").title()
-    for abbr in ("Ai", "Llm", "Mit", "Mcp", "Rlvr", "Cmu", "Upenn"):
-        title = title.replace(f" {abbr} ", f" {abbr.upper()} ")
-        if title.startswith(abbr + " "):
-            title = abbr.upper() + title[len(abbr):]
+    for abbr, repl in (
+        ("Ai", "AI"), ("Llm", "LLM"), ("Mit", "MIT"), ("Mcp", "MCP"),
+        ("Rlvr", "RLVR"), ("Cmu", "CMU"), ("Upenn", "UPenn"), ("Lmu", "LMU"),
+        ("Aics", "AICS"), ("Rl", "RL"), ("Gpu", "GPU"), ("Jax", "JAX"),
+        ("Ee290", "EE290"), ("Berkeley", "UC Berkeley"), ("65940", "6.5940"),
+        ("64210", "6.4210"), ("65840", "6.5840"), ("68210", "6.8210"), ("6s184", "6.S184"),
+    ):
+        title = f" {title} ".replace(f" {abbr} ", f" {repl} ").strip()
 
     return {
         "slug": slug,
@@ -152,7 +156,7 @@ def main() -> int:
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Signal-Desk OS · Unified Course Fleet Launcher</title>
+  <title>Course &amp; Research Hub · Frontier Signal Atlas</title>
   <link rel="stylesheet" href="house-kit/fonts.css">
   <link rel="stylesheet" href="house-kit/tokens.css">
   <style>
@@ -194,10 +198,10 @@ def main() -> int:
 </head>
 <body>
   <header class="topbar">
-    <div class="brand">Signal-Desk OS · Unified Course Fleet Launcher</div>
+    <div class="brand">Frontier Signal Atlas · Course &amp; Research Hub</div>
     <nav>
       <a href="index.html">Atlas Home</a>
-      <a href="fleet.html" class="active">Fleet Launcher</a>
+      <a href="fleet.html" class="active">Course Hub</a>
       <a href="search.html">Master Search</a>
       <a href="master-keynote.html">Master Investor Deck</a>
       <a href="master-whitepaper.html">Master Whitepaper</a>
@@ -206,22 +210,22 @@ def main() -> int:
   </header>
   <main class="wrap">
     <section class="hero">
-      <p class="eyebrow">Cross-Domain First-Principles Hub · Auto-Discovered Fleet</p>
-      <h1>One Entry Point Across Every Course Portal, Whitepaper, Deck, and Lab</h1>
-      <p>Every course repository below shares the same SHA-256 provenance contract, 5-Rung Why-Ladder MML validator, deterministic Zero-GPU lab runner, and ScrapeCreators LinkedIn signal miner. Updated {generated}.</p>
+      <p class="eyebrow">Cross-Domain First-Principles Library</p>
+      <h1>Explore University Courses, Whitepapers, Slide Decks, and Browser Labs</h1>
+      <p>Every course below pairs primary lecture notes with plain-language explanations, causal why-ladders, and laptop-ready verification labs. Updated {generated}.</p>
       <div class="stats">
-        <div class="stat"><div class="val">{len(repos)}</div><div class="lbl">Mounted Course Repos</div></div>
-        <div class="stat"><div class="val">{total_posts}</div><div class="lbl">Pinned LinkedIn Posts</div></div>
-        <div class="stat"><div class="val">{total_labs}</div><div class="lbl">Verified Zero-GPU Labs</div></div>
-        <div class="stat"><div class="val">{total_packets}</div><div class="lbl">Validated MML Packets</div></div>
-        <div class="stat"><div class="val">{total_briefs}</div><div class="lbl">Frontier Paper Briefs</div></div>
+        <div class="stat"><div class="val">{len(repos)}</div><div class="lbl">Courses</div></div>
+        <div class="stat"><div class="val">{total_posts}</div><div class="lbl">Industry Signals</div></div>
+        <div class="stat"><div class="val">{total_labs}</div><div class="lbl">Interactive Labs</div></div>
+        <div class="stat"><div class="val">{total_packets}</div><div class="lbl">Plain-Language Guides</div></div>
+        <div class="stat"><div class="val">{total_briefs}</div><div class="lbl">Paper Briefs</div></div>
       </div>
     </section>
 
     <div class="controls">
-      <input id="searchBox" type="search" placeholder="Search courses by domain or repo slug..." aria-label="Search courses">
-      <button class="pill" type="button" data-mode="all" aria-pressed="true">All Repos ({len(repos)})</button>
-      <button class="pill" type="button" data-mode="li" aria-pressed="false">With 2026 LinkedIn Harvest</button>
+      <input id="searchBox" type="search" placeholder="Search courses by topic or name..." aria-label="Search courses">
+      <button class="pill" type="button" data-mode="all" aria-pressed="true">All Courses ({len(repos)})</button>
+      <button class="pill" type="button" data-mode="li" aria-pressed="false">With Industry Signals</button>
     </div>
 
     <div class="grid" id="fleetGrid">

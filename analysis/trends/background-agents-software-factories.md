@@ -6,7 +6,7 @@
 
 - **Trend ID**: `trend:background-agents-software-factories`
 - **Theme**: `autonomous_software_factories_and_ops`
-- **Primary Anchor Source**: `stanford-cs146s-modern-software-dev-concepts-research/analysis/why-ladder/loop-engineering-feedback-cages.json` (`sha256: 21687ab2ce2b96a5...`, `complete_source_read`)
+- **Primary Anchor Source**: `stanford-cs146s-modern-software-dev-concepts-research/analysis/why-ladder/loop-engineering-feedback-cages.json` (`sha256: bb3fa347dd5c82a1...`, `complete_source_read`)
 
 ## Three-Lens Triangulation (Academia · Industrial Lab · Industry)
 

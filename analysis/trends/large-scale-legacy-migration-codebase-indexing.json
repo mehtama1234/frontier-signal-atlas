@@ -6,7 +6,7 @@
   "maturity": "deploying",
   "source_repo": "stanford-cs146s-modern-software-dev-concepts-research",
   "source_path": "analysis/why-ladder/large-scale-legacy-migration-codebase-indexing.json",
-  "source_sha256": "3281281f500e9b0fe3297a029e3c609284066a19f5b94186a044ffaae8156f45",
+  "source_sha256": "7683845d6be0f07750e78ded6b75e907aeb2be8b646a45708e9ef2304234d808",
   "inspection_scope": "complete_source_read",
   "review_status": "draft_awaiting_meaning_review",
   "claims_allowed": false,

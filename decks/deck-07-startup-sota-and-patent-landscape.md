@@ -5,7 +5,7 @@
 > **For:** Deep-Tech Founders, Venture & Growth Investors, Enterprise Architecture & R&D Leaders · **Length:** about 30 minutes, full briefing · `review_status: draft_awaiting_meaning_review` · `claims_allowed: false` (no claim is approved until a person finishes the Meaning Review)
 
 ---
-## Slide 1: Startup current best, Patent Patterns & 3–5 Year Research Horizon (6 Verticals)
+## Startup current best, Patent Patterns & 3–5 Year Research Horizon (6 Verticals)
 *Frontier Signal Atlas · Startup current best & IP Horizon · about 2.0 minutes*
 
 **Current best methods, patent and defensibility patterns, open research gaps, and 3–5 year value accrual across six deep-tech startup verticals.**
@@ -18,7 +18,7 @@
 > **Speaker Notes:** Open with the central contrast: 2023–2025 rewarded prompt thin chat apps; 2026–2030 rewards teams that own a physical loop, hardware-matched runtime, or deterministic verifier.
 
 ---
-## Slide 2: Before You Start: 60-Second Plain-Word Guide
+## Sixty-Second Plain-Word Guide to Where Value Moves
 *Zero-Background Orientation · about 2.0 minutes*
 
 **Six everyday definitions so founders, investors, and engineers share one exact vocabulary.**
@@ -31,7 +31,7 @@
 > **Speaker Notes:** Make sure everyone in the room agrees on what thin chat app vs. lasting barrier and closed-loop proof mean before looking at the six verticals.
 
 ---
-## Slide 3: Where Value Accrues Across 6 Startup Verticals (2026–2030)
+## Where Value Accrues Across 6 Startup Verticals (2026–2030)
 *Cross-Vertical Value Map · about 2.5 minutes*
 
 **Every vertical maps to a distinct fundamental limit and a measured proof signal from bet-results.json.**
@@ -44,7 +44,7 @@
 > **Speaker Notes:** Walk down the 6 rows of the chart. Every vertical maps to a distinct binding limit and a measured proof signal from bet-results.json.
 
 ---
-## Slide 4: Energy, Grid & Storage Control
+## Energy, Grid & Storage Control
 *Vertical 1 of 6 · boundary_constraint · about 2.5 minutes*
 
 **Decision-focused prescriptive control and 800 VDC microgrid dispatch certified by physics-bounded safety controllers.**
@@ -57,7 +57,7 @@
 > **Speaker Notes:** Symmetric forecast error (MSE) fails on the grid because a 1% heatwave miss causes an outage. Asymmetric decision loss plus cascade monitors (0.905 vs 0.186 autocorrelation) fix this.
 
 ---
-## Slide 5: Physical Sensing & Edge AI
+## Physical Sensing & Edge AI
 *Vertical 2 of 6 · information & boundary_constraint · about 2.5 minutes*
 
 **Compiled, fast on-chip memory-pinned firmware that discovers and tracks equipment physics locally with zero cloud delay.**
@@ -70,7 +70,7 @@
 > **Speaker Notes:** Highlight the 256 KB fast on-chip memory ceiling: standard layer-by-layer interpreters overflow memory; patch-slicing plus ahead-of-time codegen fits inside hardware limits.
 
 ---
-## Slide 6: Nature, Climate, Bio & Materials
+## Nature, Climate, Bio & Materials
 *Vertical 3 of 6 · sample_support & feedback_or_delay · about 2.5 minutes*
 
 **Automated wet-lab loops that own both synthesis failures and validated recipes as open generators make cheap to copy.**
@@ -83,7 +83,7 @@
 > **Speaker Notes:** Emphasize why failure logs are the lasting barrier: public databases only publish successes, so open models keep repeating the same un-synthesizable recipes.
 
 ---
-## Slide 7: Industrial Robotics & World Models
+## Industrial Robotics & World Models
 *Vertical 4 of 6 · feedback_or_delay & boundary_constraint · about 2.5 minutes*
 
 **Pairing 3D geometric point scaffolds with force-compliant real-time controllers for zero-shot factory transfer.**
@@ -96,7 +96,7 @@
 > **Speaker Notes:** Notice the three compounding wins in bet-results.json: 12.5x policy speedup, 100% contact jam drop (0/200 vs 174/200), and 4.5x lower 3D spatial drift.
 
 ---
-## Slide 8: AI Infrastructure & Memory Fabric
+## AI Infrastructure & Memory Fabric
 *Vertical 5 of 6 · waiting_or_movement · about 2.5 minutes*
 
 **Memory-first serving fabrics cutting enterprise cost-per-verified-task 3x–6x inside existing GPU clusters.**
@@ -109,7 +109,7 @@
 > **Speaker Notes:** Emphasize waiting_or_movement: compute FLOPs are cheap; moving bytes from main high-speed chip memory to fast on-chip memory and across nodes is the real bottleneck.
 
 ---
-## Slide 9: Autonomous Software & Verifiable Agents
+## Autonomous Software & Verifiable Agents
 *Vertical 6 of 6 · incentive_or_proxy_gap · about 2.5 minutes*
 
 **Verifiable agent control planes required for enterprise security, compliance, and insurance sign-off.**
@@ -122,7 +122,7 @@
 > **Speaker Notes:** Be honest about the one WATCH verdict in bet-results.json: deterministic locks hit 0% bypass, but the causal monitor's 11% false-refusal rate needs calibration below 10%.
 
 ---
-## Slide 10: Cross-Industry Patent & IP Patterns (What Protects Margin)
+## Cross-Industry Patent & IP Patterns (What Protects Margin)
 *Defensibility Synthesis · about 2.0 minutes*
 
 **Across all six verticals, durable IP clusters into four repeatable technical patterns rather than prompt templates.**
@@ -135,7 +135,7 @@
 > **Speaker Notes:** Investors often ask what is actually patentable or defensible in AI. These four patterns are concrete engineering artifacts, not prompt wording.
 
 ---
-## Slide 11: Why Simple AI Wrappers Fail: The 6 Fundamental Limits
+## Why Simple AI Wrappers Fail: The 6 Fundamental Limits
 *First-Principles Diagnosis · about 2.0 minutes*
 
 **Every production failure in our atlas bottoms out in one of six limits that larger base models alone cannot fix.**
@@ -148,7 +148,7 @@
 > **Speaker Notes:** Naming the exact fundamental limit prevents teams from buying bigger models for memory, delay, or safety problems.
 
 ---
-## Slide 12: Next 3–5 Years (2027–2030): What Commoditizes vs. What Compounds
+## Next 3–5 Years (2027–2030): What Commoditizes vs. What Compounds
 *2027–2030 Horizon · about 2.0 minutes*
 
 **Never build a company on making cheap to copy thin chat apps; anchor every product wedge in closed-loop verification and hardware-matched lasting barriers.**
@@ -161,7 +161,7 @@
 > **Speaker Notes:** Use this slide for portfolio construction and build-vs-buy decisions: avoid the making cheap to copy layer and invest in verifiable closed loops.
 
 ---
-## Slide 13: What This Deck Does NOT Claim (Disproof Gates First)
+## What This Deck Does NOT Claim (Disproof Gates First)
 *Honest Scope & Governance · about 1.5 minutes*
 
 **Every claim pins its local SHA-256 source and states an observable test that would prove it wrong.**
@@ -173,7 +173,7 @@
 > **Speaker Notes:** Serious technical investors respect intellectual honesty: separating verified mechanisms from unmeasured market forecasts builds immediate credibility.
 
 ---
-## Slide 14: Conference, Investor & Enterprise Call to Action
+## Conference, Investor & Enterprise Call to Action
 *Next Steps · about 1.5 minutes*
 
 **Inspect the evidence, run the verification labs, and stress-test your roadmap against the six fundamental limits.**

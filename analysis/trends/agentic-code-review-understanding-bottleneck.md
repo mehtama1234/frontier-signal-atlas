@@ -6,7 +6,7 @@
 
 - **Trend ID**: `trend:agentic-code-review-understanding-bottleneck`
 - **Theme**: `ai_native_software_engineering`
-- **Primary Anchor Source**: `stanford-cs146s-modern-software-dev-concepts-research/analysis/why-ladder/ai-security-scanning-false-positive-trap.json` (`sha256: 47f2d39a4ff38f17...`, `complete_source_read`)
+- **Primary Anchor Source**: `stanford-cs146s-modern-software-dev-concepts-research/analysis/why-ladder/ai-security-scanning-false-positive-trap.json` (`sha256: 55b1bf34886c8fd1...`, `complete_source_read`)
 
 ## Three-Lens Triangulation (Academia · Industrial Lab · Industry)
 

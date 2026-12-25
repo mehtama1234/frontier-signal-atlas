@@ -6,7 +6,7 @@
 
 - **Trend ID**: `trend:multi-agent-signaling-cheap-talk`
 - **Theme**: `strategic_agents_and_market_mechanisms`
-- **Primary Anchor Source**: `mit-game-theory-concepts-research/analysis/concepts/concept-atlas.json` (`sha256: 5ab4d99bd0a616b7...`, `selected_sections_read`)
+- **Primary Anchor Source**: `mit-game-theory-concepts-research/analysis/concepts/concept-atlas.json` (`sha256: 50167d81a5dc40f3...`, `selected_sections_read`)
 
 ## Three-Lens Triangulation (Academia · Industrial Lab · Industry)
 

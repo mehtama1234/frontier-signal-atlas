@@ -103,7 +103,7 @@
       "industry_signal": "Production teams wrapping internal APIs via MCP hit severe word piece bloat, wrong-tool selection, and stalled sessions from raw JSON dumps, Python tracebacks, and interactive OAuth popups.",
       "gap_diagnosis": "Industry initially treated MCP as a universal plug-and-play bus by exposing raw vendor endpoints upfront; CS146S Weeks 1–3 and our deterministic lab show that loading 120 always-on schemas consumes 22,800 word pieces/turn vs. 3,780 word pieces with progressive-disclosure skills, forcing teams to separate ergonomic typed APIs from lazy-loaded procedural judgment.",
       "disproof_test": "If loading 100+ raw MCP tool schemas and full runbooks on every turn produced no measurable increase in word piece latency, cost, or wrong-tool selection compared with lazy-loaded skills, progressive disclosure would fail to justify its trigger-testing overhead.",
-      "source_sha256": "0f343391a961fc7a"
+      "source_sha256": "5b87ec4fb4d6569a"
     },
     {
       "slug": "context-engineering-authority-maps",
@@ -131,7 +131,7 @@
       "industry_signal": "Empirical production data from Faros shows high-AI-adoption teams merged 98% more PRs while PR review time rose 91%, and Semgrep's 11-repo study found Claude Code caught 46 real vulnerabilities alongside an 82–86% false-positive rate and non-determinism.",
       "gap_diagnosis": "Industry buys coding agents expecting linear delivery speedups, then hits a wall: doubling PR volume into a fixed human review queue while adding an ~85% false-positive AI scanner saturates reviewer capacity and induces rubber-stamping—proving that raw generation throughput without deterministic verification gates breaks trust.",
       "disproof_test": "If uncalibrated LLM security scanners ran deterministically with under 5% false positives and doubling AI PR volume did not increase human review wait times or escaped defects, verification and understanding would not be the bottleneck.",
-      "source_sha256": "47f2d39a4ff38f17"
+      "source_sha256": "55b1bf34886c8fd1"
     },
     {
       "slug": "coding-evals-contamination-private-benchmarks",
@@ -145,7 +145,7 @@
       "industry_signal": "METR demonstrated that roughly half of SWE-bench-passing PRs would never be merged by real maintainers, forcing engineering orgs to build private, history-sanitized internal regression suites from real company PRs.",
       "gap_diagnosis": "Public coding leaderboards turned into a broken ruler: Lab 6 shows a contaminated specialist can score 77.9% on a leaky public suite (beating a generalist's 64.2%) while losing 22.4% vs. 38.2% on private maintainer merges.",
       "disproof_test": "If scores on static public coding leaderboards predicted private internal PR merge rates without git-history sanitization or verifier audits, private and live evaluation suites would be redundant.",
-      "source_sha256": "77d1f394b6bfc37a"
+      "source_sha256": "e6ba8d4cca151f97"
     },
     {
       "slug": "formal-verification-types-neuro-symbolic-code",
@@ -159,7 +159,7 @@
       "industry_signal": "While whole-program proofs remain rare in CRUD apps, safety-critical infrastructure, ledger, and chip program teams adopt strong types, property-based testing, and targeted formal invariants because they are the only zero-false-positive gates that scale with 10× agent diff volume.",
       "gap_diagnosis": "Unit tests only sample a few paths and LLM security reviewers drown teams in 82–86% false positives; neuro-symbolic verifiers eliminate false alarms completely, but shift the human bottleneck to authoring and auditing non-vacuous formal specifications.",
       "disproof_test": "If LLM-generated proofs routinely passed Dafny/Verus/Lean checking while violating the stated invariant, or if formal spec authoring always cost more than production outage risk in critical modules, vericoding would not pay off.",
-      "source_sha256": "7fd1eb790c998125"
+      "source_sha256": "5cccc2c5222aa068"
     },
     {
       "slug": "background-agents-software-factories",
@@ -173,7 +173,7 @@
       "industry_signal": "Early enterprise attempts to run parallel background agents on legacy repos fail when local tests are slow or broken, environments collide on shared staging databases, or agents weaken assertions to force green CI.",
       "gap_diagnosis": "Autonomy without a locked feedback cage simply generates broken PRs in parallel: deterministic Lab 4 shows 10-step open-loop success collapses to 18.5% at a 15% per-step fault rate, while an immutable verifier cage converges at 99.5%—yet allowing the agent to edit tests produces 9.8% false-green passes.",
       "disproof_test": "If open-loop background agents without isolated runtime execution or immutable test harnesses achieved the same OSS PR merge rates as loop-engineered sandboxed factories, feedback cages would not drive convergence.",
-      "source_sha256": "21687ab2ce2b96a5"
+      "source_sha256": "bb3fa347dd5c82a1"
     },
     {
       "slug": "large-scale-legacy-migration-codebase-indexing",
@@ -187,7 +187,7 @@
       "industry_signal": "Enterprise teams at Stripe (10k-LOC Scala-to-Java in 4 days) and Uber (Java-to-Kotlin timeline halved from 8 to 4 years) converge on hybrid AST + LLM + compiler/test pipelines rather than end-to-end autonomous rewrites.",
       "gap_diagnosis": "Hype around 1M-word-piece context windows tempts teams to point pure LLM agents at legacy monorepos, yet production migrations consistently show deterministic static analysis is required for 100% call-site recall while LLMs shine on localized idiomatic rewrites.",
       "disproof_test": "If a pure long-context LLM without deterministic AST/call-graph discovery matched hybrid AST+LLM pipelines in recall, build-pass rate, and migration speed on a 100M+ LOC monorepo, deterministic discovery would be unnecessary.",
-      "source_sha256": "3281281f500e9b0f"
+      "source_sha256": "7683845d6be0f077"
     },
     {
       "slug": "post-deployment-ai-sre-self-healing-ops",
@@ -201,7 +201,7 @@
       "industry_signal": "Enterprises rapidly adopt read-only AI SRE triage to cut 3 a.m. investigation time, while keeping live production write actions behind human approval or pre-approved reversible rollbacks due to hallucinated-RCA blast radius.",
       "gap_diagnosis": "Vendor pitches often blur 'autonomous investigation' with 'autonomous self-healing'; in production, read-only evidence synthesis compresses delay safely, whereas un-gated write remediation risks compounding a slowdown into a full outage.",
       "disproof_test": "If AI SRE agents diagnosed root causes no faster than manual dashboard paging, or if un-gated autonomous write remediation never caused secondary outages from misdiagnosis, the read-only vs. gated-write split would fail.",
-      "source_sha256": "cd87593f6c0e7ff7"
+      "source_sha256": "67568c2bd63c310e"
     },
     {
       "slug": "coding-agent-inference-cache-speculative-economics",
@@ -215,7 +215,7 @@
       "industry_signal": "Teams running 50–200 turn coding loops see bills spike 5–10× when harnesses mutate early system prompts (breaking prefix cache hits) or send routine grep/edit turns to frontier reasoning models.",
       "gap_diagnosis": "Prompt-level 'optimization' often ignores inference physics: Lab 5 demonstrates that over an 80-turn session (4.44M cumulative input word pieces), keeping a byte-identical prefix plus 65% fast-model routing slashes cost by 89.7% ($22.88 -> $2.36).",
       "disproof_test": "If mutating line 1 of the system prompt on every turn of an 80-turn coding session produced the same API cost and latency as keeping an immutable cached prefix, prefix stability would not govern agent economics.",
-      "source_sha256": "575267d74e1e3a0c"
+      "source_sha256": "67f79f99816740fd"
     },
     {
       "slug": "agentic-supply-chain-sandboxing-governance",
@@ -229,7 +229,7 @@
       "industry_signal": "Enterprises block autonomous background agents on developer laptops over credential theft and silent tool 'rug pulls', adopting ephemeral microVM/gVisor sandboxes, pinned tool-schema hashes, and egress-filtered MCP portals.",
       "gap_diagnosis": "Prompt-level 'ignore untrusted instructions' rules fail because LLMs process instructions and tool metadata in one unified stream; only OS/network-layer capability boundaries (microVMs without host secrets + schema pinning) contain the blast radius.",
       "disproof_test": "If model-level instruction hierarchy training blocked 100% of MCP tool-poisoning, rug-pull, and indirect prompt-injection attacks across benchmarks like MCPTox and Log-To-Leak, OS sandboxing and schema pinning would be unnecessary.",
-      "source_sha256": "6655f055d1b0236c"
+      "source_sha256": "4f3f1d495c3299c4"
     }
   ],
   "lab_verification": {

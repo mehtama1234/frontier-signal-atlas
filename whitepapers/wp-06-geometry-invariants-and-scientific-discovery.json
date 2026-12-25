@@ -122,7 +122,7 @@
       "industry_signal": "Drug-discovery, materials-screening, and molecular-dynamics teams deploy equivariant graph and 3D-field networks because lab assays and quantum-chemistry labels are too costly to cover every 3D orientation by brute-force sampling.",
       "gap_diagnosis": "Enforcing exact symmetry slashes sample requirements in high-dimensional 3D domains, yet custom equivariant number grid operations often run slower on standard matrix-multiply hardware than plain modern sequence networks, creating an ongoing trade-off between data scarcity and hardware throughput.",
       "disproof_test": "If an unconstrained network trained with random pose augmentation matches the out-of-orientation generalization of an equivariant network using the exact same small labeled dataset, then hard symmetry constraints are not reducing the sample-support bottleneck.",
-      "source_sha256": "805b40547d5a278c"
+      "source_sha256": "b9121f631cad202b"
     },
     {
       "slug": "linear-operator-koopman-models",

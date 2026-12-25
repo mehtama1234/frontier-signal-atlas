@@ -6,7 +6,7 @@
 
 - **Trend ID**: `trend:digital-code-and-agentic-world-models`
 - **Theme**: `world_models_industrial_verticals`
-- **Primary Anchor Source**: `upenn-cis6280-world-models-concepts-research/analysis/why-ladder/l19-llms-code-executable-world-models.json` (`sha256: 81a2757840a207f8...`, `complete_source_read`)
+- **Primary Anchor Source**: `upenn-cis6280-world-models-concepts-research/analysis/why-ladder/l19-llms-code-executable-world-models.json` (`sha256: 09855b6e8659d869...`, `complete_source_read`)
 
 ## Three-Lens Triangulation (Academia · Industrial Lab · Industry)
 

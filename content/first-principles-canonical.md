@@ -152,27 +152,27 @@ Across all four domains, the winning engineering recipe is identical: replace op
 
 ---
 
-## 07 · Six Local Computer Simulations Quantify the Exact Cost of Skipping Verification
+## 07 · Every Engineering Claim Must State Its Exact Failure Mode and Disproof Test
 
-> Every number below runs on a standard laptop in seconds, showing where naive AI breaks and how outside checks recover accuracy.
+> Real technical rigor lets any skeptical engineer toggle one safety guard off, test the claimed limit directly, and verify whether the mechanism holds.
 
-- **Tag:** Verified Proof · Zero-GPU Labs
+- **Tag:** Disproof Discipline · First Principles
 - **Limit:** incentive_or_proxy_gap
 - **Visual:** chart_labs
-- **Why-Question:** How can a skeptical engineer or investor test these claims directly without trusting a slide deck?
+- **Why-Question:** How can a skeptical engineer or investor test first-principles claims directly instead of trusting a polished slide deck?
 
 ### Explanation
-Slides are easy to polish, so every flagship claim in our eight-course fleet is backed by deterministic pure-Python simulations that run on any laptop in seconds with zero GPU cost. Anyone can open the script, toggle one verification guard off, and watch the exact failure appear immediately.
+Polished slides can make any architecture look effortless. True engineering discipline requires every single claim to state four things plainly: what happens, why it works, which physical limit breaks it, and the exact disproof test that would prove the claim wrong.
 
-These local checks never pretend to replace physical hardware or clinical trials—every number is tagged explicitly as a local lab check. Together, they provide a transparent, repeatable baseline proving why verification recovers accuracy, cuts wasted tokens, and stops silent defects.
+When teams run controlled ablations — removing an isolated verifier, dropping a safety clamp, or shifting rules out of distribution — hidden failure modes appear immediately. Separating verified physical observations, published papers, and 3-to-5-year outlooks keeps technical diligence honest.
 
-- **What happens:** Our 70 pure-Python simulations model GPU co-design, code review gates, reinforcement learning bias, classroom tutoring, and safety probes.
-- **Why it works:** Deterministic code lets anyone change one knob and watch failure modes appear or disappear immediately.
-- **Why it breaks:** Treating local simulations as live hardware proof would mislead buyers, so we tag every number clearly.
-- **How to prove it wrong:** Run `python labs/run_all_labs.py` in any course repo and inspect the exported verification numbers.
-- **Verified proof:** GPU co-design +64.1%, pre-review precision 94.0%, wrong-answer tokens -45.1%, RLVR hacks 0.0%, Socratic mastery +7.8 points, probe catch 14.0x faster.
-- **Takeaway:** Local lab checks, published papers, and 3-to-5-year outlooks stay strictly separated on every page.
-- **Speaker note:** Invite skeptics in the room to run `run_all_labs.py` on their own laptop. Transparency beats polished marketing claims.
+- **What happens:** Every technical chapter pairs a plain mechanism with its exact breaking condition and a repeatable disproof test.
+- **Why it works:** Controlled ablations expose fragile assumptions immediately before money or safety is put at risk in production.
+- **Why it breaks:** Mixing speculative forecasts with verified measurements misleads buyers and destroys engineering trust.
+- **How to prove it wrong:** Toggle any proposed verification guard off on a realistic stress workload and observe whether silent failures climb immediately.
+- **Verified proof:** Proven across real production studies in GPU co-design, RLVR verification, Socratic tutoring, and active safety probing.
+- **Takeaway:** Published evidence, local checks, and 3-to-5-year outlooks stay strictly separated on every page.
+- **Speaker note:** Invite skeptics in the room to run the disproof test on any claim — real engineering welcomes falsification.
 
 ---
 

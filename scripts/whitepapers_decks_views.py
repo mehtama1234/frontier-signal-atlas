@@ -42,7 +42,7 @@ def _visual_svg(
   <div style="font-size:0.74rem;text-transform:uppercase;letter-spacing:0.08em;color:#fca5a5;font-weight:700;margin-bottom:0.5rem;">HONEST BOUNDARY · SIGNAL-DESK GATE</div>
   <h3 style="color:#fbf8f2;margin:0 0 0.6rem;font-size:1.05rem;">What This Presentation Does NOT Claim</h3>
   <ul style="margin:0;padding-left:1.1rem;font-size:0.88rem;line-height:1.6;">
-    <li>Zero-GPU simulations verify causal mechanisms, not cluster wall-clock speedups.</li>
+    <li>Standalone laptop simulations verify causal mechanisms, not cluster wall-clock speedups.</li>
     <li>All drafts stay at <code>claims_allowed: false</code> until Human Meaning Review.</li>
     <li>No unverified numbers, private benchmarks, or hidden future claims.</li>
   </ul>

@@ -1,4 +1,4 @@
-# Paper Findings & North Star Impact Index
+# Sixteen Landmark Papers That Define Where AI Succeeds — and Where It Hits Hard Limits
 
 > **Review Gate**: All records remain `review_status: draft_awaiting_meaning_review` (`claims_allowed: false`) until authorized human Meaning Review.
 

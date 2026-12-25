@@ -300,7 +300,7 @@ export function StudioBriefDetail({
           )}
           {activePacket.verified_labs && activePacket.verified_labs.length > 0 && (
             <div style={{ marginTop: "14px" }}>
-              <h4>Verified Zero-GPU Labs ({activePacket.repo_label})</h4>
+              <h4>Verified Interactive Labs ({activePacket.repo_label})</h4>
               <ul style={{ margin: "6px 0 0", paddingLeft: "18px", display: "grid", gap: "6px" }}>
                 {activePacket.verified_labs.map((lab) => (
                   <li key={lab.lab_id}>

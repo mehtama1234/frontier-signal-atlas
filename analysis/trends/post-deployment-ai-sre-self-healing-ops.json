@@ -6,7 +6,7 @@
   "maturity": "inflecting",
   "source_repo": "stanford-cs146s-modern-software-dev-concepts-research",
   "source_path": "analysis/why-ladder/post-deployment-ai-sre-self-healing-ops.json",
-  "source_sha256": "cd87593f6c0e7ff7a94aa72106a10166305fbd75382d041b1d48ad9435c1922d",
+  "source_sha256": "67568c2bd63c310e2c9e0b2f29541c75033764ff0a7ceb21b73d22a59d83edd7",
   "inspection_scope": "complete_source_read",
   "review_status": "draft_awaiting_meaning_review",
   "claims_allowed": false,

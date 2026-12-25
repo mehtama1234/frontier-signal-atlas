@@ -6,7 +6,7 @@
 
 - **Trend ID**: `trend:agentic-supply-chain-sandboxing-governance`
 - **Theme**: `autonomous_software_factories_and_ops`
-- **Primary Anchor Source**: `stanford-cs146s-modern-software-dev-concepts-research/analysis/why-ladder/agentic-supply-chain-sandboxing-governance.json` (`sha256: 6655f055d1b0236c...`, `complete_source_read`)
+- **Primary Anchor Source**: `stanford-cs146s-modern-software-dev-concepts-research/analysis/why-ladder/agentic-supply-chain-sandboxing-governance.json` (`sha256: 4f3f1d495c3299c4...`, `complete_source_read`)
 
 ## Three-Lens Triangulation (Academia · Industrial Lab · Industry)
 

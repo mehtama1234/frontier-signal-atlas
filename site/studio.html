@@ -13,9 +13,9 @@
     <a class="brand" href="index.html">Frontier Signal Atlas</a>
     <nav class="nav"><a href="index.html" class="">Themes</a><a href="world-models.html" class="">World Models Radar</a><a href="matrix.html" class="">3-Lens Matrix</a><a href="labs.html" class="">Local Checks</a><a href="workbench.html" class="">Review</a><a href="watchlist.html" class="">Watchlist</a><a href="opportunities.html" class="">Collision Bets</a><a href="papers.html" class="">Papers</a><a href="whitepapers.html" class="">Whitepapers</a><a href="decks.html" class="">Conference Decks</a><a href="prototypes.html" class="">Prototypes</a><a href="vision.html" class="">Vision</a><a href="digest.html" class="">Digest</a><a href="course-bridge.html" class="">27-Repo Portal</a><a href="graph.html" class="">Concept Graph</a><a href="search.html" class="">Master Search</a><a href="fleet.html" class="">Fleet Launcher</a><a href="opportunities-radar.html" class="">2027-2031 Radar</a><a href="studio.html" class="active">Studio</a><a href="os/index.html" class="">OS Studio (Courses)</a></nav>
   </header>
-  <section class="hero"><div class="hero-inner"><p class="eyebrow">Active Learning · Zero-CDN Local-First Studio</p>
-<h1>Transfer-Puzzle Dojo &amp; Meaning-Review Studio</h1>
-<p class="lede">Practice blind transfer puzzles across all <strong>94 frontier trends</strong>, record human Meaning Review decisions (<code>Accept / Revise / Reject</code>), track recall-first revisits, and search all <strong>107 course packets</strong> across <strong>8 repositories</strong>.</p>
+  <section class="hero"><div class="hero-inner"><p class="eyebrow">Active Learning · Local-First Study Studio</p>
+<h1>Practice Transfer Puzzles &amp; Explore Course Foundations</h1>
+<p class="lede">Test your intuition on unfamiliar transfer puzzles, compare your reasoning against plain-language rubrics, and explore foundational lessons across 8 university courses.</p>
 <p class="hs-note"><span class="hk-pill">Measured</span> <span class="hs-note-txt">latest harvest: 8 of about 35 course repos</span></p></div></section>
   <main class="wrap"><style>
 .st-tabs { display:flex; gap:0.5rem; flex-wrap:wrap; margin-bottom:1.1rem; }
@@ -41,10 +41,10 @@
 <div class="st-metrics" id="studioMetrics"></div>
 
 <div class="st-tabs" role="tablist">
-  <button class="st-tab active" data-tab="dojo" type="button">1. Transfer-Puzzle Dojo (94)</button>
+  <button class="st-tab active" data-tab="dojo" type="button">1. Transfer-Puzzle Practice</button>
   <button class="st-tab" data-tab="review" type="button">2. Meaning-Review Workbench</button>
   <button class="st-tab" data-tab="revisit" type="button">3. Recall-First Revisit Queue</button>
-  <button class="st-tab" data-tab="explorer" type="button">4. Course Explorer (107)</button>
+  <button class="st-tab" data-tab="explorer" type="button">4. Course Foundations Explorer</button>
 </div>
 
 <section id="pane-dojo">
@@ -80,7 +80,7 @@
 
 <section id="pane-revisit" class="st-hidden">
   <div class="st-card">
-    <h3>409 Recall-First Revisit Queue</h3>
+    <h3>Recall-First Revisit Queue</h3>
     <p>Puzzles graded <strong>Partial</strong> or <strong>Needs Revisit</strong> appear here automatically for delayed recall practice.</p>
     <ul class="st-list" id="revisitList"></ul>
   </div>
@@ -88,9 +88,9 @@
 
 <section id="pane-explorer" class="st-hidden">
   <div class="st-bar">
-    <input id="expQuery" type="search" placeholder="Search 487 course packets..." style="min-width:240px;">
+    <input id="expQuery" type="search" placeholder="Search course lessons and proofs..." style="min-width:240px;">
     <select id="expLimit"><option value="">All 6 Fundamental Limits</option></select>
-    <select id="expRepo"><option value="">All 27 Repositories</option></select>
+    <select id="expRepo"><option value="">All Courses</option></select>
     <span id="expCount" style="font-size:0.9rem;opacity:0.8;"></span>
   </div>
   <div class="st-card">
@@ -131,11 +131,11 @@
     const due = gvals.filter(g => g === 'partial' || g === 'revisit').length;
     const revDone = Object.keys(state.reviews).length;
     document.getElementById('studioMetrics').innerHTML = `
-      <div class="st-metric"><strong>${DATA.trends.length}</strong><span>Frontier Transfer Puzzles</span></div>
+      <div class="st-metric"><strong>${DATA.trends.length}</strong><span>Transfer Puzzles</span></div>
       <div class="st-metric"><strong>${strong}</strong><span>Mastered (Strong)</span></div>
       <div class="st-metric"><strong>${due}</strong><span>Due for Recall Revisit</span></div>
       <div class="st-metric"><strong>${revDone}</strong><span>Local Meaning Reviews</span></div>
-      <div class="st-metric"><strong>${DATA.courses.length}</strong><span>Course Packets Indexed</span></div>`;
+      <div class="st-metric"><strong>${DATA.courses.length}</strong><span>Course Lessons</span></div>`;
   }
 
   // Tabs

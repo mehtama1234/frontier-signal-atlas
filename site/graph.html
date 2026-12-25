@@ -13,9 +13,9 @@
     <a class="brand" href="index.html">Frontier Signal Atlas</a>
     <nav class="nav"><a href="index.html" class="">Themes</a><a href="world-models.html" class="">World Models Radar</a><a href="matrix.html" class="">3-Lens Matrix</a><a href="labs.html" class="">Local Checks</a><a href="workbench.html" class="">Review</a><a href="watchlist.html" class="">Watchlist</a><a href="opportunities.html" class="">Collision Bets</a><a href="papers.html" class="">Papers</a><a href="whitepapers.html" class="">Whitepapers</a><a href="decks.html" class="">Conference Decks</a><a href="prototypes.html" class="">Prototypes</a><a href="vision.html" class="">Vision</a><a href="digest.html" class="">Digest</a><a href="course-bridge.html" class="">27-Repo Portal</a><a href="graph.html" class="active">Concept Graph</a><a href="search.html" class="">Master Search</a><a href="fleet.html" class="">Fleet Launcher</a><a href="opportunities-radar.html" class="">2027-2031 Radar</a><a href="studio.html" class="">Studio</a><a href="os/index.html" class="">OS Studio (Courses)</a></nav>
   </header>
-  <section class="hero"><div class="hero-inner"><p class="eyebrow">Cross-Repo First-Principles Knowledge Graph</p>
-<h1>Concept Flow Graph &amp; Prerequisite Navigator</h1>
-<p class="lede">Trace how 107 validated packets across 8 course repositories flow through the 6 Fundamental Limits into 94 frontier trends and 23 benchmarked collision bets.</p>
+  <section class="hero"><div class="hero-inner"><p class="eyebrow">Cross-Course Knowledge Graph</p>
+<h1>How Course Foundations Flow Into Frontier Trends and Bets</h1>
+<p class="lede">Trace how foundational lessons from 8 university courses flow through six hard limits into real-world trends and engineering bets.</p>
 <p class="hs-note"><span class="hk-pill">Measured</span> <span class="hs-note-txt">latest harvest: 8 of about 35 course repos</span></p></div></section>
   <main class="wrap"><section class="panel">
   <p class="eyebrow">Interactive 3-Tier Flow Map</p>
@@ -73,11 +73,11 @@ const TREND_PATHS = {"rlvr-verifiable-reasoning": {"slug": "rlvr-verifiable-reas
     ).join('');
 
     document.getElementById('limitInspector').innerHTML =
-      `<div class="banner"><strong>Active Limit: ${escHtml(d.label)}</strong> — ${d.repos.length} course repos · ${d.total_packets} packets · ${d.trends.length} frontier trends · ${d.bets.length} collision bets</div>` +
+      `<div class="banner"><strong>Active Limit: ${escHtml(d.label)}</strong> — ${d.repos.length} university courses · ${d.total_packets} lessons · ${d.trends.length} frontier trends · ${d.bets.length} engineering bets</div>` +
       `<div class="grid">` +
-        `<div class="card"><h3>Upstream Course Packets (Sample of ${d.total_packets})</h3><div class="chips" style="margin-bottom:0.6rem">${repoChips}</div><ul>${pktLis}</ul></div>` +
-        `<div class="card"><h3>Frontier 3-Lens Trends (${d.trends.length})</h3><ul>${trendLis}</ul></div>` +
-        `<div class="card"><h3>Downstream Collision Bets (${d.bets.length})</h3><ul>${betLis}</ul></div>` +
+        `<div class="card"><h3>Course Foundations That Explain This Limit</h3><div class="chips" style="margin-bottom:0.6rem">${repoChips}</div><ul>${pktLis}</ul></div>` +
+        `<div class="card"><h3>Frontier Trends Hit by This Limit</h3><ul>${trendLis}</ul></div>` +
+        `<div class="card"><h3>Engineering Bets Testing This Limit</h3><ul>${betLis}</ul></div>` +
       `</div>`;
   }
 
@@ -96,9 +96,9 @@ const TREND_PATHS = {"rlvr-verifiable-reasoning": {"slug": "rlvr-verifiable-reas
 
     document.getElementById('learningPathOut').innerHTML =
       `<div class="grid">` +
-        `<div class="card"><p class="eyebrow">Step 1 · Course Foundations</p><h3>Pinned Course Anchors &amp; Packets</h3><ul>${anchorLis}${pktLis}</ul></div>` +
+        `<div class="card"><p class="eyebrow">Step 1 · Course Foundations</p><h3>Core Course Lessons &amp; Proofs</h3><ul>${anchorLis}${pktLis}</ul></div>` +
         `<div class="card"><p class="eyebrow">Step 2 · Frontier 3-Lens Brief</p><h3><a href="trends/${escHtml(p.slug)}.html">${escHtml(p.title)}</a></h3><p>${escHtml(p.question)}</p><p><strong>Gap diagnosis:</strong> ${escHtml(p.gap)}</p><p><strong>Disproof test:</strong> ${escHtml(p.disproof)}</p></div>` +
-        `<div class="card"><p class="eyebrow">Step 3 · Actionable Collision Bets</p><h3>Benchmarked Prototypes</h3><ul>${betLis}</ul></div>` +
+        `<div class="card"><p class="eyebrow">Step 3 · Actionable Engineering Bets</p><h3>Benchmarked Engineering Bets</h3><ul>${betLis}</ul></div>` +
       `</div>`;
   }
 

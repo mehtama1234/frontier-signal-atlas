@@ -6,7 +6,7 @@
 
 - **Trend ID**: `trend:formal-verification-types-neuro-symbolic-code`
 - **Theme**: `ai_native_software_engineering`
-- **Primary Anchor Source**: `stanford-cs146s-modern-software-dev-concepts-research/analysis/why-ladder/formal-verification-types-neuro-symbolic-code.json` (`sha256: 7fd1eb790c998125...`, `complete_source_read`)
+- **Primary Anchor Source**: `stanford-cs146s-modern-software-dev-concepts-research/analysis/why-ladder/formal-verification-types-neuro-symbolic-code.json` (`sha256: 5cccc2c5222aa068...`, `complete_source_read`)
 
 ## Three-Lens Triangulation (Academia · Industrial Lab · Industry)
 

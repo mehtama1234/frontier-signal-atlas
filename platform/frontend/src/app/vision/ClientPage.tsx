@@ -119,24 +119,24 @@ export default function VisionClientPage({ data }: { data: VisionPageData }) {
     <div className="sd-page-stack" data-testid="vision-page">
       <header className="sd-hero-card">
         <div className="eyebrow">
-          UNIFIED PLATFORM VISIONARY · CORE TOPICS · 92 SUBTOPICS · {northStars.length} PLATFORM OSES
+          Unified Architecture &amp; Frontier Landscape · {northStars.length} System Blueprints
         </div>
-        <h1 className="sd-h1">Product North-Star &amp; SOTA Landscape Command Center</h1>
+        <h1 className="sd-h1">How Five System Architectures Solve Modern AI&apos;s Hard Limits</h1>
         <p className="sd-lede">
-          Every topic, subtopic, open research problem, 3-lens solution approach, and Zero-GPU benchmark laid out in
-          plain language and rolled up into {northStars.length} composable Platform OS architectures and{" "}
-          {courseNorthStars.length} domain Product North Stars.
+          Every topic, open research problem, and reproducible benchmark laid out in
+          plain language and rolled up into {northStars.length} composable system architectures and{" "}
+          {courseNorthStars.length} domain blueprints.
         </p>
         <div className="sd-kpi-row">
           <div className="sd-kpi">
             <strong>20 / 92</strong>
-            <span>Topics &amp; SOTA Subtopics</span>
+            <span>Themes &amp; Frontier Topics</span>
           </div>
           <div className="sd-kpi">
             <strong>
               {summary.repoCount} / {summary.totalPackets}
             </strong>
-            <span>Course Repos &amp; Packets</span>
+            <span>Courses &amp; Foundational Lessons</span>
           </div>
           <div className="sd-kpi">
             <strong>{summary.totalPapers}</strong>
@@ -146,7 +146,7 @@ export default function VisionClientPage({ data }: { data: VisionPageData }) {
             <strong>
               {summary.totalProceed} PROCEED · {summary.totalWatch} WATCH
             </strong>
-            <span>Zero-GPU Bet Verdicts</span>
+            <span>Verified Bet Verdicts</span>
           </div>
         </div>
       </header>
@@ -160,7 +160,7 @@ export default function VisionClientPage({ data }: { data: VisionPageData }) {
           onClick={() => setViewTab("platform")}
           data-testid="vision-tab-platform"
         >
-          <Compass size={14} /> 5 Platform OS North Stars &amp; 20/Stress Checks
+          <Compass size={14} /> 5 Platform OS North Stars &amp; 20/20 Benchmarks
         </button>
         <button
           type="button"
@@ -170,7 +170,7 @@ export default function VisionClientPage({ data }: { data: VisionPageData }) {
           onClick={() => setViewTab("sota-landscape")}
           data-testid="vision-tab-sota"
         >
-          <Layers3 size={14} /> SOTA Landscape: Core Topics · 92 Subtopics
+          <Layers3 size={14} /> SOTA Landscape: 20 Topics · 92 Subtopics
         </button>
         <button
           type="button"

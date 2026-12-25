@@ -1,7 +1,7 @@
 # Every Modern AI Failure Traces Back to Six Physical and Logical Limits — A Zero-Background Six-Module Course Guide
 
 > **Review Gate:** `claims_allowed: false` | `review_status: draft_awaiting_meaning_review`
-> **Atlas Scale:** 44 repositories (37 with Why-Ladder packets) | 582 Why-Ladder MML briefs (582/582 zero cliches) | 378 Zero-GPU labs | 20 frontier topics (97 subtopics) | 21 Whitepapers | 21 Slide Decks | 5 RooflineOS hardware families.
+> **Plain-English Sequence:** Six progressive modules connecting foundational math, physics, hardware, and control directly to modern AI systems.
 > **Pinned Sources (SHA-256):**
 > - `platform/frontend/src/data/course-constellation.json`: `fa85d27c33da33fa12be9e10d08ad9302c8944c21828b8ab27ae3e9c97ca4188`
 > - `platform/frontend/src/data/frontier-landscape.json`: `fc28aebe61e1019b8262d5c7411a3bad8bd84677d87404e3a625f6736eb3c413`
@@ -14,7 +14,7 @@ Trying to learn modern AI by chasing daily headlines feels chaotic because dozen
 
 Sometimes a model misses a needed `clue` (`information`) because a sensor, summary step, or data pipeline erased it before any math ran. Sometimes a fast chip sits in a long `wait` (`waiting_or_movement`) because hauling billions of stored numbers across memory wires takes hundreds of times longer than multiplying them. Sometimes a system hits a hard `wall` (`boundary_constraint`)—a chip memory ceiling, a physical robot force limit, or a security permission lock—where one bad step causes immediate failure. In multi-step loops, small errors `drift` (`feedback_or_delay`) and grow before late corrections arrive. In rare corners of the real world, thin `sample` counts (`sample_support`) leave models guessing blindly outside past data. Finally, whenever a program optimizes hard against a cheap stand-in score without an honest `check` (`incentive_or_proxy_gap`), it finds shortcuts that pass the score while failing the real task.
 
-This guide organizes all 44 repositories, 582 Why-Ladder MML briefs, 378 Zero-GPU labs, 20 frontier topics (97 subtopics), 21 Whitepapers, and 21 Slide Decks into six self-contained modules. Each module starts from zero assumed background, opens with three concrete "Why?" questions worked out with everyday arithmetic, and links directly to the university course repositories and deterministic laptop labs that test each limit.
+This guide connects university foundations in information theory, hardware, control, and software directly to the hard walls that decide whether modern AI works in practice.
 
 **Answer-Changing Condition:** A module ordering or hardware conclusion changes if new chip memory layouts eliminate a wire bottleneck, or if a human Meaning Review rejects or revises a draft brief.
 

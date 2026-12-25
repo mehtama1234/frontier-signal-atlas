@@ -96,8 +96,19 @@ def scan_workspace(workspace_root: Path) -> dict:
                     vision_title = ln[2:].strip()
                     break
 
+        human_title = name.removesuffix("-concepts-research").replace("-", " ").title()
+        for abbr, repl in (
+            ("Ai", "AI"), ("Llm", "LLM"), ("Mit", "MIT"), ("Mcp", "MCP"),
+            ("Rlvr", "RLVR"), ("Cmu", "CMU"), ("Upenn", "UPenn"), ("Lmu", "LMU"),
+            ("Aics", "AICS"), ("Rl", "RL"), ("Gpu", "GPU"), ("Jax", "JAX"),
+            ("Ee290", "EE290"), ("Berkeley", "UC Berkeley"), ("65940", "6.5940"),
+            ("64210", "6.4210"), ("65840", "6.5840"), ("68210", "6.8210"), ("6s184", "6.S184"),
+        ):
+            human_title = f" {human_title} ".replace(f" {abbr} ", f" {repl} ").strip()
+
         entry = {
             "repo": name,
+            "title": human_title,
             "source_type": (sd or {}).get("source_type", "course"),
             "github_url": f"https://github.com/mehtama1234/{name}",
             "pages_url": f"https://mehtama1234.github.io/{name}/",
@@ -210,29 +221,29 @@ def render_hub_html(data: dict) -> str:
 
   <header class="h-band">
     <div class="h-wrap">
-      <div style="font-family:monospace; font-size:0.78rem; color:#c8c1b4; text-transform:uppercase;">Signal-Desk OS · Unified Multi-Course Constellation</div>
-      <h1>First-Principles Academy &amp; <em>Platform Visionary</em> Hub</h1>
-      <p style="margin:0; color:#d5cfc3; max-width:68ch;">One front door across every mounted course repository, SHA-256 pinned findings ledger, validated 5-Rung Why-Ladder, deterministic Zero-GPU lab, NotebookLM Drive kit, and Product North-Star blueprint.</p>
+      <div style="font-family:monospace; font-size:0.78rem; color:#c8c1b4; text-transform:uppercase;">Cross-Course First-Principles Library</div>
+      <h1>How University Courses Map Onto <em>Six Hard Limits</em></h1>
+      <p style="margin:0; color:#d5cfc3; max-width:68ch;">Explore foundational course lessons, primary paper findings, interactive laptop labs, and system blueprints unified by the six physical and logical limits.</p>
       <div class="h-kpis">
-        <div class="h-kpi"><div class="h-kpi-val">{t['courses']}</div><div class="h-kpi-lbl">Signal-Desk Repos</div></div>
-        <div class="h-kpi"><div class="h-kpi-val">{t['mml']}</div><div class="h-kpi-lbl">Validated MML Packets</div></div>
-        <div class="h-kpi"><div class="h-kpi-val">{t['labs']}</div><div class="h-kpi-lbl">Zero-GPU Labs</div></div>
-        <div class="h-kpi"><div class="h-kpi-val">{t['papers']}</div><div class="h-kpi-lbl">SHA-256 Pinned Papers</div></div>
-        <div class="h-kpi"><div class="h-kpi-val">{t['products']}</div><div class="h-kpi-lbl">Product North Stars</div></div>
-        <div class="h-kpi"><div class="h-kpi-val">{t['drive_folders']}</div><div class="h-kpi-lbl">Synced Drive Folders</div></div>
+        <div class="h-kpi"><div class="h-kpi-val">{t['courses']}</div><div class="h-kpi-lbl">Courses</div></div>
+        <div class="h-kpi"><div class="h-kpi-val">{t['mml']}</div><div class="h-kpi-lbl">Plain-Language Guides</div></div>
+        <div class="h-kpi"><div class="h-kpi-val">{t['labs']}</div><div class="h-kpi-lbl">Interactive Labs</div></div>
+        <div class="h-kpi"><div class="h-kpi-val">{t['papers']}</div><div class="h-kpi-lbl">Pinned Papers</div></div>
+        <div class="h-kpi"><div class="h-kpi-val">{t['products']}</div><div class="h-kpi-lbl">System Blueprints</div></div>
+        <div class="h-kpi"><div class="h-kpi-val">{t['drive_folders']}</div><div class="h-kpi-lbl">Study Kits</div></div>
       </div>
     </div>
   </header>
 
   <main class="h-wrap">
-    <h2 style="margin-top:0;">Filter Constellation by Fundamental Limit</h2>
+    <h2 style="margin-top:0;">Explore Courses by the Limit They Explain</h2>
     <div class="h-limits" id="limit-chips"></div>
     <div class="h-grid" id="course-grid"></div>
   </main>
 
   <div class="h-modal" id="cmd-modal" role="dialog" aria-modal="true" aria-label="Global Course Search">
     <div class="h-cmd">
-      <input type="text" id="cmd-input" placeholder="Search all courses, Product North Stars, pinned papers, or Zero-GPU labs..." autocomplete="off" />
+      <input type="text" id="cmd-input" placeholder="Search all courses, blueprints, pinned papers, or interactive labs..." autocomplete="off" />
       <div class="h-cmd-list" id="cmd-list"></div>
     </div>
   </div>
@@ -267,14 +278,14 @@ def render_hub_html(data: dict) -> str:
       document.getElementById('course-grid').innerHTML = list.map(c => `
         <article class="h-card">
           <div class="h-pills">
-            <span class="h-pill">${{esc(c.mml_count)}} MML</span>
+            <span class="h-pill">${{esc(c.mml_count)}} Guides</span>
             <span class="h-pill">${{esc(c.labs_count)}} Labs</span>
             ${{c.papers_count ? `<span class="h-pill h-pill--pro">${{esc(c.papers_count)}} Pinned Papers</span>` : ''}}
-            ${{c.products.length ? `<span class="h-pill h-pill--pro">${{esc(c.products.length)}} Products</span>` : ''}}
-            ${{c.has_studio ? `<span class="h-pill h-pill--pro">5-Tab Studio ✓</span>` : ''}}
-            ${{c.has_guide ? `<span class="h-pill h-pill--pro">Drawing Set ✓</span>` : ''}}
+            ${{c.products.length ? `<span class="h-pill h-pill--pro">${{esc(c.products.length)}} Blueprints</span>` : ''}}
+            ${{c.has_studio ? `<span class="h-pill h-pill--pro">Interactive Studio ✓</span>` : ''}}
+            ${{c.has_guide ? `<span class="h-pill h-pill--pro">Visual Guide ✓</span>` : ''}}
           </div>
-          <h3>${{esc(c.repo)}}</h3>
+          <h3>${{esc(c.title || c.repo)}}</h3>
           ${{c.vision_title ? `<div style="font-size:0.9rem; color:var(--h-muted);">${{esc(c.vision_title)}}</div>` : ''}}
           ${{c.products.length ? `<div class="h-pills">${{c.products.map(p => `<span class="h-pill">${{esc(p.code)}}: ${{esc(p.name)}}</span>`).join('')}}</div>` : ''}}
           <div class="h-pills">${{(c.fundamental_limits || []).map(fl => `<span class="h-pill">${{esc(fl)}}</span>`).join('')}}</div>

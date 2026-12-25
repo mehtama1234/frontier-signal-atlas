@@ -60,9 +60,9 @@
           "title": "All Tracked Frontier Trends Map Onto Six Hard Limits",
           "subtitle": "*Distribution Across the Field*",
           "bullets": [
-            "Missing information accounts for 18 tracked trends, and waiting on data movement accounts for 18 tracked trends.",
-            "Late feedback accounts for 17 tracked trends, and hard boundaries that must not be crossed account for 17 tracked trends.",
-            "Score-versus-real-goal gaps account for 15 tracked trends, and too few real-world examples account for 9 tracked trends.",
+            "Missing facts and slow memory wires keep fast chips waiting and starve live user replies.",
+            "Delayed feedback jams rigid robots and triggers sudden swings across coupled automated agents.",
+            "Loose scorecards turn extra thinking time into shortcut gaming, while scarce lab data breaks unconstrained models.",
             "Once a team identifies which limit holds its system back, it can pick a mechanism that directly relieves that limit."
           ],
           "visual": {
@@ -1608,7 +1608,7 @@
           "number": 5,
           "layout": "iso25d",
           "kicker": "What Exists Today",
-          "title": "One Live Platform: Whitepapers, 16:visual briefings, Laptop Labs, and Human Review",
+          "title": "Verified Causes and Disproof Tests Replace Unchecked AI Dashboards",
           "subtitle": "*What Exists Today*",
           "bullets": [
             "Nine plain-language whitepapers covering every major bottleneck, with 3-to-5-year outlooks and buyer maps.",
@@ -1699,11 +1699,11 @@
           "number": 10,
           "layout": "chart",
           "kicker": "Working Proof",
-          "title": "Every Asset Is Built, Tested, and Reproducible Offline Today",
+          "title": "Reproducible Checks Ground Every Claim in Measured Behavior",
           "subtitle": "*Verified Asset Footprint*",
           "bullets": [
             "9 plain-language whitepapers and 8 presentation decks exported to widescreen PDF and PowerPoint.",
-            "94 source-pinned trends across core AI bottlenecks and 6 first-principles course repositories (Measured, 2026-12-24).",
+            "94 source-pinned trends across 20 frontier topics and 6 first-principles course repositories (Measured, 2026-12-24).",
             "8/8 laptop verification simulations and 20 stress-test benchmarks verified with zero GPU (Simulated).",
             "16-route web studio, 6-router live tool connection backend, and 26 frontend test cases verified in the codebase (Measured, 2026-12-24)."
           ],

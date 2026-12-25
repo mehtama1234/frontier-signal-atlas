@@ -6,7 +6,7 @@
 
 - **Trend ID**: `trend:spatial-4d-and-world-action-models`
 - **Theme**: `physical_ai_control_and_world_models`
-- **Primary Anchor Source**: `upenn-cis6280-world-models-concepts-research/analysis/why-ladder/l18-robotics-vla-world-action-models.json` (`sha256: 1e317a6eae024332...`, `complete_source_read`)
+- **Primary Anchor Source**: `upenn-cis6280-world-models-concepts-research/analysis/why-ladder/l18-robotics-vla-world-action-models.json` (`sha256: e492d89214975b1c...`, `complete_source_read`)
 
 ## Three-Lens Triangulation (Academia · Industrial Lab · Industry)
 

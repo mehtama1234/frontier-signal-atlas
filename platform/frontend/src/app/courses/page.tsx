@@ -596,7 +596,7 @@ export default function CourseLibraryPage() {
                 {matchingLab && (
                   <div style={{ padding: "0.75rem 0.9rem", borderRadius: "6px", border: "1px solid var(--border, #333)", fontSize: "0.86rem" }}>
                     <CheckCircle2 size={15} style={{ display: "inline", marginRight: "6px" }} />
-                    <strong>Verified Zero-GPU Lab (<code>{matchingLab.lab_id}</code> · {matchingLab.passed ? "PASS" : "FAIL"}):</strong>{" "}
+                    <strong>Verified Laptop Lab (<code>{matchingLab.lab_id}</code> · {matchingLab.passed ? "PASS" : "FAIL"}):</strong>{" "}
                     {matchingLab.takeaway}
                   </div>
                 )}
