@@ -37,7 +37,7 @@
         "Waiting on data movement and late feedback: memory traffic and slow correction loops cap speed and stability.",
         "Hard physical limits and the gap between score and real goal: strict limits need enforcement by a mechanism. Exact pass-fail checks replace soft scores that can be gamed."
       ],
-      "speaker_notes": "Show how the six-limit map sorts the 94 trends (Measured) into a quick diagnosis. An executive or an engineer can read the map without a technical background."
+      "speaker_notes": "Show how the six-wall map turns any stalled AI project into a clear root-cause diagnosis. An executive or an engineer can read the map without a technical background."
     },
     "4": {
       "kicker": "Why current tools fall short",

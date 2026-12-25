@@ -43,11 +43,11 @@ window.FSA = {
   },
   {
    "id": "N-06",
-   "v": "67 · 6",
+   "v": "—",
    "what": "Packets and repositories the README states",
-   "ev": "conflict",
-   "src": "README.md:7",
-   "note": "The graph file says 107 packets across 8 repos (N-04, N-05)."
+   "ev": "unknown",
+   "src": "README.md",
+   "note": "README line not found."
   },
   {
    "id": "N-07",
@@ -67,11 +67,11 @@ window.FSA = {
   },
   {
    "id": "N-09",
-   "v": "20 × 94",
+   "v": "—",
    "what": "Themes × trend briefs the README states",
-   "ev": "conflict",
-   "src": "README.md:8",
-   "note": "The repo holds 20 themes (N-08) and 97 trend drafts (N-01)."
+   "ev": "unknown",
+   "src": "README.md",
+   "note": "README line not found."
   },
   {
    "id": "N-10",
@@ -83,10 +83,10 @@ window.FSA = {
   },
   {
    "id": "N-11",
-   "v": "114",
+   "v": "—",
    "what": "Signals the README states",
-   "ev": "conflict",
-   "src": "README.md:11",
+   "ev": "unknown",
+   "src": "README.md",
    "note": "The ledger holds 116 (N-10)."
   },
   {
@@ -104,6 +104,14 @@ window.FSA = {
    "ev": "worked out",
    "src": "analysis/bets/*.json",
    "note": "23 files counted."
+  },
+  {
+   "id": "N-14",
+   "v": "—",
+   "what": "Bet memos the README states",
+   "ev": "unknown",
+   "src": "README.md",
+   "note": "The folder holds 23 (N-13)."
   },
   {
    "id": "N-15",
@@ -191,7 +199,7 @@ window.FSA = {
    "what": "Code that sets claims_allowed to true after an accept",
    "ev": "unknown",
    "src": "policy: data/review-ledger.json:9",
-   "note": "The policy says only an accept sets claims_allowed=true. The recorder (scripts/review_ledger.py:50-71) only appends a ledger entry. No script in scripts/ or engine/ writes claims_allowed = True. The site's option labelled “Accept (promote claims_allowed)” (scripts/build_site.py:406) promotes nothing."
+   "note": "The policy says only an accept sets claims_allowed=true. The recorder (scripts/review_ledger.py:50-71) only appends a ledger entry. No script in scripts/ or engine/ writes claims_allowed = True. The site's option labelled “Accept (promote claims_allowed)” (scripts/build_site.py:370) promotes nothing."
   },
   {
    "id": "N-26",
@@ -207,14 +215,14 @@ window.FSA = {
    "tag": "01",
    "name": "Course packets",
    "repo": "107",
-   "readme": "67",
+   "readme": "—",
    "href": "evidence.html?n=N-04"
   },
   {
    "tag": "02",
    "name": "Trend drafts",
    "repo": "97",
-   "readme": "94",
+   "readme": "—",
    "href": "app.html"
   },
   {
@@ -236,14 +244,14 @@ window.FSA = {
    "tag": "05",
    "name": "Evidence signals",
    "repo": "116",
-   "readme": "114",
+   "readme": "—",
    "href": "evidence.html?n=N-10"
   },
   {
    "tag": "06",
    "name": "Bet memos",
    "repo": "23",
-   "readme": "23",
+   "readme": "—",
    "href": "evidence.html?n=N-13"
   }
  ],
@@ -296,24 +304,24 @@ window.FSA = {
   "entries": 0
  },
  "readmeLines": {
-  "packets": 7,
-  "themes": 8,
-  "sigs": 11,
-  "bets": 13
+  "packets": null,
+  "themes": null,
+  "sigs": null,
+  "bets": null
  },
  "pairs": [
   [
-   67,
+   0,
    107,
    false
   ],
   [
-   94,
+   0,
    97,
    true
   ],
   [
-   114,
+   0,
    116,
    false
   ]

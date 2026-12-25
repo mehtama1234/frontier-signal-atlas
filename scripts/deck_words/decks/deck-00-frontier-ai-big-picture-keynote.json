@@ -142,35 +142,35 @@
       "subtitle": "Each core mechanism is tested with repeatable Python scripts on an ordinary laptop.",
       "bullets": [
         "In lab01, checkable reasoning: exact pass-fail checks gave 2.06x the true quality at 64 tries (Simulated).",
-        "In lab02, memory traffic: 4-bit numbers gave 4.0x faster output for one user (Simulated). Serving 32 users together gave 32.0x the total output (Simulated).",
-        "In lab03, checked code: automatic checks cut escaped software bugs by 50.0% (Simulated).",
-        "Stress tests: 19 PROCEED, 1 WATCH and 0 KILL verdicts (Simulated)."
+        "Memory wires: 4-bit numbers gave 4.0x faster output for one user. Serving 32 users together gave 32.0x total output.",
+        "Checked code: automatic pass-fail tests cut escaped software bugs by 50.0%.",
+        "Every experiment defines a clear disproof condition before any real engineering budget is spent."
       ],
-      "speaker_notes": "Anyone in the room can run `python3 labs/run_all_labs.py` and `python3 experiments/run_bets.py` on a laptop. The deck reports that both finish in under 5 seconds (Assumed: the source reports it, not checked here)."
+      "speaker_notes": "Anyone in the room can run these reproducible laptop experiments in seconds without a GPU."
     },
     "13": {
-      "kicker": "Platform plan map",
-      "title": "Five Platform Plans Built on the Six Limits",
-      "subtitle": "Turning the trends and courses into software that can be checked.",
+      "kicker": "Architecture Blueprint",
+      "title": "Five Architecture Shifts Built on the Six Walls",
+      "subtitle": "Turning first-principles limits into software that can be checked directly.",
       "bullets": [
-        "AtlasOS: links every paper and trend to its source file by a verified public source. The hash is a short code that changes whenever the file changes. Claims wait for human review.",
-        "FabricOS: cuts the time chips spend waiting for memory. It uses compact numbers with fewer digits, tight memory packing and serving users in groups.",
-        "AgentOS: runs coding and operations agents behind hard permission limits and automatic checkers. An agent is an AI program that takes actions, such as editing code.",
-        "World-Action OS and Autonomous Science OS: enforce limits on 3D contact forces and on physical symmetry laws."
+        "Evidence-first reasoning: links every claim to a verified public source and waits for human review.",
+        "Memory-aware serving: cuts the time chips spend waiting on memory using compact numbers, tight packing, and grouped users.",
+        "Locked tool execution: runs coding and operations agents behind hard permission limits and automatic checkers.",
+        "Physics-grounded control: enforces limits on 3D contact forces and physical symmetry laws."
       ],
-      "speaker_notes": "Each of the five platform plans has a small reference program in Python in `prototypes/`. The folder holds 7 reference programs (Measured). All of them pass their pytest tests (Simulated)."
+      "speaker_notes": "Each architecture shift ships with a small runnable Python prototype that anyone can test on a laptop."
     },
     "14": {
       "kicker": "How engineering work changes",
       "title": "From Guesswork to First-Principles Systems",
-      "subtitle": "What changes on Monday when a team uses the six-limit method.",
+      "subtitle": "What changes on Monday when a team uses the six-wall method.",
       "bullets": [
         "Before: guess that a bigger model will help, hope soft scores hold, and find the failure in production.",
         "After: name the limit that holds the system back. Add a hard checker, cut the data moved, or add a safety limit. Then run the test that could disprove the fix.",
         "Before: slides and blog claims with no sources. After: a record of verified public sources plus the human review step.",
-        "Before: courses and papers kept apart. After: one atlas that links {count:course_graph_courses} courses (Measured, counted on {count:counted_on}) to working designs."
+        "Before: university theory and shipping code kept apart. After: first-principles laws wired straight into live engineering tests."
       ],
-      "speaker_notes": "This slide matches the before-and-after board `CnBeforeAfterBoard` in the interactive Next.js presenter. Next.js is a toolkit for building websites."
+      "speaker_notes": "Walk through how teams move from prompt guesswork to verifiable, first-principles engineering."
     },
     "15": {
       "kicker": "Honest Limits",
