@@ -371,9 +371,72 @@ def moat_matrix_figure(n: int) -> str:
     return figure(svg, n, "Defensibility Matrix: which moats protect each startup category from commoditization", "Illustrative")
 
 
+def diligence_flow_figure(n: int) -> str:
+    """Handcrafted 5-Step Buyer & Investor Check Flowchart SVG with icons."""
+    steps = [
+        ("1", "Which hard wall?", "Name the exact physical or logical limit removed"),
+        ("2", "Exact pass-fail check?", "Verify real outputs without a noisy grader"),
+        ("3", "10x cheaper base models?", "Check if margins survive when raw AI drops 10x"),
+        ("4", "Real barrier to copy?", "Failed-run data, hardware lock, or patent claim"),
+        ("5", "Clear stop test?", "Exact condition that proves the product wrong"),
+    ]
+    nodes = []
+    for i, (num, title, desc) in enumerate(steps):
+        y = 22 + i * 58
+        accent = "#b85d3b" if i in (0, 3) else "#246a62"
+        conn = f'<line x1="42" y1="{y + 38}" x2="42" y2="{y + 56}" stroke="#8b7d72" stroke-width="1.5" stroke-dasharray="3 2"/>' if i < 4 else ""
+        nodes.append(
+            f'<circle cx="42" cy="{y + 20}" r="16" fill="{accent}" fill-opacity="0.14" stroke="{accent}" stroke-width="1.5"/>'
+            f'<text x="42" y="{y + 24}" text-anchor="middle" font-size="12" font-weight="700" fill="{accent}" font-family="-apple-system,sans-serif">{num}</text>'
+            f'<rect x="70" y="{y + 2}" width="546" height="40" rx="6" fill="#fffdf9" stroke="#d5c7b4"/>'
+            f'<text x="84" y="{y + 19}" font-size="11.5" font-weight="700" fill="#2c221e" font-family="-apple-system,sans-serif">{title}</text>'
+            f'<text x="84" y="{y + 34}" font-size="10.5" fill="#5c4e45" font-family="-apple-system,sans-serif">{desc}</text>'
+            f'{conn}'
+        )
+    svg = f"""<svg viewBox="0 0 640 320" role="img" aria-label="Five-Step Diligence Check Flowchart" xmlns="http://www.w3.org/2000/svg" style="width:100%;height:auto;display:block;border-radius:8px;background:#faf6f0;border:1px solid #d5c7b4;">
+  {"".join(nodes)}
+</svg>"""
+    return figure(svg, n, "Five-step check to separate lasting deep-tech products from short-lived wrappers", "Illustrative")
+
+
+def before_after_figure(n: int) -> str:
+    """Handcrafted Old Way vs. Direct Fix split visual card."""
+    svg = """<svg viewBox="0 0 640 250" role="img" aria-label="Old Way vs Direct Fix Comparison" xmlns="http://www.w3.org/2000/svg" style="width:100%;height:auto;display:block;border-radius:8px;background:#faf6f0;border:1px solid #d5c7b4;">
+  <rect x="20" y="20" width="286" height="210" rx="8" fill="#fffdf9" stroke="#8b7d72" stroke-width="1.2"/>
+  <text x="36" y="46" font-size="11" font-weight="700" fill="#66584f" font-family="-apple-system,sans-serif">OLD WAY · FAILS QUIETLY</text>
+  <line x1="36" y1="56" x2="290" y2="56" stroke="#e4d8c8"/>
+  <text x="36" y="84" font-size="12" fill="#4f433b" font-family="-apple-system,sans-serif">✕  Buys bigger models for wire waits</text>
+  <text x="36" y="118" font-size="12" fill="#4f433b" font-family="-apple-system,sans-serif">✕  Trusts loose judges &amp; polite prompts</text>
+  <text x="36" y="152" font-size="12" fill="#4f433b" font-family="-apple-system,sans-serif">✕  Throws away failed lab &amp; field runs</text>
+  <text x="36" y="186" font-size="12" fill="#4f433b" font-family="-apple-system,sans-serif">✕  No file hash, no disproof test</text>
+  <rect x="334" y="20" width="286" height="210" rx="8" fill="#b85d3b" fill-opacity="0.09" stroke="#b85d3b" stroke-width="1.6"/>
+  <text x="350" y="46" font-size="11" font-weight="700" fill="#a64b2a" font-family="-apple-system,sans-serif">DIRECT FIX · CHECKED &amp; SAFE</text>
+  <line x1="350" y1="56" x2="604" y2="56" stroke="#d5c7b4"/>
+  <text x="350" y="84" font-size="12" font-weight="700" fill="#2c221e" font-family="-apple-system,sans-serif">✓  Matches fix to the exact hard limit</text>
+  <text x="350" y="118" font-size="12" font-weight="700" fill="#2c221e" font-family="-apple-system,sans-serif">✓  Uses pass-fail tests &amp; hard tool locks</text>
+  <text x="350" y="152" font-size="12" font-weight="700" fill="#2c221e" font-family="-apple-system,sans-serif">✓  Logs both passes and failures</text>
+  <text x="350" y="186" font-size="12" font-weight="700" fill="#2c221e" font-family="-apple-system,sans-serif">✓  Source-pinned &amp; human reviewed</text>
+</svg>"""
+    return figure(svg, n, "Why direct physical and logical fixes outlast blind model scaling", "Illustrative")
+
+
+_PILLAR_TO_SCENE = {
+    "verifiable-reasoning-and-data-flywheels": "reasoning",
+    "memory-bandwidth-serving-and-hardware-codesign": "memory",
+    "ai-native-software-factories-and-vericoding": "code_gate",
+    "alignment-interpretability-and-tool-safety": "tool_lock",
+    "world-models-and-embodied-physical-control": "robot_arm",
+    "geometry-invariants-and-scientific-discovery": "furnace",
+    "strategic-agents-markets-and-collective-cascades": "atlas_system",
+    "information-convexity-causality-and-quorum-ops": "scope_gate",
+}
+
+
 def _slide_visual(slide: dict[str, Any], deck: dict[str, Any], limit_counts: dict[str, int],
                   labs: list[dict[str, Any]], n: int) -> str:
-    kind = (slide.get("visual") or {}).get("kind", "")
+    vis = slide.get("visual") or {}
+    kind = vis.get("kind", "")
+    key = vis.get("key", "")
     if kind in ("limit_chart", "limit_bars"):
         return limit_figure(limit_counts, n, None)
     if kind == "lab_chart":
@@ -389,9 +452,23 @@ def _slide_visual(slide: dict[str, Any], deck: dict[str, Any], limit_counts: dic
         return horizon_timeline_figure(n)
     if kind == "moat_matrix":
         return moat_matrix_figure(n)
+    if kind == "diligence_flow":
+        return diligence_flow_figure(n)
+    if kind == "before_after":
+        return before_after_figure(n)
+    if kind == "does_not_show":
+        import deck_art
+        return deck_art.scope_gate_scene(n, focus=False)
     if kind == "energy_sensing_scene":
         import deck_art
-        return deck_art.energy_sensing_scene(n, focus=True)
+        return deck_art.energy_sensing_scene(n, focus=False)
+    if kind == "iso25d_pillar":
+        import deck_art
+        scene_name = _PILLAR_TO_SCENE.get(key)
+        if scene_name:
+            return deck_art.illustration(scene_name, n, focus=False)
+    if kind == "iso25d_limit":
+        return limit_figure(limit_counts, n, key if key in LIMIT_ORDER else None)
     return ""
 
 

@@ -11,7 +11,7 @@ This folder holds 8 presenter decks (Measured): a keynote, five track talks and 
 | **DECK-04** | [World-Action OS: Steady 3D Maps and Safe Robot Contact](deck-04-world-action-os-spatial-control.md) | 11 | 25 min | `feedback_or_delay` |
 | **DECK-05** | [Autonomous Science OS: Physical Laws Built In, and Direct Lab Tests](deck-05-autonomous-science-os-geometry-physics.md) | 11 | 25 min | `sample_support` |
 | **DECK-06** | [Frontier Signal Atlas: Plan for Investors and Company Buyers](deck-06-investor-and-enterprise-commercial-strategy.md) | 12 | 25 min | `information` |
-| **DECK-07** | [Where Frontier AI Is Headed (2026–2031): Research Frontier, Patents, Startup Landscape & Whitespace](deck-07-research-frontier-startup-landscape-and-whitespace.md) | 16 | 35 min | `information` |
+| **DECK-07** | [Where Modern AI Is Headed (2026–2031): Today's Best Tools, Patents, Startups & Open Gaps](deck-07-research-frontier-startup-landscape-and-whitespace.md) | 16 | 35 min | `information` |
 
 Slide counts and lengths are Measured: read from each deck file.
 

@@ -228,7 +228,7 @@ export default function DecksClientPage({
             </div>
 
             <div>
-              {["wipo_patents", "capital_rotation", "whitespace_quadrant", "horizon_timeline", "moat_matrix", "energy_sensing_scene"].includes(slide.visual.kind) ? (
+              {["wipo_patents", "capital_rotation", "whitespace_quadrant", "horizon_timeline", "moat_matrix", "energy_sensing_scene", "diligence_flow"].includes(slide.visual.kind) ? (
                 <LandscapeSlideVisual kind={slide.visual.kind} />
               ) : slide.visual.kind === "limit_chart" ? (
                 <LimitDistributionChart limitCounts={limitCounts} />

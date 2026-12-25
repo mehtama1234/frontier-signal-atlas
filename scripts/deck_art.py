@@ -337,6 +337,64 @@ def energy_sensing_scene(n: int = 1, focus: bool = True) -> str:
     )
 
 
+def tool_lock_scene(n: int = 1, focus: bool = True) -> str:
+    """Agent Safety & Tool Locks: AI helper -> locked permission wall (focus) -> live bank/database tools."""
+    S = Scene(14, gp=False)
+    S.slab(-1, -1, 27, 13, .5, grid=2)
+    f = "focus" if focus else ""
+    # AI helper box on left
+    S.sub("helper")
+    S.box(1.2, 3.6, .5, 4.2, 4.8, 3.2, key=10)
+    # Hard permission lock wall in middle (focus)
+    S.sub("permission lock")
+    S.box(10.6, 1.4, .5, 1.8, 9.2, 5.2, cls=f, key=20)
+    if focus:
+        S.halo((11.5, 6.0, .5), 5.0, key=9)
+    # Live tools & signed log on right
+    S.sub("live tools")
+    S.box(19.0, 2.0, .5, 4.4, 3.4, 2.6, key=30)
+    S.box(19.0, 6.6, .5, 4.4, 3.4, 2.6, key=31)
+    # Blocked path (dashed) vs allowed path (solid)
+    S.line((5.6, 4.6, 2.2), (10.4, 3.2, 2.2), "dash", key=5)
+    S.line((5.6, 7.2, 2.2), (18.8, 8.2, 2.2), "ln", key=5)
+    S.callout((3.3, 6.0, 3.8), -36, -64, "A", "AI helper asks to act", side="above")
+    S.callout((11.5, 6.0, 5.8), 16, -64, "1", "Hard permission lock", state="focus" if focus else "", side="above")
+    S.callout((21.2, 8.2, 3.2), 62, -26, "B", "Only allowed actions reach live tools", side="right")
+    return S.figure(
+        "An AI helper sends actions toward a hard permission lock wall that blocks unsafe calls and passes only allowed actions to live tools",
+        "Illustrative", n=n,
+        caption="A hard lock on the tool stops unsafe actions even when text prompts fail",
+        labels_ok=LABELS_OK,
+    )
+
+
+def scope_gate_scene(n: int = 1, focus: bool = True) -> str:
+    """Honest Scope & Disproof Gate: draft claims -> human check & disproof test (focus) -> approved record."""
+    S = Scene(14, gp=False)
+    S.slab(-1, -1, 27, 13, .5, grid=2)
+    f = "focus" if focus else ""
+    S.sub("drafts")
+    for k in range(3):
+        S.box(1.4, 2.2 + k * 2.8, .5, 3.8, 2.0, 1.4 + k * 0.5, key=10 + k)
+    S.sub("human check")
+    S.box(10.5, 2.6, .5, 3.4, 6.8, 3.6, cls=f, key=20)
+    if focus:
+        S.halo((12.2, 6.0, .5), 5.0, key=9)
+    S.sub("approved")
+    S.box(19.4, 3.2, .5, 4.6, 5.6, 2.4, key=30)
+    S.line((5.4, 6.0, 1.8), (10.3, 6.0, 1.8), "ln", key=5)
+    S.line((14.1, 6.0, 1.8), (19.2, 6.0, 1.8), "dash", key=5)
+    S.callout((3.3, 6.0, 3.2), -36, -62, "A", "Pinned draft notes", side="above")
+    S.callout((12.2, 6.0, 4.2), 18, -64, "1", "Human check & disproof test", state="focus" if focus else "", side="above")
+    S.callout((21.7, 6.0, 3.0), 62, -26, "B", "Published only after sign-off", side="right")
+    return S.figure(
+        "Pinned draft notes enter a human check and disproof gate before any claim is approved for publishing",
+        "Illustrative", n=n,
+        caption="Every claim stays marked draft until a human checks the source and disproof test",
+        labels_ok=LABELS_OK,
+    )
+
+
 # ---------------------------------------------------------------- what each deck uses
 
 # deck code -> (illustration builder name, icon name)
@@ -379,6 +437,8 @@ def illustration(name: str, n: int = 1, focus: bool = True) -> str:
         "robot_arm": robot_arm_scene,
         "furnace": furnace_scene,
         "energy_sensing": energy_sensing_scene,
+        "tool_lock": tool_lock_scene,
+        "scope_gate": scope_gate_scene,
     }[name](n, focus)
 
 

@@ -9,6 +9,7 @@ export function LandscapeSlideVisual({ kind }: { kind: string }) {
   if (kind === "horizon_timeline") return <HorizonTimelineChart />;
   if (kind === "moat_matrix") return <MoatMatrixChart />;
   if (kind === "energy_sensing_scene") return <EnergySensingDiagram />;
+  if (kind === "diligence_flow") return <DiligenceFlowChart />;
   return null;
 }
 
@@ -186,7 +187,65 @@ function EnergySensingDiagram() {
       <text x="482" y="128" textAnchor="middle" fontSize="11" fill="#5c4e45">Logs both pass &amp; fail</text>
       <text x="482" y="146" textAnchor="middle" fontSize="11" fill="#5c4e45">runs into training data</text>
       <path d="M 482 196 L 482 228 L 97 228 L 97 196" fill="none" stroke="#8b7d72" strokeWidth="1.3" strokeDasharray="5 4" />
-      <text x="290" y="246" textAnchor="middle" fontSize="10.5" fill="#66584f">Feedback loop: real-world failures compound into proprietary defensible data</text>
+      <text x="290" y="246" textAnchor="middle" fontSize="10.5" fill="#66584f">Feedback loop: real-world failures become hard-to-copy training records</text>
     </svg>
+  );
+}
+
+function DiligenceFlowChart() {
+  const steps = [
+    { n: "1", title: "Name the Hard Wall", desc: "Which limit does it fix? Missing facts, memory speed, or bad rules?", focus: false },
+    { n: "2", title: "Ask for a Pass-Fail Checker", desc: "Can a clear rule grade the answer, or does a human have to guess?", focus: true },
+    { n: "3", title: "Check How It Survives Smarter Base Models", desc: "Does it get better or get wiped out when a bigger model ships?", focus: false },
+    { n: "4", title: "Check the Failure Log", desc: "Does the product save real failed runs that nobody else has?", focus: true },
+    { n: "5", title: "Check the Tool Lock & Cost", desc: "Can it run under a hard stop rule and a clear dollar-per-task cap?", focus: false },
+  ];
+  return (
+    <div style={{ background: "#fffdf9", border: "1px solid #d5c7b4", borderRadius: "10px", padding: "14px" }}>
+      <div style={{ fontSize: "11px", fontWeight: 700, color: "#a64b2a", textTransform: "uppercase", letterSpacing: "0.06em" }}>
+        5-Step Buyer &amp; Investor Check
+      </div>
+      <div style={{ fontFamily: "Georgia, serif", fontWeight: 700, fontSize: "15px", color: "#2c221e", margin: "4px 0 10px" }}>
+        How to Test Any AI Company in 5 Minutes
+      </div>
+      <div style={{ display: "flex", flexDirection: "column", gap: "7px" }}>
+        {steps.map((s) => (
+          <div
+            key={s.n}
+            style={{
+              display: "flex",
+              gap: "10px",
+              alignItems: "center",
+              padding: "7px 10px",
+              borderRadius: "8px",
+              background: s.focus ? "rgba(184,93,59,0.1)" : "#faf6f0",
+              border: `1px solid ${s.focus ? "#b85d3b" : "#e2d6c5"}`,
+            }}
+          >
+            <span
+              style={{
+                width: "24px",
+                height: "24px",
+                borderRadius: "999px",
+                display: "inline-flex",
+                alignItems: "center",
+                justifyContent: "center",
+                fontWeight: 700,
+                fontSize: "12px",
+                flexShrink: 0,
+                background: s.focus ? "#b85d3b" : "#5c4e45",
+                color: "#fffdf9",
+              }}
+            >
+              {s.n}
+            </span>
+            <div>
+              <div style={{ fontSize: "12px", fontWeight: 700, color: "#2c221e" }}>{s.title}</div>
+              <div style={{ fontSize: "11px", color: "#5c4e45" }}>{s.desc}</div>
+            </div>
+          </div>
+        ))}
+      </div>
+    </div>
   );
 }
