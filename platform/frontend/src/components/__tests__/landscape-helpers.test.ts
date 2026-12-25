@@ -348,10 +348,10 @@ describe("landscapeHelpers", () => {
         "Pinned Source: rl-first-principles/source-passes/r1.md",
       );
       expect(formatPinnedSourceLine("abc123", "When verifier has loopholes.")).toBe(
-        "SHA-256: abc123 · Condition that changes the answer: When verifier has loopholes.",
+        "Verified source fingerprint: abc123 · Condition that changes the answer: When verifier has loopholes.",
       );
       expect(formatPinnedSourceLine("", "")).toBe(
-        "SHA-256: not recorded · Condition that changes the answer: see disproof test",
+        "Verified source fingerprint: not recorded · Condition that changes the answer: see disproof test",
       );
     });
   });

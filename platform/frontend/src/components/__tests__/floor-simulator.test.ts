@@ -56,7 +56,7 @@ describe("Platform Floor modular physics & contract helpers", () => {
     expect(res.fits).toBe(true);
     expect(res.minDevices).toBe(1);
     expect(res.ridgeFlopsPerByte).toBe(295);
-    expect(res.regime).toBe("Memory-Bandwidth Bound (Decode)");
+    expect(res.regime).toBe("Memory Wire Speed Bound (Word-by-Word Writing)");
   });
 
   it("scales minDevices when model footprint exceeds single-device HBM", () => {
@@ -90,18 +90,18 @@ describe("Platform Floor modular physics & contract helpers", () => {
     expect(defaultStations).toHaveLength(7);
     expect(defaultStations[5].isGate).toBe(true);
     expect(defaultStations[6].isGhost).toBe(true);
-    expect(defaultStations[0].dataCount).toBe("0 MML briefs · 0 labs");
+    expect(defaultStations[0].dataCount).toBe("Plain-language proofs & CPU labs");
 
     const stations = buildFloorStations(SAMPLE_FLOOR_DATA);
-    expect(stations[0].dataCount).toBe("582 MML briefs · 378 labs");
-    expect(stations[1].dataCount).toBe("20 topics · 95 subtopics");
+    expect(stations[0].dataCount).toBe("Plain-language proofs & CPU labs");
+    expect(stations[1].dataCount).toBe("Problems, fixes & physical limits");
   });
 
   it("builds 4 platform planes from slim FloorPageData", () => {
     const planes = buildPlatformPlanes(SAMPLE_FLOOR_DATA);
     expect(planes).toHaveLength(4);
     expect(planes[0].id).toBe("signal-desk-studio");
-    expect(planes[0].metrics).toBe("44 repos · 582 MML briefs · 95 subtopics");
+    expect(planes[0].metrics).toBe("Source-pinned proofs · Three-View map · Human review gate");
     expect(planes[1].external).toBe(true);
   });
 
@@ -109,7 +109,7 @@ describe("Platform Floor modular physics & contract helpers", () => {
     const register = buildEvidenceRegister(SAMPLE_FLOOR_DATA);
     expect(register).toHaveLength(5);
     expect(register[0].id).toBe("EV-01");
-    expect(register[0].claim).toContain("44 course & systems repos, 582 Why-Ladder MML packets, 378 Zero-GPU labs");
+    expect(register[0].claim).toContain("44 course & systems repos, 582 Why-Ladder MML packets, 378 interactive labs");
     expect(register[1].claim).toContain("20 frontier topics and 95 source-pinned subtopics");
     expect(register[4].status).toContain("Open");
   });
