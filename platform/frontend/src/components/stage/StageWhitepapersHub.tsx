@@ -13,10 +13,12 @@ export default function StageWhitepapersHub({
   stageWhitepapers,
   legacyWhitepapers,
   limitCounts,
+  visualPlates,
 }: {
   stageWhitepapers: StageEdition[];
   legacyWhitepapers: WhitepaperRecord[];
   limitCounts: Record<string, number>;
+  visualPlates?: Record<string, string>;
 }) {
   const [view, setView] = useState<"stage" | "legacy">("stage");
 
@@ -65,7 +67,7 @@ export default function StageWhitepapersHub({
       </div>
 
       {view === "stage" ? (
-        <StageWhitepaperReader editions={stageWhitepapers} />
+        <StageWhitepaperReader editions={stageWhitepapers} visualPlates={visualPlates} />
       ) : (
         <WhitepapersClientPage
           whitepapers={legacyWhitepapers}

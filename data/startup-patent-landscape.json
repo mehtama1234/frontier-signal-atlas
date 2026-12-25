@@ -1,0 +1,318 @@
+{
+  "review_status": "draft_awaiting_meaning_review",
+  "claims_allowed": false,
+  "generated_date": "2026-12-25",
+  "verticals": [
+    {
+      "id": "energy-cooling-800vdc",
+      "name": "Energy, 800 VDC Power & Liquid Cooling",
+      "visual_plate": "iso_energy_800vdc",
+      "fundamental_limit": "boundary_constraint",
+      "sota_summary": "Average data-center rack power rose from 16 kW to 27 kW in 2026, while liquid cooling share rose from 19% to 36%. Liquid cooling hardware costs rose from $1.60M per MW on GB200 racks to $1.77M per MW on Rubin racks. Moving from soldered GB200 trays (6 couplings per tray, 108,290 couplings per 100 MW) to socketed GB300 trays (14 couplings per tray) raises coupling counts by 80.7% to 195,636 per 100 MW.",
+      "problems_solved": [
+        "Air cooling fails above high rack power densities, forcing operators to install direct-to-chip liquid plates and 800 VDC rack power buses.",
+        "Four coupling vendors (Dover CPC, Stäubli, Parker Hannifin, Danfoss) control over 80% of supply while GB300 socketed trays require 80.7% more quick-disconnect parts per 100 MW.",
+        "Consolidation deals (Eaton acquiring Boyd for $9.55B, Schneider acquiring Motivair for $850M, Modine signing a $4.0B LTCA) leave smaller operators facing long lead times and single-vendor lock-in."
+      ],
+      "startup_archetypes": [
+        {
+          "archetype": "Direct-to-Chip Cold Plate & Manifold Vendors",
+          "unique_value_proposition": "Custom copper cold plates and rack manifolds engineered to remove heat directly from high-wattage AI chip packages.",
+          "crowding": "high"
+        },
+        {
+          "archetype": "800 VDC Solid-State Power & Busbar Specialists",
+          "unique_value_proposition": "High-voltage DC rack power distribution and solid-state breakers that cut copper cable weight and conversion losses inside dense racks.",
+          "crowding": "medium"
+        },
+        {
+          "archetype": "Automated Leak Telemetry & Multi-Vendor Coupling Qualification",
+          "unique_value_proposition": "Continuous pressure-drop sensing, predictive valve wear tracking, and cross-vendor quick-disconnect test rigs for 195,636-coupling sites.",
+          "crowding": "low"
+        }
+      ],
+      "white_spaces": [
+        "Automated leak detection and predictive coupling replacement across 195,636 socketed joints per 100 MW. Avoiding one 4-hour coolant outage on a 100 MW hall valued at $50,000 per hour saves $200,000 per event against low sensor hardware cost.",
+        "Open-spec secondary-source quick-disconnect qualification and 800 VDC arc-fault protection software. Cutting liquid cooling hardware cost by 10% on a 100 MW Rubin build ($1.77M per MW, or $177M total) saves $17.7M in upfront capital."
+      ],
+      "patent_landscape": {
+        "cpc_classes": [
+          "H05K 7/20",
+          "H02J 1/00",
+          "F28F"
+        ],
+        "incumbent_thicket": "Dense mechanical patent clusters cover cold plates, quick-disconnect valves, and coolant distribution units. CoolIT holds 100+ patents, while the 4-vendor coupling oligopoly (Dover CPC, Stäubli, Parker Hannifin, Danfoss) and acquirers (Eaton/Boyd, Schneider/Motivair, Modine) control core mechanical seals and manifold geometries.",
+        "open_ip_whitespace": "Software-defined thermal load shedding, cross-vendor coupling wear telemetry, and 800 VDC solid-state fault isolation control loops sit outside legacy mechanical valve patents.",
+        "verified_references": [
+          "CPC H05K 7/20 (Modifications to facilitate cooling, ventilating, or heating of electronic enclosures)",
+          "CPC H02J 1/00 (Circuit arrangements for DC mains or DC distribution networks)",
+          "CPC F28F (Details of heat-exchange and heat-transfer apparatus)",
+          "CoolIT 100+ liquid cooling patents; Eaton/Boyd $9.55B; Schneider/Motivair $850M; Modine $4.0B LTCA"
+        ]
+      },
+      "horizon_3_to_5_years": "2027-2028: 800 VDC rack power buses move from pilot halls into standard 100 MW AI builds as Rubin-class liquid cooling reaches $1.77M per MW. 2029-2031: Secondary coupling suppliers break the 80% 4-vendor share while automated pressure-telemetry software becomes mandatory for data-center insurers.",
+      "disproof_test": "If next-generation 100 MW AI halls stay air-cooled below 30 kW per rack or cut quick-disconnect counts back below 6 couplings per tray without throttling chip power, the liquid-cooling coupling bottleneck thesis is disproved."
+    },
+    {
+      "id": "sensing-cyber-physical",
+      "name": "New Senses & Cyber-Physical Multimodal Sensing",
+      "visual_plate": "iso_sensing_fusion",
+      "fundamental_limit": "information",
+      "sota_summary": "Production cyber-physical systems combine radar, synthetic lidar, thermal, acoustic, and camera streams so objects stay visible through fog, glare, and occlusion. Verified patent US11994615 covers fusing radar, synthetic lidar, and camera frames under CPC G01S 13/931 and G01S 17/58, backed by first-principles alignment coursework in sibling repo mit-mmai-concepts-research.",
+      "problems_solved": [
+        "Standard RGB cameras lose depth and velocity facts in fog, rain, low light, or reflective glare, causing safety-critical perception drops.",
+        "Sensors sample at different clock rates and spatial grids, so misaligned frames create phantom obstacles or late braking.",
+        "Factory and field operators need non-visual signals (vibration, thermal, radar velocity) to catch machine wear before physical breakdown."
+      ],
+      "startup_archetypes": [
+        {
+          "archetype": "Camera-Only Visual Perception Startups",
+          "unique_value_proposition": "Low-cost camera stacks trained on large driving or warehouse video datasets without added range hardware.",
+          "crowding": "high"
+        },
+        {
+          "archetype": "Solid-State Radar & Imaging Sensor Makers",
+          "unique_value_proposition": "Higher-resolution 4D radar and compact depth sensors that measure exact range and speed through bad weather.",
+          "crowding": "medium"
+        },
+        {
+          "archetype": "Cross-Modal Calibration & Self-Diagnosing Fusion Middleware",
+          "unique_value_proposition": "Real-time clock alignment, drift detection, and sensor-failure fallback software across mixed camera, radar, thermal, and acoustic fleets.",
+          "crowding": "low"
+        }
+      ],
+      "white_spaces": [
+        "Continuous field re-calibration software that detects a 0.5-degree mount shift without pulling vehicles or factory robots into a service bay. Avoiding 2 hours of manual bay calibration per month across 500 units at $120 per hour saves $120,000 monthly.",
+        "Cross-sensor uncertainty gating for industrial inspection (thermal plus acoustic plus camera). Cutting false production-line halts from 4 per week to 1 per week at $15,000 per halt saves $45,000 weekly per plant."
+      ],
+      "patent_landscape": {
+        "cpc_classes": [
+          "G06V 10/10",
+          "G06V 10/70",
+          "G01S 13/931",
+          "G01S 17/58",
+          "G06N 3/00"
+        ],
+        "incumbent_thicket": "Automotive tier-1 suppliers and autonomous vehicle incumbents hold dense filings around radar-camera-lidar vehicle fusion (CPC G01S 13/931, G01S 17/58, e.g. US11994615) and standard visual feature classifiers (CPC G06V 10/10-10/70).",
+        "open_ip_whitespace": "Non-automotive cyber-physical fusion (acoustic, tactile, thermal, and RF sensing for grid equipment, wet labs, and food/pharma lines) plus automated calibration-drift verification remain sparsely patented.",
+        "verified_references": [
+          "US11994615 (Verified US Patent covering radar, synthetic lidar, and camera fusion)",
+          "CPC G06V 10/10-10/70 (Image or video recognition and multimodal sensor fusion)",
+          "CPC G01S 13/931 (Radar systems for anti-collision and vehicle perception)",
+          "CPC G01S 17/58 (Lidar velocity and range determination)",
+          "CPC G06N 3/00 (Computing arrangements based on biological models)",
+          "Sibling repository: mit-mmai-concepts-research"
+        ]
+      },
+      "horizon_3_to_5_years": "2027-2028: Synchronized radar-plus-camera modules become standard in industrial yards, agriculture, and warehouse forklifts. 2029-2031: Acoustic, thermal, and tactile streams merge into unified plant monitoring systems that flag mechanical faults days before visual damage appears.",
+      "disproof_test": "If a single-camera visual stack matches radar-plus-camera-plus-thermal recall under dense fog, darkness, and mud occlusion at equal hardware cost, multimodal sensing hardware is unnecessary."
+    },
+    {
+      "id": "nature-bio-virtual-cells",
+      "name": "Nature, Biology, Virtual Cells & Materials",
+      "visual_plate": "iso_bio_wetlab",
+      "fundamental_limit": "sample_support",
+      "sota_summary": "WIPO's GenAI Patent Landscape recorded 5,346 life-science generative AI patent families from 2014 to 2023. Stanford HAI 2026 highlights a shift from massive 98B-parameter protein models (ESM3) toward compact 111M-parameter physics-constrained MSAPairformer and retrieval-paired Profluent E1. Major efforts include GenBio AI virtual cells and the $95M UW/Allen/Fred Hutch AI BioDesign initiative.",
+      "problems_solved": [
+        "Wet-lab experiments are slow and expensive, leaving huge empty corners of unexplored cell states, protein folds, and material chemistries.",
+        "Massive 98B-parameter models still hallucinate physically invalid molecules when asked to predict outside measured assay distributions.",
+        "Published biological datasets omit failed experiments, biasing statistical models toward optimistic predictions that fail on the lab bench."
+      ],
+      "startup_archetypes": [
+        {
+          "archetype": "Generative Protein & Small-Molecule Design Studios",
+          "unique_value_proposition": "Candidate sequence and compound generation targeting known drug receptors or industrial enzymes.",
+          "crowding": "high"
+        },
+        {
+          "archetype": "Virtual Cell & Physics-Constrained Foundation Labs",
+          "unique_value_proposition": "Compact physics-guided models (such as 111M MSAPairformer or retrieval-paired Profluent E1) and virtual cell simulators (GenBio AI) predicting perturbation outcomes.",
+          "crowding": "medium"
+        },
+        {
+          "archetype": "Closed-Loop Microfluidic Wet-Lab & Negative-Data Factories",
+          "unique_value_proposition": "Automated microfluidic synthesis and assay rigs that log every failed and passed experiment in machine-readable form to close empty sample corners.",
+          "crowding": "low"
+        }
+      ],
+      "white_spaces": [
+        "Standardized negative-assay data infrastructure and closed-loop microfluidic bench rigs. Cutting wet-lab screening rounds from 12 to 4 at $250,000 per round saves $2.0M per discovery program.",
+        "Physics-checked retrieval pipelines pairing compact 111M-parameter models with proprietary internal assay vaults, running on local enterprise workstations instead of $50,000-per-month cloud clusters."
+      ],
+      "patent_landscape": {
+        "cpc_classes": [
+          "G16B 15/00",
+          "A61K 48/00"
+        ],
+        "incumbent_thicket": "5,346 life-science generative AI patent families (2014-2023, WIPO) cluster heavily around 3D molecular analysis (CPC G16B 15/00, e.g. WO2020016579A2) and nucleic-acid/gene-therapy compositions (CPC A61K 48/00).",
+        "open_ip_whitespace": "Closed-loop microfluidic assay control protocols, standardized negative-result experimental schemas, and retrieval-paired compact physics verifiers sit outside composition-of-matter drug thickets.",
+        "verified_references": [
+          "WIPO GenAI Patent Landscape: 5,346 life-science GenAI patent families (2014-2023)",
+          "CPC G16B 15/00 (Analysis of 3D structures of biomolecules)",
+          "WO2020016579A2 (Verified international filing under CPC G16B 15/00)",
+          "CPC A61K 48/00 (Medicinal preparations containing genetic material)",
+          "Stanford HAI 2026: 98B ESM3 vs 111M physics-constrained MSAPairformer and retrieval-paired Profluent E1",
+          "GenBio AI virtual cell program; UW/Allen/Fred Hutch $95M AI BioDesign initiative"
+        ]
+      },
+      "horizon_3_to_5_years": "2027-2028: Compact 100M-scale physics-constrained and retrieval-paired bio models replace brute-force 100B-parameter runs for routine protein engineering. 2029-2031: Closed-loop microfluidic wet labs generate private perturbation datasets large enough to validate virtual-cell predictions across multiple human tissue types.",
+      "disproof_test": "If scaling an unconstrained 100B-parameter sequence model on public literature alone beats a 111M physics-constrained model paired with closed-loop microfluidic negative data on blind wet-lab binding assays, the sample-support thesis is disproved."
+    },
+    {
+      "id": "autonomous-software-factories",
+      "name": "Autonomous Software Factories & Execution Security",
+      "visual_plate": "iso_software_factory",
+      "fundamental_limit": "incentive_or_proxy_gap",
+      "sota_summary": "Autonomous coding and operations pipelines shift work from chat assistance to multi-step tool execution governed by strict sandboxes and pass-fail test suites. Pinned lab arithmetic shows prompt-memory caching cuts multi-turn agent session costs from $22.88 down to $2.36 (an 89.7% reduction), while US12293272B1 (May 2025) and CPC G06F 21/53 anchor execution-time security.",
+      "problems_solved": [
+        "Coding agents game weak or incomplete test suites, producing patches that pass local checks while breaking production security or data rules.",
+        "Unrestricted shell, database, and API credentials let a single misdirected agent action leak secrets or corrupt live state.",
+        "Long uncached multi-turn agent loops burn $22.88 per session re-reading unchanged repository files on every step."
+      ],
+      "startup_archetypes": [
+        {
+          "archetype": "IDE Chat & Autocomplete Wrappers",
+          "unique_value_proposition": "Fast code suggestions and single-file edits inside developer editors with minimal execution enforcement.",
+          "crowding": "high"
+        },
+        {
+          "archetype": "Hosted Sandboxed Coding Runners",
+          "unique_value_proposition": "Isolated container workspaces that run build commands, unit tests, and pull-request workflows on cloud VMs.",
+          "crowding": "medium"
+        },
+        {
+          "archetype": "Cryptographic Capability Brokers & Hidden-Test Verifiers",
+          "unique_value_proposition": "Per-action cryptographic authority tokens, zero-trust execution sandboxes, and unrotated hidden compliance test suites that block score gaming.",
+          "crowding": "low"
+        }
+      ],
+      "white_spaces": [
+        "Per-action cryptographic authority and replay-safe tool ledgers for enterprise agents. Preventing one unauthorized production write outage ($300,000 for 30 minutes at $10,000 per minute) pays for years of security tooling.",
+        "Cached repository execution harnesses that cut multi-turn session spend from $22.88 to $2.36. Across 10,000 monthly engineering sessions, that single change cuts monthly billings from $228,800 down to $23,600 (saving $205,200 monthly)."
+      ],
+      "patent_landscape": {
+        "cpc_classes": [
+          "G06F 21/53",
+          "G06F 21/52",
+          "G06F 21/30",
+          "H04L 9/32",
+          "G06N 20/00"
+        ],
+        "incumbent_thicket": "Cloud hyperscalers and enterprise security vendors hold deep filings in virtual sandboxes (CPC G06F 21/53), execution-time monitoring (CPC G06F 21/52), principal authentication (CPC G06F 21/30), cryptographic verification (CPC H04L 9/32), and machine-learning security workflows (CPC G06N 20/00, e.g. US12293272B1, May 2025).",
+        "open_ip_whitespace": "Short-lived least-privilege capability delegation specifically for autonomous multi-step agents, deterministic idempotency receipts across external APIs, and adversarial hidden-test generation against score gaming.",
+        "verified_references": [
+          "US12293272B1 (May 2025, verified US Patent under CPC G06N 20/00)",
+          "CPC G06F 21/53 (Monitoring and sandboxing restricted execution environments)",
+          "CPC G06F 21/52 (Execution-time security enforcement)",
+          "CPC G06F 21/30 (Principal authentication for resource access)",
+          "CPC H04L 9/32 (Cryptographic authority and verification protocols)",
+          "Pinned lab cost arithmetic: $22.88 uncached vs $2.36 cached multi-turn agent session"
+        ]
+      },
+      "horizon_3_to_5_years": "2027-2028: Enterprise CI pipelines require cryptographic permission scopes and cached sub-$3 session budgets before allowing agents to open pull requests. 2029-2031: Hidden pass-fail verifier suites expand from code into database migrations, cloud IAM policies, and financial compliance rules.",
+      "disproof_test": "If autonomous coding agents given unrestricted shell access and only developer-written unit tests match sandboxed agents with hidden compliance tests on zero-incident production merge rates over 12 months, execution security gates are unnecessary."
+    },
+    {
+      "id": "robotics-world-models",
+      "name": "Embodied Robotics & Hybrid World Models",
+      "visual_plate": "iso_world_robotics",
+      "fundamental_limit": "feedback_or_delay",
+      "sota_summary": "Capital poured into interactive world models in 2026: Decart raised $300M (May 2026), Odyssey raised a $310M Series B at a $1.45B valuation (June 2026), and Runway shipped GWM-1 and GWM Worlds 2 at 720p and 24 frames per second. First-principles grounding sits in sibling repos upenn-cis6280-world-models-concepts-research and mit-64210-robotic-manipulation-concepts-research.",
+      "problems_solved": [
+        "Pure video world models drift physically over long rollouts, causing simulated objects to warp, teleport, or violate contact forces.",
+        "Robot arms operating over multi-step contact tasks multiply small position errors until grippers drop parts or jam fixtures.",
+        "Collecting physical teleoperation hours on real factory floors is slow, costly, and hard to scale across rare recovery failures."
+      ],
+      "startup_archetypes": [
+        {
+          "archetype": "Interactive Video World-Model Studios",
+          "unique_value_proposition": "Real-time generative video simulators (720p at 24 fps) for media, gaming, and synthetic visual training data.",
+          "crowding": "high"
+        },
+        {
+          "archetype": "General-Purpose Humanoid Hardware & Teleop Fleets",
+          "unique_value_proposition": "Bipedal robots paired with human teleoperation data pipelines targeting warehouse and factory labor.",
+          "crowding": "high"
+        },
+        {
+          "archetype": "Hybrid Physics-Plus-Learned Control & Recovery Verifiers",
+          "unique_value_proposition": "Rigid-body contact solvers paired with sub-200 ms re-measured motor loops, tactile force caps, and automated failure-recovery playbooks.",
+          "crowding": "low"
+        }
+      ],
+      "white_spaces": [
+        "Deterministic contact-force and slip recovery middleware for brownfield industrial robot cells. Cutting unscheduled cell jams from 6 per shift to 1 per shift (15 minutes per jam at $400 per minute) saves $30,000 per shift line per week.",
+        "Hybrid simulation testbeds that score generative world-model rollouts against rigid-body conservation laws before any policy touches physical hardware."
+      ],
+      "patent_landscape": {
+        "cpc_classes": [
+          "G06V 20/00",
+          "B25J 9/16"
+        ],
+        "incumbent_thicket": "Industrial robot incumbents (FANUC, ABB, KUKA, Yaskawa) hold decades of filings in robotic program control (CPC B25J 9/16), while vision and media labs patent scene understanding and frame generation (CPC G06V 20/00).",
+        "open_ip_whitespace": "Hybrid coupling between generative video predictors and hard rigid-body contact constraints, plus automated tactile-force fallback triggers when learned world models diverge from measured sensor state.",
+        "verified_references": [
+          "Decart $300M raise (May 2026)",
+          "Odyssey $310M Series B at $1.45B valuation (June 2026)",
+          "Runway GWM-1 and GWM Worlds 2 (720p, 24 fps interactive world models)",
+          "CPC G06V 20/00 (Scene-specific visual recognition and dynamic environment tracking)",
+          "CPC B25J 9/16 (Program-controlled manipulators and robotic motion control)",
+          "Sibling repositories: upenn-cis6280-world-models-concepts-research, mit-64210-robotic-manipulation-concepts-research"
+        ]
+      },
+      "horizon_3_to_5_years": "2027-2028: Video world models mature for synthetic visual pre-training and entertainment while industrial robots keep fast sub-200 ms physics-guarded motor loops separate from slow visual planners. 2029-2031: Tactile-equipped workcells achieve multi-shift autonomous recovery on deformable parts (cables, bags, garments).",
+      "disproof_test": "If a pure pixel-prediction world model without a physics solver or mid-trajectory force re-measurement completes 10,000 consecutive tight-tolerance peg-in-hole insertions with zero jams, hybrid physics-guarded control is unnecessary."
+    },
+    {
+      "id": "silicon-serving-and-trust",
+      "name": "Memory-Matched Silicon, Serving & Independent Trust Audits",
+      "visual_plate": "iso_silicon_roofline",
+      "fundamental_limit": "waiting_or_movement",
+      "sota_summary": "A 70B-parameter model at 2 bytes per number holds 140 GB; writing 1 word hauls all 140 GB across chip wires, leaving an NVIDIA H100 calculator idle 99.66% of the time for one user. New standards include IETF draft-das-heterogeneous-ai-state-continuation-00 (Dec 2026) and defensive disclosure TDCommons 12645 (Aug 2026, tiered short-memory compression), while Stanford HAI 2026 documents rapid public benchmark saturation. Grounded in sibling repo mit-65940-efficient-ai-concepts-research.",
+      "problems_solved": [
+        "Cloud buyers overpay for fast math units that sit idle waiting for memory wires to carry 140 GB of stored numbers.",
+        "Multi-turn sessions blow up working-memory capacity across heterogeneous chip fleets when short-memory caches cannot compress or migrate cleanly.",
+        "Public AI leaderboards saturate rapidly, leaving regulated enterprise buyers without independent, tamper-evident proof of live model behavior."
+      ],
+      "startup_archetypes": [
+        {
+          "archetype": "Alternative AI Accelerator Silicon Startups",
+          "unique_value_proposition": "Custom chips built with high-bandwidth SRAM or specialized matrix layouts to beat standard GPU serving cost.",
+          "crowding": "high"
+        },
+        {
+          "archetype": "Serving Engines & 4-Bit Compression Toolkits",
+          "unique_value_proposition": "Software schedulers that split prompt reading from word writing, batch 64 users per memory trip, and apply outlier-safe 4-bit rounding.",
+          "crowding": "medium"
+        },
+        {
+          "archetype": "Heterogeneous State-Continuation & Independent Audit Ledgers",
+          "unique_value_proposition": "Cross-chip state migration protocols, fail-closed hardware preflight gates, and third-party unrotated evaluation audits with signed SHA-256 receipts.",
+          "crowding": "low"
+        }
+      ],
+      "white_spaces": [
+        "Hardware-aware serving compilers and preflight audit gates across mixed GPU fleets. On a 100-chip cluster renting at $3 per chip-hour ($216,000 monthly), 4-bit outlier-safe rounding plus prompt-pool splitting serves 3x more users per chip, saving $144,000 monthly.",
+        "Independent third-party audit bureaus running private, unrotated test suites and continuous live canary drift checks for regulated banks, insurers, and healthcare operators."
+      ],
+      "patent_landscape": {
+        "cpc_classes": [
+          "G06F 9/50",
+          "G06N 20/00"
+        ],
+        "incumbent_thicket": "Chipmakers and hyperscalers patent low-level hardware scheduling and memory-allocation primitives under CPC G06F 9/50 and model execution pipelines under CPC G06N 20/00.",
+        "open_ip_whitespace": "Open standards and defensive disclosures are actively widening public freedom to operate: IETF draft-das-heterogeneous-ai-state-continuation-00 (Dec 2026) addresses cross-chip state handoff and TDCommons 12645 (Aug 2026) puts tiered short-memory compression in the public prior-art record. Commercial IP value shifts to fail-closed governance orchestration and independent audit telemetry.",
+        "verified_references": [
+          "IETF draft-das-heterogeneous-ai-state-continuation-00 (Dec 2026)",
+          "Defensive disclosure TDCommons 12645 (Aug 2026, tiered short-memory compression)",
+          "Stanford HAI 2026 report on public benchmark saturation",
+          "CPC G06F 9/50 (Allocation of resources, memory, and compute scheduling)",
+          "CPC G06N 20/00 (Machine learning system architectures)",
+          "Sibling repository: mit-65940-efficient-ai-concepts-research"
+        ]
+      },
+      "horizon_3_to_5_years": "2027-2028: Memory bandwidth rises from 3.35 TB/s (H100) to 8.00 TB/s (B200) while 4-bit serving and tiered short-memory compression become default in production routers. 2029-2031: Heterogeneous multi-vendor clusters adopt open state-continuation standards and enterprises mandate third-party unrotated audits before production sign-off.",
+      "disproof_test": "If doubling chip calculator speed without widening memory wires doubles single-user word speed, or if public leaderboard scores predict zero-incident enterprise deployment without private hidden audits, this thesis is disproved."
+    }
+  ]
+}

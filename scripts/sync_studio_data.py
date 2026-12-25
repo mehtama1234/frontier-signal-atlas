@@ -122,7 +122,7 @@ def main() -> int:
         encoding="utf-8",
     )
 
-    # 5. First-Principles Whitepapers, Conference Decks & Zero-GPU Pillar Labs
+    # 5. First-Principles Whitepapers, Conference Decks, Zero-GPU Pillar Labs & Startup/Patent Landscape
     for rel_src, dst_name in [
         ("data/whitepapers.json", "whitepapers.json"),
         ("data/decks.json", "decks.json"),
@@ -130,6 +130,7 @@ def main() -> int:
         ("data/exports/lab-verification-results.json", "lab-verification-results.json"),
         ("data/fleet-launcher.json", "fleet-launcher.json"),
         ("data/unified-knowledge-index.json", "unified-knowledge-index.json"),
+        ("data/startup-patent-landscape.json", "startup-patent-landscape.json"),
     ]:
         src = ROOT / rel_src
         if src.exists():
@@ -137,8 +138,8 @@ def main() -> int:
 
     print(
         f"sync_studio_data: synced vision-map.json, bet-results.json, whitepapers.json, decks.json, course-academy.json "
-        f"({academy['repo_count']} repos, {academy['total_packets']} packets), and sota-taxonomy.json "
-        f"({len(sota_themes)} topics, {total_subtopics} subtopics) -> {FRONTEND_DATA}"
+        f"({academy['repo_count']} repos, {academy['total_packets']} packets), sota-taxonomy.json "
+        f"({len(sota_themes)} topics, {total_subtopics} subtopics), and optional startup-patent-landscape.json -> {FRONTEND_DATA}"
     )
     return 0
 

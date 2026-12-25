@@ -11,10 +11,12 @@ export default function StageDecksHub({
   stageDecks,
   legacyDecks,
   limitCounts,
+  visualPlates,
 }: {
   stageDecks: StageEdition[];
   legacyDecks: DeckRecord[];
   limitCounts: Record<string, number>;
+  visualPlates?: Record<string, string>;
 }) {
   const [view, setView] = useState<"stage" | "legacy">("stage");
 
@@ -63,7 +65,7 @@ export default function StageDecksHub({
       </div>
 
       {view === "stage" ? (
-        <StageDeckShowcase editions={stageDecks} />
+        <StageDeckShowcase editions={stageDecks} visualPlates={visualPlates} />
       ) : (
         <DecksClientPage decks={legacyDecks} limitCounts={limitCounts} />
       )}

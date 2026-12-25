@@ -1,0 +1,82 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 320" width="100%" height="auto">
+  <defs>
+    <marker id="arrE" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#3a2e26"/>
+    </marker>
+    <marker id="arrR" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#9a4a22"/>
+    </marker>
+  </defs>
+  <rect x="0" y="0" width="960" height="320" fill="#f3ede2"/>
+  <rect x="16" y="14" width="928" height="292" rx="10" fill="#fbf7f0" stroke="#8f7d69" stroke-width="1.2"/>
+  <rect x="16" y="14" width="928" height="56" rx="10" fill="#ece4d5"/>
+  <rect x="16" y="58" width="928" height="12" fill="#ece4d5"/>
+  <line x1="16" y1="70" x2="944" y2="70" stroke="#8f7d69" stroke-width="1"/>
+  <rect x="34" y="26" width="112" height="22" rx="4" fill="#3a2e26"/>
+  <text x="90" y="41" text-anchor="middle" font-family="'JetBrains Mono', ui-monospace, monospace" font-size="10.5" font-weight="700" fill="#e3b98f" letter-spacing="0.08em">OPERATING LOOP</text>
+  <text x="160" y="41" font-family="'Source Serif 4', Georgia, serif" font-size="19" font-weight="700" fill="#2b2622">Our Unique Value Proposition: Evidence-First Build Loop</text>
+  <text x="160" y="58" font-family="Inter, 'Helvetica Neue', Arial, sans-serif" font-size="12" fill="#5a5047">How we turn frontier research into defensible vertical products without hype or unverified claims</text>
+
+  <!-- Step 1 -->
+  <polygon points="38,224 198,224 204,230 44,230" fill="#3a2e26" fill-opacity="0.12"/>
+  <rect x="34" y="96" width="164" height="128" rx="7" fill="#ece4d5" stroke="#3a2e26" stroke-width="1.4"/>
+  <text x="48" y="118" font-family="'JetBrains Mono', ui-monospace, monospace" font-size="10" font-weight="700" fill="#9a4a22">STEP 01 · SOURCES</text>
+  <text x="48" y="140" font-family="'Source Serif 4', Georgia, serif" font-size="15" font-weight="700" fill="#2b2622">Pinned Primary</text>
+  <text x="48" y="158" font-family="'Source Serif 4', Georgia, serif" font-size="15" font-weight="700" fill="#2b2622">Research</text>
+  <text x="48" y="182" font-family="Inter, 'Helvetica Neue', Arial, sans-serif" font-size="11" fill="#5a5047">97 trend files across</text>
+  <text x="48" y="197" font-family="Inter, 'Helvetica Neue', Arial, sans-serif" font-size="11" fill="#5a5047">university, lab &amp; industry.</text>
+
+  <line x1="198" y1="160" x2="216" y2="160" stroke="#3a2e26" stroke-width="1.8" marker-end="url(#arrE)"/>
+
+  <!-- Step 2 -->
+  <polygon points="222,224 382,224 388,230 228,230" fill="#3a2e26" fill-opacity="0.12"/>
+  <rect x="218" y="96" width="164" height="128" rx="7" fill="#ece4d5" stroke="#3a2e26" stroke-width="1.4"/>
+  <text x="232" y="118" font-family="'JetBrains Mono', ui-monospace, monospace" font-size="10" font-weight="700" fill="#9a4a22">STEP 02 · LIMITS</text>
+  <text x="232" y="140" font-family="'Source Serif 4', Georgia, serif" font-size="15" font-weight="700" fill="#2b2622">Map to 6 Hard</text>
+  <text x="232" y="158" font-family="'Source Serif 4', Georgia, serif" font-size="15" font-weight="700" fill="#2b2622">Bottlenecks</text>
+  <text x="232" y="182" font-family="Inter, 'Helvetica Neue', Arial, sans-serif" font-size="11" fill="#5a5047">Separate thin wrappers</text>
+  <text x="232" y="197" font-family="Inter, 'Helvetica Neue', Arial, sans-serif" font-size="11" fill="#5a5047">from real physical walls.</text>
+
+  <line x1="382" y1="160" x2="400" y2="160" stroke="#3a2e26" stroke-width="1.8" marker-end="url(#arrE)"/>
+
+  <!-- Step 3 -->
+  <polygon points="406,224 566,224 572,230 412,230" fill="#3a2e26" fill-opacity="0.12"/>
+  <rect x="402" y="96" width="164" height="128" rx="7" fill="#fbf7f0" stroke="#9a4a22" stroke-width="1.8"/>
+  <text x="416" y="118" font-family="'JetBrains Mono', ui-monospace, monospace" font-size="10" font-weight="700" fill="#9a4a22">STEP 03 · BENCHMARK</text>
+  <text x="416" y="140" font-family="'Source Serif 4', Georgia, serif" font-size="15" font-weight="700" fill="#2b2622">Reproducible</text>
+  <text x="416" y="158" font-family="'Source Serif 4', Georgia, serif" font-size="15" font-weight="700" fill="#2b2622">Local Tests</text>
+  <text x="416" y="182" font-family="Inter, 'Helvetica Neue', Arial, sans-serif" font-size="11" fill="#5a5047">20 zero-GPU bets:</text>
+  <text x="416" y="197" font-family="'JetBrains Mono', ui-monospace, monospace" font-size="10.5" font-weight="700" fill="#9a4a22">19 PROCEED · 1 WATCH</text>
+
+  <line x1="566" y1="160" x2="584" y2="160" stroke="#9a4a22" stroke-width="1.8" marker-end="url(#arrR)"/>
+
+  <!-- Step 4 -->
+  <polygon points="590,224 750,224 756,230 596,230" fill="#3a2e26" fill-opacity="0.12"/>
+  <rect x="586" y="96" width="164" height="128" rx="7" fill="#3a2e26" stroke="#3a2e26" stroke-width="1.5"/>
+  <text x="600" y="118" font-family="'JetBrains Mono', ui-monospace, monospace" font-size="10" font-weight="700" fill="#e3b98f">STEP 04 · REVIEW GATE</text>
+  <text x="600" y="140" font-family="'Source Serif 4', Georgia, serif" font-size="15" font-weight="700" fill="#fbf7f0">Human Sign-Off</text>
+  <text x="600" y="158" font-family="'Source Serif 4', Georgia, serif" font-size="15" font-weight="700" fill="#fbf7f0">&amp; Disproof Test</text>
+  <text x="600" y="182" font-family="Inter, 'Helvetica Neue', Arial, sans-serif" font-size="11" fill="#ece4d5">Every draft waits for</text>
+  <text x="600" y="197" font-family="Inter, 'Helvetica Neue', Arial, sans-serif" font-size="11" fill="#ece4d5">explicit human approval.</text>
+
+  <line x1="750" y1="160" x2="768" y2="160" stroke="#3a2e26" stroke-width="1.8" marker-end="url(#arrE)"/>
+
+  <!-- Step 5 -->
+  <polygon points="774,224 924,224 930,230 780,230" fill="#3a2e26" fill-opacity="0.12"/>
+  <rect x="770" y="96" width="156" height="128" rx="7" fill="#9a4a22" stroke="#3a2e26" stroke-width="1.6"/>
+  <text x="784" y="118" font-family="'JetBrains Mono', ui-monospace, monospace" font-size="10" font-weight="700" fill="#e3b98f">STEP 05 · SHIP</text>
+  <text x="784" y="140" font-family="'Source Serif 4', Georgia, serif" font-size="15" font-weight="700" fill="#fbf7f0">Defensible</text>
+  <text x="784" y="158" font-family="'Source Serif 4', Georgia, serif" font-size="15" font-weight="700" fill="#fbf7f0">Vertical OS</text>
+  <text x="784" y="182" font-family="Inter, 'Helvetica Neue', Arial, sans-serif" font-size="11" fill="#fbf7f0">Zero unapproved writes;</text>
+  <text x="784" y="197" font-family="Inter, 'Helvetica Neue', Arial, sans-serif" font-size="11" fill="#fbf7f0">compounding data moat.</text>
+
+  <!-- Feedback Loop Arrow -->
+  <path d="M 848,224 L 848,254 L 116,254 L 116,226" fill="none" stroke="#9a4a22" stroke-width="1.6" stroke-dasharray="5 3" marker-end="url(#arrR)"/>
+  <rect x="332" y="243" width="296" height="22" rx="4" fill="#fbf7f0" stroke="#9a4a22" stroke-width="1"/>
+  <text x="480" y="258" text-anchor="middle" font-family="'JetBrains Mono', ui-monospace, monospace" font-size="10" font-weight="700" fill="#9a4a22">CLOSED-LOOP FIELD DATA FEEDS NEXT CYCLE</text>
+
+  <!-- Footer -->
+  <rect x="34" y="274" width="892" height="22" rx="4" fill="#3a2e26"/>
+  <text x="48" y="289" font-family="'JetBrains Mono', ui-monospace, monospace" font-size="10" font-weight="700" fill="#e3b98f">ADVANTAGE</text>
+  <text x="132" y="289" font-family="Inter, 'Helvetica Neue', Arial, sans-serif" font-size="11" fill="#f3ede2">Most teams pitch narratives first and test later. We pin sources, run falsifiable benchmarks, and gate every claim before shipping.</text>
+</svg>

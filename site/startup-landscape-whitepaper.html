@@ -167,6 +167,28 @@
       color: var(--quiet);
       margin-top: 8px;
     }
+    .visual-plate {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 14px;
+      margin: 16px 0;
+      align-items: stretch;
+    }
+    .visual-plate .figure {
+      margin: 0;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+    }
+    .plate-tag {
+      font-family: ui-monospace, monospace;
+      font-size: 0.72rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      color: var(--rust);
+      margin: 0 0 8px;
+    }
     .vertical-section {
       background: var(--sheet);
       border: 1px solid var(--border);
@@ -207,7 +229,7 @@
       justify-content: space-between;
       gap: 10px;
     }
-    @media (max-width: 700px) { .toc ul { columns: 1; } }
+    @media (max-width: 700px) { .toc ul { columns: 1; } .visual-plate { grid-template-columns: 1fr; } table { display: block; overflow-x: auto; } }
     @media print {
       body { background: var(--sheet); }
       .topbar, .print-btn { display: none; }
@@ -221,7 +243,7 @@
     <div><strong>Frontier Signal Atlas · Startup Landscape Whitepaper</strong></div>
     <nav>
       <a href="index.html">Atlas Home</a>
-      <a href="opportunities-radar.html">Opportunity Radar</a>
+      <a href="startup-patent-explorer.html">Startups &amp; Patents</a>
       <a href="startup-landscape-deck.html">14-Slide Deck</a>
       <a href="startup-landscape-whitepaper.html" class="active">Whitepaper</a>
     </nav>
@@ -232,15 +254,17 @@
     <section class="hero">
       <p class="eyebrow">Plain-Language Research Whitepaper · Zero Assumed Background · 2026–2030</p>
       <h1>Frontier Research to Startup Moats: SOTA, Patent Patterns &amp; 3–5 Year Outlook</h1>
-      <p class="lede">A first-principles map of six deep-tech startup verticals grounded in 97 SHA-256 pinned trend analyses and 20 benchmarked engineering bets (19 PROCEED, 1 WATCH, 0 KILL).</p>
+      <p class="lede">A first-principles map of six deep-tech startup verticals grounded in 97 SHA-256 pinned trend analyses, 30 named startups, 18 verified patent clusters, and 23 Zero-GPU verification labs.</p>
       <div style="display:flex;flex-wrap:wrap;gap:10px;font-family:'Segoe UI',system-ui,sans-serif;">
         <a href="startup-landscape-deck.html" style="background:var(--espresso);color:var(--cream);padding:8px 14px;border-radius:6px;text-decoration:none;font-weight:700;font-size:0.86rem;">Open 14-Slide Deck &rarr;</a>
-        <a href="opportunities-radar.html" style="background:var(--sand);color:var(--espresso);padding:8px 14px;border-radius:6px;text-decoration:none;font-weight:700;font-size:0.86rem;border:1px solid var(--line-strong);">Open 2027–2031 Opportunity Radar</a>
+        <a href="startup-patent-explorer.html" style="background:var(--rust);color:#fff;padding:8px 14px;border-radius:6px;text-decoration:none;font-weight:700;font-size:0.86rem;">Explore 30 Startups &amp; 18 Patents</a>
+        <a href="downloads/startup-landscape-2026-2030-deck.pptx" download style="background:var(--sand);color:var(--espresso);padding:8px 14px;border-radius:6px;text-decoration:none;font-weight:700;font-size:0.86rem;border:1px solid var(--line-strong);">Download Editable PPTX</a>
+        <a href="downloads/startup-landscape-2026-2030-handout.pdf" download style="background:var(--sand);color:var(--espresso);padding:8px 14px;border-radius:6px;text-decoration:none;font-weight:700;font-size:0.86rem;border:1px solid var(--line-strong);">2-Page Handout PDF</a>
       </div>
     </section>
 
     <div class="banner">
-      <strong>Evidence &amp; Review Gate:</strong> <code>review_status: "draft_awaiting_meaning_review"</code> · <code>claims_allowed: false</code> · Grounded in <code>analysis/trends/*.json</code> and <code>data/bet-results.json</code>. Every claim includes a falsifiable disproof test.
+      <strong>Evidence &amp; Review Gate:</strong> Working draft waiting for human review · Grounded in <code>analysis/trends/*.json</code>, <code>data/bet-results.json</code>, <code>data/vertical-sota-labs.json</code>, and <code>data/startup-patent-docket.json</code>. Every claim includes a falsifiable disproof test.
     </div>
 
     <nav class="toc" aria-label="Whitepaper contents">
@@ -295,15 +319,27 @@
     <section class="vertical-section" id="sec-v1">
       <p class="eyebrow">Vertical 1 · Binding Limits: boundary_constraint &amp; feedback_or_delay</p>
       <h2 style="margin-top:0;border:none;padding:0;">3. Energy, Grid &amp; Storage Control</h2>
-      <figure class="figure">
-        <img src="assets/diagrams/diag_startup_01_energy_grid.svg" alt="Energy, Grid and Storage Control Architecture" />
-        <figcaption>Figure 2: Decision-focused asymmetric loss and cascade monitoring vs. naive average-error forecasting.</figcaption>
-      </figure>
+      <div class="visual-plate">
+        <figure class="figure">
+          <div>
+            <p class="plate-tag">Physical Topology (2.5D Isometric)</p>
+            <img src="assets/illustrations/iso_energy_grid.jpg" alt="Isometric Energy Grid and 800 VDC Data Center Control" />
+          </div>
+          <figcaption>Figure 2A: 800 VDC data-center rack dispatch, battery storage, and weather-coupled thermal loop.</figcaption>
+        </figure>
+        <figure class="figure">
+          <div>
+            <p class="plate-tag">Annotated Architecture (SVG)</p>
+            <img src="assets/diagrams/diag_startup_01_energy_grid.svg" alt="Energy, Grid and Storage Control Architecture" />
+          </div>
+          <figcaption>Figure 2B: Decision-focused asymmetric loss and cascade monitoring vs. naive average-error forecasting.</figcaption>
+        </figure>
+      </div>
       <div class="grid-2">
-        <div class="card"><p class="card-kicker">Problem Being Solved</p><p>Hyperscale AI data centers and weather-driven renewables face multi-year utility connection queues, extreme heatwaves, and sudden feeder cascades. Standard forecast models minimize average symmetric error (MSE), which under-weights rare shortage spikes.</p></div>
+        <div class="card"><p class="card-kicker">Problem Being Solved</p><p>Hyperscale AI data centers and weather-driven renewables face multi-year utility connection queues, extreme heatwaves, and sudden feeder cascades. Standard forecast models minimize average symmetric error (MSE), which under-weights rare shortage spikes and ignores human operator non-compliance.</p></div>
         <div class="card"><p class="card-kicker">SOTA Tech Today</p><p>Decision-focused prescriptive control trained on asymmetric shortage costs, weather-coupled 800 VDC (high-voltage direct current) rack dispatch, and lag-1 autocorrelation cascade monitors that raise warnings <strong>13.4 steps</strong> before lock-in (0.905 vs. 0.186 coupling signal).</p></div>
-        <div class="card"><p class="card-kicker">Patent &amp; IP Patterns</p><p>Site-specific thermal sizing models, Lyapunov stability regions (mathematical fences guaranteeing a controller stays inside safe voltage and temperature bounds), and online early-warning variance triggers.</p></div>
-        <div class="card accent"><p class="card-kicker">Unique Value Proposition &amp; Open Gaps</p><p>Cuts data-center cooling build spend by <strong>15–20%</strong> while keeping outage risk below <strong>0.001 SLA</strong>. <strong>Open Gap:</strong> Cascade monitors still show a 30% false-alarm rate under sudden external demand shocks and require tighter site calibration.</p></div>
+        <div class="card"><p class="card-kicker">Patent &amp; IP Landscape</p><p>Defensible IP clusters around site-specific thermal sizing models, <strong>Lyapunov capture-basin stability bounds</strong> (mathematical fences guaranteeing safe voltage and temperature recovery), functional uncoupling of coupled queues (cutting ER waits ~50% in benchmarked operations), and online order-parameter variance triggers.</p></div>
+        <div class="card accent"><p class="card-kicker">Unique Value Proposition &amp; Open Research Gaps</p><p>Cuts data-center cooling build spend by <strong>15–20%</strong> while keeping outage risk below <strong>0.001 SLA</strong>. <strong>Open Gaps:</strong> (1) Cascade monitors still show a <strong>30% false-alarm rate</strong> under sudden exogenous demand shocks (at the 30% kill ceiling); (2) sparse, heterogeneous grid graphs with communication latency violate all-to-all single-hump Kuramoto thresholds; (3) multistage stochastic dispatch must preserve human operator compliance.</p></div>
       </div>
       <h3>Next 3–5 Years (2027–2030)</h3>
       <p>Static energy forecast dashboards commoditize. Value compounds in closed-loop microgrid and 800 VDC data-center controllers that pair physics-bounded safety guarantees with real-time battery and cooling actuation.</p>
@@ -314,15 +350,27 @@
     <section class="vertical-section" id="sec-v2">
       <p class="eyebrow">Vertical 2 · Binding Limits: information &amp; boundary_constraint</p>
       <h2 style="margin-top:0;border:none;padding:0;">4. Physical Sensing &amp; Edge AI</h2>
-      <figure class="figure">
-        <img src="assets/diagrams/diag_startup_02_sensing_edge.svg" alt="Physical Sensing and Edge AI Architecture" />
-        <figcaption>Figure 3: Patch-sliced SRAM execution and invariant-filtered equation discovery under 12% sensor noise.</figcaption>
-      </figure>
+      <div class="visual-plate">
+        <figure class="figure">
+          <div>
+            <p class="plate-tag">Edge Hardware (2.5D Isometric)</p>
+            <img src="assets/illustrations/iso_sensing_edge.jpg" alt="Isometric Physical Sensing and 256 KB SRAM Edge AI" />
+          </div>
+          <figcaption>Figure 3A: Microcontroller sensor node executing patch-sliced inference inside 256 KB on-chip SRAM.</figcaption>
+        </figure>
+        <figure class="figure">
+          <div>
+            <p class="plate-tag">Annotated Architecture (SVG)</p>
+            <img src="assets/diagrams/diag_startup_02_sensing_edge.svg" alt="Physical Sensing and Edge AI Architecture" />
+          </div>
+          <figcaption>Figure 3B: Patch-sliced SRAM execution and invariant-filtered equation discovery under 12% sensor noise.</figcaption>
+        </figure>
+      </div>
       <div class="grid-2">
-        <div class="card"><p class="card-kicker">Problem Being Solved</p><p>Industrial microcontrollers have hard <strong>256 KB on-chip SRAM</strong> (fast local chip memory) ceilings, while field sensors suffer 12%+ measurement noise that breaks naive machine-learning and equation-discovery pipelines.</p></div>
+        <div class="card"><p class="card-kicker">Problem Being Solved</p><p>Industrial microcontrollers have hard <strong>256 KB on-chip SRAM</strong> (fast local chip memory) ceilings—where pruning static weights still fails if peak live activation buffers overflow memory—while field sensors suffer 12%+ measurement noise.</p></div>
         <div class="card"><p class="card-kicker">SOTA Tech Today</p><p>Patch-sliced SRAM execution with ahead-of-time compiled memory schedules, paired with invariant-filtered sparse equation discovery (SINDy, a method that finds compact physics equations from data) reaching <strong>85% exact equation recovery</strong> at 12% noise vs. <strong>54%</strong> for weak-form baselines (+31 percentage points).</p></div>
-        <div class="card"><p class="card-kicker">Patent &amp; IP Patterns</p><p>Compiler-scheduled patch-tile buffer layouts for sub-megabyte SRAM, and post-regression topological and frame-invariance filters that reject physically impossible terms.</p></div>
-        <div class="card accent"><p class="card-kicker">Unique Value Proposition &amp; Open Gaps</p><p>Runs high-resolution vision and equipment health discovery directly on low-power chips with zero cloud delay. <strong>Open Gap:</strong> Tracking slow sensor calibration drift across multi-year outdoor deployments.</p></div>
+        <div class="card"><p class="card-kicker">Patent &amp; IP Landscape</p><p>Compiler-scheduled patch-tile buffer layouts co-designed for sub-megabyte SRAM activation caps, quantized subnetwork codegen without interpreter overhead, and post-regression topological-index and frame-invariance filters that reject physically impossible terms.</p></div>
+        <div class="card accent"><p class="card-kicker">Unique Value Proposition &amp; Open Research Gaps</p><p>Runs high-resolution vision and equipment health discovery directly on low-power chips with zero cloud delay. <strong>Open Gaps:</strong> (1) Noisy numerical differentiation, missing nonlinear library terms, and unmeasured external controls inject false terms into sparse fits; (2) tracking slow sensor calibration drift across multi-year outdoor deployments without cloud round-trips.</p></div>
       </div>
       <h3>Next 3–5 Years (2027–2030)</h3>
       <p>Cloud-tethered vision wrappers lose factory and field deployments to ahead-of-time compiled firmware that fits inside fixed chip memory and updates local physics equations on-device.</p>
@@ -333,15 +381,27 @@
     <section class="vertical-section" id="sec-v3">
       <p class="eyebrow">Vertical 3 · Binding Limits: sample_support &amp; feedback_or_delay</p>
       <h2 style="margin-top:0;border:none;padding:0;">5. Nature, Climate, Bio &amp; Materials</h2>
-      <figure class="figure">
-        <img src="assets/diagrams/diag_startup_03_nature_bio_materials.svg" alt="Nature, Climate, Bio and Materials Closed-Loop Discovery" />
-        <figcaption>Figure 4: E(3)-equivariant priors and pass+fail active wet-lab verifiers lifting realized physical hits 2.19x.</figcaption>
-      </figure>
+      <div class="visual-plate">
+        <figure class="figure">
+          <div>
+            <p class="plate-tag">Self-Driving Lab (2.5D Isometric)</p>
+            <img src="assets/illustrations/iso_nature_bio.jpg" alt="Isometric Self-Driving Wet Lab and Crystal Synthesis" />
+          </div>
+          <figcaption>Figure 4A: Robotic wet-lab synthesis, furnace testing, and pass+fail assay logging loop.</figcaption>
+        </figure>
+        <figure class="figure">
+          <div>
+            <p class="plate-tag">Annotated Architecture (SVG)</p>
+            <img src="assets/diagrams/diag_startup_03_nature_bio_materials.svg" alt="Nature, Climate, Bio and Materials Closed-Loop Discovery" />
+          </div>
+          <figcaption>Figure 4B: E(3)-equivariant priors and pass+fail active wet-lab verifiers lifting realized physical hits 2.19x.</figcaption>
+        </figure>
+      </div>
       <div class="grid-2">
-        <div class="card"><p class="card-kicker">Problem Being Solved</p><p>Generative crystal, battery, and protein models propose candidates that score well in static computer metrics but fail to synthesize in real furnaces or wet labs because public datasets omit failed experiments.</p></div>
+        <div class="card"><p class="card-kicker">Problem Being Solved</p><p>Candidate generation scaled <strong>10,000x faster</strong> than DFT and wet-lab verification, pushing millions of virtual crystals into furnace queues while public datasets omit failed synthesis runs.</p></div>
         <div class="card"><p class="card-kicker">SOTA Tech Today</p><p><strong>E(3)-equivariant neural networks</strong> (models that automatically respect 3D rotation and translation), <strong>DFT</strong> (density functional theory, an atom-bonding solver) pre-screening, and active verifiers that train on both pass and fail furnace outcomes—lifting realized physical hits from <strong>16 to 35 per 100 runs (2.19x)</strong>.</p></div>
-        <div class="card"><p class="card-kicker">Patent &amp; IP Patterns</p><p>Closed-loop robotic synthesis recipes, composition-of-matter claims on verified hits, and proprietary negative-result datasets recording exact synthesis failure modes.</p></div>
-        <div class="card accent"><p class="card-kicker">Unique Value Proposition &amp; Open Gaps</p><p>More than doubles physical hit rate per expensive lab run. <strong>Open Gap:</strong> Multi-scale cellular simulators and climate PDE surrogates still lose accuracy on rare extreme events.</p></div>
+        <div class="card"><p class="card-kicker">Patent &amp; IP Landscape</p><p>Composition-of-matter claims on DFT-screened and furnace-verified hits, closed-loop robotic synthesis recipes, and <strong>proprietary negative-result datasets</strong> recording exact failure modes (precursor incompatibility, phase separation, and assay rejects) absent from public literature.</p></div>
+        <div class="card accent"><p class="card-kicker">Unique Value Proposition &amp; Open Research Gaps</p><p>More than doubles physical hit rate per expensive lab run. <strong>Open Gaps:</strong> (1) Physical wet-lab friction—powder clumping, contaminated pipettes, ambiguous XRD spectra—limits cycle throughput; (2) neural weather and climate PDE surrogates trained on historical reanalysis (ERA5) break down on unprecedented extremes where exact conservation laws matter.</p></div>
       </div>
       <h3>Next 3–5 Years (2027–2030)</h3>
       <p>Open-weights molecule and crystal generators commoditize. Durable value accrues to self-driving wet labs that own closed-loop failure logs and validated synthesis recipes.</p>
@@ -352,15 +412,27 @@
     <section class="vertical-section" id="sec-v4">
       <p class="eyebrow">Vertical 4 · Binding Limits: feedback_or_delay &amp; boundary_constraint</p>
       <h2 style="margin-top:0;border:none;padding:0;">6. Industrial Robotics &amp; World Models</h2>
-      <figure class="figure">
-        <img src="assets/diagrams/diag_startup_04_robotics_world_models.svg" alt="Industrial Robotics and World Models Architecture" />
-        <figcaption>Figure 5: 4-step optimal-transport flow + compliant impedance + 3D point-scaffold world anchors.</figcaption>
-      </figure>
+      <div class="visual-plate">
+        <figure class="figure">
+          <div>
+            <p class="plate-tag">Physical Cell (2.5D Isometric)</p>
+            <img src="assets/illustrations/iso_robotics_world.jpg" alt="Isometric Industrial Robotics and 3D World Model Cell" />
+          </div>
+          <figcaption>Figure 5A: Compliant robotic arm operating inside a 3D persistent point-scaffold world model.</figcaption>
+        </figure>
+        <figure class="figure">
+          <div>
+            <p class="plate-tag">Annotated Architecture (SVG)</p>
+            <img src="assets/diagrams/diag_startup_04_robotics_world_models.svg" alt="Industrial Robotics and World Models Architecture" />
+          </div>
+          <figcaption>Figure 5B: 4-step optimal-transport flow + compliant impedance + 3D point-scaffold world anchors.</figcaption>
+        </figure>
+      </div>
       <div class="grid-2">
         <div class="card"><p class="card-kicker">Problem Being Solved</p><p>50-step diffusion action policies are too slow for real-time contact, rigid position-holding arms jam on tight insertions (174/200 jams at 100 N peak force), and pure 2D video world models drift 1.92 m over 30 seconds.</p></div>
-        <div class="card"><p class="card-kicker">SOTA Tech Today</p><p><strong>4-step straight optimal-transport flow</strong> (12.5x faster than 50-step diffusion) paired with compliant impedance control (Kp=500, yielding at contact to cut jams from <strong>174/200 to 0/200</strong> and peak force to 1.0 N), <strong>3D point-scaffold anchors</strong> (cutting drift 4.5x from 1.92 m to 0.42 m), and adaptive horizon MPC (model predictive control, cutting boundary crashes from 45% to 0%).</p></div>
-        <div class="card"><p class="card-kicker">Patent &amp; IP Patterns</p><p>Hybrid neural-physics contact guards, 2 Hz asynchronous conservation probes (intercepting 84% of contact hallucinations at 10% overhead), and SE(2)-equivariant Koopman control lifts (4.3x lower rollout error at 50 trajectories).</p></div>
-        <div class="card accent"><p class="card-kicker">Unique Value Proposition &amp; Open Gaps</p><p>Delivers zero-jam contact control inside 190 ms loops. <strong>Open Gap:</strong> Standardizing tactile and force-torque calibration across heterogeneous factory tooling.</p></div>
+        <div class="card"><p class="card-kicker">SOTA Tech Today</p><p><strong>4-step straight optimal-transport flow</strong> (12.5x faster than 50-step diffusion) paired with compliant impedance control (Kp=500, yielding at contact to cut jams from <strong>174/200 to 0/200</strong> and peak force to 1.0 N), <strong>3D point-scaffold anchors</strong> (cutting drift 4.5x from 1.92 m to 0.42 m), and adaptive horizon MPC (cutting boundary crashes from 45% to 0%).</p></div>
+        <div class="card"><p class="card-kicker">Patent &amp; IP Landscape</p><p>Hybrid neural-physics contact guards, <strong>2 Hz asynchronous conservation probes</strong> (intercepting 84% [67/80] of contact hallucinations at 10.0% overhead inside 190 ms loops), and <strong>SE(2)-equivariant Koopman control lifts</strong> (cutting rotated rollout error 4.3x from 0.49 to 0.11 MSE at 50 trajectories).</p></div>
+        <div class="card accent"><p class="card-kicker">Unique Value Proposition &amp; Open Research Gaps</p><p>Delivers zero-jam contact control inside 190 ms loops. <strong>Open Gaps:</strong> (1) Truncating infinite-dimensional Koopman operators to finite observable dictionaries risks instability when payloads shift; (2) flow-path crossings still create curvature unless straightened, while autoencoder compression caps fine geometric detail; (3) visual scores remain a weak proxy without standardized tactile/force benchmarks.</p></div>
       </div>
       <h3>Next 3–5 Years (2027–2030)</h3>
       <p>Pure 2D video world models fail industrial safety sign-off. Winning robotics platforms combine 3D geometric permanence with force-compliant, conservation-checked real-time controllers.</p>
@@ -371,15 +443,27 @@
     <section class="vertical-section" id="sec-v5">
       <p class="eyebrow">Vertical 5 · Binding Limit: waiting_or_movement</p>
       <h2 style="margin-top:0;border:none;padding:0;">7. AI Infrastructure &amp; Memory Fabric</h2>
-      <figure class="figure">
-        <img src="assets/diagrams/diag_startup_05_ai_infra_memory.svg" alt="AI Infrastructure and Memory Fabric Architecture" />
-        <figcaption>Figure 6: Roofline IO-aware tiling, prefix-sharing KV-cache trees, and regime-aware prefill/decode routing.</figcaption>
-      </figure>
+      <div class="visual-plate">
+        <figure class="figure">
+          <div>
+            <p class="plate-tag">Memory Fabric (2.5D Isometric)</p>
+            <img src="assets/illustrations/iso_ai_infra_memory.jpg" alt="Isometric AI Infrastructure HBM and SRAM Memory Fabric" />
+          </div>
+          <figcaption>Figure 6A: HBM-to-SRAM IO-aware tiling, prefix-sharing KV trees, and disaggregated prefill/decode fabric.</figcaption>
+        </figure>
+        <figure class="figure">
+          <div>
+            <p class="plate-tag">Annotated Architecture (SVG)</p>
+            <img src="assets/diagrams/diag_startup_05_ai_infra_memory.svg" alt="AI Infrastructure and Memory Fabric Architecture" />
+          </div>
+          <figcaption>Figure 6B: Roofline IO-aware tiling, prefix-sharing KV-cache trees, and regime-aware prefill/decode routing.</figcaption>
+        </figure>
+      </div>
       <div class="grid-2">
         <div class="card"><p class="card-kicker">Problem Being Solved</p><p>Modern AI chips spend most of their time waiting on narrow memory wires (HBM, high-bandwidth memory) rather than doing math, inflating serving bills and 30-turn agent token costs.</p></div>
-        <div class="card"><p class="card-kicker">SOTA Tech Today</p><p>Roofline-fused SRAM tiling, <strong>W4A4 4-bit</strong> quantization, <strong>prefix-sharing KV-cache trees</strong> (KV-cache is the stored memory of earlier words; sharing prefixes fits <strong>5x more branches</strong>—60 vs. 12—in 64k VRAM, lifting pass@budget from 52.4% to 97.6%), and regime-aware prefill/decode routers reaching <strong>665 tok/s/GPU</strong> (+62% over 410 static FP8).</p></div>
-        <div class="card"><p class="card-kicker">Patent &amp; IP Patterns</p><p>Disaggregated RLVR KV-fabrics with bounded-staleness async queues (1.95x rollouts/GPU-hr), prefix-stable caching cutting 30-turn agent cost by <strong>84.7%</strong> (408 to 62 cost units), and dynamic mode-switching routers (6.4 ms overhead).</p></div>
-        <div class="card accent"><p class="card-kicker">Unique Value Proposition &amp; Open Gaps</p><p>Cuts cost-per-verified-task 3x–6x on existing GPU clusters. <strong>Open Gap:</strong> Portable compiler tiling across diverse accelerator memory hierarchies.</p></div>
+        <div class="card"><p class="card-kicker">SOTA Tech Today</p><p>Roofline-fused SRAM tiling, <strong>W4A4 / W4A8KV4</strong> quantization, <strong>prefix-sharing KV-cache trees</strong> (sharing prompt prefixes fits <strong>5x more branches</strong>—60 vs. 12—in 64k VRAM, lifting pass@budget from 52.4% to 97.6%), and regime-aware prefill/decode routers reaching <strong>665 tok/s/GPU</strong> (+62% over 410 static FP8).</p></div>
+        <div class="card"><p class="card-kicker">Patent &amp; IP Landscape</p><p>IO-aware fused attention kernels that cut HBM round-trips, disaggregated RLVR KV-fabrics with bounded-staleness async queues (<strong>1.95x rollouts/GPU-hr</strong>, 14.5% KV-transfer overhead), prefix-stable caching cutting 30-turn agent cost by <strong>84.7%</strong> (408 to 62 cost units), and dynamic mode-switching routers (6.4 ms overhead).</p></div>
+        <div class="card accent"><p class="card-kicker">Unique Value Proposition &amp; Open Research Gaps</p><p>Cuts cost-per-verified-task 3x–6x on existing GPU clusters. <strong>Open Gaps:</strong> (1) Million-token agent traces outgrow single-GPU HBM unless retrieval and streaming heads are separated without hurting needle-in-a-haystack recall; (2) speculation saturates at batch &gt;= 32; (3) uncalibrated low-bit clipping silently degrades long-tail code fidelity and async RL queues require strict staleness bounds (&lt;= 2).</p></div>
       </div>
       <h3>Next 3–5 Years (2027–2030)</h3>
       <p>Generic token-reselling wrappers face severe margin compression. Memory-fabric startups capture infrastructure spend by turning idle HBM bandwidth into verified throughput.</p>
@@ -390,15 +474,27 @@
     <section class="vertical-section" id="sec-v6">
       <p class="eyebrow">Vertical 6 · Binding Limits: incentive_or_proxy_gap &amp; boundary_constraint</p>
       <h2 style="margin-top:0;border:none;padding:0;">8. Autonomous Software &amp; Verifiable Agents</h2>
-      <figure class="figure">
-        <img src="assets/diagrams/diag_startup_06_verifiable_agents.svg" alt="Autonomous Software and Verifiable Agents Architecture" />
-        <figcaption>Figure 7: Formal property oracles, deterministic tool locks, and idempotent Raft state ledgers.</figcaption>
-      </figure>
+      <div class="visual-plate">
+        <figure class="figure">
+          <div>
+            <p class="plate-tag">Agent Control Plane (2.5D Isometric)</p>
+            <img src="assets/illustrations/iso_verifiable_agents.jpg" alt="Isometric Verifiable Agents Replay Cage and Raft Ledger" />
+          </div>
+          <figcaption>Figure 7A: Deterministic tool-permission lock, immutable replay cage, and idempotent Raft state ledger.</figcaption>
+        </figure>
+        <figure class="figure">
+          <div>
+            <p class="plate-tag">Annotated Architecture (SVG)</p>
+            <img src="assets/diagrams/diag_startup_06_verifiable_agents.svg" alt="Autonomous Software and Verifiable Agents Architecture" />
+          </div>
+          <figcaption>Figure 7B: Formal property oracles, deterministic tool locks, and idempotent Raft state ledgers.</figcaption>
+        </figure>
+      </div>
       <div class="grid-2">
         <div class="card"><p class="card-kicker">Problem Being Solved</p><p>Prompt-only agents bypass written rules (<strong>23% unauthorized tool rate</strong>), duplicate external writes when packets drop (17 duplicates under 15% drop), and bury engineers in unverified PRs (38–42 min review/PR).</p></div>
         <div class="card"><p class="card-kicker">SOTA Tech Today</p><p><strong>Formal property oracles</strong> (88% of obligations auto-discharged; human review cut from <strong>38 to 11 min/PR</strong>), <strong>deterministic tool locks</strong> (<strong>0%</strong> unauthorized execution), <strong>idempotent Raft ledgers</strong> (0 duplicate writes, 83 ms vs. 140 ms step latency), and TITO async RL flywheels (+10.0 pts solve rate, -34% tokens).</p></div>
-        <div class="card"><p class="card-kicker">Patent &amp; IP Patterns</p><p>Authority-Map static linters paired with immutable replay cages (cutting review 57% and escaped defects 33%), hierarchical partial-pooling release gates (75% fewer false rollbacks), and Vickrey SLA escrow markets (100% vs. 83% allocative efficiency).</p></div>
-        <div class="card accent"><p class="card-kicker">Unique Value Proposition &amp; Open Gaps</p><p>Makes autonomous software and ops auditable for regulated enterprises. <strong>Open Gap (WATCH):</strong> Causal safety monitors still trigger 11% benign false refusals (above the 10% target) and need calibration.</p></div>
+        <div class="card"><p class="card-kicker">Patent &amp; IP Landscape</p><p>Authority-Map static linters paired with immutable replay cages (cutting review 57% and escaped defects 33%), hierarchical partial-pooling release gates (<strong>1/12 vs. 4/12 false rollbacks</strong>, 75% reduction), and Vickrey SLA escrow auctions (<strong>100.0% vs. 83.0%</strong> allocative efficiency).</p></div>
+        <div class="card accent"><p class="card-kicker">Unique Value Proposition &amp; Open Research Gaps</p><p>Makes autonomous software and ops auditable for regulated enterprises. <strong>Open Gaps (WATCH):</strong> (1) Causal safety monitors still trigger <strong>11% benign false refusals</strong> (above the 10% kill bar), and SAE reconstruction residuals drop subtle signals; (2) unranked <code>AGENTS.md</code> files poison context when they drift from accepted ADRs; (3) sync RL barriers leave GPUs ~29% utilized under sandbox flakes and tokenization mismatches.</p></div>
       </div>
       <h3>Next 3–5 Years (2027–2030)</h3>
       <p>Unverified code-generation copilots commoditize. Enterprise procurement mandates deterministic permission cages, formal property oracles, and SHA-256 replay receipts.</p>
@@ -407,6 +503,10 @@
 
     <section id="sec-ip">
       <h2>9. Cross-Industry Patent &amp; IP Patterns (What Actually Protects Margin)</h2>
+      <figure class="figure">
+        <img src="assets/diagrams/diag_startup_07_patent_ip_stack.svg" alt="Cross-Industry Patent and IP Defensibility Stack" />
+        <figcaption>Figure 8: Four-layer Patent &amp; IP Defensibility Stack separating fragile prompt wrappers from closed-loop physical and proof moats.</figcaption>
+      </figure>
       <table>
         <thead>
           <tr><th>IP Pattern</th><th>Technical Mechanism</th><th>Verticals Protected</th><th>Why Wrappers Cannot Copy It</th></tr>
@@ -422,6 +522,14 @@
 
     <section id="sec-horizon">
       <h2>10. Next 3–5 Years (2027–2030), Open Research Gaps &amp; Our UVP</h2>
+      <figure class="figure">
+        <img src="assets/diagrams/diag_startup_08_six_limits_chart.svg" alt="Exact distribution of 97 frontier trends across the 6 fundamental limits" />
+        <figcaption>Figure 9: Measured distribution of all 97 SHA-256 pinned trends across the 6 fundamental limits.</figcaption>
+      </figure>
+      <figure class="figure">
+        <img src="assets/diagrams/diag_startup_09_horizon_2027_2030.svg" alt="2026 to 2030 Horizon Curve: What Commoditizes vs What Compounds" />
+        <figcaption>Figure 10: 2026–2030 margin divergence between thin wrappers and closed-loop physical, lab, and proof moats.</figcaption>
+      </figure>
       <div class="grid-2">
         <div class="card">
           <p class="card-kicker">What Commoditizes (2027–2030)</p>
@@ -432,16 +540,20 @@
           <p>Deterministic verifier factories, pass+fail physical datasets, memory-first KV fabrics, force-compliant 3D controllers, and SHA-256 audited agent control planes.</p>
         </div>
       </div>
+      <figure class="figure" style="margin-top:16px;">
+        <img src="assets/diagrams/diag_startup_10_uvp_operating_loop.svg" alt="Our Unique Value Proposition: 5-Stage Evidence-First Operating Loop" />
+        <figcaption>Figure 11: Our 5-stage Evidence-First Operating Loop turning pinned research into defensible vertical products.</figcaption>
+      </figure>
       <div class="card" style="margin-top:14px;">
         <p class="card-kicker">Our Unique Value Proposition (Frontier Signal Atlas)</p>
-        <p>We replace unverified hype decks with an inspectable operating loop: <strong>3-Lens Triangulation</strong> (Academia, Industrial Lab, Industry), <strong>SHA-256 pinned sources</strong>, <strong>falsifiable disproof tests</strong>, and <strong>reproducible Zero-GPU verification labs</strong>—written in everyday words so boards, investors, and engineers share one exact truth.</p>
+        <p>We replace unverified hype decks with an inspectable operating loop: <strong>3-Lens Triangulation</strong> (Academia, Industrial Lab, Industry), <strong>SHA-256 pinned sources</strong>, <strong>falsifiable disproof tests</strong>, and <strong>reproducible Zero-GPU verification labs</strong>—written in everyday words so boards, investors, and engineers share one exact truth. <a href="downloads/startup-landscape-2026-2030-whitepaper.pdf" download style="color:var(--rust);font-weight:700;">Download Whitepaper PDF &rarr;</a></p>
       </div>
     </section>
   </main>
 
   <footer class="site-footer">
-    <span>frontier-signal-atlas · review_status: "draft_awaiting_meaning_review" · claims_allowed: false</span>
-    <span>Coffee &amp; Cream Edition · Zero Clichés · Zero Analogies · Zero Unexplained Jargon</span>
+    <span>frontier-signal-atlas · Working draft waiting for human review · All claims grounded in local evidence</span>
+    <span>Coffee &amp; Cream Edition · Zero Clichés · Zero Analogies · 11 Handcrafted 2.5D Plates</span>
   </footer>
 </body>
 </html>

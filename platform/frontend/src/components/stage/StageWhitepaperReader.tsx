@@ -7,9 +7,11 @@ import {
   Copy,
   ExternalLink,
   FileText,
+  Maximize2,
   Printer,
   ShieldAlert,
   Sparkles,
+  X,
 } from "lucide-react";
 import { IsometricTopicIllustration } from "../conference/IsometricTopicIllustration";
 import { StageMarkdown } from "./StageMarkdown";
@@ -66,8 +68,10 @@ function matchesFilter(sec: StageSection, filter: QuickFilterKey): boolean {
 
 export default function StageWhitepaperReader({
   editions,
+  visualPlates,
 }: {
   editions: StageEdition[];
+  visualPlates?: Record<string, string>;
 }) {
   const [selectedSlug, setSelectedSlug] = useState<string>(
     editions[0]?.slug ?? ""
@@ -75,6 +79,7 @@ export default function StageWhitepaperReader({
   const [activeFilter, setActiveFilter] = useState<QuickFilterKey>("all");
   const [readProgress, setReadProgress] = useState<number>(0);
   const [copied, setCopied] = useState<boolean>(false);
+  const [lightboxOpen, setLightboxOpen] = useState<boolean>(false);
 
   // Sync from URL query param ?edition=<slug> on mount
   useEffect(() => {
@@ -85,6 +90,16 @@ export default function StageWhitepaperReader({
       setSelectedSlug(qSlug);
     }
   }, [editions]);
+
+  // Close lightbox on Escape key
+  useEffect(() => {
+    if (!lightboxOpen) return;
+    const onKey = (e: KeyboardEvent) => {
+      if (e.key === "Escape") setLightboxOpen(false);
+    };
+    window.addEventListener("keydown", onKey);
+    return () => window.removeEventListener("keydown", onKey);
+  }, [lightboxOpen]);
 
   // Top reading progress bar listener
   useEffect(() => {
@@ -111,6 +126,10 @@ export default function StageWhitepaperReader({
   }, [active, activeFilter]);
 
   if (!active) return null;
+
+  const editionPlateSvg = active.visualPlateId
+    ? visualPlates?.[active.visualPlateId]
+    : undefined;
 
   const handleCopyShare = async () => {
     if (typeof window === "undefined") return;
@@ -470,12 +489,77 @@ export default function StageWhitepaperReader({
             </p>
           </header>
 
-          {/* Inline 2.5D Isometric SVG Plate matched to topic's primary hard limit */}
+          {/* Handcrafted SVG Visual Plate (when available) or 2.5D Isometric Fallback */}
           <div>
-            <IsometricTopicIllustration
-              limit={active.primaryLimit}
-              topicTitle={active.title}
-            />
+            {editionPlateSvg ? (
+              <figure
+                data-testid="whitepaper-visual-plate"
+                style={{
+                  margin: 0,
+                  borderRadius: "12px",
+                  overflow: "hidden",
+                  background: "#060a14",
+                  border: "1px solid rgba(56,189,248,0.34)",
+                  boxShadow: "0 12px 30px rgba(0,0,0,0.28)",
+                }}
+              >
+                <div
+                  style={{
+                    display: "flex",
+                    alignItems: "center",
+                    justifyContent: "space-between",
+                    gap: "10px",
+                    padding: "9px 14px",
+                    background: "rgba(15,23,42,0.92)",
+                    borderBottom: "1px solid rgba(148,163,184,0.2)",
+                  }}
+                >
+                  <span
+                    style={{
+                      fontFamily: "ui-monospace, monospace",
+                      fontSize: "11px",
+                      fontWeight: 700,
+                      letterSpacing: "0.08em",
+                      color: "#7dd3fc",
+                      textTransform: "uppercase",
+                    }}
+                  >
+                    VISUAL PLATE · {(active.visualPlateId ?? active.primaryLimit).replace(/[_-]+/g, " ")}
+                  </span>
+                  <button
+                    type="button"
+                    onClick={() => setLightboxOpen(true)}
+                    className="btn"
+                    style={{
+                      fontSize: "11.5px",
+                      padding: "4px 10px",
+                      display: "inline-flex",
+                      alignItems: "center",
+                      gap: "5px",
+                      borderColor: "rgba(56,189,248,0.45)",
+                      color: "#bae6fd",
+                    }}
+                  >
+                    <Maximize2 size={12} />
+                    Expand Plate
+                  </button>
+                </div>
+                <div
+                  style={{
+                    padding: "16px",
+                    display: "flex",
+                    justifyContent: "center",
+                    alignItems: "center",
+                  }}
+                  dangerouslySetInnerHTML={{ __html: editionPlateSvg }}
+                />
+              </figure>
+            ) : (
+              <IsometricTopicIllustration
+                limit={active.primaryLimit}
+                topicTitle={active.title}
+              />
+            )}
           </div>
 
           {/* Sections */}
@@ -613,6 +697,97 @@ export default function StageWhitepaperReader({
           )}
         </article>
       </div>
+
+      {/* Expanded Visual Plate Lightbox Modal */}
+      {lightboxOpen && editionPlateSvg && (
+        <div
+          role="dialog"
+          aria-modal="true"
+          aria-label={`Expanded visual plate for ${active.title}`}
+          onClick={() => setLightboxOpen(false)}
+          style={{
+            position: "fixed",
+            inset: 0,
+            zIndex: 100,
+            background: "rgba(2,6,23,0.88)",
+            backdropFilter: "blur(6px)",
+            display: "flex",
+            alignItems: "center",
+            justifyContent: "center",
+            padding: "24px",
+          }}
+        >
+          <div
+            onClick={(e) => e.stopPropagation()}
+            style={{
+              width: "min(1140px, 95vw)",
+              maxHeight: "90vh",
+              display: "flex",
+              flexDirection: "column",
+              borderRadius: "14px",
+              overflow: "hidden",
+              background: "#070b17",
+              border: "1px solid rgba(56,189,248,0.45)",
+              boxShadow: "0 24px 64px rgba(0,0,0,0.65)",
+            }}
+          >
+            <div
+              style={{
+                display: "flex",
+                alignItems: "center",
+                justifyContent: "space-between",
+                gap: "12px",
+                padding: "12px 16px",
+                background: "rgba(15,23,42,0.95)",
+                borderBottom: "1px solid rgba(148,163,184,0.22)",
+              }}
+            >
+              <div>
+                <div
+                  style={{
+                    fontFamily: "ui-monospace, monospace",
+                    fontSize: "11px",
+                    fontWeight: 700,
+                    letterSpacing: "0.08em",
+                    color: "#38bdf8",
+                    textTransform: "uppercase",
+                  }}
+                >
+                  VISUAL PLATE · {(active.visualPlateId ?? active.primaryLimit).replace(/[_-]+/g, " ")}
+                </div>
+                <div style={{ fontSize: "14px", fontWeight: 600, color: "#f8fafc" }}>
+                  {active.title}
+                </div>
+              </div>
+              <button
+                type="button"
+                className="btn"
+                onClick={() => setLightboxOpen(false)}
+                aria-label="Close expanded plate"
+                style={{
+                  fontSize: "12px",
+                  padding: "5px 10px",
+                  display: "inline-flex",
+                  alignItems: "center",
+                  gap: "5px",
+                }}
+              >
+                <X size={14} /> Close
+              </button>
+            </div>
+            <div
+              style={{
+                padding: "20px",
+                overflow: "auto",
+                display: "flex",
+                alignItems: "center",
+                justifyContent: "center",
+              }}
+              dangerouslySetInnerHTML={{ __html: editionPlateSvg }}
+            />
+          </div>
+        </div>
+      )}
     </div>
   );
 }

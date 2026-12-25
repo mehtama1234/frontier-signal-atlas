@@ -9,10 +9,12 @@ import {
   Download,
   ExternalLink,
   Layers,
+  Maximize2,
   MessageSquareText,
   Presentation,
   Printer,
   ShieldAlert,
+  X,
 } from "lucide-react";
 import { renderInlineMarkdown } from "./StageMarkdown";
 import type { StageEdition } from "./types";
@@ -22,13 +24,20 @@ function getDeckBadge(ed: StageEdition): string {
   if (ed.slug.startsWith("01-")) return "KEYNOTE 01";
   if (ed.slug.startsWith("03-")) return "KEYNOTE 03";
   if (ed.slug.startsWith("04-")) return "PITCH DECK 04";
+  if (ed.slug.startsWith("05-")) return "STARTUP & PATENT 05";
   return "STAGE DECK";
+}
+
+function formatPlateLabel(plateId: string): string {
+  return plateId.replace(/[_-]+/g, " ").toUpperCase();
 }
 
 export default function StageDeckShowcase({
   editions,
+  visualPlates,
 }: {
   editions: StageEdition[];
+  visualPlates?: Record<string, string>;
 }) {
   const [selectedSlug, setSelectedSlug] = useState<string>(
     editions[0]?.slug ?? ""
@@ -36,6 +45,7 @@ export default function StageDeckShowcase({
   const [slideIdx, setSlideIdx] = useState<number>(0);
   const [showNotes, setShowNotes] = useState<boolean>(true);
   const [copied, setCopied] = useState<boolean>(false);
+  const [lightboxOpen, setLightboxOpen] = useState<boolean>(false);
 
   // Sync from URL query param ?deck=<slug> on mount
   useEffect(() => {
@@ -55,14 +65,26 @@ export default function StageDeckShowcase({
   const slides = active?.slides ?? [];
   const safeIdx = Math.min(slideIdx, Math.max(0, slides.length - 1));
   const slide = slides[safeIdx];
+  const slidePlateSvg = slide?.visualPlateId
+    ? visualPlates?.[slide.visualPlateId]
+    : undefined;
 
   useEffect(() => {
     setSlideIdx(0);
+    setLightboxOpen(false);
   }, [selectedSlug]);
 
-  // Keyboard navigation: Left/Right arrows + N for notes
+  useEffect(() => {
+    setLightboxOpen(false);
+  }, [safeIdx]);
+
+  // Keyboard navigation: Left/Right arrows + N for notes + Escape for lightbox
   useEffect(() => {
     const onKey = (e: KeyboardEvent) => {
+      if (e.key === "Escape") {
+        setLightboxOpen(false);
+        return;
+      }
       if (
         e.target instanceof HTMLInputElement ||
         e.target instanceof HTMLTextAreaElement
@@ -374,128 +396,225 @@ export default function StageDeckShowcase({
         <div
           style={{
             flex: 1,
-            display: "flex",
-            flexDirection: "column",
-            justifyContent: "center",
-            gap: "12px",
+            display: slidePlateSvg ? "grid" : "flex",
+            gridTemplateColumns: slidePlateSvg
+              ? "minmax(0, 1.05fr) minmax(0, 0.95fr)"
+              : undefined,
+            flexDirection: slidePlateSvg ? undefined : "column",
+            alignItems: slidePlateSvg ? "center" : undefined,
+            justifyContent: slidePlateSvg ? undefined : "center",
+            gap: slidePlateSvg ? "20px" : "12px",
             padding: "14px 0",
             overflowY: "auto",
           }}
         >
-          <h2
+          <div
             style={{
-              margin: 0,
-              fontSize: safeIdx === 0 ? "32px" : "26px",
-              lineHeight: 1.16,
-              letterSpacing: "-0.02em",
-              color: "#f8fafc",
+              display: "flex",
+              flexDirection: "column",
+              justifyContent: "center",
+              gap: "11px",
+              minWidth: 0,
             }}
           >
-            {slide.title}
-          </h2>
-          {slide.subtitle && (
-            <p style={{ margin: 0, fontSize: "16px", color: "#38bdf8", fontWeight: 500 }}>
-              {slide.subtitle}
-            </p>
-          )}
-
-          {slide.bullets.length > 0 && (
-            <ul
+            <h2
               style={{
-                margin: "4px 0 0",
-                paddingLeft: "20px",
-                display: "flex",
-                flexDirection: "column",
-                gap: "8px",
-                fontSize: "15.5px",
-                lineHeight: 1.48,
-                color: "#e2e8f0",
+                margin: 0,
+                fontSize: slidePlateSvg
+                  ? safeIdx === 0
+                    ? "26px"
+                    : "22px"
+                  : safeIdx === 0
+                  ? "32px"
+                  : "26px",
+                lineHeight: 1.16,
+                letterSpacing: "-0.02em",
+                color: "#f8fafc",
               }}
             >
-              {slide.bullets.map((b, i) => (
-                <li key={i}>{renderInlineMarkdown(b)}</li>
-              ))}
-            </ul>
-          )}
-
-          {slide.table && slide.table.length > 1 && (
-            <div style={{ overflowX: "auto", marginTop: "6px" }}>
-              <table style={{ width: "100%", borderCollapse: "collapse", fontSize: "12.5px" }}>
-                <thead>
-                  <tr>
-                    {slide.table[0].map((h, i) => (
-                      <th
-                        key={i}
-                        style={{
-                          textAlign: "left",
-                          padding: "6px 8px",
-                          borderBottom: "1px solid rgba(148,163,184,0.28)",
-                          color: "#38bdf8",
-                          fontSize: "11px",
-                          textTransform: "uppercase",
-                        }}
-                      >
-                        {h}
-                      </th>
-                    ))}
-                  </tr>
-                </thead>
-                <tbody>
-                  {slide.table.slice(1).map((row, rIdx) => (
-                    <tr key={rIdx}>
-                      {row.map((cell, cIdx) => (
-                        <td
-                          key={cIdx}
-                          style={{
-                            padding: "6px 8px",
-                            borderBottom: "1px solid rgba(148,163,184,0.14)",
-                            color: "#e2e8f0",
-                          }}
-                        >
-                          {cell}
-                        </td>
-                      ))}
-                    </tr>
-                  ))}
-                </tbody>
-              </table>
-            </div>
-          )}
-
-          {/* Visual Cue Callout */}
-          {slide.visualCue && (
-            <div
-              style={{
-                marginTop: "6px",
-                padding: "9px 13px",
-                borderRadius: "8px",
-                background: "rgba(16,185,129,0.12)",
-                border: "1px solid rgba(16,185,129,0.38)",
-                display: "flex",
-                alignItems: "center",
-                gap: "10px",
-                fontSize: "12.5px",
-                color: "#d1fae5",
-              }}
-            >
-              <span
+              {slide.title}
+            </h2>
+            {slide.subtitle && (
+              <p
                 style={{
-                  display: "inline-flex",
-                  alignItems: "center",
-                  gap: "4px",
-                  fontFamily: "ui-monospace, monospace",
-                  fontSize: "10px",
-                  fontWeight: 700,
-                  padding: "2px 7px",
-                  borderRadius: "4px",
-                  background: "rgba(16,185,129,0.24)",
-                  color: "#34d399",
-                  whiteSpace: "nowrap",
+                  margin: 0,
+                  fontSize: slidePlateSvg ? "14.5px" : "16px",
+                  color: "#38bdf8",
+                  fontWeight: 500,
                 }}
               >
-                <Layers size={11} /> 2.5D VISUAL CUE
-              </span>
-              <span>{slide.visualCue}</span>
+                {slide.subtitle}
+              </p>
+            )}
+
+            {slide.bullets.length > 0 && (
+              <ul
+                style={{
+                  margin: "4px 0 0",
+                  paddingLeft: "20px",
+                  display: "flex",
+                  flexDirection: "column",
+                  gap: slidePlateSvg ? "6px" : "8px",
+                  fontSize: slidePlateSvg ? "14px" : "15.5px",
+                  lineHeight: 1.46,
+                  color: "#e2e8f0",
+                }}
+              >
+                {slide.bullets.map((b, i) => (
+                  <li key={i}>{renderInlineMarkdown(b)}</li>
+                ))}
+              </ul>
+            )}
+
+            {slide.table && slide.table.length > 1 && (
+              <div style={{ overflowX: "auto", marginTop: "6px" }}>
+                <table style={{ width: "100%", borderCollapse: "collapse", fontSize: "12.5px" }}>
+                  <thead>
+                    <tr>
+                      {slide.table[0].map((h, i) => (
+                        <th
+                          key={i}
+                          style={{
+                            textAlign: "left",
+                            padding: "6px 8px",
+                            borderBottom: "1px solid rgba(148,163,184,0.28)",
+                            color: "#38bdf8",
+                            fontSize: "11px",
+                            textTransform: "uppercase",
+                          }}
+                        >
+                          {h}
+                        </th>
+                      ))}
+                    </tr>
+                  </thead>
+                  <tbody>
+                    {slide.table.slice(1).map((row, rIdx) => (
+                      <tr key={rIdx}>
+                        {row.map((cell, cIdx) => (
+                          <td
+                            key={cIdx}
+                            style={{
+                              padding: "6px 8px",
+                              borderBottom: "1px solid rgba(148,163,184,0.14)",
+                              color: "#e2e8f0",
+                            }}
+                          >
+                            {cell}
+                          </td>
+                        ))}
+                      </tr>
+                    ))}
+                  </tbody>
+                </table>
+              </div>
+            )}
+
+            {/* Visual Cue Callout (shown when no SVG plate overrides it, or as compact caption) */}
+            {slide.visualCue && !slidePlateSvg && (
+              <div
+                style={{
+                  marginTop: "6px",
+                  padding: "9px 13px",
+                  borderRadius: "8px",
+                  background: "rgba(16,185,129,0.12)",
+                  border: "1px solid rgba(16,185,129,0.38)",
+                  display: "flex",
+                  alignItems: "center",
+                  gap: "10px",
+                  fontSize: "12.5px",
+                  color: "#d1fae5",
+                }}
+              >
+                <span
+                  style={{
+                    display: "inline-flex",
+                    alignItems: "center",
+                    gap: "4px",
+                    fontFamily: "ui-monospace, monospace",
+                    fontSize: "10px",
+                    fontWeight: 700,
+                    padding: "2px 7px",
+                    borderRadius: "4px",
+                    background: "rgba(16,185,129,0.24)",
+                    color: "#34d399",
+                    whiteSpace: "nowrap",
+                  }}
+                >
+                  <Layers size={11} /> 2.5D VISUAL CUE
+                </span>
+                <span>{slide.visualCue}</span>
+              </div>
+            )}
+          </div>
+
+          {slidePlateSvg && (
+            <div
+              data-testid="stage-slide-visual-plate"
+              style={{
+                display: "flex",
+                flexDirection: "column",
+                borderRadius: "10px",
+                background: "#060a14",
+                border: "1px solid rgba(56,189,248,0.34)",
+                boxShadow: "inset 0 0 0 1px rgba(148,163,184,0.1), 0 10px 28px rgba(0,0,0,0.4)",
+                overflow: "hidden",
+                minWidth: 0,
+              }}
+            >
+              <div
+                style={{
+                  display: "flex",
+                  alignItems: "center",
+                  justifyContent: "space-between",
+                  gap: "8px",
+                  padding: "7px 11px",
+                  background: "rgba(15,23,42,0.88)",
+                  borderBottom: "1px solid rgba(148,163,184,0.18)",
+                }}
+              >
+                <span
+                  style={{
+                    fontFamily: "ui-monospace, monospace",
+                    fontSize: "10px",
+                    fontWeight: 700,
+                    letterSpacing: "0.08em",
+                    color: "#7dd3fc",
+                    overflow: "hidden",
+                    textOverflow: "ellipsis",
+                    whiteSpace: "nowrap",
+                  }}
+                >
+                  PLATE · {formatPlateLabel(slide.visualPlateId ?? "visual")}
+                </span>
+                <button
+                  type="button"
+                  onClick={() => setLightboxOpen(true)}
+                  className="btn"
+                  style={{
+                    fontSize: "11px",
+                    padding: "3px 8px",
+                    display: "inline-flex",
+                    alignItems: "center",
+                    gap: "5px",
+                    borderColor: "rgba(56,189,248,0.45)",
+                    color: "#bae6fd",
+                  }}
+                >
+                  <Maximize2 size={11} />
+                  Expand Plate
+                </button>
+              </div>
+              <div
+                style={{
+                  padding: "10px",
+                  display: "flex",
+                  alignItems: "center",
+                  justifyContent: "center",
+                  minHeight: "220px",
+                }}
+                dangerouslySetInnerHTML={{ __html: slidePlateSvg }}
+              />
             </div>
           )}
         </div>
@@ -610,6 +729,96 @@ export default function StageDeckShowcase({
           })}
         </div>
       </section>
+
+      {/* Expanded Visual Plate Lightbox Modal */}
+      {lightboxOpen && slidePlateSvg && (
+        <div
+          role="dialog"
+          aria-modal="true"
+          aria-label={`Expanded visual plate for ${slide.title}`}
+          onClick={() => setLightboxOpen(false)}
+          style={{
+            position: "fixed",
+            inset: 0,
+            zIndex: 100,
+            background: "rgba(2,6,23,0.88)",
+            backdropFilter: "blur(6px)",
+            display: "flex",
+            alignItems: "center",
+            justifyContent: "center",
+            padding: "24px",
+          }}
+        >
+          <div
+            onClick={(e) => e.stopPropagation()}
+            style={{
+              width: "min(1140px, 95vw)",
+              maxHeight: "90vh",
+              display: "flex",
+              flexDirection: "column",
+              borderRadius: "14px",
+              overflow: "hidden",
+              background: "#070b17",
+              border: "1px solid rgba(56,189,248,0.45)",
+              boxShadow: "0 24px 64px rgba(0,0,0,0.65)",
+            }}
+          >
+            <div
+              style={{
+                display: "flex",
+                alignItems: "center",
+                justifyContent: "space-between",
+                gap: "12px",
+                padding: "12px 16px",
+                background: "rgba(15,23,42,0.95)",
+                borderBottom: "1px solid rgba(148,163,184,0.22)",
+              }}
+            >
+              <div>
+                <div
+                  style={{
+                    fontFamily: "ui-monospace, monospace",
+                    fontSize: "11px",
+                    fontWeight: 700,
+                    letterSpacing: "0.08em",
+                    color: "#38bdf8",
+                  }}
+                >
+                  VISUAL PLATE · {formatPlateLabel(slide.visualPlateId ?? "visual")}
+                </div>
+                <div style={{ fontSize: "14px", fontWeight: 600, color: "#f8fafc" }}>
+                  {slide.title}
+                </div>
+              </div>
+              <button
+                type="button"
+                className="btn"
+                onClick={() => setLightboxOpen(false)}
+                aria-label="Close expanded plate"
+                style={{
+                  fontSize: "12px",
+                  padding: "5px 10px",
+                  display: "inline-flex",
+                  alignItems: "center",
+                  gap: "5px",
+                }}
+              >
+                <X size={14} /> Close
+              </button>
+            </div>
+            <div
+              style={{
+                padding: "20px",
+                overflow: "auto",
+                display: "flex",
+                alignItems: "center",
+                justifyContent: "center",
+              }}
+              dangerouslySetInnerHTML={{ __html: slidePlateSvg }}
+            />
+          </div>
+        </div>
+      )}
     </div>
   );
 }

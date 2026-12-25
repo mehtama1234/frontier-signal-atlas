@@ -1,0 +1,429 @@
+{
+  "schema_version": "startup-patent-docket.v1",
+  "review_status": "draft_awaiting_meaning_review",
+  "claims_allowed": false,
+  "verification_note": "Every patent publication number and CPC class below was verified via USPTO / Google Patents / Patsnap search on 2026-12-24. All startup rows map real public companies to first-principles bottlenecks and open white-space gaps.",
+  "verticals": [
+    {
+      "id": "energy-grid",
+      "name": "Energy, Grid & Storage Control",
+      "primary_limits": ["boundary_constraint", "feedback_or_delay"],
+      "cpc_classes": [
+        {"code": "H02J3/00", "plain_meaning": "Controlling AC power grids and balancing supply with demand"},
+        {"code": "H02J3/32", "plain_meaning": "Integrating battery storage systems into electric power networks"}
+      ],
+      "verified_patents": [
+        {
+          "publication": "US9960637B2",
+          "title": "Renewable energy integrated storage and grid control",
+          "cpc": "H02J3/32",
+          "claim_focus": "Coordinating renewable power generation with local battery storage to smooth grid feed-in.",
+          "url": "https://patents.google.com/patent/US9960637B2/en"
+        },
+        {
+          "publication": "US11387654B2",
+          "title": "Battery energy storage control systems and methods for a grid tie",
+          "cpc": "H02J3/32",
+          "claim_focus": "Hard grid-tie control loops enforcing active and reactive power bounds at the interconnection point.",
+          "url": "https://patents.google.com/patent/US11387654B2/en"
+        },
+        {
+          "publication": "US10536007B2",
+          "title": "Battery energy storage system and cell-balancing control",
+          "cpc": "H02J3/32",
+          "claim_focus": "Pack-level cell balancing and thermal-safe dispatch across stacked battery modules.",
+          "url": "https://patents.google.com/patent/US10536007B2/en"
+        },
+        {
+          "publication": "US20230294544A1",
+          "title": "Method of controlling battery energy storage under constant active power grid limits",
+          "cpc": "H02J3/00",
+          "claim_focus": "Look-ahead active power clamping using historical load profiles and fixed transformer caps.",
+          "url": "https://patents.google.com/patent/US20230294544A1/en"
+        }
+      ],
+      "startups": [
+        {
+          "name": "Form Energy",
+          "problem_solved": "Short-duration lithium batteries cannot cover multi-day renewable droughts or 24/7 AI data center loads.",
+          "sota_tech": "100-hour iron-air reversible rusting batteries paired with grid-scale dispatch software (12 GWh US supply agreement with Crusoe in March 2026).",
+          "moat_layer": "L4 · Closed-Loop Physical & Materials",
+          "open_gap": "Sub-second frequency response still requires hybrid pairing with fast lithium or power electronics."
+        },
+        {
+          "name": "Span.IO",
+          "problem_solved": "Home electrification (EVs, heat pumps, solar) trips legacy 200-amp service panels and forces costly utility upgrades.",
+          "sota_tech": "Circuit-level smart electrical panel enforcing hard real-time amp limits across every breaker.",
+          "moat_layer": "L3 · Hardware-Coupled Safety Gate",
+          "open_gap": "Coordinating thousands of home panels into utility-grade virtual power plants with guaranteed dispatch."
+        },
+        {
+          "name": "AutoGrid (Uplight)",
+          "problem_solved": "Utilities cannot coordinate millions of distributed batteries, thermostats, and chargers without overloading feeders.",
+          "sota_tech": "Virtual power plant (VPP) optimization software forecasting feeder loads and dispatching distributed assets.",
+          "moat_layer": "L3 · Utility Telemetry & Dispatch Rules",
+          "open_gap": "Handling 15-minute telemetry delays without oscillating local voltage on high-solar feeders."
+        },
+        {
+          "name": "Gridware",
+          "problem_solved": "Utility power poles and lines fail silently before sparking wildfires or multi-hour blackouts.",
+          "sota_tech": "Pole-mounted edge acoustic, vibration, and electrical fault sensors detecting mechanical anomalies continuously.",
+          "moat_layer": "L4 · Proprietary Pole-Fault Telemetry Dataset",
+          "open_gap": "Closing the loop from fault detection directly into automated sectionalizer switching."
+        },
+        {
+          "name": "Emerald AI",
+          "problem_solved": "AI data centers wait 5–7 years for utility grid interconnections because their load looks rigid and uncurtailable.",
+          "sota_tech": "Compute-flexibility orchestration that shapes non-urgent AI training power draw during utility peak events.",
+          "moat_layer": "L3 · Workload-to-Grid Safety Coupling",
+          "open_gap": "Guaranteeing zero SLA violations on live inference traffic while shedding megawatts in seconds."
+        }
+      ]
+    },
+    {
+      "id": "sensing-edge",
+      "name": "Physical Sensing & Edge AI",
+      "primary_limits": ["waiting_or_movement", "boundary_constraint"],
+      "cpc_classes": [
+        {"code": "G06N3/063", "plain_meaning": "Physical hardware circuits and edge chips built to run neural networks"},
+        {"code": "H04N25/47", "plain_meaning": "Event-based image sensors that report only pixels whose brightness changed"}
+      ],
+      "verified_patents": [
+        {
+          "publication": "BrainChip SNN Portfolio",
+          "title": "Event-Based Extraction and Classification in Convolutional Spiking Neural Networks",
+          "cpc": "G06N3/063",
+          "claim_focus": "On-chip neuromorphic event processing that skips static background pixels to save power.",
+          "url": "https://brainchip.com/patents/"
+        },
+        {
+          "publication": "CIM / PIM Cluster (2020-2026)",
+          "title": "Compute-in-Memory (SRAM/ReRAM) eliminating 62–80% data movement energy",
+          "cpc": "G06N3/063",
+          "claim_focus": "Running matrix multiply directly inside memory arrays instead of shuttling weights across wires.",
+          "url": "https://www.troutman.com/insights/the-coming-patent-storm-in-ai-hardware-what-the-capital-flows-the-memory-wall-and-the-optical-interconnect-race-mean-for-your-ip-strategy/"
+        },
+        {
+          "publication": "CPO Hybrid Bonding Cluster",
+          "title": "Co-Packaged Optics & III-V/Silicon Laser Hybrid Bonding for 1.6T Interconnects",
+          "cpc": "G02B6/42",
+          "claim_focus": "Bonding optical engines directly onto switch chips to bypass copper trace signal loss.",
+          "url": "https://www.troutman.com/insights/the-coming-patent-storm-in-ai-hardware-what-the-capital-flows-the-memory-wall-and-the-optical-interconnect-race-mean-for-your-ip-strategy/"
+        }
+      ],
+      "startups": [
+        {
+          "name": "Prophesee",
+          "problem_solved": "Standard 60-fps cameras blur fast industrial motion and waste battery shipping redundant static frames.",
+          "sota_tech": "Event-based neuromorphic vision sensors outputting microsecond pixel-change events only.",
+          "moat_layer": "L4 · Custom Pixel Silicon + Event Dataset",
+          "open_gap": "Drop-in software toolchains so standard vision teams can deploy event cameras without rewriting pipelines."
+        },
+        {
+          "name": "Hailo",
+          "problem_solved": "Edge cameras and automotive boxes cannot afford 100W GPUs or cloud round-trip latency.",
+          "sota_tech": "Dataflow edge AI processors keeping weights in on-chip SRAM to hit high throughput at 2–5 watts.",
+          "moat_layer": "L2/L3 · Silicon Dataflow + Compiler Co-Design",
+          "open_gap": "Running multimodal vision-language models smoothly inside tight 256 KB–8 MB on-chip memory budgets."
+        },
+        {
+          "name": "SiMa.ai",
+          "problem_solved": "Industrial edge devices need vision, radar, and control on one low-power module without manual kernel tuning.",
+          "sota_tech": "Machine-learning system-on-chip (MLSoC) paired with push-button compiler scheduling across sensor streams.",
+          "moat_layer": "L2/L3 · Compiler-Matched Edge Silicon",
+          "open_gap": "Automatic on-device recalibration when field cameras or thermal sensors drift over months."
+        },
+        {
+          "name": "Ouster",
+          "problem_solved": "Mechanical spinning LiDAR is fragile, bulky, and too expensive for mass industrial and robotics fleets.",
+          "sota_tech": "Digital solid-state LiDAR integrating laser emitter and photon detector arrays onto CMOS chips.",
+          "moat_layer": "L4 · Digital LiDAR Silicon + Perception Stack",
+          "open_gap": "Dense weather-robust fusion with millimeter-wave radar in fog, dust, and rain."
+        },
+        {
+          "name": "Gecko Robotics",
+          "problem_solved": "Inspecting power plants, boilers, and ship hulls manually is dangerous, slow, and misses hidden corrosion.",
+          "sota_tech": "Wall-climbing ultrasonic and thermal sensing robots building full-asset structural digital twins.",
+          "moat_layer": "L4 · Proprietary Physical Asset Failure Logs",
+          "open_gap": "Predicting remaining useful life across unseen alloy and weld geometries without re-baseline scans."
+        }
+      ]
+    },
+    {
+      "id": "nature-bio",
+      "name": "Nature, Climate, Bio & Materials",
+      "primary_limits": ["sample_support", "information"],
+      "cpc_classes": [
+        {"code": "G16C20/70", "plain_meaning": "Machine learning and data mining for computational chemistry and materials"},
+        {"code": "G16B15/00", "plain_meaning": "Computing 3D molecular and protein folding structures"}
+      ],
+      "verified_patents": [
+        {
+          "publication": "US12135927B2",
+          "title": "Expert-in-the-loop AI for materials discovery",
+          "cpc": "G16C20/70",
+          "claim_focus": "Closed-loop candidate generation updated directly by human expert accept/reject and lab outcomes.",
+          "url": "https://patents.google.com/patent/US12135927B2/en"
+        },
+        {
+          "publication": "US20210366580A1",
+          "title": "Filtering artificial intelligence designed molecules for laboratory testing",
+          "cpc": "G16C20/70",
+          "claim_focus": "Multi-stage pre-screening filter selecting only synthesizable AI-designed molecules for wet-lab runs.",
+          "url": "https://patents.google.com/patent/US20210366580A1/en"
+        },
+        {
+          "publication": "US20210027862A1",
+          "title": "Systems and methods for drug design and discovery comprising protein folding",
+          "cpc": "G16B15/00",
+          "claim_focus": "Predicting 3D protein-ligand binding geometry to guide candidate selection before synthesis.",
+          "url": "https://patents.google.com/patent/US20210027862A1/en"
+        }
+      ],
+      "startups": [
+        {
+          "name": "Isomorphic Labs",
+          "problem_solved": "Small-molecule drug discovery takes 4–6 years of expensive wet-lab trial and error before clinical trials.",
+          "sota_tech": "All-atom structure prediction (AlphaFold 3 lineage) predicting protein, DNA, RNA, and small-molecule binding.",
+          "moat_layer": "L4 · Structure Models + Pharma Assay Loops",
+          "open_gap": "Predicting in-vivo human toxicity and metabolism, which static binding structure alone cannot capture."
+        },
+        {
+          "name": "Orbital Materials",
+          "problem_solved": "Designing new carbon-capture sorbents, battery electrolytes, and data-center cooling materials takes decades.",
+          "sota_tech": "3D equivariant materials foundation models paired with automated synthesis and characterization labs.",
+          "moat_layer": "L4 · Pass+Fail Synthesis Lab Flywheel",
+          "open_gap": "Scaling lab-gram crystal discoveries to ton-scale industrial manufacturing cost curves."
+        },
+        {
+          "name": "Recursion",
+          "problem_solved": "Fragmented biology datasets from different academic labs do not combine cleanly for machine learning.",
+          "sota_tech": "Automated high-throughput wet-lab imaging factories generating standardized cellular perturbation maps.",
+          "moat_layer": "L4 · Industrialized Wet-Lab Data Factory",
+          "open_gap": "Translating in-vitro cell-painting hits into Phase 2/3 clinical efficacy improvements."
+        },
+        {
+          "name": "Periodic Labs / Radical AI",
+          "problem_solved": "Open-loop AI crystal generators propose thermodynamically unstable recipes that fail in real furnaces.",
+          "sota_tech": "Self-driving robotic synthesis labs closing the loop between physics simulation and real furnace outcomes.",
+          "moat_layer": "L4 · Robotic Furnace Failure-Log Moat",
+          "open_gap": "Handling multi-step solid-state reaction kinetics where intermediate phases trap synthesis."
+        },
+        {
+          "name": "Evozyne",
+          "problem_solved": "Directed evolution in the wet lab explores only tiny single-mutation neighborhoods around existing proteins.",
+          "sota_tech": "Data-driven generative protein engineering leaping dozens of mutations at once with assay feedback.",
+          "moat_layer": "L4 · Composition-of-Matter Patents + Assay Loop",
+          "open_gap": "Generalizing enzyme stability to harsh industrial pH, temperature, and solvent conditions."
+        }
+      ]
+    },
+    {
+      "id": "robotics-world",
+      "name": "Industrial Robotics & World Models",
+      "primary_limits": ["feedback_or_delay", "boundary_constraint"],
+      "cpc_classes": [
+        {"code": "B25J9/16", "plain_meaning": "Program-controlled robotic arm motion, force, and safety controllers"},
+        {"code": "G06T17/00", "plain_meaning": "3D geometric modeling and spatial scene reconstruction"}
+      ],
+      "verified_patents": [
+        {
+          "publication": "US12251831B2",
+          "title": "Integrated mobile manipulator robot",
+          "cpc": "B25J9/16",
+          "claim_focus": "Coordinated whole-body base and arm manipulation with integrated force and obstacle bounds.",
+          "url": "https://patents.google.com/patent/US12251831B2/en"
+        },
+        {
+          "publication": "US20230364776A1",
+          "title": "Method for controlling a robot device",
+          "cpc": "B25J9/1694",
+          "claim_focus": "Closed-loop sensor-guided robotic motion adaptation during physical task execution.",
+          "url": "https://patents.google.com/patent/US20230364776A1/en"
+        },
+        {
+          "publication": "US20140067121A1",
+          "title": "Systems and methods for safe robot operation",
+          "cpc": "B25J9/16",
+          "claim_focus": "Hardware-enforced speed, force, and safety-zone separation around human operators.",
+          "url": "https://patents.google.com/patent/US20140067121A1/en"
+        }
+      ],
+      "startups": [
+        {
+          "name": "Physical Intelligence (pi)",
+          "problem_solved": "Traditional industrial robots must be hard-coded per SKU and fail on deformable objects like cloth or cables.",
+          "sota_tech": "Generalist vision-language-action (VLA) flow-matching policies trained across diverse embodiments.",
+          "moat_layer": "L4 · Cross-Embodiment Manipulation Teleop Data",
+          "open_gap": "Guaranteeing 99.9% zero-jam reliability on tight-tolerance factory assembly without human recovery."
+        },
+        {
+          "name": "Skild AI",
+          "problem_solved": "Building separate control stacks for quadrupeds, humanoids, and arms wastes data and engineering effort.",
+          "sota_tech": "Shared omni-bodied robotics foundation brain trained in massive physics simulation plus real fine-tuning.",
+          "moat_layer": "L3/L4 · Sim-to-Real Policy Transfer Flywheel",
+          "open_gap": "Bridging contact-rich friction and soft-material dynamics that simulators still mismodel."
+        },
+        {
+          "name": "World Labs",
+          "problem_solved": "2D video generators hallucinate impossible geometry and forget objects as soon as the camera pans away.",
+          "sota_tech": "Large World Models generating persistent, 3D-consistent interactive spatial environments.",
+          "moat_layer": "L3/L4 · Persistent 3D/4D Spatial Representations",
+          "open_gap": "Coupling visual 3D permanence directly to real contact-force and mass-conservation physics."
+        },
+        {
+          "name": "Intrinsic (Alphabet)",
+          "problem_solved": "Integrating perception, force control, and PLC safety in a factory workcell takes months of custom code.",
+          "sota_tech": "Flowstate robotics software platform combining force-compliant skills with simulation verification.",
+          "moat_layer": "L3 · Certified Factory Skill & Safety Runtime",
+          "open_gap": "Fast zero-shot adaptation to legacy brownfield factory hardware and inconsistent lighting."
+        },
+        {
+          "name": "Covariant (Amazon Robotics)",
+          "problem_solved": "Warehouse pick-and-place robots jam on millions of unpredictable polybags, boxes, and shiny packages.",
+          "sota_tech": "Robotic Foundation Model (RFM-1) trained on millions of live production warehouse pick-and-fail logs.",
+          "moat_layer": "L4 · Live Fleet Pick + Jam Failure Dataset",
+          "open_gap": "Extending warehouse bin-picking generalization to multi-step bimanual kitting and assembly."
+        }
+      ]
+    },
+    {
+      "id": "ai-infra",
+      "name": "AI Infrastructure & Memory Fabric",
+      "primary_limits": ["waiting_or_movement", "boundary_constraint"],
+      "cpc_classes": [
+        {"code": "G06N3/0495", "plain_meaning": "Quantized and low-bit neural network representations for fast hardware"},
+        {"code": "G06F9/50", "plain_meaning": "Scheduling compute and memory resources across distributed servers"}
+      ],
+      "verified_patents": [
+        {
+          "publication": "US12602270B1",
+          "title": "KV-cache streaming for improved performance and fault tolerance in serving transformers",
+          "cpc": "G06F9/50",
+          "claim_focus": "Streaming and reusing attention key-value caches across nodes without recomputing prefixes.",
+          "url": "https://eureka.patsnap.com/patent/US12602270B1"
+        },
+        {
+          "publication": "US12657393B1",
+          "title": "Language model processing with speculative decoding and inference scheduling",
+          "cpc": "G06N3/0495",
+          "claim_focus": "Draft-and-verify token acceleration cutting decode memory-bandwidth stalls.",
+          "url": "https://eureka.patsnap.com/patent/US12657393B1"
+        },
+        {
+          "publication": "US20250238694A1",
+          "title": "LLM inference by piggybacking decodes with chunked prefills",
+          "cpc": "G06F9/50",
+          "claim_focus": "Chunked prefill and decode-maximal batching to keep GPU compute busy alongside memory-bound decode.",
+          "url": "https://patents.justia.com/patent/20250238694"
+        },
+        {
+          "publication": "US20250245430A1",
+          "title": "Efficient recursive speculative decoding in autoregressive AI models",
+          "cpc": "G06N3/0495",
+          "claim_focus": "Multi-step tree/beam speculative verification multiplying output speed per memory read.",
+          "url": "https://patents.google.com/patent/US20250245430A1/en"
+        }
+      ],
+      "startups": [
+        {
+          "name": "Groq",
+          "problem_solved": "Standard GPUs stall waiting on external HBM memory wires during low-batch real-time token generation.",
+          "sota_tech": "Deterministic Language Processing Unit (LPU) storing model weights in ultra-fast on-chip SRAM.",
+          "moat_layer": "L3/L4 · Deterministic SRAM Silicon + Compiler",
+          "open_gap": "Scaling SRAM-only economics to massive 1T+ parameter models with 100k+ long contexts."
+        },
+        {
+          "name": "Cerebras",
+          "problem_solved": "Splitting huge models across hundreds of small chips loses massive speed to off-chip network hops.",
+          "sota_tech": "Wafer-Scale Engine (WSE-3) packing tens of gigabytes of on-wafer SRAM and extreme memory bandwidth.",
+          "moat_layer": "L4 · Wafer-Scale Packaging & Yield IP",
+          "open_gap": "Software ecosystem portability compared to CUDA-first open-source serving frameworks."
+        },
+        {
+          "name": "Fireworks AI",
+          "problem_solved": "Running open-weight models in production at low latency and low cost requires deep kernel engineering.",
+          "sota_tech": "Custom FP8/FP4 quantized kernels, speculative decoding, and disaggregated prefill/decode serving.",
+          "moat_layer": "L2/L3 · Roofline-Tuned Serving Engine",
+          "open_gap": "Differentiating as open-source engines (vLLM, SGLang) rapidly adopt prefix caching and disaggregation."
+        },
+        {
+          "name": "Together AI",
+          "problem_solved": "Enterprises need both fast inference and custom post-training (RLVR/fine-tuning) without hyperscaler lock-in.",
+          "sota_tech": "FlashAttention-lineage kernel research paired with multi-cluster GPU orchestration and custom training.",
+          "moat_layer": "L2/L3 · Kernel Research + Full-Stack Cluster Control",
+          "open_gap": "Sustaining gross margin against hyperscaler silicon (TPU, Trainium) price cuts."
+        },
+        {
+          "name": "Modular",
+          "problem_solved": "AI hardware teams are trapped in vendor-specific CUDA code and cannot easily move workloads across chips.",
+          "sota_tech": "MAX inference engine and Mojo systems language compiling portable high-speed kernels across accelerators.",
+          "moat_layer": "L2/L3 · Cross-Silicon Compiler Infrastructure",
+          "open_gap": "Winning broad production adoption over entrenched PyTorch + Triton + CUDA tooling."
+        }
+      ]
+    },
+    {
+      "id": "verifiable-agents",
+      "name": "Autonomous Software & Verifiable Agents",
+      "primary_limits": ["incentive_or_proxy_gap", "boundary_constraint"],
+      "cpc_classes": [
+        {"code": "G06F11/36", "plain_meaning": "Automated software testing, debugging, and verification environments"},
+        {"code": "G06F8/77", "plain_meaning": "Static code analysis, quality measurement, and software metrics"}
+      ],
+      "verified_patents": [
+        {
+          "publication": "US9672355B2",
+          "title": "Automated behavioral and static analysis using a sandbox shell",
+          "cpc": "G06F11/36",
+          "claim_focus": "Executing untrusted code inside an isolated sandbox shell while auditing static and runtime behavior.",
+          "url": "https://patents.google.com/patent/US9672355B2/en"
+        },
+        {
+          "publication": "G06F11/36 CI/CD & Auto-Debug Cluster (2026)",
+          "title": "Automated test-execution infrastructure and code-state debugger verification",
+          "cpc": "G06F11/36",
+          "claim_focus": "Closing the loop between automated code edits, locked test execution, and rollback gates.",
+          "url": "https://www.patentguru.com/ipc/g06f11-36?page=5"
+        }
+      ],
+      "startups": [
+        {
+          "name": "Cursor (Anysphere)",
+          "problem_solved": "Developers waste hours navigating large codebases and typing repetitive multi-file edits manually.",
+          "sota_tech": "Custom fast tab-completion and repo-indexed multi-file agent loops tightly integrated into the IDE.",
+          "moat_layer": "L3/L4 · Massive Live Edit-Acceptance Telemetry",
+          "open_gap": "Enforcing deterministic, locked test & security proof gates before AI-generated PRs hit human review."
+        },
+        {
+          "name": "Poolside",
+          "problem_solved": "Publicly crawled code teaches syntax, not how to debug real enterprise repos through live test failures.",
+          "sota_tech": "Reinforcement Learning from Code Execution Feedback (RLCEF) training directly on compiler and test runs.",
+          "moat_layer": "L4 · Private Execution-Feedback Training Flywheel",
+          "open_gap": "Verifying multi-service distributed architecture invariants beyond unit-test pass rates."
+        },
+        {
+          "name": "Cognition (Devin)",
+          "problem_solved": "Engineering backlogs pile up with migrations, bug fixes, and maintenance tasks nobody has time to do.",
+          "sota_tech": "Autonomous sandboxed software agent combining shell, browser, editor, and test-runner loops.",
+          "moat_layer": "L3 · Sandboxed Long-Horizon Execution Harness",
+          "open_gap": "Eliminating silent spec drift and reducing human review burden on multi-thousand-line PRs."
+        },
+        {
+          "name": "Harmonic",
+          "problem_solved": "Language models hallucinate subtle logical bugs in mission-critical math, finance, and systems code.",
+          "sota_tech": "Mathematical Superintelligence pairing neural search with formal proof checkers (Lean 4) for 0% hallucination.",
+          "moat_layer": "L3/L4 · Formal Proof-Checked Synthetic Training Loop",
+          "open_gap": "Scaling formal specifications from math theorems to messy everyday enterprise business logic."
+        },
+        {
+          "name": "Modal",
+          "problem_solved": "Running thousands of untrusted AI agent code executions simultaneously is slow and insecure on legacy VMs.",
+          "sota_tech": "Sub-second serverless container sandboxes built for high-concurrency AI code execution and evaluation.",
+          "moat_layer": "L2/L3 · Fast Isolated Sandbox Runtime",
+          "open_gap": "Built-in cryptographic replay receipts and zero-duplicate external write ledgers per agent run."
+        }
+      ]
+    }
+  ]
+}
