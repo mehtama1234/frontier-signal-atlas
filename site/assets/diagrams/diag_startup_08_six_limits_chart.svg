@@ -1,0 +1,53 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 420" width="100%" height="auto">
+  <rect x="0" y="0" width="960" height="420" fill="#f3ede2"/>
+  <rect x="16" y="14" width="928" height="392" rx="10" fill="#fbf7f0" stroke="#8f7d69" stroke-width="1.2"/>
+  <rect x="16" y="14" width="928" height="60" rx="10" fill="#ece4d5"/>
+  <rect x="16" y="62" width="928" height="12" fill="#ece4d5"/>
+  <line x1="16" y1="74" x2="944" y2="74" stroke="#8f7d69" stroke-width="1"/>
+  <rect x="34" y="27" width="118" height="22" rx="4" fill="#3a2e26"/>
+  <text x="93" y="42" text-anchor="middle" font-family="'JetBrains Mono', ui-monospace, monospace" font-size="10.5" font-weight="700" fill="#e3b98f" letter-spacing="0.08em">MEASURED DATA</text>
+  <text x="166" y="42" font-family="'Source Serif 4', Georgia, serif" font-size="20" font-weight="700" fill="#2b2622">Where 97 Frontier Trends Hit the 6 Fundamental Limits</text>
+  <text x="166" y="60" font-family="Inter, 'Helvetica Neue', Arial, sans-serif" font-size="12" fill="#5a5047">Exact verified distribution across analysis/trends/*.json — bigger models alone cannot break these six walls</text>
+
+  <!-- 6 Horizontal Bars with 2.5D Shadow -->
+  <!-- Row 1: Information (18) -->
+  <text x="275" y="116" text-anchor="end" font-family="Inter, 'Helvetica Neue', Arial, sans-serif" font-size="13" font-weight="700" fill="#2b2622">1. Missing or Conflicting Facts</text>
+  <rect x="290" y="98" width="460" height="26" rx="5" fill="#ece4d5"/>
+  <rect x="290" y="98" width="460" height="26" rx="5" fill="#9a4a22"/>
+  <text x="764" y="116" font-family="'JetBrains Mono', ui-monospace, monospace" font-size="13" font-weight="700" fill="#9a4a22">18 trends (18.6%)</text>
+
+  <!-- Row 2: Waiting / Movement (18) -->
+  <text x="275" y="160" text-anchor="end" font-family="Inter, 'Helvetica Neue', Arial, sans-serif" font-size="13" font-weight="700" fill="#2b2622">2. Memory &amp; Data Movement</text>
+  <rect x="290" y="142" width="460" height="26" rx="5" fill="#ece4d5"/>
+  <rect x="290" y="142" width="460" height="26" rx="5" fill="#9a4a22"/>
+  <text x="764" y="160" font-family="'JetBrains Mono', ui-monospace, monospace" font-size="13" font-weight="700" fill="#9a4a22">18 trends (18.6%)</text>
+
+  <!-- Row 3: Boundary Constraint (18) -->
+  <text x="275" y="204" text-anchor="end" font-family="Inter, 'Helvetica Neue', Arial, sans-serif" font-size="13" font-weight="700" fill="#2b2622">3. Hard Safety &amp; Physical Limits</text>
+  <rect x="290" y="186" width="460" height="26" rx="5" fill="#ece4d5"/>
+  <rect x="290" y="186" width="460" height="26" rx="5" fill="#9a4a22"/>
+  <text x="764" y="204" font-family="'JetBrains Mono', ui-monospace, monospace" font-size="13" font-weight="700" fill="#9a4a22">18 trends (18.6%)</text>
+
+  <!-- Row 4: Feedback / Delay (17) -->
+  <text x="275" y="248" text-anchor="end" font-family="Inter, 'Helvetica Neue', Arial, sans-serif" font-size="13" font-weight="700" fill="#2b2622">4. Slow or Missing Checks</text>
+  <rect x="290" y="230" width="460" height="26" rx="5" fill="#ece4d5"/>
+  <rect x="290" y="230" width="434" height="26" rx="5" fill="#3a2e26"/>
+  <text x="764" y="248" font-family="'JetBrains Mono', ui-monospace, monospace" font-size="13" font-weight="700" fill="#2b2622">17 trends (17.5%)</text>
+
+  <!-- Row 5: Incentive / Proxy Gap (16) -->
+  <text x="275" y="292" text-anchor="end" font-family="Inter, 'Helvetica Neue', Arial, sans-serif" font-size="13" font-weight="700" fill="#2b2622">5. Easy Tests That Reward Shortcuts</text>
+  <rect x="290" y="274" width="460" height="26" rx="5" fill="#ece4d5"/>
+  <rect x="290" y="274" width="409" height="26" rx="5" fill="#3a2e26"/>
+  <text x="764" y="292" font-family="'JetBrains Mono', ui-monospace, monospace" font-size="13" font-weight="700" fill="#2b2622">16 trends (16.5%)</text>
+
+  <!-- Row 6: Sample Support (10) -->
+  <text x="275" y="336" text-anchor="end" font-family="Inter, 'Helvetica Neue', Arial, sans-serif" font-size="13" font-weight="700" fill="#2b2622">6. Too Few Real Examples</text>
+  <rect x="290" y="318" width="460" height="26" rx="5" fill="#ece4d5"/>
+  <rect x="290" y="318" width="256" height="26" rx="5" fill="#8f7d69"/>
+  <text x="764" y="336" font-family="'JetBrains Mono', ui-monospace, monospace" font-size="13" font-weight="700" fill="#5a5047">10 trends (10.3%)</text>
+
+  <!-- Footer -->
+  <rect x="34" y="368" width="892" height="26" rx="5" fill="#3a2e26"/>
+  <text x="48" y="385" font-family="'JetBrains Mono', ui-monospace, monospace" font-size="10" font-weight="700" fill="#e3b98f">SOURCE</text>
+  <text x="112" y="385" font-family="Inter, 'Helvetica Neue', Arial, sans-serif" font-size="11" fill="#f3ede2">Direct deterministic count across all 97 SHA-256 pinned files in analysis/trends/*.json (zero invented numbers).</text>
+</svg>

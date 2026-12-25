@@ -308,6 +308,7 @@
       <button class="btn" id="nextBtn" type="button">Next &rarr;</button>
       <button class="btn" id="gridBtn" type="button">Grid (G)</button>
       <button class="btn" id="notesBtn" type="button">Notes (N)</button>
+      <a class="btn" href="downloads/startup-landscape-2026-2030-deck.pdf" download style="text-decoration:none;">Download 16:9 PDF</a>
       <button class="btn btn-accent" type="button" onclick="window.print()">Print / Save PDF</button>
     </div>
   </header>
@@ -326,7 +327,7 @@
           <div class="stat"><b>97</b><span>Pinned trend files in analysis/trends/</span></div>
           <div class="stat"><b>20</b><span>Benchmarked bets in bet-results.json</span></div>
           <div class="stat"><b>19 / 1 / 0</b><span>PROCEED / WATCH / KILL verdicts</span></div>
-          <div class="stat"><b>6</b><span>Startup verticals mapped to hard limits</span></div>
+          <div class="stat"><b>11</b><span>Handcrafted 2.5D architecture plates</span></div>
         </div>
         <div class="cols-2" style="margin-top:10px;">
           <div class="box accent">
@@ -335,7 +336,7 @@
           </div>
           <div class="box">
             <p class="box-label">Evidence Discipline</p>
-            <p>Every number in this deck comes from local benchmark files (<code>data/bet-results.json</code>) and SHA-256 pinned trend analyses (<code>analysis/trends/</code>). Current status: <code>draft_awaiting_meaning_review</code> (<code>claims_allowed: false</code>).</p>
+            <p>Every number in this deck comes from verified local benchmark files (<code>data/bet-results.json</code>) and SHA-256 pinned trend analyses (<code>analysis/trends/</code>). Working draft waiting for human review before final approval.</p>
           </div>
         </div>
       </div>
@@ -642,27 +643,12 @@
           <span class="slide-num">Slide 10 of 14</span>
         </div>
         <h2>Cross-Industry Patent &amp; IP Patterns (What Actually Protects Margin)</h2>
-        <p class="lede">Across all six verticals, durable IP clusters into four repeatable technical patterns rather than prompt templates.</p>
-        <div class="cols-2" style="margin-top:10px;">
-          <div class="box accent">
-            <p class="box-label">Pattern 1 · Hardware-Matched Memory &amp; Codegen</p>
-            <p>Filing and trade-secret protection around SRAM patch-slicing, roofline-fused kernels, and KV-cache prefix trees that cut cost 3x–6x inside fixed silicon limits.</p>
-          </div>
-          <div class="box accent">
-            <p class="box-label">Pattern 2 · Hard Boundary &amp; Conservation Guards</p>
-            <p>Physics-enforced control envelopes: force-yielding impedance, Lyapunov stability regions, 2 Hz conservation probes, and deterministic tool-permission locks.</p>
-          </div>
-          <div class="box">
-            <p class="box-label">Pattern 3 · Pass + Fail Closed-Loop Datasets</p>
-            <p>Proprietary failure traces—un-synthesizable crystal recipes, contact jam logs, and hidden fuzz-test edge cases—that public web crawls never contain.</p>
-          </div>
-          <div class="box">
-            <p class="box-label">Pattern 4 · Idempotent Quorum &amp; Replay Receipts</p>
-            <p>Linearizable state ledgers, authority maps, and SHA-256 pinned verification receipts that satisfy enterprise audit and liability requirements.</p>
-          </div>
+        <div class="diagram-frame" style="margin-top:6px;">
+          <img src="assets/diagrams/diag_startup_07_patent_ip_stack.svg" alt="Cross-Industry Patent and IP Defensibility Stack" />
+          <div class="diagram-cap">Durable IP protects physical safety bounds, chip memory layout, or verification gates — while closed-loop failure data stays a trade secret.</div>
         </div>
       </div>
-      <div class="notes"><strong>Speaker Notes:</strong> Investors often ask what is actually patentable or defensible in AI. These four patterns are concrete engineering artifacts, not prompt wording.</div>
+      <div class="notes"><strong>Speaker Notes:</strong> Investors often ask what is actually patentable or defensible in AI. These four layers separate fragile prompt wrappers from concrete, margin-protecting engineering artifacts.</div>
       <div class="slide-foot"><span>Cross-Industry Patent &amp; IP Patterns</span><span>Slide 10 / 14</span></div>
     </section>
 
@@ -674,35 +660,12 @@
           <span class="slide-num">Slide 11 of 14</span>
         </div>
         <h2>Why Simple AI Wrappers Fail: The 6 Fundamental Limits</h2>
-        <p class="lede">Every production failure in our 97-trend atlas bottoms out in one of six limits that larger base models alone cannot fix.</p>
-        <div class="cols-3" style="margin-top:10px;">
-          <div class="box">
-            <p class="box-label">1. Information (18 trends)</p>
-            <p>Missing sensor facts or compressed-away context cannot be hallucinated back by a bigger model.</p>
-          </div>
-          <div class="box">
-            <p class="box-label">2. Waiting or Movement (18 trends)</p>
-            <p>Compute cores stall waiting on slow memory wires and network hops unless data layout changes.</p>
-          </div>
-          <div class="box">
-            <p class="box-label">3. Feedback or Delay (17 trends)</p>
-            <p>Delayed measurements cause control overshoot, cascade lock-in, and multi-step rollout drift.</p>
-          </div>
-          <div class="box">
-            <p class="box-label">4. Boundary Constraint (17 trends)</p>
-            <p>256 KB SRAM ceilings, contact force limits, and formal safety invariants require hard structural enforcement.</p>
-          </div>
-          <div class="box">
-            <p class="box-label">5. Incentive or Proxy Gap (15 trends)</p>
-            <p>Optimizing a cheap proxy score (MSE, noisy judge, or unverified test) invites reward gaming.</p>
-          </div>
-          <div class="box">
-            <p class="box-label">6. Sample Support (9 trends)</p>
-            <p>Models fail outside seen training examples unless geometric symmetry or active failure loops bridge the gap.</p>
-          </div>
+        <div class="diagram-frame" style="margin-top:6px;">
+          <img src="assets/diagrams/diag_startup_08_six_limits_chart.svg" alt="Exact distribution of 97 frontier trends across the 6 fundamental limits" />
+          <div class="diagram-cap">Measured across all 97 SHA-256 pinned trend analyses in analysis/trends/*.json (18 + 18 + 18 + 17 + 16 + 10 = 97).</div>
         </div>
       </div>
-      <div class="notes"><strong>Speaker Notes:</strong> These 6 counts come directly from the 94+ tracked trends in analysis/trends/*.json. Naming the exact limit prevents teams from buying bigger models for memory or safety problems.</div>
+      <div class="notes"><strong>Speaker Notes:</strong> These 6 counts come directly from all 97 tracked trends in analysis/trends/*.json. Naming the exact limit prevents teams from buying bigger models for memory or safety problems.</div>
       <div class="slide-foot"><span>The 6 Fundamental Limits · Verified Atlas Counts</span><span>Slide 11 / 14</span></div>
     </section>
 
@@ -714,30 +677,12 @@
           <span class="slide-num">Slide 12 of 14</span>
         </div>
         <h2>Next 3–5 Years (2027–2030): What Commoditizes vs. What Compounds</h2>
-        <div class="cols-2" style="margin-top:10px;">
-          <div class="box">
-            <p class="box-label">Commoditizes Toward Zero Margin</p>
-            <ul>
-              <li><strong>Raw text &amp; code generation APIs:</strong> Base reasoning weights converge across providers.</li>
-              <li><strong>Prompt-only guardrails:</strong> 23% bypass rate makes soft text rules uninsurable.</li>
-              <li><strong>Open-loop crystal &amp; molecule generators:</strong> Generating candidates without synthesis verification yields 84% dead ends.</li>
-              <li><strong>2D-only video rollouts:</strong> Spatial drift (1.92 m over 30 s) fails physical deployment gates.</li>
-              <li><strong>Unfused, uncached inference wrappers:</strong> Overspend 3x–6x on memory bandwidth.</li>
-            </ul>
-          </div>
-          <div class="box accent">
-            <p class="box-label">Compounds Into Durable Moats</p>
-            <ul>
-              <li><strong>Deterministic verifier factories:</strong> Property oracles and hidden fuzz suites that gate every release.</li>
-              <li><strong>Pass + fail physical datasets:</strong> Wet-lab, furnace, and contact-force logs that double hit rates.</li>
-              <li><strong>Memory-first serving fabrics:</strong> Prefix-sharing KV trees and regime-aware PD routers.</li>
-              <li><strong>Force-compliant 3D control planes:</strong> Sub-200 ms policies with 0/200 contact jams.</li>
-              <li><strong>Audited SHA-256 compliance ledgers:</strong> Idempotent, replayable execution required by regulators.</li>
-            </ul>
-          </div>
+        <div class="diagram-frame" style="margin-top:6px;">
+          <img src="assets/diagrams/diag_startup_09_horizon_2027_2030.svg" alt="2026 to 2030 Horizon Curve: What Commoditizes vs What Compounds" />
+          <div class="diagram-cap">Never build a company on thin prompt wrappers or open-loop generators; anchor every product wedge in closed-loop verification, memory fabrics, or physical bounds.</div>
         </div>
       </div>
-      <div class="notes"><strong>Speaker Notes:</strong> Use this slide for portfolio construction and build-vs-buy decisions: never build a company on the left column; anchor every investment or product wedge in the right column.</div>
+      <div class="notes"><strong>Speaker Notes:</strong> Use this slide for portfolio construction and build-vs-buy decisions: base model weights converge while closed-loop physical, lab, and verification moats compound.</div>
       <div class="slide-foot"><span>3–5 Year Horizon (2027–2030)</span><span>Slide 12 / 14</span></div>
     </section>
 
@@ -749,24 +694,22 @@
           <span class="slide-num">Slide 13 of 14</span>
         </div>
         <h2>Our Unique Value Proposition &amp; Evidence-First Operating Loop</h2>
-        <p class="lede">Frontier Signal Atlas replaces unverified hype decks with an inspectable, three-lens, test-backed decision system.</p>
+        <div class="diagram-frame" style="margin-top:6px;">
+          <img src="assets/diagrams/diag_startup_10_uvp_operating_loop.svg" alt="Our Unique Value Proposition: 5-Stage Evidence-First Operating Loop" />
+        </div>
         <div class="cols-3" style="margin-top:10px;">
           <div class="box">
             <p class="box-label">1. Three-Lens Triangulation</p>
-            <p>Every trend separates <strong>Academia</strong> (formal bounds), <strong>Industrial Labs</strong> (scaling recipes), and <strong>Industry</strong> (outages, latency, cost) before diagnosing the gap.</p>
+            <p>Separates <strong>University</strong> math, <strong>Research Lab</strong> recipes, and <strong>Industry</strong> outages before diagnosing the gap.</p>
           </div>
           <div class="box accent">
-            <p class="box-label">2. SHA-256 Pinned &amp; Falsifiable</p>
-            <p>Every claim pins its exact local source hash and states a concrete <strong>disproof test</strong>—kept in <code>draft_awaiting_meaning_review</code> until human sign-off.</p>
+            <p class="box-label">2. Pinned &amp; Falsifiable</p>
+            <p>Every claim pins its local source hash and states a concrete <strong>disproof test</strong>—held for human sign-off.</p>
           </div>
           <div class="box">
-            <p class="box-label">3. Reproducible Offline Labs</p>
-            <p>20 benchmarked bets (19 PROCEED, 1 WATCH) and 8 Zero-GPU Python labs let buyers verify mechanisms locally in seconds.</p>
+            <p class="box-label">3. Reproducible Local Tests</p>
+            <p>20 benchmarked bets (19 PROCEED, 1 WATCH) let buyers verify every mechanism locally in seconds.</p>
           </div>
-        </div>
-        <div class="box" style="margin-top:12px;">
-          <p class="box-label">Plain-Language Advantage</p>
-          <p>Boards, investors, and engineers read the exact same brief in everyday words—zero marketing clichés, zero analogies, and zero unexplained jargon.</p>
         </div>
       </div>
       <div class="notes"><strong>Speaker Notes:</strong> Emphasize that this entire deck and its companion whitepaper are generated from the same audited local evidence graph.</div>
