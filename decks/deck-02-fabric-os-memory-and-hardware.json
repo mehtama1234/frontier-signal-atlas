@@ -90,7 +90,7 @@
       "layout": "three_lens",
       "kicker": "Lab vs. live",
       "title": "Where Universities, Research Labs, and Companies Diverge on Serving",
-      "subtitle": "*Three-Angle Reality Across 16 Pinned Trends*",
+      "subtitle": "*Three-Angle Reality Across field findings*",
       "bullets": [
         "Outlier-Aware Low-Bit Number Packing (AWQ, SmoothQuant & SVDQuant): storing numbers with few bits while protecting rare large values. Status: in use at companies. Limit: information lost in rounding.",
         "Paged Saved Prompt Memory, Attention Sinks & Unified Long-Context Serving: storing conversation notes in small fixed blocks. Status: growing fast. Limit: waiting for data to move.",

@@ -307,7 +307,7 @@ export default function CourseLibraryPage() {
         </p>
         <div style={{ marginTop: "0.65rem", display: "flex", flexWrap: "wrap", gap: "0.5rem", fontSize: "0.78rem" }}>
           <Link href="/landscape" style={{ padding: "0.22rem 0.6rem", borderRadius: "999px", border: "1px solid var(--border, #333)", textDecoration: "none" }}>
-            Full Topic Map (20 Topics · 95 Subtopics) ↗
+            Full Topic Map (Core Topics · 95 Subtopics) ↗
           </Link>
           <Link href="/studio" style={{ padding: "0.22rem 0.6rem", borderRadius: "999px", border: "1px solid var(--border, #333)", textDecoration: "none" }}>
             Fleet Studio (/studio) ↗

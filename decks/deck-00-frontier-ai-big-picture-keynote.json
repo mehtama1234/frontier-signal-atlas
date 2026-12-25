@@ -231,7 +231,7 @@
         "Checkable reasoning simulation: exact pass-or-fail checks delivered 2.06x the true quality of a noisy grader at 64 tries.",
         "Memory-traffic simulation: 4-bit numbers cut single-user wait by 4.0x, and serving 32 users together raised total output by 32.0x.",
         "Checked-code simulation: automatic permission and compiler checks cut escaped software bugs by 50.0%.",
-        "Twenty stress tests produced 19 PROCEED, 1 WATCH, and 0 KILL verdicts, running alongside all 8 labs in under 5 seconds."
+        "Twenty stress tests produced 19 PROCEED, 1 WATCH, and 0 KILL verdicts, running alongside all repeatable local checks in under 5 seconds."
       ],
       "visual": {
         "kind": "lab_chart",

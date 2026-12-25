@@ -234,7 +234,7 @@
             "Checkable reasoning simulation: exact pass-or-fail checks delivered 2.06x the true quality of a noisy grader at 64 tries.",
             "Memory-traffic simulation: 4-bit numbers cut single-user wait by 4.0x, and serving 32 users together raised total output by 32.0x.",
             "Checked-code simulation: automatic permission and compiler checks cut escaped software bugs by 50.0%.",
-            "Twenty stress tests produced 19 PROCEED, 1 WATCH, and 0 KILL verdicts, running alongside all 8 labs in under 5 seconds."
+            "Twenty stress tests produced 19 PROCEED, 1 WATCH, and 0 KILL verdicts, running alongside all repeatable local checks in under 5 seconds."
           ],
           "visual": {
             "kind": "lab_chart",
@@ -436,7 +436,7 @@
           "layout": "three_lens",
           "kicker": "Lab vs. live",
           "title": "Where Universities, Research Labs, and Companies Diverge on Reasoning",
-          "subtitle": "*Three-Angle Reality Across 8 Pinned Trends*",
+          "subtitle": "*Three-Angle Reality Across field findings*",
           "bullets": [
             "**Verifiable-reward training:** Training rewards only answers an exact checker confirms; it is growing fast, but stalls where workflows lack an un-gameable checker.",
             "**Repeated sampling at answer time:** Making many tries helps only if one is right; Qwen3-0.6B on 14 math problems rose from 43% (1 try) to 57% (6–8 votes), then plateaued.",
@@ -667,7 +667,7 @@
           "layout": "three_lens",
           "kicker": "Lab vs. live",
           "title": "Where Universities, Research Labs, and Companies Diverge on Serving",
-          "subtitle": "*Three-Angle Reality Across 16 Pinned Trends*",
+          "subtitle": "*Three-Angle Reality Across field findings*",
           "bullets": [
             "Outlier-Aware Low-Bit Number Packing (AWQ, SmoothQuant & SVDQuant): storing numbers with few bits while protecting rare large values. Status: in use at companies. Limit: information lost in rounding.",
             "Paged Saved Prompt Memory, Attention Sinks & Unified Long-Context Serving: storing conversation notes in small fixed blocks. Status: growing fast. Limit: waiting for data to move.",
@@ -902,7 +902,7 @@
           "layout": "three_lens",
           "kicker": "Lab vs. live",
           "title": "Where Universities, Research Labs, and Companies Diverge on Coding Agents",
-          "subtitle": "*Three-Angle Reality Across 10 Pinned Trends*",
+          "subtitle": "*Three-Angle Reality Across field findings*",
           "bullets": [],
           "visual": {
             "kind": "three_lens",
@@ -1065,7 +1065,7 @@
           "subtitle": "*Overview · Robotics & Physical Control*",
           "bullets": [
             "Fundamental limit: late feedback paired with hard physical ceilings. A correction that arrives late cannot stop motion already under way.",
-            "This talk covers 5 frontier topics (Measured) and 25 evidence-pinned trends (Measured).",
+            "This talk covers core robotics domains (Measured) and 25 evidence-pinned trends (Measured).",
             "A laptop simulation tests soft contact control and short lookahead plans, alongside 3 pinned research papers (Measured).",
             "All claims here remain draft analyses awaiting human review before external citation."
           ],
@@ -1305,7 +1305,7 @@
           "subtitle": "*Overview · Science, Bio & Materials*",
           "bullets": [
             "Fundamental limit: too few real examples. Lab and furnace measurements cost too much to cover every angle and temperature.",
-            "This talk covers 3 frontier topics (Measured) and 10 evidence-pinned trends (Measured).",
+            "This talk covers core science domains (Measured) and 10 evidence-pinned trends (Measured).",
             "A laptop simulation tests failed-run filtering alongside 2 pinned research papers (Measured).",
             "All claims here remain draft analyses awaiting human review before external citation."
           ],
@@ -1608,7 +1608,7 @@
           "number": 5,
           "layout": "iso25d",
           "kicker": "What Exists Today",
-          "title": "One Live Platform: Whitepapers, 16:9 Decks, Laptop Labs, and Human Review",
+          "title": "One Live Platform: Whitepapers, 16:visual briefings, Laptop Labs, and Human Review",
           "subtitle": "*What Exists Today*",
           "bullets": [
             "Nine plain-language whitepapers covering every major bottleneck, with 3-to-5-year outlooks and buyer maps.",
@@ -1703,7 +1703,7 @@
           "subtitle": "*Verified Asset Footprint*",
           "bullets": [
             "9 plain-language whitepapers and 8 presentation decks exported to widescreen PDF and PowerPoint.",
-            "94 source-pinned trends across 20 frontier topics and 6 first-principles course repositories (Measured, 2026-12-24).",
+            "94 source-pinned trends across core AI bottlenecks and 6 first-principles course repositories (Measured, 2026-12-24).",
             "8/8 laptop verification simulations and 20 stress-test benchmarks verified with zero GPU (Simulated).",
             "16-route web studio, 6-router live tool connection backend, and 26 frontend test cases verified in the codebase (Measured, 2026-12-24)."
           ],

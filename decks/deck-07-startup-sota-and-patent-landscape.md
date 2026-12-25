@@ -1,8 +1,8 @@
-# DECK-07: Startup current best, Patent Patterns & 3–5 Year Research Horizon (6 Verticals)
+# Startup & Patent Briefing: Startup current best, Patent Patterns & 3–5 Year Research Horizon (6 Verticals)
 
 > **14-Slide Deep-Tech Startup & IP Moat Deck · Energy, Edge Sensing, Bio/Materials, Robotics, Memory Fabric & Verifiable Agents**
 >
-> **For:** Deep-Tech Founders, Venture & Growth Investors, Enterprise Architecture & R&D Leaders · **Length:** about 30 minutes, 14 slides · `review_status: draft_awaiting_meaning_review` · `claims_allowed: false` (no claim is approved until a person finishes the Meaning Review)
+> **For:** Deep-Tech Founders, Venture & Growth Investors, Enterprise Architecture & R&D Leaders · **Length:** about 30 minutes, full briefing · `review_status: draft_awaiting_meaning_review` · `claims_allowed: false` (no claim is approved until a person finishes the Meaning Review)
 
 ---
 ## Slide 1: Startup current best, Patent Patterns & 3–5 Year Research Horizon (6 Verticals)

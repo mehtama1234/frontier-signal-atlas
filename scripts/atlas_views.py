@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
 """Modular interactive views for Frontier Signal Desk v2:
-- `search.html`: Cross-Atlas Instant Search across 487 course packets, 80 trends, 20 bets, and 92 signals.
+- `search.html`: Cross-Atlas Instant Search across 487 course packets, tracked field findings, 20 bets, and 92 signals.
 - `graph.html`: Interactive 3-Tier Concept Flow Graph & First-Principles Learning Path Generator.
 """
 from __future__ import annotations
@@ -317,7 +317,7 @@ def build_graph_page(
         f'<svg id="conceptFlowSvg" viewBox="0 0 980 {svg_h}" role="img" aria-label="Cross-repo first-principles concept flow graph" style="width:100%;height:auto;display:block;background:#fbf8f3;border:1px solid var(--border);border-radius:8px">'
     ]
     # Column headers
-    svg_parts.append('<text x="115" y="26" text-anchor="middle" font-size="12" font-weight="700" fill="#6b5b4b" font-family="-apple-system,sans-serif">27 COURSE REPOS (BY LIMIT)</text>')
+    svg_parts.append('<text x="115" y="26" text-anchor="middle" font-size="12" font-weight="700" fill="#6b5b4b" font-family="-apple-system,sans-serif">UNIVERSITY COURSES (BY LIMIT)</text>')
     svg_parts.append('<text x="490" y="26" text-anchor="middle" font-size="12" font-weight="700" fill="#1f5f5b" font-family="-apple-system,sans-serif">6 FUNDAMENTAL LIMITS (CLICK TO INSPECT)</text>')
     svg_parts.append('<text x="860" y="26" text-anchor="middle" font-size="12" font-weight="700" fill="#b54524" font-family="-apple-system,sans-serif">TRENDS &amp; COLLISION BETS</text>')
 

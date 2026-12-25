@@ -178,7 +178,7 @@ Causal scaling laws—memory bandwidth ratios, noisy-grader selection bias, and 
 - Checkable reasoning simulation: exact pass-or-fail checks delivered 2.06x the true quality of a noisy grader at 64 tries.
 - Memory-traffic simulation: 4-bit numbers cut single-user wait by 4.0x, and serving 32 users together raised total output by 32.0x.
 - Checked-code simulation: automatic permission and compiler checks cut escaped software bugs by 50.0%.
-- Twenty stress tests produced 19 PROCEED, 1 WATCH, and 0 KILL verdicts, running alongside all 8 labs in under 5 seconds.
+- Twenty stress tests produced 19 PROCEED, 1 WATCH, and 0 KILL verdicts, running alongside all repeatable local checks in under 5 seconds.
 
 > **Speaker Notes:** Anyone in the room can run `python3 labs/run_all_labs.py` and `python3 experiments/run_bets.py` on a laptop in under 5 seconds to reproduce these exact simulation numbers.
 

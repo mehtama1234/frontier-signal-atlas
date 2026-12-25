@@ -13,7 +13,7 @@
 **Rotation rules, energy conservation, and failed-run logs keep discovery grounded in physical reality.**
 
 - Fundamental limit: too few real examples. Lab and furnace measurements cost too much to cover every angle and temperature.
-- This talk covers 3 frontier topics (Measured) and 10 evidence-pinned trends (Measured).
+- This talk covers core science domains (Measured) and 10 evidence-pinned trends (Measured).
 - A laptop simulation tests failed-run filtering alongside 2 pinned research papers (Measured).
 - All claims here remain draft analyses awaiting human review before external citation.
 
@@ -62,7 +62,7 @@
 ## 5. Universities, Research Labs, and Companies Trade Scarce Data Against Chip Speed
 *Three-Angle Field Reality*
 
-**Across 10 pinned trends (Measured), custom symmetry math saves lab data but runs slower on standard chips.**
+**Across field findings (Measured), custom symmetry math saves lab data but runs slower on standard chips.**
 
 - Long-Context Attention and Memory-Movement Walls: models reading long sequences hit memory-wire waits. Status: in use at companies. Limit: waiting on data movement.
 - Symmetry-Preserving and Geometric Priors: building 3D shape rules into models. Status: growing fast. Limit: too few examples.
