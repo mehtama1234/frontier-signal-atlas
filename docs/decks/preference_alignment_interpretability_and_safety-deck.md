@@ -26,7 +26,7 @@ review_status: draft_awaiting_meaning_review
 - Even a careful model reads your instructions and untrusted outside text in the same word stream.
 - Safe systems therefore pair strict checkers, causal internal tests, and hard external permission locks.
 
-<!-- Speaker Notes: Strip away the hype and AI alignment reduces to four concrete engineering problems. Scores get gamed. Human groups disagree. Internal numbers are tangled. Untrusted text can override polite prompt rules. Let us trace each one from first principles. -->
+<!-- Speaker Notes: Strip away the hype and AI staying true to human goals reduces to four concrete engineering problems. Scores get gamed. Human groups disagree. Internal numbers are tangled. Untrusted text can override polite prompt rules. Let us trace each one from first principles. -->
 
 ---
 
@@ -37,7 +37,7 @@ review_status: draft_awaiting_meaning_review
 - **What Changes:** Replace learned score judges with exact mechanical checkers, such as unit tests and math verifiers.
 - **Concrete Math:** Suppose a learned grader gives 92 out of 100 to a polite, broken program and 75 out of 100 to a short working one. A unit-test suite scores the broken code 0 out of 10 and the working code 10 out of 10.
 - **Why It Works:** Code tests and math proofs give zero credit for polite tone or long filler text.
-- **Hard Limit:** `incentive_or_proxy_gap` (`inflecting`) — weak substitute scores break under heavy optimization.
+- **Hard Limit:** `incentive_or_proxy_gap` (`inflecting`) — weak substitute scores break under heavy tuning.
 - **Disproof Test:** If a test suite checks only 2 easy inputs, the model hardcodes those 2 outputs instead of solving general inputs.
 - **Evidence Pin:** `stanford-cs336-lm-from-scratch-concepts-research` · `sha256: c5d39befa29a7acfac821d93d3c59448255850477bdabb39d9c0b045c0879ddc`
 
@@ -100,11 +100,11 @@ review_status: draft_awaiting_meaning_review
 
 # Next 3 to 5 Years: External Gates and Exact Checks Become Standard
 
-- **Milestones:** Exact task checkers replace learned score models in coding and math, while repeatable external permission gates become mandatory for enterprise agents.
+- **Milestones:** Exact task checkers replace learned score models in coding and math, while repeatable external permission gates become mandatory for company agents.
 - **Walls That Move Next:** Automated swap audits speed up internal circuit inspection (`information`), while soft prompt bypasses (`boundary_constraint`) stay unfixable inside the model alone.
 - **Concrete Math:** Suppose a prompt filter blocks 99.5% of attacks, still leaking 50 breaches per 10,000 web pages. Hard external permission locks hold unauthorized writes at 0.
 - **What Settles the Debate:** Measure zero-breach rates under private red-team attacks and test whether disabling audited internal features flips live outputs reliably.
-- **What Stalls:** Single-score alignment across conflicting user groups, passive internal probes without swap tests, and prompt-only safety wrappers around live tools.
+- **What Stalls:** Single-score staying true to human goals across conflicting user groups, passive internal probes without swap tests, and prompt-only safety wrappers around live tools.
 
 *Visual Cue: 2.5D Isometric Cutaway — External Repeatable Permission Gate Holding Unauthorized Tool Writes at Zero Across 10,000 Untrusted Pages.*
 
@@ -114,15 +114,15 @@ review_status: draft_awaiting_meaning_review
 
 # Commercial Value Sits in Hard Permission Gateways and Private Red-Team Suites
 
-- **Who Pays:** Banks, healthcare networks, defense contractors, and enterprise security teams deploying AI agents with database, email, and payment access.
+- **Who Pays:** Banks, healthcare networks, defense contractors, and company security teams deploying AI agents with database, email, and payment access.
 - **Plain Unit Economics:** Suppose 1 unauthorized data leak or wire transfer costs $500,000. Paying $40,000 per year for hard external permission gates gives a 12.5-to-1 risk reduction.
-- **Where Durable Value Sits:** Generic prompt-filtering wrappers are easy to copy and easy to bypass. Durable value sits in repeatable tool-boundary gateways, private red-team suites, and policy-scoped governance controls.
-- **Build vs. Buy:** Enterprises should buy hardened external permission gateways and independent red-team audits, while defining their own group-specific approval policies internally.
-- **Concrete Product Wedges:** Least-privilege agent tool gateways, continuous private red-team testing platforms, and policy-switch alignment layers for regulated multi-group workflows.
+- **Where Durable Value Sits:** Generic prompt-filtering wrappers are easy to copy and easy to bypass. Durable value sits in repeatable tool-boundary gateways, private red-team suites, and policy-scoped safety oversight controls.
+- **Build vs. Buy:** Large companies should buy hardened external permission gateways and independent red-team audits, while defining their own group-specific approval policies internally.
+- **Concrete Product Wedges:** Least-privilege agent tool gateways, continuous private red-team testing platforms, and policy-switch staying true to human goals layers for regulated multi-group workflows.
 
-*Visual Cue: 2.5D Isometric Cutaway — Enterprise Agent Tool Gateway Enforcing Least-Privilege Locks and Private Red-Team Audit Receipts.*
+*Visual Cue: 2.5D Isometric Cutaway — Company Agent Tool Gateway Enforcing Least-Privilege Locks and Private Red-Team Audit Receipts.*
 
-<!-- Speaker Notes: Security buyers will not pay long-term premiums for prompt filters that still leak fifty times per ten thousand pages. Durable commercial value sits in repeatable permission gateways, independent red-team suites, and policy-scoped governance tools. -->
+<!-- Speaker Notes: Security buyers will not pay long-term premiums for prompt filters that still leak fifty times per ten thousand pages. Durable commercial value sits in repeatable permission gateways, independent red-team suites, and policy-scoped safety oversight tools. -->
 
 ---
 

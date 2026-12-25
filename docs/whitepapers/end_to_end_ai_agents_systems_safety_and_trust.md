@@ -26,7 +26,7 @@ Every subtopic below maps one real failure in this loop to its exact physical or
 
 **Why It Is a Problem:** Suppose 7 practice runs finish in 10 seconds while 1 slow run takes 100 seconds. Waiting for all 8 leaves expensive training chips idle for 90 seconds per round. Saving practice runs as plain text also breaks math updates when text splits back into different word-piece IDs.
 
-**What Physically Changes & Why It Works:** New training stacks send exact word-piece IDs (`TITO`) straight from practice servers to training chips. They stitch multi-turn histories into one shared starting sequence and group shared starts into prefix trees. Practice workers and training chips run in parallel with bounded delay. Exact IDs stop round-trip mismatch, stitched starts cut 12-turn work by 5.63x. Also, parallel queues lift chip use from 29.0% to 92.4% in the pinned CMU 11-768 lab.
+**What Physically Changes & Why It Works:** New training stacks send exact word-piece IDs (`TITO`) straight from practice servers to training chips. They stitch multi-turn histories into one shared starting sequence and group shared starts into prefix trees. Practice workers and training chips run in parallel with bounded delay. Exact IDs stop round-trip mismatch, stitched starts cut 12-turn work by 5.63x. Also, parallel queues lift chip use from 29.0% to 92.4% in the pinned CMU 11-reproducible local checks.
 
 **Hard Limit:** Waiting or Movement (`waiting_or_movement`). Slow straggler runs and repeated start reads waste memory transfer speed unless transport and updates overlap.
 
@@ -66,7 +66,7 @@ Every subtopic below maps one real failure in this loop to its exact physical or
 
 **Hard Limit:** Incentive or Proxy Gap (`incentive_or_proxy_gap`). Any training loop or search budget is only as reliable as the score judging its outputs.
 
-**What Proves It Wrong:** Suppose raw accuracy separated always-pass judges from real bug detectors under 80/20 class skew. If extra tries also overcame a 15% false-accept rate, `macro-MCC` and calibration would be unnecessary.
+**What Proves It Wrong:** Suppose raw accuracy separated always-pass judges from real bug detectors under 80/20 class skew. If extra tries also overcame a 15% false-accept rate, `macro-MCC` and accuracy check would be unnecessary.
 
 **Pinned Source:** `cmu-11768-ai-agents-concepts-research` (`analysis/why-ladder/terminal_exclusion_macro_mcc_eval.json`, SHA-256 `6456b7d7d55889fe594e4c6b71b407ac5cf831cf60ea051450e9e963878d98c0`).
 
@@ -78,7 +78,7 @@ Every subtopic below maps one real failure in this loop to its exact physical or
 
 **Hard Limit:** Boundary Constraint (`boundary_constraint`). Irreversible actions such as database wipes or key leaks require hard runtime locks that text generation cannot guarantee.
 
-**What Proves It Wrong:** If text-only safety rules achieved a 0% violation rate across chat trimming and hostile web text, external sandboxes and runtime monitors would add pure overhead.
+**What Proves It Wrong:** If text-only safety rules achieved a 0% violation rate across chat trimming and hostile web text, external locked test rooms and runtime monitors would add pure overhead.
 
 **Pinned Source:** `cmu-11768-ai-agents-concepts-research` (`analysis/why-ladder/sandboxing_credentials_and_monitors.json`, SHA-256 `404cf6812d85f2218235b0417fd2dbacf2a8231220e876e7d68386164834baca`).
 
@@ -98,7 +98,7 @@ Every subtopic below maps one real failure in this loop to its exact physical or
 
 **Why It Is a Problem:** Suppose 3 AI workers edit the same 200-line file at once inside separate working memories. Agent 3 cannot see Agent 1's edits and silently overwrites a fix, creating broken builds and conflicting logic.
 
-**What Physically Changes & Why It Works:** Production multi-agent setups split reading, writing. Also, reviewing. Only 1 worker edits shared files at a time. Parallel read-only scouts gather facts without touching code. Independent reviewers check finished work with 0 shared chat bias. Dual lists separate the overall Task Ledger from a Progress Ledger that spots 10-turn stalls and forces plan updates.
+**What Physically Changes & Why It Works:** Production multi-agent setups split reading, writing. Also, reviewing. Only 1 worker edits shared files at a time. Parallel read-only scouts gather facts without touching code. Independent reviewers check finished work with 0 shared chat bias. Dual lists separate the overall Task Signed record book from a Progress Signed record book that spots 10-turn stalls and forces plan updates.
 
 **Hard Limit:** Information (`information`). Every worker runs inside a partial context window, so uncoordinated writes let hidden assumptions silently collide.
 
@@ -150,22 +150,22 @@ Every subtopic below maps one real failure in this loop to its exact physical or
 
 **Which Limits Move Next:** Parallel queues and trace-guided prompt editing (`GEPA`) ease `waiting_or_movement` and 100-run `sample_support` limits. Thin outer control code that folds recurring 15-minute fixes into 3-week weight cycles manages `feedback_or_delay`. Once execution and tuning get cheaper, the binding limits shift to `boundary_constraint` runtime security and human review time (`information`). Checking 1,000 generated lines still takes 45 minutes without proof-backed diffs.
 
-**Measurable Test That Settles the Debate:** Run an enterprise agent across 100 multi-step workflows containing shifted page banners and hostile hidden web text. Require `pass^5` every-time consistency above 90%, `macro-MCC` judge calibration verified against humans. Also, 0 unauthorized tool or secret calls. Passing all three settles whether an agent is production-ready.
+**Measurable Test That Settles the Debate:** Run an company agent across 100 multi-step workflows containing shifted page banners and hostile hidden web text. Require `pass^5` every-time consistency above 90%, `macro-MCC` judge accuracy check verified against humans. Also, 0 unauthorized tool or secret calls. Passing all three settles whether an agent is production-ready.
 
-**What Stalls:** Text-only safety rules will keep failing whenever hostile text enters the same input stream. Uncoordinated parallel file writers will keep creating silent collisions. Also, vendors pitching lucky `pass@5` demo peaks will stall in enterprise security reviews.
+**What Stalls:** Text-only safety rules will keep failing whenever hostile text enters the same input stream. Uncoordinated parallel file writers will keep creating silent collisions. Also, vendors pitching lucky `pass@5` demo peaks will stall in company security reviews.
 
 ---
 
 ## 4. Durable Agent Margins Sit in Zero-Key Runtimes and Proof-Backed Review, Not Chat Wrappers
 
-**Who Pays:** Enterprise IT leaders, chief information security officers, finance operations, and customer-operations teams pay for dependable, auditable automation. They buy strict runtime control and reduced human checking time, not unconstrained chat autonomy.
+**Who Pays:** Company IT leaders, chief information security officers, finance operations, and customer-operations teams pay for dependable, auditable automation. They buy strict runtime control and reduced human checking time, not unconstrained chat autonomy.
 
 **Unit Economics in Plain Numbers:** Suppose an operations team handles 1,000 multi-step cases per month. Each case takes 30 minutes of staff time at $60 per hour ($30 per case, or $30,000 per month). Suppose a sealed agent runtime with proof-backed review cuts human sign-off to 2 minutes per case ($2,000 per month). Adding $5,000 per month in compute and platform fees lowers total spend from $30,000 to $7,000, saving $23,000 per month ($276,000 per year).
 
-**Where Durable Value Sits (Build vs. Buy & Proprietary Edge):** Standalone chat interfaces and hand-coded prompt chains face rapid price erosion. Durable commercial advantage sits in hard runtime infrastructure: disposable zero-key OS sandboxes, minimal-permission key proxies, live tool monitors, 3-tier check stacks. Also, trace-guided rule optimizers. Most enterprises should buy these runtime, security. Also, evaluation layers off the shelf while building only their private business rules and approval thresholds in-house.
+**Where Durable Value Sits (Build vs. Buy & Proprietary Edge):** Standalone chat interfaces and hand-coded prompt chains face rapid price erosion. Durable commercial advantage sits in hard runtime infrastructure: disposable zero-key OS locked test rooms, minimal-permission key proxies, live tool monitors, 3-tier check stacks. Also, trace-guided rule optimizers. Most large companies should buy these runtime, security. Also, evaluation layers off the shelf while building only their private business rules and approval thresholds in-house.
 
 **Concrete Product Wedges:**
-1. **Zero-Key Agent Sandbox & Proxy:** A drop-in execution container with 0 host keys, network allowlists, and live tool-call blocking that enterprise security teams can certify once.
+1. **Zero-Key Agent Locked test room & Proxy:** A drop-in execution container with 0 host keys, network allowlists, and live tool-call blocking that company security teams can certify once.
 2. **Every-Time Consistency (`pass^k`) & Balanced-Grading (`macro-MCC`) Suite:** A 3-tier testing platform that runs 100 fast code assertions in 2 seconds and blocks flaky `3.1%` `pass^5` workflows before customer launch.
 3. **Proof-Backed Human Sign-Off Desk:** A review workspace that replaces 1,000-line dumps with upfront plan checks, 40-line diffs, and attached test proof so humans approve safely in 2 minutes.
 

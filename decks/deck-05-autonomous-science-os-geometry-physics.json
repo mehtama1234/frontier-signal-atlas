@@ -84,7 +84,7 @@
       "title": "Built-In Symmetry and Failed-Run Logs Restrict Search to Valid Candidates",
       "subtitle": "*Direct Mechanism*",
       "bullets": [
-        "What changed: science workflows now encode rotation rules, shape-preserving invariants, and failed lab outcomes directly into models and filters.",
+        "What changed: science workflows now encode rotation rules, shape-preserving unchanging physical rules, and failed lab outcomes directly into models and filters.",
         "Direct cause: symmetry rules group all rotated copies of a molecule into one family, multiplying the reach of each real measurement.",
         "Logging failed furnace and bench runs removes dead regions from the candidate list instead of repeating the same failure.",
         "Underlying rule: physical laws do not depend on which way a lab bench faces, so models should not waste data relearning rotations."
@@ -138,7 +138,7 @@
       "layout": "north_stars",
       "kicker": "Architecture",
       "title": "Autonomous Science OS Unifies Symmetry Filters With Failed-Run Memory",
-      "subtitle": "*Platform Architecture Plan*",
+      "subtitle": "*Platform System design Plan*",
       "bullets": [
         "Live studio workspaces: `/labs` and `/evidence`.",
         "Failure avoided: training discovery models only on published successes while discarding failed bench and furnace results.",
@@ -149,7 +149,7 @@
         "key": "geometry-invariants-and-scientific-discovery"
       },
       "timing_min": 2.5,
-      "speaker_notes": "Autonomous Science OS is this project's plan for closed-loop scientific discovery. An assay is a lab test measuring one property of a sample; a shape invariant is a property that stays unchanged under smooth stretching without tearing. Keeping failed runs in the record prevents labs from repeatedly testing dead candidates."
+      "speaker_notes": "Autonomous Science OS is this project's plan for closed-loop scientific discovery. An assay is a lab test measuring one property of a sample; a shape unchanging physical rule is a property that stays unchanged under smooth stretching without tearing. Keeping failed runs in the record prevents labs from repeatedly testing dead candidates."
     },
     {
       "number": 8,
@@ -194,7 +194,7 @@
       "subtitle": "*Five-Year Outlook (2026–2031)*",
       "bullets": [
         "2027–2028 shift (Planning estimate): drug, battery, and materials teams pair symmetry-preserving models with automatic failed-run logs.",
-        "2028–2030 bottleneck (Planning estimate): physical bench speed—synthesizing, heating, and characterizing real samples—limits progress more than compute.",
+        "2028–2030 slowest step (Planning estimate): physical bench speed—synthesizing, heating, and characterizing real samples—limits progress more than compute.",
         "Likely buyers: drug discovery groups, battery and specialty chemical firms, weather forecasters, and engineering simulation teams.",
         "What becomes cheap: unconstrained models trained only on free public research papers."
       ],

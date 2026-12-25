@@ -791,7 +791,7 @@ def render_standalone_deck_html(edition: dict[str, Any]) -> str:
     }}
     .stage-grid, .cover-grid {{
       display: grid;
-      grid-template-columns: 53% 47%;
+      grid-template-columns: minmax(0, 1.12fr) minmax(0, 1fr);
       gap: 28px;
       align-items: center;
       height: 100%;

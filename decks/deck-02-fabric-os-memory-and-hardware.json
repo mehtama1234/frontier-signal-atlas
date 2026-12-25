@@ -21,7 +21,7 @@
       "layout": "title",
       "kicker": "Deep Dive",
       "title": "Smaller Numbers and Grouped Users Cut the Chip's Wait for Data",
-      "subtitle": "*FabricOS Architecture Brief*",
+      "subtitle": "*FabricOS System design Brief*",
       "bullets": [],
       "visual": {
         "kind": "iso25d_pillar",
@@ -35,7 +35,7 @@
       "layout": "problem",
       "kicker": "Failure mode",
       "title": "Why Faster Math Circuits Sit Idle During Single-User Replies",
-      "subtitle": "*The Memory-Transfer-Speed Bottleneck*",
+      "subtitle": "*The Memory-Transfer-Speed Slowest step*",
       "bullets": [
         "Most of the chip's math circuits wait idle while numbers travel from main memory.",
         "Buying faster math circuits does not help a chip whose slowest step sits on the memory wires.",
@@ -202,7 +202,7 @@
       "subtitle": "*Practical Next Steps*",
       "bullets": [
         "Read the companion whitepaper on memory transfer speed, serving, and hardware co-design.",
-        "Inspect the 16 pinned trend packets and 6 pinned paper findings.",
+        "Inspect the tracked failure modes packets and primary papers findings.",
         "Run the memory-traffic laptop simulation on your own machine with no graphics card needed.",
         "Complete human review in the checklist before publishing or citing any claim."
       ],
@@ -226,5 +226,5 @@
       "inspection_scope": "complete_source_read"
     }
   ],
-  "opening": "**Review Gate:** `review_status: draft_awaiting_meaning_review` · `claims_allowed: false`"
+  "opening": "This talk explains why AI chips spend most of their time waiting for data when writing answers one word at a time. It is written for systems, hardware, and infrastructure teams, with or without a chip-design background."
 }

@@ -75,3 +75,7 @@ When every automated agent adjusts its price or bid by watching nearby agents, s
 *Draft under human review.*
 
 *Draft under human review.*
+
+---
+
+> **Draft Gate:** This deck remains a draft awaiting independent human sign-off (`claims_allowed: false`).

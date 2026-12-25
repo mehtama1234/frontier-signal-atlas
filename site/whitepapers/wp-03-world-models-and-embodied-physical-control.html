@@ -1,107 +1,406 @@
 <!doctype html>
 <html lang="en">
 <head>
-<meta charset="utf-8"/>
-<meta name="viewport" content="width=device-width,initial-scale=1"/>
-<title>Soft Grips and Short Lookahead Beat Rigid Motion Plans in the Physical World — Frontier Signal Atlas</title>
-<style>
-@font-face { font-family:'Fraunces'; src:url('../s2s/fonts/fraunces-latin-400-normal.woff2') format('woff2'); font-weight:400 700; font-style:normal; font-display:swap; }
-@font-face { font-family:'Fraunces'; src:url('../s2s/fonts/fraunces-latin-400-italic.woff2') format('woff2'); font-weight:400 700; font-style:italic; font-display:swap; }
-@font-face { font-family:'Inter Tight'; src:url('../s2s/fonts/inter-tight-latin-400-normal.woff2') format('woff2'); font-weight:400; font-style:normal; font-display:swap; }
-@font-face { font-family:'Inter Tight'; src:url('../s2s/fonts/inter-tight-latin-500-normal.woff2') format('woff2'); font-weight:500 700; font-style:normal; font-display:swap; }
-@font-face { font-family:'JetBrains Mono'; src:url('../s2s/fonts/jetbrains-mono-latin-400-normal.woff2') format('woff2'); font-weight:400; font-style:normal; font-display:swap; }
-@font-face { font-family:'JetBrains Mono'; src:url('../s2s/fonts/jetbrains-mono-latin-500-normal.woff2') format('woff2'); font-weight:500 700; font-style:normal; font-display:swap; }
-
-:root {
-  --page: #f4ede1;
-  --paper: #fbf8f2;
-  --sand: #ece4d5;
-  --line: #dccfba;
-  --ink: #211a16;
-  --espresso: #3a2e26;
-  --ink-soft: #5e5045;
-  --rust: #9b4019;
-  --rust-bg: #f7ebe3;
-  --peach: #e3b98f;
-  --serif: 'Fraunces', Georgia, serif;
-  --sans: 'Inter Tight', -apple-system, BlinkMacSystemFont, sans-serif;
-  --mono: 'JetBrains Mono', ui-monospace, monospace;
-}
-* { box-sizing: border-box; }
-html, body { margin: 0; padding: 0; background: var(--page); color: var(--ink); font-family: var(--sans); font-size: 16px; line-height: 1.62; -webkit-font-smoothing: antialiased; }
-a { color: var(--rust); text-decoration: none; }
-a:hover { text-decoration: underline; }
-.topbar { background: var(--ink); color: var(--paper); border-bottom: 1px solid #3a2e26; position: sticky; top: 0; z-index: 40; }
-.topbar__inner { max-width: 1120px; margin: 0 auto; padding: 12px 24px; display: flex; align-items: center; justify-content: space-between; gap: 16px; flex-wrap: wrap; }
-.brand { font-family: var(--serif); font-size: 18px; color: var(--paper); letter-spacing: -0.01em; }
-.brand:hover { text-decoration: none; color: var(--peach); }
-.nav { display: flex; gap: 18px; align-items: center; flex-wrap: wrap; }
-.nav a { color: #d8cbba; font-size: 13.5px; font-weight: 500; }
-.nav a:hover, .nav a.active { color: var(--paper); text-decoration: none; }
-.nav a.active { border-bottom: 2px solid var(--peach); padding-bottom: 2px; }
-.eyebrow { font-family: var(--mono); font-size: 11px; letter-spacing: 0.11em; text-transform: uppercase; color: var(--rust); margin: 0 0 8px; }
-.wrap { max-width: 960px; margin: 0 auto; padding: 36px 24px 72px; }
-.wrap--wide { max-width: 1120px; }
-.sheet { background: var(--paper); border: 1px solid var(--line); border-radius: 6px; padding: 32px 36px; margin-bottom: 24px; }
-.sheet--espresso { background: var(--ink); color: var(--paper); border-color: var(--espresso); }
-.sheet--espresso .eyebrow { color: var(--peach); }
-.sheet--espresso h1, .sheet--espresso h2 { color: var(--paper); }
-.sheet--espresso p { color: #dfd4c5; }
-h1 { font-family: var(--serif); font-weight: 400; font-size: clamp(28px, 3.6vw, 42px); line-height: 1.16; letter-spacing: -0.018em; margin: 0 0 14px; color: var(--ink); }
-h2 { font-family: var(--serif); font-weight: 400; font-size: clamp(21px, 2.3vw, 27px); line-height: 1.24; letter-spacing: -0.01em; margin: 0 0 8px; color: var(--ink); }
-.lede { font-size: 18px; line-height: 1.55; color: var(--ink-soft); margin: 0 0 18px; max-width: 72ch; }
-.subhead { font-family: var(--serif); font-style: italic; font-size: 16.5px; color: var(--ink-soft); margin: 0 0 18px; }
-.actions { display: flex; gap: 10px; flex-wrap: wrap; margin-top: 18px; }
-.btn { display: inline-flex; align-items: center; gap: 7px; padding: 9px 16px; border-radius: 4px; font-size: 13.5px; font-weight: 500; border: 1px solid var(--line); background: var(--paper); color: var(--ink); }
-.btn:hover { background: var(--sand); text-decoration: none; }
-.btn--primary { background: var(--rust); border-color: var(--rust); color: var(--paper); }
-.btn--primary:hover { background: #7f3212; color: var(--paper); }
-.btn--dark { background: var(--espresso); border-color: var(--espresso); color: var(--paper); }
-.btn--dark:hover { background: #211a16; color: var(--paper); }
-.callout { background: var(--sand); border: 1px solid var(--line); border-left: 3.5px solid var(--rust); border-radius: 4px; padding: 16px 20px; margin: 18px 0; }
-.callout--careful { background: var(--rust-bg); border-color: #e4c6b5; border-left-color: var(--espresso); }
-.callout__label { font-family: var(--mono); font-size: 10.5px; letter-spacing: 0.1em; text-transform: uppercase; color: var(--rust); margin: 0 0 6px; font-weight: 500; }
-.callout--careful .callout__label { color: var(--espresso); }
-.callout p { margin: 0; font-size: 15px; line-height: 1.58; }
-.s2s-fig { margin: 22px 0; }
-.s2s-figcap { font-size: 13px; color: var(--ink-soft); margin-top: 8px; line-height: 1.48; font-family: var(--sans); }
-.kv-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 14px; margin-top: 14px; }
-.kv-card { background: var(--sand); border: 1px solid var(--line); border-radius: 4px; padding: 14px 16px; }
-.kv-card__k { font-family: var(--mono); font-size: 10.5px; text-transform: uppercase; letter-spacing: 0.08em; color: var(--rust); margin: 0 0 6px; font-weight: 500; }
-.kv-card__v { margin: 0; font-size: 14.5px; line-height: 1.52; color: var(--ink); }
-.why-list { display: flex; flex-direction: column; gap: 12px; margin-top: 14px; }
-.why-item { display: grid; grid-template-columns: 36px 1fr; gap: 14px; background: var(--sand); border: 1px solid var(--line); border-radius: 4px; padding: 14px 16px; }
-.why-num { font-family: var(--mono); font-size: 12px; font-weight: 500; width: 32px; height: 32px; border-radius: 4px; background: var(--espresso); color: var(--paper); display: flex; align-items: center; justify-content: center; }
-.why-q { font-weight: 600; color: var(--ink); margin: 0 0 4px; font-size: 15px; }
-.why-a { margin: 0; color: var(--ink-soft); font-size: 14.5px; line-height: 1.54; }
-code { font-family: var(--mono); font-size: 0.88em; background: var(--sand); padding: 1px 5px; border-radius: 3px; }
-.footer { border-top: 1px solid var(--line); margin-top: 40px; padding-top: 18px; font-size: 13px; color: var(--ink-soft); display: flex; justify-content: space-between; flex-wrap: wrap; gap: 10px; }
-@media print {
-  .topbar, .actions, .deck-controls { display: none !important; }
-  body { background: #fbf8f2; }
-  .sheet { break-inside: avoid; border: 1px solid #dccfba; }
-}
-</style>
-  <link rel="stylesheet" href="../assets/s2s-editorial.css" />
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Soft Grips and Short Lookahead Beat Rigid Motion Plans in the Physical World · Frontier Signal Atlas</title>
+  <link rel="stylesheet" href="../style.css" />
+  <link rel="stylesheet" href="../signal-desk-theme.css" />
+  <script defer src="../cmd-palette.js"></script>
 </head>
 <body>
-<header class="topbar"><div class="topbar__inner"><a class="brand" href="../index.html">Frontier Signal Atlas</a><nav class="nav" aria-label="Primary"><a href="../index.html" class="">Topics</a><a href="../whitepapers.html" class="active">Whitepapers</a><a href="../decks.html" class="">Decks</a><a href="../press-kit.html" class="">Press Kit</a></nav></div></header>
-<main class="wrap">
-  <article class="sheet sheet--espresso">
-    <p class="eyebrow">ROBOTS &amp; PHYSICS · PLAIN-ENGLISH WHITEPAPER</p>
-    <h1>Soft Grips and Short Lookahead Beat Rigid Motion Plans in the Physical World</h1>
-    <p class="lede" style="color:#e7dccb;">Stiff robot plans jam on tiny millimeter bumps and long imagined video rollouts drift away from solid reality; fast camera checks, short lookahead, and gentle force limits keep physical machines safe.</p>
-    <div class="actions">
-      <a class="btn btn--primary" href="../decks/deck-04-world-action-os-spatial-control.html">Open Matching Slide Deck &#8594;</a>
-      <a class="btn" href="../whitepapers.html">All Whitepapers</a>
-      <a class="btn" href="../decks.html">All Slide Decks</a>
-    </div>
-  </article>
-  <section class="sheet"><h2>Realistic Video Predictions Fail When a Robot Arm Touches a Solid Surface</h2><p class="subhead">Video generators focus on smooth background pixels instead of contact forces, while stiff plans turn millimeter errors into immediate jams.</p><div class="callout"><div class="callout__label">The Core Question</div><p><strong>Why do stiff robot arms jam and long imagined motion plans crash when a real object sits just one millimeter off?</strong></p></div><p>A rigid robot arm turns a one-millimeter position mismatch into a sudden force spike, while a soft spring absorbs the bump without breaking the part. In the same way, planning dozens of steps ahead with a slightly imperfect world predictor lets tiny errors multiply at every step. Combining gentle contact force limits with a short, fast lookahead keeps physical motion stable.</p><figure class="s2s-fig"><svg viewBox="0 0 680 244" width="100%" role="img" aria-label="Rigid robot arm generating 150 N impact versus soft grip with live camera checks" style="display:block;width:100%;height:auto;background:#fbf8f2;border:1px solid #dccfba;border-radius:4px;"><defs><marker id="arr-ink" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M1 1.5 L8.5 5 L1 8.5" fill="none" stroke="#211a16" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></marker><marker id="arr-rust" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M1 1.5 L8.5 5 L1 8.5" fill="none" stroke="#9b4019" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></marker><pattern id="s2s-hatch" width="7" height="7" patternUnits="userSpaceOnUse" patternTransform="rotate(45)"><line x1="0" y1="0" x2="0" y2="7" stroke="#dccfba" stroke-width="1.4"/></pattern></defs><rect x="16" y="14" width="54" height="18" rx="2" fill="#ece4d5" stroke="#dccfba"/><text x="43" y="26.5" text-anchor="middle" fill="#211a16" font-family="JetBrains Mono,monospace" font-size="9.5" font-weight="500">FIG. 03A</text><text x="80" y="27.5" fill="#211a16" font-family="Fraunces,Georgia,serif" font-size="14">Why Rigid Plans Snap Parts While Soft Grips Absorb 3 mm Errors</text><line x1="16" y1="40" x2="664" y2="40" stroke="#dccfba" stroke-width="1"/><text x="24" y="64" fill="#9b4019" font-family="JetBrains Mono,monospace" font-size="10" font-weight="500">RIGID 50-STEP PLAN (NO LIVE FORCE OR CAMERA CHECK)</text><rect x="24" y="74" width="160" height="48" rx="4" fill="#ece4d5" stroke="#dccfba"/><text x="104" y="96" text-anchor="middle" fill="#211a16" font-family="Inter Tight,sans-serif" font-size="11.5">Rigid Arm: 50,000 N/m</text><text x="104" y="112" text-anchor="middle" fill="#5e5045" font-family="Inter Tight,sans-serif" font-size="10">Misses table by 3 mm</text><line x1="184" y1="98" x2="240" y2="98" stroke="#9b4019" stroke-width="1.6" marker-end="url(#arr-rust)"/><rect x="246" y="74" width="180" height="48" rx="4" fill="#f7ebe3" stroke="#9b4019" stroke-width="1.5"/><text x="336" y="96" text-anchor="middle" fill="#9b4019" font-family="JetBrains Mono,monospace" font-size="11.5" font-weight="600">150 N Sudden Impact</text><text x="336" y="112" text-anchor="middle" fill="#5e5045" font-family="Inter Tight,sans-serif" font-size="10">50,000 × 0.003 m = 150 N</text><line x1="426" y1="98" x2="478" y2="98" stroke="#9b4019" stroke-width="1.6" marker-end="url(#arr-rust)"/><rect x="484" y="74" width="172" height="48" rx="4" fill="url(#s2s-hatch)" stroke="#9b4019"/><text x="570" y="102" text-anchor="middle" fill="#9b4019" font-family="Inter Tight,sans-serif" font-size="11.5" font-weight="600">Part Snaps or Jams</text><text x="24" y="156" fill="#211a16" font-family="JetBrains Mono,monospace" font-size="10" font-weight="500">SOFT GRIP + LIVE CAMERA RE-CHECK (20–50 TIMES PER SECOND)</text><rect x="24" y="166" width="160" height="52" rx="4" fill="#ece4d5" stroke="#3a2e26"/><text x="104" y="189" text-anchor="middle" fill="#211a16" font-family="Inter Tight,sans-serif" font-size="11.5" font-weight="500">Short 3-Step Plan</text><text x="104" y="205" text-anchor="middle" fill="#5e5045" font-family="Inter Tight,sans-serif" font-size="10">Re-read camera &amp; touch</text><line x1="184" y1="192" x2="240" y2="192" stroke="#211a16" stroke-width="1.4" marker-end="url(#arr-ink)"/><rect x="246" y="166" width="180" height="52" rx="4" fill="#3a2e26"/><text x="336" y="189" text-anchor="middle" fill="#fbf8f2" font-family="Inter Tight,sans-serif" font-size="11.5" font-weight="600">Soft Grip + Force Cap</text><text x="336" y="205" text-anchor="middle" fill="#e3b98f" font-family="Inter Tight,sans-serif" font-size="10">Yields gently on 3 mm error</text><line x1="426" y1="192" x2="478" y2="192" stroke="#211a16" stroke-width="1.4" marker-end="url(#arr-ink)"/><rect x="484" y="166" width="172" height="52" rx="4" fill="#ece4d5" stroke="#3a2e26" stroke-width="1.5"/><text x="570" y="196" text-anchor="middle" fill="#211a16" font-family="Inter Tight,sans-serif" font-size="11.5" font-weight="600">Safe Contact &amp; Slide-In</text></svg><figcaption class="s2s-figcap">A 3 mm height mistake on a rigid 50,000 N/m arm creates a 150 N blow. Lower stiffness and live sensor checks keep contact force safe.</figcaption></figure><div class="callout"><div class="callout__label">Worked Example · By the Numbers</div><p>Suppose a rigid robot arm has a stiffness of 50,000 newtons per meter. Missing a tabletop height by just 3 millimeters (0.003 meters) generates 150 newtons of sudden downward impact — enough to shatter glassware or trip an emergency halt. Dropping local contact stiffness to 1,000 newtons per meter turns that exact same 3-millimeter error into a gentle 3-newton touch, giving the live camera and force sensor time to adjust safely.</p></div><figure class="s2s-fig"><svg viewBox="0 0 680 260" width="100%" role="img" aria-label="Contact force versus millimeter height error for rigid arm vs soft grip" style="display:block;width:100%;height:auto;background:#fbf8f2;border:1px solid #dccfba;border-radius:4px;"><defs><marker id="arr-ink" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M1 1.5 L8.5 5 L1 8.5" fill="none" stroke="#211a16" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></marker><marker id="arr-rust" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M1 1.5 L8.5 5 L1 8.5" fill="none" stroke="#9b4019" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></marker><pattern id="s2s-hatch" width="7" height="7" patternUnits="userSpaceOnUse" patternTransform="rotate(45)"><line x1="0" y1="0" x2="0" y2="7" stroke="#dccfba" stroke-width="1.4"/></pattern></defs><rect x="16" y="14" width="54" height="18" rx="2" fill="#ece4d5" stroke="#dccfba"/><text x="43" y="26.5" text-anchor="middle" fill="#211a16" font-family="JetBrains Mono,monospace" font-size="9.5" font-weight="500">FIG. 03B</text><text x="80" y="27.5" fill="#211a16" font-family="Fraunces,Georgia,serif" font-size="14">Contact Force Spike From a 3-Millimeter Table-Height Mistake</text><line x1="16" y1="40" x2="664" y2="40" stroke="#dccfba" stroke-width="1"/><line x1="76" y1="62" x2="76" y2="216" stroke="#211a16" stroke-width="1.2"/><line x1="76" y1="216" x2="620" y2="216" stroke="#211a16" stroke-width="1.2"/><line x1="76" y1="86" x2="620" y2="86" stroke="#dccfba" stroke-dasharray="3 3"/><line x1="76" y1="151" x2="620" y2="151" stroke="#dccfba" stroke-dasharray="3 3"/><text x="68" y="90" text-anchor="end" fill="#5e5045" font-family="JetBrains Mono,monospace" font-size="9.5">150 N</text><text x="68" y="155" text-anchor="end" fill="#5e5045" font-family="JetBrains Mono,monospace" font-size="9.5">75 N</text><text x="68" y="219" text-anchor="end" fill="#5e5045" font-family="JetBrains Mono,monospace" font-size="9.5">0 N</text><text x="100" y="236" text-anchor="middle" fill="#211a16" font-family="JetBrains Mono,monospace" font-size="10">0 mm</text><text x="270" y="236" text-anchor="middle" fill="#211a16" font-family="JetBrains Mono,monospace" font-size="10">1 mm</text><text x="440" y="236" text-anchor="middle" fill="#211a16" font-family="JetBrains Mono,monospace" font-size="10">2 mm</text><text x="600" y="236" text-anchor="middle" fill="#211a16" font-family="JetBrains Mono,monospace" font-size="10">3 mm error</text><polyline fill="none" stroke="#9b4019" stroke-width="2.8" points="100,216 270,173 440,129 600,86"/><circle cx="600" cy="86" r="4.5" fill="#9b4019"/><text x="458" y="78" fill="#9b4019" font-family="Inter Tight,sans-serif" font-size="11.5" font-weight="600">Rigid arm (50,000 N/m → 150 N)</text><polyline fill="none" stroke="#3a2e26" stroke-width="2.6" points="100,216 270,214 440,212 600,209"/><circle cx="600" cy="209" r="4.5" fill="#3a2e26"/><text x="385" y="198" fill="#3a2e26" font-family="Inter Tight,sans-serif" font-size="11.5" font-weight="600">Soft grip (2,000 N/m → 6 N safe contact)</text></svg><figcaption class="s2s-figcap">Because force equals stiffness times position error, softening the wrist cuts a 150-newton crash down to a gentle 6-newton touch.</figcaption></figure><div class="callout callout--careful"><div class="callout__label">Careful · Where This Breaks</div><p>Soft compliance alone cannot solve long-horizon navigation or recover when cameras are blocked by dust or glare; both fresh sensing and local force limits must work together.</p></div></section><section class="sheet"><h2>Tiny Prediction Errors Compound Into Hard Physical Collisions</h2><p class="subhead">Why realistic video frames miss solid contact, friction, weight, and object permanence behind corners.</p><div class="kv-grid"><div class="kv-card"><div class="kv-card__k">Why It Is a Problem</div><p class="kv-card__v">Video programs generate scenes that look real for two seconds, yet objects vanish behind corners and robot arms collide with tables in live work. Realistic pictures do not enforce physical contact laws.</p></div><div class="kv-card"><div class="kv-card__k">Why It Is Hard</div><p class="kv-card__v">Real objects obey strict solid contact, gravity, and force limits that cannot be averaged away. Small prediction errors grow step by step and push a moving arm past a hard damage limit before a slow planner reacts.</p></div><div class="kv-card"><div class="kv-card__k">What Works Today</div><p class="kv-card__v">Tracking solid objects in a steady 3D coordinate grid, re-checking predictions against live camera frames, and capping contact force on every joint stops drift from causing a crash. The planner looks a few steps ahead while hard force limits block unsafe commands.</p></div></div></section><section class="sheet"><h2>Pixel Predictions Drift Because Contact Physics Cannot Be Averaged or Delayed</h2><p class="subhead">Five causal steps from realistic video demos down to dot-grid arithmetic, contact stiffness, and delayed feedback.</p><div class="why-list"><div class="why-item"><div class="why-num">01</div><div><p class="why-q">Why do realistic video generators fail when asked to steer a real robot hand?</p><p class="why-a">In a 100-by-100 grid of 10,000 image dots, roughly 9,900 dots are background walls, lighting, and shadows while only about 100 dots sit at the gripping edge. A pixel predictor earns a 99 percent visual score by getting the background smooth even while missing the 100 contact dots where the part slips.</p></div></div><div class="why-item"><div class="why-num">02</div><div><p class="why-q">Why do tiny position mistakes ruin plans that look several seconds ahead without live checks?</p><p class="why-a">Each predicted step feeds its error directly into the next step. If a 2-millimeter slip doubles every half-second over four steps, the arm ends up 32 millimeters off target before it ever checks a real camera.</p></div></div><div class="why-item"><div class="why-num">03</div><div><p class="why-q">Why can a robot never safely average two valid paths around a solid obstacle?</p><p class="why-a">If going 10 centimeters left clears a post and going 10 centimeters right clears the post, their average is 0 centimeters—straight into the post. Averaging separate valid paths destroys physical validity whenever solid barriers exist.</p></div></div><div class="why-item"><div class="why-num">04</div><div><p class="why-q">Why do slow remote planners miss sudden slips or bumps during insertion?</p><p class="why-a">A stiff steel joint pushing 1 millimeter into a solid edge generates huge contact force instantly. If a remote planner takes 200 milliseconds to send a correction, the part has already jammed or snapped before the command arrives.</p></div></div><div class="why-item"><div class="why-num">05</div><div><p class="why-q">What hard physical limit sits underneath embodied control failures?</p><p class="why-a">Delayed feedback paired with rigid solid boundaries destabilizes closed physical action. Gravity, friction, and solid surfaces enforce exact force ceilings at the millisecond of contact, so fast local re-checking and soft force limits stay mandatory.</p></div></div></div></section><section class="sheet"><h2>Soft Short-Horizon Control Yields to High-Force Precision Under Heavy Loads</h2><p class="subhead">The exact mechanical boundary where gentle short-horizon control stops working and the test that disproves it.</p><div class="kv-grid"><div class="kv-card"><div class="kv-card__k">What Changed</div><p class="kv-card__v">Modern robot controllers pair fast 4-step action generators with soft spring-force laws, 3D point trackers, and adaptive short lookahead horizons.</p></div><div class="kv-card"><div class="kv-card__k">Direct Cause</div><p class="kv-card__v">Fast 4-step paths cut control delay from dozens of steps down to a few, soft spring laws cap peak contact force under millimeter shake, and short lookahead halts compounding prediction drift.</p></div><div class="kv-card"><div class="kv-card__k">Why That Matters</div><p class="kv-card__v">Fast local re-checking and soft contact respect delayed feedback limits where slow updates, rigid joints, and compounding step errors destabilize real-world action.</p></div><div class="kv-card"><div class="kv-card__k">Physical Reality</div><p class="kv-card__v">A robot arm running a short lookahead with soft spring limits slides smoothly into a tight slot, while a stiff arm locked to a long forecast jams on a one-millimeter offset.</p></div><div class="kv-card"><div class="kv-card__k">Where This Rule Stops</div><p class="kv-card__v">Overly soft spring limits cannot hold exact position against heavy external weights, and overly short lookahead can miss dead-end traps that require a longer detour.</p></div><div class="kv-card"><div class="kv-card__k">What Would Prove This Wrong</div><p class="kv-card__v">If a rigid controller using 50-step slow action generation and a fixed 25-step unchecked lookahead matches a soft 4-step controller with adaptive lookahead on millimeter-offset insertions, delayed feedback does not bind.</p></div></div></section><section class="sheet"><h2>Tactile Sensors and Live Force Limits Make Field Robots Insurable Through 2031</h2><p class="subhead">Short-horizon controllers paired with hard force ceilings replace brittle fixed-path automation.</p><div class="kv-grid"><div class="kv-card"><div class="kv-card__k">What Changes First (2027–2028)</div><p class="kv-card__v">Factory arms and driving simulators adopt fast 4-step action generators paired with soft spring contact laws and live 3D camera trackers so tiny bumps stop causing jams.</p></div><div class="kv-card"><div class="kv-card__k">Next Slowest step (2028–2030)</div><p class="kv-card__v">Collecting rare physical contact cases—oily parts, tangled cables, and sudden human crossings—replaces video generation speed as the main hurdle.</p></div><div class="kv-card"><div class="kv-card__k">What Stays Hard Through 2031</div><p class="kv-card__v">Long unchecked forecasts still drift whenever real friction, weight, or position shifts by one millimeter, keeping fast local sensor loops mandatory.</p></div><div class="kv-card"><div class="kv-card__k">Everyday 2031 Picture</div><p class="kv-card__v">Warehouse and factory robots run fast, camera-checked control loops inside hard force ceilings while physics simulators test thousands of rare failure scenes before live rollout.</p></div></div></section><section class="sheet"><h2>Factories and Warehouses Pay for Safe Uptime Rather Than Lab Video Demos</h2><p class="subhead">Industrial buyers fund collision-free work speed, quick slip recovery, and insurable force limits.</p><div class="kv-grid"><div class="kv-card"><div class="kv-card__k">Who Buys</div><p class="kv-card__v">Factory automation teams, warehouse logistics operators, autonomous vehicle fleets, surgical and lab robotics builders, and industrial simulation vendors.</p></div><div class="kv-card"><div class="kv-card__k">Winning Product Categories</div><p class="kv-card__v">Contact-safe robot control stacks, physics-checked 3D simulators for rare-event stress testing, and low-delay camera-anchored navigation kits.</p></div><div class="kv-card"><div class="kv-card__k">Lasting Advantage vs. Commodity</div><p class="kv-card__v">Pretty video demos without physical grounding turn into cheap everyday tools quickly. Sensor-checked control libraries with proven low jam and crash rates win multi-year industrial contracts.</p></div><div class="kv-card"><div class="kv-card__k">How Buyers Measure Value</div><p class="kv-card__v">Buyers pay for higher uptime, fewer damaged parts, and safe operation beside human workers without constant remote rescue.</p></div></div></section>
-  <footer class="footer">
-    <span>Source: content/canonical/03-world-models-and-embodied-physical-control.md</span>
-    <span>Draft under human review · Plain-English First-Principles Edition</span>
-  </footer>
-</main>
+  <header class="topbar">
+    <a class="brand" href="../index.html">Frontier Signal Atlas</a>
+    <nav class="nav"><a href="../index.html" class="">Themes</a><a href="../whitepapers.html" class="active">Whitepapers</a><a href="../decks.html" class="">Slide Decks</a><a href="../labs.html" class="">Interactive Demos</a><a href="../world-models.html" class="">World Models</a><a href="../course-bridge.html" class="">Course Guides</a><a href="../matrix.html" class="">Compare Views</a><a href="../papers.html" class="">Papers</a></nav>
+  </header>
+  <section class="hero"><div class="hero-inner"><p class="eyebrow">Whitepaper · Feedback Or Delay</p>
+<h1>Soft Grips and Short Lookahead Beat Rigid Motion Plans in the Physical World</h1>
+<p class="lede">Stiff robot plans jam on tiny millimeter bumps and long imagined video rollouts drift away from solid reality; fast camera checks, short lookahead, and gentle force limits keep physical machines safe.</p>
+<div style="display:flex;flex-wrap:wrap;gap:0.6rem;margin-top:0.8rem;font-family:var(--font-ui,Inter,system-ui,sans-serif);">
+  <a class="pill" style="background:#9b4019;color:#fbf8f2;border-color:#9b4019;font-weight:700;" href="../pdf/whitepapers/wp-03-world-models-and-embodied-physical-control.pdf" target="_blank" rel="noopener">Download PDF</a>
+  <button class="pill" style="background:#fbf8f2;color:#211a16;border:1px solid #dccfba;cursor:pointer;" onclick="window.print()">Print Page</button>
+  <a class="pill" href="../whitepapers.html">&larr; All Whitepapers</a>
+  <a class="pill" href="../decks.html">Slide Decks &rarr;</a>
+</div></div></section>
+  <main class="wrap"><h2 style="margin-top:2rem;margin-bottom:0.25rem;">Realistic Video Is Not Physics: Soft Grips and Short Lookahead Beat Rigid Plans</h2>
+<p style="margin:0 0 0.85rem;color:var(--muted);font-size:0.95rem;">Robots jam and break parts when they trust long imagined video rollouts instead of live contact force.</p>
+<div class="panel">
+  <p style="margin-top:0;"><strong>The Question:</strong> Why do stiff robots jam and long imaginary plans crash when a tiny bump happens in the real world?</p>
+  <p style="margin-bottom:0;">A stiff arm turns a tiny position mismatch into a huge crash force, while a soft spring absorbs the bump. In the same way, planning too many steps ahead with a slightly imperfect mental model lets tiny errors pile up into huge drift. Pairing soft contact with a short, fast horizon keeps control steady.</p>
+</div>
+
+<h2 style="margin-top:2rem;margin-bottom:0.25rem;">How Short Horizon Re-Planning and Force Limits Prevent Robot Crashes</h2>
+<p style="margin:0 0 0.85rem;color:var(--muted);font-size:0.95rem;">Why centimeter-level drift compounds over long plans unless live touch and geometry reset the loop.</p>
+<div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(320px,1fr));gap:1rem;margin:1rem 0;">
+  <div><svg viewBox="0 0 560 330" role="img" aria-label="3D Scene Map + Camera Check + Hard Force Limit" class="iso25d-svg" xmlns="http://www.w3.org/2000/svg" style="width:100%;height:auto;display:block;border-radius:10px;background:linear-gradient(155deg,#fffdf9 0%,#faf6f0 55%,#f2e8da 100%);border:1px solid #d5c7b4;">
+  <defs>
+    <radialGradient id="isoGlow-f7a3773e" cx="50%" cy="52%" r="54%">
+      <stop offset="0%" stop-color="#9e4222" stop-opacity="0.10" />
+      <stop offset="100%" stop-color="#9e4222" stop-opacity="0" />
+    </radialGradient>
+  </defs>
+  <rect x="0" y="0" width="560" height="330" fill="url(#isoGlow-f7a3773e)" />
+  <rect x="16" y="12" width="254" height="21" rx="10.5" fill="#efe7dc" stroke="#9e4222" stroke-opacity="0.65" stroke-width="0.9" />
+  <text x="143.0" y="25.8" text-anchor="middle" font-size="8.8" font-weight="700" letter-spacing="0.05em" fill="#9e4222" font-family="-apple-system,BlinkMacSystemFont,Segoe UI,sans-serif">PILLAR · HARD PHYSICAL &amp; SAFETY LIMITS</text>
+  <text x="544" y="25.5" text-anchor="end" font-size="8.8" fill="#66584f" font-family="ui-monospace,SFMono-Regular,monospace">2.5D DIAGRAM</text>
+  <text x="18" y="51" font-size="13" font-weight="700" fill="#2c221e" font-family="Georgia,serif">3D Scene Map + Camera Check + Hard Force Limit</text>
+  <line x1="16" y1="60" x2="544" y2="60" stroke="#e4d8c8" stroke-width="0.8" />
+  <polygon points="265.7,168.0 394.3,242.2 294.3,300.0 165.7,225.8" fill="#f3eadc" stroke="#cbbba6" stroke-width="1" />
+  <line x1="280.0" y1="176.2" x2="180.0" y2="234.0" stroke="rgba(44,34,30,0.10)" stroke-width="0.75" />
+  <line x1="294.3" y1="184.5" x2="194.3" y2="242.2" stroke="rgba(44,34,30,0.10)" stroke-width="0.75" />
+  <line x1="308.6" y1="192.8" x2="208.6" y2="250.5" stroke="rgba(44,34,30,0.10)" stroke-width="0.75" />
+  <line x1="322.9" y1="201.0" x2="222.8" y2="258.8" stroke="rgba(44,34,30,0.10)" stroke-width="0.75" />
+  <line x1="337.2" y1="209.2" x2="237.1" y2="267.0" stroke="rgba(44,34,30,0.10)" stroke-width="0.75" />
+  <line x1="351.4" y1="217.5" x2="251.4" y2="275.2" stroke="rgba(44,34,30,0.10)" stroke-width="0.75" />
+  <line x1="365.7" y1="225.8" x2="265.7" y2="283.5" stroke="rgba(44,34,30,0.10)" stroke-width="0.75" />
+  <line x1="380.0" y1="234.0" x2="280.0" y2="291.8" stroke="rgba(44,34,30,0.10)" stroke-width="0.75" />
+  <line x1="251.4" y1="176.2" x2="380.0" y2="250.5" stroke="rgba(44,34,30,0.10)" stroke-width="0.75" />
+  <line x1="237.1" y1="184.5" x2="365.7" y2="258.8" stroke="rgba(44,34,30,0.10)" stroke-width="0.75" />
+  <line x1="222.8" y1="192.8" x2="351.4" y2="267.0" stroke="rgba(44,34,30,0.10)" stroke-width="0.75" />
+  <line x1="208.6" y1="201.0" x2="337.2" y2="275.2" stroke="rgba(44,34,30,0.10)" stroke-width="0.75" />
+  <line x1="194.3" y1="209.2" x2="322.9" y2="283.5" stroke="rgba(44,34,30,0.10)" stroke-width="0.75" />
+  <line x1="180.0" y1="217.5" x2="308.6" y2="291.8" stroke="rgba(44,34,30,0.10)" stroke-width="0.75" />
+  <polygon points="245.7,191.9 261.4,201.0 245.7,210.1 230.0,201.0" fill="rgba(44,34,30,0.14)" />
+  <polygon points="230.0,196.9 245.7,205.9 245.7,187.8 230.0,178.7" fill="#69574a" stroke="rgba(44,34,30,0.45)" stroke-width="0.9" />
+  <polygon points="261.4,196.9 245.7,205.9 245.7,187.8 261.4,178.7" fill="#261b15" stroke="rgba(44,34,30,0.45)" stroke-width="0.9" />
+  <polygon points="245.7,169.7 261.4,178.7 245.7,187.8 230.0,178.7" fill="#8c725e" stroke="rgba(44,34,30,0.45)" stroke-width="0.9" />
+  <polygon points="264.3,202.7 280.0,211.7 264.3,220.8 248.6,211.7" fill="rgba(44,34,30,0.14)" />
+  <polygon points="248.6,207.6 264.3,216.7 264.3,198.5 248.6,189.4" fill="#8c725e" stroke="rgba(44,34,30,0.45)" stroke-width="0.9" />
+  <polygon points="280.0,207.6 264.3,216.7 264.3,198.5 280.0,189.4" fill="#69574a" stroke="rgba(44,34,30,0.45)" stroke-width="0.9" />
+  <polygon points="264.3,180.4 280.0,189.4 264.3,198.5 248.6,189.4" fill="#b49a84" stroke="rgba(44,34,30,0.45)" stroke-width="0.9" />
+  <polygon points="227.1,202.7 242.8,211.7 227.1,220.8 211.4,211.7" fill="rgba(44,34,30,0.14)" />
+  <polygon points="211.4,207.6 227.1,216.7 227.1,198.5 211.4,189.4" fill="#8c725e" stroke="rgba(44,34,30,0.45)" stroke-width="0.9" />
+  <polygon points="242.8,207.6 227.1,216.7 227.1,198.5 242.8,189.4" fill="#69574a" stroke="rgba(44,34,30,0.45)" stroke-width="0.9" />
+  <polygon points="227.1,180.4 242.8,189.4 227.1,198.5 211.4,189.4" fill="#b49a84" stroke="rgba(44,34,30,0.45)" stroke-width="0.9" />
+  <polygon points="245.7,213.4 261.4,222.4 245.7,231.5 230.0,222.4" fill="rgba(44,34,30,0.14)" />
+  <polygon points="230.0,218.3 245.7,227.4 245.7,209.2 230.0,200.2" fill="#69574a" stroke="rgba(44,34,30,0.45)" stroke-width="0.9" />
+  <polygon points="261.4,218.3 245.7,227.4 245.7,209.2 261.4,200.2" fill="#261b15" stroke="rgba(44,34,30,0.45)" stroke-width="0.9" />
+  <polygon points="245.7,191.1 261.4,200.2 245.7,209.2 230.0,200.2" fill="#8c725e" stroke="rgba(44,34,30,0.45)" stroke-width="0.9" />
+  <polygon points="228.6,187.0 245.7,196.9 245.7,177.1 228.6,167.2" fill="#9b6412" stroke="rgba(44,34,30,0.45)" stroke-width="0.9" />
+  <polygon points="262.9,187.0 245.7,196.9 245.7,177.1 262.9,167.2" fill="#6e4408" stroke="rgba(44,34,30,0.45)" stroke-width="0.9" />
+  <polygon points="245.7,157.3 262.9,167.2 245.7,177.1 228.6,167.2" fill="#c78624" stroke="rgba(44,34,30,0.45)" stroke-width="0.9" />
+  <polygon points="287.1,222.4 307.1,234.0 275.7,252.2 255.7,240.6" fill="rgba(44,34,30,0.14)" />
+  <polygon points="255.7,226.6 275.7,238.1 275.7,215.0 255.7,203.5" fill="#5a4537" stroke="rgba(44,34,30,0.45)" stroke-width="0.9" />
+  <polygon points="307.1,220.0 275.7,238.1 275.7,215.0 307.1,196.9" fill="#3d2c22" stroke="rgba(44,34,30,0.45)" stroke-width="0.9" />
+  <polygon points="287.1,185.3 307.1,196.9 275.7,215.0 255.7,203.5" fill="#7c6452" stroke="rgba(44,34,30,0.45)" stroke-width="0.9" />
+  <polygon points="310.0,242.2 328.6,253.0 308.6,264.5 290.0,253.8" fill="rgba(44,34,30,0.14)" />
+  <polygon points="290.0,249.7 308.6,260.4 308.6,243.9 290.0,233.2" fill="#3b2e28" stroke="rgba(44,34,30,0.45)" stroke-width="0.9" />
+  <polygon points="328.6,248.8 308.6,260.4 308.6,243.9 328.6,232.3" fill="#261e1a" stroke="rgba(44,34,30,0.45)" stroke-width="0.9" />
+  <polygon points="310.0,221.6 328.6,232.3 308.6,243.9 290.0,233.2" fill="#5c4a42" stroke="rgba(44,34,30,0.45)" stroke-width="0.9" />
+  <polygon points="301.4,233.2 310.0,238.1 310.0,206.8 301.4,201.8" fill="#5c4a42" stroke="rgba(44,34,30,0.45)" stroke-width="0.9" />
+  <polygon points="318.6,233.2 310.0,238.1 310.0,206.8 318.6,201.8" fill="#3b2e28" stroke="rgba(44,34,30,0.45)" stroke-width="0.9" />
+  <polygon points="310.0,196.9 318.6,201.8 310.0,206.8 301.4,201.8" fill="#8a7266" stroke="rgba(44,34,30,0.45)" stroke-width="0.9" />
+  <polygon points="304.3,210.1 322.9,220.8 322.9,213.4 304.3,202.6" fill="#9b6412" stroke="rgba(44,34,30,0.45)" stroke-width="0.9" />
+  <polygon points="330.0,216.7 322.9,220.8 322.9,213.4 330.0,209.2" fill="#6e4408" stroke="rgba(44,34,30,0.45)" stroke-width="0.9" />
+  <polygon points="311.4,198.5 330.0,209.2 322.9,213.4 304.3,202.6" fill="#c78624" stroke="rgba(44,34,30,0.45)" stroke-width="0.9" />
+  <polygon points="360.0,248.0 367.2,252.2 304.3,288.4 297.1,284.3" fill="rgba(44,34,30,0.14)" />
+  <polygon points="297.1,280.2 304.3,284.3 304.3,223.3 297.1,219.1" fill="#9e4222" stroke="rgba(44,34,30,0.45)" stroke-width="0.9" />
+  <polygon points="367.2,248.0 304.3,284.3 304.3,223.3 367.2,187.0" fill="#6b2a14" stroke="rgba(44,34,30,0.45)" stroke-width="0.9" />
+  <polygon points="360.0,182.8 367.2,187.0 304.3,223.3 297.1,219.1" fill="#c25b3a" stroke="rgba(44,34,30,0.45)" stroke-width="0.9" />
+  <line x1="260.0" y1="196.1" x2="272.9" y2="203.5" stroke="#4d3a2d" stroke-width="2.4" stroke-linecap="round" /><circle cx="272.9" cy="203.5" r="3.4" fill="#4d3a2d" />
+  <line x1="292.9" y1="215.0" x2="307.1" y2="210.1" stroke="#5a4537" stroke-width="2.4" stroke-dasharray="6 4" stroke-linecap="round" /><circle cx="307.1" cy="210.1" r="3.4" fill="#5a4537" />
+  <text x="128" y="102" text-anchor="middle" font-size="11" font-weight="700" fill="#4d3a2d" font-family="-apple-system,BlinkMacSystemFont,Segoe UI,sans-serif">3D Scene Memory</text><text x="128" y="115" text-anchor="middle" font-size="9.5" fill="#66584f" font-family="-apple-system,BlinkMacSystemFont,Segoe UI,sans-serif">Tracks solid geometry</text>
+  <text x="284" y="84" text-anchor="middle" font-size="11" font-weight="700" fill="#9e4222" font-family="-apple-system,BlinkMacSystemFont,Segoe UI,sans-serif">Camera Check Bridge</text><text x="284" y="97" text-anchor="middle" font-size="9.5" fill="#66584f" font-family="-apple-system,BlinkMacSystemFont,Segoe UI,sans-serif">Closes visual drift</text>
+  <text x="436" y="104" text-anchor="middle" font-size="11" font-weight="700" fill="#5a4537" font-family="-apple-system,BlinkMacSystemFont,Segoe UI,sans-serif">Hard Force Fence</text><text x="436" y="117" text-anchor="middle" font-size="9.5" fill="#66584f" font-family="-apple-system,BlinkMacSystemFont,Segoe UI,sans-serif">Stops unsafe contact</text>
+  <line x1="16" y1="300" x2="544" y2="300" stroke="#d5c7b4" stroke-width="0.9" />
+  <text x="18" y="317" font-size="10" fill="#4f433b" font-family="-apple-system,BlinkMacSystemFont,Segoe UI,sans-serif">Internal physics checks contact limits before moving real hardware.</text>
+</svg></div>
+  <div><svg viewBox="0 0 560 330" role="img" aria-label="Feedback &amp; Delay Wall — Late Signals Turn Corrections Into Swings" class="iso25d-svg" xmlns="http://www.w3.org/2000/svg" style="width:100%;height:auto;display:block;border-radius:10px;background:linear-gradient(155deg,#fffdf9 0%,#faf6f0 55%,#f2e8da 100%);border:1px solid #d5c7b4;">
+  <defs>
+    <radialGradient id="isoGlow-e7bca389" cx="50%" cy="52%" r="54%">
+      <stop offset="0%" stop-color="#8c5c34" stop-opacity="0.10" />
+      <stop offset="100%" stop-color="#8c5c34" stop-opacity="0" />
+    </radialGradient>
+  </defs>
+  <rect x="0" y="0" width="560" height="330" fill="url(#isoGlow-e7bca389)" />
+  <rect x="16" y="12" width="140" height="21" rx="10.5" fill="#efe7dc" stroke="#8c5c34" stroke-opacity="0.65" stroke-width="0.9" />
+  <text x="86.0" y="25.8" text-anchor="middle" font-size="8.8" font-weight="700" letter-spacing="0.05em" fill="#8c5c34" font-family="-apple-system,BlinkMacSystemFont,Segoe UI,sans-serif">FUNDAMENTAL LIMIT 3</text>
+  <text x="544" y="25.5" text-anchor="end" font-size="8.8" fill="#66584f" font-family="ui-monospace,SFMono-Regular,monospace">2.5D DIAGRAM</text>
+  <text x="18" y="51" font-size="13" font-weight="700" fill="#2c221e" font-family="Georgia,serif">Feedback &amp; Delay Wall — Late Signals Turn Corrections Into Swings</text>
+  <line x1="16" y1="60" x2="544" y2="60" stroke="#e4d8c8" stroke-width="0.8" />
+  <polygon points="265.3,164.0 397.8,240.5 294.7,300.0 162.2,223.5" fill="#f3eadc" stroke="#cbbba6" stroke-width="1" />
+  <line x1="280.0" y1="172.5" x2="176.9" y2="232.0" stroke="rgba(44,34,30,0.10)" stroke-width="0.75" />
+  <line x1="294.7" y1="181.0" x2="191.7" y2="240.5" stroke="rgba(44,34,30,0.10)" stroke-width="0.75" />
+  <line x1="309.4" y1="189.5" x2="206.4" y2="249.0" stroke="rgba(44,34,30,0.10)" stroke-width="0.75" />
+  <line x1="324.2" y1="198.0" x2="221.1" y2="257.5" stroke="rgba(44,34,30,0.10)" stroke-width="0.75" />
+  <line x1="338.9" y1="206.5" x2="235.8" y2="266.0" stroke="rgba(44,34,30,0.10)" stroke-width="0.75" />
+  <line x1="353.6" y1="215.0" x2="250.6" y2="274.5" stroke="rgba(44,34,30,0.10)" stroke-width="0.75" />
+  <line x1="368.3" y1="223.5" x2="265.3" y2="283.0" stroke="rgba(44,34,30,0.10)" stroke-width="0.75" />
+  <line x1="383.1" y1="232.0" x2="280.0" y2="291.5" stroke="rgba(44,34,30,0.10)" stroke-width="0.75" />
+  <line x1="250.6" y1="172.5" x2="383.1" y2="249.0" stroke="rgba(44,34,30,0.10)" stroke-width="0.75" />
+  <line x1="235.8" y1="181.0" x2="368.3" y2="257.5" stroke="rgba(44,34,30,0.10)" stroke-width="0.75" />
+  <line x1="221.1" y1="189.5" x2="353.6" y2="266.0" stroke="rgba(44,34,30,0.10)" stroke-width="0.75" />
+  <line x1="206.4" y1="198.0" x2="338.9" y2="274.5" stroke="rgba(44,34,30,0.10)" stroke-width="0.75" />
+  <line x1="191.7" y1="206.5" x2="324.2" y2="283.0" stroke="rgba(44,34,30,0.10)" stroke-width="0.75" />
+  <line x1="176.9" y1="215.0" x2="309.4" y2="291.5" stroke="rgba(44,34,30,0.10)" stroke-width="0.75" />
+  <polygon points="240.2,199.7 257.9,209.9 234.4,223.5 216.7,213.3" fill="rgba(44,34,30,0.14)" />
+  <polygon points="216.7,209.1 234.4,219.2 234.4,198.8 216.7,188.7" fill="#966942" stroke="rgba(44,34,30,0.45)" stroke-width="0.9" />
+  <polygon points="257.9,205.7 234.4,219.2 234.4,198.8 257.9,185.2" fill="#614127" stroke="rgba(44,34,30,0.45)" stroke-width="0.9" />
+  <polygon points="240.2,175.0 257.9,185.2 234.4,198.8 216.7,188.7" fill="#c7966b" stroke="rgba(44,34,30,0.45)" stroke-width="0.9" />
+  <polygon points="271.2,217.6 288.8,227.8 265.3,241.3 247.6,231.2" fill="rgba(44,34,30,0.14)" />
+  <polygon points="247.6,226.9 265.3,237.1 265.3,199.7 247.6,189.5" fill="#966942" stroke="rgba(44,34,30,0.45)" stroke-width="0.9" />
+  <polygon points="288.8,223.5 265.3,237.1 265.3,199.7 288.8,186.1" fill="#614127" stroke="rgba(44,34,30,0.45)" stroke-width="0.9" />
+  <polygon points="271.2,175.9 288.8,186.1 265.3,199.7 247.6,189.5" fill="#c7966b" stroke="rgba(44,34,30,0.45)" stroke-width="0.9" />
+  <polygon points="302.1,235.4 319.8,245.6 296.2,259.2 278.5,249.0" fill="rgba(44,34,30,0.14)" />
+  <polygon points="278.5,244.8 296.2,254.9 296.2,197.1 278.5,186.9" fill="#a64b2a" stroke="rgba(44,34,30,0.45)" stroke-width="0.9" />
+  <polygon points="319.8,241.3 296.2,254.9 296.2,197.1 319.8,183.6" fill="#75321a" stroke="rgba(44,34,30,0.45)" stroke-width="0.9" />
+  <polygon points="302.1,173.4 319.8,183.6 296.2,197.1 278.5,186.9" fill="#c25b3a" stroke="rgba(44,34,30,0.45)" stroke-width="0.9" />
+  <polygon points="328.6,250.7 344.8,260.1 321.2,273.6 305.0,264.3" fill="rgba(44,34,30,0.14)" />
+  <polygon points="305.0,260.1 321.2,269.4 321.2,257.5 305.0,248.2" fill="#966942" stroke="rgba(44,34,30,0.45)" stroke-width="0.9" />
+  <polygon points="344.8,255.8 321.2,269.4 321.2,257.5 344.8,243.9" fill="#614127" stroke="rgba(44,34,30,0.45)" stroke-width="0.9" />
+  <polygon points="328.6,234.5 344.8,243.9 321.2,257.5 305.0,248.2" fill="#c7966b" stroke="rgba(44,34,30,0.45)" stroke-width="0.9" />
+  <line x1="246.1" y1="188.6" x2="259.4" y2="181.0" stroke="#8a5a00" stroke-width="2.4" stroke-dasharray="6 4" stroke-linecap="round" /><circle cx="259.4" cy="181.0" r="3.4" fill="#8a5a00" />
+  <line x1="277.1" y1="189.5" x2="290.3" y2="178.4" stroke="#a64b2a" stroke-width="2.4" stroke-dasharray="6 4" stroke-linecap="round" /><circle cx="290.3" cy="178.4" r="3.4" fill="#a64b2a" />
+  <line x1="308.0" y1="193.8" x2="316.8" y2="236.2" stroke="#8a5a00" stroke-width="2.4" stroke-dasharray="6 4" stroke-linecap="round" /><circle cx="316.8" cy="236.2" r="3.4" fill="#8a5a00" />
+  <text x="144" y="142" text-anchor="middle" font-size="11" font-weight="700" fill="#8a5a00" font-family="-apple-system,BlinkMacSystemFont,Segoe UI,sans-serif">Step t0 Action</text><text x="144" y="155" text-anchor="middle" font-size="9.5" fill="#66584f" font-family="-apple-system,BlinkMacSystemFont,Segoe UI,sans-serif">Small nudge</text>
+  <text x="274" y="98" text-anchor="middle" font-size="11" font-weight="700" fill="#a64b2a" font-family="-apple-system,BlinkMacSystemFont,Segoe UI,sans-serif">Delayed Over-Correction</text><text x="274" y="111" text-anchor="middle" font-size="9.5" fill="#66584f" font-family="-apple-system,BlinkMacSystemFont,Segoe UI,sans-serif">Stale sensor drives overshoot</text>
+  <text x="432" y="166" text-anchor="middle" font-size="11" font-weight="700" fill="#2c221e" font-family="-apple-system,BlinkMacSystemFont,Segoe UI,sans-serif">Target Missed</text><text x="432" y="179" text-anchor="middle" font-size="9.5" fill="#66584f" font-family="-apple-system,BlinkMacSystemFont,Segoe UI,sans-serif">Swing grows with lag</text>
+  <line x1="16" y1="300" x2="544" y2="300" stroke="#d5c7b4" stroke-width="0.9" />
+  <text x="18" y="317" font-size="10" fill="#4f433b" font-family="-apple-system,BlinkMacSystemFont,Segoe UI,sans-serif">When control loops react to stale measurements, pushing harder destabilizes the system.</text>
+</svg></div>
+</div>
+
+<h2 style="margin-top:2rem;margin-bottom:0.25rem;">Millimeter Contact Errors Turn Rigid Plans Into Immediate Jams</h2>
+<p style="margin:0 0 0.85rem;color:var(--muted);font-size:0.95rem;">Why video generators lose object permanence behind corners and miss friction, weight, and stiffness.</p>
+<div class="grid">
+  <div class="card"><div class="eyebrow">Why It Is a Problem</div><p>Video programs generate scenes that look real for two seconds, yet objects vanish behind corners and robot arms collide with tables in live work. Realistic pictures do not enforce physical contact laws.</p></div>
+  <div class="card"><div class="eyebrow">Why It Is Hard</div><p>Real objects obey strict solid contact, gravity, and force limits that cannot be averaged away. Small prediction mistakes add up step by step and push a moving arm past a hard safety limit before a slow planner can react.</p></div>
+  <div class="card"><div class="eyebrow">What Works Today</div><p>Keeping a steady 3D map of where solid objects sit, checking predicted frames against real camera views, and placing hard force limits around every robot command stops drift from turning into a crash. The planner looks ahead while physical safety limits block any unsafe move.</p></div>
+</div>
+
+<h2 style="margin-top:2rem;margin-bottom:0.25rem;">Five Whys: From Pretty Video Demos Down to Delayed Feedback and Contact Physics</h2>
+<p style="margin:0 0 0.85rem;color:var(--muted);font-size:0.95rem;">Tracing why open-loop robot trajectories fail the moment a gripper touches a real surface.</p>
+<div class="panel" style="margin:0.55rem 0;border-left:4px solid var(--accent);">
+  <div class="eyebrow">Why 1</div>
+  <strong>Why 1: Why do realistic video programs fail when asked to steer a real robot or car?</strong>
+  <p style="margin:0.35rem 0 0;">Predicting pixel colors rewards smooth surfaces rather than exact solid contact and object permanence.</p>
+</div><div class="panel" style="margin:0.55rem 0;border-left:4px solid var(--accent);">
+  <div class="eyebrow">Why 2</div>
+  <strong>Why 2: Why do tiny position mistakes ruin plans that look several seconds ahead?</strong>
+  <p style="margin:0.35rem 0 0;">When the next move depends on the previous predicted position, a tiny error grows larger at every step.</p>
+</div><div class="panel" style="margin:0.55rem 0;border-left:4px solid var(--accent);">
+  <div class="eyebrow">Why 3</div>
+  <strong>Why 3: Why can a robot not simply average two safe paths around an obstacle?</strong>
+  <p style="margin:0.35rem 0 0;">The average of going left and going right goes straight into the obstacle.</p>
+</div><div class="panel" style="margin:0.55rem 0;border-left:4px solid var(--accent);">
+  <div class="eyebrow">Why 4</div>
+  <strong>Why 4: Why do slow remote planners miss sudden slips or bumps?</strong>
+  <p style="margin:0.35rem 0 0;">By the time a late correction arrives, real motion has already carried the arm past recovery.</p>
+</div><div class="panel" style="margin:0.55rem 0;border-left:4px solid var(--accent);">
+  <div class="eyebrow">Why 5</div>
+  <strong>Why 5: What hard limit sits at the bottom?</strong>
+  <p style="margin:0.35rem 0 0;">Hard Physical Ceiling paired with Late Feedback: solid objects, force limits, and timing delays cannot be softened by averaging.</p>
+</div>
+
+<h2 style="margin-top:2rem;margin-bottom:0.25rem;">Where Short-Horizon Soft Control Fails — and When High-Force Precision Wins</h2>
+<p style="margin:0 0 0.85rem;color:var(--muted);font-size:0.95rem;">The exact physical experiment that would disprove compliant short-horizon control.</p>
+<div class="grid" style="margin-top:0.8rem;">
+  <div class="card">
+    <div class="eyebrow">Where This Rule Stops</div>
+    <p><strong>Physical Reality:</strong> A robot arm with a short lookahead and gentle spring adjusts smoothly on contact; a stiff arm locked to long forecasts jams on millimeter error.</p>
+    <p><strong>Boundary:</strong> Overly soft spring limits cannot hold exact position against heavy external weights, and overly short lookahead can miss dead-end traps that require a longer detour.</p>
+  </div>
+  <div class="card">
+    <div class="eyebrow">What Would Prove This Wrong</div>
+    <p><strong>Direct Cause:</strong> Straight flow paths cut running a trained model delay from dozens of steps to a handful, soft force-yielding spring-damper bounds peak contact force under millimeter jitter, and shorter lookahead prevents compounding model drift.</p>
+    <p><strong>Test:</strong> If rigid high-gain control with 50-step diffusion and fixed 25-step lookahead matches compliant 4-step flow and adaptive lookahead on millimeter-jitter insertions, this limit does not bind.</p>
+  </div>
+</div>
+
+
+<h2 style="margin-top:2rem;margin-bottom:0.25rem;">Who Pays: Warehouses and Factories Buying Safe Uptime Over Lab Agility</h2>
+<p style="margin:0 0 0.85rem;color:var(--muted);font-size:0.95rem;">Industrial buyers pay for collision-free throughput, fast recovery, and insurable safety envelopes.</p>
+<div class="grid">
+  <div class="card"><div class="eyebrow">Who Pays</div><p></p></div>
+  <div class="card"><div class="eyebrow">Budget Pain</div><p></p></div>
+  <div class="card" style="border-left:4px solid #9e4222;"><div class="eyebrow">Product Wedge</div><p></p></div>
+  <div class="card"><div class="eyebrow">Business Model</div><p><strong>Trap:</strong> </p><p style="margin-bottom:0;"><strong>Model:</strong> </p></div>
+</div>
+<h2 style="margin-top:2rem;margin-bottom:0.25rem;">Measured Proof: Soft Force Limits Eliminate Jams Under Millimeter Jitter</h2>
+<p style="margin:0 0 0.85rem;color:var(--muted);font-size:0.95rem;">Simulated contact benchmarks compare rigid position tracking against compliant force-capped control.</p>
+<div class="panel">
+  <p><strong>Takeaway:</strong> Compliant force-yielding spring-damper eliminates millimeter-jitter contact jams while uncertainty-gated short horizons prevent compounding world-model drift crashes.</p>
+  <div class="table-wrap"><table><thead><tr><th>Metric</th><th>Result</th></tr></thead><tbody><tr><td><code>rigid_jams_out_of_200</code></td><td><strong>170</strong></td></tr><tr><td><code>compliant_jams_out_of_200</code></td><td><strong>0</strong></td></tr><tr><td><code>fixed_h25_crashes_out_of_200</code></td><td><strong>106</strong></td></tr><tr><td><code>adaptive_h6_crashes_out_of_200</code></td><td><strong>0</strong></td></tr></tbody></table></div>
+</div>
+<h2 style="margin-top:2rem;margin-bottom:0.25rem;">Where Robot Demo Reels Outrun Factory and Warehouse Reliability</h2>
+<p style="margin:0 0 0.85rem;color:var(--muted);font-size:0.95rem;">Comparing control theory, frontier world models, and real factory floor uptime requirements.</p>
+<div class="table-wrap"><table>
+  <thead><tr><th>Topic</th><th>Academia</th><th>Industrial Lab</th><th>Real-World Deployment</th><th>Open Gap</th></tr></thead>
+  <tbody><tr>
+  <td><strong><a href="../trends/mpc-learned-dynamics-safety.html">Receding-Horizon Control with Learned World Models</a></strong></td>
+  <td>Control theory formalizes model predictive control as repeated short-horizon open-loop optimization with terminal costs and control-invariant sets that guarantee persistent feasibility and stability, alongside backward reachable tubes that score the worst safety margin along an entire path rather than only its endpoint.</td>
+  <td>Frontier robotics and autonomous-driving labs replace hand-written physics equations inside the short-horizon planner with learned neural world models and approximate reachability filters, trying to keep real-time replanning fast enough for high-dimensional state spaces where grid solvers fail.</td>
+  <td>Chemical plants, industrial manipulators, drones, and autonomous vehicle stacks deploy receding-horizon controllers because explicit state and actuator bounds can be enforced directly, yet teams still wrap learned predictors inside conservative fallback controllers whenever solver time or model mismatch spikes.</td>
+  <td>Exact reachability grids stall past roughly five or six state dimensions, while learned world models break the exact control-invariance assumptions that guarantee a next feasible plan exists, leaving a gap between fast high-dimensional planning and hard safety certificates.</td>
+</tr><tr>
+  <td><strong><a href="../trends/diffusion-visuomotor-policies.html">Generative Diffusion for Multimodal Robot &amp; Media Control</a></strong></td>
+  <td>Generative modeling theory shows that corrupting clean samples with scheduled Gaussian noise allows a single-jump closed-form forward step, reducing an intractable path-sum likelihood bound into a simple squared-error noise-prediction objective and repeatable step-skipping samplers like DDIM.</td>
+  <td>Vision and robotics labs extend iterative denoising and flow matching from images to continuous action chunks, letting a single policy represent multi-peaked human demonstrations without collapsing onto unsafe averages while cutting sampling passes via repeatable solvers.</td>
+  <td>Media studios deploy accelerated diffusion models in production workflows, while robotics teams pilot visuomotor diffusion policies in bimanual manipulation workcells where multi-step running a trained model wait time must be amortized by predicting short action chunks.</td>
+  <td>Iterative denoising preserves multi-modal structure that single-pass regression destroys, yet every extra refinement pass adds wall-clock delay; repeatable skipping and action chunking narrow the wait time gap but trade off fine-grained reactivity when scenes change mid-chunk.</td>
+</tr><tr>
+  <td><strong><a href="../trends/sim-to-real-covariate-shift.html">Compounding Error &amp; Distribution Shift in Imitation Learning</a></strong></td>
+  <td>Imitation-learning theory proves that plain behavior cloning violates independent-data assumptions because each small action error shifts the next visited state off the expert curved surface, causing cumulative errors to grow quadratically with horizon length unless interactive corrective labeling like DAgger supplies on-policy recovery data.</td>
+  <td>Robot-learning labs pair multimodal generative policies and action chunking with human-gated interventions, off-center multi-camera augmentation, and goal-conditioned relabeling to populate recovery states without crashing expensive hardware.</td>
+  <td>Warehouse and autonomous-driving deployments hit a stubborn long-tail bottleneck where collecting more flawless human remote-control runs barely reduces rare drift failures, forcing fleets to invest heavily in human-in-the-loop takeover logging and corrective shadow testing.</td>
+  <td>Recording flawless demonstrations only thickens coverage where the policy already succeeds; bridging the gap requires deliberate coverage of off-track recovery states, which remains costly and dangerous to gather at scale in physical environments.</td>
+</tr><tr>
+  <td><strong><a href="../trends/latent-jepa-vs-pixel-world-models.html">Compact-State Joint-Summary Predictors (JOINT-SUMMARY PREDICTOR) vs. Pixel-Space World Models</a></strong></td>
+  <td>Representation-learning theory shows that pixel-space squared error weights high-variance background clutter far more heavily than small contact changes (up to roughly 90x in manipulation tasks), motivating joint-summary predictive architectures (JOINT-SUMMARY PREDICTOR) paired with explicit anti-collapse regularizers such as EMA teachers, VICReg, and SIGReg 1D Gaussian projections.</td>
+  <td>Frontier labs split between pixel-generative video simulators and compact internal-space predictors such as V-JOINT-SUMMARY PREDICTOR 2, DINO-WM, and LeWorldModel, demonstrating that action-conditioned planning in frozen or jointly regularized feature spaces avoids wasting capacity on leaves, shadows, and texture flicker.</td>
+  <td>Embodied-AI and robotics teams favor compact internal predictors for fast receding-horizon planning on edge hardware, yet still need pixel-level or 3D renderers when human operators must inspect imagined step-by-step trials or verify subtle object contacts visually.</td>
+  <td>Compact-State prediction eliminates the pixel-reconstruction proxy mismatch, but introduces its own collapse and planner-exploitation risk whenever an uncalibrated feature space hides a physically fatal contact event behind a smooth compact internal vector.</td>
+</tr><tr>
+  <td><strong><a href="../trends/autoregressive-video-rollout-forcing.html">One-step-at-a-time Video World Models: Self Forcing &amp; Fast Flow Sampling</a></strong></td>
+  <td>Formal analysis of one-step-at-a-time video generation isolates two coupled bottlenecks: exposure bias under teacher forcing (where feeding clean ground-truth prefixes during training leaves the model uncalibrated to its own noisy step-by-step trial errors) and multi-step ODE/SDE sampling wait time, driving Diffusion Forcing, Self Forcing, Causal Forcing, MeanFlow, and distribution-matching teacher-to-student copying (DMD/Drifting).</td>
+  <td>Interactive video world models such as Genie, GAIA-4, and Self-Forcing++ combine causal SAVED PROMPT MEMORY-cached chunk generation with few-step flow maps and rolling self-generated step-by-step trial supervision so generated worlds respond to user or robot actions in real time over long horizons.</td>
+  <td>Simulation and gaming studios want sub-100 ms interactive frame generation that remains visually coherent for minutes, yet production step-by-step trials still degrade in fine physics, memory persistence, and rare corner cases once the step-by-step trial exceeds the training horizon.</td>
+  <td>Self Forcing and few-step flow teacher-to-student copying narrow the training-test step-by-step trial gap and cut sampling wait time by an order of magnitude, but distribution-matching teachers still bound physical accuracy to whatever short-horizon dynamics the teacher captured.</td>
+</tr><tr>
+  <td><strong><a href="../trends/spatial-4d-and-world-action-models.html">3D/4D Spatial Worlds &amp; Real-Time World-Action Models (WAMs)</a></strong></td>
+  <td>Spatial world modeling separates explicit 3D/4D physical state (pointmaps, 3D Gaussian splats, persistent point tracks as in PointWorld) from 2D rendering, while robotics research distinguishes Vision-Language-Action (VLA) policies from joint World-Action Models (WAMs) that co-train future visual/spatial prediction with motor actions—highlighting the sharp training-vs-deployment wait time split (e.g., Fast-WAM 190 ms direct action vs. 810 ms imagine-then-act).</td>
+  <td>Labs are rapidly converging on joint World-Action Models (DreamZero, UWM, DreamDojo, Fast-WAM, LingBot-VA) and native 3D spatial generators (World Labs Marble, PointWorld) so robots learn physics from abundant video while still emitting closed-loop actions at 7 Hz or faster.</td>
+  <td>Warehouse and manipulation teams hit a hard deployment wall when multi-step video imagination adds hundreds of milliseconds of control lag, pushing production stacks toward joint world-action training with overlapped or direct action decoding at runtime.</td>
+  <td>Joint world-action pretraining transfers rich physical dynamics from unlabeled video, but imagining full high-resolution future frames inside the live robot control loop violates real-time wait time budgets unless visual imagination is decoupled, overlapped, or compressed into lightweight 3D point flows.</td>
+</tr><tr>
+  <td><strong><a href="../trends/online-render-and-compare-3d-kv-compression.html">Online Feed-Forward 3D Reconstruction via Render-and-Compare &amp; SAVED PROMPT MEMORY Compression (ReCoSplat)</a></strong></td>
+  <td>ReCoSplat (arXiv:2603.09968, Cheng et al., 2026) formulates causal, anytime online feed-forward 3D Gaussian Splatting for posed or unposed image streams by rendering the accumulated explicit Gaussian scene at the estimated assembly pose and comparing it directly against each incoming observation to fix train/running a trained model pose distribution mismatch.</td>
+  <td>Combining render-and-compare conditioning with hybrid saved prompt memory compression (early-layer truncation plus chunk-level selective retention, cutting saved prompt memory size by &gt;90% for 100+ frame streams) sustains 45.1 FPS average across 256 views (41.1 FPS at the end of 256 views) and &lt;12 GiB average peak memory at 600 views on an RTX 6000 Ada at 224x224 (chunk size 8), reaching DL3DV unposed-uncalibrated PSNR of 22.097 / 21.774 / 21.284 / 20.220 dB at 32 / 64 / 128 / 256 views versus 21.705 / 21.302 / 20.784 / 19.819 dB for the saved prompt memory baseline while AnySplat exceeds 48 GB at 256 views.</td>
+  <td>Robotics, AR/VR, and spatial-mapping teams deploying live 3D capture on single-GPU hardware face two hard walls simultaneously: unbounded attention-cache growth that blows past 48 GB memory budgets on long streams and open-loop pose drift that smears unposed reconstructions unless bounded-memory scene updates run above 40 FPS.</td>
+  <td>Feed-forward 3D reconstruction demos often rely on short view windows, offline global refinement, or full-history attention caches, whereas long unposed streams still show gradual quality decay (ReCoSplat moves from 22.097 dB at 32 views to 20.220 dB at 256 views at 224x224) and require explicit scene-render feedback plus aggressive cache pruning inside the live loop.</td>
+</tr><tr>
+  <td><strong><a href="../trends/train-only-plugin-visual-experts-wam.html">Train-Only Plug-in Visual Experts for Driving World-Action Models (DriveMoT)</a></strong></td>
+  <td>DriveMoT (arXiv:2612.12541, Dec 2026) pairs a Mixture-of-Sequence-Networks (MoT) driving World Action Model that jointly denoises future video latents and ego trajectories with a train-only plug-in visual expert supervised by a frozen teacher (DINOv3 features or metric depth), shaping future planning representations without the backbone ever reading the expert.</td>
+  <td>On NAVSIM navhard, DriveMoT-DINO reaches 41.0 EPDMS (+7.6% above the strongest compared driving WAM), and scaling to 1,000 additional hours of driving videos without human annotations or trajectory supervision raises navhard EPDMS by +7.1% to 43.9 while omitting the visual expert at running a trained model for zero added planning wait time; the work also evaluates zero-shot planning on nuScenes, closed-loop HUGSIM driving, and steady reliability under visual corruptions.</td>
+  <td>Autonomous driving teams face scarce labeled trajectory logs alongside strict onboard planning wait time budgets, creating a sharp design split between train-only representation supervision (DriveMoT, which drops the visual expert at running a trained model) and live running a trained model-time geometric checks (such as ReCoSplat in online-render-and-compare-3d-kv-compression, which pays continuous closed-loop render-and-compare compute to correct unposed drift).</td>
+  <td>Train-only visual experts absorb semantic and depth priors into weights at zero test-time cost and scale with unlabeled driving video, but unlike running a trained model-time geometric loops such as ReCoSplat (online-render-and-compare-3d-kv-compression), dropping the expert at running a trained model leaves no live external geometric verifier when closed-loop driving encounters severe distribution shift or novel visual corruptions.</td>
+</tr><tr>
+  <td><strong><a href="../trends/autonomous-driving-neural-world-simulators.html">Autonomous Driving Neural Simulators &amp; Counterfactual Long-Tail Testing</a></strong></td>
+  <td>Autonomous-driving surveys organize neural world models into future physical-world generation (image, BEV, occupancy, point-cloud), behavior planning, and coupled prediction-planning, showing that open-loop log replay fails whenever a new planner deviates from the recorded ego trajectory.</td>
+  <td>Frontier AV labs now post-train general-purpose video world models into multi-sensor driving simulators: the Waymo World Model (Feb 2026) adapts Google DeepMind&#x27;s Genie 3 to generate synchronized camera and 3D LiDAR outputs with driving-action, scene-layout, and language control, alongside Wayve GAIA-4, Waabi UniSim, and NVIDIA Cosmos-Drive.</td>
+  <td>Robotaxi and trucking fleets log hundreds of millions of real miles yet still cannot collect enough real-world crashes, wrong-way drivers, or extreme weather events on public roads, making controllable closed-loop counterfactual simulation a core pillar of safety validation before expanding to new cities.</td>
+  <td>Transferring 2D internet video pretraining into 3D multi-sensor driving simulators dramatically widens long-tail scenario coverage, yet certifying that a generated rare event obeys exact sensor physics, occlusion, and multi-agent reaction rules remains an unsolved validation boundary.</td>
+</tr><tr>
+  <td><strong><a href="../trends/scientific-multiscale-world-simulators.html">Scientific &amp; Multi-Scale World Models (Weather, Climate &amp; Cellular Simulators)</a></strong></td>
+  <td>Computational physics and scientific ML formalize learned PDE and Earth-system emulators on spherical meshes and multi-scale graphs, proving that repeatable mean-squared-error step-by-step trials blur fine turbulence over long horizons unless probabilistic ensemble sampling or conservation constraints are built into the transition operator.</td>
+  <td>Google DeepMind&#x27;s GraphCast and diffusion-based GenCast generate 15-day global ensemble forecasts (0.25-degree resolution, &gt;80 variables) in 8 minutes—beating ECMWF ENS on 97.4% of 1,320 evaluated targets—while GenBio AI&#x27;s AIDO Cell Simulator extends multi-scale world modeling to cellular perturbation dynamics.</td>
+  <td>National meteorological agencies, renewable-grid operators, insurers, and biotech R&amp;D teams adopt learned scientific world models for orders-of-magnitude faster ensemble risk sweeps, yet keep traditional physics solvers and wet-lab assays as ground-truth anchors whenever regimes drift outside historical reanalysis or assay distributions.</td>
+  <td>Data-driven scientific simulators slash running a trained model time from supercomputer hours to minutes, but because they are trained on historical reanalysis rather than exact governing conservation laws, they can violate mass/energy balance or under-predict unprecedented climate or biological perturbations.</td>
+</tr><tr>
+  <td><strong><a href="../trends/digital-code-and-agentic-world-models.html">Digital, Code &amp; Executable World Models for Reasoning Agents</a></strong></td>
+  <td>Recent LLM-agent research decomposes language models across four world-model roles—state running a trained model, policy, transition prediction, and reward evaluation—showing that verbal chain-of-thought self-evaluation suffers from systematic blind spots unless grounded in executable code or external counterexample checks (WorldCoder, RAP, CWM).</td>
+  <td>Labs train execution-trace models (such as CWM 32B) and code-synthesizing world models that write explicit Python transition simulators, revise them on observed counterexamples, and run tree search inside repeatable sandboxes before touching real software or robot APIs.</td>
+  <td>Coding, browser, and enterprise workflow agents achieve high reliability in reversible, test-verifiable software sandboxes (git repos, containers, unit tests), yet break down in open-ended enterprise workflows where internal state transitions are undocumented and self-judging agents hallucinate task completion.</td>
+  <td>Asking an LLM to simulate complex state transitions purely in prose turns every step-by-step trial into an unchecked proxy guess, whereas compiling the agent&#x27;s beliefs into executable code exposes exact counterexamples—but only in domains whose rules can be cleanly formalized.</td>
+</tr><tr>
+  <td><strong><a href="../trends/physics-and-counterfactual-wm-evaluation.html">Physics Adherence, Control-Systems Probing &amp; Counterfactual Evaluation</a></strong></td>
+  <td>New 2025–2026 evaluation suites expose a sharp split between visual realism and physical understanding: WorldModelBench (67K human labels across 14 models) flags mass-conservation violations missed by video-quality scores, WorldScore (3,000 test cases) unifies 3D/4D/video controllability, Physics-IQ Verified (refining 57.6% of samples) shifts model rankings (Kendall&#x27;s tau = 0.46), and WorldMark (500 standardized cases across 10 models) probes interactive response wait time, direction purity, and world memory through a control-systems lens.</td>
+  <td>Labs still market video world models primarily with cherry-picked visual demos and aesthetic leaderboards, yet internal safety and robotics teams increasingly rely on closed-loop downstream task success and bespoke controlled physical-experiment recordings to choose backbones.</td>
+  <td>Autonomous-driving and robotics engineering teams cannot deploy a simulator into safety sign-off or policy training based on visual polish alone, because a single unphysical teleporting object or delayed response to a command switch invalidates closed-loop testing.</td>
+  <td>Visual fidelity scores act as a weak and easily gamed proxy for world-model competence, while building standardized, action-adapted, human-verified physical benchmarks remains expensive and slow to keep pace with heterogeneous model interfaces.</td>
+</tr><tr>
+  <td><strong><a href="../trends/exact-likelihood-normalizing-flow-world-models.html">Exact-Likelihood Normalizing Flows as Probabilistic World Models</a></strong></td>
+  <td>Recent one-step-at-a-time Modern sequence network normalizing flows (TARFlow, STARFlow, STARFlow-V, STARFlow2) revive exact continuous log-likelihood modeling via triangular Jacobians and noise-augmented Tweedie denoising, while Normalizing Flow World Models (NFWM) show that inverse-dynamics geometry shaping lifts Push-T success from 34% to 86% and enables exact 6-step collision readout (0.97 vs. 0.05–0.07) on multimodal branching tasks.</td>
+  <td>While most frontier labs default to compact internal diffusion or flow matching for video generation, specialized research groups are testing large-scale Modern sequence network flows (STARFlow FID 2.40, STARFlow-V VBench 78.67/79.70) because invertible mappings provide exact density evaluation, zero-cost out-of-distribution scoring, and exact multimodal branching likelihoods.</td>
+  <td>Production robotics and safety-critical planning teams need calibrated uncertainty—knowing when an imagined state is impossible or out-of-distribution—yet normalizing flows still face adoption hurdles around invertible-block compute overhead and mature tooling compared to diffusion DiTs.</td>
+  <td>Diffusion and flow-matching world models generate crisp samples but cannot cheaply evaluate exact state likelihoods for uncertainty-aware planning, whereas Modern sequence network normalizing flows restore exact likelihoods at competitive visual fidelity yet remain early in large-scale 3D and robotics deployment.</td>
+</tr><tr>
+  <td><strong><a href="../trends/world-foundation-model-data-compute-flywheels.html">World Foundation Model Data Flywheels, Video Curation &amp; Compute Walls</a></strong></td>
+  <td>Scaling and systems analyses show that naive scraped web video lacks four ingredients required for physical world modeling—action conditioning, counterfactual coverage, physically informative contact, and verified ground truth—while long-horizon spatiotemporal attention hits quadratic compute and saved prompt memory and memory-movement walls.</td>
+  <td>NVIDIA&#x27;s Cosmos platform (Cosmos-Predict1 -&gt; Cosmos-Predict2.5 2B/14B trained on 200M curated video clips with RL post-training and Cosmos-Reason1 grounding, plus Cosmos-Transfer2.5 at 3.5x smaller size) exemplifies the industrial shift toward open-weight World Foundation Models (WFMs) built on massive video curation workflows and Sim2Real/Real2Real translation.</td>
+  <td>Robotics and AV startups cannot afford to pretrain 14B-parameter video world models on 200M clips from scratch, so the commercial stack is bifurcating into hyperscaler/chip-vendor open-weight WFMs plus domain-specific post-training and compressed transfer models that fit operational wait time and GPU budgets.</td>
+  <td>Massive video curation and open-weight WFM platforms lower the barrier to photorealistic simulation, yet raw video volume alone hits a hard ceiling without action-aligned live readings, 3D geometry, and memory-bounded running a trained model architectures.</td>
+</tr><tr>
+  <td><strong><a href="../trends/straight-ot-flow-matching-few-step-sampling.html">Straight Optimal-Transport Flows &amp; Few-Step Generative Sampling</a></strong></td>
+  <td>MIT 6.S184 (IAP 2026) proves that conditional flow matching recovers the exact marginal velocity field via single-pair squared error and that straighter optimal-transport paths slash ODE discretization error.</td>
+  <td>Image, video, and audio foundation models (Flux, SD3, Sora-class compact internal flows) migrated from curved variance-preserving diffusion schedules to rectified/optimal-transport flow matching in compressed compact internal spaces.</td>
+  <td>Production creative and simulation APIs cut running a trained model wait time by 5x–10x by pairing straight flow paths with compact internal autoencoders, hitting new ceilings only where autoencoder bottlenecks erase fine text or geometry.</td>
+  <td>Marketing claims &#x27;1-step generation&#x27; everywhere, while MIT 6.S184 shows that path crossings still create local curvature unless straightened by reflow or teacher-to-student copying, and autoencoder compression permanently caps fine detail.</td>
+</tr><tr>
+  <td><strong><a href="../trends/diffusion-policy-multimodal-manipulation.html">Multimodal Action-Chunk Policies for Dexterous Manipulation</a></strong></td>
+  <td>MIT 6.4210 (Fall 2026) explains why standard MSE behavior cloning averages incompatible human demonstrations (going left vs. right around an obstacle) straight into collisions, while conditional diffusion/flow action chunks sample one coherent mode.</td>
+  <td>Robotics foundation labs combine Vision-Language-Action (VLA) backbones with flow-matching / diffusion action heads predicting 16–50 step chunks at 10–50 Hz.</td>
+  <td>Warehouse and home-counter manipulation pilots see major gains on deformable objects (folding cloth, pouring) from multimodal action chunks, yet still fail sharply outside camera viewpoints and demo support.</td>
+  <td>Demo videos show fluid bimanual dexterity in familiar lab rooms, while first-principles analysis highlights that generative imitation still lacks out-of-distribution physics recovery and struggles when wait time lags fast contact.</td>
+</tr><tr>
+  <td><strong><a href="../trends/impedance-compliance-and-friction-closure.html">Impedance Compliance &amp; Friction-Cone Force Closure Under Contact</a></strong></td>
+  <td>MIT 6.4210 (Fall 2026) and Stanford AA203 prove that stiff position tracking converts millimeter perception errors into destructive jamming forces, whereas programmable force-yielding spring-damper control and antipodal friction-cone grasps keep forces bounded.</td>
+  <td>Embodied-AI labs pair high-level learned vision policies with low-level 1 kHz torque/force-yielding spring-damper controllers and tactile force sensors so learned millimeter jitter never breaks parts.</td>
+  <td>Factory assembly and humanoid pilots discover that pure kinematic position playback fails on peg-in-hole and slippery objects until compliant wrists and force closure are enforced.</td>
+  <td>Full-loop vision-only robot demos often hide rigid-contact fragility on soft props; real metal-on-metal assembly hits hard Coulomb friction-cone and stiffness boundaries immediately.</td>
+</tr><tr>
+  <td><strong><a href="../trends/energy-shaping-lyapunov-and-direct-collocation.html">Underactuated Energy Shaping, Lyapunov ROAs &amp; Direct Collocation</a></strong></td>
+  <td>MIT 6.8210 and Stanford AA203 show how torque-limited systems exploit natural dynamics via energy shaping, plan long trajectories via sparse direct collocation, and certify whole regions of attraction with Lyapunov bowls.</td>
+  <td>Locomotion and aerial robotics labs blend sim-to-real RL with model-based Lyapunov safety filters and direct collocation reference trajectories to achieve agile flips and low-energy walking.</td>
+  <td>Humanoid and drone companies face hard battery and safety-certification walls: brute-force stiff controllers drain batteries fast, and black-box RL policies lack formal recovery guarantees for regulators.</td>
+  <td>Pure RL policies often learn twitchy, energy-hungry gaits without formal safety boundaries, whereas underactuated control theory supplies natural limit cycles and certified Lyapunov capture basins.</td>
+</tr><tr>
+  <td><strong><a href="../trends/multimodal-synergy-early-fusion.html">Cross-Modal Interaction Decomposition &amp; Native Early Fusion</a></strong></td>
+  <td>Academic multimodal theory decomposes task information into Redundancy, Uniqueness, and joint-only interaction (PID), proves that late additive fusion cannot compute non-additive interactions like XOR or sarcasm, and introduces EMAP additive projections and OGR modality rebalancing.</td>
+  <td>Frontier labs (Chameleon, MM1, MoMa, Native Multimodal Scaling Laws, Llama 4) are shifting from frozen image-encoder late adapters to native early-fusion modern sequence networks with sparse modality-agnostic Mixture-of-Experts trained full-loop on interleaved word piece streams.</td>
+  <td>Production healthcare, manufacturing, and search teams combine tabular, clinical text, X-ray, and sensor streams (such as HAIM across 7 Hartford HealthCare hospitals), yet frequently discover that black-box joint models collapse onto one fast shortcut modality when sensors drift or drop out.</td>
+  <td>Labs celebrate native early-fusion scale, while first-principles diagnostics (EMAP and OGR) warn that joint training still lets fast-converging streams starve slower modalities unless interaction structure and per-modality memorizing noise rates are explicitly audited.</td>
+</tr><tr>
+  <td><strong><a href="../trends/cross-modal-alignment-fission-grounding.html">Cross-Modal Alignment, Representation Fission &amp; Compositional Binding</a></strong></td>
+  <td>Information-theoretic analysis proves InfoNCE maximizes only shared mutual information across views, exposing the Multi-View Redundancy Trap; Factorized Contrastive Learning (FactorCL) splits shared from modality-unique slots, while the Platonic Representation Hypothesis tracks emergent chip program alignment across scaled unimodal models.</td>
+  <td>Labs deploy CLIP, SigLIP, and SigLIP2 as universal multimodal retrieval and vision-encoder backbones, yet the September 2026 Auto-Comp evaluation (arXiv:2602.02043v2) across 25+ VLMs up to 122B parameters shows universal Swap-vs-Confusion compositional binding gaps even in frontier MLLMs.</td>
+  <td>Enterprise search, e-commerce, and medical imaging teams rely on contrastive dual-encoders for fast vector retrieval, but hit silent failures when queries depend on attribute binding (&#x27;red cube left of blue sphere&#x27;) or subtle single-stream visual cues absent from brief captions.</td>
+  <td>Labs treat large-scale contrastive pretraining as solved grounding, while both InfoNCE theory and 2026 Auto-Comp benchmarks confirm that pure shared-view matching discards modality-unique signal and leaves compositional binding vulnerable to low-entropy distractors.</td>
+</tr><tr>
+  <td><strong><a href="../trends/native-multimodal-moe-rebalancing.html">Native Multimodal Scaling, Modality-Agnostic Routed Specialists &amp; Optimization Rebalancing</a></strong></td>
+  <td>Scaling-law studies (Shukor et al., ICCV 2025 Oral, arXiv:2504.07951; Multimodal Data Mixtures, arXiv:2610.14423) establish that native early-fusion models follow text-like power laws (L proportional to C^-0.049) and modality-agnostic routed specialist blocks beat modality-aware specialist silos, while OGR theory explains why faster modalities starve slower ones.</td>
+  <td>Frontier labs (Meta Llama 4 herd, Apple MLR, Chameleon, MoMa) are moving from bolted-on frozen vision encoders toward native early-fusion sparse routed specialist blocks in modern sequence networks paired with low-bit number packing and chunked linear attention for long-context multimodal serving.</td>
+  <td>Mid-size enterprise teams still overwhelmingly ship adapter-bolted frozen LLMs (small add-on weight sheets + CLIP/SigLIP) because training native early-fusion models from scratch demands massive balanced multimodal mixtures and specialized routed-specialist serving infrastructure.</td>
+  <td>Labs prove native early fusion eliminates separate image encoders at massive pretraining budgets, while production teams with modest data budgets still see severe modality starvation and serving memory bottlenecks unless they use adapters, low-bit number packing, or adaptive rebalancing.</td>
+</tr><tr>
+  <td><strong><a href="../trends/flow-matching-multimodal-generation.html">Rectified Flow Matching &amp; Unified Multimodal Generation</a></strong></td>
+  <td>Generative modeling theory unifies random-step diffusion and continuous-time Flow Matching under Generator Matching, proving that straighter conditional velocity fields minimize ODE discretization error at low solver step counts while discrete diffusion extends iterative refinement to text word pieces.</td>
+  <td>Industrial media labs (Rectified Flow Modern sequence networks, Movie Gen, FlowMotion, MusFlow, MMaDA, Large Language Diffusion Models) are standardizing on compact internal-space rectified flow modern sequence networks and unified audio-video-text diffusion to cut running a trained model steps and enable bidirectional editing.</td>
+  <td>Creative studios, game workflows, and robotics teams deploy compact internal flow models for fast image, audio, and motion synthesis, yet hit persistent production failures in long-horizon video physics, viewpoint consistency, and synchronized audio-visual causality.</td>
+  <td>Labs report sharp 4-to-8-step image and short-clip synthesis, while real-world production still stalls whenever compact internal autoencoder compression drops fine text/edges or multi-second physical and cross-modal temporal coherence drifts.</td>
+</tr><tr>
+  <td><strong><a href="../trends/multimodal-rlvr-explainability-safety.html">Multimodal self-checking practice, Grounded Explainability &amp; Cross-Modal Jailbreaks</a></strong></td>
+  <td>2025–2026 multimodal RL research exposes &#x27;visual bypass&#x27; and &#x27;reward-oracle mismatch&#x27; in self-checking practice (EMNLP 2026 Findings, arXiv:2607.09492: 4.7x format-reward gain for only 1.1x accuracy gain on Chart VQA), prompting Faithful GROUP-SCORED TRIAL LEARNING (arXiv:2604.08476), Domain-Aware GROUP-SCORED TRIAL LEARNING (QoQ-Med), and indirect human-task quantification (MultiViz).</td>
+  <td>Labs extend DeepSeek-R1 style GROUP-SCORED TRIAL LEARNING into vision-language reasoning with composite accuracy, spatial IoU grounding, and rubric-based perception rewards (QoQ-Med, RuCL ICML 2026), while discovering that ASCII/visual jailbreaks (ArtPrompt) bypass text-only safety alignment.</td>
+  <td>Clinical and regulated enterprises find that zero-shot LLMs collapse on prospective quantitative tasks (44.7% AUC on ICU Length-of-Stay &gt;7d in MIMIC-IV) and require retrieval-grounded citation workflows like xHAIM (96.7–98.6% pathology AUC) before clinicians will act on explanations.</td>
+  <td>Labs celebrate higher multimodal self-checking practice benchmark scores, while 2026 EMNLP reward-hacking audits and clinical xHAIM results prove that outcome-only rewards let models bypass visual evidence and produce plausible-sounding but unfaithful rationales.</td>
+</tr><tr>
+  <td><strong><a href="../trends/embodied-gui-new-sense-agents.html">Constant-Memory GUI/Embodied Agents &amp; New-Sense Grounding</a></strong></td>
+  <td>Interactive multimodal research exposes why HTML-only web agents fail (14% vs. 78% human on WebArena), introduces Set-of-Marks visual grounding, constant-memory RL state consolidation (MEM1), and extends grounding beyond vision-language to smell (SmellNet, AromaGen) and full-hand touch (OpenTouch).</td>
+  <td>Labs are training generalist GUI action models (OS-Atlas), Vision-Language-Action robot policies (OpenVLA, RT-X), and agent-native environments (MCP tool reshaping) paired with tree search and full-loop memory consolidation to sustain long horizons.</td>
+  <td>Production computer-use, transit, and factory deployments face severe long-horizon action loops, shifting UI layouts, sensor baseline drift, and human-operator compliance drops (as in CTA bus dispatching where aggressive RL commands cut gains from 58% to 19%).</td>
+  <td>Demo agents look impressive on short scripted clips, yet real multi-turn environments suffer linear context bloat, compositional unseen-mixture collapse (SmellNet drops from 63.3% base to 16.0% unseen mixtures), and human-in-the-loop trust failures.</td>
+</tr><tr>
+  <td><strong><a href="../trends/prescriptive-cyber-physical-multimodal-ai.html">Prescriptive Decision-Focused AI &amp; Grounded Cyber-Physical Control</a></strong></td>
+  <td>Operations research and multimodal AI converge on Prescriptive Neural Networks (PNN) with doubly dependable counterfactual rewards + Mirrored Optimal Classification Trees, multistage Decision-Focused Learning (arXiv:2611.34419, Nov 2026), Axiomatic FR-DP functional uncoupling, and Grounded AI for wicked urban problems.</td>
+  <td>Applied labs build multimodal digital threads for LPBF metal manufacturing (IR + optical + acoustic emission per voxel), stepwise 3-stage ControlNet urban planning (He et al. 2025), and self-evolving algorithmic discovery agents (AlphaEvolve, CORAL, Meta-Harness) for operations and systems.</td>
+  <td>Hospitals (TAVR, REBOA trauma), transit agencies (Chicago Transit Authority Route 81 RL bus dispatching), and power-grid/supply-chain operators report large operational gains when training directly on decision cost—but only when human compliance, interpretability, and functional uncoupling are designed in from day one.</td>
+  <td>Standard ML teams still tune forecast MSE and ship opaque commands, even though REBOA trauma benchmarks (-19.69% Regress &amp; Compare vs. +17.87% PNN), Newton Wellesley ER flow (~50% wait drop only after uncoupling), and CTA driver non-compliance (58% vs. 19% wait reduction) prove prediction accuracy alone fails in physical loops.</td>
+</tr></tbody>
+</table></div>
+<h2 style="margin-top:2rem;margin-bottom:0.25rem;">2026–2031: Tactile Skins and Live Force Shields Make Field Robots Insurable</h2>
+<p style="margin:0 0 0.85rem;color:var(--muted);font-size:0.95rem;">Short-horizon flow policies paired with hard force envelopes replace brittle scripted automation.</p>
+<div class="grid">
+  <div class="card"><div class="eyebrow">What Changes First (2027–2028)</div><p>Robots and driving simulators adopt fast 4-step action generators paired with soft spring-like contact laws and live 3D camera anchors so small bumps stop causing jams.</p></div>
+  <div class="card"><div class="eyebrow">Next Bottleneck (2028–2030)</div><p>Collecting rare edge-case physical contact data—slippery parts, deformable cables, sudden human movements—replaces raw video generation speed as the main hurdle.</p></div>
+  <div class="card"><div class="eyebrow">What Stays Hard Through 2031</div><p>Long unchecked forecasts still drift when real friction, weight, and contact forces shift by even one millimeter, so fast local re-checking stays mandatory.</p></div>
+  <div class="card"><div class="eyebrow">Everyday 2031 Picture</div><p>Factory, warehouse, and field robots run short, camera-checked control loops inside hard force limits while simulators test thousands of rare failure scenes before deployment.</p></div>
+</div>
+<h2 style="margin-top:2rem;margin-bottom:0.25rem;">Who Pays: Warehouses and Factories Buying Safe Uptime Over Lab Agility</h2>
+<p style="margin:0 0 0.85rem;color:var(--muted);font-size:0.95rem;">Industrial buyers pay for collision-free throughput, fast recovery, and insurable safety envelopes.</p>
+<div class="grid">
+  <div class="card"><div class="eyebrow">Who Buys</div><p>Factory automation teams, warehouse logistics operators, autonomous vehicle fleets, surgical and lab robotics builders, and industrial simulation vendors.</p></div>
+  <div class="card"><div class="eyebrow">Winning Product Categories</div><p>Contact-safe robot control stacks, physics-verified 3D world simulators for rare-event stress testing, and low-delay camera-anchored navigation kits.</p></div>
+  <div class="card"><div class="eyebrow">Lasting Advantage vs. Commodity</div><p>Pretty video demos with no physical grounding commoditize; closed-loop control libraries with proven low jam and crash rates win long-term industrial contracts.</p></div>
+  <div class="card"><div class="eyebrow">How Buyers Measure Value</div><p>Buyers pay for higher uptime, fewer damaged parts, and safe operation alongside human workers without constant remote rescue.</p></div>
+</div>
+
+<h2>Sources</h2>
+<div class="table-wrap"><table>
+  <thead><tr><th>Source File</th><th>Fingerprint</th></tr></thead>
+  <tbody><tr><td><code>mml/world-models-and-embodied-physical-control.json</code></td><td><code>37219f81cd7549ea...</code></td></tr><tr><td><code>research/deep-surveys/world-models-and-embodied-physical-control.md</code></td><td><code>089a08d28c64ed1a...</code></td></tr></tbody>
+</table></div>
+<p style="font-size:0.84rem;color:var(--muted);margin-top:0.8rem;">Draft under human review.</p></main>
+  <footer><div>Frontier Signal Atlas · Draft — awaiting human review.</div><div style="margin-top:8px;font-size:12px;opacity:.85"><a href="../workbench.html">Review Desk</a> · <a href="../watchlist.html">Open Risks</a> · <a href="../opportunities.html">Stress Tests</a> · <a href="../prototypes.html">Live Demos</a> · <a href="../vision.html">Vision</a> · <a href="../digest.html">Summary</a> · <a href="../graph.html">Topic Map</a> · <a href="../search.html">Search</a> · <a href="../fleet.html">Course Library</a> · <a href="../opportunities-radar.html">2027–2031 Outlook</a> · <a href="../studio.html">Practice Studio</a> · <a href="../os/index.html">Workspace</a></div></footer>
 </body>
 </html>

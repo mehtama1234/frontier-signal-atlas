@@ -7,7 +7,7 @@
       "slug": "deck-00-frontier-ai-big-picture-keynote",
       "north_star_id": "atlas-os",
       "title": "Where Modern AI Breaks — And What Actually Fixes It",
-      "subtitle": "Six physical and logical bottlenecks explain almost every failure in live AI systems, from stalled chips to unsafe tools and broken robots.",
+      "subtitle": "Six physical and logical choke points explain almost every failure in live AI systems, from stalled chips to unsafe tools and broken robots.",
       "audience": "AI Researchers, Systems Architects, Engineering Leaders & Conference Audiences",
       "duration_min": 45,
       "slide_count": 16,
@@ -248,7 +248,7 @@
           "layout": "north_stars",
           "kicker": "Platform plan map",
           "title": "Five Platform Plans Turn the Six Limits Into Checkable Software",
-          "subtitle": "*System Architecture*",
+          "subtitle": "*System System design*",
           "bullets": [
             "Evidence & Verification links every paper and trend to its exact source file with a verified source fingerprint and holds claims until human review.",
             "Fast Memory & Chips cuts memory waiting time using compact numbers, tight memory packing, and grouped serving.",
@@ -307,8 +307,8 @@
           "title": "Six Questions to Diagnose Any AI Plan Before Building",
           "subtitle": "*Key Takeaway*",
           "bullets": [
-            "Name the real bottleneck: missing facts, memory speed, feedback delay, sample gaps, hard safety rules, or loose graders.",
-            "Match the fix directly to that bottleneck instead of defaulting to a larger base model.",
+            "Name the real slowest step: missing facts, memory speed, feedback delay, sample gaps, hard safety rules, or loose graders.",
+            "Match the fix directly to that slowest step instead of defaulting to a larger base model.",
             "Require an exact pass-or-fail test and a hard tool permission boundary before touching live systems.",
             "Log every failed run so real-world mistakes strengthen the next version."
           ],
@@ -342,7 +342,7 @@
           "inspection_scope": "complete_source_read"
         }
       ],
-      "opening": "**Review Gate:** draft awaiting human review (`claims_allowed: false`)"
+      "opening": "This keynote maps the basic limits that hold back modern AI systems. It is written for researchers, engineers, and leaders, with or without a technical background."
     },
     {
       "id": "deck:deck-01-atlas-os-evidence-and-reasoning",
@@ -367,7 +367,7 @@
           "layout": "title",
           "kicker": "Deep Dive",
           "title": "Exact Pass-or-Fail Checks Keep Reasoning Tied to Reality",
-          "subtitle": "*AtlasOS Architecture Brief*",
+          "subtitle": "*AtlasOS System design Brief*",
           "bullets": [],
           "visual": {
             "kind": "iso25d_pillar",
@@ -568,7 +568,7 @@
           "inspection_scope": "complete_source_read"
         }
       ],
-      "opening": "**Review Gate:** `review_status: draft_awaiting_meaning_review` · `claims_allowed: false`"
+      "opening": "This talk explains what goes wrong when an AI program is scored by a judge that can be fooled. It is written for research leads and evaluation teams, with or without a technical background."
     },
     {
       "id": "deck:deck-02-fabric-os-memory-and-hardware",
@@ -593,7 +593,7 @@
           "layout": "title",
           "kicker": "Deep Dive",
           "title": "Smaller Numbers and Grouped Users Cut the Chip's Wait for Data",
-          "subtitle": "*FabricOS Architecture Brief*",
+          "subtitle": "*FabricOS System design Brief*",
           "bullets": [],
           "visual": {
             "kind": "iso25d_pillar",
@@ -607,7 +607,7 @@
           "layout": "problem",
           "kicker": "Failure mode",
           "title": "Why Faster Math Circuits Sit Idle During Single-User Replies",
-          "subtitle": "*The Memory-Transfer-Speed Bottleneck*",
+          "subtitle": "*The Memory-Transfer-Speed Slowest step*",
           "bullets": [
             "Most of the chip's math circuits wait idle while numbers travel from main memory.",
             "Buying faster math circuits does not help a chip whose slowest step sits on the memory wires.",
@@ -774,7 +774,7 @@
           "subtitle": "*Practical Next Steps*",
           "bullets": [
             "Read the companion whitepaper on memory transfer speed, serving, and hardware co-design.",
-            "Inspect the 16 pinned trend packets and 6 pinned paper findings.",
+            "Inspect the tracked failure modes packets and primary papers findings.",
             "Run the memory-traffic laptop simulation on your own machine with no graphics card needed.",
             "Complete human review in the checklist before publishing or citing any claim."
           ],
@@ -798,7 +798,7 @@
           "inspection_scope": "complete_source_read"
         }
       ],
-      "opening": "**Review Gate:** `review_status: draft_awaiting_meaning_review` · `claims_allowed: false`"
+      "opening": "This talk explains why AI chips spend most of their time waiting for data when writing answers one word at a time. It is written for systems, hardware, and infrastructure teams, with or without a chip-design background."
     },
     {
       "id": "deck:deck-03-agent-os-vericoding-and-safety",
@@ -823,7 +823,7 @@
           "layout": "title",
           "kicker": "Deep Dive",
           "title": "Hard Permission Limits and Automatic Checks Keep Coding Agents Safe",
-          "subtitle": "*AgentOS Architecture Brief*",
+          "subtitle": "*AgentOS System design Brief*",
           "bullets": [],
           "visual": {
             "kind": "iso25d_pillar",
@@ -988,7 +988,7 @@
             "key": "ai-native-software-factories-and-vericoding"
           },
           "timing_min": 2.5,
-          "speaker_notes": "State plainly that this slide is a forecast and market view, not a measured result. Highlight that routine fixes, code migrations, and test updates will flow through checked workflows while engineers focus on architecture and boundaries."
+          "speaker_notes": "State plainly that this slide is a forecast and market view, not a measured result. Highlight that routine fixes, code migrations, and test updates will flow through checked workflows while engineers focus on system design and boundaries."
         },
         {
           "number": 11,
@@ -1022,7 +1022,7 @@
           "inspection_scope": "complete_source_read"
         }
       ],
-      "opening": "**Review Gate:** `review_status: draft_awaiting_meaning_review` · `claims_allowed: false`"
+      "opening": "This talk explains why AI programs that write code fast still leave engineering teams waiting to ship safely. It is written for software, agent platform, and security teams, with or without a background in formal verification."
     },
     {
       "id": "deck:deck-04-world-action-os-spatial-control",
@@ -1165,7 +1165,7 @@
           "layout": "north_stars",
           "kicker": "Architecture",
           "title": "World-Action OS Unites 4-Step Action Generators With Hard Force Limits",
-          "subtitle": "*Platform Architecture Plan*",
+          "subtitle": "*Platform System design Plan*",
           "bullets": [
             "Live studio workspaces: `/labs` and `/atlas`.",
             "Failure avoided: running slow 50-step curved generators and rigid high-force stiffness in contact-heavy assembly tasks.",
@@ -1195,7 +1195,7 @@
             "key": "world-models-and-embodied-physical-control"
           },
           "timing_min": 2.0,
-          "speaker_notes": "State the boundary plainly so engineers know how to tune the system. Softness and short lookaheads are not free: teams must set stiffness high enough to carry the payload while staying soft enough to survive millimetre alignment jitter, and pair short local plans with a coarser long-range map."
+          "speaker_notes": "State the boundary plainly so engineers know how to tune the system. Softness and short lookaheads are not free: teams must set stiffness high enough to carry the payload while staying soft enough to survive millimetre staying true to human goals jitter, and pair short local plans with a coarser long-range map."
         },
         {
           "number": 9,
@@ -1223,7 +1223,7 @@
           "subtitle": "*Five-Year Outlook (2026–2031)*",
           "bullets": [
             "2027–2028 shift (Planning estimate): factory and driving teams adopt fast 4-step action generators with soft contact control and 3D camera anchors.",
-            "2028–2030 bottleneck (Planning estimate): collecting rare failure data—slippery parts, bendable cables, sudden human moves—outweighs raw video speed.",
+            "2028–2030 slowest step (Planning estimate): collecting rare failure data—slippery parts, bendable cables, sudden human moves—outweighs raw video speed.",
             "Likely buyers: factory automation teams, warehouse operators, self-driving fleets, surgical robot builders, and simulation vendors.",
             "What becomes cheap: realistic video demos that have no grounding in solid contact physics."
           ],
@@ -1354,7 +1354,7 @@
           "title": "Built-In Symmetry and Failed-Run Logs Restrict Search to Valid Candidates",
           "subtitle": "*Direct Mechanism*",
           "bullets": [
-            "What changed: science workflows now encode rotation rules, shape-preserving invariants, and failed lab outcomes directly into models and filters.",
+            "What changed: science workflows now encode rotation rules, shape-preserving unchanging physical rules, and failed lab outcomes directly into models and filters.",
             "Direct cause: symmetry rules group all rotated copies of a molecule into one family, multiplying the reach of each real measurement.",
             "Logging failed furnace and bench runs removes dead regions from the candidate list instead of repeating the same failure.",
             "Underlying rule: physical laws do not depend on which way a lab bench faces, so models should not waste data relearning rotations."
@@ -1408,7 +1408,7 @@
           "layout": "north_stars",
           "kicker": "Architecture",
           "title": "Autonomous Science OS Unifies Symmetry Filters With Failed-Run Memory",
-          "subtitle": "*Platform Architecture Plan*",
+          "subtitle": "*Platform System design Plan*",
           "bullets": [
             "Live studio workspaces: `/labs` and `/evidence`.",
             "Failure avoided: training discovery models only on published successes while discarding failed bench and furnace results.",
@@ -1419,7 +1419,7 @@
             "key": "geometry-invariants-and-scientific-discovery"
           },
           "timing_min": 2.5,
-          "speaker_notes": "Autonomous Science OS is this project's plan for closed-loop scientific discovery. An assay is a lab test measuring one property of a sample; a shape invariant is a property that stays unchanged under smooth stretching without tearing. Keeping failed runs in the record prevents labs from repeatedly testing dead candidates."
+          "speaker_notes": "Autonomous Science OS is this project's plan for closed-loop scientific discovery. An assay is a lab test measuring one property of a sample; a shape unchanging physical rule is a property that stays unchanged under smooth stretching without tearing. Keeping failed runs in the record prevents labs from repeatedly testing dead candidates."
         },
         {
           "number": 8,
@@ -1464,7 +1464,7 @@
           "subtitle": "*Five-Year Outlook (2026–2031)*",
           "bullets": [
             "2027–2028 shift (Planning estimate): drug, battery, and materials teams pair symmetry-preserving models with automatic failed-run logs.",
-            "2028–2030 bottleneck (Planning estimate): physical bench speed—synthesizing, heating, and characterizing real samples—limits progress more than compute.",
+            "2028–2030 slowest step (Planning estimate): physical bench speed—synthesizing, heating, and characterizing real samples—limits progress more than compute.",
             "Likely buyers: drug discovery groups, battery and specialty chemical firms, weather forecasters, and engineering simulation teams.",
             "What becomes cheap: unconstrained models trained only on free public research papers."
           ],
@@ -1515,7 +1515,7 @@
       "slug": "deck-06-investor-and-enterprise-commercial-strategy",
       "north_star_id": "atlas-os",
       "title": "Why Profits Move From Base Models to Verification and Safety",
-      "subtitle": "Why basic text generation is getting cheap, which bottlenecks hold enterprise budgets, and how to separate durable systems from empty claims.",
+      "subtitle": "Why basic text generation is getting cheap, which choke points hold company budgets, and how to separate durable systems from empty claims.",
       "audience": "Investors, Enterprise Buyers, Design Partners & Community Leaders",
       "duration_min": 25,
       "slide_count": 12,
@@ -1527,12 +1527,12 @@
           "number": 1,
           "layout": "title",
           "kicker": "Enterprise & Investor Briefing",
-          "title": "Lasting Enterprise Value Shifts From Text Generation to Bottleneck Removal",
-          "subtitle": "*Enterprise & Investor Briefing*",
+          "title": "Lasting Company Value Shifts From Text Generation to Slowest step Removal",
+          "subtitle": "*Company & Investor Briefing*",
           "bullets": [
-            "Maps the six physical and logical bottlenecks that decide whether an AI system works in production.",
+            "Maps the six physical and logical choke points that decide whether an AI system works in production.",
             "Pairs every technical claim with pinned public sources and repeatable laptop checks.",
-            "Shows where enterprise budgets flow as raw text generation becomes cheap.",
+            "Shows where company budgets flow as raw text generation becomes cheap.",
             "All claims remain draft analyses awaiting human review before external citation."
           ],
           "visual": {
@@ -1546,7 +1546,7 @@
           "number": 2,
           "layout": "problem",
           "kicker": "The problem for buyers",
-          "title": "Why Do Enterprise AI Pilots Stall Between Demo and Production?",
+          "title": "Why Do Company AI Pilots Stall Between Demo and Production?",
           "subtitle": "*The Core Buyer Pain*",
           "bullets": [
             "Why pilots stall: leaders read contradictory summaries with no source hashes and no disproof tests.",
@@ -1559,7 +1559,7 @@
             "key": "incentive_or_proxy_gap"
           },
           "timing_min": 2.5,
-          "speaker_notes": "Keep the pain grounded in business reality. Companies do not lack impressive demos; they lack verified cause-and-effect architecture decisions before committing production budgets."
+          "speaker_notes": "Keep the pain grounded in business reality. Companies do not lack impressive demos; they lack verified cause-and-effect system design decisions before committing production budgets."
         },
         {
           "number": 3,
@@ -1588,7 +1588,7 @@
           "bullets": [
             "Old way: vague newsletters full of buzzwords and unverified vendor claims.",
             "Our way: everyday words, five direct cause-and-effect steps, and repeatable laptop simulations.",
-            "Built-in governance: every brief stays blocked with awaiting human sign-off until a person marks it Accept, Revise, or Reject."
+            "Built-in safety oversight: every brief stays blocked with awaiting human sign-off until a person marks it Accept, Revise, or Reject."
           ],
           "visual": {
             "kind": "before_after",
@@ -1601,10 +1601,10 @@
           "number": 5,
           "layout": "iso25d",
           "kicker": "What Exists Today",
-          "title": "One Live Platform: Whitepapers, 16:9 Decks, Laptop Labs, and Human Review",
+          "title": "One Live Platform: Whitepapers, 16:briefings, Laptop Labs, and Human Review",
           "subtitle": "*What Exists Today*",
           "bullets": [
-            "Nine plain-language whitepapers covering every major bottleneck, with 3-to-5-year outlooks and buyer maps.",
+            "Nine plain-language whitepapers covering every major slowest step, with 3-to-5-year outlooks and buyer maps.",
             "Eight presentation briefings exported as 16:9 PDF and editable PowerPoint decks.",
             "Interactive zero-GPU laptop simulations and a live community review workflow connected to a fast API backend."
           ],
@@ -1619,7 +1619,7 @@
           "number": 6,
           "layout": "north_stars",
           "kicker": "Five product lines",
-          "title": "Five Product Categories Map Directly to Distinct Enterprise Budgets",
+          "title": "Five Product Categories Map Directly to Distinct Company Budgets",
           "subtitle": "*Five Commercial Platform Lines*",
           "bullets": [
             "Evidence & Verification: source-hashed research briefs held for human review to stop unverified claim drift.",
@@ -1642,7 +1642,7 @@
           "subtitle": "*Five-Year Industry Outlook (Planning Estimate)*",
           "bullets": [
             "2027–2028 shift (Planning estimate): buyers stop competing on chat quality alone and fund pass-fail checkers, memory-saving serving, and tool locks.",
-            "2028–2030 bottleneck (Planning estimate): checking multi-step work, data-centre electric power, and safe physical contact become primary limits.",
+            "2028–2030 slowest step (Planning estimate): checking multi-step work, data-centre electric power, and safe physical contact become primary limits.",
             "Permanent limits: missing facts cannot be guessed back, moving bytes costs energy, and loose scores get gamed under heavy search."
           ],
           "visual": {
@@ -1650,7 +1650,7 @@
             "key": "world-models-and-embodied-physical-control"
           },
           "timing_min": 2.5,
-          "speaker_notes": "Be explicit that this is a planning estimate, not a measured result. Explain why timing matters now: raw text generation is commoditizing while verification and serving efficiency expand."
+          "speaker_notes": "Be explicit that this is a planning estimate, not a measured result. Explain why timing matters now: raw text generation is turning into cheap look-alikes while verification and serving efficiency expand."
         },
         {
           "number": 8,
@@ -1659,7 +1659,7 @@
           "title": "Durable Barriers Form Around Exact Checkers, Hardware Links, and Failure Logs",
           "subtitle": "*Where Lasting Advantage Forms*",
           "bullets": [
-            "Target buyers: engineering leaders, cloud infrastructure teams, robotics operators, science labs, and regulated enterprises.",
+            "Target buyers: engineering leaders, cloud infrastructure teams, robotics operators, science labs, and regulated large companies.",
             "Winning products: check-driven coding systems, memory-aware serving routers, permission-locked gateways, and physics-checked controllers.",
             "What becomes cheap: plain text generation and thin chat apps that wrap another company's model."
           ],
@@ -1674,19 +1674,19 @@
           "number": 9,
           "layout": "iso25d",
           "kicker": "Community and company sales path",
-          "title": "Open Community Education Drives Inbound Trust Into Enterprise Governance",
+          "title": "Open Community Education Drives Inbound Trust Into Company Safety oversight",
           "subtitle": "*Go-To-Market Motion*",
           "bullets": [
             "Community tier: free plain-language whitepapers, slide decks, laptop simulations, and public human review.",
             "Team tier: shared review workflows, live disproof tracking, and custom deck and PDF exports.",
-            "Company tier: private ingestion of internal specifications, papers, and architecture reviews with full audit trails."
+            "Company tier: private ingestion of internal specifications, papers, and system design reviews with full audit trails."
           ],
           "visual": {
             "kind": "iso25d_pillar",
             "key": "alignment-interpretability-and-tool-safety"
           },
           "timing_min": 2.5,
-          "speaker_notes": "Walk through the three-step land-and-expand motion: open educational authority builds inbound trust with enterprise architecture and safety teams."
+          "speaker_notes": "Walk through the three-step land-and-expand motion: open educational authority builds inbound trust with company system design and safety teams."
         },
         {
           "number": 10,
@@ -1698,7 +1698,7 @@
             "Plain-language whitepapers and widescreen presentation decks exported cleanly to PDF and PowerPoint.",
             "Source-pinned research briefs anchored directly to university course proofs and real production failure modes.",
             "Repeatable laptop simulations and stress tests that reproduce core scaling laws with zero GPU.",
-            "Full interactive web studio and API backend with automated full-stack verification checks."
+            "Full interactive web studio and API backend with automated start to finish verification checks."
           ],
           "visual": {
             "kind": "lab_chart",
@@ -1712,7 +1712,7 @@
           "layout": "does_not_show",
           "kicker": "Honest Limits",
           "title": "Intellectual Honesty: Zero Invented Projections or Unmeasured Claims",
-          "subtitle": "*Governance & Honest Limits*",
+          "subtitle": "*Safety oversight & Honest Limits*",
           "bullets": [
             "No invented yearly recurring revenue projections, customer logos, or unmeasured cluster speedups.",
             "All research briefs remain draft analyses awaiting human review until independent sign-off.",
@@ -1729,10 +1729,10 @@
           "number": 12,
           "layout": "qa",
           "kicker": "Next Steps",
-          "title": "Pick One Binding Bottleneck and Test the Mechanism Yourself",
+          "title": "Pick One Binding Slowest step and Test the Mechanism Yourself",
           "subtitle": "*Call to Action*",
           "bullets": [
-            "Pick the single bottleneck costing your team the most engineering time or cloud spend today.",
+            "Pick the single slowest step costing your team the most engineering time or cloud spend today.",
             "Run the matching laptop simulation locally with `python3 labs/run_all_labs.py` (no GPU required).",
             "Join public human review, or start a private pilot using your own internal engineering documents."
           ],
@@ -1741,7 +1741,7 @@
             "key": "geometry-invariants-and-scientific-discovery"
           },
           "timing_min": 2.5,
-          "speaker_notes": "Close with one clear action for each audience: engineering leaders can test one bottleneck locally, and investors can inspect the live platform from start to finish."
+          "speaker_notes": "Close with one clear action for each audience: engineering leaders can test one slowest step locally, and investors can inspect the live platform start to finish."
         }
       ],
       "sources": [
@@ -1766,7 +1766,7 @@
           "inspection_scope": "complete_source_read"
         }
       ],
-      "opening": "This briefing explains where enterprise AI spending flows over the next five years, why larger models fail to fix structural bottlenecks, and how evidence-pinned systems turn research into reliable architecture decisions."
+      "opening": "This briefing explains where company AI spending flows over the next five years, why larger models fail to fix structural choke points, and how evidence-pinned systems turn research into reliable system design decisions."
     },
     {
       "id": "deck:deck-07-research-frontier-startup-landscape-and-whitespace",

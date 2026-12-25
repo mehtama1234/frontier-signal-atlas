@@ -420,7 +420,11 @@ def text_page(path: Path, deck: dict[str, Any] | None, limit_counts: dict[str, i
     title = _md_title(text)
     if deck:
         fig = first_figure(deck, limit_counts, labs)
-        lede = deck.get("opening") or deck.get("subtitle", "")
+        raw_lede = str(deck.get("opening") or deck.get("subtitle", "")).strip()
+        if raw_lede.startswith("**Review Gate:**") or "review_status:" in raw_lede or "claims_allowed:" in raw_lede:
+            lede = str(deck.get("subtitle") or "Draft — awaiting human review").strip()
+        else:
+            lede = raw_lede
         kicker = ["Plain-Text Briefing"]
         acts = f'<p class="dv-acts"><a class="dv-btn" href="../{esc(deck["slug"])}.html">Open the slides</a></p>'
     else:

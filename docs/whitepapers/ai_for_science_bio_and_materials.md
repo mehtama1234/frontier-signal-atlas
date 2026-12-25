@@ -41,7 +41,7 @@ Every subtopic below connects one scientific limit to its concrete arithmetic an
 
 **Hard Limit:** Feedback or Delay (`feedback_or_delay`). Virtual generation takes milliseconds, quantum energy checks take hours, and physical furnace validation takes weeks.
 
-**What Proves It Wrong:** If over 80% of AI-proposed inorganic crystals baked cleanly on the first furnace try without quantum filtering or recipe tuning, synthesis would not be the bottleneck.
+**What Proves It Wrong:** If over 80% of AI-proposed inorganic crystals baked cleanly on the first furnace try without quantum filtering or recipe tuning, synthesis would not be the slowest step.
 
 **Pinned Source:** `frontier-signal-atlas` (`data/frontier-sources-2026.md`, SHA-256 `f16ae7a8c4d860eec49369705070b4253561046912f3c245ea0d72eb8c74a471`).
 

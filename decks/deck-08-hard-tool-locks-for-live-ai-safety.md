@@ -75,3 +75,7 @@ Inspecting internal numbers inside a program can flag unusual activity early, ye
 *Draft under human review.*
 
 *Draft under human review.*
+
+---
+
+> **Draft Gate:** This deck remains a draft awaiting independent human sign-off (`claims_allowed: false`).

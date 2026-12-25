@@ -1252,7 +1252,14 @@ def parse_deck_md(md_text: str, base_deck: dict[str, Any]) -> dict[str, Any]:
                 bq_paras[-1].append(body)
             elif bq_paras[-1]:
                 bq_paras.append([])
-    bq_texts = [" ".join(p).strip() for p in bq_paras if p]
+    bq_texts = [
+        " ".join(p).strip()
+        for p in bq_paras
+        if p
+        and not " ".join(p).strip().startswith("**Review Gate:**")
+        and "review_status:" not in " ".join(p)
+        and "claims_allowed:" not in " ".join(p)
+    ]
     if bq_texts:
         out["subtitle"] = bq_texts[0]
     if len(bq_texts) > 1:

@@ -7,7 +7,6 @@
   <link rel="stylesheet" href="style.css" />
   <link rel="stylesheet" href="signal-desk-theme.css" />
   <script defer src="cmd-palette.js"></script>
-  <link rel="stylesheet" href="assets/s2s-editorial.css" />
 </head>
 <body>
   <header class="topbar">
@@ -20,10 +19,10 @@
   <main class="wrap"><section class="panel" id="signal-triage">
   <p class="eyebrow">What Changed Recently</p>
   <h2>Where New Evidence Challenges Existing Assumptions</h2>
-  <p>The items below flag where a stress test hit a warning threshold, where a real-world slowest step rests on only one source, or where new evidence is waiting for human review.</p>
+  <p>The items below flag where a stress test hit a warning threshold, where a real-world bottleneck rests on only one source, or where new evidence is waiting for human review.</p>
   <div class="grid">
-    <div class="card"><h3>Active Stress-Test Alerts</h3><ul><li><a href="opportunities.html#interpretability-probes-vs-deterministic-locks"><strong>Seeing inside the model Probes Vs Repeatable Locks</strong></a> <span class="verdict-badge verdict-WATCH">WATCH</span> — Watch: benign false-alarm rate 11% exceeded the 10% kill threshold (0% unauthorized tool execution); calibrate monitor before scaling.</li></ul></div>
-    <div class="card"><h3>Choke points Needing More Evidence</h3><ul><li><a href="trends/agentic-code-review-understanding-bottleneck.html"><strong>Multi-step automated Code Review, Security Noise &amp; The Understanding Slowest step</strong></a> — Industry buys coding agents expecting linear delivery speedups, then hits a wall: doubling PR volume into a fixed human review queue while adding an ~85% false-positive AI scanner saturates reviewer capacity and induces rubber-stamping—proving that raw generation work per second without repeatable verification gates breaks trust.</li><li><a href="trends/agentic-sandboxing-credentials-monitoring.html"><strong>Multi-step automated Security: Sandboxing, Credential Isolation &amp; Runtime Monitors</strong></a> — Industry frequently confuses &#x27;runs inside Docker&#x27; or &#x27;system prompt says do not delete&#x27; with real containment; boundary-constraint analysis shows any secret or network route reachable inside the container becomes part of the agent&#x27;s worst-case damage unless isolated behind least-privilege proxies and runtime monitors.</li><li><a href="trends/agentic-supply-chain-sandboxing-governance.html"><strong>Multi-step automated Supply-Chain Security: MCP Tool Poisoning &amp; MicroVM Sandboxing</strong></a> — Prompt-level &#x27;ignore untrusted instructions&#x27; rules fail because LLMs process instructions and tool metadata in one unified stream; only OS/network-layer capability boundaries (microVMs without host secrets + schema pinning) contain the worst-case damage.</li><li><a href="trends/coding-evals-contamination-private-benchmarks.html"><strong>Coding Evals, Benchmark Contamination &amp; Private Repo Regression Suites</strong></a> — Public coding leaderboards turned into a broken ruler: Lab 6 shows a contaminated specialist can score 77.9% on a leaky public suite (beating a generalist&#x27;s 64.2%) while losing 22.4% vs. 38.2% on private maintainer merges.</li><li><a href="trends/datacenter-power-hbm-optical-walls.html"><strong>Datacenter Power, Cooling, main chip memory &amp; Interconnect Walls</strong></a> — Algorithmic benchmarks assume elastic, free compute, whereas real 2026 deployment is physically gated by megawatts per rack, liquid cooling, main chip memory capacity, and inter-node optical memory wire speed.</li><li><a href="trends/defense-in-depth-and-elicitation-evals.html"><strong>Defense-in-Depth Capability Locks &amp; Adversarial Elicitation Evals</strong></a> — Teams treat zero-shot public refusal benchmarks as safety certificates, ignoring both benchmark contamination and the fact that an adaptive attacker or light follow-up training bypasses soft text guards unless hard execution locks sit outside the model.</li></ul></div>
+    <div class="card"><h3>Active Stress-Test Alerts</h3><ul><li><a href="opportunities.html#interpretability-probes-vs-deterministic-locks"><strong>Interpretability Probes Vs Repeatable Locks</strong></a> <span class="verdict-badge verdict-WATCH">WATCH</span> — Watch: benign false-alarm rate 11% exceeded the 10% kill threshold (0% unauthorized tool execution); calibrate monitor before scaling.</li></ul></div>
+    <div class="card"><h3>Bottlenecks Needing More Evidence</h3><ul><li><a href="trends/agentic-code-review-understanding-bottleneck.html"><strong>Multi-step automated Code Review, Security Noise &amp; The Understanding Bottleneck</strong></a> — Industry buys coding agents expecting linear delivery speedups, then hits a wall: doubling PR volume into a fixed human review queue while adding an ~85% false-positive AI scanner saturates reviewer capacity and induces rubber-stamping—proving that raw generation work per second without repeatable verification gates breaks trust.</li><li><a href="trends/agentic-sandboxing-credentials-monitoring.html"><strong>Multi-step automated Security: Sandboxing, Credential Isolation &amp; Runtime Monitors</strong></a> — Industry frequently confuses &#x27;runs inside Docker&#x27; or &#x27;system prompt says do not delete&#x27; with real containment; boundary-constraint analysis shows any secret or network route reachable inside the container becomes part of the agent&#x27;s blast radius unless isolated behind least-privilege proxies and runtime monitors.</li><li><a href="trends/agentic-supply-chain-sandboxing-governance.html"><strong>Multi-step automated Supply-Chain Security: MCP Tool Poisoning &amp; MicroVM Sandboxing</strong></a> — Prompt-level &#x27;ignore untrusted instructions&#x27; rules fail because LLMs process instructions and tool metadata in one unified stream; only OS/network-layer capability boundaries (microVMs without host secrets + schema pinning) contain the blast radius.</li><li><a href="trends/coding-evals-contamination-private-benchmarks.html"><strong>Coding Evals, Benchmark Contamination &amp; Private Repo Regression Suites</strong></a> — Public coding leaderboards turned into a broken ruler: Lab 6 shows a contaminated specialist can score 77.9% on a leaky public suite (beating a generalist&#x27;s 64.2%) while losing 22.4% vs. 38.2% on private maintainer merges.</li><li><a href="trends/datacenter-power-hbm-optical-walls.html"><strong>Datacenter Power, Cooling, main chip memory &amp; Interconnect Walls</strong></a> — Algorithmic benchmarks assume elastic, free compute, whereas real 2026 deployment is physically gated by megawatts per rack, liquid cooling, main chip memory capacity, and inter-node optical memory wire speed.</li><li><a href="trends/defense-in-depth-and-elicitation-evals.html"><strong>Defense-in-Depth Capability Locks &amp; Adversarial Elicitation Evals</strong></a> — Teams treat zero-shot public refusal benchmarks as safety certificates, ignoring both benchmark contamination and the fact that an adaptive attacker or light follow-up training bypasses soft text guards unless hard execution locks sit outside the model.</li></ul></div>
     <div class="card"><h3>New Evidence Awaiting Review</h3><ul><li>No unreviewed new papers waiting right now.</li></ul></div>
   </div>
 </section><section class="panel" id="reviewable-watchlist-candidates">
@@ -84,7 +83,7 @@
 </article><article class="panel watch-card" data-mat="bottlenecked">
   <p class="eyebrow">Physical AI, Control &amp; World Models · Status: Baseline pinned · Stage: Blocked by a hard limit</p>
   <h3><a href="trends/sim-to-real-covariate-shift.html">Compounding Error &amp; Distribution Shift in Imitation Learning</a></h3>
-  <p><strong>What would prove this wrong:</strong> If adding more flawless expert runs reduces long-horizon drift failures just as fast as adding interactive recovery interventions at the learner&#x27;s own drifted states, then state-coverage shift is not the primary slowest step.</p>
+  <p><strong>What would prove this wrong:</strong> If adding more flawless expert runs reduces long-horizon drift failures just as fast as adding interactive recovery interventions at the learner&#x27;s own drifted states, then state-coverage shift is not the primary bottleneck.</p>
   <ul><li><code>2026-11-29</code> · <strong>Baseline</strong> (Course Anchor) — Baseline mechanism pinned from Optimal Control (sample_support).</li></ul>
 </article><article class="panel watch-card" data-mat="inflecting">
   <p class="eyebrow">Physical AI, Control &amp; World Models · Status: Baseline pinned · Stage: Growing fast</p>
@@ -119,22 +118,22 @@
 </article><article class="panel watch-card" data-mat="inflecting">
   <p class="eyebrow">Representation, Geometry &amp; Efficient Sequence/Field Models · Status: Baseline pinned · Stage: Growing fast</p>
   <h3><a href="trends/geometric-symmetry-inductive-priors.html">Symmetry-Preserving &amp; Geometric Priors for Molecules, Graphs &amp; 3D Fields</a></h3>
-  <p><strong>What would prove this wrong:</strong> If an unconstrained network trained with random pose augmentation matches the out-of-orientation generalization of an equivariant network using the exact same small labeled dataset, then hard symmetry constraints are not reducing the sample-support slowest step.</p>
+  <p><strong>What would prove this wrong:</strong> If an unconstrained network trained with random pose augmentation matches the out-of-orientation generalization of an equivariant network using the exact same small labeled dataset, then hard symmetry constraints are not reducing the sample-support bottleneck.</p>
   <ul><li><code>2026-11-29</code> · <strong>Baseline</strong> (Course Anchor) — Baseline mechanism pinned from Geometric Deep Learning (sample_support).</li></ul>
 </article><article class="panel watch-card" data-mat="emerging">
   <p class="eyebrow">Representation, Geometry &amp; Efficient Sequence/Field Models · Status: Baseline pinned · Stage: Early research</p>
   <h3><a href="trends/linear-operator-koopman-models.html">Operator Lifting &amp; State-Space Linearization of Nonlinear Systems</a></h3>
-  <p><strong>What would prove this wrong:</strong> If expanding the lifted coordinate dictionary fails to reduce multi-step trial error or causes fitted linear updates to diverge outside the narrow training motion path, then the chosen finite subspace does not approximately close under the dynamics.</p>
+  <p><strong>What would prove this wrong:</strong> If expanding the lifted coordinate dictionary fails to reduce multi-step trial error or causes fitted linear updates to diverge outside the narrow training trajectory, then the chosen finite subspace does not approximately close under the dynamics.</p>
   <ul><li><code>2026-11-29</code> · <strong>Baseline</strong> (Course Anchor) — Baseline mechanism pinned from Dynamical Systems (boundary_constraint).</li></ul>
 </article><article class="panel watch-card" data-mat="emerging">
   <p class="eyebrow">Collective Dynamics, Emergence &amp; Phase Transitions · Status: Baseline pinned · Stage: Early research</p>
   <h3><a href="trends/scaling-thresholds-phase-transitions.html">Critical Thresholds, Grokking &amp; Emergent Order in Large Systems</a></h3>
-  <p><strong>What would prove this wrong:</strong> If increasing grid size from 40 by 40 upward fails to sharpen the magnetization drop around T_c = 2.269—or if a 1D chain develops lasting nonzero staying true to human goals at positive temperature—then the dimensional and critical-boundary mechanism is falsified.</p>
+  <p><strong>What would prove this wrong:</strong> If increasing grid size from 40 by 40 upward fails to sharpen the magnetization drop around T_c = 2.269—or if a 1D chain develops lasting nonzero alignment at positive temperature—then the dimensional and critical-boundary mechanism is falsified.</p>
   <ul><li><code>2026-11-29</code> · <strong>Baseline</strong> (Course Anchor) — Baseline mechanism pinned from Physics &amp; Geometry (boundary_constraint).</li></ul>
 </article><article class="panel watch-card" data-mat="inflecting">
   <p class="eyebrow">Collective Dynamics, Emergence &amp; Phase Transitions · Status: Baseline pinned · Stage: Growing fast</p>
   <h3><a href="trends/multi-agent-synchronization-cascades.html">Coupled Synchronization &amp; Systemic Cascades in Networks</a></h3>
-  <p><strong>What would prove this wrong:</strong> If raising coupling K past 2/(pi*g(0)) in a dense, single-peaked population fails to lift order setting r above the 1/sqrt(N) finite-size noise floor—or if r grows linearly from zero instead of jumping above threshold—then the self-consistent feedback loop fails.</p>
+  <p><strong>What would prove this wrong:</strong> If raising coupling K past 2/(pi*g(0)) in a dense, single-peaked population fails to lift order parameter r above the 1/sqrt(N) finite-size noise floor—or if r grows linearly from zero instead of jumping above threshold—then the self-consistent feedback loop fails.</p>
   <ul><li><code>2026-11-29</code> · <strong>Baseline</strong> (Course Anchor) — Baseline mechanism pinned from Physics &amp; Geometry (feedback_or_delay).</li></ul>
 </article><article class="panel watch-card" data-mat="emerging">
   <p class="eyebrow">Collective Dynamics, Emergence &amp; Phase Transitions · Status: Baseline pinned · Stage: Early research</p>
@@ -148,39 +147,39 @@
   <ul><li><code>2026-11-29</code> · <strong>Baseline</strong> (Course Anchor) — Baseline mechanism pinned from Dynamical Systems (information).</li></ul>
 </article><article class="panel watch-card" data-mat="emerging">
   <p class="eyebrow">Scientific Discovery &amp; Structure Recovery · Status: Baseline pinned · Stage: Early research</p>
-  <h3><a href="trends/curvature-invariants-physical-models.html">Coordinate-Free Geometric Unchanging physical rules in Physics &amp; Scientific ML</a></h3>
+  <h3><a href="trends/curvature-invariants-physical-models.html">Coordinate-Free Geometric Invariants in Physics &amp; Scientific ML</a></h3>
   <p><strong>What would prove this wrong:</strong> If two neighboring straightest paths on a curved sphere keep a constant separation regardless of latitude—or if a uniform field produces nonzero relative convergence between side-by-side falling objects—then the geodesic-deviation measure of curvature is falsified.</p>
   <ul><li><code>2026-11-29</code> · <strong>Baseline</strong> (Course Anchor) — Baseline mechanism pinned from Physics &amp; Relativity (information).</li></ul>
 </article><article class="panel watch-card" data-mat="inflecting">
   <p class="eyebrow">Scientific Discovery &amp; Structure Recovery · Status: Baseline pinned · Stage: Growing fast</p>
-  <h3><a href="trends/automated-conjecture-verification.html">Topological Bookkeeping &amp; Formal Unchanging physical rule Verification</a></h3>
-  <p><strong>What would prove this wrong:</strong> If a smooth tangent arrow field on a closed sphere has zero stagnation points everywhere—or if the signed winding counts around all isolated zeros sum to any integer other than 2—then the Poincare-Hopf unchanging physical rule bookkeeping law is refuted.</p>
+  <h3><a href="trends/automated-conjecture-verification.html">Topological Bookkeeping &amp; Formal Invariant Verification</a></h3>
+  <p><strong>What would prove this wrong:</strong> If a smooth tangent arrow field on a closed sphere has zero stagnation points everywhere—or if the signed winding counts around all isolated zeros sum to any integer other than 2—then the Poincare-Hopf invariant bookkeeping law is refuted.</p>
   <ul><li><code>2026-11-29</code> · <strong>Baseline</strong> (Course Anchor) — Baseline mechanism pinned from Topology &amp; Geometry (boundary_constraint).</li></ul>
 </article><article class="panel watch-card" data-mat="inflecting">
-  <p class="eyebrow">AI-Native Coding, Specs, Test setups &amp; Verification · Status: Baseline pinned · Stage: Growing fast</p>
-  <h3><a href="trends/agent-harness-skills-vs-mcp.html">Agent Test setups, Tool Ergonomics &amp; Progressive-Disclosure Skills</a></h3>
+  <p class="eyebrow">AI-Native Coding, Specs, Harnesses &amp; Verification · Status: Baseline pinned · Stage: Growing fast</p>
+  <h3><a href="trends/agent-harness-skills-vs-mcp.html">Agent Harnesses, Tool Ergonomics &amp; Progressive-Disclosure Skills</a></h3>
   <p><strong>What would prove this wrong:</strong> If loading 100+ raw MCP tool schemas and full runbooks on every turn produced no measurable increase in word piece wait time, cost, or wrong-tool selection compared with lazy-loaded skills, progressive disclosure would fail to justify its trigger-testing overhead.</p>
   <ul><li><code>2026-11-29</code> · <strong>Baseline</strong> (Course Anchor) — CS146S Fall 2026 Weeks 1-3 + Lab 2: 120 always-on MCP schemas consume 22,800 word pieces/turn vs. 3,780 word pieces with progressive-disclosure skills.</li></ul>
 </article><article class="panel watch-card" data-mat="deploying">
-  <p class="eyebrow">AI-Native Coding, Specs, Test setups &amp; Verification · Status: Strengthening · Stage: Used in products</p>
+  <p class="eyebrow">AI-Native Coding, Specs, Harnesses &amp; Verification · Status: Strengthening · Stage: Used in products</p>
   <h3><a href="trends/context-engineering-authority-maps.html">Context Engineering, Spec-Driven Dev &amp; Authority Maps</a></h3>
   <p><strong>What would prove this wrong:</strong> If coding agents reliably ignored stale AGENTS.md rules in favor of newer ADRs without an Authority Map, or if bare prompts matched one-page specs in architectural consistency, explicit authority hierarchies and specs would be redundant.</p>
   <ul><li><code>2026-11-29</code> · <strong>Baseline</strong> (Course Anchor) — CS146S Fall 2026 Week 6 Switchyard repo: AGENTS.md/README contradict accepted ADR-0008/0009; Authority Map lifts accuracy from 13.6% to 90.8% in Lab 1.</li><li><code>2026-11-30</code> · <strong>Supports</strong> (Course Anchor) — Bet #7 prototype authority_map_linter.py automatically caught 8 real stale-doc conflicts across Switchyard AGENTS.md, CLAUDE.md, and README.md vs. accepted ADR-0009.</li></ul>
 </article><article class="panel watch-card" data-mat="bottlenecked">
-  <p class="eyebrow">AI-Native Coding, Specs, Test setups &amp; Verification · Status: Baseline pinned · Stage: Blocked by a hard limit</p>
-  <h3><a href="trends/agentic-code-review-understanding-bottleneck.html">Multi-step automated Code Review, Security Noise &amp; The Understanding Slowest step</a></h3>
-  <p><strong>What would prove this wrong:</strong> If uncalibrated LLM security scanners ran repeatably with under 5% false positives and doubling AI PR volume did not increase human review wait times or escaped defects, verification and understanding would not be the slowest step.</p>
+  <p class="eyebrow">AI-Native Coding, Specs, Harnesses &amp; Verification · Status: Baseline pinned · Stage: Blocked by a hard limit</p>
+  <h3><a href="trends/agentic-code-review-understanding-bottleneck.html">Multi-step automated Code Review, Security Noise &amp; The Understanding Bottleneck</a></h3>
+  <p><strong>What would prove this wrong:</strong> If uncalibrated LLM security scanners ran deterministically with under 5% false positives and doubling AI PR volume did not increase human review wait times or escaped defects, verification and understanding would not be the bottleneck.</p>
   <ul><li><code>2026-11-29</code> · <strong>Baseline</strong> (Course Anchor) — CS146S Weeks 6-7 studies: Faros (+98% merged PRs, +91% PR review time) and Semgrep (46 real flaws at 82-86% FP rate &amp; non-determinism across 11 OSS repos).</li></ul>
 </article><article class="panel watch-card" data-mat="bottlenecked">
-  <p class="eyebrow">AI-Native Coding, Specs, Test setups &amp; Verification · Status: Baseline pinned · Stage: Blocked by a hard limit</p>
+  <p class="eyebrow">AI-Native Coding, Specs, Harnesses &amp; Verification · Status: Baseline pinned · Stage: Blocked by a hard limit</p>
   <h3><a href="trends/coding-evals-contamination-private-benchmarks.html">Coding Evals, Benchmark Contamination &amp; Private Repo Regression Suites</a></h3>
   <p><strong>What would prove this wrong:</strong> If scores on static public coding leaderboards predicted private internal PR merge rates without git-history sanitization or verifier audits, private and live evaluation suites would be redundant.</p>
   <ul><li><code>2026-11-30</code> · <strong>Baseline</strong> (Course Anchor) — OpenAI retired SWE-bench Verified (Feb 2026, 59.4% flawed tests); Epoch (&gt;20%) &amp; DeepSWE (32%) found SWE-bench Pro verifier errors; METR showed ~50% passing PRs unmergeable.</li></ul>
 </article><article class="panel watch-card" data-mat="emerging">
-  <p class="eyebrow">AI-Native Coding, Specs, Test setups &amp; Verification · Status: Strengthening · Stage: Early research</p>
+  <p class="eyebrow">AI-Native Coding, Specs, Harnesses &amp; Verification · Status: Strengthening · Stage: Early research</p>
   <h3><a href="trends/formal-verification-types-neuro-symbolic-code.html">Formal Verification, Strong Types &amp; Neuro-Symbolic Synthesis (Test-checked coding)</a></h3>
-  <p><strong>What would prove this wrong:</strong> If LLM-generated proofs routinely passed Dafny/Verus/Lean checking while violating the stated unchanging physical rule, or if formal spec authoring always cost more than production outage risk in critical modules, test-checked coding would not pay off.</p>
-  <ul><li><code>2026-11-30</code> · <strong>Baseline</strong> (Course Anchor) — Test-checked coding benchmark (2025-2026) measured 82% Dafny, 44% Verus/Rust, 27% Lean 4 off-the-shelf LLM proof synthesis; Nov 2026 Dafny workflow verified 37 complex graph step-by-step rules.</li><li><code>2026-11-30</code> · <strong>Supports</strong> (Course Anchor) — Bet #8 prototype property_oracle_cage.py caught 174 silent delivery losses &amp; 251 ID violations in Release-1 across 500 traces with 0 false positives on compliant Release-2.2.</li></ul>
+  <p><strong>What would prove this wrong:</strong> If LLM-generated proofs routinely passed Dafny/Verus/Lean checking while violating the stated invariant, or if formal spec authoring always cost more than production outage risk in critical modules, test-checked coding would not pay off.</p>
+  <ul><li><code>2026-11-30</code> · <strong>Baseline</strong> (Course Anchor) — Test-checked coding benchmark (2025-2026) measured 82% Dafny, 44% Verus/Rust, 27% Lean 4 off-the-shelf LLM proof synthesis; Nov 2026 Dafny workflow verified 37 complex graph algorithms.</li><li><code>2026-11-30</code> · <strong>Supports</strong> (Course Anchor) — Bet #8 prototype property_oracle_cage.py caught 174 silent delivery losses &amp; 251 ID violations in Release-1 across 500 traces with 0 false positives on compliant Release-2.2.</li></ul>
 </article><article class="panel watch-card" data-mat="deploying">
   <p class="eyebrow">Efficient AI Systems, Compression &amp; Hardware Co-Design · Status: Baseline pinned · Stage: Used in products</p>
   <h3><a href="trends/outlier-aware-low-bit-quantization.html">Outlier-Aware Low-Bit Number Packing (AWQ, Scale-balancing rounding &amp; SVDQuant)</a></h3>
@@ -204,7 +203,7 @@
 </article><article class="panel watch-card" data-mat="bottlenecked">
   <p class="eyebrow">Efficient AI Systems, Compression &amp; Hardware Co-Design · Status: Baseline pinned · Stage: Blocked by a hard limit</p>
   <h3><a href="trends/structured-nm-sparsity-and-hardware-pruning.html">Structured 2:4 N:M Sparsity &amp; Hardware-Aligned Pruning</a></h3>
-  <p><strong>What would prove this wrong:</strong> If a standard GPU runs a 50% randomly pruned matrix faster than a 2:4 structured matrix of equal size without custom sparse hardware, then irregular indexing is not the slowest step.</p>
+  <p><strong>What would prove this wrong:</strong> If a standard GPU runs a 50% randomly pruned matrix faster than a 2:4 structured matrix of equal size without custom sparse hardware, then irregular indexing is not the bottleneck.</p>
   <ul><li><code>2026-11-30</code> · <strong>Baseline</strong> (Course Anchor) — Baseline anchor from MIT 6.5940 Fall 2026 Lectures 3-4 (pruning granularities, AMC/NetAdapt, EIE, 2:4 sparse MMA).</li></ul>
 </article><article class="panel watch-card" data-mat="deploying">
   <p class="eyebrow">Efficient AI Systems, Compression &amp; Hardware Co-Design · Status: Strengthening · Stage: Used in products</p>
@@ -228,12 +227,12 @@
   <ul><li><code>2026-11-30</code> · <strong>Baseline</strong> (Course Anchor) — Baseline anchor from MIT 6.5940 Fall 2026 Lectures 16-18 (EfficientViT-SAM, DC-AE, SANA, Sparse VideoGen, Radial Attention, SVDQuant).</li><li><code>2025-07-01</code> · <strong>Supports</strong> (University research) — EPDServe (ICML 2025) extends disaggregation to Encode-Prompt-reading and word-writing workflows for multimodal serving alongside MIT HAN Lab SANA/DC-AE/Radial Attention.</li></ul>
 </article><article class="panel watch-card" data-mat="inflecting">
   <p class="eyebrow">Efficient AI Systems, Compression &amp; Hardware Co-Design · Status: Baseline pinned · Stage: Growing fast</p>
-  <h3><a href="trends/matrix-orthogonalized-optimization-muon.html">Matrix-Orthogonalized Tuning (Muon &amp; Spectral Steepest Descent)</a></h3>
+  <h3><a href="trends/matrix-orthogonalized-optimization-muon.html">Matrix-Orthogonalized Optimization (Muon &amp; Spectral Steepest Descent)</a></h3>
   <p><strong>What would prove this wrong:</strong> Train an ill-conditioned matrix regression loss whose singular values span 1000x using AdamW and Newton-Schulz Muon at matched step budgets; if Muon fails to equalize progress across small singular modes, the explanation is falsified.</p>
   <ul><li><code>2026-12-03</code> · <strong>Baseline</strong> (Course Anchor) — Baseline mechanism pinned from Deep Learning Foundations (boundary_constraint): Newton-Schulz matrix orthogonalization equalizes singular-value updates (~2x FLOP savings in arXiv:2502.16982).</li></ul>
 </article><article class="panel watch-card" data-mat="deploying">
   <p class="eyebrow">World Models in Production: Driving, Scientific &amp; Digital Simulators · Status: Strengthening · Stage: Used in products</p>
-  <h3><a href="trends/autonomous-driving-neural-world-simulators.html">Autonomous Driving Neural Simulators &amp; What-if Long-Tail Testing</a></h3>
+  <h3><a href="trends/autonomous-driving-neural-world-simulators.html">Autonomous Driving Neural Simulators &amp; Counterfactual Long-Tail Testing</a></h3>
   <p><strong>What would prove this wrong:</strong> If a planner validated on synthetic rare-event step-by-step trials fails at the same rate on real closed-track staged hazards as a planner tested only on historical log replay—or if generated LiDAR returns contradict physical occlusion geometry—then the neural simulator is not closing the long-tail validation gap.</p>
   <ul><li><code>2026-11-29</code> · <strong>Baseline</strong> (Course Anchor) — Baseline mechanism pinned from Frontier Signal Atlas (sample_support).</li><li><code>2026-02-24</code> · <strong>Supports</strong> (Research labs) — NVIDIA Cosmos-Predict2.5 (arXiv:2511.00062) scales flow-based WFM pretraining to 200M curated clips with RL post-training and 3.5x smaller Cosmos-Transfer2.5 for Sim2Real driving and robotics.</li></ul>
 </article><article class="panel watch-card" data-mat="deploying">
@@ -248,17 +247,17 @@
   <ul><li><code>2026-11-29</code> · <strong>Baseline</strong> (Course Anchor) — Baseline mechanism pinned from World Models (incentive_or_proxy_gap).</li></ul>
 </article><article class="panel watch-card" data-mat="bottlenecked">
   <p class="eyebrow">World-Model Evaluation, Physics Verification &amp; Deployment Economics · Status: Strengthening · Stage: Blocked by a hard limit</p>
-  <h3><a href="trends/physics-and-counterfactual-wm-evaluation.html">Physics Adherence, Control-Systems Probing &amp; What-if Evaluation</a></h3>
+  <h3><a href="trends/physics-and-counterfactual-wm-evaluation.html">Physics Adherence, Control-Systems Probing &amp; Counterfactual Evaluation</a></h3>
   <p><strong>What would prove this wrong:</strong> If models ranked highest on visual-realism leaderboards consistently rank highest on controlled real-world physics tests, per-axis command purity, and closed-loop robot success without bespoke physics benchmarks, then the visual-proxy gap is overstated.</p>
   <ul><li><code>2026-11-29</code> · <strong>Baseline</strong> (Course Anchor) — Baseline mechanism pinned from Frontier Signal Atlas (incentive_or_proxy_gap).</li><li><code>2026-06-20</code> · <strong>Supports</strong> (University research) — Physics-IQ Verified (arXiv:2606.18943) refines 57.6% of samples and 34.8% of prompts, causing Kendall&#x27;s tau = 0.46 ranking shifts across 6 video models.</li><li><code>2025-12-01</code> · <strong>Supports</strong> (University research) — WorldModelBench (arXiv:2502.20694, NeurIPS 2025) crowdsources 67K human labels across 14 frontier models, exposing mass-conservation violations missed by aesthetic benchmarks.</li><li><code>2026-12-07</code> · <strong>Supports</strong> (Course Anchor) — NVIDIA RL for Real (2026, 12 lectures / 8 repeatable Zero-GPU labs) verifies proxy-gaming and feedback-delay walls across deployment domains: unregularized RLHF hits 95.22% gibberish (0.0916 true quality) vs DISTRIBUTION-DRIFT-regularized 7.53% (0.7285), slow MLP-CC incurs 108.63 packet drops vs 0.0 for sub-ROUND-TRIP TIME Tree-CC, and 500 Hz PD + domain randomization cuts shifted-dynamics RMSE from 0.4557 to 0.1559.</li></ul>
 </article><article class="panel watch-card" data-mat="emerging">
   <p class="eyebrow">World-Model Evaluation, Physics Verification &amp; Deployment Economics · Status: Baseline pinned · Stage: Early research</p>
-  <h3><a href="trends/exact-likelihood-normalizing-flow-world-models.html">Exact-Likelihood Normalizing Flows as Guess-based World Models</a></h3>
-  <p><strong>What would prove this wrong:</strong> If an exact-likelihood normalizing-flow world model cannot beat a diffusion world model of equal setting count at detecting out-of-distribution step-by-step trial failures or scoring multimodal branching outcomes, then exact density tractability does not translate into a planning advantage.</p>
+  <h3><a href="trends/exact-likelihood-normalizing-flow-world-models.html">Exact-Likelihood Normalizing Flows as Probabilistic World Models</a></h3>
+  <p><strong>What would prove this wrong:</strong> If an exact-likelihood normalizing-flow world model cannot beat a diffusion world model of equal parameter count at detecting out-of-distribution step-by-step trial failures or scoring multimodal branching outcomes, then exact density tractability does not translate into a planning advantage.</p>
   <ul><li><code>2026-11-29</code> · <strong>Baseline</strong> (Course Anchor) — Baseline mechanism pinned from World Models (information).</li></ul>
 </article><article class="panel watch-card" data-mat="inflecting">
   <p class="eyebrow">World-Model Evaluation, Physics Verification &amp; Deployment Economics · Status: Watch drift · Stage: Growing fast</p>
-  <h3><a href="trends/world-foundation-model-data-compute-flywheels.html">World Foundation Model Data Self-feeding loops, Video Curation &amp; Compute Walls</a></h3>
+  <h3><a href="trends/world-foundation-model-data-compute-flywheels.html">World Foundation Model Data Flywheels, Video Curation &amp; Compute Walls</a></h3>
   <p><strong>What would prove this wrong:</strong> If small domain-specific simulators trained solely on in-house robot or driving logs match the physical generalization and synthetic-data value of 200M-clip pretrained World Foundation Models at lower total compute cost, then general WFM pretraining is not paying off.</p>
   <ul><li><code>2026-11-29</code> · <strong>Baseline</strong> (Course Anchor) — Baseline mechanism pinned from Frontier Signal Atlas (waiting_or_movement).</li><li><code>2025-10-15</code> · <strong>Challenges</strong> (University research) — WorldScore (arXiv:2504.00983, ICCV 2025) evaluates 19 open and closed world generation models across 3,000 static and dynamic scenes, exposing persistent controllability and dynamics gaps.</li></ul>
 </article><article class="panel watch-card" data-mat="inflecting">
@@ -284,7 +283,7 @@
 </article><article class="panel watch-card" data-mat="bottlenecked">
   <p class="eyebrow">Full-loop AI Agents: RL Systems, Verticals, Safety &amp; Trust · Status: Baseline pinned · Stage: Blocked by a hard limit</p>
   <h3><a href="trends/agentic-sandboxing-credentials-monitoring.html">Multi-step automated Security: Sandboxing, Credential Isolation &amp; Runtime Monitors</a></h3>
-  <p><strong>What would prove this wrong:</strong> If system-prompt safety rules achieved 0% violation rates across context compaction, indirect prompt injection, and adversarial tasks, locked test rooms and runtime monitors would add pure overhead.</p>
+  <p><strong>What would prove this wrong:</strong> If system-prompt safety rules achieved 0% violation rates across context compaction, indirect prompt injection, and adversarial tasks, sandboxes and runtime monitors would add pure overhead.</p>
   <ul><li><code>2026-11-30</code> · <strong>Baseline</strong> (Course Anchor) — Baseline anchor from CMU 11-768 Fall 2026 covering Multi-step automated Security: Sandboxing, Credential Isolation &amp; Runtime Monitors.</li></ul>
 </article><article class="panel watch-card" data-mat="emerging">
   <p class="eyebrow">Full-loop AI Agents: RL Systems, Verticals, Safety &amp; Trust · Status: Baseline pinned · Stage: Early research</p>
@@ -299,7 +298,7 @@
 </article><article class="panel watch-card" data-mat="emerging">
   <p class="eyebrow">Autonomous Software Factories, Operations &amp; Economics · Status: Baseline pinned · Stage: Early research</p>
   <h3><a href="trends/background-agents-software-factories.html">Background Agents, Loop Engineering &amp; Software Factories</a></h3>
-  <p><strong>What would prove this wrong:</strong> If open-loop background agents without isolated runtime execution or immutable test test setups achieved the same OSS PR merge rates as loop-engineered sandboxed factories, feedback cages would not drive convergence.</p>
+  <p><strong>What would prove this wrong:</strong> If open-loop background agents without isolated runtime execution or immutable test harnesses achieved the same OSS PR merge rates as loop-engineered sandboxed factories, feedback cages would not drive convergence.</p>
   <ul><li><code>2026-11-29</code> · <strong>Baseline</strong> (Course Anchor) — CS146S Fall 2026 Weeks 8-10 + Lab 4: 10-step open-loop success collapses to 18.5% at 15% fault rate vs. 99.5% immutable verifier cage (9.8% false-green if tests tamperable).</li></ul>
 </article><article class="panel watch-card" data-mat="deploying">
   <p class="eyebrow">Autonomous Software Factories, Operations &amp; Economics · Status: Baseline pinned · Stage: Used in products</p>
@@ -320,7 +319,7 @@
   <p class="eyebrow">Autonomous Software Factories, Operations &amp; Economics · Status: Baseline pinned · Stage: Blocked by a hard limit</p>
   <h3><a href="trends/agentic-supply-chain-sandboxing-governance.html">Multi-step automated Supply-Chain Security: MCP Tool Poisoning &amp; MicroVM Sandboxing</a></h3>
   <p><strong>What would prove this wrong:</strong> If model-level instruction hierarchy training blocked 100% of MCP tool-poisoning, rug-pull, and indirect prompt-injection attacks across benchmarks like MCPTox and Log-To-Leak, OS sandboxing and schema pinning would be unnecessary.</p>
-  <ul><li><code>2026-11-30</code> · <strong>Baseline</strong> (Course Anchor) — Unchanging physical rule Labs SSH-key exfiltration, Trail of Bits line jumping, OWASP MCP03:2025, MCPTox, and Log-To-Leak (arXiv:2610.36108) expose connect-vs-runtime MCP tool poisoning.</li></ul>
+  <ul><li><code>2026-11-30</code> · <strong>Baseline</strong> (Course Anchor) — Invariant Labs SSH-key exfiltration, Trail of Bits line jumping, OWASP MCP03:2025, MCPTox, and Log-To-Leak (arXiv:2610.36108) expose connect-vs-runtime MCP tool poisoning.</li></ul>
 </article><article class="panel watch-card" data-mat="deploying">
   <p class="eyebrow">AI Infrastructure, Distributed Training &amp; Running a trained model Serving · Status: Baseline pinned · Stage: Used in products</p>
   <h3><a href="trends/disaggregated-prefill-decode-kv-fabrics.html">Disaggregated Prompt-reading and word-writing Serving &amp; Saved Prompt Memory Fabrics</a></h3>
@@ -354,55 +353,55 @@
 </article><article class="panel watch-card" data-mat="inflecting">
   <p class="eyebrow">AI for Science, Bio/Drug Discovery &amp; Materials Automation · Status: Baseline pinned · Stage: Growing fast</p>
   <h3><a href="trends/biomolecular-structure-and-de-novo-protein-design.html">Biomolecular Structure Prediction &amp; De Novo Protein Design</a></h3>
-  <p><strong>What would prove this wrong:</strong> If in-silico structure confidence scores predicted real wet-lab binding affinity, expression, and human toxicity with &gt;95% precision without physical assays, wet-lab screening choke points would disappear.</p>
+  <p><strong>What would prove this wrong:</strong> If in-silico structure confidence scores predicted real wet-lab binding affinity, expression, and human toxicity with &gt;95% precision without physical assays, wet-lab screening bottlenecks would disappear.</p>
   <ul><li><code>2026-11-30</code> · <strong>Baseline</strong> (University research) — Baseline 2024-2026 multi-lens signal for Biomolecular Structure Prediction &amp; De Novo Protein Design pinned to data/frontier-sources-2026.md.</li></ul>
 </article><article class="panel watch-card" data-mat="bottlenecked">
   <p class="eyebrow">AI for Science, Bio/Drug Discovery &amp; Materials Automation · Status: Baseline pinned · Stage: Blocked by a hard limit</p>
-  <h3><a href="trends/generative-materials-discovery-and-dft-bottlenecks.html">Generative Materials Discovery &amp; DFT/Synthesizability Choke points</a></h3>
-  <p><strong>What would prove this wrong:</strong> If &gt;80% of AI-proposed inorganic crystals synthesized cleanly on the first furnace attempt without DFT filtering or recipe iteration, verification and synthesizability would not be the slowest step.</p>
-  <ul><li><code>2026-11-30</code> · <strong>Baseline</strong> (University research) — Baseline 2024-2026 multi-lens signal for Generative Materials Discovery &amp; DFT/Synthesizability Choke points pinned to data/frontier-sources-2026.md.</li></ul>
+  <h3><a href="trends/generative-materials-discovery-and-dft-bottlenecks.html">Generative Materials Discovery &amp; DFT/Synthesizability Bottlenecks</a></h3>
+  <p><strong>What would prove this wrong:</strong> If &gt;80% of AI-proposed inorganic crystals synthesized cleanly on the first furnace attempt without DFT filtering or recipe iteration, verification and synthesizability would not be the bottleneck.</p>
+  <ul><li><code>2026-11-30</code> · <strong>Baseline</strong> (University research) — Baseline 2024-2026 multi-lens signal for Generative Materials Discovery &amp; DFT/Synthesizability Bottlenecks pinned to data/frontier-sources-2026.md.</li></ul>
 </article><article class="panel watch-card" data-mat="deploying">
   <p class="eyebrow">AI for Science, Bio/Drug Discovery &amp; Materials Automation · Status: Baseline pinned · Stage: Used in products</p>
-  <h3><a href="trends/neural-weather-climate-and-pde-surrogates.html">Neural Weather, Climate &amp; Physics PDE Fast stand-in models</a></h3>
-  <p><strong>What would prove this wrong:</strong> If purely data-driven neural fast stand-in models preserved exact energy/mass conservation and beat physics solvers on unprecedented out-of-distribution storm intensities without physics constraints, conservation boundaries would not limit them.</p>
-  <ul><li><code>2026-11-30</code> · <strong>Baseline</strong> (University research) — Baseline 2024-2026 multi-lens signal for Neural Weather, Climate &amp; Physics PDE Fast stand-in models pinned to data/frontier-sources-2026.md.</li></ul>
+  <h3><a href="trends/neural-weather-climate-and-pde-surrogates.html">Neural Weather, Climate &amp; Physics PDE Surrogates</a></h3>
+  <p><strong>What would prove this wrong:</strong> If purely data-driven neural surrogates preserved exact energy/mass conservation and beat physics solvers on unprecedented out-of-distribution storm intensities without physics constraints, conservation boundaries would not limit them.</p>
+  <ul><li><code>2026-11-30</code> · <strong>Baseline</strong> (University research) — Baseline 2024-2026 multi-lens signal for Neural Weather, Climate &amp; Physics PDE Surrogates pinned to data/frontier-sources-2026.md.</li></ul>
 </article><article class="panel watch-card" data-mat="emerging">
   <p class="eyebrow">AI for Science, Bio/Drug Discovery &amp; Materials Automation · Status: Baseline pinned · Stage: Early research</p>
   <h3><a href="trends/self-driving-wet-labs-closed-loop-synthesis.html">Self-Driving Wet Labs &amp; Closed-Loop Robotic Synthesis</a></h3>
   <p><strong>What would prove this wrong:</strong> If robotic synthesis setups spent more hours clearing jammed hardware and misreading noisy spectra than running valid assays compared with human chemists, closed-loop labs would not accelerate discovery.</p>
   <ul><li><code>2026-11-30</code> · <strong>Baseline</strong> (University research) — Baseline 2024-2026 multi-lens signal for Self-Driving Wet Labs &amp; Closed-Loop Robotic Synthesis pinned to data/frontier-sources-2026.md.</li></ul>
 </article><article class="panel watch-card" data-mat="deploying">
-  <p class="eyebrow">Data Self-feeding loops, Synthetic Data, Continual Learning &amp; Memory · Status: Baseline pinned · Stage: Used in products</p>
-  <h3><a href="trends/verifier-filtered-synthetic-data-vs-collapse.html">Verifier-Filtered Synthetic Data Self-feeding loops vs. Model Collapse</a></h3>
-  <p><strong>What would prove this wrong:</strong> If recursively training on 100% unfiltered self-generated text with zero real-data retention or external verifiers preserved tail accuracy over 10 generations, model collapse would not constrain synthetic self-feeding loops.</p>
-  <ul><li><code>2026-11-30</code> · <strong>Baseline</strong> (University research) — Baseline 2024-2026 multi-lens signal for Verifier-Filtered Synthetic Data Self-feeding loops vs. Model Collapse pinned to data/frontier-sources-2026.md.</li></ul>
+  <p class="eyebrow">Data Flywheels, Synthetic Data, Continual Learning &amp; Memory · Status: Baseline pinned · Stage: Used in products</p>
+  <h3><a href="trends/verifier-filtered-synthetic-data-vs-collapse.html">Verifier-Filtered Synthetic Data Flywheels vs. Model Collapse</a></h3>
+  <p><strong>What would prove this wrong:</strong> If recursively training on 100% unfiltered self-generated text with zero real-data retention or external verifiers preserved tail accuracy over 10 generations, model collapse would not constrain synthetic flywheels.</p>
+  <ul><li><code>2026-11-30</code> · <strong>Baseline</strong> (University research) — Baseline 2024-2026 multi-lens signal for Verifier-Filtered Synthetic Data Flywheels vs. Model Collapse pinned to data/frontier-sources-2026.md.</li></ul>
 </article><article class="panel watch-card" data-mat="emerging">
-  <p class="eyebrow">Data Self-feeding loops, Synthetic Data, Continual Learning &amp; Memory · Status: Baseline pinned · Stage: Early research</p>
+  <p class="eyebrow">Data Flywheels, Synthetic Data, Continual Learning &amp; Memory · Status: Baseline pinned · Stage: Early research</p>
   <h3><a href="trends/continual-learning-and-episodic-agent-memory.html">Continual Learning, Test-Time Training &amp; Episodic Agent Memory</a></h3>
   <p><strong>What would prove this wrong:</strong> If retaining every self-generated fast-weight or episodic memory write over 128K+ word piece streams never degraded accuracy on held-out real tasks, external write-gates like Settlement would be unnecessary.</p>
   <ul><li><code>2026-11-30</code> · <strong>Baseline</strong> (University research) — Baseline 2024-2026 multi-lens signal for Continual Learning, Test-Time Training &amp; Episodic Agent Memory pinned to data/frontier-sources-2026.md.</li></ul>
 </article><article class="panel watch-card" data-mat="bottlenecked">
-  <p class="eyebrow">Data Self-feeding loops, Synthetic Data, Continual Learning &amp; Memory · Status: Baseline pinned · Stage: Blocked by a hard limit</p>
-  <h3><a href="trends/preference-data-drift-and-data-provenance.html">Preference-Data Drift, Sycophancy &amp; Company Data Source record</a></h3>
-  <p><strong>What would prove this wrong:</strong> If raw user thumbs-up ratings never rewarded flattering wrong answers and large companies faced zero legal or privacy barriers when retraining on un-audited logs, rubric separation and data source record would be unnecessary.</p>
-  <ul><li><code>2026-11-30</code> · <strong>Baseline</strong> (University research) — Baseline 2024-2026 multi-lens signal for Preference-Data Drift, Sycophancy &amp; Company Data Source record pinned to data/frontier-sources-2026.md.</li></ul>
+  <p class="eyebrow">Data Flywheels, Synthetic Data, Continual Learning &amp; Memory · Status: Baseline pinned · Stage: Blocked by a hard limit</p>
+  <h3><a href="trends/preference-data-drift-and-data-provenance.html">Preference-Data Drift, Sycophancy &amp; Enterprise Data Source record</a></h3>
+  <p><strong>What would prove this wrong:</strong> If raw user thumbs-up ratings never rewarded flattering wrong answers and enterprises faced zero legal or privacy barriers when retraining on un-audited logs, rubric separation and data source record would be unnecessary.</p>
+  <ul><li><code>2026-11-30</code> · <strong>Baseline</strong> (University research) — Baseline 2024-2026 multi-lens signal for Preference-Data Drift, Sycophancy &amp; Enterprise Data Source record pinned to data/frontier-sources-2026.md.</li></ul>
 </article><article class="panel watch-card" data-mat="inflecting">
-  <p class="eyebrow">Preference Aggregation, Seeing inside the model &amp; Technical AI Safety · Status: Strengthening · Stage: Growing fast</p>
+  <p class="eyebrow">Preference Aggregation, Interpretability &amp; Technical AI Safety · Status: Strengthening · Stage: Growing fast</p>
   <h3><a href="trends/rlvr-vs-reward-overoptimization.html">self-checking practice Verifiable Checkers vs. Learned Reward Overoptimization</a></h3>
   <p><strong>What would prove this wrong:</strong> If an automated test suite covers only trivial happy paths, policies hack the verifier by hardcoding expected outputs instead of solving general inputs.</p>
   <ul><li><code>2026-11-30</code> · <strong>Supports</strong> (University research) — Stanford CS336 (Spring 2026) and CS329H (Autumn 2026) formalize why learned reward models collapse under unconstrained DISTRIBUTION-DRIFT drift (Goodhart overoptimization), whereas repeatable outcome verifiers eliminate style-hacking inside checkable domains.</li></ul>
 </article><article class="panel watch-card" data-mat="emerging">
-  <p class="eyebrow">Preference Aggregation, Seeing inside the model &amp; Technical AI Safety · Status: Strengthening · Stage: Early research</p>
+  <p class="eyebrow">Preference Aggregation, Interpretability &amp; Technical AI Safety · Status: Strengthening · Stage: Early research</p>
   <h3><a href="trends/pluralistic-social-choice-alignment.html">Pluralistic Social Choice &amp; Non-Transitive Human Preferences</a></h3>
   <p><strong>What would prove this wrong:</strong> When all users share single-peaked preferences along one shared axis (like lower wait time), a unique Condorcet winner exists and scalar ranking works cleanly.</p>
   <ul><li><code>2026-11-30</code> · <strong>Supports</strong> (University research) — Stanford CS329H (Autumn 2026) and MIT 14.12 Game Theory prove that aggregating conflicting voter rankings into one scalar utility runs directly into Condorcet majority cycles and Arrow&#x27;s impossibility limits.</li></ul>
 </article><article class="panel watch-card" data-mat="emerging">
-  <p class="eyebrow">Preference Aggregation, Seeing inside the model &amp; Technical AI Safety · Status: Strengthening · Stage: Early research</p>
+  <p class="eyebrow">Preference Aggregation, Interpretability &amp; Technical AI Safety · Status: Strengthening · Stage: Early research</p>
   <h3><a href="trends/superposition-saes-and-causal-patching.html">Superposition, Sparse Autoencoders &amp; Causal Activation Patching</a></h3>
   <p><strong>What would prove this wrong:</strong> If ablating a top SAE feature leaves model output unchanged while a backup circuit compensates, the isolated feature is neither necessary nor sufficient on its own.</p>
-  <ul><li><code>2026-11-30</code> · <strong>Supports</strong> (University research) — Harvard CS 2881 (Fall 2026) and Stanford CS221M establish why single-neuron inspection fails under sparse superposition and why observational linear probes must be validated by what-if activation patching.</li></ul>
+  <ul><li><code>2026-11-30</code> · <strong>Supports</strong> (University research) — Harvard CS 2881 (Fall 2026) and Stanford CS221M establish why single-neuron inspection fails under sparse superposition and why observational linear probes must be validated by counterfactual activation patching.</li></ul>
 </article><article class="panel watch-card" data-mat="bottlenecked">
-  <p class="eyebrow">Preference Aggregation, Seeing inside the model &amp; Technical AI Safety · Status: Strengthening · Stage: Blocked by a hard limit</p>
+  <p class="eyebrow">Preference Aggregation, Interpretability &amp; Technical AI Safety · Status: Strengthening · Stage: Blocked by a hard limit</p>
   <h3><a href="trends/defense-in-depth-and-elicitation-evals.html">Defense-in-Depth Capability Locks &amp; Adversarial Elicitation Evals</a></h3>
   <p><strong>What would prove this wrong:</strong> If all safety layers rely on the exact same base model without repeatable tool boundaries, one shared adversarial string bypasses every layer together.</p>
   <ul><li><code>2026-11-30</code> · <strong>Supports</strong> (University research) — Harvard CS 2881 (Fall 2026) shows that single-stream instruction/data mixing makes prompt injection structurally impossible to solve by refusal follow-up tuning alone, requiring repeatable capability boundaries and elicitation evals.</li></ul>
@@ -424,8 +423,8 @@
 </article><article class="panel watch-card" data-mat="deploying">
   <p class="eyebrow">Flow Matching, SDEs &amp; Contact-Rich Embodied Robotics · Status: Strengthening · Stage: Used in products</p>
   <h3><a href="trends/energy-shaping-lyapunov-and-direct-collocation.html">Underactuated Energy Shaping, Lyapunov ROAs &amp; Direct Collocation</a></h3>
-  <p><strong>What would prove this wrong:</strong> If real hardware friction or payload mass differs sharply from the equations, the certified Lyapunov basin shrinks and motion paths can escape the safe rim.</p>
-  <ul><li><code>2026-11-30</code> · <strong>Supports</strong> (University research) — MIT 6.8210 and Stanford AA203 show how torque-limited systems exploit natural dynamics via energy shaping, plan long motion paths via sparse direct collocation, and certify whole regions of attraction with Lyapunov bowls.</li></ul>
+  <p><strong>What would prove this wrong:</strong> If real hardware friction or payload mass differs sharply from the equations, the certified Lyapunov basin shrinks and trajectories can escape the safe rim.</p>
+  <ul><li><code>2026-11-30</code> · <strong>Supports</strong> (University research) — MIT 6.8210 and Stanford AA203 show how torque-limited systems exploit natural dynamics via energy shaping, plan long trajectories via sparse direct collocation, and certify whole regions of attraction with Lyapunov bowls.</li></ul>
 </article><article class="panel watch-card" data-mat="deploying">
   <p class="eyebrow">Information Theory, Convex Duality &amp; Causal-Bayesian Rigor · Status: Strengthening · Stage: Used in products</p>
   <h3><a href="trends/shannon-coding-limits-and-llm-compression.html">Shannon Coding Floors, DISTRIBUTION-DRIFT Mismatch &amp; Subword Piece Compression</a></h3>
@@ -473,7 +472,7 @@
   <ul><li><code>2026-11-29</code> · <strong>Baseline</strong> (Course Anchor) — Baseline mechanism pinned from Multimodal AI (information).</li><li><code>2026-11-08</code> · <strong>Supports</strong> (Research labs) — Scaling Laws for Multimodal Data Mixtures (arXiv:2610.14423, Nov 2026) and Toward Native Multimodal Modeling (arXiv:2605.25343) show native early/mid-fusion mixtures require explicit mixture balancing across modalities to avoid single-stream dominance.</li></ul>
 </article><article class="panel watch-card" data-mat="bottlenecked">
   <p class="eyebrow">Multimodal Grounding, Fusion &amp; New-Sense Intelligence · Status: Strengthening · Stage: Blocked by a hard limit</p>
-  <h3><a href="trends/cross-modal-alignment-fission-grounding.html">Cross-Modal Staying true to human goals, Representation Fission &amp; Compositional Binding</a></h3>
+  <h3><a href="trends/cross-modal-alignment-fission-grounding.html">Cross-Modal Alignment, Representation Fission &amp; Compositional Binding</a></h3>
   <p><strong>What would prove this wrong:</strong> If standard CLIP or SigLIP dual-encoders trained without fission or hard compositional negatives closed Swap-vs-Confusion binding gaps and retained single-stream diagnostic cues never mentioned in captions, the multi-view redundancy trap would be refuted.</p>
   <ul><li><code>2026-11-29</code> · <strong>Baseline</strong> (Course Anchor) — Baseline mechanism pinned from Multimodal AI (information).</li><li><code>2026-09-25</code> · <strong>Supports</strong> (University research) — Auto-Comp (arXiv:2602.02043v2) evaluated 25+ VLMs (CLIP, SigLIP, SigLIP2, frontier MLLMs up to 122B) and found universal Swap-vs-Confusion compositional binding gaps even when simple Swap errors shrink.</li></ul>
 </article><article class="panel watch-card" data-mat="inflecting">
@@ -484,8 +483,8 @@
 </article><article class="panel watch-card" data-mat="deploying">
   <p class="eyebrow">Multimodal Grounding, Fusion &amp; New-Sense Intelligence · Status: Watch drift · Stage: Used in products</p>
   <h3><a href="trends/flow-matching-multimodal-generation.html">Rectified Flow Matching &amp; Unified Multimodal Generation</a></h3>
-  <p><strong>What would prove this wrong:</strong> If curved diffusion paths matched straight rectified flow endpoint fidelity at 4 Euler steps, or if raw pixel-space models matched compact internal flow speed and quality at equal compute, motion path straightness and compact internal compression would not be the drivers.</p>
-  <ul><li><code>2026-11-29</code> · <strong>Baseline</strong> (Course Anchor) — Baseline mechanism pinned from Multimodal AI (waiting_or_movement).</li><li><code>2026-10-17</code> · <strong>Challenges</strong> (University research) — Temporal-aware Flow Matching (PMLR 306, 2026) and CorrFlow (arXiv:2610.24750, Oct 2026) show billion-setting video flow models still violate basic physical laws (missing water splashes, body deformations) without explicit temporal correlation training.</li></ul>
+  <p><strong>What would prove this wrong:</strong> If curved diffusion paths matched straight rectified flow endpoint fidelity at 4 Euler steps, or if raw pixel-space models matched compact internal flow speed and quality at equal compute, trajectory straightness and compact internal compression would not be the drivers.</p>
+  <ul><li><code>2026-11-29</code> · <strong>Baseline</strong> (Course Anchor) — Baseline mechanism pinned from Multimodal AI (waiting_or_movement).</li><li><code>2026-10-17</code> · <strong>Challenges</strong> (University research) — Temporal-aware Flow Matching (PMLR 306, 2026) and CorrFlow (arXiv:2610.24750, Oct 2026) show billion-parameter video flow models still violate basic physical laws (missing water splashes, body deformations) without explicit temporal correlation training.</li></ul>
 </article><article class="panel watch-card" data-mat="inflecting">
   <p class="eyebrow">Multimodal Grounding, Fusion &amp; New-Sense Intelligence · Status: Strengthening · Stage: Growing fast</p>
   <h3><a href="trends/multimodal-rlvr-explainability-safety.html">Multimodal self-checking practice, Grounded Explainability &amp; Cross-Modal Jailbreaks</a></h3>

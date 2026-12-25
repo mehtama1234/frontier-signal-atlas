@@ -21,7 +21,7 @@
       "layout": "title",
       "kicker": "Deep Dive",
       "title": "Exact Pass-or-Fail Checks Keep Reasoning Tied to Reality",
-      "subtitle": "*AtlasOS Architecture Brief*",
+      "subtitle": "*AtlasOS System design Brief*",
       "bullets": [],
       "visual": {
         "kind": "iso25d_pillar",
@@ -222,5 +222,5 @@
       "inspection_scope": "complete_source_read"
     }
   ],
-  "opening": "**Review Gate:** `review_status: draft_awaiting_meaning_review` · `claims_allowed: false`"
+  "opening": "This talk explains what goes wrong when an AI program is scored by a judge that can be fooled. It is written for research leads and evaluation teams, with or without a technical background."
 }

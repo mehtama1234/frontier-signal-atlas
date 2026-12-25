@@ -17,14 +17,4 @@ Ready-to-present slide decks covering where modern AI, chips, robotics, software
 
 - [Frontier Signal Atlas: Product Pitch for Investors and Companies](deck-06-investor-and-enterprise-pitch.md)
 
-| [Hard Tool Permission Checks Beat Internal Model Monitors for Live Safety](deck-08-hard-tool-locks-for-live-ai-safety.md) | Hard Safety & Physics Rules |
-
-| [Automated Agents Copying Shared Signals Trigger Sudden Market Swings](deck-09-stopping-agent-crowd-cascades.md) | Wrong Scorecard |
-
-| [Group-Averaged Slice Checks and Majority-Vote Logs Stop False Alarms and Double Writes](deck-10-slice-checks-and-majority-vote-logs.md) | Missing Facts |
-
-| [Five Reusable Building Blocks Turn Fragile AI Demos Into Reliable Systems](deck-11-platform-architecture-and-modular-building-blocks.md) | Hard Safety & Physics Rules |
-
-| [Where Modern AI Is Headed (2026–2031): Six Waves, Subtrends, and What Breaks Next](deck-12-field-outlook-trends-subtrends-keynote.md) | Missing Facts |
-
 *Drafts under human review.*

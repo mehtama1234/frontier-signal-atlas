@@ -13,6 +13,8 @@
 | [04-investor-and-enterprise-pitch-deck.md](./04-investor-and-enterprise-pitch-deck.md) | 15.96 | 24 | YES | YES | 0 | 0 | 0 | 0 | **PASS** |
 | [05-frontier-startup-whitespace-and-patent-deck.md](./05-frontier-startup-whitespace-and-patent-deck.md) | 17.31 | 32 | YES | YES | 0 | 0 | 0 | 0 | **PASS** |
 | [05-startup-landscape-whitespace-and-patent-whitepaper.md](./05-startup-landscape-whitespace-and-patent-whitepaper.md) | 17.33 | 32 | YES | YES | 0 | 0 | 0 | 0 | **PASS** |
+| [06-platform-architecture-modular-blocks-and-field-outlook-keynote.md](./06-platform-architecture-modular-blocks-and-field-outlook-keynote.md) | 18.03 | 29 | YES | YES | 0 | 0 | 0 | 0 | **PASS** |
+| [06-platform-architecture-modular-blocks-and-field-outlook-whitepaper.md](./06-platform-architecture-modular-blocks-and-field-outlook-whitepaper.md) | 18.47 | 34 | YES | YES | 0 | 0 | 0 | 0 | **PASS** |
 | [topic-01-test_time_compute_and_self_improvement.md](./topic-01-test_time_compute_and_self_improvement.md) | 17.66 | 29 | YES | YES | 0 | 0 | 0 | 0 | **PASS** |
 | [topic-02-strategic_agents_and_market_mechanisms.md](./topic-02-strategic_agents_and_market_mechanisms.md) | 16.59 | 29 | YES | YES | 0 | 0 | 0 | 0 | **PASS** |
 | [topic-03-physical_ai_control_and_world_models.md](./topic-03-physical_ai_control_and_world_models.md) | 18.19 | 29 | YES | YES | 0 | 0 | 0 | 0 | **PASS** |
