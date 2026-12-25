@@ -245,7 +245,7 @@
       "layout": "north_stars",
       "kicker": "Architecture Blueprint",
       "title": "Five Platform Plans Turn the Six Limits Into Checkable Software",
-      "subtitle": "*System Architecture*",
+      "subtitle": "*System System design*",
       "bullets": [
         "AtlasOS links every paper and trend to its exact source file with a SHA-256 fingerprint and holds claims until human review.",
         "FabricOS cuts memory waiting time using compact numbers, tight memory packing, and grouped serving.",
@@ -285,7 +285,7 @@
       "title": "Explicit Scope Limits Keep Every Claim Honest",
       "subtitle": "*What This Keynote Does Not Claim*",
       "bullets": [
-        "Laptop simulations test cause-and-effect mechanisms, not production cluster throughput.",
+        "Laptop simulations test cause-and-effect mechanisms, not production cluster output speed.",
         "All findings keep `review_status: draft_awaiting_meaning_review` and `claims_allowed: false` until human review.",
         "No private model weights, customer logs, or unverified future dates are claimed.",
         "Every explanation includes a concrete disproof test that can overturn it on new evidence."
@@ -304,8 +304,8 @@
       "title": "Six Questions to Diagnose Any AI Plan Before Building",
       "subtitle": "*Key Takeaway*",
       "bullets": [
-        "Name the real bottleneck: missing facts, memory speed, feedback delay, sample gaps, hard safety rules, or loose graders.",
-        "Match the fix directly to that bottleneck instead of defaulting to a larger base model.",
+        "Name the real slowest step: missing facts, memory speed, feedback delay, sample gaps, hard safety rules, or loose graders.",
+        "Match the fix directly to that slowest step instead of defaulting to a larger base model.",
         "Require an exact pass-or-fail test and a hard tool permission boundary before touching live systems.",
         "Log every failed run so real-world mistakes strengthen the next version."
       ],

@@ -1,13 +1,13 @@
 {
-  "generated_utc": "2026-12-25 09:21 UTC",
-  "repo_count": 44,
+  "generated_utc": "2026-12-25 09:23 UTC",
+  "repo_count": 41,
   "total_linkedin_posts": 222,
-  "total_labs": 386,
-  "total_packets": 377,
+  "total_labs": 362,
+  "total_packets": 353,
   "repos": [
     {
       "slug": "mit-65940-efficient-ai-concepts-research",
-      "title": "MIT 65940 Efficient Ai",
+      "title": "MIT 6.5940 Efficient AI",
       "github_url": "https://github.com/mehtama1234/mit-65940-efficient-ai-concepts-research",
       "packet_count": 12,
       "lab_count": 12,
@@ -81,7 +81,7 @@
     },
     {
       "slug": "berkeley-ee290-scalable-ai-concepts-research",
-      "title": "Berkeley Ee290 Scalable Ai",
+      "title": "UC Berkeley EE290 Scalable AI",
       "github_url": "https://github.com/mehtama1234/berkeley-ee290-scalable-ai-concepts-research",
       "packet_count": 12,
       "lab_count": 13,
@@ -113,7 +113,7 @@
     },
     {
       "slug": "gpu-compute-financing-neoclouds-concepts-research",
-      "title": "Gpu Compute Financing Neoclouds",
+      "title": "GPU Compute Financing Neoclouds",
       "github_url": "https://github.com/mehtama1234/gpu-compute-financing-neoclouds-concepts-research",
       "packet_count": 12,
       "lab_count": 12,
@@ -131,7 +131,7 @@
     },
     {
       "slug": "jax-ml-scaling-book-concepts-research",
-      "title": "Jax Ml Scaling Book",
+      "title": "JAX Ml Scaling Book",
       "github_url": "https://github.com/mehtama1234/jax-ml-scaling-book-concepts-research",
       "packet_count": 12,
       "lab_count": 12,
@@ -254,7 +254,7 @@
     },
     {
       "slug": "upenn-cis6280-world-models-concepts-research",
-      "title": "UPENN Cis6280 World Models",
+      "title": "UPenn Cis6280 World Models",
       "github_url": "https://github.com/mehtama1234/upenn-cis6280-world-models-concepts-research",
       "packet_count": 8,
       "lab_count": 8,
@@ -304,22 +304,6 @@
       "has_sota_atlas": false
     },
     {
-      "slug": "cmu-11868-llm-systems-inference-concepts-research",
-      "title": "CMU 11868 LLM Systems Inference",
-      "github_url": "https://github.com/mehtama1234/cmu-11868-llm-systems-inference-concepts-research",
-      "packet_count": 8,
-      "lab_count": 8,
-      "linkedin_posts": 0,
-      "frontier_briefs": 6,
-      "notebooklm_files": 26,
-      "plate_count": 0,
-      "surfaces": {
-        "portal": "https://mehtama1234.github.io/cmu-11868-llm-systems-inference-concepts-research/index.html",
-        "workbench": "https://mehtama1234.github.io/cmu-11868-llm-systems-inference-concepts-research/learn.html"
-      },
-      "has_sota_atlas": true
-    },
-    {
       "slug": "d2l-dive-into-deep-learning-concepts-research",
       "title": "D2L Dive Into Deep Learning",
       "github_url": "https://github.com/mehtama1234/d2l-dive-into-deep-learning-concepts-research",
@@ -336,23 +320,8 @@
       "has_sota_atlas": false
     },
     {
-      "slug": "google-deepmind-scaling-book-concepts-research",
-      "title": "Google Deepmind Scaling Book",
-      "github_url": "https://github.com/mehtama1234/google-deepmind-scaling-book-concepts-research",
-      "packet_count": 8,
-      "lab_count": 8,
-      "linkedin_posts": 0,
-      "frontier_briefs": 0,
-      "notebooklm_files": 26,
-      "plate_count": 0,
-      "surfaces": {
-        "workbench": "https://mehtama1234.github.io/google-deepmind-scaling-book-concepts-research/learn.html"
-      },
-      "has_sota_atlas": false
-    },
-    {
       "slug": "nvidia-rl-for-real-concepts-research",
-      "title": "Nvidia Rl For Real",
+      "title": "Nvidia RL For Real",
       "github_url": "https://github.com/mehtama1234/nvidia-rl-for-real-concepts-research",
       "packet_count": 8,
       "lab_count": 8,
@@ -365,22 +334,6 @@
         "workbench": "https://mehtama1234.github.io/nvidia-rl-for-real-concepts-research/learn.html"
       },
       "has_sota_atlas": false
-    },
-    {
-      "slug": "small-language-models-production-serving-concepts-research",
-      "title": "Small Language Models Production Serving",
-      "github_url": "https://github.com/mehtama1234/small-language-models-production-serving-concepts-research",
-      "packet_count": 8,
-      "lab_count": 8,
-      "linkedin_posts": 0,
-      "frontier_briefs": 6,
-      "notebooklm_files": 26,
-      "plate_count": 0,
-      "surfaces": {
-        "portal": "https://mehtama1234.github.io/small-language-models-production-serving-concepts-research/index.html",
-        "workbench": "https://mehtama1234.github.io/small-language-models-production-serving-concepts-research/learn.html"
-      },
-      "has_sota_atlas": true
     },
     {
       "slug": "stanford-aa203-optimal-learning-control-concepts-research",
@@ -555,7 +508,7 @@
     },
     {
       "slug": "lmu-physics-course-concepts-research",
-      "title": "Lmu Physics Course",
+      "title": "LMU Physics Course",
       "github_url": "https://github.com/mehtama1234/lmu-physics-course-concepts-research",
       "packet_count": 8,
       "lab_count": 6,
@@ -655,7 +608,7 @@
     },
     {
       "slug": "mit-64210-robotic-manipulation-concepts-research",
-      "title": "MIT 64210 Robotic Manipulation",
+      "title": "MIT 6.4210 Robotic Manipulation",
       "github_url": "https://github.com/mehtama1234/mit-64210-robotic-manipulation-concepts-research",
       "packet_count": 6,
       "lab_count": 6,
@@ -671,7 +624,7 @@
     },
     {
       "slug": "mit-65840-distributed-systems-concepts-research",
-      "title": "MIT 65840 Distributed Systems",
+      "title": "MIT 6.5840 Distributed Systems",
       "github_url": "https://github.com/mehtama1234/mit-65840-distributed-systems-concepts-research",
       "packet_count": 6,
       "lab_count": 6,
@@ -687,7 +640,7 @@
     },
     {
       "slug": "mit-68210-underactuated-robotics-concepts-research",
-      "title": "MIT 68210 Underactuated Robotics",
+      "title": "MIT 6.8210 Underactuated Robotics",
       "github_url": "https://github.com/mehtama1234/mit-68210-underactuated-robotics-concepts-research",
       "packet_count": 6,
       "lab_count": 6,

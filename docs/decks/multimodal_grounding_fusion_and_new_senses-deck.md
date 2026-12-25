@@ -138,7 +138,7 @@ review_status: draft_awaiting_meaning_review
 - **Problem:** Equal-weight forecast models treat costly shortages and cheap buffers identically, failing once opaque commands meet human operators.
 - **What Changes:** Train directly on real action costs, mirror policies into short readable rule trees, and uncouple conflicting hardware goals.
 - **Concrete Math:** Missing a hospital bed costs $10,000 while keeping one spare bed costs $100 (100-to-1); squared error scores -1 and +1 identically (1² = 1).
-- **Why It Works:** Cost-aligned scoring matches uneven real penalties, uncoupling clears hardware bottlenecks, and 3-step readable rules earn operator trust.
+- **Why It Works:** Cost-aligned scoring matches uneven real penalties, uncoupling clears hardware choke points, and 3-step readable rules earn operator trust.
 - **Hard Limit:** `incentive_or_proxy_gap` (`deploying`) — minimizing symmetric forecast error does not minimize uneven operational cost or operator overrides.
 - **Disproof Test:** Falsified if symmetric squared-error forecasts match cost-trained policies under 100-to-1 shortage penalties and opaque commands keep full operator compliance.
 - **Evidence Pin:** `mit-mmai-concepts-research` · `sha256: 564ae90a291bd186863f1dcf20b6cc61a2401b2d220449d7c5e6ea34b30efb77`
@@ -159,17 +159,17 @@ review_status: draft_awaiting_meaning_review
 
 *Visual Cue: 2.5D Isometric Cutaway — Constant 300-Word Screen Agent Running 20 Loop-Free Steps With Cost-Aligned 3-Step Operator Rules.*
 
-<!-- Speaker Notes: Over the next three to five years, multi-sense systems move past separate add-on adapters and short scripted demos. The real winners keep memory flat across twenty live steps, prove visual grounding through region overlap checks, and optimize real dollar costs that operators trust. -->
+<!-- Speaker Notes: Over the next three to five years, multi-sense systems move past separate add-on adapters and short scripted demos. The real winners keep memory flat across twenty live steps, prove visual grounding through region overlap checks, and tune real dollar costs that operators trust. -->
 
 ---
 
 # Commercial Value Sits in Cost-Aligned Dispatchers, Cited Diagnostics, and Screen Agents
 
-- **Who Pays:** Hospitals, factory operators, transit agencies, enterprise IT automation buyers, and retail or industrial inspection teams combining text, vision, and live sensors.
+- **Who Pays:** Hospitals, factory operators, transit agencies, company IT automation buyers, and retail or industrial inspection teams combining text, vision, and live sensors.
 - **Plain Unit Economics:** Suppose 1 missed hospital bed or factory outage costs $10,000 while 1 spare buffer costs $100. Cutting 50 monthly misses saves $500,000 for $5,000 in buffers.
 - **Where Durable Value Sits:** Open multi-sense models make basic image-and-text chat cheap. Durable value sits in cost-aligned prescriptive control, calibrated new-sense hardware datasets, and flat-memory screen automation.
-- **Build vs. Buy:** Most teams should buy base multi-sense and sparse-routed models, while building private operational cost functions, sensor calibration logs, and readable operator rules.
-- **Concrete Product Wedges:** Flat-memory enterprise screen agents, source-cited clinical imaging reviewers, and cost-aligned hospital and factory dispatch tools with 3-step readable rules.
+- **Build vs. Buy:** Most teams should buy base multi-sense and sparse-routed models, while building private operational cost functions, sensor accuracy check logs, and readable operator rules.
+- **Concrete Product Wedges:** Flat-memory company screen agents, source-cited clinical imaging reviewers, and cost-aligned hospital and factory dispatch tools with 3-step readable rules.
 
 *Visual Cue: 2.5D Isometric Cutaway — Hospital and Factory Dispatch Console Saving $500,000 Monthly via Cost-Aligned 3-Step Readable Rules.*
 
@@ -180,7 +180,7 @@ review_status: draft_awaiting_meaning_review
 # Evidence Boundary: Draft Claims Require Human Review and Live Site Validation
 
 - **No Human-Approved Production Claims (`claims_allowed: false`):** All seven subtopics remain `draft_awaiting_meaning_review` until human review completes.
-- **No Unaudited Clinical or Industrial Deployment:** Medical, manufacturing, and transit deployments require local validation, sensor calibration, and operator compliance testing.
+- **No Unaudited Clinical or Industrial Deployment:** Medical, manufacturing, and transit deployments require local validation, sensor accuracy check, and operator compliance testing.
 - **No Unpinned Numbers:** Every claim traces to real anchor repositories in Frontier Signal Atlas:
   - `mit-mmai-concepts-research`
 

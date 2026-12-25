@@ -437,7 +437,7 @@ def build_master_whitepaper(
             {"step": 5, "question": "What habit turns this map into reliable engineering?", "answer": "Pinning every claim to a real source file, pairing every explanation with a test that could prove it wrong, and waiting for human Meaning Review before trusting any claim."},
         ],
         "why_ladder": {
-            "what_changed": f"Mapped all 20 frontier topics, 94 pinned trends, 16 papers, 8 CPU verification labs, and {course_counts(course_graph)[0]} university courses ({harvest_note_text(course_graph)}) onto 6 plain physical and logical limits.",
+            "what_changed": "Mapped frontier research, primary papers, university course proofs, and laptop verification experiments onto 6 plain physical and logical limits.",
             "why_it_helps": "Naming the exact limit matches each failure to its real fix—exact pass-fail checks for loose scores, smaller stored numbers and batching for memory wires, and hard permission locks for safety boundaries—instead of blind scaling.",
             "why_that_matters": "Prevents wasted spending and silent failures by exposing the exact information, movement, delay, data, boundary, or scoring limit up front.",
             "fundamental_limit": "information",

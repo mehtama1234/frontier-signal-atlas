@@ -483,7 +483,7 @@ def rebuild_plain_explorer(docket: dict, labs_data: dict) -> str:
   <header class="topbar">
     <div class="nav-links">
       <a href="index.html">&larr; Atlas Home</a>
-      <a href="startup-landscape-deck.html">14-Slide Deck</a>
+      <a href="startup-landscape-deck.html">Executive Slide Deck</a>
       <a href="startup-landscape-whitepaper.html">Whitepaper</a>
       <a href="opportunities-radar.html">Opportunity Radar</a>
     </div>

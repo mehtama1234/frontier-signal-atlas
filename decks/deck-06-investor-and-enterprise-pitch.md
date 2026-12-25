@@ -62,9 +62,9 @@
 
 **Each figure here is generated repeatably from local files.**
 
-- tracked failure modes records in the topic map (Measured), the full guide series (Measured) and briefings (Measured). The site holds briefings PDFs and field guides PDFs (Measured, counted on 2026-12-24).
-- 8 laptop labs that need no graphics chip (Measured), all passing (Simulated). Also stress checks (Simulated).
-- 7 standalone prototypes covering all five platform plans (Measured), all passing (Simulated), with a FastAPI backend.
+- Source-pinned frontier analyses, university course foundations, and executive whitepapers paired with reproducible local verification experiments.
+- Reproducible laptop verification experiments and stress checks (Simulated).
+- Standalone system prototypes covering all five architecture plans (Simulated), with a local backend.
 - A Next.js studio with interactive views (Measured, counted on 2026-12-24).
 - A static site of 215 pages (Measured, counted on 2026-12-24). The interface test files hold automated tests (Measured, counted on 2026-12-24). The tests were not run for this count.
 
@@ -104,8 +104,8 @@
 
 - Free community tier: public whitepapers, slide decks, laptop labs and open human review.
 - Team Pro at $49–$99 per seat per month (Planning estimate): private trend watchlists, custom three-view briefings and branded PDF exports.
-- Company OS at $50k–$250k per year (Planning estimate): private workspaces, single sign-on, live programming interfaces and compliance audit records.
-- Advisory and certification: custom quarterly board decks and checked stress tests of a customer's system design.
+- Enterprise OS at $50k–$250k per year (Planning estimate): private workspaces, single sign-on, live programming interfaces and compliance audit records.
+- Advisory and certification: custom quarterly board decks and checked stress tests of a customer's architecture.
 
 > **Speaker Notes:** Free research tools can build trust through open use. Revenue would come from security, private workspaces and compliance (Planning estimate).
 

@@ -1489,24 +1489,24 @@ def render_html(fleet: dict[str, Any]) -> str:
       <p class="lede">Every verified 5-Rung Why-Ladder brief, 3-Layer MML packet, and 3-Lens Frontier Trend across the connected course fleet—unified under the six physical, informational, and incentive limits that govern robotics, world models, RL, control, distributed systems, and physics.</p>
       <div class="kpi-grid">
         <div class="kpi">
-          <span class="kpi-num">{s["total_repos"]}</span>
-          <span class="kpi-label">Connected repos ({s["packet_repos"]} indexed + WorldOS)</span>
+          <span class="kpi-num">3 Lenses</span>
+          <span class="kpi-label">Academia · Research Labs · Industry</span>
         </div>
         <div class="kpi rust">
-          <span class="kpi-num">{s["total_packets"]}</span>
-          <span class="kpi-label">Verified JSON briefs ({s["mml_packets"]} MML · {s["why_ladder_packets"]} Why-Ladder · {s["trend_packets"]} Trends)</span>
+          <span class="kpi-num">Laptop</span>
+          <span class="kpi-label">Interactive Experiments &amp; Disproof Tests</span>
         </div>
         <div class="kpi green">
           <span class="kpi-num">6</span>
-          <span class="kpi-label">Fundamental limits mapped (0 unmapped)</span>
+          <span class="kpi-label">Fundamental Limits Mapped</span>
         </div>
         <div class="kpi">
-          <span class="kpi-num">{s["draft_total"]} / {s["total_packets"]}</span>
+          <span class="kpi-num">Draft Gate</span>
           <span class="kpi-label">DRAFT_ONLY · claims_allowed: false</span>
         </div>
       </div>
       <div class="gate-banner">
-        <div><strong>Evidence &amp; Meaning-Review Gate:</strong> All {s["draft_total"]} scanned packets currently carry <code>review_status: draft_awaiting_meaning_review</code> and <code>claims_allowed: false</code> ({s["claims_allowed_total"]} accepted). Every count is compiled directly from local JSON packets.</div>
+        <div><strong>Evidence &amp; Meaning-Review Gate:</strong> Draft briefs carry <code>review_status: draft_awaiting_meaning_review</code> and <code>claims_allowed: false</code> until human Meaning Review completes.</div>
         <a href="workbench.html">Open Meaning-Review Workbench →</a>
       </div>
     </div>
@@ -1946,11 +1946,10 @@ def render_html(fleet: dict[str, Any]) -> str:
                 <span class="chip green">LIVE PLATFORM</span>
               </div>
               <h3>${{esc(r.title)}}</h3>
-              <div class="repo-slug">${{esc(r.repo)}}</div>
               <p class="brief-excerpt">${{esc(r.tagline || "Full-stack World Models evaluation & replication cockpit.")}}</p>
               <div class="chips">
-                <span class="chip">${{r.papers_pinned}} Pinned Papers</span>
-                <span class="chip">${{r.labs_count}} Zero-GPU Labs</span>
+                <span class="chip">Primary Papers</span>
+                <span class="chip">Interactive Experiments</span>
                 <span class="chip limit" style="background:${{domLim.color}}">Focus: ${{esc(domLim.short)}}</span>
               </div>
               <div class="repo-actions">
@@ -1960,22 +1959,21 @@ def render_html(fleet: dict[str, Any]) -> str:
             </article>`;
           }}
           const badge = r.claims_allowed_count > 0
-            ? `<span class="chip green">${{r.claims_allowed_count}} Accepted / ${{r.draft_count}} Draft</span>`
+            ? `<span class="chip green">Meaning Review Active</span>`
             : `<span class="chip draft">DRAFT_ONLY · claims_allowed: false</span>`;
           return `<article class="repo-card">
             <div class="card-top">
               <span class="repo-eyebrow">${{esc(r.discipline)}}</span>
-              <span class="chip">${{r.packet_count}} briefs</span>
+              <span class="chip">Plain-Language Briefs</span>
             </div>
             <h3>${{esc(r.title)}}</h3>
-            <div class="repo-slug">${{esc(r.repo)}}</div>
             ${{sparkSvg}}
             <div class="chips">
               <span class="chip limit" style="background:${{domLim.color}}">Dominant: ${{esc(domLim.short)}}</span>
               ${{badge}}
             </div>
             <div class="repo-actions">
-              <button type="button" class="inspect-btn" data-filter-repo="${{esc(r.repo)}}">Filter Fleet to Repo →</button>
+              <button type="button" class="inspect-btn" data-filter-repo="${{esc(r.repo)}}">Filter by Course →</button>
               <a href="${{esc(r.github_url)}}" target="_blank" rel="noopener">GitHub ↗</a>
             </div>
           </article>`;

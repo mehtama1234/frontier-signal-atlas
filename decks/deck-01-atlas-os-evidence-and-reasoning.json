@@ -25,7 +25,7 @@
       "bullets": [
         "Binding limit: the score drifts away from the real goal whenever a grader can be fooled by wording tricks.",
         "This synthesis covers 2 core topics, 8 evidence-pinned trends, and 6 pinned research papers.",
-        "A deterministic laptop simulation tests noisy grading against exact pass-or-fail filtering across 64 tries.",
+        "A exact, repeatable laptop simulation tests noisy grading against exact pass-or-fail filtering across 64 tries.",
         "Every claim stays at `review_status: draft_awaiting_meaning_review` and `claims_allowed: false` until a human completes Meaning Review."
       ],
       "visual": {
@@ -120,14 +120,14 @@
         "key": "labs"
       },
       "timing_min": 2.5,
-      "speaker_notes": "Every number on this slide comes from a deterministic laptop simulation, not a measurement of a live frontier model. Anyone can rerun `python3 labs/run_all_labs.py` and reproduce these exact numbers. The simulation knows each guess's true quality, while the noisy judge sees true quality plus random error."
+      "speaker_notes": "Every number on this slide comes from a exact, repeatable laptop simulation, not a measurement of a live frontier model. Anyone can rerun `python3 labs/run_all_labs.py` and reproduce these exact numbers. The simulation knows each guess's true quality, while the noisy judge sees true quality plus random error."
     },
     {
       "number": 7,
       "layout": "north_stars",
       "kicker": "Architecture",
       "title": "AtlasOS Pins Every Research Claim to a Verified Source File",
-      "subtitle": "*Platform Architecture*",
+      "subtitle": "*Platform System design*",
       "bullets": [
         "Live workspace views cover the trend atlas, pinned evidence, blind human review, and system overview.",
         "This prevents teams from treating unverified AI summaries as settled facts when no source fingerprint backs them.",
@@ -202,8 +202,8 @@
       "title": "Reproducing the Evidence and Running Human Review",
       "subtitle": "*Practical Next Steps*",
       "bullets": [
-        "Read the companion whitepaper on verifiable reasoning and data flywheels.",
-        "Inspect the 8 pinned trend packets and 6 pinned paper findings.",
+        "Read the companion whitepaper on verifiable reasoning and data self-feeding loops.",
+        "Inspect the tracked failure modes packets and primary papers findings.",
         "Run the verifiable-reasoning laptop simulation on your own machine with no graphics card needed.",
         "Complete Meaning Review in the checklist before publishing or citing any claim."
       ],

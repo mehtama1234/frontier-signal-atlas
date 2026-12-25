@@ -4,7 +4,7 @@
 
 - review_status: draft_awaiting_meaning_review
 - claims_allowed: false
-- scope: 8 Flagship Courses (70 Zero-GPU Labs) · 9,142 industry-SOTA Records · 40 AI-for-R&D Startups ($23.14B) · 24 Patent-Forge Disclosures
+- scope: University First-Principles Courses · Laptop Verification Labs · 9,142 industry-SOTA Records · 40 AI-for-R&D Startups ($23.14B) · 24 Patent-Forge Disclosures
 
 ---
 
@@ -26,7 +26,7 @@ Separating durable technology from fragile demos takes five everyday steps. Step
 - **Why it works:** Pairing an AI generator with a separate non-AI checker catches mistakes before anything ships.
 - **Why it breaks:** If teams skip the outside checker, small errors pile up into broken software, failed lab runs, or safety incidents.
 - **How to prove it wrong:** Remove the outside checker on any task and measure how fast hidden errors climb on unseen test cases.
-- **Verified proof:** Across 70 deterministic computer simulations in our 8 courses, removing independent checks always broke reliability.
+- **Verified proof:** Across deterministic laptop simulations, removing independent checks always broke reliability.
 - **Takeaway:** Writing drafts is now cheap; proving a draft works in reality is where lasting value lives.
 - **Speaker note:** Open the keynote with this single frame: generation is rapidly becoming a low-cost utility, while independent physical and logical verification is where real value compounds.
 
@@ -152,27 +152,27 @@ Across all four domains, the winning engineering recipe is identical: replace op
 
 ---
 
-## 07 · Every Engineering Claim Must State Its Exact Failure Mode and Disproof Test
+## 07 · Six Local Computer Simulations Quantify the Exact Cost of Skipping Verification
 
-> Real technical rigor lets any skeptical engineer toggle one safety guard off, test the claimed limit directly, and verify whether the mechanism holds.
+> Every number below runs on a standard laptop in seconds, showing where naive AI breaks and how outside checks recover accuracy.
 
-- **Tag:** Disproof Discipline · First Principles
+- **Tag:** Verified Proof · Laptop Simulations
 - **Limit:** incentive_or_proxy_gap
 - **Visual:** chart_labs
-- **Why-Question:** How can a skeptical engineer or investor test first-principles claims directly instead of trusting a polished slide deck?
+- **Why-Question:** How can a skeptical engineer or investor test these claims directly without trusting a slide deck?
 
 ### Explanation
-Polished slides can make any architecture look effortless. True engineering discipline requires every single claim to state four things plainly: what happens, why it works, which physical limit breaks it, and the exact disproof test that would prove the claim wrong.
+Slides are easy to polish, so every flagship claim in our eight-course fleet is backed by deterministic pure-Python simulations that run on any laptop in seconds with zero GPU cost. Anyone can open the script, toggle one verification guard off, and watch the exact failure appear immediately.
 
-When teams run controlled ablations — removing an isolated verifier, dropping a safety clamp, or shifting rules out of distribution — hidden failure modes appear immediately. Separating verified physical observations, published papers, and 3-to-5-year outlooks keeps technical diligence honest.
+These local checks never pretend to replace physical hardware or clinical trials—every number is tagged explicitly as a local lab check. Together, they provide a transparent, repeatable baseline proving why verification recovers accuracy, cuts wasted tokens, and stops silent defects.
 
-- **What happens:** Every technical chapter pairs a plain mechanism with its exact breaking condition and a repeatable disproof test.
-- **Why it works:** Controlled ablations expose fragile assumptions immediately before money or safety is put at risk in production.
-- **Why it breaks:** Mixing speculative forecasts with verified measurements misleads buyers and destroys engineering trust.
-- **How to prove it wrong:** Toggle any proposed verification guard off on a realistic stress workload and observe whether silent failures climb immediately.
-- **Verified proof:** Proven across real production studies in GPU co-design, RLVR verification, Socratic tutoring, and active safety probing.
-- **Takeaway:** Published evidence, local checks, and 3-to-5-year outlooks stay strictly separated on every page.
-- **Speaker note:** Invite skeptics in the room to run the disproof test on any claim — real engineering welcomes falsification.
+- **What happens:** Our 70 pure-Python simulations model GPU co-design, code review gates, reinforcement learning bias, classroom tutoring, and safety probes.
+- **Why it works:** Deterministic code lets anyone change one knob and watch failure modes appear or disappear immediately.
+- **Why it breaks:** Treating local simulations as live hardware proof would mislead buyers, so we tag every number clearly.
+- **How to prove it wrong:** Run `python labs/run_all_labs.py` in any course repo and inspect the exported verification numbers.
+- **Verified proof:** GPU co-design +64.1%, pre-review precision 94.0%, wrong-answer tokens -45.1%, RLVR hacks 0.0%, Socratic mastery +7.8 points, probe catch 14.0x faster.
+- **Takeaway:** Local lab checks, published papers, and 3-to-5-year outlooks stay strictly separated on every page.
+- **Speaker note:** Invite skeptics in the room to run `run_all_labs.py` on their own laptop. Transparency beats polished marketing claims.
 
 ---
 
@@ -236,10 +236,10 @@ Meanwhile, the physical verification layers that prove whether those designs act
 ### Explanation
 Auditing twenty top startups across research agents, biomolecular folding, virtual cells, and bio-data worlds ($8.71 billion combined) uncovers a recurring blind spot. Research agents repeatedly re-test failed hypotheses because they lack shared negative-result graphs. Biomolecular models predict dry crystal poses while missing explicit water binding energy.
 
-Virtual-cell startups struggle to prove accuracy on unseen patient tissues and track biological data provenance cleanly. Selling the missing ground-truth gate—negative-result ledgers, anti-leakage audits, or calibrated wet-lab handoffs—turns every billion-dollar model lab into a customer instead of a rival.
+Virtual-cell startups struggle to prove accuracy on unseen patient tissues and track biological data provenance cleanly. Selling the missing ground-truth gate—negative-result logs, anti-leakage audits, or calibrated wet-lab handoffs—turns every billion-dollar model lab into a customer instead of a rival.
 
 - **What happens:** Research agents repeat failed ideas without shared dead-end graphs. Virtual cell models miss unseen human tissues and origin rules.
-- **Why it works:** Supplying the missing provenance ledger, anti-leakage audit, or binding-energy gate makes every customer's models ship faster.
+- **Why it works:** Supplying the missing provenance checks, anti-leakage audit, or binding-energy gate makes every customer's models ship faster.
 - **Why it breaks:** Ignoring data lineage and negative experimental results causes models to overfit narrow lab benches.
 - **How to prove it wrong:** Audit whether a virtual cell model maintains accuracy when tested on a brand-new cell type never seen in training.
 - **Verified proof:** Audited across Clusters 1 to 4 (Isomorphic, Chai, Boltz, Enveda, Basecamp, Orakl, Edison, Mirendil).
@@ -290,7 +290,7 @@ Third, pre-execution agent finality gates that block rogue writes and unreviewed
 - **Why it works:** Each corridor requires physical calibration, strict audit trails, or hardware co-design that pure text models cannot copy.
 - **Why it breaks:** Building a generic chat layer without an independent verifier leaves zero defense against falling API prices.
 - **How to prove it wrong:** Test whether a new model release replaces the product or makes the product more valuable.
-- **Verified proof:** Synthesized from 40 startup gap analyses and 70 verified Zero-GPU lab results.
+- **Verified proof:** Synthesized from 40 startup gap analyses and verified laptop simulation results.
 - **Takeaway:** Real white space gets stronger—not weaker—every time base models improve.
 - **Speaker note:** Use this simple investor filter on every pitch: does the next frontier model release kill this startup, or send it twice as much traffic?
 
@@ -466,7 +466,7 @@ Every claim carries an explicit tag—`[Lab Check]`, `[Published Paper]`, or `[3
 
 ## 20 · Every Source, Course, Lab and Patent Disclosure Is Clickable and Verifiable Right Now
 
-> Inspect all 8 flagship courses, 70 Zero-GPU labs, 40 startup analyses, and 24 patent disclosures directly from one unified Sense-to-Silicon hub.
+> Inspect university first-principles courses, laptop verification labs, 40 startup analyses, and 24 patent disclosures directly from one unified Sense-to-Silicon hub.
 
 - **Tag:** Q&A Defense · Verifiable Data Room
 - **Limit:** information
@@ -476,12 +476,12 @@ Every claim carries an explicit tag—`[Lab Check]`, `[Published Paper]`, or `[3
 ### Explanation
 This entire research, startup, and patent platform lives inside one unified, clickable Sense-to-Silicon data room. Every whitepaper, interactive keynote deck, formatted Markdown file, and print-ready PDF renders directly from hand-written, audited canonical Markdown—eliminating drift between slides and source research.
 
-From the Master Fleet Launcher, any specialist or partner can inspect all eight hand-written courses and run all 70 deterministic Zero-GPU labs. They can also search 316 indexed records, filter 40 AI-for-R&D startups, and triage all 24 Patent-Forge disclosures.
+From the Course & Research Hub, any specialist or partner can inspect the university courses and run deterministic laptop verification labs. They can also search across indexed course lessons, filter 40 AI-for-R&D startups, and triage all 24 Patent-Forge disclosures.
 
-- **What happens:** One unified fleet hub connects the Master Whitepaper, all 8 course portals, the 316-record master search, and the 2027-2031 opportunity radar.
+- **What happens:** One unified hub connects the Master Whitepaper, university course portals, cross-course master search, and the 2027-2031 opportunity radar.
 - **Why it works:** Every HTML page, deck, and PDF pulls from the exact same audited Markdown source of truth.
 - **Why it breaks:** Letting slides drift away from underlying research files creates stale numbers and broken links.
 - **How to prove it wrong:** Run our automated editorial and headless browser audit script to verify 0 broken links and 0 layout defects.
-- **Verified proof:** 8 flagship courses, 316 indexed records, 74 unique arXiv papers, 70 passing labs, and 24 Patent-Forge disclosures.
+- **Verified proof:** Reproducible laptop simulations, primary university lecture proofs, 40 startup analyses, and 24 Patent-Forge disclosures.
 - **Takeaway:** Open any link below to inspect the live data room and run the disproof checks yourself.
 - **Speaker note:** Close by inviting the audience straight into the live data room—every course, lab, startup table, and patent disclosure is one click away.

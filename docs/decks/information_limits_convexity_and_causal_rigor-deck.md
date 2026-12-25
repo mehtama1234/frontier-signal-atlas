@@ -20,7 +20,7 @@ review_status: draft_awaiting_meaning_review
 
 # Why Bigger Datasets Cannot Bypass Arithmetic Floors or Noisy Measurements
 
-- Before any program runs, basic arithmetic sets strict floors on compression, optimization, and statistical conclusions.
+- Before any program runs, basic arithmetic sets strict floors on compression, tuning, and statistical conclusions.
 - No lossless code shrinks random data below its true unpredictability, and wrong probability guesses waste extra bits.
 - Without a single-minimum convex shape, a search can stop in a poor local minimum with no proof of closeness.
 - Filtering on a shared outcome column can manufacture fake negative links out of unrelated numbers.
@@ -116,13 +116,13 @@ review_status: draft_awaiting_meaning_review
 
 - **Who Pays:** Logistics fleets, power grids, hospital networks, ad platforms, and finance teams making high-stakes pricing, routing, and clinical allocation decisions.
 - **Plain Unit Economics:** Suppose a bad observational control misallocates a $10,000,000 marketing or drug budget by 10% ($1,000,000 wasted). A $100,000 causal audit pays back 10-to-1.
-- **Where Durable Value Sits:** Basic curve fitting and open solvers are widely available. Durable value sits in domain-verified causal arrow libraries, sensor-blur calibration pipelines, and certified decision engines.
+- **Where Durable Value Sits:** Basic curve fitting and open solvers are widely available. Durable value sits in domain-verified causal arrow libraries, sensor-blur accuracy check pipelines, and certified decision engines.
 - **Build vs. Buy:** Teams should buy standard convex solver libraries and multilevel modeling tools, while building private causal arrow diagrams and randomized holdout experiments internally.
-- **Concrete Product Wedges:** Certified convex grid and fleet schedulers, automated shared-effect dataset checkers, and sensor-blur-corrected clinical and industrial telemetry analyzers.
+- **Concrete Product Wedges:** Certified convex grid and fleet schedulers, automated shared-effect dataset checkers, and sensor-blur-corrected clinical and industrial live readings analyzers.
 
 *Visual Cue: 2.5D Isometric Cutaway — Automated Causal Checker Flagging Shared-Effect Traps Before a $10,000,000 Budget Allocation.*
 
-<!-- Speaker Notes: Open solver libraries make basic optimization free, so commercial value sits in domain-grounded decision engines. Organizations pay heavily for tools that certify exact cost savings, catch fake control traps, and correct noisy sensor bias before budgets move. -->
+<!-- Speaker Notes: Open solver libraries make basic tuning free, so commercial value sits in domain-grounded decision engines. Organizations pay heavily for tools that certify exact cost savings, catch fake control traps, and correct noisy sensor bias before budgets move. -->
 
 ---
 

@@ -12,7 +12,7 @@ review_status: draft_awaiting_meaning_review
 - How driving simulators test rare edge cases without putting test fleets at risk.
 - Where learned weather and cell models speed up forecasts while hitting conservation walls.
 - How runnable code worlds give reasoning agents exact pass-fail feedback.
-- Real deployment economics across automotive, climate, and enterprise software.
+- Real deployment economics across automotive, climate, and company software.
 
 <!-- Speaker Notes: Welcome to Topic 9 on production world models across driving, weather, and software tasks. Learned predictors are moving into real engineering stacks, yet each field hits a hard limit. All slides remain at claims_allowed: false until human review. -->
 
@@ -39,7 +39,7 @@ review_status: draft_awaiting_meaning_review
 - **What Changes:** Teams adapt a broad visual predictor to draw matched camera and 3D laser views controlled by steering, road maps, and text.
 - **Why It Works:** Broad training supplies patterns for rare objects, and steering inputs move nearby cars to match the new path.
 - **Hard Limit (`sample_support`):** Real road fleets cannot safely drive enough miles to record every rare street emergency.
-- **Disproof Test:** If planners trained on synthetic hazards fail closed-track tests at the same rate as log-replay planners, synthetic trials fail.
+- **Disproof Test:** If planners trained on synthetic hazards stop-on-error-track tests at the same rate as log-replay planners, synthetic trials fail.
 - **Source Pin:** `frontier-signal-atlas` · `data/sources/world-models/waymo-world-model-2026.txt` · SHA-256 `5a7a4954b1a595a5dc700f960bcc7b5bc8eb895d04f35833d7e34c87c7f8b8b5`
 
 *Visual Cue: 2.5D Isometric Cutaway — Matched Camera + 3D Laser Street Grid Updating Under New Steering Action.*
@@ -93,14 +93,14 @@ review_status: draft_awaiting_meaning_review
 
 # Replacing 80% of Ten-Million-Mile Hazard Screening With a $500,000 Simulator Saves $7,500,000
 
-- **Who Pays:** Self-driving fleets, maritime and energy weather desks, logistics insurers, and enterprise software-testing teams pay to cut real-world trial costs and avoid rare disasters.
+- **Who Pays:** Self-driving fleets, maritime and energy weather desks, logistics insurers, and company software-testing teams pay to cut real-world trial costs and avoid rare disasters.
 - **Plain Unit Economics:** Suppose 10,000,000 test miles at $1 per mile cost $10,000,000. Replacing 80% of rare-hazard discovery with a $500,000 simulator saves $7,500,000 while keeping 2,000,000 track miles.
-- **Where Durable Value Sits:** Base video models commoditize; durable advantage sits in proprietary multi-sensor logs, verified physical rule engines, and regulator-accepted safety reports.
-- **Concrete Product Wedges:** Teams buy weather ensemble feeds and automated code-rule test harnesses, while top autonomous fleets build closed-loop driving simulators tied to their own vehicle logs.
+- **Where Durable Value Sits:** Base video models turn into cheap look-alikes; durable advantage sits in proprietary multi-sensor logs, verified physical rule engines, and regulator-accepted safety reports.
+- **Concrete Product Wedges:** Teams buy weather ensemble feeds and automated code-rule test test setups, while top autonomous fleets build closed-loop driving simulators tied to their own vehicle logs.
 
 *Visual Cue: 2.5D Isometric Cutaway — $10M Road-Mile Cost vs. $500k Steering-Reactive Simulator + Focused Track Verification.*
 
-<!-- Speaker Notes: Vertical buyers pay for avoided physical risk and faster test cycles, not pretty videos. A ten-million-mile road campaign is far slower and costlier than targeted virtual hazards paired with closed-track checks. Durable companies own the rare-event logs, multi-sensor calibration, and hard rule verifiers. -->
+<!-- Speaker Notes: Vertical buyers pay for avoided physical risk and faster test cycles, not pretty videos. A ten-million-mile road campaign is far slower and costlier than targeted virtual hazards paired with closed-track checks. Durable companies own the rare-event logs, multi-sensor accuracy check, and hard rule verifiers. -->
 
 ---
 

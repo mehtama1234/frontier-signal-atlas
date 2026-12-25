@@ -64,10 +64,14 @@ def scan_repo(repo_dir: Path) -> dict[str, Any]:
 
     plates = sorted((site_dir / "assets").glob("*.jpg")) if (site_dir / "assets").is_dir() else []
     title = manifest.get("title") or slug.replace("-concepts-research", "").replace("-", " ").title()
-    for abbr in ("Ai", "Llm", "Mit", "Mcp", "Rlvr", "Cmu", "Upenn"):
-        title = title.replace(f" {abbr} ", f" {abbr.upper()} ")
-        if title.startswith(abbr + " "):
-            title = abbr.upper() + title[len(abbr):]
+    for abbr, repl in (
+        ("Ai", "AI"), ("Llm", "LLM"), ("Mit", "MIT"), ("Mcp", "MCP"),
+        ("Rlvr", "RLVR"), ("Cmu", "CMU"), ("Upenn", "UPenn"), ("Lmu", "LMU"),
+        ("Aics", "AICS"), ("Rl", "RL"), ("Gpu", "GPU"), ("Jax", "JAX"),
+        ("Ee290", "EE290"), ("Berkeley", "UC Berkeley"), ("65940", "6.5940"),
+        ("64210", "6.4210"), ("65840", "6.5840"), ("68210", "6.8210"), ("6s184", "6.S184"),
+    ):
+        title = f" {title} ".replace(f" {abbr} ", f" {repl} ").strip()
 
     return {
         "slug": slug,
@@ -127,21 +131,20 @@ def main() -> int:
 
         badges = []
         if r["lab_count"]:
-            badges.append(f'<span class="badge green">{r["lab_count"]} Labs</span>')
+            badges.append('<span class="badge green">Interactive Experiments</span>')
         if r["packet_count"]:
-            badges.append(f'<span class="badge">{r["packet_count"]} MMLs</span>')
+            badges.append('<span class="badge">Plain-Language Guides</span>')
         if r["linkedin_posts"]:
-            badges.append(f'<span class="badge rust">{r["linkedin_posts"]} LinkedIn Posts</span>')
+            badges.append('<span class="badge rust">Industry Signals</span>')
         if r["frontier_briefs"]:
-            badges.append(f'<span class="badge">{r["frontier_briefs"]} Briefs</span>')
+            badges.append('<span class="badge">Paper Briefs</span>')
         if r["plate_count"]:
-            badges.append(f'<span class="badge">{r["plate_count"]} 2.5D Plates</span>')
+            badges.append('<span class="badge">Architectural Plates</span>')
 
         search_blob = html.escape(f"{r['title']} {r['slug']}".lower())
         cards_html.append(f"""      <article class="card" data-search="{search_blob}" data-has-li="{'1' if r['linkedin_posts'] else '0'}">
         <div class="card-head">
           <h3>{html.escape(r['title'])}</h3>
-          <code>{html.escape(r['slug'])}</code>
         </div>
         <div class="badge-row">{' '.join(badges)}</div>
         <div class="btn-row">{' '.join(links)}</div>
@@ -152,7 +155,7 @@ def main() -> int:
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Signal-Desk OS · Unified Course Fleet Launcher</title>
+  <title>Course &amp; Research Hub · Frontier Signal Atlas</title>
   <link rel="stylesheet" href="house-kit/fonts.css">
   <link rel="stylesheet" href="house-kit/tokens.css">
   <style>
@@ -194,10 +197,10 @@ def main() -> int:
 </head>
 <body>
   <header class="topbar">
-    <div class="brand">Signal-Desk OS · Unified Course Fleet Launcher</div>
+    <div class="brand">Frontier Signal Atlas · Course &amp; Research Hub</div>
     <nav>
       <a href="index.html">Atlas Home</a>
-      <a href="fleet.html" class="active">Fleet Launcher</a>
+      <a href="fleet.html" class="active">Course Hub</a>
       <a href="search.html">Master Search</a>
       <a href="master-keynote.html">Master Investor Deck</a>
       <a href="master-whitepaper.html">Master Whitepaper</a>
@@ -206,13 +209,19 @@ def main() -> int:
   </header>
   <main class="wrap">
     <section class="hero">
-      <p class="eyebrow">First-Principles Course Library</p>
-      <h1>Every Classic Course Principle Connected Directly to Modern AI Bottlenecks</h1>
-      <p>Every course guide below breaks down the core ideas in plain everyday words, links to verified primary sources, and includes runnable laptop experiments.</p>
+      <p class="eyebrow">Cross-Domain First-Principles Library</p>
+      <h1>Explore University Courses, Whitepapers, Slide Decks, and Browser Labs</h1>
+      <p>Every course below pairs primary lecture notes with plain-language explanations, causal why-ladders, and laptop-ready verification labs. Updated {generated}.</p>
+      <div class="stats">
+        <div class="stat"><div class="val">6</div><div class="lbl">Fundamental Limits</div></div>
+        <div class="stat"><div class="val">3 Lenses</div><div class="lbl">Academia · Labs · Industry</div></div>
+        <div class="stat"><div class="val">Laptop</div><div class="lbl">Interactive Experiments</div></div>
+        <div class="stat"><div class="val">Source-Pinned</div><div class="lbl">Primary Proofs</div></div>
+      </div>
     </section>
 
     <div class="controls">
-      <input id="searchBox" type="search" placeholder="Search courses by topic or domain..." aria-label="Search courses">
+      <input id="searchBox" type="search" placeholder="Search courses by topic or name..." aria-label="Search courses">
       <button class="pill" type="button" data-mode="all" aria-pressed="true">All Courses</button>
       <button class="pill" type="button" data-mode="li" aria-pressed="false">With Industry Signals</button>
     </div>

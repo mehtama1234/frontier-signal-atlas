@@ -25,7 +25,7 @@
       "bullets": [
         "Binding limit: hard boundaries in software rules and tool permissions that machines must enforce automatically.",
         "This synthesis covers 2 core topics, 10 evidence-pinned trends, and 8 pinned research papers.",
-        "A deterministic laptop simulation tests human review alone against automatic rule checks and authority maps on 25 planted bugs.",
+        "A exact, repeatable laptop simulation tests human review alone against automatic rule checks and authority maps on 25 planted bugs.",
         "Every claim stays at `review_status: draft_awaiting_meaning_review` and `claims_allowed: false` until a human completes Meaning Review."
       ],
       "visual": {
@@ -39,8 +39,8 @@
       "number": 2,
       "layout": "problem",
       "kicker": "Failure mode",
-      "title": "Why Faster Code Writing Moves the Bottleneck to Review and Outages",
-      "subtitle": "*The Verification Bottleneck*",
+      "title": "Why Faster Code Writing Moves the Slowest step to Review and Outages",
+      "subtitle": "*The Verification Slowest step*",
       "bullets": [
         "Faster code generation moves the wait from writing lines to finding bugs and fixing outages.",
         "Human reviewers miss quiet rule breaks buried inside large, neatly formatted changes.",
@@ -97,7 +97,7 @@
         "key": "ai-native-software-factories-and-vericoding"
       },
       "timing_min": 3.0,
-      "speaker_notes": "Gap for agent harnesses (`sha256:0f343391`). Companies first handed every raw tool to the agent at once through tool-connection links, a standard for connecting tools to AI agents. The CS146S course and this project's lab show the cost. Loading 120 always-on tool descriptions used 22,800 word pieces per turn (Simulated). Loading skills only when needed used 3,780 word pieces per turn (Simulated). Gap for context engineering (`sha256:59a95f9e`). Teams assume an `AGENTS.md` file fixes context errors. The Switchyard codebase from the CS146S course shows the opposite. There, `AGENTS.md` said 'at-most-once' and 'live tool connection assigns IDs'. Accepted design records `ADR-0009/0008` required 'at-least-once' and 'router assigns IDs'. An unranked root file then feeds the agent wrong instructions."
+      "speaker_notes": "Gap for agent test setups (`sha256:0f343391`). Companies first handed every raw tool to the agent at once through tool-connection links, a standard for connecting tools to AI agents. The CS146S course and this project's lab show the cost. Loading 120 always-on tool descriptions used 22,800 word pieces per turn (Simulated). Loading skills only when needed used 3,780 word pieces per turn (Simulated). Gap for context engineering (`sha256:59a95f9e`). Teams assume an `AGENTS.md` file fixes context errors. The Switchyard codebase from the CS146S course shows the opposite. There, `AGENTS.md` said 'at-most-once' and 'live tool connection assigns IDs'. Accepted design records `ADR-0009/0008` required 'at-least-once' and 'router assigns IDs'. An unranked root file then feeds the agent wrong instructions."
     },
     {
       "number": 6,
@@ -115,14 +115,14 @@
         "key": "labs"
       },
       "timing_min": 2.5,
-      "speaker_notes": "State clearly that every number here comes from a small deterministic laptop simulation, not a measurement of a live engineering team. Anyone can rerun `python3 labs/run_all_labs.py` to reproduce these exact counts."
+      "speaker_notes": "State clearly that every number here comes from a small exact, repeatable laptop simulation, not a measurement of a live engineering team. Anyone can rerun `python3 labs/run_all_labs.py` to reproduce these exact counts."
     },
     {
       "number": 7,
       "layout": "north_stars",
       "kicker": "Architecture",
       "title": "AgentOS Runs Agents Inside Least-Privilege Tool Boundaries",
-      "subtitle": "*Platform Architecture*",
+      "subtitle": "*Platform System design*",
       "bullets": [
         "Live workspaces: `/agents`, `/operations`, `/`.",
         "Failure it avoids: relying on prompts that ask the model to refuse risky actions. A fixed tool lock blocks the same actions every time.",
@@ -183,7 +183,7 @@
       "bullets": [
         "**2027–2028:** Teams stop reading raw AI changes line by line and instead write change rules, automatic checks, and locked test spaces that filter drafts.",
         "**2028–2030:** Stating exact business intent and keeping authority maps current as products evolve becomes the central challenge.",
-        "**Likely buyers:** Mid-size and large software teams, enterprise modernization groups, and security-sensitive finance, health, and infrastructure companies.",
+        "**Likely buyers:** Mid-size and large software teams, company modernization groups, and security-sensitive finance, health, and infrastructure companies.",
         "**Market structure:** Raw code autocomplete becomes a built-in commodity, while authority-mapping tools, rule-test generators, and sealed replay spaces hold lasting value."
       ],
       "visual": {
@@ -191,7 +191,7 @@
         "key": "ai-native-software-factories-and-vericoding"
       },
       "timing_min": 2.5,
-      "speaker_notes": "State plainly that this slide is a forecast and market view, not a measured result. Highlight that routine fixes, code migrations, and test updates will flow through checked pipelines while engineers focus on architecture and boundaries."
+      "speaker_notes": "State plainly that this slide is a forecast and market view, not a measured result. Highlight that routine fixes, code migrations, and test updates will flow through checked pipelines while engineers focus on system design and boundaries."
     },
     {
       "number": 11,
@@ -201,7 +201,7 @@
       "subtitle": "*Practical Next Steps*",
       "bullets": [
         "Read the companion whitepaper on AI-native software factories and checked code.",
-        "Inspect the 10 pinned trend packets and 8 pinned paper findings.",
+        "Inspect the tracked failure modes packets and primary papers findings.",
         "Run the checked-code laptop simulation on your own machine with no graphics card needed.",
         "Complete Meaning Review in the checklist before publishing or citing any claim."
       ],

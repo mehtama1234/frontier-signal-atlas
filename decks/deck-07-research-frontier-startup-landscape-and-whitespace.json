@@ -35,7 +35,7 @@
       "number": 2,
       "layout": "iso25d",
       "kicker": "Next 3–5 Years (2026–2031)",
-      "title": "Why Does Each Solved Bottleneck Expose a Harder Physical Limit Next?",
+      "title": "Why Does Each Solved Slowest step Expose a Harder Physical Limit Next?",
       "subtitle": "*Next 3–5 Years (2026–2031)*",
       "bullets": [
         "2026–2027 (Planning estimate): smaller 4-bit numbers, exact pass-fail checks, hard tool locks, and soft-spring robots.",
@@ -47,7 +47,7 @@
         "key": "2026-2031"
       },
       "timing_min": 2.5,
-      "speaker_notes": "Walk across the three horizons of the 2026–2031 roadmap: each time one bottleneck gets fixed, the next physical or logical limit becomes the main opportunity."
+      "speaker_notes": "Walk across the three horizons of the 2026–2031 roadmap: each time one slowest step gets fixed, the next physical or logical limit becomes the main opportunity."
     },
     {
       "number": 3,
@@ -112,7 +112,7 @@
       "subtitle": "*Memory, Chips & Power*",
       "bullets": [
         "What customers pay for: splitting prompt reading from word writing, packing 4-bit numbers, and lowering watts per answer.",
-        "What gets cheap to copy: renting plain, untuned GPU servers with no memory optimization.",
+        "What gets cheap to copy: renting plain, untuned GPU servers with no memory tuning.",
         "Open gap: shared prompt-memory pools, automatic chip compilers, and power-aware workload routers."
       ],
       "visual": {
@@ -216,7 +216,7 @@
       "number": 12,
       "layout": "iso25d",
       "kicker": "Crowded vs. Open",
-      "title": "Crowded Thin Chat Apps vs. Open Bottleneck-Solving White Space",
+      "title": "Crowded Thin Chat Apps vs. Open Slowest step-Solving Open market",
       "subtitle": "*Crowded vs. Open*",
       "bullets": [
         "Crowded area: plain chat apps, basic prompt filters, raw server rental, and simple autocomplete.",
@@ -237,7 +237,7 @@
       "title": "Four Real Barriers Separate Durable Companies From Easy Copies",
       "subtitle": "*What Protects Each Startup*",
       "bullets": [
-        "Software and helpers: exact pass-fail checkers and signed action logs keep enterprise customers.",
+        "Software and helpers: exact pass-fail checkers and signed action logs keep company customers.",
         "Chips and power: hardware-matched software and cooling or power patents protect margins.",
         "Robots and science: private failed-run records and patented sensor loops grow stronger every month."
       ],
@@ -255,7 +255,7 @@
       "title": "Five Plain Questions Separate Real Engineering From Empty Claims",
       "subtitle": "*Buyer & Investor Checklist*",
       "bullets": [
-        "1. Which physical or logical bottleneck does your product actually remove?",
+        "1. Which physical or logical slowest step does your product actually remove?",
         "2. What exact pass-fail test proves your system works without a noisy judge?",
         "3. What happens to your cost per finished task if base AI models get 10x cheaper?",
         "4. What private failure data, hardware link, or patent stops big clouds from copying you?"
@@ -301,7 +301,7 @@
         "key": "master"
       },
       "timing_min": 2.5,
-      "speaker_notes": "Open for Q&A: invite anyone in the room to pick one of the six startup areas and walk through its bottleneck and open gap live."
+      "speaker_notes": "Open for Q&A: invite anyone in the room to pick one of the six startup areas and walk through its slowest step and open gap live."
     }
   ],
   "sources": [

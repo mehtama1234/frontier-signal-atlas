@@ -356,4 +356,4 @@ Emphasize that this entire deck and its companion whitepaper come from the same 
 
 ### Speaker Notes
 
-Invite attendees to open the companion whitepaper for full analysis or click Print / Save PDF to export the 14 slides.
+Invite attendees to open the companion whitepaper for full analysis or click Print / Save PDF to export the deck.

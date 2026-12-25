@@ -100,7 +100,7 @@ review_status: draft_awaiting_meaning_review
 - **Disproof Test:** Cutting the rerun-to-pivot ratio from `5x` toward `1x` under the same budget still fails to lift structural task scores.
 - **Evidence Pin:** `frontier-signal-atlas :: sources/mini-frontier-lab-2612.17333v1.md` · SHA-256 `dcc967ce4ec4a97af440c80b721e8c96ecdb11d3f05b815c4724ea5ea028e749` · Maturity: `bottlenecked`
 
-*Visual Cue: 2.5D Isometric Cutaway — 8-GPU Long-Delay Run Loop → Sparse Log Return → Stalled Parameter Reruns vs. Structural Pivot Branch.*
+*Visual Cue: 2.5D Isometric Cutaway — 8-GPU Long-Delay Run Loop → Sparse Log Return → Stalled Setting Reruns vs. Structural Pivot Branch.*
 
 <!-- Speaker Notes: Mini-Frontier-Lab exposes the real wall in autonomous AI research. When each experiment burns hours on eight GPUs, repeating minor tweaks drains the budget before the agent tests a new structural idea. -->
 
@@ -118,15 +118,15 @@ review_status: draft_awaiting_meaning_review
 
 ---
 
-# Durable Revenue Sits in Domain Test Harnesses and Adaptive Try Routers, Not Raw Extra Compute
+# Durable Revenue Sits in Domain Test Test setups and Adaptive Try Routers, Not Raw Extra Compute
 
-- **Who Pays:** Software teams automating code merges, chip verification groups, financial compliance teams, and enterprises cutting high-cost human review.
+- **Who Pays:** Software teams automating code merges, chip verification groups, financial compliance teams, and large companies cutting high-cost human review.
 - **Plain Unit Economics:** Suppose a `7`-billion-number program costs `$0.001` per try versus `$0.010` for a `70`-billion-number program. Running `8` checked tries costs `$0.008`, beating `1` large pass (`$0.010`) while catching mistakes early.
-- **Build vs. Buy:** Base text writers commoditize rapidly; durable value sits in strict domain test harnesses and anti-gaming audit sets.
+- **Build vs. Buy:** Base text writers turn into cheap look-alikes rapidly; durable value sits in strict domain test test setups and anti-gaming audit sets.
 - **Open vs. Proprietary Moats:** Open stored numbers and basic voting scripts spread fast; proprietary moats hold in private edge-case test suites and verified failure logs.
 - **Concrete Product Wedges:** Automated test-suite generators, multi-try routing budgets (stopping early once a try passes), and hidden-test checker auditors.
 
-<!-- Speaker Notes: Buyers do not pay for extra computer time by itself. They pay for fewer shipped bugs per dollar, which makes strict domain test harnesses and adaptive try budgets the real commercial wedges. -->
+<!-- Speaker Notes: Buyers do not pay for extra computer time by itself. They pay for fewer shipped bugs per dollar, which makes strict domain test test setups and adaptive try budgets the real commercial wedges. -->
 
 ---
 

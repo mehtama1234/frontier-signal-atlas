@@ -38,7 +38,7 @@ Solving these four problems requires strict mechanical checks, separate user pol
 
 **Why It Is a Problem:** Teams often collect ratings from diverse user groups and merge them into 1 single ranking number. Suppose 3 equal groups vote on styles A, B. Also, C. Group 1 ranks A > B > C, Group 2 ranks B > C > A. Also, Group 3 ranks C > A > B. By 2-to-1 margins, A beats B, B beats C. Also, C beats A. Forcing 1 average score onto this loop creates a bland middle answer that loses to focused options.
 
-**What Physically Changes & Why It Works:** Alignment teams replace single-score averaging with steerable, policy-scoped preference models. Instead of collapsing conflicting styles into 1 fixed target, the system keeps distinct user objectives separate and lets each user or company select the active policy. Each group receives output matched to its actual stated rules.
+**What Physically Changes & Why It Works:** Staying true to human goals teams replace single-score averaging with steerable, policy-scoped preference models. Instead of collapsing conflicting styles into 1 fixed target, the system keeps distinct user objectives separate and lets each user or company select the active policy. Each group receives output matched to its actual stated rules.
 
 **Hard Limit:** `incentive_or_proxy_gap`. No single ranked number can represent conflicting preferences once majority voting loops appear.
 
@@ -66,9 +66,9 @@ Solving these four problems requires strict mechanical checks, separate user pol
 
 **Why It Is a Problem:** Language models read developer instructions and untrusted external text inside the exact same word stream. Suppose a polite prompt rule blocks 99% of crafted attacks, leaving a 1% bypass rate. Across 1,000 untrusted web pages, 10 attacks still succeed and trigger unauthorized tool calls or data leaks.
 
-**What Physically Changes & Why It Works:** Safety engineering places deterministic software permission locks outside the language model and runs private red-team stress tests before release. Even if an attacker tricks the model into requesting a forbidden database write, an external least-privilege gate blocks the call at the software boundary. Unauthorized writes drop to 0 out of 1,000.
+**What Physically Changes & Why It Works:** Safety engineering places exact, repeatable software permission locks outside the language model and runs private red-team stress tests before release. Even if an attacker tricks the model into requesting a forbidden database write, an external least-privilege gate blocks the call at the software boundary. Unauthorized writes drop to 0 out of 1,000.
 
-**Hard Limit:** `boundary_constraint`. Hard security boundaries cannot be guaranteed by probabilistic text prediction alone; they require strict external enforcement.
+**Hard Limit:** `boundary_constraint`. Hard security boundaries cannot be guaranteed by guess-based text prediction alone; they require strict external enforcement.
 
 **What Proves It Wrong:** If every defense layer runs on the exact same base language model without hard external tool locks, 1 shared crafted input bypasses every layer at once.
 
@@ -80,27 +80,27 @@ Solving these four problems requires strict mechanical checks, separate user pol
 
 Over the next 3 to 5 years, technical safety shifts from polite prompt instructions and passive probes to hard external permission locks, policy-scoped steering, and causal swap audits.
 
-1. **Concrete Engineering Milestones:** Exact pass-fail checkers will replace learned score models across software, finance. Also, formal math. Enterprise agent stacks will require deterministic external tool gates before any live write. Meanwhile, automated internal value-swapping tools will audit safety-critical circuits before release.
+1. **Concrete Engineering Milestones:** Exact pass-fail checkers will replace learned score models across software, finance. Also, formal math. Company agent stacks will require exact, repeatable external tool gates before any live write. Meanwhile, automated internal value-swapping tools will audit safety-critical circuits before release.
 2. **Walls That Move vs. Walls That Hold:** Automated sparse signal splitters and value-swapping scripts make causal internal checks (`information`) faster to run. Shared text-and-instruction streams (`boundary_constraint`) and cyclic group disagreements (`incentive_or_proxy_gap`) remain permanent structural limits.
-3. **Measurable Test That Settles the Debate:** Run private, held-out red-team attacks across 10,000 untrusted external inputs. Suppose a prompt-only filter blocks 99.5% of attacks, still allowing 50 unauthorized actions. A defense succeeds only when deterministic external permission locks hold unauthorized database or payment writes to 0 out of 10,000.
+3. **Measurable Test That Settles the Debate:** Run private, held-out red-team attacks across 10,000 untrusted external inputs. Suppose a prompt-only filter blocks 99.5% of attacks, still allowing 50 unauthorized actions. A defense succeeds only when exact, repeatable external permission locks hold unauthorized database or payment writes to 0 out of 10,000.
 4. **What Stalls:** One-size-fits-all preference averages across conflicting user groups, passive internal monitors without causal swap checks, and prompt-only safety wrappers around live tools.
 
 ---
 
 ## 4. Commercial Value Sits in External Tool Gateways and Private Red-Team Audits
 
-1. **Who Pays:** Financial institutions, healthcare systems, cloud security teams, and enterprise IT buyers granting AI agents access to internal records, email, and payment tools.
-2. **Unit Economics in Plain Numbers:** Suppose 1 unauthorized data leak or wrong payment costs $500,000 in losses and fines. Spending $40,000 per year on deterministic external permission locks and private red-team audits yields a 12.5-to-1 risk reduction on a single blocked incident.
-3. **Where Durable Value Sits (Build vs. Buy, Open vs. Proprietary):** Prompt-only safety filters are thin, easy to copy. Also, bypassable. Durable commercial value sits in deterministic least-privilege tool gateways, continuously refreshed private red-team test suites. Also, auditable policy-switch controls. Most enterprises should buy hardened tool gateways and third-party red-team audits while setting internal approval rules themselves.
+1. **Who Pays:** Financial institutions, healthcare systems, cloud security teams, and company IT buyers granting AI agents access to internal records, email, and payment tools.
+2. **Unit Economics in Plain Numbers:** Suppose 1 unauthorized data leak or wrong payment costs $500,000 in losses and fines. Spending $40,000 per year on exact, repeatable external permission locks and private red-team audits yields a 12.5-to-1 risk reduction on a single blocked incident.
+3. **Where Durable Value Sits (Build vs. Buy, Open vs. Proprietary):** Prompt-only safety filters are thin, easy to copy. Also, bypassable. Durable commercial value sits in exact, repeatable least-privilege tool gateways, continuously refreshed private red-team test suites. Also, auditable policy-switch controls. Most large companies should buy hardened tool gateways and third-party red-team audits while setting internal approval rules themselves.
 4. **Concrete Product Wedges:**
-   - **Deterministic Agent Tool Gateways:** External software locks that verify user identity, spending caps, and read-versus-write permissions outside the model.
+   - **Exact, repeatable Agent Tool Gateways:** External software locks that verify user identity, spending caps, and read-versus-write permissions outside the model.
    - **Private Red-Team Audit Suites:** Held-out adversarial testing services that stress-test agent deployments before every release and log exact pass-fail receipts.
-   - **Policy-Scoped Preference Routers:** Governance tools that let distinct enterprise teams enforce separate, explicit rules instead of one blended score.
+   - **Policy-Scoped Preference Routers:** Safety oversight tools that let distinct company teams enforce separate, explicit rules instead of one blended score.
 
 ---
 
 ## 5. Evidence Boundary: Draft Claims Require Human Review and Live Security Audits
 
 1. **No Human-Approved Claims Yet (`claims_allowed: false`):** Every subtopic in this brief remains in `draft_awaiting_meaning_review` status until an independent human reviewer completes Meaning Review.
-2. **No Universal Alignment Formula:** Mechanical checkers fail when tests are incomplete, separate group policies require explicit governance choices, and causal value swapping can miss redundant backup circuits.
+2. **No Universal Staying true to human goals Formula:** Mechanical checkers fail when tests are incomplete, separate group policies require explicit safety oversight choices, and causal value swapping can miss redundant backup circuits.
 3. **Pinned Anchor Repositories:** All 4 sections trace directly to `stanford-cs336-lm-from-scratch-concepts-research`, `stanford-cs329h-human-preferences-concepts-research`, and `ai-safety-mechanistic-interp-concepts-research`.
