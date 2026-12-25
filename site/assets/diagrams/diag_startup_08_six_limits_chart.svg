@@ -19,13 +19,13 @@
   <!-- Row 2: Waiting / Movement (18) -->
   <text x="275" y="160" text-anchor="end" font-family="Inter, 'Helvetica Neue', Arial, sans-serif" font-size="13" font-weight="700" fill="#2b2622">2. Memory &amp; Data Movement</text>
   <rect x="290" y="142" width="460" height="26" rx="5" fill="#ece4d5"/>
-  <rect x="290" y="142" width="460" height="26" rx="5" fill="#9a4a22"/>
+  <rect x="290" y="142" width="460" height="26" rx="5" fill="#2e241f"/>
   <text x="764" y="160" font-family="'JetBrains Mono', ui-monospace, monospace" font-size="13" font-weight="700" fill="#9a4a22">18 trends (18.6%)</text>
 
   <!-- Row 3: Boundary Constraint (18) -->
   <text x="275" y="204" text-anchor="end" font-family="Inter, 'Helvetica Neue', Arial, sans-serif" font-size="13" font-weight="700" fill="#2b2622">3. Hard Safety &amp; Physical Limits</text>
   <rect x="290" y="186" width="460" height="26" rx="5" fill="#ece4d5"/>
-  <rect x="290" y="186" width="460" height="26" rx="5" fill="#9a4a22"/>
+  <rect x="290" y="186" width="460" height="26" rx="5" fill="#2e241f"/>
   <text x="764" y="204" font-family="'JetBrains Mono', ui-monospace, monospace" font-size="13" font-weight="700" fill="#9a4a22">18 trends (18.6%)</text>
 
   <!-- Row 4: Feedback / Delay (17) -->

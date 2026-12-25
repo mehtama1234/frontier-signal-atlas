@@ -43,6 +43,8 @@ SVGS = [
     "diag_startup_08_six_limits_chart.svg",
     "diag_startup_09_horizon_2027_2030.svg",
     "diag_startup_10_uvp_operating_loop.svg",
+    "diag_plain_04_wrapper_vs_real_loop.svg",
+    "diag_plain_06_investor_checklist.svg",
 ]
 
 
@@ -190,10 +192,11 @@ def build_pptx(pngs: dict[str, Path]) -> Path:
     _add_card(s1, 6.78, 3.0, 6.0, 2.2, "Evidence Discipline", "Every number in this deck comes from local benchmark files (data/bet-results.json, data/vertical-sota-labs.json) and SHA-256 pinned trend analyses. Working draft waiting for human review before final approval.")
 
     # Slide 2
-    s2 = _style_slide(prs, "Start From Zero · Plain-Word Guide", "Before You Start: 60-Second Plain-Word Guide", 2, "Defines SOTA, wrapper vs moat, and the 6 fundamental limits without assuming technical background.")
-    _add_card(s2, 0.55, 1.45, 3.9, 4.9, "1 · What SOTA Means", "SOTA means the current best verified method that beats older approaches on real, measurable work—not marketing hype or cherry-picked demos.")
-    _add_card(s2, 4.7, 1.45, 3.9, 4.9, "2 · Wrapper vs. Moat", "A thin wrapper sends user text to a public AI model and shows the reply. A moat owns something competitors cannot copy: closed-loop physical data, hardware bounds, or locked proof gates.", accent=True)
-    _add_card(s2, 8.85, 1.45, 3.9, 4.9, "3 · Why 6 Limits Matter", "Making an AI model larger cannot fix missing sensor facts, slow memory wires, delayed checks, hard physical limits, shortcut-rewarding tests, or missing failure examples.")
+    s2 = _style_slide(prs, "Start From Zero · Plain-Word Guide", "Before You Start: Why Checked Real-World Systems Beat Chat Wrappers", 2, "Explains thin wrapper vs checked real-world loop directly without analogies or jargon.")
+    _add_image_fit(s2, pngs["diag_plain_04_wrapper_vs_real_loop.svg"], 0.55, 1.32, 12.23, 4.15)
+    _add_card(s2, 0.55, 5.55, 3.9, 1.35, "1 · Best Method Today", "Strongest verified engineering setup running in real tests—not hype.")
+    _add_card(s2, 4.7, 5.55, 3.9, 1.35, "2 · Six Hard Walls", "Missing facts, slow wires, late checks, safety caps, shortcuts, missing failures.")
+    _add_card(s2, 8.85, 5.55, 3.9, 1.35, "3 · Disproof Test", "Every claim states the exact observable test that would prove it wrong.", accent=True)
 
     # Slide 3
     s3 = _style_slide(prs, "Cross-Vertical Value Map", "The Big Picture Chart: Where Value Accrues Across 6 Startup Verticals", 3, "Walk from bottom-left (Wrapper Trap) to top-right (2027-2030 Compounders).")
@@ -236,10 +239,11 @@ def build_pptx(pngs: dict[str, Path]) -> Path:
     _add_image_fit(s13, pngs["diag_startup_10_uvp_operating_loop.svg"], 0.55, 1.32, 12.23, 5.65)
 
     # Slide 14: CTA
-    s14 = _style_slide(prs, "Next Steps · Conference, Investor & Enterprise", "Conference, Investor & Enterprise Call to Action", 14, "Invite attendees to explore the interactive Startup & Patent Explorer, 2-Page Handout PDF, and Whitepaper.")
-    _add_card(s14, 0.55, 1.45, 3.9, 4.6, "For Investors", "Audit pitch decks against the 6 limits, 4 IP layers, and 18 verified patent clusters. Demand a disproof test and a closed-loop failure dataset before investing.", accent=True)
-    _add_card(s14, 4.7, 1.45, 3.9, 4.6, "For Enterprise Leaders", "Deploy deterministic tool locks, prefix-aware memory routing, and locked property-oracle code gates before scaling autonomous agent budgets.")
-    _add_card(s14, 8.85, 1.45, 3.9, 4.6, "For Founders & Researchers", "Explore all 30 mapped companies, 18 patent clusters, and 23 Zero-GPU labs online at mehtama1234.github.io/frontier-signal-atlas.")
+    s14 = _style_slide(prs, "Next Steps · Practical Checklist", "Four Questions Before You Build, Buy, or Invest", 14, "Four-step diligence checklist for investors, boards, and founders.")
+    _add_image_fit(s14, pngs["diag_plain_06_investor_checklist.svg"], 0.55, 1.34, 12.23, 2.55)
+    _add_card(s14, 0.55, 4.05, 3.9, 2.7, "For Investors & Boards", "Audit every pitch against the 6 hard walls, 4 defense layers, and 19 verified patent filings. Demand a disproof test before investing.", accent=True)
+    _add_card(s14, 4.7, 4.05, 3.9, 2.7, "For Company Leaders", "Require locked tests, hard safety limits, and local benchmarks before scaling automated software or hardware.")
+    _add_card(s14, 8.85, 4.05, 3.9, 2.7, "For Founders & Researchers", "Explore all 30 real companies, 19 verified patent filings, and 23 local tests online at mehtama1234.github.io/frontier-signal-atlas.")
 
     DL.mkdir(parents=True, exist_ok=True)
     out_pptx = DL / "startup-landscape-2026-2030-deck.pptx"

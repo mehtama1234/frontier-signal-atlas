@@ -63,7 +63,7 @@
 
   <!-- Step 5 -->
   <polygon points="774,224 924,224 930,230 780,230" fill="#3a2e26" fill-opacity="0.12"/>
-  <rect x="770" y="96" width="156" height="128" rx="7" fill="#9a4a22" stroke="#3a2e26" stroke-width="1.6"/>
+  <rect x="770" y="96" width="156" height="128" rx="7" fill="#2e241f" stroke="#9a4a22" stroke-width="2.0"/>
   <text x="784" y="118" font-family="'JetBrains Mono', ui-monospace, monospace" font-size="10" font-weight="700" fill="#e3b98f">STEP 05 · SHIP</text>
   <text x="784" y="140" font-family="'Source Serif 4', Georgia, serif" font-size="15" font-weight="700" fill="#fbf7f0">Defensible</text>
   <text x="784" y="158" font-family="'Source Serif 4', Georgia, serif" font-size="15" font-weight="700" fill="#fbf7f0">Vertical OS</text>
