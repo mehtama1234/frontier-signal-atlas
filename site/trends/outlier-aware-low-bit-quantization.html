@@ -195,7 +195,7 @@
   <p><strong>What flips the answer:</strong> If every channel in a layer stays flat with no large spikes, plain uniform rounding works without any scale shift.</p>
   <h3>Familiar Analogy &amp; Practice Puzzle</h3>
   <p><strong>Familiar situation:</strong> Rewriting 100 times 0.02 as 10 times 0.20 so both numbers fit comfortably on a small pocket calculator display while giving the exact same product.</p>
-  <p><strong>Where the analogy stops working:</strong> A calculator rescales one pair of numbers on the spot, whereas Scale-balancing rounding and AWQ must pick fixed offline per-channel scales across a calibration set that fold into adjacent layers.</p>
+  <p><strong>Where the analogy stops working:</strong> A calculator rescales one pair of numbers on the spot, whereas Scale-balancing rounding and AWQ must pick fixed offline per-channel scales across a accuracy check set that fold into adjacent layers.</p>
   <p><strong>Try it in a new setting:</strong> A team compresses a 13B model to 4 bits using weight size alone and chat quality collapses. Logs show 1% of input channels carry 60x larger values. What change restores 4-bit quality without reverting those weights to 16-bit?</p>
   <ul>
     <li><strong>Strong answer:</strong> Explains that activation size identifies salient weight channels and proposes per-channel activation-aware scaling (AWQ) or Scale-balancing rounding migration to reduce relative rounding error without mixed-precision hardware stalls.</li>

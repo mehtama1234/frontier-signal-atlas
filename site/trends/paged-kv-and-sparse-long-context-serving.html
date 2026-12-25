@@ -197,7 +197,7 @@
   <p><strong>What flips the answer:</strong> If every chat is short, fixed-length, and demands all heads to cross-reference every word piece, static buffers work without paging or skipping.</p>
   <h3>Familiar Analogy &amp; Practice Puzzle</h3>
   <p><strong>Familiar situation:</strong> Storing files on a disk in scattered 4 KB pages tracked by a table while keeping only the table of contents and current chapter open on your desk.</p>
-  <p><strong>Where the analogy stops working:</strong> Disk pages are read sequentially by an OS, whereas GPU attention chip programs gather scattered SAVED PROMPT MEMORY blocks in parallel and learn per-head retrieval vs streaming gates on calibration data.</p>
+  <p><strong>Where the analogy stops working:</strong> Disk pages are read sequentially by an OS, whereas GPU attention chip programs gather scattered SAVED PROMPT MEMORY blocks in parallel and learn per-head retrieval vs streaming gates on accuracy check data.</p>
   <p><strong>Try it in a new setting:</strong> A coding agent serves 500 developers sharing a 10k-word-piece repo header with variable replies, and main chip memory fills up at batch size 10. Later, a naive sliding window drops the opening word pieces and output turns to gibberish. Explain both failures and fixes.</p>
   <ul>
     <li><strong>Strong answer:</strong> Applies PagedAttention + prefix block sharing to stop max-length fragmentation and duplicate header storage, and explains score-to-probability attention sinks (keeping initial sink pieces + recent window as in StreamingLLM/DuoAttention).</li>
@@ -208,7 +208,7 @@
   <div class="table-wrap"><table><thead><tr><th>Term</th><th>Plain-English Meaning</th><th>Role in This Topic</th></tr></thead><tbody><tr><td><strong>PagedAttention &amp; Prefix Sharing</strong></td><td>Storing growing notes in small scattered blocks and sharing identical opening blocks</td><td>Eliminates contiguous max-length fragmentation and duplicates across parallel prompts.</td></tr><tr><td><strong>Attention Sinks (StreamingLLM)</strong></td><td>Keeping opening cover words permanently so attention has a stable anchor</td><td>Absorbs excess score-to-probability mass so infinite streaming stays numerically stable.</td></tr><tr><td><strong>DuoAttention &amp; LServe</strong></td><td>Letting local heads skip old pages while search heads keep full indexed blocks</td><td>Combines retrieval/streaming head separation with hierarchical paging for unified long-context serving.</td></tr></tbody></table></div>
   <h4>Related Course Guides</h4>
   <ul><li><a href="https://github.com/mehtama1234/mit-65940-efficient-ai-concepts-research/blob/HEAD/analysis/why-ladder/long-context-sparse-attention-lserve.json" target="_blank" rel="noopener"><strong>Efficient AI</strong></a> — Pins MIT 6.5940 Lectures 13 and 15 on PagedAttention, StreamingLLM, DuoAttention, and LServe.</li></ul>
-  <p><strong>Where this evidence stops:</strong> Anchored to MIT 6.5940 Fall 2026 Lectures 13 and 15 plus local SAVED PROMPT MEMORY paging simulation; exact retrieval-head fraction depends on model architecture and task.</p>
+  <p><strong>Where this evidence stops:</strong> Anchored to MIT 6.5940 Fall 2026 Lectures 13 and 15 plus local SAVED PROMPT MEMORY paging simulation; exact retrieval-head fraction depends on model system design and task.</p>
 </section>
 
 <section class="panel">

@@ -150,8 +150,8 @@
   <p class="eyebrow">Compare Three Views</p>
   <h2>University Research · Research Labs · Real-World Companies</h2>
   <div class="lens-grid">
-    <div class="lens"><h3>University Research</h3><p>Computer-architecture and systems studies show chip math operations scaled far faster than off-chip electrical signaling, main chip memory packaging yield, and grid-interconnection power capacity.</p></div>
-    <div class="lens"><h3>Research Labs</h3><p>Labs design architectures explicitly around interconnect domains (keeping routed-specialist parallelism inside NVLink domains, compressing Saved prompt memories via MLA to cut main chip memory footprint, and co-locating clusters near dedicated power).</p></div>
+    <div class="lens"><h3>University Research</h3><p>Computer-system design and systems studies show chip math operations scaled far faster than off-chip electrical signaling, main chip memory packaging yield, and grid-interconnection power capacity.</p></div>
+    <div class="lens"><h3>Research Labs</h3><p>Labs design system designs explicitly around interconnect domains (keeping routed-specialist parallelism inside NVLink domains, compressing Saved prompt memories via MLA to cut main chip memory footprint, and co-locating clusters near dedicated power).</p></div>
     <div class="lens"><h3>Real-World Companies</h3><p>Hyperscalers face multi-year electrical modern sequence network/grid queues, liquid-cooling retrofits for 100kW+ racks, and networking cost walls when scaling disaggregated running a trained model and 100K-GPU training fabrics.</p></div>
   </div>
   <p><strong>Where it breaks in real use:</strong> Algorithmic benchmarks assume elastic, free compute, whereas real 2026 deployment is physically gated by megawatts per rack, liquid cooling, main chip memory capacity, and inter-node optical memory wire speed.</p>
@@ -171,7 +171,7 @@
   <h2>Five Steps Down to the Root Limit (Boundary Constraint)</h2>
   <ol>
     <li><strong>What changed:</strong> AI scaling shifted from a pure chip-count problem to a co-designed physical infrastructure problem spanning rack power/liquid cooling, main chip memory capacity, NVLink domain topology, and optical networking.</li>
-    <li><strong>Why it helps:</strong> Designing model architectures (MLA, routed specialist blocks sparsity, FP8/FP4) directly against rack-power and NVLink boundaries extracts higher word-pieces-per-watt and avoids cross-node communication cliffs.</li>
+    <li><strong>Why it helps:</strong> Designing model system designs (MLA, routed specialist blocks sparsity, FP8/FP4) directly against rack-power and NVLink boundaries extracts higher word-pieces-per-watt and avoids cross-node communication cliffs.</li>
     <li><strong>Why that matters (Boundary Constraint):</strong> It hits a hard physical boundary_constraint: you cannot software-patch a missing electrical substation, an overheated rack, or a saturated copper link.</li>
     <li><strong>Simple picture:</strong> Buying ten faster sports cars does not speed up your commute when the bridge into town only has two lanes and one gas station.</li>
     <li><strong>What would prove this wrong:</strong> If scaling cluster size by 10× scaled training and serving work per second linearly without rack-power limits, cooling redesigns, or cross-node interconnect stalls, physical datacenter walls would not bind AI scaling.</li>

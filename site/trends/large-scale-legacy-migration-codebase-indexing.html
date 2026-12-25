@@ -148,7 +148,7 @@
   <div class="lens-grid">
     <div class="lens"><h3>University Research</h3><p>Software-engineering research (Google ACM FSE 2025, arXiv:2504.09691) demonstrates that pairing static change-location discovery with LLM edits scales to 500M+ LOC codebases where pure long-context agents fail.</p></div>
     <div class="lens"><h3>Research Labs</h3><p>Google&#x27;s year-long Ads migration study (39 migrations, 595 CLs, 93,574 edits) generated 74.45% of code changes and 69.46% of edits via LLMs, cutting total migration time by ~50%.</p></div>
-    <div class="lens"><h3>Real-World Companies</h3><p>Enterprise teams at Stripe (10k-LOC Scala-to-Java in 4 days) and Uber (Java-to-Kotlin timeline halved from 8 to 4 years) converge on hybrid AST + LLM + compiler/test workflows rather than full-loop autonomous rewrites.</p></div>
+    <div class="lens"><h3>Real-World Companies</h3><p>Company teams at Stripe (10k-LOC Scala-to-Java in 4 days) and Uber (Java-to-Kotlin timeline halved from 8 to 4 years) converge on hybrid AST + LLM + compiler/test workflows rather than full-loop autonomous rewrites.</p></div>
   </div>
   <p><strong>Where it breaks in real use:</strong> Hype around 1M-word-piece context windows tempts teams to point pure LLM agents at legacy monorepos, yet production migrations consistently show repeatable static analysis is required for 100% call-site recall while LLMs shine on localized idiomatic rewrites.</p>
 </section>
@@ -168,7 +168,7 @@
   <ol>
     <li><strong>What changed:</strong> Large-scale migration tooling decoupled target finding (repeatable AST and call-graph discovery) from local rewriting (LLM transformation) and verification (compiler + test suites).</li>
     <li><strong>Why it helps:</strong> Static analysis enumerates every affected symbol across hundreds of millions of lines with zero missed callers, while the LLM handles messy local idioms that rigid codemods cannot express.</li>
-    <li><strong>Why that matters (Information):</strong> It overcomes the information limit of giant legacy codebases: no context window can safely hold 500M lines, and probabilistic search misses subtle cross-repo dependencies.</li>
+    <li><strong>Why that matters (Information):</strong> It overcomes the information limit of giant legacy codebases: no context window can safely hold 500M lines, and guess-based search misses subtle cross-repo dependencies.</li>
     <li><strong>Simple picture:</strong> A city upgrading 10,000 buried water meters uses an exact utility map to pinpoint every pipe before sending skilled plumbers to adapt each quirky basement fitting.</li>
     <li><strong>What would prove this wrong:</strong> If a pure long-context LLM without repeatable AST/call-graph discovery matched hybrid AST+LLM workflows in recall, build-pass rate, and migration speed on a 100M+ LOC monorepo, repeatable discovery would be unnecessary.</li>
   </ol>

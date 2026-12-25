@@ -173,7 +173,7 @@
   <h2>Five Steps Down to the Root Limit (Boundary Constraint)</h2>
   <ol>
     <li><strong>What changed:</strong> Casting resource, control, and safety subproblems as convex programs pairs fast curvature-aware log-barrier solvers with exact primal-dual optimality certificates.</li>
-    <li><strong>Why it helps:</strong> Every local valley is guaranteed global, KKT complementary slackness identifies exact bottleneck constraints, and the duality gap bounds remaining error to zero.</li>
+    <li><strong>Why it helps:</strong> Every local valley is guaranteed global, KKT complementary slackness identifies exact slowest step constraints, and the duality gap bounds remaining error to zero.</li>
     <li><strong>Why that matters (Boundary Constraint):</strong> Non-convex rules-of-thumb can stop early in poor local traps without ever knowing how much cost or safety margin they left behind.</li>
     <li><strong>Simple picture:</strong> Weighing a parcel between a guaranteed floor scale and ceiling scale until both needles meet—proving exact optimality with zero guesswork.</li>
     <li><strong>What would prove this wrong:</strong> Adding discrete integer choices or non-convex ripples breaks the single-bowl guarantee and opens a non-zero duality gap.</li>

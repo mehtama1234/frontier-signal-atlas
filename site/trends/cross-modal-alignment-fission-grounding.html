@@ -15,7 +15,7 @@
     <nav class="nav"><a href="../index.html" class="active">Themes</a><a href="../whitepapers.html" class="">Whitepapers</a><a href="../decks.html" class="">Slide Decks</a><a href="../labs.html" class="">Interactive Demos</a><a href="../world-models.html" class="">World Models</a><a href="../course-bridge.html" class="">Course Guides</a><a href="../matrix.html" class="">Compare Views</a><a href="../papers.html" class="">Papers</a></nav>
   </header>
   <section class="hero"><div class="hero-inner"><p class="eyebrow">Multimodal Grounding, Fusion &amp; New-Sense Intelligence · Information · Blocked by a hard limit</p>
-<h1>Cross-Modal Alignment, Representation Fission &amp; Compositional Binding</h1>
+<h1>Cross-Modal Staying true to human goals, Representation Fission &amp; Compositional Binding</h1>
 <p class="lede">Why do picture-and-text matching models excel at broad search yet miss swapped words and subtle details visible only in the picture?</p></div></section>
   <main class="wrap"><div class="banner"><strong>Status:</strong> Draft — awaiting human review · Source: <strong>Multimodal AI</strong> (full source read) · <a href="../workbench.html">Review in Review Desk →</a></div>
 
@@ -181,7 +181,7 @@
   <ol>
     <li><strong>What changed:</strong> Augment pure cross-modal contrastive staying true to human goals (InfoNCE) with Representation Fission (separate shared and modality-unique factors via FactorCL) and hard compositional swap/confusion negatives.</li>
     <li><strong>Why it helps:</strong> Within-modality self-contrastive factors retain single-stream details (such as texture or fine visual features) that cross-modal matching discards, while compositional hard negatives force the encoder to bind attributes to exact objects instead of matching loose word bags.</li>
-    <li><strong>Why that matters (Information):</strong> Removes the information ceiling where pure shared-view alignment erases modality-unique task evidence and collapses relational order into bag-of-words similarity.</li>
+    <li><strong>Why that matters (Information):</strong> Removes the information ceiling where pure shared-view staying true to human goals erases modality-unique task evidence and collapses relational order into bag-of-words similarity.</li>
     <li><strong>Simple picture:</strong> Matching books to short cover titles teaches you broad genres, but throws away the plot twist inside the chapters and confuses &#x27;dog bites man&#x27; with &#x27;man bites dog&#x27; unless you keep private chapter notes and test swapped sentences.</li>
     <li><strong>What would prove this wrong:</strong> If standard CLIP or SigLIP dual-encoders trained without fission or hard compositional negatives closed Swap-vs-Confusion binding gaps and retained single-stream diagnostic cues never mentioned in captions, the multi-view redundancy trap would be refuted.</li>
   </ol>

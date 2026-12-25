@@ -78,7 +78,7 @@
     <span class="chip limit">Feedback / Delay</span>
     <span class="chip maturity">Growing fast</span>
   </td>
-  <td>Formal analysis of one-step-at-a-time video generation isolates two coupled bottlenecks: exposure bias under teacher forcing (where feeding clean ground-truth prefixes during training leaves the model uncalibrated to its own noisy step-by-step trial errors) and multi-step ODE/SDE sampling wait time, driving Diffusion Forcing, Self Forcing, Causal Forcing, MeanFlow, and distribution-matching teacher-to-student copying (DMD/Drifting).</td>
+  <td>Formal analysis of one-step-at-a-time video generation isolates two coupled choke points: exposure bias under teacher forcing (where feeding clean ground-truth prefixes during training leaves the model uncalibrated to its own noisy step-by-step trial errors) and multi-step ODE/SDE sampling wait time, driving Diffusion Forcing, Self Forcing, Causal Forcing, MeanFlow, and distribution-matching teacher-to-student copying (DMD/Drifting).</td>
   <td>Interactive video world models such as Genie, GAIA-4, and Self-Forcing++ combine causal SAVED PROMPT MEMORY-cached chunk generation with few-step flow maps and rolling self-generated step-by-step trial supervision so generated worlds respond to user or robot actions in real time over long horizons.</td>
   <td>Simulation and gaming studios want sub-100 ms interactive frame generation that remains visually coherent for minutes, yet production step-by-step trials still degrade in fine physics, memory persistence, and rare corner cases once the step-by-step trial exceeds the training horizon.</td>
   <td><strong>Self Forcing and few-step flow teacher-to-student copying narrow the training-test step-by-step trial gap and cut sampling wait time by an order of magnitude, but distribution-matching teachers still bound physical accuracy to whatever short-horizon dynamics the teacher captured.</strong></td>
@@ -126,7 +126,7 @@
       <thead><tr><th>Topic</th><th>University Research</th><th>Research Labs</th><th>Real-World Companies</th><th>Where It Breaks in Real Use</th></tr></thead>
       <tbody><tr>
   <td>
-    <strong><a href="trends/autonomous-driving-neural-world-simulators.html">Autonomous Driving Neural Simulators &amp; Counterfactual Long-Tail Testing</a></strong><br/>
+    <strong><a href="trends/autonomous-driving-neural-world-simulators.html">Autonomous Driving Neural Simulators &amp; What-if Long-Tail Testing</a></strong><br/>
     <span class="chip limit">Sample Support</span>
     <span class="chip maturity">Used in products</span>
   </td>
@@ -168,7 +168,7 @@
       <thead><tr><th>Topic</th><th>University Research</th><th>Research Labs</th><th>Real-World Companies</th><th>Where It Breaks in Real Use</th></tr></thead>
       <tbody><tr>
   <td>
-    <strong><a href="trends/physics-and-counterfactual-wm-evaluation.html">Physics Adherence, Control-Systems Probing &amp; Counterfactual Evaluation</a></strong><br/>
+    <strong><a href="trends/physics-and-counterfactual-wm-evaluation.html">Physics Adherence, Control-Systems Probing &amp; What-if Evaluation</a></strong><br/>
     <span class="chip limit">Incentive / Proxy Gap</span>
     <span class="chip maturity">Blocked by a hard limit</span>
   </td>
@@ -178,7 +178,7 @@
   <td><strong>Visual fidelity scores act as a weak and easily gamed proxy for world-model competence, while building standardized, action-adapted, human-verified physical benchmarks remains expensive and slow to keep pace with heterogeneous model interfaces.</strong></td>
 </tr><tr>
   <td>
-    <strong><a href="trends/exact-likelihood-normalizing-flow-world-models.html">Exact-Likelihood Normalizing Flows as Probabilistic World Models</a></strong><br/>
+    <strong><a href="trends/exact-likelihood-normalizing-flow-world-models.html">Exact-Likelihood Normalizing Flows as Guess-based World Models</a></strong><br/>
     <span class="chip limit">Information</span>
     <span class="chip maturity">Early research</span>
   </td>
@@ -188,7 +188,7 @@
   <td><strong>Diffusion and flow-matching world models generate crisp samples but cannot cheaply evaluate exact state likelihoods for uncertainty-aware planning, whereas Modern sequence network normalizing flows restore exact likelihoods at competitive visual fidelity yet remain early in large-scale 3D and robotics deployment.</strong></td>
 </tr><tr>
   <td>
-    <strong><a href="trends/world-foundation-model-data-compute-flywheels.html">World Foundation Model Data Flywheels, Video Curation &amp; Compute Walls</a></strong><br/>
+    <strong><a href="trends/world-foundation-model-data-compute-flywheels.html">World Foundation Model Data Self-feeding loops, Video Curation &amp; Compute Walls</a></strong><br/>
     <span class="chip limit">Waiting / Movement</span>
     <span class="chip maturity">Growing fast</span>
   </td>

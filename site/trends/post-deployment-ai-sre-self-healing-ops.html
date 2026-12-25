@@ -165,7 +165,7 @@
   <ol>
     <li><strong>What changed:</strong> Incident response adopted post-alert AI SRE agents that call read-only observability and infrastructure tools automatically when an alert fires, while gating production mutations behind reversible runbooks or human sign-off.</li>
     <li><strong>Why it helps:</strong> Parallel tool-calling across logs, metrics, traces, and recent deploys puts correlated evidence on one screen in minutes instead of requiring a sleepy engineer to click through ten dashboards.</li>
-    <li><strong>Why that matters (Feedback / Delay):</strong> It compresses the feedback_or_delay limit of outage diagnosis without violating the boundary_constraint of irreversible production blast radius.</li>
+    <li><strong>Why that matters (Feedback / Delay):</strong> It compresses the feedback_or_delay limit of outage diagnosis without violating the boundary_constraint of irreversible production worst-case damage.</li>
     <li><strong>Simple picture:</strong> An ER triage nurse pulls lab results, past charts, and vital trends onto one clipboard in 60 seconds so the doctor can decide whether to operate, rather than starting surgery automatically.</li>
     <li><strong>What would prove this wrong:</strong> If AI SRE agents diagnosed root causes no faster than manual dashboard paging, or if un-gated autonomous write remediation never caused secondary outages from misdiagnosis, the read-only vs. gated-write split would fail.</li>
   </ol>

@@ -14,7 +14,7 @@
     <a class="brand" href="../index.html">Frontier Signal Atlas</a>
     <nav class="nav"><a href="../index.html" class="active">Themes</a><a href="../whitepapers.html" class="">Whitepapers</a><a href="../decks.html" class="">Slide Decks</a><a href="../labs.html" class="">Interactive Demos</a><a href="../world-models.html" class="">World Models</a><a href="../course-bridge.html" class="">Course Guides</a><a href="../matrix.html" class="">Compare Views</a><a href="../papers.html" class="">Papers</a></nav>
   </header>
-  <section class="hero"><div class="hero-inner"><p class="eyebrow">Preference Aggregation, Interpretability &amp; Technical AI Safety · Boundary Constraint · Blocked by a hard limit</p>
+  <section class="hero"><div class="hero-inner"><p class="eyebrow">Preference Aggregation, Seeing inside the model &amp; Technical AI Safety · Boundary Constraint · Blocked by a hard limit</p>
 <h1>Defense-in-Depth Capability Locks &amp; Adversarial Elicitation Evals</h1>
 <p class="lede">Why must safe AI products rely on hard software locks outside the model instead of polite prompt rules alone?</p></div></section>
   <main class="wrap"><div class="banner"><strong>Status:</strong> Draft — awaiting human review · Source: <strong>AI Safety &amp; Seeing inside the model</strong> (full source read) · <a href="../workbench.html">Review in Review Desk →</a></div>
@@ -142,7 +142,7 @@
   <div class="lens-grid">
     <div class="lens"><h3>University Research</h3><p>Harvard CS 2881 (Fall 2026) shows that single-stream instruction/data mixing makes prompt injection structurally impossible to solve by refusal follow-up training alone, requiring repeatable capability boundaries and elicitation evals.</p></div>
     <div class="lens"><h3>Research Labs</h3><p>Safety labs pair refusal training with independent input/output classifiers, private held-out risk suites, and follow-up tuned/tool-assisted capability elicitation before weight release.</p></div>
-    <div class="lens"><h3>Real-World Companies</h3><p>Enterprises connecting agents to email, Slack, and billing APIs keep suffering indirect prompt-injection leaks whenever they rely on system prompts instead of least-privilege sandboxes.</p></div>
+    <div class="lens"><h3>Real-World Companies</h3><p>Large companies connecting agents to email, Slack, and billing APIs keep suffering indirect prompt-injection leaks whenever they rely on system prompts instead of least-privilege locked test rooms.</p></div>
   </div>
   <p><strong>Where it breaks in real use:</strong> Teams treat zero-shot public refusal benchmarks as safety certificates, ignoring both benchmark contamination and the fact that an adaptive attacker or light follow-up training bypasses soft text guards unless hard execution locks sit outside the model.</p>
 </section>

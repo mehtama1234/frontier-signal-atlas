@@ -67,7 +67,7 @@ Extra guesses help only when a strict pass-fail check separates right answers fr
 
 ## High-Stakes Teams Pay for Executable Proof Rather Than Confident Guesses
 <!-- section:commercial -->
-*Enterprise budgets fund domain test setups and audit logs over raw chat fluency.*
+*Company budgets fund domain test setups and audit logs over raw chat fluency.*
 
 - **Who Buys:** Software teams, financial modeling desks, chip verification groups, and regulated large companies that cannot accept plausible wrong answers.
 - **Winning Product Categories:** Domain-specific verification test setups, filtered practice-data engines, and hidden-test monitors that catch score gaming early.

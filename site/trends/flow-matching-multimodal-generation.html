@@ -182,7 +182,7 @@
   <h2>Five Steps Down to the Root Limit (Waiting / Movement)</h2>
   <ol>
     <li><strong>What changed:</strong> Replace curved multi-step random-step pixel diffusion with compact internal-space Conditional Flow Matching / Rectified Flow velocity fields and iterative global refinement across continuous and discrete modalities.</li>
-    <li><strong>Why it helps:</strong> Working in a perceptually compressed compact state space removes wasted capacity on invisible pixel noise, while straighter ODE velocity trajectories keep Euler step drift near zero so sharp samples emerge in far fewer sequential forward passes.</li>
+    <li><strong>Why it helps:</strong> Working in a perceptually compressed compact state space removes wasted capacity on invisible pixel noise, while straighter ODE velocity motion paths keep Euler step drift near zero so sharp samples emerge in far fewer sequential forward passes.</li>
     <li><strong>Why that matters (Waiting / Movement):</strong> Removes the waiting_or_movement sequential-step wait time wall that made early diffusion models too slow for interactive media, real-time motion, and multimodal generation.</li>
     <li><strong>Simple picture:</strong> Steering down a straight highway lets you check the wheel every few miles, while winding down a tight mountain switchback forces tiny slow adjustments every few feet.</li>
     <li><strong>What would prove this wrong:</strong> If curved diffusion paths matched straight rectified flow endpoint fidelity at 4 Euler steps, or if raw pixel-space models matched compact internal flow speed and quality at equal compute, motion path straightness and compact internal compression would not be the drivers.</li>

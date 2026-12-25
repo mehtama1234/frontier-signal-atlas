@@ -175,7 +175,7 @@
   <h2>Five Steps Down to the Root Limit (Sample Support)</h2>
   <ol>
     <li><strong>What changed:</strong> Instead of training a cloned controller solely on flawless expert runs with a single squared-error fit, engineers collect corrective labels on states the learner itself visits (via DAgger or off-center camera shifts) and switch to multi-peaked action models.</li>
-    <li><strong>Why it helps:</strong> Labeling states along the learner&#x27;s own drifted trajectories puts recovery actions directly into the training set so small slips get steered back toward familiar ground instead of snowballing into unseen territory.</li>
+    <li><strong>Why it helps:</strong> Labeling states along the learner&#x27;s own drifted motion paths puts recovery actions directly into the training set so small slips get steered back toward familiar ground instead of snowballing into unseen territory.</li>
     <li><strong>Why that matters (Sample Support):</strong> A learner cannot infer how to recover from off-track states that never appeared in the demonstrations; without sample coverage around the edges of the expert path, errors compound quadratically with run length.</li>
     <li><strong>Simple picture:</strong> Picture learning to ride a bicycle by watching a pro ride in a dead-straight line: the first tiny wobble leans you sideways into a tilt the pro never showed, so you have no idea how to steer back upright unless someone teaches you how to recover from wobbles.</li>
     <li><strong>What would prove this wrong:</strong> If adding more flawless expert runs reduces long-horizon drift failures just as fast as adding interactive recovery interventions at the learner&#x27;s own drifted states, then state-coverage shift is not the primary slowest step.</li>

@@ -162,8 +162,8 @@
   <h2>University Research · Research Labs · Real-World Companies</h2>
   <div class="lens-grid">
     <div class="lens"><h3>University Research</h3><p>Compiler and chip program research (Triton, ThunderKittens, `Tiled fast-memory attention`, MLIR) shows naive PyTorch graphs spend most time shuttling intermediate number grids to and from main chip memory rather than executing matrix-unit math.</p></div>
-    <div class="lens"><h3>Research Labs</h3><p>Frontier labs open-source bespoke architecture-tuned chip programs (DeepSeek FlashMLA, DeepGEMM, DeepEP) that fuse attention, low-bit number packing, and all-to-all communication directly into on-chip scratchpad/register tiles, even dropping older GPU generations for new FP8/FP4 paths.</p></div>
-    <div class="lens"><h3>Real-World Companies</h3><p>Most enterprises rely on TorchInductor/Triton compilers for portability while paying a 1.3–2× gap on new attention/routed specialist blocks ops until vendor or open-source custom chip programs catch up on each new chip generation.</p></div>
+    <div class="lens"><h3>Research Labs</h3><p>Frontier labs open-source bespoke system design-tuned chip programs (DeepSeek FlashMLA, DeepGEMM, DeepEP) that fuse attention, low-bit number packing, and all-to-all communication directly into on-chip scratchpad/register tiles, even dropping older GPU generations for new FP8/FP4 paths.</p></div>
+    <div class="lens"><h3>Real-World Companies</h3><p>Most large companies rely on TorchInductor/Triton compilers for portability while paying a 1.3–2× gap on new attention/routed specialist blocks ops until vendor or open-source custom chip programs catch up on each new chip generation.</p></div>
   </div>
   <p><strong>Where it breaks in real use:</strong> Every new GPU generation (Hopper → Blackwell → upcoming chips) changes matrix-unit shapes, async copy engines, and FP4/FP8 units faster than general compilers adapt, creating a recurring tension between portable compiler code and hand-tuned chip programs.</p>
 </section>

@@ -180,7 +180,7 @@
   <ol>
     <li><strong>What changed:</strong> Production AI engineering enforces shared training/serving transforms, sliced subgroup release gates, repeatable output guardrails, and bounded randomized exploration holdouts.</li>
     <li><strong>Why it helps:</strong> Shared transforms eliminate silent unit/null skew, sliced evals expose minority-group failures hidden by global averages, and 5% exploration breaks closed-loop blindness.</li>
-    <li><strong>Why that matters (Feedback / Delay):</strong> Probabilistic models never throw a syntax error when fed skewed units or drifted traffic; they emit confident wrong answers until system assurance catches them.</li>
+    <li><strong>Why that matters (Feedback / Delay):</strong> Guess-based models never throw a syntax error when fed skewed units or drifted traffic; they emit confident wrong answers until system assurance catches them.</li>
     <li><strong>Simple picture:</strong> Checking that the cockpit altimeter and simulator altimeter both use feet, inspecting every bridge cable instead of average bolts, and keeping a small test window open to spot shifting currents.</li>
     <li><strong>What would prove this wrong:</strong> Replaying live logged inputs through the offline training workflow immediately catches feature skew if any transformed column disagrees.</li>
   </ol>

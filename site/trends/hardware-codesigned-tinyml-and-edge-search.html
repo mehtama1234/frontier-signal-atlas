@@ -186,7 +186,7 @@
   <p><strong>What flips the answer:</strong> If the chip has megabytes of spare working memory or processes tiny low-resolution inputs, standard layer-by-layer execution fits without patch slicing.</p>
   <h3>Familiar Analogy &amp; Practice Puzzle</h3>
   <p><strong>Familiar situation:</strong> Editing a huge panoramic photo on an old phone by filtering one cropped strip at a time instead of loading the entire uncompressed canvas into RAM.</p>
-  <p><strong>Where the analogy stops working:</strong> Convolutional chip programs overlap across patch borders, so patch-based running a trained model must either recompute border pixels or redistribute receptive fields during architecture search.</p>
+  <p><strong>Where the analogy stops working:</strong> Convolutional chip programs overlap across patch borders, so patch-based running a trained model must either recompute border pixels or redistribute receptive fields during system design search.</p>
   <p><strong>Try it in a new setting:</strong> An IoT camera chip has 1 MB Flash and 256 KB on-chip scratchpad. A low-bit packed model takes 280 KB in Flash yet crashes on layer 2. Why did shrinking weights further not fix it, and what two co-design changes make it run?</p>
   <ul>
     <li><strong>Strong answer:</strong> Separates Flash (weights) from on-chip scratchpad (peak live activations), identifies early-layer activation overflow, and recommends patch-based running a trained model (MCUNetV2) plus ahead-of-time codegen with in-place buffers (TinyEngine) / memory-aware TinyNAS.</li>
