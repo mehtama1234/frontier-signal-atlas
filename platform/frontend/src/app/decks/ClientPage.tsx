@@ -4,6 +4,7 @@ import Link from "next/link";
 import { useEffect, useMemo, useState } from "react";
 import { ChevronLeft, ChevronRight, Grid, MessageSquareText, Printer, BookOpen } from "lucide-react";
 import { Iso25DIllustration, LimitDistributionChart } from "../../components/Iso25DIllustration";
+import { LandscapeSlideVisual } from "../../components/LandscapeVisualCharts";
 import {
   Badge,
   BoundaryNote,
@@ -227,7 +228,9 @@ export default function DecksClientPage({
             </div>
 
             <div>
-              {slide.visual.kind === "limit_chart" ? (
+              {["wipo_patents", "capital_rotation", "whitespace_quadrant", "horizon_timeline", "moat_matrix", "energy_sensing_scene"].includes(slide.visual.kind) ? (
+                <LandscapeSlideVisual kind={slide.visual.kind} />
+              ) : slide.visual.kind === "limit_chart" ? (
                 <LimitDistributionChart limitCounts={limitCounts} />
               ) : slide.visual.kind === "iso25d_limit" ? (
                 <Iso25DIllustration mode="limit" topicKey={slide.visual.key} />
