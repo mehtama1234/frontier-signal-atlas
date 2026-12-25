@@ -1,25 +1,25 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 186" width="100%" height="auto" role="img" aria-label="Four-step investor and founder diligence checklist">
-  <rect x="0" y="0" width="960" height="186" fill="#f5efe6"/>
-  <rect x="16" y="12" width="928" height="162" rx="10" fill="#fbf7f0" stroke="#cbbba6" stroke-width="1.2"/>
+  <rect x="0" y="0" width="960" height="186" fill="#f4ede1"/>
+  <rect x="16" y="12" width="928" height="162" rx="10" fill="#fbf8f2" stroke="#dccfba" stroke-width="1.2"/>
   
-  <rect x="36" y="30" width="204" height="128" rx="8" fill="#f5efe6" stroke="#2e241f" stroke-width="1.3"/>
-  <text x="52" y="54" font-family="ui-monospace,monospace" font-size="10" font-weight="700" fill="#9a4a22">CHECK 01</text>
-  <text x="52" y="78" font-family="Georgia,serif" font-size="15" font-weight="700" fill="#1f1814">Which Real Wall?</text>
-  <text x="52" y="106" font-family="-apple-system,Segoe UI,sans-serif" font-size="11.5" fill="#5a4d42">Does it fix a hard limit</text>
-  <text x="52" y="123" font-family="-apple-system,Segoe UI,sans-serif" font-size="11.5" fill="#5a4d42">(not just nicer text)?</text><line x1="240" y1="94" x2="258" y2="94" stroke="#2e241f" stroke-width="1.8"/><polygon points="256,89 263,94 256,99" fill="#2e241f"/>
-  <rect x="264" y="30" width="204" height="128" rx="8" fill="#f5efe6" stroke="#2e241f" stroke-width="1.3"/>
-  <text x="280" y="54" font-family="ui-monospace,monospace" font-size="10" font-weight="700" fill="#9a4a22">CHECK 02</text>
-  <text x="280" y="78" font-family="Georgia,serif" font-size="15" font-weight="700" fill="#1f1814">Hard Safety Gate?</text>
-  <text x="280" y="106" font-family="-apple-system,Segoe UI,sans-serif" font-size="11.5" fill="#5a4d42">Is there a locked test or</text>
-  <text x="280" y="123" font-family="-apple-system,Segoe UI,sans-serif" font-size="11.5" fill="#5a4d42">physical cap outside the AI?</text><line x1="468" y1="94" x2="486" y2="94" stroke="#2e241f" stroke-width="1.8"/><polygon points="484,89 491,94 484,99" fill="#2e241f"/>
-  <rect x="492" y="30" width="204" height="128" rx="8" fill="#f5efe6" stroke="#2e241f" stroke-width="1.3"/>
-  <text x="508" y="54" font-family="ui-monospace,monospace" font-size="10" font-weight="700" fill="#9a4a22">CHECK 03</text>
-  <text x="508" y="78" font-family="Georgia,serif" font-size="15" font-weight="700" fill="#1f1814">Private Failure Log?</text>
-  <text x="508" y="106" font-family="-apple-system,Segoe UI,sans-serif" font-size="11.5" fill="#5a4d42">Does every real run create</text>
-  <text x="508" y="123" font-family="-apple-system,Segoe UI,sans-serif" font-size="11.5" fill="#5a4d42">data rivals cannot scrape?</text><line x1="696" y1="94" x2="714" y2="94" stroke="#2e241f" stroke-width="1.8"/><polygon points="712,89 719,94 712,99" fill="#2e241f"/>
-  <rect x="720" y="30" width="204" height="128" rx="8" fill="#2e241f" stroke="#9a4a22" stroke-width="2.0"/>
-  <text x="736" y="54" font-family="ui-monospace,monospace" font-size="10" font-weight="700" fill="#e3b98f">CHECK 04</text>
-  <text x="736" y="78" font-family="Georgia,serif" font-size="15" font-weight="700" fill="#f5efe6">Clear Disproof Test?</text>
-  <text x="736" y="106" font-family="-apple-system,Segoe UI,sans-serif" font-size="11.5" fill="#cbbba6">Can the team state what</text>
-  <text x="736" y="123" font-family="-apple-system,Segoe UI,sans-serif" font-size="11.5" fill="#cbbba6">would prove them wrong?</text>
+  <rect x="36" y="30" width="204" height="128" rx="8" fill="#f4ede1" stroke="#3a2e26" stroke-width="1.3"/>
+  <text x="52" y="54" font-family="'JetBrains Mono',ui-monospace,monospace" font-size="10" font-weight="700" fill="#9b4019">CHECK 01</text>
+  <text x="52" y="78" font-family="'Fraunces',Georgia,serif" font-size="15" font-weight="700" fill="#211a16">Which Real Wall?</text>
+  <text x="52" y="106" font-family="'Inter Tight',system-ui,sans-serif" font-size="11.5" fill="#54493f">Does it fix a hard limit</text>
+  <text x="52" y="123" font-family="'Inter Tight',system-ui,sans-serif" font-size="11.5" fill="#54493f">(not just nicer text)?</text><line x1="240" y1="94" x2="258" y2="94" stroke="#3a2e26" stroke-width="1.8"/><polygon points="256,89 263,94 256,99" fill="#3a2e26"/>
+  <rect x="264" y="30" width="204" height="128" rx="8" fill="#f4ede1" stroke="#3a2e26" stroke-width="1.3"/>
+  <text x="280" y="54" font-family="'JetBrains Mono',ui-monospace,monospace" font-size="10" font-weight="700" fill="#9b4019">CHECK 02</text>
+  <text x="280" y="78" font-family="'Fraunces',Georgia,serif" font-size="15" font-weight="700" fill="#211a16">Hard Safety Gate?</text>
+  <text x="280" y="106" font-family="'Inter Tight',system-ui,sans-serif" font-size="11.5" fill="#54493f">Is there a locked test or</text>
+  <text x="280" y="123" font-family="'Inter Tight',system-ui,sans-serif" font-size="11.5" fill="#54493f">physical cap outside the AI?</text><line x1="468" y1="94" x2="486" y2="94" stroke="#3a2e26" stroke-width="1.8"/><polygon points="484,89 491,94 484,99" fill="#3a2e26"/>
+  <rect x="492" y="30" width="204" height="128" rx="8" fill="#f4ede1" stroke="#3a2e26" stroke-width="1.3"/>
+  <text x="508" y="54" font-family="'JetBrains Mono',ui-monospace,monospace" font-size="10" font-weight="700" fill="#9b4019">CHECK 03</text>
+  <text x="508" y="78" font-family="'Fraunces',Georgia,serif" font-size="15" font-weight="700" fill="#211a16">Private Failure Log?</text>
+  <text x="508" y="106" font-family="'Inter Tight',system-ui,sans-serif" font-size="11.5" fill="#54493f">Does every real run create</text>
+  <text x="508" y="123" font-family="'Inter Tight',system-ui,sans-serif" font-size="11.5" fill="#54493f">data rivals cannot scrape?</text><line x1="696" y1="94" x2="714" y2="94" stroke="#3a2e26" stroke-width="1.8"/><polygon points="712,89 719,94 712,99" fill="#3a2e26"/>
+  <rect x="720" y="30" width="204" height="128" rx="8" fill="#3a2e26" stroke="#9b4019" stroke-width="2.0"/>
+  <text x="736" y="54" font-family="'JetBrains Mono',ui-monospace,monospace" font-size="10" font-weight="700" fill="#e3b98f">CHECK 04</text>
+  <text x="736" y="78" font-family="'Fraunces',Georgia,serif" font-size="15" font-weight="700" fill="#f4ede1">Clear Disproof Test?</text>
+  <text x="736" y="106" font-family="'Inter Tight',system-ui,sans-serif" font-size="11.5" fill="#dccfba">Can the team state what</text>
+  <text x="736" y="123" font-family="'Inter Tight',system-ui,sans-serif" font-size="11.5" fill="#dccfba">would prove them wrong?</text>
 </svg>

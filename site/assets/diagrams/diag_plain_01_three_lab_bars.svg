@@ -1,74 +1,74 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 400" width="100%" height="auto" role="img" aria-label="Measured before and after results from three local experiments">
-  <rect x="0" y="0" width="960" height="400" fill="#f5efe6"/>
-  <rect x="16" y="14" width="928" height="372" rx="10" fill="#fbf7f0" stroke="#cbbba6" stroke-width="1.2"/>
-  <rect x="16" y="14" width="928" height="58" rx="10" fill="#ebe2d3"/>
-  <rect x="16" y="60" width="928" height="12" fill="#ebe2d3"/>
-  <line x1="16" y1="72" x2="944" y2="72" stroke="#cbbba6" stroke-width="1"/>
-  <rect x="34" y="26" width="132" height="22" rx="4" fill="#2e241f"/>
-  <text x="100" y="41" text-anchor="middle" font-family="ui-monospace,monospace" font-size="10" font-weight="700" fill="#f5efe6" letter-spacing="0.08em">MEASURED RESULTS</text>
-  <text x="180" y="41" font-family="Georgia,serif" font-size="19" font-weight="700" fill="#1f1814">Before vs. After: Three Local Experiments Anyone Can Re-Run</text>
-  <text x="180" y="58" font-family="-apple-system,Segoe UI,sans-serif" font-size="12" fill="#5a4d42">Plain everyday comparison of ordinary setups (latte) against hard-checked designs (espresso / rust)</text>
+  <rect x="0" y="0" width="960" height="400" fill="#f4ede1"/>
+  <rect x="16" y="14" width="928" height="372" rx="10" fill="#fbf8f2" stroke="#dccfba" stroke-width="1.2"/>
+  <rect x="16" y="14" width="928" height="58" rx="10" fill="#ece4d5"/>
+  <rect x="16" y="60" width="928" height="12" fill="#ece4d5"/>
+  <line x1="16" y1="72" x2="944" y2="72" stroke="#dccfba" stroke-width="1"/>
+  <rect x="34" y="26" width="132" height="22" rx="4" fill="#3a2e26"/>
+  <text x="100" y="41" text-anchor="middle" font-family="'JetBrains Mono',ui-monospace,monospace" font-size="10" font-weight="700" fill="#f4ede1" letter-spacing="0.08em">MEASURED RESULTS</text>
+  <text x="180" y="41" font-family="'Fraunces',Georgia,serif" font-size="19" font-weight="700" fill="#211a16">Before vs. After: Three Local Experiments Anyone Can Re-Run</text>
+  <text x="180" y="58" font-family="'Inter Tight',system-ui,sans-serif" font-size="12" fill="#54493f">Plain everyday comparison of ordinary setups (latte) against hard-checked designs (espresso / rust)</text>
 
   <!-- Panel 1: Power Grid -->
-  <rect x="34" y="92" width="286" height="240" rx="8" fill="#f5efe6" stroke="#cbbba6" stroke-width="1.1"/>
-  <circle cx="58" cy="116" r="14" fill="#2e241f"/>
-  <polygon points="59,108 53,117 58,117 56,125 64,115 59,115" fill="#f5efe6"/>
-  <text x="80" y="114" font-family="Georgia,serif" font-size="14" font-weight="700" fill="#1f1814">Power Grid Storage</text>
-  <text x="80" y="129" font-family="-apple-system,Segoe UI,sans-serif" font-size="11" fill="#5a4d42">Times the power line overloaded</text>
+  <rect x="34" y="92" width="286" height="240" rx="8" fill="#f4ede1" stroke="#dccfba" stroke-width="1.1"/>
+  <circle cx="58" cy="116" r="14" fill="#3a2e26"/>
+  <polygon points="59,108 53,117 58,117 56,125 64,115 59,115" fill="#f4ede1"/>
+  <text x="80" y="114" font-family="'Fraunces',Georgia,serif" font-size="14" font-weight="700" fill="#211a16">Power Grid Storage</text>
+  <text x="80" y="129" font-family="'Inter Tight',system-ui,sans-serif" font-size="11" fill="#54493f">Times the power line overloaded</text>
   <!-- Bar 1a -->
-  <text x="50" y="164" font-family="-apple-system,Segoe UI,sans-serif" font-size="11.5" fill="#5a4d42">Simple price rule</text>
-  <rect x="50" y="172" width="220" height="24" rx="4" fill="#ebe2d3"/>
-  <rect x="50" y="172" width="220" height="24" rx="4" fill="#8a7968"/>
-  <text x="278" y="188" font-family="ui-monospace,monospace" font-size="12" font-weight="700" fill="#1f1814">4</text>
+  <text x="50" y="164" font-family="'Inter Tight',system-ui,sans-serif" font-size="11.5" fill="#54493f">Simple price rule</text>
+  <rect x="50" y="172" width="220" height="24" rx="4" fill="#ece4d5"/>
+  <rect x="50" y="172" width="220" height="24" rx="4" fill="#7d7166"/>
+  <text x="278" y="188" font-family="'JetBrains Mono',ui-monospace,monospace" font-size="12" font-weight="700" fill="#211a16">4</text>
   <!-- Bar 1b -->
-  <text x="50" y="222" font-family="-apple-system,Segoe UI,sans-serif" font-size="11.5" font-weight="700" fill="#1f1814">Look-ahead hard cap</text>
-  <rect x="50" y="230" width="220" height="24" rx="4" fill="#ebe2d3"/>
-  <rect x="50" y="230" width="8" height="24" rx="4" fill="#9a4a22"/>
-  <text x="278" y="246" font-family="ui-monospace,monospace" font-size="12" font-weight="700" fill="#9a4a22">0</text>
-  <text x="50" y="286" font-family="-apple-system,Segoe UI,sans-serif" font-size="11" fill="#5a4d42">Pre-charging before evening</text>
-  <text x="50" y="302" font-family="-apple-system,Segoe UI,sans-serif" font-size="11" fill="#5a4d42">peak stopped every overload.</text>
+  <text x="50" y="222" font-family="'Inter Tight',system-ui,sans-serif" font-size="11.5" font-weight="700" fill="#211a16">Look-ahead hard cap</text>
+  <rect x="50" y="230" width="220" height="24" rx="4" fill="#ece4d5"/>
+  <rect x="50" y="230" width="8" height="24" rx="4" fill="#9b4019"/>
+  <text x="278" y="246" font-family="'JetBrains Mono',ui-monospace,monospace" font-size="12" font-weight="700" fill="#9b4019">0</text>
+  <text x="50" y="286" font-family="'Inter Tight',system-ui,sans-serif" font-size="11" fill="#54493f">Pre-charging before evening</text>
+  <text x="50" y="302" font-family="'Inter Tight',system-ui,sans-serif" font-size="11" fill="#54493f">peak stopped every overload.</text>
 
   <!-- Panel 2: Smart Edge Sensors -->
-  <rect x="337" y="92" width="286" height="240" rx="8" fill="#f5efe6" stroke="#cbbba6" stroke-width="1.1"/>
-  <circle cx="361" cy="116" r="14" fill="#2e241f"/>
-  <circle cx="361" cy="116" r="6" fill="none" stroke="#f5efe6" stroke-width="1.8"/>
-  <circle cx="361" cy="116" r="2.2" fill="#f5efe6"/>
-  <text x="383" y="114" font-family="Georgia,serif" font-size="14" font-weight="700" fill="#1f1814">Smart Edge Sensors</text>
-  <text x="383" y="129" font-family="-apple-system,Segoe UI,sans-serif" font-size="11" fill="#5a4d42">Chip memory needed (256 limit)</text>
+  <rect x="337" y="92" width="286" height="240" rx="8" fill="#f4ede1" stroke="#dccfba" stroke-width="1.1"/>
+  <circle cx="361" cy="116" r="14" fill="#3a2e26"/>
+  <circle cx="361" cy="116" r="6" fill="none" stroke="#f4ede1" stroke-width="1.8"/>
+  <circle cx="361" cy="116" r="2.2" fill="#f4ede1"/>
+  <text x="383" y="114" font-family="'Fraunces',Georgia,serif" font-size="14" font-weight="700" fill="#211a16">Smart Edge Sensors</text>
+  <text x="383" y="129" font-family="'Inter Tight',system-ui,sans-serif" font-size="11" fill="#54493f">Chip memory needed (256 limit)</text>
   <!-- Bar 2a -->
-  <text x="353" y="164" font-family="-apple-system,Segoe UI,sans-serif" font-size="11.5" fill="#5a4d42">Full camera frame (overflows)</text>
-  <rect x="353" y="172" width="210" height="24" rx="4" fill="#ebe2d3"/>
-  <rect x="353" y="172" width="210" height="24" rx="4" fill="#8a7968"/>
-  <text x="570" y="188" font-family="ui-monospace,monospace" font-size="11.5" font-weight="700" fill="#1f1814">512</text>
+  <text x="353" y="164" font-family="'Inter Tight',system-ui,sans-serif" font-size="11.5" fill="#54493f">Full camera frame (overflows)</text>
+  <rect x="353" y="172" width="210" height="24" rx="4" fill="#ece4d5"/>
+  <rect x="353" y="172" width="210" height="24" rx="4" fill="#7d7166"/>
+  <text x="570" y="188" font-family="'JetBrains Mono',ui-monospace,monospace" font-size="11.5" font-weight="700" fill="#211a16">512</text>
   <!-- Bar 2b -->
-  <text x="353" y="222" font-family="-apple-system,Segoe UI,sans-serif" font-size="11.5" font-weight="700" fill="#1f1814">Sliced small tiles (fits easily)</text>
-  <rect x="353" y="230" width="210" height="24" rx="4" fill="#ebe2d3"/>
-  <rect x="353" y="230" width="28" height="24" rx="4" fill="#9a4a22"/>
-  <text x="570" y="246" font-family="ui-monospace,monospace" font-size="11.5" font-weight="700" fill="#9a4a22">64</text>
-  <text x="353" y="286" font-family="-apple-system,Segoe UI,sans-serif" font-size="11" fill="#5a4d42">Also cut wasted pixel work 15x</text>
-  <text x="353" y="302" font-family="-apple-system,Segoe UI,sans-serif" font-size="11" fill="#5a4d42">and cut heat drift error 20x.</text>
+  <text x="353" y="222" font-family="'Inter Tight',system-ui,sans-serif" font-size="11.5" font-weight="700" fill="#211a16">Sliced small tiles (fits easily)</text>
+  <rect x="353" y="230" width="210" height="24" rx="4" fill="#ece4d5"/>
+  <rect x="353" y="230" width="28" height="24" rx="4" fill="#9b4019"/>
+  <text x="570" y="246" font-family="'JetBrains Mono',ui-monospace,monospace" font-size="11.5" font-weight="700" fill="#9b4019">64</text>
+  <text x="353" y="286" font-family="'Inter Tight',system-ui,sans-serif" font-size="11" fill="#54493f">Also cut wasted pixel work 15x</text>
+  <text x="353" y="302" font-family="'Inter Tight',system-ui,sans-serif" font-size="11" fill="#54493f">and cut heat drift error 20x.</text>
 
   <!-- Panel 3: Lab Discovery -->
-  <rect x="640" y="92" width="286" height="240" rx="8" fill="#f5efe6" stroke="#cbbba6" stroke-width="1.1"/>
-  <circle cx="664" cy="116" r="14" fill="#2e241f"/>
-  <path d="M660,108 L668,108 M662,108 L662,114 L657,123 L671,123 L666,114 L666,108" fill="none" stroke="#f5efe6" stroke-width="1.6" stroke-linejoin="round"/>
-  <text x="686" y="114" font-family="Georgia,serif" font-size="14" font-weight="700" fill="#1f1814">Materials &amp; Lab Discovery</text>
-  <text x="686" y="129" font-family="-apple-system,Segoe UI,sans-serif" font-size="11" fill="#5a4d42">Real working recipes per 100 runs</text>
+  <rect x="640" y="92" width="286" height="240" rx="8" fill="#f4ede1" stroke="#dccfba" stroke-width="1.1"/>
+  <circle cx="664" cy="116" r="14" fill="#3a2e26"/>
+  <path d="M660,108 L668,108 M662,108 L662,114 L657,123 L671,123 L666,114 L666,108" fill="none" stroke="#f4ede1" stroke-width="1.6" stroke-linejoin="round"/>
+  <text x="686" y="114" font-family="'Fraunces',Georgia,serif" font-size="14" font-weight="700" fill="#211a16">Materials &amp; Lab Discovery</text>
+  <text x="686" y="129" font-family="'Inter Tight',system-ui,sans-serif" font-size="11" fill="#54493f">Real working recipes per 100 runs</text>
   <!-- Bar 3a -->
-  <text x="656" y="164" font-family="-apple-system,Segoe UI,sans-serif" font-size="11.5" fill="#5a4d42">Published papers only</text>
-  <rect x="656" y="172" width="206" height="24" rx="4" fill="#ebe2d3"/>
-  <rect x="656" y="172" width="52" height="24" rx="4" fill="#8a7968"/>
-  <text x="870" y="188" font-family="ui-monospace,monospace" font-size="12" font-weight="700" fill="#1f1814">25</text>
+  <text x="656" y="164" font-family="'Inter Tight',system-ui,sans-serif" font-size="11.5" fill="#54493f">Published papers only</text>
+  <rect x="656" y="172" width="206" height="24" rx="4" fill="#ece4d5"/>
+  <rect x="656" y="172" width="52" height="24" rx="4" fill="#7d7166"/>
+  <text x="870" y="188" font-family="'JetBrains Mono',ui-monospace,monospace" font-size="12" font-weight="700" fill="#211a16">25</text>
   <!-- Bar 3b -->
-  <text x="656" y="222" font-family="-apple-system,Segoe UI,sans-serif" font-size="11.5" font-weight="700" fill="#1f1814">Physics check + failure log</text>
-  <rect x="656" y="230" width="206" height="24" rx="4" fill="#ebe2d3"/>
-  <rect x="656" y="230" width="206" height="24" rx="4" fill="#9a4a22"/>
-  <text x="870" y="246" font-family="ui-monospace,monospace" font-size="12" font-weight="700" fill="#9a4a22">100</text>
-  <text x="656" y="286" font-family="-apple-system,Segoe UI,sans-serif" font-size="11" fill="#5a4d42">Recording failed lab runs lifted</text>
-  <text x="656" y="302" font-family="-apple-system,Segoe UI,sans-serif" font-size="11" fill="#5a4d42">real lab success rate by 4.0x.</text>
+  <text x="656" y="222" font-family="'Inter Tight',system-ui,sans-serif" font-size="11.5" font-weight="700" fill="#211a16">Physics check + failure log</text>
+  <rect x="656" y="230" width="206" height="24" rx="4" fill="#ece4d5"/>
+  <rect x="656" y="230" width="206" height="24" rx="4" fill="#9b4019"/>
+  <text x="870" y="246" font-family="'JetBrains Mono',ui-monospace,monospace" font-size="12" font-weight="700" fill="#9b4019">100</text>
+  <text x="656" y="286" font-family="'Inter Tight',system-ui,sans-serif" font-size="11" fill="#54493f">Recording failed lab runs lifted</text>
+  <text x="656" y="302" font-family="'Inter Tight',system-ui,sans-serif" font-size="11" fill="#54493f">real lab success rate by 4.0x.</text>
 
   <!-- Footer -->
-  <rect x="34" y="348" width="892" height="24" rx="5" fill="#2e241f"/>
-  <text x="48" y="364" font-family="ui-monospace,monospace" font-size="10" font-weight="700" fill="#cbbba6">VERIFIED</text>
-  <text x="118" y="364" font-family="-apple-system,Segoe UI,sans-serif" font-size="11" fill="#f5efe6">All numbers come directly from local Python experiments stored in data/vertical-sota-labs.json.</text>
+  <rect x="34" y="348" width="892" height="24" rx="5" fill="#3a2e26"/>
+  <text x="48" y="364" font-family="'JetBrains Mono',ui-monospace,monospace" font-size="10" font-weight="700" fill="#dccfba">VERIFIED</text>
+  <text x="118" y="364" font-family="'Inter Tight',system-ui,sans-serif" font-size="11" fill="#f4ede1">All numbers come from reproducible local Python checks across energy, sensing, and materials.</text>
 </svg>

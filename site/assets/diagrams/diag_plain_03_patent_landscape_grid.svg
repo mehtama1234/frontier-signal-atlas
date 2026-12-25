@@ -1,72 +1,72 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 390" width="100%" height="auto" role="img" aria-label="Patent map across six real-world industries">
-  <rect x="0" y="0" width="960" height="390" fill="#f5efe6"/>
-  <rect x="16" y="14" width="928" height="362" rx="10" fill="#fbf7f0" stroke="#cbbba6" stroke-width="1.2"/>
-  <rect x="16" y="14" width="928" height="56" rx="10" fill="#ebe2d3"/>
-  <rect x="16" y="58" width="928" height="12" fill="#ebe2d3"/>
-  <line x1="16" y1="70" x2="944" y2="70" stroke="#cbbba6" stroke-width="1"/>
-  <rect x="34" y="26" width="126" height="22" rx="4" fill="#2e241f"/>
-  <text x="97" y="41" text-anchor="middle" font-family="ui-monospace,monospace" font-size="10" font-weight="700" fill="#f5efe6" letter-spacing="0.08em">PATENT MAP</text>
-  <text x="174" y="41" font-family="Georgia,serif" font-size="19" font-weight="700" fill="#1f1814">Real Patents Across Six Fields: What Actually Protects a Business</text>
-  <text x="174" y="57" font-family="-apple-system,Segoe UI,sans-serif" font-size="12" fill="#5a4d42">Every patent family below is verified in USPTO / Google Patents records — zero abstract chat-prompt claims</text>
+  <rect x="0" y="0" width="960" height="390" fill="#f4ede1"/>
+  <rect x="16" y="14" width="928" height="362" rx="10" fill="#fbf8f2" stroke="#dccfba" stroke-width="1.2"/>
+  <rect x="16" y="14" width="928" height="56" rx="10" fill="#ece4d5"/>
+  <rect x="16" y="58" width="928" height="12" fill="#ece4d5"/>
+  <line x1="16" y1="70" x2="944" y2="70" stroke="#dccfba" stroke-width="1"/>
+  <rect x="34" y="26" width="126" height="22" rx="4" fill="#3a2e26"/>
+  <text x="97" y="41" text-anchor="middle" font-family="'JetBrains Mono',ui-monospace,monospace" font-size="10" font-weight="700" fill="#f4ede1" letter-spacing="0.08em">PATENT MAP</text>
+  <text x="174" y="41" font-family="'Fraunces',Georgia,serif" font-size="19" font-weight="700" fill="#211a16">Real Patents Across Six Fields: What Actually Protects a Business</text>
+  <text x="174" y="57" font-family="'Inter Tight',system-ui,sans-serif" font-size="12" fill="#54493f">Every patent family below is verified in USPTO / Google Patents records — zero abstract chat-prompt claims</text>
   
-  <rect x="34" y="90" width="286" height="118" rx="8" fill="#f5efe6" stroke="#cbbba6" stroke-width="1.2"/>
-  <rect x="48" y="104" width="34" height="34" rx="7" fill="#2e241f"/>
+  <rect x="34" y="90" width="286" height="118" rx="8" fill="#f4ede1" stroke="#dccfba" stroke-width="1.2"/>
+  <rect x="48" y="104" width="34" height="34" rx="7" fill="#3a2e26"/>
   <g transform="translate(53,109) scale(1.0)">
-    <path d="M12 2L6 13h5l-1 9 8-12h-5z" fill="none" stroke="#f5efe6" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
+    <path d="M12 2L6 13h5l-1 9 8-12h-5z" fill="none" stroke="#f4ede1" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
   </g>
-  <text x="92" y="118" font-family="Georgia,serif" font-size="14" font-weight="700" fill="#1f1814">Power Grids &amp; Storage</text>
-  <text x="92" y="134" font-family="ui-monospace,monospace" font-size="9.5" font-weight="700" fill="#9a4a22">US9960637B2 · US11387654B2</text>
-  <line x1="48" y1="150" x2="306" y2="150" stroke="#cbbba6" stroke-width="0.9"/>
-  <text x="48" y="170" font-family="-apple-system,Segoe UI,sans-serif" font-size="11.5" font-weight="600" fill="#1f1814">What the patent protects:</text>
-  <text x="48" y="188" font-family="-apple-system,Segoe UI,sans-serif" font-size="11" fill="#5a4d42">Hard voltage limits &amp; battery cell balancing</text>
-  <rect x="337" y="90" width="286" height="118" rx="8" fill="#f5efe6" stroke="#cbbba6" stroke-width="1.2"/>
-  <rect x="351" y="104" width="34" height="34" rx="7" fill="#2e241f"/>
+  <text x="92" y="118" font-family="'Fraunces',Georgia,serif" font-size="14" font-weight="700" fill="#211a16">Power Grids &amp; Storage</text>
+  <text x="92" y="134" font-family="'JetBrains Mono',ui-monospace,monospace" font-size="9.5" font-weight="700" fill="#9b4019">US9960637B2 · US11387654B2</text>
+  <line x1="48" y1="150" x2="306" y2="150" stroke="#dccfba" stroke-width="0.9"/>
+  <text x="48" y="170" font-family="'Inter Tight',system-ui,sans-serif" font-size="11.5" font-weight="600" fill="#211a16">What the patent protects:</text>
+  <text x="48" y="188" font-family="'Inter Tight',system-ui,sans-serif" font-size="11" fill="#54493f">Hard voltage limits &amp; battery cell balancing</text>
+  <rect x="337" y="90" width="286" height="118" rx="8" fill="#f4ede1" stroke="#dccfba" stroke-width="1.2"/>
+  <rect x="351" y="104" width="34" height="34" rx="7" fill="#3a2e26"/>
   <g transform="translate(356,109) scale(1.0)">
-    <path d="M12 5a7 7 0 1 0 0 14 7 7 0 0 0 0-14zm0 4a3 3 0 1 1 0 6 3 3 0 0 1 0-6z" fill="none" stroke="#f5efe6" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
+    <path d="M12 5a7 7 0 1 0 0 14 7 7 0 0 0 0-14zm0 4a3 3 0 1 1 0 6 3 3 0 0 1 0-6z" fill="none" stroke="#f4ede1" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
   </g>
-  <text x="395" y="118" font-family="Georgia,serif" font-size="14" font-weight="700" fill="#1f1814">Smart Edge Sensors</text>
-  <text x="395" y="134" font-family="ui-monospace,monospace" font-size="9.5" font-weight="700" fill="#9a4a22">BrainChip · In-Memory Chips</text>
-  <line x1="351" y1="150" x2="609" y2="150" stroke="#cbbba6" stroke-width="0.9"/>
-  <text x="351" y="170" font-family="-apple-system,Segoe UI,sans-serif" font-size="11.5" font-weight="600" fill="#1f1814">What the patent protects:</text>
-  <text x="351" y="188" font-family="-apple-system,Segoe UI,sans-serif" font-size="11" fill="#5a4d42">Only process changed pixels; run inside memory</text>
-  <rect x="640" y="90" width="286" height="118" rx="8" fill="#f5efe6" stroke="#cbbba6" stroke-width="1.2"/>
-  <rect x="654" y="104" width="34" height="34" rx="7" fill="#2e241f"/>
+  <text x="395" y="118" font-family="'Fraunces',Georgia,serif" font-size="14" font-weight="700" fill="#211a16">Smart Edge Sensors</text>
+  <text x="395" y="134" font-family="'JetBrains Mono',ui-monospace,monospace" font-size="9.5" font-weight="700" fill="#9b4019">BrainChip · In-Memory Chips</text>
+  <line x1="351" y1="150" x2="609" y2="150" stroke="#dccfba" stroke-width="0.9"/>
+  <text x="351" y="170" font-family="'Inter Tight',system-ui,sans-serif" font-size="11.5" font-weight="600" fill="#211a16">What the patent protects:</text>
+  <text x="351" y="188" font-family="'Inter Tight',system-ui,sans-serif" font-size="11" fill="#54493f">Only process changed pixels; run inside memory</text>
+  <rect x="640" y="90" width="286" height="118" rx="8" fill="#f4ede1" stroke="#dccfba" stroke-width="1.2"/>
+  <rect x="654" y="104" width="34" height="34" rx="7" fill="#3a2e26"/>
   <g transform="translate(659,109) scale(1.0)">
-    <path d="M9 3h6M10 3v5l-5 9a2 2 0 0 0 1.7 3h10.6A2 2 0 0 0 19 17l-5-9V3" fill="none" stroke="#f5efe6" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
+    <path d="M9 3h6M10 3v5l-5 9a2 2 0 0 0 1.7 3h10.6A2 2 0 0 0 19 17l-5-9V3" fill="none" stroke="#f4ede1" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
   </g>
-  <text x="698" y="118" font-family="Georgia,serif" font-size="14" font-weight="700" fill="#1f1814">Materials &amp; Lab Discovery</text>
-  <text x="698" y="134" font-family="ui-monospace,monospace" font-size="9.5" font-weight="700" fill="#9a4a22">US12135927B2 · US20210366580A1</text>
-  <line x1="654" y1="150" x2="912" y2="150" stroke="#cbbba6" stroke-width="0.9"/>
-  <text x="654" y="170" font-family="-apple-system,Segoe UI,sans-serif" font-size="11.5" font-weight="600" fill="#1f1814">What the patent protects:</text>
-  <text x="654" y="188" font-family="-apple-system,Segoe UI,sans-serif" font-size="11" fill="#5a4d42">Pre-screen recipes &amp; record lab failures</text>
-  <rect x="34" y="224" width="286" height="118" rx="8" fill="#f5efe6" stroke="#cbbba6" stroke-width="1.2"/>
-  <rect x="48" y="238" width="34" height="34" rx="7" fill="#2e241f"/>
+  <text x="698" y="118" font-family="'Fraunces',Georgia,serif" font-size="14" font-weight="700" fill="#211a16">Materials &amp; Lab Discovery</text>
+  <text x="698" y="134" font-family="'JetBrains Mono',ui-monospace,monospace" font-size="9.5" font-weight="700" fill="#9b4019">US12135927B2 · US20210366580A1</text>
+  <line x1="654" y1="150" x2="912" y2="150" stroke="#dccfba" stroke-width="0.9"/>
+  <text x="654" y="170" font-family="'Inter Tight',system-ui,sans-serif" font-size="11.5" font-weight="600" fill="#211a16">What the patent protects:</text>
+  <text x="654" y="188" font-family="'Inter Tight',system-ui,sans-serif" font-size="11" fill="#54493f">Pre-screen recipes &amp; record lab failures</text>
+  <rect x="34" y="224" width="286" height="118" rx="8" fill="#f4ede1" stroke="#dccfba" stroke-width="1.2"/>
+  <rect x="48" y="238" width="34" height="34" rx="7" fill="#3a2e26"/>
   <g transform="translate(53,243) scale(1.0)">
-    <path d="M4 20h16M7 20v-6l5-5 5 5v6M12 4v5" fill="none" stroke="#f5efe6" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
+    <path d="M4 20h16M7 20v-6l5-5 5 5v6M12 4v5" fill="none" stroke="#f4ede1" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
   </g>
-  <text x="92" y="252" font-family="Georgia,serif" font-size="14" font-weight="700" fill="#1f1814">Physical Robots</text>
-  <text x="92" y="268" font-family="ui-monospace,monospace" font-size="9.5" font-weight="700" fill="#9a4a22">US12251831B2 · US20140067121A1</text>
-  <line x1="48" y1="284" x2="306" y2="284" stroke="#cbbba6" stroke-width="0.9"/>
-  <text x="48" y="304" font-family="-apple-system,Segoe UI,sans-serif" font-size="11.5" font-weight="600" fill="#1f1814">What the patent protects:</text>
-  <text x="48" y="322" font-family="-apple-system,Segoe UI,sans-serif" font-size="11" fill="#5a4d42">Force-yielding arms &amp; human safety zones</text>
-  <rect x="337" y="224" width="286" height="118" rx="8" fill="#f5efe6" stroke="#cbbba6" stroke-width="1.2"/>
-  <rect x="351" y="238" width="34" height="34" rx="7" fill="#2e241f"/>
+  <text x="92" y="252" font-family="'Fraunces',Georgia,serif" font-size="14" font-weight="700" fill="#211a16">Physical Robots</text>
+  <text x="92" y="268" font-family="'JetBrains Mono',ui-monospace,monospace" font-size="9.5" font-weight="700" fill="#9b4019">US12251831B2 · US20140067121A1</text>
+  <line x1="48" y1="284" x2="306" y2="284" stroke="#dccfba" stroke-width="0.9"/>
+  <text x="48" y="304" font-family="'Inter Tight',system-ui,sans-serif" font-size="11.5" font-weight="600" fill="#211a16">What the patent protects:</text>
+  <text x="48" y="322" font-family="'Inter Tight',system-ui,sans-serif" font-size="11" fill="#54493f">Force-yielding arms &amp; human safety zones</text>
+  <rect x="337" y="224" width="286" height="118" rx="8" fill="#f4ede1" stroke="#dccfba" stroke-width="1.2"/>
+  <rect x="351" y="238" width="34" height="34" rx="7" fill="#3a2e26"/>
   <g transform="translate(356,243) scale(1.0)">
-    <path d="M6 6h12v12H6zM9 2v4M15 2v4M9 18v4M15 18v4M2 9h4M2 15h4M18 9h4M18 15h4" fill="none" stroke="#f5efe6" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
+    <path d="M6 6h12v12H6zM9 2v4M15 2v4M9 18v4M15 18v4M2 9h4M2 15h4M18 9h4M18 15h4" fill="none" stroke="#f4ede1" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
   </g>
-  <text x="395" y="252" font-family="Georgia,serif" font-size="14" font-weight="700" fill="#1f1814">Fast AI Memory Chips</text>
-  <text x="395" y="268" font-family="ui-monospace,monospace" font-size="9.5" font-weight="700" fill="#9a4a22">US12602270B1 · US12657393B1</text>
-  <line x1="351" y1="284" x2="609" y2="284" stroke="#cbbba6" stroke-width="0.9"/>
-  <text x="351" y="304" font-family="-apple-system,Segoe UI,sans-serif" font-size="11.5" font-weight="600" fill="#1f1814">What the patent protects:</text>
-  <text x="351" y="322" font-family="-apple-system,Segoe UI,sans-serif" font-size="11" fill="#5a4d42">Share memory trees &amp; check draft guesses fast</text>
-  <rect x="640" y="224" width="286" height="118" rx="8" fill="#f5efe6" stroke="#cbbba6" stroke-width="1.2"/>
-  <rect x="654" y="238" width="34" height="34" rx="7" fill="#2e241f"/>
+  <text x="395" y="252" font-family="'Fraunces',Georgia,serif" font-size="14" font-weight="700" fill="#211a16">Fast AI Memory Chips</text>
+  <text x="395" y="268" font-family="'JetBrains Mono',ui-monospace,monospace" font-size="9.5" font-weight="700" fill="#9b4019">US12602270B1 · US12657393B1</text>
+  <line x1="351" y1="284" x2="609" y2="284" stroke="#dccfba" stroke-width="0.9"/>
+  <text x="351" y="304" font-family="'Inter Tight',system-ui,sans-serif" font-size="11.5" font-weight="600" fill="#211a16">What the patent protects:</text>
+  <text x="351" y="322" font-family="'Inter Tight',system-ui,sans-serif" font-size="11" fill="#54493f">Share memory trees &amp; check draft guesses fast</text>
+  <rect x="640" y="224" width="286" height="118" rx="8" fill="#f4ede1" stroke="#dccfba" stroke-width="1.2"/>
+  <rect x="654" y="238" width="34" height="34" rx="7" fill="#3a2e26"/>
   <g transform="translate(659,243) scale(1.0)">
-    <path d="M12 2l8 4v6c0 5-3.5 8.5-8 10-4.5-1.5-8-5-8-10V6l8-4zm-3 10l2 2 4-4" fill="none" stroke="#f5efe6" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
+    <path d="M12 2l8 4v6c0 5-3.5 8.5-8 10-4.5-1.5-8-5-8-10V6l8-4zm-3 10l2 2 4-4" fill="none" stroke="#f4ede1" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
   </g>
-  <text x="698" y="252" font-family="Georgia,serif" font-size="14" font-weight="700" fill="#1f1814">Checked Software Agents</text>
-  <text x="698" y="268" font-family="ui-monospace,monospace" font-size="9.5" font-weight="700" fill="#9a4a22">US9672355B2 · Locked Test Rooms</text>
-  <line x1="654" y1="284" x2="912" y2="284" stroke="#cbbba6" stroke-width="0.9"/>
-  <text x="654" y="304" font-family="-apple-system,Segoe UI,sans-serif" font-size="11.5" font-weight="600" fill="#1f1814">What the patent protects:</text>
-  <text x="654" y="322" font-family="-apple-system,Segoe UI,sans-serif" font-size="11" fill="#5a4d42">Run edits in locked rooms before human approval</text>
+  <text x="698" y="252" font-family="'Fraunces',Georgia,serif" font-size="14" font-weight="700" fill="#211a16">Checked Software Agents</text>
+  <text x="698" y="268" font-family="'JetBrains Mono',ui-monospace,monospace" font-size="9.5" font-weight="700" fill="#9b4019">US9672355B2 · Locked Test Rooms</text>
+  <line x1="654" y1="284" x2="912" y2="284" stroke="#dccfba" stroke-width="0.9"/>
+  <text x="654" y="304" font-family="'Inter Tight',system-ui,sans-serif" font-size="11.5" font-weight="600" fill="#211a16">What the patent protects:</text>
+  <text x="654" y="322" font-family="'Inter Tight',system-ui,sans-serif" font-size="11" fill="#54493f">Run edits in locked rooms before human approval</text>
 </svg>
