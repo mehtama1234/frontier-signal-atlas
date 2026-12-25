@@ -11,12 +11,12 @@
 <body>
   <header class="topbar">
     <a class="brand" href="../index.html">Frontier Signal Atlas</a>
-    <nav class="nav"><a href="../index.html" class="active">Themes</a><a href="../world-models.html" class="">World Models Radar</a><a href="../matrix.html" class="">3-Lens Matrix</a><a href="../labs.html" class="">Zero-GPU Labs</a><a href="../workbench.html" class="">Review Workbench</a><a href="../watchlist.html" class="">Watchlist</a><a href="../opportunities.html" class="">Collision Bets</a><a href="../papers.html" class="">Papers</a><a href="../whitepapers.html" class="">Whitepapers</a><a href="../decks.html" class="">Conference Decks</a><a href="../prototypes.html" class="">Prototypes</a><a href="../vision.html" class="">Vision</a><a href="../digest.html" class="">Digest</a><a href="../course-bridge.html" class="">Course Bridge</a><a href="../graph.html" class="">Concept Graph</a><a href="../search.html" class="">Master Search</a><a href="../fleet.html" class="">Fleet Launcher</a><a href="../opportunities-radar.html" class="">2027-2031 Radar</a><a href="../studio.html" class="">Studio</a><a href="../os/index.html" class="">OS Studio</a></nav>
+    <nav class="nav"><a href="../index.html" class="active">Themes</a><a href="../world-models.html" class="">World Models Radar</a><a href="../matrix.html" class="">3-Lens Matrix</a><a href="../labs.html" class="">Interactive Labs</a><a href="../workbench.html" class="">Review Workbench</a><a href="../watchlist.html" class="">Watchlist</a><a href="../opportunities.html" class="">Collision Bets</a><a href="../papers.html" class="">Papers</a><a href="../whitepapers.html" class="">Whitepapers</a><a href="../decks.html" class="">Conference Decks</a><a href="../prototypes.html" class="">Prototypes</a><a href="../vision.html" class="">Vision</a><a href="../digest.html" class="">Digest</a><a href="../course-bridge.html" class="">Course Portal</a><a href="../graph.html" class="">Concept Graph</a><a href="../search.html" class="">Master Search</a><a href="../fleet.html" class="">Course Hub</a><a href="../opportunities-radar.html" class="">2027-2031 Radar</a><a href="../studio.html" class="">Studio</a><a href="../os/index.html" class="">Interactive Studio</a></nav>
   </header>
-  <section class="hero"><div class="hero-inner"><p class="eyebrow">Physical AI, Control &amp; World Models · Slow Feedback · deploying</p>
+  <section class="hero"><div class="hero-inner"><p class="eyebrow">Physical AI, Control &amp; World Models · Feedback / Delay · deploying</p>
 <h1>Receding-Horizon Control with Learned World Models</h1>
 <p class="lede">How can a robot react to surprises in real time without pre-solving every possible situation in advance?</p></div></section>
-  <main class="wrap"><div class="banner"><strong>Review Gate:</strong> <code>draft_awaiting_meaning_review</code> · <code>claims_allowed: false</code> · Pinned source: <code>stanford-aa203-optimal-learning-control-concepts-research/analysis/lectures/11.md</code> (<code>sha256: 2dfd4cf2bd14…</code>, complete_source_read) · <a href="../workbench.html">Review in Workbench →</a></div>
+  <main class="wrap"><div class="banner"><strong>Review Gate:</strong> <code>draft_awaiting_meaning_review</code> · <code>claims_allowed: false</code> · Pinned source: Stanford Aa203 Optimal Learning Control · <code>analysis/lectures/11.md</code> (<code>sha256: 2dfd4cf2bd14…</code>, complete_source_read) · <a href="../workbench.html">Review in Workbench →</a></div>
 
 <section class="panel">
   <p class="eyebrow">Bespoke 2.5D Coffee &amp; Cream Architectural Plates</p>
@@ -172,8 +172,8 @@
 </section>
 
 <section class="panel">
-  <p class="eyebrow">Root-Cause Analysis</p>
-  <h2>Five Steps Down to the Root Limit (Slow Feedback)</h2>
+  <p class="eyebrow">5-Rung Why-Ladder</p>
+  <h2>Down to the Fundamental Limit (Feedback / Delay)</h2>
   <ol>
     <li><strong>What changed:</strong> Instead of precomputing a full closed-loop policy over every possible state or committing blindly to one open-loop plan, the controller measures the live state, solves a constrained finite-horizon plan over the next N steps, applies only the first action, discards the rest, and replans from the new measurement.</li>
     <li><strong>Why it helps:</strong> Re-anchoring every short plan to the newly measured state injects fresh real-world feedback at every tick without paying the exponential cost of solving for a global policy across the whole state space, while explicit terminal sets keep the horizon from steering into a state with no legal future move.</li>
@@ -184,24 +184,24 @@
 </section>
 
 <section class="panel">
-  <p class="eyebrow">Plain-Language Explanation</p>
-  <h2>The Core Answer in Everyday Words</h2>
+  <p class="eyebrow">MML 3-Layer Plain-Language Brief</p>
+  <h2>Layer 1 — Everyday Words First</h2>
   <div class="chips"><span class="chip">plan</span><span class="chip">step</span><span class="chip">measure</span><span class="chip">safe</span><span class="chip">drift</span><span class="chip">buffer</span></div>
   <p><strong>Plain answer:</strong> Look a few steps ahead from where you are right now. Pick a short plan that respects every physical limit. Take only the first step and throw the rest away. Measure where you landed, because wind or slip causes drift. Then build a fresh plan from that real spot. To stay safe over time, every short plan must end inside a buffer zone where another legal step always exists.</p>
   <p><strong>What flips the answer:</strong> This loop breaks if solving one short plan takes longer than the time before the system drifts past its safe buffer, or if the predictor misjudges where the next step lands.</p>
-  <h3>Where This Applies — and Where It Stops</h3>
+  <h3>Layer 2 — Familiar Analogy &amp; Transfer</h3>
   <p><strong>Familiar situation:</strong> Driving on a foggy highway at night: your headlights only show a short stretch of road ahead, so you continuously adjust steering and speed to stay within a stopping buffer rather than trying to memorize every curve of the whole trip beforehand.</p>
-  <p><strong>What the comparison does not preserve:</strong> A human driver relies on informal intuition for what counts as a safe stopping distance, whereas model predictive control solves an explicit constrained optimization at every tick and needs a mathematical terminal set so the solver does not become infeasible one step later.</p>
+  <p><strong>What the analogy does not preserve:</strong> A human driver relies on informal intuition for what counts as a safe stopping distance, whereas model predictive control solves an explicit constrained optimization at every tick and needs a mathematical terminal set so the solver does not become infeasible one step later.</p>
   <p><strong>Transfer puzzle:</strong> A warehouse forklift uses a short-horizon planner that respects speed and aisle-width limits at every planned step. Today it starts at a legal speed inside the aisle, yet three seconds later the planner reports no valid move exists and triggers an emergency halt. Explain why obeying every limit right now was not enough.</p>
   <ul>
     <li><strong>Strong:</strong> Explains that satisfying current limits does not guarantee persistent feasibility: the forklift entered a state outside the control-invariant safe set where braking limits make a future wall violation unavoidable, so the short horizon was too greedy without a proper terminal invariant set.</li>
     <li><strong>Partial:</strong> Notes that the planner did not look far enough ahead or that momentum carried the forklift too fast, but misses the distinction between currently legal states and states from which a legal plan continues to exist.</li>
     <li><strong>Misconception:</strong> Claims the solver only failed because of a software bug or sensor noise, overlooking that even an exact model can drive into a doomed state if the terminal set is not control invariant.</li>
   </ul>
-  <h3>Technical Terms, Course Foundations &amp; Scope Limits</h3>
+  <h3>Layer 3 — Precise Terms, Course Anchors &amp; Scope Limits</h3>
   <div class="table-wrap"><table><thead><tr><th>Term</th><th>Plain Anchor</th><th>Technical Role</th></tr></thead><tbody><tr><td><code>Model Predictive Control (MPC)</code></td><td>Repeated short-horizon planning that applies only the first step and re-measures</td><td>Turns an open-loop constrained optimization into a closed-loop feedback policy pi(x(t)) by re-solving from the measured state x(t) at every time step.</td></tr><tr><td><code>Control-Invariant Set</code></td><td>A safe buffer zone you can always stay inside</td><td>A set C such that from every state in C, some admissible control keeps the next state in C, providing the structural foundation for persistent feasibility.</td></tr><tr><td><code>Backward Reachable Tube</code></td><td>The set of starts that never dip into danger at any moment along the path</td><td>Scores a trajectory by the minimum signed distance h(x(tau)) over the entire horizon rather than only the final time, rejecting paths that cut through an avoid set and exit later.</td></tr></tbody></table></div>
-  <h4>Course-Repo Anchors</h4>
-  <ul><li><a href="https://github.com/mehtama1234/stanford-aa203-optimal-learning-control-concepts-research/blob/HEAD/analysis/lectures/11.md" target="_blank" rel="noopener"><code>stanford-aa203-optimal-learning-control-concepts-research/analysis/lectures/11.md</code></a> — Derives backward reachable tubes for two-aircraft collision avoidance, introduces the online MPC loop, and defines persistent feasibility via control-invariant sets.</li></ul>
+  <h4>Course Anchors</h4>
+  <ul><li><a href="https://github.com/mehtama1234/stanford-aa203-optimal-learning-control-concepts-research/blob/HEAD/analysis/lectures/11.md" target="_blank" rel="noopener">Stanford Aa203 Optimal Learning Control · <code>analysis/lectures/11.md</code></a> — Derives backward reachable tubes for two-aircraft collision avoidance, introduces the online MPC loop, and defines persistent feasibility via control-invariant sets.</li></ul>
   <p><strong>Scope limits:</strong> Anchor lecture 11 covers linear discrete-time MPC formulation, control-invariant set definitions, and low-dimensional grid reachability (up to roughly five or six dimensions), while deferring proofs of terminal-set conditions and learned-model approximations to later lectures.</p>
 </section>
 
@@ -209,7 +209,7 @@
   <p class="eyebrow">Signal Timeline</p>
   <h3>Pinned Evidence Signals</h3>
   <ul><li><code>2026-11-29</code> · <strong>baseline</strong> (course_anchor) — Baseline mechanism pinned from stanford-aa203-optimal-learning-control-concepts-research (feedback_or_delay).</li></ul>
-  <p><a href="../watchlist.html">Open full Watchlist &amp; Signal Ledger →</a></p>
+  <p><a href="../watchlist.html">Open full Watchlist &amp; Source Checks →</a></p>
 </section></main>
   <footer>Frontier Signal Atlas · Research drafts awaiting human review.</footer>
   <script src="../labs.js"></script>

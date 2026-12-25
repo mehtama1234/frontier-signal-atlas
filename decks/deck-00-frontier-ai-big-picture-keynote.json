@@ -53,7 +53,7 @@
     {
       "number": 3,
       "layout": "chart",
-      "kicker": "Six hard walls",
+      "kicker": "Map of all trends",
       "title": "Six Physical and Logical Walls Explain Why AI Stalls",
       "subtitle": "*Every major failure traces back to one of six concrete limits*",
       "bullets": [

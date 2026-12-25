@@ -304,7 +304,7 @@
     },
     {
       "path": "research/deep-surveys/alignment-interpretability-and-tool-safety.md",
-      "sha256": "7ac08198b3546058d867e427348b4a69ae3a9dfdbc09393a4f47222812759af1",
+      "sha256": "b9f55e932f777d9724c7d511b049c31e3ccee60bc735cece1dfac7f856ae2cf7",
       "inspection_scope": "complete_source_read"
     }
   ],

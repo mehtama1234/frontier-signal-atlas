@@ -24,9 +24,9 @@ Every whitepaper (`WP-00`–`WP-08`) and conference slide deck (`DECK-00`–`DEC
 | **DECK-01** | AtlasOS: Checkable Reasoning and Pinned Eviden | 11 | 11 (1:1) | 30w | 0 | 11/11 | 0 | **PASS** |
 | **DECK-02** | FabricOS: Cutting the Wait on Memory in Live A | 11 | 11 (1:1) | 30w | 0 | 11/11 | 0 | **PASS** |
 | **DECK-03** | AgentOS: Checked Code Changes and Safe Tool Us | 11 | 11 (1:1) | 28w | 0 | 11/11 | 0 | **PASS** |
-| **DECK-04** | World-Action OS: Steady 3D Maps and Safe Robot | 11 | 11 (1:1) | 30w | 0 | 11/11 | 0 | **PASS** |
-| **DECK-05** | Autonomous Science OS: Physical Laws Built In, | 11 | 11 (1:1) | 26w | 0 | 11/11 | 0 | **PASS** |
-| **DECK-06** | Where Lasting Value Forms in Production AI | 12 | 12 (1:1) | 20w | 0 | 12/12 | 0 | **PASS** |
+| **DECK-04** | Why Realistic Video Is Not Physics for Real Ro | 11 | 11 (1:1) | 30w | 0 | 11/11 | 0 | **PASS** |
+| **DECK-05** | Why Logging Failed Lab Runs Beats Scraping Mor | 11 | 11 (1:1) | 26w | 0 | 11/11 | 0 | **PASS** |
+| **DECK-06** | Why Profits Move From Base Models to Verificat | 12 | 12 (1:1) | 20w | 0 | 12/12 | 0 | **PASS** |
 | **DECK-07** | Where Modern AI Is Headed (2026–2031): Today's | 16 | 16 (1:1) | 20w | 0 | 16/16 | 0 | **PASS** |
 
 ## 3. Customized Visual & Editorial Improvements Completed

@@ -11,12 +11,12 @@
 <body>
   <header class="topbar">
     <a class="brand" href="../index.html">Frontier Signal Atlas</a>
-    <nav class="nav"><a href="../index.html" class="active">Themes</a><a href="../world-models.html" class="">World Models Radar</a><a href="../matrix.html" class="">3-Lens Matrix</a><a href="../labs.html" class="">Zero-GPU Labs</a><a href="../workbench.html" class="">Review Workbench</a><a href="../watchlist.html" class="">Watchlist</a><a href="../opportunities.html" class="">Collision Bets</a><a href="../papers.html" class="">Papers</a><a href="../whitepapers.html" class="">Whitepapers</a><a href="../decks.html" class="">Conference Decks</a><a href="../prototypes.html" class="">Prototypes</a><a href="../vision.html" class="">Vision</a><a href="../digest.html" class="">Digest</a><a href="../course-bridge.html" class="">Course Bridge</a><a href="../graph.html" class="">Concept Graph</a><a href="../search.html" class="">Master Search</a><a href="../fleet.html" class="">Fleet Launcher</a><a href="../opportunities-radar.html" class="">2027-2031 Radar</a><a href="../studio.html" class="">Studio</a><a href="../os/index.html" class="">OS Studio</a></nav>
+    <nav class="nav"><a href="../index.html" class="active">Themes</a><a href="../world-models.html" class="">World Models Radar</a><a href="../matrix.html" class="">3-Lens Matrix</a><a href="../labs.html" class="">Interactive Labs</a><a href="../workbench.html" class="">Review Workbench</a><a href="../watchlist.html" class="">Watchlist</a><a href="../opportunities.html" class="">Collision Bets</a><a href="../papers.html" class="">Papers</a><a href="../whitepapers.html" class="">Whitepapers</a><a href="../decks.html" class="">Conference Decks</a><a href="../prototypes.html" class="">Prototypes</a><a href="../vision.html" class="">Vision</a><a href="../digest.html" class="">Digest</a><a href="../course-bridge.html" class="">Course Portal</a><a href="../graph.html" class="">Concept Graph</a><a href="../search.html" class="">Master Search</a><a href="../fleet.html" class="">Course Hub</a><a href="../opportunities-radar.html" class="">2027-2031 Radar</a><a href="../studio.html" class="">Studio</a><a href="../os/index.html" class="">Interactive Studio</a></nav>
   </header>
-  <section class="hero"><div class="hero-inner"><p class="eyebrow">Physical AI, Control &amp; World Models · Missing Rare Cases · bottlenecked</p>
+  <section class="hero"><div class="hero-inner"><p class="eyebrow">Physical AI, Control &amp; World Models · Sample Support · bottlenecked</p>
 <h1>Compounding Error &amp; Distribution Shift in Imitation Learning</h1>
 <p class="lede">Why does a robot that copies an expert almost perfectly on recorded examples still drift off course and crash when left on its own?</p></div></section>
-  <main class="wrap"><div class="banner"><strong>Review Gate:</strong> <code>draft_awaiting_meaning_review</code> · <code>claims_allowed: false</code> · Pinned source: <code>stanford-aa203-optimal-learning-control-concepts-research/analysis/lectures/15.md</code> (<code>sha256: 3ba680f1e633…</code>, complete_source_read) · <a href="../workbench.html">Review in Workbench →</a></div>
+  <main class="wrap"><div class="banner"><strong>Review Gate:</strong> <code>draft_awaiting_meaning_review</code> · <code>claims_allowed: false</code> · Pinned source: Stanford Aa203 Optimal Learning Control · <code>analysis/lectures/15.md</code> (<code>sha256: 3ba680f1e633…</code>, complete_source_read) · <a href="../workbench.html">Review in Workbench →</a></div>
 
 <section class="panel">
   <p class="eyebrow">Bespoke 2.5D Coffee &amp; Cream Architectural Plates</p>
@@ -170,8 +170,8 @@
 </section>
 
 <section class="panel">
-  <p class="eyebrow">Root-Cause Analysis</p>
-  <h2>Five Steps Down to the Root Limit (Missing Rare Cases)</h2>
+  <p class="eyebrow">5-Rung Why-Ladder</p>
+  <h2>Down to the Fundamental Limit (Sample Support)</h2>
   <ol>
     <li><strong>What changed:</strong> Instead of training a cloned controller solely on flawless expert runs with a single squared-error fit, engineers collect corrective labels on states the learner itself visits (via DAgger or off-center camera shifts) and switch to multi-peaked action models.</li>
     <li><strong>Why it helps:</strong> Labeling states along the learner&#x27;s own drifted trajectories puts recovery actions directly into the training set so small slips get steered back toward familiar ground instead of snowballing into unseen territory.</li>
@@ -182,24 +182,24 @@
 </section>
 
 <section class="panel">
-  <p class="eyebrow">Plain-Language Explanation</p>
-  <h2>The Core Answer in Everyday Words</h2>
+  <p class="eyebrow">MML 3-Layer Plain-Language Brief</p>
+  <h2>Layer 1 — Everyday Words First</h2>
   <div class="chips"><span class="chip">copy</span><span class="chip">slip</span><span class="chip">drift</span><span class="chip">recover</span><span class="chip">edge</span><span class="chip">path</span></div>
   <p><strong>Plain answer:</strong> When you copy a flawless expert, every recording stays neatly on the center path. On its own, the learner makes a tiny slip that nudges it toward the edge. The expert never visited that edge, so the learner has never seen how to recover. One small slip causes a bigger drift on the next step, and mistakes snowball fast. Teaching the learner how to recover from off-path spots fixes the gap.</p>
   <p><strong>What flips the answer:</strong> If the task has two equally good paths around an obstacle, corrective edge examples alone are not enough—you also must stop averaging left and right choices into a straight-ahead crash.</p>
-  <h3>Where This Applies — and Where It Stops</h3>
+  <h3>Layer 2 — Familiar Analogy &amp; Transfer</h3>
   <p><strong>Familiar situation:</strong> Studying only perfect exam answer keys versus practicing how to rescue a half-wrong solution: knowing the clean path from start to finish does not tell you what to do once you make a small arithmetic mistake on line two.</p>
-  <p><strong>What the comparison does not preserve:</strong> On a written math test you can erase back to line one and restart, whereas a physical robot or vehicle must steer back from its current drifted state while moving under real dynamics.</p>
+  <p><strong>What the analogy does not preserve:</strong> On a written math test you can erase back to line one and restart, whereas a physical robot or vehicle must steer back from its current drifted state while moving under real dynamics.</p>
   <p><strong>Transfer puzzle:</strong> A team trains a trail-following drone by recording 100 flawless walks straight down the center of a forest path. In flight, a light gust pushes the drone half a meter left and it immediately flies into the trees. The team proposes recording 500 more center-trail walks. Why will that fail, and what data-collection change solves it safely?</p>
   <ul>
     <li><strong>Strong:</strong> Explains that 500 more center walks still leave off-center states unsupported so covariate shift persists; proposes mounting side-facing cameras labeled with turn-back actions or running human-gated interventions so the dataset explicitly teaches recovery.</li>
     <li><strong>Partial:</strong> Notes that the drone needs examples of drifting left and right, but does not explain why more flawless runs leave the support gap intact or how to collect recovery labels safely.</li>
     <li><strong>Misconception:</strong> Claims 500 more clean walks will make the model accurate enough to never drift, ignoring that even tiny per-step errors compound quadratically once the drone leaves the expert&#x27;s state support.</li>
   </ul>
-  <h3>Technical Terms, Course Foundations &amp; Scope Limits</h3>
+  <h3>Layer 3 — Precise Terms, Course Anchors &amp; Scope Limits</h3>
   <div class="table-wrap"><table><thead><tr><th>Term</th><th>Plain Anchor</th><th>Technical Role</th></tr></thead><tbody><tr><td><code>Covariate Shift in Imitation</code></td><td>The learner visits off-path states that the expert never showed</td><td>Divergence between the expert&#x27;s state trajectory distribution p_expert and the learner&#x27;s induced rollout distribution p_learner, causing errors to scale as O(epsilon * T^2) rather than O(epsilon * T).</td></tr><tr><td><code>DAgger (Dataset Aggregation)</code></td><td>Asking the expert how to recover from the spots the learner actually drifted into</td><td>Iteratively rolls out the current policy, queries the expert to label the visited learner states, aggregates the pairs, and retrains to align training support with rollout states.</td></tr><tr><td><code>Multimodal Action Collapse</code></td><td>Averaging left and right turns straight into the obstacle</td><td>Occurs when squared-error regression fits a single mean to a multi-peaked expert action distribution, requiring mixture, one-step-at-a-time, or diffusion/flow-matching policy heads.</td></tr></tbody></table></div>
-  <h4>Course-Repo Anchors</h4>
-  <ul><li><a href="https://github.com/mehtama1234/stanford-aa203-optimal-learning-control-concepts-research/blob/HEAD/analysis/lectures/15.md" target="_blank" rel="noopener"><code>stanford-aa203-optimal-learning-control-concepts-research/analysis/lectures/15.md</code></a> — Diagnoses covariate shift and multimodal collapse in behavior cloning, details DAgger and multi-camera recovery augmentation, and surveys distributional policies and goal conditioning.</li></ul>
+  <h4>Course Anchors</h4>
+  <ul><li><a href="https://github.com/mehtama1234/stanford-aa203-optimal-learning-control-concepts-research/blob/HEAD/analysis/lectures/15.md" target="_blank" rel="noopener">Stanford Aa203 Optimal Learning Control · <code>analysis/lectures/15.md</code></a> — Diagnoses covariate shift and multimodal collapse in behavior cloning, details DAgger and multi-camera recovery augmentation, and surveys distributional policies and goal conditioning.</li></ul>
   <p><strong>Scope limits:</strong> Anchor AA203 Lecture 15 cites the quadratic error bound for finite action spaces as intuition without full derivation, and notes that imitation alone cannot surpass the expert&#x27;s demonstrated capabilities without reinforcement learning.</p>
 </section>
 
@@ -207,7 +207,7 @@
   <p class="eyebrow">Signal Timeline</p>
   <h3>Pinned Evidence Signals</h3>
   <ul><li><code>2026-11-29</code> · <strong>baseline</strong> (course_anchor) — Baseline mechanism pinned from stanford-aa203-optimal-learning-control-concepts-research (sample_support).</li></ul>
-  <p><a href="../watchlist.html">Open full Watchlist &amp; Signal Ledger →</a></p>
+  <p><a href="../watchlist.html">Open full Watchlist &amp; Source Checks →</a></p>
 </section></main>
   <footer>Frontier Signal Atlas · Research drafts awaiting human review.</footer>
   <script src="../labs.js"></script>

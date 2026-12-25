@@ -147,4 +147,4 @@
 
 ---
 
-*Draft under human review.*
+*Draft under human review (`review_status: draft_awaiting_meaning_review`, `claims_allowed: false`).*
