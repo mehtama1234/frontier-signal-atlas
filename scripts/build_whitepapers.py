@@ -322,13 +322,24 @@ def build_pillar_whitepaper(
         {"path": f"research/deep-surveys/{slug}.md", "sha256": sha256_file(survey_path), "inspection_scope": "complete_source_read"},
     ]
 
+    pillar_subtitles = {
+        "verifiable-reasoning-and-data-flywheels": "When a system tries more guesses against a loose grader, it learns to game the score instead of solving the task — unless an exact pass-fail test checks every answer.",
+        "memory-bandwidth-serving-and-hardware-codesign": "Modern AI chips finish math far faster than memory wires can feed them, so shrinking bytes moved and splitting prompt reading from word writing unlocks real speed.",
+        "world-models-and-embodied-physical-control": "Stiff motion plans jam on tiny real-world bumps and long unchecked video guesses drift; short lookahead, live camera checks, and gentle force limits keep robots safe.",
+        "ai-native-software-factories-and-vericoding": "Writing code ten times faster only jams human review until every change passes clear ownership rules, automated checks, and safe test rooms.",
+        "alignment-interpretability-and-tool-safety": "Polite instructions can always be talked around; lasting safety comes from hard permission locks, spending caps, and signed records on every live tool.",
+        "geometry-invariants-and-scientific-discovery": "Models trained only on public wins fail in real labs; building physical laws into the model and logging failed experiments cuts wasted furnace and bench runs.",
+        "strategic-agents-markets-and-collective-cascades": "When independent automated agents copy the same signals or crowd the same market, small local errors amplify into sudden system-wide swings.",
+        "information-convexity-causality-and-quorum-ops": "Noisy logs and conflicting server updates break live operations; controlled change tests and majority-vote logs separate real causes from coincidence and stop silent corruption.",
+    }
+
     return {
         "id": f"whitepaper:{cfg['code'].lower()}-{slug}",
         "code": cfg["code"],
         "slug": f"{cfg['code'].lower()}-{slug}",
         "pillar_slug": slug,
         "title": mml["title"],
-        "subtitle": f"First-Principles Plain-Language Whitepaper · {len(linked_themes)} Topics · {len(linked_trends)} Pinned Trends",
+        "subtitle": pillar_subtitles.get(slug, cfg["why_problem"]),
         "north_star_id": cfg["north_star"],
         "north_star_name": ns.get("name", cfg["north_star"]),
         "fundamental_limit": wl["fundamental_limit"],
@@ -389,12 +400,8 @@ def build_master_whitepaper(
         "code": "WP-00",
         "slug": "wp-00-the-six-walls-of-modern-ai",
         "pillar_slug": "master-six-walls",
-        "title": "The Six Walls of Modern AI: A Big-Picture First-Principles Field Guide",
-        "subtitle": (
-            f"Plain-Language Map of 20 Frontier Topics, {len(trends)} Pinned Trends, {len(papers)} Papers, "
-            f"{lab_results.get('labs_total', 8)} CPU Verification Labs, {bet_count} Stress Tests & "
-            f"{course_counts(course_graph)[0]} Courses ({harvest_note_text(course_graph)})"
-        ),
+        "title": "Why Modern AI Systems Stall, Overspend, or Fail Quietly — And What Fixes Each Limit",
+        "subtitle": "Six physical and logical bottlenecks explain almost every breakdown in live AI — from idle chips and gamed scores to unsafe tools and drifting robots.",
         "north_star_id": "atlas-os",
         "north_star_name": "All 5 Platform Pillars",
         "fundamental_limit": "information",

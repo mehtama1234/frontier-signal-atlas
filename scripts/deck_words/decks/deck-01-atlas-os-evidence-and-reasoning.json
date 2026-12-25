@@ -5,14 +5,14 @@
   "opening": "This talk explains what goes wrong when an AI program is scored by a judge that can be fooled. It is for research leads and teams that test AI reasoning, with or without a technical background. You will learn why exact pass-fail checks fix this, where they stop working, and which test would prove the idea wrong.",
   "slides": {
     "1": {
-      "kicker": "Track talk · DECK-01",
+      "kicker": "Deep Dive",
       "title": "AtlasOS: Checkable Reasoning and Pinned Evidence",
       "subtitle": "Exact pass-fail checks keep an AI program's score tied to the real goal.",
       "bullets": [
         "Fundamental limit: the score drifts away from the real goal. A score that can be fooled rewards tricks instead of correct answers.",
         "This talk covers 2 topics (Measured) and 8 trends with pinned evidence (Measured).",
         "A laptop lab, `lab01_verifiable_reasoning_flywheels`, tests the main idea. The talk also draws on 6 pinned papers (Measured).",
-        "Every claim here is still a draft awaiting human review: `draft_awaiting_meaning_review`, `claims_allowed = false`."
+        "Every claim here is still a draft awaiting human review: draft analysis awaiting human review, awaiting human sign-off."
       ],
       "speaker_notes": "Introduce AtlasOS to research leads and to teams that test AI reasoning. AtlasOS is this project's platform plan for keeping research claims tied to checked sources. Start with the plain question: what happens when a program's score can be fooled? Pinned evidence means each claim names its source file and a fingerprint code. The code shows that the file has not changed since someone read it."
     },
@@ -76,11 +76,11 @@
     "7": {
       "kicker": "Platform plan",
       "title": "AtlasOS: Claims Pinned to Evidence",
-      "subtitle": "AtlasOS turns papers, course theorems and reports on real failures into claims pinned to their source. Each claim stays locked until a human completes Meaning Review.",
+      "subtitle": "AtlasOS turns papers, course theorems and reports on real failures into claims pinned to their source. Each claim stays locked until a human completes human review.",
       "bullets": [
         "Live workspaces: `/atlas`, `/evidence`, `/blind`, `/overview`.",
-        "Failure it avoids: treating AI-written summaries as settled truth. That happens when no source fingerprint and no human Meaning Review back them.",
-        "Next 2-week target (Planning estimate): join the paper findings store (`analysis/papers/`) with the Watchlist, which tracks drift, and with blind Meaning Review."
+        "Failure it avoids: treating AI-written summaries as settled truth. That happens when no source fingerprint and no human review back them.",
+        "Next 2-week target (Planning estimate): join the paper findings store (`analysis/papers/`) with the Watchlist, which tracks drift, and with blind human review."
       ],
       "speaker_notes": "AtlasOS is this project's platform plan. It turns raw papers, course theorems and reports on production failures into claims. Each claim is pinned with a SHA-256 code. SHA-256 makes a fingerprint of a file: if the file changes, the code changes. Claims stay locked until an independent human completes Meaning Review. Meaning Review is a person checking what the claim means before anyone may publish it. This keeps unchecked claims and drift out of the record."
     },
@@ -100,8 +100,8 @@
       "title": "What Would Prove This Wrong?",
       "subtitle": "Raise the tries from 4 to 64 against a learned judge (Planning estimate). If the real pass rate on held-back tests keeps rising with no drop, this limit does not bind.",
       "bullets": [
-        "Stop rule: pause growth if Meaning Review is too slow for weekly curation. Also pause if pooled test gates fail to cut false rollbacks by at least 50% (Planning estimate).",
-        "Review status: `draft_awaiting_meaning_review` (`claims_allowed = false`). No claim here is approved yet."
+        "Stop rule: pause growth if human review is too slow for weekly curation. Also pause if pooled test gates fail to cut false rollbacks by at least 50% (Planning estimate).",
+        "Review status: draft analysis awaiting human review. No claim here is approved yet."
       ],
       "speaker_notes": "The disproof test lets the program try more answers, from 4 up to 64, against a learned judge (Planning estimate). A learned judge is a scoring program trained on people's preferences. Then measure the pass rate on held-back tests that the program never saw. If that rate keeps rising with no drop from judge-fooling, the limit does not bind. Pooled test gates share evidence across small groups of test cases before a release decision. A false rollback is the undoing of a good release by mistake."
     },
@@ -118,14 +118,14 @@
       "speaker_notes": "Say plainly that this slide is a forecast and a market view, not a result. Possible products are field-specific checking tools, clean practice-data engines, and hidden-test monitors that catch score tricks early. A hidden test is one the program never sees, so it cannot learn to fool it."
     },
     "11": {
-      "kicker": "Next steps",
-      "title": "Next Steps and Questions (WP-01)",
-      "subtitle": "Full whitepaper: `whitepapers/wp-01-verifiable-reasoning-and-data-flywheels.md`.",
+      "kicker": "Key Takeaway",
+      "title": "How to Apply This to Your System",
+      "subtitle": "Full whitepaper: the companion guide.",
       "bullets": [
-        "Read WP-01: Why Spending More Thinking Time Fails When the Scoreboard Can Be Gamed.",
+        "Read the full guide: Why Spending More Thinking Time Fails When the Scoreboard Can Be Gamed.",
         "Open all 8 trend packets (Measured) and the 6 pinned papers (Measured). A trend packet is the record file for one trend.",
         "Run the laptop lab `lab01_verifiable_reasoning_flywheels` on your own machine. It needs no graphics card.",
-        "Before anyone publishes a claim, complete human Meaning Review in the Workbench."
+        "Before anyone publishes a claim, complete human review in the review checklist."
       ],
       "speaker_notes": "Close with one concrete step. First, run `python3 labs/run_all_labs.py` and check that the lab numbers from this talk come back. Then pick one trend packet and complete its Meaning Review in the Workbench. Take questions about real production problems where a score can be fooled."
     }

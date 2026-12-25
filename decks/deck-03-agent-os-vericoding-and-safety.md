@@ -8,14 +8,14 @@
 
 ---
 ## Slide 1: AgentOS: Checked Code Changes and Safe Tool Use
-*Track talk · DECK-03 · about 2.0 minutes*
+*Deep Dive · about 2.0 minutes*
 
 **Hard permission locks, automatic tests and honest rules for groups of AI agents.**
 
 - Fundamental limit: hard boundaries. Some rules and permissions must never be crossed, so a machine must enforce them.
 - This talk covers 2 topics (Measured) and 10 trends with pinned evidence (Measured).
 - A laptop lab, `lab03_vericoding_authority_gates`, tests the main idea. The talk also draws on 8 pinned papers (Measured).
-- Every claim here is still a draft awaiting human review: `draft_awaiting_meaning_review`, `claims_allowed = false`.
+- Every claim here is still a draft awaiting human review: draft analysis awaiting human review, awaiting human sign-off.
 
 > **Speaker Notes:** Introduce AgentOS to software engineering, agent platform and security teams. AgentOS is this project's platform plan for AI coding agents. A coding agent is an AI program that writes and changes code, and runs tools, on its own. Start with the plain question: why does faster code writing not mean faster safe releases? Pinned evidence means each claim names its source file and a fingerprint code that shows the file has not changed.
 
@@ -113,7 +113,7 @@
 **The gate design fails if authority maps and rule checks cut slipped bugs by less than 20% (Planning estimate). It also fails if their upkeep costs more time than review saves.**
 
 - Stop rule: stop writing formal rule checks if upkeep takes more than 3 engineer-days per module (Planning estimate). Also stop if fewer than 60% of rules are proved automatically (Planning estimate).
-- Review status: `draft_awaiting_meaning_review` (`claims_allowed = false`). No claim here is approved yet.
+- Review status: draft analysis awaiting human review. No claim here is approved yet.
 
 > **Speaker Notes:** The disproof test counts the bugs that slip past review, with and without the gates. It also counts the hours spent keeping the gates up to date. If the gates cost more time than they save, the design fails. A module is one separate part of a codebase.
 
@@ -131,14 +131,14 @@
 > **Speaker Notes:** Say plainly that this slide is a forecast and a market view, not a result. Possible products are change-authority mapping tools, automatic rule-test generators, sealed replay spaces for coding agents, and pipelines that move old code to new systems.
 
 ---
-## Slide 11: Next Steps and Questions (WP-04)
-*Next steps · about 2.0 minutes*
+## Slide 11: How to Apply This to Your System
+*Key Takeaway · about 2.0 minutes*
 
-**Full whitepaper: `whitepapers/wp-04-ai-native-software-factories-and-vericoding.md`.**
+**Full whitepaper: the companion guide.**
 
-- Read WP-04: Why Faster Code Generation Stalls Without Hard Checks and Authority Maps.
+- Read the full guide: Why Faster Code Generation Stalls Without Hard Checks and Authority Maps.
 - Open all 10 trend packets (Measured) and the 8 pinned papers (Measured). A trend packet is the record file for one trend.
 - Run the laptop lab `lab03_vericoding_authority_gates` on your own machine. It needs no graphics card.
-- Before anyone publishes a claim, complete human Meaning Review in the Workbench.
+- Before anyone publishes a claim, complete human review in the review checklist.
 
 > **Speaker Notes:** Close with one concrete step. First, run `python3 labs/run_all_labs.py` and check that the lab numbers from this talk come back. Then pick one trend packet and complete its Meaning Review in the Workbench. Meaning Review is a person checking what a claim means before anyone may publish it. Take questions about real release problems where unchecked agent changes caused harm.

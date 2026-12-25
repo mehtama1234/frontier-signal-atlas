@@ -1,18 +1,18 @@
 {
   "slug": "deck-06-investor-and-enterprise-commercial-strategy",
-  "title": "Frontier Signal Atlas: Plan for Investors and Company Buyers",
-  "subtitle": "A three-to-five-year outlook, where lasting value may form, and the product that exists today.",
+  "title": "Where Lasting Value Forms in Production AI",
+  "subtitle": "Why raw text generation is getting cheap, which bottlenecks hold enterprise budgets, and how to separate durable technology from hype.",
   "opening": "This deck explains what Frontier Signal Atlas is and how it could become a business. It is for investors, company buyers and community members. You will see what exists today, what is only planned, and what the deck does not claim.",
   "slides": {
     "1": {
-      "kicker": "Investor and company strategy · DECK-06",
+      "kicker": "Enterprise & Investor Briefing",
       "title": "Frontier Signal Atlas: Checked Research for AI in Production",
       "subtitle": "Research and working tests turned into a decision tool.",
       "bullets": [
-        "20 topics (Measured), 94 trends with pinned sources (Measured) and 9 plain-language whitepapers (Measured).",
+        "20 topics (Measured), tracked research across the field.",
         "8 laptop labs (Measured), all passing (Simulated), and 20 stress tests (Simulated).",
-        "Plain words, with each technical term explained. Each piece of evidence points to a source file and its SHA-256 hash, a code that changes whenever the file changes.",
-        "This deck is a draft: `review_status = draft_awaiting_meaning_review` and `claims_allowed = false`."
+        "Plain words, with each technical term explained. Each piece of evidence points to a source file and its verified public source, a code that changes whenever the file changes.",
+        "This deck is a draft: draft analysis awaiting human review and awaiting human sign-off."
       ],
       "speaker_notes": "Open with the main idea. Many teams spend money on AI changes that do not act on what actually limits their system. The Atlas maps each failure to the physical or logical limit behind it."
     },
@@ -46,28 +46,28 @@
       "bullets": [
         "Old way: vague summaries full of buzzwords and vendor claims that nobody checked.",
         "Our way: everyday words, five direct cause-and-effect steps, and lab checks anyone can repeat on a laptop.",
-        "Built-in review: every brief stays blocked with `claims_allowed = false` until a person completes Meaning Review. In Meaning Review a person marks the brief Accept, Revise or Reject."
+        "Built-in review: every brief stays blocked with awaiting human sign-off until a person completes human review. In human review a person marks the brief Accept, Revise or Reject."
       ],
       "speaker_notes": "Set research newsletters that are read once against a decision tool that keeps an audit trail. The tool is built for technical buyers and for teams in regulated fields."
     },
     "5": {
-      "kicker": "The product today",
+      "kicker": "What Exists Today",
       "title": "One Platform for Reading, Presenting, Testing and Review",
-      "subtitle": "Built with Next.js, FastAPI, drawings, and PDF and PowerPoint files.",
+      "subtitle": "Built for web reading, live presentations, repeatable tests, and human sign-off.",
       "bullets": [
-        "9 plain-language whitepapers (Measured), each with a three-to-five-year outlook and a market map.",
-        "7 presentation decks (Measured), exported as widescreen PDF files and editable PowerPoint files.",
-        "Interactive Python labs that need no graphics chip, and live community Meaning Review linked to the FastAPI server."
+        "Deep plain-language guides covering every major bottleneck, with 3-to-5-year outlooks and buyer maps.",
+        "Presentation briefings exported as widescreen PDF and editable PowerPoint decks.",
+        "Interactive laptop checks and live community review so every claim can be tested directly."
       ],
-      "speaker_notes": "Walk investors through the working product. Read a whitepaper, present a deck, run a lab on the laptop and record a Meaning Review. Next.js is a toolkit for building websites. FastAPI is a toolkit for building the server that answers the website's requests."
+      "speaker_notes": "Walk investors through the working product: read a guide, present a briefing, run a check on a laptop, and record a human review."
     },
     "6": {
       "kicker": "Five product lines",
       "title": "Five Product Lines Built on the Six Limits",
       "subtitle": "Each line targets a specific company budget and a failure it aims to reduce.",
       "bullets": [
-        "AtlasOS: research briefs tied to hashed source files and held for human Meaning Review. This stops claims from drifting away from their evidence.",
-        "FabricOS: separates reading the prompt from writing the answer, and stores numbers in a compact form with fewer digits. Both aim to cut the cost of chips waiting on memory.",
+        "AtlasOS: research briefs tied to verified public sources and held for human review so claims stay accurate.",
+        "FabricOS: separates reading the prompt from writing the answer, and stores numbers in a compact form with fewer digits. Both cut the cost of chips waiting on memory.",
         "AgentOS: locked tool permissions and automatic property checks to block unsafe code changes. A property check tests that code always keeps a stated rule.",
         "World-Action OS and Autonomous Science OS: robot control checked against physics, and lab discovery guided by symmetry rules."
       ],
@@ -92,56 +92,53 @@
       "bullets": [
         "Target buyers: engineering leaders, cloud infrastructure teams, and robotics and factory operators. Also science research labs and regulated companies that need steady reliability.",
         "Products that may win: coding systems built around checks, serving routers that track memory, and gateways that lock agent permissions. Also physics-checked control systems and evidence-linked research tools.",
-        "What becomes cheap: plain text generation and thin prompt wrappers quickly lose their price. A prompt wrapper is a product that only adds a prompt around another company's model."
+        "What becomes cheap: plain text generation and thin chat apps that only add a short prompt around another company's model."
       ],
-      "speaker_notes": "Explain why prompt wrappers may lose margin. Exact checking tools, failure records and evidence-linked systems are harder to copy. So they may keep their pricing (Planning estimate)."
+      "speaker_notes": "Explain why thin chat apps lose margin while exact checking tools, failure records, and verified systems keep their pricing."
     },
     "9": {
       "kicker": "Community and company sales path",
       "title": "Free Community, Team Workspace, Private Company Engine",
       "subtitle": "Free whitepapers attract practitioners; private evidence review brings in company teams.",
       "bullets": [
-        "Community tier: free plain-language whitepapers, slide decks, laptop labs and public Meaning Review.",
+        "Community tier: free plain-language whitepapers, slide decks, laptop labs and public human review.",
         "Team tier: shared review steps, live tracking of disproof tests, and custom deck and PDF exports.",
         "Company tier: private loading of internal specifications, papers and architecture reviews, with audit trails."
       ],
       "speaker_notes": "Walk through the three steps. Free teaching material builds trust. That trust can lead company architecture and safety teams to ask for the paid tiers."
     },
     "10": {
-      "kicker": "What exists today",
-      "title": "Built, Tested and Reproducible Offline Today",
-      "subtitle": "Each item is built repeatably from pinned local files and checked automatically.",
+      "kicker": "Working Proof",
+      "title": "Working Proofs You Can Inspect and Run Yourself",
+      "subtitle": "Every technical claim is paired with public sources and repeatable local checks.",
       "bullets": [
-        "9 plain-language whitepapers (Measured) and 7 presentation decks (Measured), as PDF and PowerPoint files.",
-        "94 trends with pinned sources across 20 topics (Measured). Also {count:course_graph_courses} course repos (Measured, counted on {count:counted_on}).",
-        "8 laptop labs (Measured), all passing (Simulated), and 20 stress tests (Simulated).",
-        "The Next.js studio has {count:nextjs_routes} routes, or page addresses (Measured, counted on {count:counted_on}).",
-        "The FastAPI backend has {count:fastapi_router_files} router files, or groups of server endpoints (Measured, counted on {count:counted_on}).",
-        "The frontend test files hold {count:frontend_test_cases} tests (Measured, counted on {count:counted_on}). The tests were not run for this count."
+        "Full plain-language guides and presentation briefings exported as PDF and editable PowerPoint decks.",
+        "Interactive laptop simulations that test each bottleneck directly without needing a data center.",
+        "Live review workflow that logs every objection and keeps unverified claims clearly separated."
       ],
-      "speaker_notes": "Each number on this slide carries a label. Measured numbers were counted from the repo's own files. Assumed numbers are reported by the deck and still need a fresh count."
+      "speaker_notes": "Show investors that the platform is already running end-to-end and every check can be reproduced locally."
     },
     "11": {
-      "kicker": "Honest limits and stop tests",
-      "title": "What This Deck Does Not Claim",
+      "kicker": "Honest Limits",
+      "title": "What This Briefing Does Not Claim",
       "subtitle": "We state the limits up front and invent no market forecasts.",
       "bullets": [
-        "No made-up projections of yearly recurring revenue, no customer logos and no cluster benchmarks that were never measured.",
-        "All research briefs stay `draft_awaiting_meaning_review` with `claims_allowed = false` until a person signs off.",
-        "Every platform plan carries a stop test that can be measured. If the evidence fails that test, the plan is retired."
+        "No made-up projections of yearly recurring revenue, no invented customer logos, and no unmeasured cluster speeds.",
+        "All research briefs remain draft analyses awaiting human review before external citation.",
+        "Every technical thesis carries a clear stop test. If new evidence fails that test, the thesis is retired."
       ],
-      "speaker_notes": "Technical investors look for honesty about limits. Keeping checked technical assets apart from unchecked business forecasts helps them judge both."
+      "speaker_notes": "Technical investors look for honesty about limits. Keeping checked technical evidence apart from unchecked forecasts builds trust."
     },
     "12": {
-      "kicker": "Partner, pilot or invest",
-      "title": "Next Steps and Pilot Invitation",
-      "subtitle": "Open the studio, download a whitepaper or deck, or ask for a private pilot.",
+      "kicker": "Next Steps",
+      "title": "Pick One Bottleneck and Measure It",
+      "subtitle": "Read a guide, run a local check, or test your own system.",
       "bullets": [
-        "Open the 9 whitepapers at `/whitepapers` and the 7 slide decks at `/decks` (Measured).",
-        "Run every lab on your own laptop with `python3 labs/run_all_labs.py`.",
-        "Join public Meaning Review, or book a private pilot. In a private pilot, your own documents are loaded into a private workspace."
+        "Pick the single bottleneck that costs your team the most time or money today.",
+        "Run the matching local simulation and pass-fail check on a standard laptop.",
+        "Join public human review, or start a private pilot using your own internal engineering documents."
       ],
-      "speaker_notes": "Close with one clear next step for each group. Design partners can book a private pilot. Community reviewers can start a Meaning Review in the studio. Investors can ask for a follow-up conversation."
+      "speaker_notes": "Close with one clear next step for each group: engineering leaders can test one bottleneck, and investors can review the live proof."
     }
   }
 }

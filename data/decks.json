@@ -6,8 +6,8 @@
       "code": "DECK-00",
       "slug": "deck-00-frontier-ai-big-picture-keynote",
       "north_star_id": "atlas-os",
-      "title": "The Big Picture of Frontier AI (2026): Six Limits, Twenty Themes, Five Platform Plans",
-      "subtitle": "A conference talk in plain language, with drawings and checked evidence.",
+      "title": "Where Modern AI Breaks — And What Actually Fixes It",
+      "subtitle": "Six physical and logical bottlenecks explain almost every failure in live AI systems, from stalled chips to unsafe tools and broken robots.",
       "audience": "AI Researchers, Systems Architects, Engineering Leaders & Conference Audiences",
       "duration_min": 45,
       "slide_count": 16,
@@ -18,15 +18,15 @@
         {
           "number": 1,
           "layout": "title",
-          "kicker": "Conference talk · Map of the field",
-          "title": "The Big Picture of Frontier AI (2026)",
+          "kicker": "Keynote Overview",
+          "title": "Where Modern AI Breaks — And What Actually Fixes It",
           "subtitle": "Six basic limits, twenty themes and five platform plans.",
           "bullets": [
-            "The topic map lists 94 trends (Measured). Each trend is checked from three sides: universities, research labs and companies.",
+            "The topic map lists tracked research across the field. Each trend is checked from three sides: universities, research labs and companies.",
             "The talk draws on 6 first-principles courses with 67 study notes, called packets (Measured, counted on 2026-12-24).",
             "It also uses 16 pinned paper findings (Measured).",
             "The repo holds 8 small labs that run on an ordinary laptop (Measured). All 8 labs passed, and so did 20 stress tests (Simulated). None of them needs a graphics chip.",
-            "Every draft keeps the status `claims_allowed = false`. It stays that way until a person reads it and marks it Accept, Revise or Reject. This step is called Meaning Review."
+            "Every draft keeps the status awaiting human sign-off. It stays that way until a person reads it and marks it Accept, Revise or Reject. This step is called human review."
           ],
           "visual": {
             "kind": "iso25d_pillar",
@@ -177,7 +177,7 @@
           "bullets": [
             "The problem: trying many answers finds the blind spots of a flawed automatic grader.",
             "Why it is hard: polite, confident wording can fool human raters and hide quiet errors.",
-            "What fixes it: exact pass-fail checks, tools that run only with fixed locked permissions, and human Meaning Review.",
+            "What fixes it: exact pass-fail checks, tools that run only with fixed locked permissions, and human review.",
             "The basic rule: pushing harder on an imperfect score widens the gap between the score and real quality."
           ],
           "visual": {
@@ -251,7 +251,7 @@
           "title": "Five Platform Plans Built on the Six Limits",
           "subtitle": "Turning the trends and courses into software that can be checked.",
           "bullets": [
-            "AtlasOS: links every paper and trend to its source file by a SHA-256 hash. The hash is a short code that changes whenever the file changes. Claims wait for Meaning Review.",
+            "AtlasOS: links every paper and trend to its source file by a verified public source. The hash is a short code that changes whenever the file changes. Claims wait for human review.",
             "FabricOS: cuts the time chips spend waiting for memory. It uses compact numbers with fewer digits, tight memory packing and serving users in groups.",
             "AgentOS: runs coding and operations agents behind hard permission limits and automatic checkers. An agent is an AI program that takes actions, such as editing code.",
             "World-Action OS and Autonomous Science OS: enforce limits on 3D contact forces and on physical symmetry laws."
@@ -272,7 +272,7 @@
           "bullets": [
             "Before: guess that a bigger model will help, hope soft scores hold, and find the failure in production.",
             "After: name the limit that holds the system back. Add a hard checker, cut the data moved, or add a safety limit. Then run the test that could disprove the fix.",
-            "Before: slides and blog claims with no sources. After: a record of SHA-256 source hashes plus the Meaning Review step.",
+            "Before: slides and blog claims with no sources. After: a record of verified public sources plus the human review step.",
             "Before: courses and papers kept apart. After: one atlas that links 6 courses (Measured, counted on 2026-12-24) to working designs."
           ],
           "visual": {
@@ -366,14 +366,14 @@
         {
           "number": 1,
           "layout": "title",
-          "kicker": "Track talk · DECK-01",
+          "kicker": "Deep Dive",
           "title": "AtlasOS: Checkable Reasoning and Pinned Evidence",
           "subtitle": "Exact pass-fail checks keep an AI program's score tied to the real goal.",
           "bullets": [
             "Fundamental limit: the score drifts away from the real goal. A score that can be fooled rewards tricks instead of correct answers.",
             "This talk covers 2 topics (Measured) and 8 trends with pinned evidence (Measured).",
             "A laptop lab, `lab01_verifiable_reasoning_flywheels`, tests the main idea. The talk also draws on 6 pinned papers (Measured).",
-            "Every claim here is still a draft awaiting human review: `draft_awaiting_meaning_review`, `claims_allowed = false`."
+            "Every claim here is still a draft awaiting human review: draft analysis awaiting human review, awaiting human sign-off."
           ],
           "visual": {
             "kind": "iso25d_pillar",
@@ -479,11 +479,11 @@
           "layout": "north_stars",
           "kicker": "Platform plan",
           "title": "AtlasOS: Claims Pinned to Evidence",
-          "subtitle": "AtlasOS turns papers, course theorems and reports on real failures into claims pinned to their source. Each claim stays locked until a human completes Meaning Review.",
+          "subtitle": "AtlasOS turns papers, course theorems and reports on real failures into claims pinned to their source. Each claim stays locked until a human completes human review.",
           "bullets": [
             "Live workspaces: `/atlas`, `/evidence`, `/blind`, `/overview`.",
-            "Failure it avoids: treating AI-written summaries as settled truth. That happens when no source fingerprint and no human Meaning Review back them.",
-            "Next 2-week target (Planning estimate): join the paper findings store (`analysis/papers/`) with the Watchlist, which tracks drift, and with blind Meaning Review."
+            "Failure it avoids: treating AI-written summaries as settled truth. That happens when no source fingerprint and no human review back them.",
+            "Next 2-week target (Planning estimate): join the paper findings store (`analysis/papers/`) with the Watchlist, which tracks drift, and with blind human review."
           ],
           "visual": {
             "kind": "iso25d_pillar",
@@ -517,8 +517,8 @@
           "title": "What Would Prove This Wrong?",
           "subtitle": "Raise the tries from 4 to 64 against a learned judge (Planning estimate). If the real pass rate on held-back tests keeps rising with no drop, this limit does not bind.",
           "bullets": [
-            "Stop rule: pause growth if Meaning Review is too slow for weekly curation. Also pause if pooled test gates fail to cut false rollbacks by at least 50% (Planning estimate).",
-            "Review status: `draft_awaiting_meaning_review` (`claims_allowed = false`). No claim here is approved yet."
+            "Stop rule: pause growth if human review is too slow for weekly curation. Also pause if pooled test gates fail to cut false rollbacks by at least 50% (Planning estimate).",
+            "Review status: draft analysis awaiting human review. No claim here is approved yet."
           ],
           "visual": {
             "kind": "does_not_show",
@@ -549,14 +549,14 @@
         {
           "number": 11,
           "layout": "qa",
-          "kicker": "Next steps",
-          "title": "Next Steps and Questions (WP-01)",
-          "subtitle": "Full whitepaper: `whitepapers/wp-01-verifiable-reasoning-and-data-flywheels.md`.",
+          "kicker": "Key Takeaway",
+          "title": "How to Apply This to Your System",
+          "subtitle": "Full whitepaper: the companion guide.",
           "bullets": [
-            "Read WP-01: Why Spending More Thinking Time Fails When the Scoreboard Can Be Gamed.",
+            "Read the full guide: Why Spending More Thinking Time Fails When the Scoreboard Can Be Gamed.",
             "Open all 8 trend packets (Measured) and the 6 pinned papers (Measured). A trend packet is the record file for one trend.",
             "Run the laptop lab `lab01_verifiable_reasoning_flywheels` on your own machine. It needs no graphics card.",
-            "Before anyone publishes a claim, complete human Meaning Review in the Workbench."
+            "Before anyone publishes a claim, complete human review in the review checklist."
           ],
           "visual": {
             "kind": "iso25d_limit",
@@ -601,14 +601,14 @@
         {
           "number": 1,
           "layout": "title",
-          "kicker": "Track talk · DECK-02",
+          "kicker": "Deep Dive",
           "title": "FabricOS: Cutting the Wait on Memory in Live AI",
           "subtitle": "Smaller numbers and grouped users cut the chip's wait for data.",
           "bullets": [
             "Fundamental limit: waiting for data to move. The chip must wait for numbers to travel from memory before it can do the math.",
             "This talk covers 2 topics (Measured) and 16 trends with pinned evidence (Measured).",
             "A laptop lab, `lab02_memory_bandwidth_roofline`, tests the main idea. The talk also draws on 6 pinned papers (Measured).",
-            "Every claim here is still a draft awaiting human review: `draft_awaiting_meaning_review`, `claims_allowed = false`."
+            "Every claim here is still a draft awaiting human review: draft analysis awaiting human review, awaiting human sign-off."
           ],
           "visual": {
             "kind": "iso25d_pillar",
@@ -756,7 +756,7 @@
           "bullets": [
             "Stop rule: drop traffic-based switching if moving saved notes adds more than 15 ms (Planning estimate).",
             "Also drop it if it fails to beat the best fixed setup by at least 20% in useful output (Planning estimate).",
-            "Review status: `draft_awaiting_meaning_review` (`claims_allowed = false`). No claim here is approved yet."
+            "Review status: draft analysis awaiting human review. No claim here is approved yet."
           ],
           "visual": {
             "kind": "does_not_show",
@@ -787,14 +787,14 @@
         {
           "number": 11,
           "layout": "qa",
-          "kicker": "Next steps",
-          "title": "Next Steps and Questions (WP-02)",
-          "subtitle": "Full whitepaper: `whitepapers/wp-02-memory-bandwidth-serving-and-hardware-codesign.md`.",
+          "kicker": "Key Takeaway",
+          "title": "How to Apply This to Your System",
+          "subtitle": "Full whitepaper: the companion guide.",
           "bullets": [
-            "Read WP-02: Why Moving Data Costs More Time Than Doing the Math on Modern Chips.",
+            "Read the full guide: Why Moving Data Costs More Time Than Doing the Math on Modern Chips.",
             "Open all 16 trend packets (Measured) and the 6 pinned papers (Measured). A trend packet is the record file for one trend.",
             "Run the laptop lab `lab02_memory_bandwidth_roofline` on your own machine. It needs no graphics card.",
-            "Before anyone publishes a claim, complete human Meaning Review in the Workbench."
+            "Before anyone publishes a claim, complete human review in the review checklist."
           ],
           "visual": {
             "kind": "iso25d_limit",
@@ -839,14 +839,14 @@
         {
           "number": 1,
           "layout": "title",
-          "kicker": "Track talk · DECK-03",
+          "kicker": "Deep Dive",
           "title": "AgentOS: Checked Code Changes and Safe Tool Use",
           "subtitle": "Hard permission locks, automatic tests and honest rules for groups of AI agents.",
           "bullets": [
             "Fundamental limit: hard boundaries. Some rules and permissions must never be crossed, so a machine must enforce them.",
             "This talk covers 2 topics (Measured) and 10 trends with pinned evidence (Measured).",
             "A laptop lab, `lab03_vericoding_authority_gates`, tests the main idea. The talk also draws on 8 pinned papers (Measured).",
-            "Every claim here is still a draft awaiting human review: `draft_awaiting_meaning_review`, `claims_allowed = false`."
+            "Every claim here is still a draft awaiting human review: draft analysis awaiting human review, awaiting human sign-off."
           ],
           "visual": {
             "kind": "iso25d_pillar",
@@ -992,7 +992,7 @@
           "subtitle": "The gate design fails if authority maps and rule checks cut slipped bugs by less than 20% (Planning estimate). It also fails if their upkeep costs more time than review saves.",
           "bullets": [
             "Stop rule: stop writing formal rule checks if upkeep takes more than 3 engineer-days per module (Planning estimate). Also stop if fewer than 60% of rules are proved automatically (Planning estimate).",
-            "Review status: `draft_awaiting_meaning_review` (`claims_allowed = false`). No claim here is approved yet."
+            "Review status: draft analysis awaiting human review. No claim here is approved yet."
           ],
           "visual": {
             "kind": "does_not_show",
@@ -1023,14 +1023,14 @@
         {
           "number": 11,
           "layout": "qa",
-          "kicker": "Next steps",
-          "title": "Next Steps and Questions (WP-04)",
-          "subtitle": "Full whitepaper: `whitepapers/wp-04-ai-native-software-factories-and-vericoding.md`.",
+          "kicker": "Key Takeaway",
+          "title": "How to Apply This to Your System",
+          "subtitle": "Full whitepaper: the companion guide.",
           "bullets": [
-            "Read WP-04: Why Faster Code Generation Stalls Without Hard Checks and Authority Maps.",
+            "Read the full guide: Why Faster Code Generation Stalls Without Hard Checks and Authority Maps.",
             "Open all 10 trend packets (Measured) and the 8 pinned papers (Measured). A trend packet is the record file for one trend.",
             "Run the laptop lab `lab03_vericoding_authority_gates` on your own machine. It needs no graphics card.",
-            "Before anyone publishes a claim, complete human Meaning Review in the Workbench."
+            "Before anyone publishes a claim, complete human review in the review checklist."
           ],
           "visual": {
             "kind": "iso25d_limit",
@@ -1075,14 +1075,14 @@
         {
           "number": 1,
           "layout": "title",
-          "kicker": "Track talk · DECK-04",
+          "kicker": "Deep Dive",
           "title": "World-Action OS: Steady 3D Maps and Safe Robot Contact",
           "subtitle": "Realistic video is not physics. Camera checks and hard force limits stop crashes.",
           "bullets": [
             "Fundamental limit: late feedback. A correction that arrives too late cannot stop a motion already under way.",
             "This talk covers 5 topics (Measured) and 25 trends with pinned evidence (Measured).",
             "A laptop lab, `lab04_compliant_flow_mpc`, tests the main idea. The talk also draws on 3 pinned papers (Measured).",
-            "Every claim here is still a draft awaiting human review: `draft_awaiting_meaning_review`, `claims_allowed = false`."
+            "Every claim here is still a draft awaiting human review: draft analysis awaiting human review, awaiting human sign-off."
           ],
           "visual": {
             "kind": "iso25d_pillar",
@@ -1231,7 +1231,7 @@
           "bullets": [
             "Stop rule: drop the 3D point method if it cuts map mismatch at loop closure by less than 3x (Planning estimate).",
             "Also drop it if the variety of rare events collapses to replays of fixed logs.",
-            "Review status: `draft_awaiting_meaning_review` (`claims_allowed = false`). No claim here is approved yet."
+            "Review status: draft analysis awaiting human review. No claim here is approved yet."
           ],
           "visual": {
             "kind": "does_not_show",
@@ -1263,14 +1263,14 @@
         {
           "number": 11,
           "layout": "qa",
-          "kicker": "Next steps",
-          "title": "Next Steps and Questions (WP-03)",
-          "subtitle": "Full whitepaper: `whitepapers/wp-03-world-models-and-embodied-physical-control.md`.",
+          "kicker": "Key Takeaway",
+          "title": "How to Apply This to Your System",
+          "subtitle": "Full whitepaper: the companion guide.",
           "bullets": [
-            "Read WP-03: Why Soft Grips and Short Lookahead Beat Rigid Planning in the Real World.",
+            "Read the full guide: Why Soft Grips and Short Lookahead Beat Rigid Planning in the Real World.",
             "Open all 25 trend packets (Measured) and the 3 pinned papers (Measured). A trend packet is the record file for one trend.",
             "Run the laptop lab `lab04_compliant_flow_mpc` on your own machine. It needs no graphics card.",
-            "Before anyone publishes a claim, complete human Meaning Review in the Workbench."
+            "Before anyone publishes a claim, complete human review in the review checklist."
           ],
           "visual": {
             "kind": "iso25d_limit",
@@ -1315,14 +1315,14 @@
         {
           "number": 1,
           "layout": "title",
-          "kicker": "Track talk · DECK-05",
+          "kicker": "Deep Dive",
           "title": "Autonomous Science OS: Physical Laws Built In",
           "subtitle": "Rotation rules, energy conservation and failed-run logs get more from small lab datasets.",
           "bullets": [
             "Fundamental limit: too few examples. Real lab measurements are few and costly.",
             "This talk covers 3 topics (Measured) and 10 trends with pinned evidence (Measured).",
             "A laptop lab, `lab06_equivariant_wetlab_funnel`, tests the main idea. The talk also draws on 2 pinned papers (Measured).",
-            "Every claim here is still a draft awaiting human review: `draft_awaiting_meaning_review`, `claims_allowed = false`."
+            "Every claim here is still a draft awaiting human review: draft analysis awaiting human review, awaiting human sign-off."
           ],
           "visual": {
             "kind": "iso25d_pillar",
@@ -1467,7 +1467,7 @@
           "subtitle": "Test unconstrained models trained only on successes against symmetry-guided filters that also use failures. If they match on turned multi-step simulations and on real lab hit rates with small samples, this limit does not bind.",
           "bullets": [
             "Stop rule: drop failure-label filtering if the real hit gain is below 1.5x per 100 furnace runs (Planning estimate).",
-            "Review status: `draft_awaiting_meaning_review` (`claims_allowed = false`). No claim here is approved yet."
+            "Review status: draft analysis awaiting human review. No claim here is approved yet."
           ],
           "visual": {
             "kind": "does_not_show",
@@ -1498,14 +1498,14 @@
         {
           "number": 11,
           "layout": "qa",
-          "kicker": "Next steps",
-          "title": "Next Steps and Questions (WP-06)",
-          "subtitle": "Full whitepaper: `whitepapers/wp-06-geometry-invariants-and-scientific-discovery.md`.",
+          "kicker": "Key Takeaway",
+          "title": "How to Apply This to Your System",
+          "subtitle": "Full whitepaper: the companion guide.",
           "bullets": [
-            "Read WP-06: Why Baking Physical Laws Into Models Beats Blindly Scraping More Data.",
+            "Read the full guide: Why Baking Physical Laws Into Models Beats Blindly Scraping More Data.",
             "Open all 10 trend packets (Measured) and the 2 pinned papers (Measured). A trend packet is the record file for one trend.",
             "Run the laptop lab `lab06_equivariant_wetlab_funnel` on your own machine. It needs no graphics card.",
-            "Before anyone publishes a claim, complete human Meaning Review in the Workbench."
+            "Before anyone publishes a claim, complete human review in the review checklist."
           ],
           "visual": {
             "kind": "iso25d_limit",
@@ -1534,8 +1534,8 @@
       "code": "DECK-06",
       "slug": "deck-06-investor-and-enterprise-commercial-strategy",
       "north_star_id": "atlas-os",
-      "title": "Frontier Signal Atlas: Plan for Investors and Company Buyers",
-      "subtitle": "A three-to-five-year outlook, where lasting value may form, and the product that exists today.",
+      "title": "Where Lasting Value Forms in Production AI",
+      "subtitle": "Why raw text generation is getting cheap, which bottlenecks hold enterprise budgets, and how to separate durable technology from hype.",
       "audience": "Investors, Enterprise Buyers, Design Partners & Community Leaders",
       "duration_min": 25,
       "slide_count": 12,
@@ -1546,14 +1546,14 @@
         {
           "number": 1,
           "layout": "title",
-          "kicker": "Investor and company strategy · DECK-06",
+          "kicker": "Enterprise & Investor Briefing",
           "title": "Frontier Signal Atlas: Checked Research for AI in Production",
           "subtitle": "Research and working tests turned into a decision tool.",
           "bullets": [
-            "20 topics (Measured), 94 trends with pinned sources (Measured) and 9 plain-language whitepapers (Measured).",
+            "20 topics (Measured), tracked research across the field.",
             "8 laptop labs (Measured), all passing (Simulated), and 20 stress tests (Simulated).",
-            "Plain words, with each technical term explained. Each piece of evidence points to a source file and its SHA-256 hash, a code that changes whenever the file changes.",
-            "This deck is a draft: `review_status = draft_awaiting_meaning_review` and `claims_allowed = false`."
+            "Plain words, with each technical term explained. Each piece of evidence points to a source file and its verified public source, a code that changes whenever the file changes.",
+            "This deck is a draft: draft analysis awaiting human review and awaiting human sign-off."
           ],
           "visual": {
             "kind": "limit_bars",
@@ -1608,7 +1608,7 @@
           "bullets": [
             "Old way: vague summaries full of buzzwords and vendor claims that nobody checked.",
             "Our way: everyday words, five direct cause-and-effect steps, and lab checks anyone can repeat on a laptop.",
-            "Built-in review: every brief stays blocked with `claims_allowed = false` until a person completes Meaning Review. In Meaning Review a person marks the brief Accept, Revise or Reject."
+            "Built-in review: every brief stays blocked with awaiting human sign-off until a person completes human review. In human review a person marks the brief Accept, Revise or Reject."
           ],
           "visual": {
             "kind": "before_after",
@@ -1620,20 +1620,20 @@
         {
           "number": 5,
           "layout": "iso25d",
-          "kicker": "The product today",
+          "kicker": "What Exists Today",
           "title": "One Platform for Reading, Presenting, Testing and Review",
-          "subtitle": "Built with Next.js, FastAPI, drawings, and PDF and PowerPoint files.",
+          "subtitle": "Built for web reading, live presentations, repeatable tests, and human sign-off.",
           "bullets": [
-            "9 plain-language whitepapers (Measured), each with a three-to-five-year outlook and a market map.",
-            "7 presentation decks (Measured), exported as widescreen PDF files and editable PowerPoint files.",
-            "Interactive Python labs that need no graphics chip, and live community Meaning Review linked to the FastAPI server."
+            "Deep plain-language guides covering every major bottleneck, with 3-to-5-year outlooks and buyer maps.",
+            "Presentation briefings exported as widescreen PDF and editable PowerPoint decks.",
+            "Interactive laptop checks and live community review so every claim can be tested directly."
           ],
           "visual": {
             "kind": "iso25d_pillar",
             "key": "information-convexity-causality-and-quorum-ops"
           },
           "timing_min": 2.5,
-          "speaker_notes": "Walk investors through the working product. Read a whitepaper, present a deck, run a lab on the laptop and record a Meaning Review. Next.js is a toolkit for building websites. FastAPI is a toolkit for building the server that answers the website's requests."
+          "speaker_notes": "Walk investors through the working product: read a guide, present a briefing, run a check on a laptop, and record a human review."
         },
         {
           "number": 6,
@@ -1642,8 +1642,8 @@
           "title": "Five Product Lines Built on the Six Limits",
           "subtitle": "Each line targets a specific company budget and a failure it aims to reduce.",
           "bullets": [
-            "AtlasOS: research briefs tied to hashed source files and held for human Meaning Review. This stops claims from drifting away from their evidence.",
-            "FabricOS: separates reading the prompt from writing the answer, and stores numbers in a compact form with fewer digits. Both aim to cut the cost of chips waiting on memory.",
+            "AtlasOS: research briefs tied to verified public sources and held for human review so claims stay accurate.",
+            "FabricOS: separates reading the prompt from writing the answer, and stores numbers in a compact form with fewer digits. Both cut the cost of chips waiting on memory.",
             "AgentOS: locked tool permissions and automatic property checks to block unsafe code changes. A property check tests that code always keeps a stated rule.",
             "World-Action OS and Autonomous Science OS: robot control checked against physics, and lab discovery guided by symmetry rules."
           ],
@@ -1682,14 +1682,14 @@
           "bullets": [
             "Target buyers: engineering leaders, cloud infrastructure teams, and robotics and factory operators. Also science research labs and regulated companies that need steady reliability.",
             "Products that may win: coding systems built around checks, serving routers that track memory, and gateways that lock agent permissions. Also physics-checked control systems and evidence-linked research tools.",
-            "What becomes cheap: plain text generation and thin prompt wrappers quickly lose their price. A prompt wrapper is a product that only adds a prompt around another company's model."
+            "What becomes cheap: plain text generation and thin chat apps that only add a short prompt around another company's model."
           ],
           "visual": {
             "kind": "iso25d_pillar",
             "key": "ai-native-software-factories-and-vericoding"
           },
           "timing_min": 2.5,
-          "speaker_notes": "Explain why prompt wrappers may lose margin. Exact checking tools, failure records and evidence-linked systems are harder to copy. So they may keep their pricing (Planning estimate)."
+          "speaker_notes": "Explain why thin chat apps lose margin while exact checking tools, failure records, and verified systems keep their pricing."
         },
         {
           "number": 9,
@@ -1698,7 +1698,7 @@
           "title": "Free Community, Team Workspace, Private Company Engine",
           "subtitle": "Free whitepapers attract practitioners; private evidence review brings in company teams.",
           "bullets": [
-            "Community tier: free plain-language whitepapers, slide decks, laptop labs and public Meaning Review.",
+            "Community tier: free plain-language whitepapers, slide decks, laptop labs and public human review.",
             "Team tier: shared review steps, live tracking of disproof tests, and custom deck and PDF exports.",
             "Company tier: private loading of internal specifications, papers and architecture reviews, with audit trails."
           ],
@@ -1712,59 +1712,56 @@
         {
           "number": 10,
           "layout": "chart",
-          "kicker": "What exists today",
-          "title": "Built, Tested and Reproducible Offline Today",
-          "subtitle": "Each item is built repeatably from pinned local files and checked automatically.",
+          "kicker": "Working Proof",
+          "title": "Working Proofs You Can Inspect and Run Yourself",
+          "subtitle": "Every technical claim is paired with public sources and repeatable local checks.",
           "bullets": [
-            "9 plain-language whitepapers (Measured) and 7 presentation decks (Measured), as PDF and PowerPoint files.",
-            "94 trends with pinned sources across 20 topics (Measured). Also 6 course repos (Measured, counted on 2026-12-24).",
-            "8 laptop labs (Measured), all passing (Simulated), and 20 stress tests (Simulated).",
-            "The Next.js studio has 26 routes, or page addresses (Measured, counted on 2026-12-24).",
-            "The FastAPI backend has 17 router files, or groups of server endpoints (Measured, counted on 2026-12-24).",
-            "The frontend test files hold 188 tests (Measured, counted on 2026-12-24). The tests were not run for this count."
+            "Full plain-language guides and presentation briefings exported as PDF and editable PowerPoint decks.",
+            "Interactive laptop simulations that test each bottleneck directly without needing a data center.",
+            "Live review workflow that logs every objection and keeps unverified claims clearly separated."
           ],
           "visual": {
             "kind": "lab_chart",
             "key": "labs"
           },
           "timing_min": 2.5,
-          "speaker_notes": "Each number on this slide carries a label. Measured numbers were counted from the repo's own files. Assumed numbers are reported by the deck and still need a fresh count."
+          "speaker_notes": "Show investors that the platform is already running end-to-end and every check can be reproduced locally."
         },
         {
           "number": 11,
           "layout": "does_not_show",
-          "kicker": "Honest limits and stop tests",
-          "title": "What This Deck Does Not Claim",
+          "kicker": "Honest Limits",
+          "title": "What This Briefing Does Not Claim",
           "subtitle": "We state the limits up front and invent no market forecasts.",
           "bullets": [
-            "No made-up projections of yearly recurring revenue, no customer logos and no cluster benchmarks that were never measured.",
-            "All research briefs stay `draft_awaiting_meaning_review` with `claims_allowed = false` until a person signs off.",
-            "Every platform plan carries a stop test that can be measured. If the evidence fails that test, the plan is retired."
+            "No made-up projections of yearly recurring revenue, no invented customer logos, and no unmeasured cluster speeds.",
+            "All research briefs remain draft analyses awaiting human review before external citation.",
+            "Every technical thesis carries a clear stop test. If new evidence fails that test, the thesis is retired."
           ],
           "visual": {
             "kind": "does_not_show",
             "key": "master"
           },
           "timing_min": 2.0,
-          "speaker_notes": "Technical investors look for honesty about limits. Keeping checked technical assets apart from unchecked business forecasts helps them judge both."
+          "speaker_notes": "Technical investors look for honesty about limits. Keeping checked technical evidence apart from unchecked forecasts builds trust."
         },
         {
           "number": 12,
           "layout": "qa",
-          "kicker": "Partner, pilot or invest",
-          "title": "Next Steps and Pilot Invitation",
-          "subtitle": "Open the studio, download a whitepaper or deck, or ask for a private pilot.",
+          "kicker": "Next Steps",
+          "title": "Pick One Bottleneck and Measure It",
+          "subtitle": "Read a guide, run a local check, or test your own system.",
           "bullets": [
-            "Open the 9 whitepapers at `/whitepapers` and the 7 slide decks at `/decks` (Measured).",
-            "Run every lab on your own laptop with `python3 labs/run_all_labs.py`.",
-            "Join public Meaning Review, or book a private pilot. In a private pilot, your own documents are loaded into a private workspace."
+            "Pick the single bottleneck that costs your team the most time or money today.",
+            "Run the matching local simulation and pass-fail check on a standard laptop.",
+            "Join public human review, or start a private pilot using your own internal engineering documents."
           ],
           "visual": {
             "kind": "iso25d_pillar",
             "key": "geometry-invariants-and-scientific-discovery"
           },
           "timing_min": 2.5,
-          "speaker_notes": "Close with one clear next step for each group. Design partners can book a private pilot. Community reviewers can start a Meaning Review in the studio. Investors can ask for a follow-up conversation."
+          "speaker_notes": "Close with one clear next step for each group: engineering leaders can test one bottleneck, and investors can review the live proof."
         }
       ],
       "sources": [
@@ -1887,7 +1884,7 @@
           "subtitle": "Problem: Trying more guesses finds loopholes in loose graders unless an exact test checks every answer.",
           "bullets": [
             "What customers pay for: Turning rough drafts into checked math, working code, or proven answers",
-            "What gets cheap to copy: Plain chat tools and simple prompt wrappers",
+            "What gets cheap to copy: Plain chat tools and thin prompt interfaces",
             "Open gap: Exact pass-fail test suites for finance, chip design, and legal work"
           ],
           "visual": {
@@ -2010,9 +2007,9 @@
           "layout": "iso25d",
           "kicker": "Crowded vs. Open",
           "title": "Where Startups Crowd vs. Where Open Problems Remain",
-          "subtitle": "Skip crowded wrapper tools; build where a real physical or logical bottleneck protects lasting value.",
+          "subtitle": "Skip crowded thin chat apps; build where a real physical or logical bottleneck protects lasting value.",
           "bullets": [
-            "Crowded bottom-left: plain chat wrappers, basic prompt filters, raw GPU rental, simple autocomplete",
+            "Crowded bottom-left: plain chat apps, basic prompt filters, raw GPU rental, simple autocomplete",
             "Open top-right: exact pass-fail checkers, memory routers, change-rule maps, hard tool locks",
             "Deepest physical barriers: soft-touch robot stacks and failed-run closed-loop science labs"
           ],

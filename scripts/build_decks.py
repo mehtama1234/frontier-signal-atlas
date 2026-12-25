@@ -955,7 +955,7 @@ def build_startup_landscape_deck(
             "subtitle": "Problem: Trying more guesses finds loopholes in loose graders unless an exact test checks every answer.",
             "bullets": [
                 "What customers pay for: Turning rough drafts into checked math, working code, or proven answers",
-                "What gets cheap to copy: Plain chat tools and simple prompt wrappers",
+                "What gets cheap to copy: Plain chat tools and thin prompt interfaces",
                 "Open gap: Exact pass-fail test suites for finance, chip design, and legal work",
             ],
             "visual": {"kind": "iso25d_pillar", "key": "verifiable-reasoning-and-data-flywheels"},
@@ -1057,9 +1057,9 @@ def build_startup_landscape_deck(
             "layout": "iso25d",
             "kicker": "Crowded vs. Open",
             "title": "Where Startups Crowd vs. Where Open Problems Remain",
-            "subtitle": "Skip crowded wrapper tools; build where a real physical or logical bottleneck protects lasting value.",
+            "subtitle": "Skip crowded thin chat apps; build where a real physical or logical bottleneck protects lasting value.",
             "bullets": [
-                "Crowded bottom-left: plain chat wrappers, basic prompt filters, raw GPU rental, simple autocomplete",
+                "Crowded bottom-left: plain chat apps, basic prompt filters, raw GPU rental, simple autocomplete",
                 "Open top-right: exact pass-fail checkers, memory routers, change-rule maps, hard tool locks",
                 "Deepest physical barriers: soft-touch robot stacks and failed-run closed-loop science labs",
             ],

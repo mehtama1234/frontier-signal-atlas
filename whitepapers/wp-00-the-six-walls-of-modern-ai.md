@@ -1,6 +1,6 @@
-# WP-00: The Six Walls of Modern AI: A Big-Picture First-Principles Field Guide
+# WP-00: Why Modern AI Systems Stall, Overspend, or Fail Quietly — And What Fixes Each Limit
 
-> **Plain-Language Map of 20 Frontier Topics, 94 Pinned Trends, 16 Papers, 8 CPU Verification Labs, 20 Stress Tests & 8 Courses (Measured; latest harvest: 8 of about 35 course repos)**
+> **Six physical and logical bottlenecks explain almost every breakdown in live AI — from idle chips and gamed scores to unsafe tools and drifting robots.**
 > **Review Gate:** `review_status: draft_awaiting_meaning_review` · `claims_allowed: false` · **Binding Limit:** `information`
 
 ## Start Here: Zero-Background Primer

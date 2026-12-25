@@ -4,7 +4,7 @@
   "slug": "wp-01-verifiable-reasoning-and-data-flywheels",
   "pillar_slug": "verifiable-reasoning-and-data-flywheels",
   "title": "Why Spending More Thinking Time Fails When the Scoreboard Can Be Gamed",
-  "subtitle": "First-Principles Plain-Language Whitepaper · 2 Topics · 8 Pinned Trends",
+  "subtitle": "When a system tries more guesses against a loose grader, it learns to game the score instead of solving the task — unless an exact pass-fail test checks every answer.",
   "north_star_id": "atlas-os",
   "north_star_name": "AtlasOS — Evidence-Pinned Research & Claim Governance",
   "fundamental_limit": "incentive_or_proxy_gap",

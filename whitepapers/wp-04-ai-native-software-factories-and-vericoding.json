@@ -4,7 +4,7 @@
   "slug": "wp-04-ai-native-software-factories-and-vericoding",
   "pillar_slug": "ai-native-software-factories-and-vericoding",
   "title": "Why Faster Code Generation Stalls Without Hard Checks and Authority Maps",
-  "subtitle": "First-Principles Plain-Language Whitepaper · 2 Topics · 10 Pinned Trends",
+  "subtitle": "Writing code ten times faster only jams human review until every change passes clear ownership rules, automated checks, and safe test rooms.",
   "north_star_id": "agent-os",
   "north_star_name": "AgentOS — Verifier-Caged Software Factories & Bounded Execution",
   "fundamental_limit": "boundary_constraint",

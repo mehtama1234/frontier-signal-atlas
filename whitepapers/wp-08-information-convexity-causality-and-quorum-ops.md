@@ -1,6 +1,6 @@
 # WP-08: Why Pooling Noisy Slices and Locking Shared State Stop False Alarms
 
-> **First-Principles Plain-Language Whitepaper · 2 Topics · 8 Pinned Trends**
+> **Noisy logs and conflicting server updates break live operations; controlled change tests and majority-vote logs separate real causes from coincidence and stop silent corruption.**
 > **Review Gate:** `review_status: draft_awaiting_meaning_review` · `claims_allowed: false` · **Binding Limit:** `information`
 
 ## Start Here: Zero-Background Primer

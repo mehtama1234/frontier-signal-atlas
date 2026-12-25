@@ -1,6 +1,6 @@
 # WP-06: Why Baking Physical Laws Into Models Beats Blindly Scraping More Data
 
-> **First-Principles Plain-Language Whitepaper · 3 Topics · 10 Pinned Trends**
+> **Models trained only on public wins fail in real labs; building physical laws into the model and logging failed experiments cuts wasted furnace and bench runs.**
 > **Review Gate:** `review_status: draft_awaiting_meaning_review` · `claims_allowed: false` · **Binding Limit:** `sample_support`
 
 ## Start Here: Zero-Background Primer

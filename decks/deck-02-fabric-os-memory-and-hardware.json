@@ -19,14 +19,14 @@
     {
       "number": 1,
       "layout": "title",
-      "kicker": "Track talk · DECK-02",
+      "kicker": "Deep Dive",
       "title": "FabricOS: Cutting the Wait on Memory in Live AI",
       "subtitle": "Smaller numbers and grouped users cut the chip's wait for data.",
       "bullets": [
         "Fundamental limit: waiting for data to move. The chip must wait for numbers to travel from memory before it can do the math.",
         "This talk covers 2 topics (Measured) and 16 trends with pinned evidence (Measured).",
         "A laptop lab, `lab02_memory_bandwidth_roofline`, tests the main idea. The talk also draws on 6 pinned papers (Measured).",
-        "Every claim here is still a draft awaiting human review: `draft_awaiting_meaning_review`, `claims_allowed = false`."
+        "Every claim here is still a draft awaiting human review: draft analysis awaiting human review, awaiting human sign-off."
       ],
       "visual": {
         "kind": "iso25d_pillar",
@@ -174,7 +174,7 @@
       "bullets": [
         "Stop rule: drop traffic-based switching if moving saved notes adds more than 15 ms (Planning estimate).",
         "Also drop it if it fails to beat the best fixed setup by at least 20% in useful output (Planning estimate).",
-        "Review status: `draft_awaiting_meaning_review` (`claims_allowed = false`). No claim here is approved yet."
+        "Review status: draft analysis awaiting human review. No claim here is approved yet."
       ],
       "visual": {
         "kind": "does_not_show",
@@ -205,14 +205,14 @@
     {
       "number": 11,
       "layout": "qa",
-      "kicker": "Next steps",
-      "title": "Next Steps and Questions (WP-02)",
-      "subtitle": "Full whitepaper: `whitepapers/wp-02-memory-bandwidth-serving-and-hardware-codesign.md`.",
+      "kicker": "Key Takeaway",
+      "title": "How to Apply This to Your System",
+      "subtitle": "Full whitepaper: the companion guide.",
       "bullets": [
-        "Read WP-02: Why Moving Data Costs More Time Than Doing the Math on Modern Chips.",
+        "Read the full guide: Why Moving Data Costs More Time Than Doing the Math on Modern Chips.",
         "Open all 16 trend packets (Measured) and the 6 pinned papers (Measured). A trend packet is the record file for one trend.",
         "Run the laptop lab `lab02_memory_bandwidth_roofline` on your own machine. It needs no graphics card.",
-        "Before anyone publishes a claim, complete human Meaning Review in the Workbench."
+        "Before anyone publishes a claim, complete human review in the review checklist."
       ],
       "visual": {
         "kind": "iso25d_limit",

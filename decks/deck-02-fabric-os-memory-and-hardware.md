@@ -8,14 +8,14 @@
 
 ---
 ## Slide 1: FabricOS: Cutting the Wait on Memory in Live AI
-*Track talk · DECK-02 · about 2.0 minutes*
+*Deep Dive · about 2.0 minutes*
 
 **Smaller numbers and grouped users cut the chip's wait for data.**
 
 - Fundamental limit: waiting for data to move. The chip must wait for numbers to travel from memory before it can do the math.
 - This talk covers 2 topics (Measured) and 16 trends with pinned evidence (Measured).
 - A laptop lab, `lab02_memory_bandwidth_roofline`, tests the main idea. The talk also draws on 6 pinned papers (Measured).
-- Every claim here is still a draft awaiting human review: `draft_awaiting_meaning_review`, `claims_allowed = false`.
+- Every claim here is still a draft awaiting human review: draft analysis awaiting human review, awaiting human sign-off.
 
 > **Speaker Notes:** Introduce FabricOS to systems, hardware and infrastructure teams. FabricOS is this project's platform plan for serving AI answers. Start with the plain question: why does a fast chip still answer one person slowly? Pinned evidence means each claim names its source file and a fingerprint code. The code shows that the file has not changed since someone read it.
 
@@ -115,7 +115,7 @@
 
 - Stop rule: drop traffic-based switching if moving saved notes adds more than 15 ms (Planning estimate).
 - Also drop it if it fails to beat the best fixed setup by at least 20% in useful output (Planning estimate).
-- Review status: `draft_awaiting_meaning_review` (`claims_allowed = false`). No claim here is approved yet.
+- Review status: draft analysis awaiting human review. No claim here is approved yet.
 
 > **Speaker Notes:** The disproof test changes only the math speed. If the time per word falls by nearly half, the chip was waiting on math, not on memory. Then this talk's main claim is wrong. In the stop rule, ms means milliseconds. Useful output counts the requests that finish within their time targets.
 
@@ -133,14 +133,14 @@
 > **Speaker Notes:** Say plainly that this slide is a forecast and a market view, not a result. Possible products are routers that know memory limits, shared prompt-memory systems, automatic compilers for new chips, and compact runtimes for phones, cars and laptops. A GPU is the graphics chip most AI serving runs on.
 
 ---
-## Slide 11: Next Steps and Questions (WP-02)
-*Next steps · about 2.0 minutes*
+## Slide 11: How to Apply This to Your System
+*Key Takeaway · about 2.0 minutes*
 
-**Full whitepaper: `whitepapers/wp-02-memory-bandwidth-serving-and-hardware-codesign.md`.**
+**Full whitepaper: the companion guide.**
 
-- Read WP-02: Why Moving Data Costs More Time Than Doing the Math on Modern Chips.
+- Read the full guide: Why Moving Data Costs More Time Than Doing the Math on Modern Chips.
 - Open all 16 trend packets (Measured) and the 6 pinned papers (Measured). A trend packet is the record file for one trend.
 - Run the laptop lab `lab02_memory_bandwidth_roofline` on your own machine. It needs no graphics card.
-- Before anyone publishes a claim, complete human Meaning Review in the Workbench.
+- Before anyone publishes a claim, complete human review in the review checklist.
 
 > **Speaker Notes:** Close with one concrete step. First, run `python3 labs/run_all_labs.py` and check that the lab numbers from this talk come back. Then pick one trend packet and complete its Meaning Review in the Workbench. Meaning Review is a person checking what a claim means before anyone may publish it. Take questions about real serving problems where the chip waits on memory.

@@ -8,14 +8,14 @@
 
 ---
 ## Slide 1: World-Action OS: Steady 3D Maps and Safe Robot Contact
-*Track talk · DECK-04 · about 2.0 minutes*
+*Deep Dive · about 2.0 minutes*
 
 **Realistic video is not physics. Camera checks and hard force limits stop crashes.**
 
 - Fundamental limit: late feedback. A correction that arrives too late cannot stop a motion already under way.
 - This talk covers 5 topics (Measured) and 25 trends with pinned evidence (Measured).
 - A laptop lab, `lab04_compliant_flow_mpc`, tests the main idea. The talk also draws on 3 pinned papers (Measured).
-- Every claim here is still a draft awaiting human review: `draft_awaiting_meaning_review`, `claims_allowed = false`.
+- Every claim here is still a draft awaiting human review: draft analysis awaiting human review, awaiting human sign-off.
 
 > **Speaker Notes:** Introduce World-Action OS to robotics, self-driving and physical control teams. World-Action OS is this project's platform plan for robots and driving simulators. Start with the plain question: why does a small bump make a stiff robot jam? Pinned evidence means each claim names its source file and a fingerprint code that shows the file has not changed.
 
@@ -116,7 +116,7 @@
 
 - Stop rule: drop the 3D point method if it cuts map mismatch at loop closure by less than 3x (Planning estimate).
 - Also drop it if the variety of rare events collapses to replays of fixed logs.
-- Review status: `draft_awaiting_meaning_review` (`claims_allowed = false`). No claim here is approved yet.
+- Review status: draft analysis awaiting human review. No claim here is approved yet.
 
 > **Speaker Notes:** An insertion is a task where the robot fits one part into another. Jitter means small random position errors of about a millimetre. Loop closure is the moment a robot returns to a place it has mapped before. There its new map should match its old map. Replays of fixed logs show only events that were already recorded.
 
@@ -135,14 +135,14 @@
 > **Speaker Notes:** Say plainly that this slide is a forecast and a market view, not a result. Possible products are contact-safe robot control software, physics-checked 3D world simulators for rare-event testing, and low-delay navigation kits anchored to cameras.
 
 ---
-## Slide 11: Next Steps and Questions (WP-03)
-*Next steps · about 2.0 minutes*
+## Slide 11: How to Apply This to Your System
+*Key Takeaway · about 2.0 minutes*
 
-**Full whitepaper: `whitepapers/wp-03-world-models-and-embodied-physical-control.md`.**
+**Full whitepaper: the companion guide.**
 
-- Read WP-03: Why Soft Grips and Short Lookahead Beat Rigid Planning in the Real World.
+- Read the full guide: Why Soft Grips and Short Lookahead Beat Rigid Planning in the Real World.
 - Open all 25 trend packets (Measured) and the 3 pinned papers (Measured). A trend packet is the record file for one trend.
 - Run the laptop lab `lab04_compliant_flow_mpc` on your own machine. It needs no graphics card.
-- Before anyone publishes a claim, complete human Meaning Review in the Workbench.
+- Before anyone publishes a claim, complete human review in the review checklist.
 
 > **Speaker Notes:** Close with one concrete step. First, run `python3 labs/run_all_labs.py` and check that the lab numbers from this talk come back. Then pick one trend packet and complete its Meaning Review in the Workbench. Meaning Review is a person checking what a claim means before anyone may publish it. Take questions about real robots and simulators where late feedback caused jams or crashes.

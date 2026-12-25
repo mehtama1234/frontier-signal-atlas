@@ -1,6 +1,6 @@
 # WP-04: Why Faster Code Generation Stalls Without Hard Checks and Authority Maps
 
-> **First-Principles Plain-Language Whitepaper · 2 Topics · 10 Pinned Trends**
+> **Writing code ten times faster only jams human review until every change passes clear ownership rules, automated checks, and safe test rooms.**
 > **Review Gate:** `review_status: draft_awaiting_meaning_review` · `claims_allowed: false` · **Binding Limit:** `boundary_constraint`
 
 ## Start Here: Zero-Background Primer

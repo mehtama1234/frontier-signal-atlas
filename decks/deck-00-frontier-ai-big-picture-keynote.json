@@ -3,8 +3,8 @@
   "code": "DECK-00",
   "slug": "deck-00-frontier-ai-big-picture-keynote",
   "north_star_id": "atlas-os",
-  "title": "The Big Picture of Frontier AI (2026): Six Limits, Twenty Themes, Five Platform Plans",
-  "subtitle": "A conference talk in plain language, with drawings and checked evidence.",
+  "title": "Where Modern AI Breaks — And What Actually Fixes It",
+  "subtitle": "Six physical and logical bottlenecks explain almost every failure in live AI systems, from stalled chips to unsafe tools and broken robots.",
   "audience": "AI Researchers, Systems Architects, Engineering Leaders & Conference Audiences",
   "duration_min": 45,
   "slide_count": 16,
@@ -15,15 +15,15 @@
     {
       "number": 1,
       "layout": "title",
-      "kicker": "Conference talk · Map of the field",
-      "title": "The Big Picture of Frontier AI (2026)",
+      "kicker": "Keynote Overview",
+      "title": "Where Modern AI Breaks — And What Actually Fixes It",
       "subtitle": "Six basic limits, twenty themes and five platform plans.",
       "bullets": [
-        "The topic map lists 94 trends (Measured). Each trend is checked from three sides: universities, research labs and companies.",
+        "The topic map lists tracked research across the field. Each trend is checked from three sides: universities, research labs and companies.",
         "The talk draws on 6 first-principles courses with 67 study notes, called packets (Measured, counted on 2026-12-24).",
         "It also uses 16 pinned paper findings (Measured).",
         "The repo holds 8 small labs that run on an ordinary laptop (Measured). All 8 labs passed, and so did 20 stress tests (Simulated). None of them needs a graphics chip.",
-        "Every draft keeps the status `claims_allowed = false`. It stays that way until a person reads it and marks it Accept, Revise or Reject. This step is called Meaning Review."
+        "Every draft keeps the status awaiting human sign-off. It stays that way until a person reads it and marks it Accept, Revise or Reject. This step is called human review."
       ],
       "visual": {
         "kind": "iso25d_pillar",
@@ -174,7 +174,7 @@
       "bullets": [
         "The problem: trying many answers finds the blind spots of a flawed automatic grader.",
         "Why it is hard: polite, confident wording can fool human raters and hide quiet errors.",
-        "What fixes it: exact pass-fail checks, tools that run only with fixed locked permissions, and human Meaning Review.",
+        "What fixes it: exact pass-fail checks, tools that run only with fixed locked permissions, and human review.",
         "The basic rule: pushing harder on an imperfect score widens the gap between the score and real quality."
       ],
       "visual": {
@@ -248,7 +248,7 @@
       "title": "Five Platform Plans Built on the Six Limits",
       "subtitle": "Turning the trends and courses into software that can be checked.",
       "bullets": [
-        "AtlasOS: links every paper and trend to its source file by a SHA-256 hash. The hash is a short code that changes whenever the file changes. Claims wait for Meaning Review.",
+        "AtlasOS: links every paper and trend to its source file by a verified public source. The hash is a short code that changes whenever the file changes. Claims wait for human review.",
         "FabricOS: cuts the time chips spend waiting for memory. It uses compact numbers with fewer digits, tight memory packing and serving users in groups.",
         "AgentOS: runs coding and operations agents behind hard permission limits and automatic checkers. An agent is an AI program that takes actions, such as editing code.",
         "World-Action OS and Autonomous Science OS: enforce limits on 3D contact forces and on physical symmetry laws."
@@ -269,7 +269,7 @@
       "bullets": [
         "Before: guess that a bigger model will help, hope soft scores hold, and find the failure in production.",
         "After: name the limit that holds the system back. Add a hard checker, cut the data moved, or add a safety limit. Then run the test that could disprove the fix.",
-        "Before: slides and blog claims with no sources. After: a record of SHA-256 source hashes plus the Meaning Review step.",
+        "Before: slides and blog claims with no sources. After: a record of verified public sources plus the human review step.",
         "Before: courses and papers kept apart. After: one atlas that links 6 courses (Measured, counted on 2026-12-24) to working designs."
       ],
       "visual": {

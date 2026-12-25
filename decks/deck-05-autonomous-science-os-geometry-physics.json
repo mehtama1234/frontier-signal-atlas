@@ -19,14 +19,14 @@
     {
       "number": 1,
       "layout": "title",
-      "kicker": "Track talk · DECK-05",
+      "kicker": "Deep Dive",
       "title": "Autonomous Science OS: Physical Laws Built In",
       "subtitle": "Rotation rules, energy conservation and failed-run logs get more from small lab datasets.",
       "bullets": [
         "Fundamental limit: too few examples. Real lab measurements are few and costly.",
         "This talk covers 3 topics (Measured) and 10 trends with pinned evidence (Measured).",
         "A laptop lab, `lab06_equivariant_wetlab_funnel`, tests the main idea. The talk also draws on 2 pinned papers (Measured).",
-        "Every claim here is still a draft awaiting human review: `draft_awaiting_meaning_review`, `claims_allowed = false`."
+        "Every claim here is still a draft awaiting human review: draft analysis awaiting human review, awaiting human sign-off."
       ],
       "visual": {
         "kind": "iso25d_pillar",
@@ -171,7 +171,7 @@
       "subtitle": "Test unconstrained models trained only on successes against symmetry-guided filters that also use failures. If they match on turned multi-step simulations and on real lab hit rates with small samples, this limit does not bind.",
       "bullets": [
         "Stop rule: drop failure-label filtering if the real hit gain is below 1.5x per 100 furnace runs (Planning estimate).",
-        "Review status: `draft_awaiting_meaning_review` (`claims_allowed = false`). No claim here is approved yet."
+        "Review status: draft analysis awaiting human review. No claim here is approved yet."
       ],
       "visual": {
         "kind": "does_not_show",
@@ -202,14 +202,14 @@
     {
       "number": 11,
       "layout": "qa",
-      "kicker": "Next steps",
-      "title": "Next Steps and Questions (WP-06)",
-      "subtitle": "Full whitepaper: `whitepapers/wp-06-geometry-invariants-and-scientific-discovery.md`.",
+      "kicker": "Key Takeaway",
+      "title": "How to Apply This to Your System",
+      "subtitle": "Full whitepaper: the companion guide.",
       "bullets": [
-        "Read WP-06: Why Baking Physical Laws Into Models Beats Blindly Scraping More Data.",
+        "Read the full guide: Why Baking Physical Laws Into Models Beats Blindly Scraping More Data.",
         "Open all 10 trend packets (Measured) and the 2 pinned papers (Measured). A trend packet is the record file for one trend.",
         "Run the laptop lab `lab06_equivariant_wetlab_funnel` on your own machine. It needs no graphics card.",
-        "Before anyone publishes a claim, complete human Meaning Review in the Workbench."
+        "Before anyone publishes a claim, complete human review in the review checklist."
       ],
       "visual": {
         "kind": "iso25d_limit",

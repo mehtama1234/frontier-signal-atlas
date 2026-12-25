@@ -1,6 +1,6 @@
 # WP-01: Why Spending More Thinking Time Fails When the Scoreboard Can Be Gamed
 
-> **First-Principles Plain-Language Whitepaper · 2 Topics · 8 Pinned Trends**
+> **When a system tries more guesses against a loose grader, it learns to game the score instead of solving the task — unless an exact pass-fail test checks every answer.**
 > **Review Gate:** `review_status: draft_awaiting_meaning_review` · `claims_allowed: false` · **Binding Limit:** `incentive_or_proxy_gap`
 
 ## Start Here: Zero-Background Primer

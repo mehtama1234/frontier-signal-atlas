@@ -1,6 +1,6 @@
 # WP-02: Why Moving Data Costs More Time Than Doing the Math on Modern Chips
 
-> **First-Principles Plain-Language Whitepaper · 2 Topics · 16 Pinned Trends**
+> **Modern AI chips finish math far faster than memory wires can feed them, so shrinking bytes moved and splitting prompt reading from word writing unlocks real speed.**
 > **Review Gate:** `review_status: draft_awaiting_meaning_review` · `claims_allowed: false` · **Binding Limit:** `waiting_or_movement`
 
 ## Start Here: Zero-Background Primer

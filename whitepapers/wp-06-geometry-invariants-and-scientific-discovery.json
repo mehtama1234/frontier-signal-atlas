@@ -4,7 +4,7 @@
   "slug": "wp-06-geometry-invariants-and-scientific-discovery",
   "pillar_slug": "geometry-invariants-and-scientific-discovery",
   "title": "Why Baking Physical Laws Into Models Beats Blindly Scraping More Data",
-  "subtitle": "First-Principles Plain-Language Whitepaper · 3 Topics · 10 Pinned Trends",
+  "subtitle": "Models trained only on public wins fail in real labs; building physical laws into the model and logging failed experiments cuts wasted furnace and bench runs.",
   "north_star_id": "autonomous-science-os",
   "north_star_name": "Autonomous Science OS — Symmetry-Guided Discovery & Wet-Lab Funnels",
   "fundamental_limit": "sample_support",

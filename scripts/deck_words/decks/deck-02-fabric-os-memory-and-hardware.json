@@ -5,14 +5,14 @@
   "opening": "This talk explains why AI chips spend most of their time waiting for data when they write answers one word at a time. It is for systems, hardware and infrastructure teams, and for anyone who pays for AI serving. You will learn what the chip waits on, which changes cut the wait, and where those changes stop helping.",
   "slides": {
     "1": {
-      "kicker": "Track talk · DECK-02",
+      "kicker": "Deep Dive",
       "title": "FabricOS: Cutting the Wait on Memory in Live AI",
       "subtitle": "Smaller numbers and grouped users cut the chip's wait for data.",
       "bullets": [
         "Fundamental limit: waiting for data to move. The chip must wait for numbers to travel from memory before it can do the math.",
         "This talk covers 2 topics (Measured) and 16 trends with pinned evidence (Measured).",
         "A laptop lab, `lab02_memory_bandwidth_roofline`, tests the main idea. The talk also draws on 6 pinned papers (Measured).",
-        "Every claim here is still a draft awaiting human review: `draft_awaiting_meaning_review`, `claims_allowed = false`."
+        "Every claim here is still a draft awaiting human review: draft analysis awaiting human review, awaiting human sign-off."
       ],
       "speaker_notes": "Introduce FabricOS to systems, hardware and infrastructure teams. FabricOS is this project's platform plan for serving AI answers. Start with the plain question: why does a fast chip still answer one person slowly? Pinned evidence means each claim names its source file and a fingerprint code. The code shows that the file has not changed since someone read it."
     },
@@ -104,7 +104,7 @@
       "bullets": [
         "Stop rule: drop traffic-based switching if moving saved notes adds more than 15 ms (Planning estimate).",
         "Also drop it if it fails to beat the best fixed setup by at least 20% in useful output (Planning estimate).",
-        "Review status: `draft_awaiting_meaning_review` (`claims_allowed = false`). No claim here is approved yet."
+        "Review status: draft analysis awaiting human review. No claim here is approved yet."
       ],
       "speaker_notes": "The disproof test changes only the math speed. If the time per word falls by nearly half, the chip was waiting on math, not on memory. Then this talk's main claim is wrong. In the stop rule, ms means milliseconds. Useful output counts the requests that finish within their time targets."
     },
@@ -121,14 +121,14 @@
       "speaker_notes": "Say plainly that this slide is a forecast and a market view, not a result. Possible products are routers that know memory limits, shared prompt-memory systems, automatic compilers for new chips, and compact runtimes for phones, cars and laptops. A GPU is the graphics chip most AI serving runs on."
     },
     "11": {
-      "kicker": "Next steps",
-      "title": "Next Steps and Questions (WP-02)",
-      "subtitle": "Full whitepaper: `whitepapers/wp-02-memory-bandwidth-serving-and-hardware-codesign.md`.",
+      "kicker": "Key Takeaway",
+      "title": "How to Apply This to Your System",
+      "subtitle": "Full whitepaper: the companion guide.",
       "bullets": [
-        "Read WP-02: Why Moving Data Costs More Time Than Doing the Math on Modern Chips.",
+        "Read the full guide: Why Moving Data Costs More Time Than Doing the Math on Modern Chips.",
         "Open all 16 trend packets (Measured) and the 6 pinned papers (Measured). A trend packet is the record file for one trend.",
         "Run the laptop lab `lab02_memory_bandwidth_roofline` on your own machine. It needs no graphics card.",
-        "Before anyone publishes a claim, complete human Meaning Review in the Workbench."
+        "Before anyone publishes a claim, complete human review in the review checklist."
       ],
       "speaker_notes": "Close with one concrete step. First, run `python3 labs/run_all_labs.py` and check that the lab numbers from this talk come back. Then pick one trend packet and complete its Meaning Review in the Workbench. Meaning Review is a person checking what a claim means before anyone may publish it. Take questions about real serving problems where the chip waits on memory."
     }

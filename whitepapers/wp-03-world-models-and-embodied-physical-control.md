@@ -1,6 +1,6 @@
 # WP-03: Why Soft Grips and Short Lookahead Beat Rigid Planning in the Real World
 
-> **First-Principles Plain-Language Whitepaper · 5 Topics · 25 Pinned Trends**
+> **Stiff motion plans jam on tiny real-world bumps and long unchecked video guesses drift; short lookahead, live camera checks, and gentle force limits keep robots safe.**
 > **Review Gate:** `review_status: draft_awaiting_meaning_review` · `claims_allowed: false` · **Binding Limit:** `feedback_or_delay`
 
 ## Start Here: Zero-Background Primer

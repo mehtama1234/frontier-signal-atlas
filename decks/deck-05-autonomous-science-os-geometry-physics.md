@@ -8,14 +8,14 @@
 
 ---
 ## Slide 1: Autonomous Science OS: Physical Laws Built In
-*Track talk · DECK-05 · about 2.0 minutes*
+*Deep Dive · about 2.0 minutes*
 
 **Rotation rules, energy conservation and failed-run logs get more from small lab datasets.**
 
 - Fundamental limit: too few examples. Real lab measurements are few and costly.
 - This talk covers 3 topics (Measured) and 10 trends with pinned evidence (Measured).
 - A laptop lab, `lab06_equivariant_wetlab_funnel`, tests the main idea. The talk also draws on 2 pinned papers (Measured).
-- Every claim here is still a draft awaiting human review: `draft_awaiting_meaning_review`, `claims_allowed = false`.
+- Every claim here is still a draft awaiting human review: draft analysis awaiting human review, awaiting human sign-off.
 
 > **Speaker Notes:** Introduce Autonomous Science OS to science, biology, materials and physics teams. Autonomous Science OS is this project's platform plan for choosing and checking lab experiments. Start with the plain question: how do you learn physics from a small number of real measurements? Pinned evidence means each claim names its source file and a fingerprint code that shows the file has not changed.
 
@@ -112,7 +112,7 @@
 **Test unconstrained models trained only on successes against symmetry-guided filters that also use failures. If they match on turned multi-step simulations and on real lab hit rates with small samples, this limit does not bind.**
 
 - Stop rule: drop failure-label filtering if the real hit gain is below 1.5x per 100 furnace runs (Planning estimate).
-- Review status: `draft_awaiting_meaning_review` (`claims_allowed = false`). No claim here is approved yet.
+- Review status: draft analysis awaiting human review. No claim here is approved yet.
 
 > **Speaker Notes:** The disproof test uses small samples on purpose, because that is where the claim says built-in rules matter. If plain models trained only on successes do as well there, the claim is wrong. An unconstrained model has no physical rules built in.
 
@@ -130,14 +130,14 @@
 > **Speaker Notes:** Say plainly that this slide is a forecast and a market view, not a result. Possible products are discovery engines bound by physics, platforms for negative lab results, fast stand-in models for weather and fluids, and closed-loop synthesis planners. A closed loop means the results of each experiment choose the next experiment.
 
 ---
-## Slide 11: Next Steps and Questions (WP-06)
-*Next steps · about 2.0 minutes*
+## Slide 11: How to Apply This to Your System
+*Key Takeaway · about 2.0 minutes*
 
-**Full whitepaper: `whitepapers/wp-06-geometry-invariants-and-scientific-discovery.md`.**
+**Full whitepaper: the companion guide.**
 
-- Read WP-06: Why Baking Physical Laws Into Models Beats Blindly Scraping More Data.
+- Read the full guide: Why Baking Physical Laws Into Models Beats Blindly Scraping More Data.
 - Open all 10 trend packets (Measured) and the 2 pinned papers (Measured). A trend packet is the record file for one trend.
 - Run the laptop lab `lab06_equivariant_wetlab_funnel` on your own machine. It needs no graphics card.
-- Before anyone publishes a claim, complete human Meaning Review in the Workbench.
+- Before anyone publishes a claim, complete human review in the review checklist.
 
 > **Speaker Notes:** Close with one concrete step. First, run `python3 labs/run_all_labs.py` and check that the lab numbers from this talk come back. Then pick one trend packet and complete its Meaning Review in the Workbench. Meaning Review is a person checking what a claim means before anyone may publish it. Take questions about real lab programs where scarce data or discarded failures slowed discovery.

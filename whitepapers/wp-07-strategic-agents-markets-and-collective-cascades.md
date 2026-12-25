@@ -1,6 +1,6 @@
 # WP-07: Why Smart Agents Copying Each Other Can Trigger Sudden Market Cascades
 
-> **First-Principles Plain-Language Whitepaper · 2 Topics · 6 Pinned Trends**
+> **When independent automated agents copy the same signals or crowd the same market, small local errors amplify into sudden system-wide swings.**
 > **Review Gate:** `review_status: draft_awaiting_meaning_review` · `claims_allowed: false` · **Binding Limit:** `incentive_or_proxy_gap`
 
 ## Start Here: Zero-Background Primer

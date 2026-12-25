@@ -1,6 +1,6 @@
 # WP-05: Why Hard Tool Locks Beat Reading a Model's Mind for Safety
 
-> **First-Principles Plain-Language Whitepaper · 2 Topics · 11 Pinned Trends**
+> **Polite instructions can always be talked around; lasting safety comes from hard permission locks, spending caps, and signed records on every live tool.**
 > **Review Gate:** `review_status: draft_awaiting_meaning_review` · `claims_allowed: false` · **Binding Limit:** `boundary_constraint`
 
 ## Start Here: Zero-Background Primer
