@@ -1,9 +1,9 @@
-# Where AI Breaks — And Where Real Companies Win
-## Research frontiers, startup gaps, and patent walls across six industries
+# Six Hard Walls Separate Crowded AI Demos From Defensible Startup White Spaces
+## Research frontiers, commercial openings, and patent thickets across six industries over 2027–2031
 
 ---
 
-## 1. Why Startup Markets Crowd Around Easy Demos and Miss Hard Walls
+## Venture Capital Crowds 30-Second Software Demos While Durable Revenue Sits at Six Hard Walls
 
 An AI program stores billions of fixed numbers and multiplies new inputs against them to pick words, actions, or measurements. Building a short demo that looks impressive for 30 seconds is now cheap and fast. Running that same system safely at full industrial scale hits six hard physical or logical walls.
 
@@ -19,9 +19,9 @@ Venture capital crowds into easy software wrappers where demos look polished in 
 
 ---
 
-## 2. Cross-Industry Frontier & Startup Landscape (All 6 Verticals)
+## Six Verticals Show Exactly Where Incumbent Patent Thickets End and Open White Space Begins
 
-### 2.1 Energy, 800 VDC Power & Liquid Cooling
+### Rising Rack Heat Doubles Liquid Couplings to 195,636 per 100 MW, Leaving Leak Software Open
 
 **Primary Wall:** `boundary_constraint`
 
@@ -29,9 +29,9 @@ Venture capital crowds into easy software wrappers where demos look polished in 
 
 **What Startups Build & Unique Value Proposition:** Cold-plate and coolant-pipe makers build copper liquid hardware for dense AI racks. Power specialists build `800 VDC` busbars and solid-state breakers to cut copper cable weight and conversion heat. Emerging telemetry teams build continuous pressure sensing and multi-vendor coupling test rigs.
 
-**Where Capital Is Crowded vs. True White Space:** Standard cold plates and coolant pipes are crowded and consolidating rapidly. Eaton bought Boyd for `$9.55B`, Schneider bought Motivair for `$850M`, and Modine signed a `$4.0B` long-term cooling agreement. Four coupling vendors (Dover CPC, Stäubli, Parker Hannifin, and Danfoss) hold over `80%` market share. True white space sits in automated leak telemetry across `195,636` joints per `100 MW`, secondary-source coupling qualification, and `800 VDC` arc-fault control software.
+**Where Capital Is Crowded vs. True White Space:** Standard cold plates and coolant pipes are crowded and consolidating rapidly. Eaton bought Boyd for `$9.55B`, Schneider bought Motivair for `$850M`, and Modine signed a `$4.0B` long-term cooling agreement. Four coupling vendors (`Dover CPC`, Stäubli, Parker Hannifin, and Danfoss) hold over `80%` market share. True white space sits in automated leak telemetry across `195,636` joints per `100 MW`, secondary-source coupling qualification, and `800 VDC` arc-fault control software.
 
-**Verified Patent & CPC Directory:** Core filings cluster in `H05K 7/20` (electronic enclosure cooling), `H02J 1/00` (DC power distribution), and `F28F` (heat-exchange details). CoolIT holds `100+` patents, and the 4 coupling vendors guard mechanical seals. Open IP space covers software-defined thermal load shedding, cross-vendor wear telemetry, and `800 VDC` solid-state fault isolation loops.
+**Verified Patent Class Directory:** Core filings cluster in `H05K 7/20` (electronic enclosure cooling), `H02J 1/00` (DC power distribution), and `F28F` (heat-exchange details). CoolIT holds `100+` patents, and the 4 coupling vendors guard mechanical seals. Open IP space covers software-defined thermal load shedding, cross-vendor wear telemetry, and `800 VDC` solid-state fault isolation loops.
 
 **Plain Unit Economics:** A `100 MW` Rubin build spends `$177M` on liquid cooling hardware (`100 * $1.77M`). Cutting cooling hardware cost by `10%` through qualified secondary couplings saves `$17.7M` upfront. Preventing one `4`-hour coolant outage on a `100 MW` hall valued at `$50,000` per hour saves `$200,000` per event.
 
@@ -39,7 +39,7 @@ Venture capital crowds into easy software wrappers where demos look polished in 
 
 ---
 
-### 2.2 New Senses & Cyber-Physical Multimodal Sensing
+### Camera-Only Stacks Go Blind in Fog, Opening Industrial Fusion and Field Re-Calibration
 
 **Primary Wall:** `information`
 
@@ -49,7 +49,7 @@ Venture capital crowds into easy software wrappers where demos look polished in 
 
 **Where Capital Is Crowded vs. True White Space:** Camera-only perception for highway driving is heavily crowded. True white space sits in continuous field re-calibration software that catches a `0.5`-degree mount shift without service-bay downtime. Another open gap is thermal, acoustic, and radar fusion for factories, power grids, and food or drug plants.
 
-**Verified Patent & CPC Directory:** Filings cluster in `G06V 10/10` through `G06V 10/70` (image and video sensor fusion), `G01S 13/931` (anti-collision radar), `G01S 17/58` (lidar speed and range), and `G06N 3/00`. Automotive incumbents hold dense vehicle-fusion thickets around `US11994615`. Open IP space sits in non-automotive acoustic, thermal, and tactile industrial fusion plus automated calibration-drift verification.
+**Verified Patent Class Directory:** Filings cluster in `G06V 10/10` through `G06V 10/70` (image and video sensor fusion), `G01S 13/931` (anti-collision radar), `G01S 17/58` (lidar speed and range), and `G06N 3/00`. Automotive incumbents hold dense vehicle-fusion thickets around `US11994615`. Open IP space sits in non-automotive acoustic, thermal, and tactile industrial fusion plus automated calibration-drift verification.
 
 **Plain Unit Economics:** Manual service-bay calibration taking `2` hours per month across `500` fleet units at `$120` per hour costs `$120,000` monthly. Automated field re-calibration removes that recurring labor bill. In factories, cutting false line halts from `4` per week to `1` per week at `$15,000` per halt saves `$45,000` weekly per plant.
 
@@ -57,7 +57,7 @@ Venture capital crowds into easy software wrappers where demos look polished in 
 
 ---
 
-### 2.3 Nature, Biology, Virtual Cells & Materials
+### Compact 111M Physics Models and Closed-Loop Wet Labs Outpace Brute-Force 98B Bio Runs
 
 **Primary Wall:** `sample_support`
 
@@ -67,7 +67,7 @@ Venture capital crowds into easy software wrappers where demos look polished in 
 
 **Where Capital Is Crowded vs. True White Space:** Pure sequence-generation studios targeting well-known drug targets are crowded. True white space sits in standardized negative-assay data infrastructure and closed-loop microfluidic bench rigs. Another open gap is running compact `111M`-number physics-checked models paired with private internal assay vaults on local workstations.
 
-**Verified Patent & CPC Directory:** The `5,346` WIPO life-science patent families cluster in `G16B 15/00` (3D biomolecular analysis, including `WO2020016579A2`) and `A61K 48/00` (genetic medicinal compositions). Open IP space covers closed-loop microfluidic assay control protocols, negative-result data schemas, and compact retrieval-paired physics checkers outside drug composition thickets.
+**Verified Patent Class Directory:** The `5,346` WIPO life-science patent families cluster in `G16B 15/00` (3D biomolecular analysis, including `WO2020016579A2`) and `A61K 48/00` (genetic medicinal compositions). Open IP space covers closed-loop microfluidic assay control protocols, negative-result data schemas, and compact retrieval-paired physics checkers outside drug composition thickets.
 
 **Plain Unit Economics:** Cutting wet-lab screening rounds from `12` to `4` at `$250,000` per round saves `$2.0M` per discovery program. Running a compact `111M`-number physics-checked model on local enterprise workstations replaces `$50,000`-per-month cloud training bills.
 
@@ -75,17 +75,17 @@ Venture capital crowds into easy software wrappers where demos look polished in 
 
 ---
 
-### 2.4 Autonomous Software Factories & Execution Security
+### Per-Action Cryptographic Authority and Prompt Caching Enable Safe, Sub-$3 Software Factories
 
 **Primary Wall:** `incentive_or_proxy_gap`
 
-**Current Frontier:** Software teams are shifting from chat code completion to autonomous multi-step tool runners. Pinned lab math shows prompt-memory caching cuts multi-turn coding session costs from `$22.88` down to `$2.36` (an `89.7%` drop). Verified US Patent `US12293272B1` (May 2025) and CPC `G06F 21/53` anchor execution-time security for autonomous software systems.
+**Current Frontier:** Software teams are shifting from chat code completion to autonomous multi-step tool runners. Pinned lab math shows prompt-memory caching cuts multi-turn coding session costs from `$22.88` down to `$2.36` (an `89.7%` drop). Verified US Patent `US12293272B1` (May 2025) and patent class `G06F 21/53` anchor execution-time security for autonomous software systems.
 
 **What Startups Build & Unique Value Proposition:** Editor wrappers offer quick code autocomplete with minimal execution controls. Hosted runner startups spin up isolated cloud containers to run build commands and unit tests. Security-first teams build per-action cryptographic permission brokers and hidden compliance test suites that stop score gaming.
 
 **Where Capital Is Crowded vs. True White Space:** Editor chat wrappers and basic code completion tools are heavily crowded. True white space sits in short-lived, per-action cryptographic authority brokers and replay-safe external API ledgers. Another open gap is cached repository execution harnesses paired with unrotated hidden compliance checks.
 
-**Verified Patent & CPC Directory:** Cloud and security incumbents hold dense filings in `G06F 21/53` (sandboxes), `G06F 21/52` (execution security), and `G06F 21/30` (principal authentication). They also hold `H04L 9/32` (cryptographic verification) and `G06N 20/00` (`US12293272B1`, May 2025). Open IP space covers least-privilege agent capability delegation, replay-safe tool receipts, and adversarial hidden-test generation.
+**Verified Patent Class Directory:** Cloud and security incumbents hold dense filings in `G06F 21/53` (sandboxes), `G06F 21/52` (execution security), and `G06F 21/30` (principal authentication). They also hold `H04L 9/32` (cryptographic verification) and `G06N 20/00` (`US12293272B1`, May 2025). Open IP space covers least-privilege agent capability delegation, replay-safe tool receipts, and adversarial hidden-test generation.
 
 **Plain Unit Economics:** Across `10,000` monthly engineering agent sessions, cutting per-session spend from `$22.88` to `$2.36` lowers monthly bills from `$228,800` to `$23,600` (`$205,200` saved monthly). Blocking one `30`-minute unauthorized production outage at `$10,000` per minute saves `$300,000` in a single afternoon.
 
@@ -93,7 +93,7 @@ Venture capital crowds into easy software wrappers where demos look polished in 
 
 ---
 
-### 2.5 Embodied Robotics & Hybrid World Models
+### Pure Pixel Simulators Jam on Contact, Leaving Hybrid Slip-Recovery Middleware Wide Open
 
 **Primary Wall:** `feedback_or_delay`
 
@@ -103,7 +103,7 @@ Venture capital crowds into easy software wrappers where demos look polished in 
 
 **Where Capital Is Crowded vs. True White Space:** Interactive video simulators and general-purpose humanoid hardware are heavily crowded. True white space sits in deterministic contact-force and slip recovery middleware for existing factory robot cells. Another open gap is hybrid testbeds that verify video rollouts against rigid-body conservation laws before hardware deployment.
 
-**Verified Patent & CPC Directory:** Industrial robot incumbents guard traditional robotic program control in `B25J 9/16`, while vision labs file scene tracking and video generation claims in `G06V 20/00`. Open IP space sits in coupling learned video predictors to hard rigid-body contact constraints and automatic tactile-force fallback triggers.
+**Verified Patent Class Directory:** Industrial robot incumbents guard traditional robotic program control in `B25J 9/16`, while vision labs file scene tracking and video generation claims in `G06V 20/00`. Open IP space sits in coupling learned video predictors to hard rigid-body contact constraints and automatic tactile-force fallback triggers.
 
 **Plain Unit Economics:** Suppose a factory robot cell jams `6` times per shift for `15` minutes each at `$400` per minute (`$36,000` per shift in lost output). Cutting jams from `6` to `1` per shift saves `$30,000` per line per shift-week while reusing existing robot arms.
 
@@ -111,7 +111,7 @@ Venture capital crowds into easy software wrappers where demos look polished in 
 
 ---
 
-### 2.6 Memory-Matched Silicon, Serving & Independent Trust Audits
+### Open State-Handoff Standards Clear the Path for Serving Compilers and Third-Party Audits
 
 **Primary Wall:** `waiting_or_movement`
 
@@ -121,7 +121,7 @@ Venture capital crowds into easy software wrappers where demos look polished in 
 
 **Where Capital Is Crowded vs. True White Space:** Custom AI accelerator chips face steep tape-out costs and crowded competition. True white space sits in hardware-aware serving compilers across mixed chip fleets and independent third-party audit bureaus with signed SHA-256 receipts.
 
-**Verified Patent & CPC Directory:** Chipmakers and cloud providers patent hardware resource scheduling in `G06F 9/50` and ML serving architectures in `G06N 20/00`. Open standards (`IETF draft-das-heterogeneous-ai-state-continuation-00`, Dec 2026) and defensive prior art (`TDCommons 12645`, Aug 2026) preserve freedom to operate on state handoff and short-memory compression.
+**Verified Patent Class Directory:** Chipmakers and cloud providers patent hardware resource scheduling in `G06F 9/50` and serving architectures in `G06N 20/00`. Open standards (`IETF draft-das-heterogeneous-ai-state-continuation-00`, Dec 2026) and defensive prior art (`TDCommons 12645`, Aug 2026) preserve freedom to operate on state handoff and short-memory compression.
 
 **Plain Unit Economics:** A `100`-chip serving cluster renting at `$3` per chip-hour costs `$216,000` per month. Outlier-safe `4`-bit rounding (`4x` less wire data) plus prompt-pool splitting serves `3x` more users per chip, saving `$144,000` monthly.
 
@@ -129,7 +129,7 @@ Venture capital crowds into easy software wrappers where demos look polished in 
 
 ---
 
-## 3. Next 3–5 Year Horizon (2027–2031)
+## Over 2027–2031, Physical Milestones Settle Which Startup Categories Compound and Which Stall
 
 Over the next three to five years, measurable physical milestones will settle which startup categories compound and which stall:
 
@@ -139,7 +139,7 @@ Over the next three to five years, measurable physical milestones will settle wh
 
 ---
 
-## 4. Commercial & IP Strategy Playbook
+## Four Capital and IP Rules Help Founders Avoid Patent Thickets and Capture Line-Item Value
 
 Founders, investors, and enterprise buyers can apply four concrete rules across all six verticals:
 
@@ -150,10 +150,10 @@ Founders, investors, and enterprise buyers can apply four concrete rules across 
 
 ---
 
-## 5. Scope and Limits
+## What This Dossier Does Not Prove — And Why Legal and Human Review Still Gate Action
 
 Honest scope boundaries keep decisions grounded in verified evidence:
 
-- **No Legal Freedom-to-Operate Opinion:** This dossier lists verified CPC classes, public filings (`US11994615`, `WO2020016579A2`, `US12293272B1`), and public disclosures (`TDCommons 12645`), not formal patent counsel clearance.
+- **No Legal Freedom-to-Operate Opinion:** This dossier lists verified patent classes, public filings (`US11994615`, `WO2020016579A2`, `US12293272B1`), and public disclosures (`TDCommons 12645`), not formal patent counsel clearance.
 - **No Unverified Startup Revenue or Customer Counts:** Funding figures (`Decart $300M`, `Odyssey $310M`, `Eaton/Boyd $9.55B`, `Schneider/Motivair $850M`, `Modine $4.0B`, `UW/Allen/Fred Hutch $95M`) and hardware specs come from pinned research. All unit-economics tables use explicit hypothetical arithmetic examples.
 - **Draft Review Gate Active:** This document remains at `claims_allowed: false` and `review_status: draft_awaiting_meaning_review` until an independent human reviewer verifies every number and signs off.

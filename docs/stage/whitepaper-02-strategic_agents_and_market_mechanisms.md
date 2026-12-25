@@ -1,9 +1,9 @@
-# Strategic Agents, Markets, and Incentive Design
-## How automated programs bid, signal, and react when every move changes the other side
+# Automated Markets Stay Honest Only When Payment Rules, Bonds, and Memory Align Incentives
+## How rival programs bid, prove quality, and coordinate when every move changes the other side
 
 ---
 
-## 1. How It Works
+## Shared Markets Break Fixed Averages Because Rival Programs Adapt to Every Predictable Rule
 
 One isolated AI tool solves a fixed puzzle where the rules never push back. **Strategic agents** operate in a different setting. Many automated programs buy cloud compute, bid for ad slots, set retail prices, or negotiate tasks at the same time.
 
@@ -19,9 +19,9 @@ Three hard walls govern every multi-agent market:
 
 ---
 
-## 2. What Works Today and Where It Breaks
+## Three Pinned Mechanisms Define Where Automated Bidding, Bonds, and Reputation Hold or Break
 
-### 2.1 Ad, Attention & Compute Auctions for Automated Bidders
+### Second-Price Auctions Make Truthful Bidding Optimal Until Shared Values or Cash Caps Return
 
 - **Why It Is a Problem:** Suppose an ad slot is worth `$10` to you. If you pay your own winning bid, bidding `$10` leaves `$10 - $10 = $0` profit. Automated bidders therefore cut their bids to `$7` or `$8` and burn compute guessing rival bids.
 - **What Physically Changes & Why It Works:** A second-price sealed auction separates winning from price. The highest bidder wins the slot, but pays the second-highest bid. Suppose your rival bids `$7`. Bidding your true `$10` wins and charges `$7`, leaving `$3` profit. Shading down to `$6` loses that `$3` profit, while bidding `$12` risks paying `$11` for a `$10` slot (`-$1` loss). Under private independent values, reporting true value beats every other bid.
@@ -29,15 +29,15 @@ Three hard walls govern every multi-agent market:
 - **What Proves It Wrong:** If bidders share one uncertain value or face tight multi-round budgets, truthful bidding loses money to overpayment or drains budgets early.
 - **Evidence Pin:** `mit-game-theory-concepts-research` — `analysis/deep/auctions.json` | SHA-256: `60cfb440e55e35f324d62411e5bd2bc7d57352991850a920786d4febc44d66d1`
 
-### 2.2 Costly Signaling vs. Cheap Talk in Agent Communication
+### Free Words Carry Zero Proof Under Conflict Until Defect Bonds Cost Weak Sellers 20x More
 
 - **Why It Is a Problem:** Multi-agent platforms often pass free-text confidence scores between vendors. When goals conflict, a weak agent can copy a strong agent's "99% confident" message for `$0`.
-- **What Physically Changes & Why It Works:** Protocol design separates free words (**cheap talk**) from observable actions whose cost differs by true quality (**costly signaling**). Suppose a strong seller has a `2%` defect rate, a weak seller has a `40%` defect rate, and buyers pay a `$15` bonus for proven quality. Requiring a `$100` refund per defect costs the strong seller `0.02 * $100 = $2` per unit (`+$13` net gain). It costs the weak seller `0.40 * $100 = $40` per unit (`-$25` net loss). Only the strong seller accepts the rule, revealing true quality.
+- **What Physically Changes & Why It Works:** Protocol design separates free words from observable commitments whose cost differs by true quality. Suppose a strong seller has a `2%` defect rate, a weak seller has a `40%` defect rate, and buyers pay a `$15` bonus for proven quality. Requiring a `$100` refund per defect costs the strong seller `0.02 * $100 = $2` per unit (`+$13` net gain). It costs the weak seller `0.40 * $100 = $40` per unit (`-$25` net loss). Only the strong seller accepts the rule, revealing true quality.
 - **Hard Limit:** **Information (`information`).** Private facts do not move reliably through free claims. Information crosses a trust boundary only when goals match or type-dependent costs stop weak senders from copying.
-- **What Proves It Wrong:** Suppose a flat `$10` certificate costs weak and strong agents equally. Both pay `$10` to grab the `$15` bonus, and the signal fails to separate them.
+- **What Proves It Wrong:** Suppose a flat `$10` certificate costs weak and strong agents equally. Both pay `$10` to grab the `$15` bonus, and the bond fails to separate them.
 - **Evidence Pin:** `mit-game-theory-concepts-research` — `analysis/concepts/concept-atlas.json` | SHA-256: `5ab4d99bd0a616b7a562bde88db7ea2d57e03f9b8c3026e8025376c38fefb199`
 
-### 2.3 Repeated Play, Algorithmic Collusion & Reputation Enforcement
+### Repeated Rounds With Move Memory Enforce Honest Reputation and Tacit Price Fixing Alike
 
 - **Why It Is a Problem:** In `1` isolated round, cheating pays more immediately with zero future penalty. Yet repeating rounds with automated pricing bots creates a second hazard: bots can hold prices high without ever sending an explicit agreement.
 - **What Physically Changes & Why It Works:** Repeated play with move memory links today's move to tomorrow's payoff. Suppose cooperating pays `$5` per round, cheating today pays `$8` (`+$3` gain), and retaliation drops every future round to `$2` (`-$3` loss per round). If an agent values each next round at `0.60` of today's dollar, total future loss equals `$3 * 0.60 / (1 - 0.60) = $4.50`. Because `$4.50 > $3`, cheating does not pay. The Folk Theorem proves this exact same math sustains both honest reputation and tacit price fixing.
@@ -47,7 +47,7 @@ Three hard walls govern every multi-agent market:
 
 ---
 
-## 3. Next 3–5 Year Horizon: Where the Field Is Headed
+## Over 2027–2031, Escrow Bonds, Budget-Paced Auctions, and Collusion Audits Replace Free Claims
 
 Over the next three to five years, software agents will transact directly across cloud compute, ads, and supplier marketplaces. Polite text instructions will fail wherever rival programs compete for dollars.
 
@@ -59,7 +59,7 @@ Over the next three to five years, software agents will transact directly across
 
 ---
 
-## 4. Commercial & Product Opportunities
+## Durable Value Sits in Clearinghouse Rules, Escrow Ledgers, and Multi-Round Settlement Logs
 
 In multi-agent markets, durable value sits in the clearinghouse rules, escrow enforcement, and settlement records rather than in isolated bidding scripts.
 
@@ -73,8 +73,8 @@ In multi-agent markets, durable value sits in the clearinghouse rules, escrow en
 
 ---
 
-## 5. Scope and Limits
+## What These Incentive Proofs Do Not Cover — And Why Live Market Data and Human Review Stay Gated
 
-1. **No Human-Approved Claims (`claims_allowed: false`):** All three subtopics remain in `draft_awaiting_meaning_review` status until an independent human reviewer completes review.
+1. **No Human-Approved Claims (`claims_allowed: false`):** All three subtopics remain in `review_status: draft_awaiting_meaning_review` until an independent human reviewer completes review.
 2. **No Live Marketplace Audits:** This brief analyzes structural incentive mechanisms from pinned game-theory sources rather than live commercial ad-exchange or pricing-bot telemetry.
 3. **Pinned Anchor Repository Only:** All claims and proofs are anchored strictly in `mit-game-theory-concepts-research` (`auctions.json`, `concept-atlas.json`, and `folk_theorem.json`).

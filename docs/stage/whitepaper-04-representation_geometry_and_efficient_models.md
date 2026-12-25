@@ -1,9 +1,9 @@
-# Representation, Geometry, and Efficient Sequence/Field Models
-## How turning words, molecules, and fields into numbers shapes speed and accuracy
+# Number Layout Decides Whether Chip Wires, Missing Angles, or Cutoff Errors Stop AI First
+## How turning words, 3D molecules, and curving motion into numbers governs speed and sample cost
 
 ---
 
-## 1. How It Works
+## Choosing the Wrong Number Layout Multiplies Wire Traffic 100x or Wastes 1,000 Rotated Copies
 
 Before an AI program computes any answer, it turns sentences, 3D molecules, graphs, or sensor streams into organized lists of numbers. That numerical layout is called a **representation**.
 
@@ -19,17 +19,17 @@ Three hard walls govern number layouts across modern AI:
 
 ---
 
-## 2. What Works Today and Where It Breaks
+## Three Pinned Mechanisms Show How Layout Shapes Wire Speed, Sample Cost, and Rollout Stability
 
-### 2.1 Long-Context Attention & Hardware Memory-Movement Walls
+### Reading 100,000 Past Words Hauls 10 GB per New Word Until Tiling and Shared Tables Cut Traffic
 
-- **Why It Is a Problem:** Older text programs read one word at a time into a fixed summary and forgot early facts. Transformers fix fading memory by letting every word read every earlier word directly, yet long documents slow down serving sharply.
+- **Why It Is a Problem:** Older text programs read one word at a time into a fixed summary and forgot early facts. Direct-lookup text programs fix fading memory by letting every word read every earlier word directly, yet long documents slow down serving sharply.
 - **What Physically Changes & Why It Works:** Each past word saves a lookup entry in memory—say `100 KB` per word. At `1,000` words, writing `1` new word reads `100 MB` across chip wires. At `100,000` words, writing `1` new word reads `10 GB`—`100x` more wire traffic. Modern systems tile calculations inside small fast on-chip memory and share lookup entries across groups, cutting slow memory trips so calculators stay busy.
 - **Hard Limit:** **Waiting or Movement (`waiting_or_movement`).** Once saved history outgrows fast local chip memory, every new word hauls the full history across slow wires. Calculators sit idle waiting for bytes to arrive.
 - **What Proves It Wrong:** Suppose doubling document length leaves per-word writing time flat while chip math use stays near peak. Then history wire movement is no longer the binding wall.
 - **Evidence Pin:** `stanford-course-concepts-research` — `analysis/lectures/cme295-01.md` | SHA-256: `715a9984f5decbb8c64dc4384d484aad26edb825f5707fa9be5b11fe9c9e3b5c`
 
-### 2.2 Symmetry-Preserving & Geometric Priors for Molecules, Graphs & 3D Fields
+### Built-In 3D Rotation Symmetry Lets One Labeled Molecule Teach 1,000 Angles at Once
 
 - **Why It Is a Problem:** A 3D molecule's coordinate numbers change every time you rotate it or renumber its atoms. Teaching an unconstrained program `1,000` rotated poses and millions of atom orderings demands far more labeled data than exists.
 - **What Physically Changes & Why It Works:** Geometric networks constrain every inner layer so rotating the input shape by `90` degrees rotates the inner numbers by `90` degrees automatically. The final layer then outputs one angle-independent answer, such as molecule energy. Blocking rules that break 3D symmetry lets `1` labeled molecule teach all `1,000` angles at once while preserving relative atom positions.
@@ -37,17 +37,17 @@ Three hard walls govern number layouts across modern AI:
 - **What Proves It Wrong:** Suppose an unconstrained network trained with random pose copies matches a symmetry-locked network on the same small labeled set. Then hard symmetry rules are not easing the sample-support wall.
 - **Evidence Pin:** `ammi-geometric-deep-learning-2022` — `analysis/lectures/session-03.md` | SHA-256: `805b40547d5a278c831c169e71ab01c0819fce90e381c107b240b1f86d5f121e`
 
-### 2.3 Operator Lifting & State-Space Linearization of Nonlinear Systems
+### Expanding State Into Derived Powers Straightens Curving Physics Until Finite Cutoffs Leak Error
 
 - **Why It Is a Problem:** Fluid flows, robots, and chemical reactions follow curving rules, such as `x_next = 0.5 * x + x^2`. Straight-line guesses work only near `1` starting point and break once the state moves away.
-- **What Physically Changes & Why It Works:** Koopman lifting expands raw state `x` into a richer list such as `[x, x^2, x^3]`. It then fits `1` fixed multiplication table on that lifted list. Because `x^2` now sits explicitly in the list, the next-step rule becomes flat addition and multiplication across a wide operating region.
+- **What Physically Changes & Why It Works:** State-space lifting expands raw state `x` into a richer list such as `[x, x^2, x^3]`. It then fits `1` fixed multiplication table on that lifted list. Because `x^2` now sits explicitly in the list, the next-step rule becomes flat addition and multiplication across a wide operating region.
 - **Hard Limit:** **Boundary Constraint (`boundary_constraint`).** Exact flat closure requires an infinite list of derived numbers. Real computers must stop at a finite cutoff (like `x^3`), omitting `x^4` and higher terms. Missing terms leak error or blow-ups into multi-step rollouts, especially when mass or friction shifts.
 - **What Proves It Wrong:** Suppose expanding the lifted list fails to cut multi-step rollout error or blows up outside the training path. Then the finite list does not close under the physics.
 - **Evidence Pin:** `eigensteve-concepts-research` — `analysis/deep/koopman-operator.json` | SHA-256: `cc62eb7ebcab8ab18919d8955397e2e8d3848fcbdb8879c2a590ce486e889936`
 
 ---
 
-## 3. Next 3–5 Year Horizon: Where the Field Is Headed
+## Over 2027–2031, Shared History Tables and Chip-Aligned 3D Symmetry Cut Wire and Data Bills
 
 Over the next three to five years, number layouts will be co-designed with both chip memory wires and domain physics. Teams will stop treating representation as an afterthought.
 
@@ -59,7 +59,7 @@ Over the next three to five years, number layouts will be co-designed with both 
 
 ---
 
-## 4. Commercial & Product Opportunities
+## Better Number Layouts Cut Four-Million-Dollar Wet-Lab Bills and Long-Document Server Costs
 
 Better number layouts attack two of the largest real-world bills in AI: long-document chip wire costs and physical wet-lab testing costs.
 
@@ -73,8 +73,8 @@ Better number layouts attack two of the largest real-world bills in AI: long-doc
 
 ---
 
-## 5. Scope and Limits
+## What These Representation Trade-Offs Do Not Guarantee — And Why Human Review Remains Required
 
-1. **No Human-Approved Claims (`claims_allowed: false`):** All three subtopics remain in `draft_awaiting_meaning_review` status until an independent human reviewer verifies meaning and boundaries.
+1. **No Human-Approved Claims (`claims_allowed: false`):** All three subtopics remain in `review_status: draft_awaiting_meaning_review` until an independent human reviewer verifies meaning and boundaries.
 2. **No Hardware-Specific Throughput Guarantees:** Exact speedups from lookup compression or symmetry layers depend on specific chip memory layouts and code not benchmarked live here.
 3. **Pinned Anchor Repositories Only:** All evidence traces strictly to `stanford-course-concepts-research`, `ammi-geometric-deep-learning-2022`, and `eigensteve-concepts-research`.

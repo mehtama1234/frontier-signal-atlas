@@ -18,6 +18,10 @@ import {
 import { renderInlineMarkdown } from "./StageMarkdown";
 import type { StageEdition } from "./types";
 
+const EDITORIAL_SERIF = "'Iowan Old Style', 'Palatino Linotype', Georgia, serif";
+const EDITORIAL_SANS =
+  "-apple-system, BlinkMacSystemFont, 'Segoe UI', Inter, Helvetica, Arial, sans-serif";
+
 function formatPlateLabel(plateId: string): string {
   return plateId.replace(/[_-]+/g, " ").toUpperCase();
 }
@@ -114,7 +118,16 @@ export default function StageDeckShowcase({
   };
 
   return (
-    <div style={{ display: "flex", flexDirection: "column", gap: "18px", color: "#241C17" }}>
+    <div
+      style={{
+        display: "flex",
+        flexDirection: "column",
+        gap: "18px",
+        color: "#241C17",
+        fontFamily: EDITORIAL_SANS,
+        fontVariantNumeric: "tabular-nums",
+      }}
+    >
       {/* Deck Selector: Flagships + 20 Topic Keynotes */}
       <section
         className="panel"
@@ -123,6 +136,7 @@ export default function StageDeckShowcase({
           background: "#FBF8F2",
           border: "1px solid #DCCFBA",
           borderRadius: "12px",
+          boxShadow: "0 10px 28px rgba(36, 28, 23, 0.08)",
           display: "flex",
           flexDirection: "column",
           gap: "12px",
@@ -200,10 +214,11 @@ export default function StageDeckShowcase({
       <section
         className="panel"
         style={{
-          padding: "14px 18px",
+          padding: "16px 20px",
           background: "#3A2E26",
           border: "1px solid #241C17",
           borderRadius: "12px",
+          boxShadow: "0 10px 28px rgba(36, 28, 23, 0.08)",
           display: "flex",
           flexWrap: "wrap",
           alignItems: "center",
@@ -212,10 +227,18 @@ export default function StageDeckShowcase({
         }}
       >
         <div>
-          <div style={{ fontSize: "15px", fontWeight: 700, color: "#FBF8F2" }}>
+          <div
+            style={{
+              fontFamily: EDITORIAL_SERIF,
+              fontSize: "17px",
+              fontWeight: 700,
+              letterSpacing: "-0.015em",
+              color: "#FBF8F2",
+            }}
+          >
             {active.title}
           </div>
-          <div style={{ fontSize: "12.5px", color: "#E3B98F", marginTop: "2px" }}>
+          <div style={{ fontSize: "12.5px", color: "#E3B98F", marginTop: "3px" }}>
             {active.subtitle}
           </div>
         </div>
@@ -489,27 +512,41 @@ export default function StageDeckShowcase({
             <h2
               style={{
                 margin: 0,
+                paddingTop: "6px",
+                fontFamily: EDITORIAL_SERIF,
+                fontWeight: 700,
                 fontSize: slidePlateSvg
                   ? isTitleSlide
-                    ? "26px"
-                    : "22px"
+                    ? "28px"
+                    : "24px"
                   : isTitleSlide
-                  ? "32px"
-                  : "26px",
-                lineHeight: 1.16,
+                  ? "34px"
+                  : "28px",
+                lineHeight: 1.15,
                 letterSpacing: "-0.02em",
                 color: isTitleSlide ? "#FBF8F2" : "#241C17",
               }}
             >
               {slide.title}
             </h2>
+            <div
+              aria-hidden="true"
+              style={{
+                width: "48px",
+                height: "2px",
+                background: "#9B4019",
+                margin: "2px 0 4px",
+                flexShrink: 0,
+              }}
+            />
             {slide.subtitle && (
               <p
                 style={{
                   margin: 0,
                   fontSize: slidePlateSvg ? "14.5px" : "16px",
-                  color: isTitleSlide ? "#E3B98F" : "#7A6352",
-                  fontWeight: 600,
+                  color: isTitleSlide ? "#E3B98F" : "#5E5045",
+                  fontWeight: 500,
+                  lineHeight: 1.44,
                 }}
               >
                 {slide.subtitle}
@@ -524,9 +561,9 @@ export default function StageDeckShowcase({
                   listStyle: "none",
                   display: "flex",
                   flexDirection: "column",
-                  gap: slidePlateSvg ? "7px" : "9px",
+                  gap: 0,
                   fontSize: slidePlateSvg ? "13.5px" : "15px",
-                  lineHeight: 1.48,
+                  lineHeight: 1.5,
                   color: isTitleSlide ? "#F4EDE1" : "#241C17",
                 }}
               >
@@ -534,17 +571,28 @@ export default function StageDeckShowcase({
                   <li
                     key={i}
                     style={{
-                      padding: "8px 12px",
-                      borderRadius: "8px",
-                      background: isTitleSlide ? "#241C17" : "#EFE6D7",
-                      border: isTitleSlide
-                        ? "1px solid #5E5045"
-                        : "1px solid #DCCFBA",
-                      borderLeft: isTitleSlide
-                        ? "3px solid #E3B98F"
-                        : "3px solid #3A2E26",
+                      position: "relative",
+                      padding: "8px 4px 9px 16px",
+                      borderBottom:
+                        i === slide.bullets.length - 1
+                          ? "none"
+                          : isTitleSlide
+                          ? "1px solid rgba(227, 185, 143, 0.24)"
+                          : "1px solid #E6DAC6",
                     }}
                   >
+                    <span
+                      aria-hidden="true"
+                      style={{
+                        position: "absolute",
+                        left: 0,
+                        top: "15px",
+                        width: "5px",
+                        height: "5px",
+                        borderRadius: "1px",
+                        background: isTitleSlide ? "#E3B98F" : "#9B4019",
+                      }}
+                    />
                     {renderInlineMarkdown(b, isTitleSlide)}
                   </li>
                 ))}
@@ -553,7 +601,14 @@ export default function StageDeckShowcase({
 
             {slide.table && slide.table.length > 1 && (
               <div style={{ overflowX: "auto", marginTop: "6px" }}>
-                <table style={{ width: "100%", borderCollapse: "collapse", fontSize: "12.5px" }}>
+                <table
+                  style={{
+                    width: "100%",
+                    borderCollapse: "collapse",
+                    fontSize: "12.5px",
+                    fontVariantNumeric: "tabular-nums",
+                  }}
+                >
                   <thead>
                     <tr style={{ background: isTitleSlide ? "#241C17" : "#EFE6D7" }}>
                       {slide.table[0].map((h, i) => (
@@ -645,9 +700,9 @@ export default function StageDeckShowcase({
                 display: "flex",
                 flexDirection: "column",
                 borderRadius: "10px",
-                background: "#F4EDE1",
+                background: "#FBF8F2",
                 border: "1px solid #DCCFBA",
-                boxShadow: "0 10px 26px rgba(36, 28, 23, 0.14)",
+                boxShadow: "0 10px 28px rgba(36, 28, 23, 0.08)",
                 overflow: "hidden",
                 minWidth: 0,
               }}
@@ -658,9 +713,9 @@ export default function StageDeckShowcase({
                   alignItems: "center",
                   justifyContent: "space-between",
                   gap: "8px",
-                  padding: "7px 11px",
-                  background: "#EFE6D7",
-                  borderBottom: "1px solid #DCCFBA",
+                  padding: "8px 12px",
+                  background: "#FBF8F2",
+                  borderBottom: "1px solid #E6DAC6",
                 }}
               >
                 <span
@@ -687,7 +742,7 @@ export default function StageDeckShowcase({
                     display: "inline-flex",
                     alignItems: "center",
                     gap: "5px",
-                    background: "#FBF8F2",
+                    background: "#EFE6D7",
                     borderColor: "#DCCFBA",
                     color: "#3A2E26",
                   }}
@@ -698,12 +753,12 @@ export default function StageDeckShowcase({
               </div>
               <div
                 style={{
-                  padding: "10px",
+                  padding: "12px",
                   display: "flex",
                   alignItems: "center",
                   justifyContent: "center",
                   minHeight: "220px",
-                  background: "#F4EDE1",
+                  background: "#FBF8F2",
                 }}
                 dangerouslySetInnerHTML={{ __html: slidePlateSvg }}
               />
@@ -738,11 +793,12 @@ export default function StageDeckShowcase({
         <section
           className="panel"
           style={{
-            padding: "14px 18px",
+            padding: "16px 20px",
             background: "#FBF8F2",
             border: "1px solid #DCCFBA",
             borderLeft: "3px solid #9B4019",
             borderRadius: "10px",
+            boxShadow: "0 10px 28px rgba(36, 28, 23, 0.08)",
           }}
         >
           <div
@@ -758,7 +814,7 @@ export default function StageDeckShowcase({
           >
             Speaker Notes — Slide {safeIdx + 1}
           </div>
-          <p style={{ margin: 0, fontSize: "13.5px", lineHeight: 1.62, color: "#241C17" }}>
+          <p style={{ margin: 0, fontSize: "13.5px", lineHeight: 1.62, color: "#241C17", maxWidth: "68ch" }}>
             {slide.speakerNotes || "No speaker notes recorded for this slide."}
           </p>
         </section>
@@ -768,10 +824,11 @@ export default function StageDeckShowcase({
       <section
         className="panel"
         style={{
-          padding: "14px 16px",
+          padding: "16px 18px",
           background: "#FBF8F2",
           border: "1px solid #DCCFBA",
           borderRadius: "12px",
+          boxShadow: "0 10px 28px rgba(36, 28, 23, 0.08)",
         }}
       >
         <div
@@ -889,7 +946,14 @@ export default function StageDeckShowcase({
                 >
                   VISUAL PLATE · {formatPlateLabel(slide.visualPlateId ?? "visual")}
                 </div>
-                <div style={{ fontSize: "14px", fontWeight: 700, color: "#241C17" }}>
+                <div
+                  style={{
+                    fontFamily: EDITORIAL_SERIF,
+                    fontSize: "16px",
+                    fontWeight: 700,
+                    color: "#241C17",
+                  }}
+                >
                   {slide.title}
                 </div>
               </div>
@@ -919,7 +983,7 @@ export default function StageDeckShowcase({
                 display: "flex",
                 alignItems: "center",
                 justifyContent: "center",
-                background: "#F4EDE1",
+                background: "#FBF8F2",
               }}
               dangerouslySetInnerHTML={{ __html: slidePlateSvg }}
             />

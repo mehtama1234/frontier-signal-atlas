@@ -1,9 +1,9 @@
-# World-Model Evaluation, Physics Verification & Deployment Economics
-## Measuring true physics, scoring uncertainty, and managing world-model data costs
+# Sharp Video Clips Hide Broken Physics Until Command Probes, Exact Crash Scores, and Shared Bases Land
+## Direct motion checks, reversible plausibility scoring, and 3.5x smaller transfer models govern safe deployment
 
 ---
 
-## 1. How It Works
+## 1. Safe Robot Planning Requires Constant Object Size, Exact Crash Odds, and Shared Pretraining Bills
 
 Suppose a video predictor draws a 10 cm steel block sliding across a table. The lighting looks real, yet the block shrinks to 7 cm and passes through a wall. Judging simulators by picture polish alone leads teams to ship broken planners.
 
@@ -13,9 +13,9 @@ Each challenge bottoms out in a hard limit: misleading score proxies, missing un
 
 ---
 
-## 2. What Works Today and Where It Breaks
+## 2. Command Probes, Exact Crash Scores, and Shared Bases Expose Today's Physics and Cost Walls
 
-### 2.1 Physics Adherence, Control-Systems Probing & Counterfactual Evaluation
+### 2.1 Command-Matched Physics Probes Catch Shrinking Cups and Four-Frame Lag Behind 95/100 Visual Scores
 
 **Why It Is a Problem:** Suppose a robot orders "move right 10 cm," yet a video predictor shrinks the cup from 10 cm to 7 cm or lags 4 frames. A visual sharpness chart can still grade that clip 95 out of 100. Ranking simulators by clean frames hides broken motion, command lag, and rooms vanishing behind the camera.
 
@@ -28,7 +28,7 @@ Each challenge bottoms out in a hard limit: misleading score proxies, missing un
 - **Anchor Repo:** `frontier-signal-atlas` (`data/sources/world-models/worldmark-2604.21686.txt`)
 - **Pinned SHA-256:** `7e12f9cb3e2ff54c89c610a42d4875c00246b7727d904579c9baac324bca8803`
 
-### 2.2 Exact-Likelihood Normalizing Flows as Probabilistic World Models
+### 2.2 Reversible Two-Way Layers Output Exact 0.01% Wall-Pass Scores Without Blurring Split Branches
 
 **Why It Is a Problem:** Suppose a rolling ball can bounce left (50% chance) or right (50% chance), while passing through a solid wall has 0.01% chance. Noise-cleaning video predictors draw crisp clips, yet cannot cheaply compute that exact 0.01% score. Without a clear plausibility number, a planner cannot tell real branches apart from invented events.
 
@@ -41,7 +41,7 @@ Each challenge bottoms out in a hard limit: misleading score proxies, missing un
 - **Anchor Repo:** `upenn-cis6280-world-models-concepts-research` (`analysis/why-ladder/st-normalizing-flows-world-models.json`)
 - **Pinned SHA-256:** `717427433a29a52c9f9d3fee139045672a1dcf1dc00bbe980cf4ffd3d196f145`
 
-### 2.3 World Foundation Model Data Flywheels, Video Curation & Compute Walls
+### 2.3 Shared 200-Million-Clip Bases and 3.5x Smaller Transfer Models Cut Pretraining and Live Loop Costs
 
 **Why It Is a Problem:** Training a visual simulator on small local robot logs fails the moment lighting or objects change. Yet training a 14-billion-weight predictor on 200 million filtered clips exceeds most budgets. Raw web video jumps scenes every 3 seconds, teaching broken motion, while giant unpruned models stall live 10-frame-per-second loops.
 
@@ -56,7 +56,7 @@ Each challenge bottoms out in a hard limit: misleading score proxies, missing un
 
 ---
 
-## 3. Next 3–5 Year Horizon
+## 3. Next 3–5 Years: Command-Matched Physics Probes and Touch-Force Logs Replace Visual-Sharpness Charts
 
 **Concrete Engineering Milestones:** Over the next 3 to 5 years, standardized command-matched physics probes will replace visual-sharpness scores as the buying gate for robotics simulators. Reversible-layer probability scorers will scale from 2D push tasks to 3D articulated robot arms so planners get exact 0.01% crash warnings in one forward pass. Meanwhile, 3.5x smaller task-transfer models will run reliably inside live 10-frame-per-second control loops on single workstation chips.
 
@@ -68,13 +68,13 @@ Each challenge bottoms out in a hard limit: misleading score proxies, missing un
 
 ---
 
-## 4. Commercial & Product Opportunities
+## 4. Adapting an Open Base for $250,000 Saves $4,750,000 Over $5,000,000 Scratch Video Pretraining
 
 **Who Pays:** Warehouse robotics operators, factory automation suppliers, autonomous vehicle teams, and industrial simulation vendors pay for trustworthy virtual testing and affordable model adaptation. They need simulators that catch crashes before expensive robot arms collide in production.
 
 **Unit Economics in Plain Numbers:** Suppose filtering 200 million video clips and pretraining a 14-billion-weight base predictor from scratch costs $5,000,000 in compute and engineering time. Suppose a robotics team instead starts from an open base and adapts a 3.5x smaller transfer model on local robot logs for $250,000. That cuts upfront spend by $4,750,000 (20x less) while moving 3.5x fewer weights per frame during live testing.
 
-**Where Durable Value Sits (Build vs. Buy & Proprietary Edge):** Open-weight video base models are rapidly becoming shared public utilities. Durable commercial advantage sits in proprietary action-and-force robot logs, independent third-party physics certification suites, and fast crash-scoring modules. Most robotics firms should buy or adopt open base predictors and external physics grading tools while building proprietary contact-force datasets on their own machines.
+**Where Durable Value Sits (Build vs. Buy & Proprietary Edge):** Open-weight video base models are rapidly becoming shared public utilities. Durable commercial advantage sits in proprietary action-and-force robot logs, independent third-party physics certification suites, and fast crash-scoring modules. Most robotics firms should adopt open base predictors and external physics grading tools while building proprietary contact-force datasets on their own machines.
 
 **Concrete Product Wedges:**
 1. **Independent Physics Certification Service:** A neutral test suite that grades vendor world models on unseen object-size conservation, command lag, and off-camera room memory.
@@ -83,7 +83,7 @@ Each challenge bottoms out in a hard limit: misleading score proxies, missing un
 
 ---
 
-## 5. Scope and Limits
+## 5. Scope Boundary: Draft Physics Probes Remain Early and Passive Video Cannot Replace Touch-Force Logs
 
 1. **No Human-Approved Claims Yet (`claims_allowed: false`):** All 3 subtopics remain in `draft_awaiting_meaning_review` status until an independent human reviewer completes review.
 2. **No Universal Deployment Cost Curve:** Total compute savings depend on whether passive video training transfers to contact-rich tasks without heavy real-world tuning.

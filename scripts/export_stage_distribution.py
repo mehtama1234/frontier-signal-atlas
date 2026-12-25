@@ -591,6 +591,7 @@ def render_standalone_deck_html(edition: dict[str, Any]) -> str:
                 f'  <div class="cover-left">'
                 f'    <div class="cover-kicker-row">{icon_svg}<span class="cover-kicker">{html.escape(category_label)}</span></div>'
                 f'    <h1 class="slide-title">{html.escape(sl["title"])}</h1>'
+                f'    <div class="title-rule" aria-hidden="true"></div>'
                 f"    {sub_html}"
                 f"    {bullets_html}"
                 f"  </div>"
@@ -604,6 +605,7 @@ def render_standalone_deck_html(edition: dict[str, Any]) -> str:
                 f'<div class="stage-grid">'
                 f'  <div class="stage-left">'
                 f'    <div class="title-row">{icon_svg}<h1 class="slide-title">{html.escape(sl["title"])}</h1></div>'
+                f'    <div class="title-rule" aria-hidden="true"></div>'
                 f"    {sub_html}"
                 f"    {bullets_html}"
                 f"    {table_html}"
@@ -668,7 +670,8 @@ def render_standalone_deck_html(edition: dict[str, Any]) -> str:
       margin: 0; padding: 0;
       background: var(--cream);
       color: var(--ink);
-      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Inter, Roboto, Helvetica, Arial, sans-serif;
+      font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Inter, Helvetica, Arial, sans-serif;
+      font-variant-numeric: tabular-nums;
       height: 100%;
     }}
     .deck-shell {{
@@ -687,14 +690,14 @@ def render_standalone_deck_html(edition: dict[str, Any]) -> str:
       border-radius: 12px;
       overflow: hidden;
       border: 1px solid var(--grid);
-      box-shadow: 0 22px 48px rgba(36, 28, 23, 0.16);
+      box-shadow: 0 22px 48px rgba(36, 28, 23, 0.14);
       background: var(--paper);
     }}
     .slide {{
       display: none;
       width: 100%;
       height: 100%;
-      padding: 22px 36px 18px;
+      padding: 24px 40px 18px;
       background: var(--paper);
       color: var(--ink);
       border-top: 4px solid var(--rust);
@@ -747,6 +750,7 @@ def render_standalone_deck_html(edition: dict[str, Any]) -> str:
     }}
     .slide-num {{
       font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+      font-variant-numeric: tabular-nums;
       font-size: 12px;
       color: var(--cocoa);
     }}
@@ -756,13 +760,13 @@ def render_standalone_deck_html(edition: dict[str, Any]) -> str:
       display: flex;
       flex-direction: column;
       justify-content: center;
-      padding: 12px 0;
+      padding: 16px 0 12px;
       overflow: hidden;
     }}
     .stage-grid, .cover-grid {{
       display: grid;
-      grid-template-columns: 54% 46%;
-      gap: 22px;
+      grid-template-columns: 53% 47%;
+      gap: 28px;
       align-items: center;
       height: 100%;
     }}
@@ -773,6 +777,7 @@ def render_standalone_deck_html(edition: dict[str, Any]) -> str:
       min-width: 0;
       max-height: 100%;
       overflow: hidden;
+      padding-top: 6px;
     }}
     .stage-right, .cover-right {{
       display: flex;
@@ -791,27 +796,39 @@ def render_standalone_deck_html(edition: dict[str, Any]) -> str:
       font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
       font-size: 10.5px;
       font-weight: 700;
-      letter-spacing: 0.1em;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
       color: var(--crema-light);
     }}
     .slide-title {{
       margin: 0;
-      font-size: clamp(20px, 2.15vw, 30px);
-      line-height: 1.15;
+      padding-top: 2px;
+      font-family: 'Iowan Old Style', 'Palatino Linotype', Georgia, 'Times New Roman', serif;
+      font-weight: 700;
+      font-size: clamp(22px, 2.25vw, 31px);
+      line-height: 1.16;
       letter-spacing: -0.02em;
       color: var(--ink);
     }}
     .slide-cover .slide-title {{
-      font-size: clamp(24px, 2.7vw, 38px);
-      line-height: 1.1;
+      font-size: clamp(26px, 2.8vw, 40px);
+      line-height: 1.12;
       color: var(--cream);
+      margin-top: 4px;
+    }}
+    .title-rule {{
+      width: 48px;
+      height: 2px;
+      background: var(--rust);
+      margin: 2px 0 4px;
+      flex-shrink: 0;
     }}
     .slide-subtitle {{
       margin: 0;
-      font-size: clamp(13px, 1.2vw, 16px);
+      font-size: clamp(13px, 1.2vw, 15.5px);
       color: var(--cocoa-dark);
       font-weight: 500;
-      line-height: 1.35;
+      line-height: 1.42;
     }}
     .slide-cover .slide-subtitle {{ color: var(--crema-light); }}
     .cover-pills {{
@@ -822,6 +839,7 @@ def render_standalone_deck_html(edition: dict[str, Any]) -> str:
     }}
     .metric-pill {{
       font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+      font-variant-numeric: tabular-nums;
       font-size: 10.5px;
       font-weight: 700;
       padding: 4px 10px;
@@ -831,28 +849,47 @@ def render_standalone_deck_html(edition: dict[str, Any]) -> str:
     .pill-latte {{ background: rgba(239, 230, 215, 0.14); border: 1px solid var(--crema); color: var(--cream); }}
     .pill-rust {{ background: var(--rust); border: 1px solid var(--crema-light); color: var(--paper); }}
     .slide-bullets {{
-      margin: 2px 0 0;
+      margin: 4px 0 0;
       padding: 0;
       list-style: none;
       display: flex;
       flex-direction: column;
-      gap: 7px;
-      font-size: clamp(12px, 1.08vw, 14.5px);
-      line-height: 1.42;
+      gap: 0;
+      font-size: clamp(12.5px, 1.1vw, 15px);
+      line-height: 1.48;
       color: var(--ink);
     }}
     .bullet-card {{
-      background: var(--latte);
-      border: 1px solid var(--grid);
-      border-left: 3px solid var(--rust);
-      border-radius: 6px;
-      padding: 7px 11px;
+      position: relative;
+      background: transparent;
+      border: none;
+      border-bottom: 1px solid var(--latte-deep);
+      border-radius: 0;
+      padding: 8px 4px 9px 16px;
+    }}
+    .bullet-card::before {{
+      content: "";
+      position: absolute;
+      left: 0;
+      top: 15px;
+      width: 5px;
+      height: 5px;
+      border-radius: 1px;
+      background: var(--rust);
+    }}
+    .bullet-card:last-child {{
+      border-bottom: none;
     }}
     .slide-cover .bullet-card {{
-      background: rgba(36, 28, 23, 0.45);
-      border-color: rgba(227, 185, 143, 0.25);
-      border-left-color: var(--crema-light);
+      background: transparent;
+      border-bottom: 1px solid rgba(227, 185, 143, 0.24);
       color: var(--cream);
+    }}
+    .slide-cover .bullet-card::before {{
+      background: var(--crema-light);
+    }}
+    .slide-cover .bullet-card:last-child {{
+      border-bottom: none;
     }}
     .slide-bullets li strong {{ color: var(--ink); }}
     .slide-cover .slide-bullets li strong {{ color: var(--paper); }}
@@ -872,24 +909,27 @@ def render_standalone_deck_html(edition: dict[str, Any]) -> str:
     }}
     .plate-viewport {{
       width: 100%;
-      background: var(--latte);
-      border: 1px solid var(--border);
+      background: var(--paper);
+      border: 1px solid var(--grid);
       border-radius: 10px;
-      padding: 10px 12px;
-      box-shadow: 0 10px 24px rgba(36, 28, 23, 0.12);
+      padding: 12px 14px;
+      box-shadow: 0 10px 28px rgba(36, 28, 23, 0.08);
       display: flex;
       flex-direction: column;
-      gap: 8px;
+      gap: 9px;
     }}
     .slide-cover .plate-viewport {{
       background: var(--paper);
       border-color: var(--crema);
+      box-shadow: 0 12px 30px rgba(36, 28, 23, 0.26);
     }}
     .plate-chrome {{
       display: flex;
       justify-content: space-between;
       align-items: center;
       gap: 8px;
+      padding-bottom: 6px;
+      border-bottom: 1px solid var(--latte-deep);
     }}
     .plate-cat {{
       font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
@@ -900,6 +940,7 @@ def render_standalone_deck_html(edition: dict[str, Any]) -> str:
     }}
     .plate-metric {{
       font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+      font-variant-numeric: tabular-nums;
       font-size: 9.5px;
       font-weight: 700;
       padding: 2px 8px;
@@ -921,19 +962,21 @@ def render_standalone_deck_html(edition: dict[str, Any]) -> str:
     }}
     .plate-caption {{
       font-size: 11px;
-      line-height: 1.35;
+      font-style: italic;
+      line-height: 1.4;
       color: var(--cocoa-dark);
-      border-top: 1px solid var(--grid);
-      padding-top: 6px;
+      border-top: 1px solid var(--latte-deep);
+      padding-top: 7px;
     }}
     .table-wrap {{ overflow-x: auto; }}
     table {{
       width: 100%;
       border-collapse: collapse;
       font-size: 11.5px;
+      font-variant-numeric: tabular-nums;
     }}
     th, td {{
-      padding: 5px 8px;
+      padding: 6px 8px;
       border-bottom: 1px solid var(--grid);
       text-align: left;
     }}
@@ -949,6 +992,7 @@ def render_standalone_deck_html(edition: dict[str, Any]) -> str:
       justify-content: space-between;
       align-items: center;
       font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+      font-variant-numeric: tabular-nums;
       font-size: 10px;
       color: var(--cocoa);
       padding-top: 8px;
@@ -1104,7 +1148,7 @@ def render_standalone_deck_html(edition: dict[str, Any]) -> str:
 # Standalone Editorial HTML Whitepaper Generator (Zero CDN)
 # ---------------------------------------------------------------------------
 
-def _render_wp_plate_figure(plate_id: str, figure_label: str) -> str:
+def _render_wp_plate_figure(plate_id: str, figure_label: str, figure_num: int = 1) -> str:
     meta = stage_visuals.get_plate_meta(plate_id)
     svg = stage_visuals.get_plate_svg(plate_id)
     return (
@@ -1114,7 +1158,7 @@ def _render_wp_plate_figure(plate_id: str, figure_label: str) -> str:
         f'    <span class="wp-plate-metric">{html.escape(meta["metric"])}</span>'
         f"  </div>"
         f'  <div class="wp-plate-svg">{svg}</div>'
-        f'  <figcaption>{html.escape(meta["title"])} — {html.escape(meta["summary"])}</figcaption>'
+        f'  <figcaption>Figure {figure_num} — {html.escape(meta["title"])}. {html.escape(meta["summary"])}</figcaption>'
         f"</figure>"
     )
 
@@ -1146,25 +1190,26 @@ def render_standalone_whitepaper_html(edition: dict[str, Any]) -> str:
     sections = edition["sections"]
     n_secs = len(sections)
     # Schedule extra figures evenly across sections so every whitepaper is richly illustrated
-    insert_before_idx: dict[int, tuple[str, str]] = {}
+    insert_before_idx: dict[int, tuple[str, str, int]] = {}
     if extra_plates and n_secs > 0:
         for p_idx, pid in enumerate(extra_plates):
-            lbl = extra_labels[p_idx] if p_idx < len(extra_labels) else f"FIGURE {p_idx + 2} · VISUAL PLATE"
+            fig_num = p_idx + 2
+            lbl = extra_labels[p_idx] if p_idx < len(extra_labels) else f"FIGURE {fig_num} · VISUAL PLATE"
             target_sec = min(n_secs - 1, max(1, round((p_idx + 1) * n_secs / (len(extra_plates) + 1))))
             while target_sec in insert_before_idx and target_sec < n_secs - 1:
                 target_sec += 1
-            insert_before_idx[target_sec] = (pid, lbl)
+            insert_before_idx[target_sec] = (pid, lbl, fig_num)
 
     toc_items: list[str] = []
     section_blocks: list[str] = [
-        _render_wp_plate_figure(hero_plate_id, "FIGURE 1 · EXECUTIVE VISUAL PLATE")
+        _render_wp_plate_figure(hero_plate_id, "FIGURE 1 · EXECUTIVE VISUAL PLATE", figure_num=1)
     ]
     emitted_plates = {hero_plate_id}
 
     for s_idx, sec in enumerate(sections):
         if s_idx in insert_before_idx:
-            pid, lbl = insert_before_idx[s_idx]
-            section_blocks.append(_render_wp_plate_figure(pid, lbl))
+            pid, lbl, fig_num = insert_before_idx[s_idx]
+            section_blocks.append(_render_wp_plate_figure(pid, lbl, figure_num=fig_num))
             emitted_plates.add(pid)
 
         sec_id = html.escape(sec["id"])
@@ -1202,8 +1247,9 @@ def render_standalone_whitepaper_html(edition: dict[str, Any]) -> str:
     # Emit any remaining scheduled plates at the end if section count was small
     for p_idx, pid in enumerate(extra_plates):
         if pid not in emitted_plates:
-            lbl = extra_labels[p_idx] if p_idx < len(extra_labels) else f"FIGURE {p_idx + 2} · VISUAL PLATE"
-            section_blocks.append(_render_wp_plate_figure(pid, lbl))
+            fig_num = p_idx + 2
+            lbl = extra_labels[p_idx] if p_idx < len(extra_labels) else f"FIGURE {fig_num} · VISUAL PLATE"
+            section_blocks.append(_render_wp_plate_figure(pid, lbl, figure_num=fig_num))
             emitted_plates.add(pid)
 
     pins_html = ""
@@ -1247,6 +1293,8 @@ def render_standalone_whitepaper_html(edition: dict[str, Any]) -> str:
       --crema-light: #E3B98F;
       --rust: #9B4019;
       --rust-wash: #F6E6DE;
+      --font-serif: 'Iowan Old Style', 'Palatino Linotype', Georgia, 'Times New Roman', serif;
+      --font-sans: -apple-system, BlinkMacSystemFont, 'Segoe UI', Inter, Helvetica, Arial, sans-serif;
     }}
     * {{ box-sizing: border-box; }}
     html {{ scroll-behavior: smooth; }}
@@ -1254,8 +1302,9 @@ def render_standalone_whitepaper_html(edition: dict[str, Any]) -> str:
       margin: 0;
       background: var(--cream);
       color: var(--ink);
-      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Inter, Roboto, Helvetica, Arial, sans-serif;
-      line-height: 1.68;
+      font-family: var(--font-sans);
+      font-variant-numeric: tabular-nums;
+      line-height: 1.7;
     }}
     .read-progress {{
       position: fixed; top: 0; left: 0; right: 0; height: 3px;
@@ -1269,12 +1318,12 @@ def render_standalone_whitepaper_html(edition: dict[str, Any]) -> str:
       border-bottom: 3px solid var(--rust);
       background: var(--espresso);
       color: var(--cream);
-      padding: 40px 24px 32px;
+      padding: 44px 24px 36px;
     }}
     .hero-inner {{ max-width: 1120px; margin: 0 auto; }}
     .brand-row {{
       display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: 12px;
-      margin-bottom: 18px;
+      margin-bottom: 22px;
     }}
     .brand {{
       display: flex; align-items: center; gap: 10px;
@@ -1289,57 +1338,95 @@ def render_standalone_whitepaper_html(edition: dict[str, Any]) -> str:
       background: var(--rust); color: var(--paper); border: 1px solid var(--crema-light); border-radius: 6px;
       padding: 6px 13px; font-size: 12px; font-weight: 700; cursor: pointer;
     }}
-    .hero h1 {{
-      margin: 0 0 8px; font-size: clamp(28px, 3.6vw, 44px); line-height: 1.12; color: var(--cream);
-      letter-spacing: -0.02em;
+    .hero-rule {{
+      width: 48px;
+      height: 2px;
+      background: var(--rust);
+      margin-bottom: 14px;
     }}
-    .hero-sub {{ margin: 0 0 14px; font-size: 17px; color: var(--crema-light); }}
+    .hero h1 {{
+      margin: 0 0 10px;
+      font-family: var(--font-serif);
+      font-weight: 700;
+      font-size: clamp(28px, 3.6vw, 44px);
+      line-height: 1.14;
+      color: var(--cream);
+      letter-spacing: -0.02em;
+      max-width: 26ch;
+    }}
+    .hero-sub {{ margin: 0 0 14px; font-size: 17px; color: var(--crema-light); max-width: 68ch; line-height: 1.5; }}
     .hero-meta {{
       display: flex; flex-wrap: wrap; gap: 16px;
-      font-family: ui-monospace, monospace; font-size: 12px; color: var(--crema);
+      font-family: ui-monospace, monospace; font-variant-numeric: tabular-nums; font-size: 12px; color: var(--crema);
     }}
     .layout {{
-      max-width: 1120px; margin: 0 auto; padding: 32px 24px 72px;
-      display: grid; grid-template-columns: 240px minmax(0, 1fr); gap: 36px; align-items: start;
+      max-width: 1120px; margin: 0 auto; padding: 36px 24px 76px;
+      display: grid; grid-template-columns: 240px minmax(0, 1fr); gap: 40px; align-items: start;
     }}
     .toc {{
       position: sticky; top: 24px;
-      background: var(--paper); border: 1px solid var(--grid); border-radius: 10px; padding: 16px;
+      background: var(--paper); border: 1px solid var(--grid); border-radius: 10px; padding: 18px;
+      box-shadow: 0 10px 28px rgba(36, 28, 23, 0.08);
     }}
     .toc-title {{
       font-size: 11px; text-transform: uppercase; letter-spacing: 0.1em; color: var(--rust);
-      font-weight: 700; margin: 0 0 10px;
+      font-weight: 700; margin: 0 0 12px;
+      padding-bottom: 8px;
+      border-bottom: 1px solid var(--grid);
     }}
     .toc ul {{ list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; gap: 8px; }}
-    .toc a {{ color: var(--cocoa-dark); text-decoration: none; font-size: 13px; line-height: 1.35; display: block; }}
+    .toc a {{ color: var(--cocoa-dark); text-decoration: none; font-size: 13px; line-height: 1.38; display: block; }}
     .toc a:hover {{ color: var(--rust); }}
-    .content {{ min-width: 0; display: flex; flex-direction: column; gap: 26px; }}
+    .content {{ min-width: 0; display: flex; flex-direction: column; gap: 30px; }}
     .wp-section {{
-      background: var(--paper); border: 1px solid var(--grid); border-radius: 10px; padding: 24px 28px;
-      box-shadow: 0 6px 18px rgba(36, 28, 23, 0.05);
+      background: var(--paper); border: 1px solid var(--grid); border-radius: 10px; padding: 28px 32px;
+      box-shadow: 0 10px 28px rgba(36, 28, 23, 0.08);
+    }}
+    .wp-section p, .wp-section .sd-list, .wp-section .sd-olist, .wp-section .sd-quote {{
+      max-width: 68ch;
     }}
     .sec-head-row {{
       display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 10px;
-      border-bottom: 1px solid var(--grid); padding-bottom: 10px; margin-bottom: 14px;
+      border-bottom: 1px solid var(--grid); padding-bottom: 12px; margin-bottom: 16px;
     }}
-    .wp-section h2 {{ margin: 0; font-size: 22px; color: var(--ink); }}
-    .wp-sub {{ margin-top: 18px; padding-top: 14px; border-top: 1px dashed var(--border); }}
-    .wp-sub h3 {{ margin: 0 0 10px; font-size: 17px; color: var(--espresso); }}
+    .wp-section h2 {{
+      margin: 0;
+      font-family: var(--font-serif);
+      font-weight: 700;
+      font-size: 24px;
+      line-height: 1.22;
+      letter-spacing: -0.015em;
+      color: var(--ink);
+    }}
+    .wp-sub {{
+      margin-top: 22px;
+      padding-top: 16px;
+      border-top: 1px solid var(--grid);
+    }}
+    .wp-sub h3 {{
+      margin: 0 0 10px;
+      font-family: var(--font-serif);
+      font-weight: 700;
+      font-size: 18.5px;
+      line-height: 1.28;
+      color: var(--espresso);
+    }}
     .sec-pills {{ display: flex; gap: 6px; }}
     .pill {{
       font-size: 11px; font-weight: 700; padding: 2px 8px; border-radius: 999px;
       font-family: ui-monospace, monospace;
+      font-variant-numeric: tabular-nums;
     }}
     .pill-espresso {{ background: var(--latte); color: var(--espresso); border: 1px solid var(--border); }}
     .pill-rust {{ background: var(--rust-wash); color: var(--rust); border: 1px solid var(--rust); }}
-    .sd-list, .sd-olist {{ padding-left: 22px; margin: 10px 0; }}
+    .sd-list, .sd-olist {{ padding-left: 22px; margin: 12px 0; }}
     .sd-list li, .sd-olist li {{ margin-bottom: 8px; }}
     .sd-quote {{
-      margin: 12px 0; padding: 12px 16px; border-left: 3px solid var(--rust);
+      margin: 14px 0; padding: 13px 18px; border-left: 3px solid var(--rust);
       background: var(--latte); border-radius: 0 8px 8px 0; color: var(--ink);
     }}
-    .sd-table-wrap {{ overflow-x: auto; margin: 14px 0; }}
-    .sd-table {{ width: 100%; border-collapse: collapse; font-size: 14px; }}
+    .sd-table-wrap {{ overflow-x: auto; margin: 16px 0; }}
+    .sd-table {{ width: 100%; border-collapse: collapse; font-size: 14px; font-variant-numeric: tabular-nums; }}
     .sd-table th, .sd-table td {{ padding: 8px 10px; border-bottom: 1px solid var(--grid); text-align: left; }}
     .sd-table th {{ color: var(--espresso); font-size: 11px; text-transform: uppercase; letter-spacing: 0.06em; background: var(--latte); }}
     code {{
@@ -1349,17 +1436,19 @@ def render_standalone_whitepaper_html(edition: dict[str, Any]) -> str:
     }}
     .pin-list {{ list-style: none; padding: 0; margin: 0; display: flex; flex-direction: column; gap: 6px; }}
     .wp-plate-figure {{
-      margin: 0;
-      background: var(--latte);
-      border: 1px solid var(--border);
-      border-top: 3px solid var(--rust);
+      margin: 6px 0;
+      background: var(--paper);
+      border: 1px solid var(--grid);
+      border-top: 2px solid var(--rust);
       border-radius: 10px;
-      padding: 16px 20px;
-      box-shadow: 0 8px 22px rgba(36, 28, 23, 0.08);
+      padding: 20px 24px;
+      box-shadow: 0 10px 28px rgba(36, 28, 23, 0.08);
     }}
     .wp-plate-head {{
       display: flex; justify-content: space-between; align-items: center; gap: 10px;
-      margin-bottom: 10px;
+      padding-bottom: 10px;
+      margin-bottom: 14px;
+      border-bottom: 1px solid var(--latte-deep);
     }}
     .wp-plate-kicker {{
       font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
@@ -1367,12 +1456,20 @@ def render_standalone_whitepaper_html(edition: dict[str, Any]) -> str:
     }}
     .wp-plate-metric {{
       font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+      font-variant-numeric: tabular-nums;
       font-size: 10.5px; font-weight: 700; padding: 2px 9px; border-radius: 999px;
       background: var(--rust-wash); border: 1px solid var(--rust); color: var(--rust);
     }}
     .wp-plate-svg svg {{ display: block; width: 100%; height: auto; border-radius: 6px; }}
     .wp-plate-figure figcaption {{
-      margin-top: 10px; font-size: 12.5px; color: var(--cocoa-dark); line-height: 1.45;
+      margin-top: 14px;
+      padding-top: 10px;
+      border-top: 1px solid var(--latte-deep);
+      font-size: 13px;
+      font-style: italic;
+      color: var(--cocoa-dark);
+      line-height: 1.5;
+      max-width: 68ch;
     }}
     .wp-footer {{
       max-width: 1120px; margin: 0 auto; padding: 18px 24px 36px;
@@ -1386,15 +1483,16 @@ def render_standalone_whitepaper_html(edition: dict[str, Any]) -> str:
     }}
     @media print {{
       @page {{ size: Letter portrait; margin: 0.55in; }}
-      body {{ background: #FBF8F2; color: #241C17; font-size: 11pt; -webkit-print-color-adjust: exact; print-color-adjust: exact; }}
+      body {{ background: #FBF8F2; color: #241C17; font-size: 10.5pt; -webkit-print-color-adjust: exact; print-color-adjust: exact; }}
       .read-progress, .toc, .print-btn {{ display: none !important; }}
       .hero {{ background: #3A2E26; color: #F4EDE1; border-bottom: 3px solid #9B4019; padding: 18px 20px; }}
       .hero h1 {{ color: #F4EDE1; }}
       .hero-sub {{ color: #E3B98F; }}
       .layout {{ display: block; padding: 16px 0; }}
-      .wp-section, .wp-plate-figure {{ break-inside: avoid-page; margin-bottom: 14px; }}
-      .wp-section {{ background: #FBF8F2; border: 1px solid #DCCFBA; box-shadow: none; }}
-      .wp-section h2, .wp-sub h3 {{ color: #241C17; }}
+      .wp-section {{ background: #FBF8F2; border: 1px solid #DCCFBA; box-shadow: none; margin-bottom: 14px; }}
+      .wp-plate-figure, .wp-sub {{ break-inside: avoid; page-break-inside: avoid; }}
+      .wp-plate-figure {{ box-shadow: none; margin: 14px 0; }}
+      .wp-section h2, .wp-sub h3 {{ color: #241C17; break-after: avoid; page-break-after: avoid; }}
       code {{ background: #EFE6D7; color: #3A2E26; border-color: #C7B69E; }}
     }}
   </style>
@@ -1409,6 +1507,7 @@ def render_standalone_whitepaper_html(edition: dict[str, Any]) -> str:
           <button type="button" class="print-btn" onclick="window.print()">Print / Save PDF</button>
         </div>
       </div>
+      <div class="hero-rule" aria-hidden="true"></div>
       <h1>{title_esc}</h1>
       <p class="hero-sub">{subtitle_esc}</p>
     </div>
@@ -1448,9 +1547,11 @@ def _pptx_paragraphs_xml(
     bold: bool = False,
     bullet: bool = False,
     bullet_hex: str = "9B4019",
+    typeface: str = "Calibri",
 ) -> str:
     sz = font_size_pt * 100
     b_attr = ' b="1"' if bold else ""
+    safe_face = xml_escape(typeface)
     parts: list[str] = []
     for raw in lines:
         txt = xml_escape(strip_md_inline(raw))
@@ -1469,7 +1570,7 @@ def _pptx_paragraphs_xml(
             f"<a:p>{ppr}"
             f'<a:r><a:rPr lang="en-US" sz="{sz}"{b_attr} dirty="0">'
             f'<a:solidFill><a:srgbClr val="{color_hex}"/></a:solidFill>'
-            f'<a:latin typeface="Calibri"/></a:rPr>'
+            f'<a:latin typeface="{safe_face}"/></a:rPr>'
             f"<a:t>{txt}</a:t></a:r></a:p>"
         )
     if not parts:
@@ -1536,25 +1637,26 @@ def _build_slide_xml(slide: dict[str, Any], edition: dict[str, Any], idx: int, t
     shapes.append(_pptx_rect_shape(2, "TopAccent", 0, 0, SLIDE_WIDTH_EMU, 95250, "9B4019"))
 
     if is_cover:
-        # Clean Cover Title + Subtitle
+        # Clean Cover Title (Georgia serif) + short Rust rule + Subtitle (Calibri sans)
         shapes.append(
             _pptx_textbox(
-                4, "Title", 685800, 1280000, 10820400, 1500000,
-                _pptx_paragraphs_xml([slide["title"]], 36, title_hex, bold=True),
+                4, "Title", 685800, 1240000, 10820400, 1460000,
+                _pptx_paragraphs_xml([slide["title"]], 36, title_hex, bold=True, typeface="Georgia"),
             )
         )
+        shapes.append(_pptx_rect_shape(6, "CoverTitleRule", 685800, 2740000, 548640, 27432, "9B4019"))
         if slide.get("subtitle"):
             shapes.append(
                 _pptx_textbox(
-                    5, "Subtitle", 685800, 2860000, 10820400, 620000,
-                    _pptx_paragraphs_xml([slide["subtitle"]], 19, sub_hex, bold=False),
+                    5, "Subtitle", 685800, 2880000, 10820400, 620000,
+                    _pptx_paragraphs_xml([slide["subtitle"]], 19, sub_hex, bold=False, typeface="Calibri"),
                 )
             )
         if slide["bullets"]:
             shapes.append(
                 _pptx_textbox(
                     9, "CoverBullets", 685800, 3680000, 10820400, 2240000,
-                    _pptx_paragraphs_xml(slide["bullets"][:6], 15, body_hex, bullet=True, bullet_hex="E3B98F"),
+                    _pptx_paragraphs_xml(slide["bullets"][:6], 15, body_hex, bullet=True, bullet_hex="E3B98F", typeface="Calibri"),
                 )
             )
     else:
@@ -1563,7 +1665,7 @@ def _build_slide_xml(slide: dict[str, Any], edition: dict[str, Any], idx: int, t
         shapes.append(
             _pptx_textbox(
                 4, "SlideTitle", 685800, 230000, 10820400, 820000,
-                _pptx_paragraphs_xml([slide["title"]], 23, "F4EDE1", bold=True),
+                _pptx_paragraphs_xml([slide["title"]], 23, "F4EDE1", bold=True, typeface="Georgia"),
             )
         )
 
@@ -1578,7 +1680,7 @@ def _build_slide_xml(slide: dict[str, Any], edition: dict[str, Any], idx: int, t
         shapes.append(
             _pptx_textbox(
                 5, "SlideBodyLeft", 685800, 1380000, 6200000, 4680000,
-                _pptx_paragraphs_xml(body_lines[:10], font_pt, body_hex, bullet=True, bullet_hex="9B4019"),
+                _pptx_paragraphs_xml(body_lines[:10], font_pt, body_hex, bullet=True, bullet_hex="9B4019", typeface="Calibri"),
             )
         )
 
@@ -1592,13 +1694,13 @@ def _build_slide_xml(slide: dict[str, Any], edition: dict[str, Any], idx: int, t
         shapes.append(
             _pptx_textbox(
                 12, "VisualCardKicker", card_x + 220000, card_y + 200000, card_w - 440000, 360000,
-                _pptx_paragraphs_xml([f"VISUAL PLATE · {plate_meta['category'].upper()}"], 10, "7A6352", bold=True),
+                _pptx_paragraphs_xml([f"VISUAL PLATE · {plate_meta['category'].upper()}"], 10, "7A6352", bold=True, typeface="Calibri"),
             )
         )
         shapes.append(
             _pptx_textbox(
                 13, "VisualCardTitle", card_x + 220000, card_y + 580000, card_w - 440000, 880000,
-                _pptx_paragraphs_xml([plate_meta["title"]], 16, "241C17", bold=True),
+                _pptx_paragraphs_xml([plate_meta["title"]], 16, "241C17", bold=True, typeface="Georgia"),
             )
         )
         shapes.append(
@@ -1816,7 +1918,7 @@ def write_pptx_deck(edition: dict[str, Any], out_path: Path) -> None:
         '<a:folHlink><a:srgbClr val="5E5045"/></a:folHlink>'
         "</a:clrScheme>"
         '<a:fontScheme name="SignalDesk">'
-        '<a:majorFont><a:latin typeface="Calibri"/><a:ea typeface=""/><a:cs typeface=""/></a:majorFont>'
+        '<a:majorFont><a:latin typeface="Georgia"/><a:ea typeface=""/><a:cs typeface=""/></a:majorFont>'
         '<a:minorFont><a:latin typeface="Calibri"/><a:ea typeface=""/><a:cs typeface=""/></a:minorFont>'
         "</a:fontScheme>"
         '<a:fmtScheme name="SignalDesk">'

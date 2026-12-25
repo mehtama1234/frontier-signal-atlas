@@ -6,11 +6,11 @@ claims_allowed: false
 review_status: draft_awaiting_meaning_review
 ---
 
-# Strategic Agents, Markets & Incentive Design
-## How automated programs bid, signal, and react when every move changes the other side
+# Automated Markets Stay Honest Only When Payment Rules, Bonds, and Memory Align Incentives
+## How rival programs bid, prove quality, and coordinate when every move changes the other side
 
 - Why simple averages fail when automated buyers and sellers adapt to each other.
-- How auction rules, costly signals, and reputation keep automated markets honest.
+- How auction rules, refundable bonds, and reputation keep automated markets honest.
 - Where repeated automated pricing risks silent coordination without explicit collusion.
 - Practical rules for compute exchanges, ad markets, and agent-to-agent trade.
 
@@ -18,7 +18,7 @@ review_status: draft_awaiting_meaning_review
 
 ---
 
-# When Programs React to Each Other
+# Shared Markets Break Fixed Averages Because Rival Programs Adapt to Every Predictable Rule
 
 - One isolated program solves a fixed puzzle where the rules never push back.
 - In shared markets, many automated programs bid for compute, buy ads, and set prices at once.
@@ -31,7 +31,7 @@ review_status: draft_awaiting_meaning_review
 
 ---
 
-# 1. Ad, Attention & Compute Auctions for Automated Bidders
+# Second-Price Auctions Make Truthful Bidding Optimal Until Shared Values or Cash Caps Return
 
 - **Problem:** Can sale rules make selfish buyers report true private values, and when do those rules break?
 - **What Changes:** Second-price auctions charge the highest bidder the second-highest bid instead of their own.
@@ -46,12 +46,12 @@ review_status: draft_awaiting_meaning_review
 
 ---
 
-# 2. Costly Signaling vs. Cheap Talk in Agent Communication
+# Free Words Carry Zero Proof Under Conflict Until Defect Bonds Cost Weak Sellers 20x More
 
 - **Problem:** When can one automated program trust another program's message, and when are free words empty noise?
 - **What Changes:** Protocols separate free messages from observable commitments whose cost differs by true quality.
 - **Why It Works:** Suppose a `$100` defect refund costs a strong seller (`2%` defects) `$2` per unit, but costs a weak seller (`40%` defects) `$40`—blocking imitation for a `$15` bonus.
-- **Hard Limit:** `information` — Private facts do not cross by free claims; signals work only when copying costs weak senders more than the prize.
+- **Hard Limit:** `information` — Private facts do not cross by free claims; proof works only when copying costs weak senders more than the prize.
 - **Disproof Test:** A flat `$10` fee costing weak and strong agents equally fails to separate them.
 - **Evidence Pin:** `mit-game-theory-concepts-research :: analysis/concepts/concept-atlas.json` · SHA-256 `5ab4d99bd0a616b7a562bde88db7ea2d57e03f9b8c3026e8025376c38fefb199` · Maturity: `emerging`
 
@@ -61,7 +61,7 @@ review_status: draft_awaiting_meaning_review
 
 ---
 
-# 3. Repeated Play, Algorithmic Collusion & Reputation Enforcement
+# Repeated Rounds With Move Memory Enforce Honest Reputation and Tacit Price Fixing Alike
 
 - **Problem:** How can repeating the same encounter turn cheaters into steady partners or quiet price-fixers?
 - **What Changes:** Agents move from `1`-shot rounds to repeated rounds with move history and future punishment rules.
@@ -76,7 +76,7 @@ review_status: draft_awaiting_meaning_review
 
 ---
 
-# Next 3–5 Year Horizon: Where Strategic Agent Markets Are Headed
+# Over 2027–2031, Escrow Bonds, Budget-Paced Auctions, and Collusion Audits Replace Free Claims
 
 - **Budget-Aware Compute Auctions:** Cloud and ad exchanges adopt pacing-aware auction rules so automated bidders with tight daily caps (`$12` across `3` slots) stop over-bidding early.
 - **Bonded Agent Claims:** Cross-vendor software agents replace free confidence text with refundable escrow bonds that cost weak sellers `20x` more than strong ones.
@@ -84,11 +84,11 @@ review_status: draft_awaiting_meaning_review
 - **What Stalls:** Free-text trust badges and flat `$10` compliance fees fail to separate reliable agents from defective ones whenever goals conflict.
 - **Settling Test:** Measure defect rates after raising escrow bonds and test whether price spreads widen when rivals' move history is hidden.
 
-<!-- Speaker Notes: Over the next three to five years, multi-agent commerce shifts from polite text prompts to enforceable economic rules. Escrow bonds, budget-aware auctions, and automated collusion monitors replace cheap talk. -->
+<!-- Speaker Notes: Over the next three to five years, multi-agent commerce shifts from polite text prompts to enforceable economic rules. Escrow bonds, budget-aware auctions, and automated collusion monitors replace empty claims. -->
 
 ---
 
-# Commercial & Product Opportunities
+# Durable Value Sits in Clearinghouse Rules, Escrow Ledgers, and Multi-Round Settlement Logs
 
 - **Who Pays:** Cloud compute brokers, ad exchanges, automated procurement desks, B2B marketplaces, and enterprise risk teams.
 - **Plain Unit Economics:** Suppose a procurement desk spends `$500,000` monthly on automated cloud and ad bids. Cutting `4%` bid shading and overpayment waste saves `$20,000` per month (`$240,000` per year).
@@ -100,7 +100,7 @@ review_status: draft_awaiting_meaning_review
 
 ---
 
-# Limits of This Talk
+# What These Incentive Proofs Do Not Cover — And Why Live Market Data and Human Review Stay Gated
 
 - **No Human-Approved Production Claims (`claims_allowed: false`):** All three subtopics stay in `draft_awaiting_meaning_review` until human sign-off.
 - **No Live Market Deployment Benchmarks:** Equilibrium thresholds come from pinned game-theory models, not live ad-exchange or trading telemetry.

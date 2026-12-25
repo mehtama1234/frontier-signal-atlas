@@ -6,11 +6,11 @@ claims_allowed: false
 review_status: draft_awaiting_meaning_review
 ---
 
-# Information Theory, Convex Duality & Causal-Bayesian Rigor
-## Four mathematical laws that set hard floors on compression, optimization, and cause
+# Four Mathematical Laws That Limit Compression, Best Answers, and Cause
+## Why More Data Alone Cannot Beat Coding Floors, Fake Controls, or Blur
 
 - Why language prediction obeys the exact same floor as lossless data compression.
-- How convex duality proves when a solution is truly the global best.
+- How convex lower bounds prove when a solution is truly the global best.
 - Why bad control variables and tiny sample groups create false causal stories.
 - How automatic complexity penalties protect forecasts under noisy measurements.
 
@@ -18,20 +18,20 @@ review_status: draft_awaiting_meaning_review
 
 ---
 
-# Four Mathematical Laws That Never Bend
+# Why Bigger Datasets Cannot Bypass Arithmetic Floors or Noisy Measurements
 
 - Before any program runs, basic arithmetic sets strict floors on compression, optimization, and statistical conclusions.
 - No lossless code shrinks random data below its true unpredictability, and wrong probability guesses waste extra bits.
-- Without a single smooth bowl shape, a search can stop in a poor local valley with no proof of closeness.
+- Without a single-minimum convex shape, a search can stop in a poor local minimum with no proof of closeness.
 - Filtering on a shared outcome column can manufacture fake negative links out of unrelated numbers.
 - Even 1,000,000 rows cut a real slope in half whenever input sensor blur equals true signal spread.
 
-<!-- Speaker Notes: Engineering teams often try to bypass math walls with bigger datasets or larger models. These four laws show where more rows alone cannot help, and what exact structural fix actually clears the wall. -->
+<!-- Speaker Notes: Engineering teams often try to bypass mathematical limits with bigger datasets or larger models. These four laws show where more rows alone cannot help, and what exact structural fix actually clears the limit. -->
 
 ---
 
-# 1. Language Modeling Is Lossless Compression
-## Shannon Coding Floors, KL Mismatch & Subword Token Compression
+# 1. Language Prediction Obeys the Exact Floor of Lossless Data Compression
+## Matching True Symbol Frequencies Cuts Sequence Length and Removes Wasted Bits
 
 - **Problem:** Fixed-width text codes waste sequence length, and poor probability guesses waste extra bits on every predicted symbol.
 - **What Changes:** Unify common word-piece splitting and prediction-loss training as shortest-length lossless coding targeting true stream unpredictability.
@@ -47,25 +47,25 @@ review_status: draft_awaiting_meaning_review
 
 ---
 
-# 2. Proving You Found the Exact Global Best
-## Convex Duality Certificates, KKT Slackness & Log-Barrier Paths
+# 2. Convex Lower Bounds Prove When a Plan Is Truly Best
+## Driving Upper Cost and Lower Floor Together Certifies Exact Global Optimality
 
-- **Problem:** Non-convex searches can halt in a poor local valley without ever revealing how much cost they missed.
-- **What Changes:** Write resource, control, and safety subproblems as single-bowl convex programs solved with smooth barrier paths and lower-bound receipts.
+- **Problem:** Non-convex searches can halt in a poor local minimum without ever revealing how much cost they missed.
+- **What Changes:** Write resource, control, and safety subproblems as single-minimum convex programs solved with smooth barrier paths and lower-bound receipts.
 - **Concrete Math:** If a valid plan costs 102 dollars and a mathematical floor proves no plan costs under 100 dollars, the gap is 102 - 100 = 2 dollars.
 - **Why It Works:** Every local low point is the global best, active limits stand out cleanly, and driving the gap to 0 certifies optimality.
-- **Hard Limit:** `boundary_constraint` (`deploying`) — discrete yes-or-no jumps break the single-bowl guarantee and leave a permanent gap.
-- **Disproof Test:** Adding discrete integer switches or extra non-convex hills opens a non-zero gap between the lower floor and the true best answer.
+- **Hard Limit:** `boundary_constraint` (`deploying`) — discrete yes-or-no jumps break the single-minimum guarantee and leave a permanent gap.
+- **Disproof Test:** Adding discrete integer switches or extra non-convex curves opens a non-zero gap between the lower floor and the true best answer.
 - **Evidence Pin:** `stanford-ee364a-convex-optimization-concepts-research` · `sha256: b54fe9279b31423cd8b3c65098defc8cbfbed20672db2c7f2d17ca0122f28776`
 
-*Visual Cue: 2.5D Isometric Cutaway — Single Convex Bowl With Upper Candidate Cost and Lower Mathematical Floor Converging to Zero Gap.*
+*Visual Cue: 2.5D Isometric Cutaway — Single-Minimum Convex Curve With Upper Candidate Cost and Lower Mathematical Floor Converging to Zero Gap.*
 
 <!-- Speaker Notes: A mathematical lower floor gives you a receipt. When the upper candidate cost of 100 dollars meets the lower bound of 100 dollars, you proved no cheaper feasible answer exists anywhere. Discrete yes-or-no jumps break that receipt. -->
 
 ---
 
-# 3. Avoiding Fake Controls & Tiny-Group Extremes
-## Causal DAGs, Collider Bias Traps & Hierarchical Partial Pooling
+# 3. Causal Arrow Maps Prevent Fake Links and Stabilize Tiny Groups
+## Skipping Shared-Effect Filters and Pooling Small Groups Stops False Statistical Stories
 
 - **Problem:** Filtering on extra columns can manufacture fake links, while tiny noisy groups top raw rankings purely by chance.
 - **What Changes:** Draw the cause-and-effect arrow map before picking controls, and pull tiny groups toward the overall average via multilevel pooling.
@@ -81,8 +81,8 @@ review_status: draft_awaiting_meaning_review
 
 ---
 
-# 4. Automatic Complexity Penalties & Noisy Sensors
-## Marginal-Evidence Occam's Razor & Sensor Attenuation Correction
+# 4. Total Probability Penalties and Blur Models Restore True Signal Slopes
+## Summing Across All Plausible Settings and Modeling Input Blur Stops Noise Bias
 
 - **Problem:** Peak-fit scoring memorizes random noise, and noisy input sensors flatten real slopes toward zero even with 1,000,000 rows.
 - **What Changes:** Score models by summing probability across all plausible settings, and model noisy readings as blurred copies of true hidden values.
@@ -98,35 +98,35 @@ review_status: draft_awaiting_meaning_review
 
 ---
 
-# Next 3–5 Year Horizon: Where the Field Is Headed
+# Next 3 to 5 Years: Certified Solvers and Causal Checks Enter Production
 
-- **Milestones:** Automated single-bowl solvers embed inside live cloud and grid schedulers, while causal arrow checks and sensor-blur corrections enter standard analytics suites.
+- **Milestones:** Automated convex solvers embed inside live cloud and grid schedulers, while causal arrow checks and sensor-blur corrections enter standard analytics suites.
 - **Walls That Move Next:** Fast convex solvers run in milliseconds on standard chips, while lossless coding floors (`information`) and observational arrow limits (`sample_support`) never bend.
-- **Concrete Math:** Suppose a single-bowl solver cuts daily fleet fuel cost from $100,000 to $97,000 with a $100 provable gap, saving $1,095,000 per year.
-- **What Settles the Debate:** Compare blur-corrected causal estimates and certified lower-bound schedules against black-box predictors in randomized live holdout trials.
+- **Concrete Math:** Suppose a convex solver cuts daily fleet fuel cost from $100,000 to $97,000 with a $100 provable gap, saving $1,095,000 per year.
+- **What Settles the Debate:** Compare blur-corrected causal estimates and certified lower-bound schedules against opaque predictors in randomized live holdout trials.
 - **What Stalls:** Purely observational dashboards promising automatic cause discovery from raw tables, and lossless compressors claiming to shrink random encrypted bytes.
 
-*Visual Cue: 2.5D Isometric Cutaway — Automated Single-Bowl Solver Returning a $97,000 Certified Plan With a $100 Lower-Bound Receipt.*
+*Visual Cue: 2.5D Isometric Cutaway — Automated Convex Solver Returning a $97,000 Certified Plan With a $100 Lower-Bound Receipt.*
 
-<!-- Speaker Notes: Over the next three to five years, these four mathematical laws move directly into automated production tools. Fast single-bowl solvers deliver millisecond cost receipts, while blur-corrected causal estimators stop teams from acting on fake correlations. -->
+<!-- Speaker Notes: Over the next three to five years, these four mathematical laws move directly into automated production tools. Fast convex solvers deliver millisecond cost receipts, while blur-corrected causal estimators stop teams from acting on fake correlations. -->
 
 ---
 
-# Commercial & Product Opportunities
+# Commercial Value Sits in Certified Dispatch Engines and Causal Audit Tools
 
 - **Who Pays:** Logistics fleets, power grids, hospital networks, ad platforms, and finance teams making high-stakes pricing, routing, and clinical allocation decisions.
 - **Plain Unit Economics:** Suppose a bad observational control misallocates a $10,000,000 marketing or drug budget by 10% ($1,000,000 wasted). A $100,000 causal audit pays back 10-to-1.
 - **Where Durable Value Sits:** Basic curve fitting and open solvers are widely available. Durable value sits in domain-verified causal arrow libraries, sensor-blur calibration pipelines, and certified decision engines.
 - **Build vs. Buy:** Teams should buy standard convex solver libraries and multilevel modeling tools, while building private causal arrow diagrams and randomized holdout experiments internally.
-- **Concrete Product Wedges:** Certified single-bowl grid and fleet schedulers, automated collider-trap dataset linters, and sensor-blur-corrected clinical and industrial telemetry analyzers.
+- **Concrete Product Wedges:** Certified convex grid and fleet schedulers, automated shared-effect dataset checkers, and sensor-blur-corrected clinical and industrial telemetry analyzers.
 
-*Visual Cue: 2.5D Isometric Cutaway — Automated Causal Linter Flagging Shared-Effect Traps Before a $10,000,000 Budget Allocation.*
+*Visual Cue: 2.5D Isometric Cutaway — Automated Causal Checker Flagging Shared-Effect Traps Before a $10,000,000 Budget Allocation.*
 
 <!-- Speaker Notes: Open solver libraries make basic optimization free, so commercial value sits in domain-grounded decision engines. Organizations pay heavily for tools that certify exact cost savings, catch fake control traps, and correct noisy sensor bias before budgets move. -->
 
 ---
 
-# Limits of This Talk
+# Evidence Boundary: Draft Claims Require Human Review and Domain Causal Arrows
 
 - **No Human-Approved Production Claims (`claims_allowed: false`):** All four subtopics remain `draft_awaiting_meaning_review` until human review completes.
 - **No Domain-Specific Causal Discovery Guarantees:** Causal arrow maps must be defended from domain physics or randomized experiments, not guessed from tables alone.

@@ -6,19 +6,19 @@ claims_allowed: false
 review_status: draft_awaiting_meaning_review
 ---
 
-# AI for Science, Bio/Drug Discovery & Materials Automation
-## Where fast computer predictions meet slow wet labs in biology, materials, and climate
+# Fast Scientific Predictions Still Wait on Physical Wet Labs, Real Furnaces, and Conservation Laws
+## Virtual screening shrinks million-option lists in hours while chemistry, living cells, and physics decide outcomes
 
 - How structure models speed up protein and crystal screening before synthesis begins.
-- Why synthesizability rules and physical lab throughput still decide total discovery speed.
-- How neural physics surrogates cut simulation time while requiring conservation checks.
-- Where closed-loop robotic labs turn negative experiments into durable data moats.
+- Why real synthesis rules and physical lab throughput still decide total discovery speed.
+- How learned physics shortcut models cut simulation time while requiring conservation checks.
+- Where closed-loop robotic labs turn negative experiments into durable private data advantages.
 
-<!-- Speaker Notes: Welcome to Topic 14 on AI for science, biology, and materials. Today we look at where scientific models speed up discovery and where physical tests, quantum checks, and conservation laws stay hard walls. -->
+<!-- Speaker Notes: Welcome to Topic 14 on AI for science, biology, and materials. Today we look at where scientific models speed up discovery and where physical tests, quantum checks, and conservation laws stay hard limits. -->
 
 ---
 
-# How AI Assists Physical Science
+# Filtering One Million Molecules Takes One Hour Virtually Versus Two Thousand Years by Hand
 
 - Finding a new medicine, battery crystal, or storm forecast requires checking rules of atoms and moving air.
 - Classic physics programs solve exact step-by-step equations, which can take hours or weeks on supercomputers.
@@ -30,7 +30,7 @@ review_status: draft_awaiting_meaning_review
 
 ---
 
-# 1. Biomolecular Structure Prediction & De Novo Protein Design
+# 1. All-Atom Shape Models Shrink Drug Shortlists in Hours, Yet Living-Cell Tests Still Drive Timelines
 
 - **Problem:** Even when AI predicts the 3D shape of protein and drug pairs in minutes, real medicines still take years to test.
 - **What Changes:** Models move from rigid single-protein folding to unified all-atom models that predict proteins, DNA, RNA, and drugs together.
@@ -46,23 +46,23 @@ review_status: draft_awaiting_meaning_review
 
 ---
 
-# 2. Generative Materials Discovery & DFT/Synthesizability Bottlenecks
+# 2. Crystal Generators Propose Options in Milliseconds While Quantum Checks Take Hours and Furnaces Take Weeks
 
 - **Problem:** AI models have proposed millions of new battery and chip crystals, yet almost none sit inside phones or factories today.
 - **What Changes:** Discovery shifts from manual element swaps to learned crystal generators that propose millions of atomic layouts rapidly.
-- **Concrete Math:** Suppose a generator proposes 10,000 crystals in 10 seconds (1 millisecond each). Checking 10,000 with 4-hour quantum energy math takes 40,000 compute-hours, and baking 100 finalists in a furnace at 1 week each takes 100 furnace-weeks.
+- **Concrete Math:** Suppose a generator proposes 10,000 crystals in 10 seconds (1 millisecond each). Checking 10,000 with 4-hour quantum energy math takes 40,000 compute-hours. Baking 100 finalists in a furnace at 1 week each takes 100 furnace-weeks.
 - **Why It Works:** Fast learned filters prune huge chemical search spaces cheaply before spending slow quantum math hours or physical furnace time.
 - **Hard Limit:** `feedback_or_delay` — virtual generation takes milliseconds, quantum stability checks take hours, and proving a real furnace recipe takes weeks.
-- **Disproof Test:** If over 80% of AI-proposed crystals formed cleanly on the first furnace try without quantum filtering or recipe tuning, synthesis would not be the wall.
+- **Disproof Test:** If over 80% of AI-proposed crystals formed cleanly on the first furnace try without quantum filtering or recipe tuning, synthesis would not be the limit.
 - **Evidence Pin:** `frontier-signal-atlas` | `bottlenecked` | `sha256:f16ae7a8c4d860eec49369705070b4253561046912f3c245ea0d72eb8c74a471`
 
-*Visual Cue: 2.5D Isometric Cutaway — Millisecond Crystal Generator → Hour-Long Quantum Energy Filter → Week-Long Furnace Synthesis Wall.*
+*Visual Cue: 2.5D Isometric Cutaway — Millisecond Crystal Generator → Hour-Long Quantum Energy Filter → Week-Long Furnace Synthesis Limit.*
 
 <!-- Speaker Notes: Proposing a stable crystal on paper is only step one. Knowing which temperatures, pressures, and precursor powders actually make that crystal in a physical furnace is where the real delay sits. -->
 
 ---
 
-# 3. Neural Weather, Climate & Physics PDE Surrogates
+# 3. Learned Weather Shortcuts Run One Thousand Times Faster Yet Need Conservation Checks on Extreme Storms
 
 - **Problem:** AI weather models run 1,000 times faster than physics supercomputers, yet still require physics checks during rare extreme storms.
 - **What Changes:** Forecasting teams use learned multi-scale shortcut models trained on decades of weather records to step forward in seconds on 1 chip.
@@ -78,7 +78,7 @@ review_status: draft_awaiting_meaning_review
 
 ---
 
-# 4. Self-Driving Wet Labs & Closed-Loop Robotic Synthesis
+# 4. Closed-Loop Robotic Labs Log Failed Batches Automatically, Giving Planners Forty Times More Real Feedback
 
 - **Problem:** Printing a list of 1,000 AI experiments for humans to run later leaves models stuck guessing without fresh physical results.
 - **What Changes:** Labs wire AI planners directly to robotic mixers, furnaces, and sensors in a continuous propose, build, measure, and update loop.
@@ -94,10 +94,10 @@ review_status: draft_awaiting_meaning_review
 
 ---
 
-# Next 3–5 Year Horizon: Where the Field Is Headed
+# Over Three to Five Years, Two-Day Robotic Assay Cycles Replace Screen-Only Candidate Lists
 
 - **Milestones:** All-atom drug models add live cell-response data, while robotic furnaces log failed recipes alongside successes in shared lab loops.
-- **Walls That Move Next:** Virtual screening wait time drops near zero, while real cell toxicity (`sample_support`) and furnace synthesis (`feedback_or_delay`) remain primary walls.
+- **Limits That Move Next:** Virtual screening wait time drops near zero, while real cell toxicity (`sample_support`) and furnace synthesis (`feedback_or_delay`) remain primary limits.
 - **Concrete Math:** Suppose robotic labs cut test cycle time from 14 days to 2 days. Teams run 26 learning rounds per year instead of 3.
 - **What Settles the Debate:** Track first-try physical synthesis yield and real human-safety pass rates rather than screen-only shape scores.
 - **What Stalls:** Purely virtual crystal lists without real furnace recipes, and data-only storm models that break mass balance during extreme weather.
@@ -108,7 +108,7 @@ review_status: draft_awaiting_meaning_review
 
 ---
 
-# Commercial & Product Opportunities
+# Durable Scientific Margins Sit in Private Pass-Fail Lab Datasets and Physics-Checked Storm Feeds
 
 - **Who Pays:** Drug makers, battery and semiconductor manufacturers, energy grids, insurers, and agricultural firms exposed to extreme weather.
 - **Plain Unit Economics:** Suppose 1 failed late-stage drug trial costs $200,000,000. Catching 1 bad candidate early via cell assays saves $200,000,000 against a $2,000,000 screen.
@@ -122,7 +122,7 @@ review_status: draft_awaiting_meaning_review
 
 ---
 
-# Limits of This Talk
+# All Four Scientific AI Briefs Remain Unapproved Drafts Without Executed Wet-Lab or Clinical Trials
 
 - **No Human-Approved Production Claims Yet (`claims_allowed: false`):** All 4 subtopics remain in `draft_awaiting_meaning_review` until independent human sign-off.
 - **No Clinical, Regulatory, or Wet-Lab Yield Guarantees:** All mechanisms come from pinned research summaries, not executed laboratory trials or clinical approvals.

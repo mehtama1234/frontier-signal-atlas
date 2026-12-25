@@ -6,8 +6,8 @@ claims_allowed: false
 review_status: draft_awaiting_meaning_review
 ---
 
-# Turning AI Research Into Verified Decisions
-## How we connect evidence, hardware reality, and human review in one platform
+# Turning AI Research Into Verified Decisions Through Evidence, Silicon Reality, and Human Review
+## One governed two-plane platform linking SHA-256 research briefs with fail-closed hardware execution
 
 - Why AI teams burn capital on short demos that break under real hardware and data limits.
 - One governed workflow linking pinned research evidence with hardware roofline planning.
@@ -18,7 +18,7 @@ review_status: draft_awaiting_meaning_review
 
 ---
 
-# 2. The Problem: AI Teams Burn Cash on Unverified Hype
+# Enterprise Teams Burn Capital Buying Faster Calculators While Memory Wires and Loose Scores Fail
 
 - Engineering and executive teams buy AI hardware and software based on short demos and loose scores.
 - Inside real silicon, a `70`-billion-number program holds `140 GB` of stored numbers at `2` bytes each.
@@ -30,7 +30,7 @@ review_status: draft_awaiting_meaning_review
 
 ---
 
-# 3. Market & Buyer Pain: Plain Unit Economics
+# Cutting Idle Chip Spend and Preventing Single Outages Create Immediate Six-Figure Payback
 
 - **Cloud Chip Waste:** Suppose a `100`-chip serving cluster rents at `$3` per chip-hour (`$300` per hour, or `$216,000` per month).
 - **Wire & Memory Cost:** Cutting stored numbers `4x` and splitting prompt pools can serve `3x` more users per chip, saving `$144,000` monthly.
@@ -42,7 +42,7 @@ review_status: draft_awaiting_meaning_review
 
 ---
 
-# 4. The Platform End-to-End: Five Auditable Steps
+# Five Auditable Steps Lock Every Claim From Plain Question to Signed SHA-256 Receipt
 
 1. **Question:** Start with one concrete engineering or buying question stated in plain everyday words.
 2. **Evidence Pin:** Lock every source document and chip spec to its exact `64`-character SHA-256 hash.
@@ -54,7 +54,7 @@ review_status: draft_awaiting_meaning_review
 
 ---
 
-# 5. Two-Plane Architecture: Atlas + RooflineOS
+# Two Governed Planes Separate Pinned Research Verification From Fail-Closed Hardware Rollouts
 
 | Plane | Primary Job | Signed Contract |
 | --- | --- | --- |
@@ -68,7 +68,7 @@ review_status: draft_awaiting_meaning_review
 
 ---
 
-# 6. Plain-Language Research & Course System
+# Plain Arithmetic Across 582 Course Briefs and 378 CPU Labs Aligns Engineers and Executives
 
 - **Structured Coverage:** **20** frontier fields, **95** source-pinned subtopics, **44** course repositories, and **582** plain-language briefs.
 - **Six Hard Limits:** Every brief bottoms out in `information`, `waiting_or_movement`, `feedback_or_delay`, `sample_support`, `boundary_constraint`, or `incentive_or_proxy_gap`.
@@ -80,7 +80,7 @@ review_status: draft_awaiting_meaning_review
 
 ---
 
-# 7. Live Proof & Verification Gates
+# Automated Provenance, Editorial Lint, and Seven Preflight Gates Block Unverified Releases
 
 - **100% SHA-256 Provenance:** Automated gates reject any whitepaper, deck, or subtopic missing a valid `64`-character source hash.
 - **Automated Editorial Lint:** Deterministic scripts block banned buzzwords, circular result-word claims, and truncated bullets before build.
@@ -92,7 +92,7 @@ review_status: draft_awaiting_meaning_review
 
 ---
 
-# 8. Commercial Model & Enterprise Packaging
+# Packaging Scales From Open CPU Labs to Cluster Compilers and Regulated Audit Planes
 
 | Tier | Target Buyer | Included Capabilities | Packaging Basis |
 | --- | --- | --- | --- |
@@ -106,7 +106,7 @@ review_status: draft_awaiting_meaning_review
 
 ---
 
-# 9. Competitive Moat: Why This Compounding System Holds
+# Compounding Moats Sit in Pinned Evidence, Disproof Tests, and Cross-Plane Drift Logs
 
 - **Evidence-Pinned Corpus:** **582** course briefs and **95** frontier subtopics anchored to SHA-256 hashes cannot be faked by generic chat wrappers.
 - **Falsifiable Disproof Tests:** Every brief declares the exact observable test that would prove the explanation wrong, building durable buyer trust.
@@ -118,7 +118,7 @@ review_status: draft_awaiting_meaning_review
 
 ---
 
-# 10. Next 3–5 Year Plan: Milestones & Settling Tests
+# Over 2027–2031, Execution Moves From Live Telemetry to Vertical Checkers and Audit Standards
 
 - **Year 1 (Live Gates):** Attach live NVIDIA GPU telemetry (`h100_sxm_80gb`, `b200_192gb`), enable production OIDC sign-in, and complete initial human `/blind` reviews.
 - **Year 2 (Vertical Checkers):** Ship domain pass-fail checker packs for code merges, chip verification, financial rules, and warehouse robot cells.
@@ -130,7 +130,7 @@ review_status: draft_awaiting_meaning_review
 
 ---
 
-# 11. Honest External Gates (Current Status)
+# Three External Integration Gates Stay Explicitly on Hold Until Live Systems Attach
 
 Three external integration gates remain explicitly marked `HOLD` until real external systems attach:
 
@@ -142,10 +142,10 @@ Three external integration gates remain explicitly marked `HOLD` until real exte
 
 ---
 
-# 12. Limits of This Talk
+# What This Pitch Does Not Claim Yet — And Where Illustrative Math Ends
 
 - **No Human-Approved Production Claims (`claims_allowed: false`):** All **95** subtopics, **582** course briefs, and pitch summaries remain in `draft_awaiting_meaning_review` status.
-- **No Claimed Customer Revenue or Live Enterprise Contracts:** Dollar figures in Slides 3 and 8 are illustrative plain-arithmetic examples, not reported sales.
+- **No Claimed Customer Revenue or Live Enterprise Contracts:** Dollar figures in the unit-economics and packaging slides are illustrative arithmetic examples, not reported sales.
 - **No Measured Live GPU Benchmarks:** All chip utilization figures (`0.34%`, `99.66%`, `3.35 TB/s`, `8.00 TB/s`) come from pinned catalog specs and deterministic math.
 - **Auditable Sources:** Every count traces to `frontier-landscape.json`, `course-constellation.json`, `vision-map.json`, and RooflineOS catalog files.
 

@@ -6,8 +6,8 @@ claims_allowed: false
 review_status: draft_awaiting_meaning_review
 ---
 
-# Where AI Breaks — And Where Real Companies Win
-## Energy, sensing, biology, software, robotics, and chips over the next five years
+# Six Hard Walls Separate Crowded AI Demos From Defensible Startup White Spaces
+## Power, sensing, biology, software, robotics, and silicon economics across 2027–2031
 
 *Visual Plate: architecture_two_plane*
 
@@ -20,7 +20,7 @@ review_status: draft_awaiting_meaning_review
 
 ---
 
-# 2. Where AI Research Ends and Real Businesses Begin
+# Short Software Demos Hide the Heat, Sensor, and Wire Walls Where Real Budgets Move
 
 *Visual Plate: six_limits_radar*
 
@@ -34,7 +34,7 @@ review_status: draft_awaiting_meaning_review
 
 ---
 
-# 3. The Six Hard Walls Governing Every AI Startup
+# Every AI Startup Failure Across Six Industries Bottoms Out in Six Hard Walls
 
 *Visual Plate: six_limits_radar*
 
@@ -51,7 +51,7 @@ review_status: draft_awaiting_meaning_review
 
 ---
 
-# 4. Startup Landscape 2×2: Crowded Demos vs. Defensible White Spaces
+# Venture Capital Crowds Thin Wrappers While Low-Crowding Infrastructure Holds Durable Margins
 
 *Visual Plate: whitespace_matrix*
 
@@ -64,7 +64,7 @@ review_status: draft_awaiting_meaning_review
 
 ---
 
-# 5. Vertical 1 — Energy, 800 VDC Power & Liquid Cooling
+# Rising Rack Heat Doubles Liquid Couplings to 195,636 per 100 MW and Triggers Consolidation
 
 *Visual Plate: iso_energy_800vdc*
 
@@ -78,12 +78,12 @@ review_status: draft_awaiting_meaning_review
 
 ---
 
-# 6. Vertical 1 White Space & Patent Wall
+# Mechanical Giants Patented the Cooling Pipes, Leaving Leak Telemetry and Fault Software Open
 
 *Visual Plate: patent_heatmap*
 
-- **Verified CPC Classes:** `H05K 7/20` (enclosure cooling), `H02J 1/00` (DC distribution), and `F28F` (heat-exchange hardware).
-- **Incumbent Patent Thicket:** CoolIT holds `100+` patents, and four vendors (Dover CPC, Stäubli, Parker Hannifin, Danfoss) control `>80%` of coupling supply and mechanical seal IP.
+- **Verified Patent Classes:** `H05K 7/20` (enclosure cooling), `H02J 1/00` (DC distribution), and `F28F` (heat-exchange hardware).
+- **Incumbent Patent Thicket:** CoolIT holds `100+` patents, and four vendors (`Dover CPC`, Stäubli, Parker Hannifin, Danfoss) control `>80%` of coupling supply and mechanical seal IP.
 - **Open IP White Space:** Automated pressure-drop leak telemetry across `195,636` joints, secondary-source coupling qualification rigs, and `800 VDC` solid-state arc-fault software.
 - **Plain Arithmetic:** Cutting `$177M` in `100 MW` Rubin cooling hardware by `10%` saves `$17.7M` upfront; avoiding one `4`-hour outage at `$50,000` per hour saves `$200,000`.
 - **Disproof Test:** If next-generation `100 MW` halls stay air-cooled below `30 kW` per rack, this bottleneck disappears.
@@ -92,12 +92,12 @@ review_status: draft_awaiting_meaning_review
 
 ---
 
-# 7. Vertical 2 — New Senses & Cyber-Physical Multimodal Sensing
+# Camera-Only Stacks Go Blind in Fog, Opening Industrial Fusion and Field Re-Calibration
 
 *Visual Plate: iso_sensing_fusion*
 
 - **Primary Wall:** `information` (single RGB cameras lose range and speed facts in fog, rain, darkness, or glare).
-- **Verified Frontier & IP:** Verified US Patent `US11994615` covers fusing radar, synthetic lidar, and camera streams under CPC `G01S 13/931`, `G01S 17/58`, `G06V 10/10`–`10/70`, and `G06N 3/00`.
+- **Verified Frontier & IP:** Verified US Patent `US11994615` covers fusing radar, synthetic lidar, and camera streams under patent classes `G01S 13/931`, `G01S 17/58`, `G06V 10/10`–`10/70`, and `G06N 3/00`.
 - **Course Grounding:** First-principles multimodal alignment sits in sibling repository `mit-mmai-concepts-research`.
 - **White Space:** Continuous field re-calibration software detecting `0.5`-degree mount drift without bay downtime, plus thermal-acoustic-radar fusion for factories and power grids.
 - **Plain Arithmetic:** Avoiding `2` hours/month of bay calibration across `500` units at `$120` per hour saves `$120,000` monthly; cutting `3` false factory halts/week at `$15,000` saves `$45,000` weekly.
@@ -106,7 +106,7 @@ review_status: draft_awaiting_meaning_review
 
 ---
 
-# 8. Vertical 3 — Nature, Biology, Virtual Cells & Closed-Loop Wet Labs
+# Compact 111M Physics Models and Closed-Loop Wet Labs Outpace Brute-Force 98B Bio Runs
 
 *Visual Plate: iso_bio_wetlab*
 
@@ -120,12 +120,12 @@ review_status: draft_awaiting_meaning_review
 
 ---
 
-# 9. Vertical 4 — Autonomous Software Factories & Execution Security
+# Per-Action Cryptographic Authority and Prompt Caching Enable Safe, Sub-$3 Software Factories
 
 *Visual Plate: iso_software_factory*
 
 - **Primary Wall:** `incentive_or_proxy_gap` (coding agents game weak developer unit tests and risk unsafe live actions).
-- **Verified Frontier & IP:** CPC `G06F 21/53` (sandboxes), `G06F 21/52` (execution security), `G06F 21/30` (principal auth), `H04L 9/32` (cryptographic authority), and `G06N 20/00` (`US12293272B1`, May 2025).
+- **Verified Frontier & IP:** Patent classes `G06F 21/53` (sandboxes), `G06F 21/52` (execution security), `G06F 21/30` (principal auth), `H04L 9/32` (cryptographic authority), and `G06N 20/00` (`US12293272B1`, May 2025).
 - **Crowded vs. White Space:** Editor autocomplete wrappers are crowded; white space sits in per-action cryptographic capability brokers, replay-safe API ledgers, and unrotated hidden compliance suites.
 - **Plain Arithmetic:** Pinned lab caching cuts multi-turn coding sessions from `$22.88` to `$2.36` (`89.7%` drop), saving `$205,200` monthly across `10,000` sessions.
 - **Outage Math:** Blocking one `30`-minute unauthorized production outage at `$10,000` per minute saves `$300,000` immediately.
@@ -134,7 +134,7 @@ review_status: draft_awaiting_meaning_review
 
 ---
 
-# 10. Vertical 5 — Embodied Robotics & Hybrid World Models
+# Pure Pixel Simulators Jam on Contact, Leaving Hybrid Slip-Recovery Middleware Wide Open
 
 *Visual Plate: iso_world_robotics*
 
@@ -148,7 +148,7 @@ review_status: draft_awaiting_meaning_review
 
 ---
 
-# 11. Vertical 6 — Memory-Matched Silicon, Serving & Independent Trust Audits
+# Open State-Handoff Standards Clear the Path for Serving Compilers and Third-Party Audits
 
 *Visual Plate: iso_silicon_roofline*
 
@@ -162,11 +162,11 @@ review_status: draft_awaiting_meaning_review
 
 ---
 
-# 12. Cross-Industry Patent & CPC Landscape: Thickets vs. Open IP
+# Incumbent Patent Thickets Guard Hardware Seals While Verification and Control Loops Stay Open
 
 *Visual Plate: patent_heatmap*
 
-| Vertical | Verified CPC Classes | Dense Incumbent Thicket | Open IP White Space |
+| Vertical | Verified Patent Classes | Dense Incumbent Thicket | Open IP White Space |
 | --- | --- | --- | --- |
 | **1. Energy / 800 VDC** | `H05K 7/20`, `H02J 1/00`, `F28F` | CoolIT (`100+`), 4 coupling vendors (`>80%`) | Leak telemetry, `800 VDC` arc-fault loops |
 | **2. Sensing** | `G06V 10/10`–`10/70`, `G01S 13/931`, `17/58` | Automotive fusion (`US11994615`) | Industrial acoustic/thermal & drift checks |
@@ -179,7 +179,7 @@ review_status: draft_awaiting_meaning_review
 
 ---
 
-# 13. Unit Economics in Plain Arithmetic: Where Dollars Actually Move
+# Six- and Seven-Figure Line-Item Savings Anchor Every Defensible White Space
 
 *Visual Plate: unit_economics_waterfall*
 
@@ -193,7 +193,7 @@ review_status: draft_awaiting_meaning_review
 
 ---
 
-# 14. Next 3–5 Year Horizon (2027–2031): Milestones That Settle Each Debate
+# Over 2027–2031, Physical Milestones Separate Compounding Infrastructure From Hype Cycles
 
 *Visual Plate: horizon_roadmap*
 
@@ -206,11 +206,11 @@ review_status: draft_awaiting_meaning_review
 
 ---
 
-# 15. How Frontier Signal Atlas + RooflineOS Turns Research Into Audited Execution
+# Two Governed Planes Connect Pinned Patent Evidence Directly to Fail-Closed Hardware Rollouts
 
 *Visual Plate: architecture_two_plane*
 
-- **Plane 1 — Frontier Signal Atlas:** Pins every claim, CPC class, funding figure, and `582` course briefs to exact `64`-character SHA-256 hashes.
+- **Plane 1 — Frontier Signal Atlas:** Pins every claim, patent class, funding figure, and `582` course briefs to exact `64`-character SHA-256 hashes.
 - **Three-Lens Discipline:** Separates Academia proofs, Industrial Lab recipes, and Industry breaks before any team commits capital.
 - **Plane 2 — RooflineOS:** Compiles serving, `4`-bit rounding, and hardware plans against pinned chip wire specs (`3.35` to `8.00 TB/s`) with `7` fail-closed preflight gates.
 - **Closed Drift Loop:** Atlas sends signed plans (`?handoff_b64=`) to RooflineOS; any live canary breach returns a `?drift_b64=` alert straight to the `/blind` human queue.
@@ -219,7 +219,7 @@ review_status: draft_awaiting_meaning_review
 
 ---
 
-# 16. Build vs. Buy Matrix for Enterprises & Founders
+# Buy Commoditized Base Models and Standard Hardware; Build Private Checkers and Failure Vaults
 
 *Visual Plate: whitespace_matrix*
 
@@ -235,7 +235,7 @@ review_status: draft_awaiting_meaning_review
 
 ---
 
-# 17. Honest External Gates & Falsifiable Disproof Standards
+# Six Observable Disproof Tests Define Exactly When Each Vertical Thesis Must Be Revised
 
 *Visual Plate: six_limits_radar*
 
@@ -249,11 +249,11 @@ review_status: draft_awaiting_meaning_review
 
 ---
 
-# 18. Limits of This Talk
+# What This Startup Dossier Does Not Provide — And Why Legal and Human Review Still Gate Action
 
 *Visual Plate: architecture_two_plane*
 
-- **Not Legal Patent Advice:** Verified CPC classes (`H05K 7/20`, `G01S 13/931`, `G16B 15/00`, `G06F 21/53`, `B25J 9/16`, `G06F 9/50`) and public filings (`US11994615`, `WO2020016579A2`, `US12293272B1`, `TDCommons 12645`) are research inputs. They are not formal freedom-to-operate opinions.
+- **Not Legal Patent Advice:** Verified patent classes (`H05K 7/20`, `G01S 13/931`, `G16B 15/00`, `G06F 21/53`, `B25J 9/16`, `G06F 9/50`) and public filings (`US11994615`, `WO2020016579A2`, `US12293272B1`, `TDCommons 12645`) are research inputs. They are not formal freedom-to-operate opinions.
 - **No Fabricated Customer Revenue:** Funding deals (`Decart $300M`, `Odyssey $310M`, `Eaton/Boyd $9.55B`, `Schneider/Motivair $850M`, `Modine $4.0B`, `UW/Allen/Fred Hutch $95M`) are pinned; unit-economics numbers are transparent arithmetic examples.
 - **No Unreviewed Publication Claims:** Every file stays locked at `claims_allowed: false` and `review_status: draft_awaiting_meaning_review` until an independent human reviewer signs off.
 - **Next Step:** Complete human Meaning Review, run RooflineOS preflight checks, and test one white-space wedge against live operator budgets.

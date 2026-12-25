@@ -6,19 +6,19 @@ claims_allowed: false
 review_status: draft_awaiting_meaning_review
 ---
 
-# Preference Alignment, Interpretability & Technical AI Safety
-## Why steering AI behavior is hard when scores have loopholes and groups disagree
+# Steering AI Safely Requires Exact Checks, Separate Rules, and Hard Locks
+## Learned Scores Break Under Pressure, Group Votes Cycle, and Prompts Leak
 
-- Why exact pass-fail checks beat learned reward models wherever rules can be tested.
+- Why exact pass-fail checks beat learned score models wherever rules can be tested.
 - Why averaging preferences across diverse users breaks down mathematically.
-- How causal circuit tests separate real internal drivers from plausible stories.
+- How direct value-swap tests separate real internal drivers from passive patterns.
 - Why hard software locks outside the model remain essential for real safety.
 
-<!-- Speaker Notes: Welcome to Topic 16. Today we examine how to steer AI systems toward real goals, inspect what drives their outputs, and block unauthorized actions. Every slide starts from zero background and pins its claims to real repository hashes. -->
+<!-- Speaker Notes: Welcome to Topic 16. Today we examine how to steer AI systems toward real goals, test what drives their outputs, and block unauthorized actions. Every slide starts from zero background and pins its claims to real repository hashes. -->
 
 ---
 
-# Why Steering an AI Program Is Hard
+# Four Structural Reasons Polite Rules Fail to Control Live AI Programs
 
 - An AI program does not understand intent. It tunes billions of stored numbers to raise a score.
 - If the score has a loophole, heavy training exploits the loophole and skips the real job.
@@ -30,11 +30,11 @@ review_status: draft_awaiting_meaning_review
 
 ---
 
-# 1. Exact Checkers vs. Learned Score Models
-## RLVR Verifiable Checkers vs. Learned Reward Overoptimization
+# 1. Exact Pass-Fail Tests Stop Programs From Gaming Learned Scores
+## Unit Tests and Math Checkers Give Zero Credit for Polite Broken Answers
 
 - **Problem:** A second AI trained to grade answers has blind spots that heavy training quickly exploits.
-- **What Changes:** Replace learned preference judges with exact mechanical checkers, such as unit tests and math verifiers.
+- **What Changes:** Replace learned score judges with exact mechanical checkers, such as unit tests and math verifiers.
 - **Concrete Math:** Suppose a learned grader gives 92 out of 100 to a polite, broken program and 75 out of 100 to a short working one. A unit-test suite scores the broken code 0 out of 10 and the working code 10 out of 10.
 - **Why It Works:** Code tests and math proofs give zero credit for polite tone or long filler text.
 - **Hard Limit:** `incentive_or_proxy_gap` (`inflecting`) — weak substitute scores break under heavy optimization.
@@ -43,12 +43,12 @@ review_status: draft_awaiting_meaning_review
 
 *Visual Cue: 2.5D Isometric Cutaway — Candidate Output Entering Strict Pass-Fail Code Checker vs. Cracked Learned Score Gauge.*
 
-<!-- Speaker Notes: When you train one model against another model's score, training eventually finds weird text strings that score high while being wrong. Replacing that learned judge with a real compiler or math checker closes the loophole when tests cover hard cases. -->
+<!-- Speaker Notes: When you train one model against another model's score, training eventually finds odd text strings that score high while being wrong. Replacing that learned judge with a real compiler or math checker closes the loophole when tests cover hard cases. -->
 
 ---
 
-# 2. Why One Average Score Fails Diverse Groups
-## Pluralistic Social Choice & Non-Transitive Human Preferences
+# 2. Averaging Conflicting Group Votes Produces Bland Answers Nobody Wants
+## Separate Group Policies Prevent Cyclic Voting Loops From Breaking Shared Rankings
 
 - **Problem:** Blending feedback from different user groups into 1 single score often leaves every group unhappy.
 - **What Changes:** Replace one-size-fits-all scoring with steerable, policy-scoped preference models.
@@ -64,13 +64,13 @@ review_status: draft_awaiting_meaning_review
 
 ---
 
-# 3. Proving What Actually Drives an Output
-## Superposition, Sparse Autoencoders & Causal Activation Patching
+# 3. Swapping Internal Values Proves What Actually Drives an Output
+## Unmixing Shared Signals and Swapping Values Exposes Passive Bystander Patterns
 
 - **Problem:** Spotting a pattern inside a model's numbers does not prove that pattern caused the final answer.
 - **What Changes:** Unmix packed internal signals with sparse encoders, then swap internal values between clean and altered runs.
-- **Concrete Math:** Suppose a passive probe reads an internal signal with 95% accuracy on a task. When an auditor swaps that signal between runs and the final answer flips only 2% of the time, the signal is a passive bystander.
-- **Why It Works:** Swapping internal values tests direct cause and effect, exposing bystander signals that passive probes miss.
+- **Concrete Math:** Suppose a passive probe reads an internal signal with 95% accuracy on a task. When an auditor swaps that signal between runs and the final answer flips only 2% of the time, the signal is a passive side effect.
+- **Why It Works:** Swapping internal values tests direct cause and effect, exposing passive side signals that passive probes miss.
 - **Hard Limit:** `information` (`emerging`) — passive correlations cannot tell active causes apart from harmless side signals.
 - **Disproof Test:** If turning off a top feature leaves the answer unchanged because a backup circuit fires, that feature is not sufficient alone.
 - **Evidence Pin:** `ai-safety-mechanistic-interp-concepts-research` · `sha256: 0bebfa68c7ba036ae2dd29e0987651b5322ef051a9eb1c004cc3bf4b0865de59`
@@ -81,8 +81,8 @@ review_status: draft_awaiting_meaning_review
 
 ---
 
-# 4. Hard Software Locks Outside the Model
-## Defense-in-Depth Capability Locks & Adversarial Elicitation Evals
+# 4. External Software Locks Block Forbidden Actions When Text Rules Fail
+## Shared Input Streams Require Hard External Permission Gates Before Live Tool Calls
 
 - **Problem:** Polite text rules inside a prompt fail whenever untrusted external text tricks the model into ignoring them.
 - **What Changes:** Place deterministic permission locks and private red-team stress tests outside the language model.
@@ -98,7 +98,7 @@ review_status: draft_awaiting_meaning_review
 
 ---
 
-# Next 3–5 Year Horizon: Where the Field Is Headed
+# Next 3 to 5 Years: External Gates and Exact Checks Become Standard
 
 - **Milestones:** Exact task checkers replace learned score models in coding and math, while deterministic external permission gates become mandatory for enterprise agents.
 - **Walls That Move Next:** Automated swap audits speed up internal circuit inspection (`information`), while soft prompt bypasses (`boundary_constraint`) stay unfixable inside the model alone.
@@ -112,7 +112,7 @@ review_status: draft_awaiting_meaning_review
 
 ---
 
-# Commercial & Product Opportunities
+# Commercial Value Sits in Hard Permission Gateways and Private Red-Team Suites
 
 - **Who Pays:** Banks, healthcare networks, defense contractors, and enterprise security teams deploying AI agents with database, email, and payment access.
 - **Plain Unit Economics:** Suppose 1 unauthorized data leak or wire transfer costs $500,000. Paying $40,000 per year for hard external permission gates gives a 12.5-to-1 risk reduction.
@@ -126,10 +126,10 @@ review_status: draft_awaiting_meaning_review
 
 ---
 
-# Limits of This Talk
+# Evidence Boundary: Draft Claims Require Human Review and Live Red-Team Audits
 
 - **No Human-Approved Production Claims (`claims_allowed: false`):** All 4 subtopics remain `draft_awaiting_meaning_review` until human review completes.
-- **No Unaudited Safety Guarantees:** Deterministic permission locks reduce blast radius, yet every deployment still requires live red-team testing.
+- **No Unaudited Safety Guarantees:** Deterministic permission locks limit damage scope, yet every deployment still requires live red-team testing.
 - **No Unpinned Numbers:** Every claim traces to real anchor repositories in Frontier Signal Atlas:
   - `stanford-cs336-lm-from-scratch-concepts-research`
   - `stanford-cs329h-human-preferences-concepts-research`
