@@ -6,7 +6,7 @@
 
 - **Trend ID**: `trend:multimodal-synergy-early-fusion`
 - **Theme**: `multimodal_grounding_fusion_and_new_senses`
-- **Primary Anchor Source**: `mit-mmai-concepts-research/analysis/why-ladder/pid-redundancy-uniqueness-synergy.json` (`sha256: 217bef7b67698ee2...`, `complete_source_read`)
+- **Primary Anchor Source**: `mit-mmai-concepts-research/analysis/why-ladder/pid-redundancy-uniqueness-synergy.json` (`sha256: 75517ed34664c48b...`, `complete_source_read`)
 
 ## Three-Lens Triangulation (Academia · Industrial Lab · Industry)
 

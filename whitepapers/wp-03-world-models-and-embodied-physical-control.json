@@ -370,7 +370,7 @@
       "industry_signal": "Production healthcare, manufacturing, and search teams combine tabular, clinical text, X-ray, and sensor streams (such as HAIM across 7 Hartford HealthCare hospitals), yet frequently discover that black-box joint models collapse onto one fast shortcut modality when sensors drift or drop out.",
       "gap_diagnosis": "Labs celebrate native early-fusion scale, while first-principles diagnostics (EMAP and OGR) warn that joint training still lets fast-converging streams starve slower modalities unless interaction structure and per-modality overfitting rates are explicitly audited.",
       "disproof_test": "If a purely additive late-fusion baseline (or EMAP projection of the trained network) matches early-fusion accuracy on a task requiring joint cross-modal logic, or if joint training never underperforms the best single stream under modality dropout, early interaction and rebalancing add no lift.",
-      "source_sha256": "217bef7b67698ee2"
+      "source_sha256": "75517ed34664c48b"
     },
     {
       "slug": "cross-modal-alignment-fission-grounding",
