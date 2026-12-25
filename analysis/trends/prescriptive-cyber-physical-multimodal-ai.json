@@ -54,12 +54,12 @@
         {
           "term": "Prescriptive Neural Networks & Mirrored OCT",
           "plain_anchor": "Training directly on action cost and copying into a readable rule tree",
-          "role": "Optimizes expected doubly-robust counterfactual rewards via differentiable softmax loss, then distills prescriptions into an Optimal Classification Tree."
+          "role": "Optimizes expected doubly-robust counterfactual rewards via differentiable score-to-probability normalization loss, then distills prescriptions into an Optimal Classification Tree."
         },
         {
           "term": "Decision-Focused Learning (DFL / SPO)",
           "plain_anchor": "Connecting prediction gradients straight to operational cost",
-          "role": "Extends predict-then-optimize to single- and multistage stochastic programs (arXiv:2611.34419) while auditing hindsight regret pitfalls (NeurIPS 2026 MLxOR)."
+          "role": "Extends predict-then-optimize to single- and multistage chance-based programs (arXiv:2611.34419) while auditing hindsight regret pitfalls (NeurIPS 2026 MLxOR)."
         },
         {
           "term": "Grounded AI & Axiomatic Uncoupling",

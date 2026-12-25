@@ -51,8 +51,8 @@
 
 | Term | Plain Anchor | Technical Role |
 | --- | --- | --- |
-| `Prescriptive Neural Networks & Mirrored OCT` | Training directly on action cost and copying into a readable rule tree | Optimizes expected doubly-robust counterfactual rewards via differentiable softmax loss, then distills prescriptions into an Optimal Classification Tree. |
-| `Decision-Focused Learning (DFL / SPO)` | Connecting prediction gradients straight to operational cost | Extends predict-then-optimize to single- and multistage stochastic programs (arXiv:2611.34419) while auditing hindsight regret pitfalls (NeurIPS 2026 MLxOR). |
+| `Prescriptive Neural Networks & Mirrored OCT` | Training directly on action cost and copying into a readable rule tree | Optimizes expected doubly-robust counterfactual rewards via differentiable score-to-probability normalization loss, then distills prescriptions into an Optimal Classification Tree. |
+| `Decision-Focused Learning (DFL / SPO)` | Connecting prediction gradients straight to operational cost | Extends predict-then-optimize to single- and multistage chance-based programs (arXiv:2611.34419) while auditing hindsight regret pitfalls (NeurIPS 2026 MLxOR). |
 | `Grounded AI & Axiomatic Uncoupling` | Splitting clashing goals and designing for live human trust | Separates Functional Requirements from Design Parameters (Newton Wellesley ER ~50% wait drop) and models human compliance (CTA Route 81 58% vs. 19%). |
 
 **Course-Repo Anchors**:

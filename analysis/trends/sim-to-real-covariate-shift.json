@@ -65,7 +65,7 @@
         {
           "term": "Multimodal Action Collapse",
           "plain_anchor": "Averaging left and right turns straight into the obstacle",
-          "role": "Occurs when squared-error regression fits a single mean to a multi-peaked expert action distribution, requiring mixture, autoregressive, or diffusion/flow-matching policy heads."
+          "role": "Occurs when squared-error regression fits a single mean to a multi-peaked expert action distribution, requiring mixture, one-step-at-a-time, or diffusion/flow-matching policy heads."
         }
       ],
       "course_anchors": [

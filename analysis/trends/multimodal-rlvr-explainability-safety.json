@@ -59,7 +59,7 @@
         {
           "term": "Domain-Aware GRPO (QoQ-Med) & xHAIM",
           "plain_anchor": "Checking exact image spots, rare domains, and cited clinical lines",
-          "role": "Combines accuracy, spatial IoU grounding, scarcity reweighting, and hybrid BM25+embedding citation retrieval for clinical reliability."
+          "role": "Combines accuracy, spatial IoU grounding, scarcity reweighting, and hybrid BM25+coordinate vector citation retrieval for clinical reliability."
         },
         {
           "term": "Indirect Quantification (MultiViz)",

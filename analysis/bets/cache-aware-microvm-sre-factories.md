@@ -8,7 +8,7 @@
 
 **Course mechanisms bounding the bet**:
 - `stanford-cs146s-modern-software-dev-concepts-research` — **Quadratic O(T^2) uncached loop replay vs. 90% KV cache discount & OWASP MCP03:2025 connect-vs-runtime trust gap**: Early-prefix mutation destroys cache hits across 80+ turns, while un-pinned tool schemas allow silent rug-pull exfiltration.
-- `stanford-course-concepts-research` — **Long-context attention KV memory-movement wall**: Re-prefilling unchanged repository tokens on every turn is strictly memory-bandwidth bound.
+- `stanford-course-concepts-research` — **Long-context attention KV memory-movement wall**: Re-prefilling unchanged repository word pieces on every turn is strictly memory-bandwidth bound.
 
 **2-Week Falsifiable Prototype**: Instrument an 80-turn coding/RCA harness with (A) dynamic line-1 metadata & direct host execution vs. (B) immutable cached prefix, 65% fast-model search routing, schema-hash pinning, and ephemeral container with egress allowlist; measure $/task, latency, and simulated MCP rug-pull containment.
 

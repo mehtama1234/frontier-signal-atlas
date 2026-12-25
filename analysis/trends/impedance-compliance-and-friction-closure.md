@@ -1,4 +1,4 @@
-# Impedance Compliance & Friction-Cone Force Closure Under Contact
+# Soft spring-force Compliance & Friction-Cone Force Closure Under Contact
 
 > **Review Gate**: `review_status: draft_awaiting_meaning_review` · `claims_allowed: false` · **Maturity**: `deploying` · **Fundamental Limit**: `boundary_constraint`
 
@@ -10,14 +10,14 @@
 
 ## Three-Lens Triangulation (Academia · Industrial Lab · Industry)
 
-- **Academia Signal**: MIT 6.4210 (Fall 2026) and Stanford AA203 prove that stiff position tracking converts millimeter perception errors into destructive jamming forces, whereas programmable impedance control and antipodal friction-cone grasps keep forces bounded.
-- **Industrial Lab Signal**: Embodied-AI labs pair high-level learned vision policies with low-level 1 kHz torque/impedance controllers and tactile force sensors so learned millimeter jitter never breaks parts.
+- **Academia Signal**: MIT 6.4210 (Fall 2026) and Stanford AA203 prove that stiff position tracking converts millimeter perception errors into destructive jamming forces, whereas programmable soft spring-force control and antipodal friction-cone grasps keep forces bounded.
+- **Industrial Lab Signal**: Embodied-AI labs pair high-level learned vision policies with low-level 1 kHz torque/soft spring-force controllers and tactile force sensors so learned millimeter jitter never breaks parts.
 - **Industry Deployment Signal**: Factory assembly and humanoid pilots discover that pure kinematic position playback fails on peg-in-hole and slippery objects until compliant wrists and force closure are enforced.
 - **Gap Diagnosis**: End-to-end vision-only robot demos often hide rigid-contact fragility on soft props; real metal-on-metal assembly hits hard Coulomb friction-cone and stiffness boundaries immediately.
 
 ## 5-Rung Why-Ladder
 
-1. **What changed**: Low-level robot controllers command virtual spring-damper impedance and verify antipodal friction cones instead of enforcing rigid millimeter coordinates.
+1. **What changed**: Low-level robot controllers command virtual spring-damper soft spring-force and verify antipodal friction cones instead of enforcing rigid millimeter coordinates.
 2. **Why it helps**: Programmable compliance caps peak contact force to stiffness times position error (100x lower on 2 mm camera noise), while friction-cone closure prevents squeeze-induced ejection.
 3. **Why that matters** (`boundary_constraint`): Perception will always carry millimeter uncertainty; rigid controllers amplify tiny errors into broken parts or jammed pegs.
 4. **Simple picture**: Wiping a glass window with a relaxed springy wrist instead of ramming a rigid steel rod against the pane.
@@ -43,15 +43,15 @@
 
 **Transfer puzzle**: A learned vision policy guides a robot arm to plug a USB cable into a server rack, but 2 mm depth-camera jitter snaps connectors. Should the team train a bigger vision model or change the low-level controller?
 
-- **Strong**: Changes the low-level controller to compliant impedance/force control (bounding contact force under 2 mm jitter) while keeping vision for coarse alignment.
-- **Partial**: Suggests slowing the arm down without introducing compliant stiffness/impedance control.
+- **Strong**: Changes the low-level controller to compliant soft spring-force/force control (bounding contact force under 2 mm jitter) while keeping vision for coarse alignment.
+- **Partial**: Suggests slowing the arm down without introducing compliant stiffness/soft spring-force control.
 - **Misconception**: Assumes higher-resolution cameras eliminate physical contact jamming.
 
 ### Layer 3 — Precise Terms, Course Anchors & Scope Limits
 
 | Term | Plain Anchor | Technical Role |
 | --- | --- | --- |
-| `Impedance control` | Making a robot arm respond like a programmable spring and damper on contact | Caps peak jamming forces under inevitable millimeter perception error. |
+| `Impedance control` | Making a robot arm respond as a programmable spring and damper on contact | Caps peak jamming forces under inevitable millimeter perception error. |
 | `Coulomb friction cone` | The safe range of contact angles where squeezing locks an object instead of shooting it out | Governs grasp stability independently of raw motor torque. |
 
 **Course-Repo Anchors**:

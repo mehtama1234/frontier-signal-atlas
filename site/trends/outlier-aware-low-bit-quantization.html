@@ -3,7 +3,7 @@
 <head>
   <meta charset="utf-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1" />
-  <title>Outlier-Aware Low-Bit Quantization (AWQ, SmoothQuant &amp; SVDQuant) · Frontier Signal Atlas</title>
+  <title>Outlier-Aware Low-Bit Low-bit rounding (AWQ, SmoothQuant &amp; SVDQuant) · Frontier Signal Atlas</title>
   <link rel="stylesheet" href="../style.css" />
   <link rel="stylesheet" href="../signal-desk-theme.css" />
   <script defer src="../cmd-palette.js"></script>
@@ -14,7 +14,7 @@
     <nav class="nav"><a href="../index.html" class="active">Themes</a><a href="../world-models.html" class="">World Models Radar</a><a href="../matrix.html" class="">3-Lens Matrix</a><a href="../labs.html" class="">Zero-GPU Labs</a><a href="../workbench.html" class="">Review Workbench</a><a href="../watchlist.html" class="">Watchlist</a><a href="../opportunities.html" class="">Collision Bets</a><a href="../papers.html" class="">Papers</a><a href="../whitepapers.html" class="">Whitepapers</a><a href="../decks.html" class="">Conference Decks</a><a href="../prototypes.html" class="">Prototypes</a><a href="../vision.html" class="">Vision</a><a href="../digest.html" class="">Digest</a><a href="../course-bridge.html" class="">27-Repo Portal</a><a href="../graph.html" class="">Concept Graph</a><a href="../search.html" class="">Master Search</a><a href="../fleet.html" class="">Fleet Launcher</a><a href="../opportunities-radar.html" class="">2027-2031 Radar</a><a href="../studio.html" class="">Studio</a><a href="../os/index.html" class="">OS Studio (39 Courses)</a></nav>
   </header>
   <section class="hero"><div class="hero-inner"><p class="eyebrow">Efficient AI Systems, Compression &amp; Hardware Co-Design · Information · deploying</p>
-<h1>Outlier-Aware Low-Bit Quantization (AWQ, SmoothQuant &amp; SVDQuant)</h1>
+<h1>Outlier-Aware Low-Bit Low-bit rounding (AWQ, SmoothQuant &amp; SVDQuant)</h1>
 <p class="lede">Why does plain 4-bit rounding ruin big language models, and how does shifting scale between inputs and weights save them?</p></div></section>
   <main class="wrap"><div class="banner"><strong>Review Gate:</strong> <code>draft_awaiting_meaning_review</code> · <code>claims_allowed: false</code> · Pinned source: <code>mit-65940-efficient-ai-concepts-research/analysis/why-ladder/llm-outlier-quantization-awq-smoothquant.json</code> (<code>sha256: 54ab899867da…</code>, complete_source_read) · <a href="../workbench.html">Review in Workbench →</a></div>
 
@@ -158,9 +158,9 @@
   <p class="eyebrow">Three-Lens Triangulation</p>
   <h2>Academia · Industrial Lab · Industry Reality</h2>
   <div class="lens-grid">
-    <div class="lens"><h3>Academia Signal</h3><p>Quantization theory and MIT 6.5940 analyses show that large language and diffusion models concentrate 50x to 100x magnitude outliers in a tiny fixed subset of activation channels, causing uniform low-bit scales to waste nearly all integer levels.</p></div>
+    <div class="lens"><h3>Academia Signal</h3><p>Low-bit rounding theory and MIT 6.5940 analyses show that large language and diffusion models concentrate 50x to 100x magnitude outliers in a tiny fixed subset of activation channels, causing uniform low-bit scales to waste nearly all integer levels.</p></div>
     <div class="lens"><h3>Industrial Lab Signal</h3><p>Research labs migrate scale difficulty across mathematically equivalent transforms (SmoothQuant), protect the 1% activation-salient weight channels (AWQ), and absorb extreme diffusion spikes into a 16-bit low-rank branch (SVDQuant W4A4).</p></div>
-    <div class="lens"><h3>Industry Deployment Signal</h3><p>Production serving stacks ship W4A16, W4A8KV4 (QServe), and FP8/INT4 kernels on cloud GPUs and laptops, cutting memory-bandwidth demand by 2x to 4x during autoregressive decoding.</p></div>
+    <div class="lens"><h3>Industry Deployment Signal</h3><p>Production serving stacks ship W4A16, W4A8KV4 (QServe), and FP8/INT4 chip math steps on cloud GPUs and laptops, cutting memory-bandwidth demand by 2x to 4x during one-step-at-a-time decoding.</p></div>
   </div>
   <p><strong>Gap diagnosis:</strong> Low-bit weights slash memory traffic, but uncalibrated rounding or naive activation clipping silently degrades reasoning and long-tail code fidelity unless outlier channels are smoothed or absorbed.</p>
 </section>
@@ -182,7 +182,7 @@
     <li><strong>Why it helps:</strong> Dividing outlier input channels by a scale factor while multiplying matching weights preserves the exact dot product while shrinking activation dynamic range so 4-bit and 8-bit buckets retain signal resolution.</li>
     <li><strong>Why that matters (information):</strong> Low-bit integer formats have very few discrete levels; letting 1% of outlier channels dictate the shared scale crushes the information carried by the remaining 99% of channels.</li>
     <li><strong>Simple picture:</strong> Picture splitting a heavy trunk between two hikers crossing a narrow bridge: moving part of the load from the overloaded hiker onto the light hiker keeps total weight identical while letting both cross cleanly.</li>
-    <li><strong>Disproof / plateau test:</strong> If uniform per-tensor INT4 quantization matches SmoothQuant or AWQ perplexity on a 7B+ LLM with strong activation outlier channels, then outlier-driven dynamic range distortion is not the cause of degradation.</li>
+    <li><strong>Disproof / plateau test:</strong> If uniform per-number-grid INT4 low-bit rounding matches SmoothQuant or AWQ perplexity on a 7B+ LLM with strong activation outlier channels, then outlier-driven dynamic range distortion is not the cause of degradation.</li>
   </ol>
 </section>
 
@@ -198,13 +198,13 @@
   <p><strong>Transfer puzzle:</strong> A team compresses a 13B model to 4 bits using weight size alone and chat quality collapses. Logs show 1% of input channels carry 60x larger values. What change restores 4-bit quality without reverting those weights to 16-bit?</p>
   <ul>
     <li><strong>Strong:</strong> Explains that activation size identifies salient weight channels and proposes per-channel activation-aware scaling (AWQ) or SmoothQuant migration to reduce relative rounding error without mixed-precision hardware stalls.</li>
-    <li><strong>Partial:</strong> Notes that activation spikes hurt quantization and suggests protecting outlier channels, without explaining the mathematically equivalent scaling transform.</li>
+    <li><strong>Partial:</strong> Notes that activation spikes hurt low-bit rounding and suggests protecting outlier channels, without explaining the mathematically equivalent scaling transform.</li>
     <li><strong>Misconception:</strong> Suggests clipping or zeroing out the 1% largest input channels, which erases core model features.</li>
   </ul>
   <h3>Layer 3 — Precise Terms, Course Anchors &amp; Scope Limits</h3>
-  <div class="table-wrap"><table><thead><tr><th>Term</th><th>Plain Anchor</th><th>Technical Role</th></tr></thead><tbody><tr><td><code>SmoothQuant Migration</code></td><td>Shifting spike scale from inputs onto matching weights to balance rounding</td><td>Applies diagonal scaling s^-1 to activations and s to weights so both fit cleanly into INT8/INT4.</td></tr><tr><td><code>Activation-Aware Weight Quantization (AWQ)</code></td><td>Protecting the ~1% salient weight channels guided by input spike size</td><td>Scales salient weights up before rounding so their quantization noise shrinks without mixed-precision overhead.</td></tr><tr><td><code>SVDQuant (W4A4 + Low-Rank Branch)</code></td><td>Absorbing extreme spikes in a tiny clean side branch so 4-bit math stays sharp</td><td>Uses a 16-bit low-rank branch to capture diffusion outliers while keeping main GEMMs in 4-bit.</td></tr></tbody></table></div>
+  <div class="table-wrap"><table><thead><tr><th>Term</th><th>Plain Anchor</th><th>Technical Role</th></tr></thead><tbody><tr><td><code>SmoothQuant Migration</code></td><td>Shifting spike scale from inputs onto matching weights to balance rounding</td><td>Applies diagonal scaling s^-1 to activations and s to weights so both fit cleanly into INT8/INT4.</td></tr><tr><td><code>Activation-Aware Weight Quantization (AWQ)</code></td><td>Protecting the ~1% salient weight channels guided by input spike size</td><td>Scales salient weights up before rounding so their low-bit rounding noise shrinks without mixed-precision overhead.</td></tr><tr><td><code>SVDQuant (W4A4 + Low-Rank Branch)</code></td><td>Absorbing extreme spikes in a tiny clean side branch so 4-bit math stays sharp</td><td>Uses a 16-bit low-rank branch to capture diffusion outliers while keeping main GEMMs in 4-bit.</td></tr></tbody></table></div>
   <h4>Course-Repo Anchors</h4>
-  <ul><li><a href="https://github.com/mehtama1234/mit-65940-efficient-ai-concepts-research/blob/HEAD/analysis/why-ladder/llm-outlier-quantization-awq-smoothquant.json" target="_blank" rel="noopener"><code>mit-65940-efficient-ai-concepts-research/analysis/why-ladder/llm-outlier-quantization-awq-smoothquant.json</code></a> — Pins MIT 6.5940 Lectures 5, 6, 13, and 18 on linear quantization, SmoothQuant, AWQ, QServe, and W4A4 SVDQuant.</li></ul>
+  <ul><li><a href="https://github.com/mehtama1234/mit-65940-efficient-ai-concepts-research/blob/HEAD/analysis/why-ladder/llm-outlier-quantization-awq-smoothquant.json" target="_blank" rel="noopener"><code>mit-65940-efficient-ai-concepts-research/analysis/why-ladder/llm-outlier-quantization-awq-smoothquant.json</code></a> — Pins MIT 6.5940 Lectures 5, 6, 13, and 18 on linear low-bit rounding, SmoothQuant, AWQ, QServe, and W4A4 SVDQuant.</li></ul>
   <p><strong>Scope limits:</strong> Anchored to MIT 6.5940 Fall 2026 Lectures 5, 6, 13, 18 and local zero-GPU outlier MSE verification; task-specific perplexity under reasoning benchmarks still requires direct evaluation.</p>
 </section>
 

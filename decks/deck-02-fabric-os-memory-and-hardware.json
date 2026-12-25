@@ -95,14 +95,18 @@
         "Outlier-Aware Low-Bit Number Packing (AWQ, SmoothQuant & SVDQuant): storing numbers with few bits while protecting rare large values. Status: in use at companies. Limit: information lost in rounding.",
         "Paged Saved Prompt Memory, Attention Sinks & Unified Long-Context Serving: storing conversation notes in small fixed blocks. Status: growing fast. Limit: waiting for data to move.",
         "Hardware-Co-Designed Edge Search, Patch fast on-chip memory & Ahead-of-Time Codegen: designing software and chip hardware together for small devices. Status: in use at companies. Limit: fixed hardware boundaries.",
-        "Chip-Program Compilers, chip-level math code Graphs & IO-Aware Hardware Execution: tools that arrange chip steps to cut data movement. Status: in use at companies. Limit: waiting for data to move."
+        "Chip-Program Compilers, chip-level math code Graphs & IO-Aware Hardware Execution: tools that arrange chip steps to cut data movement. Status: in use at companies. Limit: waiting for data to move.",
+        "**Outlier-aware low-bit numbers:** Storing numbers with few bits while protecting rare large values is in company use, bounded by information lost in rounding.",
+        "**Paged saved prompt memory:** Storing conversation notes in small fixed blocks removes wasted slots, though million-word agent logs still hit memory movement limits.",
+        "**Hardware-software co-design for edge devices:** Designing software and chip memory together for small devices is in company use, bounded by fixed hardware limits.",
+        "**Chip-step compilers and graph capture:** Tools that arrange chip steps to cut data movement are in company use, still bounded by memory wire speed."
       ],
       "visual": {
         "kind": "three_lens",
         "key": "memory-bandwidth-serving-and-hardware-codesign"
       },
       "timing_min": 3.0,
-      "speaker_notes": "Gap for low-bit shrinking stored numbers (`sha256:54ab8998`). Storing weights with few bits cuts memory traffic. Weights are the model's stored numbers. But careless rounding can quietly harm reasoning and rare code cases. This happens unless the few channels with large values are smoothed or handled apart. Gap for paged prompt memory (`sha256:c05ddee7`). Paging stores notes in small blocks and removes wasted empty slots. But agent records of a million word pieces still outgrow the fast memory of one AI chip. Fixing that needs separate retrieval, without losing recall of single facts in long text."
+      "speaker_notes": "Point out the practical gaps. Low-bit numbers cut memory traffic, yet careless rounding quietly hurts reasoning unless rare large-value channels are handled carefully. Similarly, paged prompt memory removes empty-slot waste, yet huge agent histories still outgrow one GPU's fast memory."
     },
     {
       "number": 6,
@@ -217,18 +221,13 @@
   ],
   "sources": [
     {
-      "path": "content/canonical/02-memory-bandwidth-serving-and-hardware-codesign.md",
-      "sha256": "672470fe836fcc9147066d67e861d5a61653dd0f18d8e0a6470ad455941c2207",
-      "inspection_scope": "complete_source_read"
-    },
-    {
       "path": "mml/memory-bandwidth-serving-and-hardware-codesign.json",
       "sha256": "5f54a4edd6044601197817369cacc6afb2d3477520777aa6c4fa5272ff0cfdfb",
       "inspection_scope": "complete_source_read"
     },
     {
       "path": "research/deep-surveys/memory-bandwidth-serving-and-hardware-codesign.md",
-      "sha256": "8b65d7337560183192de370ee24811bec99428b55ea742ef288b382e11a2a82b",
+      "sha256": "7ed73dc342284e02c0382b5a9320d0fcaa5fa77c1ab761f6187e56cb30f885c5",
       "inspection_scope": "complete_source_read"
     }
   ],

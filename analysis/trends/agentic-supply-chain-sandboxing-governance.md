@@ -19,7 +19,7 @@
 
 1. **What changed**: Agent security shifted from prompt-level refusal advice to cryptographic pinning of MCP tool schemas (blocking rug pulls) plus ephemeral microVM sandboxes with zero host credentials and strict outbound egress allowlists.
 2. **Why it helps**: Even if a poisoned issue, dependency, or MCP response hijacks the model's planning stream, hard OS and network boundaries ensure there are no host SSH/AWS keys to read and no open channel to exfiltrate data.
-3. **Why that matters** (`boundary_constraint`): It enforces a non-negotiable boundary_constraint outside the probabilistic token stream, closing the connect-time vs. runtime trust gap.
+3. **Why that matters** (`boundary_constraint`): It enforces a non-negotiable boundary_constraint outside the probabilistic word piece stream, closing the connect-time vs. runtime trust gap.
 4. **Simple picture**: A bank puts a visiting courier inside a glass lobby with no access to the vault or an outside phone, instead of handing them the master keyring and asking them politely to ignore forged notes.
 5. **Disproof test**: If model-level instruction hierarchy training blocked 100% of MCP tool-poisoning, rug-pull, and indirect prompt-injection attacks across benchmarks like MCPTox and Log-To-Leak, OS sandboxing and schema pinning would be unnecessary.
 

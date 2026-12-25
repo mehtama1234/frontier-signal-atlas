@@ -52,7 +52,7 @@
 | Term | Plain Anchor | Technical Role |
 | --- | --- | --- |
 | `Visual Bypass & Reward-Oracle Mismatch` | Chasing text score tricks while ignoring the picture | Multimodal RLVR failure (EMNLP 2026 Findings, arXiv:2607.09492) where proxy reward rises sharply while true visually grounded correctness stagnates. |
-| `Domain-Aware GRPO (QoQ-Med) & xHAIM` | Checking exact image spots, rare domains, and cited clinical lines | Combines accuracy, spatial IoU grounding, scarcity reweighting, and hybrid BM25+embedding citation retrieval for clinical reliability. |
+| `Domain-Aware GRPO (QoQ-Med) & xHAIM` | Checking exact image spots, rare domains, and cited clinical lines | Combines accuracy, spatial IoU grounding, scarcity reweighting, and hybrid BM25+coordinate vector citation retrieval for clinical reliability. |
 | `Indirect Quantification (MultiViz)` | Proving explanations work by testing whether humans catch real bugs | Evaluates explainability via downstream human model-simulation (+26.7 pts) and targeted bug-fixing (+30.5% vs. +1.4% random). |
 
 **Course-Repo Anchors**:

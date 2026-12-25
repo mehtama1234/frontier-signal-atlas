@@ -163,7 +163,7 @@
   <h2>Academia · Industrial Lab · Industry Reality</h2>
   <div class="lens-grid">
     <div class="lens"><h3>Academia Signal</h3><p>Stanford CS149 and CS336 (Spring 2026) quantify the hard laws of multi-node scaling: Amdahl&#x27;s serial ceiling, FSDP/ZeRO state sharding, SIMD warp coherence, and 2D/3D surface-to-volume communication ratios.</p></div>
-    <div class="lens"><h3>Industrial Lab Signal</h3><p>Frontier training stacks orchestrate 3D parallelism (FSDP + tensor + pipeline + context parallelism) with overlapped all-gather/reduce-scatter collectives to keep 10,000+ GPUs above 40% MFU.</p></div>
+    <div class="lens"><h3>Industrial Lab Signal</h3><p>Frontier training stacks orchestrate 3D parallelism (FSDP + number-grid + pipeline + context parallelism) with overlapped all-gather/reduce-scatter collectives to keep 10,000+ GPUs above 40% MFU.</p></div>
     <div class="lens"><h3>Industry Deployment Signal</h3><p>Companies scaling training from 1 node to 16 nodes frequently hit 3x speedups instead of 16x because single-threaded CPU data loaders, un-overlapped collectives, or straggler GPUs trigger Amdahl&#x27;s cap.</p></div>
   </div>
   <p><strong>Gap diagnosis:</strong> Teams buy bigger GPU clusters before profiling serial fractions and network-to-compute ratios, hitting Amdahl&#x27;s 10% serial wall (9.9x ceiling on 1,000 cores) immediately.</p>
@@ -197,7 +197,7 @@
   <p><strong>Plain answer:</strong> Even a tiny ten-percent single-file step puts a hard cap of ten times speedup on a thousand chips. Meanwhile, copying giant states onto every chip overflows memory, and poorly shaped splits force huge edge chatter across slow wires. Sharding slices, shrinking shared edges, and removing single-file waits keep large clusters moving.</p>
   <p><strong>What flips the answer:</strong> If you grow the total job size along with the cluster while keeping serial setup tiny, useful throughput scales much further.</p>
   <h3>Layer 2 — Familiar Analogy &amp; Transfer</h3>
-  <p><strong>Familiar situation:</strong> Eight chefs sharing one spice rack by each keeping one shelf and passing jars while simmering, while making sure no single oven bottlenecks all eight chefs.</p>
+  <p><strong>Familiar situation:</strong> Eight cooks sharing one spice rack by each keeping one shelf and passing jars while simmering, while making sure no single oven bottlenecks all eight cooks.</p>
   <p><strong>What the analogy does not preserve:</strong> In GPU clusters, hardware collective topology (NVLink inside a node vs. InfiniBand across nodes) creates steep bandwidth cliffs across parallelism axes.</p>
   <p><strong>Transfer puzzle:</strong> A team scales a training run from 1 GPU to 8 GPUs and only gets a 3.3x speedup because CPU data preprocessing takes 20% of each step. Should they buy 16 more GPUs or parallelize the data loader?</p>
   <ul>

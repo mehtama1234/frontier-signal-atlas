@@ -87,7 +87,7 @@
         },
         {
           "slug": "deterministic-locks-vs-interp-probes",
-          "title": "Least-Privilege Deterministic Tool Locks vs. Mechanistic Activation Probes",
+          "title": "Least-Privilege Deterministic Tool Locks vs. Internal Activation Probes",
           "lens": "industrial_lab",
           "fundamental_limit": "information",
           "core_claim": "Hard permission boundaries guarantee zero unauthorized tool execution, whereas activation probes remain secondary monitors requiring strict false-alarm calibration."
@@ -135,7 +135,7 @@
         },
         {
           "slug": "memory-bounded-test-time-search",
-          "title": "KV-Cache-Aware Prefix-Sharing Tree Search Under Inference Memory Walls",
+          "title": "Saved-Context-Aware Prefix-Sharing Tree Search Under Inference Memory Walls",
           "verdict": "PROCEED",
           "summary": "Inside a fixed 64k-token KV budget (4k shared prompt), prefix-sharing tree search fits 60 branches vs. 12 independent rollouts (5x), lifting pass@budget from 52.4% to 97.6%."
         },
@@ -237,10 +237,10 @@
       "papers": [
         {
           "slug": "disaggregated-prefill-decode-kv-fabric",
-          "title": "Disaggregated Prefill/Decode Pools & Shared Prefix KV-Cache Fabrics",
+          "title": "Disaggregated Prefill/Decode Pools & Shared Prefix Saved-Context Fabrics",
           "lens": "industrial_lab",
           "fundamental_limit": "waiting_or_movement",
-          "core_claim": "Separating compute-heavy prompt prefill from memory-bound token decode stops long repo prompts from stalling interactive streams."
+          "core_claim": "Separating compute-heavy prompt prefill from memory-bound word decode stops long repo prompts from stalling interactive streams."
         },
         {
           "slug": "io-aware-flash-attention-roofline",
@@ -265,10 +265,10 @@
         },
         {
           "slug": "tito-async-rl-harness-flywheel",
-          "title": "Token-In-Token-Out (TITO) Verified Trace Logging Into Bounded-Staleness Async RL",
+          "title": "Word-Piece-In-Word-Piece-Out Verified Trace Logging Into Bounded-Staleness Async RL",
           "lens": "industrial_lab",
           "fundamental_limit": "waiting_or_movement",
-          "core_claim": "Logging exact token-level tool traces from executable FAIL_TO_PASS tasks lets bounded-staleness async RL distill harness skills directly into weights."
+          "core_claim": "Logging exact word-piece tool traces from executable FAIL_TO_PASS tasks lets bounded-staleness async RL distill harness skills directly into weights."
         },
         {
           "slug": "truthful-agentic-markets-and-csd",
@@ -287,7 +287,7 @@
         },
         {
           "slug": "disaggregated-rlvr-kv-fabric-co-design",
-          "title": "Shared KV-Cache Fabric Bridging Disaggregated Prefill/Decode Serving & Async RLVR Rollouts",
+          "title": "Shared Saved-Context Fabric Bridging Disaggregated Prefill/Decode Serving & Async RLVR Rollouts",
           "verdict": "PROCEED",
           "summary": "Shared prefix KV-fabric + async learner queue (staleness<=2) cut 16-sample 32K GRPO step time from 14.8s to 7.6s (1.95x rollouts/GPU-hr) with 14.5% KV-transfer overhead."
         },
@@ -305,7 +305,7 @@
         },
         {
           "slug": "roofline-fused-serving-with-idempotent-quorum-state",
-          "title": "Roofline-Fused Kernel Serving Paired With Idempotent Quorum State for Fleet Agents",
+          "title": "Roofline-Fused Chip Math Step Serving Paired With Idempotent Quorum State for Fleet Agents",
           "verdict": "PROCEED",
           "summary": "Fused attention + idempotent Raft ledger cut step latency from 140 ms to 83 ms (40.7% faster) and eliminated all 17 duplicate external tool mutations under 15% packet drop."
         }
@@ -402,7 +402,7 @@
         },
         {
           "slug": "deterministic-locks-vs-interp-probes",
-          "title": "Least-Privilege Deterministic Tool Locks vs. Mechanistic Activation Probes",
+          "title": "Least-Privilege Deterministic Tool Locks vs. Internal Activation Probes",
           "lens": "industrial_lab",
           "fundamental_limit": "information",
           "core_claim": "Hard permission boundaries guarantee zero unauthorized tool execution, whereas activation probes remain secondary monitors requiring strict false-alarm calibration."
@@ -430,10 +430,10 @@
         },
         {
           "slug": "tito-async-rl-harness-flywheel",
-          "title": "Token-In-Token-Out (TITO) Verified Trace Logging Into Bounded-Staleness Async RL",
+          "title": "Word-Piece-In-Word-Piece-Out Verified Trace Logging Into Bounded-Staleness Async RL",
           "lens": "industrial_lab",
           "fundamental_limit": "waiting_or_movement",
-          "core_claim": "Logging exact token-level tool traces from executable FAIL_TO_PASS tasks lets bounded-staleness async RL distill harness skills directly into weights."
+          "core_claim": "Logging exact word-piece tool traces from executable FAIL_TO_PASS tasks lets bounded-staleness async RL distill harness skills directly into weights."
         },
         {
           "slug": "truthful-agentic-markets-and-csd",
@@ -569,7 +569,7 @@
         },
         {
           "slug": "straight-ot-flow-matching-compliance",
-          "title": "Straight Optimal-Transport Flow Policies Paired With Soft Impedance Compliance",
+          "title": "Straight Optimal-Transport Flow Policies Paired With Soft Spring-Force Compliance",
           "lens": "academia",
           "fundamental_limit": "waiting_or_movement",
           "core_claim": "Straightening generative action trajectories to 4 solver steps while commanding compliant spring stiffness eliminates millimeter-jitter contact jams."
@@ -602,7 +602,7 @@
         },
         {
           "slug": "straight-flow-policies-with-impedance-compliance",
-          "title": "4-Step Optimal-Transport Flow Policies Wrapped in 1 kHz Impedance + Lyapunov Safety Filters",
+          "title": "4-Step Optimal-Transport Flow Policies Wrapped in 1 kHz Soft Spring-Force + Lyapunov Safety Filters",
           "verdict": "PROCEED",
           "summary": "4-step OT flow ran 12.5x faster than 50-step diffusion while compliant Kp=500 cut contact jams from 174/200 to 0/200 (100% drop; peak force 100 N -> 1.0 N)."
         },
@@ -700,7 +700,7 @@
         },
         {
           "slug": "memory-bounded-test-time-search",
-          "title": "KV-Cache-Aware Prefix-Sharing Tree Search Under Inference Memory Walls",
+          "title": "Saved-Context-Aware Prefix-Sharing Tree Search Under Inference Memory Walls",
           "verdict": "PROCEED",
           "summary": "Inside a fixed 64k-token KV budget (4k shared prompt), prefix-sharing tree search fits 60 branches vs. 12 independent rollouts (5x), lifting pass@budget from 52.4% to 97.6%."
         },

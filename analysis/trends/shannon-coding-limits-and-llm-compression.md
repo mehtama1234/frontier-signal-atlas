@@ -1,4 +1,4 @@
-# Shannon Coding Floors, KL Mismatch & Subword Token Compression
+# Shannon Coding Floors, KL Mismatch & Subword Word piece Compression
 
 > **Review Gate**: `review_status: draft_awaiting_meaning_review` · `claims_allowed: false` · **Maturity**: `deploying` · **Fundamental Limit**: `information`
 
@@ -10,9 +10,9 @@
 
 ## Three-Lens Triangulation (Academia · Industrial Lab · Industry)
 
-- **Academia Signal**: David MacKay's ITILA and Stanford CS336 (Spring 2026) prove that next-token cross-entropy loss is literally average compressed message length: Shannon entropy sets the unbreakable floor and KL divergence measures exact extra bits wasted by model mismatch.
-- **Industrial Lab Signal**: Pretraining labs evaluate tokenizers by bytes-per-token fertility and treat frontier language modeling as universal lossless compression across text, code, and multimodal streams.
-- **Industry Deployment Signal**: Production LLM teams routinely overlook tokenizer mismatch on non-English languages, JSON, and domain logs—paying 2x–4x extra inference tokens and latency purely from poor coding efficiency.
+- **Academia Signal**: David MacKay's ITILA and Stanford CS336 (Spring 2026) prove that next-word piece cross-entropy loss is literally average compressed message length: Shannon entropy sets the unbreakable floor and KL divergence measures exact extra bits wasted by model mismatch.
+- **Industrial Lab Signal**: Pretraining labs evaluate tokenizers by bytes-per-word piece fertility and treat frontier language modeling as universal lossless compression across text, code, and multimodal streams.
+- **Industry Deployment Signal**: Production LLM teams routinely overlook tokenizer mismatch on non-English languages, JSON, and domain logs—paying 2x–4x extra inference word pieces and latency purely from poor coding efficiency.
 - **Gap Diagnosis**: Teams treat cross-entropy as an abstract ML score and tokenization as a minor preprocessing detail, whereas MacKay's coding theorem proves every extra bit of mismatch translates directly into sequence length, memory, and dollar cost.
 
 ## 5-Rung Why-Ladder
@@ -39,13 +39,13 @@
 
 **Familiar situation**: Shorthand stenography giving common courtroom phrases a single stroke while spelling rare names letter by letter.
 
-**What the analogy does not preserve**: Human shorthand is static across trials, whereas autoregressive neural compressors dynamically update symbol probabilities at every single token based on full context.
+**What the analogy does not preserve**: Human shorthand is static across trials, whereas one-step-at-a-time neural compressors dynamically update symbol probabilities at every single word piece based on full context.
 
 **Transfer puzzle**: A Japanese fintech company switches from an English-heavy tokenizer to a domain-matched tokenizer and sees LLM API latency and bill drop 45% with identical model quality. Why?
 
 - **Strong**: Explains that the English-heavy codebook suffered high KL/coding mismatch on Japanese and financial JSON, inflating sequence length and quadratic attention cost.
 - **Partial**: Notes the old tokenizer split Japanese words into more pieces without linking to coding mismatch and attention cost.
-- **Misconception**: Thinks fewer tokens means the model is throwing away information lossily.
+- **Misconception**: Thinks fewer word pieces means the model is throwing away information lossily.
 
 ### Layer 3 — Precise Terms, Course Anchors & Scope Limits
 

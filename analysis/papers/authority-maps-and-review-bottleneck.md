@@ -1,11 +1,11 @@
-# Paper Finding: Authority Maps, MicroVM Replay Cages & the Agentic Code-Review Bottleneck
+# Authority Maps, MicroVM Replay Cages & the Agentic Code-Review Bottleneck
 
 - **Slug:** `authority-maps-and-review-bottleneck` | **Year:** `2026` | **Lens:** `industry` | **Venue / Source:** Stanford CS146S Modern Software Development & Production Studies
 - **Fundamental Limit:** `incentive_or_proxy_gap` | **North-Star OS:** `agent-os`
 - **Pinned Provenance:** `stanford-cs146s-modern-software-dev-concepts-research/analysis/why-ladder/ai-security-scanning-false-positive-trap.json` (`sha256:47f2d39a4ff3`, `complete_source_read`)
 - **Review Gate:** `draft_awaiting_meaning_review` (`claims_allowed: false`)
 
-## 5-Part Finding Kernel
+## 5-Part Core Finding
 1. **Core Claim:** Generating code faster shifts the delivery bottleneck directly onto human diff comprehension unless machine-checked authority boundaries filter patches first.
 2. **Mechanism Delta:** Adds machine-checked authority maps and immutable MicroVM replay cages upstream of human code review.
 3. **What It Establishes:** Establishes that shrinking reviewer scope to verified invariant-preserving diffs cuts review time and escaped defects.

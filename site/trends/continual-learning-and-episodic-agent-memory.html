@@ -177,7 +177,7 @@
     <li><strong>Why it helps:</strong> Testing each candidate weight or memory write against independent ground truth prevents one noisy trajectory from corrupting every subsequent prediction or session.</li>
     <li><strong>Why that matters (feedback_or_delay):</strong> It resolves the feedback_or_delay and information instability of closed-loop self-writing (W_t -&gt; x_t -&gt; W_{t+1}), where fitting one&#x27;s own output looks like lower loss while actively harming real-world accuracy.</li>
     <li><strong>Simple picture:</strong> A scientist writes daily scratch notes on a whiteboard and only copies a finding into the permanent lab handbook after an independent experiment confirms it.</li>
-    <li><strong>Disproof / plateau test:</strong> If retaining every self-generated fast-weight or episodic memory write over 128K+ token streams never degraded accuracy on held-out real tasks, external write-gates like Settlement would be unnecessary.</li>
+    <li><strong>Disproof / plateau test:</strong> If retaining every self-generated fast-weight or episodic memory write over 128K+ word piece streams never degraded accuracy on held-out real tasks, external write-gates like Settlement would be unnecessary.</li>
   </ol>
 </section>
 
@@ -189,7 +189,7 @@
   <p><strong>What flips the answer:</strong> If memory only stores verified facts from external tools or human-approved rules, persistent memory stays helpful without self-poisoning.</p>
   <h3>Layer 2 — Familiar Analogy &amp; Transfer</h3>
   <p><strong>Familiar situation:</strong> A student who memorizes their own ungraded practice essays starts repeating the same grammar mistakes with growing confidence until a teacher marks them against a real rubric.</p>
-  <p><strong>What the analogy does not preserve:</strong> In fast-weight Test-Time Training, each retained weight update literally alters the neural parameters generating the very next token chunk, creating nonlinear drift across a single 128K stream.</p>
+  <p><strong>What the analogy does not preserve:</strong> In fast-weight Test-Time Training, each retained weight update literally alters the neural parameters generating the very next word piece chunk, creating nonlinear drift across a single 128K stream.</p>
   <p><strong>Transfer puzzle:</strong> A coding assistant automatically appends &#x27;lessons learned&#x27; from every chat session into a shared team memory file. After three months, agents start giving broken advice based on old half-baked workarounds. What write-gate rule fixes this?</p>
   <ul>
     <li><strong>Strong:</strong> Diagnoses closed-loop self-generated memory poisoning (analogous to TTT Ouroboros drift), and introduces a Settlement-style external write-gate: only persist memories verified by passing tests, independent benchmarks, or human review, with expiration/pruning of stale entries.</li>
@@ -200,7 +200,7 @@
   <div class="table-wrap"><table><thead><tr><th>Term</th><th>Plain Anchor</th><th>Technical Role</th></tr></thead><tbody><tr><td><code>Self-Generated TTT Feedback Drift (arXiv:2610.05076)</code></td><td>Tight loop where self-written weights degrade real-world accuracy</td><td>Measured up to 3.01 nats endpoint gap over 128K streams across 125M–4B models.</td></tr><tr><td><code>Settlement Validation Write-Gate</code></td><td>Testing a candidate update on an outside real check before saving it</td><td>Reduces TTT endpoint gap to &lt;= 0.07 nats (&gt;98% damage removed) while preserving real adaptation.</td></tr></tbody></table></div>
   <h4>Course-Repo Anchors</h4>
   <ul><li><a href="https://github.com/mehtama1234/frontier-signal-atlas/blob/HEAD/data/frontier-sources-2026.md" target="_blank" rel="noopener"><code>frontier-signal-atlas/data/frontier-sources-2026.md</code></a> — Pins KAUST Oct 2026 TTT feedback study (arXiv:2610.05076) and Settlement rule.</li></ul>
-  <p><strong>Scope limits:</strong> Measured on 125M–4B models over 128K-token streams; production episodic memory systems face the same structural write-gate requirement at the text-store layer.</p>
+  <p><strong>Scope limits:</strong> Measured on 125M–4B models over 128K-word streams; production episodic memory systems face the same structural write-gate requirement at the text-store layer.</p>
 </section>
 
 <section class="panel">

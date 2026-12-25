@@ -1,7 +1,7 @@
 {
   "slug": "deterministic-locks-vs-interp-probes",
-  "title": "Least-Privilege Deterministic Tool Locks vs. Mechanistic Activation Probes",
-  "venue_or_source": "AI Safety, Mechanistic Interpretability & Agent Sandboxing Literature",
+  "title": "Least-Privilege Deterministic Tool Locks vs. Internal Activation Probes",
+  "venue_or_source": "AI Safety, Internal-Circuit Interpretability & Agent Sandboxing Literature",
   "year": 2026,
   "lens": "industrial_lab",
   "source_ref": "ai-safety-mechanistic-interp-concepts-research/analysis/why-ladder/causal-activation-patching.json",

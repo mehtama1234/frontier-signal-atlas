@@ -66,7 +66,7 @@ If simply making a model larger eliminates score gaming, memory-wire slowdowns, 
 - **What Changes First (2027–2028):** Teams stop competing on raw chat fluency alone and shift budgets toward automated pass-fail checkers, memory-saving serving systems, and hard tool permission locks.
 - **Next Bottleneck (2028–2030):** Once cheap models handle routine drafts, the main limits move to checking complex multi-step work, data-center electricity and cooling, and safe physical contact in the real world.
 - **What Stays Hard Through 2031:** Missing facts cannot be guessed back, moving bytes over wires still costs time and electricity, and loose scores will always be gamed under heavy search.
-- **Everyday 2031 Picture:** Live AI looks less like a single giant chatbot and more like a checked operating system with hard permission locks, automated pass-fail tests, and clear human approval gates.
+- **Everyday 2031 Picture:** Live AI operates not as a single giant chatbot, but as a checked operating system with hard permission locks, automated pass-fail tests, and clear human approval gates.
 
 ## Where Durable Commercial Value Accumulates
 

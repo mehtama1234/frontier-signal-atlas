@@ -1,4 +1,4 @@
-# FP8/FP4 Mixed-Precision & 3D/4D MoE Parallel Training
+# FP8/FP4 Mixed-Precision & 3D/4D expert-routing Parallel Training
 
 > **Review Gate**: `review_status: draft_awaiting_meaning_review` · `claims_allowed: false` · **Maturity**: `deploying` · **Fundamental Limit**: `waiting_or_movement`
 
@@ -10,18 +10,18 @@
 
 ## Three-Lens Triangulation (Academia · Industrial Lab · Industry)
 
-- **Academia Signal**: Distributed-training systems work (Zero Bubble, DualPipe, blockwise FP8 scaling) targets pipeline bubbles and cross-node MoE all-to-all communication that otherwise sit directly on the training critical path.
-- **Industrial Lab Signal**: DeepSeek-V3 (arXiv:2412.19437) trained a 671B/37B MoE on 14.8T tokens in 2.664M H800 GPU hours ($5.576M official run) using fine-grained 128×128 weight / 1×128 activation FP8 scaling, DualPipe bidirectional overlap, and auxiliary-loss-free balancing; GigaChat 4 (Nov 2026) replicated this FP8 recipe at 708B.
-- **Industry Deployment Signal**: Enterprises adopting FP8/FP4 training find that naive per-tensor scaling triggers loss spikes and expert-routing collapse, requiring fine-grained block scaling while keeping numerically sensitive norms and master weights in BF16/FP32.
-- **Gap Diagnosis**: Hardware FP8/FP4 tensor cores promise 2–4× peak math operations, yet real training speedup depends equally on hiding cross-node MoE all-to-all communication (DualPipe/DeepEP) and preventing quantization outliers from destabilizing late-stage convergence.
+- **Academia Signal**: Distributed-training systems work (Zero Bubble, DualPipe, blockwise FP8 scaling) targets pipeline bubbles and cross-node expert-routing all-to-all communication that otherwise sit directly on the training critical path.
+- **Industrial Lab Signal**: DeepSeek-V3 (arXiv:2412.19437) trained a 671B/37B expert-routing on 14.8T word pieces in 2.664M H800 GPU hours ($5.576M official run) using fine-grained 128×128 weight / 1×128 activation FP8 scaling, DualPipe bidirectional overlap, and auxiliary-loss-free balancing; GigaChat 4 (Nov 2026) replicated this FP8 recipe at 708B.
+- **Industry Deployment Signal**: Enterprises adopting FP8/FP4 training find that naive per-number-grid scaling triggers loss spikes and expert-routing collapse, requiring fine-grained block scaling while keeping numerically sensitive norms and master weights in BF16/FP32.
+- **Gap Diagnosis**: Hardware FP8/FP4 number-grid cores promise 2–4× peak math operations, yet real training speedup depends equally on hiding cross-node expert-routing all-to-all communication (DualPipe/DeepEP) and preventing low-bit rounding outliers from destabilizing late-stage convergence.
 
 ## 5-Rung Why-Ladder
 
-1. **What changed**: Large-scale MoE pre-training shifted from BF16 with synchronous pipeline/all-to-all stalls to blockwise FP8 mixed precision (128×128 weight / 1×128 activation tiles) paired with bidirectional compute-communication overlap (DualPipe + DeepEP).
-2. **Why it helps**: Fine-grained block scaling isolates activation outliers so low-precision matrix multiplies stay accurate without loss spikes, while overlapping MoE all-to-all transfers with forward/backward compute hides network wait time.
+1. **What changed**: Large-scale expert-routing pre-training shifted from BF16 with synchronous pipeline/all-to-all stalls to blockwise FP8 mixed precision (128×128 weight / 1×128 activation tiles) paired with bidirectional compute-communication overlap (DualPipe + DeepEP).
+2. **Why it helps**: Fine-grained block scaling isolates activation outliers so low-precision matrix multiplies stay accurate without loss spikes, while overlapping expert-routing all-to-all transfers with forward/backward compute hides network wait time.
 3. **Why that matters** (`waiting_or_movement`): It attacks the waiting_or_movement limit of multi-thousand-GPU training—shrinking both memory-bandwidth traffic and cross-node communication bubbles simultaneously.
 4. **Simple picture**: A factory speeds up assembly by packing parts into smaller, lighter trays (FP8) and shipping the next tray down the belt while workers bolt the current one (DualPipe), instead of halting the line for every delivery.
-5. **Disproof test**: If naive per-tensor FP8 matched blockwise FP8 stability at 600B+ scale, or if cross-node MoE all-to-all never stalled step time without DualPipe overlap, fine-grained co-design would be unnecessary.
+5. **Disproof test**: If naive per-number-grid FP8 matched blockwise FP8 stability at 600B+ scale, or if cross-node expert-routing all-to-all never stalled step time without DualPipe overlap, fine-grained co-design would be unnecessary.
 
 ## MML 3-Layer Plain-Language Brief
 
@@ -39,20 +39,20 @@
 
 **Familiar situation**: Weighing a truckload of feathers and one anvil on separate small scales gives accurate readings for both, whereas putting them on one giant scale hides the weight of every feather.
 
-**What the analogy does not preserve**: Physical scales do not feed back into each other across thousands of steps, whereas numerical rounding errors in FP8 training can compound over trillions of tokens unless high-precision master weights and accumulation buffers are preserved.
+**What the analogy does not preserve**: Physical scales do not feed back into each other across thousands of steps, whereas numerical rounding errors in FP8 training can compound over trillions of word pieces unless high-precision master weights and accumulation buffers are preserved.
 
-**Transfer puzzle**: A team switches a 400B MoE training run from BF16 to per-tensor FP8 across 128 nodes; training hits NaN loss spikes and step time barely improves because all-to-all networking stalls every layer. What two co-design fixes solve both issues?
+**Transfer puzzle**: A team switches a 400B expert-routing training run from BF16 to per-number-grid FP8 across 128 nodes; training hits NaN loss spikes and step time barely improves because all-to-all networking stalls every layer. What two co-design fixes solve both issues?
 
-- **Strong**: Switches from per-tensor to fine-grained blockwise FP8 scaling (retaining BF16/FP32 for norms/master weights) to eliminate outlier loss spikes, and overlaps MoE all-to-all transfers with compute (DualPipe/DeepEP) while keeping expert parallelism inside NVLink domains where possible.
+- **Strong**: Switches from per-number-grid to fine-grained blockwise FP8 scaling (retaining BF16/FP32 for norms/master weights) to eliminate outlier loss spikes, and overlaps expert-routing all-to-all transfers with compute (DualPipe/DeepEP) while keeping expert parallelism inside NVLink domains where possible.
 - **Partial**: Identifies blockwise FP8 scaling for stability, but misses the cross-node all-to-all communication overlap bottleneck.
-- **Misconception**: Assumes lowering the learning rate alone fixes per-tensor FP8 quantization spikes and network stalls.
+- **Misconception**: Assumes lowering the learning rate alone fixes per-number-grid FP8 low-bit rounding spikes and network stalls.
 
 ### Layer 3 — Precise Terms, Course Anchors & Scope Limits
 
 | Term | Plain Anchor | Technical Role |
 | --- | --- | --- |
-| `Blockwise FP8 Mixed-Precision (128×128 / 1×128)` | Scaling tiny local blocks so one outlier never ruins a whole layer | Enabled DeepSeek-V3's 2.664M H800-hour run on 14.8T tokens and replicated in GigaChat 4. |
-| `DualPipe & DeepEP Overlap` | Sending chip-to-chip data while other math runs | Hides pipeline bubbles and cross-node MoE all-to-all latency. |
+| `Blockwise FP8 Mixed-Precision (128×128 / 1×128)` | Scaling tiny local blocks so one outlier never ruins a whole layer | Enabled DeepSeek-V3's 2.664M H800-hour run on 14.8T word pieces and replicated in GigaChat 4. |
+| `DualPipe & DeepEP Overlap` | Sending chip-to-chip data while other math runs | Hides pipeline bubbles and cross-node expert-routing all-to-all latency. |
 
 **Course-Repo Anchors**:
 - `frontier-signal-atlas` — `data/frontier-sources-2026.md`: Pins DeepSeek-V3 (arXiv:2412.19437) and GigaChat 4 (Nov 2026) FP8 + DualPipe details.

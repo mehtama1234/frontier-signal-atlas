@@ -319,18 +319,13 @@
   ],
   "sources": [
     {
-      "path": "content/canonical/00-master-six-walls.md",
-      "sha256": "7a2e7a38f09a2c0f53a18488c6bc045322528d75c5f05f79a8089938d5949674",
-      "inspection_scope": "complete_source_read"
-    },
-    {
       "path": "data/taxonomy.json",
       "sha256": "6798bd707f2c2da69c1a17b863fdecb155cb2ca64d7792b343495808abd5c9db",
       "inspection_scope": "complete_source_read"
     },
     {
       "path": "data/vision-map.json",
-      "sha256": "9622a0e0e092addc0e59cbf8d66cd6178012bfe673dfcb97ec93547188699967",
+      "sha256": "1356f72d513403d6a3784556a508b5ab1fa4b02f1ae17b5a03dd1013a2dc5c37",
       "inspection_scope": "complete_source_read"
     },
     {

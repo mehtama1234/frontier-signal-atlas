@@ -1,4 +1,4 @@
-# Multi-Step Agent Evals, Macro-MCC & Trajectory Distillation
+# Multi-Step Agent Evals, Macro-MCC & Trajectory Teacher-to-student compression
 
 > **Review Gate**: `review_status: draft_awaiting_meaning_review` · `claims_allowed: false` · **Maturity**: `bottlenecked` · **Fundamental Limit**: `incentive_or_proxy_gap`
 
@@ -17,7 +17,7 @@
 
 ## 5-Rung Why-Ladder
 
-1. **What changed**: Agent evaluation shifted from aggregate pass-rate accuracy and static final-answer grading to error-family macro-MCC scoring over full trajectories, controlled observation A/B experiments, and verifier-calibrated distillation (PDR/RTV).
+1. **What changed**: Agent evaluation shifted from aggregate pass-rate accuracy and static final-answer grading to error-family macro-MCC scoring over full trajectories, controlled observation A/B experiments, and verifier-calibrated teacher-to-student compression (PDR/RTV).
 2. **Why it helps**: Balanced correlation metrics immediately expose majority-class collapse (constant 'pass' judges score 0.0), terminal exclusion prevents double-counting crashes, and trajectory inspection catches silent wrong-data errors that final screenshots hide.
 3. **Why that matters** (`incentive_or_proxy_gap`): It directly tightens the incentive_or_proxy_gap limit: every RL run, harness tweak, and test-time search loop is only as trustworthy as the verifier scoring it.
 4. **Simple picture**: Grading a building inspector by how well they spot rare gas leaks rather than giving them 95% accuracy for stamping 'safe' on every door.
@@ -52,7 +52,7 @@
 | Term | Plain Anchor | Technical Role |
 | --- | --- | --- |
 | `Terminal-Exclusion Macro-MCC` | Balanced hit-and-miss score across error families that excludes fatal crashes from downstream quality buckets | CMU 11-768 Assignment 2 scoring rule that scores constant rubber-stamp judges at 0.000. |
-| `Verifier False-Positive Ceiling & PDR/RTV` | Upper limit on picking winners when a noisy judge accepts wrong tries, mitigated by distilling candidate summaries | CMU 11-768 Lecture 20 analysis of repeated sampling limits and tournament distillation. |
+| `Verifier False-Positive Ceiling & PDR/RTV` | Upper limit on picking winners when a noisy judge accepts wrong tries, mitigated by distilling candidate summaries | CMU 11-768 Lecture 20 analysis of repeated sampling limits and tournament teacher-to-student compression. |
 
 **Course-Repo Anchors**:
 - `cmu-11768-ai-agents-concepts-research` — `analysis/why-ladder/terminal_exclusion_macro_mcc_eval.json`: Pins Assignment 2 4-family macro-MCC rubric and deterministic Lab 3.

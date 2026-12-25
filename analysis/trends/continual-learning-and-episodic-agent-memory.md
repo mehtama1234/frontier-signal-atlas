@@ -21,7 +21,7 @@
 2. **Why it helps**: Testing each candidate weight or memory write against independent ground truth prevents one noisy trajectory from corrupting every subsequent prediction or session.
 3. **Why that matters** (`feedback_or_delay`): It resolves the feedback_or_delay and information instability of closed-loop self-writing (W_t -> x_t -> W_{t+1}), where fitting one's own output looks like lower loss while actively harming real-world accuracy.
 4. **Simple picture**: A scientist writes daily scratch notes on a whiteboard and only copies a finding into the permanent lab handbook after an independent experiment confirms it.
-5. **Disproof test**: If retaining every self-generated fast-weight or episodic memory write over 128K+ token streams never degraded accuracy on held-out real tasks, external write-gates like Settlement would be unnecessary.
+5. **Disproof test**: If retaining every self-generated fast-weight or episodic memory write over 128K+ word piece streams never degraded accuracy on held-out real tasks, external write-gates like Settlement would be unnecessary.
 
 ## MML 3-Layer Plain-Language Brief
 
@@ -39,7 +39,7 @@
 
 **Familiar situation**: A student who memorizes their own ungraded practice essays starts repeating the same grammar mistakes with growing confidence until a teacher marks them against a real rubric.
 
-**What the analogy does not preserve**: In fast-weight Test-Time Training, each retained weight update literally alters the neural parameters generating the very next token chunk, creating nonlinear drift across a single 128K stream.
+**What the analogy does not preserve**: In fast-weight Test-Time Training, each retained weight update literally alters the neural parameters generating the very next word piece chunk, creating nonlinear drift across a single 128K stream.
 
 **Transfer puzzle**: A coding assistant automatically appends 'lessons learned' from every chat session into a shared team memory file. After three months, agents start giving broken advice based on old half-baked workarounds. What write-gate rule fixes this?
 
@@ -57,4 +57,4 @@
 **Course-Repo Anchors**:
 - `frontier-signal-atlas` — `data/frontier-sources-2026.md`: Pins KAUST Oct 2026 TTT feedback study (arXiv:2610.05076) and Settlement rule.
 
-**Scope limits**: Measured on 125M–4B models over 128K-token streams; production episodic memory systems face the same structural write-gate requirement at the text-store layer.
+**Scope limits**: Measured on 125M–4B models over 128K-word streams; production episodic memory systems face the same structural write-gate requirement at the text-store layer.

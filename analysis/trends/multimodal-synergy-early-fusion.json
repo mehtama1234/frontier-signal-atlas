@@ -12,13 +12,13 @@
   "claims_allowed": false,
   "three_lenses": {
     "academia_signal": "Academic multimodal theory decomposes task information into Redundancy, Uniqueness, and joint-only interaction (PID), proves that late additive fusion cannot compute non-additive interactions like XOR or sarcasm, and introduces EMAP additive projections and OGR modality rebalancing.",
-    "industrial_lab_signal": "Frontier labs (Chameleon, MM1, MoMa, Native Multimodal Scaling Laws, Llama 4) are shifting from frozen image-encoder late adapters to native early-fusion transformers with sparse modality-agnostic Mixture-of-Experts trained end-to-end on interleaved token streams.",
+    "industrial_lab_signal": "Frontier labs (Chameleon, MM1, MoMa, Native Multimodal Scaling Laws, Llama 4) are shifting from frozen image-encoder late adapters to native early-fusion attention-based models with sparse modality-agnostic Mixture-of-Experts trained end-to-end on interleaved word piece streams.",
     "industry_signal": "Production healthcare, manufacturing, and search teams combine tabular, clinical text, X-ray, and sensor streams (such as HAIM across 7 Hartford HealthCare hospitals), yet frequently discover that black-box joint models collapse onto one fast shortcut modality when sensors drift or drop out.",
-    "gap_diagnosis": "Labs celebrate native early-fusion scale, while first-principles diagnostics (EMAP and OGR) warn that joint training still lets fast-converging streams starve slower modalities unless interaction structure and per-modality overfitting rates are explicitly audited."
+    "gap_diagnosis": "Labs celebrate native early-fusion scale, while first-principles diagnostics (EMAP and OGR) warn that joint training still lets fast-converging streams starve slower modalities unless interaction structure and per-modality memorizing training examples rates are explicitly audited."
   },
   "why_ladder": {
-    "what_changed": "Replace late additive score averaging and frozen-encoder bolting with native early-fusion token streams, interaction-aware routing, and Overfitting-to-Generalization rebalancing audited by additive EMAP baselines.",
-    "why_it_helps": "Allowing raw patches and text tokens to attend to each other from early layers lets the network compute non-additive joint-only functions that additive late fusion mathematically misses, while rebalancing stops one fast stream from starving slower streams of gradient updates.",
+    "what_changed": "Replace late additive score averaging and frozen-encoder bolting with native early-fusion word piece streams, interaction-aware routing, and Memorizing training examples-to-Generalization rebalancing audited by additive EMAP baselines.",
+    "why_it_helps": "Allowing raw patches and text word pieces to attend to each other from early layers lets the network compute non-additive joint-only functions that additive late fusion mathematically misses, while rebalancing stops one fast stream from starving slower streams of gradient updates.",
     "why_that_matters": "Removes the information ceiling where separate unimodal encoders discard joint-only cues and modality starvation drops joint test performance below the best single stream.",
     "fundamental_limit": "information",
     "simple_picture": "Hearing 'great job' paired with an eye-roll means sarcasm; scoring the words in one room and the face in another room and adding the two numbers completely misses the joke.",
@@ -44,7 +44,7 @@
         "prompt": "A factory fuses high-frame-rate camera video with acoustic emission sensors to catch weld defects. Joint training scores 3% lower than video alone, and accuracy collapses whenever smoke dims the camera. Explain both mechanisms and how to audit them.",
         "rubric": {
           "strong": "Diagnoses modality starvation (fast-converging video dominating gradients and starving the acoustic branch) and prescribes additive EMAP diagnostics plus adaptive modality masking or OGR rebalancing so acoustic cues generalize when vision drops.",
-          "partial": "Notices the model relies too heavily on video, without naming training-time convergence/overfitting asymmetry or recommending an additive audit and rebalancing.",
+          "partial": "Notices the model relies too heavily on video, without naming training-time convergence/memorizing training examples asymmetry or recommending an additive audit and rebalancing.",
           "misconception": "Concludes acoustic sensors carry no useful defect information because joint accuracy fell below video alone."
         }
       }
@@ -64,7 +64,7 @@
         {
           "term": "Overfitting-to-Generalization Ratio (OGR)",
           "plain_anchor": "Tracking fast vs. slow stream learning speed",
-          "role": "Measures per-modality convergence and overfitting rates to reweight or mask dominant streams before they starve slower modalities."
+          "role": "Measures per-modality convergence and memorizing training examples rates to reweight or mask dominant streams before they starve slower modalities."
         }
       ],
       "course_anchors": [

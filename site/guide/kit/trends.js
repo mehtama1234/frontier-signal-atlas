@@ -8,7 +8,7 @@ window.FSA_TRENDS = [
 "limit": "waiting_or_movement",
 "status": "draft_awaiting_meaning_review",
 "claims": false,
-"disproof": "If loading 100+ raw MCP tool schemas and full runbooks on every turn produced no measurable increase in token latency, cost, or wrong-tool selection compared with lazy-loaded skills, progressive disclosure would fail to justify its trigger-testing overhead.",
+"disproof": "If loading 100+ raw MCP tool schemas and full runbooks on every turn produced no measurable increase in word piece latency, cost, or wrong-tool selection compared with lazy-loaded skills, progressive disclosure would fail to justify its trigger-testing overhead.",
 "file": "analysis/trends/agent-harness-skills-vs-mcp.json",
 "lStatus": 11,
 "lDisproof": 25
@@ -47,7 +47,7 @@ window.FSA_TRENDS = [
 "limit": "waiting_or_movement",
 "status": "draft_awaiting_meaning_review",
 "claims": false,
-"disproof": "If multi-turn agent episodes finished in uniform wall-clock time and string detokenization always round-tripped to identical token IDs, synchronous string-based RL would match async TITO throughput and stability.",
+"disproof": "If multi-turn agent episodes finished in uniform wall-clock time and string detokenization always round-tripped to identical word piece IDs, synchronous string-based RL would match async TITO throughput and stability.",
 "file": "analysis/trends/agentic-rl-systems-tito-async.json",
 "lStatus": 11,
 "lDisproof": 25
@@ -112,7 +112,7 @@ window.FSA_TRENDS = [
 "limit": "waiting_or_movement",
 "status": "draft_awaiting_meaning_review",
 "claims": false,
-"disproof": "If doubling the context length of a decoder model leaves per-token decode latency flat while arithmetic utilization stays near hardware peak, then memory movement of the stored history is no longer the limiting wall.",
+"disproof": "If doubling the context length of a decoder model leaves per-word piece decode latency flat while arithmetic utilization stays near hardware peak, then memory movement of the stored history is no longer the limiting wall.",
 "file": "analysis/trends/attention-memory-movement-wall.json",
 "lStatus": 11,
 "lDisproof": 25
@@ -145,13 +145,13 @@ window.FSA_TRENDS = [
 },
 {
 "slug": "autoregressive-video-rollout-forcing",
-"title": "Autoregressive Video World Models: Self Forcing & Fast Flow Sampling",
+"title": "One-step-at-a-time Video World Models: Self Forcing & Fast Flow Sampling",
 "theme": "Physical AI, Control & World Models",
 "maturity": "inflecting",
 "limit": "feedback_or_delay",
 "status": "draft_awaiting_meaning_review",
 "claims": false,
-"disproof": "If a video world model trained with Self Forcing and few-step flow distillation still drifts into unrecognizable frames at the exact same step-by-step trial step as a teacher-forced baseline of equal size, then exposure bias was not the main cause of step-by-step trial collapse.",
+"disproof": "If a video world model trained with Self Forcing and few-step flow teacher-to-student compression still drifts into unrecognizable frames at the exact same step-by-step trial step as a teacher-forced baseline of equal size, then exposure bias was not the main cause of step-by-step trial collapse.",
 "file": "analysis/trends/autoregressive-video-rollout-forcing.json",
 "lStatus": 11,
 "lDisproof": 25
@@ -268,7 +268,7 @@ window.FSA_TRENDS = [
 "limit": "feedback_or_delay",
 "status": "draft_awaiting_meaning_review",
 "claims": false,
-"disproof": "If retaining every self-generated fast-weight or episodic memory write over 128K+ token streams never degraded accuracy on held-out real tasks, external write-gates like Settlement would be unnecessary.",
+"disproof": "If retaining every self-generated fast-weight or episodic memory write over 128K+ word piece streams never degraded accuracy on held-out real tasks, external write-gates like Settlement would be unnecessary.",
 "file": "analysis/trends/continual-learning-and-episodic-agent-memory.json",
 "lStatus": 11,
 "lDisproof": 25
@@ -385,7 +385,7 @@ window.FSA_TRENDS = [
 "limit": "waiting_or_movement",
 "status": "draft_awaiting_meaning_review",
 "claims": false,
-"disproof": "If colocated prefill and decode matched disaggregated pools in P99 time-between-tokens under mixed 32K-prompt and short-chat traffic without stalling active streams, splitting GPU pools would add pure network overhead.",
+"disproof": "If colocated prefill and decode matched disaggregated pools in P99 time-between-word pieces under mixed 32K-prompt and short-chat traffic without stalling active streams, splitting GPU pools would add pure network overhead.",
 "file": "analysis/trends/disaggregated-prefill-decode-kv-fabrics.json",
 "lStatus": 11,
 "lDisproof": 25
@@ -398,7 +398,7 @@ window.FSA_TRENDS = [
 "limit": "feedback_or_delay",
 "status": "draft_awaiting_meaning_review",
 "claims": false,
-"disproof": "If unscaled per-tensor FP4 pretraining or cross-Ethernet Tensor Parallelism matches block-scaled FP8/NVFP4 with intra-node NVLink TP in final loss and wall-clock time, then synchronization delay and block-scale bias are not binding.",
+"disproof": "If unscaled per-number-grid FP4 pretraining or cross-Ethernet Number-grid Parallelism matches block-scaled FP8/NVFP4 with intra-node NVLink TP in final loss and wall-clock time, then synchronization delay and block-scale bias are not binding.",
 "file": "analysis/trends/distributed-parallelism-and-low-precision-training.json",
 "lStatus": 11,
 "lDisproof": 25
@@ -496,13 +496,13 @@ window.FSA_TRENDS = [
 },
 {
 "slug": "fp8-fp4-parallel-training-stability",
-"title": "FP8/FP4 Mixed-Precision & 3D/4D MoE Parallel Training",
+"title": "FP8/FP4 Mixed-Precision & 3D/4D expert-routing Parallel Training",
 "theme": "AI Infrastructure, Distributed Training & Inference Serving",
 "maturity": "deploying",
 "limit": "waiting_or_movement",
 "status": "draft_awaiting_meaning_review",
 "claims": false,
-"disproof": "If naive per-tensor FP8 matched blockwise FP8 stability at 600B+ scale, or if cross-node MoE all-to-all never stalled step time without DualPipe overlap, fine-grained co-design would be unnecessary.",
+"disproof": "If naive per-number-grid FP8 matched blockwise FP8 stability at 600B+ scale, or if cross-node expert-routing all-to-all never stalled step time without DualPipe overlap, fine-grained co-design would be unnecessary.",
 "file": "analysis/trends/fp8-fp4-parallel-training-stability.json",
 "lStatus": 11,
 "lDisproof": 25
@@ -548,13 +548,13 @@ window.FSA_TRENDS = [
 },
 {
 "slug": "gpu-kernel-engineering-and-ml-compilers",
-"title": "Hardware-Aware GPU Kernels & ML Compiler Stacks",
+"title": "Hardware-Aware GPU Chip math steps & ML Compiler Stacks",
 "theme": "AI Infrastructure, Distributed Training & Inference Serving",
 "maturity": "inflecting",
 "limit": "waiting_or_movement",
 "status": "draft_awaiting_meaning_review",
 "claims": false,
-"disproof": "If unfused eager PyTorch ops achieved the same tokens/sec and high-bandwidth memory (HBM) utilization as fused SRAM-tiled kernels (FlashMLA/Triton) on long-context inference, custom kernel fusion would not matter.",
+"disproof": "If unfused eager PyTorch ops achieved the same words/sec and high-bandwidth memory (HBM) utilization as fused SRAM-tiled chip math steps (FlashMLA/Triton) on long-context inference, custom chip math step fusion would not matter.",
 "file": "analysis/trends/gpu-kernel-engineering-and-ml-compilers.json",
 "lStatus": 11,
 "lDisproof": 25
@@ -567,7 +567,7 @@ window.FSA_TRENDS = [
 "limit": "information",
 "status": "draft_awaiting_meaning_review",
 "claims": false,
-"disproof": "If pure pixel-coordinate clicking never broke on dynamic popups and single-query RAG retrieved all cross-referenced facts for multi-hop questions, hybrid grounding and iterative search would add pure latency.",
+"disproof": "If pure pixel-coordinate clicking never broke on dynamic popups and single-query lookup-assisted answering retrieved all cross-referenced facts for multi-hop questions, hybrid grounding and iterative search would add pure latency.",
 "file": "analysis/trends/gui-computer-use-and-deep-research-agents.json",
 "lStatus": 11,
 "lDisproof": 25
@@ -613,7 +613,7 @@ window.FSA_TRENDS = [
 },
 {
 "slug": "impedance-compliance-and-friction-closure",
-"title": "Impedance Compliance & Friction-Cone Force Closure Under Contact",
+"title": "Soft spring-force Compliance & Friction-Cone Force Closure Under Contact",
 "theme": "Flow Matching, SDEs & Contact-Rich Embodied Robotics",
 "maturity": "deploying",
 "limit": "boundary_constraint",
@@ -632,27 +632,27 @@ window.FSA_TRENDS = [
 "limit": "boundary_constraint",
 "status": "draft_awaiting_meaning_review",
 "claims": false,
-"disproof": "If total inference demand is tiny (fewer than a few million tokens served) or repeated sampling k=1 is fixed with zero search, Chinchilla's 20N training-optimal sizing remains cheaper than heavy overtraining.",
+"disproof": "If total inference demand is tiny (fewer than a few million word pieces served) or repeated sampling k=1 is fixed with zero search, Chinchilla's 20N training-optimal sizing remains cheaper than heavy overtraining.",
 "file": "analysis/trends/inference-aware-and-test-time-scaling-laws.json",
 "lStatus": 11,
 "lDisproof": 25
 },
 {
 "slug": "io-aware-kernels-and-roofline-tiling",
-"title": "IO-Aware Kernels, Cache Tiling & Operator Fusion at the Roofline",
+"title": "IO-Aware Chip math steps, Cache Tiling & Operator Fusion at the Roofline",
 "theme": "Distributed Consensus, Parallel Silicon & Production AI Assurance",
 "maturity": "deploying",
 "limit": "waiting_or_movement",
 "status": "draft_awaiting_meaning_review",
 "claims": false,
-"disproof": "If a fused kernel overflows per-thread registers or SRAM tile size, values spill back to slow memory and erase the speedup.",
+"disproof": "If a fused chip math step overflows per-thread registers or SRAM tile size, values spill back to slow memory and erase the speedup.",
 "file": "analysis/trends/io-aware-kernels-and-roofline-tiling.json",
 "lStatus": 11,
 "lDisproof": 25
 },
 {
 "slug": "kernel-compilers-and-io-aware-execution",
-"title": "Kernel Compilers, CUDA Graphs & IO-Aware Hardware Execution",
+"title": "Chip math step Compilers, CUDA Graphs & IO-Aware Hardware Execution",
 "theme": "Efficient AI Systems, Compression & Hardware Co-Design",
 "maturity": "deploying",
 "limit": "waiting_or_movement",
@@ -678,13 +678,13 @@ window.FSA_TRENDS = [
 },
 {
 "slug": "latent-jepa-vs-pixel-world-models",
-"title": "Compact-State Joint-Embedding Predictors (JEPA) vs. Pixel-Space World Models",
+"title": "Compact-State Joint-Coordinate vector Predictors (JEPA) vs. Pixel-Space World Models",
 "theme": "Physical AI, Control & World Models",
 "maturity": "inflecting",
 "limit": "incentive_or_proxy_gap",
 "status": "draft_awaiting_meaning_review",
 "claims": false,
-"disproof": "If adding high-variance random background textures causes a compact internal joint-embedding planner's success rate to drop just as sharply as a pixel-reconstruction planner of equal capacity, then the compact internal objective is not filtering out irrelevant pixel variance.",
+"disproof": "If adding high-variance random background textures causes a compact internal joint-coordinate vector planner's success rate to drop just as sharply as a pixel-reconstruction planner of equal capacity, then the compact internal objective is not filtering out irrelevant pixel variance.",
 "file": "analysis/trends/latent-jepa-vs-pixel-world-models.json",
 "lStatus": 11,
 "lDisproof": 25
@@ -749,7 +749,7 @@ window.FSA_TRENDS = [
 "limit": "information",
 "status": "draft_awaiting_meaning_review",
 "claims": false,
-"disproof": "If an unconstrained parallel-writer agent swarm editing coupled software modules without a single-writer lock or shared decision ledger matches the merge-conflict-free defect rate of a single-writer plus zero-shared-context reviewer pipeline at equal token cost—or if removing Magentic-One's Progress Ledger stall counter leaves long-horizon task completion unchanged—then hidden-context write conflict is not the binding limit.",
+"disproof": "If an unconstrained parallel-writer agent swarm editing coupled software modules without a single-writer lock or shared decision ledger matches the merge-conflict-free defect rate of a single-writer plus zero-shared-context reviewer pipeline at equal word piece cost—or if removing Magentic-One's Progress Ledger stall counter leaves long-horizon task completion unchanged—then hidden-context write conflict is not the binding limit.",
 "file": "analysis/trends/multi-agent-single-writer-dual-ledger-and-in-model-swarms.json",
 "lStatus": 11,
 "lDisproof": 25
@@ -769,7 +769,7 @@ window.FSA_TRENDS = [
 },
 {
 "slug": "multi-step-agent-evals-macro-mcc",
-"title": "Multi-Step Agent Evals, Macro-MCC & Trajectory Distillation",
+"title": "Multi-Step Agent Evals, Macro-MCC & Trajectory Teacher-to-student compression",
 "theme": "End-to-End AI Agents: RL Systems, Verticals, Safety & Trust",
 "maturity": "bottlenecked",
 "limit": "incentive_or_proxy_gap",
@@ -808,13 +808,13 @@ window.FSA_TRENDS = [
 },
 {
 "slug": "native-multimodal-moe-rebalancing",
-"title": "Native Multimodal Scaling, Modality-Agnostic MoE & Optimization Rebalancing",
+"title": "Native Multimodal Scaling, Modality-Agnostic expert-routing & Optimization Rebalancing",
 "theme": "Multimodal Grounding, Fusion & New-Sense Intelligence",
 "maturity": "inflecting",
 "limit": "waiting_or_movement",
 "status": "draft_awaiting_meaning_review",
 "claims": false,
-"disproof": "If modality-aware fixed-silo MoE consistently beat modality-agnostic unified MoE at matched active math operations, or if dense full-precision models matched sparse quantized serving throughput at long multimodal context lengths, this architecture shift would fail.",
+"disproof": "If modality-aware fixed-silo expert-routing consistently beat modality-agnostic unified expert-routing at matched active math operations, or if dense full-precision models matched sparse quantized serving throughput at long multimodal context lengths, this architecture shift would fail.",
 "file": "analysis/trends/native-multimodal-moe-rebalancing.json",
 "lStatus": 11,
 "lDisproof": 25
@@ -847,13 +847,13 @@ window.FSA_TRENDS = [
 },
 {
 "slug": "outlier-aware-low-bit-quantization",
-"title": "Outlier-Aware Low-Bit Quantization (AWQ, SmoothQuant & SVDQuant)",
+"title": "Outlier-Aware Low-Bit Low-bit rounding (AWQ, SmoothQuant & SVDQuant)",
 "theme": "Efficient AI Systems, Compression & Hardware Co-Design",
 "maturity": "deploying",
 "limit": "information",
 "status": "draft_awaiting_meaning_review",
 "claims": false,
-"disproof": "If uniform per-tensor INT4 quantization matches SmoothQuant or AWQ perplexity on a 7B+ LLM with strong activation outlier channels, then outlier-driven dynamic range distortion is not the cause of degradation.",
+"disproof": "If uniform per-number-grid INT4 low-bit rounding matches SmoothQuant or AWQ perplexity on a 7B+ LLM with strong activation outlier channels, then outlier-driven dynamic range distortion is not the cause of degradation.",
 "file": "analysis/trends/outlier-aware-low-bit-quantization.json",
 "lStatus": 11,
 "lDisproof": 25
@@ -970,7 +970,7 @@ window.FSA_TRENDS = [
 "limit": "feedback_or_delay",
 "status": "draft_awaiting_meaning_review",
 "claims": false,
-"disproof": "If an agent trained or prompted with explicit hypothesis-abandonment rules reduces its rerun-to-pivot ratio from ~5x toward ~1x while keeping the same 8-GPU and token budget, yet its pass@1 on structural tasks (such as mfl11, mfl21, and mfl20) still plateaus near current levels, then rerun inertia is not the binding bottleneck.",
+"disproof": "If an agent trained or prompted with explicit hypothesis-abandonment rules reduces its rerun-to-pivot ratio from ~5x toward ~1x while keeping the same 8-GPU and word piece budget, yet its pass@1 on structural tasks (such as mfl11, mfl21, and mfl20) still plateaus near current levels, then rerun inertia is not the binding bottleneck.",
 "file": "analysis/trends/recursive-self-improvement-mfl-pivot-gap.json",
 "lStatus": 11,
 "lDisproof": 25
@@ -1055,7 +1055,7 @@ window.FSA_TRENDS = [
 },
 {
 "slug": "shannon-coding-limits-and-llm-compression",
-"title": "Shannon Coding Floors, KL Mismatch & Subword Token Compression",
+"title": "Shannon Coding Floors, KL Mismatch & Subword Word piece Compression",
 "theme": "Information Theory, Convex Duality & Causal-Bayesian Rigor",
 "maturity": "deploying",
 "limit": "information",
@@ -1133,7 +1133,7 @@ window.FSA_TRENDS = [
 },
 {
 "slug": "speculative-decoding-and-disaggregated-serving",
-"title": "Speculative Decoding, Prefill/Decode Disaggregation & Serving Goodput",
+"title": "Draft-and-Check Word Generation, Prefill/Decode Disaggregation & Serving Goodput",
 "theme": "Efficient AI Systems, Compression & Hardware Co-Design",
 "maturity": "deploying",
 "limit": "incentive_or_proxy_gap",

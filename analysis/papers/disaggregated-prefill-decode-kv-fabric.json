@@ -1,6 +1,6 @@
 {
   "slug": "disaggregated-prefill-decode-kv-fabric",
-  "title": "Disaggregated Prefill/Decode Pools & Shared Prefix KV-Cache Fabrics",
+  "title": "Disaggregated Prefill/Decode Pools & Shared Prefix Saved-Context Fabrics",
   "venue_or_source": "AI Infrastructure Serving & Async RLVR Systems Literature",
   "year": 2026,
   "lens": "industrial_lab",
@@ -10,7 +10,7 @@
   "review_status": "draft_awaiting_meaning_review",
   "claims_allowed": false,
   "fundamental_limit": "waiting_or_movement",
-  "core_claim": "Separating compute-heavy prompt prefill from memory-bound token decode stops long repo prompts from stalling interactive streams.",
+  "core_claim": "Separating compute-heavy prompt prefill from memory-bound word decode stops long repo prompts from stalling interactive streams.",
   "mechanism_delta": "Routes prefills and decodes to specialized worker pools connected by a shared prefix KV cache and regime-aware router.",
   "verified_vs_unverified": {
     "establishes": "Establishes that shared prefix caches eliminate repeated 32K prompt prefills across parallel coding-agent rollouts.",

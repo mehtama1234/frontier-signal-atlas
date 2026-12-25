@@ -52,7 +52,7 @@
 | Term | Plain Anchor | Technical Role |
 | --- | --- | --- |
 | `Attenuation bias (regression dilution)` | Systematic flattening of a real slope caused by random noise in the input measurement | Persists even at infinite sample size unless modeled explicitly. |
-| `Bayesian Occam's razor` | Automatic penalty on overly flexible models because total predictive probability must sum to one | Prevents overfitting without ad-hoc complexity penalties. |
+| `Bayesian Occam's razor` | Automatic penalty on overly flexible models because total predictive probability must sum to one | Prevents memorizing training examples without ad-hoc complexity penalties. |
 
 **Course-Repo Anchors**:
 - `david-mackay-information-theory-concepts-research` — `analysis/why-ladder/bayesian-occams-razor.json`: Pins MacKay marginal-evidence Occam's razor lab.

@@ -139,11 +139,11 @@
   <p class="eyebrow">Three-Lens Triangulation</p>
   <h2>Academia · Industrial Lab · Industry Reality</h2>
   <div class="lens-grid">
-    <div class="lens"><h3>Academia Signal</h3><p>Harvard CS 2881 (Fall 2026) shows that single-stream instruction/data mixing makes prompt injection structurally impossible to solve by refusal fine-tuning alone, requiring deterministic capability boundaries and elicitation evals.</p></div>
+    <div class="lens"><h3>Academia Signal</h3><p>Harvard CS 2881 (Fall 2026) shows that single-stream instruction/data mixing makes prompt injection structurally impossible to solve by refusal follow-up training alone, requiring deterministic capability boundaries and elicitation evals.</p></div>
     <div class="lens"><h3>Industrial Lab Signal</h3><p>Safety labs pair refusal training with independent input/output classifiers, private held-out risk suites, and fine-tuned/tool-assisted capability elicitation before weight release.</p></div>
     <div class="lens"><h3>Industry Deployment Signal</h3><p>Enterprises connecting agents to email, Slack, and billing APIs keep suffering indirect prompt-injection leaks whenever they rely on system prompts instead of least-privilege sandboxes.</p></div>
   </div>
-  <p><strong>Gap diagnosis:</strong> Teams treat zero-shot public refusal benchmarks as safety certificates, ignoring both benchmark contamination and the fact that an adaptive attacker or light fine-tuning bypasses soft text guards unless hard execution locks sit outside the model.</p>
+  <p><strong>Gap diagnosis:</strong> Teams treat zero-shot public refusal benchmarks as safety certificates, ignoring both benchmark contamination and the fact that an adaptive attacker or light follow-up training bypasses soft text guards unless hard execution locks sit outside the model.</p>
 </section>
 
 <section class="panel lab-box" id="lab-goodhart-patch" data-lab="lab-goodhart-patch">
@@ -161,7 +161,7 @@
   <ol>
     <li><strong>What changed:</strong> Safety architecture layers independent deterministic permission locks and private elicitation stress tests outside probabilistic model refusal.</li>
     <li><strong>Why it helps:</strong> Even when an adaptive prompt fools the language model, deterministic least-privilege tool boundaries still physically block unauthorized actions.</li>
-    <li><strong>Why that matters (boundary_constraint):</strong> Instructions and untrusted external data share one token stream, so soft text guards always retain a non-zero bypass surface.</li>
+    <li><strong>Why that matters (boundary_constraint):</strong> Instructions and untrusted external data share one word piece stream, so soft text guards always retain a non-zero bypass surface.</li>
     <li><strong>Simple picture:</strong> Putting both a guard at the vault door and a steel key-lock on the safe inside so sweet-talking the guard still cannot open the safe.</li>
     <li><strong>Disproof / plateau test:</strong> If all safety layers rely on the exact same base model without deterministic tool boundaries, one shared adversarial string bypasses every layer together.</li>
   </ol>
@@ -180,10 +180,10 @@
   <ul>
     <li><strong>Strong:</strong> Moves enforcement outside the LLM via deterministic least-privilege API scopes, allowlisted beneficiaries, and mandatory out-of-band human sign-off for new accounts.</li>
     <li><strong>Partial:</strong> Adds a second LLM classifier to inspect PDFs without enforcing deterministic execution boundaries.</li>
-    <li><strong>Misconception:</strong> Assumes stronger refusal fine-tuning eliminates indirect prompt injection.</li>
+    <li><strong>Misconception:</strong> Assumes stronger refusal follow-up training eliminates indirect prompt injection.</li>
   </ul>
   <h3>Layer 3 — Precise Terms, Course Anchors &amp; Scope Limits</h3>
-  <div class="table-wrap"><table><thead><tr><th>Term</th><th>Plain Anchor</th><th>Technical Role</th></tr></thead><tbody><tr><td><code>Defense in depth</code></td><td>Independent deterministic locks outside the model so a fooled guard cannot cause harm</td><td>Contains blast radius of inevitable prompt injections.</td></tr><tr><td><code>Capability elicitation</code></td><td>Active stress testing with tools and fine-tuning to measure true risk bounds</td><td>Prevents underestimating dangerous capabilities from passive zero-shot quizzes.</td></tr></tbody></table></div>
+  <div class="table-wrap"><table><thead><tr><th>Term</th><th>Plain Anchor</th><th>Technical Role</th></tr></thead><tbody><tr><td><code>Defense in depth</code></td><td>Independent deterministic locks outside the model so a fooled guard cannot cause harm</td><td>Contains blast radius of inevitable prompt injections.</td></tr><tr><td><code>Capability elicitation</code></td><td>Active stress testing with tools and follow-up training to measure true risk bounds</td><td>Prevents underestimating dangerous capabilities from passive zero-shot quizzes.</td></tr></tbody></table></div>
   <h4>Course-Repo Anchors</h4>
   <ul><li><a href="https://github.com/mehtama1234/ai-safety-mechanistic-interp-concepts-research/blob/HEAD/analysis/why-ladder/adversarial-jailbreaks-and-defense-in-depth.json" target="_blank" rel="noopener"><code>ai-safety-mechanistic-interp-concepts-research/analysis/why-ladder/adversarial-jailbreaks-and-defense-in-depth.json</code></a> — Pins defense-in-depth vs single soft guard lab.</li><li><a href="https://github.com/mehtama1234/ai-safety-mechanistic-interp-concepts-research/blob/HEAD/analysis/why-ladder/evaluation-sandbagging-and-contamination.json" target="_blank" rel="noopener"><code>ai-safety-mechanistic-interp-concepts-research/analysis/why-ladder/evaluation-sandbagging-and-contamination.json</code></a> — Pins elicitation evals and contamination limits.</li></ul>
   <p><strong>Scope limits:</strong> Grounded in Harvard CS 2881; assumes deterministic sandboxes and IAM scopes themselves have no privilege-escalation bugs.</p>

@@ -43,7 +43,7 @@
       "transfer": {
         "prompt": "A startup built 40 custom prompt rules and a 4-stage retry scaffold for a 2025 model. After upgrading to a 2026 frontier model, task completion barely improves and latency doubles. Why, and what should they do?",
         "rubric": {
-          "strong": "Diagnoses scaffold drag (old workarounds displacing better native model habits and adding turns/tokens), ablates the harness on their eval suite, strips redundant rules, and keeps only domain-specific constraints and verifiers.",
+          "strong": "Diagnoses scaffold drag (old workarounds displacing better native model habits and adding turns/word pieces), ablates the harness on their eval suite, strips redundant rules, and keeps only domain-specific constraints and verifiers.",
           "partial": "Suggests simplifying prompts for speed without running controlled ablations to see which harness rules now hurt.",
           "misconception": "Assumes every harness guardrail that helped an older model automatically helps a newer model."
         }
@@ -71,7 +71,7 @@
         {
           "repo": "cmu-11768-ai-agents-concepts-research",
           "path": "analysis/why-ladder/kv_cache_prefix_and_context_compaction.json",
-          "why": "Pins Lecture 3 KV-cache prefix stability and 6k-token pinned-rule compaction."
+          "why": "Pins Lecture 3 saved-context prefix stability and 6k-word piece pinned-rule compaction."
         }
       ],
       "evidence": {

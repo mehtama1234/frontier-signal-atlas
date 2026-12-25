@@ -13,13 +13,13 @@
 - **Academia Signal**: Stanford EE364A (Boyd & Vandenberghe) proves that convex formulations eliminate non-global local traps, produce exact primal-dual optimality certificates under Slater's condition, and solve hard constraints in polynomial time via log-barrier paths.
 - **Industrial Lab Signal**: Control, robotics, and ML-systems labs embed fast convex QPs/SOCPs (OSQP, Clarabel, GCS) inside real-time safety filters, resource schedulers, and motion planners where formal optimality guarantees are non-negotiable.
 - **Industry Deployment Signal**: Cloud routing, power-grid dispatch, and portfolio engines rely on convex relaxations and KKT shadow prices to prove global optimality and pinpoint exact active bottlenecks in milliseconds.
-- **Gap Diagnosis**: Deep-learning engineers often default to heuristic non-convex gradient search even on subproblems (routing, safety projection, resource allocation) that have exact convex formulations with zero-gap certificates.
+- **Gap Diagnosis**: Deep-learning engineers often default to rule-of-thumb non-convex gradient search even on subproblems (routing, safety projection, resource allocation) that have exact convex formulations with zero-gap certificates.
 
 ## 5-Rung Why-Ladder
 
 1. **What changed**: Casting resource, control, and safety subproblems as convex programs pairs fast curvature-aware log-barrier solvers with exact primal-dual optimality certificates.
 2. **Why it helps**: Every local valley is guaranteed global, KKT complementary slackness identifies exact bottleneck constraints, and the duality gap bounds remaining error to zero.
-3. **Why that matters** (`boundary_constraint`): Non-convex heuristics can stop early in poor local traps without ever knowing how much cost or safety margin they left behind.
+3. **Why that matters** (`boundary_constraint`): Non-convex rules-of-thumb can stop early in poor local traps without ever knowing how much cost or safety margin they left behind.
 4. **Simple picture**: Weighing a parcel between a guaranteed floor scale and ceiling scale until both needles meet—proving exact optimality with zero guesswork.
 5. **Disproof test**: Adding discrete integer choices or non-convex ripples breaks the single-bowl guarantee and opens a non-zero duality gap.
 

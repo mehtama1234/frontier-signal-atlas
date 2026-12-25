@@ -51,7 +51,7 @@
 
 | Term | Plain Anchor | Technical Role |
 | --- | --- | --- |
-| `Poincare-Hopf theorem` | shape locks the total swirl count | States that for any smooth tangent vector field with isolated zeros on a closed manifold, the sum of local zero indices equals the manifold's Euler characteristic. |
+| `Poincare-Hopf theorem` | shape locks the total swirl count | States that for any smooth tangent vector field with isolated zeros on a closed smooth curved surface, the sum of local zero indices equals the smooth curved surface's Euler characteristic. |
 | `Vector-field index` | signed spin count around one calm spot | Integer winding number of field direction around an isolated zero (+1 for a source or sink, -1 for a simple saddle). |
 | `Euler characteristic` | locked number set by the whole shape | Topological invariant (corners minus edges plus faces on a triangulation) equal to 2 for a sphere and 0 for a torus. |
 

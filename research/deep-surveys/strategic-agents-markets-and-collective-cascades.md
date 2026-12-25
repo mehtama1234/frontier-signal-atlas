@@ -1,4 +1,4 @@
-# Deep Survey: Why Smart Agents Copying Each Other Can Trigger Sudden Market Cascades
+# Why Smart Agents Copying Each Other Can Trigger Sudden Market Cascades
 
 - **Pillar Slug:** `strategic-agents-markets-and-collective-cascades`
 - **Primary Fundamental Limit:** `incentive_or_proxy_gap`
@@ -72,13 +72,13 @@
 ### Theme: End-to-End AI Agents: RL Systems, Verticals, Safety & Trust
 *What does it take to build, evaluate, train, sandbox, and trust multi-step AI agents end-to-end?*
 
-#### Agentic RL Systems: exact token-in token-out replay, Sequence Extension & Async group-scored policy training (`analysis/trends/agentic-rl-systems-tito-async.json`)
+#### Agentic RL Systems: exact word piece-in word piece-out replay, Sequence Extension & Async group-scored policy training (`analysis/trends/agentic-rl-systems-tito-async.json`)
 - **Maturity:** `inflecting` | **Limit:** `waiting_or_movement` | **Pinned Source:** `cmu-11768-ai-agents-concepts-research/analysis/why-ladder/async_grpo_stragglers_and_prefix_trees.json` (`sha256:17ab3e88da55`)
-- **Academia:** CMU 11-768 Lecture 12 and Assignment 3 (scottyrl) formalize the exact systems failure modes of multi-turn agent RL: string detokenization breaks token-level logprob parity (requiring Token-In Token-Out), chat templates that strip prior thinking blocks break sequence extension (causing 5.63x redundant prefix tokens over 12 turns), and prefix-tree packing (AReaL-DTA / ZoRRo) compresses multi-turn rollouts up to 9.43x.
+- **Academia:** CMU 11-768 Lecture 12 and Assignment 3 (scottyrl) formalize the exact systems failure modes of multi-turn agent RL: string detokenization breaks word piece-level logprob parity (requiring Word piece-In Word piece-Out), chat templates that strip prior thinking blocks break sequence extension (causing 5.63x redundant prefix word pieces over 12 turns), and prefix-tree packing (AReaL-DTA / ZoRRo) compresses multi-turn rollouts up to 9.43x.
 - **Industrial Lab:** Labs converged on decoupled producer-consumer RL services (SkyRL, Miles, Tinker live tool connection, SGLang/vLLM in-flight weight updates) so rollout workers never stall behind heavy-tailed straggler episodes, paired with bounded staleness and off-policy importance weighting.
 - **Industry:** Outside frontier labs, almost no production engineering teams run multi-turn agentic RL yet. sandbox flakes, straggler GPU idle time (~29% utilization under sync barriers). Also, subtle chat-template mismatches keep teams stuck on prompt and harness patches.
-- **Gap Diagnosis:** Labs treat agent RL as a distributed systems problem (exact token-in token-out replay + async overlap + prefix trees). Meanwhile, industry still treats it as a single-turn fine-tuning job—colliding GPU wait walls with silent off-policy drift whenever staleness or splitting text into word pieces parity is ignored.
-- **Disproof Test:** If multi-turn agent episodes finished in uniform wall-clock time and string detokenization always round-tripped to identical token IDs, synchronous string-based RL would match async exact token-in token-out replay throughput and stability.
+- **Gap Diagnosis:** Labs treat agent RL as a distributed systems problem (exact word piece-in word piece-out replay + async overlap + prefix trees). Meanwhile, industry still treats it as a single-turn follow-up training job—colliding GPU wait walls with silent off-policy drift whenever staleness or splitting text into word pieces parity is ignored.
+- **Disproof Test:** If multi-turn agent episodes finished in uniform wall-clock time and string detokenization always round-tripped to identical word piece IDs, synchronous string-based RL would match async exact word piece-in word piece-out replay throughput and stability.
 
 #### Harness-vs-Weights Migration & Automated Harness Optimization (`analysis/trends/harness-vs-weights-migration.json`)
 - **Maturity:** `inflecting` | **Limit:** `feedback_or_delay` | **Pinned Source:** `cmu-11768-ai-agents-concepts-research/analysis/why-ladder/harness_vs_weights_loop.json` (`sha256:2e14f2e0819d`)
@@ -94,9 +94,9 @@
 - **Industrial Lab:** Labs shipped native Computer Use Agents (Claude Computer Use, Operator/CUA) and Deep Research pipelines trained on OSWorld, WebArena, and multi-hop search trajectories to operate legacy software and synthesize technical reports.
 - **Industry:** Enterprise deployments hit brittle pixel clicks on dynamic layouts, CAPTCHA/auth walls, high multi-hop web latency, and SEO-poisoned retrieval sources—making live tool connection/CLI tools far more reliable wherever they exist.
 - **Gap Diagnosis:** Demo videos showcase zero-live tool connection pixel clicking and single-prompt research reports, but first-principles analysis shows both domains hit a hard information wall: without semantic UI handles, reversible sandboxes. Also, verified primary indexes, vertical agents click blind or echo web noise.
-- **Disproof Test:** If pure pixel-coordinate clicking never broke on dynamic popups and single-query RAG retrieved all cross-referenced facts for multi-hop questions, hybrid grounding and iterative search would add pure latency.
+- **Disproof Test:** If pure pixel-coordinate clicking never broke on dynamic popups and single-query lookup-assisted answering retrieved all cross-referenced facts for multi-hop questions, hybrid grounding and iterative search would add pure latency.
 
-#### Multi-Step Agent Evals, Macro-MCC & Trajectory Distillation (`analysis/trends/multi-step-agent-evals-macro-mcc.json`)
+#### Multi-Step Agent Evals, Macro-MCC & Trajectory Teacher-to-student compression (`analysis/trends/multi-step-agent-evals-macro-mcc.json`)
 - **Maturity:** `bottlenecked` | **Limit:** `incentive_or_proxy_gap` | **Pinned Source:** `cmu-11768-ai-agents-concepts-research/analysis/why-ladder/terminal_exclusion_macro_mcc_eval.json` (`sha256:6456b7d7d558`)
 - **Academia:** CMU 11-768 Assignment 2 and Lecture 20 expose two hard evaluation walls: raw accuracy hides rubber-stamp judges on imbalanced errors (requiring terminal-exclusion macro-MCC). Also, imperfect verifiers impose a strict Bayes ceiling on repeated-sampling Pass@k.
 - **Industrial Lab:** Labs build executable sandboxed gyms (SWE-Gym, tau^2-bench, OSWorld) and move beyond naive best-of-N toward Parallel-Distill-Refine (PDR) and Recursive Tournament Voting (RTV) to extract signal from near-miss trajectories.
@@ -120,7 +120,7 @@
 - **Gap Diagnosis:** Tool vendors optimize for autonomous generation volume. Meanwhile, human organizations are bounded by verification bandwidth. without upfront ambiguity clarification, minimal scoped diffs. Also, attached automated proof bundles, faster generation actively slows human teams down.
 - **Disproof Test:** If human goals were always 100% unambiguous upfront and verifying a 2,000-line AI diff took zero human effort, clarification protocols and evidence-backed review surfaces would add pure friction.
 
-## 2. Collision Bet Memos & Measured laptop Benchmark Verdicts
+## 2. Collision Bet Memos & Measured Laptop Benchmark Verdicts
 
 ### Incentive-Compatible Verifier Markets for Multi-Agent Tool & Compute Routing (`analysis/bets/verifiable-multi-agent-markets.json`)
 - **Colliding Limits:** `incentive_or_proxy_gap` × `feedback_or_delay` | **Benchmark Verdict:** `PROCEED`
@@ -136,6 +136,6 @@
 
 ### Harness-to-Weights Flywheel: Verified Trace Logging Into Bounded-Staleness Async RL (`analysis/bets/harness-to-weights-async-rl-flywheel.json`)
 - **Colliding Limits:** `waiting_or_movement` × `feedback_or_delay` | **Benchmark Verdict:** `PROCEED`
-- **Hypothesis:** Instrumenting a thin production agent harness to log Token-In Token-Out (exact token-in token-out replay) trajectories with terminal-exclusion macro-MCC verifiers and feeding recurring failure clusters into bounded-staleness async group-scored policy training cuts per-task token cost by >40% while eliminating brittle prompt workarounds within one training cycle.
-- **Measured Simulation Summary (`data/bet-results.json`):** One exact token-in token-out replay + bounded-staleness async group-scored policy training cycle raised held-out FAIL_TO_PASS solve rate from 47.0% to 57.0% (+10.0 pts) and cut per-task tokens by 34%.
-- **Kill-Criteria Check:** Pass: +10.0 pt solve gain (>=10 pt bar) and 34% token reduction (>=25% bar).
+- **Hypothesis:** Instrumenting a thin production agent harness to log Word piece-In Word piece-Out (exact word piece-in word piece-out replay) trajectories with terminal-exclusion macro-MCC verifiers and feeding recurring failure clusters into bounded-staleness async group-scored policy training cuts per-task word piece cost by >40% while eliminating brittle prompt workarounds within one training cycle.
+- **Measured Simulation Summary (`data/bet-results.json`):** One exact word piece-in word piece-out replay + bounded-staleness async group-scored policy training cycle raised held-out FAIL_TO_PASS solve rate from 47.0% to 57.0% (+10.0 pts) and cut per-task word pieces by 34%.
+- **Kill-Criteria Check:** Pass: +10.0 pt solve gain (>=10 pt bar) and 34% word piece reduction (>=25% bar).

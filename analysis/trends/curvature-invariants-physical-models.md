@@ -52,7 +52,7 @@
 | Term | Plain Anchor | Technical Role |
 | --- | --- | --- |
 | `Geodesic deviation (D^2 X / dt^2 = -K X)` | self-driven drift in the gap between straight walkers | Relates the relative acceleration of neighboring straightest paths (geodesics) directly to intrinsic curvature K (positive closes the gap, negative opens it). |
-| `Riemann curvature / tidal field` | how pull changes from one place to another | Coordinate-free tensor whose components govern tidal relative acceleration of nearby free-falling worldlines, observable in both ocean tides and gravitational-wave mirror separation. |
+| `Riemann curvature / tidal field` | how pull changes from one place to another | Coordinate-free number-grid whose components govern tidal relative acceleration of nearby free-falling worldlines, observable in both ocean tides and gravitational-wave mirror separation. |
 | `Local flatness` | tiny patch looking flat | Principle that a homogeneous gravitational field can be removed by falling with it, so curvature is only detectable across separated points or extended paths. |
 
 **Course-Repo Anchors**:

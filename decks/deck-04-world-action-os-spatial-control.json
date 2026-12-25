@@ -99,17 +99,17 @@
       "title": "Universities, Research Labs, and Companies Disagree on Speed vs. Safety Proofs",
       "subtitle": "*Three-Angle Field Reality*",
       "bullets": [
-        "Receding-Horizon Control with Learned World Models: plan a few steps, act one step, then replan. Status: in use at companies. Limit: late feedback.",
-        "Generative Diffusion for Robot and Media Control: refine actions from noise over many steps. Status: growing fast. Limit: what data can tell.",
-        "Imitation Learning Drift: robots copying human demos wander into unseen states. Status: held up by an unsolved problem. Limit: too few examples.",
-        "Compact Summary Predictors vs. Pixel World Models: predict key object states instead of every pixel. Status: growing fast. Limit: score versus real goal."
+        "Receding-Horizon Control with Learned World Models: plan a few steps ahead, act one step, then plan again. Status: in use at companies. Limit: late feedback.",
+        "Generative Diffusion for Multimodal Robot & Media Control: making actions through many small clean-up steps that start from noise. Status: growing fast. Limit: what the data can tell.",
+        "Compounding Error & Distribution Shift in Imitation Learning: a robot that copies people drifts into states it never saw. Status: held up by an unsolved problem. Limit: too few examples.",
+        "Compact-State Joint-Summary Predictors (JEPA) vs. Pixel-Space World Models: predicting a short summary of the scene, not every pixel. Status: growing fast. Limit: score versus real goal."
       ],
       "visual": {
         "kind": "three_lens",
         "key": "world-models-and-embodied-physical-control"
       },
       "timing_min": 3.0,
-      "speaker_notes": "Universities show that exact mathematical safety maps stall past five or six state variables like position and speed. Research labs use multi-step action generators to keep distinct paths separate, then skip steps to run in real time. Companies find that sending action chunks in open loop cuts delay, yet slows reaction if an object moves mid-chunk."
+      "speaker_notes": "A world model is a program that predicts what happens next. Gap for receding-horizon control (`sha256:2dfd4cf2`). Exact safety maps stall past roughly five or six state measures, such as position and speed. Learned world models break the exact assumptions that guarantee a next safe plan exists. So fast planning with many measures and hard safety proofs do not yet meet. Gap for generative diffusion (`sha256:7cf681d0`). Repeated clean-up steps keep several valid choices apart, where a one-pass guess blends them. But each extra step adds delay in real time. Skipping steps and sending actions in chunks cut the delay. They also slow the reaction when the scene changes during a chunk."
     },
     {
       "number": 6,
@@ -226,18 +226,13 @@
   ],
   "sources": [
     {
-      "path": "content/canonical/03-world-models-and-embodied-physical-control.md",
-      "sha256": "b44adb970011eefefaef711cc490bb9707784d0d62bc44b64e66ad72860f7c40",
-      "inspection_scope": "complete_source_read"
-    },
-    {
       "path": "mml/world-models-and-embodied-physical-control.json",
       "sha256": "37219f81cd7549ea321561468fb46934fa3c31e3ed76ad791ea3c51131392f8c",
       "inspection_scope": "complete_source_read"
     },
     {
       "path": "research/deep-surveys/world-models-and-embodied-physical-control.md",
-      "sha256": "5df85497ca25bafec82ec9c8f3414e788275822b41bc5fcc19d63f8f2b26b71b",
+      "sha256": "7f35b8358acb67b61dab72f579c20fdd00da732678ce87895ebfb2a85bf64a32",
       "inspection_scope": "complete_source_read"
     }
   ],

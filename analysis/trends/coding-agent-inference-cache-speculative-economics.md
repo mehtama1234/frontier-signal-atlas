@@ -13,13 +13,13 @@
 - **Academia Signal**: Inference-systems work shows multi-turn agent loops incur quadratic O(T^2) cumulative prefill traffic over growing context histories, making saved prompt memory reuse and speculative/parallel editing decisive for latency and cost.
 - **Industrial Lab Signal**: Providers ship ~90% prompt-cache read discounts ($0.10/M -> $0.01/M on Haiku 5.5 & Inception Mercury 3; $5/M -> $0.50/M on frontier tiers) alongside parallel diffusion coders (Mercury 3) and fast-apply agents (Cursor Composer 2.5).
 - **Industry Deployment Signal**: Teams running 50–200 turn coding loops see bills spike 5–10× when harnesses mutate early system prompts (breaking prefix cache hits) or send routine grep/edit turns to frontier reasoning models.
-- **Gap Diagnosis**: Prompt-level 'optimization' often ignores inference physics: Lab 5 demonstrates that over an 80-turn session (4.44M cumulative input tokens), keeping a byte-identical prefix plus 65% fast-model routing slashes cost by 89.7% ($22.88 -> $2.36).
+- **Gap Diagnosis**: Prompt-level 'optimization' often ignores inference physics: Lab 5 demonstrates that over an 80-turn session (4.44M cumulative input word pieces), keeping a byte-identical prefix plus 65% fast-model routing slashes cost by 89.7% ($22.88 -> $2.36).
 
 ## 5-Rung Why-Ladder
 
 1. **What changed**: Production coding harnesses enforce byte-identical prompt prefixes to maximize ~90%-discounted KV prompt-cache hits and route routine search/apply turns to cheap fast or diffusion models while reserving frontier models for planning.
 2. **Why it helps**: Avoiding full-price quadratic re-prefill of unchanged repository context eliminates wasted memory-bandwidth work on every turn and cuts both API spend and wall-clock wait time.
-3. **Why that matters** (`waiting_or_movement`): It directly relieves the waiting_or_movement limit of transformer inference: re-computing identical KV states across 80 turns is pure memory-movement waste.
+3. **Why that matters** (`waiting_or_movement`): It directly relieves the waiting_or_movement limit of attention-based model inference: re-computing identical KV states across 80 turns is pure memory-movement waste.
 4. **Simple picture**: A baker who keeps an oven preheated bakes 50 trays cheaply and fast, whereas turning the oven off and reheating from cold before every single cookie triples the gas bill and wait time.
 5. **Disproof test**: If mutating line 1 of the system prompt on every turn of an 80-turn coding session produced the same API cost and latency as keeping an immutable cached prefix, prefix stability would not govern agent economics.
 
@@ -39,7 +39,7 @@
 
 **Familiar situation**: A librarian keeps your stack of reference books open on the study table all afternoon instead of reshelving and fetching every volume from the basement before each paragraph you write.
 
-**What the analogy does not preserve**: A human reader can ignore a tiny timestamp added to page one without losing their place, whereas transformer KV prompt caching is strictly prefix-based—mutating one early token invalidates the entire cached suffix.
+**What the analogy does not preserve**: A human reader can ignore a tiny timestamp added to page one without losing their place, whereas attention-based model KV prompt caching is strictly prefix-based—mutating one early word piece invalidates the entire cached suffix.
 
 **Transfer puzzle**: A custom coding agent injects `current_time` on line 1 of its system prompt every turn and uses a frontier model for every file read. Monthly bills jump 8x. What two fixes slash cost without hurting quality?
 
@@ -51,11 +51,11 @@
 
 | Term | Plain Anchor | Technical Role |
 | --- | --- | --- |
-| `KV Prompt-Cache Prefix Stability` | Keeping opening notes steady so memory stays warm | Preserves ~90% input-token discounts across 50–200 turn coding sessions. |
+| `KV Prompt-Cache Prefix Stability` | Keeping opening notes steady so memory stays warm | Preserves ~90% input-word piece discounts across 50–200 turn coding sessions. |
 | `Tiered & Diffusion Code Routing` | Sending routine steps to a cheap fast model | Pairs cheap parallel/diffusion coders (e.g., Mercury 3) or small models with frontier planners. |
 
 **Course-Repo Anchors**:
 - `stanford-cs146s-modern-software-dev-concepts-research` — `analysis/why-ladder/coding-agent-inference-cache-speculative-economics.json`: Pins 2026 provider cache pricing, Mercury 3 / Haiku tiers, and Lab 5 ($22.88 -> $2.36) calculation.
-- `stanford-course-concepts-research` — `analysis/lectures/cme295-01.md`: Grounds KV-cache reuse in transformer memory-movement physics.
+- `stanford-course-concepts-research` — `analysis/lectures/cme295-01.md`: Grounds saved-context reuse in attention-based model memory-movement physics.
 
 **Scope limits**: Pricing reflects public Nov 2026 provider rates and deterministic Lab 5 / Lab 8; real savings depend on cache TTL windows and turn pacing.

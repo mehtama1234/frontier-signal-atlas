@@ -39,7 +39,7 @@
     },
     "layer_2": {
       "familiar_situation": "A cookbook AI invents 5,000 new pastry recipes in one minute, yet a bakery still has to test whether the dough actually rises in a real oven and tastes good.",
-      "what_analogy_does_not_preserve": "Pastry testing takes an hour in any kitchen, whereas inorganic solid-state synthesis can fail silently into unintended competing phases that require X-ray diffraction to detect.",
+      "what_analogy_does_not_preserve": "Pastry testing takes an hour in any prep room, whereas inorganic solid-state synthesis can fail silently into unintended competing phases that require X-ray diffraction to detect.",
       "transfer": {
         "prompt": "A battery team uses a generative crystal model to output 50,000 candidate solid electrolytes, all passing a fast ML stability predictor, and hands the list to two bench chemists. Progress stalls. What middle verification layer is missing?",
         "rubric": {

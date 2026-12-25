@@ -52,7 +52,7 @@
       "slug": "defense-in-depth-and-elicitation-evals",
       "title": "Defense-in-Depth Capability Locks & Adversarial Elicitation Evals",
       "signal_count": 1,
-      "gap_diagnosis": "Teams treat zero-shot public refusal benchmarks as safety certificates, ignoring both benchmark contamination and the fact that an adaptive attacker or light fine-tuning bypasses soft text guards unless hard execution locks sit outside the model."
+      "gap_diagnosis": "Teams treat zero-shot public refusal benchmarks as safety certificates, ignoring both benchmark contamination and the fact that an adaptive attacker or light follow-up training bypasses soft text guards unless hard execution locks sit outside the model."
     },
     {
       "slug": "generative-materials-discovery-and-dft-bottlenecks",
@@ -62,7 +62,7 @@
     },
     {
       "slug": "multi-step-agent-evals-macro-mcc",
-      "title": "Multi-Step Agent Evals, Macro-MCC & Trajectory Distillation",
+      "title": "Multi-Step Agent Evals, Macro-MCC & Trajectory Teacher-to-student compression",
       "signal_count": 1,
       "gap_diagnosis": "Industry buys tracing dashboards thinking logs equal evaluation; A2's macro-MCC lab (80.7% accuracy vs. 0.000 MCC for a rubber-stamp judge) and L20's verifier ceiling (0.600 cap vs. 1.000 oracle Pass@64) prove that uncalibrated judges silently destroy both evals and test-time scaling."
     },
@@ -76,7 +76,7 @@
       "slug": "recursive-self-improvement-mfl-pivot-gap",
       "title": "Recursive Self-Improvement & the Rerun-vs-Pivot Gap (Mini-Frontier-Lab)",
       "signal_count": 1,
-      "gap_diagnosis": "Narratives of autonomous recursive self-improvement assume that extra agent hours and tokens automatically compound into new model capabilities, whereas Mini-Frontier-Lab shows that under hours-long delayed training feedback, agents burn GPU budgets on minor tweaks to dead hypotheses rather than diagnosing root failures and pivoting to structurally new designs."
+      "gap_diagnosis": "Narratives of autonomous recursive self-improvement assume that extra agent hours and word pieces automatically compound into new model capabilities, whereas Mini-Frontier-Lab shows that under hours-long delayed training feedback, agents burn GPU budgets on minor tweaks to dead hypotheses rather than diagnosing root failures and pivoting to structurally new designs."
     },
     {
       "slug": "sim-to-real-covariate-shift",
@@ -88,7 +88,7 @@
       "slug": "structured-nm-sparsity-and-hardware-pruning",
       "title": "Structured 2:4 N:M Sparsity & Hardware-Aligned Pruning",
       "signal_count": 1,
-      "gap_diagnosis": "Deleting parameters only yields wall-clock speedups when zero patterns align with hardware memory coalescing and MMA lanes; otherwise low-bit dense quantization delivers cleaner speed-quality trade-offs."
+      "gap_diagnosis": "Deleting parameters only yields wall-clock speedups when zero patterns align with hardware memory coalescing and MMA lanes; otherwise low-bit dense low-bit rounding delivers cleaner speed-quality trade-offs."
     },
     {
       "slug": "verifier-proxy-hacking",

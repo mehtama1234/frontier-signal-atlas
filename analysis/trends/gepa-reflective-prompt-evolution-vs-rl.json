@@ -12,8 +12,8 @@
   "claims_allowed": false,
   "three_lenses": {
     "academia_signal": "Stanford CS329Z Lecture 9 and Agrawal et al. (ICLR 2026, GEPA) analyze why scalar-reward policy gradients throw away rich textual diagnostic traces, whereas Pareto-frontier reflective prompt evolution reads full execution errors and proposes targeted instruction edits in orders of magnitude fewer step-by-step trials.",
-    "industrial_lab_signal": "Frontier labs run both fast outer-loop prompt/harness optimizers (MIPROv2, GEPA, DSPy) for low-data domain adaptation and slow inner-loop weight training (SFT, GRPO, on-policy distillation) once thousands of verified traces accumulate and inference latency budgets demand baked-in behavior.",
-    "industry_signal": "Production agent teams rarely have 10,000+ clean step-by-step trials per workflow and frequently change policies or APIs, so jumping straight to RL fine-tuning burns GPU budget on stale tasks while disciplined trace-guided prompt evolution captures most early reliability gains.",
+    "industrial_lab_signal": "Frontier labs run both fast outer-loop prompt/harness optimizers (MIPROv2, GEPA, DSPy) for low-data domain adaptation and slow inner-loop weight training (SFT, GRPO, on-policy teacher-to-student compression) once thousands of verified traces accumulate and inference latency budgets demand baked-in behavior.",
+    "industry_signal": "Production agent teams rarely have 10,000+ clean step-by-step trials per workflow and frequently change policies or APIs, so jumping straight to RL follow-up training burns GPU budget on stale tasks while disciplined trace-guided prompt evolution captures most early reliability gains.",
     "gap_diagnosis": "Teams treat prompt optimization and RL weight training as rivals instead of sample-support regimes: in the CS329Z Zero-GPU verification lab, trace-guided reflective evolution reached 0.927 in 120 step-by-step trials versus 0.533 for scalar-reward RL at the same budget while preserving a 15-candidate Pareto frontier."
   },
   "why_ladder": {
@@ -38,10 +38,10 @@
       "answer_changing_condition": "The answer flips once you have tens of thousands of cheap verified tries and need the skill baked into model weights for speed."
     },
     "layer_2": {
-      "familiar_situation": "A kitchen manager reads customer complaint slips naming cold soup or missing sauce and updates the checklist before dinner, instead of only seeing daily star ratings at month end.",
-      "what_analogy_does_not_preserve": "Kitchen checklists are read by humans who can improvise around missing details, whereas a language model prompt consumes finite context tokens and can still hit base-model reasoning ceilings that only weight updates can raise.",
+      "familiar_situation": "A prep room manager reads customer complaint slips naming cold soup or missing sauce and updates the checklist before dinner, instead of only seeing daily star ratings at month end.",
+      "what_analogy_does_not_preserve": "Prep room checklists are read by humans who can improvise around missing details, whereas a language model prompt consumes finite context word pieces and can still hit base-model reasoning ceilings that only weight updates can raise.",
       "transfer": {
-        "prompt": "A small legal-ops team has 80 labeled contract-review traces and wants to cut missed renewal clauses next week. One engineer proposes launching an RL fine-tuning run with binary pass/fail rewards; another proposes inspecting the 80 traces to evolve structured review instructions on a held-out split. Which fits the regime and why?",
+        "prompt": "A small legal-ops team has 80 labeled contract-review traces and wants to cut missed renewal clauses next week. One engineer proposes launching an RL follow-up training run with binary pass/fail rewards; another proposes inspecting the 80 traces to evolve structured review instructions on a held-out split. Which fits the regime and why?",
         "rubric": {
           "strong": "Chooses trace-guided instruction evolution because 80 traces are in the low sample-support regime where textual error logs give dense credit assignment, whereas binary-reward RL lacks enough rollouts to separate signal from noise.",
           "partial": "Picks prompt evolution because 80 examples is small, but does not explain why textual error traces provide denser credit assignment than a scalar pass/fail score.",
@@ -66,7 +66,7 @@
         {
           "repo": "agent-os-platform",
           "path": "knowledge/stanford-cs329z/research/deep-surveys/05-prompt-vs-weight-optimization-and-gepa.md",
-          "why": "Synthesizes CS329Z Lecture 9 on GEPA (ICLR 2026), MIPROv2, GRPO, on-policy distillation, and the prompt-vs-weights decision boundary."
+          "why": "Synthesizes CS329Z Lecture 9 on GEPA (ICLR 2026), MIPROv2, GRPO, on-policy teacher-to-student compression, and the prompt-vs-weights decision boundary."
         }
       ],
       "evidence": {

@@ -38,7 +38,7 @@
       "answer_changing_condition": "If the human team itself has not agreed which document is current, no ranking rule can resolve the clash until someone settles and prunes the stale rule."
     },
     "layer_2": {
-      "familiar_situation": "A construction crew checks the dated change order signed this morning before cutting beams, rather than trusting the original blueprint printed months earlier.",
+      "familiar_situation": "A construction crew checks the dated change order signed this morning before cutting beams, rather than trusting the original design plan printed months earlier.",
       "what_analogy_does_not_preserve": "Experienced builders know instinctively to check dated change orders first, whereas a coding agent loads root AGENTS.md automatically and treats its imperative rules as binding unless told how to verify conflicts.",
       "transfer": {
         "prompt": "A payments service has a root AGENTS.md forbidding webhook retries, a README listing four retry delays, and a dated accepted ADR switching to six retries after merchant complaints. An agent deletes retry logic. What failed and how do you fix the repo permanently?",

@@ -1,4 +1,4 @@
-# Deep Survey: Why Baking Physical Laws Into Models Beats Blindly Scraping More Data
+# Why Baking Physical Laws Into Models Beats Blindly Scraping More Data
 
 - **Pillar Slug:** `geometry-invariants-and-scientific-discovery`
 - **Primary Fundamental Limit:** `sample_support`
@@ -9,7 +9,7 @@
 
 **Why do standard AI predictors fail on new molecules, unseen weather extremes, or real lab benches even after reading millions of past examples?**
 
-- **Why the problem exists:** Standard models memorize raw coordinates and patterns from past wins. Turn a molecule sideways, change a chamber's temperature, or step outside historical records. Also, the model treats a familiar physical system like a brand-new puzzle—even breaking conservation of energy or proposing crystals that cannot be made in a furnace.
+- **Why the problem exists:** Standard models memorize raw coordinates and patterns from past wins. Turn a molecule sideways, change a chamber's temperature, or step outside historical records. Also, the model treats a familiar physical system as a brand-new puzzle—even breaking conservation of energy or proposing crystals that cannot be made in a furnace.
 - **Why naive fixes fail:** Scraping more public papers or generating millions of virtual candidates without physical constraints does not work, because the space of possible atomic arrangements grows explosively while real lab experiments cost time and money—and public literature hides failed recipes.
 - **What fundamental limit governs it:** **Too few real-world examples** (`sample_support`) paired with **hard physical boundaries** (`boundary_constraint`). Building known symmetries and conservation laws directly into the model lets one measurement cover every rotated or shifted copy. Meanwhile, logging failed lab runs keeps discovery grounded in reality.
 
@@ -20,18 +20,18 @@
 
 #### Long-Context Attention & Hardware Memory-Movement Walls (`analysis/trends/attention-memory-movement-wall.json`)
 - **Maturity:** `deploying` | **Limit:** `waiting_or_movement` | **Pinned Source:** `stanford-course-concepts-research/analysis/lectures/cme295-01.md` (`sha256:715a9984f5de`)
-- **Academia:** Sequence-modeling foundations show that self-attention removes the vanishing-gradient chain of recurrent summaries by letting every token compare its query directly against every key in one hop, yet that all-pairs score table grows quadratically with token count.
-- **Industrial Lab:** Systems and architecture labs attack the quadratic score table and growing key-value cache with IO-aware tiled attention kernels, grouped-query sharing. Also, hybrid recurrent-attention blocks so accelerators spend cycles computing rather than hauling data from main memory.
-- **Industry:** Cloud inference providers deploy paged key-value caches, prefix caching. Also, quantized context windows to serve long-document coding and agent workloads, where time-to-first-token and per-token decode latency are dominated by memory bandwidth rather than raw arithmetic throughput.
+- **Academia:** Sequence-modeling foundations show that self-attention removes the vanishing-gradient chain of recurrent summaries by letting every word piece compare its query directly against every key in one hop, yet that all-pairs score table grows quadratically with word piece count.
+- **Industrial Lab:** Systems and architecture labs attack the quadratic score table and growing key-value cache with IO-aware tiled attention chip math steps, grouped-query sharing. Also, hybrid recurrent-attention blocks so accelerators spend cycles computing rather than hauling data from main memory.
+- **Industry:** Cloud inference providers deploy paged key-value caches, prefix caching. Also, quantized context windows to serve long-document coding and agent workloads, where time-to-first-word piece and per-word piece decode latency are dominated by memory bandwidth rather than raw arithmetic throughput.
 - **Gap Diagnosis:** Direct all-to-all links solved sequential fading and enabled parallel training, but as context windows stretch across whole codebases and multi-turn agent logs, moving stored keys and values across chip memory tiers becomes the primary bottleneck.
-- **Disproof Test:** If doubling the context length of a decoder model leaves per-token decode latency flat while arithmetic utilization stays near hardware peak, then memory movement of the stored history is no longer the limiting wall.
+- **Disproof Test:** If doubling the context length of a decoder model leaves per-word piece decode latency flat while arithmetic utilization stays near hardware peak, then memory movement of the stored history is no longer the limiting wall.
 
 #### rotation-and-shift-preserving & Geometric Priors for Molecules, Graphs & 3D Fields (`analysis/trends/geometric-symmetry-inductive-priors.json`)
 - **Maturity:** `inflecting` | **Limit:** `sample_support` | **Pinned Source:** `ammi-geometric-deep-learning-2022/analysis/lectures/session-03.md` (`sha256:805b40547d5a`)
 - **Academia:** Geometric deep learning formalizes domain symmetries as group representations and proves that restricting layers to be rotation-and-shift-preserving—so transforming input before a layer matches transforming output after it—shrinks the hypothesis space without discarding the true function while preserving relative part pose.
-- **Industrial Lab:** Scientific AI labs debate hard-wired rotational and permutation equivariance against scale-heavy data augmentation and canonicalized transformers, finding that exact geometric priors shine when labeled 3D data is scarce while unconstrained architectures catch up when massive simulation corpora exist.
+- **Industrial Lab:** Scientific AI labs debate hard-wired rotational and permutation equivariance against scale-heavy data augmentation and canonicalized attention-based models, finding that exact geometric priors shine when labeled 3D data is scarce while unconstrained architectures catch up when massive simulation corpora exist.
 - **Industry:** Drug-discovery, materials-screening, and molecular-dynamics teams deploy rotation-and-shift-preserving graph and 3D-field networks because lab assays and quantum-chemistry labels are too costly to cover every 3D orientation by brute-force sampling.
-- **Gap Diagnosis:** Enforcing exact symmetry slashes sample requirements in high-dimensional 3D domains, yet custom rotation-and-shift-preserving tensor operations often run slower on standard matrix-multiply hardware than plain transformers, creating an ongoing trade-off between data scarcity and hardware throughput.
+- **Gap Diagnosis:** Enforcing exact symmetry slashes sample requirements in high-dimensional 3D domains, yet custom rotation-and-shift-preserving number-grid operations often run slower on standard matrix-multiply hardware than plain attention-based models, creating an ongoing trade-off between data scarcity and hardware throughput.
 - **Disproof Test:** If an unconstrained network trained with random pose augmentation matches the out-of-orientation generalization of an rotation-and-shift-preserving network using the exact same small labeled dataset, then hard symmetry constraints are not reducing the sample-support bottleneck.
 
 #### Operator Lifting & State-Space Linearization of Nonlinear Systems (`analysis/trends/linear-operator-koopman-models.json`)
@@ -104,7 +104,7 @@
 - **Gap Diagnosis:** Virtual AI proposals scale effortlessly, yet physical discovery only accelerates when robotic assays return clean, structured pass/fail measurements fast enough to update the planner every cycle.
 - **Disproof Test:** If robotic synthesis setups spent more hours clearing jammed hardware and misreading noisy spectra than running valid assays compared with human chemists, closed-loop labs would not accelerate discovery.
 
-## 2. Collision Bet Memos & Measured laptop Benchmark Verdicts
+## 2. Collision Bet Memos & Measured Laptop Benchmark Verdicts
 
 ### Synthesizability-Gated Active-Learning Funnel for Generative Materials & Protein Design (`analysis/bets/closed-loop-dft-wetlab-active-verifiers.json`)
 - **Colliding Limits:** `feedback_or_delay` × `sample_support` | **Benchmark Verdict:** `PROCEED`

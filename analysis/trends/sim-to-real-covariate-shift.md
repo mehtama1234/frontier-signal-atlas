@@ -53,7 +53,7 @@
 | --- | --- | --- |
 | `Covariate Shift in Imitation` | The learner visits off-path states that the expert never showed | Divergence between the expert's state trajectory distribution p_expert and the learner's induced rollout distribution p_learner, causing errors to scale as O(epsilon * T^2) rather than O(epsilon * T). |
 | `DAgger (Dataset Aggregation)` | Asking the expert how to recover from the spots the learner actually drifted into | Iteratively rolls out the current policy, queries the expert to label the visited learner states, aggregates the pairs, and retrains to align training support with rollout states. |
-| `Multimodal Action Collapse` | Averaging left and right turns straight into the obstacle | Occurs when squared-error regression fits a single mean to a multi-peaked expert action distribution, requiring mixture, autoregressive, or diffusion/flow-matching policy heads. |
+| `Multimodal Action Collapse` | Averaging left and right turns straight into the obstacle | Occurs when squared-error regression fits a single mean to a multi-peaked expert action distribution, requiring mixture, one-step-at-a-time, or diffusion/flow-matching policy heads. |
 
 **Course-Repo Anchors**:
 - `stanford-aa203-optimal-learning-control-concepts-research` — `analysis/lectures/15.md`: Diagnoses covariate shift and multimodal collapse in behavior cloning, details DAgger and multi-camera recovery augmentation, and surveys distributional policies and goal conditioning.

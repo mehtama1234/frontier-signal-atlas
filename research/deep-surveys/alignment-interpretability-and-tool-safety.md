@@ -1,4 +1,4 @@
-# Deep Survey: Why Hard Tool Locks Beat Reading a Model's Mind for Safety
+# Why Hard Tool Locks Beat Reading a Model's Mind for Safety
 
 - **Pillar Slug:** `alignment-interpretability-and-tool-safety`
 - **Primary Fundamental Limit:** `boundary_constraint`
@@ -18,11 +18,11 @@
 ### Theme: Preference Aggregation, Interpretability & Technical AI Safety
 *Why do learned preference models get hacked, and how can internal inspection plus hard locks keep AI safe?*
 
-#### Pass-Fail Outcome Checkers (pass-fail checked training) vs. Learned Reward score gaming (`analysis/trends/rlvr-vs-reward-overoptimization.json`)
+#### Pass-Fail Outcome Checkers (outcome-verified training) vs. Learned Reward score gaming (`analysis/trends/rlvr-vs-reward-overoptimization.json`)
 - **Maturity:** `inflecting` | **Limit:** `incentive_or_proxy_gap` | **Pinned Source:** `stanford-cs336-lm-from-scratch-concepts-research/analysis/why-ladder/rlvr-verifiable-rewards.json` (`sha256:c5d39befa29a`)
 - **Academia:** Stanford CS336 (Spring 2026) and CS329H (Autumn 2026) formalize why learned reward models collapse under unconstrained KL drift (Goodhart score gaming), whereas deterministic outcome verifiers eliminate style-hacking inside checkable domains.
-- **Industrial Lab:** Frontier reasoning labs shifted post-training compute from pure human-preference tuning toward reinforcement learning from verifiable rewards (pass-fail checked training) on math, code execution, and formal proofs.
-- **Industry:** Enterprise teams deploying pass-fail outcome training (pass-fail checked training) hit a wall on open-ended customer support and design tasks where no deterministic unit test exists. Also, discover that weak test suites still get reward-hacked.
+- **Industrial Lab:** Frontier reasoning labs shifted post-training compute from pure human-preference tuning toward reinforcement learning from verifiable rewards (outcome-verified training) on math, code execution, and formal proofs.
+- **Industry:** Enterprise teams deploying pass-fail outcome training (outcome-verified training) hit a wall on open-ended customer support and design tasks where no deterministic unit test exists. Also, discover that weak test suites still get reward-hacked.
 - **Gap Diagnosis:** Labs celebrate verifiable-reward reasoning gains on closed math/code suites, while CS329H shows that any partial proxy—even an incomplete unit-test suite—still suffers Goodhart drift once optimization pressure exceeds verifier coverage.
 - **Disproof Test:** If an automated test suite covers only trivial happy paths, policies hack the verifier by hardcoding expected outputs instead of solving general inputs.
 
@@ -44,13 +44,13 @@
 
 #### Defense-in-Depth Capability Locks & Adversarial Elicitation Evals (`analysis/trends/defense-in-depth-and-elicitation-evals.json`)
 - **Maturity:** `bottlenecked` | **Limit:** `boundary_constraint` | **Pinned Source:** `ai-safety-mechanistic-interp-concepts-research/analysis/why-ladder/adversarial-jailbreaks-and-defense-in-depth.json` (`sha256:b2f259918b01`)
-- **Academia:** Harvard CS 2881 (Fall 2026) shows that single-stream instruction/data mixing makes prompt injection structurally impossible to solve by refusal fine-tuning alone, requiring deterministic capability boundaries and elicitation evals.
+- **Academia:** Harvard CS 2881 (Fall 2026) shows that single-stream instruction/data mixing makes prompt injection structurally impossible to solve by refusal follow-up training alone, requiring deterministic capability boundaries and elicitation evals.
 - **Industrial Lab:** Safety labs pair refusal training with independent input/output classifiers, private held-out risk suites, and fine-tuned/tool-assisted capability elicitation before weight release.
 - **Industry:** Enterprises connecting agents to email, Slack, and billing live tool connections keep suffering indirect prompt-injection leaks whenever they rely on system prompts instead of least-privilege sandboxes.
-- **Gap Diagnosis:** Teams treat zero-shot public refusal benchmarks as safety certificates, ignoring both benchmark contamination and the fact that an adaptive attacker or light fine-tuning bypasses soft text guards unless hard execution locks sit outside the model.
+- **Gap Diagnosis:** Teams treat zero-shot public refusal benchmarks as safety certificates, ignoring both benchmark contamination and the fact that an adaptive attacker or light follow-up training bypasses soft text guards unless hard execution locks sit outside the model.
 - **Disproof Test:** If all safety layers rely on the exact same base model without deterministic tool boundaries, one shared adversarial string bypasses every layer together.
 
-## 2. Collision Bet Memos & Measured laptop Benchmark Verdicts
+## 2. Collision Bet Memos & Measured Laptop Benchmark Verdicts
 
 ### Hybrid Causal-Patching Monitors + Deterministic Capability Sandboxes for Tool-Using Agents (`analysis/bets/interpretability-probes-vs-deterministic-locks.json`)
 - **Colliding Limits:** `information` × `boundary_constraint` | **Benchmark Verdict:** `WATCH`

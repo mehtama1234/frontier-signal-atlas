@@ -217,18 +217,13 @@
   ],
   "sources": [
     {
-      "path": "content/canonical/01-verifiable-reasoning-and-data-flywheels.md",
-      "sha256": "6d8a30ddb06dbd6560bec436cb8ed8095621f89c4b0b20c6c5e36442c609165f",
-      "inspection_scope": "complete_source_read"
-    },
-    {
       "path": "mml/verifiable-reasoning-and-data-flywheels.json",
       "sha256": "4d38e8092a838be289b0e0b15f4c4d57757275577ca4e793fd08a1fc572385a4",
       "inspection_scope": "complete_source_read"
     },
     {
       "path": "research/deep-surveys/verifiable-reasoning-and-data-flywheels.md",
-      "sha256": "ab4f791fe4bc6b6aec4b47b720b2c850b291c351411ba4db2c9f7b10a517de64",
+      "sha256": "d9c29b079339d86365bacbd56a4bacaeda0dff23dae91205234d8bb041baee2c",
       "inspection_scope": "complete_source_read"
     }
   ],

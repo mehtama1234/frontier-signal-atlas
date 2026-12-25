@@ -21,7 +21,7 @@
     "why_it_helps": "Centralizing video curation and broad physical pretraining amortizes the steep compute cost across downstream domains, while smaller specialized transfer models cut inference memory traffic and wall-clock latency during synthetic data generation and policy testing.",
     "why_that_matters": "Video world models face twin bottlenecks of data-curation cost and inference memory movement: uncurated web video wastes training math work on cuts and camera shake, while oversized unpruned models stall real-time simulation loops.",
     "fundamental_limit": "waiting_or_movement",
-    "simple_picture": "Picture building a commercial kitchen: instead of every chef smelting their own steel and forging pans from ore, one foundry stamps durable base cookware and each chef seasons it for their own menu so meals leave the stove on time.",
+    "simple_picture": "Picture building a commercial prep room: instead of every cook smelting their own steel and forging pans from ore, one foundry stamps durable base cookware and each cook seasons it for their own menu so meals leave the stove on time.",
     "disproof_test": "If small domain-specific simulators trained solely on in-house robot or driving logs match the physical generalization and synthetic-data value of 200M-clip pretrained World Foundation Models at lower total compute cost, then general WFM pretraining is not paying off."
   },
   "mml": {
@@ -77,7 +77,7 @@
         {
           "repo": "stanford-course-concepts-research",
           "path": "analysis/lectures/cme295-01.md",
-          "why": "Connects long-context KV-cache memory movement to hardware latency walls."
+          "why": "Connects long-context saved-context memory movement to hardware latency walls."
         }
       ],
       "evidence": {

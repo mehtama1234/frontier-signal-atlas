@@ -160,11 +160,11 @@
   <p class="eyebrow">Three-Lens Triangulation</p>
   <h2>Academia · Industrial Lab · Industry Reality</h2>
   <div class="lens-grid">
-    <div class="lens"><h3>Academia Signal</h3><p>Conditional computation theory shows that activating only top-k experts per token decouples total parameter capacity from per-token math operations, yet imbalanced routing collapses capacity onto a few hot experts.</p></div>
-    <div class="lens"><h3>Industrial Lab Signal</h3><p>Frontier labs (DeepSeek-V3/V4, Qwen3-MoE, Llama-4, gpt-oss-120b) pair auxiliary-loss-free load balancing with dedicated All-to-All Expert Parallelism kernels (DeepEP) and native FP8/MXFP4 expert weights.</p></div>
-    <div class="lens"><h3>Industry Deployment Signal</h3><p>Large-scale serving stacks (SGLang DP+EP on 96 H100s, vLLM, TensorRT-LLM) achieve massive token throughput on MoE models, but small single-user batches still suffer because all expert weights must sit in high-bandwidth memory (HBM) even when few are active.</p></div>
+    <div class="lens"><h3>Academia Signal</h3><p>Conditional computation theory shows that activating only top-k experts per word piece decouples total parameter capacity from per-word piece math operations, yet imbalanced routing collapses capacity onto a few hot experts.</p></div>
+    <div class="lens"><h3>Industrial Lab Signal</h3><p>Frontier labs (DeepSeek-V3/V4, Qwen3-expert-routing, Llama-4, gpt-oss-120b) pair auxiliary-loss-free load balancing with dedicated All-to-All Expert Parallelism chip math steps (DeepEP) and native FP8/MXFP4 expert weights.</p></div>
+    <div class="lens"><h3>Industry Deployment Signal</h3><p>Large-scale serving stacks (SGLang DP+EP on 96 H100s, vLLM, TensorRT-LLM) achieve massive word piece throughput on expert-routing models, but small single-user batches still suffer because all expert weights must sit in high-bandwidth memory (HBM) even when few are active.</p></div>
   </div>
-  <p><strong>Gap diagnosis:</strong> MoE cuts active math per token dramatically, yet shifts the bottleneck directly into high-bandwidth memory (HBM) capacity for dormant experts and cross-GPU All-to-All dispatch/combine network traffic.</p>
+  <p><strong>Gap diagnosis:</strong> expert-routing cuts active math per word piece dramatically, yet shifts the bottleneck directly into high-bandwidth memory (HBM) capacity for dormant experts and cross-GPU All-to-All dispatch/combine network traffic.</p>
 </section>
 
 <section class="panel lab-box" id="lab-quant-compression" data-lab="lab-quant-compression">
@@ -180,10 +180,10 @@
   <p class="eyebrow">5-Rung Why-Ladder</p>
   <h2>Down to the Fundamental Limit (Waiting / Movement)</h2>
   <ol>
-    <li><strong>What changed:</strong> Replacing dense feed-forward layers (where every token uses 100% of weights) with routed Sparse Mixture-of-Experts sharded across GPUs via Expert Parallelism and overlapped All-to-All communication (DeepEP).</li>
-    <li><strong>Why it helps:</strong> Routing each token to a tiny subset of specialist experts slashes active arithmetic per token while keeping total stored knowledge huge, and dedicated All-to-All kernels overlap token dispatch with local expert math.</li>
-    <li><strong>Why that matters (waiting_or_movement):</strong> Even though active math shrinks, every GPU must still hold large dormant expert weights in high-bandwidth memory (HBM) and shuffle tokens across interconnects whenever experts live on different chips.</li>
-    <li><strong>Simple picture:</strong> Picture a giant clinic with sixty specialist doctors where each patient only sees two doctors: each visit is fast, unless everyone lines up at one overloaded doctor or wastes twenty minutes walking between buildings.</li>
+    <li><strong>What changed:</strong> Replacing dense feed-forward layers (where every word piece uses 100% of weights) with routed Sparse Mixture-of-Experts sharded across GPUs via Expert Parallelism and overlapped All-to-All communication (DeepEP).</li>
+    <li><strong>Why it helps:</strong> Routing each word piece to a tiny subset of specialist experts slashes active arithmetic per word piece while keeping total stored knowledge huge, and dedicated All-to-All chip math steps overlap word piece dispatch with local expert math.</li>
+    <li><strong>Why that matters (waiting_or_movement):</strong> Even though active math shrinks, every GPU must still hold large dormant expert weights in high-bandwidth memory (HBM) and shuffle word pieces across interconnects whenever experts live on different chips.</li>
+    <li><strong>Simple picture:</strong> Giant clinic with sixty specialist doctors where each patient only sees two doctors: each visit is fast, unless everyone lines up at one overloaded doctor or wastes twenty minutes walking between buildings.</li>
     <li><strong>Disproof / plateau test:</strong> If doubling the number of routed experts across nodes leaves All-to-All dispatch time negligible and single-user high-bandwidth memory (HBM) footprint flat, then expert movement and capacity walls are not binding.</li>
   </ol>
 </section>
@@ -197,14 +197,14 @@
   <h3>Layer 2 — Familiar Analogy &amp; Transfer</h3>
   <p><strong>Familiar situation:</strong> A food hall with thirty stalls where each diner visits only two stalls: service is quick as long as lines stay balanced and stalls are close together.</p>
   <p><strong>What the analogy does not preserve:</strong> Human diners can switch stalls when they see a long line, whereas learned router gates must be balanced during training or via runtime expert replication so no GPU straggler delays the batch barrier.</p>
-  <p><strong>Transfer puzzle:</strong> A team deploys a 120B MoE model (6B active per token) across 8 GPUs using Expert Parallelism. Single-user chat speed barely beats a 30B dense model, and latency spikes under domain-specific prompts. Explain why.</p>
+  <p><strong>Transfer puzzle:</strong> A team deploys a 120B expert-routing model (6B active per word piece) across 8 GPUs using Expert Parallelism. Single-user chat speed barely beats a 30B dense model, and latency spikes under domain-specific prompts. Explain why.</p>
   <ul>
     <li><strong>Strong:</strong> Explains that single-user decoding still pays cross-GPU All-to-All dispatch/combine latency and holds all 120B weights in HBM, while domain-specific prompts skew routing onto hot experts creating straggler stalls.</li>
     <li><strong>Partial:</strong> Notes communication overhead or unbalanced experts, without connecting HBM capacity for dormant experts and batch-1 All-to-All latency.</li>
-    <li><strong>Misconception:</strong> Assumes a 6B-active MoE model should automatically run 5x faster than a 30B dense model at batch size 1 regardless of chip sharding.</li>
+    <li><strong>Misconception:</strong> Assumes a 6B-active expert-routing model should automatically run 5x faster than a 30B dense model at batch size 1 regardless of chip sharding.</li>
   </ul>
   <h3>Layer 3 — Precise Terms, Course Anchors &amp; Scope Limits</h3>
-  <div class="table-wrap"><table><thead><tr><th>Term</th><th>Plain Anchor</th><th>Technical Role</th></tr></thead><tbody><tr><td><code>Expert Parallelism (EP) &amp; All-to-All Dispatch</code></td><td>Placing different specialist blocks on different chips and walking words between them</td><td>Shards massive MoE weight tables across GPUs using high-throughput All-to-All kernels like DeepEP.</td></tr><tr><td><code>Routing Load Balance / Hot-Expert Straggler</code></td><td>When too many words crowd one specialist and make every other chip wait</td><td>Mitigated via auxiliary-loss-free bias balancing during training and dynamic expert replication in serving.</td></tr><tr><td><code>Active vs. Total Parameter Decoupling</code></td><td>Storing huge total memory room while running only a small active slice per word</td><td>Cuts FLOPs/token linearly with sparsity while HBM footprint scales with total parameters.</td></tr></tbody></table></div>
+  <div class="table-wrap"><table><thead><tr><th>Term</th><th>Plain Anchor</th><th>Technical Role</th></tr></thead><tbody><tr><td><code>Expert Parallelism (EP) &amp; All-to-All Dispatch</code></td><td>Placing different specialist blocks on different chips and walking words between them</td><td>Shards massive expert-routing weight tables across GPUs using high-throughput All-to-All chip math steps like DeepEP.</td></tr><tr><td><code>Routing Load Balance / Hot-Expert Straggler</code></td><td>When too many words crowd one specialist and make every other chip wait</td><td>Mitigated via auxiliary-loss-free bias balancing during training and dynamic expert replication in serving.</td></tr><tr><td><code>Active vs. Total Parameter Decoupling</code></td><td>Storing huge total memory room while running only a small active slice per word</td><td>Cuts FLOPs/word piece linearly with sparsity while HBM footprint scales with total parameters.</td></tr></tbody></table></div>
   <h4>Course-Repo Anchors</h4>
   <ul><li><a href="https://github.com/mehtama1234/mit-65940-efficient-ai-concepts-research/blob/HEAD/analysis/why-ladder/distributed-parallelism-dp-tp-pp-zero.json" target="_blank" rel="noopener"><code>mit-65940-efficient-ai-concepts-research/analysis/why-ladder/distributed-parallelism-dp-tp-pp-zero.json</code></a> — Establishes multi-GPU sharding, collective communication latency, and interconnect placement fundamentals from MIT 6.5940 Lecture 19.</li></ul>
   <p><strong>Scope limits:</strong> Combines MIT 6.5940 Lecture 19 distributed communication fundamentals with 2025-2026 DeepEP and SGLang DP+EP serving reports; optimal EP vs TP split depends on batch size and NVLink domain size.</p>

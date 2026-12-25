@@ -155,7 +155,7 @@
     <div class="lens"><h3>Industrial Lab Signal</h3><p>Control, robotics, and ML-systems labs embed fast convex QPs/SOCPs (OSQP, Clarabel, GCS) inside real-time safety filters, resource schedulers, and motion planners where formal optimality guarantees are non-negotiable.</p></div>
     <div class="lens"><h3>Industry Deployment Signal</h3><p>Cloud routing, power-grid dispatch, and portfolio engines rely on convex relaxations and KKT shadow prices to prove global optimality and pinpoint exact active bottlenecks in milliseconds.</p></div>
   </div>
-  <p><strong>Gap diagnosis:</strong> Deep-learning engineers often default to heuristic non-convex gradient search even on subproblems (routing, safety projection, resource allocation) that have exact convex formulations with zero-gap certificates.</p>
+  <p><strong>Gap diagnosis:</strong> Deep-learning engineers often default to rule-of-thumb non-convex gradient search even on subproblems (routing, safety projection, resource allocation) that have exact convex formulations with zero-gap certificates.</p>
 </section>
 
 <section class="panel lab-box" id="lab-collider-pooling" data-lab="lab-collider-pooling">
@@ -173,7 +173,7 @@
   <ol>
     <li><strong>What changed:</strong> Casting resource, control, and safety subproblems as convex programs pairs fast curvature-aware log-barrier solvers with exact primal-dual optimality certificates.</li>
     <li><strong>Why it helps:</strong> Every local valley is guaranteed global, KKT complementary slackness identifies exact bottleneck constraints, and the duality gap bounds remaining error to zero.</li>
-    <li><strong>Why that matters (boundary_constraint):</strong> Non-convex heuristics can stop early in poor local traps without ever knowing how much cost or safety margin they left behind.</li>
+    <li><strong>Why that matters (boundary_constraint):</strong> Non-convex rules-of-thumb can stop early in poor local traps without ever knowing how much cost or safety margin they left behind.</li>
     <li><strong>Simple picture:</strong> Weighing a parcel between a guaranteed floor scale and ceiling scale until both needles meet—proving exact optimality with zero guesswork.</li>
     <li><strong>Disproof / plateau test:</strong> Adding discrete integer choices or non-convex ripples breaks the single-bowl guarantee and opens a non-zero duality gap.</li>
   </ol>
