@@ -1,357 +1,106 @@
 <!doctype html>
 <html lang="en">
 <head>
-  <meta charset="utf-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1" />
-  <title>Moving Stored Numbers Over Wires Costs More Time Than Multiplying Them on Modern Chips · Frontier Signal Atlas</title>
-  <link rel="stylesheet" href="../style.css" />
-  <link rel="stylesheet" href="../signal-desk-theme.css" />
-  <script defer src="../cmd-palette.js"></script>
+<meta charset="utf-8"/>
+<meta name="viewport" content="width=device-width,initial-scale=1"/>
+<title>Moving Stored Numbers Over Wires Costs More Time Than Multiplying Them on Modern Chips — Frontier Signal Atlas</title>
+<style>
+@font-face { font-family:'Fraunces'; src:url('../s2s/fonts/fraunces-latin-400-normal.woff2') format('woff2'); font-weight:400 700; font-style:normal; font-display:swap; }
+@font-face { font-family:'Fraunces'; src:url('../s2s/fonts/fraunces-latin-400-italic.woff2') format('woff2'); font-weight:400 700; font-style:italic; font-display:swap; }
+@font-face { font-family:'Inter Tight'; src:url('../s2s/fonts/inter-tight-latin-400-normal.woff2') format('woff2'); font-weight:400; font-style:normal; font-display:swap; }
+@font-face { font-family:'Inter Tight'; src:url('../s2s/fonts/inter-tight-latin-500-normal.woff2') format('woff2'); font-weight:500 700; font-style:normal; font-display:swap; }
+@font-face { font-family:'JetBrains Mono'; src:url('../s2s/fonts/jetbrains-mono-latin-400-normal.woff2') format('woff2'); font-weight:400; font-style:normal; font-display:swap; }
+@font-face { font-family:'JetBrains Mono'; src:url('../s2s/fonts/jetbrains-mono-latin-500-normal.woff2') format('woff2'); font-weight:500 700; font-style:normal; font-display:swap; }
+
+:root {
+  --page: #f4ede1;
+  --paper: #fbf8f2;
+  --sand: #ece4d5;
+  --line: #dccfba;
+  --ink: #211a16;
+  --espresso: #3a2e26;
+  --ink-soft: #5e5045;
+  --rust: #9b4019;
+  --rust-bg: #f7ebe3;
+  --peach: #e3b98f;
+  --serif: 'Fraunces', Georgia, serif;
+  --sans: 'Inter Tight', -apple-system, BlinkMacSystemFont, sans-serif;
+  --mono: 'JetBrains Mono', ui-monospace, monospace;
+}
+* { box-sizing: border-box; }
+html, body { margin: 0; padding: 0; background: var(--page); color: var(--ink); font-family: var(--sans); font-size: 16px; line-height: 1.62; -webkit-font-smoothing: antialiased; }
+a { color: var(--rust); text-decoration: none; }
+a:hover { text-decoration: underline; }
+.topbar { background: var(--ink); color: var(--paper); border-bottom: 1px solid #3a2e26; position: sticky; top: 0; z-index: 40; }
+.topbar__inner { max-width: 1120px; margin: 0 auto; padding: 12px 24px; display: flex; align-items: center; justify-content: space-between; gap: 16px; flex-wrap: wrap; }
+.brand { font-family: var(--serif); font-size: 18px; color: var(--paper); letter-spacing: -0.01em; }
+.brand:hover { text-decoration: none; color: var(--peach); }
+.nav { display: flex; gap: 18px; align-items: center; flex-wrap: wrap; }
+.nav a { color: #d8cbba; font-size: 13.5px; font-weight: 500; }
+.nav a:hover, .nav a.active { color: var(--paper); text-decoration: none; }
+.nav a.active { border-bottom: 2px solid var(--peach); padding-bottom: 2px; }
+.eyebrow { font-family: var(--mono); font-size: 11px; letter-spacing: 0.11em; text-transform: uppercase; color: var(--rust); margin: 0 0 8px; }
+.wrap { max-width: 960px; margin: 0 auto; padding: 36px 24px 72px; }
+.wrap--wide { max-width: 1120px; }
+.sheet { background: var(--paper); border: 1px solid var(--line); border-radius: 6px; padding: 32px 36px; margin-bottom: 24px; }
+.sheet--espresso { background: var(--ink); color: var(--paper); border-color: var(--espresso); }
+.sheet--espresso .eyebrow { color: var(--peach); }
+.sheet--espresso h1, .sheet--espresso h2 { color: var(--paper); }
+.sheet--espresso p { color: #dfd4c5; }
+h1 { font-family: var(--serif); font-weight: 400; font-size: clamp(28px, 3.6vw, 42px); line-height: 1.16; letter-spacing: -0.018em; margin: 0 0 14px; color: var(--ink); }
+h2 { font-family: var(--serif); font-weight: 400; font-size: clamp(21px, 2.3vw, 27px); line-height: 1.24; letter-spacing: -0.01em; margin: 0 0 8px; color: var(--ink); }
+.lede { font-size: 18px; line-height: 1.55; color: var(--ink-soft); margin: 0 0 18px; max-width: 72ch; }
+.subhead { font-family: var(--serif); font-style: italic; font-size: 16.5px; color: var(--ink-soft); margin: 0 0 18px; }
+.actions { display: flex; gap: 10px; flex-wrap: wrap; margin-top: 18px; }
+.btn { display: inline-flex; align-items: center; gap: 7px; padding: 9px 16px; border-radius: 4px; font-size: 13.5px; font-weight: 500; border: 1px solid var(--line); background: var(--paper); color: var(--ink); }
+.btn:hover { background: var(--sand); text-decoration: none; }
+.btn--primary { background: var(--rust); border-color: var(--rust); color: var(--paper); }
+.btn--primary:hover { background: #7f3212; color: var(--paper); }
+.btn--dark { background: var(--espresso); border-color: var(--espresso); color: var(--paper); }
+.btn--dark:hover { background: #211a16; color: var(--paper); }
+.callout { background: var(--sand); border: 1px solid var(--line); border-left: 3.5px solid var(--rust); border-radius: 4px; padding: 16px 20px; margin: 18px 0; }
+.callout--careful { background: var(--rust-bg); border-color: #e4c6b5; border-left-color: var(--espresso); }
+.callout__label { font-family: var(--mono); font-size: 10.5px; letter-spacing: 0.1em; text-transform: uppercase; color: var(--rust); margin: 0 0 6px; font-weight: 500; }
+.callout--careful .callout__label { color: var(--espresso); }
+.callout p { margin: 0; font-size: 15px; line-height: 1.58; }
+.s2s-fig { margin: 22px 0; }
+.s2s-figcap { font-size: 13px; color: var(--ink-soft); margin-top: 8px; line-height: 1.48; font-family: var(--sans); }
+.kv-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 14px; margin-top: 14px; }
+.kv-card { background: var(--sand); border: 1px solid var(--line); border-radius: 4px; padding: 14px 16px; }
+.kv-card__k { font-family: var(--mono); font-size: 10.5px; text-transform: uppercase; letter-spacing: 0.08em; color: var(--rust); margin: 0 0 6px; font-weight: 500; }
+.kv-card__v { margin: 0; font-size: 14.5px; line-height: 1.52; color: var(--ink); }
+.why-list { display: flex; flex-direction: column; gap: 12px; margin-top: 14px; }
+.why-item { display: grid; grid-template-columns: 36px 1fr; gap: 14px; background: var(--sand); border: 1px solid var(--line); border-radius: 4px; padding: 14px 16px; }
+.why-num { font-family: var(--mono); font-size: 12px; font-weight: 500; width: 32px; height: 32px; border-radius: 4px; background: var(--espresso); color: var(--paper); display: flex; align-items: center; justify-content: center; }
+.why-q { font-weight: 600; color: var(--ink); margin: 0 0 4px; font-size: 15px; }
+.why-a { margin: 0; color: var(--ink-soft); font-size: 14.5px; line-height: 1.54; }
+code { font-family: var(--mono); font-size: 0.88em; background: var(--sand); padding: 1px 5px; border-radius: 3px; }
+.footer { border-top: 1px solid var(--line); margin-top: 40px; padding-top: 18px; font-size: 13px; color: var(--ink-soft); display: flex; justify-content: space-between; flex-wrap: wrap; gap: 10px; }
+@media print {
+  .topbar, .actions, .deck-controls { display: none !important; }
+  body { background: #fbf8f2; }
+  .sheet { break-inside: avoid; border: 1px solid #dccfba; }
+}
+</style>
 </head>
 <body>
-  <header class="topbar">
-    <a class="brand" href="../index.html">Frontier Signal Atlas</a>
-    <nav class="nav"><a href="../index.html" class="">Topics</a><a href="../world-models.html" class="">Robots & World</a><a href="../matrix.html" class="">Theory vs. Reality</a><a href="../labs.html" class="">Local Checks</a><a href="../workbench.html" class="">Review</a><a href="../watchlist.html" class="">Watchlist</a><a href="../opportunities.html" class="">Open Questions</a><a href="../papers.html" class="">Papers</a><a href="../whitepapers.html" class="active">Whitepapers</a><a href="../decks.html" class="">Decks</a><a href="../prototypes.html" class="">Prototypes</a><a href="../vision.html" class="">Vision</a><a href="../digest.html" class="">Digest</a><a href="../course-bridge.html" class="">Course Portal</a><a href="../graph.html" class="">Concept Graph</a><a href="../search.html" class="">Master Search</a><a href="../fleet.html" class="">Course Hub</a><a href="../opportunities-radar.html" class="">2027-2031 Radar</a><a href="../studio.html" class="">Studio</a><a href="../os/index.html" class="">Interactive Studio</a></nav>
-  </header>
-  <section class="hero"><div class="hero-inner"><p class="eyebrow">Whitepaper · Waiting Or Movement</p>
-<h1>Moving Stored Numbers Over Wires Costs More Time Than Multiplying Them on Modern Chips</h1>
-<p class="lede">Modern AI chips finish math far faster than memory wires can feed them, so shrinking bytes moved, reusing saved prompt notes, and splitting prompt reading from word writing drive real speed.</p>
-<div style="display:flex;flex-wrap:wrap;gap:0.6rem;margin-top:0.8rem;font-family:var(--font-ui,Inter,system-ui,sans-serif);">
-  <a class="pill" style="background:#9b4019;color:#fbf8f2;border-color:#9b4019;font-weight:700;" href="../pdf/whitepapers/wp-02-memory-bandwidth-serving-and-hardware-codesign.pdf" target="_blank" rel="noopener">Download PDF</a>
-  <button class="pill" style="background:#fbf8f2;color:#211a16;border:1px solid #dccfba;cursor:pointer;" onclick="window.print()">Print Page</button>
-  <a class="pill" href="../whitepapers.html">&larr; All Whitepapers</a>
-  <a class="pill" href="../decks.html">Slide Decks &rarr;</a>
-</div></div></section>
-  <main class="wrap"><h2 style="margin-top:2rem;margin-bottom:0.25rem;">Moving Stored Weights Over Wires Takes Longer Than Multiplying Them</h2>
-<p style="margin:0 0 0.85rem;color:var(--muted);font-size:0.95rem;">Modern chips sit idle waiting for memory transfers every time they write one word at a time.</p>
-<div class="panel">
-  <p style="margin-top:0;"><strong>The Question:</strong> Why do fast computer chips spend most of their time waiting when writing one word at a time?</p>
-  <p style="margin-bottom:0;">Doing math inside a chip is fast, while hauling stored numbers over wires from main memory is slow. When a chip writes one word at a time, it spends almost every beat waiting on that memory trip instead of doing math. Splitting reading from writing and grouping work into a batch cuts wasted waiting.</p>
-</div>
-
-<h2 style="margin-top:2rem;margin-bottom:0.25rem;">Why Fast Chips Stall on Memory Wires During Live Generation</h2>
-<p style="margin:0 0 0.85rem;color:var(--muted);font-size:0.95rem;">How shrinking stored numbers and grouping live user requests cut wire trips per word.</p>
-<div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(320px,1fr));gap:1rem;margin:1rem 0;">
-  <div><svg viewBox="0 0 560 330" role="img" aria-label="Split Prompt Reader / Word Writer + 4-Bit Memory Highway" class="iso25d-svg" xmlns="http://www.w3.org/2000/svg" style="width:100%;height:auto;display:block;border-radius:10px;background:linear-gradient(155deg,#fffdf9 0%,#faf6f0 55%,#f2e8da 100%);border:1px solid #d5c7b4;">
-  <defs>
-    <radialGradient id="isoGlow-6d838ae5" cx="50%" cy="52%" r="54%">
-      <stop offset="0%" stop-color="#6b5444" stop-opacity="0.10" />
-      <stop offset="100%" stop-color="#6b5444" stop-opacity="0" />
-    </radialGradient>
-  </defs>
-  <rect x="0" y="0" width="560" height="330" fill="url(#isoGlow-6d838ae5)" />
-  <rect x="16" y="12" width="218" height="21" rx="10.5" fill="#efe7dc" stroke="#6b5444" stroke-opacity="0.65" stroke-width="0.9" />
-  <text x="125.0" y="25.8" text-anchor="middle" font-size="8.8" font-weight="700" letter-spacing="0.05em" fill="#6b5444" font-family="-apple-system,BlinkMacSystemFont,Segoe UI,sans-serif">PILLAR · WAITING &amp; DATA MOVEMENT</text>
-  <text x="544" y="25.5" text-anchor="end" font-size="8.8" fill="#66584f" font-family="ui-monospace,SFMono-Regular,monospace">2.5D DIAGRAM</text>
-  <text x="18" y="51" font-size="13" font-weight="700" fill="#2c221e" font-family="Georgia,serif">Split Prompt Reader / Word Writer + 4-Bit Memory Highway</text>
-  <line x1="16" y1="60" x2="544" y2="60" stroke="#e4d8c8" stroke-width="0.8" />
-  <polygon points="265.7,168.0 394.3,242.2 294.3,300.0 165.7,225.8" fill="#f3eadc" stroke="#cbbba6" stroke-width="1" />
-  <line x1="280.0" y1="176.2" x2="180.0" y2="234.0" stroke="rgba(44,34,30,0.10)" stroke-width="0.75" />
-  <line x1="294.3" y1="184.5" x2="194.3" y2="242.2" stroke="rgba(44,34,30,0.10)" stroke-width="0.75" />
-  <line x1="308.6" y1="192.8" x2="208.6" y2="250.5" stroke="rgba(44,34,30,0.10)" stroke-width="0.75" />
-  <line x1="322.9" y1="201.0" x2="222.8" y2="258.8" stroke="rgba(44,34,30,0.10)" stroke-width="0.75" />
-  <line x1="337.2" y1="209.2" x2="237.1" y2="267.0" stroke="rgba(44,34,30,0.10)" stroke-width="0.75" />
-  <line x1="351.4" y1="217.5" x2="251.4" y2="275.2" stroke="rgba(44,34,30,0.10)" stroke-width="0.75" />
-  <line x1="365.7" y1="225.8" x2="265.7" y2="283.5" stroke="rgba(44,34,30,0.10)" stroke-width="0.75" />
-  <line x1="380.0" y1="234.0" x2="280.0" y2="291.8" stroke="rgba(44,34,30,0.10)" stroke-width="0.75" />
-  <line x1="251.4" y1="176.2" x2="380.0" y2="250.5" stroke="rgba(44,34,30,0.10)" stroke-width="0.75" />
-  <line x1="237.1" y1="184.5" x2="365.7" y2="258.8" stroke="rgba(44,34,30,0.10)" stroke-width="0.75" />
-  <line x1="222.8" y1="192.8" x2="351.4" y2="267.0" stroke="rgba(44,34,30,0.10)" stroke-width="0.75" />
-  <line x1="208.6" y1="201.0" x2="337.2" y2="275.2" stroke="rgba(44,34,30,0.10)" stroke-width="0.75" />
-  <line x1="194.3" y1="209.2" x2="322.9" y2="283.5" stroke="rgba(44,34,30,0.10)" stroke-width="0.75" />
-  <line x1="180.0" y1="217.5" x2="308.6" y2="291.8" stroke="rgba(44,34,30,0.10)" stroke-width="0.75" />
-  <polygon points="254.3,183.7 280.0,198.5 248.6,216.7 222.8,201.8" fill="rgba(44,34,30,0.14)" />
-  <polygon points="222.8,197.7 248.6,212.6 248.6,196.1 222.8,181.2" fill="#69574a" stroke="rgba(44,34,30,0.45)" stroke-width="0.9" />
-  <polygon points="280.0,194.4 248.6,212.6 248.6,196.1 280.0,177.9" fill="#261b15" stroke="rgba(44,34,30,0.45)" stroke-width="0.9" />
-  <polygon points="254.3,163.1 280.0,177.9 248.6,196.1 222.8,181.2" fill="#8c725e" stroke="rgba(44,34,30,0.45)" stroke-width="0.9" />
-  <polygon points="217.1,205.1 242.8,220.0 211.4,238.1 185.7,223.3" fill="rgba(44,34,30,0.14)" />
-  <polygon points="185.7,219.2 211.4,234.0 211.4,177.9 185.7,163.1" fill="#846c59" stroke="rgba(44,34,30,0.45)" stroke-width="0.9" />
-  <polygon points="242.8,215.8 211.4,234.0 211.4,177.9 242.8,159.8" fill="#523e31" stroke="rgba(44,34,30,0.45)" stroke-width="0.9" />
-  <polygon points="217.1,144.9 242.8,159.8 211.4,177.9 185.7,163.1" fill="#b49a84" stroke="rgba(44,34,30,0.45)" stroke-width="0.9" />
-  <polygon points="277.1,210.1 317.2,233.2 309.3,237.7 269.3,214.6" fill="rgba(44,34,30,0.14)" />
-  <polygon points="269.3,198.9 309.3,222.0 309.3,216.3 269.3,193.2" fill="#9b6412" stroke="rgba(44,34,30,0.45)" stroke-width="0.9" />
-  <polygon points="317.2,217.5 309.3,222.0 309.3,216.3 317.2,211.7" fill="#6e4408" stroke="rgba(44,34,30,0.45)" stroke-width="0.9" />
-  <polygon points="277.1,188.6 317.2,211.7 309.3,216.3 269.3,193.2" fill="#c78624" stroke="rgba(44,34,30,0.45)" stroke-width="0.9" />
-  <polygon points="258.6,220.8 298.6,243.9 290.7,248.4 250.7,225.3" fill="rgba(44,34,30,0.14)" />
-  <polygon points="250.7,209.7 290.7,232.8 290.7,227.0 250.7,203.9" fill="#9b6412" stroke="rgba(44,34,30,0.45)" stroke-width="0.9" />
-  <polygon points="298.6,228.2 290.7,232.8 290.7,227.0 298.6,222.5" fill="#6e4408" stroke="rgba(44,34,30,0.45)" stroke-width="0.9" />
-  <polygon points="258.6,199.4 298.6,222.5 290.7,227.0 250.7,203.9" fill="#c78624" stroke="rgba(44,34,30,0.45)" stroke-width="0.9" />
-  <polygon points="240.0,231.5 280.0,254.6 272.1,259.2 232.1,236.1" fill="rgba(44,34,30,0.14)" />
-  <polygon points="232.1,220.4 272.1,243.5 272.1,237.7 232.1,214.6" fill="#9b6412" stroke="rgba(44,34,30,0.45)" stroke-width="0.9" />
-  <polygon points="280.0,238.9 272.1,243.5 272.1,237.7 280.0,233.2" fill="#6e4408" stroke="rgba(44,34,30,0.45)" stroke-width="0.9" />
-  <polygon points="240.0,210.1 280.0,233.2 272.1,237.7 232.1,214.6" fill="#c78624" stroke="rgba(44,34,30,0.45)" stroke-width="0.9" />
-  <polygon points="328.6,233.2 345.7,243.1 324.3,255.4 307.1,245.6" fill="rgba(44,34,30,0.14)" />
-  <polygon points="307.1,241.4 324.3,251.3 324.3,221.6 307.1,211.7" fill="#5a4537" stroke="rgba(44,34,30,0.45)" stroke-width="0.9" />
-  <polygon points="345.7,238.9 324.3,251.3 324.3,221.6 345.7,209.2" fill="#3d2c22" stroke="rgba(44,34,30,0.45)" stroke-width="0.9" />
-  <polygon points="328.6,199.4 345.7,209.2 324.3,221.6 307.1,211.7" fill="#7c6452" stroke="rgba(44,34,30,0.45)" stroke-width="0.9" />
-  <polygon points="350.0,245.6 367.2,255.4 345.7,267.8 328.6,257.9" fill="rgba(44,34,30,0.14)" />
-  <polygon points="328.6,253.8 345.7,263.7 345.7,234.0 328.6,224.1" fill="#5a4537" stroke="rgba(44,34,30,0.45)" stroke-width="0.9" />
-  <polygon points="367.2,251.3 345.7,263.7 345.7,234.0 367.2,221.6" fill="#3d2c22" stroke="rgba(44,34,30,0.45)" stroke-width="0.9" />
-  <polygon points="350.0,211.7 367.2,221.6 345.7,234.0 328.6,224.1" fill="#7c6452" stroke="rgba(44,34,30,0.45)" stroke-width="0.9" />
-  <polygon points="300.0,249.7 317.2,259.6 295.7,271.9 278.6,262.1" fill="rgba(44,34,30,0.14)" />
-  <polygon points="278.6,257.9 295.7,267.8 295.7,238.1 278.6,228.2" fill="#5a4537" stroke="rgba(44,34,30,0.45)" stroke-width="0.9" />
-  <polygon points="317.2,255.4 295.7,267.8 295.7,238.1 317.2,225.8" fill="#3d2c22" stroke="rgba(44,34,30,0.45)" stroke-width="0.9" />
-  <polygon points="300.0,215.9 317.2,225.8 295.7,238.1 278.6,228.2" fill="#7c6452" stroke="rgba(44,34,30,0.45)" stroke-width="0.9" />
-  <polygon points="321.4,262.1 338.6,271.9 317.2,284.3 300.0,274.4" fill="rgba(44,34,30,0.14)" />
-  <polygon points="300.0,270.3 317.2,280.2 317.2,250.5 300.0,240.6" fill="#5a4537" stroke="rgba(44,34,30,0.45)" stroke-width="0.9" />
-  <polygon points="338.6,267.8 317.2,280.2 317.2,250.5 338.6,238.1" fill="#3d2c22" stroke="rgba(44,34,30,0.45)" stroke-width="0.9" />
-  <polygon points="321.4,228.2 338.6,238.1 317.2,250.5 300.0,240.6" fill="#7c6452" stroke="rgba(44,34,30,0.45)" stroke-width="0.9" />
-  <line x1="264.3" y1="183.7" x2="318.6" y2="215.0" stroke="#8a5a00" stroke-width="2.3" stroke-linecap="round" /><circle cx="318.6" cy="215.0" r="3.4" fill="#8a5a00" />
-  <line x1="245.7" y1="194.4" x2="300.0" y2="225.8" stroke="#8a5a00" stroke-width="2.3" stroke-linecap="round" /><circle cx="300.0" cy="225.8" r="3.4" fill="#8a5a00" />
-  <line x1="227.1" y1="205.1" x2="288.6" y2="232.3" stroke="#5a4537" stroke-width="2.3" stroke-linecap="round" /><circle cx="288.6" cy="232.3" r="3.4" fill="#5a4537" />
-  <text x="128" y="102" text-anchor="middle" font-size="11" font-weight="700" fill="#4d3a2d" font-family="-apple-system,BlinkMacSystemFont,Segoe UI,sans-serif">Prompt Reader Deck</text><text x="128" y="115" text-anchor="middle" font-size="9.5" fill="#66584f" font-family="-apple-system,BlinkMacSystemFont,Segoe UI,sans-serif">Reads full question once</text>
-  <text x="284" y="84" text-anchor="middle" font-size="11" font-weight="700" fill="#6b5444" font-family="-apple-system,BlinkMacSystemFont,Segoe UI,sans-serif">4-Bit Memory Highway</text><text x="284" y="97" text-anchor="middle" font-size="9.5" fill="#66584f" font-family="-apple-system,BlinkMacSystemFont,Segoe UI,sans-serif">4x fewer bytes moved</text>
-  <text x="436" y="104" text-anchor="middle" font-size="11" font-weight="700" fill="#5a4537" font-family="-apple-system,BlinkMacSystemFont,Segoe UI,sans-serif">Batched Word Writers</text><text x="436" y="117" text-anchor="middle" font-size="9.5" fill="#66584f" font-family="-apple-system,BlinkMacSystemFont,Segoe UI,sans-serif">Groups users together</text>
-  <line x1="16" y1="300" x2="544" y2="300" stroke="#d5c7b4" stroke-width="0.9" />
-  <text x="18" y="317" font-size="10" fill="#4f433b" font-family="-apple-system,BlinkMacSystemFont,Segoe UI,sans-serif">Compact 4-bit numbers and shared prompt memory cut bytes moved per word.</text>
-</svg></div>
-  <div><svg viewBox="0 0 560 330" role="img" aria-label="Waiting &amp; Movement Wall — Memory Bandwidth Dominates Math" class="iso25d-svg" xmlns="http://www.w3.org/2000/svg" style="width:100%;height:auto;display:block;border-radius:10px;background:linear-gradient(155deg,#fffdf9 0%,#faf6f0 55%,#f2e8da 100%);border:1px solid #d5c7b4;">
-  <defs>
-    <radialGradient id="isoGlow-bc1dbc29" cx="50%" cy="52%" r="54%">
-      <stop offset="0%" stop-color="#6b5444" stop-opacity="0.10" />
-      <stop offset="100%" stop-color="#6b5444" stop-opacity="0" />
-    </radialGradient>
-  </defs>
-  <rect x="0" y="0" width="560" height="330" fill="url(#isoGlow-bc1dbc29)" />
-  <rect x="16" y="12" width="140" height="21" rx="10.5" fill="#efe7dc" stroke="#6b5444" stroke-opacity="0.65" stroke-width="0.9" />
-  <text x="86.0" y="25.8" text-anchor="middle" font-size="8.8" font-weight="700" letter-spacing="0.05em" fill="#6b5444" font-family="-apple-system,BlinkMacSystemFont,Segoe UI,sans-serif">FUNDAMENTAL LIMIT 2</text>
-  <text x="544" y="25.5" text-anchor="end" font-size="8.8" fill="#66584f" font-family="ui-monospace,SFMono-Regular,monospace">2.5D DIAGRAM</text>
-  <text x="18" y="51" font-size="13" font-weight="700" fill="#2c221e" font-family="Georgia,serif">Waiting &amp; Movement Wall — Memory Bandwidth Dominates Math</text>
-  <line x1="16" y1="60" x2="544" y2="60" stroke="#e4d8c8" stroke-width="0.8" />
-  <polygon points="265.3,164.0 397.8,240.5 294.7,300.0 162.2,223.5" fill="#f3eadc" stroke="#cbbba6" stroke-width="1" />
-  <line x1="280.0" y1="172.5" x2="176.9" y2="232.0" stroke="rgba(44,34,30,0.10)" stroke-width="0.75" />
-  <line x1="294.7" y1="181.0" x2="191.7" y2="240.5" stroke="rgba(44,34,30,0.10)" stroke-width="0.75" />
-  <line x1="309.4" y1="189.5" x2="206.4" y2="249.0" stroke="rgba(44,34,30,0.10)" stroke-width="0.75" />
-  <line x1="324.2" y1="198.0" x2="221.1" y2="257.5" stroke="rgba(44,34,30,0.10)" stroke-width="0.75" />
-  <line x1="338.9" y1="206.5" x2="235.8" y2="266.0" stroke="rgba(44,34,30,0.10)" stroke-width="0.75" />
-  <line x1="353.6" y1="215.0" x2="250.6" y2="274.5" stroke="rgba(44,34,30,0.10)" stroke-width="0.75" />
-  <line x1="368.3" y1="223.5" x2="265.3" y2="283.0" stroke="rgba(44,34,30,0.10)" stroke-width="0.75" />
-  <line x1="383.1" y1="232.0" x2="280.0" y2="291.5" stroke="rgba(44,34,30,0.10)" stroke-width="0.75" />
-  <line x1="250.6" y1="172.5" x2="383.1" y2="249.0" stroke="rgba(44,34,30,0.10)" stroke-width="0.75" />
-  <line x1="235.8" y1="181.0" x2="368.3" y2="257.5" stroke="rgba(44,34,30,0.10)" stroke-width="0.75" />
-  <line x1="221.1" y1="189.5" x2="353.6" y2="266.0" stroke="rgba(44,34,30,0.10)" stroke-width="0.75" />
-  <line x1="206.4" y1="198.0" x2="338.9" y2="274.5" stroke="rgba(44,34,30,0.10)" stroke-width="0.75" />
-  <line x1="191.7" y1="206.5" x2="324.2" y2="283.0" stroke="rgba(44,34,30,0.10)" stroke-width="0.75" />
-  <line x1="176.9" y1="215.0" x2="309.4" y2="291.5" stroke="rgba(44,34,30,0.10)" stroke-width="0.75" />
-  <polygon points="250.6,188.7 278.5,204.8 231.4,232.0 203.4,215.8" fill="rgba(44,34,30,0.14)" />
-  <polygon points="203.4,211.6 231.4,227.8 231.4,159.8 203.4,143.6" fill="#846c59" stroke="rgba(44,34,30,0.45)" stroke-width="0.9" />
-  <polygon points="278.5,200.6 231.4,227.8 231.4,159.8 278.5,132.6" fill="#523e31" stroke="rgba(44,34,30,0.45)" stroke-width="0.9" />
-  <polygon points="250.6,116.4 278.5,132.6 231.4,159.8 203.4,143.6" fill="#b49a84" stroke="rgba(44,34,30,0.45)" stroke-width="0.9" />
-  <polygon points="212.3,143.6 231.4,154.7 231.4,146.2 212.3,135.1" fill="#b49a84" stroke="rgba(44,34,30,0.45)" stroke-width="0.9" />
-  <polygon points="269.7,132.6 231.4,154.7 231.4,146.2 269.7,124.1" fill="#846c59" stroke="rgba(44,34,30,0.45)" stroke-width="0.9" />
-  <polygon points="250.6,113.0 269.7,124.1 231.4,146.2 212.3,135.1" fill="#b49a84" stroke="rgba(44,34,30,0.45)" stroke-width="0.9" />
-  <polygon points="265.3,219.2 309.4,244.8 296.2,252.4 252.0,226.9" fill="rgba(44,34,30,0.14)" />
-  <polygon points="252.0,209.1 296.2,234.6 296.2,228.6 252.0,203.1" fill="#9b6412" stroke="rgba(44,34,30,0.45)" stroke-width="0.9" />
-  <polygon points="309.4,226.9 296.2,234.6 296.2,228.6 309.4,220.9" fill="#6e4408" stroke="rgba(44,34,30,0.45)" stroke-width="0.9" />
-  <polygon points="265.3,195.4 309.4,220.9 296.2,228.6 252.0,203.1" fill="#c78624" stroke="rgba(44,34,30,0.45)" stroke-width="0.9" />
-  <line x1="253.5" y1="192.9" x2="305.0" y2="222.6" stroke="#8a5a00" stroke-width="2.6" stroke-dasharray="6 4" stroke-linecap="round" /><circle cx="305.0" cy="222.6" r="3.4" fill="#8a5a00" />
-  <polygon points="331.5,235.4 347.7,244.8 331.5,254.1 315.3,244.8" fill="rgba(44,34,30,0.14)" />
-  <polygon points="315.3,240.5 331.5,249.8 331.5,227.8 315.3,218.4" fill="#69574a" stroke="rgba(44,34,30,0.45)" stroke-width="0.9" />
-  <polygon points="347.7,240.5 331.5,249.8 331.5,227.8 347.7,218.4" fill="#261b15" stroke="rgba(44,34,30,0.45)" stroke-width="0.9" />
-  <polygon points="331.5,209.1 347.7,218.4 331.5,227.8 315.3,218.4" fill="#8c725e" stroke="rgba(44,34,30,0.45)" stroke-width="0.9" />
-  <polygon points="309.4,248.2 325.6,257.5 309.4,266.9 293.3,257.5" fill="rgba(44,34,30,0.14)" />
-  <polygon points="293.3,253.2 309.4,262.6 309.4,240.5 293.3,231.2" fill="#69574a" stroke="rgba(44,34,30,0.45)" stroke-width="0.9" />
-  <polygon points="325.6,253.2 309.4,262.6 309.4,240.5 325.6,231.2" fill="#261b15" stroke="rgba(44,34,30,0.45)" stroke-width="0.9" />
-  <polygon points="309.4,221.8 325.6,231.2 309.4,240.5 293.3,231.2" fill="#8c725e" stroke="rgba(44,34,30,0.45)" stroke-width="0.9" />
-  <polygon points="287.4,260.9 303.6,270.2 287.4,279.6 271.2,270.2" fill="rgba(44,34,30,0.14)" />
-  <polygon points="271.2,266.0 287.4,275.4 287.4,253.3 271.2,243.9" fill="#69574a" stroke="rgba(44,34,30,0.45)" stroke-width="0.9" />
-  <polygon points="303.6,266.0 287.4,275.4 287.4,253.3 303.6,243.9" fill="#261b15" stroke="rgba(44,34,30,0.45)" stroke-width="0.9" />
-  <polygon points="287.4,234.5 303.6,243.9 287.4,253.3 271.2,243.9" fill="#8c725e" stroke="rgba(44,34,30,0.45)" stroke-width="0.9" />
-  <text x="138" y="102" text-anchor="middle" font-size="11" font-weight="700" fill="#5a4537" font-family="-apple-system,BlinkMacSystemFont,Segoe UI,sans-serif">Off-Chip Memory Tower</text><text x="138" y="115" text-anchor="middle" font-size="9.5" fill="#66584f" font-family="-apple-system,BlinkMacSystemFont,Segoe UI,sans-serif">Gigabytes of weights + KV</text>
-  <text x="284" y="150" text-anchor="middle" font-size="11" font-weight="700" fill="#8a5a00" font-family="-apple-system,BlinkMacSystemFont,Segoe UI,sans-serif">Narrow Byte Bridge</text><text x="284" y="163" text-anchor="middle" font-size="9.5" fill="#66584f" font-family="-apple-system,BlinkMacSystemFont,Segoe UI,sans-serif">Bandwidth wall = bottleneck</text>
-  <text x="430" y="126" text-anchor="middle" font-size="11" font-weight="700" fill="#4d3a2d" font-family="-apple-system,BlinkMacSystemFont,Segoe UI,sans-serif">Waiting Math Cores</text><text x="430" y="139" text-anchor="middle" font-size="9.5" fill="#66584f" font-family="-apple-system,BlinkMacSystemFont,Segoe UI,sans-serif">Idle until bytes arrive</text>
-  <line x1="16" y1="300" x2="544" y2="300" stroke="#d5c7b4" stroke-width="0.9" />
-  <text x="18" y="317" font-size="10" fill="#4f433b" font-family="-apple-system,BlinkMacSystemFont,Segoe UI,sans-serif">Moving weights and cache across memory lanes costs far more time than arithmetic.</text>
-</svg></div>
-</div>
-
-<h2 style="margin-top:2rem;margin-bottom:0.25rem;">Memory Bandwidth — Not Arithmetic Speed — Sets Live Inference Cost</h2>
-<p style="margin:0 0 0.85rem;color:var(--muted);font-size:0.95rem;">Why buying faster math units barely speeds up single-user generation until data movement shrinks.</p>
-<div class="grid">
-  <div class="card"><div class="eyebrow">Why It Is a Problem</div><p>Modern chips can multiply billions of numbers in a split second, yet answering one user still feels slow and costly. Most of the chip&#x27;s math units sit idle waiting for stored numbers to arrive.</p></div>
-  <div class="card"><div class="eyebrow">Why It Is Hard</div><p>Writing each new word forces the chip to pull billions of stored numbers and past conversation notes across narrow wires from main memory. Adding faster math circuits does not speed up a chip that spends its time waiting for data to travel over wires.</p></div>
-  <div class="card"><div class="eyebrow">What Works Today</div><p>Storing numbers with fewer digits, packing saved conversation notes tightly, separating reading a question from writing one word at a time, and grouping many users together cuts the bytes moved per word. Once fewer bytes cross the wire per math step, the chip&#x27;s math circuits stay busy.</p></div>
-</div>
-
-<h2 style="margin-top:2rem;margin-bottom:0.25rem;">Five Whys: From Slow Replies Down to Wire Bandwidth Physics</h2>
-<p style="margin:0 0 0.85rem;color:var(--muted);font-size:0.95rem;">Tracing single-token latency to the physical limit of pulling billions of weights per word.</p>
-<div class="panel" style="margin:0.55rem 0;border-left:4px solid var(--accent);">
-  <div class="eyebrow">Why 1</div>
-  <strong>Why 1: Why does writing one word at a time leave fast chips mostly idle?</strong>
-  <p style="margin:0.35rem 0 0;">The chip must haul the entire set of stored numbers from main memory just to pick one single word.</p>
-</div><div class="panel" style="margin:0.55rem 0;border-left:4px solid var(--accent);">
-  <div class="eyebrow">Why 2</div>
-  <strong>Why 2: Why is moving data from memory slower than doing math on the chip?</strong>
-  <p style="margin:0.35rem 0 0;">Sending electrical signals across wires between memory and the processor takes far more time and power than multiplying numbers already inside the processor.</p>
-</div><div class="panel" style="margin:0.55rem 0;border-left:4px solid var(--accent);">
-  <div class="eyebrow">Why 3</div>
-  <strong>Why 3: Why do long conversations make this slowdown much worse?</strong>
-  <p style="margin:0.35rem 0 0;">Every earlier word leaves behind saved notes in memory that must also be fetched on every new word.</p>
-</div><div class="panel" style="margin:0.55rem 0;border-left:4px solid var(--accent);">
-  <div class="eyebrow">Why 4</div>
-  <strong>Why 4: Why does mixing reading long questions and writing single words on one machine cause delays?</strong>
-  <p style="margin:0.35rem 0 0;">Reading a long question hogs the chip while single-word writers wait in line for memory wires.</p>
-</div><div class="panel" style="margin:0.55rem 0;border-left:4px solid var(--accent);">
-  <div class="eyebrow">Why 5</div>
-  <strong>Why 5: What hard limit sits at the bottom?</strong>
-  <p style="margin:0.35rem 0 0;">Waiting on Data Movement: the speed of moving bytes over wires—not raw math speed—caps live answers until you shrink the bytes moved per word.</p>
-</div>
-
-<h2 style="margin-top:2rem;margin-bottom:0.25rem;">Where Grouping Users Stops Helping — and When Math Speed Matters Again</h2>
-<p style="margin:0 0 0.85rem;color:var(--muted);font-size:0.95rem;">The exact latency and batch-size conditions that would disprove a memory-bound diagnosis.</p>
-<div class="grid" style="margin-top:0.8rem;">
-  <div class="card">
-    <div class="eyebrow">Where This Rule Stops</div>
-    <p><strong>Physical Reality:</strong> Hauling billions of stored numbers across wires from main chip memory takes far longer than multiplying them inside the processor, leaving fast math circuits idle on single-word replies.</p>
-    <p><strong>Boundary:</strong> When a server groups hundreds of users into one large batch or reads a massive dense prompt, arithmetic circuits saturate first and shrinking wire bytes stops speeding up execution.</p>
-  </div>
-  <div class="card">
-    <div class="eyebrow">What Would Prove This Wrong</div>
-    <p><strong>Direct Cause:</strong> Fusing operations keeps intermediate values in fast on-chip memory, and sharing prefix caches eliminates repeated reads of the same long prompt across parallel workers.</p>
-    <p><strong>Test:</strong> If doubling arithmetic speed while holding memory bandwidth fixed cuts single-user token latency by nearly half, memory movement is not the bottleneck.</p>
-  </div>
-</div>
-
-
-<h2 style="margin-top:2rem;margin-bottom:0.25rem;">Who Pays: Teams Cutting Cost Per Million Tokens Own the Serving Margin</h2>
-<p style="margin:0 0 0.85rem;color:var(--muted);font-size:0.95rem;">High-volume software platforms buy memory-aware routers and quantized serving stacks to protect gross margins.</p>
-<div class="grid">
-  <div class="card"><div class="eyebrow">Who Pays</div><p></p></div>
-  <div class="card"><div class="eyebrow">Budget Pain</div><p></p></div>
-  <div class="card" style="border-left:4px solid #9e4222;"><div class="eyebrow">Product Wedge</div><p></p></div>
-  <div class="card"><div class="eyebrow">Business Model</div><p><strong>Trap:</strong> </p><p style="margin-bottom:0;"><strong>Model:</strong> </p></div>
-</div>
-<h2 style="margin-top:2rem;margin-bottom:0.25rem;">Measured Proof: Smaller Weights and Request Grouping Cut Decode Wait Fourfold</h2>
-<p style="margin:0 0 0.85rem;color:var(--muted);font-size:0.95rem;">Direct arithmetic-intensity checks quantify the speedup from 4-bit weights and continuous batching.</p>
-<div class="panel">
-  <p><strong>Takeaway:</strong> Single-user decode is strictly memory-bound: INT4 compression cuts latency ~4x and batching 32 users multiplies throughput ~32x before hitting compute saturation.</p>
-  <div class="table-wrap"><table><thead><tr><th>Metric</th><th>Result</th></tr></thead><tbody><tr><td><code>batch1_fp16_ms</code></td><td><strong>41.79</strong></td></tr><tr><td><code>batch1_int4_ms</code></td><td><strong>10.45</strong></td></tr><tr><td><code>batch32_fp16_ms</code></td><td><strong>41.79</strong></td></tr><tr><td><code>int4_decode_speedup</code></td><td><strong>4.0</strong></td></tr><tr><td><code>batch32_throughput_gain</code></td><td><strong>32.0</strong></td></tr></tbody></table></div>
-</div>
-<h2 style="margin-top:2rem;margin-bottom:0.25rem;">Where Chip Peak-Speed Claims Diverge From Live Serving Bills</h2>
-<p style="margin:0 0 0.85rem;color:var(--muted);font-size:0.95rem;">Comparing roofline theory, lab serving engines, and real cloud GPU utilization.</p>
-<div class="table-wrap"><table>
-  <thead><tr><th>Topic</th><th>Academia</th><th>Industrial Lab</th><th>Real-World Deployment</th><th>Open Gap</th></tr></thead>
-  <tbody><tr>
-  <td><strong><a href="../trends/outlier-aware-low-bit-quantization.html">Outlier-Aware Low-Bit Number Packing (AWQ, SmoothQuant &amp; SVDQuant)</a></strong></td>
-  <td>Low-bit number packing theory and MIT 6.5940 analyses show that large language and diffusion models concentrate 50x to 100x magnitude outliers in a tiny fixed subset of activation channels, causing uniform low-bit scales to waste nearly all integer levels.</td>
-  <td>Research labs migrate scale difficulty across mathematically equivalent transforms (SmoothQuant), protect the 1% activation-salient weight channels (AWQ), and absorb extreme diffusion spikes into a 16-bit low-rank branch (SVDQuant compact 4-bit).</td>
-  <td>Production serving stacks ship W4A16, W4A8KV4 (QServe), and 8-bit/INT4 chip programs on cloud GPUs and laptops, cutting memory-bandwidth demand by 2x to 4x during one-step-at-a-time decoding.</td>
-  <td>Low-bit weights slash memory traffic, but uncalibrated rounding or naive activation clipping silently degrades reasoning and long-tail code fidelity unless outlier channels are smoothed or absorbed.</td>
-</tr><tr>
-  <td><strong><a href="../trends/paged-kv-and-sparse-long-context-serving.html">Paged Saved Prompt Memory, Attention Sinks &amp; Unified Long-Context Serving</a></strong></td>
-  <td>Long-context systems studies in MIT 6.5940 show that score-to-probability attention dumps unused probability mass onto opening sink pieces (StreamingLLM) and separates into a small set of retrieval heads plus many local streaming heads (DuoAttention).</td>
-  <td>Labs pair PagedAttention block tables and prefix sharing with hierarchical sparse stored-memory paging (LServe) to cut both prefill and decode memory traffic across 100k+ word-piece windows.</td>
-  <td>Production AI language model engines rely on paged stored-memory blocks and continuous iteration-level batching to eliminate 60%+ memory fragmentation, while sparse head-level stored-memory eviction is beginning to enter long-context agent serving.</td>
-  <td>Paging eliminates wasted empty slots, but truly million-word-piece agent traces still outgrow single-GPU high-bandwidth memory (high-speed chip memory) unless retrieval and streaming heads are separated without hurting needle-in-a-haystack recall.</td>
-</tr><tr>
-  <td><strong><a href="../trends/hardware-codesigned-tinyml-and-edge-search.html">Hardware-Co-Designed Edge Search, Patch SRAM &amp; Ahead-of-Time Codegen</a></strong></td>
-  <td>TinyML co-design in MIT 6.5940 proves that peak early-layer activation SRAM—not Flash weight count—is the hard feasibility boundary on microcontrollers, and that Once-for-All supernets decouple training from per-device search.</td>
-  <td>Edge labs combine two-stage memory-aware search (TinyNAS), patch-based spatial scheduling (MCUNetV2), and ahead-of-time model-specific codegen (TinyEngine) with joint neural-accelerator search (NAAS).</td>
-  <td>Wearables, smart cameras, robotics controllers, and automotive edge chips deploy compiled static runtimes and quantized subnetworks to hit millisecond budgets under tight watt and kilobyte caps.</td>
-  <td>Many edge teams still prune static weight count while ignoring peak live activation buffers and runtime interpreter overhead, causing models that fit in storage to crash or miss latency targets on-device.</td>
-</tr><tr>
-  <td><strong><a href="../trends/kernel-compilers-and-io-aware-execution.html">Chip program Compilers, vendor chip code Graphs &amp; IO-Aware Hardware Execution</a></strong></td>
-  <td>Roofline analysis and IO-aware algorithms (`FlashAttention`, MIT 6.5940 Lab 1) prove that off-chip high-bandwidth memory (high-speed chip memory) transfers and host chip program launch gaps—not arithmetic math operations—dominate runtime whenever operations per byte sit below the hardware ridge point.</td>
-  <td>Labs build warp-specialized fast on-chip memory-tiled chip programs (`FlashAttention-3`, CUTLASS/CuTe, DeepSeek TileKernels) and compiler stacks (Triton, TorchInductor) to fuse elementwise ops and keep intermediate tiles inside fast on-chip fast on-chip memory.</td>
-  <td>Production inference servers capture static decode steps into vendor chip code Graphs and ship fused low-bit number packing-plus-attention chip programs so GPUs spend cycles computing instead of stalling on Python/CPU dispatch or high-bandwidth memory (high-speed chip memory) round-trips.</td>
-  <td>Every new chip generation widens the gap between Number grid Core compute and chip memory speed, so handwritten or compiler-fused IO-aware chip programs matter more than shaving raw parameter counts.</td>
-</tr><tr>
-  <td><strong><a href="../trends/structured-nm-sparsity-and-hardware-pruning.html">Structured 2:4 N:M Sparsity &amp; Hardware-Aligned Pruning</a></strong></td>
-  <td>MIT 6.5940 Lectures 3 and 4 show that fine-grained unstructured pruning achieves high zero ratios yet requires bulky CSC/CSR index pointers and irregular memory fetches that cancel speedups on dense SIMD hardware.</td>
-  <td>Labs pair hardware-aligned 2:4 N:M sparsity (two non-zeros per four values, 2-bit masks) with one-shot AI language model pruning and structured width/depth pruning (Minitron) to enable NVIDIA sparse matrix cores.</td>
-  <td>In production AI language model serving, weight pruning remains bottlenecked behind 4-bit/8-bit low-bit number packing (AWQ, 8-bit, NVFP4) because 2:4 pruning often requires costly recovery follow-up training to match quantized quality.</td>
-  <td>Deleting parameters only yields wall-clock speedups when zero patterns align with hardware memory coalescing and MMA lanes; otherwise low-bit dense low-bit number packing delivers cleaner speed-quality trade-offs.</td>
-</tr><tr>
-  <td><strong><a href="../trends/sparse-moe-routing-and-expert-parallelism.html">Sparse Mixture-of-Experts Routing &amp; All-to-All Expert Parallelism</a></strong></td>
-  <td>Conditional computation theory shows that activating only top-k experts per word piece decouples total parameter capacity from per-piece math operations, yet imbalanced routing collapses capacity onto a few hot experts.</td>
-  <td>Frontier labs (DeepSeek-V3/V4, `Qwen3-MoE`, Llama-4, gpt-oss-120b) pair auxiliary-loss-free load balancing with dedicated All-to-All Expert Parallelism chip programs (DeepEP) and native 8-bit/MXFP4 expert weights.</td>
-  <td>Large-scale serving stacks (SGLang DP+EP on 96 H100s, vLLM, TensorRT-AI language model) achieve massive word-piece throughput on routed-specialist models, but small single-user batches still suffer because all expert weights must sit in high-bandwidth memory (high-speed chip memory) even when few are active.</td>
-  <td>Routed specialist blocks cut active math per word piece dramatically, yet shifts the bottleneck directly into high-bandwidth memory (high-speed chip memory) capacity for dormant experts and cross-GPU All-to-All dispatch/combine network traffic.</td>
-</tr><tr>
-  <td><strong><a href="../trends/distributed-parallelism-and-low-precision-training.html">3D/4D Distributed Parallelism &amp; Native compact low-bit Pretraining</a></strong></td>
-  <td>MIT 6.5940 Lecture 19 and microscaling research show how 3D parallelism (DP/TP/PP + ZeRO/FSDP) bounds pipeline bubble fraction (p-1)/(m+p-1) and why block-level scaling + random-step rounding are required to prevent gradient bias in 4-bit training.</td>
-  <td>DeepSeek-V3 proved selective 8-bit pretraining (128x128 weight blocks, 128x1 activation tiles, high-precision norms/gating/optimizer), while NVIDIA Blackwell pushes microscaling NVFP4 (16-element blocks + 8-bit scales, ~1.5% loss gap vs 2.5% for MXFP4).</td>
-  <td>Frontier clusters run 8-bit training with ZeRO/FSDP and intra-node NVLink Number grid Parallelism in production, while native 4-bit pretraining remains research-grade in 2026 because tiny numerical instability wastes millions of dollars in extra word pieces.</td>
-  <td>Halving numeric bit-width doubles raw Number grid Core math operations, which makes inter-node network delay, pipeline bubbles, and subtle backward-pass rounding bias the true scaling walls.</td>
-</tr><tr>
-  <td><strong><a href="../trends/speculative-decoding-and-disaggregated-serving.html">Draft-and-Verify Decoding, Prefill/Decode Disaggregation &amp; Serving Goodput</a></strong></td>
-  <td>DistServe (OSDI 2024), DuetServe (ICML 2026), EAGLE-3 (NeurIPS 2025), and DFlash (ICML 2026) formalize why co-locating compute-bound prefill with memory-bound decode causes severe tail-latency interference, and prove lossless draft-and-verify acceleration.</td>
-  <td>Labs ship native multi-piece prediction (MTP) heads (DeepSeek, Qwen3), EAGLE-3 feature drafters, block-diffusion drafters (DFlash), and disaggregated serving stacks (NVIDIA Dynamo, DeepSeek PD architecture).</td>
-  <td>Production engines (SGLang, vLLM, TensorRT-AI language model, llama.cpp) deploy PD disaggregation and MTP/EAGLE-3 to hit strict TTFT and TPOT SLOs—while honestly disabling speculation at high concurrency (batch &gt;= 32) where verification waste drops speed below 1x.</td>
-  <td>Optimizing raw word-pieces-per-second hides P99 latency spikes and goodput collapse; splitting prefill from decode and drafting word pieces only win inside specific traffic and batch regimes.</td>
-</tr><tr>
-  <td><strong><a href="../trends/efficient-multimodal-video-and-diffusion.html">Efficient Multimodal, Video &amp; Diffusion Generation (DC-AE, SANA &amp; Radial Attention)</a></strong></td>
-  <td>MIT 6.5940 Lectures 16-18 show that high-resolution images and long videos explode dense quadratic attention across dozens of denoising steps unless spatial word pieces are aggressively compressed (DC-AE 32x-64x) and attention is linearized or localized.</td>
-  <td>MIT HAN Lab and frontier media labs ship SANA (linear-attention 4K diffusion), SANA-Video, Sparse VideoGen, Radial Attention for long video, HART hybrid one-step-at-a-time-diffusion, and compact 4-bit SVDQuant.</td>
-  <td>Real-time image and video apps deploy few-step distilled linear/sparse denoisers and 4-bit quantized weights on consumer GPUs and laptops, while multimodal serving begins disaggregating vision encoders (EPDServe).</td>
-  <td>Compressing spatial word pieces 64x and skipping distant attention pairs enable real-time video synthesis, yet aggressive compression still risks blurring small text and fine geometric consistency.</td>
-</tr><tr>
-  <td><strong><a href="../trends/matrix-orthogonalized-optimization-muon.html">Matrix-Orthogonalized Optimization (Muon &amp; Spectral Steepest Descent)</a></strong></td>
-  <td>D2L modern optimization synthesis and spectral steepest-descent theory show diagonal preconditioners (AdamW) miss off-diagonal curvature in 2D weight tables, whereas orthogonalizing the momentum matrix equalizes singular-value progress.</td>
-  <td>Moonlight (3B/16B routed specialist blocks trained to 5.7T word pieces, arXiv:2502.16982) and Berkeley EE290 Frontier Source 04 (MARS/Muon) report ~2x training math operation savings over AdamW using fast Newton-Schulz iterations with decoupled weight decay.</td>
-  <td>Production pretraining stacks adopting Muon still keep AdamW for 1D norms/compact number summaries and must carefully shard momentum states so Newton-Schulz all-gathers do not stall multi-node clusters.</td>
-  <td>Teams treat optimizers as drop-in scalar rules and overlook how matrix orthogonalization trades extra local matmul math operations and collective traffic for half the total training steps.</td>
-</tr><tr>
-  <td><strong><a href="../trends/disaggregated-prefill-decode-kv-fabrics.html">Disaggregated Prefill/Decode Serving &amp; Saved Prompt Memory Fabrics</a></strong></td>
-  <td>DistServe (Zhong et al., 2024) proved that separating compute-bound prefill from memory-bandwidth-bound decode serves up to 7.4× more requests or meets 12.6× tighter SLOs while keeping &gt;90% of requests inside latency targets.</td>
-  <td>Mooncake (FAST 2025 Best Paper, arXiv:2407.00079) turned saved prompt memory pooling into a first-class fabric for Kimi, and DeepSeek deployed large-scale PD disaggregation across SGLang and custom transfer engines.</td>
-  <td>By 2026 NVIDIA Dynamo, vLLM, SGLang, llm-d, and Ray Serve ship disaggregated prefill/decode with Mooncake/LMCache stores—yet small clusters find stored-memory-transfer networking overhead outweighs gains below high-concurrency long-prompt thresholds.</td>
-  <td>Colocating prefill and decode causes long prompts to stall every concurrent user&#x27;s word piece stream; disaggregation eliminates interference but trades GPU contention for high-speed RDMA/NVLink stored-memory-transfer bandwidth.</td>
-</tr><tr>
-  <td><strong><a href="../trends/async-rlvr-post-training-infra.html">Asynchronous &amp; Disaggregated checked self-training Post-Training Infrastructure</a></strong></td>
-  <td>Systems research on human-rating and verifier training post-training shows synchronous on-policy step-by-step trials leave learner GPUs idle waiting for the single longest multi-turn coding or math trajectory (straggler tail).</td>
-  <td>2025–2026 frontier reports (DeepSeek-R1/V3, GigaChat 4 Nov 2026) adopt asynchronous post-training separating inference step-by-step trial fleets, sandboxed code/math verifiers, and gradient-update workers with periodic weight sync.</td>
-  <td>Teams running GRPO/checked self-training over tool-using coding agents hit a dual bottleneck: long-tail sandbox execution latency stalls GPU utilization, while excessive staleness between step-by-step trial weights and learner weights destabilizes RL updates.</td>
-  <td>Synchronous RL wastes 40–70% of cluster hours on straggler step-by-step trials, yet naive asynchronous pipelines introduce off-policy policy-lag drift unless importance-ratio clipping and bounded staleness are tightly enforced.</td>
-</tr><tr>
-  <td><strong><a href="../trends/fp8-fp4-parallel-training-stability.html">compact low-bit Mixed-Precision &amp; 3D/4D routed specialist blocks Parallel Training</a></strong></td>
-  <td>Distributed-training systems work (Zero Bubble, DualPipe, blockwise 8-bit scaling) targets pipeline bubbles and cross-node routed specialist blocks all-to-all communication that otherwise sit directly on the training critical path.</td>
-  <td>DeepSeek-V3 (arXiv:2412.19437) trained a 671B/37B routed specialist blocks on 14.8T word pieces in 2.664M H800 GPU hours ($5.576M official run) using fine-grained 128×128 weight / 1×128 activation 8-bit scaling, DualPipe bidirectional overlap, and auxiliary-loss-free balancing; GigaChat 4 (Nov 2026) replicated this 8-bit recipe at 708B.</td>
-  <td>Enterprises adopting compact low-bit training find that naive per-array scaling triggers loss spikes and expert-routing collapse, requiring fine-grained block scaling while keeping numerically sensitive norms and master weights in BF16/FP32.</td>
-  <td>Hardware compact low-bit number grid cores promise 2–4× peak math operations, yet real training speedup depends equally on hiding cross-node routed specialist blocks all-to-all communication (DualPipe/DeepEP) and preventing low-bit number packing outliers from destabilizing late-stage convergence.</td>
-</tr><tr>
-  <td><strong><a href="../trends/gpu-kernel-engineering-and-ml-compilers.html">Hardware-Aware GPU Chip programs &amp; ML Compiler Stacks</a></strong></td>
-  <td>Compiler and chip program research (Triton, ThunderKittens, `FlashAttention`, MLIR) shows naive PyTorch graphs spend most time shuttling intermediate number grids to and from high-bandwidth memory (high-speed chip memory) rather than executing matrix-unit math.</td>
-  <td>Frontier labs open-source bespoke architecture-tuned chip programs (DeepSeek FlashMLA, DeepGEMM, DeepEP) that fuse attention, low-bit number packing, and all-to-all communication directly into fast on-chip memory/register tiles, even dropping older GPU generations for new compact low-bit paths.</td>
-  <td>Most enterprises rely on TorchInductor/Triton compilers for portability while paying a 1.3–2× gap on new attention/routed specialist blocks ops until vendor or open-source custom chip programs catch up on each new chip generation.</td>
-  <td>Every new GPU generation (Hopper → Blackwell → upcoming chips) changes matrix-unit shapes, async copy engines, and 4-bit/8-bit units faster than general compilers adapt, creating a recurring tension between portable compiler code and hand-tuned chip programs.</td>
-</tr><tr>
-  <td><strong><a href="../trends/datacenter-power-hbm-optical-walls.html">Datacenter Power, Cooling, high-bandwidth memory (high-speed chip memory) &amp; Interconnect Walls</a></strong></td>
-  <td>Computer-architecture and systems studies show chip math operations scaled far faster than off-chip electrical signaling, high-bandwidth memory (high-speed chip memory) packaging yield, and grid-interconnection power capacity.</td>
-  <td>Labs design architectures explicitly around interconnect domains (keeping routed-specialist parallelism inside NVLink domains, compressing stored-memory caches via MLA to cut high-bandwidth memory (high-speed chip memory) footprint, and co-locating clusters near dedicated power).</td>
-  <td>Hyperscalers face multi-year electrical modern sequence network/grid queues, liquid-cooling retrofits for 100kW+ racks, and networking cost walls when scaling disaggregated inference and 100K-GPU training fabrics.</td>
-  <td>Algorithmic benchmarks assume elastic, free compute, whereas real 2026 deployment is physically gated by megawatts per rack, liquid cooling, high-bandwidth memory (high-speed chip memory) capacity, and inter-node optical bandwidth.</td>
-</tr><tr>
-  <td><strong><a href="../trends/async-host-dispatch-and-shard-map-overlap.html">Async Host Dispatch, XLA Fusion &amp; Explicit Shard-Map Collective Overlap</a></strong></td>
-  <td>JAX ML Scaling Book principles quantify how synchronous Python scalar reads drain accelerator command queues and how whole-graph XLA fusion collapses memory-bound elementwise chains into single fast on-chip memory passes.</td>
-  <td>Frontier TPU/GPU training stacks combine `jax.jit` async dispatch, explicit `shard_map` collective overlap, and Python-embedded chip program DSLs (Pallas / CuTe-DSL, 20-30x faster compile than C++ templates, arXiv:2603.05451).</td>
-  <td>Teams debugging low MFU on multi-node clusters repeatedly discover that per-step loss printing, metric logging, or silent GSPMD resharding copies stall thousands of chips between steps.</td>
-  <td>Engineers profile individual chip program math operations while missing host-to-device feedback barriers and compiler-inserted resharding collectives that leave accelerators idle between steps.</td>
-</tr></tbody>
-</table></div>
-<h2 style="margin-top:2rem;margin-bottom:0.25rem;">2026–2031: Memory-First Routing and Custom Inference Silicon Take Over</h2>
-<p style="margin:0 0 0.85rem;color:var(--muted);font-size:0.95rem;">Split prefill-decode clusters, low-bit weights, and on-chip SRAM reshape serving economics.</p>
-<div class="grid">
-  <div class="card"><div class="eyebrow">What Changes First (2027–2028)</div><p>Serving clusters standardize on splitting prompt reading from word-by-word writing, sharing saved prompt memory across users, and running compact 4-bit number formats by default.</p></div>
-  <div class="card"><div class="eyebrow">Next Bottleneck (2028–2030)</div><p>As chip math gets even faster, electrical wire limits between chips, rack cooling, and grid power supply become the main ceiling on total serving capacity.</p></div>
-  <div class="card"><div class="eyebrow">What Stays Hard Through 2031</div><p>Fetching billions of numbers over physical wires for one user at a time will always cost far more time and energy than multiplying numbers already inside the chip.</p></div>
-  <div class="card"><div class="eyebrow">Everyday 2031 Picture</div><p>AI serving routes each request to the smallest, fastest chip pool and reuses shared prompt memory across thousands of concurrent users.</p></div>
-</div>
-<h2 style="margin-top:2rem;margin-bottom:0.25rem;">Who Pays: Teams Cutting Cost Per Million Tokens Own the Serving Margin</h2>
-<p style="margin:0 0 0.85rem;color:var(--muted);font-size:0.95rem;">High-volume software platforms buy memory-aware routers and quantized serving stacks to protect gross margins.</p>
-<div class="grid">
-  <div class="card"><div class="eyebrow">Who Buys</div><p>Cloud providers, AI application companies with heavy daily traffic, edge-device makers, and enterprise platform teams trying to cut monthly GPU bills.</p></div>
-  <div class="card"><div class="eyebrow">Winning Product Categories</div><p>Memory-aware serving routers, shared prompt-memory fabrics, automated chip-program compilers for new chips, and compact on-device runtimes for phones, cars, and laptops.</p></div>
-  <div class="card"><div class="eyebrow">Lasting Advantage vs. Commodity</div><p>Renting raw unoptimized GPU hours becomes a low-margin commodity; software that cuts memory traffic per finished answer captures immediate cost savings.</p></div>
-  <div class="card"><div class="eyebrow">How Buyers Measure Value</div><p>Customers measure value directly in lower dollar cost per task and faster response times under peak user load.</p></div>
-</div>
-
-<h2>Sources</h2>
-<div class="table-wrap"><table>
-  <thead><tr><th>Source File</th><th>Fingerprint</th></tr></thead>
-  <tbody><tr><td><code>mml/memory-bandwidth-serving-and-hardware-codesign.json</code></td><td><code>5f54a4edd6044601...</code></td></tr><tr><td><code>research/deep-surveys/memory-bandwidth-serving-and-hardware-codesign.md</code></td><td><code>16a5920d72b7b330...</code></td></tr></tbody>
-</table></div>
-<p style="font-size:0.84rem;color:var(--muted);margin-top:0.8rem;">Draft under human review.</p></main>
-  <footer>Frontier Signal Atlas · Research drafts awaiting human review.</footer>
+<header class="topbar"><div class="topbar__inner"><a class="brand" href="../index.html">Frontier Signal Atlas</a><nav class="nav" aria-label="Primary"><a href="../index.html" class="">Topics</a><a href="../whitepapers.html" class="active">Whitepapers</a><a href="../decks.html" class="">Decks</a><a href="../press-kit.html" class="">Press Kit</a></nav></div></header>
+<main class="wrap">
+  <article class="sheet sheet--espresso">
+    <p class="eyebrow">CHIPS &amp; SPEED · PLAIN-ENGLISH WHITEPAPER</p>
+    <h1>Moving Stored Numbers Over Wires Costs More Time Than Multiplying Them on Modern Chips</h1>
+    <p class="lede" style="color:#e7dccb;">Modern AI chips finish math far faster than memory wires can feed them, so shrinking bytes moved, reusing saved prompt notes, and splitting prompt reading from word writing drive real speed.</p>
+    <div class="actions">
+      <a class="btn btn--primary" href="../decks/deck-02-fabric-os-memory-and-hardware.html">Open Matching Slide Deck &#8594;</a>
+      <a class="btn" href="../whitepapers.html">All Whitepapers</a>
+      <a class="btn" href="../decks.html">All Slide Decks</a>
+    </div>
+  </article>
+  <section class="sheet"><h2>Fetching Stored Weights Over Wires Leaves Fast Math Circuits Idle</h2><p class="subhead">Writing one word at a time forces a chip to haul billions of stored numbers across slow wires for a tiny burst of math.</p><div class="callout"><div class="callout__label">The Core Question</div><p><strong>Why do fast computer chips spend most of their time waiting when writing one word at a time?</strong></p></div><p>Multiplying numbers already inside a chip takes a few nanoseconds, while hauling stored numbers over wires from main memory takes much longer. When a chip writes one word at a time for one user, it fetches the entire set of stored weights just to run a brief burst of math. Shrinking each stored number to fewer digits, reusing shared prompt notes, and grouping many users together cuts the bytes hauled per word.</p><figure class="s2s-fig"><svg viewBox="0 0 680 242" width="100%" role="img" aria-label="Diagram showing 140 GB stored weights crossing memory wires to idle math circuits" style="display:block;width:100%;height:auto;background:#fbf8f2;border:1px solid #dccfba;border-radius:4px;"><defs><marker id="arr-ink" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M1 1.5 L8.5 5 L1 8.5" fill="none" stroke="#211a16" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></marker><marker id="arr-rust" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M1 1.5 L8.5 5 L1 8.5" fill="none" stroke="#9b4019" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></marker><pattern id="s2s-hatch" width="7" height="7" patternUnits="userSpaceOnUse" patternTransform="rotate(45)"><line x1="0" y1="0" x2="0" y2="7" stroke="#dccfba" stroke-width="1.4"/></pattern></defs><rect x="16" y="14" width="54" height="18" rx="2" fill="#ece4d5" stroke="#dccfba"/><text x="43" y="26.5" text-anchor="middle" fill="#211a16" font-family="JetBrains Mono,monospace" font-size="9.5" font-weight="500">FIG. 02A</text><text x="80" y="27.5" fill="#211a16" font-family="Fraunces,Georgia,serif" font-size="14">Why Fast Math Circuits Sit Idle Waiting on Memory Wires</text><line x1="16" y1="40" x2="664" y2="40" stroke="#dccfba" stroke-width="1"/><rect x="24" y="68" width="166" height="148" rx="4" fill="#ece4d5" stroke="#211a16" stroke-width="1.3"/><text x="107" y="92" text-anchor="middle" fill="#211a16" font-family="Inter Tight,sans-serif" font-size="12" font-weight="600">Main Chip Memory</text><rect x="38" y="106" width="138" height="36" rx="3" fill="#f7ebe3" stroke="#9b4019"/><text x="107" y="122" text-anchor="middle" fill="#9b4019" font-family="JetBrains Mono,monospace" font-size="10.5" font-weight="500">16-bit: 140 GB</text><text x="107" y="136" text-anchor="middle" fill="#5e5045" font-family="Inter Tight,sans-serif" font-size="9.5">40 ms wire wait</text><rect x="38" y="152" width="138" height="36" rx="3" fill="#fbf8f2" stroke="#3a2e26"/><text x="107" y="168" text-anchor="middle" fill="#3a2e26" font-family="JetBrains Mono,monospace" font-size="10.5" font-weight="500">4-bit: 35 GB</text><text x="107" y="182" text-anchor="middle" fill="#5e5045" font-family="Inter Tight,sans-serif" font-size="9.5">10 ms wire wait (4× less)</text><rect x="228" y="114" width="196" height="56" rx="4" fill="#f7ebe3" stroke="#9b4019" stroke-width="1.8"/><text x="326" y="138" text-anchor="middle" fill="#9b4019" font-family="Inter Tight,sans-serif" font-size="12" font-weight="600">Memory Wires (Bottleneck)</text><text x="326" y="156" text-anchor="middle" fill="#211a16" font-family="JetBrains Mono,monospace" font-size="10">3,500 GB/s hard ceiling</text><line x1="190" y1="142" x2="222" y2="142" stroke="#9b4019" stroke-width="2" marker-end="url(#arr-rust)"/><line x1="424" y1="142" x2="456" y2="142" stroke="#9b4019" stroke-width="2" marker-end="url(#arr-rust)"/><rect x="462" y="68" width="194" height="148" rx="4" fill="#3a2e26"/><text x="559" y="96" text-anchor="middle" fill="#fbf8f2" font-family="Inter Tight,sans-serif" font-size="12" font-weight="600">On-Chip Math Circuits</text><text x="559" y="122" text-anchor="middle" fill="#e3b98f" font-family="JetBrains Mono,monospace" font-size="11">&lt; 1 ms math time</text><rect x="480" y="140" width="158" height="58" rx="3" fill="#211a16" stroke="#5e5045"/><text x="559" y="164" text-anchor="middle" fill="#fbf8f2" font-family="Inter Tight,sans-serif" font-size="11">Idle 97%+ of the time</text><text x="559" y="182" text-anchor="middle" fill="#e3b98f" font-family="Inter Tight,sans-serif" font-size="10.5">during single-user writing</text></svg><figcaption class="s2s-figcap">Writing 1 word for 1 user hauls every stored weight across the wire. Shrinking weights from 16-bit to 4-bit cuts bytes moved by 4×.</figcaption></figure><div class="callout"><div class="callout__label">Worked Example · By the Numbers</div><p>A 70-billion-setting model stored in 16-bit numbers takes 140 gigabytes of memory. On a chip whose memory wires move 3,500 gigabytes per second, hauling 140 gigabytes just to write 1 word takes 40 milliseconds — capping output at 25 words per second even if the math itself takes less than 1 millisecond. Storing those same numbers in 4-bit format shrinks the load to 35 gigabytes, cutting wire wait to 10 milliseconds and lifting speed to 100 words per second.</p></div><figure class="s2s-fig"><svg viewBox="0 0 680 274" width="100%" role="img" aria-label="Bar charts comparing 16-bit vs 4-bit serving speed and session cost with prompt reuse" style="display:block;width:100%;height:auto;background:#fbf8f2;border:1px solid #dccfba;border-radius:4px;"><defs><marker id="arr-ink" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M1 1.5 L8.5 5 L1 8.5" fill="none" stroke="#211a16" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></marker><marker id="arr-rust" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M1 1.5 L8.5 5 L1 8.5" fill="none" stroke="#9b4019" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></marker><pattern id="s2s-hatch" width="7" height="7" patternUnits="userSpaceOnUse" patternTransform="rotate(45)"><line x1="0" y1="0" x2="0" y2="7" stroke="#dccfba" stroke-width="1.4"/></pattern></defs><rect x="16" y="14" width="54" height="18" rx="2" fill="#ece4d5" stroke="#dccfba"/><text x="43" y="26.5" text-anchor="middle" fill="#211a16" font-family="JetBrains Mono,monospace" font-size="9.5" font-weight="500">FIG. 02B</text><text x="80" y="27.5" fill="#211a16" font-family="Fraunces,Georgia,serif" font-size="14">Measured Payoff: 4× Faster Words and 9.7× Lower Session Cost</text><line x1="16" y1="40" x2="664" y2="40" stroke="#dccfba" stroke-width="1"/><text x="24" y="64" fill="#211a16" font-family="Inter Tight,sans-serif" font-size="11.5" font-weight="600">Single-User Speed (70B Model)</text><rect x="24" y="80" width="90" height="24" rx="2" fill="#ece4d5" stroke="#dccfba"/><text x="122" y="96" fill="#211a16" font-family="JetBrains Mono,monospace" font-size="10.5">25 words/s (16-bit · 140 GB)</text><rect x="24" y="116" width="260" height="24" rx="2" fill="#9b4019"/><text x="292" y="132" fill="#9b4019" font-family="JetBrains Mono,monospace" font-size="10.5" font-weight="500">100 words/s (4-bit · 35 GB)</text><line x1="24" y1="158" x2="656" y2="158" stroke="#dccfba"/><text x="24" y="180" fill="#211a16" font-family="Inter Tight,sans-serif" font-size="11.5" font-weight="600">Long Multi-Turn Session Cost (Recomputing vs. Reusing Saved Prompt Notes)</text><rect x="24" y="194" width="440" height="24" rx="2" fill="#3a2e26"/><text x="472" y="210" fill="#211a16" font-family="JetBrains Mono,monospace" font-size="10.5">$22.88 (rereading every turn)</text><rect x="24" y="228" width="46" height="24" rx="2" fill="#9b4019"/><text x="78" y="244" fill="#9b4019" font-family="JetBrains Mono,monospace" font-size="10.5" font-weight="500">$2.36 (reusing saved prompt notes — 9.7× lower cost)</text></svg><figcaption class="s2s-figcap">Exact worked-example numbers: 4-bit storage lifts speed from 25 to 100 words/sec; reusing saved prompt notes drops session cost from $22.88 to $2.36.</figcaption></figure><div class="callout callout--careful"><div class="callout__label">Careful · Where This Breaks</div><p>Shrinking numbers too far on delicate math or multi-step code can introduce rounding mistakes, so teams test accuracy directly before locking in 4-bit serving.</p></div></section><section class="sheet"><h2>Faster Math Circuits Cannot Fix Narrow Memory Wires</h2><p class="subhead">Why buying faster math circuits barely speeds up single-user replies until memory traffic shrinks.</p><div class="kv-grid"><div class="kv-card"><div class="kv-card__k">Why It Is a Problem</div><p class="kv-card__v">Modern chips can multiply billions of numbers in a split second, yet answering one user still feels slow and costly. Most of the chip&#x27;s math units sit idle waiting for stored numbers to arrive.</p></div><div class="kv-card"><div class="kv-card__k">Why It Is Hard</div><p class="kv-card__v">Generating each new word forces the chip to pull billions of stored weights and saved conversation notes across narrow wires from main memory. Adding faster math circuits does not help a chip stuck waiting on wire transfers.</p></div><div class="kv-card"><div class="kv-card__k">What Works Today</div><p class="kv-card__v">Storing weights with fewer binary digits, reusing saved prompt memory across repeated sessions, separating prompt reading from single-word writing, and grouping users together cuts bytes moved per word. Once fewer bytes cross the wire per math step, the math units stay busy.</p></div></div></section><section class="sheet"><h2>Single-Word Generation Hits the Physical Speed Limit of Memory Wires</h2><p class="subhead">Five causal steps from slow replies down to nanoseconds on silicon wires and session dollar math.</p><div class="why-list"><div class="why-item"><div class="why-num">01</div><div><p class="why-q">Why does writing one word at a time leave fast AI chips mostly idle?</p><p class="why-a">To pick one next word, the chip must haul every stored weight from main memory across off-chip wires. Suppose the wire trip takes 200 nanoseconds while the multiplication inside the processor takes 4 nanoseconds; the math circuits sit idle 98 percent of the time.</p></div></div><div class="why-item"><div class="why-num">02</div><div><p class="why-q">Why does shrinking stored numbers from 16 binary digits to 4 binary digits cut wait time so sharply?</p><p class="why-a">Each 4-digit number takes one quarter as many bytes as a 16-digit number (<code>4 / 16 = 0.25</code>). Cutting the bytes moved by four cuts wire transfer time by roughly four whenever the chip is waiting on memory.</p></div></div><div class="why-item"><div class="why-num">03</div><div><p class="why-q">Why do long multi-turn sessions inflate both wait time and dollar cost?</p><p class="why-a">Every earlier word leaves saved notes in memory that must be read back on every new word, and rereading a long repeated prompt wastes wire speed on every turn. In a long repeated session, recomputing the full prompt every turn can cost $22.88 while reusing saved prompt memory drops the same session to $2.36.</p></div></div><div class="why-item"><div class="why-num">04</div><div><p class="why-q">Why does mixing long prompt reads and single-word replies on the same chip stall users?</p><p class="why-a">Reading a 20,000-word prompt saturates the chip&#x27;s math and memory queues for hundreds of milliseconds. Single-word writers sharing that chip wait in line behind the heavy prompt read, causing choppy delays.</p></div></div><div class="why-item"><div class="why-num">05</div><div><p class="why-q">What hard physical limit sits underneath live serving wait time and cost?</p><p class="why-a">Slow memory wires bound live replies long before arithmetic circuits run out of speed. Moving electrical signals across wires between memory and compute costs far more time and energy than multiplying numbers already on the chip.</p></div></div></div></section><section class="sheet"><h2>Grouping Many Users Eventually Shifts the Ceiling Back From Wires to Math</h2><p class="subhead">The exact workload conditions where memory compression stops helping and raw arithmetic speed takes over.</p><div class="kv-grid"><div class="kv-card"><div class="kv-card__k">What Changed</div><p class="kv-card__v">Modern serving stacks combine fused on-chip programs, 4-digit weight storage, separate pools for prompt reading and word writing, and shared saved prompt memory.</p></div><div class="kv-card"><div class="kv-card__k">Direct Cause</div><p class="kv-card__v">Fused programs keep intermediate numbers inside fast on-chip memory, 4-digit storage cuts wire bytes by four, and shared prompt memory eliminates repeated reads of identical prefixes across concurrent users.</p></div><div class="kv-card"><div class="kv-card__k">Why That Matters</div><p class="kv-card__v">Shrinking bytes moved per output word directly relieves slow memory wires, which dictate reply wait time long before math circuits saturate.</p></div><div class="kv-card"><div class="kv-card__k">Physical Reality</div><p class="kv-card__v">Hauling billions of stored numbers across wires from main memory takes far longer than multiplying them inside the processor, leaving fast math circuits idle on single-user replies.</p></div><div class="kv-card"><div class="kv-card__k">Where This Rule Stops</div><p class="kv-card__v">When a server groups hundreds of users into one large batch or reads a massive dense prompt, arithmetic circuits saturate first and shrinking wire bytes stops speeding up execution.</p></div><div class="kv-card"><div class="kv-card__k">What Would Prove This Wrong</div><p class="kv-card__v">If doubling chip arithmetic speed while holding memory wire speed fixed cuts single-user word wait time nearly in half, slow memory wires are not the binding limit.</p></div></div></section><section class="sheet"><h2>Memory-First Routing and Custom Serving Silicon Reshape Economics Through 2031</h2><p class="subhead">Split read-write server pools, 4-digit weights, and larger on-chip memory replace raw arithmetic chasing.</p><div class="kv-grid"><div class="kv-card"><div class="kv-card__k">What Changes First (2027–2028)</div><p class="kv-card__v">Serving clusters standardize on separating prompt reading from single-word writing, sharing saved prompt memory across users, and running compact 4-digit number formats by default.</p></div><div class="kv-card"><div class="kv-card__k">Next Slowest step (2028–2030)</div><p class="kv-card__v">As chip math gets even faster, wire limits between chips, rack cooling capacity, and electrical grid power become the main ceiling on total serving output.</p></div><div class="kv-card"><div class="kv-card__k">What Stays Hard Through 2031</div><p class="kv-card__v">Fetching billions of numbers over physical wires for one user at a time will always cost far more time and energy than multiplying numbers already inside the processor.</p></div><div class="kv-card"><div class="kv-card__k">Everyday 2031 Picture</div><p class="kv-card__v">Serving routers send each request to the smallest matching chip pool and reuse shared prompt memory across thousands of live users at once.</p></div></div></section><section class="sheet"><h2>High-Volume Platforms Buy Memory-Aware Routers to Protect Gross Margins</h2><p class="subhead">Company teams pay to cut cost per finished task and hold steady reply speed under peak traffic.</p><div class="kv-grid"><div class="kv-card"><div class="kv-card__k">Who Buys</div><p class="kv-card__v">Cloud providers, high-traffic AI software companies, phone and laptop chipmakers, and company platform teams trying to cut monthly server bills.</p></div><div class="kv-card"><div class="kv-card__k">Winning Product Categories</div><p class="kv-card__v">Memory-aware serving routers, shared prompt-memory networks, automated low-level compilers for new chips, and compact local runtimes for phones, cars, and laptops.</p></div><div class="kv-card"><div class="kv-card__k">Lasting Advantage vs. Commodity</div><p class="kv-card__v">Renting raw unoptimized chip hours turns into a thin-margin commodity. Software that cuts memory wire traffic per finished answer captures immediate gross-margin gains.</p></div><div class="kv-card"><div class="kv-card__k">How Buyers Measure Value</div><p class="kv-card__v">Buyers measure value directly in lower dollar cost per completed task and steady response times during peak traffic spikes.</p></div></div></section>
+  <footer class="footer">
+    <span>Source: content/canonical/02-memory-bandwidth-serving-and-hardware-codesign.md</span>
+    <span>Draft under human review · Plain-English First-Principles Edition</span>
+  </footer>
+</main>
 </body>
 </html>

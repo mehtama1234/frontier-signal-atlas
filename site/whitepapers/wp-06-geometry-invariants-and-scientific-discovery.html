@@ -1,304 +1,106 @@
 <!doctype html>
 <html lang="en">
 <head>
-  <meta charset="utf-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1" />
-  <title>Why Baking Physical Laws Into Models Beats Scraping More Data · Frontier Signal Atlas</title>
-  <link rel="stylesheet" href="../style.css" />
-  <link rel="stylesheet" href="../signal-desk-theme.css" />
-  <script defer src="../cmd-palette.js"></script>
+<meta charset="utf-8"/>
+<meta name="viewport" content="width=device-width,initial-scale=1"/>
+<title>Building Physical Laws Into Predictors Beats Scraping More Lab Data — Frontier Signal Atlas</title>
+<style>
+@font-face { font-family:'Fraunces'; src:url('../s2s/fonts/fraunces-latin-400-normal.woff2') format('woff2'); font-weight:400 700; font-style:normal; font-display:swap; }
+@font-face { font-family:'Fraunces'; src:url('../s2s/fonts/fraunces-latin-400-italic.woff2') format('woff2'); font-weight:400 700; font-style:italic; font-display:swap; }
+@font-face { font-family:'Inter Tight'; src:url('../s2s/fonts/inter-tight-latin-400-normal.woff2') format('woff2'); font-weight:400; font-style:normal; font-display:swap; }
+@font-face { font-family:'Inter Tight'; src:url('../s2s/fonts/inter-tight-latin-500-normal.woff2') format('woff2'); font-weight:500 700; font-style:normal; font-display:swap; }
+@font-face { font-family:'JetBrains Mono'; src:url('../s2s/fonts/jetbrains-mono-latin-400-normal.woff2') format('woff2'); font-weight:400; font-style:normal; font-display:swap; }
+@font-face { font-family:'JetBrains Mono'; src:url('../s2s/fonts/jetbrains-mono-latin-500-normal.woff2') format('woff2'); font-weight:500 700; font-style:normal; font-display:swap; }
+
+:root {
+  --page: #f4ede1;
+  --paper: #fbf8f2;
+  --sand: #ece4d5;
+  --line: #dccfba;
+  --ink: #211a16;
+  --espresso: #3a2e26;
+  --ink-soft: #5e5045;
+  --rust: #9b4019;
+  --rust-bg: #f7ebe3;
+  --peach: #e3b98f;
+  --serif: 'Fraunces', Georgia, serif;
+  --sans: 'Inter Tight', -apple-system, BlinkMacSystemFont, sans-serif;
+  --mono: 'JetBrains Mono', ui-monospace, monospace;
+}
+* { box-sizing: border-box; }
+html, body { margin: 0; padding: 0; background: var(--page); color: var(--ink); font-family: var(--sans); font-size: 16px; line-height: 1.62; -webkit-font-smoothing: antialiased; }
+a { color: var(--rust); text-decoration: none; }
+a:hover { text-decoration: underline; }
+.topbar { background: var(--ink); color: var(--paper); border-bottom: 1px solid #3a2e26; position: sticky; top: 0; z-index: 40; }
+.topbar__inner { max-width: 1120px; margin: 0 auto; padding: 12px 24px; display: flex; align-items: center; justify-content: space-between; gap: 16px; flex-wrap: wrap; }
+.brand { font-family: var(--serif); font-size: 18px; color: var(--paper); letter-spacing: -0.01em; }
+.brand:hover { text-decoration: none; color: var(--peach); }
+.nav { display: flex; gap: 18px; align-items: center; flex-wrap: wrap; }
+.nav a { color: #d8cbba; font-size: 13.5px; font-weight: 500; }
+.nav a:hover, .nav a.active { color: var(--paper); text-decoration: none; }
+.nav a.active { border-bottom: 2px solid var(--peach); padding-bottom: 2px; }
+.eyebrow { font-family: var(--mono); font-size: 11px; letter-spacing: 0.11em; text-transform: uppercase; color: var(--rust); margin: 0 0 8px; }
+.wrap { max-width: 960px; margin: 0 auto; padding: 36px 24px 72px; }
+.wrap--wide { max-width: 1120px; }
+.sheet { background: var(--paper); border: 1px solid var(--line); border-radius: 6px; padding: 32px 36px; margin-bottom: 24px; }
+.sheet--espresso { background: var(--ink); color: var(--paper); border-color: var(--espresso); }
+.sheet--espresso .eyebrow { color: var(--peach); }
+.sheet--espresso h1, .sheet--espresso h2 { color: var(--paper); }
+.sheet--espresso p { color: #dfd4c5; }
+h1 { font-family: var(--serif); font-weight: 400; font-size: clamp(28px, 3.6vw, 42px); line-height: 1.16; letter-spacing: -0.018em; margin: 0 0 14px; color: var(--ink); }
+h2 { font-family: var(--serif); font-weight: 400; font-size: clamp(21px, 2.3vw, 27px); line-height: 1.24; letter-spacing: -0.01em; margin: 0 0 8px; color: var(--ink); }
+.lede { font-size: 18px; line-height: 1.55; color: var(--ink-soft); margin: 0 0 18px; max-width: 72ch; }
+.subhead { font-family: var(--serif); font-style: italic; font-size: 16.5px; color: var(--ink-soft); margin: 0 0 18px; }
+.actions { display: flex; gap: 10px; flex-wrap: wrap; margin-top: 18px; }
+.btn { display: inline-flex; align-items: center; gap: 7px; padding: 9px 16px; border-radius: 4px; font-size: 13.5px; font-weight: 500; border: 1px solid var(--line); background: var(--paper); color: var(--ink); }
+.btn:hover { background: var(--sand); text-decoration: none; }
+.btn--primary { background: var(--rust); border-color: var(--rust); color: var(--paper); }
+.btn--primary:hover { background: #7f3212; color: var(--paper); }
+.btn--dark { background: var(--espresso); border-color: var(--espresso); color: var(--paper); }
+.btn--dark:hover { background: #211a16; color: var(--paper); }
+.callout { background: var(--sand); border: 1px solid var(--line); border-left: 3.5px solid var(--rust); border-radius: 4px; padding: 16px 20px; margin: 18px 0; }
+.callout--careful { background: var(--rust-bg); border-color: #e4c6b5; border-left-color: var(--espresso); }
+.callout__label { font-family: var(--mono); font-size: 10.5px; letter-spacing: 0.1em; text-transform: uppercase; color: var(--rust); margin: 0 0 6px; font-weight: 500; }
+.callout--careful .callout__label { color: var(--espresso); }
+.callout p { margin: 0; font-size: 15px; line-height: 1.58; }
+.s2s-fig { margin: 22px 0; }
+.s2s-figcap { font-size: 13px; color: var(--ink-soft); margin-top: 8px; line-height: 1.48; font-family: var(--sans); }
+.kv-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 14px; margin-top: 14px; }
+.kv-card { background: var(--sand); border: 1px solid var(--line); border-radius: 4px; padding: 14px 16px; }
+.kv-card__k { font-family: var(--mono); font-size: 10.5px; text-transform: uppercase; letter-spacing: 0.08em; color: var(--rust); margin: 0 0 6px; font-weight: 500; }
+.kv-card__v { margin: 0; font-size: 14.5px; line-height: 1.52; color: var(--ink); }
+.why-list { display: flex; flex-direction: column; gap: 12px; margin-top: 14px; }
+.why-item { display: grid; grid-template-columns: 36px 1fr; gap: 14px; background: var(--sand); border: 1px solid var(--line); border-radius: 4px; padding: 14px 16px; }
+.why-num { font-family: var(--mono); font-size: 12px; font-weight: 500; width: 32px; height: 32px; border-radius: 4px; background: var(--espresso); color: var(--paper); display: flex; align-items: center; justify-content: center; }
+.why-q { font-weight: 600; color: var(--ink); margin: 0 0 4px; font-size: 15px; }
+.why-a { margin: 0; color: var(--ink-soft); font-size: 14.5px; line-height: 1.54; }
+code { font-family: var(--mono); font-size: 0.88em; background: var(--sand); padding: 1px 5px; border-radius: 3px; }
+.footer { border-top: 1px solid var(--line); margin-top: 40px; padding-top: 18px; font-size: 13px; color: var(--ink-soft); display: flex; justify-content: space-between; flex-wrap: wrap; gap: 10px; }
+@media print {
+  .topbar, .actions, .deck-controls { display: none !important; }
+  body { background: #fbf8f2; }
+  .sheet { break-inside: avoid; border: 1px solid #dccfba; }
+}
+</style>
 </head>
 <body>
-  <header class="topbar">
-    <a class="brand" href="../index.html">Frontier Signal Atlas</a>
-    <nav class="nav"><a href="../index.html" class="">Topics</a><a href="../world-models.html" class="">Robots & World</a><a href="../matrix.html" class="">Theory vs. Reality</a><a href="../labs.html" class="">Local Checks</a><a href="../workbench.html" class="">Review</a><a href="../watchlist.html" class="">Watchlist</a><a href="../opportunities.html" class="">Open Questions</a><a href="../papers.html" class="">Papers</a><a href="../whitepapers.html" class="active">Whitepapers</a><a href="../decks.html" class="">Decks</a><a href="../prototypes.html" class="">Prototypes</a><a href="../vision.html" class="">Vision</a><a href="../digest.html" class="">Digest</a><a href="../course-bridge.html" class="">Course Portal</a><a href="../graph.html" class="">Concept Graph</a><a href="../search.html" class="">Master Search</a><a href="../fleet.html" class="">Course Hub</a><a href="../opportunities-radar.html" class="">2027-2031 Radar</a><a href="../studio.html" class="">Studio</a><a href="../os/index.html" class="">Interactive Studio</a></nav>
-  </header>
-  <section class="hero"><div class="hero-inner"><p class="eyebrow">Whitepaper · Sample Support</p>
-<h1>Why Baking Physical Laws Into Models Beats Scraping More Data</h1>
-<p class="lede">Models trained only on public wins fail in real laboratories; building physical laws into the model and logging failed experiments cuts wasted furnace and bench runs.</p>
-<div style="display:flex;flex-wrap:wrap;gap:0.6rem;margin-top:0.8rem;font-family:var(--font-ui,Inter,system-ui,sans-serif);">
-  <a class="pill" style="background:#9b4019;color:#fbf8f2;border-color:#9b4019;font-weight:700;" href="../pdf/whitepapers/wp-06-geometry-invariants-and-scientific-discovery.pdf" target="_blank" rel="noopener">Download PDF</a>
-  <button class="pill" style="background:#fbf8f2;color:#211a16;border:1px solid #dccfba;cursor:pointer;" onclick="window.print()">Print Page</button>
-  <a class="pill" href="../whitepapers.html">&larr; All Whitepapers</a>
-  <a class="pill" href="../decks.html">Slide Decks &rarr;</a>
-</div></div></section>
-  <main class="wrap"><h2 style="margin-top:2rem;margin-bottom:0.25rem;">Baking Physical Laws Into Models Beats Blindly Scraping More Lab Data</h2>
-<p style="margin:0 0 0.85rem;color:var(--muted);font-size:0.95rem;">Standard networks waste data re-learning rotations and conservation laws from scratch and fail outside past samples.</p>
-<div class="panel">
-  <p style="margin-top:0;"><strong>The Question:</strong> Why does building known physical symmetries and lab failures into a model beat scraping ten times more data?</p>
-  <p style="margin-bottom:0;">A physical law does not change just because you turn a camera sideways or relabel coordinates. Models that ignore that shape must waste huge amounts of data relearning the same rule from every angle. Recording failed lab runs alongside symmetries focuses sparse experiments on real physical hits.</p>
-</div>
-
-<h2 style="margin-top:2rem;margin-bottom:0.25rem;">How Symmetry Rules and Failed-Run Logs Multiply Small Scientific Datasets</h2>
-<p style="margin:0 0 0.85rem;color:var(--muted);font-size:0.95rem;">Why preserving rotation and energy laws cuts sample needs by orders of magnitude.</p>
-<div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(320px,1fr));gap:1rem;margin:1rem 0;">
-  <div><svg viewBox="0 0 560 330" role="img" aria-label="Rotation Lock + Energy Balance + Direct Lab Test" class="iso25d-svg" xmlns="http://www.w3.org/2000/svg" style="width:100%;height:auto;display:block;border-radius:10px;background:linear-gradient(155deg,#fffdf9 0%,#faf6f0 55%,#f2e8da 100%);border:1px solid #d5c7b4;">
-  <defs>
-    <radialGradient id="isoGlow-b40a17b0" cx="50%" cy="52%" r="54%">
-      <stop offset="0%" stop-color="#544136" stop-opacity="0.10" />
-      <stop offset="100%" stop-color="#544136" stop-opacity="0" />
-    </radialGradient>
-  </defs>
-  <rect x="0" y="0" width="560" height="330" fill="url(#isoGlow-b40a17b0)" />
-  <rect x="16" y="12" width="224" height="21" rx="10.5" fill="#efe7dc" stroke="#544136" stroke-opacity="0.65" stroke-width="0.9" />
-  <text x="128.0" y="25.8" text-anchor="middle" font-size="8.8" font-weight="700" letter-spacing="0.05em" fill="#544136" font-family="-apple-system,BlinkMacSystemFont,Segoe UI,sans-serif">PILLAR · RARE CASES &amp; UNSEEN DATA</text>
-  <text x="544" y="25.5" text-anchor="end" font-size="8.8" fill="#66584f" font-family="ui-monospace,SFMono-Regular,monospace">2.5D DIAGRAM</text>
-  <text x="18" y="51" font-size="13" font-weight="700" fill="#2c221e" font-family="Georgia,serif">Rotation Lock + Energy Balance + Direct Lab Test</text>
-  <line x1="16" y1="60" x2="544" y2="60" stroke="#e4d8c8" stroke-width="0.8" />
-  <polygon points="265.7,168.0 394.3,242.2 294.3,300.0 165.7,225.8" fill="#f3eadc" stroke="#cbbba6" stroke-width="1" />
-  <line x1="280.0" y1="176.2" x2="180.0" y2="234.0" stroke="rgba(44,34,30,0.10)" stroke-width="0.75" />
-  <line x1="294.3" y1="184.5" x2="194.3" y2="242.2" stroke="rgba(44,34,30,0.10)" stroke-width="0.75" />
-  <line x1="308.6" y1="192.8" x2="208.6" y2="250.5" stroke="rgba(44,34,30,0.10)" stroke-width="0.75" />
-  <line x1="322.9" y1="201.0" x2="222.8" y2="258.8" stroke="rgba(44,34,30,0.10)" stroke-width="0.75" />
-  <line x1="337.2" y1="209.2" x2="237.1" y2="267.0" stroke="rgba(44,34,30,0.10)" stroke-width="0.75" />
-  <line x1="351.4" y1="217.5" x2="251.4" y2="275.2" stroke="rgba(44,34,30,0.10)" stroke-width="0.75" />
-  <line x1="365.7" y1="225.8" x2="265.7" y2="283.5" stroke="rgba(44,34,30,0.10)" stroke-width="0.75" />
-  <line x1="380.0" y1="234.0" x2="280.0" y2="291.8" stroke="rgba(44,34,30,0.10)" stroke-width="0.75" />
-  <line x1="251.4" y1="176.2" x2="380.0" y2="250.5" stroke="rgba(44,34,30,0.10)" stroke-width="0.75" />
-  <line x1="237.1" y1="184.5" x2="365.7" y2="258.8" stroke="rgba(44,34,30,0.10)" stroke-width="0.75" />
-  <line x1="222.8" y1="192.8" x2="351.4" y2="267.0" stroke="rgba(44,34,30,0.10)" stroke-width="0.75" />
-  <line x1="208.6" y1="201.0" x2="337.2" y2="275.2" stroke="rgba(44,34,30,0.10)" stroke-width="0.75" />
-  <line x1="194.3" y1="209.2" x2="322.9" y2="283.5" stroke="rgba(44,34,30,0.10)" stroke-width="0.75" />
-  <line x1="180.0" y1="217.5" x2="308.6" y2="291.8" stroke="rgba(44,34,30,0.10)" stroke-width="0.75" />
-  <polygon points="248.6,187.0 294.3,213.4 245.7,241.4 200.0,215.0" fill="rgba(44,34,30,0.14)" />
-  <polygon points="200.0,210.9 245.7,237.3 245.7,222.5 200.0,196.1" fill="#544136" stroke="rgba(44,34,30,0.45)" stroke-width="0.9" />
-  <polygon points="294.3,209.2 245.7,237.3 245.7,222.5 294.3,194.4" fill="#30231b" stroke="rgba(44,34,30,0.45)" stroke-width="0.9" />
-  <polygon points="248.6,168.0 294.3,194.4 245.7,222.5 200.0,196.1" fill="#786254" stroke="rgba(44,34,30,0.45)" stroke-width="0.9" />
-  <polygon points="217.1,196.1 245.7,212.6 245.7,196.1 217.1,179.6" fill="#786254" stroke="rgba(44,34,30,0.45)" stroke-width="0.9" />
-  <polygon points="277.1,194.4 245.7,212.6 245.7,196.1 277.1,177.9" fill="#544136" stroke="rgba(44,34,30,0.45)" stroke-width="0.9" />
-  <polygon points="248.6,161.4 277.1,177.9 245.7,196.1 217.1,179.6" fill="#9e7bae" stroke="rgba(44,34,30,0.45)" stroke-width="0.9" />
-  <polygon points="234.3,179.6 245.7,186.2 245.7,168.0 234.3,161.4" fill="#9e7bae" stroke="rgba(44,34,30,0.45)" stroke-width="0.9" />
-  <polygon points="260.0,177.9 245.7,186.2 245.7,168.0 260.0,159.8" fill="#786254" stroke="rgba(44,34,30,0.45)" stroke-width="0.9" />
-  <polygon points="248.6,153.2 260.0,159.8 245.7,168.0 234.3,161.4" fill="#c7b0d1" stroke="rgba(44,34,30,0.45)" stroke-width="0.9" />
-  <polygon points="284.3,230.7 297.1,238.1 280.0,248.0 267.1,240.6" fill="rgba(44,34,30,0.14)" />
-  <polygon points="267.1,236.5 280.0,243.9 280.0,210.9 267.1,203.5" fill="#3b2e28" stroke="rgba(44,34,30,0.45)" stroke-width="0.9" />
-  <polygon points="297.1,234.0 280.0,243.9 280.0,210.9 297.1,201.0" fill="#261e1a" stroke="rgba(44,34,30,0.45)" stroke-width="0.9" />
-  <polygon points="284.3,193.6 297.1,201.0 280.0,210.9 267.1,203.5" fill="#5c4a42" stroke="rgba(44,34,30,0.45)" stroke-width="0.9" />
-  <polygon points="244.3,210.1 268.6,224.1 268.6,217.5 244.3,203.5" fill="#9b6412" stroke="rgba(44,34,30,0.45)" stroke-width="0.9" />
-  <polygon points="320.0,194.4 268.6,224.1 268.6,217.5 320.0,187.8" fill="#6e4408" stroke="rgba(44,34,30,0.45)" stroke-width="0.9" />
-  <polygon points="295.7,173.8 320.0,187.8 268.6,217.5 244.3,203.5" fill="#c78624" stroke="rgba(44,34,30,0.45)" stroke-width="0.9" />
-  <polygon points="330.0,240.6 358.6,257.1 315.7,281.9 287.1,265.4" fill="rgba(44,34,30,0.14)" />
-  <polygon points="287.1,261.2 315.7,277.7 315.7,254.6 287.1,238.1" fill="#5a4537" stroke="rgba(44,34,30,0.45)" stroke-width="0.9" />
-  <polygon points="358.6,253.0 315.7,277.7 315.7,254.6 358.6,229.9" fill="#3d2c22" stroke="rgba(44,34,30,0.45)" stroke-width="0.9" />
-  <polygon points="330.0,213.4 358.6,229.9 315.7,254.6 287.1,238.1" fill="#7c6452" stroke="rgba(44,34,30,0.45)" stroke-width="0.9" />
-  <polygon points="318.6,226.6 327.2,231.5 327.2,206.8 318.6,201.8" fill="#69574a" stroke="rgba(44,34,30,0.45)" stroke-width="0.9" />
-  <polygon points="335.7,226.6 327.2,231.5 327.2,206.8 335.7,201.8" fill="#261b15" stroke="rgba(44,34,30,0.45)" stroke-width="0.9" />
-  <polygon points="327.2,196.9 335.7,201.8 327.2,206.8 318.6,201.8" fill="#8c725e" stroke="rgba(44,34,30,0.45)" stroke-width="0.9" />
-  <polygon points="314.3,242.3 322.9,247.2 322.9,229.1 314.3,224.1" fill="#a64b2a" stroke="rgba(44,34,30,0.45)" stroke-width="0.9" />
-  <polygon points="331.4,242.3 322.9,247.2 322.9,229.1 331.4,224.1" fill="#75321a" stroke="rgba(44,34,30,0.45)" stroke-width="0.9" />
-  <polygon points="322.9,219.1 331.4,224.1 322.9,229.1 314.3,224.1" fill="#c25b3a" stroke="rgba(44,34,30,0.45)" stroke-width="0.9" />
-  <line x1="251.4" y1="177.9" x2="284.3" y2="196.9" stroke="#544136" stroke-width="2.4" stroke-linecap="round" /><circle cx="284.3" cy="196.9" r="3.4" fill="#544136" />
-  <line x1="297.1" y1="204.3" x2="314.3" y2="219.2" stroke="#5a4537" stroke-width="2.4" stroke-linecap="round" /><circle cx="314.3" cy="219.2" r="3.4" fill="#5a4537" />
-  <text x="128" y="102" text-anchor="middle" font-size="11" font-weight="700" fill="#4d3a2d" font-family="-apple-system,BlinkMacSystemFont,Segoe UI,sans-serif">Rotation Rule Lock</text><text x="128" y="115" text-anchor="middle" font-size="9.5" fill="#66584f" font-family="-apple-system,BlinkMacSystemFont,Segoe UI,sans-serif">Same law at every angle</text>
-  <text x="284" y="84" text-anchor="middle" font-size="11" font-weight="700" fill="#544136" font-family="-apple-system,BlinkMacSystemFont,Segoe UI,sans-serif">Energy Balance Core</text><text x="284" y="97" text-anchor="middle" font-size="9.5" fill="#66584f" font-family="-apple-system,BlinkMacSystemFont,Segoe UI,sans-serif">Respects energy &amp; mass</text>
-  <text x="436" y="104" text-anchor="middle" font-size="11" font-weight="700" fill="#5a4537" font-family="-apple-system,BlinkMacSystemFont,Segoe UI,sans-serif">Direct Disproof Lab</text><text x="436" y="117" text-anchor="middle" font-size="9.5" fill="#66584f" font-family="-apple-system,BlinkMacSystemFont,Segoe UI,sans-serif">Tests every prediction</text>
-  <line x1="16" y1="300" x2="544" y2="300" stroke="#d5c7b4" stroke-width="0.9" />
-  <text x="18" y="317" font-size="10" fill="#4f433b" font-family="-apple-system,BlinkMacSystemFont,Segoe UI,sans-serif">Built-in physical laws shrink the search space to valid structures.</text>
-</svg></div>
-  <div><svg viewBox="0 0 560 330" role="img" aria-label="Sample Support Wall — Confidence Breaks Beyond Observed Data" class="iso25d-svg" xmlns="http://www.w3.org/2000/svg" style="width:100%;height:auto;display:block;border-radius:10px;background:linear-gradient(155deg,#fffdf9 0%,#faf6f0 55%,#f2e8da 100%);border:1px solid #d5c7b4;">
-  <defs>
-    <radialGradient id="isoGlow-fe12a088" cx="50%" cy="52%" r="54%">
-      <stop offset="0%" stop-color="#544136" stop-opacity="0.10" />
-      <stop offset="100%" stop-color="#544136" stop-opacity="0" />
-    </radialGradient>
-  </defs>
-  <rect x="0" y="0" width="560" height="330" fill="url(#isoGlow-fe12a088)" />
-  <rect x="16" y="12" width="140" height="21" rx="10.5" fill="#efe7dc" stroke="#544136" stroke-opacity="0.65" stroke-width="0.9" />
-  <text x="86.0" y="25.8" text-anchor="middle" font-size="8.8" font-weight="700" letter-spacing="0.05em" fill="#544136" font-family="-apple-system,BlinkMacSystemFont,Segoe UI,sans-serif">FUNDAMENTAL LIMIT 4</text>
-  <text x="544" y="25.5" text-anchor="end" font-size="8.8" fill="#66584f" font-family="ui-monospace,SFMono-Regular,monospace">2.5D DIAGRAM</text>
-  <text x="18" y="51" font-size="13" font-weight="700" fill="#2c221e" font-family="Georgia,serif">Sample Support Wall — Confidence Breaks Beyond Observed Data</text>
-  <line x1="16" y1="60" x2="544" y2="60" stroke="#e4d8c8" stroke-width="0.8" />
-  <polygon points="265.3,164.0 397.8,240.5 294.7,300.0 162.2,223.5" fill="#f3eadc" stroke="#cbbba6" stroke-width="1" />
-  <line x1="280.0" y1="172.5" x2="176.9" y2="232.0" stroke="rgba(44,34,30,0.10)" stroke-width="0.75" />
-  <line x1="294.7" y1="181.0" x2="191.7" y2="240.5" stroke="rgba(44,34,30,0.10)" stroke-width="0.75" />
-  <line x1="309.4" y1="189.5" x2="206.4" y2="249.0" stroke="rgba(44,34,30,0.10)" stroke-width="0.75" />
-  <line x1="324.2" y1="198.0" x2="221.1" y2="257.5" stroke="rgba(44,34,30,0.10)" stroke-width="0.75" />
-  <line x1="338.9" y1="206.5" x2="235.8" y2="266.0" stroke="rgba(44,34,30,0.10)" stroke-width="0.75" />
-  <line x1="353.6" y1="215.0" x2="250.6" y2="274.5" stroke="rgba(44,34,30,0.10)" stroke-width="0.75" />
-  <line x1="368.3" y1="223.5" x2="265.3" y2="283.0" stroke="rgba(44,34,30,0.10)" stroke-width="0.75" />
-  <line x1="383.1" y1="232.0" x2="280.0" y2="291.5" stroke="rgba(44,34,30,0.10)" stroke-width="0.75" />
-  <line x1="250.6" y1="172.5" x2="383.1" y2="249.0" stroke="rgba(44,34,30,0.10)" stroke-width="0.75" />
-  <line x1="235.8" y1="181.0" x2="368.3" y2="257.5" stroke="rgba(44,34,30,0.10)" stroke-width="0.75" />
-  <line x1="221.1" y1="189.5" x2="353.6" y2="266.0" stroke="rgba(44,34,30,0.10)" stroke-width="0.75" />
-  <line x1="206.4" y1="198.0" x2="338.9" y2="274.5" stroke="rgba(44,34,30,0.10)" stroke-width="0.75" />
-  <line x1="191.7" y1="206.5" x2="324.2" y2="283.0" stroke="rgba(44,34,30,0.10)" stroke-width="0.75" />
-  <line x1="176.9" y1="215.0" x2="309.4" y2="291.5" stroke="rgba(44,34,30,0.10)" stroke-width="0.75" />
-  <polygon points="256.4,188.7 306.5,217.6 253.5,248.2 203.4,219.2" fill="rgba(44,34,30,0.14)" />
-  <polygon points="203.4,215.0 253.5,243.9 253.5,225.2 203.4,196.3" fill="#544136" stroke="rgba(44,34,30,0.45)" stroke-width="0.9" />
-  <polygon points="306.5,213.3 253.5,243.9 253.5,225.2 306.5,194.6" fill="#30231b" stroke="rgba(44,34,30,0.45)" stroke-width="0.9" />
-  <polygon points="256.4,165.7 306.5,194.6 253.5,225.2 203.4,196.3" fill="#786254" stroke="rgba(44,34,30,0.45)" stroke-width="0.9" />
-  <polygon points="243.2,183.6 253.5,189.5 253.5,162.3 243.2,156.3" fill="#786254" stroke="rgba(44,34,30,0.45)" stroke-width="0.9" />
-  <polygon points="263.8,183.6 253.5,189.5 253.5,162.3 263.8,156.3" fill="#544136" stroke="rgba(44,34,30,0.45)" stroke-width="0.9" />
-  <polygon points="253.5,150.4 263.8,156.3 253.5,162.3 243.2,156.3" fill="#b08cc0" stroke="rgba(44,34,30,0.45)" stroke-width="0.9" />
-  <polygon points="250.6,199.7 260.9,205.6 260.9,168.2 250.6,162.3" fill="#786254" stroke="rgba(44,34,30,0.45)" stroke-width="0.9" />
-  <polygon points="271.2,199.7 260.9,205.6 260.9,168.2 271.2,162.3" fill="#544136" stroke="rgba(44,34,30,0.45)" stroke-width="0.9" />
-  <polygon points="260.9,156.3 271.2,162.3 260.9,168.2 250.6,162.3" fill="#b08cc0" stroke="rgba(44,34,30,0.45)" stroke-width="0.9" />
-  <polygon points="228.5,202.2 238.8,208.2 238.8,186.1 228.5,180.1" fill="#786254" stroke="rgba(44,34,30,0.45)" stroke-width="0.9" />
-  <polygon points="249.1,202.2 238.8,208.2 238.8,186.1 249.1,180.1" fill="#544136" stroke="rgba(44,34,30,0.45)" stroke-width="0.9" />
-  <polygon points="238.8,174.2 249.1,180.1 238.8,186.1 228.5,180.1" fill="#b08cc0" stroke="rgba(44,34,30,0.45)" stroke-width="0.9" />
-  <polygon points="318.3,227.8 359.5,251.6 312.4,278.8 271.2,254.9" fill="rgba(44,34,30,0.14)" />
-  <polygon points="271.2,250.7 312.4,274.5 312.4,266.9 271.2,243.0" fill="rgba(166,75,42,0.20)" stroke="#a64b2a" stroke-width="0.9" />
-  <polygon points="359.5,247.3 312.4,274.5 312.4,266.9 359.5,239.7" fill="rgba(117,50,26,0.24)" stroke="#a64b2a" stroke-width="0.9" />
-  <polygon points="318.3,215.8 359.5,239.7 312.4,266.9 271.2,243.0" fill="rgba(166,75,42,0.16)" stroke="#a64b2a" stroke-width="0.9" />
-  <line x1="277.1" y1="206.5" x2="312.4" y2="237.1" stroke="#a64b2a" stroke-width="2.4" stroke-dasharray="6 4" stroke-linecap="round" /><circle cx="312.4" cy="237.1" r="3.4" fill="#a64b2a" />
-  <text x="168" y="110" text-anchor="middle" font-size="11" font-weight="700" fill="#5f416d" font-family="-apple-system,BlinkMacSystemFont,Segoe UI,sans-serif">Observed Data Island</text><text x="168" y="123" text-anchor="middle" font-size="9.5" fill="#66584f" font-family="-apple-system,BlinkMacSystemFont,Segoe UI,sans-serif">Dense verified examples</text>
-  <text x="406" y="136" text-anchor="middle" font-size="11" font-weight="700" fill="#a64b2a" font-family="-apple-system,BlinkMacSystemFont,Segoe UI,sans-serif">Zero-Support Cliff</text><text x="406" y="149" text-anchor="middle" font-size="9.5" fill="#66584f" font-family="-apple-system,BlinkMacSystemFont,Segoe UI,sans-serif">Silent extrapolation error</text>
-  <line x1="16" y1="300" x2="544" y2="300" stroke="#d5c7b4" stroke-width="0.9" />
-  <text x="18" y="317" font-size="10" fill="#4f433b" font-family="-apple-system,BlinkMacSystemFont,Segoe UI,sans-serif">No architecture can invent certainty in regions with zero real training coverage.</text>
-</svg></div>
-</div>
-
-<h2 style="margin-top:2rem;margin-bottom:0.25rem;">Unconstrained Predictors Break Conservation Laws on Novel Molecules and Materials</h2>
-<p style="margin:0 0 0.85rem;color:var(--muted);font-size:0.95rem;">Why scraping more published successes still leaves models blind to negative experimental boundaries.</p>
-<div class="grid">
-  <div class="card"><div class="eyebrow">Why It Is a Problem</div><p>Models that ignore physical symmetry and lack records of failed experiments send expensive wet labs and furnaces chasing impossible or unstable candidates.</p></div>
-  <div class="card"><div class="eyebrow">Why It Is Hard</div><p>Outside the small set of molecules or physical states seen during training, unconstrained programs drift into impossible predictions—creating energy from nothing or changing answers when an object simply rotates.</p></div>
-  <div class="card"><div class="eyebrow">What Works Today</div><p>Building known physical rules—such as rotation symmetry and conservation of energy—directly into the program&#x27;s structure restricts answers to physically valid ones. Pairing predictions with automated lab checks and logging every failed experiment keeps discovery grounded in reality.</p></div>
-</div>
-
-<h2 style="margin-top:2rem;margin-bottom:0.25rem;">Five Whys: From Data-Hungry Science Models Down to Sample-Support Limits</h2>
-<p style="margin:0 0 0.85rem;color:var(--muted);font-size:0.95rem;">Tracing why physical invariants and failed-experiment logs unlock real discovery speed.</p>
-<div class="panel" style="margin:0.55rem 0;border-left:4px solid var(--accent);">
-  <div class="eyebrow">Why 1</div>
-  <strong>Why 1: Why do standard predictors fail on new molecules or unseen physical conditions?</strong>
-  <p style="margin:0.35rem 0 0;">They memorize raw coordinates instead of the physical rules that stay true when an object rotates or shifts.</p>
-</div><div class="panel" style="margin:0.55rem 0;border-left:4px solid var(--accent);">
-  <div class="eyebrow">Why 2</div>
-  <strong>Why 2: Why can teams not simply run enough lab tests to cover every possible case?</strong>
-  <p style="margin:0.35rem 0 0;">Possible combinations of atoms and conditions grow explosively while real lab tests take time and money.</p>
-</div><div class="panel" style="margin:0.55rem 0;border-left:4px solid var(--accent);">
-  <div class="eyebrow">Why 3</div>
-  <strong>Why 3: Why do unconstrained physics predictors blow up over long simulations?</strong>
-  <p style="margin:0.35rem 0 0;">Tiny violations of energy or mass conservation add up every step until the numbers explode.</p>
-</div><div class="panel" style="margin:0.55rem 0;border-left:4px solid var(--accent);">
-  <div class="eyebrow">Why 4</div>
-  <strong>Why 4: Why does building symmetry directly into the program save huge amounts of lab data?</strong>
-  <p style="margin:0.35rem 0 0;">One real measurement automatically teaches the program every rotated or shifted version of the same object.</p>
-</div><div class="panel" style="margin:0.55rem 0;border-left:4px solid var(--accent);">
-  <div class="eyebrow">Why 5</div>
-  <strong>Why 5: What hard limit sits at the bottom?</strong>
-  <p style="margin:0.35rem 0 0;">Too Few Examples: real-world lab measurements are sparse, so built-in physical rules and direct lab tests must guide the search.</p>
-</div>
-
-<h2 style="margin-top:2rem;margin-bottom:0.25rem;">Where Built-In Symmetry Constrains Too Much — and How to Test It Directly</h2>
-<p style="margin:0 0 0.85rem;color:var(--muted);font-size:0.95rem;">The exact wet-lab comparison that would disprove symmetry-guided discovery.</p>
-<div class="grid" style="margin-top:0.8rem;">
-  <div class="card">
-    <div class="eyebrow">Where This Rule Stops</div>
-    <p><strong>Physical Reality:</strong> Because physical laws stay the same when a molecule rotates, building that rotation rule directly into the program teaches every angle from a single real lab measurement.</p>
-    <p><strong>Boundary:</strong> Symmetry and conservation alone do not capture messy real-world impurities, synthesis equipment quirks, or unexpected side reactions — direct wet-lab validation remains mandatory.</p>
-  </div>
-  <div class="card">
-    <div class="eyebrow">What Would Prove This Wrong</div>
-    <p><strong>Direct Cause:</strong> Built-in symmetry rules collapse all rotated copies of a problem into one shared family, and logging failed lab attempts prunes dead regions of candidate space.</p>
-    <p><strong>Test:</strong> If unconstrained models trained only on positive hits match symmetry-guided, failure-aware filters across rotated multi-step simulations and real lab hit rates at small sample sizes, this limit does not bind.</p>
-  </div>
-</div>
-
-
-<h2 style="margin-top:2rem;margin-bottom:0.25rem;">Who Pays: Pharma, Materials, and Energy Labs Cutting Cost Per Validated Candidate</h2>
-<p style="margin:0 0 0.85rem;color:var(--muted);font-size:0.95rem;">R&amp;D budgets pay for fewer dead-end lab runs and documented human-guided patentability.</p>
-<div class="grid">
-  <div class="card"><div class="eyebrow">Who Pays</div><p></p></div>
-  <div class="card"><div class="eyebrow">Budget Pain</div><p></p></div>
-  <div class="card" style="border-left:4px solid #9e4222;"><div class="eyebrow">Product Wedge</div><p></p></div>
-  <div class="card"><div class="eyebrow">Business Model</div><p><strong>Trap:</strong> </p><p style="margin-bottom:0;"><strong>Model:</strong> </p></div>
-</div>
-<h2 style="margin-top:2rem;margin-bottom:0.25rem;">Measured Proof: Logging Failed Trials With Symmetry Rules Doubles Discovery Yield</h2>
-<p style="margin:0 0 0.85rem;color:var(--muted);font-size:0.95rem;">Controlled candidate-ranking tests compare success-only models against invariant, failure-aware funnels.</p>
-<div class="panel">
-  <p><strong>Takeaway:</strong> Logging failed physical synthesis trials alongside symmetry priors lifts realized physical hits per 100 furnace runs by &gt;2x.</p>
-  <div class="table-wrap"><table><thead><tr><th>Metric</th><th>Result</th></tr></thead><tbody><tr><td><code>stability_only_hits_per_100</code></td><td><strong>15.2</strong></td></tr><tr><td><code>pass_fail_active_hits_per_100</code></td><td><strong>33.4</strong></td></tr><tr><td><code>physical_hit_lift</code></td><td><strong>2.2</strong></td></tr></tbody></table></div>
-</div>
-<h2 style="margin-top:2rem;margin-bottom:0.25rem;">Where Benchmark Leaderboards Diverge From Wet-Lab Synthesis Reality</h2>
-<p style="margin:0 0 0.85rem;color:var(--muted);font-size:0.95rem;">Comparing geometric deep learning theory, bio-AI labs, and actual pharma synthesis rates.</p>
-<div class="table-wrap"><table>
-  <thead><tr><th>Topic</th><th>Academia</th><th>Industrial Lab</th><th>Real-World Deployment</th><th>Open Gap</th></tr></thead>
-  <tbody><tr>
-  <td><strong><a href="../trends/attention-memory-movement-wall.html">Long-Context Attention &amp; Hardware Memory-Movement Walls</a></strong></td>
-  <td>Sequence-modeling foundations show that self-attention removes the vanishing-gradient chain of recurrent summaries by letting every word piece compare its query directly against every key in one hop, yet that all-pairs score table grows quadratically with word piece count.</td>
-  <td>Systems and architecture labs attack the quadratic score table and growing key-value cache with IO-aware tiled attention chip programs, grouped-query sharing, and hybrid recurrent-attention blocks so accelerators spend cycles computing rather than hauling data from main memory.</td>
-  <td>Cloud inference providers deploy paged key-value caches, prefix caching, and quantized context windows to serve long-document coding and agent workloads, where time-to-first-word-piece and per-word-piece decode latency are dominated by memory bandwidth rather than raw arithmetic throughput.</td>
-  <td>Direct all-to-all links solved sequential fading and enabled parallel training, but as context windows stretch across whole codebases and multi-turn agent logs, moving stored keys and values across chip memory tiers becomes the primary bottleneck.</td>
-</tr><tr>
-  <td><strong><a href="../trends/geometric-symmetry-inductive-priors.html">Symmetry-Preserving &amp; Geometric Priors for Molecules, Graphs &amp; 3D Fields</a></strong></td>
-  <td>Geometric deep learning formalizes domain symmetries as group representations and proves that restricting layers to be equivariant—so transforming input before a layer matches transforming output after it—shrinks the hypothesis space without discarding the true function while preserving relative part pose.</td>
-  <td>Scientific AI labs debate hard-wired rotational and permutation symmetry-preserving rules against scale-heavy data augmentation and canonicalized modern sequence networks, finding that exact geometric priors shine when labeled 3D data is scarce while unconstrained architectures catch up when massive simulation corpora exist.</td>
-  <td>Drug-discovery, materials-screening, and molecular-dynamics teams deploy equivariant graph and 3D-field networks because lab assays and quantum-chemistry labels are too costly to cover every 3D orientation by brute-force sampling.</td>
-  <td>Enforcing exact symmetry slashes sample requirements in high-dimensional 3D domains, yet custom equivariant number grid operations often run slower on standard matrix-multiply hardware than plain modern sequence networks, creating an ongoing trade-off between data scarcity and hardware throughput.</td>
-</tr><tr>
-  <td><strong><a href="../trends/linear-operator-koopman-models.html">Operator Lifting &amp; State-Space Linearization of Nonlinear Systems</a></strong></td>
-  <td>Koopman operator theory proves that nonlinear state dynamics act linearly on an infinite-dimensional space of measured observable functions, motivating dynamic mode decomposition and learned lifting dictionaries so global linear control tools can replace brittle local tangent approximations.</td>
-  <td>Control and scientific-ML labs train neural autoencoders and structured state-space lifts to discover compact finite-dimensional coordinates where nonlinear fluid flows, soft robots, and physical simulators advance by fixed linear updates.</td>
-  <td>Real-world adoption remains exploratory in robotics and fluid-control pilots because engineers must verify that a finite dictionary stays closed and stable across operating regimes rather than blowing up when payloads or friction shift.</td>
-  <td>The exact linear operator lives in an infinite-dimensional function space, whereas computers must truncate to a finite list of observables; finding a small finite dictionary that closes accurately across the whole operating region remains the central unsolved boundary.</td>
-</tr><tr>
-  <td><strong><a href="../trends/sparse-equation-discovery-sindy.html">Sparse Symbolic &amp; Equation Discovery from Noisy Measurements</a></strong></td>
-  <td>Data-driven dynamical systems research pairs fixed candidate function libraries with sparsity-promoting regression (SINDy), control extensions (SINDYc), and weak-form integral formulations to recover compact governing equations from measured trajectories without black-box neural weights.</td>
-  <td>Scientific ML and control labs benchmark sparse symbolic discovery alongside physics-informed neural networks (PINNs), testing whether integral weak forms and ensembled thresholding can survive sensor noise, slow sampling, and unobserved actuation.</td>
-  <td>Engineering teams in fluid dynamics, chemical reactors, structural vibration, and model-based control deploy compact discovered equations where human-readable dynamics are required for safety inspection, parameter studies, and trajectory optimization.</td>
-  <td>Clean simulated runs like the Lorenz system recover exact equations, yet real industrial telemetry suffers from noisy numerical differentiation, missing library terms, and unmeasured external controls that easily inject false terms into the sparse fit.</td>
-</tr><tr>
-  <td><strong><a href="../trends/curvature-invariants-physical-models.html">Coordinate-Free Geometric Invariants in Physics &amp; Scientific ML</a></strong></td>
-  <td>Differential geometry and general relativity measure intrinsic curvature directly through geodesic deviation (D^2 X / dt^2 = -K X), showing that tidal relative acceleration between neighboring free-fall paths is coordinate-free and observable without leaving the space.</td>
-  <td>Scientific ML and geometric deep learning researchers increasingly encode coordinate-free invariants and relative-separation observables into learned physical simulators so models do not confuse arbitrary coordinate grids with real physical fields.</td>
-  <td>Precision sensing systems—from gravitational-wave interferometers measuring tiny changes in mirror separation to satellite gradiometry and autonomous navigation—rely on differential measurements across separated baselines because a single local point looks flat.</td>
-  <td>Physics formalizes coordinate-free curvature cleanly via Riemann tidal components, while many scientific ML pipelines still train on raw coordinate charts that conflate uniform frame acceleration with intrinsic curvature.</td>
-</tr><tr>
-  <td><strong><a href="../trends/automated-conjecture-verification.html">Topological Bookkeeping &amp; Formal Invariant Verification</a></strong></td>
-  <td>Algebraic and differential topology use integer conservation laws like the Poincare-Hopf theorem to lock global sums of local defect indices to a surface&#x27;s Euler characteristic (2 for a sphere, 0 for a torus), giving exact impossibility proofs invariant under smooth deformation.</td>
-  <td>Formal verification and AI-for-math groups pair symbolic provers with invariant bookkeeping checks so automated conjecture generators must satisfy global integer constraints before spending search compute on impossible constructions.</td>
-  <td>Mesh generation, graphics shading, fluid simulation, and liquid-crystal modeling pipelines use topological defect counting as an automated sanity audit to catch non-physical singularities or broken boundary conditions without inspecting every cell.</td>
-  <td>Global topological invariants provide ironclad impossibility and total-count checks, yet they never locate where a defect sits or validate messy real-world measurements that violate idealized smooth-field assumptions.</td>
-</tr><tr>
-  <td><strong><a href="../trends/biomolecular-structure-and-de-novo-protein-design.html">Biomolecular Structure Prediction &amp; De Novo Protein Design</a></strong></td>
-  <td>Structural-biology models progressed from single-chain folding (AlphaFold 2) to all-atom biomolecular complexes (AlphaFold 3, RoseTTAFold All-Atom, open-source Boltz-1/2), modeling proteins, DNA/RNA, and small-molecule ligands together.</td>
-  <td>Labs combine diffusion structure generators (RFdiffusion, AlphaFold 3) with inverse-folding models to propose thousands of de novo binders in silico, while open weights (Boltz-1/2) democratize academic and biotech iteration.</td>
-  <td>Pharma and biotech pipelines discover that high in-silico structure confidence does not guarantee real wet-lab binding affinity, solubility, immunogenicity, or clinical safety—keeping physical assays and clinical trials as the true gate.</td>
-  <td>Predicting a static 3D crystal-like pose became cheap, yet real drug discovery lives in dynamic water-filled cells where off-target toxicity, expression yield, and sparse experimental binding data limit transfer.</td>
-</tr><tr>
-  <td><strong><a href="../trends/generative-materials-discovery-and-dft-bottlenecks.html">Generative Materials Discovery &amp; DFT/Synthesizability Bottlenecks</a></strong></td>
-  <td>Materials-informatics audits emphasize that thermodynamic stability on a 0-Kelvin convex hull (DFT) is only a necessary filter—not proof that a crystal can actually be synthesized at realistic temperatures and pressures.</td>
-  <td>Google DeepMind&#x27;s GNoME predicted 2.4 million candidate crystal structures, while target-conditioned diffusion models (MatterGen) generate crystals with desired magnetic, electronic, or mechanical properties.</td>
-  <td>Battery, semiconductor, and catalyst R&amp;D teams drown in millions of virtual crystal candidates while expensive DFT calculations, synthesis-recipe planning, and physical furnace runs validate only dozens per month.</td>
-  <td>Candidate generation scaled 10,000× faster than verification: without synthesizability-aware scoring and fast physical validation, generating millions of virtual crystals moves the bottleneck straight into DFT queues and wet-lab furnaces.</td>
-</tr><tr>
-  <td><strong><a href="../trends/neural-weather-climate-and-pde-surrogates.html">Neural Weather, Climate &amp; Physics PDE Surrogates</a></strong></td>
-  <td>Scientific-ML work contrasts learned neural operators and graph/diffusion weather models against classical numerical PDE solvers, focusing on spectral bias, long step-by-step trial drift, and conservation-law violations.</td>
-  <td>DeepMind (GraphCast, GenCast) and Microsoft (Aurora) run 10–15 day global weather ensembles orders of magnitude faster and cheaper than supercomputer numerical weather prediction (NWP) models.</td>
-  <td>Meteorological agencies, energy grid operators, and aerospace/CFD engineers deploy neural surrogates for rapid ensemble screening while retaining classical physics solvers for extreme out-of-distribution events and regulatory certification.</td>
-  <td>Neural surrogates excel inside historical reanalysis data distributions (like ERA5), yet break down on unprecedented climate extremes or unmodeled boundary conditions where exact conservation laws matter.</td>
-</tr><tr>
-  <td><strong><a href="../trends/self-driving-wet-labs-closed-loop-synthesis.html">Self-Driving Wet Labs &amp; Closed-Loop Robotic Synthesis</a></strong></td>
-  <td>Autonomous-science groups (e.g., Lawrence Berkeley National Lab&#x27;s autonomous materials labs / Genesis Mission) integrate Bayesian/LLM experiment planners with robotic powder-handling, furnaces, and automated X-ray/spectroscopy characterization.</td>
-  <td>Closed-loop lab platforms feed real failure and yield outcomes directly back into experiment-selection models, discovering workable synthesis recipes that static literature mining misses.</td>
-  <td>Real robotic wet labs hit physical friction—powder clumping, contaminated pipettes, ambiguous XRD spectra, and hardware maintenance—making hardware reliability and negative-result logging the true throughput limit.</td>
-  <td>Virtual AI proposals scale effortlessly, yet physical discovery only accelerates when robotic assays return clean, structured pass/fail measurements fast enough to update the planner every cycle.</td>
-</tr></tbody>
-</table></div>
-<h2 style="margin-top:2rem;margin-bottom:0.25rem;">2026–2031: Closed-Loop Wet Labs Pair Physical Predictors With Automated Verification</h2>
-<p style="margin:0 0 0.85rem;color:var(--muted);font-size:0.95rem;">Every failed assay automatically tightens the model before the next synthesis batch runs.</p>
-<div class="grid">
-  <div class="card"><div class="eyebrow">What Changes First (2027–2028)</div><p>Drug, battery, and materials labs combine symmetry-preserving models with automated logging of failed bench and furnace experiments to double real-world hit rates.</p></div>
-  <div class="card"><div class="eyebrow">Next Bottleneck (2028–2030)</div><p>Physical lab throughput—synthesizing, measuring, and characterizing real compounds—replaces digital candidate generation as the slowest step in discovery.</p></div>
-  <div class="card"><div class="eyebrow">What Stays Hard Through 2031</div><p>Real chemistry and biology contain hidden environmental effects (solvents, impurities, heat gradients) that still require direct physical testing to confirm.</p></div>
-  <div class="card"><div class="eyebrow">Everyday 2031 Picture</div><p>Closed-loop discovery labs pair physics-constrained predictors with automated experimental benches that treat every failed synthesis run as high-value training data.</p></div>
-</div>
-<h2 style="margin-top:2rem;margin-bottom:0.25rem;">Who Pays: Pharma, Materials, and Energy Labs Cutting Cost Per Validated Candidate</h2>
-<p style="margin:0 0 0.85rem;color:var(--muted);font-size:0.95rem;">R&amp;D budgets pay for fewer dead-end lab runs and documented human-guided patentability.</p>
-<div class="grid">
-  <div class="card"><div class="eyebrow">Who Buys</div><p>Pharmaceutical R&amp;D groups, specialty chemicals and battery-materials companies, climate and weather forecasters, and aerospace/engineering simulation teams.</p></div>
-  <div class="card"><div class="eyebrow">Winning Product Categories</div><p>Physics-constrained discovery engines, negative-result lab data platforms, fast weather and fluid surrogates, and closed-loop synthesis planners.</p></div>
-  <div class="card"><div class="eyebrow">Lasting Advantage vs. Commodity</div><p>Models trained only on public papers commoditize; proprietary archives of both successful and failed physical experiments paired with symmetry-safe solvers form a lasting moat.</p></div>
-  <div class="card"><div class="eyebrow">How Buyers Measure Value</div><p>Buyers pay to cut expensive wet-lab and furnace trial cycles by 2x or more while shrinking time from candidate idea to verified material.</p></div>
-</div>
-
-<h2>Sources</h2>
-<div class="table-wrap"><table>
-  <thead><tr><th>Source File</th><th>Fingerprint</th></tr></thead>
-  <tbody><tr><td><code>mml/geometry-invariants-and-scientific-discovery.json</code></td><td><code>c22b9497f22507dc...</code></td></tr><tr><td><code>research/deep-surveys/geometry-invariants-and-scientific-discovery.md</code></td><td><code>c3ad780b27110423...</code></td></tr></tbody>
-</table></div>
-<p style="font-size:0.84rem;color:var(--muted);margin-top:0.8rem;">Draft under human review.</p></main>
-  <footer>Frontier Signal Atlas · Research drafts awaiting human review.</footer>
+<header class="topbar"><div class="topbar__inner"><a class="brand" href="../index.html">Frontier Signal Atlas</a><nav class="nav" aria-label="Primary"><a href="../index.html" class="">Topics</a><a href="../whitepapers.html" class="active">Whitepapers</a><a href="../decks.html" class="">Decks</a><a href="../press-kit.html" class="">Press Kit</a></nav></div></header>
+<main class="wrap">
+  <article class="sheet sheet--espresso">
+    <p class="eyebrow">SCIENCE &amp; LABS · PLAIN-ENGLISH WHITEPAPER</p>
+    <h1>Building Physical Laws Into Predictors Beats Scraping More Lab Data</h1>
+    <p class="lede" style="color:#e7dccb;">Programs trained only on published wins break physical laws on new molecules; building rotation and conservation rules into the math and logging failed tests cuts wasted lab runs.</p>
+    <div class="actions">
+      <a class="btn btn--primary" href="../decks/deck-05-autonomous-science-os-geometry-physics.html">Open Matching Slide Deck &#8594;</a>
+      <a class="btn" href="../whitepapers.html">All Whitepapers</a>
+      <a class="btn" href="../decks.html">All Slide Decks</a>
+    </div>
+  </article>
+  <section class="sheet"><h2>Built-In Physical Rules Teach Every Angle From One Real Lab Measurement</h2><p class="subhead">Standard networks waste scarce data relearning basic rotations and conservation laws from scratch and break outside past samples.</p><div class="callout"><div class="callout__label">The Core Question</div><p><strong>Why does building physical laws and failed lab runs into a predictor beat collecting ten times more public data?</strong></p></div><p>A physical law stays unchanged when you rotate a molecule or shift coordinates in three-dimensional space. Programs that ignore that rule waste huge datasets relearning the same chemistry from every angle. Combining built-in physical laws with complete logs of failed lab tests focuses scarce experiments on viable candidates.</p><figure class="s2s-fig"><svg viewBox="0 0 680 236" width="100%" role="img" aria-label="Closed scientific loop combining built-in physical laws, lab tests, and failed-run logs" style="display:block;width:100%;height:auto;background:#fbf8f2;border:1px solid #dccfba;border-radius:4px;"><defs><marker id="arr-ink" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M1 1.5 L8.5 5 L1 8.5" fill="none" stroke="#211a16" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></marker><marker id="arr-rust" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M1 1.5 L8.5 5 L1 8.5" fill="none" stroke="#9b4019" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></marker><pattern id="s2s-hatch" width="7" height="7" patternUnits="userSpaceOnUse" patternTransform="rotate(45)"><line x1="0" y1="0" x2="0" y2="7" stroke="#dccfba" stroke-width="1.4"/></pattern></defs><rect x="16" y="14" width="54" height="18" rx="2" fill="#ece4d5" stroke="#dccfba"/><text x="43" y="26.5" text-anchor="middle" fill="#211a16" font-family="JetBrains Mono,monospace" font-size="9.5" font-weight="500">FIG. 06A</text><text x="80" y="27.5" fill="#211a16" font-family="Fraunces,Georgia,serif" font-size="14">Built-In Physical Laws + Failed-Run Logs Shrink Lab Waste</text><line x1="16" y1="40" x2="664" y2="40" stroke="#dccfba" stroke-width="1"/><rect x="24" y="70" width="176" height="122" rx="4" fill="#ece4d5" stroke="#dccfba"/><text x="112" y="96" text-anchor="middle" fill="#211a16" font-family="Inter Tight,sans-serif" font-size="12" font-weight="600">1. Built-In Laws</text><text x="112" y="118" text-anchor="middle" fill="#5e5045" font-family="Inter Tight,sans-serif" font-size="10.5">Rotation &amp; shift rules</text><text x="112" y="136" text-anchor="middle" fill="#5e5045" font-family="Inter Tight,sans-serif" font-size="10.5">Energy &amp; mass balance</text><text x="112" y="158" text-anchor="middle" fill="#9b4019" font-family="JetBrains Mono,monospace" font-size="9.5">Rules out impossible recipes</text><line x1="200" y1="131" x2="246" y2="131" stroke="#211a16" stroke-width="1.4" marker-end="url(#arr-ink)"/><rect x="252" y="70" width="176" height="122" rx="4" fill="#3a2e26"/><text x="340" y="96" text-anchor="middle" fill="#fbf8f2" font-family="Inter Tight,sans-serif" font-size="12" font-weight="600">2. Small Lab Batch</text><text x="340" y="118" text-anchor="middle" fill="#e3b98f" font-family="Inter Tight,sans-serif" font-size="10.5">Test top recipes in</text><text x="340" y="136" text-anchor="middle" fill="#e3b98f" font-family="Inter Tight,sans-serif" font-size="10.5">real furnace / wet lab</text><text x="340" y="160" text-anchor="middle" fill="#fbf8f2" font-family="JetBrains Mono,monospace" font-size="9.5">100-run budget</text><line x1="428" y1="131" x2="474" y2="131" stroke="#211a16" stroke-width="1.4" marker-end="url(#arr-ink)"/><rect x="480" y="70" width="176" height="122" rx="4" fill="#f7ebe3" stroke="#9b4019" stroke-width="1.4"/><text x="568" y="96" text-anchor="middle" fill="#9b4019" font-family="Inter Tight,sans-serif" font-size="12" font-weight="600">3. Failed-Run Log</text><text x="568" y="118" text-anchor="middle" fill="#5e5045" font-family="Inter Tight,sans-serif" font-size="10.5">Save every unstable</text><text x="568" y="136" text-anchor="middle" fill="#5e5045" font-family="Inter Tight,sans-serif" font-size="10.5">or dead-end trial</text><text x="568" y="160" text-anchor="middle" fill="#9b4019" font-family="JetBrains Mono,monospace" font-size="9.5">Cuts repeat failures</text><path d="M568 192 L568 216 L112 216 L112 198" fill="none" stroke="#9b4019" stroke-width="1.5" marker-end="url(#arr-rust)"/><text x="340" y="211" text-anchor="middle" fill="#9b4019" font-family="JetBrains Mono,monospace" font-size="9.5">NEXT ROUND AVOIDS EVERY RECORDED FAILURE</text></svg><figcaption class="s2s-figcap">Public papers only publish wins. Pairing built-in symmetry rules with a private log of failed runs stops the lab from repeating dead ends.</figcaption></figure><div class="callout"><div class="callout__label">Worked Example · By the Numbers</div><p>Suppose a lab has budget for 100 furnace runs. A model trained only on public wins proposes 100 recipes, 85 of which fail for known instability reasons that were never published — yielding 15 working materials. When the lab logs every failed run and enforces rotation and energy laws inside the model, dead-end regions are ruled out early, lifting real working materials from 15 to over 35 in the exact same 100 furnace runs.</p></div><figure class="s2s-fig"><svg viewBox="0 0 680 232" width="100%" role="img" aria-label="Comparison of 100 furnace runs wasted vs viable with and without physical laws and failure logs" style="display:block;width:100%;height:auto;background:#fbf8f2;border:1px solid #dccfba;border-radius:4px;"><defs><marker id="arr-ink" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M1 1.5 L8.5 5 L1 8.5" fill="none" stroke="#211a16" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></marker><marker id="arr-rust" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M1 1.5 L8.5 5 L1 8.5" fill="none" stroke="#9b4019" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></marker><pattern id="s2s-hatch" width="7" height="7" patternUnits="userSpaceOnUse" patternTransform="rotate(45)"><line x1="0" y1="0" x2="0" y2="7" stroke="#dccfba" stroke-width="1.4"/></pattern></defs><rect x="16" y="14" width="54" height="18" rx="2" fill="#ece4d5" stroke="#dccfba"/><text x="43" y="26.5" text-anchor="middle" fill="#211a16" font-family="JetBrains Mono,monospace" font-size="9.5" font-weight="500">FIG. 06B</text><text x="80" y="27.5" fill="#211a16" font-family="Fraunces,Georgia,serif" font-size="14">100-Run Furnace Budget: Public-Wins Model vs. Law + Failure-Log Loop</text><line x1="16" y1="40" x2="664" y2="40" stroke="#dccfba" stroke-width="1"/><text x="24" y="64" fill="#5e5045" font-family="JetBrains Mono,monospace" font-size="10">OUTCOME ACROSS A 100-FURNACE-RUN BUDGET</text><text x="24" y="96" fill="#211a16" font-family="Inter Tight,sans-serif" font-size="11.5" font-weight="600">Trained Only on Public Wins (No Failure Log)</text><rect x="24" y="106" width="90" height="28" fill="#3a2e26"/><rect x="114" y="106" width="510" height="28" fill="url(#s2s-hatch)" stroke="#9b4019"/><text x="69" y="124" text-anchor="middle" fill="#fbf8f2" font-family="JetBrains Mono,monospace" font-size="10">15 ok</text><text x="369" y="124" text-anchor="middle" fill="#9b4019" font-family="JetBrains Mono,monospace" font-size="10.5" font-weight="600">85 wasted runs on known instabilities</text><text x="24" y="168" fill="#211a16" font-family="Inter Tight,sans-serif" font-size="11.5" font-weight="600">Built-In Physical Laws + Recorded Failed-Run Log</text><rect x="24" y="178" width="390" height="28" fill="#3a2e26"/><rect x="414" y="178" width="210" height="28" fill="#ece4d5" stroke="#dccfba"/><text x="219" y="196" text-anchor="middle" fill="#fbf8f2" font-family="JetBrains Mono,monospace" font-size="10.5">65+ viable candidates tested</text><text x="519" y="196" text-anchor="middle" fill="#5e5045" font-family="JetBrains Mono,monospace" font-size="10">35 informative edges</text></svg><figcaption class="s2s-figcap">From the worked example: a model trained only on published wins wastes 85 of 100 costly runs rediscovering unpublished instabilities.</figcaption></figure><div class="callout callout--careful"><div class="callout__label">Careful · Where This Breaks</div><p>Built-in physical symmetry never replaces wet-lab testing; real impurities, container effects, and side reactions still have to be verified on real hardware.</p></div></section><section class="sheet"><h2>Unconstrained Predictors Violate Basic Conservation Laws Outside Seen Data</h2><p class="subhead">Why scraping more published successes still leaves scientific predictors blind to failed experimental boundaries.</p><div class="kv-grid"><div class="kv-card"><div class="kv-card__k">Why It Is a Problem</div><p class="kv-card__v">Ordinary predictors treat a rotated molecule, a shifted weather grid, or a new temperature as an unfamiliar puzzle and violate physical laws outside past records. Real lab tests cost too much to measure millions of cases for every angle and temperature.</p></div><div class="kv-card"><div class="kv-card__k">Why It Is Hard</div><p class="kv-card__v">Outside the narrow set of molecules or physical states seen during training, unconstrained predictors drift into impossible outputs—creating energy from nothing or changing predictions when an object simply rotates.</p></div><div class="kv-card"><div class="kv-card__k">What Works Today</div><p class="kv-card__v">Building known physical laws—such as rotation symmetry and conservation of energy—directly into the calculation restricts outputs to physically valid states. Pairing those predictors with automated bench tests and logging every failed experiment keeps search grounded in measured reality.</p></div></div></section><section class="sheet"><h2>Why Sparse Lab Measurements Force Science Programs to Obey Physical Laws</h2><p class="subhead">Tracing why real experimental costs require built-in symmetry and negative-result logs.</p><div class="why-list"><div class="why-item"><div class="why-num">01</div><div><p class="why-q">Why do ordinary predictors fail when given a rotated molecule or an unseen temperature?</p><p class="why-a">They memorize raw coordinate numbers instead of physical relationships that stay true when an object rotates or shifts. Turning the exact same molecule by 45 degrees changes every coordinate number and registers as a completely separate input.</p></div></div><div class="why-item"><div class="why-num">02</div><div><p class="why-q">Why can research teams not simply run enough lab tests to cover every possible case?</p><p class="why-a">Combining even 5 elements across 10 concentrations and 10 temperatures produces tens of thousands of distinct recipes. Each physical bench or furnace test requires hours of equipment time, raw materials, and skilled staff.</p></div></div><div class="why-item"><div class="why-num">03</div><div><p class="why-q">Why do unconstrained physics predictors blow up over long step-by-step simulations?</p><p class="why-a">Without a hard rule conserving total energy and mass, tiny per-step errors compound across hundreds of steps. A 1% energy gain per step grows across 100 steps into more than 2.7 times the starting energy.</p></div></div><div class="why-item"><div class="why-num">04</div><div><p class="why-q">Why does building rotation symmetry into the math save huge amounts of lab data?</p><p class="why-a">When calculations depend only on distances and angles between atoms, rotating the entire molecule leaves the predicted property identical. One real measurement automatically teaches the program every three-dimensional orientation of that structure.</p></div></div><div class="why-item"><div class="why-num">05</div><div><p class="why-q">Why does logging failed experiments matter as much as recording rare successes?</p><p class="why-a">Real lab measurements are scarce because physical synthesis and testing are slow and expensive. Recording every failed recipe eliminates dead regions of the candidate space so future lab budgets test only genuinely new hypotheses.</p></div></div></div></section><section class="sheet"><h2>Hard Symmetry Rules Fail Only When Hidden Outside Fields Break That Symmetry</h2><p class="subhead">The exact lab comparison that would disprove symmetry-constrained, failure-aware discovery.</p><div class="kv-grid"><div class="kv-card"><div class="kv-card__k">What Changed</div><p class="kv-card__v">Scientific discovery workflows encode rotation rules, conservation laws, and failed bench outcomes directly into model structure and candidate filters.</p></div><div class="kv-card"><div class="kv-card__k">Direct Cause</div><p class="kv-card__v">Built-in rotation rules collapse all rotated copies of a molecule into one shared family, while failed-run logs remove dead regions before expensive synthesis begins.</p></div><div class="kv-card"><div class="kv-card__k">Why That Matters</div><p class="kv-card__v">It addresses the scarce-examples limit where real physical experiments and unseen orientations cost too much to cover by brute-force sampling.</p></div><div class="kv-card"><div class="kv-card__k">Physical Reality</div><p class="kv-card__v">Because binding energy does not change when a molecule turns in space, computing from atom-to-atom distances teaches every orientation from one measured lab sample.</p></div><div class="kv-card"><div class="kv-card__k">Where This Rule Stops</div><p class="kv-card__v">Strict symmetry constraints hurt accuracy when the real lab environment includes a hidden directional force—such as gravity, magnetic fields, or uneven heating—that breaks symmetry.</p></div><div class="kv-card"><div class="kv-card__k">What Would Prove This Wrong</div><p class="kv-card__v">If unconstrained predictors trained only on published successes match symmetry-constrained, failure-aware workflows across rotated multi-step simulations and real lab hit rates at small sample sizes, this limit does not bind.</p></div></div></section><section class="sheet"><h2>By 2031, Automated Lab Benches Feed Every Failed Run Back Into Physics-Constrained Predictors</h2><p class="subhead">Every failed synthesis automatically tightens candidate filters before the next physical batch runs.</p><div class="kv-grid"><div class="kv-card"><div class="kv-card__k">What Changes First (2027–2028)</div><p class="kv-card__v">Drug, battery, and materials labs pair symmetry-preserving predictors with automated logging of failed bench and furnace runs to raise real-world hit rates sharply.</p></div><div class="kv-card"><div class="kv-card__k">Next Bottleneck (2028–2030)</div><p class="kv-card__v">Physical lab work speed—synthesizing, measuring, and characterizing real compounds—replaces digital candidate generation as the slowest step in discovery.</p></div><div class="kv-card"><div class="kv-card__k">What Stays Hard Through 2031</div><p class="kv-card__v">Real chemistry and biology include hidden environmental factors—solvents, trace impurities, and heat gradients—that still require direct physical measurement to confirm.</p></div><div class="kv-card"><div class="kv-card__k">Everyday 2031 Picture</div><p class="kv-card__v">Closed-loop discovery labs pair physics-constrained predictors with automated experimental benches that treat every failed synthesis run as high-value training data.</p></div></div></section><section class="sheet"><h2>Drug, Battery, and Materials Labs Pay to Cut Cost Per Verified Compound</h2><p class="subhead">Research budgets pay for fewer dead-end furnace runs and clear records of human-guided invention.</p><div class="kv-grid"><div class="kv-card"><div class="kv-card__k">Who Buys</div><p class="kv-card__v">Pharmaceutical research groups, specialty chemical and battery-material makers, weather and climate forecasters, and aerospace engineering teams.</p></div><div class="kv-card"><div class="kv-card__k">Winning Product Categories</div><p class="kv-card__v">Physics-constrained discovery engines, negative-result lab data systems, fast weather and fluid predictors, and closed-loop synthesis planners.</p></div><div class="kv-card"><div class="kv-card__k">Lasting Advantage vs. Commodity</div><p class="kv-card__v">Predictors trained only on public papers turn into cheap everyday tools quickly; private archives of both successful and failed physical runs paired with symmetry-safe solvers create lasting defensible value.</p></div><div class="kv-card"><div class="kv-card__k">How Buyers Measure Value</div><p class="kv-card__v">Buyers pay to cut costly bench and furnace trial cycles in half while shortening the path from candidate design to verified material.</p></div></div></section>
+  <footer class="footer">
+    <span>Source: content/canonical/06-geometry-invariants-and-scientific-discovery.md</span>
+    <span>Draft under human review · Plain-English First-Principles Edition</span>
+  </footer>
+</main>
 </body>
 </html>
