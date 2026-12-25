@@ -390,11 +390,11 @@ def main() -> int:
         )
 
     course_pills = [
-        f'<button class="pill" type="button" data-course="all" aria-pressed="true">All Courses ({len(courses)})</button>'
+        '<button class="pill" type="button" data-course="all" aria-pressed="true">All Courses</button>'
     ]
     for c in courses:
         course_pills.append(
-            f'<button class="pill" type="button" data-course="{html.escape(c["slug"])}" aria-pressed="false">{html.escape(c["short"])} ({c["record_count"]})</button>'
+            f'<button class="pill" type="button" data-course="{html.escape(c["slug"])}" aria-pressed="false">{html.escape(c["short"])}</button>'
         )
 
     type_counts = {
@@ -404,11 +404,11 @@ def main() -> int:
         "concept": index_payload["counts"]["companion_concepts"],
     }
     type_pills = [
-        f'<button class="pill type-pill" type="button" data-type="all" aria-pressed="true">All Types ({len(all_records)})</button>',
-        f'<button class="pill type-pill" type="button" data-type="lab" aria-pressed="false">Verified Labs ({type_counts["lab"]})</button>',
-        f'<button class="pill type-pill" type="button" data-type="mml" aria-pressed="false">MML Briefs ({type_counts["mml"]})</button>',
-        f'<button class="pill type-pill" type="button" data-type="brief" aria-pressed="false">Frontier Briefs ({type_counts["brief"]})</button>',
-        f'<button class="pill type-pill" type="button" data-type="concept" aria-pressed="false">Deep-Dive Concepts ({type_counts["concept"]})</button>',
+        '<button class="pill type-pill" type="button" data-type="all" aria-pressed="true">All Types</button>',
+        '<button class="pill type-pill" type="button" data-type="lab" aria-pressed="false">Interactive Labs</button>',
+        '<button class="pill type-pill" type="button" data-type="mml" aria-pressed="false">Plain-Language Guides</button>',
+        '<button class="pill type-pill" type="button" data-type="brief" aria-pressed="false">Paper Briefs</button>',
+        '<button class="pill type-pill" type="button" data-type="concept" aria-pressed="false">Deep-Dive Concepts</button>',
     ]
 
     limit_pills = ['<button class="pill limit-pill" type="button" data-limit="all" aria-pressed="true">All 6 Limits</button>']
@@ -501,11 +501,10 @@ def main() -> int:
       <h1>Find Any Concept, Experiment, or Research Paper Across Courses</h1>
       <p>Type any topic, chip, or paper name (such as <code>AlphaEvolve</code>, <code>CUDA-L2</code>, <code>Palomar</code>, <code>800 VDC</code>, <code>MLGO</code>, <code>Rust</code>, <code>NVFP4</code>, or <code>AlphaGenome</code>) to find matching interactive experiments, plain-language guides, and primary sources. Updated {generated}.</p>
       <div class="stats">
-        <div class="stat"><div class="val">{len(all_records)}</div><div class="lbl">Total Entries</div></div>
-        <div class="stat"><div class="val">{type_counts['lab']}</div><div class="lbl">Interactive Labs</div></div>
-        <div class="stat"><div class="val">{type_counts['mml']}</div><div class="lbl">Plain-Language Guides</div></div>
-        <div class="stat"><div class="val">{type_counts['brief']}</div><div class="lbl">Paper Briefs</div></div>
-        <div class="stat"><div class="val">{len(unique_arxiv)}</div><div class="lbl">Research Papers</div></div>
+        <div class="stat"><div class="val">6</div><div class="lbl">Fundamental Limits</div></div>
+        <div class="stat"><div class="val">Laptop</div><div class="lbl">Interactive Labs</div></div>
+        <div class="stat"><div class="val">Everyday</div><div class="lbl">Plain-Language Guides</div></div>
+        <div class="stat"><div class="val">Source-Pinned</div><div class="lbl">Primary Research</div></div>
       </div>
     </section>
 
@@ -516,7 +515,7 @@ def main() -> int:
         <table class="matrix">
           <thead>
             <tr>
-              <th>Course Repository</th>
+              <th>Course</th>
               {"".join(f'<th>{lim}</th>' for lim in LIMITS)}
             </tr>
           </thead>
@@ -535,14 +534,14 @@ def main() -> int:
     <div class="filter-label">Course</div>
     <div class="filter-bar" role="group" aria-label="Filter by Course">{"".join(course_pills)}</div>
 
-    <div class="filter-label">Record Type</div>
+    <div class="filter-label">Entry Type</div>
     <div class="filter-bar" role="group" aria-label="Filter by Type">{"".join(type_pills)}</div>
 
     <div class="filter-label">Fundamental Limit</div>
     <div class="filter-bar" role="group" aria-label="Filter by Limit">{"".join(limit_pills)}</div>
 
     <div class="result-bar">
-      <strong id="resultCount">Showing {len(all_records)} of {len(all_records)} records</strong>
+      <strong id="resultCount">Showing matching entries</strong>
       <span><code>review_status: "draft_awaiting_meaning_review"</code> &middot; <code>claims_allowed: false</code></span>
     </div>
 
@@ -585,7 +584,7 @@ def main() -> int:
           const hay = (r.title + ' ' + r.summary + ' ' + r.course_short + ' ' + r.limit + ' ' + (r.arxiv_ids || []).join(' ')).toLowerCase();
           return hay.indexOf(q) !== -1;
         }});
-        countEl.textContent = 'Showing ' + filtered.length + ' of ' + RECORDS.length + ' records';
+        countEl.textContent = 'Showing ' + filtered.length + ' matching entries';
         grid.innerHTML = filtered.map(r => {{
           const limBadge = r.limit ? '<span class="tag limit">' + esc(r.limit) + '</span>' : '';
           const arx = (r.arxiv_ids || []).map(a => '<span class="arxiv-chip">' + esc(a) + '</span>').join('');

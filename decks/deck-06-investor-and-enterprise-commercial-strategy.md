@@ -62,7 +62,7 @@
 
 - Nine plain-language whitepapers covering every major slowest step, with 3-to-5-year outlooks and buyer maps.
 - Eight presentation briefings exported as 16:9 PDF and editable PowerPoint decks.
-- Interactive zero-GPU laptop simulations and a live community review workflow connected to a fast live tool connection backend.
+- Interactive laptop simulation laptop simulations and a live community review workflow connected to a fast live tool connection backend.
 
 > **Speaker Notes:** Walk investors through the working product: read a guide, present a briefing, run a check on a laptop, and record a human human check.
 

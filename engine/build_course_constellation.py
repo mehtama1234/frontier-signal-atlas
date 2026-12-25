@@ -225,12 +225,10 @@ def render_hub_html(data: dict) -> str:
       <h1>How University Courses Map Onto <em>Six Hard Limits</em></h1>
       <p style="margin:0; color:#d5cfc3; max-width:68ch;">Explore foundational course lessons, primary paper findings, interactive laptop labs, and system blueprints unified by the six physical and logical limits.</p>
       <div class="h-kpis">
-        <div class="h-kpi"><div class="h-kpi-val">{t['courses']}</div><div class="h-kpi-lbl">Courses</div></div>
-        <div class="h-kpi"><div class="h-kpi-val">{t['mml']}</div><div class="h-kpi-lbl">Plain-Language Guides</div></div>
-        <div class="h-kpi"><div class="h-kpi-val">{t['labs']}</div><div class="h-kpi-lbl">Interactive Labs</div></div>
-        <div class="h-kpi"><div class="h-kpi-val">{t['papers']}</div><div class="h-kpi-lbl">Pinned Papers</div></div>
-        <div class="h-kpi"><div class="h-kpi-val">{t['products']}</div><div class="h-kpi-lbl">System Blueprints</div></div>
-        <div class="h-kpi"><div class="h-kpi-val">{t['drive_folders']}</div><div class="h-kpi-lbl">Study Kits</div></div>
+        <div class="h-kpi"><div class="h-kpi-val">6</div><div class="h-kpi-lbl">Fundamental Limits</div></div>
+        <div class="h-kpi"><div class="h-kpi-val">3 Lenses</div><div class="h-kpi-lbl">Academia · Labs · Industry</div></div>
+        <div class="h-kpi"><div class="h-kpi-val">Laptop</div><div class="h-kpi-lbl">Interactive Labs</div></div>
+        <div class="h-kpi"><div class="h-kpi-val">Source-Pinned</div><div class="h-kpi-lbl">Primary Papers</div></div>
       </div>
     </div>
   </header>
@@ -265,7 +263,7 @@ def render_hub_html(data: dict) -> str:
       const limits = ['all', ...Object.keys(DATA.limit_counts)];
       document.getElementById('limit-chips').innerHTML = limits.map(l => `
         <button type="button" class="h-chip ${{activeLimit === l ? 'active' : ''}}" data-lim="${{esc(l)}}">
-          ${{l === 'all' ? 'All Limits (' + DATA.totals.courses + ')' : l + ' (' + DATA.limit_counts[l] + ' labs)'}}
+          ${{l === 'all' ? 'All Limits' : esc(l)}}
         </button>
       `).join('');
       document.querySelectorAll('[data-lim]').forEach(btn => {{
@@ -278,10 +276,10 @@ def render_hub_html(data: dict) -> str:
       document.getElementById('course-grid').innerHTML = list.map(c => `
         <article class="h-card">
           <div class="h-pills">
-            <span class="h-pill">${{esc(c.mml_count)}} Guides</span>
-            <span class="h-pill">${{esc(c.labs_count)}} Labs</span>
-            ${{c.papers_count ? `<span class="h-pill h-pill--pro">${{esc(c.papers_count)}} Pinned Papers</span>` : ''}}
-            ${{c.products.length ? `<span class="h-pill h-pill--pro">${{esc(c.products.length)}} Blueprints</span>` : ''}}
+            ${{c.mml_count ? '<span class="h-pill">Plain-Language Guides</span>' : ''}}
+            ${{c.labs_count ? '<span class="h-pill">Interactive Experiments</span>' : ''}}
+            ${{c.papers_count ? '<span class="h-pill h-pill--pro">Primary Papers</span>' : ''}}
+            ${{c.products.length ? '<span class="h-pill h-pill--pro">System Blueprints</span>' : ''}}
             ${{c.has_studio ? `<span class="h-pill h-pill--pro">Interactive Studio ✓</span>` : ''}}
             ${{c.has_guide ? `<span class="h-pill h-pill--pro">Visual Guide ✓</span>` : ''}}
           </div>
@@ -301,9 +299,10 @@ def render_hub_html(data: dict) -> str:
 
     const searchIndex = [];
     DATA.courses.forEach(c => {{
-      searchIndex.push({{ type: 'Course', title: c.repo, sub: c.vision_title || c.fundamental_limits.join(', '), url: c.github_url }});
-      c.products.forEach(p => searchIndex.push({{ type: p.code, title: `${{p.name}} (${{c.repo}})`, sub: p.limits, url: c.github_url }}));
-      c.sample_papers.forEach(p => searchIndex.push({{ type: 'Paper', title: p.title, sub: `${{c.repo}} · ${{p.limit}}`, url: c.github_url }}));
+      const courseName = c.title || c.repo;
+      searchIndex.push({{ type: 'Course', title: courseName, sub: c.vision_title || c.fundamental_limits.join(', '), url: c.github_url }});
+      c.products.forEach(p => searchIndex.push({{ type: p.code, title: `${{p.name}} (${{courseName}})`, sub: p.limits, url: c.github_url }}));
+      c.sample_papers.forEach(p => searchIndex.push({{ type: 'Paper', title: p.title, sub: `${{courseName}} · ${{p.limit}}`, url: c.github_url }}));
     }});
     function openCmd() {{
       document.getElementById('cmd-modal').classList.add('open');

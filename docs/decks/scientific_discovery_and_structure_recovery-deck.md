@@ -95,7 +95,7 @@ review_status: draft_awaiting_meaning_review
 - **Who Pays:** Chemical plants, aerospace test labs, grid operators, and medical-device makers pay to replace opaque models with auditable 3-term rules.
 - **Plain Unit Economics:** Suppose 1 plant outage costs $200,000 per day and a sensor-rule audit software license costs $50,000 per year. Preventing 1 outage pays back 4x in year one.
 - **Where Durable Value Sits:** Open math solvers are free; durable advantage sits in curated industrial sensor libraries, verified physical term menus, and safety sign-off workflows.
-- **Concrete Product Wedges:** Build-versus-buy favors buying an add-on rule checker for existing plant logs, plus geometry-safe sensor calibration tools for navigation teams.
+- **Concrete Product Wedges:** Build-versus-buy favors buying an add-on rule checker for existing plant logs, plus geometry-safe sensor accuracy check tools for navigation teams.
 
 *Visual Cue: 2.5D Isometric Cutaway — Plant Sensor Logs → Paid Rule-Audit Layer → $200,000 Outage Prevention Gate.*
 
@@ -105,7 +105,7 @@ review_status: draft_awaiting_meaning_review
 
 # Scope Boundary: Draft Rules Need Clean Menus and Prove Defects Exist Without Coordinates
 
-- **No Human-Approved Production Claims (`claims_allowed: false`):** All 3 subtopics remain in `draft_awaiting_meaning_review` pending independent human verification.
+- **No Human-Approved Production Claims (`claims_allowed: false`):** Tracked areas remain in `draft_awaiting_meaning_review` pending independent human verification.
 - **No Unfiltered Factory Sensor Benchmarks:** Sparse recovery works cleanly on simulated data; noisy factory sensors still need custom filtering and domain menus.
 - **No Exact Calm-Spot Coordinates:** Shape totals prove how many defects must exist on smooth surfaces, not where messy real-world defects sit.
 - **Pinned Anchor Repositories:**

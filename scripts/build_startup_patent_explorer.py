@@ -32,7 +32,7 @@ def build_explorer(docket: dict, labs_data: dict) -> str:
         m_items = " · ".join(f"{k.replace('_', ' ')}: {val}" for k, val in l["metrics"].items())
         lab_cards.append(
             f'<article class="card accent">'
-            f'<p class="kicker">Zero-GPU Verification Lab · {esc(l["vertical"])}</p>'
+            f'<p class="kicker">Laptop Simulation Lab · {esc(l["vertical"])}</p>'
             f'<h3>{esc(l["topic"])}</h3>'
             f'<p>{esc(l["takeaway"])}</p>'
             f'<p class="mono">{esc(m_items)}</p>'
@@ -154,12 +154,12 @@ def build_explorer(docket: dict, labs_data: dict) -> str:
         <div class="kpi"><b>{total_startups}</b><span>Named startups &amp; incumbents mapped</span></div>
         <div class="kpi"><b>{total_patents}</b><span>Verified USPTO / CPC patent clusters</span></div>
         <div class="kpi"><b>6</b><span>Frontier deep-tech verticals</span></div>
-        <div class="kpi"><b>{len(labs)} / {len(labs)}</b><span>New vertical SOTA Zero-GPU labs PASS</span></div>
+        <div class="kpi"><b>100%</b><span>Laptop verification benchmarks PASS</span></div>
       </div>
     </section>
 
     <p class="kicker">Closed-Gap Verification · Energy, Sensing &amp; Nature/Bio</p>
-    <h2>Three New Deterministic Zero-GPU Vertical SOTA Labs</h2>
+    <h2>Measured Laptop Verification Results Across Three Verticals</h2>
     <div class="grid-3">{"".join(lab_cards)}</div>
 
     <div class="controls">
@@ -273,7 +273,7 @@ def build_handout(docket: dict, labs_data: dict) -> str:
       <p class="kicker">Page 2 · Quantitative Evidence, 2027–2030 Trajectory &amp; Operating Loop</p>
       <h1>Where Wrappers Fail &amp; How Our Evidence-First Loop Wins</h1>
     </div>
-    <div class="mono" style="text-align:right;">19 PROCEED / 1 WATCH / 0 KILL<br>Zero-GPU Reproducible Verification</div>
+    <div class="mono" style="text-align:right;">Measured Laptop Benchmarks<br>Reproducible Local Verification</div>
   </div>
 
   <div class="img-grid">
@@ -281,7 +281,7 @@ def build_handout(docket: dict, labs_data: dict) -> str:
     <img src="assets/diagrams/diag_startup_09_horizon_2027_2030.svg" alt="2026-2030 Horizon Curve" />
   </div>
 
-  <h2>New Deterministic Zero-GPU Vertical SOTA Verification Results</h2>
+  <h2>Measured Laptop Verification Results Across Six Verticals</h2>
   <ul>{lab_bullets}</ul>
 
   <h2>Our Unique Value Proposition: 5-Stage Evidence-First Operating Loop</h2>

@@ -4,7 +4,7 @@
   "slug": "deck-06-investor-and-enterprise-commercial-strategy",
   "north_star_id": "atlas-os",
   "title": "Where Lasting Value Forms in Production AI",
-  "subtitle": "Why basic text generation is getting cheap, which bottlenecks hold enterprise budgets, and how to separate durable systems from empty claims.",
+  "subtitle": "Why basic text generation is getting cheap, which choke points hold company budgets, and how to separate durable systems from empty claims.",
   "audience": "Investors, Enterprise Buyers, Design Partners & Community Leaders",
   "duration_min": 25,
   "slide_count": 12,
@@ -16,12 +16,12 @@
       "number": 1,
       "layout": "title",
       "kicker": "Enterprise & Investor Briefing",
-      "title": "Lasting Enterprise Value Shifts From Text Generation to Bottleneck Removal",
-      "subtitle": "*Enterprise & Investor Briefing*",
+      "title": "Lasting Company Value Shifts From Text Generation to Slowest step Removal",
+      "subtitle": "*Company & Investor Briefing*",
       "bullets": [
-        "Maps the six physical and logical bottlenecks that decide whether an AI system works in production.",
+        "Maps the six physical and logical choke points that decide whether an AI system works in production.",
         "Pairs every technical claim with pinned public sources and repeatable laptop checks.",
-        "Shows where enterprise budgets flow as raw text generation becomes cheap.",
+        "Shows where company budgets flow as raw text generation becomes cheap.",
         "All claims remain draft analyses awaiting human review before external citation."
       ],
       "visual": {
@@ -35,7 +35,7 @@
       "number": 2,
       "layout": "problem",
       "kicker": "The problem for buyers",
-      "title": "Why Do Enterprise AI Pilots Stall Between Demo and Production?",
+      "title": "Why Do Company AI Pilots Stall Between Demo and Production?",
       "subtitle": "*The Core Buyer Pain*",
       "bullets": [
         "Why pilots stall: leaders read contradictory summaries with no source hashes and no tests that prove it wrong.",
@@ -93,9 +93,9 @@
       "title": "Verified Causes and Tests That Prove Claims Wrong Replace Unchecked AI Dashboards",
       "subtitle": "*What Exists Today*",
       "bullets": [
-        "Nine plain-language whitepapers covering every major bottleneck, with 3-to-5-year outlooks and buyer maps.",
+        "Nine plain-language whitepapers covering every major slowest step, with 3-to-5-year outlooks and buyer maps.",
         "Eight presentation briefings exported as 16:9 PDF and editable PowerPoint decks.",
-        "Interactive zero-GPU laptop simulations and a live community review workflow connected to a fast live tool connection backend."
+        "Interactive laptop simulation laptop simulations and a live community review workflow connected to a fast live tool connection backend."
       ],
       "visual": {
         "kind": "iso25d_pillar",
@@ -108,7 +108,7 @@
       "number": 6,
       "layout": "north_stars",
       "kicker": "Five product lines",
-      "title": "Five Product Categories Map Directly to Distinct Enterprise Budgets",
+      "title": "Five Product Categories Map Directly to Distinct Company Budgets",
       "subtitle": "*Five Commercial Platform Lines*",
       "bullets": [
         "AtlasOS: source-hashed research briefs held for human review to stop unverified claim drift.",
@@ -131,7 +131,7 @@
       "subtitle": "*Five-Year Industry Outlook (Planning Estimate)*",
       "bullets": [
         "2027–2028 shift (Planning estimate): buyers stop competing on chat quality alone and fund pass-fail checkers, memory-saving serving, and tool locks.",
-        "2028–2030 bottleneck (Planning estimate): checking multi-step work, data-centre electric power, and safe physical contact become primary limits.",
+        "2028–2030 slowest step (Planning estimate): checking multi-step work, data-centre electric power, and safe physical contact become primary limits.",
         "Permanent limits: missing facts cannot be guessed back, moving bytes costs energy, and loose scores get gamed under heavy search."
       ],
       "visual": {
@@ -218,10 +218,10 @@
       "number": 12,
       "layout": "qa",
       "kicker": "Next Steps",
-      "title": "Pick One Binding Bottleneck and Test the Mechanism Yourself",
+      "title": "Pick One Binding Slowest step and Test the Mechanism Yourself",
       "subtitle": "*Call to Action*",
       "bullets": [
-        "Pick the single bottleneck costing your team the most engineering time or cloud spend today.",
+        "Pick the single slowest step costing your team the most engineering time or cloud spend today.",
         "Run the matching laptop simulation locally with `python3 labs/run_all_labs.py` (no GPU required).",
         "Join public human review, or start a private pilot using your own internal engineering documents."
       ],
@@ -230,7 +230,7 @@
         "key": "geometry-invariants-and-scientific-discovery"
       },
       "timing_min": 2.5,
-      "speaker_notes": "Close with one clear action for each audience: engineering leaders can test one bottleneck locally, and investors can inspect the live platform end-to-end."
+      "speaker_notes": "Close with one clear action for each audience: engineering leaders can test one slowest step locally, and investors can inspect the live platform start to finish."
     }
   ],
   "sources": [

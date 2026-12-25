@@ -30,7 +30,7 @@ review_status: draft_awaiting_meaning_review
 
 ---
 
-# All 95 Frontier Subtopics and 582 Course Briefs Hit the Same Six Hard Walls
+# Tracked areas and first-principles course derivations Hit the Same Six Hard Walls
 
 Every problem across **582** course briefs and **95** frontier subtopics hits one of six limits:
 
@@ -137,22 +137,22 @@ Every one of our **95** frontier subtopics separates three distinct viewpoints:
 
 1. **Academia:** What proof or negative result sets the hard ceiling?
 2. **Industrial Labs:** What model, chip, or checker recipe is moving the frontier?
-3. **Industry:** Where does it break on latency, cost, drift, or missing tests?
+3. **Industry:** Where does it break on wait time, cost, drift, or missing tests?
 4. **Gap Diagnosis:** Exact mismatch between lab demos and real-world limits.
 
-**Current Maturity Across 95 Subtopics:**
+**Current Maturity Across tracked areas:**
 `deploying` (32) · `inflecting` (28) · `emerging` (18) · `bottlenecked` (15) · `maturing` (2)
 
 <!-- Speaker Notes: Never let one group speak for all three. Academic proofs mark hard ceilings, lab recipes show what works under clean checks, and industry deployments show where cost and drift actually bite. -->
 
 ---
 
-# Five Governed Layers Connect Pinned Research Evidence to Fail-Closed Hardware Execution
+# Five Governed Layers Connect Pinned Research Evidence to Stop-on-error Hardware Execution
 
-1. **Evidence-Pinned Studio:** Anchors every course principle and frontier briefing to verified primary sources.
-2. **Reproducible Laptop Experiments:** Fast CPU scripts test each arithmetic and physical mechanism deterministically.
-3. **RooflineOS Hardware Plane:** Compiles plans against real chip limits (`?handoff_b64=`) with fail-closed preflight checks.
-4. **Canary Rollback:** Automatically restores the prior serving policy if live wait time breaches its cap.
+1. **Signal-Desk Studio:** Pins first-principles course derivations and tracked areas to exact SHA-256 hashes.
+2. **local laptop Labs (reproducible local checks):** Fast CPU scripts test each arithmetic mechanism repeatably.
+3. **RooflineOS Hardware Plane:** Compiles plans against real chip limits (`?handoff_b64=`) with stop-on-error pre-launch checks.
+4. **Small-test undo:** Automatically restores the prior serving policy if live wait time breaches its cap.
 5. **Human Review Gate (`/blind`):** Runtime drift (`?drift_b64=`) routes back to an independent human reviewer.
 
 <!-- Speaker Notes: The research atlas connects directly to the hardware compiler and back to the blind human review queue over signed, inspectable contracts. -->
@@ -176,8 +176,8 @@ Every one of our **95** frontier subtopics separates three distinct viewpoints:
 - **Who Pays:** Cloud chip fleets, software engineering teams, industrial robotics cells, and regulated firms needing auditable proof.
 - **Plain Unit Economics:** Suppose a team runs `10` million requests monthly at `$0.02` each (`$200,000` per month); cutting wire data `4x` saves up to `$150,000` monthly.
 - **Build vs. Buy:** Commodity text models become cheap utilities; durable value sits in strict domain checkers, failure logs, and permission locks.
-- **Open vs. Proprietary Moats:** Open stored numbers spread quickly; proprietary moats hold in private edge-case recovery data and verified test harnesses.
-- **Concrete Product Wedges:** Automated test-suite builders, chip placement compilers, force-capped workcell controllers, and SHA-256 audit ledgers.
+- **Open vs. Proprietary Moats:** Open stored numbers spread quickly; proprietary moats hold in private edge-case recovery data and verified test test setups.
+- **Concrete Product Wedges:** Automated test-suite builders, chip placement compilers, force-capped workcell controllers, and SHA-256 audit signed record books.
 
 <!-- Speaker Notes: Durable commercial value does not sit in wrapping generic chat models. It sits wherever a buyer pays to cross one of the six walls: cutting serving wire cost, building strict domain checkers, or logging rare recovery data. -->
 
@@ -185,9 +185,9 @@ Every one of our **95** frontier subtopics separates three distinct viewpoints:
 
 # What These Numbers Do Not Prove Yet — And Where Human Review Gates Every Claim
 
-- **No Human-Approved Production Claims Yet (`claims_allowed: false`):** All 95 subtopics and 582 course briefs remain gated until independent human review in `/blind`.
+- **No Human-Approved Production Claims Yet (`claims_allowed: false`):** Tracked areas and first-principles course derivations remain gated until independent human review in `/blind`.
 - **No Measured Live GPU Cluster Benchmarks:** All chip utilization figures come from pinned catalog specs and analytical math, not an attached GPU cluster.
 - **No Production Identity Provider Connected:** External OIDC/JWKS sign-in remains on explicit `HOLD`.
 - **Every Number Is Auditable:** Pinned to `frontier-landscape.json`, `course-constellation.json`, and `vision-map.json`.
 
-<!-- Speaker Notes: Always end a technical talk by stating clearly what the evidence does not prove. Software readiness, deterministic math, and clear everyday briefs are complete; live external hardware, identity, and human sign-off stay honestly marked HOLD until attached. Thank you. -->
+<!-- Speaker Notes: Always end a technical talk by stating clearly what the evidence does not prove. Software readiness, exact, repeatable math, and clear everyday briefs are complete; live external hardware, identity, and human sign-off stay honestly marked HOLD until attached. Thank you. -->

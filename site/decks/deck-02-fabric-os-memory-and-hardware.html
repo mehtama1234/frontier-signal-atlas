@@ -91,7 +91,7 @@
   <details class="dv-notes"><summary>Speaker notes</summary><p>State clearly that every number here comes from a small laptop simulation of a chip, not a measurement of live data-center hardware. Anyone can rerun <code>python3 labs/run_all_labs.py</code> to reproduce these exact numbers.</p></details>
 </section><section class="dv-slide" id="s7" aria-labelledby="s7-h" data-slide>
   <div class="dv-slide__text">
-    <p class="hk-kicker"><span>System design</span><span>7 / 11</span></p>
+    <p class="hk-kicker"><span>Architecture</span><span>7 / 11</span></p>
     <h2 id="s7-h" class="dv-h">FabricOS Schedules Serving Around Memory Speed and Safe Logs</h2>
     <p class="dv-sub">*Platform Design*</p>
     <ul class="dv-points"><li>Live workspace views cover the fabric planner, laptop labs, and production operations.</li><li>This avoids buying faster math chips while single-user writing still stalls on memory wires.</li><li>Near-term engineering plan: test traffic-aware routing, shared prompt notes, and safe majority-vote handoffs in the Fabric planner within two weeks.</li></ul>
@@ -118,7 +118,7 @@
   <rect x="334" y="20" width="286" height="210" rx="8" fill="var(--rust)" fill-opacity="0.09" stroke="var(--rust)" stroke-width="1.6"/>
   <text x="350" y="46" font-size="11" font-weight="700" fill="var(--rust)" font-family="var(--font-mono)">DIRECT FIX · CHECKED &amp; SAFE</text>
   <line x1="350" y1="56" x2="604" y2="56" stroke="var(--line)"/>
-  <text x="350" y="84" font-size="12" font-weight="700" fill="var(--ink)" font-family="var(--font-ui)">✓  Matches fix to the exact slowest step</text>
+  <text x="350" y="84" font-size="12" font-weight="700" fill="var(--ink)" font-family="var(--font-ui)">✓  Matches fix to the exact bottleneck</text>
   <text x="350" y="118" font-size="12" font-weight="700" fill="var(--ink)" font-family="var(--font-ui)">✓  Uses pass-fail tests &amp; hard tool locks</text>
   <text x="350" y="152" font-size="12" font-weight="700" fill="var(--ink)" font-family="var(--font-ui)">✓  Logs both passes and failures</text>
   <text x="350" y="186" font-size="12" font-weight="700" fill="var(--ink)" font-family="var(--font-ui)">✓  Backed by public data &amp; human checks</text>

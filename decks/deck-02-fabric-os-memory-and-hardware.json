@@ -43,7 +43,7 @@
       "subtitle": "*The Memory-Wire speed Bottleneck*",
       "bullets": [
         "Most of the chip's math circuits wait idle while numbers travel from main memory.",
-        "Buying faster math circuits does not help a chip whose bottleneck sits on the memory wires.",
+        "Buying faster math circuits does not help a chip whose slowest step sits on the memory wires.",
         "Shrinking the size of each stored number or sharing one memory trip across a group of users directly cuts the wait."
       ],
       "visual": {
@@ -189,7 +189,7 @@
       "bullets": [
         "**2027–2028:** Splitting question reading from word writing, sharing saved prompt notes, and defaulting to compact 4-bit numbers become standard practice.",
         "**2028–2030:** As single-chip math speeds up, wires between chips, rack cooling, and electrical grid power become the next capacity ceiling.",
-        "**Likely buyers:** Cloud providers, high-traffic AI app companies, device makers, and enterprise platform teams cutting monthly GPU bills.",
+        "**Likely buyers:** Cloud providers, high-traffic AI app companies, device makers, and company platform teams cutting monthly GPU bills.",
         "**Market structure:** Untuned GPU rental makes cheap to copy, while memory-aware routers, shared context engines, and chip compilers hold value."
       ],
       "visual": {

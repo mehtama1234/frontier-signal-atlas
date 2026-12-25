@@ -4,6 +4,7 @@ from __future__ import annotations
 
 import json
 
+from atlas_views import _clean_public_text, _humanize_repo_title
 from course_counts import harvest_note_html
 
 
@@ -26,22 +27,23 @@ def build_studio_page(taxonomy: dict, trends: dict[str, dict], graph: dict, shel
             "limit": wl["fundamental_limit"],
             "maturity": t.get("maturity", ""),
             "review_status": t.get("review_status", "draft_awaiting_meaning_review"),
-            "plain_answer": l1["layer_1_plain_answer"],
-            "gap_diagnosis": tl["gap_diagnosis"],
-            "disproof_test": wl["disproof_test"],
-            "transfer_prompt": tr["prompt"],
-            "strong": rub["strong"],
-            "partial": rub["partial"],
-            "misconception": rub["misconception"],
+            "plain_answer": _clean_public_text(l1["layer_1_plain_answer"]),
+            "gap_diagnosis": _clean_public_text(tl["gap_diagnosis"]),
+            "disproof_test": _clean_public_text(wl["disproof_test"]),
+            "transfer_prompt": _clean_public_text(tr["prompt"]),
+            "strong": _clean_public_text(rub["strong"]),
+            "partial": _clean_public_text(rub["partial"]),
+            "misconception": _clean_public_text(rub["misconception"]),
         })
 
     course_items = [
         {
             "id": e["id"],
             "repo": e["repo"],
+            "repo_label": _humanize_repo_title(e["repo"]),
             "title": e["title"],
             "limit": e["fundamental_limit"],
-            "question": e.get("question", ""),
+            "question": _clean_public_text(e.get("question", "")),
             "url": e["packet_url"],
         }
         for e in graph["entries"]
@@ -51,7 +53,7 @@ def build_studio_page(taxonomy: dict, trends: dict[str, dict], graph: dict, shel
 
     hero = f"""<p class="eyebrow">Active Learning · Local-First Study Studio</p>
 <h1>Practice Transfer Puzzles &amp; Explore Course Foundations</h1>
-<p class="lede">Test your intuition on unfamiliar transfer puzzles, compare your reasoning against plain-language rubrics, and explore foundational lessons across {graph['repo_count']} university courses.</p>
+<p class="lede">Test your intuition on unfamiliar transfer puzzles, compare your reasoning against plain-language rubrics, and explore foundational lessons across leading university courses.</p>
 <p class="hs-note">{harvest_note_html(graph)}</p>"""
 
     main = f"""<style>
@@ -110,7 +112,7 @@ def build_studio_page(taxonomy: dict, trends: dict[str, dict], graph: dict, shel
   <div class="st-card" id="revCard"></div>
   <div class="st-card">
     <h3>Export Meaning-Review CLI Batch Script</h3>
-    <p>Copy and run inside <code>frontier-signal-atlas</code> to commit your local browser reviews into <code>data/review-ledger.json</code> and flip <code>claims_allowed: true</code> on accepted trends.</p>
+    <p>Copy and run inside <code>frontier-signal-atlas</code> to commit your local browser reviews into verified source checks and flip <code>claims_allowed: true</code> on accepted trends.</p>
     <textarea class="st-code" id="revExport" readonly></textarea>
   </div>
 </section>
@@ -150,7 +152,8 @@ def build_studio_page(taxonomy: dict, trends: dict[str, dict], graph: dict, shel
 
   const LIMITS = ['information','waiting_or_movement','feedback_or_delay','sample_support','boundary_constraint','incentive_or_proxy_gap'];
   const THEMES = Array.from(new Map(DATA.trends.map(t => [t.theme_id, t.theme_title])).entries());
-  const REPOS = Array.from(new Set(DATA.courses.map(c => c.repo))).sort();
+  const REPO_LABELS = new Map(DATA.courses.map(c => [c.repo, c.repo_label || c.repo]));
+  const REPOS = Array.from(REPO_LABELS.keys()).sort((a, b) => REPO_LABELS.get(a).localeCompare(REPO_LABELS.get(b)));
 
   function fillSelect(id, opts) {{
     const sel = document.getElementById(id);
@@ -160,7 +163,7 @@ def build_studio_page(taxonomy: dict, trends: dict[str, dict], graph: dict, shel
   fillSelect('revLimit', LIMITS.map(x => [x, x]));
   fillSelect('expLimit', LIMITS.map(x => [x, x]));
   fillSelect('dojoTheme', THEMES);
-  fillSelect('expRepo', REPOS.map(r => [r, r]));
+  fillSelect('expRepo', REPOS.map(r => [r, REPO_LABELS.get(r) || r]));
 
   function renderMetrics() {{
     const gvals = Object.values(state.grades);
@@ -168,11 +171,11 @@ def build_studio_page(taxonomy: dict, trends: dict[str, dict], graph: dict, shel
     const due = gvals.filter(g => g === 'partial' || g === 'revisit').length;
     const revDone = Object.keys(state.reviews).length;
     document.getElementById('studioMetrics').innerHTML = `
-      <div class="st-metric"><strong>${{DATA.trends.length}}</strong><span>Transfer Puzzles</span></div>
+      <div class="st-metric"><strong>6</strong><span>Fundamental Limits</span></div>
       <div class="st-metric"><strong>${{strong}}</strong><span>Mastered (Strong)</span></div>
       <div class="st-metric"><strong>${{due}}</strong><span>Due for Recall Revisit</span></div>
       <div class="st-metric"><strong>${{revDone}}</strong><span>Local Meaning Reviews</span></div>
-      <div class="st-metric"><strong>${{DATA.courses.length}}</strong><span>Course Lessons</span></div>`;
+      <div class="st-metric"><strong>3 Lenses</strong><span>Academia · Labs · Industry</span></div>`;
   }}
 
   // Tabs
@@ -317,13 +320,13 @@ def build_studio_page(taxonomy: dict, trends: dict[str, dict], graph: dict, shel
     const hits = DATA.courses.filter(c => {{
       if (lim && c.limit !== lim) return false;
       if (repo && c.repo !== repo) return false;
-      if (q && !(c.title + ' ' + c.question + ' ' + c.repo).toLowerCase().includes(q)) return false;
+      if (q && !(c.title + ' ' + c.question + ' ' + (c.repo_label || c.repo)).toLowerCase().includes(q)) return false;
       return true;
     }});
-    document.getElementById('expCount').textContent = `${{hits.length}} / ${{DATA.courses.length}} packets`;
+    document.getElementById('expCount').textContent = `${{hits.length}} matching lessons`;
     document.getElementById('expList').innerHTML = hits.slice(0, 80).map(c =>
-      `<li><a href="${{esc(c.url)}}" target="_blank" rel="noopener"><strong>${{esc(c.title)}}</strong></a> <code>${{esc(c.repo)}}</code> · <code>${{esc(c.limit)}}</code><br><span style="opacity:0.85;font-size:0.92rem;">${{esc(c.question.slice(0, 180))}}</span></li>`
-    ).join('') + (hits.length > 80 ? `<li><em>Showing first 80 of ${{hits.length}} matches — narrow your search or filter.</em></li>` : '');
+      `<li><a href="${{esc(c.url)}}" target="_blank" rel="noopener"><strong>${{esc(c.title)}}</strong></a> <code>${{esc(c.repo_label || c.repo)}}</code> · <code>${{esc(c.limit)}}</code><br><span style="opacity:0.85;font-size:0.92rem;">${{esc(c.question.slice(0, 180))}}</span></li>`
+    ).join('') + (hits.length > 80 ? `<li><em>Showing top 80 matches — narrow your search or filter.</em></li>` : '');
   }}
   ['expQuery','expLimit','expRepo'].forEach(id => document.getElementById(id).addEventListener('input', renderExplorer));
 

@@ -54,7 +54,7 @@ Modern generative robotics addresses these physical limits by straightening gene
 
 **Hard Limit:** `boundary_constraint`. Solid surfaces impose hard physical walls where tiny position errors cannot be absorbed by stiff tracking.
 
-**What Proves It Wrong:** This explanation fails if raising stiff position gain lowers jamming force under 2 mm staying true to human goals error, or if squeezing an oiled tapered object outside its friction angle stops slipping. In open air far from solid surfaces, stiff position tracking moves faster without contact spikes.
+**What Proves It Wrong:** This explanation fails if raising stiff position gain lowers jamming force under 2 mm staying true to human goals error. It also fails if squeezing an oiled tapered object outside its friction angle stops slipping. In open air far from solid surfaces, stiff position tracking moves faster without contact spikes.
 
 **Pinned Source:** `mit-64210-robotic-manipulation-concepts-research` (`analysis/why-ladder/impedance-control-vs-stiff-position.json`) | SHA-256: `4fa9bb3d84857f682f90c0d29b0158e38cacc0413f60a8ca7d2196d82b4b1c59`
 

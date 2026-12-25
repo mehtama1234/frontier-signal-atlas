@@ -202,8 +202,8 @@
       "title": "Reproducing the Evidence and Running Human Review",
       "subtitle": "*Practical Next Steps*",
       "bullets": [
-        "Read the companion whitepaper on verifiable reasoning and data flywheels.",
-        "Inspect the 8 pinned trend packets and 6 pinned paper findings.",
+        "Read the companion whitepaper on verifiable reasoning and data self-feeding loops.",
+        "Inspect the tracked failure modes packets and primary papers findings.",
         "Run the verifiable-reasoning laptop simulation on your own machine with no graphics card needed.",
         "Complete human check in the checklist before publishing or citing any claim."
       ],

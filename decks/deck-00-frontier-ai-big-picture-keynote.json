@@ -304,8 +304,8 @@
       "title": "Six Questions to Diagnose Any AI Plan Before Building",
       "subtitle": "*Key Takeaway*",
       "bullets": [
-        "Name the real bottleneck: missing facts, memory speed, feedback delay, sample gaps, hard safety rules, or loose graders.",
-        "Match the fix directly to that bottleneck instead of defaulting to a larger base model.",
+        "Name the real slowest step: missing facts, memory speed, feedback delay, sample gaps, hard safety rules, or loose graders.",
+        "Match the fix directly to that slowest step instead of defaulting to a larger base model.",
         "Require an exact pass-or-fail test and a hard tool permission boundary before touching live systems.",
         "Log every failed run so real-world mistakes strengthen the next version."
       ],
