@@ -20,7 +20,7 @@ When every agent adjusts its price or choice by watching its neighbors, small ra
 
 - **Why It Is a Problem:** When thousands of automated pricing, trading, or routing programs react to each other at computer speed, rules that look safe for one program alone can trigger sudden jams, sharp price crashes, or quiet price fixing.
 - **Why It Is Hard:** Testing one program alone in a quiet test room hides group tipping points. When many programs share the same base weights or react to delayed market numbers, their moves line up and amplify small shocks.
-- **What Works Today:** Setting clear market rules, held deposits, speed limits, and automatic pause switches aligns each program's gain with group stability. Testing whole groups together exposes sudden tipping points before live money or services are at risk.
+- **What Works Today:** Setting clear market rules, held deposits, speed limits. Also, automatic pause switches aligns each program's gain with group stability. Testing whole groups together exposes sudden tipping points before live money or services are at risk.
 
 ## 3. Five Whys: From Individually Optimal Bots Down to Coupled Feedback Delays
 *Tracing how fast mutual reactions turn minor noise into system-wide instability.*

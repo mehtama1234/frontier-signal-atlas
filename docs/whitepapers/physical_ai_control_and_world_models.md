@@ -65,7 +65,7 @@ Five hard walls govern every physical AI system:
 
 ### Skipping Live Video Rendering Cuts Robot Reaction Time From 810 ms to 190 ms Before Cups Drop
 
-- **Why It Is a Problem:** Pure action-only programs need costly human teleoperation. Conversely, full video simulators wait `810 ms` to render future frames before each joint move—longer than the `140 ms` it takes a slipping mug to drop `10 cm`.
+- **Why It Is a Problem:** Pure action-only programs need costly human human remote control. Conversely, full video simulators wait `810 ms` to render future frames before each joint move—longer than the `140 ms` it takes a slipping mug to drop `10 cm`.
 - **What Physically Changes & Why It Works:** World-Action Models co-train future 3D/video prediction and motor outputs on one shared set of stored numbers. During live execution, they skip visual rendering and output motor moves directly. Shared video training transfers object motion and contact physics into the stored numbers. Meanwhile, skipping live rendering cuts wait time from `810 ms` down to `190 ms`.
 - **Hard Limit:** **Waiting or Movement (`waiting_or_movement`).** Physical robots run on strict millisecond clocks. Waiting `810 ms` breaks timing caps, yet skipping visual lookahead fails when multi-step obstacle planning is required.
 - **What Proves It Wrong:** Suppose skipping live visual rollout drops success to an action-only baseline on novel objects, or `810 ms` planning beats `190 ms` control on fast catches. Then decoupling fails.
@@ -108,7 +108,7 @@ Industrial and vehicle buyers pay for uptime, cycle speed, and hard safety caps 
 
 - **Who Pays:** Warehouse fulfillment centers, automotive assembly lines, semiconductor handling fabs, and autonomous vehicle validation teams.
 - **Unit Economics in Plain Numbers:** Suppose `1` automated factory workcell stops `2` hours per week from dropped or misaligned parts at `$2,500` per downtime hour (`$260,000` per year). Cutting reaction delay from `810 ms` to `190 ms` and adding off-path recovery training that cuts downtime in half saves `$130,000` per year per cell. Across `20` cells, that equals `$2,600,000` per year.
-- **Where Durable Value Sits (Build vs. Buy, Open vs. Proprietary):** Open video generators and base control code spread rapidly. Durable moats sit in real contact-force logs, off-track recovery teleoperation datasets. Also, certified force-capped safety envelopes.
+- **Where Durable Value Sits (Build vs. Buy, Open vs. Proprietary):** Open video generators and base control code spread rapidly. Durable moats sit in real contact-force logs, off-track recovery human remote control datasets. Also, certified force-capped safety envelopes.
 - **Concrete Product Wedges:**
   1. **Fast Direct Workcell Controllers:** Sub-`200 ms` motor controllers trained on shared video physics with hard joint-force caps.
   2. **Off-Path Recovery Capture Rigs:** Hardware and software that systematically record human steering-back moves `10 cm` off center.

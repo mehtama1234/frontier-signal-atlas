@@ -16,7 +16,7 @@ claims_allowed: false
 
 **The Question:** Why do fast computer chips spend most of their time waiting when writing one word at a time?
 
-Doing math inside a chip is fast, while hauling stored numbers over wires from main memory is slow. When a chip writes one word at a time, it spends almost every beat waiting on that memory trip instead of doing math. Splitting reading from writing and grouping work into a batch cuts wasted waiting.
+Doing math inside a chip is fast. Meanwhile, hauling stored numbers over wires from main memory is slow. When a chip writes one word at a time, it spends almost every beat waiting on that memory trip instead of doing math. Splitting reading from writing and grouping work into a batch cuts wasted waiting.
 
 ## Memory Bandwidth — Not Arithmetic Speed — Sets Live Inference Cost
 <!-- section:diagnosis -->
@@ -24,7 +24,7 @@ Doing math inside a chip is fast, while hauling stored numbers over wires from m
 
 - **Why It Is a Problem:** Modern computer chips can multiply billions of numbers in a split second, yet answering one person still feels slow and expensive. Most of the chip's math circuits sit idle while waiting for numbers to arrive.
 - **Why It Is Hard:** Writing each new word forces the chip to pull billions of stored numbers and past conversation notes across narrow wires from main memory. Adding faster math circuits does not speed up a chip that spends its time waiting for data to travel over wires.
-- **What Works Today:** Storing numbers with fewer digits, packing saved conversation notes tightly, separating reading a question from writing one word at a time, and grouping many users together cuts the bytes moved per word. Once fewer bytes cross the wire per math step, the chip's math circuits stay busy.
+- **What Works Today:** Storing numbers with fewer digits, packing saved conversation notes tightly, separating reading a question from writing one word at a time. Also, grouping many users together cuts the bytes moved per word. Once fewer bytes cross the wire per math step, the chip's math circuits stay busy.
 
 ## Five Whys: From Slow Replies Down to Wire Bandwidth Physics
 <!-- section:whys -->

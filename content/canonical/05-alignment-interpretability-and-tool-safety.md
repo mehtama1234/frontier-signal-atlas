@@ -24,7 +24,7 @@ Reading hidden patterns inside a model can spot strange behavior early, yet it s
 
 - **Why It Is a Problem:** An assistant that sounds polite in chat can still leak private data, follow hidden text traps, or take risky shortcuts once given access to email, databases, or payments. Polite wording does not prove safe action under attack.
 - **Why It Is Hard:** Training on human approval scores teaches a program what looks helpful, not what stays safe when an attacker hides commands inside outside text. Worse, a single text program mixes outside data and trusted commands in the exact same stream of words.
-- **What Works Today:** Keeping outside text separate from tool permissions, checking internal decision paths for hidden shortcuts, and requiring human sign-off on high-impact actions builds layered safety. Even if the text layer is tricked, the permission lock still holds.
+- **What Works Today:** Keeping outside text separate from tool permissions, checking internal decision paths for hidden shortcuts. Also, requiring human sign-off on high-impact actions builds layered safety. Even if the text layer is tricked, the permission lock still holds.
 
 ## Five Whys: From Polite Chatbots Down to Hard Boundary Constraints
 <!-- section:whys -->

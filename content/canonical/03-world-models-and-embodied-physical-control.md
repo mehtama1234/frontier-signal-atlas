@@ -16,15 +16,15 @@ claims_allowed: false
 
 **The Question:** Why do stiff robots jam and long imaginary plans crash when a tiny bump happens in the real world?
 
-A stiff arm turns a tiny position mismatch into a huge crash force, while a soft spring absorbs the bump. In the same way, planning too many steps ahead with a slightly imperfect mental model lets tiny errors pile up into huge drift. Pairing soft contact with a short, fast horizon keeps control steady.
+A stiff arm turns a tiny position mismatch into a huge crash force. Meanwhile, a soft spring absorbs the bump. In the same way, planning too many steps ahead with a slightly imperfect mental model lets tiny errors pile up into huge drift. Pairing soft contact with a short, fast horizon keeps control steady.
 
 ## Millimeter Contact Errors Turn Rigid Plans Into Immediate Jams
 <!-- section:diagnosis -->
 *Why video generators lose object permanence behind corners and miss friction, weight, and stiffness.*
 
 - **Why It Is a Problem:** Video programs can draw scenes that look real for two seconds, yet objects vanish behind corners and robot arms hit tables when they act in the real world. Realistic pictures do not guarantee safe physical motion.
-- **Why It Is Hard:** Real objects obey strict solid contact, gravity, and force limits that cannot be averaged away. Small prediction mistakes add up step by step and push a moving arm past a hard safety limit before a slow planner can react.
-- **What Works Today:** Keeping a steady 3D map of where solid objects sit, checking predicted frames against real camera views, and placing hard force limits around every robot command stops drift from turning into a crash. The planner looks ahead while physical safety limits block any unsafe move.
+- **Why It Is Hard:** Real objects obey strict solid contact, gravity. Also, force limits that cannot be averaged away. Small prediction mistakes add up step by step and push a moving arm past a hard safety limit before a slow planner can react.
+- **What Works Today:** Keeping a steady 3D map of where solid objects sit, checking predicted frames against real camera views. Also, placing hard force limits around every robot command stops drift from turning into a crash. The planner looks ahead while physical safety limits block any unsafe move.
 
 ## Five Whys: From Pretty Video Demos Down to Delayed Feedback and Contact Physics
 <!-- section:whys -->

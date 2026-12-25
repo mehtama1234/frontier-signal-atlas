@@ -9,9 +9,9 @@
 
 **Why do teams with huge data logs and fast servers still mistake coincidence for cause, overreact to small groups, and corrupt shared records when a network link drops?**
 
-- **Why the problem exists:** Recorded logs mix real causes with hidden outside factors, small customer groups swing wildly by pure chance, and separate servers cannot tell a slow partner from a dead one when messages stop arriving.
-- **Why naive fixes fail:** Collecting more rows from the same biased logs only makes the wrong answer look more certain, treating every small-group average at face value triggers false alarms, and letting cut-off servers accept updates creates conflicting histories.
-- **What fundamental limit governs it:** **Missing information** (`information`). No extra computing power can recover causal proof that was never measured or shared agreement that never crossed a broken wire; teams must run controlled change tests, pool noisy slices toward the group average, and require a strict majority of servers to agree before saving any state.
+- **Why the problem exists:** Recorded logs mix real causes with hidden outside factors, small customer groups swing wildly by pure chance. Also, separate servers cannot tell a slow partner from a dead one when messages stop arriving.
+- **Why naive fixes fail:** Collecting more rows from the same biased logs only makes the wrong answer look more certain, treating every small-group average at face value triggers false alarms. Also, letting cut-off servers accept updates creates conflicting histories.
+- **What fundamental limit governs it:** **Missing information** (`information`). No extra computing power can recover causal proof that was never measured or shared agreement that never crossed a broken wire. teams must run controlled change tests, pool noisy slices toward the group average. Also, require a strict majority of servers to agree before saving any state.
 
 ## 1. Covered Frontier Trends (3-Lens Triangulation)
 
@@ -22,9 +22,9 @@
 - **Maturity:** `deploying` | **Limit:** `information` | **Pinned Source:** `david-mackay-information-theory-concepts-research/analysis/why-ladder/shannon-source-coding-limit.json` (`sha256:8e304f73bfae`)
 - **Academia:** David MacKay's ITILA and Stanford CS336 (Spring 2026) prove that next-token cross-entropy loss is literally average compressed message length: Shannon entropy sets the unbreakable floor and KL divergence measures exact extra bits wasted by model mismatch.
 - **Industrial Lab:** Pretraining labs evaluate tokenizers by bytes-per-token fertility and treat frontier language modeling as universal lossless compression across text, code, and multimodal streams.
-- **Industry:** Production large language model teams routinely overlook tokenizer mismatch on non-English languages, JSON, and domain logs—paying 2x–4x extra inference tokens and latency purely from poor coding efficiency.
-- **Gap Diagnosis:** Teams treat cross-entropy as an abstract ML score and tokenization as a minor preprocessing detail, whereas MacKay's coding theorem proves every extra bit of mismatch translates directly into sequence length, memory, and dollar cost.
-- **Disproof Test:** Falsified if any lossless tokenizer or language model compresses uniformly random bytes below raw fixed-width length without collisions.
+- **Industry:** Production large language model teams routinely overlook word-piece splitter mismatch on non-English languages, JSON, and domain logs—paying 2x–4x extra inference tokens and latency purely from poor coding efficiency.
+- **Gap Diagnosis:** Teams treat cross-entropy as an abstract ML score and splitting text into word pieces as a minor preprocessing detail, whereas MacKay's coding theorem proves every extra bit of mismatch translates directly into sequence length, memory, and dollar cost.
+- **Disproof Test:** Falsified if any lossless word-piece splitter or language model compresses uniformly random bytes below raw fixed-width length without collisions.
 
 #### Convex Duality Certificates, KKT Slackness & Log-Barrier Paths (`analysis/trends/convex-duality-certificates-and-interior-point.json`)
 - **Maturity:** `deploying` | **Limit:** `boundary_constraint` | **Pinned Source:** `stanford-ee364a-convex-optimization-concepts-research/analysis/why-ladder/lagrange-duality-and-slater.json` (`sha256:b54fe9279b31`)
@@ -36,7 +36,7 @@
 
 #### Causal DAGs, Collider Bias Traps & Hierarchical Partial Pooling (`analysis/trends/causal-dags-collider-traps-and-partial-pooling.json`)
 - **Maturity:** `deploying` | **Limit:** `sample_support` | **Pinned Source:** `statistical-rethinking-2026-concepts-research/analysis/why-ladder/fork-pipe-collider-confounds.json` (`sha256:a074cbcf5f03`)
-- **Academia:** Statistical Rethinking (2026 Edition) demonstrates that throwing all available covariates into a model invents fake associations whenever a shared effect (collider) is conditioned on, and that hierarchical partial pooling cuts small-group squared prediction error (MSE) dramatically.
+- **Academia:** Statistical Rethinking (2026 Edition) demonstrates that throwing all available covariates into a model invents fake associations whenever a shared effect (collider) is conditioned on. Also, that hierarchical partial pooling cuts small-group squared prediction error (MSE) dramatically.
 - **Industrial Lab:** Experimentation, evaluation, and clinical-AI labs adopt explicit causal DAGs before model fitting and multilevel shrinkage for multi-site / multi-benchmark evaluation slices.
 - **Industry:** Data-science and product-analytics teams repeatedly ship broken rankings and flawed A/B post-mortems by filtering on post-treatment outcomes (colliders) and overreacting to small-sample extreme stores or user cohorts.
 - **Gap Diagnosis:** Standard ML pipelines treat feature selection purely as 'add every column that boosts correlation,' directly violating causal graph rules and causing severe bias on interventional decisions.
@@ -55,10 +55,10 @@
 
 #### IO-Aware Kernels, Cache Tiling & Operator Fusion at the Roofline (`analysis/trends/io-aware-kernels-and-roofline-tiling.json`)
 - **Maturity:** `deploying` | **Limit:** `waiting_or_movement` | **Pinned Source:** `stanford-cs336-lm-from-scratch-concepts-research/analysis/why-ladder/flash-attention-tiling.json` (`sha256:d1dae4cc4f0a`)
-- **Academia:** Stanford CS336 (Spring 2026), CMU 10-714 (Fall 2026), and Stanford CS149 show that arithmetic intensity—not peak math operations per second (FLOPs)—governs modern AI kernel speed, motivating fast on-chip memory-tiled FlashAttention, cache-blocked GEMM, and elementwise operator fusion.
+- **Academia:** Stanford CS336 (Spring 2026), CMU 10-714 (Fall 2026). Also, Stanford CS149 show that arithmetic intensity—not peak math operations per second (FLOPs)—governs modern AI kernel speed, motivating fast on-chip memory-tiled FlashAttention, cache-blocked GEMM. Also, elementwise operator fusion.
 - **Industrial Lab:** AI compiler and kernel teams (Triton, FlashAttention-3/4, torch.compile, Cutlass) co-design fused tiled kernels and zero-copy strided views to eliminate slow round-trips to off-chip chip memory (main chip memory).
 - **Industry:** Serving teams cut GPU cluster bills by 2x–5x simply by replacing unfused eager PyTorch ops and naive O(N^2) attention with IO-aware fused kernels—without changing a single weight.
-- **Gap Diagnosis:** Practitioners still optimize raw math operation counts (FLOPs) on paper while ignoring off-chip memory (main chip memory) bytes moved; a layer with fewer math operations (FLOPs) that reads off-chip memory (main chip memory) twice often runs slower than a fused kernel that does more math inside fast on-chip fast on-chip memory.
+- **Gap Diagnosis:** Practitioners still optimize raw math operation counts (FLOPs) on paper while ignoring off-chip memory (main chip memory) bytes moved. a layer with fewer math operations (FLOPs) that reads off-chip memory (main chip memory) twice often runs slower than a fused kernel that does more math inside fast on-chip fast on-chip memory.
 - **Disproof Test:** If a fused kernel overflows per-thread registers or fast on-chip memory tile size, values spill back to slow memory and erase the speedup.
 
 #### Sharded State Parallelism, Amdahl Ceilings & Surface-to-Volume Locality (`analysis/trends/sharded-training-and-surface-to-volume-locality.json`)
@@ -69,11 +69,11 @@
 - **Gap Diagnosis:** Teams buy bigger GPU clusters before profiling serial fractions and network-to-compute ratios, hitting Amdahl's 10% serial wall (9.9x ceiling on 1,000 cores) immediately.
 - **Disproof Test:** If inter-node bandwidth drops below the layer's communication-to-compute ratio, overlapping fails and every GPU stalls waiting on all-gather packets.
 
-#### Quorum Consensus, Idempotency Keys & Linearizable Agent State (`analysis/trends/quorum-consensus-idempotency-and-agent-state.json`)
+#### Quorum Consensus, safe-retry protection Keys & Linearizable Agent State (`analysis/trends/quorum-consensus-idempotency-and-agent-state.json`)
 - **Maturity:** `inflecting` | **Limit:** `information` | **Pinned Source:** `mit-65840-distributed-systems-concepts-research/analysis/why-ladder/raft-majority-quorum-split-brain.json` (`sha256:311e8eda33b8`)
-- **Academia:** MIT 6.5840 (6.824) proves that unreliable networks make dropped requests indistinguishable from dropped replies—requiring majority quorums for split-brain safety, idempotency keys for safe retries, and 2PC/Raft for atomic multi-shard commits.
-- **Industrial Lab:** Agent-runtime teams (durable execution engines, MCP tool gateways) adopt idempotent tool-call keys and replicated state logs so long-running multi-step agents survive crashes without double-charging or corrupting state.
-- **Industry:** Production AI agents retrying timed-out billing, email, or ticket live tool connections without idempotency keys routinely execute duplicate side effects—repeating classic 1990s distributed-systems failures inside modern large language model loops.
+- **Academia:** MIT 6.5840 (6.824) proves that unreliable networks make dropped requests indistinguishable from dropped replies—requiring majority quorums for split-brain safety, safe-retry protection keys for safe retries, and 2PC/Raft for atomic multi-shard commits.
+- **Industrial Lab:** Agent-runtime teams (durable execution engines, MCP tool gateways) adopt safe to retry without repeating tool-call keys and replicated state logs so long-running multi-step agents survive crashes without double-charging or corrupting state.
+- **Industry:** Production AI agents retrying timed-out billing, email, or ticket live tool connections without safe-retry protection keys routinely execute duplicate side effects—repeating classic 1990s distributed-systems failures inside modern large language model loops.
 - **Gap Diagnosis:** Agent frameworks treat tool calls like reliable local Python functions and add naive retry loops, violating MIT 6.5840 at-most-once semantics and triggering duplicate external actions under network timeouts.
 - **Disproof Test:** If a server wipes its deduplication table after a crash before clients finish retrying, duplicate charges execute a second time.
 
@@ -93,8 +93,8 @@
 - **Measured Simulation Summary (`data/bet-results.json`):** Across 12 simulated releases with 10 small slices (n=6, true acc 82%), raw slice gating triggered 4/12 false rollbacks vs. 1/12 under hierarchical partial pooling (75% reduction).
 - **Kill-Criteria Check:** Pass: false-rollback reduction 75% exceeds 50% hypothesis bar without masking global regressions.
 
-### Roofline-Fused Kernel Serving Paired With Idempotent Quorum State for Fleet Agents (`analysis/bets/roofline-fused-serving-with-idempotent-quorum-state.json`)
+### Roofline-Fused Kernel Serving Paired With safe to retry without repeating Quorum State for Fleet Agents (`analysis/bets/roofline-fused-serving-with-idempotent-quorum-state.json`)
 - **Colliding Limits:** `waiting_or_movement` × `information` | **Benchmark Verdict:** `PROCEED`
-- **Hypothesis:** Co-designing IO-aware fused inference kernels (cutting off-chip memory, or main chip memory, waits) with an idempotent Raft-backed tool-execution ledger cuts end-to-end multi-step agent p99 latency by >35% while eliminating 100% of duplicate tool side effects under network retries.
-- **Measured Simulation Summary (`data/bet-results.json`):** Fused attention + idempotent Raft ledger cut step latency from 140 ms to 83 ms (40.7% faster) and eliminated all 17 duplicate external tool mutations under 15% packet drop.
+- **Hypothesis:** Co-designing IO-aware fused inference kernels (cutting off-chip memory, or main chip memory, waits) with an safe to retry without repeating Raft-backed tool-execution ledger cuts end-to-end multi-step agent p99 latency by >35% while eliminating 100% of duplicate tool side effects under network retries.
+- **Measured Simulation Summary (`data/bet-results.json`):** Fused attention + safe to retry without repeating Raft ledger cut step latency from 140 ms to 83 ms (40.7% faster) and eliminated all 17 duplicate external tool mutations under 15% packet drop.
 - **Kill-Criteria Check:** Pass: quorum commit overhead is 9.6% (<20% kill ceiling) with 0 duplicate side effects.

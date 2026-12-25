@@ -23,7 +23,7 @@ A tiny test slice swings wildly from pure chance, so reacting to every dip cause
 *Why tuning thresholds on small cohorts triggers expensive rollbacks and conflicting state.*
 
 - **Why It Is a Problem:** Live AI teams often mistake two things happening together for true cause and effect, tune fragile settings on noisy numbers, or corrupt shared records when network links drop between servers.
-- **Why It Is Hard:** Past logs mix true causes with hidden third factors, and separated servers cannot tell a slow partner from a dead partner during a network drop. No amount of extra computing can recover causal proof or shared agreement that was never carried by the signals.
+- **Why It Is Hard:** Past logs mix true causes with hidden third factors. Also, separated servers cannot tell a slow partner from a dead partner during a network drop. No amount of extra computing can recover causal proof or shared agreement that was never carried by the signals.
 - **What Works Today:** Running controlled change tests separates real causes from coincidence, well-shaped optimization problems have one reliable best answer, and majority-vote server logs keep shared records consistent even when machines fail.
 
 ## Five Whys: From Noisy Production Alerts Down to Information and Consensus Limits
@@ -48,7 +48,7 @@ A tiny test slice swings wildly from pure chance, so reacting to every dip cause
 - **What Changed:** Production assurance stacks combine group-averaged slice estimates, cause-and-effect checks, provable global-best checks, and majority-vote action ledgers.
 - **Direct Cause:** Blending small-slice counts toward the group average shrinks random noise without hiding real drops, while majority-vote action receipts ensure retries never run an external action twice.
 - **Why That Matters:** It obeys the information limit by extracting every bit of real signal from sparse slices while preserving exact action identity across dropped networks.
-- **Physical Reality:** Blending a small noisy slice with related groups stops random swings from triggering false alarms, and recording a unique receipt across a majority of servers stops retries from charging or writing twice.
+- **Physical Reality:** Blending a small noisy slice with related groups stops random swings from triggering false alarms. Also, recording a unique receipt across a majority of servers stops retries from charging or writing twice.
 - **Where This Rule Stops:** Excessive pooling across truly unrelated populations can mask a sharp localized outage if group variance is forced too small.
 - **What Would Prove This Wrong:** If raw unpooled slice gating triggers as few false rollbacks as partial pooling on n=6 slices, or naive retries cause zero duplicate writes under 15% packet drop, these guards are unnecessary.
 

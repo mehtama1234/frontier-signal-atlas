@@ -60,7 +60,7 @@ Every curriculum module pairs first-principles theory with one or more of the 5 
 
 - **Fundamental Limit:** `information` — No math can recover a hidden detail that was never measured or was erased before the decision.
 - **Clear Everyday Question:** What clues are actually in the raw measurements, and what disappears forever once a sensor or layer drops them?
-- **Why It Is a Problem:** Models guess wrong when a sensor, tokenizer, or compression step erases the detail needed to tell two cases apart.
+- **Why It Is a Problem:** Models guess wrong when a sensor, word-piece splitter, or compression step erases the detail needed to tell two cases apart.
 - **Why It Is Hard:** Adding more layers or compute after a lossy step cannot invent bits that never entered the system.
 - **What Physically Changes:** Keep task-critical details in the input representation, add a sensor that measures the missing cue, or use a format that preserves the needed structure.
 - **Real Repo & Packet Counts:** 31 anchored course repositories, 145 Why-Ladder MML packets, 13 frontier topics, and 18 frontier subtopics.

@@ -11,7 +11,7 @@
 ## 1. Every Real-World AI Failure Hits One of Six Hard Walls
 *Missing facts, slow memory wires, delayed feedback, rare edge cases, hard safety fences, or loose scorecards.*
 
-**The Question:** Why do AI programs look effortless in short demos yet stall, make quiet mistakes, overspend, or fail in real work? This master guide explains the entire field through six plain physical and logical limits — with zero assumed background.
+**The Question:** Why do AI programs look effortless in short demos yet stall, make quiet mistakes, overspend, or fail in real work? This master guide explains the entire field through six plain physical and logical limits — with no technical background.
 
 Every hard problem in modern AI hits one of six real walls. Some systems lose missing facts before they cross a wire. Others wait on slow memory wires, drift under feedback delay, or guess outside seen examples. Many fail when they cross a hard safety fence or chase a cheap shortcut score instead of the real goal. Once you name the exact wall blocking a system, you pick the right pass-fail check or design fix instead of blind size.
 
@@ -19,8 +19,8 @@ Every hard problem in modern AI hits one of six real walls. Some systems lose mi
 *Why short demos look effortless while live production deployments stall, overspend, or fail silently.*
 
 - **Why It Is a Problem:** Teams spend millions making models bigger against problems that are actually capped by slow memory wires, delayed feedback, missing pass-fail checks, or loose scoring rules.
-- **Why It Is Hard:** University proofs, research lab demos, and real company outages use different words for the same failures. Without one plain map from everyday cause-and-effect down to the real limit, hype hides where systems actually break.
-- **What Works Today:** Checking every topic from three separate angles—what university math proves, what research labs build, and where real companies hit failures—shows the real mechanism and the exact test that would prove it wrong.
+- **Why It Is Hard:** University proofs, research lab demos. Also, real company outages use different words for the same failures. Without one plain map from everyday cause-and-effect down to the real limit, hype hides where systems actually break.
+- **What Works Today:** Checking every topic from three separate angles—what university math proves, what research labs build. Also, where real companies hit failures—shows the real mechanism and the exact test that would prove it wrong.
 
 ## 3. Five Whys: Tracing Demo-to-Production Failures Down to Physics and Incentives
 *Five direct cause-and-effect steps from smooth prototype outputs to real-world operational stalls.*
@@ -39,12 +39,12 @@ Every hard problem in modern AI hits one of six real walls. Some systems lose mi
 ## 4. When Bigger Scale Still Helps — and Where the Six-Wall Map Breaks
 *The exact conditions that would prove this diagnosis wrong.*
 
-- **What Changed:** Mapped all 20 frontier topics, 94 pinned trends, 16 papers, 8 ordinary computer chip verification labs, and 8 university courses (Measured; latest harvest: 8 of about 35 course repos) onto 6 plain physical and logical limits.
-- **Direct Cause:** Naming the exact limit matches each failure to its real fix—exact pass-fail checks for loose scores, smaller stored numbers and batching for memory wires, and hard permission locks for safety boundaries—instead of blind scaling.
+- **What Changed:** Mapped all 20 frontier topics, 94 pinned trends, 16 papers, 8 ordinary computer chip verification labs. Also, 8 university courses (Measured. latest harvest: 8 of about 35 course repos) onto 6 plain physical and logical limits.
+- **Direct Cause:** Naming the exact limit matches each failure to its real fix—exact pass-fail checks for loose scores, smaller stored numbers and batching for memory wires. Also, hard permission locks for safety boundaries—instead of blind scaling.
 - **Why That Matters:** Prevents wasted spending and silent failures by exposing the exact information, movement, delay, data, boundary, or scoring limit up front.
 - **Physical Reality:** Every real AI system is limited by six direct physical facts: what facts were recorded, how fast bytes cross wires, how quickly feedback arrives, how many real cases were observed, what hard physical or rule ceiling applies, and whether the score matches the real goal.
-- **Where This Rule Stops:** If simply making a model bigger eliminates score gaming, memory-wire slowdowns, and delayed-control drift without pass-fail checks, smaller memory formats, or hard safety limits, this six-limit map is proved wrong.
-- **What Would Prove This Wrong:** If simply making a model bigger eliminates score gaming, memory-wire slowdowns, and delayed-control drift without pass-fail checks, smaller memory formats, or hard safety limits, this six-limit map is proved wrong.
+- **Where This Rule Stops:** If simply making a model bigger eliminates score gaming, memory-wire slowdowns. Also, delayed-control drift without pass-fail checks, smaller memory formats, or hard safety limits, this six-limit map is proved wrong.
+- **What Would Prove This Wrong:** If simply making a model bigger eliminates score gaming, memory-wire slowdowns. Also, delayed-control drift without pass-fail checks, smaller memory formats, or hard safety limits, this six-limit map is proved wrong.
 
 ## 5. Eight Deep-Dive Field Guides Covering Every Bottleneck
 *Each whitepaper traces one wall from math and lab benchmarks to real buyer budgets.*

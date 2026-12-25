@@ -42,7 +42,7 @@ review_status: draft_awaiting_meaning_review
 
 *Visual Cue: 2.5D Isometric Cutaway — Live Sensor Reading → Short N-Step Plan Window → Single Executed Motor Step → Next Measurement Loop.*
 
-<!-- Speaker Notes: Receding-horizon control trades global precomputation for fast local replanning. It breaks immediately if solving one short plan takes longer than the time before the hardware drifts outside its safe zone. -->
+<!-- Speaker Notes: step-by-step look-ahead control trades global precomputation for fast local replanning. It breaks immediately if solving one short plan takes longer than the time before the hardware drifts outside its safe zone. -->
 
 ---
 
@@ -138,7 +138,7 @@ review_status: draft_awaiting_meaning_review
 - **Who Pays:** Warehouse logistics operators, automotive assembly plants, semiconductor fab handlers, and autonomous vehicle validation teams.
 - **Plain Unit Economics:** Suppose `1` factory workcell stops `2` hours per week from dropped parts at `$2,500` per downtime hour (`$260,000` per year). Cutting reaction delay from `810 ms` to `190 ms` and logging off-path recoveries pays back hardware cost in months.
 - **Build vs. Buy:** Generic video models commoditize; durable value sits in force-capped controllers, off-track recovery datasets, and `0 ms` train-only 3D experts.
-- **Open vs. Proprietary Moats:** Open video models are widely shared; proprietary moats hold in real contact-force logs, recovery teleoperation runs, and certified safety envelopes.
+- **Open vs. Proprietary Moats:** Open video models are widely shared; proprietary moats hold in real contact-force logs, recovery human remote control runs, and certified safety envelopes.
 - **Concrete Product Wedges:** Fast-reaction workcell controllers, off-path recovery recording rigs, `80 ms` interactive operator simulators, and online 3D pose-drift monitors.
 
 <!-- Speaker Notes: Factory and fleet buyers pay for uptime and safety, not pretty rendered videos. The durable commercial wedges sit in fast direct controllers, off-path recovery data capture, and strict safety envelopes. -->

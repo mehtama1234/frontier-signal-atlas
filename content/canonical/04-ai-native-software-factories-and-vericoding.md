@@ -16,7 +16,7 @@ claims_allowed: false
 
 **The Question:** Why does generating code ten times faster still leave engineering teams stuck waiting to ship safely?
 
-Writing a fast draft is cheap, while proving that the draft does not break hidden rules is hard. Without a clear map of what can change and a locked cage that tests every rule, humans become the bottleneck reading endless diffs. Moving checks into automatic gates restores safe speed.
+Writing a fast draft is cheap. Meanwhile, proving that the draft does not break hidden rules is hard. Without a clear map of what can change and a locked cage that tests every rule, humans become the bottleneck reading endless diffs. Moving checks into automatic gates restores safe speed.
 
 ## Review Bottlenecks Turn Cheap Code Generation Into Expensive Outages
 <!-- section:diagnosis -->
@@ -24,7 +24,7 @@ Writing a fast draft is cheap, while proving that the draft does not break hidde
 
 - **Why It Is a Problem:** Coding programs can write thousands of lines in minutes, flooding human reviewers with neat-looking edits that hide quiet bugs. Typing code faster alone shifts the bottleneck to broken releases and tired reviewers.
 - **Why It Is Hard:** Human eyes miss quiet rule breaks when code changes are huge and tests only check easy cases. Without automated machine checks and tight permission limits, one bad edit can damage live data or running services.
-- **What Works Today:** Writing clear checkable rules first, then running automated compilers, type checks, broad tests, and isolated test rooms on every edit catches mistakes before a human reads the change. Strict permission limits cap what any automated tool can touch without human approval.
+- **What Works Today:** Writing clear checkable rules first, then running automated compilers, type checks, broad tests. Also, isolated test rooms on every edit catches mistakes before a human reads the change. Strict permission limits cap what any automated tool can touch without human approval.
 
 ## Five Whys: From Fast AI Pull Requests Down to Verification and Authority Limits
 <!-- section:whys -->
